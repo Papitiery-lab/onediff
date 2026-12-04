@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { GeistSans } from "geist/font/sans";
+import { cn } from "@/lib/utils";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,23 +11,23 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-zinc-950 text-zinc-100">
-        <header className="border-b border-zinc-800">
+    <html lang="fr" className={cn("dark h-full antialiased", GeistSans.variable)}>
+      <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
+        <header className="sticky top-0 z-10 border-b border-border/60 bg-background/70 backdrop-blur">
           <nav className="mx-auto flex max-w-5xl items-center gap-6 px-4 py-3">
             <Link href="/" className="font-semibold tracking-tight">
-              Replay Lab
+              Replay<span className="text-amber-400">Lab</span>
             </Link>
-            <Link href="/" className="text-sm text-zinc-400 hover:text-zinc-100">
+            <Link href="/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
               Age of Empires IV
             </Link>
           </nav>
         </header>
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">{children}</main>
-        <footer className="border-t border-zinc-800 px-4 py-6 text-center text-xs text-zinc-500">
+        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10">{children}</main>
+        <footer className="border-t border-border/60 px-4 py-6 text-center text-xs text-muted-foreground">
           <p>
             Données de parties :{" "}
-            <a className="underline" href="https://aoe4world.com">
+            <a className="underline underline-offset-2" href="https://aoe4world.com">
               aoe4world
             </a>
             . Site non commercial et open source.

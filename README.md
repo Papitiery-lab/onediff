@@ -25,6 +25,12 @@ npm test         # tests de l'analyse sur une vraie partie
 
 Derrière un proxy HTTP (environnement cloud), lancez Node avec `NODE_USE_ENV_PROXY=1`.
 
+## Interface et animations
+
+- [shadcn/ui](https://ui.shadcn.com) (MIT) pour les composants, Tailwind CSS v4.
+- [GSAP](https://gsap.com) (licence gratuite « Standard No Charge » de Webflow) pour les animations, désactivées si le système demande moins de mouvement.
+- Fluid Functionalism et Aceternity UI : pas encore utilisés, leur licence ne permet pas clairement de publier leur code dans un dépôt public.
+
 ## Mentions
 
 Age of Empires IV © Microsoft Corporation. Replay Lab a été créé selon les [Game Content Usage Rules](https://www.xbox.com/en-US/developers/rules) de Microsoft. Il n'est ni approuvé ni affilié à Microsoft.
