@@ -45,6 +45,19 @@ export async function getPlayer(profileId: number): Promise<Player> {
   return getJson(`/api/v0/players/${profileId}`);
 }
 
+/** The aoe4world profile of a Steam account (SteamID64), or null when it has none. */
+export async function getPlayerBySteamId(steamId: string): Promise<Player | null> {
+  "use cache";
+  cacheLife("hours");
+  if (!/^\d{17}$/.test(steamId)) return null;
+  try {
+    return await getJson<Player>(`/api/v0/players/${steamId}`);
+  } catch (e) {
+    if ((e as Partial<Aoe4WorldError>).status === 404) return null;
+    throw e;
+  }
+}
+
 export async function getPlayerGames(
   profileId: number,
   { limit = 20, page = 1, leaderboard }: { limit?: number; page?: number; leaderboard?: string } = {},

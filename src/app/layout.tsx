@@ -21,6 +21,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/aoe4" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
               Age of Empires IV
             </Link>
+            <Link href="/compte" className="ml-auto text-sm text-muted-foreground transition-colors hover:text-foreground">
+              Mon compte
+            </Link>
           </nav>
         </header>
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10">{children}</main>
