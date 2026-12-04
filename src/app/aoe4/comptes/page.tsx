@@ -174,7 +174,7 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
         <Card size="sm">
           <CardHeader>
             <p className="text-xs text-muted-foreground">Taux de victoire</p>
-            <CardTitle className="text-3xl font-semibold tabular-nums">{allGames ? ((100 * allWins) / allGames).toFixed(1) : "—"} %</CardTitle>
+            <CardTitle className="text-3xl font-semibold tabular-nums">{allGames ? ((100 * allWins) / allGames).toFixed(1).replace(".", ",") : "—"} %</CardTitle>
           </CardHeader>
         </Card>
         <Card size="sm">
@@ -210,7 +210,7 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
                   </TableCell>
                   <TableCell className="hidden text-right tabular-nums text-muted-foreground sm:table-cell">{t.maxRating ?? "—"}</TableCell>
                   <TableCell className="text-right tabular-nums">{t.games}</TableCell>
-                  <TableCell className="text-right tabular-nums">{t.winRate.toFixed(1)} %</TableCell>
+                  <TableCell className="text-right tabular-nums">{t.winRate.toFixed(1).replace(".", ",")} %</TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -228,7 +228,7 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
               <div key={c.civilization} className="flex justify-between py-1 text-sm">
                 <span>{civLabel(c.civilization)}</span>
                 <span className="tabular-nums text-muted-foreground">
-                  {c.games} parties · {c.winRate.toFixed(0)} %
+                  {c.games} parties · {c.winRate.toFixed(0).replace(".", ",")} %
                 </span>
               </div>
             ))}

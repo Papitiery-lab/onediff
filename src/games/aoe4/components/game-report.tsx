@@ -147,7 +147,7 @@ function PlayerDetails({ p, open }: { p: PlayerReport; open: boolean }) {
           </Table>
         </div>
         <div className="min-w-0 space-y-2">
-          <h3 className="text-sm font-medium text-muted-foreground">Build order</h3>
+          <h3 className="text-sm font-medium text-muted-foreground">Ordre de construction</h3>
           <ol className="space-y-1 text-sm">
             {p.buildOrder.map((s) => (
               <li key={`${s.type}-${s.label}`} className="flex gap-3">

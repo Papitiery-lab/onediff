@@ -123,7 +123,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
       <section className="grid gap-3 sm:grid-cols-4">
         {[
           { label: "Niveau estimé", value: a.level ?? "—", hint: a.rating ? `${a.rating} de cote moyenne` : "" },
-          { label: `Victoires sur ${a.games} parties`, value: a.winRate === null ? "—" : `${a.winRate} %`, hint: `${a.wins} gagnées` },
+          { label: `Victoires sur ${a.games} parties`, value: a.winRate === null ? "—" : `${String(a.winRate).replace(".", ",")} %`, hint: `${a.wins} gagnées` },
           { label: "Évolution de la cote", value: `${a.ratingChange > 0 ? "+" : ""}${a.ratingChange}`, hint: `sur les ${a.games} dernières` },
           { label: "Civilisation la plus jouée", value: a.topCivs[0] ? civLabel(a.topCivs[0].civilization) : "—", hint: a.topCivs[0] ? `${a.topCivs[0].games} parties` : "" },
         ].map((c) => (

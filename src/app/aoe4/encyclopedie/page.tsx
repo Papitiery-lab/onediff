@@ -39,7 +39,7 @@ async function Catalog({ searchParams }: { searchParams: Promise<Search> }) {
           name="q"
           defaultValue={base.q}
           aria-label="Chercher par nom"
-          placeholder="Chercher par nom (en anglais pour l'instant)"
+          placeholder="Chercher par nom, en français ou en anglais"
           className="h-10 min-w-0 flex-1 rounded-md border border-border bg-card px-3 text-base sm:max-w-xs sm:text-sm"
         />
         <select

@@ -56,12 +56,44 @@ export type Stage = {
 };
 
 export type Entry = IndexItem & {
+  /** English name, kept to show it under the French one. */
+  englishName?: string;
   description?: string;
   producedBy: string[];
   speed?: number;
   sight?: number;
   stages: Stage[];
 };
+
+type FrText = { name?: string; description?: string; displayClasses?: string[] };
+type FrLocale = Record<"units" | "buildings" | "technologies", Record<string, FrText>>;
+
+/** Official French texts of the game (names, descriptions, classes), by data id. */
+export async function getFrench(): Promise<FrLocale> {
+  "use cache";
+  cacheLife("days");
+  const res = await fetch(`${BASE}/locales/fr.json`, { cache: "no-store" });
+  if (!res.ok) return { units: {}, buildings: {}, technologies: {} };
+  const j = (await res.json()) as FrLocale;
+  const trim = (o: Record<string, FrText> = {}) =>
+    Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { name: v.name, description: v.description, displayClasses: v.displayClasses }]));
+  return { units: trim(j.units), buildings: trim(j.buildings), technologies: trim(j.technologies) };
+}
+
+/** Applies the French texts to an entry: name, description, class and every age variant. */
+function frenchize(kind: Kind, e: Entry, fr: FrLocale): Entry {
+  const t = fr[KINDS[kind].file];
+  const main = t[e.id];
+  return {
+    ...e,
+    name: main?.name ?? e.name,
+    englishName: e.name,
+    description: main?.description ?? e.description,
+    category: main?.displayClasses?.[0] ?? e.category,
+    producedBy: e.producedBy.map((b) => fr.buildings[b]?.name ?? fr.units[b]?.name ?? b.replace(/-/g, " ")),
+    stages: e.stages.map((s) => ({ ...s, name: t[s.id]?.name ?? s.name })),
+  };
+}
 
 async function raw(kind: Kind): Promise<Raw[]> {
   // The source files are 1–2 MB; only the trimmed results below are cached.
@@ -73,6 +105,7 @@ async function raw(kind: Kind): Promise<Raw[]> {
 export async function getIndex(kind: Kind): Promise<IndexItem[]> {
   "use cache";
   cacheLife("days");
+  const fr = (await getFrench().catch(() => null))?.[KINDS[kind].file] ?? {};
   return (await raw(kind))
     .map((r) => ({
       id: r.id,
@@ -81,7 +114,7 @@ export async function getIndex(kind: Kind): Promise<IndexItem[]> {
       unique: r.unique,
       minAge: r.minAge,
       icon: r.icon,
-      category: r.displayClasses?.[0],
+      category: fr[r.id]?.displayClasses?.[0] ?? r.displayClasses?.[0],
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
@@ -121,7 +154,9 @@ export async function getEntry(kind: Kind, id: string): Promise<Entry | null> {
   "use cache";
   cacheLife("days");
   const r = (await raw(kind)).find((x) => x.id === id);
-  return r ? toEntry(r) : null;
+  if (!r) return null;
+  const fr = await getFrench().catch(() => null);
+  return fr ? frenchize(kind, toEntry(r), fr) : toEntry(r);
 }
 
 export const AGE_NAMES = ["", "Âge sombre", "Âge féodal", "Âge des châteaux", "Âge impérial"];
