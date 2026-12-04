@@ -11,6 +11,13 @@ const PILLARS = [
   { icon: Trophy, title: "E-sport", text: "Calendrier, résultats et où regarder les tournois.", ready: false },
 ];
 
+/** Example profiles shown on the home page: Martin and his usual teammates. */
+const EXAMPLES = [
+  { id: 8916202, name: "Papitiery" },
+  { id: 8708795, name: "Algea" },
+  { id: 8708332, name: "Drumz" },
+];
+
 export default function Home() {
   return (
     <Reveal className="space-y-12">
@@ -25,12 +32,18 @@ export default function Home() {
         <div className="max-w-xl">
           <SearchForm />
         </div>
-        <Link
-          href="/aoe4/joueurs/8916202"
-          className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-amber-400"
-        >
-          Voir un exemple : le profil de Papitiery <ArrowRight className="size-3.5" />
-        </Link>
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+          <span>Exemples :</span>
+          {EXAMPLES.map((e) => (
+            <Link
+              key={e.id}
+              href={`/aoe4/joueurs/${e.id}`}
+              className="inline-flex items-center gap-1 transition-colors hover:text-amber-400"
+            >
+              {e.name} <ArrowRight className="size-3.5" />
+            </Link>
+          ))}
+        </p>
       </section>
 
       <section className="grid gap-3 sm:grid-cols-2">
