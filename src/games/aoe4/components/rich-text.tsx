@@ -1,5 +1,9 @@
 import { Fragment } from "react";
 import { parseRichText } from "@/games/aoe4/aoe4guides/rich-text";
+import { resolve } from "@/games/aoe4/data/names";
+
+/** French name of a game icon when the names dictionary knows it ("Villager" → "Villageois"). */
+const frAlt = (alt: string) => resolve(alt.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""))?.fr ?? alt;
 
 /** Renders an aoe4guides step description safely (text, line breaks, game icons). */
 export function RichText({ html }: { html?: string }) {
@@ -16,8 +20,8 @@ export function RichText({ html }: { html?: string }) {
           <img
             key={i}
             src={t.src}
-            alt={t.alt}
-            title={t.alt}
+            alt={frAlt(t.alt)}
+            title={frAlt(t.alt)}
             width={24}
             height={24}
             loading="lazy"

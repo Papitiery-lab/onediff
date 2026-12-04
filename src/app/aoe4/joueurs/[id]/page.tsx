@@ -116,7 +116,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
                   <TableCell className="text-right tabular-nums">{m.rating}</TableCell>
                   <TableCell className="text-right tabular-nums text-muted-foreground">{m.max_rating}</TableCell>
                   <TableCell className="text-right tabular-nums">{m.games_count}</TableCell>
-                  <TableCell className="text-right tabular-nums">{m.win_rate?.toFixed(1)} %</TableCell>
+                  <TableCell className="text-right tabular-nums">{m.win_rate?.toFixed(1).replace(".", ",")} %</TableCell>
                 </TableRow>
               ))}
             </TableBody>

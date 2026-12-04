@@ -45,7 +45,7 @@ function Step({ step }: { step: BuildStepDetail }) {
   return (
     <li className="grid gap-1 py-2.5 sm:grid-cols-[3.5rem_minmax(0,1fr)_auto] sm:gap-4">
       <span className="font-mono text-sm text-brand-text tabular-nums">{step.time || ""}</span>
-      <span className="text-sm leading-7">
+      <span lang="en" className="text-sm leading-7">
         <RichText html={step.description} />
       </span>
       {counts.length > 0 && (
@@ -88,7 +88,7 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
         </Link>
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{b.title}</h1>
         <p className="text-sm text-muted-foreground">
-          {[civCodeLabel(b.civ), strategyLabel(b.strategy), mapLabel(b.map), b.season, b.author && `par ${b.author}`]
+          {[civCodeLabel(b.civ), strategyLabel(b.strategy), mapLabel(b.map), b.season?.replace(/^Season/i, "Saison"), b.author && `par ${b.author}`]
             .filter(Boolean)
             .join(" · ")}
         </p>
@@ -119,7 +119,16 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
         </dl>
       )}
 
-      {b.description && <p className="max-w-2xl whitespace-pre-line text-muted-foreground">{b.description}</p>}
+      <p className="max-w-2xl text-sm text-muted-foreground">
+        Les étapes sont écrites par l&apos;auteur du build, souvent en anglais. Les icônes, les âges et les ressources
+        sont en français.
+      </p>
+
+      {b.description && (
+        <p lang="en" className="max-w-2xl whitespace-pre-line text-muted-foreground">
+          {b.description}
+        </p>
+      )}
 
       {b.steps.map((s, i) => (
         <section key={i} className="space-y-2">

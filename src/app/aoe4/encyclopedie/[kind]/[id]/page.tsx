@@ -22,6 +22,8 @@ function cost(c?: Costs) {
   return parts.length ? parts.join(", ") : "gratuit";
 }
 
+const num = (n: number) => n.toLocaleString("fr-FR", { maximumFractionDigits: 3 });
+
 const ARMOR: Record<string, string> = { melee: "mêlée", ranged: "distance", fire: "feu" };
 const WEAPON: Record<string, string> = { melee: "mêlée", ranged: "distance", siege: "siège", fire: "feu" };
 
@@ -30,7 +32,7 @@ function weapons(s: Stage) {
   return s.weapons
     .map(
       (w) =>
-        `${w.damage} (${WEAPON[w.type] ?? w.type})${w.speed ? `, toutes les ${w.speed} s` : ""}${w.range?.max ? `, portée ${w.range.max}` : ""}`,
+        `${w.damage} (${WEAPON[w.type] ?? w.type})${w.speed ? `, toutes les ${num(w.speed)} s` : ""}${w.range?.max ? `, portée ${num(w.range.max)}` : ""}`,
     )
     .join(" ; ");
 }
@@ -41,7 +43,9 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
   if (!isKind(kind)) notFound();
   const e = await getEntry(kind, id);
   if (!e) notFound();
-  const wiki = await getFandomPage(e.name);
+  const english = e.englishName ?? e.name;
+  const wiki = await getFandomPage(english);
+  const title = frenchName(kind, e.id, e.name);
   const showStats = e.stages.some((s) => s.hitpoints || s.weapons.length);
 
   return (
@@ -54,8 +58,8 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={e.icon} alt="" width={64} height={64} className="size-16 rounded-lg" />
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight">{frenchName(kind, e.id, e.name)}</h1>
-            {frenchName(kind, e.id, e.name) !== e.name && <p className="text-sm text-muted-foreground">En anglais : {e.name}</p>}
+            <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
+            {title !== english && <p className="text-sm text-muted-foreground">En anglais : {english}</p>}
             <p className="text-sm text-muted-foreground">
               {[e.category, e.unique ? "unique" : null, `à partir de l'${AGE_NAMES[e.minAge]?.replace(/^Âge /, "âge ") ?? "âge " + e.minAge}`]
                 .filter(Boolean)
@@ -65,9 +69,9 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
         </div>
       </header>
 
-      {(wiki?.intro.length || e.description) && (
-        <section className="max-w-3xl space-y-3 leading-relaxed">
-          {wiki?.intro.length ? wiki.intro.map((p, i) => <p key={i}>{p}</p>) : <p className="whitespace-pre-line">{e.description}</p>}
+      {e.description && (
+        <section className="max-w-3xl leading-relaxed">
+          <p className="whitespace-pre-line">{e.description}</p>
         </section>
       )}
 
@@ -85,7 +89,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
           <Card size="sm">
             <CardHeader>
               <p className="text-xs text-muted-foreground">Vitesse</p>
-              <CardTitle className="text-base tabular-nums">{e.speed}</CardTitle>
+              <CardTitle className="text-base tabular-nums">{num(e.speed)}</CardTitle>
             </CardHeader>
           </Card>
         )}
@@ -93,7 +97,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
           <Card size="sm">
             <CardHeader>
               <p className="text-xs text-muted-foreground">{kind === "technologies" ? "Recherchée dans" : "Produit par"}</p>
-              <CardTitle className="text-base">{e.producedBy.map((p) => p.replace(/-/g, " ")).join(", ")}</CardTitle>
+              <CardTitle className="text-base">{e.producedBy.join(", ")}</CardTitle>
             </CardHeader>
           </Card>
         )}
@@ -136,26 +140,29 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
         </Card>
       )}
 
-      {wiki && wiki.tactics.length > 0 && (
-        <section className="max-w-3xl space-y-2">
-          <h2 className="text-lg font-semibold">Comment l&apos;utiliser</h2>
-          {wiki.tactics.map((p, i) => (
-            <p key={i} className="leading-relaxed text-muted-foreground">
-              {p}
-            </p>
-          ))}
-        </section>
-      )}
-
-      {wiki && wiki.changelog.length > 0 && (
-        <section className="max-w-3xl space-y-2">
-          <h2 className="text-lg font-semibold">Historique des changements</h2>
-          <ul className="space-y-2 border-l border-border pl-4 text-sm leading-relaxed text-muted-foreground">
-            {wiki.changelog.map((c, i) => (
-              <li key={i}>{c}</li>
+      {wiki && (wiki.intro.length > 0 || wiki.tactics.length > 0 || wiki.changelog.length > 0) && (
+        <details className="group max-w-3xl rounded-lg border border-foreground/20 p-4">
+          <summary className="cursor-pointer font-medium">
+            Article du wiki Fandom <span className="font-normal text-muted-foreground">(en anglais, pas de version française)</span>
+          </summary>
+          <div lang="en" className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground">
+            {wiki.intro.map((p, i) => (
+              <p key={`i${i}`}>{p}</p>
             ))}
-          </ul>
-        </section>
+            {wiki.tactics.length > 0 && <h2 className="pt-2 text-base font-semibold text-foreground" lang="fr">Comment l&apos;utiliser</h2>}
+            {wiki.tactics.map((p, i) => (
+              <p key={`t${i}`}>{p}</p>
+            ))}
+            {wiki.changelog.length > 0 && <h2 className="pt-2 text-base font-semibold text-foreground" lang="fr">Historique des changements</h2>}
+            {wiki.changelog.length > 0 && (
+              <ul className="space-y-2">
+                {wiki.changelog.map((c, i) => (
+                  <li key={i}>{c}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </details>
       )}
 
       <section className="space-y-2">
@@ -175,11 +182,12 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
           <a href="https://data.aoe4world.com" className="text-brand-text hover:underline">
             data.aoe4world.com
           </a>{" "}
-          (extraits des fichiers du jeu à chaque patch, licence MIT). Ils font foi en cas d&apos;écart avec le wiki.
+          (extraits des fichiers du jeu à chaque patch, licence MIT), avec les noms et descriptions officiels en
+          français du jeu. Ils font foi en cas d&apos;écart avec le wiki.
         </p>
         {wiki ? (
           <p>
-            Textes et historique (en anglais) : article «{" "}
+            Article en anglais : «{" "}
             <a href={wiki.url} className="text-brand-text hover:underline">
               {wiki.title}
             </a>{" "}
@@ -192,7 +200,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
             .
           </p>
         ) : (
-          <p>Texte du jeu, en anglais. Aucun article du wiki Fandom trouvé pour cette fiche.</p>
+          <p>Aucun article du wiki Fandom trouvé pour cette fiche.</p>
         )}
       </footer>
     </article>

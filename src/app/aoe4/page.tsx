@@ -40,7 +40,7 @@ async function TopCivs() {
           <span className="mr-3 font-semibold text-brand-text">{c.tier}</span>
           {civLabel(c.civilization)}
         </span>
-        <span className="tabular-nums text-muted-foreground">{c.win_rate.toFixed(1)} %</span>
+        <span className="tabular-nums text-muted-foreground">{c.win_rate.toFixed(1).replace(".", ",")} %</span>
       </div>
     ));
 }

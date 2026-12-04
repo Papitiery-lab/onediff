@@ -43,7 +43,7 @@ async function Board({ searchParams }: { searchParams: Promise<Search> }) {
         <button className="h-10 rounded-md bg-brand px-4 text-sm font-medium text-on-brand hover:bg-brand/90">Chercher</button>
       </form>
       <p className="text-sm text-muted-foreground">
-        {lb.name}
+        {LEADERBOARD_MODES.find((m) => m.id === mode)?.label ?? lb.name}
         {lb.season ? ` · saison ${lb.season}` : ""} · {lb.total_count.toLocaleString("fr-FR")} joueurs
       </p>
 
@@ -76,7 +76,7 @@ async function Board({ searchParams }: { searchParams: Promise<Search> }) {
                     <TableCell className="hidden text-muted-foreground sm:table-cell">{rankLevelLabel(p.rank_level)}</TableCell>
                     <TableCell className="text-right font-medium tabular-nums">{p.rating}</TableCell>
                     <TableCell className="hidden text-right tabular-nums sm:table-cell">{p.games_count}</TableCell>
-                    <TableCell className="text-right tabular-nums">{p.win_rate.toFixed(1)} %</TableCell>
+                    <TableCell className="text-right tabular-nums">{p.win_rate.toFixed(1).replace(".", ",")} %</TableCell>
                   </TableRow>
                 ))}
               </TableBody>

@@ -116,8 +116,8 @@ async function Stats({ searchParams }: { searchParams: Promise<Search> }) {
                           <span className="font-medium">{civLabel(c.civilization)}</span>
                         )}
                         <span className="flex gap-3 text-xs text-muted-foreground tabular-nums">
-                          <span className="font-medium text-foreground">{c.win_rate.toFixed(1)} %</span>
-                          {c.pick_rate !== undefined && <span>jouée {c.pick_rate.toFixed(1)} %</span>}
+                          <span className="font-medium text-foreground">{c.win_rate.toFixed(1).replace(".", ",")} %</span>
+                          {c.pick_rate !== undefined && <span>jouée {c.pick_rate.toFixed(1).replace(".", ",")} %</span>}
                           <span className="hidden sm:inline">{c.games_count.toLocaleString("fr-FR")} parties</span>
                         </span>
                       </li>
