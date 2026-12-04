@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowRight, ChevronRight, X } from "lucide-react";
-import { getPlayer, getPlayerGames, SUMMARY_PROFILES } from "@/games/aoe4/aoe4world/client";
+import { getPlayer, getPlayerGames, searchPlayers, SUMMARY_PROFILES } from "@/games/aoe4/aoe4world/client";
+import { RestoreMyAccounts, SyncMyAccounts } from "@/games/aoe4/components/my-accounts";
 import { civTotals, mergeGames, parseProfileIds, totalsByMode } from "@/games/aoe4/aoe4world/accounts";
 import { civLabel, formatTime, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
@@ -21,8 +22,8 @@ function AddForm({ ids }: { ids: number[] }) {
       <input
         name="ajout"
         required
-        aria-label="Lien aoe4world ou identifiant du compte à ajouter"
-        placeholder="Lien aoe4world ou identifiant du compte à ajouter"
+        aria-label="Pseudo, lien aoe4world ou identifiant du compte à ajouter"
+        placeholder="Pseudo, lien aoe4world ou identifiant du compte à ajouter"
         className="h-10 min-w-0 flex-1 rounded-md border border-border bg-card px-3 text-base sm:text-sm"
       />
       <button className="h-10 rounded-md bg-amber-400 px-4 text-sm font-medium text-zinc-950 hover:bg-amber-300">Ajouter</button>
@@ -30,12 +31,67 @@ function AddForm({ ids }: { ids: number[] }) {
   );
 }
 
+/** Several players match the pseudo: let the user pick one. */
+function Choice({
+  pseudo,
+  ids,
+  candidates,
+  searched,
+}: {
+  pseudo: string;
+  ids: number[];
+  candidates: { profile_id: number; name: string; country?: string | null }[];
+  searched: boolean;
+}) {
+  if (!searched) return null;
+  if (candidates.length === 0)
+    return <p className="text-sm text-rose-400">Aucun nouveau joueur trouvé pour « {pseudo} ».</p>;
+  return (
+    <Card size="sm">
+      <CardHeader>
+        <CardTitle className="text-sm">Plusieurs joueurs s&apos;appellent « {pseudo} » : lequel ajouter ?</CardTitle>
+      </CardHeader>
+      <CardContent className="divide-y divide-border">
+        {candidates.map((p) => (
+          <Link
+            key={p.profile_id}
+            href={`${PATH}?ids=${[...ids, p.profile_id].join(",")}`}
+            className="flex items-center justify-between gap-3 py-2 text-sm hover:text-amber-400"
+          >
+            <span className="min-w-0 truncate">{p.name}</span>
+            <span className="shrink-0 text-xs text-muted-foreground">
+              {p.country?.toUpperCase()} · #{p.profile_id}
+            </span>
+          </Link>
+        ))}
+      </CardContent>
+    </Card>
+  );
+}
+
 async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
-  const ids = parseProfileIds([sp.ids ?? "", sp.ajout ?? ""]);
+  const current = parseProfileIds([sp.ids ?? ""]);
+  const added = parseProfileIds([sp.ajout ?? ""]);
+  // Not an id or a link: look the pseudo up.
+  const pseudo = sp.ajout?.trim() ?? "";
+  let candidates: { profile_id: number; name: string; country?: string | null }[] = [];
+  if (added.length === 0 && pseudo.length >= 3) {
+    const found = (await searchPlayers(pseudo).catch(() => ({ players: [] }))).players.filter(
+      (p) => !current.includes(p.profile_id),
+    );
+    if (found.length === 1) added.push(found[0].profile_id);
+    else candidates = found.slice(0, 10);
+  }
+  const ids = parseProfileIds([[...current, ...added].join(",")]);
+  const choice = (
+    <Choice pseudo={pseudo} ids={ids} candidates={candidates} searched={added.length === 0 && pseudo.length > 0} />
+  );
   if (ids.length === 0) {
     return (
       <>
+        {sp.ids === undefined && !sp.ajout ? <RestoreMyAccounts /> : <SyncMyAccounts ids={[]} />}
+        {choice}
         <p className="max-w-xl text-muted-foreground">
           Réunis plusieurs comptes AoE IV pour voir leur historique et leurs statistiques ensemble. Colle le lien aoe4world ou
           l&apos;identifiant de chaque compte.
@@ -70,6 +126,8 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
 
   return (
     <>
+      <SyncMyAccounts ids={valid} />
+      {choice}
       <section className="space-y-3">
         <div className="flex flex-wrap gap-2">
           {players.map((p) => (
@@ -78,7 +136,7 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
                 {p.name}
               </Link>
               <Link
-                href={withParams(PATH, {}, { ids: valid.filter((i) => i !== p.profile_id).join(",") || undefined })}
+                href={`${PATH}?ids=${valid.filter((i) => i !== p.profile_id).join(",")}`}
                 aria-label={`Retirer ${p.name}`}
                 className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
               >
@@ -88,7 +146,7 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
           ))}
         </div>
         <AddForm ids={valid} />
-        <p className="text-xs text-muted-foreground">Garde cette page en favori : l&apos;adresse contient tes comptes.</p>
+        <p className="text-xs text-muted-foreground">Tes comptes sont gardés dans ce navigateur. Pour les retrouver ailleurs, garde cette page en favori : l&apos;adresse les contient.</p>
       </section>
 
       {players.length > 1 && (
