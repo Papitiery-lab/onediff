@@ -1,0 +1,229 @@
+import Link from "next/link";
+import { Suspense } from "react";
+import { Flame, Medal, Target, Trophy } from "lucide-react";
+import { readSession } from "@/core/auth/cookies";
+import { profileIds } from "@/core/auth/session";
+import { mergeGames, parseProfileIds, type AccountGame } from "@/games/aoe4/aoe4world/accounts";
+import { getGameSummary, getPlayerGames, SUMMARY_PROFILES } from "@/games/aoe4/aoe4world/client";
+import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
+import { computeFacts, type GameFacts } from "@/games/aoe4/analysis/aoe4";
+import {
+  assess,
+  civChallenge,
+  coachLine,
+  streaks,
+  weekStart,
+  weeklyGoals,
+  type Axis,
+  type FactsById,
+  type Goal,
+} from "@/games/aoe4/coach/coach";
+import { FilterLinks, withParams } from "@/components/common/filter-links";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+export const metadata = { title: "Ma progression" };
+
+type Search = { ids?: string; mode?: string };
+const PATH = "/aoe4/progression";
+const BASELINE = 10;
+
+/** Detailed facts for the games we may analyse (aoe4world summaries), at most `limit`. */
+async function factsFor(games: AccountGame[], limit: number): Promise<FactsById> {
+  const allowed = games.filter((g) => SUMMARY_PROFILES.has(g.account)).slice(0, limit);
+  const out: FactsById = new Map();
+  await Promise.all(
+    allowed.map(async (g) => {
+      const summary = await getGameSummary(g.account, g.game.game_id).catch(() => null);
+      const player = summary?.players.find((p) => Number(p.profileId) === g.account);
+      if (player) out.set(g.game.game_id, computeFacts(player) as GameFacts);
+    }),
+  );
+  return out;
+}
+
+function Bar({ value, max, tone = "bg-amber-400" }: { value: number; max: number; tone?: string }) {
+  return (
+    <div className="h-2 w-full overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={max}>
+      <div className={`h-full rounded-full ${tone}`} style={{ width: `${Math.round((100 * value) / Math.max(1, max))}%` }} />
+    </div>
+  );
+}
+
+const axisTone = (a: Axis) => (a.score >= 70 ? "bg-emerald-400" : a.score >= 40 ? "bg-amber-400" : "bg-rose-400");
+
+function GoalCard({ g }: { g: Goal }) {
+  return (
+    <Card size="sm" className={g.done ? "ring-emerald-500/40" : ""}>
+      <CardContent className="space-y-2">
+        <div className="flex items-start justify-between gap-3">
+          <p className="font-medium">{g.title}</p>
+          <span className={`shrink-0 text-sm tabular-nums ${g.done ? "text-emerald-400" : "text-muted-foreground"}`}>
+            {g.progress} / {g.target}
+          </span>
+        </div>
+        <Bar value={g.progress} max={g.target} tone={g.done ? "bg-emerald-400" : "bg-amber-400"} />
+        <p className="text-sm text-muted-foreground">{g.detail}</p>
+      </CardContent>
+    </Card>
+  );
+}
+
+async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
+  const sp = await searchParams;
+  const session = await readSession();
+  const ids = sp.ids ? parseProfileIds([sp.ids]) : profileIds(session);
+  if (ids.length === 0) {
+    return (
+      <div className="max-w-xl space-y-4">
+        <p className="text-muted-foreground">
+          Relie tes comptes pour obtenir ton bilan sur tes 10 dernières parties, tes objectifs de la semaine, tes défis de
+          civilisation et tes séries.
+        </p>
+        <Link href="/compte" className="inline-flex h-10 items-center rounded-md bg-amber-400 px-4 text-sm font-medium text-zinc-950 hover:bg-amber-300">
+          Relier mes comptes
+        </Link>
+      </div>
+    );
+  }
+
+  const lists = await Promise.all(
+    ids.map(async (id) => ({ account: id, games: (await getPlayerGames(id, { limit: 50 }).catch(() => ({ games: [] }))).games })),
+  );
+  const all = mergeGames(lists);
+  // The game kind (rm_2v2, qm_3v3…) tells 1v1 to 4v4 apart; the leaderboard merges team games.
+  const modes = [...new Set(all.map((g) => g.game.kind))].sort();
+  const mode = sp.mode && modes.includes(sp.mode) ? sp.mode : undefined;
+  const history = mode ? all.filter((g) => g.game.kind === mode) : all;
+
+  const baseline = history.slice(0, BASELINE);
+  const since = weekStart(new Date());
+  const week = history.filter((g) => new Date(g.game.started_at) >= since);
+  const facts = await factsFor([...new Map([...baseline, ...week].map((g) => [g.game.game_id, g])).values()], 25);
+
+  const a = assess(baseline, facts);
+  const challenge = civChallenge(history);
+  const labelled = challenge && { ...challenge, civilization: civLabel(challenge.civilization) };
+  const goals = weeklyGoals(a, week, facts, labelled);
+  const s = streaks(history);
+  const analysed = baseline.filter((g) => facts.has(g.game.game_id)).length;
+
+  return (
+    <>
+      <FilterLinks
+        label="Mode"
+        current={mode ?? "all"}
+        items={[
+          { value: "all", label: "Tous les modes", href: withParams(PATH, { ids: sp.ids }, { mode: undefined }) },
+          ...modes.map((m) => ({ value: m, label: modeLabel(m), href: withParams(PATH, { ids: sp.ids }, { mode: m }) })),
+        ]}
+      />
+
+      <p className="rounded-lg border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-sm">{coachLine(a, s, goals)}</p>
+
+      <section className="grid gap-3 sm:grid-cols-4">
+        {[
+          { label: "Niveau estimé", value: a.level ?? "—", hint: a.rating ? `${a.rating} de cote moyenne` : "" },
+          { label: `Victoires sur ${a.games} parties`, value: a.winRate === null ? "—" : `${a.winRate} %`, hint: `${a.wins} gagnées` },
+          { label: "Évolution de la cote", value: `${a.ratingChange > 0 ? "+" : ""}${a.ratingChange}`, hint: `sur les ${a.games} dernières` },
+          { label: "Civilisation la plus jouée", value: a.topCivs[0] ? civLabel(a.topCivs[0].civilization) : "—", hint: a.topCivs[0] ? `${a.topCivs[0].games} parties` : "" },
+        ].map((c) => (
+          <Card key={c.label} size="sm">
+            <CardHeader>
+              <p className="text-xs text-muted-foreground">{c.label}</p>
+              <CardTitle className="text-xl font-semibold tabular-nums">{c.value}</CardTitle>
+              {c.hint && <p className="text-xs text-muted-foreground">{c.hint}</p>}
+            </CardHeader>
+          </Card>
+        ))}
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="flex items-center gap-2 text-lg font-semibold">
+          <Target className="size-5 text-amber-400" /> Objectifs de la semaine
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          Calculés sur tes {a.games} dernières parties, suivis sur tes {week.length} parties depuis lundi.
+        </p>
+        <div className="grid gap-3 md:grid-cols-3">
+          {goals.map((g) => (
+            <GoalCard key={g.key} g={g} />
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold">Bilan sur tes {a.games} dernières parties</h2>
+        {a.axes.length === 0 ? (
+          <p className="text-sm text-muted-foreground">
+            Le détail (passages d&apos;âge, villageois, ressources, combats) n&apos;est disponible que pour les comptes ouverts
+            à l&apos;analyse détaillée.
+          </p>
+        ) : (
+          <Card>
+            <CardContent className="space-y-4">
+              {a.axes.map((x) => (
+                <div key={x.key} className="space-y-1.5">
+                  <div className="flex justify-between gap-3 text-sm">
+                    <span className="font-medium">{x.label}</span>
+                    <span className="text-muted-foreground">{x.display}</span>
+                  </div>
+                  <Bar value={x.score} max={100} tone={axisTone(x)} />
+                </div>
+              ))}
+              <p className="text-xs text-muted-foreground">
+                {analysed} parties analysées en détail. Repères provisoires, remplacés plus tard par les moyennes des joueurs de
+                même niveau.
+              </p>
+            </CardContent>
+          </Card>
+        )}
+      </section>
+
+      <section className="grid gap-3 sm:grid-cols-3">
+        <Card size="sm">
+          <CardContent className="flex gap-3">
+            <Flame className={`size-6 shrink-0 ${s.currentKind === "win" ? "text-amber-400" : "text-muted-foreground"}`} />
+            <div>
+              <p className="font-medium">
+                {s.currentKind === "win" ? `${s.current} victoire${s.current > 1 ? "s" : ""} d'affilée` : s.currentKind === "loss" ? `${s.current} défaite${s.current > 1 ? "s" : ""} de suite` : "Pas encore de série"}
+              </p>
+              <p className="text-sm text-muted-foreground">Série en cours</p>
+            </div>
+          </CardContent>
+        </Card>
+        <Card size="sm">
+          <CardContent className="flex gap-3">
+            <Trophy className="size-6 shrink-0 text-amber-400" />
+            <div>
+              <p className="font-medium">{s.bestWin} victoires</p>
+              <p className="text-sm text-muted-foreground">Meilleure série sur tes {history.length} dernières parties</p>
+            </div>
+          </CardContent>
+        </Card>
+        <Card size="sm">
+          <CardContent className="flex gap-3">
+            <Medal className="size-6 shrink-0 text-amber-400" />
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <p className="font-medium">
+                {challenge ? `Défi ${civLabel(challenge.civilization)} : ${challenge.games} / ${challenge.next}` : "Aucun défi en cours"}
+              </p>
+              {challenge && <Bar value={challenge.games - challenge.previous} max={challenge.next - challenge.previous} />}
+              <p className="text-sm text-muted-foreground">Paliers à 10, 15, 25, 50 et 100 parties</p>
+            </div>
+          </CardContent>
+        </Card>
+      </section>
+    </>
+  );
+}
+
+export default function ProgressPage({ searchParams }: PageProps<"/aoe4/progression">) {
+  return (
+    <section className="space-y-6">
+      <h1 className="text-4xl font-semibold tracking-tight">Ma progression</h1>
+      <Suspense fallback={<p className="text-muted-foreground">Calcul de ton bilan…</p>}>
+        <Progress searchParams={searchParams as Promise<Search>} />
+      </Suspense>
+    </section>
+  );
+}

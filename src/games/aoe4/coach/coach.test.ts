@@ -1,0 +1,96 @@
+import { describe, expect, it } from "vitest";
+import type { AccountGame } from "@/games/aoe4/aoe4world/accounts";
+import type { GameFacts } from "@/games/aoe4/analysis/aoe4";
+import { assess, civChallenge, coachLine, levelFor, streaks, weekStart, weeklyGoals } from "./coach";
+
+let id = 0;
+function game(result: "win" | "loss", civ = "jin_dynasty", rating = 1150, diff = 10): AccountGame {
+  const game_id = ++id;
+  const me = { profile_id: 1, name: "P", result, civilization: civ, rating, rating_diff: result === "win" ? diff : -diff };
+  return {
+    account: 1,
+    me,
+    game: { game_id, started_at: "2026-12-03T20:00:00Z", duration: 900, map: "Dry Arabia", kind: "rm_2v2", leaderboard: "rm_2v2", patch: 1, teams: [[{ player: me }]] },
+  };
+}
+function facts(over: Partial<GameFacts> = {}): GameFacts {
+  return {
+    feudalAt: 330, castleAt: 800, imperialAt: null, villagersBuilt: 40,
+    longestVillagerGap: { from: 100, to: 170 }, averageBank: 1200, peakBank: null,
+    kills: 10, losses: 12, apm: 120, inactivePeriods: 0,
+    scores: { total: 0, military: 0, economy: 0, technology: 0, society: 0 },
+    ...over,
+  };
+}
+
+describe("levelFor", () => {
+  it("maps ratings to ladder bands", () => {
+    expect(levelFor(1150)).toBe("Or");
+    expect(levelFor(1650)).toBe("Conquérant");
+    expect(levelFor(null)).toBeNull();
+  });
+});
+
+describe("assess", () => {
+  const games = [game("win"), game("loss"), game("win", "french"), game("win")];
+  const f = new Map(games.map((g) => [g.game.game_id, facts()]));
+  const a = assess(games, f);
+
+  it("sums results, level and civilizations", () => {
+    expect(a).toMatchObject({ games: 4, wins: 3, winRate: 75, rating: 1150, level: "Or", ratingChange: 20 });
+    expect(a.topCivs[0]).toMatchObject({ civilization: "jin_dynasty", games: 3 });
+  });
+
+  it("scores the skills from the analysed games", () => {
+    const keys = a.axes.map((x) => x.key);
+    expect(keys).toEqual(["feudal", "villagers", "bank", "trade"]);
+    expect(a.axes.find((x) => x.key === "bank")!.score).toBeLessThan(50);
+  });
+
+  it("works without any analysed game", () => {
+    expect(assess(games, new Map()).axes).toEqual([]);
+  });
+});
+
+describe("weeklyGoals", () => {
+  const history = Array.from({ length: 12 }, () => game("win"));
+  const f = new Map(history.map((g) => [g.game.game_id, facts()]));
+  const base = assess(history, f);
+
+  it("targets the two weakest skills and the civilization challenge", () => {
+    const week = history.slice(0, 3);
+    const wf = new Map([
+      [week[0].game.game_id, facts({ averageBank: 400, longestVillagerGap: { from: 0, to: 30 } })],
+      [week[1].game.game_id, facts()],
+    ]);
+    const goals = weeklyGoals(base, week, wf, civChallenge(history));
+    expect(goals).toHaveLength(3);
+    expect(goals.map((g) => g.key)).toEqual(["bank", "villagers", "civ"]);
+    expect(goals[0]).toMatchObject({ progress: 1, target: 5, done: false });
+    expect(goals[2]).toMatchObject({ title: "15 parties en jin_dynasty", progress: 12, target: 15 });
+  });
+
+  it("falls back to a volume goal", () => {
+    const goals = weeklyGoals(assess(history, new Map()), history.slice(0, 10), new Map(), null);
+    expect(goals).toEqual([expect.objectContaining({ key: "volume", progress: 10, done: true })]);
+  });
+});
+
+describe("streaks and coach", () => {
+  it("counts the current and best streaks, newest first", () => {
+    const h = [game("win"), game("win"), game("win"), game("loss"), game("win"), game("win"), game("win"), game("win")];
+    expect(streaks(h)).toEqual({ current: 3, currentKind: "win", bestWin: 4 });
+  });
+
+  it("encourages a winning streak", () => {
+    const h = [game("win"), game("win"), game("win")];
+    expect(coachLine(assess(h, new Map()), streaks(h), [])).toMatch(/3 victoires d'affilée/);
+  });
+});
+
+describe("weekStart", () => {
+  it("is Monday midnight in Paris", () => {
+    // Thursday 3 December 2026, 21:00 in Paris.
+    expect(weekStart(new Date("2026-12-03T20:00:00Z")).toISOString()).toBe("2026-11-29T23:00:00.000Z");
+  });
+});

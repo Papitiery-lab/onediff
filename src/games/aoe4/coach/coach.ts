@@ -1,0 +1,214 @@
+import type { AccountGame } from "@/games/aoe4/aoe4world/accounts";
+import { THRESHOLDS, type GameFacts } from "@/games/aoe4/analysis/aoe4";
+
+/**
+ * The coach: a player's level from their recent games, weekly goals built on their weak
+ * spots, civilization challenges and streaks. Everything is computed from the game history,
+ * so nothing has to be stored. Rule-based, so every line can be explained.
+ */
+
+export type FactsById = Map<number, GameFacts>;
+
+export type Axis = {
+  key: "feudal" | "villagers" | "bank" | "trade";
+  label: string;
+  /** Player's average, in the unit of the axis. */
+  value: number;
+  display: string;
+  /** 0 (to work on) to 100 (excellent), against the reference thresholds. */
+  score: number;
+  games: number;
+};
+
+export type Assessment = {
+  games: number;
+  wins: number;
+  winRate: number | null;
+  /** Average rating (or MMR) over the games, when aoe4world gives one. */
+  rating: number | null;
+  ratingChange: number;
+  level: string | null;
+  topCivs: { civilization: string; games: number; wins: number }[];
+  axes: Axis[];
+};
+
+export type Goal = {
+  key: string;
+  title: string;
+  detail: string;
+  target: number;
+  progress: number;
+  done: boolean;
+};
+
+export type Streaks = { current: number; currentKind: "win" | "loss" | null; bestWin: number };
+export type CivChallenge = { civilization: string; games: number; next: number; previous: number };
+
+const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+const clamp = (n: number) => Math.max(0, Math.min(100, Math.round(n)));
+
+/** Score from 0 to 100: 100 at or past `best`, 0 at or past `worst` (either direction). */
+const scale = (v: number, best: number, worst: number) => clamp(((worst - v) / (worst - best)) * 100);
+
+/** Rough level from the rating, on the ranked ladder bands. */
+export function levelFor(rating: number | null): string | null {
+  if (rating === null) return null;
+  if (rating >= 1600) return "Conquérant";
+  if (rating >= 1400) return "Diamant";
+  if (rating >= 1200) return "Platine";
+  if (rating >= 1000) return "Or";
+  if (rating >= 800) return "Argent";
+  return "Bronze";
+}
+
+const gap = (f: GameFacts) => (f.longestVillagerGap ? f.longestVillagerGap.to - f.longestVillagerGap.from : null);
+
+export function axesFrom(facts: GameFacts[]): Axis[] {
+  const T = THRESHOLDS;
+  const out: Axis[] = [];
+  const feudal = facts.map((f) => f.feudalAt).filter((t): t is number => t !== null);
+  const f = avg(feudal);
+  if (f !== null)
+    out.push({ key: "feudal", label: "Passage en Féodal", value: f, display: mmss(f), score: scale(f, T.feudalFast, T.feudalSlow + 60), games: feudal.length });
+  const gaps = facts.map(gap).filter((g): g is number => g !== null);
+  const g = avg(gaps);
+  if (g !== null)
+    out.push({ key: "villagers", label: "Production de villageois", value: g, display: `${Math.round(g)} s de coupure max`, score: scale(g, 20, T.villagerGap * 2), games: gaps.length });
+  const banks = facts.map((x) => x.averageBank).filter((b): b is number => b !== null);
+  const b = avg(banks);
+  if (b !== null)
+    out.push({ key: "bank", label: "Ressources dépensées", value: b, display: `${Math.round(b)} en réserve`, score: scale(b, T.bankLow - 200, T.bankHigh + 500), games: banks.length });
+  const fights = facts.filter((x) => x.kills + x.losses > 0);
+  if (fights.length) {
+    const ratio = fights.reduce((s, x) => s + x.kills, 0) / Math.max(1, fights.reduce((s, x) => s + x.losses, 0));
+    out.push({ key: "trade", label: "Combats", value: ratio, display: `${ratio.toFixed(2).replace(".", ",")} tué pour 1 perdu`, score: scale(ratio, 1.5, 0.5), games: fights.length });
+  }
+  return out;
+}
+
+export function assess(games: AccountGame[], facts: FactsById): Assessment {
+  const decided = games.filter((g) => g.me?.result === "win" || g.me?.result === "loss");
+  const wins = decided.filter((g) => g.me!.result === "win").length;
+  const ratings = games.map((g) => g.me?.rating ?? g.me?.mmr).filter((r): r is number => typeof r === "number");
+  const rating = avg(ratings);
+  const ratingChange = games.reduce((s, g) => s + (g.me?.rating_diff ?? 0), 0);
+
+  const civs = new Map<string, { civilization: string; games: number; wins: number }>();
+  for (const g of games) {
+    if (!g.me) continue;
+    const c = civs.get(g.me.civilization) ?? { civilization: g.me.civilization, games: 0, wins: 0 };
+    c.games++;
+    if (g.me.result === "win") c.wins++;
+    civs.set(c.civilization, c);
+  }
+
+  const known = games.map((g) => facts.get(g.game.game_id)).filter((f): f is GameFacts => !!f);
+  return {
+    games: games.length,
+    wins,
+    winRate: decided.length ? Math.round((1000 * wins) / decided.length) / 10 : null,
+    rating: rating === null ? null : Math.round(rating),
+    ratingChange,
+    level: levelFor(rating),
+    topCivs: [...civs.values()].sort((a, b) => b.games - a.games).slice(0, 3),
+    axes: axesFrom(known),
+  };
+}
+
+/** Monday 00:00 of the week holding `now`, in Paris time. */
+export function weekStart(now: Date): Date {
+  const paris = new Date(now.toLocaleString("en-US", { timeZone: "Europe/Paris" }));
+  const offset = paris.getTime() - now.getTime();
+  const day = (paris.getDay() + 6) % 7;
+  const monday = new Date(paris);
+  monday.setHours(0, 0, 0, 0);
+  monday.setDate(paris.getDate() - day);
+  return new Date(monday.getTime() - offset);
+}
+
+const GOAL_GAMES = 5;
+
+/** Three goals for the week: the two weakest skills, then a civilization challenge or a volume goal. */
+export function weeklyGoals(base: Assessment, week: AccountGame[], facts: FactsById, challenge: CivChallenge | null): Goal[] {
+  const weekFacts = week.map((g) => facts.get(g.game.game_id)).filter((f): f is GameFacts => !!f);
+  const goals: Goal[] = [];
+  const weakest = [...base.axes].sort((a, b) => a.score - b.score).filter((a) => a.score < 85).slice(0, 2);
+
+  for (const axis of weakest) {
+    if (axis.key === "feudal") {
+      // Aim 15 s faster than the current average, never slower than the "fast" reference.
+      const target = Math.max(THRESHOLDS.feudalFast, Math.round((axis.value - 15) / 5) * 5);
+      const n = weekFacts.filter((f) => f.feudalAt !== null && f.feudalAt <= target).length;
+      goals.push({ key: "feudal", title: `Féodal avant ${mmss(target)}`, detail: `Dans ${GOAL_GAMES} parties. Ta moyenne : ${axis.display}.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
+    } else if (axis.key === "villagers") {
+      const n = weekFacts.filter((f) => (gap(f) ?? Infinity) <= THRESHOLDS.villagerGap).length;
+      goals.push({ key: "villagers", title: "Villageois sans coupure", detail: `Jamais plus de ${THRESHOLDS.villagerGap} s sans villageois avant le Château, dans ${GOAL_GAMES} parties.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
+    } else if (axis.key === "bank") {
+      const target = Math.max(THRESHOLDS.bankLow, Math.round((axis.value * 0.8) / 50) * 50);
+      const n = weekFacts.filter((f) => f.averageBank !== null && f.averageBank <= target).length;
+      goals.push({ key: "bank", title: `Moins de ${target} ressources en réserve`, detail: `En moyenne après 5 min, dans ${GOAL_GAMES} parties. Ta moyenne : ${axis.display}.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
+    } else if (axis.key === "trade") {
+      const n = weekFacts.filter((f) => f.kills > f.losses).length;
+      goals.push({ key: "trade", title: "Gagner tes combats", detail: `Plus d'unités tuées que perdues, dans ${GOAL_GAMES} parties.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
+    }
+  }
+
+  if (challenge) {
+    goals.push({
+      key: "civ",
+      title: `${challenge.next} parties en ${challenge.civilization}`,
+      detail: `Défi de civilisation, palier suivant après ${challenge.previous || "le début"}.`,
+      target: challenge.next,
+      progress: Math.min(challenge.games, challenge.next),
+      done: challenge.games >= challenge.next,
+    });
+  }
+  const volume = 10;
+  if (goals.length < 3)
+    goals.push({ key: "volume", title: `${volume} parties cette semaine`, detail: "La régularité fait progresser plus vite que les grosses sessions.", target: volume, progress: Math.min(week.length, volume), done: week.length >= volume });
+  return goals.slice(0, 3);
+}
+
+const MILESTONES = [10, 15, 25, 50, 100];
+
+/** Next milestone (10, 15, 25…) for the most played civilization. */
+export function civChallenge(history: AccountGame[]): CivChallenge | null {
+  const counts = new Map<string, number>();
+  for (const g of history) if (g.me) counts.set(g.me.civilization, (counts.get(g.me.civilization) ?? 0) + 1);
+  const top = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
+  if (!top) return null;
+  const next = MILESTONES.find((m) => m > top[1]);
+  if (!next) return null;
+  const previous = [...MILESTONES].reverse().find((m) => m <= top[1]) ?? 0;
+  return { civilization: top[0], games: top[1], next, previous };
+}
+
+/** Streaks over the history, newest game first. */
+export function streaks(history: AccountGame[]): Streaks {
+  const results = history.map((g) => g.me?.result).filter((r): r is "win" | "loss" => r === "win" || r === "loss");
+  let current = 0;
+  for (const r of results) {
+    if (r !== results[0]) break;
+    current++;
+  }
+  let bestWin = 0;
+  let run = 0;
+  for (const r of results) {
+    run = r === "win" ? run + 1 : 0;
+    bestWin = Math.max(bestWin, run);
+  }
+  return { current, currentKind: results[0] ?? null, bestWin };
+}
+
+/** One encouraging sentence from the coach, picked by rules. */
+export function coachLine(a: Assessment, s: Streaks, goals: Goal[]): string {
+  const best = [...a.axes].sort((x, y) => y.score - x.score)[0];
+  const weak = [...a.axes].sort((x, y) => x.score - y.score)[0];
+  const done = goals.filter((g) => g.done).length;
+  if (s.currentKind === "win" && s.current >= 3) return `${s.current} victoires d'affilée : garde le même plan de jeu, il marche.`;
+  if (s.currentKind === "loss" && s.current >= 3) return `${s.current} défaites de suite : fais une pause, puis concentre-toi sur un seul objectif, ${weak ? weak.label.toLowerCase() : "ton ouverture"}.`;
+  if (done === goals.length && goals.length) return "Tous tes objectifs de la semaine sont remplis. Bravo, on monte la barre la semaine prochaine.";
+  if (best && weak && best !== weak) return `Ton point fort : ${best.label.toLowerCase()}. Le plus rentable à travailler : ${weak.label.toLowerCase()}.`;
+  return "Joue quelques parties classées : le bilan se précise à chaque partie.";
+}
