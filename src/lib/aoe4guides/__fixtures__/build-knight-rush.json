@@ -1,0 +1,170 @@
+{
+ "author": "Jitterbug",
+ "authorUid": "4mfaW7DgdRgQMS5ZyGHislRh9tK2",
+ "remixOf": null,
+ "description": "Swaggy Professor Build",
+ "title": "4 Min Knight Rush",
+ "sortTitle": "4 min knight rusha5342a95-74ee-49ae-8c7a-2af384892f50",
+ "steps": [
+  {
+   "type": "age",
+   "age": 1,
+   "gameplan": "",
+   "steps": [
+    {
+     "time": "0:00",
+     "builders": "",
+     "food": "2+",
+     "wood": "",
+     "gold": "1",
+     "stone": "",
+     "description": "<img src=\"/assets/pictures/unit_jin/mounted-villager.webp\" class=\"icon-default\" /> on TC <img src=\"/assets/pictures/resource/deer.webp\" class=\"icon-none\" /> --&gt; 1 <img src=\"/assets/pictures/unit_jin/mounted-villager.webp\" class=\"icon-default\" /> <img src=\"/assets/pictures/ability_jin/ability-siege-repairs.webp\" class=\"icon-none\" /><img src=\"/assets/pictures/building_economy/mining-camp.webp\" class=\"icon-default\" />",
+     "_id": 1793124625598
+    },
+    {
+     "gameplan": "Only make <img src=\"/assets/pictures/unit_worker/villager-china.webp\" class=\"icon-default\"> until you finish <img src=\"https://aoe4guides.com/assets/pictures/age/age_2.webp\" class=\"icon-none\">",
+     "_id": 1793124625600,
+     "description": ""
+    },
+    {
+     "time": "",
+     "villagers": "",
+     "builders": "",
+     "food": "7+",
+     "wood": "",
+     "gold": "1",
+     "stone": "",
+     "description": "",
+     "_id": 1793124625615
+    }
+   ]
+  },
+  {
+   "type": "ageUp",
+   "age": 1,
+   "gameplan": "",
+   "steps": [
+    {
+     "_id": 1793124625616,
+     "description": "",
+     "time": "",
+     "builders": "2",
+     "food": "5+",
+     "gold": "1"
+    },
+    {
+     "time": "",
+     "villagers": "",
+     "builders": "2",
+     "food": "6",
+     "wood": "",
+     "gold": "1+",
+     "stone": "",
+     "description": "",
+     "_id": 1793124625618
+    },
+    {
+     "time": "",
+     "villagers": "",
+     "builders": "2",
+     "food": "6+",
+     "wood": "",
+     "gold": "2",
+     "stone": "",
+     "description": "<img src=\"/assets/pictures/resource/rally.webp\" class=\"icon-none\" title=\"Rally\" /><img src=\"/assets/pictures/resource/resource_food.webp\" class=\"icon-none\" title=\"Food\" /> to 11",
+     "_id": 1793124625620
+    },
+    {
+     "gameplan": "<img src=\"/assets/pictures/landmark_jin/great-pasture.webp\" class=\"icon-landmark\"><img src=\"/assets/pictures/unit_jin/mounted-villager.webp\" class=\"icon-default\"> to <img src=\"https://aoe4guides.com/assets/pictures/resource/resource_gold.webp\" class=\"icon-none\">",
+     "_id": 1793124625619,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "type": "age",
+   "age": 2,
+   "gameplan": "",
+   "steps": [
+    {
+     "_id": 1793124625617,
+     "description": "Immediately make 1 <img src=\"/assets/pictures/unit_jin/iron-pagoda.webp\" class=\"icon-military\" />, then 1 <img src=\"/assets/pictures/unit_jin/mohe-tribesman.webp\" class=\"icon-military\" />",
+     "food": "11",
+     "gold": "4",
+     "wood": "+",
+     "time": "3:10"
+    },
+    {
+     "gameplan": "Start making <img src=\"/assets/pictures/unit_jin/mounted-villager.webp\" class=\"icon-default\">",
+     "_id": 1793124625623,
+     "description": ""
+    },
+    {
+     "time": "",
+     "villagers": "",
+     "builders": "",
+     "food": "11",
+     "wood": "+",
+     "gold": "4",
+     "stone": "",
+     "description": "Continue making <img src=\"/assets/pictures/unit_jin/iron-pagoda.webp\" class=\"icon-military\" title=\"Iron Pagoda\" /> and a few <img src=\"/assets/pictures/unit_jin/mohe-tribesman.webp\" class=\"icon-military\" title=\"Mohe Tribesman\" /> to harass",
+     "_id": 1793124625621
+    },
+    {
+     "time": "",
+     "villagers": "",
+     "builders": "",
+     "food": "11",
+     "wood": "5+",
+     "gold": "4",
+     "stone": "",
+     "description": "<img src=\"/assets/pictures/building_technology/blacksmith.webp\" class=\"icon-tech\" title=\"Blacksmith\" /> at some point --&gt; <img src=\"/assets/pictures/technology_military/iron-undermesh.webp\" class=\"icon-tech\" title=\"Iron Undermesh\" />",
+     "_id": 1793124625622
+    }
+   ]
+  }
+ ],
+ "video": "https://www.youtube.com/embed/Z6xq5k8xqJI",
+ "creatorId": "UCwDsz-RDLgt-O5Pw2FucZHA",
+ "creatorName": "Swaggy Professor",
+ "civ": "JIN",
+ "season": "Season 13",
+ "strategy": "Rush",
+ "upvotes": 0,
+ "isDraft": false,
+ "timeCreated": {
+  "_seconds": 1793126596,
+  "_nanoseconds": 419000000
+ },
+ "timeUpdated": {
+  "_seconds": 1793126596,
+  "_nanoseconds": 419000000
+ },
+ "ageTimings": {
+  "feudal": {
+   "t": 190,
+   "e": false
+  }
+ },
+ "id": "rFQKdRKPXyH7nqZqugo7",
+ "scoreAllTime": 4.04305126783455,
+ "likes": 3,
+ "downvotes": 1,
+ "map": "Land",
+ "stepsSince": {
+  "_seconds": 1793126596,
+  "_nanoseconds": 808706000
+ },
+ "duplicateOf": null,
+ "stepsHash": "38e60101e8e963e0c9d5759200f81f33a941afd2",
+ "trendWeights": 3,
+ "remixCredit": 1,
+ "score": 5.1668915276272624,
+ "trend": 174.3688600892455,
+ "trendBase": 920,
+ "trendAt": {
+  "_seconds": 1796340648,
+  "_nanoseconds": 764000000
+ },
+ "views": 582
+}

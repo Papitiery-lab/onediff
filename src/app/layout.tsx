@@ -21,6 +21,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
               Age of Empires IV
             </Link>
+            <Link href="/aoe4/builds" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              Builds
+            </Link>
           </nav>
         </header>
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10">{children}</main>
@@ -29,6 +32,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Données de parties :{" "}
             <a className="underline underline-offset-2" href="https://aoe4world.com">
               aoe4world
+            </a>
+            . Build orders :{" "}
+            <a className="underline underline-offset-2" href="https://aoe4guides.com">
+              aoe4guides.com
             </a>
             . Site non commercial et open source.
           </p>
