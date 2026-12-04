@@ -30,6 +30,7 @@ const CIVS: Record<string, string> = {
 
 const MODES: Record<string, string> = {
   rm_solo: "Classé 1v1",
+  rm_1v1: "Classé 1v1",
   rm_team: "Classé équipe",
   rm_1v1_elo: "Classé 1v1 (Elo)",
   rm_2v2_elo: "Classé 2v2 (Elo)",

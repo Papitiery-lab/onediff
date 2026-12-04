@@ -49,6 +49,9 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
           >
             {player.country?.toUpperCase()} · voir sur aoe4world <ExternalLink className="size-3" />
           </a>
+          <Link href={`/aoe4/comptes?ids=${id}`} className="mt-1 ml-4 inline-flex text-sm text-amber-400 hover:underline">
+            Réunir avec mes autres comptes
+          </Link>
         </div>
       </header>
 
