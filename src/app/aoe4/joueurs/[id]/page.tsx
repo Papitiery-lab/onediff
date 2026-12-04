@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ResultMark } from "@/components/common/result-mark";
 import { AddToMyAccounts } from "@/games/aoe4/components/my-accounts";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -6,7 +7,6 @@ import { ChevronRight, ExternalLink } from "lucide-react";
 import { Aoe4WorldError, getPlayer, getPlayerGames, SUMMARY_PROFILES } from "@/games/aoe4/aoe4world/client";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { civLabel, formatTime, modeLabel } from "@/games/aoe4/aoe4world/labels";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { CountUp } from "@/components/motion/count-up";
@@ -145,12 +145,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
               href={`/aoe4/joueurs/${id}/parties/${g.game_id}`}
               className="group flex flex-wrap items-center gap-x-4 gap-y-1 py-2.5 text-sm"
             >
-              <Badge
-                variant="outline"
-                className={me?.result === "win" ? "border-success/50 text-success" : "border-danger/50 text-danger"}
-              >
-                {me?.result === "win" ? "Victoire" : me?.result === "loss" ? "Défaite" : "?"}
-              </Badge>
+              <ResultMark result={me?.result} />
               <span className="font-medium">{me ? civLabel(me.civilization) : ""}</span>
               <span className="text-muted-foreground">
                 {modeLabel(g.kind)} · {g.map} · {formatTime(g.duration)}

@@ -53,7 +53,7 @@ const axisTone = (a: Axis) => (a.score >= 70 ? "bg-success" : a.score >= 40 ? "b
 
 function GoalCard({ g }: { g: Goal }) {
   return (
-    <Card size="sm" className={g.done ? "ring-success/40" : ""}>
+    <Card size="sm" className={g.done ? "border-success/60" : ""}>
       <CardContent className="space-y-2">
         <div className="flex items-start justify-between gap-3">
           <p className="font-medium">{g.title}</p>
@@ -79,7 +79,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
           Relie tes comptes pour obtenir ton bilan sur tes 10 dernières parties, tes objectifs de la semaine, tes défis de
           civilisation et tes séries.
         </p>
-        <Link href="/compte" className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-medium text-on-brand shadow-hard hover:bg-brand/90">
+        <Link href="/compte" className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-medium text-on-brand btn-press">
           Relier mes comptes
         </Link>
       </div>
@@ -118,7 +118,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
         ]}
       />
 
-      <p className="rounded-lg border border-brand/30 bg-brand/5 px-4 py-3 text-sm">{coachLine(a, s, goals)}</p>
+      <p className="rounded-lg border border-foreground px-4 py-3 text-sm font-medium">{coachLine(a, s, goals)}</p>
 
       <section className="grid gap-3 sm:grid-cols-4">
         {[

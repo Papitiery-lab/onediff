@@ -15,8 +15,8 @@ import { CountUp } from "@/components/motion/count-up";
 import { Reveal } from "@/components/motion/reveal";
 
 const KIND = {
-  strength: { icon: CircleCheck, color: "text-success", ring: "ring-success/40" },
-  weakness: { icon: CircleAlert, color: "text-danger", ring: "ring-danger/40" },
+  strength: { icon: CircleCheck, color: "text-success", ring: "border-success/60" },
+  weakness: { icon: CircleAlert, color: "text-danger", ring: "border-danger/60" },
   info: { icon: Info, color: "text-muted-foreground", ring: "" },
 } as const;
 
