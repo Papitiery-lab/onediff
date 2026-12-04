@@ -1,0 +1,121 @@
+import { cacheLife } from "next/cache";
+
+// Game data (units, buildings, technologies) from https://data.aoe4world.com,
+// generated from the game files by the aoe4world community (MIT licence).
+const BASE = "https://data.aoe4world.com";
+
+export const KINDS = {
+  unites: { file: "units", label: "Unités", one: "unité" },
+  batiments: { file: "buildings", label: "Bâtiments", one: "bâtiment" },
+  technologies: { file: "technologies", label: "Technologies", one: "technologie" },
+} as const;
+export type Kind = keyof typeof KINDS;
+export const isKind = (v: unknown): v is Kind => typeof v === "string" && v in KINDS;
+
+export type Costs = { food: number; wood: number; stone: number; gold: number; oliveoil?: number; total: number; popcap: number; time: number };
+export type Weapon = { name: string; type: string; damage: number; speed: number; range?: { min: number; max: number } };
+export type Armor = { type: string; value: number };
+
+type Raw = {
+  id: string;
+  name: string;
+  civs: string[];
+  unique: boolean;
+  displayClasses?: string[];
+  minAge: number;
+  age: number;
+  icon: string;
+  description?: string;
+  costs?: Costs;
+  producedBy?: string[];
+  hitpoints?: number;
+  weapons?: Weapon[];
+  armor?: Armor[];
+  movement?: { speed: number };
+  sight?: { line?: number };
+  shared?: Record<string, Partial<Raw> & { id: string }>;
+};
+
+export type IndexItem = Pick<Raw, "id" | "name" | "civs" | "unique" | "minAge" | "icon"> & { category?: string };
+
+export type Stage = {
+  id: string;
+  name: string;
+  age: number;
+  icon: string;
+  costs?: Costs;
+  hitpoints?: number;
+  weapons: Weapon[];
+  armor: Armor[];
+};
+
+export type Entry = IndexItem & {
+  description?: string;
+  producedBy: string[];
+  speed?: number;
+  sight?: number;
+  stages: Stage[];
+};
+
+async function raw(kind: Kind): Promise<Raw[]> {
+  // The source files are 1–2 MB; only the trimmed results below are cached.
+  const res = await fetch(`${BASE}/${KINDS[kind].file}/all-optimized.json`, { cache: "no-store" });
+  if (!res.ok) throw new Error(`data.aoe4world ${res.status}`);
+  return ((await res.json()) as { data: Raw[] }).data;
+}
+
+export async function getIndex(kind: Kind): Promise<IndexItem[]> {
+  "use cache";
+  cacheLife("days");
+  return (await raw(kind))
+    .map((r) => ({
+      id: r.id,
+      name: r.name,
+      civs: r.civs,
+      unique: r.unique,
+      minAge: r.minAge,
+      icon: r.icon,
+      category: r.displayClasses?.[0],
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export function toEntry(r: Raw): Entry {
+  const stageIds = Object.keys(r.shared ?? {}).sort();
+  const stages: Stage[] = (stageIds.length ? stageIds : [r.id]).map((sid) => {
+    const s = { ...r, ...(r.shared?.[sid] ?? {}) };
+    return {
+      id: sid,
+      name: s.name,
+      age: s.age ?? r.minAge,
+      icon: s.icon,
+      costs: s.costs,
+      hitpoints: s.hitpoints,
+      weapons: s.weapons ?? [],
+      armor: s.armor ?? [],
+    };
+  });
+  return {
+    id: r.id,
+    name: r.name,
+    civs: r.civs,
+    unique: r.unique,
+    minAge: r.minAge,
+    icon: r.icon,
+    category: r.displayClasses?.[0],
+    description: r.description,
+    producedBy: r.producedBy ?? [],
+    speed: r.movement?.speed,
+    sight: r.sight?.line,
+    stages,
+  };
+}
+
+export async function getEntry(kind: Kind, id: string): Promise<Entry | null> {
+  "use cache";
+  cacheLife("days");
+  const r = (await raw(kind)).find((x) => x.id === id);
+  return r ? toEntry(r) : null;
+}
+
+export const AGE_NAMES = ["", "Âge sombre", "Âge féodal", "Âge des châteaux", "Âge impérial"];

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { searchPlayers } from "@/lib/aoe4world/client";
+import { searchPlayers } from "@/games/aoe4/aoe4world/client";
 import { Card, CardContent } from "@/components/ui/card";
 import { SearchForm } from "../../search-form";
 

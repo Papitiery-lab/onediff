@@ -1,0 +1,148 @@
+{{Infobox AoE4 unit
+|Name = Horseman
+|Image = <gallery>
+AoE4 EarlyHorseman.png|Early
+AoE4 RegularHorseman.png|Regular
+AoE4 VeteranHorseman.png|Veteran
+AoE4 EliteHorseman.png|Elite
+</gallery>
+|Intro = {{4icons}}
+|Type = Light melee cavalry
+|Age = {{4icons|Dark Age}} for [[Mongols (Age of Empires IV)|Mongols]] and [[Golden Horde]]<br />{{4icons|Feudal Age}} for others
+|Food = 100
+|Wood = 20
+|Civilization = [[#Civilizations|See table]]
+|Building = {{4icons|Stable}}<br />{{4icons|War Stable}}<br />{{4icons|Keep}} ([[English]] only)<br />{{4icons|Berkshire Palace}} ([[English]] only)<br />{{4icons|The White Tower}} ([[English]] only)<br />{{4icons|School of Cavalry}}<br />{{4icons|Imperial Hippodrome}}<br />{{4icons|Jiangnan Tower}}<br/>{{4icons|Great Pasture}}
+|Time = 22.5 seconds
+|HP = {{tt|115|110 before patch 15.3.8338, 125 before update 8324, 100 before update 24916}} <small>(Early)</small><br />{{tt|125|155 before update 8324}} <small>(Regular)</small><br />{{tt|155|190 before update 8324}} <small>(Veteran)</small><br />{{tt|180|225 before update 8324}} <small>(Elite)</small>
+|MROF = 1.75 seconds
+|TROF = 2.12 seconds
+|Speed = 1.875 tiles/second
+|Pop = 1
+|UpTo = [[File:AoE4 HorsemanUpgrade.png|22px]] Regular Horseman ([[Mongols (Age of Empires IV)|Mongols]] and [[Golden Horde]] only)<br/ >[[File:AoE4 VeteranHorsemanUpgrade.png|22px]] Veteran Horseman<br/ >[[File:AoE4 EliteHorsemanUpgrade.png|22px]] Elite Horseman
+|MDamage = {{tt|8|7 before update 24916}} <small>(Early)</small><br />9 <small>(Regular)</small><br />11 <small>(Veteran)</small><br />13 <small>(Elite)</small>
+|TDamage = {{4class|Torch Thrower}}
+|MBonus = vs {{4class|ranged}} and {{4class|siege}}{{tt|*|bonus against siege was flat +10 melee before update 12.0.1794, +20 torch before season 2 update}}<br />+{{tt|8|7 before update 24916 (vs ranged only)}}  <small>(Early)</small><br />+9 <small>(Regular)</small><br />+11 <small>(Veteran)</small><br />+13 <small>(Elite)</small>
+|Armor = 0
+|PierceArmor = {{tt|2|1 before update 11.0.782, 0 before update 8324}} <small>(Early)</small><br />{{tt|2|1 before patch 10257}} <small>(Regular)</small><br />{{tt|3|2 before Season Two Update 17718, 1 before patch 10257}} <small>(Veteran)</small><br />{{tt|5|4 before update 12.0.1974, 2 before Season Two Update 17718, 1 before patch 10257}} <small>(Elite)</small>
+|LOS = 6.222 tiles
+|UpCost = {{resources|food = 15|gold = 35}} <small>(Regular)</small> <br />{{resources|food = 100|gold = 250}} <small>(Veteran)</small><br />{{resources|food = 300|gold = 700}} <small>(Elite)</small>
+|UpTime = {{tt|15|30 before Patch 20249}} seconds <small>(Regular)</small><br />60 seconds <small>(Veteran)</small><br />{{tt|60|90 before update 8324}} seconds <small>(Elite)</small>
+|MRange={{tt|0.38|0.29 before update 11.0.782}} tiles}}
+{{Quote|Fast cavalry effective at raiding, flanking, and countering ranged units.|''Age of Empires IV'' description}}
+The '''Horseman''' is a light [[Melee cavalry unit (Age of Empires IV)|melee cavalry unit]] in ''[[Age of Empires IV]]''. It can be trained at the [[Stable (Age of Empires IV)|Stables]] starting in the [[Feudal Age (Age of Empires IV)|Feudal Age]], except for the [[Mongols (Age of Empires IV)|Mongols]] and [[Golden Horde]] who can train them in the [[Dark Age (Age of Empires IV)|Dark Age]].
+
+It is available to all civilizations, except the [[Malians (Age of Empires IV)|Malians]], [[Delhi Sultanate]], [[Ottomans (Age of Empires IV)|Ottomans]], [[Order of the Dragon]], [[House of Lancaster]], [[Tughlaq Dynasty]], and [[Sengoku Daimyo]], who have their own alternatives.
+
+== Civilizations ==
+{{AoE4 Unit Availability
+|Malians = Warrior Scout
+|Ottomans = Sipahi
+|Delhi Sultanate = Ghazi Raider
+|Order of the Dragon = Gilded Horseman
+|House of Lancaster = Hobelar
+|Tughlaq Dynasty = Raider Elephant
+|Sengoku Daimyo = Yari Cavalry
+}}
+
+== Tactics ==
+The Horseman is a light melee cavalry unit with high speed, low attack, and no melee armor. Due to its pierce armor, attack bonus, and relatively cheap cost, its main role is as a cost-effective counter to all ranged units, including ranged cavalry and siege units.
+
+Even with the attack bonus, they do less damage than [[Lancer (Age of Empires IV)|heavy cavalry]], but the latter are much more expensive and are susceptible to [[Crossbowman (Age of Empires IV)|Crossbowmen]]. In the Feudal Age, for civilizations without access to early Knights, Horsemen also function as the primary raiding unit due to their high mobility. They don't have the armor or hit points to survive Town Center fire for very long at this stage, so they are more useful for catching isolated [[Villager (Age of Empires IV)|Villagers]] off guard. They can continue performing this raiding role later in the game as well, but get outclassed by heavy cavalry due to their lower attack and lack of charge attack bonus making it more difficult to hit-and-run, and their lower survivability under defensive building fire.
+
+The Mongols and Golden Horde have access to Horsemen in the Dark Age, making them among the most aggressive civilizations. This enables them to start raiding their opponents in the Dark Age. The Golden Horde train Horsemen in batches. The base cost is {{resources|food = 200|wood = 40}} for two units, which can be improved with [[Stables Reinforcements]] to a batch of three for the same cost.
+
+As a cavalry unit, it is weak to the [[Spearman (Age of Empires IV)|Spearman]] and the [[Camel Rider (Age of Empires IV)|Camel Rider]], both of which receive an attack bonus against cavalry units. Heavy units such as Lancers or [[Man-at-Arms (Age of Empires IV)|Men-at-Arms]] can also overpower the Horseman by brute force, but the Horseman can avoid combat due to its mobility.
+
+In practice, Horsemen are  only a light counter against ranged infantry (in comparison to e.g. the [[Spearman (Age of Empires IV)|Spearman]], which heavily counters [[cavalry]]). This is due to multiple shortcomings of the unit: For one, its small range and large unit size can significantly limit the amount of Horsemen which can attack an archer mass at a time, especially if the enemy uses the terrain to their advantage. Another problem is that while it trades well against ranged units, it does less so against melee infantry units, and even if it wins, it takes a significant amount of time. As such, mixing in just a few melee units into an archer mass, especially Spearmen, makes Horsemen fare significantly worse. So, while melee cavalry can avoid an unfavorable matchup against Spearmen due to their mobility, ranged infantry can avoid an unfavorable matchup against Horsemen using terrain and protection by melee units.
+
+However, Horsemen are still excellent at soaking up damage from ranged units, especially once [[Crossbowman (Age of Empires IV)|Crossbowmen]] begin to appear, and can heavily punish positioning mistakes.
+
+Once population efficiency starts to matter more than cost, the Horseman is usually replaced by [[Lancer (Age of Empires IV)|heavy cavalry]], as its higher base damage makes it less susceptible against melee infantry mixed into an archer mass, and its much higher hit points let it survive longer when under attack, even with Crossbowmen in the enemy army.
+
+== Further statistics ==
+{{S&W
+|S = {{4class|Ranged units}}, [[siege engine]]s
+|W = [[Spearman (Age of Empires IV)|Spearmen]], {{4class|heavy units}} (melee), [[Camel Rider (Age of Empires IV)|Camel Riders]]
+}}
+{{Boosts|Technologies
+|HP = '''Generic'''<br/>{{4icons|Biology}} (+25%)<br />{{4icons|Biology}} '''Improved''' (+35%, {{4icons|Mongols}})<br /><br/>'''Replaces Biology'''<br/>{{4icons|Royal Bloodlines}} (+35%, {{4icons|French}} and {{4icons|Jeanne d'Arc}})<br />{{4icons|Padded Lamellar}} (+25%, {{4icons|Jin Dynasty}})<br />{{4icons|Scale Barding}} (+5% per research tier, up to +30%, {{4icons|MD}})<br/><br/>'''Additional Unique'''<br/>{{4icons|Padded Armor}} (+20, {{4icons|GH}})<br/>{{4icons|Boyar's Fortitude}} (+20, {{4icons|Rus}})
+|Attack = '''{{4icons|Japanese}}'''<br />{{4icons|Tatara}} (+1)<br />{{4icons|Hizukuri}} (+1)<br />{{4icons|Kobuse-gitae}} (+1)<br />{{4icons|Yaki-ire}} (+1)<br/><br/>'''All others except Macedonian Dynasty'''<br />{{4icons|Bloomery}} (+1)<br />{{4icons|Decarbonization}} (+1)<br />{{4icons|Damascus Steel}} (+1)<br/><br/>'''Unique'''<br />{{4icons|Awl Pikes}} (+2, {{4icons|HRE}})<br/>{{4icons|Blade Inlaying}} (+1 per research tier, up to +6, {{4icons|MD}})<br />{{4icons|Additional Torches}} (+3 fire, {{4icons|Mongols}})<br />{{4icons|Additional Torches}} '''Improved''': (+5 fire, {{4icons|Mongols}})
+|Armor = '''All except Macedonian Dynasty'''<br/>{{4icons|Fitted Leatherwork}} (+1 melee)<br />{{4icons|Insulated Helm}} (+1 melee)<br />{{4icons|Master Smiths}} (+1 melee)<br />{{4icons|Iron Undermesh}} (+1 ranged)<br />{{4icons|Wedge Rivets}} (+1 ranged)<br />{{4icons|Angled Surfaces}} (+1 ranged)<br/><br/>'''Unique'''<br />{{4icons|Padded Armor}} (+1 melee/ranged, {{4icons|Golden Horde}})<br />{{4icons|Brigandine}} (+2 melee/ranged, {{4icons|Knights Templar}})<br/>{{4icons|Scale Barding}} (+1 melee and ranged per research tier, up to +6/+6, {{4icons|MD}})
+|Creation = '''{{4icons|GH}}:'''<br/>{{4icons|Increased Supplies}} (+50%)<br/><br/>'''All Others''':<br/>{{4icons|Military Academy}} (+33%); '''Improved''': (+53% {{4icons|Mongols}})
+|Ability = [[File:AoE4 Reinforcement.png|22px]] [[House of Wisdom#Ayyubids|Miltary Wing - Reinforcement]] (Can build Battering Rams, Siege Towers, Springalds, and Mangonels, {{4icons|Ayyubids}})
+|Other = {{4icons|Expilatores}} (+30 gold per villager killed, {{4icons|Byzantines}})<br />{{4icons|Roar of the Dragon}} (Charge attack gains Area of Effect, {{4icons|ZXL}})<br />[[File:Stables Reinforcements AoE4.png|22px]] [[Stables Reinforcements]] (+1 unit batch production, {{4icons|Golden Horde}})
+|ROF = {{4icons|Dali Horses}} (+20%, {{4icons|ZXL}})
+|LOS = {{4icons|Concave Lens}} (+2 tiles, {{4icons|HRE}})
+|Upgrade = {{4icons|Governor of Uch}} (-15%/20%/25%/35% cost per level, {{4icons|TD}})
+}}
+{{Boosts|Aura and ability enhancements
+|HP = [[File:AoE4 AtabegSupervision.png|22px]] [[Atabeg#Ability|Atabeg Supervision]] (+25%, {{4icons|Ayyubids}})<br />[[File:Defensive Aura Edict AoE4.png|22px]] [[Fortified Outpost (Age of Empires IV)#Abilities and influences|Defensive Aura Edict]] (+10%, {{4icons|GH}})<br/>[[File:Fresh Horses AoE4.png|22px]] [[Grassland#Special ability|Fresh Horses]] (+2 per horse, {{4icons|Jin Dynasty}})<br/>[[File:AoE4 InfluenceBuff.png|22px]] {{4icons|Governor of Jalor}} (+20/35/50/65 per level, {{4icons|TD}})
+|Armor = [[File:Kharash Aura.png|22px]] [[Kharash#Ability|Kharash Aura]] (+1 melee/ranged, {{4icons|GH}})<br/>[[File:AoE4 Inspired.png|22px]] [[Inspired Warriors|Inspiration Bonus]] (+1 melee/ranged, {{4icons|HRE}})<br/>[[File:AoE4 DesertOutpost.png|22px]] [[Fortress (Age of Empires IV)#Abilities and influences|Desert Outposts]] (+1 melee/ranged. requires [[Desert Citadels]], {{4icons|Knights Templar}}<br />[[File:AoE4 DefenseArrow.png|22px]] [[Khan (Age of Empires IV)#Ability|Defense Arrow]] (+2 melee and ranged for 5/10/12 seconds, depending on [[Whistling Arrows]], {{4icons|Mongols}})<br />[[File:AoE4 SaintsBlessing.png|22px]] [[Warrior Monk#Ability|Saint's Blessing]] (+1 melee/ranged, {{4icons|Rus}})
+|Regeneration = [[File:AoE4 PilgrimFlask.png|22px]] [[Cistern of the First Hill|Pilgrim Flask]] (25 hp/s for 6 seconds, {{4icons|Byzantines}})<br />[[File:AoE4 Triumph.png|22px]] [[Imperial Hippodrome#Special ability|Triumph]] (+2.5 hp/s while active, {{4icons|Byzantines}})<br />[[File:AoE4 DivineVitality.png|22px]] [[Temple of the Sun#Special ability|Divine Vitality]] (+2 hp/s out of combat, {{4icons|ZXL}})
+|Attack = [[File:AoE4 ImprovedTorch.png|22px]] [[Trapezites|Improved Torch]] (+25% torch attack, requires [[Trapezites]], {{4icons|Byzantines}})<br />[[File:AoE4 Triumph.png|22px]] [[Imperial Hippodrome#Special ability|Triumph]] (+4 while active, {{4icons|Byzantines}})<br />[[File:Khan Warcry AoE4.png|22px]] [[Batu Khan#Ability|Khan Warcry]] (+10%/+20%/+30% depending on charge level, {{4icons|GH}})<br />[[File:AoE4 Inspired.png|22px]] [[Inspired Warriors|Inspiration Bonus]] (+10%, {{4icons|HRE}})<br />[[File:AoE4 Conversion.png|22px]] [[Buddhist Monk|Buddhist Conversion]] (+20% for 20 seconds, {{4icons|Japanese}})<br />[[File:AoE4 UmaBannermanAura.png|22px]] [[Uma Bannerman|Uma Bannerman Aura]] (+15%, {{4icons|Japanese}})<br/>[[File:Horseman Champion Aura AoE4.png|22px]] [[Hippodrome Horseman#Ability|Hippodrome Horseman Aura]] (+2, {{4icons|MD}})<br/> [[File:Scout Champion Aura AoE4.png|22px]] [[Hippodrome Scout#Ability|Hippodrome Scout Aura]] (+25%, {{4icons|MD}})<br />[[File:AoE4 AttackSpeedDrums.png|22px]] [[Kurultai|Kurultai Aura]] (+20%, {{4icons|Mongols}})<br />[[File:AoE4 SaintsBlessing.png|22px]] [[Warrior Monk#Ability|Saint's Blessing]] (+2, or +3 with [[Fervor (Age of Empires IV)|Fervor]], {{4icons|Rus}})<br/>[[File:AoE4 Mosque.png|22px]] [[Healer Elephant#Abilities|Sehwan's Fervor]] (+10%/+15%/+20% for 10 seconds, depending on level of [[Governor of Sehwan]], {{4icons|TD}})<br />[[File:AoE4 DivineCharge.png|22px]] [[Temple of the Sun#Special ability|Divine Charge]] (+20%, {{4icons|ZXL}})
+|ROF = [[File:AoE4 NetworkOfCastles.png|22px]] [[English#Civilization bonuses|Network of Castles]] (+20%, or +30% with [[Network of Citadels]], {{4icons|English}})<br />[[File:AoE4 ValorousInspiration.png|22px]] [[Jeanne d'Arc (hero)#Ability|Valorous Inspiration]] (+35% for 20 seconds, {{4icons|Jeanne d'Arc}})<br/>[[File:Flower Garden Aura.png|22px]] [[Flower Pagoda#Special ability|Flower Pagoda Inspiration]] (+25%, {{4icons|Jin Dynasty}})
+|Speed = [[File:AoE4 SpeedEnhancement.png|22px]] [[Byzantines (Age of Empires IV)#Civilization bonuses|Naval Deployment]] (+50% speed for 12 seconds after unloading from a [[Transport Ship (Age of Empires IV)|Transport Ship]], {{4icons|Byzantines}} and {{4icons|MD}})<br />[[File:AoE4 Triumph.png|22px]] [[Imperial Hippodrome#Special ability|Triumph]] (+10% while active, {{4icons|Byzantines}})<br/>[[File:Glorious Charge Ability AoE4.png|22px]] [[Glorious Charge]] (+50% for 30 seconds, {{4icons|GH}})<br />[[File:AoE4 NehanConversion.png|22px]] [[Nehan|Nehan Conversion]] (+25% for 20 seconds, {{4icons|Japanese}})<br />[[File:AoE4 YamAura.png|22px]] [[Outpost (Age of Empires IV)#Abilities and influences|Yam Aura]] (+15%, {{4icons|Mongols}})<br />[[File:AoE4 ManeuverArrow.png|22px]] [[Khan (Age of Empires IV)#Ability|Maneuver Arrow]] (+33% for 5/10/12 seconds, depending on [[Whistling Arrows]], {{4icons|Mongols}})
+|LOS = [[File:AoE4 SetupCampBuff.png|22px]] [[Scout (Age of Empires IV)#Ability|Set up Camp]] (+30%, {{4icons|English}})
+|Creation = [[File:AoE4 GoldenAgeTier3.png|22px]] [[Ayyubids#Civilization bonuses|Golden Age Tier 3]] (+20%, {{4icons|Ayyubids}})<br />[[File:AoE4 InfluenceBuff.png|22px]] [[File:AoE4 Conscriptio.png|22px]] [[Cistern#Abilities and influence|Conscriptio Influence]] (+20% per Cistern water level, {{4icons|Byzantines}})<br />[[File:AoE4 Supervise.png|22px]] [[Imperial Official#Ability|Supervision]] (+150% for {{4icons|Chinese}}; +150% for {{4icons|ZXL}} or +300% with [[Regional Inspection]])<br/>[[File:AoE4 InfluenceBuff.png|22px]] [[File:Production Speed Edict AoE4.png|22px]] [[Golden Tent#Edicts|Production Speed Edict]] (+15%, {{4icons|GH}})<br />[[File:AoE4 YorishiroBonus.png|22px]] [[Floating Gate#Yorishiro|Yorishiro Bonus]] (+125%, {{4icons|Japanese}})<br/>[[File:Cisterns Favor AoE4.png|22px]] [[Cistern of the First Hill#Special Ability|Cistern's Favor]] (+150%, {{4icons|MD}})
+|Cost = [[File:AoE4 InfluenceBuff.png|22px]] [[Keep (Age of Empires IV)#Abilites and influences|Keep influence]] (-20%, or -25% with [[Enlistment Incentives]], {{4icons|French}})<br />[[File:AoE4 ConsecratedBuilding.png|22px]] [[Jeanne d'Arc (hero)#Ability|Consecrate]] (-25% food, or -25% total with [[Ordinance Company]], {{4icons|Jeanne d'Arc}})
+|Range =  [[File:AoE4 DesertOutpost.png|22px]] [[Fortress (Age of Empires IV)#Abilities and influences|Desert Outposts]] (15% torch range. requires [[Desert Citadels]], {{4icons|Knights Templar}}
+|Upgrade = [[File:Cisterns Favor AoE4.png|22px]] [[Cistern of the First Hill#Special Ability|Cistern's Favor]] (+150% faster, {{4icons|MD}})
+}}
+{{Boosts|Civilization bonuses
+|HP = {{4icons|Chinese}} (+15% in {{4icons|Ming Dynasty}})<br/>{{4icons|Knights Templar}} (+10% with {{4icons|Kingdom of Poland}})
+|Speed = {{4icons|Chinese}} (+15% in {{4icons|Yuan Dynasty}})
+|Creation = {{4icons|English}} (+75% from [[The White Tower]])<br />{{4icons|French}} (+20% with [[School of Cavalry]])<br/>{{4icons|Knights Templar}} (+15% with {{4icons|Kingdom of France}})<br/>{{4icons|Mongols}} (+25%)
+|Cost = {{4icons|ZXL}} (-10% in {{4icons|Yuan Dynasty}})
+|Ability = {{4icons|Byzantines}} (Gain Pilgrim Flask ability with [[Cistern of the First Hill]])
+|Other = {{4icons|English}} (Can be created at [[Keep (Age of Empires IV)|Keeps]])<br />{{4icons|Mongols}} (Available in Dark Age)
+|Attack = {{4icons|Knights Templar}} (+15% with {{4icons|Principality of Antioch}})<br/>{{4icons|Knights Templar}} (+20% near [[Sacred Site]]s with {{4icons|Kingdom of Castile}})<br/>{{4icons|Knights Templar}} (+50% charge damage with {{4icons|Kingdom of Poland}})
+}}
+
+== Dialogue lines ==
+* [[Abbasid Dynasty]] and [[Ayyubids]]: [[/Abbasid Dynasty dialogue lines]]
+* [[Byzantines (Age of Empires IV)|Byzantines]] and [[Macedonian Dynasty]]: [[/Byzantine dialogue lines]]
+* [[Chinese (Age of Empires IV)|Chinese]] and [[Zhu Xi's Legacy]]: [[/Chinese dialogue lines]]
+* [[English]]: [[/English dialogue lines]]
+* [[French (Age of Empires IV)|French]], [[Knights Templar]] and [[Jeanne d'Arc]]: [[/French dialogue lines]]
+* [[Holy Roman Empire]]: [[/Holy Roman Empire dialogue lines]]
+* [[Japanese (Age of Empires IV)|Japanese]]: [[/Japanese dialogue lines]]
+* [[Mongols (Age of Empires IV)|Mongols]] and [[Golden Horde]]: [[/Mongols dialogue lines]]
+* [[Rus]]: [[/Rus dialogue lines]]
+
+== Changelog ==
+* Originally, all ranks of Horsemen had 0 ranged armor. With [[update 8324]], all ranks have 1 ranged armor. With [[patch 10257]], Regular, Veteran and Elite have 2 ranged armor. With [[Season Two Update 17718]], Veteran and Elite have 3 and 4 ranged armor respectively. With [[update 11.0.782]], Early Horsemen have 2 ranged armor. With [[update 12.0.1974]], Elite Horsemen have 5 ranged armor.
+* Originally, Horsemen had 125/155/190/225 hit points per upgrade level. With update 8324, this was reduced to 100/125/155/180 hit points. With [[update 24916]], Early Horsemen had 110 hit points. With [[patch 15.3.8338]], Early Horsemen have 115 hit points.
+* Originally, the elite upgrade took 90 seconds. With update 8324, it takes 60 seconds.
+* Originally, Horsemen had +10 torch damage vs siege. With [[patch 11009]], it is +20. With Season Two Update 17718, the bonus damage was reverted to +10, but now applies to the Horsemen's melee attack instead of their torch attack. With update 12.0.1974, the bonus now matches their ranged bonus, at +8/+9/+11/+13 per Age.
+* Originally, upgrading Early Horsemen to Regular Horsemen took 30 seconds and cost {{Resources|food = 25|gold = 75}}. With [[patch 20249]], it takes 15 seconds and costs {{Resources|food = 15|gold = 35}}.
+* Originally, Early Horsemen had 7 melee attack. With update 24916, they have 8 melee attack.
+* Originally, Horsemen had 0.29 range. With [[update 11.0.782]], they have 0.38 range.
+
+== Campaign version ==
+Because the original four campaigns have not been rebalanced since the release of the game, Horsemen have the following main differences in those campaigns
+* They cost {{Resources|food = 110|wood = 10}}.
+* They have zero pierce armor, but have 155/195/240/280 hit points per upgrade level.
+* They deal 7/9/11/13 damage per upgrade level with only a +4/+5/+6/+7 (x1.5 base damage multiplier) vs Archers.
+* They deal 12/30/30/30 fire damage with their torch attack per upgrade level every 4.12 seconds.
+* The Regular, Veteran, and Elite upgrades cost {{Resources|food = 50|gold = 150}} / {{Resources|food = 100|gold = 300}} /and {{Resources|food = 200|gold = 600}} respectively, and take 60/60/90 seconds to upgrade respectively.
+
+== Gallery ==
+<gallery>
+AoE4 Horseman.png|The generic Horseman icon
+Abbasid Horsemen.png|Abbasid Dynasty and Ayyubid Horseman line
+AOE4 BYZ HORSEMAN.png|Byzantine and Macedonian Dynasty Horseman line
+Chinese Horsemen.png|Chinese and Zhu Xi's Legacy Horseman line
+English Horsemen.png|English Horseman line
+French Horsemen.png|French and Jeanne d'Arc Horseman line
+HRE Horsemen.png|Holy Roman Empire Horseman line
+Japanesehorsemen.png|Japanese Horseman Line
+KT Horsemen.png|Knights Templar Horseman line
+Mongol Horsemen 2.png|Mongol and Golden Horde Horseman line
+Rus Horsemen.png|Rus Horseman line
+AOE4 VIK HORSEMAN.png|Viking Horseman line
+</gallery>
+
+{{Units List (Age of Empires IV)}}
+[[Category:Melee cavalry]]
+[[Category:Generic units (Age of Empires IV)]]

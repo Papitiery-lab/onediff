@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { parseRichText } from "@/lib/aoe4guides/rich-text";
+import { parseRichText } from "@/games/aoe4/aoe4guides/rich-text";
 
 /** Renders an aoe4guides step description safely (text, line breaks, game icons). */
 export function RichText({ html }: { html?: string }) {

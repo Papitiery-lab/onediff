@@ -1,0 +1,207 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { AGE_NAMES, getEntry, isKind, KINDS, type Costs, type Stage } from "@/games/aoe4/data/catalog";
+import { DATA_CIVS } from "@/games/aoe4/data/civs";
+import { civLabel } from "@/games/aoe4/aoe4world/labels";
+import { getFandomPage } from "@/games/aoe4/fandom/client";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+
+const RES: [keyof Costs, string][] = [
+  ["food", "nourriture"],
+  ["wood", "bois"],
+  ["gold", "or"],
+  ["stone", "pierre"],
+  ["oliveoil", "huile"],
+];
+
+function cost(c?: Costs) {
+  if (!c) return "—";
+  const parts = RES.filter(([k]) => (c[k] ?? 0) > 0).map(([k, l]) => `${c[k]} ${l}`);
+  return parts.length ? parts.join(", ") : "gratuit";
+}
+
+const ARMOR: Record<string, string> = { melee: "mêlée", ranged: "distance", fire: "feu" };
+const WEAPON: Record<string, string> = { melee: "mêlée", ranged: "distance", siege: "siège", fire: "feu" };
+
+function weapons(s: Stage) {
+  if (!s.weapons.length) return "—";
+  return s.weapons
+    .map(
+      (w) =>
+        `${w.damage} (${WEAPON[w.type] ?? w.type})${w.speed ? `, toutes les ${w.speed} s` : ""}${w.range?.max ? `, portée ${w.range.max}` : ""}`,
+    )
+    .join(" ; ");
+}
+
+async function Fiche({ params, searchParams }: { params: Promise<{ kind: string; id: string }>; searchParams: Promise<{ civ?: string }> }) {
+  const { kind, id } = await params;
+  const { civ } = await searchParams;
+  if (!isKind(kind)) notFound();
+  const e = await getEntry(kind, id);
+  if (!e) notFound();
+  const wiki = await getFandomPage(e.name);
+  const showStats = e.stages.some((s) => s.hitpoints || s.weapons.length);
+
+  return (
+    <article className="space-y-6">
+      <header className="space-y-3">
+        <Link href={`/aoe4/encyclopedie?${new URLSearchParams({ ...(kind !== "unites" && { type: kind }), ...(civ && { civ }) })}`} className="text-sm text-muted-foreground hover:text-foreground">
+          ← {KINDS[kind].label}
+        </Link>
+        <div className="flex items-center gap-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={e.icon} alt="" width={64} height={64} className="size-16 rounded-lg" />
+          <div>
+            <h1 className="text-3xl font-semibold tracking-tight">{e.name}</h1>
+            <p className="text-sm text-muted-foreground">
+              {[e.category, e.unique ? "unique" : null, `à partir de l'${AGE_NAMES[e.minAge]?.replace(/^Âge /, "âge ") ?? "âge " + e.minAge}`]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+          </div>
+        </div>
+      </header>
+
+      {(wiki?.intro.length || e.description) && (
+        <section className="max-w-3xl space-y-3 leading-relaxed">
+          {wiki?.intro.length ? wiki.intro.map((p, i) => <p key={i}>{p}</p>) : <p className="whitespace-pre-line">{e.description}</p>}
+        </section>
+      )}
+
+      <section className="grid gap-3 sm:grid-cols-3">
+        {e.stages[0]?.costs && (
+          <Card size="sm">
+            <CardHeader>
+              <p className="text-xs text-muted-foreground">Coût</p>
+              <CardTitle className="text-base">{cost(e.stages[0].costs)}</CardTitle>
+              {e.stages[0].costs.time > 0 && <p className="text-xs text-muted-foreground">{e.stages[0].costs.time} s de production</p>}
+            </CardHeader>
+          </Card>
+        )}
+        {e.speed !== undefined && (
+          <Card size="sm">
+            <CardHeader>
+              <p className="text-xs text-muted-foreground">Vitesse</p>
+              <CardTitle className="text-base tabular-nums">{e.speed}</CardTitle>
+            </CardHeader>
+          </Card>
+        )}
+        {e.producedBy.length > 0 && (
+          <Card size="sm">
+            <CardHeader>
+              <p className="text-xs text-muted-foreground">{kind === "technologies" ? "Recherchée dans" : "Produit par"}</p>
+              <CardTitle className="text-base">{e.producedBy.map((p) => p.replace(/-/g, " ")).join(", ")}</CardTitle>
+            </CardHeader>
+          </Card>
+        )}
+      </section>
+
+      {showStats && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Statistiques par âge</CardTitle>
+          </CardHeader>
+          <CardContent className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Version</TableHead>
+                  <TableHead className="text-right">PV</TableHead>
+                  <TableHead>Attaque</TableHead>
+                  <TableHead>Armure</TableHead>
+                  <TableHead>Coût</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {e.stages.map((s) => (
+                  <TableRow key={s.id}>
+                    <TableCell>
+                      <span className="font-medium">{s.name}</span>
+                      <span className="block text-xs text-muted-foreground">{AGE_NAMES[s.age]}</span>
+                    </TableCell>
+                    <TableCell className="text-right tabular-nums">{s.hitpoints ?? "—"}</TableCell>
+                    <TableCell className="text-sm">{weapons(s)}</TableCell>
+                    <TableCell className="text-sm">
+                      {s.armor.length ? s.armor.map((a) => `${a.value} ${ARMOR[a.type] ?? a.type}`).join(", ") : "—"}
+                    </TableCell>
+                    <TableCell className="text-sm">{cost(s.costs)}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+      )}
+
+      {wiki && wiki.tactics.length > 0 && (
+        <section className="max-w-3xl space-y-2">
+          <h2 className="text-lg font-semibold">Comment l&apos;utiliser</h2>
+          {wiki.tactics.map((p, i) => (
+            <p key={i} className="leading-relaxed text-muted-foreground">
+              {p}
+            </p>
+          ))}
+        </section>
+      )}
+
+      {wiki && wiki.changelog.length > 0 && (
+        <section className="max-w-3xl space-y-2">
+          <h2 className="text-lg font-semibold">Historique des changements</h2>
+          <ul className="space-y-2 border-l border-border pl-4 text-sm leading-relaxed text-muted-foreground">
+            {wiki.changelog.map((c, i) => (
+              <li key={i}>{c}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section className="space-y-2">
+        <h2 className="text-lg font-semibold">Civilisations</h2>
+        <p className="text-sm text-muted-foreground">
+          {e.civs
+            .map((c) => civLabel(DATA_CIVS[c] ?? c))
+            .sort((a, b) => a.localeCompare(b, "fr"))
+            .join(", ")}
+          . Les valeurs peuvent varier selon la civilisation ; celles affichées sont les valeurs de base.
+        </p>
+      </section>
+
+      <footer className="space-y-1 border-t border-border pt-4 text-xs text-muted-foreground">
+        <p>
+          Chiffres :{" "}
+          <a href="https://data.aoe4world.com" className="text-amber-400 hover:underline">
+            data.aoe4world.com
+          </a>{" "}
+          (extraits des fichiers du jeu à chaque patch, licence MIT). Ils font foi en cas d&apos;écart avec le wiki.
+        </p>
+        {wiki ? (
+          <p>
+            Textes et historique (en anglais) : article «{" "}
+            <a href={wiki.url} className="text-amber-400 hover:underline">
+              {wiki.title}
+            </a>{" "}
+            » du wiki Age of Empires sur Fandom
+            {wiki.updatedAt ? `, modifié le ${new Date(wiki.updatedAt).toLocaleDateString("fr-FR", { dateStyle: "long" })}` : ""}, sous
+            licence{" "}
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" className="text-amber-400 hover:underline">
+              CC BY-SA 3.0
+            </a>
+            .
+          </p>
+        ) : (
+          <p>Texte du jeu, en anglais. Aucun article du wiki Fandom trouvé pour cette fiche.</p>
+        )}
+      </footer>
+    </article>
+  );
+}
+
+export default function FichePage({ params, searchParams }: PageProps<"/aoe4/encyclopedie/[kind]/[id]">) {
+  return (
+    <Suspense fallback={<p className="text-muted-foreground">Chargement…</p>}>
+      <Fiche params={params} searchParams={searchParams as Promise<{ civ?: string }>} />
+    </Suspense>
+  );
+}

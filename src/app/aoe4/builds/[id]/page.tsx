@@ -2,11 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ExternalLink } from "lucide-react";
-import { buildUrl, getBuild, type Aoe4GuidesError } from "@/lib/aoe4guides/client";
-import { AGES, civCodeLabel, mapLabel, strategyLabel } from "@/lib/aoe4guides/civs";
-import { formatSeconds } from "@/lib/aoe4guides/rich-text";
-import type { BuildSection, BuildStepDetail } from "@/lib/aoe4guides/types";
-import { RichText, SourceCredit } from "@/components/aoe4guides/rich-text";
+import { buildUrl, getBuild, type Aoe4GuidesError } from "@/games/aoe4/aoe4guides/client";
+import { AGES, civCodeLabel, mapLabel, strategyLabel } from "@/games/aoe4/aoe4guides/civs";
+import { formatSeconds } from "@/games/aoe4/aoe4guides/rich-text";
+import type { BuildSection, BuildStepDetail } from "@/games/aoe4/aoe4guides/types";
+import { RichText, SourceCredit } from "@/games/aoe4/components/rich-text";
 import { Card, CardContent } from "@/components/ui/card";
 
 function sectionTitle(s: BuildSection) {

@@ -2,21 +2,27 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ChevronRight, ExternalLink } from "lucide-react";
-import { Aoe4WorldError, getPlayer, getPlayerGames } from "@/lib/aoe4world/client";
-import { civLabel, formatTime, modeLabel } from "@/lib/aoe4world/labels";
+import { Aoe4WorldError, getPlayer, getPlayerGames, SUMMARY_PROFILES } from "@/games/aoe4/aoe4world/client";
+import { FilterLinks, withParams } from "@/components/common/filter-links";
+import { civLabel, formatTime, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { CountUp } from "@/components/motion/count-up";
 import { Reveal } from "@/components/motion/reveal";
 
-async function Profile({ params }: { params: Promise<{ id: string }> }) {
+type Search = { mode?: string; page?: string };
+
+async function Profile({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<Search> }) {
   const id = Number((await params).id);
   if (!Number.isInteger(id)) notFound();
+  const sp = await searchParams;
+  const filter = sp.mode && /^(rm|qm)_\w+$/.test(sp.mode) ? sp.mode : undefined;
+  const page = Math.min(Math.max(Number(sp.page) || 1, 1), 50);
 
   let player, games;
   try {
-    [player, games] = await Promise.all([getPlayer(id), getPlayerGames(id, 20)]);
+    [player, games] = await Promise.all([getPlayer(id), getPlayerGames(id, { limit: 20, page, leaderboard: filter })]);
   } catch (e) {
     if (e instanceof Aoe4WorldError && e.status === 404) notFound();
     throw e;
@@ -28,6 +34,8 @@ async function Profile({ params }: { params: Promise<{ id: string }> }) {
   const main = modes[0];
 
   const recent = games.games.map((g) => ({ g, me: g.teams.flat().find((t) => t.player.profile_id === id)?.player }));
+  const path = `/aoe4/joueurs/${id}`;
+  const canAnalyze = SUMMARY_PROFILES.has(id);
   const wins = recent.filter((r) => r.me?.result === "win").length;
 
   return (
@@ -114,9 +122,19 @@ async function Profile({ params }: { params: Promise<{ id: string }> }) {
 
       <Card data-reveal>
         <CardHeader>
-          <CardTitle>Dernières parties</CardTitle>
+          <CardTitle>Historique des parties</CardTitle>
         </CardHeader>
-        <CardContent className="divide-y divide-border">
+        <CardContent className="space-y-3">
+          <FilterLinks
+            label="Mode de jeu"
+            current={filter ?? "all"}
+            items={[
+              { value: "all", label: "Tous les modes", href: path },
+              ...modes.map(([key]) => ({ value: key, label: modeLabel(key), href: withParams(path, {}, { mode: key }) })),
+            ]}
+          />
+          {recent.length === 0 && <p className="py-4 text-sm text-muted-foreground">Aucune partie pour ce mode.</p>}
+          <div className="divide-y divide-border">
           {recent.map(({ g, me }) => (
             <Link
               key={g.game_id}
@@ -135,20 +153,38 @@ async function Profile({ params }: { params: Promise<{ id: string }> }) {
               </span>
               <span className="text-muted-foreground">{new Date(g.started_at).toLocaleDateString("fr-FR")}</span>
               <span className="ml-auto inline-flex items-center gap-1 text-amber-400 opacity-70 transition-opacity group-hover:opacity-100">
-                Analyser <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                {canAnalyze ? "Analyser" : "Détails"} <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" />
               </span>
             </Link>
           ))}
+          </div>
+          <nav aria-label="Pages" className="flex items-center justify-between pt-2 text-sm">
+            {page > 1 ? (
+              <Link className="text-amber-400 hover:underline" href={withParams(path, { mode: filter }, { page: String(page - 1) })}>
+                ← Plus récentes
+              </Link>
+            ) : (
+              <span />
+            )}
+            <span className="text-muted-foreground">Page {page}</span>
+            {recent.length === 20 ? (
+              <Link className="text-amber-400 hover:underline" href={withParams(path, { mode: filter }, { page: String(page + 1) })}>
+                Plus anciennes →
+              </Link>
+            ) : (
+              <span />
+            )}
+          </nav>
         </CardContent>
       </Card>
     </Reveal>
   );
 }
 
-export default function PlayerPage({ params }: PageProps<"/aoe4/joueurs/[id]">) {
+export default function PlayerPage({ params, searchParams }: PageProps<"/aoe4/joueurs/[id]">) {
   return (
     <Suspense fallback={<p className="text-muted-foreground">Chargement du profil…</p>}>
-      <Profile params={params} />
+      <Profile params={params} searchParams={searchParams as Promise<Search>} />
     </Suspense>
   );
 }

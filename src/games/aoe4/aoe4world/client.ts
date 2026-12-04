@@ -1,0 +1,130 @@
+import { cacheLife } from "next/cache";
+import type {
+  CivStats,
+  Game,
+  GameSummary,
+  GamesPage,
+  LeaderboardPage,
+  MapCivStats,
+  MapStats,
+  Player,
+  PlayerSearchResult,
+} from "./types";
+
+const BASE = "https://aoe4world.com";
+
+// aoe4world asks clients to name themselves and give a contact in the User-Agent.
+const USER_AGENT =
+  process.env.AOE4WORLD_USER_AGENT ?? "ReplayLab/0.1 (+https://github.com/Papitiery-lab/replay-lab)";
+
+export class Aoe4WorldError extends Error {
+  constructor(
+    public status: number,
+    url: string,
+  ) {
+    super(`aoe4world ${status} on ${url}`);
+  }
+}
+
+async function getJson<T>(path: string): Promise<T> {
+  const url = `${BASE}${path}`;
+  const res = await fetch(url, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
+  if (!res.ok) throw new Aoe4WorldError(res.status, url);
+  return (await res.json()) as T;
+}
+
+export async function searchPlayers(query: string): Promise<PlayerSearchResult> {
+  "use cache";
+  cacheLife("minutes");
+  return getJson(`/api/v0/players/search?query=${encodeURIComponent(query)}`);
+}
+
+export async function getPlayer(profileId: number): Promise<Player> {
+  "use cache";
+  cacheLife("minutes");
+  return getJson(`/api/v0/players/${profileId}`);
+}
+
+export async function getPlayerGames(
+  profileId: number,
+  { limit = 20, page = 1, leaderboard }: { limit?: number; page?: number; leaderboard?: string } = {},
+): Promise<GamesPage> {
+  "use cache";
+  cacheLife("minutes");
+  const q = new URLSearchParams({ limit: String(limit), page: String(page) });
+  if (leaderboard) q.set("leaderboard", leaderboard);
+  return getJson(`/api/v0/players/${profileId}/games?${q}`);
+}
+
+export async function getLeaderboard(
+  leaderboard: string,
+  { page = 1, query, country }: { page?: number; query?: string; country?: string } = {},
+): Promise<LeaderboardPage> {
+  "use cache";
+  cacheLife("minutes");
+  const q = new URLSearchParams({ page: String(page) });
+  if (query) q.set("query", query);
+  if (country) q.set("country", country);
+  return getJson(`/api/v0/leaderboards/${leaderboard}?${q}`);
+}
+
+/** Filters accepted by the stats endpoints (see stats.ts for allowed values). */
+export type StatsFilter = { rating?: string; rank_level?: string };
+
+const statsQuery = (f: StatsFilter) => {
+  const q = new URLSearchParams();
+  if (f.rating) q.set("rating", f.rating);
+  if (f.rank_level) q.set("rank_level", f.rank_level);
+  const s = q.toString();
+  return s ? `?${s}` : "";
+};
+
+// Aggregated stats move slowly: cache them for hours to keep the load on aoe4world low.
+export async function getCivStats(leaderboard: string, f: StatsFilter = {}): Promise<CivStats> {
+  "use cache";
+  cacheLife("hours");
+  return getJson(`/api/v0/stats/${leaderboard}/civilizations${statsQuery(f)}`);
+}
+
+export async function getMapStats(leaderboard: string, f: StatsFilter = {}): Promise<MapStats> {
+  "use cache";
+  cacheLife("hours");
+  return getJson(`/api/v0/stats/${leaderboard}/maps${statsQuery(f)}`);
+}
+
+export async function getMapCivStats(leaderboard: string, mapId: number, f: StatsFilter = {}): Promise<MapCivStats> {
+  "use cache";
+  cacheLife("hours");
+  return getJson(`/api/v0/stats/${leaderboard}/maps/${mapId}${statsQuery(f)}`);
+}
+
+export async function getGame(profileId: number, gameId: number): Promise<Game> {
+  "use cache";
+  cacheLife("days");
+  return getJson(`/api/v0/players/${profileId}/games/${gameId}`);
+}
+
+/**
+ * Detailed game summary (age-ups, build order, resources every 20 s, kills, APM).
+ *
+ * WARNING: this is the route the aoe4world website uses for its own game pages,
+ * not part of the documented API. Ask aoe4world for permission before relying on
+ * it in production. A finished game never changes, so it is cached for days.
+ */
+/**
+ * Profiles allowed to use the detailed game summary until aoe4world agrees to
+ * wider use (comma-separated profile ids, default: the project owner's profile).
+ */
+export const SUMMARY_PROFILES = new Set(
+  (process.env.AOE4WORLD_SUMMARY_PROFILES ?? "8916202")
+    .split(",")
+    .map((s) => Number(s.trim()))
+    .filter(Number.isInteger),
+);
+
+export async function getGameSummary(profileId: number, gameId: number): Promise<GameSummary> {
+  "use cache";
+  cacheLife("days");
+  return getJson(`/players/${profileId}/games/${gameId}/summary?camelize=true`);
+}
+

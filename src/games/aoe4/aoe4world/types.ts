@@ -51,7 +51,51 @@ export type Game = {
   teams: { player: GamePlayer }[][];
 };
 
-export type GamesPage = { games: Game[] };
+export type GamesPage = { games: Game[]; total_count?: number; page?: number; per_page?: number; offset?: number };
+
+export type LeaderboardPlayer = {
+  name: string;
+  profile_id: number;
+  country?: string | null;
+  rating: number;
+  max_rating?: number;
+  rank: number;
+  rank_level?: string | null;
+  streak?: number;
+  games_count: number;
+  wins_count: number;
+  losses_count: number;
+  win_rate: number;
+  last_game_at?: string;
+  twitch_is_live?: boolean;
+  twitch_url?: string | null;
+};
+
+export type LeaderboardPage = {
+  key: string;
+  name: string;
+  season?: number;
+  total_count: number;
+  page: number;
+  per_page: number;
+  count: number;
+  next_page?: number | null;
+  players: LeaderboardPlayer[];
+};
+
+export type CivStat = {
+  civilization: string;
+  win_rate: number;
+  pick_rate?: number;
+  games_count: number;
+  duration_median?: number;
+};
+
+export type CivStats = { leaderboard: string; rating: string | null; rank_level: string | null; patch: string; data: CivStat[] };
+
+export type MapStat = { map_id: number; map: string; games_count: number; duration_median?: number; highest_win_rate_civilization?: string };
+export type MapStats = { leaderboard: string; patch: string; data: MapStat[] };
+export type MapCivStats = CivStats & { map_id: number; map: string };
 
 // Game summary (undocumented route of aoe4world.com, see client.ts).
 export type BuildOrderItem = {
