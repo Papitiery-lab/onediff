@@ -24,7 +24,7 @@ export function Opportunities({ report }: { report: GameReport }) {
       ) : (
         <div className="grid gap-3 sm:grid-cols-2">
           {report.opportunities.map((o) => (
-            <Card key={`${o.opponent}-${o.title}`} data-reveal size="sm" className="ring-brand/40">
+            <Card key={`${o.opponent}-${o.title}`} data-reveal size="sm" className="border-brand-text/50">
               <CardContent className="flex gap-3">
                 <Crosshair className="mt-0.5 size-5 shrink-0 text-brand-text" />
                 <div className="min-w-0">
@@ -108,7 +108,7 @@ const KIND_COLOR = { strength: "text-success", weakness: "text-danger", info: "t
 
 function PlayerDetails({ p, open }: { p: PlayerReport; open: boolean }) {
   return (
-    <details data-reveal open={open} className="group rounded-xl border border-border bg-card">
+    <details data-reveal open={open} className="group rounded-lg border border-border">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 [&::-webkit-details-marker]:hidden">
         <span className="min-w-0">
           <span className="font-medium">{p.player.name}</span>{" "}

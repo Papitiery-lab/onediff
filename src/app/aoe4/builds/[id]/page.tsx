@@ -106,7 +106,7 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
       </header>
 
       {timings.length > 0 && (
-        <dl className="flex flex-wrap divide-x divide-border overflow-hidden rounded-xl border border-border bg-card">
+        <dl className="flex flex-wrap divide-x divide-border overflow-hidden rounded-lg border border-border">
           {timings.map(([label, v]) => (
             <div key={label} className="flex-1 px-5 py-4">
               <dt className="text-xs text-muted-foreground">{label}</dt>

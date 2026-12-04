@@ -28,7 +28,7 @@ function SteamButton({ label }: { label: string }) {
   return (
     <a
       href="/connexion/steam"
-      className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand px-4 text-sm font-medium text-on-brand shadow-hard hover:bg-brand/90"
+      className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand px-4 text-sm font-medium text-on-brand btn-press"
     >
       <Plus className="size-4" /> {label}
     </a>
