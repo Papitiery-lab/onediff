@@ -1,0 +1,175 @@
+import Link from "next/link";
+import { Suspense } from "react";
+import { ArrowRight, BadgeCheck, CircleHelp, LogOut, Plus, X } from "lucide-react";
+import { readSession } from "@/core/auth/cookies";
+import { profileIds, secret } from "@/core/auth/session";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { addManualAccount, removeLinkedAccount, signOut } from "./actions";
+
+export const metadata = { title: "Mon compte" };
+
+type Search = { ajout?: string; erreur?: string };
+
+const NOTICES: Record<string, { ok: boolean; text: string }> = {
+  "ajout:steam": { ok: true, text: "Compte Steam relié, avec son profil aoe4world." },
+  "ajout:steam-sans-profil": {
+    ok: false,
+    text: "Compte Steam relié, mais aoe4world ne lui connaît aucun profil Age of Empires IV. Ajoute le profil à la main ci-dessous s'il existe.",
+  },
+  "ajout:manuel": { ok: true, text: "Profil ajouté. Il reste marqué « non vérifié »." },
+  "erreur:config": { ok: false, text: "La connexion n'est pas encore activée sur ce site." },
+  "erreur:session": { ok: false, text: "La connexion a expiré. Recommence depuis cette page." },
+  "erreur:annule": { ok: false, text: "Connexion Steam annulée." },
+  "erreur:steam": { ok: false, text: "Steam n'a pas confirmé la connexion. Réessaie." },
+  "erreur:profil": { ok: false, text: "Profil aoe4world introuvable. Colle le lien de ton profil ou son numéro." },
+};
+
+function SteamButton({ label }: { label: string }) {
+  return (
+    <a
+      href="/connexion/steam"
+      className="inline-flex h-10 items-center gap-2 rounded-md bg-amber-400 px-4 text-sm font-medium text-zinc-950 hover:bg-amber-300"
+    >
+      <Plus className="size-4" /> {label}
+    </a>
+  );
+}
+
+function ManualForm() {
+  return (
+    <form action={addManualAccount} className="flex max-w-xl flex-wrap gap-2 pt-2">
+      <input
+        name="profil"
+        required
+        aria-label="Lien ou numéro du profil aoe4world"
+        placeholder="Profil Xbox ou autre : lien ou numéro aoe4world"
+        className="h-10 min-w-0 flex-1 rounded-md border border-border bg-card px-3 text-base sm:text-sm"
+      />
+      <button className="h-10 rounded-md border border-border px-4 text-sm hover:bg-muted">Ajouter</button>
+    </form>
+  );
+}
+
+async function Account({ searchParams }: { searchParams: Promise<Search> }) {
+  const sp = await searchParams;
+  const notice = sp.ajout ? NOTICES[`ajout:${sp.ajout}`] : sp.erreur ? NOTICES[`erreur:${sp.erreur}`] : undefined;
+  const session = await readSession();
+  const ids = profileIds(session);
+  const empty = session.steam.length === 0 && session.manual.length === 0;
+
+  return (
+    <>
+      {notice && (
+        <p role="status" className={`rounded-md border px-3 py-2 text-sm ${notice.ok ? "border-emerald-500/40 text-emerald-300" : "border-amber-500/40 text-amber-200"}`}>
+          {notice.text}
+        </p>
+      )}
+
+      {!secret() ? (
+        <p className="text-muted-foreground">La connexion arrive bientôt sur ce site.</p>
+      ) : empty ? (
+        <section className="max-w-xl space-y-4">
+          <p className="text-muted-foreground">
+            Connecte-toi avec Steam : le site retrouve ton profil Age of Empires IV tout seul. Tu pourras ensuite relier
+            d&apos;autres comptes Steam, ou un profil Xbox à la main. Steam nous donne seulement l&apos;identifiant de ton
+            compte, jamais ton mot de passe.
+          </p>
+          <SteamButton label="Se connecter avec Steam" />
+          <p className="pt-2 text-sm text-muted-foreground">Tu joues sur Xbox ? Ajoute ton profil aoe4world :</p>
+          <ManualForm />
+        </section>
+      ) : (
+        <>
+          <Card>
+            <CardHeader>
+              <CardTitle>Mes comptes de jeu</CardTitle>
+            </CardHeader>
+            <CardContent className="divide-y divide-border">
+              {session.steam.map((a) => (
+                <div key={a.steamId} className="flex items-center gap-3 py-2.5">
+                  {a.avatar ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={a.avatar} alt="" width={32} height={32} className="size-8 rounded" />
+                  ) : (
+                    <span className="size-8 rounded bg-muted" />
+                  )}
+                  <div className="min-w-0 flex-1">
+                    {a.profileId ? (
+                      <Link href={`/aoe4/joueurs/${a.profileId}`} className="font-medium hover:text-amber-400">
+                        {a.name}
+                      </Link>
+                    ) : (
+                      <span className="font-medium">{a.name}</span>
+                    )}
+                    <span className="flex items-center gap-1 text-xs text-emerald-400">
+                      <BadgeCheck className="size-3.5" /> Vérifié par Steam
+                      {!a.profileId && <span className="text-muted-foreground"> · aucun profil AoE IV</span>}
+                    </span>
+                  </div>
+                  <form action={removeLinkedAccount}>
+                    <input type="hidden" name="steamId" value={a.steamId} />
+                    <button aria-label={`Retirer ${a.name}`} className="rounded p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground">
+                      <X className="size-4" />
+                    </button>
+                  </form>
+                </div>
+              ))}
+              {session.manual.map((m) => (
+                <div key={m.profileId} className="flex items-center gap-3 py-2.5">
+                  <span className="size-8 rounded bg-muted" />
+                  <div className="min-w-0 flex-1">
+                    <Link href={`/aoe4/joueurs/${m.profileId}`} className="font-medium hover:text-amber-400">
+                      {m.name}
+                    </Link>
+                    <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                      <CircleHelp className="size-3.5" /> Non vérifié (ajouté à la main)
+                    </span>
+                  </div>
+                  <form action={removeLinkedAccount}>
+                    <input type="hidden" name="profileId" value={m.profileId} />
+                    <button aria-label={`Retirer ${m.name}`} className="rounded p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground">
+                      <X className="size-4" />
+                    </button>
+                  </form>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+
+          {ids.length > 0 && (
+            <Link href={`/aoe4/comptes?ids=${ids.join(",")}`} className="inline-flex items-center gap-1 text-amber-400 hover:underline">
+              Voir mes statistiques cumulées <ArrowRight className="size-4" />
+            </Link>
+          )}
+
+          <section className="space-y-3">
+            <h2 className="text-lg font-semibold">Ajouter un compte</h2>
+            <p className="max-w-xl text-sm text-muted-foreground">
+              Pour un autre compte Steam, déconnecte-toi d&apos;abord de Steam sur la page qui s&apos;ouvre, puis connecte-toi
+              avec l&apos;autre compte.
+            </p>
+            <SteamButton label="Relier un autre compte Steam" />
+            <ManualForm />
+          </section>
+
+          <form action={signOut}>
+            <button className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+              <LogOut className="size-4" /> Se déconnecter et oublier ces comptes sur ce navigateur
+            </button>
+          </form>
+        </>
+      )}
+    </>
+  );
+}
+
+export default function AccountPage({ searchParams }: PageProps<"/compte">) {
+  return (
+    <section className="space-y-6">
+      <h1 className="text-4xl font-semibold tracking-tight">Mon compte</h1>
+      <Suspense fallback={<p className="text-muted-foreground">Chargement…</p>}>
+        <Account searchParams={searchParams as Promise<Search>} />
+      </Suspense>
+    </section>
+  );
+}
