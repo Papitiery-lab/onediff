@@ -1,0 +1,182 @@
+import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
+import { computeFacts, findings, THRESHOLDS, type Finding, type GameFacts } from "./aoe4";
+
+/**
+ * Whole-game analysis: every player (self, teammates, opponents), from 1v1 to 4v4.
+ * Built on the same measured facts as the single-player analysis.
+ */
+
+export type UnitLine = { key: string; label: string; produced: number; lost: number };
+export type Step = { at: number; type: string; label: string };
+
+export type PlayerReport = {
+  player: SummaryPlayer;
+  profileId: number;
+  team: number;
+  facts: GameFacts;
+  findings: Finding[];
+  units: UnitLine[];
+  buildOrder: Step[];
+  gathered: number;
+  /** Share of the team's gathered resources, 0 to 1. */
+  ecoShare: number;
+  /** Share of the team's kills, 0 to 1. */
+  killShare: number;
+};
+
+export type Opportunity = { opponent: string; title: string; detail: string };
+
+export type GameReport = {
+  me: PlayerReport | null;
+  teams: PlayerReport[][];
+  /** Mistakes of the opposing team that could be punished, from the viewer's side. */
+  opportunities: Opportunity[];
+};
+
+const mmss = (s: number) => `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, "0")}`;
+
+// Civilization suffixes used by data.aoe4world icons, e.g. "kirkman_sco".
+const CIV_SUFFIX = /_(ab|ay|by|ch|de|en|fr|gol|hl|hr|ja|je|jin|kt|ma|mac|mo|od|ot|ru|sco|sen|tug|vik|zx)$/;
+
+/** "horse_archer_grassland_3" → "horse_archer"; "age2_great_pasture" → "great_pasture". */
+export function itemKey(icon: string): string {
+  return (icon.split("/").pop() ?? icon)
+    .replace(/^age\d_/, "")
+    .replace(/_grassland/, "")
+    .replace(/_\d+$/, "")
+    .replace(CIV_SUFFIX, "");
+}
+
+export function itemLabel(key: string): string {
+  const s = key.replace(/_/g, " ");
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+const AGES: Record<number, string> = { 2: "Âge féodal", 3: "Âge des châteaux", 4: "Âge impérial" };
+
+const isVillager = (key: string) => /^(mounted_)?villager$/.test(key);
+
+/** Units produced and lost by type, most produced first. Villagers last. */
+export function unitLines(player: SummaryPlayer): UnitLine[] {
+  const byKey = new Map<string, UnitLine>();
+  for (const b of player.buildOrder) {
+    if (b.type !== "Unit") continue;
+    const key = itemKey(b.icon);
+    const line = byKey.get(key) ?? { key, label: itemLabel(key), produced: 0, lost: 0 };
+    // Starting units (t=0) are not production.
+    line.produced += b.finished.filter((t) => t > 0).length;
+    line.lost += b.destroyed.length;
+    byKey.set(key, line);
+  }
+  return [...byKey.values()]
+    .filter((l) => l.produced > 0 || l.lost > 0)
+    .sort((a, b) => Number(isVillager(a.key)) - Number(isVillager(b.key)) || b.produced - a.produced || b.lost - a.lost);
+}
+
+/** First time each building, unit type, technology and age appears, villagers left out. */
+export function buildSteps(player: SummaryPlayer, limit = 30): Step[] {
+  const steps: Step[] = [];
+  const seen = new Set<string>();
+  for (const b of player.buildOrder) {
+    if (b.type === "Animal") continue;
+    const key = itemKey(b.icon);
+    if (isVillager(key)) continue;
+    const at = Math.min(...[...b.finished, ...b.constructed].filter((t) => t > 0));
+    if (!Number.isFinite(at)) continue;
+    const label = b.type === "Age" ? (AGES[Number(b.icon.match(/(\d)$/)?.[1])] ?? "Nouvel âge") : itemLabel(key);
+    const id = `${b.type}:${label}`;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    steps.push({ at, type: b.type, label });
+  }
+  return steps.sort((a, b) => a.at - b.at).slice(0, limit);
+}
+
+const total = (r: Record<string, number>) => r.total ?? Object.values(r).reduce((s, v) => s + (v || 0), 0);
+
+export function opportunities(mine: PlayerReport[], theirs: PlayerReport[]): Opportunity[] {
+  const out: Opportunity[] = [];
+  const myFeudal = mine.map((p) => p.facts.feudalAt).filter((t): t is number => t !== null);
+  const myCastle = mine.map((p) => p.facts.castleAt).filter((t): t is number => t !== null);
+  const fastest = (ts: number[]) => (ts.length ? Math.min(...ts) : null);
+
+  for (const o of theirs) {
+    const name = o.player.name;
+    const f = o.facts;
+    const gap = f.longestVillagerGap;
+    if (gap && gap.to - gap.from > THRESHOLDS.villagerGap)
+      out.push({
+        opponent: name,
+        title: "Production de villageois coupée",
+        detail: `Aucun villageois entre ${mmss(gap.from)} et ${mmss(gap.to)} : son économie stagnait.`,
+      });
+    const myF = fastest(myFeudal);
+    if (f.feudalAt !== null && myF !== null && f.feudalAt - myF >= 60)
+      out.push({
+        opponent: name,
+        title: "Féodal en retard",
+        detail: `Féodal à ${mmss(f.feudalAt)}, ${mmss(f.feudalAt - myF)} après ton équipe : une fenêtre pour attaquer.`,
+      });
+    const myC = fastest(myCastle);
+    if (myC !== null && (f.castleAt === null ? true : f.castleAt - myC >= 90) && (f.castleAt ?? Infinity) > myC)
+      out.push({
+        opponent: name,
+        title: "Château en retard",
+        detail:
+          f.castleAt === null
+            ? `Jamais passé en Château alors que ton équipe y était à ${mmss(myC)}.`
+            : `Château à ${mmss(f.castleAt)}, ${mmss(f.castleAt - myC)} après ton équipe.`,
+      });
+    if (f.averageBank !== null && f.averageBank > THRESHOLDS.bankHigh)
+      out.push({
+        opponent: name,
+        title: "Ressources non dépensées",
+        detail: `${f.averageBank} ressources en réserve en moyenne après 5 min : son armée était plus petite que son économie.`,
+      });
+    const worst = o.units.filter((u) => !isVillager(u.key) && u.lost >= 3).sort((a, b) => b.lost - a.lost)[0];
+    if (worst && worst.lost >= worst.produced / 2)
+      out.push({
+        opponent: name,
+        title: `Unité qui ne passe pas : ${worst.label}`,
+        detail: `${worst.lost} perdues sur ${worst.produced} produites.`,
+      });
+  }
+  return out;
+}
+
+export function analyzeWholeGame(summary: GameSummary, profileId: number): GameReport {
+  const reports = summary.players.map((player) => {
+    const facts = computeFacts(player);
+    return {
+      player,
+      profileId: Number(player.profileId),
+      team: Number(player.team),
+      facts,
+      findings: findings(facts),
+      units: unitLines(player),
+      buildOrder: buildSteps(player),
+      gathered: total(player.totalResourcesGathered ?? {}),
+      ecoShare: 0,
+      killShare: 0,
+    } satisfies PlayerReport;
+  });
+
+  const teamIds = [...new Set(reports.map((r) => r.team))];
+  const me = reports.find((r) => r.profileId === profileId) ?? null;
+  // The viewer's team first.
+  if (me) teamIds.sort((a, b) => Number(b === me.team) - Number(a === me.team));
+  const teams = teamIds.map((id) => reports.filter((r) => r.team === id));
+
+  for (const team of teams) {
+    const eco = team.reduce((s, r) => s + r.gathered, 0);
+    const kills = team.reduce((s, r) => s + r.facts.kills, 0);
+    for (const r of team) {
+      r.ecoShare = eco ? r.gathered / eco : 0;
+      r.killShare = kills ? r.facts.kills / kills : 0;
+    }
+  }
+
+  const mine = me ? teams.find((t) => t[0]?.team === me.team) ?? [] : [];
+  const theirs = me ? reports.filter((r) => r.team !== me.team) : [];
+  return { me, teams, opportunities: me ? opportunities(mine, theirs) : [] };
+}
