@@ -1,11 +1,14 @@
 import { cacheLife } from "next/cache";
+import { DATA_CIVS } from "./civs";
+import { dataKey, iconKey } from "./names";
 
 /**
  * Counter matrix for Age of Empires IV land units, from the game data published by
  * https://data.aoe4world.com (units/all-unified.json).
  *
  * Unit keys follow itemKey() in analysis/game.ts: the data.aoe4world id with "-" → "_"
- * ("man-at-arms" → "man_at_arms"), no age or civilization suffix.
+ * ("man-at-arms" → "man_at_arms"), no age or civilization suffix. Icon keys that differ from
+ * the data id ("volva", "horse_archer" for the Jin) go through the names dictionary (names.ts).
  *
  * Model (simple and explainable, not a fight simulator):
  * - damage per hit = weapon damage + bonus damage against the target's classes − the target's
@@ -71,26 +74,10 @@ export type CounterSuggestion = {
   against: CounterMatch[];
 };
 
-// Keys from buildOrder icons that differ from the data.aoe4world id.
-const ALIASES: Record<string, string> = { volva: "volur", ghillie: "scout" };
-// Same, for one civilization only: the Jin "horse_archer" icon is data.aoe4world's Mohe Tribesman.
-const CIV_ALIASES: Record<string, Record<string, string>> = { jin: { horse_archer: "mohe_tribesman" } };
-
-const SLUG_TO_CODE: Record<string, string> = {
-  abbasid_dynasty: "ab", ayyubids: "ay", byzantines: "by", chinese: "ch", delhi_sultanate: "de",
-  english: "en", french: "fr", golden_horde: "gol", house_of_lancaster: "hl", holy_roman_empire: "hr",
-  japanese: "ja", jeanne_darc: "je", jin_dynasty: "jin", knights_templar: "kt", malians: "ma",
-  macedonian_dynasty: "mac", mongols: "mo", order_of_the_dragon: "od", ottomans: "ot", rus: "ru",
-  scots: "sco", sengoku_daimyo: "sen", tughlaq_dynasty: "tug", vikings: "vik", zhu_xis_legacy: "zx",
-};
+const SLUG_TO_CODE: Record<string, string> = Object.fromEntries(Object.entries(DATA_CIVS).map(([code, slug]) => [slug, code]));
 
 export const unitKey = (dataId: string) => dataId.replace(/-/g, "_");
 const civCode = (civ?: string) => (civ ? (SLUG_TO_CODE[civ] ?? civ) : undefined);
-/** buildOrder key → data.aoe4world key, for a civilization when known. */
-export const resolveKey = (key: string, civ?: string) => CIV_ALIASES[civCode(civ) ?? ""]?.[key] ?? ALIASES[key] ?? key;
-/** data.aoe4world key → buildOrder key, the reverse of the civilization aliases. */
-const displayKey = (key: string, civ?: string) =>
-  Object.entries(CIV_ALIASES[civCode(civ) ?? ""] ?? {}).find(([, v]) => v === key)?.[0] ?? key;
 
 const COMBAT = new Set(["melee", "ranged"]);
 
@@ -191,7 +178,7 @@ export function counterUnits(units: DataUnit[], input: CounterInput): CounterSug
 
   const foes: { key: string; v: DataVariation; weight: number }[] = [];
   for (const [rawKey, count] of Object.entries(enemy)) {
-    const key = resolveKey(rawKey, enemyCiv);
+    const key = dataKey(rawKey, enemyCiv);
     const v = theirs.get(key) ?? anyone.get(key);
     if (v && count > 0 && isCombatUnit(v)) foes.push({ key: rawKey, v, weight: count });
   }
@@ -211,7 +198,7 @@ export function counterUnits(units: DataUnit[], input: CounterInput): CounterSug
       if (!main || f.weight > main.w) main = { v: f.v, hitC: r.hitA, hitE: r.hitB, w: f.weight };
     }
     suggestions.push({
-      key: displayKey(key, civ),
+      key: iconKey(key, civ),
       name: c.name,
       score: round(Math.exp(logSum / total)),
       reason: reasonFor(c, main!),
