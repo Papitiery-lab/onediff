@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 const ITEMS = [
   { href: "/aoe4", label: "Vue d'ensemble", exact: true },
   { href: "/aoe4/recherche", label: "Joueurs", also: "/aoe4/joueurs" },
+  { href: "/aoe4/progression", label: "Ma progression" },
   { href: "/aoe4/comptes", label: "Mes comptes" },
   { href: "/aoe4/classements", label: "Classements" },
   { href: "/aoe4/civilisations", label: "Civilisations" },
