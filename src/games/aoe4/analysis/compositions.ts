@@ -1,6 +1,7 @@
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { counterUnits, type Composition, type DataUnit } from "@/games/aoe4/data/counters";
-import { itemKey, itemLabel } from "./game";
+import { dataKey, label } from "@/games/aoe4/data/names";
+import { itemKey } from "./game";
 
 /**
  * Army compositions per phase, compared with the best counters to the enemy army.
@@ -25,9 +26,6 @@ export type PlayerComposition = {
 export type Side = { team: number; players: PlayerComposition[]; enemy: UnitCount[] };
 export type Phase = { age: 2 | 3 | 4; label: string; from: number; to: number; sides: Side[] };
 
-/** "Hardened Pikeman" → "Pikeman": the age is already in the phase. */
-const plain = (name: string) => name.replace(/^(Early|Hardened|Veteran|Elite) /, "");
-
 const PHASE_LABEL = { 2: "Âge féodal", 3: "Âge des châteaux", 4: "Âge impérial" } as const;
 const NOT_ARMY = /^(mounted_)?villager$|^scout$|^trade_cart$/;
 
@@ -39,7 +37,7 @@ function produced(player: SummaryPlayer, from: number, to: number): UnitCount[] 
     if (NOT_ARMY.test(key)) continue;
     const count = b.finished.filter((t) => t > from && t <= to).length;
     if (!count) continue;
-    const line = byKey.get(key) ?? { key, label: itemLabel(key), count: 0 };
+    const line = byKey.get(key) ?? { key, label: label(key, "fr", { civ: player.civilization, type: "Unit", icon: b.icon }), count: 0 };
     line.count += count;
     byKey.set(key, line);
   }
@@ -107,15 +105,15 @@ export function compositionsByPhase(summary: GameSummary, units: DataUnit[], vie
           : [];
         const byKey = new Map(all.map((s) => [s.key, s]));
         const rated = made.map((u) => {
-          const s = byKey.get(u.key);
-          return { ...u, label: s ? plain(s.name) : u.label, score: s?.score ?? null };
+          const s = byKey.get(u.key) ?? byKey.get(dataKey(u.key, p.civilization));
+          return { ...u, score: s?.score ?? null };
         });
         return {
           name: p.name,
           civilization: p.civilization,
           produced: rated,
           score: geoMean(rated),
-          best: all.slice(0, 3).map((s) => ({ key: s.key, label: plain(s.name), score: s.score, reason: s.reason })),
+          best: all.slice(0, 3).map((s) => ({ key: s.key, label: label(s.key, "fr", { civ: p.civilization, type: "Unit" }), score: s.score, reason: s.reason })),
         };
       });
       return { team, players, enemy };

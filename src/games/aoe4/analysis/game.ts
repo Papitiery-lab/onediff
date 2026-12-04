@@ -1,4 +1,5 @@
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
+import { label } from "@/games/aoe4/data/names";
 import { computeFacts, findings, THRESHOLDS, type Finding, type GameFacts } from "./aoe4";
 
 /**
@@ -47,6 +48,7 @@ export function itemKey(icon: string): string {
     .replace(CIV_SUFFIX, "");
 }
 
+/** Fallback label for keys the names dictionary does not know. */
 export function itemLabel(key: string): string {
   const s = key.replace(/_/g, " ");
   return s.charAt(0).toUpperCase() + s.slice(1);
@@ -62,7 +64,12 @@ export function unitLines(player: SummaryPlayer): UnitLine[] {
   for (const b of player.buildOrder) {
     if (b.type !== "Unit") continue;
     const key = itemKey(b.icon);
-    const line = byKey.get(key) ?? { key, label: itemLabel(key), produced: 0, lost: 0 };
+    const line = byKey.get(key) ?? {
+      key,
+      label: label(key, "fr", { civ: player.civilization, type: "Unit", icon: b.icon }),
+      produced: 0,
+      lost: 0,
+    };
     // Starting units (t=0) are not production.
     line.produced += b.finished.filter((t) => t > 0).length;
     line.lost += b.destroyed.length;
@@ -83,11 +90,14 @@ export function buildSteps(player: SummaryPlayer, limit = 30): Step[] {
     if (isVillager(key)) continue;
     const at = Math.min(...[...b.finished, ...b.constructed].filter((t) => t > 0));
     if (!Number.isFinite(at)) continue;
-    const label = b.type === "Age" ? (AGES[Number(b.icon.match(/(\d)$/)?.[1])] ?? "Nouvel âge") : itemLabel(key);
-    const id = `${b.type}:${label}`;
+    const name =
+      b.type === "Age"
+        ? (AGES[Number(b.icon.match(/(\d)$/)?.[1])] ?? "Nouvel âge")
+        : label(key, "fr", { civ: player.civilization, type: b.type, icon: b.icon });
+    const id = `${b.type}:${name}`;
     if (seen.has(id)) continue;
     seen.add(id);
-    steps.push({ at, type: b.type, label });
+    steps.push({ at, type: b.type, label: name });
   }
   return steps.sort((a, b) => a.at - b.at).slice(0, limit);
 }
