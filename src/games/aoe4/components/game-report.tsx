@@ -24,9 +24,9 @@ export function Opportunities({ report }: { report: GameReport }) {
       ) : (
         <div className="grid gap-3 sm:grid-cols-2">
           {report.opportunities.map((o) => (
-            <Card key={`${o.opponent}-${o.title}`} data-reveal size="sm" className="ring-amber-500/30">
+            <Card key={`${o.opponent}-${o.title}`} data-reveal size="sm" className="ring-brand/40">
               <CardContent className="flex gap-3">
-                <Crosshair className="mt-0.5 size-5 shrink-0 text-amber-400" />
+                <Crosshair className="mt-0.5 size-5 shrink-0 text-brand-text" />
                 <div className="min-w-0">
                   <p className="font-medium">
                     {o.opponent} · {o.title}
@@ -79,7 +79,7 @@ export function TeamView({ report, viewer }: { report: GameReport; viewer: numbe
                     <TableCell>
                       <Link
                         href={`/aoe4/joueurs/${p.profileId}`}
-                        className={`hover:text-amber-400 ${p.profileId === viewer ? "font-semibold" : ""}`}
+                        className={`hover:text-brand-text ${p.profileId === viewer ? "font-semibold" : ""}`}
                       >
                         {p.player.name}
                       </Link>
@@ -104,7 +104,7 @@ export function TeamView({ report, viewer }: { report: GameReport; viewer: numbe
   );
 }
 
-const KIND_COLOR = { strength: "text-emerald-400", weakness: "text-rose-400", info: "text-muted-foreground" } as const;
+const KIND_COLOR = { strength: "text-success", weakness: "text-danger", info: "text-muted-foreground" } as const;
 
 function PlayerDetails({ p, open }: { p: PlayerReport; open: boolean }) {
   return (
@@ -138,7 +138,7 @@ function PlayerDetails({ p, open }: { p: PlayerReport; open: boolean }) {
                 <TableRow key={u.key}>
                   <TableCell className="py-1.5">{u.label}</TableCell>
                   <TableCell className="py-1.5 text-right tabular-nums">{u.produced}</TableCell>
-                  <TableCell className={`py-1.5 text-right tabular-nums ${u.lost > 0 ? "text-rose-400" : "text-muted-foreground"}`}>
+                  <TableCell className={`py-1.5 text-right tabular-nums ${u.lost > 0 ? "text-danger" : "text-muted-foreground"}`}>
                     −{u.lost}
                   </TableCell>
                 </TableRow>
@@ -152,7 +152,7 @@ function PlayerDetails({ p, open }: { p: PlayerReport; open: boolean }) {
             {p.buildOrder.map((s) => (
               <li key={`${s.type}-${s.label}`} className="flex gap-3">
                 <span className="w-10 shrink-0 text-right tabular-nums text-muted-foreground">{clock(s.at)}</span>
-                <span className={s.type === "Age" ? "font-medium text-amber-400" : ""}>{s.label}</span>
+                <span className={s.type === "Age" ? "font-medium text-brand-text" : ""}>{s.label}</span>
               </li>
             ))}
           </ol>
@@ -176,7 +176,7 @@ export function EveryPlayer({ report }: { report: GameReport }) {
 }
 
 const indexColor = (i: number | null) =>
-  i === null ? "text-muted-foreground" : i >= 1.2 ? "text-emerald-400" : i <= 0.8 ? "text-rose-400" : "text-foreground";
+  i === null ? "text-muted-foreground" : i >= 1.2 ? "text-success" : i <= 0.8 ? "text-danger" : "text-foreground";
 const fmtIndex = (i: number | null) => (i === null ? "—" : `×${i.toFixed(2).replace(".", ",")}`);
 
 export function Compositions({ phases, viewer }: { phases: Phase[]; viewer: string | undefined }) {

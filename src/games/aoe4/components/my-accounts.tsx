@@ -50,8 +50,8 @@ export function AddToMyAccounts({ id, compact = false }: { id: number; compact?:
   const router = useRouter();
   const mine = useMyAccounts();
   const cls = compact
-    ? "inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs text-amber-400 hover:bg-muted"
-    : "inline-flex items-center gap-1.5 rounded-md border border-amber-500/40 px-3 py-1.5 text-sm text-amber-400 hover:bg-amber-500/10";
+    ? "inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs text-brand-text hover:bg-muted"
+    : "inline-flex items-center gap-1.5 rounded-md border border-brand/40 px-3 py-1.5 text-sm text-brand-text hover:bg-brand/10";
   if (mine === null) return null;
   if (mine.includes(id))
     return (

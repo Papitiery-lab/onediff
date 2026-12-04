@@ -40,7 +40,7 @@ async function Board({ searchParams }: { searchParams: Promise<Search> }) {
           placeholder="Chercher un joueur dans ce classement"
           className="h-10 flex-1 rounded-md border border-border bg-card px-3 text-base sm:text-sm"
         />
-        <button className="h-10 rounded-md bg-amber-500 px-4 text-sm font-medium text-black hover:bg-amber-400">Chercher</button>
+        <button className="h-10 rounded-md bg-brand px-4 text-sm font-medium text-on-brand hover:bg-brand/90">Chercher</button>
       </form>
       <p className="text-sm text-muted-foreground">
         {lb.name}
@@ -68,7 +68,7 @@ async function Board({ searchParams }: { searchParams: Promise<Search> }) {
                   <TableRow key={p.profile_id}>
                     <TableCell className="text-right tabular-nums text-muted-foreground">{p.rank}</TableCell>
                     <TableCell className="max-w-[14rem] truncate">
-                      <Link href={`/aoe4/joueurs/${p.profile_id}`} className="font-medium hover:text-amber-400">
+                      <Link href={`/aoe4/joueurs/${p.profile_id}`} className="font-medium hover:text-brand-text">
                         {p.name}
                       </Link>
                       {p.country && <span className="ml-2 text-xs text-muted-foreground uppercase">{p.country}</span>}
@@ -87,7 +87,7 @@ async function Board({ searchParams }: { searchParams: Promise<Search> }) {
 
       <nav aria-label="Pages" className="flex items-center justify-between text-sm">
         {page > 1 ? (
-          <Link className="text-amber-400 hover:underline" href={withParams(PATH, base, { page: String(page - 1) })}>
+          <Link className="text-brand-text hover:underline" href={withParams(PATH, base, { page: String(page - 1) })}>
             ← Précédents
           </Link>
         ) : (
@@ -97,7 +97,7 @@ async function Board({ searchParams }: { searchParams: Promise<Search> }) {
           Page {page} sur {pages.toLocaleString("fr-FR")}
         </span>
         {lb.next_page ? (
-          <Link className="text-amber-400 hover:underline" href={withParams(PATH, base, { page: String(page + 1) })}>
+          <Link className="text-brand-text hover:underline" href={withParams(PATH, base, { page: String(page + 1) })}>
             Suivants →
           </Link>
         ) : (

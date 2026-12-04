@@ -41,7 +41,7 @@ async function factsFor(games: AccountGame[], limit: number): Promise<FactsById>
   return out;
 }
 
-function Bar({ value, max, tone = "bg-amber-400" }: { value: number; max: number; tone?: string }) {
+function Bar({ value, max, tone = "bg-brand" }: { value: number; max: number; tone?: string }) {
   return (
     <div className="h-2 w-full overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={max}>
       <div className={`h-full rounded-full ${tone}`} style={{ width: `${Math.round((100 * value) / Math.max(1, max))}%` }} />
@@ -49,19 +49,19 @@ function Bar({ value, max, tone = "bg-amber-400" }: { value: number; max: number
   );
 }
 
-const axisTone = (a: Axis) => (a.score >= 70 ? "bg-emerald-400" : a.score >= 40 ? "bg-amber-400" : "bg-rose-400");
+const axisTone = (a: Axis) => (a.score >= 70 ? "bg-success" : a.score >= 40 ? "bg-brand" : "bg-danger");
 
 function GoalCard({ g }: { g: Goal }) {
   return (
-    <Card size="sm" className={g.done ? "ring-emerald-500/40" : ""}>
+    <Card size="sm" className={g.done ? "ring-success/40" : ""}>
       <CardContent className="space-y-2">
         <div className="flex items-start justify-between gap-3">
           <p className="font-medium">{g.title}</p>
-          <span className={`shrink-0 text-sm tabular-nums ${g.done ? "text-emerald-400" : "text-muted-foreground"}`}>
+          <span className={`shrink-0 text-sm tabular-nums ${g.done ? "text-success" : "text-muted-foreground"}`}>
             {g.progress} / {g.target}
           </span>
         </div>
-        <Bar value={g.progress} max={g.target} tone={g.done ? "bg-emerald-400" : "bg-amber-400"} />
+        <Bar value={g.progress} max={g.target} tone={g.done ? "bg-success" : "bg-brand"} />
         <p className="text-sm text-muted-foreground">{g.detail}</p>
       </CardContent>
     </Card>
@@ -79,7 +79,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
           Relie tes comptes pour obtenir ton bilan sur tes 10 dernières parties, tes objectifs de la semaine, tes défis de
           civilisation et tes séries.
         </p>
-        <Link href="/compte" className="inline-flex h-10 items-center rounded-md bg-amber-400 px-4 text-sm font-medium text-zinc-950 hover:bg-amber-300">
+        <Link href="/compte" className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-medium text-on-brand shadow-hard hover:bg-brand/90">
           Relier mes comptes
         </Link>
       </div>
@@ -118,7 +118,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
         ]}
       />
 
-      <p className="rounded-lg border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-sm">{coachLine(a, s, goals)}</p>
+      <p className="rounded-lg border border-brand/30 bg-brand/5 px-4 py-3 text-sm">{coachLine(a, s, goals)}</p>
 
       <section className="grid gap-3 sm:grid-cols-4">
         {[
@@ -139,7 +139,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
 
       <section className="space-y-3">
         <h2 className="flex items-center gap-2 text-lg font-semibold">
-          <Target className="size-5 text-amber-400" /> Objectifs de la semaine
+          <Target className="size-5 text-brand-text" /> Objectifs de la semaine
         </h2>
         <p className="text-sm text-muted-foreground">
           Calculés sur tes {a.games} dernières parties, suivis sur tes {week.length} parties depuis lundi.
@@ -182,7 +182,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
       <section className="grid gap-3 sm:grid-cols-3">
         <Card size="sm">
           <CardContent className="flex gap-3">
-            <Flame className={`size-6 shrink-0 ${s.currentKind === "win" ? "text-amber-400" : "text-muted-foreground"}`} />
+            <Flame className={`size-6 shrink-0 ${s.currentKind === "win" ? "text-brand-text" : "text-muted-foreground"}`} />
             <div>
               <p className="font-medium">
                 {s.currentKind === "win" ? `${s.current} victoire${s.current > 1 ? "s" : ""} d'affilée` : s.currentKind === "loss" ? `${s.current} défaite${s.current > 1 ? "s" : ""} de suite` : "Pas encore de série"}
@@ -193,7 +193,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
         </Card>
         <Card size="sm">
           <CardContent className="flex gap-3">
-            <Trophy className="size-6 shrink-0 text-amber-400" />
+            <Trophy className="size-6 shrink-0 text-brand-text" />
             <div>
               <p className="font-medium">{s.bestWin} victoires</p>
               <p className="text-sm text-muted-foreground">Meilleure série sur tes {history.length} dernières parties</p>
@@ -202,7 +202,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
         </Card>
         <Card size="sm">
           <CardContent className="flex gap-3">
-            <Medal className="size-6 shrink-0 text-amber-400" />
+            <Medal className="size-6 shrink-0 text-brand-text" />
             <div className="min-w-0 flex-1 space-y-1.5">
               <p className="font-medium">
                 {challenge ? `Défi ${civLabel(challenge.civilization)} : ${challenge.games} / ${challenge.next}` : "Aucun défi en cours"}

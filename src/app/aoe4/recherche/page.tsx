@@ -24,7 +24,7 @@ async function Results({ searchParams }: { searchParams: Promise<{ q?: string }>
           <div key={p.profile_id} className="flex items-center gap-2 py-1.5">
             <Link
               href={`/aoe4/joueurs/${p.profile_id}`}
-              className="flex min-w-0 flex-1 items-center justify-between gap-3 py-1 transition-colors hover:text-amber-400"
+              className="flex min-w-0 flex-1 items-center justify-between gap-3 py-1 transition-colors hover:text-brand-text"
             >
               <span className="truncate">{p.name}</span>
               <span className="shrink-0 text-xs text-muted-foreground">

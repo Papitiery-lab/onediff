@@ -1,29 +1,47 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import { Silkscreen, Space_Grotesk } from "next/font/google";
 import { cn } from "@/lib/utils";
+import { ThemeToggle, themeScript } from "@/components/common/theme-toggle";
 import "./globals.css";
 
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], weight: ["700"], variable: "--font-space-grotesk" });
+const silkscreen = Silkscreen({ subsets: ["latin"], weight: ["700"], variable: "--font-silkscreen" });
+
 export const metadata: Metadata = {
-  title: { default: "Replay Lab", template: "%s · Replay Lab" },
+  title: { default: "1DIFF", template: "%s · 1DIFF" },
   description: "Profils, analyse de parties, patch notes, tier lists et e-sport. Sans pub.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={cn("dark h-full antialiased", GeistSans.variable)}>
+    <html
+      lang="fr"
+      suppressHydrationWarning
+      className={cn("h-full antialiased", GeistSans.variable, GeistMono.variable, spaceGrotesk.variable, silkscreen.variable)}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <header className="sticky top-0 z-10 border-b border-border/60 bg-background/70 backdrop-blur">
-          <nav className="mx-auto flex max-w-5xl items-center gap-6 px-4 py-3">
-            <Link href="/" className="font-semibold tracking-tight">
-              Replay<span className="text-amber-400">Lab</span>
+          <nav className="mx-auto flex max-w-5xl items-center gap-4 px-4 py-2 sm:gap-6">
+            <Link href="/" aria-label="1DIFF, accueil" className="shrink-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/1diff-logo-jour.svg" alt="1DIFF" width={96} height={54} className="h-auto w-24 dark:hidden" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/1diff-logo-nuit.svg" alt="1DIFF" width={96} height={54} className="hidden h-auto w-24 dark:block" />
             </Link>
-            <Link href="/aoe4" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-              Age of Empires IV
+            <Link href="/aoe4" className="text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground">
+              <span className="sm:hidden">AoE IV</span>
+              <span className="hidden sm:inline">Age of Empires IV</span>
             </Link>
-            <Link href="/compte" className="ml-auto text-sm text-muted-foreground transition-colors hover:text-foreground">
+            <Link href="/compte" className="ml-auto text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground">
               Mon compte
             </Link>
+            <ThemeToggle />
           </nav>
         </header>
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10">{children}</main>
@@ -40,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             . Site non commercial et open source.
           </p>
           <p className="mt-1">
-            Age of Empires IV © Microsoft Corporation. Replay Lab a été créé selon les Game Content Usage Rules de
+            Age of Empires IV © Microsoft Corporation. 1DIFF a été créé selon les Game Content Usage Rules de
             Microsoft. Il n&apos;est ni approuvé ni affilié à Microsoft.
           </p>
         </footer>

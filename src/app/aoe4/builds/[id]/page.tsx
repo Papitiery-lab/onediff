@@ -25,11 +25,11 @@ const RES = [
 ] as const;
 
 const COLORS: Record<string, string> = {
-  food: "text-red-300",
-  wood: "text-amber-600",
-  gold: "text-yellow-300",
-  stone: "text-stone-300",
-  builders: "text-sky-300",
+  food: "text-res-food",
+  wood: "text-res-wood",
+  gold: "text-res-gold",
+  stone: "text-res-stone",
+  builders: "text-success",
   villagers: "text-foreground",
 };
 
@@ -37,14 +37,14 @@ function Step({ step }: { step: BuildStepDetail }) {
   const counts = RES.filter(([k]) => step[k]?.trim());
   if (!step.description && !counts.length && step.gameplan) {
     return (
-      <li className="rounded-md bg-amber-500/10 px-3 py-2 text-sm">
+      <li className="rounded-md bg-brand/10 px-3 py-2 text-sm">
         <RichText html={step.gameplan} />
       </li>
     );
   }
   return (
     <li className="grid gap-1 py-2.5 sm:grid-cols-[3.5rem_minmax(0,1fr)_auto] sm:gap-4">
-      <span className="font-mono text-sm text-amber-400 tabular-nums">{step.time || ""}</span>
+      <span className="font-mono text-sm text-brand-text tabular-nums">{step.time || ""}</span>
       <span className="text-sm leading-7">
         <RichText html={step.description} />
       </span>

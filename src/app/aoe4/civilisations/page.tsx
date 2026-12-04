@@ -14,11 +14,11 @@ type Search = { mode?: string; elo?: string; carte?: string };
 const PATH = "/aoe4/civilisations";
 
 const TIER_STYLE: Record<Tier, string> = {
-  S: "bg-amber-400 text-black",
-  A: "bg-amber-600 text-black",
-  B: "bg-amber-900 text-amber-100",
-  C: "bg-stone-700 text-stone-100",
-  D: "bg-stone-800 text-stone-300",
+  S: "bg-brand text-on-brand",
+  A: "bg-mustard text-on-brand",
+  B: "bg-teal text-on-brand",
+  C: "bg-secondary text-foreground",
+  D: "bg-muted text-muted-foreground",
 };
 const TIER_TEXT: Record<Tier, string> = {
   S: "53 % de victoires ou plus",
@@ -109,7 +109,7 @@ async function Stats({ searchParams }: { searchParams: Promise<Search> }) {
                     return (
                       <li key={c.civilization} className="flex items-baseline justify-between gap-3 py-1 text-sm">
                         {code ? (
-                          <Link href={`/aoe4/builds?civ=${code}`} className="font-medium hover:text-amber-400" title="Voir les builds">
+                          <Link href={`/aoe4/builds?civ=${code}`} className="font-medium hover:text-brand-text" title="Voir les builds">
                             {civLabel(c.civilization)}
                           </Link>
                         ) : (

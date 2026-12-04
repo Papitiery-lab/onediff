@@ -16,7 +16,7 @@ export function SearchForm({ defaultValue }: { defaultValue?: string }) {
           minLength={3}
         />
       </div>
-      <Button type="submit" size="lg" className="h-10 bg-amber-400 text-zinc-950 hover:bg-amber-300">
+      <Button type="submit" size="lg" className="h-10 rounded-lg bg-brand text-on-brand shadow-hard hover:bg-brand/90">
         Chercher
       </Button>
     </form>

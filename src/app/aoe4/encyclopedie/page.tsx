@@ -66,7 +66,7 @@ async function Catalog({ searchParams }: { searchParams: Promise<Search> }) {
           <li key={i.id}>
             <Link
               href={`${PATH}/${kind}/${i.id}${civ ? `?civ=${civ}` : ""}`}
-              className="flex items-center gap-3 rounded-lg border border-border bg-card p-2.5 transition-colors hover:border-amber-500/50"
+              className="flex items-center gap-3 rounded-lg border border-border bg-card p-2.5 transition-colors hover:border-brand/60"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={i.icon} alt="" width={40} height={40} loading="lazy" className="size-10 shrink-0 rounded" />
@@ -91,7 +91,7 @@ export default function EncyclopediaPage({ searchParams }: PageProps<"/aoe4/ency
         <h1 className="text-4xl font-semibold tracking-tight">Encyclopédie</h1>
         <p className="text-sm text-muted-foreground">
           Unités, bâtiments et technologies, avec leurs statistiques tirées des fichiers du jeu par{" "}
-          <a href="https://data.aoe4world.com" className="text-amber-400 hover:underline">
+          <a href="https://data.aoe4world.com" className="text-brand-text hover:underline">
             data.aoe4world.com
           </a>
           .

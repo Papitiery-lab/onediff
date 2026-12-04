@@ -28,7 +28,7 @@ function SteamButton({ label }: { label: string }) {
   return (
     <a
       href="/connexion/steam"
-      className="inline-flex h-10 items-center gap-2 rounded-md bg-amber-400 px-4 text-sm font-medium text-zinc-950 hover:bg-amber-300"
+      className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand px-4 text-sm font-medium text-on-brand shadow-hard hover:bg-brand/90"
     >
       <Plus className="size-4" /> {label}
     </a>
@@ -60,7 +60,7 @@ async function Account({ searchParams }: { searchParams: Promise<Search> }) {
   return (
     <>
       {notice && (
-        <p role="status" className={`rounded-md border px-3 py-2 text-sm ${notice.ok ? "border-emerald-500/40 text-emerald-300" : "border-amber-500/40 text-amber-200"}`}>
+        <p role="status" className={`rounded-md border px-3 py-2 text-sm ${notice.ok ? "border-success/50 text-success" : "border-brand/40 text-brand-text"}`}>
           {notice.text}
         </p>
       )}
@@ -95,13 +95,13 @@ async function Account({ searchParams }: { searchParams: Promise<Search> }) {
                   )}
                   <div className="min-w-0 flex-1">
                     {a.profileId ? (
-                      <Link href={`/aoe4/joueurs/${a.profileId}`} className="font-medium hover:text-amber-400">
+                      <Link href={`/aoe4/joueurs/${a.profileId}`} className="font-medium hover:text-brand-text">
                         {a.name}
                       </Link>
                     ) : (
                       <span className="font-medium">{a.name}</span>
                     )}
-                    <span className="flex items-center gap-1 text-xs text-emerald-400">
+                    <span className="flex items-center gap-1 text-xs text-success">
                       <BadgeCheck className="size-3.5" /> Vérifié par Steam
                       {!a.profileId && <span className="text-muted-foreground"> · aucun profil AoE IV</span>}
                     </span>
@@ -118,7 +118,7 @@ async function Account({ searchParams }: { searchParams: Promise<Search> }) {
                 <div key={m.profileId} className="flex items-center gap-3 py-2.5">
                   <span className="size-8 rounded bg-muted" />
                   <div className="min-w-0 flex-1">
-                    <Link href={`/aoe4/joueurs/${m.profileId}`} className="font-medium hover:text-amber-400">
+                    <Link href={`/aoe4/joueurs/${m.profileId}`} className="font-medium hover:text-brand-text">
                       {m.name}
                     </Link>
                     <span className="flex items-center gap-1 text-xs text-muted-foreground">
@@ -137,7 +137,7 @@ async function Account({ searchParams }: { searchParams: Promise<Search> }) {
           </Card>
 
           {ids.length > 0 && (
-            <Link href={`/aoe4/comptes?ids=${ids.join(",")}`} className="inline-flex items-center gap-1 text-amber-400 hover:underline">
+            <Link href={`/aoe4/comptes?ids=${ids.join(",")}`} className="inline-flex items-center gap-1 text-brand-text hover:underline">
               Voir mes statistiques cumulées <ArrowRight className="size-4" />
             </Link>
           )}

@@ -6,8 +6,26 @@
 
 
 @theme inline {
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-space-grotesk), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-pixel: var(--font-silkscreen), var(--font-geist-mono), monospace;
+  /* 1DIFF brand tokens (charte du 4 décembre 2026) */
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-brand-text: var(--brand-text);
+  --color-pink: var(--pink);
+  --color-pink-text: var(--pink-text);
+  --color-teal: var(--teal);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-mustard: var(--mustard);
+  --color-game-aoe4: var(--game-aoe4);
+  --color-game-aoe4-text: var(--game-aoe4-text);
+  --color-res-food: var(--res-food);
+  --color-res-wood: var(--res-wood);
+  --color-res-gold: var(--res-gold);
+  --color-res-stone: var(--res-stone);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,72 +67,97 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* Jour : crème */
+  --background: #f7e8c8;
+  --foreground: #2b160c;
+  --card: #fff6e4;
+  --card-foreground: #2b160c;
+  --popover: #fff6e4;
+  --popover-foreground: #2b160c;
+  --primary: #ff8f1f;
+  --primary-foreground: #2b160c;
+  --secondary: #f0dcb4;
+  --secondary-foreground: #2b160c;
+  --muted: #f0dcb4;
+  --muted-foreground: #7a5640;
+  --accent: #f0dcb4;
+  --accent-foreground: #2b160c;
+  --destructive: #c0261b;
+  --border: #e2c99c;
+  --input: #e2c99c;
+  --ring: #ff8f1f;
+  --chart-1: #ff8f1f;
+  --chart-2: #14c4b4;
+  --chart-3: #ff2f7d;
+  --chart-4: #e3a21a;
+  --chart-5: #c8401c;
+  --radius: 0.75rem;
+  --brand: #ff8f1f;
+  --on-brand: #2b160c;
+  --brand-text: #a8330f;
+  --pink: #ff2f7d;
+  --pink-text: #dc0053;
+  --teal: #14c4b4;
+  --success: #0c7a70;
+  --danger: #c0261b;
+  --mustard: #f6b52a;
+  --shadow-hard: #c8401c;
+  --game-aoe4: #e3a21a;
+  --game-aoe4-text: #916711;
+  --res-food: #c0261b;
+  --res-wood: #8a5a12;
+  --res-gold: #916711;
+  --res-stone: #6b5a4c;
+  --sidebar: #fff6e4;
+  --sidebar-foreground: #2b160c;
+  --sidebar-primary: #ff8f1f;
+  --sidebar-primary-foreground: #2b160c;
+  --sidebar-accent: #f0dcb4;
+  --sidebar-accent-foreground: #2b160c;
+  --sidebar-border: #e2c99c;
+  --sidebar-ring: #ff8f1f;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* Nuit : chocolat, jamais de noir */
+  --background: #2b160c;
+  --foreground: #f7e8c8;
+  --card: #3d2114;
+  --card-foreground: #f7e8c8;
+  --popover: #3d2114;
+  --popover-foreground: #f7e8c8;
+  --primary: #ff8f1f;
+  --primary-foreground: #2b160c;
+  --secondary: #4b2a1a;
+  --secondary-foreground: #f7e8c8;
+  --muted: #4b2a1a;
+  --muted-foreground: #cdb597;
+  --accent: #4b2a1a;
+  --accent-foreground: #f7e8c8;
+  --destructive: #ff6a55;
+  --border: #5e3825;
+  --input: #5e3825;
+  --ring: #ff8f1f;
+  --brand: #ff8f1f;
+  --on-brand: #2b160c;
+  --brand-text: #ff8f1f;
+  --pink-text: #ff498d;
+  --success: #14c4b4;
+  --danger: #ff6a55;
+  --shadow-hard: #ff2f7d;
+  --game-aoe4-text: #e3a21a;
+  --res-food: #ff6a55;
+  --res-wood: #e3a21a;
+  --res-gold: #f6b52a;
+  --res-stone: #cdb597;
+  --sidebar: #3d2114;
+  --sidebar-foreground: #f7e8c8;
+  --sidebar-primary: #ff8f1f;
+  --sidebar-primary-foreground: #2b160c;
+  --sidebar-accent: #4b2a1a;
+  --sidebar-accent-foreground: #f7e8c8;
+  --sidebar-border: #5e3825;
+  --sidebar-ring: #ff8f1f;
 }
 
 @layer base {
@@ -127,4 +170,15 @@
   html {
     @apply font-sans;
   }
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+  .tabular-nums {
+    font-family: var(--font-mono);
+  }
+}
+
+@utility shadow-hard {
+  box-shadow: 4px 4px 0 var(--shadow-hard);
 }

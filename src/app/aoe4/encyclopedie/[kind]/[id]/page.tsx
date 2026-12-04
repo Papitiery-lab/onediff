@@ -172,7 +172,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
       <footer className="space-y-1 border-t border-border pt-4 text-xs text-muted-foreground">
         <p>
           Chiffres :{" "}
-          <a href="https://data.aoe4world.com" className="text-amber-400 hover:underline">
+          <a href="https://data.aoe4world.com" className="text-brand-text hover:underline">
             data.aoe4world.com
           </a>{" "}
           (extraits des fichiers du jeu à chaque patch, licence MIT). Ils font foi en cas d&apos;écart avec le wiki.
@@ -180,13 +180,13 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
         {wiki ? (
           <p>
             Textes et historique (en anglais) : article «{" "}
-            <a href={wiki.url} className="text-amber-400 hover:underline">
+            <a href={wiki.url} className="text-brand-text hover:underline">
               {wiki.title}
             </a>{" "}
             » du wiki Age of Empires sur Fandom
             {wiki.updatedAt ? `, modifié le ${new Date(wiki.updatedAt).toLocaleDateString("fr-FR", { dateStyle: "long" })}` : ""}, sous
             licence{" "}
-            <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" className="text-amber-400 hover:underline">
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" className="text-brand-text hover:underline">
               CC BY-SA 3.0
             </a>
             .
