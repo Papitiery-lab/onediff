@@ -25,7 +25,7 @@ function href(civ: CivCode | undefined, tri: OrderBy) {
 const chip = (active: boolean) =>
   cn(
     "shrink-0 rounded-md border px-3 py-2 text-sm transition-colors",
-    active ? "border-amber-500/60 bg-amber-500/10 text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
+    active ? "border-brand/60 bg-brand/10 text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
   );
 
 async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
@@ -67,7 +67,7 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
                 <Link
                   key={b.id}
                   href={`/aoe4/builds/${b.id}`}
-                  className="grid gap-1 py-3 transition-colors hover:text-amber-400 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6"
+                  className="grid gap-1 py-3 transition-colors hover:text-brand-text sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6"
                 >
                   <span className="min-w-0">
                     <span className="block truncate font-medium">{b.title}</span>

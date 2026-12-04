@@ -26,7 +26,7 @@ function AddForm({ ids }: { ids: number[] }) {
         placeholder="Pseudo, lien aoe4world ou identifiant du compte à ajouter"
         className="h-10 min-w-0 flex-1 rounded-md border border-border bg-card px-3 text-base sm:text-sm"
       />
-      <button className="h-10 rounded-md bg-amber-400 px-4 text-sm font-medium text-zinc-950 hover:bg-amber-300">Ajouter</button>
+      <button className="h-10 rounded-md bg-brand px-4 text-sm font-medium text-on-brand hover:bg-brand/90">Ajouter</button>
     </form>
   );
 }
@@ -45,7 +45,7 @@ function Choice({
 }) {
   if (!searched) return null;
   if (candidates.length === 0)
-    return <p className="text-sm text-rose-400">Aucun nouveau joueur trouvé pour « {pseudo} ».</p>;
+    return <p className="text-sm text-danger">Aucun nouveau joueur trouvé pour « {pseudo} ».</p>;
   return (
     <Card size="sm">
       <CardHeader>
@@ -56,7 +56,7 @@ function Choice({
           <Link
             key={p.profile_id}
             href={`${PATH}?ids=${[...ids, p.profile_id].join(",")}`}
-            className="flex items-center justify-between gap-3 py-2 text-sm hover:text-amber-400"
+            className="flex items-center justify-between gap-3 py-2 text-sm hover:text-brand-text"
           >
             <span className="min-w-0 truncate">{p.name}</span>
             <span className="shrink-0 text-xs text-muted-foreground">
@@ -99,7 +99,7 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
         <AddForm ids={[]} />
         <Link
           href="/aoe4/comptes?ids=8916202,22906154"
-          className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-amber-400"
+          className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-brand-text"
         >
           Voir un exemple : les deux comptes de Papitiery <ArrowRight className="size-3.5" />
         </Link>
@@ -132,7 +132,7 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
         <div className="flex flex-wrap gap-2">
           {players.map((p) => (
             <span key={p.profile_id} className="inline-flex items-center gap-2 rounded-md border border-border bg-card py-1.5 pr-1.5 pl-3 text-sm">
-              <Link href={`/aoe4/joueurs/${p.profile_id}`} className="font-medium hover:text-amber-400">
+              <Link href={`/aoe4/joueurs/${p.profile_id}`} className="font-medium hover:text-brand-text">
                 {p.name}
               </Link>
               <Link
@@ -253,7 +253,7 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
           <div className="divide-y divide-border">
             {games.map(({ game: g, account: acc, me }) => (
               <Link key={g.game_id} href={`/aoe4/joueurs/${acc}/parties/${g.game_id}`} className="group flex flex-wrap items-center gap-x-4 gap-y-1 py-2.5 text-sm">
-                <Badge variant="outline" className={me?.result === "win" ? "border-emerald-600 text-emerald-400" : "border-rose-700 text-rose-400"}>
+                <Badge variant="outline" className={me?.result === "win" ? "border-success/50 text-success" : "border-danger/50 text-danger"}>
                   {me?.result === "win" ? "Victoire" : me?.result === "loss" ? "Défaite" : "?"}
                 </Badge>
                 <span className="font-medium">{me ? civLabel(me.civilization) : ""}</span>
@@ -262,7 +262,7 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
                 </span>
                 {players.length > 1 && <span className="text-xs text-muted-foreground">{nameOf.get(acc)}</span>}
                 <span className="text-muted-foreground">{new Date(g.started_at).toLocaleDateString("fr-FR")}</span>
-                <span className="ml-auto inline-flex items-center gap-1 text-amber-400 opacity-70 group-hover:opacity-100">
+                <span className="ml-auto inline-flex items-center gap-1 text-brand-text opacity-70 group-hover:opacity-100">
                   {SUMMARY_PROFILES.has(acc) ? "Analyser" : "Détails"} <ChevronRight className="size-4" />
                 </span>
               </Link>
@@ -270,7 +270,7 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
           </div>
           <nav aria-label="Pages" className="flex items-center justify-between pt-2 text-sm">
             {page > 1 ? (
-              <Link className="text-amber-400 hover:underline" href={withParams(PATH, base, { page: String(page - 1) })}>
+              <Link className="text-brand-text hover:underline" href={withParams(PATH, base, { page: String(page - 1) })}>
                 ← Plus récentes
               </Link>
             ) : (
@@ -278,7 +278,7 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
             )}
             <span className="text-muted-foreground">Page {page}</span>
             {lists.some((l) => l.games.length === 20) ? (
-              <Link className="text-amber-400 hover:underline" href={withParams(PATH, base, { page: String(page + 1) })}>
+              <Link className="text-brand-text hover:underline" href={withParams(PATH, base, { page: String(page + 1) })}>
                 Plus anciennes →
               </Link>
             ) : (

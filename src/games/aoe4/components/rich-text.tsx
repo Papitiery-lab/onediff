@@ -33,7 +33,7 @@ export function SourceCredit({ href = "https://aoe4guides.com", label = "aoe4gui
   return (
     <p className="text-sm text-muted-foreground">
       Source :{" "}
-      <a href={href} className="text-amber-400 underline-offset-2 hover:underline">
+      <a href={href} className="text-brand-text underline-offset-2 hover:underline">
         {label}
       </a>
       , build orders écrits par la communauté.

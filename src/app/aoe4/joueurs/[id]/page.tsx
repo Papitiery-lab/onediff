@@ -78,7 +78,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
               {recent.map(({ g, me }) => (
                 <span
                   key={g.game_id}
-                  className={`h-2 flex-1 rounded-full ${me?.result === "win" ? "bg-emerald-500" : "bg-rose-500/70"}`}
+                  className={`h-2 flex-1 rounded-full ${me?.result === "win" ? "bg-success" : "bg-danger/70"}`}
                 />
               ))}
             </div>
@@ -147,7 +147,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
             >
               <Badge
                 variant="outline"
-                className={me?.result === "win" ? "border-emerald-600 text-emerald-400" : "border-rose-700 text-rose-400"}
+                className={me?.result === "win" ? "border-success/50 text-success" : "border-danger/50 text-danger"}
               >
                 {me?.result === "win" ? "Victoire" : me?.result === "loss" ? "Défaite" : "?"}
               </Badge>
@@ -156,7 +156,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
                 {modeLabel(g.kind)} · {g.map} · {formatTime(g.duration)}
               </span>
               <span className="text-muted-foreground">{new Date(g.started_at).toLocaleDateString("fr-FR")}</span>
-              <span className="ml-auto inline-flex items-center gap-1 text-amber-400 opacity-70 transition-opacity group-hover:opacity-100">
+              <span className="ml-auto inline-flex items-center gap-1 text-brand-text opacity-70 transition-opacity group-hover:opacity-100">
                 {canAnalyze ? "Analyser" : "Détails"} <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" />
               </span>
             </Link>
@@ -164,7 +164,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
           </div>
           <nav aria-label="Pages" className="flex items-center justify-between pt-2 text-sm">
             {page > 1 ? (
-              <Link className="text-amber-400 hover:underline" href={withParams(path, { mode: filter }, { page: String(page - 1) })}>
+              <Link className="text-brand-text hover:underline" href={withParams(path, { mode: filter }, { page: String(page - 1) })}>
                 ← Plus récentes
               </Link>
             ) : (
@@ -172,7 +172,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
             )}
             <span className="text-muted-foreground">Page {page}</span>
             {recent.length === 20 ? (
-              <Link className="text-amber-400 hover:underline" href={withParams(path, { mode: filter }, { page: String(page + 1) })}>
+              <Link className="text-brand-text hover:underline" href={withParams(path, { mode: filter }, { page: String(page + 1) })}>
                 Plus anciennes →
               </Link>
             ) : (

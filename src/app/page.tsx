@@ -21,8 +21,16 @@ const EXAMPLES = [
 export default function Home() {
   return (
     <Reveal className="space-y-12">
-      <section className="space-y-5 pt-6" data-reveal>
-        <p className="text-sm font-medium text-amber-400">Age of Empires IV</p>
+      <section className="relative space-y-5 pt-6" data-reveal>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/brand/1diff-autocollant.svg"
+          alt=""
+          width={269}
+          height={157}
+          className="pointer-events-none absolute top-4 right-0 hidden w-56 rotate-6 lg:block"
+        />
+        <p className="text-sm font-medium text-brand-text">Age of Empires IV</p>
         <h1 className="max-w-2xl text-4xl font-semibold tracking-tight sm:text-5xl">
           Comprends tes parties, pas seulement ton Elo.
         </h1>
@@ -38,7 +46,7 @@ export default function Home() {
             <Link
               key={e.id}
               href={`/aoe4/joueurs/${e.id}`}
-              className="inline-flex items-center gap-1 transition-colors hover:text-amber-400"
+              className="inline-flex items-center gap-1 transition-colors hover:text-brand-text"
             >
               {e.name} <ArrowRight className="size-3.5" />
             </Link>
@@ -50,7 +58,7 @@ export default function Home() {
         {PILLARS.map(({ icon: Icon, title, text, ready }) => (
           <Card key={title} data-reveal className={ready ? "" : "opacity-70"}>
             <CardHeader>
-              <Icon className="mb-2 size-5 text-amber-400" />
+              <Icon className="mb-2 size-5 text-brand-text" />
               <CardTitle>
                 {title}
                 {!ready && <span className="ml-2 text-xs font-normal text-muted-foreground">bientôt</span>}

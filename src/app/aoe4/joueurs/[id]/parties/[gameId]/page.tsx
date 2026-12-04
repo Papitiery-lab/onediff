@@ -15,8 +15,8 @@ import { CountUp } from "@/components/motion/count-up";
 import { Reveal } from "@/components/motion/reveal";
 
 const KIND = {
-  strength: { icon: CircleCheck, color: "text-emerald-400", ring: "ring-emerald-500/30" },
-  weakness: { icon: CircleAlert, color: "text-rose-400", ring: "ring-rose-500/30" },
+  strength: { icon: CircleCheck, color: "text-success", ring: "ring-success/40" },
+  weakness: { icon: CircleAlert, color: "text-danger", ring: "ring-danger/40" },
   info: { icon: Info, color: "text-muted-foreground", ring: "" },
 } as const;
 
@@ -86,7 +86,7 @@ async function Analysis({ params }: { params: Promise<{ id: string; gameId: stri
           <ArrowLeft className="size-3.5" /> {player.name}
         </Link>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight">
-          <span className={player.result === "win" ? "text-emerald-400" : "text-rose-400"}>
+          <span className={player.result === "win" ? "text-success" : "text-danger"}>
             {player.result === "win" ? "Victoire" : "Défaite"}
           </span>{" "}
           en {civLabel(player.civilization)}
@@ -146,7 +146,7 @@ async function BasicGame({ id, gameId }: { id: number; gameId: number }) {
         </Link>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight">
           {me?.result && (
-            <span className={me.result === "win" ? "text-emerald-400" : "text-rose-400"}>
+            <span className={me.result === "win" ? "text-success" : "text-danger"}>
               {me.result === "win" ? "Victoire" : "Défaite"}{" "}
             </span>
           )}
@@ -168,7 +168,7 @@ async function BasicGame({ id, gameId }: { id: number; gameId: number }) {
             </CardHeader>
             <CardContent className="divide-y divide-border">
               {team.map((p) => (
-                <Link key={p.profile_id} href={`/aoe4/joueurs/${p.profile_id}`} className="flex justify-between gap-4 py-2 text-sm hover:text-amber-400">
+                <Link key={p.profile_id} href={`/aoe4/joueurs/${p.profile_id}`} className="flex justify-between gap-4 py-2 text-sm hover:text-brand-text">
                   <span className={p.profile_id === id ? "font-semibold" : ""}>{p.name}</span>
                   <span className="text-muted-foreground">
                     {civLabel(p.civilization)}
