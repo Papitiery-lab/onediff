@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { GameSummary } from "@/lib/aoe4world/types";
+import type { GameSummary } from "@/games/aoe4/aoe4world/types";
 import summary from "./__fixtures__/game-263557723-summary.json";
 import { analyzeGame } from "./aoe4";
 

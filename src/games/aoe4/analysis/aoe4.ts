@@ -1,4 +1,4 @@
-import type { GameSummary, SummaryPlayer } from "@/lib/aoe4world/types";
+import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 
 /**
  * First version of the single-game analysis for AoE IV.

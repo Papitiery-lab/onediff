@@ -2,9 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft, CircleAlert, CircleCheck, Info } from "lucide-react";
-import { Aoe4WorldError, getGameSummary } from "@/lib/aoe4world/client";
-import { civLabel, formatTime, modeLabel, winReasonLabel } from "@/lib/aoe4world/labels";
-import { analyzeGame, type Finding } from "@/lib/analysis/aoe4";
+import type { GamePlayer } from "@/games/aoe4/aoe4world/types";
+import { getGame, getGameSummary, SUMMARY_PROFILES, type Aoe4WorldError } from "@/games/aoe4/aoe4world/client";
+import { civLabel, formatTime, modeLabel, winReasonLabel } from "@/games/aoe4/aoe4world/labels";
+import { analyzeGame, type Finding } from "@/games/aoe4/analysis/aoe4";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CountUp } from "@/components/motion/count-up";
 import { Reveal } from "@/components/motion/reveal";
@@ -46,11 +47,14 @@ async function Analysis({ params }: { params: Promise<{ id: string; gameId: stri
   const gameId = Number(rawGame);
   if (!Number.isInteger(id) || !Number.isInteger(gameId)) notFound();
 
+  if (!SUMMARY_PROFILES.has(id)) return <BasicGame id={id} gameId={gameId} />;
+
   let summary;
   try {
     summary = await getGameSummary(id, gameId);
   } catch (e) {
-    if (e instanceof Aoe4WorldError && e.status === 404) notFound();
+    // The error crosses the cache boundary, so check its status rather than its class.
+    if ((e as Partial<Aoe4WorldError>).status === 404) notFound();
     throw e;
   }
   const result = analyzeGame(summary, id);
@@ -104,6 +108,69 @@ async function Analysis({ params }: { params: Promise<{ id: string; gameId: stri
 
       <p data-reveal className="text-xs text-muted-foreground">
         Seuils provisoires : ils seront remplacés par les moyennes des joueurs de même Elo et de même civilisation.
+      </p>
+    </Reveal>
+  );
+}
+
+/** Game details from the documented API, for players without the detailed analysis yet. */
+async function BasicGame({ id, gameId }: { id: number; gameId: number }) {
+  let game;
+  try {
+    game = await getGame(id, gameId);
+  } catch (e) {
+    if ((e as Partial<Aoe4WorldError>).status === 404) notFound();
+    throw e;
+  }
+  // This endpoint lists players directly in each team (the games list wraps them in { player }).
+  const teams = game.teams.map((team) => team.map((t) => ("player" in t ? t.player : (t as unknown as GamePlayer))));
+  const me = teams.flat().find((p) => p.profile_id === id);
+  return (
+    <Reveal className="space-y-8">
+      <header data-reveal>
+        <Link href={`/aoe4/joueurs/${id}`} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+          <ArrowLeft className="size-3.5" /> {me?.name ?? "Joueur"}
+        </Link>
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight">
+          {me?.result && (
+            <span className={me.result === "win" ? "text-emerald-400" : "text-rose-400"}>
+              {me.result === "win" ? "Victoire" : "Défaite"}{" "}
+            </span>
+          )}
+          {me ? `en ${civLabel(me.civilization)}` : "Partie"}
+        </h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {modeLabel(game.kind)} · {game.map} · {formatTime(game.duration)} ·{" "}
+          {new Date(game.started_at).toLocaleDateString("fr-FR", { dateStyle: "long" })}
+        </p>
+      </header>
+      <section className="grid gap-3 sm:grid-cols-2">
+        {teams.map((team, i) => (
+          <Card key={i} data-reveal size="sm">
+            <CardHeader>
+              <CardTitle className="text-sm text-muted-foreground">
+                Équipe {i + 1}
+                {team[0]?.result === "win" ? " · victoire" : team[0]?.result === "loss" ? " · défaite" : ""}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="divide-y divide-border">
+              {team.map((p) => (
+                <Link key={p.profile_id} href={`/aoe4/joueurs/${p.profile_id}`} className="flex justify-between gap-4 py-2 text-sm hover:text-amber-400">
+                  <span className={p.profile_id === id ? "font-semibold" : ""}>{p.name}</span>
+                  <span className="text-muted-foreground">
+                    {civLabel(p.civilization)}
+                    {p.rating ? ` · ${p.rating}` : p.mmr ? ` · ${p.mmr}` : ""}
+                    {p.rating_diff ? ` (${p.rating_diff > 0 ? "+" : ""}${p.rating_diff})` : ""}
+                  </span>
+                </Link>
+              ))}
+            </CardContent>
+          </Card>
+        ))}
+      </section>
+      <p data-reveal className="text-sm text-muted-foreground">
+        L&apos;analyse détaillée (passages d&apos;âge, build, économie) arrivera pour tous les joueurs dès qu&apos;aoe4world aura
+        donné son accord.
       </p>
     </Reveal>
   );

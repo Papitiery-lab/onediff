@@ -18,18 +18,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/" className="font-semibold tracking-tight">
               Replay<span className="text-amber-400">Lab</span>
             </Link>
-            <Link href="/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+            <Link href="/aoe4" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
               Age of Empires IV
-            </Link>
-            <Link href="/aoe4/builds" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-              Builds
             </Link>
           </nav>
         </header>
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10">{children}</main>
         <footer className="border-t border-border/60 px-4 py-6 text-center text-xs text-muted-foreground">
           <p>
-            Données de parties :{" "}
+            Parties, classements et données de jeu :{" "}
             <a className="underline underline-offset-2" href="https://aoe4world.com">
               aoe4world
             </a>

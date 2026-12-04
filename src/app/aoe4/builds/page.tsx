@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { Eye } from "lucide-react";
-import { listBuilds, ORDER_BY, type OrderBy } from "@/lib/aoe4guides/client";
-import { CIVS, civCodeLabel, isCivCode, mapLabel, strategyLabel, type CivCode } from "@/lib/aoe4guides/civs";
-import { formatSeconds } from "@/lib/aoe4guides/rich-text";
-import { SourceCredit } from "@/components/aoe4guides/rich-text";
+import { listBuilds, ORDER_BY, type OrderBy } from "@/games/aoe4/aoe4guides/client";
+import { CIVS, civCodeLabel, isCivCode, mapLabel, strategyLabel, type CivCode } from "@/games/aoe4/aoe4guides/civs";
+import { formatSeconds } from "@/games/aoe4/aoe4guides/rich-text";
+import { SourceCredit } from "@/games/aoe4/components/rich-text";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
