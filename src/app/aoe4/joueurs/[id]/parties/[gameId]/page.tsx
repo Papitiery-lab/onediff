@@ -7,7 +7,9 @@ import { getGame, getGameSummary, SUMMARY_PROFILES, type Aoe4WorldError } from "
 import { civLabel, formatTime, modeLabel, winReasonLabel } from "@/games/aoe4/aoe4world/labels";
 import { analyzeGame, type Finding } from "@/games/aoe4/analysis/aoe4";
 import { analyzeWholeGame } from "@/games/aoe4/analysis/game";
-import { EveryPlayer, Opportunities, TeamView } from "@/games/aoe4/components/game-report";
+import { compositionsByPhase } from "@/games/aoe4/analysis/compositions";
+import { getUnits } from "@/games/aoe4/data/counters";
+import { Compositions, EveryPlayer, Opportunities, TeamView } from "@/games/aoe4/components/game-report";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CountUp } from "@/components/motion/count-up";
 import { Reveal } from "@/components/motion/reveal";
@@ -63,6 +65,9 @@ async function Analysis({ params }: { params: Promise<{ id: string; gameId: stri
   if (!result) notFound();
   const { player, facts, findings } = result;
   const report = analyzeWholeGame(summary, id);
+  // The comparison is a bonus: the analysis still shows if data.aoe4world is unreachable.
+  const units = await getUnits().catch(() => null);
+  const phases = units ? compositionsByPhase(summary, units, id) : [];
 
   const stats: { label: string; value: number | null; as: "time" | "int" }[] = [
     { label: "Féodal", value: facts.feudalAt, as: "time" },
@@ -111,6 +116,7 @@ async function Analysis({ params }: { params: Promise<{ id: string; gameId: stri
 
       <Opportunities report={report} />
       <TeamView report={report} viewer={id} />
+      <Compositions phases={phases} viewer={player.name} />
       <EveryPlayer report={report} />
 
       <p data-reveal className="text-xs text-muted-foreground">
