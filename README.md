@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Replay Lab
 
-## Getting Started
+Site e-sport sans pub, non commercial et open source : profils joueurs, analyse de parties à partir des statistiques, patch notes lisibles, tier lists et e-sport. Premier jeu : **Age of Empires IV**, puis League of Legends.
 
-First, run the development server:
+## Ce qui marche aujourd'hui
+
+- Recherche d'un joueur AoE IV par pseudo ou identifiant aoe4world (`/aoe4/recherche?q=…`).
+- Page profil : classements par mode et 20 dernières parties (`/aoe4/joueurs/8916202`).
+- Analyse d'une partie : timings d'âge, villageois, ressources non dépensées, combats, APM, avec points forts et points à travailler (`/aoe4/joueurs/8916202/parties/263557723`).
+
+Les seuils de l'analyse sont provisoires (`src/lib/analysis/aoe4.ts`). Ils seront remplacés par les moyennes des joueurs de même Elo et de même civilisation.
+
+## Sources de données
+
+- [aoe4world](https://aoe4world.com/api) : profils, parties, classements.
+- Le détail d'une partie vient de la route de résumé du site aoe4world, qui ne fait pas partie de l'API documentée. **L'accord d'aoe4world est à obtenir avant une mise en ligne publique.**
+
+## Lancer le projet
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm test         # tests de l'analyse sur une vraie partie
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Derrière un proxy HTTP (environnement cloud), lancez Node avec `NODE_USE_ENV_PROXY=1`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Mentions
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Age of Empires IV © Microsoft Corporation. Replay Lab a été créé selon les [Game Content Usage Rules](https://www.xbox.com/en-US/developers/rules) de Microsoft. Il n'est ni approuvé ni affilié à Microsoft.
