@@ -1,0 +1,48 @@
+import { cacheLife } from "next/cache";
+import type { CivCode } from "./civs";
+import type { BuildOrder } from "./types";
+
+// aoe4guides.com proxies only single builds; list endpoints live on the API host.
+const API = "https://aoe4-guides-api-7h2vti5ckq-ey.a.run.app";
+export const SITE = "https://aoe4guides.com";
+export const buildUrl = (id: string) => `${SITE}/builds/${id}`;
+
+const USER_AGENT =
+  process.env.AOE4GUIDES_USER_AGENT ?? "ReplayLab/0.1 (+https://github.com/Papitiery-lab/replay-lab)";
+
+export class Aoe4GuidesError extends Error {
+  constructor(
+    public status: number,
+    url: string,
+  ) {
+    super(`aoe4guides ${status} on ${url}`);
+  }
+}
+
+async function getJson<T>(path: string): Promise<T> {
+  const url = `${API}${path}`;
+  const res = await fetch(url, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
+  if (!res.ok) throw new Aoe4GuidesError(res.status, url);
+  return (await res.json()) as T;
+}
+
+export const ORDER_BY = ["score", "timeCreated", "views"] as const;
+export type OrderBy = (typeof ORDER_BY)[number];
+
+/**
+ * Up to 10 builds (the API has no pagination). Cached a few minutes: the author
+ * asks clients to respect the cache and not to crawl the whole catalogue.
+ */
+export async function listBuilds(civ?: CivCode, orderBy: OrderBy = "score"): Promise<BuildOrder[]> {
+  "use cache";
+  cacheLife("minutes");
+  const q = new URLSearchParams({ orderBy });
+  if (civ) q.set("civ", civ);
+  return getJson(`/builds?${q}`);
+}
+
+export async function getBuild(id: string): Promise<BuildOrder> {
+  "use cache";
+  cacheLife("hours");
+  return getJson(`/builds/${encodeURIComponent(id)}`);
+}
