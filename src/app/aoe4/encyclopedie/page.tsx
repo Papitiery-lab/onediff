@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { getIndex, isKind, KINDS, type Kind } from "@/games/aoe4/data/catalog";
+import { frenchName, getIndex, isKind, KINDS, type Kind } from "@/games/aoe4/data/catalog";
 import { DATA_CIVS } from "@/games/aoe4/data/civs";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
@@ -16,9 +16,10 @@ async function Catalog({ searchParams }: { searchParams: Promise<Search> }) {
   const civ = sp.civ && sp.civ in DATA_CIVS ? sp.civ : undefined;
   const q = sp.q?.trim().toLowerCase() || undefined;
   const base = { type: kind === "unites" ? undefined : kind, civ, q: sp.q?.trim() || undefined };
-  const items = (await getIndex(kind)).filter(
-    (i) => (!civ || i.civs.includes(civ)) && (!q || i.name.toLowerCase().includes(q)),
-  );
+  const items = (await getIndex(kind))
+    .map((i) => ({ ...i, fr: frenchName(kind, i.id, i.name) }))
+    .filter((i) => (!civ || i.civs.includes(civ)) && (!q || `${i.fr} ${i.name}`.toLowerCase().includes(q)))
+    .sort((a, b) => a.fr.localeCompare(b.fr, "fr"));
   const civs = Object.keys(DATA_CIVS).sort((a, b) => civLabel(DATA_CIVS[a]).localeCompare(civLabel(DATA_CIVS[b]), "fr"));
 
   return (
@@ -70,7 +71,7 @@ async function Catalog({ searchParams }: { searchParams: Promise<Search> }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={i.icon} alt="" width={40} height={40} loading="lazy" className="size-10 shrink-0 rounded" />
               <span className="min-w-0">
-                <span className="block truncate font-medium">{i.name}</span>
+                <span className="block truncate font-medium">{i.fr}</span>
                 <span className="block truncate text-xs text-muted-foreground">
                   {[i.category, i.unique ? "unique" : null].filter(Boolean).join(" · ")}
                 </span>

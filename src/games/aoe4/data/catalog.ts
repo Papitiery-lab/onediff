@@ -1,15 +1,21 @@
 import { cacheLife } from "next/cache";
+import { resolve } from "./names";
 
 // Game data (units, buildings, technologies) from https://data.aoe4world.com,
 // generated from the game files by the aoe4world community (MIT licence).
 const BASE = "https://data.aoe4world.com";
 
 export const KINDS = {
-  unites: { file: "units", label: "Unités", one: "unité" },
-  batiments: { file: "buildings", label: "Bâtiments", one: "bâtiment" },
-  technologies: { file: "technologies", label: "Technologies", one: "technologie" },
+  unites: { file: "units", label: "Unités", one: "unité", names: "unit" },
+  batiments: { file: "buildings", label: "Bâtiments", one: "bâtiment", names: "building" },
+  technologies: { file: "technologies", label: "Technologies", one: "technologie", names: "technology" },
 } as const;
 export type Kind = keyof typeof KINDS;
+
+/** Official French name from the names dictionary, or the English one when it has none. */
+export function frenchName(kind: Kind, id: string, english: string): string {
+  return resolve(id.replace(/-/g, "_"), { type: KINDS[kind].names })?.fr ?? english;
+}
 export const isKind = (v: unknown): v is Kind => typeof v === "string" && v in KINDS;
 
 export type Costs = { food: number; wood: number; stone: number; gold: number; oliveoil?: number; total: number; popcap: number; time: number };

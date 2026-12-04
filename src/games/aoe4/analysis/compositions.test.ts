@@ -38,7 +38,7 @@ describe("compositionsByPhase", () => {
     const me = phases[0].sides[0].players.find((p) => p.name === "Papitiery")!;
     const pagoda = me.produced.find((u) => u.key === "iron_pagoda")!;
     expect(pagoda.score).toBeGreaterThan(0);
-    expect(pagoda.label).toBe("Iron Pagoda");
+    expect(pagoda.label).toBe("Pagode de fer");
     expect(me.score).not.toBeNull();
     expect(me.best.length).toBeGreaterThan(0);
     expect(me.best[0].score).toBeGreaterThanOrEqual(me.best.at(-1)!.score);

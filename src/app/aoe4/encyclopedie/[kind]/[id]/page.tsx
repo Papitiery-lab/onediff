@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { AGE_NAMES, getEntry, isKind, KINDS, type Costs, type Stage } from "@/games/aoe4/data/catalog";
+import { AGE_NAMES, getEntry, isKind, KINDS, type Costs, type Stage, frenchName } from "@/games/aoe4/data/catalog";
 import { DATA_CIVS } from "@/games/aoe4/data/civs";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { getFandomPage } from "@/games/aoe4/fandom/client";
@@ -54,7 +54,8 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={e.icon} alt="" width={64} height={64} className="size-16 rounded-lg" />
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight">{e.name}</h1>
+            <h1 className="text-3xl font-semibold tracking-tight">{frenchName(kind, e.id, e.name)}</h1>
+            {frenchName(kind, e.id, e.name) !== e.name && <p className="text-sm text-muted-foreground">En anglais : {e.name}</p>}
             <p className="text-sm text-muted-foreground">
               {[e.category, e.unique ? "unique" : null, `à partir de l'${AGE_NAMES[e.minAge]?.replace(/^Âge /, "âge ") ?? "âge " + e.minAge}`]
                 .filter(Boolean)

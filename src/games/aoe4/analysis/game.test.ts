@@ -33,7 +33,7 @@ describe("buildSteps", () => {
   it("lists first occurrences in order, without villagers", () => {
     const me = game.players.find((p) => p.name === "Papitiery")!;
     const steps = buildSteps(me);
-    expect(steps[0]).toMatchObject({ at: 28, label: "House" });
+    expect(steps[0]).toMatchObject({ at: 28, label: "Habitation" });
     expect(steps.find((s) => s.type === "Age")).toMatchObject({ at: 245, label: "Âge féodal" });
     expect(steps.some((s) => /villager/i.test(s.label))).toBe(false);
   });
