@@ -45,6 +45,15 @@ describe("counterUnits", () => {
     expect(out.map((s) => s.key)).not.toContain("iron_pagoda");
   });
 
+  it("reads Jin horse archers as data.aoe4world's Mohe Tribesman, both ways", () => {
+    const mine = counterUnits(units, { enemy: { spearman: 10 }, civ: "jin_dynasty", age: 3, limit: 20 });
+    expect(mine.map((s) => s.key)).toContain("horse_archer");
+    expect(mine.map((s) => s.key)).not.toContain("mohe_tribesman");
+
+    const theirs = counterUnits(units, { enemy: { horse_archer: 10 }, civ: "fr", age: 3, enemyCiv: "jin_dynasty" });
+    expect(theirs[0].against[0].enemyName).toMatch(/Mohe Tribesman/);
+  });
+
   it("ignores villagers and unknown keys", () => {
     expect(counterUnits(units, { enemy: { villager: 30, unknown_unit: 3 }, civ: "fr", age: 2 })).toEqual([]);
   });
