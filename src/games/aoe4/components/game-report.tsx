@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronDown, Crosshair } from "lucide-react";
 import type { GameReport, PlayerReport } from "@/games/aoe4/analysis/game";
+import type { Phase } from "@/games/aoe4/analysis/compositions";
 import { civLabel, formatTime } from "@/games/aoe4/aoe4world/labels";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -169,6 +170,85 @@ export function EveryPlayer({ report }: { report: GameReport }) {
       </h2>
       {report.teams.flat().map((p) => (
         <PlayerDetails key={p.profileId} p={p} open={p === report.me} />
+      ))}
+    </section>
+  );
+}
+
+const indexColor = (i: number | null) =>
+  i === null ? "text-muted-foreground" : i >= 1.2 ? "text-emerald-400" : i <= 0.8 ? "text-rose-400" : "text-foreground";
+const fmtIndex = (i: number | null) => (i === null ? "—" : `×${i.toFixed(2).replace(".", ",")}`);
+
+export function Compositions({ phases, viewer }: { phases: Phase[]; viewer: string | undefined }) {
+  if (phases.length === 0) return null;
+  return (
+    <section className="space-y-3">
+      <h2 data-reveal className="text-lg font-semibold">
+        Compositions d&apos;armée par phase
+      </h2>
+      <p data-reveal className="text-sm text-muted-foreground">
+        Chaque unité est notée contre l&apos;armée produite en face pendant la même phase, à ressources égales :
+        au-dessus de ×1 elle gagne l&apos;échange, en dessous elle le perd. Les meilleurs choix sont pris dans les unités
+        de la civilisation à cet âge. Calcul à partir des dégâts, bonus et armures de data.aoe4world, sans les
+        technologies ni la micro.
+      </p>
+      {phases.map((ph) => (
+        <Card key={ph.age} data-reveal size="sm">
+          <CardHeader>
+            <CardTitle className="text-sm">
+              {ph.label} <span className="font-normal text-muted-foreground">· {formatTime(ph.from)} à {formatTime(ph.to)}</span>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Joueur</TableHead>
+                  <TableHead>Unités produites</TableHead>
+                  <TableHead className="text-right">Efficacité</TableHead>
+                  <TableHead>Meilleurs choix contre l&apos;adversaire</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {ph.sides.flatMap((side) =>
+                  side.players.map((p) => (
+                    <TableRow key={`${side.team}-${p.name}`}>
+                      <TableCell className="align-top">
+                        <span className={p.name === viewer ? "font-semibold" : ""}>{p.name}</span>
+                        <span className="block text-xs text-muted-foreground">{civLabel(p.civilization)}</span>
+                      </TableCell>
+                      <TableCell className="align-top whitespace-normal">
+                        {p.produced.length === 0 ? (
+                          <span className="text-muted-foreground">Aucune unité militaire</span>
+                        ) : (
+                          <span className="flex flex-wrap gap-x-3 gap-y-1">
+                            {p.produced.map((u) => (
+                              <span key={u.key}>
+                                {u.label} ×{u.count} <span className={`tabular-nums ${indexColor(u.score)}`}>{fmtIndex(u.score)}</span>
+                              </span>
+                            ))}
+                          </span>
+                        )}
+                      </TableCell>
+                      <TableCell className={`text-right align-top font-medium tabular-nums ${indexColor(p.score)}`}>
+                        {fmtIndex(p.score)}
+                      </TableCell>
+                      <TableCell className="align-top whitespace-normal">
+                        <span className="flex flex-wrap gap-x-3 gap-y-1">
+                          {p.best.map((b) => (
+                            <span key={b.key} title={b.reason}>
+                              {b.label} <span className={`tabular-nums ${indexColor(b.score)}`}>{fmtIndex(b.score)}</span>
+                            </span>
+                          ))}
+                        </span>
+                      </TableCell>
+                    </TableRow>
+                  )),
+                )}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
       ))}
     </section>
   );
