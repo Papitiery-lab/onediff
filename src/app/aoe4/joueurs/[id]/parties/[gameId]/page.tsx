@@ -6,6 +6,8 @@ import type { GamePlayer } from "@/games/aoe4/aoe4world/types";
 import { getGame, getGameSummary, SUMMARY_PROFILES, type Aoe4WorldError } from "@/games/aoe4/aoe4world/client";
 import { civLabel, formatTime, modeLabel, winReasonLabel } from "@/games/aoe4/aoe4world/labels";
 import { analyzeGame, type Finding } from "@/games/aoe4/analysis/aoe4";
+import { analyzeWholeGame } from "@/games/aoe4/analysis/game";
+import { EveryPlayer, Opportunities, TeamView } from "@/games/aoe4/components/game-report";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CountUp } from "@/components/motion/count-up";
 import { Reveal } from "@/components/motion/reveal";
@@ -60,6 +62,7 @@ async function Analysis({ params }: { params: Promise<{ id: string; gameId: stri
   const result = analyzeGame(summary, id);
   if (!result) notFound();
   const { player, facts, findings } = result;
+  const report = analyzeWholeGame(summary, id);
 
   const stats: { label: string; value: number | null; as: "time" | "int" }[] = [
     { label: "Féodal", value: facts.feudalAt, as: "time" },
@@ -105,6 +108,10 @@ async function Analysis({ params }: { params: Promise<{ id: string; gameId: stri
       <FindingList title="Points forts" items={findings.filter((f) => f.kind === "strength")} />
       <FindingList title="À travailler" items={findings.filter((f) => f.kind === "weakness")} />
       <FindingList title="Repères" items={findings.filter((f) => f.kind === "info")} />
+
+      <Opportunities report={report} />
+      <TeamView report={report} viewer={id} />
+      <EveryPlayer report={report} />
 
       <p data-reveal className="text-xs text-muted-foreground">
         Seuils provisoires : ils seront remplacés par les moyennes des joueurs de même Elo et de même civilisation.
