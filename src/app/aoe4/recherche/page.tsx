@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { searchPlayers } from "@/games/aoe4/aoe4world/client";
 import { Card, CardContent } from "@/components/ui/card";
 import { SearchForm } from "../../search-form";
+import { AddToMyAccounts } from "@/games/aoe4/components/my-accounts";
 
 export const metadata = { title: "Recherche" };
 
@@ -20,16 +21,18 @@ async function Results({ searchParams }: { searchParams: Promise<{ q?: string }>
     <Card>
       <CardContent className="divide-y divide-border">
         {players.map((p) => (
-          <Link
-            key={p.profile_id}
-            href={`/aoe4/joueurs/${p.profile_id}`}
-            className="flex items-center justify-between py-2.5 transition-colors hover:text-amber-400"
-          >
-            <span>{p.name}</span>
-            <span className="text-xs text-muted-foreground">
-              {p.country?.toUpperCase()} · #{p.profile_id}
-            </span>
-          </Link>
+          <div key={p.profile_id} className="flex items-center gap-2 py-1.5">
+            <Link
+              href={`/aoe4/joueurs/${p.profile_id}`}
+              className="flex min-w-0 flex-1 items-center justify-between gap-3 py-1 transition-colors hover:text-amber-400"
+            >
+              <span className="truncate">{p.name}</span>
+              <span className="shrink-0 text-xs text-muted-foreground">
+                {p.country?.toUpperCase()} · #{p.profile_id}
+              </span>
+            </Link>
+            <AddToMyAccounts id={p.profile_id} compact />
+          </div>
         ))}
       </CardContent>
     </Card>

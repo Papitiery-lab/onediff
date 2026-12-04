@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AddToMyAccounts } from "@/games/aoe4/components/my-accounts";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ChevronRight, ExternalLink } from "lucide-react";
@@ -49,9 +50,9 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
           >
             {player.country?.toUpperCase()} · voir sur aoe4world <ExternalLink className="size-3" />
           </a>
-          <Link href={`/aoe4/comptes?ids=${id}`} className="mt-1 ml-4 inline-flex text-sm text-amber-400 hover:underline">
-            Réunir avec mes autres comptes
-          </Link>
+          <div className="mt-3">
+            <AddToMyAccounts id={id} />
+          </div>
         </div>
       </header>
 
