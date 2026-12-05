@@ -10,6 +10,7 @@ import { RemoveChipLink } from "@/components/common/removable-chip";
 import { Autocomplete } from "@/components/common/autocomplete";
 import { getPlayer, getPlayerGames, searchPlayers } from "@/games/aoe4/aoe4world/client";
 import { RestoreMyAccounts, SyncMyAccounts } from "@/games/aoe4/components/my-accounts";
+import { myProfiles } from "@/games/aoe4/my-profiles";
 import { civTotals, mergeGames, parseProfileIds, totalsByMode } from "@/games/aoe4/aoe4world/accounts";
 import { civLabel, formatTime, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
@@ -88,7 +89,10 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("Aoe4Accounts");
-  const current = parseProfileIds([sp.ids ?? ""]);
+  // Opened from "Moi" with no list: a signed-in player sees the accounts linked to their 1DIFF account,
+  // not an older list kept in this browser.
+  const fresh = sp.ids === undefined && !sp.ajout;
+  const current = fresh ? await myProfiles() : parseProfileIds([sp.ids ?? ""]);
   const added = parseProfileIds([sp.ajout ?? ""]);
   // Not an id or a link: look the pseudo up.
   const pseudo = sp.ajout?.trim() ?? "";
@@ -107,7 +111,7 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
   if (ids.length === 0) {
     return (
       <>
-        {sp.ids === undefined && !sp.ajout ? <RestoreMyAccounts /> : <SyncMyAccounts ids={[]} />}
+        {fresh ? <RestoreMyAccounts /> : <SyncMyAccounts ids={[]} />}
         {choice}
         <p className="max-w-xl text-muted-foreground">
           {t("intro")}
