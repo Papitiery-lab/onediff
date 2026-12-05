@@ -1,0 +1,50 @@
+import { io } from "next/cache";
+import { currentUser } from "@/core/account/current";
+import { syncBadges } from "@/core/gamification/store";
+import { getPlayer } from "@/games/aoe4/aoe4world/client";
+import { loadMasteries, loadStartTimes, loadStyleGames } from "@/games/aoe4/gamification/load";
+import { bestLeagueStreak, PILLAR_SEASONS, pillarBadge, progressBadge, type WeekProgress } from "@/games/aoe4/gamification/moment";
+import { rhythmBadges } from "@/games/aoe4/gamification/rhythm";
+import { aoe4Snapshot, changeLabel, masteryTier } from "@/games/aoe4/gamification/snapshot";
+import { mainCiv, styleBadges } from "@/games/aoe4/gamification/styles";
+import { Celebration, type CelebrationItem } from "./celebration";
+
+/**
+ * Saves the signed-in player's badges in their 1DIFF account and celebrates what is new since the last visit.
+ * Only for the player's own accounts (never a favourite or a profile opened by link). The loads are the
+ * same cached calls as the sections of the page.
+ */
+export async function BadgeSync({ profileIds, week, weekId }: { profileIds: number[]; week: WeekProgress; weekId: string }) {
+  const me = await currentUser();
+  if (!me || profileIds.length === 0) return null;
+  const [{ list }, styleGames, times, players] = await Promise.all([
+    loadMasteries(profileIds),
+    loadStyleGames(profileIds),
+    loadStartTimes(profileIds),
+    Promise.all(profileIds.map((id) => getPlayer(id).catch(() => null))),
+  ]);
+  await io();
+  const ladders = players.flatMap((p) => (p ? [p.modes.rm_team, p.modes.rm_solo] : []));
+  const streak = bestLeagueStreak(ladders);
+  const snapshot = aoe4Snapshot({
+    masteries: list,
+    styles: styleBadges(styleGames),
+    mainCiv: mainCiv(styleGames),
+    rhythm: rhythmBadges(times, new Date()),
+    moment: [progressBadge(week), pillarBadge(ladders)],
+    weekId,
+    pillarLeague: streak && streak.seasons >= PILLAR_SEASONS ? streak.league : null,
+  });
+  const result = await syncBadges(me.db, me.user.id, "aoe4", snapshot).catch(() => null);
+  if (!result) return null;
+
+  const items: CelebrationItem[] = result.first
+    ? []
+    : [
+        ...result.gained.map((c) => ({ kind: "gained" as const, label: changeLabel(c), tier: masteryTier(c) })),
+        ...result.lost.map((c) => ({ kind: "lost" as const, label: changeLabel(c), tier: null })),
+      ];
+  const held = [...snapshot.values()].filter((v) => v !== null).length;
+  if (result.first && held > 0) items.push({ kind: "start", label: `${held} badges`, tier: null });
+  return items.length ? <Celebration items={items} /> : null;
+}
