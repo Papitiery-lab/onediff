@@ -1,3 +1,4 @@
+import { ScrollRow } from "@/components/common/scroll-row";
 import { Link } from "@/i18n/navigation";
 import { io } from "next/cache";
 import { notFound } from "next/navigation";
@@ -473,7 +474,7 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
         )}
       </header>
 
-      <nav aria-label="Vues" className="-mx-4 flex gap-1 overflow-x-auto border-b border-border px-4">
+      <ScrollRow aria-label="Vues" className="-mx-4 flex gap-1 overflow-x-auto border-b border-border px-4">
         {VIEWS.map((v) => (
           <Link
             key={v.id}
@@ -487,7 +488,7 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
             {v.label}
           </Link>
         ))}
-      </nav>
+      </ScrollRow>
 
       {view === "apercu" && <Overview t={t} now={now} />}
       {view === "matchs" && <Matches t={t} now={now} />}

@@ -13,7 +13,8 @@ import {
 import { edge, getUnits, type DataVariation } from "@/games/aoe4/data/counters";
 import { DATA_CIVS } from "@/games/aoe4/data/civs";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
-import { CivMark, CivMarks } from "@/games/aoe4/components/civ-marks";
+import { CivPicker } from "@/games/aoe4/components/civ-picker";
+import { CivMarks } from "@/games/aoe4/components/civ-marks";
 import { cn } from "@/lib/utils";
 
 const ROOT = "/aoe4/encyclopedie";
@@ -275,20 +276,11 @@ export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: stri
             </div>
           )}
         </div>
-        <nav aria-label="Civilisation" className="flex flex-wrap items-center gap-1">
-          <Link
-            href={href({ civ: undefined })}
-            aria-current={!civ ? "page" : undefined}
-            className={cn("border px-2 py-1 text-xs", !civ ? "border-info bg-info/15" : "border-border text-muted-foreground hover:text-foreground")}
-          >
-            {el.civs.length} civs
-          </Link>
-          {el.civs.map((c) => (
-            <Link key={c} href={href({ civ: c })} aria-current={civ === c ? "page" : undefined} title={civLabel(DATA_CIVS[c] ?? c)}>
-              <CivMark code={c} className={cn("h-6 min-w-8 text-[10px]", civ === c && "border-info bg-info text-white")} />
-            </Link>
-          ))}
-        </nav>
+        <CivPicker
+          label="Civilisation"
+          all={{ label: `${el.civs.length} civs`, href: href({ civ: undefined }), active: !civ }}
+          choices={el.civs.map((c) => ({ key: c, slug: DATA_CIVS[c] ?? c, label: civLabel(DATA_CIVS[c] ?? c), href: href({ civ: c }), active: civ === c }))}
+        />
       </header>
 
       {description && <p className="max-w-3xl leading-relaxed whitespace-pre-line">{description}</p>}

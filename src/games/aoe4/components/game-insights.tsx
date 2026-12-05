@@ -1,3 +1,4 @@
+import { ScrollRow } from "@/components/common/scroll-row";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import type { GameReport } from "@/games/aoe4/analysis/game";
@@ -19,7 +20,7 @@ export type AnalysisView = (typeof ANALYSIS_VIEWS)[number];
 export function AnalysisTabs({ current, hrefFor }: { current: AnalysisView; hrefFor: (v: AnalysisView) => string }) {
   const t = useTranslations("GameAnalysis.tabs");
   return (
-    <nav
+    <ScrollRow
       aria-label={t("label")}
       className="sticky top-[72px] z-20 -mx-4 overflow-x-auto border-b border-border bg-background/90 px-4 backdrop-blur [scrollbar-width:none]"
     >
@@ -41,7 +42,7 @@ export function AnalysisTabs({ current, hrefFor }: { current: AnalysisView; href
           </li>
         ))}
       </ul>
-    </nav>
+    </ScrollRow>
   );
 }
 

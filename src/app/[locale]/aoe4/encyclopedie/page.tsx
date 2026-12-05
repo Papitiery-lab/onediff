@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { getCatalog, getTechnologies, UNIT_ROLES } from "@/games/aoe4/data/encyclopedia";
 import { isKind } from "@/games/aoe4/data/catalog";
 import { orderedCivs } from "@/games/aoe4/data/civ-guide";
+import { CivPicker } from "@/games/aoe4/components/civ-picker";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { EncyclopediaSearch } from "@/games/aoe4/components/encyclopedia-search";
 
@@ -73,22 +74,17 @@ function Civs() {
   return (
     <section id="civilisations" className="scroll-mt-24 space-y-3">
       <h2 className="text-lg">Civilisations</h2>
-      <ul className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
-        {orderedCivs().map(({ slug, guide }) => (
-          <li key={slug} className="border-b border-border">
-            <Link
-              href={`${PATH}/civilisations/${slug}`}
-              className={guide.variantOf ? "group block border-l-2 border-brand/50 py-2.5 pl-3" : "group block py-2.5"}
-            >
-              <span className="flex items-baseline gap-2">
-                <span className="font-medium group-hover:text-brand-text">{civLabel(slug)}</span>
-                {guide.variantOf && <span className="text-[11px] text-muted-foreground">variante</span>}
-              </span>
-              <span className="block truncate text-xs text-muted-foreground">{guide.keywords.join(" · ")}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <CivPicker
+        label="Civilisations"
+        wrap
+        choices={orderedCivs().map(({ slug, guide }) => ({
+          key: slug,
+          slug,
+          label: civLabel(slug),
+          href: `${PATH}/civilisations/${slug}`,
+          note: guide.variantOf ? "variante" : undefined,
+        }))}
+      />
     </section>
   );
 }

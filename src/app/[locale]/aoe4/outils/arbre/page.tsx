@@ -1,10 +1,9 @@
-import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { DATA_CIVS } from "@/games/aoe4/data/civs";
 import { getTechTree } from "@/games/aoe4/tools/tech-tree";
 import { TechTreeView } from "@/games/aoe4/components/tech-tree-view";
-import { cn } from "@/lib/utils";
+import { CivPicker } from "@/games/aoe4/components/civ-picker";
 
 export const metadata = { title: "Arbre des technologies AoE IV" };
 
@@ -17,22 +16,10 @@ async function Tree({ searchParams }: { searchParams: Promise<Search> }) {
   const tree = await getTechTree(civ);
   return (
     <>
-      <nav aria-label="Civilisation" className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 sm:flex-wrap">
-        {CIVS.map((c) => (
-          <Link
-            key={c}
-            href={`/aoe4/outils/arbre?civ=${c}`}
-            aria-current={c === civ ? "page" : undefined}
-            scroll={false}
-            className={cn(
-              "shrink-0 rounded-md border px-3 py-1.5 text-sm whitespace-nowrap transition-colors",
-              c === civ ? "border-info bg-info/15 text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {civLabel(DATA_CIVS[c])}
-          </Link>
-        ))}
-      </nav>
+      <CivPicker
+        label="Civilisation"
+        choices={CIVS.map((c) => ({ key: c, slug: DATA_CIVS[c], label: civLabel(DATA_CIVS[c]), href: `/aoe4/outils/arbre?civ=${c}`, active: c === civ }))}
+      />
       <TechTreeView key={civ} tree={tree} />
     </>
   );

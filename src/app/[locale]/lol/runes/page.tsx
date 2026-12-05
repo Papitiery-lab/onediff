@@ -1,3 +1,4 @@
+import { ScrollRow } from "@/components/common/scroll-row";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getRunes, type Lang, type Rune } from "@/games/lol/data/ddragon";
@@ -31,7 +32,7 @@ async function Paths() {
   const paths = await getRunes(lang);
   return (
     <>
-      <nav aria-label={t("paths")} className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1">
+      <ScrollRow aria-label={t("paths")} className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1">
         {paths.map((p) => (
           <a key={p.id} href={`#${p.key}`} className="rounded-lg flex shrink-0 items-center gap-2 border border-transparent px-3 py-2 text-sm text-muted-foreground hover:text-foreground">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -39,7 +40,7 @@ async function Paths() {
             {p.name}
           </a>
         ))}
-      </nav>
+      </ScrollRow>
       {paths.map((p) => (
         <section key={p.id} id={p.key} className="scroll-mt-20 space-y-3">
           <h2 className="flex items-center gap-2">

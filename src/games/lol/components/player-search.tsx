@@ -38,7 +38,7 @@ export function PlayerSearch({
           minLength={5}
         />
       </div>
-      <Button type="submit" size="lg" className="h-10 rounded-lg bg-brand text-on-brand btn-press">
+      <Button type="submit" size="lg" className="h-10 rounded-lg bg-brand text-on-brand btn-press max-sm:w-full">
         {t("search")}
       </Button>
     </form>
