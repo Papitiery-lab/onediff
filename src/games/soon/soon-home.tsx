@@ -1,3 +1,4 @@
+import { ScrollRow } from "@/components/common/scroll-row";
 import { HeroBackdrop } from "@/components/common/hero-backdrop";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -32,7 +33,7 @@ async function PlannedTabs({ game }: { game: SoonGame }) {
   const s = await getTranslations("SoonGame");
   return (
     <div className="-mt-10 mb-8 mx-[calc(50%-50vw)] border-b border-border/60">
-      <div className="mx-auto flex max-w-5xl items-center gap-1 overflow-x-auto px-4 text-sm whitespace-nowrap [scrollbar-width:none]">
+      <ScrollRow aria-label={game.name} className="mx-auto flex max-w-5xl items-center gap-1 overflow-x-auto px-4 text-sm whitespace-nowrap [scrollbar-width:none]">
         <span className={cn("mr-3 shrink-0 py-3 font-semibold", INK)} style={ink(game)}>
           {game.short}
         </span>
@@ -44,7 +45,7 @@ async function PlannedTabs({ game }: { game: SoonGame }) {
             {t(TAB[sec])}
           </span>
         ))}
-      </div>
+      </ScrollRow>
     </div>
   );
 }

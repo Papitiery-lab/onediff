@@ -57,8 +57,13 @@ export function AddToMyAccounts({ id, compact = false }: { id: number; compact?:
   if (mine === null) return null;
   if (mine.includes(id))
     return (
-      <Link href={accountsHref(mine)} className={cls}>
-        <Check className="size-3.5" /> {t("inMine")}{mine.length > 1 ? ` (${mine.length})` : ""}
+      <Link href={accountsHref(mine)} className={cls} aria-label={compact ? t("inMine") : undefined} title={compact ? t("inMine") : undefined}>
+        <Check className="size-3.5" />{" "}
+        {/* Compact (search results): the icon alone on phones, so the names keep their room. */}
+        <span className={compact ? "max-sm:hidden" : undefined}>
+          {t("inMine")}
+          {mine.length > 1 ? ` (${mine.length})` : ""}
+        </span>
       </Link>
     );
   const next = [...mine, id].slice(-10);
@@ -66,12 +71,18 @@ export function AddToMyAccounts({ id, compact = false }: { id: number; compact?:
     <button
       type="button"
       className={cls}
+      aria-label={compact ? t("addMine") : undefined}
+      title={compact ? t("addMine") : undefined}
       onClick={() => {
         write(next);
         router.push(accountsHref(next));
       }}
     >
-      <Plus className="size-3.5" /> {t("addMine")}{mine.length > 0 ? ` (${mine.length + 1})` : ""}
+      <Plus className="size-3.5" />{" "}
+      <span className={compact ? "max-sm:hidden" : undefined}>
+        {t("addMine")}
+        {mine.length > 0 ? ` (${mine.length + 1})` : ""}
+      </span>
     </button>
   );
 }

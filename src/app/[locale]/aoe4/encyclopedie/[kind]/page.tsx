@@ -7,8 +7,9 @@ import { fold, getList } from "@/games/aoe4/data/encyclopedia";
 import { DATA_CIVS } from "@/games/aoe4/data/civs";
 import { orderedCivs } from "@/games/aoe4/data/civ-guide";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
+import { CivPicker } from "@/games/aoe4/components/civ-picker";
 import { CivMarks } from "@/games/aoe4/components/civ-marks";
-import { FilterLinks, withParams } from "@/components/common/filter-links";
+import { withParams } from "@/components/common/filter-links";
 
 type Search = { civ?: string; q?: string };
 const ROOT = "/aoe4/encyclopedie";
@@ -39,18 +40,16 @@ async function List({ kind, searchParams }: { kind: Kind; searchParams: Promise<
 
   return (
     <>
-      <FilterLinks
+      <CivPicker
         label="Civilisation"
-        current={civ ?? "all"}
-        wrap
-        items={[
-          { value: "all", label: "Toutes", href: withParams(path, { q }, { civ: undefined }) },
-          ...orderedCivs().map(({ guide, slug }) => ({
-            value: guide.code,
-            label: civLabel(slug),
-            href: withParams(path, { q }, { civ: guide.code }),
-          })),
-        ]}
+        all={{ label: "Toutes", href: withParams(path, { q }, { civ: undefined }), active: !civ }}
+        choices={orderedCivs().map(({ guide, slug }) => ({
+          key: slug,
+          slug,
+          label: civLabel(slug),
+          href: withParams(path, { q }, { civ: guide.code }),
+          active: civ === guide.code,
+        }))}
       />
       <form action={path} className="flex flex-wrap items-center gap-2" role="search">
         {civ && <input type="hidden" name="civ" value={civ} />}
