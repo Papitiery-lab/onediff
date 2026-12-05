@@ -436,7 +436,19 @@
     "sources": "Statistiques : les {count} dernières parties {filter} sur aoe4world (au plus {max} par compte).",
     "sourcesSeason": "Statistiques : les {count} dernières parties {filter} de la saison {season} sur aoe4world (au plus {max} par compte).",
     "loading": "Calcul des statistiques…",
-    "winsCount": "{count, plural, one {# victoire} other {# victoires}}"
+    "winsCount": "{count, plural, one {# victoire} other {# victoires}}",
+    "matchups": "Matchups",
+    "matchupsSoloHint": "Ta civilisation contre la sienne, sur tes {count} dernières parties, toutes saisons (au moins 2 parties)",
+    "matchupsTeamHint": "Les civilisations d’en face, sur tes {count} dernières parties, toutes saisons (au moins 2 parties)",
+    "favourable": "Favorables",
+    "unfavourable": "Défavorables",
+    "versus": "{mine} contre {theirs}",
+    "against": "Contre {civ}",
+    "notEnough": "Pas encore assez de parties",
+    "strategies": "Stratégies",
+    "strategiesHint": "Ouvertures reconnues sur tes {count} dernières parties, toutes saisons (au moins 2 parties)",
+    "myWinning": "Tes stratégies qui gagnent",
+    "theirWinning": "Stratégies adverses qui te font perdre"
   },
   "Aoe4Compare": {
     "unranked": "Non classé",

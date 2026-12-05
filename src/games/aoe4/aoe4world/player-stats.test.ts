@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { mergeGames } from "./accounts";
 import type { Game } from "./types";
-import { ageAdvice, ageTimes, durationTally, frequentTeammates, headToHead, mapTally, median, recentForm, seasonsOf } from "./player-stats";
+import { ageAdvice, ageTimes, bestAndWorst, durationTally, enemyOpeningTally, frequentTeammates, headToHead, mapTally, matchupTally, median, recentForm, seasonsOf } from "./player-stats";
 import { rankProgress } from "./stats";
 
 const pl = (profile_id: number, result: "win" | "loss", rating_diff = 10) => ({
@@ -84,5 +84,37 @@ describe("headToHead", () => {
     const v = headToHead(raw, 1, 9);
     expect(v.against).toEqual({ games: 2, wins: 1, winRate: 50 });
     expect(v.latest[0].game.game_id).toBe(3);
+  });
+});
+
+describe("matchups and strategies", () => {
+  it("counts 1v1 matchups as my civ against theirs", () => {
+    const g = mergeGames([{ account: 1, games: [game(4, "Arabia", 600, [[pl(1, "win")], [pl(9, "loss")]])] }]);
+    expect(matchupTally(g, false)).toEqual([{ key: "french>french", games: 1, wins: 1, winRate: 100 }]);
+  });
+
+  it("counts each enemy civ once per team game", () => {
+    const t = matchupTally(games, true);
+    expect(t).toEqual([{ key: "french", games: 3, wins: 1, winRate: 33 }]);
+  });
+
+  it("splits favourable and unfavourable lines, with a minimum of games", () => {
+    const r = bestAndWorst([
+      { key: "a", games: 4, wins: 3, winRate: 75 },
+      { key: "b", games: 3, wins: 0, winRate: 0 },
+      { key: "c", games: 1, wins: 1, winRate: 100 },
+      { key: "d", games: 2, wins: 1, winRate: 50 },
+    ]);
+    expect(r.good.map((x) => x.key)).toEqual(["a", "d"]);
+    expect(r.bad.map((x) => x.key)).toEqual(["b"]);
+  });
+
+  it("tallies the openings of the other side", () => {
+    expect(
+      enemyOpeningTally([
+        { result: "loss", enemyOpenings: [{ label: "Rush féodal" }] },
+        { result: "win", enemyOpenings: [{ label: "Rush féodal" }, { label: "Boom" }] },
+      ])[0],
+    ).toEqual({ key: "Rush féodal", games: 2, wins: 1, winRate: 50 });
   });
 });

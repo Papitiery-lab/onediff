@@ -22,6 +22,8 @@ export type GameDigest = {
   imperialAt: number | null;
   /** 1DIFF rating out of 100, without the counters axis (it needs data.aoe4world). */
   rating: number | null;
+  /** Openings detected for the opposing players (confidence at least MIN_CONFIDENCE), one per kind. */
+  enemyOpenings: { key: string; label: string }[];
 };
 
 export const MIN_CONFIDENCE = 50;
@@ -47,5 +49,14 @@ export function digestGame(summary: GameSummary, profileId: number): GameDigest 
     castleAt: f.castleAt,
     imperialAt: f.imperialAt,
     rating: oneDiffRating(summary, profileId)?.score ?? null,
+    enemyOpenings: [
+      ...new Map(
+        summary.players
+          .filter((x) => String(x.team) !== String(p.team))
+          .map((x) => detectOpening(x))
+          .filter((o) => o.confidence >= MIN_CONFIDENCE)
+          .map((o) => [o.key, { key: o.key, label: o.label }] as const),
+      ).values(),
+    ],
   };
 }

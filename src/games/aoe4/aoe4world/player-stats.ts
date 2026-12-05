@@ -234,3 +234,51 @@ export function averagePlace(samples: DigestSample[]): { place: number; size: nu
   const avg = (xs: number[]) => Math.round((10 * xs.reduce((a, b) => a + b, 0)) / xs.length) / 10;
   return { place: avg(team.map((p) => p.place)), size: avg(team.map((p) => p.size)) };
 }
+
+/**
+ * Win rate by matchup. In 1v1, "my civ > their civ"; in team games, each civilization
+ * met on the opposing team (counted once per game, even when two enemies play it).
+ */
+export function matchupTally(games: AccountGame[], team: boolean): Tally[] {
+  const by = new Map<string, { games: number; wins: number }>();
+  for (const { game, me } of games) {
+    if (!me || !me.result) continue;
+    const mine = game.teams.findIndex((t) => t.some((x) => x.player.profile_id === me.profile_id));
+    const foes = game.teams.filter((_, i) => i !== mine).flat().map((x) => x.player.civilization);
+    const keys = team ? [...new Set(foes)] : foes.slice(0, 1).map((c) => `${me.civilization}>${c}`);
+    for (const k of keys) {
+      const t = by.get(k) ?? { games: 0, wins: 0 };
+      t.games += 1;
+      if (me.result === "win") t.wins += 1;
+      by.set(k, t);
+    }
+  }
+  return [...by.entries()].map(([key, t]) => ({ key, ...t, winRate: rate(t.wins, t.games) }));
+}
+
+/** Win rate against each opening detected on the other side, most met first. */
+export function enemyOpeningTally(samples: { result: "win" | "loss" | null; enemyOpenings: { label: string }[] }[]): Tally[] {
+  const by = new Map<string, { games: number; wins: number }>();
+  for (const s of samples) {
+    if (!s.result) continue;
+    for (const o of s.enemyOpenings) {
+      const t = by.get(o.label) ?? { games: 0, wins: 0 };
+      t.games += 1;
+      if (s.result === "win") t.wins += 1;
+      by.set(o.label, t);
+    }
+  }
+  return [...by.entries()].map(([key, t]) => ({ key, ...t, winRate: rate(t.wins, t.games) })).sort((a, b) => b.games - a.games);
+}
+
+/**
+ * The best and the worst lines of a tally, with at least `min` games each: favourable ones
+ * win half the time or more (best first), unfavourable ones less (worst first).
+ */
+export function bestAndWorst(tallies: Tally[], min = 2, n = 5) {
+  const enough = tallies.filter((t) => t.games >= min);
+  return {
+    good: enough.filter((t) => t.winRate >= 50).sort((a, b) => b.winRate - a.winRate || b.games - a.games).slice(0, n),
+    bad: enough.filter((t) => t.winRate < 50).sort((a, b) => a.winRate - b.winRate || b.games - a.games).slice(0, n),
+  };
+}

@@ -36,7 +36,7 @@ export function WinRow({ name, rate, games, wins }: { name: ReactNode; rate: num
     <div className="flex flex-col gap-1.5">
       <div className="flex justify-between gap-3 text-sm">
         <span className="min-w-0 truncate">{name}</span>
-        <span className="score tabular-nums">{en ? `${rate}%` : `${rate} %`}</span>
+        <span className="score shrink-0 whitespace-nowrap tabular-nums">{en ? `${rate}%` : `${rate} %`}</span>
       </div>
       <WinSegments rate={rate} />
       <span className="text-xs text-muted-foreground">
