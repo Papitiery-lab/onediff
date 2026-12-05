@@ -38,13 +38,19 @@ export default function Home() {
           height={248}
           className="pointer-events-none absolute top-0 right-4 hidden w-[220px] dark:lg:block"
         />
-        <h1 className="max-w-3xl text-balance lg:pr-64">
-          Tu as perdu&nbsp;? On te dit pourquoi.
-        </h1>
+        <h1 className="max-w-3xl text-balance lg:pr-64">Tu veux progresser&nbsp;? On te montre comment.</h1>
         <p className="max-w-xl text-muted-foreground">
-          Tape ton pseudo aoe4world. On reprend tes dernières parties et on regarde ce qui a coincé.
+          Chaque partie t&apos;apprend quelque chose. 1DIFF analyse tes parties, te montre ce qui marche et te donne un objectif pour la
+          suivante. Tous tes comptes au même endroit, sans pub.
         </p>
-        <div className="max-w-xl">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Link href="/compte" className="inline-flex h-11 items-center gap-2 rounded-lg bg-brand px-5 font-medium text-on-brand btn-press">
+            Commencer à progresser <ArrowRight className="size-4" />
+          </Link>
+          <span className="text-sm text-muted-foreground">Gratuit. Connexion avec Steam, Discord ou un lien e-mail.</span>
+        </div>
+        <div className="max-w-xl space-y-2 pt-2">
+          <p className="text-sm text-muted-foreground">Ou regarde tout de suite les parties d&apos;un joueur :</p>
           <SearchForm />
         </div>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
@@ -90,7 +96,7 @@ export default function Home() {
             ))}
           </ul>
           <p className="text-sm text-muted-foreground">
-            Puis les patch notes résumés en français, les tier lists et le calendrier e-sport.
+            Puis les patch notes résumés en français et les tier lists.
           </p>
         </div>
       </section>
