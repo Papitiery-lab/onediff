@@ -171,7 +171,11 @@
     "simulator": "Simulateur",
     "production": "Production",
     "maps": "Cartes",
-    "videos": "Vidéos"
+    "videos": "Vidéos",
+    "openGames": "Ouvrir la liste des jeux",
+    "closeGames": "Fermer la liste des jeux",
+    "home1diff": "Accueil 1DIFF",
+    "soonBadge": "Bientôt"
   },
   "Lol": {
     "loading": "Chargement…",

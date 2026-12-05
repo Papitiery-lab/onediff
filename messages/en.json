@@ -171,7 +171,11 @@
     "simulator": "Simulator",
     "production": "Production",
     "maps": "Maps",
-    "videos": "Videos"
+    "videos": "Videos",
+    "openGames": "Open the game list",
+    "closeGames": "Close the game list",
+    "home1diff": "1DIFF home",
+    "soonBadge": "Soon"
   },
   "Lol": {
     "loading": "Loading…",
