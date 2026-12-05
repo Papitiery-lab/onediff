@@ -1,3 +1,4 @@
+import { HeroBackdrop } from "@/components/common/hero-backdrop";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { HomeSearch } from "./home-search";
@@ -89,8 +90,9 @@ export default async function Home() {
   return (
     <>
       <span data-home hidden />
-      <div className="mx-auto flex w-full max-w-[980px] flex-col items-center pt-4 text-center sm:pt-10">
-        <h1 className="mb-4">
+      <div className="relative isolate mx-auto flex w-full max-w-[980px] flex-col items-center pt-4 text-center sm:pt-10">
+        <HeroBackdrop />
+        <h1 className="no-bar mb-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/1diff-logo-jour.svg" alt="1DIFF" width={180} height={101} className="h-auto w-[180px] dark:hidden" />
           {/* eslint-disable-next-line @next/next/no-img-element */}

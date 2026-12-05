@@ -1,6 +1,7 @@
+import { useId } from "react";
 import { rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
 
-/** Metal of each league: dark edge, body, highlight. Same in day and night (the badge carries its own edge). */
+/** Metal of each league: dark edge, body, highlight. Still used by the civ mastery badges. */
 export const METALS: Record<string, [string, string, string]> = {
   bronze: ["#5a2e14", "#b0683a", "#e8a36c"],
   silver: ["#4b535b", "#a9b3bd", "#eef2f6"],
@@ -11,17 +12,35 @@ export const METALS: Record<string, [string, string, string]> = {
   unranked: ["#6b5a4c", "#b8a58c", "#e6d8c0"],
 };
 
-/** Shield silhouette on a 16 × 18 pixel grid: [first column, last column] for each row. */
-const SHIELD: [number, number][] = [
-  [2, 13], [1, 14], [1, 14], [1, 14], [1, 14], [1, 14], [1, 14], [1, 14], [1, 14], [1, 14],
-  [2, 13], [2, 13], [3, 12], [4, 11], [5, 10], [6, 9], [7, 8],
+/** Gradient of the 1DIFF badges (mockup « Identité 1DIFF et badges de rang »): light, middle, dark. */
+const TONES: Record<string, [string, string, string]> = {
+  bronze: ["#e08a4c", "#9c4f22", "#5a2a10"],
+  silver: ["#e9eef5", "#9aa6b8", "#4c5566"],
+  gold: ["#ffd75a", "#e3a21a", "#7a4c06"],
+  platinum: ["#7ff3e0", "#14c4b4", "#0a5a55"],
+  diamond: ["#a9c8ff", "#3d8bff", "#16306b"],
+  conqueror: ["#ff9fbf", "#ff2f7d", "#6b0f33"],
+  unranked: ["#d9cbb5", "#8d7a66", "#4a3b2f"],
+};
+
+const P = 6; // one pixel of the badge, in SVG units
+const SHIELD = [
+  "..XXXXXXXX..", ".XXXXXXXXXX.", "XXXXXXXXXXXX", "XXXXXXXXXXXX", "XXXXXXXXXXXX", "XXXXXXXXXXXX", "XXXXXXXXXXXX",
+  "XXXXXXXXXXXX", ".XXXXXXXXXX.", ".XXXXXXXXXX.", "..XXXXXXXX..", "...XXXXXX...", "....XXXX....", ".....XX.....",
 ];
-/** Diamond league: a lozenge instead of a shield. */
-const LOZENGE: [number, number][] = [
-  [7, 8], [6, 9], [5, 10], [4, 11], [3, 12], [2, 13], [1, 14], [1, 14], [1, 14], [1, 14],
-  [2, 13], [3, 12], [4, 11], [5, 10], [6, 9], [7, 8], [7, 8],
+const LOZENGE = [
+  ".....XX.....", "....XXXX....", "...XXXXXX...", "..XXXXXXXX..", ".XXXXXXXXXX.", "XXXXXXXXXXXX", "XXXXXXXXXXXX",
+  ".XXXXXXXXXX.", "..XXXXXXXX..", "...XXXXXX...", "....XXXX....", ".....XX.....",
 ];
-const TOP = 3; // rows reserved above the shield for the conqueror crown
+const CROWN = ["X..X..X..X..", "XX.XX.XX.XX.", "XXXXXXXXXXX."];
+/** The "1" of the logo, in the middle of the badge. */
+const ONE = [[6, 3], [5, 4], [6, 4], [6, 5], [6, 6], [6, 7], [6, 8], [5, 9], [6, 9], [7, 9]];
+/** A question mark for unranked. */
+const ASK = [[5, 3], [6, 3], [7, 3], [7, 4], [7, 5], [6, 6], [6, 7], [6, 9]];
+
+const cells = (mask: string[], dx = 0, dy = 0) =>
+  mask.flatMap((row, y) => [...row].flatMap((c, x) => (c === "X" ? [`M${(x + dx) * P} ${(y + dy) * P}h${P}v${P}h-${P}z`] : []))).join("");
+const dots = (pts: number[][], dy = 0) => pts.map(([x, y]) => `M${x * P} ${(y + dy) * P}h${P}v${P}h-${P}z`).join("");
 
 export function parseRank(level?: string | null): { league: string; division: number } {
   if (!level || level === "unranked") return { league: "unranked", division: 0 };
@@ -30,73 +49,62 @@ export function parseRank(level?: string | null): { league: string; division: nu
 }
 
 /**
- * Pixel-art league badge (bronze → conqueror), drawn here, with I to III bars for the division.
- * Decorative when `label` is false: the rank is then written next to it.
+ * 1DIFF rank badge: a pixel silhouette (shield, lozenge for diamond, crowned for conqueror) with a
+ * gradient, a highlight and the logo's "1" in the middle, I to III squares under it, a halo of its
+ * colour and a lift on hover. Decorative when `label` is false: the rank is then written next to it.
  */
 export function RankBadge({ level, size = 64, label = true }: { level?: string | null; size?: number; label?: boolean }) {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const { league, division } = parseRank(level);
-  const [edge, body, light] = METALS[league];
-  const pips = Math.min(3, Math.max(1, division));
+  const [hi, mid, dk] = TONES[league];
   const shape = league === "diamond" ? LOZENGE : SHIELD;
-  const rows = shape.length + TOP + 3;
+  const crown = league === "conqueror";
+  const top = crown ? 3 : 0;
+  const tiers = league === "unranked" ? 0 : Math.min(3, Math.max(1, division));
+  const W = 14 * P;
+  const H = (14 + top + 2 + 3) * P;
   const name = rankLevelLabel(level) ?? "Non classé";
+  const g = `rk${uid}`;
+  // Highlight: the first pixel inside the left edge of each row.
+  const shine = shape
+    .slice(0, -2)
+    .map((row, y) => [row.indexOf("X") + 1, y + top])
+    .filter(([x]) => x > 0);
   return (
     <svg
-      viewBox={`0 0 16 ${rows}`}
+      viewBox={`0 0 ${W} ${H}`}
       width={size}
-      height={(size * rows) / 16}
+      height={Math.round((size * H) / W)}
       shapeRendering="crispEdges"
       role={label ? "img" : undefined}
       aria-label={label ? name : undefined}
       aria-hidden={label ? undefined : true}
-      className="shrink-0"
+      className="shrink-0 transition-transform duration-200 hover:-translate-y-1 motion-reduce:hover:translate-y-0"
+      style={{ filter: size >= 32 ? `drop-shadow(0 0 ${Math.round(size / 8)}px ${mid}66)` : undefined }}
     >
-      {league === "conqueror" && (
-        <g fill="#f6b52a">
-          <rect x={3} y={0} width={2} height={3} />
-          <rect x={7} y={0} width={2} height={3} />
-          <rect x={11} y={0} width={2} height={3} />
-          <rect x={3} y={2} width={10} height={1} />
-        </g>
-      )}
-      {shape.map(([a, b], y) => (
-        <rect key={`e${y}`} x={a} y={y + TOP} width={b - a + 1} height={1} fill={edge} />
-      ))}
-      {shape.slice(1, -1).map(([a, b], i) => {
-        const inner: [number, number] = [a + 1, b - 1];
-        return inner[1] >= inner[0] ? (
-          <rect key={`b${i}`} x={inner[0]} y={i + 1 + TOP} width={inner[1] - inner[0] + 1} height={1} fill={body} />
-        ) : null;
+      <defs>
+        <linearGradient id={g} x1="0" y1="0" x2=".3" y2="1">
+          <stop offset="0" stopColor={hi} />
+          <stop offset=".55" stopColor={mid} />
+          <stop offset="1" stopColor={dk} />
+        </linearGradient>
+      </defs>
+      <path d={cells(shape, 2, 2 + top)} fill="#ff2f7d" opacity={0.55} />
+      <path d={cells(shape, 1, 1 + top)} fill={dk} />
+      <path d={cells(shape, 0, top)} fill={`url(#${g})`} />
+      <path d={dots(shine)} fill="#fff" opacity={0.35} />
+      {crown && <path d={cells(CROWN)} fill="#f6b52a" />}
+      <path d={dots(league === "unranked" ? ASK : ONE, top)} fill="#fff" opacity={0.95} />
+      {Array.from({ length: tiers }, (_, i) => {
+        const x = (6 - tiers + 2 * i) * P - 3;
+        const y = (14 + top + 1) * P;
+        return (
+          <g key={i}>
+            <rect x={x + 3} y={y + 3} width={P} height={P} fill="#ff2f7d" />
+            <rect x={x} y={y} width={P} height={P} fill={mid} />
+          </g>
+        );
       })}
-      {/* highlight */}
-      {league === "diamond" ? (
-        <>
-          <rect x={6} y={2 + TOP} width={2} height={1} fill={light} />
-          <rect x={4} y={4 + TOP} width={2} height={1} fill={light} />
-          <rect x={3} y={6 + TOP} width={1} height={3} fill={light} />
-        </>
-      ) : (
-        <>
-          <rect x={2} y={1 + TOP} width={12} height={1} fill={light} />
-          <rect x={2} y={2 + TOP} width={1} height={8} fill={light} />
-        </>
-      )}
-      {league === "unranked" && (
-        /* pixel question mark */
-        <g fill={edge}>
-          <rect x={6} y={4 + TOP} width={4} height={1} />
-          <rect x={9} y={5 + TOP} width={1} height={2} />
-          <rect x={8} y={7 + TOP} width={1} height={1} />
-          <rect x={7} y={8 + TOP} width={1} height={2} />
-          <rect x={7} y={11 + TOP} width={1} height={1} />
-          <rect x={5} y={5 + TOP} width={1} height={1} />
-        </g>
-      )}
-      {/* division: I to III small squares under the badge */}
-      {league !== "unranked" &&
-        Array.from({ length: pips }, (_, i) => (
-          <rect key={i} x={8 - pips * 1.5 + i * 3 + 0.5} y={rows - 2} width={2} height={2} fill={body} stroke={edge} strokeWidth={0.4} />
-        ))}
     </svg>
   );
 }

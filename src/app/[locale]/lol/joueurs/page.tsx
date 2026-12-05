@@ -1,3 +1,4 @@
+import { EmptyState } from "@/components/common/empty-state";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { hasRiotKey } from "@/games/lol/riot/client";
@@ -31,7 +32,7 @@ async function Finder({ searchParams }: { searchParams: Promise<Search> }) {
 
 function WaitingForKey() {
   const t = useTranslations("Lol");
-  return <p className="text-sm text-muted-foreground">{t("waitingKey")}</p>;
+  return <EmptyState>{t("waitingKey")}</EmptyState>;
 }
 
 export default async function LolPlayers({ searchParams }: PageProps<"/[locale]/lol/joueurs">) {

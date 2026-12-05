@@ -1,3 +1,4 @@
+import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
 import { Autocomplete } from "@/components/common/autocomplete";
 import { Suspense } from "react";
@@ -62,7 +63,7 @@ async function Board({ searchParams }: { searchParams: Promise<Search> }) {
       </p>
 
       {lb.players.length === 0 ? (
-        <p className="text-muted-foreground">{t("noPlayer")}</p>
+        <EmptyState>{t("noPlayer")}</EmptyState>
       ) : (
         <Card>
           <CardContent className="overflow-x-auto">

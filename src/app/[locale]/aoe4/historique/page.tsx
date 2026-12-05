@@ -1,3 +1,4 @@
+import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { readSession } from "@/core/auth/cookies";
@@ -55,7 +56,7 @@ async function History({ searchParams }: { searchParams: Promise<Search> }) {
   }
 
   const players = (await Promise.all(ids.map((id) => getPlayer(id).catch(() => null)))).filter((p) => p !== null);
-  if (players.length === 0) return <p className="text-muted-foreground">{t("notFound")}</p>;
+  if (players.length === 0) return <EmptyState>{t("notFound")}</EmptyState>;
 
   const base = { ids: sp.ids };
   const account = players.find((p) => String(p.profile_id) === sp.compte) ?? players[0];
@@ -98,7 +99,7 @@ async function History({ searchParams }: { searchParams: Promise<Search> }) {
       <section className="space-y-5">
         <h2 className="text-2xl font-bold">{t("evolution")}</h2>
         {!mode ? (
-          <p className="text-muted-foreground">{t("noGames")}</p>
+          <EmptyState>{t("noGames")}</EmptyState>
         ) : (
           <>
             <FilterLinks

@@ -171,7 +171,8 @@ export async function AccountWithDb() {
         {a.mine.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("noAccounts")}</p>
         ) : (
-          <div className="divide-y divide-border border-y border-border">{a.mine.map((g) => <AccountRow key={g.profileId} a={g} />)}</div>
+          // Own accounts: the highlighted block of the page (the logo's stacked shadow).
+          <div className="shadow-stack mr-2.5 mb-2.5 divide-y divide-border rounded-xl border border-border bg-card px-4">{a.mine.map((g) => <AccountRow key={g.profileId} a={g} />)}</div>
         )}
         {ids.length > 0 && (
           <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm">

@@ -94,8 +94,9 @@ async function Stats({ searchParams }: { searchParams: Promise<Search> }) {
       </p>
 
       <div className="space-y-3">
-        {tiers.map(({ tier, civs }) => (
-          <Card key={tier} size="sm">
+        {tiers.map(({ tier, civs }, i) => (
+          // The top tier carries the logo's stacked shadow: the one highlighted block of the page.
+          <Card key={tier} size="sm" className={i === 0 ? "shadow-stack mr-2.5 mb-5" : undefined}>
             <CardContent className="flex gap-4">
               <div className="flex w-14 shrink-0 flex-col items-center gap-1">
                 <span className={cn("flex size-10 items-center justify-center rounded-md text-lg font-bold", TIER_STYLE[tier])}>

@@ -1,3 +1,4 @@
+import { EmptyState } from "@/components/common/empty-state";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -69,7 +70,7 @@ async function ChannelVideos({ searchParams }: { searchParams: Promise<{ langue?
       </nav>
 
       {all.length === 0 ? (
-        <p className="text-muted-foreground">{t("youtubeDown")}</p>
+        <EmptyState>{t("youtubeDown")}</EmptyState>
       ) : (
         <>
           <Section title={t("latest")}>

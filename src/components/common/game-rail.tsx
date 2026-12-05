@@ -9,11 +9,12 @@ const RAIL = [
   { href: "/aoe4", short: "IV", name: "Age of Empires IV", color: "bg-game-aoe4 text-[#120904]" },
   { href: "/lol", short: "LoL", name: "League of Legends", color: "bg-game-lol text-white" },
 ];
+// Coming games keep their own colour (mockup), muted until they open.
 const SOON = [
-  { short: "TFT", name: "Teamfight Tactics" },
-  { short: "WoW", name: "World of Warcraft" },
-  { short: "CS2", name: "Counter-Strike 2" },
-  { short: "VAL", name: "Valorant" },
+  { short: "TFT", name: "Teamfight Tactics", color: "bg-[#6b4fa8]" },
+  { short: "WoW", name: "World of Warcraft", color: "bg-[#3f5f9e]" },
+  { short: "CS2", name: "Counter-Strike 2", color: "bg-[#8a7650]" },
+  { short: "VAL", name: "Valorant", color: "bg-[#9a3f48]" },
 ];
 
 /** The games, in a rail on the left of wide screens: you enter 1DIFF through a game. */
@@ -36,7 +37,7 @@ export function GameRail() {
             className={cn(
               "grid size-11 place-items-center rounded-xl font-sans text-xs font-semibold transition-[box-shadow,opacity]",
               g.color,
-              active ? "shadow-[0_0_18px_rgb(255_143_31/0.45)] ring-2 ring-brand" : "opacity-70 hover:opacity-100",
+              active ? "shadow-[0_0_18px_rgb(255_143_31/0.45)] ring-2 ring-mustard ring-offset-2 ring-offset-background" : "opacity-80 hover:opacity-100",
             )}
           >
             {g.short}
@@ -48,7 +49,7 @@ export function GameRail() {
         <span
           key={g.short}
           title={t("soon", { game: g.name })}
-          className="grid size-11 place-items-center rounded-xl border border-dashed border-border font-sans text-[10px] text-muted-foreground"
+          className={cn("grid size-11 place-items-center rounded-xl font-sans text-[10px] font-extrabold text-white/85 opacity-60", g.color)}
         >
           {g.short}
         </span>

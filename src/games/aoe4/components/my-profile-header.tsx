@@ -14,7 +14,7 @@ export async function MyProfileHeader({ id }: { id: number }) {
     ] as const
   ).map(([k, label]) => ({ label, m: p.modes[k] }));
   return (
-    <header className="flex flex-wrap items-center gap-5 rounded-xl border border-border bg-card p-5">
+    <header className="shadow-stack mr-2.5 mb-2.5 flex flex-wrap items-center gap-5 rounded-xl border border-border bg-card p-5">
       {p.avatars?.medium ? (
         <img src={p.avatars.medium} alt="" width={64} height={64} className="size-16 rounded-full" />
       ) : (

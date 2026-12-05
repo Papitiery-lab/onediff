@@ -11,6 +11,7 @@ import { GameRail } from "@/components/common/game-rail";
 import { LanguageSwitcher } from "@/components/common/language-switcher";
 import { Toaster } from "@/components/common/toaster";
 import { InstallApp } from "@/components/common/install-app";
+import { PageBackdrop } from "@/components/common/page-backdrop";
 import { HeaderSearch } from "@/components/common/header-search";
 import { NextIntlClientProvider, type Messages } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
@@ -77,13 +78,17 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <NextIntlClientProvider messages={pickClientMessages(messages)}>
         <div aria-hidden className="site-halo fixed inset-0 -z-10" />
+        <div aria-hidden className="site-dots pixel-dots pointer-events-none fixed inset-x-0 top-0 -z-10 h-[75vh]" />
         <header className="site-header stripes-below sticky top-0 z-30 bg-background/75 backdrop-blur-md">
           <nav className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2 sm:gap-6">
             <Link href="/" aria-label={t("home")} className="shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/1diff-logo-jour.svg" alt="1DIFF" width={96} height={54} className="h-auto w-16 sm:w-24 dark:hidden" />
+              <img src="/brand/1diff-logo-jour.svg" alt="1DIFF" width={110} height={62} className="h-auto w-[110px] max-sm:hidden dark:hidden" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/1diff-logo-nuit.svg" alt="1DIFF" width={96} height={54} className="hidden h-auto w-16 sm:w-24 dark:block" />
+              <img src="/brand/1diff-logo-nuit.svg" alt="1DIFF" width={110} height={62} className="hidden h-auto w-[110px] dark:sm:block" />
+              {/* Phones: the "1" alone. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/1diff-un-nuit.svg" alt="1DIFF" width={30} height={38} className="h-[38px] w-auto sm:hidden" />
             </Link>
             {/* The rail lists the games on wide screens; this menu stands in for it below. */}
             <div className="xl:hidden">
@@ -102,17 +107,22 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
         </header>
         {/* The home page keeps only this light bar: its logo, search and games sit in the page (see [data-home] in globals.css). */}
         <div className="home-bar relative z-30 hidden items-center justify-end gap-3 px-4 py-4 sm:px-8">
-          <HeaderSearch />
-          <Suspense fallback={<AccountSlot />}>
-            <AccountIndicator />
-          </Suspense>
+          <div className="ml-auto flex items-center gap-2 sm:gap-3">
+            <HeaderSearch />
+            <Suspense fallback={<AccountSlot />}>
+              <AccountIndicator />
+            </Suspense>
+          </div>
           <LanguageSwitcher />
           <ThemeToggle />
         </div>
         <Suspense fallback={null}>
           <GameRail />
         </Suspense>
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10">{children}</main>
+        <main className="relative isolate mx-auto w-full max-w-5xl flex-1 px-4 py-10">
+          <PageBackdrop />
+          {children}
+        </main>
         <footer className="stripes-above mt-3 px-4 py-6 text-xs text-muted-foreground">
           <div className="mx-auto flex max-w-5xl flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="max-w-xl space-y-3">

@@ -1,3 +1,4 @@
+import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { getChampions } from "@/games/lol/data/ddragon";
@@ -27,7 +28,7 @@ async function Table({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
   const role: Role = isRole(sp.role) ? sp.role : "TOP";
   const [data, champions] = await Promise.all([getTierList(sp.patch), getChampions()]);
-  if (!data) return <p className="text-muted-foreground">La tier list s’affiche dès les premières parties analysées.</p>;
+  if (!data) return <EmptyState>La tier list s’affiche dès les premières parties analysées.</EmptyState>;
   const byKey = new Map(champions.map((c) => [Number(c.key), c]));
   const rows = data.rows.filter((r) => r.role === role);
   const patch = data.patch === data.patches[0] ? undefined : data.patch;

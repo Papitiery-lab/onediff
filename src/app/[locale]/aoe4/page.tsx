@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- small static flags and unit icons */
+import { HeroBackdrop } from "@/components/common/hero-backdrop";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { useTranslations } from "next-intl";
@@ -75,6 +76,8 @@ async function LastGames() {
               href={`/aoe4/joueurs/${account}/parties/${game.game_id}`}
               className={cn(
                 CARD,
+                // The latest game carries the logo's stacked shadow: the one highlighted block of the screen.
+                i === 0 && "logo-stack",
                 "relative overflow-hidden p-[18px] pl-[22px] transition-[transform,box-shadow] duration-150 hover:-translate-y-1 motion-reduce:hover:translate-y-0",
                 "before:absolute before:inset-y-0 before:left-0 before:w-1",
                 win && "before:bg-success before:shadow-[0_0_16px_var(--success)] hover:shadow-[0_0_0_1px_rgb(20_196_180/0.4),0_12px_30px_rgb(20_196_180/0.12)]",
@@ -258,8 +261,9 @@ export default async function Aoe4Home() {
   const t = await getTranslations("Aoe4Home");
   return (
     <div className="space-y-14">
-      <section data-big-search className="pt-6 text-center sm:pt-10">
-        <h1 className="mb-6 text-4xl font-extrabold tracking-tight sm:text-[52px]">{t("title")}</h1>
+      <section data-big-search className="relative isolate pt-6 text-center sm:pt-10">
+        <HeroBackdrop />
+        <h1 className="hero-title mb-6 text-4xl font-extrabold tracking-tight sm:text-[52px]">{t("title")}</h1>
         <form action="/aoe4/recherche" role="search" className="mx-auto flex max-w-[1040px] flex-col items-stretch gap-2.5 sm:flex-row sm:items-center">
           <Autocomplete
             source="joueurs-aoe4"

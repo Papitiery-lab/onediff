@@ -237,19 +237,22 @@
 @utility btn-press {
   border-radius: 8px;
   font-weight: 600;
-  /* Validated mockup (05/12): no offset shadow, a warm glow on hover and a small press. */
+  /* Mockup « Identité 1DIFF » (05/12): the arcade key, a rust step under the button, a glow on hover, pressed on click. */
+  box-shadow: 0 4px 0 #c8401c;
   transition: box-shadow 150ms, transform 150ms;
   &:hover {
-    box-shadow: 0 0 24px rgb(255 143 31 / 0.45);
+    box-shadow: 0 4px 0 #c8401c, 0 0 24px rgb(255 143 31 / 0.45);
   }
   &:active {
-    transform: scale(0.97);
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #c8401c;
   }
 }
 
 /* The one highlighted block of a screen: a soft warm shadow, no offset (mockup 05/12). */
 @utility shadow-stack {
-  box-shadow: 0 16px 40px -18px rgb(200 64 28 / 0.55);
+  /* The logo's stacked shadow (mustard, rust, pink), smaller than .logo-stack. */
+  box-shadow: 3px 3px 0 #f6b52a, 6px 6px 0 #c8401c, 9px 9px 0 #ff2f7d;
 }
 
 /* Scores and big figures in Geist Mono. */
@@ -273,7 +276,7 @@
   background: var(--card);
   border: 1px solid rgb(255 143 31 / 0.5);
   border-radius: 12px;
-  box-shadow: 0 16px 40px -18px rgb(200 64 28 / 0.55);
+  box-shadow: 3px 3px 0 #f6b52a, 6px 6px 0 #c8401c, 9px 9px 0 #ff2f7d;
 }
 
 /* Titles: Geist, bold and tight. The pixel face stays in the logo. */
@@ -298,12 +301,15 @@ h1.h1-sm {
 /* Every page: a chocolate glow top left, a night-blue one bottom right (peach and light blue by day). */
 .site-halo {
   background:
+    radial-gradient(45% 35% at 50% 0%, rgb(255 143 31 / 0.14) 0%, transparent 100%),
     radial-gradient(120% 80% at 100% 100%, #dbe7ff 0%, transparent 60%),
     radial-gradient(90% 70% at 0% 0%, #ffe2c2 0%, transparent 60%),
     #f7efe0;
 }
 .dark .site-halo {
   background:
+    radial-gradient(45% 35% at 50% 0%, rgb(255 143 31 / 0.16) 0%, transparent 100%),
+    radial-gradient(45% 35% at 50% 0%, rgb(255 143 31 / 0.14) 0%, transparent 100%),
     radial-gradient(120% 80% at 100% 100%, #0c1a33 0%, transparent 60%),
     radial-gradient(90% 70% at 0% 0%, #2a1408 0%, transparent 60%),
     #100b0c;
@@ -313,4 +319,65 @@ body:has([data-home]) .site-header {
 }
 body:has([data-home]) .home-bar {
   display: flex;
+}
+
+/* ── 1DIFF identity (mockup « Identité 1DIFF et badges de rang », 05/12) ── */
+/* The logo's stacked shadow, on ONE block per screen only. */
+.logo-stack {
+  box-shadow: 4px 4px 0 #f6b52a, 8px 8px 0 #c8401c, 12px 12px 0 #ff2f7d;
+}
+/* Dot grid behind a hero: one dot per pixel of the logo (26 px), fading towards the edges. */
+.pixel-dots {
+  background-image: radial-gradient(circle, rgb(42 20 8 / 0.07) 1.5px, transparent 1.7px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 60% 70% at 50% 40%, black 20%, transparent 80%);
+}
+.dark .pixel-dots {
+  background-image: radial-gradient(circle, rgb(247 232 200 / 0.07) 1.5px, transparent 1.7px);
+}
+/* The big pixel "1" of the logo behind a home hero, cut by the edge and fading downwards. */
+.big-one {
+  opacity: 0.22;
+  mask-image: linear-gradient(to bottom, black 70%, transparent);
+}
+.dark .big-one {
+  opacity: 0.3;
+}
+body {
+  overflow-x: clip;
+}
+
+/* Every page: the dot grid at the top of the screen, under the content. */
+.site-dots {
+  mask-image: radial-gradient(ellipse 70% 100% at 50% 0%, black 10%, transparent 75%);
+}
+/* Every page title: a pixel bar in the logo's four colours under it. */
+main h1:not(.no-bar)::after {
+  content: "";
+  display: block;
+  width: 52px;
+  height: 6px;
+  margin-top: 12px;
+  background: linear-gradient(to right, #ff8f1f 0 25%, #f6b52a 25% 50%, #c8401c 50% 75%, #ff2f7d 75%);
+}
+main .text-center h1:not(.no-bar)::after,
+main h1.text-center:not(.no-bar)::after {
+  margin-inline: auto;
+}
+
+/* The small "1" of the common page template. */
+.page-one {
+  opacity: 0.16;
+}
+.dark .page-one {
+  opacity: 0.28;
+}
+/* Page titles: 44 px on wide screens (mockup « Gabarit commun »). */
+@media (min-width: 640px) {
+  main h1:not(.no-bar, .hero-title) {
+    font-size: 44px;
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
 }

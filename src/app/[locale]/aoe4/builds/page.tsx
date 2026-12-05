@@ -148,7 +148,7 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
           Aucun build {styles.length ? "de ce style " : ""}pour {civCodeLabel(civ)} pour l&apos;instant.
         </p>
       ) : (
-        <Card>
+        <Card className="shadow-stack mr-2.5 mb-2.5">
           <CardContent className="divide-y divide-border">
             {visible.map((b) => (
               <BuildRow key={b.id} b={b} />

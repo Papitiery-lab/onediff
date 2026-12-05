@@ -83,11 +83,11 @@ function Row({ t, result }: { t: Tournament; result?: boolean }) {
   );
 }
 
-function Block({ title, list, result, empty }: { title: string; list: Tournament[]; result?: boolean; empty: string }) {
+function Block({ title, list, result, empty, featured }: { title: string; list: Tournament[]; result?: boolean; empty: string; featured?: boolean }) {
   return (
     <section className="min-w-0 space-y-2">
       <h2 className="text-lg font-semibold">{title}</h2>
-      <Card>
+      <Card className={featured ? "shadow-stack mr-2.5 mb-2.5" : undefined}>
         <CardContent className="divide-y divide-border">
           {list.length === 0 ? <p className="py-3 text-sm text-muted-foreground">{empty}</p> : list.map((t) => <Row key={t.url} t={t} result={result} />)}
         </CardContent>
@@ -115,7 +115,7 @@ async function Tournaments() {
   return (
     <>
       <div className="grid gap-8 lg:grid-cols-2">
-        <Block title="En cours" list={ongoing} empty="Aucun tournoi en cours." />
+        <Block featured title="En cours" list={ongoing} empty="Aucun tournoi en cours." />
         <Block title="À venir" list={upcoming} empty="Aucun tournoi annoncé." />
       </div>
       <Block title="Derniers vainqueurs" list={results} result empty="Aucun résultat récent." />
