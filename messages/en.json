@@ -556,7 +556,38 @@
     "addMine": "Add to my accounts"
   },
   "Aoe4Gamification": {
-    "masteriesLoading": "Your masteries are being counted (one small request per civilization). Reload the page in a minute to see them."
+    "masteriesLoading": "Your masteries are being counted (one small request per civilization). Reload the page in a minute to see them.",
+    "metaTitle": "You and the meta",
+    "metaLead": "Read on your last 100 games, against the tier list of your own level in each queue: an S-tier civ at 1000–1199 is not always S-tier at Conqueror.",
+    "metaPending": "The tier list for your level could not be read yet. Reload the page in a moment.",
+    "meta": {
+      "killer": {
+        "name": "Metaslave Killer",
+        "rule": "More wins than losses against the S-tier civs of your level (at least 5 games)"
+      },
+      "slave": {
+        "name": "Metaslave",
+        "rule": "80% of your games in a queue with a civ that is S-tier at your level: you know the meta by heart"
+      },
+      "exotic": {
+        "name": "Exotic",
+        "rule": "One of your 3 favourite civs is picked by fewer than 2% of players at your level"
+      },
+      "out_meta": {
+        "name": "Out Meta",
+        "rule": "One of your 3 favourite civs is D-tier at your level, and you play it anyway"
+      },
+      "detail": {
+        "versusS": "{wins} wins in {games} games against S-tier civs of your level",
+        "sShare": "{share}% S-tier civs over {games} games in {mode}",
+        "rarePick": "{civ}: picked by {pick}% of players at your level",
+        "noRarePick": "Your favourite civs are common picks at your level",
+        "lowTier": "{civ}: D-tier at your level, and still one of your favourites",
+        "noLowTier": "None of your favourite civs is D-tier at your level"
+      }
+    },
+    "helpMetaTitle": "You and the meta",
+    "helpMeta": "These badges compare your games with the tier list of your level in each queue (1v1, 2v2, 3v3, 4v4, ranked or quick match): Metaslave Killer if you beat S-tier civs more often than you lose to them, Metaslave if you nearly always play an S-tier civ, Exotic if one of your favourite civs is a rare pick, Out Meta if one of them is D-tier. They follow the meta: a patch can move them."
   },
   "Aoe4Tools": {
     "title": "Tools",

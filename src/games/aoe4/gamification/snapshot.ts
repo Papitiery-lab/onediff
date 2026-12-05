@@ -4,6 +4,7 @@ import { rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
 import { stepLabel } from "@/core/gamification/tiers";
 import { MASTERY_LADDER, type CivMastery } from "./mastery";
 import type { MomentBadge } from "./moment";
+import type { MetaBadge } from "./meta";
 import type { RhythmBadge } from "./rhythm";
 import type { StyleBadge } from "./styles";
 
@@ -16,6 +17,8 @@ export function aoe4Snapshot(input: {
   styles: StyleBadge[];
   mainCiv: string | null;
   rhythm: RhythmBadge[];
+  /** Meta badges, only when their sources loaded in full. */
+  meta?: MetaBadge[];
   moment: MomentBadge[];
   /** Monday of the current week, "2026-11-30": Progrès is celebrated again each week. */
   weekId: string;
@@ -26,6 +29,7 @@ export function aoe4Snapshot(input: {
   for (const m of input.masteries) if (m.tier) s.set(`mastery:${m.civilization}`, `${m.tier.key}-${m.level}`);
   for (const b of input.styles) s.set(`style:${b.key}`, b.earned ? (b.key === "one_trick" ? (input.mainCiv ?? "on") : "on") : null);
   for (const b of input.rhythm) s.set(`rhythm:${b.key}`, b.earned ? "on" : null);
+  for (const b of input.meta ?? []) s.set(`meta:${b.key}`, b.earned ? "on" : null);
   for (const b of input.moment) {
     if (b.key === "progress") s.set("week:progress", b.earned ? input.weekId : null);
     if (b.key === "pillar") s.set("season:pillar", b.earned ? (input.pillarLeague ?? "on") : null);
@@ -45,6 +49,10 @@ const NAMES: Record<string, string> = {
   "rhythm:night_owl": "Couche-tard",
   "rhythm:weekend_warrior": "Weekend Warrior",
   "week:progress": "Progrès",
+  "meta:killer": "Metaslave Killer",
+  "meta:slave": "Metaslave",
+  "meta:exotic": "Exotique",
+  "meta:out_meta": "Out Meta",
 };
 
 /** Short name of a badge at a step: "Or en Dynastie Jin", "Cav Enjoyer", "Pilier du Platine". */

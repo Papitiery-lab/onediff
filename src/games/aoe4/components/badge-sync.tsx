@@ -2,7 +2,8 @@ import { io } from "next/cache";
 import { currentUser } from "@/core/account/current";
 import { syncBadges } from "@/core/gamification/store";
 import { getPlayer } from "@/games/aoe4/aoe4world/client";
-import { loadMasteries, loadStartTimes, loadStyleGames } from "@/games/aoe4/gamification/load";
+import { loadMasteries, loadMetaGames, loadStartTimes, loadStyleGames } from "@/games/aoe4/gamification/load";
+import { metaBadges } from "@/games/aoe4/gamification/meta";
 import { bestLeagueStreak, PILLAR_SEASONS, pillarBadge, progressBadge, type WeekProgress } from "@/games/aoe4/gamification/moment";
 import { rhythmBadges } from "@/games/aoe4/gamification/rhythm";
 import { aoe4Snapshot, changeLabel, masteryTier } from "@/games/aoe4/gamification/snapshot";
@@ -17,11 +18,12 @@ import { Celebration, type CelebrationItem } from "./celebration";
 export async function BadgeSync({ profileIds, week, weekId }: { profileIds: number[]; week: WeekProgress; weekId: string }) {
   const me = await currentUser();
   if (!me || profileIds.length === 0) return null;
-  const [mastered, style, rhythm, players] = await Promise.all([
+  const [mastered, style, rhythm, players, metaLoad] = await Promise.all([
     loadMasteries(profileIds),
     loadStyleGames(profileIds),
     loadStartTimes(profileIds),
     Promise.all(profileIds.map((id) => getPlayer(id).catch(() => null))),
+    loadMetaGames(profileIds),
   ]);
   await io();
   // Only what loaded in full is saved: a slow aoe4world must never take a badge away.
@@ -33,6 +35,7 @@ export async function BadgeSync({ profileIds, week, weekId }: { profileIds: numb
     masteries: mastered?.list ?? [],
     styles: styleBadges(styleGames).filter(() => style.complete),
     mainCiv: mainCiv(styleGames),
+    meta: metaLoad.complete ? metaBadges(metaLoad.games, metaLoad.meta) : [],
     rhythm: rhythm.complete ? rhythmBadges(rhythm.times, new Date()) : [],
     moment: [progressBadge(week), ...(playersOk ? [pillarBadge(ladders)] : [])],
     weekId,
