@@ -24,6 +24,11 @@ const TOOLS = [
     title: "Cartes",
     text: "Les cartes du classé, leur durée de partie et la civilisation qui y gagne le plus, avec un lien vers la tier list de chaque carte.",
   },
+  {
+    href: "/aoe4/outils/meilleures-parties",
+    title: "Meilleures parties",
+    text: "Les parties récentes du top 50 au plus haut Elo, à analyser en un clic, et les civilisations que jouent les meilleurs joueurs en ce moment.",
+  },
 ];
 
 export default function ToolsPage() {
