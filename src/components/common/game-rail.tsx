@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { SOON_GAMES } from "@/games/soon/catalog";
 
-const RAIL = [
+export const RAIL = [
   { href: "/aoe4", short: "IV", name: "Age of Empires IV", color: "bg-game-aoe4 text-[#120904]" },
   { href: "/lol", short: "LoL", name: "League of Legends", color: "bg-game-lol text-white" },
 ];

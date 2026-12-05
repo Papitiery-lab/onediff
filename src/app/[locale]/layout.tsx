@@ -6,7 +6,7 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { cn } from "@/lib/utils";
 import { ThemeToggle, themeScript } from "@/components/common/theme-toggle";
-import { GameMenu } from "@/components/common/game-menu";
+import { GameSwitcher } from "@/components/common/game-switcher";
 import { GameRail } from "@/components/common/game-rail";
 import { LanguageSwitcher } from "@/components/common/language-switcher";
 import { Toaster } from "@/components/common/toaster";
@@ -48,7 +48,7 @@ export const viewport: Viewport = {
  * full catalogues on the server, so pages don't ship every translation in their HTML.
  * Add a namespace here when a client component starts calling useTranslations.
  */
-const CLIENT_NAMESPACES = ["LanguageSwitcher", "GameMenu", "Error", "HomeSearch", "Nav", "Autocomplete", "Aoe4Chart", "MyAccounts", "InstallApp", "HeaderSearch"] as const;
+const CLIENT_NAMESPACES = ["LanguageSwitcher", "Error", "HomeSearch", "Nav", "Autocomplete", "Aoe4Chart", "MyAccounts", "InstallApp", "HeaderSearch"] as const;
 function pickClientMessages(messages: Messages) {
   return Object.fromEntries(CLIENT_NAMESPACES.map((ns) => [ns, messages[ns]]));
 }
@@ -82,6 +82,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
         <div aria-hidden className="site-dots pixel-dots pointer-events-none fixed inset-x-0 top-0 -z-10 h-[75vh]" />
         <header className="site-header stripes-below sticky top-0 z-30 bg-background/75 backdrop-blur-md">
           <nav className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2 sm:gap-6">
+            {/* The games button, at the top left of every page. */}
+            <GameSwitcher />
             <Link href="/" aria-label={t("home")} className="shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/1diff-logo-jour.svg" alt="1DIFF" width={110} height={62} className="h-auto w-[110px] max-sm:hidden dark:hidden" />
@@ -91,10 +93,6 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/1diff-un-nuit.svg" alt="1DIFF" width={30} height={38} className="h-[38px] w-auto sm:hidden" />
             </Link>
-            {/* The rail lists the games on wide screens; this menu stands in for it below. */}
-            <div className="xl:hidden">
-              <GameMenu />
-            </div>
             {/* Search and profile side by side, pushed to the right. */}
             <div className="ml-auto flex items-center gap-2 sm:gap-3">
               <HeaderSearch />
@@ -108,6 +106,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
         </header>
         {/* The home page keeps only this light bar: its logo, search and games sit in the page (see [data-home] in globals.css). */}
         <div className="home-bar relative z-30 hidden items-center justify-end gap-3 px-4 py-4 sm:px-8">
+          <GameSwitcher />
           <div className="ml-auto flex items-center gap-2 sm:gap-3">
             <HeaderSearch />
             <Suspense fallback={<AccountSlot />}>
