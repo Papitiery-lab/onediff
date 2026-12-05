@@ -48,6 +48,7 @@ function ManualForm() {
     <form action={addManualAccount} className="flex max-w-xl flex-wrap gap-2 pt-2">
       <Autocomplete
         source="joueurs-aoe4"
+        quick={false}
         name="profil"
         pick="submit"
         firstOnEnter

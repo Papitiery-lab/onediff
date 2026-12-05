@@ -3,9 +3,11 @@
 import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { Source, Suggestion } from "@/app/api/suggestions/route";
+import { fuzzyRank } from "@/lib/fuzzy";
 import { cn } from "@/lib/utils";
+import { useQuickAccounts } from "./use-quick-accounts";
 
 /**
  * A search input with suggestions under it, as you type, forgiving typos.
@@ -25,6 +27,8 @@ export function Autocomplete({
   inputClassName,
   listClassName,
   type = "search",
+  quick = true,
+  autoFocus = false,
 }: {
   source: Source;
   name?: string;
@@ -40,6 +44,9 @@ export function Autocomplete({
   inputClassName?: string;
   listClassName?: string;
   type?: "search" | "text";
+  /** Player searches: offer the player's own and favorite accounts first, even before typing. */
+  quick?: boolean;
+  autoFocus?: boolean;
 }) {
   const router = useRouter();
   const t = useTranslations("Autocomplete");
@@ -53,6 +60,19 @@ export function Autocomplete({
   const input = useRef<HTMLInputElement>(null);
   const min = source === "joueurs-aoe4" ? 3 : 2;
   const query = q.trim();
+  const players = source === "joueurs-aoe4" || source === "aoe4";
+  const accounts = useQuickAccounts(players && quick);
+  // Own and favorite accounts: all of them before typing, then those that match, always on top.
+  const pinned = useMemo<Suggestion[]>(() => {
+    const list = accounts.map((a) => ({
+      label: a.name,
+      href: `/aoe4/joueurs/${a.profileId}`,
+      value: String(a.profileId),
+      icon: a.avatar,
+      group: t(a.kind === "mine" ? "mine" : "favorite"),
+    }));
+    return query ? fuzzyRank(query, list, (x) => [x.label], (x) => x.label, 4) : list.slice(0, 8);
+  }, [accounts, query, t]);
 
   useEffect(() => {
     if (query.length < min) return;
@@ -90,8 +110,10 @@ export function Autocomplete({
     input.current?.form?.requestSubmit();
   };
 
-  const shown = open && query.length >= min;
-  const loading = loadedFor !== query;
+  const searching = query.length >= min;
+  const loading = searching && loadedFor !== query;
+  const list = [...pinned, ...(searching ? hits.filter((h) => !pinned.some((p) => p.href === h.href)) : [])];
+  const shown = open && (searching || pinned.length > 0);
   return (
     <div ref={box} className={cn("relative", className)}>
       <input
@@ -108,13 +130,13 @@ export function Autocomplete({
           if (e.key === "ArrowDown") {
             e.preventDefault();
             setOpen(true);
-            setActive((a) => Math.min(a + 1, hits.length - 1));
+            setActive((a) => Math.min(a + 1, list.length - 1));
           } else if (e.key === "ArrowUp") {
             e.preventDefault();
             setActive((a) => Math.max(a - 1, -1));
           } else if (e.key === "Escape") setOpen(false);
           else if (e.key === "Enter" && shown && !loading) {
-            const h = hits[active] ?? (firstOnEnter ? hits[0] : undefined);
+            const h = list[active] ?? (firstOnEnter ? list[0] : undefined);
             if (h) {
               e.preventDefault();
               choose(h);
@@ -129,6 +151,7 @@ export function Autocomplete({
         aria-controls={id}
         aria-activedescendant={shown && active >= 0 ? `${id}-${active}` : undefined}
         autoComplete="off"
+        autoFocus={autoFocus}
         className={cn("w-full focus:border-info", inputClassName)}
       />
       {shown && (
@@ -141,14 +164,14 @@ export function Autocomplete({
             listClassName,
           )}
         >
-          {loading && hits.length === 0 ? (
+          {loading && list.length === 0 ? (
             <li className="flex items-center gap-2 px-3 py-2.5 text-muted-foreground">
               <Loader2 className="size-4 animate-spin" aria-hidden /> Recherche…
             </li>
-          ) : !loading && hits.length === 0 ? (
+          ) : !loading && list.length === 0 ? (
             <li className="px-3 py-2.5 text-muted-foreground">{t("empty", { query })}</li>
           ) : (
-            hits.map((h, i) => (
+            list.map((h, i) => (
               <li key={h.href} id={`${id}-${i}`} role="option" aria-selected={i === active}>
                 <a
                   href={h.href}
@@ -156,12 +179,14 @@ export function Autocomplete({
                   onClick={(e) => {
                     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
                     e.preventDefault();
+                    // Runs on click only; the compiler mistakes this handler inside .map for render code.
+                    // eslint-disable-next-line react-hooks/refs
                     choose(h);
                   }}
                   className={cn(
                     "flex items-center gap-3 rounded-lg px-2.5 py-2 transition-colors",
                     i === active && "bg-info/15 shadow-[inset_3px_0_0_var(--info)]",
-                    loading && "opacity-60",
+                    loading && i >= pinned.length && "opacity-60",
                   )}
                 >
                   {h.icon && (

@@ -308,11 +308,6 @@ h1.h1-sm {
     radial-gradient(90% 70% at 0% 0%, #2a1408 0%, transparent 60%),
     #100b0c;
 }
-/* Pages with their own big search (AoE IV home) hide the small one of the header. */
-body:has([data-big-search]) .header-search {
-  /* Beats the lg:block utility of the form. */
-  display: none !important;
-}
 body:has([data-home]) .site-header {
   display: none;
 }
