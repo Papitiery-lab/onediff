@@ -120,21 +120,11 @@ export async function getGame(profileId: number, gameId: number): Promise<Game> 
 /**
  * Detailed game summary (age-ups, build order, resources every 20 s, kills, APM).
  *
- * WARNING: this is the route the aoe4world website uses for its own game pages,
- * not part of the documented API. Ask aoe4world for permission before relying on
- * it in production. A finished game never changes, so it is cached for days.
+ * This is the route the aoe4world website uses for its own game pages, not part of
+ * the documented API. aoe4world agreed on Discord (Dec 2026) to its use on this public
+ * site. Keep the volume low: a finished game never changes, so it is cached for days,
+ * and pages fetch only the summaries they show.
  */
-/**
- * Profiles allowed to use the detailed game summary until aoe4world agrees to
- * wider use (comma-separated profile ids, default: the project owner's profile).
- */
-export const SUMMARY_PROFILES = new Set(
-  (process.env.AOE4WORLD_SUMMARY_PROFILES ?? "8916202")
-    .split(",")
-    .map((s) => Number(s.trim()))
-    .filter(Number.isInteger),
-);
-
 export async function getGameSummary(profileId: number, gameId: number): Promise<GameSummary> {
   "use cache";
   cacheLife("days");

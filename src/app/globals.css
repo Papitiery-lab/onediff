@@ -6,7 +6,7 @@
 
 
 @theme inline {
-  --font-heading: var(--font-space-grotesk), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-pixel: var(--font-silkscreen), var(--font-geist-mono), monospace;
@@ -91,7 +91,7 @@
   --chart-3: #ff2f7d;
   --chart-4: #e3a21a;
   --chart-5: #c8401c;
-  --radius: 0.75rem;
+  --radius: 0rem;
   --brand: #ff8f1f;
   --on-brand: #2b160c;
   --brand-text: #a8330f;
@@ -173,11 +173,11 @@
   }
   body {
     @apply bg-background text-foreground;
-    /* Light paper grain, day and night (about 5 % opacity). */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    /* One texture: very light scanlines (4.5 % by day). */
+    background-image: repeating-linear-gradient(to bottom, rgb(43 22 12 / 0.045) 0 1px, transparent 1px 3px);
   }
   .dark body {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-image: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.1) 0 1px, transparent 1px 3px);
   }
   ::selection {
     background: var(--color-pink);
@@ -198,12 +198,25 @@
   html {
     @apply font-sans;
   }
-  h1, h2, h3 {
+  h3 {
     font-family: var(--font-heading);
     letter-spacing: -0.02em;
   }
   .tabular-nums {
-    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  /* Table headers in the pixel face. */
+  th {
+    font-family: var(--font-pixel);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  /* Square mandarin focus ring. */
+  :focus-visible {
+    outline: 2px solid #ff8f1f;
+    outline-offset: 2px;
+    border-radius: 0;
   }
 }
 
@@ -211,21 +224,87 @@
   box-shadow: 4px 4px 0 var(--shadow-hard);
 }
 
-/* Main button: hard shadow, sinks 2px on hover. */
+/* Main button: arcade label, stacked shadow like the logo, sinks 3px on hover. */
 @utility btn-press {
-  box-shadow: 4px 4px 0 var(--shadow-hard);
+  font-family: var(--font-pixel);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  box-shadow: 2px 2px 0 var(--color-mustard), 4px 4px 0 #c8401c, 6px 6px 0 #ff2f7d;
   &:hover {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 var(--shadow-hard);
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 #c8401c, 3px 3px 0 #ff2f7d;
   }
   &:active {
-    transform: translate(4px, 4px);
-    box-shadow: 0 0 0 var(--shadow-hard);
+    transform: translate(6px, 6px);
+    box-shadow: none;
   }
 }
 
-/* Featured block: 2px border in the text colour and a gold hard shadow. */
-@utility featured {
-  border: 2px solid var(--foreground);
-  box-shadow: 6px 6px 0 var(--color-mustard);
+/* Stacked shadow (4/8/12px), for the coach card. */
+@utility shadow-stack {
+  box-shadow: 4px 4px 0 var(--color-mustard), 8px 8px 0 #c8401c, 12px 12px 0 #ff2f7d;
+}
+
+/* Scores and big figures in the pixel face. */
+@utility score {
+  font-family: var(--font-pixel) !important;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Four 3px retro stripes under the header, reversed above the footer. */
+@utility stripes-below {
+  box-shadow: 0 3px 0 #ff8f1f, 0 6px 0 #f6b52a, 0 9px 0 #c8401c, 0 12px 0 #ff2f7d;
+}
+@utility stripes-above {
+  box-shadow: 0 -3px 0 #ff2f7d, 0 -6px 0 #c8401c, 0 -9px 0 #f6b52a, 0 -12px 0 #ff8f1f;
+}
+
+/* AoE IV block on the home page: solid gold, chocolate text, stacked shadow. */
+@utility featured-gold {
+  background: #e3a21a;
+  color: #2b160c;
+  box-shadow: 4px 4px 0 #c8401c, 8px 8px 0 #ff2f7d, 12px 12px 0 #2b160c;
+}
+
+/* Arcade titles: pixel face, capitals, stepped shadow (outside layers so it wins over utilities). */
+h1 {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  line-height: 1.15;
+  font-size: clamp(1.875rem, 1.2rem + 2.6vw, 3.125rem);
+  text-shadow: 3px 3px 0 #f6b52a, 6px 6px 0 #ff8f1f;
+}
+.dark h1 {
+  text-shadow: 3px 3px 0 #c8401c, 6px 6px 0 #ff2f7d;
+}
+/* Section titles in the pixel face, with a small mandarin square before them. */
+h2 {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+h2::before {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.55em;
+  vertical-align: 0.12em;
+  background: #ff8f1f;
+  box-shadow: 2px 2px 0 #ff2f7d;
+}
+h2.no-pixel::before {
+  content: none;
+}
+/* Long titles (build names, game results): same style, smaller. */
+h1.h1-sm {
+  font-size: clamp(1.5rem, 1rem + 1.5vw, 2.125rem);
+  text-shadow: 2px 2px 0 #f6b52a, 4px 4px 0 #ff8f1f;
+}
+.dark h1.h1-sm {
+  text-shadow: 2px 2px 0 #c8401c, 4px 4px 0 #ff2f7d;
 }
