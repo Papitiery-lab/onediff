@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import { mergeGames } from "@/games/aoe4/aoe4world/accounts";
 import { getCivGameCounts, summaryOrNull, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { MIN_CONFIDENCE } from "@/games/aoe4/analysis/game-digest";
@@ -38,7 +39,10 @@ async function accountCounts(id: number): Promise<Map<string, number>> {
  * running (it keeps filling the cache in the background): the page says to come back shortly.
  */
 export async function loadMasteries(profileIds: number[], waitMs = 4000): Promise<{ list: CivMastery[]; unplayed: string[] } | null> {
-  const perAccount = await within(Promise.all(profileIds.map(accountCounts)), waitMs);
+  const work = Promise.all(profileIds.map(accountCounts));
+  // Keeps the serverless function alive until a slow first count is done, so it reaches the cache.
+  after(work.catch(() => undefined));
+  const perAccount = await within(work, waitMs);
   if (!perAccount) return null;
   const list = masteries(sumCounts(perAccount));
   const played = new Set(list.map((m) => m.civilization));
