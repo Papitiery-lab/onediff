@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import { GameTabs, type GameNav } from "@/components/common/game-tabs";
 import { localizeNav } from "@/components/common/game-nav";
 
-/** AoE IV: five tabs, each with its pages. */
+/** AoE IV: six tabs, each with its pages. */
 /** Labels are keys of the "Nav" messages. */
 export const AOE4_NAV: GameNav = {
   game: "Age of Empires IV",
@@ -20,13 +20,18 @@ export const AOE4_NAV: GameNav = {
         { href: "/aoe4/outils/meilleures-parties", label: "bestGames" },
       ],
     },
+    // Guides opens the build list straight away (feedback from a tester, 05/12).
+    { label: "guides", href: "/aoe4/builds" },
     {
-      label: "guides",
-      href: "/aoe4/builds",
+      label: "tools",
+      href: "/aoe4/outils",
       links: [
-        { href: "/aoe4/builds", label: "builds" },
+        { href: "/aoe4/outils", label: "allTools" },
         { href: "/aoe4/encyclopedie", label: "encyclopedia" },
-        { href: "/aoe4/outils", label: "tools" },
+        { href: "/aoe4/outils/arbre", label: "techTree" },
+        { href: "/aoe4/outils/simulateur", label: "simulator" },
+        { href: "/aoe4/outils/production", label: "production" },
+        { href: "/aoe4/outils/cartes", label: "maps" },
       ],
     },
     { label: "esport", href: "/aoe4/esport" },

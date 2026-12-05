@@ -165,7 +165,12 @@
     "liveGame": "Live game",
     "myGames": "My games",
     "statistics": "Statistics",
-    "myAccounts": "My accounts"
+    "myAccounts": "My accounts",
+    "allTools": "All tools",
+    "techTree": "Tech tree",
+    "simulator": "Simulator",
+    "production": "Production",
+    "maps": "Maps"
   },
   "Lol": {
     "loading": "Loading…",
@@ -534,5 +539,36 @@
   },
   "Aoe4Gamification": {
     "masteriesLoading": "Your masteries are being counted (one small request per civilization). Reload the page in a minute to see them."
+  },
+  "Aoe4Tools": {
+    "title": "Tools",
+    "encyclopedia": {
+      "title": "Encyclopedia",
+      "text": "Every unit, building, technology and civilization, with its stats, costs and counters."
+    },
+    "arbre": {
+      "title": "Tech tree",
+      "text": "Everything each civilization trains and researches, building by building and age by age."
+    },
+    "matchups": {
+      "title": "Matchups",
+      "text": "Each civilization's win rate against every other one, in 1v1, by Elo bracket. Pick your civ to see its best and worst opponents."
+    },
+    "simulateur": {
+      "title": "Battle simulator",
+      "text": "Put two armies face to face, each with its age and blacksmith upgrades. The simulator tells you who wins, how fast, and what each side loses."
+    },
+    "production": {
+      "title": "Production calculator",
+      "text": "What continuous production costs, minute by minute, and how many villagers you need on each resource to keep it going."
+    },
+    "cartes": {
+      "title": "Maps",
+      "text": "The ranked maps, their game length and the civilization that wins most on each, with a link to each map's tier list."
+    },
+    "meilleuresParties": {
+      "title": "Best games",
+      "text": "Recent games from the top 50 at the highest Elo, ready to analyze in one click, and the civilizations the best players pick right now."
+    }
   }
 }
