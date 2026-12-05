@@ -1,8 +1,11 @@
 import { Suspense } from "react";
-import { ExternalLink } from "lucide-react";
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { PageSources } from "@/components/common/page-sources";
+import { tournamentHref } from "@/esport/components/format";
 import { aoe4Tournaments } from "@/esport/liquipedia/client";
+import { wikiPage } from "@/esport/liquipedia/player";
 import { tierRank, type Tournament } from "@/esport/liquipedia/tournaments";
 
 export const metadata = {
@@ -54,7 +57,7 @@ function Tier({ tier }: { tier: string }) {
 
 function Row({ t, result }: { t: Tournament; result?: boolean }) {
   return (
-    <a href={t.url} target="_blank" rel="noreferrer" className="group flex items-center gap-3 py-2.5 text-sm hover:text-brand-text">
+    <Link href={tournamentHref(wikiPage(t.url) ?? "")} className="group flex items-center gap-3 py-2.5 text-sm hover:text-brand-text">
       <Tier tier={t.tier} />
       <span className="min-w-0 flex-1">
         <span className="block truncate font-medium">{t.name}</span>
@@ -75,8 +78,8 @@ function Row({ t, result }: { t: Tournament; result?: boolean }) {
         <span className="block">{frDates(t)}</span>
         {t.prize && <span className="block text-foreground">{t.prize}</span>}
       </span>
-      <ExternalLink className="size-3.5 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
-    </a>
+      <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
+    </Link>
   );
 }
 

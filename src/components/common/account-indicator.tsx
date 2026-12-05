@@ -4,6 +4,7 @@ import { readSession } from "@/core/auth/cookies";
 import { currentAccount } from "@/core/account/current";
 import { hasDatabase } from "@/core/db";
 import { signOut } from "@/app/compte/actions";
+import { DismissibleDetails } from "./dismissible-details";
 
 /** Signed-out header link. Also the fallback while the session cookie is read. */
 export function SignInLink() {
@@ -37,7 +38,7 @@ export async function AccountIndicator() {
   const others = Math.max(0, accounts.length - 1);
 
   return (
-    <details className="group relative ml-auto">
+    <DismissibleDetails className="group relative ml-auto">
       <summary
         className="flex h-9 cursor-pointer list-none items-center gap-2 border border-foreground bg-card pr-2 pl-1 text-sm shadow-[2px_2px_0_var(--mustard)] [&::-webkit-details-marker]:hidden"
         aria-label={`Connecté : ${first.name}. Ouvrir le menu du compte`}
@@ -85,6 +86,6 @@ export async function AccountIndicator() {
           </button>
         </form>
       </div>
-    </details>
+    </DismissibleDetails>
   );
 }
