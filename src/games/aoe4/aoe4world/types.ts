@@ -12,7 +12,22 @@ export type ModeStats = {
   losses_count: number;
   win_rate?: number;
   last_game_at?: string;
+  /** Season number, on the seasonal ladders (rm_solo, rm_team). */
+  season?: number;
+  previous_seasons?: SeasonStats[];
   civilizations?: { civilization: string; win_rate: number; pick_rate: number; games_count: number }[];
+};
+
+export type SeasonStats = {
+  season: number;
+  rating?: number;
+  rank?: number;
+  rank_level?: string | null;
+  games_count: number;
+  wins_count: number;
+  losses_count: number;
+  win_rate?: number;
+  last_game_at?: string;
 };
 
 export type Player = {

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
+import { AccountIndicator, SignInLink } from "@/components/common/account-indicator";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Silkscreen, Space_Grotesk } from "next/font/google";
@@ -38,9 +40,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <span className="sm:hidden">AoE IV</span>
               <span className="hidden sm:inline">Age of Empires IV</span>
             </Link>
-            <Link href="/compte" className="ml-auto text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground">
-              Mon compte
-            </Link>
+            <Suspense fallback={<SignInLink />}>
+              <AccountIndicator />
+            </Suspense>
             <ThemeToggle />
           </nav>
         </header>

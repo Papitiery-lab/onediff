@@ -1,0 +1,68 @@
+import Link from "next/link";
+import { ChevronDown } from "lucide-react";
+import { readSession } from "@/core/auth/cookies";
+import { signOut } from "@/app/compte/actions";
+
+/** Signed-out header link. Also the fallback while the session cookie is read. */
+export function SignInLink() {
+  return (
+    <Link
+      href="/compte"
+      className="ml-auto inline-flex h-8 items-center border border-foreground px-3 font-pixel text-[11px] uppercase whitespace-nowrap hover:bg-muted"
+    >
+      Se connecter
+    </Link>
+  );
+}
+
+/** Header badge: who is signed in, with a menu to the account pages and sign out. */
+export async function AccountIndicator() {
+  const session = await readSession();
+  const accounts = [...session.steam.map((s) => ({ name: s.name, avatar: s.avatar })), ...session.manual.map((m) => ({ name: m.name, avatar: undefined }))];
+  if (accounts.length === 0) return <SignInLink />;
+  const [first] = accounts;
+  const others = accounts.length - 1;
+
+  return (
+    <details className="group relative ml-auto">
+      <summary
+        className="flex h-9 cursor-pointer list-none items-center gap-2 border border-foreground bg-card pr-2 pl-1 text-sm shadow-[2px_2px_0_var(--mustard)] [&::-webkit-details-marker]:hidden"
+        aria-label={`Connecté : ${first.name}. Ouvrir le menu du compte`}
+      >
+        {first.avatar ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={first.avatar} alt="" width={28} height={28} className="size-7 [image-rendering:pixelated]" />
+        ) : (
+          <span className="grid size-7 place-items-center bg-brand font-pixel text-xs text-on-brand">{first.name.slice(0, 1).toUpperCase()}</span>
+        )}
+        <span className="flex flex-col leading-none">
+          <span className="flex items-center gap-1 font-pixel text-[9px] uppercase text-success">
+            <span className="inline-block size-1.5 bg-success" aria-hidden />
+            Connecté
+          </span>
+          <span className="max-w-28 truncate font-medium sm:max-w-40">
+            {first.name}
+            {others > 0 && <span className="text-muted-foreground"> +{others}</span>}
+          </span>
+        </span>
+        <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180" />
+      </summary>
+      <div className="absolute right-0 z-20 mt-2 w-56 border border-foreground bg-card py-1 text-sm shadow-[3px_3px_0_var(--mustard)]">
+        <Link href="/compte" className="block px-3 py-2 hover:bg-muted">
+          Mon compte
+        </Link>
+        <Link href="/aoe4/historique" className="block px-3 py-2 hover:bg-muted">
+          Historique de classement
+        </Link>
+        <Link href="/aoe4/progression" className="block px-3 py-2 hover:bg-muted">
+          Ma progression
+        </Link>
+        <form action={signOut} className="border-t border-border">
+          <button type="submit" className="w-full px-3 py-2 text-left text-danger hover:bg-muted">
+            Se déconnecter
+          </button>
+        </form>
+      </div>
+    </details>
+  );
+}

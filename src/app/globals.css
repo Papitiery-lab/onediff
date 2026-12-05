@@ -116,6 +116,10 @@
   --sidebar-accent-foreground: #2b160c;
   --sidebar-border: #e2c99c;
   --sidebar-ring: #ff8f1f;
+  /* Courbes : une couleur par compte, dans cet ordre (validé daltonisme) */
+  --viz-1: #c8401c;
+  --viz-2: #1d6fd6;
+  --viz-3: #9a1f8f;
 }
 
 .dark {
@@ -158,6 +162,9 @@
   --sidebar-accent-foreground: #f7e8c8;
   --sidebar-border: #5e3825;
   --sidebar-ring: #ff8f1f;
+  --viz-1: #f2701c;
+  --viz-2: #3b8ef0;
+  --viz-3: #d24bd0;
 }
 
 @layer base {

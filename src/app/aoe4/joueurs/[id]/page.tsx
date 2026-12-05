@@ -6,11 +6,12 @@ import { Suspense } from "react";
 import { ChevronRight, ExternalLink } from "lucide-react";
 import { Aoe4WorldError, getPlayer, getPlayerGames, SUMMARY_PROFILES } from "@/games/aoe4/aoe4world/client";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
-import { civLabel, formatTime, modeLabel } from "@/games/aoe4/aoe4world/labels";
+import { civLabel, formatTime, isListedMode, modeLabel, modeOrder } from "@/games/aoe4/aoe4world/labels";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { CountUp } from "@/components/motion/count-up";
 import { Reveal } from "@/components/motion/reveal";
+import { SeasonPanel } from "@/games/aoe4/components/season-panel";
 
 type Search = { mode?: string; page?: string };
 
@@ -30,9 +31,9 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
   }
 
   const modes = Object.entries(player.modes)
-    .filter(([key, m]) => m.games_count > 0 && m.rating !== undefined && key !== "rm_1v1")
-    .sort((a, b) => b[1].games_count - a[1].games_count);
-  const main = modes[0];
+    .filter(([key, m]) => m.games_count > 0 && m.rating !== undefined && key !== "rm_1v1" && isListedMode(key))
+    .sort((a, b) => modeOrder(a[0]) - modeOrder(b[0]));
+  const main = [...modes].sort((a, b) => b[1].games_count - a[1].games_count)[0];
 
   const recent = games.games.map((g) => ({ g, me: g.teams.flat().find((t) => t.player.profile_id === id)?.player }));
   const path = `/aoe4/joueurs/${id}`;
@@ -50,11 +51,18 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
           >
             {player.country?.toUpperCase()} · voir sur aoe4world <ExternalLink className="size-3" />
           </a>
-          <div className="mt-3">
+          <div className="mt-3 flex flex-wrap items-center gap-3">
             <AddToMyAccounts id={id} />
+            <Link href={`/aoe4/historique?ids=${id}`} className="text-sm text-brand-text hover:underline">
+              Historique de classement →
+            </Link>
           </div>
         </div>
       </header>
+
+      <div data-reveal>
+        <SeasonPanel player={player} />
+      </div>
 
       <section className="grid gap-3 sm:grid-cols-3">
         {main && (
