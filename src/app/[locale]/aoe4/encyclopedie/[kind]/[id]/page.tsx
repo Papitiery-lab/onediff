@@ -241,7 +241,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
 
 export default function FichePage({ params, searchParams }: PageProps<"/[locale]/aoe4/encyclopedie/[kind]/[id]">) {
   return (
-    <Suspense fallback={<p className="text-muted-foreground">Chargement…</p>}>
+    <Suspense fallback={<p className="animate-pulse text-muted-foreground">Chargement…</p>}>
       <Fiche params={params} searchParams={searchParams as Promise<{ civ?: string; age?: string }>} />
     </Suspense>
   );

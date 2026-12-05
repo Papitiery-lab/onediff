@@ -196,7 +196,7 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
 
 export default function BuildPage({ params }: PageProps<"/[locale]/aoe4/builds/[id]">) {
   return (
-    <Suspense fallback={<p className="text-muted-foreground">Chargement du build…</p>}>
+    <Suspense fallback={<p className="animate-pulse text-muted-foreground">Chargement du build…</p>}>
       <Build params={params} />
     </Suspense>
   );

@@ -92,7 +92,7 @@ export default async function MyGames({ searchParams }: PageProps<"/[locale]/aoe
   return (
     <section className="space-y-6">
       <h1 className="text-4xl font-semibold tracking-tight">{t("gamesTitle")}</h1>
-      <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <Games searchParams={searchParams as Promise<{ page?: string }>} />
       </Suspense>
     </section>

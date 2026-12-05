@@ -144,7 +144,7 @@ export default function EncyclopediaPage({ searchParams }: PageProps<"/[locale]/
         <h1>Encyclopédie</h1>
         <EncyclopediaSearch />
       </header>
-      <Suspense fallback={<p className="text-muted-foreground">Chargement…</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">Chargement…</p>}>
         <Overview />
       </Suspense>
       <Civs />

@@ -181,7 +181,7 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
           {t("intro")}
         </p>
       </header>
-      <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <History searchParams={searchParams} />
       </Suspense>
     </div>

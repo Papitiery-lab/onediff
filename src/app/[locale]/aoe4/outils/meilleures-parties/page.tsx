@@ -115,7 +115,7 @@ export default function BestGamesPage() {
   return (
     <section className="space-y-5">
       <h1 className="text-4xl font-semibold tracking-tight">Meilleures parties</h1>
-      <Suspense fallback={<p className="text-muted-foreground">Chargement des parties…</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">Chargement des parties…</p>}>
         <Content />
       </Suspense>
     </section>

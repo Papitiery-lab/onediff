@@ -216,7 +216,7 @@ export default function SimulatorPage({ searchParams }: PageProps<"/[locale]/aoe
   return (
     <section className="space-y-5">
       <h1 className="text-4xl font-semibold tracking-tight">Simulateur de combat</h1>
-      <Suspense fallback={<p className="text-muted-foreground">Chargement des unités…</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">Chargement des unités…</p>}>
         <Simulator searchParams={searchParams as Promise<Search>} />
       </Suspense>
     </section>

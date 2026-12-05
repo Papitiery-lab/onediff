@@ -231,7 +231,7 @@ async function Compare({ params, searchParams }: { params: Promise<{ id: string 
 export default async function ComparePage({ params, searchParams }: PageProps<"/[locale]/aoe4/joueurs/[id]/comparer">) {
   const t = await getTranslations("Aoe4Compare");
   return (
-    <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
+    <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
       <Compare params={params} searchParams={searchParams as Promise<Search>} />
     </Suspense>
   );

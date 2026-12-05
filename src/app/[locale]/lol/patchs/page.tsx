@@ -132,7 +132,7 @@ export default function PatchPage({ searchParams }: PageProps<"/[locale]/lol/pat
   return (
     <section className="space-y-5">
       <h1 className="text-4xl font-semibold tracking-tight">Patchs</h1>
-      <Suspense fallback={<p className="text-muted-foreground">Comparaison des fichiers du jeu…</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">Comparaison des fichiers du jeu…</p>}>
         <Changes searchParams={searchParams as Promise<{ patch?: string }>} />
       </Suspense>
     </section>
