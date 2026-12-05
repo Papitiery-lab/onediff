@@ -729,7 +729,26 @@
       }
     },
     "ratingsLabel": "Note 1DIFF de chaque joueur",
-    "ratingsNote": "Note 1DIFF sur 100 : 50 correspond à la moyenne de la partie. Clique sur un joueur pour le détail."
+    "ratingsNote": "Note 1DIFF sur 100 : 50 correspond à la moyenne de la partie. Clique sur un joueur pour le détail.",
+    "choices": {
+      "title": "Choix d'unités et défense",
+      "none": "Rien de marquant sur les choix d'unités ni sur la défense dans cette partie."
+    },
+    "defense": {
+      "title": "Défenses",
+      "player": "Joueur",
+      "kind": {
+        "palisade": "Palissades",
+        "stone": "Murs de pierre",
+        "tower": "Tours",
+        "keep": "Donjons"
+      },
+      "first": "dès {at}",
+      "mine": "ton camp",
+      "theirs": "en face",
+      "none": "Aucun mur, aucune tour, aucun donjon dans cette partie.",
+      "note": "Nombre de pièces construites (un segment de mur compte pour un) et heure de la première. Tours : postes avancés et tours ; donjons : donjons et forteresses."
+    }
   },
   "HeaderSearch": {
     "aoe4Label": "Chercher un joueur, une civ, une unité, un bâtiment ou une techno",

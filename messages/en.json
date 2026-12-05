@@ -729,7 +729,26 @@
       }
     },
     "ratingsLabel": "1DIFF rating of each player",
-    "ratingsNote": "1DIFF rating out of 100: 50 is the game's average. Click a player for the details."
+    "ratingsNote": "1DIFF rating out of 100: 50 is the game's average. Click a player for the details.",
+    "choices": {
+      "title": "Unit choices and defense",
+      "none": "Nothing stands out about unit choices or defense in this game."
+    },
+    "defense": {
+      "title": "Defenses",
+      "player": "Player",
+      "kind": {
+        "palisade": "Palisades",
+        "stone": "Stone walls",
+        "tower": "Towers",
+        "keep": "Keeps"
+      },
+      "first": "from {at}",
+      "mine": "your side",
+      "theirs": "opponents",
+      "none": "No walls, towers or keeps in this game.",
+      "note": "Pieces built (one wall segment counts as one) and time of the first. Towers: outposts and towers; keeps: keeps and fortresses."
+    }
   },
   "HeaderSearch": {
     "aoe4Label": "Search for a player, civ, unit, building or technology",

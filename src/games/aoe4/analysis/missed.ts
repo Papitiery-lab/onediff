@@ -2,7 +2,7 @@ import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { computeFacts } from "./aoe4";
 import type { Reading } from "./matchup";
 import { forcedStops, type ForcedStop } from "./pressure";
-import { VILLAGER_SECONDS, VILLAGER_TARGET, villagerTimes } from "./villagers";
+import { expectedVillagers, townCenterEvents, townCenterSummary, VILLAGER_SECONDS, VILLAGER_TARGET, villagerTimes } from "./villagers";
 
 /**
  * Resources left on the table: villagers that were never trained (the town center
@@ -10,8 +10,8 @@ import { VILLAGER_SECONDS, VILLAGER_TARGET, villagerTimes } from "./villagers";
  *
  * The aoe4world summary has no town-center idle time and no hold time for sacred
  * sites, so both are estimates:
- * - one town center trains a villager every 20 s; a villager gathers about 40
- *   resources a minute;
+ * - each town center standing trains a villager every 20 s (a second town center
+ *   counts from the moment it is up); a villager gathers about 40 resources a minute;
  * - a relic in a religious building, or a sacred site held, gives about 100 gold a
  *   minute. Sites can be lost and the summary does not say when, so gold from sites
  *   and relics is an upper bound ("jusqu'à").
@@ -32,6 +32,9 @@ export type TownCenterIdle = {
   idle: number;
   /** Resources the missing villagers would have gathered over the window. */
   missedResources: number;
+  /** Most town centers standing at once, and when the second one came up. */
+  townCenters: number;
+  secondAt: number | null;
 };
 
 export function townCenterIdle(p: SummaryPlayer, duration: number): TownCenterIdle | null {
@@ -39,21 +42,18 @@ export function townCenterIdle(p: SummaryPlayer, duration: number): TownCenterId
   if (times.length < 5) return null;
   const window = Math.min(duration, IDLE_WINDOW, times[Math.min(times.length, VILLAGER_TARGET) - 1]);
   if (window < 300) return null;
-  let idle = 0;
-  let prev = 0;
-  for (const t of times) {
-    if (t > window) break;
-    idle += Math.max(0, t - prev - VILLAGER_SECONDS);
-    prev = t;
-  }
-  // Shortfall against a town center that never stops, step by step.
+  const events = townCenterEvents(p);
+  const trained = (t: number) => times.filter((x) => x <= t).length;
+  // Town-center time without a villager in production, all town centers together.
+  const expected = (t: number) => Math.min(VILLAGER_TARGET, expectedVillagers(p, t, events));
+  const idle = Math.max(0, (expected(window) - trained(window)) * VILLAGER_SECONDS);
+  // Shortfall against town centers that never stop, step by step.
   let missed = 0;
-  let i = 0;
   for (let t = VILLAGER_SECONDS; t <= window; t += VILLAGER_SECONDS) {
-    while (i < times.length && times[i] <= t) i++;
-    missed += Math.max(0, Math.floor(t / VILLAGER_SECONDS) - i) * VILLAGER_SECONDS * VILLAGER_RATE;
+    missed += Math.max(0, Math.floor(expected(t)) - trained(t)) * VILLAGER_SECONDS * VILLAGER_RATE;
   }
-  return { window, idle: Math.round(idle), missedResources: round(missed, 50) };
+  const { max, secondAt } = townCenterSummary(p, window);
+  return { window, idle: Math.round(idle), missedResources: round(missed, 50), townCenters: max, secondAt };
 }
 
 export type HolySide = {
@@ -103,8 +103,8 @@ export function missedReadings(summary: GameSummary, profileId: number): Reading
   if (idle && idle.missedResources >= 500) {
     out.push({
       tone: idle.missedResources >= 2000 ? "bad" : "risky",
-      title: "Centre-ville à l'arrêt",
-      detail: `Sur les ${Math.round(idle.window / 60)} premières minutes, ton centre-ville est resté environ ${clock(idle.idle)} sans villageois en production. Les villageois manquants auraient récolté environ ${nf.format(idle.missedResources)} ressources. Estimation : un villageois toutes les 20 s, 40 ressources par minute chacun ; le temps passé sur une technologie du centre-ville compte ici comme un arrêt.`,
+      title: idle.townCenters > 1 ? "Centres-villes à l'arrêt" : "Centre-ville à l'arrêt",
+      detail: `Sur les ${Math.round(idle.window / 60)} premières minutes, ${idle.townCenters > 1 ? `tes ${idle.townCenters} centres-villes (le deuxième dès ${clock(idle.secondAt ?? 0)}) sont restés en tout` : "ton centre-ville est resté"} environ ${clock(idle.idle)} sans villageois en production. Les villageois manquants auraient récolté environ ${nf.format(idle.missedResources)} ressources. Estimation : un villageois toutes les 20 s par centre-ville, 40 ressources par minute chacun ; le temps passé sur une technologie du centre-ville compte ici comme un arrêt.`,
     });
   }
 
