@@ -18,6 +18,8 @@ const SOON = [
 /** The games, in a rail on the left of wide screens: you enter 1DIFF through a game. */
 export function GameRail() {
   const path = usePathname();
+  // The home page has only the search and the games.
+  if (path === "/") return null;
   return (
     <nav aria-label="Jeux" className="fixed top-24 left-4 z-20 hidden flex-col items-center gap-3 xl:flex">
       {RAIL.map((g) => {
