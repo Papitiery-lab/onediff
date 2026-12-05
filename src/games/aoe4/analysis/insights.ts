@@ -1,6 +1,7 @@
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { itemKey } from "./game";
 import { computeFacts, type GameFacts } from "./aoe4";
+import { villagerTimeline } from "./villagers";
 
 /**
  * Readings of a whole game from the aoe4world summary only (no replay file):
@@ -83,17 +84,10 @@ export function detectOpening(p: SummaryPlayer, f: GameFacts = computeFacts(p)):
   return { ...best, confidence: Math.round(best.confidence * 100) };
 }
 
-/** Villagers missing from TC idle time: one villager every ~20 s, counted up to Castle Age or 12:00. */
-export const VILLAGER_SECONDS = 20;
-export function missingVillagers(p: SummaryPlayer, f: GameFacts = computeFacts(p)): { count: number; until: number } {
-  const until = Math.min(f.castleAt ?? 12 * 60, 12 * 60);
-  const times = p.buildOrder
-    .filter((b) => b.type === "Unit" && /^(mounted_)?villager$/.test(itemKey(b.icon)))
-    .flatMap((b) => b.finished)
-    .filter((t) => t > 0 && t <= until)
-    .sort((a, b) => a - b);
-  const expected = Math.floor(until / VILLAGER_SECONDS);
-  return { count: Math.max(0, expected - times.length), until };
+/** Largest villager shortfall against one town center that never stops (see villagers.ts). */
+export function missingVillagers(p: SummaryPlayer): { count: number; at: number | null; stops: number } {
+  const t = villagerTimeline(p, 0);
+  return { count: t.missing, at: t.missingAt, stops: t.stops.length };
 }
 
 export type Title = { id: string; label: string; detail: string; good: boolean };

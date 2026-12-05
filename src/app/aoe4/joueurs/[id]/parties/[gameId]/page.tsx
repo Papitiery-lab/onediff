@@ -9,6 +9,9 @@ import { analyzeGame, type Finding } from "@/games/aoe4/analysis/aoe4";
 import { analyzeWholeGame, buildSteps } from "@/games/aoe4/analysis/game";
 import { ageRace, detectOpening, missingVillagers, playerTitles, scoreLeaders, teamDuel } from "@/games/aoe4/analysis/insights";
 import { AgeRaceView, GAME_SECTIONS, GameNav, LeadersAndDuel, PlayersOverview, type PlayerInsight } from "@/games/aoe4/components/game-insights";
+import { gameVerdict } from "@/games/aoe4/analysis/verdict";
+import { villagerTimeline } from "@/games/aoe4/analysis/villagers";
+import { VerdictView, VillagerStrips } from "@/games/aoe4/components/game-verdict";
 import { BuildsFaceToFace } from "@/games/aoe4/components/builds-face-to-face";
 import { compositionsByPhase } from "@/games/aoe4/analysis/compositions";
 import { getUnits } from "@/games/aoe4/data/counters";
@@ -107,7 +110,7 @@ async function Analysis({
   const insights = new Map<number, PlayerInsight>(
     report.teams.flat().map((r) => [
       r.profileId,
-      { opening: detectOpening(r.player, r.facts), titles: titles.get(r.profileId) ?? [], missing: missingVillagers(r.player, r.facts) },
+      { opening: detectOpening(r.player, r.facts), titles: titles.get(r.profileId) ?? [], missing: missingVillagers(r.player) },
     ]),
   );
   const teamOrder = report.teams.map((t) => t[0]?.team ?? 0);
@@ -120,7 +123,16 @@ async function Analysis({
     steps: buildSteps(r.player, 80),
     ages: { feudal: r.facts.feudalAt, castle: r.facts.castleAt },
   }));
-  const sections = GAME_SECTIONS.filter((x) => x.id !== "build-ref" || (build && comparison)).filter((x) => x.id !== "erreurs" || report.me);
+  const verdict = gameVerdict(summary, id, report.opportunities);
+  const villagerRows = report.teams.flat().map((r) => ({
+    profileId: r.profileId,
+    name: r.player.name,
+    civ: civLabel(r.player.civilization),
+    timeline: villagerTimeline(r.player, summary.duration),
+  }));
+  const sections = GAME_SECTIONS.filter((x) => x.id !== "build-ref" || (build && comparison))
+    .filter((x) => x.id !== "erreurs" || report.me)
+    .filter((x) => x.id !== "conclusion" || (verdict && verdict.ages.length > 0));
   const stats: { label: string; value: number | null; as: "time" | "int" }[] = [
     { label: "Féodal", value: facts.feudalAt, as: "time" },
     { label: "Château", value: facts.castleAt, as: "time" },
@@ -150,6 +162,15 @@ async function Analysis({
       </header>
 
       <GameNav sections={sections} />
+
+      {verdict && verdict.ages.length > 0 && (
+        <section data-reveal className="space-y-3">
+          <H2 id="conclusion">
+            Pourquoi {verdict.solo ? "tu as" : "vous avez"} {verdict.won ? "gagné" : "perdu"}
+          </H2>
+          <VerdictView verdict={verdict} />
+        </section>
+      )}
 
       <H2 id="resume">Résumé</H2>
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -184,6 +205,11 @@ async function Analysis({
           <AgeRaceView race={race} teamIndex={(t) => teamOrder.indexOf(t)} />
         </section>
       )}
+
+      <section className="space-y-3">
+        <H2 id="villageois">Villageois</H2>
+        <VillagerStrips rows={villagerRows} viewer={id} />
+      </section>
 
       <section className="space-y-3">
         <H2 id="duel">Meneurs et duel d&apos;équipes</H2>

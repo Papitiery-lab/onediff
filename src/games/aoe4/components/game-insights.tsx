@@ -8,9 +8,11 @@ const nf = new Intl.NumberFormat("fr-FR");
 const TEAM_TONE = ["bg-brand", "bg-teal"];
 
 export const GAME_SECTIONS = [
+  { id: "conclusion", label: "Pourquoi" },
   { id: "resume", label: "Résumé" },
   { id: "joueurs", label: "Joueurs" },
   { id: "ages", label: "Course aux âges" },
+  { id: "villageois", label: "Villageois" },
   { id: "duel", label: "Duel" },
   { id: "builds", label: "Builds" },
   { id: "build-ref", label: "Build de référence" },
@@ -39,7 +41,7 @@ export function GameNav({ sections }: { sections: { id: string; label: string }[
   );
 }
 
-export type PlayerInsight = { opening: Opening; titles: Title[]; missing: { count: number; until: number } };
+export type PlayerInsight = { opening: Opening; titles: Title[]; missing: { count: number; at: number | null; stops: number } };
 
 /** One card per player: detected opening with its confidence, titles, missing villagers. */
 export function PlayersOverview({ report, insights, viewer }: { report: GameReport; insights: Map<number, PlayerInsight>; viewer: number }) {
@@ -83,12 +85,12 @@ export function PlayersOverview({ report, insights, viewer }: { report: GameRepo
                         </ul>
                       )}
                       <p className="mt-2 text-sm text-muted-foreground">
-                        {ins.missing.count <= 1 ? (
-                          <>Production de villageois quasi continue jusqu&apos;à {clock(ins.missing.until)}.</>
+                        {ins.missing.count <= 1 || ins.missing.at === null ? (
+                          <>Production de villageois quasi continue.</>
                         ) : (
                           <>
                             Environ <span className="font-medium text-danger">{ins.missing.count} villageois manquants</span> à{" "}
-                            {clock(ins.missing.until)} par rapport à un centre-ville qui en produit un toutes les 20 s sans s&apos;arrêter.
+                            {clock(ins.missing.at)} par rapport à un centre-ville qui en produit un toutes les 20 s sans s&apos;arrêter.
                           </>
                         )}
                       </p>
