@@ -836,7 +836,10 @@
     "hintAll": "All your accounts are added up. Tap an account to see it alone.",
     "hintOne": "Tap this account again to go back to all your accounts.",
     "showOnly": "Show only {name}",
-    "backToAll": "Back to all my accounts (instead of {name} alone)"
+    "backToAll": "Back to all my accounts (instead of {name} alone)",
+    "showcase": "My showcase",
+    "allBadges": "All my badges",
+    "showcaseEmpty": "Your first badges will line up here."
   },
   "SoonGame": {
     "badge": "Coming soon",

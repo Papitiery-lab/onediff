@@ -5,10 +5,17 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { X } from "lucide-react";
 import { MasteryBadge } from "./mastery-badge";
+import { BadgeEmblem } from "./badge-emblem";
 
 gsap.registerPlugin(useGSAP);
 
-export type CelebrationItem = { kind: "gained" | "lost" | "start"; label: string; tier: string | null };
+export type CelebrationItem = {
+  kind: "gained" | "lost" | "start";
+  label: string;
+  tier: string | null;
+  /** Emblem of a badge other than a mastery (its glyph), shown in place of the medal. */
+  glyph?: string | null;
+};
 
 /**
  * What changed since the last visit: new steps pop in with a small bounce, badges to win back come
@@ -51,7 +58,9 @@ export function Celebration({ items }: { items: CelebrationItem[] }) {
               <li key={g.label} className="flex items-center gap-2">
                 <span data-pop className="relative inline-flex">
                   <span data-spark aria-hidden className="absolute inset-0 rounded-full bg-brand/40" />
-                  {g.tier ? (
+                  {g.glyph ? (
+                    <BadgeEmblem glyph={g.glyph} tier={g.tier} earned size={32} />
+                  ) : g.tier ? (
                     <MasteryBadge tier={g.tier} size={32} />
                   ) : (
                     <span className="relative flex size-8 items-center justify-center rounded-full bg-brand text-on-brand">★</span>

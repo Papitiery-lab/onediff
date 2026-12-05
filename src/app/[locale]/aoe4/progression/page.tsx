@@ -23,6 +23,7 @@ import { CivMasteries } from "@/games/aoe4/components/civ-masteries";
 import { GamificationHelp } from "@/games/aoe4/components/gamification-help";
 import { BadgeSync } from "@/games/aoe4/components/badge-sync";
 import { AccountSwitch } from "@/games/aoe4/components/account-switch";
+import { BadgeShowcase } from "@/games/aoe4/components/badge-showcase";
 import { MomentBadges } from "@/games/aoe4/components/moment-badges";
 import { MetaBadges } from "@/games/aoe4/components/meta-badges";
 import { RhythmBadges } from "@/games/aoe4/components/rhythm-badges";
@@ -138,6 +139,10 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
         />
       </Suspense>
 
+      <Suspense fallback={<p className="animate-pulse text-sm text-muted-foreground">…</p>}>
+        <BadgeShowcase profileIds={ids} own={!sp.ids} />
+      </Suspense>
+
       <FilterLinks
         label="Mode"
         current={mode ?? "all"}
@@ -242,7 +247,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
         </Card>
       </section>
 
-      <section className="space-y-3">
+      <section id="badges" className="scroll-mt-24 space-y-3">
         <h2 className="text-lg font-semibold">Badges de la semaine</h2>
         <Suspense fallback={<p className="text-sm text-muted-foreground">Calcul de tes badges…</p>}>
           <MomentBadges profileIds={ids} week={weekProgress} />
@@ -259,7 +264,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">Ton style de jeu</h2>
         <Suspense fallback={<p className="text-sm text-muted-foreground">Lecture de tes dernières parties…</p>}>
-          <StyleBadges profileIds={ids} />
+          <StyleBadges profileIds={ids} own={!sp.ids} />
         </Suspense>
       </section>
 

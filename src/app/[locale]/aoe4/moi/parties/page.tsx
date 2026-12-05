@@ -9,6 +9,7 @@ import { digestGame } from "@/games/aoe4/analysis/game-digest";
 import { unitIconMap } from "@/games/aoe4/data/unit-icons";
 import { GameRow } from "@/games/aoe4/components/game-row";
 import { AccountSwitch } from "@/games/aoe4/components/account-switch";
+import { BadgeShowcase } from "@/games/aoe4/components/badge-showcase";
 import { MyProfileHeader } from "@/games/aoe4/components/my-profile-header";
 import { withParams } from "@/components/common/filter-links";
 
@@ -50,6 +51,9 @@ async function Games({ searchParams }: { searchParams: Promise<{ page?: string }
       </Suspense>
       <Suspense fallback={null}>
         <AccountSwitch accounts={mine} current="all" allHref={PATH} accountHref={(id) => `/aoe4/joueurs/${id}`} />
+      </Suspense>
+      <Suspense fallback={null}>
+        <BadgeShowcase profileIds={mine} own href="/aoe4/progression#badges" />
       </Suspense>
       <p className="text-sm text-muted-foreground">{t("gamesLead")}</p>
       {games.length === 0 && <p className="py-4 text-sm text-muted-foreground">{t("noGames")}</p>}

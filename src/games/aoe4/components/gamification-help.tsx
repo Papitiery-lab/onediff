@@ -35,9 +35,12 @@ export async function GamificationHelp() {
         <div className="space-y-2">
           <p className="font-medium text-foreground">Badges de style</p>
           <p>
-            Ils se lisent sur tes 20 dernières parties : ton ouverture (boom, Château rapide, rush) et les civilisations que tu
-            choisis. Ils suivent ton style du moment, donc ils peuvent partir si tu changes de façon de jouer, et revenir
-            ensuite.
+            2 TC Boomer, Fast Castle Enjoyer, Rush Enjoyer, Cav Enjoyer et Cow Enjoyer ont des paliers, comme les maîtrises :
+            Bronze 10 parties dans ce style, Argent 25, Or 50, Platine 100, Diamant 250, Conquérant 500, puis Conquérant II,
+            III… Cav et Cow Enjoyer comptent toutes tes parties avec ces civilisations. Les ouvertures (boom, Château rapide,
+            rush) se lisent dans le résumé de tes parties et s&apos;ajoutent à ta collection à chaque visite. Un palier gagné
+            reste à toi ; « En ce moment » montre si c&apos;est encore ton style sur tes 20 dernières parties. One Trick, lui,
+            suit ton style du moment.
           </p>
         </div>
         <div className="space-y-2">
