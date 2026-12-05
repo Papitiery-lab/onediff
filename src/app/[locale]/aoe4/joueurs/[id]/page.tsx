@@ -226,7 +226,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
 export default async function PlayerPage({ params, searchParams }: PageProps<"/[locale]/aoe4/joueurs/[id]">) {
   const t = await getTranslations("Aoe4Player");
   return (
-    <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
+    <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
       <Profile params={params} searchParams={searchParams as Promise<Search>} />
     </Suspense>
   );

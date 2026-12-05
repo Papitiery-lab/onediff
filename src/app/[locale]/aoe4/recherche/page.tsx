@@ -53,7 +53,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/[locale]/
     <section className="space-y-6">
       <h1>{t("title")}</h1>
       <SearchForm />
-      <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <Results searchParams={searchParams as Promise<{ q?: string }>} />
       </Suspense>
     </section>

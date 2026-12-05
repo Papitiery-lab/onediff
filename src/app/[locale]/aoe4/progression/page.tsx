@@ -269,7 +269,7 @@ export default function ProgressPage({ searchParams }: PageProps<"/[locale]/aoe4
   return (
     <section className="space-y-6">
       <h1 className="text-4xl font-semibold tracking-tight">Ma progression</h1>
-      <Suspense fallback={<p className="text-muted-foreground">Calcul de ton bilan…</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">Calcul de ton bilan…</p>}>
         <Progress searchParams={searchParams as Promise<Search>} />
       </Suspense>
     </section>

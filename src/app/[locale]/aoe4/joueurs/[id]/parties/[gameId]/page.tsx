@@ -465,7 +465,7 @@ async function BasicGame({ id, gameId }: { id: number; gameId: number }) {
 
 export default function GamePage({ params, searchParams }: PageProps<"/[locale]/aoe4/joueurs/[id]/parties/[gameId]">) {
   return (
-    <Suspense fallback={<p className="text-muted-foreground">Analyse de la partie…</p>}>
+    <Suspense fallback={<p className="animate-pulse text-muted-foreground">Analyse de la partie…</p>}>
       <Analysis params={params} searchParams={searchParams as Promise<{ build?: string; joueur?: string }>} />
     </Suspense>
   );

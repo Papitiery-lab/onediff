@@ -108,7 +108,7 @@ export default function MapsPage({ searchParams }: PageProps<"/[locale]/aoe4/out
   return (
     <section className="space-y-5">
       <h1 className="text-4xl font-semibold tracking-tight">Cartes</h1>
-      <Suspense fallback={<p className="text-muted-foreground">Chargement des cartes…</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">Chargement des cartes…</p>}>
         <Maps searchParams={searchParams as Promise<Search>} />
       </Suspense>
     </section>

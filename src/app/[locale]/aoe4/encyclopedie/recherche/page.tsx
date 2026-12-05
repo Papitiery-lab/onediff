@@ -100,7 +100,7 @@ export default function EncyclopediaSearchPage({ searchParams }: PageProps<"/[lo
           <Field searchParams={sp} />
         </Suspense>
       </header>
-      <Suspense fallback={<p className="text-muted-foreground">Recherche…</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">Recherche…</p>}>
         <Results searchParams={sp} />
       </Suspense>
     </section>

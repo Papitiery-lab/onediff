@@ -264,7 +264,7 @@ export default function LolPlayer({ params }: PageProps<"/[locale]/lol/joueurs/[
   return (
     <section className="space-y-6">
       <PlayerSearch />
-      <Suspense fallback={<p className="text-muted-foreground">Chargement des parties…</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">Chargement des parties…</p>}>
         <Profile params={params} />
       </Suspense>
     </section>

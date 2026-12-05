@@ -79,7 +79,7 @@ export function RankBadge({ level, size = 64, label = true }: { level?: string |
       role={label ? "img" : undefined}
       aria-label={label ? name : undefined}
       aria-hidden={label ? undefined : true}
-      className="shrink-0 transition-transform duration-200 hover:-translate-y-1 motion-reduce:hover:translate-y-0"
+      className="rank-badge shrink-0 transition-transform duration-200 hover:-translate-y-1 motion-reduce:hover:translate-y-0"
       style={{ filter: size >= 32 ? `drop-shadow(0 0 ${Math.round(size / 8)}px ${mid}66)` : undefined }}
     >
       <defs>

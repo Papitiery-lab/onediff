@@ -274,7 +274,7 @@ export default function ProductionPage({ searchParams }: PageProps<"/[locale]/ao
     <section className="space-y-5">
       <h1 className="text-4xl font-semibold tracking-tight">Calculateur de production</h1>
       <p className="text-muted-foreground">Choisis ce que tu produis sans t&apos;arrêter : on calcule les villageois qu&apos;il te faut.</p>
-      <Suspense fallback={<p className="text-muted-foreground">Chargement…</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">Chargement…</p>}>
         <Calculator searchParams={searchParams as Promise<Search>} />
       </Suspense>
     </section>

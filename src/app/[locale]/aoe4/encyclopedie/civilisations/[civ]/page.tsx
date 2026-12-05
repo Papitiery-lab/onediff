@@ -280,7 +280,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
         </nav>
       </header>
 
-      <Suspense fallback={<p className="text-muted-foreground">Chargement des statistiques…</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">Chargement des statistiques…</p>}>
         <Season slug={slug} />
       </Suspense>
 
@@ -309,7 +309,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
         </section>
       )}
 
-      <Suspense fallback={<p className="text-muted-foreground">Chargement…</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">Chargement…</p>}>
         <Content slug={slug} guide={guide} />
       </Suspense>
 

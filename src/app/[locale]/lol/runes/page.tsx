@@ -85,7 +85,7 @@ export default async function RunesPage() {
           <PatchNote />
         </Suspense>
       </header>
-      <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <Paths />
       </Suspense>
     </div>

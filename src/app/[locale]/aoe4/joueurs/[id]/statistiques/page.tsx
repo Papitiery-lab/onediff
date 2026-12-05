@@ -383,7 +383,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
 export default async function PlayerStatsPage({ params, searchParams }: PageProps<"/[locale]/aoe4/joueurs/[id]/statistiques">) {
   const t = await getTranslations("Aoe4Stats");
   return (
-    <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
+    <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
       <Stats params={params} searchParams={searchParams as Promise<Search>} />
     </Suspense>
   );
