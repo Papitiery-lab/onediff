@@ -12,17 +12,15 @@ export const toneColor = (v: number) => TONE[ratingTone(v)];
 export function RatingBadge({ score, size = "sm", className }: { score: number; size?: "sm" | "lg"; className?: string }) {
   const color = toneColor(score);
   const lg = size === "lg";
+  // Mockup 05/12: the figure alone, in Geist Mono and in its colour (no box, no pixel label).
   return (
     <span
-      className={cn("inline-flex flex-col items-center rounded-lg bg-[#1f0f07] font-pixel leading-none", lg ? "px-4 py-2.5" : "px-2 py-1", className)}
-      style={{ border: `2px solid ${color}` }}
+      className={cn("score inline-block leading-none tabular-nums", lg ? "text-[52px]" : "text-2xl", className)}
+      style={{ color }}
       aria-label={`Note 1DIFF ${score} sur 100`}
       title="Note 1DIFF sur 100"
     >
-      <span className={cn("tracking-[.06em] text-[#f6b52a]", lg ? "text-xs" : "text-[9px]")}>1DIFF</span>
-      <span className={lg ? "mt-1 text-[44px]" : "mt-0.5 text-xl"} style={{ color }}>
-        {score}
-      </span>
+      {score}
     </span>
   );
 }

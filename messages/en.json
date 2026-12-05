@@ -613,7 +613,13 @@
       "combats": "Fights",
       "joueurs": "Players"
     },
-    "scoreHow": "How is the score calculated?"
+    "scoreHow": "How is the score calculated?",
+    "worked": "What worked",
+    "improve": "To improve",
+    "armies": "Military units alive",
+    "you": "You",
+    "yourTeam": "Your team",
+    "them": "Opponents"
   },
   "HeaderSearch": {
     "aoe4Label": "Search a civ, unit, building or tech",

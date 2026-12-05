@@ -613,7 +613,13 @@
       "combats": "Combats",
       "joueurs": "Joueurs"
     },
-    "scoreHow": "Comment est calculée la note ?"
+    "scoreHow": "Comment est calculée la note ?",
+    "worked": "Ce qui a marché",
+    "improve": "Pour progresser",
+    "armies": "Unités militaires en vie",
+    "you": "Toi",
+    "yourTeam": "Ton équipe",
+    "them": "En face"
   },
   "HeaderSearch": {
     "aoe4Label": "Chercher une civ, une unité, un bâtiment ou une techno",
