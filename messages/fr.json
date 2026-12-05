@@ -165,7 +165,12 @@
     "liveGame": "Partie en cours",
     "myGames": "Mes parties",
     "statistics": "Statistiques",
-    "myAccounts": "Mes comptes"
+    "myAccounts": "Mes comptes",
+    "allTools": "Tous les outils",
+    "techTree": "Arbre des technologies",
+    "simulator": "Simulateur",
+    "production": "Production",
+    "maps": "Cartes"
   },
   "Lol": {
     "loading": "Chargement…",
@@ -534,5 +539,36 @@
   },
   "Aoe4Gamification": {
     "masteriesLoading": "Tes maîtrises se calculent (une petite requête par civilisation). Recharge la page dans une minute pour les voir."
+  },
+  "Aoe4Tools": {
+    "title": "Outils",
+    "encyclopedia": {
+      "title": "Encyclopédie",
+      "text": "Chaque unité, bâtiment, technologie et civilisation, avec ses stats, ses coûts et ses contres."
+    },
+    "arbre": {
+      "title": "Arbre des technologies",
+      "text": "Tout ce que chaque civilisation produit et recherche, bâtiment par bâtiment et âge par âge."
+    },
+    "matchups": {
+      "title": "Matchups",
+      "text": "Le taux de victoire de chaque civilisation contre chaque autre, en 1v1, par tranche d'Elo. Choisis ta civ pour voir ses meilleurs et ses pires adversaires."
+    },
+    "simulateur": {
+      "title": "Simulateur de combat",
+      "text": "Mets deux armées face à face, avec l'âge et la forge de chacune. Le simulateur dit qui gagne, en combien de temps et ce que chaque camp perd."
+    },
+    "production": {
+      "title": "Calculateur de production",
+      "text": "Combien coûte une production continue, minute par minute, et combien de villageois il faut sur chaque ressource pour la tenir."
+    },
+    "cartes": {
+      "title": "Cartes",
+      "text": "Les cartes du classé, leur durée de partie et la civilisation qui y gagne le plus, avec un lien vers la tier list de chaque carte."
+    },
+    "meilleuresParties": {
+      "title": "Meilleures parties",
+      "text": "Les parties récentes du top 50 au plus haut Elo, à analyser en un clic, et les civilisations que jouent les meilleurs joueurs en ce moment."
+    }
   }
 }
