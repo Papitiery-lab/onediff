@@ -7,6 +7,7 @@ import { GeistMono } from "geist/font/mono";
 import { Silkscreen } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { ThemeToggle, themeScript } from "@/components/common/theme-toggle";
+import { GameMenu } from "@/components/common/game-menu";
 import "./globals.css";
 
 const silkscreen = Silkscreen({ subsets: ["latin"], weight: ["700"], variable: "--font-silkscreen" });
@@ -35,17 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/1diff-logo-nuit.svg" alt="1DIFF" width={96} height={54} className="hidden h-auto w-16 sm:w-24 dark:block" />
             </Link>
-            <Link href="/aoe4" className="text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground">
-              <span className="sm:hidden">AoE IV</span>
-              <span className="hidden sm:inline">Age of Empires IV</span>
-            </Link>
-            <Link href="/lol" className="text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground">
-              <span className="sm:hidden">LoL</span>
-              <span className="hidden sm:inline">League of Legends</span>
-            </Link>
-            <Link href="/esport" className="text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground">
-              E-sport
-            </Link>
+            <GameMenu />
             <Suspense fallback={<SignInLink />}>
               <AccountIndicator />
             </Suspense>
