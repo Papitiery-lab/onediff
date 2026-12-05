@@ -11,8 +11,13 @@ const nextConfig: NextConfig = {
   experimental: { globalNotFound: true },
   partialPrefetching: true,
   images: {
-    // Official key art on the home page (Steam's CDN), resized and cached by Vercel.
-    remotePatterns: [{ protocol: "https", hostname: "shared.akamai.steamstatic.com", pathname: "/store_item_assets/steam/apps/**" }],
+    // Official key art on the home page (Steam, Blizzard, Riot and Pokémon sites), resized and cached by Vercel.
+    remotePatterns: [
+      { protocol: "https", hostname: "shared.akamai.steamstatic.com", pathname: "/store_item_assets/steam/apps/**" },
+      { protocol: "https", hostname: "blz-contentstack-images.akamaized.net", pathname: "/v3/assets/**" },
+      { protocol: "https", hostname: "cmsassets.rgpub.io", pathname: "/sanity/images/**" },
+      { protocol: "https", hostname: "champions.pokemon.com", pathname: "/images/**" },
+    ],
   },
   // The service worker must never be cached, or the installed apps would miss updates.
   async headers() {
