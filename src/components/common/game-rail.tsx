@@ -34,7 +34,7 @@ export function GameRail() {
             aria-label={g.name}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "grid size-11 place-items-center rounded-xl font-mono text-xs font-semibold transition-[box-shadow,opacity]",
+              "grid size-11 place-items-center rounded-xl font-sans text-xs font-semibold transition-[box-shadow,opacity]",
               g.color,
               active ? "shadow-[0_0_18px_rgb(255_143_31/0.45)] ring-2 ring-brand" : "opacity-70 hover:opacity-100",
             )}
@@ -48,7 +48,7 @@ export function GameRail() {
         <span
           key={g.short}
           title={t("soon", { game: g.name })}
-          className="grid size-11 place-items-center rounded-xl border border-dashed border-border font-mono text-[10px] text-muted-foreground"
+          className="grid size-11 place-items-center rounded-xl border border-dashed border-border font-sans text-[10px] text-muted-foreground"
         >
           {g.short}
         </span>
