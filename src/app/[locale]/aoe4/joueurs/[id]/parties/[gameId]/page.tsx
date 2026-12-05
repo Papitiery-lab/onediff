@@ -19,7 +19,8 @@ import { MatchupView } from "@/games/aoe4/components/matchup-view";
 import { economyReport, unitCosts } from "@/games/aoe4/analysis/economy";
 import { itemIcon, itemIconMap } from "@/games/aoe4/data/item-icons";
 import { EconomyView } from "@/games/aoe4/components/economy-view";
-import { Mascot, RatingPanel } from "@/games/aoe4/components/rating-badge";
+import { RatingPanel } from "@/games/aoe4/components/rating-badge";
+import { ArmyChart } from "@/games/aoe4/components/army-chart";
 import { BuildsFaceToFace } from "@/games/aoe4/components/builds-face-to-face";
 import { compositionsByPhase } from "@/games/aoe4/analysis/compositions";
 import { getUnits } from "@/games/aoe4/data/counters";
@@ -194,7 +195,7 @@ async function Analysis({
         </p>
         <Link
           href={`/aoe4/joueurs/${id}/parties/${gameId}?vue=economie#build-ref`}
-          className="btn-press mt-4 inline-flex min-h-9 items-center rounded-lg bg-brand px-3 py-1.5 text-sm font-medium text-on-brand"
+          className="mt-4 inline-flex min-h-9 items-center rounded-lg border border-border px-3 py-1.5 text-sm font-medium transition-colors hover:border-info"
         >
           Comparer à un build
         </Link>
@@ -204,47 +205,45 @@ async function Analysis({
 
       {view === "resume" && (
         <>
-          <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {stats.map((s) => (
-              <Card key={s.label} data-reveal size="sm">
-                <CardHeader>
-                  <p className="text-xs text-muted-foreground">{s.label}</p>
-                  <CardTitle className="score text-2xl tabular-nums">
-                    {s.value === null ? "—" : <CountUp value={s.value} as={s.as} />}
-                  </CardTitle>
-                </CardHeader>
-              </Card>
-            ))}
-          </section>
-          <section className="space-y-3">
-            <H2 id="score">Note 1DIFF</H2>
-            <RatingPanel ratings={ratings} viewer={id} />
-            <details className="text-xs text-muted-foreground">
-              <summary className="cursor-pointer hover:text-foreground">{t("scoreHow")}</summary>
-              <p className="mt-2">
-                Note sur 100 : 50 correspond à la moyenne de la partie. Économie : ressources récoltées par minute face aux autres
-                joueurs. Production : villageois manquants. Armée : unités tuées contre perdues. Raids : villageois adverses tués
-                contre les tiens perdus. Contres : efficacité de tes unités contre l&apos;armée d&apos;en face. Objectifs : Féodal
-                avant 5:00, Château avant 12:00. Repères provisoires, en attendant les moyennes par Elo et par civilisation.
-              </p>
-            </details>
-          </section>
           {verdict && verdict.ages.length > 0 && (
             <section data-reveal className="space-y-3">
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <H2 id="conclusion">
-                  Ce qui a fait la différence
-                </H2>
-                <Mascot says={verdict.headline} />
-              </div>
+              <h2 id="conclusion" className="scroll-mt-32 text-2xl font-bold tracking-tight">
+                {verdict.headline}
+              </h2>
               <VerdictView verdict={verdict} />
             </section>
           )}
           <div className="grid gap-8 lg:grid-cols-2">
-            <FindingList title="Points forts" items={findings.filter((f) => f.kind === "strength")} />
-            <FindingList title="À travailler" items={findings.filter((f) => f.kind === "weakness")} />
+            <div className="space-y-6">
+              <FindingList title={t("worked")} items={findings.filter((f) => f.kind === "strength").slice(0, 3)} />
+              <FindingList title={t("improve")} items={findings.filter((f) => f.kind === "weakness").slice(0, 2)} />
+            </div>
+            <div className="space-y-6">
+              {matchup && (
+                <div className="rounded-xl border border-border bg-card p-4">
+                  <p className="mb-2 text-sm font-medium">{t("armies")}</p>
+                  <ArmyChart
+                    points={matchup.armies}
+                    ages={myAges}
+                    villagerDeaths={matchup.villagerDeaths}
+                    names={{ mine: solo ? t("you") : t("yourTeam"), theirs: t("them") }}
+                  />
+                </div>
+              )}
+              <section className="grid grid-cols-2 gap-3">
+                {stats.map((s) => (
+                  <Card key={s.label} data-reveal size="sm">
+                    <CardHeader>
+                      <p className="text-xs text-muted-foreground">{s.label}</p>
+                      <CardTitle className="score text-2xl tabular-nums">
+                        {s.value === null ? "—" : <CountUp value={s.value} as={s.as} />}
+                      </CardTitle>
+                    </CardHeader>
+                  </Card>
+                ))}
+              </section>
+            </div>
           </div>
-          <FindingList title="Repères" items={findings.filter((f) => f.kind === "info")} />
         </>
       )}
 
@@ -293,6 +292,19 @@ async function Analysis({
       {view === "joueurs" && (
         <>
           <section className="space-y-3">
+            <H2 id="score">Note 1DIFF</H2>
+            <RatingPanel ratings={ratings} viewer={id} />
+            <details className="text-xs text-muted-foreground">
+              <summary className="cursor-pointer hover:text-foreground">{t("scoreHow")}</summary>
+              <p className="mt-2">
+                Note sur 100 : 50 correspond à la moyenne de la partie. Économie : ressources récoltées par minute face aux autres
+                joueurs. Production : villageois manquants. Armée : unités tuées contre perdues. Raids : villageois adverses tués
+                contre les tiens perdus. Contres : efficacité de tes unités contre l&apos;armée d&apos;en face. Objectifs : Féodal
+                avant 5:00, Château avant 12:00. Repères provisoires, en attendant les moyennes par Elo et par civilisation.
+              </p>
+            </details>
+          </section>
+          <section className="space-y-3">
             <H2 id="joueurs">Joueurs : ouverture, titres, villageois</H2>
             <PlayersOverview report={report} insights={insights} viewer={id} />
           </section>
@@ -311,6 +323,7 @@ async function Analysis({
           <TeamView report={report} viewer={id} />
           <div id="detail" className="scroll-mt-32" />
           <EveryPlayer report={report} />
+          <FindingList title="Repères" items={findings.filter((f) => f.kind === "info")} />
         </>
       )}
 
