@@ -4,13 +4,13 @@ import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { CIV_GUIDE } from "@/games/aoe4/data/civ-guide";
 import { getCatalog, getTechnologies, type CatalogItem } from "@/games/aoe4/data/encyclopedia";
 import { getChampions, getItems } from "@/games/lol/data/ddragon";
-import { fuzzyRank } from "@/lib/fuzzy";
+import { foldText, fuzzyRank } from "@/lib/fuzzy";
 
 /** One suggestion under a search field. */
 /** `value` is what a form receives when the pick fills the field (a profile id for players). */
 export type Suggestion = { label: string; href: string; detail?: string; icon?: string; group?: string; value?: string };
 
-export const SOURCES = ["encyclopedie", "unites", "batiments", "technologies", "joueurs-aoe4", "champions", "objets"] as const;
+export const SOURCES = ["aoe4", "encyclopedie", "unites", "batiments", "technologies", "joueurs-aoe4", "champions", "objets"] as const;
 export type Source = (typeof SOURCES)[number];
 const isSource = (s: string | null): s is Source => SOURCES.includes(s as Source);
 
@@ -42,6 +42,17 @@ function civs(q: string, limit: number): Suggestion[] {
 
 async function suggest(source: Source, q: string): Promise<Suggestion[]> {
   switch (source) {
+    case "aoe4": {
+      // The header search: players first (a name of 3 letters or more), then the encyclopedia.
+      const [players, wiki] = await Promise.all([
+        q.length >= 3 ? suggest("joueurs-aoe4", q).catch(() => []) : Promise.resolve([]),
+        suggest("encyclopedie", q),
+      ]);
+      const who = players.slice(0, 4).map((p) => ({ ...p, group: "Joueur" }));
+      // "chevalier" is a unit before it is a pseudo: the encyclopedia leads when its best hit starts with the query.
+      const wikiFirst = wiki.length > 0 && foldText(wiki[0].label).startsWith(foldText(q));
+      return (wikiFirst ? [...wiki.slice(0, 6), ...who, ...wiki.slice(6)] : [...who, ...wiki]).slice(0, 12);
+    }
     case "encyclopedie": {
       const [c, u, b, t] = await Promise.all([civs(q, 3), catalog("unites", q, 4), catalog("batiments", q, 3), catalog("technologies", q, 3)]);
       return [...c, ...u, ...b, ...t].slice(0, 10);

@@ -89,16 +89,20 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
             <div className="xl:hidden">
               <GameMenu />
             </div>
-            <HeaderSearch />
-            <Suspense fallback={<AccountSlot />}>
-              <AccountIndicator />
-            </Suspense>
+            {/* Search and profile side by side, pushed to the right. */}
+            <div className="ml-auto flex items-center gap-2 sm:gap-3">
+              <HeaderSearch />
+              <Suspense fallback={<AccountSlot />}>
+                <AccountIndicator />
+              </Suspense>
+            </div>
             <LanguageSwitcher />
             <ThemeToggle />
           </nav>
         </header>
         {/* The home page keeps only this light bar: its logo, search and games sit in the page (see [data-home] in globals.css). */}
         <div className="home-bar relative z-30 hidden items-center justify-end gap-3 px-4 py-4 sm:px-8">
+          <HeaderSearch />
           <Suspense fallback={<AccountSlot />}>
             <AccountIndicator />
           </Suspense>

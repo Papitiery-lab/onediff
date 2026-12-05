@@ -88,6 +88,7 @@ function AddProfile({ type, placeholder }: { type: "mien" | "favori"; placeholde
       {type === "mien" && <input type="hidden" name="plateforme" value="xbox" />}
       <Autocomplete
         source="joueurs-aoe4"
+        quick={false}
         name="profil"
         pick="submit"
         firstOnEnter

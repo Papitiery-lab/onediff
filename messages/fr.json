@@ -261,7 +261,9 @@
     "server": "Serveur"
   },
   "Autocomplete": {
-    "empty": "Rien trouvé pour « {query} »."
+    "empty": "Rien trouvé pour « {query} ».",
+    "mine": "Mon compte",
+    "favorite": "Favori"
   },
   "Aoe4Home": {
     "lastGames": "Tes 4 dernières parties",
@@ -635,10 +637,14 @@
     }
   },
   "HeaderSearch": {
-    "aoe4Label": "Chercher une civ, une unité, un bâtiment ou une techno",
-    "aoe4Placeholder": "Civ, unité, bâtiment, techno…",
+    "aoe4Label": "Chercher un joueur, une civ, une unité, un bâtiment ou une techno",
+    "aoe4Placeholder": "Joueur, civ, unité, techno…",
     "lolLabel": "Chercher un champion",
-    "lolPlaceholder": "Champion…"
+    "lolPlaceholder": "Champion…",
+    "open": "Ouvrir la recherche",
+    "close": "Fermer la recherche",
+    "shortcut": "Rechercher (touche / ou Ctrl+K)",
+    "hint": "Tes comptes et tes favoris s'affichent en premier."
   },
   "Aoe4Builds": {
     "searchLabel": "Chercher un build ou un auteur",
