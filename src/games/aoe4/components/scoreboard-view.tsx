@@ -1,0 +1,130 @@
+import { getLocale, getTranslations } from "next-intl/server";
+import type { EndStatus, ScoreRow } from "@/games/aoe4/analysis/scoreboard";
+import { SCORE_PARTS } from "@/games/aoe4/analysis/scoreboard";
+import { civLabel } from "@/games/aoe4/aoe4world/labels";
+import { num, type Lang } from "@/i18n/format";
+import { cn } from "@/lib/utils";
+
+const clock = (t: number | null) => (t === null ? "—" : `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`);
+
+// Score parts, always in the same order and colours (legend above the table).
+const PART_COLOR: Record<(typeof SCORE_PARTS)[number], string> = {
+  military: "bg-[#c8401c] dark:bg-[#ff8f1f]",
+  economy: "bg-[#0e8f84] dark:bg-[#14c4b4]",
+  technology: "bg-[#1f6fe0] dark:bg-[#3d8bff]",
+  society: "bg-[#b0307a] dark:bg-[#ff6fb5]",
+};
+
+/**
+ * The end-of-game table: one block per team, the score split into its four parts, ages,
+ * army and villagers, with the best value of each column marked.
+ */
+export async function ScoreboardView({ rows, statuses, viewer }: { rows: ScoreRow[]; statuses: Map<number, EndStatus>; viewer: number }) {
+  const t = await getTranslations("GameAnalysis.board");
+  const ts = await getTranslations("GameAnalysis.status");
+  const lang = (await getLocale()) as Lang;
+  const n = (v: number) => num(v, lang);
+  const myTeam = rows.find((r) => r.profileId === viewer)?.team;
+  const teams = [...new Set(rows.map((r) => r.team))].sort((a, b) => Number(b === myTeam) - Number(a === myTeam) || a - b);
+  const maxScore = Math.max(1, ...rows.map((r) => r.scores.total));
+  const best = {
+    total: Math.max(...rows.map((r) => r.scores.total)),
+    kills: Math.max(...rows.map((r) => r.kills)),
+    villagers: Math.max(...rows.map((r) => r.villagers)),
+    gathered: Math.max(...rows.map((r) => r.gathered)),
+    apm: Math.max(...rows.map((r) => r.apm)),
+  };
+  const mark = (on: boolean) => (on ? "font-semibold text-foreground" : "");
+  const statusText = (s: EndStatus) => ts(`${s.id}.detail`, { value: s.id === "pioneer" ? clock(s.value) : n(s.value) });
+
+  return (
+    <div className="space-y-2">
+      <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+        <span>{t("scoreParts")}</span>
+        {SCORE_PARTS.map((p) => (
+          <span key={p} className="inline-flex items-center gap-1.5">
+            <span className={cn("inline-block size-2.5 rounded-sm", PART_COLOR[p])} /> {t(`part.${p}`)}
+          </span>
+        ))}
+      </p>
+      <div className="overflow-x-auto rounded-xl border border-border bg-card">
+        <table className="w-full min-w-[52rem] text-sm">
+          <thead>
+            <tr className="border-b border-border text-left text-xs text-muted-foreground">
+              <th className="px-3 py-2 font-medium">{t("player")}</th>
+              <th className="px-3 py-2 font-medium">{t("score")}</th>
+              <th className="px-3 py-2 text-right font-medium">{t("ages")}</th>
+              <th className="px-3 py-2 text-right font-medium">{t("army")}</th>
+              <th className="px-3 py-2 text-right font-medium">{t("villagers")}</th>
+              <th className="px-3 py-2 text-right font-medium">{t("gathered")}</th>
+              <th className="px-3 py-2 text-right font-medium">{t("apm")}</th>
+            </tr>
+          </thead>
+          {teams.map((team, i) => {
+            const mates = rows.filter((r) => r.team === team).sort((a, b) => b.scores.total - a.scores.total);
+            const won = mates[0]?.won;
+            return (
+              <tbody key={team}>
+                <tr className="border-t border-border bg-muted/40">
+                  <td colSpan={7} className="px-3 py-1.5 text-xs font-medium">
+                    <span className={won ? "text-success" : "text-danger"}>{won ? t("win") : t("loss")}</span>
+                    <span className="text-muted-foreground"> · {team === myTeam ? t("yourTeam") : t("team", { n: i + 1 })}</span>
+                  </td>
+                </tr>
+                {mates.map((r) => {
+                  const s = statuses.get(r.profileId);
+                  return (
+                    <tr key={r.profileId} className="border-t border-border/60 align-top">
+                      <td className="px-3 py-2.5">
+                        <p className={cn("font-medium", r.profileId === viewer && "text-brand-text")}>{r.name}</p>
+                        <p className="text-xs text-muted-foreground">{civLabel(r.civ, lang)}</p>
+                        {s && (
+                          <p className="mt-1 inline-flex items-center gap-1.5 rounded-md border border-border px-1.5 py-0.5 text-xs" title={statusText(s)}>
+                            <span className={s.id === "mvp" ? "font-semibold text-brand-text" : "font-medium"}>{ts(`${s.id}.label`)}</span>
+                            <span className="text-muted-foreground">{statusText(s)}</span>
+                          </p>
+                        )}
+                      </td>
+                      <td className="w-56 px-3 py-2.5">
+                        <p className={cn("tabular-nums", mark(r.scores.total === best.total))}>{n(r.scores.total)}</p>
+                        <div className="mt-1 flex h-2 overflow-hidden rounded-sm bg-muted" style={{ width: `${(100 * r.scores.total) / maxScore}%` }}>
+                          {SCORE_PARTS.map((p) => (
+                            <span
+                              key={p}
+                              className={PART_COLOR[p]}
+                              style={{ width: `${r.scores.total ? (100 * r.scores[p]) / r.scores.total : 0}%` }}
+                              title={`${t(`part.${p}`)} ${n(r.scores[p])}`}
+                            />
+                          ))}
+                        </div>
+                        <p className="mt-1 text-[11px] text-muted-foreground tabular-nums">
+                          {SCORE_PARTS.map((p) => n(r.scores[p])).join(" · ")}
+                        </p>
+                      </td>
+                      <td className="px-3 py-2.5 text-right text-xs tabular-nums text-muted-foreground">
+                        <p>II {clock(r.feudalAt)}</p>
+                        <p>III {clock(r.castleAt)}</p>
+                        <p>IV {clock(r.imperialAt)}</p>
+                      </td>
+                      <td className="px-3 py-2.5 text-right tabular-nums">
+                        <p className={mark(r.kills === best.kills)}>{t("killed", { n: n(r.kills) })}</p>
+                        <p className="text-xs text-muted-foreground">{t("lost", { n: n(r.losses) })}</p>
+                      </td>
+                      <td className="px-3 py-2.5 text-right tabular-nums">
+                        <p className={mark(r.villagers === best.villagers)}>{t("trained", { n: n(r.villagers) })}</p>
+                        <p className="text-xs text-muted-foreground">{t("lost", { n: n(r.villagersLost) })}</p>
+                      </td>
+                      <td className={cn("px-3 py-2.5 text-right tabular-nums", mark(r.gathered === best.gathered))}>{n(r.gathered)}</td>
+                      <td className={cn("px-3 py-2.5 text-right tabular-nums", mark(r.apm === best.apm))}>{n(r.apm)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            );
+          })}
+        </table>
+      </div>
+      <p className="text-xs text-muted-foreground">{t("note")}</p>
+    </div>
+  );
+}

@@ -1,7 +1,10 @@
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { endStatuses, scoreboard, scoreCurves, CURVES } from "@/games/aoe4/analysis/scoreboard";
+import { ScoreboardView } from "@/games/aoe4/components/scoreboard-view";
+import { ScoreChart } from "@/games/aoe4/components/score-chart";
 import { ArrowLeft, CircleAlert, CircleCheck, Info } from "lucide-react";
 import type { GamePlayer } from "@/games/aoe4/aoe4world/types";
 import { getGame, getGameSummary, type Aoe4WorldError } from "@/games/aoe4/aoe4world/client";
@@ -167,6 +170,10 @@ async function Analysis({
     facts.imperialAt !== null && { at: facts.imperialAt, label: "Impérial" },
   ].filter((a): a is { at: number; label: string } => Boolean(a));
   const solo = summary.players.filter((p) => Number(p.team) === Number(player.team)).length === 1;
+  const lang = (await getLocale()) === "en" ? "en" : "fr";
+  const tc = await getTranslations("GameAnalysis.chart");
+  const curves = scoreCurves(summary, units ? unitCosts(units) : undefined);
+  const romanAges = myAges.map((a, i) => ({ at: a.at, label: ["II", "III", "IV"][i] }));
   const stats: { label: string; value: number | null; as: "time" | "int" }[] = [
     { label: "Féodal", value: facts.feudalAt, as: "time" },
     { label: "Château", value: facts.castleAt, as: "time" },
@@ -213,6 +220,28 @@ async function Analysis({
               <VerdictView verdict={verdict} />
             </section>
           )}
+          <section className="space-y-3">
+            <H2 id="tableau">{t("board.title")}</H2>
+            <ScoreboardView rows={scoreboard(summary)} statuses={endStatuses(summary)} viewer={id} />
+          </section>
+
+          <section className="space-y-3">
+            <H2 id="scores">{tc("title")}</H2>
+            <div className="rounded-xl border border-border bg-card p-4">
+              <ScoreChart
+                curves={curves}
+                viewer={id}
+                ages={romanAges}
+                lang={lang}
+                labels={{
+                  metrics: Object.fromEntries(CURVES.map((c) => [c, tc(`metrics.${c}`)])) as Record<(typeof CURVES)[number], string>,
+                  note: tc("note"),
+                  aria: tc("aria"),
+                }}
+              />
+            </div>
+          </section>
+
           <div className="grid gap-8 lg:grid-cols-2">
             <div className="space-y-6">
               <FindingList title={t("worked")} items={findings.filter((f) => f.kind === "strength").slice(0, 3)} />
