@@ -1,5 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
+import { ScrollRow } from "./scroll-row";
 
 /** A row of links that act as filters (one is the current choice). */
 export function FilterLinks({
@@ -14,7 +15,7 @@ export function FilterLinks({
   wrap?: boolean;
 }) {
   return (
-    <nav aria-label={label} className={cn("-mx-4 flex gap-1 overflow-x-auto px-4 pb-1", wrap && "sm:flex-wrap")}>
+    <ScrollRow aria-label={label} className={cn("-mx-4 flex gap-1 overflow-x-auto px-4 pb-1", wrap && "sm:flex-wrap")}>
       {items.map((i) => {
         const active = i.value === current;
         return (
@@ -33,7 +34,7 @@ export function FilterLinks({
           </Link>
         );
       })}
-    </nav>
+    </ScrollRow>
   );
 }
 
