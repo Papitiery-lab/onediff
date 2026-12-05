@@ -1,3 +1,4 @@
+import { SubjectBackdrop } from "@/components/common/subject-backdrop";
 import { PageSources } from "@/components/common/page-sources";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
@@ -118,6 +119,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
       <div className="space-y-6">
         {sheet}
         <Sources wiki={await getFandomPage(e.englishName ?? e.name)} />
+        <SubjectBackdrop src={e.icon} />
       </div>
     );
   }
@@ -232,6 +234,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
       </section>
 
       <Sources wiki={wiki} />
+      <SubjectBackdrop src={e.icon} />
     </article>
   );
 }

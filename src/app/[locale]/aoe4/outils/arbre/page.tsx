@@ -26,7 +26,7 @@ async function Tree({ searchParams }: { searchParams: Promise<Search> }) {
             scroll={false}
             className={cn(
               "shrink-0 rounded-md border px-3 py-1.5 text-sm whitespace-nowrap transition-colors",
-              c === civ ? "border-brand bg-brand/10 text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
+              c === civ ? "border-info bg-info/15 text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
             )}
           >
             {civLabel(DATA_CIVS[c])}

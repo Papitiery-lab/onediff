@@ -279,13 +279,13 @@ export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: stri
           <Link
             href={href({ civ: undefined })}
             aria-current={!civ ? "page" : undefined}
-            className={cn("border px-2 py-1 text-xs", !civ ? "border-brand bg-brand/10" : "border-border text-muted-foreground hover:text-foreground")}
+            className={cn("border px-2 py-1 text-xs", !civ ? "border-info bg-info/15" : "border-border text-muted-foreground hover:text-foreground")}
           >
             {el.civs.length} civs
           </Link>
           {el.civs.map((c) => (
             <Link key={c} href={href({ civ: c })} aria-current={civ === c ? "page" : undefined} title={civLabel(DATA_CIVS[c] ?? c)}>
-              <CivMark code={c} className={cn("h-6 min-w-8 text-[10px]", civ === c && "border-brand bg-brand text-on-brand")} />
+              <CivMark code={c} className={cn("h-6 min-w-8 text-[10px]", civ === c && "border-info bg-info text-white")} />
             </Link>
           ))}
         </nav>
@@ -316,7 +316,7 @@ export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: stri
                 aria-current={a === age ? "page" : undefined}
                 className={cn(
                   "-mb-px border-b-2 px-3 py-2 font-pixel text-xs",
-                  a === age ? "border-brand text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
+                  a === age ? "border-info text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
                 )}
               >
                 Âge {ROMAN[a]}
@@ -363,7 +363,7 @@ export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: stri
           <ul className="flex gap-2 overflow-x-auto pb-1">
             {siblings.map((u) => (
               <li key={u.id} className="shrink-0">
-                <Link href={`${ROOT}/unites/${u.id}`} className="flex w-24 flex-col items-center gap-1 rounded-xl border border-border bg-card p-2 text-center text-xs hover:border-brand/60">
+                <Link href={`${ROOT}/unites/${u.id}`} className="flex w-24 flex-col items-center gap-1 rounded-xl border border-border bg-card p-2 text-center text-xs hover:border-info/60">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={u.icon} alt="" width={40} height={40} loading="lazy" className="size-10" />
                   <span className="line-clamp-2">{u.fr}</span>

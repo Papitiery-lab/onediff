@@ -1,3 +1,5 @@
+import { SubjectBackdrop } from "@/components/common/subject-backdrop";
+import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -314,6 +316,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
       <p className="border-t border-border pt-4 text-xs text-muted-foreground">
         Textes officiels du jeu en français. Statistiques : aoe4world. Monuments, unités et technologies : data.aoe4world.com (licence MIT).
       </p>
+      <SubjectBackdrop src={flagSrc(slug)} />
     </article>
   );
 }

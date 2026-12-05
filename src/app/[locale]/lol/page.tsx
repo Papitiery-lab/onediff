@@ -42,7 +42,7 @@ export default function LolHome() {
   return (
     <div className="space-y-8">
       <header className="relative isolate space-y-2 pt-4">
-        <HeroBackdrop short />
+        <HeroBackdrop game="/lol" short />
         <h1 className="text-4xl font-semibold tracking-tight">League of Legends</h1>
         <Suspense fallback={null}>
           <PatchNote />

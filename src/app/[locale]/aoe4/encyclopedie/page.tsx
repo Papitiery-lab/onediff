@@ -13,20 +13,20 @@ const PATH = "/aoe4/encyclopedie";
 
 const TOOLS: { label: string; text: string; href?: string }[] = [
   { label: "Tier list des civs", text: "Taux de victoire par mode, Elo et carte.", href: "/aoe4/civilisations" },
-  { label: "Builds", text: "Les build orders d'aoe4guides par civ et par stratégie.", href: "/aoe4/builds" },
-  { label: "Matchups", text: "Le taux de victoire de chaque civ contre chaque autre.", href: "/aoe4/outils/matchups" },
+  { label: "Builds", text: "Par civ et par stratégie.", href: "/aoe4/builds" },
+  { label: "Matchups", text: "Chaque civ contre chaque autre.", href: "/aoe4/outils/matchups" },
   { label: "Simulateur de combat", text: "Armée contre armée, avec les vraies stats.", href: "/aoe4/outils/simulateur" },
-  { label: "Calculateur de production", text: "Combien de villageois pour produire en continu.", href: "/aoe4/outils/production" },
+  { label: "Calculateur de production", text: "Les villageois qu'il faut.", href: "/aoe4/outils/production" },
   { label: "Comparer", text: "Deux unités ou deux civs côte à côte." },
-  { label: "Cartes", text: "Chaque carte, ses ressources et ses particularités.", href: "/aoe4/outils/cartes" },
+  { label: "Cartes", text: "Ressources et particularités.", href: "/aoe4/outils/cartes" },
 ];
 
 async function Overview() {
   const [units, buildings, techs] = await Promise.all([getCatalog("unites"), getCatalog("batiments"), getTechnologies()]);
   const tiles = [
-    { kind: "unites", label: "Unités", n: units.length, text: "Chaque unité, toutes civilisations : coût, stats par âge, améliorations, qui elle bat." },
-    { kind: "batiments", label: "Bâtiments", n: buildings.length, text: "Ce que chaque bâtiment produit, les monuments de chaque âge et les civs qui les ont." },
-    { kind: "technologies", label: "Technologies", n: techs.items.length, text: "L'effet de chaque technologie, son coût, son âge et le bâtiment où la rechercher." },
+    { kind: "unites", label: "Unités", n: units.length, text: "Coût, stats et contres." },
+    { kind: "batiments", label: "Bâtiments", n: buildings.length, text: "Production et monuments." },
+    { kind: "technologies", label: "Technologies", n: techs.items.length, text: "Effet, coût et âge." },
   ];
   const roles = UNIT_ROLES.map((r) => ({ ...r, n: units.filter((u) => u.group === r.id).length })).filter((r) => r.n > 0);
 
@@ -142,9 +142,6 @@ export default function EncyclopediaPage({ searchParams }: PageProps<"/[locale]/
       </Suspense>
       <header className="space-y-3">
         <h1>Encyclopédie</h1>
-        <p className="max-w-2xl text-muted-foreground">
-          Tout Age of Empires IV en français, avec les noms officiels du jeu et des chiffres à jour du dernier patch.
-        </p>
         <EncyclopediaSearch />
       </header>
       <Suspense fallback={<p className="text-muted-foreground">Chargement…</p>}>

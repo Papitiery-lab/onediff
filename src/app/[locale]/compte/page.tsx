@@ -102,7 +102,7 @@ async function Account({ searchParams }: { searchParams: Promise<Search> }) {
         </section>
       ) : (
         <>
-          <Card className="shadow-stack mr-2.5 mb-2.5">
+          <Card>
             <CardHeader>
               <CardTitle>{t("myGameAccounts")}</CardTitle>
             </CardHeader>
@@ -113,7 +113,7 @@ async function Account({ searchParams }: { searchParams: Promise<Search> }) {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={a.avatar} alt="" width={32} height={32} className="size-8 rounded" />
                   ) : (
-                    <span className="size-8 rounded bg-muted" />
+                    <span className="grid size-8 place-items-center rounded-lg bg-brand/15 text-sm font-semibold text-brand-text">{a.name.slice(0, 1).toUpperCase()}</span>
                   )}
                   <div className="min-w-0 flex-1">
                     {a.profileId ? (
@@ -136,7 +136,7 @@ async function Account({ searchParams }: { searchParams: Promise<Search> }) {
               ))}
               {session.manual.map((m) => (
                 <div key={m.profileId} data-removable className="flex items-center gap-3 py-2.5">
-                  <span className="size-8 rounded bg-muted" />
+                  <span className="grid size-8 place-items-center rounded-lg bg-brand/15 text-sm font-semibold text-brand-text">{m.name.slice(0, 1).toUpperCase()}</span>
                   <div className="min-w-0 flex-1">
                     <Link href={`/aoe4/joueurs/${m.profileId}`} className="font-medium hover:text-brand-text">
                       {m.name}

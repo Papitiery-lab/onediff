@@ -262,7 +262,7 @@ export default async function Aoe4Home() {
   return (
     <div className="space-y-14">
       <section data-big-search className="relative isolate pt-6 text-center sm:pt-10">
-        <HeroBackdrop />
+        <HeroBackdrop game="/aoe4" />
         <h1 className="hero-title mb-6 text-4xl font-extrabold tracking-tight sm:text-[52px]">{t("title")}</h1>
         <form action="/aoe4/recherche" role="search" className="mx-auto flex max-w-[1040px] flex-col items-stretch gap-2.5 sm:flex-row sm:items-center">
           <Autocomplete

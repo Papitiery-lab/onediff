@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { getLeaderboard } from "@/games/aoe4/aoe4world/client";
 import { LEADERBOARD_MODES, modeOptionLabel, rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
 import { getLocale, getTranslations } from "next-intl/server";
+import { RankBadge } from "@/games/aoe4/components/rank-badge";
 import { intlLocale, pct, type Lang } from "@/i18n/format";
 import type { Metadata } from "next";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
@@ -88,10 +89,14 @@ async function Board({ searchParams }: { searchParams: Promise<Search> }) {
                       </Link>
                       {p.country && <span className="ml-2 text-xs text-muted-foreground uppercase">{p.country}</span>}
                     </TableCell>
-                    <TableCell className="hidden text-muted-foreground sm:table-cell">{rankLevelLabel(p.rank_level, lang)}</TableCell>
+                    <TableCell className="hidden sm:table-cell">
+                      <span className="flex items-center gap-2" title={rankLevelLabel(p.rank_level, lang) ?? undefined}>
+                        <RankBadge level={p.rank_level} size={22} />
+                      </span>
+                    </TableCell>
                     <TableCell className="text-right font-medium tabular-nums">{p.rating}</TableCell>
                     <TableCell className="hidden text-right tabular-nums sm:table-cell">{p.games_count}</TableCell>
-                    <TableCell className="text-right tabular-nums">{pct(p.win_rate, lang)}</TableCell>
+                    <TableCell className={`text-right font-mono tabular-nums ${p.win_rate >= 50 ? "text-success" : "text-danger"}`}>{pct(p.win_rate, lang)}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>

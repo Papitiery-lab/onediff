@@ -1,0 +1,15 @@
+/** The glow of the game's colour behind a page title: gold for AoE IV, blue for LoL, the brand orange elsewhere. */
+export function haloColor(path: string) {
+  if (path.startsWith("/lol")) return "rgb(42 167 201 / 0.45)";
+  if (path.startsWith("/aoe4")) return "rgb(227 162 26 / 0.3)";
+  return "rgb(255 143 31 / 0.24)";
+}
+
+export function GameHalo({ path }: { path: string }) {
+  return (
+    <div
+      className="absolute inset-0"
+      style={{ background: `radial-gradient(42% 90% at max(4rem, calc(50% - 26rem)) 0%, ${haloColor(path)} 0%, transparent 100%)` }}
+    />
+  );
+}

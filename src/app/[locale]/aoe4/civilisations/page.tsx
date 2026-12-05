@@ -89,8 +89,8 @@ async function Stats({ searchParams }: { searchParams: Promise<Search> }) {
         </form>
       </div>
 
-      <p className="text-sm text-muted-foreground">
-        {t("intro", { count: nf.format(total), patch: stats.patch.split(",").pop() ?? "", min: MIN_GAMES })}
+      <p className="text-xs text-muted-foreground" title={t("rule", { min: MIN_GAMES })}>
+        {t("intro", { count: nf.format(total), patch: stats.patch.split(",").pop() ?? "" })}
       </p>
 
       <div className="space-y-3">
