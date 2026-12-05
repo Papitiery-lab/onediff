@@ -928,5 +928,102 @@
     },
     "source": "Based on {games} ranked games of the top {players} team players ({from} to {to}), aoe4world win rates and our civ sheets.",
     "chanceLabel": "Estimated win rate"
+  },
+  "Seo": {
+    "home": {
+      "title": "1DIFF · Game analysis, stats and meta for AoE IV and LoL",
+      "description": "Analyze your Age of Empires IV and League of Legends games: a score out of 100, MVP, strengths and tips to improve. Tier lists, builds, encyclopedia and esports. Free, no ads."
+    },
+    "aoe4": {
+      "title": "Age of Empires IV: game analysis, stats and meta",
+      "description": "Look up any AoE IV player and analyze their 1v1, 2v2, 3v3 and 4v4 games: 1DIFF score, MVP, mistakes to punish, build orders. Civ tier list, builds, tools and tournaments."
+    },
+    "builds": {
+      "title": "Age of Empires IV build orders by civilization",
+      "description": "The best AoE IV build orders for every civilization: fast castle, feudal rush, 2 TC boom. Step by step, minute by minute, from aoe4guides."
+    },
+    "civs": {
+      "title": "AoE IV civilization tier list",
+      "description": "Win rates and pick rates of Age of Empires IV civilizations by mode (1v1 to 4v4), Elo and map, updated for the current season."
+    },
+    "boards": {
+      "title": "Age of Empires IV leaderboards",
+      "description": "Top AoE IV players in solo and team ranked, from 1v1 to 4v4: rank, Elo, wins and civilizations played."
+    },
+    "encyclopedia": {
+      "title": "Age of Empires IV encyclopedia: civs, units, buildings, technologies",
+      "description": "Every AoE IV unit, building and technology: costs, stats, counters and the bonuses of each civilization."
+    },
+    "tools": {
+      "title": "Age of Empires IV tools",
+      "description": "Tech tree, battle simulator, production calculator, civ matchups, maps and team compositions for AoE IV."
+    },
+    "videos": {
+      "title": "Age of Empires IV videos",
+      "description": "The latest AoE IV videos from French and English creators: tournament casts, civ guides, tier lists and patch analysis."
+    },
+    "esport": {
+      "title": "Age of Empires IV esports: tournaments and results",
+      "description": "Ongoing and upcoming Age of Empires IV tournaments, results, prize pools, pro players and streams, from Liquipedia."
+    },
+    "lol": {
+      "title": "League of Legends: champions, items, runes and meta",
+      "description": "League of Legends champions, items, runes, patch notes and esports. Game analysis arrives with Riot API access."
+    },
+    "lolChampions": {
+      "title": "League of Legends champions",
+      "description": "Every LoL champion by role (top, jungle, mid, ADC, support): spells, stats, difficulty and lore."
+    },
+    "player": {
+      "title": "{name} · AoE IV profile",
+      "description": "Match history, rank, civilizations played and game analysis of {name} in Age of Empires IV."
+    },
+    "playerStats": {
+      "title": "{name} · AoE IV stats",
+      "description": "Stats of {name} in Age of Empires IV: win rate by civilization, map and mode, favorite units."
+    },
+    "playerCompare": {
+      "title": "{name} · Compare AoE IV",
+      "description": "Compare {name} with another Age of Empires IV player: Elo, civilizations, maps and results."
+    },
+    "game": {
+      "title": "{name} · {result}, {mode}, {map}",
+      "description": "1DIFF analysis of {name}'s AoE IV game ({civ}): {outcome} in {duration} on {map}. Score out of 100, MVP, age-ups, economy and tips to improve.",
+      "win": "Victory",
+      "loss": "Defeat",
+      "none": "Game"
+    },
+    "gameFallback": {
+      "title": "AoE IV game analysis",
+      "description": "1DIFF analysis of an Age of Empires IV game: score out of 100, MVP, age-ups, economy and tips to improve."
+    },
+    "civ": {
+      "title": "{civ} · AoE IV civilization guide",
+      "description": "The {civ} civilization in Age of Empires IV: bonuses, unique units, win rates by mode, matchups and recommended builds."
+    },
+    "entry": {
+      "title": "{name} · AoE IV {kind}",
+      "description": "{name} in Age of Empires IV: cost, stats by age, civilizations that have it and counters."
+    },
+    "build": {
+      "title": "{title} · AoE IV build order",
+      "description": "Age of Empires IV build order \"{title}\" ({civ}): every step, villagers and age-ups, from aoe4guides."
+    },
+    "champion": {
+      "title": "{name}, {title} · LoL champion",
+      "description": "{name}, {title}: spells, stats, roles and lore of the League of Legends champion."
+    },
+    "lolItem": {
+      "title": "{name} · LoL item",
+      "description": "{name} in League of Legends: price, effects and stats."
+    },
+    "lolPlayer": {
+      "title": "{name} · LoL profile",
+      "description": "League of Legends profile of {name}."
+    },
+    "mine": {
+      "title": "My games",
+      "description": "Your Age of Empires IV games analyzed by 1DIFF."
+    }
   }
 }

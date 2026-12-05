@@ -1,3 +1,6 @@
+import { getLocale, getTranslations } from "next-intl/server";
+import { seoMetadata } from "@/core/site/seo";
+import type { Lang } from "@/i18n/format";
 import { SubjectBackdrop } from "@/components/common/subject-backdrop";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { Link } from "@/i18n/navigation";
@@ -31,7 +34,11 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/aoe4/encyclopedie/civilisations/[civ]">) {
   const { civ } = await params;
-  return { title: isCivSlug(civ) ? `${civLabel(civ)} · Encyclopédie AoE IV` : "Civilisation AoE IV" };
+  const [locale, t] = await Promise.all([getLocale(), getTranslations("Seo")]);
+  const path = `${ROOT}/civilisations/${civ}`;
+  if (!isCivSlug(civ)) return seoMetadata({ path, locale, title: t("encyclopedia.title"), description: t("encyclopedia.description"), noindex: true });
+  const values = { civ: civLabel(civ, locale as Lang) };
+  return seoMetadata({ path, locale, title: t("civ.title", values), description: t("civ.description", values) });
 }
 
 async function Season({ slug }: { slug: string }) {

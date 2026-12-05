@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { seoPage } from "@/core/site/seo";
 import { Link } from "@/i18n/navigation";
 import { ChevronRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -8,10 +9,7 @@ import { aoe4Tournaments } from "@/esport/liquipedia/client";
 import { wikiPage } from "@/esport/liquipedia/player";
 import { tierRank, type Tournament } from "@/esport/liquipedia/tournaments";
 
-export const metadata = {
-  title: "E-sport",
-  description: "Tournois Age of Empires IV en cours, à venir et derniers vainqueurs, d'après Liquipedia.",
-};
+export const generateMetadata = () => seoPage("esport", "/aoe4/esport");
 
 const MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 const parts = (d: string) => {

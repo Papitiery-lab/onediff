@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { seoMetadata } from "@/core/site/seo";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { useTranslations } from "next-intl";
@@ -26,6 +27,16 @@ function ItemLinks({ title, ids, byId }: { title: string; ids: string[]; byId: M
       </ul>
     </section>
   );
+}
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/lol/objets/[id]">) {
+  const { id } = await params;
+  const locale = await getLocale();
+  const [t, items] = await Promise.all([getTranslations("Seo"), getItems(locale as Lang).catch(() => [])]);
+  const item = items.find((i) => i.id === id);
+  const path = `/lol/objets/${id}`;
+  if (!item) return seoMetadata({ path, locale, title: t("lol.title"), description: t("lol.description"), noindex: true });
+  return seoMetadata({ path, locale, title: t("lolItem.title", { name: item.name }), description: t("lolItem.description", { name: item.name }) });
 }
 
 async function Fiche({ params }: { params: Promise<{ id: string }> }) {

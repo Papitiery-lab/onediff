@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/core/site/url";
+import { CIV_GUIDE } from "@/games/aoe4/data/civ-guide";
+import { KINDS } from "@/games/aoe4/data/catalog";
 
 /**
  * Public pages that have no id in their address, in French (root) and English (/en).
@@ -40,9 +42,18 @@ export const SITEMAP_PATHS = [
   "/hots",
 ];
 
+/**
+ * Encyclopedia pages known without a request: the lists by kind and one guide per civilization.
+ * Unit, building and technology sheets are reached from those lists.
+ */
+export const ENCYCLOPEDIA_PATHS = [
+  ...Object.keys(KINDS).map((kind) => `/aoe4/encyclopedie/${kind}`),
+  ...Object.keys(CIV_GUIDE).map((civ) => `/aoe4/encyclopedie/civilisations/${civ}`),
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl();
-  return SITEMAP_PATHS.map((path) => ({
+  return [...SITEMAP_PATHS, ...ENCYCLOPEDIA_PATHS].map((path) => ({
     url: `${base}${path || "/"}`,
     alternates: { languages: { fr: `${base}${path || "/"}`, en: `${base}/en${path}` } },
   }));

@@ -1,4 +1,5 @@
 import { getUnits } from "@/games/aoe4/data/counters";
+import { playerPageMetadata } from "@/games/aoe4/seo";
 import { Link } from "@/i18n/navigation";
 import { FollowButtons } from "@/games/aoe4/components/follow-buttons";
 import { notFound } from "next/navigation";
@@ -243,6 +244,10 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
       </Card>
     </Reveal>
   );
+}
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/aoe4/joueurs/[id]">) {
+  return playerPageMetadata("player", (await params).id);
 }
 
 export default async function PlayerPage({ params, searchParams }: PageProps<"/[locale]/aoe4/joueurs/[id]">) {

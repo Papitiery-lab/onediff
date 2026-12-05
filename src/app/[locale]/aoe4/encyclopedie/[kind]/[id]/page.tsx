@@ -1,9 +1,11 @@
+import { getLocale, getTranslations } from "next-intl/server";
+import { seoMetadata } from "@/core/site/seo";
 import { SubjectBackdrop } from "@/components/common/subject-backdrop";
 import { PageSources } from "@/components/common/page-sources";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { AGE_NAMES, getEntry, isKind, KINDS, type Costs, type Stage, frenchName } from "@/games/aoe4/data/catalog";
+import { AGE_NAMES, getEntry, isKind, KINDS, type Costs, type Stage, type Kind, frenchName } from "@/games/aoe4/data/catalog";
 import { DATA_CIVS } from "@/games/aoe4/data/civs";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { getFandomPage } from "@/games/aoe4/fandom/client";
@@ -105,6 +107,20 @@ async function Sources({ wiki }: { wiki: Awaited<ReturnType<typeof getFandomPage
       )}
     </>
   );
+}
+
+const KIND_EN: Record<Kind, string> = { unites: "unit", batiments: "building", technologies: "technology" };
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/aoe4/encyclopedie/[kind]/[id]">) {
+  const { kind, id } = await params;
+  const [locale, t] = await Promise.all([getLocale(), getTranslations("Seo")]);
+  const path = `/aoe4/encyclopedie/${kind}/${id}`;
+  const e = isKind(kind) ? await getEntry(kind, id).catch(() => null) : null;
+  if (!isKind(kind) || !e) return seoMetadata({ path, locale, title: t("encyclopedia.title"), description: t("encyclopedia.description"), noindex: true });
+  const en = locale === "en";
+  const name = en ? (e.englishName ?? e.name) : e.name;
+  const kindLabel = en ? KIND_EN[kind] : KINDS[kind].one.charAt(0).toUpperCase() + KINDS[kind].one.slice(1);
+  return seoMetadata({ path, locale, title: t("entry.title", { name, kind: kindLabel }), description: t("entry.description", { name }) });
 }
 
 async function Fiche({ params, searchParams }: { params: Promise<{ kind: string; id: string }>; searchParams: Promise<{ civ?: string; age?: string }> }) {
