@@ -3,7 +3,7 @@
 import { Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
 
-/** Day (crème) / night (chocolat) switch. The choice is kept in this browser. */
+/** Night (default, the 1DIFF look) / day switch. The choice is kept in this browser. */
 const KEY = "theme";
 
 function subscribe(cb: () => void) {
@@ -34,4 +34,4 @@ export function ThemeToggle() {
 }
 
 /** Runs before the first paint so the page never flashes the wrong theme. */
-export const themeScript = `try{var t=localStorage.getItem("${KEY}");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`;
+export const themeScript = `try{var t=localStorage.getItem("${KEY}");if(t!=="light")document.documentElement.classList.add("dark")}catch(e){}`;

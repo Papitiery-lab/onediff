@@ -8,7 +8,6 @@ import { DismissibleDetails } from "./dismissible-details";
 export const GAMES = [
   { href: "/aoe4", short: "AoE IV", name: "Age of Empires IV" },
   { href: "/lol", short: "LoL", name: "League of Legends" },
-  { href: "/esport", short: "E-sport", name: "E-sport" },
 ];
 
 const LINK = "text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground";
@@ -21,7 +20,7 @@ export function GameMenu() {
         <summary className={`${LINK} flex cursor-pointer list-none items-center gap-1 [&::-webkit-details-marker]:hidden`}>
           Jeux <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" />
         </summary>
-        <ul className="absolute top-full left-0 z-40 mt-2 min-w-48 border border-border bg-card py-1 shadow-[2px_2px_0_var(--mustard)]">
+        <ul className="absolute top-full left-0 z-40 mt-2 min-w-48 rounded-xl border border-border bg-card py-1 shadow-[2px_2px_0_var(--mustard)]">
           {GAMES.map((g) => (
             <li key={g.href}>
               <Link href={g.href} className="block px-3 py-2 text-sm hover:bg-muted">
