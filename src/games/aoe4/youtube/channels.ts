@@ -27,7 +27,7 @@ export const CHANNELS: Channel[] = [
 
 const AOE4 = /\b(aoe ?(4|iv)|age of empires (4|iv))\b/i;
 const OTHER_GAME =
-  /\b(dawn of war|dow ?(4|iv)|space marines?|warhammer|starcraft|sc ?2|aoe ?(2|ii|3|iii)|age of empires (2|ii|3|iii)|age of mythology|aom|stormgate|tempest rising|civilization|civ ?(6|7|vi|vii))\b/i;
+  /\b(dawn of war|dow ?(4|iv)|space marines?|marines|warhammer|ad ?mech|adeptus|orks?|orkos?|necron(e)?s|eldars?|aeldari|tyranids?|tiránidos|starcraft|sc ?2|aoe ?(2|ii|3|iii)|age of empires (2|ii|3|iii)|age of mythology|aom|stormgate|tempest rising|civilization|civ ?(6|7|vi|vii))\b/i;
 
 /** Whether a video of this channel is about AoE IV, judged from its title. */
 export function isAoe4Video(channel: Channel, title: string): boolean {
