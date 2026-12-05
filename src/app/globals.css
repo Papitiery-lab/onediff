@@ -407,3 +407,14 @@ main h1.text-center:not(.no-bar)::after {
     opacity: 0.6;
   }
 }
+/* A number counting up (MotionLayer): the real text stays in place but transparent, the count is drawn over it. */
+.counting {
+  position: relative;
+  -webkit-text-fill-color: transparent;
+}
+.counting::after {
+  content: attr(data-shown);
+  position: absolute;
+  inset: 0;
+  -webkit-text-fill-color: currentColor;
+}

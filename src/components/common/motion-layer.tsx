@@ -57,6 +57,11 @@ function countable(el: HTMLElement) {
   return { n, text, sep };
 }
 
+/**
+ * Never touches the text itself: the server-rendered text may not be hydrated yet, and React would
+ * then see a different text (error #418). The counting number is drawn over it from an attribute
+ * (`.counting` in globals.css) and removed at the end.
+ */
 function countUp(el: HTMLElement) {
   const c = countable(el);
   if (!c) return;
@@ -65,16 +70,18 @@ function countUp(el: HTMLElement) {
     const s = String(Math.round(x));
     return c.sep ? s.replace(/\B(?=(\d{3})+(?!\d))/g, c.sep) : s;
   };
-  el.textContent = format(0);
+  el.dataset.shown = format(0);
+  el.classList.add("counting");
   gsap.to(v, {
     n: c.n,
     duration: Math.min(1.2, 0.5 + c.n / 4000),
     ease: "power2.out",
     onUpdate: () => {
-      el.textContent = format(v.n);
+      el.dataset.shown = format(v.n);
     },
     onComplete: () => {
-      el.textContent = c.text;
+      el.classList.remove("counting");
+      delete el.dataset.shown;
     },
   });
 }
