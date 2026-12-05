@@ -16,9 +16,12 @@ export const userCookieOptions = {
 /** The signed-in 1DIFF account, or null (also null when the site has no database yet). */
 export async function currentUser(): Promise<{ db: Db; user: User } | null> {
   if (!hasDatabase()) return null;
+  // Read the cookie first: it marks the render as per-request, so the build never queries the database.
+  const token = (await cookies()).get(USER_COOKIE)?.value;
+  if (!token) return null;
   const db = await getDb();
   if (!db) return null;
-  const user = await userForSession(db, (await cookies()).get(USER_COOKIE)?.value);
+  const user = await userForSession(db, token);
   return user ? { db, user } : null;
 }
 
