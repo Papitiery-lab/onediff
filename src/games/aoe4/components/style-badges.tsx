@@ -16,7 +16,7 @@ const ICONS: Record<string, LucideIcon> = {
 
 /** Style badges read on the last games: earned ones first, the others with how to get them. */
 export async function StyleBadges({ profileIds }: { profileIds: number[] }) {
-  const games = await loadStyleGames(profileIds);
+  const { games } = await loadStyleGames(profileIds);
   if (games.length === 0) return <p className="text-sm text-muted-foreground">Tes prochaines parties dessineront ton style.</p>;
   const main = mainCiv(games);
   const badges = styleBadges(games)

@@ -524,5 +524,8 @@
   "MyAccounts": {
     "inMine": "In my accounts",
     "addMine": "Add to my accounts"
+  },
+  "Aoe4Gamification": {
+    "masteriesLoading": "Your masteries are being counted (one small request per civilization). Reload the page in a minute to see them."
   }
 }

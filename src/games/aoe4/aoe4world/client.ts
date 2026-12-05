@@ -106,13 +106,34 @@ export async function getPlayerGames(
   return getJson(`/api/v0/players/${profileId}/games?${q}`);
 }
 
-/** How many games a player has played with a civilization, all modes and seasons (one tiny request). */
-export async function getCivGameCount(profileId: number, civilization: string): Promise<number> {
+const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * How many games a player has played with each civilization, all modes and seasons, with the time of the count.
+ * One tiny request per civ (limit=1, read total_count), two at a time with a pause, retried once:
+ * aoe4world asked for few requests. Cached for days; the caller adds the games played since `asOf`.
+ * Throws when a civ still fails, so a partial count is never cached.
+ */
+export async function getCivGameCounts(profileId: number, civilizations: string[]): Promise<{ asOf: string; counts: [string, number][] }> {
   "use cache";
-  cacheLife("hours");
-  const q = new URLSearchParams({ limit: "1", civilization });
-  const page = await getJson<{ total_count?: number }>(`/api/v0/players/${profileId}/games?${q}`);
-  return page.total_count ?? 0;
+  cacheLife("days");
+  const asOf = new Date().toISOString();
+  const one = async (civilization: string): Promise<number> => {
+    const q = new URLSearchParams({ limit: "1", civilization });
+    const read = () => getJson<{ total_count?: number }>(`/api/v0/players/${profileId}/games?${q}`);
+    const page = await read().catch(async () => {
+      await pause(1500);
+      return read();
+    });
+    return page.total_count ?? 0;
+  };
+  const counts: [string, number][] = [];
+  for (let i = 0; i < civilizations.length; i += 2) {
+    const pair = civilizations.slice(i, i + 2);
+    counts.push(...(await Promise.all(pair.map(async (c) => [c, await one(c)] as [string, number]))));
+    await pause(250);
+  }
+  return { asOf, counts };
 }
 
 export async function getLeaderboard(

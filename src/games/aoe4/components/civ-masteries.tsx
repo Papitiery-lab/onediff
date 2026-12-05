@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { loadMasteries } from "@/games/aoe4/gamification/load";
 import { masteryName, nextStepLine } from "@/games/aoe4/gamification/mastery";
@@ -6,7 +7,12 @@ import { MasteryBadge } from "./mastery-badge";
 
 /** Civilization masteries of the player's own accounts: a medal per civ, kept forever, and the next step. */
 export async function CivMasteries({ profileIds }: { profileIds: number[] }) {
-  const { list, unplayed } = await loadMasteries(profileIds);
+  const loaded = await loadMasteries(profileIds);
+  if (!loaded)
+    return (
+      <p className="text-sm text-muted-foreground">{(await getTranslations("Aoe4Gamification"))("masteriesLoading")}</p>
+    );
+  const { list, unplayed } = loaded;
   if (list.length === 0) return <p className="text-sm text-muted-foreground">Ta première partie lancera ta première maîtrise.</p>;
   const reached = list.filter((m) => m.tier).length;
   return (

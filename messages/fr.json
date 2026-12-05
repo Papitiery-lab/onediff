@@ -524,5 +524,8 @@
   "MyAccounts": {
     "inMine": "Dans mes comptes",
     "addMine": "Ajouter à mes comptes"
+  },
+  "Aoe4Gamification": {
+    "masteriesLoading": "Tes maîtrises se calculent (une petite requête par civilisation). Recharge la page dans une minute pour les voir."
   }
 }

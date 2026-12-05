@@ -17,21 +17,24 @@ import { Celebration, type CelebrationItem } from "./celebration";
 export async function BadgeSync({ profileIds, week, weekId }: { profileIds: number[]; week: WeekProgress; weekId: string }) {
   const me = await currentUser();
   if (!me || profileIds.length === 0) return null;
-  const [{ list }, styleGames, times, players] = await Promise.all([
+  const [mastered, style, rhythm, players] = await Promise.all([
     loadMasteries(profileIds),
     loadStyleGames(profileIds),
     loadStartTimes(profileIds),
     Promise.all(profileIds.map((id) => getPlayer(id).catch(() => null))),
   ]);
   await io();
+  // Only what loaded in full is saved: a slow aoe4world must never take a badge away.
+  const styleGames = style.complete ? style.games : [];
+  const playersOk = players.every((p) => p !== null);
   const ladders = players.flatMap((p) => (p ? [p.modes.rm_team, p.modes.rm_solo] : []));
   const streak = bestLeagueStreak(ladders);
   const snapshot = aoe4Snapshot({
-    masteries: list,
-    styles: styleBadges(styleGames),
+    masteries: mastered?.list ?? [],
+    styles: styleBadges(styleGames).filter(() => style.complete),
     mainCiv: mainCiv(styleGames),
-    rhythm: rhythmBadges(times, new Date()),
-    moment: [progressBadge(week), pillarBadge(ladders)],
+    rhythm: rhythm.complete ? rhythmBadges(rhythm.times, new Date()) : [],
+    moment: [progressBadge(week), ...(playersOk ? [pillarBadge(ladders)] : [])],
     weekId,
     pillarLeague: streak && streak.seasons >= PILLAR_SEASONS ? streak.league : null,
   });
