@@ -18,6 +18,8 @@ export type GameVerdict = {
   won: boolean;
   solo: boolean;
   ages: AgeVerdict[];
+  /** One sentence for the mascot. */
+  headline: string;
   /** Short tags of the opponents' mistakes, to use next time. */
   exploit: string[];
 };
@@ -116,5 +118,13 @@ export function gameVerdict(summary: GameSummary, profileId: number, opportuniti
   });
 
   const exploit = opportunities.slice(0, 4).map((o) => `${o.opponent} : ${o.title.charAt(0).toLowerCase()}${o.title.slice(1)}`);
-  return { won, solo, ages, exploit };
+  const key = ages.find((a) => a.tone === "lost" || a.tone === "won");
+  const headline = key
+    ? `Tout s'est joué en ${key.age}.`
+    : ages.every((a) => a.tone === "even")
+      ? "Partie serrée du début à la fin."
+      : won
+        ? "Une victoire construite petit à petit."
+        : "Un retard pris petit à petit.";
+  return { won, solo, ages, headline, exploit };
 }

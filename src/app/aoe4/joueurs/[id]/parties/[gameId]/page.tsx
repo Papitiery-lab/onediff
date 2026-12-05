@@ -12,6 +12,8 @@ import { AgeRaceView, GAME_SECTIONS, GameNav, LeadersAndDuel, PlayersOverview, t
 import { gameVerdict } from "@/games/aoe4/analysis/verdict";
 import { villagerTimeline } from "@/games/aoe4/analysis/villagers";
 import { VerdictView, VillagerStrips } from "@/games/aoe4/components/game-verdict";
+import { oneDiffRatings } from "@/games/aoe4/analysis/rating";
+import { Mascot, RatingPanel } from "@/games/aoe4/components/rating-badge";
 import { BuildsFaceToFace } from "@/games/aoe4/components/builds-face-to-face";
 import { compositionsByPhase } from "@/games/aoe4/analysis/compositions";
 import { getUnits } from "@/games/aoe4/data/counters";
@@ -130,6 +132,7 @@ async function Analysis({
     civ: civLabel(r.player.civilization),
     timeline: villagerTimeline(r.player, summary.duration),
   }));
+  const ratings = oneDiffRatings(summary, phases);
   const sections = GAME_SECTIONS.filter((x) => x.id !== "build-ref" || (build && comparison))
     .filter((x) => x.id !== "erreurs" || report.me)
     .filter((x) => x.id !== "conclusion" || (verdict && verdict.ages.length > 0));
@@ -165,12 +168,26 @@ async function Analysis({
 
       {verdict && verdict.ages.length > 0 && (
         <section data-reveal className="space-y-3">
-          <H2 id="conclusion">
-            Pourquoi {verdict.solo ? "tu as" : "vous avez"} {verdict.won ? "gagné" : "perdu"}
-          </H2>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <H2 id="conclusion">
+              Pourquoi {verdict.solo ? "tu as" : "vous avez"} {verdict.won ? "gagné" : "perdu"}
+            </H2>
+            <Mascot says={verdict.headline} />
+          </div>
           <VerdictView verdict={verdict} />
         </section>
       )}
+
+      <section className="space-y-3">
+        <H2 id="score">Note 1DIFF</H2>
+        <RatingPanel ratings={ratings} viewer={id} />
+        <p className="text-xs text-muted-foreground">
+          Note sur 100 : 50 correspond à la moyenne de la partie. Économie : ressources récoltées par minute face aux autres
+          joueurs. Production : villageois manquants. Armée : unités tuées contre perdues. Raids : villageois adverses tués
+          contre les tiens perdus. Contres : efficacité de tes unités contre l&apos;armée d&apos;en face. Objectifs : Féodal
+          avant 5:00, Château avant 12:00. Repères provisoires, en attendant les moyennes par Elo et par civilisation.
+        </p>
+      </section>
 
       <H2 id="resume">Résumé</H2>
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">

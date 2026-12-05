@@ -9,6 +9,7 @@ const TEAM_TONE = ["bg-brand", "bg-teal"];
 
 export const GAME_SECTIONS = [
   { id: "conclusion", label: "Pourquoi" },
+  { id: "score", label: "Note 1DIFF" },
   { id: "resume", label: "Résumé" },
   { id: "joueurs", label: "Joueurs" },
   { id: "ages", label: "Course aux âges" },
