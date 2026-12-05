@@ -301,18 +301,21 @@ h1.h1-sm {
 /* Every page: a chocolate glow top left, a night-blue one bottom right (peach and light blue by day). */
 .site-halo {
   background:
-    radial-gradient(45% 35% at 50% 0%, rgb(255 143 31 / 0.14) 0%, transparent 100%),
+    radial-gradient(45% 35% at 50% 0%, var(--top-glow, rgb(255 143 31 / 0.14)) 0%, transparent 100%),
     radial-gradient(120% 80% at 100% 100%, #dbe7ff 0%, transparent 60%),
     radial-gradient(90% 70% at 0% 0%, #ffe2c2 0%, transparent 60%),
     #f7efe0;
 }
 .dark .site-halo {
   background:
-    radial-gradient(45% 35% at 50% 0%, rgb(255 143 31 / 0.16) 0%, transparent 100%),
-    radial-gradient(45% 35% at 50% 0%, rgb(255 143 31 / 0.14) 0%, transparent 100%),
+    radial-gradient(45% 35% at 50% 0%, var(--top-glow, rgb(255 143 31 / 0.3)) 0%, transparent 100%),
     radial-gradient(120% 80% at 100% 100%, #0c1a33 0%, transparent 60%),
     radial-gradient(90% 70% at 0% 0%, #2a1408 0%, transparent 60%),
     #100b0c;
+}
+/* LoL: the top glow takes the game's blue instead of the brand orange. */
+body:has(.halo-lol) {
+  --top-glow: rgb(42 167 201 / 0.28);
 }
 body:has([data-home]) .site-header {
   display: none;
