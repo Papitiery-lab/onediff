@@ -8,7 +8,7 @@ export function SignInLink() {
   return (
     <Link
       href="/compte"
-      className="ml-auto inline-flex h-8 items-center border border-foreground px-3 font-pixel text-[11px] uppercase whitespace-nowrap hover:bg-muted"
+      className="ml-auto inline-flex h-8 items-center border-2 border-brand px-3 font-pixel text-[11px] uppercase whitespace-nowrap hover:bg-muted"
     >
       Se connecter
     </Link>
@@ -47,15 +47,18 @@ export async function AccountIndicator() {
         </span>
         <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180" />
       </summary>
-      <div className="absolute right-0 z-20 mt-2 w-56 border border-foreground bg-card py-1 text-sm shadow-[3px_3px_0_var(--mustard)]">
+      <div className="absolute right-0 z-20 mt-2 w-56 border border-foreground bg-card py-1 text-sm shadow-[4px_4px_0_var(--shadow-hard)]">
+        <p className="border-b border-border px-3 pt-1 pb-2 text-xs text-muted-foreground">
+          {first.name} · {accounts.length} compte{accounts.length > 1 ? "s" : ""} relié{accounts.length > 1 ? "s" : ""}
+        </p>
         <Link href="/compte" className="block px-3 py-2 hover:bg-muted">
-          Mon compte
+          Mes comptes de jeu
         </Link>
         <Link href="/aoe4/historique" className="block px-3 py-2 hover:bg-muted">
           Historique de classement
         </Link>
         <Link href="/aoe4/progression" className="block px-3 py-2 hover:bg-muted">
-          Ma progression
+          Coach et objectifs
         </Link>
         <form action={signOut} className="border-t border-border">
           <button type="submit" className="w-full px-3 py-2 text-left text-danger hover:bg-muted">

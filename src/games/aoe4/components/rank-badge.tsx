@@ -16,6 +16,11 @@ const SHIELD: [number, number][] = [
   [2, 13], [1, 14], [1, 14], [1, 14], [1, 14], [1, 14], [1, 14], [1, 14], [1, 14], [1, 14],
   [2, 13], [2, 13], [3, 12], [4, 11], [5, 10], [6, 9], [7, 8],
 ];
+/** Diamond league: a lozenge instead of a shield. */
+const LOZENGE: [number, number][] = [
+  [7, 8], [6, 9], [5, 10], [4, 11], [3, 12], [2, 13], [1, 14], [1, 14], [1, 14], [1, 14],
+  [2, 13], [3, 12], [4, 11], [5, 10], [6, 9], [7, 8], [7, 8],
+];
 const TOP = 3; // rows reserved above the shield for the conqueror crown
 
 export function parseRank(level?: string | null): { league: string; division: number } {
@@ -31,7 +36,9 @@ export function parseRank(level?: string | null): { league: string; division: nu
 export function RankBadge({ level, size = 64, label = true }: { level?: string | null; size?: number; label?: boolean }) {
   const { league, division } = parseRank(level);
   const [edge, body, light] = METALS[league];
-  const rows = SHIELD.length + TOP;
+  const pips = Math.min(3, Math.max(1, division));
+  const shape = league === "diamond" ? LOZENGE : SHIELD;
+  const rows = shape.length + TOP + 3;
   const name = rankLevelLabel(level) ?? "Non classé";
   return (
     <svg
@@ -52,28 +59,44 @@ export function RankBadge({ level, size = 64, label = true }: { level?: string |
           <rect x={3} y={2} width={10} height={1} />
         </g>
       )}
-      {SHIELD.map(([a, b], y) => (
+      {shape.map(([a, b], y) => (
         <rect key={`e${y}`} x={a} y={y + TOP} width={b - a + 1} height={1} fill={edge} />
       ))}
-      {SHIELD.slice(1, -1).map(([a, b], i) => {
+      {shape.slice(1, -1).map(([a, b], i) => {
         const inner: [number, number] = [a + 1, b - 1];
         return inner[1] >= inner[0] ? (
           <rect key={`b${i}`} x={inner[0]} y={i + 1 + TOP} width={inner[1] - inner[0] + 1} height={1} fill={body} />
         ) : null;
       })}
-      {/* highlight: top band and left edge */}
-      <rect x={2} y={1 + TOP} width={12} height={1} fill={light} />
-      <rect x={2} y={2 + TOP} width={1} height={8} fill={light} />
-      {league === "unranked" ? (
-        <rect x={6} y={7 + TOP} width={4} height={1} fill={edge} />
+      {/* highlight */}
+      {league === "diamond" ? (
+        <>
+          <rect x={6} y={2 + TOP} width={2} height={1} fill={light} />
+          <rect x={4} y={4 + TOP} width={2} height={1} fill={light} />
+          <rect x={3} y={6 + TOP} width={1} height={3} fill={light} />
+        </>
       ) : (
-        Array.from({ length: Math.min(3, Math.max(1, division)) }, (_, i) => (
-          <g key={i}>
-            <rect x={5} y={4 + i * 3 + TOP} width={6} height={2} fill={edge} />
-            <rect x={5} y={4 + i * 3 + TOP} width={6} height={1} fill={light} />
-          </g>
-        ))
+        <>
+          <rect x={2} y={1 + TOP} width={12} height={1} fill={light} />
+          <rect x={2} y={2 + TOP} width={1} height={8} fill={light} />
+        </>
       )}
+      {league === "unranked" && (
+        /* pixel question mark */
+        <g fill={edge}>
+          <rect x={6} y={4 + TOP} width={4} height={1} />
+          <rect x={9} y={5 + TOP} width={1} height={2} />
+          <rect x={8} y={7 + TOP} width={1} height={1} />
+          <rect x={7} y={8 + TOP} width={1} height={2} />
+          <rect x={7} y={11 + TOP} width={1} height={1} />
+          <rect x={5} y={5 + TOP} width={1} height={1} />
+        </g>
+      )}
+      {/* division: I to III small squares under the badge */}
+      {league !== "unranked" &&
+        Array.from({ length: pips }, (_, i) => (
+          <rect key={i} x={8 - pips * 1.5 + i * 3 + 0.5} y={rows - 2} width={2} height={2} fill={body} stroke={edge} strokeWidth={0.4} />
+        ))}
     </svg>
   );
 }

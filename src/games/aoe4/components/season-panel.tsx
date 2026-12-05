@@ -10,7 +10,13 @@ const LADDERS = [
 const nf = new Intl.NumberFormat("fr-FR");
 const pct = (n?: number) => (n === undefined ? "–" : `${n.toFixed(1).replace(".", ",")} %`);
 
+/** Best past season of a ladder, by points. */
+function bestPast(m?: ModeStats): SeasonStats | undefined {
+  return (m?.previous_seasons ?? []).filter((s) => s.games_count && s.rank_level && s.rank_level !== "unranked").sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))[0];
+}
+
 function LadderCard({ label, m, season }: { label: string; m?: ModeStats; season: number | undefined }) {
+  const best = bestPast(m);
   const ranked = !!m && m.games_count > 0 && !!m.rank_level && m.rank_level !== "unranked";
   return (
     <div className="flex items-center gap-5 border-2 border-foreground bg-card p-4 shadow-[4px_4px_0_var(--mustard),8px_8px_0_var(--shadow-hard)] sm:p-5">
@@ -28,12 +34,17 @@ function LadderCard({ label, m, season }: { label: string; m?: ModeStats; season
               <span className="text-sm text-muted-foreground"> points · {nf.format(m!.rank ?? 0)}ᵉ mondial</span>
             </p>
             <p className="text-sm text-muted-foreground tabular-nums">
-              {m!.wins_count} V · {m!.losses_count} D · {pct(m!.win_rate)}
+              {m!.games_count} parties · {m!.wins_count} V · {m!.losses_count} D · {pct(m!.win_rate)}
             </p>
           </>
         ) : (
           <p className="text-sm text-muted-foreground">
             {m && m.games_count > 0 ? `${m.games_count} parties, placement en cours.` : "Aucune partie classée cette saison."}
+          </p>
+        )}
+        {!ranked && best && (
+          <p className="text-sm text-muted-foreground">
+            Meilleur rang passé : {rankLevelLabel(best.rank_level)} ({best.rating} points, saison {best.season})
           </p>
         )}
       </div>
@@ -74,7 +85,7 @@ export function SeasonPanel({ player }: { player: Player }) {
                   const x = s[l.key];
                   return (
                     <div key={l.key} className="mt-1 flex items-center gap-2 text-xs">
-                      <RankBadge level={x?.rank_level ?? "unranked"} size={18} label={false} />
+                      <RankBadge level={x?.rank_level ?? "unranked"} size={22} label={false} />
                       <span className="w-12 text-muted-foreground">{l.label === "Solo" ? "Solo" : "Équipe"}</span>
                       <span className="truncate">{x ? `${rankLevelLabel(x.rank_level) ?? "–"} · ${x.rating ?? "–"}` : "–"}</span>
                     </div>

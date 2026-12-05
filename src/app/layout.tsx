@@ -28,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
-        <header className="sticky top-0 z-10 border-b border-border/60 bg-background/70 backdrop-blur">
+        <header className="sticky top-0 z-30 border-b border-border/60 bg-background/70 backdrop-blur">
           <nav className="mx-auto flex max-w-5xl items-center gap-4 px-4 py-2 sm:gap-6">
             <Link href="/" aria-label="1DIFF, accueil" className="shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
