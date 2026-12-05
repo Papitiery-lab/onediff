@@ -5,6 +5,11 @@ export const metadata = { title: "Outils Age of Empires IV" };
 
 const TOOLS = [
   {
+    href: "/aoe4/outils/arbre",
+    title: "Arbre des technologies",
+    text: "Tout ce que chaque civilisation produit et recherche, bâtiment par bâtiment et âge par âge.",
+  },
+  {
     href: "/aoe4/outils/matchups",
     title: "Matchups",
     text: "Le taux de victoire de chaque civilisation contre chaque autre, en 1v1, par tranche d'Elo. Choisis ta civ pour voir ses meilleurs et ses pires adversaires.",
