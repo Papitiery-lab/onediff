@@ -82,3 +82,15 @@ describe("plan", () => {
     expect(p.popPerMinute).toBe(11);
   });
 });
+
+describe("frames", () => {
+  it("samples living units and hit points every quarter second", () => {
+    const r = simulate({ unit: spear, count: 10, forge: 0 }, { unit: spear, count: 5, forge: 0 });
+    expect(r.frames[0]).toEqual({ t: 0, a: 10, b: 5, hpA: 800, hpB: 400 });
+    expect(r.frames[1].t).toBe(0.25);
+    const last = r.frames[r.frames.length - 1];
+    expect(last.b).toBe(0);
+    expect(last.hpB).toBe(0);
+    expect(last.hpA).toBeLessThan(800);
+  });
+});

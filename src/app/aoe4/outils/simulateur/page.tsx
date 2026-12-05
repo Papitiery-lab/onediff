@@ -6,6 +6,7 @@ import { DATA_CIVS } from "@/games/aoe4/data/civs";
 import { equalCost, simulate, type FightResult, type Hit } from "@/games/aoe4/tools/combat";
 import { getToolUnits, unitsFor, type ToolUnit } from "@/games/aoe4/tools/units";
 import { withParams } from "@/components/common/filter-links";
+import { FightReplay } from "@/games/aoe4/components/fight-replay";
 import { cn } from "@/lib/utils";
 
 export const metadata = { title: "Simulateur de combat AoE IV" };
@@ -91,29 +92,6 @@ function SideForm({ s, side, title, accent }: { s: "a" | "b"; side: SideIn; titl
 const sec = (n: number) => `${n.toString().replace(".", ",")} s`;
 const num = (n: number) => (Math.round(n * 10) / 10).toString().replace(".", ",");
 
-function Timeline({ r, a, b }: { r: FightResult; a: SideIn; b: SideIn }) {
-  const W = 600;
-  const H = 140;
-  const tMax = Math.max(1, r.timeline[r.timeline.length - 1].t);
-  const nMax = Math.max(a.count, b.count);
-  const path = (k: "a" | "b") =>
-    r.timeline.map((p, i) => `${i ? "L" : "M"}${((p.t / tMax) * W).toFixed(1)},${(H - (p[k] / nMax) * H).toFixed(1)}`).join(" ");
-  return (
-    <figure className="space-y-2">
-      <svg viewBox={`0 0 ${W} ${H}`} className="h-36 w-full overflow-visible" role="img" aria-label="Unités en vie au fil du combat">
-        <line x1={0} y1={H} x2={W} y2={H} className="stroke-border" />
-        <path d={path("a")} fill="none" strokeWidth={2.5} className="stroke-brand" vectorEffect="non-scaling-stroke" />
-        <path d={path("b")} fill="none" strokeWidth={2.5} className="stroke-teal" vectorEffect="non-scaling-stroke" />
-      </svg>
-      <figcaption className="flex flex-wrap gap-4 text-xs text-muted-foreground">
-        <span><span className="mr-1 inline-block size-2 bg-brand" />{a.unit.name} ({civLabel(DATA_CIVS[a.civ])})</span>
-        <span><span className="mr-1 inline-block size-2 bg-teal" />{b.unit.name} ({civLabel(DATA_CIVS[b.civ])})</span>
-        <span>Unités en vie, de 0 à {sec(r.duration)}</span>
-      </figcaption>
-    </figure>
-  );
-}
-
 function StatsTable({ a, b, r }: { a: SideIn; b: SideIn; r: FightResult }) {
   const hitText = (h: Hit) => `${num(h.damage)}${h.bonus ? ` (dont +${h.bonus} bonus)` : ""}`;
   const rows: [string, string, string][] = [
@@ -189,55 +167,45 @@ async function Simulator({ searchParams }: { searchParams: Promise<Search> }) {
         </div>
       </form>
 
-      <section className="space-y-4 border border-foreground/20 p-5 shadow-stack" aria-live="polite">
-        <h2 className="text-lg font-semibold">Résultat</h2>
-        <p className="text-2xl font-semibold">
-          {win
-            ? `${win.unit.name} (${civLabel(DATA_CIVS[win.civ])}) gagne en ${sec(r.duration)}`
-            : r.duration >= 300
-              ? "Personne ne gagne en 5 minutes"
-              : "Les deux armées tombent ensemble"}
-        </p>
-        {win && (
-          <p className="text-muted-foreground">
-            Survivants : <span className="score text-foreground">{left}</span> sur {win.count}.{" "}
-            {left < win.count ? `${Math.round(((win.count - left) / win.count) * 100)} % de l'armée perdue.` : "Aucune perte."}
-          </p>
-        )}
-        <dl className="grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
+      <section className="space-y-6 border border-foreground/20 p-5 shadow-stack">
+        <FightReplay
+          key={JSON.stringify(params({}))}
+          frames={r.frames}
+          duration={r.duration}
+          approach={r.approach}
+          firstStrike={r.firstStrike}
+          winner={r.winner}
+          a={{ name: a.unit.name, civ: civLabel(DATA_CIVS[a.civ]), icon: a.unit.icon, count: a.count, hitpoints: a.unit.hitpoints, ranged: r.hitA.type === "ranged" }}
+          b={{ name: b.unit.name, civ: civLabel(DATA_CIVS[b.civ]), icon: b.unit.icon, count: b.count, hitpoints: b.unit.hitpoints, ranged: r.hitB.type === "ranged" }}
+        />
+        <dl className="grid grid-cols-2 gap-4 border-t border-border pt-4 text-sm sm:grid-cols-4">
           <div>
-            <dt className="text-muted-foreground">Ressources perdues par A</dt>
-            <dd className="score text-xl">{r.lost.a.toLocaleString("fr-FR")}</dd>
+            <dt className="text-muted-foreground">Durée</dt>
+            <dd className="text-xl font-semibold tabular-nums">{sec(r.duration)}</dd>
           </div>
           <div>
-            <dt className="text-muted-foreground">Ressources perdues par B</dt>
-            <dd className="score text-xl">{r.lost.b.toLocaleString("fr-FR")}</dd>
+            <dt className="text-muted-foreground">Survivants</dt>
+            <dd className="text-xl font-semibold tabular-nums">{win ? `${left} / ${win.count}` : "0"}</dd>
           </div>
           <div>
-            <dt className="text-muted-foreground">Coût de l&apos;armée A</dt>
-            <dd className="score text-xl">{(a.unit.costs.total * a.count).toLocaleString("fr-FR")}</dd>
+            <dt className="text-muted-foreground">Pertes de A</dt>
+            <dd className="text-xl font-semibold tabular-nums">
+              {r.lost.a.toLocaleString("fr-FR")} <span className="text-xs font-normal text-muted-foreground">/ {(a.unit.costs.total * a.count).toLocaleString("fr-FR")}</span>
+            </dd>
           </div>
           <div>
-            <dt className="text-muted-foreground">Coût de l&apos;armée B</dt>
-            <dd className="score text-xl">{(b.unit.costs.total * b.count).toLocaleString("fr-FR")}</dd>
+            <dt className="text-muted-foreground">Pertes de B</dt>
+            <dd className="text-xl font-semibold tabular-nums">
+              {r.lost.b.toLocaleString("fr-FR")} <span className="text-xs font-normal text-muted-foreground">/ {(b.unit.costs.total * b.count).toLocaleString("fr-FR")}</span>
+            </dd>
           </div>
         </dl>
-        {r.firstStrike && (
-          <p className="text-sm text-muted-foreground">
-            {(r.firstStrike === "a" ? a : b).unit.name} tire seul pendant {sec(r.approach)}, le
-            temps que l&apos;autre armée arrive au contact.
-          </p>
-        )}
-        <Timeline r={r} a={a} b={b} />
       </section>
 
       <StatsTable a={a} b={b} r={r} />
 
-      <p className="text-sm text-muted-foreground">
-        Modèle simplifié, en terrain ouvert : chaque unité frappe avec sa meilleure arme, dégâts bonus et armures compris, et
-        l&apos;armée qui porte le plus loin tire pendant que l&apos;autre approche. La forge ajoute 1 d&apos;attaque et 1
-        d&apos;armure par niveau. Ne sont pas pris en compte : le micro, les formations, la charge, les capacités et les soins.
-        Données de jeu : data.aoe4world.com.
+      <p className="text-xs text-muted-foreground">
+        Terrain ouvert, sans micro ni capacités. Forge : +1 attaque et +1 armure par niveau. Données : data.aoe4world.com.
       </p>
     </div>
   );
