@@ -134,7 +134,7 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
           <Section title="Cartes">
             <ul className="flex flex-wrap gap-1.5">
               {t.maps.map((m) => (
-                <li key={m} className="border border-foreground/20 px-2 py-1 text-xs">
+                <li key={m} className="rounded-md border border-foreground/20 px-2 py-1 text-xs">
                   {m}
                 </li>
               ))}
@@ -348,7 +348,7 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
           ← E-sport
         </Link>
         <div className="flex flex-wrap items-center gap-3">
-          {t.tier && <span className="border border-mustard bg-mustard/15 px-2 py-1 font-pixel text-xs">Tier {t.tier.replace("-Tier", "")}</span>}
+          {t.tier && <span className="rounded-md border border-mustard bg-mustard/15 px-2 py-1 font-pixel text-xs">Tier {t.tier.replace("-Tier", "")}</span>}
           <h1 className="h1-sm">{t.name}</h1>
           {live && <LiveBadge />}
         </div>
@@ -363,7 +363,7 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
                 href={tournamentHref(x.page)}
                 aria-current={x.page === t.page ? "page" : undefined}
                 className={cn(
-                  "border px-3 py-1 text-xs",
+                  "rounded-md border px-3 py-1 text-xs",
                   x.page === t.page ? "border-brand bg-brand/10" : "border-border text-muted-foreground hover:text-foreground",
                 )}
               >
