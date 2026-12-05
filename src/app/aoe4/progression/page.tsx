@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { io } from "next/cache";
 import { Flame, Medal, Target, Trophy } from "lucide-react";
-import { readSession } from "@/core/auth/cookies";
-import { profileIds } from "@/core/auth/session";
+import { myProfiles } from "@/games/aoe4/my-profiles";
+import { MyProfileHeader } from "@/games/aoe4/components/my-profile-header";
 import { mergeGames, parseProfileIds, type AccountGame } from "@/games/aoe4/aoe4world/accounts";
 import { getGameSummary, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { byModeOrder, civLabel, isListedMode, modeLabel } from "@/games/aoe4/aoe4world/labels";
@@ -74,15 +74,11 @@ function GoalCard({ g }: { g: Goal }) {
 
 async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
-  const session = await readSession();
-  const ids = sp.ids ? parseProfileIds([sp.ids]) : profileIds(session);
+  const ids = sp.ids ? parseProfileIds([sp.ids]) : await myProfiles();
   if (ids.length === 0) {
     return (
       <div className="max-w-xl space-y-4">
-        <p className="text-muted-foreground">
-          Relie tes comptes pour obtenir ton bilan sur tes 10 dernières parties, tes objectifs de la semaine, tes défis de
-          civilisation et tes séries.
-        </p>
+        <p className="text-muted-foreground">Relie tes comptes pour suivre ta progression.</p>
         <Link href="/compte" className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-medium text-on-brand btn-press">
           Relier mes comptes
         </Link>
@@ -111,10 +107,13 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
   const labelled = challenge && { ...challenge, civilization: civLabel(challenge.civilization) };
   const goals = weeklyGoals(a, week, facts, labelled);
   const s = streaks(history);
-  const analysed = baseline.filter((g) => facts.has(g.game.game_id)).length;
 
   return (
     <>
+      <Suspense fallback={null}>
+        <MyProfileHeader id={ids[0]} />
+      </Suspense>
+
       <FilterLinks
         label="Mode"
         current={mode ?? "all"}
@@ -124,7 +123,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
         ]}
       />
 
-      <p className="shadow-stack mb-6 border-2 border-foreground bg-card px-4 py-3 text-sm font-medium">{coachLine(a, s, goals)}</p>
+      <p className="rounded-xl border border-info/30 bg-info/10 px-4 py-3 text-sm font-medium">{coachLine(a, s, goals)}</p>
 
       <section className="grid gap-3 sm:grid-cols-4">
         {[
@@ -136,7 +135,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
           <Card key={c.label} size="sm">
             <CardHeader>
               <p className="text-xs text-muted-foreground">{c.label}</p>
-              <CardTitle className="score text-xl tabular-nums">{c.value}</CardTitle>
+              <CardTitle className="text-xl font-bold tabular-nums">{c.value}</CardTitle>
               {c.hint && <p className="text-xs text-muted-foreground">{c.hint}</p>}
             </CardHeader>
           </Card>
@@ -147,9 +146,6 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
         <h2 className="no-pixel flex items-center gap-2 text-lg font-semibold">
           <Target className="size-5 text-brand-text" /> Objectifs de la semaine
         </h2>
-        <p className="text-sm text-muted-foreground">
-          Calculés sur tes {a.games} dernières parties, suivis sur tes {week.length} parties depuis lundi.
-        </p>
         <div className="grid gap-3 md:grid-cols-3">
           {goals.map((g) => (
             <GoalCard key={g.key} g={g} />
@@ -176,10 +172,6 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
                   <Bar value={x.score} max={100} tone={axisTone(x)} />
                 </div>
               ))}
-              <p className="text-xs text-muted-foreground">
-                {analysed} parties analysées en détail. Repères provisoires, remplacés plus tard par les moyennes des joueurs de
-                même niveau.
-              </p>
             </CardContent>
           </Card>
         )}
@@ -214,7 +206,6 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
                 {challenge ? `Défi ${civLabel(challenge.civilization)} : ${challenge.games} / ${challenge.next}` : "Aucun défi en cours"}
               </p>
               {challenge && <Bar value={challenge.games - challenge.previous} max={challenge.next - challenge.previous} />}
-              <p className="text-sm text-muted-foreground">Paliers à 10, 15, 25, 50 et 100 parties</p>
             </div>
           </CardContent>
         </Card>
