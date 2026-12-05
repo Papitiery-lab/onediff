@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { HomeSearch } from "./home-search";
 import { cn } from "@/lib/utils";
+import { SOON_GAMES } from "@/games/soon/catalog";
 import { getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
 
@@ -14,6 +15,8 @@ type Game = {
   /** Short mark and glow color for the games still to come. */
   mark?: string;
   glow?: string;
+  /** Not open yet: the tile leads to a home page marked "Bientôt". */
+  soon?: boolean;
 };
 
 const GAMES: Game[] = [
@@ -23,10 +26,8 @@ const GAMES: Game[] = [
     art: { src: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1466860/library_hero.jpg", position: "50% 40%" },
   },
   { name: "League of Legends", href: "/lol", art: { src: "/games/lol-jinx.jpg", position: "62% 30%" } },
-  { name: "Teamfight Tactics", mark: "TFT", glow: "#9b6bff" },
-  { name: "Valorant", mark: "VAL", glow: "#ff4655" },
-  { name: "Counter-Strike 2", mark: "CS2", glow: "#de9b35" },
-  { name: "World of Warcraft", mark: "WoW", glow: "#3d8bff" },
+  // The games to come: their tile leads to their home page, marked "Bientôt".
+  ...SOON_GAMES.map((g) => ({ name: g.name, href: `/${g.id}`, soon: true, mark: g.short, glow: g.glow })),
 ];
 
 const ACCOUNTS = [
@@ -60,10 +61,10 @@ function Tile({ g }: { g: Game }) {
       <span
         className={cn(
           "absolute top-3 left-3 rounded-full px-2 py-0.5 text-[10px] font-extrabold sm:top-4 sm:left-4 sm:px-2.5 sm:py-1 sm:text-[11px]",
-          g.href ? "bg-brand text-on-brand" : "bg-[#0a080e]/70 text-[#c9b498]",
+          g.soon ? "bg-[#0a080e]/70 text-[#c9b498]" : "bg-brand text-on-brand",
         )}
       >
-        {g.href ? t("open") : t("soon")}
+        {g.soon ? t("soon") : t("open")}
       </span>
       <span className="relative text-base leading-tight font-bold tracking-tight sm:text-[26px]">{g.name}</span>
     </>
