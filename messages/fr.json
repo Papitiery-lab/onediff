@@ -619,6 +619,10 @@
     "meilleuresParties": {
       "title": "Meilleures parties",
       "text": "Les parties récentes du top 50."
+    },
+    "compositions": {
+      "title": "Compositions d'équipe",
+      "text": "Les civs qui vont bien ensemble, et le plan de jeu."
     }
   },
   "Aoe4Videos": {
@@ -875,5 +879,47 @@
         "text": "Les dernières vidéos des créateurs à suivre."
       }
     }
+  },
+  "Aoe4Teams": {
+    "title": "Compositions d'équipe",
+    "mode": "Mode",
+    "ours": "Ton équipe",
+    "theirs": "En face",
+    "civ": "Civilisation",
+    "any": "Libre",
+    "submit": "Voir le plan",
+    "reset": "Effacer",
+    "best": "Meilleures compositions",
+    "bestWith": "Meilleurs alliés pour {civs}",
+    "bestVs": "Meilleures compositions contre eux",
+    "pairGames": "{n, plural, one {# partie} other {# parties}} de ces duos",
+    "openPlan": "Plan de jeu",
+    "plan": "Plan de jeu",
+    "vs": "Face à",
+    "teamNotes": "L'équipe",
+    "enemyNotes": "Contre eux",
+    "role": "{role, select, rush {Rush} pressure {Pression} fastCastle {Château rapide} other {Boom}}",
+    "position": "{position, select, flank {Flanc} other {Poche}}",
+    "timing": "{key, select, army {Premières unités} feudal {Féodal} castle {Château} other {2e centre-ville}}",
+    "army": "{army, select, cav {cavalerie} archer {archers} inf {infanterie} gun {unités à poudre} elephant {éléphants} other {moines}}",
+    "lines": {
+      "spike": "Pic de puissance au {age, select, 2 {Féodal} 3 {Château} other {Impérial}}.",
+      "noRanged": "Personne ne joue à distance : ajoutez archers ou arbalétriers.",
+      "noCav": "Pas de cavalerie : peu de raids, gardez l'armée groupée.",
+      "noFront": "Pas de ligne de front : mettez hommes d'armes ou lanciers devant.",
+      "trade": "{civs} : commerce dès le Château.",
+      "noTrade": "Pas de civ de commerce : gagnez avant que l'or manque.",
+      "bestPair": "Duo fort : {civs}, {winRate} % sur {games} parties.",
+      "weakPair": "Duo fragile : {civs}, {winRate} % sur {games} parties.",
+      "rush": "{civs} : rush probable, palissade sur l'or et lanciers dès 2 min.",
+      "pressure": "{civs} : attaque au Féodal vers 4 à 5 min, ayez des unités prêtes.",
+      "hitEarly": "Leur pic arrive au {age, select, 2 {Féodal} 3 {Château} other {Impérial}} : frappez avant.",
+      "holdEarly": "Ils sont forts plus tôt, au {age, select, 2 {Féodal} 3 {Château} other {Impérial}} : tenez puis prenez le dessus.",
+      "sameSpike": "Même pic de puissance : l'économie fera la différence.",
+      "answer": "Contre {army, select, cav {leur cavalerie} archer {leurs archers} inf {leur infanterie} gun {leurs unités à poudre} elephant {leurs éléphants} other {leurs moines}}, {civs} : {counter, select, spears {lanciers} cavAndMaa {cavalerie et hommes d'armes} archersXbows {archers puis arbalétriers} horsemenMangonels {cavaliers et mangonneaux} spearsXbows {lanciers et arbalétriers} other {cavalerie légère sur les moines}}.",
+      "raidTrade": "Ils commercent : coupez leurs routes avec {civs}."
+    },
+    "source": "D'après {games} parties classées du top {players} en équipe ({from} au {to}), les taux de victoire aoe4world et nos fiches de civs.",
+    "chanceLabel": "Victoire estimée"
   }
 }

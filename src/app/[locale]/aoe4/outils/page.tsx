@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
-import { ArrowRight, BookOpen, Crown, Factory, GitBranch, Map, Swords, Trophy, type LucideIcon } from "lucide-react";
+import { ArrowRight, BookOpen, Crown, Factory, GitBranch, Map, Swords, Trophy, Users, type LucideIcon } from "lucide-react";
 import type { Messages } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
@@ -11,6 +11,7 @@ type Key = Exclude<keyof Messages["Aoe4Tools"], "title">;
 const TOOLS: { href: string; key: Key; icon: LucideIcon; tone: string }[] = [
   { href: "/aoe4/encyclopedie", key: "encyclopedia", icon: BookOpen, tone: "text-brand bg-brand/12" },
   { href: "/aoe4/outils/arbre", key: "arbre", icon: GitBranch, tone: "text-mustard bg-mustard/12" },
+  { href: "/aoe4/outils/compositions", key: "compositions", icon: Users, tone: "text-teal bg-teal/12" },
   { href: "/aoe4/outils/matchups", key: "matchups", icon: Crown, tone: "text-pink bg-pink/12" },
   { href: "/aoe4/outils/simulateur", key: "simulateur", icon: Swords, tone: "text-danger bg-danger/12" },
   { href: "/aoe4/outils/production", key: "production", icon: Factory, tone: "text-teal bg-teal/12" },
