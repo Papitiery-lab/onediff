@@ -63,3 +63,18 @@ describe("parseMatchDate", () => {
     expect(parseMatchDate("")).toBeNull();
   });
 });
+
+describe("drafts and videos", () => {
+  const all = t.stages.flatMap((s) => s.groups.flatMap((g) => g.matches));
+  it("keeps the aoe2cm civ draft ids of each match", () => {
+    const m = all.find((x) => x.opponents[0] === "MarineLorD" && x.opponents[1] === "FünfmalViereck")!;
+    expect(m.civDrafts).toEqual(["kUKPf", "jTQqa"]);
+    expect(m.streams[0]).toEqual({ platform: "twitch", channel: "egctv" });
+  });
+  it("takes a game's VOD when the match has none", () => {
+    const x = parseTournamentPage("X", "{{Bracket|R1M1={{Match|opponent1={{SoloOpponent|A}}|opponent2={{SoloOpponent|B}}|map1={{Map|map=Lipany|winner=1|civs1=fre|civs2=eng|vod=https://youtu.be/abc}}}}}}");
+    const m = x.stages[0].groups[0].matches[0];
+    expect(m.vod).toBe("https://youtu.be/abc");
+    expect(m.games[0].vod).toBe("https://youtu.be/abc");
+  });
+});

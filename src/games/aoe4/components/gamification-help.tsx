@@ -1,8 +1,10 @@
+import { getTranslations } from "next-intl/server";
 import { MASTERY_LADDER } from "@/games/aoe4/gamification/mastery";
 import { MasteryBadge } from "./mastery-badge";
 
 /** "How it works" for masteries and style badges, folded by default. */
-export function GamificationHelp() {
+export async function GamificationHelp() {
+  const t = await getTranslations("Aoe4Gamification");
   return (
     <details className="rounded-xl border bg-card p-4 text-sm">
       <summary className="cursor-pointer font-medium">Comment ça marche</summary>
@@ -53,6 +55,10 @@ export function GamificationHelp() {
             parties. Il est remis en jeu chaque lundi. Pilier récompense la régularité : la même ligue 3 saisons de suite, avec
             au moins 10 parties classées par saison.
           </p>
+        </div>
+        <div className="space-y-2">
+          <p className="font-medium text-foreground">{t("helpMetaTitle")}</p>
+          <p>{t("helpMeta")}</p>
         </div>
         <div className="space-y-2">
           <p className="font-medium text-foreground">Et par rapport aux autres joueurs ?</p>

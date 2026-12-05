@@ -23,6 +23,7 @@ import { CivMasteries } from "@/games/aoe4/components/civ-masteries";
 import { GamificationHelp } from "@/games/aoe4/components/gamification-help";
 import { BadgeSync } from "@/games/aoe4/components/badge-sync";
 import { MomentBadges } from "@/games/aoe4/components/moment-badges";
+import { MetaBadges } from "@/games/aoe4/components/meta-badges";
 import { RhythmBadges } from "@/games/aoe4/components/rhythm-badges";
 import { StyleBadges } from "@/games/aoe4/components/style-badges";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
@@ -254,6 +255,10 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
           <RhythmBadges profileIds={ids} />
         </Suspense>
       </section>
+
+      <Suspense fallback={null}>
+        <MetaBadges profileIds={ids} />
+      </Suspense>
 
       <GamificationHelp />
     </>

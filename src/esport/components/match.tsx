@@ -16,6 +16,12 @@ export function LpCivFlag({ code, className }: { code: string | null; className?
   );
 }
 
+export const streamUrl = (s: Match["streams"][number]) =>
+  s.platform === "twitch" ? `https://www.twitch.tv/${s.channel}` : `https://www.youtube.com/@${s.channel.replace(/^@/, "")}`;
+
+/** A Liquipedia VOD value, kept only when it is a web link. */
+export const vodUrl = (v: string | null | undefined) => (v && /^https:\/\//.test(v) ? v : null);
+
 export function PlayerName({ name, className }: { name: string | null; className?: string }) {
   if (!name) return <span className={cn("italic text-muted-foreground", className)}>À déterminer</span>;
   return (
@@ -56,7 +62,7 @@ export function MatchCard({ m, now, label, className }: { m: Match; now: number;
       })}
       {live && stream && (
         <a
-          href={stream.platform === "twitch" ? `https://www.twitch.tv/${stream.channel}` : `https://www.youtube.com/@${stream.channel}`}
+          href={streamUrl(stream)}
           className="block border-t border-foreground/10 px-2 py-1 text-[11px] text-brand-text hover:underline"
         >
           Regarder sur {stream.platform === "twitch" ? "Twitch" : "YouTube"}

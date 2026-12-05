@@ -1,11 +1,13 @@
 import { after } from "next/server";
 import { mergeGames } from "@/games/aoe4/aoe4world/accounts";
-import { getCivGameCounts, summaryOrNull, getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import { getCivGameCounts, getCivStats, getPlayer, summaryOrNull, getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import type { Player } from "@/games/aoe4/aoe4world/types";
 import { MIN_CONFIDENCE } from "@/games/aoe4/analysis/game-digest";
 import { detectOpening } from "@/games/aoe4/analysis/insights";
-import { CIV_IDS } from "@/games/aoe4/aoe4world/labels";
+import { CIV_IDS, isListedMode } from "@/games/aoe4/aoe4world/labels";
 import { masteries, sumCounts, type CivMastery } from "./mastery";
 import { STYLE_WINDOW, type StyleGame } from "./styles";
+import { bracketOf, civMeta, statsModeOf, type MetaByMode, type MetaGame } from "./meta";
 
 /** Runs `fn` over `items` a few at a time, to stay gentle with aoe4world. */
 async function inBatches<T, R>(items: T[], size: number, fn: (item: T) => Promise<R>): Promise<R[]> {
@@ -100,4 +102,61 @@ export async function loadStartTimes(profileIds: number[]): Promise<{ times: Dat
     }),
   );
   return { times: mergeGames(lists).map((g) => new Date(g.game.started_at)), complete };
+}
+
+/** Rating used to pick the tier list of a queue: rank points for ranked games, Elo for quick matches. */
+function ratingFor(player: Player | null, kind: string): number | undefined {
+  if (!player) return undefined;
+  if (kind === "rm_1v1") return player.modes.rm_solo?.rating;
+  if (kind.startsWith("rm_")) return player.modes.rm_team?.rating;
+  return player.modes[kind]?.rating;
+}
+
+/**
+ * Recent games and tier lists for the meta badges. Each game's mode is keyed with the Elo bracket of
+ * the player in that queue ("rm_2v2@1000-1199"), so every game is read against the tier list of the
+ * player's own level. One cached stats request per queue and bracket (only queues with 3 games or more).
+ */
+export async function loadMetaGames(profileIds: number[]): Promise<{ games: MetaGame[]; meta: MetaByMode; complete: boolean }> {
+  let complete = true;
+  const [lists, players] = await Promise.all([
+    Promise.all(
+      profileIds.map(async (id) => {
+        const pages = await Promise.all(
+          [1, 2].map((page) =>
+            getPlayerGames(id, { limit: 50, page }).catch(() => {
+              complete = false;
+              return { games: [] };
+            }),
+          ),
+        );
+        return { account: id, games: pages.flatMap((p) => p.games) };
+      }),
+    ),
+    Promise.all(profileIds.map((id) => getPlayer(id).catch(() => null))),
+  ]);
+  if (players.some((p) => p === null)) complete = false;
+  const byId = new Map(profileIds.map((id, i) => [id, players[i]]));
+
+  const games: MetaGame[] = [];
+  for (const g of mergeGames(lists)) {
+    if (!g.me || !isListedMode(g.game.kind)) continue;
+    const mode = statsModeOf(g.game.kind);
+    const bracket = bracketOf(mode, ratingFor(byId.get(g.account) ?? null, g.game.kind));
+    const myTeam = g.game.teams.find((t) => t.some((p) => p.player.profile_id === g.account));
+    const enemies = g.game.teams.filter((t) => t !== myTeam).flat().map((p) => p.player.civilization);
+    games.push({ mode: `${mode}@${bracket ?? ""}`, civ: g.me.civilization, won: g.me.result === null ? null : g.me.result === "win", enemies });
+  }
+
+  const counts = new Map<string, number>();
+  for (const g of games) counts.set(g.mode, (counts.get(g.mode) ?? 0) + 1);
+  const keys = [...counts].filter(([, n]) => n >= 3).map(([k]) => k);
+  const meta: MetaByMode = new Map();
+  for (const key of keys) {
+    const [mode, rating] = key.split("@");
+    const stats = await getCivStats(mode, rating ? { rating } : {}).catch(() => null);
+    if (stats) meta.set(key, civMeta(stats.data));
+    else complete = false;
+  }
+  return { games, meta, complete };
 }

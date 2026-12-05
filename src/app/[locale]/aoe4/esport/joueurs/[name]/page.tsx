@@ -7,6 +7,29 @@ import { Card, CardContent } from "@/components/ui/card";
 import { matchDate, tournamentHref } from "@/esport/components/format";
 import { PlayerName } from "@/esport/components/match";
 import { aoe4Player } from "@/esport/liquipedia/client";
+import { profileFromLinks, proProfileId } from "@/esport/pros";
+import { getTranslations } from "next-intl/server";
+
+/** The pro's ranked games, which 1DIFF analyses: tournament games themselves are private lobbies. */
+async function ProGames({ name, links }: { name: string; links: { url: string }[] }) {
+  const t = await getTranslations("EsportPro");
+  const id = profileFromLinks(links) ?? (await proProfileId(name));
+  return (
+    <section className="space-y-2 rounded-lg border border-brand/40 bg-brand/5 p-4">
+      <h2 className="text-lg font-semibold">{t("proTitle", { name })}</h2>
+      {id ? (
+        <>
+          <p className="max-w-2xl text-sm text-muted-foreground">{t("proText")}</p>
+          <Link href={`/aoe4/joueurs/${id}`} className="inline-flex text-sm font-medium text-brand-text hover:underline">
+            {t("proCta")} →
+          </Link>
+        </>
+      ) : (
+        <p className="text-sm text-muted-foreground">{t("proUnknown")}</p>
+      )}
+    </section>
+  );
+}
 import { cn } from "@/lib/utils";
 
 type Params = { name: string };
@@ -88,6 +111,10 @@ async function PlayerSheet({ params }: { params: Promise<Params> }) {
           </ul>
         )}
       </header>
+
+      <Suspense fallback={null}>
+        <ProGames name={p.name} links={p.links} />
+      </Suspense>
 
       <div className="grid gap-8 lg:grid-cols-2">
         {p.matches.length > 0 && (
