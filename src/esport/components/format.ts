@@ -2,13 +2,13 @@ import type { Match } from "@/esport/liquipedia/tournament";
 
 /** Link to a 1DIFF tournament page from a Liquipedia page name ("EGC_Masters/2026/Winter"). */
 export const tournamentHref = (page: string) =>
-  `/esport/tournois/${page
+  `/aoe4/esport/tournois/${page
     .split("/")
     .map((s) => encodeURIComponent(s.replace(/ /g, "_")))
     .join("/")}`;
 
 /** Link to a 1DIFF player page from a name as written on Liquipedia. */
-export const playerHref = (name: string) => `/esport/joueurs/${encodeURIComponent(name.replace(/ /g, "_"))}`;
+export const playerHref = (name: string) => `/aoe4/esport/joueurs/${encodeURIComponent(name.replace(/ /g, "_"))}`;
 
 const ROUND_WORDS: [RegExp, string][] = [
   [/^Grand Finals?$/i, "Grande finale"],
