@@ -139,7 +139,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
         </Suspense>
       )}
 
-            <p className="rounded-xl border border-info/30 bg-info/10 px-4 py-3 text-sm font-medium">{coachLine(a, s, goals)}</p>
+      <p className="rounded-xl border border-info/30 bg-info/10 px-4 py-3 text-sm font-medium">{coachLine(a, s, goals)}</p>
 
       <section className="grid gap-3 sm:grid-cols-4">
         {[

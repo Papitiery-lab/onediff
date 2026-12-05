@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useMemo, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import type { TechTree, TreeItem } from "@/games/aoe4/tools/tech-tree";

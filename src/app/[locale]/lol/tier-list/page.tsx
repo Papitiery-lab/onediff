@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { getChampions } from "@/games/lol/data/ddragon";
 import { getTierList } from "@/games/lol/tierlist/data";
@@ -95,7 +95,7 @@ async function Table({ searchParams }: { searchParams: Promise<Search> }) {
   );
 }
 
-export default function TierListPage({ searchParams }: PageProps<"/lol/tier-list">) {
+export default function TierListPage({ searchParams }: PageProps<"/[locale]/lol/tier-list">) {
   return (
     <section className="space-y-5">
       <h1 className="text-4xl font-semibold tracking-tight">Tier list</h1>

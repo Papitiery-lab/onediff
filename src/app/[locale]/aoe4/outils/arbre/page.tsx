@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { DATA_CIVS } from "@/games/aoe4/data/civs";
@@ -38,7 +38,7 @@ async function Tree({ searchParams }: { searchParams: Promise<Search> }) {
   );
 }
 
-export default function TechTreePage({ searchParams }: PageProps<"/aoe4/outils/arbre">) {
+export default function TechTreePage({ searchParams }: PageProps<"/[locale]/aoe4/outils/arbre">) {
   return (
     <section className="space-y-5">
       <h1 className="text-4xl font-semibold tracking-tight">Arbre des technologies</h1>
