@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import type { BuildOrder } from "@/games/aoe4/aoe4guides/types";
 import { buildUrl } from "@/games/aoe4/aoe4guides/client";
 import { strategyLabel } from "@/games/aoe4/aoe4guides/civs";

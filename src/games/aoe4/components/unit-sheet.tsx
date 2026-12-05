@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { AGE_NAMES, getFrench, type Costs } from "@/games/aoe4/data/catalog";
 import {
   classGroupLabel,

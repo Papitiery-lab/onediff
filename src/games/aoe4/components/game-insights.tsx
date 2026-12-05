@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import type { GameReport } from "@/games/aoe4/analysis/game";
 import type { AgeRace, DuelRow, Leader, Opening, Title } from "@/games/aoe4/analysis/insights";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";

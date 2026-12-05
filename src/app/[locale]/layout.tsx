@@ -1,0 +1,112 @@
+import type { Metadata } from "next";
+import { Link } from "@/i18n/navigation";
+import { Suspense, type ReactNode } from "react";
+import { AccountIndicator, SignInLink } from "@/components/common/account-indicator";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import { Silkscreen } from "next/font/google";
+import { cn } from "@/lib/utils";
+import { ThemeToggle, themeScript } from "@/components/common/theme-toggle";
+import { GameMenu } from "@/components/common/game-menu";
+import { LanguageSwitcher } from "@/components/common/language-switcher";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
+import { routing } from "@/i18n/routing";
+import "../globals.css";
+
+const silkscreen = Silkscreen({ subsets: ["latin"], weight: ["700"], variable: "--font-silkscreen" });
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Metadata");
+  return {
+    title: { default: "1DIFF", template: "%s · 1DIFF" },
+    description: t("description"),
+  };
+}
+
+function sourceLink(href: string) {
+  return function SourceLink(chunks: ReactNode) {
+    return (
+      <a className="underline underline-offset-2" href={href}>
+        {chunks}
+      </a>
+    );
+  };
+}
+
+export default async function RootLayout({ children }: LayoutProps<"/[locale]">) {
+  const locale = await getLocale();
+  const t = await getTranslations("Layout");
+  return (
+    <html
+      lang={locale}
+      suppressHydrationWarning
+      className={cn("h-full antialiased", GeistSans.variable, GeistMono.variable, silkscreen.variable)}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
+        <NextIntlClientProvider>
+        <header className="stripes-below sticky top-0 z-30 mb-3 bg-background/90 backdrop-blur">
+          <nav className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2 sm:gap-6">
+            <Link href="/" aria-label={t("home")} className="shrink-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/1diff-logo-jour.svg" alt="1DIFF" width={96} height={54} className="h-auto w-16 sm:w-24 dark:hidden" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/1diff-logo-nuit.svg" alt="1DIFF" width={96} height={54} className="hidden h-auto w-16 sm:w-24 dark:block" />
+            </Link>
+            <GameMenu />
+            <form action="/aoe4/encyclopedie/recherche" role="search" className="ml-auto hidden lg:block">
+              <input
+                type="search"
+                name="q"
+                aria-label={t("searchLabel")}
+                placeholder={t("searchPlaceholder")}
+                className="h-9 w-52 lg:w-60 border border-border bg-card px-3 text-sm"
+              />
+            </form>
+            <Suspense fallback={<SignInLink />}>
+              <AccountIndicator />
+            </Suspense>
+            <LanguageSwitcher />
+            <ThemeToggle />
+          </nav>
+        </header>
+        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10">{children}</main>
+        <footer className="stripes-above mt-3 px-4 py-6 text-xs text-muted-foreground">
+          <div className="mx-auto flex max-w-5xl flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div className="max-w-xl space-y-1">
+              <p>{t("footerAbout")}</p>
+              <p>{t("footerMicrosoft")}</p>
+              <p>{t("footerRiot")}</p>
+            </div>
+            <details className="group shrink-0 sm:max-w-sm sm:text-right">
+              <summary className="cursor-pointer list-none select-none hover:text-foreground [&::-webkit-details-marker]:hidden">
+                <span className="underline underline-offset-2">{t("sources")}</span>
+                <span id="page-sources-summary" />
+              </summary>
+              <ul id="page-sources" className="mt-2 space-y-1.5 text-left empty:hidden" />
+              <ul className="mt-1.5 space-y-1.5 text-left">
+                <li>{t.rich("sourceAoe4world", { link: sourceLink("https://aoe4world.com") })}</li>
+                <li>{t.rich("sourceAoe4guides", { link: sourceLink("https://aoe4guides.com") })}</li>
+                <li>{t.rich("sourceDataDragon", { link: sourceLink("https://developer.riotgames.com/docs/lol#data-dragon") })}</li>
+                <li>
+                  {t.rich("sourceLiquipedia", {
+                    link: sourceLink("https://liquipedia.net/ageofempires"),
+                    license: sourceLink("https://creativecommons.org/licenses/by-sa/3.0/"),
+                  })}
+                </li>
+              </ul>
+            </details>
+          </div>
+        </footer>
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}

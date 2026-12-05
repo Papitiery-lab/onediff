@@ -1,0 +1,174 @@
+import { Link } from "@/i18n/navigation";
+import { Suspense } from "react";
+import { Eye } from "lucide-react";
+import { listBuildsWide } from "@/games/aoe4/aoe4guides/client";
+import { CIVS, civCodeLabel, isCivCode, mapLabel, type CivCode } from "@/games/aoe4/aoe4guides/civs";
+import { formatSeconds } from "@/games/aoe4/aoe4guides/rich-text";
+import { buildStyle, isStyleId, STYLES, styleOf, type StyleId } from "@/games/aoe4/aoe4guides/styles";
+import type { BuildOrder } from "@/games/aoe4/aoe4guides/types";
+import { CivFlag } from "@/games/aoe4/components/civ-flag";
+import { SourceCredit } from "@/games/aoe4/components/rich-text";
+import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
+
+export const metadata = { title: "Builds Age of Empires IV" };
+
+const VISIBLE = 12;
+
+type Search = { civ?: string; style?: string };
+
+function href(civ: CivCode | undefined, styles: StyleId[]) {
+  const q = new URLSearchParams();
+  if (civ) q.set("civ", civ);
+  if (styles.length) q.set("style", styles.join(","));
+  const s = q.toString();
+  return s ? `/aoe4/builds?${s}` : "/aoe4/builds";
+}
+
+const toggle = (list: StyleId[], id: StyleId) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
+
+function Swatch({ id, className }: { id: StyleId; className?: string }) {
+  return <span aria-hidden className={cn("inline-block size-3 shrink-0", styleOf(id).swatch, className)} />;
+}
+
+function BuildRow({ b }: { b: BuildOrder }) {
+  const style = buildStyle(b);
+  const feudal = b.ageTimings?.feudal;
+  const castle = b.ageTimings?.castle;
+  return (
+    <Link
+      href={`/aoe4/builds/${b.id}`}
+      className="grid gap-1 py-3 transition-colors hover:text-brand-text sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6"
+    >
+      <span className="flex min-w-0 items-center gap-3">
+        <CivFlag code={b.civ} className="h-6" />
+        <span className="min-w-0">
+          <span className="block truncate font-medium">{b.title}</span>
+          <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <Swatch id={style} />
+            {[styleOf(style).label, mapLabel(b.map), b.author && `par ${b.author}`].filter(Boolean).join(" · ")}
+          </span>
+        </span>
+      </span>
+      <span className="flex gap-4 pl-11 text-xs text-muted-foreground tabular-nums sm:pl-0">
+        {feudal && <span>Féodal {formatSeconds(feudal.t)}</span>}
+        {castle && <span>Château {formatSeconds(castle.t)}</span>}
+        <span className="inline-flex items-center gap-1">
+          <Eye className="size-3.5" aria-hidden />
+          {b.views.toLocaleString("fr-FR")}
+          <span className="sr-only">vues</span>
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
+  const sp = await searchParams;
+  const civ = isCivCode(sp.civ) ? sp.civ : undefined;
+  const styles = (sp.style ?? "").split(",").filter(isStyleId);
+  const all = await listBuildsWide(civ);
+  const builds = styles.length ? all.filter((b) => styles.includes(buildStyle(b))) : all;
+  const counts = new Map<StyleId, number>();
+  for (const b of all) counts.set(buildStyle(b), (counts.get(buildStyle(b)) ?? 0) + 1);
+  const civs = (Object.keys(CIVS) as CivCode[]).sort((a, b) => CIVS[a].label.localeCompare(CIVS[b].label, "fr"));
+  const [visible, rest] = [builds.slice(0, VISIBLE), builds.slice(VISIBLE)];
+
+  return (
+    <>
+      <nav aria-label="Civilisation" className="flex flex-wrap items-center gap-1.5">
+        <Link
+          href={href(undefined, styles)}
+          aria-current={!civ ? "page" : undefined}
+          className={cn(
+            "flex h-9 items-center border px-3 text-sm transition-colors",
+            !civ ? "border-brand bg-brand/10 text-foreground" : "border-border text-muted-foreground hover:text-foreground",
+          )}
+        >
+          Toutes
+        </Link>
+        {civs.map((c) => (
+          <Link
+            key={c}
+            href={href(c, styles)}
+            aria-label={CIVS[c].label}
+            title={CIVS[c].label}
+            aria-current={civ === c ? "page" : undefined}
+            className={cn(
+              "flex h-9 items-center border-2 px-1 transition-[opacity,border-color]",
+              civ === c ? "border-brand" : "border-transparent opacity-60 hover:opacity-100",
+            )}
+          >
+            <CivFlag code={c} className="pointer-events-none h-6" />
+          </Link>
+        ))}
+      </nav>
+
+      <nav aria-label="Style" className="flex flex-wrap gap-1.5">
+        {STYLES.map((s) => {
+          const on = styles.includes(s.id);
+          const n = counts.get(s.id) ?? 0;
+          return (
+            <Link
+              key={s.id}
+              href={href(civ, toggle(styles, s.id))}
+              aria-pressed={on}
+              className={cn(
+                "inline-flex h-9 items-center gap-2 border px-3 text-sm transition-colors",
+                on ? "border-foreground bg-foreground/10 text-foreground" : "border-border text-muted-foreground hover:text-foreground",
+                n === 0 && !on && "opacity-50",
+              )}
+            >
+              <Swatch id={s.id} />
+              {s.label}
+              <span className="text-xs tabular-nums text-muted-foreground">{n}</span>
+            </Link>
+          );
+        })}
+      </nav>
+
+      {builds.length === 0 ? (
+        <p className="text-muted-foreground">
+          Aucun build {styles.length ? "de ce style " : ""}pour {civCodeLabel(civ)} pour l&apos;instant.
+        </p>
+      ) : (
+        <Card>
+          <CardContent className="divide-y divide-border">
+            {visible.map((b) => (
+              <BuildRow key={b.id} b={b} />
+            ))}
+            {rest.length > 0 && (
+              <details className="group">
+                <summary className="cursor-pointer list-none py-3 text-sm font-medium text-brand-text hover:underline group-open:hidden [&::-webkit-details-marker]:hidden">
+                  Voir les {rest.length} autres
+                </summary>
+                <div className="divide-y divide-border">
+                  {rest.map((b) => (
+                    <BuildRow key={b.id} b={b} />
+                  ))}
+                </div>
+              </details>
+            )}
+          </CardContent>
+        </Card>
+      )}
+    </>
+  );
+}
+
+export default function BuildsPage({ searchParams }: PageProps<"/[locale]/aoe4/builds">) {
+  return (
+    <section className="space-y-6">
+      <header className="space-y-2">
+        <h1>Builds</h1>
+        <p className="max-w-prose text-muted-foreground">
+          Les build orders de la communauté, par civilisation et par style de jeu.
+        </p>
+        <SourceCredit />
+      </header>
+      <Suspense fallback={<p className="text-muted-foreground">Chargement des builds…</p>}>
+        <Builds searchParams={searchParams as Promise<Search>} />
+      </Suspense>
+    </section>
+  );
+}

@@ -1,6 +1,6 @@
 import { Check, Plus, Star } from "lucide-react";
 import { currentAccount } from "@/core/account/current";
-import { addManualAccount } from "@/app/compte/actions";
+import { addManualAccount } from "@/app/[locale]/compte/actions";
 import { hasDatabase } from "@/core/db";
 import { AddToMyAccounts } from "./my-accounts";
 

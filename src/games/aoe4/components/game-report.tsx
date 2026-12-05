@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ChevronDown, Crosshair } from "lucide-react";
 import type { GameReport, PlayerReport } from "@/games/aoe4/analysis/game";
 import type { Phase } from "@/games/aoe4/analysis/compositions";

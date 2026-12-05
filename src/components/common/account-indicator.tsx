@@ -1,9 +1,9 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ChevronDown } from "lucide-react";
 import { readSession } from "@/core/auth/cookies";
 import { currentAccount } from "@/core/account/current";
 import { hasDatabase } from "@/core/db";
-import { signOut } from "@/app/compte/actions";
+import { signOut } from "@/app/[locale]/compte/actions";
 import { DismissibleDetails } from "./dismissible-details";
 
 /** Signed-out header link. Also the fallback while the session cookie is read. */
