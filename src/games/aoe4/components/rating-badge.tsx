@@ -45,7 +45,7 @@ export function RatingPanel({ ratings, viewer }: { ratings: Rating[]; viewer: nu
   const others = ratings.filter((r) => r !== me);
   return (
     <div className="flex flex-wrap gap-4">
-      <div className="flex flex-[2_1_30rem] flex-wrap items-center gap-6 rounded-xl border border-border bg-card p-5">
+      <div className="logo-stack mr-3 mb-3 flex flex-[2_1_30rem] flex-wrap items-center gap-6 rounded-xl border border-border bg-card p-5">
         <div className="flex flex-col items-center gap-2">
           <RatingBadge score={me.score} size="lg" />
           <span className="text-sm text-muted-foreground">{me.name}</span>

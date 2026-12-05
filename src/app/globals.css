@@ -314,3 +314,29 @@ body:has([data-home]) .site-header {
 body:has([data-home]) .home-bar {
   display: flex;
 }
+
+/* ── 1DIFF identity (mockup « Identité 1DIFF et badges de rang », 05/12) ── */
+/* The logo's stacked shadow, on ONE block per screen only. */
+.logo-stack {
+  box-shadow: 4px 4px 0 #f6b52a, 8px 8px 0 #c8401c, 12px 12px 0 #ff2f7d;
+}
+/* Dot grid behind a hero: one dot per pixel of the logo (26 px), fading towards the edges. */
+.pixel-dots {
+  background-image: radial-gradient(circle, rgb(42 20 8 / 0.07) 1.5px, transparent 1.7px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 60% 70% at 50% 40%, black 20%, transparent 80%);
+}
+.dark .pixel-dots {
+  background-image: radial-gradient(circle, rgb(247 232 200 / 0.07) 1.5px, transparent 1.7px);
+}
+/* The big pixel "1" of the logo behind a home hero, cut by the edge and fading downwards. */
+.big-one {
+  opacity: 0.18;
+  mask-image: linear-gradient(to bottom, black 35%, transparent 95%);
+}
+.dark .big-one {
+  opacity: 0.3;
+}
+body {
+  overflow-x: clip;
+}

@@ -81,9 +81,12 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
           <nav className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2 sm:gap-6">
             <Link href="/" aria-label={t("home")} className="shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/1diff-logo-jour.svg" alt="1DIFF" width={96} height={54} className="h-auto w-16 sm:w-24 dark:hidden" />
+              <img src="/brand/1diff-logo-jour.svg" alt="1DIFF" width={110} height={62} className="h-auto w-[110px] max-sm:hidden dark:hidden" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/1diff-logo-nuit.svg" alt="1DIFF" width={96} height={54} className="hidden h-auto w-16 sm:w-24 dark:block" />
+              <img src="/brand/1diff-logo-nuit.svg" alt="1DIFF" width={110} height={62} className="hidden h-auto w-[110px] dark:sm:block" />
+              {/* Phones: the "1" alone. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/1diff-un-nuit.svg" alt="1DIFF" width={30} height={38} className="h-[38px] w-auto sm:hidden" />
             </Link>
             {/* The rail lists the games on wide screens; this menu stands in for it below. */}
             <div className="xl:hidden">
@@ -102,10 +105,12 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
         </header>
         {/* The home page keeps only this light bar: its logo, search and games sit in the page (see [data-home] in globals.css). */}
         <div className="home-bar relative z-30 hidden items-center justify-end gap-3 px-4 py-4 sm:px-8">
-          <HeaderSearch />
-          <Suspense fallback={<AccountSlot />}>
-            <AccountIndicator />
-          </Suspense>
+          <div className="ml-auto flex items-center gap-2 sm:gap-3">
+            <HeaderSearch />
+            <Suspense fallback={<AccountSlot />}>
+              <AccountIndicator />
+            </Suspense>
+          </div>
           <LanguageSwitcher />
           <ThemeToggle />
         </div>

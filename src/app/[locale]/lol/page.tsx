@@ -1,3 +1,4 @@
+import { HeroBackdrop } from "@/components/common/hero-backdrop";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -36,7 +37,8 @@ async function Sections() {
 export default function LolHome() {
   return (
     <div className="space-y-8">
-      <header className="space-y-2">
+      <header className="relative isolate space-y-2 pt-4">
+        <HeroBackdrop />
         <h1 className="text-4xl font-semibold tracking-tight">League of Legends</h1>
         <Suspense fallback={null}>
           <PatchNote />

@@ -24,17 +24,17 @@ function NextRank({ rating }: { rating: number }) {
   return (
     <div className="space-y-1 pt-1">
       <p className="text-sm">
-        <span className="font-pixel tabular-nums">{r.missing}</span> {t("pointsBefore", { count: r.missing, rank: rankLevelLabel(r.next.level, lang) ?? "" })}
+        <span className="font-mono font-semibold tabular-nums">{r.missing}</span> {t("pointsBefore", { count: r.missing, rank: rankLevelLabel(r.next.level, lang) ?? "" })}
       </p>
       <div
-        className="h-1.5 w-44 max-w-full bg-muted"
+        className="h-2 w-52 max-w-full overflow-hidden rounded-full bg-muted"
         role="progressbar"
         aria-label={t("progressTo", { rank: rankLevelLabel(r.next.level, lang) ?? "" })}
         aria-valuenow={Math.round(100 * r.progress)}
         aria-valuemin={0}
         aria-valuemax={100}
       >
-        <div className="h-full bg-brand" style={{ width: `${Math.round(100 * r.progress)}%` }} />
+        <div className="h-full rounded-full bg-gradient-to-r from-mustard via-brand to-pink" style={{ width: `${Math.round(100 * r.progress)}%` }} />
       </div>
     </div>
   );
@@ -49,17 +49,17 @@ function LadderCard({ label, m, season }: { label: string; m?: ModeStats; season
   const ranked = !!m && m.games_count > 0 && !!m.rank_level && m.rank_level !== "unranked";
   return (
     <div className="flex items-center gap-5 rounded-xl border border-border bg-card p-4 shadow-stack sm:p-5">
-      <RankBadge level={ranked ? m!.rank_level : "unranked"} size={88} label={false} />
+      <RankBadge level={ranked ? m!.rank_level : "unranked"} size={96} label={false} />
       <div className="min-w-0 space-y-1">
-        <p className="font-pixel text-[11px] uppercase text-muted-foreground">
+        <p className="text-xs font-medium text-muted-foreground">
           {label}
           {season ? ` · ${t("season", { n: season })}` : ""}
         </p>
-        <p className="font-pixel text-xl uppercase sm:text-2xl">{ranked ? rankLevelLabel(m!.rank_level, lang) : t("unranked")}</p>
+        <p className="text-2xl font-bold tracking-tight sm:text-[28px]">{ranked ? rankLevelLabel(m!.rank_level, lang) : t("unranked")}</p>
         {ranked ? (
           <>
             <p className="tabular-nums">
-              <span className="font-pixel text-3xl">{m!.rating}</span>
+              <span className="font-mono text-3xl font-semibold">{m!.rating}</span>
               <span className="text-sm text-muted-foreground"> {t("points")} · {t("worldRank", { rank: nf.format(m!.rank ?? 0) })}</span>
             </p>
             <p className="text-sm text-muted-foreground tabular-nums">
