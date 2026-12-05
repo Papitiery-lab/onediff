@@ -75,6 +75,15 @@ export async function getPlayerGames(
   return getJson(`/api/v0/players/${profileId}/games?${q}`);
 }
 
+/** How many games a player has played with a civilization, all modes and seasons (one tiny request). */
+export async function getCivGameCount(profileId: number, civilization: string): Promise<number> {
+  "use cache";
+  cacheLife("hours");
+  const q = new URLSearchParams({ limit: "1", civilization });
+  const page = await getJson<{ total_count?: number }>(`/api/v0/players/${profileId}/games?${q}`);
+  return page.total_count ?? 0;
+}
+
 export async function getLeaderboard(
   leaderboard: string,
   { page = 1, query, country }: { page?: number; query?: string; country?: string } = {},

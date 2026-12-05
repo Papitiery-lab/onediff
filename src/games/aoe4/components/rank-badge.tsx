@@ -1,7 +1,7 @@
 import { rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
 
 /** Metal of each league: dark edge, body, highlight. Same in day and night (the badge carries its own edge). */
-const METALS: Record<string, [string, string, string]> = {
+export const METALS: Record<string, [string, string, string]> = {
   bronze: ["#5a2e14", "#b0683a", "#e8a36c"],
   silver: ["#4b535b", "#a9b3bd", "#eef2f6"],
   gold: ["#6e4600", "#e3a21a", "#ffd660"],
