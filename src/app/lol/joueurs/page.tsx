@@ -17,27 +17,14 @@ async function Finder({ searchParams }: { searchParams: Promise<Search> }) {
   return (
     <>
       <PlayerSearch defaultId={sp.id} defaultPlatform={platform} />
-      {sp.id && !parsed && (
-        <p className="text-sm text-danger">Écris le Riot ID en entier, avec le # et le tag : par exemple Pseudo#EUW.</p>
-      )}
+      {sp.id && !parsed && <p className="text-sm text-danger">Riot ID incomplet : il faut le # et le tag.</p>}
       {!hasRiotKey() && <WaitingForKey />}
     </>
   );
 }
 
 function WaitingForKey() {
-  return (
-    <div className="max-w-2xl space-y-3 border border-border bg-card p-4 text-sm">
-      <p>
-        La recherche s&apos;active dès que Riot Games nous donne une clé de production pour son API. Riot l&apos;accorde sur
-        dossier, à un site déjà en ligne.
-      </p>
-      <p className="text-muted-foreground">
-        Tu verras alors le rang en solo/duo et en flexible, les 10 dernières parties (champion, rôle, KDA, CS par minute,
-        objets, rune clé) et un bilan par champion. 1DIFF ne calcule pas de MMR caché : Riot l&apos;interdit.
-      </p>
-    </div>
-  );
+  return <p className="text-sm text-muted-foreground">Disponible dès que Riot nous donne l&apos;accès à son API.</p>;
 }
 
 export default function LolPlayers({ searchParams }: PageProps<"/lol/joueurs">) {
@@ -45,7 +32,6 @@ export default function LolPlayers({ searchParams }: PageProps<"/lol/joueurs">) 
     <section className="space-y-5">
       <header className="space-y-1">
         <h1 className="text-4xl font-semibold tracking-tight">Joueurs</h1>
-        <p className="text-muted-foreground">Cherche un joueur par son Riot ID pour voir ses dernières parties et son rang.</p>
       </header>
       <Suspense fallback={<PlayerSearch />}>
         <Finder searchParams={searchParams as Promise<Search>} />
