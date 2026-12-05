@@ -4,7 +4,7 @@ import { Flame, Medal, Target, Trophy } from "lucide-react";
 import { readSession } from "@/core/auth/cookies";
 import { profileIds } from "@/core/auth/session";
 import { mergeGames, parseProfileIds, type AccountGame } from "@/games/aoe4/aoe4world/accounts";
-import { getGameSummary, getPlayerGames, SUMMARY_PROFILES } from "@/games/aoe4/aoe4world/client";
+import { getGameSummary, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { computeFacts, type GameFacts } from "@/games/aoe4/analysis/aoe4";
 import {
@@ -29,7 +29,7 @@ const BASELINE = 10;
 
 /** Detailed facts for the games we may analyse (aoe4world summaries), at most `limit`. */
 async function factsFor(games: AccountGame[], limit: number): Promise<FactsById> {
-  const allowed = games.filter((g) => SUMMARY_PROFILES.has(g.account)).slice(0, limit);
+  const allowed = games.slice(0, limit);
   const out: FactsById = new Map();
   await Promise.all(
     allowed.map(async (g) => {
@@ -155,8 +155,8 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
         <h2 className="text-lg font-semibold">Bilan sur tes {a.games} dernières parties</h2>
         {a.axes.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            Le détail (passages d&apos;âge, villageois, ressources, combats) n&apos;est disponible que pour les comptes ouverts
-            à l&apos;analyse détaillée.
+            aoe4world n&apos;a pas encore de résumé détaillé pour tes dernières parties (passages d&apos;âge, villageois,
+            ressources, combats).
           </p>
         ) : (
           <Card>

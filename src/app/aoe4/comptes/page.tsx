@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ResultMark } from "@/components/common/result-mark";
 import { Suspense } from "react";
 import { ArrowRight, ChevronRight, X } from "lucide-react";
-import { getPlayer, getPlayerGames, searchPlayers, SUMMARY_PROFILES } from "@/games/aoe4/aoe4world/client";
+import { getPlayer, getPlayerGames, searchPlayers } from "@/games/aoe4/aoe4world/client";
 import { RestoreMyAccounts, SyncMyAccounts } from "@/games/aoe4/components/my-accounts";
 import { civTotals, mergeGames, parseProfileIds, totalsByMode } from "@/games/aoe4/aoe4world/accounts";
 import { civLabel, formatTime, modeLabel } from "@/games/aoe4/aoe4world/labels";
@@ -261,7 +261,7 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
                 {players.length > 1 && <span className="text-xs text-muted-foreground">{nameOf.get(acc)}</span>}
                 <span className="text-muted-foreground">{new Date(g.started_at).toLocaleDateString("fr-FR")}</span>
                 <span className="ml-auto inline-flex items-center gap-1 text-brand-text opacity-70 group-hover:opacity-100">
-                  {SUMMARY_PROFILES.has(acc) ? "Analyser" : "Détails"} <ChevronRight className="size-4" />
+                  Analyser <ChevronRight className="size-4" />
                 </span>
               </Link>
             ))}

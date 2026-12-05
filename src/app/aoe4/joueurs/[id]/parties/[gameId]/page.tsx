@@ -3,12 +3,17 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft, CircleAlert, CircleCheck, Info } from "lucide-react";
 import type { GamePlayer } from "@/games/aoe4/aoe4world/types";
-import { getGame, getGameSummary, SUMMARY_PROFILES, type Aoe4WorldError } from "@/games/aoe4/aoe4world/client";
+import { getGame, getGameSummary, type Aoe4WorldError } from "@/games/aoe4/aoe4world/client";
 import { civLabel, formatTime, modeLabel, winReasonLabel } from "@/games/aoe4/aoe4world/labels";
 import { analyzeGame, type Finding } from "@/games/aoe4/analysis/aoe4";
 import { analyzeWholeGame } from "@/games/aoe4/analysis/game";
 import { compositionsByPhase } from "@/games/aoe4/analysis/compositions";
 import { getUnits } from "@/games/aoe4/data/counters";
+import { listBuilds } from "@/games/aoe4/aoe4guides/client";
+import { civCodeFromSlug } from "@/games/aoe4/aoe4guides/civs";
+import type { BuildOrder } from "@/games/aoe4/aoe4guides/types";
+import { compareToBuild, referenceCheckpoints } from "@/games/aoe4/analysis/build-compare";
+import { BuildComparisonSection } from "@/games/aoe4/components/build-comparison";
 import { Compositions, EveryPlayer, Opportunities, TeamView } from "@/games/aoe4/components/game-report";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CountUp } from "@/components/motion/count-up";
@@ -45,20 +50,34 @@ function FindingList({ title, items }: { title: string; items: Finding[] }) {
   );
 }
 
-async function Analysis({ params }: { params: Promise<{ id: string; gameId: string }> }) {
+/** Builds of the civilization that can be compared: an age-up time or several villager steps. */
+async function comparableBuilds(civ: string): Promise<BuildOrder[]> {
+  const code = civCodeFromSlug(civ);
+  if (!code) return [];
+  const builds = await listBuilds(code).catch(() => []);
+  return builds.filter((b) => b.ageTimings?.feudal || referenceCheckpoints(b).length >= 4).slice(0, 6);
+}
+
+async function Analysis({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string; gameId: string }>;
+  searchParams: Promise<{ build?: string }>;
+}) {
   const { id: rawId, gameId: rawGame } = await params;
+  const { build: buildId } = await searchParams;
   const id = Number(rawId);
   const gameId = Number(rawGame);
   if (!Number.isInteger(id) || !Number.isInteger(gameId)) notFound();
-
-  if (!SUMMARY_PROFILES.has(id)) return <BasicGame id={id} gameId={gameId} />;
 
   let summary;
   try {
     summary = await getGameSummary(id, gameId);
   } catch (e) {
     // The error crosses the cache boundary, so check its status rather than its class.
-    if ((e as Partial<Aoe4WorldError>).status === 404) notFound();
+    // Some games (old or custom) have no detailed summary: show the basic page instead.
+    if ((e as Partial<Aoe4WorldError>).status === 404) return <BasicGame id={id} gameId={gameId} />;
     throw e;
   }
   const result = analyzeGame(summary, id);
@@ -68,6 +87,10 @@ async function Analysis({ params }: { params: Promise<{ id: string; gameId: stri
   // The comparison is a bonus: the analysis still shows if data.aoe4world is unreachable.
   const units = await getUnits().catch(() => null);
   const phases = units ? compositionsByPhase(summary, units, id) : [];
+  // One cached aoe4guides request per civilization: the list already holds every step.
+  const builds = await comparableBuilds(player.civilization);
+  const build = builds.find((b) => b.id === buildId) ?? builds[0];
+  const comparison = build ? compareToBuild(player, build, summary.duration) : null;
 
   const stats: { label: string; value: number | null; as: "time" | "int" }[] = [
     { label: "Féodal", value: facts.feudalAt, as: "time" },
@@ -113,6 +136,15 @@ async function Analysis({ params }: { params: Promise<{ id: string; gameId: stri
       <FindingList title="Points forts" items={findings.filter((f) => f.kind === "strength")} />
       <FindingList title="À travailler" items={findings.filter((f) => f.kind === "weakness")} />
       <FindingList title="Repères" items={findings.filter((f) => f.kind === "info")} />
+
+      {build && comparison && (
+        <BuildComparisonSection
+          comparison={comparison}
+          build={build}
+          choices={builds}
+          hrefFor={(b) => `/aoe4/joueurs/${id}/parties/${gameId}?build=${encodeURIComponent(b)}`}
+        />
+      )}
 
       <Opportunities report={report} />
       <TeamView report={report} viewer={id} />
@@ -182,17 +214,17 @@ async function BasicGame({ id, gameId }: { id: number; gameId: number }) {
         ))}
       </section>
       <p data-reveal className="text-sm text-muted-foreground">
-        L&apos;analyse détaillée (passages d&apos;âge, build, économie) arrivera pour tous les joueurs dès qu&apos;aoe4world aura
-        donné son accord.
+        aoe4world n&apos;a pas de résumé détaillé pour cette partie (passages d&apos;âge, build, économie) : seuls les
+        résultats sont disponibles.
       </p>
     </Reveal>
   );
 }
 
-export default function GamePage({ params }: PageProps<"/aoe4/joueurs/[id]/parties/[gameId]">) {
+export default function GamePage({ params, searchParams }: PageProps<"/aoe4/joueurs/[id]/parties/[gameId]">) {
   return (
     <Suspense fallback={<p className="text-muted-foreground">Analyse de la partie…</p>}>
-      <Analysis params={params} />
+      <Analysis params={params} searchParams={searchParams as Promise<{ build?: string }>} />
     </Suspense>
   );
 }
