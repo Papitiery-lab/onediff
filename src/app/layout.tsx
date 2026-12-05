@@ -7,6 +7,7 @@ import { GeistMono } from "geist/font/mono";
 import { Silkscreen } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { ThemeToggle, themeScript } from "@/components/common/theme-toggle";
+import { GameMenu } from "@/components/common/game-menu";
 import "./globals.css";
 
 const silkscreen = Silkscreen({ subsets: ["latin"], weight: ["700"], variable: "--font-silkscreen" });
@@ -35,14 +36,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/1diff-logo-nuit.svg" alt="1DIFF" width={96} height={54} className="hidden h-auto w-16 sm:w-24 dark:block" />
             </Link>
-            <Link href="/aoe4" className="text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground">
-              <span className="sm:hidden">AoE IV</span>
-              <span className="hidden sm:inline">Age of Empires IV</span>
-            </Link>
-            <Link href="/esport" className="text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground">
-              E-sport
-            </Link>
-            <form action="/aoe4/encyclopedie/recherche" role="search" className="ml-auto hidden md:block">
+            <GameMenu />
+            <form action="/aoe4/encyclopedie/recherche" role="search" className="ml-auto hidden lg:block">
               <input
                 type="search"
                 name="q"
@@ -66,6 +61,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 Age of Empires IV © Microsoft Corporation. 1DIFF a été créé selon les Game Content Usage Rules de Microsoft. Il
                 n&apos;est ni approuvé ni affilié à Microsoft.
               </p>
+              <p>
+                1DIFF n&apos;est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque
+                officiellement impliqué dans la production ou la gestion des propriétés de Riot Games. Riot Games et toutes les
+                propriétés associées sont des marques commerciales ou des marques déposées de Riot Games, Inc.
+              </p>
             </div>
             <details className="group shrink-0 sm:max-w-sm sm:text-right">
               <summary className="cursor-pointer list-none select-none hover:text-foreground [&::-webkit-details-marker]:hidden">
@@ -87,6 +87,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                     aoe4guides.com
                   </a>
                   , écrits par la communauté.
+                </li>
+                <li>
+                  Champions, objets et runes de LoL :{" "}
+                  <a className="underline underline-offset-2" href="https://developer.riotgames.com/docs/lol#data-dragon">
+                    Data Dragon
+                  </a>
+                  .
                 </li>
                 <li>
                   E-sport :{" "}
