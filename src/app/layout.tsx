@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { ThemeToggle, themeScript } from "@/components/common/theme-toggle";
 import { GameMenu } from "@/components/common/game-menu";
 import { GameRail } from "@/components/common/game-rail";
+import { Toaster } from "@/components/common/toaster";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -111,6 +112,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </details>
           </div>
         </footer>
+        <Toaster />
       </body>
     </html>
   );

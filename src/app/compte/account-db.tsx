@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, CircleHelp, LogOut, Star, X } from "lucide-react";
+import { ArrowRight, BadgeCheck, CircleHelp, LogOut, Star } from "lucide-react";
+import { RemoveButton } from "@/components/common/remove-button";
 import { currentAccount } from "@/core/account/current";
 import type { GameAccount, Provider } from "@/core/account/store";
 import { discordConfigured } from "@/core/auth/discord";
@@ -42,7 +43,7 @@ function SignInButtons({ linking }: { linking: boolean }) {
 
 function AccountRow({ a }: { a: GameAccount }) {
   return (
-    <div className="flex items-center gap-3 py-2.5">
+    <div data-removable className="flex items-center gap-3 py-2.5">
       {a.avatar ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={a.avatar} alt="" width={32} height={32} className="size-8" />
@@ -62,9 +63,7 @@ function AccountRow({ a }: { a: GameAccount }) {
       </div>
       <form action={removeLinkedAccount}>
         <input type="hidden" name="profileId" value={a.profileId} />
-        <button aria-label={`Retirer ${a.name}`} className="p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground">
-          <X className="size-4" />
-        </button>
+        <RemoveButton label={`Retirer ${a.name}`} done={`${a.name} retiré`} />
       </form>
     </div>
   );
@@ -144,16 +143,14 @@ export async function AccountWithDb() {
         <p className="text-sm text-muted-foreground">Chacune de ces méthodes ouvre ce même compte.</p>
         <ul className="divide-y divide-border border-y border-border text-sm">
           {a.identities.map((i) => (
-            <li key={`${i.provider}:${i.subject}`} className="flex items-center gap-3 py-2.5">
+            <li key={`${i.provider}:${i.subject}`} data-removable className="flex items-center gap-3 py-2.5">
               <span className="w-20 font-pixel text-[11px] uppercase text-muted-foreground">{PROVIDERS[i.provider]}</span>
               <span className="flex-1 truncate">{i.label}</span>
               {a.identities.length > 1 && (
                 <form action={removeSignInMethod}>
                   <input type="hidden" name="provider" value={i.provider} />
                   <input type="hidden" name="subject" value={i.subject} />
-                  <button aria-label={`Retirer ${PROVIDERS[i.provider]} ${i.label}`} className="p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground">
-                    <X className="size-4" />
-                  </button>
+                  <RemoveButton label={`Retirer ${PROVIDERS[i.provider]} ${i.label}`} done={`${PROVIDERS[i.provider]} retiré`} />
                 </form>
               )}
             </li>
