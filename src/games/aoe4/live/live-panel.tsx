@@ -7,7 +7,7 @@ import { rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { RankBadge } from "@/games/aoe4/components/rank-badge";
 import { cn } from "@/lib/utils";
-import type { LivePlayer, LiveView } from "./live";
+import { teamPlanHref, type LivePlayer, type LiveView } from "./live";
 import { LIVE_TEXTS, type LiveLang, type LiveTexts } from "./texts";
 
 const EVERY_MS = 15_000;
@@ -191,6 +191,11 @@ export function LivePanel({ ids, lang = "fr" }: { ids: number[]; lang?: LiveLang
             <h2 className="text-2xl font-bold">{game.map}</h2>
             <span className="text-muted-foreground">{modeLabel(game.kind)}</span>
             <span className="font-pixel tabular-nums">{clock(Math.max(0, elapsed))}</span>
+            {teamPlanHref(view) && (
+              <Link href={teamPlanHref(view)!} className="text-sm font-medium text-info-text hover:underline">
+                {t.plan} →
+              </Link>
+            )}
             {!ongoing && view.viewer && (
               <Link href={`/aoe4/joueurs/${view.viewer}/parties/${game.id}`} className="text-sm text-brand-text hover:underline">
                 {t.analysis} →

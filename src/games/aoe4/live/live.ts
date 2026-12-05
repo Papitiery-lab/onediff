@@ -121,3 +121,17 @@ export function livePlayer(p: LastGamePlayer, leaderboard: string, profile?: Pla
     form: recent ? formOf(p.profile_id, recent).slice(0, 10) : [],
   };
 }
+
+/**
+ * Link to the team composition tool, filled with both teams (team games only).
+ * Quick matches use the ranked numbers of the same size.
+ */
+export function teamPlanHref(view: Pick<LiveView, "game" | "allies" | "opponents">): string | null {
+  const size = Number(/^(?:rm|qm)_([234])v\1$/.exec(view.game?.kind ?? "")?.[1]);
+  const theirs = view.opponents[0] ?? [];
+  if (!size || view.opponents.length !== 1 || view.allies.length !== size || theirs.length !== size) return null;
+  const q = new URLSearchParams({ mode: `rm_${size}v${size}` });
+  view.allies.forEach((p, i) => q.set(`n${i + 1}`, p.civilization));
+  theirs.forEach((p, i) => q.set(`e${i + 1}`, p.civilization));
+  return `/aoe4/outils/compositions?${q}`;
+}
