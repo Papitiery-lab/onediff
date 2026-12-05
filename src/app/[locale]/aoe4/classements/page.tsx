@@ -2,18 +2,27 @@ import { Link } from "@/i18n/navigation";
 import { Autocomplete } from "@/components/common/autocomplete";
 import { Suspense } from "react";
 import { getLeaderboard } from "@/games/aoe4/aoe4world/client";
-import { LEADERBOARD_MODES, rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
+import { LEADERBOARD_MODES, modeOptionLabel, rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
+import { getLocale, getTranslations } from "next-intl/server";
+import { intlLocale, pct, type Lang } from "@/i18n/format";
+import type { Metadata } from "next";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
-export const metadata = { title: "Classements Age of Empires IV" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Aoe4Boards");
+  return { title: t("metaTitle") };
+}
 
 type Search = { mode?: string; page?: string; q?: string };
 const PATH = "/aoe4/classements";
 
 async function Board({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
+  const lang = (await getLocale()) as Lang;
+  const t = await getTranslations("Aoe4Boards");
+  const nf = new Intl.NumberFormat(intlLocale(lang));
   const mode = LEADERBOARD_MODES.some((m) => m.id === sp.mode) ? sp.mode! : "rm_solo";
   const page = Math.min(Math.max(Number(sp.page) || 1, 1), 200);
   const q = sp.q?.trim() || undefined;
@@ -24,11 +33,11 @@ async function Board({ searchParams }: { searchParams: Promise<Search> }) {
   return (
     <>
       <FilterLinks
-        label="Mode"
+        label={t("mode")}
         current={mode}
         items={LEADERBOARD_MODES.map((m) => ({
           value: m.id,
-          label: m.label,
+          label: modeOptionLabel(m, lang),
           href: withParams(PATH, { q }, { mode: m.id === "rm_solo" ? undefined : m.id }),
         }))}
       />
@@ -40,20 +49,20 @@ async function Board({ searchParams }: { searchParams: Promise<Search> }) {
           pick="submit"
           send="label"
           type="text"
-          label="Chercher un joueur dans ce classement"
-          placeholder="Chercher un joueur dans ce classement"
+          label={t("searchLabel")}
+          placeholder={t("searchLabel")}
           className="flex-1"
           inputClassName="h-10 rounded-md border border-border bg-card px-3 text-base sm:text-sm"
         />
-        <button className="h-10 rounded-md bg-brand px-4 text-sm font-medium text-on-brand hover:bg-brand/90">Chercher</button>
+        <button className="h-10 rounded-md bg-brand px-4 text-sm font-medium text-on-brand hover:bg-brand/90">{t("search")}</button>
       </form>
       <p className="text-sm text-muted-foreground">
-        {LEADERBOARD_MODES.find((m) => m.id === mode)?.label ?? lb.name}
-        {lb.season ? ` · saison ${lb.season}` : ""} · {lb.total_count.toLocaleString("fr-FR")} joueurs
+        {(() => { const m = LEADERBOARD_MODES.find((x) => x.id === mode); return m ? modeOptionLabel(m, lang) : lb.name; })()}
+        {lb.season ? ` · ${t("season", { n: lb.season })}` : ""} · {t("players", { count: nf.format(lb.total_count) })}
       </p>
 
       {lb.players.length === 0 ? (
-        <p className="text-muted-foreground">Aucun joueur trouvé.</p>
+        <p className="text-muted-foreground">{t("noPlayer")}</p>
       ) : (
         <Card>
           <CardContent className="overflow-x-auto">
@@ -61,11 +70,11 @@ async function Board({ searchParams }: { searchParams: Promise<Search> }) {
               <TableHeader>
                 <TableRow>
                   <TableHead className="w-12 text-right">#</TableHead>
-                  <TableHead>Joueur</TableHead>
-                  <TableHead className="hidden sm:table-cell">Rang</TableHead>
+                  <TableHead>{t("player")}</TableHead>
+                  <TableHead className="hidden sm:table-cell">{t("rank")}</TableHead>
                   <TableHead className="text-right">Elo</TableHead>
-                  <TableHead className="hidden text-right sm:table-cell">Parties</TableHead>
-                  <TableHead className="text-right">Victoires</TableHead>
+                  <TableHead className="hidden text-right sm:table-cell">{t("games")}</TableHead>
+                  <TableHead className="text-right">{t("wins")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -78,10 +87,10 @@ async function Board({ searchParams }: { searchParams: Promise<Search> }) {
                       </Link>
                       {p.country && <span className="ml-2 text-xs text-muted-foreground uppercase">{p.country}</span>}
                     </TableCell>
-                    <TableCell className="hidden text-muted-foreground sm:table-cell">{rankLevelLabel(p.rank_level)}</TableCell>
+                    <TableCell className="hidden text-muted-foreground sm:table-cell">{rankLevelLabel(p.rank_level, lang)}</TableCell>
                     <TableCell className="text-right font-medium tabular-nums">{p.rating}</TableCell>
                     <TableCell className="hidden text-right tabular-nums sm:table-cell">{p.games_count}</TableCell>
-                    <TableCell className="text-right tabular-nums">{p.win_rate.toFixed(1).replace(".", ",")} %</TableCell>
+                    <TableCell className="text-right tabular-nums">{pct(p.win_rate, lang)}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -90,20 +99,20 @@ async function Board({ searchParams }: { searchParams: Promise<Search> }) {
         </Card>
       )}
 
-      <nav aria-label="Pages" className="flex items-center justify-between text-sm">
+      <nav aria-label={t("pages")} className="flex items-center justify-between text-sm">
         {page > 1 ? (
           <Link className="text-brand-text hover:underline" href={withParams(PATH, base, { page: String(page - 1) })}>
-            ← Précédents
+            {t("prev")}
           </Link>
         ) : (
           <span />
         )}
         <span className="text-muted-foreground">
-          Page {page} sur {pages.toLocaleString("fr-FR")}
+          {t("pageOf", { page, total: nf.format(pages) })}
         </span>
         {lb.next_page ? (
           <Link className="text-brand-text hover:underline" href={withParams(PATH, base, { page: String(page + 1) })}>
-            Suivants →
+            {t("next")}
           </Link>
         ) : (
           <span />
@@ -113,11 +122,12 @@ async function Board({ searchParams }: { searchParams: Promise<Search> }) {
   );
 }
 
-export default function LeaderboardPage({ searchParams }: PageProps<"/[locale]/aoe4/classements">) {
+export default async function LeaderboardPage({ searchParams }: PageProps<"/[locale]/aoe4/classements">) {
+  const t = await getTranslations("Aoe4Boards");
   return (
     <section className="space-y-5">
-      <h1 className="text-4xl font-semibold tracking-tight">Classements</h1>
-      <Suspense fallback={<p className="text-muted-foreground">Chargement du classement…</p>}>
+      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
+      <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
         <Board searchParams={searchParams as Promise<Search>} />
       </Suspense>
     </section>

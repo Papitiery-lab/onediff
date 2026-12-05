@@ -1,4 +1,5 @@
 import { Search } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DEFAULT_PLATFORM, PLATFORMS, type Platform } from "@/games/lol/riot/regions";
@@ -10,11 +11,12 @@ export function PlayerSearch({
   defaultId?: string;
   defaultPlatform?: Platform;
 }) {
+  const t = useTranslations("Lol");
   return (
     <form action="/lol/joueurs" className="flex flex-wrap gap-2" role="search">
       <select
         name="serveur"
-        aria-label="Serveur"
+        aria-label={t("server")}
         defaultValue={defaultPlatform}
         className="h-10 rounded-md border border-border bg-card px-3 text-base sm:text-sm"
       >
@@ -37,7 +39,7 @@ export function PlayerSearch({
         />
       </div>
       <Button type="submit" size="lg" className="h-10 rounded-lg bg-brand text-on-brand btn-press">
-        Chercher
+        {t("search")}
       </Button>
     </form>
   );

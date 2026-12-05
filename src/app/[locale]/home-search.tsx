@@ -3,6 +3,7 @@
 import { useRouter } from "@/i18n/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { Search } from "lucide-react";
+import { useTranslations } from "next-intl";
 import type { SearchHit } from "@/app/api/recherche/route";
 import { cn } from "@/lib/utils";
 
@@ -13,6 +14,7 @@ const GAME_MARK: Record<SearchHit["game"], { short: string; name: string; color:
 
 /** One search for every game: type a name, pick the profile and its game. */
 export function HomeSearch() {
+  const t = useTranslations("HomeSearch");
   const router = useRouter();
   const id = useId();
   const [q, setQ] = useState("");
@@ -80,8 +82,8 @@ export function HomeSearch() {
             setActive((a) => Math.max(a - 1, -1));
           } else if (e.key === "Escape") setOpen(false);
         }}
-        placeholder="Un pseudo, dans tous les jeux"
-        aria-label="Chercher un joueur"
+        placeholder={t("placeholder")}
+        aria-label={t("label")}
         role="combobox"
         aria-expanded={shown}
         aria-controls={id}
@@ -92,9 +94,9 @@ export function HomeSearch() {
       {shown && (
         <ul id={id} role="listbox" className="absolute inset-x-0 top-full z-30 mt-2.5 overflow-hidden rounded-[14px] border border-info/25 bg-info-surface p-1.5 shadow-[0_24px_60px_rgb(0_0_0/0.3)]">
           {loadedFor !== q.trim() ? (
-            <li className="px-4 py-3 text-sm text-muted-foreground">Recherche…</li>
+            <li className="px-4 py-3 text-sm text-muted-foreground">{t("loading")}</li>
           ) : hits.length === 0 ? (
-            <li className="px-4 py-3 text-sm text-muted-foreground">Aucun profil trouvé.</li>
+            <li className="px-4 py-3 text-sm text-muted-foreground">{t("empty")}</li>
           ) : (
             hits.map((h, i) => {
               const g = GAME_MARK[h.game];

@@ -2,6 +2,8 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { HomeSearch } from "./home-search";
 import { cn } from "@/lib/utils";
+import { getTranslations } from "next-intl/server";
+import { useTranslations } from "next-intl";
 
 type Game = {
   name: string;
@@ -33,6 +35,7 @@ const ACCOUNTS = [
 ];
 
 function Tile({ g }: { g: Game }) {
+  const t = useTranslations("Home");
   const body = (
     <>
       {g.art ? (
@@ -59,7 +62,7 @@ function Tile({ g }: { g: Game }) {
           g.href ? "bg-brand text-on-brand" : "bg-[#0a080e]/70 text-[#c9b498]",
         )}
       >
-        {g.href ? "Ouvert" : "Bientôt"}
+        {g.href ? t("open") : t("soon")}
       </span>
       <span className="relative text-[26px] font-bold tracking-tight">{g.name}</span>
     </>
@@ -81,7 +84,8 @@ function Tile({ g }: { g: Game }) {
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const t = await getTranslations("Home");
   return (
     <>
       <span data-home hidden />
@@ -92,26 +96,26 @@ export default function Home() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/1diff-logo-nuit.svg" alt="1DIFF" width={180} height={101} className="hidden h-auto w-[180px] dark:block" />
         </h1>
-        <p className="mb-7 text-base text-muted-foreground">Tu veux progresser&nbsp;? On te montre comment.</p>
+        <p className="mb-7 text-base text-muted-foreground">{t("tagline")}</p>
         <div className="w-full text-left">
           <HomeSearch />
         </div>
       </div>
 
-      <section aria-label="Jeux" className="relative left-1/2 mt-24 grid w-[min(1180px,94vw)] -translate-x-1/2 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section aria-label={t("games")} className="relative left-1/2 mt-24 grid w-[min(1180px,94vw)] -translate-x-1/2 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {GAMES.map((g) => (
           <Tile key={g.name} g={g} />
         ))}
       </section>
 
       <div className="relative left-1/2 mt-7 flex w-[min(1180px,94vw)] -translate-x-1/2 flex-wrap items-center gap-3.5 rounded-2xl border border-info/25 bg-info-surface px-[22px] py-[18px]">
-        <p className="mr-auto text-[17px] font-bold">Relie tes comptes une fois, on retrouve tes parties partout.</p>
+        <p className="mr-auto text-[17px] font-bold">{t("accounts")}</p>
         {ACCOUNTS.map((a) => {
           const inner = (
             <>
               <i aria-hidden className="size-3 rounded-[3px]" style={{ background: a.color }} />
               {a.name}
-              {!a.href && <span className="text-xs font-medium text-muted-foreground">Bientôt</span>}
+              {!a.href && <span className="text-xs font-medium text-muted-foreground">{t("soon")}</span>}
             </>
           );
           const cls = "flex items-center gap-2.5 rounded-[10px] border border-border px-3.5 py-2.5 text-sm font-semibold";

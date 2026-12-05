@@ -9,36 +9,26 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { hasDatabase } from "@/core/db";
 import { AccountWithDb } from "./account-db";
 import { addManualAccount, removeLinkedAccount, signOut } from "./actions";
+import type { Messages } from "next-intl";
+import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 
-export const metadata = { title: "Mon compte" };
+export async function generateMetadata() {
+  const t = await getTranslations("Account");
+  return { title: t("title") };
+}
 
 type Search = { ajout?: string; erreur?: string };
 
-const NOTICES: Record<string, { ok: boolean; text: string }> = {
-  "ajout:steam": { ok: true, text: "Compte Steam relié, avec son profil aoe4world." },
-  "ajout:steam-sans-profil": {
-    ok: false,
-    text: "Compte Steam relié, mais aoe4world ne lui connaît aucun profil Age of Empires IV. Ajoute le profil à la main ci-dessous s'il existe.",
-  },
-  "ajout:manuel": { ok: true, text: "Profil ajouté. Il reste marqué « non vérifié »." },
-  "erreur:config": { ok: false, text: "La connexion n'est pas encore activée sur ce site." },
-  "erreur:session": { ok: false, text: "La connexion a expiré. Recommence depuis cette page." },
-  "erreur:annule": { ok: false, text: "Connexion Steam annulée." },
-  "erreur:steam": { ok: false, text: "Steam n'a pas confirmé la connexion. Réessaie." },
-  "ajout:connexion": { ok: true, text: "Tu es connecté à ton compte 1DIFF." },
-  "ajout:discord": { ok: true, text: "Discord ajouté : il ouvre maintenant ce compte." },
-  "ajout:email": { ok: true, text: "E-mail ajouté : il ouvre maintenant ce compte." },
-  "ajout:favori": { ok: true, text: "Joueur ajouté à tes favoris." },
-  "ajout:email-envoye": { ok: true, text: "Lien envoyé. Ouvre l'e-mail sur cet appareil : le lien marche 15 minutes, une seule fois." },
-  "erreur:deja-relie": { ok: false, text: "Ce compte est déjà relié à un autre compte 1DIFF. Déconnecte-toi puis connecte-toi avec lui." },
-  "erreur:derniere-methode": { ok: false, text: "Garde au moins une façon de te connecter." },
-  "erreur:discord": { ok: false, text: "Discord n'a pas confirmé la connexion. Réessaie." },
-  "erreur:lien": { ok: false, text: "Ce lien a expiré ou a déjà servi. Demande-en un nouveau." },
-  "erreur:email": { ok: false, text: "Cette adresse e-mail ne semble pas valide." },
-  "erreur:envoi": { ok: false, text: "L'e-mail n'est pas parti. Réessaie dans un instant." },
-  "erreur:connexion": { ok: false, text: "Connecte-toi d'abord." },
-  "erreur:profil": { ok: false, text: "Profil aoe4world introuvable. Colle le lien de ton profil ou son numéro." },
-};
+type NoticeKey = keyof Messages["Account"]["notices"];
+
+/** Messages after a sign-in step (?ajout=… or ?erreur=…). All "ajout" are good news except a Steam account without AoE IV. */
+async function accountNotice(sp: Search): Promise<{ ok: boolean; text: string } | undefined> {
+  const key = sp.ajout ? `ajout:${sp.ajout}` : sp.erreur ? `erreur:${sp.erreur}` : undefined;
+  const t = await getTranslations("Account.notices");
+  if (!key || !t.has(key as NoticeKey)) return undefined;
+  return { ok: key.startsWith("ajout:") && key !== "ajout:steam-sans-profil", text: t(key as NoticeKey) };
+}
 
 function SteamButton({ label }: { label: string }) {
   return (
@@ -52,6 +42,7 @@ function SteamButton({ label }: { label: string }) {
 }
 
 function ManualForm() {
+  const t = useTranslations("Account");
   return (
     <form action={addManualAccount} className="flex max-w-xl flex-wrap gap-2 pt-2">
       <Autocomplete
@@ -60,19 +51,20 @@ function ManualForm() {
         pick="submit"
         firstOnEnter
         type="text"
-        label="Pseudo, lien ou numéro du profil aoe4world"
-        placeholder="Profil Xbox ou autre : pseudo, lien ou numéro aoe4world"
+        label={t("manualLabel")}
+        placeholder={t("manualPlaceholder")}
         className="min-w-0 flex-1"
         inputClassName="h-10 rounded-md border border-border bg-card px-3 text-base sm:text-sm"
       />
-      <button className="h-10 rounded-md border border-border px-4 text-sm hover:bg-muted">Ajouter</button>
+      <button className="h-10 rounded-md border border-border px-4 text-sm hover:bg-muted">{t("add")}</button>
     </form>
   );
 }
 
 async function Account({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
-  const notice = sp.ajout ? NOTICES[`ajout:${sp.ajout}`] : sp.erreur ? NOTICES[`erreur:${sp.erreur}`] : undefined;
+  const notice = await accountNotice(sp);
+  const t = await getTranslations("Account");
   if (hasDatabase()) {
     return (
       <>
@@ -98,23 +90,19 @@ async function Account({ searchParams }: { searchParams: Promise<Search> }) {
       )}
 
       {!secret() ? (
-        <p className="text-muted-foreground">La connexion arrive bientôt sur ce site.</p>
+        <p className="text-muted-foreground">{t("soon")}</p>
       ) : empty ? (
         <section className="max-w-xl space-y-4">
-          <p className="text-muted-foreground">
-            Connecte-toi avec Steam : le site retrouve ton profil Age of Empires IV tout seul. Tu pourras ensuite relier
-            d&apos;autres comptes Steam, ou un profil Xbox à la main. Steam nous donne seulement l&apos;identifiant de ton
-            compte, jamais ton mot de passe.
-          </p>
-          <SteamButton label="Se connecter avec Steam" />
-          <p className="pt-2 text-sm text-muted-foreground">Tu joues sur Xbox ? Ajoute ton profil aoe4world :</p>
+          <p className="text-muted-foreground">{t("steamIntro")}</p>
+          <SteamButton label={t("steamSignIn")} />
+          <p className="pt-2 text-sm text-muted-foreground">{t("xboxHint")}</p>
           <ManualForm />
         </section>
       ) : (
         <>
           <Card>
             <CardHeader>
-              <CardTitle>Mes comptes de jeu</CardTitle>
+              <CardTitle>{t("myGameAccounts")}</CardTitle>
             </CardHeader>
             <CardContent className="divide-y divide-border">
               {session.steam.map((a) => (
@@ -134,13 +122,13 @@ async function Account({ searchParams }: { searchParams: Promise<Search> }) {
                       <span className="font-medium">{a.name}</span>
                     )}
                     <span className="flex items-center gap-1 text-xs text-success">
-                      <BadgeCheck className="size-3.5" /> Vérifié par Steam
-                      {!a.profileId && <span className="text-muted-foreground"> · aucun profil AoE IV</span>}
+                      <BadgeCheck className="size-3.5" /> {t("verifiedSteam")}
+                      {!a.profileId && <span className="text-muted-foreground">{t("noAoe4")}</span>}
                     </span>
                   </div>
                   <form action={removeLinkedAccount}>
                     <input type="hidden" name="steamId" value={a.steamId} />
-                    <RemoveButton label={`Retirer ${a.name}`} done={`${a.name} retiré`} />
+                    <RemoveButton label={t("remove", { name: a.name })} done={t("removed", { name: a.name })} />
                   </form>
                 </div>
               ))}
@@ -152,12 +140,12 @@ async function Account({ searchParams }: { searchParams: Promise<Search> }) {
                       {m.name}
                     </Link>
                     <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                      <CircleHelp className="size-3.5" /> Non vérifié (ajouté à la main)
+                      <CircleHelp className="size-3.5" /> {t("unverified")}
                     </span>
                   </div>
                   <form action={removeLinkedAccount}>
                     <input type="hidden" name="profileId" value={m.profileId} />
-                    <RemoveButton label={`Retirer ${m.name}`} done={`${m.name} retiré`} />
+                    <RemoveButton label={t("remove", { name: m.name })} done={t("removed", { name: m.name })} />
                   </form>
                 </div>
               ))}
@@ -166,23 +154,20 @@ async function Account({ searchParams }: { searchParams: Promise<Search> }) {
 
           {ids.length > 0 && (
             <Link href={`/aoe4/comptes?ids=${ids.join(",")}`} className="inline-flex items-center gap-1 text-brand-text hover:underline">
-              Voir mes statistiques cumulées <ArrowRight className="size-4" />
+              {t("cumulatedStats")} <ArrowRight className="size-4" />
             </Link>
           )}
 
           <section className="space-y-3">
-            <h2 className="text-lg font-semibold">Ajouter un compte</h2>
-            <p className="max-w-xl text-sm text-muted-foreground">
-              Pour un autre compte Steam, déconnecte-toi d&apos;abord de Steam sur la page qui s&apos;ouvre, puis connecte-toi
-              avec l&apos;autre compte.
-            </p>
-            <SteamButton label="Relier un autre compte Steam" />
+            <h2 className="text-lg font-semibold">{t("addAccount")}</h2>
+            <p className="max-w-xl text-sm text-muted-foreground">{t("otherSteamHint")}</p>
+            <SteamButton label={t("linkOtherSteam")} />
             <ManualForm />
           </section>
 
           <form action={signOut}>
             <button className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
-              <LogOut className="size-4" /> Se déconnecter et oublier ces comptes sur ce navigateur
+              <LogOut className="size-4" /> {t("signOutForget")}
             </button>
           </form>
         </>
@@ -191,11 +176,12 @@ async function Account({ searchParams }: { searchParams: Promise<Search> }) {
   );
 }
 
-export default function AccountPage({ searchParams }: PageProps<"/[locale]/compte">) {
+export default async function AccountPage({ searchParams }: PageProps<"/[locale]/compte">) {
+  const t = await getTranslations("Account");
   return (
     <section className="space-y-6">
-      <h1 className="text-4xl font-semibold tracking-tight">Mon compte</h1>
-      <Suspense fallback={<p className="text-muted-foreground">Chargement…</p>}>
+      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
+      <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
         <Account searchParams={searchParams as Promise<Search>} />
       </Suspense>
     </section>

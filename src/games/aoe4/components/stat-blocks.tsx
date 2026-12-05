@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
 /** A flat block of the statistics tab. */
@@ -29,15 +30,17 @@ export function WinSegments({ rate }: { rate: number }) {
 
 /** One line of a tally: name, win rate, segments, then games and wins. */
 export function WinRow({ name, rate, games, wins }: { name: ReactNode; rate: number; games: number; wins: number }) {
+  const t = useTranslations("Aoe4Stats");
+  const en = useLocale() === "en";
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex justify-between gap-3 text-sm">
         <span className="min-w-0 truncate">{name}</span>
-        <span className="score tabular-nums">{rate} %</span>
+        <span className="score tabular-nums">{en ? `${rate}%` : `${rate} %`}</span>
       </div>
       <WinSegments rate={rate} />
       <span className="text-xs text-muted-foreground">
-        {games} partie{games > 1 ? "s" : ""} · {wins} victoire{wins > 1 ? "s" : ""}
+        {t("games", { count: games })} · {t("winsCount", { count: wins })}
       </span>
     </div>
   );

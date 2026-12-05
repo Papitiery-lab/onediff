@@ -1,4 +1,5 @@
-// French labels for aoe4world identifiers. Unknown ids fall back to a readable form.
+// French and English labels for aoe4world identifiers. Unknown ids fall back to a readable form.
+import type { Lang } from "@/i18n/format";
 
 const CIVS: Record<string, string> = {
   abbasid_dynasty: "Abbassides",
@@ -28,6 +29,52 @@ const CIVS: Record<string, string> = {
   zhu_xis_legacy: "Héritage de Zhu Xi",
 };
 
+// Official English names of the civilizations.
+const CIVS_EN: Record<string, string> = {
+  abbasid_dynasty: "Abbasid Dynasty",
+  ayyubids: "Ayyubids",
+  byzantines: "Byzantines",
+  chinese: "Chinese",
+  delhi_sultanate: "Delhi Sultanate",
+  english: "English",
+  french: "French",
+  golden_horde: "Golden Horde",
+  holy_roman_empire: "Holy Roman Empire",
+  house_of_lancaster: "House of Lancaster",
+  japanese: "Japanese",
+  jin_dynasty: "Jin Dynasty",
+  jeanne_darc: "Jeanne d'Arc",
+  knights_templar: "Knights Templar",
+  macedonian_dynasty: "Macedonian Dynasty",
+  malians: "Malians",
+  mongols: "Mongols",
+  order_of_the_dragon: "Order of the Dragon",
+  ottomans: "Ottomans",
+  rus: "Rus",
+  scots: "Scots",
+  sengoku_daimyo: "Sengoku Daimyo",
+  tughlaq_dynasty: "Tughlaq Dynasty",
+  vikings: "Vikings",
+  zhu_xis_legacy: "Zhu Xi's Legacy",
+};
+
+const MODES_EN: Record<string, string> = {
+  rm_solo: "Ranked 1v1",
+  rm_1v1: "Ranked 1v1",
+  rm_team: "Ranked team",
+  rm_1v1_elo: "Ranked 1v1 (Elo)",
+  rm_2v2_elo: "Ranked 2v2 (Elo)",
+  rm_3v3_elo: "Ranked 3v3 (Elo)",
+  rm_4v4_elo: "Ranked 4v4 (Elo)",
+  qm_1v1: "Quick match 1v1",
+  qm_2v2: "Quick match 2v2",
+  qm_3v3: "Quick match 3v3",
+  qm_4v4: "Quick match 4v4",
+  rm_2v2: "Ranked 2v2",
+  rm_3v3: "Ranked 3v3",
+  rm_4v4: "Ranked 4v4",
+};
+
 const MODES: Record<string, string> = {
   rm_solo: "Classé 1v1",
   rm_1v1: "Classé 1v1",
@@ -53,13 +100,14 @@ function humanize(id: string): string {
 /** Every civilization aoe4world knows (variants included), in aoe4world ids. */
 export const CIV_IDS = Object.keys(CIVS);
 
-export const civLabel = (id: string) => CIVS[id] ?? humanize(id);
-export const modeLabel = (id: string) => MODES[id] ?? humanize(id);
+export const civLabel = (id: string, lang: Lang = "fr") => (lang === "en" ? CIVS_EN : CIVS)[id] ?? humanize(id);
+export const modeLabel = (id: string, lang: Lang = "fr") => (lang === "en" ? MODES_EN : MODES)[id] ?? humanize(id);
 
-export function formatTime(seconds: number): string {
+/** Game length: "12 min 05" in French, "12:05" in English. */
+export function formatTime(seconds: number, lang: Lang = "fr"): string {
   const m = Math.floor(seconds / 60);
   const s = Math.round(seconds % 60);
-  return `${m} min ${s.toString().padStart(2, "0")}`;
+  return lang === "en" ? `${m}:${s.toString().padStart(2, "0")}` : `${m} min ${s.toString().padStart(2, "0")}`;
 }
 
 const WIN_REASONS: Record<string, string> = {
@@ -71,7 +119,16 @@ const WIN_REASONS: Record<string, string> = {
   Culture: "culture",
 };
 
-export const winReasonLabel = (id: string) => WIN_REASONS[id] ?? id;
+const WIN_REASONS_EN: Record<string, string> = {
+  Surrender: "surrender",
+  Conquest: "conquest",
+  Wonder: "wonder",
+  Religious: "religious victory",
+  Sacred: "sacred sites",
+  Culture: "culture",
+};
+
+export const winReasonLabel = (id: string, lang: Lang = "fr") => (lang === "en" ? WIN_REASONS_EN : WIN_REASONS)[id] ?? id;
 
 /**
  * Display order of modes, the same everywhere: solo ladder, team ladder, then ranked

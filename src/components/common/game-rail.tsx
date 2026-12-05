@@ -3,6 +3,7 @@
 import { Link } from "@/i18n/navigation";
 import { usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 const RAIL = [
   { href: "/aoe4", short: "IV", name: "Age of Empires IV", color: "bg-game-aoe4 text-[#120904]" },
@@ -18,10 +19,11 @@ const SOON = [
 /** The games, in a rail on the left of wide screens: you enter 1DIFF through a game. */
 export function GameRail() {
   const path = usePathname();
+  const t = useTranslations("Nav");
   // The home page has only the search and the games.
   if (path === "/") return null;
   return (
-    <nav aria-label="Jeux" className="fixed top-24 left-4 z-20 hidden flex-col items-center gap-3 xl:flex">
+    <nav aria-label={t("games")} className="fixed top-24 left-4 z-20 hidden flex-col items-center gap-3 xl:flex">
       {RAIL.map((g) => {
         const active = path === g.href || path.startsWith(`${g.href}/`);
         return (
@@ -45,7 +47,7 @@ export function GameRail() {
       {SOON.map((g) => (
         <span
           key={g.short}
-          title={`${g.name} : bientôt`}
+          title={t("soon", { game: g.name })}
           className="grid size-11 place-items-center rounded-xl border border-dashed border-border font-mono text-[10px] text-muted-foreground"
         >
           {g.short}
