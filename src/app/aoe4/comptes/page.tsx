@@ -168,13 +168,13 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
         <Card size="sm">
           <CardHeader>
             <p className="text-xs text-muted-foreground">Parties, tous modes</p>
-            <CardTitle className="text-3xl font-semibold tabular-nums">{allGames.toLocaleString("fr-FR")}</CardTitle>
+            <CardTitle className="score text-3xl tabular-nums">{allGames.toLocaleString("fr-FR")}</CardTitle>
           </CardHeader>
         </Card>
         <Card size="sm">
           <CardHeader>
             <p className="text-xs text-muted-foreground">Taux de victoire</p>
-            <CardTitle className="text-3xl font-semibold tabular-nums">{allGames ? ((100 * allWins) / allGames).toFixed(1).replace(".", ",") : "—"} %</CardTitle>
+            <CardTitle className="score text-3xl tabular-nums">{allGames ? ((100 * allWins) / allGames).toFixed(1).replace(".", ",") : "—"} %</CardTitle>
           </CardHeader>
         </Card>
         <Card size="sm">

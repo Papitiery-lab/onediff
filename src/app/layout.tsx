@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { Silkscreen, Space_Grotesk } from "next/font/google";
+import { Silkscreen } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { ThemeToggle, themeScript } from "@/components/common/theme-toggle";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], weight: ["700"], variable: "--font-space-grotesk" });
 const silkscreen = Silkscreen({ subsets: ["latin"], weight: ["700"], variable: "--font-silkscreen" });
 
 export const metadata: Metadata = {
@@ -20,13 +19,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="fr"
       suppressHydrationWarning
-      className={cn("h-full antialiased", GeistSans.variable, GeistMono.variable, spaceGrotesk.variable, silkscreen.variable)}
+      className={cn("h-full antialiased", GeistSans.variable, GeistMono.variable, silkscreen.variable)}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
-        <header className="sticky top-0 z-10 border-b border-border/60 bg-background/70 backdrop-blur">
+        <header className="stripes-below sticky top-0 z-10 mb-3 bg-background/90 backdrop-blur">
           <nav className="mx-auto flex max-w-5xl items-center gap-4 px-4 py-2 sm:gap-6">
             <Link href="/" aria-label="1DIFF, accueil" className="shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -45,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </nav>
         </header>
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10">{children}</main>
-        <footer className="border-t border-border/60 px-4 py-6 text-center text-xs text-muted-foreground">
+        <footer className="stripes-above mt-3 px-4 py-6 text-center text-xs text-muted-foreground">
           <p>
             Parties, classements et données de jeu :{" "}
             <a className="underline underline-offset-2" href="https://aoe4world.com">

@@ -43,8 +43,8 @@ async function factsFor(games: AccountGame[], limit: number): Promise<FactsById>
 
 function Bar({ value, max, tone = "bg-brand" }: { value: number; max: number; tone?: string }) {
   return (
-    <div className="h-2 w-full overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={max}>
-      <div className={`h-full rounded-full ${tone}`} style={{ width: `${Math.round((100 * value) / Math.max(1, max))}%` }} />
+    <div className="h-2 w-full overflow-hidden bg-muted" role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={max}>
+      <div className={`h-full ${tone}`} style={{ width: `${Math.round((100 * value) / Math.max(1, max))}%` }} />
     </div>
   );
 }
@@ -118,7 +118,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
         ]}
       />
 
-      <p className="rounded-lg border border-foreground px-4 py-3 text-sm font-medium">{coachLine(a, s, goals)}</p>
+      <p className="shadow-stack mb-6 border-2 border-foreground bg-card px-4 py-3 text-sm font-medium">{coachLine(a, s, goals)}</p>
 
       <section className="grid gap-3 sm:grid-cols-4">
         {[
@@ -130,7 +130,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
           <Card key={c.label} size="sm">
             <CardHeader>
               <p className="text-xs text-muted-foreground">{c.label}</p>
-              <CardTitle className="text-xl font-semibold tabular-nums">{c.value}</CardTitle>
+              <CardTitle className="score text-xl tabular-nums">{c.value}</CardTitle>
               {c.hint && <p className="text-xs text-muted-foreground">{c.hint}</p>}
             </CardHeader>
           </Card>
@@ -138,7 +138,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
       </section>
 
       <section className="space-y-3">
-        <h2 className="flex items-center gap-2 text-lg font-semibold">
+        <h2 className="no-pixel flex items-center gap-2 text-lg font-semibold">
           <Target className="size-5 text-brand-text" /> Objectifs de la semaine
         </h2>
         <p className="text-sm text-muted-foreground">

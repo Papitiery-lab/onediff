@@ -86,7 +86,7 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
         <Link href={`/aoe4/builds?civ=${b.civ ?? ""}`} className="text-sm text-muted-foreground hover:text-foreground">
           ← Builds {civCodeLabel(b.civ)}
         </Link>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{b.title}</h1>
+        <h1 className="h1-sm">{b.title}</h1>
         <p className="text-sm text-muted-foreground">
           {[civCodeLabel(b.civ), strategyLabel(b.strategy), mapLabel(b.map), b.season?.replace(/^Season/i, "Saison"), b.author && `par ${b.author}`]
             .filter(Boolean)
@@ -110,7 +110,7 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
           {timings.map(([label, v]) => (
             <div key={label} className="flex-1 px-5 py-4">
               <dt className="text-xs text-muted-foreground">{label}</dt>
-              <dd className="text-2xl font-semibold tabular-nums">
+              <dd className="score text-2xl tabular-nums">
                 {formatSeconds(v.t)}
                 {v.e && <span className="ml-1 text-xs font-normal text-muted-foreground">estimé</span>}
               </dd>
