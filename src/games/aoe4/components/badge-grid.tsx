@@ -32,6 +32,7 @@ export function BadgeGrid({ badges, icons }: { badges: GridBadge[]; icons: Recor
                   <div className="h-full bg-brand" style={{ width: `${Math.round(b.progress * 100)}%` }} />
                 </div>
               )}
+              {!b.earned && <p className="text-xs text-muted-foreground">{b.detail}</p>}
             </div>
           </li>
         );
