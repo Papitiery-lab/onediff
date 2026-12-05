@@ -9,6 +9,7 @@ import { ThemeToggle, themeScript } from "@/components/common/theme-toggle";
 import { GameMenu } from "@/components/common/game-menu";
 import { GameRail } from "@/components/common/game-rail";
 import { Toaster } from "@/components/common/toaster";
+import { Autocomplete } from "@/components/common/autocomplete";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -37,12 +38,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Link>
             <GameMenu />
             <form action="/aoe4/encyclopedie/recherche" role="search" className="ml-auto hidden lg:block">
-              <input
-                type="search"
-                name="q"
-                aria-label="Chercher une civ, une unité, un bâtiment ou une techno"
+              <Autocomplete
+                source="encyclopedie"
+                label="Chercher une civ, une unité, un bâtiment ou une techno"
                 placeholder="Civ, unité, bâtiment, techno…"
-                className="h-9 w-52 lg:w-60 rounded-xl border border-border bg-card px-3 text-sm"
+                className="w-52 lg:w-60"
+                listClassName="right-auto w-[26rem]"
+                inputClassName="h-9 rounded-xl border border-border bg-card px-3 text-sm"
               />
             </form>
             <Suspense fallback={<SignInLink />}>

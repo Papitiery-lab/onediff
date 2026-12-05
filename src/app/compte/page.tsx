@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowRight, BadgeCheck, CircleHelp, LogOut, Plus } from "lucide-react";
 import { RemoveButton } from "@/components/common/remove-button";
+import { Autocomplete } from "@/components/common/autocomplete";
 import { readSession } from "@/core/auth/cookies";
 import { profileIds, secret } from "@/core/auth/session";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -53,12 +54,16 @@ function SteamButton({ label }: { label: string }) {
 function ManualForm() {
   return (
     <form action={addManualAccount} className="flex max-w-xl flex-wrap gap-2 pt-2">
-      <input
+      <Autocomplete
+        source="joueurs-aoe4"
         name="profil"
-        required
-        aria-label="Lien ou numéro du profil aoe4world"
-        placeholder="Profil Xbox ou autre : lien ou numéro aoe4world"
-        className="h-10 min-w-0 flex-1 rounded-md border border-border bg-card px-3 text-base sm:text-sm"
+        pick="submit"
+        firstOnEnter
+        type="text"
+        label="Pseudo, lien ou numéro du profil aoe4world"
+        placeholder="Profil Xbox ou autre : pseudo, lien ou numéro aoe4world"
+        className="min-w-0 flex-1"
+        inputClassName="h-10 rounded-md border border-border bg-card px-3 text-base sm:text-sm"
       />
       <button className="h-10 rounded-md border border-border px-4 text-sm hover:bg-muted">Ajouter</button>
     </form>

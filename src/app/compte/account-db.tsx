@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, CircleHelp, LogOut, Star } from "lucide-react";
 import { RemoveButton } from "@/components/common/remove-button";
+import { Autocomplete } from "@/components/common/autocomplete";
 import { currentAccount } from "@/core/account/current";
 import type { GameAccount, Provider } from "@/core/account/store";
 import { discordConfigured } from "@/core/auth/discord";
@@ -73,12 +74,16 @@ function AddProfile({ type, placeholder }: { type: "mien" | "favori"; placeholde
   return (
     <form action={addManualAccount} className="flex max-w-xl flex-wrap gap-2 pt-2">
       <input type="hidden" name="type" value={type} />
-      <input
+      <Autocomplete
+        source="joueurs-aoe4"
         name="profil"
-        required
-        aria-label={placeholder}
+        pick="submit"
+        firstOnEnter
+        type="text"
+        label={placeholder}
         placeholder={placeholder}
-        className="h-10 min-w-0 flex-1 rounded-xl border border-border bg-card px-3 text-base sm:text-sm"
+        className="min-w-0 flex-1"
+        inputClassName="h-10 rounded-xl border border-border bg-card px-3 text-base sm:text-sm"
       />
       <button className="h-10 border border-border px-4 text-sm hover:bg-muted">Ajouter</button>
     </form>
@@ -123,7 +128,7 @@ export async function AccountWithDb() {
             </Link>
           </p>
         )}
-        <AddProfile type="mien" placeholder="Profil Xbox ou autre : lien ou numéro aoe4world" />
+        <AddProfile type="mien" placeholder="Profil Xbox ou autre : pseudo, lien ou numéro aoe4world" />
       </section>
 
       <section className="space-y-3">
@@ -135,7 +140,7 @@ export async function AccountWithDb() {
         ) : (
           <div className="divide-y divide-border border-y border-border">{a.favorites.map((g) => <AccountRow key={g.profileId} a={g} />)}</div>
         )}
-        <AddProfile type="favori" placeholder="Joueur à suivre : lien ou numéro aoe4world" />
+        <AddProfile type="favori" placeholder="Joueur à suivre : pseudo, lien ou numéro aoe4world" />
       </section>
 
       <section className="space-y-3">

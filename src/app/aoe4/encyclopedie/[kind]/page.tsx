@@ -1,3 +1,4 @@
+import { Autocomplete } from "@/components/common/autocomplete";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -53,13 +54,13 @@ async function List({ kind, searchParams }: { kind: Kind; searchParams: Promise<
       />
       <form action={path} className="flex flex-wrap items-center gap-2" role="search">
         {civ && <input type="hidden" name="civ" value={civ} />}
-        <input
-          type="search"
-          name="q"
+        <Autocomplete
+          source={kind}
           defaultValue={q}
-          aria-label="Filtrer par nom"
+          label="Filtrer par nom"
           placeholder="Filtrer par nom, en français ou en anglais"
-          className="h-10 min-w-0 flex-1 rounded-xl border border-border bg-card px-3 text-base sm:max-w-xs sm:text-sm"
+          className="min-w-0 flex-1 sm:max-w-xs"
+          inputClassName="h-10 rounded-xl border border-border bg-card px-3 text-base sm:text-sm"
         />
         <button className="h-10 border border-border px-4 text-sm hover:bg-muted">Filtrer</button>
         <span className="text-sm text-muted-foreground">

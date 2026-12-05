@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { CIV_GUIDE } from "@/games/aoe4/data/civ-guide";
+import { fuzzyRank, matchScore } from "@/lib/fuzzy";
 import { fold, getCatalog, getTechnologies, type CatalogItem } from "@/games/aoe4/data/encyclopedia";
 import { EncyclopediaSearch } from "@/games/aoe4/components/encyclopedia-search";
 import { CivMarks } from "@/games/aoe4/components/civ-marks";
@@ -14,18 +15,9 @@ const LIMIT = 24;
 
 type Hit = { href: string; label: string; icon?: string; civs?: string[]; sub?: string };
 
-/** Exact names first, then names that start with the query, then the rest. */
+/** Exact names first, then names that start with the query, then the rest, then near misses (typos). */
 function rank(items: CatalogItem[], q: string): CatalogItem[] {
-  const score = (i: CatalogItem) => {
-    const names = [fold(i.fr), fold(i.en)];
-    if (names.includes(q)) return 0;
-    if (names.some((n) => n.startsWith(q))) return 1;
-    if (names.some((n) => n.split(/[\s'-]+/).some((w) => w.startsWith(q)))) return 2;
-    return 3;
-  };
-  return items
-    .filter((i) => fold(`${i.fr} ${i.en}`).includes(q))
-    .sort((a, b) => score(a) - score(b) || a.fr.localeCompare(b.fr, "fr"));
+  return fuzzyRank(q, items, (i) => [i.fr, i.en], (i) => i.fr, Infinity);
 }
 
 async function Results({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
@@ -35,7 +27,7 @@ async function Results({ searchParams }: { searchParams: Promise<{ q?: string }>
   const [units, buildings, techs] = await Promise.all([getCatalog("unites"), getCatalog("batiments"), getTechnologies()]);
 
   const civs: Hit[] = Object.entries(CIV_GUIDE)
-    .filter(([slug, g]) => fold(`${civLabel(slug)} ${slug.replace(/_/g, " ")} ${g.keywords.join(" ")}`).includes(q))
+    .filter(([slug, g]) => matchScore(q, [civLabel(slug), slug.replace(/_/g, " "), ...g.keywords]) !== null)
     .map(([slug, g]) => ({ href: `${ROOT}/civilisations/${slug}`, label: civLabel(slug), sub: g.keywords.join(", ") }));
   const toHits = (kind: string, list: CatalogItem[]): Hit[] =>
     list.map((i) => ({ href: `${ROOT}/${kind}/${i.id}`, label: i.fr, icon: i.icon, civs: i.civs, sub: i.fr !== i.en ? i.en : undefined }));
