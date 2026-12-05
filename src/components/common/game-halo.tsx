@@ -1,7 +1,11 @@
+import { soonGameAt } from "@/games/soon/catalog";
+
 /** The glow of the game's colour behind a page title: gold for AoE IV, blue for LoL, the brand orange elsewhere. */
 export function haloColor(path: string) {
   if (path.startsWith("/lol")) return "rgb(42 167 201 / 0.45)";
   if (path.startsWith("/aoe4")) return "rgb(227 162 26 / 0.3)";
+  const soon = soonGameAt(path);
+  if (soon) return `${soon.glow}59`;
   return "rgb(255 143 31 / 0.24)";
 }
 

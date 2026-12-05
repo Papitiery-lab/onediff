@@ -833,5 +833,43 @@
     "loading": "Chargement de tes parties…",
     "solo": "Solo",
     "team": "Équipe"
+  },
+  "SoonGame": {
+    "badge": "Bientôt",
+    "soon": "Bientôt",
+    "tabSoon": "Bientôt",
+    "coming": "Ce qui arrive",
+    "meanwhile": "En attendant, <aoe4>Age of Empires IV</aoe4> et <lol>League of Legends</lol> sont déjà ouverts.",
+    "games": {
+      "tft": "Les compos qui montent, les augments à prendre et tes parties décortiquées pour grimper.",
+      "wow": "Retail et WoW Forever : classes, Mythique+, PvP et ta progression au même endroit.",
+      "cs2": "Cartes, utilitaires et tes matchs décortiqués pour viser plus haut.",
+      "valorant": "Agents, compos par carte et e-sport : tout pour passer au rang suivant.",
+      "sc2": "Build orders par matchup, ladder et grands tournois pour progresser race par race.",
+      "pokemon-champions": "Tier list, équipes de la méta, combats classés et circuit VGC pour monter ton équipe.",
+      "hots": "Héros, builds de talents et analyse de tes replays pour gagner plus de parties."
+    },
+    "sections": {
+      "tierList": {
+        "title": "Tier list et méta",
+        "text": "Ce qui marche en ce moment, patch après patch."
+      },
+      "guides": {
+        "title": "Guides",
+        "text": "Les bases et les plans de jeu des meilleurs joueurs."
+      },
+      "players": {
+        "title": "Joueurs et parties",
+        "text": "Ton profil, tes parties et des conseils pour la suivante."
+      },
+      "esport": {
+        "title": "E-sport",
+        "text": "Calendrier, résultats et streams des tournois."
+      },
+      "videos": {
+        "title": "Vidéos",
+        "text": "Les dernières vidéos des créateurs à suivre."
+      }
+    }
   }
 }

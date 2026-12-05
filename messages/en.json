@@ -833,5 +833,43 @@
     "loading": "Loading your games…",
     "solo": "Solo",
     "team": "Team"
+  },
+  "SoonGame": {
+    "badge": "Coming soon",
+    "soon": "Soon",
+    "tabSoon": "Coming soon",
+    "coming": "What's coming",
+    "meanwhile": "Meanwhile, <aoe4>Age of Empires IV</aoe4> and <lol>League of Legends</lol> are already open.",
+    "games": {
+      "tft": "The rising comps, the augments to pick and your games broken down so you can climb.",
+      "wow": "Retail and WoW Forever: classes, Mythic+, PvP and your progress in one place.",
+      "cs2": "Maps, utility and your matches broken down so you can aim higher.",
+      "valorant": "Agents, comps per map and esports: everything to reach the next rank.",
+      "sc2": "Build orders per matchup, the ladder and the big tournaments to improve race by race.",
+      "pokemon-champions": "Tier list, meta teams, ranked battles and the VGC circuit to build your team.",
+      "hots": "Heroes, talent builds and replay reviews to win more games."
+    },
+    "sections": {
+      "tierList": {
+        "title": "Tier list & meta",
+        "text": "What works right now, patch after patch."
+      },
+      "guides": {
+        "title": "Guides",
+        "text": "The basics and the game plans of the best players."
+      },
+      "players": {
+        "title": "Players & games",
+        "text": "Your profile, your games and tips for the next one."
+      },
+      "esport": {
+        "title": "Esports",
+        "text": "Schedule, results and streams of the tournaments."
+      },
+      "videos": {
+        "title": "Videos",
+        "text": "The latest videos from creators worth following."
+      }
+    }
   }
 }
