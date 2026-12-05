@@ -10,6 +10,8 @@ import { formatSeconds } from "@/games/aoe4/aoe4guides/rich-text";
 import type { BuildSection, BuildStepDetail } from "@/games/aoe4/aoe4guides/types";
 import { RichText, SourceCredit } from "@/games/aoe4/components/rich-text";
 import { Card, CardContent } from "@/components/ui/card";
+import { YouTubeEmbed } from "@/games/aoe4/components/youtube-embed";
+import { watchUrl, youtubeId } from "@/games/aoe4/youtube/feed";
 
 function sectionTitle(s: BuildSection) {
   const age = s.age ?? 0;
@@ -102,6 +104,7 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
     throw e;
   }
   const t = b.ageTimings ?? {};
+  const videoId = youtubeId(b.video);
   const timings = [
     ["Féodal", t.feudal],
     ["Château", t.castle],
@@ -130,16 +133,20 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
           <a href={buildUrl(b.id)} className="inline-flex items-center gap-1 text-sm font-medium text-brand-text hover:underline">
             Voir le guide complet <ExternalLink className="size-3" />
           </a>
-          {b.video && (
-            <a
-              href={b.video.replace("/embed/", "/watch?v=")}
-              className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
-            >
-              Vidéo{b.creatorName ? ` de ${b.creatorName}` : ""} <ExternalLink className="size-3" />
-            </a>
-          )}
         </div>
       </header>
+
+      {videoId && (
+        <section aria-label={`Vidéo${b.creatorName ? ` de ${b.creatorName}` : ""}`} className="max-w-3xl space-y-2">
+          <YouTubeEmbed id={videoId} title={b.title} playLabel="Lire la vidéo" />
+          <p className="text-sm text-muted-foreground">
+            Vidéo{b.creatorName ? ` de ${b.creatorName}` : ""} ·{" "}
+            <a href={watchUrl(videoId)} className="inline-flex items-center gap-1 hover:text-foreground hover:underline">
+              Ouvrir sur YouTube <ExternalLink className="size-3" />
+            </a>
+          </p>
+        </section>
+      )}
 
       {timings.length > 0 && (
         <dl className="flex flex-wrap divide-x divide-border overflow-hidden rounded-lg border border-border">

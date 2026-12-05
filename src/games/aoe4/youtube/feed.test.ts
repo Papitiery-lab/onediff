@@ -1,0 +1,82 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { CHANNELS, isAoe4Video } from "./channels";
+import { decodeXml, latest, mostViewed, parseFeed, youtubeId } from "./feed";
+
+const xml = readFileSync(join(__dirname, "__fixtures__/feed.xml"), "utf8");
+
+describe("parseFeed", () => {
+  const videos = parseFeed(xml);
+
+  it("reads every entry, not the channel header", () => {
+    expect(videos.map((v) => v.id)).toEqual(["aaaaaaaaaaa", "bbbbbbbbbbb", "ccccccccccc"]);
+  });
+
+  it("decodes titles and reads views, date and channel", () => {
+    expect(videos[0]).toMatchObject({
+      title: "Council Hall Actually Good After Buffs? & more",
+      channel: "BeastyqtSC2",
+      channelId: "UCo4EukJcKyZL6oXoLfsWxfA",
+      published: "2026-12-04T17:00:06+00:00",
+      views: 28742,
+      short: false,
+    });
+  });
+
+  it("marks shorts", () => {
+    expect(videos[2].short).toBe(true);
+  });
+});
+
+describe("decodeXml", () => {
+  it("handles named and numeric entities", () => {
+    expect(decodeXml("a &amp; b &quot;c&quot; &#39;d&#39; &#x2013;")).toBe(`a & b "c" 'd' –`);
+  });
+});
+
+describe("youtubeId", () => {
+  it.each([
+    "https://www.youtube.com/embed/Z6xq5k8xqJI",
+    "https://www.youtube.com/watch?v=Z6xq5k8xqJI",
+    "https://youtube.com/watch?feature=share&v=Z6xq5k8xqJI",
+    "https://youtu.be/Z6xq5k8xqJI?t=30",
+    "https://www.youtube.com/shorts/Z6xq5k8xqJI",
+    " https://www.youtube-nocookie.com/embed/Z6xq5k8xqJI ",
+  ])("reads %s", (url) => expect(youtubeId(url)).toBe("Z6xq5k8xqJI"));
+
+  it("refuses anything else", () => {
+    expect(youtubeId(undefined)).toBeNull();
+    expect(youtubeId("")).toBeNull();
+    expect(youtubeId("https://www.twitch.tv/beastyqt")).toBeNull();
+  });
+});
+
+describe("isAoe4Video", () => {
+  const beasty = CHANNELS.find((c) => c.name === "Beastyqt")!;
+  const official = CHANNELS.find((c) => c.keep === "aoe4")!;
+
+  it("drops videos about another game on mixed channels", () => {
+    expect(isAoe4Video(beasty, "Council Hall Actually Good After Buffs?")).toBe(true);
+    expect(isAoe4Video(beasty, "My First Ranked Ladder Games in DoW4...")).toBe(false);
+    expect(isAoe4Video(beasty, "Beasty Plays Dawn of War IV for the First Time")).toBe(false);
+    expect(isAoe4Video(beasty, "AoE4 vs AoE2: which is harder?")).toBe(true);
+  });
+
+  it("keeps only AoE IV on the series channel", () => {
+    expect(isAoe4Video(official, "Age of Empires IV: Raiders of the North")).toBe(true);
+    expect(isAoe4Video(official, "Age of Mythology: Retold trailer")).toBe(false);
+  });
+});
+
+describe("latest and mostViewed", () => {
+  const vids = [
+    { id: "a", title: "", channel: "", published: "2026-12-01T00:00:00Z", views: 10 },
+    { id: "b", title: "", channel: "", published: "2026-12-04T00:00:00Z", views: 5 },
+    { id: "c", title: "", channel: "", published: "2026-09-01T00:00:00Z", views: 999 },
+  ];
+  const now = Date.parse("2026-12-05T00:00:00Z");
+
+  it("sorts newest first", () => expect(latest(vids, 2).map((v) => v.id)).toEqual(["b", "a"]));
+  it("ranks views within the window only", () => expect(mostViewed(vids, 5, now).map((v) => v.id)).toEqual(["a", "b"]));
+});

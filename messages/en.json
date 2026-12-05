@@ -170,7 +170,8 @@
     "techTree": "Tech tree",
     "simulator": "Simulator",
     "production": "Production",
-    "maps": "Maps"
+    "maps": "Maps",
+    "videos": "Videos"
   },
   "Lol": {
     "loading": "Loading…",
@@ -279,7 +280,9 @@
     "fullTierList": "Full tier list",
     "ranked1v1": "Ranked 1v1",
     "tournaments": "Tournaments",
-    "esport": "AoE IV esports"
+    "esport": "AoE IV esports",
+    "videos": "Videos",
+    "allVideos": "All videos"
   },
   "Aoe4Game": {
     "win": "Win",
@@ -570,5 +573,24 @@
       "title": "Best games",
       "text": "Recent games from the top 50 at the highest Elo, ready to analyze in one click, and the civilizations the best players pick right now."
     }
+  },
+  "Aoe4Videos": {
+    "metaTitle": "Age of Empires IV videos",
+    "title": "Videos",
+    "intro": "The latest videos from AoE IV creators, the most watched right now and the videos that walk through builds.",
+    "source": "YouTube videos from {channels}, refreshed every hour.",
+    "loading": "Loading videos…",
+    "langFilter": "Video language",
+    "lang": "{l, select, fr {In French} en {In English} es {In Spanish} other {All}}",
+    "latest": "Latest uploads",
+    "popular": "Most watched this month",
+    "popularHint": "Among videos published in the last 30 days.",
+    "builds": "Builds on video",
+    "buildsHint": "Pick a build, watch the video, then follow the steps.",
+    "allBuilds": "All builds",
+    "views": "{n} views",
+    "none": "No new video in this language yet.",
+    "youtubeDown": "YouTube isn't answering right now. Check back in a few minutes.",
+    "play": "Play the video"
   }
 }
