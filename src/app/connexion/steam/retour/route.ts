@@ -2,6 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getPlayerBySteamId } from "@/games/aoe4/aoe4world/client";
 import { addSteam, cookieOptions, decode, encode, secret, SESSION_COOKIE, STATE_COOKIE } from "@/core/auth/session";
 import { verify } from "@/core/auth/steam";
+import { finishSignIn } from "@/core/account/sign-in";
+import { hasDatabase } from "@/core/db";
 
 /** Steam sends the player back here: check the answer with Steam, then link the account. */
 export async function GET(request: NextRequest) {
@@ -24,6 +26,16 @@ export async function GET(request: NextRequest) {
   if (!steamId) return back("erreur=steam");
 
   const player = await getPlayerBySteamId(steamId).catch(() => null);
+  if (hasDatabase()) {
+    const name = player?.name ?? `Steam ${steamId.slice(-4)}`;
+    const res = await finishSignIn(
+      request,
+      { provider: "steam", subject: steamId, label: name, name },
+      player ? { profileId: player.profile_id, name: player.name, steamId, avatar: player.avatars?.small } : undefined,
+    );
+    res.cookies.delete(STATE_COOKIE);
+    return res;
+  }
   const session = addSteam(decode(request.cookies.get(SESSION_COOKIE)?.value, key), {
     steamId,
     profileId: player?.profile_id ?? null,

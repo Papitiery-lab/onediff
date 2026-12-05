@@ -69,3 +69,17 @@ const WIN_REASONS: Record<string, string> = {
 };
 
 export const winReasonLabel = (id: string) => WIN_REASONS[id] ?? id;
+
+/**
+ * Display order of modes, the same everywhere: solo ladder, team ladder, then ranked
+ * 1v1 → 4v4, then quick match 1v1 → 4v4. Other modes (events, custom, …) are not listed.
+ */
+export function modeOrder(id: string): number {
+  if (id === "rm_solo" || id === "rm_1v1") return 0;
+  if (id === "rm_team") return 1;
+  const m = /^(rm|qm)_(\d)v\d(_elo)?$/.exec(id);
+  if (!m) return Infinity;
+  return (m[1] === "rm" ? 10 : 20) + Number(m[2]);
+}
+export const isListedMode = (id: string) => Number.isFinite(modeOrder(id));
+export const byModeOrder = (a: string, b: string) => modeOrder(a) - modeOrder(b);

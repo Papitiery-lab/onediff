@@ -6,7 +6,7 @@ import { readSession } from "@/core/auth/cookies";
 import { profileIds } from "@/core/auth/session";
 import { mergeGames, parseProfileIds, type AccountGame } from "@/games/aoe4/aoe4world/accounts";
 import { getGameSummary, getPlayerGames } from "@/games/aoe4/aoe4world/client";
-import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
+import { byModeOrder, civLabel, isListedMode, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { computeFacts, type GameFacts } from "@/games/aoe4/analysis/aoe4";
 import {
   assess,
@@ -92,7 +92,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
   );
   const all = mergeGames(lists);
   // The game kind (rm_2v2, qm_3v3…) tells 1v1 to 4v4 apart; the leaderboard merges team games.
-  const modes = [...new Set(all.map((g) => g.game.kind))].sort();
+  const modes = [...new Set(all.map((g) => g.game.kind))].filter(isListedMode).sort(byModeOrder);
   const mode = sp.mode && modes.includes(sp.mode) ? sp.mode : undefined;
   const history = mode ? all.filter((g) => g.game.kind === mode) : all;
 
