@@ -28,7 +28,7 @@ export async function CivMasteries({ profileIds }: { profileIds: number[] }) {
           const name = masteryName(m);
           const pct = Math.round((100 * (m.count - m.from)) / Math.max(1, m.to - m.from));
           return (
-            <li key={m.civilization} className="flex items-center gap-3 border bg-card p-3">
+            <li key={m.civilization} className="rounded-xl flex items-center gap-3 border bg-card p-3">
               <MasteryBadge tier={m.tier?.key ?? null} level={m.level} title={name ? `Maîtrise ${name}` : "Maîtrise à gagner"} />
               <div className="min-w-0 flex-1 space-y-1.5">
                 <div className="flex items-center gap-2">

@@ -11,7 +11,7 @@ import { GameRail } from "@/components/common/game-rail";
 import { LanguageSwitcher } from "@/components/common/language-switcher";
 import { Toaster } from "@/components/common/toaster";
 import { InstallApp } from "@/components/common/install-app";
-import { Autocomplete } from "@/components/common/autocomplete";
+import { HeaderSearch } from "@/components/common/header-search";
 import { NextIntlClientProvider, type Messages } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
@@ -46,7 +46,7 @@ export const viewport: Viewport = {
  * full catalogues on the server, so pages don't ship every translation in their HTML.
  * Add a namespace here when a client component starts calling useTranslations.
  */
-const CLIENT_NAMESPACES = ["LanguageSwitcher", "GameMenu", "Error", "HomeSearch", "Nav", "Autocomplete", "Aoe4Chart", "MyAccounts", "InstallApp"] as const;
+const CLIENT_NAMESPACES = ["LanguageSwitcher", "GameMenu", "Error", "HomeSearch", "Nav", "Autocomplete", "Aoe4Chart", "MyAccounts", "InstallApp", "HeaderSearch"] as const;
 function pickClientMessages(messages: Messages) {
   return Object.fromEntries(CLIENT_NAMESPACES.map((ns) => [ns, messages[ns]]));
 }
@@ -89,16 +89,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
             <div className="xl:hidden">
               <GameMenu />
             </div>
-            <form action="/aoe4/encyclopedie/recherche" role="search" className="ml-auto hidden lg:block">
-              <Autocomplete
-                source="encyclopedie"
-                label={t("searchLabel")}
-                placeholder={t("searchPlaceholder")}
-                className="w-52 lg:w-60"
-                listClassName="right-auto w-[26rem]"
-                inputClassName="h-9 rounded-xl border border-border bg-card px-3 text-sm"
-              />
-            </form>
+            <HeaderSearch />
             <Suspense fallback={<AccountSlot />}>
               <AccountIndicator />
             </Suspense>

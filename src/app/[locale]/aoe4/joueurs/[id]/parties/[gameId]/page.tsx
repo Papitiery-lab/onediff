@@ -1,6 +1,7 @@
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { getTranslations } from "next-intl/server";
 import { ArrowLeft, CircleAlert, CircleCheck, Info } from "lucide-react";
 import type { GamePlayer } from "@/games/aoe4/aoe4world/types";
 import { getGame, getGameSummary, type Aoe4WorldError } from "@/games/aoe4/aoe4world/client";
@@ -8,7 +9,7 @@ import { civLabel, formatTime, modeLabel, winReasonLabel } from "@/games/aoe4/ao
 import { analyzeGame, type Finding } from "@/games/aoe4/analysis/aoe4";
 import { analyzeWholeGame, buildSteps } from "@/games/aoe4/analysis/game";
 import { ageRace, detectOpening, missingVillagers, playerTitles, scoreLeaders, teamDuel } from "@/games/aoe4/analysis/insights";
-import { AgeRaceView, GAME_SECTIONS, GameNav, LeadersAndDuel, PlayersOverview, type PlayerInsight } from "@/games/aoe4/components/game-insights";
+import { AgeRaceView, AnalysisTabs, ANALYSIS_VIEWS, LeadersAndDuel, PlayersOverview, type PlayerInsight } from "@/games/aoe4/components/game-insights";
 import { gameVerdict } from "@/games/aoe4/analysis/verdict";
 import { villagerTimeline } from "@/games/aoe4/analysis/villagers";
 import { VerdictView, VillagerStrips } from "@/games/aoe4/components/game-verdict";
@@ -84,10 +85,12 @@ async function Analysis({
   searchParams,
 }: {
   params: Promise<{ id: string; gameId: string }>;
-  searchParams: Promise<{ build?: string; joueur?: string }>;
+  searchParams: Promise<{ build?: string; joueur?: string; vue?: string }>;
 }) {
   const { id: rawId, gameId: rawGame } = await params;
-  const { build: buildId, joueur } = await searchParams;
+  const { build: buildId, joueur, vue } = await searchParams;
+  const view = ANALYSIS_VIEWS.find((v) => v === vue) ?? "resume";
+  const t = await getTranslations("GameAnalysis");
   const id = Number(rawId);
   const gameId = Number(rawGame);
   if (!Number.isInteger(id) || !Number.isInteger(gameId)) notFound();
@@ -163,11 +166,6 @@ async function Analysis({
     facts.imperialAt !== null && { at: facts.imperialAt, label: "Impérial" },
   ].filter((a): a is { at: number; label: string } => Boolean(a));
   const solo = summary.players.filter((p) => Number(p.team) === Number(player.team)).length === 1;
-  const sections = GAME_SECTIONS
-    .filter((x) => x.id !== "erreurs" || report.me)
-    .filter((x) => x.id !== "conclusion" || (verdict && verdict.ages.length > 0))
-    .filter((x) => x.id !== "strategie" || matchup)
-    .filter((x) => x.id !== "economie" || economy);
   const stats: { label: string; value: number | null; as: "time" | "int" }[] = [
     { label: "Féodal", value: facts.feudalAt, as: "time" },
     { label: "Château", value: facts.castleAt, as: "time" },
@@ -194,117 +192,127 @@ async function Analysis({
           {modeLabel(summary.leaderboard)} · {summary.mapName} · {formatTime(summary.duration)} · fin :{" "}
           {winReasonLabel(summary.winReason)}
         </p>
-        <a href="#build-ref" className="btn-press mt-4 inline-flex min-h-9 items-center border-2 py-1.5 border-foreground bg-brand px-3 text-sm font-medium text-[#2b160c]">
+        <Link
+          href={`/aoe4/joueurs/${id}/parties/${gameId}?vue=economie#build-ref`}
+          className="btn-press mt-4 inline-flex min-h-9 items-center rounded-lg bg-brand px-3 py-1.5 text-sm font-medium text-on-brand"
+        >
           Comparer à un build
-        </a>
+        </Link>
       </header>
 
-      <GameNav sections={sections} />
+      <AnalysisTabs current={view} hrefFor={(v) => `/aoe4/joueurs/${id}/parties/${gameId}${v === "resume" ? "" : `?vue=${v}`}`} />
 
-      {verdict && verdict.ages.length > 0 && (
-        <section data-reveal className="space-y-3">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <H2 id="conclusion">
-              Ce qui a fait la différence
-            </H2>
-            <Mascot says={verdict.headline} />
+      {view === "resume" && (
+        <>
+          <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {stats.map((s) => (
+              <Card key={s.label} data-reveal size="sm">
+                <CardHeader>
+                  <p className="text-xs text-muted-foreground">{s.label}</p>
+                  <CardTitle className="score text-2xl tabular-nums">
+                    {s.value === null ? "—" : <CountUp value={s.value} as={s.as} />}
+                  </CardTitle>
+                </CardHeader>
+              </Card>
+            ))}
+          </section>
+          <section className="space-y-3">
+            <H2 id="score">Note 1DIFF</H2>
+            <RatingPanel ratings={ratings} viewer={id} />
+            <details className="text-xs text-muted-foreground">
+              <summary className="cursor-pointer hover:text-foreground">{t("scoreHow")}</summary>
+              <p className="mt-2">
+                Note sur 100 : 50 correspond à la moyenne de la partie. Économie : ressources récoltées par minute face aux autres
+                joueurs. Production : villageois manquants. Armée : unités tuées contre perdues. Raids : villageois adverses tués
+                contre les tiens perdus. Contres : efficacité de tes unités contre l&apos;armée d&apos;en face. Objectifs : Féodal
+                avant 5:00, Château avant 12:00. Repères provisoires, en attendant les moyennes par Elo et par civilisation.
+              </p>
+            </details>
+          </section>
+          {verdict && verdict.ages.length > 0 && (
+            <section data-reveal className="space-y-3">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <H2 id="conclusion">
+                  Ce qui a fait la différence
+                </H2>
+                <Mascot says={verdict.headline} />
+              </div>
+              <VerdictView verdict={verdict} />
+            </section>
+          )}
+          <div className="grid gap-8 lg:grid-cols-2">
+            <FindingList title="Points forts" items={findings.filter((f) => f.kind === "strength")} />
+            <FindingList title="À travailler" items={findings.filter((f) => f.kind === "weakness")} />
           </div>
-          <VerdictView verdict={verdict} />
-        </section>
+          <FindingList title="Repères" items={findings.filter((f) => f.kind === "info")} />
+        </>
       )}
 
-      {matchup && (
-        <section className="space-y-3">
-          <H2 id="strategie">Ta stratégie face à la sienne</H2>
-          <MatchupView report={matchup} solo={solo} />
-        </section>
+      {view === "economie" && (
+        <>
+          {economy && (
+            <section className="space-y-3">
+              <H2 id="economie">Ressources une par une</H2>
+              <EconomyView report={economy} viewer={id} myTeam={Number(player.team)} ages={myAges} solo={solo} />
+            </section>
+          )}
+          <section className="space-y-3">
+            <H2 id="villageois">Villageois</H2>
+            <VillagerStrips rows={villagerRows} viewer={id} />
+          </section>
+          <div id="build-ref" className="scroll-mt-32">
+            <BuildComparisonSection
+              comparison={comparison}
+              build={build}
+              choices={builds}
+              players={comparePlayers}
+              subject={comparePlayers.find((p) => p.profileId === Number(subject.profileId))!}
+              hrefFor={(pid, b) => `/aoe4/joueurs/${id}/parties/${gameId}?vue=economie&joueur=${pid}${b ? `&build=${encodeURIComponent(b)}` : ""}#build-ref`}
+            />
+          </div>
+        </>
       )}
 
-      {economy && (
-        <section className="space-y-3">
-          <H2 id="economie">Ressources une par une</H2>
-          <EconomyView report={economy} viewer={id} myTeam={Number(player.team)} ages={myAges} solo={solo} />
-        </section>
+      {view === "combats" && (
+        <>
+          {matchup && (
+            <section className="space-y-3">
+              <H2 id="strategie">Ta stratégie face à la sienne</H2>
+              <MatchupView report={matchup} solo={solo} />
+            </section>
+          )}
+          <div id="compositions" className="scroll-mt-32" />
+          <Compositions phases={phases} viewer={player.name} />
+          <section className="space-y-3">
+            <H2 id="duel">Meneurs et duel d&apos;équipes</H2>
+            <LeadersAndDuel leaders={scoreLeaders(summary)} duel={teamDuel(summary, teamOrder)} teamNames={teamNames} />
+          </section>
+        </>
       )}
 
-      <div id="build-ref" className="scroll-mt-32">
-        <BuildComparisonSection
-          comparison={comparison}
-          build={build}
-          choices={builds}
-          players={comparePlayers}
-          subject={comparePlayers.find((p) => p.profileId === Number(subject.profileId))!}
-          hrefFor={(pid, b) => `/aoe4/joueurs/${id}/parties/${gameId}?joueur=${pid}${b ? `&build=${encodeURIComponent(b)}` : ""}#build-ref`}
-        />
-      </div>
-
-      <section className="space-y-3">
-        <H2 id="score">Note 1DIFF</H2>
-        <RatingPanel ratings={ratings} viewer={id} />
-        <p className="text-xs text-muted-foreground">
-          Note sur 100 : 50 correspond à la moyenne de la partie. Économie : ressources récoltées par minute face aux autres
-          joueurs. Production : villageois manquants. Armée : unités tuées contre perdues. Raids : villageois adverses tués
-          contre les tiens perdus. Contres : efficacité de tes unités contre l&apos;armée d&apos;en face. Objectifs : Féodal
-          avant 5:00, Château avant 12:00. Repères provisoires, en attendant les moyennes par Elo et par civilisation.
-        </p>
-      </section>
-
-      <H2 id="resume">Résumé</H2>
-      <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {stats.map((s) => (
-          <Card key={s.label} data-reveal size="sm">
-            <CardHeader>
-              <p className="text-xs text-muted-foreground">{s.label}</p>
-              <CardTitle className="score text-2xl tabular-nums">
-                {s.value === null ? "—" : <CountUp value={s.value} as={s.as} />}
-              </CardTitle>
-            </CardHeader>
-          </Card>
-        ))}
-      </section>
-
-      <FindingList title="Points forts" items={findings.filter((f) => f.kind === "strength")} />
-      <FindingList title="À travailler" items={findings.filter((f) => f.kind === "weakness")} />
-      <FindingList title="Repères" items={findings.filter((f) => f.kind === "info")} />
-
-      <section className="space-y-3">
-        <H2 id="joueurs">Joueurs : ouverture, titres, villageois</H2>
-        <PlayersOverview report={report} insights={insights} viewer={id} />
-        <p className="text-xs text-muted-foreground">
-          Ouverture devinée d&apos;après les passages d&apos;âge, les centres-villes, les tours et l&apos;armée des premières minutes,
-          avec un indice de confiance.
-        </p>
-      </section>
-
-      {race.length > 0 && (
-        <section className="space-y-3">
-          <H2 id="ages">Course aux âges</H2>
-          <AgeRaceView race={race} teamIndex={(t) => teamOrder.indexOf(t)} />
-        </section>
+      {view === "joueurs" && (
+        <>
+          <section className="space-y-3">
+            <H2 id="joueurs">Joueurs : ouverture, titres, villageois</H2>
+            <PlayersOverview report={report} insights={insights} viewer={id} />
+          </section>
+          {race.length > 0 && (
+            <section className="space-y-3">
+              <H2 id="ages">Course aux âges</H2>
+              <AgeRaceView race={race} teamIndex={(t) => teamOrder.indexOf(t)} />
+            </section>
+          )}
+          <section className="space-y-3">
+            <H2 id="builds">Build orders face à face</H2>
+            <BuildsFaceToFace players={face} />
+          </section>
+          <div id="erreurs" className="scroll-mt-32" />
+          <Opportunities report={report} />
+          <TeamView report={report} viewer={id} />
+          <div id="detail" className="scroll-mt-32" />
+          <EveryPlayer report={report} />
+        </>
       )}
-
-      <section className="space-y-3">
-        <H2 id="villageois">Villageois</H2>
-        <VillagerStrips rows={villagerRows} viewer={id} />
-      </section>
-
-      <section className="space-y-3">
-        <H2 id="duel">Meneurs et duel d&apos;équipes</H2>
-        <LeadersAndDuel leaders={scoreLeaders(summary)} duel={teamDuel(summary, teamOrder)} teamNames={teamNames} />
-      </section>
-
-      <section className="space-y-3">
-        <H2 id="builds">Build orders face à face</H2>
-        <BuildsFaceToFace players={face} />
-      </section>
-
-      <div id="erreurs" className="scroll-mt-32" />
-      <Opportunities report={report} />
-      <TeamView report={report} viewer={id} />
-      <div id="compositions" className="scroll-mt-32" />
-      <Compositions phases={phases} viewer={player.name} />
-      <div id="detail" className="scroll-mt-32" />
-      <EveryPlayer report={report} />
 
       <p data-reveal className="text-xs text-muted-foreground">
         Seuils provisoires : ils seront remplacés par les moyennes des joueurs de même Elo et de même civilisation.

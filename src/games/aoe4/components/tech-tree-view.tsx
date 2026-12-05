@@ -5,6 +5,7 @@ import { useMemo, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import type { TechTree, TreeItem } from "@/games/aoe4/tools/tech-tree";
 import { cn } from "@/lib/utils";
+import { LocalCombobox, type ComboOption } from "@/components/common/local-combobox";
 
 const AGES = ["I", "II", "III", "IV"];
 const AGE_NAMES = ["Âge sombre", "Âge féodal", "Âge des châteaux", "Âge impérial"];
@@ -85,21 +86,18 @@ export function TechTreeView({ tree }: { tree: TechTree }) {
     for (const it of [...tree.buildings.flat(), ...tree.columns.flatMap((c) => [c.building, ...c.byAge.flat()])]) seen.set(`${it.kind}:${it.id}`, it);
     return [...seen.values()];
   }, [tree]);
-  const names = useMemo(() => [...new Set(all.flatMap((i) => [i.name, i.nameEn]))].sort((a, b) => a.localeCompare(b, "fr")), [all]);
+  const options = useMemo<ComboOption[]>(() => {
+    const byName = new Map<string, ComboOption>();
+    for (const i of all)
+      if (!byName.has(i.name)) byName.set(i.name, { value: `${i.kind}:${i.id}`, label: i.name, aliases: [i.nameEn], icon: i.icon });
+    return [...byName.values()].sort((a, b) => a.label.localeCompare(b.label, "fr"));
+  }, [all]);
 
   const q = norm(query.trim());
   const matches = (it: TreeItem) => (!q || norm(it.name).includes(q) || norm(it.nameEn).includes(q)) && (!onlyUnique || it.unique);
   const filtering = q.length > 0 || onlyUnique;
   const stateOf = (it: TreeItem) => (!filtering ? "normal" : matches(it) ? "match" : "dim");
   const count = filtering ? all.filter(matches).length : all.length;
-
-  const jump = () => {
-    const first = all.find(matches);
-    if (!first) return;
-    scroller.current
-      ?.querySelector(`[data-id="${first.kind}:${first.id}"]`)
-      ?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-  };
 
   let n = 0;
   const delay = () => Math.min(400, n++ * 4);
@@ -119,26 +117,23 @@ export function TechTreeView({ tree }: { tree: TechTree }) {
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative w-full min-w-0 sm:w-auto sm:max-w-sm sm:flex-1">
           <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-          <input
-            type="text"
-            list="tree-names"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && jump()}
+          <LocalCombobox
+            options={options}
+            query={query}
+            onQuery={setQuery}
+            onPick={(o) => {
+              setQuery(o.label);
+              scroller.current?.querySelector(`[data-id="${o.value}"]`)?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+            }}
             placeholder="Unité, techno, bâtiment…"
-            aria-label="Chercher dans l'arbre"
-            className="h-10 w-full rounded-md border border-border bg-card pr-9 pl-9 text-base sm:text-sm"
+            label="Chercher dans l'arbre"
+            inputClassName="h-10 rounded-md border border-border bg-card pr-9 pl-9 text-base sm:text-sm"
           />
           {query && (
             <button type="button" onClick={() => setQuery("")} aria-label="Effacer" className="absolute top-1/2 right-2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground">
               <X className="size-4" />
             </button>
           )}
-          <datalist id="tree-names">
-            {names.map((x) => (
-              <option key={x} value={x} />
-            ))}
-          </datalist>
         </div>
         <button
           type="button"

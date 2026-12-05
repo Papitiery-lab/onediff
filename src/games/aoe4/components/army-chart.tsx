@@ -5,11 +5,11 @@ import type { ArmyPoint } from "@/games/aoe4/analysis/matchup";
 
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
 
-// Fixed series colours, validated for both themes (dataviz validator): ours warm, theirs cool.
+// Fixed series colours: ours warm (orange), theirs blue, as in the mockup (teal means "good").
 const MINE = "stroke-[#c8401c] dark:stroke-[#ff8f1f]";
-const THEIRS = "stroke-[#0e8f84] dark:stroke-[#14c4b4]";
+const THEIRS = "stroke-[#1f6fe0] dark:stroke-[#3d8bff]";
 const MINE_FILL = "bg-[#c8401c] dark:bg-[#ff8f1f]";
-const THEIRS_FILL = "bg-[#0e8f84] dark:bg-[#14c4b4]";
+const THEIRS_FILL = "bg-[#1f6fe0] dark:bg-[#3d8bff]";
 
 const W = 720;
 const H = 220;
@@ -113,7 +113,7 @@ export function ArmyChart({
         </svg>
         {h && (
           <div
-            className="pointer-events-none absolute top-2 border border-border bg-popover px-2.5 py-1.5 text-xs shadow-sm"
+            className="rounded-lg pointer-events-none absolute top-2 border border-border bg-popover px-2.5 py-1.5 text-xs shadow-sm"
             style={x(h.at) > W / 2 ? { right: `${100 - (100 * x(h.at)) / W + 2}%` } : { left: `${(100 * x(h.at)) / W + 2}%` }}
           >
             <p className="text-muted-foreground">{clock(h.at)}</p>

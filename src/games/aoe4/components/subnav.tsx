@@ -39,9 +39,9 @@ export const AOE4_NAV: GameNav = {
     {
       label: "me",
       href: "/aoe4/progression",
-      also: ["/aoe4/joueurs", "/aoe4/historique", "/aoe4/recherche"],
+      // One sub-level only (mockup 05/12): the live game is a button on the profile.
+      also: ["/aoe4/joueurs", "/aoe4/historique", "/aoe4/recherche", "/aoe4/partie-en-cours"],
       links: [
-        { href: "/aoe4/partie-en-cours", label: "liveGame" },
         { href: "/aoe4/moi/parties", label: "myGames" },
         { href: "/aoe4/moi/statistiques", label: "statistics" },
         { href: "/aoe4/progression", label: "progress" },

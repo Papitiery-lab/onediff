@@ -1,4 +1,5 @@
 import { searchPlayers } from "@/games/aoe4/aoe4world/client";
+import { forgivingPlayerSearch } from "@/games/aoe4/aoe4world/forgiving-search";
 
 export type SearchHit = { game: "aoe4" | "lol"; name: string; href: string; detail: string | null };
 
@@ -8,7 +9,7 @@ export async function GET(req: Request) {
   if (q.length < 3) return Response.json({ hits: [] });
   const hits: SearchHit[] = [];
   try {
-    const { players } = await searchPlayers(q);
+    const players = await forgivingPlayerSearch(q, searchPlayers);
     const lower = q.toLowerCase();
     const rank = (name: string) => (name.toLowerCase() === lower ? 0 : name.toLowerCase().startsWith(lower) ? 1 : 2);
     const sorted = [...players].sort(

@@ -4,7 +4,7 @@ import { MasteryBadge } from "./mastery-badge";
 /** "How it works" for masteries and style badges, folded by default. */
 export function GamificationHelp() {
   return (
-    <details className="border bg-card p-4 text-sm">
+    <details className="rounded-xl border bg-card p-4 text-sm">
       <summary className="cursor-pointer font-medium">Comment ça marche</summary>
       <div className="mt-3 space-y-4 text-muted-foreground">
         <div className="space-y-2">

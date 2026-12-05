@@ -258,17 +258,17 @@ export default async function Aoe4Home() {
   const t = await getTranslations("Aoe4Home");
   return (
     <div className="space-y-14">
-      <section className="pt-6 text-center sm:pt-10">
+      <section data-big-search className="pt-6 text-center sm:pt-10">
         <h1 className="mb-6 text-4xl font-extrabold tracking-tight sm:text-[52px]">{t("title")}</h1>
-        <form action="/aoe4/recherche" role="search" className="mx-auto flex max-w-[1040px] items-center gap-2.5">
+        <form action="/aoe4/recherche" role="search" className="mx-auto flex max-w-[1040px] flex-col items-stretch gap-2.5 sm:flex-row sm:items-center">
           <Autocomplete
             source="joueurs-aoe4"
             label={t("searchLabel")}
             placeholder={t("searchLabel")}
             className="flex-1"
-            inputClassName="h-[72px] rounded-[14px] border border-info bg-info-surface px-6 text-xl shadow-[0_0_0_6px_color-mix(in_srgb,var(--info)_12%,transparent),0_20px_60px_rgb(0_0_0/0.3)] placeholder:text-muted-foreground focus:shadow-[0_0_0_6px_color-mix(in_srgb,var(--info)_28%,transparent),0_20px_60px_rgb(0_0_0/0.3)] focus:outline-none"
+            inputClassName="h-14 rounded-[14px] border border-info bg-info-surface px-5 text-lg sm:h-[72px] sm:px-6 sm:text-xl shadow-[0_0_0_6px_color-mix(in_srgb,var(--info)_12%,transparent),0_20px_60px_rgb(0_0_0/0.3)] placeholder:text-muted-foreground focus:shadow-[0_0_0_6px_color-mix(in_srgb,var(--info)_28%,transparent),0_20px_60px_rgb(0_0_0/0.3)] focus:outline-none"
           />
-          <button className="btn-press h-[52px] shrink-0 bg-brand px-6 font-bold text-on-brand">{t("search")}</button>
+          <button className="btn-press h-12 shrink-0 bg-brand px-6 font-bold text-on-brand sm:h-[52px]">{t("search")}</button>
         </form>
       </section>
 

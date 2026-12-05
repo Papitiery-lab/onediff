@@ -200,7 +200,7 @@ async function Content({ slug, guide }: { slug: string; guide: CivGuide }) {
         </section>
       )}
       {uniqueTechs.length > 0 && (
-        <details className="group border border-border p-4">
+        <details className="rounded-xl group border border-border p-4">
           <summary className="cursor-pointer font-medium">
             Technologies propres à la civilisation <span className="text-muted-foreground tabular-nums">({uniqueTechs.length})</span>
           </summary>
@@ -229,7 +229,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
         <h1>{civLabel(slug)}</h1>
         <p className="flex flex-wrap gap-1.5">
           {guide.keywords.map((k) => (
-            <span key={k} className="border border-border px-2 py-0.5 text-xs">
+            <span key={k} className="rounded-xl border border-border px-2 py-0.5 text-xs">
               {k}
             </span>
           ))}
@@ -261,17 +261,17 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
         )}
         {guide.description && <p className="max-w-3xl leading-relaxed">{guide.description}</p>}
         <nav className="flex flex-wrap gap-2 text-sm">
-          <Link href={`${ROOT}/unites?civ=${guide.code}`} className="border border-border px-3 py-1.5 hover:border-brand/60">
+          <Link href={`${ROOT}/unites?civ=${guide.code}`} className="rounded-lg border border-border px-3 py-1.5 hover:border-brand/60">
             Unités
           </Link>
-          <Link href={`${ROOT}/batiments?civ=${guide.code}`} className="border border-border px-3 py-1.5 hover:border-brand/60">
+          <Link href={`${ROOT}/batiments?civ=${guide.code}`} className="rounded-lg border border-border px-3 py-1.5 hover:border-brand/60">
             Bâtiments
           </Link>
-          <Link href={`${ROOT}/technologies?civ=${guide.code}`} className="border border-border px-3 py-1.5 hover:border-brand/60">
+          <Link href={`${ROOT}/technologies?civ=${guide.code}`} className="rounded-lg border border-border px-3 py-1.5 hover:border-brand/60">
             Technologies
           </Link>
           {guides && (
-            <Link href={`/aoe4/builds?civ=${guides}`} className="border border-border px-3 py-1.5 hover:border-brand/60">
+            <Link href={`/aoe4/builds?civ=${guides}`} className="rounded-lg border border-border px-3 py-1.5 hover:border-brand/60">
               Builds
             </Link>
           )}

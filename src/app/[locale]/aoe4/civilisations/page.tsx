@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { LocalCombobox } from "@/components/common/local-combobox";
 import { Suspense } from "react";
 import { getCivStats, getMapCivStats, getMapStats } from "@/games/aoe4/aoe4world/client";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
@@ -69,22 +70,21 @@ async function Stats({ searchParams }: { searchParams: Promise<Search> }) {
         <form action={PATH} className="flex flex-wrap items-center gap-2">
           {base.mode && <input type="hidden" name="mode" value={base.mode} />}
           {elo && <input type="hidden" name="elo" value={elo} />}
-          <label htmlFor="carte" className="text-sm text-muted-foreground">
+          <span className="text-sm text-muted-foreground">
             {t("map")}
-          </label>
-          <select
-            id="carte"
+          </span>
+          <LocalCombobox
             name="carte"
+            submitOnPick
             defaultValue={mapId ? String(mapId) : ""}
-            className="h-10 rounded-md border border-border bg-card px-3 text-base sm:text-sm"
-          >
-            <option value="">{t("allMaps")}</option>
-            {maps.map((m) => (
-              <option key={m.map_id} value={m.map_id}>
-                {t("mapGames", { map: m.map, count: nf.format(m.games_count) })}
-              </option>
-            ))}
-          </select>
+            label={t("map")}
+            options={[
+              { value: "", label: t("allMaps") },
+              ...maps.map((m) => ({ value: String(m.map_id), label: m.map, detail: t("mapGamesCount", { count: nf.format(m.games_count) }) })),
+            ]}
+            className="w-64"
+            inputClassName="h-10 rounded-md border border-border bg-card px-3 text-base sm:text-sm"
+          />
           <button className="h-10 rounded-md border border-border px-4 text-sm hover:bg-muted">{t("show")}</button>
         </form>
       </div>

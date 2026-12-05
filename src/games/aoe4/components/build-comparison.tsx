@@ -43,8 +43,8 @@ export function BuildComparisonSection({
 }) {
   const chip = (active: boolean) =>
     cn(
-      "shrink-0 border px-3 py-2 text-left text-sm",
-      active ? "border-brand bg-brand/10 text-foreground" : "border-border text-muted-foreground hover:border-foreground hover:text-foreground",
+      "min-w-0 shrink-0 rounded-lg border px-3 py-2 text-left text-sm transition-colors",
+      active ? "border-info bg-info/10 text-foreground" : "border-border text-muted-foreground hover:border-info hover:text-foreground",
     );
   return (
     <section className="space-y-4">
@@ -77,7 +77,7 @@ export function BuildComparisonSection({
             </Link>
           </p>
         ) : (
-          <nav aria-label="Build de référence" className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <nav aria-label="Build de référence" className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {choices.map((b, i) => {
               const active = b.id === build?.id;
               const feudal = b.ageTimings?.feudal?.t;
@@ -98,7 +98,7 @@ export function BuildComparisonSection({
       </div>
 
       {build && comparison && (
-        <div className="space-y-4 border border-border bg-card p-4">
+        <div className="space-y-4 rounded-xl border border-border bg-card p-4">
           <p className="text-sm text-muted-foreground">
             {subject.name} comparé à{" "}
             <a href={buildUrl(build.id)} className="text-brand-text hover:underline">

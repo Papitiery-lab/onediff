@@ -1,42 +1,43 @@
 import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import type { GameReport } from "@/games/aoe4/analysis/game";
 import type { AgeRace, DuelRow, Leader, Opening, Title } from "@/games/aoe4/analysis/insights";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
 const nf = new Intl.NumberFormat("fr-FR");
-const TEAM_TONE = ["bg-brand", "bg-teal"];
+// Your team in orange, the other in blue: teal means "good" elsewhere (mockup 05/12).
+const TEAM_TONE = ["bg-brand", "bg-info"];
 
-export const GAME_SECTIONS = [
-  { id: "conclusion", label: "La différence" },
-  { id: "strategie", label: "Stratégie" },
-  { id: "economie", label: "Ressources" },
-  { id: "build-ref", label: "Comparer à un build" },
-  { id: "score", label: "Note 1DIFF" },
-  { id: "resume", label: "Résumé" },
-  { id: "joueurs", label: "Joueurs" },
-  { id: "ages", label: "Course aux âges" },
-  { id: "villageois", label: "Villageois" },
-  { id: "duel", label: "Duel" },
-  { id: "builds", label: "Builds" },
-  { id: "erreurs", label: "Erreurs adverses" },
-  { id: "compositions", label: "Compositions" },
-  { id: "detail", label: "Détail" },
-];
+export const ANALYSIS_VIEWS = ["resume", "economie", "combats", "joueurs"] as const;
+export type AnalysisView = (typeof ANALYSIS_VIEWS)[number];
 
-/** Sticky table of contents of the single-page analysis. */
-export function GameNav({ sections }: { sections: { id: string; label: string }[] }) {
+/**
+ * The analysis in four views instead of one long page (mockup 05/12): the summary first (score,
+ * verdict, strengths), then economy, fights and every player. Sticky under the header.
+ */
+export function AnalysisTabs({ current, hrefFor }: { current: AnalysisView; hrefFor: (v: AnalysisView) => string }) {
+  const t = useTranslations("GameAnalysis.tabs");
   return (
     <nav
-      aria-label="Sommaire de l'analyse"
-      className="sticky top-[72px] z-20 -mx-4 overflow-x-auto border-y border-border bg-background/95 px-4 backdrop-blur [scrollbar-width:none]"
+      aria-label={t("label")}
+      className="sticky top-[72px] z-20 -mx-4 overflow-x-auto border-b border-border bg-background/90 px-4 backdrop-blur [scrollbar-width:none]"
     >
-      <ul className="flex gap-5 whitespace-nowrap text-sm">
-        {sections.map((s) => (
-          <li key={s.id}>
-            <a href={`#${s.id}`} className="block py-2.5 text-muted-foreground hover:text-foreground">
-              {s.label}
-            </a>
+      <ul className="flex gap-1 whitespace-nowrap text-sm">
+        {ANALYSIS_VIEWS.map((v) => (
+          <li key={v}>
+            <Link
+              href={hrefFor(v)}
+              scroll={false}
+              aria-current={v === current ? "page" : undefined}
+              className={
+                v === current
+                  ? "-mb-px block border-b-2 border-info px-3 py-3 font-medium text-foreground"
+                  : "-mb-px block border-b-2 border-transparent px-3 py-3 text-muted-foreground hover:text-foreground"
+              }
+            >
+              {t(v)}
+            </Link>
           </li>
         ))}
       </ul>
@@ -59,7 +60,7 @@ export function PlayersOverview({ report, insights, viewer }: { report: GameRepo
             {team.map((p) => {
               const ins = insights.get(p.profileId);
               return (
-                <div key={p.profileId} className={`border bg-card p-4 ${p.profileId === viewer ? "border-foreground" : "border-border"}`}>
+                <div key={p.profileId} className={`rounded-xl border bg-card p-4 ${p.profileId === viewer ? "border-brand/60" : "border-border"}`}>
                   <div className="flex items-baseline justify-between gap-3">
                     <Link href={`/aoe4/joueurs/${p.profileId}`} className="font-medium hover:text-brand-text">
                       {p.player.name}
@@ -80,7 +81,7 @@ export function PlayersOverview({ report, insights, viewer }: { report: GameRepo
                             <li
                               key={t.id}
                               title={t.detail}
-                              className={`border px-2 py-0.5 font-pixel text-[10px] uppercase ${t.good ? "border-success/60 text-success" : "border-danger/60 text-danger"}`}
+                              className={`rounded-lg border px-2 py-0.5 font-pixel text-[10px] uppercase ${t.good ? "border-success/60 text-success" : "border-danger/60 text-danger"}`}
                             >
                               {t.label}
                             </li>

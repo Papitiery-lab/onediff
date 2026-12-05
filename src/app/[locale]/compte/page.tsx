@@ -70,7 +70,7 @@ async function Account({ searchParams }: { searchParams: Promise<Search> }) {
     return (
       <>
         {notice && (
-          <p role="status" className={`border px-3 py-2 text-sm ${notice.ok ? "border-success/50 text-success" : "border-brand/40 text-brand-text"}`}>
+          <p role="status" className={`rounded-lg border px-3 py-2 text-sm ${notice.ok ? "border-success/50 text-success" : "border-brand/40 text-brand-text"}`}>
             {notice.text}
           </p>
         )}

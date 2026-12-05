@@ -170,7 +170,7 @@ export function RatingChart({ series }: { series: ChartSeries[] }) {
 
       {hp && (
         <div
-          className="pointer-events-none absolute top-2 z-10 w-52 border border-foreground bg-background px-3 py-2 text-xs shadow-[3px_3px_0_var(--color-mustard)]"
+          className="pointer-events-none absolute top-2 z-10 w-52 rounded-lg border border-border bg-card px-3 py-2 text-xs shadow-[0_12px_32px_rgb(0_0_0/0.3)]"
           style={{ left: Math.min(Math.max(0, x(hp.t) + 12), width - 216) }}
         >
           <p className="font-medium">

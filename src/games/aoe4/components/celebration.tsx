@@ -32,7 +32,7 @@ export function Celebration({ items }: { items: CelebrationItem[] }) {
   const lost = items.filter((i) => i.kind === "lost");
   const start = items.find((i) => i.kind === "start");
   return (
-    <section ref={root} aria-live="polite" className="relative border-2 border-foreground bg-card p-4">
+    <section ref={root} aria-live="polite" className="relative rounded-xl border border-border bg-card p-4">
       <button type="button" onClick={() => setOpen(false)} className="absolute right-2 top-2 p-1 text-muted-foreground hover:text-foreground" aria-label="Fermer">
         <X className="size-4" />
       </button>
@@ -54,7 +54,7 @@ export function Celebration({ items }: { items: CelebrationItem[] }) {
                   {g.tier ? (
                     <MasteryBadge tier={g.tier} size={32} />
                   ) : (
-                    <span className="relative flex size-8 items-center justify-center border-2 border-foreground bg-brand text-on-brand">★</span>
+                    <span className="relative flex size-8 items-center justify-center rounded-full bg-brand text-on-brand">★</span>
                   )}
                 </span>
                 <span data-line className="font-medium">

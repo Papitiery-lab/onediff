@@ -53,7 +53,7 @@ function Block({ title, list, result, empty }: { title: string; list: Tournament
   return (
     <section className="min-w-0 space-y-2">
       <h2 className="text-lg font-semibold">{title}</h2>
-      <div className="border border-border bg-card px-4">
+      <div className="rounded-xl border border-border bg-card px-4">
         {list.length === 0 ? (
           <p className="py-3 text-sm text-muted-foreground">{empty}</p>
         ) : (
