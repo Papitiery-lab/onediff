@@ -364,7 +364,7 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
                 aria-current={x.page === t.page ? "page" : undefined}
                 className={cn(
                   "rounded-md border px-3 py-1 text-xs",
-                  x.page === t.page ? "border-brand bg-brand/10" : "border-border text-muted-foreground hover:text-foreground",
+                  x.page === t.page ? "border-info bg-info/15" : "border-border text-muted-foreground hover:text-foreground",
                 )}
               >
                 {stageLabel(x.name)}
@@ -382,7 +382,7 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
             aria-current={view === v.id ? "page" : undefined}
             className={cn(
               "-mb-px shrink-0 border-b-2 px-3 py-2 text-sm",
-              view === v.id ? "border-brand text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
+              view === v.id ? "border-info text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
             )}
           >
             {v.label}

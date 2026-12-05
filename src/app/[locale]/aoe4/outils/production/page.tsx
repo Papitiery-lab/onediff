@@ -138,7 +138,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
             return (
               <label
                 key={key}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-border px-3 py-2 text-sm has-checked:border-brand has-checked:bg-brand/10"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-border px-3 py-2 text-sm has-checked:border-info has-checked:bg-info/15"
               >
                 <input type="checkbox" name="eco" value={key} defaultChecked={picked.has(key)} className="accent-brand" />
                 {t.name}

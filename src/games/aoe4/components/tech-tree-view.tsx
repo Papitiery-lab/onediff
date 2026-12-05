@@ -141,7 +141,7 @@ export function TechTreeView({ tree }: { tree: TechTree }) {
           onClick={() => setOnlyUnique((v) => !v)}
           className={cn(
             "inline-flex h-10 items-center gap-2 rounded-md border px-3 text-sm transition-colors",
-            onlyUnique ? "border-brand bg-brand/10" : "border-border hover:bg-muted",
+            onlyUnique ? "border-info bg-info/15" : "border-border hover:bg-muted",
           )}
         >
           <span className="size-3 border-2 border-brand ring-2 ring-brand/40" aria-hidden />

@@ -26,7 +26,7 @@ export function FilterLinks({
             className={cn(
               "shrink-0 rounded-md border px-3 py-2 text-sm whitespace-nowrap transition-colors",
               active
-                ? "border-brand/60 bg-brand/10 text-foreground"
+                ? "border-info/60 bg-info/15 text-foreground"
                 : "border-transparent text-muted-foreground hover:text-foreground",
             )}
           >

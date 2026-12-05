@@ -53,9 +53,9 @@ function AccountRow({ a }: { a: GameAccount }) {
     <div data-removable className="flex items-center gap-3 py-2.5">
       {a.avatar ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={a.avatar} alt="" width={32} height={32} className="size-8" />
+        <img src={a.avatar} alt="" width={32} height={32} className="size-8 rounded-lg" />
       ) : (
-        <span className="grid size-8 place-items-center bg-muted font-pixel text-xs">{a.name.slice(0, 1).toUpperCase()}</span>
+        <span className="grid size-8 place-items-center rounded-lg bg-brand/15 text-sm font-semibold text-brand-text">{a.name.slice(0, 1).toUpperCase()}</span>
       )}
       <div className="min-w-0 flex-1">
         <Link href={`/aoe4/joueurs/${a.profileId}`} className="font-medium hover:text-brand-text">
@@ -172,7 +172,7 @@ export async function AccountWithDb() {
           <p className="text-sm text-muted-foreground">{t("noAccounts")}</p>
         ) : (
           // Own accounts: the highlighted block of the page (the logo's stacked shadow).
-          <div className="shadow-stack mr-2.5 mb-2.5 divide-y divide-border rounded-xl border border-border bg-card px-4">{a.mine.map((g) => <AccountRow key={g.profileId} a={g} />)}</div>
+          <div className="divide-y divide-border rounded-xl border border-border bg-card px-4">{a.mine.map((g) => <AccountRow key={g.profileId} a={g} />)}</div>
         )}
         {ids.length > 0 && (
           <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm">

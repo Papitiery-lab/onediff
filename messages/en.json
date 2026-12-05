@@ -64,7 +64,7 @@
     "title": "My account",
     "loading": "Loading…",
     "soon": "Sign-in is coming to this site soon.",
-    "steamIntro": "Sign in with Steam and the site finds your Age of Empires IV profile on its own. You can then link more Steam accounts, or add an Xbox profile by hand. Steam only gives us your account ID, never your password.",
+    "steamIntro": "Sign in with Steam: your Age of Empires IV profile is found automatically.",
     "steamSignIn": "Sign in with Steam",
     "xboxHint": "Playing on Xbox? Add your aoe4world profile:",
     "manualLabel": "aoe4world profile link or number",
@@ -77,7 +77,7 @@
     "remove": "Remove {name}",
     "cumulatedStats": "See my combined stats",
     "addAccount": "Add an account",
-    "otherSteamHint": "For another Steam account, first sign out of Steam on the page that opens, then sign in with the other account.",
+    "otherSteamHint": "Another Steam account? Sign out of Steam on the page that opens, then sign back in.",
     "linkOtherSteam": "Link another Steam account",
     "signOutForget": "Sign out and forget these accounts on this browser",
     "dbIntro": "Create your 1DIFF account by signing in with Steam, Discord or a link sent by email. No password. Then link all your game accounts and follow your favorite players.",
@@ -384,7 +384,7 @@
     "map": "Map",
     "allMaps": "All maps",
     "show": "Show",
-    "intro": "{count} games analyzed by aoe4world, patch {patch}. Civilizations are ranked by win rate; under {min} games, they are not ranked.",
+    "intro": "{count} games · patch {patch}",
     "tierS": "53% win rate or more",
     "tierA": "51 to 53%",
     "tierB": "49 to 51%",
@@ -396,7 +396,8 @@
     "games": "{count} games",
     "tooFew": "Not enough games to rank: {list}.",
     "loading": "Loading statistics…",
-    "mapGamesCount": "{count} games"
+    "mapGamesCount": "{count} games",
+    "rule": "Ranked by win rate, from {min} games."
   },
   "Aoe4Stats": {
     "filter": "{key, select, rm_1v1 {Ranked 1v1} rm_solo {Ranked solo} rm_team {Ranked team} rm_2v2 {Ranked 2v2} rm_3v3 {Ranked 3v3} rm_4v4 {Ranked 4v4} qm_1v1 {Quick Match 1v1} qm_2v2 {Quick Match 2v2} qm_3v3 {Quick Match 3v3} qm_4v4 {Quick Match 4v4} other {{key}}}",
@@ -562,31 +563,31 @@
     "title": "Tools",
     "encyclopedia": {
       "title": "Encyclopedia",
-      "text": "Every unit, building, technology and civilization, with its stats, costs and counters."
+      "text": "Units, buildings, technologies and civilizations."
     },
     "arbre": {
       "title": "Tech tree",
-      "text": "Everything each civilization trains and researches, building by building and age by age."
+      "text": "Everything each civ trains, age by age."
     },
     "matchups": {
       "title": "Matchups",
-      "text": "Each civilization's win rate against every other one, in 1v1, by Elo bracket. Pick your civ to see its best and worst opponents."
+      "text": "Each civ against every other, by Elo."
     },
     "simulateur": {
       "title": "Battle simulator",
-      "text": "Put two armies face to face, each with its age and blacksmith upgrades. The simulator tells you who wins, how fast, and what each side loses."
+      "text": "Two armies face to face: who wins?"
     },
     "production": {
       "title": "Production calculator",
-      "text": "What continuous production costs, minute by minute, and how many villagers you need on each resource to keep it going."
+      "text": "What continuous production costs, and the villagers it takes."
     },
     "cartes": {
       "title": "Maps",
-      "text": "The ranked maps, their game length and the civilization that wins most on each, with a link to each map's tier list."
+      "text": "The ranked maps and who wins there."
     },
     "meilleuresParties": {
       "title": "Best games",
-      "text": "Recent games from the top 50 at the highest Elo, ready to analyze in one click, and the civilizations the best players pick right now."
+      "text": "Recent games from the top 50."
     }
   },
   "Aoe4Videos": {

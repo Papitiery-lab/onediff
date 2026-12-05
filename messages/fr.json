@@ -64,7 +64,7 @@
     "title": "Mon compte",
     "loading": "Chargement…",
     "soon": "La connexion arrive bientôt sur ce site.",
-    "steamIntro": "Connecte-toi avec Steam : le site retrouve ton profil Age of Empires IV tout seul. Tu pourras ensuite relier d'autres comptes Steam, ou un profil Xbox à la main. Steam nous donne seulement l'identifiant de ton compte, jamais ton mot de passe.",
+    "steamIntro": "Connecte-toi avec Steam : ton profil Age of Empires IV est retrouvé tout seul.",
     "steamSignIn": "Se connecter avec Steam",
     "xboxHint": "Tu joues sur Xbox ? Ajoute ton profil aoe4world :",
     "manualLabel": "Lien ou numéro du profil aoe4world",
@@ -77,7 +77,7 @@
     "remove": "Retirer {name}",
     "cumulatedStats": "Voir mes statistiques cumulées",
     "addAccount": "Ajouter un compte",
-    "otherSteamHint": "Pour un autre compte Steam, déconnecte-toi d'abord de Steam sur la page qui s'ouvre, puis connecte-toi avec l'autre compte.",
+    "otherSteamHint": "Autre compte Steam ? Déconnecte-toi de Steam sur la page qui s'ouvre, puis reconnecte-toi.",
     "linkOtherSteam": "Relier un autre compte Steam",
     "signOutForget": "Se déconnecter et oublier ces comptes sur ce navigateur",
     "dbIntro": "Crée ton compte 1DIFF en te connectant avec Steam, Discord ou un lien reçu par e-mail. Pas de mot de passe. Ensuite, relie tous tes comptes de jeu et ajoute les joueurs que tu suis en favoris.",
@@ -384,7 +384,7 @@
     "map": "Carte",
     "allMaps": "Toutes les cartes",
     "show": "Afficher",
-    "intro": "{count} parties analysées par aoe4world, patch {patch}. Une civilisation est classée selon son taux de victoire ; sous {min} parties, elle n'est pas classée.",
+    "intro": "{count} parties · patch {patch}",
     "tierS": "53 % de victoires ou plus",
     "tierA": "de 51 à 53 %",
     "tierB": "de 49 à 51 %",
@@ -396,7 +396,8 @@
     "games": "{count} parties",
     "tooFew": "Pas assez de parties pour classer : {list}.",
     "loading": "Chargement des statistiques…",
-    "mapGamesCount": "{count} parties"
+    "mapGamesCount": "{count} parties",
+    "rule": "Classées par taux de victoire, à partir de {min} parties."
   },
   "Aoe4Stats": {
     "filter": "{key, select, rm_1v1 {Classé 1v1} rm_solo {Classé solo} rm_team {Classé équipe} rm_2v2 {Classé 2v2} rm_3v3 {Classé 3v3} rm_4v4 {Classé 4v4} qm_1v1 {Rapide 1v1} qm_2v2 {Rapide 2v2} qm_3v3 {Rapide 3v3} qm_4v4 {Rapide 4v4} other {{key}}}",
@@ -562,31 +563,31 @@
     "title": "Outils",
     "encyclopedia": {
       "title": "Encyclopédie",
-      "text": "Chaque unité, bâtiment, technologie et civilisation, avec ses stats, ses coûts et ses contres."
+      "text": "Unités, bâtiments, technologies et civilisations."
     },
     "arbre": {
       "title": "Arbre des technologies",
-      "text": "Tout ce que chaque civilisation produit et recherche, bâtiment par bâtiment et âge par âge."
+      "text": "Tout ce que chaque civ produit, âge par âge."
     },
     "matchups": {
       "title": "Matchups",
-      "text": "Le taux de victoire de chaque civilisation contre chaque autre, en 1v1, par tranche d'Elo. Choisis ta civ pour voir ses meilleurs et ses pires adversaires."
+      "text": "Chaque civ contre chaque autre, par Elo."
     },
     "simulateur": {
       "title": "Simulateur de combat",
-      "text": "Mets deux armées face à face, avec l'âge et la forge de chacune. Le simulateur dit qui gagne, en combien de temps et ce que chaque camp perd."
+      "text": "Deux armées face à face : qui gagne ?"
     },
     "production": {
       "title": "Calculateur de production",
-      "text": "Combien coûte une production continue, minute par minute, et combien de villageois il faut sur chaque ressource pour la tenir."
+      "text": "Coût d'une production continue et villageois nécessaires."
     },
     "cartes": {
       "title": "Cartes",
-      "text": "Les cartes du classé, leur durée de partie et la civilisation qui y gagne le plus, avec un lien vers la tier list de chaque carte."
+      "text": "Les cartes du classé et qui y gagne."
     },
     "meilleuresParties": {
       "title": "Meilleures parties",
-      "text": "Les parties récentes du top 50 au plus haut Elo, à analyser en un clic, et les civilisations que jouent les meilleurs joueurs en ce moment."
+      "text": "Les parties récentes du top 50."
     }
   },
   "Aoe4Videos": {
