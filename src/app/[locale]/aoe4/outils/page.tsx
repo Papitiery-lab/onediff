@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight } from "lucide-react";
 import type { Messages } from "next-intl";
@@ -27,9 +28,15 @@ export default async function ToolsPage() {
     <section className="space-y-6">
       <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
       <ul className="grid gap-4 sm:grid-cols-2">
-        {TOOLS.map(({ href, key }) => (
+        {TOOLS.map(({ href, key }, i) => (
           <li key={href}>
-            <Link href={href} className="group block h-full rounded-xl border border-border bg-card/60 p-4 transition-colors hover:border-info">
+            <Link
+              href={href}
+              className={cn(
+                "group block h-full rounded-xl border border-border bg-card/60 p-4 transition-colors hover:border-info",
+                i === 0 && "shadow-stack mr-2.5 mb-2.5",
+              )}
+            >
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-lg font-semibold">{t(`${key}.title`)}</h2>
                 <ArrowRight className="size-4 shrink-0 text-muted-foreground group-hover:text-info-text" />

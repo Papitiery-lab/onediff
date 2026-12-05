@@ -41,8 +41,9 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
             href={t.href}
             aria-current={t === tab ? "page" : undefined}
             className={cn(
-              "-mb-px shrink-0 border-b-2 px-3 py-3",
-              t === tab ? "border-info text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
+              "-mb-px shrink-0 rounded-t-lg border-b-2 px-3.5 py-3 transition-colors",
+              // Mockup: the open tab is a warm pill with an orange underline.
+              t === tab ? "border-brand bg-brand/10 font-semibold text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
             )}
           >
             {t.label}

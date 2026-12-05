@@ -102,7 +102,7 @@ async function Account({ searchParams }: { searchParams: Promise<Search> }) {
         </section>
       ) : (
         <>
-          <Card>
+          <Card className="shadow-stack mr-2.5 mb-2.5">
             <CardHeader>
               <CardTitle>{t("myGameAccounts")}</CardTitle>
             </CardHeader>

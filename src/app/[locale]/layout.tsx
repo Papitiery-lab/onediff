@@ -77,6 +77,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <NextIntlClientProvider messages={pickClientMessages(messages)}>
         <div aria-hidden className="site-halo fixed inset-0 -z-10" />
+        <div aria-hidden className="site-dots pixel-dots pointer-events-none fixed inset-x-0 top-0 -z-10 h-[75vh]" />
         <header className="site-header stripes-below sticky top-0 z-30 bg-background/75 backdrop-blur-md">
           <nav className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2 sm:gap-6">
             <Link href="/" aria-label={t("home")} className="shrink-0">
