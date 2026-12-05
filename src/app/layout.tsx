@@ -39,6 +39,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <span className="sm:hidden">AoE IV</span>
               <span className="hidden sm:inline">Age of Empires IV</span>
             </Link>
+            <form action="/aoe4/encyclopedie/recherche" role="search" className="ml-auto hidden md:block">
+              <input
+                type="search"
+                name="q"
+                aria-label="Chercher une civ, une unité, un bâtiment ou une techno"
+                placeholder="Civ, unité, bâtiment, techno…"
+                className="h-9 w-60 border border-border bg-card px-3 text-sm"
+              />
+            </form>
             <Suspense fallback={<SignInLink />}>
               <AccountIndicator />
             </Suspense>

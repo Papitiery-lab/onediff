@@ -5,6 +5,7 @@ import { AGE_NAMES, getEntry, isKind, KINDS, type Costs, type Stage, frenchName 
 import { DATA_CIVS } from "@/games/aoe4/data/civs";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { getFandomPage } from "@/games/aoe4/fandom/client";
+import { UnitSheet } from "@/games/aoe4/components/unit-sheet";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
@@ -37,10 +38,81 @@ function weapons(s: Stage) {
     .join(" ; ");
 }
 
-async function Fiche({ params, searchParams }: { params: Promise<{ kind: string; id: string }>; searchParams: Promise<{ civ?: string }> }) {
+
+async function Sources({ wiki }: { wiki: Awaited<ReturnType<typeof getFandomPage>> }) {
+  return (
+    <>
+      {wiki && (wiki.intro.length > 0 || wiki.tactics.length > 0 || wiki.changelog.length > 0) && (
+        <details className="group max-w-3xl rounded-lg border border-foreground/20 p-4">
+          <summary className="cursor-pointer font-medium">
+            Article du wiki Fandom <span className="font-normal text-muted-foreground">(en anglais, pas de version française)</span>
+          </summary>
+          <div lang="en" className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground">
+            {wiki.intro.map((p, i) => (
+              <p key={`i${i}`}>{p}</p>
+            ))}
+            {wiki.tactics.length > 0 && <h2 className="pt-2 text-base font-semibold text-foreground" lang="fr">Comment l&apos;utiliser</h2>}
+            {wiki.tactics.map((p, i) => (
+              <p key={`t${i}`}>{p}</p>
+            ))}
+            {wiki.changelog.length > 0 && <h2 className="pt-2 text-base font-semibold text-foreground" lang="fr">Historique des changements</h2>}
+            {wiki.changelog.length > 0 && (
+              <ul className="space-y-2">
+                {wiki.changelog.map((c, i) => (
+                  <li key={i}>{c}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </details>
+      )}
+
+      <footer className="space-y-1 border-t border-border pt-4 text-xs text-muted-foreground">
+        <p>
+          Chiffres :{" "}
+          <a href="https://data.aoe4world.com" className="text-brand-text hover:underline">
+            data.aoe4world.com
+          </a>{" "}
+          (extraits des fichiers du jeu à chaque patch, licence MIT), avec les noms et descriptions officiels en
+          français du jeu. Ils font foi en cas d&apos;écart avec le wiki.
+        </p>
+        {wiki ? (
+          <p>
+            Article en anglais : «{" "}
+            <a href={wiki.url} className="text-brand-text hover:underline">
+              {wiki.title}
+            </a>{" "}
+            » du wiki Age of Empires sur Fandom
+            {wiki.updatedAt ? `, modifié le ${new Date(wiki.updatedAt).toLocaleDateString("fr-FR", { dateStyle: "long" })}` : ""}, sous
+            licence{" "}
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" className="text-brand-text hover:underline">
+              CC BY-SA 3.0
+            </a>
+            .
+          </p>
+        ) : (
+          <p>Aucun article du wiki Fandom trouvé pour cette fiche.</p>
+        )}
+      </footer>
+    </>
+  );
+}
+
+async function Fiche({ params, searchParams }: { params: Promise<{ kind: string; id: string }>; searchParams: Promise<{ civ?: string; age?: string }> }) {
   const { kind, id } = await params;
   const { civ } = await searchParams;
   if (!isKind(kind)) notFound();
+  if (kind === "unites") {
+    const sp = (await searchParams) as { civ?: string; age?: string };
+    const [sheet, e] = await Promise.all([UnitSheet({ id, civ: sp.civ, age: sp.age }), getEntry(kind, id)]);
+    if (!sheet || !e) notFound();
+    return (
+      <div className="space-y-6">
+        {sheet}
+        <Sources wiki={await getFandomPage(e.englishName ?? e.name)} />
+      </div>
+    );
+  }
   const e = await getEntry(kind, id);
   if (!e) notFound();
   const english = e.englishName ?? e.name;
@@ -51,7 +123,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
   return (
     <article className="space-y-6">
       <header className="space-y-3">
-        <Link href={`/aoe4/encyclopedie?${new URLSearchParams({ ...(kind !== "unites" && { type: kind }), ...(civ && { civ }) })}`} className="text-sm text-muted-foreground hover:text-foreground">
+        <Link href={`/aoe4/encyclopedie/${kind}${civ ? `?civ=${civ}` : ""}`} className="text-sm text-muted-foreground hover:text-foreground">
           ← {KINDS[kind].label}
         </Link>
         <div className="flex items-center gap-4">
@@ -140,31 +212,6 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
         </Card>
       )}
 
-      {wiki && (wiki.intro.length > 0 || wiki.tactics.length > 0 || wiki.changelog.length > 0) && (
-        <details className="group max-w-3xl rounded-lg border border-foreground/20 p-4">
-          <summary className="cursor-pointer font-medium">
-            Article du wiki Fandom <span className="font-normal text-muted-foreground">(en anglais, pas de version française)</span>
-          </summary>
-          <div lang="en" className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground">
-            {wiki.intro.map((p, i) => (
-              <p key={`i${i}`}>{p}</p>
-            ))}
-            {wiki.tactics.length > 0 && <h2 className="pt-2 text-base font-semibold text-foreground" lang="fr">Comment l&apos;utiliser</h2>}
-            {wiki.tactics.map((p, i) => (
-              <p key={`t${i}`}>{p}</p>
-            ))}
-            {wiki.changelog.length > 0 && <h2 className="pt-2 text-base font-semibold text-foreground" lang="fr">Historique des changements</h2>}
-            {wiki.changelog.length > 0 && (
-              <ul className="space-y-2">
-                {wiki.changelog.map((c, i) => (
-                  <li key={i}>{c}</li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </details>
-      )}
-
       <section className="space-y-2">
         <h2 className="text-lg font-semibold">Civilisations</h2>
         <p className="text-sm text-muted-foreground">
@@ -176,33 +223,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
         </p>
       </section>
 
-      <footer className="space-y-1 border-t border-border pt-4 text-xs text-muted-foreground">
-        <p>
-          Chiffres :{" "}
-          <a href="https://data.aoe4world.com" className="text-brand-text hover:underline">
-            data.aoe4world.com
-          </a>{" "}
-          (extraits des fichiers du jeu à chaque patch, licence MIT), avec les noms et descriptions officiels en
-          français du jeu. Ils font foi en cas d&apos;écart avec le wiki.
-        </p>
-        {wiki ? (
-          <p>
-            Article en anglais : «{" "}
-            <a href={wiki.url} className="text-brand-text hover:underline">
-              {wiki.title}
-            </a>{" "}
-            » du wiki Age of Empires sur Fandom
-            {wiki.updatedAt ? `, modifié le ${new Date(wiki.updatedAt).toLocaleDateString("fr-FR", { dateStyle: "long" })}` : ""}, sous
-            licence{" "}
-            <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" className="text-brand-text hover:underline">
-              CC BY-SA 3.0
-            </a>
-            .
-          </p>
-        ) : (
-          <p>Aucun article du wiki Fandom trouvé pour cette fiche.</p>
-        )}
-      </footer>
+      <Sources wiki={wiki} />
     </article>
   );
 }
@@ -210,7 +231,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
 export default function FichePage({ params, searchParams }: PageProps<"/aoe4/encyclopedie/[kind]/[id]">) {
   return (
     <Suspense fallback={<p className="text-muted-foreground">Chargement…</p>}>
-      <Fiche params={params} searchParams={searchParams as Promise<{ civ?: string }>} />
+      <Fiche params={params} searchParams={searchParams as Promise<{ civ?: string; age?: string }>} />
     </Suspense>
   );
 }

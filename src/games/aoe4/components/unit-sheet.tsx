@@ -1,0 +1,378 @@
+import Link from "next/link";
+import { AGE_NAMES, getFrench, type Costs } from "@/games/aoe4/data/catalog";
+import {
+  classGroupLabel,
+  getCatalog,
+  getElement,
+  getTechnologies,
+  techApplies,
+  type FullWeapon,
+  type TechInfo,
+  type Variation,
+} from "@/games/aoe4/data/encyclopedia";
+import { edge, getUnits, type DataVariation } from "@/games/aoe4/data/counters";
+import { DATA_CIVS } from "@/games/aoe4/data/civs";
+import { civLabel } from "@/games/aoe4/aoe4world/labels";
+import { CivMark, CivMarks } from "@/games/aoe4/components/civ-marks";
+import { cn } from "@/lib/utils";
+
+const ROOT = "/aoe4/encyclopedie";
+const ROMAN = ["", "I", "II", "III", "IV"];
+
+const RES: [keyof Costs, string, string][] = [
+  ["food", "nourriture", "bg-res-food"],
+  ["wood", "bois", "bg-res-wood"],
+  ["gold", "or", "bg-res-gold"],
+  ["stone", "pierre", "bg-res-stone"],
+  ["oliveoil", "huile", "bg-mustard"],
+];
+
+const num = (n: number, d = 2) => n.toLocaleString("fr-FR", { maximumFractionDigits: d });
+
+export function CostLine({ costs, time = true }: { costs?: Costs; time?: boolean }) {
+  if (!costs) return <span className="text-muted-foreground">—</span>;
+  const parts = RES.filter(([k]) => (costs[k] ?? 0) > 0);
+  return (
+    <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 tabular-nums">
+      {parts.length === 0 && <span>gratuit</span>}
+      {parts.map(([k, label, color]) => (
+        <span key={k} className="inline-flex items-center gap-1" title={label}>
+          <span aria-hidden className={cn("inline-block size-2.5", color)} />
+          {costs[k]} <span className="sr-only">{label}</span>
+        </span>
+      ))}
+      {time && costs.time > 0 && <span className="text-muted-foreground">{num(costs.time)} s</span>}
+    </span>
+  );
+}
+
+const WEAPON: Record<string, string> = { melee: "Mêlée", ranged: "Distance", siege: "Siège", fire: "Torche" };
+const PROPERTY: Record<string, string> = { meleeAttack: "", rangedAttack: "", siegeAttack: "", fireAttack: "" };
+
+function WeaponBlock({ w }: { w: FullWeapon }) {
+  const bonuses = (w.modifiers ?? []).filter((m) => m.effect === "change" && m.value > 0 && m.property in PROPERTY);
+  return (
+    <div className="border border-border p-3">
+      <div className="flex items-baseline justify-between gap-2">
+        <span className="font-medium">{WEAPON[w.type] ?? w.type}</span>
+        <span className="text-xs text-muted-foreground" lang="en">
+          {w.name}
+        </span>
+      </div>
+      <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-4">
+        <Stat label="Dégâts" value={num(w.damage)} big />
+        <Stat label="Intervalle" value={w.speed ? `${num(w.speed)} s` : "—"} />
+        <Stat label="DPS" value={w.speed ? num(w.damage / w.speed) : "—"} />
+        <Stat label="Portée" value={w.range?.max && w.range.max > 1 ? num(w.range.max) : "contact"} />
+      </dl>
+      {bonuses.length > 0 && (
+        <ul className="mt-2 flex flex-wrap gap-1.5 text-xs">
+          {bonuses.map((m, i) => (
+            <li key={i} className="border border-success/40 bg-success/10 px-1.5 py-0.5">
+              +{num(m.value)} contre {(m.target?.class ?? []).map(classGroupLabel).join(" ou ") || (m.target?.id ?? []).join(", ")}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function Stat({ label, value, big }: { label: string; value: React.ReactNode; big?: boolean }) {
+  return (
+    <div>
+      <dt className="text-xs text-muted-foreground">{label}</dt>
+      <dd className={cn("tabular-nums", big && "score text-lg")}>{value}</dd>
+    </div>
+  );
+}
+
+/** Version of the unit shown: chosen age, chosen civ's own variant when there is one. */
+function pickVersion(versions: Variation[], age: number, civ?: string): Variation | undefined {
+  const atAge = versions.filter((v) => v.age === age);
+  return (civ ? atAge.find((v) => v.civs.includes(civ)) : undefined) ?? atAge[0];
+}
+
+type Matchup = { id: string; name: string; edge: number };
+
+const FIGHTERS = new Set(["infanterie-melee", "infanterie-distance", "cavalerie-melee", "cavalerie-distance"]);
+
+async function matchups(unitId: string, age: number, civ: string | undefined, names: Map<string, string>, groups: Map<string, string>) {
+  const units = await getUnits().catch(() => []);
+  const pickFor = (vs: DataVariation[], c?: string) => {
+    let best: DataVariation | undefined;
+    for (const v of vs) if (v.age <= age && (!c || v.civs.includes(c)) && (!best || v.age > best.age)) best = v;
+    return best;
+  };
+  const me = units.find((u) => u.id === unitId);
+  const mine = me && pickFor(me.variations, civ);
+  if (!mine) return null;
+  const all: Matchup[] = [];
+  for (const u of units) {
+    if (u.id === unitId || !FIGHTERS.has(groups.get(u.id) ?? "")) continue;
+    const v = pickFor(u.variations);
+    if (!v) continue;
+    all.push({ id: u.id, name: names.get(u.id) ?? u.name, edge: edge(mine, v).edge });
+  }
+  all.sort((a, b) => b.edge - a.edge);
+  return { beats: all.filter((m) => m.edge >= 1.25).slice(0, 5), loses: all.filter((m) => m.edge <= 0.8).reverse().slice(0, 5) };
+}
+
+function MatchupList({ title, items, good }: { title: string; items: Matchup[]; good: boolean }) {
+  return (
+    <div className="space-y-2">
+      <p className={cn("text-sm font-medium", good ? "text-success" : "text-danger")}>{title}</p>
+      {items.length === 0 ? (
+        <p className="text-sm text-muted-foreground">Aucune unité nettement.</p>
+      ) : (
+        <ul className="space-y-1 text-sm">
+          {items.map((m) => (
+            <li key={m.id} className="flex items-baseline justify-between gap-3">
+              <Link href={`${ROOT}/unites/${m.id}`} className="hover:text-brand-text">
+                {m.name}
+              </Link>
+              <span className="score text-xs text-muted-foreground tabular-nums">{(() => {
+                  const x = good ? m.edge : 1 / m.edge;
+                  return x >= 10 ? "×10+" : `×${num(x, 1)}`;
+                })()}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function Upgrades({ techs, civ, unitCivs, buildingNames }: { techs: TechInfo[]; civ?: string; unitCivs: string[]; buildingNames: Map<string, string> }) {
+  // One block per building where the upgrades are researched.
+  const byBuilding = new Map<string, { t: TechInfo; age: number; costs?: Costs; civs: string[] }[]>();
+  for (const t of techs) {
+    // Only the versions of civilizations that have this unit.
+    const versions = t.versions
+      .map((v) => ({ ...v, civs: v.civs.filter((c) => (civ ? c === civ : unitCivs.includes(c))) }))
+      .filter((v) => v.civs.length > 0);
+    if (!versions.length) continue;
+    const b = versions.flatMap((v) => v.producedBy)[0] ?? "";
+    const list = byBuilding.get(b) ?? [];
+    list.push({ t, age: Math.min(...versions.map((v) => v.age)), costs: versions[0].costs, civs: [...new Set(versions.flatMap((v) => v.civs))] });
+    byBuilding.set(b, list);
+  }
+  const blocks = [...byBuilding.entries()].sort((a, b) => b[1].length - a[1].length);
+  if (!blocks.length) return <p className="text-sm text-muted-foreground">Aucune amélioration trouvée pour cette unité.</p>;
+  return (
+    <div className="space-y-4">
+      {blocks.map(([b, list]) => (
+        <section key={b || "none"} className="space-y-2">
+          <h3 className="flex items-baseline gap-2 text-sm font-semibold">
+            {b ? (
+              <Link href={`${ROOT}/batiments/${b}`} className="hover:text-brand-text">
+                {buildingNames.get(b) ?? b}
+              </Link>
+            ) : (
+              "Sans bâtiment"
+            )}
+            <span className="text-xs font-normal text-muted-foreground tabular-nums">{list.length}</span>
+          </h3>
+          <ul className="divide-y divide-border border border-border">
+            {list
+              .sort((x, y) => x.age - y.age || x.t.fr.localeCompare(y.t.fr, "fr"))
+              .map(({ t, age, costs, civs }) => (
+                <li key={t.id}>
+                  <Link href={`${ROOT}/technologies/${t.id}${civ ? `?civ=${civ}` : ""}`} className="flex items-start gap-2.5 p-2 hover:bg-muted">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={t.icon} alt="" width={32} height={32} loading="lazy" className="size-8 shrink-0" />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex flex-wrap items-baseline gap-x-2">
+                        <span className="font-medium">{t.fr}</span>
+                        <span className="font-pixel text-[10px] text-muted-foreground">Âge {ROMAN[age]}</span>
+                      </span>
+                      {t.descriptionFr && <span className="line-clamp-2 block text-xs text-muted-foreground">{t.descriptionFr}</span>}
+                      <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                        <CostLine costs={costs} />
+                        {!civ && civs.length < unitCivs.length && <CivMarks civs={civs} max={3} />}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: string; civ?: string; age?: string }) {
+  const [el, fr, techs, buildings, units] = await Promise.all([
+    getElement("unites", id),
+    getFrench().catch(() => null),
+    getTechnologies(),
+    getCatalog("batiments"),
+    getCatalog("unites"),
+  ]);
+  if (!el) return null;
+  const civ = civParam && el.civs.includes(civParam) ? civParam : undefined;
+  const versions = el.versions.filter((v) => !civ || v.civs.includes(civ));
+  const ages = [...new Set(versions.map((v) => v.age))].sort();
+  const age = ages.includes(Number(ageParam)) ? Number(ageParam) : ages[0];
+  const v = pickVersion(versions, age, civ) ?? el.versions[0];
+  const unitNames = new Map(units.map((u) => [u.id, u.fr]));
+  const buildingNames = new Map(buildings.map((b) => [b.id, b.fr]));
+  const title = unitNames.get(id) ?? el.name;
+  const versionName = fr?.units[v.id]?.name ?? v.name;
+  const description = fr?.units[id]?.description ?? el.description;
+  const category = units.find((u) => u.id === id)?.category;
+  const producedBy = [...new Set(versions.flatMap((x) => x.producedBy ?? []))];
+  const upgrades = techs.items.filter((t) => techApplies(t, id, v.classes));
+  const fights = FIGHTERS.has(units.find((u) => u.id === id)?.group ?? "")
+    ? await matchups(id, age, civ, unitNames, new Map(units.map((u) => [u.id, u.group])))
+    : null;
+  const href = (p: { civ?: string; age?: number }) => {
+    const q = new URLSearchParams();
+    const c = "civ" in p ? p.civ : civ;
+    const a = "age" in p ? p.age : age;
+    if (c) q.set("civ", c);
+    if (a && a !== ages[0]) q.set("age", String(a));
+    const s = q.toString();
+    return `${ROOT}/unites/${id}${s ? `?${s}` : ""}`;
+  };
+  const melee = v.armor?.find((a) => a.type === "melee")?.value ?? 0;
+  const ranged = v.armor?.find((a) => a.type === "ranged")?.value ?? 0;
+  const siblings = units.filter((u) => u.group === units.find((x) => x.id === id)?.group && u.id !== id && !u.unique).slice(0, 12);
+
+  return (
+    <article className="space-y-6">
+      <header className="space-y-4">
+        <Link href={`${ROOT}/unites${civ ? `?civ=${civ}` : ""}`} className="text-sm text-muted-foreground hover:text-foreground">
+          ← Unités
+        </Link>
+        <div className="flex flex-wrap items-center gap-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={v.icon ?? el.icon} alt="" width={72} height={72} className="size-18 border border-border" />
+          <div className="min-w-0 flex-1 space-y-1">
+            <h1 className="h1-sm">{title}</h1>
+            <p className="text-sm text-muted-foreground">
+              {[category, el.unique ? "unique" : null, title !== el.name ? `en anglais ${el.name}` : null].filter(Boolean).join(" · ")}
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-x-8 gap-y-3 text-sm">
+          <div>
+            <p className="text-xs text-muted-foreground">Coût</p>
+            <CostLine costs={v.costs} />
+          </div>
+          {producedBy.length > 0 && (
+            <div>
+              <p className="text-xs text-muted-foreground">Produite par</p>
+              <p className="flex flex-wrap gap-x-2">
+                {producedBy.map((b, i) => (
+                  <Link key={b} href={`${ROOT}/batiments/${b}`} className="hover:text-brand-text">
+                    {buildingNames.get(b) ?? b}
+                    {i < producedBy.length - 1 ? "," : ""}
+                  </Link>
+                ))}
+              </p>
+            </div>
+          )}
+        </div>
+        <nav aria-label="Civilisation" className="flex flex-wrap items-center gap-1">
+          <Link
+            href={href({ civ: undefined })}
+            aria-current={!civ ? "page" : undefined}
+            className={cn("border px-2 py-1 text-xs", !civ ? "border-brand bg-brand/10" : "border-border text-muted-foreground hover:text-foreground")}
+          >
+            {el.civs.length} civs
+          </Link>
+          {el.civs.map((c) => (
+            <Link key={c} href={href({ civ: c })} aria-current={civ === c ? "page" : undefined} title={civLabel(DATA_CIVS[c] ?? c)}>
+              <CivMark code={c} className={cn("h-6 min-w-8 text-[10px]", civ === c && "border-brand bg-brand text-on-brand")} />
+            </Link>
+          ))}
+        </nav>
+      </header>
+
+      {description && <p className="max-w-3xl leading-relaxed whitespace-pre-line">{description}</p>}
+
+      {fights && (
+        <section className="grid gap-6 border border-border bg-card p-4 sm:grid-cols-2">
+          <MatchupList title="Gagne l'échange contre" items={fights.beats} good />
+          <MatchupList title="Perd l'échange contre" items={fights.loses} good={false} />
+          <p className="text-xs text-muted-foreground sm:col-span-2">
+            À ressources égales, à l&apos;{AGE_NAMES[age]?.toLowerCase()}, d&apos;après les dégâts, bonus, armures, PV et coûts, sans
+            améliorations ni micro. ×2 : deux fois plus efficace.
+          </p>
+        </section>
+      )}
+
+      <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr]">
+        <section className="space-y-4">
+          <h2 className="text-lg">Statistiques</h2>
+          <nav aria-label="Âge" className="flex border-b border-border">
+            {ages.map((a) => (
+              <Link
+                key={a}
+                href={href({ age: a })}
+                scroll={false}
+                aria-current={a === age ? "page" : undefined}
+                className={cn(
+                  "-mb-px border-b-2 px-3 py-2 font-pixel text-xs",
+                  a === age ? "border-brand text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
+                )}
+              >
+                Âge {ROMAN[a]}
+              </Link>
+            ))}
+          </nav>
+          <p className="text-sm">
+            <span className="font-medium">{versionName}</span>{" "}
+            <span className="text-muted-foreground">
+              · {AGE_NAMES[age]}
+              {civ ? ` · ${civLabel(DATA_CIVS[civ] ?? civ)}` : ""}
+            </span>
+          </p>
+          <dl className="grid grid-cols-3 gap-x-4 gap-y-3 border border-border p-3 text-sm sm:grid-cols-6">
+            <Stat label="PV" value={v.hitpoints ?? "—"} big />
+            <Stat label="Armure mêlée" value={melee} big />
+            <Stat label="Armure distance" value={ranged} big />
+            <Stat label="Vitesse" value={v.movement?.speed ? num(v.movement.speed) : "—"} />
+            <Stat label="Vision" value={v.sight?.line ? num(v.sight.line) : "—"} />
+            <Stat label="Population" value={v.costs?.popcap ?? "—"} />
+          </dl>
+          <div className="space-y-2">
+            {(v.weapons ?? []).map((w, i) => (
+              <WeaponBlock key={i} w={w} />
+            ))}
+          </div>
+          {!civ && el.civs.length > 1 && (
+            <p className="text-xs text-muted-foreground">Valeurs de base. Choisissez une civilisation pour voir sa version.</p>
+          )}
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="text-lg">Améliorations</h2>
+          <p className="text-sm text-muted-foreground">
+            Rangées par bâtiment de recherche{civ ? `, pour ${civLabel(DATA_CIVS[civ] ?? civ)}` : ", toutes civilisations"}.
+          </p>
+          <Upgrades techs={upgrades} civ={civ} unitCivs={el.civs} buildingNames={buildingNames} />
+        </section>
+      </div>
+
+      {siblings.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="text-lg">Même rôle</h2>
+          <ul className="flex gap-2 overflow-x-auto pb-1">
+            {siblings.map((u) => (
+              <li key={u.id} className="shrink-0">
+                <Link href={`${ROOT}/unites/${u.id}`} className="flex w-24 flex-col items-center gap-1 border border-border bg-card p-2 text-center text-xs hover:border-brand/60">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={u.icon} alt="" width={40} height={40} loading="lazy" className="size-10" />
+                  <span className="line-clamp-2">{u.fr}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </article>
+  );
+}

@@ -131,3 +131,16 @@ export async function getGameSummary(profileId: number, gameId: number): Promise
   return getJson(`/players/${profileId}/games/${gameId}/summary?camelize=true`);
 }
 
+
+export type MatchupStat = { civilization: string; other_civilization: string; win_rate: number; games_count: number };
+
+/** Win rate of each civilization against each other one (1v1 ranked only), cached for hours. */
+export async function getMatchupStats(leaderboard = "rm_solo"): Promise<{ patch: string; data: MatchupStat[] }> {
+  "use cache";
+  cacheLife("hours");
+  const j = await getJson<{ patch: string; data: MatchupStat[] }>(`/api/v0/stats/${leaderboard}/matchups`);
+  return {
+    patch: j.patch,
+    data: j.data.map((m) => ({ civilization: m.civilization, other_civilization: m.other_civilization, win_rate: m.win_rate, games_count: m.games_count })),
+  };
+}
