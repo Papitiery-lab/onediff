@@ -1,0 +1,70 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { getItems, ITEM_KINDS, type Item } from "@/games/lol/data/ddragon";
+
+function ItemLinks({ title, ids, byId }: { title: string; ids: string[]; byId: Map<string, Item> }) {
+  const items = ids.map((id) => byId.get(id)).filter((i): i is Item => !!i);
+  if (!items.length) return null;
+  return (
+    <section className="space-y-2">
+      <h2>{title}</h2>
+      <ul className="flex flex-wrap gap-2">
+        {items.map((i) => (
+          <li key={i.id}>
+            <Link href={`/lol/objets/${i.id}`} className="flex items-center gap-2 border border-border bg-card p-2 pr-3 text-sm hover:border-brand/60">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={i.icon} alt="" width={32} height={32} loading="lazy" className="size-8" />
+              <span>{i.name}</span>
+              <span className="text-xs tabular-nums text-res-gold">{i.price} po</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+async function Fiche({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const items = await getItems();
+  const byId = new Map(items.map((i) => [i.id, i]));
+  const item = byId.get(id);
+  if (!item) notFound();
+
+  return (
+    <article className="space-y-6">
+      <header className="space-y-3">
+        <Link href={`/lol/objets${item.kind === "legendaires" ? "" : `?type=${item.kind}`}`} className="text-sm text-muted-foreground hover:text-foreground">
+          ← {ITEM_KINDS[item.kind]}
+        </Link>
+        <div className="flex items-center gap-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={item.icon} alt="" width={64} height={64} className="size-16" />
+          <div>
+            <h1 className="text-3xl font-semibold tracking-tight">{item.name}</h1>
+            <p className="text-sm text-muted-foreground">
+              <span className="tabular-nums text-res-gold">{item.price} pièces d&apos;or</span> · {ITEM_KINDS[item.kind]}
+            </p>
+          </div>
+        </div>
+      </header>
+      {item.plaintext && <p className="text-muted-foreground">{item.plaintext}</p>}
+      <section className="max-w-2xl space-y-1 border border-border bg-card p-4 text-sm leading-relaxed">
+        {item.text.map((l, i) => (
+          <p key={i}>{l}</p>
+        ))}
+      </section>
+      <ItemLinks title="Recette" ids={item.from} byId={byId} />
+      <ItemLinks title="Sert à construire" ids={item.into} byId={byId} />
+    </article>
+  );
+}
+
+export default function ItemPage({ params }: PageProps<"/lol/objets/[id]">) {
+  return (
+    <Suspense fallback={<p className="text-muted-foreground">Chargement…</p>}>
+      <Fiche params={params} />
+    </Suspense>
+  );
+}
