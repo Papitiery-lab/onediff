@@ -20,6 +20,8 @@ import {
   type Goal,
 } from "@/games/aoe4/coach/coach";
 import { CivMasteries } from "@/games/aoe4/components/civ-masteries";
+import { GamificationHelp } from "@/games/aoe4/components/gamification-help";
+import { StyleBadges } from "@/games/aoe4/components/style-badges";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -224,6 +226,15 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
           <CivMasteries profileIds={ids} />
         </Suspense>
       </section>
+
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold">Ton style de jeu</h2>
+        <Suspense fallback={<p className="text-sm text-muted-foreground">Lecture de tes dernières parties…</p>}>
+          <StyleBadges profileIds={ids} />
+        </Suspense>
+      </section>
+
+      <GamificationHelp />
     </>
   );
 }
