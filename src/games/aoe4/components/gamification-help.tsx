@@ -47,6 +47,14 @@ export function GamificationHelp() {
           </p>
         </div>
         <div className="space-y-2">
+          <p className="font-medium text-foreground">Badges de la semaine</p>
+          <p>
+            Progrès se gagne chaque semaine : tiens 2 de tes 3 objectifs, ou gagne des points de classement sur au moins 3
+            parties. Il est remis en jeu chaque lundi. Pilier récompense la régularité : la même ligue 3 saisons de suite, avec
+            au moins 10 parties classées par saison.
+          </p>
+        </div>
+        <div className="space-y-2">
           <p className="font-medium text-foreground">Et par rapport aux autres joueurs ?</p>
           <p>
             Bientôt, chaque maîtrise dira aussi où tu te situes, par exemple « dans les 5 % de joueurs qui ont le plus joué

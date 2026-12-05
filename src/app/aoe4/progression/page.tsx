@@ -21,6 +21,7 @@ import {
 } from "@/games/aoe4/coach/coach";
 import { CivMasteries } from "@/games/aoe4/components/civ-masteries";
 import { GamificationHelp } from "@/games/aoe4/components/gamification-help";
+import { MomentBadges } from "@/games/aoe4/components/moment-badges";
 import { RhythmBadges } from "@/games/aoe4/components/rhythm-badges";
 import { StyleBadges } from "@/games/aoe4/components/style-badges";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
@@ -219,6 +220,23 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
             </div>
           </CardContent>
         </Card>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold">Badges de la semaine</h2>
+        <Suspense fallback={<p className="text-sm text-muted-foreground">Calcul de tes badges…</p>}>
+          <MomentBadges
+            profileIds={ids}
+            week={{
+              games: week.length,
+              ratingGain: week.some((g) => typeof g.me?.rating_diff === "number")
+                ? week.reduce((n, g) => n + (g.me?.rating_diff ?? 0), 0)
+                : null,
+              goalsDone: goals.filter((g) => g.done).length,
+              goalsTotal: goals.length,
+            }}
+          />
+        </Suspense>
       </section>
 
       <section className="space-y-3">
