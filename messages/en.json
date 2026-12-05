@@ -592,5 +592,16 @@
     "none": "No new video in this language yet.",
     "youtubeDown": "YouTube isn't answering right now. Check back in a few minutes.",
     "play": "Play the video"
+  },
+  "AppManifest": {
+    "description": "Level up in your games: match analysis, builds, encyclopedia and esports. No ads.",
+    "shortcutAoe4": "Age of Empires IV",
+    "shortcutEsport": "Esports",
+    "shortcutAccount": "My account"
+  },
+  "InstallApp": {
+    "install": "Install the app",
+    "share": "Share",
+    "iosHelp": "Tap <share></share> Share, then “Add to Home Screen”."
   }
 }

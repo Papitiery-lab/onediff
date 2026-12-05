@@ -1,0 +1,38 @@
+import type { MetadataRoute } from "next";
+import fr from "../../messages/fr.json";
+
+/**
+ * Makes 1DIFF installable as an app (phone home screen, Windows Start menu). The phone and
+ * Windows store apps load this same site, so every deploy updates them too.
+ * One manifest for the whole site: its texts are the French ones (the default locale).
+ */
+export default function manifest(): MetadataRoute.Manifest {
+  // Read straight from the catalogue: next-intl's request helpers don't run in route handlers.
+  const t = (key: keyof typeof fr.AppManifest) => fr.AppManifest[key];
+  return {
+    id: "/",
+    name: "1DIFF",
+    short_name: "1DIFF",
+    description: t("description"),
+    lang: "fr",
+    start_url: "/",
+    scope: "/",
+    display: "standalone",
+    orientation: "any",
+    // Night is the default 1DIFF look: the splash screen and title bar match it.
+    background_color: "#120904",
+    theme_color: "#120904",
+    categories: ["games", "sports", "entertainment"],
+    icons: [
+      { src: "/app-icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/app-icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/app-icons/maskable-192.png", sizes: "192x192", type: "image/png", purpose: "maskable" },
+      { src: "/app-icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+    ],
+    shortcuts: [
+      { name: t("shortcutAoe4"), url: "/aoe4", icons: [{ src: "/app-icons/icon-192.png", sizes: "192x192" }] },
+      { name: t("shortcutEsport"), url: "/esport", icons: [{ src: "/app-icons/icon-192.png", sizes: "192x192" }] },
+      { name: t("shortcutAccount"), url: "/compte", icons: [{ src: "/app-icons/icon-192.png", sizes: "192x192" }] },
+    ],
+  };
+}

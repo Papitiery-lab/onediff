@@ -592,5 +592,16 @@
     "none": "Pas de nouvelle vidéo dans cette langue pour l'instant.",
     "youtubeDown": "YouTube ne répond pas pour l'instant. Reviens dans quelques minutes.",
     "play": "Lire la vidéo"
+  },
+  "AppManifest": {
+    "description": "Progresse sur tes jeux : analyse de parties, builds, encyclopédie et e-sport. Sans pub.",
+    "shortcutAoe4": "Age of Empires IV",
+    "shortcutEsport": "E-sport",
+    "shortcutAccount": "Mon compte"
+  },
+  "InstallApp": {
+    "install": "Installer l'appli",
+    "share": "Partager",
+    "iosHelp": "Touche <share></share> Partager, puis « Sur l'écran d'accueil »."
   }
 }

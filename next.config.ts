@@ -14,6 +14,19 @@ const nextConfig: NextConfig = {
     // Official key art on the home page (Steam's CDN), resized and cached by Vercel.
     remotePatterns: [{ protocol: "https", hostname: "shared.akamai.steamstatic.com", pathname: "/store_item_assets/steam/apps/**" }],
   },
+  // The service worker must never be cached, or the installed apps would miss updates.
+  async headers() {
+    return [
+      {
+        source: "/sw.js",
+        headers: [
+          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self'" },
+        ],
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
