@@ -8,7 +8,6 @@ import { DismissibleDetails } from "./dismissible-details";
 export const GAMES = [
   { href: "/aoe4", short: "AoE IV", name: "Age of Empires IV" },
   { href: "/lol", short: "LoL", name: "League of Legends" },
-  { href: "/esport", short: "E-sport", name: "E-sport" },
 ];
 
 const LINK = "text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground";

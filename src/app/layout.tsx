@@ -7,6 +7,7 @@ import { GeistMono } from "geist/font/mono";
 import { cn } from "@/lib/utils";
 import { ThemeToggle, themeScript } from "@/components/common/theme-toggle";
 import { GameMenu } from "@/components/common/game-menu";
+import { GameRail } from "@/components/common/game-rail";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -49,6 +50,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <ThemeToggle />
           </nav>
         </header>
+        <Suspense fallback={null}>
+          <GameRail />
+        </Suspense>
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10">{children}</main>
         <footer className="stripes-above mt-3 px-4 py-6 text-xs text-muted-foreground">
           <div className="mx-auto flex max-w-5xl flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
