@@ -7,7 +7,10 @@ import { PageSources } from "@/components/common/page-sources";
 import { Card, CardContent } from "@/components/ui/card";
 import { Bracket, GroupCard } from "@/esport/components/bracket";
 import { dateRange, dayKey, isLive, matchDate, place, requestTime, roundLabel, stageLabel, tournamentHref, usd } from "@/esport/components/format";
-import { LiveBadge, LpCivFlag, MatchCard, PlayerName } from "@/esport/components/match";
+import { LiveBadge, LpCivFlag, MatchCard, PlayerName, streamUrl, vodUrl } from "@/esport/components/match";
+import { getTranslations } from "next-intl/server";
+import { civDrafts } from "@/esport/aoe2cm/client";
+import { AOE2CM, draftStats } from "@/esport/aoe2cm/draft";
 import { aoe4Tournament } from "@/esport/liquipedia/client";
 import { LP_CIVS, type Match, type TournamentPage } from "@/esport/liquipedia/tournament";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
@@ -201,7 +204,29 @@ function Matches({ t, now }: { t: TournamentPage; now: number }) {
   );
 }
 
-function Games({ t }: { t: TournamentPage }) {
+/** Stream, VOD and draft links of a played match. */
+async function MatchLinks({ m }: { m: Match }) {
+  const tr = await getTranslations("EsportPro");
+  const links: { label: string; url: string }[] = [];
+  const vod = vodUrl(m.vod);
+  if (vod) links.push({ label: tr("replay"), url: vod });
+  else if (m.streams[0]) links.push({ label: m.streams[0].platform === "twitch" ? "Twitch" : "YouTube", url: streamUrl(m.streams[0]) });
+  m.civDrafts.forEach((id, i) => links.push({ label: m.civDrafts.length > 1 ? `${tr("draftLink")} ${i + 1}` : tr("draftLink"), url: `${AOE2CM}/draft/${id}` }));
+  if (!links.length) return null;
+  return (
+    <p className="flex flex-wrap gap-x-3 gap-y-1 text-xs">
+      {links.map((l) => (
+        <a key={l.url} href={l.url} className="inline-flex items-center gap-1 text-brand-text hover:underline">
+          {l.label}
+          <ExternalLink className="size-3" aria-hidden />
+        </a>
+      ))}
+    </p>
+  );
+}
+
+async function Games({ t }: { t: TournamentPage }) {
+  const tr = await getTranslations("EsportPro");
   const ms = allMatches(t)
     .filter((m) => m.games.some((g) => g.winner))
     .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
@@ -231,7 +256,14 @@ function Games({ t }: { t: TournamentPage }) {
                         .map((g, i) => (
                           <li key={i} className="grid grid-cols-[1.5rem_minmax(0,1fr)_auto_auto_auto] items-center gap-2 py-1.5">
                             <span className="text-xs text-muted-foreground tabular-nums">{i + 1}</span>
-                            <span className="truncate">{g.map ?? "Carte inconnue"}</span>
+                            <span className="flex min-w-0 items-center gap-1.5">
+                              <span className="truncate">{g.map ?? "Carte inconnue"}</span>
+                              {vodUrl(g.vod) && (
+                                <a href={vodUrl(g.vod)!} className="shrink-0 text-xs text-brand-text hover:underline" aria-label={tr("replayGame", { n: i + 1 })}>
+                                  ▶
+                                </a>
+                              )}
+                            </span>
                             <span className={cn("flex items-center gap-1", g.winner !== 1 && "opacity-40")}>
                               <LpCivFlag code={g.civs[0]} />
                             </span>
@@ -242,6 +274,7 @@ function Games({ t }: { t: TournamentPage }) {
                           </li>
                         ))}
                     </ol>
+                    <MatchLinks m={m} />
                   </CardContent>
                 </Card>
               </li>
@@ -253,9 +286,13 @@ function Games({ t }: { t: TournamentPage }) {
   );
 }
 
-function Stats({ t }: { t: TournamentPage }) {
-  const games = allMatches(t).flatMap((m) => m.games.filter((g) => g.winner));
+async function Stats({ t }: { t: TournamentPage }) {
+  const tr = await getTranslations("EsportPro");
+  const played = allMatches(t).filter((m) => m.games.some((g) => g.winner));
+  const games = played.flatMap((m) => m.games.filter((g) => g.winner));
   if (!games.length) return <p className="text-muted-foreground">Les statistiques arrivent avec les premières parties.</p>;
+  const { drafts, missing } = await civDrafts(played.flatMap((m) => m.civDrafts));
+  const drafted = draftStats(drafts);
   const civs = new Map<string, { picks: number; wins: number }>();
   const maps = new Map<string, number>();
   for (const g of games) {
@@ -268,54 +305,116 @@ function Stats({ t }: { t: TournamentPage }) {
       civs.set(LP_CIVS[c], s);
     });
   }
-  const civRows = [...civs].sort((a, b) => b[1].picks - a[1].picks);
-  const maxPicks = civRows[0]?.[1].picks ?? 1;
+  // Civilizations only seen in drafts (banned every time, or never played) still get a row.
+  for (const slug of drafted.keys()) if (!civs.has(slug)) civs.set(slug, { picks: 0, wins: 0 });
+  const hasDrafts = drafts.length > 0;
+  const civRows = [...civs].sort(
+    (a, b) => b[1].picks - a[1].picks || (drafted.get(b[0])?.banned ?? 0) - (drafted.get(a[0])?.banned ?? 0),
+  );
+  const maxPicks = Math.max(1, ...civRows.map(([, s]) => s.picks));
+  const mostBanned = [...drafted].filter(([, d]) => d.banned > 0).sort((a, b) => b[1].banned - a[1].banned).slice(0, 5);
   const mapRows = [...maps].sort((a, b) => b[1] - a[1]);
   const code = (slug: string) => Object.keys(LP_CIVS).find((k) => LP_CIVS[k] === slug) ?? null;
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
       <Section title={`Civilisations (${games.length} parties)`}>
-        <table className="w-full text-sm">
-          <thead className="text-left text-xs text-muted-foreground">
-            <tr>
-              <th className="py-1 font-normal">Civilisation</th>
-              <th className="w-1/3 py-1 font-normal">Choisie</th>
-              <th className="py-1 text-right font-normal">Victoires</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-foreground/10">
-            {civRows.map(([slug, s]) => (
-              <tr key={slug}>
-                <td className="py-1.5">
-                  <span className="flex items-center gap-2">
-                    <LpCivFlag code={code(slug)} />
-                    {civLabel(slug)}
-                  </span>
-                </td>
-                <td className="py-1.5">
-                  <span className="flex items-center gap-2">
-                    <span className="h-2 bg-brand" style={{ width: `${(s.picks / maxPicks) * 100}%` }} aria-hidden />
-                    <span className="tabular-nums text-muted-foreground">{s.picks}</span>
-                  </span>
-                </td>
-                <td className="py-1.5 text-right tabular-nums">
-                  {Math.round((s.wins / s.picks) * 100)} %<span className="ml-1 text-xs text-muted-foreground">({s.wins})</span>
-                </td>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[30rem] text-sm">
+            <thead className="text-left text-xs text-muted-foreground">
+              <tr>
+                <th className="py-1 font-normal">Civilisation</th>
+                <th className="w-1/4 py-1 font-normal">{tr("played")}</th>
+                <th className="py-1 text-right font-normal">{tr("winRate")}</th>
+                {hasDrafts && (
+                  <>
+                    <th className="py-1 text-right font-normal" title={tr("pickedHelp")}>
+                      {tr("picked")}
+                    </th>
+                    <th className="py-1 text-right font-normal" title={tr("bannedHelp")}>
+                      {tr("banned")}
+                    </th>
+                  </>
+                )}
               </tr>
+            </thead>
+            <tbody className="divide-y divide-foreground/10">
+              {civRows.map(([slug, s]) => {
+                const d = drafted.get(slug);
+                return (
+                  <tr key={slug}>
+                    <td className="py-1.5">
+                      <span className="flex items-center gap-2">
+                        <LpCivFlag code={code(slug)} />
+                        {civLabel(slug)}
+                      </span>
+                    </td>
+                    <td className="py-1.5">
+                      <span className="flex items-center gap-2">
+                        {s.picks > 0 && <span className="h-2 bg-brand" style={{ width: `${(s.picks / maxPicks) * 100}%` }} aria-hidden />}
+                        <span className="tabular-nums text-muted-foreground">{s.picks}</span>
+                      </span>
+                    </td>
+                    <td className="py-1.5 text-right tabular-nums">
+                      {s.picks ? (
+                        <>
+                          {Math.round((s.wins / s.picks) * 100)} %<span className="ml-1 text-xs text-muted-foreground">({s.wins})</span>
+                        </>
+                      ) : (
+                        <span className="text-muted-foreground">–</span>
+                      )}
+                    </td>
+                    {hasDrafts && (
+                      <>
+                        <td className="py-1.5 text-right tabular-nums">{d?.picked || <span className="text-muted-foreground">0</span>}</td>
+                        <td className={cn("py-1.5 text-right tabular-nums", d?.banned && "text-danger")}>{d?.banned || <span className="text-muted-foreground">0</span>}</td>
+                      </>
+                    )}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs text-muted-foreground">
+          {hasDrafts ? (
+            <>
+              <a className="underline underline-offset-2" href={AOE2CM}>
+                {tr("draftsSource", { count: drafts.length })}
+              </a>
+              . {tr("pickedHelp")} {tr("bannedHelp")} {missing > 0 && tr("draftsMissing", { count: missing })}
+            </>
+          ) : (
+            tr("noDrafts")
+          )}
+        </p>
+      </Section>
+      <div className="min-w-0 space-y-8">
+        {mostBanned.length > 0 && (
+          <Section title={tr("mostBanned")}>
+            <ul className="divide-y divide-foreground/10 text-sm">
+              {mostBanned.map(([slug, d]) => (
+                <li key={slug} className="flex items-center gap-2 py-1.5">
+                  <LpCivFlag code={code(slug)} />
+                  <span className="min-w-0 flex-1 truncate">{civLabel(slug)}</span>
+                  <span className="tabular-nums text-muted-foreground">
+                    {d.banned}/{drafts.length}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        )}
+        <Section title="Cartes jouées">
+          <ul className="divide-y divide-foreground/10 text-sm">
+            {mapRows.map(([m, n]) => (
+              <li key={m} className="flex justify-between py-1.5">
+                <span>{m}</span>
+                <span className="tabular-nums text-muted-foreground">{n}</span>
+              </li>
             ))}
-          </tbody>
-        </table>
-      </Section>
-      <Section title="Cartes jouées">
-        <ul className="divide-y divide-foreground/10 text-sm">
-          {mapRows.map(([m, n]) => (
-            <li key={m} className="flex justify-between py-1.5">
-              <span>{m}</span>
-              <span className="tabular-nums text-muted-foreground">{n}</span>
-            </li>
-          ))}
-        </ul>
-      </Section>
+          </ul>
+        </Section>
+      </div>
     </div>
   );
 }
@@ -415,7 +514,8 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
           </>
         }
       >
-        Tournoi : page Liquipedia « {t.page.replace(/_/g, " ")} », mise à jour toutes les quinze minutes pendant le tournoi.
+        Tournoi : page Liquipedia « {t.page.replace(/_/g, " ")} », mise à jour toutes les quinze minutes pendant le tournoi. Bans et choix des
+        civilisations : drafts publics d&apos;aoe2cm.net, lus une seule fois par match.
       </PageSources>
     </article>
   );

@@ -763,5 +763,28 @@
   "Aoe4Builds": {
     "searchLabel": "Search a build or an author",
     "searchPlaceholder": "Search a build or an author…"
+  },
+  "EsportPro": {
+    "draftTitle": "Civilization draft",
+    "played": "Played",
+    "winRate": "Wins",
+    "picked": "Drafted",
+    "banned": "Banned",
+    "pickedHelp": "Drafted: number of drafts where a player took it.",
+    "bannedHelp": "Banned: number of drafts where it was banned, by either player.",
+    "draftsSource": "{count, plural, =0 {No draft read on aoe2cm.net} one {From # draft on aoe2cm.net} other {From # drafts on aoe2cm.net}}",
+    "draftsMissing": "{count, plural, one {# draft isn't answering right now.} other {# drafts aren't answering right now.}}",
+    "noDrafts": "This tournament doesn't publish its drafts: only played civilizations are known.",
+    "mostBanned": "Most banned",
+    "watch": "Watch on {platform}",
+    "replay": "Rewatch",
+    "replayGame": "Rewatch game {n}",
+    "draftLink": "Draft",
+    "proTitle": "Level up like {name}",
+    "proText": "Tournament games are played in private lobbies and aren't public. Their ranked games are: 1DIFF analyses them just like yours (build order, units, mistakes to exploit).",
+    "proCta": "See their analysed games",
+    "proUnknown": "aoe4world doesn't link this player to a game account yet: no ranked games to analyse for now.",
+    "proBadge": "Pro player",
+    "proSheet": "See their esports profile"
   }
 }

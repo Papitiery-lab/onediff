@@ -20,6 +20,8 @@ export type Match = {
   games: Game[];
   streams: { platform: "twitch" | "youtube"; channel: string }[];
   vod: string | null;
+  /** aoe2cm.net draft ids of the civilization drafts (civdraft, civdraft2…): bans and picks live there. */
+  civDrafts: string[];
 };
 
 export type MatchGroup = { title: string | null; kind: "bracket" | "list"; matches: Match[] };
@@ -135,7 +137,14 @@ export function parseMatch(id: string, value: string, label: string | null, roun
     winner,
     games,
     streams,
-    vod: orNull(t.named.vod),
+    vod: orNull(t.named.vod) ?? games.find((g) => g.vod)?.vod ?? null,
+    civDrafts: known
+      ? Object.keys(t.named)
+          .filter((k) => /^civdraft\d*$/.test(k))
+          .sort()
+          .map((k) => plain(t.named[k]))
+          .filter((id) => /^[A-Za-z0-9]{4,12}$/.test(id))
+      : [],
   };
 }
 
