@@ -1,0 +1,194 @@
+import Link from "next/link";
+import type { GameReport } from "@/games/aoe4/analysis/game";
+import type { AgeRace, DuelRow, Leader, Opening, Title } from "@/games/aoe4/analysis/insights";
+import { civLabel } from "@/games/aoe4/aoe4world/labels";
+
+const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
+const nf = new Intl.NumberFormat("fr-FR");
+const TEAM_TONE = ["bg-brand", "bg-teal"];
+
+export const GAME_SECTIONS = [
+  { id: "resume", label: "Résumé" },
+  { id: "joueurs", label: "Joueurs" },
+  { id: "ages", label: "Course aux âges" },
+  { id: "duel", label: "Duel" },
+  { id: "builds", label: "Builds" },
+  { id: "build-ref", label: "Build de référence" },
+  { id: "erreurs", label: "Erreurs adverses" },
+  { id: "compositions", label: "Compositions" },
+  { id: "detail", label: "Détail" },
+];
+
+/** Sticky table of contents of the single-page analysis. */
+export function GameNav({ sections }: { sections: { id: string; label: string }[] }) {
+  return (
+    <nav
+      aria-label="Sommaire de l'analyse"
+      className="sticky top-[72px] z-20 -mx-4 overflow-x-auto border-y border-border bg-background/95 px-4 backdrop-blur [scrollbar-width:none]"
+    >
+      <ul className="flex gap-5 whitespace-nowrap text-sm">
+        {sections.map((s) => (
+          <li key={s.id}>
+            <a href={`#${s.id}`} className="block py-2.5 text-muted-foreground hover:text-foreground">
+              {s.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+export type PlayerInsight = { opening: Opening; titles: Title[]; missing: { count: number; until: number } };
+
+/** One card per player: detected opening with its confidence, titles, missing villagers. */
+export function PlayersOverview({ report, insights, viewer }: { report: GameReport; insights: Map<number, PlayerInsight>; viewer: number }) {
+  return (
+    <div className="space-y-4">
+      {report.teams.map((team, i) => (
+        <div key={i} className="space-y-2">
+          <p className="font-pixel text-[11px] uppercase text-muted-foreground">
+            {i === 0 && report.me ? "Ton équipe" : `Équipe ${i + 1}`} · {team[0]?.player.result === "win" ? "victoire" : "défaite"}
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {team.map((p) => {
+              const ins = insights.get(p.profileId);
+              return (
+                <div key={p.profileId} className={`border bg-card p-4 ${p.profileId === viewer ? "border-foreground" : "border-border"}`}>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <Link href={`/aoe4/joueurs/${p.profileId}`} className="font-medium hover:text-brand-text">
+                      {p.player.name}
+                    </Link>
+                    <span className="text-xs text-muted-foreground">{civLabel(p.player.civilization)}</span>
+                  </div>
+                  {ins && (
+                    <>
+                      <p className="mt-2 text-sm">
+                        <span className="font-pixel text-[11px] uppercase text-muted-foreground">Ouverture </span>
+                        <span className="font-medium">{ins.opening.label}</span>{" "}
+                        <span className="tabular-nums text-muted-foreground">{ins.opening.confidence} %</span>
+                      </p>
+                      {ins.opening.reason && <p className="text-xs text-muted-foreground">{ins.opening.reason}</p>}
+                      {ins.titles.length > 0 && (
+                        <ul className="mt-2 flex flex-wrap gap-1.5">
+                          {ins.titles.map((t) => (
+                            <li
+                              key={t.id}
+                              title={t.detail}
+                              className={`border px-2 py-0.5 font-pixel text-[10px] uppercase ${t.good ? "border-success/60 text-success" : "border-danger/60 text-danger"}`}
+                            >
+                              {t.label}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      <p className="mt-2 text-sm text-muted-foreground">
+                        {ins.missing.count <= 1 ? (
+                          <>Production de villageois quasi continue jusqu&apos;à {clock(ins.missing.until)}.</>
+                        ) : (
+                          <>
+                            Environ <span className="font-medium text-danger">{ins.missing.count} villageois manquants</span> à{" "}
+                            {clock(ins.missing.until)} par rapport à un centre-ville qui en produit un toutes les 20 s sans s&apos;arrêter.
+                          </>
+                        )}
+                      </p>
+                    </>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Age race: each age on a time track, every player placed at their time, first one marked. */
+export function AgeRaceView({ race, teamIndex }: { race: AgeRace; teamIndex: (team: number) => number }) {
+  // One time axis for every age, from 0:00 to a bit after the last age-up.
+  const span = Math.max(...race.flatMap((a) => a.entries.map((e) => e.at))) * 1.05;
+  const ticks = Array.from({ length: Math.floor(span / 300) + 1 }, (_, i) => i * 300);
+  const pos = (t: number) => `${(100 * t) / span}%`;
+  return (
+    <div className="space-y-5">
+      {race.map((a) => (
+        <div key={a.age} className="grid gap-2 sm:grid-cols-[7rem_1fr] sm:items-center">
+          <p className="font-pixel text-xs uppercase">{a.age}</p>
+          <div>
+            <div className="relative h-8 border-b-2 border-border">
+              {ticks.map((t) => (
+                <span key={t} className="absolute bottom-0 h-2 w-px bg-border" style={{ left: pos(t) }}>
+                  <span className="absolute top-2 -translate-x-1/2 text-[10px] text-muted-foreground">{clock(t)}</span>
+                </span>
+              ))}
+              {a.entries.map((e, i) => (
+                <span
+                  key={e.profileId}
+                  title={`${e.name} · ${clock(e.at)}`}
+                  className={`absolute bottom-0 size-3 -translate-x-1/2 translate-y-1/2 ${TEAM_TONE[teamIndex(e.team) % 2]} ${i === 0 ? "size-4 outline-2 outline-foreground" : ""}`}
+                  style={{ left: pos(e.at) }}
+                />
+              ))}
+            </div>
+            <ol className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              {a.entries.map((e, i) => (
+                <li key={e.profileId} className="flex items-center gap-1.5">
+                  <span className={`inline-block size-2.5 ${TEAM_TONE[teamIndex(e.team) % 2]}`} />
+                  <span className={i === 0 ? "font-medium" : ""}>{e.name}</span>
+                  <span className="tabular-nums text-muted-foreground">
+                    {clock(e.at)}
+                    {i > 0 ? ` (+${clock(e.at - a.entries[0].at)})` : " · premier"}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      ))}
+      <p className="text-xs text-muted-foreground">Orange : ton équipe (ou l&apos;équipe 1). Turquoise : l&apos;équipe d&apos;en face.</p>
+    </div>
+  );
+}
+
+/** Score leaders, then team against team bars. */
+export function LeadersAndDuel({ leaders, duel, teamNames }: { leaders: Leader[]; duel: DuelRow[]; teamNames: string[] }) {
+  return (
+    <div className="grid gap-6 md:grid-cols-[1fr_1.4fr]">
+      <ul className="divide-y divide-border border-y border-border text-sm">
+        {leaders.map((l) => (
+          <li key={l.category} className="flex items-baseline justify-between gap-3 py-2">
+            <span className="text-muted-foreground">{l.category}</span>
+            <span>
+              <span className="font-medium">{l.name}</span> <span className="tabular-nums text-muted-foreground">{nf.format(l.value)}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      {teamNames.length === 2 && (
+        <div className="space-y-3">
+          <p className="flex justify-between text-xs text-muted-foreground">
+            <span className="flex items-center gap-1.5"><span className={`inline-block size-2.5 ${TEAM_TONE[0]}`} />{teamNames[0]}</span>
+            <span className="flex items-center gap-1.5">{teamNames[1]}<span className={`inline-block size-2.5 ${TEAM_TONE[1]}`} /></span>
+          </p>
+          {duel.map((r) => {
+            const total = r.values[0] + r.values[1] || 1;
+            return (
+              <div key={r.label}>
+                <p className="mb-1 flex justify-between text-sm">
+                  <span className="tabular-nums">{nf.format(r.values[0])}</span>
+                  <span className="text-muted-foreground">{r.label}</span>
+                  <span className="tabular-nums">{nf.format(r.values[1])}</span>
+                </p>
+                <div className="flex h-3 gap-0.5">
+                  <span className={TEAM_TONE[0]} style={{ width: `${(100 * r.values[0]) / total}%` }} />
+                  <span className={TEAM_TONE[1]} style={{ width: `${(100 * r.values[1]) / total}%` }} />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
