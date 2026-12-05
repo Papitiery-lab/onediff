@@ -1,0 +1,91 @@
+import { searchPlayers } from "@/games/aoe4/aoe4world/client";
+import { civLabel } from "@/games/aoe4/aoe4world/labels";
+import { CIV_GUIDE } from "@/games/aoe4/data/civ-guide";
+import { getCatalog, getTechnologies, type CatalogItem } from "@/games/aoe4/data/encyclopedia";
+import { getChampions, getItems } from "@/games/lol/data/ddragon";
+import { fuzzyRank } from "@/lib/fuzzy";
+
+/** One suggestion under a search field. */
+/** `value` is what a form receives when the pick fills the field (a profile id for players). */
+export type Suggestion = { label: string; href: string; detail?: string; icon?: string; group?: string; value?: string };
+
+export const SOURCES = ["encyclopedie", "unites", "batiments", "technologies", "joueurs-aoe4", "champions", "objets"] as const;
+export type Source = (typeof SOURCES)[number];
+const isSource = (s: string | null): s is Source => SOURCES.includes(s as Source);
+
+const ENC = "/aoe4/encyclopedie";
+
+async function catalog(kind: "unites" | "batiments" | "technologies", q: string, limit: number): Promise<Suggestion[]> {
+  const items: CatalogItem[] = kind === "technologies" ? (await getTechnologies()).items : await getCatalog(kind);
+  const group = { unites: "Unité", batiments: "Bâtiment", technologies: "Technologie" }[kind];
+  // Variants of one unit share its name (e.g. a civ's own version): suggest the name once.
+  const seen = new Set<string>();
+  const unique = items.filter((i) => !seen.has(i.fr) && seen.add(i.fr));
+  return fuzzyRank(q, unique, (i) => [i.fr, i.en], (i) => i.fr, limit).map((i) => ({
+    label: i.fr,
+    href: `${ENC}/${kind}/${i.id}`,
+    detail: i.fr !== i.en ? i.en : undefined,
+    icon: i.icon,
+    group,
+  }));
+}
+
+function civs(q: string, limit: number): Suggestion[] {
+  const list = Object.entries(CIV_GUIDE).map(([slug, g]) => ({ slug, label: civLabel(slug), keywords: g.keywords }));
+  return fuzzyRank(q, list, (c) => [c.label, c.slug.replace(/_/g, " "), ...c.keywords], (c) => c.label, limit).map((c) => ({
+    label: c.label,
+    href: `${ENC}/civilisations/${c.slug}`,
+    group: "Civilisation",
+  }));
+}
+
+async function suggest(source: Source, q: string): Promise<Suggestion[]> {
+  switch (source) {
+    case "encyclopedie": {
+      const [c, u, b, t] = await Promise.all([civs(q, 3), catalog("unites", q, 4), catalog("batiments", q, 3), catalog("technologies", q, 3)]);
+      return [...c, ...u, ...b, ...t].slice(0, 10);
+    }
+    case "unites":
+    case "batiments":
+    case "technologies":
+      return catalog(source, q, 8);
+    case "joueurs-aoe4": {
+      const { players } = await searchPlayers(q);
+      const lower = q.toLowerCase();
+      const rank = (name: string) => (name.toLowerCase() === lower ? 0 : name.toLowerCase().startsWith(lower) ? 1 : 2);
+      return [...players]
+        .sort((a, b) => rank(a.name) - rank(b.name) || (b.last_game_at ?? "").localeCompare(a.last_game_at ?? ""))
+        .slice(0, 8)
+        .map((p) => ({ label: p.name, href: `/aoe4/joueurs/${p.profile_id}`, detail: p.country?.toUpperCase(), value: String(p.profile_id) }));
+    }
+    case "champions":
+      return fuzzyRank(q, await getChampions(), (c) => [c.name, c.id, c.title], (c) => c.name).map((c) => ({
+        label: c.name,
+        href: `/lol/champions/${c.id}`,
+        detail: c.title,
+        icon: c.icon,
+      }));
+    case "objets":
+      return fuzzyRank(q, await getItems(), (i) => [i.name], (i) => i.name).map((i) => ({
+        label: i.name,
+        href: `/lol/objets/${i.id}`,
+        detail: `${i.price} PO`,
+        icon: i.icon,
+      }));
+  }
+}
+
+/** Suggestions for a search field, forgiving typos: `?source=encyclopedie&q=chevlier`. */
+export async function GET(req: Request) {
+  const sp = new URL(req.url).searchParams;
+  const source = sp.get("source");
+  const q = sp.get("q")?.trim() ?? "";
+  // Players come from aoe4world, which needs 3 letters; the local lists answer from 2.
+  if (!isSource(source) || q.length < (source === "joueurs-aoe4" ? 3 : 2)) return Response.json({ hits: [] });
+  try {
+    return Response.json({ hits: await suggest(source, q) });
+  } catch (e) {
+    console.error(e);
+    return Response.json({ hits: [] });
+  }
+}

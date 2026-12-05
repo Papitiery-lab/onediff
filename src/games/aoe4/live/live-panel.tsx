@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
 import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { rankLevelLabel } from "@/games/aoe4/aoe4world/stats";

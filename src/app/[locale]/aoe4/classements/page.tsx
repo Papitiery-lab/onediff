@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { Autocomplete } from "@/components/common/autocomplete";
 import { Suspense } from "react";
 import { getLeaderboard } from "@/games/aoe4/aoe4world/client";
 import { LEADERBOARD_MODES, rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
@@ -33,12 +34,16 @@ async function Board({ searchParams }: { searchParams: Promise<Search> }) {
       />
       <form action={PATH} className="flex max-w-md gap-2" role="search">
         {base.mode && <input type="hidden" name="mode" value={base.mode} />}
-        <input
-          name="q"
+        <Autocomplete
+          source="joueurs-aoe4"
           defaultValue={q}
-          aria-label="Chercher un joueur dans ce classement"
+          pick="submit"
+          send="label"
+          type="text"
+          label="Chercher un joueur dans ce classement"
           placeholder="Chercher un joueur dans ce classement"
-          className="h-10 flex-1 rounded-md border border-border bg-card px-3 text-base sm:text-sm"
+          className="flex-1"
+          inputClassName="h-10 rounded-md border border-border bg-card px-3 text-base sm:text-sm"
         />
         <button className="h-10 rounded-md bg-brand px-4 text-sm font-medium text-on-brand hover:bg-brand/90">Chercher</button>
       </form>

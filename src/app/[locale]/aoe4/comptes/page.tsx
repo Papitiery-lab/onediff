@@ -1,7 +1,9 @@
 import { Link } from "@/i18n/navigation";
 import { ResultMark } from "@/components/common/result-mark";
 import { Suspense } from "react";
-import { ChevronRight, X } from "lucide-react";
+import { ChevronRight } from "lucide-react";
+import { RemoveChipLink } from "@/components/common/removable-chip";
+import { Autocomplete } from "@/components/common/autocomplete";
 import { getPlayer, getPlayerGames, searchPlayers } from "@/games/aoe4/aoe4world/client";
 import { RestoreMyAccounts, SyncMyAccounts } from "@/games/aoe4/components/my-accounts";
 import { civTotals, mergeGames, parseProfileIds, totalsByMode } from "@/games/aoe4/aoe4world/accounts";
@@ -19,12 +21,16 @@ function AddForm({ ids }: { ids: number[] }) {
   return (
     <form action={PATH} className="flex max-w-xl flex-wrap gap-2">
       <input type="hidden" name="ids" value={ids.join(",")} />
-      <input
+      <Autocomplete
+        source="joueurs-aoe4"
         name="ajout"
-        required
-        aria-label="Pseudo, lien aoe4world ou identifiant du compte à ajouter"
+        pick="submit"
+        firstOnEnter
+        type="text"
+        label="Pseudo, lien aoe4world ou identifiant du compte à ajouter"
         placeholder="Pseudo, lien aoe4world ou identifiant du compte à ajouter"
-        className="h-10 min-w-0 flex-1 rounded-md border border-border bg-card px-3 text-base sm:text-sm"
+        className="min-w-0 flex-1"
+        inputClassName="h-10 rounded-md border border-border bg-card px-3 text-base sm:text-sm"
       />
       <button className="h-10 rounded-md bg-brand px-4 text-sm font-medium text-on-brand hover:bg-brand/90">Ajouter</button>
     </form>
@@ -125,17 +131,15 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
       <section className="space-y-3">
         <div className="flex flex-wrap gap-2">
           {players.map((p) => (
-            <span key={p.profile_id} className="inline-flex items-center gap-2 rounded-md border border-border bg-card py-1.5 pr-1.5 pl-3 text-sm">
+            <span key={p.profile_id} data-removable="chip" className="inline-flex items-center gap-2 rounded-md border border-border bg-card py-1.5 pr-1.5 pl-3 text-sm">
               <Link href={`/aoe4/joueurs/${p.profile_id}`} className="font-medium hover:text-brand-text">
                 {p.name}
               </Link>
-              <Link
+              <RemoveChipLink
                 href={`${PATH}?ids=${valid.filter((i) => i !== p.profile_id).join(",")}`}
-                aria-label={`Retirer ${p.name}`}
-                className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
-              >
-                <X className="size-3.5" />
-              </Link>
+                label={`Retirer ${p.name}`}
+                done={`${p.name} retiré`}
+              />
             </span>
           ))}
         </div>

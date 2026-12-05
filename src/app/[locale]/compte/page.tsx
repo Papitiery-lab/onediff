@@ -1,6 +1,8 @@
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
-import { ArrowRight, BadgeCheck, CircleHelp, LogOut, Plus, X } from "lucide-react";
+import { ArrowRight, BadgeCheck, CircleHelp, LogOut, Plus } from "lucide-react";
+import { RemoveButton } from "@/components/common/remove-button";
+import { Autocomplete } from "@/components/common/autocomplete";
 import { readSession } from "@/core/auth/cookies";
 import { profileIds, secret } from "@/core/auth/session";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -52,12 +54,16 @@ function SteamButton({ label }: { label: string }) {
 function ManualForm() {
   return (
     <form action={addManualAccount} className="flex max-w-xl flex-wrap gap-2 pt-2">
-      <input
+      <Autocomplete
+        source="joueurs-aoe4"
         name="profil"
-        required
-        aria-label="Lien ou numéro du profil aoe4world"
-        placeholder="Profil Xbox ou autre : lien ou numéro aoe4world"
-        className="h-10 min-w-0 flex-1 rounded-md border border-border bg-card px-3 text-base sm:text-sm"
+        pick="submit"
+        firstOnEnter
+        type="text"
+        label="Pseudo, lien ou numéro du profil aoe4world"
+        placeholder="Profil Xbox ou autre : pseudo, lien ou numéro aoe4world"
+        className="min-w-0 flex-1"
+        inputClassName="h-10 rounded-md border border-border bg-card px-3 text-base sm:text-sm"
       />
       <button className="h-10 rounded-md border border-border px-4 text-sm hover:bg-muted">Ajouter</button>
     </form>
@@ -112,7 +118,7 @@ async function Account({ searchParams }: { searchParams: Promise<Search> }) {
             </CardHeader>
             <CardContent className="divide-y divide-border">
               {session.steam.map((a) => (
-                <div key={a.steamId} className="flex items-center gap-3 py-2.5">
+                <div key={a.steamId} data-removable className="flex items-center gap-3 py-2.5">
                   {a.avatar ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={a.avatar} alt="" width={32} height={32} className="size-8 rounded" />
@@ -134,14 +140,12 @@ async function Account({ searchParams }: { searchParams: Promise<Search> }) {
                   </div>
                   <form action={removeLinkedAccount}>
                     <input type="hidden" name="steamId" value={a.steamId} />
-                    <button aria-label={`Retirer ${a.name}`} className="rounded p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground">
-                      <X className="size-4" />
-                    </button>
+                    <RemoveButton label={`Retirer ${a.name}`} done={`${a.name} retiré`} />
                   </form>
                 </div>
               ))}
               {session.manual.map((m) => (
-                <div key={m.profileId} className="flex items-center gap-3 py-2.5">
+                <div key={m.profileId} data-removable className="flex items-center gap-3 py-2.5">
                   <span className="size-8 rounded bg-muted" />
                   <div className="min-w-0 flex-1">
                     <Link href={`/aoe4/joueurs/${m.profileId}`} className="font-medium hover:text-brand-text">
@@ -153,9 +157,7 @@ async function Account({ searchParams }: { searchParams: Promise<Search> }) {
                   </div>
                   <form action={removeLinkedAccount}>
                     <input type="hidden" name="profileId" value={m.profileId} />
-                    <button aria-label={`Retirer ${m.name}`} className="rounded p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground">
-                      <X className="size-4" />
-                    </button>
+                    <RemoveButton label={`Retirer ${m.name}`} done={`${m.name} retiré`} />
                   </form>
                 </div>
               ))}

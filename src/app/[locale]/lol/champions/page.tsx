@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { Autocomplete } from "@/components/common/autocomplete";
 import { Suspense } from "react";
 import { getChampions, isRole, ROLES, type Role } from "@/games/lol/data/ddragon";
 import { PatchNote } from "@/games/lol/components/patch-note";
@@ -31,12 +32,13 @@ async function List({ searchParams }: { searchParams: Promise<Search> }) {
       />
       <form action={PATH} className="flex flex-wrap items-center gap-2" role="search">
         {role && <input type="hidden" name="role" value={role} />}
-        <input
-          name="q"
+        <Autocomplete
+          source="champions"
           defaultValue={q}
-          aria-label="Chercher un champion"
+          label="Chercher un champion"
           placeholder="Chercher un champion"
-          className="h-10 min-w-0 flex-1 rounded-md border border-border bg-card px-3 text-base sm:max-w-xs sm:text-sm"
+          className="min-w-0 flex-1 sm:max-w-xs"
+          inputClassName="h-10 rounded-md border border-border bg-card px-3 text-base sm:text-sm"
         />
         <button className="h-10 rounded-md border border-border px-4 text-sm hover:bg-muted">Chercher</button>
       </form>
