@@ -6,6 +6,7 @@ import { getMatchupStats, matchupsOf, matrix, MIN_MATCHUP_GAMES, type MatchupSta
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { flagSrc } from "@/games/aoe4/components/civ-flag";
 
 export const metadata = { title: "Matchups des civilisations AoE IV" };
 
@@ -94,10 +95,40 @@ function OneCiv({ data, civ, base }: { data: MatchupStat[]; civ: string; base: R
   );
 }
 
+/** Phone view: the matrix needs ~25 columns, so pick a civilization and read its matchups as a list. */
+function CivPicker({ data, base }: { data: MatchupStat[]; base: Record<string, string | undefined> }) {
+  const { civs } = matrix(data, civLabel);
+  const overall = (c: string) => {
+    const rows = data.filter((m) => m.civilization === c && m.other_civilization !== c);
+    const n = rows.reduce((s, m) => s + m.games_count, 0);
+    return n ? rows.reduce((s, m) => s + m.win_rate * m.games_count, 0) / n : 50;
+  };
+  return (
+    <section className="space-y-2 md:hidden">
+      <h2 className="text-lg font-semibold">Choisis une civilisation</h2>
+      <ul className="divide-y divide-border">
+        {civs.map((c) => {
+          const w = overall(c);
+          return (
+            <li key={c}>
+              <Link href={withParams(PATH, base, { civ: c })} className="flex items-center gap-3 py-2.5 text-sm hover:text-brand-text">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={flagSrc(c)} alt="" width={24} height={16} className="h-4 w-6 shrink-0 rounded-sm object-cover" />
+                <span className="min-w-0 flex-1 truncate">{civLabel(c)}</span>
+                <span className={cn("tabular-nums", w >= 50 ? "text-success" : "text-danger")}>{pct(w)}</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 function Table({ data, base }: { data: MatchupStat[]; base: Record<string, string | undefined> }) {
   const { civs, cell } = matrix(data, civLabel);
   return (
-    <div className="-mx-4 overflow-x-auto px-4">
+    <div className="-mx-4 hidden overflow-x-auto px-4 md:block">
       <table className="table-fixed border-collapse text-xs tabular-nums">
         <caption className="sr-only">Taux de victoire de la civilisation en ligne contre la civilisation en colonne</caption>
         <thead>
@@ -169,7 +200,11 @@ async function Matchups({ searchParams }: { searchParams: Promise<Search> }) {
       </div>
       <p className="text-sm text-muted-foreground">
         {Math.round(games).toLocaleString("fr-FR")} parties analysées par aoe4world, patch {stats.patch.split(",").pop()}.
-        {civ ? "" : " Chaque case donne le taux de victoire de la civilisation en ligne contre celle en colonne. En gris : moins de " + MIN_MATCHUP_GAMES + " parties."}
+        {civ ? null : (
+          <span className="hidden md:inline">
+            {" "}Chaque case donne le taux de victoire de la civilisation en ligne contre celle en colonne. En gris : moins de {MIN_MATCHUP_GAMES} parties.
+          </span>
+        )}
       </p>
       {civ ? (
         <>
@@ -182,7 +217,10 @@ async function Matchups({ searchParams }: { searchParams: Promise<Search> }) {
           <OneCiv data={stats.data} civ={civ} base={base} />
         </>
       ) : (
-        <Table data={stats.data} base={base} />
+        <>
+          <CivPicker data={stats.data} base={base} />
+          <Table data={stats.data} base={base} />
+        </>
       )}
     </>
   );
