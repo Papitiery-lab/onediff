@@ -1,20 +1,30 @@
-import { Suspense } from "react";
-import { GameSubnav, GameSubnavLinks, type SubnavItem } from "@/components/common/game-subnav";
+import { GameTabs, type GameNav } from "@/components/common/game-tabs";
 
-const ITEMS: SubnavItem[] = [
-  { href: "/lol", label: "Vue d'ensemble", exact: true },
-  { href: "/lol/joueurs", label: "Joueurs" },
-  { href: "/lol/champions", label: "Champions" },
-  { href: "/lol/objets", label: "Objets" },
-  { href: "/lol/runes", label: "Runes" },
-];
-
-const BAR = { game: "League of Legends", short: "LoL", colorClass: "text-game-lol-text", items: ITEMS };
+/** LoL: the tabs that have pages so far (E-sport comes later). */
+export const LOL_NAV: GameNav = {
+  game: "League of Legends",
+  short: "LoL",
+  colorClass: "text-game-lol-text",
+  tabs: [
+    { label: "Accueil", href: "/lol", exact: true },
+    {
+      label: "Méta",
+      href: "/lol/patchs",
+      links: [{ href: "/lol/patchs", label: "Patchs" }],
+    },
+    {
+      label: "Guides",
+      href: "/lol/champions",
+      links: [
+        { href: "/lol/champions", label: "Champions" },
+        { href: "/lol/objets", label: "Objets" },
+        { href: "/lol/runes", label: "Runes" },
+      ],
+    },
+    { label: "Moi", href: "/lol/joueurs" },
+  ],
+};
 
 export function LolSubnav() {
-  return (
-    <Suspense fallback={<GameSubnavLinks {...BAR} path="" />}>
-      <GameSubnav {...BAR} />
-    </Suspense>
-  );
+  return <GameTabs nav={LOL_NAV} />;
 }

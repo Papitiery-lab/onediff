@@ -63,7 +63,7 @@ async function PlayerSheet({ params }: { params: Promise<Params> }) {
   return (
     <article className="space-y-8">
       <header className="space-y-3">
-        <Link href="/esport" className="text-sm text-muted-foreground hover:text-foreground">
+        <Link href="/aoe4/esport" className="text-sm text-muted-foreground hover:text-foreground">
           ← E-sport
         </Link>
         <h1 className="font-pixel text-3xl">{p.name}</h1>

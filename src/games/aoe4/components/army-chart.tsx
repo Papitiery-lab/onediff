@@ -18,25 +18,33 @@ const PAD = { l: 34, r: 12, t: 12, b: 40 };
 export type AgeMark = { at: number; label: string };
 
 /**
- * Military units alive on each side over time, with the viewer's age-ups as
- * vertical lines and villager deaths as ticks under the axis. Hover for values.
+ * Two curves over time, ours against theirs (military units alive, or income), with
+ * the viewer's age-ups as vertical lines and villager deaths as ticks under the axis.
+ * Hover for values.
  */
 export function ArmyChart({
   points,
   ages,
   villagerDeaths,
   names,
+  label = "Unités militaires en vie",
+  note = "Traits pointillés : tes passages d'âge. Sous l'axe : villageois perdus.",
 }: {
   points: ArmyPoint[];
   ages: AgeMark[];
-  villagerDeaths: { mine: number[]; theirs: number[] };
+  villagerDeaths?: { mine: number[]; theirs: number[] };
   names: { mine: string; theirs: string };
+  /** What the curves count, for screen readers. */
+  label?: string;
+  note?: string;
 }) {
   const [hover, setHover] = useState<number | null>(null);
   if (points.length < 2) return null;
   const end = points.at(-1)!.at;
   const top = Math.max(5, ...points.map((p) => Math.max(p.mine, p.theirs)));
-  const yMax = Math.ceil(top / 10) * 10;
+  // Round the axis to a readable step (10, 100, 1000…).
+  const unit = 10 ** Math.max(1, Math.floor(Math.log10(top)));
+  const yMax = Math.ceil(top / unit) * unit;
   const x = (t: number) => PAD.l + ((W - PAD.l - PAD.r) * t) / end;
   const y = (v: number) => PAD.t + (H - PAD.t - PAD.b) * (1 - v / yMax);
   const path = (k: "mine" | "theirs") => points.map((p, i) => `${i ? "L" : "M"}${x(p.at).toFixed(1)},${y(p[k]).toFixed(1)}`).join("");
@@ -61,14 +69,14 @@ export function ArmyChart({
         <span className="flex items-center gap-1.5">
           <span className={`inline-block h-0.5 w-4 ${THEIRS_FILL}`} /> {names.theirs}
         </span>
-        <span>Traits pointillés : tes passages d&apos;âge. Sous l&apos;axe : villageois perdus.</span>
+        <span>{note}</span>
       </figcaption>
       <div className="relative">
         <svg
           viewBox={`0 0 ${W} ${H}`}
           className="w-full touch-none select-none"
           role="img"
-          aria-label={`Unités militaires en vie, ${names.mine} contre ${names.theirs}`}
+          aria-label={`${label}, ${names.mine} contre ${names.theirs}`}
           onPointerMove={onMove}
           onPointerLeave={() => setHover(null)}
         >
@@ -76,7 +84,7 @@ export function ArmyChart({
             <g key={v}>
               <line x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} className="stroke-border" strokeWidth={1} />
               <text x={PAD.l - 6} y={y(v) + 3} textAnchor="end" className="fill-muted-foreground text-[10px]">
-                {v}
+                {v.toLocaleString("fr-FR")}
               </text>
             </g>
           ))}
@@ -93,10 +101,10 @@ export function ArmyChart({
               </text>
             </g>
           ))}
-          {villagerDeaths.mine.map((t, i) => (
+          {villagerDeaths?.mine.map((t, i) => (
             <line key={`m${i}`} x1={x(t)} x2={x(t)} y1={base + 4} y2={base + 11} className={MINE} strokeWidth={2} />
           ))}
-          {villagerDeaths.theirs.map((t, i) => (
+          {villagerDeaths?.theirs.map((t, i) => (
             <line key={`t${i}`} x1={x(t)} x2={x(t)} y1={base + 13} y2={base + 20} className={THEIRS} strokeWidth={2} />
           ))}
           <path d={path("theirs")} fill="none" strokeWidth={2} strokeLinejoin="round" className={THEIRS} />
@@ -111,11 +119,11 @@ export function ArmyChart({
             <p className="text-muted-foreground">{clock(h.at)}</p>
             <p className="flex items-center gap-1.5">
               <span className={`inline-block h-0.5 w-3 ${MINE_FILL}`} />
-              <strong className="tabular-nums">{h.mine}</strong> {names.mine}
+              <strong className="tabular-nums">{h.mine.toLocaleString("fr-FR")}</strong> {names.mine}
             </p>
             <p className="flex items-center gap-1.5">
               <span className={`inline-block h-0.5 w-3 ${THEIRS_FILL}`} />
-              <strong className="tabular-nums">{h.theirs}</strong> {names.theirs}
+              <strong className="tabular-nums">{h.theirs.toLocaleString("fr-FR")}</strong> {names.theirs}
             </p>
           </div>
         )}

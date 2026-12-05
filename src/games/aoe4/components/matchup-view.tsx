@@ -15,6 +15,27 @@ const FIGHT: Record<Fight["kind"], string> = { raided: "Raid subi", raiding: "Ra
 const losses = (x: Fight["mine"]) =>
   [x.villagers && `${x.villagers} vill.`, x.units && `${x.units} unités`, x.buildings && `${x.buildings} bât.`].filter(Boolean).join(", ") || "rien";
 
+/** Readings, one card each, coloured by how good the choice was. */
+export function ReadingList({ readings }: { readings: Reading[] }) {
+  if (readings.length === 0) return null;
+  return (
+    <ul className="space-y-3">
+      {readings.map((r) => {
+        const { icon: Icon, color, ring } = TONE[r.tone];
+        return (
+          <li key={r.title} className={`flex gap-3 border bg-card p-4 ${ring}`}>
+            <Icon className={`mt-0.5 size-5 shrink-0 ${color}`} aria-hidden="true" />
+            <div>
+              <p className="font-medium">{r.title}</p>
+              <p className="text-muted-foreground">{r.detail}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 /** Your opening against theirs, the reading of the match-up, armies over time and every fight. */
 export function MatchupView({ report, solo }: { report: MatchupReport; solo: boolean }) {
   const f = report.me.facts;
@@ -27,14 +48,14 @@ export function MatchupView({ report, solo }: { report: MatchupReport; solo: boo
   return (
     <div className="space-y-5">
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="border border-border bg-card p-4">
+        <div className="rounded-xl border border-border bg-card p-4">
           <p className="font-pixel text-[11px] uppercase text-muted-foreground">Toi</p>
           <p className="mt-1 font-medium">
             {report.me.opening.label} <span className="tabular-nums text-muted-foreground">{report.me.opening.confidence} %</span>
           </p>
           <p className="text-xs text-muted-foreground">{report.me.opening.reason}</p>
         </div>
-        <div className="border border-border bg-card p-4">
+        <div className="rounded-xl border border-border bg-card p-4">
           <p className="font-pixel text-[11px] uppercase text-muted-foreground">En face</p>
           <ul className="mt-1 space-y-1">
             {report.opponents.map((o) => (
@@ -48,24 +69,9 @@ export function MatchupView({ report, solo }: { report: MatchupReport; solo: boo
         </div>
       </div>
 
-      {report.readings.length > 0 && (
-        <ul className="space-y-3">
-          {report.readings.map((r) => {
-            const { icon: Icon, color, ring } = TONE[r.tone];
-            return (
-              <li key={r.title} className={`flex gap-3 border bg-card p-4 ${ring}`}>
-                <Icon className={`mt-0.5 size-5 shrink-0 ${color}`} aria-hidden="true" />
-                <div>
-                  <p className="font-medium">{r.title}</p>
-                  <p className="text-muted-foreground">{r.detail}</p>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+      <ReadingList readings={report.readings} />
 
-      <div className="border border-border bg-card p-4">
+      <div className="rounded-xl border border-border bg-card p-4">
         <p className="mb-2 text-sm font-medium">Unités militaires en vie</p>
         <ArmyChart
           points={report.armies}
@@ -76,7 +82,7 @@ export function MatchupView({ report, solo }: { report: MatchupReport; solo: boo
       </div>
 
       {report.fights.length > 0 && (
-        <div className="overflow-x-auto border border-border bg-card">
+        <div className="overflow-x-auto rounded-xl border border-border bg-card">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-border text-left font-pixel text-[11px] uppercase text-muted-foreground">

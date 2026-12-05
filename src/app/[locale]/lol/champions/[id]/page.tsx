@@ -77,15 +77,15 @@ async function Fiche({ params }: { params: Promise<{ id: string }> }) {
       </header>
 
       <section className="grid gap-3 sm:grid-cols-3">
-        <div className="border border-border bg-card p-3">
+        <div className="rounded-xl border border-border bg-card p-3">
           <p className="text-xs text-muted-foreground">Rôles</p>
           <p className="font-medium">{c.roles.map((r) => ROLES[r]).join(", ") || "—"}</p>
         </div>
-        <div className="border border-border bg-card p-3">
+        <div className="rounded-xl border border-border bg-card p-3">
           <p className="text-xs text-muted-foreground">Ressource</p>
           <p className="font-medium first-letter:uppercase">{resource}</p>
         </div>
-        <div className="border border-border bg-card p-3">
+        <div className="rounded-xl border border-border bg-card p-3">
           <p className="text-xs text-muted-foreground">Difficulté (Riot)</p>
           <p className="score">{c.info.difficulty}/10</p>
         </div>

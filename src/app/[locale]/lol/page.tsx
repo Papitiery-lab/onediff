@@ -19,7 +19,7 @@ async function Sections() {
         <li key={l.href}>
           <Link
             href={l.href}
-            className="flex items-baseline justify-between gap-2 border border-border bg-card p-4 font-medium transition-colors hover:border-brand/60"
+            className="flex items-baseline justify-between gap-2 rounded-xl border border-border bg-card p-4 font-medium transition-colors hover:border-brand/60"
           >
             {l.label}
             <span className="score text-sm text-muted-foreground">{l.n}</span>

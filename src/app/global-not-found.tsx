@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GeistSans } from "geist/font/sans";
-import { Silkscreen } from "next/font/google";
+import { GeistMono } from "geist/font/mono";
 import { cn } from "@/lib/utils";
 import { themeScript } from "@/components/common/theme-toggle";
 import "./globals.css";
@@ -10,13 +10,11 @@ import "./globals.css";
  * 404 for addresses that match no page at all. It renders outside the [locale] layout,
  * so it can't know the visitor's language: it speaks both.
  */
-const silkscreen = Silkscreen({ subsets: ["latin"], weight: ["700"], variable: "--font-silkscreen" });
-
 export const metadata: Metadata = { title: "404 · 1DIFF" };
 
 export default function GlobalNotFound() {
   return (
-    <html lang="fr" suppressHydrationWarning className={cn("h-full antialiased", GeistSans.variable, silkscreen.variable)}>
+    <html lang="fr" suppressHydrationWarning className={cn("h-full antialiased", GeistSans.variable, GeistMono.variable)}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

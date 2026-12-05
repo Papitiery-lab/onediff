@@ -103,7 +103,7 @@ export function SeasonPanel({ player }: { player: Player }) {
           <p className="font-pixel text-[11px] uppercase text-muted-foreground">Saisons passées</p>
           <ul className="flex gap-2 overflow-x-auto pb-2">
             {seasons.map(([n, s]) => (
-              <li key={n} className="min-w-36 shrink-0 border border-border bg-card px-3 py-2">
+              <li key={n} className="min-w-36 shrink-0 rounded-xl border border-border bg-card px-3 py-2">
                 <p className="font-pixel text-[10px] uppercase text-muted-foreground">Saison {n}</p>
                 {LADDERS.map((l) => {
                   const x = s[l.key];

@@ -11,7 +11,7 @@ export function EncyclopediaSearch({ defaultValue, compact = false, className }:
         aria-label="Chercher dans l'encyclopédie"
         placeholder={compact ? "Unité, civ, techno…" : "Chercher une civ, une unité, un bâtiment ou une techno"}
         className={cn(
-          "h-10 min-w-0 flex-1 border border-border bg-card px-3 text-base sm:text-sm",
+          "h-10 min-w-0 flex-1 rounded-xl border border-border bg-card px-3 text-base sm:text-sm",
           compact ? "h-8 w-44 flex-none text-sm" : "sm:max-w-md",
         )}
       />

@@ -10,6 +10,7 @@ const TEAM_TONE = ["bg-brand", "bg-teal"];
 export const GAME_SECTIONS = [
   { id: "conclusion", label: "La différence" },
   { id: "strategie", label: "Stratégie" },
+  { id: "economie", label: "Ressources" },
   { id: "build-ref", label: "Comparer à un build" },
   { id: "score", label: "Note 1DIFF" },
   { id: "resume", label: "Résumé" },

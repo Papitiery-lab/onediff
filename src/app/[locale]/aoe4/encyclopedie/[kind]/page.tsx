@@ -59,7 +59,7 @@ async function List({ kind, searchParams }: { kind: Kind; searchParams: Promise<
           defaultValue={q}
           aria-label="Filtrer par nom"
           placeholder="Filtrer par nom, en français ou en anglais"
-          className="h-10 min-w-0 flex-1 border border-border bg-card px-3 text-base sm:max-w-xs sm:text-sm"
+          className="h-10 min-w-0 flex-1 rounded-xl border border-border bg-card px-3 text-base sm:max-w-xs sm:text-sm"
         />
         <button className="h-10 border border-border px-4 text-sm hover:bg-muted">Filtrer</button>
         <span className="text-sm text-muted-foreground">
@@ -99,7 +99,7 @@ async function List({ kind, searchParams }: { kind: Kind; searchParams: Promise<
                 <li key={i.id}>
                   <Link
                     href={`${path}/${i.id}${civ ? `?civ=${civ}` : ""}`}
-                    className="flex h-full items-center gap-3 border border-border bg-card p-2.5 hover:border-brand/60"
+                    className="flex h-full items-center gap-3 rounded-xl border border-border bg-card p-2.5 hover:border-brand/60"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={i.icon} alt="" width={40} height={40} loading="lazy" className="size-10 shrink-0" />

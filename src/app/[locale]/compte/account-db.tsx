@@ -31,7 +31,7 @@ function SignInButtons({ linking }: { linking: boolean }) {
             autoComplete="email"
             aria-label="Adresse e-mail"
             placeholder="ton@adresse.fr"
-            className="h-10 min-w-0 flex-1 border border-border bg-card px-3 text-base sm:text-sm"
+            className="h-10 min-w-0 flex-1 rounded-xl border border-border bg-card px-3 text-base sm:text-sm"
           />
           <button className={cls}>{linking ? "Ajouter cet e-mail" : "Recevoir un lien de connexion"}</button>
         </form>
@@ -79,7 +79,7 @@ function AddProfile({ type, placeholder }: { type: "mien" | "favori"; placeholde
         required
         aria-label={placeholder}
         placeholder={placeholder}
-        className="h-10 min-w-0 flex-1 border border-border bg-card px-3 text-base sm:text-sm"
+        className="h-10 min-w-0 flex-1 rounded-xl border border-border bg-card px-3 text-base sm:text-sm"
       />
       <button className="h-10 border border-border px-4 text-sm hover:bg-muted">Ajouter</button>
     </form>

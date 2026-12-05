@@ -19,7 +19,7 @@ const dateFmt = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short
 
 function Tile({ label, value, detail }: { label: string; value: string; detail?: string }) {
   return (
-    <div className="border border-border bg-card p-4">
+    <div className="rounded-xl border border-border bg-card p-4">
       <p className="font-pixel text-[10px] uppercase text-muted-foreground">{label}</p>
       <p className="mt-1 font-pixel text-2xl tabular-nums">{value}</p>
       {detail && <p className="text-xs text-muted-foreground">{detail}</p>}
@@ -113,7 +113,7 @@ async function History({ searchParams }: { searchParams: Promise<Search> }) {
                 />
               </div>
             )}
-            <div className="border border-border bg-card p-3 sm:p-4">
+            <div className="rounded-xl border border-border bg-card p-3 sm:p-4">
               <RatingChart series={series} />
             </div>
             {mode.filter.startsWith("rm_") && mode.filter !== "rm_1v1" ? (

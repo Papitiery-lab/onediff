@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 /** A flat block of the statistics tab. */
 export function StatBlock({ title, hint, children, className }: { title: string; hint?: string; children: ReactNode; className?: string }) {
   return (
-    <section className={cn("flex min-w-0 flex-col gap-3 border border-border bg-card p-4 sm:p-5", className)}>
+    <section className={cn("flex min-w-0 flex-col gap-3 rounded-xl border border-border bg-card p-4 sm:p-5", className)}>
       <div>
         <h3 className="text-[15px] font-semibold">{title}</h3>
         {hint && <p className="mt-1 text-[13px] text-muted-foreground">{hint}</p>}

@@ -39,7 +39,7 @@ export function MatchCard({ m, now, label, className }: { m: Match; now: number;
   const live = isLive(m, now);
   const stream = m.streams[0];
   return (
-    <div className={cn("w-full min-w-0 border bg-card text-sm", live ? "border-destructive/60" : "border-foreground/20", className)}>
+    <div className={cn("w-full min-w-0 overflow-hidden rounded-lg border bg-card text-sm", live ? "border-destructive/60" : "border-foreground/20", className)}>
       <div className="flex items-center gap-2 border-b border-foreground/10 px-2 py-1 text-[11px] text-muted-foreground">
         {live ? <LiveBadge /> : <span className="truncate">{[label, matchDate(m.date)].filter(Boolean).join(" · ")}</span>}
         <span className="ml-auto shrink-0 tabular-nums">{m.bestOf ? `BO${m.bestOf}` : ""}</span>

@@ -12,7 +12,7 @@ function ItemLinks({ title, ids, byId }: { title: string; ids: string[]; byId: M
       <ul className="flex flex-wrap gap-2">
         {items.map((i) => (
           <li key={i.id}>
-            <Link href={`/lol/objets/${i.id}`} className="flex items-center gap-2 border border-border bg-card p-2 pr-3 text-sm hover:border-brand/60">
+            <Link href={`/lol/objets/${i.id}`} className="flex items-center gap-2 rounded-xl border border-border bg-card p-2 pr-3 text-sm hover:border-brand/60">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={i.icon} alt="" width={32} height={32} loading="lazy" className="size-8" />
               <span>{i.name}</span>
@@ -50,7 +50,7 @@ async function Fiche({ params }: { params: Promise<{ id: string }> }) {
         </div>
       </header>
       {item.plaintext && <p className="text-muted-foreground">{item.plaintext}</p>}
-      <section className="max-w-2xl space-y-1 border border-border bg-card p-4 text-sm leading-relaxed">
+      <section className="max-w-2xl space-y-1 rounded-xl border border-border bg-card p-4 text-sm leading-relaxed">
         {item.text.map((l, i) => (
           <p key={i}>{l}</p>
         ))}

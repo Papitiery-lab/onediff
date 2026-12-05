@@ -1,5 +1,5 @@
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
-import { label } from "@/games/aoe4/data/names";
+import { label, resolve } from "@/games/aoe4/data/names";
 import { computeFacts, findings, THRESHOLDS, type Finding, type GameFacts } from "./aoe4";
 
 /**
@@ -8,7 +8,8 @@ import { computeFacts, findings, THRESHOLDS, type Finding, type GameFacts } from
  */
 
 export type UnitLine = { key: string; label: string; produced: number; lost: number };
-export type Step = { at: number; type: string; label: string };
+/** A build step; icon is the summary's icon path, for looking up the picture. */
+export type Step = { at: number; type: string; label: string; key?: string; icon?: string };
 
 export type PlayerReport = {
   player: SummaryPlayer;
@@ -80,6 +81,16 @@ export function unitLines(player: SummaryPlayer): UnitLine[] {
     .sort((a, b) => Number(isVillager(a.key)) - Number(isVillager(b.key)) || b.produced - a.produced || b.lost - a.lost);
 }
 
+const TIER: Record<string, string> = { "2": "amélioré", "3": "vétéran", "4": "d'élite" };
+
+/** "upgrades/spearman_3" → "Lancier vétéran": unit upgrades the names dictionary does not list. */
+function upgradeLabel(icon: string, key: string, civ: string): string | null {
+  const m = icon.match(/\/upgrades\/[a-z_]+_(\d)$/);
+  if (!m || resolve(key, { civ, type: "Upgrade", icon })) return null;
+  const unit = resolve(key, { civ, type: "Unit" });
+  return unit ? `${unit.fr} ${TIER[m[1]] ?? ""}`.trim() : null;
+}
+
 /** First time each building, unit type, technology and age appears, villagers left out. */
 export function buildSteps(player: SummaryPlayer, limit = 30): Step[] {
   const steps: Step[] = [];
@@ -93,11 +104,11 @@ export function buildSteps(player: SummaryPlayer, limit = 30): Step[] {
     const name =
       b.type === "Age"
         ? (AGES[Number(b.icon.match(/(\d)$/)?.[1])] ?? "Nouvel âge")
-        : label(key, "fr", { civ: player.civilization, type: b.type, icon: b.icon });
+        : upgradeLabel(b.icon, key, player.civilization) ?? label(key, "fr", { civ: player.civilization, type: b.type, icon: b.icon });
     const id = `${b.type}:${name}`;
     if (seen.has(id)) continue;
     seen.add(id);
-    steps.push({ at, type: b.type, label: name });
+    steps.push({ at, type: b.type, label: name, key, icon: b.icon });
   }
   return steps.sort((a, b) => a.at - b.at).slice(0, limit);
 }
