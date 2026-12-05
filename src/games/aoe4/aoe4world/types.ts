@@ -48,6 +48,7 @@ export type GamePlayer = {
   name: string;
   result: "win" | "loss" | null;
   civilization: string;
+  country?: string;
   mmr?: number | null;
   mmr_diff?: number | null;
   rating?: number | null;
@@ -62,6 +63,7 @@ export type Game = {
   kind: string;
   leaderboard: string;
   patch: number;
+  season?: number;
   average_mmr?: number | null;
   teams: { player: GamePlayer }[][];
 };

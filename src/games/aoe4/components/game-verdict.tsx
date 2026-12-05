@@ -1,0 +1,96 @@
+import type { GameVerdict, Tone } from "@/games/aoe4/analysis/verdict";
+import type { VillagerTimeline } from "@/games/aoe4/analysis/villagers";
+
+const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
+
+const TONE: Record<Tone, string> = {
+  even: "text-muted-foreground",
+  ahead: "text-success",
+  won: "text-success",
+  behind: "text-mustard",
+  lost: "text-danger",
+};
+
+/** "Why you lost / won", one line per age, then the opponents' mistakes to use next time. */
+export function VerdictView({ verdict }: { verdict: GameVerdict }) {
+  return (
+    <div className="shadow-stack mr-3 mb-3 border-2 border-foreground bg-card px-5 pb-4 sm:px-6">
+      {verdict.ages.map((a) => (
+        <div
+          key={a.age}
+          className="grid gap-x-4 gap-y-1 border-t border-border py-3.5 first:border-t-0 sm:grid-cols-[6.5rem_7.5rem_minmax(0,1fr)] sm:items-baseline"
+        >
+          <span className="font-pixel text-sm uppercase">{a.age}</span>
+          <span className={`text-sm font-semibold ${TONE[a.tone]}`}>{a.verdict}</span>
+          <span className="text-[15px] leading-relaxed">{a.detail}</span>
+        </div>
+      ))}
+      {verdict.exploit.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3.5">
+          <span className="text-sm text-muted-foreground">À exploiter la prochaine fois</span>
+          {verdict.exploit.map((e) => (
+            <span key={e} className="inline-flex h-6 items-center border border-teal px-2 text-xs">
+              {e}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+const CELL: Record<string, string> = { on: "bg-teal", off: "bg-danger/70", after: "bg-border/60" };
+
+export type VillagerRow = { profileId: number; name: string; civ: string; timeline: VillagerTimeline };
+
+/** One strip per player: each cell is a slice of the game, coloured by villager production. */
+export function VillagerStrips({ rows, viewer }: { rows: VillagerRow[]; viewer: number }) {
+  const cell = rows[0]?.timeline.cellSeconds ?? 20;
+  return (
+    <div className="space-y-3">
+      <p className="max-w-[70ch] text-sm text-muted-foreground">
+        Chaque case vaut {cell} secondes. Turquoise : des villageois sortent. Rouge : aucun villageois pendant plus de
+        35 s. Gris : après le dernier villageois. Le chiffre compte les villageois manquants au pire moment, par rapport à
+        un centre-ville qui en produit un toutes les 20 s sans s&apos;arrêter.
+      </p>
+      <div className="border border-border bg-card px-4">
+        {rows.map((r) => {
+          const t = r.timeline;
+          return (
+            <div
+              key={r.profileId}
+              className="grid gap-x-4 gap-y-2 border-t border-border py-3 first:border-t-0 sm:grid-cols-[9rem_minmax(0,1fr)_7.5rem] sm:items-center"
+            >
+              <span className="min-w-0">
+                <span className={`block truncate ${r.profileId === viewer ? "font-semibold" : ""}`}>{r.name}</span>
+                <span className="block text-xs text-muted-foreground">{r.civ}</span>
+              </span>
+              <div className="min-w-0">
+                <div aria-hidden="true" className="flex gap-px">
+                  {t.cells.map((c, i) => (
+                    <span key={i} className={`h-4 flex-1 ${CELL[c]}`} />
+                  ))}
+                </div>
+                <p className="mt-1.5 text-xs text-muted-foreground">
+                  {t.trained === 0
+                    ? "Aucun villageois produit."
+                    : t.stops.length === 0
+                      ? `Aucun arrêt jusqu'au dernier villageois (${clock(t.horizon)}).`
+                      : `${t.stops.length} arrêt${t.stops.length > 1 ? "s" : ""} · le plus long ${clock(t.longest!.to - t.longest!.from)} à partir de ${clock(t.longest!.from)}`}
+                </p>
+              </div>
+              <div className="sm:text-right">
+                <span className={`score text-xl tabular-nums ${t.missing > 0 ? "text-danger" : "text-success"}`}>
+                  {t.missing > 0 ? `≈ ${t.missing}` : "0"}
+                </span>
+                <span className="ml-2 text-xs text-muted-foreground sm:ml-0 sm:block">
+                  villageois manquants{t.missing > 0 && t.missingAt !== null ? ` à ${clock(t.missingAt)}` : ""}
+                </span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

@@ -60,12 +60,18 @@ export async function getPlayerBySteamId(steamId: string): Promise<Player | null
 
 export async function getPlayerGames(
   profileId: number,
-  { limit = 20, page = 1, leaderboard }: { limit?: number; page?: number; leaderboard?: string } = {},
+  {
+    limit = 20,
+    page = 1,
+    leaderboard,
+    withPlayer,
+  }: { limit?: number; page?: number; leaderboard?: string; /** Only games where this player also played, on either side. */ withPlayer?: number } = {},
 ): Promise<GamesPage> {
   "use cache";
   cacheLife("minutes");
   const q = new URLSearchParams({ limit: String(limit), page: String(page) });
   if (leaderboard) q.set("leaderboard", leaderboard);
+  if (withPlayer) q.set("opponent_profile_id", String(withPlayer));
   return getJson(`/api/v0/players/${profileId}/games?${q}`);
 }
 

@@ -14,10 +14,11 @@ const PATH = "/aoe4/encyclopedie";
 const TOOLS: { label: string; text: string; href?: string }[] = [
   { label: "Tier list des civs", text: "Taux de victoire par mode, Elo et carte.", href: "/aoe4/civilisations" },
   { label: "Builds", text: "Les build orders d'aoe4guides par civ et par stratégie.", href: "/aoe4/builds" },
-  { label: "Simulateur de combat", text: "Armée contre armée, avec les vraies stats." },
-  { label: "Calculateur de production", text: "Combien de villageois pour produire en continu." },
+  { label: "Matchups", text: "Le taux de victoire de chaque civ contre chaque autre.", href: "/aoe4/outils/matchups" },
+  { label: "Simulateur de combat", text: "Armée contre armée, avec les vraies stats.", href: "/aoe4/outils/simulateur" },
+  { label: "Calculateur de production", text: "Combien de villageois pour produire en continu.", href: "/aoe4/outils/production" },
   { label: "Comparer", text: "Deux unités ou deux civs côte à côte." },
-  { label: "Cartes", text: "Chaque carte, ses ressources et ses particularités." },
+  { label: "Cartes", text: "Chaque carte, ses ressources et ses particularités.", href: "/aoe4/outils/cartes" },
 ];
 
 async function Overview() {

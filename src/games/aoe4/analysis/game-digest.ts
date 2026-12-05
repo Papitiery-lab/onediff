@@ -1,0 +1,47 @@
+import type { GameSummary } from "@/games/aoe4/aoe4world/types";
+import { label } from "@/games/aoe4/data/names";
+import { computeFacts } from "./aoe4";
+import { unitLines } from "./game";
+import { detectOpening, playerTitles, type Opening, type Title } from "./insights";
+
+/**
+ * What the games list and the statistics tab show of one game for one player,
+ * read from the aoe4world summary only.
+ */
+export type GameDigest = {
+  /** Detected opening, only when its confidence is at least MIN_CONFIDENCE. */
+  opening: Opening | null;
+  titles: Title[];
+  /** The three most produced army units (villagers left out). */
+  topUnits: { key: string; label: string; count: number }[];
+  /** Rank by total score inside the player's team (1 = best), with the team size. */
+  teamPlace: { place: number; size: number } | null;
+  feudalAt: number | null;
+  castleAt: number | null;
+  imperialAt: number | null;
+};
+
+export const MIN_CONFIDENCE = 50;
+const ECO = /^(mounted_)?villager$|^scout$|fishing_boat|trade_ship|^trader$|transport|^monk|^prelate|^imam|^shaman|^scholar/;
+
+export function digestGame(summary: GameSummary, profileId: number): GameDigest | null {
+  const p = summary.players.find((x) => Number(x.profileId) === profileId);
+  if (!p) return null;
+  const f = computeFacts(p);
+  const opening = detectOpening(p, f);
+  const team = summary.players.filter((x) => String(x.team) === String(p.team));
+  const place = [...team].sort((a, b) => b.scores.total - a.scores.total).findIndex((x) => x === p) + 1;
+  return {
+    opening: opening.confidence >= MIN_CONFIDENCE ? opening : null,
+    titles: playerTitles(summary).get(profileId) ?? [],
+    topUnits: unitLines(p)
+      .filter((u) => !ECO.test(u.key) && u.produced > 0)
+      .sort((a, b) => b.produced - a.produced)
+      .slice(0, 3)
+      .map((u) => ({ key: u.key, label: label(u.key, "fr", { civ: p.civilization, type: "Unit" }), count: u.produced })),
+    teamPlace: team.length > 1 ? { place, size: team.length } : null,
+    feudalAt: f.feudalAt,
+    castleAt: f.castleAt,
+    imperialAt: f.imperialAt,
+  };
+}
