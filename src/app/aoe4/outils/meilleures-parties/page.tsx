@@ -66,7 +66,7 @@ async function Content() {
       <section className="min-w-0 space-y-2">
         <h2 className="text-lg font-semibold">Les parties</h2>
         <p className="text-sm text-muted-foreground">
-          Les 20 parties à l'Elo moyen le plus haut parmi les 100 dernières parties classées 1v1 du top 50. Les abandons de moins de 3 minutes sont écartés.
+          Les 20 parties à l&apos;Elo moyen le plus haut parmi les 100 dernières parties classées 1v1 du top 50. Les abandons de moins de 3 minutes sont écartés.
         </p>
         <Card>
           <CardContent>
