@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#120904">
+<title>1DIFF · Hors ligne</title>
+<style>
+  html,body{height:100%;margin:0}
+  body{display:flex;align-items:center;justify-content:center;background:#120904;color:#f7e8c8;
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+  main{max-width:26rem}
+  img{width:120px;height:auto;margin-bottom:24px}
+  h1{font-size:1.4rem;margin:0 0 8px}
+  p{margin:0 0 6px;opacity:.85;line-height:1.5}
+  .en{margin-top:18px;font-size:.9rem;opacity:.6}
+  button{margin-top:22px;border:0;border-radius:12px;padding:10px 20px;font:inherit;font-weight:600;
+    background:#ff8f1f;color:#120904;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+  <img src="/brand/1diff-logo-nuit.svg" alt="1DIFF">
+  <h1>Pas de réseau pour l'instant</h1>
+  <p>Profites-en pour souffler un coup. Dès que la connexion revient, 1DIFF reprend là où tu en étais.</p>
+  <p class="en">No connection right now. 1DIFF picks up where you left off as soon as you're back online.</p>
+  <button type="button" onclick="location.reload()">Réessayer · Retry</button>
+</main>
+<script>addEventListener("online",function(){location.reload()});</script>
+</body>
+</html>

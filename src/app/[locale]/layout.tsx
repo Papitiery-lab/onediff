@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Link } from "@/i18n/navigation";
 import { Suspense, type ReactNode } from "react";
 import { AccountIndicator, AccountSlot } from "@/components/common/account-indicator";
@@ -11,6 +11,7 @@ import { GameRail } from "@/components/common/game-rail";
 import { LanguageSwitcher } from "@/components/common/language-switcher";
 import { Toaster } from "@/components/common/toaster";
 import { HeaderSearch } from "@/components/common/header-search";
+import { InstallApp } from "@/components/common/install-app";
 import { NextIntlClientProvider, type Messages } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
@@ -25,15 +26,27 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: "1DIFF", template: "%s · 1DIFF" },
     description: t("description"),
+    // Installed on a phone or Windows (see app/manifest.ts), 1DIFF opens full screen like an app.
+    applicationName: "1DIFF",
+    appleWebApp: { capable: true, title: "1DIFF", statusBarStyle: "black-translucent" },
   };
 }
+
+export const viewport: Viewport = {
+  // Colours the phone's status bar and the app's title bar: night by default, cream by day.
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#120904" },
+    { media: "(prefers-color-scheme: light)", color: "#f7e8c8" },
+  ],
+  viewportFit: "cover",
+};
 
 /**
  * Only the texts used by client components go to the browser. Server components read the
  * full catalogues on the server, so pages don't ship every translation in their HTML.
  * Add a namespace here when a client component starts calling useTranslations.
  */
-const CLIENT_NAMESPACES = ["LanguageSwitcher", "GameMenu", "Error", "HomeSearch", "Nav", "Autocomplete", "Aoe4Chart", "MyAccounts", "HeaderSearch"] as const;
+const CLIENT_NAMESPACES = ["LanguageSwitcher", "GameMenu", "Error", "HomeSearch", "Nav", "Autocomplete", "Aoe4Chart", "MyAccounts", "InstallApp", "HeaderSearch"] as const;
 function pickClientMessages(messages: Messages) {
   return Object.fromEntries(CLIENT_NAMESPACES.map((ns) => [ns, messages[ns]]));
 }
@@ -98,7 +111,10 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10">{children}</main>
         <footer className="stripes-above mt-3 px-4 py-6 text-xs text-muted-foreground">
           <div className="mx-auto flex max-w-5xl flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-            <p className="max-w-xl">{t("footerAbout")}</p>
+            <div className="max-w-xl space-y-3">
+              <p>{t("footerAbout")}</p>
+              <InstallApp />
+            </div>
             <details className="group shrink-0 sm:max-w-sm sm:text-right">
               <summary className="cursor-pointer list-none select-none hover:text-foreground [&::-webkit-details-marker]:hidden">
                 <span className="underline underline-offset-2">{t("sources")}</span>
