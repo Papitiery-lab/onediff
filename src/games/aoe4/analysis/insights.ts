@@ -2,6 +2,10 @@ import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { itemKey } from "./game";
 import { computeFacts, type GameFacts } from "./aoe4";
 import { villagerTimeline } from "./villagers";
+import { ECO_UNITS } from "./army";
+import { impactDetail, mvp } from "./mvp";
+
+export { ECO_UNITS };
 
 /**
  * Readings of a whole game from the aoe4world summary only (no replay file):
@@ -9,7 +13,6 @@ import { villagerTimeline } from "./villagers";
  * score leaders and the team duel.
  */
 
-const ECO_UNITS = /^(mounted_)?villager$|^scout$|fishing_boat|trade_ship|^trader$|transport|imperial_official|^monk|^prelate|^imam|^shaman|^scholar|^khan$/;
 const TOWN_CENTER = /^town_cent(er|re)$/;
 const TOWER = /outpost|wooden_fortress|tower/;
 
@@ -27,7 +30,18 @@ function items(p: SummaryPlayer): Timed[] {
 const countBefore = (list: Timed[], test: (t: Timed) => boolean, until: number) =>
   list.filter(test).reduce((n, t) => n + t.at.filter((x) => x <= until).length, 0);
 
-export type Opening = { label: string; confidence: number; reason: string };
+export type OpeningKey = "dark_rush" | "feudal_rush" | "towers" | "boom" | "fast_castle" | "semi_fast_castle" | "standard";
+export type Opening = { key: OpeningKey; label: string; confidence: number; reason: string };
+/** How much an opening invests in army early (aggressive) or in economy and ages (greedy). */
+export const OPENING_STYLE: Record<OpeningKey, "aggressive" | "greedy" | "balanced"> = {
+  dark_rush: "aggressive",
+  feudal_rush: "aggressive",
+  towers: "aggressive",
+  boom: "greedy",
+  fast_castle: "greedy",
+  semi_fast_castle: "balanced",
+  standard: "balanced",
+};
 
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 /** 1 at or under `good`, 0 at or over `bad`, linear between. */
@@ -48,31 +62,37 @@ export function detectOpening(p: SummaryPlayer, f: GameFacts = computeFacts(p)):
 
   const candidates: Opening[] = [
     {
+      key: "dark_rush",
       label: "Rush à l'Âge sombre",
       confidence: over(armyDark, 2, 6),
       reason: `${armyDark} unités militaires avant le Féodal`,
     },
     {
+      key: "feudal_rush",
       label: "Rush féodal",
       confidence: under(feudal, 300, 400) * over(army7, 3, 10),
       reason: `Féodal à ${feudal ? mmss(feudal) : "?"}, ${army7} unités militaires avant 7:00`,
     },
     {
+      key: "towers",
       label: "Tours en Féodal",
       confidence: over(towers, 1, 3),
       reason: `${towers} tour${towers > 1 ? "s" : ""} ou avant-poste${towers > 1 ? "s" : ""} avant 8:00`,
     },
     {
+      key: "boom",
       label: tcs.length >= 2 && tcs[1] <= 9 * 60 ? "Boom à 3 centres-villes" : "Boom à 2 centres-villes",
       confidence: tcs.length ? under(tcs[0], 8 * 60, 13 * 60) : 0,
       reason: tcs.length ? `centre-ville supplémentaire à ${mmss(tcs[0])}` : "",
     },
     {
+      key: "fast_castle",
       label: "Château rapide",
       confidence: under(f.castleAt, 11 * 60, 13 * 60) * (1 - over(army10, 4, 12)),
       reason: `Château à ${f.castleAt ? mmss(f.castleAt) : "?"} avec ${army10} unités militaires avant 10:00`,
     },
     {
+      key: "semi_fast_castle",
       label: "Château semi-rapide",
       confidence: under(f.castleAt, 13 * 60, 16 * 60) * over(army10, 3, 8) * (1 - under(f.castleAt, 11 * 60, 12 * 60)),
       reason: `Château à ${f.castleAt ? mmss(f.castleAt) : "?"} après une armée féodale`,
@@ -80,7 +100,7 @@ export function detectOpening(p: SummaryPlayer, f: GameFacts = computeFacts(p)):
   ];
   const best = candidates.sort((a, b) => b.confidence - a.confidence)[0];
   if (best.confidence < 0.35)
-    return { label: "Ouverture standard", confidence: Math.min(90, Math.round(100 * (1 - best.confidence))), reason: "pas de signal fort d'agression ni de boom" };
+    return { key: "standard", label: "Ouverture standard", confidence: Math.min(90, Math.round(100 * (1 - best.confidence))), reason: "pas de signal fort d'agression ni de boom" };
   return { ...best, confidence: Math.round(best.confidence * 100) };
 }
 
@@ -112,7 +132,10 @@ export function playerTitles(summary: GameSummary): Map<number, Title[]> {
   const top = (score: (x: P) => number) => [...ps].sort((a, b) => score(b) - score(a))[0];
   if (ps.length < 2) return out;
 
-  give(top((x) => x.p.scores.total), { id: "mvp", label: "MVP", detail: "Meilleur score de la partie", good: true });
+  // MVP on impact points (mvp.ts), not on the in-game score that favours economy over early pressure.
+  const best = mvp(summary);
+  const star = best && ps.find((x) => Number(x.p.profileId) === best.profileId);
+  if (best && star) give(star, { id: "mvp", label: "MVP", detail: impactDetail(best), good: true });
   const mil = top((x) => x.p.scores.military);
   if (mil.p.scores.military > 0) give(mil, { id: "general", label: "Le général", detail: "Meilleur score militaire", good: true });
   const tech = top((x) => x.p.scores.technology);
