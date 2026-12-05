@@ -61,7 +61,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
           <Card data-reveal>
             <CardHeader>
               <p className="text-xs text-muted-foreground">{modeLabel(main[0])}</p>
-              <CardTitle className="text-3xl font-semibold tabular-nums">
+              <CardTitle className="score text-3xl tabular-nums">
                 <CountUp value={main[1].rating ?? 0} />
               </CardTitle>
               <p className="text-xs text-muted-foreground">max {main[1].max_rating}</p>
@@ -71,7 +71,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
         <Card data-reveal>
           <CardHeader>
             <p className="text-xs text-muted-foreground">Forme sur {recent.length} parties</p>
-            <CardTitle className="text-3xl font-semibold tabular-nums">
+            <CardTitle className="score text-3xl tabular-nums">
               <CountUp value={wins} /> <span className="text-base text-muted-foreground">victoires</span>
             </CardTitle>
             <div className="flex gap-0.5 pt-1">
@@ -87,7 +87,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
         <Card data-reveal>
           <CardHeader>
             <p className="text-xs text-muted-foreground">Parties classées et rapides</p>
-            <CardTitle className="text-3xl font-semibold tabular-nums">
+            <CardTitle className="score text-3xl tabular-nums">
               <CountUp value={modes.reduce((s, [, m]) => s + m.games_count, 0)} />
             </CardTitle>
           </CardHeader>

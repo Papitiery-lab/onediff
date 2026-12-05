@@ -85,7 +85,7 @@ async function Analysis({ params }: { params: Promise<{ id: string; gameId: stri
         >
           <ArrowLeft className="size-3.5" /> {player.name}
         </Link>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight">
+        <h1 className="h1-sm mt-3">
           <span className={player.result === "win" ? "text-success" : "text-danger"}>
             {player.result === "win" ? "Victoire" : "Défaite"}
           </span>{" "}
@@ -102,7 +102,7 @@ async function Analysis({ params }: { params: Promise<{ id: string; gameId: stri
           <Card key={s.label} data-reveal size="sm">
             <CardHeader>
               <p className="text-xs text-muted-foreground">{s.label}</p>
-              <CardTitle className="text-2xl font-semibold tabular-nums">
+              <CardTitle className="score text-2xl tabular-nums">
                 {s.value === null ? "—" : <CountUp value={s.value} as={s.as} />}
               </CardTitle>
             </CardHeader>
@@ -144,7 +144,7 @@ async function BasicGame({ id, gameId }: { id: number; gameId: number }) {
         <Link href={`/aoe4/joueurs/${id}`} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="size-3.5" /> {me?.name ?? "Joueur"}
         </Link>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight">
+        <h1 className="h1-sm mt-3">
           {me?.result && (
             <span className={me.result === "win" ? "text-success" : "text-danger"}>
               {me.result === "win" ? "Victoire" : "Défaite"}{" "}
