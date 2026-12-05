@@ -47,3 +47,14 @@ export async function loadStyleGames(profileIds: number[]): Promise<StyleGame[]>
     };
   });
 }
+
+/** Start times of the last 100 games of each account (two cached pages), for the rhythm badges. */
+export async function loadStartTimes(profileIds: number[]): Promise<Date[]> {
+  const lists = await Promise.all(
+    profileIds.map(async (id) => {
+      const pages = await Promise.all([1, 2].map((page) => getPlayerGames(id, { limit: 50, page }).catch(() => ({ games: [] }))));
+      return { account: id, games: pages.flatMap((p) => p.games) };
+    }),
+  );
+  return mergeGames(lists).map((g) => new Date(g.game.started_at));
+}
