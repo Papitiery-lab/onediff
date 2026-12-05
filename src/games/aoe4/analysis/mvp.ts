@@ -2,6 +2,7 @@ import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { aliveAt, militaryLives } from "./army";
 import { computeFacts } from "./aoe4";
 import { itemKey } from "./game";
+import { deniedBy, forcedStops } from "./pressure";
 
 /**
  * Impact points: who weighed most on the game, for the MVP title.
@@ -13,6 +14,8 @@ import { itemKey } from "./game";
  *   - enemy villager killed: 4 points (8 before 10:00)
  *   - enemy building destroyed: 2 points (4 before 10:00)
  *   - enemy army unit killed: 1 point
+ *   - enemy villager kept from coming out (production cut during an attack, see
+ *     pressure.ts): 2 points
  *   - every 250 resources gathered: 1 point
  *   - own villager lost: −2 points
  *
@@ -22,7 +25,7 @@ import { itemKey } from "./game";
  */
 
 export const EARLY = 10 * 60;
-const P = { villager: 4, building: 2, unit: 1, resources: 250, villagerLost: 2 };
+const P = { villager: 4, building: 2, unit: 1, denied: 2, resources: 250, villagerLost: 2 };
 
 export type Impact = {
   profileId: number;
@@ -32,6 +35,8 @@ export type Impact = {
   villagersKilled: number;
   buildingsKilled: number;
   unitsKilled: number;
+  /** Enemy villagers not trained because this player's attacks cut their production. */
+  villagersDenied: number;
   gathered: number;
   villagersLost: number;
 };
@@ -70,13 +75,16 @@ export function impactPoints(summary: GameSummary): Impact[] {
     victim.lost.buildings.forEach((t) => share(t, "b"));
   }
 
+  const denied = deniedBy(forcedStops(summary));
   return ps.map(({ p, team, lost, f }) => {
     const c = credit.get(p)!;
+    const d = denied.get(Number(p.profileId)) ?? 0;
     const gathered = p.totalResourcesGathered?.total ?? 0;
     const points =
       P.villager * (c.v + c.vEarly) +
       P.building * (c.b + c.bEarly) +
       P.unit * f.kills +
+      P.denied * d +
       gathered / P.resources -
       P.villagerLost * lost.villagers.length;
     return {
@@ -87,6 +95,7 @@ export function impactPoints(summary: GameSummary): Impact[] {
       villagersKilled: Math.round(c.v),
       buildingsKilled: Math.round(c.b),
       unitsKilled: f.kills,
+      villagersDenied: Math.round(d),
       gathered,
       villagersLost: lost.villagers.length,
     };
@@ -104,4 +113,4 @@ export function mvp(summary: GameSummary): Impact | null {
 
 const nf = new Intl.NumberFormat("fr-FR");
 export const impactDetail = (x: Impact) =>
-  `${x.points} points d'impact : ${x.villagersKilled} villageois et ${x.buildingsKilled} bâtiments adverses détruits, ${x.unitsKilled} unités tuées, ${nf.format(x.gathered)} ressources récoltées`;
+  `${x.points} points d'impact : ${x.villagersKilled} villageois et ${x.buildingsKilled} bâtiments adverses détruits, ${x.unitsKilled} unités tuées${x.villagersDenied ? `, ${x.villagersDenied} villageois adverses empêchés de sortir` : ""}, ${nf.format(x.gathered)} ressources récoltées`;

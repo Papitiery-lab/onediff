@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 
-export type FaceStep = { at: number; type: string; label: string };
+/** img: picture URL from data.aoe4world, when one is known. */
+export type FaceStep = { at: number; type: string; label: string; img?: string };
 export type FacePlayer = { name: string; civ: string; team: number; steps: FaceStep[]; ages: { feudal: number | null; castle: number | null } };
 
 const FILTERS = [
@@ -15,6 +16,30 @@ const FILTERS = [
 
 const BUCKET = 30;
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
+
+const ROMAN: Record<string, string> = { "Âge féodal": "II", "Âge des châteaux": "III", "Âge impérial": "IV" };
+const KIND: Record<string, string> = { Unit: "Unité", Building: "Bâtiment", Upgrade: "Technologie", Age: "Âge" };
+
+/** One step as a picture; the name and time show on hover and for screen readers. */
+function StepTile({ step }: { step: FaceStep }) {
+  const title = `${step.label} · ${KIND[step.type] ?? step.type} · ${clock(step.at)}`;
+  if (step.type === "Age")
+    return (
+      <span title={title} className="inline-flex h-9 items-center gap-1 border border-brand bg-brand px-2 font-pixel text-xs text-on-brand">
+        {ROMAN[step.label] ?? "Âge"} <span className="sr-only">{title}</span>
+      </span>
+    );
+  // Game icons are drawn for a dark backdrop; the border tells the kind apart.
+  const frame = `bg-[#2a1f17] text-[#f6ecd9] ${step.type === "Upgrade" ? "border-teal" : step.type === "Building" ? "border-mustard" : "border-[#6b5442]"}`;
+  return step.img ? (
+    // eslint-disable-next-line @next/next/no-img-element -- small remote icons, no optimisation needed
+    <img src={step.img} alt={title} title={title} width={36} height={36} loading="lazy" className={`size-9 border-2 ${frame}`} />
+  ) : (
+    <span title={title} className={`inline-flex h-9 max-w-28 items-center border-2 px-1.5 text-[11px] leading-tight ${frame}`}>
+      {step.label}
+    </span>
+  );
+}
 
 /** Every player's build side by side, by 30-second slices, with filters and jumps to key moments. */
 export function BuildsFaceToFace({ players }: { players: FacePlayer[] }) {
@@ -64,6 +89,12 @@ export function BuildsFaceToFace({ players }: { players: FacePlayer[] }) {
           ))}
         </span>
       </div>
+      <p className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+        <span className="inline-flex items-center gap-1"><span className="size-3 border-2 border-[#6b5442] bg-[#2a1f17]" /> unité</span>
+        <span className="inline-flex items-center gap-1"><span className="size-3 border-2 border-mustard bg-[#2a1f17]" /> bâtiment</span>
+        <span className="inline-flex items-center gap-1"><span className="size-3 border-2 border-teal bg-[#2a1f17]" /> technologie</span>
+        <span>Survole une image pour son nom. Première apparition de chaque élément, villageois à part.</span>
+      </p>
       <div ref={box} className="relative max-h-[28rem] overflow-auto border border-border">
         <table className="w-full min-w-[40rem] border-collapse text-sm">
           <thead className="sticky top-0 z-10 bg-card">
@@ -85,13 +116,13 @@ export function BuildsFaceToFace({ players }: { players: FacePlayer[] }) {
                 <td className="px-2 py-1.5 tabular-nums text-muted-foreground">{clock(b)}</td>
                 {shown.map((steps, i) => (
                   <td key={i} className="px-2 py-1.5">
-                    {steps
-                      .filter((s) => s.at >= b && s.at < b + BUCKET)
-                      .map((s, k) => (
-                        <span key={k} className={`block ${s.type === "Age" ? "font-medium text-brand-text" : ""}`}>
-                          {s.label}
-                        </span>
-                      ))}
+                    <div className="flex flex-wrap gap-1">
+                      {steps
+                        .filter((s) => s.at >= b && s.at < b + BUCKET)
+                        .map((s, k) => (
+                          <StepTile key={k} step={s} />
+                        ))}
+                    </div>
                   </td>
                 ))}
               </tr>
