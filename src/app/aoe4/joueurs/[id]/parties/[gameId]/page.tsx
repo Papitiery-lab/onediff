@@ -15,6 +15,8 @@ import { VerdictView, VillagerStrips } from "@/games/aoe4/components/game-verdic
 import { oneDiffRatings } from "@/games/aoe4/analysis/rating";
 import { matchupReport } from "@/games/aoe4/analysis/matchup";
 import { MatchupView } from "@/games/aoe4/components/matchup-view";
+import { economyReport, unitCosts } from "@/games/aoe4/analysis/economy";
+import { EconomyView } from "@/games/aoe4/components/economy-view";
 import { Mascot, RatingPanel } from "@/games/aoe4/components/rating-badge";
 import { BuildsFaceToFace } from "@/games/aoe4/components/builds-face-to-face";
 import { compositionsByPhase } from "@/games/aoe4/analysis/compositions";
@@ -136,11 +138,18 @@ async function Analysis({
   }));
   const ratings = oneDiffRatings(summary, phases);
   const matchup = matchupReport(summary, id);
+  const economy = economyReport(summary, id, matchup?.fights ?? [], units ? unitCosts(units) : undefined);
+  const myAges = [
+    facts.feudalAt !== null && { at: facts.feudalAt, label: "Féodal" },
+    facts.castleAt !== null && { at: facts.castleAt, label: "Château" },
+    facts.imperialAt !== null && { at: facts.imperialAt, label: "Impérial" },
+  ].filter((a): a is { at: number; label: string } => Boolean(a));
   const solo = summary.players.filter((p) => Number(p.team) === Number(player.team)).length === 1;
   const sections = GAME_SECTIONS
     .filter((x) => x.id !== "erreurs" || report.me)
     .filter((x) => x.id !== "conclusion" || (verdict && verdict.ages.length > 0))
-    .filter((x) => x.id !== "strategie" || matchup);
+    .filter((x) => x.id !== "strategie" || matchup)
+    .filter((x) => x.id !== "economie" || economy);
   const stats: { label: string; value: number | null; as: "time" | "int" }[] = [
     { label: "Féodal", value: facts.feudalAt, as: "time" },
     { label: "Château", value: facts.castleAt, as: "time" },
@@ -190,6 +199,13 @@ async function Analysis({
         <section className="space-y-3">
           <H2 id="strategie">Ta stratégie face à la sienne</H2>
           <MatchupView report={matchup} solo={solo} />
+        </section>
+      )}
+
+      {economy && (
+        <section className="space-y-3">
+          <H2 id="economie">Ressources une par une</H2>
+          <EconomyView report={economy} viewer={id} myTeam={Number(player.team)} ages={myAges} solo={solo} />
         </section>
       )}
 
