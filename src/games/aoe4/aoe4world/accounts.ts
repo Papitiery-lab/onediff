@@ -1,5 +1,6 @@
 // Several aoe4world accounts of one person, shown as one profile.
 
+import { isListedMode, modeOrder } from "./labels";
 import type { Game, GamePlayer, ModeStats, Player } from "./types";
 
 /** Reads profile ids from "8916202,22906154", aoe4world links or pasted text. */
@@ -26,7 +27,7 @@ export function totalsByMode(players: Player[]): ModeTotal[] {
   const byMode = new Map<string, ModeTotal>();
   for (const p of players) {
     for (const [mode, m] of Object.entries(p.modes) as [string, ModeStats][]) {
-      if (IGNORED.has(mode) || !m.games_count) continue;
+      if (IGNORED.has(mode) || !isListedMode(mode) || !m.games_count) continue;
       const t = byMode.get(mode) ?? { mode, games: 0, wins: 0, winRate: 0 };
       t.games += m.games_count;
       t.wins += m.wins_count;
@@ -40,7 +41,7 @@ export function totalsByMode(players: Player[]): ModeTotal[] {
   }
   return [...byMode.values()]
     .map((t) => ({ ...t, winRate: t.games ? (100 * t.wins) / t.games : 0 }))
-    .sort((a, b) => b.games - a.games);
+    .sort((a, b) => modeOrder(a.mode) - modeOrder(b.mode));
 }
 
 export type AccountGame = { game: Game; account: number; me: GamePlayer | undefined };

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
+import { AccountIndicator, SignInLink } from "@/components/common/account-indicator";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Silkscreen } from "next/font/google";
@@ -25,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
-        <header className="stripes-below sticky top-0 z-10 mb-3 bg-background/90 backdrop-blur">
+        <header className="stripes-below sticky top-0 z-30 mb-3 bg-background/90 backdrop-blur">
           <nav className="mx-auto flex max-w-5xl items-center gap-4 px-4 py-2 sm:gap-6">
             <Link href="/" aria-label="1DIFF, accueil" className="shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -37,9 +39,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <span className="sm:hidden">AoE IV</span>
               <span className="hidden sm:inline">Age of Empires IV</span>
             </Link>
-            <Link href="/compte" className="ml-auto text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground">
-              Mon compte
-            </Link>
+            <Suspense fallback={<SignInLink />}>
+              <AccountIndicator />
+            </Suspense>
             <ThemeToggle />
           </nav>
         </header>

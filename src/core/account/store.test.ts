@@ -1,0 +1,89 @@
+import { PGlite } from "@electric-sql/pglite";
+import { beforeEach, describe, expect, it } from "vitest";
+import { migrate, type Db } from "@/core/db";
+import {
+  createEmailToken,
+  createSession,
+  deleteSession,
+  gameAccounts,
+  IdentityTaken,
+  identities,
+  normalizeEmail,
+  saveGameAccount,
+  signInWith,
+  unlinkIdentity,
+  consumeEmailToken,
+  userForSession,
+} from "./store";
+
+let db: Db;
+beforeEach(async () => {
+  const pg = new PGlite();
+  db = { query: async (text, params) => (await pg.query(text, params)).rows as never };
+  await migrate(db);
+});
+
+const steam = (subject: string) => ({ provider: "steam" as const, subject, label: `Steam ${subject}`, name: "Papitiery" });
+const discord = { provider: "discord" as const, subject: "42", label: "papi", name: "papi" };
+
+describe("accounts", () => {
+  it("creates an account on first sign-in, reopens it next time", async () => {
+    const a = await signInWith(db, discord, null);
+    expect(await signInWith(db, discord, null)).toBe(a);
+  });
+
+  it("links a second way to sign in to the signed-in account, and both open it", async () => {
+    const a = await signInWith(db, discord, null);
+    await signInWith(db, steam("765"), a);
+    await signInWith(db, steam("766"), a);
+    expect(await signInWith(db, steam("766"), null)).toBe(a);
+    expect((await identities(db, a)).map((i) => i.provider)).toEqual(["discord", "steam", "steam"]);
+  });
+
+  it("refuses to move an identity that belongs to another account", async () => {
+    const a = await signInWith(db, discord, null);
+    const b = await signInWith(db, steam("1"), null);
+    await expect(signInWith(db, steam("1"), a)).rejects.toBeInstanceOf(IdentityTaken);
+    expect(await signInWith(db, steam("1"), null)).toBe(b);
+  });
+
+  it("never removes the last way to sign in", async () => {
+    const a = await signInWith(db, discord, null);
+    expect(await unlinkIdentity(db, a, "discord", "42")).toBe(false);
+    await signInWith(db, steam("1"), a);
+    expect(await unlinkIdentity(db, a, "discord", "42")).toBe(true);
+  });
+
+  it("keeps sessions until sign-out", async () => {
+    const a = await signInWith(db, discord, null);
+    const t = await createSession(db, a);
+    expect((await userForSession(db, t))?.id).toBe(a);
+    expect(await userForSession(db, "nope")).toBeNull();
+    await deleteSession(db, t);
+    expect(await userForSession(db, t)).toBeNull();
+  });
+
+  it("keeps own accounts and favorites apart, a verified own account stays own", async () => {
+    const a = await signInWith(db, discord, null);
+    const base = { game: "aoe4", steamId: null, avatar: null };
+    await saveGameAccount(db, a, { ...base, profileId: 8916202, kind: "mine", name: "Papitiery", verified: true });
+    await saveGameAccount(db, a, { ...base, profileId: 8708795, kind: "favorite", name: "Algea" });
+    await saveGameAccount(db, a, { ...base, profileId: 8916202, kind: "favorite", name: "Papitiery" });
+    const list = await gameAccounts(db, a);
+    expect(list.map((g) => [g.profileId, g.kind])).toEqual([
+      [8916202, "mine"],
+      [8708795, "favorite"],
+    ]);
+  });
+
+  it("uses an e-mail link once", async () => {
+    const t = await createEmailToken(db, "a@b.fr", null);
+    expect(await consumeEmailToken(db, t)).toEqual({ email: "a@b.fr", linkTo: null });
+    expect(await consumeEmailToken(db, t)).toBeNull();
+  });
+
+  it("normalizes e-mails", () => {
+    expect(normalizeEmail("  Martin@Exemple.FR ")).toBe("martin@exemple.fr");
+    expect(normalizeEmail("pas un mail")).toBeNull();
+  });
+});
