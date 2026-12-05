@@ -28,7 +28,8 @@ export function VerdictView({ verdict }: { verdict: GameVerdict }) {
       {verdict.exploit.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3.5">
           <span className="text-sm text-muted-foreground">À exploiter la prochaine fois</span>
-          {verdict.exploit.map((e) => (
+          {/* Two at most in the summary (mockup 05/12); every one stays in the Joueurs tab. */}
+          {verdict.exploit.slice(0, 2).map((e) => (
             <span key={e} className="inline-flex h-6 items-center rounded-md border border-teal/60 px-2 text-xs">
               {e}
             </span>
