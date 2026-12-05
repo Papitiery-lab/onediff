@@ -22,6 +22,7 @@ import {
 import { CivMasteries } from "@/games/aoe4/components/civ-masteries";
 import { GamificationHelp } from "@/games/aoe4/components/gamification-help";
 import { BadgeSync } from "@/games/aoe4/components/badge-sync";
+import { AccountSwitch } from "@/games/aoe4/components/account-switch";
 import { MomentBadges } from "@/games/aoe4/components/moment-badges";
 import { MetaBadges } from "@/games/aoe4/components/meta-badges";
 import { RhythmBadges } from "@/games/aoe4/components/rhythm-badges";
@@ -31,7 +32,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const metadata = { title: "Ma progression" };
 
-type Search = { ids?: string; mode?: string };
+type Search = { ids?: string; mode?: string; compte?: string };
 const PATH = "/aoe4/progression";
 const BASELINE = 10;
 
@@ -78,7 +79,11 @@ function GoalCard({ g }: { g: Goal }) {
 
 async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
-  const ids = sp.ids ? parseProfileIds([sp.ids]) : await myProfiles();
+  // By default all the player's own accounts added up; ?compte= narrows to one of them.
+  const mine = sp.ids ? [] : await myProfiles();
+  const one = mine.find((id) => String(id) === sp.compte);
+  const ids = sp.ids ? parseProfileIds([sp.ids]) : one ? [one] : mine;
+  const keep = { ids: sp.ids, compte: one ? String(one) : undefined };
   if (ids.length === 0) {
     return (
       <div className="max-w-xl space-y-4">
@@ -121,20 +126,29 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
   return (
     <>
       <Suspense fallback={null}>
-        <MyProfileHeader id={ids[0]} />
+        <MyProfileHeader ids={ids} />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <AccountSwitch
+          accounts={mine}
+          current={one ?? "all"}
+          allHref={withParams(PATH, { mode }, {})}
+          accountHref={(id) => withParams(PATH, { mode }, { compte: String(id) })}
+        />
       </Suspense>
 
       <FilterLinks
         label="Mode"
         current={mode ?? "all"}
         items={[
-          { value: "all", label: "Tous les modes", href: withParams(PATH, { ids: sp.ids }, { mode: undefined }) },
-          ...modes.map((m) => ({ value: m, label: modeLabel(m), href: withParams(PATH, { ids: sp.ids }, { mode: m }) })),
+          { value: "all", label: "Tous les modes", href: withParams(PATH, keep, { mode: undefined }) },
+          ...modes.map((m) => ({ value: m, label: modeLabel(m), href: withParams(PATH, keep, { mode: m }) })),
         ]}
       />
 
-      {/* Badges are saved only for the signed-in player's own accounts, not for a profile opened by link. */}
-      {!sp.ids && (
+      {/* Badges are saved for the signed-in player's accounts added up, not for one account alone or a profile opened by link. */}
+      {!sp.ids && !one && (
         <Suspense fallback={null}>
           <BadgeSync profileIds={ids} week={weekProgress} weekId={since.toISOString().slice(0, 10)} />
         </Suspense>

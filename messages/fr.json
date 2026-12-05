@@ -818,5 +818,20 @@
     "proUnknown": "aoe4world ne relie pas encore ce joueur à un compte de jeu : pas de parties classées à analyser pour l'instant.",
     "proBadge": "Joueur pro",
     "proSheet": "Voir sa fiche e-sport"
+  },
+  "Aoe4MyAccounts": {
+    "label": "Compte",
+    "all": "Tous mes comptes",
+    "combined": "{count} comptes réunis : {names}",
+    "gamesTitle": "Mes parties",
+    "gamesLead": "Les parties de tous tes comptes, des plus récentes aux plus anciennes.",
+    "noGames": "Aucune partie récente sur tes comptes.",
+    "newer": "Plus récentes",
+    "older": "Plus anciennes",
+    "page": "Page {n}",
+    "pages": "Pages",
+    "loading": "Chargement de tes parties…",
+    "solo": "Solo",
+    "team": "Équipe"
   }
 }

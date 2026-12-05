@@ -21,6 +21,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { pct, type Lang } from "@/i18n/format";
 import { proOfProfile } from "@/esport/pros";
 import { playerHref } from "@/esport/components/format";
+import { myProfiles } from "@/games/aoe4/my-profiles";
+import { AccountSwitch } from "@/games/aoe4/components/account-switch";
 
 /** When the account belongs to a pro (aoe4world's esports list), a link to their tournament profile. */
 async function ProLink({ id }: { id: number }) {
@@ -33,6 +35,13 @@ async function ProLink({ id }: { id: number }) {
       <span className="text-brand-text">{t("proSheet")}</span>
     </Link>
   );
+}
+
+/** On one of the player's own accounts: switch to all their accounts' games, or to another account. */
+async function OwnAccounts({ id }: { id: number }) {
+  const mine = await myProfiles();
+  if (!mine.includes(id)) return null;
+  return <AccountSwitch accounts={mine} current={id} allHref="/aoe4/moi/parties" accountHref={(x) => `/aoe4/joueurs/${x}`} />;
 }
 
 type Search = { mode?: string; page?: string };
@@ -104,6 +113,10 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
           </div>
         </div>
       </header>
+
+      <Suspense fallback={null}>
+        <OwnAccounts id={id} />
+      </Suspense>
 
       <PlayerTabs id={id} current="parties" />
 
