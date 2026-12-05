@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ExternalLink } from "lucide-react";
@@ -169,7 +169,7 @@ async function PlayerSheet({ params }: { params: Promise<Params> }) {
   );
 }
 
-export default function PlayerPage({ params }: PageProps<"/aoe4/esport/joueurs/[name]">) {
+export default function PlayerPage({ params }: PageProps<"/[locale]/aoe4/esport/joueurs/[name]">) {
   return (
     <Suspense fallback={<p className="text-muted-foreground">Chargement du joueur…</p>}>
       <PlayerSheet params={params as Promise<Params>} />
