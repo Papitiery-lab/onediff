@@ -28,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
+        <div aria-hidden className="site-halo fixed inset-0 -z-10" />
         <header className="site-header stripes-below sticky top-0 z-30 bg-background/75 backdrop-blur-md">
           <nav className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2 sm:gap-6">
             <Link href="/" aria-label="1DIFF, accueil" className="shrink-0">
@@ -36,7 +37,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/1diff-logo-nuit.svg" alt="1DIFF" width={96} height={54} className="hidden h-auto w-16 sm:w-24 dark:block" />
             </Link>
-            <GameMenu />
+            {/* The rail lists the games on wide screens; this menu stands in for it below. */}
+            <div className="xl:hidden">
+              <GameMenu />
+            </div>
             <form action="/aoe4/encyclopedie/recherche" role="search" className="ml-auto hidden lg:block">
               <Autocomplete
                 source="encyclopedie"
@@ -53,7 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <ThemeToggle />
           </nav>
         </header>
-        {/* The home page keeps only this light bar: its logo, search and games sit in the page (see .home-halo in globals.css). */}
+        {/* The home page keeps only this light bar: its logo, search and games sit in the page (see [data-home] in globals.css). */}
         <div className="home-bar relative z-30 hidden items-center justify-end gap-3 px-4 py-4 sm:px-8">
           <Suspense fallback={<SignInLink />}>
             <AccountIndicator />
@@ -66,21 +70,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10">{children}</main>
         <footer className="stripes-above mt-3 px-4 py-6 text-xs text-muted-foreground">
           <div className="mx-auto flex max-w-5xl flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-            <div className="max-w-xl space-y-1">
-              <p>1DIFF, site non commercial et open source.</p>
-              <p>
-                Age of Empires IV © Microsoft Corporation. 1DIFF a été créé selon les Game Content Usage Rules de Microsoft. Il
-                n&apos;est ni approuvé ni affilié à Microsoft.
-              </p>
-              <p>
-                1DIFF n&apos;est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque
-                officiellement impliqué dans la production ou la gestion des propriétés de Riot Games. Riot Games et toutes les
-                propriétés associées sont des marques commerciales ou des marques déposées de Riot Games, Inc.
-              </p>
-            </div>
+            <p className="max-w-xl">
+              1DIFF, site non commercial et open source. Jeux et visuels © leurs éditeurs ; non approuvé par Microsoft ni par
+              Riot Games.
+            </p>
             <details className="group shrink-0 sm:max-w-sm sm:text-right">
               <summary className="cursor-pointer list-none select-none hover:text-foreground [&::-webkit-details-marker]:hidden">
-                <span className="underline underline-offset-2">Sources</span>
+                <span className="underline underline-offset-2">Sources et mentions</span>
                 <span id="page-sources-summary" />
               </summary>
               <ul id="page-sources" className="mt-2 space-y-1.5 text-left empty:hidden" />
@@ -116,6 +112,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                     CC BY-SA 3.0
                   </a>
                   .
+                </li>
+                <li>
+                  Visuels de l&apos;accueil : Steam (Age of Empires IV, Microsoft) et Data Dragon (Riot Games).
+                </li>
+                <li>
+                  Age of Empires IV © Microsoft Corporation. 1DIFF a été créé selon les Game Content Usage Rules de Microsoft.
+                  Il n&apos;est ni approuvé ni affilié à Microsoft.
+                </li>
+                <li>
+                  1DIFF n&apos;est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque
+                  officiellement impliqué dans la production ou la gestion des propriétés de Riot Games. Riot Games et toutes
+                  les propriétés associées sont des marques commerciales ou des marques déposées de Riot Games, Inc.
                 </li>
               </ul>
             </details>

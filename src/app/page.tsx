@@ -84,7 +84,7 @@ function Tile({ g }: { g: Game }) {
 export default function Home() {
   return (
     <>
-      <div aria-hidden className="home-halo fixed inset-0 -z-10" />
+      <span data-home hidden />
       <div className="mx-auto flex w-full max-w-[980px] flex-col items-center pt-4 text-center sm:pt-10">
         <h1 className="mb-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
