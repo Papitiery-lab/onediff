@@ -40,7 +40,7 @@ async function Overview() {
             className={
               i === 0
                 ? "featured-gold group flex flex-col justify-between gap-6 p-5"
-                : "group flex flex-col justify-between gap-6 border border-border bg-card p-5 hover:border-brand/60"
+                : "group flex flex-col justify-between gap-6 rounded-xl border border-border bg-card p-5 hover:border-brand/60"
             }
           >
             <span className="score text-4xl tabular-nums">{t.n}</span>
@@ -101,7 +101,7 @@ function Tools() {
         {TOOLS.map((t) => (
           <li key={t.label}>
             {t.href ? (
-              <Link href={t.href} className="block h-full border border-border bg-card p-3 hover:border-brand/60">
+              <Link href={t.href} className="block h-full rounded-xl border border-border bg-card p-3 hover:border-brand/60">
                 <span className="block font-medium">{t.label}</span>
                 <span className="block text-sm text-muted-foreground">{t.text}</span>
               </Link>

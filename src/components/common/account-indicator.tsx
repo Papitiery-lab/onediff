@@ -11,7 +11,7 @@ export function SignInLink() {
   return (
     <Link
       href="/compte"
-      className="ml-auto inline-flex h-8 items-center border-2 border-brand px-3 font-pixel text-[11px] uppercase whitespace-nowrap hover:bg-muted"
+      className="ml-auto inline-flex h-9 items-center rounded-lg border border-brand px-3 text-sm font-medium whitespace-nowrap hover:bg-muted"
     >
       Se connecter
     </Link>
@@ -47,7 +47,7 @@ export async function AccountIndicator() {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={first.avatar} alt="" width={28} height={28} className="size-7 [image-rendering:pixelated]" />
         ) : (
-          <span className="grid size-7 place-items-center bg-brand font-pixel text-xs text-on-brand">{first.name.slice(0, 1).toUpperCase()}</span>
+          <span className="grid size-7 place-items-center rounded-full bg-brand font-pixel text-xs text-on-brand">{first.name.slice(0, 1).toUpperCase()}</span>
         )}
         <span className="flex flex-col leading-none">
           <span className="flex items-center gap-1 font-pixel text-[9px] uppercase text-success">

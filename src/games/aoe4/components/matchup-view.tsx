@@ -27,14 +27,14 @@ export function MatchupView({ report, solo }: { report: MatchupReport; solo: boo
   return (
     <div className="space-y-5">
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="border border-border bg-card p-4">
+        <div className="rounded-xl border border-border bg-card p-4">
           <p className="font-pixel text-[11px] uppercase text-muted-foreground">Toi</p>
           <p className="mt-1 font-medium">
             {report.me.opening.label} <span className="tabular-nums text-muted-foreground">{report.me.opening.confidence} %</span>
           </p>
           <p className="text-xs text-muted-foreground">{report.me.opening.reason}</p>
         </div>
-        <div className="border border-border bg-card p-4">
+        <div className="rounded-xl border border-border bg-card p-4">
           <p className="font-pixel text-[11px] uppercase text-muted-foreground">En face</p>
           <ul className="mt-1 space-y-1">
             {report.opponents.map((o) => (
@@ -65,7 +65,7 @@ export function MatchupView({ report, solo }: { report: MatchupReport; solo: boo
         </ul>
       )}
 
-      <div className="border border-border bg-card p-4">
+      <div className="rounded-xl border border-border bg-card p-4">
         <p className="mb-2 text-sm font-medium">Unités militaires en vie</p>
         <ArmyChart
           points={report.armies}
@@ -76,7 +76,7 @@ export function MatchupView({ report, solo }: { report: MatchupReport; solo: boo
       </div>
 
       {report.fights.length > 0 && (
-        <div className="overflow-x-auto border border-border bg-card">
+        <div className="overflow-x-auto rounded-xl border border-border bg-card">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-border text-left font-pixel text-[11px] uppercase text-muted-foreground">

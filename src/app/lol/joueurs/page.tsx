@@ -27,7 +27,7 @@ async function Finder({ searchParams }: { searchParams: Promise<Search> }) {
 
 function WaitingForKey() {
   return (
-    <div className="max-w-2xl space-y-3 border border-border bg-card p-4 text-sm">
+    <div className="max-w-2xl space-y-3 rounded-xl border border-border bg-card p-4 text-sm">
       <p>
         La recherche s&apos;active dès que Riot Games nous donne une clé de production pour son API. Riot l&apos;accorde sur
         dossier, à un site déjà en ligne.

@@ -51,7 +51,7 @@ async function List({ searchParams }: { searchParams: Promise<Search> }) {
           <li key={i.id}>
             <Link
               href={`${PATH}/${i.id}`}
-              className="flex h-full items-start gap-3 border border-border bg-card p-2.5 transition-colors hover:border-brand/60"
+              className="flex h-full items-start gap-3 rounded-xl border border-border bg-card p-2.5 transition-colors hover:border-brand/60"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={i.icon} alt="" width={40} height={40} loading="lazy" className="size-10 shrink-0" />

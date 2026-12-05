@@ -294,7 +294,7 @@ export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: stri
       {description && <p className="max-w-3xl leading-relaxed whitespace-pre-line">{description}</p>}
 
       {fights && (
-        <section className="grid gap-6 border border-border bg-card p-4 sm:grid-cols-2">
+        <section className="grid gap-6 rounded-xl border border-border bg-card p-4 sm:grid-cols-2">
           <MatchupList title="Gagne l'échange contre" items={fights.beats} good />
           <MatchupList title="Perd l'échange contre" items={fights.loses} good={false} />
           <p className="text-xs text-muted-foreground sm:col-span-2">
@@ -363,7 +363,7 @@ export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: stri
           <ul className="flex gap-2 overflow-x-auto pb-1">
             {siblings.map((u) => (
               <li key={u.id} className="shrink-0">
-                <Link href={`${ROOT}/unites/${u.id}`} className="flex w-24 flex-col items-center gap-1 border border-border bg-card p-2 text-center text-xs hover:border-brand/60">
+                <Link href={`${ROOT}/unites/${u.id}`} className="flex w-24 flex-col items-center gap-1 rounded-xl border border-border bg-card p-2 text-center text-xs hover:border-brand/60">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={u.icon} alt="" width={40} height={40} loading="lazy" className="size-10" />
                   <span className="line-clamp-2">{u.fr}</span>

@@ -57,7 +57,7 @@ export default function Home() {
                 Tout voir <ArrowUpRight className="size-4" />
               </Link>
             </div>
-            <ul className="mt-4 divide-y divide-[#2b160c]/25 border-t border-[#2b160c]/25">
+            <ul className="mt-4 divide-y divide-border border-t border-border">
               {AOE4_LINKS.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="group flex items-start justify-between gap-4 py-3">
@@ -71,7 +71,7 @@ export default function Home() {
             </ul>
           </div>
 
-          <div className="border border-border bg-card p-5 sm:p-6">
+          <div className="rounded-xl border border-border bg-card p-5 sm:p-6">
             <div className="flex items-baseline justify-between gap-4">
               <h2 className="no-pixel font-pixel text-2xl">League of Legends</h2>
               <Link href="/lol" className="inline-flex shrink-0 items-center gap-1 text-sm font-medium underline-offset-4 hover:underline">

@@ -42,7 +42,7 @@ const pct = (n: number) => `${Math.round(n * 100)} %`;
 
 function RankCard({ label, e }: { label: string; e?: RankEntry }) {
   return (
-    <div className="border border-border bg-card p-4">
+    <div className="rounded-xl border border-border bg-card p-4">
       <p className="text-xs text-muted-foreground">{label}</p>
       {e ? (
         <>
@@ -159,24 +159,24 @@ async function Profile({ params }: { params: Promise<{ platform: string; riotId:
         <section className="space-y-3">
           <h2>Sur les {s.games} dernières parties</h2>
           <div className="grid gap-3 sm:grid-cols-4">
-            <div className="border border-border bg-card p-3">
+            <div className="rounded-xl border border-border bg-card p-3">
               <p className="text-xs text-muted-foreground">Victoires</p>
               <p className="score">{pct(s.wins / s.games)}</p>
               <p className="text-xs text-muted-foreground">
                 {s.wins} V, {s.games - s.wins} D
               </p>
             </div>
-            <div className="border border-border bg-card p-3">
+            <div className="rounded-xl border border-border bg-card p-3">
               <p className="text-xs text-muted-foreground">KDA moyen</p>
               <p className="score">
                 {num(s.kills)} / {num(s.deaths)} / {num(s.assists)}
               </p>
             </div>
-            <div className="border border-border bg-card p-3">
+            <div className="rounded-xl border border-border bg-card p-3">
               <p className="text-xs text-muted-foreground">CS par minute</p>
               <p className="score">{num(s.csPerMin)}</p>
             </div>
-            <div className="border border-border bg-card p-3">
+            <div className="rounded-xl border border-border bg-card p-3">
               <p className="text-xs text-muted-foreground">Champions joués</p>
               <ul className="mt-1 flex flex-wrap gap-1">
                 {s.champions.slice(0, 5).map((c) => {

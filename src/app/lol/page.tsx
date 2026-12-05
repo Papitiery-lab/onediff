@@ -17,7 +17,7 @@ async function Counts() {
       <ul className="grid gap-3 sm:grid-cols-3">
         {links.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="group block h-full border border-border bg-card p-4 transition-colors hover:border-brand/60">
+            <Link href={l.href} className="group block h-full rounded-xl border border-border bg-card p-4 transition-colors hover:border-brand/60">
               <span className="flex items-baseline justify-between gap-2">
                 <span className="font-medium">{l.label}</span>
                 <span className="score text-sm text-muted-foreground">{l.n}</span>

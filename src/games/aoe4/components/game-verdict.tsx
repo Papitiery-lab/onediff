@@ -53,7 +53,7 @@ export function VillagerStrips({ rows, viewer }: { rows: VillagerRow[]; viewer: 
         35 s. Gris : après le dernier villageois. Le chiffre compte les villageois manquants au pire moment, par rapport à
         un centre-ville qui en produit un toutes les 20 s sans s&apos;arrêter.
       </p>
-      <div className="border border-border bg-card px-4">
+      <div className="rounded-xl border border-border bg-card px-4">
         {rows.map((r) => {
           const t = r.timeline;
           return (

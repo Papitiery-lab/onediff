@@ -144,7 +144,7 @@ function Tiles({ items, kind, code }: { items: CatalogItem[]; kind: string; code
     <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((i) => (
         <li key={i.id}>
-          <Link href={`${ROOT}/${kind}/${i.id}?civ=${code}`} className="flex h-full items-center gap-3 border border-border bg-card p-2.5 hover:border-brand/60">
+          <Link href={`${ROOT}/${kind}/${i.id}?civ=${code}`} className="flex h-full items-center gap-3 rounded-xl border border-border bg-card p-2.5 hover:border-brand/60">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={i.icon} alt="" width={40} height={40} loading="lazy" className="size-10 shrink-0" />
             <span className="min-w-0">
