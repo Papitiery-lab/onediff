@@ -1,4 +1,6 @@
 import { Link } from "@/i18n/navigation";
+import { getTranslations } from "next-intl/server";
+import { useTranslations } from "next-intl";
 import { readSession } from "@/core/auth/cookies";
 import { currentAccount } from "@/core/account/current";
 import { hasDatabase } from "@/core/db";
@@ -7,18 +9,29 @@ import { DismissibleDetails } from "./dismissible-details";
 
 /** Signed-out header link. Also the fallback while the session cookie is read. */
 export function SignInLink() {
+  const t = useTranslations("AccountMenu");
   return (
     <Link
       href="/compte"
       className="ml-auto inline-flex h-9 items-center rounded-lg border border-brand px-3 text-sm font-medium whitespace-nowrap hover:bg-muted"
     >
-      Se connecter
+      {t("signIn")}
     </Link>
   );
 }
 
+/**
+ * Holds the account's place while the session is read (cookie, then database).
+ * Neutral on purpose: showing "Se connecter" here made signed-in players look signed out
+ * for a moment on every language switch or slow page.
+ */
+export function AccountSlot() {
+  return <span aria-hidden className="ml-auto inline-block h-9 w-9 shrink-0 animate-pulse rounded-full bg-muted" />;
+}
+
 /** Header badge: who is signed in, with a menu to the account pages and sign out. */
 export async function AccountIndicator() {
+  const t = await getTranslations("AccountMenu");
   let accounts: { name: string; avatar?: string }[];
   let via: string | null = null;
   let display: string | null = null;
@@ -26,21 +39,21 @@ export async function AccountIndicator() {
     const a = await currentAccount();
     if (!a) return <SignInLink />;
     accounts = a.mine.map((g) => ({ name: g.name, avatar: g.avatar ?? undefined }));
-    via = { discord: "Discord", steam: "Steam", email: "e-mail" }[a.identities[0]?.provider ?? "steam"];
+    via = { discord: "Discord", steam: "Steam", email: t("email") }[a.identities[0]?.provider ?? "steam"];
     display = a.user.name;
   } else {
     const session = await readSession();
     accounts = [...session.steam.map((s) => ({ name: s.name, avatar: s.avatar })), ...session.manual.map((m) => ({ name: m.name }))];
     if (accounts.length === 0) return <SignInLink />;
   }
-  const first = accounts[0] ?? { name: display ?? "Moi" };
+  const first = accounts[0] ?? { name: display ?? t("me") };
   const others = Math.max(0, accounts.length - 1);
 
   return (
     <DismissibleDetails className="group relative ml-auto">
       <summary
         className="relative flex cursor-pointer list-none rounded-full transition-transform hover:scale-105 [&::-webkit-details-marker]:hidden"
-        aria-label={`Connecté : ${first.name}${others > 0 ? ` et ${others} autre${others > 1 ? "s" : ""} compte${others > 1 ? "s" : ""}` : ""}. Ouvrir le menu du compte`}
+        aria-label={t("open", { name: first.name, others })}
         title={first.name}
       >
         {first.avatar ? (
@@ -56,29 +69,29 @@ export async function AccountIndicator() {
       </summary>
       <div className="absolute right-0 z-40 mt-2 w-60 animate-in overflow-hidden rounded-xl border border-border bg-popover p-1 text-sm shadow-xl fade-in slide-in-from-top-1 duration-150">
         <p className="border-b border-border px-3 pt-1 pb-2 text-xs text-muted-foreground">
-          {via && <span className="block">Connecté avec {via}</span>}
-          {first.name} · {accounts.length} compte{accounts.length > 1 ? "s" : ""} relié{accounts.length > 1 ? "s" : ""}
+          {via && <span className="block">{t("via", { provider: via })}</span>}
+          {first.name} · {t("linked", { count: accounts.length })}
         </p>
         <Link href="/compte" className="block rounded-lg px-3 py-2 hover:bg-muted">
-          Mes comptes de jeu
+          {t("myAccounts")}
         </Link>
         {hasDatabase() && (
           <Link href="/compte#favoris" className="block rounded-lg px-3 py-2 hover:bg-muted">
-            Comptes favoris
+            {t("favorites")}
           </Link>
         )}
         <Link href="/aoe4/partie-en-cours" className="block rounded-lg px-3 py-2 hover:bg-muted">
-          Partie en cours
+          {t("liveGame")}
         </Link>
         <Link href="/aoe4/historique" className="block rounded-lg px-3 py-2 hover:bg-muted">
-          Historique de classement
+          {t("rankHistory")}
         </Link>
         <Link href="/aoe4/progression" className="block rounded-lg px-3 py-2 hover:bg-muted">
-          Coach et objectifs
+          {t("coach")}
         </Link>
         <form action={signOut} className="mt-1 border-t border-border pt-1">
           <button type="submit" className="w-full rounded-lg px-3 py-2 text-left text-danger hover:bg-muted">
-            Se déconnecter
+            {t("signOut")}
           </button>
         </form>
       </div>

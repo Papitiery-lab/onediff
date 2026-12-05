@@ -1,4 +1,5 @@
 import type { Match } from "@/esport/liquipedia/tournament";
+import { intlLocale, type Lang } from "@/i18n/format";
 
 /** Link to a 1DIFF tournament page from a Liquipedia page name ("EGC_Masters/2026/Winter"). */
 export const tournamentHref = (page: string) =>
@@ -36,9 +37,10 @@ const ROUND_WORDS: [RegExp, string][] = [
   [/^Decider Match$/i, "Match décisif"],
 ];
 
-/** French name of a Liquipedia round ("Upper Bracket Quarterfinals" → "Quarts du tableau principal"). */
-export function roundLabel(label: string | null): string | null {
+/** French name of a Liquipedia round ("Upper Bracket Quarterfinals" → "Quarts du tableau principal"); English keeps Liquipedia's. */
+export function roundLabel(label: string | null, lang: Lang = "fr"): string | null {
   if (!label) return null;
+  if (lang === "en") return label;
   for (const [re, fr] of ROUND_WORDS) if (re.test(label)) return label.replace(re, fr);
   return label;
 }
@@ -51,16 +53,16 @@ const STAGES: Record<string, string> = {
   Bracket: "Tableau",
   "Swiss Stage": "Phase suisse",
 };
-export const stageLabel = (s: string) =>
-  STAGES[s] ?? s.replace(/^Group ([A-Z0-9]+)$/, "Groupe $1").replace(/^Qualifier #?(\d+)$/, "Qualification $1");
+export const stageLabel = (s: string, lang: Lang = "fr") =>
+  lang === "en" ? s : STAGES[s] ?? s.replace(/^Group ([A-Z0-9]+)$/, "Groupe $1").replace(/^Qualifier #?(\d+)$/, "Qualification $1");
 
 const TZ = "Europe/Paris";
 /** "sam. 22 nov., 15:00" in Paris time; a date alone when no hour was given. */
-export function matchDate(d: string | null): string | null {
+export function matchDate(d: string | null, lang: Lang = "fr"): string | null {
   if (!d) return null;
   if (d.length === 10)
-    return new Date(`${d}T12:00:00Z`).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short", timeZone: TZ });
-  return new Date(d).toLocaleString("fr-FR", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: TZ });
+    return new Date(`${d}T12:00:00Z`).toLocaleDateString(intlLocale(lang), { weekday: "short", day: "numeric", month: "short", timeZone: TZ });
+  return new Date(d).toLocaleString(intlLocale(lang), { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: TZ });
 }
 
 export const dayKey = (d: string | null) =>
@@ -74,12 +76,13 @@ export function isLive(m: Match, now: number): boolean {
 }
 
 const MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
-/** "14 nov. – 6 déc. 2026" from two ISO dates. */
-export function dateRange(start: string | null, end: string | null): string | null {
+const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "14 nov. – 6 déc. 2026" (or "14 Nov – 6 Dec 2026") from two ISO dates. */
+export function dateRange(start: string | null, end: string | null, lang: Lang = "fr"): string | null {
   if (!start) return null;
   const p = (d: string) => {
     const [y, m, day] = d.split("-").map(Number);
-    return { y, m: MONTHS[m - 1], d: day };
+    return { y, m: (lang === "en" ? MONTHS_EN : MONTHS)[m - 1], d: day };
   };
   const a = p(start);
   if (!end || end === start) return `${a.d} ${a.m} ${a.y}`;
@@ -89,11 +92,16 @@ export function dateRange(start: string | null, end: string | null): string | nu
   return `${a.d}–${b.d} ${b.m} ${b.y}`;
 }
 
-export const usd = (n: number | null) => (n === null ? null : `${n.toLocaleString("fr-FR")} $`);
+export const usd = (n: number | null, lang: Lang = "fr") =>
+  n === null ? null : lang === "en" ? "$" + n.toLocaleString("en-US") : `${n.toLocaleString("fr-FR")} $`;
 
-/** "1", "5–6" → "1er", "5e–6e". */
-export function place(from: number, to: number) {
-  const one = (n: number) => (n === 1 ? "1er" : `${n}e`);
+const ordinalEn = (n: number) => {
+  const s = n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] ?? "th";
+  return `${n}${s}`;
+};
+/** "1", "5–6" → "1er", "5e–6e" (or "1st", "5th–6th"). */
+export function place(from: number, to: number, lang: Lang = "fr") {
+  const one = (n: number) => (lang === "en" ? ordinalEn(n) : n === 1 ? "1er" : `${n}e`);
   return from === to ? one(from) : `${one(from)}–${one(to)}`;
 }
 

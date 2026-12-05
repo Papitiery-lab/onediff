@@ -1,10 +1,14 @@
 import { cacheLife } from "next/cache";
 import { toLines } from "./text";
 
-// Champions, objets et runes de League of Legends, en français, depuis Data Dragon :
+// Champions, objets et runes de League of Legends, dans la langue du visiteur, depuis Data Dragon :
 // les fichiers publics de Riot Games, sans clé. https://developer.riotgames.com/docs/lol#data-dragon
 export const DDRAGON = "https://ddragon.leagueoflegends.com";
-const LOCALE = "fr_FR";
+
+/** Site language → Data Dragon language (official Riot translations). */
+export type { Lang } from "@/i18n/format";
+import type { Lang } from "@/i18n/format";
+export const ddragonLocale = (lang: Lang) => (lang === "en" ? "en_US" : "fr_FR");
 
 async function getJson<T>(url: string): Promise<T | null> {
   try {
@@ -100,25 +104,25 @@ export function toSummary(c: RawChampion, version: string): ChampionSummary {
   };
 }
 
-export async function getChampions(): Promise<ChampionSummary[]> {
+export async function getChampions(lang: Lang = "fr"): Promise<ChampionSummary[]> {
   "use cache";
   cacheLife("days");
   const version = await getVersion();
-  const j = await getJson<{ data: Record<string, RawChampion> }>(`${DDRAGON}/cdn/${version}/data/${LOCALE}/champion.json`);
+  const j = await getJson<{ data: Record<string, RawChampion> }>(`${DDRAGON}/cdn/${version}/data/${ddragonLocale(lang)}/champion.json`);
   return Object.values(j?.data ?? {})
     .map((c) => toSummary(c, version))
-    .sort((a, b) => a.name.localeCompare(b.name, "fr"));
+    .sort((a, b) => a.name.localeCompare(b.name, lang));
 }
 
 // Ranks of a "12/11/10/9/8" value are kept as Riot writes them; "0" means none.
 const burn = (v: string) => (v && v !== "0" ? v : undefined);
 
-export async function getChampion(id: string): Promise<Champion | null> {
+export async function getChampion(id: string, lang: Lang = "fr"): Promise<Champion | null> {
   "use cache";
   cacheLife("days");
   if (!/^[A-Za-z0-9]+$/.test(id)) return null;
   const version = await getVersion();
-  const j = await getJson<{ data: Record<string, RawChampionFull> }>(`${DDRAGON}/cdn/${version}/data/${LOCALE}/champion/${id}.json`);
+  const j = await getJson<{ data: Record<string, RawChampionFull> }>(`${DDRAGON}/cdn/${version}/data/${ddragonLocale(lang)}/champion/${id}.json`);
   const c = j?.data?.[id];
   if (!c) return null;
   return {
@@ -136,7 +140,7 @@ export async function getChampion(id: string): Promise<Champion | null> {
       icon: img(version, "spell", s.image.full),
       cooldown: burn(s.cooldownBurn),
       cost: burn(s.costBurn),
-      range: burn(s.rangeBurn) === "25000" ? "globale" : burn(s.rangeBurn),
+      range: burn(s.rangeBurn) === "25000" ? "global" : burn(s.rangeBurn),
     })),
     // Riot sometimes ships the story as a "tip" (Naafiri): drop tips that are part of the lore.
     allyTips: c.allytips.filter((t) => t.trim() && !c.lore.includes(t.trim())),
@@ -207,11 +211,11 @@ export function itemKind(i: RawItem): ItemKind {
   return "base";
 }
 
-export async function getItems(): Promise<Item[]> {
+export async function getItems(lang: Lang = "fr"): Promise<Item[]> {
   "use cache";
   cacheLife("days");
   const version = await getVersion();
-  const j = await getJson<{ data: Record<string, RawItem> }>(`${DDRAGON}/cdn/${version}/data/${LOCALE}/item.json`);
+  const j = await getJson<{ data: Record<string, RawItem> }>(`${DDRAGON}/cdn/${version}/data/${ddragonLocale(lang)}/item.json`);
   const data = j?.data ?? {};
   // Some items exist twice under one name (jungle pets, for example): keep the first id.
   const seen = new Set<string>();
@@ -237,7 +241,7 @@ export async function getItems(): Promise<Item[]> {
         into: (i.into ?? []).filter((f) => keep.has(f)),
       };
     })
-    .sort((a, b) => b.price - a.price || a.name.localeCompare(b.name, "fr"));
+    .sort((a, b) => b.price - a.price || a.name.localeCompare(b.name, lang));
 }
 
 // ---------- Runes ----------
@@ -248,11 +252,11 @@ type RawPath = { id: number; key: string; icon: string; name: string; slots: { r
 export type Rune = { id: number; name: string; icon: string; text: string[] };
 export type RunePath = { id: number; key: string; name: string; icon: string; keystones: Rune[]; rows: Rune[][] };
 
-export async function getRunes(): Promise<RunePath[]> {
+export async function getRunes(lang: Lang = "fr"): Promise<RunePath[]> {
   "use cache";
   cacheLife("days");
   const version = await getVersion();
-  const j = await getJson<RawPath[]>(`${DDRAGON}/cdn/${version}/data/${LOCALE}/runesReforged.json`);
+  const j = await getJson<RawPath[]>(`${DDRAGON}/cdn/${version}/data/${ddragonLocale(lang)}/runesReforged.json`);
   const rune = (r: RawRune): Rune => ({ id: r.id, name: r.name, icon: `${DDRAGON}/cdn/img/${r.icon}`, text: toLines(r.shortDesc) });
   return (j ?? []).map((p) => ({
     id: p.id,

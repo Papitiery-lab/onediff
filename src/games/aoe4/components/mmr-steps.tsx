@@ -1,10 +1,12 @@
 import type { RatingPoint } from "@/games/aoe4/aoe4world/rating-history";
+import { useTranslations } from "next-intl";
 
 /**
  * Arcade staircase of the rating over the latest ranked games: a mandarin step line,
  * a V or D square on each game, and the peak in mustard.
  */
 export function MmrSteps({ points, label }: { points: RatingPoint[]; label: string }) {
+  const t = useTranslations("Aoe4Player");
   if (points.length < 2) return null;
   const W = 720;
   const H = 150;
@@ -25,7 +27,7 @@ export function MmrSteps({ points, label }: { points: RatingPoint[]; label: stri
       <figcaption className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
         <span className="font-medium">{label}</span>
         <span className="text-muted-foreground tabular-nums">
-          {points.length} dernières parties · {last.rating - first.rating >= 0 ? "+" : "−"}
+          {t("lastGames", { count: points.length })} · {last.rating - first.rating >= 0 ? "+" : "−"}
           {Math.abs(last.rating - first.rating)}
         </span>
       </figcaption>
@@ -34,7 +36,7 @@ export function MmrSteps({ points, label }: { points: RatingPoint[]; label: stri
         className="block h-auto w-full"
         shapeRendering="crispEdges"
         role="img"
-        aria-label={`${label} : de ${first.rating} à ${last.rating}, pic à ${peak.rating}`}
+        aria-label={t("stepsAria", { label, from: first.rating, to: last.rating, peak: peak.rating })}
       >
         <line x1={pad.l} x2={W - pad.r} y1={y(peak.rating)} y2={y(peak.rating)} style={{ stroke: "var(--mustard)" }} strokeDasharray="4 4" strokeWidth="1" opacity="0.6" />
         <path d={d} fill="none" stroke="#ff8f1f" strokeWidth="4" />
@@ -47,11 +49,11 @@ export function MmrSteps({ points, label }: { points: RatingPoint[]; label: stri
             height="8"
             style={{ fill: p.result === "win" ? "var(--success)" : p.result === "loss" ? "var(--danger)" : "var(--muted-foreground)" }}
           >
-            <title>{`${p.result === "win" ? "Victoire" : "Défaite"} · MMR ${p.rating}`}</title>
+            <title>{`${p.result === "win" ? t("win") : t("loss")} · MMR ${p.rating}`}</title>
           </rect>
         ))}
         <text x={Math.min(x(peakI), W - pad.r - 70)} y={y(peak.rating) - 8} fontSize="12" style={{ fill: "var(--mustard)", fontFamily: "var(--font-pixel)" }}>
-          PIC {peak.rating}
+          {t("peak", { n: peak.rating })}
         </text>
         <text x={W - pad.r + 8} y={y(last.rating) + 4} fill="currentColor" fontSize="14" style={{ fontFamily: "var(--font-pixel)" }}>
           {last.rating}

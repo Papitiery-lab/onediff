@@ -1,17 +1,20 @@
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
-import { getChampions, getItems, getRunes } from "@/games/lol/data/ddragon";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getChampions, getItems, getRunes, type Lang } from "@/games/lol/data/ddragon";
 import { PatchNote } from "@/games/lol/components/patch-note";
 import { PlayerSearch } from "@/games/lol/components/player-search";
 
 export const metadata = { title: "League of Legends" };
 
 async function Sections() {
-  const [champions, items, runes] = await Promise.all([getChampions(), getItems(), getRunes()]);
+  const lang = (await getLocale()) as Lang;
+  const t = await getTranslations("Lol");
+  const [champions, items, runes] = await Promise.all([getChampions(lang), getItems(lang), getRunes(lang)]);
   const links = [
-    { href: "/lol/champions", label: "Champions", n: champions.length },
-    { href: "/lol/objets", label: "Objets", n: items.length },
-    { href: "/lol/runes", label: "Runes", n: runes.reduce((s, p) => s + p.keystones.length + p.rows.flat().length, 0) },
+    { href: "/lol/champions", label: t("champions"), n: champions.length },
+    { href: "/lol/objets", label: t("items"), n: items.length },
+    { href: "/lol/runes", label: t("runes"), n: runes.reduce((s, p) => s + p.keystones.length + p.rows.flat().length, 0) },
   ];
   return (
     <ul className="grid gap-3 sm:grid-cols-3">

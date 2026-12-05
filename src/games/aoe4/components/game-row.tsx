@@ -6,6 +6,8 @@ import { civLabel, formatTime, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import type { GameDigest } from "@/games/aoe4/analysis/game-digest";
 import { unitIcon } from "@/games/aoe4/data/unit-icons";
 import { cn } from "@/lib/utils";
+import { useLocale, useTranslations } from "next-intl";
+import { intlLocale, type Lang } from "@/i18n/format";
 import { TitleTag } from "./stat-blocks";
 import { flagSrc } from "./civ-flag";
 import { RatingBadge } from "./rating-badge";
@@ -27,10 +29,12 @@ export function GameRow({
   digest: GameDigest | null;
   icons: Map<string, string>;
 }) {
+  const t = useTranslations("Aoe4Game");
+  const lang = useLocale() as Lang;
   const win = me?.result === "win";
   const loss = me?.result === "loss";
   const diff = me?.rating_diff ?? me?.mmr_diff ?? null;
-  const title = digest?.titles.find((t) => t.id === "mvp") ?? digest?.titles[0];
+  const title = digest?.titles.find((x) => x.id === "mvp") ?? digest?.titles[0];
   return (
     <Link
       href={href}
@@ -40,24 +44,24 @@ export function GameRow({
       )}
     >
       <span
-        aria-label={win ? "Victoire" : loss ? "Défaite" : "Résultat inconnu"}
+        aria-label={win ? t("win") : loss ? t("loss") : t("unknown")}
         className={cn(
           "flex size-10 shrink-0 items-center justify-center font-pixel text-base text-background",
           win ? "bg-success" : loss ? "bg-danger" : "border border-border text-muted-foreground",
         )}
       >
-        {win ? "V" : loss ? "D" : "–"}
+        {win ? t("winShort") : loss ? t("lossShort") : "–"}
       </span>
       {me && (
         <img src={flagSrc(me.civilization)} alt="" width={104} height={56} loading="lazy" className="hidden h-7 w-auto shrink-0 sm:block" />
       )}
       <span className="w-36 min-w-0">
-        <span className="block truncate font-medium">{me ? civLabel(me.civilization) : ""}</span>
+        <span className="block truncate font-medium">{me ? civLabel(me.civilization, lang) : ""}</span>
         <span className="block truncate text-xs text-muted-foreground">
-          {modeLabel(game.kind)} · {game.map}
+          {modeLabel(game.kind, lang)} · {game.map}
         </span>
       </span>
-      <span className="flex gap-1.5" aria-label={digest?.topUnits.length ? `Unités les plus produites : ${digest.topUnits.map((u) => `${u.count} ${u.label}`).join(", ")}` : undefined}>
+      <span className="flex gap-1.5" aria-label={digest?.topUnits.length ? t("topUnits", { units: digest.topUnits.map((u) => `${u.count} ${u.label}`).join(", ") }) : undefined}>
         {digest?.topUnits.map((u) => {
           const src = unitIcon(icons, u.key, me?.civilization);
           return (
@@ -82,8 +86,8 @@ export function GameRow({
           </span>
         )}
         <span className="hidden w-24 text-right text-muted-foreground sm:block">
-          {formatTime(game.duration)}
-          <span className="block text-xs">{new Date(game.started_at).toLocaleDateString("fr-FR")}</span>
+          {formatTime(game.duration, lang)}
+          <span className="block text-xs">{new Date(game.started_at).toLocaleDateString(intlLocale(lang))}</span>
         </span>
         <ChevronRight className="size-4 text-brand-text opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100" />
       </span>

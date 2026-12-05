@@ -1,5 +1,5 @@
 import { mergeGames } from "@/games/aoe4/aoe4world/accounts";
-import { getCivGameCount, getGameSummary, getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import { getCivGameCount, summaryOrNull, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { MIN_CONFIDENCE } from "@/games/aoe4/analysis/game-digest";
 import { detectOpening } from "@/games/aoe4/analysis/insights";
 import { CIV_IDS } from "@/games/aoe4/aoe4world/labels";
@@ -38,7 +38,7 @@ export async function loadStyleGames(profileIds: number[]): Promise<StyleGame[]>
     .filter((g) => g.me)
     .slice(0, STYLE_WINDOW);
   return inBatches(recent, 6, async (g) => {
-    const summary = await getGameSummary(g.account, g.game.game_id).catch(() => null);
+    const summary = await summaryOrNull(g.account, g.game.game_id);
     const player = summary?.players.find((p) => Number(p.profileId) === g.account);
     const opening = player ? detectOpening(player) : null;
     return {

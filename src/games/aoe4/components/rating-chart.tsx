@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 
 export type ChartPoint = {
   t: number;
@@ -17,8 +18,6 @@ const PAD = { top: 16, right: 92, bottom: 28, left: 44 };
 const HEIGHT = 300;
 const GAP = 21 * 24 * 3600 * 1000;
 
-const dateFmt = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", year: "2-digit" });
-const monthFmt = new Intl.DateTimeFormat("fr-FR", { month: "short" });
 
 /** Rolling mean over the last n values, to calm the opponents line. */
 function rolling(values: (number | null)[], n: number): (number | null)[] {
@@ -38,6 +37,10 @@ function niceTicks(min: number, max: number, count = 4): number[] {
 
 /** Rating over time, one line per account, opponents' average dashed. Hover for each game. */
 export function RatingChart({ series }: { series: ChartSeries[] }) {
+  const t = useTranslations("Aoe4Chart");
+  const loc = useLocale() === "en" ? "en-GB" : "fr-FR";
+  const dateFmt = new Intl.DateTimeFormat(loc, { day: "numeric", month: "short", year: "2-digit" });
+  const monthFmt = new Intl.DateTimeFormat(loc, { month: "short" });
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(720);
   const [hover, setHover] = useState<{ s: number; i: number } | null>(null);
@@ -66,7 +69,7 @@ export function RatingChart({ series }: { series: ChartSeries[] }) {
     return { t0, t1, v0, v1, x, y, w, h, right };
   }, [all, width]);
 
-  if (all.length < 2) return <p className="text-sm text-muted-foreground">Pas assez de parties pour tracer une courbe.</p>;
+  if (all.length < 2) return <p className="text-sm text-muted-foreground">{t("notEnough")}</p>;
 
   const { x, y, v0, v1, t0, t1, right } = geo;
   /** Path through the points, lifted over breaks longer than GAP so that months without games are not drawn as a trend. */
@@ -103,7 +106,7 @@ export function RatingChart({ series }: { series: ChartSeries[] }) {
         width={width}
         height={HEIGHT}
         role="img"
-        aria-label="Évolution de la cote, partie par partie"
+        aria-label={t("aria")}
         onPointerMove={onMove}
         onPointerLeave={() => setHover(null)}
         className="block touch-none"
@@ -174,13 +177,13 @@ export function RatingChart({ series }: { series: ChartSeries[] }) {
             {series[hover!.s].name} · {dateFmt.format(hp.t)}
           </p>
           <p className="tabular-nums">
-            Cote {hp.rating}
+            {t("rating", { n: hp.rating })}
             {hp.diff !== null && hp.diff !== 0 ? ` (${hp.diff > 0 ? "+" : ""}${hp.diff})` : ""} ·{" "}
-            {hp.result === "win" ? "victoire" : hp.result === "loss" ? "défaite" : "résultat inconnu"}
+            {t("result", { result: hp.result ?? "unknown" })}
           </p>
           <p className="text-muted-foreground">
             {hp.civ}
-            {hp.opponents !== null ? ` · adversaires ${hp.opponents}` : ""}
+            {hp.opponents !== null ? t("opponents", { n: hp.opponents }) : ""}
           </p>
         </div>
       )}
@@ -194,9 +197,9 @@ export function RatingChart({ series }: { series: ChartSeries[] }) {
         ))}
         <li className="flex items-center gap-2">
           <span className="inline-block w-5 border-t-2 border-dashed border-muted-foreground" />
-          Cote moyenne des adversaires (moyenne sur 5 parties)
+          {t("oppLegend")}
         </li>
-        <li>Ligne coupée : plus de 3 semaines sans partie.</li>
+        <li>{t("gapLegend")}</li>
       </ul>
     </div>
   );

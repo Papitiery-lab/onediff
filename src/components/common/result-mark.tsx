@@ -1,8 +1,11 @@
+import { useTranslations } from "next-intl";
+
 /** Win/loss mark in the pixel face: V (victoire), D (défaite), – when the result is unknown. */
 export function ResultMark({ result }: { result: string | undefined | null }) {
   const win = result === "win";
   const loss = result === "loss";
-  const label = win ? "Victoire" : loss ? "Défaite" : "Résultat inconnu";
+  const t = useTranslations("Aoe4Game");
+  const label = win ? t("win") : loss ? t("loss") : t("unknown");
   return (
     <span
       title={label}
@@ -11,7 +14,7 @@ export function ResultMark({ result }: { result: string | undefined | null }) {
         win ? "bg-success text-background" : loss ? "bg-danger text-background" : "border border-border text-muted-foreground"
       }`}
     >
-      {win ? "V" : loss ? "D" : "–"}
+      {win ? t("winShort") : loss ? t("lossShort") : "–"}
     </span>
   );
 }

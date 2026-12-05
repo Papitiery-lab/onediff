@@ -52,7 +52,7 @@ export async function CivMasteries({ profileIds }: { profileIds: number[] }) {
       </ul>
       {unplayed.length > 0 && (
         <p className="text-sm text-muted-foreground">
-          À découvrir : {unplayed.map(civLabel).join(", ")}.
+          À découvrir : {unplayed.map((c) => civLabel(c)).join(", ")}.
         </p>
       )}
       <p className="text-xs text-muted-foreground">

@@ -1,4 +1,8 @@
 import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
+import { intlLocale, pct, type Lang } from "@/i18n/format";
+import type { Metadata } from "next";
 import { ResultMark } from "@/components/common/result-mark";
 import { Suspense } from "react";
 import { ChevronRight } from "lucide-react";
@@ -12,12 +16,16 @@ import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
-export const metadata = { title: "Comptes réunis" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Aoe4Accounts");
+  return { title: t("title") };
+}
 
 type Search = { ids?: string; ajout?: string; compte?: string; mode?: string; page?: string };
 const PATH = "/aoe4/comptes";
 
 function AddForm({ ids }: { ids: number[] }) {
+  const t = useTranslations("Aoe4Accounts");
   return (
     <form action={PATH} className="flex max-w-xl flex-wrap gap-2">
       <input type="hidden" name="ids" value={ids.join(",")} />
@@ -27,12 +35,12 @@ function AddForm({ ids }: { ids: number[] }) {
         pick="submit"
         firstOnEnter
         type="text"
-        label="Pseudo, lien aoe4world ou identifiant du compte à ajouter"
-        placeholder="Pseudo, lien aoe4world ou identifiant du compte à ajouter"
+        label={t("addLabel")}
+        placeholder={t("addLabel")}
         className="min-w-0 flex-1"
         inputClassName="h-10 rounded-md border border-border bg-card px-3 text-base sm:text-sm"
       />
-      <button className="h-10 rounded-md bg-brand px-4 text-sm font-medium text-on-brand hover:bg-brand/90">Ajouter</button>
+      <button className="h-10 rounded-md bg-brand px-4 text-sm font-medium text-on-brand hover:bg-brand/90">{t("add")}</button>
     </form>
   );
 }
@@ -49,13 +57,14 @@ function Choice({
   candidates: { profile_id: number; name: string; country?: string | null }[];
   searched: boolean;
 }) {
+  const t = useTranslations("Aoe4Accounts");
   if (!searched) return null;
   if (candidates.length === 0)
-    return <p className="text-sm text-danger">Aucun nouveau joueur trouvé pour « {pseudo} ».</p>;
+    return <p className="text-sm text-danger">{t("noneNew", { q: pseudo })}</p>;
   return (
     <Card size="sm">
       <CardHeader>
-        <CardTitle className="text-sm">Plusieurs joueurs s&apos;appellent « {pseudo} » : lequel ajouter ?</CardTitle>
+        <CardTitle className="text-sm">{t("which", { q: pseudo })}</CardTitle>
       </CardHeader>
       <CardContent className="divide-y divide-border">
         {candidates.map((p) => (
@@ -77,6 +86,8 @@ function Choice({
 
 async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
+  const lang = (await getLocale()) as Lang;
+  const t = await getTranslations("Aoe4Accounts");
   const current = parseProfileIds([sp.ids ?? ""]);
   const added = parseProfileIds([sp.ajout ?? ""]);
   // Not an id or a link: look the pseudo up.
@@ -99,8 +110,7 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
         {sp.ids === undefined && !sp.ajout ? <RestoreMyAccounts /> : <SyncMyAccounts ids={[]} />}
         {choice}
         <p className="max-w-xl text-muted-foreground">
-          Réunis plusieurs comptes AoE IV pour voir leur historique et leurs statistiques ensemble. Colle le lien aoe4world ou
-          l&apos;identifiant de chaque compte.
+          {t("intro")}
         </p>
         <AddForm ids={[]} />
       </>
@@ -121,8 +131,8 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
   const civs = civTotals(games);
   const nameOf = new Map(players.map((p) => [p.profile_id, p.name]));
   const base = { ids: valid.join(","), compte: account ? String(account) : undefined, mode };
-  const allGames = totals.reduce((s, t) => s + t.games, 0);
-  const allWins = totals.reduce((s, t) => s + t.wins, 0);
+  const allGames = totals.reduce((s, x) => s + x.games, 0);
+  const allWins = totals.reduce((s, x) => s + x.wins, 0);
 
   return (
     <>
@@ -137,22 +147,22 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
               </Link>
               <RemoveChipLink
                 href={`${PATH}?ids=${valid.filter((i) => i !== p.profile_id).join(",")}`}
-                label={`Retirer ${p.name}`}
-                done={`${p.name} retiré`}
+                label={t("remove", { name: p.name })}
+                done={t("removed", { name: p.name })}
               />
             </span>
           ))}
         </div>
         <AddForm ids={valid} />
-        <p className="text-xs text-muted-foreground">Tes comptes sont gardés dans ce navigateur. Pour les retrouver ailleurs, garde cette page en favori : l&apos;adresse les contient.</p>
+        <p className="text-xs text-muted-foreground">{t("kept")}</p>
       </section>
 
       {players.length > 1 && (
         <FilterLinks
-          label="Compte"
+          label={t("account")}
           current={account ? String(account) : "all"}
           items={[
-            { value: "all", label: "Tous les comptes", href: withParams(PATH, base, { compte: undefined, page: undefined }) },
+            { value: "all", label: t("allAccounts"), href: withParams(PATH, base, { compte: undefined, page: undefined }) },
             ...players.map((p) => ({
               value: String(p.profile_id),
               label: p.name,
@@ -165,50 +175,50 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
       <section className="grid gap-3 sm:grid-cols-3">
         <Card size="sm">
           <CardHeader>
-            <p className="text-xs text-muted-foreground">Parties, tous modes</p>
-            <CardTitle className="score text-3xl tabular-nums">{allGames.toLocaleString("fr-FR")}</CardTitle>
+            <p className="text-xs text-muted-foreground">{t("gamesAll")}</p>
+            <CardTitle className="score text-3xl tabular-nums">{allGames.toLocaleString(intlLocale(lang))}</CardTitle>
           </CardHeader>
         </Card>
         <Card size="sm">
           <CardHeader>
-            <p className="text-xs text-muted-foreground">Taux de victoire</p>
-            <CardTitle className="score text-3xl tabular-nums">{allGames ? ((100 * allWins) / allGames).toFixed(1).replace(".", ",") : "—"} %</CardTitle>
+            <p className="text-xs text-muted-foreground">{t("winRate")}</p>
+            <CardTitle className="score text-3xl tabular-nums">{allGames ? pct((100 * allWins) / allGames, lang) : "—"}</CardTitle>
           </CardHeader>
         </Card>
         <Card size="sm">
           <CardHeader>
-            <p className="text-xs text-muted-foreground">Civilisation la plus jouée (parties affichées)</p>
-            <CardTitle className="text-xl font-semibold">{civs[0] ? civLabel(civs[0].civilization) : "—"}</CardTitle>
+            <p className="text-xs text-muted-foreground">{t("topCiv")}</p>
+            <CardTitle className="text-xl font-semibold">{civs[0] ? civLabel(civs[0].civilization, lang) : "—"}</CardTitle>
           </CardHeader>
         </Card>
       </section>
 
       <Card>
         <CardHeader>
-          <CardTitle>Par mode</CardTitle>
+          <CardTitle>{t("byMode")}</CardTitle>
         </CardHeader>
         <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Mode</TableHead>
-                <TableHead className="text-right">Meilleur Elo</TableHead>
+                <TableHead>{t("mode")}</TableHead>
+                <TableHead className="text-right">{t("bestElo")}</TableHead>
                 <TableHead className="hidden text-right sm:table-cell">Max</TableHead>
-                <TableHead className="text-right">Parties</TableHead>
-                <TableHead className="text-right">Victoires</TableHead>
+                <TableHead className="text-right">{t("games")}</TableHead>
+                <TableHead className="text-right">{t("wins")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {totals.map((t) => (
-                <TableRow key={t.mode}>
-                  <TableCell>{modeLabel(t.mode)}</TableCell>
+              {totals.map((row) => (
+                <TableRow key={row.mode}>
+                  <TableCell>{modeLabel(row.mode, lang)}</TableCell>
                   <TableCell className="text-right tabular-nums">
-                    {t.bestRating ?? "—"}
-                    {players.length > 1 && !account && t.bestBy && <span className="block text-xs text-muted-foreground">{t.bestBy}</span>}
+                    {row.bestRating ?? "—"}
+                    {players.length > 1 && !account && row.bestBy && <span className="block text-xs text-muted-foreground">{row.bestBy}</span>}
                   </TableCell>
-                  <TableCell className="hidden text-right tabular-nums text-muted-foreground sm:table-cell">{t.maxRating ?? "—"}</TableCell>
-                  <TableCell className="text-right tabular-nums">{t.games}</TableCell>
-                  <TableCell className="text-right tabular-nums">{t.winRate.toFixed(1).replace(".", ",")} %</TableCell>
+                  <TableCell className="hidden text-right tabular-nums text-muted-foreground sm:table-cell">{row.maxRating ?? "—"}</TableCell>
+                  <TableCell className="text-right tabular-nums">{row.games}</TableCell>
+                  <TableCell className="text-right tabular-nums">{pct(row.winRate, lang)}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -219,14 +229,14 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
       {civs.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle>Civilisations sur les parties affichées</CardTitle>
+            <CardTitle>{t("civsShown")}</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-x-8 gap-y-1 sm:grid-cols-2">
             {civs.map((c) => (
               <div key={c.civilization} className="flex justify-between py-1 text-sm">
-                <span>{civLabel(c.civilization)}</span>
+                <span>{civLabel(c.civilization, lang)}</span>
                 <span className="tabular-nums text-muted-foreground">
-                  {c.games} parties · {c.winRate.toFixed(0).replace(".", ",")} %
+                  {t("civGames", { count: c.games, rate: pct(c.winRate, lang, 0) })}
                 </span>
               </div>
             ))}
@@ -236,46 +246,46 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
 
       <Card>
         <CardHeader>
-          <CardTitle>Historique commun</CardTitle>
+          <CardTitle>{t("shared")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           <FilterLinks
-            label="Mode de jeu"
+            label={t("gameMode")}
             current={mode ?? "all"}
             items={[
-              { value: "all", label: "Tous les modes", href: withParams(PATH, base, { mode: undefined, page: undefined }) },
-              ...totals.map((t) => ({ value: t.mode, label: modeLabel(t.mode), href: withParams(PATH, base, { mode: t.mode, page: undefined }) })),
+              { value: "all", label: t("allModes"), href: withParams(PATH, base, { mode: undefined, page: undefined }) },
+              ...totals.map((row) => ({ value: row.mode, label: modeLabel(row.mode, lang), href: withParams(PATH, base, { mode: row.mode, page: undefined }) })),
             ]}
           />
-          {games.length === 0 && <p className="py-4 text-sm text-muted-foreground">Aucune partie.</p>}
+          {games.length === 0 && <p className="py-4 text-sm text-muted-foreground">{t("noGames")}</p>}
           <div className="divide-y divide-border">
             {games.map(({ game: g, account: acc, me }) => (
               <Link key={g.game_id} href={`/aoe4/joueurs/${acc}/parties/${g.game_id}`} className="group flex flex-wrap items-center gap-x-4 gap-y-1 py-2.5 text-sm">
                 <ResultMark result={me?.result} />
-                <span className="font-medium">{me ? civLabel(me.civilization) : ""}</span>
+                <span className="font-medium">{me ? civLabel(me.civilization, lang) : ""}</span>
                 <span className="text-muted-foreground">
-                  {modeLabel(g.kind)} · {g.map} · {formatTime(g.duration)}
+                  {modeLabel(g.kind, lang)} · {g.map} · {formatTime(g.duration, lang)}
                 </span>
                 {players.length > 1 && <span className="text-xs text-muted-foreground">{nameOf.get(acc)}</span>}
-                <span className="text-muted-foreground">{new Date(g.started_at).toLocaleDateString("fr-FR")}</span>
+                <span className="text-muted-foreground">{new Date(g.started_at).toLocaleDateString(intlLocale(lang))}</span>
                 <span className="ml-auto inline-flex items-center gap-1 text-brand-text opacity-70 group-hover:opacity-100">
-                  Analyser <ChevronRight className="size-4" />
+                  {t("analyze")} <ChevronRight className="size-4" />
                 </span>
               </Link>
             ))}
           </div>
-          <nav aria-label="Pages" className="flex items-center justify-between pt-2 text-sm">
+          <nav aria-label={t("pages")} className="flex items-center justify-between pt-2 text-sm">
             {page > 1 ? (
               <Link className="text-brand-text hover:underline" href={withParams(PATH, base, { page: String(page - 1) })}>
-                ← Plus récentes
+                {t("newer")}
               </Link>
             ) : (
               <span />
             )}
-            <span className="text-muted-foreground">Page {page}</span>
+            <span className="text-muted-foreground">{t("page", { n: page })}</span>
             {lists.some((l) => l.games.length === 20) ? (
               <Link className="text-brand-text hover:underline" href={withParams(PATH, base, { page: String(page + 1) })}>
-                Plus anciennes →
+                {t("older")}
               </Link>
             ) : (
               <span />
@@ -287,11 +297,12 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
   );
 }
 
-export default function AccountsPage({ searchParams }: PageProps<"/[locale]/aoe4/comptes">) {
+export default async function AccountsPage({ searchParams }: PageProps<"/[locale]/aoe4/comptes">) {
+  const t = await getTranslations("Aoe4Accounts");
   return (
     <section className="space-y-6">
-      <h1 className="text-4xl font-semibold tracking-tight">Comptes réunis</h1>
-      <Suspense fallback={<p className="text-muted-foreground">Chargement des comptes…</p>}>
+      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
+      <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
         <Accounts searchParams={searchParams as Promise<Search>} />
       </Suspense>
     </section>

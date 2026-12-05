@@ -5,17 +5,23 @@ import { searchPlayers } from "@/games/aoe4/aoe4world/client";
 import { Card, CardContent } from "@/components/ui/card";
 import { SearchForm } from "../../search-form";
 import { AddToMyAccounts } from "@/games/aoe4/components/my-accounts";
+import { getTranslations } from "next-intl/server";
+import type { Metadata } from "next";
 
-export const metadata = { title: "Recherche" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Aoe4Search");
+  return { title: t("title") };
+}
 
 async function Results({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const q = (await searchParams).q?.trim() ?? "";
+  const t = await getTranslations("Aoe4Search");
   if (/^\d+$/.test(q)) redirect(`/aoe4/joueurs/${q}`);
-  if (q.length < 3) return <p className="text-muted-foreground">Tape au moins 3 caractères.</p>;
+  if (q.length < 3) return <p className="text-muted-foreground">{t("min")}</p>;
 
   const { players } = await searchPlayers(q);
   if (players.length === 1) redirect(`/aoe4/joueurs/${players[0].profile_id}`);
-  if (players.length === 0) return <p className="text-muted-foreground">Aucun joueur trouvé pour « {q} ».</p>;
+  if (players.length === 0) return <p className="text-muted-foreground">{t("none", { q })}</p>;
 
   return (
     <Card>
@@ -39,11 +45,12 @@ async function Results({ searchParams }: { searchParams: Promise<{ q?: string }>
   );
 }
 
-export default function SearchPage({ searchParams }: PageProps<"/[locale]/aoe4/recherche">) {
+export default async function SearchPage({ searchParams }: PageProps<"/[locale]/aoe4/recherche">) {
+  const t = await getTranslations("Aoe4Search");
   return (
     <section className="space-y-6">
       <SearchForm />
-      <Suspense fallback={<p className="text-muted-foreground">Recherche…</p>}>
+      <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
         <Results searchParams={searchParams as Promise<{ q?: string }>} />
       </Suspense>
     </section>

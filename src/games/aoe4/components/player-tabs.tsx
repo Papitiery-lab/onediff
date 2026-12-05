@@ -1,16 +1,18 @@
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 const TABS = [
-  { key: "parties", label: "Parties", path: "" },
-  { key: "statistiques", label: "Statistiques", path: "/statistiques" },
-  { key: "comparer", label: "Comparer", path: "/comparer" },
+  { key: "parties", label: "tabGames", path: "" },
+  { key: "statistiques", label: "tabStats", path: "/statistiques" },
+  { key: "comparer", label: "tabCompare", path: "/comparer" },
 ] as const;
 
 /** Tabs of a player profile. `query` keeps the extra accounts (avec=…) from tab to tab. */
 export function PlayerTabs({ id, current, query = "" }: { id: number; current: (typeof TABS)[number]["key"]; query?: string }) {
+  const tr = useTranslations("Aoe4Player");
   return (
-    <nav aria-label="Sections du profil" className="-mx-4 flex gap-1 overflow-x-auto border-b border-border px-4">
+    <nav aria-label={tr("tabsLabel")} className="-mx-4 flex gap-1 overflow-x-auto border-b border-border px-4">
       {TABS.map((t) => {
         const active = t.key === current;
         return (
@@ -24,7 +26,7 @@ export function PlayerTabs({ id, current, query = "" }: { id: number; current: (
             )}
           >
             {active && <span aria-hidden className="size-1.5 bg-brand" />}
-            {t.label}
+            {tr(t.label)}
           </Link>
         );
       })}

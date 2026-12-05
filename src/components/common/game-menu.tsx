@@ -2,6 +2,7 @@
 
 import { Link } from "@/i18n/navigation";
 import { ChevronDown } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { DismissibleDetails } from "./dismissible-details";
 
 /** The games of 1DIFF, in the header. Add a game here when its module opens. */
@@ -14,11 +15,12 @@ const LINK = "text-sm whitespace-nowrap text-muted-foreground transition-colors 
 
 /** Inline links from sm up (short names, full name on hover); a small menu on phones. */
 export function GameMenu() {
+  const t = useTranslations("GameMenu");
   return (
     <>
       <DismissibleDetails className="group relative sm:hidden">
         <summary className={`${LINK} flex cursor-pointer list-none items-center gap-1 [&::-webkit-details-marker]:hidden`}>
-          Jeux <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" />
+          {t("games")} <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" />
         </summary>
         <ul className="absolute top-full left-0 z-40 mt-2 min-w-48 rounded-xl border border-border bg-card py-1 shadow-[2px_2px_0_var(--mustard)]">
           {GAMES.map((g) => (

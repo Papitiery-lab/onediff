@@ -1,34 +1,38 @@
+import { useTranslations } from "next-intl";
 import { GameTabs, type GameNav } from "@/components/common/game-tabs";
+import { localizeNav } from "@/components/common/game-nav";
 
 /** LoL: the tabs that have pages so far. */
+/** Labels are keys of the "Nav" messages. */
 export const LOL_NAV: GameNav = {
   game: "League of Legends",
   short: "LoL",
   colorClass: "text-game-lol-text",
   tabs: [
-    { label: "Accueil", href: "/lol", exact: true },
+    { label: "home", href: "/lol", exact: true },
     {
-      label: "Méta",
+      label: "meta",
       href: "/lol/tier-list",
       links: [
-        { href: "/lol/tier-list", label: "Tier list" },
-        { href: "/lol/patchs", label: "Patchs" },
+        { href: "/lol/tier-list", label: "tierList" },
+        { href: "/lol/patchs", label: "patches" },
       ],
     },
     {
-      label: "Guides",
+      label: "guides",
       href: "/lol/champions",
       links: [
-        { href: "/lol/champions", label: "Champions" },
-        { href: "/lol/objets", label: "Objets" },
-        { href: "/lol/runes", label: "Runes" },
+        { href: "/lol/champions", label: "champions" },
+        { href: "/lol/objets", label: "items" },
+        { href: "/lol/runes", label: "runes" },
       ],
     },
-    { label: "E-sport", href: "/lol/esport" },
-    { label: "Moi", href: "/lol/joueurs" },
+    { label: "esport", href: "/lol/esport" },
+    { label: "me", href: "/lol/joueurs" },
   ],
 };
 
 export function LolSubnav() {
-  return <GameTabs nav={LOL_NAV} />;
+  const t = useTranslations("Nav");
+  return <GameTabs nav={localizeNav(LOL_NAV, t)} />;
 }

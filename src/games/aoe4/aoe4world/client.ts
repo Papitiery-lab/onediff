@@ -27,9 +27,23 @@ export class Aoe4WorldError extends Error {
   }
 }
 
-async function getJson<T>(path: string): Promise<T> {
+/** Default wait for aoe4world. Without one, a stalled answer held the whole page on its loading line. */
+const TIMEOUT_MS = 8000;
+/** Game summaries are the slowest calls (often 5 to 10 s): the game page itself waits longer for one. */
+const SUMMARY_TIMEOUT_MS = 15000;
+
+async function getJson<T>(path: string, timeoutMs = TIMEOUT_MS): Promise<T> {
   const url = `${BASE}${path}`;
-  const res = await fetch(url, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+  } catch (e) {
+    if (e instanceof Error && (e.name === "TimeoutError" || e.name === "AbortError")) throw new Aoe4WorldError(504, url);
+    throw e;
+  }
   if (!res.ok) throw new Aoe4WorldError(res.status, url);
   return (await res.json()) as T;
 }
@@ -160,7 +174,19 @@ export async function getGame(profileId: number, gameId: number): Promise<Game> 
 export async function getGameSummary(profileId: number, gameId: number): Promise<GameSummary> {
   "use cache";
   cacheLife("days");
-  return getJson(`/players/${profileId}/games/${gameId}/summary?camelize=true`);
+  return getJson(`/players/${profileId}/games/${gameId}/summary?camelize=true`, SUMMARY_TIMEOUT_MS);
+}
+
+/**
+ * A game's summary for a list row (units, title, opening), or null after `waitMs`.
+ * The fetch keeps running in the background and fills the cache, so the next visit shows it:
+ * a slow or rate-limited aoe4world no longer holds a whole page on its loading line.
+ */
+export function summaryOrNull(profileId: number, gameId: number, waitMs = 3500): Promise<GameSummary | null> {
+  return Promise.race([
+    getGameSummary(profileId, gameId).catch(() => null),
+    new Promise<null>((resolve) => setTimeout(() => resolve(null), waitMs)),
+  ]);
 }
 
 

@@ -1,9 +1,12 @@
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { getItems, ITEM_KINDS, type Item } from "@/games/lol/data/ddragon";
+import { useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getItems, type Item, type Lang } from "@/games/lol/data/ddragon";
 
 function ItemLinks({ title, ids, byId }: { title: string; ids: string[]; byId: Map<string, Item> }) {
+  const t = useTranslations("Lol");
   const items = ids.map((id) => byId.get(id)).filter((i): i is Item => !!i);
   if (!items.length) return null;
   return (
@@ -16,7 +19,7 @@ function ItemLinks({ title, ids, byId }: { title: string; ids: string[]; byId: M
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={i.icon} alt="" width={32} height={32} loading="lazy" className="size-8" />
               <span>{i.name}</span>
-              <span className="text-xs tabular-nums text-res-gold">{i.price} po</span>
+              <span className="text-xs tabular-nums text-res-gold">{t("goldShort", { n: i.price })}</span>
             </Link>
           </li>
         ))}
@@ -27,7 +30,9 @@ function ItemLinks({ title, ids, byId }: { title: string; ids: string[]; byId: M
 
 async function Fiche({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const items = await getItems();
+  const lang = (await getLocale()) as Lang;
+  const t = await getTranslations("Lol");
+  const items = await getItems(lang);
   const byId = new Map(items.map((i) => [i.id, i]));
   const item = byId.get(id);
   if (!item) notFound();
@@ -36,7 +41,7 @@ async function Fiche({ params }: { params: Promise<{ id: string }> }) {
     <article className="space-y-6">
       <header className="space-y-3">
         <Link href={`/lol/objets${item.kind === "legendaires" ? "" : `?type=${item.kind}`}`} className="text-sm text-muted-foreground hover:text-foreground">
-          ← {ITEM_KINDS[item.kind]}
+          ← {t(`kinds.${item.kind}`)}
         </Link>
         <div className="flex items-center gap-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -44,7 +49,7 @@ async function Fiche({ params }: { params: Promise<{ id: string }> }) {
           <div>
             <h1 className="text-3xl font-semibold tracking-tight">{item.name}</h1>
             <p className="text-sm text-muted-foreground">
-              <span className="tabular-nums text-res-gold">{item.price} pièces d&apos;or</span> · {ITEM_KINDS[item.kind]}
+              <span className="tabular-nums text-res-gold">{t("gold", { n: item.price })}</span> · {t(`kinds.${item.kind}`)}
             </p>
           </div>
         </div>
@@ -55,15 +60,16 @@ async function Fiche({ params }: { params: Promise<{ id: string }> }) {
           <p key={i}>{l}</p>
         ))}
       </section>
-      <ItemLinks title="Recette" ids={item.from} byId={byId} />
-      <ItemLinks title="Sert à construire" ids={item.into} byId={byId} />
+      <ItemLinks title={t("recipe")} ids={item.from} byId={byId} />
+      <ItemLinks title={t("buildsInto")} ids={item.into} byId={byId} />
     </article>
   );
 }
 
-export default function ItemPage({ params }: PageProps<"/[locale]/lol/objets/[id]">) {
+export default async function ItemPage({ params }: PageProps<"/[locale]/lol/objets/[id]">) {
+  const t = await getTranslations("Lol");
   return (
-    <Suspense fallback={<p className="text-muted-foreground">Chargement…</p>}>
+    <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
       <Fiche params={params} />
     </Suspense>
   );

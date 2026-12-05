@@ -1,40 +1,32 @@
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { getChampion, ROLES, type Spell } from "@/games/lol/data/ddragon";
+import type { Messages } from "next-intl";
+import { useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getChampion, type Lang, type Spell } from "@/games/lol/data/ddragon";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
-const num = (n: number) => n.toLocaleString("fr-FR", { maximumFractionDigits: 3 });
+const num = (n: number, lang: Lang) => n.toLocaleString(lang === "en" ? "en-US" : "fr-FR", { maximumFractionDigits: 3 });
 
-const RESOURCE: Record<string, string> = {
-  Mana: "mana",
-  Energy: "énergie",
-  Fury: "fureur",
-  Rage: "rage",
-  Heat: "chaleur",
-  Ferocity: "férocité",
-  "Blood Well": "puits de sang",
-  Shield: "bouclier",
-  Courage: "courage",
-  Flow: "flux",
-  None: "aucune",
-};
-
-/** [label, stat at level 1, gain per level]. */
-const STATS: [string, string, string?][] = [
-  ["Points de vie", "hp", "hpperlevel"],
-  ["Régénération des PV (5 s)", "hpregen", "hpregenperlevel"],
-  ["Ressource", "mp", "mpperlevel"],
-  ["Dégâts d'attaque", "attackdamage", "attackdamageperlevel"],
-  ["Vitesse d'attaque", "attackspeed", "attackspeedperlevel"],
-  ["Armure", "armor", "armorperlevel"],
-  ["Résistance magique", "spellblock", "spellblockperlevel"],
-  ["Portée d'attaque", "attackrange"],
-  ["Vitesse de déplacement", "movespeed"],
+type StatKey = keyof Messages["Lol"]["statNames"];
+/** [stat at level 1, gain per level]. Labels are in the "Lol.statNames" messages. */
+const STATS: [StatKey, string?][] = [
+  ["hp", "hpperlevel"],
+  ["hpregen", "hpregenperlevel"],
+  ["mp", "mpperlevel"],
+  ["attackdamage", "attackdamageperlevel"],
+  ["attackspeed", "attackspeedperlevel"],
+  ["armor", "armorperlevel"],
+  ["spellblock", "spellblockperlevel"],
+  ["attackrange"],
+  ["movespeed"],
 ];
 
 function SpellBlock({ s }: { s: Spell }) {
-  const meta = [s.cooldown && `Délai : ${s.cooldown} s`, s.cost && `Coût : ${s.cost}`, s.range && `Portée : ${s.range}`].filter(Boolean);
+  const t = useTranslations("Lol");
+  const range = s.range === "global" ? t("rangeGlobal") : s.range;
+  const meta = [s.cooldown && t("cooldown", { v: s.cooldown }), s.cost && t("cost", { v: s.cost }), range && t("range", { v: range })].filter(Boolean);
   return (
     <li className="flex gap-3 border-t border-border py-4">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -57,9 +49,12 @@ function SpellBlock({ s }: { s: Spell }) {
 
 async function Fiche({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const c = await getChampion(id);
+  const lang = (await getLocale()) as Lang;
+  const t = await getTranslations("Lol");
+  const c = await getChampion(id, lang);
   if (!c) notFound();
-  const resource = RESOURCE[c.resource] ?? c.resource.toLowerCase();
+  const resKey = `resources.${c.resource}` as const;
+  const resource = t.has(resKey as "resources.Mana") ? t(resKey as "resources.Mana") : c.resource.toLowerCase();
 
   return (
     <article className="space-y-8">
@@ -69,7 +64,7 @@ async function Fiche({ params }: { params: Promise<{ id: string }> }) {
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
         <div className="absolute right-4 bottom-4 left-4 space-y-1">
           <Link href="/lol/champions" className="text-sm text-muted-foreground hover:text-foreground">
-            ← Champions
+            ← {t("champions")}
           </Link>
           <h1 className="text-4xl font-semibold tracking-tight">{c.name}</h1>
           <p className="text-muted-foreground first-letter:uppercase">{c.title}</p>
@@ -78,21 +73,21 @@ async function Fiche({ params }: { params: Promise<{ id: string }> }) {
 
       <section className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-xl border border-border bg-card p-3">
-          <p className="text-xs text-muted-foreground">Rôles</p>
-          <p className="font-medium">{c.roles.map((r) => ROLES[r]).join(", ") || "—"}</p>
+          <p className="text-xs text-muted-foreground">{t("rolesLabel")}</p>
+          <p className="font-medium">{c.roles.map((r) => t(`roles.${r}`)).join(", ") || "—"}</p>
         </div>
         <div className="rounded-xl border border-border bg-card p-3">
-          <p className="text-xs text-muted-foreground">Ressource</p>
+          <p className="text-xs text-muted-foreground">{t("resource")}</p>
           <p className="font-medium first-letter:uppercase">{resource}</p>
         </div>
         <div className="rounded-xl border border-border bg-card p-3">
-          <p className="text-xs text-muted-foreground">Difficulté (Riot)</p>
+          <p className="text-xs text-muted-foreground">{t("difficulty")}</p>
           <p className="score">{c.info.difficulty}/10</p>
         </div>
       </section>
 
       <section className="space-y-2">
-        <h2>Compétences</h2>
+        <h2>{t("abilities")}</h2>
         <ul>
           <SpellBlock s={c.passive} />
           {c.spells.map((s) => (
@@ -102,28 +97,28 @@ async function Fiche({ params }: { params: Promise<{ id: string }> }) {
       </section>
 
       <section className="space-y-2">
-        <h2>Statistiques</h2>
+        <h2>{t("stats")}</h2>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Statistique</TableHead>
-              <TableHead className="text-right">Niveau 1</TableHead>
-              <TableHead className="text-right">Par niveau</TableHead>
-              <TableHead className="text-right">Niveau 18</TableHead>
+              <TableHead>{t("stat")}</TableHead>
+              <TableHead className="text-right">{t("level1")}</TableHead>
+              <TableHead className="text-right">{t("perLevel")}</TableHead>
+              <TableHead className="text-right">{t("level18")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {STATS.filter(([, k]) => c.stats[k] !== undefined && !(k === "mp" && !c.stats.mp)).map(([label, k, per]) => {
+            {STATS.filter(([k]) => c.stats[k] !== undefined && !(k === "mp" && !c.stats.mp)).map(([k, per]) => {
               const base = c.stats[k];
               const gain = per ? c.stats[per] ?? 0 : 0;
               // Attack speed grows by a percentage of the base value.
               const at18 = k === "attackspeed" ? base * (1 + (gain * 17) / 100) : base + gain * 17;
               return (
                 <TableRow key={k}>
-                  <TableCell>{k === "mp" ? `${resource.charAt(0).toUpperCase()}${resource.slice(1)}` : label}</TableCell>
-                  <TableCell className="text-right tabular-nums">{num(base)}</TableCell>
-                  <TableCell className="text-right tabular-nums">{gain ? `+${num(gain)}${k === "attackspeed" ? " %" : ""}` : "—"}</TableCell>
-                  <TableCell className="text-right tabular-nums">{gain ? num(at18) : num(base)}</TableCell>
+                  <TableCell>{k === "mp" ? `${resource.charAt(0).toUpperCase()}${resource.slice(1)}` : t(`statNames.${k}`)}</TableCell>
+                  <TableCell className="text-right tabular-nums">{num(base, lang)}</TableCell>
+                  <TableCell className="text-right tabular-nums">{gain ? `+${num(gain, lang)}${k === "attackspeed" ? " %" : ""}` : "—"}</TableCell>
+                  <TableCell className="text-right tabular-nums">{gain ? num(at18, lang) : num(base, lang)}</TableCell>
                 </TableRow>
               );
             })}
@@ -135,20 +130,20 @@ async function Fiche({ params }: { params: Promise<{ id: string }> }) {
         <section className="grid gap-6 sm:grid-cols-2">
           {c.allyTips.length > 0 && (
             <div className="space-y-2">
-              <h2>Pour le jouer</h2>
+              <h2>{t("playTips")}</h2>
               <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed">
-                {c.allyTips.map((t, i) => (
-                  <li key={i}>{t}</li>
+                {c.allyTips.map((tip, i) => (
+                  <li key={i}>{tip}</li>
                 ))}
               </ul>
             </div>
           )}
           {c.enemyTips.length > 0 && (
             <div className="space-y-2">
-              <h2>Pour le contrer</h2>
+              <h2>{t("counterTips")}</h2>
               <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed">
-                {c.enemyTips.map((t, i) => (
-                  <li key={i}>{t}</li>
+                {c.enemyTips.map((tip, i) => (
+                  <li key={i}>{tip}</li>
                 ))}
               </ul>
             </div>
@@ -157,16 +152,17 @@ async function Fiche({ params }: { params: Promise<{ id: string }> }) {
       )}
 
       <section className="max-w-3xl space-y-2">
-        <h2>Histoire</h2>
+        <h2>{t("lore")}</h2>
         <p className="text-sm leading-relaxed whitespace-pre-line text-muted-foreground">{c.lore}</p>
       </section>
     </article>
   );
 }
 
-export default function ChampionPage({ params }: PageProps<"/[locale]/lol/champions/[id]">) {
+export default async function ChampionPage({ params }: PageProps<"/[locale]/lol/champions/[id]">) {
+  const t = await getTranslations("Lol");
   return (
-    <Suspense fallback={<p className="text-muted-foreground">Chargement…</p>}>
+    <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
       <Fiche params={params} />
     </Suspense>
   );

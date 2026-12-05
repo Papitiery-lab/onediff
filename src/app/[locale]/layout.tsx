@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
 import { Suspense, type ReactNode } from "react";
-import { AccountIndicator, SignInLink } from "@/components/common/account-indicator";
+import { AccountIndicator, AccountSlot } from "@/components/common/account-indicator";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { cn } from "@/lib/utils";
@@ -11,8 +11,8 @@ import { GameRail } from "@/components/common/game-rail";
 import { LanguageSwitcher } from "@/components/common/language-switcher";
 import { Toaster } from "@/components/common/toaster";
 import { Autocomplete } from "@/components/common/autocomplete";
-import { NextIntlClientProvider } from "next-intl";
-import { getLocale, getTranslations } from "next-intl/server";
+import { NextIntlClientProvider, type Messages } from "next-intl";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -28,6 +28,16 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+/**
+ * Only the texts used by client components go to the browser. Server components read the
+ * full catalogues on the server, so pages don't ship every translation in their HTML.
+ * Add a namespace here when a client component starts calling useTranslations.
+ */
+const CLIENT_NAMESPACES = ["LanguageSwitcher", "GameMenu", "Error", "HomeSearch", "Nav", "Autocomplete", "Aoe4Chart", "MyAccounts"] as const;
+function pickClientMessages(messages: Messages) {
+  return Object.fromEntries(CLIENT_NAMESPACES.map((ns) => [ns, messages[ns]]));
+}
+
 function sourceLink(href: string) {
   return function SourceLink(chunks: ReactNode) {
     return (
@@ -41,6 +51,7 @@ function sourceLink(href: string) {
 export default async function RootLayout({ children }: LayoutProps<"/[locale]">) {
   const locale = await getLocale();
   const t = await getTranslations("Layout");
+  const messages = await getMessages();
   return (
     <html
       lang={locale}
@@ -51,7 +62,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={pickClientMessages(messages)}>
         <div aria-hidden className="site-halo fixed inset-0 -z-10" />
         <header className="site-header stripes-below sticky top-0 z-30 bg-background/75 backdrop-blur-md">
           <nav className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2 sm:gap-6">
@@ -75,7 +86,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
                 inputClassName="h-9 rounded-xl border border-border bg-card px-3 text-sm"
               />
             </form>
-            <Suspense fallback={<SignInLink />}>
+            <Suspense fallback={<AccountSlot />}>
               <AccountIndicator />
             </Suspense>
             <LanguageSwitcher />
@@ -84,7 +95,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
         </header>
         {/* The home page keeps only this light bar: its logo, search and games sit in the page (see [data-home] in globals.css). */}
         <div className="home-bar relative z-30 hidden items-center justify-end gap-3 px-4 py-4 sm:px-8">
-          <Suspense fallback={<SignInLink />}>
+          <Suspense fallback={<AccountSlot />}>
             <AccountIndicator />
           </Suspense>
           <LanguageSwitcher />
