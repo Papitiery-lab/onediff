@@ -32,7 +32,7 @@ async function Ranks({ p, size }: { p: Player; size: number }) {
 
 /**
  * Top of the "Moi" pages: avatar, name, and the solo and team ranks of the season.
- * With several accounts added up, one line per account under "All my accounts".
+ * With several accounts added up, "All my accounts" and their names (each account's ranks are on its thumbnail).
  */
 export async function MyProfileHeader({ ids }: { ids: number[] }) {
   const players = (await Promise.all(ids.map((id) => getPlayer(id).catch(() => null)))).filter((p) => p !== null);
@@ -41,7 +41,7 @@ export async function MyProfileHeader({ ids }: { ids: number[] }) {
   const t = await getTranslations("Aoe4MyAccounts");
   const several = players.length > 1;
   return (
-    <header className="shadow-stack mr-2.5 mb-2.5 flex flex-wrap items-center gap-5 rounded-xl border border-border bg-card p-5">
+    <header key={ids.join("-")} className="animate-in fade-in zoom-in-95 duration-300 shadow-stack mr-2.5 mb-2.5 flex flex-wrap items-center gap-5 rounded-xl border border-border bg-card p-5">
       {p.avatars?.medium ? (
         <img src={p.avatars.medium} alt="" width={64} height={64} className="size-16 rounded-full" />
       ) : (
@@ -49,7 +49,7 @@ export async function MyProfileHeader({ ids }: { ids: number[] }) {
           {p.name.slice(0, 1).toUpperCase()}
         </span>
       )}
-      <div className="min-w-0 flex-1">
+      <div className="min-w-40 flex-1">
         {several ? (
           <>
             <p className="text-2xl font-bold tracking-tight">{t("all")}</p>
@@ -64,20 +64,7 @@ export async function MyProfileHeader({ ids }: { ids: number[] }) {
           </>
         )}
       </div>
-      {several ? (
-        <div className="flex w-full flex-col gap-3 sm:w-auto">
-          {players.map((x) => (
-            <div key={x.profile_id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-              <Link href={`/aoe4/joueurs/${x.profile_id}`} className="min-w-28 font-medium hover:text-brand-text">
-                {x.name}
-              </Link>
-              <Ranks p={x} size={36} />
-            </div>
-          ))}
-        </div>
-      ) : (
-        <Ranks p={p} size={44} />
-      )}
+      {!several && <Ranks p={p} size={44} />}
     </header>
   );
 }
