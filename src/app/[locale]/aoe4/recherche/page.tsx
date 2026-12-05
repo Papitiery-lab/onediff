@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { searchPlayers } from "@/games/aoe4/aoe4world/client";
 import { forgivingPlayerSearch } from "@/games/aoe4/aoe4world/forgiving-search";
+import { EmptyState } from "@/components/common/empty-state";
 import { Card, CardContent } from "@/components/ui/card";
 import { SearchForm } from "../../search-form";
 import { AddToMyAccounts } from "@/games/aoe4/components/my-accounts";
@@ -22,7 +23,7 @@ async function Results({ searchParams }: { searchParams: Promise<{ q?: string }>
 
   const players = await forgivingPlayerSearch(q, searchPlayers);
   if (players.length === 1) redirect(`/aoe4/joueurs/${players[0].profile_id}`);
-  if (players.length === 0) return <p className="text-muted-foreground">{t("none", { q })}</p>;
+  if (players.length === 0) return <EmptyState>{t("none", { q })}</EmptyState>;
 
   return (
     <Card>
@@ -50,6 +51,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/[locale]/
   const t = await getTranslations("Aoe4Search");
   return (
     <section className="space-y-6">
+      <h1>{t("title")}</h1>
       <SearchForm />
       <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
         <Results searchParams={searchParams as Promise<{ q?: string }>} />

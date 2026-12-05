@@ -8,7 +8,7 @@ export function haloColor(path: string) {
 export function GameHalo({ path }: { path: string }) {
   return (
     <div
-      className="absolute inset-0"
+      className={`absolute inset-0 ${path.startsWith("/lol") ? "halo-lol" : ""}`}
       style={{ background: `radial-gradient(42% 90% at max(4rem, calc(50% - 26rem)) 0%, ${haloColor(path)} 0%, transparent 100%)` }}
     />
   );

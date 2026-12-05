@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- YouTube thumbnails, already sized by YouTube */
 import { Play } from "lucide-react";
+import { OneMark } from "@/components/common/one-mark";
 import { Link } from "@/i18n/navigation";
 import { thumbUrl, watchUrl, type Video } from "@/games/aoe4/youtube/feed";
 import { cn } from "@/lib/utils";
@@ -32,13 +33,15 @@ export function VideoCard({
       )}
     >
       <span className="relative block aspect-video overflow-hidden rounded-lg border border-border bg-muted">
+        {/* Shown when the thumbnail does not load: the 1DIFF "1" instead of an empty frame. */}
+        <OneMark className="absolute top-1/2 left-1/2 h-1/2 w-auto -translate-x-1/2 -translate-y-1/2" />
         <img
           src={thumbUrl(video.id)}
           alt=""
           width={320}
           height={180}
           loading="lazy"
-          className="size-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:group-hover:scale-100"
+          className="relative size-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:group-hover:scale-100"
         />
         <span
           aria-hidden
