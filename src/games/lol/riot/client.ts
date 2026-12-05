@@ -1,0 +1,104 @@
+import { cacheLife } from "next/cache";
+import { PLATFORMS, type Platform } from "./regions";
+import type { RawMatch } from "./match";
+
+// Riot Games API (account-v1, summoner-v4, league-v4, match-v5).
+// The key lives only in Vercel (RIOT_API_KEY), never in the code or the chat.
+// A personal or development key may not be used on a public site: the module
+// stays off until Riot grants a production key.
+// https://developer.riotgames.com/apis
+
+export const hasRiotKey = () => !!process.env.RIOT_API_KEY;
+
+export class RiotError extends Error {
+  constructor(
+    public status: number,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
+async function riot<T>(host: string, path: string): Promise<T | null> {
+  const key = process.env.RIOT_API_KEY;
+  if (!key) throw new RiotError(0, "Pas de clé Riot");
+  const res = await fetch(`https://${host}.api.riotgames.com${path}`, {
+    cache: "no-store",
+    headers: { "X-Riot-Token": key, "User-Agent": "1DIFF (site non commercial)" },
+  });
+  if (res.status === 404) return null;
+  if (res.status === 429) throw new RiotError(429, "Trop de demandes à Riot, réessaie dans une minute.");
+  if (res.status === 401 || res.status === 403) throw new RiotError(res.status, "La clé Riot est refusée (expirée ou invalide).");
+  if (!res.ok) throw new RiotError(res.status, `Riot a répondu ${res.status}.`);
+  return (await res.json()) as T;
+}
+
+export type Account = { puuid: string; gameName: string; tagLine: string };
+export type Summoner = { profileIconId: number; summonerLevel: number };
+export type RankEntry = {
+  queueType: "RANKED_SOLO_5x5" | "RANKED_FLEX_SR" | string;
+  tier: string;
+  rank: string;
+  leaguePoints: number;
+  wins: number;
+  losses: number;
+};
+
+export async function getAccount(platform: Platform, gameName: string, tagLine: string): Promise<Account | null> {
+  "use cache";
+  cacheLife("hours");
+  const region = PLATFORMS[platform].region;
+  return riot<Account>(region, `/riot/account/v1/accounts/by-riot-id/${encodeURIComponent(gameName)}/${encodeURIComponent(tagLine)}`);
+}
+
+export async function getSummoner(platform: Platform, puuid: string): Promise<Summoner | null> {
+  "use cache";
+  cacheLife("hours");
+  return riot<Summoner>(platform, `/lol/summoner/v4/summoners/by-puuid/${puuid}`);
+}
+
+export async function getRanks(platform: Platform, puuid: string): Promise<RankEntry[]> {
+  "use cache";
+  cacheLife("minutes");
+  return (await riot<RankEntry[]>(platform, `/lol/league/v4/entries/by-puuid/${puuid}`)) ?? [];
+}
+
+export async function getMatchIds(platform: Platform, puuid: string, count = 10): Promise<string[]> {
+  "use cache";
+  cacheLife("minutes");
+  const region = PLATFORMS[platform].region;
+  return (await riot<string[]>(region, `/lol/match/v5/matches/by-puuid/${puuid}/ids?start=0&count=${count}`)) ?? [];
+}
+
+/** A finished game never changes: it is kept as long as the cache allows. */
+export async function getMatch(platform: Platform, matchId: string): Promise<RawMatch | null> {
+  "use cache";
+  cacheLife("max");
+  const region = PLATFORMS[platform].region;
+  const m = await riot<RawMatch>(region, `/lol/match/v5/matches/${encodeURIComponent(matchId)}`);
+  return m && trimMatch(m);
+}
+
+const KEEP = [
+  "puuid", "riotIdGameName", "riotIdTagline", "championId", "championName", "champLevel", "teamId", "teamPosition", "win",
+  "kills", "deaths", "assists", "totalMinionsKilled", "neutralMinionsKilled", "goldEarned", "totalDamageDealtToChampions",
+  "visionScore", "item0", "item1", "item2", "item3", "item4", "item5", "item6", "summoner1Id", "summoner2Id", "perks",
+] as const;
+
+/** Only what 1DIFF shows: a raw game is large (timelines of challenges, pings…). */
+export function trimMatch(m: RawMatch): RawMatch {
+  const { gameCreation, gameDuration, gameEndTimestamp, queueId, gameVersion } = m.info;
+  return {
+    metadata: { matchId: m.metadata.matchId },
+    info: {
+      gameCreation,
+      gameDuration,
+      gameEndTimestamp,
+      queueId,
+      gameVersion,
+      participants: m.info.participants.map(
+        (p) => Object.fromEntries(KEEP.map((k) => [k, p[k]])) as unknown as RawMatch["info"]["participants"][number],
+      ),
+    },
+  };
+}
