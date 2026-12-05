@@ -126,12 +126,13 @@ const minutes = (s: number) => {
   const m = Math.round(s / 60);
   return `${m} minute${m > 1 ? "s" : ""}`;
 };
+const AGE_EN: Record<AgeKey, string> = { feudalAt: "Feudal Age", castleAt: "Castle Age", imperialAt: "Imperial Age" };
 
 /**
  * One sentence on the biggest gap between wins and losses, or null when nothing stands out
  * (gaps under 30 s in Feudal or 90 s later are noise on a handful of games).
  */
-export function ageAdvice(rows: AgeRow[]): string | null {
+export function ageAdvice(rows: AgeRow[], lang: "fr" | "en" = "fr"): string | null {
   const gaps = rows
     .filter((r) => r.win !== null && r.loss !== null)
     .map((r) => ({ r, gap: (r.loss as number) - (r.win as number), min: r.key === "feudalAt" ? 30 : 90 }))
@@ -139,6 +140,16 @@ export function ageAdvice(rows: AgeRow[]): string | null {
     .sort((a, b) => Math.abs(b.gap) / b.min - Math.abs(a.gap) / a.min);
   const top = gaps[0];
   if (!top) return null;
+  if (lang === "en") {
+    const age = AGE_EN[top.r.key];
+    if (top.gap > 0)
+      return top.r.key === "feudalAt"
+        ? `You reach the ${age} ${top.gap} s later when you lose. A clean, steady opening wins games.`
+        : `You reach the ${age} ${minutes(top.gap)} later when you lose. Aging up on time matters: aim for your winning time.`;
+    return top.r.key === "feudalAt"
+      ? `You reach the ${age} ${-top.gap} s earlier when you lose. A fast age-up with no army behind it gets punished.`
+      : `You reach the ${age} ${minutes(-top.gap)} earlier when you lose. A fast age-up with no army behind it costs games: check what your opponent does before aging up.`;
+  }
   const age = top.r.label;
   if (top.gap > 0)
     return top.r.key === "feudalAt"

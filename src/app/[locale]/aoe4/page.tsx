@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- small static flags and unit icons */
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
+import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import { myProfiles } from "@/games/aoe4/my-profiles";
 import { mergeGames } from "@/games/aoe4/aoe4world/accounts";
@@ -17,6 +18,8 @@ import { tierRank } from "@/esport/liquipedia/tournaments";
 import { dateRange, tournamentHref } from "@/esport/components/format";
 import { Autocomplete } from "@/components/common/autocomplete";
 import { cn } from "@/lib/utils";
+import { getLocale, getTranslations } from "next-intl/server";
+import { pct, shortDate, type Lang } from "@/i18n/format";
 
 export const metadata = { title: "Age of Empires IV" };
 
@@ -46,6 +49,8 @@ async function LastGames() {
     .filter((g) => g.me?.result === "win" || g.me?.result === "loss")
     .slice(0, 4);
   if (last.length === 0) return null;
+  const lang = (await getLocale()) as Lang;
+  const t = await getTranslations("Aoe4Home");
   const [icons, digests] = await Promise.all([
     unitIconMap(),
     Promise.all(last.map((g) => getGameSummary(g.account, g.game.game_id).then((s) => digestGame(s, g.account)).catch(() => null))),
@@ -53,7 +58,7 @@ async function LastGames() {
 
   return (
     <section>
-      <Head title="Tes 4 dernières parties" href="/aoe4/progression" more="Tout mon historique" />
+      <Head title={t("lastGames")} href="/aoe4/progression" more={t("allHistory")} />
       <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
         {last.map(({ game, account, me }, i) => {
           const win = me?.result === "win";
@@ -79,19 +84,19 @@ async function LastGames() {
                     win ? "bg-success/15 text-success" : loss ? "bg-danger/15 text-danger" : "bg-muted text-muted-foreground",
                   )}
                 >
-                  {win ? "Victoire" : loss ? "Défaite" : "—"}
+                  {win ? t("win") : loss ? t("loss") : "—"}
                 </span>
                 <span className="text-[13px] text-muted-foreground">
-                  {new Date(game.started_at).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", timeZone: "Europe/Paris" })} ·{" "}
-                  <span className="font-mono tabular-nums">{formatTime(game.duration)}</span>
+                  {shortDate(game.started_at, lang)} ·{" "}
+                  <span className="font-mono tabular-nums">{formatTime(game.duration, lang)}</span>
                 </span>
               </span>
               <span className="mt-3.5 flex items-center gap-2.5 font-semibold">
                 {me && (
                   <img
                     src={flagSrc(me.civilization)}
-                    alt={civLabel(me.civilization)}
-                    title={civLabel(me.civilization)}
+                    alt={civLabel(me.civilization, lang)}
+                    title={civLabel(me.civilization, lang)}
                     width={30}
                     height={20}
                     className="h-5 w-[30px] rounded-[2px] object-cover"
@@ -99,7 +104,7 @@ async function LastGames() {
                 )}
                 <span className="truncate">{game.map}</span>
               </span>
-              <span className="block text-[13px] text-muted-foreground">{modeLabel(game.kind)}</span>
+              <span className="block text-[13px] text-muted-foreground">{modeLabel(game.kind, lang)}</span>
               <span className="my-3.5 flex h-[34px] gap-1.5">
                 {d?.topUnits.map((u) => {
                   const src = unitIcon(icons, u.key, me?.civilization);
@@ -110,7 +115,7 @@ async function LastGames() {
               </span>
               <span className="flex items-end justify-between border-t border-border pt-3">
                 <span className="flex flex-col">
-                  <small className="text-[11px] text-muted-foreground">Note 1DIFF</small>
+                  <small className="text-[11px] text-muted-foreground">{t("rating")}</small>
                   <b className={cn("font-mono text-[28px] leading-none font-extrabold", d?.rating != null ? TONE[ratingTone(d.rating)] : "text-muted-foreground")}>
                     {d?.rating ?? "—"}
                   </b>
@@ -133,6 +138,7 @@ async function LastGames() {
 const TIER_BG: Record<string, string> = { S: "bg-brand", A: "bg-mustard", B: "bg-[#cdb597]" };
 
 async function TierPreview() {
+  const lang = (await getLocale()) as Lang;
   const { tiers } = tierList((await getCivStats("rm_solo")).data);
   return (
     <div className="divide-y divide-border px-5 pb-3.5">
@@ -150,13 +156,13 @@ async function TierPreview() {
                 >
                   <img
                     src={flagSrc(c.civilization)}
-                    alt={civLabel(c.civilization)}
-                    title={civLabel(c.civilization)}
+                    alt={civLabel(c.civilization, lang)}
+                    title={civLabel(c.civilization, lang)}
                     width={36}
                     height={24}
                     className="h-6 w-9 rounded-[2px] object-cover"
                   />
-                  <span className="font-mono tabular-nums">{c.win_rate.toFixed(1).replace(".", ",")} %</span>
+                  <span className="font-mono tabular-nums">{pct(c.win_rate, lang)}</span>
                 </Link>
               ))}
             </div>
@@ -168,7 +174,9 @@ async function TierPreview() {
 
 async function TournamentsBox() {
   const data = await aoe4Tournaments();
-  if (!data) return <p className="text-sm text-muted-foreground">Liquipedia ne répond pas pour l&apos;instant.</p>;
+  const lang = (await getLocale()) as Lang;
+  const t = await getTranslations("Aoe4Home");
+  if (!data) return <p className="text-sm text-muted-foreground">{t("liquipediaDown")}</p>;
   const major = (t: { tier: string }) => tierRank(t.tier) < 3;
   const live = [...data.ongoing.filter(major), ...data.ongoing.filter((t) => !major(t))][0];
   const next = data.upcoming.slice(0, 3);
@@ -182,46 +190,50 @@ async function TournamentsBox() {
         >
           <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-text">
             <i aria-hidden className="size-2 animate-pulse rounded-full bg-pink shadow-[0_0_10px_var(--pink)]" />
-            En direct
+            {t("live")}
           </span>
           <b className="mt-1.5 mb-0.5 block text-[19px]">{live.name}</b>
-          <span className="text-[13px] text-muted-foreground">{[dateRange(live.start, live.end), live.prize].filter(Boolean).join(" · ")}</span>
+          <span className="text-[13px] text-muted-foreground">{[dateRange(live.start, live.end, lang), live.prize].filter(Boolean).join(" · ")}</span>
         </Link>
       )}
-      {next.map((t) => (
+      {next.map((tour) => (
         <Link
-          key={t.url}
-          href={tournamentHref(wikiPage(t.url) ?? "")}
+          key={tour.url}
+          href={tournamentHref(wikiPage(tour.url) ?? "")}
           className="grid grid-cols-[92px_1fr_auto] items-center gap-3 border-t border-border py-2.5 text-sm hover:text-brand-text"
         >
-          <span className="text-[13px] text-muted-foreground">{dateRange(t.start, t.start) ?? t.dates}</span>
-          <span className="truncate">{t.name}</span>
-          <span className={cn("rounded-[5px] bg-muted px-1.5 py-0.5 text-[11px] font-extrabold", letter(t.tier) === "S" ? "text-brand-text" : "text-mustard")}>
-            {letter(t.tier)}
+          <span className="text-[13px] text-muted-foreground">{dateRange(tour.start, tour.start, lang) ?? tour.dates}</span>
+          <span className="truncate">{tour.name}</span>
+          <span className={cn("rounded-[5px] bg-muted px-1.5 py-0.5 text-[11px] font-extrabold", letter(tour.tier) === "S" ? "text-brand-text" : "text-mustard")}>
+            {letter(tour.tier)}
           </span>
         </Link>
       ))}
-      {!live && next.length === 0 && <p className="text-sm text-muted-foreground">Aucun tournoi en cours ni annoncé.</p>}
+      {!live && next.length === 0 && <p className="text-sm text-muted-foreground">{t("noTournament")}</p>}
     </>
   );
 }
 
-const Loading = () => <p className="px-5 py-4 text-sm text-muted-foreground">Chargement…</p>;
+function Loading() {
+  const t = useTranslations("Aoe4Home");
+  return <p className="px-5 py-4 text-sm text-muted-foreground">{t("loading")}</p>;
+}
 
-export default function Aoe4Home() {
+export default async function Aoe4Home() {
+  const t = await getTranslations("Aoe4Home");
   return (
     <div className="space-y-14">
       <section className="pt-6 text-center sm:pt-10">
-        <h1 className="mb-6 text-4xl font-extrabold tracking-tight sm:text-[52px]">Qui veux-tu analyser&nbsp;?</h1>
+        <h1 className="mb-6 text-4xl font-extrabold tracking-tight sm:text-[52px]">{t("title")}</h1>
         <form action="/aoe4/recherche" role="search" className="mx-auto flex max-w-[1040px] items-center gap-2.5">
           <Autocomplete
             source="joueurs-aoe4"
-            label="Pseudo ou lien aoe4world"
-            placeholder="Pseudo ou lien aoe4world"
+            label={t("searchLabel")}
+            placeholder={t("searchLabel")}
             className="flex-1"
             inputClassName="h-[72px] rounded-[14px] border border-info bg-info-surface px-6 text-xl shadow-[0_0_0_6px_color-mix(in_srgb,var(--info)_12%,transparent),0_20px_60px_rgb(0_0_0/0.3)] placeholder:text-muted-foreground focus:shadow-[0_0_0_6px_color-mix(in_srgb,var(--info)_28%,transparent),0_20px_60px_rgb(0_0_0/0.3)] focus:outline-none"
           />
-          <button className="btn-press h-[52px] shrink-0 bg-brand px-6 font-bold text-on-brand">Chercher</button>
+          <button className="btn-press h-[52px] shrink-0 bg-brand px-6 font-bold text-on-brand">{t("search")}</button>
         </form>
       </section>
 
@@ -232,16 +244,16 @@ export default function Aoe4Home() {
       <section className="grid gap-4 lg:grid-cols-[1.35fr_1fr]">
         <div className={CARD}>
           <div className="px-5 pt-5">
-            <Head title="Tier list" href="/aoe4/civilisations" more="Tier list complète" />
-            <p className="-mt-2 text-xs text-muted-foreground">1v1 classé</p>
+            <Head title={t("tierList")} href="/aoe4/civilisations" more={t("fullTierList")} />
+            <p className="-mt-2 text-xs text-muted-foreground">{t("ranked1v1")}</p>
           </div>
           <Suspense fallback={<Loading />}>
             <TierPreview />
           </Suspense>
         </div>
         <div className={cn(CARD, "flex flex-col gap-3 p-5")}>
-          <Head title="Tournois" href="/aoe4/esport" more="E-sport AoE IV" />
-          <Suspense fallback={<p className="text-sm text-muted-foreground">Chargement…</p>}>
+          <Head title={t("tournaments")} href="/aoe4/esport" more={t("esport")} />
+          <Suspense fallback={<p className="text-sm text-muted-foreground">{t("loading")}</p>}>
             <TournamentsBox />
           </Suspense>
         </div>

@@ -3,6 +3,7 @@
 import { Link } from "@/i18n/navigation";
 import { useRouter } from "@/i18n/navigation";
 import { useEffect, useSyncExternalStore } from "react";
+import { useTranslations } from "next-intl";
 import { Check, Plus } from "lucide-react";
 
 /**
@@ -48,6 +49,7 @@ export const accountsHref = (ids: number[]) => `${PATH}?ids=${ids.join(",")}`;
 /** On a profile or in search results: adds the player to "Mes comptes" and opens the merged view. */
 export function AddToMyAccounts({ id, compact = false }: { id: number; compact?: boolean }) {
   const router = useRouter();
+  const t = useTranslations("MyAccounts");
   const mine = useMyAccounts();
   const cls = compact
     ? "inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs text-brand-text hover:bg-muted"
@@ -56,7 +58,7 @@ export function AddToMyAccounts({ id, compact = false }: { id: number; compact?:
   if (mine.includes(id))
     return (
       <Link href={accountsHref(mine)} className={cls}>
-        <Check className="size-3.5" /> Dans mes comptes{mine.length > 1 ? ` (${mine.length})` : ""}
+        <Check className="size-3.5" /> {t("inMine")}{mine.length > 1 ? ` (${mine.length})` : ""}
       </Link>
     );
   const next = [...mine, id].slice(-10);
@@ -69,7 +71,7 @@ export function AddToMyAccounts({ id, compact = false }: { id: number; compact?:
         router.push(accountsHref(next));
       }}
     >
-      <Plus className="size-3.5" /> Ajouter à mes comptes{mine.length > 0 ? ` (${mine.length + 1})` : ""}
+      <Plus className="size-3.5" /> {t("addMine")}{mine.length > 0 ? ` (${mine.length + 1})` : ""}
     </button>
   );
 }

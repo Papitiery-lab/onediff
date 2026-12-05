@@ -33,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * full catalogues on the server, so pages don't ship every translation in their HTML.
  * Add a namespace here when a client component starts calling useTranslations.
  */
-const CLIENT_NAMESPACES = ["LanguageSwitcher", "GameMenu", "Error", "HomeSearch", "Nav"] as const;
+const CLIENT_NAMESPACES = ["LanguageSwitcher", "GameMenu", "Error", "HomeSearch", "Nav", "Autocomplete", "Aoe4Chart", "MyAccounts"] as const;
 function pickClientMessages(messages: Messages) {
   return Object.fromEntries(CLIENT_NAMESPACES.map((ns) => [ns, messages[ns]]));
 }

@@ -9,13 +9,18 @@ import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { RatingChart, type ChartSeries } from "@/games/aoe4/components/rating-chart";
 import { SeasonPanel } from "@/games/aoe4/components/season-panel";
+import { getLocale, getTranslations } from "next-intl/server";
+import { intlLocale, type Lang } from "@/i18n/format";
+import type { Metadata } from "next";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
-export const metadata = { title: "Historique de classement" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Aoe4History");
+  return { title: t("title") };
+}
 
 type Search = { ids?: string; mode?: string; compte?: string };
 const PATH = "/aoe4/historique";
-const dateFmt = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", year: "numeric" });
 
 function Tile({ label, value, detail }: { label: string; value: string; detail?: string }) {
   return (
@@ -31,22 +36,26 @@ const signed = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(n)}
 
 async function History({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
+  const lang = (await getLocale()) as Lang;
+  const t = await getTranslations("Aoe4History");
+  const ts = await getTranslations("Aoe4Stats");
+  const dateFmt = new Intl.DateTimeFormat(intlLocale(lang), { day: "numeric", month: "short", year: "numeric" });
   const ids = sp.ids ? parseProfileIds([sp.ids]) : profileIds(await readSession());
   if (ids.length === 0) {
     return (
       <div className="max-w-xl space-y-4">
         <p className="text-muted-foreground">
-          Relie tes comptes pour voir ton rang de la saison, tes saisons passées et l&apos;évolution de ta cote, partie par partie.
+          {t("linkPrompt")}
         </p>
         <Link href="/compte" className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-medium text-on-brand btn-press">
-          Relier mes comptes
+          {t("link")}
         </Link>
       </div>
     );
   }
 
   const players = (await Promise.all(ids.map((id) => getPlayer(id).catch(() => null)))).filter((p) => p !== null);
-  if (players.length === 0) return <p className="text-muted-foreground">Ces comptes sont introuvables sur aoe4world.</p>;
+  if (players.length === 0) return <p className="text-muted-foreground">{t("notFound")}</p>;
 
   const base = { ids: sp.ids };
   const account = players.find((p) => String(p.profile_id) === sp.compte) ?? players[0];
@@ -61,7 +70,7 @@ async function History({ searchParams }: { searchParams: Promise<Search> }) {
   const withGames = histories.filter((h) => h.points.length > 0);
   const series: ChartSeries[] = withGames.map((h) => ({
     name: h.player.name,
-    points: h.points.map((p) => ({ t: p.t, rating: p.rating, opponents: p.opponents, diff: p.diff, result: p.result, civ: civLabel(p.civilization) })),
+    points: h.points.map((p) => ({ t: p.t, rating: p.rating, opponents: p.opponents, diff: p.diff, result: p.result, civ: civLabel(p.civilization, lang) })),
   }));
   const points = withGames.flatMap((h) => h.points.map((p) => ({ ...p, name: h.player.name }))).sort((a, b) => b.t - a.t);
   const opp = points.filter((p) => p.opponents !== null);
@@ -74,7 +83,7 @@ async function History({ searchParams }: { searchParams: Promise<Search> }) {
       <div className="space-y-4">
         {players.length > 1 && (
           <FilterLinks
-            label="Compte"
+            label={t("account")}
             current={String(account.profile_id)}
             items={players.map((p) => ({
               value: String(p.profile_id),
@@ -87,29 +96,29 @@ async function History({ searchParams }: { searchParams: Promise<Search> }) {
       </div>
 
       <section className="space-y-5">
-        <h2 className="text-2xl font-bold">Évolution de la cote</h2>
+        <h2 className="text-2xl font-bold">{t("evolution")}</h2>
         {!mode ? (
-          <p className="text-muted-foreground">Aucune partie classée ou rapide sur ces comptes.</p>
+          <p className="text-muted-foreground">{t("noGames")}</p>
         ) : (
           <>
             <FilterLinks
-              label="Mode"
+              label={t("mode")}
               current={mode.mode}
-              items={modes.map((m) => ({ value: m.mode, label: m.label, href: withParams(PATH, { ...base, compte: sp.compte }, { mode: m.mode }) }))}
+              items={modes.map((m) => ({ value: m.mode, label: ts("filter", { key: m.filter }), href: withParams(PATH, { ...base, compte: sp.compte }, { mode: m.mode }) }))}
             />
             {best && (
               <div className="grid gap-3 sm:grid-cols-4">
-                <Tile label="Cote actuelle" value={String(best.last.rating)} detail={withGames.length > 1 ? best.name : undefined} />
-                <Tile label="Meilleure cote" value={String(best.max)} detail={`sur les ${points.length} dernières parties`} />
+                <Tile label={t("current")} value={String(best.last.rating)} detail={withGames.length > 1 ? best.name : undefined} />
+                <Tile label={t("best")} value={String(best.max)} detail={t("bestDetail", { count: points.length })} />
                 <Tile
-                  label="Évolution"
+                  label={t("change")}
                   value={signed(best.last.rating - best.first.rating)}
-                  detail={`depuis le ${dateFmt.format(best.first.t)}`}
+                  detail={t("since", { date: dateFmt.format(best.first.t) })}
                 />
                 <Tile
-                  label="Adversaires"
+                  label={t("opponents")}
                   value={opp.length ? String(Math.round(opp.reduce((s, p) => s + p.opponents!, 0) / opp.length)) : "–"}
-                  detail="cote moyenne en face"
+                  detail={t("oppDetail")}
                 />
               </div>
             )}
@@ -118,22 +127,21 @@ async function History({ searchParams }: { searchParams: Promise<Search> }) {
             </div>
             {mode.filter.startsWith("rm_") && mode.filter !== "rm_1v1" ? (
               <p className="text-xs text-muted-foreground">
-                En classé équipe, aoe4world donne par partie le MMR (la cote cachée du matchmaking) et pas les points de
-                classement : la courbe suit ce MMR.
+                {t("teamNote")}
               </p>
             ) : null}
             <details className="text-sm">
-              <summary className="cursor-pointer text-muted-foreground hover:text-foreground">Voir les parties en tableau</summary>
+              <summary className="cursor-pointer text-muted-foreground hover:text-foreground">{t("table")}</summary>
               <Table className="mt-3">
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Date</TableHead>
-                    {withGames.length > 1 && <TableHead>Compte</TableHead>}
-                    <TableHead>Civilisation</TableHead>
-                    <TableHead>Résultat</TableHead>
-                    <TableHead className="text-right">Cote</TableHead>
-                    <TableHead className="text-right">Écart</TableHead>
-                    <TableHead className="text-right">Adversaires</TableHead>
+                    <TableHead>{t("date")}</TableHead>
+                    {withGames.length > 1 && <TableHead>{t("account")}</TableHead>}
+                    <TableHead>{t("civ")}</TableHead>
+                    <TableHead>{t("result")}</TableHead>
+                    <TableHead className="text-right">{t("rating")}</TableHead>
+                    <TableHead className="text-right">{t("diff")}</TableHead>
+                    <TableHead className="text-right">{t("opponents")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -145,8 +153,8 @@ async function History({ searchParams }: { searchParams: Promise<Search> }) {
                         </Link>
                       </TableCell>
                       {withGames.length > 1 && <TableCell>{p.name}</TableCell>}
-                      <TableCell>{civLabel(p.civilization)}</TableCell>
-                      <TableCell>{p.result === "win" ? "Victoire" : p.result === "loss" ? "Défaite" : "–"}</TableCell>
+                      <TableCell>{civLabel(p.civilization, lang)}</TableCell>
+                      <TableCell>{p.result === "win" ? t("win") : p.result === "loss" ? t("loss") : "–"}</TableCell>
                       <TableCell className="text-right tabular-nums">{p.rating}</TableCell>
                       <TableCell className="text-right tabular-nums">{p.diff ? signed(p.diff) : "–"}</TableCell>
                       <TableCell className="text-right tabular-nums">{p.opponents ?? "–"}</TableCell>
@@ -162,17 +170,17 @@ async function History({ searchParams }: { searchParams: Promise<Search> }) {
   );
 }
 
-export default function HistoryPage({ searchParams }: { searchParams: Promise<Search> }) {
+export default async function HistoryPage({ searchParams }: { searchParams: Promise<Search> }) {
+  const t = await getTranslations("Aoe4History");
   return (
     <div className="space-y-8">
       <header className="space-y-2">
-        <h1 className="text-4xl font-bold tracking-tight">Historique de classement</h1>
+        <h1 className="text-4xl font-bold tracking-tight">{t("title")}</h1>
         <p className="max-w-2xl text-muted-foreground">
-          Ton rang de la saison en solo et en équipe, tes saisons passées, puis ta cote partie par partie sur tous tes comptes,
-          face à celle de tes adversaires.
+          {t("intro")}
         </p>
       </header>
-      <Suspense fallback={<p className="text-muted-foreground">Chargement de l&apos;historique…</p>}>
+      <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
         <History searchParams={searchParams} />
       </Suspense>
     </div>

@@ -17,6 +17,8 @@ import { CountUp } from "@/components/motion/count-up";
 import { Reveal } from "@/components/motion/reveal";
 import { SeasonPanel } from "@/games/aoe4/components/season-panel";
 import { PlayerTabs } from "@/games/aoe4/components/player-tabs";
+import { getLocale, getTranslations } from "next-intl/server";
+import { pct, type Lang } from "@/i18n/format";
 
 type Search = { mode?: string; page?: string };
 
@@ -24,6 +26,8 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
   const id = Number((await params).id);
   if (!Number.isInteger(id)) notFound();
   const sp = await searchParams;
+  const lang = (await getLocale()) as Lang;
+  const t = await getTranslations("Aoe4Player");
   const filter = sp.mode && /^(rm|qm)_\w+$/.test(sp.mode) ? sp.mode : undefined;
   const page = Math.min(Math.max(Number(sp.page) || 1, 1), 50);
 
@@ -48,7 +52,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
   // MMR of every game (placement games have no ladder points yet), on one scale.
   const withMmr = ladderGames.map((g) => ({
     ...g,
-    teams: g.teams.map((t) => t.map((x) => ({ player: { ...x.player, rating: x.player.mmr ?? null, rating_diff: x.player.mmr_diff ?? null } }))),
+    teams: g.teams.map((team) => team.map((x) => ({ player: { ...x.player, rating: x.player.mmr ?? null, rating_diff: x.player.mmr_diff ?? null } }))),
   }));
   const steps = pointsFromGames(withMmr, id).slice(-30);
 
@@ -70,14 +74,14 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
             className="mt-1 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
             href={player.site_url}
           >
-            {player.country?.toUpperCase()} · voir sur aoe4world <ExternalLink className="size-3" />
+            {player.country?.toUpperCase()} · {t("seeOnAoe4world")} <ExternalLink className="size-3" />
           </a>
           <div className="mt-3 flex flex-wrap items-center gap-3">
             <Suspense fallback={null}>
               <FollowButtons id={id} />
             </Suspense>
             <Link href={`/aoe4/historique?ids=${id}`} className="text-sm text-brand-text hover:underline">
-              Historique de classement →
+              {t("rankHistory")}
             </Link>
           </div>
         </div>
@@ -89,25 +93,25 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
         <SeasonPanel player={player} />
       </div>
 
-      <MmrSteps points={steps} label={`MMR en ${ladder.key === "rm_team" ? "classé équipe" : "classé solo"}`} />
+      <MmrSteps points={steps} label={t("mmrIn", { ladder: ladder.key === "rm_team" ? "team" : "solo" })} />
 
       <section className="grid gap-3 sm:grid-cols-3">
         {main && (
           <Card data-reveal>
             <CardHeader>
-              <p className="text-xs text-muted-foreground">{modeLabel(main[0])}</p>
+              <p className="text-xs text-muted-foreground">{modeLabel(main[0], lang)}</p>
               <CardTitle className="score text-3xl tabular-nums">
                 <CountUp value={main[1].rating ?? 0} />
               </CardTitle>
-              <p className="text-xs text-muted-foreground">max {main[1].max_rating}</p>
+              <p className="text-xs text-muted-foreground">{t("max", { n: main[1].max_rating ?? 0 })}</p>
             </CardHeader>
           </Card>
         )}
         <Card data-reveal>
           <CardHeader>
-            <p className="text-xs text-muted-foreground">Forme sur {recent.length} parties</p>
+            <p className="text-xs text-muted-foreground">{t("formOver", { count: recent.length })}</p>
             <CardTitle className="score text-3xl tabular-nums">
-              <CountUp value={wins} /> <span className="text-base text-muted-foreground">victoires</span>
+              <CountUp value={wins} /> <span className="text-base text-muted-foreground">{t("wins")}</span>
             </CardTitle>
             <div className="flex gap-0.5 pt-1">
               {recent.map(({ g, me }) => (
@@ -121,7 +125,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
         </Card>
         <Card data-reveal>
           <CardHeader>
-            <p className="text-xs text-muted-foreground">Parties classées et rapides</p>
+            <p className="text-xs text-muted-foreground">{t("rankedAndQuick")}</p>
             <CardTitle className="score text-3xl tabular-nums">
               <CountUp value={modes.reduce((s, [, m]) => s + m.games_count, 0)} />
             </CardTitle>
@@ -131,27 +135,27 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
 
       <Card data-reveal>
         <CardHeader>
-          <CardTitle>Classements</CardTitle>
+          <CardTitle>{t("leaderboards")}</CardTitle>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Mode</TableHead>
+                <TableHead>{t("mode")}</TableHead>
                 <TableHead className="text-right">Elo</TableHead>
                 <TableHead className="text-right">Max</TableHead>
-                <TableHead className="text-right">Parties</TableHead>
-                <TableHead className="text-right">Victoires</TableHead>
+                <TableHead className="text-right">{t("games")}</TableHead>
+                <TableHead className="text-right">{t("winsCol")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {modes.map(([key, m]) => (
                 <TableRow key={key}>
-                  <TableCell>{modeLabel(key)}</TableCell>
+                  <TableCell>{modeLabel(key, lang)}</TableCell>
                   <TableCell className="text-right tabular-nums">{m.rating}</TableCell>
                   <TableCell className="text-right tabular-nums text-muted-foreground">{m.max_rating}</TableCell>
                   <TableCell className="text-right tabular-nums">{m.games_count}</TableCell>
-                  <TableCell className="text-right tabular-nums">{m.win_rate?.toFixed(1).replace(".", ",")} %</TableCell>
+                  <TableCell className="text-right tabular-nums">{m.win_rate === undefined ? "–" : pct(m.win_rate, lang)}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -161,35 +165,35 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
 
       <Card data-reveal>
         <CardHeader>
-          <CardTitle>Historique des parties</CardTitle>
+          <CardTitle>{t("history")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           <FilterLinks
-            label="Mode de jeu"
+            label={t("gameMode")}
             current={filter ?? "all"}
             items={[
-              { value: "all", label: "Tous les modes", href: path },
-              ...modes.map(([key]) => ({ value: key, label: modeLabel(key), href: withParams(path, {}, { mode: key }) })),
+              { value: "all", label: t("allModes"), href: path },
+              ...modes.map(([key]) => ({ value: key, label: modeLabel(key, lang), href: withParams(path, {}, { mode: key }) })),
             ]}
           />
-          {recent.length === 0 && <p className="py-4 text-sm text-muted-foreground">Aucune partie pour ce mode.</p>}
+          {recent.length === 0 && <p className="py-4 text-sm text-muted-foreground">{t("noGames")}</p>}
           <div className="flex flex-col gap-1.5">
             {recent.map(({ g, me, digest }) => (
               <GameRow key={g.game_id} href={`/aoe4/joueurs/${id}/parties/${g.game_id}`} game={g} me={me} digest={digest} icons={icons} />
             ))}
           </div>
-          <nav aria-label="Pages" className="flex items-center justify-between pt-2 text-sm">
+          <nav aria-label={t("pages")} className="flex items-center justify-between pt-2 text-sm">
             {page > 1 ? (
               <Link className="text-brand-text hover:underline" href={withParams(path, { mode: filter }, { page: String(page - 1) })}>
-                ← Plus récentes
+                {t("newer")}
               </Link>
             ) : (
               <span />
             )}
-            <span className="text-muted-foreground">Page {page}</span>
+            <span className="text-muted-foreground">{t("page", { n: page })}</span>
             {recent.length === 20 ? (
               <Link className="text-brand-text hover:underline" href={withParams(path, { mode: filter }, { page: String(page + 1) })}>
-                Plus anciennes →
+                {t("older")}
               </Link>
             ) : (
               <span />
@@ -201,9 +205,10 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
   );
 }
 
-export default function PlayerPage({ params, searchParams }: PageProps<"/[locale]/aoe4/joueurs/[id]">) {
+export default async function PlayerPage({ params, searchParams }: PageProps<"/[locale]/aoe4/joueurs/[id]">) {
+  const t = await getTranslations("Aoe4Player");
   return (
-    <Suspense fallback={<p className="text-muted-foreground">Chargement du profil…</p>}>
+    <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
       <Profile params={params} searchParams={searchParams as Promise<Search>} />
     </Suspense>
   );

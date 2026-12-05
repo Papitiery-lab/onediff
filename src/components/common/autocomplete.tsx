@@ -1,7 +1,8 @@
 "use client";
 
 import { Loader2 } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import type { Source, Suggestion } from "@/app/api/suggestions/route";
 import { cn } from "@/lib/utils";
@@ -41,6 +42,7 @@ export function Autocomplete({
   type?: "search" | "text";
 }) {
   const router = useRouter();
+  const t = useTranslations("Autocomplete");
   const id = useId();
   const [q, setQ] = useState(defaultValue ?? "");
   const [hits, setHits] = useState<Suggestion[]>([]);
@@ -144,7 +146,7 @@ export function Autocomplete({
               <Loader2 className="size-4 animate-spin" aria-hidden /> Recherche…
             </li>
           ) : !loading && hits.length === 0 ? (
-            <li className="px-3 py-2.5 text-muted-foreground">Rien trouvé pour « {query} ».</li>
+            <li className="px-3 py-2.5 text-muted-foreground">{t("empty", { query })}</li>
           ) : (
             hits.map((h, i) => (
               <li key={h.href} id={`${id}-${i}`} role="option" aria-selected={i === active}>

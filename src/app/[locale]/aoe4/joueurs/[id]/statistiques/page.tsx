@@ -27,6 +27,8 @@ import type { Player } from "@/games/aoe4/aoe4world/types";
 import { digestGame } from "@/games/aoe4/analysis/game-digest";
 import { PlayerTabs } from "@/games/aoe4/components/player-tabs";
 import { StatBlock, TitleTag, WinRow } from "@/games/aoe4/components/stat-blocks";
+import { getLocale, getTranslations } from "next-intl/server";
+import type { Lang } from "@/i18n/format";
 
 type Search = { mode?: string; saison?: string; avec?: string; seul?: string };
 
@@ -69,6 +71,9 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
   const id = Number((await params).id);
   if (!Number.isInteger(id)) notFound();
   const sp = await searchParams;
+  const lang = (await getLocale()) as Lang;
+  const t = await getTranslations("Aoe4Stats");
+  const pc = (n: number) => (lang === "en" ? `${n}%` : `${n} %`);
 
   // Several accounts of one person are added up: the ones named in ?avec=, or the
   // signed-in player's own accounts when this profile is one of them.
@@ -101,13 +106,13 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
       <p className="text-sm text-muted-foreground">
         {ids.length > 1 ? (
           <>
-            Comptes cumulés : {players.map((p) => p.name).join(" + ")} ·{" "}
+            {t("combined", { names: players.map((p) => p.name).join(" + ") })} ·{" "}
             <Link className="text-brand-text hover:underline" href={withParams(path, { mode: sp.mode, saison: sp.saison }, { seul: "1" })}>
-              voir ce compte seul
+              {t("thisOnly")}
             </Link>
           </>
         ) : (
-          <>Statistiques tirées des parties publiques sur aoe4world</>
+          <>{t("fromPublic")}</>
         )}
       </p>
     </header>
@@ -118,7 +123,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
       <div className="space-y-6">
         {header}
         <PlayerTabs id={id} current="statistiques" query={tabQuery} />
-        <p className="text-muted-foreground">Aucune partie classée ou rapide pour l’instant.</p>
+        <p className="text-muted-foreground">{t("noGames")}</p>
       </div>
     );
   }
@@ -135,7 +140,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
   const openings = openingTally(samples);
   const titles = titleTally(samples).slice(0, 6);
   const place = averagePlace(samples);
-  const advice = ageAdvice(ages);
+  const advice = ageAdvice(ages, lang);
   const mates = frequentTeammates(games, ids);
   const civs = civTally(games).slice(0, 6);
   const maps = mapTally(games).slice(0, 8);
@@ -149,44 +154,44 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
 
       <div className="space-y-2">
         <FilterLinks
-          label="Mode de jeu"
+          label={t("gameMode")}
           current={filter.key}
-          items={available.map((f) => ({ value: f.key, label: f.label, href: withParams(path, keep, { mode: f.key }) }))}
+          items={available.map((f) => ({ value: f.key, label: t("filter", { key: f.key }), href: withParams(path, keep, { mode: f.key }) }))}
         />
         {seasons.length > 1 && (
           <FilterLinks
-            label="Saison"
+            label={t("season")}
             current={String(season)}
             items={seasons.slice(0, 4).map((n) => ({
               value: String(n),
-              label: `Saison ${n}`,
+              label: t("seasonN", { n }),
               href: withParams(path, keep, { mode: filter.key, saison: String(n) }),
             }))}
           />
         )}
         <p className="text-[13px] text-muted-foreground tabular-nums">
-          {s.games} parties · {s.wins} V · {s.losses} D · {s.winRate} %
+          {t("record", { games: s.games, wins: s.wins, losses: s.losses, rate: s.winRate })}
         </p>
       </div>
 
       {s.games === 0 ? (
-        <p className="text-muted-foreground">Aucune partie dans ce mode pour cette saison.</p>
+        <p className="text-muted-foreground">{t("noneSeason")}</p>
       ) : (
         <div className="grid items-start gap-4 lg:grid-cols-3">
           <div className="flex flex-col gap-4">
-            <StatBlock title="Forme récente" hint="Variation de points, la plus récente à gauche">
+            <StatBlock title={t("form")} hint={t("formHint")}>
               <ol className="flex flex-wrap gap-1.5">
                 {form.map((f) => (
                   <li key={f.gameId}>
                     <Link
                       href={`/aoe4/joueurs/${f.account}/parties/${f.gameId}`}
                       title={f.map}
-                      aria-label={`${f.result === "win" ? "Victoire" : "Défaite"} sur ${f.map}${f.diff !== null ? `, ${f.diff > 0 ? "+" : ""}${f.diff} points` : ""}`}
+                      aria-label={`${t("formAria", { result: f.result === "win" ? "win" : "loss", map: f.map })}${f.diff !== null ? t("formPoints", { diff: `${f.diff > 0 ? "+" : ""}${f.diff}` }) : ""}`}
                       className={`flex size-13 flex-col items-center justify-center text-background transition-transform hover:-translate-y-0.5 ${
                         f.result === "win" ? "bg-success" : f.result === "loss" ? "bg-danger" : "bg-muted text-foreground"
                       }`}
                     >
-                      <span className="font-pixel text-base">{f.result === "win" ? "V" : f.result === "loss" ? "D" : "–"}</span>
+                      <span className="font-pixel text-base">{f.result === "win" ? t("winShort") : f.result === "loss" ? t("lossShort") : "–"}</span>
                       {f.diff !== null && (
                         <span className="text-[11px] font-semibold tabular-nums">
                           {f.diff > 0 ? "+" : f.diff < 0 ? "−" : ""}
@@ -200,24 +205,24 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
             </StatBlock>
 
             <StatBlock
-              title="Âges en victoire et en défaite"
-              hint={`Temps médian de passage, sur les ${samples.length} dernières parties${season ? ` de la saison ${season}` : ""}`}
+              title={t("ages")}
+              hint={season ? t("agesHintSeason", { count: samples.length, season }) : t("agesHint", { count: samples.length })}
             >
               <table className="w-full text-sm">
                 <thead>
                   <tr className="text-left text-xs text-muted-foreground">
-                    <th scope="col" className="py-1.5 font-medium">Âge</th>
-                    <th scope="col" className="py-1.5 text-right font-medium text-success">En victoire</th>
-                    <th scope="col" className="py-1.5 text-right font-medium text-danger">En défaite</th>
+                    <th scope="col" className="py-1.5 font-medium">{t("ageCol")}</th>
+                    <th scope="col" className="py-1.5 text-right font-medium text-success">{t("inWin")}</th>
+                    <th scope="col" className="py-1.5 text-right font-medium text-danger">{t("inLoss")}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {ages.map((r) => (
                     <tr key={r.key} className="border-t border-border">
                       <td className="py-2.5">
-                        {r.label}
+                        {t("age", { key: r.key })}
                         <div className="text-xs text-muted-foreground">
-                          {r.games} partie{r.games > 1 ? "s" : ""}
+                          {t("games", { count: r.games })}
                         </div>
                       </td>
                       <td className="score py-2.5 text-right tabular-nums">{mmss(r.win)}</td>
@@ -230,7 +235,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
             </StatBlock>
 
             {isTeam && (
-              <StatBlock title="Coéquipiers fréquents" hint={mates.length ? undefined : "Aucun coéquipier vu deux fois sur cette période"}>
+              <StatBlock title={t("mates")} hint={mates.length ? undefined : t("noMates")}>
                 {mates.map((m) => (
                   <WinRow
                     key={m.profileId}
@@ -249,33 +254,33 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
           </div>
 
           <div className="flex flex-col gap-4">
-            <StatBlock title="Civilisations">
+            <StatBlock title={t("civs")}>
               {civs.map((c) => (
-                <WinRow key={c.key} name={civLabel(c.key)} rate={c.winRate} games={c.games} wins={c.wins} />
+                <WinRow key={c.key} name={civLabel(c.key, lang)} rate={c.winRate} games={c.games} wins={c.wins} />
               ))}
             </StatBlock>
 
-            <StatBlock title="Ouvertures" hint={openings.length ? "Reconnues à partir des build orders" : "Aucune ouverture reconnue avec assez de certitude"}>
+            <StatBlock title={t("openings")} hint={openings.length ? t("openingsHint") : t("noOpenings")}>
               {openings.map((o) => (
                 <WinRow key={o.key} name={o.key} rate={o.winRate} games={o.games} wins={o.wins} />
               ))}
             </StatBlock>
 
-            <StatBlock title="Durée des parties">
+            <StatBlock title={t("durations")}>
               <div className="grid grid-cols-4 items-end gap-2">
                 {durations.map((d) => {
                   const lit = d.games ? Math.max(1, Math.round(d.winRate / 10)) : 0;
                   return (
                     <div key={d.key} className="flex flex-col items-center gap-1.5">
-                      <span className="score text-sm tabular-nums">{d.games ? `${d.winRate} %` : "—"}</span>
+                      <span className="score text-sm tabular-nums">{d.games ? pc(d.winRate) : "—"}</span>
                       <div aria-hidden className="flex h-24 w-full flex-col-reverse gap-0.5">
                         {Array.from({ length: 10 }, (_, i) => (
                           <span key={i} className={`h-full ${i < lit ? (d.winRate >= 50 ? "bg-success" : "bg-danger") : "bg-muted"}`} />
                         ))}
                       </div>
-                      <span className="text-center text-xs">{d.label}</span>
+                      <span className="text-center text-xs">{t("duration", { key: d.key })}</span>
                       <span className="text-xs text-muted-foreground">
-                        {d.games} partie{d.games > 1 ? "s" : ""}
+                        {t("games", { count: d.games })}
                       </span>
                     </div>
                   );
@@ -285,7 +290,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
           </div>
 
           <div className="flex flex-col gap-4">
-            <StatBlock title="Cartes">
+            <StatBlock title={t("maps")}>
               {maps.map((m) => (
                 <WinRow key={m.key} name={m.key} rate={m.winRate} games={m.games} wins={m.wins} />
               ))}
@@ -293,15 +298,15 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
 
             {titles.length > 0 && (
               <StatBlock
-                title="Titres"
-                hint={place ? `Place moyenne dans l’équipe : ${String(place.place).replace(".", ",")} sur ${String(place.size).replace(".", ",")}` : undefined}
+                title={t("titles")}
+                hint={place ? t("avgPlace", { place: lang === "en" ? String(place.place) : String(place.place).replace(".", ","), size: lang === "en" ? String(place.size) : String(place.size).replace(".", ",") }) : undefined}
               >
                 <ul className="flex flex-col gap-2">
-                  {titles.map((t) => (
-                    <li key={t.id} className="flex items-center justify-between gap-2">
-                      <TitleTag id={t.id} label={t.label} good={t.good} />
+                  {titles.map((ti) => (
+                    <li key={ti.id} className="flex items-center justify-between gap-2">
+                      <TitleTag id={ti.id} label={ti.label} good={ti.good} />
                       <span className="text-[13px] text-muted-foreground">
-                        {t.games} partie{t.games > 1 ? "s" : ""}
+                        {t("games", { count: ti.games })}
                       </span>
                     </li>
                   ))}
@@ -313,16 +318,18 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
       )}
 
       <PageSources>
-        Statistiques : les {s.games} dernières parties {filter.label.toLowerCase()}
-        {season ? ` de la saison ${season}` : ""} sur aoe4world (au plus {PAGES * 50} par compte).
+        {season
+          ? t("sourcesSeason", { count: s.games, filter: t("filterLower", { key: filter.key }), season, max: PAGES * 50 })
+          : t("sources", { count: s.games, filter: t("filterLower", { key: filter.key }), max: PAGES * 50 })}
       </PageSources>
     </div>
   );
 }
 
-export default function PlayerStatsPage({ params, searchParams }: PageProps<"/[locale]/aoe4/joueurs/[id]/statistiques">) {
+export default async function PlayerStatsPage({ params, searchParams }: PageProps<"/[locale]/aoe4/joueurs/[id]/statistiques">) {
+  const t = await getTranslations("Aoe4Stats");
   return (
-    <Suspense fallback={<p className="text-muted-foreground">Calcul des statistiques…</p>}>
+    <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
       <Stats params={params} searchParams={searchParams as Promise<Search>} />
     </Suspense>
   );

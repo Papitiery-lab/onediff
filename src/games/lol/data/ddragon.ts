@@ -6,7 +6,8 @@ import { toLines } from "./text";
 export const DDRAGON = "https://ddragon.leagueoflegends.com";
 
 /** Site language → Data Dragon language (official Riot translations). */
-export type Lang = "fr" | "en";
+export type { Lang } from "@/i18n/format";
+import type { Lang } from "@/i18n/format";
 export const ddragonLocale = (lang: Lang) => (lang === "en" ? "en_US" : "fr_FR");
 
 async function getJson<T>(url: string): Promise<T | null> {

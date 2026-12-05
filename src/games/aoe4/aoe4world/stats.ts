@@ -2,26 +2,26 @@
 
 import type { CivStat } from "./types";
 
-export type StatsMode = { id: string; label: string; ranked: boolean };
+export type StatsMode = { id: string; label: string; labelEn: string; ranked: boolean };
 
 export const STATS_MODES: StatsMode[] = [
-  { id: "rm_solo", label: "Classé 1v1", ranked: true },
-  { id: "rm_2v2", label: "Classé 2v2", ranked: true },
-  { id: "rm_3v3", label: "Classé 3v3", ranked: true },
-  { id: "rm_4v4", label: "Classé 4v4", ranked: true },
-  { id: "qm_1v1", label: "Rapide 1v1", ranked: false },
-  { id: "qm_2v2", label: "Rapide 2v2", ranked: false },
-  { id: "qm_3v3", label: "Rapide 3v3", ranked: false },
-  { id: "qm_4v4", label: "Rapide 4v4", ranked: false },
+  { id: "rm_solo", label: "Classé 1v1", labelEn: "Ranked 1v1", ranked: true },
+  { id: "rm_2v2", label: "Classé 2v2", labelEn: "Ranked 2v2", ranked: true },
+  { id: "rm_3v3", label: "Classé 3v3", labelEn: "Ranked 3v3", ranked: true },
+  { id: "rm_4v4", label: "Classé 4v4", labelEn: "Ranked 4v4", ranked: true },
+  { id: "qm_1v1", label: "Rapide 1v1", labelEn: "Quick Match 1v1", ranked: false },
+  { id: "qm_2v2", label: "Rapide 2v2", labelEn: "Quick Match 2v2", ranked: false },
+  { id: "qm_3v3", label: "Rapide 3v3", labelEn: "Quick Match 3v3", ranked: false },
+  { id: "qm_4v4", label: "Rapide 4v4", labelEn: "Quick Match 4v4", ranked: false },
 ];
 
 export const LEADERBOARD_MODES = [
-  { id: "rm_solo", label: "Classé 1v1" },
-  { id: "rm_team", label: "Classé équipe" },
-  { id: "qm_1v1", label: "Rapide 1v1" },
-  { id: "qm_2v2", label: "Rapide 2v2" },
-  { id: "qm_3v3", label: "Rapide 3v3" },
-  { id: "qm_4v4", label: "Rapide 4v4" },
+  { id: "rm_solo", label: "Classé 1v1", labelEn: "Ranked 1v1" },
+  { id: "rm_team", label: "Classé équipe", labelEn: "Ranked team" },
+  { id: "qm_1v1", label: "Rapide 1v1", labelEn: "Quick Match 1v1" },
+  { id: "qm_2v2", label: "Rapide 2v2", labelEn: "Quick Match 2v2" },
+  { id: "qm_3v3", label: "Rapide 3v3", labelEn: "Quick Match 3v3" },
+  { id: "qm_4v4", label: "Rapide 4v4", labelEn: "Quick Match 4v4" },
 ];
 
 /** Elo brackets the API accepts, ranked and quick-match ones differ. */
@@ -29,7 +29,14 @@ export const RANKED_BRACKETS = ["<499", "500-699", "700-999", "1000-1199", "1200
 export const QUICK_BRACKETS = ["<899", "900-999", "1000-1099", "1100-1199", "1200-1299", "1300-1399", ">1400", ">1600"];
 
 export const bracketsFor = (mode: string) => (mode.startsWith("qm_") ? QUICK_BRACKETS : RANKED_BRACKETS);
-export const bracketLabel = (b: string) => b.replace("<", "moins de ").replace(">", "plus de ").replace("-", "–");
+export const bracketLabel = (b: string, lang: "fr" | "en" = "fr") =>
+  lang === "en"
+    ? b.replace("<", "under ").replace(">", "over ").replace("-", "–")
+    : b.replace("<", "moins de ").replace(">", "plus de ").replace("-", "–");
+
+/** Mode filter label in the page language. */
+export const modeOptionLabel = (m: { label: string; labelEn: string }, lang: "fr" | "en" = "fr") =>
+  lang === "en" ? m.labelEn : m.label;
 
 export type Tier = "S" | "A" | "B" | "C" | "D";
 export const TIERS: Tier[] = ["S", "A", "B", "C", "D"];
@@ -67,13 +74,21 @@ const LEVELS: Record<string, string> = {
   diamond: "Diamant",
   conqueror: "Conquérant",
 };
+const LEVELS_EN: Record<string, string> = {
+  bronze: "Bronze",
+  silver: "Silver",
+  gold: "Gold",
+  platinum: "Platinum",
+  diamond: "Diamond",
+  conqueror: "Conqueror",
+};
 const ROMAN = ["", "I", "II", "III", "IV", "V"];
 
-/** "conqueror_3" → "Conquérant III". */
-export function rankLevelLabel(level?: string | null): string | null {
+/** "conqueror_3" → "Conquérant III" (or "Conqueror III"). */
+export function rankLevelLabel(level?: string | null, lang: "fr" | "en" = "fr"): string | null {
   if (!level) return null;
   const [name, n] = level.split("_");
-  const base = LEVELS[name] ?? name;
+  const base = (lang === "en" ? LEVELS_EN : LEVELS)[name] ?? name;
   return n ? `${base} ${ROMAN[Number(n)] ?? n}` : base;
 }
 
