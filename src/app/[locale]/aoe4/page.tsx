@@ -9,6 +9,7 @@ import { mergeGames } from "@/games/aoe4/aoe4world/accounts";
 import { getCivStats, summaryOrNull, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { civLabel, formatTime, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { tierList } from "@/games/aoe4/aoe4world/stats";
+import { getUnits } from "@/games/aoe4/data/counters";
 import { digestGame } from "@/games/aoe4/analysis/game-digest";
 import { ratingTone } from "@/games/aoe4/analysis/rating";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
@@ -56,10 +57,10 @@ async function LastGames() {
   if (last.length === 0) return null;
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("Aoe4Home");
-  const [icons, digests] = await Promise.all([
-    unitIconMap(),
-    Promise.all(last.map((g) => summaryOrNull(g.account, g.game.game_id).then((s) => (s ? digestGame(s, g.account) : null)).catch(() => null))),
-  ]);
+  const [icons, units] = await Promise.all([unitIconMap(), getUnits().catch(() => null)]);
+  const digests = await Promise.all(
+    last.map((g) => summaryOrNull(g.account, g.game.game_id).then((s) => (s ? digestGame(s, g.account, units) : null)).catch(() => null)),
+  );
 
   return (
     <section>

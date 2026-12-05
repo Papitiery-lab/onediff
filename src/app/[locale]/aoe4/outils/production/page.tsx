@@ -15,7 +15,7 @@ import {
 import { plan, RESOURCE_LABEL, RESOURCES, type Resource } from "@/games/aoe4/tools/production";
 import { getToolUnits, unitsFor } from "@/games/aoe4/tools/units";
 import { cn } from "@/lib/utils";
-import { LocalCombobox } from "@/components/common/local-combobox";
+import { CivPicker } from "@/games/aoe4/components/civ-picker";
 
 export const metadata = { title: "Calculateur de production AoE IV" };
 
@@ -50,7 +50,7 @@ const fmt = (n: number) => Math.round(n).toLocaleString("fr-FR");
 const dec = (n: number) => (Math.round(n * 10) / 10).toString().replace(".", ",");
 
 function Label({ children }: { children: React.ReactNode }) {
-  return <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{children}</span>;
+  return <span className="text-sm font-medium text-muted-foreground">{children}</span>;
 }
 
 async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
@@ -85,17 +85,19 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
   return (
     <form action={PATH} className="space-y-8">
       <input type="hidden" name="ok" value="1" />
-      <div className="grid gap-3 sm:grid-cols-4">
-        <label className="block space-y-1">
-          <Label>Civilisation</Label>
-          <LocalCombobox
-            name="civ"
-            defaultValue={civ}
-            label="Civilisation"
-            options={CIVS.map((c) => ({ value: c, label: civLabel(DATA_CIVS[c]) }))}
-            inputClassName={field}
-          />
-        </label>
+      <input type="hidden" name="civ" value={civ} />
+      {/* The civilization changes the units and upgrades: a click reloads the calculator for it. */}
+      <CivPicker
+        label="Civilisation"
+        choices={CIVS.map((c) => ({
+          key: c,
+          slug: DATA_CIVS[c],
+          label: civLabel(DATA_CIVS[c]),
+          href: `${PATH}?${new URLSearchParams({ civ: c, age: String(age), nourriture: food, depot: distance })}`,
+          active: c === civ,
+        }))}
+      />
+      <div className="grid gap-3 sm:grid-cols-3">
         <label className="block space-y-1">
           <Label>Âge</Label>
           <select name="age" defaultValue={age} className={field}>
@@ -152,7 +154,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {shown.map((r) => (
           <div key={r} className="rounded-xl border border-border p-3">
-            <p className={cn("text-xs font-medium tracking-wide uppercase", RES_COLOR[r])}>{RESOURCE_LABEL[r]}</p>
+            <p className={cn("text-sm font-medium", RES_COLOR[r])}>{RESOURCE_LABEL[r]}</p>
             <p className="mt-1 text-2xl font-semibold tabular-nums">
               {dec(rates[r].perMinute)}
               <span className="ml-1 text-xs font-normal text-muted-foreground">/ min / villageois</span>
@@ -222,7 +224,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {shown.map((r) => (
               <label key={r} className="block space-y-1">
-                <span className={cn("text-xs font-medium tracking-wide uppercase", RES_COLOR[r])}>{RESOURCE_LABEL[r]}</span>
+                <span className={cn("text-sm font-medium", RES_COLOR[r])}>{RESOURCE_LABEL[r]}</span>
                 <input name={VILLAGER_PARAM[r]} type="number" min={0} max={200} defaultValue={villagers[r] || ""} placeholder="0" className={field} />
               </label>
             ))}

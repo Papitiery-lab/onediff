@@ -1,3 +1,4 @@
+import { siteUrl } from "@/core/site/url";
 import type { Metadata, Viewport } from "next";
 import { Link } from "@/i18n/navigation";
 import { Suspense, type ReactNode } from "react";
@@ -30,6 +31,10 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t("description"),
     // Installed on a phone or Windows (see app/manifest.ts), 1DIFF opens full screen like an app.
     applicationName: "1DIFF",
+    // Absolute links for link previews (Discord, X…): the picture comes from opengraph-image.tsx.
+    metadataBase: new URL(siteUrl()),
+    openGraph: { siteName: "1DIFF", type: "website", description: t("description") },
+    twitter: { card: "summary_large_image" },
     appleWebApp: { capable: true, title: "1DIFF", statusBarStyle: "black-translucent" },
   };
 }

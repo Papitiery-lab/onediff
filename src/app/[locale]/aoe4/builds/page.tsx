@@ -6,6 +6,7 @@ import { CIVS, civCodeLabel, isCivCode, mapLabel, type CivCode } from "@/games/a
 import { formatSeconds } from "@/games/aoe4/aoe4guides/rich-text";
 import { buildStyle, isStyleId, STYLES, styleOf, type StyleId } from "@/games/aoe4/aoe4guides/styles";
 import type { BuildOrder } from "@/games/aoe4/aoe4guides/types";
+import { CivPicker } from "@/games/aoe4/components/civ-picker";
 import { CivFlag } from "@/games/aoe4/components/civ-flag";
 import { SourceCredit } from "@/games/aoe4/components/rich-text";
 import { Card, CardContent } from "@/components/ui/card";
@@ -92,33 +93,11 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
         className="max-w-xl"
         inputClassName="h-11 rounded-xl border border-border bg-card px-4 text-base sm:text-sm"
       />
-      <nav aria-label="Civilisation" className="flex flex-wrap items-center gap-1.5">
-        <Link
-          href={href(undefined, styles)}
-          aria-current={!civ ? "page" : undefined}
-          className={cn(
-            "flex h-9 items-center rounded-lg border px-3 text-sm transition-colors",
-            !civ ? "border-info bg-info/10 text-foreground" : "border-border text-muted-foreground hover:text-foreground",
-          )}
-        >
-          Toutes
-        </Link>
-        {civs.map((c) => (
-          <Link
-            key={c}
-            href={href(c, styles)}
-            aria-label={CIVS[c].label}
-            title={CIVS[c].label}
-            aria-current={civ === c ? "page" : undefined}
-            className={cn(
-              "flex h-9 items-center rounded-lg border-2 px-1 transition-[opacity,border-color]",
-              civ === c ? "border-info" : "border-transparent opacity-60 hover:opacity-100",
-            )}
-          >
-            <CivFlag code={c} className="pointer-events-none h-6" />
-          </Link>
-        ))}
-      </nav>
+      <CivPicker
+        label="Civilisation"
+        all={{ label: "Toutes", href: href(undefined, styles), active: !civ }}
+        choices={civs.map((c) => ({ key: c, slug: CIVS[c].slug, label: CIVS[c].label, href: href(c, styles), active: civ === c }))}
+      />
 
       <nav aria-label="Style" className="flex flex-wrap gap-1.5">
         {STYLES.map((s) => {

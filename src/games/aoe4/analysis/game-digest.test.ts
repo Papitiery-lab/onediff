@@ -42,3 +42,19 @@ describe("tallies over digests", () => {
     expect(averagePlace(samples)).toEqual({ place: 1.5, size: 2.5 });
   });
 });
+
+// Bug 05/12: the AoE IV home showed 62 and the game page 66 for the same game,
+// because the list rating left the "Contres" axis out. Both must give the same mark.
+import units from "@/games/aoe4/data/__fixtures__/units-counters.json";
+import type { DataUnit } from "@/games/aoe4/data/counters";
+import { compositionsByPhase } from "./compositions";
+import { oneDiffRatings } from "./rating";
+
+describe("digestGame rating", () => {
+  it("is the mark of the game page when the units are known", () => {
+    const game = summary as unknown as GameSummary;
+    const u = units as unknown as DataUnit[];
+    const page = oneDiffRatings(game, compositionsByPhase(game, u, 8916202)).find((r) => r.profileId === 8916202)!.score;
+    expect(digestGame(game, 8916202, u)?.rating).toBe(page);
+  });
+});

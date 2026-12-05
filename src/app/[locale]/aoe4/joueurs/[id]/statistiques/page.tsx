@@ -1,3 +1,4 @@
+import { getUnits } from "@/games/aoe4/data/counters";
 import { PageSources } from "@/components/common/page-sources";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
@@ -62,10 +63,11 @@ async function gamesOf(account: number, filter: string) {
 
 /** Opening, titles, place in the team and age times of the latest games (from their summaries). */
 async function digests(games: AccountGame[]) {
+  const units = await getUnits().catch(() => null);
   const out = await Promise.all(
     games.map(async (g) => {
       const s = await summaryOrNull(g.account, g.game.game_id);
-      const d = s && digestGame(s, g.account);
+      const d = s && digestGame(s, g.account, units);
       return d && { ...d, gameId: g.game.game_id, result: g.me?.result ?? null };
     }),
   );

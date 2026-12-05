@@ -4,6 +4,8 @@ import { computeFacts } from "./aoe4";
 import { unitLines } from "./game";
 import { detectOpening, playerTitles, type Opening, type Title } from "./insights";
 import { oneDiffRating } from "./rating";
+import { compositionsByPhase } from "./compositions";
+import type { DataUnit } from "@/games/aoe4/data/counters";
 
 /**
  * What the games list and the statistics tab show of one game for one player,
@@ -20,7 +22,7 @@ export type GameDigest = {
   feudalAt: number | null;
   castleAt: number | null;
   imperialAt: number | null;
-  /** 1DIFF rating out of 100, without the counters axis (it needs data.aoe4world). */
+  /** 1DIFF rating out of 100, the same as on the game page when `units` are given (the counters axis needs them). */
   rating: number | null;
   /** Openings detected for the opposing players (confidence at least MIN_CONFIDENCE), one per kind. */
   enemyOpenings: { key: string; label: string }[];
@@ -29,7 +31,7 @@ export type GameDigest = {
 export const MIN_CONFIDENCE = 50;
 const ECO = /^(mounted_)?villager$|^scout$|fishing_boat|trade_ship|^trader$|transport|^monk|^prelate|^imam|^shaman|^scholar/;
 
-export function digestGame(summary: GameSummary, profileId: number): GameDigest | null {
+export function digestGame(summary: GameSummary, profileId: number, units?: DataUnit[] | null): GameDigest | null {
   const p = summary.players.find((x) => Number(x.profileId) === profileId);
   if (!p) return null;
   const f = computeFacts(p);
@@ -48,7 +50,7 @@ export function digestGame(summary: GameSummary, profileId: number): GameDigest 
     feudalAt: f.feudalAt,
     castleAt: f.castleAt,
     imperialAt: f.imperialAt,
-    rating: oneDiffRating(summary, profileId)?.score ?? null,
+    rating: oneDiffRating(summary, profileId, units ? compositionsByPhase(summary, units, profileId) : [])?.score ?? null,
     enemyOpenings: [
       ...new Map(
         summary.players

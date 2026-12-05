@@ -1,3 +1,4 @@
+import { getUnits } from "@/games/aoe4/data/counters";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
@@ -33,16 +34,14 @@ async function Games({ searchParams }: { searchParams: Promise<{ page?: string }
   );
   const games = mergeGames(lists);
   const more = lists.some((l) => l.games.length === PER_PAGE);
-  const [icons, digests] = await Promise.all([
-    unitIconMap(),
-    Promise.all(
-      games.map((g) =>
-        summaryOrNull(g.account, g.game.game_id)
-          .then((s) => (s ? digestGame(s, g.account) : null))
-          .catch(() => null),
-      ),
+  const [icons, units] = await Promise.all([unitIconMap(), getUnits().catch(() => null)]);
+  const digests = await Promise.all(
+    games.map((g) =>
+      summaryOrNull(g.account, g.game.game_id)
+        .then((s) => (s ? digestGame(s, g.account, units) : null))
+        .catch(() => null),
     ),
-  ]);
+  );
 
   return (
     <>
