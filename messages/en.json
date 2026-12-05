@@ -832,6 +832,10 @@
     "pages": "Pages",
     "loading": "Loading your games…",
     "solo": "Solo",
-    "team": "Team"
+    "team": "Team",
+    "hintAll": "All your accounts are added up. Tap an account to see it alone.",
+    "hintOne": "Tap this account again to go back to all your accounts.",
+    "showOnly": "Show only {name}",
+    "backToAll": "Back to all my accounts (instead of {name} alone)"
   }
 }
