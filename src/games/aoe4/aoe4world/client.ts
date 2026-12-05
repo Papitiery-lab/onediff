@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { gamesLeaderboard } from "./labels";
 import type {
   CivStats,
   Game,
@@ -101,7 +102,8 @@ export async function getPlayerGames(
   "use cache";
   cacheLife("minutes");
   const q = new URLSearchParams({ limit: String(limit), page: String(page) });
-  if (leaderboard) q.set("leaderboard", leaderboard);
+  const lb = gamesLeaderboard(leaderboard);
+  if (lb) q.set("leaderboard", lb);
   if (withPlayer) q.set("opponent_profile_id", String(withPlayer));
   return getJson(`/api/v0/players/${profileId}/games?${q}`);
 }
