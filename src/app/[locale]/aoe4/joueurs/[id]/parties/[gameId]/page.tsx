@@ -1,0 +1,385 @@
+import { Link } from "@/i18n/navigation";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { ArrowLeft, CircleAlert, CircleCheck, Info } from "lucide-react";
+import type { GamePlayer } from "@/games/aoe4/aoe4world/types";
+import { getGame, getGameSummary, type Aoe4WorldError } from "@/games/aoe4/aoe4world/client";
+import { civLabel, formatTime, modeLabel, winReasonLabel } from "@/games/aoe4/aoe4world/labels";
+import { analyzeGame, type Finding } from "@/games/aoe4/analysis/aoe4";
+import { analyzeWholeGame, buildSteps } from "@/games/aoe4/analysis/game";
+import { ageRace, detectOpening, missingVillagers, playerTitles, scoreLeaders, teamDuel } from "@/games/aoe4/analysis/insights";
+import { AgeRaceView, GAME_SECTIONS, GameNav, LeadersAndDuel, PlayersOverview, type PlayerInsight } from "@/games/aoe4/components/game-insights";
+import { gameVerdict } from "@/games/aoe4/analysis/verdict";
+import { villagerTimeline } from "@/games/aoe4/analysis/villagers";
+import { VerdictView, VillagerStrips } from "@/games/aoe4/components/game-verdict";
+import { oneDiffRatings } from "@/games/aoe4/analysis/rating";
+import { matchupReport } from "@/games/aoe4/analysis/matchup";
+import { MatchupView } from "@/games/aoe4/components/matchup-view";
+import { economyReport, unitCosts } from "@/games/aoe4/analysis/economy";
+import { itemIcon, itemIconMap } from "@/games/aoe4/data/item-icons";
+import { EconomyView } from "@/games/aoe4/components/economy-view";
+import { Mascot, RatingPanel } from "@/games/aoe4/components/rating-badge";
+import { BuildsFaceToFace } from "@/games/aoe4/components/builds-face-to-face";
+import { compositionsByPhase } from "@/games/aoe4/analysis/compositions";
+import { getUnits } from "@/games/aoe4/data/counters";
+import { listBuilds } from "@/games/aoe4/aoe4guides/client";
+import { civCodeFromSlug } from "@/games/aoe4/aoe4guides/civs";
+import type { BuildOrder } from "@/games/aoe4/aoe4guides/types";
+import { compareToBuild, referenceCheckpoints } from "@/games/aoe4/analysis/build-compare";
+import { BuildComparisonSection } from "@/games/aoe4/components/build-comparison";
+import { Compositions, EveryPlayer, Opportunities, TeamView } from "@/games/aoe4/components/game-report";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CountUp } from "@/components/motion/count-up";
+import { Reveal } from "@/components/motion/reveal";
+
+const KIND = {
+  strength: { icon: CircleCheck, color: "text-success", ring: "border-success/60" },
+  weakness: { icon: CircleAlert, color: "text-danger", ring: "border-danger/60" },
+  info: { icon: Info, color: "text-muted-foreground", ring: "" },
+} as const;
+
+function FindingList({ title, items }: { title: string; items: Finding[] }) {
+  if (items.length === 0) return null;
+  return (
+    <section className="space-y-3">
+      <h2 data-reveal className="text-lg font-semibold">
+        {title}
+      </h2>
+      {items.map((f) => {
+        const { icon: Icon, color, ring } = KIND[f.kind];
+        return (
+          <Card key={f.title} data-reveal size="sm" className={ring}>
+            <CardContent className="flex gap-3">
+              <Icon className={`mt-0.5 size-5 shrink-0 ${color}`} />
+              <div>
+                <p className="font-medium">{f.title}</p>
+                <p className="text-muted-foreground">{f.detail}</p>
+              </div>
+            </CardContent>
+          </Card>
+        );
+      })}
+    </section>
+  );
+}
+
+function H2({ id, children }: { id: string; children: React.ReactNode }) {
+  return (
+    <h2 id={id} data-reveal className="scroll-mt-32 text-lg font-semibold">
+      {children}
+    </h2>
+  );
+}
+
+/** Builds of the civilization that can be compared: an age-up time or several villager steps. */
+async function comparableBuilds(civ: string): Promise<BuildOrder[]> {
+  const code = civCodeFromSlug(civ);
+  if (!code) return [];
+  const builds = await listBuilds(code).catch(() => []);
+  return builds.filter((b) => b.ageTimings?.feudal || referenceCheckpoints(b).length >= 4).slice(0, 6);
+}
+
+async function Analysis({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string; gameId: string }>;
+  searchParams: Promise<{ build?: string; joueur?: string }>;
+}) {
+  const { id: rawId, gameId: rawGame } = await params;
+  const { build: buildId, joueur } = await searchParams;
+  const id = Number(rawId);
+  const gameId = Number(rawGame);
+  if (!Number.isInteger(id) || !Number.isInteger(gameId)) notFound();
+
+  let summary;
+  try {
+    summary = await getGameSummary(id, gameId);
+  } catch (e) {
+    // The error crosses the cache boundary, so check its status rather than its class.
+    // Some games (old or custom) have no detailed summary: show the basic page instead.
+    if ((e as Partial<Aoe4WorldError>).status === 404) return <BasicGame id={id} gameId={gameId} />;
+    throw e;
+  }
+  const result = analyzeGame(summary, id);
+  if (!result) notFound();
+  const { player, facts, findings } = result;
+  const report = analyzeWholeGame(summary, id);
+  // The comparison is a bonus: the analysis still shows if data.aoe4world is unreachable.
+  const [units, icons] = await Promise.all([getUnits().catch(() => null), itemIconMap()]);
+  const phases = units ? compositionsByPhase(summary, units, id) : [];
+  // One cached aoe4guides request per civilization: the list already holds every step.
+  // Compare the viewer by default, or the player picked in the section.
+  const subject = summary.players.find((p) => String(p.profileId) === joueur) ?? player;
+  const subjectFeudal = analyzeGame(summary, Number(subject.profileId))?.facts.feudalAt ?? null;
+  const gap = (b: BuildOrder) => (subjectFeudal === null || !b.ageTimings?.feudal ? 9999 : Math.abs(b.ageTimings.feudal.t - subjectFeudal));
+  // The build whose Feudal time is closest to the game comes first.
+  const builds = (await comparableBuilds(subject.civilization)).sort((a, b) => gap(a) - gap(b));
+  const build = builds.find((b) => b.id === buildId) ?? builds[0] ?? null;
+  const comparison = build ? compareToBuild(subject, build, summary.duration) : null;
+
+  const comparePlayers = report.teams.flat().map((r) => ({
+    profileId: r.profileId,
+    name: r.player.name,
+    civ: civLabel(r.player.civilization),
+    viewer: r.profileId === id,
+  }));
+
+  const titles = playerTitles(summary);
+  const insights = new Map<number, PlayerInsight>(
+    report.teams.flat().map((r) => [
+      r.profileId,
+      { opening: detectOpening(r.player, r.facts), titles: titles.get(r.profileId) ?? [], missing: missingVillagers(r.player) },
+    ]),
+  );
+  const teamOrder = report.teams.map((t) => t[0]?.team ?? 0);
+  const teamNames = report.teams.map((_, i) => (i === 0 && report.me ? "Ton équipe" : `Équipe ${i + 1}`));
+  const race = ageRace(summary);
+  const face = report.teams.flat().map((r) => ({
+    name: r.player.name,
+    civ: civLabel(r.player.civilization),
+    team: teamOrder.indexOf(r.team),
+    steps: buildSteps(r.player, 80).map((st) => ({
+      at: st.at,
+      type: st.type,
+      label: st.label,
+      img: st.key ? itemIcon(icons, st.key, { civ: r.player.civilization, type: st.type, icon: st.icon }) : undefined,
+    })),
+    ages: { feudal: r.facts.feudalAt, castle: r.facts.castleAt },
+  }));
+  const verdict = gameVerdict(summary, id, report.opportunities);
+  const villagerRows = report.teams.flat().map((r) => ({
+    profileId: r.profileId,
+    name: r.player.name,
+    civ: civLabel(r.player.civilization),
+    timeline: villagerTimeline(r.player, summary.duration),
+  }));
+  const ratings = oneDiffRatings(summary, phases);
+  const matchup = matchupReport(summary, id);
+  const economy = economyReport(summary, id, matchup?.fights ?? [], units ? unitCosts(units) : undefined);
+  const myAges = [
+    facts.feudalAt !== null && { at: facts.feudalAt, label: "Féodal" },
+    facts.castleAt !== null && { at: facts.castleAt, label: "Château" },
+    facts.imperialAt !== null && { at: facts.imperialAt, label: "Impérial" },
+  ].filter((a): a is { at: number; label: string } => Boolean(a));
+  const solo = summary.players.filter((p) => Number(p.team) === Number(player.team)).length === 1;
+  const sections = GAME_SECTIONS
+    .filter((x) => x.id !== "erreurs" || report.me)
+    .filter((x) => x.id !== "conclusion" || (verdict && verdict.ages.length > 0))
+    .filter((x) => x.id !== "strategie" || matchup)
+    .filter((x) => x.id !== "economie" || economy);
+  const stats: { label: string; value: number | null; as: "time" | "int" }[] = [
+    { label: "Féodal", value: facts.feudalAt, as: "time" },
+    { label: "Château", value: facts.castleAt, as: "time" },
+    { label: "Impérial", value: facts.imperialAt, as: "time" },
+    { label: "Villageois produits", value: facts.villagersBuilt, as: "int" },
+  ];
+
+  return (
+    <Reveal className="space-y-8">
+      <header data-reveal>
+        <Link
+          href={`/aoe4/joueurs/${id}`}
+          className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+        >
+          <ArrowLeft className="size-3.5" /> {player.name}
+        </Link>
+        <h1 className="h1-sm mt-3">
+          <span className={player.result === "win" ? "text-success" : "text-danger"}>
+            {player.result === "win" ? "Victoire" : "Défaite"}
+          </span>{" "}
+          en {civLabel(player.civilization)}
+        </h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {modeLabel(summary.leaderboard)} · {summary.mapName} · {formatTime(summary.duration)} · fin :{" "}
+          {winReasonLabel(summary.winReason)}
+        </p>
+        <a href="#build-ref" className="btn-press mt-4 inline-flex min-h-9 items-center border-2 py-1.5 border-foreground bg-brand px-3 text-sm font-medium text-[#2b160c]">
+          Comparer à un build
+        </a>
+      </header>
+
+      <GameNav sections={sections} />
+
+      {verdict && verdict.ages.length > 0 && (
+        <section data-reveal className="space-y-3">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <H2 id="conclusion">
+              Ce qui a fait la différence
+            </H2>
+            <Mascot says={verdict.headline} />
+          </div>
+          <VerdictView verdict={verdict} />
+        </section>
+      )}
+
+      {matchup && (
+        <section className="space-y-3">
+          <H2 id="strategie">Ta stratégie face à la sienne</H2>
+          <MatchupView report={matchup} solo={solo} />
+        </section>
+      )}
+
+      {economy && (
+        <section className="space-y-3">
+          <H2 id="economie">Ressources une par une</H2>
+          <EconomyView report={economy} viewer={id} myTeam={Number(player.team)} ages={myAges} solo={solo} />
+        </section>
+      )}
+
+      <div id="build-ref" className="scroll-mt-32">
+        <BuildComparisonSection
+          comparison={comparison}
+          build={build}
+          choices={builds}
+          players={comparePlayers}
+          subject={comparePlayers.find((p) => p.profileId === Number(subject.profileId))!}
+          hrefFor={(pid, b) => `/aoe4/joueurs/${id}/parties/${gameId}?joueur=${pid}${b ? `&build=${encodeURIComponent(b)}` : ""}#build-ref`}
+        />
+      </div>
+
+      <section className="space-y-3">
+        <H2 id="score">Note 1DIFF</H2>
+        <RatingPanel ratings={ratings} viewer={id} />
+        <p className="text-xs text-muted-foreground">
+          Note sur 100 : 50 correspond à la moyenne de la partie. Économie : ressources récoltées par minute face aux autres
+          joueurs. Production : villageois manquants. Armée : unités tuées contre perdues. Raids : villageois adverses tués
+          contre les tiens perdus. Contres : efficacité de tes unités contre l&apos;armée d&apos;en face. Objectifs : Féodal
+          avant 5:00, Château avant 12:00. Repères provisoires, en attendant les moyennes par Elo et par civilisation.
+        </p>
+      </section>
+
+      <H2 id="resume">Résumé</H2>
+      <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {stats.map((s) => (
+          <Card key={s.label} data-reveal size="sm">
+            <CardHeader>
+              <p className="text-xs text-muted-foreground">{s.label}</p>
+              <CardTitle className="score text-2xl tabular-nums">
+                {s.value === null ? "—" : <CountUp value={s.value} as={s.as} />}
+              </CardTitle>
+            </CardHeader>
+          </Card>
+        ))}
+      </section>
+
+      <FindingList title="Points forts" items={findings.filter((f) => f.kind === "strength")} />
+      <FindingList title="À travailler" items={findings.filter((f) => f.kind === "weakness")} />
+      <FindingList title="Repères" items={findings.filter((f) => f.kind === "info")} />
+
+      <section className="space-y-3">
+        <H2 id="joueurs">Joueurs : ouverture, titres, villageois</H2>
+        <PlayersOverview report={report} insights={insights} viewer={id} />
+        <p className="text-xs text-muted-foreground">
+          Ouverture devinée d&apos;après les passages d&apos;âge, les centres-villes, les tours et l&apos;armée des premières minutes,
+          avec un indice de confiance.
+        </p>
+      </section>
+
+      {race.length > 0 && (
+        <section className="space-y-3">
+          <H2 id="ages">Course aux âges</H2>
+          <AgeRaceView race={race} teamIndex={(t) => teamOrder.indexOf(t)} />
+        </section>
+      )}
+
+      <section className="space-y-3">
+        <H2 id="villageois">Villageois</H2>
+        <VillagerStrips rows={villagerRows} viewer={id} />
+      </section>
+
+      <section className="space-y-3">
+        <H2 id="duel">Meneurs et duel d&apos;équipes</H2>
+        <LeadersAndDuel leaders={scoreLeaders(summary)} duel={teamDuel(summary, teamOrder)} teamNames={teamNames} />
+      </section>
+
+      <section className="space-y-3">
+        <H2 id="builds">Build orders face à face</H2>
+        <BuildsFaceToFace players={face} />
+      </section>
+
+      <div id="erreurs" className="scroll-mt-32" />
+      <Opportunities report={report} />
+      <TeamView report={report} viewer={id} />
+      <div id="compositions" className="scroll-mt-32" />
+      <Compositions phases={phases} viewer={player.name} />
+      <div id="detail" className="scroll-mt-32" />
+      <EveryPlayer report={report} />
+
+      <p data-reveal className="text-xs text-muted-foreground">
+        Seuils provisoires : ils seront remplacés par les moyennes des joueurs de même Elo et de même civilisation.
+      </p>
+    </Reveal>
+  );
+}
+
+/** Game details from the documented API, for players without the detailed analysis yet. */
+async function BasicGame({ id, gameId }: { id: number; gameId: number }) {
+  let game;
+  try {
+    game = await getGame(id, gameId);
+  } catch (e) {
+    if ((e as Partial<Aoe4WorldError>).status === 404) notFound();
+    throw e;
+  }
+  // This endpoint lists players directly in each team (the games list wraps them in { player }).
+  const teams = game.teams.map((team) => team.map((t) => ("player" in t ? t.player : (t as unknown as GamePlayer))));
+  const me = teams.flat().find((p) => p.profile_id === id);
+  return (
+    <Reveal className="space-y-8">
+      <header data-reveal>
+        <Link href={`/aoe4/joueurs/${id}`} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+          <ArrowLeft className="size-3.5" /> {me?.name ?? "Joueur"}
+        </Link>
+        <h1 className="h1-sm mt-3">
+          {me?.result && (
+            <span className={me.result === "win" ? "text-success" : "text-danger"}>
+              {me.result === "win" ? "Victoire" : "Défaite"}{" "}
+            </span>
+          )}
+          {me ? `en ${civLabel(me.civilization)}` : "Partie"}
+        </h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {modeLabel(game.kind)} · {game.map} · {formatTime(game.duration)} ·{" "}
+          {new Date(game.started_at).toLocaleDateString("fr-FR", { dateStyle: "long" })}
+        </p>
+      </header>
+      <section className="grid gap-3 sm:grid-cols-2">
+        {teams.map((team, i) => (
+          <Card key={i} data-reveal size="sm">
+            <CardHeader>
+              <CardTitle className="text-sm text-muted-foreground">
+                Équipe {i + 1}
+                {team[0]?.result === "win" ? " · victoire" : team[0]?.result === "loss" ? " · défaite" : ""}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="divide-y divide-border">
+              {team.map((p) => (
+                <Link key={p.profile_id} href={`/aoe4/joueurs/${p.profile_id}`} className="flex justify-between gap-4 py-2 text-sm hover:text-brand-text">
+                  <span className={p.profile_id === id ? "font-semibold" : ""}>{p.name}</span>
+                  <span className="text-muted-foreground">
+                    {civLabel(p.civilization)}
+                    {p.rating ? ` · ${p.rating}` : p.mmr ? ` · ${p.mmr}` : ""}
+                    {p.rating_diff ? ` (${p.rating_diff > 0 ? "+" : ""}${p.rating_diff})` : ""}
+                  </span>
+                </Link>
+              ))}
+            </CardContent>
+          </Card>
+        ))}
+      </section>
+      <p data-reveal className="text-sm text-muted-foreground">
+        aoe4world n&apos;a pas de résumé détaillé pour cette partie (passages d&apos;âge, build, économie) : seuls les
+        résultats sont disponibles.
+      </p>
+    </Reveal>
+  );
+}
+
+export default function GamePage({ params, searchParams }: PageProps<"/[locale]/aoe4/joueurs/[id]/parties/[gameId]">) {
+  return (
+    <Suspense fallback={<p className="text-muted-foreground">Analyse de la partie…</p>}>
+      <Analysis params={params} searchParams={searchParams as Promise<{ build?: string; joueur?: string }>} />
+    </Suspense>
+  );
+}
