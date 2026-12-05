@@ -634,7 +634,90 @@
       "behind": "ils prennent l'avantage",
       "lost": "ils gagnent les combats",
       "even": "rien ne se décide"
-    }
+    },
+    "board": {
+      "title": "Tableau de fin de partie",
+      "scoreParts": "Score, découpé en :",
+      "part": {
+        "military": "militaire",
+        "economy": "économie",
+        "technology": "technologie",
+        "society": "société"
+      },
+      "player": "Joueur",
+      "score": "Score",
+      "ages": "Âges",
+      "army": "Armée",
+      "villagers": "Villageois",
+      "gathered": "Récolté",
+      "apm": "APM",
+      "win": "Victoire",
+      "loss": "Défaite",
+      "yourTeam": "ton équipe",
+      "team": "équipe {n}",
+      "killed": "{n} tuées",
+      "lost": "{n} perdues",
+      "trained": "{n} produits",
+      "note": "Score, âges, unités et ressources du résumé aoe4world. En gras : le meilleur de la partie dans la colonne. Survole la barre de score pour le détail."
+    },
+    "status": {
+      "title": "Statut de fin de partie",
+      "mvp": {
+        "label": "MVP",
+        "detail": "{value} points d'impact"
+      },
+      "general": {
+        "label": "Le général",
+        "detail": "meilleur score militaire ({value})"
+      },
+      "raider": {
+        "label": "Le pillard",
+        "detail": "{value} villageois adverses tués"
+      },
+      "butcher": {
+        "label": "Le boucher",
+        "detail": "{value} unités tuées"
+      },
+      "steward": {
+        "label": "L'intendant",
+        "detail": "{value} ressources récoltées"
+      },
+      "scholar": {
+        "label": "Le savant",
+        "detail": "meilleur score technologique ({value})"
+      },
+      "builder": {
+        "label": "Le bâtisseur",
+        "detail": "meilleur score de société ({value})"
+      },
+      "wall": {
+        "label": "Le rempart",
+        "detail": "{value} unités tuées pour une perdue"
+      },
+      "pioneer": {
+        "label": "Le pionnier",
+        "detail": "premier au Château, à {value}"
+      },
+      "support": {
+        "label": "Le soutien",
+        "detail": "{value} ressources récoltées pour l'équipe"
+      }
+    },
+    "chart": {
+      "title": "Scores dans le temps",
+      "aria": "un trait par joueur",
+      "note": "Scores du jeu toutes les 20 s. Valeur d'armée : ressources investies dans les unités militaires encore en vie, d'après les coûts de data.aoe4world. Traits pointillés verticaux : tes passages d'âge.",
+      "metrics": {
+        "total": "Score",
+        "military": "Militaire",
+        "economy": "Économie",
+        "technology": "Technologie",
+        "society": "Société",
+        "army": "Valeur d'armée"
+      }
+    },
+    "ratingsLabel": "Note 1DIFF de chaque joueur",
+    "ratingsNote": "Note 1DIFF sur 100 : 50 correspond à la moyenne de la partie. Clique sur un joueur pour le détail."
   },
   "HeaderSearch": {
     "aoe4Label": "Chercher un joueur, une civ, une unité, un bâtiment ou une techno",

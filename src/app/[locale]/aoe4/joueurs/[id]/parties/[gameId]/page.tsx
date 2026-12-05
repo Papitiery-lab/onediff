@@ -1,7 +1,10 @@
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { endStatuses, scoreboard, scoreCurves, CURVES } from "@/games/aoe4/analysis/scoreboard";
+import { ScoreboardView } from "@/games/aoe4/components/scoreboard-view";
+import { ScoreChart } from "@/games/aoe4/components/score-chart";
 import { ArrowLeft, CircleAlert, CircleCheck, Info } from "lucide-react";
 import type { GamePlayer } from "@/games/aoe4/aoe4world/types";
 import { getGame, getGameSummary, type Aoe4WorldError } from "@/games/aoe4/aoe4world/client";
@@ -19,7 +22,7 @@ import { MatchupView } from "@/games/aoe4/components/matchup-view";
 import { economyReport, unitCosts } from "@/games/aoe4/analysis/economy";
 import { itemIcon, itemIconMap } from "@/games/aoe4/data/item-icons";
 import { EconomyView } from "@/games/aoe4/components/economy-view";
-import { RatingPanel } from "@/games/aoe4/components/rating-badge";
+import { RatingBadge, RatingPanel } from "@/games/aoe4/components/rating-badge";
 import { ArmyChart } from "@/games/aoe4/components/army-chart";
 import { BuildsFaceToFace } from "@/games/aoe4/components/builds-face-to-face";
 import { compositionsByPhase } from "@/games/aoe4/analysis/compositions";
@@ -167,6 +170,10 @@ async function Analysis({
     facts.imperialAt !== null && { at: facts.imperialAt, label: "Impérial" },
   ].filter((a): a is { at: number; label: string } => Boolean(a));
   const solo = summary.players.filter((p) => Number(p.team) === Number(player.team)).length === 1;
+  const lang = (await getLocale()) === "en" ? "en" : "fr";
+  const tc = await getTranslations("GameAnalysis.chart");
+  const curves = scoreCurves(summary, units ? unitCosts(units) : undefined);
+  const romanAges = myAges.map((a, i) => ({ at: a.at, label: ["II", "III", "IV"][i] }));
   const stats: { label: string; value: number | null; as: "time" | "int" }[] = [
     { label: "Féodal", value: facts.feudalAt, as: "time" },
     { label: "Château", value: facts.castleAt, as: "time" },
@@ -201,6 +208,31 @@ async function Analysis({
         </Link>
       </header>
 
+      <nav aria-label={t("ratingsLabel")} data-reveal className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        {[...ratings]
+          .sort((a, b) => Number(b.profileId === id) - Number(a.profileId === id) || b.score - a.score)
+          .map((r) => {
+            const p = summary.players.find((x) => Number(x.profileId) === r.profileId)!;
+            const mine = r.profileId === id;
+            return (
+              <Link
+                key={r.profileId}
+                href={`/aoe4/joueurs/${id}/parties/${gameId}?vue=joueurs#score`}
+                className={`flex items-center gap-3 rounded-xl border bg-card px-3 py-2.5 transition-colors hover:border-foreground ${mine ? "border-brand" : "border-border"}`}
+              >
+                <RatingBadge score={r.score} />
+                <span className="min-w-0">
+                  <span className={`block truncate text-sm font-medium ${mine ? "text-brand-text" : ""}`}>{r.name}</span>
+                  <span className="block truncate text-xs text-muted-foreground">
+                    {civLabel(p.civilization, lang)} · <span className={p.result === "win" ? "text-success" : "text-danger"}>{p.result === "win" ? t("board.win") : t("board.loss")}</span>
+                  </span>
+                </span>
+              </Link>
+            );
+          })}
+      </nav>
+      <p className="-mt-6 text-xs text-muted-foreground">{t("ratingsNote")}</p>
+
       <AnalysisTabs current={view} hrefFor={(v) => `/aoe4/joueurs/${id}/parties/${gameId}${v === "resume" ? "" : `?vue=${v}`}`} />
 
       {view === "resume" && (
@@ -213,6 +245,28 @@ async function Analysis({
               <VerdictView verdict={verdict} />
             </section>
           )}
+          <section className="space-y-3">
+            <H2 id="tableau">{t("board.title")}</H2>
+            <ScoreboardView rows={scoreboard(summary)} statuses={endStatuses(summary)} viewer={id} />
+          </section>
+
+          <section className="space-y-3">
+            <H2 id="scores">{tc("title")}</H2>
+            <div className="rounded-xl border border-border bg-card p-4">
+              <ScoreChart
+                curves={curves}
+                viewer={id}
+                ages={romanAges}
+                lang={lang}
+                labels={{
+                  metrics: Object.fromEntries(CURVES.map((c) => [c, tc(`metrics.${c}`)])) as Record<(typeof CURVES)[number], string>,
+                  note: tc("note"),
+                  aria: tc("aria"),
+                }}
+              />
+            </div>
+          </section>
+
           <div className="grid gap-8 lg:grid-cols-2">
             <div className="space-y-6">
               <FindingList title={t("worked")} items={findings.filter((f) => f.kind === "strength").slice(0, 3)} />
