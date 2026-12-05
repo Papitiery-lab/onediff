@@ -29,6 +29,7 @@ export const AOE4_NAV: GameNav = {
         { href: "/aoe4/outils", label: "allTools" },
         { href: "/aoe4/encyclopedie", label: "encyclopedia" },
         { href: "/aoe4/outils/arbre", label: "techTree" },
+        { href: "/aoe4/outils/compositions", label: "teams" },
         { href: "/aoe4/outils/simulateur", label: "simulator" },
         { href: "/aoe4/outils/production", label: "production" },
         { href: "/aoe4/outils/cartes", label: "maps" },
