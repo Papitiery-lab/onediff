@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { seoPage } from "@/core/site/seo";
 import { Autocomplete } from "@/components/common/autocomplete";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -6,10 +7,7 @@ import { getChampions, isRole, ROLES, type Lang, type Role } from "@/games/lol/d
 import { PatchNote } from "@/games/lol/components/patch-note";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 
-export async function generateMetadata() {
-  const t = await getTranslations("Lol");
-  return { title: t("championsTitle") };
-}
+export const generateMetadata = () => seoPage("lolChampions", "/lol/champions");
 
 type Search = { role?: string; q?: string };
 const PATH = "/lol/champions";

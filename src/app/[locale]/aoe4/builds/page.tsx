@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { seoPage } from "@/core/site/seo";
 import { Suspense } from "react";
 import { Eye } from "lucide-react";
 import { listBuildsWide } from "@/games/aoe4/aoe4guides/client";
@@ -14,7 +15,7 @@ import { cn } from "@/lib/utils";
 import { LocalCombobox } from "@/components/common/local-combobox";
 import { getTranslations } from "next-intl/server";
 
-export const metadata = { title: "Builds Age of Empires IV" };
+export const generateMetadata = () => seoPage("builds", "/aoe4/builds");
 
 const VISIBLE = 12;
 

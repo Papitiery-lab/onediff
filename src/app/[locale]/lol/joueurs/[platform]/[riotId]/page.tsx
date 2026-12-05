@@ -1,4 +1,6 @@
 import { Link } from "@/i18n/navigation";
+import { seoMetadata } from "@/core/site/seo";
+import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { DDRAGON, getChampions, getRunes, getVersion } from "@/games/lol/data/ddragon";
@@ -258,6 +260,14 @@ async function Profile({ params }: { params: Promise<{ platform: string; riotId:
       </section>
     </div>
   );
+}
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/lol/joueurs/[platform]/[riotId]">) {
+  const { platform, riotId } = await params;
+  const [locale, t] = await Promise.all([getLocale(), getTranslations("Seo")]);
+  const name = decodeURIComponent(riotId).replace(/-([^-]*)$/, "#$1");
+  // No Riot data yet: the page stays out of search results until it shows a real profile.
+  return seoMetadata({ path: `/lol/joueurs/${platform}/${riotId}`, locale, title: t("lolPlayer.title", { name }), description: t("lolPlayer.description", { name }), noindex: true });
 }
 
 export default function LolPlayer({ params }: PageProps<"/[locale]/lol/joueurs/[platform]/[riotId]">) {

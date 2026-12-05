@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- small static flags and unit icons */
 import { HeroBackdrop } from "@/components/common/hero-backdrop";
+import { seoPage } from "@/core/site/seo";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { useTranslations } from "next-intl";
@@ -27,7 +28,7 @@ import { cn } from "@/lib/utils";
 import { getLocale, getTranslations } from "next-intl/server";
 import { compact, pct, shortDate, type Lang } from "@/i18n/format";
 
-export const metadata = { title: "Age of Empires IV" };
+export const generateMetadata = () => seoPage("aoe4", "/aoe4");
 
 const CARD = "rounded-xl border border-border bg-gradient-to-b from-muted/60 to-card";
 

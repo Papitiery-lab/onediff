@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { seoPage } from "@/core/site/seo";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight, BookOpen, Crown, Factory, GitBranch, Map, Swords, Trophy, Users, type LucideIcon } from "lucide-react";
 import type { Messages } from "next-intl";
@@ -19,10 +20,7 @@ const TOOLS: { href: string; key: Key; icon: LucideIcon; tone: string }[] = [
   { href: "/aoe4/outils/meilleures-parties", key: "meilleuresParties", icon: Trophy, tone: "text-mustard bg-mustard/12" },
 ];
 
-export async function generateMetadata() {
-  const t = await getTranslations("Aoe4Tools");
-  return { title: `${t("title")} Age of Empires IV` };
-}
+export const generateMetadata = () => seoPage("tools", "/aoe4/outils");
 
 export default async function ToolsPage() {
   const t = await getTranslations("Aoe4Tools");

@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { seoPage } from "@/core/site/seo";
 import { HeroBackdrop } from "@/components/common/hero-backdrop";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
@@ -7,7 +8,7 @@ import { getChampions, getItems, getRunes, type Lang } from "@/games/lol/data/dd
 import { PatchNote } from "@/games/lol/components/patch-note";
 import { PlayerSearch } from "@/games/lol/components/player-search";
 
-export const metadata = { title: "League of Legends" };
+export const generateMetadata = () => seoPage("lol", "/lol");
 
 async function Sections() {
   const lang = (await getLocale()) as Lang;

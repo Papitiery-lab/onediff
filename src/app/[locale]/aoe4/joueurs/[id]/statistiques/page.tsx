@@ -1,4 +1,5 @@
 import { getUnits } from "@/games/aoe4/data/counters";
+import { playerPageMetadata } from "@/games/aoe4/seo";
 import { PageSources } from "@/components/common/page-sources";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
@@ -401,6 +402,10 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
       </PageSources>
     </div>
   );
+}
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/aoe4/joueurs/[id]/statistiques">) {
+  return playerPageMetadata("playerStats", (await params).id, "/statistiques");
 }
 
 export default async function PlayerStatsPage({ params, searchParams }: PageProps<"/[locale]/aoe4/joueurs/[id]/statistiques">) {

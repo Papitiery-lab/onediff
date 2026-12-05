@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { seoPage } from "@/core/site/seo";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getCatalog, getTechnologies, UNIT_ROLES } from "@/games/aoe4/data/encyclopedia";
@@ -8,7 +9,7 @@ import { CivPicker } from "@/games/aoe4/components/civ-picker";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { EncyclopediaSearch } from "@/games/aoe4/components/encyclopedia-search";
 
-export const metadata = { title: "Encyclopédie Age of Empires IV" };
+export const generateMetadata = () => seoPage("encyclopedia", "/aoe4/encyclopedie");
 
 const PATH = "/aoe4/encyclopedie";
 

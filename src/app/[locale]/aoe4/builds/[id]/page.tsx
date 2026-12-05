@@ -1,4 +1,6 @@
 import { Link } from "@/i18n/navigation";
+import { seoMetadata } from "@/core/site/seo";
+import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ExternalLink } from "lucide-react";
@@ -192,6 +194,15 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
       ))}
     </article>
   );
+}
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/aoe4/builds/[id]">) {
+  const { id } = await params;
+  const [locale, t, b] = await Promise.all([getLocale(), getTranslations("Seo"), getBuild(id).catch(() => null)]);
+  const path = `/aoe4/builds/${id}`;
+  if (!b) return seoMetadata({ path, locale, title: t("builds.title"), description: t("builds.description"), noindex: true });
+  const values = { title: b.title, civ: civCodeLabel(b.civ) };
+  return seoMetadata({ path, locale, title: t("build.title", values), description: t("build.description", values) });
 }
 
 export default function BuildPage({ params }: PageProps<"/[locale]/aoe4/builds/[id]">) {
