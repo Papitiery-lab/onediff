@@ -61,6 +61,9 @@ describe("isAoe4Video", () => {
     expect(isAoe4Video(beasty, "My First Ranked Ladder Games in DoW4...")).toBe(false);
     expect(isAoe4Video(beasty, "Beasty Plays Dawn of War IV for the First Time")).toBe(false);
     expect(isAoe4Video(beasty, "AoE4 vs AoE2: which is harder?")).toBe(true);
+    expect(isAoe4Video(beasty, "Llegamos hoy al top10? Ladder con ad mech y luego tal vez teamgames!")).toBe(false);
+    expect(isAoe4Video(beasty, "Jugando un poco con Marines/orkos/necrones y luego seguimos ranked")).toBe(false);
+    expect(isAoe4Video(beasty, "¿Qué está ocurriendo con AGE OF EMPIRES 4? ¿Se muere el juego?")).toBe(true);
   });
 
   it("keeps only AoE IV on the series channel", () => {
