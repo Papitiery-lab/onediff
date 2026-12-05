@@ -165,7 +165,8 @@
     "liveGame": "Partie en cours",
     "myGames": "Mes parties",
     "statistics": "Statistiques",
-    "myAccounts": "Mes comptes"
+    "myAccounts": "Mes comptes",
+    "videos": "Vidéos"
   },
   "Lol": {
     "loading": "Chargement…",
@@ -274,7 +275,9 @@
     "fullTierList": "Tier list complète",
     "ranked1v1": "1v1 classé",
     "tournaments": "Tournois",
-    "esport": "E-sport AoE IV"
+    "esport": "E-sport AoE IV",
+    "videos": "Vidéos",
+    "allVideos": "Toutes les vidéos"
   },
   "Aoe4Game": {
     "win": "Victoire",
@@ -534,5 +537,24 @@
   },
   "Aoe4Gamification": {
     "masteriesLoading": "Tes maîtrises se calculent (une petite requête par civilisation). Recharge la page dans une minute pour les voir."
+  },
+  "Aoe4Videos": {
+    "metaTitle": "Vidéos Age of Empires IV",
+    "title": "Vidéos",
+    "intro": "Les dernières vidéos des créateurs AoE IV, les plus regardées du moment et les vidéos qui présentent les builds.",
+    "source": "Vidéos YouTube des chaînes {channels}, mises à jour toutes les heures.",
+    "loading": "Chargement des vidéos…",
+    "langFilter": "Langue des vidéos",
+    "lang": "{l, select, fr {En français} en {En anglais} es {En espagnol} other {Toutes}}",
+    "latest": "Dernières sorties",
+    "popular": "Les plus vues ce mois-ci",
+    "popularHint": "Parmi les vidéos publiées ces 30 derniers jours.",
+    "builds": "Les builds en vidéo",
+    "buildsHint": "Choisis un build, regarde la vidéo, puis suis les étapes.",
+    "allBuilds": "Tous les builds",
+    "views": "{n} vues",
+    "none": "Pas de nouvelle vidéo dans cette langue pour l'instant.",
+    "youtubeDown": "YouTube ne répond pas pour l'instant. Reviens dans quelques minutes.",
+    "play": "Lire la vidéo"
   }
 }

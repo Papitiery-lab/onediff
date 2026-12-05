@@ -27,6 +27,7 @@ export const AOE4_NAV: GameNav = {
         { href: "/aoe4/builds", label: "builds" },
         { href: "/aoe4/encyclopedie", label: "encyclopedia" },
         { href: "/aoe4/outils", label: "tools" },
+        { href: "/aoe4/videos", label: "videos" },
       ],
     },
     { label: "esport", href: "/aoe4/esport" },
