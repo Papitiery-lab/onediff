@@ -18,10 +18,11 @@ import { emailConfigured, sendSignInLink } from "@/core/auth/email";
 import { getDb, hasDatabase } from "@/core/db";
 import { parseProfileIds } from "@/games/aoe4/aoe4world/accounts";
 import { getPlayer } from "@/games/aoe4/aoe4world/client";
+import { isPlatformId, platform } from "@/core/account/platforms";
 
 const back = (to: string | null | undefined, fallback: string) => (to && to.startsWith("/") && !to.startsWith("//") ? to : fallback);
 
-/** Adds an aoe4world profile by link or id: one of mine (Xbox, PlayStation…, "non vérifié") or a favorite. */
+/** Adds an aoe4world profile by link or id: one of mine (Xbox by default, "non vérifié") or a favorite. */
 export async function addManualAccount(form: FormData) {
   const [id] = parseProfileIds([String(form.get("profil") ?? "")]);
   const kind = form.get("type") === "favori" ? "favorite" : "mine";
@@ -31,7 +32,17 @@ export async function addManualAccount(form: FormData) {
   if (hasDatabase()) {
     const c = await currentUser();
     if (!c) redirect("/compte?erreur=connexion");
-    await saveGameAccount(c.db, c.user.id, { game: "aoe4", profileId: player.profile_id, kind, name: player.name, steamId: null, avatar: player.avatars?.small ?? null });
+    const chosen = form.get("plateforme");
+    await saveGameAccount(c.db, c.user.id, {
+      game: "aoe4",
+      profileId: player.profile_id,
+      kind,
+      name: player.name,
+      steamId: null,
+      avatar: player.avatars?.small ?? null,
+      // Own accounts added by hand are Xbox unless the player says otherwise; favorites have no platform.
+      platform: kind === "mine" ? (isPlatformId(chosen) && platform(chosen)?.games.includes("aoe4") ? chosen : "xbox") : null,
+    });
     redirect(back(String(form.get("retour") ?? ""), `/compte?ajout=${kind === "favorite" ? "favori" : "manuel"}`));
   }
   await writeSession(addManual(await readSession(), { profileId: player.profile_id, name: player.name }));

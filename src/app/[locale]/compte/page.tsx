@@ -32,6 +32,7 @@ async function accountNotice(sp: Search): Promise<{ ok: boolean; text: string } 
 
 function SteamButton({ label }: { label: string }) {
   return (
+    // eslint-disable-next-line @next/next/no-html-link-for-pages -- route handler that redirects to the provider
     <a
       href="/connexion/steam"
       className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand px-4 text-sm font-medium text-on-brand btn-press"

@@ -124,7 +124,14 @@
       "erreur:connexion": "Connecte-toi d'abord.",
       "erreur:profil": "Profil aoe4world introuvable. Colle le lien de ton profil ou son numéro."
     },
-    "removed": "{name} retiré"
+    "removed": "{name} retiré",
+    "verifiedBy": "Vérifié par {platform}",
+    "unverifiedOn": "{platform}, non vérifié",
+    "platforms": "Plateformes",
+    "platformSoon": "Bientôt",
+    "platformLinked": "Relié",
+    "platformLink": "Relier",
+    "platformManual": "Ajouter mon profil"
   },
   "HomeSearch": {
     "placeholder": "Un pseudo, dans tous les jeux",

@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import type { Db } from "@/core/db";
+import type { PlatformId } from "./platforms";
 
 export type Provider = "discord" | "steam" | "email";
 export type Kind = "mine" | "favorite";
@@ -13,7 +14,11 @@ export type GameAccount = {
   steamId: string | null;
   avatar: string | null;
   verified: boolean;
+  /** Where the account lives (steam, xbox…), null when unknown (favorites). */
+  platform: PlatformId | null;
 };
+/** An account on a platform that is not an aoe4world profile (a Riot ID, a BattleTag…). */
+export type PlatformAccount = { platform: PlatformId; externalId: string; label: string; verified: boolean };
 
 export const SESSION_DAYS = 90;
 const EMAIL_TOKEN_MINUTES = 15;
@@ -92,7 +97,16 @@ export async function unlinkIdentity(db: Db, userId: string, provider: Provider,
   return rows.length > 0;
 }
 
-type Row = { game: string; profile_id: string | number; kind: Kind; name: string; steam_id: string | null; avatar: string | null; verified: boolean };
+type Row = {
+  game: string;
+  profile_id: string | number;
+  kind: Kind;
+  name: string;
+  steam_id: string | null;
+  avatar: string | null;
+  verified: boolean;
+  platform: PlatformId | null;
+};
 const toAccount = (r: Row): GameAccount => ({
   game: r.game,
   profileId: Number(r.profile_id),
@@ -101,11 +115,12 @@ const toAccount = (r: Row): GameAccount => ({
   steamId: r.steam_id,
   avatar: r.avatar,
   verified: r.verified,
+  platform: r.platform,
 });
 
 export async function gameAccounts(db: Db, userId: string): Promise<GameAccount[]> {
   const rows = await db.query<Row>(
-    `SELECT game, profile_id, kind, name, steam_id, avatar, verified FROM game_accounts WHERE user_id = $1
+    `SELECT game, profile_id, kind, name, steam_id, avatar, verified, platform FROM game_accounts WHERE user_id = $1
      ORDER BY kind DESC, verified DESC, added_at`,
     [userId],
   );
@@ -113,17 +128,23 @@ export async function gameAccounts(db: Db, userId: string): Promise<GameAccount[
 }
 
 /** Adds or updates a game account. A verified "mine" is never downgraded by a later favorite. */
-export async function saveGameAccount(db: Db, userId: string, a: Omit<GameAccount, "verified"> & { verified?: boolean }): Promise<void> {
+export async function saveGameAccount(
+  db: Db,
+  userId: string,
+  a: Omit<GameAccount, "verified" | "platform"> & { verified?: boolean; platform?: PlatformId | null },
+): Promise<void> {
   await db.query(
-    `INSERT INTO game_accounts (user_id, game, profile_id, kind, name, steam_id, avatar, verified)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+    `INSERT INTO game_accounts (user_id, game, profile_id, kind, name, steam_id, avatar, verified, platform)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
      ON CONFLICT (user_id, game, profile_id) DO UPDATE SET
        kind = CASE WHEN game_accounts.kind = 'mine' AND game_accounts.verified THEN 'mine' ELSE EXCLUDED.kind END,
        name = EXCLUDED.name,
        steam_id = COALESCE(EXCLUDED.steam_id, game_accounts.steam_id),
        avatar = COALESCE(EXCLUDED.avatar, game_accounts.avatar),
-       verified = game_accounts.verified OR EXCLUDED.verified`,
-    [userId, a.game, a.profileId, a.kind, a.name.slice(0, 60), a.steamId, a.avatar, a.verified ?? false],
+       verified = game_accounts.verified OR EXCLUDED.verified,
+       platform = CASE WHEN game_accounts.verified THEN game_accounts.platform
+                       ELSE COALESCE(EXCLUDED.platform, game_accounts.platform) END`,
+    [userId, a.game, a.profileId, a.kind, a.name.slice(0, 60), a.steamId, a.avatar, a.verified ?? false, a.platform ?? null],
   );
 }
 
@@ -138,6 +159,29 @@ export async function setKind(db: Db, userId: string, game: string, profileId: n
     profileId,
     kind,
   ]);
+}
+
+export async function platformAccounts(db: Db, userId: string): Promise<PlatformAccount[]> {
+  return db.query<PlatformAccount>(
+    `SELECT platform, external_id AS "externalId", label, verified FROM platform_accounts WHERE user_id = $1
+     ORDER BY verified DESC, added_at`,
+    [userId],
+  );
+}
+
+/** Adds or renames a platform account. Once verified, it stays verified. */
+export async function savePlatformAccount(db: Db, userId: string, a: PlatformAccount): Promise<void> {
+  await db.query(
+    `INSERT INTO platform_accounts (user_id, platform, external_id, label, verified) VALUES ($1, $2, $3, $4, $5)
+     ON CONFLICT (user_id, platform, external_id) DO UPDATE SET
+       label = EXCLUDED.label,
+       verified = platform_accounts.verified OR EXCLUDED.verified`,
+    [userId, a.platform, a.externalId, a.label.slice(0, 60), a.verified],
+  );
+}
+
+export async function removePlatformAccount(db: Db, userId: string, platform: PlatformId, externalId: string): Promise<void> {
+  await db.query(`DELETE FROM platform_accounts WHERE user_id = $1 AND platform = $2 AND external_id = $3`, [userId, platform, externalId]);
 }
 
 /** A one-time sign-in link token, valid 15 minutes. `linkTo` adds the e-mail to an existing account. */
