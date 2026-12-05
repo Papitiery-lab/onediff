@@ -30,13 +30,13 @@ export const AOE4_NAV: GameNav = {
     {
       label: "Moi",
       href: "/aoe4/progression",
-      also: ["/aoe4/joueurs"],
+      also: ["/aoe4/joueurs", "/aoe4/historique", "/aoe4/recherche"],
       links: [
         { href: "/aoe4/partie-en-cours", label: "Partie en cours" },
+        { href: "/aoe4/moi/parties", label: "Mes parties" },
+        { href: "/aoe4/moi/statistiques", label: "Statistiques" },
         { href: "/aoe4/progression", label: "Progression" },
-        { href: "/aoe4/historique", label: "Historique Elo" },
-        { href: "/aoe4/comptes", label: "Comptes" },
-        { href: "/aoe4/recherche", label: "Chercher un joueur" },
+        { href: "/aoe4/comptes", label: "Mes comptes" },
       ],
     },
   ],

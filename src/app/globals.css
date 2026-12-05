@@ -92,7 +92,7 @@
   --destructive: #c0261b;
   --border: #e2c99c;
   --input: #e2c99c;
-  --ring: #ff8f1f;
+  --ring: #1f6fe0;
   --chart-1: #ff8f1f;
   --chart-2: #14c4b4;
   --chart-3: #ff2f7d;
@@ -153,7 +153,7 @@
   --destructive: #ff6a55;
   --border: #3a2416;
   --input: #2e1a0e;
-  --ring: #ff8f1f;
+  --ring: #3d8bff;
   --brand: #ff8f1f;
   --on-brand: #120904;
   --brand-text: #ff8f1f;
@@ -224,7 +224,7 @@
   }
   /* Mandarin focus ring. */
   :focus-visible {
-    outline: 2px solid #ff8f1f;
+    outline: 2px solid var(--info);
     outline-offset: 2px;
   }
 }
@@ -295,22 +295,22 @@ h1.h1-sm {
   font-size: clamp(1.5rem, 1rem + 1.4vw, 2rem);
 }
 
-/* Home page: a chocolate glow top left, a night-blue one bottom right (peach and light blue by day). */
-.home-halo {
+/* Every page: a chocolate glow top left, a night-blue one bottom right (peach and light blue by day). */
+.site-halo {
   background:
     radial-gradient(120% 80% at 100% 100%, #dbe7ff 0%, transparent 60%),
     radial-gradient(90% 70% at 0% 0%, #ffe2c2 0%, transparent 60%),
     #f7efe0;
 }
-.dark .home-halo {
+.dark .site-halo {
   background:
     radial-gradient(120% 80% at 100% 100%, #0c1a33 0%, transparent 60%),
     radial-gradient(90% 70% at 0% 0%, #2a1408 0%, transparent 60%),
     #100b0c;
 }
-body:has(.home-halo) .site-header {
+body:has([data-home]) .site-header {
   display: none;
 }
-body:has(.home-halo) .home-bar {
+body:has([data-home]) .home-bar {
   display: flex;
 }

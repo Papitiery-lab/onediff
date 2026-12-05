@@ -9,11 +9,12 @@
     "footerAbout": "1DIFF is a non-commercial, open source site.",
     "footerMicrosoft": "Age of Empires IV © Microsoft Corporation. 1DIFF was created under Microsoft's Game Content Usage Rules using assets from Age of Empires IV, and it is not endorsed by or affiliated with Microsoft.",
     "footerRiot": "1DIFF isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.",
-    "sources": "Sources",
+    "sources": "Sources and notices",
     "sourceAoe4world": "Games, leaderboards and game data: <link>aoe4world</link>.",
     "sourceAoe4guides": "Build orders: <link>aoe4guides.com</link>, written by the community.",
     "sourceDataDragon": "LoL champions, items and runes: <link>Data Dragon</link>.",
-    "sourceLiquipedia": "Esports: <link>Liquipedia</link> and its contributors, <license>CC BY-SA 3.0</license>."
+    "sourceLiquipedia": "Esports: <link>Liquipedia</link> and its contributors, <license>CC BY-SA 3.0</license>.",
+    "sourceVisuals": "Home page visuals: Steam (Age of Empires IV, Microsoft) and Data Dragon (Riot Games)."
   },
   "LanguageSwitcher": {
     "label": "Lire 1DIFF en français",

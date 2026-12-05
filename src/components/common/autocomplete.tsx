@@ -127,7 +127,7 @@ export function Autocomplete({
         aria-controls={id}
         aria-activedescendant={shown && active >= 0 ? `${id}-${active}` : undefined}
         autoComplete="off"
-        className={cn("w-full", inputClassName)}
+        className={cn("w-full focus:border-info", inputClassName)}
       />
       {shown && (
         <ul

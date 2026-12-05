@@ -1,0 +1,17 @@
+import { redirect } from "next/navigation";
+import { Suspense } from "react";
+import { myProfiles } from "@/games/aoe4/my-profiles";
+
+async function Go(): Promise<null> {
+  const [id] = await myProfiles();
+  redirect(id ? `/aoe4/joueurs/${id}` : "/compte");
+}
+
+/** "Moi" tab: opens the signed-in player's own parties page, or the account page to link one. */
+export default function MyGames() {
+  return (
+    <Suspense fallback={<p className="text-muted-foreground">Chargement…</p>}>
+      <Go />
+    </Suspense>
+  );
+}
