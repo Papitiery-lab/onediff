@@ -28,10 +28,10 @@ describe("insights on a real 2v2", () => {
     expect(ts).toEqual([...ts].sort((a, b) => a - b));
   });
 
-  it("counts missing villagers against one every 20 s", () => {
+  it("counts missing villagers against one town center that never stops", () => {
     const m = missingVillagers(byName("Papitiery"));
-    expect(m.count).toBeGreaterThanOrEqual(0);
-    expect(m.until).toBeLessThanOrEqual(720);
+    expect(m.count).toBeGreaterThan(0);
+    expect(m.at).toBeLessThanOrEqual(s.duration);
   });
 
   it("finds leaders and sums the team duel", () => {
