@@ -1,11 +1,15 @@
 import { Link } from "@/i18n/navigation";
 import { Autocomplete } from "@/components/common/autocomplete";
 import { Suspense } from "react";
-import { getChampions, isRole, ROLES, type Role } from "@/games/lol/data/ddragon";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getChampions, isRole, ROLES, type Lang, type Role } from "@/games/lol/data/ddragon";
 import { PatchNote } from "@/games/lol/components/patch-note";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 
-export const metadata = { title: "Champions de League of Legends" };
+export async function generateMetadata() {
+  const t = await getTranslations("Lol");
+  return { title: t("championsTitle") };
+}
 
 type Search = { role?: string; q?: string };
 const PATH = "/lol/champions";
@@ -15,7 +19,9 @@ async function List({ searchParams }: { searchParams: Promise<Search> }) {
   const role: Role | undefined = isRole(sp.role) ? sp.role : undefined;
   const q = sp.q?.trim() || undefined;
   const needle = q?.toLowerCase();
-  const all = await getChampions();
+  const lang = (await getLocale()) as Lang;
+  const t = await getTranslations("Lol");
+  const all = await getChampions(lang);
   const list = all.filter(
     (c) => (!role || c.roles.includes(role)) && (!needle || `${c.name} ${c.id} ${c.title}`.toLowerCase().includes(needle)),
   );
@@ -23,11 +29,11 @@ async function List({ searchParams }: { searchParams: Promise<Search> }) {
   return (
     <>
       <FilterLinks
-        label="Rôle"
+        label={t("role")}
         current={role ?? "tous"}
         items={[
-          { value: "tous", label: "Tous", href: withParams(PATH, { q }, {}) },
-          ...(Object.keys(ROLES) as Role[]).map((r) => ({ value: r, label: ROLES[r], href: withParams(PATH, { q }, { role: r }) })),
+          { value: "tous", label: t("all"), href: withParams(PATH, { q }, {}) },
+          ...(Object.keys(ROLES) as Role[]).map((r) => ({ value: r, label: t(`roles.${r}`), href: withParams(PATH, { q }, { role: r }) })),
         ]}
       />
       <form action={PATH} className="flex flex-wrap items-center gap-2" role="search">
@@ -35,16 +41,15 @@ async function List({ searchParams }: { searchParams: Promise<Search> }) {
         <Autocomplete
           source="champions"
           defaultValue={q}
-          label="Chercher un champion"
-          placeholder="Chercher un champion"
+          label={t("searchChampion")}
+          placeholder={t("searchChampion")}
           className="min-w-0 flex-1 sm:max-w-xs"
           inputClassName="h-10 rounded-md border border-border bg-card px-3 text-base sm:text-sm"
         />
-        <button className="h-10 rounded-md border border-border px-4 text-sm hover:bg-muted">Chercher</button>
+        <button className="h-10 rounded-md border border-border px-4 text-sm hover:bg-muted">{t("search")}</button>
       </form>
       <p className="text-sm text-muted-foreground">
-        {list.length} champion{list.length > 1 ? "s" : ""}
-        {role ? ` ${ROLES[role].toLowerCase()}` : ""}.
+        {t("championCount", { count: list.length, role: role ? t(`roles.${role}`) : "none" })}
       </p>
       <ul className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-7">
         {list.map((c) => (
@@ -64,16 +69,17 @@ async function List({ searchParams }: { searchParams: Promise<Search> }) {
   );
 }
 
-export default function ChampionsPage({ searchParams }: PageProps<"/[locale]/lol/champions">) {
+export default async function ChampionsPage({ searchParams }: PageProps<"/[locale]/lol/champions">) {
+  const t = await getTranslations("Lol");
   return (
     <section className="space-y-5">
       <header className="space-y-1">
-        <h1 className="text-4xl font-semibold tracking-tight">Champions</h1>
+        <h1 className="text-4xl font-semibold tracking-tight">{t("champions")}</h1>
         <Suspense fallback={null}>
           <PatchNote />
         </Suspense>
       </header>
-      <Suspense fallback={<p className="text-muted-foreground">Chargement…</p>}>
+      <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
         <List searchParams={searchParams as Promise<Search>} />
       </Suspense>
     </section>

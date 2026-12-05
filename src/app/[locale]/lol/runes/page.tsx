@@ -1,8 +1,12 @@
 import { Suspense } from "react";
-import { getRunes, type Rune } from "@/games/lol/data/ddragon";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getRunes, type Lang, type Rune } from "@/games/lol/data/ddragon";
 import { PatchNote } from "@/games/lol/components/patch-note";
 
-export const metadata = { title: "Runes de League of Legends" };
+export async function generateMetadata() {
+  const t = await getTranslations("Lol");
+  return { title: t("runesTitle") };
+}
 
 function RuneLine({ r, big = false }: { r: Rune; big?: boolean }) {
   return (
@@ -22,10 +26,12 @@ function RuneLine({ r, big = false }: { r: Rune; big?: boolean }) {
 }
 
 async function Paths() {
-  const paths = await getRunes();
+  const lang = (await getLocale()) as Lang;
+  const t = await getTranslations("Lol");
+  const paths = await getRunes(lang);
   return (
     <>
-      <nav aria-label="Voies" className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1">
+      <nav aria-label={t("paths")} className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1">
         {paths.map((p) => (
           <a key={p.id} href={`#${p.key}`} className="flex shrink-0 items-center gap-2 border border-transparent px-3 py-2 text-sm text-muted-foreground hover:text-foreground">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -43,7 +49,7 @@ async function Paths() {
           </h2>
           <div className="grid gap-6 lg:grid-cols-2">
             <div>
-              <h3 className="text-sm font-medium text-muted-foreground">Runes clés</h3>
+              <h3 className="text-sm font-medium text-muted-foreground">{t("keystones")}</h3>
               <ul className="divide-y divide-border">
                 {p.keystones.map((r) => (
                   <RuneLine key={r.id} r={r} big />
@@ -53,7 +59,7 @@ async function Paths() {
             <div className="space-y-4">
               {p.rows.map((row, i) => (
                 <div key={i}>
-                  <h3 className="text-sm font-medium text-muted-foreground">Ligne {i + 1}</h3>
+                  <h3 className="text-sm font-medium text-muted-foreground">{t("row", { n: i + 1 })}</h3>
                   <ul className="divide-y divide-border">
                     {row.map((r) => (
                       <RuneLine key={r.id} r={r} />
@@ -69,16 +75,17 @@ async function Paths() {
   );
 }
 
-export default function RunesPage() {
+export default async function RunesPage() {
+  const t = await getTranslations("Lol");
   return (
     <div className="space-y-8">
       <header className="space-y-1">
-        <h1 className="text-4xl font-semibold tracking-tight">Runes</h1>
+        <h1 className="text-4xl font-semibold tracking-tight">{t("runes")}</h1>
         <Suspense fallback={null}>
           <PatchNote />
         </Suspense>
       </header>
-      <Suspense fallback={<p className="text-muted-foreground">Chargement…</p>}>
+      <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
         <Paths />
       </Suspense>
     </div>
