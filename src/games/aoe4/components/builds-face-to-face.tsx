@@ -25,7 +25,7 @@ function StepTile({ step }: { step: FaceStep }) {
   const title = `${step.label} · ${KIND[step.type] ?? step.type} · ${clock(step.at)}`;
   if (step.type === "Age")
     return (
-      <span title={title} className="inline-flex h-9 items-center gap-1 border border-brand bg-brand px-2 font-pixel text-xs text-on-brand">
+      <span title={title} className="rounded-lg inline-flex h-9 items-center gap-1 border border-brand bg-brand px-2 font-pixel text-xs text-on-brand">
         {ROMAN[step.label] ?? "Âge"} <span className="sr-only">{title}</span>
       </span>
     );
@@ -70,7 +70,7 @@ export function BuildsFaceToFace({ players }: { players: FacePlayer[] }) {
   }
 
   const chip = (active: boolean) =>
-    `h-8 border px-3 text-sm ${active ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted"}`;
+    `h-8 rounded-lg border px-3 text-sm ${active ? "border-info bg-info/15 text-foreground" : "border-border hover:bg-muted"}`;
 
   return (
     <div className="space-y-3">

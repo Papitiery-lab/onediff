@@ -51,7 +51,7 @@ function Army({ army, alive, hp, side, shooting, hit, offset }: {
   const icons = Math.ceil(army.count / per);
   const dead = (army.count - alive) / per;
   const total = army.count * army.hitpoints;
-  const accent = side === "a" ? "bg-brand" : "bg-teal";
+  const accent = side === "a" ? "bg-brand" : "bg-info";
   return (
     <div className={cn("flex min-w-0 flex-1 flex-col gap-3", side === "b" && "items-end text-right")}>
       <div className="w-full space-y-1.5">
@@ -78,7 +78,7 @@ function Army({ army, alive, hp, side, shooting, hit, offset }: {
               key={i}
               className={cn(
                 "relative aspect-square overflow-hidden border transition-[opacity,filter,transform] duration-300",
-                side === "a" ? "border-brand/50 bg-brand/25" : "border-teal/50 bg-teal/25",
+                side === "a" ? "border-brand/50 bg-brand/25" : "border-info/50 bg-info/25",
                 isDead && "scale-90 border-transparent opacity-20 grayscale",
                 isFront && hit && "fight-hit border-danger",
               )}

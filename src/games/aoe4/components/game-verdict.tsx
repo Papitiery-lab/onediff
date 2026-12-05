@@ -14,7 +14,7 @@ const TONE: Record<Tone, string> = {
 /** "What made the difference", one line per age, then the opponents' mistakes to use next time. */
 export function VerdictView({ verdict }: { verdict: GameVerdict }) {
   return (
-    <div className="shadow-stack mr-3 mb-3 border-2 border-foreground bg-card px-5 pb-4 sm:px-6">
+    <div className="shadow-stack mr-3 mb-3 rounded-xl border border-border bg-card px-5 pb-4 sm:px-6">
       {verdict.ages.map((a) => (
         <div
           key={a.age}
@@ -29,7 +29,7 @@ export function VerdictView({ verdict }: { verdict: GameVerdict }) {
         <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3.5">
           <span className="text-sm text-muted-foreground">À exploiter la prochaine fois</span>
           {verdict.exploit.map((e) => (
-            <span key={e} className="inline-flex h-6 items-center border border-teal px-2 text-xs">
+            <span key={e} className="inline-flex h-6 items-center rounded-md border border-teal/60 px-2 text-xs">
               {e}
             </span>
           ))}

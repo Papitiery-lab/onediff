@@ -36,7 +36,7 @@ export function GameRail() {
             className={cn(
               "grid size-11 place-items-center rounded-xl font-mono text-xs font-semibold transition-[box-shadow,opacity]",
               g.color,
-              active ? "shadow-[3px_3px_0_#c8401c] ring-2 ring-brand" : "opacity-70 hover:opacity-100",
+              active ? "shadow-[0_0_18px_rgb(255_143_31/0.45)] ring-2 ring-brand" : "opacity-70 hover:opacity-100",
             )}
           >
             {g.short}

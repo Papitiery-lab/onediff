@@ -62,7 +62,7 @@ async function List({ kind, searchParams }: { kind: Kind; searchParams: Promise<
           className="min-w-0 flex-1 sm:max-w-xs"
           inputClassName="h-10 rounded-xl border border-border bg-card px-3 text-base sm:text-sm"
         />
-        <button className="h-10 border border-border px-4 text-sm hover:bg-muted">Filtrer</button>
+        <button className="rounded-lg h-10 border border-border px-4 text-sm hover:bg-muted">Filtrer</button>
         <span className="text-sm text-muted-foreground">
           {shown.length} {KINDS[kind].label.toLowerCase()}
           {civ ? ` pour ${civLabel(DATA_CIVS[civ])}` : ""}

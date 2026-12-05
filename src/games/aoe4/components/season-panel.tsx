@@ -48,7 +48,7 @@ function LadderCard({ label, m, season }: { label: string; m?: ModeStats; season
   const best = bestPast(m);
   const ranked = !!m && m.games_count > 0 && !!m.rank_level && m.rank_level !== "unranked";
   return (
-    <div className="flex items-center gap-5 border-2 border-foreground bg-card p-4 shadow-[4px_4px_0_var(--mustard),8px_8px_0_var(--shadow-hard)] sm:p-5">
+    <div className="flex items-center gap-5 rounded-xl border border-border bg-card p-4 shadow-stack sm:p-5">
       <RankBadge level={ranked ? m!.rank_level : "unranked"} size={88} label={false} />
       <div className="min-w-0 space-y-1">
         <p className="font-pixel text-[11px] uppercase text-muted-foreground">

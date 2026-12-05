@@ -10,6 +10,8 @@ import { CivFlag } from "@/games/aoe4/components/civ-flag";
 import { SourceCredit } from "@/games/aoe4/components/rich-text";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { LocalCombobox } from "@/components/common/local-combobox";
+import { getTranslations } from "next-intl/server";
 
 export const metadata = { title: "Builds Age of Empires IV" };
 
@@ -74,15 +76,29 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
   const civs = (Object.keys(CIVS) as CivCode[]).sort((a, b) => CIVS[a].label.localeCompare(CIVS[b].label, "fr"));
   const [visible, rest] = [builds.slice(0, VISIBLE), builds.slice(VISIBLE)];
 
+  const t = await getTranslations("Aoe4Builds");
   return (
     <>
+      <LocalCombobox
+        label={t("searchLabel")}
+        placeholder={t("searchPlaceholder")}
+        options={all.map((b) => ({
+          value: b.id,
+          label: b.title.replace(/\s+/g, " ").trim(),
+          aliases: b.author ? [b.author] : [],
+          detail: [civCodeLabel(b.civ), b.author].filter(Boolean).join(" · "),
+          href: `/aoe4/builds/${b.id}`,
+        }))}
+        className="max-w-xl"
+        inputClassName="h-11 rounded-xl border border-border bg-card px-4 text-base sm:text-sm"
+      />
       <nav aria-label="Civilisation" className="flex flex-wrap items-center gap-1.5">
         <Link
           href={href(undefined, styles)}
           aria-current={!civ ? "page" : undefined}
           className={cn(
-            "flex h-9 items-center border px-3 text-sm transition-colors",
-            !civ ? "border-brand bg-brand/10 text-foreground" : "border-border text-muted-foreground hover:text-foreground",
+            "flex h-9 items-center rounded-lg border px-3 text-sm transition-colors",
+            !civ ? "border-info bg-info/10 text-foreground" : "border-border text-muted-foreground hover:text-foreground",
           )}
         >
           Toutes
@@ -95,8 +111,8 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
             title={CIVS[c].label}
             aria-current={civ === c ? "page" : undefined}
             className={cn(
-              "flex h-9 items-center border-2 px-1 transition-[opacity,border-color]",
-              civ === c ? "border-brand" : "border-transparent opacity-60 hover:opacity-100",
+              "flex h-9 items-center rounded-lg border-2 px-1 transition-[opacity,border-color]",
+              civ === c ? "border-info" : "border-transparent opacity-60 hover:opacity-100",
             )}
           >
             <CivFlag code={c} className="pointer-events-none h-6" />
@@ -114,8 +130,8 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
               href={href(civ, toggle(styles, s.id))}
               aria-pressed={on}
               className={cn(
-                "inline-flex h-9 items-center gap-2 border px-3 text-sm transition-colors",
-                on ? "border-foreground bg-foreground/10 text-foreground" : "border-border text-muted-foreground hover:text-foreground",
+                "inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-sm transition-colors",
+                on ? "border-info bg-info/10 text-foreground" : "border-border text-muted-foreground hover:text-foreground",
                 n === 0 && !on && "opacity-50",
               )}
             >

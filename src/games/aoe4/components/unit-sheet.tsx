@@ -52,7 +52,7 @@ const PROPERTY: Record<string, string> = { meleeAttack: "", rangedAttack: "", si
 function WeaponBlock({ w }: { w: FullWeapon }) {
   const bonuses = (w.modifiers ?? []).filter((m) => m.effect === "change" && m.value > 0 && m.property in PROPERTY);
   return (
-    <div className="border border-border p-3">
+    <div className="rounded-xl border border-border p-3">
       <div className="flex items-baseline justify-between gap-2">
         <span className="font-medium">{WEAPON[w.type] ?? w.type}</span>
         <span className="text-xs text-muted-foreground" lang="en">
@@ -68,7 +68,7 @@ function WeaponBlock({ w }: { w: FullWeapon }) {
       {bonuses.length > 0 && (
         <ul className="mt-2 flex flex-wrap gap-1.5 text-xs">
           {bonuses.map((m, i) => (
-            <li key={i} className="border border-success/40 bg-success/10 px-1.5 py-0.5">
+            <li key={i} className="rounded-xl border border-success/40 bg-success/10 px-1.5 py-0.5">
               +{num(m.value)} contre {(m.target?.class ?? []).map(classGroupLabel).join(" ou ") || (m.target?.id ?? []).join(", ")}
             </li>
           ))}
@@ -330,7 +330,7 @@ export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: stri
               {civ ? ` · ${civLabel(DATA_CIVS[civ] ?? civ)}` : ""}
             </span>
           </p>
-          <dl className="grid grid-cols-3 gap-x-4 gap-y-3 border border-border p-3 text-sm sm:grid-cols-6">
+          <dl className="rounded-xl grid grid-cols-3 gap-x-4 gap-y-3 border border-border p-3 text-sm sm:grid-cols-6">
             <Stat label="PV" value={v.hitpoints ?? "—"} big />
             <Stat label="Armure mêlée" value={melee} big />
             <Stat label="Armure distance" value={ranged} big />

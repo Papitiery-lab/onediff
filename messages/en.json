@@ -344,7 +344,8 @@
     "stepsAria": "{label}: from {from} to {to}, peak at {peak}",
     "win": "Win",
     "loss": "Loss",
-    "peak": "PEAK {n}"
+    "peak": "PEAK {n}",
+    "liveGame": "Live game"
   },
   "Aoe4Boards": {
     "title": "Leaderboards",
@@ -380,7 +381,6 @@
     "allElo": "All Elo",
     "map": "Map",
     "allMaps": "All maps",
-    "mapGames": "{map} ({count} games)",
     "show": "Show",
     "intro": "{count} games analyzed by aoe4world, patch {patch}. Civilizations are ranked by win rate; under {min} games, they are not ranked.",
     "tierS": "53% win rate or more",
@@ -393,7 +393,8 @@
     "picked": "picked {rate}",
     "games": "{count} games",
     "tooFew": "Not enough games to rank: {list}.",
-    "loading": "Loading statistics…"
+    "loading": "Loading statistics…",
+    "mapGamesCount": "{count} games"
   },
   "Aoe4Stats": {
     "filter": "{key, select, rm_1v1 {Ranked 1v1} rm_solo {Ranked solo} rm_team {Ranked team} rm_2v2 {Ranked 2v2} rm_3v3 {Ranked 3v3} rm_4v4 {Ranked 4v4} qm_1v1 {Quick Match 1v1} qm_2v2 {Quick Match 2v2} qm_3v3 {Quick Match 3v3} qm_4v4 {Quick Match 4v4} other {{key}}}",
@@ -592,5 +593,25 @@
     "none": "No new video in this language yet.",
     "youtubeDown": "YouTube isn't answering right now. Check back in a few minutes.",
     "play": "Play the video"
+  },
+  "GameAnalysis": {
+    "tabs": {
+      "label": "Analysis sections",
+      "resume": "Summary",
+      "economie": "Economy",
+      "combats": "Fights",
+      "joueurs": "Players"
+    },
+    "scoreHow": "How is the score calculated?"
+  },
+  "HeaderSearch": {
+    "aoe4Label": "Search a civ, unit, building or tech",
+    "aoe4Placeholder": "Civ, unit, building, tech…",
+    "lolLabel": "Search a champion",
+    "lolPlaceholder": "Champion…"
+  },
+  "Aoe4Builds": {
+    "searchLabel": "Search a build or an author",
+    "searchPlaceholder": "Search a build or an author…"
   }
 }

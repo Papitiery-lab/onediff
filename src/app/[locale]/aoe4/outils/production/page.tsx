@@ -15,6 +15,7 @@ import {
 import { plan, RESOURCE_LABEL, RESOURCES, type Resource } from "@/games/aoe4/tools/production";
 import { getToolUnits, unitsFor } from "@/games/aoe4/tools/units";
 import { cn } from "@/lib/utils";
+import { LocalCombobox } from "@/components/common/local-combobox";
 
 export const metadata = { title: "Calculateur de production AoE IV" };
 
@@ -87,13 +88,13 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
       <div className="grid gap-3 sm:grid-cols-4">
         <label className="block space-y-1">
           <Label>Civilisation</Label>
-          <select name="civ" defaultValue={civ} className={field}>
-            {CIVS.map((c) => (
-              <option key={c} value={c}>
-                {civLabel(DATA_CIVS[c])}
-              </option>
-            ))}
-          </select>
+          <LocalCombobox
+            name="civ"
+            defaultValue={civ}
+            label="Civilisation"
+            options={CIVS.map((c) => ({ value: c, label: civLabel(DATA_CIVS[c]) }))}
+            inputClassName={field}
+          />
         </label>
         <label className="block space-y-1">
           <Label>Âge</Label>
@@ -150,7 +151,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {shown.map((r) => (
-          <div key={r} className="border border-border p-3">
+          <div key={r} className="rounded-xl border border-border p-3">
             <p className={cn("text-xs font-medium tracking-wide uppercase", RES_COLOR[r])}>{RESOURCE_LABEL[r]}</p>
             <p className="mt-1 text-2xl font-semibold tabular-nums">
               {dec(rates[r].perMinute)}
@@ -192,7 +193,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
             ))}
           </div>
           {p.rows.length > 0 && (
-            <div className="space-y-3 border border-foreground/20 p-4 shadow-stack">
+            <div className="space-y-3 rounded-xl border border-border bg-card/60 p-4 shadow-stack">
               <p className="text-sm text-muted-foreground">Villageois nécessaires</p>
               <p className="text-4xl font-semibold tabular-nums">{p.totalVillagers}</p>
               <ul className="space-y-2">
@@ -227,7 +228,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
             ))}
           </div>
           {hasVillagers && (
-            <div className="space-y-3 border border-border p-4">
+            <div className="rounded-xl space-y-3 border border-border p-4">
               <p className="text-sm text-muted-foreground">Revenu par minute</p>
               <p className="flex flex-wrap gap-x-5 gap-y-1 tabular-nums">
                 {shown

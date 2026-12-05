@@ -33,7 +33,7 @@ async function Paths() {
     <>
       <nav aria-label={t("paths")} className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1">
         {paths.map((p) => (
-          <a key={p.id} href={`#${p.key}`} className="flex shrink-0 items-center gap-2 border border-transparent px-3 py-2 text-sm text-muted-foreground hover:text-foreground">
+          <a key={p.id} href={`#${p.key}`} className="rounded-lg flex shrink-0 items-center gap-2 border border-transparent px-3 py-2 text-sm text-muted-foreground hover:text-foreground">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={p.icon} alt="" width={20} height={20} className="size-5" />
             {p.name}

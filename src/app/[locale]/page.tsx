@@ -43,14 +43,14 @@ function Tile({ g }: { g: Game }) {
           src={g.art.src}
           alt=""
           fill
-          sizes="(min-width: 1024px) 390px, (min-width: 640px) 50vw, 100vw"
+          sizes="(min-width: 1024px) 390px, 50vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
           style={{ objectPosition: g.art.position }}
         />
       ) : (
         <>
           <span aria-hidden className="absolute inset-0" style={{ background: `radial-gradient(circle at 85% 0%, ${g.glow}88, transparent 65%)` }} />
-          <span aria-hidden className="absolute top-1.5 right-5 text-8xl font-extrabold tracking-tighter opacity-15">
+          <span aria-hidden className="absolute top-1.5 right-3 text-5xl font-extrabold sm:right-5 sm:text-8xl tracking-tighter opacity-15">
             {g.mark}
           </span>
         </>
@@ -58,17 +58,17 @@ function Tile({ g }: { g: Game }) {
       <span aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent from-40% to-[#0a080e]/90" />
       <span
         className={cn(
-          "absolute top-4 left-4 rounded-full px-2.5 py-1 text-[11px] font-extrabold",
+          "absolute top-3 left-3 rounded-full px-2 py-0.5 text-[10px] font-extrabold sm:top-4 sm:left-4 sm:px-2.5 sm:py-1 sm:text-[11px]",
           g.href ? "bg-brand text-on-brand" : "bg-[#0a080e]/70 text-[#c9b498]",
         )}
       >
         {g.href ? t("open") : t("soon")}
       </span>
-      <span className="relative text-[26px] font-bold tracking-tight">{g.name}</span>
+      <span className="relative text-base leading-tight font-bold tracking-tight sm:text-[26px]">{g.name}</span>
     </>
   );
   const cls =
-    "group relative flex h-[260px] flex-col justify-end overflow-hidden rounded-2xl border border-info/25 bg-[#111522] p-[22px] text-[#f7e8c8]";
+    "group relative flex h-[150px] flex-col justify-end overflow-hidden rounded-2xl border border-info/25 bg-[#111522] p-3.5 text-[#f7e8c8] sm:h-[260px] sm:p-[22px]";
   return g.href ? (
     <Link
       href={g.href}
@@ -102,7 +102,7 @@ export default async function Home() {
         </div>
       </div>
 
-      <section aria-label={t("games")} className="relative left-1/2 mt-24 grid w-[min(1180px,94vw)] -translate-x-1/2 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section aria-label={t("games")} className="relative left-1/2 mt-24 grid w-[min(1180px,94vw)] -translate-x-1/2 grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
         {GAMES.map((g) => (
           <Tile key={g.name} g={g} />
         ))}

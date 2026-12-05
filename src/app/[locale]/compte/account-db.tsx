@@ -14,12 +14,12 @@ import { addManualAccount, removeLinkedAccount, removeSignInMethod, sendEmailLin
 
 function SignInButtons({ linking }: { linking: boolean }) {
   const t = useTranslations("Account");
-  const cls = "inline-flex h-10 items-center gap-2 border-2 border-foreground bg-card px-4 text-sm font-medium hover:bg-muted";
+  const cls = "inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-card px-4 text-sm font-medium hover:border-info hover:bg-muted";
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap gap-3">
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- route handler that redirects to the provider */}
-        <a href="/connexion/steam" className={linking ? cls : "inline-flex h-10 items-center bg-brand px-4 text-sm font-medium text-on-brand btn-press"}>
+        <a href="/connexion/steam" className={linking ? cls : "inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-medium text-on-brand btn-press"}>
           {linking ? t("linkSteam") : t("continueSteam")}
         </a>
         {discordConfigured() && (
@@ -97,7 +97,7 @@ function AddProfile({ type, placeholder }: { type: "mien" | "favori"; placeholde
         className="min-w-0 flex-1"
         inputClassName="h-10 rounded-xl border border-border bg-card px-3 text-base sm:text-sm"
       />
-      <button className="h-10 border border-border px-4 text-sm hover:bg-muted">{t("add")}</button>
+      <button className="h-10 rounded-lg border border-border px-4 text-sm hover:border-info hover:bg-muted">{t("add")}</button>
     </form>
   );
 }
