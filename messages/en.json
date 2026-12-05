@@ -1,0 +1,34 @@
+{
+  "Metadata": {
+    "description": "Player profiles, game analysis, patch notes, tier lists and esports. No ads."
+  },
+  "Layout": {
+    "home": "1DIFF, home",
+    "searchLabel": "Search for a civ, a unit, a building or a tech",
+    "searchPlaceholder": "Civ, unit, building, tech…",
+    "footerAbout": "1DIFF is a non-commercial, open source site.",
+    "footerMicrosoft": "Age of Empires IV © Microsoft Corporation. 1DIFF was created under Microsoft's Game Content Usage Rules using assets from Age of Empires IV, and it is not endorsed by or affiliated with Microsoft.",
+    "footerRiot": "1DIFF isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.",
+    "sources": "Sources and notices",
+    "sourceAoe4world": "Games, leaderboards and game data: <link>aoe4world</link>.",
+    "sourceAoe4guides": "Build orders: <link>aoe4guides.com</link>, written by the community.",
+    "sourceDataDragon": "LoL champions, items and runes: <link>Data Dragon</link>.",
+    "sourceLiquipedia": "Esports: <link>Liquipedia</link> and its contributors, <license>CC BY-SA 3.0</license>.",
+    "sourceVisuals": "Home page visuals: Steam (Age of Empires IV, Microsoft) and Data Dragon (Riot Games)."
+  },
+  "LanguageSwitcher": {
+    "label": "Lire 1DIFF en français",
+    "short": "FR"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "heading": "This page doesn't exist.",
+    "body": "The link may be old, or the address may have a typo.",
+    "back": "Back to home"
+  },
+  "Error": {
+    "heading": "Something broke.",
+    "body": "Most of the time, aoe4world or aoe4guides took too long to answer. Try again in a moment.",
+    "retry": "Try again"
+  }
+}

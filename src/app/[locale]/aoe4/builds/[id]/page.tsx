@@ -1,0 +1,196 @@
+import { Link } from "@/i18n/navigation";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { ExternalLink } from "lucide-react";
+import { buildUrl, getBuild, type Aoe4GuidesError } from "@/games/aoe4/aoe4guides/client";
+import { AGES, civCodeLabel, mapLabel } from "@/games/aoe4/aoe4guides/civs";
+import { buildStyle, styleOf } from "@/games/aoe4/aoe4guides/styles";
+import { CivFlag } from "@/games/aoe4/components/civ-flag";
+import { formatSeconds } from "@/games/aoe4/aoe4guides/rich-text";
+import type { BuildSection, BuildStepDetail } from "@/games/aoe4/aoe4guides/types";
+import { RichText, SourceCredit } from "@/games/aoe4/components/rich-text";
+import { Card, CardContent } from "@/components/ui/card";
+
+function sectionTitle(s: BuildSection) {
+  const age = s.age ?? 0;
+  if (s.type === "ageUp") return AGES[age + 1] ? `Passage à l'${AGES[age + 1].replace(/^Âge /, "âge ")}` : "Passage d'âge";
+  return AGES[age] || "Étapes";
+}
+
+const PILLS = [
+  ["food", "Nourriture", "bg-res-food"],
+  ["wood", "Bois", "bg-res-wood"],
+  ["gold", "Or", "bg-res-gold"],
+  ["stone", "Pierre", "bg-res-stone"],
+] as const;
+
+type PillKey = (typeof PILLS)[number][0];
+
+/** A villager count on one resource: a colored square, then the number. Empty when the author left it blank. */
+function Pill({ value, color, label }: { value?: string; color: string; label: string }) {
+  const v = value?.trim();
+  if (!v) return <span className="text-muted-foreground/40">·</span>;
+  return (
+    <span className="inline-flex items-center gap-1 tabular-nums" title={`${label} : ${v}`}>
+      <span aria-hidden className={`inline-block size-2.5 ${color}`} />
+      <span className="sr-only">{label} </span>
+      {v}
+    </span>
+  );
+}
+
+function StepsTable({ steps, pills }: { steps: BuildStepDetail[]; pills: (typeof PILLS)[number][] }) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse text-sm">
+        <thead>
+          <tr className="border-b border-border text-left font-pixel text-[11px] uppercase text-muted-foreground">
+            <th scope="col" className="w-16 py-2 pr-3 font-normal">
+              Temps
+            </th>
+            {pills.map(([k, label, color]) => (
+              <th key={k} scope="col" className="w-12 py-2 pr-3 font-normal" title={label}>
+                <span aria-hidden className={`inline-block size-2.5 ${color}`} />
+                <span className="sr-only">{label}</span>
+              </th>
+            ))}
+            <th scope="col" className="py-2 font-normal">
+              Étape
+            </th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-border">
+          {steps.map((st, j) => {
+            const empty = !st.description && pills.every(([k]) => !st[k as PillKey]?.trim());
+            if (empty && st.gameplan)
+              return (
+                <tr key={j}>
+                  <td colSpan={pills.length + 2} className="bg-brand/10 px-3 py-2">
+                    <RichText html={st.gameplan} />
+                  </td>
+                </tr>
+              );
+            return (
+              <tr key={j} className="align-top">
+                <td className="py-2.5 pr-3 font-pixel text-xs text-brand-text tabular-nums">{st.time || ""}</td>
+                {pills.map(([k, label, color]) => (
+                  <td key={k} className="py-2.5 pr-3 text-xs">
+                    <Pill value={st[k as PillKey]} color={color} label={label} />
+                  </td>
+                ))}
+                <td lang="en" className="py-2 leading-7">
+                  <RichText html={st.description} />
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+async function Build({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  let b;
+  try {
+    b = await getBuild(id);
+  } catch (e) {
+    // The error crosses the cache boundary, so check its status rather than its class.
+    const status = (e as Partial<Aoe4GuidesError>).status;
+    if (status === 404 || status === 400) notFound();
+    throw e;
+  }
+  const t = b.ageTimings ?? {};
+  const timings = [
+    ["Féodal", t.feudal],
+    ["Château", t.castle],
+    ["Impérial", t.imperial],
+  ].filter((x): x is [string, { t: number; e?: boolean }] => Boolean(x[1]));
+
+  const usesStone = b.steps.some((sec) => sec.steps.some((st) => st.stone?.trim() && st.stone.trim() !== "0"));
+  const pills = PILLS.filter(([k]) => k !== "stone" || usesStone);
+
+  return (
+    <article className="space-y-8">
+      <header className="space-y-3">
+        <Link href={`/aoe4/builds?civ=${b.civ ?? ""}`} className="text-sm text-muted-foreground hover:text-foreground">
+          ← Builds {civCodeLabel(b.civ)}
+        </Link>
+        <h1 className="h1-sm">{b.title}</h1>
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+          <CivFlag code={b.civ} />
+          <span aria-hidden className={`inline-block size-3 ${styleOf(buildStyle(b)).swatch}`} />
+          {[civCodeLabel(b.civ), styleOf(buildStyle(b)).label, mapLabel(b.map), b.season?.replace(/^Season/i, "Saison"), b.author && `par ${b.author}`]
+            .filter(Boolean)
+            .join(" · ")}
+        </p>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <SourceCredit href={buildUrl(b.id)} label="ce build sur aoe4guides.com" />
+          <a href={buildUrl(b.id)} className="inline-flex items-center gap-1 text-sm font-medium text-brand-text hover:underline">
+            Voir le guide complet <ExternalLink className="size-3" />
+          </a>
+          {b.video && (
+            <a
+              href={b.video.replace("/embed/", "/watch?v=")}
+              className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+            >
+              Vidéo{b.creatorName ? ` de ${b.creatorName}` : ""} <ExternalLink className="size-3" />
+            </a>
+          )}
+        </div>
+      </header>
+
+      {timings.length > 0 && (
+        <dl className="flex flex-wrap divide-x divide-border overflow-hidden rounded-lg border border-border">
+          {timings.map(([label, v]) => (
+            <div key={label} className="flex-1 px-5 py-4">
+              <dt className="text-xs text-muted-foreground">{label}</dt>
+              <dd className="score text-2xl tabular-nums">
+                {formatSeconds(v.t)}
+                {v.e && <span className="ml-1 text-xs font-normal text-muted-foreground">estimé</span>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      <p className="max-w-2xl text-sm text-muted-foreground">
+        Les étapes sont écrites par l&apos;auteur du build, souvent en anglais. Les icônes, les âges et les ressources
+        sont en français.
+      </p>
+
+      {b.description && (
+        <p lang="en" className="max-w-2xl whitespace-pre-line text-muted-foreground">
+          {b.description}
+        </p>
+      )}
+
+      {b.steps.filter((s) => s.steps.length > 0 || s.gameplan).map((s, i) => (
+        <section key={i} className="space-y-2">
+          <h2 className="text-lg font-semibold">{sectionTitle(s)}</h2>
+          {s.gameplan && (
+            <p className="text-sm text-muted-foreground">
+              <RichText html={s.gameplan} />
+            </p>
+          )}
+          {s.steps.length > 0 && (
+            <Card>
+              <CardContent>
+                <StepsTable steps={s.steps} pills={pills} />
+              </CardContent>
+            </Card>
+          )}
+        </section>
+      ))}
+    </article>
+  );
+}
+
+export default function BuildPage({ params }: PageProps<"/[locale]/aoe4/builds/[id]">) {
+  return (
+    <Suspense fallback={<p className="text-muted-foreground">Chargement du build…</p>}>
+      <Build params={params} />
+    </Suspense>
+  );
+}

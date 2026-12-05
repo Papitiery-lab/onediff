@@ -9,8 +9,11 @@ export const LOL_NAV: GameNav = {
     { label: "Accueil", href: "/lol", exact: true },
     {
       label: "Méta",
-      href: "/lol/patchs",
-      links: [{ href: "/lol/patchs", label: "Patchs" }],
+      href: "/lol/tier-list",
+      links: [
+        { href: "/lol/tier-list", label: "Tier list" },
+        { href: "/lol/patchs", label: "Patchs" },
+      ],
     },
     {
       label: "Guides",

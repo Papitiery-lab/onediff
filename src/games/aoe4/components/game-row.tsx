@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- small remote icons from data.aoe4world, no optimisation needed */
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ChevronRight } from "lucide-react";
 import type { Game, GamePlayer } from "@/games/aoe4/aoe4world/types";
 import { civLabel, formatTime, modeLabel } from "@/games/aoe4/aoe4world/labels";

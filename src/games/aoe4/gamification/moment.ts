@@ -66,11 +66,15 @@ export function leagueStreak(seasons: SeasonLeague[]): { league: string; seasons
 }
 
 /** Pilier du <ligue>: the best league streak over the player's ladders and accounts. */
-export function pillarBadge(ladders: (ModeStats | undefined)[]): MomentBadge {
-  const best = ladders
+export function bestLeagueStreak(ladders: (ModeStats | undefined)[]): { league: string; seasons: number } | undefined {
+  return ladders
     .map((m) => leagueStreak(seasonLeagues(m)))
     .filter((x): x is { league: string; seasons: number } => x !== null)
     .sort((a, b) => b.seasons - a.seasons)[0];
+}
+
+export function pillarBadge(ladders: (ModeStats | undefined)[]): MomentBadge {
+  const best = bestLeagueStreak(ladders);
   const leagueName = best ? (rankLevelLabel(best.league) ?? best.league) : null;
   return {
     key: "pillar",
