@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Game, LastGame, LastGamePlayer, Player } from "@/games/aoe4/aoe4world/types";
-import { formOf, livePlayer, pickGame, splitTeams, statusOf } from "./live";
+import { formOf, livePlayer, pickGame, splitTeams, statusOf, teamPlanHref } from "./live";
 
 const player = (id: number, civ = "english", extra: Partial<LastGamePlayer> = {}): LastGamePlayer => ({
   profile_id: id,
@@ -82,5 +82,19 @@ describe("formOf", () => {
     const g = (result: "win" | "loss" | null) =>
       ({ teams: [[{ player: { profile_id: 3, result } }], [{ player: { profile_id: 5, result: null } }]] }) as unknown as Game;
     expect(formOf(3, [g("win"), g(null), g("loss")])).toEqual([true, false]);
+  });
+});
+
+describe("teamPlanHref", () => {
+  const p = (civilization: string) => ({ civilization }) as never;
+  const game = (kind: string) => ({ kind }) as never;
+  it("fills the team tool with both teams", () => {
+    expect(teamPlanHref({ game: game("qm_2v2"), allies: [p("french"), p("rus")], opponents: [[p("mongols"), p("english")]] })).toBe(
+      "/aoe4/outils/compositions?mode=rm_2v2&n1=french&n2=rus&e1=mongols&e2=english",
+    );
+  });
+  it("skips 1v1 and incomplete teams", () => {
+    expect(teamPlanHref({ game: game("rm_1v1"), allies: [p("french")], opponents: [[p("mongols")]] })).toBeNull();
+    expect(teamPlanHref({ game: game("rm_3v3"), allies: [p("french")], opponents: [[p("mongols")]] })).toBeNull();
   });
 });

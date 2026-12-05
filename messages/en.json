@@ -623,6 +623,10 @@
     "meilleuresParties": {
       "title": "Best games",
       "text": "Recent games from the top 50."
+    },
+    "compositions": {
+      "title": "Team compositions",
+      "text": "Civs that work well together, and the game plan."
     }
   },
   "Aoe4Videos": {
@@ -882,5 +886,47 @@
         "text": "The latest videos from creators worth following."
       }
     }
+  },
+  "Aoe4Teams": {
+    "title": "Team compositions",
+    "mode": "Mode",
+    "ours": "Your team",
+    "theirs": "Opponents",
+    "civ": "Civilization",
+    "any": "Any",
+    "submit": "Show the plan",
+    "reset": "Clear",
+    "best": "Best compositions",
+    "bestWith": "Best allies for {civs}",
+    "bestVs": "Best compositions against them",
+    "pairGames": "{n, plural, one {# game} other {# games}} of these pairs",
+    "openPlan": "Game plan",
+    "plan": "Game plan",
+    "vs": "Against",
+    "teamNotes": "The team",
+    "enemyNotes": "Against them",
+    "role": "{role, select, rush {Rush} pressure {Pressure} fastCastle {Fast Castle} other {Boom}}",
+    "position": "{position, select, flank {Flank} other {Pocket}}",
+    "timing": "{key, select, army {First units} feudal {Feudal} castle {Castle} other {2nd Town Center}}",
+    "army": "{army, select, cav {cavalry} archer {archers} inf {infantry} gun {gunpowder units} elephant {elephants} other {monks}}",
+    "lines": {
+      "spike": "Power spike in the {age, select, 2 {Feudal} 3 {Castle} other {Imperial}} Age.",
+      "noRanged": "Nobody plays ranged units: add archers or crossbowmen.",
+      "noCav": "No cavalry: few raids, keep the army together.",
+      "noFront": "No front line: put men-at-arms or spearmen up front.",
+      "trade": "{civs}: trade from the Castle Age.",
+      "noTrade": "No trade civ: win before gold runs out.",
+      "bestPair": "Strong pair: {civs}, {winRate}% over {games} games.",
+      "weakPair": "Fragile pair: {civs}, {winRate}% over {games} games.",
+      "rush": "{civs}: likely rush, palisade the gold and get spearmen by 2 min.",
+      "pressure": "{civs}: Feudal attack around 4 to 5 min, have units ready.",
+      "hitEarly": "Their spike comes in the {age, select, 2 {Feudal} 3 {Castle} other {Imperial}} Age: strike before.",
+      "holdEarly": "They are stronger earlier, in the {age, select, 2 {Feudal} 3 {Castle} other {Imperial}} Age: hold, then take over.",
+      "sameSpike": "Same power spike: the economy will decide.",
+      "answer": "Against {army, select, cav {their cavalry} archer {their archers} inf {their infantry} gun {their gunpowder units} elephant {their elephants} other {their monks}}, {civs}: {counter, select, spears {spearmen} cavAndMaa {cavalry and men-at-arms} archersXbows {archers, then crossbowmen} horsemenMangonels {horsemen and mangonels} spearsXbows {spearmen and crossbowmen} other {light cavalry on the monks}}.",
+      "raidTrade": "They trade: cut their routes with {civs}."
+    },
+    "source": "Based on {games} ranked games of the top {players} team players ({from} to {to}), aoe4world win rates and our civ sheets.",
+    "chanceLabel": "Estimated win rate"
   }
 }
