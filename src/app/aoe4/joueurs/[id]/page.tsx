@@ -4,7 +4,7 @@ import { AddToMyAccounts } from "@/games/aoe4/components/my-accounts";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ChevronRight, ExternalLink } from "lucide-react";
-import { Aoe4WorldError, getPlayer, getPlayerGames, SUMMARY_PROFILES } from "@/games/aoe4/aoe4world/client";
+import { Aoe4WorldError, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { civLabel, formatTime, isListedMode, modeLabel, modeOrder } from "@/games/aoe4/aoe4world/labels";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -37,7 +37,6 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
 
   const recent = games.games.map((g) => ({ g, me: g.teams.flat().find((t) => t.player.profile_id === id)?.player }));
   const path = `/aoe4/joueurs/${id}`;
-  const canAnalyze = SUMMARY_PROFILES.has(id);
   const wins = recent.filter((r) => r.me?.result === "win").length;
 
   return (
@@ -69,7 +68,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
           <Card data-reveal>
             <CardHeader>
               <p className="text-xs text-muted-foreground">{modeLabel(main[0])}</p>
-              <CardTitle className="text-3xl font-semibold tabular-nums">
+              <CardTitle className="score text-3xl tabular-nums">
                 <CountUp value={main[1].rating ?? 0} />
               </CardTitle>
               <p className="text-xs text-muted-foreground">max {main[1].max_rating}</p>
@@ -79,7 +78,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
         <Card data-reveal>
           <CardHeader>
             <p className="text-xs text-muted-foreground">Forme sur {recent.length} parties</p>
-            <CardTitle className="text-3xl font-semibold tabular-nums">
+            <CardTitle className="score text-3xl tabular-nums">
               <CountUp value={wins} /> <span className="text-base text-muted-foreground">victoires</span>
             </CardTitle>
             <div className="flex gap-0.5 pt-1">
@@ -95,7 +94,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
         <Card data-reveal>
           <CardHeader>
             <p className="text-xs text-muted-foreground">Parties classées et rapides</p>
-            <CardTitle className="text-3xl font-semibold tabular-nums">
+            <CardTitle className="score text-3xl tabular-nums">
               <CountUp value={modes.reduce((s, [, m]) => s + m.games_count, 0)} />
             </CardTitle>
           </CardHeader>
@@ -160,7 +159,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
               </span>
               <span className="text-muted-foreground">{new Date(g.started_at).toLocaleDateString("fr-FR")}</span>
               <span className="ml-auto inline-flex items-center gap-1 text-brand-text opacity-70 transition-opacity group-hover:opacity-100">
-                {canAnalyze ? "Analyser" : "Détails"} <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                Analyser <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" />
               </span>
             </Link>
           ))}

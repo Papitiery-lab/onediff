@@ -4,7 +4,7 @@ import { Flame, Medal, Target, Trophy } from "lucide-react";
 import { readSession } from "@/core/auth/cookies";
 import { profileIds } from "@/core/auth/session";
 import { mergeGames, parseProfileIds, type AccountGame } from "@/games/aoe4/aoe4world/accounts";
-import { getGameSummary, getPlayerGames, SUMMARY_PROFILES } from "@/games/aoe4/aoe4world/client";
+import { getGameSummary, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { byModeOrder, civLabel, isListedMode, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { computeFacts, type GameFacts } from "@/games/aoe4/analysis/aoe4";
 import {
@@ -29,7 +29,7 @@ const BASELINE = 10;
 
 /** Detailed facts for the games we may analyse (aoe4world summaries), at most `limit`. */
 async function factsFor(games: AccountGame[], limit: number): Promise<FactsById> {
-  const allowed = games.filter((g) => SUMMARY_PROFILES.has(g.account)).slice(0, limit);
+  const allowed = games.slice(0, limit);
   const out: FactsById = new Map();
   await Promise.all(
     allowed.map(async (g) => {
@@ -43,8 +43,8 @@ async function factsFor(games: AccountGame[], limit: number): Promise<FactsById>
 
 function Bar({ value, max, tone = "bg-brand" }: { value: number; max: number; tone?: string }) {
   return (
-    <div className="h-2 w-full overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={max}>
-      <div className={`h-full rounded-full ${tone}`} style={{ width: `${Math.round((100 * value) / Math.max(1, max))}%` }} />
+    <div className="h-2 w-full overflow-hidden bg-muted" role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={max}>
+      <div className={`h-full ${tone}`} style={{ width: `${Math.round((100 * value) / Math.max(1, max))}%` }} />
     </div>
   );
 }
@@ -118,7 +118,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
         ]}
       />
 
-      <p className="rounded-lg border border-foreground px-4 py-3 text-sm font-medium">{coachLine(a, s, goals)}</p>
+      <p className="shadow-stack mb-6 border-2 border-foreground bg-card px-4 py-3 text-sm font-medium">{coachLine(a, s, goals)}</p>
 
       <section className="grid gap-3 sm:grid-cols-4">
         {[
@@ -130,7 +130,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
           <Card key={c.label} size="sm">
             <CardHeader>
               <p className="text-xs text-muted-foreground">{c.label}</p>
-              <CardTitle className="text-xl font-semibold tabular-nums">{c.value}</CardTitle>
+              <CardTitle className="score text-xl tabular-nums">{c.value}</CardTitle>
               {c.hint && <p className="text-xs text-muted-foreground">{c.hint}</p>}
             </CardHeader>
           </Card>
@@ -138,7 +138,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
       </section>
 
       <section className="space-y-3">
-        <h2 className="flex items-center gap-2 text-lg font-semibold">
+        <h2 className="no-pixel flex items-center gap-2 text-lg font-semibold">
           <Target className="size-5 text-brand-text" /> Objectifs de la semaine
         </h2>
         <p className="text-sm text-muted-foreground">
@@ -155,8 +155,8 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
         <h2 className="text-lg font-semibold">Bilan sur tes {a.games} dernières parties</h2>
         {a.axes.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            Le détail (passages d&apos;âge, villageois, ressources, combats) n&apos;est disponible que pour les comptes ouverts
-            à l&apos;analyse détaillée.
+            aoe4world n&apos;a pas encore de résumé détaillé pour tes dernières parties (passages d&apos;âge, villageois,
+            ressources, combats).
           </p>
         ) : (
           <Card>
