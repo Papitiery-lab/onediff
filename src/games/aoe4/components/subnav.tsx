@@ -14,6 +14,7 @@ const ITEMS = [
   { href: "/aoe4/civilisations", label: "Civilisations" },
   { href: "/aoe4/builds", label: "Builds" },
   { href: "/aoe4/encyclopedie", label: "Encyclopédie" },
+  { href: "/aoe4/outils", label: "Outils" },
 ];
 
 export function Aoe4Subnav() {

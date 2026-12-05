@@ -1,0 +1,84 @@
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("next/cache", () => ({ cacheLife: () => {} }));
+import { equalCost, hitOf, simulate } from "./combat";
+import { mergeVariations, unitsFor, type ToolUnit } from "./units";
+import { plan } from "./production";
+
+const base = (o: Partial<ToolUnit>): ToolUnit => ({
+  id: "x-2", baseId: "x", name: "X", age: 2, civs: ["fr"], classes: ["land_military", "infantry", "melee"],
+  hitpoints: 100, armor: { melee: 0, ranged: 0 }, weapons: [], speed: 1.25,
+  costs: { food: 60, wood: 20, gold: 0, stone: 0, oliveoil: 0, total: 80, time: 15, popcap: 1 },
+  producedBy: ["barracks"], icon: "", combat: true, ...o,
+});
+
+const spear = base({
+  id: "spearman-2", baseId: "spearman", name: "Lancier", classes: ["land_military", "infantry", "infantry_light", "melee"],
+  hitpoints: 80, weapons: [{ type: "melee", damage: 7, speed: 1.875, range: 0.3, modifiers: [{ classes: [["cavalry"]], value: 17 }] }],
+});
+const horseman = base({
+  id: "horseman-2", baseId: "horseman", name: "Cavalier", classes: ["land_military", "cavalry", "cavalry_light", "melee"],
+  hitpoints: 125, armor: { melee: 0, ranged: 2 }, speed: 1.875,
+  costs: { food: 100, wood: 20, gold: 0, stone: 0, oliveoil: 0, total: 120, time: 22, popcap: 1 },
+  weapons: [{ type: "melee", damage: 9, speed: 1.75, range: 0.3, modifiers: [{ classes: [["ranged", "infantry"]], value: 9 }] }],
+});
+const archer = base({
+  id: "archer-2", baseId: "archer", name: "Archer", classes: ["land_military", "infantry", "ranged", "infantry_light"],
+  hitpoints: 70, speed: 1.125, costs: { food: 30, wood: 50, gold: 0, stone: 0, oliveoil: 0, total: 80, time: 15, popcap: 1 },
+  weapons: [{ type: "ranged", damage: 5, speed: 1.625, range: 5, modifiers: [{ classes: [["infantry", "light"]], value: 3 }] }],
+});
+
+describe("hitOf", () => {
+  it("adds bonus damage and removes armour, at least 1", () => {
+    expect(hitOf(spear, horseman).damage).toBe(24);
+    expect(hitOf(spear, horseman).bonus).toBe(17);
+    expect(hitOf(archer, horseman).damage).toBe(3);
+    expect(hitOf(archer, horseman, 0, 9).damage).toBe(1);
+  });
+  it("applies blacksmith levels on both sides", () => {
+    expect(hitOf(spear, archer, 2, 1).damage).toBe(8);
+  });
+});
+
+describe("simulate", () => {
+  it("spearmen beat horsemen for the same resources", () => {
+    const r = simulate({ unit: spear, count: equalCost(horseman, 10, spear), forge: 0 }, { unit: horseman, count: 10, forge: 0 });
+    expect(r.winner).toBe("a");
+    expect(r.lost.b).toBe(1200);
+  });
+  it("horsemen beat archers, and archers shoot first", () => {
+    const r = simulate({ unit: archer, count: 15, forge: 0 }, { unit: horseman, count: 10, forge: 0 });
+    expect(r.winner).toBe("b");
+    expect(r.firstStrike).toBe("a");
+    expect(r.approach).toBeGreaterThan(0);
+  });
+  it("numbers matter (square law)", () => {
+    const r = simulate({ unit: spear, count: 20, forge: 0 }, { unit: spear, count: 10, forge: 0 });
+    expect(r.winner).toBe("a");
+    expect(r.survivors.a).toBeGreaterThanOrEqual(15);
+    expect(r.timeline[0]).toEqual({ t: 0, a: 20, b: 10 });
+  });
+});
+
+describe("units", () => {
+  it("merges identical variations and picks the strongest one by age", () => {
+    const merged = mergeVariations([spear, { ...spear, civs: ["en"] }, { ...spear, id: "spearman-3", age: 3, hitpoints: 95, civs: ["fr", "en"] }]);
+    expect(merged).toHaveLength(2);
+    expect(merged[0].civs).toEqual(["fr", "en"]);
+    expect(unitsFor(merged, "en", 3).map((u) => u.id)).toEqual(["spearman-3"]);
+    expect(unitsFor(merged, "en", 2).map((u) => u.id)).toEqual(["spearman-2"]);
+  });
+});
+
+describe("plan", () => {
+  it("adds up costs and villagers", () => {
+    const villager = base({ id: "villager-1", baseId: "villager", combat: false, costs: { food: 50, wood: 0, gold: 0, stone: 0, oliveoil: 0, total: 50, time: 20, popcap: 1 } });
+    const p = plan([{ unit: villager, buildings: 1 }, { unit: spear, buildings: 2 }]);
+    // 3 villagers/min = 150 food; 8 spearmen/min = 480 food + 160 wood.
+    expect(p.perMinute.food).toBe(630);
+    expect(p.perMinute.wood).toBe(160);
+    expect(p.villagers).toMatchObject({ food: 16, wood: 4, gold: 0 });
+    expect(p.totalVillagers).toBe(20);
+    expect(p.popPerMinute).toBe(11);
+  });
+});
