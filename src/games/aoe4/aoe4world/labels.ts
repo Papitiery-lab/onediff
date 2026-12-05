@@ -50,6 +50,9 @@ function humanize(id: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
+/** Every civilization aoe4world knows (variants included), in aoe4world ids. */
+export const CIV_IDS = Object.keys(CIVS);
+
 export const civLabel = (id: string) => CIVS[id] ?? humanize(id);
 export const modeLabel = (id: string) => MODES[id] ?? humanize(id);
 
