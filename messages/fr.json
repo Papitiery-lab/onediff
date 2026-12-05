@@ -384,7 +384,7 @@
     "filter": "{key, select, rm_1v1 {Classé 1v1} rm_solo {Classé solo} rm_team {Classé équipe} rm_2v2 {Classé 2v2} rm_3v3 {Classé 3v3} rm_4v4 {Classé 4v4} qm_1v1 {Rapide 1v1} qm_2v2 {Rapide 2v2} qm_3v3 {Rapide 3v3} qm_4v4 {Rapide 4v4} other {{key}}}",
     "filterLower": "{key, select, rm_solo {classées solo} rm_team {classées en équipe} rm_2v2 {classées 2v2} rm_3v3 {classées 3v3} rm_4v4 {classées 4v4} qm_1v1 {rapides 1v1} qm_2v2 {rapides 2v2} qm_3v3 {rapides 3v3} qm_4v4 {rapides 4v4} other {{key}}}",
     "age": "{key, select, feudalAt {Féodal} castleAt {Château} imperialAt {Impérial} other {{key}}}",
-    "duration": "{key, select, lt10 {Moins de 10 min} 10-20 {10 à 20 min} 20-30 {20 à 30 min} gt30 {Plus de 30 min} other {{key}}}",
+    "duration": "{key, select, lt10 {Moins de 10 min} m10_20 {10 à 20 min} m20_30 {20 à 30 min} gt30 {Plus de 30 min} other {{key}}}",
     "combined": "Comptes cumulés : {names}",
     "thisOnly": "voir ce compte seul",
     "fromPublic": "Statistiques tirées des parties publiques sur aoe4world",
