@@ -5,6 +5,10 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { endStatuses, scoreboard, scoreCurves, CURVES } from "@/games/aoe4/analysis/scoreboard";
 import { ScoreboardView } from "@/games/aoe4/components/scoreboard-view";
 import { ScoreChart } from "@/games/aoe4/components/score-chart";
+import { unitChoiceReadings } from "@/games/aoe4/analysis/choices";
+import { defenseReadings, defenses } from "@/games/aoe4/analysis/defense";
+import { DefenseTable } from "@/games/aoe4/components/defense-table";
+import { ReadingList } from "@/games/aoe4/components/matchup-view";
 import { ArrowLeft, CircleAlert, CircleCheck, Info } from "lucide-react";
 import type { GamePlayer } from "@/games/aoe4/aoe4world/types";
 import { getGame, getGameSummary, type Aoe4WorldError } from "@/games/aoe4/aoe4world/client";
@@ -173,6 +177,7 @@ async function Analysis({
   const lang = (await getLocale()) === "en" ? "en" : "fr";
   const tc = await getTranslations("GameAnalysis.chart");
   const curves = scoreCurves(summary, units ? unitCosts(units) : undefined);
+  const keyChoices = [...unitChoiceReadings(phases, player.name), ...defenseReadings(summary, id, matchup?.fights ?? [], matchup?.villagerDeaths.mine ?? [])];
   const romanAges = myAges.map((a, i) => ({ at: a.at, label: ["II", "III", "IV"][i] }));
   const stats: { label: string; value: number | null; as: "time" | "int" }[] = [
     { label: "Féodal", value: facts.feudalAt, as: "time" },
@@ -267,6 +272,11 @@ async function Analysis({
             </div>
           </section>
 
+          <section className="space-y-3">
+            <H2 id="choix">{t("choices.title")}</H2>
+            {keyChoices.length ? <ReadingList readings={keyChoices} /> : <p className="text-sm text-muted-foreground">{t("choices.none")}</p>}
+          </section>
+
           <div className="grid gap-8 lg:grid-cols-2">
             <div className="space-y-6">
               <FindingList title={t("worked")} items={findings.filter((f) => f.kind === "strength").slice(0, 3)} />
@@ -337,6 +347,10 @@ async function Analysis({
           )}
           <div id="compositions" className="scroll-mt-32" />
           <Compositions phases={phases} viewer={player.name} />
+          <section className="space-y-3">
+            <H2 id="defenses">{t("defense.title")}</H2>
+            <DefenseTable rows={defenses(summary)} viewer={id} myTeam={Number(player.team)} />
+          </section>
           <section className="space-y-3">
             <H2 id="duel">Meneurs et duel d&apos;équipes</H2>
             <LeadersAndDuel leaders={scoreLeaders(summary)} duel={teamDuel(summary, teamOrder)} teamNames={teamNames} />

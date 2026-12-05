@@ -259,16 +259,28 @@ function readings(
       });
   }
 
-  // 4. Reaction speed to the first raid.
-  const first = fights.find((x) => x.kind === "raided");
-  if (first) {
-    const answer = livesMine.filter((l) => l.born > first.from && l.born <= first.from + 60).length;
+  // 4. Reaction to every raid suffered: military units trained in the minute after it started.
+  const reactions = fights.filter((x) => x.kind === "raided").map((r) => {
+    const answer = livesMine.filter((l) => l.born > r.from && l.born <= r.from + 60).length;
     // Enough to matter: at least 4 units, and a third of the gap between the two armies.
-    const enough = answer >= Math.max(4, (first.armies.theirs - first.armies.mine) / 3);
+    return { r, answer, enough: answer >= Math.max(4, (r.armies.theirs - r.armies.mine) / 3) };
+  });
+  if (reactions.length === 1) {
+    const { r: first, answer, enough } = reactions[0];
     out.push({
       tone: enough ? "good" : "risky",
       title: `Premier raid subi à ${clock(first.from)}`,
       detail: `${plural(first.mine.villagers, "villageois", "villageois")} perdu${first.mine.villagers > 1 ? "s" : ""}, ${plural(first.armies.theirs, "unité")} adverse${first.armies.theirs > 1 ? "s" : ""} en vie contre ${first.armies.mine} chez toi. Ton équipe a produit ${plural(answer, "unité")} militaire${answer > 1 ? "s" : ""} dans la minute qui suit${enough ? " : bonne réaction." : " : trop peu face à l'écart, garde une production militaire en continu dès que tu vois son armée."}`,
+    });
+  } else if (reactions.length > 1) {
+    const good = reactions.filter((x) => x.enough).length;
+    const list = reactions
+      .map((x) => `${clock(x.r.from)} : ${plural(x.r.mine.villagers, "villageois", "villageois")} perdu${x.r.mine.villagers > 1 ? "s" : ""}, ${plural(x.answer, "unité")} produite${x.answer > 1 ? "s" : ""} dans la minute${x.enough ? "" : " (trop peu)"}`)
+      .join(" ; ");
+    out.push({
+      tone: good === reactions.length ? "good" : good * 2 >= reactions.length ? "risky" : "bad",
+      title: `Réaction aux raids : ${good} sur ${reactions.length}`,
+      detail: `${list}. Une bonne réaction, c'est au moins 4 unités militaires produites dans la minute, et assez pour combler un tiers de l'écart entre les armées.${good < reactions.length ? " Garde une production militaire en continu dès que tu vois son armée, et des unités rapides près des ressources exposées." : ""}`,
     });
   }
 
