@@ -23,7 +23,7 @@ export function ReadingList({ readings }: { readings: Reading[] }) {
       {readings.map((r) => {
         const { icon: Icon, color, ring } = TONE[r.tone];
         return (
-          <li key={r.title} className={`flex gap-3 border bg-card p-4 ${ring}`}>
+          <li key={r.title} className={`rounded-xl flex gap-3 border bg-card p-4 ${ring}`}>
             <Icon className={`mt-0.5 size-5 shrink-0 ${color}`} aria-hidden="true" />
             <div>
               <p className="font-medium">{r.title}</p>

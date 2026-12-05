@@ -13,7 +13,7 @@ export function EncyclopediaSearch({ defaultValue, compact = false, className }:
         className={cn("min-w-0 flex-1", compact ? "w-44 flex-none" : "sm:max-w-md")}
         inputClassName={cn("rounded-xl border border-border bg-card px-3", compact ? "h-8 text-sm" : "h-10 text-base sm:text-sm")}
       />
-      {!compact && <button className="h-10 border border-border px-4 text-sm hover:bg-muted">Chercher</button>}
+      {!compact && <button className="rounded-lg h-10 border border-border px-4 text-sm hover:bg-muted">Chercher</button>}
     </form>
   );
 }

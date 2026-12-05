@@ -1,4 +1,5 @@
 import { searchPlayers } from "@/games/aoe4/aoe4world/client";
+import { forgivingPlayerSearch } from "@/games/aoe4/aoe4world/forgiving-search";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { CIV_GUIDE } from "@/games/aoe4/data/civ-guide";
 import { getCatalog, getTechnologies, type CatalogItem } from "@/games/aoe4/data/encyclopedia";
@@ -50,7 +51,7 @@ async function suggest(source: Source, q: string): Promise<Suggestion[]> {
     case "technologies":
       return catalog(source, q, 8);
     case "joueurs-aoe4": {
-      const { players } = await searchPlayers(q);
+      const players = await forgivingPlayerSearch(q, searchPlayers);
       const lower = q.toLowerCase();
       const rank = (name: string) => (name.toLowerCase() === lower ? 0 : name.toLowerCase().startsWith(lower) ? 1 : 2);
       return [...players]

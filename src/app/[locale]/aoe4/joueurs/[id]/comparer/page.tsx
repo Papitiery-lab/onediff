@@ -147,7 +147,7 @@ async function Compare({ params, searchParams }: { params: Promise<{ id: string 
         <p className="flex flex-wrap items-center gap-2 text-sm">
           <span className="text-muted-foreground">{t("mates")}</span>
           {suggestions.map((s) => (
-            <Link key={s.profileId} href={`${path}?b=${s.profileId}`} className="border border-border px-2.5 py-1 hover:border-brand">
+            <Link key={s.profileId} href={`${path}?b=${s.profileId}`} className="rounded-lg border border-border px-2.5 py-1 hover:border-brand">
               {s.name}
             </Link>
           ))}

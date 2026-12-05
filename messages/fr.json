@@ -344,7 +344,8 @@
     "stepsAria": "{label} : de {from} à {to}, pic à {peak}",
     "win": "Victoire",
     "loss": "Défaite",
-    "peak": "PIC {n}"
+    "peak": "PIC {n}",
+    "liveGame": "Partie en cours"
   },
   "Aoe4Boards": {
     "title": "Classements",
@@ -380,7 +381,6 @@
     "allElo": "Tous les Elo",
     "map": "Carte",
     "allMaps": "Toutes les cartes",
-    "mapGames": "{map} ({count} parties)",
     "show": "Afficher",
     "intro": "{count} parties analysées par aoe4world, patch {patch}. Une civilisation est classée selon son taux de victoire ; sous {min} parties, elle n'est pas classée.",
     "tierS": "53 % de victoires ou plus",
@@ -393,7 +393,8 @@
     "picked": "jouée {rate}",
     "games": "{count} parties",
     "tooFew": "Pas assez de parties pour classer : {list}.",
-    "loading": "Chargement des statistiques…"
+    "loading": "Chargement des statistiques…",
+    "mapGamesCount": "{count} parties"
   },
   "Aoe4Stats": {
     "filter": "{key, select, rm_1v1 {Classé 1v1} rm_solo {Classé solo} rm_team {Classé équipe} rm_2v2 {Classé 2v2} rm_3v3 {Classé 3v3} rm_4v4 {Classé 4v4} qm_1v1 {Rapide 1v1} qm_2v2 {Rapide 2v2} qm_3v3 {Rapide 3v3} qm_4v4 {Rapide 4v4} other {{key}}}",
@@ -603,5 +604,25 @@
     "install": "Installer l'appli",
     "share": "Partager",
     "iosHelp": "Touche <share></share> Partager, puis « Sur l'écran d'accueil »."
+  },
+  "GameAnalysis": {
+    "tabs": {
+      "label": "Parties de l'analyse",
+      "resume": "Résumé",
+      "economie": "Économie",
+      "combats": "Combats",
+      "joueurs": "Joueurs"
+    },
+    "scoreHow": "Comment est calculée la note ?"
+  },
+  "HeaderSearch": {
+    "aoe4Label": "Chercher une civ, une unité, un bâtiment ou une techno",
+    "aoe4Placeholder": "Civ, unité, bâtiment, techno…",
+    "lolLabel": "Chercher un champion",
+    "lolPlaceholder": "Champion…"
+  },
+  "Aoe4Builds": {
+    "searchLabel": "Chercher un build ou un auteur",
+    "searchPlaceholder": "Chercher un build ou un auteur…"
   }
 }

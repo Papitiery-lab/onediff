@@ -106,7 +106,7 @@ function Tools() {
                 <span className="block text-sm text-muted-foreground">{t.text}</span>
               </Link>
             ) : (
-              <div className="h-full border border-dashed border-border p-3 text-muted-foreground">
+              <div className="rounded-xl h-full border border-dashed border-border p-3 text-muted-foreground">
                 <span className="flex items-baseline justify-between gap-2">
                   <span className="font-medium">{t.label}</span>
                   <span className="font-pixel text-[10px] uppercase">Bientôt</span>

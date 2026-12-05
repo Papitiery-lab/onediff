@@ -8,6 +8,7 @@ import { getToolUnits, unitsFor, type ToolUnit } from "@/games/aoe4/tools/units"
 import { withParams } from "@/components/common/filter-links";
 import { FightReplay } from "@/games/aoe4/components/fight-replay";
 import { cn } from "@/lib/utils";
+import { LocalCombobox } from "@/components/common/local-combobox";
 
 export const metadata = { title: "Simulateur de combat AoE IV" };
 
@@ -36,18 +37,18 @@ const field = "h-10 w-full rounded-md border border-border bg-card px-3 text-bas
 
 function SideForm({ s, side, title, accent }: { s: "a" | "b"; side: SideIn; title: string; accent: string }) {
   return (
-    <fieldset className={cn("space-y-3 border border-foreground/20 border-t-4 p-4", accent)}>
+    <fieldset className={cn("space-y-3 rounded-xl border border-border border-t-4 bg-card/60 p-4", accent)}>
       <legend className="sr-only">{title}</legend>
       <p className="font-pixel text-sm uppercase">{title}</p>
       <label className="block space-y-1 text-sm">
         <span className="text-muted-foreground">Civilisation</span>
-        <select name={`c${s}`} defaultValue={side.civ} className={field}>
-          {CIVS.map((c) => (
-            <option key={c} value={c}>
-              {civLabel(DATA_CIVS[c])}
-            </option>
-          ))}
-        </select>
+        <LocalCombobox
+          name={`c${s}`}
+          defaultValue={side.civ}
+          label="Civilisation"
+          options={CIVS.map((c) => ({ value: c, label: civLabel(DATA_CIVS[c]) }))}
+          inputClassName={field}
+        />
       </label>
       <label className="block space-y-1 text-sm">
         <span className="text-muted-foreground">Âge</span>
@@ -61,13 +62,13 @@ function SideForm({ s, side, title, accent }: { s: "a" | "b"; side: SideIn; titl
       </label>
       <label className="block space-y-1 text-sm">
         <span className="text-muted-foreground">Unité</span>
-        <select name={`u${s}`} defaultValue={side.unit.baseId} className={field}>
-          {side.units.map((u) => (
-            <option key={u.baseId} value={u.baseId}>
-              {u.name}
-            </option>
-          ))}
-        </select>
+        <LocalCombobox
+          name={`u${s}`}
+          defaultValue={side.unit.baseId}
+          label="Unité"
+          options={side.units.map((u) => ({ value: u.baseId, label: u.name }))}
+          inputClassName={field}
+        />
       </label>
       <div className="grid grid-cols-2 gap-3">
         <label className="block space-y-1 text-sm">
@@ -167,7 +168,7 @@ async function Simulator({ searchParams }: { searchParams: Promise<Search> }) {
         </div>
       </form>
 
-      <section className="space-y-6 border border-foreground/20 p-5 shadow-stack">
+      <section className="space-y-6 rounded-xl border border-border bg-card/60 p-5 shadow-stack">
         <FightReplay
           key={JSON.stringify(params({}))}
           frames={r.frames}

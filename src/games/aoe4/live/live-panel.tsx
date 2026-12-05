@@ -39,7 +39,7 @@ function Form({ form, t }: { form: boolean[]; t: LiveTexts }) {
 function OpponentCard({ p, t }: { p: LivePlayer; t: LiveTexts }) {
   const streak = p.streak >= 3 ? t.streakWin(p.streak) : p.streak <= -3 ? t.streakLoss(-p.streak) : null;
   return (
-    <li className="space-y-3 border border-foreground bg-card p-4 shadow-[4px_4px_0_var(--shadow-hard)]">
+    <li className="space-y-3 rounded-xl border border-border bg-card p-4">
       <div className="flex items-start gap-3">
         <RankBadge level={p.rankLevel ?? "unranked"} size={40} label={false} />
         <div className="min-w-0 flex-1">
@@ -69,11 +69,11 @@ function OpponentCard({ p, t }: { p: LivePlayer; t: LiveTexts }) {
       </div>
 
       <dl className="grid grid-cols-2 gap-2 text-sm">
-        <div className="border border-border px-2 py-1">
+        <div className="rounded-lg border border-border px-2 py-1">
           <dt className="font-pixel text-[10px] uppercase text-muted-foreground">{t.winRate}</dt>
           <dd className="font-pixel text-lg tabular-nums">{p.winRate != null ? `${p.winRate}\u00a0%` : "–"}</dd>
         </div>
-        <div className="border border-border px-2 py-1">
+        <div className="rounded-lg border border-border px-2 py-1">
           <dt className="font-pixel text-[10px] uppercase text-muted-foreground">{t.games}</dt>
           <dd className="font-pixel text-lg tabular-nums">{p.games}</dd>
         </div>
@@ -168,7 +168,7 @@ export function LivePanel({ ids, lang = "fr" }: { ids: number[]; lang?: LiveLang
       {failed && <p className="text-sm text-danger">{t.error}</p>}
 
       {view && !ongoing && (
-        <div className="flex items-center gap-3 border border-dashed border-border p-4">
+        <div className="rounded-xl flex items-center gap-3 border border-dashed border-border p-4">
           <span className="size-3 animate-pulse rounded-full bg-brand" aria-hidden />
           <div>
             <p className="font-bold">{t.waiting}</p>

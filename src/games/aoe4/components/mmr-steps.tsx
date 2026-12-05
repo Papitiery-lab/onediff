@@ -23,7 +23,7 @@ export function MmrSteps({ points, label }: { points: RatingPoint[]; label: stri
   const last = points[points.length - 1];
   const first = points[0];
   return (
-    <figure className="space-y-2 border border-border bg-card p-4">
+    <figure className="rounded-xl space-y-2 border border-border bg-card p-4">
       <figcaption className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
         <span className="font-medium">{label}</span>
         <span className="text-muted-foreground tabular-nums">

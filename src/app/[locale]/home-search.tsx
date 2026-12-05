@@ -67,7 +67,7 @@ export function HomeSearch() {
         else if (q.trim()) router.push(`/aoe4/recherche?q=${encodeURIComponent(q.trim())}`);
       }}
     >
-      <Search className="pointer-events-none absolute top-1/2 left-6 size-6 -translate-y-1/2 text-info" aria-hidden />
+      <Search className="pointer-events-none absolute top-1/2 left-5 size-5 -translate-y-1/2 text-info sm:left-6 sm:size-6" aria-hidden />
       <input
         type="search"
         value={q}
@@ -89,7 +89,7 @@ export function HomeSearch() {
         aria-controls={id}
         aria-activedescendant={active >= 0 ? `${id}-${active}` : undefined}
         autoComplete="off"
-        className="h-[76px] w-full rounded-2xl border border-info bg-info-surface pr-6 pl-[62px] text-xl caret-info shadow-[0_0_0_4px_color-mix(in_srgb,var(--info)_16%,transparent),0_20px_60px_rgb(0_0_0/0.25)] placeholder:text-muted-foreground focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--info)_30%,transparent),0_20px_60px_rgb(0_0_0/0.25)] focus:outline-none"
+        className="h-16 w-full rounded-2xl border border-info bg-info-surface pr-6 pl-14 text-lg sm:h-[76px] sm:pl-[62px] sm:text-xl caret-info shadow-[0_0_0_4px_color-mix(in_srgb,var(--info)_16%,transparent),0_20px_60px_rgb(0_0_0/0.25)] placeholder:text-muted-foreground focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--info)_30%,transparent),0_20px_60px_rgb(0_0_0/0.25)] focus:outline-none"
       />
       {shown && (
         <ul id={id} role="listbox" className="absolute inset-x-0 top-full z-30 mt-2.5 overflow-hidden rounded-[14px] border border-info/25 bg-info-surface p-1.5 shadow-[0_24px_60px_rgb(0_0_0/0.3)]">

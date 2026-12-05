@@ -11,9 +11,9 @@ export function BadgeGrid({ badges, icons }: { badges: GridBadge[]; icons: Recor
       {sorted.map((b) => {
         const Icon = icons[b.key] ?? Sparkles;
         return (
-          <li key={b.key} className={`flex gap-3 border p-3 ${b.earned ? "border-foreground bg-card" : "bg-card/60"}`}>
+          <li key={b.key} className={`flex gap-3 rounded-xl border p-3 ${b.earned ? "border-brand/50 bg-card" : "bg-card/60"}`}>
             <span
-              className={`flex size-10 shrink-0 items-center justify-center border-2 ${b.earned ? "border-foreground bg-brand text-on-brand" : "border-dashed border-muted-foreground/50 text-muted-foreground"}`}
+              className={`flex size-10 shrink-0 items-center justify-center rounded-lg border-2 ${b.earned ? "border-brand bg-brand text-on-brand" : "border-dashed border-muted-foreground/50 text-muted-foreground"}`}
             >
               <Icon className="size-5" aria-hidden />
             </span>

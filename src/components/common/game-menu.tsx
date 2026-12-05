@@ -22,7 +22,7 @@ export function GameMenu() {
         <summary className={`${LINK} flex cursor-pointer list-none items-center gap-1 [&::-webkit-details-marker]:hidden`}>
           {t("games")} <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" />
         </summary>
-        <ul className="absolute top-full left-0 z-40 mt-2 min-w-48 rounded-xl border border-border bg-card py-1 shadow-[2px_2px_0_var(--mustard)]">
+        <ul className="absolute top-full left-0 z-40 mt-2 min-w-48 rounded-xl border border-border bg-card py-1 shadow-[0_18px_48px_rgb(0_0_0/0.3)]">
           {GAMES.map((g) => (
             <li key={g.href}>
               <Link href={g.href} className="block px-3 py-2 text-sm hover:bg-muted">

@@ -51,7 +51,7 @@ async function Changes({ searchParams }: { searchParams: Promise<{ patch?: strin
           </p>
           <ul className="space-y-4">
             {data.champions.map((ch) => (
-              <li key={ch.id} className="border border-border bg-card p-4">
+              <li key={ch.id} className="rounded-xl border border-border bg-card p-4">
                 <div className="flex items-center gap-3">
                   <Link href={`/lol/champions/${ch.id}`} className="shrink-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -96,7 +96,7 @@ async function Changes({ searchParams }: { searchParams: Promise<{ patch?: strin
               <h2>Objets</h2>
               <ul className="space-y-3">
                 {data.items.map((it) => (
-                  <li key={it.id} className="border border-border bg-card p-4 text-sm">
+                  <li key={it.id} className="rounded-xl border border-border bg-card p-4 text-sm">
                     <Link href={`/lol/objets/${it.id}`} className="flex items-center gap-3 font-medium hover:underline">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={it.icon} alt="" width={32} height={32} className="size-8" />

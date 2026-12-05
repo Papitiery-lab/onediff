@@ -14,7 +14,7 @@ export function RatingBadge({ score, size = "sm", className }: { score: number; 
   const lg = size === "lg";
   return (
     <span
-      className={cn("inline-flex flex-col items-center bg-[#1f0f07] font-pixel leading-none", lg ? "px-4 py-2.5" : "px-2 py-1", className)}
+      className={cn("inline-flex flex-col items-center rounded-lg bg-[#1f0f07] font-pixel leading-none", lg ? "px-4 py-2.5" : "px-2 py-1", className)}
       style={{ border: `2px solid ${color}` }}
       aria-label={`Note 1DIFF ${score} sur 100`}
       title="Note 1DIFF sur 100"
@@ -91,7 +91,7 @@ const PIXELS: [string, string][] = [
 export function Mascot({ says }: { says: string }) {
   return (
     <span className="flex items-end gap-2.5">
-      <span className="border-2 border-foreground px-2.5 py-1.5 text-[13px]">{says}</span>
+      <span className="rounded-lg border border-border bg-card px-2.5 py-1.5 text-[13px]">{says}</span>
       <svg width="42" height="54" viewBox="0 0 7 9" shapeRendering="crispEdges" aria-hidden="true" className="block flex-none">
         {PIXELS.flatMap(([fill, cells]) =>
           cells.split(" ").map((c) => <rect key={fill + c} x={+c[0]} y={+c[1]} width="1" height="1" fill={fill} />),

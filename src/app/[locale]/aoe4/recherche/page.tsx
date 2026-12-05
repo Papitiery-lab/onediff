@@ -2,6 +2,7 @@ import { Link } from "@/i18n/navigation";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { searchPlayers } from "@/games/aoe4/aoe4world/client";
+import { forgivingPlayerSearch } from "@/games/aoe4/aoe4world/forgiving-search";
 import { Card, CardContent } from "@/components/ui/card";
 import { SearchForm } from "../../search-form";
 import { AddToMyAccounts } from "@/games/aoe4/components/my-accounts";
@@ -19,7 +20,7 @@ async function Results({ searchParams }: { searchParams: Promise<{ q?: string }>
   if (/^\d+$/.test(q)) redirect(`/aoe4/joueurs/${q}`);
   if (q.length < 3) return <p className="text-muted-foreground">{t("min")}</p>;
 
-  const { players } = await searchPlayers(q);
+  const players = await forgivingPlayerSearch(q, searchPlayers);
   if (players.length === 1) redirect(`/aoe4/joueurs/${players[0].profile_id}`);
   if (players.length === 0) return <p className="text-muted-foreground">{t("none", { q })}</p>;
 

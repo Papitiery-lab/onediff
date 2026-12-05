@@ -35,7 +35,7 @@ export default function GlobalNotFound() {
           <section lang="en" className="space-y-3 border-t border-border pt-6">
             <h2 className="text-xl font-bold tracking-tight">This page doesn&apos;t exist.</h2>
             <p className="text-muted-foreground">The link may be old, or the address may have a typo.</p>
-            <Link href="/en" className="inline-flex h-10 items-center border border-foreground px-4 text-sm font-medium hover:bg-muted">
+            <Link href="/en" className="inline-flex h-10 items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted">
               Back to home
             </Link>
           </section>

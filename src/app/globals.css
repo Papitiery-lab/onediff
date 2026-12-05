@@ -9,8 +9,8 @@
   --font-heading: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  /* The pixel face is gone (logo only): former pixel spots now use Geist Mono. */
-  --font-pixel: var(--font-geist-mono), ui-monospace, monospace;
+  /* The pixel face is gone (logo only): former pixel spots (small caps labels) now use Geist. Figures use `score` or font-mono. */
+  --font-pixel: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   /* 1DIFF brand tokens (charte du 4 décembre 2026) */
   --color-brand: var(--brand);
   --color-on-brand: var(--on-brand);
@@ -230,26 +230,26 @@
 }
 
 @utility shadow-hard {
-  box-shadow: 4px 4px 0 var(--shadow-hard);
+  box-shadow: 0 16px 40px -18px rgb(0 0 0 / 0.5);
 }
 
-/* Main button: hard rust shadow, a mandarin glow on hover, sinks on press. */
+/* Main button: a mandarin glow on hover, a small press. */
 @utility btn-press {
   border-radius: 8px;
   font-weight: 600;
-  box-shadow: 3px 3px 0 #c8401c;
+  /* Validated mockup (05/12): no offset shadow, a warm glow on hover and a small press. */
+  transition: box-shadow 150ms, transform 150ms;
   &:hover {
-    box-shadow: 3px 3px 0 #c8401c, 0 0 24px rgb(255 143 31 / 0.45);
+    box-shadow: 0 0 24px rgb(255 143 31 / 0.45);
   }
   &:active {
-    transform: translate(3px, 3px);
-    box-shadow: none;
+    transform: scale(0.97);
   }
 }
 
-/* The one highlighted block of a screen: hard rust shadow. */
+/* The one highlighted block of a screen: a soft warm shadow, no offset (mockup 05/12). */
 @utility shadow-stack {
-  box-shadow: 4px 4px 0 #c8401c;
+  box-shadow: 0 16px 40px -18px rgb(200 64 28 / 0.55);
 }
 
 /* Scores and big figures in Geist Mono. */
@@ -273,7 +273,7 @@
   background: var(--card);
   border: 1px solid rgb(255 143 31 / 0.5);
   border-radius: 12px;
-  box-shadow: 4px 4px 0 #c8401c;
+  box-shadow: 0 16px 40px -18px rgb(200 64 28 / 0.55);
 }
 
 /* Titles: Geist, bold and tight. The pixel face stays in the logo. */
@@ -307,6 +307,11 @@ h1.h1-sm {
     radial-gradient(120% 80% at 100% 100%, #0c1a33 0%, transparent 60%),
     radial-gradient(90% 70% at 0% 0%, #2a1408 0%, transparent 60%),
     #100b0c;
+}
+/* Pages with their own big search (AoE IV home) hide the small one of the header. */
+body:has([data-big-search]) .header-search {
+  /* Beats the lg:block utility of the form. */
+  display: none !important;
 }
 body:has([data-home]) .site-header {
   display: none;

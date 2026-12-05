@@ -49,7 +49,7 @@ export function EconomyView({ report, viewer, myTeam, ages, solo }: { report: Ec
     <div className="space-y-5">
       <ReadingList readings={report.readings} />
 
-      <div className="border border-border bg-card p-4">
+      <div className="rounded-xl border border-border bg-card p-4">
         <p className="mb-2 text-sm font-medium">Revenu par minute{solo ? "" : ", moyenne par joueur"}</p>
         <ArmyChart
           points={report.income}
