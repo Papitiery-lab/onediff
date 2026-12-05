@@ -4,6 +4,7 @@ import type {
   Game,
   GameSummary,
   GamesPage,
+  LastGame,
   LeaderboardPage,
   MapCivStats,
   MapStats,
@@ -52,6 +53,22 @@ export async function getPlayerBySteamId(steamId: string): Promise<Player | null
   if (!/^\d{17}$/.test(steamId)) return null;
   try {
     return await getJson<Player>(`/api/v0/players/${steamId}`);
+  } catch (e) {
+    if ((e as Partial<Aoe4WorldError>).status === 404) return null;
+    throw e;
+  }
+}
+
+/**
+ * The player's game in progress, or the last one (aoe4world sees a game as soon as it starts).
+ * Cached 10 s: a page that refreshes every 15 s costs aoe4world at most one request per player every 10 s,
+ * however many people watch it, like the aoe4world overlay does.
+ */
+export async function getLastGame(profileId: number): Promise<LastGame | null> {
+  "use cache";
+  cacheLife({ stale: 10, revalidate: 10, expire: 60 });
+  try {
+    return await getJson<LastGame>(`/api/v0/players/${profileId}/games/last`);
   } catch (e) {
     if ((e as Partial<Aoe4WorldError>).status === 404) return null;
     throw e;

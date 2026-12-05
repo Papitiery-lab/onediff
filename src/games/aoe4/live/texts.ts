@@ -1,0 +1,68 @@
+// Texts of the "Partie en cours" page, in French and English.
+// To move into messages/fr.json and messages/en.json once the next-intl base is merged.
+
+export const LIVE_TEXTS = {
+  fr: {
+    title: "Partie en cours",
+    intro: "Lance une partie : tes adversaires s'affichent ici tout seuls, en quelques secondes.",
+    waiting: "En attente de ta prochaine partie",
+    waitingHint: "La page se met à jour toute seule. Garde-la ouverte sur un deuxième écran ou ton téléphone.",
+    live: "En direct",
+    lastGame: "Ta dernière partie",
+    opponents: "En face",
+    opponentTeam: "Équipe adverse",
+    allies: "Ton équipe",
+    you: "toi",
+    winRate: "victoires",
+    games: "parties",
+    best: "record",
+    civRecord: (games: number, rate: number | null) =>
+      games === 0 ? "Première partie avec cette civ" : `${games} parties avec cette civ · ${rate ?? "–"}\u00a0% de victoires`,
+    random: "civ aléatoire",
+    favorites: "Civs favorites",
+    form: "Forme récente",
+    streakWin: (n: number) => `${n} victoires de suite`,
+    streakLoss: (n: number) => `${n} défaites de suite`,
+    unranked: "Non classé",
+    profile: "Voir le profil",
+    analysis: "Analyser la partie",
+    updated: "Mis à jour",
+    error: "aoe4world ne répond pas pour l'instant. Nouvel essai dans quelques secondes.",
+    noAccount: "Relie ton compte AoE IV pour que la page trouve tes parties toute seule.",
+    linkAccount: "Relier mon compte",
+    source: "Données aoe4world, rafraîchies toutes les 15 secondes.",
+  },
+  en: {
+    title: "Live game",
+    intro: "Start a game: your opponents show up here on their own, within seconds.",
+    waiting: "Waiting for your next game",
+    waitingHint: "This page updates by itself. Keep it open on a second screen or your phone.",
+    live: "Live",
+    lastGame: "Your last game",
+    opponents: "Opponents",
+    opponentTeam: "Enemy team",
+    allies: "Your team",
+    you: "you",
+    winRate: "wins",
+    games: "games",
+    best: "best",
+    civRecord: (games: number, rate: number | null) =>
+      games === 0 ? "First game with this civ" : `${games} games with this civ · ${rate ?? "–"}% wins`,
+    random: "random civ",
+    favorites: "Favorite civs",
+    form: "Recent form",
+    streakWin: (n: number) => `${n} wins in a row`,
+    streakLoss: (n: number) => `${n} losses in a row`,
+    unranked: "Unranked",
+    profile: "View profile",
+    analysis: "Analyze the game",
+    updated: "Updated",
+    error: "aoe4world is not answering right now. Trying again in a few seconds.",
+    noAccount: "Link your AoE IV account so this page finds your games by itself.",
+    linkAccount: "Link my account",
+    source: "Data from aoe4world, refreshed every 15 seconds.",
+  },
+};
+
+export type LiveLang = keyof typeof LIVE_TEXTS;
+export type LiveTexts = (typeof LIVE_TEXTS)["fr"];
