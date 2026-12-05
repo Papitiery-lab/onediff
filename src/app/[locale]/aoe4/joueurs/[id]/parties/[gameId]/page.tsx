@@ -12,7 +12,7 @@ import { ageRace, detectOpening, missingVillagers, playerTitles, scoreLeaders, t
 import { AgeRaceView, AnalysisTabs, ANALYSIS_VIEWS, LeadersAndDuel, PlayersOverview, type PlayerInsight } from "@/games/aoe4/components/game-insights";
 import { gameVerdict } from "@/games/aoe4/analysis/verdict";
 import { villagerTimeline } from "@/games/aoe4/analysis/villagers";
-import { VerdictView, VillagerStrips } from "@/games/aoe4/components/game-verdict";
+import { AgeDetails, VerdictView, VillagerStrips } from "@/games/aoe4/components/game-verdict";
 import { oneDiffRatings } from "@/games/aoe4/analysis/rating";
 import { matchupReport } from "@/games/aoe4/analysis/matchup";
 import { MatchupView } from "@/games/aoe4/components/matchup-view";
@@ -278,6 +278,7 @@ async function Analysis({
             <section className="space-y-3">
               <H2 id="strategie">Ta stratégie face à la sienne</H2>
               <MatchupView report={matchup} solo={solo} />
+              {verdict && verdict.ages.length > 0 && <AgeDetails verdict={verdict} title={t("ageByAge")} />}
             </section>
           )}
           <div id="compositions" className="scroll-mt-32" />
@@ -327,9 +328,6 @@ async function Analysis({
         </>
       )}
 
-      <p data-reveal className="text-xs text-muted-foreground">
-        Seuils provisoires : ils seront remplacés par les moyennes des joueurs de même Elo et de même civilisation.
-      </p>
     </Reveal>
   );
 }

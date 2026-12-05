@@ -619,7 +619,20 @@
     "armies": "Military units alive",
     "you": "You",
     "yourTeam": "Your team",
-    "them": "Opponents"
+    "them": "Opponents",
+    "ageByAge": "Age by age",
+    "ageFirst": {
+      "us": "{solo, select, true {You get there first} other {Your team gets there first}}",
+      "them": "They get there first",
+      "tie": "Neck and neck"
+    },
+    "ageOutcome": {
+      "ahead": "{solo, select, true {you take the lead} other {your team takes the lead}}",
+      "won": "{solo, select, true {you win the fights} other {your team wins the fights}}",
+      "behind": "they take the lead",
+      "lost": "they win the fights",
+      "even": "nothing is settled yet"
+    }
   },
   "HeaderSearch": {
     "aoe4Label": "Search a civ, unit, building or tech",

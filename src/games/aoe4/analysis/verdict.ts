@@ -13,7 +13,9 @@ import type { Opportunity } from "./game";
  */
 
 export type Tone = "even" | "lost" | "behind" | "ahead" | "won";
-export type AgeVerdict = { age: string; tone: Tone; verdict: string; detail: string; swing: number };
+/** Who reached the age first: the viewer's side, the other side, or both within 20 s. */
+export type FirstIn = "us" | "them" | "tie";
+export type AgeVerdict = { age: string; tone: Tone; verdict: string; detail: string; swing: number; first: FirstIn };
 export type GameVerdict = {
   won: boolean;
   solo: boolean;
@@ -101,7 +103,15 @@ export function gameVerdict(summary: GameSummary, profileId: number, opportuniti
     parts.push(`Écart de score : de ${signed(g0)} à ${signed(g1)}.`);
 
     const scale = Math.max(1, (sum(mine, (p) => scoreAt(p, to)) + sum(theirs, (p) => scoreAt(p, to))) / 2);
-    return [{ age, swing: (g1 - g0) / scale, detail: parts.join(" ") }];
+    const lead: FirstIn =
+      ourAt === null && theirAt === null
+        ? "tie"
+        : theirAt === null || (ourAt !== null && ourAt < theirAt - 20)
+          ? "us"
+          : ourAt === null || theirAt < ourAt - 20
+            ? "them"
+            : "tie";
+    return [{ age, swing: (g1 - g0) / scale, detail: parts.join(" "), lead }];
   });
 
   // The age with the worst swing against the viewer (or the best for a win) is the decisive one.
@@ -114,7 +124,7 @@ export function gameVerdict(summary: GameSummary, profileId: number, opportuniti
     let tone: Tone = Math.abs(x.swing) <= EVEN_SHARE ? "even" : x.swing > 0 ? "ahead" : "behind";
     if (x === decisive && tone !== "even") tone = won && tone === "ahead" ? "won" : !won && tone === "behind" ? "lost" : tone;
     const verdict = { even: "Égalité", lost: "Le tournant", won: "Le tournant", behind: "À accélérer", ahead: "Avance prise" }[tone];
-    return { age: x.age, tone, verdict, detail: x.detail, swing: Math.round(x.swing * 100) / 100 };
+    return { age: x.age, tone, verdict, detail: x.detail, swing: Math.round(x.swing * 100) / 100, first: x.lead };
   });
 
   const exploit = opportunities.slice(0, 4).map((o) => `${o.opponent} : ${o.title.charAt(0).toLowerCase()}${o.title.slice(1)}`);

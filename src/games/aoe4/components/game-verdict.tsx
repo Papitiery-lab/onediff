@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import type { GameVerdict, Tone } from "@/games/aoe4/analysis/verdict";
 import type { VillagerTimeline } from "@/games/aoe4/analysis/villagers";
 
@@ -11,18 +12,23 @@ const TONE: Record<Tone, string> = {
   lost: "text-danger",
 };
 
-/** "What made the difference", one line per age, then the opponents' mistakes to use next time. */
+/** "What made the difference", one short sentence per age, then the opponents' mistakes to use next time. */
 export function VerdictView({ verdict }: { verdict: GameVerdict }) {
+  const t = useTranslations("GameAnalysis");
+  const solo = String(verdict.solo);
   return (
     <div className="shadow-stack mr-3 mb-3 rounded-xl border border-border bg-card px-5 pb-4 sm:px-6">
       {verdict.ages.map((a) => (
         <div
           key={a.age}
-          className="grid gap-x-4 gap-y-1 border-t border-border py-3.5 first:border-t-0 sm:grid-cols-[6.5rem_7.5rem_minmax(0,1fr)] sm:items-baseline"
+          className="grid gap-x-4 gap-y-1 border-t border-border py-3 first:border-t-0 sm:grid-cols-[6.5rem_7.5rem_minmax(0,1fr)] sm:items-baseline"
         >
-          <span className="font-pixel text-sm uppercase">{a.age}</span>
+          <span className="text-sm font-semibold">{a.age}</span>
           <span className={`text-sm font-semibold ${TONE[a.tone]}`}>{a.verdict}</span>
-          <span className="text-[15px] leading-relaxed">{a.detail}</span>
+          {/* One sentence here; the timings and losses live in the Combats tab (UI/UX review 05/12). */}
+          <span className="text-[15px]">
+            {t(`ageFirst.${a.first}`, { solo })}, {t(`ageOutcome.${a.tone}`, { solo })}.
+          </span>
         </div>
       ))}
       {verdict.exploit.length > 0 && (
@@ -36,6 +42,24 @@ export function VerdictView({ verdict }: { verdict: GameVerdict }) {
           ))}
         </div>
       )}
+    </div>
+  );
+}
+
+/** Every age with its timings, losses and score swing: the detail behind the summary's sentences. */
+export function AgeDetails({ verdict, title }: { verdict: GameVerdict; title: string }) {
+  return (
+    <div className="rounded-xl border border-border bg-card px-4">
+      <p className="pt-3 text-sm font-medium">{title}</p>
+      {verdict.ages.map((a) => (
+        <div key={a.age} className="grid gap-x-4 gap-y-1 border-t border-border py-3 first:border-t-0 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-baseline [&:nth-child(2)]:border-t-0">
+          <span className="text-sm font-semibold">
+            {a.age}
+            <span className={`block font-normal ${TONE[a.tone]}`}>{a.verdict}</span>
+          </span>
+          <span className="text-sm leading-relaxed text-muted-foreground">{a.detail}</span>
+        </div>
+      ))}
     </div>
   );
 }

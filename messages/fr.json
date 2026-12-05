@@ -619,7 +619,20 @@
     "armies": "Unités militaires en vie",
     "you": "Toi",
     "yourTeam": "Ton équipe",
-    "them": "En face"
+    "them": "En face",
+    "ageByAge": "Âge par âge",
+    "ageFirst": {
+      "us": "{solo, select, true {Tu arrives le premier} other {Ton équipe arrive la première}}",
+      "them": "Ils arrivent avant",
+      "tie": "Arrivées au coude-à-coude"
+    },
+    "ageOutcome": {
+      "ahead": "{solo, select, true {tu prends l'avantage} other {vous prenez l'avantage}}",
+      "won": "{solo, select, true {tu gagnes les combats} other {vous gagnez les combats}}",
+      "behind": "ils prennent l'avantage",
+      "lost": "ils gagnent les combats",
+      "even": "rien ne se décide"
+    }
   },
   "HeaderSearch": {
     "aoe4Label": "Chercher une civ, une unité, un bâtiment ou une techno",
