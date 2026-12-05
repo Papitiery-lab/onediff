@@ -1,0 +1,88 @@
+import { describe, expect, it } from "vitest";
+import { mergeGames } from "./accounts";
+import type { Game } from "./types";
+import { ageAdvice, ageTimes, durationTally, frequentTeammates, headToHead, mapTally, median, recentForm, seasonsOf } from "./player-stats";
+import { rankProgress } from "./stats";
+
+const pl = (profile_id: number, result: "win" | "loss", rating_diff = 10) => ({
+  player: { profile_id, name: `P${profile_id}`, result, civilization: "french", rating_diff },
+});
+const game = (id: number, map: string, duration: number, teams: ReturnType<typeof pl>[][], season = 15): Game =>
+  ({ game_id: id, started_at: `2026-12-0${id}T20:00:00Z`, duration, map, kind: "rm_2v2", leaderboard: "rm_team", patch: 1, season, teams }) as Game;
+
+// Account 1 and its second account 2, teammate 7 twice, teammate 8 once.
+const games = mergeGames([
+  {
+    account: 1,
+    games: [
+      game(3, "The Pit", 1900, [[pl(1, "win", 15), pl(7, "win")], [pl(9, "loss"), pl(10, "loss")]]),
+      game(2, "Dry Arabia", 700, [[pl(1, "loss", -12), pl(7, "loss")], [pl(9, "win"), pl(10, "win")]], 14),
+    ],
+  },
+  { account: 2, games: [game(1, "The Pit", 400, [[pl(2, "loss", -8), pl(8, "loss")], [pl(9, "win"), pl(10, "win")]])] },
+]);
+
+describe("player stats", () => {
+  it("counts maps with their win rate", () => {
+    expect(mapTally(games)[0]).toEqual({ key: "The Pit", games: 2, wins: 1, winRate: 50 });
+  });
+
+  it("keeps every duration bucket, in order", () => {
+    expect(durationTally(games).map((b) => b.games)).toEqual([1, 1, 0, 1]);
+  });
+
+  it("lists frequent teammates without the player's own accounts", () => {
+    expect(frequentTeammates(games, [1, 2])).toEqual([{ profileId: 7, name: "P7", games: 2, wins: 1, winRate: 50 }]);
+  });
+
+  it("gives the recent form newest first, across accounts", () => {
+    expect(recentForm(games).map((f) => [f.gameId, f.diff])).toEqual([
+      [3, 15],
+      [2, -12],
+      [1, -8],
+    ]);
+  });
+
+  it("lists seasons newest first", () => {
+    expect(seasonsOf(games.map((g) => g.game))).toEqual([15, 14]);
+  });
+});
+
+describe("age times", () => {
+  const rows = ageTimes([
+    { result: "win", feudalAt: 300, castleAt: 900, imperialAt: null },
+    { result: "win", feudalAt: 320, castleAt: 1000, imperialAt: null },
+    { result: "loss", feudalAt: 330, castleAt: 760, imperialAt: 1700 },
+  ]);
+
+  it("takes the median in wins and in losses", () => {
+    expect(median([3, 1, 2])).toBe(2);
+    expect(rows[0]).toMatchObject({ games: 3, win: 310, loss: 330 });
+    expect(rows[2]).toMatchObject({ games: 1, win: null, loss: 1700 });
+  });
+
+  it("points out the biggest gap", () => {
+    expect(ageAdvice(rows)).toMatch(/Château 3 minutes plus tôt quand tu perds/);
+    expect(ageAdvice(ageTimes([{ result: "win", feudalAt: 300, castleAt: null, imperialAt: null }]))).toBeNull();
+  });
+});
+
+describe("rankProgress", () => {
+  it("counts the points to the next division", () => {
+    expect(rankProgress(810)).toMatchObject({ level: "gold_2", next: { level: "gold_3", min: 900 }, missing: 90 });
+    expect(rankProgress(399).next?.level).toBe("bronze_2");
+    expect(rankProgress(1650)).toMatchObject({ level: "conqueror_3", next: null, missing: 0 });
+  });
+});
+
+describe("headToHead", () => {
+  const raw = games.map((g) => g.game);
+  it("splits games played together and against", () => {
+    const h = headToHead(raw, 1, 7);
+    expect(h.together).toEqual({ games: 2, wins: 1, winRate: 50 });
+    expect(h.against.games).toBe(0);
+    const v = headToHead(raw, 1, 9);
+    expect(v.against).toEqual({ games: 2, wins: 1, winRate: 50 });
+    expect(v.latest[0].game.game_id).toBe(3);
+  });
+});

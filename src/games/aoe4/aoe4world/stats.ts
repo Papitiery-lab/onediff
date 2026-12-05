@@ -76,3 +76,51 @@ export function rankLevelLabel(level?: string | null): string | null {
   const base = LEVELS[name] ?? name;
   return n ? `${base} ${ROMAN[Number(n)] ?? n}` : base;
 }
+
+/**
+ * Rank point thresholds of the ranked ladders (official table, checked against the
+ * aoe4world leaderboards in December 2026, season 15: same thresholds solo and team).
+ */
+export const RANK_TIERS: { level: string; min: number }[] = [
+  { level: "bronze_1", min: 0 },
+  { level: "bronze_2", min: 400 },
+  { level: "bronze_3", min: 450 },
+  { level: "silver_1", min: 500 },
+  { level: "silver_2", min: 600 },
+  { level: "silver_3", min: 650 },
+  { level: "gold_1", min: 700 },
+  { level: "gold_2", min: 800 },
+  { level: "gold_3", min: 900 },
+  { level: "platinum_1", min: 1000 },
+  { level: "platinum_2", min: 1100 },
+  { level: "platinum_3", min: 1150 },
+  { level: "diamond_1", min: 1200 },
+  { level: "diamond_2", min: 1300 },
+  { level: "diamond_3", min: 1350 },
+  { level: "conqueror_1", min: 1400 },
+  { level: "conqueror_2", min: 1500 },
+  { level: "conqueror_3", min: 1600 },
+];
+
+export type RankProgress = {
+  level: string;
+  next: { level: string; min: number } | null;
+  /** Points still needed for the next division, 0 at the top. */
+  missing: number;
+  /** Share of the current division done, 0 to 1. */
+  progress: number;
+};
+
+/** Where a rating stands between its division and the next one. */
+export function rankProgress(rating: number): RankProgress {
+  const i = RANK_TIERS.findLastIndex((t) => rating >= t.min);
+  const cur = RANK_TIERS[Math.max(0, i)];
+  const next = RANK_TIERS[i + 1] ?? null;
+  if (!next) return { level: cur.level, next: null, missing: 0, progress: 1 };
+  return {
+    level: cur.level,
+    next,
+    missing: next.min - rating,
+    progress: Math.min(1, Math.max(0, (rating - cur.min) / (next.min - cur.min))),
+  };
+}

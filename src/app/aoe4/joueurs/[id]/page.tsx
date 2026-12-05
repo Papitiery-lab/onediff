@@ -12,6 +12,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { CountUp } from "@/components/motion/count-up";
 import { Reveal } from "@/components/motion/reveal";
 import { SeasonPanel } from "@/games/aoe4/components/season-panel";
+import { PlayerTabs } from "@/games/aoe4/components/player-tabs";
 
 type Search = { mode?: string; page?: string };
 
@@ -60,6 +61,8 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
           </div>
         </div>
       </header>
+
+      <PlayerTabs id={id} current="parties" />
 
       <div data-reveal>
         <SeasonPanel player={player} />

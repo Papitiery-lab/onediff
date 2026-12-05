@@ -1,0 +1,44 @@
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
+
+/** A flat block of the statistics tab. */
+export function StatBlock({ title, hint, children, className }: { title: string; hint?: string; children: ReactNode; className?: string }) {
+  return (
+    <section className={cn("flex min-w-0 flex-col gap-3 border border-border bg-card p-4 sm:p-5", className)}>
+      <div>
+        <h3 className="text-[15px] font-semibold">{title}</h3>
+        {hint && <p className="mt-1 text-[13px] text-muted-foreground">{hint}</p>}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+/** Win rate drawn as 10 pixel segments: lit in green (or red under 50 %) up to the rate. */
+export function WinSegments({ rate }: { rate: number }) {
+  const lit = Math.round(rate / 10);
+  const tone = rate >= 50 ? "bg-success" : "bg-danger";
+  return (
+    <div aria-hidden className="flex gap-0.5">
+      {Array.from({ length: 10 }, (_, i) => (
+        <span key={i} className={cn("h-2.5 flex-1", i < lit ? tone : "bg-muted")} />
+      ))}
+    </div>
+  );
+}
+
+/** One line of a tally: name, win rate, segments, then games and wins. */
+export function WinRow({ name, rate, games, wins }: { name: ReactNode; rate: number; games: number; wins: number }) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <div className="flex justify-between gap-3 text-sm">
+        <span className="min-w-0 truncate">{name}</span>
+        <span className="score tabular-nums">{rate} %</span>
+      </div>
+      <WinSegments rate={rate} />
+      <span className="text-xs text-muted-foreground">
+        {games} partie{games > 1 ? "s" : ""} · {wins} victoire{wins > 1 ? "s" : ""}
+      </span>
+    </div>
+  );
+}
