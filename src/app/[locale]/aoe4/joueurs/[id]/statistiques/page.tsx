@@ -2,8 +2,8 @@ import { PageSources } from "@/components/common/page-sources";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { readSession } from "@/core/auth/cookies";
-import { profileIds } from "@/core/auth/session";
+import { myProfiles } from "@/games/aoe4/my-profiles";
+import { AccountSwitch } from "@/games/aoe4/components/account-switch";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { mergeGames, parseProfileIds, type AccountGame } from "@/games/aoe4/aoe4world/accounts";
 import { Aoe4WorldError, summaryOrNull, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
@@ -82,7 +82,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
 
   // Several accounts of one person are added up: the ones named in ?avec=, or the
   // signed-in player's own accounts when this profile is one of them.
-  const mine = profileIds(await readSession());
+  const mine = await myProfiles();
   const extra = sp.seul ? [] : sp.avec ? parseProfileIds(sp.avec, 4) : mine.includes(id) ? mine : [];
   const ids = [id, ...extra.filter((x) => x !== id)].slice(0, 5);
 
@@ -105,16 +105,35 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
   const path = `/aoe4/joueurs/${id}/statistiques`;
   const tabQuery = withParams("", keep, {});
 
+  // The player's own accounts: all added up, or each one on its own.
+  const own = !sp.avec && mine.length > 1 && mine.includes(id);
+  const filters = { mode: sp.mode, saison: sp.saison };
+  const switcher = own && (
+    <Suspense fallback={null}>
+      <AccountSwitch
+        accounts={mine}
+        current={ids.length > 1 ? "all" : id}
+        allHref={withParams(`/aoe4/joueurs/${mine[0]}/statistiques`, filters, {})}
+        accountHref={(x) => withParams(`/aoe4/joueurs/${x}/statistiques`, filters, { seul: "1" })}
+      />
+    </Suspense>
+  );
+
   const header = (
     <header className="space-y-1">
       <h1 className="text-4xl font-semibold tracking-tight">{player.name}</h1>
       <p className="text-sm text-muted-foreground">
         {ids.length > 1 ? (
           <>
-            {t("combined", { names: players.map((p) => p.name).join(" + ") })} ·{" "}
-            <Link className="text-brand-text hover:underline" href={withParams(path, { mode: sp.mode, saison: sp.saison }, { seul: "1" })}>
-              {t("thisOnly")}
-            </Link>
+            {t("combined", { names: players.map((p) => p.name).join(" + ") })}
+            {!own && (
+              <>
+                {" "}·{" "}
+                <Link className="text-brand-text hover:underline" href={withParams(path, { mode: sp.mode, saison: sp.saison }, { seul: "1" })}>
+                  {t("thisOnly")}
+                </Link>
+              </>
+            )}
           </>
         ) : (
           <>{t("fromPublic")}</>
@@ -127,6 +146,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
     return (
       <div className="space-y-6">
         {header}
+        {switcher}
         <PlayerTabs id={id} current="statistiques" query={tabQuery} />
         <p className="text-muted-foreground">{t("noGames")}</p>
       </div>
@@ -167,6 +187,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
   return (
     <div className="space-y-6">
       {header}
+      {switcher}
       <PlayerTabs id={id} current="statistiques" query={tabQuery} />
 
       <div className="space-y-2">
