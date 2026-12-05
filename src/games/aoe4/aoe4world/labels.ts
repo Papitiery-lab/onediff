@@ -143,3 +143,12 @@ export function modeOrder(id: string): number {
 }
 export const isListedMode = (id: string) => Number.isFinite(modeOrder(id));
 export const byModeOrder = (a: string, b: string) => modeOrder(a) - modeOrder(b);
+
+/**
+ * The leaderboard value /players/{id}/games understands for a profile mode key.
+ * That endpoint knows "rm_1v1"…"rm_4v4" but not the profile's "rm_1v1_elo"… keys, and an unknown value
+ * silently returns every game, so the mode filter looked like it did nothing.
+ */
+export function gamesLeaderboard(mode: string | undefined): string | undefined {
+  return mode?.replace(/^(rm_\dv\d)_elo$/, "$1");
+}
