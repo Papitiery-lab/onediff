@@ -19,7 +19,12 @@ export async function getDb(): Promise<Db | null> {
     else {
       const sql = neon(url);
       const db: Db = { query: async (text, params) => (await sql.query(text, params ?? [])) as never };
-      cached = { db, ready: migrate(db) };
+      const ready = migrate(db);
+      // A failed migration (network blip) must not poison the process: retry on the next call.
+      ready.catch(() => {
+        cached = undefined;
+      });
+      cached = { db, ready };
     }
   }
   if (!cached) return null;
