@@ -22,6 +22,20 @@ describe("aoe2cm drafts", () => {
     expect(d.picks[1]).toContain("knights_templar");
     expect(d.url).toBe("https://aoe2cm.net/draft/kUKPf");
   });
+  it("counts a snipe (removing the opponent's pick) as a ban", () => {
+    const d = parseDraft("jTQqa", {
+      nameHost: "A",
+      nameGuest: "B",
+      events: [
+        { player: "HOST", actionType: "pick", chosenOptionId: "aoe4.Byzantines" },
+        { player: "GUEST", actionType: "pick", chosenOptionId: "aoe4.Rus" },
+        { player: "GUEST", actionType: "snipe", chosenOptionId: "aoe4.Byzantines" },
+        { player: "NONE", action: "REVEAL_ALL" },
+      ],
+    });
+    expect(d.bans).toEqual([[], ["byzantines"]]);
+    expect(d.picks).toEqual([["byzantines"], ["rus"]]);
+  });
   it("counts a civ once per draft", () => {
     const s = draftStats([parseDraft("a", raw), parseDraft("b", raw)]);
     expect(s.get("zhu_xis_legacy")).toEqual({ banned: 2, picked: 0 });

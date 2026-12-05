@@ -771,7 +771,7 @@
     "picked": "Drafted",
     "banned": "Banned",
     "pickedHelp": "Drafted: number of drafts where a player took it.",
-    "bannedHelp": "Banned: number of drafts where it was banned, by either player.",
+    "bannedHelp": "Banned: number of drafts where it was banned or sniped from the opponent.",
     "draftsSource": "{count, plural, =0 {No draft read on aoe2cm.net} one {From # draft on aoe2cm.net} other {From # drafts on aoe2cm.net}}",
     "draftsMissing": "{count, plural, one {# draft isn't answering right now.} other {# drafts aren't answering right now.}}",
     "noDrafts": "This tournament doesn't publish its drafts: only played civilizations are known.",

@@ -13,7 +13,7 @@ export type Draft = {
   url: string;
   /** Host and guest names as typed in the draft (not always the Liquipedia spelling). */
   players: [string, string];
-  /** aoe4world civilization slugs, per side (0 = host, 1 = guest). Duplicates removed. */
+  /** aoe4world civilization slugs, per side (0 = host, 1 = guest). Duplicates removed. Bans include snipes. */
   bans: [string[], string[]];
   picks: [string[], string[]];
 };
@@ -40,7 +40,8 @@ export function parseDraft(id: string, raw: RawDraft): Draft {
     const side = e.player === "HOST" ? 0 : e.player === "GUEST" ? 1 : null;
     const civ = civSlug(e.chosenOptionId);
     if (side === null || !civ) continue;
-    if (e.actionType === "ban") bans[side].add(civ);
+    // A "snipe" removes a civ the opponent picked: for stats it is a ban.
+    if (e.actionType === "ban" || e.actionType === "snipe") bans[side].add(civ);
     else if (e.actionType === "pick") picks[side].add(civ);
   }
   return {
