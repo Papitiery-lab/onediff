@@ -1,5 +1,5 @@
 import type { ModeStats, Player, SeasonStats } from "@/games/aoe4/aoe4world/types";
-import { rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
+import { rankLevelLabel, rankProgress } from "@/games/aoe4/aoe4world/stats";
 import { RankBadge } from "./rank-badge";
 
 const LADDERS = [
@@ -13,6 +13,29 @@ const pct = (n?: number) => (n === undefined ? "–" : `${n.toFixed(1).replace("
 /** Best past season of a ladder, by points. */
 function bestPast(m?: ModeStats): SeasonStats | undefined {
   return (m?.previous_seasons ?? []).filter((s) => s.games_count && s.rank_level && s.rank_level !== "unranked").sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))[0];
+}
+
+/** "90 points avant Or III", with how much of the current division is done. */
+function NextRank({ rating }: { rating: number }) {
+  const r = rankProgress(rating);
+  if (!r.next) return <p className="text-sm text-muted-foreground">Division la plus haute atteinte.</p>;
+  return (
+    <div className="space-y-1 pt-1">
+      <p className="text-sm">
+        <span className="font-pixel tabular-nums">{r.missing}</span> point{r.missing > 1 ? "s" : ""} avant {rankLevelLabel(r.next.level)}
+      </p>
+      <div
+        className="h-1.5 w-44 max-w-full bg-muted"
+        role="progressbar"
+        aria-label={`Progression vers ${rankLevelLabel(r.next.level)}`}
+        aria-valuenow={Math.round(100 * r.progress)}
+        aria-valuemin={0}
+        aria-valuemax={100}
+      >
+        <div className="h-full bg-brand" style={{ width: `${Math.round(100 * r.progress)}%` }} />
+      </div>
+    </div>
+  );
 }
 
 function LadderCard({ label, m, season }: { label: string; m?: ModeStats; season: number | undefined }) {
@@ -36,6 +59,7 @@ function LadderCard({ label, m, season }: { label: string; m?: ModeStats; season
             <p className="text-sm text-muted-foreground tabular-nums">
               {m!.games_count} parties · {m!.wins_count} V · {m!.losses_count} D · {pct(m!.win_rate)}
             </p>
+            <NextRank rating={m!.rating ?? 0} />
           </>
         ) : (
           <p className="text-sm text-muted-foreground">

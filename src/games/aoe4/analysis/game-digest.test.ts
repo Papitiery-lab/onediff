@@ -1,0 +1,44 @@
+import { describe, expect, it } from "vitest";
+import type { GameSummary } from "@/games/aoe4/aoe4world/types";
+import { averagePlace, openingTally, titleTally } from "@/games/aoe4/aoe4world/player-stats";
+import summary from "./__fixtures__/game-263557723-summary.json";
+import { digestGame } from "./game-digest";
+
+const s = summary as unknown as GameSummary;
+
+describe("digestGame on a real 2v2", () => {
+  const digests = s.players.map((p) => digestGame(s, Number(p.profileId))!);
+
+  it("ranks each player inside the team", () => {
+    expect(digests.map((d) => d.teamPlace?.size)).toEqual([2, 2, 2, 2]);
+    expect(digests.map((d) => d.teamPlace!.place).sort()).toEqual([1, 1, 2, 2]);
+  });
+
+  it("keeps three army units at most, villagers out", () => {
+    for (const d of digests) {
+      expect(d.topUnits.length).toBeLessThanOrEqual(3);
+      expect(d.topUnits.some((u) => /villager/.test(u.key))).toBe(false);
+    }
+  });
+
+  it("gives one MVP in the game", () => {
+    expect(digests.filter((d) => d.titles.some((t) => t.id === "mvp"))).toHaveLength(1);
+  });
+
+  it("returns null for a player not in the game", () => {
+    expect(digestGame(s, 1)).toBeNull();
+  });
+});
+
+describe("tallies over digests", () => {
+  const samples = [
+    { result: "win" as const, opening: { label: "Rush féodal" }, titles: [{ id: "mvp", label: "MVP", good: true }], teamPlace: { place: 1, size: 2 } },
+    { result: "loss" as const, opening: { label: "Rush féodal" }, titles: [], teamPlace: { place: 2, size: 3 } },
+    { result: "win" as const, opening: null, titles: [{ id: "mvp", label: "MVP", good: true }], teamPlace: null },
+  ];
+  it("counts openings, titles and the average place", () => {
+    expect(openingTally(samples)).toEqual([{ key: "Rush féodal", games: 2, wins: 1, winRate: 50 }]);
+    expect(titleTally(samples)[0]).toMatchObject({ id: "mvp", games: 2 });
+    expect(averagePlace(samples)).toEqual({ place: 1.5, size: 2.5 });
+  });
+});
