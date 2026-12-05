@@ -1,3 +1,4 @@
+import { PageSources } from "@/components/common/page-sources";
 import { Fragment } from "react";
 import { parseRichText } from "@/games/aoe4/aoe4guides/rich-text";
 import { resolve } from "@/games/aoe4/data/names";
@@ -33,14 +34,15 @@ export function RichText({ html }: { html?: string }) {
   );
 }
 
+/** Credit for a build order, shown in the footer's "Sources" panel rather than in the page. */
 export function SourceCredit({ href = "https://aoe4guides.com", label = "aoe4guides.com" }: { href?: string; label?: string }) {
   return (
-    <p className="text-sm text-muted-foreground">
-      Source :{" "}
-      <a href={href} className="text-brand-text underline-offset-2 hover:underline">
+    <PageSources>
+      Build order :{" "}
+      <a href={href} className="underline underline-offset-2">
         {label}
       </a>
-      , build orders écrits par la communauté.
-    </p>
+      , écrit par la communauté.
+    </PageSources>
   );
 }
