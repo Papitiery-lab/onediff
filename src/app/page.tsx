@@ -16,7 +16,13 @@ const AOE4_LINKS = [
   { href: "/aoe4/builds", label: "Builds", text: "Les build orders d'aoe4guides, étape par étape." },
 ];
 
-const SOON = ["League of Legends", "Teamfight Tactics", "World of Warcraft", "Counter-Strike 2", "Valorant"];
+const LOL_LINKS = [
+  { href: "/lol/champions", label: "Champions", text: "Sorts, statistiques et conseils, à jour à chaque patch." },
+  { href: "/lol/objets", label: "Objets", text: "Prix, recettes et effets des objets de la Faille." },
+  { href: "/lol/runes", label: "Runes", text: "Les cinq voies et toutes leurs runes." },
+];
+
+const SOON = ["Teamfight Tactics", "World of Warcraft", "Counter-Strike 2", "Valorant"];
 
 export default function Home() {
   return (
@@ -64,7 +70,8 @@ export default function Home() {
       </section>
 
       <section className="grid gap-8 lg:grid-cols-3 lg:items-start">
-        <div className="featured-gold p-5 sm:p-6 lg:col-span-2">
+        <div className="space-y-8 lg:col-span-2">
+        <div className="featured-gold p-5 sm:p-6">
           <div className="flex items-baseline justify-between gap-4">
             <h2 className="no-pixel font-pixel text-2xl">Age of Empires IV</h2>
             <Link href="/aoe4" className="inline-flex shrink-0 items-center gap-1 text-sm font-medium underline-offset-4 hover:underline">
@@ -84,6 +91,30 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </div>
+
+        <div className="border border-border bg-card p-5 sm:p-6">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="no-pixel font-pixel text-2xl">League of Legends</h2>
+            <Link href="/lol" className="inline-flex shrink-0 items-center gap-1 text-sm font-medium underline-offset-4 hover:underline">
+              Tout voir <ArrowUpRight className="size-4" />
+            </Link>
+          </div>
+          <ul className="mt-4 divide-y divide-border border-t border-border">
+            {LOL_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="group flex items-start justify-between gap-4 py-3">
+                  <span>
+                    <span className="font-medium underline-offset-4 group-hover:underline">{l.label}</span>
+                    <span className="block text-sm text-muted-foreground">{l.text}</span>
+                  </span>
+                  <ArrowRight className="mt-1 size-4 shrink-0 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-sm text-muted-foreground">L&apos;historique des parties arrive avec la clé de l&apos;API Riot.</p>
+        </div>
         </div>
 
         <div className="space-y-3">

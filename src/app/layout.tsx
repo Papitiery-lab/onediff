@@ -39,6 +39,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <span className="sm:hidden">AoE IV</span>
               <span className="hidden sm:inline">Age of Empires IV</span>
             </Link>
+            <Link href="/lol" className="text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground">
+              <span className="sm:hidden">LoL</span>
+              <span className="hidden sm:inline">League of Legends</span>
+            </Link>
             <Link href="/esport" className="text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground">
               E-sport
             </Link>
@@ -59,11 +63,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <a className="underline underline-offset-2" href="https://aoe4guides.com">
               aoe4guides.com
             </a>
+            . Champions, objets et runes de LoL :{" "}
+            <a className="underline underline-offset-2" href="https://developer.riotgames.com/docs/lol#data-dragon">
+              Data Dragon
+            </a>
             . Site non commercial et open source.
           </p>
           <p className="mt-1">
             Age of Empires IV © Microsoft Corporation. 1DIFF a été créé selon les Game Content Usage Rules de
             Microsoft. Il n&apos;est ni approuvé ni affilié à Microsoft.
+          </p>
+          <p className="mt-1">
+            1DIFF n&apos;est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque
+            officiellement impliqué dans la production ou la gestion des propriétés de Riot Games. Riot Games et toutes les
+            propriétés associées sont des marques commerciales ou des marques déposées de Riot Games, Inc.
           </p>
         </footer>
       </body>
