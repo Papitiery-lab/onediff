@@ -8,7 +8,7 @@ const ICONS = { no_life: Zap, casual: Coffee, daddy: Baby, night_owl: Moon, week
 
 /** Rhythm badges: when and how much the player plays, on the last weeks. */
 export async function RhythmBadges({ profileIds }: { profileIds: number[] }) {
-  const times = await loadStartTimes(profileIds);
+  const { times } = await loadStartTimes(profileIds);
   // The badges depend on the current time: read it at request time, not while prerendering.
   await io();
   const badges = rhythmBadges(times, new Date());

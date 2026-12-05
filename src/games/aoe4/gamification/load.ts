@@ -1,5 +1,5 @@
 import { mergeGames } from "@/games/aoe4/aoe4world/accounts";
-import { getCivGameCount, summaryOrNull, getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import { getCivGameCounts, summaryOrNull, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { MIN_CONFIDENCE } from "@/games/aoe4/analysis/game-digest";
 import { detectOpening } from "@/games/aoe4/analysis/insights";
 import { CIV_IDS } from "@/games/aoe4/aoe4world/labels";
@@ -13,32 +13,62 @@ async function inBatches<T, R>(items: T[], size: number, fn: (item: T) => Promis
   return out;
 }
 
+/** Waits for `p` at most `ms`, then gives null; the work goes on in the background and fills the cache. */
+function within<T>(p: Promise<T>, ms: number): Promise<T | null> {
+  return Promise.race([p.catch(() => null), new Promise<null>((resolve) => setTimeout(() => resolve(null), ms))]);
+}
+
+/** Counts of one account: the cached count by civ, plus the games started since it was taken. */
+async function accountCounts(id: number): Promise<Map<string, number>> {
+  const [base, recent] = await Promise.all([
+    getCivGameCounts(id, CIV_IDS),
+    getPlayerGames(id, { limit: 50 }).catch(() => ({ games: [] })),
+  ]);
+  const counts = new Map(base.counts);
+  const asOf = new Date(base.asOf).getTime();
+  for (const g of mergeGames([{ account: id, games: recent.games }])) {
+    if (g.me && new Date(g.game.started_at).getTime() > asOf) counts.set(g.me.civilization, (counts.get(g.me.civilization) ?? 0) + 1);
+  }
+  return counts;
+}
+
 /**
- * Civilization masteries of a player's own accounts: one cached request per civ and account
- * (game counts only, cached for hours). A civ whose request fails counts as 0 for now.
+ * Civilization masteries of a player's own accounts. The per-civ counts are cached for days
+ * (see getCivGameCounts) and topped up with the latest games. Null while a first count is still
+ * running (it keeps filling the cache in the background): the page says to come back shortly.
  */
-export async function loadMasteries(profileIds: number[]): Promise<{ list: CivMastery[]; unplayed: string[] }> {
-  const perAccount = await Promise.all(
-    profileIds.map(async (id) => {
-      const counts = await inBatches(CIV_IDS, 6, async (civ) => [civ, await getCivGameCount(id, civ).catch(() => 0)] as const);
-      return new Map(counts);
-    }),
-  );
+export async function loadMasteries(profileIds: number[], waitMs = 4000): Promise<{ list: CivMastery[]; unplayed: string[] } | null> {
+  const perAccount = await within(Promise.all(profileIds.map(accountCounts)), waitMs);
+  if (!perAccount) return null;
   const list = masteries(sumCounts(perAccount));
   const played = new Set(list.map((m) => m.civilization));
   return { list, unplayed: CIV_IDS.filter((c) => !played.has(c)) };
 }
 
-/** The recent games the style badges read: civ played and opening detected from the aoe4world summary. */
-export async function loadStyleGames(profileIds: number[]): Promise<StyleGame[]> {
+/**
+ * The recent games the style badges read: civ played and opening detected from the aoe4world summary.
+ * `complete` is false when a list or a summary was missing (slow or rate-limited aoe4world): the badges
+ * then show, but are not saved, so a missing summary never takes a badge away.
+ */
+export async function loadStyleGames(profileIds: number[]): Promise<{ games: StyleGame[]; complete: boolean }> {
+  let complete = true;
   const lists = await Promise.all(
-    profileIds.map(async (id) => ({ account: id, games: (await getPlayerGames(id, { limit: STYLE_WINDOW }).catch(() => ({ games: [] }))).games })),
+    profileIds.map(async (id) => ({
+      account: id,
+      games: (
+        await getPlayerGames(id, { limit: STYLE_WINDOW }).catch(() => {
+          complete = false;
+          return { games: [] };
+        })
+      ).games,
+    })),
   );
   const recent = mergeGames(lists)
     .filter((g) => g.me)
     .slice(0, STYLE_WINDOW);
-  return inBatches(recent, 6, async (g) => {
+  const games = await inBatches(recent, 4, async (g) => {
     const summary = await summaryOrNull(g.account, g.game.game_id);
+    if (!summary) complete = false;
     const player = summary?.players.find((p) => Number(p.profileId) === g.account);
     const opening = player ? detectOpening(player) : null;
     return {
@@ -46,15 +76,24 @@ export async function loadStyleGames(profileIds: number[]): Promise<StyleGame[]>
       opening: opening && opening.confidence >= MIN_CONFIDENCE ? opening.key : null,
     };
   });
+  return { games, complete };
 }
 
 /** Start times of the last 100 games of each account (two cached pages), for the rhythm badges. */
-export async function loadStartTimes(profileIds: number[]): Promise<Date[]> {
+export async function loadStartTimes(profileIds: number[]): Promise<{ times: Date[]; complete: boolean }> {
+  let complete = true;
   const lists = await Promise.all(
     profileIds.map(async (id) => {
-      const pages = await Promise.all([1, 2].map((page) => getPlayerGames(id, { limit: 50, page }).catch(() => ({ games: [] }))));
+      const pages = await Promise.all(
+        [1, 2].map((page) =>
+          getPlayerGames(id, { limit: 50, page }).catch(() => {
+            complete = false;
+            return { games: [] };
+          }),
+        ),
+      );
       return { account: id, games: pages.flatMap((p) => p.games) };
     }),
   );
-  return mergeGames(lists).map((g) => new Date(g.game.started_at));
+  return { times: mergeGames(lists).map((g) => new Date(g.game.started_at)), complete };
 }
