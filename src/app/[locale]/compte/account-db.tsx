@@ -1,9 +1,10 @@
 import { Link } from "@/i18n/navigation";
-import { ArrowRight, BadgeCheck, CircleHelp, LogOut, Star } from "lucide-react";
+import { ArrowRight, BadgeCheck, Check, CircleHelp, LogOut, Plus, Star } from "lucide-react";
 import { RemoveButton } from "@/components/common/remove-button";
 import { Autocomplete } from "@/components/common/autocomplete";
 import { currentAccount } from "@/core/account/current";
-import type { GameAccount, Provider } from "@/core/account/store";
+import type { GameAccount, Identity, Provider } from "@/core/account/store";
+import { platform, PLATFORMS } from "@/core/account/platforms";
 import { discordConfigured } from "@/core/auth/discord";
 import { emailConfigured } from "@/core/auth/email";
 import { useTranslations } from "next-intl";
@@ -17,10 +18,12 @@ function SignInButtons({ linking }: { linking: boolean }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap gap-3">
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- route handler that redirects to the provider */}
         <a href="/connexion/steam" className={linking ? cls : "inline-flex h-10 items-center bg-brand px-4 text-sm font-medium text-on-brand btn-press"}>
           {linking ? t("linkSteam") : t("continueSteam")}
         </a>
         {discordConfigured() && (
+          // eslint-disable-next-line @next/next/no-html-link-for-pages -- route handler that redirects to the provider
           <a href="/connexion/discord" className={cls}>
             {linking ? t("linkDiscord") : t("continueDiscord")}
           </a>
@@ -61,7 +64,11 @@ function AccountRow({ a }: { a: GameAccount }) {
         {a.kind === "mine" && (
           <span className={`flex items-center gap-1 text-xs ${a.verified ? "text-success" : "text-muted-foreground"}`}>
             {a.verified ? <BadgeCheck className="size-3.5" /> : <CircleHelp className="size-3.5" />}
-            {a.verified ? t("verifiedSteam") : t("unverified")}
+            {a.verified
+              ? t("verifiedBy", { platform: platform(a.platform)?.name ?? "Steam" })
+              : a.platform
+                ? t("unverifiedOn", { platform: platform(a.platform)?.name ?? a.platform })
+                : t("unverified")}
           </span>
         )}
       </div>
@@ -76,8 +83,9 @@ function AccountRow({ a }: { a: GameAccount }) {
 function AddProfile({ type, placeholder }: { type: "mien" | "favori"; placeholder: string }) {
   const t = useTranslations("Account");
   return (
-    <form action={addManualAccount} className="flex max-w-xl flex-wrap gap-2 pt-2">
+    <form id={type === "mien" ? "ajout-profil" : undefined} action={addManualAccount} className="flex max-w-xl scroll-mt-24 flex-wrap gap-2 pt-2">
       <input type="hidden" name="type" value={type} />
+      {type === "mien" && <input type="hidden" name="plateforme" value="xbox" />}
       <Autocomplete
         source="joueurs-aoe4"
         name="profil"
@@ -91,6 +99,48 @@ function AddProfile({ type, placeholder }: { type: "mien" | "favori"; placeholde
       />
       <button className="h-10 border border-border px-4 text-sm hover:bg-muted">{t("add")}</button>
     </form>
+  );
+}
+
+/**
+ * Every platform a player can link, in one row: Steam signs in and verifies, Xbox is added
+ * by hand (aoe4world profile), the others say "Bientôt" until their game or key is ready.
+ */
+function Platforms({ identities, mine }: { identities: Identity[]; mine: GameAccount[] }) {
+  const t = useTranslations("Account");
+  const pill = "inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors";
+  return (
+    <ul aria-label={t("platforms")} className="flex flex-wrap gap-2">
+      {PLATFORMS.map((p) => {
+        const dot = <span aria-hidden className="size-2.5 rounded-full" style={{ background: p.color }} />;
+        const linked =
+          p.id === "steam" ? identities.some((i) => i.provider === "steam") : mine.some((g) => g.platform === p.id);
+        if (p.status === "soon") {
+          return (
+            <li key={p.id} className={`${pill} border-border text-muted-foreground`}>
+              {dot} {p.name} <span className="text-xs">{t("platformSoon")}</span>
+            </li>
+          );
+        }
+        const href = p.id === "steam" ? "/connexion/steam" : "#ajout-profil";
+        const action = linked ? (
+          <span className="inline-flex items-center gap-1 text-xs text-success">
+            <Check className="size-3.5" /> {t("platformLinked")}
+          </span>
+        ) : (
+          <span className="inline-flex items-center gap-1 text-xs text-info-text">
+            <Plus className="size-3.5" /> {p.status === "manual" ? t("platformManual") : t("platformLink")}
+          </span>
+        );
+        return (
+          <li key={p.id}>
+            <a href={href} className={`${pill} border-info/40 bg-info-surface hover:border-info`}>
+              {dot} {p.name} {action}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -116,6 +166,7 @@ export async function AccountWithDb() {
 
       <section className="space-y-3">
         <h2 className="text-2xl font-bold">{t("myAccounts")}</h2>
+        <Platforms identities={a.identities} mine={a.mine} />
         {a.mine.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("noAccounts")}</p>
         ) : (

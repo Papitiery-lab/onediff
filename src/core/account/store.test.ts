@@ -9,7 +9,10 @@ import {
   IdentityTaken,
   identities,
   normalizeEmail,
+  platformAccounts,
+  removePlatformAccount,
   saveGameAccount,
+  savePlatformAccount,
   signInWith,
   unlinkIdentity,
   consumeEmailToken,
@@ -74,6 +77,42 @@ describe("accounts", () => {
       [8916202, "mine"],
       [8708795, "favorite"],
     ]);
+  });
+
+  it("records the platform of own accounts, and Steam wins once verified", async () => {
+    const a = await signInWith(db, discord, null);
+    const base = { game: "aoe4", steamId: null, avatar: null, kind: "mine" as const };
+    await saveGameAccount(db, a, { ...base, profileId: 1, name: "Xbox player", platform: "xbox" });
+    await saveGameAccount(db, a, { ...base, profileId: 2, name: "Steam player", platform: "xbox" });
+    await saveGameAccount(db, a, { ...base, profileId: 2, name: "Steam player", steamId: "765", platform: "steam", verified: true });
+    await saveGameAccount(db, a, { ...base, profileId: 2, name: "Steam player", platform: "xbox" });
+    await saveGameAccount(db, a, { ...base, profileId: 3, kind: "favorite", name: "Algea" });
+    const list = await gameAccounts(db, a);
+    expect(list.map((g) => [g.profileId, g.platform, g.verified])).toEqual([
+      [2, "steam", true],
+      [1, "xbox", false],
+      [3, null, false],
+    ]);
+  });
+
+  it("keeps platform accounts such as a Riot ID, and a verified one stays verified", async () => {
+    const a = await signInWith(db, discord, null);
+    await savePlatformAccount(db, a, { platform: "riot", externalId: "Papitiery#EUW", label: "Papitiery#EUW", verified: true });
+    await savePlatformAccount(db, a, { platform: "riot", externalId: "Papitiery#EUW", label: "Papi#EUW", verified: false });
+    expect(await platformAccounts(db, a)).toEqual([{ platform: "riot", externalId: "Papitiery#EUW", label: "Papi#EUW", verified: true }]);
+    await removePlatformAccount(db, a, "riot", "Papitiery#EUW");
+    expect(await platformAccounts(db, a)).toEqual([]);
+  });
+
+  it("refuses an unknown platform", async () => {
+    const a = await signInWith(db, discord, null);
+    await expect(
+      savePlatformAccount(db, a, { platform: "psn" as never, externalId: "x", label: "x", verified: false }),
+    ).rejects.toThrow();
+  });
+
+  it("runs the schema twice without harm (every deploy migrates again)", async () => {
+    await expect(migrate(db)).resolves.toBeUndefined();
   });
 
   it("uses an e-mail link once", async () => {

@@ -1,6 +1,7 @@
 /**
  * 1DIFF accounts. One user, many ways to sign in (identities), many game accounts:
- * kind "mine" for the player's own accounts, "favorite" for players they follow.
+ * kind "mine" for the player's own accounts, "favorite" for players they follow, and the
+ * platform each own account comes from (see src/core/account/platforms.ts).
  */
 export const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS users (
@@ -28,6 +29,19 @@ export const SCHEMA = [
     verified boolean NOT NULL DEFAULT false,
     added_at timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (user_id, game, profile_id)
+  )`,
+  // Platform of an own game account (steam, xbox…); null for favorites and older rows.
+  `ALTER TABLE game_accounts ADD COLUMN IF NOT EXISTS platform text`,
+  `UPDATE game_accounts SET platform = 'steam' WHERE platform IS NULL AND steam_id IS NOT NULL`,
+  // Accounts on a platform that are not an aoe4world profile, e.g. a Riot ID used for LoL and TFT.
+  `CREATE TABLE IF NOT EXISTS platform_accounts (
+    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    platform text NOT NULL CHECK (platform IN ('steam', 'xbox', 'riot', 'battlenet', 'faceit')),
+    external_id text NOT NULL,
+    label text NOT NULL,
+    verified boolean NOT NULL DEFAULT false,
+    added_at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (user_id, platform, external_id)
   )`,
   `CREATE TABLE IF NOT EXISTS sessions (
     token_hash text PRIMARY KEY,

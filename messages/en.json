@@ -124,7 +124,14 @@
       "erreur:connexion": "Sign in first.",
       "erreur:profil": "aoe4world profile not found. Paste your profile link or its number."
     },
-    "removed": "{name} removed"
+    "removed": "{name} removed",
+    "verifiedBy": "Verified by {platform}",
+    "unverifiedOn": "{platform}, not verified",
+    "platforms": "Platforms",
+    "platformSoon": "Soon",
+    "platformLinked": "Linked",
+    "platformLink": "Link",
+    "platformManual": "Add my profile"
   },
   "HomeSearch": {
     "placeholder": "A player name, in every game",

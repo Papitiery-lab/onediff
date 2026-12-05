@@ -35,6 +35,7 @@ export async function finishSignIn(
       steamId: game.steamId,
       avatar: game.avatar ?? null,
       verified: true,
+      platform: "steam",
     });
   }
   const res = NextResponse.redirect(`${origin}/compte?ajout=${current ? identity.provider : "connexion"}`);
