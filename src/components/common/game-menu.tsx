@@ -13,7 +13,7 @@ export const GAMES = [
 
 const LINK = "text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground";
 
-/** Inline links from sm up (short names, then full names from lg); a small menu on phones. */
+/** Inline links from sm up (short names, full name on hover); a small menu on phones. */
 export function GameMenu() {
   const menu = useRef<HTMLDetailsElement>(null);
   const close = () => menu.current?.removeAttribute("open");
@@ -34,9 +34,8 @@ export function GameMenu() {
         </ul>
       </details>
       {GAMES.map((g) => (
-        <Link key={g.href} href={g.href} className={`${LINK} hidden sm:inline`}>
-          <span className="lg:hidden">{g.short}</span>
-          <span className="hidden lg:inline">{g.name}</span>
+        <Link key={g.href} href={g.href} title={g.name} className={`${LINK} hidden sm:inline`}>
+          {g.short}
         </Link>
       ))}
     </>

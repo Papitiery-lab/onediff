@@ -99,7 +99,7 @@ export default function Aoe4Home() {
             ["batiments", "Bâtiments"],
             ["technologies", "Technologies"],
           ].map(([k, l]) => (
-            <Link key={k} href={`/aoe4/encyclopedie${k === "unites" ? "" : `?type=${k}`}`} className="block py-2.5 text-sm hover:text-brand-text">
+            <Link key={k} href={`/aoe4/encyclopedie/${k}`} className="block py-2.5 text-sm hover:text-brand-text">
               {l}
             </Link>
           ))}

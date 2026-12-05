@@ -1,0 +1,319 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { getCivStats, getMatchupStats } from "@/games/aoe4/aoe4world/client";
+import { civLabel, formatTime } from "@/games/aoe4/aoe4world/labels";
+import { MIN_GAMES } from "@/games/aoe4/aoe4world/stats";
+import { civCodeFromSlug } from "@/games/aoe4/aoe4guides/civs";
+import { CIV_GUIDE, isCivSlug, type CivGuide } from "@/games/aoe4/data/civ-guide";
+import { getCatalog, getTechnologies, type CatalogItem } from "@/games/aoe4/data/encyclopedia";
+import { cn } from "@/lib/utils";
+
+const ROOT = "/aoe4/encyclopedie";
+const pct = (n: number) => `${n.toFixed(1).replace(".", ",")} %`;
+const MODES = [
+  { id: "rm_solo", label: "Classé 1v1" },
+  { id: "rm_2v2", label: "Classé 2v2" },
+  { id: "rm_3v3", label: "Classé 3v3" },
+  { id: "rm_4v4", label: "Classé 4v4" },
+];
+const AGES = [
+  { age: 2, label: "Âge féodal" },
+  { age: 3, label: "Âge des châteaux" },
+  { age: 4, label: "Âge impérial" },
+];
+
+export function generateStaticParams() {
+  return Object.keys(CIV_GUIDE).map((civ) => ({ civ }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/aoe4/encyclopedie/civilisations/[civ]">) {
+  const { civ } = await params;
+  return { title: isCivSlug(civ) ? `${civLabel(civ)} · Encyclopédie AoE IV` : "Civilisation AoE IV" };
+}
+
+async function Season({ slug }: { slug: string }) {
+  const [stats, matchups] = await Promise.all([
+    Promise.all(MODES.map((m) => getCivStats(m.id).then((s) => ({ mode: m, s })).catch(() => null))),
+    getMatchupStats().catch(() => null),
+  ]);
+  const rows = stats
+    .filter((x): x is NonNullable<typeof x> => !!x)
+    .map(({ mode, s }) => {
+      const ranked = [...s.data].sort((a, b) => b.win_rate - a.win_rate);
+      const i = ranked.findIndex((c) => c.civilization === slug);
+      return { mode, patch: s.patch, me: ranked[i], rank: i + 1, of: ranked.length };
+    })
+    .filter((r) => r.me);
+  const solo = rows[0];
+  const vs = (matchups?.data ?? []).filter((m) => m.civilization === slug && m.other_civilization !== slug && m.games_count >= MIN_GAMES);
+  const best = [...vs].sort((a, b) => b.win_rate - a.win_rate).slice(0, 3);
+  const worst = [...vs].sort((a, b) => a.win_rate - b.win_rate).slice(0, 3);
+
+  if (!solo) return <p className="text-muted-foreground">Statistiques de saison indisponibles pour le moment.</p>;
+  return (
+    <section className="space-y-4">
+      <h2 className="text-lg">Cette saison</h2>
+      <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
+        <div className="featured-gold space-y-4 p-5">
+          <p className="text-sm font-medium">Classé 1v1, tous niveaux</p>
+          <div className="flex flex-wrap gap-x-8 gap-y-3">
+            <div>
+              <p className="score text-4xl tabular-nums">{pct(solo.me.win_rate)}</p>
+              <p className="text-sm opacity-80">de victoires</p>
+            </div>
+            <div>
+              <p className="score text-4xl tabular-nums">
+                {solo.rank}
+                <span className="text-xl">/{solo.of}</span>
+              </p>
+              <p className="text-sm opacity-80">rang des civs</p>
+            </div>
+          </div>
+          <p className="text-sm tabular-nums">
+            Jouée {pct(solo.me.pick_rate ?? 0)} des parties · {solo.me.games_count.toLocaleString("fr-FR")} parties
+            {solo.me.duration_median ? ` · durée médiane ${formatTime(solo.me.duration_median)}` : ""}
+          </p>
+        </div>
+        <table className="w-full self-start text-sm">
+          <thead>
+            <tr className="border-b border-border text-left">
+              <th className="py-2">Mode</th>
+              <th className="py-2 text-right">Victoires</th>
+              <th className="py-2 text-right">Rang</th>
+              <th className="py-2 text-right">Parties</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.mode.id} className="border-b border-border">
+                <td className="py-2">{r.mode.label}</td>
+                <td className={cn("py-2 text-right tabular-nums", r.me.win_rate >= 51 ? "text-success" : r.me.win_rate < 49 ? "text-danger" : "")}>
+                  {pct(r.me.win_rate)}
+                </td>
+                <td className="py-2 text-right tabular-nums">
+                  {r.rank}/{r.of}
+                </td>
+                <td className="py-2 text-right text-muted-foreground tabular-nums">{r.me.games_count.toLocaleString("fr-FR")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {vs.length > 0 && (
+        <div className="grid gap-6 sm:grid-cols-2">
+          <MatchupList title="Meilleurs matchups" items={best} good />
+          <MatchupList title="Matchups les plus durs" items={worst} good={false} />
+        </div>
+      )}
+      <p className="text-xs text-muted-foreground">
+        Données{" "}
+        <a href="https://aoe4world.com/stats" className="text-brand-text hover:underline">
+          aoe4world
+        </a>
+        , patch {solo.patch.split(",").pop()}, mises à jour toutes les quelques heures. Matchups en classé 1v1, à partir de {MIN_GAMES} parties.
+      </p>
+    </section>
+  );
+}
+
+function MatchupList({ title, items, good }: { title: string; items: { other_civilization: string; win_rate: number; games_count: number }[]; good: boolean }) {
+  return (
+    <div className="space-y-2">
+      <p className={cn("text-sm font-medium", good ? "text-success" : "text-danger")}>{title}</p>
+      <ul className="divide-y divide-border border border-border">
+        {items.map((m) => (
+          <li key={m.other_civilization}>
+            <Link href={`${ROOT}/civilisations/${m.other_civilization}`} className="flex items-baseline justify-between gap-3 px-3 py-2 text-sm hover:bg-muted">
+              <span>contre {civLabel(m.other_civilization)}</span>
+              <span className="flex gap-3 tabular-nums">
+                <span className="text-xs text-muted-foreground">{m.games_count.toLocaleString("fr-FR")} parties</span>
+                <span className="score">{pct(m.win_rate)}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Tiles({ items, kind, code }: { items: CatalogItem[]; kind: string; code: string }) {
+  return (
+    <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((i) => (
+        <li key={i.id}>
+          <Link href={`${ROOT}/${kind}/${i.id}?civ=${code}`} className="flex h-full items-center gap-3 border border-border bg-card p-2.5 hover:border-brand/60">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={i.icon} alt="" width={40} height={40} loading="lazy" className="size-10 shrink-0" />
+            <span className="min-w-0">
+              <span className="block truncate font-medium">{i.fr}</span>
+              {i.category && <span className="block truncate text-xs text-muted-foreground">{i.category}</span>}
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+async function Content({ slug, guide }: { slug: string; guide: CivGuide }) {
+  const code = guide.code;
+  // Units shared only within a civilization and its variants (Mangudai for Mongols and Golden Horde) count as unique.
+  const root = guide.variantOf ?? slug;
+  const family = new Set(Object.entries(CIV_GUIDE).filter(([s, g]) => s === root || g.variantOf === root).map(([, g]) => g.code));
+  const own = (i: CatalogItem) => i.unique || i.civs.every((c) => family.has(c));
+  const [units, buildings, techs] = await Promise.all([getCatalog("unites"), getCatalog("batiments"), getTechnologies()]);
+  const mine = (i: CatalogItem) => i.civs.includes(code);
+  const landmarks = AGES.map((a) => ({ ...a, list: buildings.filter((b) => mine(b) && b.group === `monuments-${a.age}`) })).filter((a) => a.list.length);
+  const uniqueUnits = units.filter((u) => mine(u) && own(u));
+  const uniqueBuildings = buildings.filter((b) => mine(b) && own(b) && !b.group.startsWith("monuments") && b.group !== "merveilles");
+  const uniqueTechs = techs.items.filter((t) => mine(t) && own(t));
+
+  return (
+    <>
+      {landmarks.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="text-lg">Monuments</h2>
+          <p className="text-sm text-muted-foreground">Deux au choix à chaque passage d&apos;âge, le premier construit fait monter d&apos;âge.</p>
+          <div className="space-y-4">
+            {landmarks.map((a) => (
+              <div key={a.age} className="space-y-2">
+                <p className="font-pixel text-xs text-muted-foreground">{a.label}</p>
+                <Tiles items={a.list} kind="batiments" code={code} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+      {uniqueUnits.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="text-lg">Unités uniques</h2>
+          <Tiles items={uniqueUnits} kind="unites" code={code} />
+        </section>
+      )}
+      {uniqueBuildings.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="text-lg">Bâtiments uniques</h2>
+          <Tiles items={uniqueBuildings} kind="batiments" code={code} />
+        </section>
+      )}
+      {uniqueTechs.length > 0 && (
+        <details className="group border border-border p-4">
+          <summary className="cursor-pointer font-medium">
+            Technologies propres à la civilisation <span className="text-muted-foreground tabular-nums">({uniqueTechs.length})</span>
+          </summary>
+          <div className="mt-3">
+            <Tiles items={uniqueTechs} kind="technologies" code={code} />
+          </div>
+        </details>
+      )}
+    </>
+  );
+}
+
+export default async function CivPage({ params }: PageProps<"/aoe4/encyclopedie/civilisations/[civ]">) {
+  const { civ: slug } = await params;
+  if (!isCivSlug(slug)) notFound();
+  const guide = CIV_GUIDE[slug];
+  const guides = civCodeFromSlug(slug);
+  const variants = Object.entries(CIV_GUIDE).filter(([, g]) => g.variantOf === slug);
+
+  return (
+    <article className="space-y-8">
+      <header className="space-y-3">
+        <Link href={`${ROOT}#civilisations`} className="text-sm text-muted-foreground hover:text-foreground">
+          ← Civilisations
+        </Link>
+        <h1>{civLabel(slug)}</h1>
+        <p className="flex flex-wrap gap-1.5">
+          {guide.keywords.map((k) => (
+            <span key={k} className="border border-border px-2 py-0.5 text-xs">
+              {k}
+            </span>
+          ))}
+        </p>
+        {(guide.variantOf || variants.length > 0) && (
+          <p className="text-sm text-muted-foreground">
+            {guide.variantOf ? (
+              <>
+                Variante de{" "}
+                <Link href={`${ROOT}/civilisations/${guide.variantOf}`} className="text-brand-text hover:underline">
+                  {civLabel(guide.variantOf)}
+                </Link>
+                .
+              </>
+            ) : (
+              <>
+                {variants.length > 1 ? "Variantes" : "Variante"} :{" "}
+                {variants.map(([s], i) => (
+                  <span key={s}>
+                    <Link href={`${ROOT}/civilisations/${s}`} className="text-brand-text hover:underline">
+                      {civLabel(s)}
+                    </Link>
+                    {i < variants.length - 1 ? ", " : "."}
+                  </span>
+                ))}
+              </>
+            )}
+          </p>
+        )}
+        {guide.description && <p className="max-w-3xl leading-relaxed">{guide.description}</p>}
+        <nav className="flex flex-wrap gap-2 text-sm">
+          <Link href={`${ROOT}/unites?civ=${guide.code}`} className="border border-border px-3 py-1.5 hover:border-brand/60">
+            Unités
+          </Link>
+          <Link href={`${ROOT}/batiments?civ=${guide.code}`} className="border border-border px-3 py-1.5 hover:border-brand/60">
+            Bâtiments
+          </Link>
+          <Link href={`${ROOT}/technologies?civ=${guide.code}`} className="border border-border px-3 py-1.5 hover:border-brand/60">
+            Technologies
+          </Link>
+          {guides && (
+            <Link href={`/aoe4/builds?civ=${guides}`} className="border border-border px-3 py-1.5 hover:border-brand/60">
+              Builds
+            </Link>
+          )}
+        </nav>
+      </header>
+
+      <Suspense fallback={<p className="text-muted-foreground">Chargement des statistiques…</p>}>
+        <Season slug={slug} />
+      </Suspense>
+
+      {guide.bonuses.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="text-lg">Bonus de civilisation</h2>
+          <ul className="max-w-3xl list-disc space-y-1.5 pl-5 leading-relaxed marker:text-brand">
+            {guide.bonuses.map((b, i) => (
+              <li key={i}>{b}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {guide.features.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="text-lg">Particularités</h2>
+          <dl className="grid gap-x-8 gap-y-4 md:grid-cols-2">
+            {guide.features.map((f) => (
+              <div key={f.title}>
+                <dt className="font-medium">{f.title}</dt>
+                <dd className="text-sm leading-relaxed whitespace-pre-line text-muted-foreground">{f.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      <Suspense fallback={<p className="text-muted-foreground">Chargement…</p>}>
+        <Content slug={slug} guide={guide} />
+      </Suspense>
+
+      <p className="border-t border-border pt-4 text-xs text-muted-foreground">
+        Textes officiels du jeu en français. Statistiques : aoe4world. Monuments, unités et technologies : data.aoe4world.com (licence MIT).
+      </p>
+    </article>
+  );
+}

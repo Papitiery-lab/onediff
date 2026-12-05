@@ -37,6 +37,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <img src="/brand/1diff-logo-nuit.svg" alt="1DIFF" width={96} height={54} className="hidden h-auto w-16 sm:w-24 dark:block" />
             </Link>
             <GameMenu />
+            <form action="/aoe4/encyclopedie/recherche" role="search" className="ml-auto hidden lg:block">
+              <input
+                type="search"
+                name="q"
+                aria-label="Chercher une civ, une unité, un bâtiment ou une techno"
+                placeholder="Civ, unité, bâtiment, techno…"
+                className="h-9 w-52 lg:w-60 border border-border bg-card px-3 text-sm"
+              />
+            </form>
             <Suspense fallback={<SignInLink />}>
               <AccountIndicator />
             </Suspense>
