@@ -113,7 +113,6 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-sm text-muted-foreground">L&apos;historique des parties arrive avec la clé de l&apos;API Riot.</p>
           </div>
         </div>
 

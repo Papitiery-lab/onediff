@@ -1,15 +1,14 @@
 import { getVersion, patchName } from "@/games/lol/data/ddragon";
 
-/** "Patch 16.23, données Data Dragon (Riot Games)." */
+/** "Patch 16.23 · Data Dragon" */
 export async function PatchNote() {
   const v = await getVersion();
   return (
     <p className="text-sm text-muted-foreground">
-      Patch {patchName(v)}. Données officielles de Riot Games, en français, via{" "}
-      <a href="https://developer.riotgames.com/docs/lol#data-dragon" className="text-brand-text hover:underline">
+      Patch {patchName(v)} ·{" "}
+      <a href="https://developer.riotgames.com/docs/lol#data-dragon" className="hover:text-foreground hover:underline">
         Data Dragon
       </a>
-      .
     </p>
   );
 }
