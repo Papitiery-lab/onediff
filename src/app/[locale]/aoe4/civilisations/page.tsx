@@ -153,7 +153,7 @@ export default async function CivsPage({ searchParams }: PageProps<"/[locale]/ao
   return (
     <section className="space-y-5">
       <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
-      <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <Stats searchParams={searchParams as Promise<Search>} />
       </Suspense>
     </section>

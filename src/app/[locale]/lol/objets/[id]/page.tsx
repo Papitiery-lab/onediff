@@ -69,7 +69,7 @@ async function Fiche({ params }: { params: Promise<{ id: string }> }) {
 export default async function ItemPage({ params }: PageProps<"/[locale]/lol/objets/[id]">) {
   const t = await getTranslations("Lol");
   return (
-    <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
+    <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
       <Fiche params={params} />
     </Suspense>
   );

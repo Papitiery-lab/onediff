@@ -10,7 +10,7 @@ async function Go(): Promise<null> {
 /** "Moi" tab: opens the signed-in player's own statistiques page, or the account page to link one. */
 export default function MyStats() {
   return (
-    <Suspense fallback={<p className="text-muted-foreground">Chargement…</p>}>
+    <Suspense fallback={<p className="animate-pulse text-muted-foreground">Chargement…</p>}>
       <Go />
     </Suspense>
   );

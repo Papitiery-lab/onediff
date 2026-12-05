@@ -132,7 +132,7 @@ export default async function KindPage({ params, searchParams }: PageProps<"/[lo
         <h1>{KINDS[kind].label}</h1>
         <p className="text-muted-foreground">{INTRO[kind]}</p>
       </header>
-      <Suspense fallback={<p className="text-muted-foreground">Chargement…</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">Chargement…</p>}>
         <List kind={kind} searchParams={searchParams as Promise<Search>} />
       </Suspense>
     </section>

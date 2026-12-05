@@ -182,7 +182,7 @@ export default function BuildsPage({ searchParams }: PageProps<"/[locale]/aoe4/b
         </p>
         <SourceCredit />
       </header>
-      <Suspense fallback={<p className="text-muted-foreground">Chargement des builds…</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">Chargement des builds…</p>}>
         <Builds searchParams={searchParams as Promise<Search>} />
       </Suspense>
     </section>

@@ -192,7 +192,7 @@ export default function MatchupsPage({ searchParams }: PageProps<"/[locale]/aoe4
   return (
     <section className="space-y-5">
       <h1 className="text-4xl font-semibold tracking-tight">Matchups</h1>
-      <Suspense fallback={<p className="text-muted-foreground">Chargement des matchups…</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">Chargement des matchups…</p>}>
         <Matchups searchParams={searchParams as Promise<Search>} />
       </Suspense>
     </section>

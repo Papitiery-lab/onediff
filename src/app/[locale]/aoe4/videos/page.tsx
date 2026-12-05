@@ -131,7 +131,7 @@ export default async function VideosPage({ searchParams }: PageProps<"/[locale]/
           {t("source", { channels: CHANNELS.map((c) => c.name).join(", ") })}
         </PageSources>
       </header>
-      <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <ChannelVideos searchParams={searchParams as Promise<{ langue?: string }>} />
       </Suspense>
       <Suspense fallback={null}>

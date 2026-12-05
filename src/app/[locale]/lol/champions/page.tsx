@@ -79,7 +79,7 @@ export default async function ChampionsPage({ searchParams }: PageProps<"/[local
           <PatchNote />
         </Suspense>
       </header>
-      <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <List searchParams={searchParams as Promise<Search>} />
       </Suspense>
     </section>

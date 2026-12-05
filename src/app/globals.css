@@ -384,3 +384,37 @@ main h1.text-center:not(.no-bar)::after {
 .one-mark-page {
   mask-image: linear-gradient(to bottom, black 30%, transparent 85%);
 }
+
+/* Motion (Martin, 05/12): the pixel bar of a title grows in, an active tab or filter settles in place.
+   The press feedback, the rising cards and the counters live in MotionLayer (GSAP). */
+@media (prefers-reduced-motion: no-preference) {
+  main h1:not(.no-bar)::after {
+    animation: bar-in 500ms 120ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  :is(nav, [role="tablist"]) [aria-current="page"],
+  [role="tab"][aria-selected="true"] {
+    animation: settle 320ms cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+}
+@keyframes bar-in {
+  from {
+    width: 0;
+  }
+}
+@keyframes settle {
+  from {
+    scale: 0.9;
+    opacity: 0.6;
+  }
+}
+/* A number counting up (MotionLayer): the real text stays in place but transparent, the count is drawn over it. */
+.counting {
+  position: relative;
+  -webkit-text-fill-color: transparent;
+}
+.counting::after {
+  content: attr(data-shown);
+  position: absolute;
+  inset: 0;
+  -webkit-text-fill-color: currentColor;
+}
