@@ -364,3 +364,20 @@ main .text-center h1:not(.no-bar)::after,
 main h1.text-center:not(.no-bar)::after {
   margin-inline: auto;
 }
+
+/* The small "1" of the common page template. */
+.page-one {
+  opacity: 0.16;
+}
+.dark .page-one {
+  opacity: 0.28;
+}
+/* Page titles: 44 px on wide screens (mockup « Gabarit commun »). */
+@media (min-width: 640px) {
+  main h1:not(.no-bar, .hero-title) {
+    font-size: 44px;
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+}
