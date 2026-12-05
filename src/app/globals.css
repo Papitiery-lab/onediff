@@ -21,6 +21,10 @@
   --color-success: var(--success);
   --color-danger: var(--danger);
   --color-mustard: var(--mustard);
+  /* Blue, orange's complement: information and navigation (search, selection, hover). Orange stays for the logo and actions. */
+  --color-info: var(--info);
+  --color-info-text: var(--info-text);
+  --color-info-surface: var(--info-surface);
   --color-game-aoe4: var(--game-aoe4);
   --color-game-aoe4-text: var(--game-aoe4-text);
   --color-game-lol: var(--game-lol);
@@ -107,6 +111,9 @@
   --shadow-hard: #c8401c;
   --game-aoe4: #e3a21a;
   --game-aoe4-text: #916711;
+  --info: #1f6fe0;
+  --info-text: #1f5fc0;
+  --info-surface: #ffffff;
   --game-lol: #1d6fd6;
   --game-lol-text: #1559ad;
   --res-food: #c0261b;
@@ -155,6 +162,9 @@
   --danger: #ff6a55;
   --shadow-hard: #c8401c;
   --game-aoe4-text: #f6b52a;
+  --info: #3d8bff;
+  --info-text: #8fb6ff;
+  --info-surface: #121627;
   --game-lol-text: #7fb3f5;
   --res-food: #ff6a55;
   --res-wood: #e3a21a;
@@ -283,4 +293,24 @@ h2 {
 /* Long titles (build names, game results, tournaments): same style, smaller. */
 h1.h1-sm {
   font-size: clamp(1.5rem, 1rem + 1.4vw, 2rem);
+}
+
+/* Home page: a chocolate glow top left, a night-blue one bottom right (peach and light blue by day). */
+.home-halo {
+  background:
+    radial-gradient(120% 80% at 100% 100%, #dbe7ff 0%, transparent 60%),
+    radial-gradient(90% 70% at 0% 0%, #ffe2c2 0%, transparent 60%),
+    #f7efe0;
+}
+.dark .home-halo {
+  background:
+    radial-gradient(120% 80% at 100% 100%, #0c1a33 0%, transparent 60%),
+    radial-gradient(90% 70% at 0% 0%, #2a1408 0%, transparent 60%),
+    #100b0c;
+}
+body:has(.home-halo) .site-header {
+  display: none;
+}
+body:has(.home-halo) .home-bar {
+  display: flex;
 }
