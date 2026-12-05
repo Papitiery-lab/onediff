@@ -50,6 +50,6 @@ export function WinRow({ name, rate, games, wins }: { name: ReactNode; rate: num
 export function TitleTag({ label, good, id }: { label: string; good: boolean; id?: string }) {
   const tone = id === "mvp" || label === "MVP" ? "bg-mustard" : good ? "bg-teal" : "bg-danger";
   return (
-    <span className={cn("inline-flex h-[22px] items-center px-2 font-pixel text-[11px] whitespace-nowrap text-[#2b160c]", tone)}>{label}</span>
+    <span className={cn("inline-flex h-[22px] items-center rounded-md px-2 text-[11px] font-bold whitespace-nowrap text-[#2b160c]", tone)}>{label}</span>
   );
 }

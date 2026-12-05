@@ -11,6 +11,7 @@ import { tierList } from "@/games/aoe4/aoe4world/stats";
 import { digestGame } from "@/games/aoe4/analysis/game-digest";
 import { ratingTone } from "@/games/aoe4/analysis/rating";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
+import { TitleTag } from "@/games/aoe4/components/stat-blocks";
 import { unitIcon, unitIconMap } from "@/games/aoe4/data/unit-icons";
 import { aoe4Tournaments } from "@/esport/liquipedia/client";
 import { wikiPage } from "@/esport/liquipedia/player";
@@ -112,6 +113,15 @@ async function LastGames() {
                     <img key={u.key} src={src} alt={u.label} title={`${u.count} × ${u.label}`} width={34} height={34} className="size-[34px] rounded-md border border-border" />
                   ) : null;
                 })}
+              </span>
+              {/* Titles earned in the game (MVP first), as in the history. */}
+              <span className="mb-3 flex min-h-[22px] flex-wrap gap-1.5">
+                {[...(d?.titles ?? [])]
+                  .sort((a, b) => Number(b.id === "mvp") - Number(a.id === "mvp"))
+                  .slice(0, 3)
+                  .map((ti) => (
+                    <TitleTag key={ti.id} id={ti.id} label={ti.label} good={ti.good} />
+                  ))}
               </span>
               <span className="flex items-end justify-between border-t border-border pt-3">
                 <span className="flex flex-col">
