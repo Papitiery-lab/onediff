@@ -21,6 +21,7 @@ import {
 } from "@/games/aoe4/coach/coach";
 import { CivMasteries } from "@/games/aoe4/components/civ-masteries";
 import { GamificationHelp } from "@/games/aoe4/components/gamification-help";
+import { BadgeSync } from "@/games/aoe4/components/badge-sync";
 import { MomentBadges } from "@/games/aoe4/components/moment-badges";
 import { RhythmBadges } from "@/games/aoe4/components/rhythm-badges";
 import { StyleBadges } from "@/games/aoe4/components/style-badges";
@@ -109,6 +110,12 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
   const labelled = challenge && { ...challenge, civilization: civLabel(challenge.civilization) };
   const goals = weeklyGoals(a, week, facts, labelled);
   const s = streaks(history);
+  const weekProgress = {
+    games: week.length,
+    ratingGain: week.some((g) => typeof g.me?.rating_diff === "number") ? week.reduce((n, g) => n + (g.me?.rating_diff ?? 0), 0) : null,
+    goalsDone: goals.filter((g) => g.done).length,
+    goalsTotal: goals.length,
+  };
 
   return (
     <>
@@ -125,7 +132,14 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
         ]}
       />
 
-      <p className="rounded-xl border border-info/30 bg-info/10 px-4 py-3 text-sm font-medium">{coachLine(a, s, goals)}</p>
+      {/* Badges are saved only for the signed-in player's own accounts, not for a profile opened by link. */}
+      {!sp.ids && (
+        <Suspense fallback={null}>
+          <BadgeSync profileIds={ids} week={weekProgress} weekId={since.toISOString().slice(0, 10)} />
+        </Suspense>
+      )}
+
+            <p className="rounded-xl border border-info/30 bg-info/10 px-4 py-3 text-sm font-medium">{coachLine(a, s, goals)}</p>
 
       <section className="grid gap-3 sm:grid-cols-4">
         {[
@@ -216,17 +230,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">Badges de la semaine</h2>
         <Suspense fallback={<p className="text-sm text-muted-foreground">Calcul de tes badges…</p>}>
-          <MomentBadges
-            profileIds={ids}
-            week={{
-              games: week.length,
-              ratingGain: week.some((g) => typeof g.me?.rating_diff === "number")
-                ? week.reduce((n, g) => n + (g.me?.rating_diff ?? 0), 0)
-                : null,
-              goalsDone: goals.filter((g) => g.done).length,
-              goalsTotal: goals.length,
-            }}
-          />
+          <MomentBadges profileIds={ids} week={weekProgress} />
         </Suspense>
       </section>
 

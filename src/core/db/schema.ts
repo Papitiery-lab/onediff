@@ -41,4 +41,14 @@ export const SCHEMA = [
     expires_at timestamptz NOT NULL,
     used_at timestamptz
   )`,
+  // Gamification: the last step reached for each badge of each game (mastery tier, style badge…), kept over time.
+  `CREATE TABLE IF NOT EXISTS user_badges (
+    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    game text NOT NULL,
+    badge text NOT NULL,
+    step text NOT NULL,
+    earned_at timestamptz NOT NULL DEFAULT now(),
+    lost_at timestamptz,
+    PRIMARY KEY (user_id, game, badge)
+  )`,
 ];
