@@ -1,6 +1,6 @@
 import { GameTabs, type GameNav } from "@/components/common/game-tabs";
 
-/** LoL: the tabs that have pages so far (E-sport comes later). */
+/** LoL: the tabs that have pages so far. */
 export const LOL_NAV: GameNav = {
   game: "League of Legends",
   short: "LoL",
@@ -21,6 +21,7 @@ export const LOL_NAV: GameNav = {
         { href: "/lol/runes", label: "Runes" },
       ],
     },
+    { label: "E-sport", href: "/lol/esport" },
     { label: "Moi", href: "/lol/joueurs" },
   ],
 };
