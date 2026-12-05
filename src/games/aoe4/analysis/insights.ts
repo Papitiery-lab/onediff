@@ -104,7 +104,7 @@ export function detectOpening(p: SummaryPlayer, f: GameFacts = computeFacts(p)):
   return { ...best, confidence: Math.round(best.confidence * 100) };
 }
 
-/** Largest villager shortfall against one town center that never stops (see villagers.ts). */
+/** Largest villager shortfall against the player's town centers never stopping (see villagers.ts). */
 export function missingVillagers(p: SummaryPlayer): { count: number; at: number | null; stops: number } {
   const t = villagerTimeline(p, 0);
   return { count: t.missing, at: t.missingAt, stops: t.stops.length };

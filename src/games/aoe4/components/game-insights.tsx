@@ -94,7 +94,7 @@ export function PlayersOverview({ report, insights, viewer }: { report: GameRepo
                         ) : (
                           <>
                             Environ <span className="font-medium text-danger">{ins.missing.count} villageois manquants</span> à{" "}
-                            {clock(ins.missing.at)} par rapport à un centre-ville qui en produit un toutes les 20 s sans s&apos;arrêter.
+                            {clock(ins.missing.at)} par rapport à ses centres-villes produisant chacun un villageois toutes les 20 s sans s&apos;arrêter.
                           </>
                         )}
                       </p>

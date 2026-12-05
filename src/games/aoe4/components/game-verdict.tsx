@@ -76,7 +76,8 @@ export function VillagerStrips({ rows, viewer }: { rows: VillagerRow[]; viewer: 
       <p className="max-w-[70ch] text-sm text-muted-foreground">
         Chaque case vaut {cell} secondes. Turquoise : des villageois sortent. Rouge : aucun villageois pendant plus de
         35 s. Gris : après le dernier villageois. Le chiffre compte les villageois manquants au pire moment, par rapport à
-        un centre-ville qui en produit un toutes les 20 s sans s&apos;arrêter.
+        des centres-villes du joueur produisant chacun un villageois toutes les 20 s sans s&apos;arrêter (un deuxième
+        centre-ville compte dès qu&apos;il est construit).
       </p>
       <div className="rounded-xl border border-border bg-card px-4">
         {rows.map((r) => {
