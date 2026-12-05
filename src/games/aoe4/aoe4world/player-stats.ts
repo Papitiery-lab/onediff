@@ -41,8 +41,8 @@ export const mapTally = (games: AccountGame[]) => tally(games, (g) => g.game.map
 
 export const DURATION_BUCKETS = [
   { key: "lt10", label: "Moins de 10 min", max: 10 * 60 },
-  { key: "10-20", label: "10 à 20 min", max: 20 * 60 },
-  { key: "20-30", label: "20 à 30 min", max: 30 * 60 },
+  { key: "m10_20", label: "10 à 20 min", max: 20 * 60 },
+  { key: "m20_30", label: "20 à 30 min", max: 30 * 60 },
   { key: "gt30", label: "Plus de 30 min", max: Infinity },
 ];
 
