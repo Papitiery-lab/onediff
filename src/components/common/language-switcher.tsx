@@ -30,7 +30,7 @@ function Flag({ locale }: { locale: Locale }) {
 }
 
 /**
- * Header flag: shows the other language and switches to it, on the same page.
+ * Header flag: shows the current language (Martin, 05/12) and switches to the other one, on the same page.
  * next-intl remembers the choice in the NEXT_LOCALE cookie, so the next visit opens in it.
  */
 export function LanguageSwitcher() {
@@ -43,7 +43,6 @@ export function LanguageSwitcher() {
   return (
     <button
       type="button"
-      lang={target}
       aria-label={t("label")}
       title={t("label")}
       disabled={pending}
@@ -58,7 +57,7 @@ export function LanguageSwitcher() {
       }}
       className="inline-flex h-9 min-w-9 shrink-0 items-center justify-center gap-1.5 rounded-lg px-1.5 sm:px-2 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-60"
     >
-      <Flag locale={target} />
+      <Flag locale={locale} />
       <span className="hidden sm:inline">{t("short")}</span>
     </button>
   );
