@@ -314,13 +314,16 @@ h1.h1-sm {
     #100b0c;
 }
 /* LoL: the top glow takes the game's blue instead of the brand orange. */
-body:has(.halo-lol) {
+body:has(.halo-lol:not([style*="display: none"]):not([style*="display: none"] *)) {
   --top-glow: rgb(42 167 201 / 0.28);
 }
-body:has([data-home]) .site-header {
+/* Only while the home page is the page on screen: Next keeps the previous page in the DOM after a
+   client navigation (React Activity, hidden with an inline display: none), and a plain
+   :has([data-home]) then hid the site header on every other page (05/12, SC2 page). */
+body:has([data-home]:not([style*="display: none"]):not([style*="display: none"] *)) .site-header {
   display: none;
 }
-body:has([data-home]) .home-bar {
+body:has([data-home]:not([style*="display: none"]):not([style*="display: none"] *)) .home-bar {
   display: flex;
 }
 
