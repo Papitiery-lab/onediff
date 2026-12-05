@@ -557,7 +557,38 @@
     "addMine": "Ajouter à mes comptes"
   },
   "Aoe4Gamification": {
-    "masteriesLoading": "Tes maîtrises se calculent (une petite requête par civilisation). Recharge la page dans une minute pour les voir."
+    "masteriesLoading": "Tes maîtrises se calculent (une petite requête par civilisation). Recharge la page dans une minute pour les voir.",
+    "metaTitle": "Toi et la meta",
+    "metaLead": "Lu sur tes 100 dernières parties, face à la tier list de ton niveau dans chaque file : une civ S-tier en 1000–1199 ne l'est pas forcément en Conquérant.",
+    "metaPending": "La tier list de ton niveau n'a pas pu être lue pour l'instant. Recharge la page dans un moment.",
+    "meta": {
+      "killer": {
+        "name": "Metaslave Killer",
+        "rule": "Plus de victoires que de défaites contre les civs S-tier de ton niveau (5 parties au moins)"
+      },
+      "slave": {
+        "name": "Metaslave",
+        "rule": "80 % de tes parties d'une file avec une civ S-tier à ton niveau : tu connais la meta par cœur"
+      },
+      "exotic": {
+        "name": "Exotique",
+        "rule": "Une de tes 3 civs favorites est choisie par moins de 2 % des joueurs de ton niveau"
+      },
+      "out_meta": {
+        "name": "Out Meta",
+        "rule": "Une de tes 3 civs favorites est en tier D à ton niveau, et tu la joues quand même"
+      },
+      "detail": {
+        "versusS": "{wins} victoires sur {games} parties contre des civs S-tier de ton niveau",
+        "sShare": "{share} % de civs S-tier sur {games} parties en {mode}",
+        "rarePick": "{civ} : choisie par {pick} % des joueurs de ton niveau",
+        "noRarePick": "Tes civs favorites sont des choix courants à ton niveau",
+        "lowTier": "{civ} : en tier D à ton niveau, et pourtant dans tes favorites",
+        "noLowTier": "Aucune de tes civs favorites n'est en tier D à ton niveau"
+      }
+    },
+    "helpMetaTitle": "Toi et la meta",
+    "helpMeta": "Ces badges comparent tes parties à la tier list de ton niveau dans chaque file (1v1, 2v2, 3v3, 4v4, classé ou rapide) : Metaslave Killer si tu bats plus souvent que tu ne perds les civs S-tier, Metaslave si tu joues presque toujours une civ S-tier, Exotique si une de tes civs favorites est rarement choisie, Out Meta si l'une d'elles est en tier D. Ils suivent la meta : un patch peut les faire bouger."
   },
   "Aoe4Tools": {
     "title": "Outils",
