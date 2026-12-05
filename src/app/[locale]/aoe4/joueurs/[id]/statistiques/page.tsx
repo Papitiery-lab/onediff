@@ -16,6 +16,9 @@ import {
   frequentTeammates,
   mapTally,
   averagePlace,
+  bestAndWorst,
+  enemyOpeningTally,
+  matchupTally,
   openingTally,
   titleTally,
   recentForm,
@@ -36,6 +39,8 @@ type Search = { mode?: string; saison?: string; avec?: string; seul?: string };
 const PAGES = 2;
 /** Game summaries read for the age times (cached for days once read). */
 const SUMMARIES = 20;
+/** Summaries read for the strategies, across seasons (most overlap with the ones above). */
+const STRATEGY_SUMMARIES = 30;
 
 const mmss = (s: number | null) => (s === null ? "—" : `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`);
 
@@ -58,10 +63,10 @@ async function gamesOf(account: number, filter: string) {
 /** Opening, titles, place in the team and age times of the latest games (from their summaries). */
 async function digests(games: AccountGame[]) {
   const out = await Promise.all(
-    games.slice(0, SUMMARIES).map(async (g) => {
+    games.map(async (g) => {
       const s = await summaryOrNull(g.account, g.game.game_id);
       const d = s && digestGame(s, g.account);
-      return d && { ...d, result: g.me?.result ?? null };
+      return d && { ...d, gameId: g.game.game_id, result: g.me?.result ?? null };
     }),
   );
   return out.filter((x) => x !== null);
@@ -135,7 +140,11 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
 
   const s = summary(games);
   const form = recentForm(games, 10);
-  const samples = await digests(games);
+  // One read per game: the season's latest games and the latest games of every season.
+  const wanted = [...new Map([...games.slice(0, SUMMARIES), ...all.slice(0, STRATEGY_SUMMARIES)].map((g) => [g.game.game_id, g])).values()];
+  const read = new Map((await digests(wanted)).map((d) => [d.gameId, d]));
+  const samples = games.slice(0, SUMMARIES).flatMap((g) => read.get(g.game.game_id) ?? []);
+  const strategySamples = all.slice(0, STRATEGY_SUMMARIES).flatMap((g) => read.get(g.game.game_id) ?? []);
   const ages = ageTimes(samples);
   const openings = openingTally(samples);
   const titles = titleTally(samples).slice(0, 6);
@@ -146,6 +155,14 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
   const maps = mapTally(games).slice(0, 8);
   const durations = durationTally(games);
   const isTeam = filter.key !== "rm_solo" && filter.key !== "qm_1v1";
+  // Matchups and strategies need many games: they use every season read, not only the chosen one.
+  const matchups = bestAndWorst(matchupTally(all, isTeam));
+  const myOpenings = bestAndWorst(openingTally(strategySamples));
+  const theirs = bestAndWorst(enemyOpeningTally(strategySamples));
+  const matchupName = (key: string) => {
+    const [a, b] = key.split(">");
+    return b ? t("versus", { mine: civLabel(a, lang), theirs: civLabel(b, lang) }) : t("against", { civ: civLabel(a, lang) });
+  };
 
   return (
     <div className="space-y-6">
@@ -173,6 +190,43 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
           {t("record", { games: s.games, wins: s.wins, losses: s.losses, rate: s.winRate })}
         </p>
       </div>
+
+      {all.length > 0 && (
+        <div className="grid items-start gap-4">
+          <StatBlock title={t("matchups")} hint={t(isTeam ? "matchupsTeamHint" : "matchupsSoloHint", { count: all.length })}>
+            <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+              {(["good", "bad"] as const).map((side) => (
+                <div key={side} className="flex flex-col gap-3">
+                  <p className={`font-pixel text-[11px] uppercase ${side === "good" ? "text-success" : "text-danger"}`}>{t(side === "good" ? "favourable" : "unfavourable")}</p>
+                  {matchups[side].length === 0 && <p className="text-[13px] text-muted-foreground">{t("notEnough")}</p>}
+                  {matchups[side].map((m) => (
+                    <WinRow key={m.key} name={matchupName(m.key)} rate={m.winRate} games={m.games} wins={m.wins} />
+                  ))}
+                </div>
+              ))}
+            </div>
+          </StatBlock>
+
+          <StatBlock title={t("strategies")} hint={t("strategiesHint", { count: strategySamples.length })}>
+            <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+              <div className="flex flex-col gap-3">
+                <p className="font-pixel text-[11px] uppercase text-success">{t("myWinning")}</p>
+                {myOpenings.good.length === 0 && <p className="text-[13px] text-muted-foreground">{t("notEnough")}</p>}
+                {myOpenings.good.map((o) => (
+                  <WinRow key={o.key} name={o.key} rate={o.winRate} games={o.games} wins={o.wins} />
+                ))}
+              </div>
+              <div className="flex flex-col gap-3">
+                <p className="font-pixel text-[11px] uppercase text-danger">{t("theirWinning")}</p>
+                {theirs.bad.length === 0 && <p className="text-[13px] text-muted-foreground">{t("notEnough")}</p>}
+                {theirs.bad.map((o) => (
+                  <WinRow key={o.key} name={o.key} rate={o.winRate} games={o.games} wins={o.wins} />
+                ))}
+              </div>
+            </div>
+          </StatBlock>
+        </div>
+      )}
 
       {s.games === 0 ? (
         <p className="text-muted-foreground">{t("noneSeason")}</p>
