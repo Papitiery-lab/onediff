@@ -100,15 +100,7 @@ async function Profile({ params }: { params: Promise<{ platform: string; riotId:
   const id = parseRiotId(decodeURIComponent(riotId));
   if (!id) notFound();
   if (!hasRiotKey()) {
-    return (
-      <p className="max-w-2xl text-muted-foreground">
-        L&apos;historique s&apos;active dès que Riot nous donne sa clé de production.{" "}
-        <Link href="/lol/joueurs" className="text-brand-text hover:underline">
-          En savoir plus
-        </Link>
-        .
-      </p>
-    );
+    return <p className="text-muted-foreground">Disponible dès que Riot nous donne l&apos;accès à son API.</p>;
   }
 
   const data = await load(platform, id.gameName, id.tagLine);
@@ -241,7 +233,7 @@ async function Profile({ params }: { params: Promise<{ platform: string; riotId:
                     {l.kills} / {l.deaths} / {l.assists}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    KDA {num(l.kda, 2)} · {pct(l.killShare)} PE
+                    KDA {num(l.kda, 2)} · <span title="Participation aux éliminations">{pct(l.killShare)}</span>
                   </p>
                 </div>
                 <div className="w-24 text-xs text-muted-foreground">

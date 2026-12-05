@@ -29,7 +29,7 @@ export function PlayerSearch({
         <Input
           name="id"
           defaultValue={defaultId}
-          placeholder="Riot ID, par exemple Pseudo#EUW"
+          placeholder="Riot ID"
           aria-label="Riot ID"
           className="h-10 pl-9"
           required
