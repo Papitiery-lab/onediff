@@ -4,7 +4,7 @@ import { AddToMyAccounts } from "@/games/aoe4/components/my-accounts";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ChevronRight, ExternalLink } from "lucide-react";
-import { Aoe4WorldError, getPlayer, getPlayerGames, SUMMARY_PROFILES } from "@/games/aoe4/aoe4world/client";
+import { Aoe4WorldError, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { civLabel, formatTime, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -36,7 +36,6 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
 
   const recent = games.games.map((g) => ({ g, me: g.teams.flat().find((t) => t.player.profile_id === id)?.player }));
   const path = `/aoe4/joueurs/${id}`;
-  const canAnalyze = SUMMARY_PROFILES.has(id);
   const wins = recent.filter((r) => r.me?.result === "win").length;
 
   return (
@@ -152,7 +151,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
               </span>
               <span className="text-muted-foreground">{new Date(g.started_at).toLocaleDateString("fr-FR")}</span>
               <span className="ml-auto inline-flex items-center gap-1 text-brand-text opacity-70 transition-opacity group-hover:opacity-100">
-                {canAnalyze ? "Analyser" : "Détails"} <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                Analyser <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" />
               </span>
             </Link>
           ))}
