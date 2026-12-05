@@ -6,51 +6,106 @@ import type { BuildComparison } from "@/games/aoe4/analysis/build-compare";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 
+/** Section title, same look as the page's other h2. */
+function H2Like({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="text-lg font-semibold">
+      {children}
+    </h2>
+  );
+}
+
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
 const signed = (n: number) => (n > 0 ? `+${n}` : `${n}`);
 const tone = (diff: number, tolerance: number) =>
   diff <= -tolerance ? "text-danger" : diff >= tolerance ? "text-success" : "text-muted-foreground";
 
-/** The player's game next to a reference build order from aoe4guides. */
+export type ComparePlayer = { profileId: number; name: string; civ: string; viewer: boolean };
+
+/**
+ * One player's game next to a reference build order from aoe4guides. First pick the
+ * player (the viewer by default), then the build: the closest to the game comes first.
+ */
 export function BuildComparisonSection({
   comparison,
   build,
   choices,
+  players,
+  subject,
   hrefFor,
 }: {
-  comparison: BuildComparison;
-  build: BuildOrder;
+  comparison: BuildComparison | null;
+  build: BuildOrder | null;
   choices: BuildOrder[];
-  hrefFor: (buildId: string) => string;
+  players: ComparePlayer[];
+  subject: ComparePlayer;
+  hrefFor: (profileId: number, buildId?: string) => string;
 }) {
+  const chip = (active: boolean) =>
+    cn(
+      "shrink-0 border px-3 py-2 text-left text-sm",
+      active ? "border-brand bg-brand/10 text-foreground" : "border-border text-muted-foreground hover:border-foreground hover:text-foreground",
+    );
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Comparaison avec un build</h2>
-      <p className="font-medium">{comparison.verdict}</p>
+      <H2Like>Comparer à un build</H2Like>
 
-      {choices.length > 1 && (
-        <nav aria-label="Build de référence" className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1">
-          {choices.map((b) => {
-            const active = b.id === build.id;
-            return (
-              <Link
-                key={b.id}
-                href={hrefFor(b.id)}
-                scroll={false}
-                aria-current={active ? "page" : undefined}
-                title={b.title}
-                className={cn(
-                  "max-w-56 shrink-0 truncate border px-3 py-2 text-sm",
-                  active ? "border-brand bg-brand/10 text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
-                )}
-              >
-                {b.title}
-              </Link>
-            );
-          })}
+      <div className="space-y-2">
+        <p className="text-sm font-medium">1. Le joueur</p>
+        <nav aria-label="Joueur comparé" className="flex flex-wrap gap-2">
+          {players.map((p) => (
+            <Link key={p.profileId} href={hrefFor(p.profileId)} scroll={false} aria-current={p.profileId === subject.profileId ? "true" : undefined} className={chip(p.profileId === subject.profileId)}>
+              <span className="block font-medium">{p.viewer ? `${p.name} (toi)` : p.name}</span>
+              <span className="block text-xs">{p.civ}</span>
+            </Link>
+          ))}
         </nav>
-      )}
+      </div>
 
+      <div className="space-y-2">
+        <p className="text-sm font-medium">
+          2. Le build de référence, {subject.civ}, sur{" "}
+          <a href="https://aoe4guides.com" className="text-brand-text hover:underline">
+            aoe4guides.com
+          </a>
+        </p>
+        {choices.length === 0 ? (
+          <p className="text-sm text-muted-foreground">
+            Aucun build comparable pour cette civilisation.{" "}
+            <Link href="/aoe4/builds" className="underline hover:text-foreground">
+              Voir les builds
+            </Link>
+          </p>
+        ) : (
+          <nav aria-label="Build de référence" className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {choices.map((b, i) => {
+              const active = b.id === build?.id;
+              const feudal = b.ageTimings?.feudal?.t;
+              return (
+                <Link key={b.id} href={hrefFor(subject.profileId, b.id)} scroll={false} aria-current={active ? "true" : undefined} className={chip(active)}>
+                  <span className="block truncate font-medium" title={b.title}>
+                    {b.title}
+                  </span>
+                  <span className="block text-xs">
+                    {[b.author && `par ${b.author}`, b.strategy && strategyLabel(b.strategy), feudal && `Féodal ${mmss(feudal)}`].filter(Boolean).join(" · ")}
+                    {i === 0 ? " · le plus proche de la partie" : ""}
+                  </span>
+                </Link>
+              );
+            })}
+          </nav>
+        )}
+      </div>
+
+      {build && comparison && (
+        <div className="space-y-4 border border-border bg-card p-4">
+          <p className="text-sm text-muted-foreground">
+            {subject.name} comparé à{" "}
+            <a href={buildUrl(build.id)} className="text-brand-text hover:underline">
+              {build.title}
+            </a>
+          </p>
+          <p className="font-medium">{comparison.verdict}</p>
       <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         {comparison.ages.length > 0 && (
           <div className="space-y-2">
@@ -60,7 +115,7 @@ export function BuildComparisonSection({
                 <TableRow>
                   <TableHead>Âge</TableHead>
                   <TableHead className="text-right">Build</TableHead>
-                  <TableHead className="text-right">Toi</TableHead>
+                  <TableHead className="text-right">{subject.viewer ? "Toi" : subject.name}</TableHead>
                   <TableHead className="text-right">Écart</TableHead>
                 </TableRow>
               </TableHeader>
@@ -105,7 +160,7 @@ export function BuildComparisonSection({
                     ))}
                   </TableRow>
                   <TableRow>
-                    <TableCell className="text-muted-foreground">Toi</TableCell>
+                    <TableCell className="text-muted-foreground">{subject.viewer ? "Toi" : subject.name}</TableCell>
                     {comparison.minutes.map((m) => (
                       <TableCell key={m.minute} className="text-right font-medium tabular-nums">
                         {m.mine}
@@ -127,8 +182,13 @@ export function BuildComparisonSection({
         )}
       </div>
 
+        </div>
+      )}
+
       <p className="text-xs text-muted-foreground">
-        Build de référence :{" "}
+        {build && (
+          <>
+            Build de référence :{" "}
         <a href={buildUrl(build.id)} className="text-brand-text hover:underline">
           {build.title}
         </a>
@@ -136,6 +196,8 @@ export function BuildComparisonSection({
         {build.strategy ? ` (${strategyLabel(build.strategy)})` : ""}, sur aoe4guides.com. Quand une étape du build n&apos;a
         pas d&apos;heure, elle est estimée d&apos;après le nombre de villageois. Les villageois morts ne sont pas déduits :
         aoe4world ne les donne pas.
+          </>
+        )}
       </p>
     </section>
   );

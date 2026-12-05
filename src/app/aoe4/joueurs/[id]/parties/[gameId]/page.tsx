@@ -16,6 +16,7 @@ import { oneDiffRatings } from "@/games/aoe4/analysis/rating";
 import { matchupReport } from "@/games/aoe4/analysis/matchup";
 import { MatchupView } from "@/games/aoe4/components/matchup-view";
 import { economyReport, unitCosts } from "@/games/aoe4/analysis/economy";
+import { itemIcon, itemIconMap } from "@/games/aoe4/data/item-icons";
 import { EconomyView } from "@/games/aoe4/components/economy-view";
 import { Mascot, RatingPanel } from "@/games/aoe4/components/rating-badge";
 import { BuildsFaceToFace } from "@/games/aoe4/components/builds-face-to-face";
@@ -83,10 +84,10 @@ async function Analysis({
   searchParams,
 }: {
   params: Promise<{ id: string; gameId: string }>;
-  searchParams: Promise<{ build?: string }>;
+  searchParams: Promise<{ build?: string; joueur?: string }>;
 }) {
   const { id: rawId, gameId: rawGame } = await params;
-  const { build: buildId } = await searchParams;
+  const { build: buildId, joueur } = await searchParams;
   const id = Number(rawId);
   const gameId = Number(rawGame);
   if (!Number.isInteger(id) || !Number.isInteger(gameId)) notFound();
@@ -105,12 +106,24 @@ async function Analysis({
   const { player, facts, findings } = result;
   const report = analyzeWholeGame(summary, id);
   // The comparison is a bonus: the analysis still shows if data.aoe4world is unreachable.
-  const units = await getUnits().catch(() => null);
+  const [units, icons] = await Promise.all([getUnits().catch(() => null), itemIconMap()]);
   const phases = units ? compositionsByPhase(summary, units, id) : [];
   // One cached aoe4guides request per civilization: the list already holds every step.
-  const builds = await comparableBuilds(player.civilization);
-  const build = builds.find((b) => b.id === buildId) ?? builds[0];
-  const comparison = build ? compareToBuild(player, build, summary.duration) : null;
+  // Compare the viewer by default, or the player picked in the section.
+  const subject = summary.players.find((p) => String(p.profileId) === joueur) ?? player;
+  const subjectFeudal = analyzeGame(summary, Number(subject.profileId))?.facts.feudalAt ?? null;
+  const gap = (b: BuildOrder) => (subjectFeudal === null || !b.ageTimings?.feudal ? 9999 : Math.abs(b.ageTimings.feudal.t - subjectFeudal));
+  // The build whose Feudal time is closest to the game comes first.
+  const builds = (await comparableBuilds(subject.civilization)).sort((a, b) => gap(a) - gap(b));
+  const build = builds.find((b) => b.id === buildId) ?? builds[0] ?? null;
+  const comparison = build ? compareToBuild(subject, build, summary.duration) : null;
+
+  const comparePlayers = report.teams.flat().map((r) => ({
+    profileId: r.profileId,
+    name: r.player.name,
+    civ: civLabel(r.player.civilization),
+    viewer: r.profileId === id,
+  }));
 
   const titles = playerTitles(summary);
   const insights = new Map<number, PlayerInsight>(
@@ -126,7 +139,12 @@ async function Analysis({
     name: r.player.name,
     civ: civLabel(r.player.civilization),
     team: teamOrder.indexOf(r.team),
-    steps: buildSteps(r.player, 80),
+    steps: buildSteps(r.player, 80).map((st) => ({
+      at: st.at,
+      type: st.type,
+      label: st.label,
+      img: st.key ? itemIcon(icons, st.key, { civ: r.player.civilization, type: st.type, icon: st.icon }) : undefined,
+    })),
     ages: { feudal: r.facts.feudalAt, castle: r.facts.castleAt },
   }));
   const verdict = gameVerdict(summary, id, report.opportunities);
@@ -177,7 +195,7 @@ async function Analysis({
           {winReasonLabel(summary.winReason)}
         </p>
         <a href="#build-ref" className="btn-press mt-4 inline-flex min-h-9 items-center border-2 py-1.5 border-foreground bg-brand px-3 text-sm font-medium text-[#2b160c]">
-          {build ? `Comparer à un build : ${build.title}` : "Comparer à un build"}
+          Comparer à un build
         </a>
       </header>
 
@@ -210,24 +228,14 @@ async function Analysis({
       )}
 
       <div id="build-ref" className="scroll-mt-32">
-        {build && comparison ? (
-          <BuildComparisonSection
-            comparison={comparison}
-            build={build}
-            choices={builds}
-            hrefFor={(b) => `/aoe4/joueurs/${id}/parties/${gameId}?build=${encodeURIComponent(b)}`}
-          />
-        ) : (
-          <section className="space-y-2">
-            <h2 className="text-lg font-semibold">Comparaison avec un build</h2>
-            <p className="text-sm text-muted-foreground">
-              Aucun build de référence comparable trouvé pour les {civLabel(player.civilization)} sur aoe4guides.{" "}
-              <Link href="/aoe4/builds" className="underline hover:text-foreground">
-                Voir les builds
-              </Link>
-            </p>
-          </section>
-        )}
+        <BuildComparisonSection
+          comparison={comparison}
+          build={build}
+          choices={builds}
+          players={comparePlayers}
+          subject={comparePlayers.find((p) => p.profileId === Number(subject.profileId))!}
+          hrefFor={(pid, b) => `/aoe4/joueurs/${id}/parties/${gameId}?joueur=${pid}${b ? `&build=${encodeURIComponent(b)}` : ""}#build-ref`}
+        />
       </div>
 
       <section className="space-y-3">
@@ -371,7 +379,7 @@ async function BasicGame({ id, gameId }: { id: number; gameId: number }) {
 export default function GamePage({ params, searchParams }: PageProps<"/aoe4/joueurs/[id]/parties/[gameId]">) {
   return (
     <Suspense fallback={<p className="text-muted-foreground">Analyse de la partie…</p>}>
-      <Analysis params={params} searchParams={searchParams as Promise<{ build?: string }>} />
+      <Analysis params={params} searchParams={searchParams as Promise<{ build?: string; joueur?: string }>} />
     </Suspense>
   );
 }

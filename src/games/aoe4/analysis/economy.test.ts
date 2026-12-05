@@ -82,3 +82,14 @@ describe("villager production cut by an attack", () => {
     expect(titles).toContain("Ton agression a coupé sa production");
   });
 });
+
+import { buildSteps } from "./game";
+
+describe("build steps for the face-to-face icons", () => {
+  it("keeps the icon path and names unit upgrades by their tier", () => {
+    const steps = b.players.flatMap((p) => buildSteps(p, 200));
+    expect(steps.every((s) => s.type === "Age" || s.icon)).toBe(true);
+    expect(steps.some((s) => / (vétéran|d'élite)$/.test(s.label))).toBe(true);
+    expect(steps.some((s) => /_\d$/.test(s.label))).toBe(false);
+  });
+});
