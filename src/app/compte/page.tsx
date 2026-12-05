@@ -4,6 +4,8 @@ import { ArrowRight, BadgeCheck, CircleHelp, LogOut, Plus, X } from "lucide-reac
 import { readSession } from "@/core/auth/cookies";
 import { profileIds, secret } from "@/core/auth/session";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { hasDatabase } from "@/core/db";
+import { AccountWithDb } from "./account-db";
 import { addManualAccount, removeLinkedAccount, signOut } from "./actions";
 
 export const metadata = { title: "Mon compte" };
@@ -21,6 +23,18 @@ const NOTICES: Record<string, { ok: boolean; text: string }> = {
   "erreur:session": { ok: false, text: "La connexion a expiré. Recommence depuis cette page." },
   "erreur:annule": { ok: false, text: "Connexion Steam annulée." },
   "erreur:steam": { ok: false, text: "Steam n'a pas confirmé la connexion. Réessaie." },
+  "ajout:connexion": { ok: true, text: "Tu es connecté à ton compte 1DIFF." },
+  "ajout:discord": { ok: true, text: "Discord ajouté : il ouvre maintenant ce compte." },
+  "ajout:email": { ok: true, text: "E-mail ajouté : il ouvre maintenant ce compte." },
+  "ajout:favori": { ok: true, text: "Joueur ajouté à tes favoris." },
+  "ajout:email-envoye": { ok: true, text: "Lien envoyé. Ouvre l'e-mail sur cet appareil : le lien marche 15 minutes, une seule fois." },
+  "erreur:deja-relie": { ok: false, text: "Ce compte est déjà relié à un autre compte 1DIFF. Déconnecte-toi puis connecte-toi avec lui." },
+  "erreur:derniere-methode": { ok: false, text: "Garde au moins une façon de te connecter." },
+  "erreur:discord": { ok: false, text: "Discord n'a pas confirmé la connexion. Réessaie." },
+  "erreur:lien": { ok: false, text: "Ce lien a expiré ou a déjà servi. Demande-en un nouveau." },
+  "erreur:email": { ok: false, text: "Cette adresse e-mail ne semble pas valide." },
+  "erreur:envoi": { ok: false, text: "L'e-mail n'est pas parti. Réessaie dans un instant." },
+  "erreur:connexion": { ok: false, text: "Connecte-toi d'abord." },
   "erreur:profil": { ok: false, text: "Profil aoe4world introuvable. Colle le lien de ton profil ou son numéro." },
 };
 
@@ -53,6 +67,18 @@ function ManualForm() {
 async function Account({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
   const notice = sp.ajout ? NOTICES[`ajout:${sp.ajout}`] : sp.erreur ? NOTICES[`erreur:${sp.erreur}`] : undefined;
+  if (hasDatabase()) {
+    return (
+      <>
+        {notice && (
+          <p role="status" className={`border px-3 py-2 text-sm ${notice.ok ? "border-success/50 text-success" : "border-brand/40 text-brand-text"}`}>
+            {notice.text}
+          </p>
+        )}
+        <AccountWithDb />
+      </>
+    );
+  }
   const session = await readSession();
   const ids = profileIds(session);
   const empty = session.steam.length === 0 && session.manual.length === 0;

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { readSession } from "@/core/auth/cookies";
+import { currentAccount } from "@/core/account/current";
+import { hasDatabase } from "@/core/db";
 import { signOut } from "@/app/compte/actions";
 
 /** Signed-out header link. Also the fallback while the session cookie is read. */
@@ -17,11 +19,22 @@ export function SignInLink() {
 
 /** Header badge: who is signed in, with a menu to the account pages and sign out. */
 export async function AccountIndicator() {
-  const session = await readSession();
-  const accounts = [...session.steam.map((s) => ({ name: s.name, avatar: s.avatar })), ...session.manual.map((m) => ({ name: m.name, avatar: undefined }))];
-  if (accounts.length === 0) return <SignInLink />;
-  const [first] = accounts;
-  const others = accounts.length - 1;
+  let accounts: { name: string; avatar?: string }[];
+  let via: string | null = null;
+  let display: string | null = null;
+  if (hasDatabase()) {
+    const a = await currentAccount();
+    if (!a) return <SignInLink />;
+    accounts = a.mine.map((g) => ({ name: g.name, avatar: g.avatar ?? undefined }));
+    via = { discord: "Discord", steam: "Steam", email: "e-mail" }[a.identities[0]?.provider ?? "steam"];
+    display = a.user.name;
+  } else {
+    const session = await readSession();
+    accounts = [...session.steam.map((s) => ({ name: s.name, avatar: s.avatar })), ...session.manual.map((m) => ({ name: m.name }))];
+    if (accounts.length === 0) return <SignInLink />;
+  }
+  const first = accounts[0] ?? { name: display ?? "Moi" };
+  const others = Math.max(0, accounts.length - 1);
 
   return (
     <details className="group relative ml-auto">
@@ -49,11 +62,17 @@ export async function AccountIndicator() {
       </summary>
       <div className="absolute right-0 z-20 mt-2 w-56 border border-foreground bg-card py-1 text-sm shadow-[4px_4px_0_var(--shadow-hard)]">
         <p className="border-b border-border px-3 pt-1 pb-2 text-xs text-muted-foreground">
+          {via && <span className="block">Connecté avec {via}</span>}
           {first.name} · {accounts.length} compte{accounts.length > 1 ? "s" : ""} relié{accounts.length > 1 ? "s" : ""}
         </p>
         <Link href="/compte" className="block px-3 py-2 hover:bg-muted">
           Mes comptes de jeu
         </Link>
+        {hasDatabase() && (
+          <Link href="/compte#favoris" className="block px-3 py-2 hover:bg-muted">
+            Comptes favoris
+          </Link>
+        )}
         <Link href="/aoe4/historique" className="block px-3 py-2 hover:bg-muted">
           Historique de classement
         </Link>

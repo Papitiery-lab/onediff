@@ -12,7 +12,7 @@ import {
   saveGameAccount,
   signInWith,
   unlinkIdentity,
-  useEmailToken,
+  consumeEmailToken,
   userForSession,
 } from "./store";
 
@@ -78,8 +78,8 @@ describe("accounts", () => {
 
   it("uses an e-mail link once", async () => {
     const t = await createEmailToken(db, "a@b.fr", null);
-    expect(await useEmailToken(db, t)).toEqual({ email: "a@b.fr", linkTo: null });
-    expect(await useEmailToken(db, t)).toBeNull();
+    expect(await consumeEmailToken(db, t)).toEqual({ email: "a@b.fr", linkTo: null });
+    expect(await consumeEmailToken(db, t)).toBeNull();
   });
 
   it("normalizes e-mails", () => {

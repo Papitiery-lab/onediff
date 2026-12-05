@@ -150,7 +150,7 @@ export async function createEmailToken(db: Db, email: string, linkTo: string | n
   return token;
 }
 
-export async function useEmailToken(db: Db, token: string): Promise<{ email: string; linkTo: string | null } | null> {
+export async function consumeEmailToken(db: Db, token: string): Promise<{ email: string; linkTo: string | null } | null> {
   const [row] = await db.query<{ email: string; link_to: string | null }>(
     `UPDATE email_tokens SET used_at = now() WHERE token_hash = $1 AND used_at IS NULL AND expires_at > now()
      RETURNING email, link_to`,

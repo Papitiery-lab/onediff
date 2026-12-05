@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ResultMark } from "@/components/common/result-mark";
-import { AddToMyAccounts } from "@/games/aoe4/components/my-accounts";
+import { FollowButtons } from "@/games/aoe4/components/follow-buttons";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ChevronRight, ExternalLink } from "lucide-react";
@@ -51,7 +51,9 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
             {player.country?.toUpperCase()} · voir sur aoe4world <ExternalLink className="size-3" />
           </a>
           <div className="mt-3 flex flex-wrap items-center gap-3">
-            <AddToMyAccounts id={id} />
+            <Suspense fallback={null}>
+              <FollowButtons id={id} />
+            </Suspense>
             <Link href={`/aoe4/historique?ids=${id}`} className="text-sm text-brand-text hover:underline">
               Historique de classement →
             </Link>
