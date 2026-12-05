@@ -1,11 +1,9 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { Gem, Shield, Skull, Sparkles } from "lucide-react";
 import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { loadMetaGames } from "@/games/aoe4/gamification/load";
 import { metaBadges } from "@/games/aoe4/gamification/meta";
 import { BadgeGrid } from "./badge-grid";
 
-const ICONS = { killer: Skull, slave: Shield, exotic: Gem, out_meta: Sparkles };
 
 /** Metaslave Killer, Metaslave, Exotique and Out Meta, read against the tier list of the player's level. */
 export async function MetaBadges({ profileIds }: { profileIds: number[] }) {
@@ -37,7 +35,7 @@ export async function MetaBadges({ profileIds }: { profileIds: number[] }) {
     <section className="space-y-3">
       {title}
       <p className="text-sm text-muted-foreground">{t("metaLead")}</p>
-      <BadgeGrid badges={badges} icons={ICONS} />
+      <BadgeGrid badges={badges} />
     </section>
   );
 }

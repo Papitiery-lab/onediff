@@ -1,10 +1,8 @@
 import { io } from "next/cache";
-import { Baby, Coffee, Moon, Swords, Zap } from "lucide-react";
 import { loadStartTimes } from "@/games/aoe4/gamification/load";
 import { rhythmBadges } from "@/games/aoe4/gamification/rhythm";
 import { BadgeGrid } from "./badge-grid";
 
-const ICONS = { no_life: Zap, casual: Coffee, daddy: Baby, night_owl: Moon, weekend_warrior: Swords };
 
 /** Rhythm badges: when and how much the player plays, on the last weeks. */
 export async function RhythmBadges({ profileIds }: { profileIds: number[] }) {
@@ -19,7 +17,7 @@ export async function RhythmBadges({ profileIds }: { profileIds: number[] }) {
         {earned > 0 ? `${earned} badge${earned > 1 ? "s" : ""} de rythme en ce moment. ` : ""}
         Ils suivent quand et combien tu joues sur les dernières semaines, à l&apos;heure de Paris.
       </p>
-      <BadgeGrid badges={badges} icons={ICONS} />
+      <BadgeGrid badges={badges} />
     </div>
   );
 }
