@@ -42,6 +42,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/esport" className="text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground">
               E-sport
             </Link>
+            <form action="/aoe4/encyclopedie/recherche" role="search" className="ml-auto hidden md:block">
+              <input
+                type="search"
+                name="q"
+                aria-label="Chercher une civ, une unité, un bâtiment ou une techno"
+                placeholder="Civ, unité, bâtiment, techno…"
+                className="h-9 w-52 lg:w-60 border border-border bg-card px-3 text-sm"
+              />
+            </form>
             <Suspense fallback={<SignInLink />}>
               <AccountIndicator />
             </Suspense>
