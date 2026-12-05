@@ -421,7 +421,7 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
   );
 }
 
-export default function TournamentPageRoute({ params, searchParams }: PageProps<"/esport/tournois/[...page]">) {
+export default function TournamentPageRoute({ params, searchParams }: PageProps<"/aoe4/esport/tournois/[...page]">) {
   return (
     <Suspense fallback={<p className="text-muted-foreground">Chargement du tournoi…</p>}>
       <Tournament params={params as Promise<Params>} searchParams={searchParams as Promise<Search>} />
