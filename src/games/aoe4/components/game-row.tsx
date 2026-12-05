@@ -56,8 +56,9 @@ export function GameRow({
         {digest?.topUnits.map((u) => {
           const src = unitIcon(icons, u.key, me?.civilization);
           return (
-            <span key={u.key} title={`${u.count} × ${u.label}`} className="relative flex size-11 items-center justify-center border-2 border-border bg-muted">
-              {src ? <img src={src} alt="" width={40} height={40} className="size-10" loading="lazy" /> : <span className="text-[10px] leading-tight">{u.label.slice(0, 6)}</span>}
+            <span key={u.key} title={`${u.count} × ${u.label}`} className="relative flex h-11 min-w-11 items-center justify-center border-2 border-border bg-muted">
+              {/* Without an icon, the full official name: never cut it. */}
+              {src ? <img src={src} alt="" width={40} height={40} className="size-10" loading="lazy" /> : <span className="max-w-24 px-1 pb-2 text-center text-[10px] leading-tight">{u.label}</span>}
               <span className="absolute right-0 bottom-0 bg-background/90 px-0.5 text-[10px] leading-none font-semibold tabular-nums">{u.count}</span>
             </span>
           );

@@ -9,6 +9,8 @@ const TEAM_TONE = ["bg-brand", "bg-teal"];
 
 export const GAME_SECTIONS = [
   { id: "conclusion", label: "La différence" },
+  { id: "strategie", label: "Stratégie" },
+  { id: "build-ref", label: "Comparer à un build" },
   { id: "score", label: "Note 1DIFF" },
   { id: "resume", label: "Résumé" },
   { id: "joueurs", label: "Joueurs" },
@@ -16,7 +18,6 @@ export const GAME_SECTIONS = [
   { id: "villageois", label: "Villageois" },
   { id: "duel", label: "Duel" },
   { id: "builds", label: "Builds" },
-  { id: "build-ref", label: "Build de référence" },
   { id: "erreurs", label: "Erreurs adverses" },
   { id: "compositions", label: "Compositions" },
   { id: "detail", label: "Détail" },

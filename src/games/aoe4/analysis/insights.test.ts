@@ -16,9 +16,9 @@ describe("insights on a real 2v2", () => {
     }
   });
 
-  it("gives MVP to the best total score", () => {
+  it("gives MVP on impact, from the winning side", () => {
     const t = playerTitles(s);
-    expect(t.get(Number(byName("Papitiery").profileId))!.some((x) => x.id === "mvp")).toBe(true);
+    expect(t.get(Number(byName("meftunroket").profileId))!.some((x) => x.id === "mvp")).toBe(true);
   });
 
   it("orders the age race fastest first", () => {

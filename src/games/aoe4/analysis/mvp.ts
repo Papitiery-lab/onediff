@@ -1,0 +1,107 @@
+import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
+import { aliveAt, militaryLives } from "./army";
+import { computeFacts } from "./aoe4";
+import { itemKey } from "./game";
+
+/**
+ * Impact points: who weighed most on the game, for the MVP title.
+ *
+ * The in-game score rewards economy and technology, so a boomer always beats the
+ * player who spent the first ten minutes hurting the opponent. Impact points count
+ * what each player did to the other side, with early damage worth double:
+ *
+ *   - enemy villager killed: 4 points (8 before 10:00)
+ *   - enemy building destroyed: 2 points (4 before 10:00)
+ *   - enemy army unit killed: 1 point
+ *   - every 250 resources gathered: 1 point
+ *   - own villager lost: −2 points
+ *
+ * The summary does not say who killed what. Each enemy death is shared among the
+ * opposing players by the size of their army at that moment, so the player whose
+ * army was there gets the credit.
+ */
+
+export const EARLY = 10 * 60;
+const P = { villager: 4, building: 2, unit: 1, resources: 250, villagerLost: 2 };
+
+export type Impact = {
+  profileId: number;
+  name: string;
+  team: number;
+  points: number;
+  villagersKilled: number;
+  buildingsKilled: number;
+  unitsKilled: number;
+  gathered: number;
+  villagersLost: number;
+};
+
+const isVillager = (key: string) => /^(mounted_)?villager$/.test(key);
+
+function losses(p: SummaryPlayer) {
+  const v: number[] = [];
+  const b: number[] = [];
+  for (const it of p.buildOrder) {
+    const key = itemKey(it.icon);
+    if (it.type === "Unit" && isVillager(key)) v.push(...it.destroyed);
+    else if (it.type === "Building") b.push(...it.destroyed);
+  }
+  return { villagers: v, buildings: b };
+}
+
+export function impactPoints(summary: GameSummary): Impact[] {
+  const ps = summary.players.map((p) => ({ p, team: Number(p.team), lives: militaryLives(p), lost: losses(p), f: computeFacts(p) }));
+  const credit = new Map(ps.map((x) => [x.p, { v: 0, b: 0, vEarly: 0, bEarly: 0 }]));
+
+  for (const victim of ps) {
+    const foes = ps.filter((x) => x.team !== victim.team);
+    if (foes.length === 0) continue;
+    const share = (t: number, kind: "v" | "b") => {
+      const armies = foes.map((x) => aliveAt(x.lives, t));
+      const total = armies.reduce((a, b) => a + b, 0);
+      foes.forEach((x, i) => {
+        const part = total ? armies[i] / total : 1 / foes.length;
+        const c = credit.get(x.p)!;
+        c[kind] += part;
+        if (t < EARLY) c[kind === "v" ? "vEarly" : "bEarly"] += part;
+      });
+    };
+    victim.lost.villagers.forEach((t) => share(t, "v"));
+    victim.lost.buildings.forEach((t) => share(t, "b"));
+  }
+
+  return ps.map(({ p, team, lost, f }) => {
+    const c = credit.get(p)!;
+    const gathered = p.totalResourcesGathered?.total ?? 0;
+    const points =
+      P.villager * (c.v + c.vEarly) +
+      P.building * (c.b + c.bEarly) +
+      P.unit * f.kills +
+      gathered / P.resources -
+      P.villagerLost * lost.villagers.length;
+    return {
+      profileId: Number(p.profileId),
+      name: p.name,
+      team,
+      points: Math.round(points),
+      villagersKilled: Math.round(c.v),
+      buildingsKilled: Math.round(c.b),
+      unitsKilled: f.kills,
+      gathered,
+      villagersLost: lost.villagers.length,
+    };
+  });
+}
+
+/** The MVP: most impact points; in a team game, taken from the winning side. */
+export function mvp(summary: GameSummary): Impact | null {
+  const all = impactPoints(summary);
+  if (all.length < 2) return null;
+  const winners = new Set(summary.players.filter((p) => p.result === "win").map((p) => Number(p.profileId)));
+  const pool = all.filter((x) => winners.has(x.profileId));
+  return [...(pool.length ? pool : all)].sort((a, b) => b.points - a.points)[0];
+}
+
+const nf = new Intl.NumberFormat("fr-FR");
+export const impactDetail = (x: Impact) =>
+  `${x.points} points d'impact : ${x.villagersKilled} villageois et ${x.buildingsKilled} bâtiments adverses détruits, ${x.unitsKilled} unités tuées, ${nf.format(x.gathered)} ressources récoltées`;

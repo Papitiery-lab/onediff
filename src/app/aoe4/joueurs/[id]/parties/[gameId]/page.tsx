@@ -13,6 +13,8 @@ import { gameVerdict } from "@/games/aoe4/analysis/verdict";
 import { villagerTimeline } from "@/games/aoe4/analysis/villagers";
 import { VerdictView, VillagerStrips } from "@/games/aoe4/components/game-verdict";
 import { oneDiffRatings } from "@/games/aoe4/analysis/rating";
+import { matchupReport } from "@/games/aoe4/analysis/matchup";
+import { MatchupView } from "@/games/aoe4/components/matchup-view";
 import { Mascot, RatingPanel } from "@/games/aoe4/components/rating-badge";
 import { BuildsFaceToFace } from "@/games/aoe4/components/builds-face-to-face";
 import { compositionsByPhase } from "@/games/aoe4/analysis/compositions";
@@ -133,9 +135,12 @@ async function Analysis({
     timeline: villagerTimeline(r.player, summary.duration),
   }));
   const ratings = oneDiffRatings(summary, phases);
-  const sections = GAME_SECTIONS.filter((x) => x.id !== "build-ref" || (build && comparison))
+  const matchup = matchupReport(summary, id);
+  const solo = summary.players.filter((p) => Number(p.team) === Number(player.team)).length === 1;
+  const sections = GAME_SECTIONS
     .filter((x) => x.id !== "erreurs" || report.me)
-    .filter((x) => x.id !== "conclusion" || (verdict && verdict.ages.length > 0));
+    .filter((x) => x.id !== "conclusion" || (verdict && verdict.ages.length > 0))
+    .filter((x) => x.id !== "strategie" || matchup);
   const stats: { label: string; value: number | null; as: "time" | "int" }[] = [
     { label: "Féodal", value: facts.feudalAt, as: "time" },
     { label: "Château", value: facts.castleAt, as: "time" },
@@ -162,6 +167,9 @@ async function Analysis({
           {modeLabel(summary.leaderboard)} · {summary.mapName} · {formatTime(summary.duration)} · fin :{" "}
           {winReasonLabel(summary.winReason)}
         </p>
+        <a href="#build-ref" className="btn-press mt-4 inline-flex min-h-9 items-center border-2 py-1.5 border-foreground bg-brand px-3 text-sm font-medium text-[#2b160c]">
+          {build ? `Comparer à un build : ${build.title}` : "Comparer à un build"}
+        </a>
       </header>
 
       <GameNav sections={sections} />
@@ -177,6 +185,34 @@ async function Analysis({
           <VerdictView verdict={verdict} />
         </section>
       )}
+
+      {matchup && (
+        <section className="space-y-3">
+          <H2 id="strategie">Ta stratégie face à la sienne</H2>
+          <MatchupView report={matchup} solo={solo} />
+        </section>
+      )}
+
+      <div id="build-ref" className="scroll-mt-32">
+        {build && comparison ? (
+          <BuildComparisonSection
+            comparison={comparison}
+            build={build}
+            choices={builds}
+            hrefFor={(b) => `/aoe4/joueurs/${id}/parties/${gameId}?build=${encodeURIComponent(b)}`}
+          />
+        ) : (
+          <section className="space-y-2">
+            <h2 className="text-lg font-semibold">Comparaison avec un build</h2>
+            <p className="text-sm text-muted-foreground">
+              Aucun build de référence comparable trouvé pour les {civLabel(player.civilization)} sur aoe4guides.{" "}
+              <Link href="/aoe4/builds" className="underline hover:text-foreground">
+                Voir les builds
+              </Link>
+            </p>
+          </section>
+        )}
+      </div>
 
       <section className="space-y-3">
         <H2 id="score">Note 1DIFF</H2>
@@ -237,16 +273,6 @@ async function Analysis({
         <H2 id="builds">Build orders face à face</H2>
         <BuildsFaceToFace players={face} />
       </section>
-
-      <div id="build-ref" className="scroll-mt-32" />
-      {build && comparison && (
-        <BuildComparisonSection
-          comparison={comparison}
-          build={build}
-          choices={builds}
-          hrefFor={(b) => `/aoe4/joueurs/${id}/parties/${gameId}?build=${encodeURIComponent(b)}`}
-        />
-      )}
 
       <div id="erreurs" className="scroll-mt-32" />
       <Opportunities report={report} />

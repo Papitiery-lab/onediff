@@ -86,6 +86,11 @@ export function resolve(key: string, opts: ResolveOptions = {}): NameEntry | und
     const e = ref ? entry(ref) : undefined;
     if (e) return e;
   }
+  // Without the full icon, try the age variants the icon aliases know ("manatarms" → "manatarms_1").
+  for (const n of [1, 2, 3, 4]) {
+    const e = N.iconAliases[`${key}_${n}`] ? entry(N.iconAliases[`${key}_${n}`]) : undefined;
+    if (e && kinds.includes(e.kind)) return e;
+  }
   return undefined;
 }
 

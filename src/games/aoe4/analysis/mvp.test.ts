@@ -1,0 +1,54 @@
+import { describe, expect, it } from "vitest";
+import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
+import { impactPoints, mvp } from "./mvp";
+
+const empty = { timestamps: [], food: [], gold: [], stone: [], wood: [] };
+const unit = (icon: string, finished: number[], destroyed: number[] = []) => ({ id: icon, icon, type: "Unit", finished, constructed: [], destroyed });
+const player = (over: Partial<SummaryPlayer>): SummaryPlayer => ({
+  profileId: 1,
+  name: "x",
+  civilization: "english",
+  team: 0,
+  apm: 0,
+  result: "win",
+  _stats: {},
+  actions: {},
+  scores: { total: 0, military: 0, economy: 0, technology: 0, society: 0 },
+  totalResourcesGathered: { total: 0 },
+  totalResourcesSpent: {},
+  resources: empty,
+  buildOrder: [],
+  ...over,
+});
+
+// A 2v2: the raider kills 10 villagers at 6:00 with 10 horsemen; the boomer gathers twice as much.
+const game = {
+  gameId: 1,
+  winReason: "",
+  mapName: "",
+  leaderboard: "rm_2v2",
+  duration: 1500,
+  players: [
+    player({ profileId: 1, name: "raider", _stats: { sqkill: 5 }, totalResourcesGathered: { total: 8000 }, buildOrder: [unit("icons/races/common/units/horseman_1", Array(10).fill(240))] }),
+    player({ profileId: 2, name: "boomer", _stats: { sqkill: 5 }, totalResourcesGathered: { total: 20000 } }),
+    player({ profileId: 3, name: "victim", team: 1, result: "loss", buildOrder: [unit("icons/races/common/units/villager", Array(30).fill(30), Array(10).fill(360))] }),
+    player({ profileId: 4, name: "other", team: 1, result: "loss" }),
+  ],
+} as unknown as GameSummary;
+
+describe("impact points", () => {
+  it("credits enemy villager deaths to the player whose army was there, double before 10:00", () => {
+    const raider = impactPoints(game).find((x) => x.name === "raider")!;
+    expect(raider.villagersKilled).toBe(10);
+    // 10 villagers × 8 + 5 kills + 8000 / 250
+    expect(raider.points).toBe(80 + 5 + 32);
+  });
+
+  it("makes the early raider MVP over a boomer with far more resources", () => {
+    expect(mvp(game)!.name).toBe("raider");
+  });
+
+  it("takes away points for villagers lost", () => {
+    expect(impactPoints(game).find((x) => x.name === "victim")!.points).toBe(-20);
+  });
+});
