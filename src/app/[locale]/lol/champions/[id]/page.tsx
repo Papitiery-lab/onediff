@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { seoMetadata } from "@/core/site/seo";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import type { Messages } from "next-intl";
@@ -45,6 +46,16 @@ function SpellBlock({ s }: { s: Spell }) {
       </div>
     </li>
   );
+}
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/lol/champions/[id]">) {
+  const { id } = await params;
+  const locale = await getLocale();
+  const [t, c] = await Promise.all([getTranslations("Seo"), getChampion(id, locale as Lang).catch(() => null)]);
+  const path = `/lol/champions/${id}`;
+  if (!c) return seoMetadata({ path, locale, title: t("lolChampions.title"), description: t("lolChampions.description"), noindex: true });
+  const values = { name: c.name, title: c.title };
+  return seoMetadata({ path, locale, title: t("champion.title", values), description: t("champion.description", values) });
 }
 
 async function Fiche({ params }: { params: Promise<{ id: string }> }) {

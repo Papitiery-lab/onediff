@@ -1,4 +1,5 @@
 import { EmptyState } from "@/components/common/empty-state";
+import { seoPage } from "@/core/site/seo";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -12,10 +13,7 @@ import { PageSources } from "@/components/common/page-sources";
 import { cn } from "@/lib/utils";
 import { compact, shortDate, type Lang } from "@/i18n/format";
 
-export async function generateMetadata() {
-  const t = await getTranslations("Aoe4Videos");
-  return { title: t("metaTitle") };
-}
+export const generateMetadata = () => seoPage("videos", "/aoe4/videos");
 
 const LANGS = ["fr", "en", "es"] as const;
 type VideoLang = (typeof LANGS)[number];

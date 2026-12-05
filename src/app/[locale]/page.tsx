@@ -1,4 +1,6 @@
 import { HeroBackdrop } from "@/components/common/hero-backdrop";
+import { seoPage } from "@/core/site/seo";
+import { siteUrl } from "@/core/site/url";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { HomeSearch } from "./home-search";
@@ -86,11 +88,33 @@ function Tile({ g }: { g: Game }) {
   );
 }
 
+export const generateMetadata = () => seoPage("home", "");
+
+/** Tells search engines the site's name and that it can be searched (sitelinks search box). */
+function SiteJsonLd() {
+  const base = siteUrl();
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "1DIFF",
+    url: `${base}/`,
+    inLanguage: ["fr", "en"],
+    potentialAction: {
+      "@type": "SearchAction",
+      target: { "@type": "EntryPoint", urlTemplate: `${base}/aoe4/recherche?q={search_term_string}` },
+      "query-input": "required name=search_term_string",
+    },
+  };
+  // JSON.stringify output is safe inside a script tag once "<" is escaped.
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
+}
+
 export default async function Home() {
   const t = await getTranslations("Home");
   return (
     <>
       <span data-home hidden />
+      <SiteJsonLd />
       <div className="relative isolate mx-auto flex w-full max-w-[980px] flex-col items-center pt-4 text-center sm:pt-10">
         <HeroBackdrop />
         <h1 className="no-bar mb-4">

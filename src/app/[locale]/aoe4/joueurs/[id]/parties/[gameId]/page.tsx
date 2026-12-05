@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { gamePageMetadata } from "@/games/aoe4/seo";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -461,6 +462,11 @@ async function BasicGame({ id, gameId }: { id: number; gameId: number }) {
       </p>
     </Reveal>
   );
+}
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/aoe4/joueurs/[id]/parties/[gameId]">) {
+  const { id, gameId } = await params;
+  return gamePageMetadata(id, gameId);
 }
 
 export default function GamePage({ params, searchParams }: PageProps<"/[locale]/aoe4/joueurs/[id]/parties/[gameId]">) {

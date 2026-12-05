@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { playerPageMetadata } from "@/games/aoe4/seo";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Button } from "@/components/ui/button";
@@ -226,6 +227,10 @@ async function Compare({ params, searchParams }: { params: Promise<{ id: string 
       </section>
     </div>
   );
+}
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/aoe4/joueurs/[id]/comparer">) {
+  return playerPageMetadata("playerCompare", (await params).id, "/comparer");
 }
 
 export default async function ComparePage({ params, searchParams }: PageProps<"/[locale]/aoe4/joueurs/[id]/comparer">) {

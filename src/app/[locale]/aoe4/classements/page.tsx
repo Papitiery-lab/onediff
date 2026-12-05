@@ -1,4 +1,5 @@
 import { EmptyState } from "@/components/common/empty-state";
+import { seoPage } from "@/core/site/seo";
 import { Link } from "@/i18n/navigation";
 import { Autocomplete } from "@/components/common/autocomplete";
 import { Suspense } from "react";
@@ -12,10 +13,7 @@ import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("Aoe4Boards");
-  return { title: t("metaTitle") };
-}
+export const generateMetadata = (): Promise<Metadata> => seoPage("boards", PATH);
 
 type Search = { mode?: string; page?: string; q?: string };
 const PATH = "/aoe4/classements";

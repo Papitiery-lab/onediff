@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { seoPage } from "@/core/site/seo";
 import { LocalCombobox } from "@/components/common/local-combobox";
 import { Suspense } from "react";
 import { getCivStats, getMapCivStats, getMapStats } from "@/games/aoe4/aoe4world/client";
@@ -13,10 +14,7 @@ import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("Aoe4Civs");
-  return { title: t("metaTitle") };
-}
+export const generateMetadata = (): Promise<Metadata> => seoPage("civs", PATH);
 
 type Search = { mode?: string; elo?: string; carte?: string };
 const PATH = "/aoe4/civilisations";

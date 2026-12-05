@@ -1,7 +1,8 @@
 import { getUnits } from "@/games/aoe4/data/counters";
+import { seoMetadata } from "@/core/site/seo";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { myProfiles } from "@/games/aoe4/my-profiles";
 import { mergeGames } from "@/games/aoe4/aoe4world/accounts";
@@ -16,6 +17,12 @@ import { withParams } from "@/components/common/filter-links";
 
 const PATH = "/aoe4/moi/parties";
 const PER_PAGE = 20;
+
+export async function generateMetadata() {
+  const [locale, t] = await Promise.all([getLocale(), getTranslations("Seo")]);
+  // Personal page: kept out of search results.
+  return seoMetadata({ path: PATH, locale, title: t("mine.title"), description: t("mine.description"), noindex: true });
+}
 
 async function Games({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const mine = await myProfiles();
