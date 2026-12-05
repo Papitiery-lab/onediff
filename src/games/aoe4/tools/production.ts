@@ -15,11 +15,7 @@ export const RESOURCE_LABEL: Record<Resource, string> = {
   oliveoil: "Huile d'olive",
 };
 
-/**
- * Default gather rates, resources per villager per minute. Rough averages before upgrades
- * (around 0.65 per second), to change on the page: they depend on the resource, the
- * distance to the drop-off and the upgrades.
- */
+/** Fallback gather rates, resources per villager per minute (see eco.ts for real ones). */
 export const DEFAULT_RATES: Record<Resource, number> = { food: 40, wood: 40, gold: 40, stone: 40, oliveoil: 40 };
 
 export type PlanLine = { unit: ToolUnit; buildings: number };

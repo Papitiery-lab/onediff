@@ -18,6 +18,8 @@ export type Side = { unit: ToolUnit; count: number; /** Blacksmith level 0–3: 
 export type Hit = { damage: number; bonus: number; dps: number; type: "melee" | "ranged"; range: number };
 
 export type Sample = { t: number; a: number; b: number };
+/** Fine sample for the animated replay: living units and total hit points left. */
+export type Frame = { t: number; a: number; b: number; hpA: number; hpB: number };
 
 export type FightResult = {
   winner: "a" | "b" | "draw";
@@ -34,6 +36,8 @@ export type FightResult = {
   firstStrike: "a" | "b" | null;
   /** Living units, sampled every second. */
   timeline: Sample[];
+  /** Every 0.25 s, for the animated replay. */
+  frames: Frame[];
 };
 
 const TECHNICAL = /^(find_|included_by_|annihilation)|(^|_)non_/;
@@ -99,6 +103,15 @@ export function simulate(a: Side, b: Side): FightResult {
   };
 
   const timeline: Sample[] = [{ t: 0, a: a.count, b: b.count }];
+  const hpLeft = (hp: { alive: number; front: number }, max: number) => (hp.alive > 0 ? (hp.alive - 1) * max + hp.front : 0);
+  const frame = (time: number): Frame => ({
+    t: Math.round(time * 100) / 100,
+    a: hpA.alive,
+    b: hpB.alive,
+    hpA: Math.round(hpLeft(hpA, a.unit.hitpoints)),
+    hpB: Math.round(hpLeft(hpB, b.unit.hitpoints)),
+  });
+  const frames: Frame[] = [frame(0)];
   let t = 0;
   while (hpA.alive > 0 && hpB.alive > 0 && t < MAX_TIME) {
     const dmgA = t >= startA ? hpA.alive * hitA.dps * DT : 0;
@@ -107,7 +120,9 @@ export function simulate(a: Side, b: Side): FightResult {
     strike(hpA, dmgB, a.unit.hitpoints);
     t += DT;
     if (Math.floor(t + 1e-9) > timeline[timeline.length - 1].t) timeline.push({ t: Math.floor(t + 1e-9), a: hpA.alive, b: hpB.alive });
+    if (Math.floor((t + 1e-9) * 4) > Math.round(frames[frames.length - 1].t * 4)) frames.push(frame(Math.floor((t + 1e-9) * 4) / 4));
   }
+  frames.push(frame(t));
   const end = Math.round(t * 10) / 10;
   if (timeline[timeline.length - 1].t !== Math.ceil(end)) timeline.push({ t: Math.ceil(end), a: hpA.alive, b: hpB.alive });
 
@@ -122,6 +137,7 @@ export function simulate(a: Side, b: Side): FightResult {
     approach: Math.round(approach * 10) / 10,
     firstStrike: approach > 0 ? (reachA > reachB ? "a" : "b") : null,
     timeline,
+    frames,
   };
 }
 
