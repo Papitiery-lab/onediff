@@ -1,3 +1,4 @@
+import { PageSources } from "@/components/common/page-sources";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -67,33 +68,40 @@ async function Sources({ wiki }: { wiki: Awaited<ReturnType<typeof getFandomPage
         </details>
       )}
 
-      <footer className="space-y-1 border-t border-border pt-4 text-xs text-muted-foreground">
-        <p>
-          Chiffres :{" "}
-          <a href="https://data.aoe4world.com" className="text-brand-text hover:underline">
-            data.aoe4world.com
+      <PageSources
+        summary={
+          wiki ? (
+            <>
+              Fandom,{" "}
+              <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" className="underline underline-offset-2">
+                CC BY-SA
+              </a>
+            </>
+          ) : undefined
+        }
+      >
+        Chiffres :{" "}
+        <a href="https://data.aoe4world.com" className="underline underline-offset-2">
+          data.aoe4world.com
+        </a>{" "}
+        (extraits des fichiers du jeu à chaque patch, licence MIT), avec les noms et descriptions officiels en français du jeu. Ils
+        font foi en cas d&apos;écart avec le wiki.
+      </PageSources>
+      {wiki && (
+        <PageSources>
+          Article en anglais : «{" "}
+          <a href={wiki.url} className="underline underline-offset-2">
+            {wiki.title}
           </a>{" "}
-          (extraits des fichiers du jeu à chaque patch, licence MIT), avec les noms et descriptions officiels en
-          français du jeu. Ils font foi en cas d&apos;écart avec le wiki.
-        </p>
-        {wiki ? (
-          <p>
-            Article en anglais : «{" "}
-            <a href={wiki.url} className="text-brand-text hover:underline">
-              {wiki.title}
-            </a>{" "}
-            » du wiki Age of Empires sur Fandom
-            {wiki.updatedAt ? `, modifié le ${new Date(wiki.updatedAt).toLocaleDateString("fr-FR", { dateStyle: "long" })}` : ""}, sous
-            licence{" "}
-            <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" className="text-brand-text hover:underline">
-              CC BY-SA 3.0
-            </a>
-            .
-          </p>
-        ) : (
-          <p>Aucun article du wiki Fandom trouvé pour cette fiche.</p>
-        )}
-      </footer>
+          » du wiki Age of Empires sur Fandom
+          {wiki.updatedAt ? `, modifié le ${new Date(wiki.updatedAt).toLocaleDateString("fr-FR", { dateStyle: "long" })}` : ""}, sous
+          licence{" "}
+          <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" className="underline underline-offset-2">
+            CC BY-SA 3.0
+          </a>
+          .
+        </PageSources>
+      )}
     </>
   );
 }

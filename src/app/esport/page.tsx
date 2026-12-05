@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { ExternalLink } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { PageSources } from "@/components/common/page-sources";
 import { aoe4Tournaments } from "@/esport/liquipedia/client";
 import { tierRank, type Tournament } from "@/esport/liquipedia/tournaments";
 
@@ -135,17 +136,21 @@ export default function EsportPage() {
       <Suspense fallback={<p className="text-sm text-muted-foreground">Chargement des tournois…</p>}>
         <Tournaments />
       </Suspense>
-      <p className="border-t border-border pt-4 text-xs text-muted-foreground">
-        Données :{" "}
-        <a className="underline underline-offset-2" href="https://liquipedia.net/ageofempires">
-          Liquipedia
-        </a>{" "}
-        et ses contributeurs, sous licence{" "}
-        <a className="underline underline-offset-2" href="https://creativecommons.org/licenses/by-sa/3.0/">
-          CC BY-SA 3.0
-        </a>
-        .
-      </p>
+      <PageSources
+        summary={
+          <>
+            <a className="underline underline-offset-2" href="https://liquipedia.net/ageofempires">
+              Liquipedia
+            </a>
+            ,{" "}
+            <a className="underline underline-offset-2" href="https://creativecommons.org/licenses/by-sa/3.0/">
+              CC BY-SA
+            </a>
+          </>
+        }
+      >
+        Tournois : Liquipedia, page « Age of Empires IV/Tournaments », mise à jour toutes les quelques heures.
+      </PageSources>
     </div>
   );
 }

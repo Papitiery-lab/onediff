@@ -53,31 +53,62 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </nav>
         </header>
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10">{children}</main>
-        <footer className="stripes-above mt-3 px-4 py-6 text-center text-xs text-muted-foreground">
-          <p>
-            Parties, classements et données de jeu :{" "}
-            <a className="underline underline-offset-2" href="https://aoe4world.com">
-              aoe4world
-            </a>
-            . Build orders :{" "}
-            <a className="underline underline-offset-2" href="https://aoe4guides.com">
-              aoe4guides.com
-            </a>
-            . Champions, objets et runes de LoL :{" "}
-            <a className="underline underline-offset-2" href="https://developer.riotgames.com/docs/lol#data-dragon">
-              Data Dragon
-            </a>
-            . Site non commercial et open source.
-          </p>
-          <p className="mt-1">
-            Age of Empires IV © Microsoft Corporation. 1DIFF a été créé selon les Game Content Usage Rules de
-            Microsoft. Il n&apos;est ni approuvé ni affilié à Microsoft.
-          </p>
-          <p className="mt-1">
-            1DIFF n&apos;est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque
-            officiellement impliqué dans la production ou la gestion des propriétés de Riot Games. Riot Games et toutes les
-            propriétés associées sont des marques commerciales ou des marques déposées de Riot Games, Inc.
-          </p>
+        <footer className="stripes-above mt-3 px-4 py-6 text-xs text-muted-foreground">
+          <div className="mx-auto flex max-w-5xl flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div className="max-w-xl space-y-1">
+              <p>1DIFF, site non commercial et open source.</p>
+              <p>
+                Age of Empires IV © Microsoft Corporation. 1DIFF a été créé selon les Game Content Usage Rules de Microsoft. Il
+                n&apos;est ni approuvé ni affilié à Microsoft.
+              </p>
+              <p>
+                1DIFF n&apos;est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque
+                officiellement impliqué dans la production ou la gestion des propriétés de Riot Games. Riot Games et toutes les
+                propriétés associées sont des marques commerciales ou des marques déposées de Riot Games, Inc.
+              </p>
+            </div>
+            <details className="group shrink-0 sm:max-w-sm sm:text-right">
+              <summary className="cursor-pointer list-none select-none hover:text-foreground [&::-webkit-details-marker]:hidden">
+                <span className="underline underline-offset-2">Sources</span>
+                <span id="page-sources-summary" />
+              </summary>
+              <ul id="page-sources" className="mt-2 space-y-1.5 text-left empty:hidden" />
+              <ul className="mt-1.5 space-y-1.5 text-left">
+                <li>
+                  Parties, classements et données de jeu :{" "}
+                  <a className="underline underline-offset-2" href="https://aoe4world.com">
+                    aoe4world
+                  </a>
+                  .
+                </li>
+                <li>
+                  Build orders :{" "}
+                  <a className="underline underline-offset-2" href="https://aoe4guides.com">
+                    aoe4guides.com
+                  </a>
+                  , écrits par la communauté.
+                </li>
+                <li>
+                  Champions, objets et runes de LoL :{" "}
+                  <a className="underline underline-offset-2" href="https://developer.riotgames.com/docs/lol#data-dragon">
+                    Data Dragon
+                  </a>
+                  .
+                </li>
+                <li>
+                  E-sport :{" "}
+                  <a className="underline underline-offset-2" href="https://liquipedia.net/ageofempires">
+                    Liquipedia
+                  </a>{" "}
+                  et ses contributeurs,{" "}
+                  <a className="underline underline-offset-2" href="https://creativecommons.org/licenses/by-sa/3.0/">
+                    CC BY-SA 3.0
+                  </a>
+                  .
+                </li>
+              </ul>
+            </details>
+          </div>
         </footer>
       </body>
     </html>

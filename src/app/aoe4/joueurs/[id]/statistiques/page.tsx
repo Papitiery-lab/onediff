@@ -1,3 +1,4 @@
+import { PageSources } from "@/components/common/page-sources";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -311,10 +312,10 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
         </div>
       )}
 
-      <p className="max-w-prose text-sm text-muted-foreground">
-        Données : les {s.games} dernières parties {filter.label.toLowerCase()}
-        {season ? ` de la saison ${season}` : ""} sur aoe4world (au plus {PAGES * 50} par compte). Source : aoe4world.
-      </p>
+      <PageSources>
+        Statistiques : les {s.games} dernières parties {filter.label.toLowerCase()}
+        {season ? ` de la saison ${season}` : ""} sur aoe4world (au plus {PAGES * 50} par compte).
+      </PageSources>
     </div>
   );
 }
