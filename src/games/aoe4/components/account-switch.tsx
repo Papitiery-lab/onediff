@@ -1,10 +1,16 @@
+/* eslint-disable @next/next/no-img-element -- avatars from Steam via aoe4world */
 import { getTranslations } from "next-intl/server";
+import { X } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import { getPlayer } from "@/games/aoe4/aoe4world/client";
-import { FilterLinks } from "@/components/common/filter-links";
+import { ScrollRow } from "@/components/common/scroll-row";
+import { cn } from "@/lib/utils";
+import { RankBadge } from "./rank-badge";
 
 /**
- * Switch between all the signed-in player's own accounts added up and each account on its own.
- * Shown only when they have linked more than one account.
+ * The signed-in player's own accounts as thumbnails that scroll sideways (Martin, 05/12).
+ * All accounts are added up by default; a tap on a thumbnail shows that account alone,
+ * a second tap on it goes back to all of them. Shown only with more than one account.
  */
 export async function AccountSwitch({
   accounts,
@@ -19,15 +25,53 @@ export async function AccountSwitch({
 }) {
   if (accounts.length < 2) return null;
   const t = await getTranslations("Aoe4MyAccounts");
-  const names = await Promise.all(accounts.map((id) => getPlayer(id).then((p) => p.name).catch(() => String(id))));
+  const players = await Promise.all(accounts.map((id) => getPlayer(id).catch(() => null)));
   return (
-    <FilterLinks
-      label={t("label")}
-      current={String(current)}
-      items={[
-        { value: "all", label: t("all"), href: allHref },
-        ...accounts.map((id, i) => ({ value: String(id), label: names[i], href: accountHref(id) })),
-      ]}
-    />
+    <div className="space-y-2">
+      <p className="text-sm text-muted-foreground">{current === "all" ? t("hintAll") : t("hintOne")}</p>
+      <ScrollRow aria-label={t("label")} className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pt-1 pb-2">
+        {accounts.map((id, i) => {
+          const p = players[i];
+          const name = p?.name ?? String(id);
+          const active = current === id;
+          return (
+            <Link
+              key={id}
+              href={active ? allHref : accountHref(id)}
+              scroll={false}
+              aria-current={active ? "page" : undefined}
+              aria-label={active ? t("backToAll", { name }) : t("showOnly", { name })}
+              style={{ animationDelay: `${i * 70}ms` }}
+              className={cn(
+                "group relative flex w-60 shrink-0 snap-start items-center gap-3 rounded-xl border bg-card p-3 transition-[transform,border-color,background-color] duration-200 animate-in fade-in slide-in-from-right-6 fill-mode-both hover:-translate-y-0.5 active:scale-[0.97]",
+                active ? "border-info bg-info/10 shadow-[inset_0_-2px_0_var(--info)] [animation:settle_320ms_cubic-bezier(0.3,1.5,0.5,1)]" : "border-border hover:border-info/60",
+              )}
+            >
+              {p?.avatars?.small ? (
+                <img src={p.avatars.small} alt="" width={40} height={40} className="size-10 shrink-0 rounded-full" />
+              ) : (
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand font-extrabold text-on-brand">
+                  {name.slice(0, 1).toUpperCase()}
+                </span>
+              )}
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-semibold">{name}</span>
+                <span className="mt-0.5 flex items-center gap-3 text-xs text-muted-foreground">
+                  {(["rm_solo", "rm_team"] as const).map((k) => (
+                    <span key={k} className="flex items-center gap-1">
+                      <RankBadge level={p?.modes[k]?.rank_level} size={20} label={false} />
+                      <span className="font-mono tabular-nums">{p?.modes[k]?.rating ?? "—"}</span>
+                    </span>
+                  ))}
+                </span>
+              </span>
+              {active && (
+                <X className="absolute top-2 right-2 size-4 text-info-text opacity-80 group-hover:opacity-100" aria-hidden />
+              )}
+            </Link>
+          );
+        })}
+      </ScrollRow>
+    </div>
   );
 }

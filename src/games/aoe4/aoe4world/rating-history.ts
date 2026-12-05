@@ -68,7 +68,7 @@ const PER_PAGE = 50;
 const MAX_PAGES = 4;
 
 export async function getRatingHistory(account: number, filter: string): Promise<RatingPoint[]> {
-  "use cache";
+  "use cache: remote";
   cacheLife("hours");
   const games: Game[] = [];
   for (let page = 1; page <= MAX_PAGES; page++) {

@@ -50,20 +50,20 @@ async function getJson<T>(path: string, timeoutMs = TIMEOUT_MS): Promise<T> {
 }
 
 export async function searchPlayers(query: string): Promise<PlayerSearchResult> {
-  "use cache";
+  "use cache: remote";
   cacheLife("minutes");
   return getJson(`/api/v0/players/search?query=${encodeURIComponent(query)}`);
 }
 
 export async function getPlayer(profileId: number): Promise<Player> {
-  "use cache";
+  "use cache: remote";
   cacheLife("minutes");
   return getJson(`/api/v0/players/${profileId}`);
 }
 
 /** The aoe4world profile of a Steam account (SteamID64), or null when it has none. */
 export async function getPlayerBySteamId(steamId: string): Promise<Player | null> {
-  "use cache";
+  "use cache: remote";
   cacheLife("hours");
   if (!/^\d{17}$/.test(steamId)) return null;
   try {
@@ -99,7 +99,7 @@ export async function getPlayerGames(
     withPlayer,
   }: { limit?: number; page?: number; leaderboard?: string; /** Only games where this player also played, on either side. */ withPlayer?: number } = {},
 ): Promise<GamesPage> {
-  "use cache";
+  "use cache: remote";
   cacheLife("minutes");
   const q = new URLSearchParams({ limit: String(limit), page: String(page) });
   const lb = gamesLeaderboard(leaderboard);
@@ -117,7 +117,7 @@ const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
  * Throws when a civ still fails, so a partial count is never cached.
  */
 export async function getCivGameCounts(profileId: number, civilizations: string[]): Promise<{ asOf: string; counts: [string, number][] }> {
-  "use cache";
+  "use cache: remote";
   cacheLife("days");
   const asOf = new Date().toISOString();
   const one = async (civilization: string): Promise<number> => {
@@ -142,7 +142,7 @@ export async function getLeaderboard(
   leaderboard: string,
   { page = 1, query, country }: { page?: number; query?: string; country?: string } = {},
 ): Promise<LeaderboardPage> {
-  "use cache";
+  "use cache: remote";
   cacheLife("minutes");
   const q = new URLSearchParams({ page: String(page) });
   if (query) q.set("query", query);
@@ -163,25 +163,25 @@ const statsQuery = (f: StatsFilter) => {
 
 // Aggregated stats move slowly: cache them for hours to keep the load on aoe4world low.
 export async function getCivStats(leaderboard: string, f: StatsFilter = {}): Promise<CivStats> {
-  "use cache";
+  "use cache: remote";
   cacheLife("hours");
   return getJson(`/api/v0/stats/${leaderboard}/civilizations${statsQuery(f)}`);
 }
 
 export async function getMapStats(leaderboard: string, f: StatsFilter = {}): Promise<MapStats> {
-  "use cache";
+  "use cache: remote";
   cacheLife("hours");
   return getJson(`/api/v0/stats/${leaderboard}/maps${statsQuery(f)}`);
 }
 
 export async function getMapCivStats(leaderboard: string, mapId: number, f: StatsFilter = {}): Promise<MapCivStats> {
-  "use cache";
+  "use cache: remote";
   cacheLife("hours");
   return getJson(`/api/v0/stats/${leaderboard}/maps/${mapId}${statsQuery(f)}`);
 }
 
 export async function getGame(profileId: number, gameId: number): Promise<Game> {
-  "use cache";
+  "use cache: remote";
   cacheLife("days");
   return getJson(`/api/v0/players/${profileId}/games/${gameId}`);
 }
@@ -195,7 +195,7 @@ export async function getGame(profileId: number, gameId: number): Promise<Game> 
  * and pages fetch only the summaries they show.
  */
 export async function getGameSummary(profileId: number, gameId: number): Promise<GameSummary> {
-  "use cache";
+  "use cache: remote";
   cacheLife("days");
   return getJson(`/players/${profileId}/games/${gameId}/summary?camelize=true`, SUMMARY_TIMEOUT_MS);
 }
@@ -217,7 +217,7 @@ export type MatchupStat = { civilization: string; other_civilization: string; wi
 
 /** Win rate of each civilization against each other one (1v1 ranked only), cached for hours. */
 export async function getMatchupStats(leaderboard = "rm_solo"): Promise<{ patch: string; data: MatchupStat[] }> {
-  "use cache";
+  "use cache: remote";
   cacheLife("hours");
   const j = await getJson<{ patch: string; data: MatchupStat[] }>(`/api/v0/stats/${leaderboard}/matchups`);
   return {
