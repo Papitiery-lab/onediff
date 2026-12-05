@@ -32,6 +32,7 @@ export const AOE4_NAV: GameNav = {
         { href: "/aoe4/outils/simulateur", label: "simulator" },
         { href: "/aoe4/outils/production", label: "production" },
         { href: "/aoe4/outils/cartes", label: "maps" },
+        { href: "/aoe4/videos", label: "videos" },
       ],
     },
     { label: "esport", href: "/aoe4/esport" },

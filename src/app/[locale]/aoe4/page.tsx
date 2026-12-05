@@ -18,9 +18,12 @@ import { wikiPage } from "@/esport/liquipedia/player";
 import { tierRank } from "@/esport/liquipedia/tournaments";
 import { dateRange, tournamentHref } from "@/esport/components/format";
 import { Autocomplete } from "@/components/common/autocomplete";
+import { aoe4Videos } from "@/games/aoe4/youtube/client";
+import { latest } from "@/games/aoe4/youtube/feed";
+import { VideoCard } from "@/games/aoe4/components/video-card";
 import { cn } from "@/lib/utils";
 import { getLocale, getTranslations } from "next-intl/server";
-import { pct, shortDate, type Lang } from "@/i18n/format";
+import { compact, pct, shortDate, type Lang } from "@/i18n/format";
 
 export const metadata = { title: "Age of Empires IV" };
 
@@ -224,6 +227,28 @@ async function TournamentsBox() {
   );
 }
 
+/** The 4 latest videos of the followed creators. Nothing when YouTube does not answer. */
+async function LatestVideos() {
+  const videos = latest(await aoe4Videos(), 4);
+  if (videos.length === 0) return null;
+  const lang = (await getLocale()) as Lang;
+  const [t, tv] = await Promise.all([getTranslations("Aoe4Home"), getTranslations("Aoe4Videos")]);
+  return (
+    <section>
+      <Head title={tv("latest")} href="/aoe4/videos" more={t("allVideos")} />
+      <div className="grid grid-cols-2 gap-x-2 gap-y-4 sm:gap-x-3 sm:gap-y-5 lg:grid-cols-4">
+        {videos.map((v) => (
+          <VideoCard
+            key={v.id}
+            video={v}
+            meta={[v.channel, v.published && shortDate(v.published, lang), v.views != null && tv("views", { n: compact(v.views, lang) })].filter(Boolean).join(" · ")}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Loading() {
   const t = useTranslations("Aoe4Home");
   return <p className="px-5 py-4 text-sm text-muted-foreground">{t("loading")}</p>;
@@ -268,6 +293,10 @@ export default async function Aoe4Home() {
           </Suspense>
         </div>
       </section>
+
+      <Suspense fallback={null}>
+        <LatestVideos />
+      </Suspense>
     </div>
   );
 }
