@@ -1,0 +1,102 @@
+import type { Rating } from "@/games/aoe4/analysis/rating";
+import { ratingTone } from "@/games/aoe4/analysis/rating";
+import { cn } from "@/lib/utils";
+
+/**
+ * Arcade counter of the 1DIFF rating. The box stays dark in both themes, like a
+ * score display: its colours are fixed, not theme tokens.
+ */
+const TONE = { good: "#14c4b4", mid: "#f6b52a", low: "#ff6a55" } as const;
+export const toneColor = (v: number) => TONE[ratingTone(v)];
+
+export function RatingBadge({ score, size = "sm", className }: { score: number; size?: "sm" | "lg"; className?: string }) {
+  const color = toneColor(score);
+  const lg = size === "lg";
+  return (
+    <span
+      className={cn("inline-flex flex-col items-center bg-[#1f0f07] font-pixel leading-none", lg ? "px-4 py-2.5" : "px-2 py-1", className)}
+      style={{ border: `2px solid ${color}` }}
+      aria-label={`Note 1DIFF ${score} sur 100`}
+      title="Note 1DIFF sur 100"
+    >
+      <span className={cn("tracking-[.06em] text-[#f6b52a]", lg ? "text-xs" : "text-[9px]")}>1DIFF</span>
+      <span className={lg ? "mt-1 text-[44px]" : "mt-0.5 text-xl"} style={{ color }}>
+        {score}
+      </span>
+    </span>
+  );
+}
+
+/** Ten cells for a value out of 100, coloured like the rating. */
+export function AxisCells({ value }: { value: number | null }) {
+  const n = value === null ? 0 : Math.round(value / 10);
+  const color = value === null ? undefined : toneColor(value);
+  return (
+    <span aria-hidden="true" className="flex gap-[3px]">
+      {Array.from({ length: 10 }, (_, i) => (
+        <span key={i} className={cn("h-3.5 flex-1", i >= n && "bg-border")} style={i < n ? { background: color } : undefined} />
+      ))}
+    </span>
+  );
+}
+
+/** The viewer's rating in big with its six axes, then the other players' ratings. */
+export function RatingPanel({ ratings, viewer }: { ratings: Rating[]; viewer: number }) {
+  const me = ratings.find((r) => r.profileId === viewer) ?? ratings[0];
+  if (!me) return null;
+  const others = ratings.filter((r) => r !== me);
+  return (
+    <div className="flex flex-wrap gap-4">
+      <div className="flex flex-[2_1_30rem] flex-wrap items-center gap-6 border border-border bg-card p-5">
+        <div className="flex flex-col items-center gap-2">
+          <RatingBadge score={me.score} size="lg" />
+          <span className="text-sm text-muted-foreground">{me.name}</span>
+        </div>
+        <ul className="flex min-w-64 flex-1 flex-col gap-2.5">
+          {me.axes.map((a) => (
+            <li key={a.key} className="grid grid-cols-[6.5rem_minmax(0,1fr)_2.5rem] items-center gap-3">
+              <span className="text-sm">{a.label}</span>
+              <AxisCells value={a.value} />
+              <span className="score text-right tabular-nums">{a.value ?? "—"}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {others.length > 0 && (
+        <div className="flex-[1_1_16rem] border border-border bg-card px-4 py-3">
+          <p className="pb-1.5 text-sm text-muted-foreground">Les autres joueurs</p>
+          <ul>
+            {others.map((r) => (
+              <li key={r.profileId} className="flex items-center gap-3 border-t border-border py-2">
+                <span className="flex-1 truncate">{r.name}</span>
+                <RatingBadge score={r.score} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// The "1" of the logo in pixels (7×9 grid), pink shadow under orange, with one eye.
+const PIXELS: [string, string][] = [
+  ["#ff2f7d", "31 41 22 32 42 13 23 33 43 34 44 35 45 36 46 37 47 18 28 38 48 58 68"],
+  ["#ff8f1f", "20 30 11 21 31 02 12 22 32 23 33 24 34 25 35 26 36 07 17 27 37 47 57"],
+  ["#2b160c", "23"],
+  ["#f7e8c8", "33"],
+];
+
+/** The 1DIFF mascot and a one-sentence speech bubble. Shown once, next to « Ce qui a fait la différence ». */
+export function Mascot({ says }: { says: string }) {
+  return (
+    <span className="flex items-end gap-2.5">
+      <span className="border-2 border-foreground px-2.5 py-1.5 text-[13px]">{says}</span>
+      <svg width="42" height="54" viewBox="0 0 7 9" shapeRendering="crispEdges" aria-hidden="true" className="block flex-none">
+        {PIXELS.flatMap(([fill, cells]) =>
+          cells.split(" ").map((c) => <rect key={fill + c} x={+c[0]} y={+c[1]} width="1" height="1" fill={fill} />),
+        )}
+      </svg>
+    </span>
+  );
+}

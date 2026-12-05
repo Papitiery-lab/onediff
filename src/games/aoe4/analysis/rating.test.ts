@@ -1,0 +1,36 @@
+import { describe, expect, it } from "vitest";
+import type { GameSummary } from "@/games/aoe4/aoe4world/types";
+import summary from "./__fixtures__/game-263557723-summary.json";
+import { oneDiffRating, oneDiffRatings, ratingTone } from "./rating";
+
+const s = summary as unknown as GameSummary;
+
+describe("1DIFF rating", () => {
+  const all = oneDiffRatings(s);
+
+  it("rates every player out of 100 on six axes", () => {
+    expect(all).toHaveLength(4);
+    for (const r of all) {
+      expect(r.score).toBeGreaterThanOrEqual(0);
+      expect(r.score).toBeLessThanOrEqual(100);
+      expect(r.axes.map((a) => a.key)).toEqual(["economy", "production", "army", "raids", "counters", "objectives"]);
+    }
+  });
+
+  it("leaves the counters axis out without compositions", () => {
+    const me = oneDiffRating(s, 8916202)!;
+    expect(me.axes.find((a) => a.key === "counters")!.value).toBeNull();
+    const known = me.axes.filter((a) => a.value !== null).map((a) => a.value as number);
+    expect(me.score).toBe(Math.round(known.reduce((a, b) => a + b, 0) / known.length));
+  });
+
+  it("centres the economy on the lobby", () => {
+    const eco = all.map((r) => r.axes[0].value as number);
+    expect(Math.min(...eco)).toBeLessThanOrEqual(50);
+    expect(Math.max(...eco)).toBeGreaterThanOrEqual(50);
+  });
+
+  it("colours the mark like the mockup", () => {
+    expect([ratingTone(65), ratingTone(64), ratingTone(45), ratingTone(44)]).toEqual(["good", "mid", "mid", "low"]);
+  });
+});
