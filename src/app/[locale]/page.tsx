@@ -27,7 +27,7 @@ const GAMES: Game[] = [
   },
   { name: "League of Legends", href: "/lol", art: { src: "/games/lol-jinx.jpg", position: "62% 30%" } },
   // The games to come: their tile leads to their home page, marked "Bientôt".
-  ...SOON_GAMES.map((g) => ({ name: g.name, href: `/${g.id}`, soon: true, mark: g.short, glow: g.glow })),
+  ...SOON_GAMES.map((g) => ({ name: g.name, href: `/${g.id}`, soon: true, art: g.art })),
 ];
 
 const ACCOUNTS = [
