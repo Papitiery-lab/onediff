@@ -1,55 +1,131 @@
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { HomeSearch } from "./home-search";
 import { cn } from "@/lib/utils";
 
-const GAMES = [
-  { href: "/aoe4", name: "Age of Empires IV", mark: "IV", tone: "bg-game-aoe4 text-[#120904]" },
-  { href: "/lol", name: "League of Legends", mark: "LoL", tone: "bg-game-lol text-white" },
-  { name: "Teamfight Tactics", mark: "TFT" },
-  { name: "World of Warcraft", mark: "WoW" },
-  { name: "Counter-Strike 2", mark: "CS2" },
-  { name: "Valorant", mark: "VAL" },
+type Game = {
+  name: string;
+  href?: string;
+  /** Official art: Steam key art (Microsoft) or a Data Dragon splash (Riot). */
+  art?: { src: string; position?: string };
+  /** Short mark and glow color for the games still to come. */
+  mark?: string;
+  glow?: string;
+};
+
+const GAMES: Game[] = [
+  {
+    name: "Age of Empires IV",
+    href: "/aoe4",
+    art: { src: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1466860/library_hero.jpg", position: "50% 40%" },
+  },
+  { name: "League of Legends", href: "/lol", art: { src: "/games/lol-jinx.jpg", position: "62% 30%" } },
+  { name: "Teamfight Tactics", mark: "TFT", glow: "#9b6bff" },
+  { name: "Valorant", mark: "VAL", glow: "#ff4655" },
+  { name: "Counter-Strike 2", mark: "CS2", glow: "#de9b35" },
+  { name: "World of Warcraft", mark: "WoW", glow: "#3d8bff" },
 ];
+
+const ACCOUNTS = [
+  { name: "Steam", color: "#66c0f4", href: "/connexion/steam" },
+  { name: "Riot ID", color: "#ff4655" },
+  { name: "Battle.net", color: "#3d8bff" },
+];
+
+function Tile({ g }: { g: Game }) {
+  const body = (
+    <>
+      {g.art ? (
+        <Image
+          src={g.art.src}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 390px, (min-width: 640px) 50vw, 100vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+          style={{ objectPosition: g.art.position }}
+        />
+      ) : (
+        <>
+          <span aria-hidden className="absolute inset-0" style={{ background: `radial-gradient(circle at 85% 0%, ${g.glow}88, transparent 65%)` }} />
+          <span aria-hidden className="absolute top-1.5 right-5 text-8xl font-extrabold tracking-tighter opacity-15">
+            {g.mark}
+          </span>
+        </>
+      )}
+      <span aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent from-40% to-[#0a080e]/90" />
+      <span
+        className={cn(
+          "absolute top-4 left-4 rounded-full px-2.5 py-1 text-[11px] font-extrabold",
+          g.href ? "bg-brand text-on-brand" : "bg-[#0a080e]/70 text-[#c9b498]",
+        )}
+      >
+        {g.href ? "Ouvert" : "Bientôt"}
+      </span>
+      <span className="relative text-[26px] font-bold tracking-tight">{g.name}</span>
+    </>
+  );
+  const cls =
+    "group relative flex h-[260px] flex-col justify-end overflow-hidden rounded-2xl border border-info/25 bg-[#111522] p-[22px] text-[#f7e8c8]";
+  return g.href ? (
+    <Link
+      href={g.href}
+      className={cn(
+        cls,
+        "transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-info hover:shadow-[0_0_0_1px_var(--info),0_0_40px_rgb(61_139_255/0.25)] focus-visible:border-info motion-reduce:hover:translate-y-0",
+      )}
+    >
+      {body}
+    </Link>
+  ) : (
+    <div className={cls}>{body}</div>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="mx-auto flex max-w-5xl flex-col items-center gap-8 pt-10 sm:pt-20">
-      <h1 className="h1-sm text-center">Tu veux progresser&nbsp;? On te montre comment.</h1>
-      <div className="w-full max-w-3xl">
-        <HomeSearch />
+    <>
+      <div aria-hidden className="home-halo fixed inset-0 -z-10" />
+      <div className="mx-auto flex w-full max-w-[980px] flex-col items-center pt-4 text-center sm:pt-10">
+        <h1 className="mb-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/1diff-logo-jour.svg" alt="1DIFF" width={180} height={101} className="h-auto w-[180px] dark:hidden" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/1diff-logo-nuit.svg" alt="1DIFF" width={180} height={101} className="hidden h-auto w-[180px] dark:block" />
+        </h1>
+        <p className="mb-7 text-base text-muted-foreground">Tu veux progresser&nbsp;? On te montre comment.</p>
+        <div className="w-full text-left">
+          <HomeSearch />
+        </div>
       </div>
 
-      <ul className="mt-4 grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {GAMES.map((g) => {
-          const body = (
+      <section aria-label="Jeux" className="relative left-1/2 mt-24 grid w-[min(1180px,94vw)] -translate-x-1/2 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {GAMES.map((g) => (
+          <Tile key={g.name} g={g} />
+        ))}
+      </section>
+
+      <div className="relative left-1/2 mt-7 flex w-[min(1180px,94vw)] -translate-x-1/2 flex-wrap items-center gap-3.5 rounded-2xl border border-info/25 bg-info-surface px-[22px] py-[18px]">
+        <p className="mr-auto text-[17px] font-bold">Relie tes comptes une fois, on retrouve tes parties partout.</p>
+        {ACCOUNTS.map((a) => {
+          const inner = (
             <>
-              <span className="flex items-start justify-between">
-                <span className={cn("grid size-14 place-items-center rounded-xl font-mono text-base font-semibold", g.tone ?? "border border-dashed border-border text-muted-foreground")}>
-                  {g.mark}
-                </span>
-                <span className={cn("rounded-md px-2 py-1 font-mono text-xs", g.href ? "bg-success/15 text-success" : "text-muted-foreground")}>
-                  {g.href ? "Ouvert" : "Bientôt"}
-                </span>
-              </span>
-              <span className="text-2xl font-bold tracking-tight">{g.name}</span>
+              <i aria-hidden className="size-3 rounded-[3px]" style={{ background: a.color }} />
+              {a.name}
+              {!a.href && <span className="text-xs font-medium text-muted-foreground">Bientôt</span>}
             </>
           );
-          return (
-            <li key={g.name}>
-              {g.href ? (
-                <Link
-                  href={g.href}
-                  className="flex h-[250px] flex-col justify-between rounded-2xl border border-border bg-card p-6 transition-[border-color,box-shadow] hover:border-brand hover:shadow-[4px_4px_0_#c8401c]"
-                >
-                  {body}
-                </Link>
-              ) : (
-                <div className="flex h-[250px] flex-col justify-between rounded-2xl border border-dashed border-border p-6 text-muted-foreground">{body}</div>
-              )}
-            </li>
+          const cls = "flex items-center gap-2.5 rounded-[10px] border border-border px-3.5 py-2.5 text-sm font-semibold";
+          return a.href ? (
+            <a key={a.name} href={a.href} className={cn(cls, "transition-colors hover:border-info")}>
+              {inner}
+            </a>
+          ) : (
+            <span key={a.name} className={cn(cls, "text-muted-foreground")}>
+              {inner}
+            </span>
           );
         })}
-      </ul>
-    </div>
+      </div>
+    </>
   );
 }

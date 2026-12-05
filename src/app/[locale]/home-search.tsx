@@ -65,7 +65,7 @@ export function HomeSearch() {
         else if (q.trim()) router.push(`/aoe4/recherche?q=${encodeURIComponent(q.trim())}`);
       }}
     >
-      <Search className="pointer-events-none absolute top-1/2 left-5 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden />
+      <Search className="pointer-events-none absolute top-1/2 left-6 size-6 -translate-y-1/2 text-info" aria-hidden />
       <input
         type="search"
         value={q}
@@ -87,10 +87,10 @@ export function HomeSearch() {
         aria-controls={id}
         aria-activedescendant={active >= 0 ? `${id}-${active}` : undefined}
         autoComplete="off"
-        className="h-[76px] w-full rounded-2xl border-2 border-brand bg-card pr-5 pl-14 text-xl shadow-[4px_4px_0_#c8401c] placeholder:text-muted-foreground focus:shadow-[4px_4px_0_#c8401c,0_0_32px_rgb(255_143_31/0.35)] focus:outline-none"
+        className="h-[76px] w-full rounded-2xl border border-info bg-info-surface pr-6 pl-[62px] text-xl caret-info shadow-[0_0_0_4px_color-mix(in_srgb,var(--info)_16%,transparent),0_20px_60px_rgb(0_0_0/0.25)] placeholder:text-muted-foreground focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--info)_30%,transparent),0_20px_60px_rgb(0_0_0/0.25)] focus:outline-none"
       />
       {shown && (
-        <ul id={id} role="listbox" className="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-xl border border-border bg-popover py-1 shadow-xl">
+        <ul id={id} role="listbox" className="absolute inset-x-0 top-full z-30 mt-2.5 overflow-hidden rounded-[14px] border border-info/25 bg-info-surface p-1.5 shadow-[0_24px_60px_rgb(0_0_0/0.3)]">
           {loadedFor !== q.trim() ? (
             <li className="px-4 py-3 text-sm text-muted-foreground">Recherche…</li>
           ) : hits.length === 0 ? (
@@ -103,14 +103,16 @@ export function HomeSearch() {
                   <a
                     href={h.href}
                     onMouseEnter={() => setActive(i)}
-                    className={cn("flex items-center gap-3 px-4 py-2.5", i === active && "bg-accent")}
+                    className={cn("flex items-center gap-3.5 rounded-[10px] px-3 py-2.5", i === active && "bg-info/15 shadow-[inset_3px_0_0_var(--info)]")}
                   >
-                    <span title={g.name} className={cn("grid size-7 shrink-0 place-items-center rounded-md font-mono text-[10px] font-semibold", g.color)}>
+                    <span title={g.name} className={cn("grid size-9 shrink-0 place-items-center rounded-[9px] text-[11px] font-extrabold", g.color)}>
                       {g.short}
                     </span>
-                    <span className="min-w-0 flex-1 truncate font-medium">{h.name}</span>
-                    {h.detail && <span className="font-mono text-xs text-muted-foreground">{h.detail}</span>}
-                    <span className="hidden text-xs text-muted-foreground sm:inline">{g.name}</span>
+                    <span className="min-w-0 flex-1 truncate">
+                      {h.name}
+                      {h.detail && <small className="ml-1.5 text-[13px] text-muted-foreground">{h.detail}</small>}
+                    </span>
+                    <span className="hidden text-[13px] text-info-text sm:inline">{g.name}</span>
                   </a>
                 </li>
               );

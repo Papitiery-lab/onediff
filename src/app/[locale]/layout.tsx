@@ -50,7 +50,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
       </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <NextIntlClientProvider>
-        <header className="stripes-below sticky top-0 z-30 bg-background/75 backdrop-blur-md">
+        <header className="site-header stripes-below sticky top-0 z-30 bg-background/75 backdrop-blur-md">
           <nav className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2 sm:gap-6">
             <Link href="/" aria-label={t("home")} className="shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -75,6 +75,14 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
             <ThemeToggle />
           </nav>
         </header>
+        {/* The home page keeps only this light bar: its logo, search and games sit in the page (see .home-halo in globals.css). */}
+        <div className="home-bar relative z-30 hidden items-center justify-end gap-3 px-4 py-4 sm:px-8">
+          <Suspense fallback={<SignInLink />}>
+            <AccountIndicator />
+          </Suspense>
+          <LanguageSwitcher />
+          <ThemeToggle />
+        </div>
         <Suspense fallback={null}>
           <GameRail />
         </Suspense>
