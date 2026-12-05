@@ -1,12 +1,14 @@
 import Link from "next/link";
-import { ResultMark } from "@/components/common/result-mark";
 import { FollowButtons } from "@/games/aoe4/components/follow-buttons";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ChevronRight, ExternalLink } from "lucide-react";
-import { Aoe4WorldError, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import { ExternalLink } from "lucide-react";
+import { Aoe4WorldError, getGameSummary, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import { digestGame } from "@/games/aoe4/analysis/game-digest";
+import { unitIconMap } from "@/games/aoe4/data/unit-icons";
+import { GameRow } from "@/games/aoe4/components/game-row";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
-import { civLabel, formatTime, isListedMode, modeLabel, modeOrder } from "@/games/aoe4/aoe4world/labels";
+import { isListedMode, modeLabel, modeOrder } from "@/games/aoe4/aoe4world/labels";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { CountUp } from "@/components/motion/count-up";
@@ -36,7 +38,12 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
     .sort((a, b) => modeOrder(a[0]) - modeOrder(b[0]));
   const main = [...modes].sort((a, b) => b[1].games_count - a[1].games_count)[0];
 
-  const recent = games.games.map((g) => ({ g, me: g.teams.flat().find((t) => t.player.profile_id === id)?.player }));
+  // Each row shows its units, title and opening: the summaries are cached for days once read.
+  const [icons, digests] = await Promise.all([
+    unitIconMap(),
+    Promise.all(games.games.map((g) => getGameSummary(id, g.game_id).then((s) => digestGame(s, id)).catch(() => null))),
+  ]);
+  const recent = games.games.map((g, i) => ({ g, me: g.teams.flat().find((t) => t.player.profile_id === id)?.player, digest: digests[i] }));
   const path = `/aoe4/joueurs/${id}`;
   const wins = recent.filter((r) => r.me?.result === "win").length;
 
@@ -150,24 +157,10 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
             ]}
           />
           {recent.length === 0 && <p className="py-4 text-sm text-muted-foreground">Aucune partie pour ce mode.</p>}
-          <div className="divide-y divide-border">
-          {recent.map(({ g, me }) => (
-            <Link
-              key={g.game_id}
-              href={`/aoe4/joueurs/${id}/parties/${g.game_id}`}
-              className="group flex flex-wrap items-center gap-x-4 gap-y-1 py-2.5 text-sm"
-            >
-              <ResultMark result={me?.result} />
-              <span className="font-medium">{me ? civLabel(me.civilization) : ""}</span>
-              <span className="text-muted-foreground">
-                {modeLabel(g.kind)} · {g.map} · {formatTime(g.duration)}
-              </span>
-              <span className="text-muted-foreground">{new Date(g.started_at).toLocaleDateString("fr-FR")}</span>
-              <span className="ml-auto inline-flex items-center gap-1 text-brand-text opacity-70 transition-opacity group-hover:opacity-100">
-                Analyser <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-              </span>
-            </Link>
-          ))}
+          <div className="flex flex-col gap-1.5">
+            {recent.map(({ g, me, digest }) => (
+              <GameRow key={g.game_id} href={`/aoe4/joueurs/${id}/parties/${g.game_id}`} game={g} me={me} digest={digest} icons={icons} />
+            ))}
           </div>
           <nav aria-label="Pages" className="flex items-center justify-between pt-2 text-sm">
             {page > 1 ? (

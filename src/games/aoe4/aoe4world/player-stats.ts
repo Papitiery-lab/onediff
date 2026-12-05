@@ -183,3 +183,43 @@ export function headToHead(games: Game[], a: number, b: number): HeadToHead {
   latest.sort((x, y) => y.game.started_at.localeCompare(x.game.started_at));
   return { together, against, latest: latest.slice(0, 10) };
 }
+
+type DigestSample = {
+  result: "win" | "loss" | null;
+  opening: { label: string } | null;
+  titles: { id: string; label: string; good: boolean }[];
+  teamPlace: { place: number; size: number } | null;
+};
+
+/** Detected openings with their win rate, most played first. */
+export function openingTally(samples: DigestSample[]): Tally[] {
+  const by = new Map<string, { games: number; wins: number }>();
+  for (const s of samples) {
+    if (!s.opening) continue;
+    const t = by.get(s.opening.label) ?? { games: 0, wins: 0 };
+    t.games += 1;
+    if (s.result === "win") t.wins += 1;
+    by.set(s.opening.label, t);
+  }
+  return [...by.entries()].map(([key, t]) => ({ key, ...t, winRate: rate(t.wins, t.games) })).sort((a, b) => b.games - a.games);
+}
+
+/** How often each title was earned, most frequent first. */
+export function titleTally(samples: DigestSample[]) {
+  const by = new Map<string, { id: string; label: string; good: boolean; games: number }>();
+  for (const s of samples)
+    for (const t of s.titles) {
+      const x = by.get(t.id) ?? { id: t.id, label: t.label, good: t.good, games: 0 };
+      x.games += 1;
+      by.set(t.id, x);
+    }
+  return [...by.values()].sort((a, b) => b.games - a.games);
+}
+
+/** Average place by score inside the team, and the average team size, over team games. */
+export function averagePlace(samples: DigestSample[]): { place: number; size: number } | null {
+  const team = samples.map((s) => s.teamPlace).filter((p): p is { place: number; size: number } => !!p);
+  if (team.length === 0) return null;
+  const avg = (xs: number[]) => Math.round((10 * xs.reduce((a, b) => a + b, 0)) / xs.length) / 10;
+  return { place: avg(team.map((p) => p.place)), size: avg(team.map((p) => p.size)) };
+}
