@@ -168,3 +168,32 @@ export type GameSummary = {
   duration: number;
   players: SummaryPlayer[];
 };
+
+// GET /api/v0/players/{id}/games/last: the player's current game when one is ongoing, else the last one.
+// Unlike /games, players are listed directly in each team and carry their stats per mode.
+export type LastGamePlayer = {
+  profile_id: number;
+  name: string;
+  civilization: string;
+  civilization_randomized?: boolean;
+  result?: "win" | "loss" | null;
+  rating?: number | null;
+  mmr?: number | null;
+  country?: string | null;
+  avatars?: { small?: string; medium?: string; full?: string };
+  modes?: Record<string, ModeStats | null>;
+};
+
+export type LastGame = {
+  filters?: { profile_ids?: number[] };
+  game_id: number;
+  started_at: string;
+  duration?: number | null;
+  map: string;
+  kind: string;
+  leaderboard: string;
+  server?: string;
+  ongoing: boolean;
+  just_finished: boolean;
+  teams: LastGamePlayer[][];
+};

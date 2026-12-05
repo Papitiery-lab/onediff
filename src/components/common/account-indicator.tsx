@@ -74,6 +74,9 @@ export async function AccountIndicator() {
             Comptes favoris
           </Link>
         )}
+        <Link href="/aoe4/partie-en-cours" className="block px-3 py-2 hover:bg-muted">
+          Partie en cours
+        </Link>
         <Link href="/aoe4/historique" className="block px-3 py-2 hover:bg-muted">
           Historique de classement
         </Link>

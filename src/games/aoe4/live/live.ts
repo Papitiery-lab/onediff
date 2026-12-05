@@ -1,0 +1,123 @@
+// "Partie en cours": who is in the game the player just launched, and what to know about them.
+// Pure functions; the data comes from aoe4world (games/last, the player profile, the last games).
+
+import { isListedMode } from "@/games/aoe4/aoe4world/labels";
+import type { Game, LastGame, LastGamePlayer, ModeStats, Player } from "@/games/aoe4/aoe4world/types";
+
+export type LiveStatus = "ongoing" | "finished" | "none";
+
+export type LivePlayer = {
+  profileId: number;
+  name: string;
+  country: string | null;
+  civilization: string;
+  randomCiv: boolean;
+  /** Ladder of the game (rm_team, rm_solo, qm_2v2…): rating, rank, season record. */
+  rating: number | null;
+  maxRating: number | null;
+  rankLevel: string | null;
+  winRate: number | null;
+  games: number;
+  streak: number;
+  /** Their record with the civilization they play now, on this ladder. */
+  civGames: number | null;
+  civWinRate: number | null;
+  /** Their most played civilizations on this ladder. */
+  topCivs: { civilization: string; pickRate: number; winRate: number }[];
+  /** Last games, most recent first: true = win. */
+  form: boolean[];
+};
+
+export type LiveView = {
+  status: LiveStatus;
+  game: {
+    id: number;
+    map: string;
+    kind: string;
+    leaderboard: string;
+    startedAt: string;
+    duration: number | null;
+    server: string | null;
+  } | null;
+  /** Account of the viewer seen in this game. */
+  viewer: number | null;
+  allies: LivePlayer[];
+  /** One list per opposing team. */
+  opponents: LivePlayer[][];
+};
+
+const startOf = (g: LastGame) => Date.parse(g.started_at) || 0;
+
+/**
+ * The game to show among the last games of the viewer's accounts: one in progress first,
+ * else the most recent. Custom games stay private (as in the aoe4world overlay).
+ */
+export function pickGame(games: (LastGame | null)[]): LastGame | null {
+  const listed = games.filter((g): g is LastGame => !!g && isListedMode(g.kind) && Array.isArray(g.teams));
+  const ongoing = listed.filter((g) => g.ongoing).sort((a, b) => startOf(b) - startOf(a));
+  if (ongoing[0]) return ongoing[0];
+  return listed.sort((a, b) => startOf(b) - startOf(a))[0] ?? null;
+}
+
+export function statusOf(game: LastGame | null): LiveStatus {
+  if (!game) return "none";
+  return game.ongoing ? "ongoing" : "finished";
+}
+
+/** The viewer's team and the opposing teams. With no account of the viewer in the game, the first team is "ours". */
+export function splitTeams(game: LastGame, viewerIds: number[]): { viewer: number | null; mine: LastGamePlayer[]; others: LastGamePlayer[][] } {
+  const ids = new Set(viewerIds);
+  const index = game.teams.findIndex((t) => t.some((p) => ids.has(p.profile_id)));
+  const mineIndex = index >= 0 ? index : 0;
+  const viewer = game.teams[mineIndex]?.find((p) => ids.has(p.profile_id))?.profile_id ?? null;
+  return {
+    viewer,
+    mine: game.teams[mineIndex] ?? [],
+    others: game.teams.filter((_, i) => i !== mineIndex),
+  };
+}
+
+/** Win (true) or loss (false) of a player in each game, most recent first; unknown results are skipped. */
+export function formOf(profileId: number, games: Game[]): boolean[] {
+  const out: boolean[] = [];
+  for (const g of games) {
+    const me = g.teams.flat().find((t) => t.player.profile_id === profileId)?.player;
+    if (me?.result === "win") out.push(true);
+    else if (me?.result === "loss") out.push(false);
+  }
+  return out;
+}
+
+const round = (n: number | null | undefined) => (typeof n === "number" ? Math.round(n) : null);
+
+/**
+ * What to know about a player of the game. `profile` and `recent` are optional:
+ * the game itself already carries the ladder stats, the profile adds civilizations.
+ */
+export function livePlayer(p: LastGamePlayer, leaderboard: string, profile?: Player | null, recent?: Game[] | null): LivePlayer {
+  const fromGame: ModeStats | null | undefined = p.modes?.[leaderboard];
+  const fromProfile: ModeStats | undefined = profile?.modes?.[leaderboard];
+  const m = fromGame ?? fromProfile;
+  const civs = fromProfile?.civilizations ?? [];
+  const current = civs.find((c) => c.civilization === p.civilization);
+  return {
+    profileId: p.profile_id,
+    name: p.name,
+    country: p.country ?? profile?.country ?? null,
+    civilization: p.civilization,
+    randomCiv: !!p.civilization_randomized,
+    rating: m?.rating ?? p.rating ?? null,
+    maxRating: m?.max_rating ?? null,
+    rankLevel: m?.rank_level ?? null,
+    winRate: round(m?.win_rate),
+    games: m?.games_count ?? 0,
+    streak: m?.streak ?? 0,
+    civGames: current ? current.games_count : profile ? 0 : null,
+    civWinRate: current ? Math.round(current.win_rate) : null,
+    topCivs: [...civs]
+      .sort((a, b) => b.games_count - a.games_count)
+      .slice(0, 3)
+      .map((c) => ({ civilization: c.civilization, pickRate: Math.round(c.pick_rate), winRate: Math.round(c.win_rate) })),
+    form: recent ? formOf(p.profile_id, recent).slice(0, 10) : [],
+  };
+}

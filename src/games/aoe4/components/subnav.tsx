@@ -32,6 +32,7 @@ export const AOE4_NAV: GameNav = {
       href: "/aoe4/progression",
       also: ["/aoe4/joueurs"],
       links: [
+        { href: "/aoe4/partie-en-cours", label: "Partie en cours" },
         { href: "/aoe4/progression", label: "Progression" },
         { href: "/aoe4/historique", label: "Historique Elo" },
         { href: "/aoe4/comptes", label: "Comptes" },
