@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { ArrowRight } from "lucide-react";
 import { myProfiles } from "@/games/aoe4/my-profiles";
 import { mergeGames } from "@/games/aoe4/aoe4world/accounts";
-import { getCivStats, getGameSummary, getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import { getCivStats, summaryOrNull, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { civLabel, formatTime, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { tierList } from "@/games/aoe4/aoe4world/stats";
 import { digestGame } from "@/games/aoe4/analysis/game-digest";
@@ -48,7 +48,7 @@ async function LastGames() {
   if (last.length === 0) return null;
   const [icons, digests] = await Promise.all([
     unitIconMap(),
-    Promise.all(last.map((g) => getGameSummary(g.account, g.game.game_id).then((s) => digestGame(s, g.account)).catch(() => null))),
+    Promise.all(last.map((g) => summaryOrNull(g.account, g.game.game_id).then((s) => (s ? digestGame(s, g.account) : null)).catch(() => null))),
   ]);
 
   return (

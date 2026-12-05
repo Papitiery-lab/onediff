@@ -3,7 +3,7 @@ import { FollowButtons } from "@/games/aoe4/components/follow-buttons";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ExternalLink } from "lucide-react";
-import { Aoe4WorldError, getGameSummary, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import { Aoe4WorldError, summaryOrNull, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { digestGame } from "@/games/aoe4/analysis/game-digest";
 import { unitIconMap } from "@/games/aoe4/data/unit-icons";
 import { GameRow } from "@/games/aoe4/components/game-row";
@@ -55,7 +55,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
   // Each row shows its units, title and opening: the summaries are cached for days once read.
   const [icons, digests] = await Promise.all([
     unitIconMap(),
-    Promise.all(games.games.map((g) => getGameSummary(id, g.game_id).then((s) => digestGame(s, id)).catch(() => null))),
+    Promise.all(games.games.map((g) => summaryOrNull(id, g.game_id).then((s) => (s ? digestGame(s, id) : null)).catch(() => null))),
   ]);
   const recent = games.games.map((g, i) => ({ g, me: g.teams.flat().find((t) => t.player.profile_id === id)?.player, digest: digests[i] }));
   const path = `/aoe4/joueurs/${id}`;

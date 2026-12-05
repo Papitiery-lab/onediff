@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
 import { Suspense, type ReactNode } from "react";
-import { AccountIndicator, SignInLink } from "@/components/common/account-indicator";
+import { AccountIndicator, AccountSlot } from "@/components/common/account-indicator";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { cn } from "@/lib/utils";
@@ -75,7 +75,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
                 inputClassName="h-9 rounded-xl border border-border bg-card px-3 text-sm"
               />
             </form>
-            <Suspense fallback={<SignInLink />}>
+            <Suspense fallback={<AccountSlot />}>
               <AccountIndicator />
             </Suspense>
             <LanguageSwitcher />
@@ -84,7 +84,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
         </header>
         {/* The home page keeps only this light bar: its logo, search and games sit in the page (see [data-home] in globals.css). */}
         <div className="home-bar relative z-30 hidden items-center justify-end gap-3 px-4 py-4 sm:px-8">
-          <Suspense fallback={<SignInLink />}>
+          <Suspense fallback={<AccountSlot />}>
             <AccountIndicator />
           </Suspense>
           <LanguageSwitcher />

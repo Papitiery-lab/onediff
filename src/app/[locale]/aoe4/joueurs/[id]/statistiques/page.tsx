@@ -6,7 +6,7 @@ import { readSession } from "@/core/auth/cookies";
 import { profileIds } from "@/core/auth/session";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { mergeGames, parseProfileIds, type AccountGame } from "@/games/aoe4/aoe4world/accounts";
-import { Aoe4WorldError, getGameSummary, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import { Aoe4WorldError, summaryOrNull, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import {
   ageAdvice,
@@ -57,7 +57,7 @@ async function gamesOf(account: number, filter: string) {
 async function digests(games: AccountGame[]) {
   const out = await Promise.all(
     games.slice(0, SUMMARIES).map(async (g) => {
-      const s = await getGameSummary(g.account, g.game.game_id).catch(() => null);
+      const s = await summaryOrNull(g.account, g.game.game_id);
       const d = s && digestGame(s, g.account);
       return d && { ...d, result: g.me?.result ?? null };
     }),

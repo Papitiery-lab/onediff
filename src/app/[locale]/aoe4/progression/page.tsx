@@ -5,7 +5,7 @@ import { Flame, Medal, Target, Trophy } from "lucide-react";
 import { myProfiles } from "@/games/aoe4/my-profiles";
 import { MyProfileHeader } from "@/games/aoe4/components/my-profile-header";
 import { mergeGames, parseProfileIds, type AccountGame } from "@/games/aoe4/aoe4world/accounts";
-import { getGameSummary, getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import { summaryOrNull, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { byModeOrder, civLabel, isListedMode, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { computeFacts, type GameFacts } from "@/games/aoe4/analysis/aoe4";
 import {
@@ -40,7 +40,7 @@ async function factsFor(games: AccountGame[], limit: number): Promise<FactsById>
   const out: FactsById = new Map();
   await Promise.all(
     allowed.map(async (g) => {
-      const summary = await getGameSummary(g.account, g.game.game_id).catch(() => null);
+      const summary = await summaryOrNull(g.account, g.game.game_id);
       const player = summary?.players.find((p) => Number(p.profileId) === g.account);
       if (player) out.set(g.game.game_id, computeFacts(player) as GameFacts);
     }),

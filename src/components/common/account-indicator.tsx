@@ -17,6 +17,15 @@ export function SignInLink() {
   );
 }
 
+/**
+ * Holds the account's place while the session is read (cookie, then database).
+ * Neutral on purpose: showing "Se connecter" here made signed-in players look signed out
+ * for a moment on every language switch or slow page.
+ */
+export function AccountSlot() {
+  return <span aria-hidden className="ml-auto inline-block h-9 w-9 shrink-0 animate-pulse rounded-full bg-muted" />;
+}
+
 /** Header badge: who is signed in, with a menu to the account pages and sign out. */
 export async function AccountIndicator() {
   let accounts: { name: string; avatar?: string }[];
