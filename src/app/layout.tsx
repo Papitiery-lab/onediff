@@ -28,16 +28,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <header className="stripes-below sticky top-0 z-30 mb-3 bg-background/90 backdrop-blur">
-          <nav className="mx-auto flex max-w-5xl items-center gap-4 px-4 py-2 sm:gap-6">
+          <nav className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2 sm:gap-6">
             <Link href="/" aria-label="1DIFF, accueil" className="shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/1diff-logo-jour.svg" alt="1DIFF" width={96} height={54} className="h-auto w-24 dark:hidden" />
+              <img src="/brand/1diff-logo-jour.svg" alt="1DIFF" width={96} height={54} className="h-auto w-16 sm:w-24 dark:hidden" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/1diff-logo-nuit.svg" alt="1DIFF" width={96} height={54} className="hidden h-auto w-24 dark:block" />
+              <img src="/brand/1diff-logo-nuit.svg" alt="1DIFF" width={96} height={54} className="hidden h-auto w-16 sm:w-24 dark:block" />
             </Link>
             <Link href="/aoe4" className="text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground">
               <span className="sm:hidden">AoE IV</span>
               <span className="hidden sm:inline">Age of Empires IV</span>
+            </Link>
+            <Link href="/esport" className="text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground">
+              E-sport
             </Link>
             <Suspense fallback={<SignInLink />}>
               <AccountIndicator />
