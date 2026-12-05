@@ -6,7 +6,9 @@ import { MIN_CONFIDENCE } from "@/games/aoe4/analysis/game-digest";
 import { detectOpening } from "@/games/aoe4/analysis/insights";
 import { CIV_IDS, isListedMode } from "@/games/aoe4/aoe4world/labels";
 import { masteries, sumCounts, type CivMastery } from "./mastery";
-import { STYLE_WINDOW, type StyleGame } from "./styles";
+import { CIV_FAMILY, familyCounts, STYLE_WINDOW, styleHit, TIERED_STYLES, tieredStyles, type StyleGame, type TieredStyle } from "./styles";
+import { currentUser } from "@/core/account/current";
+import { countHits, recordHits, type BadgeHit } from "@/core/gamification/hits";
 import { bracketOf, civMeta, statsModeOf, type MetaByMode, type MetaGame } from "./meta";
 
 /** Runs `fn` over `items` a few at a time, to stay gentle with aoe4world. */
@@ -80,6 +82,9 @@ export async function loadStyleGames(profileIds: number[]): Promise<{ games: Sty
     return {
       civilization: g.me!.civilization,
       opening: opening && opening.confidence >= MIN_CONFIDENCE ? opening.key : null,
+      gameId: g.game.game_id,
+      account: g.account,
+      startedAt: g.game.started_at,
     };
   });
   return { games, complete };
@@ -159,4 +164,41 @@ export async function loadMetaGames(profileIds: number[]): Promise<{ games: Meta
     else complete = false;
   }
   return { games, meta, complete };
+}
+
+/**
+ * Tiered style badges (Martin, 05/12). Openings: every analysed game in the style is kept in the 1DIFF
+ * account (badge_hits), so the count grows visit after visit; without an account, only the last games
+ * count. Civ families: every game of those civs, from the cached aoe4world counts of the masteries.
+ * `complete` is false while the civ counts are still loading: the tiers then show, but are not saved.
+ */
+export async function loadStyleProgress(
+  profileIds: number[],
+  own: boolean,
+): Promise<{ recent: StyleGame[]; styles: TieredStyle[]; complete: boolean }> {
+  const [style, mastered, me] = await Promise.all([
+    loadStyleGames(profileIds),
+    loadMasteries(profileIds),
+    own ? currentUser() : Promise.resolve(null),
+  ]);
+  const openings = TIERED_STYLES.filter((k) => !CIV_FAMILY[k]);
+  const hits: BadgeHit[] = style.games.flatMap((g) =>
+    g.gameId && g.account && g.startedAt
+      ? openings.filter((k) => styleHit(k, g)).map((badge) => ({ badge, gameId: g.gameId!, profileId: g.account!, playedAt: g.startedAt! }))
+      : [],
+  );
+  let counts = new Map<string, number>();
+  if (me) {
+    await recordHits(me.db, me.user.id, "aoe4", hits).catch(() => undefined);
+    counts = await countHits(me.db, me.user.id, "aoe4", profileIds).catch(() => counts);
+  }
+  // Never below what the last games show (no account, or a database hiccup).
+  for (const h of hits) counts.set(h.badge, Math.max(counts.get(h.badge) ?? 0, hits.filter((x) => x.badge === h.badge).length));
+
+  const civ = mastered ? new Map(mastered.list.map((m) => [m.civilization, m.count])) : null;
+  const families = civ
+    ? familyCounts(civ)
+    : familyCounts(style.games.reduce((m, g) => m.set(g.civilization, (m.get(g.civilization) ?? 0) + 1), new Map<string, number>()));
+  for (const [k, n] of families) counts.set(k, n);
+  return { recent: style.games, styles: tieredStyles(counts, style.games), complete: style.complete && civ !== null };
 }

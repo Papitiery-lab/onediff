@@ -836,7 +836,10 @@
     "hintAll": "Tous tes comptes sont réunis. Touche un compte pour le voir seul.",
     "hintOne": "Touche à nouveau ce compte pour revenir à tous tes comptes.",
     "showOnly": "Voir seulement {name}",
-    "backToAll": "Revenir à tous mes comptes (au lieu de {name} seul)"
+    "backToAll": "Revenir à tous mes comptes (au lieu de {name} seul)",
+    "showcase": "Ma vitrine",
+    "allBadges": "Tous mes badges",
+    "showcaseEmpty": "Tes premiers badges viendront se ranger ici."
   },
   "SoonGame": {
     "badge": "Bientôt",

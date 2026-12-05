@@ -65,4 +65,15 @@ export const SCHEMA = [
     lost_at timestamptz,
     PRIMARY KEY (user_id, game, badge)
   )`,
+  // One row per game that counted toward a tiered badge (an opening seen in an analysed game), so a
+  // count only grows and a game never counts twice, whichever account or visit read it.
+  `CREATE TABLE IF NOT EXISTS badge_hits (
+    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    game text NOT NULL,
+    badge text NOT NULL,
+    game_id bigint NOT NULL,
+    profile_id bigint NOT NULL,
+    played_at timestamptz NOT NULL,
+    PRIMARY KEY (user_id, game, badge, game_id)
+  )`,
 ];

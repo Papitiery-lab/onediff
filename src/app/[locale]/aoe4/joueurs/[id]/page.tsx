@@ -23,6 +23,7 @@ import { proOfProfile } from "@/esport/pros";
 import { playerHref } from "@/esport/components/format";
 import { myProfiles } from "@/games/aoe4/my-profiles";
 import { AccountSwitch } from "@/games/aoe4/components/account-switch";
+import { BadgeShowcase } from "@/games/aoe4/components/badge-showcase";
 
 /** When the account belongs to a pro (aoe4world's esports list), a link to their tournament profile. */
 async function ProLink({ id }: { id: number }) {
@@ -41,7 +42,14 @@ async function ProLink({ id }: { id: number }) {
 async function OwnAccounts({ id }: { id: number }) {
   const mine = await myProfiles();
   if (!mine.includes(id)) return null;
-  return <AccountSwitch accounts={mine} current={id} allHref="/aoe4/moi/parties" accountHref={(x) => `/aoe4/joueurs/${x}`} />;
+  return (
+    <>
+      <AccountSwitch accounts={mine} current={id} allHref="/aoe4/moi/parties" accountHref={(x) => `/aoe4/joueurs/${x}`} />
+      <Suspense fallback={null}>
+        <BadgeShowcase profileIds={[id]} own href={mine.length > 1 ? `/aoe4/progression?compte=${id}#badges` : "/aoe4/progression#badges"} />
+      </Suspense>
+    </>
+  );
 }
 
 type Search = { mode?: string; page?: string };

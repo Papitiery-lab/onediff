@@ -1,4 +1,6 @@
 import type { OpeningKey } from "@/games/aoe4/analysis/insights";
+import { tierFor, type TierProgress } from "@/core/gamification/tiers";
+import { MASTERY_LADDER } from "./mastery";
 
 /**
  * Style badges for AoE IV (validated by Martin, 05/12/2026): read on the last games, so they follow
@@ -6,7 +8,14 @@ import type { OpeningKey } from "@/games/aoe4/analysis/insights";
  */
 
 /** One recent game as the badges need it: the civ played and the opening detected (null when unknown). */
-export type StyleGame = { civilization: string; opening: OpeningKey | null };
+export type StyleGame = {
+  civilization: string;
+  opening: OpeningKey | null;
+  /** Where the game comes from, to count it once in the player's collection (optional in tests). */
+  gameId?: number;
+  account?: number;
+  startedAt?: string;
+};
 
 export type StyleBadge = {
   key: string;
@@ -22,8 +31,8 @@ export type StyleBadge = {
 
 /** Civs with heavy cavalry from the Feudal Age (Martin's list, to adjust with him). */
 export const CAV_CIVS = new Set(["french", "jeanne_darc", "jin_dynasty", "knights_templar"]);
-/** Civs that raise cattle. */
-export const COW_CIVS = new Set(["malians", "scots", "golden_horde"]);
+/** Civs that raise cattle (Martin, 05/12: not the Golden Horde). */
+export const COW_CIVS = new Set(["malians", "scots"]);
 
 /** How many recent games the badges read, and the smallest sample that can earn one. */
 export const STYLE_WINDOW = 20;
@@ -77,7 +86,7 @@ const RULES: Rule[] = [
   {
     key: "cow",
     name: "Cow Enjoyer",
-    rule: "Une civ à bétail (Maliens, Écossais, Horde d'or) dans 40 % de tes parties",
+    rule: "Une civ à bétail (Maliens, Écossais) dans 40 % de tes parties",
     share: 0.4,
     hit: (g) => COW_CIVS.has(g.civilization),
     onOpenings: false,
@@ -125,4 +134,60 @@ export function mainCiv(games: StyleGame[]): string | null {
   const byCiv = new Map<string, number>();
   for (const g of games.slice(0, STYLE_WINDOW)) byCiv.set(g.civilization, (byCiv.get(g.civilization) ?? 0) + 1);
   return [...byCiv].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+}
+
+/**
+ * Style badges with tiers (Martin, 05/12): like the masteries, every game in the style counts toward
+ * Bronze, Silver… Conqueror, and a tier reached stays. Openings are counted on the analysed games kept
+ * in the 1DIFF account; civ families on every game of those civs (aoe4world counts).
+ */
+export const TIERED_STYLES = ["boomer", "fast_castle", "rusher", "cav", "cow"] as const;
+export type TieredStyleKey = (typeof TIERED_STYLES)[number];
+export const STYLE_LADDER = MASTERY_LADDER;
+/** Badges counted from the civ played (every game), the others from the opening (analysed games). */
+export const CIV_FAMILY: Partial<Record<TieredStyleKey, Set<string>>> = { cav: CAV_CIVS, cow: COW_CIVS };
+
+export type TieredStyle = TierProgress & {
+  key: TieredStyleKey;
+  name: string;
+  /** What counts: "Une partie avec un deuxième centre-ville tôt". */
+  unit: string;
+  /** The style of the moment still matches (the old rule on the last games). */
+  active: boolean;
+};
+
+const UNITS: Record<TieredStyleKey, string> = {
+  boomer: "partie avec un deuxième centre-ville tôt",
+  fast_castle: "partie en Château rapide ou semi-rapide",
+  rusher: "partie avec un rush ou des tours",
+  cav: "partie avec une civ à cavalerie lourde (Français, Jeanne d'Arc, Jin, Templiers)",
+  cow: "partie avec une civ à bétail (Maliens, Écossais)",
+};
+
+/** Does this recent game count toward a tiered style badge? */
+export function styleHit(key: TieredStyleKey, g: StyleGame): boolean {
+  return RULES.find((r) => r.key === key)!.hit(g);
+}
+
+/** Tiered style badges from their counts, with whether the style is still the one of the moment. */
+export function tieredStyles(counts: Map<string, number>, recent: StyleGame[]): TieredStyle[] {
+  const now = styleBadges(recent);
+  return TIERED_STYLES.map((key) => ({
+    ...tierFor(STYLE_LADDER, counts.get(key) ?? 0),
+    key,
+    name: RULES.find((r) => r.key === key)!.name,
+    unit: UNITS[key],
+    active: now.find((b) => b.key === key)?.earned ?? false,
+  }));
+}
+
+/** Games of each civ family, from the per-civ counts. */
+export function familyCounts(civCounts: Map<string, number>): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const [key, civs] of Object.entries(CIV_FAMILY)) {
+    let n = 0;
+    for (const civ of civs) n += civCounts.get(civ) ?? 0;
+    out.set(key, n);
+  }
+  return out;
 }
