@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { io } from "next/cache";
 import { Flame, Medal, Target, Trophy } from "lucide-react";
 import { readSession } from "@/core/auth/cookies";
 import { profileIds } from "@/core/auth/session";
@@ -96,6 +97,8 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
   const history = mode ? all.filter((g) => g.game.kind === mode) : all;
 
   const baseline = history.slice(0, BASELINE);
+  // "This week" depends on the current time: read it at request time, not while prerendering.
+  await io();
   const since = weekStart(new Date());
   const week = history.filter((g) => new Date(g.game.started_at) >= since);
   const facts = await factsFor([...new Map([...baseline, ...week].map((g) => [g.game.game_id, g])).values()], 25);
