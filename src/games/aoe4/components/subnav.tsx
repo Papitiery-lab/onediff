@@ -1,54 +1,46 @@
-"use client";
+import { GameTabs, type GameNav } from "@/components/common/game-tabs";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { cn } from "@/lib/utils";
-
-const ITEMS = [
-  { href: "/aoe4", label: "Vue d'ensemble", exact: true },
-  { href: "/aoe4/recherche", label: "Joueurs", also: "/aoe4/joueurs" },
-  { href: "/aoe4/progression", label: "Ma progression" },
-  { href: "/aoe4/historique", label: "Historique Elo" },
-  { href: "/aoe4/comptes", label: "Mes comptes" },
-  { href: "/aoe4/classements", label: "Classements" },
-  { href: "/aoe4/civilisations", label: "Civilisations" },
-  { href: "/aoe4/builds", label: "Builds" },
-  { href: "/aoe4/encyclopedie", label: "Encyclopédie" },
-  { href: "/aoe4/outils", label: "Outils" },
-];
+/** AoE IV: five tabs, each with its pages. */
+export const AOE4_NAV: GameNav = {
+  game: "Age of Empires IV",
+  short: "AoE IV",
+  colorClass: "text-game-aoe4-text",
+  tabs: [
+    { label: "Accueil", href: "/aoe4", exact: true },
+    {
+      label: "Méta",
+      href: "/aoe4/civilisations",
+      links: [
+        { href: "/aoe4/civilisations", label: "Tier list" },
+        { href: "/aoe4/outils/matchups", label: "Matchups" },
+        { href: "/aoe4/classements", label: "Classements" },
+        { href: "/aoe4/outils/meilleures-parties", label: "Meilleures parties" },
+      ],
+    },
+    {
+      label: "Guides",
+      href: "/aoe4/builds",
+      links: [
+        { href: "/aoe4/builds", label: "Builds" },
+        { href: "/aoe4/encyclopedie", label: "Encyclopédie" },
+        { href: "/aoe4/outils", label: "Outils" },
+      ],
+    },
+    { label: "E-sport", href: "/aoe4/esport" },
+    {
+      label: "Moi",
+      href: "/aoe4/progression",
+      also: ["/aoe4/joueurs"],
+      links: [
+        { href: "/aoe4/progression", label: "Progression" },
+        { href: "/aoe4/historique", label: "Historique Elo" },
+        { href: "/aoe4/comptes", label: "Comptes" },
+        { href: "/aoe4/recherche", label: "Chercher un joueur" },
+      ],
+    },
+  ],
+};
 
 export function Aoe4Subnav() {
-  return <SubnavLinks path={usePathname()} />;
-}
-
-/** Same bar without the current page highlighted (used while the path is unknown). */
-export function SubnavLinks({ path }: { path: string }) {
-  return (
-    <div className="border-b border-border/60">
-      <nav
-        aria-label="Age of Empires IV"
-        className="mx-auto flex max-w-5xl gap-6 overflow-x-auto px-4 text-sm whitespace-nowrap [scrollbar-width:none]"
-      >
-        <span className="shrink-0 py-3 font-semibold text-game-aoe4-text">AoE IV</span>
-        {ITEMS.map((i) => {
-          const active = i.exact
-            ? path === i.href
-            : path.startsWith(i.href) || (i.also ? path.startsWith(i.also) : false);
-          return (
-            <Link
-              key={i.href}
-              href={i.href}
-              aria-current={active ? "page" : undefined}
-              className={cn(
-                "shrink-0 border-b-2 py-3 transition-colors",
-                active ? "border-brand text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {i.label}
-            </Link>
-          );
-        })}
-      </nav>
-    </div>
-  );
+  return <GameTabs nav={AOE4_NAV} />;
 }

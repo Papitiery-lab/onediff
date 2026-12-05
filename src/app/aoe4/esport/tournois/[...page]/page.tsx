@@ -344,7 +344,7 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
   return (
     <article className="space-y-6">
       <header className="space-y-3">
-        <Link href="/esport" className="text-sm text-muted-foreground hover:text-foreground">
+        <Link href="/aoe4/esport" className="text-sm text-muted-foreground hover:text-foreground">
           ← E-sport
         </Link>
         <div className="flex flex-wrap items-center gap-3">
