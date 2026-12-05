@@ -143,6 +143,12 @@ export type SummaryPlayer = {
     gt?: number;
     inactperiod?: number;
     totalcmds?: number;
+    /** Buildings lost. */
+    blost?: number;
+    /** Sacred sites captured, lost and recaptured. */
+    pcap?: number;
+    plost?: number;
+    precap?: number;
   };
   actions: Record<string, number[]>;
   scores: { total: number; military: number; economy: number; technology: number; society: number };

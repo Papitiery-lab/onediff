@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { usePathname } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { cn } from "@/lib/utils";
+import { ScrollRow } from "./scroll-row";
 
 export type GameTab = {
   label: string;
@@ -32,7 +33,7 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
   const link = tab?.links?.find((l) => inPath(path, l.href)) ?? (tab?.links && path === tab.href ? tab.links[0] : undefined);
   return (
     <div className="border-b border-border/60">
-      <nav aria-label={nav.game} className="mx-auto flex max-w-5xl items-center gap-1 overflow-x-auto px-4 text-sm whitespace-nowrap [scrollbar-width:none] max-sm:[mask-image:linear-gradient(to_right,black_82%,transparent)]">
+      <ScrollRow aria-label={nav.game} className="mx-auto flex max-w-5xl items-center gap-1 overflow-x-auto px-4 text-sm whitespace-nowrap [scrollbar-width:none]">
         <span className={cn("mr-3 shrink-0 py-3 font-semibold", nav.colorClass)}>{nav.short}</span>
         {nav.tabs.map((t) => (
           <Link
@@ -47,9 +48,9 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
             {t.label}
           </Link>
         ))}
-      </nav>
+      </ScrollRow>
       {tab?.links && tab.links.length > 1 && (
-        <nav aria-label={tab.label} className="mx-auto flex max-w-5xl gap-1.5 overflow-x-auto px-4 pb-3 whitespace-nowrap [scrollbar-width:none] max-sm:[mask-image:linear-gradient(to_right,black_82%,transparent)]">
+        <ScrollRow aria-label={tab.label} className="mx-auto flex max-w-5xl gap-1.5 overflow-x-auto px-4 pb-3 whitespace-nowrap [scrollbar-width:none]">
           {tab.links.map((l) => (
             <Link
               key={l.href}
@@ -63,7 +64,7 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
               {l.label}
             </Link>
           ))}
-        </nav>
+        </ScrollRow>
       )}
     </div>
   );

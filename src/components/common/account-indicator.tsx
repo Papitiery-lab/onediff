@@ -1,3 +1,4 @@
+import { LogIn } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
@@ -13,9 +14,12 @@ export function SignInLink() {
   return (
     <Link
       href="/compte"
-      className="ml-auto inline-flex h-9 items-center rounded-lg border border-brand px-3 text-sm font-medium whitespace-nowrap hover:bg-muted"
+      aria-label={t("signIn")}
+      className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-lg border border-brand px-2.5 text-sm font-medium whitespace-nowrap hover:bg-muted sm:px-3"
     >
-      {t("signIn")}
+      {/* Icon only on phones, so the search, the profile and the settings fit on one line. */}
+      <LogIn className="size-4 sm:hidden" aria-hidden />
+      <span className="max-sm:sr-only">{t("signIn")}</span>
     </Link>
   );
 }

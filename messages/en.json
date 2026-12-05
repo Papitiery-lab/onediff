@@ -438,7 +438,19 @@
     "sources": "Statistics: the last {count} {filter} games on aoe4world (at most {max} per account).",
     "sourcesSeason": "Statistics: the last {count} {filter} games of season {season} on aoe4world (at most {max} per account).",
     "loading": "Computing statistics…",
-    "winsCount": "{count, plural, one {# win} other {# wins}}"
+    "winsCount": "{count, plural, one {# win} other {# wins}}",
+    "matchups": "Matchups",
+    "matchupsSoloHint": "Your civilization against theirs, over your last {count} games, all seasons (at least 2 games)",
+    "matchupsTeamHint": "Civilizations on the other side, over your last {count} games, all seasons (at least 2 games)",
+    "favourable": "Favourable",
+    "unfavourable": "Unfavourable",
+    "versus": "{mine} vs {theirs}",
+    "against": "Against {civ}",
+    "notEnough": "Not enough games yet",
+    "strategies": "Strategies",
+    "strategiesHint": "Openings detected over your last {count} games, all seasons (at least 2 games)",
+    "myWinning": "Your strategies that win",
+    "theirWinning": "Enemy strategies that beat you"
   },
   "Aoe4Compare": {
     "unranked": "Unranked",
@@ -634,7 +646,90 @@
       "behind": "they take the lead",
       "lost": "they win the fights",
       "even": "nothing is settled yet"
-    }
+    },
+    "board": {
+      "title": "End-of-game table",
+      "scoreParts": "Score, split into:",
+      "part": {
+        "military": "military",
+        "economy": "economy",
+        "technology": "technology",
+        "society": "society"
+      },
+      "player": "Player",
+      "score": "Score",
+      "ages": "Ages",
+      "army": "Army",
+      "villagers": "Villagers",
+      "gathered": "Gathered",
+      "apm": "APM",
+      "win": "Victory",
+      "loss": "Defeat",
+      "yourTeam": "your team",
+      "team": "team {n}",
+      "killed": "{n} killed",
+      "lost": "{n} lost",
+      "trained": "{n} trained",
+      "note": "Score, ages, units and resources from the aoe4world summary. In bold: the game's best in that column. Hover the score bar for details."
+    },
+    "status": {
+      "title": "End-of-game status",
+      "mvp": {
+        "label": "MVP",
+        "detail": "{value} impact points"
+      },
+      "general": {
+        "label": "The General",
+        "detail": "best military score ({value})"
+      },
+      "raider": {
+        "label": "The Raider",
+        "detail": "{value} enemy villagers killed"
+      },
+      "butcher": {
+        "label": "The Butcher",
+        "detail": "{value} units killed"
+      },
+      "steward": {
+        "label": "The Steward",
+        "detail": "{value} resources gathered"
+      },
+      "scholar": {
+        "label": "The Scholar",
+        "detail": "best technology score ({value})"
+      },
+      "builder": {
+        "label": "The Builder",
+        "detail": "best society score ({value})"
+      },
+      "wall": {
+        "label": "The Wall",
+        "detail": "{value} units killed per unit lost"
+      },
+      "pioneer": {
+        "label": "The Pioneer",
+        "detail": "first to Castle Age, at {value}"
+      },
+      "support": {
+        "label": "The Support",
+        "detail": "{value} resources gathered for the team"
+      }
+    },
+    "chart": {
+      "title": "Scores over time",
+      "aria": "one line per player",
+      "note": "In-game scores every 20 s. Army value: resources sunk in military units still alive, from data.aoe4world costs. Dashed vertical lines: your age-ups.",
+      "metrics": {
+        "total": "Score",
+        "military": "Military",
+        "economy": "Economy",
+        "technology": "Technology",
+        "society": "Society",
+        "army": "Army value"
+      }
+    },
+    "ratingsLabel": "1DIFF rating of each player",
+    "ratingsNote": "1DIFF rating out of 100: 50 is the game's average. Click a player for the details."
   },
   "HeaderSearch": {
     "aoe4Label": "Search for a player, civ, unit, building or technology",
