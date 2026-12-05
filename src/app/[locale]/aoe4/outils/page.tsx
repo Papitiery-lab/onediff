@@ -1,54 +1,40 @@
 import { Link } from "@/i18n/navigation";
 import { ArrowRight } from "lucide-react";
+import type { Messages } from "next-intl";
+import { getTranslations } from "next-intl/server";
 
-export const metadata = { title: "Outils Age of Empires IV" };
+type Key = Exclude<keyof Messages["Aoe4Tools"], "title">;
 
-const TOOLS = [
-  {
-    href: "/aoe4/outils/arbre",
-    title: "Arbre des technologies",
-    text: "Tout ce que chaque civilisation produit et recherche, bâtiment par bâtiment et âge par âge.",
-  },
-  {
-    href: "/aoe4/outils/matchups",
-    title: "Matchups",
-    text: "Le taux de victoire de chaque civilisation contre chaque autre, en 1v1, par tranche d'Elo. Choisis ta civ pour voir ses meilleurs et ses pires adversaires.",
-  },
-  {
-    href: "/aoe4/outils/simulateur",
-    title: "Simulateur de combat",
-    text: "Mets deux armées face à face, avec l'âge et la forge de chacune. Le simulateur dit qui gagne, en combien de temps et ce que chaque camp perd.",
-  },
-  {
-    href: "/aoe4/outils/production",
-    title: "Calculateur de production",
-    text: "Combien coûte une production continue, minute par minute, et combien de villageois il faut sur chaque ressource pour la tenir.",
-  },
-  {
-    href: "/aoe4/outils/cartes",
-    title: "Cartes",
-    text: "Les cartes du classé, leur durée de partie et la civilisation qui y gagne le plus, avec un lien vers la tier list de chaque carte.",
-  },
-  {
-    href: "/aoe4/outils/meilleures-parties",
-    title: "Meilleures parties",
-    text: "Les parties récentes du top 50 au plus haut Elo, à analyser en un clic, et les civilisations que jouent les meilleurs joueurs en ce moment.",
-  },
+/** The encyclopedia lives with the tools (feedback from a tester, 05/12). */
+const TOOLS: { href: string; key: Key }[] = [
+  { href: "/aoe4/encyclopedie", key: "encyclopedia" },
+  { href: "/aoe4/outils/arbre", key: "arbre" },
+  { href: "/aoe4/outils/matchups", key: "matchups" },
+  { href: "/aoe4/outils/simulateur", key: "simulateur" },
+  { href: "/aoe4/outils/production", key: "production" },
+  { href: "/aoe4/outils/cartes", key: "cartes" },
+  { href: "/aoe4/outils/meilleures-parties", key: "meilleuresParties" },
 ];
 
-export default function ToolsPage() {
+export async function generateMetadata() {
+  const t = await getTranslations("Aoe4Tools");
+  return { title: `${t("title")} Age of Empires IV` };
+}
+
+export default async function ToolsPage() {
+  const t = await getTranslations("Aoe4Tools");
   return (
     <section className="space-y-6">
-      <h1 className="text-4xl font-semibold tracking-tight">Outils</h1>
+      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
       <ul className="grid gap-4 sm:grid-cols-2">
-        {TOOLS.map((t) => (
-          <li key={t.href}>
-            <Link href={t.href} className="group block h-full border border-foreground/20 p-4 transition-colors hover:border-brand">
+        {TOOLS.map(({ href, key }) => (
+          <li key={href}>
+            <Link href={href} className="group block h-full rounded-xl border border-border bg-card/60 p-4 transition-colors hover:border-info">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-lg font-semibold">{t.title}</h2>
-                <ArrowRight className="size-4 shrink-0 text-muted-foreground group-hover:text-brand-text" />
+                <h2 className="text-lg font-semibold">{t(`${key}.title`)}</h2>
+                <ArrowRight className="size-4 shrink-0 text-muted-foreground group-hover:text-info-text" />
               </div>
-              <p className="mt-2 text-sm text-muted-foreground">{t.text}</p>
+              <p className="mt-2 text-sm text-muted-foreground">{t(`${key}.text`)}</p>
             </Link>
           </li>
         ))}
