@@ -21,6 +21,7 @@ import {
 } from "@/games/aoe4/coach/coach";
 import { CivMasteries } from "@/games/aoe4/components/civ-masteries";
 import { GamificationHelp } from "@/games/aoe4/components/gamification-help";
+import { RhythmBadges } from "@/games/aoe4/components/rhythm-badges";
 import { StyleBadges } from "@/games/aoe4/components/style-badges";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -231,6 +232,13 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
         <h2 className="text-lg font-semibold">Ton style de jeu</h2>
         <Suspense fallback={<p className="text-sm text-muted-foreground">Lecture de tes dernières parties…</p>}>
           <StyleBadges profileIds={ids} />
+        </Suspense>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold">Ton rythme</h2>
+        <Suspense fallback={<p className="text-sm text-muted-foreground">Lecture de ton calendrier de jeu…</p>}>
+          <RhythmBadges profileIds={ids} />
         </Suspense>
       </section>
 

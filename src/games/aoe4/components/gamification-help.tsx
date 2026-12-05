@@ -39,6 +39,14 @@ export function GamificationHelp() {
           </p>
         </div>
         <div className="space-y-2">
+          <p className="font-medium text-foreground">Badges de rythme</p>
+          <p>
+            Ils regardent quand et combien tu joues : No Life (50 parties en 7 jours), Casual (1 à 10 parties en 14 jours),
+            Daddy Player (surtout en soirée ou tôt le week-end), Couche-tard (après minuit) et Weekend Warrior. Les heures sont
+            celles de Paris.
+          </p>
+        </div>
+        <div className="space-y-2">
           <p className="font-medium text-foreground">Et par rapport aux autres joueurs ?</p>
           <p>
             Bientôt, chaque maîtrise dira aussi où tu te situes, par exemple « dans les 5 % de joueurs qui ont le plus joué
