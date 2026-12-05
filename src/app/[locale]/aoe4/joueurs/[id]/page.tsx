@@ -19,6 +19,21 @@ import { SeasonPanel } from "@/games/aoe4/components/season-panel";
 import { PlayerTabs } from "@/games/aoe4/components/player-tabs";
 import { getLocale, getTranslations } from "next-intl/server";
 import { pct, type Lang } from "@/i18n/format";
+import { proOfProfile } from "@/esport/pros";
+import { playerHref } from "@/esport/components/format";
+
+/** When the account belongs to a pro (aoe4world's esports list), a link to their tournament profile. */
+async function ProLink({ id }: { id: number }) {
+  const name = await proOfProfile(id);
+  if (!name) return null;
+  const t = await getTranslations("EsportPro");
+  return (
+    <Link href={playerHref(name)} className="inline-flex items-center gap-1.5 text-sm hover:underline">
+      <span className="border border-mustard bg-mustard/15 px-1.5 py-0.5 font-pixel text-[10px] leading-none uppercase">{t("proBadge")}</span>
+      <span className="text-brand-text">{t("proSheet")}</span>
+    </Link>
+  );
+}
 
 type Search = { mode?: string; page?: string };
 
@@ -83,6 +98,9 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
             <Link href={`/aoe4/historique?ids=${id}`} className="text-sm text-brand-text hover:underline">
               {t("rankHistory")}
             </Link>
+            <Suspense fallback={null}>
+              <ProLink id={id} />
+            </Suspense>
           </div>
         </div>
       </header>
