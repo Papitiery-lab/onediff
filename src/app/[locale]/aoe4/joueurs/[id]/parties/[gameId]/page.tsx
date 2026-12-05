@@ -22,7 +22,7 @@ import { MatchupView } from "@/games/aoe4/components/matchup-view";
 import { economyReport, unitCosts } from "@/games/aoe4/analysis/economy";
 import { itemIcon, itemIconMap } from "@/games/aoe4/data/item-icons";
 import { EconomyView } from "@/games/aoe4/components/economy-view";
-import { RatingPanel } from "@/games/aoe4/components/rating-badge";
+import { RatingBadge, RatingPanel } from "@/games/aoe4/components/rating-badge";
 import { ArmyChart } from "@/games/aoe4/components/army-chart";
 import { BuildsFaceToFace } from "@/games/aoe4/components/builds-face-to-face";
 import { compositionsByPhase } from "@/games/aoe4/analysis/compositions";
@@ -207,6 +207,31 @@ async function Analysis({
           Comparer à un build
         </Link>
       </header>
+
+      <nav aria-label={t("ratingsLabel")} data-reveal className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        {[...ratings]
+          .sort((a, b) => Number(b.profileId === id) - Number(a.profileId === id) || b.score - a.score)
+          .map((r) => {
+            const p = summary.players.find((x) => Number(x.profileId) === r.profileId)!;
+            const mine = r.profileId === id;
+            return (
+              <Link
+                key={r.profileId}
+                href={`/aoe4/joueurs/${id}/parties/${gameId}?vue=joueurs#score`}
+                className={`flex items-center gap-3 rounded-xl border bg-card px-3 py-2.5 transition-colors hover:border-foreground ${mine ? "border-brand" : "border-border"}`}
+              >
+                <RatingBadge score={r.score} />
+                <span className="min-w-0">
+                  <span className={`block truncate text-sm font-medium ${mine ? "text-brand-text" : ""}`}>{r.name}</span>
+                  <span className="block truncate text-xs text-muted-foreground">
+                    {civLabel(p.civilization, lang)} · <span className={p.result === "win" ? "text-success" : "text-danger"}>{p.result === "win" ? t("board.win") : t("board.loss")}</span>
+                  </span>
+                </span>
+              </Link>
+            );
+          })}
+      </nav>
+      <p className="-mt-6 text-xs text-muted-foreground">{t("ratingsNote")}</p>
 
       <AnalysisTabs current={view} hrefFor={(v) => `/aoe4/joueurs/${id}/parties/${gameId}${v === "resume" ? "" : `?vue=${v}`}`} />
 

@@ -713,7 +713,9 @@
         "society": "Society",
         "army": "Army value"
       }
-    }
+    },
+    "ratingsLabel": "1DIFF rating of each player",
+    "ratingsNote": "1DIFF rating out of 100: 50 is the game's average. Click a player for the details."
   },
   "HeaderSearch": {
     "aoe4Label": "Search a civ, unit, building or tech",

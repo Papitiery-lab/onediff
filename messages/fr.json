@@ -713,7 +713,9 @@
         "society": "Société",
         "army": "Valeur d'armée"
       }
-    }
+    },
+    "ratingsLabel": "Note 1DIFF de chaque joueur",
+    "ratingsNote": "Note 1DIFF sur 100 : 50 correspond à la moyenne de la partie. Clique sur un joueur pour le détail."
   },
   "HeaderSearch": {
     "aoe4Label": "Chercher une civ, une unité, un bâtiment ou une techno",
