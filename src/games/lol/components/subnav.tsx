@@ -7,6 +7,7 @@ const ITEMS: SubnavItem[] = [
   { href: "/lol/champions", label: "Champions" },
   { href: "/lol/objets", label: "Objets" },
   { href: "/lol/runes", label: "Runes" },
+  { href: "/lol/patchs", label: "Patchs" },
 ];
 
 const BAR = { game: "League of Legends", short: "LoL", colorClass: "text-game-lol-text", items: ITEMS };
