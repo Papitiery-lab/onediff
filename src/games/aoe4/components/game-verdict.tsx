@@ -11,7 +11,7 @@ const TONE: Record<Tone, string> = {
   lost: "text-danger",
 };
 
-/** "Why you lost / won", one line per age, then the opponents' mistakes to use next time. */
+/** "What made the difference", one line per age, then the opponents' mistakes to use next time. */
 export function VerdictView({ verdict }: { verdict: GameVerdict }) {
   return (
     <div className="shadow-stack mr-3 mb-3 border-2 border-foreground bg-card px-5 pb-4 sm:px-6">

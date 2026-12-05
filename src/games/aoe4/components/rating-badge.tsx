@@ -87,7 +87,7 @@ const PIXELS: [string, string][] = [
   ["#f7e8c8", "33"],
 ];
 
-/** The 1DIFF mascot and a one-sentence speech bubble. Shown once, next to the verdict. */
+/** The 1DIFF mascot and a one-sentence speech bubble. Shown once, next to « Ce qui a fait la différence ». */
 export function Mascot({ says }: { says: string }) {
   return (
     <span className="flex items-end gap-2.5">

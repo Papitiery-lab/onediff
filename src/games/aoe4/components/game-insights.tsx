@@ -8,7 +8,7 @@ const nf = new Intl.NumberFormat("fr-FR");
 const TEAM_TONE = ["bg-brand", "bg-teal"];
 
 export const GAME_SECTIONS = [
-  { id: "conclusion", label: "Pourquoi" },
+  { id: "conclusion", label: "La différence" },
   { id: "score", label: "Note 1DIFF" },
   { id: "resume", label: "Résumé" },
   { id: "joueurs", label: "Joueurs" },

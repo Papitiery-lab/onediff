@@ -170,7 +170,7 @@ async function Analysis({
         <section data-reveal className="space-y-3">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <H2 id="conclusion">
-              Pourquoi {verdict.solo ? "tu as" : "vous avez"} {verdict.won ? "gagné" : "perdu"}
+              Ce qui a fait la différence
             </H2>
             <Mascot says={verdict.headline} />
           </div>

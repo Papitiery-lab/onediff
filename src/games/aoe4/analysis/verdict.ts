@@ -3,7 +3,7 @@ import { computeFacts } from "./aoe4";
 import type { Opportunity } from "./game";
 
 /**
- * "Why you lost" (or won), age by age, from the viewer's side.
+ * "What made the difference", age by age, from the viewer's side.
  *
  * Each age is the stretch from the first player reaching it to the first player
  * reaching the next one (or the end). For each, we read who got there when, the
@@ -113,7 +113,7 @@ export function gameVerdict(summary: GameSummary, profileId: number, opportuniti
   const ages: AgeVerdict[] = raw.map((x) => {
     let tone: Tone = Math.abs(x.swing) <= EVEN_SHARE ? "even" : x.swing > 0 ? "ahead" : "behind";
     if (x === decisive && tone !== "even") tone = won && tone === "ahead" ? "won" : !won && tone === "behind" ? "lost" : tone;
-    const verdict = { even: "Égalité", lost: "Perdu ici", won: "Gagné ici", behind: "Retard pris", ahead: "Avance prise" }[tone];
+    const verdict = { even: "Égalité", lost: "Le tournant", won: "Le tournant", behind: "À accélérer", ahead: "Avance prise" }[tone];
     return { age: x.age, tone, verdict, detail: x.detail, swing: Math.round(x.swing * 100) / 100 };
   });
 
@@ -125,6 +125,6 @@ export function gameVerdict(summary: GameSummary, profileId: number, opportuniti
       ? "Partie serrée du début à la fin."
       : won
         ? "Une victoire construite petit à petit."
-        : "Un retard pris petit à petit.";
+        : "L'écart s'est creusé petit à petit.";
   return { won, solo, ages, headline, exploit };
 }
