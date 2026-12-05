@@ -7,6 +7,8 @@ import { Aoe4WorldError, getGameSummary, getPlayer, getPlayerGames } from "@/gam
 import { digestGame } from "@/games/aoe4/analysis/game-digest";
 import { unitIconMap } from "@/games/aoe4/data/unit-icons";
 import { GameRow } from "@/games/aoe4/components/game-row";
+import { MmrSteps } from "@/games/aoe4/components/mmr-steps";
+import { pointsFromGames } from "@/games/aoe4/aoe4world/rating-history";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { isListedMode, modeLabel, modeOrder } from "@/games/aoe4/aoe4world/labels";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -37,6 +39,18 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
     .filter(([key, m]) => m.games_count > 0 && m.rating !== undefined && key !== "rm_1v1" && isListedMode(key))
     .sort((a, b) => modeOrder(a[0]) - modeOrder(b[0]));
   const main = [...modes].sort((a, b) => b[1].games_count - a[1].games_count)[0];
+
+  // Staircase of the ladder played most this season (team or solo), on its latest games.
+  const ladder = (["rm_team", "rm_solo"] as const)
+    .map((key) => ({ key, games: player.modes[key]?.games_count ?? 0, season: player.modes[key]?.season }))
+    .sort((a, b) => b.games - a.games)[0];
+  const ladderGames = ladder.games > 0 ? (await getPlayerGames(id, { limit: 50, leaderboard: ladder.key }).catch(() => ({ games: [] }))).games : [];
+  // MMR of every game (placement games have no ladder points yet), on one scale.
+  const withMmr = ladderGames.map((g) => ({
+    ...g,
+    teams: g.teams.map((t) => t.map((x) => ({ player: { ...x.player, rating: x.player.mmr ?? null, rating_diff: x.player.mmr_diff ?? null } }))),
+  }));
+  const steps = pointsFromGames(withMmr, id).slice(-30);
 
   // Each row shows its units, title and opening: the summaries are cached for days once read.
   const [icons, digests] = await Promise.all([
@@ -74,6 +88,8 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
       <div data-reveal>
         <SeasonPanel player={player} />
       </div>
+
+      <MmrSteps points={steps} label={`MMR en ${ladder.key === "rm_team" ? "classé équipe" : "classé solo"}`} />
 
       <section className="grid gap-3 sm:grid-cols-3">
         {main && (

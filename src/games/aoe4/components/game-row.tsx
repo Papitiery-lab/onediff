@@ -7,6 +7,8 @@ import type { GameDigest } from "@/games/aoe4/analysis/game-digest";
 import { unitIcon } from "@/games/aoe4/data/unit-icons";
 import { cn } from "@/lib/utils";
 import { TitleTag } from "./stat-blocks";
+import { flagSrc } from "./civ-flag";
+import { RatingBadge } from "./rating-badge";
 
 /**
  * One game of the history: tinted by the result, then civilization, the three most
@@ -46,6 +48,9 @@ export function GameRow({
       >
         {win ? "V" : loss ? "D" : "–"}
       </span>
+      {me && (
+        <img src={flagSrc(me.civilization)} alt="" width={104} height={56} loading="lazy" className="hidden h-7 w-auto shrink-0 sm:block" />
+      )}
       <span className="w-36 min-w-0">
         <span className="block truncate font-medium">{me ? civLabel(me.civilization) : ""}</span>
         <span className="block truncate text-xs text-muted-foreground">
@@ -69,6 +74,7 @@ export function GameRow({
         {digest?.opening && <span className="text-xs text-muted-foreground">{digest.opening.label}</span>}
       </span>
       <span className="ml-auto flex items-center gap-4">
+        {digest?.rating != null && <RatingBadge score={digest.rating} />}
         {diff !== null && (
           <span className={cn("score w-10 text-right tabular-nums", diff > 0 ? "text-success" : diff < 0 ? "text-danger" : "text-muted-foreground")}>
             {diff > 0 ? "+" : diff < 0 ? "−" : ""}

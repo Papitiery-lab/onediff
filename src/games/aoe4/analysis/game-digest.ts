@@ -3,6 +3,7 @@ import { label } from "@/games/aoe4/data/names";
 import { computeFacts } from "./aoe4";
 import { unitLines } from "./game";
 import { detectOpening, playerTitles, type Opening, type Title } from "./insights";
+import { oneDiffRating } from "./rating";
 
 /**
  * What the games list and the statistics tab show of one game for one player,
@@ -19,6 +20,8 @@ export type GameDigest = {
   feudalAt: number | null;
   castleAt: number | null;
   imperialAt: number | null;
+  /** 1DIFF rating out of 100, without the counters axis (it needs data.aoe4world). */
+  rating: number | null;
 };
 
 export const MIN_CONFIDENCE = 50;
@@ -43,5 +46,6 @@ export function digestGame(summary: GameSummary, profileId: number): GameDigest 
     feudalAt: f.feudalAt,
     castleAt: f.castleAt,
     imperialAt: f.imperialAt,
+    rating: oneDiffRating(summary, profileId)?.score ?? null,
   };
 }
