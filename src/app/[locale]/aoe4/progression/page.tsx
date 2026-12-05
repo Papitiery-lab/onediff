@@ -19,6 +19,7 @@ import {
   type FactsById,
   type Goal,
 } from "@/games/aoe4/coach/coach";
+import { CivMasteries } from "@/games/aoe4/components/civ-masteries";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -215,6 +216,13 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
             </div>
           </CardContent>
         </Card>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold">Maîtrises de civilisation</h2>
+        <Suspense fallback={<p className="text-sm text-muted-foreground">Calcul de tes maîtrises…</p>}>
+          <CivMasteries profileIds={ids} />
+        </Suspense>
       </section>
     </>
   );

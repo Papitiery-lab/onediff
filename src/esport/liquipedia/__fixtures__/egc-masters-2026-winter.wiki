@@ -1,0 +1,1695 @@
+{{Tabs static
+|name1=Main Event
+|link1=EGC Masters/2026/Winter
+|name2=Qualifier #1
+|link2=EGC Masters/2026/Winter/Qualifier/1
+|name3=Qualifier #2
+|link3=EGC Masters/2026/Winter/Qualifier/2
+}}
+{{Infobox league
+|liquipediatier=S-Tier
+|series=EGC Masters/2
+|abbreviation=EGC Masters: S2
+|name=EGC Masters Winter - Season 2
+|image=EGC Masters Winter 2026 logo lightmode.png
+|imagedark=EGC Masters Winter 2026 logo darkmode.png
+|icon=EGC Masters Winter 2026 icon allmode.png
+|organizer=EGCTV
+|organizer-link=https://www.elitegamingchannel.com/
+|sponsor=World's Edge (Microsoft)
+|type=Online
+|country=World
+|format=1v1
+|gamemode=
+|prizepoolusd=20000
+|sdate=2026-11-14
+|edate=2026-12-06
+|game=aoe4
+|version=Raiders of the North
+|aoezone=
+|smashgg=EMW-S2
+|bracket=
+|rulebook=https://drive.google.com/file/d/1WRfrALxIhsZ9OAhgrA8I2bVf-lOlLu2x/view?usp=sharing
+|web=https://elitegamingchannel.com/
+|discord=xCXU5TZsjk
+|twitch=EGCTV
+|twitter=EGCTV_Official
+|youtube=@EGCTV_Official
+|instagram=
+|replays=
+|facebook=
+|map1=Cliffside
+|map2=Dry Arabia |map2link=Arabia (AoE4)
+|map3=Dry River |map3link=Dry River (AoE4)
+|map4=Frisian Marshes
+|map5=Golden Stream |map5link=Golden Stream (AoE4)
+|map6=Prairie |map6link=Prairie (AoE4)
+|map7=Scandinavia |map7link=Scandinavia (AoE4)
+|map8=Silk Road |map8link=Silk Road (AoE4)
+|map9=Vinlandsaga |map9link=Vinlandsaga (AoE4)
+|player_number=32
+|previous=EGC_Masters/2026/Fall{{!}}EGC Masters Fall 2026
+|next=The Elite Classic/5{{!}}The Elite Classic V
+}}
+
+'''EGC Masters Winter''' is an [[Age of Empires IV]] tournament hosted by [[EGCTV]].<ref>[https://www.ageofempires.com/events/egc-masters-winter Event Calender: EGC Masters Winter]</ref>.
+
+==About==
+===Format===
+* Group Stage
+** 8 GSL groups of 4 players, seeded with the Tournament Elo. All series in {{Abbr/Bo3}}.
+** The group winner starts the playoffs in the upper bracket.
+** The decider winner starts the playoffs in the lower bracket.
+
+* Playoffs
+** 16 players, double elimination.
+** Upper bracket: Quarterfinals {{Abbr/Bo3}}, Semifinals {{Abbr/Bo5}}, Final {{Abbr/Bo7}}.
+** Lower bracket: Rounds 1 to 4 {{Abbr/Bo3}}, Round 5 {{Abbr/Bo5}}, Final {{Abbr/Bo7}}.
+** Grand Final: {{Abbr/Bo9}}, with a one-map lead for the player coming from the upper bracket.
+
+===Map Pool===
+{{MapPoolTable|sort=true|useIcons=true}}
+
+===Prize Pool===
+{{SoloPrizePool|import=true
+|{{Slot|usdprize=4600}}
+|{{Slot|usdprize=2700}}
+|{{Slot|usdprize=2000}}
+|{{Slot|usdprize=1500}}
+|{{Slot|usdprize=1000|count=2}}
+|{{Slot|usdprize=800|count=2}}
+|{{Slot|usdprize=500|count=4}}
+|{{Slot|usdprize=300|count=4}}
+|{{Slot|usdprize=200|count=8}}
+|{{Slot|usdprize=100|count=8}}
+}}
+
+==Participants==
+{{ParticipantTable|showCountBySection=1
+|{{ParticipantSection|title=Qualified from [[EGC Masters/2026/Winter/Qualifier/1|Qualifier #1]]|tournament=EGC Masters/2026/Winter/Qualifier/1|onlyQualified=1|count=16}}
+|{{ParticipantSection|title=Qualified from [[EGC Masters/2026/Winter/Qualifier/2|Qualifier #2]]|tournament=EGC Masters/2026/Winter/Qualifier/2|onlyQualified=1|count=16}}
+}}
+
+==Results==
+==={{Stage|Group Stage}}===
+{{box|start|padding=2em}}
+====Group A====
+{{BracketGroupToggle|Bracket/4-1Q-U-2L1D-1Q|id=3Mofq6xYxK|matchpage=false|matchsection=Group A|width=350px|This=2
+|R1M1header=Opening Round
+|R2M1header=Winners Round
+|R1M3header=Elimination Round
+|R2M2header=Decider Round
+<!-- Upper Bracket Semifinals -->
+|R1M1={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|MarineLorD}}
+	|opponent2={{SoloOpponent|FünfmalViereck}}
+	|date=November 22, 2026 - 14:00 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|caster1=|caster2=
+	|mapdraft=TMcrX|civdraft=kUKPf|civdraft2=jTQqa
+    |map1={{Map
+        |map=Dry Arabia|winner=1
+        |civs1=mal
+        |civs2=knt
+    }}
+	|map2={{Map
+        |map=Cliffside|winner=1
+        |civs1=ott
+        |civs2=fre
+    }}
+	|map3={{Map|map=|winner=}}
+}}
+|R1M2={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|JIF Music}}
+	|opponent2={{SoloOpponent|Downfall}}
+	|date=November 22, 2026 - 14:00 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|caster1=Whamen|caster2=Myriad
+	|mapdraft=lrCrS|civdraft=DrYfa|civdraft2=zmGaM
+    |map1={{Map
+        |map=Silk Road|winner=1
+        |civs1=jap
+        |civs2=mon
+    }}
+	|map2={{Map
+        |map=Frisian Marshes|winner=1
+        |civs1=zhu
+        |civs2=hol
+    }}
+	|map3={{Map|map=|winner=}}
+}}
+<!-- Upper Bracket Final -->
+|R2M1={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|MarineLorD}}
+	|opponent2={{SoloOpponent|JIF Music}}
+	|date=November 22, 2026 - 16:00 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|caster1=Whamen|caster2=Myriad
+	|mapdraft=XrHcg|civdraft=MDthD|civdraft2=GqFHo
+    |map1={{Map
+        |map=Scandinavia|winner=1
+        |civs1=hol
+        |civs2=tug
+    }}
+    |map2={{Map
+        |map=Frisian Marshes|winner=1
+        |civs1=jin
+        |civs2=jap
+    }}
+	|map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+<!-- Lower Bracket Semifinal -->
+|R1M3={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|FünfmalViereck}}
+	|opponent2={{SoloOpponent|Downfall}}
+	|date=November 22, 2026 - 15:00 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|caster1=|caster2=
+	|mapdraft=xOuLQ|civdraft=meNqB|civdraft2=DGmBJ|civdraft3=nBvaU
+    |map1={{Map
+        |map=Frisian Marshes|winner=2
+        |civs1=tug
+        |civs2=hol
+    }}
+    |map2={{Map
+        |map=Dry Arabia|winner=1
+        |civs1=goh
+        |civs2=chi
+    }}
+    |map3={{Map
+        |map=Scandinavia|winner=2
+        |civs1=mon
+        |civs2=rus
+    }}
+}}
+<!-- Lower Bracket Final -->
+|R2M2={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|JIF Music}}
+	|opponent2={{SoloOpponent|Downfall}}
+	|date=November 22, 2026 - 18:45 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|caster1=Whamen|caster2=Myriad
+	|mapdraft=xUxox|civdraft=GaTec|civdraft2=brdcW
+    |map1={{Map
+        |map=Dry Arabia|winner=1
+        |civs1=knt
+        |civs2=rus
+    }}
+	|map2={{Map
+        |map=Golden Stream|winner=1
+        |civs1=eng
+        |civs2=chi
+    }}
+	|map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+}}
+{{box|break|padding=2em}}
+
+====Group B====
+{{BracketGroupToggle|Bracket/4-1Q-U-2L1D-1Q|id=4W8gQQ4oKq|matchpage=false|matchsection=Group B|width=350px|This=2
+|R1M1header=Opening Round
+|R2M1header=Winners Round
+|R1M3header=Elimination Round
+|R2M2header=Decider Round
+<!-- Upper Bracket Semifinals -->
+|R1M1={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|1puppypaw}}
+	|opponent2={{SoloOpponent|loklok}}
+	|caster1=|caster2=
+	|date=November 14, 2026 - 14:00 {{abbr/GMT}}
+	|twitch=|vod=
+	|mapdraft=ODYCo|civdraft=XcGFS|civdraft2=UfIkU
+    |map1={{Map
+        |map=Frisian Marshes|winner=1
+        |civs1=hre
+        |civs2=tug
+    }}
+    |map2={{Map
+        |map=Scandinavia|winner=1
+        |civs1=rus
+        |civs2=jap
+    }}
+	|map3={{Map|map=|winner=}}
+}}
+|R1M2={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|Corvinus1}}
+	|opponent2={{SoloOpponent|Valdy}}
+	|caster1=|caster2=
+	|date=November 14, 2026 - 14:00 {{abbr/GMT}}
+	|twitch=|vod=
+	|mapdraft=VVqKK|civdraft=nTazX|civdraft2=LICeb
+    |map1={{Map
+        |map=Golden Stream|winner=2
+        |civs1=mac
+        |civs2=byz
+    }}
+    |map2={{Map
+        |map=Frisian Marshes|winner=2
+        |civs1=sco
+        |civs2=hre
+    }}
+	|map3={{Map|map=|winner=}}
+}}
+<!-- Upper Bracket Final -->
+|R2M1={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|1puppypaw}}
+	|opponent2={{SoloOpponent|Valdy}}
+	|caster1=|caster2=
+	|date=November 14, 2026 - 16:30 {{abbr/GMT}}
+	|twitch=|vod=
+	|mapdraft=TJLfj|civdraft=KGjWt|civdraft2=ffGeZW
+    |map1={{Map
+        |map=Dry Arabia|winner=1
+        |civs1=byz
+        |civs2=chi
+    }}
+	|map2={{Map
+        |map=Frisian Marshes|winner=1
+        |civs1=jap
+        |civs2=hol
+    }}
+	|map3={{Map|map=|winner=}}
+}}
+<!-- Lower Bracket Semifinal -->
+|R1M3={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|loklok}}
+	|opponent2={{SoloOpponent|Corvinus1}}
+	|caster1=|caster2=
+	|date=November 14, 2026 - 15:15 {{abbr/GMT}}
+	|twitch=|vod=
+	|mapdraft=LnBSH|civdraft=LModf|civdraft2=qOwuy
+    |map1={{Map
+        |map=Dry Arabia|winner=1
+        |civs1=byz
+        |civs2=sco
+    }}
+	|map2={{Map
+        |map=Scandinavia|winner=1
+        |civs1=ord
+        |civs2=jin
+    }}
+	|map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+<!-- Lower Bracket Final -->
+|R2M2={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|Valdy}}
+	|opponent2={{SoloOpponent|loklok}}
+	|caster1=|caster2=
+	|date=November 14, 2026 - 19:30 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|mapdraft=JLDQS|civdraft=WgFyH|civdraft2=BMZrB
+    |map1={{Map
+        |map=Golden Stream|winner=1
+        |civs1=zhu
+        |civs2=fre
+    }}
+	|map2={{Map
+        |map=Frisian Marshes|winner=1
+        |civs1=byz
+        |civs2=tug
+    }}
+	|map3={{Map|map=|winner=}}
+}}
+}}
+
+{{box|break|padding=2em}}
+
+====Group C====
+{{BracketGroupToggle|Bracket/4-1Q-U-2L1D-1Q|id=34RCtQMbCZ|matchpage=false|matchsection=Group C|width=350px|This=2
+|R1M1header=Opening Round
+|R2M1header=Winners Round
+|R1M3header=Elimination Round
+|R2M2header=Decider Round
+<!-- Upper Bracket Semifinals -->
+|R1M1={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|Anotand}}
+	|opponent2={{SoloOpponent|Chrysaor}}
+	|date=November 21, 2026 - 14:00 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|caster1=|caster2=
+	|mapdraft=eEQDr|civdraft=Rzxfc|civdraft2=lmycm
+    |map1={{Map
+        |map=Silk Road|winner=1
+        |civs1=hol
+        |civs2=ord
+    }}
+    |map2={{Map
+        |map=Dry River|winner=1
+        |civs1=knt
+        |civs2=sco
+    }}
+	|map3={{Map|map=|winner=}}
+}}
+|R1M2={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|YZY}}
+	|opponent2={{SoloOpponent|Gullyd3ck3l}}
+	|date=November 21, 2026 - 14:00 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|caster1=|caster2=
+	|mapdraft=YMHAL|civdraft=bNtvu|civdraft2=YRBIO|civdraft3=ezPPu
+    |map1={{Map
+        |map=Silk Road|winner=1
+        |civs1=mon
+        |civs2=jap
+    }}
+    |map2={{Map
+        |map=Scandinavia|winner=2
+        |civs1=rus
+        |civs2=fre
+    }}
+	|map3={{Map
+        |map=Dry Arabia|winner=1
+        |civs1=eng
+        |civs2=hre
+    }}
+}}
+<!-- Upper Bracket Final -->
+|R2M1={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|Anotand}}
+	|opponent2={{SoloOpponent|YZY}}
+	|date=November 21, 2026 - 17:00 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|caster1=AnMagicalCow|caster2=Whamen
+	|mapdraft=vxprV|civdraft=osNfY|civdraft2=JJPqs|civdraft3=QHevu
+    |map1={{Map
+        |map=Frisian Marshes|winner=2
+        |civs1=mon
+        |civs2=jap
+    }}
+	|map2={{Map
+        |map=Dry River|winner=1
+        |civs1=ott
+        |civs2=ayy
+    }}
+	|map3={{Map|map=Dry Arabia|winner=2
+        |civs1=zhu
+        |civs2=hol
+	}}
+}}
+<!-- Lower Bracket Semifinal -->
+|R1M3={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|Chrysaor}}
+	|opponent2={{SoloOpponent|Gullyd3ck3l}}
+	|date=November 21, 2026 - 15:00 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|caster1=AnMagicalCow|caster2=Whamen
+	|mapdraft=pofrE|civdraft=qHoNr|civdraft2=BLrGN
+    |map1={{Map
+        |map=Dry Arabia|winner=1
+        |civs1=jin
+        |civs2=rus
+    }}
+    |map2={{Map
+        |map=Scandinavia|winner=1
+        |civs1=knt
+        |civs2=jap
+    }}
+	|map3={{Map|map=|winner=}}
+}}
+<!-- Lower Bracket Final -->
+|R2M2={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|Anotand}}
+	|opponent2={{SoloOpponent|Chrysaor}}
+	|date=November 21, 2026 - 19:00 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|caster1=AnMagicalCow|caster2=Whamen
+	|mapdraft=obJHE|civdraft=sFccg|civdraft2=hCBZG
+    |map1={{Map
+        |map=Golden Stream|winner=1
+        |civs1=fre
+        |civs2=rus
+    }}
+	|map2={{Map
+        |map=Frisian Marshes|winner=1
+        |civs1=mon
+        |civs2=sco
+    }}
+	|map3={{Map|map=|winner=}}
+}}
+}}
+{{box|break|padding=2em}}
+
+====Group D====
+{{BracketGroupToggle|Bracket/4-1Q-U-2L1D-1Q|id=UxeIvQgNHb|matchpage=false|matchsection=Group D|width=350px|This=2
+|R1M1header=Opening Round
+|R2M1header=Winners Round
+|R1M3header=Elimination Round
+|R2M2header=Decider Round
+<!-- Upper Bracket Semifinals -->
+|R1M1={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|Wam01}}
+	|opponent2={{SoloOpponent|Ezra123}}
+	|date=November 15, 2026 - 14:00 {{abbr/GMT}}
+	|twitch=|vod=
+	|caster1=|caster2=
+	|mapdraft=CZVmn|civdraft=lOgkg|civdraft2=fIvEV
+    |map1={{Map
+        |map=Frisian Marshes|winner=1
+        |civs1=jap
+        |civs2=tug
+    }}
+    |map2={{Map
+        |map=Scandinavia|winner=1
+        |civs1=rus
+        |civs2=fre
+    }}
+	|map3={{Map|map=|winner=}}
+}}
+|R1M2={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|Numudan}}
+	|opponent2={{SoloOpponent|AyameSatou}}
+	|date=November 15, 2026 - 14:00 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|caster1=AnMagicalCow|caster2=Myriad
+	|mapdraft=pHENK|civdraft=lWXdz|civdraft2=ddVCH
+    |map1={{Map
+        |map=Dry Arabia|winner=1
+        |civs1=fre
+        |civs2=byz
+    }}
+    |map2={{Map
+        |map=Frisian Marshes|winner=1
+        |civs1=chi
+        |civs2=hol
+    }}
+    |map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+<!-- Upper Bracket Final -->
+|R2M1={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|Wam01}}
+	|opponent2={{SoloOpponent|Numudan}}
+	|date=November 15, 2026 - 16:00 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|caster1=AnMagicalCow|caster2=Myriad
+	|mapdraft=nuGhN|civdraft=JkMWn|civdraft2=MKcRv
+    |map1={{Map
+        |map=Dry River|winner=1
+        |civs1=jap
+        |civs2=hol
+    }}
+    |map2={{Map
+        |map=Silk Road|winner=1
+        |civs1=mon
+        |civs2=jin
+    }}
+	|map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+<!-- Lower Bracket Semifinal -->
+|R1M3={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|Ezra123}}
+	|opponent2={{SoloOpponent|AyameSatou}}
+	|date=November 15, 2026 - 15:00 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|caster1=AnMagicalCow|caster2=Myriad
+	|mapdraft=tAjdC|civdraft=qxYPU|civdraft2=lnecY
+    |map1={{Map
+        |map=Silk Road|winner=2
+        |civs1=zhu
+        |civs2=jin
+    }}
+    |map2={{Map
+        |map=Vinlandsaga|winner=2
+        |civs1=hol
+        |civs2=chi
+    }}
+	|map3={{Map|map=|winner=}}
+}}
+<!-- Lower Bracket Final -->
+|R2M2={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|Numudan}}
+	|opponent2={{SoloOpponent|AyameSatou}}
+	|date=November 15, 2026 - 18:00 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|caster1=AnMagicalCow|caster2=Myriad
+	|mapdraft=QlcJk|civdraft=VUjgq|civdraft2=nkgtJ
+    |map1={{Map
+        |map=Dry River|winner=1
+        |civs1=chi
+        |civs2=jap
+    }}
+    |map2={{Map
+        |map=Frisian Marshes|winner=1
+        |civs1=tug
+        |civs2=mon
+    }}
+	|map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+}}
+
+{{box|break|padding=2em}}
+
+====Group E====
+{{BracketGroupToggle|Bracket/4-1Q-U-2L1D-1Q|id=mmFC0UEWIY|matchpage=false|matchsection=Group E|width=350px|This=2
+|R1M1header=Opening Round
+|R2M1header=Winners Round
+|R1M3header=Elimination Round
+|R2M2header=Decider Round
+<!-- Upper Bracket Semifinals -->
+|R1M1={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|VortiX}}
+	|opponent2={{SoloOpponent|MrEggoWaffles}}
+	|date=November 21, 2026 - 14:00 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|caster1=|caster2=
+	|mapdraft=htUFg|civdraft=MLNVs|civdraft2=yFSyO
+    |map1={{Map
+        |map=Golden Stream|winner=1
+        |civs1=zhu
+        |civs2=hol
+    }}
+	|map2={{Map
+        |map=Frisian Marshes|winner=1
+        |civs1=mon
+        |civs2=vik
+    }}
+	|map3={{Map|map=|winner=}}
+}}
+|R1M2={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|Msn.dk}}
+	|opponent2={{SoloOpponent|Scatterbrained}}
+	|date=November 21, 2026 - 14:00 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|caster1=AnMagicalCow|caster2=Whamen
+	|mapdraft=gkCrE|civdraft=iMxXT|civdraft2=MpbKk|civdraft3=jQNDU
+    |map1={{Map
+        |map=Silk Road|winner=1
+        |civs1=ott
+        |civs2=jap
+    }}
+	|map2={{Map
+        |map=Frisian Marshes|winner=2
+        |civs1=zhu
+        |civs2=mon
+    }}
+	|map3={{Map
+        |map=Dry Arabia|winner=1
+        |civs1=byz
+        |civs2=mal
+    }}
+}}
+<!-- Upper Bracket Final -->
+|R2M1={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|VortiX}}
+	|opponent2={{SoloOpponent|Msn.dk}}
+	|date=November 21, 2026 - 16:00 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|caster1=AnMagicalCow|caster2=Whamen
+	|mapdraft=TgknI|civdraft=oxFuC|civdraft2=DTQFE
+    |map1={{Map
+        |map=Dry River|winner=1
+        |civs1=tug
+        |civs2=knt
+    }}
+    |map2={{Map
+        |map=Dry Arabia|winner=1
+        |civs1=chi
+        |civs2=byz
+    }}
+	|map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+<!-- Lower Bracket Semifinal -->
+|R1M3={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|MrEggoWaffles}}
+	|opponent2={{SoloOpponent|Scatterbrained}}
+	|date=November 21, 2026 - 15:00 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|caster1=|caster2=
+	|mapdraft=OgpYL|civdraft=oiTHk|civdraft2=syABm
+    |map1={{Map
+        |map=Frisian Marshes|winner=1
+        |civs1=abb
+        |civs2=knt
+    }}
+	|map2={{Map
+        |map=Scandinavia|winner=1
+        |civs1=hre
+        |civs2=mon
+    }}
+	|map3={{Map|map=|winner=}}
+}}
+<!-- Lower Bracket Final -->
+|R2M2={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|Msn.dk}}
+	|opponent2={{SoloOpponent|MrEggoWaffles}}
+	|date=November 21, 2026 - 18:00 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|caster1=AnMagicalCow|caster2=Whamen
+	|mapdraft=gSQjM|civdraft=cCuFX|civdraft2=QjInN|civdraft3=BSCdQ
+    |map1={{Map
+        |map=Prairie|winner=2
+        |civs1=mal
+        |civs2=jin
+    }}
+	|map2={{Map
+        |map=Dry Arabia|winner=1
+        |civs1=byz
+        |civs2=rus
+    }}
+	|map3={{Map
+        |map=Frisian Marshes|winner=1
+        |civs1=tug
+        |civs2=mon
+    }}
+}}
+}}
+{{box|break|padding=2em}}
+
+====Group F====
+{{BracketGroupToggle|Bracket/4-1Q-U-2L1D-1Q|id=kclKvFz5tP|matchpage=false|matchsection=Group F|width=350px|This=2
+|R1M1header=Opening Round
+|R2M1header=Winners Round
+|R1M3header=Elimination Round
+|R2M2header=Decider Round
+<!-- Upper Bracket Semifinals -->
+|R1M1={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|LucifroN}}
+	|opponent2={{SoloOpponent|LaSh}}
+	|caster1=|caster2=
+	|date=November 22, 2026 - 14:00 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|mapdraft=ZOUnk|civdraft=UlrPO|civdraft2=RSVtv|civdraft3=EKplV
+    |map1={{Map
+        |map=Silk Road|winner=1
+        |civs1=mon
+        |civs2=rus
+    }}
+    |map2={{Map
+        |map=Frisian Marshes|winner=2
+        |civs1=zhu
+        |civs2=tug
+    }}
+	|map3={{Map
+		|map=Dry River|winner=1
+        |civs1=chi
+        |civs2=hol
+    }}
+}}
+|R1M2={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|Scarlet Devil}}
+	|opponent2={{SoloOpponent|coRe}}
+	|caster1=|caster2=
+	|date=November 22, 2026 - 14:00 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|mapdraft=FlUzF|civdraft=xEVzs|civdraft2=bsUvg
+    |map1={{Map
+        |map=Frisian Marshes|winner=1
+        |civs1=knt
+        |civs2=ord
+    }}
+    |map2={{Map
+        |map=Dry Arabia|winner=1
+        |civs1=chi
+        |civs2=byz
+    }}
+	|map3={{Map|map=|winner=}}
+}}
+<!-- Upper Bracket Final -->
+|R2M1={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|LucifroN}}
+	|opponent2={{SoloOpponent|Scarlet Devil}}
+	|caster1=Whamen|caster2=Myriad
+	|date=November 22, 2026 - 17:00 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|mapdraft=irola|civdraft=pFhBR|civdraft2=nkeva
+    |map1={{Map
+        |map=Frisian Marshes|winner=1
+        |civs1=mon
+        |civs2=jap
+    }}
+	|map2={{Map
+        |map=Dry Arabia|winner=2
+        |civs1=zhu
+        |civs2=rus
+    }}
+	|map3={{Map
+		|map=Scandinavia|winner=2
+        |civs1=chi
+        |civs2=tug
+    }}
+}}
+<!-- Lower Bracket Semifinal -->
+|R1M3={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|LaSh}}
+	|opponent2={{SoloOpponent|coRe}}
+	|caster1=Whamen|caster2=Myriad
+	|date=November 22, 2026 - 15:00 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|mapdraft=EMPFi|civdraft=LHiDI|civdraft2=btYWp
+    |map1={{Map
+        |map=Vinlandsaga|winner=1
+        |civs1=chi
+        |civs2=tug
+    }}
+	|map2={{Map
+        |map=Dry Arabia|winner=1
+        |civs1=fre
+        |civs2=byz
+    }}
+	|map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+<!-- Lower Bracket Final -->
+|R2M2={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|LucifroN}}
+	|opponent2={{SoloOpponent|LaSh}}
+	|caster1=Whamen|caster2=Myriad
+	|date=November 22, 2026 - 19:30 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|mapdraft=XSdUc|civdraft=IJHhj|civdraft2=Afmwi
+    |map1={{Map
+        |map=Silk Road|winner=1
+        |civs1=mon
+        |civs2=hol
+    }}
+	|map2={{Map
+        |map=Dry River|winner=1
+        |civs1=jap
+        |civs2=jin
+    }}
+	|map3={{Map|map=|winner=}}
+}}
+}}
+
+{{box|break|padding=2em}}
+
+====Group G====
+{{BracketGroupToggle|Bracket/4-1Q-U-2L1D-1Q|id=dVORL3LB59|matchpage=false|matchsection=Group G|width=350px|This=2
+|R1M1header=Opening Round
+|R2M1header=Winners Round
+|R1M3header=Elimination Round
+|R2M2header=Decider Round
+<!-- Upper Bracket Semifinals -->
+|R1M1={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|Bee}}
+	|opponent2={{SoloOpponent|Lostki}}
+	|date=November 14, 2026 - 14:00 {{abbr/GMT}}
+	|twitch=|vod=
+	|caster1=|caster2=
+	|mapdraft=SlXRg|civdraft=NkcYO|civdraft2=XjdUD
+    |map1={{Map
+        |map=Golden Stream|winner=1
+        |civs1=chi
+        |civs2=sen
+    }}
+    |map2={{Map
+        |map=Silk Road|winner=1
+        |civs1=mon
+        |civs2=sco
+    }}
+	|map3={{Map|map=|winner=}}
+}}
+|R1M2={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|DeMu}}
+	|opponent2={{SoloOpponent|SAS}}
+	|date=November 14, 2026 - 14:00 {{abbr/GMT}}
+	|twitch=|vod=
+	|caster1=|caster2=
+	|mapdraft=TAygo|civdraft=IAnmA|civdraft2=ABlHI|civdraft3=McTsA
+    |map1={{Map
+        |map=Scandinavia|winner=1
+        |civs1=ayy
+        |civs2=hol
+    }}
+    |map2={{Map
+        |map=Golden Stream|winner=2
+        |civs1=knt
+        |civs2=rus
+    }}
+	|map3={{Map
+        |map=Dry Arabia|winner=2
+        |civs1=chi
+        |civs2=sco
+    }}
+}}
+<!-- Upper Bracket Final -->
+|R2M1={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|Bee}}
+	|opponent2={{SoloOpponent|SAS}}
+	|date=November 14, 2026 - 16:30 {{abbr/GMT}}
+	|twitch=|vod=
+	|caster1=|caster2=
+	|mapdraft=WLqjq|civdraft=GNxft|civdraft2=ZfxJP
+    |map1={{Map
+        |map=Dry Arabia|winner=2
+        |civs1=mal
+        |civs2=chi
+    }}
+	|map2={{Map
+        |map=Frisian Marshes|winner=2
+        |civs1=jin
+        |civs2=knt
+    }}
+	|map3={{Map|map=|winner=
+        |civs1=
+        |civs2=
+	}}
+}}
+<!-- Lower Bracket Semifinal -->
+|R1M3={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|Lostki}}
+	|opponent2={{SoloOpponent|DeMu}}
+	|date=November 14, 2026 - 15:15 {{abbr/GMT}}
+	|twitch=|vod=
+	|caster1=|caster2=
+	|mapdraft=zHdHU|civdraft=doWRJ|civdraft2=ypsQW
+    |map1={{Map
+        |map=Cliffside|winner=1
+        |civs1=jap
+        |civs2=mac
+    }}
+    |map2={{Map
+        |map=Silk Road|winner=1
+        |civs1=jin
+        |civs2=mon
+    }}
+	|map3={{Map|map=|winner=}}
+}}
+<!-- Lower Bracket Final -->
+|R2M2={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|Bee}}
+	|opponent2={{SoloOpponent|Lostki}}
+	|date=November 14, 2026 - 18:30 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|caster1=|caster2=
+	|mapdraft=nFGpD|civdraft=Xmazf|civdraft2=Atvou
+    |map1={{Map
+        |map=Golden Stream|winner=1
+        |civs1=chi
+        |civs2=sco
+    }}
+	|map2={{Map
+        |map=Frisian Marshes|winner=1
+        |civs1=tug
+        |civs2=jap
+    }}
+	|map3={{Map|map=|winner=}}
+}}
+}}
+{{box|break|padding=2em}}
+
+====Group H====
+{{BracketGroupToggle|Bracket/4-1Q-U-2L1D-1Q|id=hx5PQWSm1k|matchpage=false|matchsection=Group H|width=350px|This=2
+|R1M1header=Opening Round
+|R2M1header=Winners Round
+|R1M3header=Elimination Round
+|R2M2header=Decider Round
+<!-- Upper Bracket Semifinals -->
+|R1M1={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|loueMT}}
+	|opponent2={{SoloOpponent|Xyra}}
+	|date=November 15, 2026 - 14:00 {{abbr/GMT}}
+	|twitch=|vod=
+	|caster1=|caster2=
+	|mapdraft=gAwlG|civdraft=pbUZp|civdraft2=HaBqd
+    |map1={{Map
+        |map=Frisian Marshes|winner=1
+        |civs1=tug
+        |civs2=jea
+    }}
+    |map2={{Map
+        |map=Dry Arabia|winner=1
+        |civs1=chi
+        |civs2=byz
+    }}
+	|map3={{Map|map=|winner=}}
+}}
+|R1M2={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|kiljardi}}
+	|opponent2={{SoloOpponent|ナスCreator}}
+	|date=November 15, 2026 - 14:00 {{abbr/GMT}}
+	|twitch=|vod=
+	|caster1=|caster2=
+	|mapdraft=hNZsT|civdraft=lQEky|civdraft2=EKpqa|civdraft3=hGoGv
+    |map1={{Map
+        |map=Dry Arabia|winner=1
+        |civs1=chi
+        |civs2=zhu
+    }}
+    |map2={{Map
+        |map=Dry River|winner=2
+        |civs1=jap
+        |civs2=ott
+    }}
+    |map3={{Map
+        |map=Cliffside|winner=1
+        |civs1=fre
+        |civs2=byz
+    }}
+}}
+<!-- Upper Bracket Final -->
+|R2M1={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|loueMT}}
+	|opponent2={{SoloOpponent|kiljardi}}
+	|date=November 15, 2026 - 16:50 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|caster1=AnMagicalCow|caster2=Myriad
+	|mapdraft=QneAE|civdraft=WWrvn|civdraft2=VUtvJ|civdraft3=CVDJR
+    |map1={{Map
+        |map=Cliffside|winner=2
+        |civs1=fre
+        |civs2=zhu
+    }}
+    |map2={{Map
+        |map=Dry Arabia|winner=1
+        |civs1=hol
+        |civs2=byz
+    }}
+	|map3={{Map
+        |map=Golden Stream|winner=2
+        |civs1=jap
+        |civs2=vik
+    }}
+}}
+<!-- Lower Bracket Semifinal -->
+|R1M3={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|Xyra}}
+	|opponent2={{SoloOpponent|ナスCreator}}
+	|date=November 15, 2026 - 15:45 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|caster1=AnMagicalCow|caster2=Myriad
+	|mapdraft=RAiEP|civdraft=KhrPY|civdraft2=owBKm
+    |map1={{Map
+        |map=Silk Road|winner=1
+        |civs1=jin
+        |civs2=knt
+    }}
+    |map2={{Map
+        |map=Dry Arabia|winner=1
+        |civs1=fre
+        |civs2=ayy
+    }}
+	|map3={{Map|map=|winner=}}
+}}
+<!-- Lower Bracket Final -->
+|R2M2={{Match
+	|bestof=3
+	|opponent1={{SoloOpponent|loueMT}}
+	|opponent2={{SoloOpponent|Xyra}}
+	|date=November 15, 2026 - 19:00 {{abbr/GMT}}
+	|twitch=egctv|vod=
+	|caster1=AnMagicalCow|caster2=Myriad
+	|mapdraft=SCwtG|civdraft=AVFGf|civdraft2=GncBV
+    |map1={{Map
+        |map=Prairie|winner=1
+        |civs1=hre
+        |civs2=mon
+    }}
+    |map2={{Map
+        |map=Cliffside|winner=1
+        |civs1=byz
+        |civs2=ott
+    }}
+	|map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+}}
+{{box|end}}
+
+==={{Stage|Playoffs}}===
+{{Bracket|Bracket/8U8L4DSL2DSL1D|id=5SOlxEvCZY
+
+
+<!-- Upper Bracket Quarterfinals -->
+|R2M1={{Match
+    |date=November 28, 2026 - 14:45 {{abbr/GMT}}
+    |bestof=3
+    |twitch=egctv|youtube=|vod=
+	|caster=Whamen|caster2=Myriad
+    |mapdraft=lsNFB|civdraft=fqNal|civdraft2=MiUXf
+    |opponent1={{SoloOpponent|MarineLorD}}
+    |opponent2={{SoloOpponent|kiljardi}}
+    |map1={{Map
+        |map=Vinlandsaga|winner=1
+        |civs1=chi
+        |civs2=tug
+    }}
+    |map2={{Map
+        |map=Scandinavia|winner=1
+        |civs1=mon
+        |civs2=mac
+    }}
+    |map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+|R2M2={{Match
+    |date=November 28, 2026 - 14:00 {{abbr/GMT}}
+    |bestof=3
+    |twitch=egctv|youtube=|vod=
+	|caster=Whamen|caster2=Myriad
+    |mapdraft=jPacb|civdraft=mpOmM|civdraft2=XtFbd
+    |opponent1={{SoloOpponent|Wam01}}
+    |opponent2={{SoloOpponent|VortiX}}
+    |map1={{Map
+        |map=Frisian Marshes|winner=2
+        |civs1=jap
+        |civs2=tug
+    }}
+    |map2={{Map
+        |map=Golden Stream|winner=2
+        |civs1=zhu
+        |civs2=ayy
+    }}
+    |map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+|R2M3={{Match
+    |date=November 28, 2026 - 15:15 {{abbr/GMT}}
+    |bestof=3
+    |twitch=egctv|youtube=|vod=
+    |mapdraft=mygSX|civdraft=TGkVp|civdraft2=FeGGY|civdraft3=KzwVf
+    |opponent1={{SoloOpponent|1puppypaw}}
+    |opponent2={{SoloOpponent|SAS}}
+    |map1={{Map
+        |map=Dry Arabia|winner=1
+        |civs1=mal
+        |civs2=chi
+    }}
+    |map2={{Map
+        |map=Golden Stream|winner=2
+        |civs1=hol
+        |civs2=fre
+    }}
+    |map3={{Map
+        |map=Frisian Marshes|winner=1
+        |civs1=mon
+        |civs2=ott
+    }}
+}}
+|R2M4={{Match
+    |date=November 28, 2026 - 14:00 {{abbr/GMT}}
+    |bestof=3
+    |twitch=egctv|youtube=|vod=
+    |mapdraft=cjSYV|civdraft=oGYgI|civdraft2=Mjzku
+    |opponent1={{SoloOpponent|YZY}}
+    |opponent2={{SoloOpponent|Scarlet Devil}}
+    |map1={{Map
+        |map=Golden Stream|winner=2
+        |civs1=chi
+        |civs2=fre
+    }}
+    |map2={{Map
+        |map=Dry Arabia|winner=1
+        |civs1=eng
+        |civs2=jap
+    }}
+    |map3={{Map
+        |map=Frisian Marshes|winner=2
+        |civs1=ayy
+        |civs2=hre
+    }}
+}}
+
+<!-- Upper Bracket Semifinals -->
+|R4M1={{Match
+    |date=November 29, 2026 - 18:00 {{abbr/GMT}}
+    |bestof=5
+    |twitch=egctv|youtube=|vod=
+    |mapdraft=seBsY|civdraft=PKmTP|civdraft2=MkWEN|civdraft3=XHmZT
+	|civdraft4=poVHx|civdraft5=
+	|caster=CrackedyHere|caster2=Socerton
+    |opponent1={{SoloOpponent|MarineLorD}}
+    |opponent2={{SoloOpponent|VortiX}}
+    |map1={{Map
+        |map=Scandinavia|winner=1
+        |civs1=knt
+        |civs2=ayy
+    }}
+    |map2={{Map
+        |map=Vinlandsaga|winner=2
+        |civs1=hol
+        |civs2=fre
+    }}
+    |map3={{Map
+        |map=Dry River|winner=1
+        |civs1=del
+        |civs2=mon
+    }}
+	|map4={{Map
+        |map=Silk Road|winner=1
+        |civs1=jin
+        |civs2=eng
+    }}
+}}
+|R4M2={{Match
+    |date=November 29, 2026 - 17:00 {{abbr/GMT}}
+    |bestof=5
+    |twitch=egctv|youtube=|vod=
+    |mapdraft=EMScH|civdraft=UYlsO|civdraft2=mSUGA|civdraf3t=YWzEo
+	|caster=CrackedyHere|caster2=Socerton
+    |opponent1={{SoloOpponent|1puppypaw}}
+    |opponent2={{SoloOpponent|Scarlet Devil}}
+    |map1={{Map
+        |map=Dry River|winner=1
+        |civs1=mon
+        |civs2=chi
+    }}
+    |map2={{Map
+        |map=Dry Arabia|winner=1
+        |civs1=zhu
+        |civs2=rus
+    }}
+    |map3={{Map
+        |map=Frisian Marshes|winner=1
+        |civs1=byz
+        |civs2=jap
+    }}
+}}
+
+<!-- Upper Bracket Final -->
+|R6M1={{Match
+    |date=December 05, 2026 - 19:00 {{abbr/GMT}}
+    |bestof=7
+    |twitch=egctv|youtube=|vod=
+    |mapdraft=|civdraft=
+    |opponent1={{SoloOpponent|MarineLorD}}
+    |opponent2={{SoloOpponent|1puppypaw}}
+    |map1={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+    |map2={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+    |map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+
+<!-- Lower Bracket Round 1 -->
+|R1M1={{Match
+    |date=November 28, 2026 - 14:00 {{abbr/GMT}}
+    |bestof=3
+    |twitch=egctv|youtube=|vod=
+    |mapdraft=YqkGZ|civdraft=XEdkx|civdraft2=OwHRk
+    |opponent1={{SoloOpponent|JIF Music}}
+    |opponent2={{SoloOpponent|loueMT}}
+    |map1={{Map
+        |map=Dry River|winner=2
+        |civs1=jap
+        |civs2=mon
+    }}
+    |map2={{Map
+        |map=Scandinavia|winner=2
+        |civs1=hol
+        |civs2=chi
+    }}
+    |map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+|R1M2={{Match
+    |date=November 28, 2026 - 15:15 {{abbr/GMT}}
+    |bestof=3
+    |twitch=egctv|youtube=|vod=
+    |mapdraft=HwPdl|civdraft=vAxHj|civdraft2=hrvRh|civdraft3=YLRSY
+    |opponent1={{SoloOpponent|Numudan}}
+    |opponent2={{SoloOpponent|Msn.dk}}
+    |map1={{Map
+        |map=Dry Arabia|winner=2
+        |civs1=mac
+        |civs2=mal
+    }}
+    |map2={{Map
+        |map=Cliffside|winner=1
+        |civs1=fre
+        |civs2=rus
+    }}
+    |map3={{Map
+        |map=Silk Road|winner=1
+        |civs1=hre
+        |civs2=mon
+    }}
+}}
+|R1M3={{Match
+    |date=November 28, 2026 - 16:30 {{abbr/GMT}}
+    |bestof=3
+    |twitch=egctv|youtube=|vod=
+    |mapdraft=QCzUC|civdraft=byUXa|civdraft2=cgdsG
+    |opponent1={{SoloOpponent|Valdy}}
+    |opponent2={{SoloOpponent|Bee}}
+    |map1={{Map
+        |map=Frisian Marshes|winner=2
+        |civs1=vik
+        |civs2=zhu
+    }}
+    |map2={{Map
+        |map=Dry Arabia|winner=2
+        |civs1=byz
+        |civs2=gol
+    }}
+    |map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+|R1M4={{Match
+    |date=November 28, 2026 - 17:05 {{abbr/GMT}}
+    |bestof=3
+    |twitch=egctv|youtube=|vod=
+    |mapdraft=vpylB|civdraft=yFvxA|civdraft2=GFeIS|civdraft3=cOwxC
+    |opponent1={{SoloOpponent|Anotand}}
+    |opponent2={{SoloOpponent|LucifroN}}
+    |map1={{Map
+        |map=Frisian Marshes|winner=1
+        |civs1=hol
+        |civs2=tug
+    }}
+    |map2={{Map
+        |map=Golden Stream|winner=2
+        |civs1=jap
+        |civs2=mal
+    }}
+    |map3={{Map
+        |map=Scandinavia|winner=1
+        |civs1=zhu
+        |civs2=ayy
+    }}
+}}
+
+<!-- Lower Bracket Round 2 -->
+|R2M5={{Match
+    |date=November 28, 2026 - 15:45 {{abbr/GMT}}
+    |bestof=3
+    |twitch=egctv|youtube=|vod=
+	|caster=Whamen|caster2=Myriad
+    |mapdraft=euytx|civdraft=DOudS|civdraft2=iWXjC
+    |opponent1={{SoloOpponent|YZY}}
+    |opponent2={{SoloOpponent|loueMT}}
+    |map1={{Map
+        |map=Silk Road|winner=2
+        |civs1=jin
+        |civs2=jap
+    }}
+    |map2={{Map
+        |map=Golden Stream|winner=2
+        |civs1=fre
+        |civs2=sco
+    }}
+    |map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+|R2M6={{Match
+    |date=November 28, 2026 - 17:05 {{abbr/GMT}}
+    |bestof=3
+    |twitch=egctv|youtube=|vod=
+	|caster=Whamen|caster2=Myriad
+    |mapdraft=Oagov|civdraft=sYJqF|civdrat2=FkPqC
+    |opponent1={{SoloOpponent|SAS}}
+    |opponent2={{SoloOpponent|Numudan}}
+    |map1={{Map
+        |map=Frisian Marshes|winner=2
+        |civs1=sco
+        |civs2=tug
+    }}
+    |map2={{Map
+        |map=Golden Stream|winner=2
+        |civs1=rus
+        |civs2=mal
+    }}
+    |map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+|R2M7={{Match
+    |date=November 28, 2026 - 18:20 {{abbr/GMT}}
+    |bestof=3
+    |twitch=egctv|youtube=|vod=
+	|caster=Whamen|caster2=Myriad
+    |mapdraft=zWYfk|civdraft=BMdGd|civdraft2=NzHYS
+    |opponent1={{SoloOpponent|Wam01}}
+    |opponent2={{SoloOpponent|Bee}}
+    |map1={{Map
+        |map=Dry Arabia|winner=1
+        |civs1=zhu
+        |civs2=mal
+    }}
+    |map2={{Map
+        |map=Frisian Marshes|winner=1
+        |civs1=mon
+        |civs2=sco
+    }}
+    |map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+|R2M8={{Match
+    |date=November 28, 2026 - 18:50 {{abbr/GMT}}
+    |bestof=3
+    |twitch=egctv|youtube=|vod=
+	|caster=Whamen|caster2=Myriad
+    |mapdraft=KdOCa|civdraft=RERxM|civdraft2=WwBJj|civdraft3=CvdzW
+    |opponent1={{SoloOpponent|kiljardi}}
+    |opponent2={{SoloOpponent|Anotand}}
+    |map1={{Map
+        |map=Cliffside|winner=1
+        |civs1=vik
+        |civs2=chi
+    }}
+    |map2={{Map
+        |map=Dry Arabia|winner=2
+        |civs1=zhu
+        |civs2=mal
+    }}
+    |map3={{Map
+        |map=Scandinavia|winner=2
+        |civs1=ott
+        |civs2=hol
+    }}
+}}
+
+<!-- Lower Bracket Round 3 -->
+|R3M1={{Match
+    |date=November 29, 2026 - 14:00 {{abbr/GMT}}
+    |bestof=3
+    |twitch=egctv|youtube=|vod=
+    |mapdraft=xOCMw|civdraft=EgUCP|civdraft2=ZPJRb
+	|caster=CrackedyHere|caster2=Socerton
+    |opponent1={{SoloOpponent|loueMT}}
+    |opponent2={{SoloOpponent|Numudan}}
+    |map1={{Map
+        |map=Cliffside|winner=2
+        |civs1=chi
+        |civs2=fre
+    }}
+    |map2={{Map
+        |map=Dry Arabia|winner=2
+        |civs1=mal
+        |civs2=zhu
+    }}
+    |map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+|R3M2={{Match
+    |date=November 29, 2026 - 15:30 {{abbr/GMT}}
+    |bestof=3
+    |twitch=egctv|youtube=|vod=
+    |mapdraft=UCRwT|civdraft=UfyYU|civdraft2=ttonk
+	|caster=CrackedyHere|caster2=Socerton
+    |opponent1={{SoloOpponent|Wam01}}
+    |opponent2={{SoloOpponent|Anotand}}
+    |map1={{Map
+        |map=Frisian Marshes|winner=1
+        |civs1=jap
+        |civs2=tug
+    }}
+    |map2={{Map
+        |map=Scandinavia|winner=1
+        |civs1=hol
+        |civs2=chi
+    }}
+    |map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+
+<!-- Lower Bracket Quarterfinals -->
+|R4M3={{Match
+    |date=December 05, 2026 - 15:30 {{abbr/GMT}}
+    |bestof=3
+    |twitch=egctv|youtube=|vod=
+    |mapdraft=|civdraft=
+    |opponent1={{SoloOpponent|VortiX}}
+    |opponent2={{SoloOpponent|Numudan}}
+    |map1={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+    |map2={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+    |map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+|R4M4={{Match
+    |date=December 05, 2026 - 14:00 {{abbr/GMT}}
+    |bestof=3
+    |twitch=egctv|youtube=|vod=
+    |mapdraft=|civdraft=
+    |opponent1={{SoloOpponent|Scarlet Devil}}
+    |opponent2={{SoloOpponent|Wam01}}
+    |map1={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+    |map2={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+    |map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+
+<!-- Lower Bracket Semifinals -->
+|R5M1={{Match
+    |date=December 05, 2026 - 17:00 {{abbr/GMT}}
+    |bestof=5
+    |twitch=egctv|youtube=|vod=
+    |mapdraft=|civdraft=
+    |opponent1={{SoloOpponent|}}
+    |opponent2={{SoloOpponent|}}
+    |map1={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+    |map2={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+    |map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+
+<!-- Lower Bracket Final -->
+|R6M2={{Match
+    |date=December 06, 2026
+    |bestof=7
+    |twitch=egctv|youtube=|vod=
+    |mapdraft=|civdraft=
+    |opponent1={{SoloOpponent|}}
+    |opponent2={{SoloOpponent|}}
+    |map1={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+    |map2={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+    |map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+
+<!-- Grand Final -->
+|R7M1={{Match
+    |date=December 06, 2026
+    |bestof=9
+    |twitch=egctv|youtube=|vod=
+    |mapdraft=|civdraft=
+    |opponent1={{SoloOpponent|}}
+    |opponent2={{SoloOpponent|}}
+    |map1={{Map
+        |map=|winner=1
+        |civs1=
+        |civs2=
+    }}
+    |map2={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+    |map3={{Map
+        |map=|winner=
+        |civs1=
+        |civs2=
+    }}
+}}
+}}
+
+==Broadcast==
+===Broadcast Talent===
+{{Broadcasts|tabs=true
+|{{Broadcasts/List|Main|lang=English|position=Host, Commentator
+	|b1=Whamen|b1stream=
+	|b2=Askallad|b2stream=
+	|b3=Myriad
+	|b4=AnMagicalCow
+	|b5=Socerton
+}}
+|{{Broadcasts/List|Main|lang=English
+|position=Observer
+|b1=Vodka_L_
+|b2=AnMagicalCow
+}}
+|{{Broadcasts/List|Staff|lang=English
+|position=Admin
+|b1=Choom
+}}
+|{{Broadcasts/List|Staff|lang=English
+|position=Producer
+|b1=AnMagicalCow
+}}
+
+|{{Broadcasts/List|Alt|lang=English|position=English Commentator|stream1={{Broadcasts/Stream|twitch|opencast}}
+|b1=Beasty |b1stream=twitch
+
+}}
+|{{Broadcasts/List|Alt|lang=Russian|position=Russian Commentator|stream1={{Broadcasts/Stream|twitch|opencast}}
+|b1=Shtoprrrr |b1stream=twitch
+|b2= |b2stream=
+}}
+|{{Broadcasts/List|Alt|lang=Spanish|position=Spanish Commentator|stream1={{Broadcasts/Stream|twitch|opencast}}
+|b1=Pilsen |b1stream=twitch
+}}
+|{{Broadcasts/List|Alt|lang=French|position=French Commentator|stream1={{Broadcasts/Stream|twitch|opencast}}
+|b1=Jeando |b1stream=twitch
+|b2=Chuckfrancis |b2stream=twitch
+|b3=Elyona |b3stream=twitch
+}}
+|{{Broadcasts/List|Alt|lang=German|position=German Commentator|stream1={{Broadcasts/Stream|twitch|opencast}}
+|b1=LaSh |b1stream=twitch
+}}
+|{{Broadcasts/List|Alt|lang=Portuguese|position=Portuguese Commentator|stream1={{Broadcasts/Stream|twitch|opencast}}
+|b1=Caiofora |b1flag=  |b1stream=youtube
+|b2=VicentiN |b2stream=youtube
+}}
+|{{Broadcasts/List|Alt|lang=Korean|position=Korean Commentator|stream1={{Broadcasts/Stream|youtube|opencast}}
+|b1=BaByuByu |b1flag=kr |b1stream={{Broadcasts/Stream|chzzk|153f28bc51764c3b03d34ea06492f727}}
+|b2= |b2stream=
+}}
+|{{Broadcasts/List|Alt|lang=Chinese|position=Chinese Commentator|stream1={{Broadcasts/Stream|twitch|opencast}}
+
+|b1=Vashundol |b1flag=cn  |b1stream={{Broadcasts/Stream|bilibili|3603039}}
+|b2=YZY |b2stream=bilibili
+|b3=猪酱allblue |b3flag=cn  |b3stream={{Broadcasts/Stream|bilibili|24603519}}
+|b4=可愛小羊毛   |b4flag=cn  |b4stream={{Broadcasts/Stream|bilibili|917825}}
+|b5=融马一声OVO  |b5flag=cn  |b5stream={{Broadcasts/Stream|bilibili|1812802456}}
+|b6=coconut_c2 |b6stream={{Broadcasts/Stream|bilibili|7841024}}  |b6flag=cn
+
+}}
+}}
+
+==Additional Content==
+{{ExternalMediaList|event=true}}
+
+==References==
+{{reflist}}

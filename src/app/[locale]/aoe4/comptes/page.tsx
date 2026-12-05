@@ -1,7 +1,7 @@
 import { Link } from "@/i18n/navigation";
 import { ResultMark } from "@/components/common/result-mark";
 import { Suspense } from "react";
-import { ArrowRight, ChevronRight, X } from "lucide-react";
+import { ChevronRight, X } from "lucide-react";
 import { getPlayer, getPlayerGames, searchPlayers } from "@/games/aoe4/aoe4world/client";
 import { RestoreMyAccounts, SyncMyAccounts } from "@/games/aoe4/components/my-accounts";
 import { civTotals, mergeGames, parseProfileIds, totalsByMode } from "@/games/aoe4/aoe4world/accounts";
@@ -97,12 +97,6 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
           l&apos;identifiant de chaque compte.
         </p>
         <AddForm ids={[]} />
-        <Link
-          href="/aoe4/comptes?ids=8916202,22906154"
-          className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-brand-text"
-        >
-          Voir un exemple : les deux comptes de Papitiery <ArrowRight className="size-3.5" />
-        </Link>
       </>
     );
   }

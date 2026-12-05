@@ -2,24 +2,17 @@ import { Link } from "@/i18n/navigation";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SearchForm } from "./search-form";
 
-/** Example profiles shown on the home page: Martin and his usual teammates. */
-const EXAMPLES = [
-  { id: 8916202, name: "Papitiery" },
-  { id: 8708795, name: "Algea" },
-  { id: 8708332, name: "Drumz" },
-];
-
 const AOE4_LINKS = [
-  { href: "/aoe4/recherche", label: "Analyse de partie", text: "Âges, villageois, ressources, combats et compositions, joueur par joueur." },
-  { href: "/aoe4/progression", label: "Ma progression", text: "Ton niveau sur 10 parties, trois objectifs par semaine, tes séries." },
-  { href: "/aoe4/civilisations", label: "Civilisations", text: "Taux de victoire par civilisation et par niveau." },
-  { href: "/aoe4/builds", label: "Builds", text: "Les build orders d'aoe4guides, étape par étape." },
+  { href: "/aoe4/recherche", label: "Analyse de partie" },
+  { href: "/aoe4/progression", label: "Ma progression" },
+  { href: "/aoe4/civilisations", label: "Civilisations" },
+  { href: "/aoe4/builds", label: "Builds" },
 ];
 
 const LOL_LINKS = [
-  { href: "/lol/champions", label: "Champions", text: "Sorts, statistiques et conseils, à jour à chaque patch." },
-  { href: "/lol/objets", label: "Objets", text: "Prix, recettes et effets des objets de la Faille." },
-  { href: "/lol/runes", label: "Runes", text: "Les cinq voies et toutes leurs runes." },
+  { href: "/lol/champions", label: "Champions" },
+  { href: "/lol/objets", label: "Objets" },
+  { href: "/lol/runes", label: "Runes" },
 ];
 
 const SOON = ["Teamfight Tactics", "World of Warcraft", "Counter-Strike 2", "Valorant"];
@@ -45,28 +38,14 @@ export default function Home() {
           className="pointer-events-none absolute top-0 right-4 hidden w-[220px] dark:lg:block"
         />
         <h1 className="max-w-3xl text-balance lg:pr-64">Tu veux progresser&nbsp;? On te montre comment.</h1>
-        <p className="max-w-xl text-muted-foreground">
-          Chaque partie t&apos;apprend quelque chose. 1DIFF analyse tes parties, te montre ce qui marche et te donne un objectif pour la
-          suivante. Tous tes comptes au même endroit, sans pub.
-        </p>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <Link href="/compte" className="inline-flex h-11 items-center gap-2 rounded-lg bg-brand px-5 font-medium text-on-brand btn-press">
             Commencer à progresser <ArrowRight className="size-4" />
           </Link>
-          <span className="text-sm text-muted-foreground">Gratuit. Connexion avec Steam, Discord ou un lien e-mail.</span>
         </div>
-        <div className="max-w-xl space-y-2 pt-2">
-          <p className="text-sm text-muted-foreground">Ou regarde tout de suite les parties d&apos;un joueur :</p>
+        <div className="max-w-xl pt-2">
           <SearchForm />
         </div>
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-          <span>Exemples :</span>
-          {EXAMPLES.map((e) => (
-            <Link key={e.id} href={`/aoe4/joueurs/${e.id}`} className="inline-flex items-center gap-1 hover:text-brand-text">
-              {e.name} <ArrowRight className="size-3.5" />
-            </Link>
-          ))}
-        </p>
       </section>
 
       <section className="grid gap-8 lg:grid-cols-3 lg:items-start">
@@ -84,7 +63,6 @@ export default function Home() {
                   <Link href={l.href} className="group flex items-start justify-between gap-4 py-3">
                     <span>
                       <span className="font-medium underline-offset-4 group-hover:underline">{l.label}</span>
-                      <span className="block text-sm text-[#2b160c]/80">{l.text}</span>
                     </span>
                     <ArrowRight className="mt-1 size-4 shrink-0 transition-transform group-hover:translate-x-1" />
                   </Link>
@@ -106,14 +84,12 @@ export default function Home() {
                   <Link href={l.href} className="group flex items-start justify-between gap-4 py-3">
                     <span>
                       <span className="font-medium underline-offset-4 group-hover:underline">{l.label}</span>
-                      <span className="block text-sm text-muted-foreground">{l.text}</span>
                     </span>
                     <ArrowRight className="mt-1 size-4 shrink-0 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-sm text-muted-foreground">L&apos;historique des parties arrive avec la clé de l&apos;API Riot.</p>
           </div>
         </div>
 
@@ -126,9 +102,6 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <p className="text-sm text-muted-foreground">
-            Puis les patch notes résumés en français et les tier lists.
-          </p>
         </div>
       </section>
     </div>
