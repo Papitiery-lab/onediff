@@ -46,3 +46,16 @@ export async function getBuild(id: string): Promise<BuildOrder> {
   cacheLife("hours");
   return getJson(`/builds/${encodeURIComponent(id)}`);
 }
+
+/**
+ * Up to 30 builds for one civilization (or all): the API returns 10 per ordering and has no
+ * pagination, so the three orderings are merged. Each call is cached, so this stays 3 requests per hour at most.
+ */
+export async function listBuildsWide(civ?: CivCode): Promise<BuildOrder[]> {
+  "use cache";
+  cacheLife("hours");
+  const lists = await Promise.all(ORDER_BY.map((o) => listBuilds(civ, o).catch(() => [] as BuildOrder[])));
+  const byId = new Map<string, BuildOrder>();
+  for (const b of lists.flat()) if (!byId.has(b.id)) byId.set(b.id, b);
+  return [...byId.values()].sort((a, b) => b.score - a.score);
+}
