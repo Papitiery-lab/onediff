@@ -22,10 +22,11 @@ describe("resources one by one", () => {
     expect(r.income.length).toBeGreaterThan(30);
   });
 
-  it("reads the income at 10:00 and the idle town center", () => {
+  it("reads the income at 10:00, and no idle town center for a Jin player who never stopped", () => {
     expect(r.readings.some((x) => /^Revenu à 10:00 : 1\s305 par minute$/.test(x.title))).toBe(true);
-    expect(r.idle!.idle).toBeGreaterThan(200);
-    expect(r.readings.some((x) => x.title === "Centre-ville à l'arrêt")).toBe(true);
+    // Mounted villagers take 35 s: counted at 20 s, this game used to show minutes of idle town center.
+    expect(r.idle!.idle).toBeLessThan(60);
+    expect(r.readings.some((x) => x.title === "Centre-ville à l'arrêt")).toBe(false);
   });
 
   it("says nothing about sacred sites when nobody reached them", () => {

@@ -2,7 +2,7 @@ import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { computeFacts } from "./aoe4";
 import type { Reading } from "./matchup";
 import { forcedStops, type ForcedStop } from "./pressure";
-import { expectedVillagers, townCenterEvents, townCenterSummary, VILLAGER_SECONDS, VILLAGER_TARGET, villagerTimes } from "./villagers";
+import { expectedVillagers, townCenterEvents, townCenterSummary, VILLAGER_SECONDS, VILLAGER_TARGET, villagerSlots, villagerTimes, villagerWork } from "./villagers";
 
 /**
  * Resources left on the table: villagers that were never trained (the town center
@@ -43,14 +43,16 @@ export function townCenterIdle(p: SummaryPlayer, duration: number): TownCenterId
   const window = Math.min(duration, IDLE_WINDOW, times[Math.min(times.length, VILLAGER_TARGET) - 1]);
   if (window < 300) return null;
   const events = townCenterEvents(p);
-  const trained = (t: number) => times.filter((x) => x <= t).length;
+  // Town-center work, in standard villagers (a Jin mounted villager counts 35 s).
+  const slots = villagerSlots(p);
+  const trained = (t: number) => villagerWork(p, t, slots);
   // Town-center time without a villager in production, all town centers together.
   const expected = (t: number) => Math.min(VILLAGER_TARGET, expectedVillagers(p, t, events));
   const idle = Math.max(0, (expected(window) - trained(window)) * VILLAGER_SECONDS);
   // Shortfall against town centers that never stop, step by step.
   let missed = 0;
   for (let t = VILLAGER_SECONDS; t <= window; t += VILLAGER_SECONDS) {
-    missed += Math.max(0, Math.floor(expected(t)) - trained(t)) * VILLAGER_SECONDS * VILLAGER_RATE;
+    missed += Math.max(0, Math.floor(expected(t) - trained(t))) * VILLAGER_SECONDS * VILLAGER_RATE;
   }
   const { max, secondAt } = townCenterSummary(p, window);
   return { window, idle: Math.round(idle), missedResources: round(missed, 50), townCenters: max, secondAt };

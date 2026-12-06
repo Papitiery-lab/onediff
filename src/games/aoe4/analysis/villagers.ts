@@ -86,9 +86,32 @@ export function expectedVillagers(p: SummaryPlayer, t: number, events = townCent
   return total + (Math.max(0, n) * (t - last)) / VILLAGER_SECONDS;
 }
 
+/**
+ * Town-center time a villager takes, in standard villagers (20 s): the Jin mounted villager takes
+ * 35 s, so a Jin town center that never stops trains fewer of them (data.aoe4world, 06/12: the
+ * "Production 0" of a Jin player who never stopped came from counting them at 20 s).
+ */
+const TRAIN_WEIGHT: Record<string, number> = { mounted_villager: 35 / VILLAGER_SECONDS, gilded_villager: 23 / VILLAGER_SECONDS };
+
+/** Civilizations whose plain villager is slower (Vikings: 22 s). */
+const CIV_WEIGHT: Record<string, number> = { vikings: 22 / VILLAGER_SECONDS };
+
+/** Villagers trained, each with its town-center time in standard villagers, oldest first. */
+export function villagerSlots(p: SummaryPlayer): { at: number; weight: number }[] {
+  return p.buildOrder
+    .filter((b) => b.type === "Unit" && /^(mounted_|gilded_)?villager$/.test(itemKey(b.icon)))
+    .flatMap((b) => b.finished.filter((t) => t > 0).map((at) => ({ at, weight: TRAIN_WEIGHT[itemKey(b.icon)] ?? CIV_WEIGHT[p.civilization] ?? 1 })))
+    .sort((a, b) => a.at - b.at);
+}
+
+/** Town-center work done by time t, in standard villagers. */
+export function villagerWork(p: SummaryPlayer, t: number, slots = villagerSlots(p)): number {
+  return slots.filter((s) => s.at <= t).reduce((n, s) => n + s.weight, 0);
+}
+
 export function villagerTimes(p: SummaryPlayer): number[] {
   return p.buildOrder
-    .filter((b) => b.type === "Unit" && /^(mounted_)?villager$/.test(itemKey(b.icon)))
+    .filter((b) => b.type === "Unit" && /^(mounted_|gilded_)?villager$/.test(itemKey(b.icon)))
     .flatMap((b) => b.finished)
     .filter((t) => t > 0)
     .sort((a, b) => a - b);
@@ -103,10 +126,15 @@ export function villagerTimeline(p: SummaryPlayer, duration: number): VillagerTi
   let missing = 0;
   let missingAt: number | null = null;
   const events = townCenterEvents(p);
+  const slots = villagerSlots(p);
+  let work = 0;
   counted.forEach((t, i) => {
-    if (t - prev > STOP_SECONDS) stops.push({ from: prev, to: t });
-    // Just before this villager: i trained so far, against what the town centers standing could train.
-    const short = Math.min(VILLAGER_TARGET, Math.floor(expectedVillagers(p, t, events))) - i;
+    const weight = slots[i]?.weight ?? 1;
+    // A slower villager (35 s) leaves a longer gap without being a stop.
+    if (t - prev > Math.max(STOP_SECONDS, weight * VILLAGER_SECONDS + 15)) stops.push({ from: prev, to: t });
+    // Just before this villager: the town-center work done so far, against what the town centers standing could do.
+    const short = Math.floor(Math.min(VILLAGER_TARGET, expectedVillagers(p, t, events)) - work);
+    work += weight;
     if (short > missing) {
       missing = short;
       missingAt = t;

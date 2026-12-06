@@ -47,10 +47,11 @@ describe("villager strip", () => {
     expect(t.cells.length).toBeLessThanOrEqual(61);
   });
 
-  it("finds the worst villager shortfall and its stops", () => {
-    // 25 villagers trained in 12:46: well behind one every 20 s.
+  it("reads the villager strip of a Jin player who never stopped", () => {
+    // 17 mounted villagers (35 s each) then 8 villagers by 12:46: the town center never stopped
+    // (counted at 20 s each, this used to read as several villagers missing).
     expect(t.trained).toBe(25);
-    expect(t.missing).toBeGreaterThan(5);
+    expect(t.missing).toBeLessThan(3);
     expect(t.missingAt).toBeLessThanOrEqual(t.horizon);
     for (const st of t.stops) expect(st.to - st.from).toBeGreaterThan(35);
     expect(t.cells.at(-1)).toBe("after");
