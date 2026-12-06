@@ -37,6 +37,26 @@ function tally(games: AccountGame[], keyOf: (g: AccountGame) => string | null): 
 }
 
 export const civTally = (games: AccountGame[]) => tally(games, (g) => g.me?.civilization ?? null);
+/** My result against each civilization met on the other side (one count per enemy civ per game). */
+export function enemyCivTally(games: AccountGame[]): Tally[] {
+  const by = new Map<string, { games: number; wins: number }>();
+  for (const g of games) {
+    if (!g.me) continue;
+    const mine = g.game.teams.find((team) => team.some((x) => x.player.profile_id === g.me!.profile_id));
+    const civs = new Set(g.game.teams.filter((team) => team !== mine).flat().map((x) => x.player.civilization));
+    for (const c of civs) {
+      const t = by.get(c) ?? { games: 0, wins: 0 };
+      t.games += 1;
+      if (g.me.result === "win") t.wins += 1;
+      by.set(c, t);
+    }
+  }
+  return [...by.entries()].map(([key, t]) => ({ key, ...t, winRate: rate(t.wins, t.games) }));
+}
+
+/** Highest win rate first, ties by games (Martin, 06/12: my civs from best to worst). */
+export const byWinRate = (xs: Tally[], min = 1) => xs.filter((x) => x.games >= min).sort((a, b) => b.winRate - a.winRate || b.games - a.games);
+
 export const mapTally = (games: AccountGame[]) => tally(games, (g) => g.game.map || null);
 
 export const DURATION_BUCKETS = [

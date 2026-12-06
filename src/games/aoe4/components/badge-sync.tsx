@@ -15,6 +15,17 @@ import { Celebration, type CelebrationItem } from "./celebration";
  * Only for the player's own accounts (never a favourite or a profile opened by link). The loads are the
  * same cached calls as the sections of the page.
  */
+/** One line on what a badge rewards, under its name in the celebration. */
+function changeDetail(badge: string): string {
+  if (badge === "week:progress") return "Badge de la semaine : 2 objectifs de la semaine tenus, ou des points de classement gagnés sur au moins 3 parties.";
+  if (badge === "season:pillar") return "Badge de saison : la même ligue tenue plusieurs saisons de suite.";
+  if (badge.startsWith("mastery:")) return "Maîtrise de civilisation : un palier de parties jouées avec elle.";
+  if (badge.startsWith("tier:") || badge.startsWith("style:")) return "Badge de style de jeu, d'après tes dernières parties.";
+  if (badge.startsWith("rhythm:")) return "Badge de rythme, d'après les heures et les jours où tu joues.";
+  if (badge.startsWith("meta:")) return "Badge méta, d'après les civilisations que tu joues et affrontes.";
+  return "Nouveau badge de ta vitrine.";
+}
+
 export async function BadgeSync({ profileIds, week, weekId }: { profileIds: number[]; week: WeekProgress; weekId: string }) {
   const me = await currentUser();
   if (!me || profileIds.length === 0) return null;
@@ -48,7 +59,7 @@ export async function BadgeSync({ profileIds, week, weekId }: { profileIds: numb
   const items: CelebrationItem[] = result.first
     ? []
     : [
-        ...result.gained.map((c) => ({ kind: "gained" as const, label: changeLabel(c), tier: masteryTier(c), glyph: changeGlyph(c) })),
+        ...result.gained.map((c) => ({ kind: "gained" as const, label: changeLabel(c), tier: masteryTier(c), glyph: changeGlyph(c), detail: changeDetail(c.badge) })),
         ...result.lost.map((c) => ({ kind: "lost" as const, label: changeLabel(c), tier: null, glyph: changeGlyph(c) })),
       ];
   const held = [...snapshot.values()].filter((v) => v !== null).length;

@@ -36,6 +36,7 @@ export const metadata = { title: "Mon profil" };
 type Search = { ids?: string; mode?: string; compte?: string };
 const PATH = "/aoe4/progression";
 const BASELINE = 10;
+const SUMMARY_WAIT_MS = 1500;
 
 /** Detailed facts for the games we may analyse (aoe4world summaries), at most `limit`. */
 async function factsFor(games: AccountGame[], limit: number): Promise<FactsById> {
@@ -43,7 +44,9 @@ async function factsFor(games: AccountGame[], limit: number): Promise<FactsById>
   const out: FactsById = new Map();
   await Promise.all(
     allowed.map(async (g) => {
-      const summary = await summaryOrNull(g.account, g.game.game_id);
+      // A summary not cached yet is waited for a moment only (Martin, 06/12: switching modes was slow);
+      // its read goes on and fills the cache for the next visit.
+      const summary = await Promise.race([summaryOrNull(g.account, g.game.game_id), new Promise<null>((r) => setTimeout(() => r(null), SUMMARY_WAIT_MS))]);
       const player = summary?.players.find((p) => Number(p.profileId) === g.account);
       if (player) out.set(g.game.game_id, computeFacts(player) as GameFacts);
     }),
@@ -113,6 +116,14 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
   const facts = await factsFor([...new Map([...baseline, ...week].map((g) => [g.game.game_id, g])).values()], 25);
 
   const a = assess(baseline, facts);
+  // Level and rating change only mean something on one ladder (Martin, 06/12): the chosen mode,
+  // else the ranked ladder (solo or team) played most in these games.
+  const ladderOf = (g: AccountGame) => (g.game.leaderboard === "rm_solo" || g.game.leaderboard === "rm_team" ? g.game.leaderboard : null);
+  const counts = (k: string) => history.filter((g) => ladderOf(g) === k).length;
+  const ladder = mode ?? (counts("rm_solo") >= counts("rm_team") ? (counts("rm_solo") ? "rm_solo" : null) : "rm_team");
+  const ladderGames = (mode ? history : history.filter((g) => ladderOf(g) === ladder)).slice(0, BASELINE);
+  const rated = assess(ladderGames, new Map());
+  const ladderName = ladder ? modeLabel(ladder) : null;
   const challenge = civChallenge(history);
   const labelled = challenge && { ...challenge, civilization: civLabel(challenge.civilization) };
   const goals = weeklyGoals(a, week, facts, labelled);
@@ -163,9 +174,17 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
 
       <section className="grid gap-3 sm:grid-cols-4">
         {[
-          { label: "Niveau estimé", value: a.level ?? "—", hint: a.rating ? `${a.rating} de cote moyenne` : "" },
+          {
+            label: ladderName ? `Niveau estimé · ${ladderName}` : "Niveau estimé",
+            value: rated.level ?? "—",
+            hint: rated.rating ? `Ligue de ta cote moyenne (${rated.rating}) sur tes ${rated.games} dernières parties` : "",
+          },
           { label: `Victoires sur ${a.games} parties`, value: a.winRate === null ? "—" : `${String(a.winRate).replace(".", ",")} %`, hint: `${a.wins} gagnées` },
-          { label: "Évolution de la cote", value: `${a.ratingChange > 0 ? "+" : ""}${a.ratingChange}`, hint: `sur les ${a.games} dernières` },
+          {
+            label: ladderName ? `Évolution de la cote · ${ladderName}` : "Évolution de la cote",
+            value: `${rated.ratingChange > 0 ? "+" : ""}${rated.ratingChange}`,
+            hint: `points gagnés ou perdus sur tes ${rated.games} dernières parties`,
+          },
           { label: "Civilisation la plus jouée", value: a.topCivs[0] ? civLabel(a.topCivs[0].civilization) : "—", hint: a.topCivs[0] ? `${a.topCivs[0].games} parties` : "" },
         ].map((c) => (
           <Card key={c.label} size="sm">

@@ -5,16 +5,17 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { myProfiles } from "@/games/aoe4/my-profiles";
 import { mergeGames } from "@/games/aoe4/aoe4world/accounts";
-import { getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import { getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { digestOrNull } from "@/games/aoe4/aoe4world/digest-cache";
 import { unitIconMap } from "@/games/aoe4/data/unit-icons";
 import { GameRow } from "@/games/aoe4/components/game-row";
 import { GameLegend } from "@/games/aoe4/components/game-meta";
 import { AccountChips } from "@/games/aoe4/components/account-chips";
-import { withParams } from "@/components/common/filter-links";
+import { FilterLinks, withParams } from "@/components/common/filter-links";
 
 const PATH = "/aoe4/moi/parties";
 const PER_PAGE = 20;
+const FILES = ["rm_solo", "rm_team", "rm_2v2", "rm_3v3", "rm_4v4"] as const;
 
 export async function generateMetadata() {
   const [locale, t] = await Promise.all([getLocale(), getTranslations("Seo")]);
@@ -22,7 +23,7 @@ export async function generateMetadata() {
   return seoMetadata({ path: PATH, locale, title: t("mine.title"), description: t("mine.description"), noindex: true });
 }
 
-async function Games({ searchParams }: { searchParams: Promise<{ page?: string; compte?: string }> }) {
+async function Games({ searchParams }: { searchParams: Promise<{ page?: string; compte?: string; file?: string }> }) {
   const mine = await myProfiles();
   if (mine.length === 0) redirect("/compte");
   // One account: its own profile page already lists its games.
@@ -31,11 +32,13 @@ async function Games({ searchParams }: { searchParams: Promise<{ page?: string; 
   const t = await getTranslations("Aoe4MyAccounts");
   const sp = await searchParams;
   const page = Math.min(Math.max(Number(sp.page) || 1, 1), 50);
+  // Ladder filter (Martin, 06/12): solo or team, and inside team 2v2, 3v3 or 4v4.
+  const file = FILES.find((f) => f === sp.file);
   // Same page of every account, merged and sorted by date (two of them in one game count once).
   const lists = await Promise.all(
     mine.map(async (account) => ({
       account,
-      games: (await getPlayerGames(account, { limit: PER_PAGE, page }).catch(() => ({ games: [] }))).games,
+      games: (await getPlayerGames(account, { limit: PER_PAGE, page, leaderboard: file }).catch(() => ({ games: [] }))).games,
     })),
   );
   const all = mergeGames(lists);
@@ -44,12 +47,37 @@ async function Games({ searchParams }: { searchParams: Promise<{ page?: string; 
   const only = withGames.find((id) => String(id) === sp.compte);
   const games = only ? all.filter((g) => g.account === only) : all;
   const more = lists.some((l) => (!only || l.account === only) && l.games.length === PER_PAGE);
-  const keep = { compte: only ? String(only) : undefined };
+  const keep = { compte: only ? String(only) : undefined, file };
+  const players = await Promise.all(withGames.map((id) => getPlayer(id).catch(() => null)));
+  const nameOf = new Map(withGames.map((id, i) => [id, players[i]?.name ?? String(id)]));
+  const team = file === "rm_team" || file === "rm_2v2" || file === "rm_3v3" || file === "rm_4v4";
   const [icons, digests] = await Promise.all([unitIconMap(), Promise.all(games.map((g) => digestOrNull(g.account, g.game.game_id)))]);
 
   return (
     <>
-      <AccountChips accounts={withGames} current={only ?? "all"} href={(id) => withParams(PATH, {}, { compte: id ? String(id) : undefined })} />
+      <div className="space-y-1">
+        <AccountChips accounts={withGames} current={only ?? "all"} href={(id) => withParams(PATH, keep, { compte: id ? String(id) : undefined, page: undefined })} />
+        <FilterLinks
+          label={t("fileLabel")}
+          current={team && file !== "rm_team" ? "rm_team" : (file ?? "all")}
+          items={(["all", "rm_solo", "rm_team"] as const).map((f) => ({
+            value: f,
+            label: t(`file.${f}`),
+            href: withParams(PATH, keep, { file: f === "all" ? undefined : f, page: undefined }),
+          }))}
+        />
+        {team && (
+          <FilterLinks
+            label={t("teamSizeLabel")}
+            current={file}
+            items={(["rm_team", "rm_2v2", "rm_3v3", "rm_4v4"] as const).map((f) => ({
+              value: f,
+              label: t(`file.${f === "rm_team" ? "allTeam" : f}`),
+              href: withParams(PATH, keep, { file: f, page: undefined }),
+            }))}
+          />
+        )}
+      </div>
       {games.length === 0 && <p className="py-4 text-sm text-muted-foreground">{t("noGames")}</p>}
       {games.length > 0 && <GameLegend />}
       <div className="flex flex-col gap-1.5">
@@ -61,6 +89,8 @@ async function Games({ searchParams }: { searchParams: Promise<{ page?: string; 
             me={g.me}
             digest={digests[i]}
             icons={icons}
+            account={g.account}
+            accountName={withGames.length > 1 && !only ? nameOf.get(g.account) : undefined}
           />
         ))}
       </div>
@@ -92,7 +122,7 @@ export default async function MyGames({ searchParams }: PageProps<"/[locale]/aoe
     <section className="space-y-6">
       <h1 className="text-4xl font-semibold tracking-tight">{t("gamesTitle")}</h1>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
-        <Games searchParams={searchParams as Promise<{ page?: string; compte?: string }>} />
+        <Games searchParams={searchParams as Promise<{ page?: string; compte?: string; file?: string }>} />
       </Suspense>
     </section>
   );

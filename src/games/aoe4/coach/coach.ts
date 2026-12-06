@@ -140,17 +140,17 @@ export function weeklyGoals(base: Assessment, week: AccountGame[], facts: FactsB
       // Aim 15 s faster than the current average, never slower than the "fast" reference.
       const target = Math.max(THRESHOLDS.feudalFast, Math.round((axis.value - 15) / 5) * 5);
       const n = weekFacts.filter((f) => f.feudalAt !== null && f.feudalAt <= target).length;
-      goals.push({ key: "feudal", title: `Féodal avant ${mmss(target)}`, detail: `Dans ${GOAL_GAMES} parties. Ta moyenne : ${axis.display}.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
+      goals.push({ key: "feudal", title: `Féodal avant ${mmss(target)}`, detail: `Objectif : ${GOAL_GAMES} parties cette semaine. Ta moyenne : ${axis.display}.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
     } else if (axis.key === "villagers") {
       const n = weekFacts.filter((f) => (gap(f) ?? Infinity) <= THRESHOLDS.villagerGap).length;
-      goals.push({ key: "villagers", title: "Villageois sans coupure", detail: `Jamais plus de ${THRESHOLDS.villagerGap} s sans villageois avant le Château, dans ${GOAL_GAMES} parties.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
+      goals.push({ key: "villagers", title: "Villageois produits sans coupure", detail: `Ne laisse jamais ton centre-ville sans produire de villageois pendant plus de ${THRESHOLDS.villagerGap} s avant le Château. Objectif : ${GOAL_GAMES} parties sur ${GOAL_GAMES} cette semaine.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
     } else if (axis.key === "bank") {
       const target = Math.max(THRESHOLDS.bankLow, Math.round((axis.value * 0.8) / 50) * 50);
       const n = weekFacts.filter((f) => f.averageBank !== null && f.averageBank <= target).length;
-      goals.push({ key: "bank", title: `Moins de ${target} ressources en réserve`, detail: `Réserve moyenne après 5 min, pondérée selon l'âge (une réserve en Impérial compte peu), dans ${GOAL_GAMES} parties. Ta moyenne : ${axis.display}.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
+      goals.push({ key: "bank", title: `Moins de ${target} ressources en réserve`, detail: `Dépense tes ressources au lieu de les stocker : ta réserve moyenne après 5 min doit rester sous ${target}. Objectif : ${GOAL_GAMES} parties cette semaine. Ta moyenne : ${axis.display}.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
     } else if (axis.key === "trade") {
       const n = weekFacts.filter((f) => f.kills > f.losses).length;
-      goals.push({ key: "trade", title: "Gagner tes combats", detail: `Plus d'unités tuées que perdues, dans ${GOAL_GAMES} parties.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
+      goals.push({ key: "trade", title: "Gagner tes combats", detail: `Tue plus d'unités que tu n'en perds. Objectif : ${GOAL_GAMES} parties cette semaine.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
     }
   }
 

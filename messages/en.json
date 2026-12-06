@@ -491,7 +491,12 @@
     "strategies": "Strategies",
     "strategiesHint": "Openings detected over your last {count} games, all seasons (at least 2 games)",
     "myWinning": "Your strategies that win",
-    "theirWinning": "Enemy strategies that beat you"
+    "theirWinning": "Enemy strategies that beat you",
+    "allSeasons": "All seasons",
+    "civsTitle": "Civilizations",
+    "civsHint": "Your win rate with each civilization, and against each enemy civilization.",
+    "myCivs": "My civs, best to worst",
+    "enemyCivs": "Enemy civs that beat me most"
   },
   "Aoe4Compare": {
     "unranked": "Unranked",
@@ -519,7 +524,9 @@
     "shared": "Over the last {count} shared games.",
     "sharedTotal": "Over the last {count} shared games, out of {total} in total.",
     "sideBySide": "Side by side",
-    "loading": "Loading the comparison…"
+    "loading": "Loading the comparison…",
+    "ariaA": "First player",
+    "vs": "vs"
   },
   "Aoe4Chart": {
     "notEnough": "Not enough games to draw a curve.",
@@ -1008,7 +1015,7 @@
   "Aoe4MyAccounts": {
     "label": "Account",
     "all": "All my accounts",
-    "combined": "{count} accounts together: {names}",
+    "combined": "{names}",
     "gamesTitle": "My games",
     "gamesLead": "Games from all your accounts, newest first.",
     "noGames": "No recent games on your accounts.",
@@ -1027,7 +1034,18 @@
     "allBadges": "All my badges",
     "showcaseEmpty": "Your first badges will line up here.",
     "filterAll": "All",
-    "filterLabel": "Filter by account"
+    "filterLabel": "Filter by account",
+    "fileLabel": "Ladder",
+    "teamSizeLabel": "Team size",
+    "file": {
+      "all": "All",
+      "rm_solo": "Solo 1v1",
+      "rm_team": "Team",
+      "allTeam": "All team games",
+      "rm_2v2": "2v2",
+      "rm_3v3": "3v3",
+      "rm_4v4": "4v4"
+    }
   },
   "SoonGame": {
     "badge": "Coming soon",
@@ -1348,7 +1366,12 @@
     "elo": "Elo won or lost",
     "eloUnit": "Elo",
     "legendScore": "1DIFF score out of 100: how well you played",
-    "legendElo": "Elo won or lost on the ladder"
+    "legendElo": "Elo won or lost on the ladder",
+    "ranked": "Ranked",
+    "quick": "Quick",
+    "account": "Account",
+    "vs": "vs",
+    "teamsAria": "With {allies} against {enemies}"
   },
   "RatingWhy": {
     "title": "Why this score?",
@@ -1519,5 +1542,28 @@
     "sourcesLiquipedia": "Tournaments: Liquipedia (the sidebar tournament list), refreshed every few hours.",
     "unit": "Unit",
     "building": "Building"
+  },
+  "Aoe4Preview": {
+    "unfold": "Unfold the game",
+    "fold": "Fold the game",
+    "full": "See the full analysis",
+    "loading": "Loading the game…",
+    "missing": "This game's summary isn't available on aoe4world.",
+    "player": "Player",
+    "score": "Score",
+    "military": "Military",
+    "workers": "Villagers",
+    "kd": "Kills / losses",
+    "apm": "APM",
+    "chartAria": "game curves, one line per player",
+    "legend": "In yellow: the game's best. Your team first.",
+    "metrics": {
+      "total": "Score",
+      "military": "Military score",
+      "economy": "Economy",
+      "technology": "Technology",
+      "society": "Society",
+      "army": "Army value"
+    }
   }
 }

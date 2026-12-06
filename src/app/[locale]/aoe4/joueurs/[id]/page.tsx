@@ -78,7 +78,7 @@ function GameRows({ id, recent, digests, icons = new Map() }: { id: number; rece
     <div className="flex flex-col gap-1.5">
       {recent.length > 0 && <GameLegend className="mb-1" />}
       {recent.map(({ g, me }, i) => (
-        <GameRow key={g.game_id} href={`/aoe4/joueurs/${id}/parties/${g.game_id}`} game={g} me={me} digest={digests?.[i] ?? null} icons={icons} />
+        <GameRow key={g.game_id} href={`/aoe4/joueurs/${id}/parties/${g.game_id}`} game={g} me={me} digest={digests?.[i] ?? null} icons={icons} account={id} />
       ))}
     </div>
   );
