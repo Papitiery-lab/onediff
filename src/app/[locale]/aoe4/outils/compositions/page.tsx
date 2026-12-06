@@ -3,7 +3,6 @@ import { ArrowRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
-import { LocalCombobox } from "@/components/common/local-combobox";
 import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { bestTeams, statsLeaderboard, TEAM_CIVS, TEAM_MODES, teamSize, type TeamMode, type TeamModel } from "@/games/aoe4/tools/teams";
@@ -45,15 +44,20 @@ function TeamForm({ t, mode, ours, theirs, map, rank, lang }: { t: T; mode: Team
       <legend className="sr-only">{title}</legend>
       <p className="text-sm font-semibold">{title}</p>
       {SLOTS.slice(0, size).map((i) => (
-        <LocalCombobox
+        // A native list (Martin, 06/12): on a phone it opens the system picker, with no typing.
+        <select
           key={`${mode}-${prefix}${i}-${civs[i - 1] ?? ""}`}
           name={`${prefix}${i}`}
           defaultValue={civs[i - 1] ?? ""}
-          label={`${title} ${i}`}
-          placeholder={t("any")}
-          options={options}
-          inputClassName="h-10 w-full rounded-md border border-border bg-card px-3 text-base sm:text-sm"
-        />
+          aria-label={`${title} ${i}`}
+          className="h-10 w-full rounded-md border border-border bg-card px-3 text-base sm:text-sm"
+        >
+          {options.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
       ))}
     </fieldset>
   );
@@ -67,15 +71,18 @@ function TeamForm({ t, mode, ours, theirs, map, rank, lang }: { t: T; mode: Team
       </div>
       <label className="block max-w-sm space-y-1 text-sm">
         <span className="text-muted-foreground">{t("map")}</span>
-        <LocalCombobox
+        <select
           key={`map-${map ?? ""}`}
           name="carte"
           defaultValue={map ?? ""}
-          label={t("map")}
-          placeholder={t("any")}
-          options={[{ value: "", label: t("any") }, ...PLAN_MAPS.map((m) => ({ value: m.slug, label: m.name }))]}
-          inputClassName="h-10 w-full rounded-md border border-border bg-card px-3 text-base sm:text-sm"
-        />
+          className="h-10 w-full rounded-md border border-border bg-card px-3 text-base sm:text-sm"
+        >
+          {[{ value: "", label: t("any") }, ...PLAN_MAPS.map((m) => ({ value: m.slug, label: m.name }))].map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
       </label>
       <div className="flex flex-wrap items-center gap-4">
         <button className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-medium text-on-brand btn-press">{t("submit")}</button>

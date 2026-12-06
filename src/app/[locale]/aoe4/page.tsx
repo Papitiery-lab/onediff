@@ -137,10 +137,27 @@ async function LastGames() {
 
 const TIER_BG: Record<string, string> = { S: "bg-brand", A: "bg-mustard", B: "bg-[#cdb597]" };
 
+/** Which tier list this is (Martin, 06/12): mode, level and patch, as blue tags under the title. */
+function TierContext({ patch }: { patch: string }) {
+  const t = useTranslations("Aoe4Home");
+  return (
+    <div className="flex flex-wrap gap-1.5 px-5 pb-2">
+      {[t("ranked1v1"), t("allLevels"), t("patch", { patch })].map((x) => (
+        <span key={x} className="rounded-md bg-info/12 px-2 py-0.5 text-xs font-semibold text-info-text">
+          {x}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 async function TierPreview() {
   const lang = (await getLocale()) as Lang;
-  const { tiers } = tierList((await getCivStats("rm_solo")).data);
+  const stats = await getCivStats("rm_solo");
+  const { tiers } = tierList(stats.data);
   return (
+    <>
+    <TierContext patch={stats.patch.split(",").pop()?.trim() ?? ""} />
     <div className="divide-y divide-border px-5 pb-3.5">
       {tiers
         .filter((t) => ["S", "A", "B"].includes(t.tier) && t.civs.length > 0)
@@ -169,6 +186,7 @@ async function TierPreview() {
           </div>
         ))}
     </div>
+    </>
   );
 }
 
@@ -268,7 +286,6 @@ export default async function Aoe4Home() {
         <div className={CARD}>
           <div className="px-5 pt-5">
             <Head title={t("tierList")} href="/aoe4/civilisations" more={t("fullTierList")} />
-            <p className="-mt-2 text-xs text-muted-foreground">{t("ranked1v1")}</p>
           </div>
           <Suspense fallback={<Loading />}>
             <TierPreview />

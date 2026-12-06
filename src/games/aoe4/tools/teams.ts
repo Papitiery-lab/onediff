@@ -271,6 +271,20 @@ export type TeamPlan = {
 
 const profile = (c: string): Profile => CIV_PROFILES[c] ?? { tempo: "boom", spike: 3, army: ["inf", "archer"], trade: false };
 const plansOf = (c: string): Tempo[] => CIV_PLANS[c] ?? [profile(c).tempo];
+/** Civs whose villagers shoot back (English and Lancaster longbow villagers): a Dark Age rush gets nothing against them. */
+const ARCHER_VILLAGERS = new Set(["english", "house_of_lancaster"]);
+/**
+ * A Dark Age rush only pays in 1v1 and 2v2: 3v3 and 4v4 maps are too big to cross in time, and
+ * villagers that shoot back stop it.
+ */
+export const canRush = (teamSize: number, theirs: string[]) => teamSize <= 2 && !theirs.some((c) => ARCHER_VILLAGERS.has(c));
+/** The plans a civ can play here, best first: without the Dark Age rush when it cannot work. */
+const plansHere = (c: string, teamSize: number, theirs: string[]): Tempo[] => {
+  const all = plansOf(c);
+  if (canRush(teamSize, theirs)) return all;
+  const kept = all.filter((p) => p !== "rush");
+  return kept.length ? kept : ["pressure"];
+};
 const EARLY_ROLES = new Set<Role>(["rush", "pressure"]);
 const POCKET_SCORE: Record<Tempo, number> = { boom: 2, fastCastle: 1.5, pressure: 0, rush: -1 };
 /** What beats each kind of army, and the army kind of ours that does it best. */
@@ -310,7 +324,7 @@ function roles(ours: string[], theirs: string[], map?: MapPlans): Role[] {
     return s;
   };
   const best = (c: string, filter: (r: Role) => boolean = () => true) => {
-    const opts = plansOf(c).map((p, i) => ({ p, s: score(p, i) })).filter((o) => filter(o.p));
+    const opts = plansHere(c, ours.length, theirs).map((p, i) => ({ p, s: score(p, i) })).filter((o) => filter(o.p));
     return opts.sort((a, b) => b.s - a.s)[0];
   };
   const out = ours.map((c) => best(c)!.p);
@@ -353,17 +367,18 @@ export function teamPlan(model: TeamModel, ours: string[], theirs: string[] = []
   const players: PlayerPlan[] = ours.map((civ, i) => ({
     civ,
     role: rs[i],
-    usual: rs[i] !== plansOf(civ)[0] ? plansOf(civ)[0] : null,
+    usual: rs[i] !== plansHere(civ, ours.length, theirs)[0] ? plansHere(civ, ours.length, theirs)[0] : null,
     position: pos[i],
     timings: TIMINGS[rs[i]],
     armies: built.ours[i],
   }));
+  const theirPlan = (civ: string) => plansHere(civ, theirs.length, ours)[0];
   const enemies: PlayerPlan[] = theirs.map((civ, i) => ({
     civ,
-    role: plansOf(civ)[0],
+    role: theirPlan(civ),
     usual: null,
     position: null,
-    timings: TIMINGS[plansOf(civ)[0]],
+    timings: TIMINGS[theirPlan(civ)],
     armies: built.theirs[i],
   }));
 
@@ -392,11 +407,11 @@ export function teamPlan(model: TeamModel, ours: string[], theirs: string[] = []
 
   const enemy: Line[] = [];
   if (theirs.length) {
-    const rushers = theirs.filter((c) => plansOf(c)[0] === "rush");
+    const rushers = theirs.filter((c) => theirPlan(c) === "rush");
     if (rushers.length) enemy.push({ key: "rush", values: { civs: rushers } });
-    const pressers = theirs.filter((c) => plansOf(c)[0] === "pressure");
+    const pressers = theirs.filter((c) => theirPlan(c) === "pressure");
     if (pressers.length) enemy.push({ key: "pressure", values: { civs: pressers } });
-    const greedy = theirs.filter((c) => !EARLY_ROLES.has(plansOf(c)[0]));
+    const greedy = theirs.filter((c) => !EARLY_ROLES.has(theirPlan(c)));
     if (greedy.length === theirs.length) enemy.push({ key: "greedy", values: { civs: greedy } });
     const theirSpike = spike(theirs);
     enemy.push({ key: ourSpike < theirSpike ? "hitEarly" : ourSpike > theirSpike ? "holdEarly" : "sameSpike", values: { age: theirSpike } });

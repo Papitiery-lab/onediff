@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { cacheLife } from "next/cache";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { AGE_NAMES } from "@/games/aoe4/data/catalog";
 import { DATA_CIVS } from "@/games/aoe4/data/civs";
@@ -19,6 +20,28 @@ import { cn } from "@/lib/utils";
 import { CivPicker } from "@/games/aoe4/components/civ-picker";
 
 export const metadata = { title: "Calculateur de production AoE IV" };
+
+/**
+ * Units and economy upgrades of one civilization at one age. The full data.aoe4world lists are large:
+ * caching the small slice per civ and age keeps each change of the form quick (Martin, 06/12: "très long à charger").
+ */
+async function slice(civ: string, age: number) {
+  "use cache: remote";
+  cacheLife("days");
+  const [allUnits, allTechs] = await Promise.all([getToolUnits(), getEcoTechs()]);
+  return { units: unitsFor(allUnits, civ, age, { combatOnly: false }), available: ecoTechsFor(allTechs, civ, age) };
+}
+
+/** Civilizations with a resource of their own: olive oil for the Byzantines. */
+const OLIVE_OIL_CIVS = new Set(["by"]);
+
+const COST_RES: { key: "food" | "wood" | "gold" | "stone" | "oliveoil"; short: string }[] = [
+  { key: "food", short: "nourr." },
+  { key: "wood", short: "bois" },
+  { key: "gold", short: "or" },
+  { key: "stone", short: "pierre" },
+  { key: "oliveoil", short: "huile" },
+];
 
 const PATH = "/aoe4/outils/production";
 const LINES = 4;
@@ -61,9 +84,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
   const food = (FOOD_SOURCES.some((f) => f.id === one(sp.nourriture)) ? one(sp.nourriture) : "farm") as FoodSource;
   const distance = (DISTANCES.some((d) => d.id === one(sp.depot)) ? one(sp.depot) : "pres") as DistanceId;
 
-  const [allUnits, allTechs] = await Promise.all([getToolUnits(), getEcoTechs()]);
-  const units = unitsFor(allUnits, civ, age, { combatOnly: false });
-  const available = ecoTechsFor(allTechs, civ, age);
+  const { units, available } = await slice(civ, age);
   // Before the form is sent, upgrades of earlier ages count as researched.
   const touched = one(sp.ok) === "1";
   const picked = new Set(touched ? [sp.eco ?? []].flat() : available.filter((t) => t.age < age || t.age === 1).map((t) => `${t.id}-${t.age}`));
@@ -77,7 +98,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
   const chosen = lines.filter((l) => l.unit).map((l) => ({ unit: l.unit!, buildings: l.buildings }));
   const perVillager = Object.fromEntries(RESOURCES.map((r) => [r, rates[r].perMinute])) as Record<Resource, number>;
   const p = plan(chosen, perVillager);
-  const shown = RESOURCES.filter((r) => r !== "oliveoil" || civ === "mac" || p.perMinute.oliveoil > 0);
+  const shown = RESOURCES.filter((r) => r !== "oliveoil" || OLIVE_OIL_CIVS.has(civ) || p.perMinute.oliveoil > 0);
 
   const villagers = Object.fromEntries(RESOURCES.map((r) => [r, int(sp[VILLAGER_PARAM[r]], 0, 200, 0)])) as Record<Resource, number>;
   const hasVillagers = RESOURCES.some((r) => villagers[r] > 0);
@@ -174,7 +195,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
               <Label>Bâtiments</Label>
             </div>
             {lines.map((l, i) => (
-              <div key={i} className="grid grid-cols-[1fr_6rem] gap-3">
+              <div key={i} className="grid grid-cols-[1fr_6rem] gap-x-3 gap-y-1">
                 <select name={`u${i + 1}`} defaultValue={l.unit?.baseId ?? ""} aria-label={`Unité ${i + 1}`} className={field}>
                   <option value="">–</option>
                   {units.map((u) => (
@@ -193,6 +214,17 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
                   aria-label={`Bâtiments qui produisent l'unité ${i + 1}`}
                   className={field}
                 />
+                {l.unit && l.unit.costs.time > 0 && (
+                  <p className="col-span-2 text-xs text-muted-foreground tabular-nums">
+                    {/* What one unit costs, so the villager count can be checked by hand. */}
+                    1 {l.unit.name} ={" "}
+                    {COST_RES.filter((c) => l.unit!.costs[c.key] > 0)
+                      .map((c) => `${l.unit!.costs[c.key]} ${c.short}`)
+                      .join(" + ")}{" "}
+                    en {dec(l.unit.costs.time)} s · soit {dec((60 / l.unit.costs.time) * l.buildings)} par minute sur {l.buildings} bâtiment
+                    {l.buildings > 1 ? "s" : ""}
+                  </p>
+                )}
               </div>
             ))}
           </div>
@@ -217,6 +249,10 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
                   ))}
               </ul>
               <p className="text-xs text-muted-foreground">+{dec(p.popPerMinute)} population par minute</p>
+              <p className="text-xs text-muted-foreground">
+                Comment on compte : ce que coûtent tes unités par minute, divisé par ce qu&apos;un villageois récolte par minute (cases du
+                haut, selon tes améliorations, ta nourriture et la distance au dépôt). Arrondi au villageois supérieur.
+              </p>
             </div>
           )}
         </section>

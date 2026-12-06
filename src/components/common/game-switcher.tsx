@@ -7,6 +7,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { SOON_GAMES } from "@/games/soon/catalog";
 import { RAIL } from "./game-rail";
+import { GameTile } from "./game-tile";
 
 /**
  * The games button, at the top left of every page (Martin, 05/12): it opens a vertical column with
@@ -88,7 +89,7 @@ function Switcher({ path }: { path: string }) {
               return (
                 <li key={g.href}>
                   <Link href={g.href} className={row(active)} aria-current={active ? "page" : undefined}>
-                    <span className={cn(tile, g.color)}>{g.short}</span>
+                    <GameTile game={g.id} active={active} className="size-9 rounded-lg" />
                     {g.name}
                   </Link>
                 </li>
@@ -100,9 +101,7 @@ function Switcher({ path }: { path: string }) {
               return (
                 <li key={g.id}>
                   <Link href={`/${g.id}`} className={cn(row(active), "text-muted-foreground")} aria-current={active ? "page" : undefined}>
-                    <span className={cn(tile, "text-[10px] text-white/85 opacity-70")} style={{ background: g.rail }}>
-                      {g.short}
-                    </span>
+                    <GameTile game={g.id} soon className="size-9 rounded-lg" />
                     <span className="min-w-0 flex-1 truncate">{g.name}</span>
                     <span className="text-[10px] font-semibold uppercase">{t("soonBadge")}</span>
                   </Link>

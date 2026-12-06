@@ -118,3 +118,18 @@ describe("matchups and strategies", () => {
     ).toEqual({ key: "Rush féodal", games: 2, wins: 1, winRate: 50 });
   });
 });
+
+describe("enemyCivTally", () => {
+  it("counts my result against each enemy civ once per game", async () => {
+    const { enemyCivTally, byWinRate } = await import("./player-stats");
+    const pl = (id: number, civ: string) => ({ player: { profile_id: id, civilization: civ } });
+    const game = (win: boolean, enemies: string[]) => ({
+      account: 1,
+      me: { profile_id: 1, civilization: "jin", result: win ? "win" : "loss" },
+      game: { teams: [[pl(1, "jin")], enemies.map((c, i) => pl(10 + i, c))] },
+    });
+    const t = enemyCivTally([game(true, ["english", "english"]), game(false, ["english", "rus"])] as never);
+    expect(t.find((x) => x.key === "english")).toMatchObject({ games: 2, wins: 1, winRate: 50 });
+    expect(byWinRate(t).map((x) => x.key)).toEqual(["english", "rus"]);
+  });
+});

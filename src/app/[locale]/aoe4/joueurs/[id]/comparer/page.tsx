@@ -1,4 +1,4 @@
-import { Link } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
 import { playerPageMetadata } from "@/games/aoe4/seo";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -18,7 +18,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { intlLocale, type Lang } from "@/i18n/format";
 
-type Search = { b?: string };
+type Search = { a?: string; b?: string };
 
 const LADDERS = [
   { key: "rm_solo", label: "rankedSolo" },
@@ -121,6 +121,13 @@ async function Compare({ params, searchParams }: { params: Promise<{ id: string 
     if (e instanceof Aoe4WorldError && e.status === 404) notFound();
     throw e;
   }
+  // Any two players (Martin, 06/12): a first player other than this profile moves the comparison to theirs.
+  if (sp.a?.trim() && sp.a.trim() !== a.name) {
+    const aId = await resolve(sp.a);
+    if (aId && aId !== id) {
+      redirect({ href: `/aoe4/joueurs/${aId}/comparer${sp.b ? `?b=${encodeURIComponent(sp.b)}` : ""}`, locale: lang });
+    }
+  }
   const gamesA = await recentGames(id);
   const suggestions = frequentTeammates(mergeGames([{ account: id, games: gamesA }]), [id], 2, 4);
   const bId = await resolve(sp.b);
@@ -128,8 +135,10 @@ async function Compare({ params, searchParams }: { params: Promise<{ id: string 
   const path = `/aoe4/joueurs/${id}/comparer`;
 
   const form = (
-    <form action={path} className="flex max-w-xl gap-2">
-      <Input name="b" defaultValue={sp.b} placeholder={t("placeholder")} aria-label={t("aria")} className="h-10" required />
+    <form action={path} className="flex max-w-3xl flex-wrap items-center gap-2">
+      <Input name="a" defaultValue={a.name} placeholder={t("placeholder")} aria-label={t("ariaA")} className="h-10 min-w-48 flex-1" />
+      <span className="text-sm font-semibold text-muted-foreground">{t("vs")}</span>
+      <Input name="b" defaultValue={sp.b} placeholder={t("placeholder")} aria-label={t("aria")} className="h-10 min-w-48 flex-1" required />
       <Button type="submit" size="lg" className="h-10 bg-brand text-on-brand btn-press">
         {t("compare")}
       </Button>

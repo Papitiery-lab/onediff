@@ -45,7 +45,7 @@ export const viewport: Viewport = {
   // Colours the phone's status bar and the app's title bar: night by default, cream by day.
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#120904" },
-    { media: "(prefers-color-scheme: light)", color: "#f7e8c8" },
+    { media: "(prefers-color-scheme: light)", color: "#eaf4ff" },
   ],
   viewportFit: "cover",
 };
@@ -55,7 +55,7 @@ export const viewport: Viewport = {
  * full catalogues on the server, so pages don't ship every translation in their HTML.
  * Add a namespace here when a client component starts calling useTranslations.
  */
-const CLIENT_NAMESPACES = ["LanguageSwitcher", "Error", "HomeSearch", "Nav", "Autocomplete", "Aoe4Chart", "MyAccounts", "InstallApp", "HeaderSearch"] as const;
+const CLIENT_NAMESPACES = ["LanguageSwitcher", "Error", "HomeSearch", "Nav", "Autocomplete", "Aoe4Chart", "MyAccounts", "InstallApp", "HeaderSearch", "Aoe4Preview"] as const;
 function pickClientMessages(messages: Messages) {
   return Object.fromEntries(CLIENT_NAMESPACES.map((ns) => [ns, messages[ns]]));
 }

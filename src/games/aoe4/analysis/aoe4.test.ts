@@ -25,8 +25,8 @@ describe("analyzeGame", () => {
     expect(result.facts.losses).toBe(13);
   });
 
-  it("flags a fast Feudal as a strength", () => {
-    expect(result.findings.find((f) => f.title === "Passage en Féodal rapide")?.kind).toBe("strength");
+  it("keeps a fast Feudal as a landmark, not a strength", () => {
+    expect(result.findings.find((f) => f.title === "Passage en Féodal rapide")?.kind).toBe("info");
   });
 
   it("returns null for a player not in the game", () => {

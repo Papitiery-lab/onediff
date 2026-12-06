@@ -8,8 +8,8 @@ const tab = (path: string, mine = none) => activeTab(AOE4_NAV, path, mine)?.labe
 describe("AoE IV navigation by intention", () => {
   it("opens the tab of each page", () => {
     expect(tab("/aoe4")).toBe("home");
-    expect(tab("/aoe4/moi/parties")).toBe("me");
-    expect(tab("/aoe4/progression")).toBe("me");
+    expect(tab("/aoe4/moi/parties")).toBe("myProfile");
+    expect(tab("/aoe4/progression")).toBe("myProfile");
     expect(tab("/aoe4/outils/matchups")).toBe("meta");
     expect(tab("/aoe4/outils/compositions")).toBe("meta");
     expect(tab("/aoe4/encyclopedie/unites/knight")).toBe("learn");
@@ -22,7 +22,7 @@ describe("AoE IV navigation by intention", () => {
 
   it("lights Me only on the player's own profiles", () => {
     expect(tab("/aoe4/joueurs/123")).toBeUndefined();
-    expect(tab("/aoe4/joueurs/123/statistiques", new Set(["123"]))).toBe("me");
+    expect(tab("/aoe4/joueurs/123/statistiques", new Set(["123"]))).toBe("myProfile");
     expect(tab("/aoe4/joueurs/456", new Set(["123"]))).toBeUndefined();
   });
 

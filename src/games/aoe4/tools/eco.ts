@@ -19,12 +19,14 @@ import { applyPatchFixes } from "@/games/aoe4/data/patch-fixes";
  *   ÷ (gathering time + walking time). It is how a wheelbarrow helps.
  */
 
-export type FoodSource = "farm" | "sheep" | "berry" | "hunt";
+export type FoodSource = "farm" | "sheep" | "berry" | "hunt" | "boar";
 export const FOOD_SOURCES: { id: FoodSource; label: string }[] = [
   { id: "farm", label: "Fermes" },
   { id: "sheep", label: "Moutons" },
   { id: "berry", label: "Baies" },
   { id: "hunt", label: "Chasse (cerfs)" },
+  // Boars gather like any hunt (same rate and upgrades); each one holds more food.
+  { id: "boar", label: "Sangliers" },
 ];
 
 export const DISTANCES = [
@@ -60,7 +62,7 @@ export function baseRate(resource: Resource, civ: string, food: FoodSource): num
   if (resource === "food") {
     if (food === "sheep") return SHEEP;
     if (food === "berry") return BERRY_CIVS.has(civ) ? 0.8625 : BASE.berry;
-    return BASE[food];
+    return BASE[food === "boar" ? "hunt" : food];
   }
   if (resource === "wood") return civ === "kt" ? 0.63 : BASE.wood;
   if (resource === "oliveoil") return BASE.wood;
@@ -88,7 +90,7 @@ export function gatherRates(
   const out = {} as Record<Resource, RateDetail>;
   for (const r of ["food", "wood", "gold", "stone", "oliveoil"] as Resource[]) {
     let m = 1;
-    if (r === "food") m = mult("food") * (food === "farm" ? mult("farm") : food === "berry" ? mult("berry") : food === "hunt" ? mult("hunt") : 1);
+    if (r === "food") m = mult("food") * (food === "farm" ? mult("farm") : food === "berry" ? mult("berry") : food === "hunt" || food === "boar" ? mult("hunt") : 1);
     else if (r !== "oliveoil") m = mult(r);
     const working = baseRate(r, civ, food) * m;
     // Farms sit next to a mill or a town center: half the walk.

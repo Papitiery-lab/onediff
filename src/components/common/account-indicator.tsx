@@ -33,7 +33,10 @@ export function AccountSlot() {
   return <span aria-hidden className="ml-auto inline-block h-9 w-9 shrink-0 animate-pulse rounded-full bg-muted" />;
 }
 
-/** Header badge: who is signed in, with a menu to the account pages and sign out. */
+/**
+ * Header badge: who is signed in, with a menu to the account pages and sign out. Only what is valid
+ * for every game (Martin, 06/12): the live game, rating history and goals live in the game's "Mon profil".
+ */
 export async function AccountIndicator() {
   const t = await getTranslations("AccountMenu");
   let accounts: { name: string; avatar?: string }[];
@@ -74,7 +77,8 @@ export async function AccountIndicator() {
       <div className="absolute right-0 z-40 mt-2 w-60 animate-in overflow-hidden rounded-xl border border-border bg-popover p-1 text-sm shadow-xl fade-in slide-in-from-top-1 duration-150">
         <p className="border-b border-border px-3 pt-1 pb-2 text-xs text-muted-foreground">
           {via && <span className="block">{t("via", { provider: via })}</span>}
-          {first.name} · {t("linked", { count: accounts.length })}
+          {/* The accounts by name (Martin, 06/12), not a count. */}
+          <span className="block truncate">{accounts.map((x) => x.name).join(" · ") || first.name}</span>
         </p>
         <Link href="/compte" className="block rounded-lg px-3 py-2 hover:bg-muted">
           {t("myAccounts")}
@@ -84,15 +88,6 @@ export async function AccountIndicator() {
             {t("favorites")}
           </Link>
         )}
-        <Link href="/aoe4/partie-en-cours" className="block rounded-lg px-3 py-2 hover:bg-muted">
-          {t("liveGame")}
-        </Link>
-        <Link href="/aoe4/historique" className="block rounded-lg px-3 py-2 hover:bg-muted">
-          {t("rankHistory")}
-        </Link>
-        <Link href="/aoe4/progression" className="block rounded-lg px-3 py-2 hover:bg-muted">
-          {t("coach")}
-        </Link>
         <form action={signOut} className="mt-1 border-t border-border pt-1">
           <button type="submit" className="w-full rounded-lg px-3 py-2 text-left text-danger hover:bg-muted">
             {t("signOut")}

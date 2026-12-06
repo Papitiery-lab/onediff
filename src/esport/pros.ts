@@ -62,3 +62,59 @@ export async function proProfileId(liquipediaName: string): Promise<number | nul
     return null;
   }
 }
+
+export type ProRankRow = {
+  name: string;
+  liquipediaName: string | null;
+  profileId: number | null;
+  country: string | null;
+  rating: number;
+  rank: number;
+  activeRank: number | null;
+  active: boolean;
+  games: number;
+  winRate: number | null;
+  twitch: string | null;
+};
+
+/** One page (50 players) of aoe4world's tournament Elo ranking, active players first as aoe4world sorts them. */
+export async function proLeaderboard(page: number): Promise<{ rows: ProRankRow[]; total: number; next: boolean } | null> {
+  "use cache: remote";
+  try {
+    const res = await fetch(`https://aoe4world.com/api/v0/esports/leaderboards/1?page=${page}`, { headers: AOE4WORLD_HEADERS, signal: AbortSignal.timeout(8000) });
+    if (!res.ok) throw new Error(`aoe4world esports ${res.status}`);
+    type Raw = EsportsPlayer & {
+      country?: string | null;
+      rating: number;
+      rank: number;
+      active_rank?: number | null;
+      is_active?: boolean;
+      games_count?: number;
+      win_rate?: number | null;
+      social?: { twitch?: string };
+    };
+    const json = (await res.json()) as { players?: Raw[]; total_count?: number; next_page?: number | null };
+    cacheLife("hours");
+    return {
+      rows: (json.players ?? []).map((p) => ({
+        name: p.name,
+        liquipediaName: p.liquipedia_name,
+        profileId: p.profile_id,
+        country: p.country ?? null,
+        rating: Math.round(p.rating),
+        rank: p.rank,
+        activeRank: p.active_rank ?? null,
+        active: p.is_active !== false,
+        games: p.games_count ?? 0,
+        winRate: p.win_rate ?? null,
+        twitch: p.social?.twitch?.startsWith("https://") ? p.social.twitch : null,
+      })),
+      total: json.total_count ?? 0,
+      next: Boolean(json.next_page),
+    };
+  } catch (e) {
+    console.error(e);
+    cacheLife("minutes");
+    return null;
+  }
+}

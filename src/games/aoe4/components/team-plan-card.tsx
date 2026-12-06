@@ -99,6 +99,36 @@ function Notes({ title, lines, tone, children }: { title: string; lines: string[
   );
 }
 
+/** One enemy civ in a line: its flag, its usual plan with the moment it lands, and its first units. */
+function EnemyLine({ p }: { p: PlayerView }) {
+  const first = p.timings[0];
+  const units = p.armies[0]?.units.slice(0, 3) ?? [];
+  return (
+    <li className="flex flex-wrap items-center gap-x-2 gap-y-1">
+      <Flag src={p.flag} className="h-5 w-7" />
+      <span className="font-medium">{p.name}</span>
+      <span className={cn("rounded-md px-2 py-0.5 text-xs font-medium", ROLE_TONE[p.role])}>{p.roleText}</span>
+      {first && (
+        <span className="text-xs text-muted-foreground tabular-nums">
+          {first.label} {first.range}
+        </span>
+      )}
+      {units.length > 0 && (
+        <span className="flex items-center gap-1">
+          {units.map((u) =>
+            u.icon ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={u.key} src={u.icon} alt={u.name} title={u.name} width={24} height={24} className="size-6 rounded" />
+            ) : (
+              <span key={u.key} className="text-xs">{u.name}</span>
+            ),
+          )}
+        </span>
+      )}
+    </li>
+  );
+}
+
 /** A player of our team: civ, plan, position. */
 function PlayerHead({ p, me }: { p: PlayerView; me?: boolean }) {
   return (
@@ -173,6 +203,7 @@ export function TeamPlanCard({ view, me, compact = false }: { view: PlanView; me
           <p className="text-right">
             <span className={cn("score block font-mono text-4xl font-bold tabular-nums", view.chance >= 0.5 ? "text-teal" : "text-danger")}>{view.chanceText}</span>
             <span className="text-xs text-muted-foreground">{labels.chance}</span>
+            <span className="block max-w-56 text-[11px] leading-snug text-muted-foreground">{labels.chanceHow}</span>
           </p>
           {compact && (
             <Link href={view.href} className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand px-4 text-sm font-medium text-on-brand btn-press">
@@ -188,6 +219,17 @@ export function TeamPlanCard({ view, me, compact = false }: { view: PlanView; me
           <PlayerHead key={`${p.civ}-${i}`} p={p} me={me === i} />
         ))}
       </ul>
+
+      {view.enemies.length > 0 && (
+        <div className="space-y-2 rounded-xl border border-l-4 border-border border-l-danger bg-card/60 p-4">
+          <h3 className="font-semibold">{labels.eachEnemy}</h3>
+          <ul className="space-y-2 text-sm">
+            {view.enemies.map((e, i) => (
+              <EnemyLine key={`${e.civ}-${i}`} p={e} />
+            ))}
+          </ul>
+        </div>
+      )}
 
       <Notes title={labels.threats} lines={view.threats} tone="border-l-danger" />
 

@@ -19,6 +19,8 @@ import {
   mapTally,
   averagePlace,
   bestAndWorst,
+  byWinRate,
+  enemyCivTally,
   enemyOpeningTally,
   matchupTally,
   openingTally,
@@ -30,9 +32,11 @@ import {
 } from "@/games/aoe4/aoe4world/player-stats";
 import type { Player } from "@/games/aoe4/aoe4world/types";
 import { PlayerTabs } from "@/games/aoe4/components/player-tabs";
+import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { StatBlock, TitleTag, WinRow } from "@/games/aoe4/components/stat-blocks";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Lang } from "@/i18n/format";
+import { digestLabel } from "@/games/aoe4/analysis/digest-labels";
 
 type Search = { mode?: string; saison?: string; avec?: string; seul?: string };
 
@@ -42,6 +46,9 @@ const PAGES = 2;
 const SUMMARIES = 20;
 /** Summaries read for the strategies, across seasons (most overlap with the ones above). */
 const STRATEGY_SUMMARIES = 30;
+
+/** Past this, a game not read yet is left out (it fills the cache for the next visit): filters stay quick. */
+const DIGEST_WAIT_MS = 1500;
 
 const mmss = (s: number | null) => (s === null ? "—" : `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`);
 
@@ -65,7 +72,7 @@ async function gamesOf(account: number, filter: string) {
 async function digests(games: AccountGame[]) {
   const out = await Promise.all(
     games.map(async (g) => {
-      const d = await digestOrNull(g.account, g.game.game_id);
+      const d = await digestOrNull(g.account, g.game.game_id, DIGEST_WAIT_MS);
       return d && { ...d, gameId: g.game.game_id, result: g.me?.result ?? null };
     }),
   );
@@ -88,6 +95,7 @@ function BlockSkeleton({ title, h }: { title: string; h: string }) {
 
 async function StrategiesBlock({ read, games }: { read: Read; games: AccountGame[] }) {
   const t = await getTranslations("Aoe4Stats");
+  const lang = (await getLocale()) as Lang;
   const strategySamples = pick(await read, games);
   const myOpenings = bestAndWorst(openingTally(strategySamples));
   const theirs = bestAndWorst(enemyOpeningTally(strategySamples));
@@ -98,14 +106,14 @@ async function StrategiesBlock({ read, games }: { read: Read; games: AccountGame
                 <p className="font-pixel text-[11px] uppercase text-success">{t("myWinning")}</p>
                 {myOpenings.good.length === 0 && <p className="text-[13px] text-muted-foreground">{t("notEnough")}</p>}
                 {myOpenings.good.map((o) => (
-                  <WinRow key={o.key} name={o.key} rate={o.winRate} games={o.games} wins={o.wins} />
+                  <WinRow key={o.key} name={digestLabel(o.key, lang)} rate={o.winRate} games={o.games} wins={o.wins} />
                 ))}
               </div>
               <div className="flex flex-col gap-3">
                 <p className="font-pixel text-[11px] uppercase text-danger">{t("theirWinning")}</p>
                 {theirs.bad.length === 0 && <p className="text-[13px] text-muted-foreground">{t("notEnough")}</p>}
                 {theirs.bad.map((o) => (
-                  <WinRow key={o.key} name={o.key} rate={o.winRate} games={o.games} wins={o.wins} />
+                  <WinRow key={o.key} name={digestLabel(o.key, lang)} rate={o.winRate} games={o.games} wins={o.wins} />
                 ))}
               </div>
             </div>
@@ -153,11 +161,12 @@ async function AgesBlock({ read, games, season, lang }: { read: Read; games: Acc
 
 async function OpeningsBlock({ read, games }: { read: Read; games: AccountGame[] }) {
   const t = await getTranslations("Aoe4Stats");
+  const lang = (await getLocale()) as Lang;
   const openings = openingTally(pick(await read, games));
   return (
             <StatBlock title={t("openings")} hint={openings.length ? t("openingsHint") : t("noOpenings")}>
               {openings.map((o) => (
-                <WinRow key={o.key} name={o.key} rate={o.winRate} games={o.games} wins={o.wins} />
+                <WinRow key={o.key} name={digestLabel(o.key, lang)} rate={o.winRate} games={o.games} wins={o.wins} />
               ))}
             </StatBlock>
   );
@@ -178,7 +187,7 @@ async function TitlesBlock({ read, games, lang }: { read: Read; games: AccountGa
                 <ul className="flex flex-col gap-2">
                   {titles.map((ti) => (
                     <li key={ti.id} className="flex items-center justify-between gap-2">
-                      <TitleTag id={ti.id} label={ti.label} good={ti.good} />
+                      <TitleTag id={ti.id} label={digestLabel(ti.label, lang)} good={ti.good} />
                       <span className="text-[13px] text-muted-foreground">
                         {t("games", { count: ti.games })}
                       </span>
@@ -266,7 +275,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
       <div className="space-y-6">
         {header}
         {switcher}
-        <PlayerTabs id={id} current="statistiques" query={tabQuery} />
+        <PlayerTabs id={id} current="statistiques" query={tabQuery} own={mine.includes(id)} />
         <p className="text-muted-foreground">{t("noGames")}</p>
       </div>
     );
@@ -274,7 +283,8 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
 
   const all = mergeGames(await Promise.all(ids.map((a) => gamesOf(a, filter.filter))));
   const seasons = seasonsOf(all.map((g) => g.game));
-  const season = seasons.find((s) => String(s) === sp.saison) ?? seasons[0];
+  // Every season by default (Martin, 06/12), then one season at a time.
+  const season = seasons.find((s) => String(s) === sp.saison);
   const games = season === undefined ? all : all.filter((g) => g.game.season === season);
 
   const s = summary(games);
@@ -284,7 +294,8 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
   // Not awaited: the blocks read from the summaries stream in, the rest of the page shows at once.
   const read: Read = digests(wanted).then((list) => new Map(list.map((d) => [d.gameId, d])));
   const mates = frequentTeammates(games, ids);
-  const civs = civTally(games).slice(0, 6);
+  const civs = byWinRate(civTally(games)).slice(0, 10);
+  const enemyCivs = byWinRate(enemyCivTally(games), 2).reverse().slice(0, 10);
   const maps = mapTally(games).slice(0, 8);
   const durations = durationTally(games);
   const isTeam = filter.key !== "rm_solo" && filter.key !== "qm_1v1";
@@ -299,7 +310,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
     <div className="space-y-6">
       {header}
       {switcher}
-      <PlayerTabs id={id} current="statistiques" query={tabQuery} />
+      <PlayerTabs id={id} current="statistiques" query={tabQuery} own={mine.includes(id)} />
 
       <div className="space-y-2">
         <FilterLinks
@@ -310,18 +321,41 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
         {seasons.length > 1 && (
           <FilterLinks
             label={t("season")}
-            current={String(season)}
-            items={seasons.slice(0, 4).map((n) => ({
-              value: String(n),
-              label: t("seasonN", { n }),
-              href: withParams(path, keep, { mode: filter.key, saison: String(n) }),
-            }))}
+            current={season === undefined ? "all" : String(season)}
+            items={[
+              { value: "all", label: t("allSeasons"), href: withParams(path, keep, { mode: filter.key }) },
+              ...seasons.map((n) => ({
+                value: String(n),
+                label: t("seasonN", { n }),
+                href: withParams(path, keep, { mode: filter.key, saison: String(n) }),
+              })),
+            ]}
           />
         )}
         <p className="text-[13px] text-muted-foreground tabular-nums">
           {t("record", { games: s.games, wins: s.wins, losses: s.losses, rate: s.winRate })}
         </p>
       </div>
+
+      {s.games > 0 && (
+        <StatBlock title={t("civsTitle")} hint={t("civsHint")}>
+          <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+            <div className="flex flex-col gap-3">
+              <p className="font-pixel text-[11px] uppercase text-success">{t("myCivs")}</p>
+              {civs.map((c) => (
+                <WinRow key={c.key} name={<CivName civ={c.key} lang={lang} />} rate={c.winRate} games={c.games} wins={c.wins} />
+              ))}
+            </div>
+            <div className="flex flex-col gap-3">
+              <p className="font-pixel text-[11px] uppercase text-danger">{t("enemyCivs")}</p>
+              {enemyCivs.length === 0 && <p className="text-[13px] text-muted-foreground">{t("notEnough")}</p>}
+              {enemyCivs.map((c) => (
+                <WinRow key={c.key} name={<CivName civ={c.key} lang={lang} />} rate={c.winRate} games={c.games} wins={c.wins} />
+              ))}
+            </div>
+          </div>
+        </StatBlock>
+      )}
 
       {all.length > 0 && (
         <div className="grid items-start gap-4">
@@ -399,12 +433,6 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
           </div>
 
           <div className="flex flex-col gap-4">
-            <StatBlock title={t("civs")}>
-              {civs.map((c) => (
-                <WinRow key={c.key} name={civLabel(c.key, lang)} rate={c.winRate} games={c.games} wins={c.wins} />
-              ))}
-            </StatBlock>
-
             <Suspense fallback={<BlockSkeleton title={t("openings")} h="h-32" />}>
               <OpeningsBlock read={read} games={games.slice(0, SUMMARIES)} />
             </Suspense>
@@ -452,6 +480,17 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
           : t("sources", { count: s.games, filter: t("filterLower", { key: filter.key }), max: PAGES * 50 })}
       </PageSources>
     </div>
+  );
+}
+
+/** A civilization with its flag. */
+function CivName({ civ, lang }: { civ: string; lang: Lang }) {
+  return (
+    <span className="flex items-center gap-2">
+      {/* eslint-disable-next-line @next/next/no-img-element -- small local flag */}
+      <img src={flagSrc(civ)} alt="" width={30} height={16} className="h-4 w-auto rounded-[2px]" />
+      {civLabel(civ, lang)}
+    </span>
   );
 }
 

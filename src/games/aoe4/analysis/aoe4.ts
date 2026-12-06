@@ -105,22 +105,21 @@ export function computeFacts(player: SummaryPlayer): GameFacts {
 
 const mmss = (s: number) => `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, "0")}`;
 
+/**
+ * Strengths and weaknesses of one game. Fights and villagers first: an early Feudal says little on
+ * its own (Martin, 06/12), so it is only a landmark; a late Feudal or Castle stays a weakness.
+ */
 export function findings(f: GameFacts): Finding[] {
   const out: Finding[] = [];
   const T = THRESHOLDS;
 
-  if (f.feudalAt !== null) {
-    if (f.feudalAt <= T.feudalFast)
-      out.push({ kind: "strength", title: "Passage en Féodal rapide", detail: `Féodal à ${mmss(f.feudalAt)}.` });
-    else if (f.feudalAt > T.feudalSlow)
-      out.push({
-        kind: "weakness",
-        title: "Passage en Féodal tardif",
-        detail: `Féodal à ${mmss(f.feudalAt)}, au-delà de ${mmss(T.feudalSlow)}.`,
-      });
+  if (f.losses > 0 || f.kills > 0) {
+    const ratio = f.losses === 0 ? Infinity : f.kills / f.losses;
+    const detail = `${f.kills} unités tuées pour ${f.losses} perdues.`;
+    if (ratio >= T.tradeGood) out.push({ kind: "strength", title: "Combats rentables", detail });
+    else if (ratio <= T.tradeBad) out.push({ kind: "weakness", title: "Combats perdus", detail });
+    else out.push({ kind: "info", title: "Combats équilibrés", detail });
   }
-  if (f.castleAt !== null && f.castleAt > T.castleSlow)
-    out.push({ kind: "weakness", title: "Passage en Château tardif", detail: `Château à ${mmss(f.castleAt)}.` });
 
   if (f.longestVillagerGap) {
     const gap = f.longestVillagerGap.to - f.longestVillagerGap.from;
@@ -128,13 +127,13 @@ export function findings(f: GameFacts): Finding[] {
       out.push({
         kind: "weakness",
         title: "Production de villageois interrompue",
-        detail: `Aucun villageois entre ${mmss(f.longestVillagerGap.from)} et ${mmss(f.longestVillagerGap.to)} (${gap} s).`,
+        detail: `Aucun villageois lancé entre ${mmss(f.longestVillagerGap.from)} et ${mmss(f.longestVillagerGap.to)} (${gap} s). Garde toujours un villageois en file jusqu'au Château.`,
       });
     else
       out.push({
         kind: "strength",
         title: "Production de villageois continue",
-        detail: `Jamais plus de ${gap} s sans villageois avant le Château.`,
+        detail: `Ta file de villageois ne s'est jamais arrêtée plus de ${gap} s avant le Château.`,
       });
   }
 
@@ -158,13 +157,17 @@ export function findings(f: GameFacts): Finding[] {
       });
   }
 
-  if (f.losses > 0 || f.kills > 0) {
-    const ratio = f.losses === 0 ? Infinity : f.kills / f.losses;
-    const detail = `${f.kills} unités tuées pour ${f.losses} perdues.`;
-    if (ratio >= T.tradeGood) out.push({ kind: "strength", title: "Combats rentables", detail });
-    else if (ratio <= T.tradeBad) out.push({ kind: "weakness", title: "Combats perdus", detail });
-    else out.push({ kind: "info", title: "Combats équilibrés", detail });
+  if (f.feudalAt !== null) {
+    if (f.feudalAt <= T.feudalFast) out.push({ kind: "info", title: "Passage en Féodal rapide", detail: `Féodal à ${mmss(f.feudalAt)}.` });
+    else if (f.feudalAt > T.feudalSlow)
+      out.push({
+        kind: "weakness",
+        title: "Passage en Féodal tardif",
+        detail: `Féodal à ${mmss(f.feudalAt)}, au-delà de ${mmss(T.feudalSlow)}.`,
+      });
   }
+  if (f.castleAt !== null && f.castleAt > T.castleSlow)
+    out.push({ kind: "weakness", title: "Passage en Château tardif", detail: `Château à ${mmss(f.castleAt)}.` });
 
   out.push({ kind: "info", title: "Rythme", detail: `${f.apm} actions par minute.` });
   return out;
