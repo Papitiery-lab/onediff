@@ -493,7 +493,12 @@
     "strategies": "Stratégies",
     "strategiesHint": "Ouvertures reconnues sur tes {count} dernières parties, toutes saisons (au moins 2 parties)",
     "myWinning": "Tes stratégies qui gagnent",
-    "theirWinning": "Stratégies adverses qui te font perdre"
+    "theirWinning": "Stratégies adverses qui te font perdre",
+    "allSeasons": "Toutes les saisons",
+    "civsTitle": "Civilisations",
+    "civsHint": "Ton taux de victoire avec chaque civilisation, et contre chaque civilisation adverse.",
+    "myCivs": "Mes civs, de la meilleure à la moins bonne",
+    "enemyCivs": "Civs adverses qui me battent le plus"
   },
   "Aoe4Compare": {
     "unranked": "Non classé",
@@ -521,7 +526,9 @@
     "shared": "Sur les {count} dernières parties communes.",
     "sharedTotal": "Sur les {count} dernières parties communes, sur {total} au total.",
     "sideBySide": "Côte à côte",
-    "loading": "Chargement de la comparaison…"
+    "loading": "Chargement de la comparaison…",
+    "ariaA": "Premier joueur",
+    "vs": "contre"
   },
   "Aoe4Chart": {
     "notEnough": "Pas assez de parties pour tracer une courbe.",
@@ -1066,7 +1073,18 @@
     "allBadges": "Tous mes badges",
     "showcaseEmpty": "Tes premiers badges viendront se ranger ici.",
     "filterAll": "Tous",
-    "filterLabel": "Filtrer par compte"
+    "filterLabel": "Filtrer par compte",
+    "fileLabel": "File de classement",
+    "teamSizeLabel": "Taille d'équipe",
+    "file": {
+      "all": "Toutes",
+      "rm_solo": "Solo 1v1",
+      "rm_team": "Équipe",
+      "allTeam": "Toutes les équipes",
+      "rm_2v2": "2v2",
+      "rm_3v3": "3v3",
+      "rm_4v4": "4v4"
+    }
   },
   "SoonGame": {
     "badge": "Bientôt",
@@ -1393,7 +1411,12 @@
     "elo": "Gain ou perte d’Elo",
     "eloUnit": "Elo",
     "legendScore": "Note 1DIFF sur 100 : ta performance dans la partie",
-    "legendElo": "Elo gagné ou perdu au classement"
+    "legendElo": "Elo gagné ou perdu au classement",
+    "ranked": "Classé",
+    "quick": "Rapide",
+    "account": "Compte",
+    "vs": "vs",
+    "teamsAria": "Avec {allies} contre {enemies}"
   },
   "RatingWhy": {
     "title": "Pourquoi cette note ?",
@@ -1564,6 +1587,29 @@
     "sourcesLiquipedia": "Tournois : Liquipedia (liste des tournois de la barre latérale), mise à jour toutes les quelques heures.",
     "unit": "Unité",
     "building": "Bâtiment"
+  },
+  "Aoe4Preview": {
+    "unfold": "Déplier la partie",
+    "fold": "Replier la partie",
+    "full": "Voir l'analyse complète",
+    "loading": "Chargement de la partie…",
+    "missing": "Le résumé de cette partie n'est pas disponible sur aoe4world.",
+    "player": "Joueur",
+    "score": "Score",
+    "military": "Militaire",
+    "workers": "Villageois",
+    "kd": "Tués / perdus",
+    "apm": "APM",
+    "chartAria": "courbes de la partie, un trait par joueur",
+    "legend": "En jaune : le meilleur de la partie. Ton équipe en premier.",
+    "metrics": {
+      "total": "Score",
+      "military": "Score militaire",
+      "economy": "Économie",
+      "technology": "Technologie",
+      "society": "Société",
+      "army": "Valeur d'armée"
+    }
   },
   "LolTierList": {
     "title": "Tier list",

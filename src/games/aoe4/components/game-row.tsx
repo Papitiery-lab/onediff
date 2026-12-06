@@ -1,8 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- small remote icons from data.aoe4world, no optimisation needed */
-import { Link } from "@/i18n/navigation";
-import { ChevronRight } from "lucide-react";
+import { UserRound } from "lucide-react";
 import type { Game, GamePlayer } from "@/games/aoe4/aoe4world/types";
-import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
+import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import type { GameDigest } from "@/games/aoe4/analysis/game-digest";
 import { unitIcon } from "@/games/aoe4/data/unit-icons";
 import { cn } from "@/lib/utils";
@@ -11,10 +10,21 @@ import type { Lang } from "@/i18n/format";
 import { TitleTag } from "./stat-blocks";
 import { flagSrc } from "./civ-flag";
 import { EloPill, GameWhen, ScoreBox } from "./game-meta";
+import { GameRowShell } from "./game-row-shell";
+import { digestLabel } from "@/games/aoe4/analysis/digest-labels";
+
+/** "3v3", "1v1"… and whether the game was ranked, from the aoe4world leaderboard or kind. */
+export function modeParts(game: Pick<Game, "kind" | "leaderboard">): { size: string; ranked: boolean } {
+  const src = `${game.leaderboard ?? ""} ${game.kind ?? ""}`;
+  const m = src.match(/(\d)v(\d)/);
+  const size = m ? `${m[1]}v${m[2]}` : /solo/.test(src) ? "1v1" : "";
+  return { size, ranked: /\brm_|ranked/.test(src) };
+}
 
 /**
- * One game of the history: tinted by the result, then civilization, the three most
- * produced units, the title earned, the opening, the rating change, length and date.
+ * One game of the history: tinted by the result, then civilization, mode, account and the civs of
+ * both teams, the three most produced units, the title earned, the opening, the rating change,
+ * length and date. A tap unfolds the curves and a short table; the arrow opens the full analysis.
  */
 export function GameRow({
   href,
@@ -22,27 +32,35 @@ export function GameRow({
   me,
   digest,
   icons,
+  account,
+  accountName,
 }: {
   href: string;
   game: Game;
   me: GamePlayer | undefined;
   digest: GameDigest | null;
   icons: Map<string, string>;
+  /** Profile the game is read from (for the unfolded preview). */
+  account: number;
+  /** Shown when the list mixes several accounts of the player (Martin, 06/12). */
+  accountName?: string;
 }) {
   const t = useTranslations("Aoe4Game");
+  const tm = useTranslations("Aoe4GameMeta");
   const lang = useLocale() as Lang;
   const win = me?.result === "win";
   const loss = me?.result === "loss";
   const diff = me?.rating_diff ?? me?.mmr_diff ?? null;
   const title = digest?.titles.find((x) => x.id === "mvp") ?? digest?.titles[0];
+  const mode = modeParts(game);
+  const myTeam = game.teams.find((team) => team.some((x) => x.player.profile_id === me?.profile_id));
+  const allies = (myTeam ?? []).filter((x) => x.player.profile_id !== me?.profile_id).map((x) => x.player);
+  const enemies = game.teams.filter((team) => team !== myTeam).flat().map((x) => x.player);
+  const flag = (p: GamePlayer) => (
+    <img key={p.profile_id} src={flagSrc(p.civilization)} alt={civLabel(p.civilization, lang)} title={`${p.name} · ${civLabel(p.civilization, lang)}`} width={30} height={16} loading="lazy" className="h-3.5 w-auto rounded-[2px]" />
+  );
   return (
-    <Link
-      href={href}
-      className={cn(
-        "group flex flex-wrap items-center gap-x-4 gap-y-2 border-l-4 px-3 py-2.5 text-sm transition-colors",
-        win ? "border-success bg-success/10 hover:bg-success/15" : loss ? "border-danger bg-danger/10 hover:bg-danger/15" : "border-border",
-      )}
-    >
+    <GameRowShell href={href} profileId={account} gameId={game.game_id} tone={win ? "win" : loss ? "loss" : "none"}>
       <span
         aria-label={win ? t("win") : loss ? t("loss") : t("unknown")}
         className={cn(
@@ -55,12 +73,39 @@ export function GameRow({
       {me && (
         <img src={flagSrc(me.civilization)} alt="" width={104} height={56} loading="lazy" className="hidden h-7 w-auto shrink-0 sm:block" />
       )}
-      <span className="w-36 min-w-0">
+      <span className="w-40 min-w-0">
         <span className="block truncate font-medium">{me ? civLabel(me.civilization, lang) : ""}</span>
-        <span className="block truncate text-xs text-muted-foreground">
-          {modeLabel(game.kind, lang)} · {game.map}
+        <span className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+          {mode.size && (
+            <span className={cn("shrink-0 rounded px-1.5 py-px font-mono text-[11px] font-bold", mode.ranked ? "bg-info/20 text-info-text" : "bg-muted text-foreground")}>
+              {mode.size}
+            </span>
+          )}
+          <span className="shrink-0">{tm(mode.ranked ? "ranked" : "quick")}</span>
+          <span className="truncate">· {game.map}</span>
         </span>
+        {accountName && (
+          <span className="mt-0.5 flex items-center gap-1 truncate text-xs text-muted-foreground">
+            <UserRound aria-hidden className="size-3 shrink-0" />
+            <span className="sr-only">{tm("account")}</span>
+            {accountName}
+          </span>
+        )}
       </span>
+      {enemies.length > 0 && (
+        <span className="flex flex-col gap-0.5" aria-label={tm("teamsAria", { allies: allies.map((p) => civLabel(p.civilization, lang)).join(", ") || "—", enemies: enemies.map((p) => civLabel(p.civilization, lang)).join(", ") })}>
+          {allies.length > 0 && (
+            <span className="flex items-center gap-0.5">
+              <span aria-hidden className="invisible pr-0.5 text-[9px] font-semibold uppercase">{tm("vs")}</span>
+              {allies.map(flag)}
+            </span>
+          )}
+          <span className="flex items-center gap-0.5">
+            <span aria-hidden className="pr-0.5 text-[9px] font-semibold text-muted-foreground uppercase">{tm("vs")}</span>
+            {enemies.map(flag)}
+          </span>
+        </span>
+      )}
       <span className="flex gap-1.5" aria-label={digest?.topUnits.length ? t("topUnits", { units: digest.topUnits.map((u) => `${u.count} ${u.label}`).join(", ") }) : undefined}>
         {digest?.topUnits.map((u) => {
           const src = unitIcon(icons, u.key, me?.civilization);
@@ -74,15 +119,14 @@ export function GameRow({
         })}
       </span>
       <span className="flex min-w-0 flex-col items-start gap-1">
-        {title && <TitleTag id={title.id} label={title.label} good={title.good} />}
-        {digest?.opening && <span className="text-xs text-muted-foreground">{digest.opening.label}</span>}
+        {title && <TitleTag id={title.id} label={digestLabel(title.label, lang)} good={title.good} />}
+        {digest?.opening && <span className="text-xs text-muted-foreground">{digestLabel(digest.opening.label, lang)}</span>}
       </span>
       <span className="ml-auto flex items-center gap-3 sm:gap-4">
         {digest?.rating != null && <ScoreBox score={digest.rating} axes={digest.ratingAxes} />}
         {diff !== null && <EloPill diff={diff} className="w-[5.5rem] justify-center" />}
         <GameWhen iso={game.started_at} duration={game.duration} className="w-[5.5rem]" />
-        <ChevronRight className="size-4 text-brand-text opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100" />
       </span>
-    </Link>
+    </GameRowShell>
   );
 }

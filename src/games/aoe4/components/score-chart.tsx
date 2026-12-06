@@ -36,6 +36,8 @@ export function ScoreChart({
   ages: { at: number; label: string }[];
   labels: ScoreChartLabels;
   lang: "fr" | "en";
+  /** Measure shown first. */
+  initial?: Curve;
 }) {
   const metrics = (Object.keys(labels.metrics) as Curve[]).filter((m) => curves.players.some((p) => p[m].length));
   const [metric, setMetric] = useState<Curve>(initial);

@@ -15,6 +15,8 @@ export type CelebrationItem = {
   tier: string | null;
   /** Emblem of a badge other than a mastery (its glyph), shown in place of the medal. */
   glyph?: string | null;
+  /** What the badge is and why it came (Martin, 06/12: « Progrès » alone said nothing). */
+  detail?: string;
 };
 
 /**
@@ -51,7 +53,7 @@ export function Celebration({ items }: { items: CelebrationItem[] }) {
       {gained.length > 0 && (
         <>
           <p data-line className="mb-3 pr-6 font-pixel text-sm uppercase">
-            {gained.length > 1 ? `${gained.length} nouveaux paliers` : "Nouveau palier"}
+            {gained.length > 1 ? `${gained.length} nouveaux badges` : "Nouveau badge"}
           </p>
           <ul className="flex flex-wrap gap-4">
             {gained.map((g) => (
@@ -66,8 +68,9 @@ export function Celebration({ items }: { items: CelebrationItem[] }) {
                     <span className="relative flex size-8 items-center justify-center rounded-full bg-brand text-on-brand">★</span>
                   )}
                 </span>
-                <span data-line className="font-medium">
-                  {g.label}
+                <span data-line className="min-w-0">
+                  <span className="block font-medium">{g.label}</span>
+                  {g.detail && <span className="block text-xs text-muted-foreground">{g.detail}</span>}
                 </span>
               </li>
             ))}

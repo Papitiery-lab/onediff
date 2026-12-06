@@ -256,7 +256,7 @@ export function weeklyGoals(
       // Aim 15 s faster than the current average, never slower than the "fast" reference.
       const target = Math.max(THRESHOLDS.feudalFast, Math.round((axis.value - 15) / 5) * 5);
       const n = weekFacts.filter((f) => f.feudalAt !== null && f.feudalAt <= target).length;
-      goals.push({ key: "feudal", title: `Féodal avant ${mmss(target)}`, detail: `Dans ${GOAL_GAMES} parties. Ta moyenne : ${axis.display}.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
+      goals.push({ key: "feudal", title: `Féodal avant ${mmss(target)}`, detail: `Objectif : ${GOAL_GAMES} parties cette semaine. Ta moyenne : ${axis.display}.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
     } else if (axis.key === "villagers") {
       const n = weekFacts.filter((f) => (gap(f) ?? Infinity) <= THRESHOLDS.villagerGap).length;
       goals.push({ key: "villagers", title: "Aucune coupure de villageois", detail: `Pas plus de ${THRESHOLDS.villagerGap} s sans lancer de villageois avant le Château, dans ${GOAL_GAMES} parties.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
@@ -266,7 +266,7 @@ export function weeklyGoals(
       goals.push({ key: "bank", title: `Moins de ${target} ressources en réserve`, detail: `En moyenne sur la partie, dans ${GOAL_GAMES} parties. Aujourd'hui : ${Math.round(axis.value)}.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
     } else if (axis.key === "trade") {
       const n = weekFacts.filter((f) => f.kills > f.losses).length;
-      goals.push({ key: "trade", title: "Gagner tes combats", detail: `Plus d'unités tuées que perdues, dans ${GOAL_GAMES} parties.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
+      goals.push({ key: "trade", title: "Gagner tes combats", detail: `Tue plus d'unités que tu n'en perds. Objectif : ${GOAL_GAMES} parties cette semaine.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
     }
   }
 
