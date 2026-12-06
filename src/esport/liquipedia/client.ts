@@ -3,7 +3,8 @@ import { getDb } from "@/core/db";
 import { backOff, readSnapshot, saveSnapshot, takeSlot } from "@/core/db/gate";
 import { parsePlayer, type Player } from "./player";
 import { parseTournamentPage, type TournamentPage } from "./tournament";
-import { parseTierTournaments, parseTournaments, splitTournaments } from "./tournaments";
+import { parseTournaments, splitTournaments } from "./tournaments";
+import { parseSidebarTournaments, type SidebarTournaments } from "./sidebar";
 
 // Liquipedia API terms: a User-Agent naming the site, gzip, at most one parse request every 30 s, cached results.
 const USER_AGENT = "1DIFF/0.1 (https://onediff.app; github.com/Papitiery-lab/onediff)";
@@ -137,29 +138,31 @@ export async function aoe4Player(page: string): Promise<Player | "missing" | nul
   }
 }
 
-export type Sc2Tournaments = Aoe4Tournaments;
+export type Sc2Tournaments = SidebarTournaments & { fetchedAt: string };
 
 /**
- * StarCraft II S-Tier tournaments (ESL, EWC, IEM…), the same Liquipedia layout as LoL's tier page.
- * One parse request refreshed every few hours, through the site-wide pace; the last good list when Liquipedia is busy.
+ * StarCraft II tournaments from "Liquipedia:Tournaments", the small data page behind the wiki's sidebar
+ * (upcoming, ongoing, completed). One light query request refreshed every few hours, through the site-wide pace;
+ * the last good list when Liquipedia is busy. The SC2 wiki has no "S-Tier Tournaments" page (it redirects to a form).
  */
 export async function sc2Tournaments(): Promise<Sc2Tournaments | null> {
   "use cache: remote";
-  const SNAPSHOT = "liquipedia:sc2-tournaments";
+  const SNAPSHOT = "liquipedia:sc2-sidebar";
   const db = await getDb().catch(() => null);
   try {
-    const list = parseTierTournaments(await parsePage("starcraft2", "S-Tier Tournaments"), "S-Tier");
-    if (list.length === 0) throw new Error("Liquipedia: empty SC2 tournament list");
+    const raw = await wikitext("starcraft2", "Liquipedia:Tournaments");
+    if (!raw) throw new Error("Liquipedia: no page Liquipedia:Tournaments on starcraft2");
+    const list = parseSidebarTournaments("starcraft2", raw.text, new Date());
+    if (list.ongoing.length + list.upcoming.length + list.finished.length === 0) throw new Error("Liquipedia: empty SC2 tournament list");
     cacheLife("hours");
-    const now = new Date();
-    if (db) await saveSnapshot(db, SNAPSHOT, list).catch(report);
-    return { ...splitTournaments(list, now.toISOString().slice(0, 10)), fetchedAt: now.toISOString() };
+    if (db) await saveSnapshot(db, SNAPSHOT, raw.text).catch(report);
+    return { ...list, fetchedAt: new Date().toISOString() };
   } catch (e) {
     report(e);
     cacheLife("minutes");
-    const last = db ? await readSnapshot<Parameters<typeof splitTournaments>[0]>(db, SNAPSHOT).catch(() => null) : null;
-    if (!last?.length) return null;
-    const now = new Date();
-    return { ...splitTournaments(last, now.toISOString().slice(0, 10)), fetchedAt: now.toISOString() };
+    // Busy or down: the last good page, read again for today.
+    const last = db ? await readSnapshot<string>(db, SNAPSHOT).catch(() => null) : null;
+    if (!last) return null;
+    return { ...parseSidebarTournaments("starcraft2", last, new Date()), fetchedAt: new Date().toISOString() };
   }
 }
