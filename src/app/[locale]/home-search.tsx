@@ -7,9 +7,20 @@ import { useTranslations } from "next-intl";
 import type { SearchHit } from "@/app/api/recherche/route";
 import { cn } from "@/lib/utils";
 
-const GAME_MARK: Record<SearchHit["game"], { short: string; name: string; color: string }> = {
-  aoe4: { short: "IV", name: "Age of Empires IV", color: "bg-game-aoe4 text-[#120904]" },
-  lol: { short: "LoL", name: "League of Legends", color: "bg-game-lol text-white" },
+const GAME_MARK: Record<
+  SearchHit["game"],
+  { short: string; name: string; color: string }
+> = {
+  aoe4: {
+    short: "IV",
+    name: "Age of Empires IV",
+    color: "bg-game-aoe4 text-[#120904]",
+  },
+  lol: {
+    short: "LoL",
+    name: "League of Legends",
+    color: "bg-game-lol text-white",
+  },
 };
 
 /** One search for every game: type a name, pick the profile and its game. */
@@ -23,6 +34,29 @@ export function HomeSearch() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const box = useRef<HTMLFormElement>(null);
+  const field = useRef<HTMLInputElement>(null);
+
+  // "/" goes to this search, before the header's own shortcut (capture phase on window).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const typing =
+        e.target instanceof HTMLElement &&
+        e.target.closest("input, textarea, select, [contenteditable=true]");
+      if (
+        e.key !== "/" ||
+        typing ||
+        e.metaKey ||
+        e.ctrlKey ||
+        !field.current?.offsetParent
+      )
+        return;
+      e.preventDefault();
+      e.stopPropagation();
+      field.current.focus();
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, []);
 
   useEffect(() => {
     const query = q.trim();
@@ -30,7 +64,10 @@ export function HomeSearch() {
     const ctrl = new AbortController();
     const t = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/recherche?q=${encodeURIComponent(query)}`, { signal: ctrl.signal });
+        const res = await fetch(
+          `/api/recherche?q=${encodeURIComponent(query)}`,
+          { signal: ctrl.signal },
+        );
         const json = (await res.json()) as { hits: SearchHit[] };
         setHits(json.hits);
         setLoadedFor(query);
@@ -64,57 +101,109 @@ export function HomeSearch() {
         e.preventDefault();
         const hit = hits[active] ?? hits[0];
         if (hit) router.push(hit.href);
-        else if (q.trim()) router.push(`/aoe4/recherche?q=${encodeURIComponent(q.trim())}`);
+        else if (q.trim())
+          router.push(`/aoe4/recherche?q=${encodeURIComponent(q.trim())}`);
       }}
     >
-      <Search className="pointer-events-none absolute top-1/2 left-5 size-5 -translate-y-1/2 text-info sm:left-6 sm:size-6" aria-hidden />
-      <input
-        type="search"
-        value={q}
-        onChange={(e) => setQ(e.target.value)}
-        onFocus={() => setOpen(true)}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowDown") {
-            e.preventDefault();
-            setActive((a) => Math.min(a + 1, hits.length - 1));
-          } else if (e.key === "ArrowUp") {
-            e.preventDefault();
-            setActive((a) => Math.max(a - 1, -1));
-          } else if (e.key === "Escape") setOpen(false);
-        }}
-        placeholder={t("placeholder")}
-        aria-label={t("label")}
-        role="combobox"
-        aria-expanded={shown}
-        aria-controls={id}
-        aria-activedescendant={active >= 0 ? `${id}-${active}` : undefined}
-        autoComplete="off"
-        className="h-16 w-full rounded-2xl border border-info bg-info-surface pr-6 pl-14 text-lg sm:h-[76px] sm:pl-[62px] sm:text-xl caret-info shadow-[0_0_0_4px_color-mix(in_srgb,var(--info)_16%,transparent),0_20px_60px_rgb(0_0_0/0.25)] placeholder:text-muted-foreground focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--info)_30%,transparent),0_20px_60px_rgb(0_0_0/0.25)] focus:outline-none"
-      />
+      {/* The logo's stacked shadow and its four-colour band under the field (Martin, 06/12). */}
+      <div className="search-stack relative overflow-hidden rounded-2xl">
+        <Search
+          className="pointer-events-none absolute top-1/2 left-5 z-10 size-5 -translate-y-1/2 text-info sm:left-6 sm:size-6"
+          aria-hidden
+        />
+        <input
+          ref={field}
+          type="search"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          onFocus={() => setOpen(true)}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              setActive((a) => Math.min(a + 1, hits.length - 1));
+            } else if (e.key === "ArrowUp") {
+              e.preventDefault();
+              setActive((a) => Math.max(a - 1, -1));
+            } else if (e.key === "Escape") setOpen(false);
+          }}
+          placeholder={t("placeholder")}
+          aria-label={t("label")}
+          role="combobox"
+          aria-expanded={shown}
+          aria-controls={id}
+          aria-activedescendant={active >= 0 ? `${id}-${active}` : undefined}
+          autoComplete="off"
+          className="block h-16 w-full rounded-2xl border border-info bg-info-surface pr-6 pl-14 text-lg caret-info placeholder:text-muted-foreground focus:outline-none sm:h-[76px] sm:pr-16 sm:pl-[62px] sm:text-xl [&::-webkit-search-cancel-button]:hidden"
+        />
+        <kbd
+          aria-hidden
+          title={t("shortcut")}
+          className="pointer-events-none absolute top-1/2 right-5 hidden -translate-y-1/2 rounded-md border border-info/40 px-2 py-0.5 font-mono text-sm text-info-text sm:block"
+        >
+          /
+        </kbd>
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px]"
+          style={{
+            background:
+              "linear-gradient(90deg, #ff8f1f 0 25%, #f6b52a 25% 50%, #c8401c 50% 75%, #ff2f7d 75% 100%)",
+          }}
+        />
+      </div>
       {shown && (
-        <ul id={id} role="listbox" className="absolute inset-x-0 top-full z-30 mt-2.5 overflow-hidden rounded-[14px] border border-info/25 bg-info-surface p-1.5 shadow-[0_24px_60px_rgb(0_0_0/0.3)]">
+        <ul
+          id={id}
+          role="listbox"
+          className="absolute inset-x-0 top-full z-30 mt-2.5 overflow-hidden rounded-[14px] border border-info/25 bg-info-surface p-1.5 shadow-[0_24px_60px_rgb(0_0_0/0.3)]"
+        >
           {loadedFor !== q.trim() ? (
-            <li className="px-4 py-3 text-sm text-muted-foreground">{t("loading")}</li>
+            <li className="px-4 py-3 text-sm text-muted-foreground">
+              {t("loading")}
+            </li>
           ) : hits.length === 0 ? (
-            <li className="px-4 py-3 text-sm text-muted-foreground">{t("empty")}</li>
+            <li className="px-4 py-3 text-sm text-muted-foreground">
+              {t("empty")}
+            </li>
           ) : (
             hits.map((h, i) => {
               const g = GAME_MARK[h.game];
               return (
-                <li key={h.href} id={`${id}-${i}`} role="option" aria-selected={i === active}>
+                <li
+                  key={h.href}
+                  id={`${id}-${i}`}
+                  role="option"
+                  aria-selected={i === active}
+                >
                   <a
                     href={h.href}
                     onMouseEnter={() => setActive(i)}
-                    className={cn("flex items-center gap-3.5 rounded-[10px] px-3 py-2.5", i === active && "bg-info/15 shadow-[inset_3px_0_0_var(--info)]")}
+                    className={cn(
+                      "flex items-center gap-3.5 rounded-[10px] px-3 py-2.5",
+                      i === active &&
+                        "bg-info/15 shadow-[inset_3px_0_0_var(--info)]",
+                    )}
                   >
-                    <span title={g.name} className={cn("grid size-9 shrink-0 place-items-center rounded-[9px] text-[11px] font-extrabold", g.color)}>
+                    <span
+                      title={g.name}
+                      className={cn(
+                        "grid size-9 shrink-0 place-items-center rounded-[9px] text-[11px] font-extrabold",
+                        g.color,
+                      )}
+                    >
                       {g.short}
                     </span>
                     <span className="min-w-0 flex-1 truncate">
                       {h.name}
-                      {h.detail && <small className="ml-1.5 text-[13px] text-muted-foreground">{h.detail}</small>}
+                      {h.detail && (
+                        <small className="ml-1.5 text-[13px] text-muted-foreground">
+                          {h.detail}
+                        </small>
+                      )}
                     </span>
-                    <span className="hidden text-[13px] text-info-text sm:inline">{g.name}</span>
+                    <span className="hidden text-[13px] text-info-text sm:inline">
+                      {g.name}
+                    </span>
                   </a>
                 </li>
               );
