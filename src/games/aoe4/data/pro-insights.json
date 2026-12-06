@@ -122,6 +122,26 @@
    "patch": "décembre 2026 (patch 17.x)"
   },
   {
+   "id": "n2xZbQMv1UI",
+   "url": "https://www.youtube.com/watch?v=n2xZbQMv1UI",
+   "title": "Ranking All 25 Civilizations In AoE4 (December 2026)",
+   "channel": "Valdy",
+   "durationSec": 2373,
+   "language": "en",
+   "transcript": "sous-titres automatiques YouTube (noms d'unités parfois mal transcrits)",
+   "patch": "décembre 2026 (patch 17.x)"
+  },
+  {
+   "id": "jbCRyv9DJvo",
+   "url": "https://www.youtube.com/watch?v=jbCRyv9DJvo",
+   "title": "Vikings & Scots Just Got Nerfed. Are They Still Worth Playing?",
+   "channel": "Valdy",
+   "durationSec": 2948,
+   "language": "en",
+   "transcript": "sous-titres automatiques YouTube (noms d'unités parfois mal transcrits)",
+   "patch": "patch de la saison 15 (notes commentées ; valeurs peut-être modifiées depuis)"
+  },
+  {
    "id": "MjwL5w5ZG6A",
    "url": "https://www.youtube.com/watch?v=MjwL5w5ZG6A",
    "title": "How to Play Rus Like a Pro - AOE4 Masterclass",
@@ -300,6 +320,56 @@
    "language": "en",
    "transcript": "sous-titres automatiques YouTube (noms d'unités parfois mal transcrits ; « gremlins » = levée de milice rus)",
    "patch": "fin 2026 (patch 17.x)"
+  },
+  {
+   "id": "5Ufr3elmRGo",
+   "url": "https://www.youtube.com/watch?v=5Ufr3elmRGo",
+   "title": "Beasty's Answer To Vikings Is Absolutely FILTHY",
+   "channel": "Aussie Drongo",
+   "durationSec": 2325,
+   "language": "en",
+   "transcript": "sous-titres automatiques YouTube (noms d'unités parfois mal transcrits)",
+   "patch": "décembre 2026 (patch 17.x)"
+  },
+  {
+   "id": "SA9XXJs1G18",
+   "url": "https://www.youtube.com/watch?v=SA9XXJs1G18",
+   "title": "He Left A Hole In His Wall... On Purpose?",
+   "channel": "Aussie Drongo",
+   "durationSec": 2233,
+   "language": "en",
+   "transcript": "sous-titres automatiques YouTube (noms d'unités parfois mal transcrits)",
+   "patch": "décembre 2026 (patch 17.x)"
+  },
+  {
+   "id": "5td3Pjo1Upg",
+   "url": "https://www.youtube.com/watch?v=5td3Pjo1Upg",
+   "title": "We Need To Talk About The Scottish Fast Castle",
+   "channel": "Aussie Drongo",
+   "durationSec": 2234,
+   "language": "en",
+   "transcript": "sous-titres automatiques YouTube (noms d'unités parfois mal transcrits)",
+   "patch": "décembre 2026 (patch 17.x)"
+  },
+  {
+   "id": "G37HzwmN-Gc",
+   "url": "https://www.youtube.com/watch?v=G37HzwmN-Gc",
+   "title": "The Scots Just Met England's Final Boss",
+   "channel": "Aussie Drongo",
+   "durationSec": 1974,
+   "language": "en",
+   "transcript": "sous-titres automatiques YouTube (noms d'unités parfois mal transcrits)",
+   "patch": "sortie des Écossais et des Vikings (saison 15 ; valeurs peut-être modifiées depuis)"
+  },
+  {
+   "id": "02N_AtHUIog",
+   "url": "https://www.youtube.com/watch?v=02N_AtHUIog",
+   "title": "Never Fight Vikings Next To A Forest",
+   "channel": "Aussie Drongo",
+   "durationSec": 2235,
+   "language": "en",
+   "transcript": "sous-titres automatiques YouTube (noms d'unités parfois mal transcrits)",
+   "patch": "sortie des Écossais et des Vikings (saison 15 ; valeurs peut-être modifiées depuis)"
   }
  ],
  "insights": [
@@ -11876,6 +11946,674 @@
    "en": "Against Rus (very flexible): read their strategy, then counter it. Beware the spike around 14 minutes: militia, handers and Abbey of the Trinity warrior monks. Snipe the warrior monks; Dark Age spearmen on hunting cabins and stone to stop the second TC."
   },
   {
+   "id": "n2xZbQMv1UI-001",
+   "video": "n2xZbQMv1UI",
+   "ts": "0:16",
+   "t": 16,
+   "link": "https://www.youtube.com/watch?v=n2xZbQMv1UI&t=16s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "tierlist"
+   ],
+   "civs": [
+    "chinese",
+    "zhu_xis_legacy",
+    "byzantines"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Tier list de Valdy (déc. 2026, terre type Arabia, haut niveau) — S : Chinois, Zhu Xi, Byzantins. Les Chinois sont les meilleurs au haut niveau mais durs à jouer (taux de victoire bas en Or à Diamant) : pro-scouting et agression jusqu'aux timings de Château.",
+   "en": "Valdy's tier list (Dec 2026, Arabia-style land, high level) — S: Chinese, Zhu Xi, Byzantines. Chinese are the best at high level but hard to play (low win rates from Gold to Diamond): pro-scouting and aggression into Castle timings."
+  },
+  {
+   "id": "n2xZbQMv1UI-002",
+   "video": "n2xZbQMv1UI",
+   "ts": "1:30",
+   "t": 90,
+   "link": "https://www.youtube.com/watch?v=n2xZbQMv1UI&t=90s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "tierlist",
+    "civ"
+   ],
+   "civs": [
+    "zhu_xis_legacy"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Zhu Xi est surpuissant et simple (spam d'unités). Pour le battre, survivre au Féodal : au-delà, la plupart des joueurs Zhu Xi ne savent pas jouer la civ.",
+   "en": "Zhu Xi is overpowered and simple (unit spam). To beat it, survive Feudal: beyond that, most Zhu Xi players don't know how to play the civ."
+  },
+  {
+   "id": "n2xZbQMv1UI-003",
+   "video": "n2xZbQMv1UI",
+   "ts": "3:36",
+   "t": 216,
+   "link": "https://www.youtube.com/watch?v=n2xZbQMv1UI&t=216s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "tierlist",
+    "civ"
+   ],
+   "civs": [
+    "byzantines"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Byzantins : faibles taux de victoire jusqu'à Conquérant mais excellents au haut niveau, sur terre comme sur hybride. Linéaires et prévisibles, ils récompensent énormément la bonne défense : la civ idéale pour apprendre à défendre.",
+   "en": "Byzantines: low win rates up to Conqueror but excellent at high level, on land and hybrid. Linear and predictable, they reward good defense hugely: the ideal civ to learn defending."
+  },
+  {
+   "id": "n2xZbQMv1UI-004",
+   "video": "n2xZbQMv1UI",
+   "ts": "5:09",
+   "t": 309,
+   "link": "https://www.youtube.com/watch?v=n2xZbQMv1UI&t=309s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "tierlist",
+    "civ"
+   ],
+   "civs": [
+    "ottomans"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Ottomans en C : affaiblis après une année au sommet. Restent parmi les meilleures fins de partie (écoles militaires, Sipahi, janissaires, soigneurs, grandes bombardes), mais la transition vers la fin de partie est difficile.",
+   "en": "Ottomans in C: weakened after a year at the top. Still among the best late games (military schools, Sipahi, janissaries, healers, great bombards), but the transition to late game is hard."
+  },
+  {
+   "id": "n2xZbQMv1UI-005",
+   "video": "n2xZbQMv1UI",
+   "ts": "6:36",
+   "t": 396,
+   "link": "https://www.youtube.com/watch?v=n2xZbQMv1UI&t=396s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "tierlist",
+    "matchup"
+   ],
+   "civs": [
+    "delhi_sultanate"
+   ],
+   "vs": [
+    "rus",
+    "malians",
+    "macedonian_dynasty",
+    "french",
+    "golden_horde",
+    "byzantines",
+    "zhu_xis_legacy",
+    "chinese"
+   ],
+   "map": null,
+   "fr": "Delhi en D : correct contre Rus et Maliens, mais très dur contre Macédoniens, Français, Horde d'or, Byzantins, Zhu Xi et Chinois. Démarrage trop lent ; avec Tower of Victory le Château est difficile sans beaucoup d'or, et les civs à unités gratuites (Vikings, Écossais) gênent les sites sacrés.",
+   "en": "Delhi in D: fine vs Rus and Malians, but very hard vs Macedonians, French, Golden Horde, Byzantines, Zhu Xi and Chinese. Too slow to start; with Tower of Victory, Castle is hard without lots of gold, and free-unit civs (Vikings, Scots) contest sacred sites."
+  },
+  {
+   "id": "n2xZbQMv1UI-006",
+   "video": "n2xZbQMv1UI",
+   "ts": "8:16",
+   "t": 496,
+   "link": "https://www.youtube.com/watch?v=n2xZbQMv1UI&t=496s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "tierlist",
+    "map"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Abbassides en D : très forts en 2-3 TC sur cartes fermées (Hill and Dale, Lipany), faibles sur cartes ouvertes contre Chinois, Zhu Xi et Byzantins. Un style 1 TC peut marcher sur les cartes lourdes.",
+   "en": "Abbasid in D: very strong with 2-3 TC on closed maps (Hill and Dale, Lipany), weak on open maps vs Chinese, Zhu Xi and Byzantines. A 1 TC style can work on heavy maps."
+  },
+  {
+   "id": "n2xZbQMv1UI-007",
+   "video": "n2xZbQMv1UI",
+   "ts": "9:04",
+   "t": 544,
+   "link": "https://www.youtube.com/watch?v=n2xZbQMv1UI&t=544s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "tierlist",
+    "civ"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "HRE en B : peut-être le meilleur début de partie (taux de récolte), mais souffre au Château et à l'Impérial sans avoir fait de dégâts. Le Burgrave + hommes d'armes marche surtout en un-deux après des dégâts au Féodal.",
+   "en": "HRE in B: maybe the best early game (gather rates), but struggles in Castle and Imperial without prior damage. Burgrave + men-at-arms mostly works as a one-two after Feudal damage."
+  },
+  {
+   "id": "n2xZbQMv1UI-008",
+   "video": "n2xZbQMv1UI",
+   "ts": "10:22",
+   "t": 622,
+   "link": "https://www.youtube.com/watch?v=n2xZbQMv1UI&t=622s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "tierlist",
+    "counter"
+   ],
+   "civs": [
+    "knights_templar"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Templiers en B : vulnérables tôt (moins de villageois, 2 TC) — camper leurs bois les fait beaucoup souffrir. En fin de partie, 1 000 à 2 000 d'or par minute avec pèlerins et forteresses : très dur à battre.",
+   "en": "Templars in B: vulnerable early (fewer villagers, 2 TC) — camping their woodlines hurts them a lot. Late game, 1,000-2,000 gold per minute from pilgrims and fortresses: very hard to beat."
+  },
+  {
+   "id": "n2xZbQMv1UI-009",
+   "video": "n2xZbQMv1UI",
+   "ts": "11:49",
+   "t": 709,
+   "link": "https://www.youtube.com/watch?v=n2xZbQMv1UI&t=709s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "tierlist",
+    "map"
+   ],
+   "civs": [
+    "mongols"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Mongols en E sur terre : il faut énormément de tempo et de dégâts tôt, l'éco est faible et la civ n'a pas de murs. Très forts avec un port. Le timing chevaliers + archers avec Kurultai donne des dégâts d'Impérial.",
+   "en": "Mongols in E on land: they need huge early tempo and damage, the eco is weak and the civ has no walls. Very strong with a dock. The knight + archer Kurultai timing gives Imperial-level damage."
+  },
+  {
+   "id": "n2xZbQMv1UI-010",
+   "video": "n2xZbQMv1UI",
+   "ts": "13:38",
+   "t": 818,
+   "link": "https://www.youtube.com/watch?v=n2xZbQMv1UI&t=818s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "tierlist",
+    "timing"
+   ],
+   "civs": [
+    "golden_horde"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Horde d'or en B : moyenne en début et milieu de partie, puis énorme à la fin du Château (triple production, améliorations uniques, unités gratuites). Ne pas la laisser atteindre ce stade même avec le contrôle de la carte.",
+   "en": "Golden Horde in B: average early and mid game, then huge from late Castle (triple production, unique upgrades, free units). Don't let it reach that stage even with map control."
+  },
+  {
+   "id": "n2xZbQMv1UI-011",
+   "video": "n2xZbQMv1UI",
+   "ts": "15:16",
+   "t": 916,
+   "link": "https://www.youtube.com/watch?v=n2xZbQMv1UI&t=916s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "tierlist",
+    "counter"
+   ],
+   "civs": [
+    "vikings"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Vikings : tier à part, la meilleure civ en bas et moyen niveau (villageois gratuits et automatiques, pas d'inactivité). Leur faiblesse : les améliorations d'armure lentes, des archers améliorés au Féodal ou Château trouvent un timing.",
+   "en": "Vikings: a tier of their own, the best civ at low and mid level (free automatic villagers, no idle time). Their weakness: slow armor upgrades, upgraded Feudal or Castle archers find a timing."
+  },
+  {
+   "id": "n2xZbQMv1UI-012",
+   "video": "n2xZbQMv1UI",
+   "ts": "18:35",
+   "t": 1115,
+   "link": "https://www.youtube.com/watch?v=n2xZbQMv1UI&t=1115s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "tierlist",
+    "timing"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Rus en A : 2 TC et archers, puis Abbey of the Trinity (bonus de dégâts comme le Kurultai). Vers 14 min : Saint's Blessing, 21 miliciens (7 couleuvriniers, 14 hallebardiers), archers + lanciers et un peu de chevaliers : timing très fort.",
+   "en": "Rus in A: 2 TC and archers, then Abbey of the Trinity (damage buff like Kurultai). Around 14 min: Saint's Blessing, 21 militia (7 handcannons, 14 halberdiers), archers + spears and some knights: a very strong timing."
+  },
+  {
+   "id": "n2xZbQMv1UI-013",
+   "video": "n2xZbQMv1UI",
+   "ts": "20:39",
+   "t": 1239,
+   "link": "https://www.youtube.com/watch?v=n2xZbQMv1UI&t=1239s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "tierlist",
+    "counter"
+   ],
+   "civs": [
+    "macedonian_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Macédoniens en B : forts en 1 TC contre HRE, Delhi, Mongols ; plus durs contre Chinois, Zhu Xi, Rus, Byzantins (ouverture moulin). Jouer des archers (+2 au Féodal, +4 au Château). Contre eux : ne pas rester longtemps dans un âge, des archers +2 au Féodal battent leurs unités du Château avant leurs améliorations.",
+   "en": "Macedonians in B: strong on 1 TC vs HRE, Delhi, Mongols; harder vs Chinese, Zhu Xi, Rus, Byzantines (mill opener). Play archers (+2 in Feudal, +4 in Castle). Against them: don't stay long in one age, +2 Feudal archers beat their Castle units before their upgrades."
+  },
+  {
+   "id": "n2xZbQMv1UI-014",
+   "video": "n2xZbQMv1UI",
+   "ts": "22:20",
+   "t": 1340,
+   "link": "https://www.youtube.com/watch?v=n2xZbQMv1UI&t=1340s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "tierlist",
+    "composition"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Français en A : chevaliers + archers à chaque âge, presque toujours. La Chamber of Commerce (commerce) est aussi viable maintenant.",
+   "en": "French in A: knights + archers in every age, almost always. The Chamber of Commerce (trade) is also viable now."
+  },
+  {
+   "id": "n2xZbQMv1UI-015",
+   "video": "n2xZbQMv1UI",
+   "ts": "23:34",
+   "t": 1414,
+   "link": "https://www.youtube.com/watch?v=n2xZbQMv1UI&t=1414s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "tierlist",
+    "composition"
+   ],
+   "civs": [
+    "house_of_lancaster"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Lancastre en A, trop facile : un donjon-monument à chaque âge. Plan : rush lanciers, 2 TC, Château, 3-4 casernes et Earl's Guards en masse. Contre eux, cibler les unités qui contrent et ne pas se battre sous leurs donjons.",
+   "en": "Lancaster in A, too easy: a keep landmark every age. Plan: spear rush, 2 TC, Castle, 3-4 barracks and mass Earl's Guards. Against them, focus the counter units and don't fight under their keeps."
+  },
+  {
+   "id": "n2xZbQMv1UI-016",
+   "video": "n2xZbQMv1UI",
+   "ts": "25:44",
+   "t": 1544,
+   "link": "https://www.youtube.com/watch?v=n2xZbQMv1UI&t=1544s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "tierlist",
+    "build"
+   ],
+   "civs": [
+    "malians"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Maliens en B, équilibrés : agression féodale (Donso, javelots), Château avec peu d'unités et boom de vaches, ou commerce + vaches, tout est viable.",
+   "en": "Malians in B, balanced: Feudal aggression (Donso, javelins), Castle with few units and cow boom, or trade + cows, all viable."
+  },
+  {
+   "id": "n2xZbQMv1UI-017",
+   "video": "n2xZbQMv1UI",
+   "ts": "26:46",
+   "t": 1606,
+   "link": "https://www.youtube.com/watch?v=n2xZbQMv1UI&t=1606s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "tierlist"
+   ],
+   "civs": [
+    "scots",
+    "ayyubids",
+    "sengoku_daimyo"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "En D : Écossais (trop dépendants des vaches et des Border Reavers, lents, peu explorés), Ayyoubides (faibles au Féodal, mansions affaiblies, raiders du désert durs à atteindre), Sengoku (trop lent et complexe pour la valeur obtenue).",
+   "en": "In D: Scots (too dependent on cattle and Border Reavers, slow, underexplored), Ayyubids (weak in Feudal, nerfed mansions, desert raiders hard to reach), Sengoku (too slow and complex for the value)."
+  },
+  {
+   "id": "n2xZbQMv1UI-018",
+   "video": "n2xZbQMv1UI",
+   "ts": "30:21",
+   "t": 1821,
+   "link": "https://www.youtube.com/watch?v=n2xZbQMv1UI&t=1821s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "tierlist",
+    "map"
+   ],
+   "civs": [
+    "jin_dynasty",
+    "english",
+    "french",
+    "japanese",
+    "order_of_the_dragon"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "En E/C : Jin (pas d'archers, arbalètes de lit qui ratent ; meilleurs sur hybride), Anglais (morts si on leur refuse le bois ; jouables sur carte fermée), Jeanne d'Arc (France au rabais, contrée par un jeu défensif aux arbalétriers), Japonais en C (transition d'archers trop lente), OOTD (bons en bas niveau).",
+   "en": "In E/C: Jin (no archers, missing bed crossbows; better on hybrid), English (dead if denied wood; playable on closed maps), Jeanne d'Arc (discount French, countered by defensive crossbow play), Japanese in C (archer transition too slow), OOTD (good at low level)."
+  },
+  {
+   "id": "n2xZbQMv1UI-019",
+   "video": "n2xZbQMv1UI",
+   "ts": "34:41",
+   "t": 2081,
+   "link": "https://www.youtube.com/watch?v=n2xZbQMv1UI&t=2081s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "tierlist",
+    "composition"
+   ],
+   "civs": [
+    "tughlaq_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Tughlaq : forts une fois installés. Meilleure compo à tous les âges : éléphants pillards + archers (500 PV, forte régénération). Comme les Templiers, faibles tôt, écrasants à l'Impérial s'ils ne sont pas contestés.",
+   "en": "Tughlaq: strong once set up. Best comp in every age: raider elephants + archers (500 HP, strong regeneration). Like Templars, weak early, crushing in Imperial if unchecked."
+  },
+  {
+   "id": "n2xZbQMv1UI-020",
+   "video": "n2xZbQMv1UI",
+   "ts": "34:09",
+   "t": 2049,
+   "link": "https://www.youtube.com/watch?v=n2xZbQMv1UI&t=2049s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "map"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Équilibrage AoE IV : les civs sont si différentes qu'elles sont imbattables ou perdantes selon la carte (Byzantins nuls sur carte d'eau, imbattables avec beaucoup de baies ; Mongols forts avec port). Choisir sa civ selon la carte.",
+   "en": "AoE IV balance: civs are so different they're unbeatable or losing depending on the map (Byzantines bad on water, unbeatable with lots of berries; Mongols strong with a dock). Pick your civ by map."
+  },
+  {
+   "id": "jbCRyv9DJvo-001",
+   "video": "jbCRyv9DJvo",
+   "ts": "3:51",
+   "t": 231,
+   "link": "https://www.youtube.com/watch?v=jbCRyv9DJvo&t=231s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "patch",
+    "map"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Patch saison 15 : moutons répartis autour de chaque base sur toutes les cartes, plus de loups errants (remplacés par des tanières qui donnent de l'or : on peut sauter la forge et prendre ses +1 avec cet or).",
+   "en": "Season 15 patch: sheep spread around each base on all maps, no more roaming wolves (replaced by dens that give gold: you can skip the blacksmith and fund your +1s with it)."
+  },
+  {
+   "id": "jbCRyv9DJvo-002",
+   "video": "jbCRyv9DJvo",
+   "ts": "9:11",
+   "t": 551,
+   "link": "https://www.youtube.com/watch?v=jbCRyv9DJvo&t=551s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "patch",
+    "economy"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Patch : les cerfs portés pourrissent moins vite (bon pour le pro-scouting) ; les projectiles des navires à flèches sont 15 % plus rapides (ils touchent mieux les brûlots).",
+   "en": "Patch: carried deer decay slower (good for pro-scouting); arrow ship projectiles are 15% faster (they hit demo ships better)."
+  },
+  {
+   "id": "jbCRyv9DJvo-003",
+   "video": "jbCRyv9DJvo",
+   "ts": "11:38",
+   "t": 698,
+   "link": "https://www.youtube.com/watch?v=jbCRyv9DJvo&t=698s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "patch",
+    "build"
+   ],
+   "civs": [
+    "byzantines"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Byzantins : 200 bois au départ (contre 150). L'ouverture moulin + pierre devient fluide, et la méta byzantine devrait passer au moulin quasiment à chaque partie (vignoble si cerfs en base ou fermes tôt).",
+   "en": "Byzantines: 200 starting wood (was 150). The mill + stone opener becomes smooth, and the Byzantine meta should go mill almost every game (vineyard with deer in base or early farms)."
+  },
+  {
+   "id": "jbCRyv9DJvo-004",
+   "video": "jbCRyv9DJvo",
+   "ts": "12:51",
+   "t": 771,
+   "link": "https://www.youtube.com/watch?v=jbCRyv9DJvo&t=771s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "patch",
+    "economy"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Chinois : les TC génèrent maintenant des taxes (un 2e TC sert de point de dépôt taxé). L'Imperial Academy est affaiblie (officiels plus chers, taxe de dépôt réduite de moitié), mais les taxes sur unités et technologies restent : prendre toutes les technologies pour le remboursement en or.",
+   "en": "Chinese: TCs now generate taxes (a second TC works as a taxed drop-off). The Imperial Academy is weaker (pricier officials, drop-off tax halved), but unit and tech taxes stay: get every tech for the gold rebate."
+  },
+  {
+   "id": "jbCRyv9DJvo-005",
+   "video": "jbCRyv9DJvo",
+   "ts": "15:58",
+   "t": 958,
+   "link": "https://www.youtube.com/watch?v=jbCRyv9DJvo&t=958s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "patch",
+    "build"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Anglais : le Council Hall réduit de 10 % le coût de toutes les unités du bâtiment, campement de chasse à +15 % : rush arcs longs relancé (homme d'armes ou éclaireur pour repousser, prendre les cerfs, arcs longs moins chers).",
+   "en": "English: the Council Hall cuts 10% off every unit from that building, hunting camp at +15%: longbow rush revived (man-at-arms or scout to push, take the deer, cheaper longbows)."
+  },
+  {
+   "id": "jbCRyv9DJvo-006",
+   "video": "jbCRyv9DJvo",
+   "ts": "18:16",
+   "t": 1096,
+   "link": "https://www.youtube.com/watch?v=jbCRyv9DJvo&t=1096s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "patch",
+    "counter"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Français et Jeanne d'Arc : les bonus du Red Palace aux donjons et TC s'arrêtent quand il est détruit. Contre leur Impérial rapide, détruire le Red Palace puis raider son éco.",
+   "en": "French and Jeanne d'Arc: Red Palace bonuses to keeps and TCs stop when it's destroyed. Against their fast Imperial, destroy the Red Palace then raid the eco."
+  },
+  {
+   "id": "jbCRyv9DJvo-007",
+   "video": "jbCRyv9DJvo",
+   "ts": "19:08",
+   "t": 1148,
+   "link": "https://www.youtube.com/watch?v=jbCRyv9DJvo&t=1148s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "patch",
+    "defense"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "HRE : nouvelle technologie de caserne (Forlorn Hope, +25 % de zone aux Landsknechte) et Inspired Warriors appliqué par chapelles et monastères : en défense sous tes tours, l'HRE devient presque imprenable.",
+   "en": "HRE: new barracks tech (Forlorn Hope, +25% area for Landsknechte) and Inspired Warriors applied by chapels and monasteries: defending under your towers, HRE becomes almost impregnable."
+  },
+  {
+   "id": "jbCRyv9DJvo-008",
+   "video": "jbCRyv9DJvo",
+   "ts": "21:42",
+   "t": 1302,
+   "link": "https://www.youtube.com/watch?v=jbCRyv9DJvo&t=1302s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "patch",
+    "economy"
+   ],
+   "civs": [
+    "jin_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Jin : prairies et écuries de guerre gratuites et placées librement, mais villageois montés plus chers (70 nourriture, 50 or) et plus d'émissaire gratuit au Dragon Pavilion.",
+   "en": "Jin: grasslands and war stables free and placeable anywhere, but mounted villagers cost more (70 food, 50 gold) and no more free emissary from the Dragon Pavilion."
+  },
+  {
+   "id": "jbCRyv9DJvo-009",
+   "video": "jbCRyv9DJvo",
+   "ts": "26:37",
+   "t": 1597,
+   "link": "https://www.youtube.com/watch?v=jbCRyv9DJvo&t=1597s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "patch",
+    "composition"
+   ],
+   "civs": [
+    "mongols"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Mongols : l'amélioration Steppe Lancers passe au Féodal (plus de soins par attaque, attaque plus rapide) : les Keshiks battront mieux les chevaliers normaux et récupèrent leurs PV en brûlant des bâtiments.",
+   "en": "Mongols: the Steppe Lancers upgrade moves to Feudal (more healing per attack, faster attack): Keshiks will beat regular knights better and heal back by torching buildings."
+  },
+  {
+   "id": "jbCRyv9DJvo-010",
+   "video": "jbCRyv9DJvo",
+   "ts": "28:38",
+   "t": 1718,
+   "link": "https://www.youtube.com/watch?v=jbCRyv9DJvo&t=1718s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "patch",
+    "economy"
+   ],
+   "civs": [
+    "ottomans"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Ottomans : écoles militaires à 72 ressources/min (65 avant), mehter moins cher, et ses tambours accélèrent toutes les unités autour, sans formation.",
+   "en": "Ottomans: military schools at 72 resources/min (was 65), cheaper mehter, and its drums now speed up all nearby units, no formation needed."
+  },
+  {
+   "id": "jbCRyv9DJvo-011",
+   "video": "jbCRyv9DJvo",
+   "ts": "30:42",
+   "t": 1842,
+   "link": "https://www.youtube.com/watch?v=jbCRyv9DJvo&t=1842s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "patch",
+    "counter"
+   ],
+   "civs": [
+    "scots"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Écossais : 10 Border Reavers au lieu de 12, armure à distance réduite au Château : des archers avec +1 attaque au Féodal les blessent enfin. Bétail moins cher et Fermtouns plus forts.",
+   "en": "Scots: 10 Border Reavers instead of 12, lower ranged armor in Castle: archers with +1 attack in Feudal finally hurt them. Cheaper cattle and stronger Fermtouns."
+  },
+  {
+   "id": "jbCRyv9DJvo-012",
+   "video": "jbCRyv9DJvo",
+   "ts": "35:11",
+   "t": 2111,
+   "link": "https://www.youtube.com/watch?v=jbCRyv9DJvo&t=2111s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "patch",
+    "composition"
+   ],
+   "civs": [
+    "tughlaq_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Tughlaq : éléphants pillards moins solides et moins puissants, éléphants soigneurs moins chers, forts moins chers : la compo unique éléphants pillards + archers perd de sa force.",
+   "en": "Tughlaq: raider elephants have less HP and damage, cheaper healer elephants, cheaper forts: the one-note raider elephant + archer comp loses strength."
+  },
+  {
+   "id": "jbCRyv9DJvo-013",
+   "video": "jbCRyv9DJvo",
+   "ts": "38:02",
+   "t": 2282,
+   "link": "https://www.youtube.com/watch?v=jbCRyv9DJvo&t=2282s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "patch",
+    "build"
+   ],
+   "civs": [
+    "vikings"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Vikings : 3 moutons au départ, Bondi plus chers, hommes d'armes du Féodal à 3 d'armure de mêlée. Le rush 2 lanciers puis 2e TC reste possible.",
+   "en": "Vikings: 3 starting sheep, pricier Bondi, Feudal men-at-arms at 3 melee armor. The 2-spear rush into second TC is still possible."
+  },
+  {
    "id": "MjwL5w5ZG6A-001",
    "video": "MjwL5w5ZG6A",
    "ts": "0:26",
@@ -21381,6 +22119,1175 @@
    "map": null,
    "fr": "Avec une bonne pression, prendre les améliorations militaires avant les améliorations éco.",
    "en": "With good pressure, get military upgrades before eco upgrades."
+  },
+  {
+   "id": "5Ufr3elmRGo-001",
+   "video": "5Ufr3elmRGo",
+   "ts": "2:38",
+   "t": 158,
+   "link": "https://www.youtube.com/watch?v=5Ufr3elmRGo&t=158s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "economy"
+   ],
+   "civs": [
+    "vikings"
+   ],
+   "vs": [],
+   "map": "Dry Arabia",
+   "fr": "Ouverture viking classique : deux Bondi sortent tôt et vont gêner l'adversaire (ici sur son camp de mine), puis les villageois passent sur la pierre pour le Borgund/2e TC au Féodal.",
+   "en": "Classic Viking opening: two Bondi come out early to harass (here on the mining camp), then villagers move onto stone for the second TC in Feudal."
+  },
+  {
+   "id": "5Ufr3elmRGo-002",
+   "video": "5Ufr3elmRGo",
+   "ts": "4:04",
+   "t": 244,
+   "link": "https://www.youtube.com/watch?v=5Ufr3elmRGo&t=244s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "raid",
+    "timing"
+   ],
+   "civs": [
+    "macedonian_dynasty"
+   ],
+   "vs": [
+    "vikings"
+   ],
+   "map": "Dry Arabia",
+   "fr": "Beasty (Macédoniens) sort deux cavaliers dès le Féodal pour gêner la construction du 2e TC viking : le simple fait d'être là fait paniquer l'adversaire, qui envoie beaucoup de villageois construire.",
+   "en": "Beasty (Macedonians) makes two horsemen right in Feudal to contest the Viking second TC: just being there throws the opponent off, who pulls many villagers to build it."
+  },
+  {
+   "id": "5Ufr3elmRGo-003",
+   "video": "5Ufr3elmRGo",
+   "ts": "6:47",
+   "t": 407,
+   "link": "https://www.youtube.com/watch?v=5Ufr3elmRGo&t=407s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "raid",
+    "economy"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Retarder un TC d'environ une minute, c'est environ trois villageois perdus pour toute la partie : la courbe de villageois reste décalée (97 au lieu de 100, 32 au lieu de 35). Un raid qui retarde vaut un raid qui tue.",
+   "en": "Delaying a TC by about a minute is about three villagers lost for the whole game: the villager curve stays behind (97 instead of 100, 32 instead of 35). A raid that delays is worth a raid that kills."
+  },
+  {
+   "id": "5Ufr3elmRGo-004",
+   "video": "5Ufr3elmRGo",
+   "ts": "7:27",
+   "t": 447,
+   "link": "https://www.youtube.com/watch?v=5Ufr3elmRGo&t=447s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "defense",
+    "upgrades"
+   ],
+   "civs": [
+    "macedonian_dynasty"
+   ],
+   "vs": [
+    "vikings"
+   ],
+   "map": null,
+   "fr": "Beasty lance Textiles (villageois plus résistants) sans villageois en file : il anticipe l'arrivée des Bondi. Quand le raid tombe, il garde tous ses villageois en vie et renvoie les blessés au fond.",
+   "en": "Beasty researches Textiles with no villager queued: he anticipates the Bondi raid. When it lands, he keeps every villager alive and sends the wounded ones to the back."
+  },
+  {
+   "id": "5Ufr3elmRGo-005",
+   "video": "5Ufr3elmRGo",
+   "ts": "7:36",
+   "t": 456,
+   "link": "https://www.youtube.com/watch?v=5Ufr3elmRGo&t=456s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "economy"
+   ],
+   "civs": [
+    "vikings"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Les Vikings produisent leurs villageois automatiquement, contrairement aux autres civs : un TC viking ne reste jamais à l'arrêt.",
+   "en": "Vikings train villagers automatically, unlike every other civ: a Viking TC never idles."
+  },
+  {
+   "id": "5Ufr3elmRGo-006",
+   "video": "5Ufr3elmRGo",
+   "ts": "11:45",
+   "t": 705,
+   "link": "https://www.youtube.com/watch?v=5Ufr3elmRGo&t=705s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "economy",
+    "raid"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Pour chasser un sanglier près de la base adverse, le tirer hors de portée du TC et du monument avant de le tuer : laissé là, il devient de la nourriture sûre pour l'adversaire.",
+   "en": "To hunt a boar near the enemy base, lure it out of range of the TC and landmark before killing it: left there, it becomes safe food for the opponent."
+  },
+  {
+   "id": "5Ufr3elmRGo-007",
+   "video": "5Ufr3elmRGo",
+   "ts": "13:14",
+   "t": 794,
+   "link": "https://www.youtube.com/watch?v=5Ufr3elmRGo&t=794s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "timing",
+    "composition",
+    "upgrades"
+   ],
+   "civs": [
+    "macedonian_dynasty"
+   ],
+   "vs": [
+    "vikings"
+   ],
+   "map": null,
+   "fr": "Plan de Beasty contre Vikings : Impérial rapide (vers 13 min) avec l'école palatine, cataphractes d'élite sans pousser les améliorations d'armure (on peut en prendre 1 à 3, pas plus), tout l'or converti en argent.",
+   "en": "Beasty's plan vs Vikings: fast Imperial (around 13 min) with the Palatine school, elite cataphracts without pushing armor upgrades (take 1 to 3, no more), all gold turned into silver."
+  },
+  {
+   "id": "5Ufr3elmRGo-008",
+   "video": "5Ufr3elmRGo",
+   "ts": "16:49",
+   "t": 1009,
+   "link": "https://www.youtube.com/watch?v=5Ufr3elmRGo&t=1009s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "composition",
+    "counter"
+   ],
+   "civs": [
+    "macedonian_dynasty"
+   ],
+   "vs": [
+    "vikings"
+   ],
+   "map": null,
+   "fr": "Les balistes (springalds) avec dégâts de feu sont la réponse de Beasty à l'infanterie viking (Bondi, Berserkers) : gros bonus contre l'infanterie de mêlée plus le feu au sol. Les arbalétriers, eux, n'ont rien d'armé à viser.",
+   "en": "Springalds with fire damage are Beasty's answer to Viking infantry (Bondi, Berserkers): a big bonus vs melee infantry plus ground fire. Crossbows, on the other hand, have nothing armored to shoot at."
+  },
+  {
+   "id": "5Ufr3elmRGo-009",
+   "video": "5Ufr3elmRGo",
+   "ts": "17:55",
+   "t": 1075,
+   "link": "https://www.youtube.com/watch?v=5Ufr3elmRGo&t=1075s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "siege",
+    "composition"
+   ],
+   "civs": [
+    "vikings"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Les Berserkers vikings détruisent les bâtiments à la torche très vite (portée de torche augmentée) : un TC ou un donjon tombe avant que l'adversaire ait le temps de réagir.",
+   "en": "Viking Berserkers torch buildings down very fast (extra torch range): a TC or keep falls before the opponent can respond."
+  },
+  {
+   "id": "5Ufr3elmRGo-010",
+   "video": "5Ufr3elmRGo",
+   "ts": "20:43",
+   "t": 1243,
+   "link": "https://www.youtube.com/watch?v=5Ufr3elmRGo&t=1243s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "economy",
+    "build"
+   ],
+   "civs": [
+    "vikings"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Vikings : préparer l'emplacement des long houses autour de la cathédrale (Kongsgard) dès le début, comme le Français prépare ses écuries pour son donjon de Féodal ; ici le joueur ne l'a pas fait et perd une partie du bonus.",
+   "en": "Vikings: plan the longhouse layout around the cathedral (Kongsgard) from the start, like the French lay out stables for their Feudal keep; here the player didn't and loses part of the bonus."
+  },
+  {
+   "id": "5Ufr3elmRGo-011",
+   "video": "5Ufr3elmRGo",
+   "ts": "27:18",
+   "t": 1638,
+   "link": "https://www.youtube.com/watch?v=5Ufr3elmRGo&t=1638s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "defense",
+    "micro"
+   ],
+   "civs": [
+    "macedonian_dynasty"
+   ],
+   "vs": [
+    "vikings"
+   ],
+   "map": null,
+   "fr": "Le bon combat contre une armée viking géante : les laisser attaquer un seul point fortifié (donjon, mur) puis les faire fondre avec les balistes derrière. Beasty gagne ce combat sans jamais avoir attaqué en premier.",
+   "en": "The right fight vs a huge Viking army: let them attack a single fortified point (keep, wall), then melt them with springalds behind. Beasty wins that fight without ever attacking first."
+  },
+  {
+   "id": "5Ufr3elmRGo-012",
+   "video": "5Ufr3elmRGo",
+   "ts": "31:38",
+   "t": 1898,
+   "link": "https://www.youtube.com/watch?v=5Ufr3elmRGo&t=1898s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "defense",
+    "siege"
+   ],
+   "civs": [],
+   "vs": [
+    "vikings"
+   ],
+   "map": null,
+   "fr": "Idée de Drongo contre les Berserkers : des cases de murs avec les balistes dedans, avancées petit à petit. Le but n'est pas d'arrêter l'infanterie mais de la ralentir sous le feu.",
+   "en": "Drongo's idea vs Berserkers: wall boxes with springalds inside, moved forward bit by bit. The goal isn't to stop the infantry but to slow it under fire."
+  },
+  {
+   "id": "5Ufr3elmRGo-013",
+   "video": "5Ufr3elmRGo",
+   "ts": "33:03",
+   "t": 1983,
+   "link": "https://www.youtube.com/watch?v=5Ufr3elmRGo&t=1983s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "composition"
+   ],
+   "civs": [
+    "macedonian_dynasty"
+   ],
+   "vs": [
+    "vikings"
+   ],
+   "map": null,
+   "fr": "Beasty protège ses balistes avec beaucoup de cavalerie devant : elle écrante l'engin et force l'adversaire à faire des Bondi (anti-cav) plutôt que des Berserkers.",
+   "en": "Beasty screens his springalds with lots of cavalry in front: it shields the siege and forces the opponent into Bondi (anti-cav) rather than Berserkers."
+  },
+  {
+   "id": "SA9XXJs1G18-001",
+   "video": "SA9XXJs1G18",
+   "ts": "1:03",
+   "t": 63,
+   "link": "https://www.youtube.com/watch?v=SA9XXJs1G18&t=63s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "map",
+    "economy"
+   ],
+   "civs": [
+    "vikings"
+   ],
+   "vs": [
+    "english"
+   ],
+   "map": "Marshland",
+   "fr": "Sur Marshland, les baies sont partout : très bon pour les Vikings (nourriture facile, TC posé au milieu des baies sans moulin), sans intérêt pour l'Anglais qui préfère ses fermes bon marché.",
+   "en": "On Marshland there are berries everywhere: great for Vikings (easy food, TC placed among berries with no mill needed), useless for English who prefer their cheap farms."
+  },
+  {
+   "id": "SA9XXJs1G18-002",
+   "video": "SA9XXJs1G18",
+   "ts": "1:51",
+   "t": 111,
+   "link": "https://www.youtube.com/watch?v=SA9XXJs1G18&t=111s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "landmark"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Anglais : Drongo préfère le Council Hall à l'Abbaye des Rois. Le roi sorti tôt force au mieux un ou deux Bondi, alors que le Council Hall donne de la souplesse au Château (arbalétriers, longbows, combo avec la White Tower).",
+   "en": "English: Drongo prefers the Council Hall over the Abbey of Kings. An early king forces one or two Bondi at best, while the Council Hall gives Castle flexibility (crossbows, longbows, combo with the White Tower)."
+  },
+  {
+   "id": "SA9XXJs1G18-003",
+   "video": "SA9XXJs1G18",
+   "ts": "3:22",
+   "t": 202,
+   "link": "https://www.youtube.com/watch?v=SA9XXJs1G18&t=202s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "economy"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Anglais : 2 TC est plus sûr, 3 TC joue la tortue (fermes bon marché, transition facile). Dès qu'on voit l'adversaire viking aller sur la pierre, 3 TC devient presque obligatoire.",
+   "en": "English: 2 TC is safer, 3 TC plays turtle (cheap farms, easy transition). As soon as you see the Viking opponent on stone, 3 TC becomes almost mandatory."
+  },
+  {
+   "id": "SA9XXJs1G18-004",
+   "video": "SA9XXJs1G18",
+   "ts": "8:35",
+   "t": 515,
+   "link": "https://www.youtube.com/watch?v=SA9XXJs1G18&t=515s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "economy",
+    "timing"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Anglais en boom : on vise 14 à 16 fermes avant de passer Château ; un 2e TC adverse coûte cher et l'Anglais arrive au Château plus vite.",
+   "en": "Booming English: aim for 14 to 16 farms before going Castle; an opposing second TC is expensive and the English reaches Castle sooner."
+  },
+  {
+   "id": "SA9XXJs1G18-005",
+   "video": "SA9XXJs1G18",
+   "ts": "8:02",
+   "t": 482,
+   "link": "https://www.youtube.com/watch?v=SA9XXJs1G18&t=482s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "defense",
+    "build"
+   ],
+   "civs": [
+    "vikings"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Vikings 3 TC : murer les bords de la base en gardant la pierre à l'intérieur, et ne défendre que le front. Le mur coûte un peu plus mais protège les ressources clés.",
+   "en": "3 TC Vikings: wall the edges of the base while keeping the stone inside, and only defend the front. The wall costs a bit more but protects key resources."
+  },
+  {
+   "id": "SA9XXJs1G18-006",
+   "video": "SA9XXJs1G18",
+   "ts": "10:18",
+   "t": 618,
+   "link": "https://www.youtube.com/watch?v=SA9XXJs1G18&t=618s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "relics",
+    "map"
+   ],
+   "civs": [
+    "vikings"
+   ],
+   "vs": [],
+   "map": "Marshland",
+   "fr": "Coup de Green : 25 villageois posent le Voldemar Castle au milieu pour verrouiller le site sacré central, avec des moulins sur le poisson et des murs derrière.",
+   "en": "Green's play: 25 villagers drop the Voldemar Castle in the middle to lock down the central sacred site, with mills on the fish and walls behind."
+  },
+  {
+   "id": "SA9XXJs1G18-007",
+   "video": "SA9XXJs1G18",
+   "ts": "11:41",
+   "t": 701,
+   "link": "https://www.youtube.com/watch?v=SA9XXJs1G18&t=701s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "defense"
+   ],
+   "civs": [
+    "vikings"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Un trou laissé exprès dans le mur sert de piège : les cavaliers entrent, les Bondi les attendent et les tuent sans perte de villageois.",
+   "en": "A gap left in the wall on purpose works as a trap: the cavalry runs in, the Bondi are waiting and kill them with no villager loss."
+  },
+  {
+   "id": "SA9XXJs1G18-008",
+   "video": "SA9XXJs1G18",
+   "ts": "14:19",
+   "t": 859,
+   "link": "https://www.youtube.com/watch?v=SA9XXJs1G18&t=859s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "relics"
+   ],
+   "civs": [
+    "vikings"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Relique viking : la déplacer vers une position centrale avantageuse et poser le Sacred Grove dessus (+1 armure) plutôt que la ramener à la base.",
+   "en": "Viking relic: move it to a favorable central position and put the Sacred Grove on it (+1 armor) rather than bringing it home."
+  },
+  {
+   "id": "SA9XXJs1G18-009",
+   "video": "SA9XXJs1G18",
+   "ts": "15:42",
+   "t": 942,
+   "link": "https://www.youtube.com/watch?v=SA9XXJs1G18&t=942s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "timing",
+    "composition"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [
+    "vikings"
+   ],
+   "map": null,
+   "fr": "Anglais en Impérial rapide (avant 16 min) avec Wynguard Raiders et chevaliers d'élite, plus les enclos : la cavalerie fait des dégâts mais ne trouve pas où frapper dans une base viking bien murée.",
+   "en": "English fast Imperial (before 16 min) with Wynguard Raiders and elite knights, plus enclosures: the cavalry does damage but finds nowhere to hit in a well-walled Viking base."
+  },
+  {
+   "id": "SA9XXJs1G18-010",
+   "video": "SA9XXJs1G18",
+   "ts": "23:31",
+   "t": 1411,
+   "link": "https://www.youtube.com/watch?v=SA9XXJs1G18&t=1411s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "defense",
+    "composition"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [
+    "vikings"
+   ],
+   "map": null,
+   "fr": "Contre la horde de Herdmen vikings (28 d'attaque contre 14 pour un homme d'armes) : avancer avec des avant-postes (Network of Citadels, +30 % aux unités), hommes d'armes avec armor cladding, et compter sur les Wynguard Rangers et les couleuvriniers à main.",
+   "en": "Against the Viking Herdmen horde (28 attack vs 14 for a man-at-arms): push with outposts (Network of Citadels, +30% to units), men-at-arms with armor cladding, and rely on Wynguard Rangers and handcannoneers."
+  },
+  {
+   "id": "SA9XXJs1G18-011",
+   "video": "SA9XXJs1G18",
+   "ts": "26:00",
+   "t": 1560,
+   "link": "https://www.youtube.com/watch?v=SA9XXJs1G18&t=1560s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "production"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Beaucoup de casernes et 2 000 de nourriture en banque ne servent à rien si rien n'est en production : mettre les unités en file en continu.",
+   "en": "Lots of barracks and 2,000 food in the bank are worthless if nothing is in production: keep units queued constantly."
+  },
+  {
+   "id": "SA9XXJs1G18-012",
+   "video": "SA9XXJs1G18",
+   "ts": "29:38",
+   "t": 1778,
+   "link": "https://www.youtube.com/watch?v=SA9XXJs1G18&t=1778s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "economy",
+    "composition"
+   ],
+   "civs": [
+    "vikings"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Les Vikings ont 20 de population en plus (220) : leurs fins de partie sont très dures à jouer contre eux, comme une FFA contre quelqu'un qui a déjà un kill.",
+   "en": "Vikings get 20 extra population (220): their late games are very hard to play against, like an FFA vs someone who already has a kill."
+  },
+  {
+   "id": "SA9XXJs1G18-013",
+   "video": "SA9XXJs1G18",
+   "ts": "33:14",
+   "t": 1994,
+   "link": "https://www.youtube.com/watch?v=SA9XXJs1G18&t=1994s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "composition"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [
+    "vikings"
+   ],
+   "map": null,
+   "fr": "Bilan du combat : les Wynguard Rangers (9 de portée) ont fait plus de 100 kills, bien plus que les donjons. Contre les Vikings tardifs, ils sont la meilleure réponse anglaise ; les couleuvriniers se font manger par les archers vikings.",
+   "en": "Fight recap: the Wynguard Rangers (9 range) got over 100 kills, far more than the keeps. Against late Vikings they're the best English answer; handcannoneers get eaten by Viking archers."
+  },
+  {
+   "id": "5td3Pjo1Upg-001",
+   "video": "5td3Pjo1Upg",
+   "ts": "0:52",
+   "t": 52,
+   "link": "https://www.youtube.com/watch?v=5td3Pjo1Upg&t=52s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "raid"
+   ],
+   "civs": [
+    "house_of_lancaster"
+   ],
+   "vs": [
+    "scots"
+   ],
+   "map": "Dry Arabia",
+   "fr": "Contre les Écossais, une caserne tôt (lanciers en âge sombre) a du sens pour gêner les baies et le bétail. Mais c'est un pile ou face : si les baies sont sous le TC, le raid ne fait rien.",
+   "en": "Against Scots, an early barracks (Dark Age spearmen) makes sense to harass the berries and cattle. But it's a coin flip: if the berries sit under the TC, the raid does nothing."
+  },
+  {
+   "id": "5td3Pjo1Upg-002",
+   "video": "5td3Pjo1Upg",
+   "ts": "2:15",
+   "t": 135,
+   "link": "https://www.youtube.com/watch?v=5td3Pjo1Upg&t=135s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "raid",
+    "economy"
+   ],
+   "civs": [],
+   "vs": [
+    "scots"
+   ],
+   "map": null,
+   "fr": "Le vrai effet d'un lancier près des baies écossaises : ne pas forcément attaquer le bétail, mais rester dans la zone pour que l'Écossais arrête d'en produire (ici il s'arrête à 3). L'Écossais peut aussi poser l'abbaye sur les baies pour soigner son bétail.",
+   "en": "The real effect of a spearman near Scottish berries: not necessarily hitting the cattle, but standing in the zone so the Scot stops making them (here he stops at 3). The Scot can also put the abbey on the berries to heal his cattle."
+  },
+  {
+   "id": "5td3Pjo1Upg-003",
+   "video": "5td3Pjo1Upg",
+   "ts": "5:04",
+   "t": 304,
+   "link": "https://www.youtube.com/watch?v=5td3Pjo1Upg&t=304s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "economy"
+   ],
+   "civs": [
+    "scots"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Le Highland cattle coûte 100 et rapporte environ 30 ressources par minute : il est rentabilisé en 4 minutes environ. Comme il est plafonné, ne pas en faire coûte seulement la récolte manquée pendant le retard, pas une perte durable comme un villageois.",
+   "en": "Highland cattle cost 100 and bring about 30 resources a minute: paid back in about 4 minutes. Since they're capped, not making them only costs the harvest missed during the delay, not a permanent loss like a villager."
+  },
+  {
+   "id": "5td3Pjo1Upg-004",
+   "video": "5td3Pjo1Upg",
+   "ts": "6:14",
+   "t": 374,
+   "link": "https://www.youtube.com/watch?v=5td3Pjo1Upg&t=374s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "landmark",
+    "build"
+   ],
+   "civs": [
+    "scots"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Château rapide écossais vu en Conquérant 3 : Tower of Skye (tour, stealth forest, +15 % de dégâts à l'infanterie en forêt) plutôt que Snowdon Gate ; puis rush vers le Mustering Hall pour appeler les Border Reavers.",
+   "en": "Scottish fast Castle seen at Conqueror 3: Tower of Skye (tower, stealth forest, +15% infantry damage in forests) rather than Snowdon Gate; then rush to the Mustering Hall to call in Border Reavers."
+  },
+  {
+   "id": "5td3Pjo1Upg-005",
+   "video": "5td3Pjo1Upg",
+   "ts": "9:43",
+   "t": 583,
+   "link": "https://www.youtube.com/watch?v=5td3Pjo1Upg&t=583s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "composition",
+    "relics"
+   ],
+   "civs": [
+    "scots"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Les Border Reavers appelés tôt (une douzaine) ont 4 d'armure à distance : les archers ne leur font presque rien et les lanciers ne les rattrapent pas. Parfaits pour sortir sur la carte, raider et prendre les reliques ; ajouter l'abbaye en avant pour les soigner.",
+   "en": "Early mustered Border Reavers (about a dozen) have 4 ranged armor: archers barely scratch them and spearmen can't catch them. Ideal to get on the map, raid and grab relics; add a forward abbey to heal them."
+  },
+  {
+   "id": "5td3Pjo1Upg-006",
+   "video": "5td3Pjo1Upg",
+   "ts": "13:18",
+   "t": 798,
+   "link": "https://www.youtube.com/watch?v=5td3Pjo1Upg&t=798s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "counter"
+   ],
+   "civs": [
+    "house_of_lancaster"
+   ],
+   "vs": [
+    "scots"
+   ],
+   "map": null,
+   "fr": "Les yeomen font de gros dégâts aux Border Reavers : ceux-ci sont classés « poudre légère », d'où environ 11 dégâts par tir. Les unités à distance de ce type les contrent.",
+   "en": "Yeomen deal big damage to Border Reavers: they count as light gunpowder, so roughly 11 damage per shot. Ranged units like that counter them."
+  },
+  {
+   "id": "5td3Pjo1Upg-007",
+   "video": "5td3Pjo1Upg",
+   "ts": "19:47",
+   "t": 1187,
+   "link": "https://www.youtube.com/watch?v=5td3Pjo1Upg&t=1187s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "composition"
+   ],
+   "civs": [],
+   "vs": [
+    "scots"
+   ],
+   "map": null,
+   "fr": "Contre les hommes d'armes écossais (Lochaber axes : 20 dégâts, +5 contre cavalerie et éléphants ; Cateran Trail : 1,65 de vitesse en charge), seule réponse : beaucoup d'arbalétriers. Ces hommes d'armes sont aussi rapides qu'un chevalier, donc durs à kiter.",
+   "en": "Against Scottish men-at-arms (Lochaber axes: 20 damage, +5 vs cavalry and elephants; Cateran Trail: 1.65 speed when charging), the only answer is lots of crossbows. Those men-at-arms are as fast as a knight, so hard to kite."
+  },
+  {
+   "id": "5td3Pjo1Upg-008",
+   "video": "5td3Pjo1Upg",
+   "ts": "24:32",
+   "t": 1472,
+   "link": "https://www.youtube.com/watch?v=5td3Pjo1Upg&t=1472s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "composition"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Arbalétriers contre hommes d'armes : à petit nombre les hommes d'armes gagnent, à nombre moyen les arbalétriers gagnent, à très grand nombre les hommes d'armes regagnent car les arbalétriers manquent de place pour reculer.",
+   "en": "Crossbows vs men-at-arms: at low numbers men-at-arms win, at medium numbers crossbows win, at very high numbers men-at-arms win again because crossbows run out of room to back off."
+  },
+  {
+   "id": "5td3Pjo1Upg-009",
+   "video": "5td3Pjo1Upg",
+   "ts": "25:13",
+   "t": 1513,
+   "link": "https://www.youtube.com/watch?v=5td3Pjo1Upg&t=1513s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "composition"
+   ],
+   "civs": [
+    "scots"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Écossais : ajouter des cavaliers aux hommes d'armes. L'adversaire doit faire des unités à distance pour contrer l'infanterie, et les cavaliers les punissent.",
+   "en": "Scots: add horsemen to the men-at-arms. The opponent has to make ranged units to beat the infantry, and the horsemen punish them."
+  },
+  {
+   "id": "5td3Pjo1Upg-010",
+   "video": "5td3Pjo1Upg",
+   "ts": "27:15",
+   "t": 1635,
+   "link": "https://www.youtube.com/watch?v=5td3Pjo1Upg&t=1635s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "landmark",
+    "timing"
+   ],
+   "civs": [
+    "scots"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Three Lochs Lookout (Impérial) : +3 charges au Mustering Hall et +75 % de guerriers par appel. Idée : stocker les charges et appeler toute une armée d'un coup à l'arrivée en Impérial, le moment le plus fort de la civ.",
+   "en": "Three Lochs Lookout (Imperial): +3 Mustering Hall charges and +75% warriors per muster. Idea: bank the charges and call a whole army at once when hitting Imperial, the civ's strongest moment."
+  },
+  {
+   "id": "5td3Pjo1Upg-011",
+   "video": "5td3Pjo1Upg",
+   "ts": "30:15",
+   "t": 1815,
+   "link": "https://www.youtube.com/watch?v=5td3Pjo1Upg&t=1815s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "siege",
+    "upgrades"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Des mangonneaux sans Adjustable Crossbars perdent beaucoup de leur valeur : prendre l'amélioration avant de pousser.",
+   "en": "Mangonels without Adjustable Crossbars lose a lot of value: get the upgrade before pushing."
+  },
+  {
+   "id": "5td3Pjo1Upg-012",
+   "video": "5td3Pjo1Upg",
+   "ts": "34:00",
+   "t": 2040,
+   "link": "https://www.youtube.com/watch?v=5td3Pjo1Upg&t=2040s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "siege",
+    "timing"
+   ],
+   "civs": [
+    "scots"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Pourquoi la grosse poussée impériale écossaise n'a pas cassé la défense : pas de villageois pour réparer les mangonneaux (on perd le tempo) et pas de béliers contre le donjon.",
+   "en": "Why the big Scottish Imperial push didn't break the defense: no villagers to repair the mangonels (tempo lost) and no rams for the keep."
+  },
+  {
+   "id": "G37HzwmN-Gc-001",
+   "video": "G37HzwmN-Gc",
+   "ts": "1:47",
+   "t": 107,
+   "link": "https://www.youtube.com/watch?v=G37HzwmN-Gc&t=107s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "economy"
+   ],
+   "civs": [
+    "scots"
+   ],
+   "vs": [],
+   "map": "Cliffside",
+   "fr": "Le bétail écossais (Highland cattle) est très fort tôt : protéger l'or avec une tower house et sortir du bétail dès l'âge sombre.",
+   "en": "Scottish Highland cattle are very strong early: protect the gold with a tower house and get cattle out in the Dark Age."
+  },
+  {
+   "id": "G37HzwmN-Gc-002",
+   "video": "G37HzwmN-Gc",
+   "ts": "2:34",
+   "t": 154,
+   "link": "https://www.youtube.com/watch?v=G37HzwmN-Gc&t=154s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "map",
+    "landmark"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [
+    "scots"
+   ],
+   "map": "Cliffside",
+   "fr": "Sur Cliffside, les bases sont très proches : Abbaye des Rois en 9 villageois pour l'Anglais, le roi arrive tôt, chasse le bétail et immobilise les villageois, puis rentre se soigner à l'abbaye.",
+   "en": "On Cliffside the bases are very close: Abbey of Kings on 9 villagers for English, the king arrives early, chases off the cattle and idles villagers, then goes home to heal at the abbey."
+  },
+  {
+   "id": "G37HzwmN-Gc-003",
+   "video": "G37HzwmN-Gc",
+   "ts": "6:12",
+   "t": 372,
+   "link": "https://www.youtube.com/watch?v=G37HzwmN-Gc&t=372s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "defense",
+    "relics"
+   ],
+   "civs": [
+    "scots"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Écossais : l'Abbaye des Îles avec une relique soigne les villageois sous le TC, une bonne réponse au roi anglais.",
+   "en": "Scots: the Abbey of the Isles with a relic heals villagers under the TC, a good answer to the English king."
+  },
+  {
+   "id": "G37HzwmN-Gc-004",
+   "video": "G37HzwmN-Gc",
+   "ts": "7:27",
+   "t": 447,
+   "link": "https://www.youtube.com/watch?v=G37HzwmN-Gc&t=447s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "economy"
+   ],
+   "civs": [
+    "scots"
+   ],
+   "vs": [
+    "english"
+   ],
+   "map": "Cliffside",
+   "fr": "GIF Music joue 3 TC et beaucoup de bétail en Écossais, même sur une carte agressive comme Cliffside, puis mise sur le Mustering Hall (Caterans) pour défendre.",
+   "en": "GIF Music goes 3 TC and lots of cattle as Scots, even on an aggressive map like Cliffside, then relies on the Mustering Hall (Caterans) to defend."
+  },
+  {
+   "id": "G37HzwmN-Gc-005",
+   "video": "G37HzwmN-Gc",
+   "ts": "16:03",
+   "t": 963,
+   "link": "https://www.youtube.com/watch?v=G37HzwmN-Gc&t=963s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "composition"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Contre l'Anglais, on oublie souvent qu'il a la meilleure cavalerie lourde du jeu, et qu'elle frappe plus vite près de ses avant-postes (Network of Castles, +20 % de vitesse d'attaque).",
+   "en": "Against English, people often forget they have the best heavy cavalry in the game, and it attacks faster near their outposts (Network of Castles, +20% attack speed)."
+  },
+  {
+   "id": "G37HzwmN-Gc-006",
+   "video": "G37HzwmN-Gc",
+   "ts": "18:06",
+   "t": 1086,
+   "link": "https://www.youtube.com/watch?v=G37HzwmN-Gc&t=1086s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "defense"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Bug vu dans ce cast (peut-être corrigé depuis) : les unités déjà dans la zone d'un avant-poste anglais au déclenchement de l'alarme ne reçoivent pas le bonus de vitesse d'attaque.",
+   "en": "Bug seen in this cast (possibly fixed since): units already inside an English outpost's area when the alarm triggers don't get the attack speed bonus."
+  },
+  {
+   "id": "G37HzwmN-Gc-007",
+   "video": "G37HzwmN-Gc",
+   "ts": "21:03",
+   "t": 1263,
+   "link": "https://www.youtube.com/watch?v=G37HzwmN-Gc&t=1263s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "mistake",
+    "relics"
+   ],
+   "civs": [
+    "scots"
+   ],
+   "vs": [
+    "english"
+   ],
+   "map": null,
+   "fr": "Erreur de l'Écossais : laisser ses arbalétriers sans protection au milieu pour garder une relique avec les piquiers. Les chevaliers anglais les détruisent ; les piquiers auraient suffi à les défendre.",
+   "en": "The Scot's mistake: leaving his crossbows unprotected in the middle while the pikes guarded a relic. English knights wipe them; the pikes would have defended them."
+  },
+  {
+   "id": "G37HzwmN-Gc-008",
+   "video": "G37HzwmN-Gc",
+   "ts": "22:21",
+   "t": 1341,
+   "link": "https://www.youtube.com/watch?v=G37HzwmN-Gc&t=1341s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "siege",
+    "timing"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Pour assiéger avec des trébuchets, poser un donjon en avant d'abord : il protège les trébuchets et laisse le temps d'en accumuler. Sans lui, on investit dans des engins pendant que l'adversaire investit dans des unités qui tuent.",
+   "en": "To siege with trebuchets, drop a forward keep first: it protects the trebs and lets you build up several. Without it, you invest in siege while the opponent invests in units that kill."
+  },
+  {
+   "id": "G37HzwmN-Gc-009",
+   "video": "G37HzwmN-Gc",
+   "ts": "23:00",
+   "t": 1380,
+   "link": "https://www.youtube.com/watch?v=G37HzwmN-Gc&t=1380s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "mistake",
+    "siege"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Un seul trébuchet peut servir d'appât : l'adversaire sort le défendre dans un combat qu'il ne peut pas gagner et perd son armée. Ne pas sortir combattre si on n'en a pas besoin.",
+   "en": "A single trebuchet can act as bait: the opponent comes out to contest it in a fight he can't win and loses his army. Don't take fights you don't need."
+  },
+  {
+   "id": "G37HzwmN-Gc-010",
+   "video": "G37HzwmN-Gc",
+   "ts": "24:35",
+   "t": 1475,
+   "link": "https://www.youtube.com/watch?v=G37HzwmN-Gc&t=1475s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "composition"
+   ],
+   "civs": [
+    "scots"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Les Border Reavers ressemblent à des janissaires à cheval : rapides, ils tirent à distance et ont un bonus contre la cavalerie à distance. Bons pour raider l'arrière.",
+   "en": "Border Reavers are like janissaries on horseback: fast, they shoot at range and have a bonus vs ranged cavalry. Good for raiding the back line."
+  },
+  {
+   "id": "G37HzwmN-Gc-011",
+   "video": "G37HzwmN-Gc",
+   "ts": "27:12",
+   "t": 1632,
+   "link": "https://www.youtube.com/watch?v=G37HzwmN-Gc&t=1632s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "landmark",
+    "defense"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": "Cliffside",
+   "fr": "Sur une carte aussi serrée que Cliffside, la Berkshire Palace (Impérial) tient la ligne de front toute seule.",
+   "en": "On a map as tight as Cliffside, the Berkshire Palace (Imperial) holds the front line by itself."
+  },
+  {
+   "id": "G37HzwmN-Gc-012",
+   "video": "G37HzwmN-Gc",
+   "ts": "28:14",
+   "t": 1694,
+   "link": "https://www.youtube.com/watch?v=G37HzwmN-Gc&t=1694s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "landmark"
+   ],
+   "civs": [
+    "scots"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Dun Eideann (Impérial écossais) : canons Seven Sisters, armes de siège à poudre 100 or moins cher et +1 de portée, surtout bon pour les couleuvrines. L'autre choix est Three Lochs Lookout.",
+   "en": "Dun Eideann (Scottish Imperial): Seven Sisters cannons, gunpowder siege 100 gold cheaper and +1 range, especially good for culverins. The other option is Three Lochs Lookout."
+  },
+  {
+   "id": "02N_AtHUIog-001",
+   "video": "02N_AtHUIog",
+   "ts": "1:10",
+   "t": 70,
+   "link": "https://www.youtube.com/watch?v=02N_AtHUIog&t=70s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "economy"
+   ],
+   "civs": [
+    "vikings"
+   ],
+   "vs": [],
+   "map": "Dry Arabia",
+   "fr": "Nouvelle ouverture viking : la long house avec les ruches (beasts) dès 1:20 rapporte 50 or par minute, plus qu'un villageois. Puis 4 ou 5 villageois vont chercher de l'or loin ; l'ancienne ouverture Bondi agressive est abandonnée.",
+   "en": "New Viking opening: the longhouse with beehives at 1:20 yields 50 gold a minute, more than a villager. Then 4 or 5 villagers go long-distance gold mining; the old aggressive Bondi opening is dropped."
+  },
+  {
+   "id": "02N_AtHUIog-002",
+   "video": "02N_AtHUIog",
+   "ts": "8:20",
+   "t": 500,
+   "link": "https://www.youtube.com/watch?v=02N_AtHUIog&t=500s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "relics"
+   ],
+   "civs": [
+    "vikings"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Vikings : le Velour pose un Sacred Grove sur une relique près de la base pour donner de l'armure de mêlée et à distance aux unités proches, au lieu de la ramener.",
+   "en": "Vikings: the Velour drops a Sacred Grove on a relic near the base to give nearby units melee and ranged armor, instead of bringing it home."
+  },
+  {
+   "id": "02N_AtHUIog-003",
+   "video": "02N_AtHUIog",
+   "ts": "10:08",
+   "t": 608,
+   "link": "https://www.youtube.com/watch?v=02N_AtHUIog&t=608s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "raid",
+    "landmark"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [
+    "vikings"
+   ],
+   "map": "Dry Arabia",
+   "fr": "Chine contre Vikings : Astronomical Clock Tower et triple écurie de lanciers en Féodal, sans 2e TC ni dynastie Song. Les lanciers raident sans arrêt le 2e TC et les villageois isolés (or au loin) ; la Chine prend 12 000 ressources d'avance.",
+   "en": "China vs Vikings: Astronomical Clock Tower and triple stable lancers in Feudal, with no second TC or Song dynasty. The lancers keep raiding the second TC and isolated villagers (distant gold); China builds a 12,000-resource lead."
+  },
+  {
+   "id": "02N_AtHUIog-004",
+   "video": "02N_AtHUIog",
+   "ts": "11:54",
+   "t": 714,
+   "link": "https://www.youtube.com/watch?v=02N_AtHUIog&t=714s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "defense",
+    "upgrades"
+   ],
+   "civs": [
+    "vikings"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Sous raids constants, prendre Textiles tout de suite et faire des boucles avec les villageois vers les Bondi. Murer avec les Dane Walls (palissades renforcées, +5 armure au feu) aurait évité une grande partie des pertes.",
+   "en": "Under constant raids, get Textiles right away and loop villagers back toward the Bondi. Walling with Dane Walls (reinforced palisades, +5 fire armor) would have prevented most of the losses."
+  },
+  {
+   "id": "02N_AtHUIog-005",
+   "video": "02N_AtHUIog",
+   "ts": "20:43",
+   "t": 1243,
+   "link": "https://www.youtube.com/watch?v=02N_AtHUIog&t=1243s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "mistake",
+    "defense"
+   ],
+   "civs": [
+    "vikings"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Erreur viking : ne pas réparer une long house en feu sous le TC. Elle a coûté cher (ruches, améliorations depuis le début) : la réparer dès qu'elle est attaquée.",
+   "en": "Viking mistake: not repairing a burning longhouse under the TC. It was expensive (beehives, upgrades since the start): repair it as soon as it's attacked."
+  },
+  {
+   "id": "02N_AtHUIog-006",
+   "video": "02N_AtHUIog",
+   "ts": "22:06",
+   "t": 1326,
+   "link": "https://www.youtube.com/watch?v=02N_AtHUIog&t=1326s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "economy"
+   ],
+   "civs": [
+    "vikings"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Les Bondi produisent du bois passivement (Forestry : +10 bois par minute chacun) : quand ils partent se battre loin, l'économie viking baisse.",
+   "en": "Bondi produce wood passively (Forestry: +10 wood a minute each): when they go off to fight far away, the Viking economy drops."
+  },
+  {
+   "id": "02N_AtHUIog-007",
+   "video": "02N_AtHUIog",
+   "ts": "25:27",
+   "t": 1527,
+   "link": "https://www.youtube.com/watch?v=02N_AtHUIog&t=1527s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "siege"
+   ],
+   "civs": [],
+   "vs": [
+    "vikings"
+   ],
+   "map": null,
+   "fr": "Les balistes (springalds) sont le contre naturel de la masse d'infanterie viking, grâce à leur bonus contre l'infanterie.",
+   "en": "Springalds are the natural counter to the Viking infantry mass, thanks to their bonus vs infantry."
+  },
+  {
+   "id": "02N_AtHUIog-008",
+   "video": "02N_AtHUIog",
+   "ts": "27:15",
+   "t": 1635,
+   "link": "https://www.youtube.com/watch?v=02N_AtHUIog&t=1635s",
+   "who": "Aussie Drongo",
+   "kind": "pro",
+   "topics": [
+    "mistake",
+    "micro",
+    "composition"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [
+    "vikings"
+   ],
+   "map": null,
+   "fr": "Erreur chinoise : combattre la masse d'infanterie viking près d'une forêt, où elle prend à revers. Il faut l'affronter de face sur un terrain dégagé, et ajouter des palace guards (tampon) et des lanciers contre les cavaliers ; archers et balistes seuls ne tiennent pas.",
+   "en": "China's mistake: fighting the Viking infantry mass next to a forest, where it flanks. Face it head-on in open ground, and add palace guards (front line) and spearmen vs horsemen; archers and springalds alone can't hold."
   }
  ]
 }
