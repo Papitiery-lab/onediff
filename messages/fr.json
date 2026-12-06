@@ -33,7 +33,7 @@
     "retry": "Réessayer"
   },
   "Home": {
-    "tagline": "Tu veux progresser ? On te montre comment.",
+    "tagline": "Tu veux progresser ? <b>On te montre comment.</b>",
     "games": "Jeux",
     "open": "Ouvert",
     "soon": "Bientôt",
@@ -141,7 +141,8 @@
     "placeholder": "Un pseudo, dans tous les jeux",
     "label": "Chercher un joueur",
     "loading": "Recherche…",
-    "empty": "Aucun profil trouvé."
+    "empty": "Aucun profil trouvé.",
+    "shortcut": "Appuie sur / pour chercher"
   },
   "Nav": {
     "home": "Accueil",

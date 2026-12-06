@@ -1,4 +1,5 @@
-import { HeroBackdrop } from "@/components/common/hero-backdrop";
+import { GameHalo } from "@/components/common/game-halo";
+import { HomeDecor, MiniOne, OneSticker } from "@/components/common/home-decor";
 import { seoPage } from "@/core/site/seo";
 import { siteUrl } from "@/core/site/url";
 import Image from "next/image";
@@ -74,9 +75,11 @@ function Tile({ g, first = false }: { g: Game; first?: boolean }) {
       <span
         className={cn(
           "absolute top-3 left-3 rounded-full px-2 py-0.5 text-[10px] font-extrabold sm:top-4 sm:left-4 sm:px-2.5 sm:py-1 sm:text-[11px]",
+          "flex items-center gap-1",
           g.soon ? "bg-[#0a080e]/70 text-[#c9b498]" : "bg-brand text-on-brand",
         )}
       >
+        {!g.soon && <MiniOne className="h-2.5 w-auto sm:h-3" />}
         {g.soon ? t("soon") : g.preview ? t("preview") : t("open")}
       </span>
       <span className="relative text-base leading-tight font-bold tracking-tight sm:text-[26px]">{g.name}</span>
@@ -89,7 +92,8 @@ function Tile({ g, first = false }: { g: Game; first?: boolean }) {
       href={g.href}
       className={cn(
         cls,
-        "transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-info hover:shadow-[0_0_0_1px_var(--info),0_0_40px_rgb(61_139_255/0.25)] focus-visible:border-info motion-reduce:hover:translate-y-0",
+        // Hover and focus: the tile lifts with the logo's stacked shadow.
+        "lift-stack hover:border-info focus-visible:border-info focus-visible:outline-none",
       )}
     >
       {body}
@@ -144,14 +148,19 @@ export default async function Home() {
       <span data-home hidden />
       <SiteJsonLd />
       <div className="relative isolate mx-auto flex w-full max-w-[980px] flex-col items-center pt-4 text-center sm:pt-10">
-        <HeroBackdrop />
+        <div aria-hidden className="pointer-events-none absolute inset-x-[calc(50%-50vw)] -top-28 bottom-[-4rem] -z-20 overflow-hidden">
+          <GameHalo path="" />
+        </div>
+        <HomeDecor />
         <h1 className="no-bar mb-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/1diff-logo-jour.svg" alt="1DIFF" width={180} height={101} className="h-auto w-[180px] dark:hidden" />
+          <img src="/brand/1diff-logo-jour.svg" alt="1DIFF" width={214} height={120} className="h-[96px] w-auto sm:h-[120px] dark:hidden" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/1diff-logo-nuit.svg" alt="1DIFF" width={180} height={101} className="hidden h-auto w-[180px] dark:block" />
+          <img src="/brand/1diff-logo-nuit.svg" alt="1DIFF" width={214} height={120} className="hidden h-[96px] w-auto sm:h-[120px] dark:block" />
         </h1>
-        <p className="mb-7 text-base text-muted-foreground">{t("tagline")}</p>
+        <p className="mb-8 text-base text-muted-foreground sm:text-lg">
+          {t.rich("tagline", { b: (chunks) => <strong className="font-bold text-foreground">{chunks}</strong> })}
+        </p>
         <div className="w-full text-left">
           <HomeSearch />
         </div>
@@ -171,7 +180,7 @@ export default async function Home() {
             href={`/${g.id}`}
             className="flex items-center gap-2 rounded-full border border-border px-3 py-1 text-sm text-muted-foreground transition-colors hover:border-info hover:text-foreground"
           >
-            <i aria-hidden className="size-2 rounded-full" style={{ background: g.glow }} />
+            <i aria-hidden className="size-2.5 rounded-[2px]" style={{ background: g.glow }} />
             {g.name}
           </Link>
         ))}
@@ -179,7 +188,10 @@ export default async function Home() {
       </nav>
 
       <div className="relative left-1/2 mt-7 flex w-[min(1180px,94vw)] -translate-x-1/2 flex-wrap items-center gap-3.5 rounded-2xl border border-info/25 bg-info-surface px-[22px] py-[18px]">
-        <p className="mr-auto text-[17px] font-bold">{t("accounts")}</p>
+        <p className="mr-auto flex items-center gap-3 text-[17px] font-bold">
+          <OneSticker className="size-9 shrink-0 -rotate-6" />
+          {t("accounts")}
+        </p>
         {ACCOUNTS.map((a) => {
           const inner = (
             <>

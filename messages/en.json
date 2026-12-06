@@ -33,7 +33,7 @@
     "retry": "Try again"
   },
   "Home": {
-    "tagline": "Want to get better? We'll show you how.",
+    "tagline": "Want to get better? <b>We'll show you how.</b>",
     "games": "Games",
     "open": "Live",
     "soon": "Coming soon",
@@ -141,7 +141,8 @@
     "placeholder": "A player name, in every game",
     "label": "Search for a player",
     "loading": "Searching…",
-    "empty": "No profile found."
+    "empty": "No profile found.",
+    "shortcut": "Press / to search"
   },
   "Nav": {
     "home": "Home",
