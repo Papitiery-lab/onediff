@@ -204,8 +204,6 @@ export function LivePanel({ ids, lang = "fr" }: { ids: number[]; lang?: LiveLang
             )}
           </header>
 
-          <LivePlan view={view} lang={lang} />
-
           {view.opponents.map((team, i) => (
             <div key={i} className="space-y-3">
               <h3 className="font-pixel text-[11px] uppercase text-muted-foreground">
@@ -218,6 +216,9 @@ export function LivePanel({ ids, lang = "fr" }: { ids: number[]; lang?: LiveLang
               </ul>
             </div>
           ))}
+
+          {/* Who is in front first, then the plan against them. */}
+          <LivePlan view={view} lang={lang} />
 
           {view.allies.length > 0 && (
             <div className="max-w-md space-y-2">

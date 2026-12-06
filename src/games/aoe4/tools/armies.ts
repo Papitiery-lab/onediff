@@ -22,7 +22,8 @@ export type UnitRole = {
 };
 
 /** Land combat units of a civ in an age, with their roles. */
-export type RosterOf = (civ: string, age: 2 | 3) => Map<string, UnitRole>;
+export type RosterOf = (civ: string, age: Age) => Map<string, UnitRole>;
+export type Age = 2 | 3 | 4;
 /** Units top players built with each civ between ages: unit id → count. */
 export type ProArmies = Record<string, { games: number; 2?: Record<string, number>; 3?: Record<string, number> }>;
 export type ArmyData = { roster: RosterOf; pro: ProArmies };
@@ -32,8 +33,11 @@ export type Why = "core" | Need | "front" | "ranged" | "backbone";
 /** An enemy unit, with its civ (names depend on the civ). */
 export type Ref = { civ: string; id: string };
 /** A unit in an army and why it is there. `duty`: the team counts on this player for that answer. */
-export type UnitPick = { id: string; why: Why; against: Ref[]; share: number | null; duty: boolean };
-export type AgeArmy = { age: 2 | 3; units: UnitPick[] };
+export type UnitPick = { id: string; why: Why; against: Ref[]; share: number | null; duty: boolean; kind?: Kind };
+export type AgeArmy = { age: Age; units: UnitPick[] };
+/** Where a unit stands in the army: melee line, shots behind, cavalry on the flanks. */
+export type Kind = "front" | "ranged" | "cav";
+export const kindOf = (r: UnitRole | undefined): Kind => (!r ? "front" : r.ranged ? "ranged" : r.cav ? "cav" : "front");
 
 // Support units, heroes and single landmark units: not an army to mass.
 const NOT_AN_ARMY =
@@ -72,8 +76,10 @@ export function roleOf(v: Variation): UnitRole {
 }
 
 /** Main units of a civ in an age, most built first, with their share of the army. */
-export function backbone(pro: ProArmies, fallback: Record<string, Record<2 | 3, string[]>>, civ: string, age: 2 | 3, roster: Map<string, UnitRole>) {
-  const counts = Object.entries(pro[civ]?.[age] ?? {}).filter(([id]) => isArmy(id) && roster.has(id));
+export function backbone(pro: ProArmies, fallback: Record<string, Record<2 | 3, string[]>>, civ: string, age: Age, roster: Map<string, UnitRole>) {
+  // Imperial armies are the Castle ones, upgraded: games rarely last long enough to count them apart.
+  const from: 2 | 3 = age === 2 ? 2 : 3;
+  const counts = Object.entries(pro[civ]?.[from] ?? {}).filter(([id]) => isArmy(id) && roster.has(id));
   const total = counts.reduce((s, [, n]) => s + n, 0);
   if ((pro[civ]?.games ?? 0) >= 3 && total >= 20)
     return counts
@@ -81,7 +87,7 @@ export function backbone(pro: ProArmies, fallback: Record<string, Record<2 | 3, 
       .map(([id, n]) => ({ id, share: n / total }))
       .filter((u) => u.share >= 0.05);
   // Few games with this civ at the top: the knowledge base's usual army.
-  const ids = (fallback[civ]?.[age] ?? []).filter((id) => roster.has(id));
+  const ids = (fallback[civ]?.[from] ?? []).filter((id) => roster.has(id));
   return ids.map((id, i) => ({ id, share: i === 0 ? 0.5 : 0.25 }));
 }
 export type Core = ReturnType<typeof backbone>;
@@ -216,7 +222,7 @@ export function playerArmy(core: Core, roster: Map<string, UnitRole>, needs: Tea
   return picks;
 }
 
-const AGES = [2, 3] as const;
+const AGES = [2, 3, 4] as const;
 
 /**
  * Armies of our team and of the enemy team, per age. Without enemies: each civ's backbone.
@@ -230,16 +236,17 @@ export function teamArmies(ours: string[], theirs: string[], data: ArmyData, fal
 
   const plain = (a: (typeof us)[number][number]): AgeArmy => ({
     age: a.age,
-    units: a.core.slice(0, 3).map((u, i) => ({ id: u.id, why: i === 0 ? "core" : "backbone", against: [], share: u.share, duty: false })),
+    units: a.core.slice(0, 3).map((u, i) => ({ id: u.id, why: i === 0 ? "core" : "backbone", against: [], share: u.share, duty: false, kind: kindOf(a.roster.get(u.id)) })),
   });
+  const kinds = (army: AgeArmy, roster: Map<string, UnitRole>): AgeArmy => ({ ...army, units: army.units.map((u) => ({ ...u, kind: kindOf(roster.get(u.id)) })) });
   const theirArmies = them.map((p) => p.map(plain));
-  if (!theirs.length) return { ours: us.map((p) => p.map((a) => ({ age: a.age, units: playerArmy(a.core, a.roster, [], [], false) }))), theirs: theirArmies };
+  if (!theirs.length) return { ours: us.map((p) => p.map((a) => kinds({ age: a.age, units: playerArmy(a.core, a.roster, [], [], false) }, a.roster))), theirs: theirArmies };
 
   const ourArmies: AgeArmy[][] = us.map(() => []);
   AGES.forEach((age, ai) => {
     const needs = teamNeeds(them.map((p) => p[ai]));
     const duties = assignDuties(needs, (i, need) => coverage(need, us[i][ai].core, us[i][ai].roster), us.length);
-    us.forEach((p, i) => ourArmies[i].push({ age, units: playerArmy(p[ai].core, p[ai].roster, needs, duties[i], us.length > 1) }));
+    us.forEach((p, i) => ourArmies[i].push(kinds({ age, units: playerArmy(p[ai].core, p[ai].roster, needs, duties[i], us.length > 1) }, p[ai].roster)));
   });
   return { ours: ourArmies, theirs: theirArmies };
 }

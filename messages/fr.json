@@ -1004,7 +1004,40 @@
     "duty": "Rôle d'équipe",
     "armySource": "Unités tirées de {games} parties du top 100, puis adaptées à l'équipe d'en face",
     "rank": "Rang",
-    "allRanks": "Tous les rangs"
+    "allRanks": "Tous les rangs",
+    "brief": {
+      "age2": "{role, select, rush {Harcèle dès {time} avec tes premières unités, puis {units} au Féodal vers {feudal}.} pressure {Féodal vers {time} : {units}, harcèle leurs villageois.} fastCastle {File au Château ; {units} pour tenir le Féodal.} other {2e centre-ville vers {time} avec une tour ; {units} pour le défendre.}}",
+      "age3": "{role, select, rush {Château vers {time} : {units}, garde la pression.} pressure {Château vers {time} : {units}, garde la pression.} fastCastle {Château vers {time} : sors {units} et frappe.} other {Château vers {time} sur 2 TC : masse {units}.}}",
+      "imperial": "Passe {units} en élite, forge au niveau 3.",
+      "imperialSiege": "Passe {units} en élite. C'est toi qui amènes {siege, select, mangonel {2-3 mangonneaux contre leur tir} other {2-3 bombardes contre leurs bâtiments}}.",
+      "together": {
+        "front": "Devant : {units}",
+        "ranged": "Derrière : {units}",
+        "cav": "Sur les flancs : {units}"
+      },
+      "earlyHit": "Attaque attendue {role, select, rush {dès {time}} other {au Féodal vers {time}}} : {civs}, avec {units}.",
+      "earlyHold": "{civ} : {units} prêts avant {time}, près d'une tour.",
+      "earlyMeet": "{civ} : {units} prêts vers {time} pour aller à leur rencontre.",
+      "punish": "{plan, select, boom {Boom attendu (2e centre-ville)} other {Château rapide attendu}} : {civs}. {civ}, frappe-les vers {time} avec {units}.",
+      "punishNone": "{plan, select, boom {Boom attendu (2e centre-ville)} other {Château rapide attendu}} : {civs}. Prenez tôt la carte, l'or et les sites sacrés.",
+      "castleArmy": "Au Château, {civs} : {units}. Réponse : {answers}.",
+      "raidTrade": "Commerce attendu : {civs}. {civ}, raide les charrettes avec {units}.",
+      "control": "{civ} : prends le contrôle de la carte au Féodal, chasse leurs éclaireurs et leurs cerfs.",
+      "controlGold": "{civ} : prends le contrôle de la carte au Féodal et coupe leur or exposé.",
+      "boomTower": "{civ} : 2e centre-ville côté protégé, une tour sur l'or exposé.",
+      "boomSafe": "{civ} : 2e centre-ville côté protégé.",
+      "sacred": "{civ} : prends les {n} sites sacrés et les reliques au Château, avec 2-3 moines escortés.",
+      "relics": "{civ} : prends les reliques au Château, avec 2-3 moines escortés.",
+      "trade": "{civ} : commerce dès le Château vers {n, plural, one {le relais} other {les # relais}}.",
+      "water": "{civ} : un port tôt pour les poissons et le contrôle de l'eau.",
+      "openRaid": "{civ} : carte ouverte, raide leurs villageois avec {units}."
+    },
+    "briefLabels": {
+      "threats": "Contre eux",
+      "together": "Ensemble",
+      "actions": "Sur la carte",
+      "imperial": "Impérial"
+    }
   },
   "Seo": {
     "home": {
