@@ -16,8 +16,8 @@ import { itemIcon, itemIconMap } from "@/games/aoe4/data/item-icons";
 import { label } from "@/games/aoe4/data/names";
 import { getMatchupStats } from "@/games/aoe4/tools/matchups";
 import { MAPS, mapSheet } from "@/games/aoe4/maps/maps";
-import { mapNotes } from "@/games/aoe4/maps/notes";
 import { mapSheetHref } from "@/games/aoe4/maps/map-in-game";
+import { briefing, type BriefLine } from "@/games/aoe4/tools/briefing";
 import sampleData from "@/games/aoe4/tools/data/team-sample.json";
 import {
   EMPTY_SAMPLE,
@@ -27,7 +27,6 @@ import {
   teamModel,
   teamPlan,
   teamSize,
-  type Line,
   type Matchups,
   type PlayerPlan,
   type TeamMode,
@@ -94,7 +93,7 @@ export const PRO_GAMES = pro.games;
 function armyData(units: DataUnit[] | null): ArmyData | undefined {
   if (!units) return undefined;
   const cache = new Map<string, Map<string, UnitRole>>();
-  const roster = (civ: string, age: 2 | 3) => {
+  const roster = (civ: string, age: 2 | 3 | 4) => {
     const k = `${civ}:${age}`;
     if (!cache.has(k))
       cache.set(k, new Map([...availableUnits(units, age, civ)].filter(([id]) => isArmy(id)).map(([id, v]) => [id, roleOf(v)])));
@@ -123,11 +122,18 @@ export type PlanView = {
   chanceText: string;
   players: PlayerView[];
   enemies: PlayerView[];
-  team: string[];
-  enemy: string[];
-  /** The map, when it has a sheet: traits and what it means for this team. */
-  map: { name: string; tags: string[]; layout: string; notes: string[]; href: string; open: string } | null;
-  labels: { plan: string; chance: string; army: string; theirs: string; theirArmy: string; teamNotes: string; enemyNotes: string; open: string; duty: string; armySource: string };
+  /** Each age: what each player does (in team order) and the army they make together. */
+  ages: { label: string; cells: { civ: string; text: string; units: UnitView[] }[]; together: string[] }[];
+  /** Against them: when they hit, with what, and who answers with what. */
+  threats: string[];
+  /** On the map: who takes control, sacred sites, relics, trade. */
+  actions: string[];
+  /** The map, when it has a sheet: its traits. */
+  map: { name: string; tags: string[]; layout: string; href: string; open: string } | null;
+  labels: {
+    plan: string; chance: string; army: string; theirs: string; theirArmy: string; open: string; duty: string; armySource: string;
+    threats: string; together: string; actions: string;
+  };
 };
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -146,19 +152,24 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
   ]);
   const sheet = mapSheet(map);
   const plan = teamPlan(model, ours, theirs, armyData(units), sheet ? { favours: sheet.favours, hinders: sheet.hinders } : undefined);
+  const b = briefing(plan.players, plan.enemies, sheet);
   const tm = createTranslator({ locale: lang, messages: lang === "en" ? en : fr, namespace: "Aoe4Maps" });
   const list = (civs: string[]) => new Intl.ListFormat(intlLocale(lang), { type: "conjunction" }).format(civs.map((c) => civLabel(c, lang)));
-  const line = (l: Line) => {
-    const values: Record<string, string | number> = {};
-    for (const [k, v] of Object.entries(l.values ?? {})) {
-      if (Array.isArray(v)) {
-        values[k] = list(v);
-        values.n = v.length;
-      } else values[k] = v;
-    }
-    return t(`lines.${l.key}` as Parameters<typeof t>[0], values as never);
-  };
   const unitName = (key: string, civ: string) => label(key, lang, { civ, type: "unit" });
+  const listOf = (items: string[]) => new Intl.ListFormat(intlLocale(lang), { type: "conjunction" }).format([...new Set(items)]);
+  const brief = (l: BriefLine) => {
+    const values: Record<string, string | number> = {};
+    for (const [k, v] of Object.entries(l.values)) {
+      if (typeof v !== "object") values[k] = k === "civ" ? civLabel(String(v), lang) : v;
+      else if ("civs" in v) {
+        values[k] = list(v.civs);
+        values.n = v.civs.length;
+      } else if ("units" in v) values[k] = listOf(v.units.map((r) => unitName(r.id, r.civ) + (v.count ? ` ×${v.count}` : "")));
+      else values[k] = listOf(v.answers.map((a) => `${civLabel(a.civ, lang)} (${unitName(a.unit.id, a.unit.civ)})`));
+    }
+    return t(`brief.${l.key}` as Parameters<typeof t>[0], values as never);
+  };
+  const ageLabel = (age: 2 | 3 | 4) => (age === 4 ? t("briefLabels.imperial") : t("timing", { key: age === 2 ? "feudal" : "castle" }));
   const unit = (u: UnitPick, civ: string): UnitView => ({
     key: u.id,
     name: unitName(u.id, civ),
@@ -180,7 +191,7 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
     usual: p.usual ? t("usual", { role: p.usual }) : null,
     position: p.position ? t("position", { position: p.position }) : null,
     timings: p.timings.map((tm) => ({ label: t("timing", { key: tm.key }), range: `${clock(tm.from)}–${clock(tm.to)}` })),
-    armies: p.armies.map((a) => ({ label: t("timing", { key: a.age === 2 ? "feudal" : "castle" }), units: a.units.map((u) => unit(u, p.civ)) })),
+    armies: p.armies.filter((a) => a.age !== 4).map((a) => ({ label: ageLabel(a.age), units: a.units.map((u) => unit(u, p.civ)) })),
   });
   return {
     mode,
@@ -189,11 +200,16 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
     chanceText: pct(plan.chance * 100, lang),
     players: plan.players.map(player),
     enemies: plan.enemies.map(player),
-    team: plan.team.map(line),
-    enemy: plan.enemy.map(line),
+    ages: b.ages.map((a) => ({
+      label: ageLabel(a.age),
+      cells: a.cells.map((c) => ({ civ: c.civ, text: brief(c.line), units: c.units.map((u) => unit(u, c.civ)) })),
+      together: a.together.map(brief),
+    })),
+    threats: b.threats.map(brief),
+    actions: b.actions.map(brief),
     map: sheet
       ? {
-          name: tm("inGame", { map: sheet.name }),
+          name: sheet.name,
           tags: [
             tm("kind", { kind: sheet.kind }),
             tm("openness", { value: sheet.openness }),
@@ -201,7 +217,6 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
             tm("goldExposure", { value: sheet.gold.exposure }),
           ],
           layout: sheet.layout[lang],
-          notes: mapNotes(sheet, ours, 4).map((n) => tm(`notes.${n.key}`, { civs: n.values.civs ? list(n.values.civs) : "" })),
           href: mapSheetHref(sheet.ids[0], size),
           open: tm("openSheet"),
         }
@@ -212,8 +227,9 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
       army: t(theirs.length ? "armyVs" : "armyUsual"),
       theirs: t("theirs"),
       theirArmy: t("theirArmy"),
-      teamNotes: t("teamNotes"),
-      enemyNotes: t("enemyNotes"),
+      threats: t("briefLabels.threats"),
+      together: t("briefLabels.together"),
+      actions: t("briefLabels.actions"),
       open: t("openPlan"),
       duty: t("duty"),
       armySource: t("armySource", { games: PRO_GAMES }),

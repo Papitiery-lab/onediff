@@ -341,10 +341,10 @@ function positions(civs: string[], rs: Role[]): (Position | null)[] {
   return out;
 }
 
-const AGES = [2, 3] as const;
+const AGES = [2, 3, 4] as const;
 /** Without the unit data (tests, data.aoe4world down): the knowledge base's usual army. */
 const usualArmy = (civ: string): AgeArmy[] =>
-  AGES.map((age) => ({ age, units: (CIV_ARMY[civ]?.[age] ?? []).map((id, i) => ({ id, why: i === 0 ? "core" : "backbone", against: [], share: null, duty: false })) }));
+  AGES.map((age) => ({ age, units: (CIV_ARMY[civ]?.[age === 2 ? 2 : 3] ?? []).map((id, i) => ({ id, why: i === 0 ? "core" : "backbone", against: [], share: null, duty: false })) }));
 
 export function teamPlan(model: TeamModel, ours: string[], theirs: string[] = [], data?: ArmyData, map?: MapPlans): TeamPlan {
   const rs = roles(ours, theirs, map);

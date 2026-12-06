@@ -84,16 +84,65 @@ function PlayerCard({ p, armyLabel, duty, me, enemy }: { p: PlayerView; armyLabe
   );
 }
 
-function Notes({ title, lines, tone }: { title: string; lines: string[]; tone: string }) {
-  if (!lines.length) return null;
+function Notes({ title, lines, tone, children }: { title: string; lines: string[]; tone: string; children?: React.ReactNode }) {
+  if (!lines.length && !children) return null;
   return (
     <div className={cn("space-y-2 rounded-xl border border-l-4 border-border bg-card/60 p-4", tone)}>
       <h3 className="font-semibold">{title}</h3>
+      {children}
       <ul className="space-y-1.5 text-sm">
         {lines.map((l) => (
           <li key={l}>{l}</li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/** A player of our team: civ, plan, position. */
+function PlayerHead({ p, me }: { p: PlayerView; me?: boolean }) {
+  return (
+    <li className={cn("flex items-center gap-3 rounded-xl border bg-card/60 p-3", me ? "border-info shadow-[0_0_0_1px_var(--info)]" : "border-border")}>
+      <Flag src={p.flag} className="h-8 w-12" />
+      <div className="min-w-0">
+        <p className="truncate font-semibold">{p.name}</p>
+        <p className="flex flex-wrap gap-1.5 pt-1 text-xs">
+          <span className={cn("rounded-md px-2 py-0.5 font-medium", ROLE_TONE[p.role])}>{p.roleText}</span>
+          {p.position && <span className="rounded-md bg-muted px-2 py-0.5 text-muted-foreground">{p.position}</span>}
+        </p>
+        {p.usual && <p className="pt-1 text-xs text-muted-foreground">{p.usual}</p>}
+      </div>
+    </li>
+  );
+}
+
+/** One age: what each player does, then the army they make together. */
+function AgeBlock({ age, players, me, labels }: { age: PlanView["ages"][number]; players: PlayerView[]; me?: number; labels: PlanView["labels"] }) {
+  return (
+    <div className="space-y-3">
+      <h3 className="text-lg font-semibold">{age.label}</h3>
+      <ul className={grid(age.cells.length)}>
+        {age.cells.map((c, i) => (
+          <li key={`${c.civ}-${i}`} className={cn("space-y-2 rounded-xl border bg-card/60 p-4", me === i ? "border-info" : "border-border")}>
+            <p className="flex items-center gap-2 text-sm font-semibold">
+              <Flag src={players[i].flag} className="h-4 w-6" />
+              {players[i].name}
+            </p>
+            <p className="text-sm">{c.text}</p>
+            <Units units={c.units} duty={labels.duty} />
+          </li>
+        ))}
+      </ul>
+      {age.cells.length > 1 && age.together.length > 0 && (
+        <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-lg bg-muted/50 px-3 py-2 text-sm">
+          <span className="font-semibold">{labels.together}</span>
+          {age.together.map((l) => (
+            <span key={l} className="text-muted-foreground">
+              {l}
+            </span>
+          ))}
+        </p>
+      )}
     </div>
   );
 }
@@ -136,38 +185,37 @@ export function TeamPlanCard({ view, me, compact = false }: { view: PlanView; me
 
       <ul className={grid(view.players.length)}>
         {view.players.map((p, i) => (
-          <PlayerCard key={`${p.civ}-${i}`} p={p} armyLabel={labels.army} duty={labels.duty} me={me === i} />
+          <PlayerHead key={`${p.civ}-${i}`} p={p} me={me === i} />
         ))}
       </ul>
+
+      <Notes title={labels.threats} lines={view.threats} tone="border-l-danger" />
+
+      {view.ages.map((a) => (
+        <AgeBlock key={a.label} age={a} players={view.players} me={me} labels={labels} />
+      ))}
       <p className="text-xs text-muted-foreground">{labels.armySource}</p>
 
-      <div className={cn("grid gap-4", view.enemy.length > 0 && view.team.length > 0 && "md:grid-cols-2")}>
-        <Notes title={labels.teamNotes} lines={view.team} tone="border-l-brand" />
-        <Notes title={labels.enemyNotes} lines={view.enemy} tone="border-l-info" />
-      </div>
-
-      {view.map && (
-        <div className="space-y-3 rounded-xl border border-l-4 border-border border-l-info bg-card/60 p-4">
-          <h3 className="font-semibold">{view.map.name}</h3>
-          <p className="flex flex-wrap gap-1.5">
-            {view.map.tags.map((tag) => (
-              <span key={tag} className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
-                {tag}
-              </span>
-            ))}
-          </p>
-          {!compact && <p className="text-sm text-muted-foreground">{view.map.layout}</p>}
-          {view.map.notes.length > 0 && (
-            <ul className="list-disc space-y-1 pl-5 text-sm">
-              {view.map.notes.map((n) => (
-                <li key={n}>{n}</li>
-              ))}
-            </ul>
+      {(view.map || view.actions.length > 0) && (
+        <Notes title={view.map ? `${labels.actions} · ${view.map.name}` : labels.actions} lines={view.actions} tone="border-l-info">
+          {view.map && (
+            <>
+              <p className="flex flex-wrap gap-1.5">
+                {view.map.tags.map((tag) => (
+                  <span key={tag} className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+                    {tag}
+                  </span>
+                ))}
+              </p>
+              {!compact && <p className="text-sm text-muted-foreground">{view.map.layout}</p>}
+            </>
           )}
-          <Link href={view.map.href} className="inline-block text-sm font-medium text-info-text hover:underline">
-            {view.map.open} →
-          </Link>
-        </div>
+        </Notes>
+      )}
+      {view.map && (
+        <Link href={view.map.href} className="inline-block text-sm font-medium text-info-text hover:underline">
+          {view.map.open} →
+        </Link>
       )}
 
       {!compact && view.enemies.length > 0 && (

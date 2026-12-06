@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { teamArmies, type ArmyData, type UnitRole } from "./armies";
+import { teamArmies, type Age, type ArmyData, type UnitRole } from "./armies";
 import { CIV_ARMY } from "./teams";
 import fixture from "./armies.fixture.json";
 import proData from "./data/pro-armies.json";
 
-// Rosters of a few civs: roleOf() of the data.aoe4world units, saved on 2026-12-06.
+// Rosters of a few civs: roleOf() of the data.aoe4world units, saved on 2026-12-06 (Imperial reuses Castle).
 const rosters = fixture as Record<string, Record<string, string>>;
-const roster = (civ: string, age: 2 | 3) =>
+const roster = (civ: string, age: Age) =>
   new Map(
-    Object.entries(rosters[`${civ}:${age}`] ?? {}).map(([id, roles]) => {
+    Object.entries(rosters[`${civ}:${Math.min(age, 3)}`] ?? {}).map(([id, roles]) => {
       const set = new Set(roles.split(","));
       const r = Object.fromEntries(["cav", "ranged", "infantry", "heavy", "antiCav", "antiArmor", "antiRanged", "antiLight"].map((k) => [k, set.has(k)]));
       return [id, r as UnitRole];

@@ -1004,7 +1004,40 @@
     "duty": "Team duty",
     "armySource": "Units from {games} top 100 games, then fitted to the other team",
     "rank": "Rank",
-    "allRanks": "All ranks"
+    "allRanks": "All ranks",
+    "brief": {
+      "age2": "{role, select, rush {Harass from {time} with your first units, then {units} in Feudal around {feudal}.} pressure {Feudal around {time}: {units}, harass their villagers.} fastCastle {Rush to Castle; {units} to hold Feudal.} other {2nd town center around {time} with a tower; {units} to defend it.}}",
+      "age3": "{role, select, rush {Castle around {time}: {units}, keep the pressure on.} pressure {Castle around {time}: {units}, keep the pressure on.} fastCastle {Castle around {time}: bring out {units} and strike.} other {Castle around {time} on 2 TCs: mass {units}.}}",
+      "imperial": "Get {units} to elite, blacksmith level 3.",
+      "imperialSiege": "Get {units} to elite. You bring {siege, select, mangonel {2-3 mangonels against their archers} other {2-3 bombards against their buildings}}.",
+      "together": {
+        "front": "Front: {units}",
+        "ranged": "Behind: {units}",
+        "cav": "Flanks: {units}"
+      },
+      "earlyHit": "Attack expected {role, select, rush {from {time}} other {in Feudal around {time}}}: {civs}, with {units}.",
+      "earlyHold": "{civ}: {units} ready before {time}, next to a tower.",
+      "earlyMeet": "{civ}: {units} ready around {time} to meet them.",
+      "punish": "{plan, select, boom {Boom expected (2nd town center)} other {Fast Castle expected}}: {civs}. {civ}, hit them around {time} with {units}.",
+      "punishNone": "{plan, select, boom {Boom expected (2nd town center)} other {Fast Castle expected}}: {civs}. Take the map, the gold and the sacred sites early.",
+      "castleArmy": "In Castle, {civs}: {units}. Answer: {answers}.",
+      "raidTrade": "Trade expected: {civs}. {civ}, raid the traders with {units}.",
+      "control": "{civ}: take map control in Feudal, chase their scouts and deer.",
+      "controlGold": "{civ}: take map control in Feudal and cut their exposed gold.",
+      "boomTower": "{civ}: 2nd town center on the safe side, a tower on the exposed gold.",
+      "boomSafe": "{civ}: 2nd town center on the safe side.",
+      "sacred": "{civ}: take the {n} sacred sites and the relics in Castle, with 2-3 escorted monks.",
+      "relics": "{civ}: take the relics in Castle, with 2-3 escorted monks.",
+      "trade": "{civ}: trade from Castle to {n, plural, one {the trade post} other {the # trade posts}}.",
+      "water": "{civ}: an early dock for the fish and control of the water.",
+      "openRaid": "{civ}: open map, raid their villagers with {units}."
+    },
+    "briefLabels": {
+      "threats": "Against them",
+      "together": "Together",
+      "actions": "On the map",
+      "imperial": "Imperial"
+    }
   },
   "Seo": {
     "home": {
