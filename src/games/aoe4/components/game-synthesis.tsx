@@ -70,19 +70,25 @@ export async function KeyFigures({ figures, lang, solo }: { figures: KeyFigure[]
 }
 
 /** One thing that worked, one to work on, with a way to practise it. */
+/** The first sentence of a finding, when it is short: the synthesis keeps one line, the tabs keep the rest. */
+const firstSentence = (s: string) => {
+  const one = s.split(/(?<=\.)\s/)[0];
+  return one.length <= 90 ? one : null;
+};
+
 export async function Takeaways({ worked, improve, practiseHref }: { worked: Finding | undefined; improve: Finding | undefined; practiseHref: string }) {
   const t = await getTranslations("GameAnalysis.synthesis");
   return (
-    <div className="grid gap-3 md:grid-cols-2">
+    <div className="grid items-start gap-3 md:grid-cols-2">
       <div className="rounded-xl border border-border border-l-4 border-l-teal bg-card p-4">
         <p className="text-xs font-medium text-teal">{t("worked")}</p>
         <p className="mt-1 text-sm font-semibold">{worked?.title ?? t("workedNone")}</p>
-        {worked && <p className="mt-1 text-sm text-muted-foreground">{worked.detail}</p>}
+        {worked && firstSentence(worked.detail) && <p className="mt-1 text-sm text-muted-foreground">{firstSentence(worked.detail)}</p>}
       </div>
       <div className="rounded-xl border border-border border-l-4 border-l-brand bg-card p-4">
         <p className="text-xs font-medium text-brand-text">{t("improve")}</p>
         <p className="mt-1 text-sm font-semibold">{improve?.title ?? t("improveNone")}</p>
-        {improve && <p className="mt-1 text-sm text-muted-foreground">{improve.detail}</p>}
+        {improve && firstSentence(improve.detail) && <p className="mt-1 text-sm text-muted-foreground">{firstSentence(improve.detail)}</p>}
         <Link href={practiseHref} className="mt-2 inline-block text-sm font-medium text-brand-text underline-offset-4 hover:underline">
           {t("practise")}
         </Link>
