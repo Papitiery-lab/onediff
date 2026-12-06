@@ -2,6 +2,7 @@ import { cacheLife } from "next/cache";
 import { AOE4WORLD_HEADERS } from "../aoe4world/user-agent";
 import { getFrench, KINDS, type Armor, type Costs, type Kind } from "./catalog";
 import { resolve } from "./names";
+import { applyPatchFixes } from "@/games/aoe4/data/patch-fixes";
 
 // Encyclopedia catalogue: every unit, building and technology from https://data.aoe4world.com
 // (MIT licence), with the official French names of the game, sorted into groups (role of a
@@ -167,7 +168,7 @@ async function rawFile(kind: Kind): Promise<RawElement[]> {
   // The source files are 1–2 MB: only trimmed results are cached.
   const res = await fetch(`${BASE}/${KINDS[kind].file}/all-optimized.json`, { cache: "no-store", headers: AOE4WORLD_HEADERS });
   if (!res.ok) throw new Error(`data.aoe4world ${res.status}`);
-  return ((await res.json()) as { data: RawElement[] }).data;
+  return applyPatchFixes(((await res.json()) as { data: RawElement[] }).data);
 }
 
 /** French name: the game's own French texts, then the names dictionary, then English. */

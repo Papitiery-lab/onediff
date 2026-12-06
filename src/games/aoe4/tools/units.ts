@@ -2,6 +2,7 @@ import { cacheLife } from "next/cache";
 import { AOE4WORLD_HEADERS } from "../aoe4world/user-agent";
 import { DATA_CIVS } from "../data/civs";
 import { frenchName } from "../data/catalog";
+import { applyPatchFixes } from "@/games/aoe4/data/patch-fixes";
 
 /**
  * Land units for the tools (combat simulator, production calculator), from the game data of
@@ -116,7 +117,7 @@ export async function getToolUnits(): Promise<ToolUnit[]> {
   cacheLife("days");
   const res = await fetch("https://data.aoe4world.com/units/all-unified.json", { cache: "no-store", headers: AOE4WORLD_HEADERS });
   if (!res.ok) throw new Error(`data.aoe4world ${res.status}`);
-  const { data } = (await res.json()) as { data: { variations: RawVariation[] }[] };
+  const data = applyPatchFixes(((await res.json()) as { data: { id: string; variations: RawVariation[] }[] }).data);
   return mergeVariations(data.flatMap((u) => u.variations.map(toToolUnit).filter((x): x is ToolUnit => x !== null)));
 }
 
