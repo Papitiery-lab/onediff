@@ -33,7 +33,8 @@ export async function gamePageMetadata(rawId: string, rawGame: string): Promise<
   const players = (game?.teams ?? []).flat().map((s) => ((s as { player?: GamePlayer }).player ?? (s as unknown as GamePlayer)));
   const me = players.find((p) => p?.profile_id === id);
   if (!game || !me) return fallback;
-  const result = t(`game.${me.result ?? "none"}`);
+  // aoe4world also says "noresult" (game cut short): only win and loss have their own word.
+  const result = t(`game.${me.result === "win" || me.result === "loss" ? me.result : "none"}`);
   const values = {
     name: me.name,
     civ: civLabel(me.civilization, lang),
