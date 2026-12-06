@@ -734,6 +734,20 @@
     "iosHelp": "Tap <share></share> Share, then “Add to Home Screen”."
   },
   "GameAnalysis": {
+    "split": {
+      "title": "Where resources go, fights one by one",
+      "army": "Army",
+      "eco": "Economy (villagers…)",
+      "other": "Buildings, techs",
+      "unspent": "Never spent",
+      "kills": "Units killed",
+      "deaths": "Units lost",
+      "killed": "Value killed (estimated)",
+      "lost": "Value lost",
+      "efficiency": "Fight efficiency",
+      "you": "you",
+      "note": "Split of everything the player gathered. Value killed is an estimate: the game does not say who killed what in a team game, so kills are multiplied by the average value of a unit lost by the other side."
+    },
     "tabs": {
       "label": "Analysis sections",
       "resume": "Scoreboard",
