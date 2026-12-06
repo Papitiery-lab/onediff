@@ -54,3 +54,22 @@ describe("levelFilter", () => {
     expect(levelFilter("qm_1v1", { rang: "gold", elo: "900-999" })).toMatchObject({ param: "elo", value: "900-999", ranks: false });
   });
 });
+
+import { cumulativeFilter, mergeCivStats } from "./stats";
+
+describe("cumulative tier list levels", () => {
+  it("reads 'platinum and above' as one open range, silver as two added up, bronze as everyone", () => {
+    expect(cumulativeFilter("rm_solo", { rang: "platinum" }).ratings).toEqual([">1000"]);
+    expect(cumulativeFilter("rm_solo", { rang: "silver" }).ratings).toEqual(["500-699", ">700"]);
+    expect(cumulativeFilter("rm_solo", {}).ratings).toEqual([undefined]);
+    expect(cumulativeFilter("rm_solo", { rang: "bronze" }).value).toBeUndefined();
+  });
+  it("adds civilization stats, weighting rates by games", () => {
+    const merged = mergeCivStats([
+      [{ civilization: "french", win_rate: 50, pick_rate: 10, games_count: 100 }],
+      [{ civilization: "french", win_rate: 60, pick_rate: 10, games_count: 300 }],
+    ]);
+    expect(merged[0].games_count).toBe(400);
+    expect(merged[0].win_rate).toBeCloseTo(57.5);
+  });
+});

@@ -36,7 +36,7 @@ import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { StatBlock, TitleTag, WinRow } from "@/games/aoe4/components/stat-blocks";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Lang } from "@/i18n/format";
-import { digestLabel } from "@/games/aoe4/analysis/digest-labels";
+import { digestLabel, titleHelp } from "@/games/aoe4/analysis/digest-labels";
 
 type Search = { mode?: string; saison?: string; avec?: string; seul?: string };
 
@@ -187,7 +187,7 @@ async function TitlesBlock({ read, games, lang }: { read: Read; games: AccountGa
                 <ul className="flex flex-col gap-2">
                   {titles.map((ti) => (
                     <li key={ti.id} className="flex items-center justify-between gap-2">
-                      <TitleTag id={ti.id} label={digestLabel(ti.label, lang)} good={ti.good} />
+                      <TitleTag id={ti.id} label={digestLabel(ti.label, lang)} good={ti.good} help={titleHelp(ti.id, lang)} />
                       <span className="text-[13px] text-muted-foreground">
                         {t("games", { count: ti.games })}
                       </span>

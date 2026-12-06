@@ -56,6 +56,51 @@ export function levelFilter(mode: string, sp: { rang?: string; elo?: string }) {
   return { param: "rang" as const, value, rating: value ? RANK_RATING[value] : undefined, ranks: true as const, options: [...RANKS] as string[] };
 }
 
+/**
+ * Tier lists count "this league and above" (Martin, 06/12: nobody wants a Platinum-only list). aoe4world only takes
+ * a few open ranges (> 700, > 1000, > 1200, > 1400), so Silver and above is the sum of 500-699 and > 700;
+ * Bronze and above is everyone (no filter).
+ */
+export const CUMULATIVE_RATING: Record<Rank, (string | undefined)[]> = {
+  bronze: [undefined],
+  silver: ["500-699", ">700"],
+  gold: [">700"],
+  platinum: [">1000"],
+  diamond: [">1200"],
+  conqueror: [">1400"],
+};
+
+/** Level filter of the tier list: "Bronze and above" … "Conqueror". Quick match keeps its Elo brackets. */
+export function cumulativeFilter(mode: string, sp: { rang?: string; elo?: string }) {
+  if (mode.startsWith("qm_")) return { ...levelFilter(mode, sp), ratings: [levelFilter(mode, sp).rating], cumulative: false as const };
+  const value: Rank | undefined = isRank(sp.rang) && sp.rang !== "bronze" ? sp.rang : undefined;
+  return { param: "rang" as const, value, rating: undefined, ratings: CUMULATIVE_RATING[value ?? "bronze"], ranks: true as const, options: RANKS.slice(1) as string[], cumulative: true as const };
+}
+
+/** Adds up civilization stats of several rating ranges: games add up, rates are weighted by games. */
+export function mergeCivStats<T extends { civilization: string; win_rate: number; pick_rate?: number; games_count: number; duration_median?: number }>(lists: T[][]): T[] {
+  const by = new Map<string, { base: T; games: number; win: number; pick: number; dur: number }>();
+  const totals = lists.map((l) => l.reduce((s, c) => s + c.games_count, 0));
+  const grand = totals.reduce((a, b) => a + b, 0) || 1;
+  lists.forEach((l, i) =>
+    l.forEach((c) => {
+      const e = by.get(c.civilization) ?? { base: c, games: 0, win: 0, pick: 0, dur: 0 };
+      e.games += c.games_count;
+      e.win += c.win_rate * c.games_count;
+      e.pick += (c.pick_rate ?? 0) * totals[i];
+      e.dur += (c.duration_median ?? 0) * c.games_count;
+      by.set(c.civilization, e);
+    }),
+  );
+  return [...by.values()].map((e) => ({
+    ...e.base,
+    games_count: e.games,
+    win_rate: e.games ? e.win / e.games : 0,
+    pick_rate: e.base.pick_rate === undefined ? undefined : e.pick / grand,
+    duration_median: e.base.duration_median === undefined ? undefined : e.games ? e.dur / e.games : 0,
+  }));
+}
+
 export const bracketsFor = (mode: string) => (mode.startsWith("qm_") ? QUICK_BRACKETS : RANKED_BRACKETS);
 export const bracketLabel = (b: string, lang: "fr" | "en" = "fr") =>
   lang === "en"

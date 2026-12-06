@@ -11,7 +11,12 @@ import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { TierSourceTabs } from "@/games/aoe4/components/tier-source-tabs";
 import { pct, type Lang } from "@/i18n/format";
+import { FilterLinks } from "@/components/common/filter-links";
+import type { MapKind } from "@/games/aoe4/maps/maps";
 import { cn } from "@/lib/utils";
+
+const KINDS = ["all", "land", "hybrid", "water"] as const;
+type Kind = (typeof KINDS)[number];
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("ProTier");
@@ -26,16 +31,24 @@ const TIER_STYLE: Record<ProCivRow["tier"], string> = {
   D: "bg-muted text-muted-foreground",
 };
 
-async function ProTiers() {
+async function ProTiers({ searchParams }: { searchParams: Promise<{ carte?: string }> }) {
+  const sp = await searchParams;
+  const kind: Kind = (KINDS as readonly string[]).includes(sp.carte ?? "") ? (sp.carte as Kind) : "all";
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("ProTier");
   const data = await proMetaData();
   if (!data) return <p className="text-muted-foreground">{t("unavailable")}</p>;
-  const tiers = (["S", "A", "B", "C", "D"] as const).map((tier) => ({ tier, rows: data.rows.filter((r) => r.tier === tier) }));
+  const view = kind === "all" ? data : data.byKind[kind as MapKind];
+  const tiers = (["S", "A", "B", "C", "D"] as const).map((tier) => ({ tier, rows: view.rows.filter((r) => r.tier === tier) }));
   return (
     <>
+      <FilterLinks
+        label={t("mapKind")}
+        current={kind}
+        items={KINDS.map((k) => ({ value: k, label: t(`kind.${k}`), href: k === "all" ? "/aoe4/esport/tier-list" : `/aoe4/esport/tier-list?carte=${k}` }))}
+      />
       <p className="text-sm text-muted-foreground">
-        {t("from", { games: data.games, drafts: data.drafts })}{" "}
+        {kind === "all" ? t("from", { games: data.games, drafts: data.drafts }) : t("fromKind", { games: view.games })}{" "}
         {data.tournaments.map((x, i) => (
           <span key={x.page}>
             {i > 0 && ", "}
@@ -67,8 +80,8 @@ async function ProTiers() {
                           {r.played ? pct((r.wins / r.played) * 100, lang) : "–"}
                         </span>
                         <span>{t("played", { count: r.played })}</span>
-                        {data.drafts > 0 && <span className={cn(r.banned > 0 && "text-danger")}>{t("banned", { count: r.banned })}</span>}
-                        {data.drafts > 0 && <span className="hidden sm:inline">{t("picked", { count: r.picked })}</span>}
+                        {view.drafts > 0 && <span className={cn(r.banned > 0 && "text-danger")}>{t("banned", { count: r.banned })}</span>}
+                        {view.drafts > 0 && <span className="hidden sm:inline">{t("picked", { count: r.picked })}</span>}
                       </span>
                     </li>
                   ))}
@@ -78,19 +91,19 @@ async function ProTiers() {
           </Card>
         ))}
       </div>
-      <p className="max-w-3xl text-xs text-muted-foreground">{data.drafts > 0 ? t("method") : t("methodNoDrafts")}</p>
+      <p className="max-w-3xl text-xs text-muted-foreground">{view.drafts > 0 ? t("method") : t("methodNoDrafts")}</p>
     </>
   );
 }
 
-export default async function ProTierListPage() {
+export default async function ProTierListPage({ searchParams }: { searchParams: Promise<{ carte?: string }> }) {
   const t = await getTranslations("ProTier");
   return (
     <section className="space-y-5">
       <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
       <TierSourceTabs current="pro" />
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
-        <ProTiers />
+        <ProTiers searchParams={searchParams} />
       </Suspense>
       <PageSources summary={<>Liquipedia (CC BY-SA), aoe2cm.net</>}>{t("sources")}</PageSources>
     </section>

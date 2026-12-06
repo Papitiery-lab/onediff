@@ -140,6 +140,25 @@
     "empty": "Aucun profil trouvé.",
     "shortcut": "Appuie sur / pour chercher"
   },
+  "Aoe4Watch": {
+      "title": "Regarder des créateurs",
+      "intro": "Les dernières parties des créateurs de contenu. Choisis ta civilisation et le niveau de jeu pour voir comment les meilleurs la jouent, puis ouvre le replay au moment où la partie commence.",
+      "loading": "Recherche des parties…",
+      "civ": "Civilisation",
+      "allCivs": "Toutes",
+      "level": "Niveau",
+      "allLevels": "Tous",
+      "none": "Aucune partie de créateur pour ce choix.",
+      "vs": "contre",
+      "watchTwitch": "Regarder sur Twitch",
+      "watchYoutube": "Regarder sur YouTube",
+      "channelTwitch": "Replays Twitch",
+      "channelYoutube": "Replays YouTube",
+      "analysis": "Analyse",
+      "noteApp": "Les liens ouvrent l'appli Twitch ou YouTube si elle est installée, directement au début de la partie (à quelques minutes près sur YouTube).",
+      "noteNoTwitch": "Les replays YouTube s'ouvrent dans l'appli YouTube si elle est installée, au début de la partie (à quelques minutes près). Pour Twitch, le lien mène aux replays de la chaîne : le lien exact à la seconde arrive avec la clé Twitch du site.",
+      "sources": "Parties : aoe4world. Replays : flux YouTube des créateurs et API Twitch."
+  },
   "Nav": {
     "home": "Accueil",
     "meta": "Méta",
@@ -149,6 +168,8 @@
     "tierList": "Tier list",
     "matchups": "Matchups",
     "leaderboards": "Classements",
+    "watch": "Regarder",
+    "watchDesc": "Les parties des créateurs, au bon moment du replay",
     "bestGames": "Meilleures parties",
     "builds": "Builds",
     "encyclopedia": "Encyclopédie",
@@ -419,6 +440,8 @@
     "loading": "Recherche…"
   },
   "Aoe4Civs": {
+    "plus": "{rank} et plus",
+    "allRanksPlus": "Bronze et plus",
     "title": "Civilisations",
     "metaTitle": "Tier list des civilisations AoE IV",
     "mode": "Mode",
@@ -683,6 +706,9 @@
     "intro": "Les dernières vidéos des créateurs AoE IV, les plus regardées du moment et les vidéos qui présentent les builds.",
     "source": "Vidéos YouTube des chaînes {channels}, mises à jour toutes les heures.",
     "loading": "Chargement des vidéos…",
+    "civFilter": "Filtrer par civilisation",
+    "allCivs": "Toutes",
+    "noneCiv": "Pas encore de vidéo pour {civ} avec ces filtres.",
     "langFilter": "Langue des vidéos",
     "lang": "{l, select, fr {En français} en {En anglais} es {En espagnol} other {Toutes}}",
     "latest": "Dernières sorties",
@@ -1656,6 +1682,9 @@
     "soloSources": "Solo queue : parties classées lues par 1DIFF via l’API Riot Games."
   },
   "ProTier": {
+    "mapKind": "Type de carte",
+    "kind": { "all": "Toutes les cartes", "land": "Terrestres", "hybrid": "Hybrides", "water": "Eau" },
+    "fromKind": "D'après {games} parties de ce type de carte dans les derniers grands tournois (les drafts ne disent pas la carte : seuls les jeux comptent) :",
     "title": "Tier list des pros",
     "metaTitle": "Tier list pro AoE IV (tournois)",
     "source": "Source de la tier list",

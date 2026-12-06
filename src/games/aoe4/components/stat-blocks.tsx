@@ -47,9 +47,19 @@ export function WinRow({ name, rate, games, wins }: { name: ReactNode; rate: num
 }
 
 /** A title earned in a game (MVP, Porté…), as a small pixel tag: mustard for MVP, teal when good, coral when not. */
-export function TitleTag({ label, good, id }: { label: string; good: boolean; id?: string }) {
+export function TitleTag({ label, good, id, help }: { label: string; good: boolean; id?: string; help?: string }) {
   const tone = id === "mvp" || label === "MVP" ? "bg-mustard" : good ? "bg-teal" : "bg-danger";
   return (
-    <span className={cn("inline-flex h-[22px] items-center rounded-md px-2 text-[11px] font-bold whitespace-nowrap text-[#2b160c]", tone)}>{label}</span>
+    <span className="group/title relative inline-flex">
+      <span className={cn("inline-flex h-[22px] items-center rounded-md px-2 text-[11px] font-bold whitespace-nowrap text-[#2b160c]", tone, help && "cursor-help")}>{label}</span>
+      {help && (
+        <span
+          role="tooltip"
+          className="pointer-events-none invisible absolute top-full left-0 z-30 mt-1 w-60 max-w-[80vw] rounded-lg border border-foreground/20 bg-popover p-2 text-xs font-normal whitespace-normal text-popover-foreground opacity-0 shadow-lg transition-opacity group-hover/title:visible group-hover/title:opacity-100"
+        >
+          {help}
+        </span>
+      )}
+    </span>
   );
 }

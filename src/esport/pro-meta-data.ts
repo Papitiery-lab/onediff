@@ -2,12 +2,15 @@ import { cacheLife } from "next/cache";
 import { civDrafts } from "./aoe2cm/client";
 import { aoe4Tournament, aoe4Tournaments } from "./liquipedia/client";
 import type { TournamentPage } from "./liquipedia/tournament";
-import { proMeta, type ProMeta } from "./pro-meta";
+import { MAPS, type MapKind } from "@/games/aoe4/maps/maps";
+import { mapKey, proMeta, type ProMeta } from "./pro-meta";
 
 /** How many recent S- and A-tier tournaments feed the pro tier list. */
 export const PRO_TOURNAMENTS = 3;
 
-export type ProMetaData = ProMeta & { tournaments: { page: string; name: string; tier: string | null; end: string | null }[] };
+export type ProMetaData = ProMeta & {
+  /** The same list for the games played on land, hybrid and water maps (games only, no drafts). */
+  byKind: Record<MapKind, ProMeta>; tournaments: { page: string; name: string; tier: string | null; end: string | null }[] };
 
 /**
  * Pro tier list from the latest big tournaments (ongoing or finished, S and A tiers).
@@ -39,5 +42,8 @@ export async function proMetaData(): Promise<ProMetaData | null> {
   else cacheLife("hours");
   const ids = pages.flatMap((p) => p.stages.flatMap((s) => s.groups.flatMap((g) => g.matches.filter((m) => m.winner).flatMap((m) => m.civDrafts))));
   const { drafts } = await civDrafts(ids, 400);
-  return { ...proMeta(pages, drafts), tournaments: pages.map((p) => ({ page: p.page, name: p.name, tier: p.tier, end: p.end })) };
+  const byKind = Object.fromEntries(
+    (["land", "hybrid", "water"] as const).map((k) => [k, proMeta(pages, drafts, new Set(MAPS.filter((m) => m.kind === k).map((m) => mapKey(m.name))))]),
+  ) as Record<MapKind, ProMeta>;
+  return { ...proMeta(pages, drafts), byKind, tournaments: pages.map((p) => ({ page: p.page, name: p.name, tier: p.tier, end: p.end })) };
 }
