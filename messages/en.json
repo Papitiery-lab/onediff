@@ -402,7 +402,9 @@
     "tooFew": "Not enough games to rank: {list}.",
     "loading": "Loading statistics…",
     "mapGamesCount": "{count} games",
-    "rule": "Ranked by win rate, from {min} games."
+    "rule": "Ranked by win rate, from {min} games.",
+    "rank": "Rank",
+    "allRanks": "All ranks"
   },
   "Aoe4Stats": {
     "filter": "{key, select, rm_1v1 {Ranked 1v1} rm_solo {Ranked solo} rm_team {Ranked team} rm_2v2 {Ranked 2v2} rm_3v3 {Ranked 3v3} rm_4v4 {Ranked 4v4} qm_1v1 {Quick Match 1v1} qm_2v2 {Quick Match 2v2} qm_3v3 {Quick Match 3v3} qm_4v4 {Quick Match 4v4} other {{key}}}",
@@ -1000,7 +1002,9 @@
     "map": "Map",
     "why": "{kind, select, core {Top players' main unit, {share}} backbone {Rounds out the pros' army, {share}} antiCav {Against {units}} antiArmor {Pierces armour ({units})} antiRanged {Runs down {units}} antiLight {Shoots down {units}} front {Melee line in front of the shots} ranged {Shots behind the line} coreUsual {The civ's main unit} backboneUsual {Rounds out the usual army} other {}}",
     "duty": "Team duty",
-    "armySource": "Units from {games} top 100 games, then fitted to the other team"
+    "armySource": "Units from {games} top 100 games, then fitted to the other team",
+    "rank": "Rank",
+    "allRanks": "All ranks"
   },
   "Seo": {
     "home": {

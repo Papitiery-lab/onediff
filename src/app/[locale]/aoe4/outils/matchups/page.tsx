@@ -1,7 +1,8 @@
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
-import { bracketLabel, bracketsFor } from "@/games/aoe4/aoe4world/stats";
+import { levelFilter } from "@/games/aoe4/aoe4world/stats";
+import { LevelFilter } from "@/games/aoe4/components/level-filter";
 import { getMatchupStats, matchupsOf, matrix, MIN_MATCHUP_GAMES, type MatchupStat } from "@/games/aoe4/tools/matchups";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { Card, CardContent } from "@/components/ui/card";
@@ -10,7 +11,7 @@ import { flagSrc } from "@/games/aoe4/components/civ-flag";
 
 export const metadata = { title: "Matchups des civilisations AoE IV" };
 
-type Search = { mode?: string; elo?: string; civ?: string };
+type Search = { mode?: string; elo?: string; rang?: string; civ?: string };
 const PATH = "/aoe4/outils/matchups";
 // aoe4world publishes matchups for 1v1 only.
 const MODES = [
@@ -174,11 +175,10 @@ function Table({ data, base }: { data: MatchupStat[]; base: Record<string, strin
 async function Matchups({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
   const mode = MODES.some((m) => m.id === sp.mode) ? sp.mode! : "rm_solo";
-  const brackets = bracketsFor(mode);
-  const elo = sp.elo && brackets.includes(sp.elo) ? sp.elo : undefined;
-  const stats = await getMatchupStats(mode, elo);
+  const level = levelFilter(mode, sp);
+  const stats = await getMatchupStats(mode, level.rating);
   const civ = stats.data.some((m) => m.civilization === sp.civ) ? sp.civ : undefined;
-  const base = { mode: mode === "rm_solo" ? undefined : mode, elo, civ };
+  const base = { mode: mode === "rm_solo" ? undefined : mode, [level.param]: level.value, civ };
   const games = stats.data.reduce((s, m) => s + m.games_count, 0) / 2;
 
   return (
@@ -187,16 +187,9 @@ async function Matchups({ searchParams }: { searchParams: Promise<Search> }) {
         <FilterLinks
           label="Mode"
           current={mode}
-          items={MODES.map((m) => ({ value: m.id, label: m.label, href: withParams(PATH, {}, { mode: m.id === "rm_solo" ? undefined : m.id, civ }) }))}
+          items={MODES.map((m) => ({ value: m.id, label: m.label, href: withParams(PATH, {}, { mode: m.id === "rm_solo" ? undefined : m.id, civ, rang: !m.id.startsWith("qm_") && level.ranks ? level.value : undefined }) }))}
         />
-        <FilterLinks
-          label="Elo"
-          current={elo ?? "all"}
-          items={[
-            { value: "all", label: "Tous les Elo", href: withParams(PATH, base, { elo: undefined }) },
-            ...brackets.map((b) => ({ value: b, label: bracketLabel(b), href: withParams(PATH, base, { elo: b }) })),
-          ]}
-        />
+        <LevelFilter filter={level} path={PATH} base={base} lang="fr" labels={{ rank: "Rang", allRanks: "Tous les rangs", elo: "Elo", allElo: "Tous les Elo" }} />
       </div>
       <p className="text-sm text-muted-foreground">
         {Math.round(games).toLocaleString("fr-FR")} parties analysées par aoe4world, patch {stats.patch.split(",").pop()}.

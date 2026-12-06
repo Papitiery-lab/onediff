@@ -101,8 +101,8 @@ async function Content() {
         <p className="text-xs text-muted-foreground">
           Le taux de victoire porte sur peu de parties : il donne une tendance, pas une tier list. Pour les chiffres sur des milliers de
           parties, filtre la{" "}
-          <Link href="/aoe4/civilisations?elo=%3E1700" className="text-brand-text hover:underline">
-            tier list sur plus de 1700
+          <Link href="/aoe4/civilisations?rang=conqueror" className="text-brand-text hover:underline">
+            tier list des Conquérants
           </Link>
           .
         </p>

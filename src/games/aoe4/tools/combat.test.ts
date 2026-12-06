@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("next/cache", () => ({ cacheLife: () => {} }));
 import { equalCost, hitOf, simulate } from "./combat";
-import { mergeVariations, unitsFor, type ToolUnit } from "./units";
+import { closestUnit, mergeVariations, unitsFor, type ToolUnit } from "./units";
 import { plan } from "./production";
 
 const base = (o: Partial<ToolUnit>): ToolUnit => ({
@@ -92,5 +92,17 @@ describe("frames", () => {
     expect(last.b).toBe(0);
     expect(last.hpB).toBe(0);
     expect(last.hpA).toBeLessThan(800);
+  });
+});
+
+describe("closestUnit", () => {
+  const knight = base({ id: "royal-knight-2", baseId: "royal-knight", civs: ["fr"], classes: ["land_military", "cavalry", "cavalry_armored", "heavy", "knight", "melee"] });
+  const lancer = base({ id: "lancer-3", baseId: "lancer", civs: ["ch"], classes: ["land_military", "cavalry", "cavalry_armored", "heavy", "knight", "melee"] });
+  const chinese = [{ ...spear, civs: ["ch"] }, { ...archer, civs: ["ch"] }, { ...horseman, civs: ["ch"] }, lancer];
+  it("keeps the same unit when the civ has it", () => {
+    expect(closestUnit(chinese, spear)?.id).toBe("spearman-2");
+  });
+  it("gives the civ's equivalent of a unit it does not have", () => {
+    expect(closestUnit(chinese, knight)?.baseId).toBe("lancer");
   });
 });

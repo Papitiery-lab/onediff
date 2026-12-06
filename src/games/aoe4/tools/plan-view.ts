@@ -7,6 +7,7 @@ import fr from "../../../../messages/fr.json";
 import en from "../../../../messages/en.json";
 import { getCivStats } from "@/games/aoe4/aoe4world/client";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
+import { RANK_RATING, RANKS, type Rank } from "@/games/aoe4/aoe4world/stats";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { availableUnits, getUnits, type DataUnit } from "@/games/aoe4/data/counters";
 import { isArmy, roleOf, type ArmyData, type ProArmies, type UnitPick, type UnitRole } from "@/games/aoe4/tools/armies";
@@ -46,37 +47,42 @@ export function civsFrom(get: (key: string) => string | null | undefined, prefix
     .map((i) => get(`${prefix}${i}`))
     .filter((c): c is string => !!c && TEAM_CIVS.includes(c));
 }
-export function planHref(mode: TeamMode, ours: string[], theirs: string[], map?: string | null): string {
+export function planHref(mode: TeamMode, ours: string[], theirs: string[], map?: string | null, rank?: Rank | null): string {
   const q = new URLSearchParams({ mode });
   ours.forEach((c, i) => q.set(`n${i + 1}`, c));
   theirs.forEach((c, i) => q.set(`e${i + 1}`, c));
   if (map) q.set("carte", map);
+  if (rank) q.set("rang", rank);
   return `${PLAN_PATH}?${q}`;
 }
 /** Maps with a sheet, for the map picker: slug and name. */
 export const PLAN_MAPS = MAPS.map((m) => ({ slug: m.slug, name: m.name }));
 
-async function winRates(mode: TeamMode): Promise<Record<string, number>> {
+/** League from a URL param (`?rang=gold`), or null for every level. */
+export const rankOf = (v?: string | null): Rank | null => ((RANKS as readonly string[]).includes(v ?? "") ? (v as Rank) : null);
+
+async function winRates(mode: TeamMode, rank: Rank | null): Promise<Record<string, number>> {
   try {
-    const stats = await getCivStats(statsLeaderboard(mode));
+    const stats = await getCivStats(statsLeaderboard(mode), { rating: rank ? RANK_RATING[rank] : undefined });
     return Object.fromEntries(stats.data.map((d) => [d.civilization, d.win_rate]));
   } catch {
     return {};
   }
 }
 
-async function matchups(mode: TeamMode): Promise<Matchups> {
+async function matchups(mode: TeamMode, rank: Rank | null): Promise<Matchups> {
   if (mode !== "rm_1v1") return {};
   try {
-    const stats = await getMatchupStats("rm_solo");
+    const stats = await getMatchupStats("rm_solo", rank ? RANK_RATING[rank] : undefined);
     return Object.fromEntries(stats.data.map((m) => [`${m.civilization}>${m.other_civilization}`, [m.win_rate, m.games_count] as [number, number]]));
   } catch {
     return {};
   }
 }
 
-export async function modelFor(mode: TeamMode): Promise<TeamModel> {
-  const [rates, vs] = await Promise.all([winRates(mode), matchups(mode)]);
+/** Civ strength (and 1v1 matchups) at a league, or at every level. The pairs come from the top players. */
+export async function modelFor(mode: TeamMode, rank: Rank | null = null): Promise<TeamModel> {
+  const [rates, vs] = await Promise.all([winRates(mode, rank), matchups(mode, rank)]);
   return teamModel(mode === "rm_1v1" ? EMPTY_SAMPLE : sample.modes[mode], rates, vs);
 }
 
@@ -127,14 +133,14 @@ export type PlanView = {
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 /** The plan of `ours` (against `theirs` when known), with every text in `lang`. */
-export async function planView(mode: TeamMode, ours: string[], theirs: string[], lang: Lang, map?: string | null): Promise<PlanView> {
+export async function planView(mode: TeamMode, ours: string[], theirs: string[], lang: Lang, map?: string | null, rank: Rank | null = null): Promise<PlanView> {
   const size = teamSize(mode);
   ours = ours.slice(0, size);
   theirs = theirs.slice(0, size);
   // createTranslator, not getTranslations: route handlers have no locale segment to read.
   const t = createTranslator({ locale: lang, messages: lang === "en" ? en : fr, namespace: "Aoe4Teams" });
   const [model, units, icons] = await Promise.all([
-    modelFor(mode),
+    modelFor(mode, rank),
     getUnits().catch(() => null),
     itemIconMap().catch(() => new Map<string, string>()),
   ]);
@@ -178,7 +184,7 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
   });
   return {
     mode,
-    href: planHref(mode, ours, theirs, sheet?.slug),
+    href: planHref(mode, ours, theirs, sheet?.slug, rank),
     chance: plan.chance,
     chanceText: pct(plan.chance * 100, lang),
     players: plan.players.map(player),
