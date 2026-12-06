@@ -1262,6 +1262,10 @@
     "sc2": {
       "title": "StarCraft II : ladder, joueurs pro, e-sport et unités",
       "description": "Cherche ton profil StarCraft II, suis le top Grand Maître par région, les grands tournois et toutes les unités des trois races."
+    },
+    "lolTierList": {
+      "title": "Tier list League of Legends",
+      "description": "Les champions les plus forts de LoL par rôle, en solo queue et en compétition : victoires, choix, bans et présence."
     }
   },
   "Aoe4Maps": {
@@ -1520,5 +1524,33 @@
     "sourcesLiquipedia": "Tournois : Liquipedia (liste des tournois de la barre latérale), mise à jour toutes les quelques heures.",
     "unit": "Unité",
     "building": "Bâtiment"
+  },
+  "LolTierList": {
+    "title": "Tier list",
+    "sourceLabel": "Source",
+    "soloQueue": "Solo queue",
+    "pro": "Pro",
+    "role": "Rôle",
+    "roles": {
+      "TOP": "Haut",
+      "JUNGLE": "Jungle",
+      "MIDDLE": "Milieu",
+      "BOTTOM": "Bas",
+      "UTILITY": "Support"
+    },
+    "loading": "Chargement…",
+    "soloEmpty": "La tier list solo queue s’affiche dès les premières parties classées analysées.",
+    "proEmpty": "Les matchs pros sont indisponibles pour le moment.",
+    "soloSummary": "Patch {patch} · {count} parties classées Émeraude+",
+    "proSummary": "{count} parties pros sur {days} jours",
+    "champion": "Champion",
+    "tier": "Tier",
+    "winRate": "Victoires",
+    "pickRate": "Choix",
+    "banRate": "Bans",
+    "presence": "Présence",
+    "games": "Parties",
+    "proSources": "Matchs pros : Leaguepedia, mis à jour toutes les quelques heures.",
+    "soloSources": "Solo queue : parties classées lues par 1DIFF via l’API Riot Games."
   }
 }
