@@ -106,7 +106,7 @@ export function missedReadings(summary: GameSummary, profileId: number): Reading
     out.push({
       tone: idle.missedResources >= 2000 ? "bad" : "risky",
       title: idle.townCenters > 1 ? "Centres-villes à l'arrêt" : "Centre-ville à l'arrêt",
-      detail: `Sur les ${Math.round(idle.window / 60)} premières minutes, ${idle.townCenters > 1 ? `tes ${idle.townCenters} centres-villes (le deuxième dès ${clock(idle.secondAt ?? 0)}) sont restés en tout` : "ton centre-ville est resté"} environ ${clock(idle.idle)} sans villageois en production. Les villageois manquants auraient récolté environ ${nf.format(idle.missedResources)} ressources. Estimation : un villageois toutes les 20 s par centre-ville, 40 ressources par minute chacun ; le temps passé sur une technologie du centre-ville compte ici comme un arrêt.`,
+      detail: `Sur les ${Math.round(idle.window / 60)} premières minutes, ${idle.townCenters > 1 ? `tes ${idle.townCenters} centres-villes (le deuxième dès ${clock(idle.secondAt ?? 0)}) sont restés en tout` : "ton centre-ville est resté"} environ ${clock(idle.idle)} sans villageois en production. Les villageois manquants auraient récolté environ ${nf.format(idle.missedResources)} ressources. Estimation : un villageois toutes les 20 s par centre-ville, ajusté selon la civilisation (Français, dynastie Song, villageois montés Jin, Vikings, Horde d'or), 40 ressources par minute chacun ; le temps passé sur une technologie du centre-ville compte ici comme un arrêt.`,
     });
   }
 

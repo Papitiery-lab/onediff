@@ -24,3 +24,31 @@ describe("villager production", () => {
     expect(t.stops.length).toBe(1);
   });
 });
+
+describe("villager production by civilization", () => {
+  const civPlayer = (civilization: string, items: object[], actions: Record<string, number[]> = {}) =>
+    ({ ...player(items as never), civilization, actions }) as unknown as SummaryPlayer;
+
+  it("expects French town centers to train 15 % faster in the Dark Age", () => {
+    // One villager every 20 s is the pace of other civilizations, but too slow for the French.
+    const slow = villagerTimeline(civPlayer("french", [unit("icons/races/common/units/villager", every(20, 30))]), 700);
+    const fast = villagerTimeline(civPlayer("french", [unit("icons/races/common/units/villager", every(17.4, 34))]), 700);
+    expect(slow.missing).toBeGreaterThanOrEqual(3);
+    expect(fast.missing).toBe(0);
+  });
+
+  it("lets Chinese villagers come 33 % faster after the Song dynasty", () => {
+    const vills = [...every(20, 15), ...every(15, 20, 315)];
+    const song = { type: "Unknown", icon: "icons/races/chinese/song", finished: [300], constructed: [], destroyed: [] };
+    expect(villagerTimeline(civPlayer("chinese", [unit("icons/races/common/units/villager", vills), song]), 620).missing).toBe(0);
+    // Without the Song dynasty, the same 20 s pace after 5:00 is normal, and 15 s is ahead of it.
+    const late = villagerTimeline(civPlayer("chinese", [unit("icons/races/common/units/villager", every(20, 30)), song]), 620);
+    expect(late.missing).toBeGreaterThanOrEqual(3);
+  });
+
+  it("counts Golden Horde pairs every 37 s and Vikings every 22 s as non-stop", () => {
+    const pairs = every(37, 20).flatMap((t) => [t, t]);
+    expect(villagerTimeline(civPlayer("golden_horde", [unit("icons/races/common/units/villager", pairs)]), 760).missing).toBe(0);
+    expect(villagerTimeline(civPlayer("vikings", [unit("icons/races/common/units/villager", every(22, 30))]), 700).missing).toBe(0);
+  });
+});

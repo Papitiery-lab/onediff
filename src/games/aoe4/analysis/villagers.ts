@@ -87,20 +87,55 @@ export function expectedVillagers(p: SummaryPlayer, t: number, events = townCent
 }
 
 /**
- * Town-center time a villager takes, in standard villagers (20 s): the Jin mounted villager takes
- * 35 s, so a Jin town center that never stops trains fewer of them (data.aoe4world, 06/12: the
- * "Production 0" of a Jin player who never stopped came from counting them at 20 s).
+ * How long a town center takes to train each villager, by civilization, age and bonus (Martin,
+ * 06/12: "les spécificités des civilisations"). Patch 17.1, from data.aoe4world and the official
+ * notes, checked against real games (French 17-18 s in the Dark Age, Golden Horde pairs every 37 s,
+ * Vikings 22 s, Chinese 15 s after the Song dynasty):
+ * - Jin mounted villager 35 s, Order of the Dragon gilded villager 23 s;
+ * - Golden Horde: 2 villagers every 37 s; Vikings: 22 s, 20 s once the Falkr saga is done;
+ * - French: town centers +15 % / +15 % / +20 % / +25 % faster in ages I to IV;
+ * - Chinese and Zhu Xi's Legacy: +33 % once the Song dynasty is reached.
+ * Short or local boosts (Pax Ottomana, Malian festival, Golden Age tier 3, Palace of Swabia,
+ * cisterns, Governor of Multan, Mongol double production) only make production faster than
+ * expected: they are left out, which can only hide missing villagers, never invent them.
  */
-const TRAIN_WEIGHT: Record<string, number> = { mounted_villager: 35 / VILLAGER_SECONDS, gilded_villager: 23 / VILLAGER_SECONDS };
+const UNIT_SECONDS: Record<string, number> = { mounted_villager: 35, gilded_villager: 23 };
+const FRENCH_SPEED = [1.15, 1.15, 1.2, 1.25];
+const SONG_SPEED = 1.33;
 
-/** Civilizations whose plain villager is slower (Vikings: 22 s). */
-const CIV_WEIGHT: Record<string, number> = { vikings: 22 / VILLAGER_SECONDS };
+/** When an item of the build order (a dynasty, a saga, a landmark) first appears, or null. */
+const firstAt = (p: SummaryPlayer, test: RegExp) =>
+  p.buildOrder
+    .filter((b) => test.test(itemKey(b.icon)))
+    .flatMap((b) => [...b.finished, ...b.constructed])
+    .reduce<number | null>((m, t) => (m === null || t < m ? t : m), null);
 
-/** Villagers trained, each with its town-center time in standard villagers, oldest first. */
+/** The age (0 = Dark) at time t, from the age-ups the summary records. */
+function ageIndexAt(p: SummaryPlayer, t: number): number {
+  const at = (key: "feudalAge" | "castleAge" | "imperialAge", n: number) =>
+    p.actions?.[key]?.[0] ?? p.analysis?.landmarks?.find((l) => l.newAge === n)?.gameTime ?? null;
+  return [at("feudalAge", 2), at("castleAge", 3), at("imperialAge", 4)].filter((x) => typeof x === "number" && x <= t).length;
+}
+
+/** Seconds of town-center time for one villager of this kind, trained at time t. */
+export function villagerTrainSeconds(p: SummaryPlayer, key: string, t: number, marks = civMarks(p)): number {
+  const civ = p.civilization;
+  let seconds = UNIT_SECONDS[key] ?? (civ === "golden_horde" ? 37 / 2 : civ === "vikings" ? (marks.falkr !== null && t >= marks.falkr ? 20 : 22) : VILLAGER_SECONDS);
+  if (civ === "french") seconds /= FRENCH_SPEED[ageIndexAt(p, t)] ?? 1;
+  if ((civ === "chinese" || civ === "zhu_xis_legacy") && marks.song !== null && t >= marks.song) seconds /= SONG_SPEED;
+  return seconds;
+}
+
+function civMarks(p: SummaryPlayer) {
+  return { song: firstAt(p, /^song$|song_dynasty/), falkr: firstAt(p, /falkr/) };
+}
+
+/** Villagers trained, each with its town-center time in standard villagers (20 s), oldest first. */
 export function villagerSlots(p: SummaryPlayer): { at: number; weight: number }[] {
+  const marks = civMarks(p);
   return p.buildOrder
     .filter((b) => b.type === "Unit" && /^(mounted_|gilded_)?villager$/.test(itemKey(b.icon)))
-    .flatMap((b) => b.finished.filter((t) => t > 0).map((at) => ({ at, weight: TRAIN_WEIGHT[itemKey(b.icon)] ?? CIV_WEIGHT[p.civilization] ?? 1 })))
+    .flatMap((b) => b.finished.filter((t) => t > 0).map((at) => ({ at, weight: villagerTrainSeconds(p, itemKey(b.icon), at, marks) / VILLAGER_SECONDS })))
     .sort((a, b) => a.at - b.at);
 }
 
@@ -130,8 +165,9 @@ export function villagerTimeline(p: SummaryPlayer, duration: number): VillagerTi
   let work = 0;
   counted.forEach((t, i) => {
     const weight = slots[i]?.weight ?? 1;
-    // A slower villager (35 s) leaves a longer gap without being a stop.
-    if (t - prev > Math.max(STOP_SECONDS, weight * VILLAGER_SECONDS + 15)) stops.push({ from: prev, to: t });
+    // A slower villager (35 s, or a Golden Horde pair every 37 s) leaves a longer gap without being a stop.
+    const batch = p.civilization === "golden_horde" ? 2 : 1;
+    if (t - prev > Math.max(STOP_SECONDS, batch * weight * VILLAGER_SECONDS + 15)) stops.push({ from: prev, to: t });
     // Just before this villager: the town-center work done so far, against what the town centers standing could do.
     const short = Math.floor(Math.min(VILLAGER_TARGET, expectedVillagers(p, t, events)) - work);
     work += weight;
