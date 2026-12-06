@@ -1,10 +1,11 @@
 import { Link } from "@/i18n/navigation";
 import { seoPage } from "@/core/site/seo";
+import { LevelFilter } from "@/games/aoe4/components/level-filter";
 import { LocalCombobox } from "@/components/common/local-combobox";
 import { Suspense } from "react";
 import { getCivStats, getMapCivStats, getMapStats } from "@/games/aoe4/aoe4world/client";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
-import { bracketLabel, bracketsFor, MIN_GAMES, modeOptionLabel, STATS_MODES, tierList, type Tier } from "@/games/aoe4/aoe4world/stats";
+import { levelFilter, MIN_GAMES, modeOptionLabel, STATS_MODES, tierList, type Tier } from "@/games/aoe4/aoe4world/stats";
 import { getLocale, getTranslations } from "next-intl/server";
 import { intlLocale, pct, type Lang } from "@/i18n/format";
 import type { Metadata } from "next";
@@ -16,7 +17,7 @@ import { cn } from "@/lib/utils";
 
 export const generateMetadata = (): Promise<Metadata> => seoPage("civs", PATH);
 
-type Search = { mode?: string; elo?: string; carte?: string };
+type Search = { mode?: string; elo?: string; rang?: string; carte?: string };
 const PATH = "/aoe4/civilisations";
 
 const TIER_STYLE: Record<Tier, string> = {
@@ -34,15 +35,15 @@ async function Stats({ searchParams }: { searchParams: Promise<Search> }) {
   const t = await getTranslations("Aoe4Civs");
   const nf = new Intl.NumberFormat(intlLocale(lang));
   const mode = STATS_MODES.some((m) => m.id === sp.mode) ? sp.mode! : "rm_solo";
-  const brackets = bracketsFor(mode);
-  const elo = sp.elo && brackets.includes(sp.elo) ? sp.elo : undefined;
+  const level = levelFilter(mode, sp);
+  const elo = level.rating;
   const mapsData = await getMapStats(mode, { rating: elo });
   const maps = [...mapsData.data].sort((a, b) => b.games_count - a.games_count);
   const mapId = maps.find((m) => String(m.map_id) === sp.carte)?.map_id;
   const stats = mapId ? await getMapCivStats(mode, mapId, { rating: elo }) : await getCivStats(mode, { rating: elo });
   const { tiers, tooFew } = tierList(stats.data);
   const total = stats.data.reduce((s, c) => s + c.games_count, 0);
-  const base = { mode: mode === "rm_solo" ? undefined : mode, elo, carte: mapId ? String(mapId) : undefined };
+  const base = { mode: mode === "rm_solo" ? undefined : mode, [level.param]: level.value, carte: mapId ? String(mapId) : undefined };
 
   return (
     <>
@@ -53,21 +54,14 @@ async function Stats({ searchParams }: { searchParams: Promise<Search> }) {
           items={STATS_MODES.map((m) => ({
             value: m.id,
             label: modeOptionLabel(m, lang),
-            // Elo brackets differ between ranked and quick match: reset it when switching.
-            href: withParams(PATH, {}, { mode: m.id === "rm_solo" ? undefined : m.id, carte: base.carte }),
+            // Ranked modes share the leagues; quick match has Elo brackets instead: keep the league between ranked modes.
+            href: withParams(PATH, {}, { mode: m.id === "rm_solo" ? undefined : m.id, carte: base.carte, rang: m.ranked && level.ranks ? level.value : undefined }),
           }))}
         />
-        <FilterLinks
-          label={t("elo")}
-          current={elo ?? "all"}
-          items={[
-            { value: "all", label: t("allElo"), href: withParams(PATH, base, { elo: undefined }) },
-            ...brackets.map((b) => ({ value: b, label: bracketLabel(b, lang), href: withParams(PATH, base, { elo: b }) })),
-          ]}
-        />
+        <LevelFilter filter={level} path={PATH} base={base} lang={lang} labels={{ rank: t("rank"), allRanks: t("allRanks"), elo: t("elo"), allElo: t("allElo") }} />
         <form action={PATH} className="flex flex-wrap items-center gap-2">
           {base.mode && <input type="hidden" name="mode" value={base.mode} />}
-          {elo && <input type="hidden" name="elo" value={elo} />}
+          {level.value && <input type="hidden" name={level.param} value={level.value} />}
           <span className="text-sm text-muted-foreground">
             {t("map")}
           </span>

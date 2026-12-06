@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bracketLabel, bracketsFor, rankLevelLabel, tierList, tierOf } from "./stats";
+import { bracketLabel, bracketsFor, levelFilter, rankLevelLabel, tierList, tierOf } from "./stats";
 
 describe("tierOf", () => {
   it("puts clear winners in S and clear losers in D", () => {
@@ -37,5 +37,20 @@ describe("labels", () => {
   it("offers quick-match brackets for quick-match modes", () => {
     expect(bracketsFor("qm_2v2")).toContain("1100-1199");
     expect(bracketsFor("rm_solo")).toContain("1200-1399");
+  });
+});
+
+describe("levelFilter", () => {
+  it("filters ranked modes by league, with the rating range aoe4world gives it", () => {
+    expect(levelFilter("rm_solo", { rang: "gold" })).toMatchObject({ param: "rang", value: "gold", rating: "700-999", ranks: true });
+    expect(levelFilter("rm_2v2", { rang: "conqueror" }).rating).toBe(">1400");
+    expect(levelFilter("rm_solo", {}).value).toBeUndefined();
+  });
+  it("reads older Elo links as leagues", () => {
+    expect(levelFilter("rm_solo", { elo: "1000-1199" }).value).toBe("platinum");
+    expect(levelFilter("rm_solo", { elo: ">1700" }).value).toBe("conqueror");
+  });
+  it("keeps Elo brackets in quick match, which has no leagues", () => {
+    expect(levelFilter("qm_1v1", { rang: "gold", elo: "900-999" })).toMatchObject({ param: "elo", value: "900-999", ranks: false });
   });
 });

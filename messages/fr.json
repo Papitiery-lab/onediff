@@ -402,7 +402,9 @@
     "tooFew": "Pas assez de parties pour classer : {list}.",
     "loading": "Chargement des statistiques…",
     "mapGamesCount": "{count} parties",
-    "rule": "Classées par taux de victoire, à partir de {min} parties."
+    "rule": "Classées par taux de victoire, à partir de {min} parties.",
+    "rank": "Rang",
+    "allRanks": "Tous les rangs"
   },
   "Aoe4Stats": {
     "filter": "{key, select, rm_1v1 {Classé 1v1} rm_solo {Classé solo} rm_team {Classé équipe} rm_2v2 {Classé 2v2} rm_3v3 {Classé 3v3} rm_4v4 {Classé 4v4} qm_1v1 {Rapide 1v1} qm_2v2 {Rapide 2v2} qm_3v3 {Rapide 3v3} qm_4v4 {Rapide 4v4} other {{key}}}",
@@ -1000,7 +1002,9 @@
     "map": "Carte",
     "why": "{kind, select, core {Unité phare des meilleurs joueurs, {share}} backbone {Complète l'armée des pros, {share}} antiCav {Contre {units}} antiArmor {Perce les armures ({units})} antiRanged {Va chercher {units}} antiLight {Abat {units} à distance} front {Ligne de mêlée devant le tir} ranged {Tir derrière la ligne} coreUsual {Unité phare de la civ} backboneUsual {Complète l'armée habituelle} other {}}",
     "duty": "Rôle d'équipe",
-    "armySource": "Unités tirées de {games} parties du top 100, puis adaptées à l'équipe d'en face"
+    "armySource": "Unités tirées de {games} parties du top 100, puis adaptées à l'équipe d'en face",
+    "rank": "Rang",
+    "allRanks": "Tous les rangs"
   },
   "Seo": {
     "home": {

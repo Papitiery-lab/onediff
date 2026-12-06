@@ -4,7 +4,8 @@ import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { AGE_NAMES } from "@/games/aoe4/data/catalog";
 import { DATA_CIVS } from "@/games/aoe4/data/civs";
 import { equalCost, simulate, type FightResult, type Hit } from "@/games/aoe4/tools/combat";
-import { getToolUnits, unitsFor, type ToolUnit } from "@/games/aoe4/tools/units";
+import { closestUnit, getToolUnits, unitsFor, type ToolUnit } from "@/games/aoe4/tools/units";
+import { AutoSubmitSelect } from "@/components/common/auto-submit-select";
 import { withParams } from "@/components/common/filter-links";
 import { FightReplay } from "@/games/aoe4/components/fight-replay";
 import { cn } from "@/lib/utils";
@@ -28,7 +29,9 @@ function readSide(all: ToolUnit[], sp: Search, s: "a" | "b", dflt: { civ: string
   const civ = sp[`c${s}`] && sp[`c${s}`]! in DATA_CIVS ? sp[`c${s}`]! : dflt.civ;
   const age = clampInt(sp[`a${s}`], 1, 4, 3);
   const units = unitsFor(all, civ, age);
-  const unit = units.find((u) => u.baseId === sp[`u${s}`]) ?? dflt.unit.map((id) => units.find((u) => u.baseId === id)).find(Boolean) ?? units[0];
+  // A unit this civ does not have at this age (the civ or age just changed): its closest equivalent.
+  const asked = sp[`u${s}`] ? all.find((u) => u.baseId === sp[`u${s}`]) : undefined;
+  const unit = closestUnit(units, asked) ?? dflt.unit.map((id) => units.find((u) => u.baseId === id)).find(Boolean) ?? units[0];
   if (!unit) return null;
   return { civ, age, units, unit, count: clampInt(sp[`n${s}`], 1, 200, dflt.count), forge: clampInt(sp[`f${s}`], 0, 3, 0) };
 }
@@ -42,7 +45,9 @@ function SideForm({ s, side, title, accent }: { s: "a" | "b"; side: SideIn; titl
       <p className="font-pixel text-sm uppercase">{title}</p>
       <label className="block space-y-1 text-sm">
         <span className="text-muted-foreground">Civilisation</span>
+        {/* Units depend on the civilization and the age: picking one reloads the list for it. */}
         <LocalCombobox
+          submitOnPick
           name={`c${s}`}
           defaultValue={side.civ}
           label="Civilisation"
@@ -52,17 +57,18 @@ function SideForm({ s, side, title, accent }: { s: "a" | "b"; side: SideIn; titl
       </label>
       <label className="block space-y-1 text-sm">
         <span className="text-muted-foreground">Âge</span>
-        <select name={`a${s}`} defaultValue={side.age} className={field}>
+        <AutoSubmitSelect name={`a${s}`} defaultValue={side.age} className={field}>
           {[1, 2, 3, 4].map((a) => (
             <option key={a} value={a}>
               {AGE_NAMES[a]}
             </option>
           ))}
-        </select>
+        </AutoSubmitSelect>
       </label>
       <label className="block space-y-1 text-sm">
         <span className="text-muted-foreground">Unité</span>
         <LocalCombobox
+          key={`${side.civ}-${side.age}`}
           name={`u${s}`}
           defaultValue={side.unit.baseId}
           label="Unité"

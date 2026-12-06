@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { ScrollRow } from "./scroll-row";
@@ -10,7 +11,7 @@ export function FilterLinks({
   wrap = false,
 }: {
   label: string;
-  items: { value: string; label: string; href: string }[];
+  items: { value: string; label: string; href: string; icon?: ReactNode }[];
   current: string;
   wrap?: boolean;
 }) {
@@ -24,12 +25,13 @@ export function FilterLinks({
             href={i.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "shrink-0 rounded-md border px-3 py-2 text-sm whitespace-nowrap transition-colors",
+              "flex shrink-0 items-center gap-1.5 rounded-md border px-3 py-2 text-sm whitespace-nowrap transition-colors",
               active
                 ? "border-info/60 bg-info/15 text-foreground"
                 : "border-transparent text-muted-foreground hover:text-foreground",
             )}
           >
+            {i.icon}
             {i.label}
           </Link>
         );

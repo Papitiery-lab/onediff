@@ -28,6 +28,34 @@ export const LEADERBOARD_MODES = [
 export const RANKED_BRACKETS = ["<499", "500-699", "700-999", "1000-1199", "1200-1399", ">1400", ">1700"];
 export const QUICK_BRACKETS = ["<899", "900-999", "1000-1099", "1100-1199", "1200-1299", "1300-1399", ">1400", ">1600"];
 
+/** Leagues of the ranked ladders, and the rating range aoe4world gives each one (rank_level=gold → 700-999). */
+export const RANKS = ["bronze", "silver", "gold", "platinum", "diamond", "conqueror"] as const;
+export type Rank = (typeof RANKS)[number];
+export const RANK_RATING: Record<Rank, string> = {
+  bronze: "<499",
+  silver: "500-699",
+  gold: "700-999",
+  platinum: "1000-1199",
+  diamond: "1200-1399",
+  conqueror: ">1400",
+};
+const isRank = (v?: string): v is Rank => !!v && (RANKS as readonly string[]).includes(v);
+
+/**
+ * Level filter of a stats page. Ranked modes filter by league (`?rang=gold`, older `?elo=700-999`
+ * links still work); quick match has no leagues and keeps its Elo brackets (`?elo=`).
+ * `rating` is what the aoe4world stats endpoints take.
+ */
+export function levelFilter(mode: string, sp: { rang?: string; elo?: string }) {
+  if (mode.startsWith("qm_")) {
+    const value = sp.elo && QUICK_BRACKETS.includes(sp.elo) ? sp.elo : undefined;
+    return { param: "elo" as const, value, rating: value, ranks: false as const, options: QUICK_BRACKETS };
+  }
+  const fromElo = (Object.keys(RANK_RATING) as Rank[]).find((r) => RANK_RATING[r] === sp.elo) ?? (sp.elo === ">1700" ? "conqueror" : undefined);
+  const value: Rank | undefined = isRank(sp.rang) ? sp.rang : fromElo;
+  return { param: "rang" as const, value, rating: value ? RANK_RATING[value] : undefined, ranks: true as const, options: [...RANKS] as string[] };
+}
+
 export const bracketsFor = (mode: string) => (mode.startsWith("qm_") ? QUICK_BRACKETS : RANKED_BRACKETS);
 export const bracketLabel = (b: string, lang: "fr" | "en" = "fr") =>
   lang === "en"

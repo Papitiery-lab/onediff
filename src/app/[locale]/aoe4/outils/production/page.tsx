@@ -14,6 +14,7 @@ import {
 } from "@/games/aoe4/tools/eco";
 import { plan, RESOURCE_LABEL, RESOURCES, type Resource } from "@/games/aoe4/tools/production";
 import { getToolUnits, unitsFor } from "@/games/aoe4/tools/units";
+import { AutoSubmitSelect } from "@/components/common/auto-submit-select";
 import { cn } from "@/lib/utils";
 import { CivPicker } from "@/games/aoe4/components/civ-picker";
 
@@ -100,13 +101,14 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
       <div className="grid gap-3 sm:grid-cols-3">
         <label className="block space-y-1">
           <Label>Âge</Label>
-          <select name="age" defaultValue={age} className={field}>
+          {/* The units and upgrades depend on the age: a change reloads them. */}
+          <AutoSubmitSelect name="age" defaultValue={age} className={field}>
             {[1, 2, 3, 4].map((a) => (
               <option key={a} value={a}>
                 {AGE_NAMES[a]}
               </option>
             ))}
-          </select>
+          </AutoSubmitSelect>
         </label>
         <label className="block space-y-1">
           <Label>Nourriture</Label>
