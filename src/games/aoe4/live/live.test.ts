@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Game, LastGame, LastGamePlayer, Player } from "@/games/aoe4/aoe4world/types";
-import { formOf, livePlayer, pickGame, splitTeams, statusOf, teamPlanHref } from "./live";
+import { formOf, livePlayer, meHref, pickGame, splitTeams, statusOf, teamPlanHref } from "./live";
 
 const player = (id: number, civ = "english", extra: Partial<LastGamePlayer> = {}): LastGamePlayer => ({
   profile_id: id,
@@ -33,6 +33,16 @@ describe("pickGame", () => {
   it("never shows custom games", () => {
     expect(pickGame([game(1, "2026-12-01T00:00:00Z", { kind: "custom", ongoing: true })])).toBeNull();
     expect(statusOf(null)).toBe("none");
+  });
+});
+
+describe("meHref", () => {
+  it("opens the live game while an account plays, else the profile", () => {
+    expect(meHref([null, game(1, "2026-12-01T00:00:00Z", { ongoing: true })])).toBe("/aoe4/partie-en-cours");
+    expect(meHref([game(1, "2026-12-01T00:00:00Z", { ongoing: false })])).toBe("/aoe4/progression");
+    expect(meHref([])).toBe("/aoe4/progression");
+    // A custom game stays private, as on the live page.
+    expect(meHref([game(1, "2026-12-01T00:00:00Z", { kind: "custom", ongoing: true })])).toBe("/aoe4/progression");
   });
 });
 
