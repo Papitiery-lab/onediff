@@ -194,13 +194,34 @@ export async function getGame(profileId: number, gameId: number): Promise<Game> 
  * and pages fetch only the summaries they show.
  */
 export async function getGameSummary(profileId: number, gameId: number): Promise<GameSummary> {
+  const summary = await summaryOrMissing(profileId, gameId);
+  if (!summary) throw new Aoe4WorldError(404, `${BASE}${summaryPath(profileId, gameId)}`);
+  return summary;
+}
+
+const summaryPath = (profileId: number, gameId: number) => `/players/${profileId}/games/${gameId}/summary?camelize=true`;
+
+/**
+ * The summary, or null when aoe4world has none (404, closed match history, or a 200 with
+ * {"error":"No valid summaries found"}). The "none" answer is cached too, for hours rather than
+ * days (a game just played may get its summary a bit later): an error is never cached, so without
+ * this every visit asked aoe4world again for the same missing summaries (139 times in 10 minutes).
+ */
+export async function summaryOrMissing(profileId: number, gameId: number): Promise<GameSummary | null> {
   "use cache: remote";
+  let summary: GameSummary | { error?: string };
+  try {
+    summary = await getJson<GameSummary | { error?: string }>(summaryPath(profileId, gameId), SUMMARY_TIMEOUT_MS);
+  } catch (e) {
+    if ((e as Partial<Aoe4WorldError>).status !== 404) throw e;
+    cacheLife("hours");
+    return null;
+  }
+  if (!summary || !Array.isArray((summary as GameSummary).players)) {
+    cacheLife("hours");
+    return null;
+  }
   cacheLife("days");
-  const path = `/players/${profileId}/games/${gameId}/summary?camelize=true`;
-  const summary = await getJson<GameSummary | { error?: string }>(path, SUMMARY_TIMEOUT_MS);
-  // Some games answer 200 with {"error":"No valid summaries found"}: treat it as the 404 it means,
-  // so every caller's "no summary" path applies instead of a crash on summary.players.
-  if (!summary || !Array.isArray((summary as GameSummary).players)) throw new Aoe4WorldError(404, `${BASE}${path}`);
   return summary as GameSummary;
 }
 
