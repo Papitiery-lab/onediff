@@ -75,14 +75,14 @@ export function ScoreChart({
           </button>
         ))}
       </div>
-      <figcaption className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+      <figcaption className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground sm:gap-x-4">
         {lines
           .slice()
           .reverse()
           .map(({ p, color }) => (
-            <span key={p.profileId} className="flex items-center gap-1.5">
-              <span className="inline-block size-2.5 rounded-full" style={{ background: color }} aria-hidden />
-              <span className={p.profileId === viewer ? "font-medium text-foreground" : ""}>{p.name}</span>
+            <span key={p.profileId} className="flex max-w-[9rem] items-center gap-1.5">
+              <span className="inline-block size-2.5 shrink-0 rounded-full" style={{ background: color }} aria-hidden />
+              <span className={cn("truncate", p.profileId === viewer && "font-medium text-foreground")}>{p.name}</span>
             </span>
           ))}
       </figcaption>
