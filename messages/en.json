@@ -713,7 +713,7 @@
       "killed": "{n} killed",
       "lost": "{n} lost",
       "trained": "{n} trained",
-      "note": "Score, ages, units and resources from the aoe4world summary. In bold: the game's best in that column. Hover the score bar for details."
+      "note": "Score, ages, units and resources from the aoe4world summary. In bold: the game's best in that column. Hover the score bar for details. The icons under each player are their titles: hover or tap them to read them (dark icon = their strong point)."
     },
     "status": {
       "title": "End-of-game status",
@@ -723,7 +723,7 @@
       },
       "general": {
         "label": "The General",
-        "detail": "best military score ({value})"
+        "detail": "military score of {value}"
       },
       "raider": {
         "label": "The Raider",
@@ -739,11 +739,11 @@
       },
       "scholar": {
         "label": "The Scholar",
-        "detail": "best technology score ({value})"
+        "detail": "technology score of {value}"
       },
       "builder": {
         "label": "The Builder",
-        "detail": "best society score ({value})"
+        "detail": "society score of {value}"
       },
       "wall": {
         "label": "The Wall",
@@ -751,12 +751,35 @@
       },
       "pioneer": {
         "label": "The Pioneer",
-        "detail": "first to Castle Age, at {value}"
+        "detail": "Castle Age at {value}"
       },
       "support": {
         "label": "The Support",
         "detail": "{value} resources gathered for the team"
-      }
+      },
+      "scout": {
+        "label": "The Scout",
+        "detail": "Feudal Age at {value}"
+      },
+      "steady": {
+        "label": "The Steady One",
+        "detail": "steady villager production ({value} missing)"
+      },
+      "thrifty": {
+        "label": "The Thrifty One",
+        "detail": "resources spent (weighted bank {value})"
+      },
+      "defender": {
+        "label": "The Defender",
+        "detail": "towers, keeps and stone walls"
+      },
+      "survivor": {
+        "label": "The Survivor",
+        "detail": "only {value} villagers lost"
+      },
+      "strong": "Strong point: {detail}",
+      "best": "Best of the game: {detail}",
+      "listLabel": "{name}'s titles"
     },
     "chart": {
       "title": "Scores over time",

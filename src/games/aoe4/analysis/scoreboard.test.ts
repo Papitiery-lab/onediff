@@ -36,13 +36,18 @@ describe("scores over time", () => {
 
 describe("end-of-game statuses", () => {
   for (const [name, s] of [["2v2 short", a], ["2v2 long", b]] as const) {
-    it(`gives each player one status, all different, MVP first (${name})`, () => {
+    it(`gives every player at least one title, the MVP first (${name})`, () => {
       const st = endStatuses(s);
       expect(st.size).toBe(s.players.length);
-      const ids = [...st.values()].map((x) => x.id);
-      expect(ids.every((id) => STATUSES.includes(id))).toBe(true);
-      expect(new Set(ids.filter((id) => id !== "support")).size).toBe(ids.filter((id) => id !== "support").length);
-      expect(st.get(mvp(s)!.profileId)!.id).toBe("mvp");
+      for (const list of st.values()) {
+        expect(list.length).toBeGreaterThan(0);
+        expect(list.every((x) => STATUSES.includes(x.id))).toBe(true);
+        expect(new Set(list.map((x) => x.id)).size).toBe(list.length);
+      }
+      expect(st.get(mvp(s)!.profileId)![0].id).toBe("mvp");
+      // Each measured title goes to the best of the game (ties share it), so it is never given twice as "best" unless tied.
+      const bests = [...st.values()].flat().filter((x) => x.best && x.id !== "mvp");
+      expect(bests.length).toBeGreaterThan(0);
     });
   }
 });
