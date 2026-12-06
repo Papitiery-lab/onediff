@@ -1,0 +1,18 @@
+
+*Upcoming
+** HomeStory_Cup/30 | HSC XXX | icon= | iconfile=File:HomeStory_Cup_Logo.png | icondarkfile=File:HomeStory_Cup_Logo.png | startdate=Apr 08 | enddate=Apr 11
+** Stellar_Fest/2 | Stellar Fest 2: Lunar Cup | icon= | iconfile=File:Stellar Fest 2 allmode.png | icondarkfile=File:Stellar Fest 2 allmode.png | startdate=Dec 18 | enddate=Dec 20
+** StarCraft2_Weekly_Open_Tournament/2026/Grand_Finals | StarCraft2 Weekly Open Tournament 2026 Grand Finals | icon= | iconfile=File:StarCraft2 Weekly Open Tournament allmode.png | icondarkfile=File:StarCraft2 Weekly Open Tournament allmode.png | startdate=Dec 16 | enddate=Dec 20
+** WardiTV_2026 | WardiTV 2026 | icon= | iconfile=File:WTV 2026 Series allmode.png | icondarkfile=File:WTV 2026 Series allmode.png | startdate=Dec 15 | enddate=Jan 31
+
+*Ongoing
+** SC4ALL:_StarCraft_II/2 | SC4ALL II: StarCraft II | icon= | iconfile=File:SC4ALL_allmode.png | icondarkfile=File:SC4ALL_allmode.png | startdate=Dec 05 | enddate=Dec 06
+
+*Completed
+** Kung_Fu_Cup/2026/Grand_Finals | Kung Fu Cup 2026 Grand Finals | icon= | iconfile=File:Kung Fu Cup 2026 allmode.png | icondarkfile=File:Kung Fu Cup 2026 allmode.png | startdate=Nov 24 | enddate=Nov 29
+** RSL_Revival/2026/Finals | RSL Offline Finals | icon= | iconfile=File:RSL_allmode.png | icondarkfile=File:RSL_allmode.png | startdate=Nov 21 | enddate=Nov 22
+** Blizzard_Classic_Cup/2026 | Blizzard Classic Cup 2026 | icon= | iconfile=File:Blizzard Classic Cup 2026 allmode.png | icondarkfile=File:Blizzard Classic Cup 2026 allmode.png | startdate=Sep 13
+** RSL_Revival/Season_6 | RSL Revival: Season 6 | icon= | iconfile=File:RSL_allmode.png | icondarkfile=File:RSL_allmode.png | startdate=Jul 11 | enddate=Sep 13
+** PiG_Sty_Festival/8 | PiG Sty Festival 8.0 | icon= | iconfile=File:PiG Sty Festival icon allmode.png | icondarkfile=File:PiG Sty Festival icon allmode.png | startdate=Aug 13 | enddate=Aug 23
+** CranK_Gathers/Season_4 | CranK Gathers Season 4: BW vs SC2 Team League | icon= | iconfile=File:crank gathers season 4 lightmode.png | icondarkfile=File:crank gathers season 4 darkmode.png | startdate=Jul 09 | enddate=Jul 31
+** HomeStory_Cup/29 | HSC XXIX | icon= | iconfile=File:HomeStory_Cup_Logo.png | icondarkfile=File:HomeStory_Cup_Logo.png | startdate=Jul 03 | enddate=Jul 05

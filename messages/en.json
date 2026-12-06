@@ -1461,7 +1461,7 @@
     "esportTitle": "StarCraft II esports",
     "ongoing": "Ongoing",
     "upcoming": "Upcoming",
-    "winners": "Latest winners",
+    "winners": "Recently finished",
     "noOngoing": "No tournament running.",
     "noUpcoming": "No tournament announced.",
     "noWinners": "No recent results.",
@@ -1514,7 +1514,7 @@
     },
     "sourcesPulse": "Players and leaderboards: <link>SC2 Pulse</link>, built on the Battle.net API.",
     "sourcesTechtree": "Units and buildings: sc2-techtree (BurnySc2, MIT license).",
-    "sourcesLiquipedia": "Tournaments: Liquipedia, “S-Tier Tournaments” page, refreshed every few hours.",
+    "sourcesLiquipedia": "Tournaments: Liquipedia (the sidebar tournament list), refreshed every few hours.",
     "unit": "Unit",
     "building": "Building"
   }

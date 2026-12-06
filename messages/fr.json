@@ -1461,7 +1461,7 @@
     "esportTitle": "E-sport StarCraft II",
     "ongoing": "En cours",
     "upcoming": "À venir",
-    "winners": "Derniers vainqueurs",
+    "winners": "Récemment terminés",
     "noOngoing": "Aucun tournoi en cours.",
     "noUpcoming": "Aucun tournoi annoncé.",
     "noWinners": "Aucun résultat récent.",
@@ -1514,7 +1514,7 @@
     },
     "sourcesPulse": "Joueurs et classements : <link>SC2 Pulse</link>, à partir de l'API Battle.net.",
     "sourcesTechtree": "Unités et bâtiments : sc2-techtree (BurnySc2, licence MIT).",
-    "sourcesLiquipedia": "Tournois : Liquipedia, page « S-Tier Tournaments », mise à jour toutes les quelques heures.",
+    "sourcesLiquipedia": "Tournois : Liquipedia (liste des tournois de la barre latérale), mise à jour toutes les quelques heures.",
     "unit": "Unité",
     "building": "Bâtiment"
   }

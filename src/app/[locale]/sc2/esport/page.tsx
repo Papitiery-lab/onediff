@@ -31,7 +31,7 @@ async function Tournaments() {
     return (
       <p className="text-sm text-muted-foreground">
         {t("liquipediaDown")}{" "}
-        <a className="underline underline-offset-2" href="https://liquipedia.net/starcraft2/S-Tier_Tournaments">
+        <a className="underline underline-offset-2" href="https://liquipedia.net/starcraft2/Portal:Tournaments">
           {t("seeOnLiquipedia")}
         </a>
       </p>

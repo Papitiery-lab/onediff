@@ -1,0 +1,33 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { parseSidebarTournaments } from "./sidebar";
+
+const text = readFileSync(join(__dirname, "__fixtures__/sc2-sidebar-tournaments.wiki"), "utf8");
+
+describe("Liquipedia sidebar tournaments", () => {
+  const t = parseSidebarTournaments("starcraft2", text, new Date("2026-12-06T12:00:00Z"));
+
+  it("reads the three sections", () => {
+    expect(t.ongoing.map((x) => x.name)).toEqual(["SC4ALL II: StarCraft II"]);
+    expect(t.upcoming).toHaveLength(4);
+    expect(t.finished.length).toBeGreaterThan(5);
+    expect(t.ongoing[0].url).toBe("https://liquipedia.net/starcraft2/SC4ALL:_StarCraft_II/2");
+  });
+
+  it("gives the dates their year", () => {
+    const by = (n: string) => [...t.upcoming, ...t.finished, ...t.ongoing].find((x) => x.name === n)!;
+    expect(by("SC4ALL II: StarCraft II")).toMatchObject({ start: "2026-12-05", end: "2026-12-06" });
+    expect(by("WardiTV 2026")).toMatchObject({ start: "2026-12-15", end: "2027-01-31" });
+    expect(by("HSC XXX")).toMatchObject({ start: "2027-04-08", end: "2027-04-11" });
+    expect(by("HSC XXIX")).toMatchObject({ start: "2026-07-03", end: "2026-07-05" });
+    // No end date: a one-day event.
+    expect(by("Blizzard Classic Cup 2026")).toMatchObject({ start: "2026-09-13", end: "2026-09-13" });
+  });
+
+  it("sorts upcoming soonest first and finished latest first", () => {
+    expect(t.upcoming[0].name).toBe("WardiTV 2026");
+    expect(t.upcoming.at(-1)!.name).toBe("HSC XXX");
+    expect(t.finished[0].name).toBe("Kung Fu Cup 2026 Grand Finals");
+  });
+});
