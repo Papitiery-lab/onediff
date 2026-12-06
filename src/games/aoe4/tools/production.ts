@@ -5,18 +5,19 @@ import type { ToolUnit } from "./units";
  * minute, and how many villagers it takes to pay for it.
  */
 
-export type Resource = "food" | "wood" | "gold" | "stone" | "oliveoil";
-export const RESOURCES: Resource[] = ["food", "wood", "gold", "stone", "oliveoil"];
+export type Resource = "food" | "wood" | "gold" | "stone" | "oliveoil" | "silver";
+export const RESOURCES: Resource[] = ["food", "wood", "gold", "stone", "oliveoil", "silver"];
 export const RESOURCE_LABEL: Record<Resource, string> = {
   food: "Nourriture",
   wood: "Bois",
   gold: "Or",
   stone: "Pierre",
   oliveoil: "Huile d'olive",
+  silver: "Argent",
 };
 
 /** Fallback gather rates, resources per villager per minute (see eco.ts for real ones). */
-export const DEFAULT_RATES: Record<Resource, number> = { food: 40, wood: 40, gold: 40, stone: 40, oliveoil: 40 };
+export const DEFAULT_RATES: Record<Resource, number> = { food: 40, wood: 40, gold: 40, stone: 40, oliveoil: 40, silver: 40 };
 
 export type PlanLine = { unit: ToolUnit; buildings: number };
 export type PlanRow = { unit: ToolUnit; buildings: number; perMinute: number; cost: Record<Resource, number> };
@@ -31,7 +32,7 @@ export type Plan = {
   popPerMinute: number;
 };
 
-const zero = (): Record<Resource, number> => ({ food: 0, wood: 0, gold: 0, stone: 0, oliveoil: 0 });
+const zero = (): Record<Resource, number> => ({ food: 0, wood: 0, gold: 0, stone: 0, oliveoil: 0, silver: 0 });
 
 /** `speedBonus` > 0 shortens production time (0.2 = 20 % faster, as some civ bonuses do). */
 export function plan(lines: PlanLine[], rates: Record<Resource, number> = DEFAULT_RATES, speedBonus = 0): Plan {
@@ -44,7 +45,7 @@ export function plan(lines: PlanLine[], rates: Record<Resource, number> = DEFAUL
     const n = (60 / time) * buildings;
     const cost = zero();
     for (const r of RESOURCES) {
-      cost[r] = unit.costs[r] * n;
+      cost[r] = (unit.costs[r] ?? 0) * n;
       perMinute[r] += cost[r];
     }
     popPerMinute += unit.costs.popcap * n;

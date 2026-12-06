@@ -65,7 +65,9 @@ export function baseRate(resource: Resource, civ: string, food: FoodSource): num
     return BASE[food === "boar" ? "hunt" : food];
   }
   if (resource === "wood") return civ === "kt" ? 0.63 : BASE.wood;
-  if (resource === "oliveoil") return BASE.wood;
+  // Byproducts (see gatherRates): they ride on another resource, so their own base is never used.
+  if (resource === "oliveoil") return BASE.farm;
+  if (resource === "silver") return BASE.gold;
   return BASE[resource];
 }
 
@@ -78,6 +80,12 @@ export type RateDetail = {
   efficiency: number;
 };
 
+/** Share of the Food gathered at an Olive Grove that comes as Olive Oil (Byzantines). */
+export const OLIVE_OIL_SHARE = 0.15;
+/** Share of the gold (or stone) mined that comes as Silver (Macedonian Dynasty). */
+export const SILVER_SHARE = 0.4;
+const scaled = (r: RateDetail, k: number): RateDetail => ({ ...r, perMinute: r.perMinute * k, working: r.working * k });
+
 export function gatherRates(
   civ: string,
   techs: EcoTech[],
@@ -88,10 +96,10 @@ export function gatherRates(
   const tiles = DISTANCES.find((d) => d.id === distance)?.tiles ?? 2;
   const mult = (k: RateKey) => techs.reduce((s, t) => s * (t.mult[k] ?? 1), 1);
   const out = {} as Record<Resource, RateDetail>;
-  for (const r of ["food", "wood", "gold", "stone", "oliveoil"] as Resource[]) {
+  for (const r of ["food", "wood", "gold", "stone"] as const) {
     let m = 1;
     if (r === "food") m = mult("food") * (food === "farm" ? mult("farm") : food === "berry" ? mult("berry") : food === "hunt" || food === "boar" ? mult("hunt") : 1);
-    else if (r !== "oliveoil") m = mult(r);
+    else m = mult(r);
     const working = baseRate(r, civ, food) * m;
     // Farms sit next to a mill or a town center: half the walk.
     const walk = ((r === "food" && food === "farm" ? Math.min(tiles, 2) / 2 : tiles) * 2) / speed;
@@ -99,6 +107,11 @@ export function gatherRates(
     const efficiency = fill / (fill + walk);
     out[r] = { perMinute: working * efficiency * 60, working, efficiency };
   }
+  // Civilization resources are byproducts of a villager at work (checked in the game data, patch 17.1):
+  // Byzantine villagers at an Olive Grove gather Olive Oil equal to 15 % of the Food they gather;
+  // Macedonian villagers on gold or stone also mine Silver equal to 40 % of what they extract.
+  out.oliveoil = scaled(out.food, OLIVE_OIL_SHARE);
+  out.silver = scaled(out.gold, SILVER_SHARE);
   return out;
 }
 

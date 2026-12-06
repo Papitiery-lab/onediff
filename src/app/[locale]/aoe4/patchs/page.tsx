@@ -9,6 +9,7 @@ import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { isCivSlug } from "@/games/aoe4/data/civ-guide";
 import { fandomUrl, getPatchList, getPatchNotes } from "@/games/aoe4/patches/client";
 import { civId, type CivChanges, type Effect, type PatchLine } from "@/games/aoe4/patches/parse";
+import { translateLine } from "@/games/aoe4/patches/translate-fr";
 import { cn } from "@/lib/utils";
 
 const PATH = "/aoe4/patchs";
@@ -26,16 +27,17 @@ const VERDICT: Record<CivChanges["verdict"], string> = {
 const ORDER: CivChanges["verdict"][] = ["buff", "nerf", "mixed", "change", "fix"];
 
 async function Line({ l }: { l: PatchLine }) {
-  const t = await getTranslations("Aoe4Patches");
-  if (l.header) return <li className="pt-2 text-sm font-semibold">{l.text}</li>;
+  const [t, lang] = await Promise.all([getTranslations("Aoe4Patches"), getLocale() as Promise<Lang>]);
+  const tr = translateLine(l.text, lang);
+  if (l.header) return <li className="pt-2 text-sm font-semibold">{tr.text}</li>;
   return (
     <li className={cn("flex gap-2 py-1 text-sm", l.sub && "pl-5")}>
       <span aria-hidden className={cn("w-3 shrink-0 text-center text-xs leading-5", MARK[l.effect])}>
         {SYMBOL[l.effect]}
       </span>
       <span className="sr-only">{t(`effect.${l.effect}`)} :</span>
-      <span lang="en" className="min-w-0">
-        {l.text}
+      <span lang={tr.translated ? lang : "en"} className="min-w-0">
+        {tr.text}
         {l.before && l.after && (
           <span lang="fr" className="ml-2 inline-block rounded bg-muted px-1.5 font-mono text-xs whitespace-nowrap tabular-nums">
             {l.before} → <span className={cn("font-bold", MARK[l.effect])}>{l.after}</span>

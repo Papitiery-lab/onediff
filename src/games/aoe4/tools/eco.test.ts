@@ -41,8 +41,13 @@ describe("eco", () => {
     expect(gatherRates("ab", [], { food: "berry" }).food.working).toBeCloseTo(0.8625);
     expect(gatherRates("kt", []).wood.working).toBeCloseTo(0.63);
   });
+  it("derives civilization resources from the main one", () => {
+    const r = gatherRates("by", []);
+    expect(r.oliveoil.perMinute).toBeCloseTo(r.food.perMinute * 0.15);
+    expect(r.silver.perMinute).toBeCloseTo(r.gold.perMinute * 0.4);
+  });
   it("turns villagers into income", () => {
     const r = gatherRates("fr", []);
-    expect(income({ food: 10, wood: 0, gold: 0, stone: 0, oliveoil: 0 }, r).food).toBeCloseTo(10 * r.food.perMinute);
+    expect(income({ food: 10, wood: 0, gold: 0, stone: 0, oliveoil: 0, silver: 0 }, r).food).toBeCloseTo(10 * r.food.perMinute);
   });
 });

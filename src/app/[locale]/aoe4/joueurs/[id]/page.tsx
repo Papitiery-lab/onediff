@@ -28,7 +28,6 @@ import { proOfProfile } from "@/esport/pros";
 import { playerHref } from "@/esport/components/format";
 import { myProfiles } from "@/games/aoe4/my-profiles";
 import { AccountSwitch } from "@/games/aoe4/components/account-switch";
-import { BadgeShowcase } from "@/games/aoe4/components/badge-showcase";
 
 /** When the account belongs to a pro (aoe4world's esports list), a link to their tournament profile. */
 async function ProLink({ id }: { id: number }) {
@@ -57,17 +56,9 @@ async function PlayerCrumb({ name }: { name: string }) {
   );
 }
 
-/** On one of the player's own accounts: switch to all their accounts' games, or to another account. */
+/** On one of the player's own accounts: switch to all their accounts' games, or to another account. The badges live in the overview, not here (Martin, 06/12). */
 async function OwnAccounts({ id, mine }: { id: number; mine: number[] }) {
-  return (
-    <>
-      <AccountSwitch accounts={mine} current={id} allHref="/aoe4/moi/parties" accountHref={(x) => `/aoe4/joueurs/${x}`} />
-      {/* The badges take a moment: their place is kept so nothing below jumps when they arrive. */}
-      <Suspense fallback={<div className="h-[164px] animate-pulse rounded-xl bg-muted/30" aria-hidden />}>
-        <BadgeShowcase profileIds={[id]} own href={mine.length > 1 ? `/aoe4/progression?compte=${id}#badges` : "/aoe4/progression#badges"} />
-      </Suspense>
-    </>
-  );
+  return <AccountSwitch accounts={mine} current={id} allHref="/aoe4/moi/parties" accountHref={(x) => `/aoe4/joueurs/${x}`} />;
 }
 
 type Search = { mode?: string; page?: string };
