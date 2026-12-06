@@ -44,8 +44,7 @@ async function ProLink({ id }: { id: number }) {
 }
 
 /** Someone else's profile: a small trail above the name, since the "Moi" tab stays off (Martin, 06/12). */
-async function PlayerCrumb({ id, name }: { id: number; name: string }) {
-  if ((await myProfiles()).includes(id)) return null;
+async function PlayerCrumb({ name }: { name: string }) {
   const t = await getTranslations("Nav");
   return (
     <p className="mb-1 flex items-center gap-1 text-sm text-muted-foreground">
@@ -59,13 +58,12 @@ async function PlayerCrumb({ id, name }: { id: number; name: string }) {
 }
 
 /** On one of the player's own accounts: switch to all their accounts' games, or to another account. */
-async function OwnAccounts({ id }: { id: number }) {
-  const mine = await myProfiles();
-  if (!mine.includes(id)) return null;
+async function OwnAccounts({ id, mine }: { id: number; mine: number[] }) {
   return (
     <>
       <AccountSwitch accounts={mine} current={id} allHref="/aoe4/moi/parties" accountHref={(x) => `/aoe4/joueurs/${x}`} />
-      <Suspense fallback={null}>
+      {/* The badges take a moment: their place is kept so nothing below jumps when they arrive. */}
+      <Suspense fallback={<div className="h-[164px] animate-pulse rounded-xl bg-muted/30" aria-hidden />}>
         <BadgeShowcase profileIds={[id]} own href={mine.length > 1 ? `/aoe4/progression?compte=${id}#badges` : "/aoe4/progression#badges"} />
       </Suspense>
     </>
@@ -112,9 +110,11 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
   const filter = sp.mode && /^(rm|qm)_\w+$/.test(sp.mode) ? sp.mode : undefined;
   const page = Math.min(Math.max(Number(sp.page) || 1, 1), 50);
 
-  let player, games;
+  let player, games, mine;
   try {
-    [player, games] = await Promise.all([getPlayer(id), getPlayerGames(id, { limit: 20, page, leaderboard: filter })]);
+    // The signed-in player's accounts are read with the profile (a cookie or one database read), so the
+    // blocks that depend on them are in the first display instead of pushing the page down later.
+    [player, games, mine] = await Promise.all([getPlayer(id), getPlayerGames(id, { limit: 20, page, leaderboard: filter }), myProfiles()]);
   } catch (e) {
     if (e instanceof Aoe4WorldError && e.status === 404) notFound();
     throw e;
@@ -138,9 +138,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
     <Reveal className="space-y-8">
       <header data-reveal className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <Suspense fallback={null}>
-            <PlayerCrumb id={id} name={player.name} />
-          </Suspense>
+          {!mine.includes(id) && <PlayerCrumb name={player.name} />}
           <h1 className="text-4xl font-semibold tracking-tight">{player.name}</h1>
           <a
             className="mt-1 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
@@ -148,7 +146,8 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
           >
             {player.country?.toUpperCase()} · {t("seeOnAoe4world")} <ExternalLink className="size-3" />
           </a>
-          <div className="mt-3 flex flex-wrap items-center gap-3">
+          {/* min-h: the follow buttons stream in without moving the page. */}
+          <div className="mt-3 flex min-h-9 flex-wrap items-center gap-3">
             <Suspense fallback={null}>
               <FollowButtons id={id} />
             </Suspense>
@@ -164,9 +163,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
 
       <ProfileLivePlan id={id} lang={lang === "en" ? "en" : "fr"} />
 
-      <Suspense fallback={null}>
-        <OwnAccounts id={id} />
-      </Suspense>
+      {mine.includes(id) && <OwnAccounts id={id} mine={mine} />}
 
       <PlayerTabs id={id} current="parties" />
 
@@ -175,7 +172,15 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
       </div>
 
       {/* Streams in after the profile: one more cached request for the ladder's latest games. */}
-      <Suspense fallback={<div className="h-40 animate-pulse rounded-xl border border-border bg-muted/40" aria-hidden />}>
+      <Suspense
+        fallback={
+          // Same box as MmrSteps (caption, then a 720 × 150 chart), so the page doesn't jump when it arrives.
+          <div className="space-y-2 rounded-xl border border-border bg-card p-4" aria-hidden>
+            <div className="h-5" />
+            <div className="aspect-[720/150] w-full animate-pulse rounded bg-muted/40" />
+          </div>
+        }
+      >
         <MmrSection id={id} ladder={ladder} label={t("mmrIn", { ladder: ladder.key === "rm_team" ? "team" : "solo" })} />
       </Suspense>
 

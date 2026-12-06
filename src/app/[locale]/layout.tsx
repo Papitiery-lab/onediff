@@ -127,7 +127,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
         <Suspense fallback={null}>
           <GameRail />
         </Suspense>
-        <main className="relative isolate mx-auto w-full max-w-5xl flex-1 px-4 py-10">
+        <main className="relative isolate mx-auto w-full max-w-5xl min-h-svh flex-1 px-4 py-10">
+          {/* min-h-svh: the footer starts below the screen, so pages that stream in never push it (layout shift, Speed Insights). */}
           <PageBackdrop />
           {children}
         </main>
