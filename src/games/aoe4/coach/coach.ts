@@ -78,7 +78,7 @@ export function axesFrom(facts: GameFacts[]): Axis[] {
   const banks = facts.map((x) => x.averageBank).filter((b): b is number => b !== null);
   const b = avg(banks);
   if (b !== null)
-    out.push({ key: "bank", label: "Ressources dépensées", value: b, display: `${Math.round(b)} en réserve`, score: scale(b, T.bankLow - 200, T.bankHigh + 500), games: banks.length });
+    out.push({ key: "bank", label: "Ressources dépensées", value: b, display: `${Math.round(b)} en réserve (pondérée selon l'âge)`, score: scale(b, T.bankLow - 200, T.bankHigh + 500), games: banks.length });
   const fights = facts.filter((x) => x.kills + x.losses > 0);
   if (fights.length) {
     const ratio = fights.reduce((s, x) => s + x.kills, 0) / Math.max(1, fights.reduce((s, x) => s + x.losses, 0));
@@ -147,7 +147,7 @@ export function weeklyGoals(base: Assessment, week: AccountGame[], facts: FactsB
     } else if (axis.key === "bank") {
       const target = Math.max(THRESHOLDS.bankLow, Math.round((axis.value * 0.8) / 50) * 50);
       const n = weekFacts.filter((f) => f.averageBank !== null && f.averageBank <= target).length;
-      goals.push({ key: "bank", title: `Moins de ${target} ressources en réserve`, detail: `En moyenne après 5 min, dans ${GOAL_GAMES} parties. Ta moyenne : ${axis.display}.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
+      goals.push({ key: "bank", title: `Moins de ${target} ressources en réserve`, detail: `Réserve moyenne après 5 min, pondérée selon l'âge (une réserve en Impérial compte peu), dans ${GOAL_GAMES} parties. Ta moyenne : ${axis.display}.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
     } else if (axis.key === "trade") {
       const n = weekFacts.filter((f) => f.kills > f.losses).length;
       goals.push({ key: "trade", title: "Gagner tes combats", detail: `Plus d'unités tuées que perdues, dans ${GOAL_GAMES} parties.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });

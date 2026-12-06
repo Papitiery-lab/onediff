@@ -86,7 +86,7 @@ export function EconomyView({ report, viewer, myTeam, ages, solo }: { report: Ec
                 {RESOURCES.map((r) => (
                   <td key={r} className="px-3 py-2 text-right tabular-nums">
                     {nf.format(p.gathered[r])}
-                    <span className={`block text-xs ${p.bank[r] >= 500 ? "text-danger" : "text-muted-foreground"}`}>
+                    <span className={`block text-xs ${p.bankWeighted[r] >= 500 ? "text-danger" : "text-muted-foreground"}`}>
                       réserve {nf.format(p.bank[r])}
                     </span>
                   </td>
@@ -99,7 +99,7 @@ export function EconomyView({ report, viewer, myTeam, ages, solo }: { report: Ec
         </table>
       </div>
       <p className="text-xs text-muted-foreground">
-        Récolté sur la partie, avec la réserve moyenne après 5:00 (en rouge au-delà de 500). Pertes : ressources perdues en
+        Récolté sur la partie, avec la réserve moyenne après 5:00 (en rouge quand elle pèse trop : une réserve compte pleinement avant le Château, un peu moins au Château, très peu en Impérial ou à la population maximale). Pertes : ressources perdues en
         unités et villageois, d&apos;après les coûts de data.aoe4world.
       </p>
     </div>

@@ -1,3 +1,4 @@
+import { BANK_PHASE_LABEL } from "./bank";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { label, resolve } from "@/games/aoe4/data/names";
 import { computeFacts, findings, THRESHOLDS, type Finding, type GameFacts } from "./aoe4";
@@ -154,7 +155,7 @@ export function opportunities(mine: PlayerReport[], theirs: PlayerReport[]): Opp
       out.push({
         opponent: name,
         title: "Ressources non dépensées",
-        detail: `${f.averageBank} ressources en réserve en moyenne après 5 min : son armée était plus petite que son économie.`,
+        detail: `${f.bank ? `Jusqu'à ${f.bank.peak.amount} ressources en réserve ${BANK_PHASE_LABEL[f.bank.peak.phase]} (à ${mmss(f.bank.peak.at)})` : `${f.averageBank} ressources en réserve en moyenne`} : son armée était plus petite que son économie.`,
       });
     const worst = o.units.filter((u) => !isVillager(u.key) && u.lost >= 3).sort((a, b) => b.lost - a.lost)[0];
     if (worst && worst.lost >= worst.produced / 2)
