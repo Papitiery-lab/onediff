@@ -29,6 +29,21 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: "/app-icons/maskable-192.png", sizes: "192x192", type: "image/png", purpose: "maskable" },
       { src: "/app-icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
+    // Shown by the install dialog (Chrome, Edge, Android) and reused for the store listings.
+    screenshots: [
+      ...(["accueil", "historique", "encyclopedie", "esport"] as const).map((name) => ({
+        src: `/app-screenshots/${name}-large.png`,
+        sizes: "1366x768",
+        type: "image/png",
+        form_factor: "wide" as const,
+      })),
+      ...(["accueil", "historique"] as const).map((name) => ({
+        src: `/app-screenshots/${name}-mobile.png`,
+        sizes: "390x844",
+        type: "image/png",
+        form_factor: "narrow" as const,
+      })),
+    ],
     shortcuts: [
       { name: t("shortcutAoe4"), url: "/aoe4", icons: [{ src: "/app-icons/icon-192.png", sizes: "192x192" }] },
       { name: t("shortcutEsport"), url: "/esport", icons: [{ src: "/app-icons/icon-192.png", sizes: "192x192" }] },

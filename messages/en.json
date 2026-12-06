@@ -1084,5 +1084,35 @@
       "title": "My games",
       "description": "Your Age of Empires IV games analyzed by 1DIFF."
     }
+  },
+  "Privacy": {
+    "title": "Privacy",
+    "intro": "1DIFF is a non-commercial site with no ads and no tracking. We keep only what your account needs to work, nothing more.",
+    "updated": "Updated on {date}",
+    "link": "Privacy",
+    "account": {
+      "title": "If you create an account",
+      "body": "<p>We keep <strong>your sign-in ID</strong>: your Steam or Discord number and name (never your password, and not your Discord e-mail), or your <strong>e-mail address</strong> if you sign in with an e-mail link, so we can send you that link.</p><p>We also keep what you add yourself: your game accounts, your favorite accounts and the badges you earn.</p>"
+    },
+    "noAccount": {
+      "title": "Without an account",
+      "body": "<p>Nothing about you is stored. Your browser only keeps your settings: language and day or night mode.</p>"
+    },
+    "where": {
+      "title": "Where your data lives",
+      "body": "<p>The site is hosted by Vercel, the database by Neon, and sign-in e-mails are sent through Resend. Nobody else has access. We sell nothing, show no ads and do no ad tracking.</p>"
+    },
+    "gameData": {
+      "title": "Game data",
+      "body": "<p>The games, rankings and esports results shown come from public sources (aoe4world, Riot Games, Liquipedia, aoe4guides). Players have already made this data public in those games.</p>"
+    },
+    "cookies": {
+      "title": "Cookies",
+      "body": "<p>One cookie keeps you signed in, another remembers your language. There are no ad or analytics cookies.</p>"
+    },
+    "rights": {
+      "title": "Your rights",
+      "body": "<p>You can ask to see, correct or delete your data at any time: write to <mail>{email}</mail>. We answer within a month at most, and deletion erases your account and everything tied to it.</p>"
+    }
   }
 }

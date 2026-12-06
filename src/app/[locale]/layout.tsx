@@ -71,6 +71,7 @@ function sourceLink(href: string) {
 export default async function RootLayout({ children }: LayoutProps<"/[locale]">) {
   const locale = await getLocale();
   const t = await getTranslations("Layout");
+  const tPrivacy = await getTranslations("Privacy");
   const messages = await getMessages();
   return (
     <html
@@ -133,6 +134,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
             <div className="max-w-xl space-y-3">
               <p>{t("footerAbout")}</p>
               <InstallApp />
+              <Link href="/confidentialite" className="block underline underline-offset-2 hover:text-foreground">
+                {tPrivacy("link")}
+              </Link>
             </div>
             <details className="group shrink-0 sm:max-w-sm sm:text-right">
               <summary className="cursor-pointer list-none select-none hover:text-foreground [&::-webkit-details-marker]:hidden">

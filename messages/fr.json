@@ -1084,5 +1084,35 @@
       "title": "Mes parties",
       "description": "Tes parties Age of Empires IV analysées par 1DIFF."
     }
+  },
+  "Privacy": {
+    "title": "Confidentialité",
+    "intro": "1DIFF est un site non commercial, sans pub et sans pistage. On garde le strict minimum pour que ton compte marche, rien de plus.",
+    "updated": "Mise à jour le {date}",
+    "link": "Confidentialité",
+    "account": {
+      "title": "Si tu crées un compte",
+      "body": "<p>On garde <strong>ton identifiant de connexion</strong> : ton numéro et ton pseudo Steam ou Discord (jamais ton mot de passe, et pas ton e-mail Discord), ou ton <strong>adresse e-mail</strong> si tu te connectes par lien e-mail, pour t'envoyer ce lien.</p><p>On garde aussi ce que tu ajoutes toi-même : tes comptes de jeu, tes comptes favoris et les badges que tu gagnes.</p>"
+    },
+    "noAccount": {
+      "title": "Sans compte",
+      "body": "<p>Rien n'est enregistré à ton sujet. Ton navigateur garde seulement tes réglages : langue et mode jour ou nuit.</p>"
+    },
+    "where": {
+      "title": "Où sont tes données",
+      "body": "<p>Le site est hébergé par Vercel, la base de données par Neon, et les e-mails de connexion partent par Resend. Personne d'autre n'y a accès. On ne vend rien, on n'affiche pas de pub et on ne fait aucun suivi publicitaire.</p>"
+    },
+    "gameData": {
+      "title": "Données de jeu",
+      "body": "<p>Les parties, classements et résultats e-sport affichés viennent de sources publiques (aoe4world, Riot Games, Liquipedia, aoe4guides). Ce sont des données que les joueurs ont déjà rendues publiques dans ces jeux.</p>"
+    },
+    "cookies": {
+      "title": "Cookies",
+      "body": "<p>Un cookie garde ta session quand tu es connecté, un autre retient ta langue. Il n'y a aucun cookie publicitaire ni de mesure d'audience.</p>"
+    },
+    "rights": {
+      "title": "Tes droits",
+      "body": "<p>Tu peux demander à voir, corriger ou supprimer tes données quand tu veux : écris à <mail>{email}</mail>. On répond sous un mois au plus tard, et la suppression efface ton compte et tout ce qui y est lié.</p>"
+    }
   }
 }
