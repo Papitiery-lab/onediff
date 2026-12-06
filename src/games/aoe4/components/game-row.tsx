@@ -11,7 +11,7 @@ import { TitleTag } from "./stat-blocks";
 import { flagSrc } from "./civ-flag";
 import { EloPill, GameWhen, ScoreBox } from "./game-meta";
 import { GameRowShell } from "./game-row-shell";
-import { digestLabel } from "@/games/aoe4/analysis/digest-labels";
+import { digestLabel, titleHelp } from "@/games/aoe4/analysis/digest-labels";
 
 /** "3v3", "1v1"… and whether the game was ranked, from the aoe4world leaderboard or kind. */
 export function modeParts(game: Pick<Game, "kind" | "leaderboard">): { size: string; ranked: boolean } {
@@ -119,7 +119,7 @@ export function GameRow({
         })}
       </span>
       <span className="flex min-w-0 flex-col items-start gap-1">
-        {title && <TitleTag id={title.id} label={digestLabel(title.label, lang)} good={title.good} />}
+        {title && <TitleTag id={title.id} label={digestLabel(title.label, lang)} good={title.good} help={titleHelp(title.id, lang)} />}
         {digest?.opening && <span className="text-xs text-muted-foreground">{digestLabel(digest.opening.label, lang)}</span>}
       </span>
       <span className="ml-auto flex items-center gap-3 sm:gap-4">

@@ -5,7 +5,8 @@ import { LocalCombobox } from "@/components/common/local-combobox";
 import { Suspense } from "react";
 import { getCivStats, getMapCivStats, getMapStats } from "@/games/aoe4/aoe4world/client";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
-import { levelFilter, MIN_GAMES, modeOptionLabel, STATS_MODES, tierList, type Tier } from "@/games/aoe4/aoe4world/stats";
+import { civStatsFrom } from "@/games/aoe4/aoe4world/cumulative";
+import { cumulativeFilter, MIN_GAMES, modeOptionLabel, STATS_MODES, tierList, type Tier } from "@/games/aoe4/aoe4world/stats";
 import { getLocale, getTranslations } from "next-intl/server";
 import { intlLocale, pct, type Lang } from "@/i18n/format";
 import type { Metadata } from "next";
@@ -36,12 +37,12 @@ async function Stats({ searchParams }: { searchParams: Promise<Search> }) {
   const t = await getTranslations("Aoe4Civs");
   const nf = new Intl.NumberFormat(intlLocale(lang));
   const mode = STATS_MODES.some((m) => m.id === sp.mode) ? sp.mode! : "rm_solo";
-  const level = levelFilter(mode, sp);
-  const elo = level.rating;
-  const mapsData = await getMapStats(mode, { rating: elo });
+  const level = cumulativeFilter(mode, sp);
+  // Map list: one range is exact; for "Silver and above" (two ranges added up) it counts every level.
+  const mapsData = await getMapStats(mode, { rating: level.ratings.length === 1 ? level.ratings[0] : undefined });
   const maps = [...mapsData.data].sort((a, b) => b.games_count - a.games_count);
   const mapId = maps.find((m) => String(m.map_id) === sp.carte)?.map_id;
-  const stats = mapId ? await getMapCivStats(mode, mapId, { rating: elo }) : await getCivStats(mode, { rating: elo });
+  const stats = level.cumulative ? await civStatsFrom(mode, level.value, mapId) : mapId ? await getMapCivStats(mode, mapId, { rating: level.ratings[0] }) : await getCivStats(mode, { rating: level.ratings[0] });
   const { tiers, tooFew } = tierList(stats.data);
   const total = stats.data.reduce((s, c) => s + c.games_count, 0);
   const base = { mode: mode === "rm_solo" ? undefined : mode, [level.param]: level.value, carte: mapId ? String(mapId) : undefined };
@@ -59,7 +60,7 @@ async function Stats({ searchParams }: { searchParams: Promise<Search> }) {
             href: withParams(PATH, {}, { mode: m.id === "rm_solo" ? undefined : m.id, carte: base.carte, rang: m.ranked && level.ranks ? level.value : undefined }),
           }))}
         />
-        <LevelFilter filter={level} path={PATH} base={base} lang={lang} labels={{ rank: t("rank"), allRanks: t("allRanks"), elo: t("elo"), allElo: t("allElo") }} />
+        <LevelFilter filter={level} path={PATH} base={base} lang={lang} plus={(r) => t("plus", { rank: r })} labels={{ rank: t("rank"), allRanks: t("allRanksPlus"), elo: t("elo"), allElo: t("allElo") }} />
         <form action={PATH} className="flex flex-wrap items-center gap-2">
           {base.mode && <input type="hidden" name="mode" value={base.mode} />}
           {level.value && <input type="hidden" name={level.param} value={level.value} />}

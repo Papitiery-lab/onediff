@@ -9,7 +9,6 @@ import { AutoSubmitSelect } from "@/components/common/auto-submit-select";
 import { withParams } from "@/components/common/filter-links";
 import { FightReplay } from "@/games/aoe4/components/fight-replay";
 import { cn } from "@/lib/utils";
-import { LocalCombobox } from "@/components/common/local-combobox";
 
 export const metadata = { title: "Simulateur de combat AoE IV" };
 
@@ -46,14 +45,13 @@ function SideForm({ s, side, title, accent }: { s: "a" | "b"; side: SideIn; titl
       <label className="block space-y-1 text-sm">
         <span className="text-muted-foreground">Civilisation</span>
         {/* Units depend on the civilization and the age: picking one reloads the list for it. */}
-        <LocalCombobox
-          submitOnPick
-          name={`c${s}`}
-          defaultValue={side.civ}
-          label="Civilisation"
-          options={CIVS.map((c) => ({ value: c, label: civLabel(DATA_CIVS[c]) }))}
-          inputClassName={field}
-        />
+        <AutoSubmitSelect name={`c${s}`} defaultValue={side.civ} aria-label="Civilisation" className={field}>
+          {CIVS.map((c) => (
+            <option key={c} value={c}>
+              {civLabel(DATA_CIVS[c])}
+            </option>
+          ))}
+        </AutoSubmitSelect>
       </label>
       <label className="block space-y-1 text-sm">
         <span className="text-muted-foreground">Âge</span>
@@ -67,14 +65,13 @@ function SideForm({ s, side, title, accent }: { s: "a" | "b"; side: SideIn; titl
       </label>
       <label className="block space-y-1 text-sm">
         <span className="text-muted-foreground">Unité</span>
-        <LocalCombobox
-          key={`${side.civ}-${side.age}`}
-          name={`u${s}`}
-          defaultValue={side.unit.baseId}
-          label="Unité"
-          options={side.units.map((u) => ({ value: u.baseId, label: u.name }))}
-          inputClassName={field}
-        />
+        <select key={`${side.civ}-${side.age}`} name={`u${s}`} defaultValue={side.unit.baseId} aria-label="Unité" className={field}>
+          {side.units.map((u) => (
+            <option key={u.baseId} value={u.baseId}>
+              {u.name}
+            </option>
+          ))}
+        </select>
       </label>
       <div className="grid grid-cols-2 gap-3">
         <label className="block space-y-1 text-sm">

@@ -7,10 +7,12 @@ import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import { myProfiles } from "@/games/aoe4/my-profiles";
 import { mergeGames } from "@/games/aoe4/aoe4world/accounts";
-import { getCivStats, getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import { getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { digestOrNull } from "@/games/aoe4/aoe4world/digest-cache";
 import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
-import { tierList } from "@/games/aoe4/aoe4world/stats";
+import { digestLabel, titleHelp } from "@/games/aoe4/analysis/digest-labels";
+import { civStatsFrom } from "@/games/aoe4/aoe4world/cumulative";
+import { RANK_TIERS, RANKS, rankLevelLabel, tierList, type Rank } from "@/games/aoe4/aoe4world/stats";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { TitleTag } from "@/games/aoe4/components/stat-blocks";
 import { EloPill, GameLegend, GameWhen, ScoreBox } from "@/games/aoe4/components/game-meta";
@@ -120,7 +122,7 @@ async function LastGames() {
                   .sort((a, b) => Number(b.id === "mvp") - Number(a.id === "mvp"))
                   .slice(0, 3)
                   .map((ti) => (
-                    <TitleTag key={ti.id} id={ti.id} label={ti.label} good={ti.good} />
+                    <TitleTag key={ti.id} id={ti.id} label={digestLabel(ti.label, lang)} good={ti.good} help={titleHelp(ti.id, lang)} />
                   ))}
               </span>
               <span className="flex items-center justify-between gap-2 border-t border-border pt-3">
@@ -138,11 +140,11 @@ async function LastGames() {
 const TIER_BG: Record<string, string> = { S: "bg-brand", A: "bg-mustard", B: "bg-[#cdb597]" };
 
 /** Which tier list this is (Martin, 06/12): mode, level and patch, as blue tags under the title. */
-function TierContext({ patch }: { patch: string }) {
+function TierContext({ patch, level }: { patch: string; level: string }) {
   const t = useTranslations("Aoe4Home");
   return (
     <div className="flex flex-wrap gap-1.5 px-5 pb-2">
-      {[t("ranked1v1"), t("allLevels"), t("patch", { patch })].map((x) => (
+      {[t("ranked1v1"), level, t("patch", { patch })].map((x) => (
         <span key={x} className="rounded-md bg-info/12 px-2 py-0.5 text-xs font-semibold text-info-text">
           {x}
         </span>
@@ -151,13 +153,32 @@ function TierContext({ patch }: { patch: string }) {
   );
 }
 
+/** League of the player's best rated account, kept between Silver and Diamond (below or above, the lists are too wide or too thin). */
+async function homeRank(): Promise<Rank> {
+  try {
+    const ids = await myProfiles();
+    if (ids.length === 0) return "platinum";
+    const players = await Promise.all(ids.slice(0, 5).map((id) => getPlayer(id).catch(() => null)));
+    const best = Math.max(0, ...players.flatMap((p) => [p?.modes.rm_solo?.rating ?? 0, p?.modes.rm_team?.rating ?? 0]));
+    if (best === 0) return "platinum";
+    const tier = [...RANK_TIERS].reverse().find((x) => best >= x.min)?.level.split("_")[0] as Rank | undefined;
+    const order = RANKS.indexOf(tier ?? "platinum");
+    return RANKS[Math.min(Math.max(order, 1), 4)];
+  } catch {
+    return "platinum";
+  }
+}
+
 async function TierPreview() {
   const lang = (await getLocale()) as Lang;
-  const stats = await getCivStats("rm_solo");
+  const t = await getTranslations("Aoe4Civs");
+  // "This league and above", from the signed-in player's best account (Martin, 06/12); Platinum and above otherwise.
+  const rank = await homeRank();
+  const stats = await civStatsFrom("rm_solo", rank);
   const { tiers } = tierList(stats.data);
   return (
     <>
-    <TierContext patch={stats.patch.split(",").pop()?.trim() ?? ""} />
+    <TierContext patch={stats.patch.split(",").pop()?.trim() ?? ""} level={t("plus", { rank: rankLevelLabel(rank, lang) ?? "" })} />
     <div className="divide-y divide-border px-5 pb-3.5">
       {tiers
         .filter((t) => ["S", "A", "B"].includes(t.tier) && t.civs.length > 0)

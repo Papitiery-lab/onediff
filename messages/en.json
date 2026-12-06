@@ -440,6 +440,8 @@
     "loading": "Searching…"
   },
   "Aoe4Civs": {
+    "plus": "{rank} and up",
+    "allRanksPlus": "Bronze and up",
     "title": "Civilizations",
     "metaTitle": "AoE IV civilization tier list",
     "mode": "Mode",
