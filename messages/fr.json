@@ -176,7 +176,32 @@
     "openGames": "Ouvrir la liste des jeux",
     "closeGames": "Fermer la liste des jeux",
     "home1diff": "Accueil 1DIFF",
-    "soonBadge": "Bientôt"
+    "soonBadge": "Bientôt",
+    "learn": "Apprendre",
+    "competition": "Compétition",
+    "proPlayers": "Joueurs pro",
+    "tournaments": "Tournois",
+    "myProfile": "Mon profil",
+    "player": "Joueur",
+    "myProfileDesc": "Rang, saison, progrès",
+    "myGamesDesc": "Toutes tes parties",
+    "liveGameDesc": "Tes adversaires en direct",
+    "statisticsDesc": "Civs, cartes, tendances",
+    "myAccountsDesc": "Comptes et favoris",
+    "tierListDesc": "Les civs les plus fortes",
+    "matchupsDesc": "Civ contre civ",
+    "mapsDesc": "Qui gagne sur chaque carte",
+    "teamsDesc": "Les meilleures équipes de civs",
+    "buildsDesc": "Build orders par civ",
+    "encyclopediaDesc": "Unités, bâtiments, technos",
+    "techTreeDesc": "Tout ce que produit une civ",
+    "bestGamesDesc": "Les parties du top 50",
+    "videosDesc": "Les dernières vidéos",
+    "simulatorDesc": "Qui gagne le combat ?",
+    "productionDesc": "Les villageois nécessaires",
+    "leaderboardsDesc": "Le top, par mode",
+    "tournamentsDesc": "En cours et à venir",
+    "proPlayersDesc": "Les derniers vainqueurs"
   },
   "Lol": {
     "loading": "Chargement…",
@@ -268,7 +293,8 @@
   "Autocomplete": {
     "empty": "Rien trouvé pour « {query} ».",
     "mine": "Mon compte",
-    "favorite": "Favori"
+    "favorite": "Favori",
+    "goTo": "Aller à"
   },
   "Aoe4Home": {
     "lastGames": "Tes 4 dernières parties",

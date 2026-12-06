@@ -4,7 +4,7 @@ import { FollowButtons } from "@/games/aoe4/components/follow-buttons";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ProfileLivePlan } from "@/games/aoe4/live/profile-live-plan";
-import { ExternalLink } from "lucide-react";
+import { ChevronRight, ExternalLink } from "lucide-react";
 import { Aoe4WorldError, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { digestOrNull } from "@/games/aoe4/aoe4world/digest-cache";
 import type { Game, GamePlayer } from "@/games/aoe4/aoe4world/types";
@@ -40,6 +40,21 @@ async function ProLink({ id }: { id: number }) {
       <span className="border border-mustard bg-mustard/15 px-1.5 py-0.5 font-pixel text-[10px] leading-none uppercase">{t("proBadge")}</span>
       <span className="text-brand-text">{t("proSheet")}</span>
     </Link>
+  );
+}
+
+/** Someone else's profile: a small trail above the name, since the "Moi" tab stays off (Martin, 06/12). */
+async function PlayerCrumb({ id, name }: { id: number; name: string }) {
+  if ((await myProfiles()).includes(id)) return null;
+  const t = await getTranslations("Nav");
+  return (
+    <p className="mb-1 flex items-center gap-1 text-sm text-muted-foreground">
+      <Link href="/aoe4/recherche" className="hover:text-foreground">
+        {t("player")}
+      </Link>
+      <ChevronRight className="size-3.5" aria-hidden />
+      <span className="truncate text-foreground/80">{name}</span>
+    </p>
   );
 }
 
@@ -123,6 +138,9 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
     <Reveal className="space-y-8">
       <header data-reveal className="flex flex-wrap items-end justify-between gap-4">
         <div>
+          <Suspense fallback={null}>
+            <PlayerCrumb id={id} name={player.name} />
+          </Suspense>
           <h1 className="text-4xl font-semibold tracking-tight">{player.name}</h1>
           <a
             className="mt-1 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
