@@ -42,6 +42,7 @@ import { economyReport, unitCosts } from "@/games/aoe4/analysis/economy";
 import { itemIconMap, pbgidIndex, stepPicture } from "@/games/aoe4/data/item-icons";
 import { EconomyView } from "@/games/aoe4/components/economy-view";
 import { RatingBadge, RatingPanel } from "@/games/aoe4/components/rating-badge";
+import { RatingWhy } from "@/games/aoe4/components/rating-why";
 import { ArmyChart } from "@/games/aoe4/components/army-chart";
 import { BuildsFaceToFace } from "@/games/aoe4/components/builds-face-to-face";
 import { compositionsByPhase } from "@/games/aoe4/analysis/compositions";
@@ -259,15 +260,17 @@ async function Analysis({
             </span>
           )}
           {myRating && (
-            <Link
-              href={`/aoe4/joueurs/${id}/parties/${gameId}?vue=joueurs#score`}
-              className="shadow-stack mr-2 mb-2 grid size-24 place-items-center rounded-xl border border-border bg-card"
-            >
-              <span className="grid justify-items-center">
-                <RatingBadge score={myRating.score} size="lg" />
-                <span className="text-[10px] text-muted-foreground">1DIFF</span>
-              </span>
-            </Link>
+            <RatingWhy axes={myRating.axes}>
+              <Link
+                href={`/aoe4/joueurs/${id}/parties/${gameId}?vue=joueurs#score`}
+                className="shadow-stack mr-2 mb-2 grid size-24 place-items-center rounded-xl border border-border bg-card"
+              >
+                <span className="grid justify-items-center">
+                  <RatingBadge score={myRating.score} size="lg" />
+                  <span className="text-[10px] text-muted-foreground">1DIFF</span>
+                </span>
+              </Link>
+            </RatingWhy>
           )}
         </div>
       </header>
@@ -302,7 +305,9 @@ async function Analysis({
                       href={`/aoe4/joueurs/${id}/parties/${gameId}?vue=joueurs#score`}
                       className={`flex items-center gap-3 rounded-xl border border-l-4 bg-card px-3 py-2.5 transition-colors hover:border-foreground ${mine ? "border-brand" : "border-border"} ${mineSide ? "border-l-brand" : "border-l-info"}`}
                     >
-                      <RatingBadge score={r.score} />
+                      <RatingWhy axes={r.axes} align="left">
+                        <RatingBadge score={r.score} />
+                      </RatingWhy>
                       <span className="min-w-0">
                         <span className={`flex items-center gap-1.5 text-sm font-medium ${mine ? "text-brand-text" : ""}`}>
                           <span className="truncate">{r.name}</span>

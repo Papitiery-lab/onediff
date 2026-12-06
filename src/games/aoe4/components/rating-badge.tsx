@@ -1,6 +1,7 @@
 import type { Rating } from "@/games/aoe4/analysis/rating";
 import { ratingTone } from "@/games/aoe4/analysis/rating";
 import { cn } from "@/lib/utils";
+import { RatingWhy } from "./rating-why";
 
 /**
  * Arcade counter of the 1DIFF rating. The box stays dark in both themes, like a
@@ -67,7 +68,9 @@ export function RatingPanel({ ratings, viewer }: { ratings: Rating[]; viewer: nu
             {others.map((r) => (
               <li key={r.profileId} className="flex items-center gap-3 border-t border-border py-2">
                 <span className="flex-1 truncate">{r.name}</span>
-                <RatingBadge score={r.score} />
+                <RatingWhy axes={r.axes}>
+                  <RatingBadge score={r.score} />
+                </RatingWhy>
               </li>
             ))}
           </ul>

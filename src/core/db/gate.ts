@@ -22,3 +22,18 @@ export async function backOff(db: Db, name: string, seconds: number): Promise<vo
     [name, seconds],
   );
 }
+
+/** Keeps the last good answer of an outside API under `name`. */
+export async function saveSnapshot(db: Db, name: string, data: unknown): Promise<void> {
+  await db.query(
+    `INSERT INTO api_snapshot (name, data, saved_at) VALUES ($1, $2::jsonb, now())
+     ON CONFLICT (name) DO UPDATE SET data = EXCLUDED.data, saved_at = now()`,
+    [name, JSON.stringify(data)],
+  );
+}
+
+/** The last good answer saved under `name`, or null. */
+export async function readSnapshot<T>(db: Db, name: string): Promise<T | null> {
+  const rows = (await db.query(`SELECT data FROM api_snapshot WHERE name = $1`, [name])) as { data: T }[];
+  return rows[0]?.data ?? null;
+}

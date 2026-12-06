@@ -39,6 +39,18 @@ const isVillager = (icon: string) => /^(mounted_)?villager$/.test(itemKey(icon))
 const villagersLost = (p: SummaryPlayer) =>
   p.buildOrder.filter((b) => b.type === "Unit" && isVillager(b.icon)).reduce((n, b) => n + b.destroyed.length, 0);
 
+/**
+ * What pulled the rating up and down: the two best axes at 55 or more, the two worst at 45 or less.
+ * 50 is the lobby's average, so a 50 on every axis explains nothing and both lists stay empty.
+ */
+export function ratingWhy(axes: Axis[]): { up: Axis[]; down: Axis[] } {
+  const known = axes.filter((a): a is Axis & { value: number } => a.value !== null);
+  return {
+    up: known.filter((a) => a.value >= 55).sort((a, b) => b.value - a.value).slice(0, 2),
+    down: known.filter((a) => a.value <= 45).sort((a, b) => a.value - b.value).slice(0, 2),
+  };
+}
+
 export const ratingTone = (score: number) => (score >= 65 ? "good" : score >= 45 ? "mid" : "low");
 
 /**

@@ -3,7 +3,7 @@ import { label } from "@/games/aoe4/data/names";
 import { computeFacts } from "./aoe4";
 import { unitLines } from "./game";
 import { detectOpening, playerTitles, type Opening, type Title } from "./insights";
-import { oneDiffRating } from "./rating";
+import { oneDiffRating, type Axis } from "./rating";
 import { compositionsByPhase } from "./compositions";
 import type { DataUnit } from "@/games/aoe4/data/counters";
 
@@ -24,6 +24,8 @@ export type GameDigest = {
   imperialAt: number | null;
   /** 1DIFF rating out of 100, the same as on the game page when `units` are given (the counters axis needs them). */
   rating: number | null;
+  /** The rating's axes, to explain it on hover (see ratingWhy). */
+  ratingAxes: Axis[] | null;
   /** Openings detected for the opposing players (confidence at least MIN_CONFIDENCE), one per kind. */
   enemyOpenings: { key: string; label: string }[];
 };
@@ -50,7 +52,10 @@ export function digestGame(summary: GameSummary, profileId: number, units?: Data
     feudalAt: f.feudalAt,
     castleAt: f.castleAt,
     imperialAt: f.imperialAt,
-    rating: oneDiffRating(summary, profileId, units ? compositionsByPhase(summary, units, profileId) : [])?.score ?? null,
+    ...(() => {
+      const r = oneDiffRating(summary, profileId, units ? compositionsByPhase(summary, units, profileId) : []);
+      return { rating: r?.score ?? null, ratingAxes: r?.axes ?? null };
+    })(),
     enemyOpenings: [
       ...new Map(
         summary.players

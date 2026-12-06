@@ -82,4 +82,10 @@ export const SCHEMA = [
     name text PRIMARY KEY,
     next_at timestamptz NOT NULL
   )`,
+  // Last good answer of an outside API, shown when it is busy or down (Liquipedia tournaments).
+  `CREATE TABLE IF NOT EXISTS api_snapshot (
+    name text PRIMARY KEY,
+    data jsonb NOT NULL,
+    saved_at timestamptz NOT NULL DEFAULT now()
+  )`,
 ];

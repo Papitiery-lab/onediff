@@ -1,6 +1,8 @@
 import { useLocale, useTranslations } from "next-intl";
 import { clock, gameDay, gameHour, type Lang } from "@/i18n/format";
 import { cn } from "@/lib/utils";
+import type { Axis } from "@/games/aoe4/analysis/rating";
+import { RatingWhy } from "./rating-why";
 
 /** Date on one line, Paris time under it, then the length: « sam. 5 déc. », « 21:14 », « ⏱ 26:48 ». */
 export function GameWhen({ iso, duration, className }: { iso: string; duration: number; className?: string }) {
@@ -22,17 +24,19 @@ export function GameWhen({ iso, duration, className }: { iso: string; duration: 
 }
 
 /** The 1DIFF rating: a square with a mustard border, the number in mono, no sign. */
-export function ScoreBox({ score, className }: { score: number; className?: string }) {
+export function ScoreBox({ score, axes, className }: { score: number; axes?: Axis[] | null; className?: string }) {
   const t = useTranslations("Aoe4GameMeta");
-  return (
+  // With its axes, the box explains itself on hover or tap (RatingWhy) instead of a bare title.
+  const box = (
     <span
-      title={t("score")}
+      title={axes?.length ? undefined : t("score")}
       aria-label={t("scoreAria", { score })}
       className={cn("grid size-10 shrink-0 place-items-center border-2 border-mustard bg-card font-mono text-base font-bold tabular-nums", className)}
     >
       {score}
     </span>
   );
+  return axes?.length ? <RatingWhy axes={axes}>{box}</RatingWhy> : box;
 }
 
 /** The Elo change: a rounded pill, always with its arrow and the word Elo. */

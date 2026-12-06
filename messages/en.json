@@ -36,7 +36,10 @@
     "games": "Games",
     "open": "Live",
     "soon": "Coming soon",
-    "accounts": "Link your accounts once, we find your games everywhere."
+    "accounts": "Link your accounts once, we find your games everywhere.",
+    "preview": "Preview",
+    "soonRow": "Coming to 1DIFF",
+    "soonHint": "Their pages are already here: stats and analysis arrive one game at a time."
   },
   "PlayerSearch": {
     "placeholder": "Name or aoe4world ID",
@@ -1242,6 +1245,10 @@
     "mine": {
       "title": "My games",
       "description": "Your Age of Empires IV games analyzed by 1DIFF."
+    },
+    "patches": {
+      "title": "Age of Empires IV patch notes by civilization",
+      "description": "AoE IV patch notes sorted by civilization: buffed and nerfed civs, numbers before → after, bug fixes. Updated every patch."
     }
   },
   "Aoe4Maps": {
@@ -1330,5 +1337,46 @@
     "eloUnit": "Elo",
     "legendScore": "1DIFF score out of 100: how well you played",
     "legendElo": "Elo won or lost on the ladder"
+  },
+  "RatingWhy": {
+    "title": "Why this score?",
+    "up": "Pulled up by: {list}.",
+    "down": "Held back by: {list}.",
+    "even": "A balanced game: no axis stands out.",
+    "scale": "Each axis is out of 100, 50 = the lobby's average.",
+    "axes": {
+      "economy": "Economy",
+      "production": "Production",
+      "army": "Army",
+      "raids": "Raids",
+      "counters": "Counters",
+      "objectives": "Objectives"
+    }
+  },
+  "Aoe4Patches": {
+    "title": "AoE IV patch notes",
+    "intro": "Every patch sorted by civilization: who got buffed, who got nerfed, and the numbers before → after. The change text is Relic's own.",
+    "loading": "Reading the patch notes…",
+    "down": "Patch notes are not available right now. Try again in a few minutes.",
+    "patch": "Patch",
+    "summary": "{patch}: {buff, plural, =0 {no civ buffed} one {# civ buffed} other {# civs buffed}}, {nerf, plural, =0 {none nerfed} other {# nerfed}}, {mixed, plural, =0 {none adjusted} other {# adjusted}}",
+    "legend": "▲ buff · ▼ nerf · ● change · ✓ fix. Sorted by 1DIFF from the numbers: check the official notes.",
+    "official": "Official notes",
+    "source": "Text: Age of Empires wiki (Fandom, CC BY-SA)",
+    "allCivs": "For every civilization",
+    "fixes": "{count, plural, one {# fix} other {# fixes}}",
+    "effect": {
+      "buff": "Buff",
+      "nerf": "Nerf",
+      "fix": "Fix",
+      "change": "Change"
+    },
+    "verdict": {
+      "buff": "Buffed",
+      "nerf": "Nerfed",
+      "mixed": "Adjusted",
+      "change": "Changed",
+      "fix": "Fixes"
+    }
   }
 }
