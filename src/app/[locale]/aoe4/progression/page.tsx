@@ -61,18 +61,65 @@ function Bar({ value, max, tone = "bg-brand" }: { value: number; max: number; to
 
 const axisTone = (a: Axis) => (a.score >= 70 ? "bg-success" : a.score >= 40 ? "bg-brand" : "bg-danger");
 
+const fmt = (v: number, unit: string) =>
+  unit === "time" ? `${Math.floor(v / 60)}:${String(Math.round(v % 60)).padStart(2, "0")}` : unit === "s" ? `${Math.round(v)} s` : String(v).replace(".", ",");
+
+/** The measure over the recent games, oldest on the left, with the line to beat. */
+function GoalCurve({ curve }: { curve: NonNullable<Goal["curve"]> }) {
+  const { values, limit, better, unit } = curve;
+  if (values.length < 2) return null;
+  const max = Math.max(limit * 1.3, ...values);
+  const w = 100;
+  const h = 32;
+  const x = (i: number) => (i * w) / (values.length - 1);
+  const y = (v: number) => h - (Math.min(v, max) / max) * h;
+  const ok = (v: number) => (better === "lower" ? v <= limit : v >= limit);
+  return (
+    <figure className="space-y-1">
+      <svg viewBox={`-2 -2 ${w + 4} ${h + 4}`} className="h-10 w-full" preserveAspectRatio="none" aria-hidden>
+        <line x1={0} x2={w} y1={y(limit)} y2={y(limit)} className="stroke-muted-foreground/50" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
+        <polyline points={values.map((v, i) => `${x(i)},${y(v)}`).join(" ")} fill="none" className="stroke-foreground/60" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+        {values.map((v, i) => (
+          <circle key={i} cx={x(i)} cy={y(v)} r={2.2} className={ok(v) ? "fill-success" : "fill-danger"} vectorEffect="non-scaling-stroke" />
+        ))}
+      </svg>
+      <figcaption className="flex justify-between text-[11px] text-muted-foreground">
+        <span>{values.length} dernières parties</span>
+        <span>
+          Ligne : {fmt(limit, unit)} · dernière : {fmt(values[values.length - 1], unit)}
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
 function GoalCard({ g }: { g: Goal }) {
   return (
     <Card size="sm" className={g.done ? "border-success/60" : ""}>
       <CardContent className="space-y-2">
         <div className="flex items-start justify-between gap-3">
           <p className="font-medium">{g.title}</p>
-          <span className={`shrink-0 text-sm tabular-nums ${g.done ? "text-success" : "text-muted-foreground"}`}>
-            {g.progress} / {g.target}
+          <span className={`shrink-0 text-right text-xs tabular-nums ${g.done ? "text-success" : "text-muted-foreground"}`}>
+            {g.done ? "Objectif atteint" : `${g.progress} réussite${g.progress > 1 ? "s" : ""} sur ${g.target}`}
           </span>
         </div>
         <Bar value={g.progress} max={g.target} tone={g.done ? "bg-success" : "bg-brand"} />
         <p className="text-sm text-muted-foreground">{g.detail}</p>
+        {g.results && (
+          <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+            <span>Cette semaine</span>
+            {g.results.length === 0 ? (
+              <span>: pas encore de partie analysée.</span>
+            ) : (
+              g.results.map((r, i) => (
+                <span key={i} title={r ? "Réussi" : "Raté"} className={`grid size-4 place-items-center rounded-sm text-[10px] font-bold text-white ${r ? "bg-success" : "bg-danger/80"}`}>
+                  {r ? "✓" : "✗"}
+                </span>
+              ))
+            )}
+          </div>
+        )}
+        {g.curve && <GoalCurve curve={g.curve} />}
       </CardContent>
     </Card>
   );
@@ -110,12 +157,14 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
   await io();
   const since = weekStart(new Date());
   const week = history.filter((g) => new Date(g.game.started_at) >= since);
-  const facts = await factsFor([...new Map([...baseline, ...week].map((g) => [g.game.game_id, g])).values()], 25);
+  // The last 10 losses: what comes back the most in them sets the week's goals.
+  const losses = history.filter((g) => g.me?.result === "loss").slice(0, BASELINE);
+  const facts = await factsFor([...new Map([...week, ...baseline, ...losses].map((g) => [g.game.game_id, g])).values()], 35);
 
   const a = assess(baseline, facts);
   const challenge = civChallenge(history);
   const labelled = challenge && { ...challenge, civilization: civLabel(challenge.civilization) };
-  const goals = weeklyGoals(a, week, facts, labelled);
+  const goals = weeklyGoals(a, week, facts, labelled, losses, history.slice(0, 15));
   const s = streaks(history);
   const weekProgress = {
     games: week.length,
@@ -163,9 +212,17 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
 
       <section className="grid gap-3 sm:grid-cols-4">
         {[
-          { label: "Niveau estimé", value: a.level ?? "—", hint: a.rating ? `${a.rating} de cote moyenne` : "" },
+          {
+            label: mode ? `Niveau en ${modeLabel(mode)}` : "Niveau d'après ta cote",
+            value: a.level ?? "—",
+            hint: a.rating ? `${a.rating} de cote moyenne sur tes ${a.games} dernières parties${mode ? "" : ", tous modes mélangés : choisis un mode pour un niveau précis"}` : "",
+          },
           { label: `Victoires sur ${a.games} parties`, value: a.winRate === null ? "—" : `${String(a.winRate).replace(".", ",")} %`, hint: `${a.wins} gagnées` },
-          { label: "Évolution de la cote", value: `${a.ratingChange > 0 ? "+" : ""}${a.ratingChange}`, hint: `sur les ${a.games} dernières` },
+          {
+            label: mode ? `Évolution de ta cote en ${modeLabel(mode)}` : "Évolution de ta cote",
+            value: `${a.ratingChange > 0 ? "+" : ""}${a.ratingChange}`,
+            hint: `sur tes ${a.games} dernières parties${mode ? "" : ", tous classements additionnés"}`,
+          },
           { label: "Civilisation la plus jouée", value: a.topCivs[0] ? civLabel(a.topCivs[0].civilization) : "—", hint: a.topCivs[0] ? `${a.topCivs[0].games} parties` : "" },
         ].map((c) => (
           <Card key={c.label} size="sm">
@@ -182,6 +239,9 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
         <h2 className="no-pixel flex items-center gap-2 text-lg font-semibold">
           <Target className="size-5 text-brand-text" /> Objectifs de la semaine
         </h2>
+        <p className="text-sm text-muted-foreground">
+          Tirés de ce qui revient le plus dans tes {losses.length} dernières défaites. Chaque partie de la semaine compte : réussi ou raté.
+        </p>
         <div className="grid gap-3 md:grid-cols-3">
           {goals.map((g) => (
             <GoalCard key={g.key} g={g} />

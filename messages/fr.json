@@ -948,9 +948,9 @@
           "bad": "Armée plus faible de {gap} % au pic"
         },
         "destroyed": {
-          "good": "Tes combats ont rapporté plus qu'ils n'ont coûté",
+          "good": "{solo, select, true {Tes combats ont rapporté plus qu'ils n'ont coûté} other {Vos combats ont rapporté plus qu'ils n'ont coûté}}",
           "even": "Combats équilibrés",
-          "bad": "Tes combats ont coûté plus qu'ils n'ont rapporté"
+          "bad": "{solo, select, true {Tes combats ont coûté plus qu'ils n'ont rapporté} other {Vos combats ont coûté plus qu'ils n'ont rapporté}}"
         }
       },
       "worked": "Ce qui a marché",
@@ -959,13 +959,41 @@
       "improveNone": "Pas de faiblesse nette : garde ce rythme",
       "practise": "S'entraîner avec un build de référence",
       "players": "Les joueurs",
-      "playersHint": "Note 1DIFF sur 100 (50 = la moyenne de la partie). Clique sur un joueur pour son détail.",
-      "advanced": "Stats avancées",
+      "playersHint": "Note 1DIFF sur 100 (50 = la moyenne de la partie). Clique sur un joueur pour ouvrir son détail.",
+      "advanced": "Pour aller plus loin",
       "advancedHint": "Tableau de fin de partie, économie, combats, joueurs et builds, en détail.",
       "show": "Afficher",
       "hide": "Masquer",
       "elo": "{diff} Elo",
       "date": "{date}"
+    },
+    "planCheck": {
+      "title": "Le plan face à ce que vous avez joué",
+      "summary": "{solo, select, true {Plan de départ {followed, select, 1 {suivi} other {pas suivi}}} other {Plan suivi par {followed} joueur(s) sur {players}}}, {rated, plural, =0 {pas assez d'armée pour juger les choix d'unités} other {armée bien choisie {good} fois sur {rated} (un âge par joueur)}}.",
+      "why": {
+        "rush": "Leur civilisation et la carte laissaient une fenêtre pour frapper avant le Féodal.",
+        "pressure": "En face, ils jouaient gourmand ou attaquaient tôt : il fallait des unités au Féodal pour les punir ou tenir.",
+        "fastCastle": "Ta civilisation est plus forte au Château, et ils ne pouvaient pas vraiment te punir avant.",
+        "boom": "Ils n'attaquaient pas tôt : un 2e centre-ville rapportait plus qu'une armée précoce."
+      },
+      "age": "{age, select, 2 {Féodal :} 3 {Château :} other {Impérial :}}",
+      "made": "{units}",
+      "better": "Contre leur armée, mieux valait : {units}.",
+      "source": "Plan calculé comme avant la partie (civilisations, mode, carte), sans connaître la suite. Armée jugée contre ce qu'ils ont produit au même âge, à ressources égales.",
+      "followedLine": "Ouverture conforme au plan : {plan}.",
+      "differedLine": "Plan conseillé : {plan}. Joué : {played}.",
+      "role": "{role, select, rush {rush à l'Âge sombre} pressure {pression au Féodal} fastCastle {Château rapide} other {2e centre-ville (boom)}}",
+      "openingName": "{key, select, dark_rush {rush à l'Âge sombre} feudal_rush {rush féodal} towers {tours au Féodal} boom {boom à plusieurs centres-villes} fast_castle {Château rapide} semi_fast_castle {Château assez rapide} other {Féodal classique}}"
+    },
+    "blocks": {
+      "joueurs": "Les joueurs",
+      "joueursHint": "Note de chacun, détail joueur par joueur, leurs erreurs à exploiter.",
+      "economie": "Économie",
+      "economieHint": "Ressources une par une, villageois, comparaison à un build de référence.",
+      "combats": "Combats et armées",
+      "combatsHint": "Armées par âge, ce qu'il fallait faire, défenses, moments clés.",
+      "progresser": "Ce qui a marché et comment progresser",
+      "progresserHint": "Points forts et faibles, conseils de pros, repères de ton rang, builds."
     }
   },
   "HeaderSearch": {
@@ -1120,11 +1148,13 @@
     },
     "source": "D'après {games} parties classées du top {players} en équipe ({from} au {to}), les taux de victoire aoe4world, nos fiches de civs et les dégâts bonus de data.aoe4world.",
     "chanceLabel": "Victoire estimée",
+    "chanceHow": "Calculée sur la force des civilisations dans ce mode (taux de victoire aoe4world) et sur les duos de civs chez les meilleurs joueurs. Le niveau des joueurs n'entre pas en compte.",
     "tip": "{role, select, rush {Lanciers et archers dès 2 min, visez les villageois à l'or et au bois.} pressure {Féodal vers 4 min, harcelez et faites reculer les villageois.} fastCastle {Château vers 7 min, une tour ou des murs si on vous presse.} other {2e centre-ville vers 5 min, protégé par une tour.}}",
     "usual": "D'habitude : {role, select, rush {rush âge sombre} pressure {Féodal agressif} fastCastle {Château rapide} other {2 TC}}",
     "armyVs": "Armée à faire contre eux",
     "armyUsual": "Armée type",
     "theirArmy": "Leur armée habituelle",
+    "eachEnemy": "Ce que chaque civ d'en face va faire",
     "source1v1": "D'après les taux de victoire et les matchups aoe4world en classé 1v1, nos fiches de civs et les dégâts bonus de data.aoe4world.",
     "best1v1": "Meilleures civs",
     "bestVs1v1": "Meilleures civs contre {civs}",
@@ -1145,13 +1175,13 @@
         "ranged": "Derrière : {units}",
         "cav": "Sur les flancs : {units}"
       },
-      "earlyHit": "Attaque attendue {role, select, rush {dès {time}} other {au Féodal vers {time}}} : {civs}, avec {units}.",
+      "earlyHit": "{civs} {n, plural, one {va} other {vont}} vous attaquer {role, select, rush {dès {time}} other {au Féodal vers {time}}}, avec {units}.",
       "earlyHold": "{civ} : {units} prêts avant {time}, près d'une tour.",
       "earlyMeet": "{civ} : {units} prêts vers {time} pour aller à leur rencontre.",
-      "punish": "{plan, select, boom {Boom attendu (2e centre-ville)} other {Château rapide attendu}} : {civs}. {civ}, frappe-les vers {time} avec {units}.",
-      "punishNone": "{plan, select, boom {Boom attendu (2e centre-ville)} other {Château rapide attendu}} : {civs}. Prenez tôt la carte, l'or et les sites sacrés.",
-      "castleArmy": "Au Château, {civs} : {units}. Réponse : {answers}.",
-      "raidTrade": "Commerce attendu : {civs}. {civ}, raide les charrettes avec {units}.",
+      "punish": "{civs} {n, plural, one {va} other {vont}} {plan, select, boom {booster (2e centre-ville)} other {filer au Château}}. {civ}, frappe vers {time} avec {units}.",
+      "punishNone": "{civs} {n, plural, one {va} other {vont}} {plan, select, boom {booster (2e centre-ville)} other {filer au Château}}. Prenez tôt la carte, l'or et les sites sacrés.",
+      "castleArmy": "Au Château, en face : {units}. Votre réponse : {answers}.",
+      "raidTrade": "{civs} {n, plural, one {va} other {vont}} commercer. {civ}, raide les charrettes avec {units}.",
       "control": "{civ} : prends le contrôle de la carte au Féodal, chasse leurs éclaireurs et leurs cerfs.",
       "controlGold": "{civ} : prends le contrôle de la carte au Féodal et coupe leur or exposé.",
       "boomTower": "{civ} : 2e centre-ville côté protégé, une tour sur l'or exposé.",

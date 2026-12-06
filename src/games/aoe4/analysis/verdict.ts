@@ -97,7 +97,7 @@ export function gameVerdict(summary: GameSummary, profileId: number, opportuniti
     const lostUs = sum(mine, (p) => unitsLost(p, from, to));
     const lostThem = sum(theirs, (p) => unitsLost(p, from, to));
     if (lostUs + lostThem > 0)
-      parts.push(`Pertes jusqu'à ${clock(to)} : ${lostUs} unité${lostUs > 1 ? "s" : ""} de ton côté contre ${lostThem} en face.`);
+      parts.push(`Pertes jusqu'à ${clock(to)} : ${lostUs} unité${lostUs > 1 ? "s" : ""} ${solo ? "de ton côté" : "de votre côté"} contre ${lostThem} en face.`);
     const g0 = gap(from);
     const g1 = gap(to);
     parts.push(`Écart de score : de ${signed(g0)} à ${signed(g1)}.`);

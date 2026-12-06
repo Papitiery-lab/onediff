@@ -131,38 +131,38 @@ export function opportunities(mine: PlayerReport[], theirs: PlayerReport[]): Opp
     if (gap && gap.to - gap.from > THRESHOLDS.villagerGap)
       out.push({
         opponent: name,
-        title: "Production de villageois coupée",
-        detail: `Aucun villageois entre ${mmss(gap.from)} et ${mmss(gap.to)} : son économie stagnait.`,
+        title: "Villageois arrêtés",
+        detail: `Aucun villageois de ${mmss(gap.from)} à ${mmss(gap.to)} : son économie a stagné.`,
       });
     const myF = fastest(myFeudal);
     if (f.feudalAt !== null && myF !== null && f.feudalAt - myF >= 60)
       out.push({
         opponent: name,
-        title: "Féodal en retard",
-        detail: `Féodal à ${mmss(f.feudalAt)}, ${mmss(f.feudalAt - myF)} après ton équipe : une fenêtre pour attaquer.`,
+        title: "Féodal tardif",
+        detail: `Féodal à ${mmss(f.feudalAt)}, ${mmss(f.feudalAt - myF)} après vous : une fenêtre pour attaquer.`,
       });
     const myC = fastest(myCastle);
     if (myC !== null && (f.castleAt === null ? true : f.castleAt - myC >= 90) && (f.castleAt ?? Infinity) > myC)
       out.push({
         opponent: name,
-        title: "Château en retard",
+        title: "Château tardif",
         detail:
           f.castleAt === null
-            ? `Jamais passé en Château alors que ton équipe y était à ${mmss(myC)}.`
-            : `Château à ${mmss(f.castleAt)}, ${mmss(f.castleAt - myC)} après ton équipe.`,
+            ? `Jamais passé en Château, vous y étiez à ${mmss(myC)}.`
+            : `Château à ${mmss(f.castleAt)}, ${mmss(f.castleAt - myC)} après vous.`,
       });
     if (f.averageBank !== null && f.averageBank > THRESHOLDS.bankHigh)
       out.push({
         opponent: name,
-        title: "Ressources non dépensées",
+        title: "Ressources qui dorment",
         detail: `${f.bank ? `Jusqu'à ${f.bank.peak.amount} ressources en réserve ${BANK_PHASE_LABEL[f.bank.peak.phase]} (à ${mmss(f.bank.peak.at)})` : `${f.averageBank} ressources en réserve en moyenne`} : son armée était plus petite que son économie.`,
       });
     const worst = o.units.filter((u) => !isVillager(u.key) && u.lost >= 3).sort((a, b) => b.lost - a.lost)[0];
     if (worst && worst.lost >= worst.produced / 2)
       out.push({
         opponent: name,
-        title: `Unité qui ne passe pas : ${worst.label}`,
-        detail: `${worst.lost} perdues sur ${worst.produced} produites.`,
+        title: `${worst.label} : mauvais choix`,
+        detail: `${worst.lost} perdus sur ${worst.produced} produits : cette unité ne passait pas contre vous.`,
       });
   }
   return out;

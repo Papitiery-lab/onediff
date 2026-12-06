@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import type { Finding } from "@/games/aoe4/analysis/aoe4";
 import type { AgeTrack, KeyFigure } from "@/games/aoe4/analysis/synthesis";
 import { num, type Lang } from "@/i18n/format";
+import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
@@ -94,5 +95,24 @@ export async function Takeaways({ worked, improve, practiseHref }: { worked: Fin
         </Link>
       </div>
     </div>
+  );
+}
+
+/**
+ * One fold of the detailed analysis (Martin, 06/12: several blocks to open rather than one
+ * "advanced stats" switch). Opened when the URL asks for it (?vue=…).
+ */
+export function Block({ id, title, hint, open, children }: { id: string; title: string; hint: string; open: boolean; children: React.ReactNode }) {
+  return (
+    <details id={`bloc-${id}`} open={open} className="group scroll-mt-28 rounded-xl border border-border bg-card/40">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0">
+          <span className="block font-semibold">{title}</span>
+          <span className="block text-sm text-muted-foreground">{hint}</span>
+        </span>
+        <ChevronDown className="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
+      </summary>
+      <div className="space-y-8 border-t border-border p-4">{children}</div>
+    </details>
   );
 }

@@ -39,12 +39,93 @@ export type Goal = {
   target: number;
   progress: number;
   done: boolean;
+  /** Games of the week, oldest first: true = goal met in that game (skill goals only). */
+  results?: boolean[];
+  /** The measure over the recent games, oldest first, with the line to stay under or above. */
+  curve?: { values: number[]; limit: number; better: "lower" | "higher"; unit: string };
 };
+
+/** Something that went wrong in a game, checked on each of the last losses. */
+type Defect = {
+  key: "villagers" | "bank" | "trade" | "castle" | "feudal";
+  /** The measure in a game, or null when the game says nothing about it. */
+  measure: (f: GameFacts) => number | null;
+  limit: number;
+  better: "lower" | "higher";
+  unit: string;
+  title: string;
+  detail: string;
+};
+
+const DEFECTS: Defect[] = [
+  {
+    key: "villagers",
+    measure: (f) => gap(f),
+    limit: THRESHOLDS.villagerGap,
+    better: "lower",
+    unit: "s",
+    title: "Aucune coupure de villageois",
+    detail: `Pas plus de ${THRESHOLDS.villagerGap} s sans lancer de villageois avant le Château.`,
+  },
+  {
+    key: "trade",
+    measure: (f) => (f.kills + f.losses > 0 ? Math.round((100 * f.kills) / Math.max(1, f.losses)) / 100 : null),
+    limit: 1,
+    better: "higher",
+    unit: "",
+    title: "Gagner tes combats",
+    detail: "Tuer plus d'unités que tu n'en perds : se battre sous tes tours, avec les bonnes unités.",
+  },
+  {
+    key: "bank",
+    measure: (f) => f.averageBank,
+    limit: THRESHOLDS.bankHigh,
+    better: "lower",
+    unit: "",
+    title: "Dépenser tes ressources",
+    detail: `Moins de ${THRESHOLDS.bankHigh} ressources qui dorment en moyenne : plus de bâtiments de production, d'unités, de technologies.`,
+  },
+  {
+    key: "castle",
+    measure: (f) => f.castleAt,
+    limit: THRESHOLDS.castleSlow,
+    better: "lower",
+    unit: "time",
+    title: `Château avant ${mmss(THRESHOLDS.castleSlow)}`,
+    detail: "Le Château débloque les unités qui décident des parties.",
+  },
+  {
+    key: "feudal",
+    measure: (f) => f.feudalAt,
+    limit: THRESHOLDS.feudalSlow,
+    better: "lower",
+    unit: "time",
+    title: `Féodal avant ${mmss(THRESHOLDS.feudalSlow)}`,
+    detail: "Un Féodal tardif laisse l'adversaire prendre la carte.",
+  },
+];
+
+const failed = (d: Defect, f: GameFacts) => {
+  const v = d.measure(f);
+  return v !== null && (d.better === "lower" ? v > d.limit : v < d.limit);
+};
+
+/**
+ * What comes back the most in the last losses (Martin, 06/12): each defect with the number of
+ * losses where it showed, most frequent first. Only defects seen in at least 2 losses.
+ */
+export function recurringDefects(losses: GameFacts[]): { key: Defect["key"]; count: number; of: number }[] {
+  return DEFECTS.map((d) => ({ key: d.key, count: losses.filter((f) => failed(d, f)).length, of: losses.length }))
+    .filter((x) => x.count >= 2)
+    .sort((a, b) => b.count - a.count);
+}
 
 export type Streaks = { current: number; currentKind: "win" | "loss" | null; bestWin: number };
 export type CivChallenge = { civilization: string; games: number; next: number; previous: number };
 
-const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+function mmss(s: number) {
+  return `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+}
 const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
 const clamp = (n: number) => Math.max(0, Math.min(100, Math.round(n)));
 
@@ -62,7 +143,9 @@ export function levelFor(rating: number | null): string | null {
   return "Bronze";
 }
 
-const gap = (f: GameFacts) => (f.longestVillagerGap ? f.longestVillagerGap.to - f.longestVillagerGap.from : null);
+function gap(f: GameFacts) {
+  return f.longestVillagerGap ? f.longestVillagerGap.to - f.longestVillagerGap.from : null;
+}
 
 export function axesFrom(facts: GameFacts[]): Axis[] {
   const T = THRESHOLDS;
@@ -129,11 +212,44 @@ export function weekStart(now: Date): Date {
 
 const GOAL_GAMES = 5;
 
-/** Three goals for the week: the two weakest skills, then a civilization challenge or a volume goal. */
-export function weeklyGoals(base: Assessment, week: AccountGame[], facts: FactsById, challenge: CivChallenge | null): Goal[] {
+/**
+ * Three goals for the week. With the last losses: the two faults that came back the most in them,
+ * each followed game by game this week, with its curve over the recent games. Without them: the
+ * two weakest skills. Then a civilization challenge or a volume goal.
+ */
+export function weeklyGoals(
+  base: Assessment,
+  week: AccountGame[],
+  facts: FactsById,
+  challenge: CivChallenge | null,
+  losses: AccountGame[] = [],
+  recent: AccountGame[] = [],
+): Goal[] {
   const weekFacts = week.map((g) => facts.get(g.game.game_id)).filter((f): f is GameFacts => !!f);
   const goals: Goal[] = [];
-  const weakest = [...base.axes].sort((a, b) => a.score - b.score).filter((a) => a.score < 85).slice(0, 2);
+  const lossFacts = losses.map((g) => facts.get(g.game.game_id)).filter((f): f is GameFacts => !!f);
+  // The week's games and the recent ones, oldest first, for the tracking and the curve.
+  const weekOldest = [...weekFacts].reverse();
+  const recentOldest = recent.map((g) => facts.get(g.game.game_id)).filter((f): f is GameFacts => !!f).reverse();
+  for (const r of recurringDefects(lossFacts).slice(0, 2)) {
+    const d = DEFECTS.find((x) => x.key === r.key)!;
+    const results = weekOldest.filter((f) => d.measure(f) !== null).map((f) => !failed(d, f));
+    const n = results.filter(Boolean).length;
+    goals.push({
+      key: d.key,
+      title: d.title,
+      detail: `${d.detail} Revenu dans ${r.count} de tes ${r.of} dernières défaites.`,
+      target: GOAL_GAMES,
+      progress: Math.min(n, GOAL_GAMES),
+      done: n >= GOAL_GAMES,
+      results,
+      curve: { values: recentOldest.map(d.measure).filter((v): v is number => v !== null), limit: d.limit, better: d.better, unit: d.unit },
+    });
+  }
+  const weakest = [...base.axes]
+    .sort((a, b) => a.score - b.score)
+    .filter((a) => a.score < 85 && !goals.some((g) => g.key === a.key))
+    .slice(0, Math.max(0, 2 - goals.length));
 
   for (const axis of weakest) {
     if (axis.key === "feudal") {
@@ -143,11 +259,11 @@ export function weeklyGoals(base: Assessment, week: AccountGame[], facts: FactsB
       goals.push({ key: "feudal", title: `Féodal avant ${mmss(target)}`, detail: `Dans ${GOAL_GAMES} parties. Ta moyenne : ${axis.display}.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
     } else if (axis.key === "villagers") {
       const n = weekFacts.filter((f) => (gap(f) ?? Infinity) <= THRESHOLDS.villagerGap).length;
-      goals.push({ key: "villagers", title: "Villageois sans coupure", detail: `Jamais plus de ${THRESHOLDS.villagerGap} s sans villageois avant le Château, dans ${GOAL_GAMES} parties.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
+      goals.push({ key: "villagers", title: "Aucune coupure de villageois", detail: `Pas plus de ${THRESHOLDS.villagerGap} s sans lancer de villageois avant le Château, dans ${GOAL_GAMES} parties.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
     } else if (axis.key === "bank") {
       const target = Math.max(THRESHOLDS.bankLow, Math.round((axis.value * 0.8) / 50) * 50);
       const n = weekFacts.filter((f) => f.averageBank !== null && f.averageBank <= target).length;
-      goals.push({ key: "bank", title: `Moins de ${target} ressources en réserve`, detail: `Réserve moyenne après 5 min, pondérée selon l'âge (une réserve en Impérial compte peu), dans ${GOAL_GAMES} parties. Ta moyenne : ${axis.display}.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
+      goals.push({ key: "bank", title: `Moins de ${target} ressources en réserve`, detail: `En moyenne sur la partie, dans ${GOAL_GAMES} parties. Aujourd'hui : ${Math.round(axis.value)}.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
     } else if (axis.key === "trade") {
       const n = weekFacts.filter((f) => f.kills > f.losses).length;
       goals.push({ key: "trade", title: "Gagner tes combats", detail: `Plus d'unités tuées que perdues, dans ${GOAL_GAMES} parties.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });

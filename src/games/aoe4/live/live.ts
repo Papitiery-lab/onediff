@@ -26,7 +26,24 @@ export type LivePlayer = {
   topCivs: { civilization: string; pickRate: number; winRate: number }[];
   /** Last games, most recent first: true = win. */
   form: boolean[];
+  /** Ranked solo and team ladders this season, solo first, then up to 2 past seasons of each. */
+  ladders: LadderLine[];
 };
+
+export type LadderLine = { ladder: "rm_solo" | "rm_team"; season: number | null; current: boolean; rankLevel: string | null; rating: number | null };
+
+/** Solo then team, this season (with the season number) and the two before, from the profile. */
+export function laddersOf(profile?: Player | null): LadderLine[] {
+  const out: LadderLine[] = [];
+  for (const ladder of ["rm_solo", "rm_team"] as const) {
+    const m = profile?.modes?.[ladder];
+    if (!m) continue;
+    out.push({ ladder, season: m.season ?? null, current: true, rankLevel: m.rank_level ?? null, rating: m.rating ?? null });
+    for (const s of (m.previous_seasons ?? []).slice().sort((a, b) => b.season - a.season).slice(0, 2))
+      out.push({ ladder, season: s.season, current: false, rankLevel: s.rank_level ?? null, rating: s.rating ?? null });
+  }
+  return out;
+}
 
 export type LiveView = {
   status: LiveStatus;
@@ -119,6 +136,7 @@ export function livePlayer(p: LastGamePlayer, leaderboard: string, profile?: Pla
       .slice(0, 3)
       .map((c) => ({ civilization: c.civilization, pickRate: Math.round(c.pick_rate), winRate: Math.round(c.win_rate) })),
     form: recent ? formOf(p.profile_id, recent).slice(0, 10) : [],
+    ladders: laddersOf(profile),
   };
 }
 

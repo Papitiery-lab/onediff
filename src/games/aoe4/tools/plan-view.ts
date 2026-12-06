@@ -131,7 +131,7 @@ export type PlanView = {
   /** The map, when it has a sheet: its traits. */
   map: { name: string; tags: string[]; layout: string; href: string; open: string } | null;
   labels: {
-    plan: string; chance: string; army: string; theirs: string; theirArmy: string; open: string; duty: string; armySource: string;
+    plan: string; chance: string; chanceHow: string; eachEnemy: string; army: string; theirs: string; theirArmy: string; open: string; duty: string; armySource: string;
     threats: string; together: string; actions: string;
   };
 };
@@ -189,7 +189,8 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
     roleText: t("role", { role: p.role }),
     tip: t("tip", { role: p.role }),
     usual: p.usual ? t("usual", { role: p.usual }) : null,
-    position: p.position ? t("position", { position: p.position }) : null,
+    // Pocket or flank depends on the spawns, unknown before the game: never shown (Martin, 06/12).
+    position: null,
     timings: p.timings.map((tm) => ({ label: t("timing", { key: tm.key }), range: `${clock(tm.from)}–${clock(tm.to)}` })),
     armies: p.armies.filter((a) => a.age !== 4).map((a) => ({ label: ageLabel(a.age), units: a.units.map((u) => unit(u, p.civ)) })),
   });
@@ -224,6 +225,8 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
     labels: {
       plan: t("plan"),
       chance: t("chanceLabel"),
+      chanceHow: t("chanceHow"),
+      eachEnemy: t("eachEnemy"),
       army: t(theirs.length ? "armyVs" : "armyUsual"),
       theirs: t("theirs"),
       theirArmy: t("theirArmy"),
