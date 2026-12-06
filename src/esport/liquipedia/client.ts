@@ -1,4 +1,6 @@
 import { cacheLife } from "next/cache";
+import { getDb } from "@/core/db";
+import { backOff, takeSlot } from "@/core/db/gate";
 import { parsePlayer, type Player } from "./player";
 import { parseTournamentPage, type TournamentPage } from "./tournament";
 import { parseTournaments, splitTournaments } from "./tournaments";
@@ -6,12 +8,34 @@ import { parseTournaments, splitTournaments } from "./tournaments";
 // Liquipedia API terms: a User-Agent naming the site, gzip, at most one parse request every 30 s, cached results.
 const USER_AGENT = "1DIFF/0.1 (https://onediff.app; github.com/Papitiery-lab/replay-lab)";
 
+// Seconds between two requests, for the whole site (shared through the database).
+const PACE = { parse: 30, query: 2 } as const;
+const BACK_OFF_S = 600;
+
+/** No slot free under the Liquipedia pace: the page shows its "unavailable" state and asks again in minutes. */
+class LiquipediaBusy extends Error {}
+
+/** Logs real failures only: a held request is the pace doing its job. */
+const report = (e: unknown) => {
+  if (!(e instanceof LiquipediaBusy)) console.error(e);
+};
+
+/**
+ * A Liquipedia API call within its terms: parse requests at most every 30 s, others every 2 s,
+ * for every Vercel instance at once; after a 429, nothing for 10 minutes.
+ */
+async function liquipedia(kind: keyof typeof PACE, url: string, what: string): Promise<Response> {
+  const db = await getDb().catch(() => null);
+  if (db && !(await takeSlot(db, `liquipedia:${kind}`, PACE[kind]))) throw new LiquipediaBusy(`Liquipedia busy: ${what}`);
+  const res = await fetch(url, { headers: { "User-Agent": USER_AGENT, "Accept-Encoding": "gzip" } });
+  if (res.status === 429 && db) await Promise.all(Object.keys(PACE).map((k) => backOff(db, `liquipedia:${k}`, BACK_OFF_S)));
+  if (!res.ok) throw new Error(`Liquipedia ${res.status} on ${what}`);
+  return res;
+}
+
 async function parsePage(wiki: string, page: string): Promise<string> {
   const q = new URLSearchParams({ action: "parse", page, redirects: "1", prop: "text", format: "json", formatversion: "2", disablelimitreport: "1" });
-  const res = await fetch(`https://liquipedia.net/${wiki}/api.php?${q}`, {
-    headers: { "User-Agent": USER_AGENT, "Accept-Encoding": "gzip" },
-  });
-  if (!res.ok) throw new Error(`Liquipedia ${res.status} on ${page}`);
+  const res = await liquipedia("parse", `https://liquipedia.net/${wiki}/api.php?${q}`, page);
   const json = (await res.json()) as { parse?: { text: string } };
   if (!json.parse) throw new Error(`Liquipedia: no page ${page}`);
   return json.parse.text;
@@ -32,7 +56,7 @@ export async function aoe4Tournaments(): Promise<Aoe4Tournaments | null> {
     const now = new Date();
     return { ...splitTournaments(list, now.toISOString().slice(0, 10)), fetchedAt: now.toISOString() };
   } catch (e) {
-    console.error(e);
+    report(e);
     cacheLife("minutes");
     return null;
   }
@@ -50,10 +74,7 @@ async function wikitext(wiki: string, title: string): Promise<{ title: string; t
     format: "json",
     formatversion: "2",
   });
-  const res = await fetch(`https://liquipedia.net/${wiki}/api.php?${q}`, {
-    headers: { "User-Agent": USER_AGENT, "Accept-Encoding": "gzip" },
-  });
-  if (!res.ok) throw new Error(`Liquipedia ${res.status} on ${title}`);
+  const res = await liquipedia("query", `https://liquipedia.net/${wiki}/api.php?${q}`, title);
   const json = (await res.json()) as {
     query?: { pages?: { title: string; missing?: boolean; revisions?: { slots: { main: { content: string } } }[] }[] };
   };
@@ -83,7 +104,7 @@ export async function aoe4Tournament(page: string): Promise<TournamentPage | "mi
     else cacheLife("days");
     return t;
   } catch (e) {
-    console.error(e);
+    report(e);
     cacheLife("minutes");
     return null;
   }
@@ -101,7 +122,7 @@ export async function aoe4Player(page: string): Promise<Player | "missing" | nul
       cacheLife("hours");
       return "missing";
     }
-    console.error(e);
+    report(e);
     cacheLife("minutes");
     return null;
   }
