@@ -7,7 +7,7 @@ import type { MatchedInsight } from "@/games/aoe4/analysis/pro-insights";
  * game (civilizations, map), each with a link to the moment in the video. Shown as opinions, with
  * the tournament and its patch, never as the analysis' verdict.
  */
-export async function ProInsights({ tips, lang }: { tips: MatchedInsight[]; lang: "fr" | "en" }) {
+export async function ProInsights({ tips, lang, focused = false }: { tips: MatchedInsight[]; lang: "fr" | "en"; focused?: boolean }) {
   if (!tips.length) return null;
   const t = await getTranslations("GameAnalysis.proTips");
   const sources = [...new Map(tips.filter((x) => x.source).map((x) => [x.source!.id, x.source!])).values()];
@@ -16,8 +16,8 @@ export async function ProInsights({ tips, lang }: { tips: MatchedInsight[]; lang
       <h2 id="pros" data-reveal className="scroll-mt-32 text-lg font-semibold">
         {t("title")}
       </h2>
-      <p className="text-sm text-muted-foreground">{t("intro")}</p>
-      <ul className="grid gap-3 md:grid-cols-3">
+      <p className="text-sm text-muted-foreground">{focused ? t("introFocused") : t("intro")}</p>
+      <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
         {tips.map((x) => {
           const civs = x.civs.map((c) => civLabel(c, lang)).join(", ");
           const vs = x.vs.map((c) => civLabel(c, lang)).join(", ");

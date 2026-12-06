@@ -19,6 +19,7 @@ import {
   type FactsById,
   type Goal,
 } from "@/games/aoe4/coach/coach";
+import { FOCUS_TOPICS, proInsightsFor, type MatchedInsight } from "@/games/aoe4/analysis/pro-insights";
 import { CivMasteries } from "@/games/aoe4/components/civ-masteries";
 import { GamificationHelp } from "@/games/aoe4/components/gamification-help";
 import { BadgeSync } from "@/games/aoe4/components/badge-sync";
@@ -96,7 +97,7 @@ function GoalCurve({ curve }: { curve: NonNullable<Goal["curve"]> }) {
   );
 }
 
-function GoalCard({ g }: { g: Goal }) {
+function GoalCard({ g, tip }: { g: Goal; tip?: MatchedInsight }) {
   return (
     <Card size="sm" className={g.done ? "border-success/60" : ""}>
       <CardContent className="space-y-2">
@@ -123,6 +124,15 @@ function GoalCard({ g }: { g: Goal }) {
           </div>
         )}
         {g.curve && <GoalCurve curve={g.curve} />}
+        {tip && (
+          <p className="rounded-lg bg-muted/50 px-3 py-2 text-xs leading-relaxed">
+            <span className="font-medium">Ce que disent les pros : </span>
+            {tip.fr}{" "}
+            <a href={tip.link} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-text underline-offset-4 hover:underline">
+              Voir
+            </a>
+          </p>
+        )}
       </CardContent>
     </Card>
   );
@@ -177,6 +187,14 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
   const labelled = challenge && { ...challenge, civilization: civLabel(challenge.civilization) };
   const goals = weeklyGoals(a, week, facts, labelled, losses, history.slice(0, 15));
   const s = streaks(history);
+  // One pro tip per skill goal, picked for the civilization played the most (knowledge base).
+  const topCiv = a.topCivs[0]?.civilization;
+  const goalTips = new Map(
+    goals.flatMap((g) => {
+      const tip = topCiv && FOCUS_TOPICS[g.key] ? proInsightsFor({ civ: topCiv, opponents: [], map: "", focus: [g.key] }, "fr", 1)[0] : undefined;
+      return tip ? [[g.key, tip] as const] : [];
+    }),
+  );
   const weekProgress = {
     games: week.length,
     ratingGain: week.some((g) => typeof g.me?.rating_diff === "number") ? week.reduce((n, g) => n + (g.me?.rating_diff ?? 0), 0) : null,
@@ -255,7 +273,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
         </p>
         <div className="grid gap-3 md:grid-cols-3">
           {goals.map((g) => (
-            <GoalCard key={g.key} g={g} />
+            <GoalCard key={g.key} g={g} tip={goalTips.get(g.key)} />
           ))}
         </div>
       </section>

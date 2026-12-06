@@ -26,7 +26,7 @@ const INSIGHTS = (DATA as unknown as { insights: ProInsight[] }).insights;
 const VIDEOS = (DATA as unknown as { videos: ProVideo[] }).videos;
 
 /** Topics that speak about the tournament more than about a game to review. */
-const LESS_USEFUL = new Set(["draft", "balance", "meta", "mindset"]);
+const LESS_USEFUL = new Set(["draft", "balance", "meta", "mindset", "patch", "tierlist"]);
 const KIND_ORDER = { pro: 0, observation: 1, avis: 2 } as const;
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -42,12 +42,31 @@ function civMatch(civ: string, list: string[]): number {
 export type MatchedInsight = ProInsight & { score: number; reverse: boolean; source?: ProVideo };
 
 /**
+ * Topics of the knowledge base that speak to each weak point the analysis finds (a villager
+ * queue that stops, resources piling up, lost fights, a late Castle or Feudal). A tip about one
+ * of them comes first: advice on what the player has to work on beats advice on the civ alone.
+ */
+export const FOCUS_TOPICS: Record<string, string[]> = {
+  villagers: ["economy", "production"],
+  bank: ["economy", "production", "upgrades"],
+  trade: ["counter", "composition", "micro", "raid", "defense"],
+  castle: ["timing", "build", "landmark"],
+  feudal: ["timing", "build", "landmark"],
+};
+const FOCUS_BONUS = 2;
+
+/**
  * The few tips that fit the game best. A tip counts when it is about the player's civilization
  * (better still against one of the opponents' civilizations), about how an opponent's
  * civilization played against the player's, or about the map. At most one tip per topic set,
  * tournament talk (draft, balance) last.
  */
-export function proInsightsFor(game: { civ: string; opponents: string[]; map: string }, lang: "fr" | "en", max = 3): MatchedInsight[] {
+export function proInsightsFor(
+  game: { civ: string; opponents: string[]; map: string; focus?: string[] },
+  lang: "fr" | "en",
+  max = 3,
+): MatchedInsight[] {
+  const focus = new Set((game.focus ?? []).flatMap((f) => FOCUS_TOPICS[f] ?? []));
   const map = norm(game.map);
   const scored: MatchedInsight[] = [];
   for (const i of INSIGHTS) {
@@ -67,6 +86,7 @@ export function proInsightsFor(game: { civ: string; opponents: string[]; map: st
     } else if (onMap > 0 && !i.civs.length) score = onMap + 1;
     if (score < 3) continue;
     if (i.topics.some((t) => LESS_USEFUL.has(t))) score -= 1.5;
+    if (i.topics.some((t) => focus.has(t))) score += FOCUS_BONUS;
     scored.push({ ...i, score, reverse, source: VIDEOS.find((v) => v.id === i.video) });
   }
   scored.sort((a, b) => b.score - a.score || KIND_ORDER[a.kind] - KIND_ORDER[b.kind]);
