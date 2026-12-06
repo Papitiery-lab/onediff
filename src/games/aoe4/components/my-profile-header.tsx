@@ -53,7 +53,7 @@ export async function MyProfileHeader({ ids }: { ids: number[] }) {
         {several ? (
           <>
             <p className="text-2xl font-bold tracking-tight">{t("all")}</p>
-            <p className="text-sm text-muted-foreground">{t("combined", { count: players.length, names: players.map((x) => x.name).join(" + ") })}</p>
+            <p className="text-sm text-muted-foreground">{t("combined", { names: players.map((x) => x.name).join(" · ") })}</p>
           </>
         ) : (
           <>

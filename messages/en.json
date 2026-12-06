@@ -55,14 +55,10 @@
     "open": "Signed in: {name}{others, plural, =0 {} one { and # other account} other { and # other accounts}}. Open the account menu",
     "connected": "Signed in",
     "via": "Signed in with {provider}",
-    "linked": "{count, plural, one {# linked account} other {# linked accounts}}",
     "myAccounts": "My game accounts",
     "favorites": "Favorite players",
-    "rankHistory": "Rank history",
-    "coach": "Coach and goals",
     "signOut": "Sign out",
-    "email": "email",
-    "liveGame": "Live game"
+    "email": "email"
   },
   "Account": {
     "title": "My account",
@@ -158,7 +154,7 @@
     "encyclopedia": "Encyclopedia",
     "tools": "Tools",
     "progress": "My profile",
-    "eloHistory": "Elo history",
+    "eloHistory": "Rating history",
     "accounts": "Accounts",
     "findPlayer": "Find a player",
     "patches": "Patches",
@@ -209,7 +205,10 @@
     "tournamentsDesc": "Live and upcoming",
     "proPlayersDesc": "The latest winners",
     "sc2EncyclopediaDesc": "Units and buildings of the 3 races",
-    "sc2LeaderboardsDesc": "Top Grandmasters by region"
+    "sc2LeaderboardsDesc": "Top Grandmasters by region",
+    "overview": "Overview",
+    "overviewDesc": "Rank, showcase, goals",
+    "eloHistoryDesc": "Seasons, Elo"
   },
   "Lol": {
     "loading": "Loading…",
@@ -323,7 +322,9 @@
     "tournaments": "Tournaments",
     "esport": "AoE IV esports",
     "videos": "Videos",
-    "allVideos": "All videos"
+    "allVideos": "All videos",
+    "allLevels": "All levels",
+    "patch": "Patch {patch}"
   },
   "Aoe4Game": {
     "win": "Win",
@@ -1009,7 +1010,7 @@
   "Aoe4MyAccounts": {
     "label": "Account",
     "all": "All my accounts",
-    "combined": "{count} accounts together: {names}",
+    "combined": "{names}",
     "gamesTitle": "My games",
     "gamesLead": "Games from all your accounts, newest first.",
     "noGames": "No recent games on your accounts.",

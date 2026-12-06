@@ -32,7 +32,12 @@ export type GameTab = {
   mine?: string;
 };
 
-export type GameNav = { game: string; short: string; colorClass: string; tabs: GameTab[] };
+export type GameNav = {
+  game: string;
+  short: string;
+  colorClass: string;
+  tabs: GameTab[];
+};
 
 /** Server components cannot hand icons to this client component: they name them. */
 const ICONS: Record<string, LucideIcon> = {
@@ -46,46 +51,31 @@ const ICONS: Record<string, LucideIcon> = {
   esport: Trophy,
 };
 
-/** The menu that opens on hover (or keyboard focus) on large screens: one column per tab, a line per page. */
-function MegaMenu({ nav, tab, link, onPick }: { nav: GameNav; tab?: GameTab; link?: GameLink; onPick: () => void }) {
-  const columns = nav.tabs.filter((t) => t.links?.length);
+/**
+ * The list of one tab, right under it (Martin, 06/12: only the hovered tab's pages, never the others).
+ * `left`: where the tab starts in the row, the row itself scrolls so the list cannot live inside it.
+ */
+function TabMenu({ tab, link, left, onPick }: { tab: GameTab; link?: GameLink; left: number; onPick: () => void }) {
   return (
-    <div className="absolute inset-x-0 top-full z-40 hidden pt-1 md:block">
-      <div
-        className="mx-auto grid max-w-5xl gap-x-4 gap-y-2 rounded-2xl border border-info/25 bg-popover p-4 shadow-[0_24px_60px_rgb(0_0_0/0.35)] animate-in fade-in slide-in-from-top-1 duration-150"
-        style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}
+    <div className="absolute top-full z-40 hidden pt-1 md:block" style={{ left }}>
+      <ul
+        id={`menu-${tab.icon ?? tab.href}`}
+        className="w-64 space-y-0.5 rounded-2xl border border-info/25 bg-popover p-2 shadow-[0_18px_40px_rgb(0_0_0/0.25)] animate-in fade-in slide-in-from-top-1 duration-150"
       >
-        {columns.map((c) => {
-          const Icon = c.icon ? ICONS[c.icon] : undefined;
-          const open = c === tab;
-          return (
-            <div key={c.href} className="min-w-0">
-              <p className={cn("mb-1.5 flex items-center gap-1.5 px-2 text-xs font-semibold tracking-wide uppercase", open ? "text-info-text" : "text-muted-foreground")}>
-                {Icon && <Icon className="size-3.5" aria-hidden />}
-                {c.label}
-              </p>
-              <ul className="space-y-0.5">
-                {c.links!.map((l) => (
-                  <li key={l.href}>
-                    <Link
-                      href={l.href}
-                      onClick={onPick}
-                      aria-current={l === link ? "page" : undefined}
-                      className={cn(
-                        "block rounded-lg px-2 py-1.5 transition-colors",
-                        l === link ? "bg-info/15 text-foreground" : "hover:bg-muted",
-                      )}
-                    >
-                      <span className={cn("block text-sm font-medium", l === link && "text-info-text")}>{l.label}</span>
-                      {l.desc && <span className="block truncate text-xs text-muted-foreground">{l.desc}</span>}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
-      </div>
+        {tab.links!.map((l) => (
+          <li key={l.href}>
+            <Link
+              href={l.href}
+              onClick={onPick}
+              aria-current={l === link ? "page" : undefined}
+              className={cn("block rounded-lg px-2.5 py-1.5 transition-colors", l === link ? "bg-info/15" : "hover:bg-muted focus-visible:bg-muted")}
+            >
+              <span className={cn("block text-sm font-medium", l === link && "text-info-text")}>{l.label}</span>
+              {l.desc && <span className="block truncate text-xs text-muted-foreground">{l.desc}</span>}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -97,7 +87,12 @@ function BottomBar({ nav, tab }: { nav: GameNav; tab?: GameTab }) {
       aria-label={nav.game}
       className="game-bottom-bar fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
     >
-      <ul className="grid" style={{ gridTemplateColumns: `repeat(${nav.tabs.length}, minmax(0, 1fr))` }}>
+      <ul
+        className="grid"
+        style={{
+          gridTemplateColumns: `repeat(${nav.tabs.length}, minmax(0, 1fr))`,
+        }}
+      >
         {nav.tabs.map((t) => {
           const Icon = t.icon ? ICONS[t.icon] : undefined;
           const on = t === tab;
@@ -107,7 +102,10 @@ function BottomBar({ nav, tab }: { nav: GameNav; tab?: GameTab }) {
                 href={t.href}
                 aria-current={on ? "page" : undefined}
                 aria-label={t.label}
-                className={cn("flex flex-col items-center gap-0.5 px-0.5 pt-2 pb-1.5 text-[10px] leading-tight", on ? "text-info-text" : "text-muted-foreground")}
+                className={cn(
+                  "flex flex-col items-center gap-0.5 px-0.5 pt-2 pb-1.5 text-[10px] leading-tight",
+                  on ? "text-info-text" : "text-muted-foreground",
+                )}
               >
                 <span className={cn("grid h-7 w-11 place-items-center rounded-full transition-colors", on && "bg-info/15")}>
                   {Icon && <Icon className="size-5" aria-hidden />}
@@ -125,7 +123,7 @@ function BottomBar({ nav, tab }: { nav: GameNav; tab?: GameTab }) {
 
 /**
  * The game's tabs, grouped by intention (Martin, 06/12): Accueil, Moi, Méta, Apprendre, Outils,
- * Compétition. Large screens: one row and a menu on hover that shows every page with a line about it.
+ * Compétition. Large screens: one row, and under the hovered tab the list of its pages with a line about each.
  * Phones: a bar at the bottom. Everywhere: the pages of the open tab as chips under it.
  */
 function Tabs({ nav, path }: { nav: GameNav; path: string }) {
@@ -136,29 +134,44 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
   const tab = activeTab(nav, path, mine);
   const link = activeLink(tab, path);
 
-  // The menu belongs to the page it was opened on: a new page folds it away.
-  const [openOn, setOpenOn] = useState<string | null>(null);
-  const open = openOn === path;
+  // The open list: which tab, where it starts, and the page it was opened on (a new page folds it away).
+  const [menu, setMenu] = useState<{
+    href: string;
+    left: number;
+    path: string;
+  } | null>(null);
+  const open = menu && menu.path === path ? nav.tabs.find((t) => t.href === menu.href) : undefined;
+  const row = useRef<HTMLDivElement>(null);
   const timer = useRef<number | undefined>(undefined);
-  const later = (v: boolean, ms: number) => {
+  const show = (t: GameTab, el: HTMLElement) => {
     window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setOpenOn(v ? path : null), ms);
+    if (!t.links?.length) return setMenu(null);
+    const box = row.current?.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    setMenu({ href: t.href, left: r.left - (box?.left ?? 0), path });
   };
-  const close = () => later(false, 0);
+  // 150 ms of grace: time to move from the tab down to its list.
+  const hide = (ms = 150) => {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setMenu(null), ms);
+  };
+  const close = () => hide(0);
   useEffect(() => () => window.clearTimeout(timer.current), []);
-  const hasMenu = nav.tabs.some((t) => t.links?.length);
 
   return (
     <div className="border-b border-border/60">
       <div
+        ref={row}
         className="relative max-md:hidden"
-        onPointerEnter={(e) => e.pointerType === "mouse" && hasMenu && later(true, 90)}
-        onPointerLeave={(e) => e.pointerType === "mouse" && later(false, 140)}
-        onFocus={() => hasMenu && later(true, 0)}
-        onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && later(false, 0)}
+        onPointerLeave={(e) => e.pointerType === "mouse" && hide()}
+        onPointerEnter={() => window.clearTimeout(timer.current)}
+        onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && close()}
         onKeyDown={(e) => e.key === "Escape" && close()}
       >
-        <ScrollRow aria-label={nav.game} className="mx-auto flex max-w-5xl items-center gap-1 overflow-x-auto px-4 text-sm whitespace-nowrap [scrollbar-width:none]">
+        <ScrollRow
+          aria-label={nav.game}
+          className="mx-auto flex max-w-5xl items-center gap-1 overflow-x-auto px-4 text-sm whitespace-nowrap [scrollbar-width:none]"
+        >
           <span className={cn("mr-3 shrink-0 py-3 font-semibold", nav.colorClass)}>{nav.short}</span>
           {nav.tabs.map((t) => (
             <Link
@@ -166,7 +179,18 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
               href={t.href}
               aria-current={t === tab ? "page" : undefined}
               aria-haspopup={t.links?.length ? "true" : undefined}
-              aria-expanded={t.links?.length ? open : undefined}
+              aria-expanded={t.links?.length ? open === t : undefined}
+              aria-controls={open === t ? `menu-${t.icon ?? t.href}` : undefined}
+              onPointerEnter={(e) => e.pointerType === "mouse" && show(t, e.currentTarget)}
+              onFocus={(e) => open && show(t, e.currentTarget)}
+              onKeyDown={(e) => {
+                if (e.key !== "ArrowDown" || !t.links?.length) return;
+                e.preventDefault();
+                show(t, e.currentTarget);
+                // The list is drawn on the next frame: then its first page takes the focus.
+                requestAnimationFrame(() => row.current?.querySelector<HTMLElement>(`[id="menu-${t.icon ?? t.href}"] a`)?.focus());
+              }}
+              onClick={close}
               className={cn(
                 "-mb-px shrink-0 rounded-t-lg border-b-2 px-3.5 py-3 transition-colors",
                 t === tab ? "border-info bg-info/15 font-semibold text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
@@ -176,10 +200,13 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
             </Link>
           ))}
         </ScrollRow>
-        {open && <MegaMenu nav={nav} tab={tab} link={link} onPick={close} />}
+        {open && <TabMenu tab={open} link={link} left={menu!.left} onPick={close} />}
       </div>
       {tab?.links && tab.links.length > 1 && (
-        <ScrollRow aria-label={tab.label} className="mx-auto flex max-w-5xl gap-1.5 overflow-x-auto px-4 py-2 whitespace-nowrap [scrollbar-width:none] md:pt-0 md:pb-3">
+        <ScrollRow
+          aria-label={tab.label}
+          className="mx-auto flex max-w-5xl gap-1.5 overflow-x-auto px-4 py-2 whitespace-nowrap [scrollbar-width:none] md:pt-0 md:pb-3"
+        >
           {tab.links.map((l) => (
             <Link
               key={l.href}
