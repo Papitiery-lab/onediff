@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import type { EndStatus, ScoreRow } from "@/games/aoe4/analysis/scoreboard";
 import { SCORE_PARTS } from "@/games/aoe4/analysis/scoreboard";
+import { Link } from "@/i18n/navigation";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { num, type Lang } from "@/i18n/format";
 import { cn } from "@/lib/utils";
@@ -79,7 +80,15 @@ export async function ScoreboardView({ rows, statuses, viewer }: { rows: ScoreRo
                   return (
                     <tr key={r.profileId} className="border-t border-border/60 align-top">
                       <td className="px-3 py-2.5">
-                        <p className={cn("font-medium", r.profileId === viewer && "text-brand-text")}>{r.name}</p>
+                        <p className={cn("font-medium", r.profileId === viewer && "text-brand-text")}>
+                          {r.profileId > 0 ? (
+                            <Link href={`/aoe4/joueurs/${r.profileId}`} className="hover:text-info-text hover:underline focus-visible:underline">
+                              {r.name}
+                            </Link>
+                          ) : (
+                            r.name
+                          )}
+                        </p>
                         <p className="text-xs text-muted-foreground">{civLabel(r.civ, lang)}</p>
                         {s && s.length > 0 && (
                           <ul aria-label={ts("listLabel", { name: r.name })} className="-ml-1.5 mt-1 flex flex-wrap items-center">
