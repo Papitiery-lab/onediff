@@ -136,3 +136,8 @@ export function teamPlanHref(view: Pick<LiveView, "game" | "allies" | "opponents
   if (view.game?.map) q.set("carte", view.game.map);
   return `/aoe4/outils/compositions?${q}`;
 }
+
+/** Where the "Me" tab opens: the live game while one of the player's accounts plays, else the profile. */
+export function meHref(games: (LastGame | null)[]): "/aoe4/partie-en-cours" | "/aoe4/progression" {
+  return statusOf(pickGame(games)) === "ongoing" ? "/aoe4/partie-en-cours" : "/aoe4/progression";
+}

@@ -31,7 +31,7 @@ import { StyleBadges } from "@/games/aoe4/components/style-badges";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-export const metadata = { title: "Ma progression" };
+export const metadata = { title: "Mon profil" };
 
 type Search = { ids?: string; mode?: string; compte?: string };
 const PATH = "/aoe4/progression";
@@ -287,7 +287,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
 export default function ProgressPage({ searchParams }: PageProps<"/[locale]/aoe4/progression">) {
   return (
     <section className="space-y-6">
-      <h1 className="text-4xl font-semibold tracking-tight">Ma progression</h1>
+      <h1 className="text-4xl font-semibold tracking-tight">Mon profil</h1>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">Calcul de ton bilan…</p>}>
         <Progress searchParams={searchParams as Promise<Search>} />
       </Suspense>

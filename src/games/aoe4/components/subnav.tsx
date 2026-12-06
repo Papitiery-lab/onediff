@@ -39,14 +39,15 @@ export const AOE4_NAV: GameNav = {
     { label: "esport", href: "/aoe4/esport" },
     {
       label: "me",
-      href: "/aoe4/progression",
-      // One sub-level only (mockup 05/12). Live game next to My games (Martin, 06/12).
+      // /aoe4/moi opens the live game when one of the player's accounts is in a game, else the profile (Martin, 06/12).
+      href: "/aoe4/moi",
+      // One sub-level only (mockup 05/12). My profile first, live game next to My games (Martin, 06/12).
       also: ["/aoe4/joueurs", "/aoe4/historique", "/aoe4/recherche"],
       links: [
+        { href: "/aoe4/progression", label: "progress" },
         { href: "/aoe4/moi/parties", label: "myGames" },
         { href: "/aoe4/partie-en-cours", label: "liveGame" },
         { href: "/aoe4/moi/statistiques", label: "statistics" },
-        { href: "/aoe4/progression", label: "progress" },
         { href: "/aoe4/comptes", label: "myAccounts" },
       ],
     },
