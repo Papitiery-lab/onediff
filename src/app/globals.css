@@ -434,3 +434,54 @@ main h1.text-center:not(.no-bar)::after {
     padding-bottom: calc(4rem + env(safe-area-inset-bottom));
   }
 }
+
+/* Home (Martin, 06/12): the small "1"s and sparkles float gently; a little fainter by day. */
+.home-deco {
+  opacity: calc(var(--o) * 0.7);
+  left: var(--xp, var(--x));
+  top: var(--yp, var(--y));
+}
+@media (width >= 40rem) {
+  .home-deco {
+    left: var(--x);
+    top: var(--y);
+  }
+}
+.dark .home-deco {
+  opacity: var(--o);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-deco {
+    animation: home-float 7s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+}
+@keyframes home-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+/* The logo's stacked shadow, at the size of the home search. */
+.search-stack {
+  box-shadow: 5px 5px 0 #f6b52a, 10px 10px 0 #c8401c, 15px 15px 0 #ff2f7d;
+}
+.lift-stack {
+  transition: translate 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+.lift-stack:is(:hover, :focus-visible) {
+  translate: -4px -4px;
+  box-shadow: 4px 4px 0 #f6b52a, 8px 8px 0 #c8401c, 12px 12px 0 #ff2f7d;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lift-stack:is(:hover, :focus-visible) {
+    translate: none;
+  }
+}
+.search-stack:focus-within {
+  outline: 3px solid color-mix(in srgb, var(--info) 50%, transparent);
+  outline-offset: 3px;
+}

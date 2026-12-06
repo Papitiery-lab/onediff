@@ -33,7 +33,7 @@
     "retry": "Try again"
   },
   "Home": {
-    "tagline": "Want to get better? We'll show you how.",
+    "tagline": "Want to get better? <b>We'll show you how.</b>",
     "games": "Games",
     "open": "Live",
     "soon": "Coming soon",
@@ -141,7 +141,8 @@
     "placeholder": "A player name, in every game",
     "label": "Search for a player",
     "loading": "Searching…",
-    "empty": "No profile found."
+    "empty": "No profile found.",
+    "shortcut": "Press / to search"
   },
   "Nav": {
     "home": "Home",
@@ -1037,7 +1038,9 @@
     "backToAll": "Back to all my accounts (instead of {name} alone)",
     "showcase": "My showcase",
     "allBadges": "All my badges",
-    "showcaseEmpty": "Your first badges will line up here."
+    "showcaseEmpty": "Your first badges will line up here.",
+    "filterAll": "All",
+    "filterLabel": "Filter by account"
   },
   "SoonGame": {
     "badge": "Coming soon",
@@ -1271,6 +1274,10 @@
     "sc2": {
       "title": "StarCraft II: ladder, pro players, esports and units",
       "description": "Find your StarCraft II profile, follow the top Grandmasters by region, the big tournaments and every unit of the three races."
+    },
+    "lolTierList": {
+      "title": "League of Legends tier list",
+      "description": "The strongest LoL champions by role, in solo queue and in pro play: win, pick, ban and presence rates."
     }
   },
   "Aoe4Maps": {
@@ -1562,5 +1569,33 @@
     "more": "Next players",
     "prev": "Previous players",
     "playersSource": "aoe4world's tournament Elo ranking, refreshed every few hours."
+=======
+  "LolTierList": {
+    "title": "Tier list",
+    "sourceLabel": "Source",
+    "soloQueue": "Solo queue",
+    "pro": "Pro",
+    "role": "Role",
+    "roles": {
+      "TOP": "Top",
+      "JUNGLE": "Jungle",
+      "MIDDLE": "Mid",
+      "BOTTOM": "Bot",
+      "UTILITY": "Support"
+    },
+    "loading": "Loading…",
+    "soloEmpty": "The solo queue tier list shows up as soon as the first ranked games are analysed.",
+    "proEmpty": "Pro games are unavailable right now.",
+    "soloSummary": "Patch {patch} · {count} Emerald+ ranked games",
+    "proSummary": "{count} pro games over {days} days",
+    "champion": "Champion",
+    "tier": "Tier",
+    "winRate": "Win rate",
+    "pickRate": "Pick rate",
+    "banRate": "Ban rate",
+    "presence": "Presence",
+    "games": "Games",
+    "proSources": "Pro games: Leaguepedia, refreshed every few hours.",
+    "soloSources": "Solo queue: ranked games read by 1DIFF through the Riot Games API."
   }
 }

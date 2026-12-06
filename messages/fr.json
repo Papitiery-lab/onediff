@@ -33,7 +33,7 @@
     "retry": "Réessayer"
   },
   "Home": {
-    "tagline": "Tu veux progresser ? On te montre comment.",
+    "tagline": "Tu veux progresser ? <b>On te montre comment.</b>",
     "games": "Jeux",
     "open": "Ouvert",
     "soon": "Bientôt",
@@ -141,7 +141,8 @@
     "placeholder": "Un pseudo, dans tous les jeux",
     "label": "Chercher un joueur",
     "loading": "Recherche…",
-    "empty": "Aucun profil trouvé."
+    "empty": "Aucun profil trouvé.",
+    "shortcut": "Appuie sur / pour chercher"
   },
   "Nav": {
     "home": "Accueil",
@@ -1037,7 +1038,9 @@
     "backToAll": "Revenir à tous mes comptes (au lieu de {name} seul)",
     "showcase": "Ma vitrine",
     "allBadges": "Tous mes badges",
-    "showcaseEmpty": "Tes premiers badges viendront se ranger ici."
+    "showcaseEmpty": "Tes premiers badges viendront se ranger ici.",
+    "filterAll": "Tous",
+    "filterLabel": "Filtrer par compte"
   },
   "SoonGame": {
     "badge": "Bientôt",
@@ -1271,6 +1274,10 @@
     "sc2": {
       "title": "StarCraft II : ladder, joueurs pro, e-sport et unités",
       "description": "Cherche ton profil StarCraft II, suis le top Grand Maître par région, les grands tournois et toutes les unités des trois races."
+    },
+    "lolTierList": {
+      "title": "Tier list League of Legends",
+      "description": "Les champions les plus forts de LoL par rôle, en solo queue et en compétition : victoires, choix, bans et présence."
     }
   },
   "Aoe4Maps": {
@@ -1562,5 +1569,33 @@
     "more": "Joueurs suivants",
     "prev": "Joueurs précédents",
     "playersSource": "Classement Elo des tournois d'aoe4world, mis à jour toutes les quelques heures."
+=======
+  "LolTierList": {
+    "title": "Tier list",
+    "sourceLabel": "Source",
+    "soloQueue": "Solo queue",
+    "pro": "Pro",
+    "role": "Rôle",
+    "roles": {
+      "TOP": "Haut",
+      "JUNGLE": "Jungle",
+      "MIDDLE": "Milieu",
+      "BOTTOM": "Bas",
+      "UTILITY": "Support"
+    },
+    "loading": "Chargement…",
+    "soloEmpty": "La tier list solo queue s’affiche dès les premières parties classées analysées.",
+    "proEmpty": "Les matchs pros sont indisponibles pour le moment.",
+    "soloSummary": "Patch {patch} · {count} parties classées Émeraude+",
+    "proSummary": "{count} parties pros sur {days} jours",
+    "champion": "Champion",
+    "tier": "Tier",
+    "winRate": "Victoires",
+    "pickRate": "Choix",
+    "banRate": "Bans",
+    "presence": "Présence",
+    "games": "Parties",
+    "proSources": "Matchs pros : Leaguepedia, mis à jour toutes les quelques heures.",
+    "soloSources": "Solo queue : parties classées lues par 1DIFF via l’API Riot Games."
   }
 }
