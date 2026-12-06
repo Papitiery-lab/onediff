@@ -40,6 +40,58 @@ export function LiveBadge() {
   );
 }
 
+/** Where to watch: every stream Liquipedia lists, and always a YouTube link (a search when no channel is known). */
+export function WatchLinks({ m, query }: { m: Match; query?: string }) {
+  const youtube = m.streams.find((x) => x.platform === "youtube");
+  const search = `https://www.youtube.com/results?search_query=${encodeURIComponent(query ?? `${m.opponents.filter(Boolean).join(" vs ")} Age of Empires IV`)}`;
+  const link = "inline-flex h-7 items-center rounded-md border border-border px-2 text-[11px] font-medium text-brand-text hover:border-brand hover:underline";
+  return (
+    <div className="flex flex-wrap gap-1.5 border-t border-foreground/10 px-2 py-1.5">
+      {m.streams
+        .filter((x) => x.platform === "twitch")
+        .map((x) => (
+          <a key={x.channel} href={streamUrl(x)} className={link}>
+            Regarder sur Twitch
+          </a>
+        ))}
+      {youtube ? (
+        <a href={streamUrl(youtube)} className={link}>
+          Regarder sur YouTube
+        </a>
+      ) : (
+        <a href={search} className={link}>
+          Regarder sur YouTube
+        </a>
+      )}
+    </div>
+  );
+}
+
+/** Liquipedia-style preview: the civilizations played in each game, on hover, focus or tap of the match. */
+function CivPreview({ m }: { m: Match }) {
+  const games = m.games.filter((g) => g.civs[0] || g.civs[1]);
+  if (games.length === 0) return null;
+  return (
+    <div
+      role="tooltip"
+      className="pointer-events-none invisible absolute top-full left-0 z-30 mt-1 w-64 max-w-[85vw] rounded-lg border border-foreground/20 bg-popover p-2 text-xs opacity-0 shadow-lg transition-opacity group-focus-within/match:visible group-focus-within/match:opacity-100 group-hover/match:visible group-hover/match:opacity-100"
+    >
+      <p className="mb-1 font-semibold text-muted-foreground">Civilisations jouées</p>
+      <ul className="space-y-1">
+        {games.map((g, i) => (
+          <li key={i} className="flex items-center gap-2">
+            <span className="w-4 shrink-0 text-muted-foreground tabular-nums">{i + 1}</span>
+            <LpCivFlag code={g.civs[0]} className={cn(g.winner === 1 && "ring-2 ring-success")} />
+            <span className="text-muted-foreground">vs</span>
+            <LpCivFlag code={g.civs[1]} className={cn(g.winner === 2 && "ring-2 ring-success")} />
+            <span className="min-w-0 flex-1 truncate text-right text-muted-foreground">{g.map}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /** One match: date and format on top, then both players with their score. The winner is in bold. */
 export function MatchCard({
   m,
@@ -47,6 +99,7 @@ export function MatchCard({
   label,
   className,
   href,
+  featured = false,
 }: {
   m: Match;
   now: number;
@@ -54,42 +107,46 @@ export function MatchCard({
   className?: string;
   /** Link to the match detail (maps, civilizations, draft), shown once a game has a civ or a result. */
   href?: string;
+  /** The next match at the top of a tournament: its "games and civilizations" and watch buttons show right away. */
+  featured?: boolean;
 }) {
-  const detailed = Boolean(href) && m.games.some((g) => g.winner || g.civs[0] || g.civs[1]);
+  const hasGames = m.games.some((g) => g.winner || g.civs[0] || g.civs[1]);
+  const detailed = Boolean(href) && (hasGames || featured);
   const live = isLive(m, now);
-  const stream = m.streams[0];
   return (
-    <div className={cn("w-full min-w-0 overflow-hidden rounded-lg border bg-card text-sm", live ? "border-destructive/60" : "border-foreground/20", className)}>
-      <div className="flex items-center gap-2 border-b border-foreground/10 px-2 py-1 text-[11px] text-muted-foreground">
-        {live ? <LiveBadge /> : <span className="truncate">{[label, matchDate(m.date)].filter(Boolean).join(" · ")}</span>}
-        <span className="ml-auto shrink-0 tabular-nums">{m.bestOf ? `BO${m.bestOf}` : ""}</span>
+    <div className={cn("group/match relative w-full min-w-0 text-sm", className)} tabIndex={hasGames ? 0 : undefined}>
+      <div className={cn("overflow-hidden rounded-lg border bg-card", live ? "border-destructive/60" : featured ? "border-brand/60 shadow-stack" : "border-foreground/20")}>
+        <div className="flex items-center gap-2 border-b border-foreground/10 px-2 py-1 text-[11px] text-muted-foreground">
+          {live ? <LiveBadge /> : <span className="truncate">{[label, matchDate(m.date)].filter(Boolean).join(" · ")}</span>}
+          <span className="ml-auto shrink-0 tabular-nums">{m.bestOf ? `BO${m.bestOf}` : ""}</span>
+        </div>
+        {[0, 1].map((i) => {
+          const won = m.winner === i + 1;
+          const lost = m.winner !== 0 && !won;
+          return (
+            <div key={i} className={cn("flex items-center gap-2 px-2 py-1", lost && "text-muted-foreground")}>
+              <PlayerName name={m.opponents[i]} className={cn("min-w-0 flex-1", won && "font-semibold")} />
+              <span className={cn("w-4 shrink-0 text-right tabular-nums", won && "font-semibold text-brand-text")}>{m.score[i] ?? ""}</span>
+            </div>
+          );
+        })}
+        {(live || (featured && !m.winner)) && <WatchLinks m={m} />}
+        {detailed && (
+          <Link
+            href={href!}
+            className={cn(
+              "flex items-center gap-1 border-t border-foreground/10 px-2 py-1 text-[11px] text-brand-text hover:underline",
+              featured && "py-1.5 text-xs font-medium",
+            )}
+          >
+            <span className="truncate">Parties et civilisations</span>
+            <span className="ml-auto" aria-hidden>
+              →
+            </span>
+          </Link>
+        )}
       </div>
-      {[0, 1].map((i) => {
-        const won = m.winner === i + 1;
-        const lost = m.winner !== 0 && !won;
-        return (
-          <div key={i} className={cn("flex items-center gap-2 px-2 py-1", lost && "text-muted-foreground")}>
-            <PlayerName name={m.opponents[i]} className={cn("min-w-0 flex-1", won && "font-semibold")} />
-            <span className={cn("w-4 shrink-0 text-right tabular-nums", won && "font-semibold text-brand-text")}>{m.score[i] ?? ""}</span>
-          </div>
-        );
-      })}
-      {live && stream && (
-        <a
-          href={streamUrl(stream)}
-          className="block border-t border-foreground/10 px-2 py-1 text-[11px] text-brand-text hover:underline"
-        >
-          Regarder sur {stream.platform === "twitch" ? "Twitch" : "YouTube"}
-        </a>
-      )}
-      {detailed && (
-        <Link href={href!} className="flex items-center gap-1 border-t border-foreground/10 px-2 py-1 text-[11px] text-brand-text hover:underline">
-          <span className="truncate">Parties et civilisations</span>
-          <span className="ml-auto" aria-hidden>
-            →
-          </span>
-        </Link>
-      )}
+      <CivPreview m={m} />
     </div>
   );
 }

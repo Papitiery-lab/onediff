@@ -76,24 +76,24 @@
 }
 
 :root {
-  /* Jour : bleu ciel (Martin, 06/12 : le crème était trop pâle et fatiguait les yeux) */
-  --background: #eaf4ff;
-  --foreground: #13203a;
-  --card: #ffffff;
-  --card-foreground: #13203a;
-  --popover: #ffffff;
-  --popover-foreground: #13203a;
+  /* Jour : bleu ciel plus profond, cartes teintées et non blanches, bordures franches (Martin, 06/12 : trop brillant, trop blanc, trop fade) */
+  --background: #cddff6;
+  --foreground: #0e1a33;
+  --card: #f1f6ff;
+  --card-foreground: #0e1a33;
+  --popover: #f1f6ff;
+  --popover-foreground: #0e1a33;
   --primary: #ef7a10;
   --primary-foreground: #2b160c;
-  --secondary: #e4eefb;
-  --secondary-foreground: #13203a;
-  --muted: #e4eefb;
-  --muted-foreground: #4d5d7a;
-  --accent: #e4eefb;
-  --accent-foreground: #13203a;
+  --secondary: #d3e1f4;
+  --secondary-foreground: #0e1a33;
+  --muted: #d3e1f4;
+  --muted-foreground: #3f4f6d;
+  --accent: #d3e1f4;
+  --accent-foreground: #0e1a33;
   --destructive: #c23a24;
-  --border: #d3dceb;
-  --input: #c9d4e6;
+  --border: #a3b8d8;
+  --input: #93abcf;
   --ring: #1f6fe0;
   --chart-1: #ff8f1f;
   --chart-2: #14c4b4;
@@ -115,7 +115,7 @@
   --game-aoe4-text: #916711;
   --info: #1f6fe0;
   --info-text: #1f5fc0;
-  --info-surface: #ffffff;
+  --info-surface: #e2edff;
   --game-lol: #1d6fd6;
   --game-lol-text: #1559ad;
   --game-sc2: #4b6478;
@@ -124,13 +124,13 @@
   --res-wood: #8a5a12;
   --res-gold: #916711;
   --res-stone: #6b5a4c;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #13203a;
+  --sidebar: #f1f6ff;
+  --sidebar-foreground: #0e1a33;
   --sidebar-primary: #ef7a10;
   --sidebar-primary-foreground: #2b160c;
-  --sidebar-accent: #e4eefb;
-  --sidebar-accent-foreground: #13203a;
-  --sidebar-border: #d3dceb;
+  --sidebar-accent: #d3e1f4;
+  --sidebar-accent-foreground: #0e1a33;
+  --sidebar-border: #a3b8d8;
   --sidebar-ring: #ff8f1f;
   /* Courbes : une couleur par compte, dans cet ordre (validé daltonisme) */
   --viz-1: #c8401c;
@@ -305,12 +305,13 @@ h1.h1-sm {
 
 /* Every page: a chocolate glow top left, a night-blue one bottom right (peach and light blue by day). */
 .site-halo {
-  /* Day: a sky gradient, a soft orange glow top right, a blue one bottom left. */
+  /* Day: a deeper sky, a strong orange sun top right, a pink touch and a deep blue glow bottom left. */
   background:
-    radial-gradient(45% 35% at 50% 0%, var(--top-glow, rgb(255 143 31 / 0.12)) 0%, transparent 100%),
-    radial-gradient(60% 70% at 100% 0%, rgb(255 143 31 / 0.16) 0%, transparent 60%),
-    radial-gradient(70% 80% at 0% 100%, rgb(61 139 255 / 0.18) 0%, transparent 60%),
-    linear-gradient(180deg, #dcebff, #eef6ff 40%, #f6faff);
+    radial-gradient(45% 35% at 50% 0%, var(--top-glow, rgb(255 143 31 / 0.22)) 0%, transparent 100%),
+    radial-gradient(55% 60% at 100% 0%, rgb(255 143 31 / 0.3) 0%, transparent 62%),
+    radial-gradient(40% 45% at 0% 55%, rgb(255 47 125 / 0.12) 0%, transparent 70%),
+    radial-gradient(70% 80% at 0% 100%, rgb(31 111 224 / 0.3) 0%, transparent 62%),
+    linear-gradient(180deg, #b7d1f3, #cbddf5 45%, #d8e6f8);
 }
 .dark .site-halo {
   background:

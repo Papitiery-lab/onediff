@@ -75,9 +75,9 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
         {upcoming.length > 0 && (
           <Section title="Prochains matchs">
             <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {upcoming.map((m) => (
+              {upcoming.map((m, i) => (
                 <li key={m.key}>
-                  <MatchCard m={m} now={now} label={roundLabel(m.label)} />
+                  <MatchCard m={m} now={now} label={roundLabel(m.label)} href={matchHrefOf(t)(m)} featured={i === 0} />
                 </li>
               ))}
             </ul>
@@ -216,7 +216,11 @@ async function MatchLinks({ m }: { m: Match }) {
   const links: { label: string; url: string }[] = [];
   const vod = vodUrl(m.vod);
   if (vod) links.push({ label: tr("replay"), url: vod });
-  else if (m.streams[0]) links.push({ label: m.streams[0].platform === "twitch" ? "Twitch" : "YouTube", url: streamUrl(m.streams[0]) });
+  else {
+    for (const x of m.streams) links.push({ label: x.platform === "twitch" ? "Twitch" : "YouTube", url: streamUrl(x) });
+    if (!m.streams.some((x) => x.platform === "youtube"))
+      links.push({ label: "YouTube", url: `https://www.youtube.com/results?search_query=${encodeURIComponent(`${m.opponents.filter(Boolean).join(" vs ")} Age of Empires IV`)}` });
+  }
   m.civDrafts.forEach((id, i) => links.push({ label: m.civDrafts.length > 1 ? `${tr("draftLink")} ${i + 1}` : tr("draftLink"), url: `${AOE2CM}/draft/${id}` }));
   if (!links.length) return null;
   return (

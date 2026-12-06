@@ -140,6 +140,25 @@
     "empty": "No profile found.",
     "shortcut": "Press / to search"
   },
+  "Aoe4Watch": {
+      "title": "Watch creators",
+      "intro": "The latest games of content creators. Pick your civilization and a level to see how the best play it, then open the replay right where the game starts.",
+      "loading": "Looking for games…",
+      "civ": "Civilization",
+      "allCivs": "All",
+      "level": "Level",
+      "allLevels": "All",
+      "none": "No creator game for this choice.",
+      "vs": "vs",
+      "watchTwitch": "Watch on Twitch",
+      "watchYoutube": "Watch on YouTube",
+      "channelTwitch": "Twitch replays",
+      "channelYoutube": "YouTube replays",
+      "analysis": "Analysis",
+      "noteApp": "Links open the Twitch or YouTube app when it is installed, right at the start of the game (within a few minutes on YouTube).",
+      "noteNoTwitch": "YouTube replays open in the YouTube app when it is installed, at the start of the game (within a few minutes). For Twitch, the link goes to the channel's replays: the exact link to the second comes with the site's Twitch key.",
+      "sources": "Games: aoe4world. Replays: creators' YouTube feeds and the Twitch API."
+  },
   "Nav": {
     "home": "Home",
     "meta": "Meta",
@@ -149,6 +168,8 @@
     "tierList": "Tier list",
     "matchups": "Matchups",
     "leaderboards": "Leaderboards",
+    "watch": "Watch",
+    "watchDesc": "Creators' games, right at the replay moment",
     "bestGames": "Best games",
     "builds": "Builds",
     "encyclopedia": "Encyclopedia",
@@ -1644,6 +1665,9 @@
     "soloSources": "Solo queue: ranked games read by 1DIFF through the Riot Games API."
   },
   "ProTier": {
+    "mapKind": "Map type",
+    "kind": { "all": "All maps", "land": "Land", "hybrid": "Hybrid", "water": "Water" },
+    "fromKind": "From {games} games on this type of map in the latest big tournaments (drafts do not say the map: only the games count):",
     "title": "Pro tier list",
     "metaTitle": "AoE IV pro tier list (tournaments)",
     "source": "Tier list source",

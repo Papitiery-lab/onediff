@@ -31,7 +31,15 @@ const TIER_CUTS: [ProCivRow["tier"], number][] = [
   ["D", 1],
 ];
 
-export function proMeta(tournaments: TournamentPage[], drafts: Draft[]): ProMeta {
+/** Same name whatever the case or the spaces ("Dry Arabia" = "dry arabia"). */
+export const mapKey = (name: string | null) => (name ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+/**
+ * `maps` keeps only the games played on those maps (land, hybrid or water maps). Drafts do not say which map
+ * they were for, so with `maps` the list rests on games alone.
+ */
+export function proMeta(tournaments: TournamentPage[], drafts: Draft[], maps?: Set<string>): ProMeta {
+  if (maps) drafts = [];
   const rows = new Map<string, { played: number; wins: number; banned: number; picked: number }>();
   const row = (civ: string) => {
     let r = rows.get(civ);
@@ -45,6 +53,7 @@ export function proMeta(tournaments: TournamentPage[], drafts: Draft[]): ProMeta
         for (const m of g.matches)
           for (const game of m.games) {
             if (!game.winner) continue;
+            if (maps && !maps.has(mapKey(game.map))) continue;
             games++;
             game.civs.forEach((code, i) => {
               const civ = code ? LP_CIVS[code] : undefined;

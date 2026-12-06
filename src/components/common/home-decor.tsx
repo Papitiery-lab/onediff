@@ -30,13 +30,14 @@ const PIECES: Piece[] = [
   { kind: "spark", size: 12, rotate: 0, x: "calc(50% + 390px)", y: "170px", color: "#14c4b4", delay: 2.8 },
 ];
 
-export function HomeDecor() {
+/** `sides`: for pages with full-width content (the game pages): only on wide screens, where the pieces stay beside the content. */
+export function HomeDecor({ sides = false }: { sides?: boolean }) {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-x-[calc(50%-50vw)] -top-6 -z-10 h-[440px] overflow-hidden">
       {PIECES.map((p, i) => (
         <span
           key={i}
-          className={`home-deco absolute ${p.phone ? "" : "max-sm:hidden"}`}
+          className={`home-deco absolute ${sides ? "max-[1199px]:hidden" : p.phone ? "" : "max-sm:hidden"}`}
           style={
             {
               "--x": p.x,

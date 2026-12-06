@@ -97,37 +97,42 @@ export function SeasonPanel({ player }: { player: Player }) {
   const seasons = [...past.entries()].sort((a, b) => b[0] - a[0]);
 
   return (
-    <section aria-labelledby="saison" className="space-y-6">
+    <section aria-labelledby="saison">
       <h2 id="saison" className="sr-only">
         {t("currentSeason")}
       </h2>
-      <div className="grid gap-5 md:grid-cols-2">
-        {LADDERS.map((l) => (
-          <LadderCard key={l.key} label={t(l.label)} m={player.modes[l.key]} season={season} />
-        ))}
-      </div>
-      {seasons.length > 0 && (
-        <div className="space-y-2">
-          <p className="font-pixel text-[11px] uppercase text-muted-foreground">{t("pastSeasons")}</p>
-          <ul className="flex gap-2 overflow-x-auto pb-2">
-            {seasons.map(([n, s]) => (
-              <li key={n} className="min-w-36 shrink-0 rounded-xl border border-border bg-card px-3 py-2">
-                <p className="font-pixel text-[10px] uppercase text-muted-foreground">{t("seasonN", { n })}</p>
-                {LADDERS.map((l) => {
-                  const x = s[l.key];
-                  return (
-                    <div key={l.key} className="mt-1 flex items-center gap-2 text-xs">
-                      <RankBadge level={x?.rank_level ?? "unranked"} size={22} label={false} />
-                      <span className="w-12 text-muted-foreground">{l.label === "solo" ? t("solo") : t("teamShort")}</span>
-                      <span className="truncate">{x ? `${rankLevelLabel(x.rank_level, lang) ?? "–"} · ${x.rating ?? "–"}` : "–"}</span>
-                    </div>
-                  );
-                })}
-              </li>
-            ))}
-          </ul>
+      {/* Solo and team of the season stacked on the left, past seasons listed beside them: no sideways scrolling (Martin, 06/12). */}
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-start">
+        <div className="grid gap-5">
+          {LADDERS.map((l) => (
+            <LadderCard key={l.key} label={t(l.label)} m={player.modes[l.key]} season={season} />
+          ))}
         </div>
-      )}
+        {seasons.length > 0 && (
+          <div className="space-y-2 rounded-xl border border-border bg-card p-3">
+            <p className="font-pixel text-[11px] uppercase text-muted-foreground">{t("pastSeasons")}</p>
+            <ul className="divide-y divide-border">
+              {seasons.map(([n, s]) => (
+                <li key={n} className="grid grid-cols-[4.5rem_1fr_1fr] items-center gap-2 py-1.5 text-xs">
+                  <span className="font-pixel text-[10px] uppercase text-muted-foreground">{t("seasonN", { n })}</span>
+                  {LADDERS.map((l) => {
+                    const x = s[l.key];
+                    return (
+                      <span key={l.key} className="flex min-w-0 items-center gap-1.5" title={l.label === "solo" ? t("solo") : t("teamShort")}>
+                        <RankBadge level={x?.rank_level ?? "unranked"} size={22} label={false} />
+                        <span className="min-w-0 leading-tight">
+                          <span className="block truncate">{x ? (rankLevelLabel(x.rank_level, lang) ?? "–") : "–"}</span>
+                          {x && <span className="block font-mono text-[11px] text-muted-foreground tabular-nums">{x.rating ?? "–"}</span>}
+                        </span>
+                      </span>
+                    );
+                  })}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
     </section>
   );
 }

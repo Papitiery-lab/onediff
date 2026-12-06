@@ -5,7 +5,7 @@ import { Flame, Medal, Target, Trophy } from "lucide-react";
 import { myProfiles } from "@/games/aoe4/my-profiles";
 import { MyProfileHeader } from "@/games/aoe4/components/my-profile-header";
 import { mergeGames, parseProfileIds, type AccountGame } from "@/games/aoe4/aoe4world/accounts";
-import { summaryOrNull, getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import { summaryOrNull, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { byModeOrder, civLabel, isListedMode, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { computeFacts, type GameFacts } from "@/games/aoe4/analysis/aoe4";
 import {
@@ -23,6 +23,7 @@ import { CivMasteries } from "@/games/aoe4/components/civ-masteries";
 import { GamificationHelp } from "@/games/aoe4/components/gamification-help";
 import { BadgeSync } from "@/games/aoe4/components/badge-sync";
 import { AccountSwitch } from "@/games/aoe4/components/account-switch";
+import { SeasonPanel } from "@/games/aoe4/components/season-panel";
 import { BadgeShowcase } from "@/games/aoe4/components/badge-showcase";
 import { MomentBadges } from "@/games/aoe4/components/moment-badges";
 import { MetaBadges } from "@/games/aoe4/components/meta-badges";
@@ -128,6 +129,12 @@ function GoalCard({ g }: { g: Goal }) {
   );
 }
 
+/** Current season (solo and team) and past seasons of the main account, straight in the overview (Martin, 06/12). */
+async function Seasons({ id }: { id: number }) {
+  const player = await getPlayer(id).catch(() => null);
+  return player ? <SeasonPanel player={player} /> : null;
+}
+
 async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
   // By default all the player's own accounts added up; ?compte= narrows to one of them.
@@ -197,6 +204,10 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
           allHref={withParams(PATH, { mode }, {})}
           accountHref={(id) => withParams(PATH, { mode }, { compte: String(id) })}
         />
+      </Suspense>
+
+      <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/30" aria-hidden />}>
+        <Seasons id={ids[0]} />
       </Suspense>
 
       <Suspense fallback={<p className="animate-pulse text-sm text-muted-foreground">…</p>}>
