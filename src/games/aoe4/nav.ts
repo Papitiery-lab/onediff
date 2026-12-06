@@ -12,18 +12,21 @@ export const AOE4_NAV: GameNav = {
   tabs: [
     { label: "home", href: "/aoe4", exact: true, icon: "home" },
     {
-      label: "me",
+      // "Mon profil" (Martin, 06/12): the player's own AoE IV pages; the account menu keeps only what is valid for every game.
+      label: "myProfile",
       // /aoe4/moi opens the live game when one of the player's accounts is in a game, else the profile (Martin, 06/12).
       href: "/aoe4/moi",
       icon: "me",
       // Someone else's profile is not "Me": only the player's own accounts light this tab.
       mine: "/aoe4/joueurs/",
+      // The game accounts page is reached from the account menu, it still belongs here.
+      also: ["/aoe4/comptes"],
       links: [
-        { href: "/aoe4/progression", label: "myProfile", desc: "myProfileDesc" },
+        { href: "/aoe4/progression", label: "overview", desc: "overviewDesc" },
         { href: "/aoe4/moi/parties", label: "myGames", desc: "myGamesDesc" },
         { href: "/aoe4/partie-en-cours", label: "liveGame", desc: "liveGameDesc" },
         { href: "/aoe4/moi/statistiques", label: "statistics", desc: "statisticsDesc" },
-        { href: "/aoe4/comptes", label: "myAccounts", desc: "myAccountsDesc" },
+        { href: "/aoe4/historique", label: "eloHistory", desc: "eloHistoryDesc" },
       ],
     },
     {

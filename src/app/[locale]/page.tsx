@@ -28,7 +28,8 @@ const GAMES: Game[] = [
   {
     name: "Age of Empires IV",
     href: "/aoe4",
-    art: { src: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1466860/library_hero.jpg", position: "50% 40%" },
+    // Our own pixel illustration (Martin, 06/12: the Steam art looked poor next to LoL and SC2): the keep of the rail, large.
+    art: { src: "/games/aoe4-1diff.svg", position: "70% 40%" },
   },
   { name: "League of Legends", href: "/lol", preview: true, art: { src: "/games/lol-jinx.jpg", position: "62% 30%" } },
   {
@@ -147,7 +148,7 @@ export default async function Home() {
     <>
       <span data-home hidden />
       <SiteJsonLd />
-      <div className="relative isolate mx-auto flex w-full max-w-[980px] flex-col items-center pt-4 text-center sm:pt-10">
+      <div className="relative isolate z-10 mx-auto flex w-full max-w-[980px] flex-col items-center pt-4 text-center sm:pt-10">
         <div aria-hidden className="pointer-events-none absolute inset-x-[calc(50%-50vw)] -top-28 bottom-[-4rem] -z-20 overflow-hidden">
           <GameHalo path="" />
         </div>

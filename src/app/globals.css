@@ -76,24 +76,24 @@
 }
 
 :root {
-  /* Jour : crème */
-  --background: #f7e8c8;
-  --foreground: #2b160c;
-  --card: #fff6e4;
-  --card-foreground: #2b160c;
-  --popover: #fff6e4;
-  --popover-foreground: #2b160c;
-  --primary: #ff8f1f;
+  /* Jour : bleu ciel (Martin, 06/12 : le crème était trop pâle et fatiguait les yeux) */
+  --background: #eaf4ff;
+  --foreground: #13203a;
+  --card: #ffffff;
+  --card-foreground: #13203a;
+  --popover: #ffffff;
+  --popover-foreground: #13203a;
+  --primary: #ef7a10;
   --primary-foreground: #2b160c;
-  --secondary: #f0dcb4;
-  --secondary-foreground: #2b160c;
-  --muted: #f0dcb4;
-  --muted-foreground: #7a5640;
-  --accent: #f0dcb4;
-  --accent-foreground: #2b160c;
-  --destructive: #c0261b;
-  --border: #e2c99c;
-  --input: #e2c99c;
+  --secondary: #e4eefb;
+  --secondary-foreground: #13203a;
+  --muted: #e4eefb;
+  --muted-foreground: #4d5d7a;
+  --accent: #e4eefb;
+  --accent-foreground: #13203a;
+  --destructive: #c23a24;
+  --border: #d3dceb;
+  --input: #c9d4e6;
   --ring: #1f6fe0;
   --chart-1: #ff8f1f;
   --chart-2: #14c4b4;
@@ -101,14 +101,14 @@
   --chart-4: #e3a21a;
   --chart-5: #c8401c;
   --radius: 0.75rem;
-  --brand: #ff8f1f;
+  --brand: #ef7a10;
   --on-brand: #2b160c;
   --brand-text: #a8330f;
   --pink: #ff2f7d;
   --pink-text: #dc0053;
   --teal: #14c4b4;
-  --success: #0c7a70;
-  --danger: #c0261b;
+  --success: #0a7a71;
+  --danger: #c23a24;
   --mustard: #f6b52a;
   --shadow-hard: #c8401c;
   --game-aoe4: #e3a21a;
@@ -124,13 +124,13 @@
   --res-wood: #8a5a12;
   --res-gold: #916711;
   --res-stone: #6b5a4c;
-  --sidebar: #fff6e4;
-  --sidebar-foreground: #2b160c;
-  --sidebar-primary: #ff8f1f;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #13203a;
+  --sidebar-primary: #ef7a10;
   --sidebar-primary-foreground: #2b160c;
-  --sidebar-accent: #f0dcb4;
-  --sidebar-accent-foreground: #2b160c;
-  --sidebar-border: #e2c99c;
+  --sidebar-accent: #e4eefb;
+  --sidebar-accent-foreground: #13203a;
+  --sidebar-border: #d3dceb;
   --sidebar-ring: #ff8f1f;
   /* Courbes : une couleur par compte, dans cet ordre (validé daltonisme) */
   --viz-1: #c8401c;
@@ -305,11 +305,12 @@ h1.h1-sm {
 
 /* Every page: a chocolate glow top left, a night-blue one bottom right (peach and light blue by day). */
 .site-halo {
+  /* Day: a sky gradient, a soft orange glow top right, a blue one bottom left. */
   background:
-    radial-gradient(45% 35% at 50% 0%, var(--top-glow, rgb(255 143 31 / 0.14)) 0%, transparent 100%),
-    radial-gradient(120% 80% at 100% 100%, #dbe7ff 0%, transparent 60%),
-    radial-gradient(90% 70% at 0% 0%, #ffe2c2 0%, transparent 60%),
-    #f7efe0;
+    radial-gradient(45% 35% at 50% 0%, var(--top-glow, rgb(255 143 31 / 0.12)) 0%, transparent 100%),
+    radial-gradient(60% 70% at 100% 0%, rgb(255 143 31 / 0.16) 0%, transparent 60%),
+    radial-gradient(70% 80% at 0% 100%, rgb(61 139 255 / 0.18) 0%, transparent 60%),
+    linear-gradient(180deg, #dcebff, #eef6ff 40%, #f6faff);
 }
 .dark .site-halo {
   background:
@@ -339,7 +340,7 @@ body:has([data-home]:not([style*="display: none"]):not([style*="display: none"] 
 }
 /* Dot grid behind a hero: one dot per pixel of the logo (26 px), fading towards the edges. */
 .pixel-dots {
-  background-image: radial-gradient(circle, rgb(42 20 8 / 0.07) 1.5px, transparent 1.7px);
+  background-image: radial-gradient(circle, rgb(20 40 80 / 0.08) 1.5px, transparent 1.7px);
   background-size: 26px 26px;
   mask-image: radial-gradient(ellipse 60% 70% at 50% 40%, black 20%, transparent 80%);
 }
@@ -484,4 +485,24 @@ main h1.text-center:not(.no-bar)::after {
 .search-stack:focus-within {
   outline: 3px solid color-mix(in srgb, var(--info) 50%, transparent);
   outline-offset: 3px;
+}
+
+/* Game tiles of the rail and the game menu (game-tile.tsx). */
+.game-tile {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c), #fff 18%), var(--c) 55%, color-mix(in srgb, var(--c) 70%, #000));
+  box-shadow:
+    inset 0 0 0 2px rgb(255 255 255 / 0.18),
+    3px 3px 0 color-mix(in srgb, var(--c) 55%, #000);
+}
+.game-tile-on {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+  box-shadow:
+    inset 0 0 0 2px rgb(255 255 255 / 0.25),
+    3px 3px 0 #f6b52a,
+    6px 6px 0 #c8401c,
+    9px 9px 0 #ff2f7d;
+}
+.game-tile-soon {
+  filter: saturate(0.55) brightness(0.8);
 }

@@ -55,14 +55,10 @@
     "open": "Connecté : {name}{others, plural, =0 {} one { et # autre compte} other { et # autres comptes}}. Ouvrir le menu du compte",
     "connected": "Connecté",
     "via": "Connecté avec {provider}",
-    "linked": "{count, plural, one {# compte relié} other {# comptes reliés}}",
     "myAccounts": "Mes comptes de jeu",
     "favorites": "Comptes favoris",
-    "rankHistory": "Historique de classement",
-    "coach": "Coach et objectifs",
     "signOut": "Se déconnecter",
-    "email": "e-mail",
-    "liveGame": "Partie en cours"
+    "email": "e-mail"
   },
   "Account": {
     "title": "Mon compte",
@@ -158,7 +154,7 @@
     "encyclopedia": "Encyclopédie",
     "tools": "Outils",
     "progress": "Mon profil",
-    "eloHistory": "Historique Elo",
+    "eloHistory": "Historique de classement",
     "accounts": "Comptes",
     "findPlayer": "Chercher un joueur",
     "patches": "Patchs",
@@ -209,7 +205,10 @@
     "tournamentsDesc": "En cours et à venir",
     "proPlayersDesc": "Les derniers vainqueurs",
     "sc2EncyclopediaDesc": "Unités et bâtiments des 3 races",
-    "sc2LeaderboardsDesc": "Le top Grand Maître par région"
+    "sc2LeaderboardsDesc": "Le top Grand Maître par région",
+    "overview": "Vue d'ensemble",
+    "overviewDesc": "Rang, vitrine, objectifs",
+    "eloHistoryDesc": "Saisons, Elo"
   },
   "Lol": {
     "loading": "Chargement…",
@@ -323,7 +322,9 @@
     "tournaments": "Tournois",
     "esport": "E-sport AoE IV",
     "videos": "Vidéos",
-    "allVideos": "Toutes les vidéos"
+    "allVideos": "Toutes les vidéos",
+    "allLevels": "Tous niveaux",
+    "patch": "Patch {patch}"
   },
   "Aoe4Game": {
     "win": "Victoire",
@@ -1018,7 +1019,7 @@
   "Aoe4MyAccounts": {
     "label": "Compte",
     "all": "Tous mes comptes",
-    "combined": "{count} comptes réunis : {names}",
+    "combined": "{names}",
     "gamesTitle": "Mes parties",
     "gamesLead": "Les parties de tous tes comptes, des plus récentes aux plus anciennes.",
     "noGames": "Aucune partie récente sur tes comptes.",
