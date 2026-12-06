@@ -872,6 +872,18 @@
       },
       "focusNone": "Sur ces repères, tu tiens la comparaison avec un joueur du top. Bravo, continue comme ça !",
       "note": "Partie choisie parmi les 50 premiers du classement 1v1 sur 7 jours, même civilisation (et même matchup si possible). En vert : les repères où tu fais aussi bien ou mieux. Données : aoe4world.com."
+    },
+    "proTips": {
+      "title": "Ce que disent les pros",
+      "intro": "Des conseils de commentateurs et de joueurs pros, tirés de tournois récents, qui parlent de ta civilisation, de celles d'en face ou de cette carte. Ce sont des avis à essayer, pas un verdict sur ta partie.",
+      "kind": {
+        "observation": "Vu en tournoi",
+        "avis": "Avis de commentateur",
+        "pro": "Joueur pro"
+      },
+      "matchup": "{civs} contre {vs}",
+      "watch": "Voir le passage en vidéo",
+      "source": "Source : {titles}. Tournoi joué sur le patch d'avant le 17.1 : certains équilibrages ont changé depuis."
     }
   },
   "HeaderSearch": {

@@ -872,6 +872,18 @@
       },
       "focusNone": "On these marks, you hold your own against a top player. Well done, keep it up!",
       "note": "Game picked among the top 50 of the 1v1 ladder over 7 days, same civilization (and same matchup when possible). In green: the marks where you do as well or better. Data: aoe4world.com."
+    },
+    "proTips": {
+      "title": "What the pros say",
+      "intro": "Tips from casters and pro players in recent tournaments about your civilization, the ones you faced, or this map. They are opinions worth trying, not a verdict on your game.",
+      "kind": {
+        "observation": "Seen in a tournament",
+        "avis": "Caster's take",
+        "pro": "Pro player"
+      },
+      "matchup": "{civs} vs {vs}",
+      "watch": "Watch the moment",
+      "source": "Source: {titles}. Tournament played on the patch before 17.1: some balance has changed since."
     }
   },
   "HeaderSearch": {
