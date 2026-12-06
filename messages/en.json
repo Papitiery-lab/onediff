@@ -964,7 +964,7 @@
     "vs": "Against",
     "teamNotes": "The team",
     "enemyNotes": "Against them",
-    "role": "{role, select, rush {Rush} pressure {Pressure} fastCastle {Fast Castle} other {Boom}}",
+    "role": "{role, select, rush {Dark Age rush} pressure {Feudal aggression} fastCastle {Fast Castle} other {2 TC boom}}",
     "position": "{position, select, flank {Flank} other {Pocket}}",
     "timing": "{key, select, army {First units} feudal {Feudal} castle {Castle} other {2nd Town Center}}",
     "army": "{army, select, cav {cavalry} archer {archers} inf {infantry} gun {gunpowder units} elephant {elephants} other {monks}}",
@@ -983,10 +983,20 @@
       "holdEarly": "They are stronger earlier, in the {age, select, 2 {Feudal} 3 {Castle} other {Imperial}} Age: hold, then take over.",
       "sameSpike": "Same power spike: the economy will decide.",
       "answer": "Against {army, select, cav {their cavalry} archer {their archers} inf {their infantry} gun {their gunpowder units} elephant {their elephants} other {their monks}}, {civs}: {counter, select, spears {spearmen} cavAndMaa {cavalry and men-at-arms} archersXbows {archers, then crossbowmen} horsemenMangonels {horsemen and mangonels} spearsXbows {spearmen and crossbowmen} other {light cavalry on the monks}}.",
-      "raidTrade": "They trade: cut their routes with {civs}."
+      "raidTrade": "They trade: cut their routes with {civs}.",
+      "greedy": "{civs}: economic play, punish them in Feudal."
     },
-    "source": "Based on {games} ranked games of the top {players} team players ({from} to {to}), aoe4world win rates and our civ sheets.",
-    "chanceLabel": "Estimated win rate"
+    "source": "Based on {games} ranked games of the top {players} team players ({from} to {to}), aoe4world win rates, our civ sheets and data.aoe4world bonus damage.",
+    "chanceLabel": "Estimated win rate",
+    "tip": "{role, select, rush {Spearmen and archers by 2 min, hit the villagers on gold and wood.} pressure {Feudal around 4 min, harass and push the villagers back.} fastCastle {Castle around 7 min, a tower or walls if they press you.} other {2nd Town Center around 5 min, covered by a tower.}}",
+    "usual": "Usually: {role, select, rush {Dark Age rush} pressure {Feudal aggression} fastCastle {Fast Castle} other {2 TC boom}}",
+    "armyVs": "Army to build against them",
+    "armyUsual": "Usual army",
+    "theirArmy": "Their usual army",
+    "source1v1": "Based on aoe4world ranked 1v1 win rates and matchups, our civ sheets and data.aoe4world bonus damage.",
+    "best1v1": "Best civs",
+    "bestVs1v1": "Best civs against {civs}",
+    "matchGames": "{n, plural, one {# game} other {# games}}"
   },
   "Seo": {
     "home": {
