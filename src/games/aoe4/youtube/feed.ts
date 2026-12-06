@@ -8,6 +8,8 @@ export interface Video {
   published?: string;
   views?: number;
   short?: boolean;
+  /** The start of the description, for matching only. */
+  description?: string;
   /** Spoken language, when the channel is known. */
   lang?: "fr" | "en" | "es";
 }
@@ -45,6 +47,7 @@ export function parseFeed(xml: string): Video[] {
       published: tag(entry, "published")?.trim(),
       views: views ? Number(views) : undefined,
       short: link.includes("/shorts/"),
+      description: decodeXml(tag(entry, "media:description") ?? "").trim().slice(0, 500) || undefined,
     });
   }
   return videos;
