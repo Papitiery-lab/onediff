@@ -9,6 +9,7 @@ import { getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { digestOrNull } from "@/games/aoe4/aoe4world/digest-cache";
 import { unitIconMap } from "@/games/aoe4/data/unit-icons";
 import { GameRow } from "@/games/aoe4/components/game-row";
+import { GameLegend } from "@/games/aoe4/components/game-meta";
 import { AccountSwitch } from "@/games/aoe4/components/account-switch";
 import { BadgeShowcase } from "@/games/aoe4/components/badge-showcase";
 import { MyProfileHeader } from "@/games/aoe4/components/my-profile-header";
@@ -55,6 +56,7 @@ async function Games({ searchParams }: { searchParams: Promise<{ page?: string }
       </Suspense>
       <p className="text-sm text-muted-foreground">{t("gamesLead")}</p>
       {games.length === 0 && <p className="py-4 text-sm text-muted-foreground">{t("noGames")}</p>}
+      {games.length > 0 && <GameLegend />}
       <div className="flex flex-col gap-1.5">
         {games.map((g, i) => (
           <GameRow

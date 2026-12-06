@@ -1248,5 +1248,14 @@
       "title": "Tes droits",
       "body": "<p>Tu peux demander à voir, corriger ou supprimer tes données quand tu veux : écris à <mail>{email}</mail>. On répond sous un mois au plus tard, et la suppression efface ton compte et tout ce qui y est lié.</p>"
     }
+  },
+  "Aoe4GameMeta": {
+    "duration": "Durée de la partie",
+    "score": "Note 1DIFF",
+    "scoreAria": "Note 1DIFF : {score} sur 100",
+    "elo": "Gain ou perte d’Elo",
+    "eloUnit": "Elo",
+    "legendScore": "Note 1DIFF sur 100 : ta performance dans la partie",
+    "legendElo": "Elo gagné ou perdu au classement"
   }
 }

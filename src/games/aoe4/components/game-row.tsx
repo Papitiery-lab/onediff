@@ -2,15 +2,15 @@
 import { Link } from "@/i18n/navigation";
 import { ChevronRight } from "lucide-react";
 import type { Game, GamePlayer } from "@/games/aoe4/aoe4world/types";
-import { civLabel, formatTime, modeLabel } from "@/games/aoe4/aoe4world/labels";
+import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import type { GameDigest } from "@/games/aoe4/analysis/game-digest";
 import { unitIcon } from "@/games/aoe4/data/unit-icons";
 import { cn } from "@/lib/utils";
 import { useLocale, useTranslations } from "next-intl";
-import { intlLocale, type Lang } from "@/i18n/format";
+import type { Lang } from "@/i18n/format";
 import { TitleTag } from "./stat-blocks";
 import { flagSrc } from "./civ-flag";
-import { RatingBadge } from "./rating-badge";
+import { EloPill, GameWhen, ScoreBox } from "./game-meta";
 
 /**
  * One game of the history: tinted by the result, then civilization, the three most
@@ -77,18 +77,10 @@ export function GameRow({
         {title && <TitleTag id={title.id} label={title.label} good={title.good} />}
         {digest?.opening && <span className="text-xs text-muted-foreground">{digest.opening.label}</span>}
       </span>
-      <span className="ml-auto flex items-center gap-4">
-        {digest?.rating != null && <RatingBadge score={digest.rating} />}
-        {diff !== null && (
-          <span className={cn("score w-10 text-right tabular-nums", diff > 0 ? "text-success" : diff < 0 ? "text-danger" : "text-muted-foreground")}>
-            {diff > 0 ? "+" : diff < 0 ? "−" : ""}
-            {Math.abs(diff)}
-          </span>
-        )}
-        <span className="hidden w-24 text-right text-muted-foreground sm:block">
-          {formatTime(game.duration, lang)}
-          <span className="block text-xs">{new Date(game.started_at).toLocaleDateString(intlLocale(lang))}</span>
-        </span>
+      <span className="ml-auto flex items-center gap-3 sm:gap-4">
+        {digest?.rating != null && <ScoreBox score={digest.rating} />}
+        {diff !== null && <EloPill diff={diff} className="w-[5.5rem] justify-center" />}
+        <GameWhen iso={game.started_at} duration={game.duration} className="w-[5.5rem]" />
         <ChevronRight className="size-4 text-brand-text opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100" />
       </span>
     </Link>
