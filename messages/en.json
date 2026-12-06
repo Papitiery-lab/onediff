@@ -1259,6 +1259,10 @@
     "sc2": {
       "title": "StarCraft II: ladder, pro players, esports and units",
       "description": "Find your StarCraft II profile, follow the top Grandmasters by region, the big tournaments and every unit of the three races."
+    },
+    "lolTierList": {
+      "title": "League of Legends tier list",
+      "description": "The strongest LoL champions by role, in solo queue and in pro play: win, pick, ban and presence rates."
     }
   },
   "Aoe4Maps": {
@@ -1517,5 +1521,33 @@
     "sourcesLiquipedia": "Tournaments: Liquipedia (the sidebar tournament list), refreshed every few hours.",
     "unit": "Unit",
     "building": "Building"
+  },
+  "LolTierList": {
+    "title": "Tier list",
+    "sourceLabel": "Source",
+    "soloQueue": "Solo queue",
+    "pro": "Pro",
+    "role": "Role",
+    "roles": {
+      "TOP": "Top",
+      "JUNGLE": "Jungle",
+      "MIDDLE": "Mid",
+      "BOTTOM": "Bot",
+      "UTILITY": "Support"
+    },
+    "loading": "Loading…",
+    "soloEmpty": "The solo queue tier list shows up as soon as the first ranked games are analysed.",
+    "proEmpty": "Pro games are unavailable right now.",
+    "soloSummary": "Patch {patch} · {count} Emerald+ ranked games",
+    "proSummary": "{count} pro games over {days} days",
+    "champion": "Champion",
+    "tier": "Tier",
+    "winRate": "Win rate",
+    "pickRate": "Pick rate",
+    "banRate": "Ban rate",
+    "presence": "Presence",
+    "games": "Games",
+    "proSources": "Pro games: Leaguepedia, refreshed every few hours.",
+    "soloSources": "Solo queue: ranked games read by 1DIFF through the Riot Games API."
   }
 }
