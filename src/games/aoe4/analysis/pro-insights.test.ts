@@ -19,6 +19,15 @@ describe("pro insights for a game", () => {
     expect(proInsightsFor({ civ: "not_a_civ", opponents: ["nor_this"], map: "Nowhere" }, "fr")).toEqual([]);
   });
 
+  it("puts tips on the player's weak point first when asked", () => {
+    const g = { civ: "chinese", opponents: ["japanese"], map: "Dry Arabia" };
+    const plain = proInsightsFor(g, "fr", 6);
+    const aimed = proInsightsFor({ ...g, focus: ["villagers"] }, "fr", 6);
+    const hits = (l: typeof plain) => l.slice(0, 3).filter((t) => t.topics.some((x) => ["economy", "production"].includes(x))).length;
+    expect(hits(aimed)).toBeGreaterThanOrEqual(hits(plain));
+    expect(hits(aimed)).toBeGreaterThan(0);
+  });
+
   it("leaves out tips with no English text in English", () => {
     for (const t of proInsightsFor({ civ: "chinese", opponents: ["japanese"], map: "Dry Arabia" }, "en")) expect(t.en).toBeTruthy();
   });

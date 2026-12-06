@@ -227,6 +227,14 @@ async function Analysis({
   const myRating = ratings.find((r) => r.profileId === id);
   const mvpId = mvp(summary)?.profileId ?? null;
   const figures = keyFigures(myTeam, economy, curves, matchup);
+  // The weak points the analysis found, to bring the pro advice that speaks to them first.
+  const weakFocus = [
+    findings.some((f) => f.kind === "weakness" && /villageois/i.test(f.title)) && "villagers",
+    findings.some((f) => f.kind === "weakness" && /non dépensées/i.test(f.title)) && "bank",
+    findings.some((f) => f.kind === "weakness" && /Combats perdus/.test(f.title)) && "trade",
+    findings.some((f) => f.kind === "weakness" && /Château tardif/.test(f.title)) && "castle",
+    findings.some((f) => f.kind === "weakness" && /Féodal tardif/.test(f.title)) && "feudal",
+  ].filter((x): x is string => Boolean(x));
   const check = await teamPlanCheck(summary, id, phases);
   const href = (v: string, extra = "") => `/aoe4/joueurs/${id}/parties/${gameId}?vue=${v}${extra}`;
   const focusId = Number(focus) || id;
@@ -443,7 +451,7 @@ async function Analysis({
             <FindingList title={t("worked")} items={findings.filter((f) => f.kind === "strength")} />
             <FindingList title={t("improve")} items={findings.filter((f) => f.kind === "weakness")} />
           </div>
-          <ProInsights tips={proInsightsFor({ civ: player.civilization, opponents: opponentCivs, map: summary.mapName }, lang)} lang={lang} />
+          <ProInsights tips={proInsightsFor({ civ: player.civilization, opponents: opponentCivs, map: summary.mapName, focus: weakFocus }, lang, 4)} lang={lang} focused={weakFocus.length > 0} />
           {bench && <RankBenchmark data={bench} lang={lang} />}
           <Suspense fallback={null}>
             <ProReferenceSection viewerId={id} player={player} duration={summary.duration} opponentCivs={opponentCivs} lang={lang} />

@@ -929,7 +929,8 @@
       },
       "matchup": "{civs} contre {vs}",
       "watch": "Voir le passage en vidéo",
-      "source": "Source : {titles}. Tournoi joué sur le patch d'avant le 17.1 : certains équilibrages ont changé depuis."
+      "source": "Source : {titles}. Tournoi joué sur le patch d'avant le 17.1 : certains équilibrages ont changé depuis.",
+      "introFocused": "Choisis en priorité pour ce que tu dois travailler dans cette partie, puis pour ta civilisation. Ce sont des avis de casts et de pros, d'avant le patch 17.1 pour beaucoup."
     },
     "synthesis": {
       "tracksLabel": "Course aux âges des deux camps",
