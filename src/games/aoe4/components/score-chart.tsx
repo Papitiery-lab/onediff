@@ -30,7 +30,6 @@ export function ScoreChart({
   lang,
   initial = "total",
 }: {
-  initial?: Curve;
   curves: ScoreCurves;
   viewer: number;
   ages: { at: number; label: string }[];
