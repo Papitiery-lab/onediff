@@ -1,6 +1,7 @@
 import { cacheLife } from "next/cache";
 import { AOE4WORLD_HEADERS } from "../aoe4world/user-agent";
 import { frenchName, type Kind } from "../data/catalog";
+import { applyPatchFixes } from "@/games/aoe4/data/patch-fixes";
 
 /**
  * Technology tree of one civilization: what each building produces or researches, age by
@@ -149,7 +150,7 @@ export async function getTreeData(): Promise<RawData> {
   const load = async (file: string) => {
     const res = await fetch(`https://data.aoe4world.com/${file}/all-unified.json`, { cache: "no-store", headers: AOE4WORLD_HEADERS });
     if (!res.ok) throw new Error(`data.aoe4world ${res.status}`);
-    return ((await res.json()) as { data: RawEntity[] }).data.map(trim);
+    return applyPatchFixes(((await res.json()) as { data: RawEntity[] }).data).map(trim);
   };
   const [units, buildings, technologies] = await Promise.all([load(FILES.units), load(FILES.buildings), load(FILES.technologies)]);
   return { units, buildings, technologies };

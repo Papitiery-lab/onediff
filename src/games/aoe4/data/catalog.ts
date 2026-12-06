@@ -1,6 +1,7 @@
 import { cacheLife } from "next/cache";
 import { AOE4WORLD_HEADERS } from "../aoe4world/user-agent";
 import { resolve } from "./names";
+import { applyPatchFixes } from "@/games/aoe4/data/patch-fixes";
 
 // Game data (units, buildings, technologies) from https://data.aoe4world.com,
 // generated from the game files by the aoe4world community (MIT licence).
@@ -100,7 +101,7 @@ async function raw(kind: Kind): Promise<Raw[]> {
   // The source files are 1–2 MB; only the trimmed results below are cached.
   const res = await fetch(`${BASE}/${KINDS[kind].file}/all-optimized.json`, { cache: "no-store", headers: AOE4WORLD_HEADERS });
   if (!res.ok) throw new Error(`data.aoe4world ${res.status}`);
-  return ((await res.json()) as { data: Raw[] }).data;
+  return applyPatchFixes(((await res.json()) as { data: Raw[] }).data);
 }
 
 export async function getIndex(kind: Kind): Promise<IndexItem[]> {

@@ -2,6 +2,7 @@ import { cacheLife } from "next/cache";
 import { AOE4WORLD_HEADERS } from "../aoe4world/user-agent";
 import { frenchName } from "../data/catalog";
 import type { Resource } from "./production";
+import { applyPatchFixes } from "@/games/aoe4/data/patch-fixes";
 
 /**
  * Villager gather rates per minute, from the civilization, the food source, the distance to the
@@ -148,7 +149,7 @@ export async function getEcoTechs(): Promise<EcoTech[]> {
   cacheLife("days");
   const res = await fetch("https://data.aoe4world.com/technologies/all-unified.json", { cache: "no-store", headers: AOE4WORLD_HEADERS });
   if (!res.ok) throw new Error(`data.aoe4world ${res.status}`);
-  const { data } = (await res.json()) as { data: RawTech[] };
+  const data = applyPatchFixes(((await res.json()) as { data: RawTech[] }).data);
   return toEcoTechs(data).map((t) => ({ ...t, name: frenchName("technologies", t.id, t.name) }));
 }
 
