@@ -71,7 +71,7 @@ type FrLocale = Record<"units" | "buildings" | "technologies", Record<string, Fr
 
 /** Official French texts of the game (names, descriptions, classes), by data id. */
 export async function getFrench(): Promise<FrLocale> {
-  "use cache";
+  "use cache: remote";
   cacheLife("days");
   const res = await fetch(`${BASE}/locales/fr.json`, { cache: "no-store", headers: AOE4WORLD_HEADERS });
   if (!res.ok) return { units: {}, buildings: {}, technologies: {} };
@@ -104,7 +104,7 @@ async function raw(kind: Kind): Promise<Raw[]> {
 }
 
 export async function getIndex(kind: Kind): Promise<IndexItem[]> {
-  "use cache";
+  "use cache: remote";
   cacheLife("days");
   const fr = (await getFrench().catch(() => null))?.[KINDS[kind].file] ?? {};
   return (await raw(kind))
@@ -152,7 +152,7 @@ export function toEntry(r: Raw): Entry {
 }
 
 export async function getEntry(kind: Kind, id: string): Promise<Entry | null> {
-  "use cache";
+  "use cache: remote";
   cacheLife("days");
   const r = (await raw(kind)).find((x) => x.id === id);
   if (!r) return null;

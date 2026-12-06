@@ -11,7 +11,7 @@ import { GameSwitcher } from "@/components/common/game-switcher";
 import { GameRail } from "@/components/common/game-rail";
 import { LanguageSwitcher } from "@/components/common/language-switcher";
 import { Toaster } from "@/components/common/toaster";
-import { MotionLayer } from "@/components/common/motion-layer";
+import { MotionLayer } from "@/components/common/motion-layer-lazy";
 import { InstallApp } from "@/components/common/install-app";
 import { PageBackdrop } from "@/components/common/page-backdrop";
 import { HeaderSearch } from "@/components/common/header-search";

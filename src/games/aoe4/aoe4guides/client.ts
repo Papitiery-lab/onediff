@@ -34,7 +34,7 @@ export type OrderBy = (typeof ORDER_BY)[number];
  * asks clients to respect the cache and not to crawl the whole catalogue.
  */
 export async function listBuilds(civ?: CivCode, orderBy: OrderBy = "score"): Promise<BuildOrder[]> {
-  "use cache";
+  "use cache: remote";
   cacheLife("minutes");
   const q = new URLSearchParams({ orderBy });
   if (civ) q.set("civ", civ);
@@ -42,7 +42,7 @@ export async function listBuilds(civ?: CivCode, orderBy: OrderBy = "score"): Pro
 }
 
 export async function getBuild(id: string): Promise<BuildOrder> {
-  "use cache";
+  "use cache: remote";
   cacheLife("hours");
   return getJson(`/builds/${encodeURIComponent(id)}`);
 }
@@ -52,7 +52,7 @@ export async function getBuild(id: string): Promise<BuildOrder> {
  * pagination, so the three orderings are merged. Each call is cached, so this stays 3 requests per hour at most.
  */
 export async function listBuildsWide(civ?: CivCode): Promise<BuildOrder[]> {
-  "use cache";
+  "use cache: remote";
   cacheLife("hours");
   const lists = await Promise.all(ORDER_BY.map((o) => listBuilds(civ, o).catch(() => [] as BuildOrder[])));
   const byId = new Map<string, BuildOrder>();

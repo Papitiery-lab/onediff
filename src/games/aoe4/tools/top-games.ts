@@ -15,7 +15,7 @@ const TOP = 50;
 const PAGES = 2;
 
 export async function getTopLadder(): Promise<{ players: LeaderboardPlayer[]; games: TopGame[]; since: string }> {
-  "use cache";
+  "use cache: remote";
   cacheLife("hours");
   const players = (await getLeaderboard("rm_solo")).players.slice(0, TOP);
   const since = new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString().slice(0, 13) + ":00:00Z";

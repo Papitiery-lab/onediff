@@ -38,7 +38,8 @@ const ACCOUNTS = [
   { name: "Battle.net", color: "#3d8bff" },
 ];
 
-function Tile({ g }: { g: Game }) {
+/** `first`: one of the tiles at the top of the screen, whose picture is fetched before anything else. */
+function Tile({ g, first = false }: { g: Game; first?: boolean }) {
   const t = useTranslations("Home");
   const body = (
     <>
@@ -47,6 +48,7 @@ function Tile({ g }: { g: Game }) {
           src={g.art.src}
           alt=""
           fill
+          preload={first}
           sizes="(min-width: 1024px) 390px, 50vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
           style={{ objectPosition: g.art.position }}
@@ -130,8 +132,8 @@ export default async function Home() {
       </div>
 
       <section aria-label={t("games")} className="relative left-1/2 mt-24 grid w-[min(1180px,94vw)] -translate-x-1/2 grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-        {GAMES.map((g) => (
-          <Tile key={g.name} g={g} />
+        {GAMES.map((g, i) => (
+          <Tile key={g.name} g={g} first={i < 2} />
         ))}
       </section>
 

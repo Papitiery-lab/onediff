@@ -1,4 +1,3 @@
-import { getUnits } from "@/games/aoe4/data/counters";
 import { playerPageMetadata } from "@/games/aoe4/seo";
 import { PageSources } from "@/components/common/page-sources";
 import { Link } from "@/i18n/navigation";
@@ -8,7 +7,8 @@ import { myProfiles } from "@/games/aoe4/my-profiles";
 import { AccountSwitch } from "@/games/aoe4/components/account-switch";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { mergeGames, parseProfileIds, type AccountGame } from "@/games/aoe4/aoe4world/accounts";
-import { Aoe4WorldError, summaryOrNull, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import { Aoe4WorldError, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import { digestOrNull } from "@/games/aoe4/aoe4world/digest-cache";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import {
   ageAdvice,
@@ -29,7 +29,6 @@ import {
   summary,
 } from "@/games/aoe4/aoe4world/player-stats";
 import type { Player } from "@/games/aoe4/aoe4world/types";
-import { digestGame } from "@/games/aoe4/analysis/game-digest";
 import { PlayerTabs } from "@/games/aoe4/components/player-tabs";
 import { StatBlock, TitleTag, WinRow } from "@/games/aoe4/components/stat-blocks";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -64,11 +63,9 @@ async function gamesOf(account: number, filter: string) {
 
 /** Opening, titles, place in the team and age times of the latest games (from their summaries). */
 async function digests(games: AccountGame[]) {
-  const units = await getUnits().catch(() => null);
   const out = await Promise.all(
     games.map(async (g) => {
-      const s = await summaryOrNull(g.account, g.game.game_id);
-      const d = s && digestGame(s, g.account, units);
+      const d = await digestOrNull(g.account, g.game.game_id);
       return d && { ...d, gameId: g.game.game_id, result: g.me?.result ?? null };
     }),
   );

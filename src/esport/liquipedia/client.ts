@@ -24,7 +24,7 @@ export type Aoe4Tournaments = ReturnType<typeof splitTournaments> & { fetchedAt:
  * On failure (rate limit, network), returns null and retries a few minutes later instead of hours.
  */
 export async function aoe4Tournaments(): Promise<Aoe4Tournaments | null> {
-  "use cache";
+  "use cache: remote";
   try {
     const list = parseTournaments(await parsePage("ageofempires", "Age of Empires IV/Tournaments"));
     if (list.length === 0) throw new Error("Liquipedia: empty tournament list");
@@ -69,7 +69,7 @@ const RECENT_MS = 3 * 24 * 3600 * 1000;
  * Running tournaments refresh every quarter of an hour, finished ones daily.
  */
 export async function aoe4Tournament(page: string): Promise<TournamentPage | "missing" | null> {
-  "use cache";
+  "use cache: remote";
   try {
     const raw = await wikitext("ageofempires", page.replace(/_/g, " "));
     if (!raw) {
@@ -91,7 +91,7 @@ export async function aoe4Tournament(page: string): Promise<TournamentPage | "mi
 
 /** A player page (rendered HTML: the results and matches tables are computed by Liquipedia). Refreshed every few hours. */
 export async function aoe4Player(page: string): Promise<Player | "missing" | null> {
-  "use cache";
+  "use cache: remote";
   try {
     const html = await parsePage("ageofempires", page.replace(/_/g, " "));
     cacheLife("hours");

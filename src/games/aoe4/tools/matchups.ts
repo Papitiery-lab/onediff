@@ -19,7 +19,7 @@ export type MatchupStats = { leaderboard: string; rating: string | null; patch: 
 
 // Aggregated stats move slowly: cached for hours to keep the load on aoe4world low.
 export async function getMatchupStats(leaderboard: string, rating?: string): Promise<MatchupStats> {
-  "use cache";
+  "use cache: remote";
   cacheLife("hours");
   const q = rating ? `?rating=${encodeURIComponent(rating)}` : "";
   const url = `https://aoe4world.com/api/v0/stats/${leaderboard}/matchups${q}`;

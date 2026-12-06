@@ -3,7 +3,6 @@
 import { LayoutGrid, X } from "lucide-react";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import gsap from "gsap";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { SOON_GAMES } from "@/games/soon/catalog";
@@ -33,9 +32,16 @@ function Switcher({ path }: { path: string }) {
 
   useEffect(() => {
     if (!open || !list.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const tween = gsap.from(list.current.children, { opacity: 0, x: -14, duration: 0.28, ease: "power2.out", stagger: 0.035, clearProps: "all" });
+    // GSAP is loaded on the first opening, not with every page.
+    let tween: { revert: () => void } | undefined;
+    let gone = false;
+    import("gsap").then(({ default: gsap }) => {
+      if (gone || !list.current) return;
+      tween = gsap.from(list.current.children, { opacity: 0, x: -14, duration: 0.28, ease: "power2.out", stagger: 0.035, clearProps: "all" });
+    });
     return () => {
-      tween.revert();
+      gone = true;
+      tween?.revert();
     };
   }, [open]);
 
