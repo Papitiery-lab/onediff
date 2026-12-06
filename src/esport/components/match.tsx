@@ -41,7 +41,21 @@ export function LiveBadge() {
 }
 
 /** One match: date and format on top, then both players with their score. The winner is in bold. */
-export function MatchCard({ m, now, label, className }: { m: Match; now: number; label?: string | null; className?: string }) {
+export function MatchCard({
+  m,
+  now,
+  label,
+  className,
+  href,
+}: {
+  m: Match;
+  now: number;
+  label?: string | null;
+  className?: string;
+  /** Link to the match detail (maps, civilizations, draft), shown once a game has a civ or a result. */
+  href?: string;
+}) {
+  const detailed = Boolean(href) && m.games.some((g) => g.winner || g.civs[0] || g.civs[1]);
   const live = isLive(m, now);
   const stream = m.streams[0];
   return (
@@ -67,6 +81,14 @@ export function MatchCard({ m, now, label, className }: { m: Match; now: number;
         >
           Regarder sur {stream.platform === "twitch" ? "Twitch" : "YouTube"}
         </a>
+      )}
+      {detailed && (
+        <Link href={href!} className="flex items-center gap-1 border-t border-foreground/10 px-2 py-1 text-[11px] text-brand-text hover:underline">
+          <span className="truncate">Parties et civilisations</span>
+          <span className="ml-auto" aria-hidden>
+            →
+          </span>
+        </Link>
       )}
     </div>
   );

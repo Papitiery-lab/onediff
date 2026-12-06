@@ -33,7 +33,7 @@
     "retry": "Réessayer"
   },
   "Home": {
-    "tagline": "Tu veux progresser ? On te montre comment.",
+    "tagline": "Tu veux progresser ? <b>On te montre comment.</b>",
     "games": "Jeux",
     "open": "Ouvert",
     "soon": "Bientôt",
@@ -141,7 +141,8 @@
     "placeholder": "Un pseudo, dans tous les jeux",
     "label": "Chercher un joueur",
     "loading": "Recherche…",
-    "empty": "Aucun profil trouvé."
+    "empty": "Aucun profil trouvé.",
+    "shortcut": "Appuie sur / pour chercher"
   },
   "Nav": {
     "home": "Accueil",
@@ -1010,7 +1011,16 @@
     "proCta": "Voir ses parties analysées",
     "proUnknown": "aoe4world ne relie pas encore ce joueur à un compte de jeu : pas de parties classées à analyser pour l'instant.",
     "proBadge": "Joueur pro",
-    "proSheet": "Voir sa fiche e-sport"
+    "proSheet": "Voir sa fiche e-sport",
+    "matchDetail": "Détail du match",
+    "allMatches": "Tous les matchs",
+    "gamesTitle": "Parties",
+    "noGamesYet": "Les parties de ce match n'ont pas encore été jouées.",
+    "won": "victoire",
+    "noMatchDraft": "Ce match n'a pas de draft public : seules les civilisations jouées sont connues.",
+    "bans": "Bans",
+    "picks": "Choix",
+    "bansHelp": "Bans : civilisations bannies par le joueur, ou retirées à l'adversaire (snipe). Choix : civilisations prises dans son draft. D'après aoe2cm.net."
   },
   "Aoe4MyAccounts": {
     "label": "Compte",
@@ -1279,6 +1289,10 @@
     "sc2": {
       "title": "StarCraft II : ladder, joueurs pro, e-sport et unités",
       "description": "Cherche ton profil StarCraft II, suis le top Grand Maître par région, les grands tournois et toutes les unités des trois races."
+    },
+    "lolTierList": {
+      "title": "Tier list League of Legends",
+      "description": "Les champions les plus forts de LoL par rôle, en solo queue et en compétition : victoires, choix, bans et présence."
     }
   },
   "Aoe4Maps": {
@@ -1565,5 +1579,33 @@
       "society": "Société",
       "army": "Valeur d'armée"
     }
+  },
+  "LolTierList": {
+    "title": "Tier list",
+    "sourceLabel": "Source",
+    "soloQueue": "Solo queue",
+    "pro": "Pro",
+    "role": "Rôle",
+    "roles": {
+      "TOP": "Haut",
+      "JUNGLE": "Jungle",
+      "MIDDLE": "Milieu",
+      "BOTTOM": "Bas",
+      "UTILITY": "Support"
+    },
+    "loading": "Chargement…",
+    "soloEmpty": "La tier list solo queue s’affiche dès les premières parties classées analysées.",
+    "proEmpty": "Les matchs pros sont indisponibles pour le moment.",
+    "soloSummary": "Patch {patch} · {count} parties classées Émeraude+",
+    "proSummary": "{count} parties pros sur {days} jours",
+    "champion": "Champion",
+    "tier": "Tier",
+    "winRate": "Victoires",
+    "pickRate": "Choix",
+    "banRate": "Bans",
+    "presence": "Présence",
+    "games": "Parties",
+    "proSources": "Matchs pros : Leaguepedia, mis à jour toutes les quelques heures.",
+    "soloSources": "Solo queue : parties classées lues par 1DIFF via l’API Riot Games."
   }
 }

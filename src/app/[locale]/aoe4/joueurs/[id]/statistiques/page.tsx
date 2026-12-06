@@ -79,6 +79,127 @@ async function digests(games: AccountGame[]) {
   return out.filter((x) => x !== null);
 }
 
+
+type Digest = Awaited<ReturnType<typeof digests>>[number];
+type Read = Promise<Map<number, Digest>>;
+const pick = (read: Map<number, Digest>, games: AccountGame[]) => games.flatMap((g) => read.get(g.game.game_id) ?? []);
+
+/** Place kept for a block that waits on the game summaries, so the page doesn't jump when it arrives. */
+function BlockSkeleton({ title, h }: { title: string; h: string }) {
+  return (
+    <StatBlock title={title}>
+      <div className={`${h} animate-pulse rounded-md bg-muted/40`} aria-hidden />
+    </StatBlock>
+  );
+}
+
+async function StrategiesBlock({ read, games }: { read: Read; games: AccountGame[] }) {
+  const t = await getTranslations("Aoe4Stats");
+  const lang = (await getLocale()) as Lang;
+  const strategySamples = pick(await read, games);
+  const myOpenings = bestAndWorst(openingTally(strategySamples));
+  const theirs = bestAndWorst(enemyOpeningTally(strategySamples));
+  return (
+          <StatBlock title={t("strategies")} hint={t("strategiesHint", { count: strategySamples.length })}>
+            <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+              <div className="flex flex-col gap-3">
+                <p className="font-pixel text-[11px] uppercase text-success">{t("myWinning")}</p>
+                {myOpenings.good.length === 0 && <p className="text-[13px] text-muted-foreground">{t("notEnough")}</p>}
+                {myOpenings.good.map((o) => (
+                  <WinRow key={o.key} name={digestLabel(o.key, lang)} rate={o.winRate} games={o.games} wins={o.wins} />
+                ))}
+              </div>
+              <div className="flex flex-col gap-3">
+                <p className="font-pixel text-[11px] uppercase text-danger">{t("theirWinning")}</p>
+                {theirs.bad.length === 0 && <p className="text-[13px] text-muted-foreground">{t("notEnough")}</p>}
+                {theirs.bad.map((o) => (
+                  <WinRow key={o.key} name={digestLabel(o.key, lang)} rate={o.winRate} games={o.games} wins={o.wins} />
+                ))}
+              </div>
+            </div>
+          </StatBlock>
+  );
+}
+
+async function AgesBlock({ read, games, season, lang }: { read: Read; games: AccountGame[]; season: number | undefined; lang: Lang }) {
+  const t = await getTranslations("Aoe4Stats");
+  const samples = pick(await read, games);
+  const ages = ageTimes(samples);
+  const advice = ageAdvice(ages, lang);
+  return (
+            <StatBlock
+              title={t("ages")}
+              hint={season ? t("agesHintSeason", { count: samples.length, season }) : t("agesHint", { count: samples.length })}
+            >
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="text-left text-xs text-muted-foreground">
+                    <th scope="col" className="py-1.5 font-medium">{t("ageCol")}</th>
+                    <th scope="col" className="py-1.5 text-right font-medium text-success">{t("inWin")}</th>
+                    <th scope="col" className="py-1.5 text-right font-medium text-danger">{t("inLoss")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ages.map((r) => (
+                    <tr key={r.key} className="border-t border-border">
+                      <td className="py-2.5">
+                        {t("age", { key: r.key })}
+                        <div className="text-xs text-muted-foreground">
+                          {t("games", { count: r.games })}
+                        </div>
+                      </td>
+                      <td className="score py-2.5 text-right tabular-nums">{mmss(r.win)}</td>
+                      <td className="score py-2.5 text-right tabular-nums">{mmss(r.loss)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {advice && <p className="border-l-[3px] border-mustard bg-muted/60 p-3 text-sm leading-relaxed">{advice}</p>}
+            </StatBlock>
+  );
+}
+
+async function OpeningsBlock({ read, games }: { read: Read; games: AccountGame[] }) {
+  const t = await getTranslations("Aoe4Stats");
+  const lang = (await getLocale()) as Lang;
+  const openings = openingTally(pick(await read, games));
+  return (
+            <StatBlock title={t("openings")} hint={openings.length ? t("openingsHint") : t("noOpenings")}>
+              {openings.map((o) => (
+                <WinRow key={o.key} name={digestLabel(o.key, lang)} rate={o.winRate} games={o.games} wins={o.wins} />
+              ))}
+            </StatBlock>
+  );
+}
+
+async function TitlesBlock({ read, games, lang }: { read: Read; games: AccountGame[]; lang: Lang }) {
+  const t = await getTranslations("Aoe4Stats");
+  const samples = pick(await read, games);
+  const titles = titleTally(samples).slice(0, 6);
+  const place = averagePlace(samples);
+  return (
+    <>
+            {titles.length > 0 && (
+              <StatBlock
+                title={t("titles")}
+                hint={place ? t("avgPlace", { place: lang === "en" ? String(place.place) : String(place.place).replace(".", ","), size: lang === "en" ? String(place.size) : String(place.size).replace(".", ",") }) : undefined}
+              >
+                <ul className="flex flex-col gap-2">
+                  {titles.map((ti) => (
+                    <li key={ti.id} className="flex items-center justify-between gap-2">
+                      <TitleTag id={ti.id} label={digestLabel(ti.label, lang)} good={ti.good} />
+                      <span className="text-[13px] text-muted-foreground">
+                        {t("games", { count: ti.games })}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </StatBlock>
+            )}
+    </>
+  );
+}
+
 async function Stats({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<Search> }) {
   const id = Number((await params).id);
   if (!Number.isInteger(id)) notFound();
@@ -170,14 +291,8 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
   const form = recentForm(games, 10);
   // One read per game: the season's latest games and the latest games of every season.
   const wanted = [...new Map([...games.slice(0, SUMMARIES), ...all.slice(0, STRATEGY_SUMMARIES)].map((g) => [g.game.game_id, g])).values()];
-  const read = new Map((await digests(wanted)).map((d) => [d.gameId, d]));
-  const samples = games.slice(0, SUMMARIES).flatMap((g) => read.get(g.game.game_id) ?? []);
-  const strategySamples = all.slice(0, STRATEGY_SUMMARIES).flatMap((g) => read.get(g.game.game_id) ?? []);
-  const ages = ageTimes(samples);
-  const openings = openingTally(samples);
-  const titles = titleTally(samples).slice(0, 6);
-  const place = averagePlace(samples);
-  const advice = ageAdvice(ages, lang);
+  // Not awaited: the blocks read from the summaries stream in, the rest of the page shows at once.
+  const read: Read = digests(wanted).then((list) => new Map(list.map((d) => [d.gameId, d])));
   const mates = frequentTeammates(games, ids);
   const civs = byWinRate(civTally(games)).slice(0, 10);
   const enemyCivs = byWinRate(enemyCivTally(games), 2).reverse().slice(0, 10);
@@ -186,8 +301,6 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
   const isTeam = filter.key !== "rm_solo" && filter.key !== "qm_1v1";
   // Matchups and strategies need many games: they use every season read, not only the chosen one.
   const matchups = bestAndWorst(matchupTally(all, isTeam));
-  const myOpenings = bestAndWorst(openingTally(strategySamples));
-  const theirs = bestAndWorst(enemyOpeningTally(strategySamples));
   const matchupName = (key: string) => {
     const [a, b] = key.split(">");
     return b ? t("versus", { mine: civLabel(a, lang), theirs: civLabel(b, lang) }) : t("against", { civ: civLabel(a, lang) });
@@ -246,24 +359,6 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
 
       {all.length > 0 && (
         <div className="grid items-start gap-4">
-          <StatBlock title={t("strategies")} hint={t("strategiesHint", { count: strategySamples.length })}>
-            <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-              <div className="flex flex-col gap-3">
-                <p className="font-pixel text-[11px] uppercase text-success">{t("myWinning")}</p>
-                {myOpenings.good.length === 0 && <p className="text-[13px] text-muted-foreground">{t("notEnough")}</p>}
-                {myOpenings.good.map((o) => (
-                  <WinRow key={o.key} name={digestLabel(o.key, lang)} rate={o.winRate} games={o.games} wins={o.wins} />
-                ))}
-              </div>
-              <div className="flex flex-col gap-3">
-                <p className="font-pixel text-[11px] uppercase text-danger">{t("theirWinning")}</p>
-                {theirs.bad.length === 0 && <p className="text-[13px] text-muted-foreground">{t("notEnough")}</p>}
-                {theirs.bad.map((o) => (
-                  <WinRow key={o.key} name={digestLabel(o.key, lang)} rate={o.winRate} games={o.games} wins={o.wins} />
-                ))}
-              </div>
-            </div>
-          </StatBlock>
           <StatBlock title={t("matchups")} hint={t(isTeam ? "matchupsTeamHint" : "matchupsSoloHint", { count: all.length })}>
             <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
               {(["good", "bad"] as const).map((side) => (
@@ -278,6 +373,9 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
             </div>
           </StatBlock>
 
+          <Suspense fallback={<BlockSkeleton title={t("strategies")} h="h-40" />}>
+            <StrategiesBlock read={read} games={all.slice(0, STRATEGY_SUMMARIES)} />
+          </Suspense>
         </div>
       )}
 
@@ -311,35 +409,9 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
               </ol>
             </StatBlock>
 
-            <StatBlock
-              title={t("ages")}
-              hint={season ? t("agesHintSeason", { count: samples.length, season }) : t("agesHint", { count: samples.length })}
-            >
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="text-left text-xs text-muted-foreground">
-                    <th scope="col" className="py-1.5 font-medium">{t("ageCol")}</th>
-                    <th scope="col" className="py-1.5 text-right font-medium text-success">{t("inWin")}</th>
-                    <th scope="col" className="py-1.5 text-right font-medium text-danger">{t("inLoss")}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {ages.map((r) => (
-                    <tr key={r.key} className="border-t border-border">
-                      <td className="py-2.5">
-                        {t("age", { key: r.key })}
-                        <div className="text-xs text-muted-foreground">
-                          {t("games", { count: r.games })}
-                        </div>
-                      </td>
-                      <td className="score py-2.5 text-right tabular-nums">{mmss(r.win)}</td>
-                      <td className="score py-2.5 text-right tabular-nums">{mmss(r.loss)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              {advice && <p className="border-l-[3px] border-mustard bg-muted/60 p-3 text-sm leading-relaxed">{advice}</p>}
-            </StatBlock>
+            <Suspense fallback={<BlockSkeleton title={t("ages")} h="h-64" />}>
+              <AgesBlock read={read} games={games.slice(0, SUMMARIES)} season={season} lang={lang} />
+            </Suspense>
 
             {isTeam && (
               <StatBlock title={t("mates")} hint={mates.length ? undefined : t("noMates")}>
@@ -361,11 +433,9 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
           </div>
 
           <div className="flex flex-col gap-4">
-            <StatBlock title={t("openings")} hint={openings.length ? t("openingsHint") : t("noOpenings")}>
-              {openings.map((o) => (
-                <WinRow key={o.key} name={digestLabel(o.key, lang)} rate={o.winRate} games={o.games} wins={o.wins} />
-              ))}
-            </StatBlock>
+            <Suspense fallback={<BlockSkeleton title={t("openings")} h="h-32" />}>
+              <OpeningsBlock read={read} games={games.slice(0, SUMMARIES)} />
+            </Suspense>
 
             <StatBlock title={t("durations")}>
               <div className="grid grid-cols-4 items-end gap-2">
@@ -397,23 +467,9 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
               ))}
             </StatBlock>
 
-            {titles.length > 0 && (
-              <StatBlock
-                title={t("titles")}
-                hint={place ? t("avgPlace", { place: lang === "en" ? String(place.place) : String(place.place).replace(".", ","), size: lang === "en" ? String(place.size) : String(place.size).replace(".", ",") }) : undefined}
-              >
-                <ul className="flex flex-col gap-2">
-                  {titles.map((ti) => (
-                    <li key={ti.id} className="flex items-center justify-between gap-2">
-                      <TitleTag id={ti.id} label={digestLabel(ti.label, lang)} good={ti.good} />
-                      <span className="text-[13px] text-muted-foreground">
-                        {t("games", { count: ti.games })}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </StatBlock>
-            )}
+            <Suspense fallback={null}>
+              <TitlesBlock read={read} games={games.slice(0, SUMMARIES)} lang={lang} />
+            </Suspense>
           </div>
         </div>
       )}

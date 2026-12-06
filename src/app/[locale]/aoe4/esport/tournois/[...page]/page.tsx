@@ -10,7 +10,8 @@ import { Bracket, GroupCard } from "@/esport/components/bracket";
 import { dateRange, dayKey, isLive, matchDate, place, requestTime, roundLabel, stageLabel, tournamentHref, usd } from "@/esport/components/format";
 import { LiveBadge, LpCivFlag, MatchCard, PlayerName, streamUrl, vodUrl } from "@/esport/components/match";
 import { getTranslations } from "next-intl/server";
-import { civDrafts } from "@/esport/aoe2cm/client";
+import { civDraft, civDrafts } from "@/esport/aoe2cm/client";
+import type { Draft } from "@/esport/aoe2cm/draft";
 import { AOE2CM, draftStats } from "@/esport/aoe2cm/draft";
 import { aoe4Tournament } from "@/esport/liquipedia/client";
 import { LP_CIVS, type Match, type TournamentPage } from "@/esport/liquipedia/tournament";
@@ -18,7 +19,7 @@ import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { cn } from "@/lib/utils";
 
 type Params = { page: string[] };
-type Search = { vue?: string };
+type Search = { vue?: string; match?: string };
 
 const VIEWS = [
   { id: "apercu", label: "Aperçu" },
@@ -176,7 +177,11 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
   );
 }
 
+/** Address of one match's detail: same tournament page, ?match=<key>. */
+const matchHrefOf = (t: TournamentPage) => (m: Match) => `${tournamentHref(t.page)}?match=${encodeURIComponent(m.key)}`;
+
 function Matches({ t, now }: { t: TournamentPage; now: number }) {
+  const href = matchHrefOf(t);
   if (!t.stages.length) return <p className="text-muted-foreground">Les matchs ne sont pas encore annoncés.</p>;
   return (
     <div className="space-y-10">
@@ -187,14 +192,14 @@ function Matches({ t, now }: { t: TournamentPage; now: number }) {
             {small ? (
               <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
                 {s.groups.map((g, i) => (
-                  <GroupCard key={i} group={g} now={now} title={g.title && stageLabel(g.title)} />
+                  <GroupCard key={i} group={g} now={now} title={g.title && stageLabel(g.title)} matchHref={href} />
                 ))}
               </div>
             ) : (
               s.groups.map((g, i) => (
                 <div key={i} className="space-y-2">
                   {g.title && s.groups.length > 1 && <h3 className="font-semibold">{stageLabel(g.title)}</h3>}
-                  <Bracket group={g} now={now} />
+                  <Bracket group={g} now={now} matchHref={href} />
                 </div>
               ))
             )}
@@ -228,6 +233,7 @@ async function MatchLinks({ m }: { m: Match }) {
 
 async function Games({ t }: { t: TournamentPage }) {
   const tr = await getTranslations("EsportPro");
+  const href = matchHrefOf(t);
   const ms = allMatches(t)
     .filter((m) => m.games.some((g) => g.winner))
     .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
@@ -275,7 +281,12 @@ async function Games({ t }: { t: TournamentPage }) {
                           </li>
                         ))}
                     </ol>
-                    <MatchLinks m={m} />
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <MatchLinks m={m} />
+                      <Link href={href(m)} className="text-xs text-brand-text hover:underline">
+                        {tr("matchDetail")} →
+                      </Link>
+                    </div>
                   </CardContent>
                 </Card>
               </li>
@@ -283,6 +294,136 @@ async function Games({ t }: { t: TournamentPage }) {
           </ul>
         </Section>
       ))}
+    </div>
+  );
+}
+
+/** Flags of a list of civilizations (aoe4world slugs), with their names for screen readers and on hover. */
+function CivList({ slugs, tone }: { slugs: string[]; tone?: "ban" }) {
+  if (!slugs.length) return <span className="text-xs text-muted-foreground">–</span>;
+  const code = (slug: string) => Object.keys(LP_CIVS).find((k) => LP_CIVS[k] === slug) ?? null;
+  return (
+    <ul className="flex flex-wrap gap-1.5">
+      {slugs.map((c) => (
+        <li key={c} className={cn("inline-flex items-center gap-1.5 rounded-md border px-1.5 py-0.5 text-xs", tone === "ban" ? "border-danger/40 text-muted-foreground line-through decoration-danger/70" : "border-foreground/20")}>
+          <LpCivFlag code={code(c)} className={cn("h-3", tone === "ban" && "opacity-50 grayscale")} />
+          {civLabel(c)}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** One match: each game with its map and both civilizations, then the drafts (bans and picks) from aoe2cm. */
+async function MatchDetail({ t, m }: { t: TournamentPage; m: Match }) {
+  const tr = await getTranslations("EsportPro");
+  const results = await Promise.all(m.civDrafts.map((id) => civDraft(id)));
+  const drafts = results.filter((d): d is Draft => d !== null && d !== "gone");
+  const unreachable = results.filter((d) => d === null).length;
+  const games = m.games.filter((g) => g.winner || g.map || g.civs[0] || g.civs[1]);
+  const name = (i: 0 | 1) => m.opponents[i] ?? "?";
+  return (
+    <div className="space-y-8">
+      <Link href={`${tournamentHref(t.page)}?vue=matchs`} className="text-sm text-muted-foreground hover:text-foreground">
+        ← {tr("allMatches")}
+      </Link>
+      <header className="space-y-1">
+        <p className="text-xs text-muted-foreground">{[roundLabel(m.label), matchDate(m.date), m.bestOf ? `BO${m.bestOf}` : null].filter(Boolean).join(" · ")}</p>
+        <h2 className="flex flex-wrap items-baseline gap-x-3 text-2xl font-semibold">
+          <PlayerName name={m.opponents[0]} className={cn(m.winner === 2 && "text-muted-foreground")} />
+          <span className="tabular-nums">
+            {m.score[0] ?? "–"} – {m.score[1] ?? "–"}
+          </span>
+          <PlayerName name={m.opponents[1]} className={cn(m.winner === 1 && "text-muted-foreground")} />
+        </h2>
+        <MatchLinks m={m} />
+      </header>
+
+      <Section title={tr("gamesTitle")}>
+        {games.length === 0 ? (
+          <p className="text-sm text-muted-foreground">{tr("noGamesYet")}</p>
+        ) : (
+          <Card size="sm">
+            <CardContent className="divide-y divide-border">
+              {games.map((g, i) => (
+                <div key={i} className="grid grid-cols-[2rem_minmax(0,1fr)] items-center gap-3 py-3 text-sm sm:grid-cols-[2rem_10rem_minmax(0,1fr)]">
+                  <span className="font-pixel text-xs text-muted-foreground tabular-nums">{i + 1}</span>
+                  <span className="flex min-w-0 items-center gap-1.5">
+                    <span className="truncate font-medium">{g.map ?? "Carte inconnue"}</span>
+                    {vodUrl(g.vod) && (
+                      <a href={vodUrl(g.vod)!} className="shrink-0 text-xs text-brand-text hover:underline" aria-label={tr("replayGame", { n: i + 1 })}>
+                        ▶
+                      </a>
+                    )}
+                  </span>
+                  <div className="col-span-2 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:col-span-1">
+                    {([0, 1] as const).map((side) => {
+                      const slug = g.civs[side] ? LP_CIVS[g.civs[side]!] : undefined;
+                      const won = g.winner === side + 1;
+                      const cell = (
+                        <span key={side} className={cn("flex min-w-0 items-center gap-2", side === 0 && "justify-end text-right", g.winner && !won && "opacity-50")}>
+                          {side === 1 && <LpCivFlag code={g.civs[side]} />}
+                          <span className="min-w-0">
+                            <span className={cn("block truncate", won && "font-semibold")}>{slug ? civLabel(slug) : "?"}</span>
+                            <span className="block truncate text-xs text-muted-foreground">
+                              {name(side)}
+                              {won && <span className="ml-1 text-success">· {tr("won")}</span>}
+                            </span>
+                          </span>
+                          {side === 0 && <LpCivFlag code={g.civs[side]} />}
+                        </span>
+                      );
+                      return side === 0 ? (
+                        cell
+                      ) : (
+                        <span key="pair" className="contents">
+                          <span className="text-xs text-muted-foreground">vs</span>
+                          {cell}
+                        </span>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        )}
+      </Section>
+
+      <Section title={tr("draftTitle")}>
+        {m.civDrafts.length === 0 ? (
+          <p className="text-sm text-muted-foreground">{tr("noMatchDraft")}</p>
+        ) : (
+          <div className="grid gap-4 lg:grid-cols-2">
+            {drafts.map((d, i) => (
+              <Card key={d.id} size="sm">
+                <CardContent className="space-y-3">
+                  <p className="flex items-center justify-between text-sm font-medium">
+                    {drafts.length > 1 ? `${tr("draftLink")} ${i + 1}` : tr("draftLink")}
+                    <a href={d.url} className="inline-flex items-center gap-1 text-xs font-normal text-brand-text hover:underline">
+                      aoe2cm.net
+                      <ExternalLink className="size-3" aria-hidden />
+                    </a>
+                  </p>
+                  {([0, 1] as const).map((side) => (
+                    <div key={side} className="space-y-1.5">
+                      <p className="text-xs font-medium">{d.players[side] || name(side)}</p>
+                      <div className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-start gap-2">
+                        <span className="pt-0.5 text-xs text-muted-foreground">{tr("bans")}</span>
+                        <CivList slugs={d.bans[side]} tone="ban" />
+                        <span className="pt-0.5 text-xs text-muted-foreground">{tr("picks")}</span>
+                        <CivList slugs={d.picks[side]} />
+                      </div>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+        {unreachable > 0 && <p className="text-xs text-muted-foreground">{tr("draftsMissing", { count: unreachable })}</p>}
+        {drafts.length > 0 && <p className="text-xs text-muted-foreground">{tr("bansHelp")}</p>}
+      </Section>
     </div>
   );
 }
@@ -435,7 +576,9 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
         .
       </p>
     );
-  const view: View = VIEWS.some((v) => v.id === sp.vue) ? (sp.vue as View) : "apercu";
+  const match = sp.match ? (allMatches(t).find((m) => m.key === sp.match) ?? null) : null;
+  // A match detail belongs to the Matches tab.
+  const view: View = match ? "matchs" : VIEWS.some((v) => v.id === sp.vue) ? (sp.vue as View) : "apercu";
   await io();
   const now = requestTime();
   const live = allMatches(t).some((m) => isLive(m, now));
@@ -490,10 +633,16 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
         ))}
       </ScrollRow>
 
-      {view === "apercu" && <Overview t={t} now={now} />}
-      {view === "matchs" && <Matches t={t} now={now} />}
-      {view === "parties" && <Games t={t} />}
-      {view === "stats" && <Stats t={t} />}
+      {match ? (
+        <MatchDetail t={t} m={match} />
+      ) : (
+        <>
+          {view === "apercu" && <Overview t={t} now={now} />}
+          {view === "matchs" && <Matches t={t} now={now} />}
+          {view === "parties" && <Games t={t} />}
+          {view === "stats" && <Stats t={t} />}
+        </>
+      )}
 
       <p className="text-xs text-muted-foreground">
         D&apos;après{" "}
