@@ -45,13 +45,11 @@ async function Games({ searchParams }: { searchParams: Promise<{ page?: string }
 
   return (
     <>
-      <Suspense fallback={null}>
-        <MyProfileHeader ids={mine} />
-      </Suspense>
-      <Suspense fallback={null}>
-        <AccountSwitch accounts={mine} current="all" allHref={PATH} accountHref={(id) => `/aoe4/joueurs/${id}`} />
-      </Suspense>
-      <Suspense fallback={null}>
+      {/* Header and accounts come with the page (cached profiles); the badges keep their place while they load,
+          so the games list never jumps down (layout shift, Speed Insights). */}
+      <MyProfileHeader ids={mine} />
+      <AccountSwitch accounts={mine} current="all" allHref={PATH} accountHref={(id) => `/aoe4/joueurs/${id}`} />
+      <Suspense fallback={<div className="h-[164px] animate-pulse rounded-xl bg-muted/30" aria-hidden />}>
         <BadgeShowcase profileIds={mine} own href="/aoe4/progression#badges" />
       </Suspense>
       <p className="text-sm text-muted-foreground">{t("gamesLead")}</p>
