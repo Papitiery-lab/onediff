@@ -1065,6 +1065,8 @@
     "pickedHelp": "Choisie au draft : nombre de drafts où un joueur l'a prise.",
     "bannedHelp": "Bannie : nombre de drafts où elle a été bannie ou retirée à l'adversaire (snipe).",
     "draftsSource": "{count, plural, =0 {Aucun draft lu sur aoe2cm.net} one {D'après # draft sur aoe2cm.net} other {D'après # drafts sur aoe2cm.net}}",
+    "sortBy": "Trier par {column}",
+    "draftsSkipped": "{count, plural, one {# draft de plus n'est pas comptée (trop de drafts).} other {# drafts de plus ne sont pas comptées (trop de drafts).}}",
     "draftsMissing": "{count, plural, one {# draft ne répond pas pour l'instant.} other {# drafts ne répondent pas pour l'instant.}}",
     "noDrafts": "Ce tournoi ne publie pas ses drafts : on ne connaît que les civilisations jouées.",
     "mostBanned": "Les plus bannies",
