@@ -75,7 +75,7 @@ export function scoreboard(summary: GameSummary): ScoreRow[] {
 export const CURVES = ["total", "military", "economy", "technology", "society", "army"] as const;
 export type Curve = (typeof CURVES)[number];
 
-export type PlayerCurves = { profileId: number; name: string; team: number } & Record<Curve, number[]>;
+export type PlayerCurves = { profileId: number; name: string; team: number; color?: number; apm?: number } & Record<Curve, number[]>;
 export type ScoreCurves = { timestamps: number[]; players: PlayerCurves[] };
 
 type Series = { timestamps?: number[] } & Partial<Record<string, number[]>>;
@@ -108,6 +108,8 @@ export function scoreCurves(summary: GameSummary, costOf?: CostOf): ScoreCurves 
         profileId: Number(p.profileId),
         name: p.name,
         team: Number(p.team),
+        color: typeof p.playerColor === "number" ? p.playerColor : undefined,
+        apm: Number(p.apm) || 0,
         total: pick("total"),
         military: pick("military"),
         economy: pick("economy"),

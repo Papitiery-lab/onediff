@@ -6,6 +6,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { endStatuses, scoreboard, scoreCurves, CURVES } from "@/games/aoe4/analysis/scoreboard";
 import { ScoreboardView } from "@/games/aoe4/components/scoreboard-view";
 import { ScoreChart } from "@/games/aoe4/components/score-chart";
+import { ApmBars } from "@/games/aoe4/components/apm-bars";
 import { unitChoiceReadings } from "@/games/aoe4/analysis/choices";
 import { defenseReadings, defenses } from "@/games/aoe4/analysis/defense";
 import { DefenseTable } from "@/games/aoe4/components/defense-table";
@@ -121,31 +122,34 @@ async function Analysis({
   searchParams,
 }: {
   params: Promise<{ id: string; gameId: string }>;
-  searchParams: Promise<{ build?: string; joueur?: string; vue?: string; focus?: string }>;
+  searchParams: Promise<{ build?: string; joueur?: string; vue?: string; focus?: string; pov?: string }>;
 }) {
   const { id: rawId, gameId: rawGame } = await params;
-  const { build: buildId, joueur, vue, focus } = await searchParams;
+  const { build: buildId, joueur, vue, focus, pov: povParam } = await searchParams;
   const view = ANALYSIS_VIEWS.find((v) => v === vue) ?? "resume";
   const t = await getTranslations("GameAnalysis");
-  const id = Number(rawId);
+  const routeId = Number(rawId);
   const gameId = Number(rawGame);
-  if (!Number.isInteger(id) || !Number.isInteger(gameId)) notFound();
+  if (!Number.isInteger(routeId) || !Number.isInteger(gameId)) notFound();
 
   // Started together with the summary rather than after it: each is one cached read.
   const unitsP = getUnits().catch(() => null);
-  const gameP = getGame(id, gameId).catch(() => null);
+  const gameP = getGame(routeId, gameId).catch(() => null);
   const iconsP = itemIconMap();
   iconsP.catch(() => {});
   const pbgidsP = pbgidIndex().catch(() => ({}));
   let summary;
   try {
-    summary = await getGameSummaryFromAnyPlayer(id, gameId);
+    summary = await getGameSummaryFromAnyPlayer(routeId, gameId);
   } catch (e) {
     // The error crosses the cache boundary, so check its status rather than its class.
     // No player with a public match history, or an old or custom game: show the basic page instead.
-    if ((e as Partial<Aoe4WorldError>).status === 404) return <BasicGame id={id} gameId={gameId} />;
+    if ((e as Partial<Aoe4WorldError>).status === 404) return <BasicGame id={routeId} gameId={gameId} />;
     throw e;
   }
+  // Another player of the game can be the point of view (?pov=): the whole page then reads as theirs.
+  const povId = Number(povParam);
+  const id = summary.players.some((p) => Number(p.profileId) === povId) ? povId : routeId;
   const result = analyzeGame(summary, id);
   if (!result) notFound();
   const { player, facts, findings } = result;
@@ -160,7 +164,7 @@ async function Analysis({
   const gap = (b: BuildOrder) => (subjectFeudal === null || !b.ageTimings?.feudal ? 9999 : Math.abs(b.ageTimings.feudal.t - subjectFeudal));
   // The build whose Feudal time is closest to the game comes first.
   // The builds and the rank benchmark don't depend on each other: both are read at once.
-  const benchP = rankBenchmark(id, gameId, summary, player, result.facts);
+  const benchP = rankBenchmark(routeId, gameId, summary, player, result.facts);
   const builds = (await comparableBuilds(subject.civilization)).sort((a, b) => gap(a) - gap(b));
   const build = builds.find((b) => b.id === buildId) ?? builds[0] ?? null;
   const comparison = build ? compareToBuild(subject, build, summary.duration) : null;
@@ -227,17 +231,35 @@ async function Analysis({
   const myRating = ratings.find((r) => r.profileId === id);
   const mvpId = mvp(summary)?.profileId ?? null;
   const figures = keyFigures(myTeam, economy, curves, matchup);
+  // The weak points the analysis found, to bring the pro advice that speaks to them first.
+  const weakFocus = [
+    findings.some((f) => f.kind === "weakness" && /villageois/i.test(f.title)) && "villagers",
+    findings.some((f) => f.kind === "weakness" && /non dépensées/i.test(f.title)) && "bank",
+    findings.some((f) => f.kind === "weakness" && /Combats perdus/.test(f.title)) && "trade",
+    findings.some((f) => f.kind === "weakness" && /Château tardif/.test(f.title)) && "castle",
+    findings.some((f) => f.kind === "weakness" && /Féodal tardif/.test(f.title)) && "feudal",
+  ].filter((x): x is string => Boolean(x));
   const check = await teamPlanCheck(summary, id, phases);
-  const href = (v: string, extra = "") => `/aoe4/joueurs/${id}/parties/${gameId}?vue=${v}${extra}`;
+  const povQ = id !== routeId ? `&pov=${id}` : "";
+  const href = (v: string, extra = "") => `/aoe4/joueurs/${routeId}/parties/${gameId}?vue=${v}${povQ}${extra}`;
+  const routeName = summary.players.find((p) => Number(p.profileId) === routeId)?.name ?? player.name;
   const focusId = Number(focus) || id;
 
   return (
     <Reveal className="space-y-8">
       <header data-reveal className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <Link href={`/aoe4/joueurs/${id}`} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="size-3.5" /> {player.name}
+          <Link href={`/aoe4/joueurs/${routeId}`} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+            <ArrowLeft className="size-3.5" /> {routeName}
           </Link>
+          {id !== routeId && (
+            <p className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+              <span className="rounded-md bg-info/15 px-2 py-0.5 font-medium text-info-text">{t("pov.of", { name: player.name })}</span>
+              <Link href={`/aoe4/joueurs/${routeId}/parties/${gameId}`} className="text-brand-text underline-offset-4 hover:underline">
+                {t("pov.back", { name: routeName })}
+              </Link>
+            </p>
+          )}
           <h1 className="h1-sm mt-3">
             <span className={player.result === "win" ? "text-success" : "text-danger"}>{player.result === "win" ? t("board.win") : t("board.loss")}</span>{" "}
             {lang === "en" ? "as" : "en"} {civLabel(player.civilization, lang)}
@@ -296,7 +318,7 @@ async function Analysis({
                   return (
                     <Link
                       key={r.profileId}
-                      href={`${href("joueurs", `&focus=${r.profileId}`)}#joueur-${r.profileId}`}
+                      href={`/aoe4/joueurs/${routeId}/parties/${gameId}${r.profileId === routeId ? "" : `?pov=${r.profileId}`}`}
                       className={`flex items-center gap-3 rounded-xl border border-l-4 bg-card px-3 py-2.5 transition-colors hover:border-foreground ${mine ? "border-brand" : "border-border"} ${mineSide ? "border-l-brand" : "border-l-info"}`}
                     >
                       <RatingWhy axes={r.axes} align="left">
@@ -344,6 +366,9 @@ async function Analysis({
               aria: tc("aria"),
             }}
           />
+        </div>
+        <div className="rounded-xl border border-border bg-card p-4">
+          <ApmBars curves={curves} viewer={id} labels={{ title: tc("apmTitle"), note: tc("apmNote"), unit: tc("apmUnit") }} />
         </div>
       </section>
       <section className="space-y-3">
@@ -443,7 +468,7 @@ async function Analysis({
             <FindingList title={t("worked")} items={findings.filter((f) => f.kind === "strength")} />
             <FindingList title={t("improve")} items={findings.filter((f) => f.kind === "weakness")} />
           </div>
-          <ProInsights tips={proInsightsFor({ civ: player.civilization, opponents: opponentCivs, map: summary.mapName }, lang)} lang={lang} />
+          <ProInsights tips={proInsightsFor({ civ: player.civilization, opponents: opponentCivs, map: summary.mapName, focus: weakFocus }, lang, 4)} lang={lang} focused={weakFocus.length > 0} />
           {bench && <RankBenchmark data={bench} lang={lang} />}
           <Suspense fallback={null}>
             <ProReferenceSection viewerId={id} player={player} duration={summary.duration} opponentCivs={opponentCivs} lang={lang} />
@@ -501,7 +526,7 @@ async function rankBenchmark(
   const myTeam = Number(player.team);
   const kind = ageupKind(summary.leaderboard, summary.players.filter((p) => Number(p.team) === myTeam).length);
   const game = await getGame(id, gameId).catch(() => null);
-  const me = game?.teams.flat().map((t) => ("player" in t ? t.player : (t as unknown as GamePlayer))).find((p) => p.profile_id === id);
+  const me = game?.teams.flat().map((t) => ("player" in t ? t.player : (t as unknown as GamePlayer))).find((p) => p.profile_id === Number(player.profileId));
   const rank = rankGroup(me?.rating ?? me?.mmr);
   const [stats, dist, matchups] = await Promise.all([
     getAgeupStats(rank, kind).catch(() => null),

@@ -127,6 +127,8 @@ export type BuildOrderItem = {
 };
 
 export type SummaryPlayer = {
+  /** In-game player colour, from 0 (see analysis/player-colors.ts). */
+  playerColor?: number;
   profileId: number | string;
   name: string;
   civilization: string;

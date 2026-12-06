@@ -2,18 +2,12 @@
 
 import { useState } from "react";
 import type { Curve, ScoreCurves } from "@/games/aoe4/analysis/scoreboard";
+import { colorsFor } from "@/games/aoe4/analysis/player-colors";
 import { cn } from "@/lib/utils";
 
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
 
-// One hue per side, as in the other charts (ours orange, theirs blue); players of a side
-// differ by line pattern, the viewer's line is the thickest.
-const SIDE = {
-  mine: "stroke-[#c8401c] dark:stroke-[#ff8f1f]",
-  theirs: "stroke-[#1f6fe0] dark:stroke-[#3d8bff]",
-};
-const SIDE_FILL = { mine: "bg-[#c8401c] dark:bg-[#ff8f1f]", theirs: "bg-[#1f6fe0] dark:bg-[#3d8bff]" };
-const DASH = [undefined, "6 4", "2 3", "10 3 2 3"];
+// One solid line and one colour per player, the game's own colours, the viewer in orange and thickest.
 
 const W = 720;
 const H = 240;
@@ -49,7 +43,8 @@ export function ScoreChart({
   const sides = { mine: curves.players.filter((p) => p.team === myTeam), theirs: curves.players.filter((p) => p.team !== myTeam) };
   // The viewer first in their side, so they get the solid line.
   sides.mine.sort((a, b) => Number(b.profileId === viewer) - Number(a.profileId === viewer));
-  const lines = (["theirs", "mine"] as const).flatMap((side) => sides[side].map((p, i) => ({ p, side, dash: DASH[i % DASH.length] })));
+  const colors = colorsFor(curves.players, viewer);
+  const lines = (["theirs", "mine"] as const).flatMap((side) => sides[side].map((p) => ({ p, side, color: colors.get(p.profileId)! })));
 
   const end = times.at(-1)!;
   const top = Math.max(10, ...curves.players.flatMap((p) => p[metric]));
@@ -84,11 +79,9 @@ export function ScoreChart({
         {lines
           .slice()
           .reverse()
-          .map(({ p, side, dash }) => (
+          .map(({ p, color }) => (
             <span key={p.profileId} className="flex items-center gap-1.5">
-              <svg width="18" height="6" aria-hidden="true">
-                <line x1="0" x2="18" y1="3" y2="3" strokeWidth={p.profileId === viewer ? 3 : 2} strokeDasharray={dash} className={SIDE[side]} />
-              </svg>
+              <span className="inline-block size-2.5 rounded-full" style={{ background: color }} aria-hidden />
               <span className={p.profileId === viewer ? "font-medium text-foreground" : ""}>{p.name}</span>
             </span>
           ))}
@@ -123,15 +116,14 @@ export function ScoreChart({
               </text>
             </g>
           ))}
-          {lines.map(({ p, side, dash }) => (
+          {lines.map(({ p, color }) => (
             <path
               key={p.profileId}
               d={p[metric].map((v, i) => `${i ? "L" : "M"}${x(times[i]).toFixed(1)},${y(v).toFixed(1)}`).join("")}
               fill="none"
               strokeWidth={p.profileId === viewer ? 2.5 : 1.75}
-              strokeDasharray={dash}
               strokeLinejoin="round"
-              className={SIDE[side]}
+              stroke={color}
             />
           ))}
           {hover !== null && <line x1={x(times[hover])} x2={x(times[hover])} y1={PAD.t} y2={base} className="stroke-foreground" strokeWidth={1} />}
@@ -147,9 +139,9 @@ export function ScoreChart({
             {lines
               .slice()
               .sort((a, b) => (b.p[metric][hover] ?? 0) - (a.p[metric][hover] ?? 0))
-              .map(({ p, side }) => (
+              .map(({ p, color }) => (
                 <p key={p.profileId} className="flex items-center gap-1.5">
-                  <span className={`inline-block h-0.5 w-3 ${SIDE_FILL[side]}`} />
+                  <span className="inline-block size-2 rounded-full" style={{ background: color }} />
                   <strong className="tabular-nums">{fmt(p[metric][hover] ?? 0)}</strong> {p.name}
                 </p>
               ))}
