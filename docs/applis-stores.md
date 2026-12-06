@@ -17,3 +17,9 @@ Une seule base de code : le site. Les applis l'affichent, donc chaque déploieme
 - Android : PWABuilder donne un fichier `assetlinks.json` à publier dans `public/.well-known/` (empreinte de la clé de signature) pour enlever la barre d'adresse.
 - iPhone : Apple refuse souvent une appli qui n'est qu'un site (règle 4.2). Prévoir des fonctions natives (notifications, widgets) avant d'y aller.
 - Les stores demandent des captures d'écran, une politique de confidentialité et une adresse de contact.
+
+## Microsoft Store (en cours, 06/12)
+- Adresse du site à empaqueter : https://onediff.app (pas replay-lab-phi.vercel.app).
+- Page de confidentialité : https://onediff.app/confidentialite (contact : `src/core/contact.ts`, contact@onediff.app).
+- Captures d'écran : `public/app-screenshots/` (manifest) ; versions Store en 2732×1536 dans les fichiers du projet (`applis/microsoft-store/`).
+- Compte : individuel gratuit via storedeveloper.microsoft.com (Martin). Avec Package ID, Publisher ID et Publisher display name, PWABuilder (pwabuilder.com → onediff.app → Windows) génère le paquet MSIX à téléverser dans Partner Center.
