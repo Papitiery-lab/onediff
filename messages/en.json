@@ -1003,7 +1003,16 @@
     "proCta": "See their analysed games",
     "proUnknown": "aoe4world doesn't link this player to a game account yet: no ranked games to analyse for now.",
     "proBadge": "Pro player",
-    "proSheet": "See their esports profile"
+    "proSheet": "See their esports profile",
+    "matchDetail": "Match details",
+    "allMatches": "All matches",
+    "gamesTitle": "Games",
+    "noGamesYet": "This match's games haven't been played yet.",
+    "won": "win",
+    "noMatchDraft": "This match has no public draft: only the civilizations played are known.",
+    "bans": "Bans",
+    "picks": "Picks",
+    "bansHelp": "Bans: civilizations the player banned, or sniped from the opponent. Picks: civilizations taken in their draft. From aoe2cm.net."
   },
   "Aoe4MyAccounts": {
     "label": "Account",
