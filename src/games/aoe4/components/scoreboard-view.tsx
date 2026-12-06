@@ -4,6 +4,7 @@ import { SCORE_PARTS } from "@/games/aoe4/analysis/scoreboard";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { num, type Lang } from "@/i18n/format";
 import { cn } from "@/lib/utils";
+import { TitleEmblem } from "./title-emblem";
 
 const clock = (t: number | null) => (t === null ? "—" : `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`);
 
@@ -19,7 +20,7 @@ const PART_COLOR: Record<(typeof SCORE_PARTS)[number], string> = {
  * The end-of-game table: one block per team, the score split into its four parts, ages,
  * army and villagers, with the best value of each column marked.
  */
-export async function ScoreboardView({ rows, statuses, viewer }: { rows: ScoreRow[]; statuses: Map<number, EndStatus>; viewer: number }) {
+export async function ScoreboardView({ rows, statuses, viewer }: { rows: ScoreRow[]; statuses: Map<number, EndStatus[]>; viewer: number }) {
   const t = await getTranslations("GameAnalysis.board");
   const ts = await getTranslations("GameAnalysis.status");
   const lang = (await getLocale()) as Lang;
@@ -35,7 +36,9 @@ export async function ScoreboardView({ rows, statuses, viewer }: { rows: ScoreRo
     apm: Math.max(...rows.map((r) => r.apm)),
   };
   const mark = (on: boolean) => (on ? "font-semibold text-foreground" : "");
-  const statusText = (s: EndStatus) => ts(`${s.id}.detail`, { value: s.id === "pioneer" ? clock(s.value) : n(s.value) });
+  const detail = (s: EndStatus) => ts(`${s.id}.detail`, { value: s.id === "pioneer" || s.id === "scout" ? clock(s.value) : n(s.value) });
+  // The best of the game, a strong point (closest to the best), or plain support.
+  const statusText = (s: EndStatus) => (s.id === "support" ? detail(s) : ts(s.best ? "best" : "strong", { detail: detail(s) }));
 
   return (
     <div className="space-y-2">
@@ -78,11 +81,14 @@ export async function ScoreboardView({ rows, statuses, viewer }: { rows: ScoreRo
                       <td className="px-3 py-2.5">
                         <p className={cn("font-medium", r.profileId === viewer && "text-brand-text")}>{r.name}</p>
                         <p className="text-xs text-muted-foreground">{civLabel(r.civ, lang)}</p>
-                        {s && (
-                          <p className="mt-1 inline-flex items-center gap-1.5 rounded-md border border-border px-1.5 py-0.5 text-xs" title={statusText(s)}>
-                            <span className={s.id === "mvp" ? "font-semibold text-brand-text" : "font-medium"}>{ts(`${s.id}.label`)}</span>
-                            <span className="text-muted-foreground">{statusText(s)}</span>
-                          </p>
+                        {s && s.length > 0 && (
+                          <ul aria-label={ts("listLabel", { name: r.name })} className="-ml-1.5 mt-1 flex flex-wrap items-center">
+                            {s.map((x) => (
+                              <li key={x.id}>
+                                <TitleEmblem id={x.id} label={ts(`${x.id}.label`)} detail={statusText(x)} hollow={!x.best && x.id !== "mvp"} />
+                              </li>
+                            ))}
+                          </ul>
                         )}
                       </td>
                       <td className="w-56 px-3 py-2.5">

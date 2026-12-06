@@ -713,7 +713,7 @@
       "killed": "{n} tuées",
       "lost": "{n} perdues",
       "trained": "{n} produits",
-      "note": "Score, âges, unités et ressources du résumé aoe4world. En gras : le meilleur de la partie dans la colonne. Survole la barre de score pour le détail."
+      "note": "Score, âges, unités et ressources du résumé aoe4world. En gras : le meilleur de la partie dans la colonne. Survole la barre de score pour le détail. Les icônes sous chaque joueur sont ses titres : survole-les ou touche-les pour les lire (icône foncée = son point fort)."
     },
     "status": {
       "title": "Statut de fin de partie",
@@ -723,7 +723,7 @@
       },
       "general": {
         "label": "Le général",
-        "detail": "meilleur score militaire ({value})"
+        "detail": "score militaire de {value}"
       },
       "raider": {
         "label": "Le pillard",
@@ -739,11 +739,11 @@
       },
       "scholar": {
         "label": "Le savant",
-        "detail": "meilleur score technologique ({value})"
+        "detail": "score technologique de {value}"
       },
       "builder": {
         "label": "Le bâtisseur",
-        "detail": "meilleur score de société ({value})"
+        "detail": "score de société de {value}"
       },
       "wall": {
         "label": "Le rempart",
@@ -751,12 +751,35 @@
       },
       "pioneer": {
         "label": "Le pionnier",
-        "detail": "premier au Château, à {value}"
+        "detail": "au Château à {value}"
       },
       "support": {
         "label": "Le soutien",
         "detail": "{value} ressources récoltées pour l'équipe"
-      }
+      },
+      "scout": {
+        "label": "L'éclaireur",
+        "detail": "en Féodal à {value}"
+      },
+      "steady": {
+        "label": "Le régulier",
+        "detail": "production de villageois régulière ({value} manquants)"
+      },
+      "thrifty": {
+        "label": "L'économe",
+        "detail": "ressources dépensées (réserve pondérée {value})"
+      },
+      "defender": {
+        "label": "Le défenseur",
+        "detail": "tours, donjons et murs de pierre"
+      },
+      "survivor": {
+        "label": "L'increvable",
+        "detail": "{value} villageois perdus seulement"
+      },
+      "strong": "Point fort : {detail}",
+      "best": "Le meilleur de la partie : {detail}",
+      "listLabel": "Titres de {name}"
     },
     "chart": {
       "title": "Scores dans le temps",

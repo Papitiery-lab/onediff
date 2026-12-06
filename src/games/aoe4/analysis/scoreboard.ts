@@ -4,6 +4,8 @@ import { computeFacts } from "./aoe4";
 import type { CostOf } from "./economy";
 import { itemKey } from "./game";
 import { impactPoints, mvp } from "./mvp";
+import { playerDefenses } from "./defense";
+import { villagerTimeline } from "./villagers";
 
 /**
  * The end-of-game table (as on aoe4world, made easier to read), the curves behind it
@@ -119,51 +121,118 @@ export function scoreCurves(summary: GameSummary, costOf?: CostOf): ScoreCurves 
 
 /* ------------------------------------------------------------------ statuses */
 
-/** End-of-game statuses, one per player, every one of them a strength. */
-export const STATUSES = ["mvp", "general", "raider", "butcher", "steward", "scholar", "builder", "wall", "pioneer", "support"] as const;
+/**
+ * End-of-game titles, all strengths, and cumulative (Martin, 06/12): each one goes to the best
+ * player of the game on its measure, ties included, whoever already holds others. A player who is
+ * best at nothing gets the title where they come closest to the best (their strong point), so every
+ * player leaves with at least one title that they earned.
+ */
+export const STATUSES = [
+  "mvp",
+  "general",
+  "raider",
+  "butcher",
+  "steward",
+  "scholar",
+  "builder",
+  "wall",
+  "scout",
+  "pioneer",
+  "steady",
+  "thrifty",
+  "defender",
+  "survivor",
+  "support",
+] as const;
 export type StatusId = (typeof STATUSES)[number];
-export type EndStatus = { id: StatusId; value: number };
+/** best: the best of the game on this measure; false: the player's strong point, closest to the best. */
+export type EndStatus = { id: StatusId; value: number; best: boolean };
 
-export function endStatuses(summary: GameSummary): Map<number, EndStatus> {
+/** Under this length, a game says too little for the titles about steadiness and survival. */
+const LONG_ENOUGH = 12 * 60;
+
+type Measured = Exclude<StatusId, "mvp" | "support">;
+
+export function endStatuses(summary: GameSummary): Map<number, EndStatus[]> {
   const rows = scoreboard(summary);
-  const impact = new Map(impactPoints(summary).map((x) => [x.profileId, x]));
-  const out = new Map<number, EndStatus>();
+  const out = new Map<number, EndStatus[]>(rows.map((r) => [r.profileId, []]));
   if (rows.length < 2) return out;
+  const impact = new Map(impactPoints(summary).map((x) => [x.profileId, x]));
+  const players = new Map(summary.players.map((p) => [Number(p.profileId), p]));
+  const facts = new Map(summary.players.map((p) => [Number(p.profileId), computeFacts(p)]));
+  const long = summary.duration >= LONG_ENOUGH;
 
   const best = mvp(summary);
-  if (best) out.set(best.profileId, { id: "mvp", value: best.points });
+  if (best) out.get(best.profileId)?.push({ id: "mvp", value: best.points, best: true });
 
-  const firstCastle = Math.min(...rows.map((r) => r.castleAt ?? Infinity));
-  // What each status measures; higher is better. Shares of the game's best decide who gets which.
-  const measure: Record<Exclude<StatusId, "mvp" | "support">, (r: ScoreRow) => number> = {
-    general: (r) => r.scores.military,
-    raider: (r) => impact.get(r.profileId)?.villagersKilled ?? 0,
-    butcher: (r) => r.kills,
-    steward: (r) => r.gathered,
-    scholar: (r) => r.scores.technology,
-    builder: (r) => r.scores.society,
-    wall: (r) => (r.kills >= 10 && r.kills >= r.losses ? r.kills / Math.max(1, r.losses) : 0),
-    pioneer: (r) => (r.castleAt !== null && r.castleAt === firstCastle ? 1 : 0),
+  // What each title measures, higher is better; null when the player is not in the running.
+  // Measures where lower is better are negated, and the shown value is given back by `shown`.
+  const firstOf = (t: number | null) => (t === null ? null : -t);
+  const measure: Record<Measured, (r: ScoreRow) => number | null> = {
+    general: (r) => r.scores.military || null,
+    raider: (r) => impact.get(r.profileId)?.villagersKilled || null,
+    butcher: (r) => r.kills || null,
+    steward: (r) => r.gathered || null,
+    scholar: (r) => r.scores.technology || null,
+    builder: (r) => r.scores.society || null,
+    wall: (r) => (r.kills >= 10 && r.kills >= r.losses ? r.kills / Math.max(1, r.losses) : null),
+    scout: (r) => firstOf(r.feudalAt),
+    pioneer: (r) => firstOf(r.castleAt),
+    // Fewest villagers missing against town centers that never stop.
+    steady: (r) => {
+      const v = villagerTimeline(players.get(r.profileId)!, summary.duration);
+      return long && v.trained >= 20 ? -v.missing : null;
+    },
+    // Lowest bank, weighted by the phase of the game (bank.ts).
+    thrifty: (r) => {
+      const b = facts.get(r.profileId)?.averageBank;
+      return long && b !== null && b !== undefined ? -b : null;
+    },
+    // Towers and keeps, then stone walls.
+    defender: (r) => {
+      const d = playerDefenses(players.get(r.profileId)!).built;
+      const v = d.tower.length + 2 * d.keep.length + d.stone.length / 10;
+      return v >= 2 ? v : null;
+    },
+    // Fewest villagers lost in a long game.
+    survivor: (r) => (long ? -r.villagersLost : null),
   };
-  const kinds = Object.keys(measure) as (keyof typeof measure)[];
-  const top = Object.fromEntries(kinds.map((k) => [k, Math.max(0, ...rows.map(measure[k]))])) as Record<(typeof kinds)[number], number>;
+  const shown: Partial<Record<Measured, (v: number) => number>> = {
+    scout: (v) => -v,
+    pioneer: (v) => -v,
+    steady: (v) => -v,
+    thrifty: (v) => -v,
+    survivor: (v) => -v,
+  };
+  const value = (k: Measured, v: number) => Math.round((shown[k]?.(v) ?? v) * 10) / 10;
+  const kinds = Object.keys(measure) as Measured[];
+  const scores = new Map(kinds.map((k) => [k, rows.map((r) => ({ r, v: measure[k](r) })).filter((x): x is { r: ScoreRow; v: number } => x.v !== null)]));
 
-  const used = new Set<StatusId>(["mvp"]);
-  for (;;) {
-    let pick: { row: ScoreRow; kind: (typeof kinds)[number]; share: number } | null = null;
-    for (const row of rows) {
-      if (out.has(row.profileId)) continue;
-      for (const kind of kinds) {
-        if (used.has(kind) || top[kind] <= 0) continue;
-        const share = measure[kind](row) / top[kind];
-        if (share > 0 && (!pick || share > pick.share)) pick = { row, kind, share };
-      }
-    }
-    if (!pick) break;
-    used.add(pick.kind);
-    const value = pick.kind === "pioneer" ? (pick.row.castleAt ?? 0) : measure[pick.kind](pick.row);
-    out.set(pick.row.profileId, { id: pick.kind, value: Math.round(value * 10) / 10 });
+  for (const k of kinds) {
+    const list = scores.get(k)!;
+    if (list.length < 2) continue;
+    const top = Math.max(...list.map((x) => x.v));
+    // Nobody stands out when everyone is tied (all 0 villagers lost, for example).
+    if (list.every((x) => x.v === top)) continue;
+    for (const x of list) if (x.v === top) out.get(x.r.profileId)!.push({ id: k, value: value(k, x.v), best: true });
   }
-  for (const r of rows) if (!out.has(r.profileId)) out.set(r.profileId, { id: "support", value: r.gathered });
+
+  // Strong point for the others: the title where they come closest to the best (0 = the worst, 1 = the best).
+  for (const r of rows) {
+    if (out.get(r.profileId)!.length) continue;
+    let pick: { k: Measured; closeness: number; v: number } | null = null;
+    for (const k of kinds) {
+      const list = scores.get(k)!;
+      const me = list.find((x) => x.r === r);
+      if (!me || list.length < 2) continue;
+      const vs = list.map((x) => x.v);
+      const hi = Math.max(...vs);
+      const lo = Math.min(...vs);
+      if (hi === lo) continue;
+      const closeness = (me.v - lo) / (hi - lo);
+      if (!pick || closeness > pick.closeness) pick = { k, closeness, v: me.v };
+    }
+    out.get(r.profileId)!.push(pick ? { id: pick.k, value: value(pick.k, pick.v), best: false } : { id: "support", value: r.gathered, best: false });
+  }
   return out;
 }
