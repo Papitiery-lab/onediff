@@ -80,6 +80,116 @@
    "language": "en",
    "transcript": "sous-titres automatiques YouTube (noms de joueurs et d'unités parfois mal transcrits)",
    "patch": "patch précédant le 17.1"
+  },
+  {
+   "id": "kWEhsXcUAUI",
+   "url": "https://www.youtube.com/watch?v=kWEhsXcUAUI",
+   "title": "Defending The English Homeland vs Vikings on Cliffside in AOE4",
+   "channel": "BeastyqtGaming",
+   "durationSec": 2068,
+   "language": "en",
+   "transcript": "sous-titres automatiques YouTube (noms de joueurs et d'unités parfois mal transcrits)",
+   "patch": "fin 2026 (patch 17.x)"
+  },
+  {
+   "id": "VfccpMV7t6M",
+   "url": "https://www.youtube.com/watch?v=VfccpMV7t6M",
+   "title": "Is Jin Dynasty The Next OP Civ?",
+   "channel": "BeastyqtGaming",
+   "durationSec": 3051,
+   "language": "en",
+   "transcript": "sous-titres automatiques YouTube (noms de joueurs et d'unités parfois mal transcrits)",
+   "patch": "fin 2026 (patch 17.x)"
+  },
+  {
+   "id": "b2gRLKYqGTA",
+   "url": "https://www.youtube.com/watch?v=b2gRLKYqGTA",
+   "title": "Did We Just Figured Out How To Beat Anochad?",
+   "channel": "BeastyqtGaming",
+   "durationSec": 2860,
+   "language": "en",
+   "transcript": "sous-titres automatiques YouTube (noms de joueurs et d'unités parfois mal transcrits)",
+   "patch": "fin 2026 (patch 17.x)"
+  },
+  {
+   "id": "2lofRFHlDac",
+   "url": "https://www.youtube.com/watch?v=2lofRFHlDac",
+   "title": "How To Counter EVERY Civ In AoE4 | Valdy",
+   "channel": "Valdy",
+   "durationSec": 1618,
+   "language": "en",
+   "transcript": "sous-titres automatiques YouTube (noms d'unités parfois mal transcrits)",
+   "patch": "décembre 2026 (patch 17.x)"
+  },
+  {
+   "id": "MjwL5w5ZG6A",
+   "url": "https://www.youtube.com/watch?v=MjwL5w5ZG6A",
+   "title": "How to Play Rus Like a Pro - AOE4 Masterclass",
+   "channel": "BeastyqtSC2",
+   "durationSec": 7330,
+   "language": "en",
+   "transcript": "sous-titres automatiques YouTube (noms d'unités parfois mal transcrits ; « gremlins » = levée de milice rus)",
+   "patch": "fin 2026 (patch 17.x)"
+  },
+  {
+   "id": "Vk242D4FeCM",
+   "url": "https://www.youtube.com/watch?v=Vk242D4FeCM",
+   "title": "Mastering Rus – Pro Guide to Dominating in Age of Empires IV",
+   "channel": "BeastyqtSC2",
+   "durationSec": 11810,
+   "language": "en",
+   "transcript": "sous-titres automatiques YouTube (noms d'unités parfois mal transcrits ; « gremlins » = levée de milice rus)",
+   "patch": "saison précédente (avant le DLC de l'époque) : à prendre avec recul"
+  },
+  {
+   "id": "b4BfCqoyQuE",
+   "url": "https://www.youtube.com/watch?v=b4BfCqoyQuE",
+   "title": "How to Play French Like a Pro - AOE4 Masterclass",
+   "channel": "BeastyqtSC2",
+   "durationSec": 7551,
+   "language": "en",
+   "transcript": "sous-titres automatiques YouTube (noms d'unités parfois mal transcrits ; « gremlins » = levée de milice rus)",
+   "patch": "fin 2026 (patch 17.x)"
+  },
+  {
+   "id": "FSqzyFg17Ug",
+   "url": "https://www.youtube.com/watch?v=FSqzyFg17Ug",
+   "title": "How to Play English Like a Pro - AOE4 Masterclass",
+   "channel": "BeastyqtSC2",
+   "durationSec": 7790,
+   "language": "en",
+   "transcript": "sous-titres automatiques YouTube (noms d'unités parfois mal transcrits ; « gremlins » = levée de milice rus)",
+   "patch": "fin 2026 (patch 17.x)"
+  },
+  {
+   "id": "x2tEY_rK7sE",
+   "url": "https://www.youtube.com/watch?v=x2tEY_rK7sE",
+   "title": "How to Play Chinese Like a Pro - AOE4 Masterclass",
+   "channel": "BeastyqtSC2",
+   "durationSec": 7953,
+   "language": "en",
+   "transcript": "sous-titres automatiques YouTube (noms d'unités parfois mal transcrits ; « gremlins » = levée de milice rus)",
+   "patch": "fin 2026 (patch 17.x)"
+  },
+  {
+   "id": "UOHPB6LxNq4",
+   "url": "https://www.youtube.com/watch?v=UOHPB6LxNq4",
+   "title": "How to Play Abbasid Like a Pro - AOE4 Masterclass",
+   "channel": "BeastyqtSC2",
+   "durationSec": 7443,
+   "language": "en",
+   "transcript": "sous-titres automatiques YouTube (noms d'unités parfois mal transcrits ; « gremlins » = levée de milice rus)",
+   "patch": "fin 2026 (patch 17.x)"
+  },
+  {
+   "id": "d_FEca71_Xo",
+   "url": "https://www.youtube.com/watch?v=d_FEca71_Xo",
+   "title": "How to Play HRE Like a Pro - AOE4 Masterclass",
+   "channel": "BeastyqtSC2",
+   "durationSec": 8246,
+   "language": "en",
+   "transcript": "sous-titres automatiques YouTube (noms d'unités parfois mal transcrits ; « gremlins » = levée de milice rus)",
+   "patch": "fin 2026 (patch 17.x)"
   }
  ],
  "insights": [
@@ -10936,6 +11046,4606 @@
    "map": "Frigian Marshes",
    "fr": "Mongols contre Tughlaq : Kurultai et Keshiks améliorés battent les raider elephants pas encore déballés. Après ses dégâts, il fallait reculer et déballer.",
    "en": "Mongols vs Tughlaq: Kurultai with upgraded Keshiks beats raider elephants that aren't unpacked yet. After dealing damage, he should have backed off and unpacked."
+  },
+  {
+   "id": "kWEhsXcUAUI-001",
+   "video": "kWEhsXcUAUI",
+   "ts": "0:21",
+   "t": 21,
+   "link": "https://www.youtube.com/watch?v=kWEhsXcUAUI&t=21s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "civ",
+    "balance"
+   ],
+   "civs": [
+    "vikings"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Vikings selon Beasty : villageois gratuits, hommes d'armes impériaux qui tuent tout, archers à dégâts de zone, lanciers qui sortent des maisons. Le problème est le design, pas l'équilibrage.",
+   "en": "Vikings per Beasty: free villagers, Imperial men-at-arms that kill everything, area-damage archers, spearmen out of houses. The problem is the design, not the balance."
+  },
+  {
+   "id": "kWEhsXcUAUI-002",
+   "video": "kWEhsXcUAUI",
+   "ts": "3:20",
+   "t": 200,
+   "link": "https://www.youtube.com/watch?v=kWEhsXcUAUI&t=200s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "upgrades",
+    "balance"
+   ],
+   "civs": [
+    "house_of_lancaster"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Lancaster : Money Shot a été nerfée. Avant on la prenait dès 10 longbows ou yeomen, maintenant plutôt vers 30 ou 40.",
+   "en": "Lancaster: Money Shot got nerfed. You used to get it at 10 longbows or yeomen, now more around 30 or 40."
+  },
+  {
+   "id": "kWEhsXcUAUI-003",
+   "video": "kWEhsXcUAUI",
+   "ts": "33:36",
+   "t": 2016,
+   "link": "https://www.youtube.com/watch?v=kWEhsXcUAUI&t=2016s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "matchup",
+    "mindset"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [
+    "vikings"
+   ],
+   "map": "Cliffside",
+   "fr": "Anglais contre Vikings sur Cliffside : une victoire lente, par usure, pas en un seul combat.",
+   "en": "English vs Vikings on Cliffside: a slow win by attrition, not one decisive fight."
+  },
+  {
+   "id": "VfccpMV7t6M-001",
+   "video": "VfccpMV7t6M",
+   "ts": "7:08",
+   "t": 428,
+   "link": "https://www.youtube.com/watch?v=VfccpMV7t6M&t=428s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "micro",
+    "scouting"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Feinte : faire croire qu'on part d'un côté et aller au sanglier, parce que l'adversaire a envoyé ses unités ailleurs.",
+   "en": "Feint: pretend to head one way and go to the boar instead, because the opponent sent units elsewhere."
+  },
+  {
+   "id": "VfccpMV7t6M-002",
+   "video": "VfccpMV7t6M",
+   "ts": "13:05",
+   "t": 785,
+   "link": "https://www.youtube.com/watch?v=VfccpMV7t6M&t=785s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "civ"
+   ],
+   "civs": [
+    "jin_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Pour Beasty, Jin est « un meilleur Mongol » : mobilité et villageois montés. Son verdict : Jin S tier.",
+   "en": "To Beasty, Jin is \"a better Mongols\": mobility and mounted villagers. His verdict: Jin is S tier."
+  },
+  {
+   "id": "VfccpMV7t6M-003",
+   "video": "VfccpMV7t6M",
+   "ts": "26:57",
+   "t": 1617,
+   "link": "https://www.youtube.com/watch?v=VfccpMV7t6M&t=1617s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "civ"
+   ],
+   "civs": [
+    "jin_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Jin : ne pas oublier d'utiliser l'aptitude de la Flower Pagoda.",
+   "en": "Jin: don't forget to use the Flower Pagoda ability."
+  },
+  {
+   "id": "b2gRLKYqGTA-001",
+   "video": "b2gRLKYqGTA",
+   "ts": "3:18",
+   "t": 198,
+   "link": "https://www.youtube.com/watch?v=b2gRLKYqGTA&t=198s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "raid",
+    "matchup"
+   ],
+   "civs": [],
+   "vs": [
+    "house_of_lancaster"
+   ],
+   "map": null,
+   "fr": "Contre Lancaster, raider l'éco sert peu : les manoirs et bâtiments produisent tout.",
+   "en": "Against Lancaster, raiding the economy does little: manors and buildings produce everything."
+  },
+  {
+   "id": "b2gRLKYqGTA-002",
+   "video": "b2gRLKYqGTA",
+   "ts": "26:21",
+   "t": 1581,
+   "link": "https://www.youtube.com/watch?v=b2gRLKYqGTA&t=1581s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "draft",
+    "mindset"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Contre un joueur qui maîtrise à fond les matchups courants (Anatan), choisir des civs et matchups inhabituels : il s'y sent moins à l'aise.",
+   "en": "Against a player who masters the common matchups (Anatan), pick unusual civs and matchups: he's less comfortable there."
+  },
+  {
+   "id": "b2gRLKYqGTA-003",
+   "video": "b2gRLKYqGTA",
+   "ts": "29:24",
+   "t": 1764,
+   "link": "https://www.youtube.com/watch?v=b2gRLKYqGTA&t=1764s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "defense",
+    "mindset"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Si l'adversaire a une plongée signature, s'entraîner précisément à la défendre avant le match.",
+   "en": "If the opponent has a signature dive, practise defending exactly that before the match."
+  },
+  {
+   "id": "b2gRLKYqGTA-004",
+   "video": "b2gRLKYqGTA",
+   "ts": "40:54",
+   "t": 2454,
+   "link": "https://www.youtube.com/watch?v=b2gRLKYqGTA&t=2454s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "composition",
+    "economy"
+   ],
+   "civs": [
+    "golden_horde"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Horde d'or : arrêter archers et lanciers pour passer aux arbalétriers et lancer les fermes.",
+   "en": "Golden Horde: stop archers and spearmen, switch to crossbows and start farming."
+  },
+  {
+   "id": "b2gRLKYqGTA-005",
+   "video": "b2gRLKYqGTA",
+   "ts": "47:17",
+   "t": 2837,
+   "link": "https://www.youtube.com/watch?v=b2gRLKYqGTA&t=2837s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "mindset",
+    "matchup"
+   ],
+   "civs": [],
+   "vs": [
+    "golden_horde"
+   ],
+   "map": null,
+   "fr": "Contre la Horde d'or, ne pas mettre de pression est une erreur : elle prend l'avantage sur la durée.",
+   "en": "Against the Golden Horde, applying no pressure is a mistake: it outscales you."
+  },
+  {
+   "id": "2lofRFHlDac-001",
+   "video": "2lofRFHlDac",
+   "ts": "0:15",
+   "t": 15,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=15s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "raid"
+   ],
+   "civs": [],
+   "vs": [
+    "scots"
+   ],
+   "map": null,
+   "fr": "Contre les Écossais : les attaquer tôt (rush lanciers ou cavaliers en Féodal) pour tuer les Highland cattle et les empêcher d'aller sur les cerfs. Quand les Border Reavers sortent, avoir des archers prêts, puis un plan qui joue sur les forces de sa civ.",
+   "en": "Against Scots: hit them early (spear rush or Feudal horsemen) to snipe the Highland cattle and keep them off the deer. When Border Reavers come out, have archers ready, then a follow-up that plays to your civ's strengths."
+  },
+  {
+   "id": "2lofRFHlDac-002",
+   "video": "2lofRFHlDac",
+   "ts": "1:22",
+   "t": 82,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=82s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "timing",
+    "upgrades"
+   ],
+   "civs": [],
+   "vs": [
+    "vikings"
+   ],
+   "map": null,
+   "fr": "Contre les Vikings : leurs améliorations de forge prennent 4 à 5 minutes. À chaque âge, il y a une fenêtre où tes +2 d'attaque (vétéran, forge) font mal, surtout avec des archers : attaquer pendant ces améliorations.",
+   "en": "Against Vikings: their blacksmith upgrades take 4 to 5 minutes. Each age gives a window where your +2 attack (veteran, blacksmith) hurts, especially with archers: attack while they're still upgrading."
+  },
+  {
+   "id": "2lofRFHlDac-003",
+   "video": "2lofRFHlDac",
+   "ts": "2:20",
+   "t": 140,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=140s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "raid",
+    "economy"
+   ],
+   "civs": [],
+   "vs": [
+    "abbasid_dynasty"
+   ],
+   "map": null,
+   "fr": "Contre les Abbassides : rush lanciers sur la pierre pour forcer l'aile militaire et retarder le 2e TC. Sinon, leur refuser le bois : ils veulent des fermes tôt et ne peuvent plus faire d'armée en même temps. Refuser le bois marche contre toutes les civs en 2 TC.",
+   "en": "Against Abbasids: spear rush the stone to force the military wing and delay the second TC. Otherwise deny wood: they want early farms and can't also build an army. Denying wood works against every 2 TC civ."
+  },
+  {
+   "id": "2lofRFHlDac-004",
+   "video": "2lofRFHlDac",
+   "ts": "3:04",
+   "t": 184,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=184s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "timing"
+   ],
+   "civs": [],
+   "vs": [
+    "ayyubids"
+   ],
+   "map": null,
+   "fr": "Contre les Ayyoubides, qui aiment le Château rapide : attaquer leur or pour retarder le Château. S'ils y arrivent avec beaucoup de nourriture, rester en Féodal ; sinon attendre qu'ils en manquent, c'est là qu'on les tue ou qu'on passe Château.",
+   "en": "Against Ayyubids, who like fast Castle: attack their gold to delay Castle. If they get there with lots of food, stay Feudal; otherwise wait for them to run out, that's when you kill them or go Castle yourself."
+  },
+  {
+   "id": "2lofRFHlDac-005",
+   "video": "2lofRFHlDac",
+   "ts": "3:54",
+   "t": 234,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=234s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "composition",
+    "timing"
+   ],
+   "civs": [],
+   "vs": [
+    "byzantines"
+   ],
+   "map": null,
+   "fr": "Contre les Byzantins : lanciers, cavaliers, archers ; empêcher la 2e et la 3e oliveraie (baies). Quand ils passent aux fermes, all-in ou attaque de Château. Un Byzantin faible se rush simplement sur ses baies.",
+   "en": "Against Byzantines: spearmen, horsemen, archers; deny the second and third olive grove (berries). When they go to farms, all-in or Castle timing. A weak Byzantine just dies to a rush on his berries."
+  },
+  {
+   "id": "2lofRFHlDac-006",
+   "video": "2lofRFHlDac",
+   "ts": "5:08",
+   "t": 308,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=308s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "composition"
+   ],
+   "civs": [],
+   "vs": [
+    "macedonian_dynasty"
+   ],
+   "map": null,
+   "fr": "Contre les Macédoniens : leurs améliorations coûtent beaucoup d'argent et sont lentes, et ils investissent par type d'unité. Les forcer à changer de composition (ex. hommes d'armes en Féodal puis rien à jouer au Château) ; éviter un long Féodal face à leurs archers qui scalent.",
+   "en": "Against Macedonians: their upgrades are slow and silver-heavy, and they invest per unit type. Force them to switch compositions (e.g. Feudal men-at-arms, then nothing to play in Castle); avoid a long Feudal against their scaling archers."
+  },
+  {
+   "id": "2lofRFHlDac-007",
+   "video": "2lofRFHlDac",
+   "ts": "6:24",
+   "t": 384,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=384s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "timing"
+   ],
+   "civs": [],
+   "vs": [
+    "chinese"
+   ],
+   "map": null,
+   "fr": "Contre la Chine : lui refuser le sanglier ; si elle prend la dynastie Song tôt, monter d'âge. Le bon moment pour l'all-in est la transition vers les fermes (greniers), vers 18 à 24 minutes, très coûteuse pour elle.",
+   "en": "Against China: deny the boar; if they go Song dynasty early, age up. The all-in moment is the farm transition (granaries) around 18 to 24 minutes, very expensive for them."
+  },
+  {
+   "id": "2lofRFHlDac-008",
+   "video": "2lofRFHlDac",
+   "ts": "7:24",
+   "t": 444,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=444s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "mindset"
+   ],
+   "civs": [],
+   "vs": [
+    "jin_dynasty"
+   ],
+   "map": null,
+   "fr": "Contre Jin (raids, cavalerie) : ne pas jouer au chat et à la souris ni trop d'infanterie (sauf en 2 TC). Jouer sur les forces de sa civ, faire un bon Château et un boom, piquer sans subir leurs raids ni leurs défenseurs. Jin souffre sur les cartes fermées.",
+   "en": "Against Jin (raids, cavalry): don't play cat and mouse or too much infantry (unless on 2 TC). Lean on your civ's strengths, get a good Castle and boom, poke without eating their raids or defenders. Jin struggles on closed maps."
+  },
+  {
+   "id": "2lofRFHlDac-009",
+   "video": "2lofRFHlDac",
+   "ts": "8:36",
+   "t": 516,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=516s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "timing"
+   ],
+   "civs": [],
+   "vs": [
+    "zhu_xis_legacy"
+   ],
+   "map": null,
+   "fr": "Contre Zhu Xi (unités gratuites de la Yangyang Tower) : sortir vite du Féodal, où on ne gagne pas sur le papier. Raider puis passer Château ; les hommes d'armes avec armure à distance contrent la grosse poussée de Zhuge Nu.",
+   "en": "Against Zhu Xi (free units from the Yangyang Tower): get out of Feudal quickly, you can't win it on paper. Raid, then go Castle; men-at-arms with ranged armor counter the big Zhuge Nu push."
+  },
+  {
+   "id": "2lofRFHlDac-010",
+   "video": "2lofRFHlDac",
+   "ts": "9:29",
+   "t": 569,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=569s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "relics"
+   ],
+   "civs": [],
+   "vs": [
+    "delhi_sultanate"
+   ],
+   "map": null,
+   "fr": "Contre Delhi : leur refuser les sites sacrés (chacun ≈ 3 villageois d'or et des savants qui accélèrent les technos). Un Delhi qui sort du Féodal sans dégâts avec 10 savants gagne. Contre les éléphants : arbalétriers contre les éléphants de guerre, cavaliers contre les éléphants à tour.",
+   "en": "Against Delhi: deny their sacred sites (each ≈ 3 villagers' worth of gold plus scholars that speed up techs). A Delhi leaving Feudal undamaged with 10 scholars wins. Vs elephants: crossbows for war elephants, horsemen for tower elephants."
+  },
+  {
+   "id": "2lofRFHlDac-011",
+   "video": "2lofRFHlDac",
+   "ts": "10:21",
+   "t": 621,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=621s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "timing"
+   ],
+   "civs": [],
+   "vs": [
+    "tughlaq_dynasty"
+   ],
+   "map": null,
+   "fr": "Contre Tughlaq : ne pas aller en Impérial (éléphants soigneurs). Leur meilleure compo est archers + raider elephants (500 PV), tout en bois. Chevaliers contre raider elephants au Château, agression tôt ; un Tughlaq bloqué à 1 TC est en difficulté.",
+   "en": "Against Tughlaq: don't let it reach Imperial (healing elephants). Their best comp is archers plus raider elephants (500 HP), all wood. Knights vs raider elephants in Castle, early aggression; a Tughlaq stuck on 1 TC struggles."
+  },
+  {
+   "id": "2lofRFHlDac-012",
+   "video": "2lofRFHlDac",
+   "ts": "11:39",
+   "t": 699,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=699s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "raid"
+   ],
+   "civs": [],
+   "vs": [
+    "english"
+   ],
+   "map": null,
+   "fr": "Contre les Anglais : attention au rush Council Hall (longbows) : spammer des archers, plus rapides et plus nombreux, avec quelques cavaliers pour forcer les lanciers. Contre leur 2 TC : cavaliers et archers en Féodal, refuser les bois et la White Tower.",
+   "en": "Against English: watch for the Council Hall rush (longbows): spam archers, faster and more numerous, with a few horsemen to force spearmen. Against their 2 TC: Feudal horsemen and archers, deny woodlines and the White Tower."
+  },
+  {
+   "id": "2lofRFHlDac-013",
+   "video": "2lofRFHlDac",
+   "ts": "13:34",
+   "t": 814,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=814s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "timing"
+   ],
+   "civs": [],
+   "vs": [
+    "house_of_lancaster"
+   ],
+   "map": null,
+   "fr": "Contre Lancaster : monter d'âge assez vite pour ne pas mourir au spam d'hommes d'armes ; ne pas laisser l'Earl's Guard se multiplier (ses dagues tuent arbalétriers et villageois en groupe). 2 TC + Château rapide, ou all-in de Château avec siège.",
+   "en": "Against Lancaster: age up fast enough not to die to men-at-arms spam; don't let Earl's Guard pile up (their daggers one-shot crossbows and villagers in groups). 2 TC into fast Castle, or a Castle all-in with siege."
+  },
+  {
+   "id": "2lofRFHlDac-014",
+   "video": "2lofRFHlDac",
+   "ts": "14:43",
+   "t": 883,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=883s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "raid",
+    "composition"
+   ],
+   "civs": [],
+   "vs": [
+    "french"
+   ],
+   "map": null,
+   "fr": "Contre les Français : contrer leurs choix d'unités et ouvrir une écurie tôt pour raider or et cerfs. Les cavaliers sans éclaireur vont plus vite que les chevaliers ; 3 cavaliers tuent un villageois en deux coups, 6 en un. Puis lanciers, Château rapide, arbalétriers et chevaliers.",
+   "en": "Against French: counter their unit choices and open stable early to raid gold and deer. Horsemen without a scout in the group outrun knights; 3 horsemen two-shot a villager, 6 one-shot it. Then spearmen, quick Castle, crossbows and knights."
+  },
+  {
+   "id": "2lofRFHlDac-015",
+   "video": "2lofRFHlDac",
+   "ts": "16:11",
+   "t": 971,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=971s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "defense"
+   ],
+   "civs": [],
+   "vs": [
+    "french"
+   ],
+   "map": null,
+   "fr": "Contre la variante Jeanne d'Arc : ne pas chercher le combat, jouer défensif (TC, tours, murs, goulots), base serrée, puis arbalétriers (environ 14 pour tuer un chevalier de Château d'une volée). Raider leur or en Féodal.",
+   "en": "Against the Jeanne d'Arc variant: don't seek fights, play defensive (TCs, towers, walls, choke points), tight base, then crossbows (about 14 to one-shot a Castle knight). Raid their gold in Feudal."
+  },
+  {
+   "id": "2lofRFHlDac-016",
+   "video": "2lofRFHlDac",
+   "ts": "17:23",
+   "t": 1043,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=1043s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "raid"
+   ],
+   "civs": [],
+   "vs": [
+    "knights_templar"
+   ],
+   "map": null,
+   "fr": "Contre les Templiers (2 TC souvent sur les cerfs) : refus de ressources à l'âge sombre aux lanciers, refuser le bois, béliers sur le 2e TC. Tuer leurs pèlerins. En fin de partie leurs forteresses donnent trop d'or.",
+   "en": "Against Templars (2 TC often on deer): Dark Age resource denial with spearmen, deny wood, rams on the second TC. Kill their pilgrims. Late game their fortresses give too much gold."
+  },
+  {
+   "id": "2lofRFHlDac-017",
+   "video": "2lofRFHlDac",
+   "ts": "18:27",
+   "t": 1107,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=1107s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "timing"
+   ],
+   "civs": [],
+   "vs": [
+    "holy_roman_empire"
+   ],
+   "map": null,
+   "fr": "Contre le HRE : se méfier de leur bonne éco tôt. Contre les hommes d'armes du Burgrave, seuls les arbalétriers marchent : être au Château en même temps qu'eux. Leur refuser les reliques.",
+   "en": "Against HRE: beware their strong early economy. Against Burgrave men-at-arms only crossbows work: be in Castle at the same time. Deny them relics."
+  },
+  {
+   "id": "2lofRFHlDac-018",
+   "video": "2lofRFHlDac",
+   "ts": "19:01",
+   "t": 1141,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=1141s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "composition"
+   ],
+   "civs": [],
+   "vs": [
+    "order_of_the_dragon"
+   ],
+   "map": null,
+   "fr": "Contre l'Ordre du Dragon : jouer les contres directs (archers contre lanciers, arbalétriers contre hommes d'armes et chevaliers), jamais des contres « mous » comme chevaliers, hommes d'armes ou siège qui ne font que chatouiller leurs unités dorées.",
+   "en": "Against Order of the Dragon: play hard counters (archers vs spearmen, crossbows vs men-at-arms and knights), never soft counters like knights, men-at-arms or siege that only tickle their gilded units."
+  },
+  {
+   "id": "2lofRFHlDac-019",
+   "video": "2lofRFHlDac",
+   "ts": "19:47",
+   "t": 1187,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=1187s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "timing"
+   ],
+   "civs": [],
+   "vs": [
+    "japanese"
+   ],
+   "map": null,
+   "fr": "Contre le Japon : all-in sur leur or, il veut toujours le Château. En Féodal ses archers mettent longtemps à être bons, on trouve de bons échanges. Attention aux samouraïs à l'âge sombre.",
+   "en": "Against Japan: all-in their gold, they always want Castle. In Feudal their archers take a long time to get good, so you find good trades. Watch out for Dark Age samurai."
+  },
+  {
+   "id": "2lofRFHlDac-020",
+   "video": "2lofRFHlDac",
+   "ts": "20:13",
+   "t": 1213,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=1213s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "raid",
+    "timing"
+   ],
+   "civs": [],
+   "vs": [
+    "sengoku_daimyo"
+   ],
+   "map": null,
+   "fr": "Contre Sengoku : 3 ou 4 cavaliers pour chasser leurs yatai, puis all-in au Château. Ne pas jouer long : en Impérial (Sword Hunt Statue) ils deviennent très forts.",
+   "en": "Against Sengoku: 3 or 4 horsemen to hunt their yatai, then a Castle all-in. Don't play long: in Imperial (Sword Hunt Statue) they get very strong."
+  },
+  {
+   "id": "2lofRFHlDac-021",
+   "video": "2lofRFHlDac",
+   "ts": "20:57",
+   "t": 1257,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=1257s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "economy"
+   ],
+   "civs": [],
+   "vs": [
+    "malians"
+   ],
+   "map": null,
+   "fr": "Contre les Maliens : civ éco, choisir un plan. Une civ éco fait un 2 TC et les dépasse après 20-25 min sans dégâts ; une civ agressive (HRE, Vikings, Ottomans, Français) fait des dégâts tôt puis un timing de Château. Toujours refuser la 2e mine à puits ; une grosse armée bat la compo défensive donso/javelots en long Féodal.",
+   "en": "Against Malians: economic civ, pick a plan. An eco civ goes 2 TC and outscales after 20-25 min undamaged; an aggressive civ (HRE, Vikings, Ottomans, French) does early damage, then a Castle timing. Always deny the second pit mine; a big army beats the defensive donso/javelin comp in long Feudal."
+  },
+  {
+   "id": "2lofRFHlDac-022",
+   "video": "2lofRFHlDac",
+   "ts": "22:10",
+   "t": 1330,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=1330s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "defense"
+   ],
+   "civs": [],
+   "vs": [
+    "mongols"
+   ],
+   "map": null,
+   "fr": "Contre les Mongols (un villageois de moins au départ, peu de bonus éco) : bien défendre leur agression précoce (écurie, caserne, tours, commerce) puis jouer normalement, on finit par gagner. Éviter l'Impérial (Khaganate Palace, White Stupa).",
+   "en": "Against Mongols (one fewer villager at start, few eco bonuses): defend their early aggression well (stable, barracks, towers, trade), then play normally and you'll win. Avoid Imperial (Khaganate Palace, White Stupa)."
+  },
+  {
+   "id": "2lofRFHlDac-023",
+   "video": "2lofRFHlDac",
+   "ts": "23:12",
+   "t": 1392,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=1392s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "raid"
+   ],
+   "civs": [],
+   "vs": [
+    "golden_horde"
+   ],
+   "map": null,
+   "fr": "Contre la Horde d'or : ne pas aller en fin de partie (production en triple lot, canonniers, cavaliers bien armurés). Leur refuser la pierre et frapper leurs ovoo et leurs cerfs pour limiter la nourriture du Féodal.",
+   "en": "Against the Golden Horde: don't go late (triple-batch production, handcannons, well-armored horsemen). Deny stone and hit their ovoo and deer to limit their Feudal food."
+  },
+  {
+   "id": "2lofRFHlDac-024",
+   "video": "2lofRFHlDac",
+   "ts": "23:50",
+   "t": 1430,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=1430s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "raid"
+   ],
+   "civs": [],
+   "vs": [
+    "ottomans"
+   ],
+   "map": null,
+   "fr": "Contre les Ottomans (A ou B tier sur terre) : ils mettent longtemps à s'installer avec les écoles militaires. Frapper les écoles et tuer les guérisseurs en Féodal, ou passer Château rapidement sans subir de dégâts.",
+   "en": "Against Ottomans (A or B tier on land): they take long to set up with military schools. Hit the schools and snipe healers in Feudal, or go Castle quickly without taking damage."
+  },
+  {
+   "id": "2lofRFHlDac-025",
+   "video": "2lofRFHlDac",
+   "ts": "24:36",
+   "t": 1476,
+   "link": "https://www.youtube.com/watch?v=2lofRFHlDac&t=1476s",
+   "who": "Valdy",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "timing"
+   ],
+   "civs": [],
+   "vs": [
+    "rus"
+   ],
+   "map": null,
+   "fr": "Contre les Rus (très flexibles) : identifier leur stratégie puis la contrer. Gare au pic vers 14 min : militia hosts, handers et moines guerriers de l'Abbaye de la Trinité. Tuer les moines guerriers ; lanciers à l'âge sombre sur les cabanes de chasse et la pierre pour empêcher le 2e TC.",
+   "en": "Against Rus (very flexible): read their strategy, then counter it. Beware the spike around 14 minutes: militia, handers and Abbey of the Trinity warrior monks. Snipe the warrior monks; Dark Age spearmen on hunting cabins and stone to stop the second TC."
+  },
+  {
+   "id": "MjwL5w5ZG6A-001",
+   "video": "MjwL5w5ZG6A",
+   "ts": "0:26",
+   "t": 26,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=26s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "map",
+    "civ"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Rus : très bon sur les cartes ouvertes avec beaucoup de cerfs ; pas sur l'eau, et faible sur les hybrides avec poissons de rivage (Himeyama fait exception). Civ polyvalente : 2 TC avec Kremlin, Château rapide ou pro scouts.",
+   "en": "Rus: very strong on open maps with lots of deer; not on water, and weak on hybrids with shore fish (Himeyama is the exception). Versatile: 2 TC with Kremlin, fast Castle or pro scouts."
+  },
+  {
+   "id": "MjwL5w5ZG6A-002",
+   "video": "MjwL5w5ZG6A",
+   "ts": "2:56",
+   "t": 176,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=176s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "scouting",
+    "economy"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Rus : la récolte des moutons est clé. Repérer l'éclaireur adverse et quadriller avec plusieurs éclaireurs pour prendre la majorité des moutons de la carte.",
+   "en": "Rus: sheep gathering is key. Spot the enemy scout and sweep with several scouts to grab most of the map's sheep."
+  },
+  {
+   "id": "MjwL5w5ZG6A-003",
+   "video": "MjwL5w5ZG6A",
+   "ts": "3:35",
+   "t": 215,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=215s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "landmark",
+    "placement"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Kremlin : idéalement sur un pack de cerfs au bord d'un bois. Le poser loin mais sur le sanglier et les cerfs donne un départ plus lent mais un revenu élevé et sûr ; le Kremlin peut tuer le sanglier.",
+   "en": "Kremlin: ideally on a deer pack next to a woodline. Placing it far but on boar and deer means a slower start but high, safe income; the Kremlin can kill the boar."
+  },
+  {
+   "id": "MjwL5w5ZG6A-004",
+   "video": "MjwL5w5ZG6A",
+   "ts": "6:29",
+   "t": 389,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=389s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "upgrades",
+    "economy"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Rus sur cerfs et sanglier : prendre Survival Techniques même en Château rapide.",
+   "en": "Rus on deer and boar: get Survival Techniques even when rushing Castle."
+  },
+  {
+   "id": "MjwL5w5ZG6A-005",
+   "video": "MjwL5w5ZG6A",
+   "ts": "7:38",
+   "t": 458,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=458s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "raid"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Brûler un bâtiment avec ses éclaireurs semble anodin mais est très pénible pour l'adversaire, qui doit réparer et y prêter attention. À faire dès que les éclaireurs n'ont rien d'autre à faire.",
+   "en": "Torching a building with your scouts looks minor but is very annoying for the opponent, who must repair and pay attention. Do it whenever your scouts have nothing better to do."
+  },
+  {
+   "id": "MjwL5w5ZG6A-006",
+   "video": "MjwL5w5ZG6A",
+   "ts": "8:25",
+   "t": 505,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=505s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "landmark",
+    "relics"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [
+    "order_of_the_dragon"
+   ],
+   "map": null,
+   "fr": "Rus contre l'Ordre du Dragon (cathédrale, reliques) : Château rapide 1 TC avec l'Abbaye de la Trinité pour prendre les reliques vite ; les moines guerriers donnent dégâts et armure aux archers à cheval. Sortir la milice dès l'âge atteint pour contester les reliques.",
+   "en": "Rus vs Order of the Dragon (cathedral, relics): 1 TC fast Castle with the Abbey of the Trinity to grab relics fast; warrior monks give damage and armor to horse archers. Pop militia as soon as you age up to contest relics."
+  },
+  {
+   "id": "MjwL5w5ZG6A-007",
+   "video": "MjwL5w5ZG6A",
+   "ts": "11:41",
+   "t": 701,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=701s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "relics",
+    "mindset"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Pas besoin de prendre les reliques soi-même tant qu'on tue les moines adverses : une relique au sol ne rapporte rien à personne.",
+   "en": "You don't need to pick relics up yourself as long as you kill the enemy monks: a relic on the ground pays nobody."
+  },
+  {
+   "id": "MjwL5w5ZG6A-008",
+   "video": "MjwL5w5ZG6A",
+   "ts": "13:57",
+   "t": 837,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=837s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "composition"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Rus archers à cheval : continuer à produire des moines guerriers, ils ont beaucoup de PV, tankent et buffent l'armée.",
+   "en": "Rus horse archers: keep producing warrior monks, they have lots of HP, tank and buff the army."
+  },
+  {
+   "id": "MjwL5w5ZG6A-009",
+   "video": "MjwL5w5ZG6A",
+   "ts": "15:12",
+   "t": 912,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=912s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "scouting",
+    "timing"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Des tours springald partout et presque pas d'unités = Impérial rapide adverse. Préparer des trébuchets et attaquer : chaque seconde de retard sur son passage d'âge tue de la production ; le forcer à annuler.",
+   "en": "Springald towers everywhere and barely any units = enemy fast Imperial. Prepare trebuchets and attack: every second you delay his age-up kills production; force him to cancel."
+  },
+  {
+   "id": "MjwL5w5ZG6A-010",
+   "video": "MjwL5w5ZG6A",
+   "ts": "19:08",
+   "t": 1148,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=1148s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "siege",
+    "micro"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Contre la réparation d'urgence : dès qu'elle est activée, frapper un autre bâtiment ; tuer le TC l'empêche ensuite. Ne pas hésiter à faire 5 trébuchets plutôt que d'attendre la fin du cooldown.",
+   "en": "Against emergency repair: as soon as it's activated, hit another building; killing the TC prevents it afterwards. Don't hesitate to build 5 trebuchets rather than wait out the cooldown."
+  },
+  {
+   "id": "MjwL5w5ZG6A-011",
+   "video": "MjwL5w5ZG6A",
+   "ts": "21:28",
+   "t": 1288,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=1288s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "matchup",
+    "build"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [
+    "ayyubids"
+   ],
+   "map": null,
+   "fr": "Rus contre Ayyoubides (pire matchup : chameliers contre archers à cheval et chevaliers) : 2 TC avec Kremlin près de l'or, puis lanciers, hommes d'armes, arbalétriers ; High Trade House plutôt que l'Abbaye (ils prendront les reliques). Vaut aussi contre toute civ à chameaux, les Anglais ou les Byzantins.",
+   "en": "Rus vs Ayyubids (worst matchup: camels beat horse archers and knights): 2 TC with a Kremlin near gold, then spearmen, men-at-arms, crossbows; High Trade House rather than the Abbey (they'll take the relics). Also works vs any camel civ, English or Byzantines."
+  },
+  {
+   "id": "MjwL5w5ZG6A-012",
+   "video": "MjwL5w5ZG6A",
+   "ts": "24:45",
+   "t": 1485,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=1485s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "economy"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Si l'adversaire disperse tes cerfs, les tuer d'avance à l'endroit voulu (les pros le font).",
+   "en": "If your opponent keeps scattering your deer, pre-kill them where you want them (pros do this)."
+  },
+  {
+   "id": "MjwL5w5ZG6A-013",
+   "video": "MjwL5w5ZG6A",
+   "ts": "28:51",
+   "t": 1731,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=1731s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "defense",
+    "economy"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Murer avec le moins de villageois possible : en mettre 10 coûte trop de temps de récolte.",
+   "en": "Wall with as few villagers as possible: using 10 costs too much gathering time."
+  },
+  {
+   "id": "MjwL5w5ZG6A-014",
+   "video": "MjwL5w5ZG6A",
+   "ts": "31:23",
+   "t": 1883,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=1883s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "placement"
+   ],
+   "civs": [],
+   "vs": [
+    "malians"
+   ],
+   "map": null,
+   "fr": "Contre les Maliens, mettre ses bâtiments de production un peu en arrière : les Mansa Musofadi brûlent les bâtiments.",
+   "en": "Against Malians, put production buildings further back: Mansa Musofadi torch buildings."
+  },
+  {
+   "id": "MjwL5w5ZG6A-015",
+   "video": "MjwL5w5ZG6A",
+   "ts": "33:42",
+   "t": 2022,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=2022s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "raid",
+    "micro"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Attaquer plusieurs points en même temps fait prendre de mauvais échanges partout à l'adversaire, qui ne suit pas.",
+   "en": "Attacking several points at once makes the opponent take bad trades everywhere because he can't keep up."
+  },
+  {
+   "id": "MjwL5w5ZG6A-016",
+   "video": "MjwL5w5ZG6A",
+   "ts": "35:48",
+   "t": 2148,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=2148s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "composition"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [
+    "ayyubids"
+   ],
+   "map": null,
+   "fr": "Face à beaucoup d'archers, passer aux hommes d'armes avec quelques lanciers ; l'armure à distance +2 et le buff des moines guerriers font toute la différence. Combattre pendant que la milice est active et pleine de PV.",
+   "en": "Against lots of archers, switch to men-at-arms with some spearmen; +2 ranged armor and the warrior monk buff make all the difference. Fight while the militia is active and at full HP."
+  },
+  {
+   "id": "MjwL5w5ZG6A-017",
+   "video": "MjwL5w5ZG6A",
+   "ts": "40:21",
+   "t": 2421,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=2421s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "relics",
+    "defense"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Contre une victoire par sites sacrés, décapturer un site pendant qu'on occupe l'adversaire ailleurs retire sa condition de victoire.",
+   "en": "Against a sacred site victory, decapturing a site while keeping the opponent busy elsewhere removes his win condition."
+  },
+  {
+   "id": "MjwL5w5ZG6A-018",
+   "video": "MjwL5w5ZG6A",
+   "ts": "43:47",
+   "t": 2627,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=2627s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "scouting"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Les joueurs regroupent leur armée près de leurs fermes : le point de ralliement adverse trahit où est sa nourriture.",
+   "en": "Players rally their army near their farms: the enemy rally point betrays where his food is."
+  },
+  {
+   "id": "MjwL5w5ZG6A-019",
+   "video": "MjwL5w5ZG6A",
+   "ts": "47:07",
+   "t": 2827,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=2827s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "matchup"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [
+    "order_of_the_dragon"
+   ],
+   "map": null,
+   "fr": "Contre un adversaire en 2 TC, le Rus peut faire Château rapide avec Abbaye, éco de nourriture déjà forte grâce au Kremlin, puis archers à cheval très mobiles qui coupent les renforts et tuent les béliers isolés.",
+   "en": "Against a 2 TC opponent, Rus can fast Castle with the Abbey, food eco already strong thanks to the Kremlin, then very mobile horse archers that cut off reinforcements and snipe lone rams."
+  },
+  {
+   "id": "MjwL5w5ZG6A-020",
+   "video": "MjwL5w5ZG6A",
+   "ts": "56:25",
+   "t": 3385,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=3385s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "upgrades"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Archers à cheval : si l'adversaire passe Impérial, ses archers gagnent de l'armure, il faut changer de composition.",
+   "en": "Horse archers: if the opponent reaches Imperial his archers gain armor, so you must switch composition."
+  },
+  {
+   "id": "MjwL5w5ZG6A-021",
+   "video": "MjwL5w5ZG6A",
+   "ts": "1:00:21",
+   "t": 3621,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=3621s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "matchup",
+    "composition"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [
+    "house_of_lancaster"
+   ],
+   "map": null,
+   "fr": "Rus contre Lancaster : Kremlin puis Château rapide (gagnant-gagnant : il casse un all-in et laisse le 2 TC adverse) ; chevaliers plutôt qu'archers à cheval à cause des yeomen et du château de Lancaster.",
+   "en": "Rus vs Lancaster: Kremlin into fast Castle (win-win: it breaks an all-in and lets him 2 TC); knights rather than horse archers because of yeomen and Lancaster Castle."
+  },
+  {
+   "id": "MjwL5w5ZG6A-022",
+   "video": "MjwL5w5ZG6A",
+   "ts": "1:07:41",
+   "t": 4061,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=4061s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "landmark"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Abbaye de la Trinité ou High Trade House : souvent une préférence. L'Abbaye donne des moines guerriers moins chers tout de suite ; la High Trade House rapporte plus (primes niveau 3) mais coûte un monastère de plus et ralentit le tempo.",
+   "en": "Abbey of the Trinity or High Trade House: often a preference. The Abbey gives cheaper warrior monks right away; the High Trade House pays more (level 3 bounty) but costs an extra monastery and slows the tempo."
+  },
+  {
+   "id": "MjwL5w5ZG6A-023",
+   "video": "MjwL5w5ZG6A",
+   "ts": "1:11:41",
+   "t": 4301,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=4301s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "composition",
+    "mindset"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Si tes chevaliers sont meilleurs que ceux d'en face, continue les chevaliers : c'est à l'adversaire de changer en premier.",
+   "en": "If your knights are better than the enemy's, keep making knights: he's the one who has to switch first."
+  },
+  {
+   "id": "MjwL5w5ZG6A-024",
+   "video": "MjwL5w5ZG6A",
+   "ts": "1:14:36",
+   "t": 4476,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=4476s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "raid",
+    "upgrades"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Adversaire sans brouette et éco à découvert : un passage de chevaliers peut tuer assez de villageois pour gagner, même contre un 2 TC.",
+   "en": "Opponent without wheelbarrow and an exposed economy: one knight drive-by can kill enough villagers to win, even against 2 TC."
+  },
+  {
+   "id": "MjwL5w5ZG6A-025",
+   "video": "MjwL5w5ZG6A",
+   "ts": "1:19:43",
+   "t": 4783,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=4783s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "water",
+    "build"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Rus sur l'eau : les bateaux de pêche déposent n'importe où ; astuce du navire de transport (100 bois) transformé en bateau de pêche (175 au total mais sorti plus tôt, sans population). Golden Gate pour acheter l'or au marché. Contre l'âge rapide « cheese » des Ayyoubides, monter vite aussi.",
+   "en": "Rus on water: fishing boats drop off anywhere; transport ship trick (100 wood) converted into a fishing ship (175 total but out sooner, no pop). Golden Gate to buy gold at the market. Against the Ayyubid cheese fast age-up, age up fast too."
+  },
+  {
+   "id": "MjwL5w5ZG6A-026",
+   "video": "MjwL5w5ZG6A",
+   "ts": "1:35:06",
+   "t": 5706,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=5706s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "water",
+    "civ"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Pourquoi le Rus est mauvais sur l'eau : ses navires sont énormes, les brûlots (qui explosent depuis le centre) touchent mal et se font esquiver facilement.",
+   "en": "Why Rus is bad on water: its ships are huge, so demo ships (which explode from the centre) connect poorly and are easy to dodge."
+  },
+  {
+   "id": "MjwL5w5ZG6A-027",
+   "video": "MjwL5w5ZG6A",
+   "ts": "1:36:01",
+   "t": 5761,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=5761s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "raid"
+   ],
+   "civs": [
+    "japanese"
+   ],
+   "vs": [
+    "rus"
+   ],
+   "map": null,
+   "fr": "Le Japon ouvre parfois caserne (moins chère) pour brûler les cabanes de chasse rus : éclaireur tôt et poser les cabanes plus à l'abri si c'est le cas.",
+   "en": "Japan sometimes opens barracks (cheaper) to torch Rus hunting cabins: scout early and place cabins safer if so."
+  },
+  {
+   "id": "MjwL5w5ZG6A-028",
+   "video": "MjwL5w5ZG6A",
+   "ts": "1:46:03",
+   "t": 6363,
+   "link": "https://www.youtube.com/watch?v=MjwL5w5ZG6A&t=6363s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "landmark",
+    "counter"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [
+    "japanese"
+   ],
+   "map": null,
+   "fr": "Contre un Château rapide japonais : Abbaye et archers à cheval en masse ; tuer l'éclaireur, le samouraï monté sans lui est très gêné. Contre les yumi, ne pas engager avant l'armure à distance +2 ; les moines guerriers (100 or) portent le combat.",
+   "en": "Against a Japanese fast Castle: Abbey and mass horse archers; kill the scout, mounted samurai are crippled without it. Against yumi, don't engage before +2 ranged armor; warrior monks (100 gold) carry the fight."
+  },
+  {
+   "id": "Vk242D4FeCM-001",
+   "video": "Vk242D4FeCM",
+   "ts": "1:26",
+   "t": 86,
+   "link": "https://www.youtube.com/watch?v=Vk242D4FeCM&t=86s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "scouting",
+    "build"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Rus : 2 éclaireurs si on ne fait pas de pro scouts (dont un de la cabane de chasse), 2 ou 3 si on en fait. Passer devant l'éclaireur adverse permet de prendre les moutons sous son nez.",
+   "en": "Rus: 2 scouts if you're not pro scouting (one from the hunting cabin), 2 or 3 if you are. Getting ahead of the enemy scout lets you steal sheep in front of him."
+  },
+  {
+   "id": "Vk242D4FeCM-002",
+   "video": "Vk242D4FeCM",
+   "ts": "2:45",
+   "t": 165,
+   "link": "https://www.youtube.com/watch?v=Vk242D4FeCM&t=165s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "placement",
+    "defense"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Contre une ouverture caserne, poser une cabane de chasse à l'abri et une plus loin ; le fort en bois se met du côté ouvert pour la vision.",
+   "en": "Against a barracks opening, put one hunting cabin safe and one further out; the wooden fortress goes on the open side for vision."
+  },
+  {
+   "id": "Vk242D4FeCM-003",
+   "video": "Vk242D4FeCM",
+   "ts": "8:01",
+   "t": 481,
+   "link": "https://www.youtube.com/watch?v=Vk242D4FeCM&t=481s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "scouting"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Si le nombre d'unités adverses cesse de monter, il prépare probablement son passage d'âge.",
+   "en": "If the enemy unit count suddenly stops growing, he's probably saving to age up."
+  },
+  {
+   "id": "Vk242D4FeCM-004",
+   "video": "Vk242D4FeCM",
+   "ts": "14:04",
+   "t": 844,
+   "link": "https://www.youtube.com/watch?v=Vk242D4FeCM&t=844s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "matchup",
+    "composition"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [
+    "japanese"
+   ],
+   "map": null,
+   "fr": "Le Japon est une des meilleures civs contre le Rus. En retard, jouer la mobilité (archers à cheval contre yumi), raider la nourriture et prendre des risques calculés ; le tempo est ce qui fait le Rus.",
+   "en": "Japan is one of the best civs against Rus. When behind, play mobility (horse archers vs yumi), raid food and take calculated risks; tempo is what Rus is about."
+  },
+  {
+   "id": "Vk242D4FeCM-005",
+   "video": "Vk242D4FeCM",
+   "ts": "18:43",
+   "t": 1123,
+   "link": "https://www.youtube.com/watch?v=Vk242D4FeCM&t=1123s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "micro"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Mettre ses archers à cheval au contact quand le moine guerrier frappe pour qu'ils reçoivent son bonus.",
+   "en": "Put your horse archers in melee range when the warrior monk attacks so they get its buff."
+  },
+  {
+   "id": "Vk242D4FeCM-006",
+   "video": "Vk242D4FeCM",
+   "ts": "27:10",
+   "t": 1630,
+   "link": "https://www.youtube.com/watch?v=Vk242D4FeCM&t=1630s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "composition",
+    "economy"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Avec une bonne éco, changer de composition selon ce que l'adversaire a perdu (chevaliers quand ses onna-musha sont morts, puis archers à cheval) ; une armée « trash » sans or se contre en tenant ses mines d'or.",
+   "en": "With a good economy, switch compositions based on what the opponent just lost (knights once his onna-musha are dead, then horse archers); a gold-free trash army is countered by holding his gold."
+  },
+  {
+   "id": "Vk242D4FeCM-007",
+   "video": "Vk242D4FeCM",
+   "ts": "36:02",
+   "t": 2162,
+   "link": "https://www.youtube.com/watch?v=Vk242D4FeCM&t=2162s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "economy"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "En Impérial, si on a perdu beaucoup de villageois, construire un TC de plus pour rattraper.",
+   "en": "In Imperial, if you've lost a lot of villagers, build another TC to catch up."
+  },
+  {
+   "id": "Vk242D4FeCM-008",
+   "video": "Vk242D4FeCM",
+   "ts": "38:35",
+   "t": 2315,
+   "link": "https://www.youtube.com/watch?v=Vk242D4FeCM&t=2315s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "composition"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [
+    "japanese",
+    "holy_roman_empire"
+   ],
+   "map": null,
+   "fr": "Rus en Impérial : les streltsy et les mangonneaux (sans temps d'installation après l'amélioration) écrasent les civs qui spamment la mêlée (Japon, HRE). Ne pas les faire kiter : immobiles, ils gagnent de la vitesse d'attaque. Cavaliers + streltsy, moins chers en or que chevaliers + archers.",
+   "en": "Rus in Imperial: streltsy and mangonels (no setup time after the upgrade) shred melee-spam civs (Japan, HRE). Don't kite them: standing still they gain attack speed. Horsemen + streltsy, cheaper in gold than knights + archers."
+  },
+  {
+   "id": "Vk242D4FeCM-009",
+   "video": "Vk242D4FeCM",
+   "ts": "59:29",
+   "t": 3569,
+   "link": "https://www.youtube.com/watch?v=Vk242D4FeCM&t=3569s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "mindset"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Pro scouts : ne pas perdre ses éclaireurs, on peut reprendre plus tard. Le Château rapide sans unités n'a marché que grâce à beaucoup de moutons ; à niveau égal, faire des unités même en pro scouts.",
+   "en": "Pro scouts: don't lose your scouts, you can resume later. Zero-unit fast Castle only worked thanks to lots of sheep; at equal skill, make units even when pro scouting."
+  },
+  {
+   "id": "Vk242D4FeCM-010",
+   "video": "Vk242D4FeCM",
+   "ts": "1:16:58",
+   "t": 4618,
+   "link": "https://www.youtube.com/watch?v=Vk242D4FeCM&t=4618s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "landmark"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Deux façons de faire le 2e TC rus : Golden Gate (achat de pierre au marché) ou Kremlin. Monter avec 2 villageois en build 2 TC (avec toutes les civs) ; miner la pierre tôt pour ne pas se la faire refuser par un chevalier.",
+   "en": "Two ways to get the Rus second TC: Golden Gate (buy stone at the market) or Kremlin. Age up with 2 villagers on 2 TC builds (any civ); mine stone early so a knight can't deny it."
+  },
+  {
+   "id": "Vk242D4FeCM-011",
+   "video": "Vk242D4FeCM",
+   "ts": "1:22:04",
+   "t": 4924,
+   "link": "https://www.youtube.com/watch?v=Vk242D4FeCM&t=4924s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "timing"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [
+    "french"
+   ],
+   "map": null,
+   "fr": "Contre pro scouts + 2 TC tardif : deux casernes, lanciers en masse pour gêner, puis Château très rapide pour prendre toutes les reliques. Un 2e TC tardif laisse l'adversaire arriver au Château avant toi.",
+   "en": "Against pro scouts into a late second TC: two barracks, mass spearmen to harass, then a very fast Castle to grab all relics. A late second TC lets the opponent reach Castle before you."
+  },
+  {
+   "id": "Vk242D4FeCM-012",
+   "video": "Vk242D4FeCM",
+   "ts": "1:28:48",
+   "t": 5328,
+   "link": "https://www.youtube.com/watch?v=Vk242D4FeCM&t=5328s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "map",
+    "economy"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Sur Hill and Dale, l'or s'épuise : l'adversaire devra sortir sur la carte ouverte, c'est le timing à jouer. Prendre de la pierre pour sécuriser une grosse mine ; dépenser son or avec prudence.",
+   "en": "On Hill and Dale gold runs out: the opponent will have to come out onto the open map, that's the timing. Get stone to secure a big gold vein; spend gold carefully."
+  },
+  {
+   "id": "Vk242D4FeCM-013",
+   "video": "Vk242D4FeCM",
+   "ts": "1:36:59",
+   "t": 5819,
+   "link": "https://www.youtube.com/watch?v=Vk242D4FeCM&t=5819s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "civ"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [
+    "french"
+   ],
+   "map": null,
+   "fr": "Chevaliers rus meilleurs que les chevaliers français, au moins au Château. L'astuce de soigner la milice à 1 PV pour stopper sa perte de PV a été corrigée.",
+   "en": "Rus knights beat French knights, at least in Castle. The trick of healing militia at 1 HP to stop its HP decay has been fixed."
+  },
+  {
+   "id": "Vk242D4FeCM-014",
+   "video": "Vk242D4FeCM",
+   "ts": "1:40:13",
+   "t": 6013,
+   "link": "https://www.youtube.com/watch?v=Vk242D4FeCM&t=6013s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "matchup",
+    "counter"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [
+    "ayyubids"
+   ],
+   "map": null,
+   "fr": "Ayyoubides : pire matchup du Rus. Desert raiders et derviches refusent les pro scouts, puis battent archers à cheval et chevaliers. Pour gêner les pro scouts : archers (ou cavaliers s'il n'y a qu'un ou deux raiders), pas de lanciers qui se font kiter.",
+   "en": "Ayyubids: Rus's worst matchup. Desert raiders and dervishes deny pro scouts, then beat horse archers and knights. To keep pro scouting: archers (or horsemen if only one or two raiders), not spearmen that get kited."
+  },
+  {
+   "id": "Vk242D4FeCM-015",
+   "video": "Vk242D4FeCM",
+   "ts": "2:17:13",
+   "t": 8233,
+   "link": "https://www.youtube.com/watch?v=Vk242D4FeCM&t=8233s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "composition"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [
+    "ayyubids"
+   ],
+   "map": null,
+   "fr": "Contre les Ayyoubides : faire de la cavalerie trop tôt les pousse à faire des chameliers lanciers ; l'infanterie les en détourne. Ne pas trop s'engager en arbalétriers si les chameliers ne sont pas confirmés. Ils sont forts tant qu'il reste de la nourriture, puis s'effondrent.",
+   "en": "Against Ayyubids: going cavalry too early makes them build camel lancers; infantry stops that. Don't over-commit to crossbows unless camels are confirmed. They're strong while food lasts, then collapse."
+  },
+  {
+   "id": "Vk242D4FeCM-016",
+   "video": "Vk242D4FeCM",
+   "ts": "2:20:21",
+   "t": 8421,
+   "link": "https://www.youtube.com/watch?v=Vk242D4FeCM&t=8421s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "counter"
+   ],
+   "civs": [],
+   "vs": [
+    "ayyubids"
+   ],
+   "map": null,
+   "fr": "Les chameliers lanciers battent les chevaliers en petit nombre, mais en masse les chevaliers gagnent ; ce qui fait mal, c'est chameliers + arbalétriers. Les desert raiders sont meilleurs contre les chevaliers que les chameliers lanciers.",
+   "en": "Camel lancers beat knights in small numbers, but in big fights knights win; what really hurts is camels plus crossbows. Desert raiders are better against knights than camel lancers."
+  },
+  {
+   "id": "Vk242D4FeCM-017",
+   "video": "Vk242D4FeCM",
+   "ts": "2:45:49",
+   "t": 9949,
+   "link": "https://www.youtube.com/watch?v=Vk242D4FeCM&t=9949s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "composition"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Changement de composition : lanciers ou cavalerie sont utiles tout de suite (10 lanciers comptent, 1-2 cavaliers raident) ; les archers ne servent qu'en masse (30-40), c'est le pire changement à faire en urgence.",
+   "en": "Composition switch: spearmen or cavalry help immediately (10 spears matter, 1-2 riders can raid); archers only work in mass (30-40), so they're the worst emergency switch."
+  },
+  {
+   "id": "Vk242D4FeCM-018",
+   "video": "Vk242D4FeCM",
+   "ts": "2:49:05",
+   "t": 10145,
+   "link": "https://www.youtube.com/watch?v=Vk242D4FeCM&t=10145s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "raid",
+    "mindset"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Échanger son armée contre des villageois n'est bon que si l'on peut tenir la contre-attaque : immobiliser l'éco adverse 2 minutes, oui ; perdre l'armée en 20 secondes pour 15 villageois peut perdre la partie.",
+   "en": "Trading your army for villagers is only good if you can hold the counter-attack: idling his eco for 2 minutes, yes; losing the army in 20 seconds for 15 villagers can lose the game."
+  },
+  {
+   "id": "Vk242D4FeCM-019",
+   "video": "Vk242D4FeCM",
+   "ts": "2:53:13",
+   "t": 10393,
+   "link": "https://www.youtube.com/watch?v=Vk242D4FeCM&t=10393s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "relics"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [
+    "english"
+   ],
+   "map": null,
+   "fr": "Contre les Anglais : Château rapide puis reliques (deux monastères) et les trois sites sacrés : ils doivent sortir de leur base. Une armée de cavalerie mobile tient mieux les sites que des donjons (en bas niveau, les donjons suffisent).",
+   "en": "Against English: fast Castle, then relics (two monasteries) and all three sacred sites: they have to leave their base. A mobile cavalry army holds sites better than keeps (at lower levels, keeps are fine)."
+  },
+  {
+   "id": "Vk242D4FeCM-020",
+   "video": "Vk242D4FeCM",
+   "ts": "3:09:49",
+   "t": 11389,
+   "link": "https://www.youtube.com/watch?v=Vk242D4FeCM&t=11389s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "landmark"
+   ],
+   "civs": [],
+   "vs": [
+    "english"
+   ],
+   "map": null,
+   "fr": "Réponse anglaise habituelle à la pression sur les sites sacrés : monter avec le Berkshire Palace sur un site pour le reprendre ; garder des éclaireurs pour le voir venir.",
+   "en": "Usual English answer to sacred site pressure: age up with the Berkshire Palace on a site to retake it; keep scouts around to see it coming."
+  },
+  {
+   "id": "b4BfCqoyQuE-001",
+   "video": "b4BfCqoyQuE",
+   "ts": "0:42",
+   "t": 42,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=42s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "map",
+    "civ"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Français : veut des cartes très ouvertes pour raider. Bannir les cartes fermées (Oasis). Civ qui vit surtout du raid et de l'agression précoce, mais d'autres styles marchent (2 TC, Impérial rapide sur King of the Hill).",
+   "en": "French: wants very open maps to raid. Veto closed maps (Oasis). The civ mostly lives off raids and early aggression, but other styles work (2 TC, fast Imperial on King of the Hill)."
+  },
+  {
+   "id": "b4BfCqoyQuE-002",
+   "video": "b4BfCqoyQuE",
+   "ts": "2:16",
+   "t": 136,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=136s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "matchup"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [
+    "english"
+   ],
+   "map": null,
+   "fr": "Français contre Anglais 2 TC : empêcher le 2 TC est plus dur depuis le buff des lanciers. Si tu ne sais pas le punir, fais 2 TC toi aussi : tes villageois sortent plus vite, donc tu as l'avantage dans le miroir 2 TC.",
+   "en": "French vs English 2 TC: denying 2 TC is harder since the spearman buff. If you can't punish it, go 2 TC yourself: your villagers train faster, so you win the 2 TC mirror."
+  },
+  {
+   "id": "b4BfCqoyQuE-003",
+   "video": "b4BfCqoyQuE",
+   "ts": "2:54",
+   "t": 174,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=174s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "map",
+    "economy"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Cartes riches en cerfs et sangliers : idéales pour les Français, qui peuvent retarder les fermes très longtemps. Point faible : peu d'or, donc il faut le contrôle de la carte pour le récolter.",
+   "en": "Maps full of deer and boar suit French, who can delay farms for a long time. Downside: little gold, so you need map control to mine it."
+  },
+  {
+   "id": "b4BfCqoyQuE-004",
+   "video": "b4BfCqoyQuE",
+   "ts": "3:33",
+   "t": 213,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=213s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "placement",
+    "build"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Deuxième TC : ne pas marcher loin pour le poser. Un villageois en route = de l'économie perdue ; mieux vaut produire les villageois tôt, l'économie progresse plus vite. Le placer pour sécuriser le deuxième or.",
+   "en": "Second TC: don't walk far to build it. A walking villager is lost economy; get workers out ASAP, the economy scales faster. Place it to secure your second gold."
+  },
+  {
+   "id": "b4BfCqoyQuE-005",
+   "video": "b4BfCqoyQuE",
+   "ts": "4:26",
+   "t": 266,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=266s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "landmark",
+    "placement"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Français : construire les monuments de production en avant, pour poser plus tard un donjon à côté (unités moins chères près du donjon, bâtiments protégés).",
+   "en": "French: build production landmarks forward, so a keep can go next to them later (cheaper units near the keep, buildings protected)."
+  },
+  {
+   "id": "b4BfCqoyQuE-006",
+   "video": "b4BfCqoyQuE",
+   "ts": "5:35",
+   "t": 335,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=335s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "build"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Combien de villageois pour un TC : les pros en mettent 8. 9 ou 10 seulement s'il faut le finir vite sous menace. Avec la production plus rapide des Français, forcer parfois le dépôt quand ils sont tous sur la nourriture.",
+   "en": "How many villagers on a TC: pros use 8. Use 9 or 10 only if it must finish fast under threat. With French faster production, sometimes force drop-offs when everyone is on food."
+  },
+  {
+   "id": "b4BfCqoyQuE-007",
+   "video": "b4BfCqoyQuE",
+   "ts": "7:26",
+   "t": 446,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=446s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "composition",
+    "counter"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [
+    "english"
+   ],
+   "map": null,
+   "fr": "Contre le roi anglais : faire un ou deux chevaliers pour le repousser. Ensuite archers, ou double écurie en chevaliers et archers si lanciers. 2 TC Français : environ 10 villageois sur la nourriture rien que pour les villageois, plus pour les écuries.",
+   "en": "Against the English king: make one or two knights to push it back. Then archers, or double stable into knights, adding archers if spears show. French 2 TC: about 10 villagers on food just for villager production, more for stables."
+  },
+  {
+   "id": "b4BfCqoyQuE-008",
+   "video": "b4BfCqoyQuE",
+   "ts": "11:11",
+   "t": 671,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=671s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "scouting"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [
+    "english"
+   ],
+   "map": null,
+   "fr": "Mettre un éclaireur en patrouille quand on n'est pas sous pression : vision gratuite. Tuer l'éclaireur anglais est précieux, car les Anglais ne font en général pas de cavalerie tôt dans ce matchup et ne voient plus rien.",
+   "en": "Put a scout on patrol when not under pressure: free vision. Killing the English scout is big, since English rarely make early horses in this matchup and go blind."
+  },
+  {
+   "id": "b4BfCqoyQuE-009",
+   "video": "b4BfCqoyQuE",
+   "ts": "12:13",
+   "t": 733,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=733s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "landmark",
+    "economy"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Français en éco (2 TC) : choisir la Guildhall au Château, pas le Royal Institute. Elle permet ensuite un Impérial rapide.",
+   "en": "French eco play (2 TC): pick the Guild Hall in Castle, not the Royal Institute. It then enables a fast Imperial."
+  },
+  {
+   "id": "b4BfCqoyQuE-010",
+   "video": "b4BfCqoyQuE",
+   "ts": "12:37",
+   "t": 757,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=757s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "matchup"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [
+    "english"
+   ],
+   "map": null,
+   "fr": "Si l'Anglais fait un 3e TC, il rattrape en économie mais n'a pas de White Tower : prends tout le contrôle de la carte, il ne peut plus bouger sans perdre des unités.",
+   "en": "If English goes third TC, they catch up economically but have no White Tower: take full map control, they can't move without losing units."
+  },
+  {
+   "id": "b4BfCqoyQuE-011",
+   "video": "b4BfCqoyQuE",
+   "ts": "13:52",
+   "t": 832,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=832s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "civ"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Pas obligé de tout gagner tôt avec les Français : une partie lente et contrôlée (contrôle de la carte, reliques, donjon pour réduire les coûts) marche très bien.",
+   "en": "You don't have to win early with French: a slow, controlled game (map control, relics, a keep to cut costs) works very well."
+  },
+  {
+   "id": "b4BfCqoyQuE-012",
+   "video": "b4BfCqoyQuE",
+   "ts": "15:22",
+   "t": 922,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=922s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "composition"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Composition forte au Château : cavaliers (horsemen) et arbalétriers. Les arbalétriers Français avec les améliorations d'armure tankent très bien.",
+   "en": "Strong Castle comp: horsemen and crossbows. French crossbows with armor upgrades are very tanky."
+  },
+  {
+   "id": "b4BfCqoyQuE-013",
+   "video": "b4BfCqoyQuE",
+   "ts": "17:24",
+   "t": 1044,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=1044s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "landmark",
+    "map"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Sur les cartes centrées sur le milieu (et King of the Hill) : poser le Red Palace au milieu. Une fois debout, inutile d'y laisser l'armée : la mettre sur les côtés ou à la maison contre les raids.",
+   "en": "On middle-oriented maps (and King of the Hill): build the Red Palace in the middle. Once it's up, no need to keep the army there: move it to the sides or home against raids."
+  },
+  {
+   "id": "b4BfCqoyQuE-014",
+   "video": "b4BfCqoyQuE",
+   "ts": "19:00",
+   "t": 1140,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=1140s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "defense",
+    "economy"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "En avance, la seule façon de perdre est de saigner aux raids : murs de pierre pour sécuriser la carte. Sur les petits ors, murer autour plutôt que des donjons (il en faudrait trop et ils n'empêchent pas les passages).",
+   "en": "When ahead, the only way to lose is bleeding to raids: stone walls to secure the map. On small golds, wall them off rather than keeps (you'd need too many and they don't stop run-bys)."
+  },
+  {
+   "id": "b4BfCqoyQuE-015",
+   "video": "b4BfCqoyQuE",
+   "ts": "23:30",
+   "t": 1410,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=1410s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "composition"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Contre une masse de mêlée (lanciers, hommes d'armes) : ajouter des ribaudequins et passer aux couleuvriniers (hand cannons) plutôt que des arbalétriers. Pousser plutôt qu'attendre, sinon l'adversaire contourne l'armée.",
+   "en": "Against a melee mass (spears, men-at-arms): add ribauldequins and switch to hand cannons rather than crossbows. Push instead of waiting, or the opponent runs past your army."
+  },
+  {
+   "id": "b4BfCqoyQuE-016",
+   "video": "b4BfCqoyQuE",
+   "ts": "28:13",
+   "t": 1693,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=1693s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "economy",
+    "placement"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "En fin de partie, poser un donjon sur le dernier bois de la carte : l'adversaire sans bois ne peut plus faire d'archers ni reconstruire ses maisons (tuer ses maisons devient très fort).",
+   "en": "Late game, put a keep on the last woodline: an opponent with no wood can't make archers or rebuild houses (killing their houses becomes very strong)."
+  },
+  {
+   "id": "b4BfCqoyQuE-017",
+   "video": "b4BfCqoyQuE",
+   "ts": "41:04",
+   "t": 2464,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=2464s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "economy"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Si tu ne sais pas jouer une carte avec les Français, joue agressif. Sur une carte avec des cerfs tôt : aller sur les cerfs, Survival Techniques puis Wheelbarrow. Ne pas ouvrir sur les cerfs si tu prévois 2 TC, ça retarde le TC.",
+   "en": "If you don't know how to play a map as French, play aggressive. On maps with early deer: go deer, Survival Techniques then Wheelbarrow. Don't open deer if planning 2 TC, it delays the TC."
+  },
+  {
+   "id": "b4BfCqoyQuE-018",
+   "video": "b4BfCqoyQuE",
+   "ts": "49:00",
+   "t": 2940,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=2940s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "upgrades",
+    "raid"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [
+    "house_of_lancaster"
+   ],
+   "map": null,
+   "fr": "Contre Lancastre 2 TC : chevaliers et archers tout de suite, raider sous le 2e TC après l'armure à distance +1. Vérifier qu'il ne fait pas de hobelars. S'il part en Château rapide sans unités, ajouter des béliers.",
+   "en": "Against Lancaster 2 TC: knights and archers right away, dive the second TC after +1 ranged armor. Check he's not massing hobelars. If he goes fast Castle with no units, add rams."
+  },
+  {
+   "id": "b4BfCqoyQuE-019",
+   "video": "b4BfCqoyQuE",
+   "ts": "55:04",
+   "t": 3304,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=3304s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "relics",
+    "upgrades"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Reliques ou améliorations : en pleine pression au Château, les améliorations d'unités passent avant le monastère. Faire le monastère quand tout est amélioré et qu'il reste du revenu.",
+   "en": "Relics or upgrades: while pressuring in Castle, unit upgrades come before the monastery. Build the monastery once everything is upgraded and income is left over."
+  },
+  {
+   "id": "b4BfCqoyQuE-020",
+   "video": "b4BfCqoyQuE",
+   "ts": "59:11",
+   "t": 3551,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=3551s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "economy"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [
+    "english"
+   ],
+   "map": null,
+   "fr": "Moins de villageois mais meilleure économie : sur cerfs et sangliers contre baies et moutons, et en forçant l'inactivité adverse, le Français récolte plus même avec moins de villageois.",
+   "en": "Fewer villagers but better economy: on deer and boar versus berries and sheep, and forcing enemy idle time, French gathers more even with fewer villagers."
+  },
+  {
+   "id": "b4BfCqoyQuE-021",
+   "video": "b4BfCqoyQuE",
+   "ts": "1:01:26",
+   "t": 3686,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=3686s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "economy"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Ouverture commerce (Chamber of Commerce) : Survival Techniques, Wheelbarrow, puis marché. Ne jamais poser le marché tout au bout de la carte ; choisir la route la plus loin de la base adverse. À l'âge, deux marchands sortent dès que la techno finit.",
+   "en": "Trade opener (Chamber of Commerce): Survival Techniques, Wheelbarrow, then market. Never place the market at the far end of the map; pick the route furthest from the enemy base. On age-up, two traders pop as soon as the tech finishes."
+  },
+  {
+   "id": "b4BfCqoyQuE-022",
+   "video": "b4BfCqoyQuE",
+   "ts": "1:07:07",
+   "t": 4027,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=4027s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "defense",
+    "raid"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [
+    "tughlaq_dynasty"
+   ],
+   "map": null,
+   "fr": "Contre un fort rush (Tughlaq) : ne pas paniquer. Il est plus posé dans ta base qu'il n'attaque : continuer le commerce, double champ de tir, et raider sa base qu'il ne peut pas défendre.",
+   "en": "Against a fort rush (Tughlaq): don't panic. He's more standing in your base than attacking: keep trading, double archery range, and raid his base he can't defend."
+  },
+  {
+   "id": "b4BfCqoyQuE-023",
+   "video": "b4BfCqoyQuE",
+   "ts": "1:18:04",
+   "t": 4684,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=4684s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "matchup"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [
+    "golden_horde"
+   ],
+   "map": "King of the Hill",
+   "fr": "Français contre Horde d'or : matchup débattu chez les pros. Danger tôt : la cavalerie passe à côté de tes chevaliers et tue les villageois. Tour ou âge rapide pour défendre cerfs et or.",
+   "en": "French vs Golden Horde: a debated matchup among pros. Early danger: their cavalry runs past your knights and kills villagers. Tower or fast age-up to guard deer and gold."
+  },
+  {
+   "id": "b4BfCqoyQuE-024",
+   "video": "b4BfCqoyQuE",
+   "ts": "1:21:37",
+   "t": 4897,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=4897s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "scouting"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [
+    "golden_horde"
+   ],
+   "map": null,
+   "fr": "Astuce : un éclaireur posé sur le gisement de pierre empêche l'adversaire d'y construire (ici l'ovoo de la Horde d'or). Ça force sa cavalerie à défendre au lieu d'attaquer.",
+   "en": "Trick: a scout standing on the stone deposit blocks the opponent from building there (here the Golden Horde ovoo). It forces their cavalry to defend instead of attacking."
+  },
+  {
+   "id": "b4BfCqoyQuE-025",
+   "video": "b4BfCqoyQuE",
+   "ts": "1:25:09",
+   "t": 5109,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=5109s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "landmark"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [],
+   "map": "King of the Hill",
+   "fr": "King of the Hill : visée Impérial (plus ou moins) rapide. Si l'adversaire a des lanciers, inutile de rusher le Château, le Red Palace ne tiendra pas au milieu tout de suite : se battre en Féodal, puis passer l'âge derrière une feinte.",
+   "en": "King of the Hill: aim for (somewhat) fast Imperial. If the opponent has spears, don't rush Castle, the Red Palace won't hold the middle yet: fight in Feudal, then age up behind a fake push."
+  },
+  {
+   "id": "b4BfCqoyQuE-026",
+   "video": "b4BfCqoyQuE",
+   "ts": "1:33:02",
+   "t": 5582,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=5582s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "defense",
+    "relics"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [],
+   "map": "King of the Hill",
+   "fr": "Une fois au Château sur King of the Hill : monastère tout de suite, prendre le milieu, une tour Springald (gros DPS) et viser la victoire par les sites sacrés. Avec le Red Palace au milieu, on peut harceler et s'y replier dès qu'il engage.",
+   "en": "Once in Castle on King of the Hill: instant monastery, take the middle, one springald tower (big DPS) and go for sacred site victory. With the Red Palace in the middle, bully and retreat to it whenever he engages."
+  },
+  {
+   "id": "b4BfCqoyQuE-027",
+   "video": "b4BfCqoyQuE",
+   "ts": "1:52:31",
+   "t": 6751,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=6751s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "economy"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Avec le commerce, trop d'or : utiliser le marché pour acheter le bois ou la nourriture qui manque. Passage aux fermes : acheter beaucoup de bois et poser des dizaines de fermes, ou mettre les marchands sur la nourriture.",
+   "en": "With trade you'll float gold: use the market to buy the wood or food you lack. Farm transition: buy lots of wood and drop dozens of farms, or switch traders to food."
+  },
+  {
+   "id": "b4BfCqoyQuE-028",
+   "video": "b4BfCqoyQuE",
+   "ts": "2:05:00",
+   "t": 7500,
+   "link": "https://www.youtube.com/watch?v=b4BfCqoyQuE&t=7500s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "build"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [
+    "english"
+   ],
+   "map": null,
+   "fr": "Résumé contre le 2 TC anglais : agression si tu sais le punir ; sinon 2 TC toi-même ; sinon commerce, car le commerce surpasse le boom 2 TC.",
+   "en": "Summary vs English 2 TC: aggression if you know how to punish it; else go 2 TC yourself; else trade, because trade out-booms 2 TC."
+  },
+  {
+   "id": "FSqzyFg17Ug-001",
+   "video": "FSqzyFg17Ug",
+   "ts": "0:55",
+   "t": 55,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=55s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "map",
+    "civ"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Anglais : bons sur Dry Arabia, Gorge, Himeyama, King of the Hill, Oasis (agression comme 2 TC). Carmel moins bon : il favorise les civs de Château rapide.",
+   "en": "English: good on Dry Arabia, Gorge, Himeyama, King of the Hill, Oasis (aggression or 2 TC). Carmel is worse: it favors fast-Castle civs."
+  },
+  {
+   "id": "FSqzyFg17Ug-002",
+   "video": "FSqzyFg17Ug",
+   "ts": "2:32",
+   "t": 152,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=152s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "build"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Passage d'âge anglais standard, quelle que soit la build : 6 sur la nourriture et 2 sur l'or. Ne pas mettre trop sur l'or, même en agressif ou pour un 2e TC.",
+   "en": "Standard English age-up, whatever the build: 6 on food and 2 on gold. Don't over-invest in gold, even when aggressive or going second TC."
+  },
+  {
+   "id": "FSqzyFg17Ug-003",
+   "video": "FSqzyFg17Ug",
+   "ts": "3:07",
+   "t": 187,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=187s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "meta"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Pourquoi le 2 TC est méta : une série de patchs, surtout le buff de la parade des lanciers, qui rend l'agression précoce moins rentable.",
+   "en": "Why 2 TC is meta: a series of patches, mainly the spearman bracing buff, which makes early aggression pay less."
+  },
+  {
+   "id": "FSqzyFg17Ug-004",
+   "video": "FSqzyFg17Ug",
+   "ts": "5:04",
+   "t": 304,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=304s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "placement",
+    "economy"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": "Oasis",
+   "fr": "Sur une carte pauvre en bois (Oasis), poser le 2e TC sur la ligne de bois, quitte à marcher un peu plus.",
+   "en": "On a low-wood map (Oasis), put the second TC on the woodline, even if villagers walk a bit further."
+  },
+  {
+   "id": "FSqzyFg17Ug-005",
+   "video": "FSqzyFg17Ug",
+   "ts": "5:49",
+   "t": 349,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=349s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "landmark",
+    "raid"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Abbaye des Rois : un des meilleurs monuments du jeu. Le roi permet de mettre la pression tout en faisant 2 TC : tuer l'éclaireur, les villageois, les pèlerins (Templiers), sans construire d'unités. Presque toujours la choisir plutôt que le Council Hall.",
+   "en": "Abbey of Kings: one of the best landmarks in the game. The king lets you pressure while going 2 TC: kill the scout, villagers, pilgrims (Templars), without building units. Almost always pick it over Council Hall."
+  },
+  {
+   "id": "FSqzyFg17Ug-006",
+   "video": "FSqzyFg17Ug",
+   "ts": "6:46",
+   "t": 406,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=406s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "scouting"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "En build éco, l'éclairage est vital : sans lui, un double écurie adverse peut tuer la partie.",
+   "en": "On eco builds, scouting is vital: miss a double stable and you can just die."
+  },
+  {
+   "id": "FSqzyFg17Ug-007",
+   "video": "FSqzyFg17Ug",
+   "ts": "7:31",
+   "t": 451,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=451s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "defense"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [
+    "knights_templar"
+   ],
+   "map": null,
+   "fr": "Contre les Templiers lents : 3 TC puis White Tower placée pour couvrir les trois ors, et murer le côté exposé. Poser le 3e TC près de soi : chaque marche longue coûte un villageois.",
+   "en": "Against slow Templars: 3 TC into White Tower placed to cover all three golds, and wall the exposed side. Put the third TC close: every long walk costs a villager."
+  },
+  {
+   "id": "FSqzyFg17Ug-008",
+   "video": "FSqzyFg17Ug",
+   "ts": "9:12",
+   "t": 552,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=552s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "raid"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [
+    "knights_templar"
+   ],
+   "map": null,
+   "fr": "Contre les Templiers : tuer les pèlerins avec le roi. Ils peuvent passer l'âge rien qu'avec eux, donc les tuer les force à mettre des villageois sur l'or.",
+   "en": "Against Templars: kill pilgrims with the king. They can age up from pilgrims alone, so killing them forces villagers onto gold."
+  },
+  {
+   "id": "FSqzyFg17Ug-009",
+   "video": "FSqzyFg17Ug",
+   "ts": "13:49",
+   "t": 829,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=829s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "defense",
+    "economy"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "White Tower : ton bouton « immunité aux raids ». Bien placée, elle décide souvent de la partie ; poser les fermes autour, c'est l'endroit le plus sûr. Pas besoin de bâtiments de production : elle fait aussi des lanciers Féodaux.",
+   "en": "White Tower is your 'immune to damage' button. Placed well it often decides the game; build farms around it, it's the safest spot. No production buildings needed: it also trains feudal spearmen."
+  },
+  {
+   "id": "FSqzyFg17Ug-010",
+   "video": "FSqzyFg17Ug",
+   "ts": "21:12",
+   "t": 1272,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=1272s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "siege"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [
+    "knights_templar"
+   ],
+   "map": "Oasis",
+   "fr": "Pour casser un Templier qui campe (cavalerie lourde et springalds) : couleuvriniers et bombardes, poussée lente avec des tours. Sa composition est très chère, il ne peut pas la tenir longtemps.",
+   "en": "To break a camping Templar (heavy cavalry and springalds): hand cannons and bombards, a slow push with towers. His comp is very expensive and hard to sustain."
+  },
+  {
+   "id": "FSqzyFg17Ug-011",
+   "video": "FSqzyFg17Ug",
+   "ts": "24:57",
+   "t": 1497,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=1497s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "economy",
+    "composition"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Avec une bien meilleure économie, perdre un combat n'est pas grave : tu reconstruis l'armée bien plus vite que lui. Ajouter de la production si tu ne refais pas l'armée assez vite.",
+   "en": "With a much better economy, losing a fight is fine: you remax far faster than him. Add production if you aren't remaxing fast enough."
+  },
+  {
+   "id": "FSqzyFg17Ug-012",
+   "video": "FSqzyFg17Ug",
+   "ts": "33:01",
+   "t": 1981,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=1981s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "water"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Anglais sur l'eau : navires moins chers, départ à 200 bois (ouvrir camp de bûcherons), et l'amélioration unique +1 portée des navires de combat, la meilleure du jeu sur l'eau. Point faible : l'économie.",
+   "en": "English on water: cheaper ships, 200 starting wood (open lumber camp), and the unique +1 range upgrade for war ships, the best unique water upgrade in the game. Weakness: the economy."
+  },
+  {
+   "id": "FSqzyFg17Ug-013",
+   "video": "FSqzyFg17Ug",
+   "ts": "35:07",
+   "t": 2107,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=2107s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "scouting",
+    "water"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Carte d'eau : ne pas chercher les moutons, éclairer l'adversaire pour réagir. S'il mine de l'or sans quai, penser à une caserne avancée (proxy) et murer.",
+   "en": "Water map: don't scout for sheep, scout the opponent to react. If he mines gold with no dock, suspect proxy barracks and wall."
+  },
+  {
+   "id": "FSqzyFg17Ug-014",
+   "video": "FSqzyFg17Ug",
+   "ts": "44:54",
+   "t": 2694,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=2694s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "water",
+    "defense"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Placer ses navires le long de la côte où l'adversaire fait passer ses unités : ils les tuent au passage et gênent ses ralliements.",
+   "en": "Park your ships along the shore where the opponent rallies units: they pick them off and disrupt reinforcements."
+  },
+  {
+   "id": "FSqzyFg17Ug-015",
+   "video": "FSqzyFg17Ug",
+   "ts": "52:25",
+   "t": 3145,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=3145s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "raid"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [
+    "knights_templar",
+    "abbasid_dynasty"
+   ],
+   "map": null,
+   "fr": "Contre une civ qui veut faire 2 TC (Templiers, Abbassides) : ouvrir caserne et 2 hommes d'armes, un sur l'or, un sur la pierre, pour refuser la pierre du TC. Pas plus de 2-3 : chacun retarde beaucoup le passage d'âge.",
+   "en": "Against a civ that wants 2 TC (Templars, Abbasids): open barracks with 2 men-at-arms, one on gold, one on stone, to deny TC stone. No more than 2-3: each delays the age-up a lot."
+  },
+  {
+   "id": "FSqzyFg17Ug-016",
+   "video": "FSqzyFg17Ug",
+   "ts": "53:05",
+   "t": 3185,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=3185s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "raid"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Une maison mal placée près des ressources se brûle avec les hommes d'armes : il doit réparer, tu gagnes du temps et parfois un villageois. Ne place pas tes maisons comme ça.",
+   "en": "A house badly placed near resources can be torched by men-at-arms: he must repair, you gain time and sometimes a villager. Don't place your own houses like that."
+  },
+  {
+   "id": "FSqzyFg17Ug-017",
+   "video": "FSqzyFg17Ug",
+   "ts": "58:11",
+   "t": 3491,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=3491s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "composition"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [
+    "knights_templar"
+   ],
+   "map": null,
+   "fr": "Sergents contre archers longs : mauvais matchup pour les sergents. Hommes d'armes seuls perdent contre les sergents, mais hommes d'armes plus archers longs gagnent.",
+   "en": "Serjeants vs longbows: a bad matchup for serjeants. Men-at-arms alone lose to serjeants, but men-at-arms plus longbows win."
+  },
+  {
+   "id": "FSqzyFg17Ug-018",
+   "video": "FSqzyFg17Ug",
+   "ts": "1:01:39",
+   "t": 3699,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=3699s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "matchup",
+    "build"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [
+    "zhu_xis_legacy"
+   ],
+   "map": null,
+   "fr": "Contre Zhu Xi (âge très rapide) : 2 TC puis âge au plus vite, White Tower à temps. Leur économie récolte vite mais s'épuise vite. Poser le 2e TC sur les cerfs pour refuser leurs pro scouts.",
+   "en": "Against Zhu Xi (very fast age-up): 2 TC then the fastest age-up, White Tower in time. Their economy gathers fast but runs dry fast. Put the second TC on deer to deny their pro scouts."
+  },
+  {
+   "id": "FSqzyFg17Ug-019",
+   "video": "FSqzyFg17Ug",
+   "ts": "1:06:01",
+   "t": 3961,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=3961s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "defense"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Les villageois anglais ont une attaque à l'arc : un cavalier isolé peut être tué par les villageois.",
+   "en": "English villagers have a bow attack: a lone horseman can be killed by villagers."
+  },
+  {
+   "id": "FSqzyFg17Ug-020",
+   "video": "FSqzyFg17Ug",
+   "ts": "1:09:36",
+   "t": 4176,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=4176s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "composition",
+    "counter"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [
+    "zhu_xis_legacy"
+   ],
+   "map": null,
+   "fr": "Après la White Tower : quelques chevaliers pour harceler, puis arbalétriers. Ne pas se lancer dans une guerre de chevaliers contre Zhu Xi (leurs chevaliers attaquent très vite).",
+   "en": "After the White Tower: a few knights to harass, then crossbows. Don't get into knight wars with Zhu Xi (their knights attack very fast)."
+  },
+  {
+   "id": "FSqzyFg17Ug-021",
+   "video": "FSqzyFg17Ug",
+   "ts": "1:12:01",
+   "t": 4321,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=4321s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "relics"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "En 2 TC contre un Château rapide, une relique c'est normal, deux c'est bien : c'est le 2 TC qui doit porter la partie.",
+   "en": "On 2 TC against fast Castle, one relic is normal and two is good: the 2 TC must carry the game."
+  },
+  {
+   "id": "FSqzyFg17Ug-022",
+   "video": "FSqzyFg17Ug",
+   "ts": "1:15:01",
+   "t": 4501,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=4501s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "economy"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "En avance économiquement, ne pas avoir peur de récolter de façon inefficace (baies) : l'avance couvre la perte.",
+   "en": "When ahead economically, don't fear inefficient gathering (berries): the lead covers it."
+  },
+  {
+   "id": "FSqzyFg17Ug-023",
+   "video": "FSqzyFg17Ug",
+   "ts": "1:16:13",
+   "t": 4573,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=4573s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "timing"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Pousser une fois en avance : après un Château rapide avec reliques, l'adversaire fait souvent un TC de plus et rattrape les villageois si tu restes chez toi.",
+   "en": "Push once ahead: after fast Castle with relics, opponents often add an extra TC and catch up in villagers if you sit back."
+  },
+  {
+   "id": "FSqzyFg17Ug-024",
+   "video": "FSqzyFg17Ug",
+   "ts": "1:21:51",
+   "t": 4911,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=4911s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "civ",
+    "meta"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Anglais au haut niveau : rarement joué car il est dur d'arriver au boom sans prendre de dégâts. Plus fort aux niveaux plus bas, où l'adversaire fait moins de dégâts.",
+   "en": "English at pro level: rarely played because reaching the boom without taking damage is hard. Stronger at lower levels, where opponents do less damage."
+  },
+  {
+   "id": "FSqzyFg17Ug-025",
+   "video": "FSqzyFg17Ug",
+   "ts": "1:23:36",
+   "t": 5016,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=5016s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "matchup",
+    "counter"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [
+    "holy_roman_empire"
+   ],
+   "map": null,
+   "fr": "Anglais contre Saint-Empire : matchup difficile. Ne pas combattre en Féodal : leur meilleure composition est les archers simples, plus rapides que les archers longs. Un 2 TC du Saint-Empire passe le Château bien plus vite.",
+   "en": "English vs HRE: a tough matchup. Don't fight in Feudal: their best comp is plain archers, which outrun longbows. HRE 2 TC reaches Castle much faster than you."
+  },
+  {
+   "id": "FSqzyFg17Ug-026",
+   "video": "FSqzyFg17Ug",
+   "ts": "1:26:10",
+   "t": 5170,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=5170s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "micro"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [
+    "holy_roman_empire"
+   ],
+   "map": null,
+   "fr": "Astuce contre le Saint-Empire : frapper le prélat au bon moment (animation de coup) annule son Inspiration.",
+   "en": "Trick vs HRE: hitting the prelate at the right moment (hit animation) cancels his Inspire."
+  },
+  {
+   "id": "FSqzyFg17Ug-027",
+   "video": "FSqzyFg17Ug",
+   "ts": "1:25:04",
+   "t": 5104,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=5104s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "landmark"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [
+    "holy_roman_empire"
+   ],
+   "map": "King of the Hill",
+   "fr": "Variante essayée contre Château rapide ou Burgrave : Château rapide avec King's Palace (villageois plus rapides depuis un buff) au lieu de la White Tower. Arbalétriers plus tôt. Jugée correcte après la partie.",
+   "en": "Variant tried vs fast Castle or Burgrave: fast Castle with King's Palace (faster villagers since a buff) instead of White Tower. Earlier crossbows. Felt decent afterwards."
+  },
+  {
+   "id": "FSqzyFg17Ug-028",
+   "video": "FSqzyFg17Ug",
+   "ts": "1:35:25",
+   "t": 5725,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=5725s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "micro",
+    "composition"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [
+    "holy_roman_empire"
+   ],
+   "map": null,
+   "fr": "Arbalétriers contre masse de mêlée : engager le plus loin possible de sa base pour pouvoir reculer en tirant. Contre les landsknechts, micro indispensable et hommes d'armes devant pour encaisser.",
+   "en": "Crossbows vs melee masses: engage as far from your base as possible so you can kite back. Against landsknechts, micro is essential with men-at-arms in front to tank."
+  },
+  {
+   "id": "FSqzyFg17Ug-029",
+   "video": "FSqzyFg17Ug",
+   "ts": "1:41:29",
+   "t": 6089,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=6089s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "placement",
+    "siege"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": "King of the Hill",
+   "fr": "Erreur fréquente : poser le Berkshire Palace à portée du site sacré. Il suffit qu'il couvre tes unités qui tirent près du site. Casser l'adversaire au milieu avec des bombardes.",
+   "en": "Common mistake: building Berkshire Palace in range of the sacred site. It only needs to cover your units shooting near the site. Break the opponent in the middle with bombards."
+  },
+  {
+   "id": "FSqzyFg17Ug-030",
+   "video": "FSqzyFg17Ug",
+   "ts": "1:47:06",
+   "t": 6426,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=6426s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "matchup"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [
+    "mongols"
+   ],
+   "map": null,
+   "fr": "Anglais contre Mongols : en 1 TC contre 1 TC tu perds (double production et archers Khesig supérieurs). Faire 2 TC. Les Mongols n'ouvrent pas lanciers : chasser leurs unités avec les villageois.",
+   "en": "English vs Mongols: 1 TC vs 1 TC you lose (double production and khesig archers are better). Go 2 TC. Mongols won't open spears: chase them with villagers."
+  },
+  {
+   "id": "FSqzyFg17Ug-031",
+   "video": "FSqzyFg17Ug",
+   "ts": "1:48:07",
+   "t": 6487,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=6487s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "landmark",
+    "placement"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Poser l'Abbaye des Rois en avant, devant le TC, pour soigner les unités plus vite.",
+   "en": "Put the Abbey of Kings forward, in front of your TC, to heal units faster."
+  },
+  {
+   "id": "FSqzyFg17Ug-032",
+   "video": "FSqzyFg17Ug",
+   "ts": "1:53:36",
+   "t": 6816,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=6816s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "raid"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [
+    "mongols"
+   ],
+   "map": null,
+   "fr": "Contre le commerce mongol : être l'agresseur. Masse de lanciers et cavaliers (horsemen) cachés en écuries à l'arrière : les Mongols ne peuvent pas murer, raider en haut et en bas en même temps, tuer marchands et Kurultai.",
+   "en": "Against Mongol trade: be the aggressor. Mass spearmen and horsemen, stables hidden at the back: Mongols can't wall, raid top and bottom at once, kill traders and the Kurultai."
+  },
+  {
+   "id": "FSqzyFg17Ug-033",
+   "video": "FSqzyFg17Ug",
+   "ts": "2:08:24",
+   "t": 7704,
+   "link": "https://www.youtube.com/watch?v=FSqzyFg17Ug&t=7704s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "placement",
+    "defense"
+   ],
+   "civs": [
+    "english"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "La clé de l'Anglais 2 TC : placer le 2e TC et la White Tower pour qu'ils couvrent bois, or et fermes. L'adversaire ne trouve plus d'angle d'attaque.",
+   "en": "The key to English 2 TC: place the second TC and White Tower so they cover wood, gold and farms. The opponent finds no angle to attack."
+  },
+  {
+   "id": "x2tEY_rK7sE-001",
+   "video": "x2tEY_rK7sE",
+   "ts": "0:37",
+   "t": 37,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=37s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "map",
+    "civ"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Chinois : très bons sur les cartes standard (Dry Arabia, Gorge, Cliffside) et sur l'eau ; corrects sur les hybrides mais d'autres civs y sont un peu meilleures. Jouables partout.",
+   "en": "Chinese: very good on standard maps (Dry Arabia, Gorge, Cliffside) and on water; decent on hybrids, though other civs are slightly better there. Playable anywhere."
+  },
+  {
+   "id": "x2tEY_rK7sE-002",
+   "video": "x2tEY_rK7sE",
+   "ts": "1:10",
+   "t": 70,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=70s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "matchup",
+    "build"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [
+    "house_of_lancaster"
+   ],
+   "map": null,
+   "fr": "Contre Lancastre (méta 2 TC) : soit all-in au Féodal, soit Château rapide. Beasty mélange : fausse pression, puis all-in ou passage au Château selon la réponse.",
+   "en": "Against Lancaster (2 TC meta): either Feudal all-in or fast Castle. Beasty mixes them: fake pressure, then all-in or Castle depending on the response."
+  },
+  {
+   "id": "x2tEY_rK7sE-003",
+   "video": "x2tEY_rK7sE",
+   "ts": "1:32",
+   "t": 92,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=92s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "economy"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Ouverture chinoise : couper quelques arbres au départ puis déposer, pour construire un village (maisons chinoises) tout de suite sans maisons classiques.",
+   "en": "Chinese opener: chop a few trees at the start and drop off, so you can build a village right away instead of regular houses."
+  },
+  {
+   "id": "x2tEY_rK7sE-004",
+   "video": "x2tEY_rK7sE",
+   "ts": "2:07",
+   "t": 127,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=127s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "scouting",
+    "economy"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Pro scouts chinois : utiles selon la carte, l'apparition et l'adversaire. Contre un 2 TC sans cerfs à l'arrière, voler tous les cerfs de son côté. Sinon, un Barbican (barbecue) posé sur un sanglier donne beaucoup de nourriture sur place.",
+   "en": "Chinese pro scouts: depends on map, spawn and opponent. Against 2 TC with no back deer, steal all the deer on his side. Otherwise a Barbican on a boar gives lots of food on the spot."
+  },
+  {
+   "id": "x2tEY_rK7sE-005",
+   "video": "x2tEY_rK7sE",
+   "ts": "3:37",
+   "t": 217,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=217s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "civ",
+    "meta"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Chinois : environ 40 % de victoires sur le ladder mais parmi les meilleures civs au haut niveau, car très dure à optimiser. Imperial Academy : officiels impériaux en plus et +20 % sur chaque dépôt de ressources (taxes).",
+   "en": "Chinese: around 40% win rate on ladder but among the best civs at top level, because it is very hard to optimize. Imperial Academy: extra imperial officials and +20% on every resource drop-off (taxes)."
+  },
+  {
+   "id": "x2tEY_rK7sE-006",
+   "video": "x2tEY_rK7sE",
+   "ts": "4:42",
+   "t": 282,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=282s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "raid",
+    "placement"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [
+    "house_of_lancaster"
+   ],
+   "map": null,
+   "fr": "Écurie très rapide pour empêcher un 2e TC adverse sur les cerfs avancés. Monter vite à 4 officiels : ils rapportent beaucoup d'or.",
+   "en": "Very fast stable to stop an enemy second TC on forward deer. Go up to 4 officials quickly: they bring in a lot of gold."
+  },
+  {
+   "id": "x2tEY_rK7sE-007",
+   "video": "x2tEY_rK7sE",
+   "ts": "6:04",
+   "t": 364,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=364s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "raid",
+    "counter"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [
+    "house_of_lancaster"
+   ],
+   "map": null,
+   "fr": "Contre les hobelars de Lancastre : harceler son or avec des cavaliers (les hobelars coûtent de l'or), puis passer aux lanciers. Ne pas échanger sans tuer : il se replie et se soigne.",
+   "en": "Against Lancaster hobelars: harass his gold with horsemen (hobelars cost gold), then switch to spearmen. Don't trade without killing: he retreats and heals."
+  },
+  {
+   "id": "x2tEY_rK7sE-008",
+   "video": "x2tEY_rK7sE",
+   "ts": "7:53",
+   "t": 473,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=473s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "civ",
+    "production"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Force des Chinois : changer de technologie et produire énormément d'unités très vite.",
+   "en": "Chinese strength: tech-switch and pump huge numbers of units very fast."
+  },
+  {
+   "id": "x2tEY_rK7sE-009",
+   "video": "x2tEY_rK7sE",
+   "ts": "14:53",
+   "t": 893,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=893s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "scouting"
+   ],
+   "civs": [
+    "chinese",
+    "rus"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Après les pro scouts (Chinois, Rus), garder les éclaireurs pour la vision autour de la carte et accompagner l'armée.",
+   "en": "After pro scouting (Chinese, Rus), keep the scouts for map vision and to escort the army."
+  },
+  {
+   "id": "x2tEY_rK7sE-010",
+   "video": "x2tEY_rK7sE",
+   "ts": "19:46",
+   "t": 1186,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=1186s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "defense",
+    "siege"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Après une attaque ratée : se poser, construire des Nest of Bees (4 suffisent à empêcher l'adversaire de pousser) et un 2e TC Song, avant de repartir.",
+   "en": "After a failed attack: sit back, build Nest of Bees (4 are enough to stop the opponent from pushing) and a Song second TC before going again."
+  },
+  {
+   "id": "x2tEY_rK7sE-011",
+   "video": "x2tEY_rK7sE",
+   "ts": "21:53",
+   "t": 1313,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=1313s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "economy"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Passer aux fermes avant d'être à court de nourriture, avec beaucoup de villageois sur le bois. Erreur fréquente même chez les pros : attendre le dernier moment et perdre tout le tempo.",
+   "en": "Transition to farms before food runs out, with lots of villagers on wood. A common mistake even at top level: waiting until the last moment and losing all tempo."
+  },
+  {
+   "id": "x2tEY_rK7sE-012",
+   "video": "x2tEY_rK7sE",
+   "ts": "27:15",
+   "t": 1635,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=1635s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "siege",
+    "defense"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [
+    "english",
+    "house_of_lancaster"
+   ],
+   "map": null,
+   "fr": "Ne jamais attaquer dans un Berkshire Palace. Tourner autour et couper les autres zones de fermes et d'or.",
+   "en": "Never push into a Berkshire Palace. Rotate around it and cut the other farm and gold areas."
+  },
+  {
+   "id": "x2tEY_rK7sE-013",
+   "video": "x2tEY_rK7sE",
+   "ts": "28:47",
+   "t": 1727,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=1727s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "landmark",
+    "placement"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Chinois : passer l'Impérial avec la Great Wall Gatehouse construite à l'arrière, à l'abri.",
+   "en": "Chinese: age to Imperial with the Great Wall Gatehouse built at the back, safe from damage."
+  },
+  {
+   "id": "x2tEY_rK7sE-014",
+   "video": "x2tEY_rK7sE",
+   "ts": "32:33",
+   "t": 1953,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=1953s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "composition"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Couleuvriniers chinois très forts en fin de partie grâce à leur portée en plus. Gardes du palais : rapides, peu chères en or, elles passent à côté des armées pour tuer les villageois.",
+   "en": "Chinese hand cannoneers are very strong late thanks to extra range. Palace guards: fast, cheap in gold, they run past armies to kill villagers."
+  },
+  {
+   "id": "x2tEY_rK7sE-015",
+   "video": "x2tEY_rK7sE",
+   "ts": "38:23",
+   "t": 2303,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=2303s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "raid",
+    "composition"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Style chinois classique : derrière ses défenses, envoyer des vagues de gardes du palais partout (shift-clic puis les oublier), pendant qu'on construit couleuvriniers et bombardes. Pour l'adversaire, c'est cinquante fois plus dur à gérer.",
+   "en": "Classic Chinese style: behind your defenses, send waves of palace guards everywhere (shift-queue and forget them) while building hand cannons and bombards. For the opponent it's fifty times harder to handle."
+  },
+  {
+   "id": "x2tEY_rK7sE-016",
+   "video": "x2tEY_rK7sE",
+   "ts": "42:39",
+   "t": 2559,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=2559s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "raid"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [
+    "house_of_lancaster"
+   ],
+   "map": null,
+   "fr": "Contre Lancastre : détruire les manoirs, ils lui donnent de l'or et coûtent de la pierre à refaire.",
+   "en": "Against Lancaster: destroy the manors, they give him gold and cost stone to rebuild."
+  },
+  {
+   "id": "x2tEY_rK7sE-017",
+   "video": "x2tEY_rK7sE",
+   "ts": "55:19",
+   "t": 3319,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=3319s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "meta"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Les changements récents (2 TC, lanciers) ont un peu affaibli les Chinois, civ de tempo (pro scouts, nourriture, âge rapide, chevaliers), mais ils restent très bons.",
+   "en": "Recent changes (2 TC, spearmen) made Chinese slightly weaker as a tempo civ (pro scouts, food, fast age-up, knights), but they remain very good."
+  },
+  {
+   "id": "x2tEY_rK7sE-018",
+   "video": "x2tEY_rK7sE",
+   "ts": "1:02:06",
+   "t": 3726,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=3726s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "siege",
+    "counter"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [
+    "holy_roman_empire"
+   ],
+   "map": null,
+   "fr": "Contre un Château rapide qui campe (Burgrave) : passer l'âge en avant et l'assiéger avec trébuchets et arbalétriers. Surveiller la présence d'écuries, seule menace ; sinon il ne peut pas sortir.",
+   "en": "Against a camping fast Castle (Burgrave): age up forward and siege him with trebuchets and crossbows. Watch for stables, the only threat; otherwise he can't move out."
+  },
+  {
+   "id": "x2tEY_rK7sE-019",
+   "video": "x2tEY_rK7sE",
+   "ts": "1:10:37",
+   "t": 4237,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=4237s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "placement",
+    "economy"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [
+    "delhi_sultanate"
+   ],
+   "map": null,
+   "fr": "Moulin en avant pour des pro scouts plus rapides : un vrai risque (défaites en tournoi pour ça) si l'adversaire tue la nourriture. Dans le doute, le garder à l'arrière.",
+   "en": "Forward mill for faster pro scouting: a real risk (tournament losses from it) if the opponent hits your food. If unsure, keep it at the back."
+  },
+  {
+   "id": "x2tEY_rK7sE-020",
+   "video": "x2tEY_rK7sE",
+   "ts": "1:12:42",
+   "t": 4362,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=4362s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "landmark"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [
+    "delhi_sultanate"
+   ],
+   "map": null,
+   "fr": "Contre Delhi : Barbican sur le site sacré du milieu (beaucoup de nourriture et bloque le site), Song rapide, puis masse de lanciers et archers Zhuge Nu. Le TC fait un villageois toutes les 15 s dès le début.",
+   "en": "Against Delhi: Barbican on the middle sacred site (lots of food and blocks the site), fast Song, then mass spearmen and Zhuge Nu. The TC makes a villager every 15 s from the start."
+  },
+  {
+   "id": "x2tEY_rK7sE-021",
+   "video": "x2tEY_rK7sE",
+   "ts": "1:18:06",
+   "t": 4686,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=4686s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "defense",
+    "economy"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Toujours construire des villages autour de l'or et des ressources extérieures : garnison rapide pour les villageois.",
+   "en": "Always build villages around gold and outer resources: quick garrison for villagers."
+  },
+  {
+   "id": "x2tEY_rK7sE-022",
+   "video": "x2tEY_rK7sE",
+   "ts": "1:25:57",
+   "t": 5157,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=5157s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "composition",
+    "counter"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [
+    "delhi_sultanate"
+   ],
+   "map": null,
+   "fr": "Les Zhuge Nu restent bons contre presque tout, on peut les masser. Contre les éléphants de Delhi, passer aux arbalétriers. Cibler en plusieurs groupes pour éviter le surplus de dégâts.",
+   "en": "Zhuge Nu stay good against almost anything, you can mass them. Against Delhi elephants, switch to crossbows. Target-fire in several groups to avoid overkill."
+  },
+  {
+   "id": "x2tEY_rK7sE-023",
+   "video": "x2tEY_rK7sE",
+   "ts": "1:34:22",
+   "t": 5662,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=5662s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "build"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [
+    "abbasid_dynasty"
+   ],
+   "map": null,
+   "fr": "2 TC chinois (Imperial Academy, Barbican puis 2e TC, Song) : très gourmand, comme deux TC et demi. À réserver contre des civs aussi gourmandes (Abbassides) ; les Français le punissent.",
+   "en": "Chinese 2 TC (Imperial Academy, Barbican then second TC, Song): very greedy, like two and a half TCs. Save it for equally greedy civs (Abbasids); French punish it."
+  },
+  {
+   "id": "x2tEY_rK7sE-024",
+   "video": "x2tEY_rK7sE",
+   "ts": "1:35:34",
+   "t": 5734,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=5734s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "placement",
+    "economy"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Toujours placer l'Imperial Academy pour qu'elle couvre la ligne de bois et le moulin. Prendre Imperial Examinations pour récupérer l'or accumulé.",
+   "en": "Always place the Imperial Academy so it covers the woodline and the mill. Get Imperial Examinations to collect the stored gold."
+  },
+  {
+   "id": "x2tEY_rK7sE-025",
+   "video": "x2tEY_rK7sE",
+   "ts": "1:42:42",
+   "t": 6162,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=6162s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "landmark",
+    "defense"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Astronomical Clocktower : pour un jeu infanterie et siège, avec des Nest of Bees comme défense. L'armement de siège sorti de là a plus de PV.",
+   "en": "Astronomical Clocktower: for an infantry and siege game, with Nest of Bees as the defense. Siege produced there has more HP."
+  },
+  {
+   "id": "x2tEY_rK7sE-026",
+   "video": "x2tEY_rK7sE",
+   "ts": "1:46:13",
+   "t": 6373,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=6373s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "composition"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [
+    "abbasid_dynasty"
+   ],
+   "map": null,
+   "fr": "Contre chevaliers et archers abbassides : arbalétriers avec quelques gardes du palais devant, pour que ses archers tirent sur les cibles blindées.",
+   "en": "Against Abbasid knights and archers: crossbows with some palace guards in front, so his archers shoot the armored targets."
+  },
+  {
+   "id": "x2tEY_rK7sE-027",
+   "video": "x2tEY_rK7sE",
+   "ts": "1:51:22",
+   "t": 6682,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=6682s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "upgrades"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Dynasties : Yuan pour +vitesse pendant le harcèlement des gardes du palais ; Ming plus tard pour plus de PV quand on passe aux couleuvriniers, bombardes et Nest of Bees.",
+   "en": "Dynasties: Yuan for extra speed while harassing with palace guards; Ming later for more HP when switching to hand cannons, bombards and Nest of Bees."
+  },
+  {
+   "id": "x2tEY_rK7sE-028",
+   "video": "x2tEY_rK7sE",
+   "ts": "2:03:07",
+   "t": 7387,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=7387s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "build"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [
+    "tughlaq_dynasty"
+   ],
+   "map": null,
+   "fr": "Contre un fort rush ou un 2 TC gourmand : pousser ses cerfs loin du fort, pro scouts puis Château rapide avec double écurie. Chevaliers partout pour harceler ; armure à distance +2 à cause des forts.",
+   "en": "Against a fort rush or greedy 2 TC: push his deer away from the fort, pro scouts into fast Castle with double stable. Knights everywhere to harass; +2 ranged armor because of the forts."
+  },
+  {
+   "id": "x2tEY_rK7sE-029",
+   "video": "x2tEY_rK7sE",
+   "ts": "2:07:19",
+   "t": 7639,
+   "link": "https://www.youtube.com/watch?v=x2tEY_rK7sE&t=7639s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "scouting"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Toujours garder un éclaireur avec l'armée pour la vision, pour ne pas foncer dans les unités ennemies.",
+   "en": "Always keep a scout with the army for vision, so you don't run into enemy units."
+  },
+  {
+   "id": "UOHPB6LxNq4-001",
+   "video": "UOHPB6LxNq4",
+   "ts": "0:18",
+   "t": 18,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=18s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "map",
+    "civ"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Abbassides : jouables partout (hybrides : Military Wing et béliers rapides). Carmel moins bon car très ouvert alors qu'on veut presque toujours un 2 TC. Les cartes plus fermées et Dry Arabia sont très bonnes.",
+   "en": "Abbasids: playable everywhere (hybrids: Military Wing into fast rams). Carmel is worse because it's very open while you almost always want 2 TC. More closed maps and Dry Arabia are very good."
+  },
+  {
+   "id": "UOHPB6LxNq4-002",
+   "video": "UOHPB6LxNq4",
+   "ts": "1:05",
+   "t": 65,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=65s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "matchup",
+    "civ"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [
+    "chinese",
+    "holy_roman_empire",
+    "sengoku_daimyo",
+    "malians",
+    "golden_horde"
+   ],
+   "map": null,
+   "fr": "Mauvais pour les Abbassides : les civs qui passent les âges très vite (Chinois, Saint-Empire avec Burgrave), car les âges abbassides sont lents. Bons matchups : Sengoku, Maliens, Horde d'or, qui laissent le temps de booster.",
+   "en": "Bad for Abbasids: civs with very fast age-ups or tech-ups (Chinese, HRE with Burgrave), since Abbasid age-ups are slow. Good matchups: Sengoku, Malians, Golden Horde, which give you time to boom."
+  },
+  {
+   "id": "UOHPB6LxNq4-003",
+   "video": "UOHPB6LxNq4",
+   "ts": "2:31",
+   "t": 151,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=151s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "landmark"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Choix de l'aile : Economic Wing le plus courant (fermes moins chères, transition facile, meilleur en 2 TC contre une civ agressive). En 1 TC, Administration Wing (récolte plus rapide). Military Wing si tu sais que tu te bats au Féodal. Culture Wing rarement bon.",
+   "en": "Wing choice: Economic Wing is most common (cheaper farms, easy transition, best for 2 TC vs aggressive civs). On 1 TC, Administration Wing (faster gathering). Military Wing if you know you'll fight in Feudal. Culture Wing is rarely good."
+  },
+  {
+   "id": "UOHPB6LxNq4-004",
+   "video": "UOHPB6LxNq4",
+   "ts": "5:26",
+   "t": 326,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=326s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "upgrades"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Après l'âge : Fresh Foodstuffs en premier ; Double Broadaxe avant la technologie de production passive (inutile sans beaucoup de bâtiments militaires).",
+   "en": "After age-up: Fresh Foodstuffs first; Double Broadaxe before the passive production tech (useless without many military buildings)."
+  },
+  {
+   "id": "UOHPB6LxNq4-005",
+   "video": "UOHPB6LxNq4",
+   "ts": "8:07",
+   "t": 487,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=487s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "defense",
+    "counter"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [
+    "tughlaq_dynasty"
+   ],
+   "map": null,
+   "fr": "Contre un fort rush qui vise la House of Wisdom : la réparer avec un villageois (réparation gratuite pour les Abbassides) et ne pas engager les forts. Harceler de l'autre côté de la carte : tu as le contrôle de la carte, lui est collé à ses forts.",
+   "en": "Against a fort rush targeting the House of Wisdom: repair it with one villager (free repair for Abbasids) and don't engage the forts. Harass across the map: you have map control, he's stuck by his forts."
+  },
+  {
+   "id": "UOHPB6LxNq4-006",
+   "video": "UOHPB6LxNq4",
+   "ts": "19:13",
+   "t": 1153,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=1153s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "defense"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Parfois, abandonner la House of Wisdom est le meilleur choix : il faut savoir quand. Ces stratégies tordues sont plus faciles à jouer qu'à défendre, mais restent mauvaises.",
+   "en": "Sometimes giving up your House of Wisdom is the best play: you need to know when. These cheesy strats are easier to execute than to defend, but they're still not good."
+  },
+  {
+   "id": "UOHPB6LxNq4-007",
+   "video": "UOHPB6LxNq4",
+   "ts": "27:11",
+   "t": 1631,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=1631s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "placement",
+    "build"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Placement des TC en multi-TC : ne pas marcher loin pour un TC « sûr ». Le temps de trajet coûte un villageois ; mieux vaut un mur et un moulin près de toi.",
+   "en": "TC placement on multi-TC: don't walk far for a 'safe' TC. The travel time costs a villager; better a wall and a mill near you."
+  },
+  {
+   "id": "UOHPB6LxNq4-008",
+   "video": "UOHPB6LxNq4",
+   "ts": "29:30",
+   "t": 1770,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=1770s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "upgrades",
+    "economy"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "En 3 TC, prendre Golden Age (premier niveau) : il rapporte énormément avec autant de villageois.",
+   "en": "On 3 TC, get Golden Age (first tier): it pays off hugely with that many villagers."
+  },
+  {
+   "id": "UOHPB6LxNq4-009",
+   "video": "UOHPB6LxNq4",
+   "ts": "30:08",
+   "t": 1808,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=1808s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "scouting",
+    "raid"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Bluff : il voit tes écuries et fait des lanciers ; tu passes en double champ de tir et archers à dos de chameau, qui détruisent les lanciers même sans améliorations et coupent son or pendant qu'il passe l'âge.",
+   "en": "Bluff: he sees your stables and makes spears; you switch to double range and camel archers, which shred spears even without upgrades and cut his gold while he ages up."
+  },
+  {
+   "id": "UOHPB6LxNq4-010",
+   "video": "UOHPB6LxNq4",
+   "ts": "35:09",
+   "t": 2109,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=2109s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "raid"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Les Abbassides ne doivent pas forcément attendre : 3 TC puis grosse agression (chevaliers et archers) marche. En tenant ses cerfs et baies, tu le forces aux fermes tôt.",
+   "en": "Abbasids don't have to sit back: 3 TC into heavy aggression (knights and archers) works. Holding his deer and berries forces him onto farms early."
+  },
+  {
+   "id": "UOHPB6LxNq4-011",
+   "video": "UOHPB6LxNq4",
+   "ts": "40:50",
+   "t": 2450,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=2450s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "siege"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Contre des donjons : ne pas les attaquer, viser les monuments avec des trébuchets pour l'éliminer. Faire le TC en premier si la House of Wisdom est plus loin.",
+   "en": "Against keeps: don't attack them, snipe landmarks with trebuchets to eliminate him. Hit the TC first if the House of Wisdom is further away."
+  },
+  {
+   "id": "UOHPB6LxNq4-012",
+   "video": "UOHPB6LxNq4",
+   "ts": "47:02",
+   "t": 2822,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=2822s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "placement"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [
+    "byzantines"
+   ],
+   "map": null,
+   "fr": "Contre les Byzantins, un TC avancé est risqué : leur bélier est très fort.",
+   "en": "Against Byzantines, a forward TC is risky: their ram is very strong."
+  },
+  {
+   "id": "UOHPB6LxNq4-013",
+   "video": "UOHPB6LxNq4",
+   "ts": "48:10",
+   "t": 2890,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=2890s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "placement",
+    "landmark"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "House of Wisdom en avant puis éliminé par un bélier ? Si l'adversaire est déjà dans ta base, la partie était perdue bien avant ; la placer à l'arrière fait perdre du temps de trajet.",
+   "en": "House of Wisdom forward, then rammed and eliminated? If the opponent is already ramming in your base, the game was lost long before; placing it at the back costs travel time."
+  },
+  {
+   "id": "UOHPB6LxNq4-014",
+   "video": "UOHPB6LxNq4",
+   "ts": "50:48",
+   "t": 3048,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=3048s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "composition",
+    "counter"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [
+    "byzantines"
+   ],
+   "map": null,
+   "fr": "Contre les Byzantins (limitanei, archers longs mercenaires, javelots) : champs de tir, les archers tuent tout dans leur armée. Tuer des mercenaires vaut cher. Wheelbarrow pour fuir et chasser les béliers.",
+   "en": "Against Byzantines (limitanei, mercenary longbows, javelins): archery ranges, archers kill everything in their army. Killing mercenaries is high value. Wheelbarrow to escape and snipe rams."
+  },
+  {
+   "id": "UOHPB6LxNq4-015",
+   "video": "UOHPB6LxNq4",
+   "ts": "52:25",
+   "t": 3145,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=3145s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "micro"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [
+    "byzantines"
+   ],
+   "map": null,
+   "fr": "Couper l'armée byzantine en deux : pousser l'armée entière sur la moitié isolée. Les Byzantins ne doivent jamais séparer leurs archers des limitanei.",
+   "en": "Split the Byzantine army in two: push your whole army onto the isolated half. Byzantines must never separate their archers from their limitanei."
+  },
+  {
+   "id": "UOHPB6LxNq4-016",
+   "video": "UOHPB6LxNq4",
+   "ts": "59:06",
+   "t": 3546,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=3546s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "timing",
+    "upgrades"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Pendant le passage d'âge, ne pas s'engager à fond : mourir juste avant l'âge est la pire erreur. Avoir les ressources pour toutes les améliorations dès l'âge, et gagner du temps avant le combat.",
+   "en": "During the age-up, don't commit: dying right before the age is the dumbest mistake. Have resources for every upgrade on age-up, and buy time before fighting."
+  },
+  {
+   "id": "UOHPB6LxNq4-017",
+   "video": "UOHPB6LxNq4",
+   "ts": "1:03:15",
+   "t": 3795,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=3795s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "matchup"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [
+    "english"
+   ],
+   "map": null,
+   "fr": "Abbassides contre Anglais : les Abbassides gagnent l'économie, les Anglais ont un meilleur jeu tardif et peuvent pousser tôt. Si l'Anglais ne fait pas de dégâts tôt, il perd à l'économie.",
+   "en": "Abbasid vs English: Abbasids win the economy, English have the better late game and can push early. If English do no early damage, they lose to the economy."
+  },
+  {
+   "id": "UOHPB6LxNq4-018",
+   "video": "UOHPB6LxNq4",
+   "ts": "1:09:03",
+   "t": 4143,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=4143s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "counter"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [
+    "english"
+   ],
+   "map": null,
+   "fr": "Contre archers longs et tours (cheese anglais) : ouvrir double écurie pour pouvoir masser, une seule ne suffit pas. Protéger sa double ligne de bois.",
+   "en": "Against longbows and towers (English cheese): open double stable to out-mass, one isn't enough. Protect your double woodline."
+  },
+  {
+   "id": "UOHPB6LxNq4-019",
+   "video": "UOHPB6LxNq4",
+   "ts": "1:13:11",
+   "t": 4391,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=4391s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "timing"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "En avance, le plus sûr est de continuer à produire des unités. Ne pas compter sur l'adversaire pour jouer correctement.",
+   "en": "When ahead, the safest play is to keep making units. Don't count on the opponent playing correctly."
+  },
+  {
+   "id": "UOHPB6LxNq4-020",
+   "video": "UOHPB6LxNq4",
+   "ts": "1:16:13",
+   "t": 4573,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=4573s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "production"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Atout abbasside : pendant le passage d'âge, on continue à produire des unités.",
+   "en": "Abbasid strength: while aging up, you keep producing units."
+  },
+  {
+   "id": "UOHPB6LxNq4-021",
+   "video": "UOHPB6LxNq4",
+   "ts": "1:24:14",
+   "t": 5054,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=5054s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "matchup",
+    "composition"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [
+    "knights_templar"
+   ],
+   "map": null,
+   "fr": "Contre les Templiers : jusqu'au Féodal, avantage abbasside (multi-TC), les Templiers sont meilleurs à l'Impérial. Contre une masse de lanciers lourds, arbalétriers ou ghulams.",
+   "en": "Against Templars: Abbasids are better until Feudal (multi-TC), Templars better in Imperial. Against heavy spear masses, crossbows or ghulams."
+  },
+  {
+   "id": "UOHPB6LxNq4-022",
+   "video": "UOHPB6LxNq4",
+   "ts": "1:33:36",
+   "t": 5616,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=5616s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "build"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "En multi-TC, être aussi gourmand que possible sans mourir. En 3 TC contre 2, viser la masse d'unités plutôt que des unités chères.",
+   "en": "On multi-TC, be as greedy as possible without dying. On 3 TC vs 2, go for unit mass rather than high-tier units."
+  },
+  {
+   "id": "UOHPB6LxNq4-023",
+   "video": "UOHPB6LxNq4",
+   "ts": "1:37:12",
+   "t": 5832,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=5832s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "relics"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Une relique contre quatre, ça passe si tu as 3 TC contre 2 ; avec autant de TC, c'est un problème.",
+   "en": "One relic to his four is fine if you're 3 TC vs 2; on equal TCs it's a problem."
+  },
+  {
+   "id": "UOHPB6LxNq4-024",
+   "video": "UOHPB6LxNq4",
+   "ts": "1:38:43",
+   "t": 5923,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=5923s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "siege"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [
+    "knights_templar"
+   ],
+   "map": null,
+   "fr": "Contre les Templiers (forteresses, sites sacrés) : ne pas se battre près des sites sacrés, faire des mangonneaux contre ses archers, abattre ses forteresses (elles lui donnent de l'or via les pèlerins).",
+   "en": "Against Templars (fortresses, sacred sites): don't fight near sacred sites, make mangonels against his archers, knock down his fortresses (they give him gold via pilgrims)."
+  },
+  {
+   "id": "UOHPB6LxNq4-025",
+   "video": "UOHPB6LxNq4",
+   "ts": "1:43:04",
+   "t": 6184,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=6184s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "economy",
+    "upgrades"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Avec beaucoup de villageois, un groupe dédié à la pierre construit des donjons partout. Fin de partie : Administration Wing (production plus rapide, bâtiments regroupés), Camel Support (armure pour toutes les unités).",
+   "en": "With lots of villagers, a dedicated stone group builds keeps everywhere. Late game: Administration Wing (faster production, stacked buildings), Camel Support (armor for all units)."
+  },
+  {
+   "id": "UOHPB6LxNq4-026",
+   "video": "UOHPB6LxNq4",
+   "ts": "1:45:47",
+   "t": 6347,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=6347s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "timing"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Attaquer même en perdant le combat, si ça le bloque au Château et le force à refaire des unités pendant que tu prends toutes les améliorations Impériales.",
+   "en": "Attack even if you lose the fight, if it keeps him in Castle making units while you get all your Imperial upgrades."
+  },
+  {
+   "id": "UOHPB6LxNq4-027",
+   "video": "UOHPB6LxNq4",
+   "ts": "1:53:04",
+   "t": 6784,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=6784s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "composition"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [
+    "knights_templar"
+   ],
+   "map": null,
+   "fr": "Contre les chevaliers teutoniques (très tanky) : couleuvriniers. Composition finale : ghulams, lanciers, couleuvriniers, chameaux pour l'armure et mangonneaux.",
+   "en": "Against Teutonic Knights (very tanky): hand cannons. Final comp: ghulams, spears, hand cannons, camels for armor, and mangonels."
+  },
+  {
+   "id": "UOHPB6LxNq4-028",
+   "video": "UOHPB6LxNq4",
+   "ts": "2:03:38",
+   "t": 7418,
+   "link": "https://www.youtube.com/watch?v=UOHPB6LxNq4&t=7418s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "civ"
+   ],
+   "civs": [
+    "abbasid_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Règle abbasside : si l'adversaire est gourmand, sois plus gourmand ; s'il est agressif, défends et gagne.",
+   "en": "Abbasid rule: if they're greedy, be greedier; if they're aggressive, defend and win."
+  },
+  {
+   "id": "d_FEca71_Xo-001",
+   "video": "d_FEca71_Xo",
+   "ts": "0:43",
+   "t": 43,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=43s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "map",
+    "civ"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Saint-Empire : aucune mauvaise carte (terre, hybride, eau, cartes bizarres). Unités un peu faibles comparées à d'autres civs, mais stratégiquement très flexible.",
+   "en": "HRE: no bad maps (land, hybrid, water, odd maps). Units are somewhat lacking compared to other civs, but strategically very flexible."
+  },
+  {
+   "id": "d_FEca71_Xo-002",
+   "video": "d_FEca71_Xo",
+   "ts": "2:15",
+   "t": 135,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=135s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "economy",
+    "build"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Le prélat pousse les cerfs (pas besoin d'éclaireur). Ouverture sur les cerfs = Château rapide ou agression Féodale, pas 2 TC. Récolter les cerfs vite avant l'arrivée de la cavalerie adverse ; ouvrir cerfs fait économiser environ 2 000 de nourriture.",
+   "en": "The prelate pushes deer (no scout needed). A deer opening means fast Castle or Feudal aggression, not 2 TC. Gather the deer fast before enemy cavalry arrives; a deer opening saves about 2,000 food."
+  },
+  {
+   "id": "d_FEca71_Xo-003",
+   "video": "d_FEca71_Xo",
+   "ts": "5:23",
+   "t": 323,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=323s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "defense"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Tour sur l'or au Saint-Empire : 3 villageois sur la pierre suffisent pour l'améliorer, plus simple qu'avec d'autres civs.",
+   "en": "Tower on gold as HRE: 3 villagers on stone are enough to upgrade it, easier than with other civs."
+  },
+  {
+   "id": "d_FEca71_Xo-004",
+   "video": "d_FEca71_Xo",
+   "ts": "8:04",
+   "t": 484,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=484s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "landmark"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Burgrave Palace n'est plus un monument d'all-in : le buff de dégâts de charge rend l'infanterie bien meilleure et permet aussi de prendre les reliques vite. Cathédrale si l'adversaire rush le Château sans unités.",
+   "en": "Burgrave Palace is no longer an all-in landmark: the charge damage buff makes infantry much better and also lets you grab relics fast. Go Cathedral if the opponent rushes Castle with no units."
+  },
+  {
+   "id": "d_FEca71_Xo-005",
+   "video": "d_FEca71_Xo",
+   "ts": "9:51",
+   "t": 591,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=591s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "composition"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [
+    "macedonian_dynasty"
+   ],
+   "map": null,
+   "fr": "Contre les Macédoniens : masse de lanciers, bons contre leurs cataphractes et leurs arbalétriers du monument. Toujours mélanger lanciers et hommes d'armes au Saint-Empire.",
+   "en": "Against Macedonians: mass spearmen, good against their cataphracts and their landmark crossbows. Always mix spears and men-at-arms as HRE."
+  },
+  {
+   "id": "d_FEca71_Xo-006",
+   "video": "d_FEca71_Xo",
+   "ts": "11:42",
+   "t": 702,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=702s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "economy"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Pas besoin de sortir loin sur la carte (tour, murs, villageois perdus) : avec les reliques, passer tôt aux fermes.",
+   "en": "No need to go far out on the map (tower, walls, lost villagers): with relics, go to farms early."
+  },
+  {
+   "id": "d_FEca71_Xo-007",
+   "video": "d_FEca71_Xo",
+   "ts": "13:01",
+   "t": 781,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=781s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "relics",
+    "defense"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Avec beaucoup de reliques, rester au Château est correct. Mettre des reliques dans les tours les rend très fortes ; tours Springald et bombarde pour défendre.",
+   "en": "With many relics, staying in Castle is fine. Putting relics in towers makes them very strong; springald and bombard towers for defense."
+  },
+  {
+   "id": "d_FEca71_Xo-008",
+   "video": "d_FEca71_Xo",
+   "ts": "14:07",
+   "t": 847,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=847s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "counter",
+    "raid"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [
+    "macedonian_dynasty"
+   ],
+   "map": null,
+   "fr": "Contre un Impérial rapide macédonien (spam de cataphractes avec l'argent) : l'empêcher de miner pierre et or.",
+   "en": "Against a Macedonian fast Imperial (cataphract spam from silver): deny his stone and gold mining."
+  },
+  {
+   "id": "d_FEca71_Xo-009",
+   "video": "d_FEca71_Xo",
+   "ts": "17:09",
+   "t": 1029,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=1029s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "economy",
+    "composition"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Une fois l'économie lancée, perdre des villageois n'est plus grave. Contre une masse d'archers : armure, lanciers, écuries. Hommes d'armes bien meilleurs que lanciers contre les springalds.",
+   "en": "Once the economy is set, losing villagers no longer matters. Against archer masses: armor, spears, stables. Men-at-arms are much better than spears against springalds."
+  },
+  {
+   "id": "d_FEca71_Xo-010",
+   "video": "d_FEca71_Xo",
+   "ts": "26:16",
+   "t": 1576,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=1576s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "civ",
+    "production"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Le Saint-Empire n'est pas top au haut niveau, mais une fois l'économie posée : imprimer des unités, raider partout, poser des donjons partout. Très pénible à affronter.",
+   "en": "HRE isn't great at top level, but once the economy is set: print units, raid everywhere, spam keeps everywhere. Very annoying to face."
+  },
+  {
+   "id": "d_FEca71_Xo-011",
+   "video": "d_FEca71_Xo",
+   "ts": "29:36",
+   "t": 1776,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=1776s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "matchup",
+    "build"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [
+    "rus"
+   ],
+   "map": null,
+   "fr": "Contre les Rus : 2 TC plutôt que Château rapide. Château rapide contre Château rapide avec Kremlin, ils massent les archers montés et contrent le Saint-Empire.",
+   "en": "Against Rus: 2 TC rather than fast Castle. Fast Castle against fast Castle with Kremlin, they mass horse archers and counter HRE."
+  },
+  {
+   "id": "d_FEca71_Xo-012",
+   "video": "d_FEca71_Xo",
+   "ts": "31:12",
+   "t": 1872,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=1872s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "raid",
+    "build"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [
+    "rus"
+   ],
+   "map": null,
+   "fr": "Contre les Rus, on peut ouvrir caserne pour tuer leurs cabanes de chasse (populaire ces derniers mois).",
+   "en": "Against Rus, you can open barracks to kill their hunting cabins (popular in recent months)."
+  },
+  {
+   "id": "d_FEca71_Xo-013",
+   "video": "d_FEca71_Xo",
+   "ts": "31:52",
+   "t": 1912,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=1912s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "economy"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Astuce : envoyer 8 villageois sur la pierre avec le prélat, la récolter vite puis repartir. Un prélat doit inspirer un groupe complet (9 villageois, pas 8).",
+   "en": "Trick: send 8 villagers to stone with the prelate, mine it fast, then leave. A prelate should inspire a full group (9 villagers, not 8)."
+  },
+  {
+   "id": "d_FEca71_Xo-014",
+   "video": "d_FEca71_Xo",
+   "ts": "54:00",
+   "t": 3240,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=3240s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "economy",
+    "build"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [
+    "rus",
+    "ayyubids"
+   ],
+   "map": null,
+   "fr": "Contre une civ de tempo en Château rapide (Rus, Ayyoubides), sécuriser les cerfs : sinon pénurie de nourriture et production à zéro. En 2 TC, ne jamais ouvrir sur les cerfs (trajets, inactivité).",
+   "en": "Against a tempo fast-Castle civ (Rus, Ayyubids), secure the deer: otherwise food runs out and production stops. On 2 TC, never open on deer (walking, idle time)."
+  },
+  {
+   "id": "d_FEca71_Xo-015",
+   "video": "d_FEca71_Xo",
+   "ts": "57:12",
+   "t": 3432,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=3432s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "landmark",
+    "upgrades"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [
+    "rus",
+    "french"
+   ],
+   "map": null,
+   "fr": "Meinwerk Palace quand ses améliorations servent : chevaliers avec +2 armure (8 et plus) contre les archers montés rus ; bonus des lanciers et cavaliers contre les Français.",
+   "en": "Meinwerk Palace when its upgrades pay off: knights with +2 armor (8+) against Rus horse archers; spear and horseman bonuses against French."
+  },
+  {
+   "id": "d_FEca71_Xo-016",
+   "video": "d_FEca71_Xo",
+   "ts": "1:00:52",
+   "t": 3652,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=3652s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "relics",
+    "build"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [
+    "rus"
+   ],
+   "map": null,
+   "fr": "Château rapide Cathédrale : faire aussi un prélat depuis le TC, une relique vaut bien un villageois. Ensuite Steeled Arrow et Textiles : les garnisons font plus de dégâts quand il plonge, les villageois tiennent plus.",
+   "en": "Fast Castle Cathedral: also make a prelate from the TC, a relic is worth a villager. Then Steeled Arrow and Textiles: garrisons hit harder when he dives, villagers survive longer."
+  },
+  {
+   "id": "d_FEca71_Xo-017",
+   "video": "d_FEca71_Xo",
+   "ts": "1:05:49",
+   "t": 3949,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=3949s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "defense"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [
+    "rus"
+   ],
+   "map": null,
+   "fr": "Sous la plongée : tant que l'économie n'est pas entièrement à l'arrêt, perdre des villageois est acceptable. Il lui est plus dur de remplacer ses archers montés que toi tes villageois. Tours bombarde avec reliques.",
+   "en": "Under a dive: as long as your economy isn't fully idle, losing villagers is fine. Replacing his horse archers is harder than replacing your villagers. Bombard towers with relics."
+  },
+  {
+   "id": "d_FEca71_Xo-018",
+   "video": "d_FEca71_Xo",
+   "ts": "1:22:21",
+   "t": 4941,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=4941s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "matchup",
+    "counter"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [
+    "rus"
+   ],
+   "map": null,
+   "fr": "Rus contre Saint-Empire : les streltsy fauchent toute la mêlée du Saint-Empire, et l'or passif rus ne s'arrête jamais. Chevaliers à 10 d'armure contre leurs cavaliers ; ne pas répondre lanciers plus cavaliers.",
+   "en": "Rus vs HRE: streltsy shred all HRE melee, and Rus passive gold never stops. Knights with 10 armor against their horsemen; don't answer with spears plus horsemen."
+  },
+  {
+   "id": "d_FEca71_Xo-019",
+   "video": "d_FEca71_Xo",
+   "ts": "1:44:11",
+   "t": 6251,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=6251s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "raid"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [
+    "house_of_lancaster"
+   ],
+   "map": null,
+   "fr": "Contre Lancastre avec une très bonne apparition (sanglier, cerfs, or proches) : all-in Féodal avec cavaliers puis hommes d'armes cachés. En 2 TC, il prendrait le Château très vite.",
+   "en": "Against Lancaster with a great spawn (boar, deer, gold close): Feudal all-in with horsemen then hidden men-at-arms. On 2 TC, he'd reach Castle very fast."
+  },
+  {
+   "id": "d_FEca71_Xo-020",
+   "video": "d_FEca71_Xo",
+   "ts": "1:45:02",
+   "t": 6302,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=6302s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "defense"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [
+    "french"
+   ],
+   "map": null,
+   "fr": "Contre une civ très agressive (Français, Jeanne d'Arc) : ouvrir caserne et lanciers pour bloquer son or et refuser cerfs ou poissons, puis « Château rapide lent » avec tours, quelques unités et fermes.",
+   "en": "Against a very aggressive civ (French, Jeanne d'Arc): open barracks and spears to block his gold and deny deer or fish, then a 'slow fast Castle' with towers, a few units and farms."
+  },
+  {
+   "id": "d_FEca71_Xo-021",
+   "video": "d_FEca71_Xo",
+   "ts": "1:55:22",
+   "t": 6922,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=6922s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "micro"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [
+    "french"
+   ],
+   "map": null,
+   "fr": "Contre Jeanne d'Arc : cibler l'héroïne. Écarter les hommes d'armes et reculer dès qu'elle charge (dégâts de zone).",
+   "en": "Against Jeanne d'Arc: target-fire her. Spread your men-at-arms and back off when she charges (area damage)."
+  },
+  {
+   "id": "d_FEca71_Xo-022",
+   "video": "d_FEca71_Xo",
+   "ts": "1:56:52",
+   "t": 7012,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=7012s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "timing"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "S'il a beaucoup d'unités, il ne passe pas l'âge : continuer à le forcer à produire et pousser sans arrêt, tu finiras par le dépasser.",
+   "en": "If he has lots of units, he isn't aging up: keep forcing him to produce and keep pushing, you'll outscale him."
+  },
+  {
+   "id": "d_FEca71_Xo-023",
+   "video": "d_FEca71_Xo",
+   "ts": "2:03:19",
+   "t": 7399,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=7399s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "scouting"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [
+    "ayyubids"
+   ],
+   "map": null,
+   "fr": "Lire l'adversaire : une tour posée tôt sans combat au Féodal annonce un Château rapide. Frapper la tour en construction lui fait perdre du bois s'il l'annule.",
+   "en": "Read the opponent: an early tower with no Feudal fight means a fast Castle. Hitting the tower under construction costs him wood if he cancels."
+  },
+  {
+   "id": "d_FEca71_Xo-024",
+   "video": "d_FEca71_Xo",
+   "ts": "2:12:00",
+   "t": 7920,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=7920s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "composition"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [
+    "ayyubids"
+   ],
+   "map": null,
+   "fr": "Guerre d'archers au Féodal : garder l'avantage en archers, ensuite tes lanciers et ta mêlée dominent. L'infanterie rapide du Saint-Empire est très forte au Féodal.",
+   "en": "Feudal archer war: keep the archer lead, then your spears and melee dominate. HRE fast infantry is very strong in Feudal."
+  },
+  {
+   "id": "d_FEca71_Xo-025",
+   "video": "d_FEca71_Xo",
+   "ts": "2:14:08",
+   "t": 8048,
+   "link": "https://www.youtube.com/watch?v=d_FEca71_Xo&t=8048s",
+   "who": "BeastyQt",
+   "kind": "pro",
+   "topics": [
+    "siege"
+   ],
+   "civs": [
+    "holy_roman_empire"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Variante sûre : tuer au bélier son monument en construction, il ne peut plus passer l'âge.",
+   "en": "Safe option: ram down his landmark under construction, he can never age up."
   }
  ]
 }
