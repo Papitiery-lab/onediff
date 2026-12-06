@@ -92,20 +92,37 @@ function Tile({ g, first = false }: { g: Game; first?: boolean }) {
 
 export const generateMetadata = () => seoPage("home", "");
 
-/** Tells search engines the site's name and that it can be searched (sitelinks search box). */
+/**
+ * Tells search engines the site's name, its other spellings (people type "one diff") and that it can be
+ * searched (sitelinks search box). Organization gives Google the logo next to the name.
+ */
 function SiteJsonLd() {
   const base = siteUrl();
+  const names = { name: "1DIFF", alternateName: ["OneDiff", "One Diff", "1 DIFF", "onediff.app"] };
   const data = {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "1DIFF",
-    url: `${base}/`,
-    inLanguage: ["fr", "en"],
-    potentialAction: {
-      "@type": "SearchAction",
-      target: { "@type": "EntryPoint", urlTemplate: `${base}/aoe4/recherche?q={search_term_string}` },
-      "query-input": "required name=search_term_string",
-    },
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${base}/#website`,
+        ...names,
+        url: `${base}/`,
+        inLanguage: ["fr", "en"],
+        publisher: { "@id": `${base}/#organization` },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: { "@type": "EntryPoint", urlTemplate: `${base}/aoe4/recherche?q={search_term_string}` },
+          "query-input": "required name=search_term_string",
+        },
+      },
+      {
+        "@type": "Organization",
+        "@id": `${base}/#organization`,
+        ...names,
+        url: `${base}/`,
+        logo: `${base}/app-icons/icon-512.png`,
+      },
+    ],
   };
   // JSON.stringify output is safe inside a script tag once "<" is escaped.
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;

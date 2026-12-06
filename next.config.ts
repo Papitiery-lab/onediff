@@ -19,6 +19,18 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "champions.pokemon.com", pathname: "/images/**" },
     ],
   },
+  // The old Vercel address sends visitors and search engines to onediff.app, so Google indexes one site only.
+  // Sign-in callbacks and the API stay reachable there for logins already under way.
+  async redirects() {
+    return [
+      {
+        source: "/:path((?!api/|connexion/).*)",
+        has: [{ type: "host", value: "replay-lab-phi.vercel.app" }],
+        destination: "https://onediff.app/:path",
+        permanent: true,
+      },
+    ];
+  },
   // The service worker must never be cached, or the installed apps would miss updates.
   async headers() {
     return [
