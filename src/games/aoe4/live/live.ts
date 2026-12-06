@@ -133,5 +133,6 @@ export function teamPlanHref(view: Pick<LiveView, "game" | "allies" | "opponents
   const q = new URLSearchParams({ mode: `rm_${size}v${size}` });
   view.allies.forEach((p, i) => q.set(`n${i + 1}`, p.civilization));
   theirs.forEach((p, i) => q.set(`e${i + 1}`, p.civilization));
+  if (view.game?.map) q.set("carte", view.game.map);
   return `/aoe4/outils/compositions?${q}`;
 }

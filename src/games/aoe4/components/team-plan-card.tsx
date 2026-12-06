@@ -139,6 +139,30 @@ export function TeamPlanCard({ view, me, compact = false }: { view: PlanView; me
         <Notes title={labels.enemyNotes} lines={view.enemy} tone="border-l-info" />
       </div>
 
+      {view.map && (
+        <div className="space-y-3 rounded-xl border border-l-4 border-border border-l-info bg-card/60 p-4">
+          <h3 className="font-semibold">{view.map.name}</h3>
+          <p className="flex flex-wrap gap-1.5">
+            {view.map.tags.map((tag) => (
+              <span key={tag} className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+                {tag}
+              </span>
+            ))}
+          </p>
+          {!compact && <p className="text-sm text-muted-foreground">{view.map.layout}</p>}
+          {view.map.notes.length > 0 && (
+            <ul className="list-disc space-y-1 pl-5 text-sm">
+              {view.map.notes.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          )}
+          <Link href={view.map.href} className="inline-block text-sm font-medium text-info-text hover:underline">
+            {view.map.open} →
+          </Link>
+        </div>
+      )}
+
       {!compact && view.enemies.length > 0 && (
         <div className="space-y-3">
           <h3 className="text-lg font-semibold">{labels.theirs}</h3>

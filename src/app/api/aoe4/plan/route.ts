@@ -12,6 +12,6 @@ export async function GET(req: Request) {
   const ours = civsFrom((k) => sp.get(k), "n", size);
   const theirs = civsFrom((k) => sp.get(k), "e", size);
   if (ours.length !== size) return Response.json({ error: "team" }, { status: 400 });
-  const view = await planView(mode, ours, theirs, sp.get("lang") === "en" ? "en" : "fr");
+  const view = await planView(mode, ours, theirs, sp.get("lang") === "en" ? "en" : "fr", sp.get("carte"));
   return Response.json(view, { headers: { "Cache-Control": "public, max-age=300" } });
 }

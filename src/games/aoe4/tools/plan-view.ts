@@ -12,6 +12,9 @@ import { counterUnits, getUnits, type DataUnit } from "@/games/aoe4/data/counter
 import { itemIcon, itemIconMap } from "@/games/aoe4/data/item-icons";
 import { dataKey, label } from "@/games/aoe4/data/names";
 import { getMatchupStats } from "@/games/aoe4/tools/matchups";
+import { MAPS, mapSheet } from "@/games/aoe4/maps/maps";
+import { mapNotes } from "@/games/aoe4/maps/notes";
+import { mapSheetHref } from "@/games/aoe4/maps/map-in-game";
 import sampleData from "@/games/aoe4/tools/data/team-sample.json";
 import {
   EMPTY_SAMPLE,
@@ -42,12 +45,15 @@ export function civsFrom(get: (key: string) => string | null | undefined, prefix
     .map((i) => get(`${prefix}${i}`))
     .filter((c): c is string => !!c && TEAM_CIVS.includes(c));
 }
-export function planHref(mode: TeamMode, ours: string[], theirs: string[]): string {
+export function planHref(mode: TeamMode, ours: string[], theirs: string[], map?: string | null): string {
   const q = new URLSearchParams({ mode });
   ours.forEach((c, i) => q.set(`n${i + 1}`, c));
   theirs.forEach((c, i) => q.set(`e${i + 1}`, c));
+  if (map) q.set("carte", map);
   return `${PLAN_PATH}?${q}`;
 }
+/** Maps with a sheet, for the map picker: slug and name. */
+export const PLAN_MAPS = MAPS.map((m) => ({ slug: m.slug, name: m.name }));
 
 async function winRates(mode: TeamMode): Promise<Record<string, number>> {
   try {
@@ -106,13 +112,15 @@ export type PlanView = {
   enemies: PlayerView[];
   team: string[];
   enemy: string[];
+  /** The map, when it has a sheet: traits and what it means for this team. */
+  map: { name: string; tags: string[]; layout: string; notes: string[]; href: string; open: string } | null;
   labels: { plan: string; chance: string; army: string; theirs: string; theirArmy: string; teamNotes: string; enemyNotes: string; open: string };
 };
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 /** The plan of `ours` (against `theirs` when known), with every text in `lang`. */
-export async function planView(mode: TeamMode, ours: string[], theirs: string[], lang: Lang): Promise<PlanView> {
+export async function planView(mode: TeamMode, ours: string[], theirs: string[], lang: Lang, map?: string | null): Promise<PlanView> {
   const size = teamSize(mode);
   ours = ours.slice(0, size);
   theirs = theirs.slice(0, size);
@@ -123,7 +131,9 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
     getUnits().catch(() => null),
     itemIconMap().catch(() => new Map<string, string>()),
   ]);
-  const plan = teamPlan(model, ours, theirs, counterPicker(units));
+  const sheet = mapSheet(map);
+  const plan = teamPlan(model, ours, theirs, counterPicker(units), sheet ? { favours: sheet.favours, hinders: sheet.hinders } : undefined);
+  const tm = createTranslator({ locale: lang, messages: lang === "en" ? en : fr, namespace: "Aoe4Maps" });
   const list = (civs: string[]) => new Intl.ListFormat(intlLocale(lang), { type: "conjunction" }).format(civs.map((c) => civLabel(c, lang)));
   const line = (l: Line) => {
     const values: Record<string, string | number> = {};
@@ -154,13 +164,28 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
   });
   return {
     mode,
-    href: planHref(mode, ours, theirs),
+    href: planHref(mode, ours, theirs, sheet?.slug),
     chance: plan.chance,
     chanceText: pct(plan.chance * 100, lang),
     players: plan.players.map(player),
     enemies: plan.enemies.map(player),
     team: plan.team.map(line),
     enemy: plan.enemy.map(line),
+    map: sheet
+      ? {
+          name: tm("inGame", { map: sheet.name }),
+          tags: [
+            tm("kind", { kind: sheet.kind }),
+            tm("openness", { value: sheet.openness }),
+            tm("walls", { value: sheet.walls }),
+            tm("goldExposure", { value: sheet.gold.exposure }),
+          ],
+          layout: sheet.layout[lang],
+          notes: mapNotes(sheet, ours, 4).map((n) => tm(`notes.${n.key}`, { civs: n.values.civs ? list(n.values.civs) : "" })),
+          href: mapSheetHref(sheet.ids[0], size),
+          open: tm("openSheet"),
+        }
+      : null,
     labels: {
       plan: t("plan"),
       chance: t("chanceLabel"),

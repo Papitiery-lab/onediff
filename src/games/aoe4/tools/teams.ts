@@ -294,11 +294,16 @@ const aggression = (theirs: string[]) => (theirs.length ? theirs.filter((c) => E
  * aggressive civs, early plans punish greedy ones), then balanced inside the team (one player
  * protects a team of boomers; a team of 3+ keeps one boomer, in the pocket).
  */
-function roles(ours: string[], theirs: string[]): Role[] {
+/** What a map rewards and makes harder (maps/maps.ts favours and hinders). */
+export type MapPlans = { favours: Tempo[]; hinders: Tempo[] };
+
+function roles(ours: string[], theirs: string[], map?: MapPlans): Role[] {
   const aggr = aggression(theirs);
   const known = theirs.length > 0;
   const score = (plan: Tempo, rank: number) => {
     let s = rank === 0 ? 1 : 0.7;
+    if (map?.favours.includes(plan)) s += 0.25;
+    if (map?.hinders.includes(plan)) s -= 0.35;
     if (!known) return s;
     // A 2nd TC is the most exposed to early hits; a fast Castle gets its defences sooner.
     if (plan === "boom") s -= 0.7 * aggr;
@@ -355,8 +360,8 @@ function armiesOf(civ: string, theirs: string[], pick?: CounterPicker): AgeArmy[
   });
 }
 
-export function teamPlan(model: TeamModel, ours: string[], theirs: string[] = [], pick?: CounterPicker): TeamPlan {
-  const rs = roles(ours, theirs);
+export function teamPlan(model: TeamModel, ours: string[], theirs: string[] = [], pick?: CounterPicker, map?: MapPlans): TeamPlan {
+  const rs = roles(ours, theirs, map);
   const pos = positions(ours, rs);
   const players: PlayerPlan[] = ours.map((civ, i) => ({
     civ,
