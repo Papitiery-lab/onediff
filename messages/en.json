@@ -1569,7 +1569,7 @@
     "more": "Next players",
     "prev": "Previous players",
     "playersSource": "aoe4world's tournament Elo ranking, refreshed every few hours."
-=======
+  },
   "LolTierList": {
     "title": "Tier list",
     "sourceLabel": "Source",

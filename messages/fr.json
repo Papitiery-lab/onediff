@@ -1569,7 +1569,7 @@
     "more": "Joueurs suivants",
     "prev": "Joueurs précédents",
     "playersSource": "Classement Elo des tournois d'aoe4world, mis à jour toutes les quelques heures."
-=======
+  },
   "LolTierList": {
     "title": "Tier list",
     "sourceLabel": "Source",

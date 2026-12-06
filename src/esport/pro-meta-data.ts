@@ -35,7 +35,8 @@ export async function proMetaData(): Promise<ProMetaData | null> {
     return null;
   }
   // A tournament held back by the pace: try again soon rather than keep a partial list for hours.
-  cacheLife(pages.length < picked.length ? "minutes" : "hours");
+  if (pages.length < picked.length) cacheLife("minutes");
+  else cacheLife("hours");
   const ids = pages.flatMap((p) => p.stages.flatMap((s) => s.groups.flatMap((g) => g.matches.filter((m) => m.winner).flatMap((m) => m.civDrafts))));
   const { drafts } = await civDrafts(ids, 400);
   return { ...proMeta(pages, drafts), tournaments: pages.map((p) => ({ page: p.page, name: p.name, tier: p.tier, end: p.end })) };
