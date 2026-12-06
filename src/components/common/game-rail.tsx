@@ -9,6 +9,7 @@ import { SOON_GAMES } from "@/games/soon/catalog";
 export const RAIL = [
   { href: "/aoe4", short: "IV", name: "Age of Empires IV", color: "bg-game-aoe4 text-[#120904]" },
   { href: "/lol", short: "LoL", name: "League of Legends", color: "bg-game-lol text-white" },
+  { href: "/sc2", short: "SC2", name: "StarCraft II", color: "bg-game-sc2 text-white" },
 ];
 
 /** The games, in a rail on the left of wide screens: you enter 1DIFF through a game. */

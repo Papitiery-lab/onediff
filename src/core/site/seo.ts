@@ -60,6 +60,7 @@ type SeoKey =
   | "esport"
   | "lol"
   | "lolChampions"
+  | "sc2"
   | "patches";
 
 /** Metadata of a page whose title and description live in the "Seo" messages (FR and EN). */

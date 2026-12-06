@@ -159,6 +159,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
                 <li>{t("sourceVisuals")}</li>
                 <li>{t("footerMicrosoft")}</li>
                 <li>{t("footerRiot")}</li>
+                <li>{t("footerBlizzard")}</li>
               </ul>
             </details>
           </div>

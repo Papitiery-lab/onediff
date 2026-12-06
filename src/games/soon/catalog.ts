@@ -74,18 +74,6 @@ export const SOON_GAMES: SoonGame[] = [
     },
   },
   {
-    id: "sc2",
-    name: "StarCraft II",
-    short: "SC2",
-    rail: "#4b6478",
-    glow: "#6fa8dc",
-    sections: ["guides", "tierList", "players", "esport", "videos"],
-    art: {
-      src: "https://blz-contentstack-images.akamaized.net/v3/assets/blt9c12f249ac15c7ec/bltbe2068a317e02d9f/6966bac0fb2fd910dbda4a26/og_image.webp",
-      position: "50% 30%",
-    },
-  },
-  {
     id: "pokemon-champions",
     name: "Pokémon Champions",
     short: "PKM",

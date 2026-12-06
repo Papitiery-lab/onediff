@@ -1,0 +1,76 @@
+import { Suspense } from "react";
+import { getLocale, getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { EmptyState } from "@/components/common/empty-state";
+import { num, type Lang } from "@/i18n/format";
+import { Sc2PlayerSearch } from "@/games/sc2/components/player-search";
+import { LeagueBadge, RaceMark } from "@/games/sc2/components/marks";
+import { Sc2Sources } from "@/games/sc2/components/sources";
+import { searchPlayers } from "@/games/sc2/pulse/client";
+import { seoMetadata } from "@/core/site/seo";
+
+export async function generateMetadata() {
+  const [t, locale] = await Promise.all([getTranslations("Sc2"), getLocale()]);
+  return seoMetadata({ path: "/sc2/joueurs", locale, title: t("playersTitle"), description: t("searchHint") });
+}
+
+async function Results({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  const q = (await searchParams).q?.trim() ?? "";
+  const [t, lang] = await Promise.all([getTranslations("Sc2"), getLocale() as Promise<Lang>]);
+  if (q.length < 2) return <p className="text-sm text-muted-foreground">{t("searchHint")}</p>;
+  const hits = await searchPlayers(q);
+  if (hits === null) return <EmptyState>{t("unavailable")}</EmptyState>;
+  if (hits.length === 0) return <EmptyState>{t("noResult", { q })}</EmptyState>;
+  return (
+    <section className="space-y-3">
+      <p className="text-sm text-muted-foreground">{t("resultsFor", { count: hits.length, q })}</p>
+      <ul className="grid gap-2 sm:grid-cols-2">
+        {hits.map((h) => (
+          <li key={h.id}>
+            <Link
+              href={`/sc2/joueurs/${h.id}`}
+              className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 transition-colors hover:border-info/60"
+            >
+              <RaceMark race={h.race} label={h.race ? t(`races.${h.race}`) : ""} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-semibold">
+                  {h.pro ? h.pro.nickname : h.name}
+                  {h.pro && <span className="ml-1.5 text-xs font-normal text-muted-foreground">{h.name}</span>}
+                </span>
+                <span className="block text-xs text-muted-foreground">
+                  {t(`regions.${h.region as "EU" | "US" | "KR" | "CN"}`)} · {t("totalGames", { n: num(h.games, lang) })}
+                </span>
+              </span>
+              <span className="flex flex-col items-end gap-1">
+                <LeagueBadge league={h.league} label={h.league ? t(`leagues.${h.league}`) : ""} />
+                <span className="font-mono text-xs tabular-nums text-muted-foreground">{num(h.rating ?? h.ratingMax, lang)}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+async function SearchBox({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  const q = (await searchParams).q;
+  return <Sc2PlayerSearch defaultValue={typeof q === "string" ? q : undefined} />;
+}
+
+export default async function Sc2Players({ searchParams }: PageProps<"/[locale]/sc2/joueurs">) {
+  const t = await getTranslations("Sc2");
+  const sp = searchParams as Promise<{ q?: string }>;
+  return (
+    <div className="space-y-8">
+      <h1 className="text-4xl font-semibold tracking-tight">{t("playersTitle")}</h1>
+      <Suspense fallback={<div className="h-11" />}>
+        <SearchBox searchParams={sp} />
+      </Suspense>
+      <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-muted/60" />}>
+        <Results searchParams={sp} />
+      </Suspense>
+      <Sc2Sources pulse />
+    </div>
+  );
+}
