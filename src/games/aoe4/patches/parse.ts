@@ -39,7 +39,8 @@ const num = (s: string) => {
 };
 
 export function classify(text: string): Omit<PatchLine, "sub" | "text"> {
-  const arrow = text.match(/(?:from\s+)?([^→]*?\d[^→]*?)\s*(?:→|->)\s*([^.;]*\d[^.;]*)/i);
+  // The new value runs to the end of the sentence: a period followed by a space or the end ("1.5 → 1.2 Food").
+  const arrow = text.match(/(?:from\s+)?([^→]*?\d[^→]*?)\s*(?:→|->)\s*(.*?\d.*?)(?:\.(?:\s|$)|;|$)/i);
   const before = arrow?.[1]?.replace(/^.*\bfrom\s+/i, "").trim();
   const after = arrow?.[2]?.trim();
   // What changes: the words before "from" (or before the old value), e.g. "Mounted Villager cost increased".

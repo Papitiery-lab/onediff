@@ -15,6 +15,7 @@ describe("classify", () => {
   });
   it("keeps before and after, and spots fixes", () => {
     expect(classify("Grenadier damage increased from 12 → 13.")).toMatchObject({ before: "12", after: "13" });
+    expect(classify("Deer decay rate while being carried reduced from 1.5 → 1.2 Food per second.")).toMatchObject({ before: "1.5", after: "1.2 Food per second", effect: "buff" });
     expect(classify("Fixed a bug which prevented Jin Stormlances from damaging individual targets.").effect).toBe("fix");
     expect(classify("Starting Karma increased from 100 to 300 points.").effect).toBe("buff");
   });
