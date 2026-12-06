@@ -996,7 +996,8 @@
     "source1v1": "Based on aoe4world ranked 1v1 win rates and matchups, our civ sheets and data.aoe4world bonus damage.",
     "best1v1": "Best civs",
     "bestVs1v1": "Best civs against {civs}",
-    "matchGames": "{n, plural, one {# game} other {# games}}"
+    "matchGames": "{n, plural, one {# game} other {# games}}",
+    "map": "Map"
   },
   "Seo": {
     "home": {

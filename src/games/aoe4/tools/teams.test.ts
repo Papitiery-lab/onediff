@@ -129,3 +129,11 @@ describe("1v1", () => {
     expect(best[0].civs).toEqual(["mongols"]);
   });
 });
+
+describe("maps", () => {
+  it("leans toward the plans a map rewards and away from the ones it hinders", () => {
+    const m = teamModel(sample, {});
+    expect(teamPlan(m, ["english"]).players[0].role).toBe("pressure");
+    expect(teamPlan(m, ["english"], [], undefined, { favours: ["boom"], hinders: ["pressure", "rush"] }).players[0].role).toBe("boom");
+  });
+});
