@@ -1,7 +1,7 @@
 import { cacheLife } from "next/cache";
 import { gamesLeaderboard } from "./labels";
 import { AOE4WORLD_HEADERS } from "./user-agent";
-import type { CivAgeups, RankGroup } from "../analysis/age-benchmark";
+import type { AgeupKind, AgeupStats, CivAgeups, CivMatchup, RankGroup, TimingBucket } from "../analysis/age-benchmark";
 import type {
   CivStats,
   Game,
@@ -257,29 +257,64 @@ export async function getMatchupStats(leaderboard = "rm_solo"): Promise<{ patch:
 type AgeupRow = {
   civilization: string;
   player_games_count: number;
+  win_rate: number | null;
+  age2_pbgid: number | null;
   age2_finished_at_average: number | null;
   age3_finished_at_average: number | null;
   age4_finished_at_average: number | null;
 };
 
+const ageupRow = (r: AgeupRow): CivAgeups => ({
+  civ: r.civilization,
+  games: r.player_games_count,
+  winRate: r.win_rate ?? null,
+  feudal: r.age2_finished_at_average,
+  castle: r.age3_finished_at_average,
+  imperial: r.age4_finished_at_average,
+  landmark: r.age2_pbgid,
+});
+
+const ageupQuery = (kind: AgeupKind, rank: RankGroup | null, civ?: string) =>
+  `kind=${kind}${rank ? `&rank_level=${rank}` : ""}${civ ? `&civilization=${encodeURIComponent(civ)}` : ""}`;
+
 /**
- * Average age-up times of each civilization in ranked 1v1 on the current patches, for one rank group
- * (all ranks when null). Undocumented route of aoe4world's age-up page, open to us "within reason"
- * (aoe4world on Discord, Dec 2026): one request per rank group, cached for a day.
+ * Average age-up times of each civilization, and of each Feudal landmark, in one ranked mode on the
+ * current patches, for one rank group (all ranks when null). Undocumented route of aoe4world's age-up
+ * page, open to us "within reason" (aoe4world on Discord, Dec 2026): one request per mode and rank
+ * group, cached for a day. Only the rows we use are kept (the answer weighs about 600 KB).
  */
-export async function getAgeupStats(rank: RankGroup | null): Promise<CivAgeups[]> {
+export async function getAgeupStats(rank: RankGroup | null, kind: AgeupKind = "rm_solo"): Promise<AgeupStats> {
   "use cache: remote";
   cacheLife("days");
-  const j = await getJson<{ data: { age1: AgeupRow[] } }>(
-    `/api/v0/stats/analytics/ageups?kind=rm_solo${rank ? `&rank_level=${rank}` : ""}`,
+  const j = await getJson<{
+    data: { age1: AgeupRow[]; "age1-2": AgeupRow[] };
+    ageups_metadata?: { pbgid: number; name: string; civs: string[]; new_age: number }[];
+  }>(`/api/v0/stats/analytics/ageups?${ageupQuery(kind, rank)}`);
+  return {
+    civs: j.data.age1.filter((r) => r.civilization).map(ageupRow),
+    byLandmark: (j.data["age1-2"] ?? []).filter((r) => r.civilization && r.age2_pbgid).map(ageupRow),
+    landmarks: (j.ageups_metadata ?? []).map((m) => ({ pbgid: m.pbgid, name: m.name, civs: m.civs, newAge: m.new_age })),
+  };
+}
+
+/** Wins and losses by age-up time (5 s steps) for one civilization, mode and rank group. Cached for a day. */
+export async function getAgeupDistribution(civ: string, rank: RankGroup | null, kind: AgeupKind = "rm_solo"): Promise<TimingBucket[]> {
+  "use cache: remote";
+  cacheLife("days");
+  const j = await getJson<{ data: { grouping_label: string; time_group: number; win_count: number; loss_count: number }[] }>(
+    `/api/v0/stats/analytics/ageups/distribution?${ageupQuery(kind, rank, civ)}`,
   );
-  return j.data.age1
-    .filter((r) => r.civilization)
-    .map((r) => ({
-      civ: r.civilization,
-      games: r.player_games_count,
-      feudal: r.age2_finished_at_average,
-      castle: r.age3_finished_at_average,
-      imperial: r.age4_finished_at_average,
-    }));
+  return j.data
+    .filter((r) => r.grouping_label === "age2" || r.grouping_label === "age3" || r.grouping_label === "age4")
+    .map((r) => ({ age: r.grouping_label as TimingBucket["age"], at: r.time_group, wins: r.win_count, losses: r.loss_count }));
+}
+
+/** Win rate of one civilization against each other one, for one mode and rank group. Cached for a day. */
+export async function getAgeupMatchups(civ: string, rank: RankGroup | null, kind: AgeupKind = "rm_solo"): Promise<CivMatchup[]> {
+  "use cache: remote";
+  cacheLife("days");
+  const j = await getJson<{ data: { opponent_civilization: string; player_games_count: number; win_rate: number }[] }>(
+    `/api/v0/stats/analytics/ageups/matchups?${ageupQuery(kind, rank, civ)}`,
+  );
+  return j.data.map((r) => ({ opponent: r.opponent_civilization, games: r.player_games_count, winRate: r.win_rate }));
 }
