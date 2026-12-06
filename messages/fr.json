@@ -1025,7 +1025,9 @@
     "backToAll": "Revenir à tous mes comptes (au lieu de {name} seul)",
     "showcase": "Ma vitrine",
     "allBadges": "Tous mes badges",
-    "showcaseEmpty": "Tes premiers badges viendront se ranger ici."
+    "showcaseEmpty": "Tes premiers badges viendront se ranger ici.",
+    "filterAll": "Tous",
+    "filterLabel": "Filtrer par compte"
   },
   "SoonGame": {
     "badge": "Bientôt",

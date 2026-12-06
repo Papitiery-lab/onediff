@@ -1025,7 +1025,9 @@
     "backToAll": "Back to all my accounts (instead of {name} alone)",
     "showcase": "My showcase",
     "allBadges": "All my badges",
-    "showcaseEmpty": "Your first badges will line up here."
+    "showcaseEmpty": "Your first badges will line up here.",
+    "filterAll": "All",
+    "filterLabel": "Filter by account"
   },
   "SoonGame": {
     "badge": "Coming soon",
