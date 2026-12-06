@@ -42,6 +42,7 @@ import { Compositions, EveryPlayer, Opportunities, TeamView } from "@/games/aoe4
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CountUp } from "@/components/motion/count-up";
 import { Reveal } from "@/components/motion/reveal";
+import { MapInGame } from "@/games/aoe4/maps/map-in-game";
 
 const KIND = {
   strength: { icon: CircleCheck, color: "text-success", ring: "border-success/60" },
@@ -279,6 +280,13 @@ async function Analysis({
             <H2 id="choix">{t("choices.title")}</H2>
             {keyChoices.length ? <ReadingList readings={keyChoices} /> : <p className="text-sm text-muted-foreground">{t("choices.none")}</p>}
           </section>
+
+          <MapInGame
+            map={summary.mapName}
+            civs={summary.players.filter((p) => Number(p.team) === Number(player.team)).map((p) => p.civilization)}
+            teamSize={summary.players.filter((p) => Number(p.team) === Number(player.team)).length}
+            lang={lang}
+          />
 
           <div className="grid gap-8 lg:grid-cols-2">
             <div className="space-y-6">
