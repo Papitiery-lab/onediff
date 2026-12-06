@@ -7,7 +7,8 @@ import { LocalCombobox } from "@/components/common/local-combobox";
 import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { bestTeams, TEAM_CIVS, TEAM_MODES, teamSize, type TeamMode, type TeamModel } from "@/games/aoe4/tools/teams";
-import { civsFrom, modeOf, modelFor, planHref, planView, sample, PLAN_PATH } from "@/games/aoe4/tools/plan-view";
+import { civsFrom, modeOf, modelFor, planHref, planView, sample, PLAN_MAPS, PLAN_PATH } from "@/games/aoe4/tools/plan-view";
+import { mapSheet } from "@/games/aoe4/maps/maps";
 import { TeamPlanCard } from "@/games/aoe4/components/team-plan-card";
 import { intlLocale, num, pct, shortDate, type Lang } from "@/i18n/format";
 import { cn } from "@/lib/utils";
@@ -22,7 +23,8 @@ export async function generateMetadata() {
   return { title: `${t("title")} Age of Empires IV` };
 }
 
-const teamParams = (mode: TeamMode, ours: string[], theirs: string[]) => Object.fromEntries(new URLSearchParams(planHref(mode, ours, theirs).split("?")[1]));
+const teamParams = (mode: TeamMode, ours: string[], theirs: string[], map?: string | null) =>
+  Object.fromEntries(new URLSearchParams(planHref(mode, ours, theirs, map).split("?")[1]));
 
 function Flag({ civ, className }: { civ: string; className?: string }) {
   // eslint-disable-next-line @next/next/no-img-element
@@ -31,7 +33,7 @@ function Flag({ civ, className }: { civ: string; className?: string }) {
 
 const listOf = (civs: string[], lang: Lang) => new Intl.ListFormat(intlLocale(lang), { type: "conjunction" }).format(civs.map((c) => civLabel(c, lang)));
 
-function TeamForm({ t, mode, ours, theirs, lang }: { t: T; mode: TeamMode; ours: string[]; theirs: string[]; lang: Lang }) {
+function TeamForm({ t, mode, ours, theirs, map, lang }: { t: T; mode: TeamMode; ours: string[]; theirs: string[]; map: string | null; lang: Lang }) {
   const size = teamSize(mode);
   const options = [{ value: "", label: t("any") }, ...TEAM_CIVS.map((c) => ({ value: c, label: civLabel(c, lang), icon: flagSrc(c) }))].sort((a, b) =>
     a.value === "" ? -1 : b.value === "" ? 1 : a.label.localeCompare(b.label, intlLocale(lang)),
@@ -60,9 +62,21 @@ function TeamForm({ t, mode, ours, theirs, lang }: { t: T; mode: TeamMode; ours:
         {side("n", ours, t("ours"), "border-t-brand")}
         {side("e", theirs, t("theirs"), "border-t-info")}
       </div>
+      <label className="block max-w-sm space-y-1 text-sm">
+        <span className="text-muted-foreground">{t("map")}</span>
+        <LocalCombobox
+          key={`map-${map ?? ""}`}
+          name="carte"
+          defaultValue={map ?? ""}
+          label={t("map")}
+          placeholder={t("any")}
+          options={[{ value: "", label: t("any") }, ...PLAN_MAPS.map((m) => ({ value: m.slug, label: m.name }))]}
+          inputClassName="h-10 w-full rounded-md border border-border bg-card px-3 text-base sm:text-sm"
+        />
+      </label>
       <div className="flex flex-wrap items-center gap-4">
         <button className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-medium text-on-brand btn-press">{t("submit")}</button>
-        {(ours.length > 0 || theirs.length > 0) && (
+        {(ours.length > 0 || theirs.length > 0 || map) && (
           <Link href={withParams(PATH, {}, { mode })} className="text-sm text-muted-foreground hover:text-foreground">
             {t("reset")}
           </Link>
@@ -72,7 +86,7 @@ function TeamForm({ t, mode, ours, theirs, lang }: { t: T; mode: TeamMode; ours:
   );
 }
 
-function BestList({ t, model, mode, ours, theirs, lang }: { t: T; model: TeamModel; mode: TeamMode; ours: string[]; theirs: string[]; lang: Lang }) {
+function BestList({ t, model, mode, ours, theirs, map, lang }: { t: T; model: TeamModel; mode: TeamMode; ours: string[]; theirs: string[]; map: string | null; lang: Lang }) {
   const teams = bestTeams(model, teamSize(mode), { fixed: ours, theirs, limit: 10 });
   const solo = mode === "rm_1v1";
   const title = solo
@@ -85,7 +99,7 @@ function BestList({ t, model, mode, ours, theirs, lang }: { t: T; model: TeamMod
         {teams.map((team, i) => (
           <li key={team.civs.join("+")}>
             <Link
-              href={withParams(PATH, {}, teamParams(mode, team.civs, theirs))}
+              href={withParams(PATH, {}, teamParams(mode, team.civs, theirs, map))}
               className={cn("group flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 transition-colors hover:bg-info/8", i === 0 && "bg-brand/6")}
             >
               <span className="w-6 font-mono text-sm text-muted-foreground tabular-nums">{i + 1}</span>
@@ -121,19 +135,20 @@ async function Teams({ searchParams }: { searchParams: Promise<Search> }) {
   const ours = civsFrom((k) => sp[k], "n", size);
   const theirs = civsFrom((k) => sp[k], "e", size);
   const games = Object.values(sample.modes).reduce((s, m) => s + m.games, 0);
+  const map = mapSheet(sp.carte)?.slug ?? null;
 
   return (
     <div className="space-y-8">
       <FilterLinks
         label={t("mode")}
         current={mode}
-        items={TEAM_MODES.map((m) => ({ value: m, label: modeLabel(m, lang), href: withParams(PATH, {}, teamParams(m, ours.slice(0, teamSize(m)), theirs.slice(0, teamSize(m)))) }))}
+        items={TEAM_MODES.map((m) => ({ value: m, label: modeLabel(m, lang), href: withParams(PATH, {}, teamParams(m, ours.slice(0, teamSize(m)), theirs.slice(0, teamSize(m)), map)) }))}
       />
-      <TeamForm t={t} mode={mode} ours={ours} theirs={theirs} lang={lang} />
+      <TeamForm t={t} mode={mode} ours={ours} theirs={theirs} map={map} lang={lang} />
       {ours.length === size ? (
-        <TeamPlanCard view={await planView(mode, ours, theirs, lang)} />
+        <TeamPlanCard view={await planView(mode, ours, theirs, lang, map)} />
       ) : (
-        <BestList t={t} model={await modelFor(mode)} mode={mode} ours={ours} theirs={theirs} lang={lang} />
+        <BestList t={t} model={await modelFor(mode)} mode={mode} ours={ours} theirs={theirs} map={map} lang={lang} />
       )}
       <p className="text-xs text-muted-foreground">
         {mode === "rm_1v1"

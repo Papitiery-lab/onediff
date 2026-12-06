@@ -35,6 +35,10 @@ const LOZENGE = [
 const CROWN = ["X..X..X..X..", "XX.XX.XX.XX.", "XXXXXXXXXXX."];
 /** The "1" of the logo, in the middle of the badge. */
 const ONE = [[6, 3], [5, 4], [6, 4], [6, 5], [6, 6], [6, 7], [6, 8], [5, 9], [6, 9], [7, 9]];
+/** The division in the middle (Conquérant III shows a 3): the logo's "1" read as division I on every badge. */
+const TWO = [[5, 3], [6, 3], [7, 3], [7, 4], [7, 5], [5, 6], [6, 6], [7, 6], [5, 7], [5, 8], [5, 9], [6, 9], [7, 9]];
+const THREE = [[5, 3], [6, 3], [7, 3], [7, 4], [7, 5], [6, 6], [7, 6], [7, 7], [7, 8], [5, 9], [6, 9], [7, 9]];
+const DIGITS: Record<number, number[][]> = { 1: ONE, 2: TWO, 3: THREE };
 /** A question mark for unranked. */
 const ASK = [[5, 3], [6, 3], [7, 3], [7, 4], [7, 5], [6, 6], [6, 7], [6, 9]];
 
@@ -50,7 +54,7 @@ export function parseRank(level?: string | null): { league: string; division: nu
 
 /**
  * 1DIFF rank badge: a pixel silhouette (shield, lozenge for diamond, crowned for conqueror) with a
- * gradient, a highlight and the logo's "1" in the middle, I to III squares under it, a halo of its
+ * gradient, a highlight and the division (1, 2 or 3) in the middle, I to III squares under it, a halo of its
  * colour and a lift on hover. Decorative when `label` is false: the rank is then written next to it.
  */
 export function RankBadge({ level, size = 64, label = true }: { level?: string | null; size?: number; label?: boolean }) {
@@ -94,7 +98,7 @@ export function RankBadge({ level, size = 64, label = true }: { level?: string |
       <path d={cells(shape, 0, top)} fill={`url(#${g})`} />
       <path d={dots(shine)} fill="#fff" opacity={0.35} />
       {crown && <path d={cells(CROWN)} fill="#f6b52a" />}
-      <path d={dots(league === "unranked" ? ASK : ONE, top)} fill="#fff" opacity={0.95} />
+      <path d={dots(league === "unranked" ? ASK : (DIGITS[division] ?? ONE), top)} fill="#fff" opacity={0.95} />
       {Array.from({ length: tiers }, (_, i) => {
         const x = (6 - tiers + 2 * i) * P - 3;
         const y = (14 + top + 1) * P;

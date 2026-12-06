@@ -30,7 +30,8 @@ export async function getMatchupStats(leaderboard: string, rating?: string): Pro
     leaderboard: j.leaderboard,
     rating: j.rating,
     patch: j.patch,
-    data: j.data.map((m) => ({
+    // A matchup nobody played at this rank comes back with win_rate null: leave it out.
+    data: j.data.filter((m) => typeof m.win_rate === "number" && m.games_count > 0).map((m) => ({
       civilization: m.civilization,
       other_civilization: m.other_civilization,
       win_rate: m.win_rate,

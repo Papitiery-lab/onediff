@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
 import type { CivCode } from "./civs";
-import type { BuildOrder } from "./types";
+import type { BuildOrder, BuildSection, BuildStepDetail } from "./types";
 
 // aoe4guides.com proxies only single builds; list endpoints live on the API host.
 const API = "https://aoe4-guides-api-7h2vti5ckq-ey.a.run.app";
@@ -38,13 +38,36 @@ export async function listBuilds(civ?: CivCode, orderBy: OrderBy = "score"): Pro
   cacheLife("minutes");
   const q = new URLSearchParams({ orderBy });
   if (civ) q.set("civ", civ);
-  return getJson(`/builds?${q}`);
+  return (await getJson<BuildOrder[]>(`/builds?${q}`)).map(normalizeBuild);
 }
 
 export async function getBuild(id: string): Promise<BuildOrder> {
   "use cache";
   cacheLife("hours");
-  return getJson(`/builds/${encodeURIComponent(id)}`);
+  return normalizeBuild(await getJson<BuildOrder>(`/builds/${encodeURIComponent(id)}`));
+}
+
+/**
+ * Older aoe4guides builds list their steps directly, without age sections ({ steps: [step, …] }
+ * instead of { steps: [{ type, age, steps: [step, …] }] }). Wrap those in one section, and drop
+ * empty entries, so every reader can rely on sections.
+ */
+export function normalizeBuild(build: BuildOrder): BuildOrder {
+  const raw = (Array.isArray(build.steps) ? build.steps : []) as unknown[];
+  const isSection = (x: unknown) => !!x && typeof x === "object" && Array.isArray((x as BuildSection).steps);
+  if (raw.length > 0 && raw.every(isSection)) {
+    return { ...build, steps: (raw as BuildSection[]).map((s) => ({ ...s, steps: s.steps.filter(Boolean) })) };
+  }
+  const sections: BuildSection[] = [];
+  let loose: BuildStepDetail[] = [];
+  for (const x of raw) {
+    if (isSection(x)) {
+      if (loose.length) sections.push({ type: "age", steps: loose }), (loose = []);
+      sections.push({ ...(x as BuildSection), steps: (x as BuildSection).steps.filter(Boolean) });
+    } else if (x && typeof x === "object") loose.push(x as BuildStepDetail);
+  }
+  if (loose.length) sections.push({ type: "age", steps: loose });
+  return { ...build, steps: sections };
 }
 
 /**
