@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 
 /**
@@ -85,7 +86,7 @@ function Emblem({ id, hollow, size }: { id: string; hollow: boolean; size: numbe
  */
 export function TitleEmblem({ id, label, detail, hollow = false, size = 24 }: { id: string; label: string; detail: string; hollow?: boolean; size?: number }) {
   const [open, setOpen] = useState(false);
-  // Fixed position from the icon, so the tooltip is never cut by the scrolling table around it.
+  // Fixed position from the icon, drawn in the body: a transformed or clipped parent (unfolded game row, scrolling table) would otherwise move or cut it.
   const [at, setAt] = useState<{ x: number; y: number } | null>(null);
   const ref = useRef<HTMLSpanElement>(null);
   const tip = useId();
@@ -124,7 +125,7 @@ export function TitleEmblem({ id, label, detail, hollow = false, size = 24 }: { 
       >
         <Emblem id={id} hollow={hollow} size={size} />
       </button>
-      {open && at && (
+      {open && at && createPortal(
         <span
           style={{ left: at.x, top: at.y }}
           id={tip}
@@ -135,7 +136,8 @@ export function TitleEmblem({ id, label, detail, hollow = false, size = 24 }: { 
         >
           <span className="block font-semibold">{label}</span>
           <span className="block text-muted-foreground">{detail}</span>
-        </span>
+        </span>,
+        document.body,
       )}
     </span>
   );

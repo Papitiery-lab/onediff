@@ -11,13 +11,13 @@ import { deniedBy, forcedStops } from "./pressure";
  * player who spent the first ten minutes hurting the opponent. Impact points count
  * what each player did to the other side, with early damage worth double:
  *
- *   - enemy villager killed: 4 points (8 before 10:00)
+ *   - enemy villager killed: 4 points (8 before 10:00; worth less and less after 20:00, a quarter at 40:00)
  *   - enemy building destroyed: 2 points (4 before 10:00)
  *   - enemy army unit killed: 1 point
  *   - enemy villager kept from coming out (production cut during an attack, see
  *     pressure.ts): 2 points
- *   - every 250 resources gathered: 1 point
- *   - own villager lost: −2 points
+ *   - every 200 resources gathered: 1 point
+ *   - own villager lost: −2 points (fading like the villagers killed)
  *
  * The summary does not say who killed what. Each enemy death is shared among the
  * opposing players by the size of their army at that moment, so the player whose
@@ -25,7 +25,18 @@ import { deniedBy, forcedStops } from "./pressure";
  */
 
 export const EARLY = 10 * 60;
-const P = { villager: 4, building: 2, unit: 1, denied: 2, resources: 250, villagerLost: 2 };
+/** From this time on, villagers are worth less: late in the game they are replaced easily. */
+export const VILLAGER_FADE_FROM = 20 * 60;
+/** The villager weight reaches its floor this long after it starts to fade. */
+const VILLAGER_FADE_FOR = 20 * 60;
+const VILLAGER_FLOOR = 0.25;
+const P = { villager: 4, building: 2, unit: 1, denied: 2, resources: 200, villagerLost: 2 };
+
+/** Weight of a villager killed or lost at time t: 1 until 20:00, then smoothly down to 0.25 at 40:00. */
+export function villagerWeight(t: number): number {
+  if (t <= VILLAGER_FADE_FROM) return 1;
+  return Math.max(VILLAGER_FLOOR, 1 - ((1 - VILLAGER_FLOOR) * (t - VILLAGER_FADE_FROM)) / VILLAGER_FADE_FOR);
+}
 
 export type Impact = {
   profileId: number;
@@ -56,7 +67,7 @@ function losses(p: SummaryPlayer) {
 
 export function impactPoints(summary: GameSummary): Impact[] {
   const ps = summary.players.map((p) => ({ p, team: Number(p.team), lives: militaryLives(p), lost: losses(p), f: computeFacts(p) }));
-  const credit = new Map(ps.map((x) => [x.p, { v: 0, b: 0, vEarly: 0, bEarly: 0 }]));
+  const credit = new Map(ps.map((x) => [x.p, { v: 0, b: 0, vEarly: 0, bEarly: 0, vFaded: 0 }]));
 
   for (const victim of ps) {
     const foes = ps.filter((x) => x.team !== victim.team);
@@ -68,6 +79,7 @@ export function impactPoints(summary: GameSummary): Impact[] {
         const part = total ? armies[i] / total : 1 / foes.length;
         const c = credit.get(x.p)!;
         c[kind] += part;
+        if (kind === "v") c.vFaded += part * villagerWeight(t);
         if (t < EARLY) c[kind === "v" ? "vEarly" : "bEarly"] += part;
       });
     };
@@ -81,12 +93,12 @@ export function impactPoints(summary: GameSummary): Impact[] {
     const d = denied.get(Number(p.profileId)) ?? 0;
     const gathered = p.totalResourcesGathered?.total ?? 0;
     const points =
-      P.villager * (c.v + c.vEarly) +
+      P.villager * (c.vFaded + c.vEarly) +
       P.building * (c.b + c.bEarly) +
       P.unit * f.kills +
       P.denied * d +
       gathered / P.resources -
-      P.villagerLost * lost.villagers.length;
+      P.villagerLost * lost.villagers.reduce((n, t) => n + villagerWeight(t), 0);
     return {
       profileId: Number(p.profileId),
       name: p.name,

@@ -126,7 +126,7 @@ function Preview({ data, viewer, href }: { data: GamePreview; viewer: number; hr
           <tr className="text-left text-xs text-muted-foreground">
             <th scope="col" className="py-1.5 font-medium">{t("player")}</th>
             {cols.map((c) => (
-              <th key={c.k} scope="col" className={cn("py-1.5 text-right font-medium", "cls" in c && c.cls)}>
+              <th key={c.k} scope="col" className={cn("whitespace-nowrap py-1.5 pl-3 text-right font-medium", "cls" in c && c.cls)}>
                 {c.label}
               </th>
             ))}
@@ -142,7 +142,7 @@ function Preview({ data, viewer, href }: { data: GamePreview; viewer: number; hr
                     <span className="flex min-w-0 items-center gap-2">
                       <span aria-hidden className={cn("h-5 w-1 shrink-0 rounded-full", r.won ? "bg-success" : "bg-danger")} />
                       <img src={`/aoe4/flags/${r.civ}.png`} alt="" width={36} height={20} className="h-4 w-auto shrink-0" />
-                      <span className="truncate">{r.name}</span>
+                      <span className="max-w-[7.5rem] truncate sm:max-w-none">{r.name}</span>
                     </span>
                   </td>
                   {cols.map((c) => {
@@ -150,7 +150,7 @@ function Preview({ data, viewer, href }: { data: GamePreview; viewer: number; hr
                     return (
                       <td
                         key={c.k}
-                        className={cn("py-2 text-right font-mono tabular-nums", "cls" in c && c.cls, c.k !== "kills" && v === best(c.k) && "text-mustard")}
+                        className={cn("whitespace-nowrap py-2 pl-3 text-right font-mono tabular-nums", "cls" in c && c.cls, c.k !== "kills" && v === best(c.k) && "text-mustard")}
                       >
                         {c.k === "kills" ? (
                           <>
