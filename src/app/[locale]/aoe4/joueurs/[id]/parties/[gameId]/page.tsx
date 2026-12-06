@@ -57,6 +57,10 @@ import { CountUp } from "@/components/motion/count-up";
 import { Reveal } from "@/components/motion/reveal";
 import { MapInGame } from "@/games/aoe4/maps/map-in-game";
 import { ProInsights } from "@/games/aoe4/components/pro-insights";
+import { AdvancedStats } from "@/games/aoe4/components/advanced-stats";
+import { AgeTracks, KeyFigures, Takeaways } from "@/games/aoe4/components/game-synthesis";
+import { ageTracks, keyFigures } from "@/games/aoe4/analysis/synthesis";
+import { mvp } from "@/games/aoe4/analysis/mvp";
 import { proInsightsFor } from "@/games/aoe4/analysis/pro-insights";
 
 const KIND = {
@@ -116,6 +120,8 @@ async function Analysis({
   const { id: rawId, gameId: rawGame } = await params;
   const { build: buildId, joueur, vue } = await searchParams;
   const view = ANALYSIS_VIEWS.find((v) => v === vue) ?? "resume";
+  // A link to a precise tab opens the advanced stats; the plain page is the synthesis.
+  const explicitView = ANALYSIS_VIEWS.some((v) => v === vue);
   const t = await getTranslations("GameAnalysis");
   const id = Number(rawId);
   const gameId = Number(rawGame);
@@ -123,6 +129,7 @@ async function Analysis({
 
   // Started together with the summary rather than after it: each is one cached read.
   const unitsP = getUnits().catch(() => null);
+  const gameP = getGame(id, gameId).catch(() => null);
   const iconsP = itemIconMap();
   iconsP.catch(() => {});
   const pbgidsP = pbgidIndex().catch(() => ({}));
@@ -213,71 +220,121 @@ async function Analysis({
     { label: "Impérial", value: facts.imperialAt, as: "time" },
     { label: "Villageois produits", value: facts.villagersBuilt, as: "int" },
   ];
+  const game = await gameP;
+  const meInGame = game?.teams.flat().map((x) => ("player" in x ? x.player : (x as unknown as GamePlayer))).find((p) => p.profile_id === id);
+  const eloDiff = meInGame?.rating_diff ?? meInGame?.mmr_diff ?? null;
+  const startedAt = game?.started_at
+    ? new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "fr-FR", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Paris" }).format(new Date(game.started_at))
+    : null;
+  const myRating = ratings.find((r) => r.profileId === id);
+  const mvpId = mvp(summary)?.profileId ?? null;
+  const tracks = ageTracks(race, myTeam);
+  const figures = keyFigures(myTeam, economy, curves, matchup);
 
   return (
     <Reveal className="space-y-8">
-      <header data-reveal>
-        <Link
-          href={`/aoe4/joueurs/${id}`}
-          className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
-        >
-          <ArrowLeft className="size-3.5" /> {player.name}
-        </Link>
-        <h1 className="h1-sm mt-3">
-          <span className={player.result === "win" ? "text-success" : "text-danger"}>
-            {player.result === "win" ? "Victoire" : "Défaite"}
-          </span>{" "}
-          en {civLabel(player.civilization)}
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {modeLabel(summary.leaderboard)} · {summary.mapName} · {formatTime(summary.duration)} · fin :{" "}
-          {winReasonLabel(summary.winReason)}
-        </p>
-        <Link
-          href={`/aoe4/joueurs/${id}/parties/${gameId}?vue=economie#build-ref`}
-          className="mt-4 inline-flex min-h-9 items-center rounded-lg border border-border px-3 py-1.5 text-sm font-medium transition-colors hover:border-info"
-        >
-          Comparer à un build
-        </Link>
+      <header data-reveal className="flex flex-wrap items-start justify-between gap-4">
+        <div className="min-w-0">
+          <Link href={`/aoe4/joueurs/${id}`} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+            <ArrowLeft className="size-3.5" /> {player.name}
+          </Link>
+          <h1 className="h1-sm mt-3">
+            <span className={player.result === "win" ? "text-success" : "text-danger"}>{player.result === "win" ? t("board.win") : t("board.loss")}</span>{" "}
+            {lang === "en" ? "as" : "en"} {civLabel(player.civilization, lang)}
+          </h1>
+          <ul className="mt-2 flex flex-wrap gap-1.5 text-xs text-muted-foreground">
+            {[modeLabel(summary.leaderboard), summary.mapName, startedAt, formatTime(summary.duration), winReasonLabel(summary.winReason)]
+              .filter((c): c is string => Boolean(c))
+              .map((c) => (
+                <li key={c} className="rounded-md border border-border px-2 py-0.5">
+                  {c}
+                </li>
+              ))}
+          </ul>
+        </div>
+        <div className="flex items-center gap-3 sm:mt-6">
+          {eloDiff != null && eloDiff !== 0 && (
+            <span className={`rounded-md border px-2 py-1 text-sm font-semibold tabular-nums ${eloDiff > 0 ? "border-teal/60 text-teal" : "border-danger/60 text-danger"}`}>
+              {eloDiff > 0 ? "▲" : "▼"} {t("synthesis.elo", { diff: `${eloDiff > 0 ? "+" : "−"}${Math.abs(eloDiff)}` })}
+            </span>
+          )}
+          {myRating && (
+            <Link
+              href={`/aoe4/joueurs/${id}/parties/${gameId}?vue=joueurs#score`}
+              className="shadow-stack mr-2 mb-2 grid size-24 place-items-center rounded-xl border border-border bg-card"
+            >
+              <span className="grid justify-items-center">
+                <RatingBadge score={myRating.score} size="lg" />
+                <span className="text-[10px] text-muted-foreground">1DIFF</span>
+              </span>
+            </Link>
+          )}
+        </div>
       </header>
 
-      <nav aria-label={t("ratingsLabel")} data-reveal className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-        {[...ratings]
-          .sort((a, b) => Number(b.profileId === id) - Number(a.profileId === id) || b.score - a.score)
-          .map((r) => {
-            const p = summary.players.find((x) => Number(x.profileId) === r.profileId)!;
-            const mine = r.profileId === id;
+      {verdict && verdict.ages.length > 0 && (
+        <section data-reveal className="space-y-3">
+          <h2 id="conclusion" className="scroll-mt-32 text-2xl font-bold tracking-tight">
+            {verdict.headline}
+          </h2>
+          <AgeTracks tracks={tracks} duration={summary.duration} solo={solo} />
+        </section>
+      )}
+
+      <KeyFigures figures={figures} lang={lang} solo={solo} />
+
+      <section data-reveal className="space-y-2">
+        <h2 className="text-base font-semibold">{t("synthesis.players")}</h2>
+        <nav aria-label={t("ratingsLabel")} className="space-y-2">
+          {/* Your team on the first row (orange edge), the other side on the second (blue edge). */}
+          {[true, false].map((mineSide) => {
+            const side = ratings
+              .filter((r) => (Number(summary.players.find((x) => Number(x.profileId) === r.profileId)?.team) === myTeam) === mineSide)
+              .sort((a, b) => Number(b.profileId === id) - Number(a.profileId === id) || b.score - a.score);
             return (
-              <Link
-                key={r.profileId}
-                href={`/aoe4/joueurs/${id}/parties/${gameId}?vue=joueurs#score`}
-                className={`flex items-center gap-3 rounded-xl border bg-card px-3 py-2.5 transition-colors hover:border-foreground ${mine ? "border-brand" : "border-border"}`}
-              >
-                <RatingBadge score={r.score} />
-                <span className="min-w-0">
-                  <span className={`block truncate text-sm font-medium ${mine ? "text-brand-text" : ""}`}>{r.name}</span>
-                  <span className="block truncate text-xs text-muted-foreground">
-                    {civLabel(p.civilization, lang)} · <span className={p.result === "win" ? "text-success" : "text-danger"}>{p.result === "win" ? t("board.win") : t("board.loss")}</span>
-                  </span>
-                </span>
-              </Link>
+              <div key={String(mineSide)} className={`grid grid-cols-2 gap-2 ${side.length >= 3 ? "lg:grid-cols-3" : ""} ${side.length >= 4 ? "xl:grid-cols-4" : ""}`}>
+                {side.map((r) => {
+                  const p = summary.players.find((x) => Number(x.profileId) === r.profileId)!;
+                  const mine = r.profileId === id;
+                  return (
+                    <Link
+                      key={r.profileId}
+                      href={`/aoe4/joueurs/${id}/parties/${gameId}?vue=joueurs#score`}
+                      className={`flex items-center gap-3 rounded-xl border border-l-4 bg-card px-3 py-2.5 transition-colors hover:border-foreground ${mine ? "border-brand" : "border-border"} ${mineSide ? "border-l-brand" : "border-l-info"}`}
+                    >
+                      <RatingBadge score={r.score} />
+                      <span className="min-w-0">
+                        <span className={`flex items-center gap-1.5 text-sm font-medium ${mine ? "text-brand-text" : ""}`}>
+                          <span className="truncate">{r.name}</span>
+                          {r.profileId === mvpId && <span className="shrink-0 rounded bg-[#f6b52a] px-1 text-[10px] font-bold text-black">MVP</span>}
+                        </span>
+                        <span className="block truncate text-xs text-muted-foreground">
+                          {civLabel(p.civilization, lang)} ·{" "}
+                          <span className={p.result === "win" ? "text-success" : "text-danger"}>{p.result === "win" ? t("board.win") : t("board.loss")}</span>
+                        </span>
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
             );
           })}
-      </nav>
-      <p className="-mt-6 text-xs text-muted-foreground">{t("ratingsNote")}</p>
+        </nav>
+        <p className="text-xs text-muted-foreground">{t("synthesis.playersHint")}</p>
+      </section>
 
-      <AnalysisTabs current={view} hrefFor={(v) => `/aoe4/joueurs/${id}/parties/${gameId}${v === "resume" ? "" : `?vue=${v}`}`} />
+      <Takeaways
+        worked={findings.find((f) => f.kind === "strength")}
+        improve={findings.find((f) => f.kind === "weakness")}
+        practiseHref={`/aoe4/joueurs/${id}/parties/${gameId}?vue=economie#build-ref`}
+      />
+
+      <AdvancedStats forceOpen={explicitView} title={t("synthesis.advanced")} hint={t("synthesis.advancedHint")} show={t("synthesis.show")} hide={t("synthesis.hide")}>
+      <AnalysisTabs current={view} hrefFor={(v) => `/aoe4/joueurs/${id}/parties/${gameId}?vue=${v}`} />
 
       {view === "resume" && (
         <>
-          {verdict && verdict.ages.length > 0 && (
-            <section data-reveal className="space-y-3">
-              <h2 id="conclusion" className="scroll-mt-32 text-2xl font-bold tracking-tight">
-                {verdict.headline}
-              </h2>
-              <VerdictView verdict={verdict} />
-            </section>
-          )}
+          {verdict && verdict.ages.length > 0 && <VerdictView verdict={verdict} />}
           <section className="space-y-3">
             <H2 id="tableau">{t("board.title")}</H2>
             <ScoreboardView rows={scoreboard(summary)} statuses={endStatuses(summary)} viewer={id} />
@@ -343,11 +400,6 @@ async function Analysis({
               </section>
             </div>
           </div>
-          {bench && <RankBenchmark data={bench} lang={lang} />}
-          <ProInsights tips={proInsightsFor({ civ: player.civilization, opponents: opponentCivs, map: summary.mapName }, lang)} lang={lang} />
-          <Suspense fallback={null}>
-            <ProReferenceSection viewerId={id} player={player} duration={summary.duration} opponentCivs={opponentCivs} lang={lang} />
-          </Suspense>
         </>
       )}
 
@@ -423,10 +475,6 @@ async function Analysis({
               <AgeRaceView race={race} teamIndex={(t) => teamOrder.indexOf(t)} />
             </section>
           )}
-          <section className="space-y-3">
-            <H2 id="builds">Build orders face à face</H2>
-            <BuildsFaceToFace players={face} />
-          </section>
           <div id="erreurs" className="scroll-mt-32" />
           <Opportunities report={report} />
           <TeamView report={report} viewer={id} />
@@ -435,6 +483,21 @@ async function Analysis({
           <FindingList title="Repères" items={findings.filter((f) => f.kind === "info")} />
         </>
       )}
+
+      {view === "builds" && (
+        <>
+          {bench && <RankBenchmark data={bench} lang={lang} />}
+          <ProInsights tips={proInsightsFor({ civ: player.civilization, opponents: opponentCivs, map: summary.mapName }, lang)} lang={lang} />
+          <Suspense fallback={null}>
+            <ProReferenceSection viewerId={id} player={player} duration={summary.duration} opponentCivs={opponentCivs} lang={lang} />
+          </Suspense>
+          <section className="space-y-3">
+            <H2 id="builds">Build orders face à face</H2>
+            <BuildsFaceToFace players={face} />
+          </section>
+        </>
+      )}
+      </AdvancedStats>
 
     </Reveal>
   );

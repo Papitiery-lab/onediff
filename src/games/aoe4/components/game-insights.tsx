@@ -10,7 +10,7 @@ const nf = new Intl.NumberFormat("fr-FR");
 // Your team in orange, the other in blue: teal means "good" elsewhere (mockup 05/12).
 const TEAM_TONE = ["bg-brand", "bg-info"];
 
-export const ANALYSIS_VIEWS = ["resume", "economie", "combats", "joueurs"] as const;
+export const ANALYSIS_VIEWS = ["resume", "economie", "combats", "joueurs", "builds"] as const;
 export type AnalysisView = (typeof ANALYSIS_VIEWS)[number];
 
 /**
