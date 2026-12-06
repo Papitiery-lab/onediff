@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { averageRating, bestGames, getTopLadder, topMeta, type TopGame } from "@/games/aoe4/tools/top-games";
 import { ResultMark } from "@/components/common/result-mark";
+import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { Card, CardContent } from "@/components/ui/card";
 
 export const metadata = { title: "Meilleures parties du moment AoE IV" };
@@ -16,21 +17,25 @@ function GameRow({ g, top }: { g: TopGame; top: Set<number> }) {
   const players = g.teams.flat().map((t) => t.player);
   const anchor = players.find((p) => top.has(p.profile_id)) ?? players[0];
   return (
-    <li className="space-y-2 py-3">
+    // The whole row opens the analysis (stretched link); the player and aoe4world links sit above it.
+    <li className="relative space-y-2 rounded-md py-3 transition-colors hover:bg-muted/40">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-xs text-muted-foreground">
         <span>
           <span className="score mr-2 text-sm text-foreground">{averageRating(g)}</span>
           {g.map} · {minutes(g.duration)} · {day(g.started_at)}
         </span>
         <span className="flex gap-3">
-          <Link href={`/aoe4/joueurs/${anchor.profile_id}/parties/${g.game_id}`} className="text-brand-text hover:underline">
-            Analyser
+          <Link
+            href={`/aoe4/joueurs/${anchor.profile_id}/parties/${g.game_id}`}
+            className="text-brand-text after:absolute after:inset-0 after:content-[''] hover:underline"
+          >
+            Analyser →
           </Link>
           <a
             href={`https://aoe4world.com/players/${anchor.profile_id}/games/${g.game_id}`}
             target="_blank"
             rel="noreferrer"
-            className="hover:text-foreground hover:underline"
+            className="relative z-10 hover:text-foreground hover:underline"
           >
             aoe4world
           </a>
@@ -40,13 +45,20 @@ function GameRow({ g, top }: { g: TopGame; top: Set<number> }) {
         {players.map((p) => (
           <p key={p.profile_id} className="flex min-w-0 items-center gap-2 text-sm">
             <ResultMark result={p.result} />
-            <Link href={`/aoe4/joueurs/${p.profile_id}`} className="truncate font-medium hover:text-brand-text">
+            {/* eslint-disable-next-line @next/next/no-img-element -- tiny static flag */}
+            <img
+              src={flagSrc(p.civilization)}
+              alt={civLabel(p.civilization)}
+              title={civLabel(p.civilization)}
+              width={30}
+              height={20}
+              loading="lazy"
+              className="h-4 w-[24px] shrink-0 rounded-[2px] object-cover"
+            />
+            <Link href={`/aoe4/joueurs/${p.profile_id}`} className="relative z-10 truncate font-medium hover:text-brand-text">
               {p.name}
             </Link>
-            <span className="shrink-0 text-muted-foreground">
-              {civLabel(p.civilization)}
-              {p.rating ? ` · ${p.rating}` : ""}
-            </span>
+            {p.rating ? <span className="shrink-0 text-muted-foreground tabular-nums">{p.rating}</span> : null}
           </p>
         ))}
       </div>
@@ -87,7 +99,11 @@ async function Content() {
           {meta.civs.map((c) => (
             <li key={c.civilization} className="text-sm">
               <div className="flex justify-between gap-3">
-                <span>{civLabel(c.civilization)}</span>
+                <span className="flex items-center gap-2">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- tiny static flag */}
+                  <img src={flagSrc(c.civilization)} alt="" width={30} height={20} loading="lazy" className="h-4 w-[24px] rounded-[2px] object-cover" />
+                  {civLabel(c.civilization)}
+                </span>
                 <span className="tabular-nums text-muted-foreground">
                   {c.picks} · {pct(c.winRate)} de victoires
                 </span>

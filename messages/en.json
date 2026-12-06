@@ -203,12 +203,15 @@
     "productionDesc": "The villagers you need",
     "leaderboardsDesc": "The top, by mode",
     "tournamentsDesc": "Live and upcoming",
-    "proPlayersDesc": "The latest winners",
+    "proPlayersDesc": "The pros' ranking",
     "sc2EncyclopediaDesc": "Units and buildings of the 3 races",
     "sc2LeaderboardsDesc": "Top Grandmasters by region",
     "overview": "Overview",
     "overviewDesc": "Rank, showcase, goals",
-    "eloHistoryDesc": "Seasons, Elo"
+    "eloHistoryDesc": "Seasons, Elo",
+    "proTierList": "Pro tier list",
+    "proTierListDesc": "Tournament civs",
+    "allToolsDesc": "Matchups, maps, teams…"
   },
   "Lol": {
     "loading": "Loading…",
@@ -1340,7 +1343,7 @@
     "loseMost": "Those that struggle most",
     "tierList": "Full tier list on {map}",
     "detailLoading": "Loading…",
-    "kind": "{kind, select, land {Land} hybrid {Land and water} other {Water}}",
+    "kind": "{kind, select, land {Land} hybrid {Hybrid (land and water)} other {Water}}",
     "openness": "{value, select, open {Open} mixed {Semi-open} other {Closed}}",
     "walls": "{value, select, easy {Easy to wall} medium {Partly wallable} other {Hard to wall}}",
     "goldExposure": "{value, select, safe {Safe gold} mixed {Partly exposed gold} other {Exposed gold}}",
@@ -1372,7 +1375,8 @@
       "lowGold": "Little gold: trade, relics and sacred sites count double.",
       "highGold": "Lots of gold: expensive units (knights, men-at-arms) stay affordable for long.",
       "lowWood": "Little wood: place camps well and save wood for what matters."
-    }
+    },
+    "imagesSource": "Map pictures: Age of Empires Series Wiki (Fandom)."
   },
   "Privacy": {
     "title": "Privacy",
@@ -1638,5 +1642,37 @@
     "games": "Games",
     "proSources": "Pro games: Leaguepedia, refreshed every few hours.",
     "soloSources": "Solo queue: ranked games read by 1DIFF through the Riot Games API."
+  },
+  "ProTier": {
+    "title": "Pro tier list",
+    "metaTitle": "AoE IV pro tier list (tournaments)",
+    "source": "Tier list source",
+    "ladder": "Ladder",
+    "ladderDesc": "Everyone's ranked games",
+    "pro": "Pro players",
+    "proDesc": "The latest big tournaments",
+    "loading": "Reading tournaments…",
+    "unavailable": "Liquipedia isn't answering right now. Try again in a few minutes.",
+    "from": "From {games} games and {drafts} drafts of the latest big tournaments:",
+    "played": "{count} played",
+    "banned": "{count, plural, one {# ban} other {# bans}}",
+    "picked": "{count, plural, one {# pick} other {# picks}}",
+    "winRateHelp": "Win rate in these tournaments",
+    "method": "How we rank: 35% presence (games played), 30% bans and snipes in drafts, 35% win rate, pulled towards 50% when a civilization has few games. Then the top 12% are S, the next 20% A, 30% B, 23% C and the rest D.",
+    "methodNoDrafts": "How we rank: half presence (games played), half win rate, pulled towards 50% when a civilization has few games. These tournaments don't publish their drafts: no bans.",
+    "sources": "Games: Liquipedia pages of the latest S and A tier tournaments. Bans and picks: public aoe2cm.net drafts. Refreshed every few hours.",
+    "playersTitle": "Pro players",
+    "playersMeta": "AoE IV pro players: tournament Elo ranking",
+    "playersIntro": "aoe4world's tournament Elo ranking: every official match counts. Click a player for their esports profile, or \"Their games\" for their ranked games analysed by 1DIFF.",
+    "rank": "Rank",
+    "player": "Player",
+    "rating": "Tournament Elo",
+    "games": "Matches",
+    "winRate": "Wins",
+    "ladderGames": "Their games",
+    "inactive": "inactive",
+    "more": "Next players",
+    "prev": "Previous players",
+    "playersSource": "aoe4world's tournament Elo ranking, refreshed every few hours."
   }
 }
