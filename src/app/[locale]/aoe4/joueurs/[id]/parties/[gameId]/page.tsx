@@ -53,6 +53,8 @@ import { civCodeFromSlug } from "@/games/aoe4/aoe4guides/civs";
 import type { BuildOrder } from "@/games/aoe4/aoe4guides/types";
 import { compareToBuild, referenceCheckpoints } from "@/games/aoe4/analysis/build-compare";
 import { BuildComparisonSection } from "@/games/aoe4/components/build-comparison";
+import { PlayerSplitView } from "@/games/aoe4/components/player-split-view";
+import { playerSplits } from "@/games/aoe4/analysis/player-split";
 import { Compositions, EveryPlayer, Opportunities, TeamView } from "@/games/aoe4/components/game-report";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Reveal } from "@/components/motion/reveal";
@@ -397,6 +399,18 @@ async function Analysis({
           </section>
           <div id="detail" className="scroll-mt-32" />
           <EveryPlayer report={report} openId={focusId} />
+          <section className="space-y-3">
+            <H2 id="ressources">{t("split.title")}</H2>
+            <PlayerSplitView
+              rows={playerSplits(summary, units ? unitCosts(units) : () => null)}
+              viewer={id}
+              labels={{
+                army: t("split.army"), eco: t("split.eco"), other: t("split.other"), unspent: t("split.unspent"),
+                kills: t("split.kills"), deaths: t("split.deaths"), killed: t("split.killed"), lost: t("split.lost"),
+                efficiency: t("split.efficiency"), note: t("split.note"), you: t("split.you"),
+              }}
+            />
+          </section>
           <div id="erreurs" className="scroll-mt-32" />
           <Opportunities report={report} />
           <section className="space-y-3">

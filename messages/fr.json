@@ -734,6 +734,20 @@
     "iosHelp": "Touche <share></share> Partager, puis « Sur l'écran d'accueil »."
   },
   "GameAnalysis": {
+    "split": {
+      "title": "Où vont les ressources, combats un par un",
+      "army": "Armée",
+      "eco": "Économie (villageois…)",
+      "other": "Bâtiments, technos",
+      "unspent": "Non dépensé",
+      "kills": "Unités tuées",
+      "deaths": "Unités perdues",
+      "killed": "Valeur tuée (estimée)",
+      "lost": "Valeur perdue",
+      "efficiency": "Efficacité du combat",
+      "you": "toi",
+      "note": "Répartition de tout ce que le joueur a récolté. La valeur tuée est une estimation : le jeu ne dit pas qui a tué quoi en équipe, on multiplie les unités tuées par la valeur moyenne d'une unité perdue par l'autre camp."
+    },
     "tabs": {
       "label": "Parties de l'analyse",
       "resume": "Tableau",
