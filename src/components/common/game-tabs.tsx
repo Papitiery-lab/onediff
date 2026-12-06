@@ -106,12 +106,14 @@ function BottomBar({ nav, tab }: { nav: GameNav; tab?: GameTab }) {
               <Link
                 href={t.href}
                 aria-current={on ? "page" : undefined}
+                aria-label={t.label}
                 className={cn("flex flex-col items-center gap-0.5 px-0.5 pt-2 pb-1.5 text-[10px] leading-tight", on ? "text-info-text" : "text-muted-foreground")}
               >
                 <span className={cn("grid h-7 w-11 place-items-center rounded-full transition-colors", on && "bg-info/15")}>
                   {Icon && <Icon className="size-5" aria-hidden />}
                 </span>
-                <span className="w-full truncate text-center">{t.label}</span>
+                {/* Very narrow phones: icons only, the name stays in aria-label. */}
+                <span className="w-full truncate text-center max-[359px]:hidden">{t.label}</span>
               </Link>
             </li>
           );
