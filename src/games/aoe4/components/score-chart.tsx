@@ -28,7 +28,9 @@ export function ScoreChart({
   ages,
   labels,
   lang,
+  initial = "total",
 }: {
+  initial?: Curve;
   curves: ScoreCurves;
   viewer: number;
   ages: { at: number; label: string }[];
@@ -36,7 +38,7 @@ export function ScoreChart({
   lang: "fr" | "en";
 }) {
   const metrics = (Object.keys(labels.metrics) as Curve[]).filter((m) => curves.players.some((p) => p[m].length));
-  const [metric, setMetric] = useState<Curve>("total");
+  const [metric, setMetric] = useState<Curve>(initial);
   const [hover, setHover] = useState<number | null>(null);
   const times = curves.timestamps;
   if (times.length < 2) return null;

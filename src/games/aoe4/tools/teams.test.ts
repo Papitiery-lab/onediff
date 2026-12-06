@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bestTeams, CIV_ARMY, CIV_PLANS, CIV_PROFILES, EMPTY_SAMPLE, TEAM_CIVS, teamModel, teamPlan, winChance, type SampleMode } from "./teams";
+import { bestTeams, canRush, CIV_ARMY, CIV_PLANS, CIV_PROFILES, EMPTY_SAMPLE, TEAM_CIVS, teamModel, teamPlan, winChance, type SampleMode } from "./teams";
 import data from "./data/team-sample.json";
 
 const sample: SampleMode = {
@@ -56,6 +56,13 @@ describe("bestTeams", () => {
 });
 
 describe("teamPlan", () => {
+  it("never plans a Dark Age rush in 3v3 and 4v4, nor against English or Lancaster", () => {
+    const m = teamModel(sample, {});
+    expect(teamPlan(m, ["jin_dynasty", "mongols", "golden_horde"], ["french", "rus", "chinese"]).players.some((p) => p.role === "rush")).toBe(false);
+    expect(teamPlan(m, ["jin_dynasty"], ["house_of_lancaster"]).players[0].role).not.toBe("rush");
+    expect(canRush(2, ["french"])).toBe(true);
+  });
+
   it("has a profile for every civ of the sample", () => {
     for (const c of Object.keys((data as unknown as { modes: { rm_2v2: SampleMode } }).modes.rm_2v2.civs)) expect(CIV_PROFILES[c], c).toBeDefined();
   });
@@ -68,8 +75,11 @@ describe("teamPlan", () => {
   });
 
   it("warns about the enemy plan and names who answers their army", () => {
+    expect(teamPlan(teamModel(sample, {}), ["rus", "french"], ["mongols", "golden_horde"]).enemy.find((l) => l.key === "rush")?.values?.civs).toEqual(["mongols", "golden_horde"]);
     const plan = teamPlan(teamModel(sample, {}), ["english", "french"], ["mongols", "golden_horde"]);
-    expect(plan.enemy.find((l) => l.key === "rush")?.values?.civs).toEqual(["mongols", "golden_horde"]);
+    // English villagers shoot back: no Dark Age rush against them, a Feudal push instead.
+    expect(plan.enemy.find((l) => l.key === "rush")).toBeUndefined();
+    expect(plan.enemies.map((e) => e.role)).toEqual(["pressure", "pressure"]);
     const answer = plan.enemy.find((l) => l.key === "answer" && l.values?.army === "cav");
     expect(answer?.values?.civs).toEqual(["english"]);
     expect(plan.team.some((l) => l.key === "noFront")).toBe(false);

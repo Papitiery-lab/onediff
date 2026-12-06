@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { AccountGame } from "@/games/aoe4/aoe4world/accounts";
 import type { GameFacts } from "@/games/aoe4/analysis/aoe4";
-import { assess, civChallenge, coachLine, levelFor, streaks, weekStart, weeklyGoals } from "./coach";
+import { assess, civChallenge, coachLine, levelFor, recurringDefects, streaks, weekStart, weeklyGoals } from "./coach";
 
 let id = 0;
 function game(result: "win" | "loss", civ = "jin_dynasty", rating = 1150, diff = 10): AccountGame {
@@ -68,6 +68,21 @@ describe("weeklyGoals", () => {
     expect(goals.map((g) => g.key)).toEqual(["bank", "villagers", "civ"]);
     expect(goals[0]).toMatchObject({ progress: 1, target: 5, done: false });
     expect(goals[2]).toMatchObject({ title: "15 parties en jin_dynasty", progress: 12, target: 15 });
+  });
+
+  it("builds the goals on what comes back the most in the last losses, tracked game by game", () => {
+    const losses = Array.from({ length: 4 }, () => game("loss"));
+    const lf = new Map<number, GameFacts>(losses.map((g, i) => [g.game.game_id, facts({ averageBank: 300, kills: 5, losses: i < 3 ? 10 : 2 })]));
+    expect(recurringDefects([...lf.values()])[0]).toEqual({ key: "villagers", count: 4, of: 4 });
+    const week = [game("win"), game("loss")];
+    lf.set(week[0].game.game_id, facts({ longestVillagerGap: { from: 0, to: 20 }, averageBank: 300 }));
+    lf.set(week[1].game.game_id, facts({ averageBank: 300 }));
+    const goals = weeklyGoals(assess(week, lf), week, lf, null, losses, [...week, ...losses]);
+    expect(goals.map((g) => g.key).slice(0, 2)).toEqual(["villagers", "trade"]);
+    // Newest first in, oldest first out: the older game (week[1]) missed, the newer one made it.
+    expect(goals[0]).toMatchObject({ progress: 1, results: [false, true] });
+    expect(goals[0].detail).toMatch(/4 de tes 4 dernières défaites/);
+    expect(goals[0].curve?.values).toHaveLength(6);
   });
 
   it("falls back to a volume goal", () => {

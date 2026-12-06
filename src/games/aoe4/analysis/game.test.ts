@@ -58,9 +58,9 @@ describe("analyzeWholeGame", () => {
   it("finds opponents' mistakes only", () => {
     const names = new Set(report.opportunities.map((o) => o.opponent));
     expect([...names].every((n) => n === "FEDA" || n === "meftunroket")).toBe(true);
-    expect(report.opportunities.filter((o) => o.title === "Château en retard")).toHaveLength(2);
+    expect(report.opportunities.filter((o) => o.title === "Château tardif")).toHaveLength(2);
     expect(report.opportunities.find((o) => o.opponent === "meftunroket" && o.title.includes("Limitanei"))?.detail).toBe(
-      "15 perdues sur 18 produites.",
+      "15 perdus sur 18 produits : cette unité ne passait pas contre vous.",
     );
   });
 

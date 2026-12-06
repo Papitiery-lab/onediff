@@ -37,23 +37,63 @@ function Form({ form, t }: { form: boolean[]; t: LiveTexts }) {
   );
 }
 
+/**
+ * Both ranked ladders, always: solo first and bigger, then team, then the two seasons before
+ * in small (Martin, 06/12). Falls back to the game's ladder when the profile is unknown.
+ */
+function Ladders({ p, t }: { p: LivePlayer; t: LiveTexts }) {
+  const current = p.ladders.filter((l) => l.current);
+  const past = p.ladders.filter((l) => !l.current);
+  if (!current.length)
+    return (
+      <p className="text-sm text-muted-foreground">
+        {rankLevelLabel(p.rankLevel) ?? t.unranked}
+        {p.rating != null && <span className="tabular-nums"> · {p.rating}</span>}
+      </p>
+    );
+  return (
+    <div className="space-y-1.5">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        {current.map((l) => {
+          const solo = l.ladder === "rm_solo";
+          return (
+            <span key={l.ladder} className={cn("flex items-center gap-1.5", solo ? "text-sm" : "text-xs text-muted-foreground")}>
+              <RankBadge level={l.rankLevel ?? "unranked"} size={solo ? 28 : 20} label={false} />
+              <span>
+                <span className="font-medium">{solo ? t.solo : t.team}</span> {rankLevelLabel(l.rankLevel) ?? t.unranked}
+                {l.rating != null && <span className="tabular-nums"> · {l.rating}</span>}
+              </span>
+            </span>
+          );
+        })}
+      </div>
+      {past.length > 0 && (
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-muted-foreground">
+          <span>{t.past}</span>
+          {past.map((l) => (
+            <span key={`${l.ladder}-${l.season}`} className="flex items-center gap-1">
+              <RankBadge level={l.rankLevel ?? "unranked"} size={14} label={false} />
+              {l.ladder === "rm_solo" ? t.solo : t.team} {l.season != null ? t.season(l.season) : ""}
+            </span>
+          ))}
+        </p>
+      )}
+    </div>
+  );
+}
+
 function OpponentCard({ p, t }: { p: LivePlayer; t: LiveTexts }) {
   const streak = p.streak >= 3 ? t.streakWin(p.streak) : p.streak <= -3 ? t.streakLoss(-p.streak) : null;
+  const solo = p.ladders.find((l) => l.current && l.ladder === "rm_solo");
   return (
     <li className="space-y-3 rounded-xl border border-border bg-card p-4">
       <div className="flex items-start gap-3">
-        <RankBadge level={p.rankLevel ?? "unranked"} size={40} label={false} />
-        <div className="min-w-0 flex-1">
+        <RankBadge level={(solo ? solo.rankLevel : p.rankLevel) ?? "unranked"} size={40} label={false} />
+        <div className="min-w-0 flex-1 space-y-1">
           <Link href={`/aoe4/joueurs/${p.profileId}`} className="block truncate text-lg font-bold hover:text-brand-text">
             {p.name}
           </Link>
-          <p className="text-sm text-muted-foreground">
-            {rankLevelLabel(p.rankLevel) ?? t.unranked}
-            {p.rating != null && <span className="tabular-nums"> · {p.rating}</span>}
-            {p.maxRating != null && p.maxRating > (p.rating ?? 0) && (
-              <span className="tabular-nums"> ({t.best} {p.maxRating})</span>
-            )}
-          </p>
+          <Ladders p={p} t={t} />
         </div>
         {p.country && <span className="font-pixel text-[10px] uppercase text-muted-foreground">{p.country}</span>}
       </div>
