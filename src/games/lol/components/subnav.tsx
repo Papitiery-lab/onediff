@@ -9,10 +9,11 @@ export const LOL_NAV: GameNav = {
   short: "LoL",
   colorClass: "text-game-lol-text",
   tabs: [
-    { label: "home", href: "/lol", exact: true },
+    { label: "home", href: "/lol", exact: true, icon: "home" },
     {
       label: "meta",
       href: "/lol/tier-list",
+      icon: "meta",
       links: [
         { href: "/lol/tier-list", label: "tierList" },
         { href: "/lol/patchs", label: "patches" },
@@ -21,14 +22,15 @@ export const LOL_NAV: GameNav = {
     {
       label: "guides",
       href: "/lol/champions",
+      icon: "guides",
       links: [
         { href: "/lol/champions", label: "champions" },
         { href: "/lol/objets", label: "items" },
         { href: "/lol/runes", label: "runes" },
       ],
     },
-    { label: "esport", href: "/lol/esport" },
-    { label: "me", href: "/lol/joueurs" },
+    { label: "esport", href: "/lol/esport", icon: "esport" },
+    { label: "me", href: "/lol/joueurs", icon: "me" },
   ],
 };
 

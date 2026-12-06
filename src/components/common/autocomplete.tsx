@@ -8,6 +8,19 @@ import type { Source, Suggestion } from "@/app/api/suggestions/route";
 import { fuzzyRank } from "@/lib/fuzzy";
 import { cn } from "@/lib/utils";
 import { useQuickAccounts } from "./use-quick-accounts";
+import { AOE4_NAV } from "@/games/aoe4/nav";
+
+/** Every page of the game's menu, in the visitor's language, for "Go to" in the header search. */
+function useSitePages(enabled: boolean): (Suggestion & { tab: string })[] {
+  const t = useTranslations("Nav");
+  return useMemo(() => {
+    if (!enabled) return [];
+    const tr = (k: string) => t(k as Parameters<typeof t>[0]);
+    return AOE4_NAV.tabs.flatMap((tab) =>
+      (tab.links ?? []).map((l) => ({ label: tr(l.label), href: l.href, detail: l.desc ? tr(l.desc) : undefined, tab: tr(tab.label) })),
+    );
+  }, [enabled, t]);
+}
 
 /**
  * A search input with suggestions under it, as you type, forgiving typos.
@@ -62,6 +75,17 @@ export function Autocomplete({
   const query = q.trim();
   const players = source === "joueurs-aoe4" || source === "aoe4";
   const accounts = useQuickAccounts(players && quick);
+  // The header search also finds the site's pages: "simu" leads to the simulator.
+  const sitePages = useSitePages(source === "aoe4");
+  const pages = useMemo<Suggestion[]>(() => {
+    if (query.length < 2 || !sitePages.length) return [];
+    return fuzzyRank(query, sitePages, (p) => [p.label, p.tab], (p) => p.label, 3).map((p) => ({
+      label: p.label,
+      href: p.href,
+      detail: p.detail,
+      group: t("goTo"),
+    }));
+  }, [query, sitePages, t]);
   // Own and favorite accounts: all of them before typing, then those that match, always on top.
   const pinned = useMemo<Suggestion[]>(() => {
     const list = accounts.map((a) => ({
@@ -112,8 +136,9 @@ export function Autocomplete({
 
   const searching = query.length >= min;
   const loading = searching && loadedFor !== query;
-  const list = [...pinned, ...(searching ? hits.filter((h) => !pinned.some((p) => p.href === h.href)) : [])];
-  const shown = open && (searching || pinned.length > 0);
+  const top = [...pages, ...pinned];
+  const list = [...top, ...(searching ? hits.filter((h) => !top.some((p) => p.href === h.href)) : [])];
+  const shown = open && (searching || top.length > 0);
   return (
     <div ref={box} className={cn("relative", className)}>
       <input
@@ -186,7 +211,7 @@ export function Autocomplete({
                   className={cn(
                     "flex items-center gap-3 rounded-lg px-2.5 py-2 transition-colors",
                     i === active && "bg-info/15 shadow-[inset_3px_0_0_var(--info)]",
-                    loading && i >= pinned.length && "opacity-60",
+                    loading && i >= top.length && "opacity-60",
                   )}
                 >
                   {h.icon && (

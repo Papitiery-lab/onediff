@@ -81,9 +81,9 @@ function Row({ t, result }: { t: Tournament; result?: boolean }) {
   );
 }
 
-function Block({ title, list, result, empty, featured }: { title: string; list: Tournament[]; result?: boolean; empty: string; featured?: boolean }) {
+function Block({ id, title, list, result, empty, featured }: { id?: string; title: string; list: Tournament[]; result?: boolean; empty: string; featured?: boolean }) {
   return (
-    <section className="min-w-0 space-y-2">
+    <section id={id} className="min-w-0 scroll-mt-24 space-y-2">
       <h2 className="text-lg font-semibold">{title}</h2>
       <Card className={featured ? "shadow-stack mr-2.5 mb-2.5" : undefined}>
         <CardContent className="divide-y divide-border">
@@ -116,7 +116,7 @@ async function Tournaments() {
         <Block featured title="En cours" list={ongoing} empty="Aucun tournoi en cours." />
         <Block title="À venir" list={upcoming} empty="Aucun tournoi annoncé." />
       </div>
-      <Block title="Derniers vainqueurs" list={results} result empty="Aucun résultat récent." />
+      <Block id="vainqueurs" title="Derniers vainqueurs" list={results} result empty="Aucun résultat récent." />
       <p className="text-xs text-muted-foreground">
         Mis à jour le{" "}
         {new Date(data.fetchedAt).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Paris" })}.

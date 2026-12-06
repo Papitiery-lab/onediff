@@ -421,3 +421,11 @@ main h1.text-center:not(.no-bar)::after {
   inset: 0;
   -webkit-text-fill-color: currentColor;
 }
+
+/* Phones: room under the page for the game's bottom bar (game-tabs.tsx). A page left by the visitor
+   stays in the DOM hidden (Next Activity): only a visible bar counts. */
+@media (width < 48rem) {
+  body:has(.game-bottom-bar:not([style*="display: none"] *)) {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+}

@@ -179,7 +179,32 @@
     "openGames": "Open the game list",
     "closeGames": "Close the game list",
     "home1diff": "1DIFF home",
-    "soonBadge": "Soon"
+    "soonBadge": "Soon",
+    "learn": "Learn",
+    "competition": "Compete",
+    "proPlayers": "Pro players",
+    "tournaments": "Tournaments",
+    "myProfile": "My profile",
+    "player": "Player",
+    "myProfileDesc": "Rank, season, progress",
+    "myGamesDesc": "All your games",
+    "liveGameDesc": "Your opponents, live",
+    "statisticsDesc": "Civs, maps, trends",
+    "myAccountsDesc": "Accounts and favorites",
+    "tierListDesc": "The strongest civs",
+    "matchupsDesc": "Civ against civ",
+    "mapsDesc": "Who wins on each map",
+    "teamsDesc": "The best civ teams",
+    "buildsDesc": "Build orders by civ",
+    "encyclopediaDesc": "Units, buildings, techs",
+    "techTreeDesc": "Everything a civ makes",
+    "bestGamesDesc": "Top 50 games",
+    "videosDesc": "The latest videos",
+    "simulatorDesc": "Who wins the fight?",
+    "productionDesc": "The villagers you need",
+    "leaderboardsDesc": "The top, by mode",
+    "tournamentsDesc": "Live and upcoming",
+    "proPlayersDesc": "The latest winners"
   },
   "Lol": {
     "loading": "Loading…",
@@ -271,7 +296,8 @@
   "Autocomplete": {
     "empty": "Nothing found for “{query}”.",
     "mine": "My account",
-    "favorite": "Favorite"
+    "favorite": "Favorite",
+    "goTo": "Go to"
   },
   "Aoe4Home": {
     "lastGames": "Your last 4 games",
@@ -668,10 +694,11 @@
   "GameAnalysis": {
     "tabs": {
       "label": "Analysis sections",
-      "resume": "Summary",
+      "resume": "Scoreboard",
       "economie": "Economy",
       "combats": "Fights",
-      "joueurs": "Players"
+      "joueurs": "Players",
+      "builds": "Builds"
     },
     "scoreHow": "How is the score calculated?",
     "worked": "What worked",
@@ -887,6 +914,52 @@
       "matchup": "{civs} vs {vs}",
       "watch": "Watch the moment",
       "source": "Source: {titles}. Tournament played on the patch before 17.1: some balance has changed since."
+    },
+    "synthesis": {
+      "tracksLabel": "Age race of both sides",
+      "side": {
+        "mine": "{solo, select, true {You} other {Your team}}",
+        "theirs": "{solo, select, true {Opponent} other {Opponents}}"
+      },
+      "short": {
+        "mine": "{solo, select, true {You} other {You}}",
+        "theirs": "Them"
+      },
+      "figure": {
+        "income10": "Income at 10:00 (per minute, per player)",
+        "armyPeak": "{unit, select, units {Army peak (units alive)} other {Army value peak}}",
+        "destroyed": "Resources destroyed"
+      },
+      "conclusion": {
+        "income10": {
+          "good": "Economy ahead by {gap}%",
+          "even": "Economies neck and neck",
+          "bad": "Economy behind by {gap}%: that's where it's decided"
+        },
+        "armyPeak": {
+          "good": "Strongest army, by {gap}%",
+          "even": "Armies of the same size",
+          "bad": "Army {gap}% smaller at its peak"
+        },
+        "destroyed": {
+          "good": "Your fights earned more than they cost",
+          "even": "Even fights",
+          "bad": "Your fights cost more than they earned"
+        }
+      },
+      "worked": "What worked",
+      "workedNone": "Nothing stood out this time, next one's yours",
+      "improve": "To work on",
+      "improveNone": "No clear weakness: keep this pace",
+      "practise": "Practise with a reference build",
+      "players": "The players",
+      "playersHint": "1DIFF rating out of 100 (50 = the game's average). Click a player for details.",
+      "advanced": "Advanced stats",
+      "advancedHint": "End-of-game table, economy, fights, players and builds, in detail.",
+      "show": "Show",
+      "hide": "Hide",
+      "elo": "{diff} Elo",
+      "date": "{date}"
     }
   },
   "HeaderSearch": {

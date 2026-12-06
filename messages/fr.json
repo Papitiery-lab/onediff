@@ -179,7 +179,32 @@
     "openGames": "Ouvrir la liste des jeux",
     "closeGames": "Fermer la liste des jeux",
     "home1diff": "Accueil 1DIFF",
-    "soonBadge": "Bientôt"
+    "soonBadge": "Bientôt",
+    "learn": "Apprendre",
+    "competition": "Compétition",
+    "proPlayers": "Joueurs pro",
+    "tournaments": "Tournois",
+    "myProfile": "Mon profil",
+    "player": "Joueur",
+    "myProfileDesc": "Rang, saison, progrès",
+    "myGamesDesc": "Toutes tes parties",
+    "liveGameDesc": "Tes adversaires en direct",
+    "statisticsDesc": "Civs, cartes, tendances",
+    "myAccountsDesc": "Comptes et favoris",
+    "tierListDesc": "Les civs les plus fortes",
+    "matchupsDesc": "Civ contre civ",
+    "mapsDesc": "Qui gagne sur chaque carte",
+    "teamsDesc": "Les meilleures équipes de civs",
+    "buildsDesc": "Build orders par civ",
+    "encyclopediaDesc": "Unités, bâtiments, technos",
+    "techTreeDesc": "Tout ce que produit une civ",
+    "bestGamesDesc": "Les parties du top 50",
+    "videosDesc": "Les dernières vidéos",
+    "simulatorDesc": "Qui gagne le combat ?",
+    "productionDesc": "Les villageois nécessaires",
+    "leaderboardsDesc": "Le top, par mode",
+    "tournamentsDesc": "En cours et à venir",
+    "proPlayersDesc": "Les derniers vainqueurs"
   },
   "Lol": {
     "loading": "Chargement…",
@@ -271,7 +296,8 @@
   "Autocomplete": {
     "empty": "Rien trouvé pour « {query} ».",
     "mine": "Mon compte",
-    "favorite": "Favori"
+    "favorite": "Favori",
+    "goTo": "Aller à"
   },
   "Aoe4Home": {
     "lastGames": "Tes 4 dernières parties",
@@ -668,10 +694,11 @@
   "GameAnalysis": {
     "tabs": {
       "label": "Parties de l'analyse",
-      "resume": "Résumé",
+      "resume": "Tableau",
       "economie": "Économie",
       "combats": "Combats",
-      "joueurs": "Joueurs"
+      "joueurs": "Joueurs",
+      "builds": "Builds"
     },
     "scoreHow": "Comment est calculée la note ?",
     "worked": "Ce qui a marché",
@@ -887,6 +914,52 @@
       "matchup": "{civs} contre {vs}",
       "watch": "Voir le passage en vidéo",
       "source": "Source : {titles}. Tournoi joué sur le patch d'avant le 17.1 : certains équilibrages ont changé depuis."
+    },
+    "synthesis": {
+      "tracksLabel": "Course aux âges des deux camps",
+      "side": {
+        "mine": "{solo, select, true {Toi} other {Ton équipe}}",
+        "theirs": "{solo, select, true {Adversaire} other {En face}}"
+      },
+      "short": {
+        "mine": "{solo, select, true {Toi} other {Vous}}",
+        "theirs": "En face"
+      },
+      "figure": {
+        "income10": "Revenu à 10:00 (par minute et par joueur)",
+        "armyPeak": "{unit, select, units {Pic d'armée (unités en vie)} other {Pic de valeur d'armée}}",
+        "destroyed": "Ressources détruites"
+      },
+      "conclusion": {
+        "income10": {
+          "good": "Économie en avance de {gap} %",
+          "even": "Économies au coude à coude",
+          "bad": "Économie en retard de {gap} % : c'est là que ça se joue"
+        },
+        "armyPeak": {
+          "good": "Armée la plus forte, de {gap} %",
+          "even": "Armées de même taille",
+          "bad": "Armée plus faible de {gap} % au pic"
+        },
+        "destroyed": {
+          "good": "Tes combats ont rapporté plus qu'ils n'ont coûté",
+          "even": "Combats équilibrés",
+          "bad": "Tes combats ont coûté plus qu'ils n'ont rapporté"
+        }
+      },
+      "worked": "Ce qui a marché",
+      "workedNone": "Rien de marquant cette fois, la prochaine sera la bonne",
+      "improve": "À travailler",
+      "improveNone": "Pas de faiblesse nette : garde ce rythme",
+      "practise": "S'entraîner avec un build de référence",
+      "players": "Les joueurs",
+      "playersHint": "Note 1DIFF sur 100 (50 = la moyenne de la partie). Clique sur un joueur pour son détail.",
+      "advanced": "Stats avancées",
+      "advancedHint": "Tableau de fin de partie, économie, combats, joueurs et builds, en détail.",
+      "show": "Afficher",
+      "hide": "Masquer",
+      "elo": "{diff} Elo",
+      "date": "{date}"
     }
   },
   "HeaderSearch": {
