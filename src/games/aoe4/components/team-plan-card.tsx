@@ -18,25 +18,31 @@ function Flag({ src, className }: { src: string; className?: string }) {
   return <img src={src} alt="" width={36} height={24} className={cn("h-6 w-9 shrink-0 rounded object-cover", className)} />;
 }
 
-function Units({ units }: { units: PlayerView["armies"][number]["units"] }) {
+function Units({ units, duty }: { units: PlayerView["armies"][number]["units"]; duty: string }) {
   return (
-    <ul className="flex flex-wrap gap-1.5">
+    <ul className="space-y-1">
       {units.map((u) => (
-        <li key={u.key} className="flex items-center gap-1.5 rounded-md border border-border bg-background/40 py-0.5 pr-2 pl-0.5 text-xs">
+        <li key={u.key} className="flex items-center gap-2 rounded-md border border-border bg-background/40 py-0.5 pr-2 pl-0.5 text-xs">
           {u.icon ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={u.icon} alt="" width={24} height={24} className="size-6 rounded" />
+            <img src={u.icon} alt="" width={28} height={28} className="size-7 shrink-0 rounded" />
           ) : (
-            <span className="size-6" />
+            <span className="size-7 shrink-0" />
           )}
-          {u.name}
+          <span className="min-w-0">
+            <span className="flex flex-wrap items-center gap-1.5 font-medium">
+              {u.name}
+              {u.duty && <span className="rounded bg-info/15 px-1.5 text-[10px] font-medium text-info-text">{duty}</span>}
+            </span>
+            {u.why && <span className="block text-muted-foreground">{u.why}</span>}
+          </span>
         </li>
       ))}
     </ul>
   );
 }
 
-function PlayerCard({ p, armyLabel, me, enemy }: { p: PlayerView; armyLabel: string; me?: boolean; enemy?: boolean }) {
+function PlayerCard({ p, armyLabel, duty, me, enemy }: { p: PlayerView; armyLabel: string; duty: string; me?: boolean; enemy?: boolean }) {
   return (
     <li
       className={cn(
@@ -70,7 +76,7 @@ function PlayerCard({ p, armyLabel, me, enemy }: { p: PlayerView; armyLabel: str
         {p.armies.map((a) => (
           <div key={a.label} className="space-y-1">
             <p className="text-xs text-muted-foreground">{a.label}</p>
-            <Units units={a.units} />
+            <Units units={a.units} duty={duty} />
           </div>
         ))}
       </div>
@@ -130,9 +136,10 @@ export function TeamPlanCard({ view, me, compact = false }: { view: PlanView; me
 
       <ul className={grid(view.players.length)}>
         {view.players.map((p, i) => (
-          <PlayerCard key={`${p.civ}-${i}`} p={p} armyLabel={labels.army} me={me === i} />
+          <PlayerCard key={`${p.civ}-${i}`} p={p} armyLabel={labels.army} duty={labels.duty} me={me === i} />
         ))}
       </ul>
+      <p className="text-xs text-muted-foreground">{labels.armySource}</p>
 
       <div className={cn("grid gap-4", view.enemy.length > 0 && view.team.length > 0 && "md:grid-cols-2")}>
         <Notes title={labels.teamNotes} lines={view.team} tone="border-l-brand" />
@@ -168,7 +175,7 @@ export function TeamPlanCard({ view, me, compact = false }: { view: PlanView; me
           <h3 className="text-lg font-semibold">{labels.theirs}</h3>
           <ul className={grid(view.enemies.length)}>
             {view.enemies.map((p, i) => (
-              <PlayerCard key={`${p.civ}-${i}`} p={p} armyLabel={labels.theirArmy} enemy />
+              <PlayerCard key={`${p.civ}-${i}`} p={p} armyLabel={labels.theirArmy} duty={labels.duty} enemy />
             ))}
           </ul>
         </div>

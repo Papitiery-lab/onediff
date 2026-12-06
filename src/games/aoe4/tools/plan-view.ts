@@ -8,9 +8,11 @@ import en from "../../../../messages/en.json";
 import { getCivStats } from "@/games/aoe4/aoe4world/client";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
-import { counterUnits, getUnits, type DataUnit } from "@/games/aoe4/data/counters";
+import { availableUnits, getUnits, type DataUnit } from "@/games/aoe4/data/counters";
+import { isArmy, roleOf, type ArmyData, type ProArmies, type UnitPick, type UnitRole } from "@/games/aoe4/tools/armies";
+import proData from "@/games/aoe4/tools/data/pro-armies.json";
 import { itemIcon, itemIconMap } from "@/games/aoe4/data/item-icons";
-import { dataKey, label } from "@/games/aoe4/data/names";
+import { label } from "@/games/aoe4/data/names";
 import { getMatchupStats } from "@/games/aoe4/tools/matchups";
 import { MAPS, mapSheet } from "@/games/aoe4/maps/maps";
 import { mapNotes } from "@/games/aoe4/maps/notes";
@@ -24,7 +26,6 @@ import {
   teamModel,
   teamPlan,
   teamSize,
-  type CounterPicker,
   type Line,
   type Matchups,
   type PlayerPlan,
@@ -79,18 +80,24 @@ export async function modelFor(mode: TeamMode): Promise<TeamModel> {
   return teamModel(mode === "rm_1v1" ? EMPTY_SAMPLE : sample.modes[mode], rates, vs);
 }
 
-// Heroes, single landmark units, levies and scouts are not an army to mass.
-const NOT_AN_ARMY = /^(king|khan|lord_of_lancaster|batu_khan|daimyo|scout|warrior_scout|imam|healer_elephant|rus_tribute|shinobi|sultans_elite_tower_elephant)$|^(hippodrome_|mansa_|jeanne_darc_|jeannes_)|_levy$/;
+const pro = proData as unknown as { games: number; civs: ProArmies };
+/** Games behind the armies of the top players (data/pro-armies.json). */
+export const PRO_GAMES = pro.games;
 
-function counterPicker(units: DataUnit[] | null): CounterPicker | undefined {
+/** Rosters from data.aoe4world and the top players' armies, for teamArmies(). */
+function armyData(units: DataUnit[] | null): ArmyData | undefined {
   if (!units) return undefined;
-  return (civ, age, enemy) =>
-    counterUnits(units, { civ, age, enemy, limit: Infinity })
-      .filter((s) => s.score >= 0.8 && !NOT_AN_ARMY.test(dataKey(s.key, civ)))
-      .map((s) => s.key);
+  const cache = new Map<string, Map<string, UnitRole>>();
+  const roster = (civ: string, age: 2 | 3) => {
+    const k = `${civ}:${age}`;
+    if (!cache.has(k))
+      cache.set(k, new Map([...availableUnits(units, age, civ)].filter(([id]) => isArmy(id)).map(([id, v]) => [id, roleOf(v)])));
+    return cache.get(k)!;
+  };
+  return { roster, pro: pro.civs };
 }
 
-export type UnitView = { key: string; name: string; icon: string | null };
+export type UnitView = { key: string; name: string; icon: string | null; why: string; duty: boolean };
 export type PlayerView = {
   civ: string;
   name: string;
@@ -114,7 +121,7 @@ export type PlanView = {
   enemy: string[];
   /** The map, when it has a sheet: traits and what it means for this team. */
   map: { name: string; tags: string[]; layout: string; notes: string[]; href: string; open: string } | null;
-  labels: { plan: string; chance: string; army: string; theirs: string; theirArmy: string; teamNotes: string; enemyNotes: string; open: string };
+  labels: { plan: string; chance: string; army: string; theirs: string; theirArmy: string; teamNotes: string; enemyNotes: string; open: string; duty: string; armySource: string };
 };
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -132,7 +139,7 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
     itemIconMap().catch(() => new Map<string, string>()),
   ]);
   const sheet = mapSheet(map);
-  const plan = teamPlan(model, ours, theirs, counterPicker(units), sheet ? { favours: sheet.favours, hinders: sheet.hinders } : undefined);
+  const plan = teamPlan(model, ours, theirs, armyData(units), sheet ? { favours: sheet.favours, hinders: sheet.hinders } : undefined);
   const tm = createTranslator({ locale: lang, messages: lang === "en" ? en : fr, namespace: "Aoe4Maps" });
   const list = (civs: string[]) => new Intl.ListFormat(intlLocale(lang), { type: "conjunction" }).format(civs.map((c) => civLabel(c, lang)));
   const line = (l: Line) => {
@@ -145,10 +152,17 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
     }
     return t(`lines.${l.key}` as Parameters<typeof t>[0], values as never);
   };
-  const unit = (key: string, civ: string): UnitView => ({
-    key,
-    name: label(key, lang, { civ, type: "unit" }),
-    icon: itemIcon(icons, key, { civ, type: "Unit" }) ?? null,
+  const unitName = (key: string, civ: string) => label(key, lang, { civ, type: "unit" });
+  const unit = (u: UnitPick, civ: string): UnitView => ({
+    key: u.id,
+    name: unitName(u.id, civ),
+    icon: itemIcon(icons, u.id, { civ, type: "Unit" }) ?? null,
+    why: t("why", {
+      kind: u.share == null && (u.why === "core" || u.why === "backbone") ? `${u.why}Usual` : u.why,
+      units: new Intl.ListFormat(intlLocale(lang), { type: "conjunction" }).format([...new Set(u.against.map((r) => unitName(r.id, r.civ)))]),
+      share: u.share != null ? pct(u.share * 100, lang, 0) : "",
+    }),
+    duty: u.duty,
   });
   const player = (p: PlayerPlan): PlayerView => ({
     civ: p.civ,
@@ -195,6 +209,8 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
       teamNotes: t("teamNotes"),
       enemyNotes: t("enemyNotes"),
       open: t("openPlan"),
+      duty: t("duty"),
+      armySource: t("armySource", { games: PRO_GAMES }),
     },
   };
 }

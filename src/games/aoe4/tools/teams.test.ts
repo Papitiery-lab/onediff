@@ -98,18 +98,8 @@ describe("plans and armies", () => {
     expect(teamPlan(m, ["rus"]).players[0].usual).toBeNull();
   });
 
-  it("asks the counter picker for each age against the enemy's usual army", () => {
-    const calls: [string, number, Record<string, number>][] = [];
-    const pick = (civ: string, age: 2 | 3, enemy: Record<string, number>) => (calls.push([civ, age, enemy]), ["spearman", "archer", "horseman", "knight"]);
-    const plan = teamPlan(m, ["english"], ["french"], pick);
-    expect(calls.map((c) => c[1])).toEqual([2, 3]);
-    expect(calls[0][2]).toEqual({ royal_knight: 2, archer: 1, spearman: 1 });
-    expect(plan.players[0].armies[0].units).toEqual(["spearman", "archer", "horseman"]);
-    expect(plan.enemies[0].armies[1].units).toEqual(["royal_knight", "arbaletrier", "archer"]);
-  });
-
   it("falls back to the civ's usual army without an enemy", () => {
-    expect(teamPlan(m, ["english"]).players[0].armies[0].units).toEqual(["longbowman", "man_at_arms", "spearman"]);
+    expect(teamPlan(m, ["english"]).players[0].armies[0].units.map((u) => u.id)).toEqual(["longbowman", "man_at_arms", "spearman"]);
   });
 
   it("has a plan list and an army for every civ", () => {

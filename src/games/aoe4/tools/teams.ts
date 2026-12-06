@@ -7,7 +7,10 @@
 //   of the team ladder (scripts/aoe4-team-sample.mjs → data/team-sample.json). The pair's win rate
 //   is compared with what the two civs win apart, then pulled toward zero when there are few games.
 // - Game plans: rules written from the knowledge base (build archetypes, civ styles, counters).
+// - Armies: armies.ts (top players' real armies, answers to the enemy's, team duties).
 // Pure functions; the page passes the data in.
+
+import { teamArmies, type AgeArmy, type ArmyData } from "./armies";
 
 export type TeamMode = "rm_1v1" | "rm_2v2" | "rm_3v3" | "rm_4v4";
 export const TEAM_MODES: TeamMode[] = ["rm_1v1", "rm_2v2", "rm_3v3", "rm_4v4"];
@@ -244,8 +247,7 @@ export type Role = Tempo;
 export type Position = "flank" | "pocket";
 /** A line of the plan: a message key and its values (arrays of strings are civ ids, to be listed). */
 export type Line = { key: string; values?: Record<string, string | number | string[]> };
-/** Units to build in an age, best first. With an enemy team: the best counters to their usual army. */
-export type AgeArmy = { age: 2 | 3; units: string[] };
+export type { AgeArmy };
 export type PlayerPlan = {
   civ: string;
   role: Role;
@@ -266,11 +268,6 @@ export type TeamPlan = {
   chance: number;
 };
 
-/**
- * Best units of `civ` in `age` against an enemy army (unit id → weight), best first.
- * Given by the page from counterUnits() (data/counters.ts) so this file stays free of the unit data.
- */
-export type CounterPicker = (civ: string, age: 2 | 3, enemy: Record<string, number>) => string[];
 
 const profile = (c: string): Profile => CIV_PROFILES[c] ?? { tempo: "boom", spike: 3, army: ["inf", "archer"], trade: false };
 const plansOf = (c: string): Tempo[] => CIV_PLANS[c] ?? [profile(c).tempo];
@@ -344,24 +341,14 @@ function positions(civs: string[], rs: Role[]): (Position | null)[] {
   return out;
 }
 
-/** The usual army of the enemy team in an age: main unit counts twice. */
-function enemyArmy(theirs: string[], age: 2 | 3): Record<string, number> {
-  const out: Record<string, number> = {};
-  for (const c of theirs) (CIV_ARMY[c]?.[age] ?? []).forEach((u, i) => (out[u] = (out[u] ?? 0) + (i === 0 ? 2 : 1)));
-  return out;
-}
-
 const AGES = [2, 3] as const;
+/** Without the unit data (tests, data.aoe4world down): the knowledge base's usual army. */
+const usualArmy = (civ: string): AgeArmy[] =>
+  AGES.map((age) => ({ age, units: (CIV_ARMY[civ]?.[age] ?? []).map((id, i) => ({ id, why: i === 0 ? "core" : "backbone", against: [], share: null, duty: false })) }));
 
-function armiesOf(civ: string, theirs: string[], pick?: CounterPicker): AgeArmy[] {
-  return AGES.map((age) => {
-    const counters = theirs.length && pick ? pick(civ, age, enemyArmy(theirs, age)).slice(0, 3) : [];
-    return { age, units: counters.length ? counters : (CIV_ARMY[civ]?.[age] ?? []) };
-  });
-}
-
-export function teamPlan(model: TeamModel, ours: string[], theirs: string[] = [], pick?: CounterPicker, map?: MapPlans): TeamPlan {
+export function teamPlan(model: TeamModel, ours: string[], theirs: string[] = [], data?: ArmyData, map?: MapPlans): TeamPlan {
   const rs = roles(ours, theirs, map);
+  const built = data ? teamArmies(ours, theirs, data, CIV_ARMY) : { ours: ours.map(usualArmy), theirs: theirs.map(usualArmy) };
   const pos = positions(ours, rs);
   const players: PlayerPlan[] = ours.map((civ, i) => ({
     civ,
@@ -369,15 +356,15 @@ export function teamPlan(model: TeamModel, ours: string[], theirs: string[] = []
     usual: rs[i] !== plansOf(civ)[0] ? plansOf(civ)[0] : null,
     position: pos[i],
     timings: TIMINGS[rs[i]],
-    armies: armiesOf(civ, theirs, pick),
+    armies: built.ours[i],
   }));
-  const enemies: PlayerPlan[] = theirs.map((civ) => ({
+  const enemies: PlayerPlan[] = theirs.map((civ, i) => ({
     civ,
     role: plansOf(civ)[0],
     usual: null,
     position: null,
     timings: TIMINGS[plansOf(civ)[0]],
-    armies: AGES.map((age) => ({ age, units: CIV_ARMY[civ]?.[age] ?? [] })),
+    armies: built.theirs[i],
   }));
 
   const team: Line[] = [];

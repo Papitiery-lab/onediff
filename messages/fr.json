@@ -997,7 +997,10 @@
     "best1v1": "Meilleures civs",
     "bestVs1v1": "Meilleures civs contre {civs}",
     "matchGames": "{n, plural, one {# partie} other {# parties}}",
-    "map": "Carte"
+    "map": "Carte",
+    "why": "{kind, select, core {Unité phare des meilleurs joueurs, {share}} backbone {Complète l'armée des pros, {share}} antiCav {Contre {units}} antiArmor {Perce les armures ({units})} antiRanged {Va chercher {units}} antiLight {Abat {units} à distance} front {Ligne de mêlée devant le tir} ranged {Tir derrière la ligne} coreUsual {Unité phare de la civ} backboneUsual {Complète l'armée habituelle} other {}}",
+    "duty": "Rôle d'équipe",
+    "armySource": "Unités tirées de {games} parties du top 100, puis adaptées à l'équipe d'en face"
   },
   "Seo": {
     "home": {

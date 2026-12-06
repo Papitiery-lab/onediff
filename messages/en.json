@@ -997,7 +997,10 @@
     "best1v1": "Best civs",
     "bestVs1v1": "Best civs against {civs}",
     "matchGames": "{n, plural, one {# game} other {# games}}",
-    "map": "Map"
+    "map": "Map",
+    "why": "{kind, select, core {Top players' main unit, {share}} backbone {Rounds out the pros' army, {share}} antiCav {Against {units}} antiArmor {Pierces armour ({units})} antiRanged {Runs down {units}} antiLight {Shoots down {units}} front {Melee line in front of the shots} ranged {Shots behind the line} coreUsual {The civ's main unit} backboneUsual {Rounds out the usual army} other {}}",
+    "duty": "Team duty",
+    "armySource": "Units from {games} top 100 games, then fitted to the other team"
   },
   "Seo": {
     "home": {
