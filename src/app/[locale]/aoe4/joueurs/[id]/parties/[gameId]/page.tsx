@@ -39,7 +39,7 @@ import { oneDiffRatings } from "@/games/aoe4/analysis/rating";
 import { matchupReport } from "@/games/aoe4/analysis/matchup";
 import { MatchupView } from "@/games/aoe4/components/matchup-view";
 import { economyReport, unitCosts } from "@/games/aoe4/analysis/economy";
-import { itemIcon, itemIconMap } from "@/games/aoe4/data/item-icons";
+import { itemIconMap, pbgidIndex, stepPicture } from "@/games/aoe4/data/item-icons";
 import { EconomyView } from "@/games/aoe4/components/economy-view";
 import { RatingBadge, RatingPanel } from "@/games/aoe4/components/rating-badge";
 import { ArmyChart } from "@/games/aoe4/components/army-chart";
@@ -123,6 +123,7 @@ async function Analysis({
   const unitsP = getUnits().catch(() => null);
   const iconsP = itemIconMap();
   iconsP.catch(() => {});
+  const pbgidsP = pbgidIndex().catch(() => ({}));
   let summary;
   try {
     summary = await getGameSummaryFromAnyPlayer(id, gameId);
@@ -171,6 +172,7 @@ async function Analysis({
   const myTeam = Number(player.team);
   const opponentCivs = summary.players.filter((p) => Number(p.team) !== myTeam).map((p) => p.civilization);
   const bench = await benchP;
+  const pbgids = await pbgidsP;
   const face = report.teams.flat().map((r) => ({
     name: r.player.name,
     civ: civLabel(r.player.civilization),
@@ -178,8 +180,7 @@ async function Analysis({
     steps: buildSteps(r.player, 80).map((st) => ({
       at: st.at,
       type: st.type,
-      label: st.label,
-      img: st.key ? itemIcon(icons, st.key, { civ: r.player.civilization, type: st.type, icon: st.icon }) : undefined,
+      ...stepPicture(pbgids, icons, st, r.player.civilization),
     })),
     ages: { feudal: r.facts.feudalAt, castle: r.facts.castleAt },
   }));

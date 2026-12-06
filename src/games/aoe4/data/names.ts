@@ -35,6 +35,11 @@ const MANUAL: Record<string, string> = {
   ram: "unit:battering_ram",
   scorpion: "unit:springald",
   crown_king: "unit:king",
+  musofadi: "unit:musofadi_warrior",
+  palisade_wall: "building:palisade",
+  trebuchet_counterweight: "unit:counterweight_trebuchet",
+  musofadi_farimba: "unit:musofadi_warrior",
+  musofadi_mansa: "unit:mansa_musofadi_warrior",
 };
 const MANUAL_CIV: Record<string, Record<string, string>> = {
   jin_dynasty: { horse_archer: "unit:mohe_tribesman" },
@@ -54,6 +59,11 @@ const civSlug = (civ?: string) => (civ ? (DATA_CIVS[civ] ?? civ) : undefined);
 const CIV_SUFFIX = /_(ab|ay|by|ch|de|en|fr|gol|hl|hr|ja|je|jin|kt|ma|mac|mo|od|ot|ru|sco|sen|tug|vik|zx)$/;
 /** "icons/races/jin/units/grassland/horse_archer_grassland_3" → "horse_archer_3". */
 const iconName = (icon: string) => (icon.split("/").pop() ?? icon).replace(/_grassland/, "").replace(CIV_SUFFIX, "");
+
+/** The entry behind a "kind:key" reference ("technology:royal_bloodlines"). */
+export function entryOf(ref: string): NameEntry | undefined {
+  return entry(ref);
+}
 
 function entry(ref: string): NameEntry | undefined {
   const [kind, key] = ref.split(":") as [NameKind, string];
