@@ -78,7 +78,7 @@ export function GameRow({
         {digest?.opening && <span className="text-xs text-muted-foreground">{digest.opening.label}</span>}
       </span>
       <span className="ml-auto flex items-center gap-3 sm:gap-4">
-        {digest?.rating != null && <ScoreBox score={digest.rating} />}
+        {digest?.rating != null && <ScoreBox score={digest.rating} axes={digest.ratingAxes} />}
         {diff !== null && <EloPill diff={diff} className="w-[5.5rem] justify-center" />}
         <GameWhen iso={game.started_at} duration={game.duration} className="w-[5.5rem]" />
         <ChevronRight className="size-4 text-brand-text opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100" />

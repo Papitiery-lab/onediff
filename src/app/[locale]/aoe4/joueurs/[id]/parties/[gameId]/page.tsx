@@ -42,6 +42,7 @@ import { economyReport, unitCosts } from "@/games/aoe4/analysis/economy";
 import { itemIconMap, pbgidIndex, stepPicture } from "@/games/aoe4/data/item-icons";
 import { EconomyView } from "@/games/aoe4/components/economy-view";
 import { RatingBadge, RatingPanel } from "@/games/aoe4/components/rating-badge";
+import { RatingWhy } from "@/games/aoe4/components/rating-why";
 import { ArmyChart } from "@/games/aoe4/components/army-chart";
 import { BuildsFaceToFace } from "@/games/aoe4/components/builds-face-to-face";
 import { compositionsByPhase } from "@/games/aoe4/analysis/compositions";
@@ -253,7 +254,9 @@ async function Analysis({
                 href={`/aoe4/joueurs/${id}/parties/${gameId}?vue=joueurs#score`}
                 className={`flex items-center gap-3 rounded-xl border bg-card px-3 py-2.5 transition-colors hover:border-foreground ${mine ? "border-brand" : "border-border"}`}
               >
-                <RatingBadge score={r.score} />
+                <RatingWhy axes={r.axes} align="left">
+                  <RatingBadge score={r.score} />
+                </RatingWhy>
                 <span className="min-w-0">
                   <span className={`block truncate text-sm font-medium ${mine ? "text-brand-text" : ""}`}>{r.name}</span>
                   <span className="block truncate text-xs text-muted-foreground">

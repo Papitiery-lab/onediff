@@ -59,7 +59,8 @@ type SeoKey =
   | "videos"
   | "esport"
   | "lol"
-  | "lolChampions";
+  | "lolChampions"
+  | "patches";
 
 /** Metadata of a page whose title and description live in the "Seo" messages (FR and EN). */
 export async function seoPage(key: SeoKey, path: string): Promise<Metadata> {

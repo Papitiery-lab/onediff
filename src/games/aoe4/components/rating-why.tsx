@@ -1,0 +1,44 @@
+import { useId, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
+import { ratingWhy, type Axis } from "@/games/aoe4/analysis/rating";
+import { cn } from "@/lib/utils";
+
+/**
+ * Wraps a 1DIFF rating: on hover, or on tap/click (focus), a card says which axes pulled it
+ * up and which held it back. Pure CSS, so it works in server components and inside a link.
+ */
+export function RatingWhy({ axes, children, align = "right" }: { axes: Axis[] | null | undefined; children: ReactNode; align?: "left" | "right" }) {
+  const t = useTranslations("RatingWhy");
+  const id = useId();
+  if (!axes?.length) return <>{children}</>;
+  const { up, down } = ratingWhy(axes);
+  const list = (xs: Axis[]) => xs.map((a) => `${t(`axes.${a.key}`)} ${a.value}`).join(", ");
+  return (
+    <span tabIndex={0} aria-describedby={id} className="group/why relative inline-flex cursor-help rounded outline-none focus-visible:ring-2 focus-visible:ring-ring">
+      {children}
+      <span
+        id={id}
+        role="tooltip"
+        className={cn(
+          "pointer-events-none invisible absolute top-full z-40 mt-2 w-64 rounded-lg border border-border bg-popover p-3 text-left text-xs leading-relaxed font-normal text-popover-foreground normal-case opacity-0 shadow-lg transition-opacity",
+          "group-hover/why:visible group-hover/why:opacity-100 group-focus/why:visible group-focus/why:opacity-100",
+          align === "right" ? "right-0" : "left-0",
+        )}
+      >
+        <span className="mb-1 block font-semibold">{t("title")}</span>
+        {up.length > 0 && (
+          <span className="block">
+            <span className="text-success">▲</span> {t("up", { list: list(up) })}
+          </span>
+        )}
+        {down.length > 0 && (
+          <span className="block">
+            <span className="text-danger">▼</span> {t("down", { list: list(down) })}
+          </span>
+        )}
+        {up.length === 0 && down.length === 0 && <span className="block">{t("even")}</span>}
+        <span className="mt-1 block text-muted-foreground">{t("scale")}</span>
+      </span>
+    </span>
+  );
+}

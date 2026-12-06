@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
 import { getDb } from "@/core/db";
-import { backOff, takeSlot } from "@/core/db/gate";
+import { backOff, readSnapshot, saveSnapshot, takeSlot } from "@/core/db/gate";
 import { parsePlayer, type Player } from "./player";
 import { parseTournamentPage, type TournamentPage } from "./tournament";
 import { parseTournaments, splitTournaments } from "./tournaments";
@@ -49,16 +49,25 @@ export type Aoe4Tournaments = ReturnType<typeof splitTournaments> & { fetchedAt:
  */
 export async function aoe4Tournaments(): Promise<Aoe4Tournaments | null> {
   "use cache: remote";
+  const SNAPSHOT = "liquipedia:aoe4-tournaments";
+  const db = await getDb().catch(() => null);
   try {
     const list = parseTournaments(await parsePage("ageofempires", "Age of Empires IV/Tournaments"));
     if (list.length === 0) throw new Error("Liquipedia: empty tournament list");
     cacheLife("hours");
     const now = new Date();
-    return { ...splitTournaments(list, now.toISOString().slice(0, 10)), fetchedAt: now.toISOString() };
+    const result = { ...splitTournaments(list, now.toISOString().slice(0, 10)), fetchedAt: now.toISOString() };
+    // The last good list, for the times Liquipedia is busy (pace) or down.
+    if (db) await saveSnapshot(db, SNAPSHOT, list).catch(report);
+    return result;
   } catch (e) {
     report(e);
     cacheLife("minutes");
-    return null;
+    // Busy or down: show the last good list, re-split for today, rather than an empty block.
+    const last = db ? await readSnapshot<Parameters<typeof splitTournaments>[0]>(db, SNAPSHOT).catch(() => null) : null;
+    if (!last?.length) return null;
+    const now = new Date();
+    return { ...splitTournaments(last, now.toISOString().slice(0, 10)), fetchedAt: now.toISOString() };
   }
 }
 

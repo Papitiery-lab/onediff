@@ -19,6 +19,8 @@ type Game = {
   glow?: string;
   /** Not open yet: the tile leads to a home page marked "Bientôt". */
   soon?: boolean;
+  /** Open, but without player data yet (LoL waits for its Riot key): marked "Aperçu". */
+  preview?: boolean;
 };
 
 const GAMES: Game[] = [
@@ -27,10 +29,9 @@ const GAMES: Game[] = [
     href: "/aoe4",
     art: { src: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1466860/library_hero.jpg", position: "50% 40%" },
   },
-  { name: "League of Legends", href: "/lol", art: { src: "/games/lol-jinx.jpg", position: "62% 30%" } },
-  // The games to come: their tile leads to their home page, marked "Bientôt".
-  ...SOON_GAMES.map((g) => ({ name: g.name, href: `/${g.id}`, soon: true, art: g.art })),
+  { name: "League of Legends", href: "/lol", preview: true, art: { src: "/games/lol-jinx.jpg", position: "62% 30%" } },
 ];
+// The games to come are not tiles any more (benchmark 06/12): one discreet row of links under the open games.
 
 const ACCOUNTS = [
   { name: "Steam", color: "#66c0f4", href: "/connexion/steam" },
@@ -49,7 +50,7 @@ function Tile({ g, first = false }: { g: Game; first?: boolean }) {
           alt=""
           fill
           preload={first}
-          sizes="(min-width: 1024px) 390px, 50vw"
+          sizes="(min-width: 640px) 590px, 94vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
           style={{ objectPosition: g.art.position }}
         />
@@ -68,7 +69,7 @@ function Tile({ g, first = false }: { g: Game; first?: boolean }) {
           g.soon ? "bg-[#0a080e]/70 text-[#c9b498]" : "bg-brand text-on-brand",
         )}
       >
-        {g.soon ? t("soon") : t("open")}
+        {g.soon ? t("soon") : g.preview ? t("preview") : t("open")}
       </span>
       <span className="relative text-base leading-tight font-bold tracking-tight sm:text-[26px]">{g.name}</span>
     </>
@@ -148,11 +149,26 @@ export default async function Home() {
         </div>
       </div>
 
-      <section aria-label={t("games")} className="relative left-1/2 mt-24 grid w-[min(1180px,94vw)] -translate-x-1/2 grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+      <section aria-label={t("games")} className="relative left-1/2 mt-24 grid w-[min(1180px,94vw)] -translate-x-1/2 grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
         {GAMES.map((g, i) => (
           <Tile key={g.name} g={g} first={i < 2} />
         ))}
       </section>
+
+      <nav aria-label={t("soonRow")} className="relative left-1/2 mt-5 flex w-[min(1180px,94vw)] -translate-x-1/2 flex-wrap items-center gap-2">
+        <span className="mr-2 text-sm font-semibold text-muted-foreground">{t("soonRow")}</span>
+        {SOON_GAMES.map((g) => (
+          <Link
+            key={g.id}
+            href={`/${g.id}`}
+            className="flex items-center gap-2 rounded-full border border-border px-3 py-1 text-sm text-muted-foreground transition-colors hover:border-info hover:text-foreground"
+          >
+            <i aria-hidden className="size-2 rounded-full" style={{ background: g.glow }} />
+            {g.name}
+          </Link>
+        ))}
+        <span className="basis-full pt-1 text-xs text-muted-foreground">{t("soonHint")}</span>
+      </nav>
 
       <div className="relative left-1/2 mt-7 flex w-[min(1180px,94vw)] -translate-x-1/2 flex-wrap items-center gap-3.5 rounded-2xl border border-info/25 bg-info-surface px-[22px] py-[18px]">
         <p className="mr-auto text-[17px] font-bold">{t("accounts")}</p>
