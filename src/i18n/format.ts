@@ -20,3 +20,20 @@ export const shortDate = (iso: string | number | Date, lang: Lang) =>
 /** Short count: 28 742 → "28,7 k" in French, "28.7K" in English. */
 export const compact = (n: number, lang: Lang) =>
   n.toLocaleString(intlLocale(lang), { notation: "compact", maximumFractionDigits: 1 });
+
+/** "sam. 5 déc." in French, "Sat 5 Dec" in English, in Paris time. */
+export const gameDay = (iso: string | number | Date, lang: Lang) =>
+  new Date(iso).toLocaleDateString(intlLocale(lang), { weekday: "short", day: "numeric", month: "short", timeZone: "Europe/Paris" });
+
+/** "21:14", Paris time, the same in both languages. */
+export const gameHour = (iso: string | number | Date, lang: Lang) =>
+  new Date(iso).toLocaleTimeString(intlLocale(lang), { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Europe/Paris" });
+
+/** Game length as a clock: 1608 → "26:48", 3787 → "1:03:07". */
+export function clock(seconds: number): string {
+  const s = Math.max(0, Math.round(seconds));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const ss = String(s % 60).padStart(2, "0");
+  return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
+}

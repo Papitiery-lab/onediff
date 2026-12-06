@@ -1236,5 +1236,14 @@
       "title": "Your rights",
       "body": "<p>You can ask to see, correct or delete your data at any time: write to <mail>{email}</mail>. We answer within a month at most, and deletion erases your account and everything tied to it.</p>"
     }
+  },
+  "Aoe4GameMeta": {
+    "duration": "Game length",
+    "score": "1DIFF score",
+    "scoreAria": "1DIFF score: {score} out of 100",
+    "elo": "Elo won or lost",
+    "eloUnit": "Elo",
+    "legendScore": "1DIFF score out of 100: how well you played",
+    "legendElo": "Elo won or lost on the ladder"
   }
 }

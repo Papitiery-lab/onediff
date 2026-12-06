@@ -9,11 +9,11 @@ import { myProfiles } from "@/games/aoe4/my-profiles";
 import { mergeGames } from "@/games/aoe4/aoe4world/accounts";
 import { getCivStats, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { digestOrNull } from "@/games/aoe4/aoe4world/digest-cache";
-import { civLabel, formatTime, modeLabel } from "@/games/aoe4/aoe4world/labels";
+import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { tierList } from "@/games/aoe4/aoe4world/stats";
-import { ratingTone } from "@/games/aoe4/analysis/rating";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { TitleTag } from "@/games/aoe4/components/stat-blocks";
+import { EloPill, GameLegend, GameWhen, ScoreBox } from "@/games/aoe4/components/game-meta";
 import { unitIcon, unitIconMap } from "@/games/aoe4/data/unit-icons";
 import { aoe4Tournaments } from "@/esport/liquipedia/client";
 import { wikiPage } from "@/esport/liquipedia/player";
@@ -42,8 +42,6 @@ function Head({ title, href, more }: { title: string; href: string; more: string
   );
 }
 
-const TONE = { good: "text-success", mid: "text-mustard", low: "text-danger" } as const;
-
 async function LastGames() {
   const ids = await myProfiles();
   if (ids.length === 0) return null;
@@ -62,11 +60,12 @@ async function LastGames() {
   return (
     <section>
       <Head title={t("lastGames")} href="/aoe4/progression" more={t("allHistory")} />
+      <GameLegend className="mb-3" />
       <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
         {last.map(({ game, account, me }, i) => {
           const win = me?.result === "win";
           const loss = me?.result === "loss";
-          const diff = me?.mmr_diff ?? me?.rating_diff ?? null;
+          const diff = me?.rating_diff ?? me?.mmr_diff ?? null;
           const d = digests[i];
           return (
             <Link
@@ -91,10 +90,7 @@ async function LastGames() {
                 >
                   {win ? t("win") : loss ? t("loss") : "—"}
                 </span>
-                <span className="text-[13px] text-muted-foreground">
-                  {shortDate(game.started_at, lang)} ·{" "}
-                  <span className="font-mono tabular-nums">{formatTime(game.duration, lang)}</span>
-                </span>
+                <GameWhen iso={game.started_at} duration={game.duration} />
               </span>
               <span className="mt-3.5 flex items-center gap-2.5 font-semibold">
                 {me && (
@@ -127,19 +123,9 @@ async function LastGames() {
                     <TitleTag key={ti.id} id={ti.id} label={ti.label} good={ti.good} />
                   ))}
               </span>
-              <span className="flex items-end justify-between border-t border-border pt-3">
-                <span className="flex flex-col">
-                  <small className="text-[11px] text-muted-foreground">{t("rating")}</small>
-                  <b className={cn("font-mono text-[28px] leading-none font-extrabold", d?.rating != null ? TONE[ratingTone(d.rating)] : "text-muted-foreground")}>
-                    {d?.rating ?? "—"}
-                  </b>
-                </span>
-                {diff !== null && (
-                  <span className={cn("font-mono text-sm font-bold tabular-nums", diff > 0 ? "text-success" : diff < 0 ? "text-danger" : "text-muted-foreground")}>
-                    {diff > 0 ? "+" : diff < 0 ? "−" : ""}
-                    {Math.abs(diff)} MMR
-                  </span>
-                )}
+              <span className="flex items-center justify-between gap-2 border-t border-border pt-3">
+                {d?.rating != null ? <ScoreBox score={d.rating} /> : <span />}
+                {diff !== null && <EloPill diff={diff} />}
               </span>
             </Link>
           );
