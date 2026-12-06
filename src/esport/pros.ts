@@ -1,3 +1,4 @@
+import { AOE4WORLD_HEADERS } from "@/games/aoe4/aoe4world/user-agent";
 import { cacheLife } from "next/cache";
 
 /**
@@ -27,10 +28,9 @@ export function profileFromLinks(links: { url: string }[]): number | null {
   return null;
 }
 
-const UA = { "User-Agent": "1DIFF/0.1 (https://replay-lab-phi.vercel.app; github.com/Papitiery-lab/replay-lab)", Accept: "application/json" };
 
 async function esports(query: string): Promise<EsportsPlayer[]> {
-  const res = await fetch(`https://aoe4world.com/api/v0/esports/leaderboards/1?${query}`, { headers: UA, signal: AbortSignal.timeout(8000) });
+  const res = await fetch(`https://aoe4world.com/api/v0/esports/leaderboards/1?${query}`, { headers: AOE4WORLD_HEADERS, signal: AbortSignal.timeout(8000) });
   if (!res.ok) throw new Error(`aoe4world esports ${res.status}`);
   return ((await res.json()) as { players?: EsportsPlayer[] }).players ?? [];
 }

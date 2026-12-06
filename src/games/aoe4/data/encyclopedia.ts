@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { AOE4WORLD_HEADERS } from "../aoe4world/user-agent";
 import { getFrench, KINDS, type Armor, type Costs, type Kind } from "./catalog";
 import { resolve } from "./names";
 
@@ -164,7 +165,7 @@ type FrLocale = Awaited<ReturnType<typeof getFrench>>;
 
 async function rawFile(kind: Kind): Promise<RawElement[]> {
   // The source files are 1–2 MB: only trimmed results are cached.
-  const res = await fetch(`${BASE}/${KINDS[kind].file}/all-optimized.json`, { cache: "no-store" });
+  const res = await fetch(`${BASE}/${KINDS[kind].file}/all-optimized.json`, { cache: "no-store", headers: AOE4WORLD_HEADERS });
   if (!res.ok) throw new Error(`data.aoe4world ${res.status}`);
   return ((await res.json()) as { data: RawElement[] }).data;
 }

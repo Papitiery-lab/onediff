@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { AOE4WORLD_HEADERS } from "../aoe4world/user-agent";
 import { DATA_CIVS } from "./civs";
 import { dataKey, iconKey } from "./names";
 
@@ -216,7 +217,7 @@ type Trimmed = DataUnit[];
 export async function getUnits(): Promise<Trimmed> {
   "use cache";
   cacheLife("days");
-  const res = await fetch("https://data.aoe4world.com/units/all-unified.json", { cache: "no-store" });
+  const res = await fetch("https://data.aoe4world.com/units/all-unified.json", { cache: "no-store", headers: AOE4WORLD_HEADERS });
   if (!res.ok) throw new Error(`data.aoe4world ${res.status}`);
   const { data } = (await res.json()) as { data: DataUnit[] };
   return data

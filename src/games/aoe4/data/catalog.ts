@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { AOE4WORLD_HEADERS } from "../aoe4world/user-agent";
 import { resolve } from "./names";
 
 // Game data (units, buildings, technologies) from https://data.aoe4world.com,
@@ -72,7 +73,7 @@ type FrLocale = Record<"units" | "buildings" | "technologies", Record<string, Fr
 export async function getFrench(): Promise<FrLocale> {
   "use cache";
   cacheLife("days");
-  const res = await fetch(`${BASE}/locales/fr.json`, { cache: "no-store" });
+  const res = await fetch(`${BASE}/locales/fr.json`, { cache: "no-store", headers: AOE4WORLD_HEADERS });
   if (!res.ok) return { units: {}, buildings: {}, technologies: {} };
   const j = (await res.json()) as FrLocale;
   const trim = (o: Record<string, FrText> = {}) =>
@@ -97,7 +98,7 @@ function frenchize(kind: Kind, e: Entry, fr: FrLocale): Entry {
 
 async function raw(kind: Kind): Promise<Raw[]> {
   // The source files are 1–2 MB; only the trimmed results below are cached.
-  const res = await fetch(`${BASE}/${KINDS[kind].file}/all-optimized.json`, { cache: "no-store" });
+  const res = await fetch(`${BASE}/${KINDS[kind].file}/all-optimized.json`, { cache: "no-store", headers: AOE4WORLD_HEADERS });
   if (!res.ok) throw new Error(`data.aoe4world ${res.status}`);
   return ((await res.json()) as { data: Raw[] }).data;
 }

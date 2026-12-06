@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { AOE4WORLD_HEADERS } from "../aoe4world/user-agent";
 import { frenchName } from "../data/catalog";
 import type { Resource } from "./production";
 
@@ -145,7 +146,7 @@ export function toEcoTechs(data: RawTech[]): EcoTech[] {
 export async function getEcoTechs(): Promise<EcoTech[]> {
   "use cache";
   cacheLife("days");
-  const res = await fetch("https://data.aoe4world.com/technologies/all-unified.json", { cache: "no-store" });
+  const res = await fetch("https://data.aoe4world.com/technologies/all-unified.json", { cache: "no-store", headers: AOE4WORLD_HEADERS });
   if (!res.ok) throw new Error(`data.aoe4world ${res.status}`);
   const { data } = (await res.json()) as { data: RawTech[] };
   return toEcoTechs(data).map((t) => ({ ...t, name: frenchName("technologies", t.id, t.name) }));

@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { AOE4WORLD_HEADERS } from "../aoe4world/user-agent";
 import { getLeaderboard } from "../aoe4world/client";
 import type { Game, LeaderboardPlayer } from "../aoe4world/types";
 
@@ -10,8 +11,6 @@ import type { Game, LeaderboardPlayer } from "../aoe4world/types";
 
 export type TopGame = Game & { average_rating?: number | null; ongoing?: boolean };
 
-const USER_AGENT =
-  process.env.AOE4WORLD_USER_AGENT ?? "1DIFF/0.1 (+https://github.com/Papitiery-lab/replay-lab)";
 const TOP = 50;
 const PAGES = 2;
 
@@ -24,7 +23,7 @@ export async function getTopLadder(): Promise<{ players: LeaderboardPlayer[]; ga
   const games: TopGame[] = [];
   for (let page = 1; page <= PAGES; page++) {
     const url = `https://aoe4world.com/api/v0/games?leaderboard=rm_1v1&profile_ids=${ids}&since=${since}&limit=50&page=${page}`;
-    const res = await fetch(url, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
+    const res = await fetch(url, { headers: AOE4WORLD_HEADERS });
     if (!res.ok) break;
     const j = (await res.json()) as { games: TopGame[] };
     games.push(...j.games);

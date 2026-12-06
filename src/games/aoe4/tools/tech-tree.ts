@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { AOE4WORLD_HEADERS } from "../aoe4world/user-agent";
 import { frenchName, type Kind } from "../data/catalog";
 
 /**
@@ -146,7 +147,7 @@ export async function getTreeData(): Promise<RawData> {
   "use cache";
   cacheLife("days");
   const load = async (file: string) => {
-    const res = await fetch(`https://data.aoe4world.com/${file}/all-unified.json`, { cache: "no-store" });
+    const res = await fetch(`https://data.aoe4world.com/${file}/all-unified.json`, { cache: "no-store", headers: AOE4WORLD_HEADERS });
     if (!res.ok) throw new Error(`data.aoe4world ${res.status}`);
     return ((await res.json()) as { data: RawEntity[] }).data.map(trim);
   };

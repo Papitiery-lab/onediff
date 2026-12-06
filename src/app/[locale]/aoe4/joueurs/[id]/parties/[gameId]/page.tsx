@@ -12,7 +12,8 @@ import { DefenseTable } from "@/games/aoe4/components/defense-table";
 import { ReadingList } from "@/games/aoe4/components/matchup-view";
 import { ArrowLeft, CircleAlert, CircleCheck, Info } from "lucide-react";
 import type { GamePlayer } from "@/games/aoe4/aoe4world/types";
-import { getGame, getGameSummary, type Aoe4WorldError } from "@/games/aoe4/aoe4world/client";
+import { getAgeupStats, getGame, getGameSummaryFromAnyPlayer, type Aoe4WorldError } from "@/games/aoe4/aoe4world/client";
+import { compareAges, rankGroup, RANK_GROUP_LABEL, type AgeComparison, type RankGroup } from "@/games/aoe4/analysis/age-benchmark";
 import { civLabel, formatTime, modeLabel, winReasonLabel } from "@/games/aoe4/aoe4world/labels";
 import { analyzeGame, type Finding } from "@/games/aoe4/analysis/aoe4";
 import { analyzeWholeGame, buildSteps } from "@/games/aoe4/analysis/game";
@@ -106,10 +107,10 @@ async function Analysis({
 
   let summary;
   try {
-    summary = await getGameSummary(id, gameId);
+    summary = await getGameSummaryFromAnyPlayer(id, gameId);
   } catch (e) {
     // The error crosses the cache boundary, so check its status rather than its class.
-    // Some games (old or custom) have no detailed summary: show the basic page instead.
+    // No player with a public match history, or an old or custom game: show the basic page instead.
     if ((e as Partial<Aoe4WorldError>).status === 404) return <BasicGame id={id} gameId={gameId} />;
     throw e;
   }
@@ -147,6 +148,7 @@ async function Analysis({
   const teamOrder = report.teams.map((t) => t[0]?.team ?? 0);
   const teamNames = report.teams.map((_, i) => (i === 0 && report.me ? "Ton équipe" : `Équipe ${i + 1}`));
   const race = ageRace(summary);
+  const ageBench = await ageBenchmark(id, gameId, player.civilization, facts);
   const face = report.teams.flat().map((r) => ({
     name: r.player.name,
     civ: civLabel(r.player.civilization),
@@ -307,6 +309,7 @@ async function Analysis({
                   </Card>
                 ))}
               </section>
+              {ageBench && <AgeBenchmarkView {...ageBench} civ={civLabel(player.civilization)} />}
             </div>
           </div>
         </>
@@ -402,6 +405,67 @@ async function Analysis({
 }
 
 /** Game details from the documented API, for players without the detailed analysis yet. */
+/**
+ * The viewer's ages against the average of their civilization at their rank (ranked 1v1 on aoe4world).
+ * The rank comes from the rating shown for this game; without one, every rank counts.
+ * A bonus: null when aoe4world can't answer.
+ */
+async function ageBenchmark(
+  id: number,
+  gameId: number,
+  civ: string,
+  facts: { feudalAt: number | null; castleAt: number | null; imperialAt: number | null },
+) {
+  if (facts.feudalAt === null) return null;
+  const game = await getGame(id, gameId).catch(() => null);
+  const me = game?.teams.flat().map((t) => ("player" in t ? t.player : (t as unknown as GamePlayer))).find((p) => p.profile_id === id);
+  const rank = rankGroup(me?.rating ?? me?.mmr);
+  const stats = await getAgeupStats(rank).catch(() => null);
+  const rows = compareAges(facts, stats?.find((s) => s.civ === civ));
+  return rows.length ? { rows, rank } : null;
+}
+
+/** A gap in seconds, short: "11 s", "1 min 05". */
+function gapLabel(seconds: number): string {
+  return seconds < 60 ? `${seconds} s` : formatTime(seconds);
+}
+
+function AgeBenchmarkView({ rows, rank, civ }: { rows: AgeComparison[]; rank: RankGroup | null; civ: string }) {
+  return (
+    <Card size="sm">
+      <CardHeader>
+        <CardTitle className="text-sm">
+          Tes passages d&apos;âge face à la moyenne {civ}
+          {rank ? ` en ${RANK_GROUP_LABEL[rank]}` : ""}
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-2">
+        <ul className="divide-y divide-border text-sm">
+          {rows.map((r) => (
+            <li key={r.age} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2">
+              <span className="font-medium">{r.label}</span>
+              <span className="text-muted-foreground">
+                toi {formatTime(r.mine)} · moyenne {formatTime(r.average)}
+              </span>
+              <span className={r.diff <= 0 ? "text-success" : "text-brand-text"}>
+                {Math.abs(r.diff) < 5
+                  ? "dans la moyenne"
+                  : r.diff < 0
+                    ? `${gapLabel(-r.diff)} plus tôt`
+                    : `${gapLabel(r.diff)} à gagner`}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="text-xs text-muted-foreground">
+          Moyenne des parties classées 1v1 du patch en cours{rank ? `, joueurs ${RANK_GROUP_LABEL[rank]}` : ""}. Données :
+          aoe4world.com.
+        </p>
+      </CardContent>
+    </Card>
+  );
+}
+
 async function BasicGame({ id, gameId }: { id: number; gameId: number }) {
   let game;
   try {
@@ -457,8 +521,9 @@ async function BasicGame({ id, gameId }: { id: number; gameId: number }) {
         ))}
       </section>
       <p data-reveal className="text-sm text-muted-foreground">
-        aoe4world n&apos;a pas de résumé détaillé pour cette partie (passages d&apos;âge, build, économie) : seuls les
-        résultats sont disponibles.
+        Pas d&apos;analyse détaillée pour cette partie (passages d&apos;âge, build, économie) : aoe4world ne la donne que
+        si au moins un joueur a rendu son historique de parties public, et seulement pour les parties récentes. Les
+        résultats restent disponibles ci-dessus.
       </p>
     </Reveal>
   );
