@@ -76,4 +76,10 @@ export const SCHEMA = [
     played_at timestamptz NOT NULL,
     PRIMARY KEY (user_id, game, badge, game_id)
   )`,
+  // Shared pacing for outside APIs (Liquipedia: one parse request every 30 s for the whole site),
+  // since each Vercel instance would otherwise keep its own clock.
+  `CREATE TABLE IF NOT EXISTS api_gate (
+    name text PRIMARY KEY,
+    next_at timestamptz NOT NULL
+  )`,
 ];
