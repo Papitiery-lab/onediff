@@ -830,7 +830,7 @@
     "chart": {
       "title": "Scores over time",
       "aria": "one line per player",
-      "note": "In-game scores every 20 s. Army value: resources sunk in military units still alive, from data.aoe4world costs. Dashed vertical lines: your age-ups.",
+      "note": "Game scores every 20 s, in the game's colours (you in orange). Army value: resources invested in the military units still alive, from data.aoe4world costs. Vertical lines: your age-ups.",
       "metrics": {
         "total": "Score",
         "military": "Military",
@@ -838,7 +838,10 @@
         "technology": "Technology",
         "society": "Society",
         "army": "Army value"
-      }
+      },
+      "apmTitle": "Actions per minute",
+      "apmUnit": "APM",
+      "apmNote": "Average over the whole game: the game gives no APM curve over time. Game colours, you always in orange."
     },
     "ratingsLabel": "1DIFF rating of each player",
     "ratingsNote": "1DIFF rating out of 100: 50 is the game's average. Click a player for the details.",
@@ -969,7 +972,7 @@
       "improveNone": "No clear weakness: keep this pace",
       "practise": "Practise with a reference build",
       "players": "The players",
-      "playersHint": "1DIFF score out of 100 (50 = the game's average). Click a player to open their details.",
+      "playersHint": "1DIFF score out of 100 (50 = the game's average). Click a player to see the whole game from their point of view.",
       "advanced": "Going further",
       "advancedHint": "End-of-game table, economy, fights, players and builds, in detail.",
       "show": "Show",
@@ -1004,6 +1007,10 @@
       "combatsHint": "Armies by age, what should have been made, defenses, key moments.",
       "progresser": "What worked and how to improve",
       "progresserHint": "Strengths and weaknesses, pro tips, your rank's benchmarks, builds."
+    },
+    "pov": {
+      "of": "{name}'s view",
+      "back": "Back to {name}'s view"
     }
   },
   "HeaderSearch": {
@@ -1613,7 +1620,9 @@
       "technology": "Technology",
       "society": "Society",
       "army": "Army value"
-    }
+    },
+    "apmTitle": "Actions per minute",
+    "apmNote": "Average over the game."
   },
   "LolTierList": {
     "title": "Tier list",

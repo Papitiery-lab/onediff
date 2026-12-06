@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import type { GamePreview } from "@/games/aoe4/analysis/preview";
 import { CURVES } from "@/games/aoe4/analysis/scoreboard";
 import { ScoreChart } from "./score-chart";
+import { ApmBars } from "./apm-bars";
 
 type State = { status: "idle" | "loading" | "error" } | { status: "ready"; data: GamePreview };
 
@@ -119,6 +120,7 @@ function Preview({ data, viewer, href }: { data: GamePreview; viewer: number; hr
           aria: t("chartAria"),
         }}
       />
+      <ApmBars curves={data.curves} viewer={viewer} labels={{ title: t("apmTitle"), note: t("apmNote"), unit: t("apm") }} />
       <table className="w-full text-sm">
         <thead>
           <tr className="text-left text-xs text-muted-foreground">

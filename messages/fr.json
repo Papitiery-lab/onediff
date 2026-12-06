@@ -830,7 +830,7 @@
     "chart": {
       "title": "Scores dans le temps",
       "aria": "un trait par joueur",
-      "note": "Scores du jeu toutes les 20 s. Valeur d'armée : ressources investies dans les unités militaires encore en vie, d'après les coûts de data.aoe4world. Traits pointillés verticaux : tes passages d'âge.",
+      "note": "Scores du jeu toutes les 20 s, avec les couleurs du jeu (toi en orange). Valeur d'armée : ressources investies dans les unités militaires encore en vie, d'après les coûts de data.aoe4world. Traits verticaux : tes passages d'âge.",
       "metrics": {
         "total": "Score",
         "military": "Militaire",
@@ -838,7 +838,10 @@
         "technology": "Technologie",
         "society": "Société",
         "army": "Valeur d'armée"
-      }
+      },
+      "apmTitle": "Actions par minute",
+      "apmUnit": "APM",
+      "apmNote": "Moyenne sur toute la partie : le jeu ne donne pas de courbe d'APM dans le temps. Couleurs du jeu, toi toujours en orange."
     },
     "ratingsLabel": "Note 1DIFF de chaque joueur",
     "ratingsNote": "Note 1DIFF sur 100 : 50 correspond à la moyenne de la partie. Clique sur un joueur pour le détail.",
@@ -969,7 +972,7 @@
       "improveNone": "Pas de faiblesse nette : garde ce rythme",
       "practise": "S'entraîner avec un build de référence",
       "players": "Les joueurs",
-      "playersHint": "Note 1DIFF sur 100 (50 = la moyenne de la partie). Clique sur un joueur pour ouvrir son détail.",
+      "playersHint": "Note 1DIFF sur 100 (50 = la moyenne de la partie). Clique sur un joueur pour voir toute la partie de son point de vue.",
       "advanced": "Pour aller plus loin",
       "advancedHint": "Tableau de fin de partie, économie, combats, joueurs et builds, en détail.",
       "show": "Afficher",
@@ -1004,6 +1007,10 @@
       "combatsHint": "Armées par âge, ce qu'il fallait faire, défenses, moments clés.",
       "progresser": "Ce qui a marché et comment progresser",
       "progresserHint": "Points forts et faibles, conseils de pros, repères de ton rang, builds."
+    },
+    "pov": {
+      "of": "Vue de {name}",
+      "back": "Revenir à la vue de {name}"
     }
   },
   "HeaderSearch": {
@@ -1613,7 +1620,9 @@
       "technology": "Technologie",
       "society": "Société",
       "army": "Valeur d'armée"
-    }
+    },
+    "apmTitle": "Actions par minute",
+    "apmNote": "Moyenne de la partie."
   },
   "LolTierList": {
     "title": "Tier list",
