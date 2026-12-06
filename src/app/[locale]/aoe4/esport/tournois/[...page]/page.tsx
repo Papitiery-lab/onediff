@@ -19,7 +19,7 @@ import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { cn } from "@/lib/utils";
 
 type Params = { page: string[] };
-type Search = { vue?: string; match?: string };
+type Search = { vue?: string; match?: string; tri?: string };
 
 const VIEWS = [
   { id: "apercu", label: "Aperçu" },
@@ -428,12 +428,15 @@ async function MatchDetail({ t, m }: { t: TournamentPage; m: Match }) {
   );
 }
 
-async function Stats({ t }: { t: TournamentPage }) {
+const SORTS = ["played", "wins", "picked", "banned"] as const;
+type Sort = (typeof SORTS)[number];
+
+async function Stats({ t, sort, base }: { t: TournamentPage; sort: Sort; base: string }) {
   const tr = await getTranslations("EsportPro");
   const played = allMatches(t).filter((m) => m.games.some((g) => g.winner));
   const games = played.flatMap((m) => m.games.filter((g) => g.winner));
   if (!games.length) return <p className="text-muted-foreground">Les statistiques arrivent avec les premières parties.</p>;
-  const { drafts, missing } = await civDrafts(played.flatMap((m) => m.civDrafts));
+  const { drafts, missing, skipped } = await civDrafts(played.flatMap((m) => m.civDrafts));
   const drafted = draftStats(drafts);
   const civs = new Map<string, { picks: number; wins: number }>();
   const maps = new Map<string, number>();
@@ -450,8 +453,27 @@ async function Stats({ t }: { t: TournamentPage }) {
   // Civilizations only seen in drafts (banned every time, or never played) still get a row.
   for (const slug of drafted.keys()) if (!civs.has(slug)) civs.set(slug, { picks: 0, wins: 0 });
   const hasDrafts = drafts.length > 0;
-  const civRows = [...civs].sort(
-    (a, b) => b[1].picks - a[1].picks || (drafted.get(b[0])?.banned ?? 0) - (drafted.get(a[0])?.banned ?? 0),
+  const key = (slug: string, s: { picks: number; wins: number }): number[] => {
+    const d = drafted.get(slug);
+    const by = { played: s.picks, wins: s.wins, picked: d?.picked ?? 0, banned: d?.banned ?? 0 }[sort];
+    return [by, s.picks, d?.banned ?? 0];
+  };
+  const civRows = [...civs].sort((a, b) => {
+    const ka = key(a[0], a[1]);
+    const kb = key(b[0], b[1]);
+    return kb[0] - ka[0] || kb[1] - ka[1] || kb[2] - ka[2];
+  });
+  const sortHead = (id: Sort, label: string, help?: string) => (
+    <Link
+      href={id === "played" ? `${base}?vue=stats` : `${base}?vue=stats&tri=${id}`}
+      scroll={false}
+      title={help}
+      aria-label={tr("sortBy", { column: label })}
+      className={cn("inline-flex items-center gap-0.5 hover:text-foreground", sort === id && "font-medium text-foreground")}
+    >
+      {label}
+      {sort === id && <span aria-hidden>↓</span>}
+    </Link>
   );
   const maxPicks = Math.max(1, ...civRows.map(([, s]) => s.picks));
   const mostBanned = [...drafted].filter(([, d]) => d.banned > 0).sort((a, b) => b[1].banned - a[1].banned).slice(0, 5);
@@ -465,16 +487,12 @@ async function Stats({ t }: { t: TournamentPage }) {
             <thead className="text-left text-xs text-muted-foreground">
               <tr>
                 <th className="py-1 font-normal">Civilisation</th>
-                <th className="w-1/4 py-1 font-normal">{tr("played")}</th>
-                <th className="py-1 text-right font-normal">{tr("winRate")}</th>
+                <th className="w-1/4 py-1 font-normal">{sortHead("played", tr("played"))}</th>
+                <th className="py-1 text-right font-normal">{sortHead("wins", tr("winRate"))}</th>
                 {hasDrafts && (
                   <>
-                    <th className="py-1 text-right font-normal" title={tr("pickedHelp")}>
-                      {tr("picked")}
-                    </th>
-                    <th className="py-1 text-right font-normal" title={tr("bannedHelp")}>
-                      {tr("banned")}
-                    </th>
+                    <th className="py-1 text-right font-normal">{sortHead("picked", tr("picked"), tr("pickedHelp"))}</th>
+                    <th className="py-1 text-right font-normal">{sortHead("banned", tr("banned"), tr("bannedHelp"))}</th>
                   </>
                 )}
               </tr>
@@ -523,7 +541,7 @@ async function Stats({ t }: { t: TournamentPage }) {
               <a className="underline underline-offset-2" href={AOE2CM}>
                 {tr("draftsSource", { count: drafts.length })}
               </a>
-              . {tr("pickedHelp")} {tr("bannedHelp")} {missing > 0 && tr("draftsMissing", { count: missing })}
+              . {tr("pickedHelp")} {tr("bannedHelp")} {missing > 0 && tr("draftsMissing", { count: missing })} {skipped > 0 && tr("draftsSkipped", { count: skipped })}
             </>
           ) : (
             tr("noDrafts")
@@ -640,7 +658,7 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
           {view === "apercu" && <Overview t={t} now={now} />}
           {view === "matchs" && <Matches t={t} now={now} />}
           {view === "parties" && <Games t={t} />}
-          {view === "stats" && <Stats t={t} />}
+          {view === "stats" && <Stats t={t} sort={SORTS.find((x) => x === sp.tri) ?? "played"} base={base} />}
         </>
       )}
 

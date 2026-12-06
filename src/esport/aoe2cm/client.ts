@@ -29,11 +29,12 @@ export async function civDraft(id: string): Promise<Draft | "gone" | null> {
 }
 
 /** Most drafts fetched for one tournament page, so a huge open qualifier stays light on aoe2cm. */
-export const MAX_DRAFTS = 120;
+export const MAX_DRAFTS = 300;
 
 /** Drafts of played matches, four at a time. Each one is cached, so only new matches cost a request. */
-export async function civDrafts(ids: string[], max = MAX_DRAFTS): Promise<{ drafts: Draft[]; missing: number }> {
-  const todo = [...new Set(ids)].slice(0, max);
+export async function civDrafts(ids: string[], max = MAX_DRAFTS): Promise<{ drafts: Draft[]; missing: number; skipped: number }> {
+  const all = [...new Set(ids)];
+  const todo = all.slice(0, max);
   const drafts: Draft[] = [];
   let missing = 0;
   for (let i = 0; i < todo.length; i += 4) {
@@ -43,5 +44,5 @@ export async function civDrafts(ids: string[], max = MAX_DRAFTS): Promise<{ draf
       else if (d !== "gone") drafts.push(d);
     }
   }
-  return { drafts, missing };
+  return { drafts, missing, skipped: all.length - todo.length };
 }
