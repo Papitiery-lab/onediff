@@ -5,7 +5,7 @@ import { parsePatch, parsePatchNav, type PatchNotes } from "./parse";
 // the page names the source and links both the wiki article and Relic's official notes.
 const API = "https://ageofempires.fandom.com/api.php";
 const USER_AGENT =
-  process.env.FANDOM_USER_AGENT ?? "1DIFF/0.1 (+https://onediff.app; github.com/Papitiery-lab/replay-lab)";
+  process.env.FANDOM_USER_AGENT ?? "1DIFF/0.1 (+https://onediff.app; github.com/Papitiery-lab/onediff)";
 
 async function wikitext(title: string): Promise<{ title: string; text: string } | null> {
   const q = new URLSearchParams({

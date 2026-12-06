@@ -1,7 +1,7 @@
 import { cacheLife } from "next/cache";
 import { AOE2CM, parseDraft, type Draft, type RawDraft } from "./draft";
 
-const USER_AGENT = "1DIFF/0.1 (https://onediff.app; github.com/Papitiery-lab/replay-lab)";
+const USER_AGENT = "1DIFF/0.1 (https://onediff.app; github.com/Papitiery-lab/onediff)";
 
 /**
  * A finished draft never changes: cached for good. "gone" when aoe2cm has no such draft (also final, cached for good),

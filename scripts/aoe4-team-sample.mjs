@@ -7,7 +7,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const API = "https://aoe4world.com/api/v0";
-const UA = { "User-Agent": "1DIFF/0.1 (+https://github.com/Papitiery-lab/replay-lab)" };
+const UA = { "User-Agent": "1DIFF/0.1 (+https://github.com/Papitiery-lab/onediff)" };
 const [days = 28, players = 200, pages = 12] = process.argv.slice(2).map(Number);
 const MODES = ["rm_2v2", "rm_3v3", "rm_4v4"];
 const since = new Date(Date.now() - days * 86400e3).toISOString().slice(0, 10);
