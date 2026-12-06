@@ -28,8 +28,12 @@ describe("town centers", () => {
   });
 
   it("measures the shortfall and idle time against every town center", () => {
+    // French: town centers 15-25 % faster, so the two stops (11:47 and 22:09) cost about 8 villagers
+    // (counted at 20 s each, this used to read as none missing).
     const one = villagerTimeline(player(c, "Ad1qee aoe4analyzer.app"), c.duration);
-    expect(one.missing).toBe(0);
+    expect(one.stops).toHaveLength(2);
+    expect(one.missing).toBeGreaterThanOrEqual(5);
+    expect(one.missing).toBeLessThanOrEqual(9);
     const idle = townCenterIdle(player(c, "Drumz"), c.duration)!;
     // Within the first 20 minutes: built 9:43, lost 11:48, rebuilt 15:34, so two at once at most.
     expect(idle.townCenters).toBe(2);
