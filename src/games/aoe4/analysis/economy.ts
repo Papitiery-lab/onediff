@@ -1,3 +1,5 @@
+import { computeFacts } from "./aoe4";
+import { bankSamples, bankWeightAt } from "./bank";
 import { holyReport, missedReadings, townCenterIdle, type HolyReport, type TownCenterIdle } from "./missed";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { isMilitary } from "./army";
@@ -56,6 +58,8 @@ export type PlayerEconomy = {
   spent: Record<Resource, number>;
   /** Average bank per resource after 5:00. */
   bank: Record<Resource, number>;
+  /** The same, each sample weighted by the phase of the game (bank.ts): what the readings judge. */
+  bankWeighted: Record<Resource, number>;
   income10: number;
   /** Resources lost in units (army and villagers), from unit costs. */
   lostValue: number;
@@ -114,6 +118,9 @@ export function economyReport(summary: GameSummary, profileId: number, fights: F
   const players: PlayerEconomy[] = summary.players.map((p) => {
     const per = <T>(f: (r: Resource) => T) => Object.fromEntries(RESOURCES.map((r) => [r, f(r)])) as Record<Resource, T>;
     const times = (series(p).timestamps ?? []).filter((t) => t >= 300);
+    const f = computeFacts(p);
+    const weights = new Map(bankSamples(p, f).map((x) => [x.at, x.weight]));
+    const w = (t: number) => weights.get(t) ?? 1;
     return {
       profileId: Number(p.profileId),
       name: p.name,
@@ -121,6 +128,7 @@ export function economyReport(summary: GameSummary, profileId: number, fights: F
       gathered: per((r) => p.totalResourcesGathered?.[r] ?? 0),
       spent: per((r) => p.totalResourcesSpent?.[r] ?? 0),
       bank: per((r) => (times.length ? Math.round(times.reduce((n, t) => n + at(p, r, t), 0) / times.length) : 0)),
+      bankWeighted: per((r) => (times.length ? Math.round(times.reduce((n, t) => n + at(p, r, t) * w(t), 0) / times.length) : 0)),
       income10: Math.round(incomeAt(p, Math.min(600, summary.duration))),
       lostValue: lostValue(p, costOf),
     };
@@ -153,7 +161,8 @@ export function economyReport(summary: GameSummary, profileId: number, fights: F
   }
 
   // 2. One resource piling up while another is empty.
-  const piled = RESOURCES.filter((r) => my.bank[r] >= 500).sort((a, b) => my.bank[b] - my.bank[a]);
+  // Judged on the weighted bank: floating in Imperial or at the population cap hardly counts.
+  const piled = RESOURCES.filter((r) => my.bankWeighted[r] >= 500).sort((a, b) => my.bankWeighted[b] - my.bankWeighted[a]);
   if (piled.length && late.length) {
     const top = piled[0];
     const empty = RESOURCES.filter((r) => r !== top && r !== "stone" && my.bank[r] < 150);
@@ -171,9 +180,14 @@ export function economyReport(summary: GameSummary, profileId: number, fights: F
   // 3. Resources left in the bank when a fight started.
   const worst = fights
     .filter((f) => f.kind !== "raiding")
-    .map((f) => ({ f, bank: Math.round(avg(mine, (p) => bankAt(p, f.from)) * mine.length) }))
-    .sort((a, b) => b.bank - a.bank)[0];
-  if (worst && worst.bank >= 800)
+    .map((f) => ({
+      f,
+      bank: Math.round(avg(mine, (p) => bankAt(p, f.from)) * mine.length),
+      // A bank in Imperial or at the population cap weighs little (bank.ts).
+      weighted: Math.round(avg(mine, (p) => bankAt(p, f.from) * bankWeightAt(p, f.from, computeFacts(p))) * mine.length),
+    }))
+    .sort((a, b) => b.weighted - a.weighted)[0];
+  if (worst && worst.weighted >= 800)
     readings.push({
       tone: "risky",
       title: `${nf.format(worst.bank)} ressources dormaient à ${clock(worst.f.from)}`,

@@ -1,4 +1,5 @@
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
+import { BANK_PHASE_LABEL, bankSamples, bankSummary, type BankSummary } from "./bank";
 
 /**
  * First version of the single-game analysis for AoE IV.
@@ -21,9 +22,17 @@ export type GameFacts = {
   villagersBuilt: number;
   /** Longest gap without a new villager before Castle Age (or 10 min), in seconds. */
   longestVillagerGap: { from: number; to: number } | null;
-  /** Average unspent resources after 5 min, sampled every 20 s. */
+  /**
+   * Unspent resources after 5 min, sampled every 20 s, weighted by the phase of the game (bank.ts):
+   * floating in Feudal counts in full, in Imperial or at the population cap hardly at all.
+   * The findings, the coach and the opponent's openings judge this weighted value.
+   */
   averageBank: number | null;
+  /** The plain average, for display. */
+  rawBank: number | null;
+  /** The moment that weighs most: its real amount and time. */
   peakBank: { at: number; amount: number } | null;
+  bank: BankSummary | null;
   kills: number;
   losses: number;
   apm: number;
@@ -74,14 +83,7 @@ export function computeFacts(player: SummaryPlayer): GameFacts {
     prev = t;
   }
 
-  const r = player.resources;
-  const banks: { at: number; amount: number }[] = r.timestamps.map((at, i) => ({
-    at,
-    amount: (r.food[i] ?? 0) + (r.wood[i] ?? 0) + (r.gold[i] ?? 0) + (r.stone[i] ?? 0) + (r.oliveoil?.[i] ?? 0),
-  }));
-  const late = banks.filter((b) => b.at >= 300);
-  const averageBank = late.length ? Math.round(late.reduce((s, b) => s + b.amount, 0) / late.length) : null;
-  const peakBank = late.length ? late.reduce((a, b) => (b.amount > a.amount ? b : a)) : null;
+  const bank = bankSummary(bankSamples(player, { castleAt, imperialAt }));
 
   return {
     feudalAt,
@@ -89,8 +91,10 @@ export function computeFacts(player: SummaryPlayer): GameFacts {
     imperialAt,
     villagersBuilt: vills.filter((t) => t > 0).length,
     longestVillagerGap,
-    averageBank,
-    peakBank,
+    averageBank: bank?.weighted ?? null,
+    rawBank: bank?.average ?? null,
+    peakBank: bank ? { at: bank.peak.at, amount: bank.peak.amount } : null,
+    bank,
     kills: player._stats?.sqkill ?? player._stats?.ekills ?? 0,
     losses: player._stats?.sqlost ?? player._stats?.edeaths ?? 0,
     apm: Number(player.apm) || 0,
@@ -134,18 +138,23 @@ export function findings(f: GameFacts): Finding[] {
       });
   }
 
-  if (f.averageBank !== null) {
+  if (f.averageBank !== null && f.bank) {
+    const b = f.bank;
+    const phases = (["early", "castle", "imperial", "maxed"] as const)
+      .filter((k) => b.byPhase[k] !== undefined)
+      .map((k) => `${b.byPhase[k]} ${BANK_PHASE_LABEL[k]}`)
+      .join(", ");
     if (f.averageBank > T.bankHigh)
       out.push({
         kind: "weakness",
         title: "Trop de ressources non dépensées",
-        detail: `En moyenne ${f.averageBank} ressources en réserve après 5 min${f.peakBank ? `, jusqu'à ${f.peakBank.amount} à ${mmss(f.peakBank.at)}` : ""}.`,
+        detail: `Surtout ${BANK_PHASE_LABEL[b.worstPhase]} : jusqu'à ${b.peak.amount} à ${mmss(b.peak.at)}. Réserve moyenne : ${phases}. Une réserve compte pleinement avant le Château, un peu moins au Château, très peu en Impérial et presque pas à la population maximale.`,
       });
     else if (f.averageBank < T.bankLow)
       out.push({
         kind: "strength",
         title: "Ressources bien dépensées",
-        detail: `En moyenne ${f.averageBank} ressources en réserve après 5 min.`,
+        detail: `Réserve moyenne : ${phases}.`,
       });
   }
 

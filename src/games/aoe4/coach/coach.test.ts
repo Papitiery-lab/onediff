@@ -16,7 +16,7 @@ function game(result: "win" | "loss", civ = "jin_dynasty", rating = 1150, diff =
 function facts(over: Partial<GameFacts> = {}): GameFacts {
   return {
     feudalAt: 330, castleAt: 800, imperialAt: null, villagersBuilt: 40,
-    longestVillagerGap: { from: 100, to: 170 }, averageBank: 1200, peakBank: null,
+    longestVillagerGap: { from: 100, to: 170 }, averageBank: 1200, rawBank: 1200, peakBank: null, bank: null,
     kills: 10, losses: 12, apm: 120, inactivePeriods: 0,
     scores: { total: 0, military: 0, economy: 0, technology: 0, society: 0 },
     ...over,
