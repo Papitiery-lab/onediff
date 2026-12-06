@@ -14,7 +14,7 @@ import { applyPatchFixes } from "@/games/aoe4/data/patch-fixes";
 
 export type ToolModifier = { classes: string[][]; value: number };
 export type ToolWeapon = { type: "melee" | "ranged"; damage: number; speed: number; range: number; modifiers: ToolModifier[] };
-export type ToolCosts = { food: number; wood: number; gold: number; stone: number; oliveoil: number; total: number; time: number; popcap: number };
+export type ToolCosts = { food: number; wood: number; gold: number; stone: number; oliveoil: number; silver?: number; total: number; time: number; popcap: number };
 
 export type ToolUnit = {
   /** data.aoe4world variation id, e.g. "spearman-2". */
@@ -90,7 +90,7 @@ export function toToolUnit(v: RawVariation): ToolUnit | null {
     weapons,
     speed: v.movement?.speed ?? 1,
     costs: {
-      food: c.food ?? 0, wood: c.wood ?? 0, gold: c.gold ?? 0, stone: c.stone ?? 0, oliveoil: c.oliveoil ?? 0,
+      food: c.food ?? 0, wood: c.wood ?? 0, gold: c.gold ?? 0, stone: c.stone ?? 0, oliveoil: c.oliveoil ?? 0, silver: c.silver ?? 0,
       total: c.total ?? 0, time: c.time ?? 0, popcap: c.popcap ?? 1,
     },
     producedBy: v.producedBy ?? [],

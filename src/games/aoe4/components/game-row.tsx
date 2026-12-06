@@ -93,17 +93,17 @@ export function GameRow({
         )}
       </span>
       {enemies.length > 0 && (
-        <span className="flex flex-col gap-0.5" aria-label={tm("teamsAria", { allies: allies.map((p) => civLabel(p.civilization, lang)).join(", ") || "—", enemies: enemies.map((p) => civLabel(p.civilization, lang)).join(", ") })}>
-          {allies.length > 0 && (
-            <span className="flex items-center gap-0.5">
-              <span aria-hidden className="invisible pr-0.5 text-[9px] font-semibold uppercase">{tm("vs")}</span>
-              {allies.map(flag)}
-            </span>
-          )}
-          <span className="flex items-center gap-0.5">
-            <span aria-hidden className="pr-0.5 text-[9px] font-semibold text-muted-foreground uppercase">{tm("vs")}</span>
-            {enemies.map(flag)}
+        <span className="grid grid-cols-[auto_1fr] items-center gap-x-2 gap-y-1" aria-label={tm("teamsAria", { allies: [me, ...allies].filter((p): p is GamePlayer => !!p).map((p) => civLabel(p.civilization, lang)).join(", ") || "—", enemies: enemies.map((p) => civLabel(p.civilization, lang)).join(", ") })}>
+          {/* Two labelled rows, my own civilization first and ringed, so the teams are never mixed up. */}
+          <span aria-hidden className="text-[10px] font-semibold text-success uppercase">{tm("myTeam")}</span>
+          <span className="flex items-center gap-1">
+            {me && (
+              <img src={flagSrc(me.civilization)} alt="" width={30} height={16} loading="lazy" className="h-4 w-auto rounded-[2px] ring-2 ring-success ring-offset-1 ring-offset-card" />
+            )}
+            {allies.map(flag)}
           </span>
+          <span aria-hidden className="text-[10px] font-semibold text-danger uppercase">{tm("opponents")}</span>
+          <span className="flex items-center gap-1">{enemies.map(flag)}</span>
         </span>
       )}
       <span className="flex gap-1.5" aria-label={digest?.topUnits.length ? t("topUnits", { units: digest.topUnits.map((u) => `${u.count} ${u.label}`).join(", ") }) : undefined}>

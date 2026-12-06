@@ -32,15 +32,17 @@ async function slice(civ: string, age: number) {
   return { units: unitsFor(allUnits, civ, age, { combatOnly: false }), available: ecoTechsFor(allTechs, civ, age) };
 }
 
-/** Civilizations with a resource of their own: olive oil for the Byzantines. */
+/** Civilizations with a resource of their own: olive oil for the Byzantines, silver for the Macedonian Dynasty. */
 const OLIVE_OIL_CIVS = new Set(["by"]);
+const SILVER_CIVS = new Set(["mac"]);
 
-const COST_RES: { key: "food" | "wood" | "gold" | "stone" | "oliveoil"; short: string }[] = [
+const COST_RES: { key: Resource; short: string }[] = [
   { key: "food", short: "nourr." },
   { key: "wood", short: "bois" },
   { key: "gold", short: "or" },
   { key: "stone", short: "pierre" },
   { key: "oliveoil", short: "huile" },
+  { key: "silver", short: "argent" },
 ];
 
 const PATH = "/aoe4/outils/production";
@@ -54,6 +56,7 @@ const RES_COLOR: Record<Resource, string> = {
   gold: "text-res-gold",
   stone: "text-res-stone",
   oliveoil: "text-foreground",
+  silver: "text-muted-foreground",
 };
 const RES_BAR: Record<Resource, string> = {
   food: "bg-res-food",
@@ -61,8 +64,9 @@ const RES_BAR: Record<Resource, string> = {
   gold: "bg-res-gold",
   stone: "bg-res-stone",
   oliveoil: "bg-foreground",
+  silver: "bg-muted-foreground",
 };
-const VILLAGER_PARAM: Record<Resource, string> = { food: "vn", wood: "vb", gold: "vo", stone: "vp", oliveoil: "vh" };
+const VILLAGER_PARAM: Record<Resource, string> = { food: "vn", wood: "vb", gold: "vo", stone: "vp", oliveoil: "vh", silver: "va" };
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 const int = (v: string | string[] | undefined, min: number, max: number, dflt: number) => {
@@ -98,7 +102,9 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
   const chosen = lines.filter((l) => l.unit).map((l) => ({ unit: l.unit!, buildings: l.buildings }));
   const perVillager = Object.fromEntries(RESOURCES.map((r) => [r, rates[r].perMinute])) as Record<Resource, number>;
   const p = plan(chosen, perVillager);
-  const shown = RESOURCES.filter((r) => r !== "oliveoil" || OLIVE_OIL_CIVS.has(civ) || p.perMinute.oliveoil > 0);
+  const shown = RESOURCES.filter(
+    (r) => (r !== "oliveoil" || OLIVE_OIL_CIVS.has(civ) || p.perMinute.oliveoil > 0) && (r !== "silver" || SILVER_CIVS.has(civ) || p.perMinute.silver > 0),
+  );
 
   const villagers = Object.fromEntries(RESOURCES.map((r) => [r, int(sp[VILLAGER_PARAM[r]], 0, 200, 0)])) as Record<Resource, number>;
   const hasVillagers = RESOURCES.some((r) => villagers[r] > 0);
@@ -174,7 +180,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
         </div>
       </fieldset>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
         {shown.map((r) => (
           <div key={r} className="rounded-xl border border-border p-3">
             <p className={cn("text-sm font-medium", RES_COLOR[r])}>{RESOURCE_LABEL[r]}</p>
@@ -185,6 +191,14 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
           </div>
         ))}
       </div>
+
+      {(shown.includes("oliveoil") || shown.includes("silver")) && (
+        <p className="-mt-4 text-sm text-muted-foreground">
+          {shown.includes("oliveoil") && "Huile d'olive : un villageois d'une Olive Grove récolte de l'huile égale à 15 % de la nourriture qu'il ramasse, en plus de cette nourriture. "}
+          {shown.includes("silver") && "Argent : un villageois sur l'or ou la pierre extrait en plus de l'argent égal à 40 % de ce qu'il récolte. "}
+          Ces ressources ne se récoltent pas à part, elles viennent avec la ressource principale : les villageois comptés ici sont ceux qu&apos;il faut sur cette ressource-là.
+        </p>
+      )}
 
       <div className="grid gap-8 lg:grid-cols-2">
         <section className="space-y-4">
@@ -218,7 +232,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
                   <p className="col-span-2 text-xs text-muted-foreground tabular-nums">
                     {/* What one unit costs, so the villager count can be checked by hand. */}
                     1 {l.unit.name} ={" "}
-                    {COST_RES.filter((c) => l.unit!.costs[c.key] > 0)
+                    {COST_RES.filter((c) => (l.unit!.costs[c.key] ?? 0) > 0)
                       .map((c) => `${l.unit!.costs[c.key]} ${c.short}`)
                       .join(" + ")}{" "}
                     en {dec(l.unit.costs.time)} s · soit {dec((60 / l.unit.costs.time) * l.buildings)} par minute sur {l.buildings} bâtiment

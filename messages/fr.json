@@ -1409,6 +1409,8 @@
     }
   },
   "Aoe4GameMeta": {
+    "myTeam": "Ton équipe",
+    "opponents": "Adversaires",
     "duration": "Durée de la partie",
     "score": "Note 1DIFF",
     "scoreAria": "Note 1DIFF : {score} sur 100",
@@ -1439,14 +1441,14 @@
   },
   "Aoe4Patches": {
     "title": "Patch notes AoE IV",
-    "intro": "Chaque patch trié par civilisation : qui est renforcé, qui est affaibli, et les chiffres avant → après. Le texte des changements reste celui de Relic, en anglais.",
+    "intro": "Chaque patch trié par civilisation : qui est renforcé, qui est affaibli, et les chiffres avant → après. Les changements sont traduits en français par 1DIFF à partir des notes de Relic (anglaises) ; les patchs les plus anciens restent en anglais.",
     "loading": "Lecture des patch notes…",
     "down": "Les patch notes ne sont pas disponibles pour l'instant. Reviens dans quelques minutes.",
     "patch": "Patch",
     "summary": "{patch} : {buff, plural, =0 {aucune civ renforcée} one {# civ renforcée} other {# civs renforcées}}, {nerf, plural, =0 {aucune affaiblie} one {# affaiblie} other {# affaiblies}}, {mixed, plural, =0 {aucune ajustée} one {# ajustée} other {# ajustées}}",
     "legend": "▲ renforcé · ▼ affaibli · ● changement · ✓ correctif. Classement fait par 1DIFF à partir des chiffres, à vérifier dans les notes officielles.",
     "official": "Notes officielles",
-    "source": "Texte : wiki Age of Empires (Fandom, CC BY-SA)",
+    "source": "Texte source : wiki Age of Empires (Fandom, CC BY-SA), traduit par 1DIFF",
     "allCivs": "Pour toutes les civilisations",
     "fixes": "{count, plural, one {# correctif} other {# correctifs}}",
     "effect": {

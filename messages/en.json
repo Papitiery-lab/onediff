@@ -1409,6 +1409,8 @@
     }
   },
   "Aoe4GameMeta": {
+    "myTeam": "Your team",
+    "opponents": "Opponents",
     "duration": "Game length",
     "score": "1DIFF score",
     "scoreAria": "1DIFF score: {score} out of 100",
