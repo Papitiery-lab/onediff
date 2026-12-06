@@ -19,7 +19,7 @@ export type MatchupStats = { leaderboard: string; rating: string | null; patch: 
 
 // Aggregated stats move slowly: cached for hours to keep the load on aoe4world low.
 export async function getMatchupStats(leaderboard: string, rating?: string): Promise<MatchupStats> {
-  "use cache";
+  "use cache: remote";
   cacheLife("hours");
   const q = rating ? `?rating=${encodeURIComponent(rating)}` : "";
   const url = `https://aoe4world.com/api/v0/stats/${leaderboard}/matchups${q}`;
@@ -30,7 +30,8 @@ export async function getMatchupStats(leaderboard: string, rating?: string): Pro
     leaderboard: j.leaderboard,
     rating: j.rating,
     patch: j.patch,
-    data: j.data.map((m) => ({
+    // A matchup nobody played at this rank comes back with win_rate null: leave it out.
+    data: j.data.filter((m) => typeof m.win_rate === "number" && m.games_count > 0).map((m) => ({
       civilization: m.civilization,
       other_civilization: m.other_civilization,
       win_rate: m.win_rate,

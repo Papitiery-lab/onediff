@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bestTeams, CIV_PROFILES, teamModel, teamPlan, winChance, type SampleMode } from "./teams";
+import { bestTeams, CIV_ARMY, CIV_PLANS, CIV_PROFILES, EMPTY_SAMPLE, TEAM_CIVS, teamModel, teamPlan, winChance, type SampleMode } from "./teams";
 import data from "./data/team-sample.json";
 
 const sample: SampleMode = {
@@ -78,5 +78,52 @@ describe("teamPlan", () => {
   it("points out missing unit kinds", () => {
     const plan = teamPlan(teamModel(sample, {}), ["vikings", "byzantines"]);
     expect(plan.team.map((l) => l.key)).toContain("noRanged");
+  });
+});
+
+describe("plans and armies", () => {
+  const m = teamModel(sample, {});
+
+  it("keeps greedy plans away from an all-aggressive enemy and punishes greedy enemies", () => {
+    const vsRush = teamPlan(m, ["rus"], ["mongols"]);
+    expect(vsRush.players[0].role).toBe("fastCastle");
+    const vsBoom = teamPlan(m, ["english"], ["abbasid_dynasty"]);
+    expect(vsBoom.players[0].role).toBe("pressure");
+    expect(vsBoom.enemy.map((l) => l.key)).toContain("greedy");
+  });
+
+  it("says when the plan differs from the civ's usual one", () => {
+    const plan = teamPlan(m, ["rus"], ["mongols"]);
+    expect(plan.players[0].usual).toBe("boom");
+    expect(teamPlan(m, ["rus"]).players[0].usual).toBeNull();
+  });
+
+  it("falls back to the civ's usual army without an enemy", () => {
+    expect(teamPlan(m, ["english"]).players[0].armies[0].units.map((u) => u.id)).toEqual(["longbowman", "man_at_arms", "spearman"]);
+  });
+
+  it("has a plan list and an army for every civ", () => {
+    for (const c of TEAM_CIVS) {
+      expect(CIV_PLANS[c]?.length, c).toBeGreaterThan(0);
+      expect(CIV_ARMY[c]?.[2]?.length, c).toBe(3);
+      expect(CIV_ARMY[c]?.[3]?.length, c).toBe(3);
+    }
+  });
+});
+
+describe("1v1", () => {
+  it("uses the aoe4world matchup, pulled toward the civs' strength", () => {
+    const m = teamModel(EMPTY_SAMPLE, { english: 50, french: 50 }, { "english>french": [40, 1000] });
+    expect(winChance(m, ["english"], ["french"])).toBeCloseTo((0.4 * 1000 + 40 * 0.5) / 1040, 5);
+    const best = bestTeams(m, 1, { theirs: ["french"], civs: ["english", "mongols"] });
+    expect(best[0].civs).toEqual(["mongols"]);
+  });
+});
+
+describe("maps", () => {
+  it("leans toward the plans a map rewards and away from the ones it hinders", () => {
+    const m = teamModel(sample, {});
+    expect(teamPlan(m, ["english"]).players[0].role).toBe("pressure");
+    expect(teamPlan(m, ["english"], [], undefined, { favours: ["boom"], hinders: ["pressure", "rush"] }).players[0].role).toBe("boom");
   });
 });

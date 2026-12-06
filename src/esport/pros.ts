@@ -37,7 +37,7 @@ async function esports(query: string): Promise<EsportsPlayer[]> {
 
 /** The other way round: the Liquipedia name of a game account, when it belongs to a pro. Cached for a week. */
 export async function proOfProfile(profileId: number): Promise<string | null> {
-  "use cache";
+  "use cache: remote";
   try {
     const hit = (await esports(`profile_ids=${profileId}`)).find((p) => p.profile_id === profileId);
     cacheLife("weeks");
@@ -51,7 +51,7 @@ export async function proOfProfile(profileId: number): Promise<string | null> {
 
 /** aoe4world profile id of a pro, or null when aoe4world doesn't know them. One request, cached for a week. */
 export async function proProfileId(liquipediaName: string): Promise<number | null> {
-  "use cache";
+  "use cache: remote";
   try {
     const players = await esports(`query=${encodeURIComponent(liquipediaName.replace(/_/g, " "))}`);
     cacheLife("weeks");

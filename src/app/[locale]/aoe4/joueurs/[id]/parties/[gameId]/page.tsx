@@ -39,7 +39,7 @@ import { oneDiffRatings } from "@/games/aoe4/analysis/rating";
 import { matchupReport } from "@/games/aoe4/analysis/matchup";
 import { MatchupView } from "@/games/aoe4/components/matchup-view";
 import { economyReport, unitCosts } from "@/games/aoe4/analysis/economy";
-import { itemIcon, itemIconMap } from "@/games/aoe4/data/item-icons";
+import { itemIconMap, pbgidIndex, stepPicture } from "@/games/aoe4/data/item-icons";
 import { EconomyView } from "@/games/aoe4/components/economy-view";
 import { RatingBadge, RatingPanel } from "@/games/aoe4/components/rating-badge";
 import { ArmyChart } from "@/games/aoe4/components/army-chart";
@@ -55,6 +55,7 @@ import { Compositions, EveryPlayer, Opportunities, TeamView } from "@/games/aoe4
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CountUp } from "@/components/motion/count-up";
 import { Reveal } from "@/components/motion/reveal";
+import { MapInGame } from "@/games/aoe4/maps/map-in-game";
 
 const KIND = {
   strength: { icon: CircleCheck, color: "text-success", ring: "border-success/60" },
@@ -118,6 +119,11 @@ async function Analysis({
   const gameId = Number(rawGame);
   if (!Number.isInteger(id) || !Number.isInteger(gameId)) notFound();
 
+  // Started together with the summary rather than after it: each is one cached read.
+  const unitsP = getUnits().catch(() => null);
+  const iconsP = itemIconMap();
+  iconsP.catch(() => {});
+  const pbgidsP = pbgidIndex().catch(() => ({}));
   let summary;
   try {
     summary = await getGameSummaryFromAnyPlayer(id, gameId);
@@ -132,7 +138,7 @@ async function Analysis({
   const { player, facts, findings } = result;
   const report = analyzeWholeGame(summary, id);
   // The comparison is a bonus: the analysis still shows if data.aoe4world is unreachable.
-  const [units, icons] = await Promise.all([getUnits().catch(() => null), itemIconMap()]);
+  const [units, icons] = await Promise.all([unitsP, iconsP]);
   const phases = units ? compositionsByPhase(summary, units, id) : [];
   // One cached aoe4guides request per civilization: the list already holds every step.
   // Compare the viewer by default, or the player picked in the section.
@@ -140,6 +146,8 @@ async function Analysis({
   const subjectFeudal = analyzeGame(summary, Number(subject.profileId))?.facts.feudalAt ?? null;
   const gap = (b: BuildOrder) => (subjectFeudal === null || !b.ageTimings?.feudal ? 9999 : Math.abs(b.ageTimings.feudal.t - subjectFeudal));
   // The build whose Feudal time is closest to the game comes first.
+  // The builds and the rank benchmark don't depend on each other: both are read at once.
+  const benchP = rankBenchmark(id, gameId, summary, player, result.facts);
   const builds = (await comparableBuilds(subject.civilization)).sort((a, b) => gap(a) - gap(b));
   const build = builds.find((b) => b.id === buildId) ?? builds[0] ?? null;
   const comparison = build ? compareToBuild(subject, build, summary.duration) : null;
@@ -163,7 +171,8 @@ async function Analysis({
   const race = ageRace(summary);
   const myTeam = Number(player.team);
   const opponentCivs = summary.players.filter((p) => Number(p.team) !== myTeam).map((p) => p.civilization);
-  const bench = await rankBenchmark(id, gameId, summary, player, facts);
+  const bench = await benchP;
+  const pbgids = await pbgidsP;
   const face = report.teams.flat().map((r) => ({
     name: r.player.name,
     civ: civLabel(r.player.civilization),
@@ -171,8 +180,7 @@ async function Analysis({
     steps: buildSteps(r.player, 80).map((st) => ({
       at: st.at,
       type: st.type,
-      label: st.label,
-      img: st.key ? itemIcon(icons, st.key, { civ: r.player.civilization, type: st.type, icon: st.icon }) : undefined,
+      ...stepPicture(pbgids, icons, st, r.player.civilization),
     })),
     ages: { feudal: r.facts.feudalAt, castle: r.facts.castleAt },
   }));
@@ -294,6 +302,13 @@ async function Analysis({
             <H2 id="choix">{t("choices.title")}</H2>
             {keyChoices.length ? <ReadingList readings={keyChoices} /> : <p className="text-sm text-muted-foreground">{t("choices.none")}</p>}
           </section>
+
+          <MapInGame
+            map={summary.mapName}
+            civs={summary.players.filter((p) => Number(p.team) === Number(player.team)).map((p) => p.civilization)}
+            teamSize={summary.players.filter((p) => Number(p.team) === Number(player.team)).length}
+            lang={lang}
+          />
 
           <div className="grid gap-8 lg:grid-cols-2">
             <div className="space-y-6">

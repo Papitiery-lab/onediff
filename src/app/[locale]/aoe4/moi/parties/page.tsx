@@ -1,4 +1,3 @@
-import { getUnits } from "@/games/aoe4/data/counters";
 import { seoMetadata } from "@/core/site/seo";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -6,8 +5,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { myProfiles } from "@/games/aoe4/my-profiles";
 import { mergeGames } from "@/games/aoe4/aoe4world/accounts";
-import { getPlayerGames, summaryOrNull } from "@/games/aoe4/aoe4world/client";
-import { digestGame } from "@/games/aoe4/analysis/game-digest";
+import { getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import { digestOrNull } from "@/games/aoe4/aoe4world/digest-cache";
 import { unitIconMap } from "@/games/aoe4/data/unit-icons";
 import { GameRow } from "@/games/aoe4/components/game-row";
 import { AccountSwitch } from "@/games/aoe4/components/account-switch";
@@ -41,14 +40,7 @@ async function Games({ searchParams }: { searchParams: Promise<{ page?: string }
   );
   const games = mergeGames(lists);
   const more = lists.some((l) => l.games.length === PER_PAGE);
-  const [icons, units] = await Promise.all([unitIconMap(), getUnits().catch(() => null)]);
-  const digests = await Promise.all(
-    games.map((g) =>
-      summaryOrNull(g.account, g.game.game_id)
-        .then((s) => (s ? digestGame(s, g.account, units) : null))
-        .catch(() => null),
-    ),
-  );
+  const [icons, digests] = await Promise.all([unitIconMap(), Promise.all(games.map((g) => digestOrNull(g.account, g.game.game_id)))]);
 
   return (
     <>

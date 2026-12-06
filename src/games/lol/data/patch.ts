@@ -34,7 +34,7 @@ export type Patch = { name: string; version: string };
 
 /** Last patches, newest first: { name: "16.23", version: "16.23.1" }. */
 export async function getPatches(count = 12): Promise<Patch[]> {
-  "use cache";
+  "use cache: remote";
   cacheLife("hours");
   const versions = (await json<string[]>(`${DDRAGON}/api/versions.json`)) ?? [];
   const seen = new Set<string>();
@@ -99,7 +99,7 @@ function overall(changes: ValueChange[]): ChampionChanges["effect"] {
 
 /** Everything that changed in `patchName` compared to the patch before it. */
 export async function getPatchChanges(patchName: string): Promise<PatchChanges | null> {
-  "use cache";
+  "use cache: remote";
   cacheLife("max");
   const patches = await getPatches(40);
   const i = patches.findIndex((p) => p.name === patchName);

@@ -7,7 +7,7 @@ export type TierListData = { patch: string; matches: number; rows: TierRow[]; pa
 
 /** The tier list of a patch (latest counted one by default), or null before the first collection. */
 export async function getTierList(patch?: string): Promise<TierListData | null> {
-  "use cache";
+  "use cache: remote";
   cacheLife("hours");
   try {
     const db = await getDb();

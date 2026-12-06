@@ -35,12 +35,36 @@ const LOZENGE = [
 const CROWN = ["X..X..X..X..", "XX.XX.XX.XX.", "XXXXXXXXXXX."];
 /** The "1" of the logo, in the middle of the badge. */
 const ONE = [[6, 3], [5, 4], [6, 4], [6, 5], [6, 6], [6, 7], [6, 8], [5, 9], [6, 9], [7, 9]];
+/** The division in the middle (Conquérant III shows a 3): the logo's "1" read as division I on every badge. */
+const TWO = [[5, 3], [6, 3], [7, 3], [7, 4], [7, 5], [5, 6], [6, 6], [7, 6], [5, 7], [5, 8], [5, 9], [6, 9], [7, 9]];
+const THREE = [[5, 3], [6, 3], [7, 3], [7, 4], [7, 5], [6, 6], [7, 6], [7, 7], [7, 8], [5, 9], [6, 9], [7, 9]];
+const DIGITS: Record<number, number[][]> = { 1: ONE, 2: TWO, 3: THREE };
 /** A question mark for unranked. */
 const ASK = [[5, 3], [6, 3], [7, 3], [7, 4], [7, 5], [6, 6], [6, 7], [6, 9]];
 
+/**
+ * One SVG path for a set of pixels: each horizontal run of pixels is a single rectangle, so a badge
+ * weighs about a tenth of one square per pixel (badges are repeated on profiles and ladders).
+ */
+const runs = (pts: number[][]) => {
+  const rows = new Map<number, number[]>();
+  for (const [x, y] of pts) rows.set(y, [...(rows.get(y) ?? []), x]);
+  let d = "";
+  for (const [y, xs] of [...rows].sort((a, b) => a[0] - b[0])) {
+    const sorted = [...new Set(xs)].sort((a, b) => a - b);
+    for (let i = 0; i < sorted.length; ) {
+      let j = i;
+      while (j + 1 < sorted.length && sorted[j + 1] === sorted[j] + 1) j++;
+      const w = (j - i + 1) * P;
+      d += `M${sorted[i] * P} ${y * P}h${w}v${P}h-${w}z`;
+      i = j + 1;
+    }
+  }
+  return d;
+};
 const cells = (mask: string[], dx = 0, dy = 0) =>
-  mask.flatMap((row, y) => [...row].flatMap((c, x) => (c === "X" ? [`M${(x + dx) * P} ${(y + dy) * P}h${P}v${P}h-${P}z`] : []))).join("");
-const dots = (pts: number[][], dy = 0) => pts.map(([x, y]) => `M${x * P} ${(y + dy) * P}h${P}v${P}h-${P}z`).join("");
+  runs(mask.flatMap((row, y) => [...row].flatMap((c, x) => (c === "X" ? [[x + dx, y + dy]] : []))));
+const dots = (pts: number[][], dy = 0) => runs(pts.map(([x, y]) => [x, y + dy]));
 
 export function parseRank(level?: string | null): { league: string; division: number } {
   if (!level || level === "unranked") return { league: "unranked", division: 0 };
@@ -50,7 +74,7 @@ export function parseRank(level?: string | null): { league: string; division: nu
 
 /**
  * 1DIFF rank badge: a pixel silhouette (shield, lozenge for diamond, crowned for conqueror) with a
- * gradient, a highlight and the logo's "1" in the middle, I to III squares under it, a halo of its
+ * gradient, a highlight and the division (1, 2 or 3) in the middle, I to III squares under it, a halo of its
  * colour and a lift on hover. Decorative when `label` is false: the rank is then written next to it.
  */
 export function RankBadge({ level, size = 64, label = true }: { level?: string | null; size?: number; label?: boolean }) {
@@ -94,7 +118,7 @@ export function RankBadge({ level, size = 64, label = true }: { level?: string |
       <path d={cells(shape, 0, top)} fill={`url(#${g})`} />
       <path d={dots(shine)} fill="#fff" opacity={0.35} />
       {crown && <path d={cells(CROWN)} fill="#f6b52a" />}
-      <path d={dots(league === "unranked" ? ASK : ONE, top)} fill="#fff" opacity={0.95} />
+      <path d={dots(league === "unranked" ? ASK : (DIGITS[division] ?? ONE), top)} fill="#fff" opacity={0.95} />
       {Array.from({ length: tiers }, (_, i) => {
         const x = (6 - tiers + 2 * i) * P - 3;
         const y = (14 + top + 1) * P;

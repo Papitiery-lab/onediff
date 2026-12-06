@@ -6,7 +6,7 @@ const FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=";
 
 /** One channel's latest AoE IV uploads (shorts left out). Cached for hours: a handful of requests per hour in all. */
 async function channelVideos(channel: Channel): Promise<Video[]> {
-  "use cache";
+  "use cache: remote";
   cacheLife("hours");
   const res = await fetch(FEED + channel.id, { headers: { Accept: "application/atom+xml" } });
   if (!res.ok) throw new Error(`YouTube feed ${res.status} for ${channel.name}`);

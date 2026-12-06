@@ -5,26 +5,15 @@ import { Link } from "@/i18n/navigation";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { LocalCombobox } from "@/components/common/local-combobox";
 import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
-import { getCivStats } from "@/games/aoe4/aoe4world/client";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
-import {
-  bestTeams,
-  TEAM_CIVS,
-  TEAM_MODES,
-  teamModel,
-  teamPlan,
-  teamSize,
-  type Line,
-  type TeamMode,
-  type TeamModel,
-  type TeamSample,
-} from "@/games/aoe4/tools/teams";
-import sampleData from "@/games/aoe4/tools/data/team-sample.json";
+import { bestTeams, TEAM_CIVS, TEAM_MODES, teamSize, type TeamMode, type TeamModel } from "@/games/aoe4/tools/teams";
+import { civsFrom, modeOf, modelFor, planHref, planView, sample, PLAN_MAPS, PLAN_PATH } from "@/games/aoe4/tools/plan-view";
+import { mapSheet } from "@/games/aoe4/maps/maps";
+import { TeamPlanCard } from "@/games/aoe4/components/team-plan-card";
 import { intlLocale, num, pct, shortDate, type Lang } from "@/i18n/format";
 import { cn } from "@/lib/utils";
 
-const sample = sampleData as unknown as TeamSample;
-const PATH = "/aoe4/outils/compositions";
+const PATH = PLAN_PATH;
 const SLOTS = [1, 2, 3, 4];
 type Search = Record<string, string | undefined>;
 type T = Awaited<ReturnType<typeof getTranslations<"Aoe4Teams">>>;
@@ -34,28 +23,8 @@ export async function generateMetadata() {
   return { title: `${t("title")} Age of Empires IV` };
 }
 
-const modeOf = (v?: string): TeamMode => (TEAM_MODES.includes(v as TeamMode) ? (v as TeamMode) : "rm_2v2");
-const civsOf = (sp: Search, prefix: "n" | "e", size: number) =>
-  SLOTS.slice(0, size)
-    .map((i) => sp[`${prefix}${i}`])
-    .filter((c): c is string => !!c && TEAM_CIVS.includes(c));
-
-/** URL params for a team and an enemy team. */
-const teamParams = (mode: TeamMode, ours: string[], theirs: string[]) => ({
-  mode,
-  ...Object.fromEntries(ours.map((c, i) => [`n${i + 1}`, c])),
-  ...Object.fromEntries(theirs.map((c, i) => [`e${i + 1}`, c])),
-});
-
-/** aoe4world win rates of the mode, in %; empty when aoe4world does not answer (the sample takes over). */
-async function winRates(mode: TeamMode): Promise<Record<string, number>> {
-  try {
-    const stats = await getCivStats(mode);
-    return Object.fromEntries(stats.data.map((d) => [d.civilization, d.win_rate]));
-  } catch {
-    return {};
-  }
-}
+const teamParams = (mode: TeamMode, ours: string[], theirs: string[], map?: string | null) =>
+  Object.fromEntries(new URLSearchParams(planHref(mode, ours, theirs, map).split("?")[1]));
 
 function Flag({ civ, className }: { civ: string; className?: string }) {
   // eslint-disable-next-line @next/next/no-img-element
@@ -64,19 +33,7 @@ function Flag({ civ, className }: { civ: string; className?: string }) {
 
 const listOf = (civs: string[], lang: Lang) => new Intl.ListFormat(intlLocale(lang), { type: "conjunction" }).format(civs.map((c) => civLabel(c, lang)));
 
-/** A plan line: civ lists are written out, with their count for the verb. */
-function lineText(t: T, line: Line, lang: Lang) {
-  const values: Record<string, string | number> = {};
-  for (const [k, v] of Object.entries(line.values ?? {})) {
-    if (Array.isArray(v)) {
-      values[k] = listOf(v, lang);
-      values.n = v.length;
-    } else values[k] = v;
-  }
-  return t(`lines.${line.key}` as Parameters<T>[0], values as never);
-}
-
-function TeamForm({ t, mode, ours, theirs, lang }: { t: T; mode: TeamMode; ours: string[]; theirs: string[]; lang: Lang }) {
+function TeamForm({ t, mode, ours, theirs, map, lang }: { t: T; mode: TeamMode; ours: string[]; theirs: string[]; map: string | null; lang: Lang }) {
   const size = teamSize(mode);
   const options = [{ value: "", label: t("any") }, ...TEAM_CIVS.map((c) => ({ value: c, label: civLabel(c, lang), icon: flagSrc(c) }))].sort((a, b) =>
     a.value === "" ? -1 : b.value === "" ? 1 : a.label.localeCompare(b.label, intlLocale(lang)),
@@ -105,9 +62,21 @@ function TeamForm({ t, mode, ours, theirs, lang }: { t: T; mode: TeamMode; ours:
         {side("n", ours, t("ours"), "border-t-brand")}
         {side("e", theirs, t("theirs"), "border-t-info")}
       </div>
+      <label className="block max-w-sm space-y-1 text-sm">
+        <span className="text-muted-foreground">{t("map")}</span>
+        <LocalCombobox
+          key={`map-${map ?? ""}`}
+          name="carte"
+          defaultValue={map ?? ""}
+          label={t("map")}
+          placeholder={t("any")}
+          options={[{ value: "", label: t("any") }, ...PLAN_MAPS.map((m) => ({ value: m.slug, label: m.name }))]}
+          inputClassName="h-10 w-full rounded-md border border-border bg-card px-3 text-base sm:text-sm"
+        />
+      </label>
       <div className="flex flex-wrap items-center gap-4">
         <button className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-medium text-on-brand btn-press">{t("submit")}</button>
-        {(ours.length > 0 || theirs.length > 0) && (
+        {(ours.length > 0 || theirs.length > 0 || map) && (
           <Link href={withParams(PATH, {}, { mode })} className="text-sm text-muted-foreground hover:text-foreground">
             {t("reset")}
           </Link>
@@ -117,9 +86,12 @@ function TeamForm({ t, mode, ours, theirs, lang }: { t: T; mode: TeamMode; ours:
   );
 }
 
-function BestList({ t, model, mode, ours, theirs, lang }: { t: T; model: TeamModel; mode: TeamMode; ours: string[]; theirs: string[]; lang: Lang }) {
+function BestList({ t, model, mode, ours, theirs, map, lang }: { t: T; model: TeamModel; mode: TeamMode; ours: string[]; theirs: string[]; map: string | null; lang: Lang }) {
   const teams = bestTeams(model, teamSize(mode), { fixed: ours, theirs, limit: 10 });
-  const title = ours.length ? t("bestWith", { civs: listOf(ours, lang) }) : theirs.length ? t("bestVs") : t("best");
+  const solo = mode === "rm_1v1";
+  const title = solo
+    ? theirs.length ? t("bestVs1v1", { civs: listOf(theirs, lang) }) : t("best1v1")
+    : ours.length ? t("bestWith", { civs: listOf(ours, lang) }) : theirs.length ? t("bestVs") : t("best");
   return (
     <section className="space-y-3">
       <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
@@ -127,7 +99,7 @@ function BestList({ t, model, mode, ours, theirs, lang }: { t: T; model: TeamMod
         {teams.map((team, i) => (
           <li key={team.civs.join("+")}>
             <Link
-              href={withParams(PATH, {}, teamParams(mode, team.civs, theirs))}
+              href={withParams(PATH, {}, teamParams(mode, team.civs, theirs, map))}
               className={cn("group flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 transition-colors hover:bg-info/8", i === 0 && "bg-brand/6")}
             >
               <span className="w-6 font-mono text-sm text-muted-foreground tabular-nums">{i + 1}</span>
@@ -140,7 +112,9 @@ function BestList({ t, model, mode, ours, theirs, lang }: { t: T; model: TeamMod
                 ))}
               </span>
               <span className="flex items-center gap-4">
-                <span className="hidden text-xs text-muted-foreground sm:inline">{t("pairGames", { n: team.games })}</span>
+                {team.games > 0 && (
+                  <span className="hidden text-xs text-muted-foreground sm:inline">{t(solo ? "matchGames" : "pairGames", { n: team.games })}</span>
+                )}
                 <span className={cn("font-mono text-lg font-semibold tabular-nums", team.chance >= 0.5 ? "text-teal" : "text-danger")}>{pct(team.chance * 100, lang)}</span>
                 <ArrowRight className="size-4 text-muted-foreground group-hover:text-info-text" aria-label={t("openPlan")} />
               </span>
@@ -152,112 +126,34 @@ function BestList({ t, model, mode, ours, theirs, lang }: { t: T; model: TeamMod
   );
 }
 
-const ROLE_TONE = { rush: "bg-danger/15 text-danger", pressure: "bg-brand/15 text-brand-text", fastCastle: "bg-mustard/15 text-mustard", boom: "bg-teal/15 text-teal" };
-const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-
-function PlanView({ t, model, ours, theirs, lang }: { t: T; model: TeamModel; ours: string[]; theirs: string[]; lang: Lang }) {
-  const plan = teamPlan(model, ours, theirs);
-  return (
-    <section className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card/60 p-5 shadow-stack">
-        <div className="space-y-2">
-          <h2 className="text-2xl font-semibold tracking-tight">{t("plan")}</h2>
-          {theirs.length > 0 && (
-            <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-              {t("vs")}
-              {theirs.map((c, i) => (
-                <Flag key={`${c}-${i}`} civ={c} className="h-5 w-7" />
-              ))}
-            </p>
-          )}
-        </div>
-        <p className="text-right">
-          <span className={cn("score block font-mono text-4xl font-bold tabular-nums", plan.chance >= 0.5 ? "text-teal" : "text-danger")}>{pct(plan.chance * 100, lang)}</span>
-          <span className="text-xs text-muted-foreground">{t("chanceLabel")}</span>
-        </p>
-      </div>
-
-      <ul className={cn("grid gap-4 sm:grid-cols-2", ours.length >= 3 && "lg:grid-cols-3", ours.length === 4 && "xl:grid-cols-4")}>
-        {plan.players.map((p, i) => (
-          <li key={`${p.civ}-${i}`} className="space-y-3 rounded-xl border border-border bg-card/60 p-4">
-            <div className="flex items-center gap-3">
-              <Flag civ={p.civ} className="h-8 w-12" />
-              <div className="min-w-0">
-                <p className="truncate font-semibold">{civLabel(p.civ, lang)}</p>
-                <p className="flex flex-wrap gap-1.5 pt-1 text-xs">
-                  <span className={cn("rounded-md px-2 py-0.5 font-medium", ROLE_TONE[p.role])}>{t("role", { role: p.role })}</span>
-                  {p.position && <span className="rounded-md bg-muted px-2 py-0.5 text-muted-foreground">{t("position", { position: p.position })}</span>}
-                </p>
-              </div>
-            </div>
-            <dl className="space-y-1 text-sm">
-              {p.timings.map((tm) => (
-                <div key={tm.key} className="flex justify-between gap-3">
-                  <dt className="text-muted-foreground">{t("timing", { key: tm.key })}</dt>
-                  <dd className="font-mono tabular-nums">
-                    {clock(tm.from)}–{clock(tm.to)}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <p className="flex flex-wrap gap-1.5">
-              {p.army.map((a) => (
-                <span key={a} className="rounded-md border border-border px-2 py-0.5 text-xs first-letter:uppercase">
-                  {t("army", { army: a })}
-                </span>
-              ))}
-            </p>
-          </li>
-        ))}
-      </ul>
-
-      <div className={cn("grid gap-4", plan.enemy.length > 0 && "md:grid-cols-2")}>
-        <Notes title={t("teamNotes")} lines={plan.team.map((l) => lineText(t, l, lang))} tone="border-l-brand" />
-        {plan.enemy.length > 0 && <Notes title={t("enemyNotes")} lines={plan.enemy.map((l) => lineText(t, l, lang))} tone="border-l-info" />}
-      </div>
-    </section>
-  );
-}
-
-function Notes({ title, lines, tone }: { title: string; lines: string[]; tone: string }) {
-  return (
-    <div className={cn("space-y-2 rounded-xl border border-l-4 border-border bg-card/60 p-4", tone)}>
-      <h3 className="font-semibold">{title}</h3>
-      <ul className="space-y-1.5 text-sm">
-        {lines.map((l) => (
-          <li key={l}>{l}</li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 async function Teams({ searchParams }: { searchParams: Promise<Search> }) {
   const lang: Lang = (await getLocale()) === "en" ? "en" : "fr";
   const t = await getTranslations("Aoe4Teams");
   const sp = await searchParams;
   const mode = modeOf(sp.mode);
   const size = teamSize(mode);
-  const ours = civsOf(sp, "n", size);
-  const theirs = civsOf(sp, "e", size);
-  const model = teamModel(sample.modes[mode], await winRates(mode));
-  const games = TEAM_MODES.reduce((s, m) => s + sample.modes[m].games, 0);
+  const ours = civsFrom((k) => sp[k], "n", size);
+  const theirs = civsFrom((k) => sp[k], "e", size);
+  const games = Object.values(sample.modes).reduce((s, m) => s + m.games, 0);
+  const map = mapSheet(sp.carte)?.slug ?? null;
 
   return (
     <div className="space-y-8">
       <FilterLinks
         label={t("mode")}
         current={mode}
-        items={TEAM_MODES.map((m) => ({ value: m, label: modeLabel(m, lang), href: withParams(PATH, {}, teamParams(m, ours.slice(0, teamSize(m)), theirs.slice(0, teamSize(m)))) }))}
+        items={TEAM_MODES.map((m) => ({ value: m, label: modeLabel(m, lang), href: withParams(PATH, {}, teamParams(m, ours.slice(0, teamSize(m)), theirs.slice(0, teamSize(m)), map)) }))}
       />
-      <TeamForm t={t} mode={mode} ours={ours} theirs={theirs} lang={lang} />
+      <TeamForm t={t} mode={mode} ours={ours} theirs={theirs} map={map} lang={lang} />
       {ours.length === size ? (
-        <PlanView t={t} model={model} ours={ours} theirs={theirs} lang={lang} />
+        <TeamPlanCard view={await planView(mode, ours, theirs, lang, map)} />
       ) : (
-        <BestList t={t} model={model} mode={mode} ours={ours} theirs={theirs} lang={lang} />
+        <BestList t={t} model={await modelFor(mode)} mode={mode} ours={ours} theirs={theirs} map={map} lang={lang} />
       )}
       <p className="text-xs text-muted-foreground">
-        {t("source", { games: num(games, lang), players: sample.players, from: shortDate(sample.since, lang), to: shortDate(sample.generatedAt, lang) })}
+        {mode === "rm_1v1"
+          ? t("source1v1")
+          : t("source", { games: num(games, lang), players: sample.players, from: shortDate(sample.since, lang), to: shortDate(sample.generatedAt, lang) })}
       </p>
     </div>
   );

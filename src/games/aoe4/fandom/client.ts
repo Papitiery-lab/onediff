@@ -5,7 +5,7 @@ import { extract, type FandomPage } from "./wikitext";
 // every page that shows it names the source and links to the article.
 const API = "https://ageofempires.fandom.com/api.php";
 const USER_AGENT =
-  process.env.FANDOM_USER_AGENT ?? "1DIFF/0.1 (+https://replay-lab-phi.vercel.app; github.com/Papitiery-lab/replay-lab)";
+  process.env.FANDOM_USER_AGENT ?? "1DIFF/0.1 (+https://onediff.app; github.com/Papitiery-lab/replay-lab)";
 
 type QueryPage = {
   title: string;
@@ -19,7 +19,7 @@ type QueryPage = {
  * Returns null when no AoE IV article is found (the page then shows the game data only).
  */
 export async function getFandomPage(name: string): Promise<FandomPage | null> {
-  "use cache";
+  "use cache: remote";
   cacheLife("days");
   const titles = [`${name} (Age of Empires IV)`, name];
   const q = new URLSearchParams({

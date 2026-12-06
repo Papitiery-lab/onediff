@@ -1,0 +1,216 @@
+// Server side of the game plan: loads the data (aoe4world win rates and matchups, the team sample,
+// data.aoe4world units for the counters) and turns teamPlan() into ready-to-show texts, so the
+// same card works on the tool page, the live game page and the player profile.
+
+import { createTranslator } from "next-intl";
+import fr from "../../../../messages/fr.json";
+import en from "../../../../messages/en.json";
+import { getCivStats } from "@/games/aoe4/aoe4world/client";
+import { civLabel } from "@/games/aoe4/aoe4world/labels";
+import { flagSrc } from "@/games/aoe4/components/civ-flag";
+import { availableUnits, getUnits, type DataUnit } from "@/games/aoe4/data/counters";
+import { isArmy, roleOf, type ArmyData, type ProArmies, type UnitPick, type UnitRole } from "@/games/aoe4/tools/armies";
+import proData from "@/games/aoe4/tools/data/pro-armies.json";
+import { itemIcon, itemIconMap } from "@/games/aoe4/data/item-icons";
+import { label } from "@/games/aoe4/data/names";
+import { getMatchupStats } from "@/games/aoe4/tools/matchups";
+import { MAPS, mapSheet } from "@/games/aoe4/maps/maps";
+import { mapNotes } from "@/games/aoe4/maps/notes";
+import { mapSheetHref } from "@/games/aoe4/maps/map-in-game";
+import sampleData from "@/games/aoe4/tools/data/team-sample.json";
+import {
+  EMPTY_SAMPLE,
+  statsLeaderboard,
+  TEAM_CIVS,
+  TEAM_MODES,
+  teamModel,
+  teamPlan,
+  teamSize,
+  type Line,
+  type Matchups,
+  type PlayerPlan,
+  type TeamMode,
+  type TeamModel,
+  type TeamSample,
+} from "@/games/aoe4/tools/teams";
+import { intlLocale, pct, type Lang } from "@/i18n/format";
+
+export const sample = sampleData as unknown as TeamSample;
+export const PLAN_PATH = "/aoe4/outils/compositions";
+
+export const modeOf = (v?: string | null): TeamMode => (TEAM_MODES.includes(v as TeamMode) ? (v as TeamMode) : "rm_2v2");
+/** Civs of one side from URL params (n1..n4 for us, e1..e4 for them). */
+export function civsFrom(get: (key: string) => string | null | undefined, prefix: "n" | "e", size: number): string[] {
+  return [1, 2, 3, 4]
+    .slice(0, size)
+    .map((i) => get(`${prefix}${i}`))
+    .filter((c): c is string => !!c && TEAM_CIVS.includes(c));
+}
+export function planHref(mode: TeamMode, ours: string[], theirs: string[], map?: string | null): string {
+  const q = new URLSearchParams({ mode });
+  ours.forEach((c, i) => q.set(`n${i + 1}`, c));
+  theirs.forEach((c, i) => q.set(`e${i + 1}`, c));
+  if (map) q.set("carte", map);
+  return `${PLAN_PATH}?${q}`;
+}
+/** Maps with a sheet, for the map picker: slug and name. */
+export const PLAN_MAPS = MAPS.map((m) => ({ slug: m.slug, name: m.name }));
+
+async function winRates(mode: TeamMode): Promise<Record<string, number>> {
+  try {
+    const stats = await getCivStats(statsLeaderboard(mode));
+    return Object.fromEntries(stats.data.map((d) => [d.civilization, d.win_rate]));
+  } catch {
+    return {};
+  }
+}
+
+async function matchups(mode: TeamMode): Promise<Matchups> {
+  if (mode !== "rm_1v1") return {};
+  try {
+    const stats = await getMatchupStats("rm_solo");
+    return Object.fromEntries(stats.data.map((m) => [`${m.civilization}>${m.other_civilization}`, [m.win_rate, m.games_count] as [number, number]]));
+  } catch {
+    return {};
+  }
+}
+
+export async function modelFor(mode: TeamMode): Promise<TeamModel> {
+  const [rates, vs] = await Promise.all([winRates(mode), matchups(mode)]);
+  return teamModel(mode === "rm_1v1" ? EMPTY_SAMPLE : sample.modes[mode], rates, vs);
+}
+
+const pro = proData as unknown as { games: number; civs: ProArmies };
+/** Games behind the armies of the top players (data/pro-armies.json). */
+export const PRO_GAMES = pro.games;
+
+/** Rosters from data.aoe4world and the top players' armies, for teamArmies(). */
+function armyData(units: DataUnit[] | null): ArmyData | undefined {
+  if (!units) return undefined;
+  const cache = new Map<string, Map<string, UnitRole>>();
+  const roster = (civ: string, age: 2 | 3) => {
+    const k = `${civ}:${age}`;
+    if (!cache.has(k))
+      cache.set(k, new Map([...availableUnits(units, age, civ)].filter(([id]) => isArmy(id)).map(([id, v]) => [id, roleOf(v)])));
+    return cache.get(k)!;
+  };
+  return { roster, pro: pro.civs };
+}
+
+export type UnitView = { key: string; name: string; icon: string | null; why: string; duty: boolean };
+export type PlayerView = {
+  civ: string;
+  name: string;
+  flag: string;
+  role: string;
+  roleText: string;
+  tip: string;
+  usual: string | null;
+  position: string | null;
+  timings: { label: string; range: string }[];
+  armies: { label: string; units: UnitView[] }[];
+};
+export type PlanView = {
+  mode: TeamMode;
+  href: string;
+  chance: number;
+  chanceText: string;
+  players: PlayerView[];
+  enemies: PlayerView[];
+  team: string[];
+  enemy: string[];
+  /** The map, when it has a sheet: traits and what it means for this team. */
+  map: { name: string; tags: string[]; layout: string; notes: string[]; href: string; open: string } | null;
+  labels: { plan: string; chance: string; army: string; theirs: string; theirArmy: string; teamNotes: string; enemyNotes: string; open: string; duty: string; armySource: string };
+};
+
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
+/** The plan of `ours` (against `theirs` when known), with every text in `lang`. */
+export async function planView(mode: TeamMode, ours: string[], theirs: string[], lang: Lang, map?: string | null): Promise<PlanView> {
+  const size = teamSize(mode);
+  ours = ours.slice(0, size);
+  theirs = theirs.slice(0, size);
+  // createTranslator, not getTranslations: route handlers have no locale segment to read.
+  const t = createTranslator({ locale: lang, messages: lang === "en" ? en : fr, namespace: "Aoe4Teams" });
+  const [model, units, icons] = await Promise.all([
+    modelFor(mode),
+    getUnits().catch(() => null),
+    itemIconMap().catch(() => new Map<string, string>()),
+  ]);
+  const sheet = mapSheet(map);
+  const plan = teamPlan(model, ours, theirs, armyData(units), sheet ? { favours: sheet.favours, hinders: sheet.hinders } : undefined);
+  const tm = createTranslator({ locale: lang, messages: lang === "en" ? en : fr, namespace: "Aoe4Maps" });
+  const list = (civs: string[]) => new Intl.ListFormat(intlLocale(lang), { type: "conjunction" }).format(civs.map((c) => civLabel(c, lang)));
+  const line = (l: Line) => {
+    const values: Record<string, string | number> = {};
+    for (const [k, v] of Object.entries(l.values ?? {})) {
+      if (Array.isArray(v)) {
+        values[k] = list(v);
+        values.n = v.length;
+      } else values[k] = v;
+    }
+    return t(`lines.${l.key}` as Parameters<typeof t>[0], values as never);
+  };
+  const unitName = (key: string, civ: string) => label(key, lang, { civ, type: "unit" });
+  const unit = (u: UnitPick, civ: string): UnitView => ({
+    key: u.id,
+    name: unitName(u.id, civ),
+    icon: itemIcon(icons, u.id, { civ, type: "Unit" }) ?? null,
+    why: t("why", {
+      kind: u.share == null && (u.why === "core" || u.why === "backbone") ? `${u.why}Usual` : u.why,
+      units: new Intl.ListFormat(intlLocale(lang), { type: "conjunction" }).format([...new Set(u.against.map((r) => unitName(r.id, r.civ)))]),
+      share: u.share != null ? pct(u.share * 100, lang, 0) : "",
+    }),
+    duty: u.duty,
+  });
+  const player = (p: PlayerPlan): PlayerView => ({
+    civ: p.civ,
+    name: civLabel(p.civ, lang),
+    flag: flagSrc(p.civ),
+    role: p.role,
+    roleText: t("role", { role: p.role }),
+    tip: t("tip", { role: p.role }),
+    usual: p.usual ? t("usual", { role: p.usual }) : null,
+    position: p.position ? t("position", { position: p.position }) : null,
+    timings: p.timings.map((tm) => ({ label: t("timing", { key: tm.key }), range: `${clock(tm.from)}–${clock(tm.to)}` })),
+    armies: p.armies.map((a) => ({ label: t("timing", { key: a.age === 2 ? "feudal" : "castle" }), units: a.units.map((u) => unit(u, p.civ)) })),
+  });
+  return {
+    mode,
+    href: planHref(mode, ours, theirs, sheet?.slug),
+    chance: plan.chance,
+    chanceText: pct(plan.chance * 100, lang),
+    players: plan.players.map(player),
+    enemies: plan.enemies.map(player),
+    team: plan.team.map(line),
+    enemy: plan.enemy.map(line),
+    map: sheet
+      ? {
+          name: tm("inGame", { map: sheet.name }),
+          tags: [
+            tm("kind", { kind: sheet.kind }),
+            tm("openness", { value: sheet.openness }),
+            tm("walls", { value: sheet.walls }),
+            tm("goldExposure", { value: sheet.gold.exposure }),
+          ],
+          layout: sheet.layout[lang],
+          notes: mapNotes(sheet, ours, 4).map((n) => tm(`notes.${n.key}`, { civs: n.values.civs ? list(n.values.civs) : "" })),
+          href: mapSheetHref(sheet.ids[0], size),
+          open: tm("openSheet"),
+        }
+      : null,
+    labels: {
+      plan: t("plan"),
+      chance: t("chanceLabel"),
+      army: t(theirs.length ? "armyVs" : "armyUsual"),
+      theirs: t("theirs"),
+      theirArmy: t("theirArmy"),
+      teamNotes: t("teamNotes"),
+      enemyNotes: t("enemyNotes"),
+      open: t("openPlan"),
+      duty: t("duty"),
+      armySource: t("armySource", { games: PRO_GAMES }),
+    },
+  };
+}

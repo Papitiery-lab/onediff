@@ -8,6 +8,7 @@ import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { RankBadge } from "@/games/aoe4/components/rank-badge";
 import { cn } from "@/lib/utils";
 import { teamPlanHref, type LivePlayer, type LiveView } from "./live";
+import { LivePlan } from "./live-plan";
 import { LIVE_TEXTS, type LiveLang, type LiveTexts } from "./texts";
 
 const EVERY_MS = 15_000;
@@ -202,6 +203,8 @@ export function LivePanel({ ids, lang = "fr" }: { ids: number[]; lang?: LiveLang
               </Link>
             )}
           </header>
+
+          <LivePlan view={view} lang={lang} />
 
           {view.opponents.map((team, i) => (
             <div key={i} className="space-y-3">
