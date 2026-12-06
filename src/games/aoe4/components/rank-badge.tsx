@@ -42,9 +42,29 @@ const DIGITS: Record<number, number[][]> = { 1: ONE, 2: TWO, 3: THREE };
 /** A question mark for unranked. */
 const ASK = [[5, 3], [6, 3], [7, 3], [7, 4], [7, 5], [6, 6], [6, 7], [6, 9]];
 
+/**
+ * One SVG path for a set of pixels: each horizontal run of pixels is a single rectangle, so a badge
+ * weighs about a tenth of one square per pixel (badges are repeated on profiles and ladders).
+ */
+const runs = (pts: number[][]) => {
+  const rows = new Map<number, number[]>();
+  for (const [x, y] of pts) rows.set(y, [...(rows.get(y) ?? []), x]);
+  let d = "";
+  for (const [y, xs] of [...rows].sort((a, b) => a[0] - b[0])) {
+    const sorted = [...new Set(xs)].sort((a, b) => a - b);
+    for (let i = 0; i < sorted.length; ) {
+      let j = i;
+      while (j + 1 < sorted.length && sorted[j + 1] === sorted[j] + 1) j++;
+      const w = (j - i + 1) * P;
+      d += `M${sorted[i] * P} ${y * P}h${w}v${P}h-${w}z`;
+      i = j + 1;
+    }
+  }
+  return d;
+};
 const cells = (mask: string[], dx = 0, dy = 0) =>
-  mask.flatMap((row, y) => [...row].flatMap((c, x) => (c === "X" ? [`M${(x + dx) * P} ${(y + dy) * P}h${P}v${P}h-${P}z`] : []))).join("");
-const dots = (pts: number[][], dy = 0) => pts.map(([x, y]) => `M${x * P} ${(y + dy) * P}h${P}v${P}h-${P}z`).join("");
+  runs(mask.flatMap((row, y) => [...row].flatMap((c, x) => (c === "X" ? [[x + dx, y + dy]] : []))));
+const dots = (pts: number[][], dy = 0) => runs(pts.map(([x, y]) => [x, y + dy]));
 
 export function parseRank(level?: string | null): { league: string; division: number } {
   if (!level || level === "unranked") return { league: "unranked", division: 0 };

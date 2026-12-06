@@ -1,4 +1,3 @@
-import { getUnits } from "@/games/aoe4/data/counters";
 import { playerPageMetadata } from "@/games/aoe4/seo";
 import { Link } from "@/i18n/navigation";
 import { FollowButtons } from "@/games/aoe4/components/follow-buttons";
@@ -6,8 +5,10 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ProfileLivePlan } from "@/games/aoe4/live/profile-live-plan";
 import { ExternalLink } from "lucide-react";
-import { Aoe4WorldError, summaryOrNull, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
-import { digestGame } from "@/games/aoe4/analysis/game-digest";
+import { Aoe4WorldError, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import { digestOrNull } from "@/games/aoe4/aoe4world/digest-cache";
+import type { Game, GamePlayer } from "@/games/aoe4/aoe4world/types";
+import type { GameDigest } from "@/games/aoe4/analysis/game-digest";
 import { unitIconMap } from "@/games/aoe4/data/unit-icons";
 import { GameRow } from "@/games/aoe4/components/game-row";
 import { MmrSteps } from "@/games/aoe4/components/mmr-steps";
@@ -56,6 +57,34 @@ async function OwnAccounts({ id }: { id: number }) {
 }
 
 type Search = { mode?: string; page?: string };
+type Recent = { g: Game; me: GamePlayer | undefined }[];
+
+function GameRows({ id, recent, digests, icons = new Map() }: { id: number; recent: Recent; digests?: (GameDigest | null)[]; icons?: Map<string, string> }) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      {recent.map(({ g, me }, i) => (
+        <GameRow key={g.game_id} href={`/aoe4/joueurs/${id}/parties/${g.game_id}`} game={g} me={me} digest={digests?.[i] ?? null} icons={icons} />
+      ))}
+    </div>
+  );
+}
+
+/** Each row's units, title and opening: small digests cached for days once read. */
+async function DigestedRows({ id, recent }: { id: number; recent: Recent }) {
+  const [icons, digests] = await Promise.all([unitIconMap(), Promise.all(recent.map(({ g }) => digestOrNull(id, g.game_id)))]);
+  return <GameRows id={id} recent={recent} digests={digests} icons={icons} />;
+}
+
+/** MMR staircase of the ladder played most this season, on its latest 50 games. */
+async function MmrSection({ id, ladder, label }: { id: number; ladder: { key: "rm_team" | "rm_solo"; games: number }; label: string }) {
+  const ladderGames = ladder.games > 0 ? (await getPlayerGames(id, { limit: 50, leaderboard: ladder.key }).catch(() => ({ games: [] }))).games : [];
+  // MMR of every game (placement games have no ladder points yet), on one scale.
+  const withMmr = ladderGames.map((g) => ({
+    ...g,
+    teams: g.teams.map((team) => team.map((x) => ({ player: { ...x.player, rating: x.player.mmr ?? null, rating_diff: x.player.mmr_diff ?? null } }))),
+  }));
+  return <MmrSteps points={pointsFromGames(withMmr, id).slice(-30)} label={label} />;
+}
 
 async function Profile({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<Search> }) {
   const id = Number((await params).id);
@@ -83,20 +112,8 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
   const ladder = (["rm_team", "rm_solo"] as const)
     .map((key) => ({ key, games: player.modes[key]?.games_count ?? 0, season: player.modes[key]?.season }))
     .sort((a, b) => b.games - a.games)[0];
-  const ladderGames = ladder.games > 0 ? (await getPlayerGames(id, { limit: 50, leaderboard: ladder.key }).catch(() => ({ games: [] }))).games : [];
-  // MMR of every game (placement games have no ladder points yet), on one scale.
-  const withMmr = ladderGames.map((g) => ({
-    ...g,
-    teams: g.teams.map((team) => team.map((x) => ({ player: { ...x.player, rating: x.player.mmr ?? null, rating_diff: x.player.mmr_diff ?? null } }))),
-  }));
-  const steps = pointsFromGames(withMmr, id).slice(-30);
 
-  // Each row shows its units, title and opening: the summaries are cached for days once read.
-  const [icons, units] = await Promise.all([unitIconMap(), getUnits().catch(() => null)]);
-  const digests = await Promise.all(
-    games.games.map((g) => summaryOrNull(id, g.game_id).then((s) => (s ? digestGame(s, id, units) : null)).catch(() => null)),
-  );
-  const recent = games.games.map((g, i) => ({ g, me: g.teams.flat().find((t) => t.player.profile_id === id)?.player, digest: digests[i] }));
+  const recent = games.games.map((g) => ({ g, me: g.teams.flat().find((t) => t.player.profile_id === id)?.player }));
   const path = `/aoe4/joueurs/${id}`;
   const wins = recent.filter((r) => r.me?.result === "win").length;
 
@@ -137,7 +154,10 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
         <SeasonPanel player={player} />
       </div>
 
-      <MmrSteps points={steps} label={t("mmrIn", { ladder: ladder.key === "rm_team" ? "team" : "solo" })} />
+      {/* Streams in after the profile: one more cached request for the ladder's latest games. */}
+      <Suspense fallback={<div className="h-40 animate-pulse rounded-xl border border-border bg-muted/40" aria-hidden />}>
+        <MmrSection id={id} ladder={ladder} label={t("mmrIn", { ladder: ladder.key === "rm_team" ? "team" : "solo" })} />
+      </Suspense>
 
       <section className="grid gap-3 sm:grid-cols-3">
         {main && (
@@ -221,11 +241,10 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
             ]}
           />
           {recent.length === 0 && <p className="py-4 text-sm text-muted-foreground">{t("noGames")}</p>}
-          <div className="flex flex-col gap-1.5">
-            {recent.map(({ g, me, digest }) => (
-              <GameRow key={g.game_id} href={`/aoe4/joueurs/${id}/parties/${g.game_id}`} game={g} me={me} digest={digest} icons={icons} />
-            ))}
-          </div>
+          {/* The rows show at once; units, titles and ratings fill in as the game digests arrive. */}
+          <Suspense fallback={<GameRows id={id} recent={recent} />}>
+            <DigestedRows id={id} recent={recent} />
+          </Suspense>
           <nav aria-label={t("pages")} className="flex items-center justify-between pt-2 text-sm">
             {page > 1 ? (
               <Link className="text-brand-text hover:underline" href={withParams(path, { mode: filter }, { page: String(page - 1) })}>

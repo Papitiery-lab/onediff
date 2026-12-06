@@ -215,7 +215,7 @@ type Trimmed = DataUnit[];
 
 /** data.aoe4world units, trimmed to what counterUnits() needs, cached for days. */
 export async function getUnits(): Promise<Trimmed> {
-  "use cache";
+  "use cache: remote";
   cacheLife("days");
   const res = await fetch("https://data.aoe4world.com/units/all-unified.json", { cache: "no-store", headers: AOE4WORLD_HEADERS });
   if (!res.ok) throw new Error(`data.aoe4world ${res.status}`);

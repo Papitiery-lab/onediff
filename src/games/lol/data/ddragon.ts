@@ -22,7 +22,7 @@ async function getJson<T>(url: string): Promise<T | null> {
 
 /** Latest game version (patch), like "16.23.1". */
 export async function getVersion(): Promise<string> {
-  "use cache";
+  "use cache: remote";
   cacheLife("hours");
   const versions = await getJson<string[]>(`${DDRAGON}/api/versions.json`);
   return versions?.[0] ?? "16.23.1";
@@ -105,7 +105,7 @@ export function toSummary(c: RawChampion, version: string): ChampionSummary {
 }
 
 export async function getChampions(lang: Lang = "fr"): Promise<ChampionSummary[]> {
-  "use cache";
+  "use cache: remote";
   cacheLife("days");
   const version = await getVersion();
   const j = await getJson<{ data: Record<string, RawChampion> }>(`${DDRAGON}/cdn/${version}/data/${ddragonLocale(lang)}/champion.json`);
@@ -118,7 +118,7 @@ export async function getChampions(lang: Lang = "fr"): Promise<ChampionSummary[]
 const burn = (v: string) => (v && v !== "0" ? v : undefined);
 
 export async function getChampion(id: string, lang: Lang = "fr"): Promise<Champion | null> {
-  "use cache";
+  "use cache: remote";
   cacheLife("days");
   if (!/^[A-Za-z0-9]+$/.test(id)) return null;
   const version = await getVersion();
@@ -212,7 +212,7 @@ export function itemKind(i: RawItem): ItemKind {
 }
 
 export async function getItems(lang: Lang = "fr"): Promise<Item[]> {
-  "use cache";
+  "use cache: remote";
   cacheLife("days");
   const version = await getVersion();
   const j = await getJson<{ data: Record<string, RawItem> }>(`${DDRAGON}/cdn/${version}/data/${ddragonLocale(lang)}/item.json`);
@@ -253,7 +253,7 @@ export type Rune = { id: number; name: string; icon: string; text: string[] };
 export type RunePath = { id: number; key: string; name: string; icon: string; keystones: Rune[]; rows: Rune[][] };
 
 export async function getRunes(lang: Lang = "fr"): Promise<RunePath[]> {
-  "use cache";
+  "use cache: remote";
   cacheLife("days");
   const version = await getVersion();
   const j = await getJson<RawPath[]>(`${DDRAGON}/cdn/${version}/data/${ddragonLocale(lang)}/runesReforged.json`);

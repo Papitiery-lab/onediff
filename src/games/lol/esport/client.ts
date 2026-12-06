@@ -9,7 +9,7 @@ export type LolTournaments = ReturnType<typeof splitTournaments> & { fetchedAt: 
 
 /** S-Tier LoL tournaments (Worlds, MSI, LEC, LCK, LPL…), one API call refreshed every few hours. Null on failure. */
 export async function lolTournaments(): Promise<LolTournaments | null> {
-  "use cache";
+  "use cache: remote";
   try {
     const q = new URLSearchParams({
       action: "parse",

@@ -198,7 +198,7 @@ function baseItem(kind: Kind, r: RawElement, fr: FrLocale | null): Omit<CatalogI
 }
 
 export async function getCatalog(kind: "unites" | "batiments"): Promise<CatalogItem[]> {
-  "use cache";
+  "use cache: remote";
   cacheLife("days");
   const fr = await getFrench().catch(() => null);
   const raw = await rawFile(kind);
@@ -217,7 +217,7 @@ export async function getCatalog(kind: "unites" | "batiments"): Promise<CatalogI
 
 /** All technologies, with their targets and the building that researches them. */
 export async function getTechnologies(): Promise<{ items: TechInfo[]; groups: Group[] }> {
-  "use cache";
+  "use cache: remote";
   cacheLife("days");
   const fr = await getFrench().catch(() => null);
   const [raw, buildings] = await Promise.all([rawFile("technologies"), getCatalog("batiments")]);
@@ -268,7 +268,7 @@ export async function getList(kind: Kind): Promise<{ items: CatalogItem[]; group
 
 /** One element with all its versions, for its sheet. */
 export async function getElement(kind: Kind, id: string): Promise<(RawElement & { versions: Variation[] }) | null> {
-  "use cache";
+  "use cache: remote";
   cacheLife("days");
   const r = (await rawFile(kind)).find((x) => x.id === id);
   if (!r) return null;

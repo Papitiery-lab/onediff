@@ -19,7 +19,7 @@ type QueryPage = {
  * Returns null when no AoE IV article is found (the page then shows the game data only).
  */
 export async function getFandomPage(name: string): Promise<FandomPage | null> {
-  "use cache";
+  "use cache: remote";
   cacheLife("days");
   const titles = [`${name} (Age of Empires IV)`, name];
   const q = new URLSearchParams({

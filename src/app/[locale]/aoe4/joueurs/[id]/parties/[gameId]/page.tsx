@@ -119,6 +119,10 @@ async function Analysis({
   const gameId = Number(rawGame);
   if (!Number.isInteger(id) || !Number.isInteger(gameId)) notFound();
 
+  // Started together with the summary rather than after it: each is one cached read.
+  const unitsP = getUnits().catch(() => null);
+  const iconsP = itemIconMap();
+  iconsP.catch(() => {});
   let summary;
   try {
     summary = await getGameSummaryFromAnyPlayer(id, gameId);
@@ -133,7 +137,7 @@ async function Analysis({
   const { player, facts, findings } = result;
   const report = analyzeWholeGame(summary, id);
   // The comparison is a bonus: the analysis still shows if data.aoe4world is unreachable.
-  const [units, icons] = await Promise.all([getUnits().catch(() => null), itemIconMap()]);
+  const [units, icons] = await Promise.all([unitsP, iconsP]);
   const phases = units ? compositionsByPhase(summary, units, id) : [];
   // One cached aoe4guides request per civilization: the list already holds every step.
   // Compare the viewer by default, or the player picked in the section.
@@ -141,6 +145,8 @@ async function Analysis({
   const subjectFeudal = analyzeGame(summary, Number(subject.profileId))?.facts.feudalAt ?? null;
   const gap = (b: BuildOrder) => (subjectFeudal === null || !b.ageTimings?.feudal ? 9999 : Math.abs(b.ageTimings.feudal.t - subjectFeudal));
   // The build whose Feudal time is closest to the game comes first.
+  // The builds and the rank benchmark don't depend on each other: both are read at once.
+  const benchP = rankBenchmark(id, gameId, summary, player, result.facts);
   const builds = (await comparableBuilds(subject.civilization)).sort((a, b) => gap(a) - gap(b));
   const build = builds.find((b) => b.id === buildId) ?? builds[0] ?? null;
   const comparison = build ? compareToBuild(subject, build, summary.duration) : null;
@@ -164,7 +170,7 @@ async function Analysis({
   const race = ageRace(summary);
   const myTeam = Number(player.team);
   const opponentCivs = summary.players.filter((p) => Number(p.team) !== myTeam).map((p) => p.civilization);
-  const bench = await rankBenchmark(id, gameId, summary, player, facts);
+  const bench = await benchP;
   const face = report.teams.flat().map((r) => ({
     name: r.player.name,
     civ: civLabel(r.player.civilization),
