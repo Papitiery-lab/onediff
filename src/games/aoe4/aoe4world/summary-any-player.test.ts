@@ -14,7 +14,7 @@ function fakeAoe4world(publicIds: number[]) {
     const summary = url.match(/\/players\/(\d+)\/games\/9\/summary/);
     if (summary) {
       return publicIds.includes(Number(summary[1]))
-        ? new Response(JSON.stringify({ gameId: 9, via: Number(summary[1]) }))
+        ? new Response(JSON.stringify({ gameId: 9, via: Number(summary[1]), players: [] }))
         : new Response("{}", { status: 404 });
     }
     if (url.endsWith("/api/v0/players/1/games/9")) return new Response(JSON.stringify(GAME));
@@ -40,5 +40,13 @@ describe("getGameSummaryFromAnyPlayer", () => {
   it("gives back the 404 when no player has a public history", async () => {
     fakeAoe4world([]);
     await expect(getGameSummaryFromAnyPlayer(1, 9)).rejects.toMatchObject({ status: 404 });
+  });
+});
+
+describe("getGameSummary", () => {
+  it("turns aoe4world's 200 {error: 'No valid summaries found'} into a 404", async () => {
+    const { getGameSummary } = await import("./client");
+    vi.stubGlobal("fetch", async () => new Response(JSON.stringify({ error: "No valid summaries found" })));
+    await expect(getGameSummary(1, 9)).rejects.toMatchObject({ status: 404 });
   });
 });
