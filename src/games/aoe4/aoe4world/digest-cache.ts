@@ -1,5 +1,5 @@
 import { cacheLife } from "next/cache";
-import { getGameSummary } from "./client";
+import { summaryOrMissing } from "./client";
 import { getUnits } from "@/games/aoe4/data/counters";
 import { digestGame, type GameDigest } from "@/games/aoe4/analysis/game-digest";
 
@@ -8,12 +8,18 @@ import { digestGame, type GameDigest } from "@/games/aoe4/analysis/game-digest";
  * in the shared cache. A summary weighs about 130 KB and a list shows 20 games: keeping only the
  * digest (about 1 KB) spares reading 2.6 MB on every visit, and aoe4world is asked nothing more
  * (the summary itself stays cached as before for the game page).
- * Throws instead of caching a weaker result when the summary or the unit data can't be read.
+ * Null (cached for hours) when aoe4world has no summary; throws instead of caching a weaker result
+ * when the summary or the unit data can't be read.
  */
 export async function getGameDigest(profileId: number, gameId: number): Promise<GameDigest | null> {
   "use cache: remote";
   cacheLife("days");
-  const [summary, units] = await Promise.all([getGameSummary(profileId, gameId), getUnits()]);
+  const [summary, units] = await Promise.all([summaryOrMissing(profileId, gameId), getUnits()]);
+  // No summary on aoe4world: an empty row, kept for hours like the missing summary itself.
+  if (!summary) {
+    cacheLife("hours");
+    return null;
+  }
   return digestGame(summary, profileId, units);
 }
 
