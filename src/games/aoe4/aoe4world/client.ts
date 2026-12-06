@@ -1,5 +1,7 @@
 import { cacheLife } from "next/cache";
 import { gamesLeaderboard } from "./labels";
+import { AOE4WORLD_HEADERS } from "./user-agent";
+import type { CivAgeups, RankGroup } from "../analysis/age-benchmark";
 import type {
   CivStats,
   Game,
@@ -15,9 +17,6 @@ import type {
 
 const BASE = "https://aoe4world.com";
 
-// aoe4world asks clients to name themselves and give a contact in the User-Agent.
-const USER_AGENT =
-  process.env.AOE4WORLD_USER_AGENT ?? "ReplayLab/0.1 (+https://github.com/Papitiery-lab/replay-lab)";
 
 export class Aoe4WorldError extends Error {
   constructor(
@@ -38,7 +37,7 @@ async function getJson<T>(path: string, timeoutMs = TIMEOUT_MS): Promise<T> {
   let res: Response;
   try {
     res = await fetch(url, {
-      headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
+      headers: AOE4WORLD_HEADERS,
       signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (e) {
@@ -201,6 +200,35 @@ export async function getGameSummary(profileId: number, gameId: number): Promise
 }
 
 /**
+ * A game's summary, from any player of the game. aoe4world serves a summary only through a player
+ * whose match history is public, and answers 404 through a player whose history is closed (aoe4world
+ * on Discord, Dec 2026). Tries the asked player first, then the others one at a time, and stops at
+ * the first answer: at most one request per player, only when the first one fails.
+ * Throws the first player's error when no player can give it.
+ */
+export async function getGameSummaryFromAnyPlayer(profileId: number, gameId: number): Promise<GameSummary> {
+  try {
+    return await getGameSummary(profileId, gameId);
+  } catch (first) {
+    if ((first as Partial<Aoe4WorldError>).status !== 404) throw first;
+    const game = await getGame(profileId, gameId).catch(() => null);
+    for (const other of game ? gamePlayerIds(game).filter((p) => p !== profileId) : []) {
+      try {
+        return await getGameSummary(other, gameId);
+      } catch (e) {
+        if ((e as Partial<Aoe4WorldError>).status !== 404) throw e;
+      }
+    }
+    throw first;
+  }
+}
+
+/** Profile ids of a game's players. This endpoint lists players directly in each team (the games list wraps them in { player }). */
+export function gamePlayerIds(game: Game): number[] {
+  return game.teams.flat().map((t) => ("player" in t ? t.player : (t as unknown as { profile_id: number })).profile_id);
+}
+
+/**
  * A game's summary for a list row (units, title, opening), or null after `waitMs`.
  * The fetch keeps running in the background and fills the cache, so the next visit shows it:
  * a slow or rate-limited aoe4world no longer holds a whole page on its loading line.
@@ -224,4 +252,34 @@ export async function getMatchupStats(leaderboard = "rm_solo"): Promise<{ patch:
     patch: j.patch,
     data: j.data.map((m) => ({ civilization: m.civilization, other_civilization: m.other_civilization, win_rate: m.win_rate, games_count: m.games_count })),
   };
+}
+
+type AgeupRow = {
+  civilization: string;
+  player_games_count: number;
+  age2_finished_at_average: number | null;
+  age3_finished_at_average: number | null;
+  age4_finished_at_average: number | null;
+};
+
+/**
+ * Average age-up times of each civilization in ranked 1v1 on the current patches, for one rank group
+ * (all ranks when null). Undocumented route of aoe4world's age-up page, open to us "within reason"
+ * (aoe4world on Discord, Dec 2026): one request per rank group, cached for a day.
+ */
+export async function getAgeupStats(rank: RankGroup | null): Promise<CivAgeups[]> {
+  "use cache: remote";
+  cacheLife("days");
+  const j = await getJson<{ data: { age1: AgeupRow[] } }>(
+    `/api/v0/stats/analytics/ageups?kind=rm_solo${rank ? `&rank_level=${rank}` : ""}`,
+  );
+  return j.data.age1
+    .filter((r) => r.civilization)
+    .map((r) => ({
+      civ: r.civilization,
+      games: r.player_games_count,
+      feudal: r.age2_finished_at_average,
+      castle: r.age3_finished_at_average,
+      imperial: r.age4_finished_at_average,
+    }));
 }
