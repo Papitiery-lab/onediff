@@ -1004,7 +1004,16 @@
     "proCta": "Voir ses parties analysées",
     "proUnknown": "aoe4world ne relie pas encore ce joueur à un compte de jeu : pas de parties classées à analyser pour l'instant.",
     "proBadge": "Joueur pro",
-    "proSheet": "Voir sa fiche e-sport"
+    "proSheet": "Voir sa fiche e-sport",
+    "matchDetail": "Détail du match",
+    "allMatches": "Tous les matchs",
+    "gamesTitle": "Parties",
+    "noGamesYet": "Les parties de ce match n'ont pas encore été jouées.",
+    "won": "victoire",
+    "noMatchDraft": "Ce match n'a pas de draft public : seules les civilisations jouées sont connues.",
+    "bans": "Bans",
+    "picks": "Choix",
+    "bansHelp": "Bans : civilisations bannies par le joueur, ou retirées à l'adversaire (snipe). Choix : civilisations prises dans son draft. D'après aoe2cm.net."
   },
   "Aoe4MyAccounts": {
     "label": "Compte",

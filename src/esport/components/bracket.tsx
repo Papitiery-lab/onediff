@@ -34,7 +34,7 @@ export function sections(matches: Match[]): Section[] {
   return out;
 }
 
-export function Bracket({ group, now }: { group: MatchGroup; now: number }) {
+export function Bracket({ group, now, matchHref }: { group: MatchGroup; now: number; matchHref?: (m: Match) => string }) {
   return (
     <div className="space-y-6">
       {sections(group.matches).map((s) => (
@@ -48,7 +48,7 @@ export function Bracket({ group, now }: { group: MatchGroup; now: number }) {
                   <ul className="flex flex-1 flex-col justify-around gap-3">
                     {c.matches.map((m) => (
                       <li key={m.key}>
-                        <MatchCard m={m} now={now} />
+                        <MatchCard m={m} now={now} href={matchHref?.(m)} />
                       </li>
                     ))}
                   </ul>
@@ -63,7 +63,17 @@ export function Bracket({ group, now }: { group: MatchGroup; now: number }) {
 }
 
 /** A small group (GSL or round robin): its matches in play order, each with its round name. */
-export function GroupCard({ group, now, title }: { group: MatchGroup; now: number; title: string | null }) {
+export function GroupCard({
+  group,
+  now,
+  title,
+  matchHref,
+}: {
+  group: MatchGroup;
+  now: number;
+  title: string | null;
+  matchHref?: (m: Match) => string;
+}) {
   const ms = [...group.matches].sort((a, b) => (a.date ?? "").localeCompare(b.date ?? "") || a.round - b.round);
   return (
     <section className="min-w-0 space-y-2">
@@ -71,7 +81,7 @@ export function GroupCard({ group, now, title }: { group: MatchGroup; now: numbe
       <ul className="space-y-2">
         {ms.map((m) => (
           <li key={m.key}>
-            <MatchCard m={m} now={now} label={roundLabel(m.label)} />
+            <MatchCard m={m} now={now} label={roundLabel(m.label)} href={matchHref?.(m)} />
           </li>
         ))}
       </ul>
