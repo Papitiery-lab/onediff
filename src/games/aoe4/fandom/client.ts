@@ -5,7 +5,7 @@ import { extract, type FandomPage } from "./wikitext";
 // every page that shows it names the source and links to the article.
 const API = "https://ageofempires.fandom.com/api.php";
 const USER_AGENT =
-  process.env.FANDOM_USER_AGENT ?? "1DIFF/0.1 (+https://onediff.app; github.com/Papitiery-lab/replay-lab)";
+  process.env.FANDOM_USER_AGENT ?? "1DIFF/0.1 (+https://onediff.app; github.com/Papitiery-lab/onediff)";
 
 type QueryPage = {
   title: string;

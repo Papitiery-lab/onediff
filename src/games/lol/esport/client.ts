@@ -3,7 +3,7 @@ import { splitTournaments } from "@/esport/liquipedia/tournaments";
 import { parseLolTournaments } from "./tournaments";
 
 // Liquipedia API terms: a User-Agent naming the site, gzip, at most one parse request every 30 s, cached results.
-const USER_AGENT = "1DIFF/0.1 (https://onediff.app; github.com/Papitiery-lab/replay-lab)";
+const USER_AGENT = "1DIFF/0.1 (https://onediff.app; github.com/Papitiery-lab/onediff)";
 
 export type LolTournaments = ReturnType<typeof splitTournaments> & { fetchedAt: string };
 

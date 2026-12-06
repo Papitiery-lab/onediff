@@ -8,7 +8,7 @@ export const SITE = "https://aoe4guides.com";
 export const buildUrl = (id: string) => `${SITE}/builds/${id}`;
 
 const USER_AGENT =
-  process.env.AOE4GUIDES_USER_AGENT ?? "1DIFF/0.1 (+https://onediff.app; github.com/Papitiery-lab/replay-lab)";
+  process.env.AOE4GUIDES_USER_AGENT ?? "1DIFF/0.1 (+https://onediff.app; github.com/Papitiery-lab/onediff)";
 
 export class Aoe4GuidesError extends Error {
   constructor(

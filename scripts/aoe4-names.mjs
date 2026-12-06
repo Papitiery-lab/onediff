@@ -8,7 +8,7 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const BASE = "https://data.aoe4world.com";
-const UA = { "User-Agent": "ReplayLab (github.com/Papitiery-lab/replay-lab)" };
+const UA = { "User-Agent": "ReplayLab (github.com/Papitiery-lab/onediff)" };
 const KINDS = { units: "unit", buildings: "building", technologies: "technology", upgrades: "upgrade" };
 
 const get = async (path) => {

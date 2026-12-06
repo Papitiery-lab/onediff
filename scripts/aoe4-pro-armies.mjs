@@ -8,7 +8,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const SITE = "https://aoe4world.com";
-const UA = { "User-Agent": "1DIFF/0.1 (+https://github.com/Papitiery-lab/replay-lab)" };
+const UA = { "User-Agent": "1DIFF/0.1 (+https://github.com/Papitiery-lab/onediff)" };
 const [maxGames = 200, days = 14] = process.argv.slice(2).map(Number);
 const since = new Date(Date.now() - days * 86400e3).toISOString().slice(0, 10);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
