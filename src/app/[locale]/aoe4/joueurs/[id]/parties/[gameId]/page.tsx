@@ -56,6 +56,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CountUp } from "@/components/motion/count-up";
 import { Reveal } from "@/components/motion/reveal";
 import { MapInGame } from "@/games/aoe4/maps/map-in-game";
+import { ProInsights } from "@/games/aoe4/components/pro-insights";
+import { proInsightsFor } from "@/games/aoe4/analysis/pro-insights";
 
 const KIND = {
   strength: { icon: CircleCheck, color: "text-success", ring: "border-success/60" },
@@ -342,6 +344,7 @@ async function Analysis({
             </div>
           </div>
           {bench && <RankBenchmark data={bench} lang={lang} />}
+          <ProInsights tips={proInsightsFor({ civ: player.civilization, opponents: opponentCivs, map: summary.mapName }, lang)} lang={lang} />
           <Suspense fallback={null}>
             <ProReferenceSection viewerId={id} player={player} duration={summary.duration} opponentCivs={opponentCivs} lang={lang} />
           </Suspense>

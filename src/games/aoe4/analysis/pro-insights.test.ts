@@ -1,0 +1,25 @@
+import { describe, expect, it } from "vitest";
+import { proInsightsFor } from "./pro-insights";
+
+describe("pro insights for a game", () => {
+  it("picks tips about the player's civilization first, at most three", () => {
+    const tips = proInsightsFor({ civ: "chinese", opponents: ["japanese"], map: "Dry Arabia" }, "fr");
+    expect(tips.length).toBeGreaterThan(0);
+    expect(tips.length).toBeLessThanOrEqual(3);
+    expect(tips[0].civs.includes("chinese") || tips[0].reverse).toBe(true);
+    for (const t of tips) expect(t.link).toMatch(/^https:\/\/www\.youtube\.com\//);
+  });
+
+  it("gives tips about the opponent's civilization against the player's when that is all there is", () => {
+    const tips = proInsightsFor({ civ: "french", opponents: ["zhu_xis_legacy"], map: "Nowhere" }, "fr");
+    expect(tips.some((t) => t.civs.includes("french") || t.reverse)).toBe(true);
+  });
+
+  it("finds nothing for a civilization and map the casts never mention", () => {
+    expect(proInsightsFor({ civ: "not_a_civ", opponents: ["nor_this"], map: "Nowhere" }, "fr")).toEqual([]);
+  });
+
+  it("leaves out tips with no English text in English", () => {
+    for (const t of proInsightsFor({ civ: "chinese", opponents: ["japanese"], map: "Dry Arabia" }, "en")) expect(t.en).toBeTruthy();
+  });
+});

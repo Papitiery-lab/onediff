@@ -1,0 +1,2218 @@
+{
+ "meta": {
+  "generated": "2026-12-06",
+  "note": "Conseils de commentateurs et de joueurs pros tirés des transcriptions automatiques YouTube, résumés en français (pas de citation intégrale). kind : observation = ce qui s'est passé en partie ; avis = opinion d'un caster ; pro = parole d'un joueur pro en interview. À vérifier : le patch du tournoi précède le 17.1.",
+  "noteEn": "Advice from casters and pro players, taken from YouTube auto-captions and summarised (no verbatim quotes). kind: observation = seen in game; avis = caster opinion; pro = pro player in an interview. The tournament was played on the patch before 17.1.",
+  "kinds": {
+   "observation": "fait vu en partie",
+   "avis": "opinion d'un commentateur",
+   "pro": "parole d'un joueur pro"
+  }
+ },
+ "videos": [
+  {
+   "id": "zyivSt7S_f0",
+   "url": "https://www.youtube.com/watch?v=zyivSt7S_f0",
+   "title": "Playoffs - Day 3 | $20,000 | EGC Masters Winter - Season 2",
+   "channel": "Elite Gaming Channel",
+   "streamed": "2026-12-05",
+   "durationSec": 24347,
+   "language": "en",
+   "transcript": "sous-titres automatiques YouTube (noms de joueurs et d'unités parfois mal transcrits)",
+   "patch": "patch précédant le 17.1 (les casters le précisent : Tughlaq, Chinois et Vikings ont changé depuis)"
+  }
+ ],
+ "insights": [
+  {
+   "id": "zyivSt7S_f0-001",
+   "video": "zyivSt7S_f0",
+   "ts": "0:17:23",
+   "t": 1043,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=1043s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "draft",
+    "matchup"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [
+    "zhu_xis_legacy"
+   ],
+   "map": "Dry River",
+   "fr": "Français contre Zhu Xi : bon choix en théorie, mais sur carte hybride les Français sont faibles à l'âge sombre : port central exposé aux lanciers, et perdre le port coûte aussi de la population (il sert de maison).",
+   "en": "French vs Zhu Xi: a good pick on paper, but on hybrid maps the French are weak in Dark Age: a central dock exposed to spearmen, and losing the dock also costs population (it acts as a house)."
+  },
+  {
+   "id": "zyivSt7S_f0-002",
+   "video": "zyivSt7S_f0",
+   "ts": "0:19:40",
+   "t": 1180,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=1180s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "build",
+    "water"
+   ],
+   "civs": [
+    "zhu_xis_legacy"
+   ],
+   "vs": [
+    "french"
+   ],
+   "map": "Dry River",
+   "fr": "Zhu Xi supervise sa caserne : 3 lanciers suffisent à brûler un port à l'âge sombre ; Wham continue d'investir juste assez pour gagner la phase.",
+   "en": "Zhu Xi oversees his barracks: 3 spearmen are enough to burn a Dark Age dock; Wham keeps investing just enough to win the phase."
+  },
+  {
+   "id": "zyivSt7S_f0-003",
+   "video": "zyivSt7S_f0",
+   "ts": "0:21:10",
+   "t": 1270,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=1270s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "water"
+   ],
+   "civs": [
+    "zhu_xis_legacy"
+   ],
+   "vs": [],
+   "map": "Dry River",
+   "fr": "Double port sur l'étang adverse : on y garde une galère prête dès que l'adversaire repose un port, ce qui lui enlève l'envie de revenir.",
+   "en": "Double dock on the enemy pond: keep a galley ready whenever the opponent rebuilds a dock, so he gives up coming back."
+  },
+  {
+   "id": "zyivSt7S_f0-004",
+   "video": "zyivSt7S_f0",
+   "ts": "0:23:51",
+   "t": 1431,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=1431s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "economy",
+    "scouting"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "On ne peut pas jouer Français sans éclaireur actif en permanence (vrai pour la plupart des civs).",
+   "en": "You can't play French without an always-active scout (true for most civs)."
+  },
+  {
+   "id": "zyivSt7S_f0-005",
+   "video": "zyivSt7S_f0",
+   "ts": "0:27:29",
+   "t": 1649,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=1649s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "water",
+    "composition"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Sur un petit étang, deux galères valent mieux qu'un navire à espringale : le tir multiple touche presque tout pour une fraction du prix.",
+   "en": "On a small pond, two galleys beat one springald ship: the multi-shot hits almost everything for a fraction of the price."
+  },
+  {
+   "id": "zyivSt7S_f0-006",
+   "video": "zyivSt7S_f0",
+   "ts": "0:29:46",
+   "t": 1786,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=1786s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "composition"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Français : pas besoin de lanciers dans la plupart des matchups (compo principale archers + chevaliers), mais quelques lanciers à la maison contre les raids de cavaliers.",
+   "en": "French: no need for spearmen in most matchups (main comp archers + knights), but keep a few spears at home against horseman raids."
+  },
+  {
+   "id": "zyivSt7S_f0-007",
+   "video": "zyivSt7S_f0",
+   "ts": "0:30:16",
+   "t": 1816,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=1816s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "timing",
+    "raid"
+   ],
+   "civs": [
+    "zhu_xis_legacy"
+   ],
+   "vs": [
+    "french"
+   ],
+   "map": null,
+   "fr": "Contre les Français en féodal, monter au château vite (la masse de chevaliers avec Chevalerie se soigne) et raider aux cavaliers là où les murs manquent : toute l'éco adverse reste inactive.",
+   "en": "Against French in Feudal, go Castle fast (a mass of knights with Chivalry heals itself) and raid with horsemen where walls are missing: the whole enemy eco goes idle."
+  },
+  {
+   "id": "zyivSt7S_f0-008",
+   "video": "zyivSt7S_f0",
+   "ts": "0:31:56",
+   "t": 1916,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=1916s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "composition",
+    "counter"
+   ],
+   "civs": [
+    "zhu_xis_legacy"
+   ],
+   "vs": [
+    "french"
+   ],
+   "map": null,
+   "fr": "Au château contre chevaliers + archers : arbalétriers en ligne arrière, cavaliers contre les archers, pas besoin de chevaliers.",
+   "en": "In Castle against knights + archers: crossbows in the back line, horsemen against the archers, no need for knights."
+  },
+  {
+   "id": "zyivSt7S_f0-009",
+   "video": "zyivSt7S_f0",
+   "ts": "0:33:49",
+   "t": 2029,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=2029s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "timing"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Leçon : punir l'adversaire en retard juste après son passage d'âge, avant qu'il ait réorganisé son armée.",
+   "en": "Lesson: punish the opponent right after their age-up, before they have reorganised their army."
+  },
+  {
+   "id": "zyivSt7S_f0-010",
+   "video": "zyivSt7S_f0",
+   "ts": "0:34:53",
+   "t": 2093,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=2093s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "water",
+    "economy"
+   ],
+   "civs": [
+    "french"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Perdre son port sur hybride : éco à l'arrêt (maison à refaire), champ de tir et chevaliers retardés, effet boule de neige.",
+   "en": "Losing your dock on hybrid: eco stalls (house to rebuild), archery range and knights delayed, snowball effect."
+  },
+  {
+   "id": "zyivSt7S_f0-011",
+   "video": "zyivSt7S_f0",
+   "ts": "0:36:44",
+   "t": 2204,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=2204s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "draft",
+    "matchup"
+   ],
+   "civs": [
+    "tughlaq_dynasty"
+   ],
+   "vs": [
+    "malians"
+   ],
+   "map": "Dry Arabia",
+   "fr": "Tughlaq est un choix anti-Maliens : il boome lentement mais de façon agressive, en sécurité derrière son fort. La question est de savoir qui out-boome l'autre.",
+   "en": "Tughlaq is an anti-Malian pick: a slow but aggressive boom, safe behind its fort. The question is who out-booms whom."
+  },
+  {
+   "id": "zyivSt7S_f0-012",
+   "video": "zyivSt7S_f0",
+   "ts": "0:38:42",
+   "t": 2322,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=2322s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "meta",
+    "economy"
+   ],
+   "civs": [
+    "malians"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Méta récente : face à un boom, les Maliens répondent par un boom encore plus gourmand ; mais ils scalent moins bien que Tughlaq ou les Abbassides.",
+   "en": "Recent meta: against a boom, Malians answer with an even greedier boom; but they scale worse than Tughlaq or Abbasids."
+  },
+  {
+   "id": "zyivSt7S_f0-013",
+   "video": "zyivSt7S_f0",
+   "ts": "0:40:26",
+   "t": 2426,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=2426s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "counter"
+   ],
+   "civs": [
+    "malians"
+   ],
+   "vs": [
+    "rus",
+    "english",
+    "house_of_lancaster"
+   ],
+   "map": null,
+   "fr": "Ce qui permet aux Maliens de punir les civs qui boomment (Rus, Anglais, Lancastre) : la mobilité des Sofa. Mais les éléphants de raid Tughlaq détruisent les Sofa.",
+   "en": "What lets Malians punish booming civs (Rus, English, Lancaster): Sofa mobility. But Tughlaq raider elephants destroy Sofas."
+  },
+  {
+   "id": "zyivSt7S_f0-014",
+   "video": "zyivSt7S_f0",
+   "ts": "0:41:16",
+   "t": 2476,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=2476s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "build"
+   ],
+   "civs": [
+    "malians"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Build 2TC malien : 7 maisons autour de la mine de fosse (6 = build normal), Farima et infanterie, comme Numudan.",
+   "en": "Malian 2TC build: 7 houses around the pit mine (6 = normal build), Farima and infantry, like Numudan."
+  },
+  {
+   "id": "zyivSt7S_f0-015",
+   "video": "zyivSt7S_f0",
+   "ts": "0:43:11",
+   "t": 2591,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=2591s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "build",
+    "placement"
+   ],
+   "civs": [
+    "tughlaq_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Tughlaq : placer son 2e TC près de la pierre pour lancer tout de suite le fort de Tughlaqabad (gouverneur de Bhakkar = nourriture autour du fort). Un TC placé trop prudemment retarde tout.",
+   "en": "Tughlaq: place the 2nd TC near stone to start the Tughlaqabad fort immediately (Bhakkar governor = food around the fort). A TC placed too safely delays everything."
+  },
+  {
+   "id": "zyivSt7S_f0-016",
+   "video": "zyivSt7S_f0",
+   "ts": "0:46:07",
+   "t": 2767,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=2767s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "economy"
+   ],
+   "civs": [
+    "tughlaq_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Tughlaq : une veine de pierre complète permet d'améliorer le fort au maximum et presque d'en payer un 2e (il manque ~100 pierre, à acheter au marché). Bon emplacement du 2e fort : cerfs + baies + angle de défense sur le bois.",
+   "en": "Tughlaq: a full stone vein upgrades the fort to the max and almost pays a 2nd one (about 100 stone short, buy at the market). Good 2nd fort spot: deer + berries + a defensive angle on wood."
+  },
+  {
+   "id": "zyivSt7S_f0-017",
+   "video": "zyivSt7S_f0",
+   "ts": "0:48:44",
+   "t": 2924,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=2924s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "counter"
+   ],
+   "civs": [
+    "malians"
+   ],
+   "vs": [
+    "tughlaq_dynasty"
+   ],
+   "map": null,
+   "fr": "Pour que les Sofa tiennent sous les forts Tughlaq, il faut l'Armure d'importation et la 2e armure à distance ; l'emplacement d'espringale sur le fort rend ça encore plus dur.",
+   "en": "For Sofas to survive under Tughlaq forts you need Imported Armor and the 2nd ranged armor; the fort's springald emplacement makes it even harder."
+  },
+  {
+   "id": "zyivSt7S_f0-018",
+   "video": "zyivSt7S_f0",
+   "ts": "0:51:00",
+   "t": 3060,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=3060s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "composition"
+   ],
+   "civs": [
+    "tughlaq_dynasty"
+   ],
+   "vs": [
+    "malians"
+   ],
+   "map": null,
+   "fr": "Tughlaq au château : éléphants de raid + archers (+ quelques éléphants de guerre), pas trop de lanciers. Les Maliens n'ont alors plus que l'impérial (Musofadi) comme sortie, ce qui laisse Tughlaq boomer.",
+   "en": "Tughlaq in Castle: raider elephants + archers (+ a few war elephants), not too many spearmen. Malians then only have Imperial (Musofadi) as a way out, which lets Tughlaq boom."
+  },
+  {
+   "id": "zyivSt7S_f0-019",
+   "video": "zyivSt7S_f0",
+   "ts": "0:53:58",
+   "t": 3238,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=3238s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "micro"
+   ],
+   "civs": [
+    "tughlaq_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Ne pas engager avec moins d'éléphants de raid que l'adversaire n'a de Sofa (ils coûtent plus cher) ; déclencher le piétinement au bon moment (Scarlet appâte puis l'active).",
+   "en": "Don't engage with fewer raider elephants than the enemy has Sofas (they cost more); trigger trample at the right moment (Scarlet baits, then activates it)."
+  },
+  {
+   "id": "zyivSt7S_f0-020",
+   "video": "zyivSt7S_f0",
+   "ts": "0:56:12",
+   "t": 3372,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=3372s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "micro",
+    "map"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Une compo full mêlée craint l'encerclement : prise en tenaille pendant que l'adversaire construit un donjon, armée détruite. Avoir de la vision partout.",
+   "en": "An all-melee comp fears being surrounded: pincered while the enemy builds a keep, army destroyed. Have vision everywhere."
+  },
+  {
+   "id": "zyivSt7S_f0-021",
+   "video": "zyivSt7S_f0",
+   "ts": "0:58:46",
+   "t": 3526,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=3526s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "counter"
+   ],
+   "civs": [
+    "malians"
+   ],
+   "vs": [
+    "tughlaq_dynasty"
+   ],
+   "map": null,
+   "fr": "Les Sofa ne répondent pas aux éléphants de raid ; Donso et archers à flèches empoisonnées tiennent mieux.",
+   "en": "Sofas don't answer raider elephants; Donso and poison-arrow archers hold up better."
+  },
+  {
+   "id": "zyivSt7S_f0-022",
+   "video": "zyivSt7S_f0",
+   "ts": "1:02:17",
+   "t": 3737,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=3737s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "matchup"
+   ],
+   "civs": [
+    "tughlaq_dynasty"
+   ],
+   "vs": [
+    "malians",
+    "abbasid_dynasty"
+   ],
+   "map": null,
+   "fr": "On ne peut pas jouer les Maliens normalement contre Tughlaq. À 200 pop, Tughlaq (comme les Abbassides) a le triple de villageois et le double de nourriture : il faut transitionner avant (2e TC, infanterie).",
+   "en": "You can't play Malians normally against Tughlaq. At 200 pop Tughlaq (like Abbasids) has triple the villagers and double the food: transition earlier (2nd TC, infantry)."
+  },
+  {
+   "id": "zyivSt7S_f0-023",
+   "video": "zyivSt7S_f0",
+   "ts": "1:05:24",
+   "t": 3924,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=3924s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "counter",
+    "timing"
+   ],
+   "civs": [],
+   "vs": [
+    "tughlaq_dynasty"
+   ],
+   "map": null,
+   "fr": "Tughlaq manque de nourriture s'il est pressé à l'âge sombre ; sans présence tôt dans sa base, il boome et fait boule de neige.",
+   "en": "Tughlaq lacks food if pressured in Dark Age; without early presence in his base he booms and snowballs."
+  },
+  {
+   "id": "zyivSt7S_f0-024",
+   "video": "zyivSt7S_f0",
+   "ts": "1:06:54",
+   "t": 4014,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=4014s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "placement",
+    "build"
+   ],
+   "civs": [
+    "mongols"
+   ],
+   "vs": [
+    "japanese"
+   ],
+   "map": "Golden Stream",
+   "fr": "Mongols : TC sur cerfs + or = gourmand ; mieux vaut ovoo + bois ou or + bois, ce qui permet de sauter l'âge sombre. Avec un mauvais spawn, ouvrir à la caserne.",
+   "en": "Mongols: TC on deer + gold is greedy; ovoo + wood or gold + wood is better and lets you skip Dark Age. With a bad spawn, open barracks."
+  },
+  {
+   "id": "zyivSt7S_f0-025",
+   "video": "zyivSt7S_f0",
+   "ts": "1:07:44",
+   "t": 4064,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=4064s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "matchup"
+   ],
+   "civs": [
+    "japanese"
+   ],
+   "vs": [
+    "mongols"
+   ],
+   "map": "Golden Stream",
+   "fr": "Japonais contre Mongols : pas favoris en féodal et ne peuvent pas monter au château sans armée. Plan connu : féodal agressif à l'infanterie (samouraïs, Yumi, lanciers). Outils mongols : Keshiks, flèches de signal, archers à portée bonus. Mongols favoris, encore plus avec la pêche (ger déplaçable).",
+   "en": "Japanese vs Mongols: not favoured in Feudal and can't go Castle without an army. Known plan: aggressive Feudal infantry (samurai, Yumi, spearmen). Mongol tools: Keshiks, signal arrows, bonus-range archers. Mongols favoured, even more with fishing (movable ger)."
+  },
+  {
+   "id": "zyivSt7S_f0-026",
+   "video": "zyivSt7S_f0",
+   "ts": "1:13:17",
+   "t": 4397,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=4397s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "build",
+    "timing"
+   ],
+   "civs": [
+    "japanese"
+   ],
+   "vs": [
+    "mongols"
+   ],
+   "map": null,
+   "fr": "« Château responsable » japonais : 2 tours sur l'or et des unités pendant le passage d'âge. Coût : on mange les moutons, il reste peu de nourriture pour la transition.",
+   "en": "Japanese 'responsible Castle': 2 towers on gold and units during the age-up. Cost: sheep get eaten, little food left for the transition."
+  },
+  {
+   "id": "zyivSt7S_f0-027",
+   "video": "zyivSt7S_f0",
+   "ts": "1:14:39",
+   "t": 4479,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=4479s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "raid"
+   ],
+   "civs": [
+    "mongols"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Flèche de signal au-dessus d'un bois puis Keshiks : villageois tués un par un. Les Mongols raident partout avec vision.",
+   "en": "Signal arrow over a woodline then Keshiks: villagers killed one by one. Mongols raid everywhere with vision."
+  },
+  {
+   "id": "zyivSt7S_f0-028",
+   "video": "zyivSt7S_f0",
+   "ts": "1:15:39",
+   "t": 4539,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=4539s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "raid",
+    "economy"
+   ],
+   "civs": [
+    "mongols"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Bélier mongol sur des maisons d'un joueur à court de bois = bloqué en population, et prime de raid (75 or + 75 nourriture par maison). Ne jamais placer ses maisons loin de la base.",
+   "en": "Mongol ram on the houses of a player short on wood = pop-blocked, plus raid bounty (75 gold + 75 food per house). Never place houses far from your base."
+  },
+  {
+   "id": "zyivSt7S_f0-029",
+   "video": "zyivSt7S_f0",
+   "ts": "1:17:20",
+   "t": 4640,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=4640s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "timing",
+    "counter"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Pour punir un passage au château, choisir : nier la nourriture ou nier l'or. Wham nie la nourriture (cerfs) et passe lui-même au château grâce aux primes de raid.",
+   "en": "To punish a Castle age-up, pick one: deny food or deny gold. Wham denies food (deer) and goes Castle himself thanks to raid bounties."
+  },
+  {
+   "id": "zyivSt7S_f0-030",
+   "video": "zyivSt7S_f0",
+   "ts": "1:21:02",
+   "t": 4862,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=4862s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "counter"
+   ],
+   "civs": [
+    "japanese"
+   ],
+   "vs": [
+    "mongols"
+   ],
+   "map": null,
+   "fr": "Yumi excellents contre arbalétriers et lanciers ; les samouraïs montés encaissent très bien les Keshiks.",
+   "en": "Yumi are excellent against crossbows and spearmen; mounted samurai tank Keshiks very well."
+  },
+  {
+   "id": "zyivSt7S_f0-031",
+   "video": "zyivSt7S_f0",
+   "ts": "1:31:23",
+   "t": 5483,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=5483s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "siege"
+   ],
+   "civs": [
+    "mongols"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Poussée de siège classique mongole avec le trébuchet à traction ; les tours se fortifient avec Pax Mongolica (cher).",
+   "en": "Classic Mongol siege push with the traction trebuchet; towers get fortified with Pax Mongolica (expensive)."
+  },
+  {
+   "id": "zyivSt7S_f0-032",
+   "video": "zyivSt7S_f0",
+   "ts": "1:36:02",
+   "t": 5762,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=5762s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "siege",
+    "counter"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Contre tours + espringales, pas de béliers (ils meurent dans la portée) : trébuchets, deux suffisent à abattre une tour.",
+   "en": "Against towers + springalds, no rams (they die in range): trebuchets, two are enough to take a tower down."
+  },
+  {
+   "id": "zyivSt7S_f0-033",
+   "video": "zyivSt7S_f0",
+   "ts": "1:39:13",
+   "t": 5953,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=5953s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "micro",
+    "composition"
+   ],
+   "civs": [
+    "japanese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Trop de Yumi (60) : vers 50 suffisent, en deux groupes pour abattre deux arbalétriers à la fois sans gaspiller.",
+   "en": "Too many Yumi (60): around 50 is enough, in two groups to snipe two crossbows at once without wasting shots."
+  },
+  {
+   "id": "zyivSt7S_f0-034",
+   "video": "zyivSt7S_f0",
+   "ts": "1:44:09",
+   "t": 6249,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=6249s",
+   "who": "Wham",
+   "kind": "pro",
+   "topics": [
+    "build",
+    "water"
+   ],
+   "civs": [
+    "zhu_xis_legacy"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Zhu Xi sur hybride : toutes les options sont ouvertes ; dès qu'il voit le port adverse, il fait des lanciers, « il en faut de toute façon ».",
+   "en": "Zhu Xi on hybrid: every option is open; as soon as he sees the enemy dock he makes spearmen, 'you need them anyway'."
+  },
+  {
+   "id": "zyivSt7S_f0-035",
+   "video": "zyivSt7S_f0",
+   "ts": "1:45:19",
+   "t": 6319,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=6319s",
+   "who": "Wham",
+   "kind": "pro",
+   "topics": [
+    "timing",
+    "upgrades"
+   ],
+   "civs": [
+    "zhu_xis_legacy"
+   ],
+   "vs": [
+    "french"
+   ],
+   "map": null,
+   "fr": "Son timing de château avait +2 armure à distance, très bon contre archers et TC ; l'adversaire avait 4 ports, donc il fallait agir sur terre.",
+   "en": "His Castle timing had +2 ranged armor, very good against archers and TCs; the opponent had 4 docks, so he had to act on land."
+  },
+  {
+   "id": "zyivSt7S_f0-036",
+   "video": "zyivSt7S_f0",
+   "ts": "1:46:09",
+   "t": 6369,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=6369s",
+   "who": "Wham",
+   "kind": "pro",
+   "topics": [
+    "composition"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Compo favorite : cavaliers + lanciers en féodal, puis arbalétriers au château. « Aucune unité ne contre les trois à la fois. »",
+   "en": "Favourite comp: horsemen + spearmen in Feudal, then crossbows in Castle. 'No unit counters all three at once.'"
+  },
+  {
+   "id": "zyivSt7S_f0-037",
+   "video": "zyivSt7S_f0",
+   "ts": "1:47:08",
+   "t": 6428,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=6428s",
+   "who": "Wham",
+   "kind": "pro",
+   "topics": [
+    "counter"
+   ],
+   "civs": [
+    "malians"
+   ],
+   "vs": [
+    "tughlaq_dynasty"
+   ],
+   "map": null,
+   "fr": "Contre Tughlaq (2TC + fort attendu) : faire des Donso pour arrêter charge et piétinement des éléphants ; 50 archers à flèches empoisonnées font peu de dégâts aux éléphants de raid.",
+   "en": "Against Tughlaq (expected 2TC + fort): make Donso to stop elephant charge and trample; 50 poison-arrow archers do little damage to raider elephants."
+  },
+  {
+   "id": "zyivSt7S_f0-038",
+   "video": "zyivSt7S_f0",
+   "ts": "1:48:28",
+   "t": 6508,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=6508s",
+   "who": "Wham",
+   "kind": "pro",
+   "topics": [
+    "balance"
+   ],
+   "civs": [
+    "malians"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Avis : les Maliens ont été trop nerfés ; contre Tughlaq il faudrait Donso + archers + quelques Sofa.",
+   "en": "Opinion: Malians were nerfed too hard; against Tughlaq you'd need Donso + archers + a few Sofas."
+  },
+  {
+   "id": "zyivSt7S_f0-039",
+   "video": "zyivSt7S_f0",
+   "ts": "1:49:34",
+   "t": 6574,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=6574s",
+   "who": "Wham",
+   "kind": "pro",
+   "topics": [
+    "map"
+   ],
+   "civs": [
+    "mongols",
+    "japanese"
+   ],
+   "vs": [],
+   "map": "Golden Stream",
+   "fr": "Golden Stream : carte agressive en féodal où les deux civs veulent prendre la pêche.",
+   "en": "Golden Stream: an aggressive Feudal map where both civs want to take the fishing."
+  },
+  {
+   "id": "zyivSt7S_f0-040",
+   "video": "zyivSt7S_f0",
+   "ts": "1:50:32",
+   "t": 6632,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=6632s",
+   "who": "Wham",
+   "kind": "pro",
+   "topics": [
+    "mindset"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "État d'esprit : toujours se demander où trouver des dégâts ensuite ; tant qu'on ne perd pas de villageois et qu'on peut se retrancher, on reste dans la partie.",
+   "en": "Mindset: always ask where to find damage next; as long as you don't lose villagers and can dig in, you're still in the game."
+  },
+  {
+   "id": "zyivSt7S_f0-041",
+   "video": "zyivSt7S_f0",
+   "ts": "1:56:54",
+   "t": 7014,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=7014s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "water",
+    "meta"
+   ],
+   "civs": [
+    "ayyubids",
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Les Ayyoubides cassent les règles des hybrides (port moins cher, passage d'âge rapide, ils sautent l'âge sombre) ; les Chinois fonctionnent pareil : rarement d'ouverture au port, pas d'âge sombre.",
+   "en": "Ayyubids break the hybrid rules (cheaper dock, fast age-up, they skip Dark Age); Chinese work the same: rarely a dock opening, no Dark Age."
+  },
+  {
+   "id": "zyivSt7S_f0-042",
+   "video": "zyivSt7S_f0",
+   "ts": "1:59:43",
+   "t": 7183,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=7183s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "economy",
+    "build"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Chinois : les officiels impériaux coûtent aussi de la nourriture, prévoir des villageois en plus sur la nourriture ; il faut 135 or (et non 100) pour le premier.",
+   "en": "Chinese: imperial officials also cost food, plan extra villagers on food; you need 135 gold (not 100) for the first one."
+  },
+  {
+   "id": "zyivSt7S_f0-043",
+   "video": "zyivSt7S_f0",
+   "ts": "2:00:28",
+   "t": 7228,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=7228s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "build",
+    "water"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [
+    "tughlaq_dynasty"
+   ],
+   "map": "Frigian Marshes",
+   "fr": "Plan de Numudan en Chinois hybride : caserne d'abord, quelques unités pour forcer un bâtiment militaire adverse, puis rattraper la pêche avec plusieurs ports et bateaux.",
+   "en": "Numudan's hybrid Chinese plan: barracks first, a few units to force an enemy military building, then catch up on fishing with several docks and boats."
+  },
+  {
+   "id": "zyivSt7S_f0-044",
+   "video": "zyivSt7S_f0",
+   "ts": "2:02:44",
+   "t": 7364,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=7364s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "build"
+   ],
+   "civs": [
+    "tughlaq_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Vortex monte le fort de Tughlaqabad très tôt (nourriture + sécurité sur l'or) ; Tughlaq passe souvent au château tôt pour les améliorations vétéran.",
+   "en": "Vortex builds the Tughlaqabad fort very early (food + safety on gold); Tughlaq often goes Castle early for veteran upgrades."
+  },
+  {
+   "id": "zyivSt7S_f0-045",
+   "video": "zyivSt7S_f0",
+   "ts": "2:07:01",
+   "t": 7621,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=7621s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "counter"
+   ],
+   "civs": [],
+   "vs": [
+    "tughlaq_dynasty"
+   ],
+   "map": null,
+   "fr": "Contre Tughlaq, le meilleur moment pour tuer des éléphants est quand ils arrivent en renfort, isolés.",
+   "en": "Against Tughlaq, the best time to kill elephants is when they arrive as isolated reinforcements."
+  },
+  {
+   "id": "zyivSt7S_f0-046",
+   "video": "zyivSt7S_f0",
+   "ts": "2:09:23",
+   "t": 7763,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=7763s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "landmark"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Chinois : Horloge astronomique (rare) = +50 % de PV pour le siège ; Palais impérial = vision de l'éco adverse dans le brouillard.",
+   "en": "Chinese: Astronomical Clocktower (rare) = +50% HP for siege; Imperial Palace = vision of the enemy eco through the fog."
+  },
+  {
+   "id": "zyivSt7S_f0-047",
+   "video": "zyivSt7S_f0",
+   "ts": "2:12:55",
+   "t": 7975,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=7975s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "counter"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [
+    "tughlaq_dynasty"
+   ],
+   "map": null,
+   "fr": "Réponse chinoise au timing d'éléphants Tughlaq : Nids d'abeilles derrière une ligne de lanciers, une tour pour la vision, villageois qui réparent.",
+   "en": "Chinese answer to the Tughlaq elephant timing: Nest of Bees behind a spear line, a tower for vision, villagers repairing."
+  },
+  {
+   "id": "zyivSt7S_f0-048",
+   "video": "zyivSt7S_f0",
+   "ts": "2:15:05",
+   "t": 8105,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=8105s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "landmark",
+    "timing"
+   ],
+   "civs": [
+    "tughlaq_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Tughlaq passe impérial avec le Palais du sultan (il sert d'université ; chaque gouverneur rapporte de l'or et de la nourriture). À l'impérial, éléphants de raid + archers bon marché + toutes les améliorations.",
+   "en": "Tughlaq goes Imperial with the Sultan's Palace (acts as a university; each governor yields gold and food). In Imperial: raider elephants + cheap archers + all upgrades."
+  },
+  {
+   "id": "zyivSt7S_f0-049",
+   "video": "zyivSt7S_f0",
+   "ts": "2:16:14",
+   "t": 8174,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=8174s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "map",
+    "relics"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Barbacane du soleil au centre (bois) pour contrôler les reliques et les sites sacrés.",
+   "en": "Barbican of the Sun in the middle (wood) to control relics and sacred sites."
+  },
+  {
+   "id": "zyivSt7S_f0-050",
+   "video": "zyivSt7S_f0",
+   "ts": "2:22:26",
+   "t": 8546,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=8546s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "water",
+    "placement"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": "Vinland Saga",
+   "fr": "Port « défensif » (loin de l'ennemi, pêche protégée) ou « agressif » (près de l'ennemi, renforts et soins mieux placés).",
+   "en": "'Defensive' dock (far from the enemy, protected fishing) or 'aggressive' dock (near the enemy, better placed reinforcements and healing)."
+  },
+  {
+   "id": "zyivSt7S_f0-051",
+   "video": "zyivSt7S_f0",
+   "ts": "2:24:52",
+   "t": 8692,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=8692s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "water",
+    "landmark"
+   ],
+   "civs": [
+    "english",
+    "house_of_lancaster"
+   ],
+   "vs": [],
+   "map": "Vinland Saga",
+   "fr": "Abbaye des rois placée près de l'eau pour soigner et réparer les navires.",
+   "en": "Abbey of Kings placed near water to heal and repair ships."
+  },
+  {
+   "id": "zyivSt7S_f0-052",
+   "video": "zyivSt7S_f0",
+   "ts": "2:26:34",
+   "t": 8794,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=8794s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "water",
+    "timing"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Sur l'eau, si l'adversaire passe l'âge en premier, mettre plus de villageois sur son monument pour coller au timing : les navires d'attaque arrivent vite.",
+   "en": "On water, if the opponent ages up first, put more villagers on your landmark to match the timing: attack ships arrive fast."
+  },
+  {
+   "id": "zyivSt7S_f0-053",
+   "video": "zyivSt7S_f0",
+   "ts": "2:30:58",
+   "t": 9058,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=9058s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "water",
+    "micro"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "À nombre de navires égal, celui qui se replie pour soigner (abbaye, port) puis réengage gagne ; à 7 contre 4, c'est fini.",
+   "en": "With equal ship counts, whoever retreats to heal (abbey, dock) then re-engages wins; at 7 against 4 it's over."
+  },
+  {
+   "id": "zyivSt7S_f0-054",
+   "video": "zyivSt7S_f0",
+   "ts": "2:34:32",
+   "t": 9272,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=9272s",
+   "who": "Vortex",
+   "kind": "pro",
+   "topics": [
+    "landmark",
+    "map"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Les Chinois sont sous-estimés sur hybride : la clé est la Barbacane du soleil tôt (dès qu'on a de la nourriture et le contrôle de l'eau), par exemple sur le site sacré, pour un énorme contrôle de carte.",
+   "en": "Chinese are underrated on hybrid: the key is an early Barbican of the Sun (as soon as you have food and water control), e.g. on the sacred site, for huge map control."
+  },
+  {
+   "id": "zyivSt7S_f0-055",
+   "video": "zyivSt7S_f0",
+   "ts": "2:36:51",
+   "t": 9411,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=9411s",
+   "who": "Vortex",
+   "kind": "pro",
+   "topics": [
+    "timing",
+    "composition"
+   ],
+   "civs": [
+    "tughlaq_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Tughlaq a deux pics : château + 2 éléphants de guerre rapides (la cavalerie adverse devient inutile, les archers snipent les lanciers) ; impérial, où toutes les améliorations arrivent d'un coup.",
+   "en": "Tughlaq has two peaks: Castle + 2 quick war elephants (enemy cavalry becomes useless, archers snipe the spearmen); Imperial, where all upgrades land at once."
+  },
+  {
+   "id": "zyivSt7S_f0-056",
+   "video": "zyivSt7S_f0",
+   "ts": "2:37:42",
+   "t": 9462,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=9462s",
+   "who": "Vortex",
+   "kind": "pro",
+   "topics": [
+    "economy"
+   ],
+   "civs": [
+    "tughlaq_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Le fort de Tughlaqabad donne beaucoup de nourriture par minute dès le féodal.",
+   "en": "The Tughlaqabad fort gives a lot of food per minute from Feudal on."
+  },
+  {
+   "id": "zyivSt7S_f0-057",
+   "video": "zyivSt7S_f0",
+   "ts": "2:40:16",
+   "t": 9616,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=9616s",
+   "who": "Vortex",
+   "kind": "pro",
+   "topics": [
+    "matchup"
+   ],
+   "civs": [
+    "house_of_lancaster"
+   ],
+   "vs": [
+    "english"
+   ],
+   "map": null,
+   "fr": "Lancastre est sans doute le pire contre des Anglais (+1 portée, éco un peu meilleure) ; il a gagné au timing d'âge et en forçant l'adversaire à garnisonner contre le roi.",
+   "en": "Lancaster is probably worst against English (+1 range, slightly better eco); he won on age-up timing and by forcing the opponent to garrison against the king."
+  },
+  {
+   "id": "zyivSt7S_f0-058",
+   "video": "zyivSt7S_f0",
+   "ts": "2:54:24",
+   "t": 10464,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=10464s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "civ"
+   ],
+   "civs": [
+    "scots"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Écossais : civ la moins explorée. Plan connu : château assez tôt pour les Border Reivers, puis reliques et raids. Leurs hommes d'armes et Gallowglass ont un bonus anti-cavalerie (« brace ») : très bonne civ anti-cavalerie.",
+   "en": "Scots: the least explored civ. Known plan: fairly early Castle for Border Reivers, then relics and raids. Their men-at-arms and Gallowglass have an anti-cavalry 'brace' bonus: a very good anti-cavalry civ."
+  },
+  {
+   "id": "zyivSt7S_f0-059",
+   "video": "zyivSt7S_f0",
+   "ts": "2:56:03",
+   "t": 10563,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=10563s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "build",
+    "relics"
+   ],
+   "civs": [
+    "scots"
+   ],
+   "vs": [],
+   "map": "Dry River",
+   "fr": "Stratégie écossaise vue en qualifs : sauter le port, maison-tour tôt au centre entre les étangs, y déposer la relique du saint (Abbaye d'Iona) pour une aura de soin en combat, et s'en servir de base avancée.",
+   "en": "Scots strategy seen in qualifiers: skip the dock, early tower house in the middle between the ponds, drop the saint's relic there (Iona Abbey) for a healing aura in fights, and use it as a forward base."
+  },
+  {
+   "id": "zyivSt7S_f0-060",
+   "video": "zyivSt7S_f0",
+   "ts": "2:56:52",
+   "t": 10612,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=10612s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "matchup"
+   ],
+   "civs": [
+    "house_of_lancaster"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Lancastre a du mal contre les hommes d'armes en féodal, surtout s'ils se soignent.",
+   "en": "Lancaster struggles against Feudal men-at-arms, especially if they heal."
+  },
+  {
+   "id": "zyivSt7S_f0-061",
+   "video": "zyivSt7S_f0",
+   "ts": "2:58:31",
+   "t": 10711,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=10711s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "draft",
+    "balance"
+   ],
+   "civs": [
+    "holy_roman_empire",
+    "vikings"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "HRE et Vikings bannis par presque tout le monde : les Vikings restent forts tant que leurs villageois sont gratuits ; le HRE a été buffé (un monastère avancé inspire toute l'armée).",
+   "en": "HRE and Vikings banned by almost everyone: Vikings stay strong as long as their villagers are free; HRE was buffed (a forward monastery inspires the whole army)."
+  },
+  {
+   "id": "zyivSt7S_f0-062",
+   "video": "zyivSt7S_f0",
+   "ts": "3:01:39",
+   "t": 10899,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=10899s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "draft",
+    "map"
+   ],
+   "civs": [
+    "knights_templar",
+    "tughlaq_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Templiers et Tughlaq très forts sur les hybrides ; les Templiers fonctionnent sur toutes les cartes, même après les nerfs.",
+   "en": "Templars and Tughlaq are very strong on hybrid maps; Templars work on every map, even after nerfs."
+  },
+  {
+   "id": "zyivSt7S_f0-063",
+   "video": "zyivSt7S_f0",
+   "ts": "3:03:25",
+   "t": 11005,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=11005s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "build",
+    "water"
+   ],
+   "civs": [
+    "scots"
+   ],
+   "vs": [
+    "house_of_lancaster"
+   ],
+   "map": "Dry River",
+   "fr": "Maison-tour au centre entre les deux étangs : si elle monte avant la galère adverse, la pêche adverse est perdue. Les Cateran (Mustering Hall) brûlent les ports très vite.",
+   "en": "Tower house in the middle between the two ponds: if it goes up before the enemy galley, the enemy fishing is lost. Cateran (Mustering Hall) burn docks very fast."
+  },
+  {
+   "id": "zyivSt7S_f0-064",
+   "video": "zyivSt7S_f0",
+   "ts": "3:13:08",
+   "t": 11588,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=11588s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "timing"
+   ],
+   "civs": [
+    "house_of_lancaster"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Lancastre au château : trois unités d'élite dès la sortie du monument, sans réponse en féodal ; le méta actuel tourne autour de ce timing.",
+   "en": "Lancaster in Castle: three elite units straight out of the landmark, with no Feudal answer; the current meta revolves around that timing."
+  },
+  {
+   "id": "zyivSt7S_f0-065",
+   "video": "zyivSt7S_f0",
+   "ts": "3:13:56",
+   "t": 11636,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=11636s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "draft"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "En BO5 ou plus, on peut perdre une manche avec une civ moins forte si ça retire une civ forte de l'adversaire.",
+   "en": "In a BO5 or longer, you can lose a game with a weaker civ if it removes a strong civ from the opponent."
+  },
+  {
+   "id": "zyivSt7S_f0-066",
+   "video": "zyivSt7S_f0",
+   "ts": "3:16:46",
+   "t": 11806,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=11806s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "matchup"
+   ],
+   "civs": [
+    "japanese"
+   ],
+   "vs": [
+    "zhu_xis_legacy"
+   ],
+   "map": null,
+   "fr": "Japonais contre Zhu Xi : féodal très dur (le Zuganu tue les Yumi, première fournée de la tour Jiangnan).",
+   "en": "Japanese vs Zhu Xi: a very hard Feudal (the Zuganu kills Yumi, first batch from the Jiangnan Tower)."
+  },
+  {
+   "id": "zyivSt7S_f0-067",
+   "video": "zyivSt7S_f0",
+   "ts": "3:20:37",
+   "t": 12037,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=12037s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "raid",
+    "water"
+   ],
+   "civs": [
+    "japanese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Japonais : Commune de Kôka → Shinobi ; chaque sabotage de port fait perdre 30 s de pêche. Les Yumi, plus rapides que les Zuganu, les évitent.",
+   "en": "Japanese: Koka Township → Shinobi; each dock sabotage costs 30 s of fishing. Yumi, faster than Zuganu, avoid them."
+  },
+  {
+   "id": "zyivSt7S_f0-068",
+   "video": "zyivSt7S_f0",
+   "ts": "3:33:06",
+   "t": 12786,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=12786s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "composition"
+   ],
+   "civs": [
+    "zhu_xis_legacy"
+   ],
+   "vs": [
+    "japanese"
+   ],
+   "map": null,
+   "fr": "Au château, compo difficile pour Zhu Xi face aux samouraïs montés : leurs chevaliers ne les valent pas ; des Zuganu sans améliorations sont une erreur.",
+   "en": "In Castle, a hard comp for Zhu Xi against mounted samurai: their knights are no match; un-upgraded Zuganu are a mistake."
+  },
+  {
+   "id": "zyivSt7S_f0-069",
+   "video": "zyivSt7S_f0",
+   "ts": "3:40:45",
+   "t": 13245,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=13245s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "micro"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Piège au mur : poser un mur pour enfermer la cavalerie adverse puis le supprimer aussitôt (« Wham walls »).",
+   "en": "Wall trap: place a wall to lock the enemy cavalry in, then delete it immediately ('Wham walls')."
+  },
+  {
+   "id": "zyivSt7S_f0-070",
+   "video": "zyivSt7S_f0",
+   "ts": "3:44:09",
+   "t": 13449,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=13449s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "micro"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Boucle de distraction : des cavaliers tirent les lanciers adverses hors du combat, puis reviennent par l'arrière sur des arbalétriers sans protection.",
+   "en": "Distraction loop: horsemen pull the enemy spearmen out of the fight, then come back from behind onto unprotected crossbows."
+  },
+  {
+   "id": "zyivSt7S_f0-071",
+   "video": "zyivSt7S_f0",
+   "ts": "3:52:22",
+   "t": 13942,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=13942s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "counter",
+    "economy"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [
+    "rus"
+   ],
+   "map": "Dry Arabia",
+   "fr": "Contre Rus : disperser et voler ses cerfs avec les éclaireurs pro ; côté Rus, garder un éclaireur sur son 2e troupeau ou faire un 3e éclaireur.",
+   "en": "Against Rus: scatter and steal his deer with pro scouts; as Rus, keep a scout on your 2nd herd or make a 3rd scout."
+  },
+  {
+   "id": "zyivSt7S_f0-072",
+   "video": "zyivSt7S_f0",
+   "ts": "3:55:08",
+   "t": 14108,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=14108s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "build"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Chinois : prendre la brouette avant l'âge II, elle augmente maintenant les taxes.",
+   "en": "Chinese: get the wheelbarrow before Age II, it now increases taxes."
+  },
+  {
+   "id": "zyivSt7S_f0-073",
+   "video": "zyivSt7S_f0",
+   "ts": "3:58:19",
+   "t": 14299,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=14299s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "composition"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Rus : archers montés + moines guerriers (Abbaye de la Trinité) = compo pénible à contrer ; face à une masse d'archers, ajouter quelques chevaliers.",
+   "en": "Rus: horse archers + warrior monks (Abbey of the Trinity) = an annoying comp to counter; against a mass of archers, add a few knights."
+  },
+  {
+   "id": "zyivSt7S_f0-074",
+   "video": "zyivSt7S_f0",
+   "ts": "4:01:03",
+   "t": 14463,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=14463s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "timing",
+    "raid"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [
+    "rus"
+   ],
+   "map": null,
+   "fr": "Plongée de lanciers sous le TC et le Kremlin au moment de la 2e amélioration de dégâts : « peu importe le nombre de villageois s'ils sont tous inactifs ». Un Kremlin non garnisonné fait peu de dégâts.",
+   "en": "Spear dive under the TC and Kremlin at the time of the 2nd damage upgrade: 'the villager count doesn't matter if they're all idle'. An ungarrisoned Kremlin does little damage."
+  },
+  {
+   "id": "zyivSt7S_f0-075",
+   "video": "zyivSt7S_f0",
+   "ts": "4:08:43",
+   "t": 14923,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=14923s",
+   "who": "Vortex",
+   "kind": "pro",
+   "topics": [
+    "landmark"
+   ],
+   "civs": [
+    "house_of_lancaster"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Château de Lancastre plutôt que l'Abbaye : les démilanciers donnent le contrôle de carte (défendre or et bois, ports sur les côtés, pression sur l'or). L'Abbaye oblige à se battre autour de sa base ; elle vaut le coup si on peut aller lourd sur l'or.",
+   "en": "Lancaster Castle rather than the Abbey: demilancers give map control (defend gold and wood, docks on the sides, pressure on gold). The Abbey forces you to fight around your base; it's worth it if you can go heavy on gold."
+  },
+  {
+   "id": "zyivSt7S_f0-076",
+   "video": "zyivSt7S_f0",
+   "ts": "4:09:57",
+   "t": 14997,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=14997s",
+   "who": "Vortex",
+   "kind": "pro",
+   "topics": [
+    "matchup",
+    "build"
+   ],
+   "civs": [
+    "japanese"
+   ],
+   "vs": [
+    "zhu_xis_legacy"
+   ],
+   "map": null,
+   "fr": "Contre Zhu Xi, ne pas jouer lanciers contre lanciers : leurs officiels donnent une meilleure éco, un âge plus tôt et plus de lanciers. Il a parié sur un port en espérant que l'adversaire fasse pareil.",
+   "en": "Against Zhu Xi, don't play spears vs spears: their officials give a better eco, an earlier age and more spearmen. He gambled on a dock hoping the opponent would do the same."
+  },
+  {
+   "id": "zyivSt7S_f0-077",
+   "video": "zyivSt7S_f0",
+   "ts": "4:11:40",
+   "t": 15100,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=15100s",
+   "who": "Vortex",
+   "kind": "pro",
+   "topics": [
+    "timing",
+    "matchup"
+   ],
+   "civs": [
+    "japanese"
+   ],
+   "vs": [
+    "zhu_xis_legacy"
+   ],
+   "map": null,
+   "fr": "Japonais contre Zhu Xi : le féodal est perdu d'avance ; dès que l'adversaire n'a plus de vision sur son or, 10 villageois dessus et château avec 2 tours. Au château c'est proche ; moines gratuits pour les reliques ; avec 12 à 14 archers vétérans, les Japonais tuent les lanciers d'un coup.",
+   "en": "Japanese vs Zhu Xi: Feudal is lost in advance; as soon as the opponent has no vision on your gold, 10 villagers on it and Castle with 2 towers. Castle is close; free monks for relics; with 12 to 14 veteran archers the Japanese one-shot spearmen."
+  },
+  {
+   "id": "zyivSt7S_f0-078",
+   "video": "zyivSt7S_f0",
+   "ts": "4:12:52",
+   "t": 15172,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=15172s",
+   "who": "Vortex",
+   "kind": "pro",
+   "topics": [
+    "mindset"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Perdre deux ports tôt compte peu : poursuivre la cavalerie qui les brûle, c'est se faire appâter.",
+   "en": "Losing two docks early matters little: chasing the cavalry burning them is getting baited."
+  },
+  {
+   "id": "zyivSt7S_f0-079",
+   "video": "zyivSt7S_f0",
+   "ts": "4:13:51",
+   "t": 15231,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=15231s",
+   "who": "Vortex",
+   "kind": "pro",
+   "topics": [
+    "matchup",
+    "timing"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [
+    "rus"
+   ],
+   "map": null,
+   "fr": "Chinois contre Rus (appris de MarineLorD) : pas de pression immédiate ; prendre un maximum de cerfs, puis frapper vers 10-12 min quand le Rus sort chercher de la nourriture (baies, 2e troupeau) ; sur les fermes, il ne peut plus faire assez de bâtiments militaires, et on plonge sans se soucier du Kremlin.",
+   "en": "Chinese vs Rus (learned from MarineLorD): no immediate pressure; take as many deer as possible, then hit around 10-12 min when the Rus goes out for food (berries, 2nd herd); on farms he can't make enough military buildings, and you dive without caring about the Kremlin."
+  },
+  {
+   "id": "zyivSt7S_f0-080",
+   "video": "zyivSt7S_f0",
+   "ts": "4:15:37",
+   "t": 15337,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=15337s",
+   "who": "Vortex",
+   "kind": "pro",
+   "topics": [
+    "economy"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Surveiller les éclaireurs qui abattent plusieurs cerfs sans les rapporter : ça laisse des villageois inactifs.",
+   "en": "Watch for scouts killing several deer without bringing them back: it leaves villagers idle."
+  },
+  {
+   "id": "zyivSt7S_f0-081",
+   "video": "zyivSt7S_f0",
+   "ts": "4:28:07",
+   "t": 16087,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=16087s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "build"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Chinois : la plupart ouvrent maison puis village (officiels et taxes plus tôt) ; ouvrir directement au village retarde.",
+   "en": "Chinese: most open house then village (officials and taxes earlier); opening straight into village delays."
+  },
+  {
+   "id": "zyivSt7S_f0-082",
+   "video": "zyivSt7S_f0",
+   "ts": "4:29:50",
+   "t": 16190,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=16190s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "build"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [
+    "malians"
+   ],
+   "map": "Cliffside",
+   "fr": "Puppypaw (Chinois) sans éclaireurs pro : cavaliers + archers tôt pour forcer le Malien sur javelots + lanciers et retarder sa 2e mine et ses vaches.",
+   "en": "Puppypaw (Chinese) without pro scouts: early horsemen + archers to force the Malian into javelins + spears and delay his 2nd mine and cows."
+  },
+  {
+   "id": "zyivSt7S_f0-083",
+   "video": "zyivSt7S_f0",
+   "ts": "4:32:19",
+   "t": 16339,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=16339s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "economy"
+   ],
+   "civs": [
+    "malians"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Le Malien sécurise son 2e troupeau avec 5 villageois et des meurtrières sur le camp, sans faire de vaches tant que l'armée ne suffit pas.",
+   "en": "The Malian secures his 2nd herd with 5 villagers and arrow slits on the camp, without making cows while the army isn't enough."
+  },
+  {
+   "id": "zyivSt7S_f0-084",
+   "video": "zyivSt7S_f0",
+   "ts": "4:39:19",
+   "t": 16759,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=16759s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "defense",
+    "timing"
+   ],
+   "civs": [
+    "malians"
+   ],
+   "vs": [
+    "chinese"
+   ],
+   "map": null,
+   "fr": "MarineLorD tient la plongée chinoise sur son passage au château : villageois dans le TC, tir concentré sur les archers, armée qui recule, puis il engage dans un passage étroit.",
+   "en": "MarineLorD holds the Chinese dive during his Castle age-up: villagers in the TC, focus fire on the archers, army falling back, then engages in a choke."
+  },
+  {
+   "id": "zyivSt7S_f0-085",
+   "video": "zyivSt7S_f0",
+   "ts": "4:41:46",
+   "t": 16906,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=16906s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "economy"
+   ],
+   "civs": [
+    "chinese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Chinois : quand les cerfs sont finis et qu'on passe aux baies sans avoir pris le sanglier, c'est le début de la fin si le timing a raté.",
+   "en": "Chinese: when the deer are done and you move to berries without taking the boar, it's the beginning of the end if the timing failed."
+  },
+  {
+   "id": "zyivSt7S_f0-086",
+   "video": "zyivSt7S_f0",
+   "ts": "4:48:10",
+   "t": 17290,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=17290s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "civ"
+   ],
+   "civs": [
+    "order_of_the_dragon"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Ordre du Dragon : civ de second rang ; ses chevaliers dorés perdent contre des chevaliers de base à ressources égales (sauf avec l'inspiration militaire).",
+   "en": "Order of the Dragon: a second-tier civ; its gilded knights lose to basic knights for equal resources (except with military inspiration)."
+  },
+  {
+   "id": "zyivSt7S_f0-087",
+   "video": "zyivSt7S_f0",
+   "ts": "4:49:31",
+   "t": 17371,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=17371s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "map",
+    "water"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [],
+   "map": "Scandinavia",
+   "fr": "Rus très bon sur Scandinavia : bateaux de pêche qui déposent n'importe où (150 bois), conversion des bateaux en navires de guerre et inversement, Kremlin sur la ligne avancée. Défaut : grosse hitbox des navires face aux brûlots.",
+   "en": "Rus very good on Scandinavia: fishing boats that drop off anywhere (150 wood), boats converting between fishing and war ships, Kremlin on the forward line. Weakness: big ship hitboxes against demolition ships."
+  },
+  {
+   "id": "zyivSt7S_f0-088",
+   "video": "zyivSt7S_f0",
+   "ts": "4:56:22",
+   "t": 17782,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=17782s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "composition"
+   ],
+   "civs": [
+    "rus"
+   ],
+   "vs": [
+    "order_of_the_dragon"
+   ],
+   "map": null,
+   "fr": "Rus au château : Abbaye de la Trinité, archers montés + moines guerriers ; les archers dorés de l'OTD ne les battent qu'après vétéran + armure, souvent trop tard.",
+   "en": "Rus in Castle: Abbey of the Trinity, horse archers + warrior monks; OTD gilded archers only beat them after veteran + armor, often too late."
+  },
+  {
+   "id": "zyivSt7S_f0-089",
+   "video": "zyivSt7S_f0",
+   "ts": "5:04:11",
+   "t": 18251,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=18251s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "composition"
+   ],
+   "civs": [
+    "order_of_the_dragon"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Arbalétriers dorés OTD : portée supérieure, ils battent même les archers montés en kite.",
+   "en": "OTD gilded crossbows: superior range, they even beat kiting horse archers."
+  },
+  {
+   "id": "zyivSt7S_f0-090",
+   "video": "zyivSt7S_f0",
+   "ts": "5:11:18",
+   "t": 18678,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=18678s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "map",
+    "build"
+   ],
+   "civs": [
+    "knights_templar",
+    "japanese"
+   ],
+   "vs": [],
+   "map": "Silk Road",
+   "fr": "Silk Road : les Templiers peuvent passer l'âge très vite et pomper des archers en double champ de tir pour reprendre les camps marchands ; les Japonais font des samouraïs à l'âge sombre pour prendre les camps, puis château.",
+   "en": "Silk Road: Templars can age up very fast and pump archers from two ranges to retake the trade posts; Japanese make Dark Age samurai to take the posts, then Castle."
+  },
+  {
+   "id": "zyivSt7S_f0-091",
+   "video": "zyivSt7S_f0",
+   "ts": "5:20:10",
+   "t": 19210,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=19210s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "economy"
+   ],
+   "civs": [
+    "knights_templar"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Templiers : avec la commanderie hospitalière, l'or vient des pèlerins ; avec Royaume de France (Chevaliers), il faut aller sur l'or.",
+   "en": "Templars: with the Hospitaller commandery gold comes from pilgrims; with the Kingdom of France (knights) you must mine gold."
+  },
+  {
+   "id": "zyivSt7S_f0-092",
+   "video": "zyivSt7S_f0",
+   "ts": "5:26:05",
+   "t": 19565,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=19565s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "composition"
+   ],
+   "civs": [
+    "japanese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Yumi sans Daimyo ni porte-bannière = au plus faible, ils perdent contre des archers normaux.",
+   "en": "Yumi without Daimyo or banner bearer = at their weakest, they lose to regular archers."
+  },
+  {
+   "id": "zyivSt7S_f0-093",
+   "video": "zyivSt7S_f0",
+   "ts": "5:32:36",
+   "t": 19956,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=19956s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "matchup"
+   ],
+   "civs": [
+    "japanese"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Les Japonais perdent surtout quand leur or est submergé et coupé ; leur bois et leurs maisons sont aussi des cibles.",
+   "en": "Japanese mostly lose when their gold is overrun and cut; their wood and houses are also targets."
+  },
+  {
+   "id": "zyivSt7S_f0-094",
+   "video": "zyivSt7S_f0",
+   "ts": "5:34:00",
+   "t": 20040,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=20040s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "balance"
+   ],
+   "civs": [
+    "ottomans"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Ottomans nerfés : portée des Sipahi réduite (leur meilleure unité) et réduction de bois des bâtiments diminuée ; lents au démarrage, leur seul bonus éco est l'école militaire.",
+   "en": "Ottomans nerfed: Sipahi range reduced (their best unit) and building wood discount reduced; slow start, their only eco bonus is the military school."
+  },
+  {
+   "id": "zyivSt7S_f0-095",
+   "video": "zyivSt7S_f0",
+   "ts": "5:35:59",
+   "t": 20159,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=20159s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "matchup"
+   ],
+   "civs": [
+    "delhi_sultanate"
+   ],
+   "vs": [
+    "ottomans"
+   ],
+   "map": null,
+   "fr": "Delhi aime archers + Ghazi Raiders (même vitesse que les cavaliers, plus de dégâts, perdent contre eux à ressources égales) ; la Tour de la victoire, buffée, peut retourner le matchup contre les Ottomans.",
+   "en": "Delhi likes archers + Ghazi Raiders (same speed as horsemen, more damage, lose to them for equal resources); the buffed Tower of Victory can flip the matchup against Ottomans."
+  },
+  {
+   "id": "zyivSt7S_f0-096",
+   "video": "zyivSt7S_f0",
+   "ts": "5:42:58",
+   "t": 20578,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=20578s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "timing",
+    "relics"
+   ],
+   "civs": [
+    "delhi_sultanate"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Delhi doit jouer sa fenêtre : contrôle de carte avec son avance militaire, prendre un ou deux sites sacrés sans contestation, raids répétés grâce au soin en féodal.",
+   "en": "Delhi must play its window: map control with its military lead, take one or two sacred sites uncontested, repeated raids thanks to Feudal healing."
+  },
+  {
+   "id": "zyivSt7S_f0-097",
+   "video": "zyivSt7S_f0",
+   "ts": "5:48:22",
+   "t": 20902,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=20902s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "counter"
+   ],
+   "civs": [
+    "house_of_lancaster"
+   ],
+   "vs": [
+    "vikings"
+   ],
+   "map": null,
+   "fr": "Lancastre contre Vikings : les Yeomen sont excellents contre les Berserkers et les Bondi.",
+   "en": "Lancaster vs Vikings: Yeomen are excellent against Berserkers and Bondi."
+  },
+  {
+   "id": "zyivSt7S_f0-098",
+   "video": "zyivSt7S_f0",
+   "ts": "5:56:17",
+   "t": 21377,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=21377s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "landmark"
+   ],
+   "civs": [
+    "vikings"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Vikings : le Baugr Fort sert de caserne boostée (production plus rapide, améliorations de caserne moins chères) ; le patch 17.1 ajoute une réduction sur les lanciers.",
+   "en": "Vikings: the Baugr Fort acts as a boosted barracks (faster production, cheaper barracks upgrades); patch 17.1 adds a spearman discount."
+  },
+  {
+   "id": "zyivSt7S_f0-099",
+   "video": "zyivSt7S_f0",
+   "ts": "5:59:35",
+   "t": 21575,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=21575s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "economy"
+   ],
+   "civs": [
+    "vikings"
+   ],
+   "vs": [
+    "house_of_lancaster"
+   ],
+   "map": null,
+   "fr": "Les villageois gratuits des Vikings paient l'armée : 30 archers à 12 min contre 13 pour Lancastre.",
+   "en": "Vikings' free villagers pay for the army: 30 archers at 12 min against 13 for Lancaster."
+  },
+  {
+   "id": "zyivSt7S_f0-100",
+   "video": "zyivSt7S_f0",
+   "ts": "6:08:58",
+   "t": 22138,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=22138s",
+   "who": "caster",
+   "kind": "avis",
+   "topics": [
+    "landmark"
+   ],
+   "civs": [
+    "jin_dynasty"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Jin : Grande pâture (tempo militaire, Mohe tôt pour harceler la pêche) plutôt que Pagode des fleurs (trop lente) quand l'adversaire pêche.",
+   "en": "Jin: Great Pasture (military tempo, early Mohe to harass fishing) rather than Pagoda of Flowers (too slow) when the opponent fishes."
+  },
+  {
+   "id": "zyivSt7S_f0-101",
+   "video": "zyivSt7S_f0",
+   "ts": "6:12:14",
+   "t": 22334,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=22334s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "composition"
+   ],
+   "civs": [
+    "mongols"
+   ],
+   "vs": [
+    "jin_dynasty"
+   ],
+   "map": null,
+   "fr": "Contre Jin, MarineLorD (Mongols) ne fait pas de Keshiks en masse : infanterie (lanciers + archers), et il évite les pièges de mobilité.",
+   "en": "Against Jin, MarineLorD (Mongols) doesn't mass Keshiks: infantry (spears + archers), avoiding the mobility traps."
+  },
+  {
+   "id": "zyivSt7S_f0-102",
+   "video": "zyivSt7S_f0",
+   "ts": "6:15:34",
+   "t": 22534,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=22534s",
+   "who": "caster",
+   "kind": "observation",
+   "topics": [
+    "economy"
+   ],
+   "civs": [
+    "mongols"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Mongols en féodal : la production double avec la pierre, d'où une énorme avance en unités ; un ovoo avancé raccourcit les trajets.",
+   "en": "Mongols in Feudal: production doubles with stone, hence a huge unit lead; a forward ovoo shortens trips."
+  },
+  {
+   "id": "zyivSt7S_f0-103",
+   "video": "zyivSt7S_f0",
+   "ts": "6:28:08",
+   "t": 23288,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=23288s",
+   "who": "MarineLorD",
+   "kind": "pro",
+   "topics": [
+    "draft"
+   ],
+   "civs": [
+    "chinese",
+    "delhi_sultanate"
+   ],
+   "vs": [
+    "malians"
+   ],
+   "map": null,
+   "fr": "En BO7, retirer tôt la meilleure civ adverse quitte à accepter un matchup défavorable ; Delhi et Chinois sont légèrement favoris contre les Maliens. « Les Chinois paraissent OP parce que je les joue mieux. »",
+   "en": "In a BO7, remove the opponent's best civ early even at the cost of an unfavourable matchup; Delhi and Chinese are slightly favoured against Malians. 'Chinese look OP because I play them better.'"
+  },
+  {
+   "id": "zyivSt7S_f0-104",
+   "video": "zyivSt7S_f0",
+   "ts": "6:29:26",
+   "t": 23366,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=23366s",
+   "who": "MarineLorD",
+   "kind": "pro",
+   "topics": [
+    "matchup",
+    "relics"
+   ],
+   "civs": [
+    "order_of_the_dragon"
+   ],
+   "vs": [
+    "rus"
+   ],
+   "map": "Scandinavia",
+   "fr": "OTD contre Rus est proche : OTD a le Palais du Burgrave (≈ 2 reliques) et une meilleure éco au début du château ; avec 2 reliques il est devant, avec 1 c'est serré.",
+   "en": "OTD vs Rus is close: OTD has the Burgrave Palace (≈ 2 relics) and a better early-Castle eco; with 2 relics he's ahead, with 1 it's tight."
+  },
+  {
+   "id": "zyivSt7S_f0-105",
+   "video": "zyivSt7S_f0",
+   "ts": "6:31:11",
+   "t": 23471,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=23471s",
+   "who": "MarineLorD",
+   "kind": "pro",
+   "topics": [
+    "draft"
+   ],
+   "civs": [
+    "vikings",
+    "knights_templar"
+   ],
+   "vs": [],
+   "map": "Silk Road",
+   "fr": "Vikings et Templiers légèrement favoris sur Silk Road ; un matchup légèrement favorable lui suffit, surtout s'il retire au passage une bonne civ adverse.",
+   "en": "Vikings and Templars slightly favoured on Silk Road; a slightly favourable matchup is enough for him, especially if it also removes a good enemy civ."
+  },
+  {
+   "id": "zyivSt7S_f0-106",
+   "video": "zyivSt7S_f0",
+   "ts": "6:32:18",
+   "t": 23538,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=23538s",
+   "who": "MarineLorD",
+   "kind": "pro",
+   "topics": [
+    "matchup"
+   ],
+   "civs": [
+    "knights_templar"
+   ],
+   "vs": [
+    "japanese"
+   ],
+   "map": "Silk Road",
+   "fr": "Templiers contre Japonais : lanciers mobiles pour prendre au moins un camp, harceler l'or, tuer renforts et nourriture ; forcer des samouraïs, puis passer aux chevaliers avec une meilleure éco en féodal.",
+   "en": "Templars vs Japanese: mobile spearmen to take at least one post, harass gold, kill reinforcements and food; force samurai, then switch to knights with a better Feudal eco."
+  },
+  {
+   "id": "zyivSt7S_f0-107",
+   "video": "zyivSt7S_f0",
+   "ts": "6:33:34",
+   "t": 23614,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=23614s",
+   "who": "MarineLorD",
+   "kind": "pro",
+   "topics": [
+    "matchup"
+   ],
+   "civs": [
+    "delhi_sultanate"
+   ],
+   "vs": [
+    "ottomans"
+   ],
+   "map": null,
+   "fr": "Delhi est aujourd'hui légèrement favori contre les Ottomans (Tour de la victoire très bonne). Son erreur : prendre les cerfs tôt alors que son plan était le bois.",
+   "en": "Delhi is now slightly favoured against Ottomans (Tower of Victory very good). His mistake: taking deer early when his plan was wood."
+  },
+  {
+   "id": "zyivSt7S_f0-108",
+   "video": "zyivSt7S_f0",
+   "ts": "6:35:58",
+   "t": 23758,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=23758s",
+   "who": "MarineLorD",
+   "kind": "pro",
+   "topics": [
+    "balance"
+   ],
+   "civs": [
+    "vikings"
+   ],
+   "vs": [],
+   "map": null,
+   "fr": "Vikings OP sur eau et hybride : 100 % de ban contre lui cette semaine.",
+   "en": "Vikings OP on water and hybrid: 100% ban rate against him this week."
+  },
+  {
+   "id": "zyivSt7S_f0-109",
+   "video": "zyivSt7S_f0",
+   "ts": "6:37:13",
+   "t": 23833,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=23833s",
+   "who": "MarineLorD",
+   "kind": "pro",
+   "topics": [
+    "counter"
+   ],
+   "civs": [],
+   "vs": [
+    "jin_dynasty"
+   ],
+   "map": null,
+   "fr": "Contre Jin : lanciers + archers quelle que soit la civ (sauf Français ou cas particuliers). Les Keshiks harcèlent, mais les villageois montés Jin s'échappent. La tour Jin sur un port coûte trop cher (pas de port tôt, villageois, tour).",
+   "en": "Against Jin: spears + archers whatever the civ (except French or special cases). Keshiks harass, but Jin mounted villagers escape. The Jin tower on a dock is too expensive (no early dock, villagers, tower)."
+  },
+  {
+   "id": "zyivSt7S_f0-110",
+   "video": "zyivSt7S_f0",
+   "ts": "6:41:00",
+   "t": 24060,
+   "link": "https://www.youtube.com/watch?v=zyivSt7S_f0&t=24060s",
+   "who": "MarineLorD",
+   "kind": "pro",
+   "topics": [
+    "mindset"
+   ],
+   "civs": [],
+   "vs": [],
+   "map": null,
+   "fr": "Contre un joueur très agressif comme Vortex, il suffit de bien défendre ; le méta est difficile à lire et il y a trop de cartes pour préparer chaque matchup.",
+   "en": "Against a very aggressive player like Vortex, defending well is enough; the meta is hard to read and there are too many maps to prepare every matchup."
+  }
+ ]
+}
