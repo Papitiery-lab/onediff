@@ -964,7 +964,7 @@
     "vs": "Face à",
     "teamNotes": "L'équipe",
     "enemyNotes": "Contre eux",
-    "role": "{role, select, rush {Rush} pressure {Pression} fastCastle {Château rapide} other {Boom}}",
+    "role": "{role, select, rush {Rush âge sombre} pressure {Féodal agressif} fastCastle {Château rapide} other {2 TC}}",
     "position": "{position, select, flank {Flanc} other {Poche}}",
     "timing": "{key, select, army {Premières unités} feudal {Féodal} castle {Château} other {2e centre-ville}}",
     "army": "{army, select, cav {cavalerie} archer {archers} inf {infanterie} gun {unités à poudre} elephant {éléphants} other {moines}}",
@@ -983,10 +983,21 @@
       "holdEarly": "Ils sont forts plus tôt, au {age, select, 2 {Féodal} 3 {Château} other {Impérial}} : tenez puis prenez le dessus.",
       "sameSpike": "Même pic de puissance : l'économie fera la différence.",
       "answer": "Contre {army, select, cav {leur cavalerie} archer {leurs archers} inf {leur infanterie} gun {leurs unités à poudre} elephant {leurs éléphants} other {leurs moines}}, {civs} : {counter, select, spears {lanciers} cavAndMaa {cavalerie et hommes d'armes} archersXbows {archers puis arbalétriers} horsemenMangonels {cavaliers et mangonneaux} spearsXbows {lanciers et arbalétriers} other {cavalerie légère sur les moines}}.",
-      "raidTrade": "Ils commercent : coupez leurs routes avec {civs}."
+      "raidTrade": "Ils commercent : coupez leurs routes avec {civs}.",
+      "greedy": "{civs} : jeu économique, punissez-les au Féodal."
     },
-    "source": "D'après {games} parties classées du top {players} en équipe ({from} au {to}), les taux de victoire aoe4world et nos fiches de civs.",
-    "chanceLabel": "Victoire estimée"
+    "source": "D'après {games} parties classées du top {players} en équipe ({from} au {to}), les taux de victoire aoe4world, nos fiches de civs et les dégâts bonus de data.aoe4world.",
+    "chanceLabel": "Victoire estimée",
+    "tip": "{role, select, rush {Lanciers et archers dès 2 min, visez les villageois à l'or et au bois.} pressure {Féodal vers 4 min, harcelez et faites reculer les villageois.} fastCastle {Château vers 7 min, une tour ou des murs si on vous presse.} other {2e centre-ville vers 5 min, protégé par une tour.}}",
+    "usual": "D'habitude : {role, select, rush {rush âge sombre} pressure {Féodal agressif} fastCastle {Château rapide} other {2 TC}}",
+    "armyVs": "Armée à faire contre eux",
+    "armyUsual": "Armée type",
+    "theirArmy": "Leur armée habituelle",
+    "source1v1": "D'après les taux de victoire et les matchups aoe4world en classé 1v1, nos fiches de civs et les dégâts bonus de data.aoe4world.",
+    "best1v1": "Meilleures civs",
+    "bestVs1v1": "Meilleures civs contre {civs}",
+    "matchGames": "{n, plural, one {# partie} other {# parties}}",
+    "map": "Carte"
   },
   "Seo": {
     "home": {
@@ -1083,6 +1094,54 @@
     "mine": {
       "title": "Mes parties",
       "description": "Tes parties Age of Empires IV analysées par 1DIFF."
+    }
+  },
+  "Aoe4Maps": {
+    "title": "Cartes",
+    "intro": "Comment chaque carte du classé est construite, et ce qu'elle récompense. Les cartes changent à chaque partie : les fiches décrivent leurs règles, pas l'emplacement exact des mines.",
+    "mode": "Mode",
+    "share": "{value} des parties",
+    "median": "durée médiane {value}",
+    "bestCiv": "meilleure civ : {civ}",
+    "analysed": "{games} parties analysées par aoe4world, patch {patch}. Clique sur une carte pour ouvrir sa fiche.",
+    "loading": "Chargement des cartes…",
+    "notEnough": "Pas assez de parties sur cette carte.",
+    "winMost": "Les civilisations qui y gagnent le plus",
+    "loseMost": "Celles qui y souffrent le plus",
+    "tierList": "Tier list complète sur {map}",
+    "detailLoading": "Chargement…",
+    "kind": "{kind, select, land {Terre} hybrid {Terre et eau} other {Eau}}",
+    "openness": "{value, select, open {Ouverte} mixed {Semi-ouverte} other {Fermée}}",
+    "walls": "{value, select, easy {Facile à murer} medium {Se mure en partie} other {Dure à murer}}",
+    "goldExposure": "{value, select, safe {Or à l'abri} mixed {Or en partie exposé} other {Or exposé}}",
+    "level": "{what, select, gold {Or} food {Nourriture} other {Bois}} : {value, select, low {rare} normal {normal} other {abondant}}",
+    "sites": "Sites sacrés : {value}",
+    "trade": "Relais : {value}",
+    "layout": "Comment elle est faite",
+    "resources": "Or et pierre",
+    "tips": "Conseils",
+    "team": "En équipe",
+    "favours": "Elle récompense",
+    "hinders": "Plus dur ici",
+    "plan": "{plan, select, rush {Rush} pressure {Pression au Féodal} fastCastle {Château rapide} other {Boom}}",
+    "partial": "Carte peu documentée : fiche plus courte.",
+    "source": "Source : wiki Age of Empires (CC BY-SA), règles de génération de la carte. Lecture stratégique : 1DIFF.",
+    "noSheet": "Pas encore de fiche pour cette carte.",
+    "inGame": "La carte : {map}",
+    "openSheet": "Voir la fiche de la carte",
+    "notes": {
+      "aggroFits": "{civs} : la carte récompense l'agression, frappez tôt.",
+      "rushHard": "{civs} : rush difficile ici, la carte se mure et les chemins sont longs. Visez plutôt une pression au Féodal.",
+      "boomFits": "{civs} : la carte protège l'économie, boom ou Château rapide en sécurité.",
+      "boomRisky": "{civs} : boom risqué ici, sécurisez l'or et gardez une armée.",
+      "cavOpen": "{civs} : carte ouverte, la cavalerie peut raider partout.",
+      "noTrade": "{civs} : aucun relais commercial ici, l'or viendra des mines et des reliques.",
+      "water": "Il y a de l'eau : un port tôt donne de la nourriture et le contrôle de la mer.",
+      "goldExposed": "L'or au-delà de la 1re mine est exposé : tour ou palissade avant de le prendre.",
+      "goldSafe": "L'or est proche et à l'abri : l'économie est plus sûre qu'ailleurs.",
+      "lowGold": "Peu d'or : commerce, reliques et sites sacrés comptent double.",
+      "highGold": "Beaucoup d'or : les unités chères (chevaliers, hommes d'armes) sont jouables longtemps.",
+      "lowWood": "Peu de bois : placez bien les camps et gardez le bois pour l'essentiel."
     }
   }
 }

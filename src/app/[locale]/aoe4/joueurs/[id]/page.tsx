@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { FollowButtons } from "@/games/aoe4/components/follow-buttons";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { ProfileLivePlan } from "@/games/aoe4/live/profile-live-plan";
 import { ExternalLink } from "lucide-react";
 import { Aoe4WorldError, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { digestOrNull } from "@/games/aoe4/aoe4world/digest-cache";
@@ -140,6 +141,8 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
           </div>
         </div>
       </header>
+
+      <ProfileLivePlan id={id} lang={lang === "en" ? "en" : "fr"} />
 
       <Suspense fallback={null}>
         <OwnAccounts id={id} />

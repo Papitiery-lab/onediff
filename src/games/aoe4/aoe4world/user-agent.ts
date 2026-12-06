@@ -6,6 +6,6 @@
 export const AOE4WORLD_CONTACT = "Discord Papitiery";
 
 export const AOE4WORLD_USER_AGENT =
-  process.env.AOE4WORLD_USER_AGENT ?? `1DIFF/0.1 (+https://replay-lab-phi.vercel.app; contact: ${AOE4WORLD_CONTACT}; github.com/Papitiery-lab/replay-lab)`;
+  process.env.AOE4WORLD_USER_AGENT ?? `1DIFF/0.1 (+https://onediff.app; contact: ${AOE4WORLD_CONTACT}; github.com/Papitiery-lab/replay-lab)`;
 
 export const AOE4WORLD_HEADERS = { "User-Agent": AOE4WORLD_USER_AGENT, Accept: "application/json" } as const;

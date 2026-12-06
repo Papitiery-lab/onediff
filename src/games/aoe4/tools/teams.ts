@@ -9,9 +9,12 @@
 // - Game plans: rules written from the knowledge base (build archetypes, civ styles, counters).
 // Pure functions; the page passes the data in.
 
-export type TeamMode = "rm_2v2" | "rm_3v3" | "rm_4v4";
-export const TEAM_MODES: TeamMode[] = ["rm_2v2", "rm_3v3", "rm_4v4"];
+export type TeamMode = "rm_1v1" | "rm_2v2" | "rm_3v3" | "rm_4v4";
+export const TEAM_MODES: TeamMode[] = ["rm_1v1", "rm_2v2", "rm_3v3", "rm_4v4"];
 export const teamSize = (mode: TeamMode) => Number(mode[3]);
+/** aoe4world leaderboard of a mode's civ stats (1v1 stats live under rm_solo). */
+export const statsLeaderboard = (mode: TeamMode) => (mode === "rm_1v1" ? "rm_solo" : mode);
+export const EMPTY_SAMPLE: SampleMode = { games: 0, rating: 0, civs: {}, pairs: {}, vs: {} };
 
 export type SampleMode = {
   games: number;
@@ -23,7 +26,7 @@ export type SampleMode = {
   /** Opposite teams, key "a>b": result of a's team. */
   vs: Record<string, [number, number]>;
 };
-export type TeamSample = { generatedAt: string; since: string; players: number; modes: Record<TeamMode, SampleMode> };
+export type TeamSample = { generatedAt: string; since: string; players: number; modes: Record<Exclude<TeamMode, "rm_1v1">, SampleMode> };
 
 /** Early plan most played by the civ in team games (aoe4-build-archetypes, civsTypical). */
 export type Tempo = "rush" | "pressure" | "fastCastle" | "boom";
@@ -60,6 +63,67 @@ export const CIV_PROFILES: Record<string, Profile> = {
 };
 export const TEAM_CIVS = Object.keys(CIV_PROFILES);
 
+/**
+ * Plans each civ plays well, best first (civsTypical of aoe4-build-archetypes.json: dark age rush,
+ * Feudal all-in or pressure, fast Castle, 2 TC boom). The first one is its usual plan.
+ */
+export const CIV_PLANS: Record<string, Tempo[]> = {
+  abbasid_dynasty: ["boom", "fastCastle"],
+  ayyubids: ["fastCastle", "pressure"],
+  byzantines: ["fastCastle", "rush"],
+  chinese: ["pressure", "boom"],
+  delhi_sultanate: ["fastCastle", "pressure"],
+  order_of_the_dragon: ["pressure", "fastCastle"],
+  english: ["pressure", "boom"],
+  french: ["pressure", "boom"],
+  golden_horde: ["rush", "pressure"],
+  house_of_lancaster: ["boom", "pressure"],
+  holy_roman_empire: ["fastCastle", "pressure"],
+  japanese: ["fastCastle", "rush"],
+  jeanne_darc: ["pressure", "boom"],
+  jin_dynasty: ["rush", "pressure"],
+  knights_templar: ["boom", "pressure"],
+  macedonian_dynasty: ["pressure", "fastCastle"],
+  malians: ["boom", "pressure"],
+  mongols: ["rush", "pressure"],
+  ottomans: ["boom", "pressure"],
+  rus: ["boom", "fastCastle"],
+  scots: ["pressure", "boom"],
+  sengoku_daimyo: ["boom", "rush"],
+  tughlaq_dynasty: ["fastCastle", "pressure"],
+  vikings: ["pressure", "boom"],
+  zhu_xis_legacy: ["fastCastle", "pressure"],
+};
+
+/** Usual army of each civ in Feudal (2) and Castle (3): data.aoe4world unit ids, main unit first. */
+export const CIV_ARMY: Record<string, Record<2 | 3, string[]>> = {
+  abbasid_dynasty: { 2: ["spearman", "archer", "horseman"], 3: ["camel_archer", "crossbowman", "ghulam"] },
+  ayyubids: { 2: ["desert_raider", "archer", "spearman"], 3: ["desert_raider", "camel_lancer", "crossbowman"] },
+  byzantines: { 2: ["limitanei", "archer", "horseman"], 3: ["cataphract", "limitanei", "crossbowman"] },
+  chinese: { 2: ["zhuge_nu", "spearman", "horseman"], 3: ["zhuge_nu", "fire_lancer", "crossbowman"] },
+  delhi_sultanate: { 2: ["archer", "spearman", "ghazi_raider"], 3: ["war_elephant", "tower_elephant", "man_at_arms"] },
+  order_of_the_dragon: { 2: ["gilded_man_at_arms", "gilded_archer", "gilded_spearman"], 3: ["gilded_knight", "gilded_crossbowman", "gilded_landsknecht"] },
+  english: { 2: ["longbowman", "man_at_arms", "spearman"], 3: ["longbowman", "man_at_arms", "knight"] },
+  french: { 2: ["royal_knight", "archer", "spearman"], 3: ["royal_knight", "arbaletrier", "archer"] },
+  golden_horde: { 2: ["keshik", "horseman", "archer"], 3: ["keshik", "kipchak_archer", "torguud"] },
+  house_of_lancaster: { 2: ["yeoman", "hobelar", "spearman"], 3: ["yeoman", "demilancer", "earls_guard"] },
+  holy_roman_empire: { 2: ["man_at_arms", "spearman", "archer"], 3: ["man_at_arms", "crossbowman", "knight"] },
+  japanese: { 2: ["samurai", "yumi_ashigaru", "onna_bugeisha"], 3: ["samurai", "onna_musha", "yumi_ashigaru"] },
+  jeanne_darc: { 2: ["royal_knight", "archer", "spearman"], 3: ["royal_knight", "arbaletrier", "man_at_arms"] },
+  jin_dynasty: { 2: ["iron_pagoda", "mohe_tribesman", "spearman"], 3: ["iron_pagoda", "mohe_tribesman", "crossbowman"] },
+  knights_templar: { 2: ["chevalier_confrere", "serjeant", "archer"], 3: ["hospitaller_knight", "genoese_crossbowman", "serjeant"] },
+  macedonian_dynasty: { 2: ["varangian_guard", "horseman", "bogmadr"], 3: ["varangian_guard", "riddari", "crossbowman"] },
+  malians: { 2: ["musofadi_warrior", "javelin_thrower", "sofa"], 3: ["sofa", "donso", "javelin_thrower"] },
+  mongols: { 2: ["mangudai", "horseman", "keshik"], 3: ["mangudai", "keshik", "khans_hunter"] },
+  ottomans: { 2: ["sipahi", "archer", "spearman"], 3: ["janissary", "sipahi", "crossbowman"] },
+  rus: { 2: ["knight", "archer", "horseman"], 3: ["horse_archer", "knight", "crossbowman"] },
+  scots: { 2: ["highland_archer", "man_at_arms", "pikeman"], 3: ["gallowglass", "highland_archer", "crossbowman"] },
+  sengoku_daimyo: { 2: ["yumi_ashigaru", "naginata_samurai", "yari_cavalry"], 3: ["tanegashima_ashigaru", "kanabo_samurai", "mounted_samurai"] },
+  tughlaq_dynasty: { 2: ["raider_elephant", "archer", "spearman"], 3: ["war_elephant", "crossbowman", "man_at_arms"] },
+  vikings: { 2: ["bondi", "berserker", "archer"], 3: ["bondi", "hirdman", "berserker"] },
+  zhu_xis_legacy: { 2: ["palace_guard", "zhuge_nu", "spearman"], 3: ["palace_guard", "zhuge_nu", "crossbowman"] },
+};
+
 /** Reference timings in seconds (aoe4-build-archetypes.json). */
 export const TIMINGS: Record<Tempo, { key: "army" | "feudal" | "castle" | "secondTc"; from: number; to: number }[]> = {
   rush: [{ key: "army", from: 60, to: 180 }, { key: "feudal", from: 300, to: 420 }],
@@ -84,11 +148,16 @@ export type TeamModel = {
   synergy: (a: string, b: string) => { value: number; games: number; winRate: number | null };
   /** Extra log-odds for a's team when b is in front of it. */
   versus: (a: string, b: string) => { value: number; games: number };
+  /** 1v1 only: a's win rate (0..1) against b, from aoe4world matchups, pulled toward the civs' strength. */
+  matchup: (a: string, b: string) => { chance: number; games: number } | null;
   sample: SampleMode;
 };
 
+/** aoe4world 1v1 matchups: "a>b" → [win rate in %, games]. */
+export type Matchups = Record<string, [number, number]>;
+
 /** `winRates`: aoe4world win rate in % per civ for the mode; civs missing from it fall back to the sample. */
-export function teamModel(sample: SampleMode, winRates: Record<string, number>): TeamModel {
+export function teamModel(sample: SampleMode, winRates: Record<string, number>, matchups: Matchups = {}): TeamModel {
   const sampleLogit = (c: string) => {
     const [w, n] = sample.civs[c] ?? [0, 0];
     return logit((w + PRIOR / 2) / (n + PRIOR));
@@ -110,6 +179,13 @@ export function teamModel(sample: SampleMode, winRates: Record<string, number>):
       if (!obs) return { value: 0, games: 0 };
       return { value: residual(obs, sampleLogit(a) - sampleLogit(b)), games: obs[1] };
     },
+    matchup(a, b) {
+      const obs = matchups[`${a}>${b}`];
+      if (!obs) return null;
+      const [rate, n] = obs;
+      const prior = sigmoid(strength(a) - strength(b));
+      return { chance: (rate / 100 * n + PRIOR * prior) / (n + PRIOR), games: n };
+    },
     sample,
   };
 }
@@ -128,6 +204,10 @@ export function teamScore(model: TeamModel, civs: string[]): number {
 
 /** Chance that `ours` beats `theirs` (0..1). Without an enemy, against an average team. */
 export function winChance(model: TeamModel, ours: string[], theirs: string[] = []): number {
+  if (ours.length === 1 && theirs.length === 1) {
+    const m = model.matchup(ours[0], theirs[0]);
+    if (m) return m.chance;
+  }
   let x = teamScore(model, ours) - (theirs.length ? teamScore(model, theirs) : 0);
   if (theirs.length) x += mean(ours.flatMap((a) => theirs.map((b) => model.versus(a, b).value)));
   return sigmoid(x);
@@ -147,7 +227,10 @@ export function bestTeams(
   const walk = (start: number, picked: string[]) => {
     if (picked.length === free) {
       const team = [...fixed, ...picked];
-      const games = pairsOf(team).reduce((s, [a, b]) => s + model.synergy(a, b).games, 0);
+      const games =
+        team.length === 1 && theirs.length === 1
+          ? (model.matchup(team[0], theirs[0])?.games ?? 0)
+          : pairsOf(team).reduce((s, [a, b]) => s + model.synergy(a, b).games, 0);
       out.push({ civs: team, chance: winChance(model, team, theirs), games });
       return;
     }
@@ -161,9 +244,21 @@ export type Role = Tempo;
 export type Position = "flank" | "pocket";
 /** A line of the plan: a message key and its values (arrays of strings are civ ids, to be listed). */
 export type Line = { key: string; values?: Record<string, string | number | string[]> };
-export type PlayerPlan = { civ: string; role: Role; position: Position | null; timings: (typeof TIMINGS)[Tempo]; army: Army[] };
+/** Units to build in an age, best first. With an enemy team: the best counters to their usual army. */
+export type AgeArmy = { age: 2 | 3; units: string[] };
+export type PlayerPlan = {
+  civ: string;
+  role: Role;
+  /** The civ's usual plan, when the plan changed because of the other team. */
+  usual: Role | null;
+  position: Position | null;
+  timings: (typeof TIMINGS)[Tempo];
+  armies: AgeArmy[];
+};
 export type TeamPlan = {
   players: PlayerPlan[];
+  /** The other team's usual plans and armies, to know what is coming. */
+  enemies: PlayerPlan[];
   /** Team notes: tempo, gaps, trade, best pair. */
   team: Line[];
   /** Against the enemy team: their threats, and who answers them. */
@@ -171,9 +266,16 @@ export type TeamPlan = {
   chance: number;
 };
 
+/**
+ * Best units of `civ` in `age` against an enemy army (unit id → weight), best first.
+ * Given by the page from counterUnits() (data/counters.ts) so this file stays free of the unit data.
+ */
+export type CounterPicker = (civ: string, age: 2 | 3, enemy: Record<string, number>) => string[];
+
 const profile = (c: string): Profile => CIV_PROFILES[c] ?? { tempo: "boom", spike: 3, army: ["inf", "archer"], trade: false };
+const plansOf = (c: string): Tempo[] => CIV_PLANS[c] ?? [profile(c).tempo];
+const EARLY_ROLES = new Set<Role>(["rush", "pressure"]);
 const POCKET_SCORE: Record<Tempo, number> = { boom: 2, fastCastle: 1.5, pressure: 0, rush: -1 };
-const EARLY: Record<Tempo, number> = { rush: 3, pressure: 2, fastCastle: 0, boom: 1 };
 /** What beats each kind of army, and the army kind of ours that does it best. */
 const ANSWER: Record<Army, { counter: string; by: Army[] }> = {
   cav: { counter: "spears", by: ["inf", "elephant"] },
@@ -184,16 +286,48 @@ const ANSWER: Record<Army, { counter: string; by: Army[] }> = {
   monk: { counter: "lightCav", by: ["cav"] },
 };
 
-/** Roles: each civ keeps its usual plan, but a team of boomers gets one player who protects them early. */
-function roles(civs: string[]): Role[] {
-  const out: Role[] = civs.map((c) => profile(c).tempo);
-  if (civs.length >= 2 && !out.some((r) => r === "rush" || r === "pressure")) {
-    let best = 0;
-    civs.forEach((c, i) => {
-      const score = (p: Profile) => (p.spike === 2 ? 2 : 0) + (p.army.includes("cav") ? 1 : 0) + EARLY[p.tempo];
-      if (score(profile(c)) > score(profile(civs[best]))) best = i;
-    });
-    out[best] = "pressure";
+/** Share of the enemy civs whose usual plan hits early (rush or Feudal pressure). */
+const aggression = (theirs: string[]) => (theirs.length ? theirs.filter((c) => EARLY_ROLES.has(plansOf(c)[0])).length / theirs.length : 0.5);
+
+/**
+ * Plan of each player: their civ's plans, scored against the enemy (greedy plans suffer against
+ * aggressive civs, early plans punish greedy ones), then balanced inside the team (one player
+ * protects a team of boomers; a team of 3+ keeps one boomer, in the pocket).
+ */
+/** What a map rewards and makes harder (maps/maps.ts favours and hinders). */
+export type MapPlans = { favours: Tempo[]; hinders: Tempo[] };
+
+function roles(ours: string[], theirs: string[], map?: MapPlans): Role[] {
+  const aggr = aggression(theirs);
+  const known = theirs.length > 0;
+  const score = (plan: Tempo, rank: number) => {
+    let s = rank === 0 ? 1 : 0.7;
+    if (map?.favours.includes(plan)) s += 0.25;
+    if (map?.hinders.includes(plan)) s -= 0.35;
+    if (!known) return s;
+    // A 2nd TC is the most exposed to early hits; a fast Castle gets its defences sooner.
+    if (plan === "boom") s -= 0.7 * aggr;
+    if (plan === "fastCastle") s -= 0.3 * aggr;
+    if (plan === "rush" || plan === "pressure") s += 0.5 * (1 - aggr);
+    if (plan === "pressure") s += 0.2 * aggr;
+    return s;
+  };
+  const best = (c: string, filter: (r: Role) => boolean = () => true) => {
+    const opts = plansOf(c).map((p, i) => ({ p, s: score(p, i) })).filter((o) => filter(o.p));
+    return opts.sort((a, b) => b.s - a.s)[0];
+  };
+  const out = ours.map((c) => best(c)!.p);
+  if (ours.length >= 2 && !out.some((r) => EARLY_ROLES.has(r))) {
+    // Nobody hits early: the civ with the best early option protects the others.
+    const early = ours.map((c, i) => ({ i, o: best(c, (r) => EARLY_ROLES.has(r)) })).filter((x) => x.o);
+    const pick = early.sort((a, b) => b.o!.s - a.o!.s)[0];
+    out[pick ? pick.i : 0] = pick ? pick.o!.p : "pressure";
+  }
+  if (ours.length >= 3 && out.every((r) => EARLY_ROLES.has(r))) {
+    // Everybody hits early: the civ with the best greedy option booms behind them.
+    const greedy = ours.map((c, i) => ({ i, o: best(c, (r) => !EARLY_ROLES.has(r)) })).filter((x) => x.o);
+    const pick = greedy.sort((a, b) => b.o!.s - a.o!.s)[0];
+    if (pick) out[pick.i] = pick.o!.p;
   }
   return out;
 }
@@ -210,10 +344,41 @@ function positions(civs: string[], rs: Role[]): (Position | null)[] {
   return out;
 }
 
-export function teamPlan(model: TeamModel, ours: string[], theirs: string[] = []): TeamPlan {
-  const rs = roles(ours);
+/** The usual army of the enemy team in an age: main unit counts twice. */
+function enemyArmy(theirs: string[], age: 2 | 3): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const c of theirs) (CIV_ARMY[c]?.[age] ?? []).forEach((u, i) => (out[u] = (out[u] ?? 0) + (i === 0 ? 2 : 1)));
+  return out;
+}
+
+const AGES = [2, 3] as const;
+
+function armiesOf(civ: string, theirs: string[], pick?: CounterPicker): AgeArmy[] {
+  return AGES.map((age) => {
+    const counters = theirs.length && pick ? pick(civ, age, enemyArmy(theirs, age)).slice(0, 3) : [];
+    return { age, units: counters.length ? counters : (CIV_ARMY[civ]?.[age] ?? []) };
+  });
+}
+
+export function teamPlan(model: TeamModel, ours: string[], theirs: string[] = [], pick?: CounterPicker, map?: MapPlans): TeamPlan {
+  const rs = roles(ours, theirs, map);
   const pos = positions(ours, rs);
-  const players: PlayerPlan[] = ours.map((civ, i) => ({ civ, role: rs[i], position: pos[i], timings: TIMINGS[rs[i]], army: profile(civ).army }));
+  const players: PlayerPlan[] = ours.map((civ, i) => ({
+    civ,
+    role: rs[i],
+    usual: rs[i] !== plansOf(civ)[0] ? plansOf(civ)[0] : null,
+    position: pos[i],
+    timings: TIMINGS[rs[i]],
+    armies: armiesOf(civ, theirs, pick),
+  }));
+  const enemies: PlayerPlan[] = theirs.map((civ) => ({
+    civ,
+    role: plansOf(civ)[0],
+    usual: null,
+    position: null,
+    timings: TIMINGS[plansOf(civ)[0]],
+    armies: AGES.map((age) => ({ age, units: CIV_ARMY[civ]?.[age] ?? [] })),
+  }));
 
   const team: Line[] = [];
   const spike = (civs: string[]) => Math.round(civs.reduce((s, c) => s + profile(c).spike, 0) / civs.length) as 2 | 3 | 4;
@@ -221,9 +386,11 @@ export function teamPlan(model: TeamModel, ours: string[], theirs: string[] = []
   team.push({ key: "spike", values: { age: ourSpike } });
 
   const armies = new Set(ours.flatMap((c) => profile(c).army));
-  if (!armies.has("archer") && !armies.has("gun")) team.push({ key: "noRanged" });
-  if (!armies.has("cav")) team.push({ key: "noCav" });
-  if (!armies.has("inf") && !armies.has("elephant")) team.push({ key: "noFront" });
+  if (ours.length >= 2) {
+    if (!armies.has("archer") && !armies.has("gun")) team.push({ key: "noRanged" });
+    if (!armies.has("cav")) team.push({ key: "noCav" });
+    if (!armies.has("inf") && !armies.has("elephant")) team.push({ key: "noFront" });
+  }
   const traders = ours.filter((c) => profile(c).trade);
   if (ours.length >= 3 && traders.length) team.push({ key: "trade", values: { civs: [traders.find((c) => pos[ours.indexOf(c)] === "pocket") ?? traders[0]] } });
   else if (ours.length >= 3) team.push({ key: "noTrade" });
@@ -238,23 +405,25 @@ export function teamPlan(model: TeamModel, ours: string[], theirs: string[] = []
 
   const enemy: Line[] = [];
   if (theirs.length) {
-    const rushers = theirs.filter((c) => profile(c).tempo === "rush");
+    const rushers = theirs.filter((c) => plansOf(c)[0] === "rush");
     if (rushers.length) enemy.push({ key: "rush", values: { civs: rushers } });
-    const pressers = theirs.filter((c) => profile(c).tempo === "pressure");
+    const pressers = theirs.filter((c) => plansOf(c)[0] === "pressure");
     if (pressers.length) enemy.push({ key: "pressure", values: { civs: pressers } });
+    const greedy = theirs.filter((c) => !EARLY_ROLES.has(plansOf(c)[0]));
+    if (greedy.length === theirs.length) enemy.push({ key: "greedy", values: { civs: greedy } });
     const theirSpike = spike(theirs);
     enemy.push({ key: ourSpike < theirSpike ? "hitEarly" : ourSpike > theirSpike ? "holdEarly" : "sameSpike", values: { age: theirSpike } });
 
     const counts = new Map<Army, number>();
     for (const c of theirs) for (const a of profile(c).army) counts.set(a, (counts.get(a) ?? 0) + 1);
-    const main = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2);
+    const main = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, ours.length === 1 ? 1 : 2);
     for (const [army] of main) {
       const { counter, by } = ANSWER[army];
       const who = ours.filter((c) => profile(c).army.some((a) => by.includes(a)));
       enemy.push({ key: "answer", values: { army, counter, civs: who.length ? who : ours } });
     }
-    if (theirs.some((c) => profile(c).trade) && armies.has("cav")) enemy.push({ key: "raidTrade", values: { civs: ours.filter((c) => profile(c).army.includes("cav")) } });
+    if (ours.length >= 2 && theirs.some((c) => profile(c).trade) && armies.has("cav")) enemy.push({ key: "raidTrade", values: { civs: ours.filter((c) => profile(c).army.includes("cav")) } });
   }
 
-  return { players, team, enemy, chance: winChance(model, ours, theirs) };
+  return { players, enemies, team, enemy, chance: winChance(model, ours, theirs) };
 }

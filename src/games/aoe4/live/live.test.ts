@@ -93,8 +93,13 @@ describe("teamPlanHref", () => {
       "/aoe4/outils/compositions?mode=rm_2v2&n1=french&n2=rus&e1=mongols&e2=english",
     );
   });
-  it("skips 1v1 and incomplete teams", () => {
-    expect(teamPlanHref({ game: game("rm_1v1"), allies: [p("french")], opponents: [[p("mongols")]] })).toBeNull();
+  it("passes the map along", () => {
+    expect(teamPlanHref({ game: { kind: "rm_1v1", map: "Dry Arabia" } as never, allies: [p("french")], opponents: [[p("mongols")]] })).toBe(
+      "/aoe4/outils/compositions?mode=rm_1v1&n1=french&e1=mongols&carte=Dry+Arabia",
+    );
+  });
+  it("works in 1v1 and skips incomplete teams", () => {
+    expect(teamPlanHref({ game: game("rm_1v1"), allies: [p("french")], opponents: [[p("mongols")]] })).toBe("/aoe4/outils/compositions?mode=rm_1v1&n1=french&e1=mongols");
     expect(teamPlanHref({ game: game("rm_3v3"), allies: [p("french")], opponents: [[p("mongols")]] })).toBeNull();
   });
 });

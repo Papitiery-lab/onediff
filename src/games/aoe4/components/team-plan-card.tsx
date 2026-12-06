@@ -1,0 +1,178 @@
+import { ArrowRight } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import type { PlanView, PlayerView } from "@/games/aoe4/tools/plan-view";
+import { cn } from "@/lib/utils";
+
+// Game plan card, shared by the composition tool, the live game page and the player profile.
+// Plain component (no hooks): the texts come ready from planView().
+
+const ROLE_TONE: Record<string, string> = {
+  rush: "bg-danger/15 text-danger",
+  pressure: "bg-brand/15 text-brand-text",
+  fastCastle: "bg-mustard/15 text-mustard",
+  boom: "bg-teal/15 text-teal",
+};
+
+function Flag({ src, className }: { src: string; className?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} alt="" width={36} height={24} className={cn("h-6 w-9 shrink-0 rounded object-cover", className)} />;
+}
+
+function Units({ units }: { units: PlayerView["armies"][number]["units"] }) {
+  return (
+    <ul className="flex flex-wrap gap-1.5">
+      {units.map((u) => (
+        <li key={u.key} className="flex items-center gap-1.5 rounded-md border border-border bg-background/40 py-0.5 pr-2 pl-0.5 text-xs">
+          {u.icon ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={u.icon} alt="" width={24} height={24} className="size-6 rounded" />
+          ) : (
+            <span className="size-6" />
+          )}
+          {u.name}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function PlayerCard({ p, armyLabel, me, enemy }: { p: PlayerView; armyLabel: string; me?: boolean; enemy?: boolean }) {
+  return (
+    <li
+      className={cn(
+        "space-y-3 rounded-xl border bg-card/60 p-4",
+        me ? "border-info shadow-[0_0_0_1px_var(--info)]" : "border-border",
+        enemy && "border-t-4 border-t-info/60",
+      )}
+    >
+      <div className="flex items-center gap-3">
+        <Flag src={p.flag} className="h-8 w-12" />
+        <div className="min-w-0">
+          <p className="truncate font-semibold">{p.name}</p>
+          <p className="flex flex-wrap gap-1.5 pt-1 text-xs">
+            <span className={cn("rounded-md px-2 py-0.5 font-medium", ROLE_TONE[p.role])}>{p.roleText}</span>
+            {p.position && <span className="rounded-md bg-muted px-2 py-0.5 text-muted-foreground">{p.position}</span>}
+          </p>
+        </div>
+      </div>
+      {!enemy && <p className="text-sm">{p.tip}</p>}
+      {p.usual && <p className="text-xs text-muted-foreground">{p.usual}</p>}
+      <dl className="space-y-1 text-sm">
+        {p.timings.map((tm) => (
+          <div key={tm.label} className="flex justify-between gap-3">
+            <dt className="text-muted-foreground">{tm.label}</dt>
+            <dd className="font-mono tabular-nums">{tm.range}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="space-y-2">
+        <p className="text-xs font-medium text-muted-foreground">{armyLabel}</p>
+        {p.armies.map((a) => (
+          <div key={a.label} className="space-y-1">
+            <p className="text-xs text-muted-foreground">{a.label}</p>
+            <Units units={a.units} />
+          </div>
+        ))}
+      </div>
+    </li>
+  );
+}
+
+function Notes({ title, lines, tone }: { title: string; lines: string[]; tone: string }) {
+  if (!lines.length) return null;
+  return (
+    <div className={cn("space-y-2 rounded-xl border border-l-4 border-border bg-card/60 p-4", tone)}>
+      <h3 className="font-semibold">{title}</h3>
+      <ul className="space-y-1.5 text-sm">
+        {lines.map((l) => (
+          <li key={l}>{l}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+const grid = (n: number) => cn("grid gap-4", n > 1 && "sm:grid-cols-2", n >= 3 && "lg:grid-cols-3", n === 4 && "xl:grid-cols-4");
+
+/**
+ * `me`: index of the viewer's player, highlighted. `compact`: no enemy cards, with a link to the full plan
+ * (profile and live game).
+ */
+export function TeamPlanCard({ view, me, compact = false }: { view: PlanView; me?: number; compact?: boolean }) {
+  const { labels } = view;
+  return (
+    <section className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card/60 p-5 shadow-stack">
+        <div className="space-y-2">
+          <h2 className="text-2xl font-semibold tracking-tight">{labels.plan}</h2>
+          {view.enemies.length > 0 && (
+            <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+              {labels.theirs}
+              {view.enemies.map((e, i) => (
+                <Flag key={`${e.civ}-${i}`} src={e.flag} className="h-5 w-7" />
+              ))}
+            </p>
+          )}
+        </div>
+        <div className="flex items-center gap-5">
+          <p className="text-right">
+            <span className={cn("score block font-mono text-4xl font-bold tabular-nums", view.chance >= 0.5 ? "text-teal" : "text-danger")}>{view.chanceText}</span>
+            <span className="text-xs text-muted-foreground">{labels.chance}</span>
+          </p>
+          {compact && (
+            <Link href={view.href} className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand px-4 text-sm font-medium text-on-brand btn-press">
+              {labels.open}
+              <ArrowRight className="size-4" />
+            </Link>
+          )}
+        </div>
+      </div>
+
+      <ul className={grid(view.players.length)}>
+        {view.players.map((p, i) => (
+          <PlayerCard key={`${p.civ}-${i}`} p={p} armyLabel={labels.army} me={me === i} />
+        ))}
+      </ul>
+
+      <div className={cn("grid gap-4", view.enemy.length > 0 && view.team.length > 0 && "md:grid-cols-2")}>
+        <Notes title={labels.teamNotes} lines={view.team} tone="border-l-brand" />
+        <Notes title={labels.enemyNotes} lines={view.enemy} tone="border-l-info" />
+      </div>
+
+      {view.map && (
+        <div className="space-y-3 rounded-xl border border-l-4 border-border border-l-info bg-card/60 p-4">
+          <h3 className="font-semibold">{view.map.name}</h3>
+          <p className="flex flex-wrap gap-1.5">
+            {view.map.tags.map((tag) => (
+              <span key={tag} className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+                {tag}
+              </span>
+            ))}
+          </p>
+          {!compact && <p className="text-sm text-muted-foreground">{view.map.layout}</p>}
+          {view.map.notes.length > 0 && (
+            <ul className="list-disc space-y-1 pl-5 text-sm">
+              {view.map.notes.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          )}
+          <Link href={view.map.href} className="inline-block text-sm font-medium text-info-text hover:underline">
+            {view.map.open} →
+          </Link>
+        </div>
+      )}
+
+      {!compact && view.enemies.length > 0 && (
+        <div className="space-y-3">
+          <h3 className="text-lg font-semibold">{labels.theirs}</h3>
+          <ul className={grid(view.enemies.length)}>
+            {view.enemies.map((p, i) => (
+              <PlayerCard key={`${p.civ}-${i}`} p={p} armyLabel={labels.theirArmy} enemy />
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  );
+}
