@@ -4,7 +4,7 @@ import { parseTournamentPage, type TournamentPage } from "./tournament";
 import { parseTournaments, splitTournaments } from "./tournaments";
 
 // Liquipedia API terms: a User-Agent naming the site, gzip, at most one parse request every 30 s, cached results.
-const USER_AGENT = "1DIFF/0.1 (https://replay-lab-phi.vercel.app; github.com/Papitiery-lab/replay-lab)";
+const USER_AGENT = "1DIFF/0.1 (https://onediff.app; github.com/Papitiery-lab/replay-lab)";
 
 async function parsePage(wiki: string, page: string): Promise<string> {
   const q = new URLSearchParams({ action: "parse", page, redirects: "1", prop: "text", format: "json", formatversion: "2", disablelimitreport: "1" });

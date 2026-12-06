@@ -789,6 +789,64 @@
       "theirs": "opponents",
       "none": "No walls, towers or keeps in this game.",
       "note": "Pieces built (one wall segment counts as one) and time of the first. Towers: outposts and towers; keeps: keeps and fortresses."
+    },
+    "bench": {
+      "title": "Your benchmarks at your rank",
+      "who": "{hasRank, select, yes {{civ} players in {rank}} other {{civ} players, all ranks}}",
+      "mode": {
+        "rm_solo": "Ranked 1v1",
+        "rm_2v2": "Ranked 2v2",
+        "rm_3v3": "Ranked 3v3",
+        "rm_4v4": "Ranked 4v4"
+      },
+      "landmark": "same landmark: {name}",
+      "agesTitle": "Your age-ups against their average",
+      "age": {
+        "feudal": "Feudal",
+        "castle": "Castle",
+        "imperial": "Imperial"
+      },
+      "youVsAverage": "you {mine} · average {average}",
+      "onPar": "right on average",
+      "earlier": "{gap} earlier",
+      "toGain": "{gap} to gain",
+      "timingTitle": "The timing that wins",
+      "timingBest": "up at {mine}, you're in the band that wins the most at your rank ({rate}% wins). Keep that pace!",
+      "timingGoal": "at your rank, players who go up between {range} win {rate}% of their games. {known, select, yes {Around your time ({mine}), it's {mineRate}%.} other {Your time ({mine}) is outside the usual bands.}}",
+      "barBest": "Best band:",
+      "barMine": "Your timing:",
+      "barOverall": "All players:",
+      "timingNote": "Green dot: the best band. Orange ring: yours. Line: the average of all players.",
+      "matchupTitle": "{civ} against these civilizations, at your rank",
+      "matchupHard": "A matchup under 50% isn't a sentence: that's where a good game plan makes the difference.",
+      "matchupFine": "Matchups that lean your way: make the most of them.",
+      "source": "Ranked games of the current patch ({games, number} reference games). Data: aoe4world.com."
+    },
+    "pro": {
+      "title": "What a top player does with your civ",
+      "intro": "{pro} ({rating}), {result, select, win {a win} other {a loss}} as {civ}{same, select, yes { against {opponent}, your matchup} other { against {opponent}}}, this week in ranked 1v1.",
+      "open": "See their analysis",
+      "mark": "Mark",
+      "marks": {
+        "villagers5": "Villagers made by 5:00",
+        "villagers8": "Villagers made by 8:00",
+        "villagers10": "Villagers made by 10:00",
+        "feudal": "Feudal",
+        "firstArmy": "First military unit",
+        "secondTc": "2nd town center",
+        "castle": "Castle"
+      },
+      "focus": {
+        "villagers5": "Your #1 lever: early villager production ({mine} by 5:00, {pro} for them). A town center that never stops is the biggest gain there is.",
+        "villagers8": "Your #1 lever: keep the town center busy ({mine} villagers by 8:00, {pro} for them). Queue villagers while you handle the army.",
+        "villagers10": "Your #1 lever: your economy at 10:00 ({mine} villagers, {pro} for them). Think second town center, or producing without pauses.",
+        "feudal": "Your #1 lever: the Feudal age-up ({mine}, {pro} for them). Follow a precise build up to the landmark.",
+        "firstArmy": "Your #1 lever: your first army ({mine}, {pro} for them). Units out earlier give you the map.",
+        "secondTc": "Your #1 lever: the second town center ({mine}, {pro} for them). Earlier, it doubles your villager production.",
+        "castle": "Your #1 lever: the Castle age-up ({mine}, {pro} for them). A wider economy gets you there sooner."
+      },
+      "focusNone": "On these marks, you hold your own against a top player. Well done, keep it up!",
+      "note": "Game picked among the top 50 of the 1v1 ladder over 7 days, same civilization (and same matchup when possible). In green: the marks where you do as well or better. Data: aoe4world.com."
     }
   },
   "HeaderSearch": {

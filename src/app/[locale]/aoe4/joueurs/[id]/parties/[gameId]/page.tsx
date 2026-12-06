@@ -12,8 +12,21 @@ import { DefenseTable } from "@/games/aoe4/components/defense-table";
 import { ReadingList } from "@/games/aoe4/components/matchup-view";
 import { ArrowLeft, CircleAlert, CircleCheck, Info } from "lucide-react";
 import type { GamePlayer } from "@/games/aoe4/aoe4world/types";
-import { getAgeupStats, getGame, getGameSummaryFromAnyPlayer, type Aoe4WorldError } from "@/games/aoe4/aoe4world/client";
-import { compareAges, rankGroup, RANK_GROUP_LABEL, type AgeComparison, type RankGroup } from "@/games/aoe4/analysis/age-benchmark";
+import { getAgeupDistribution, getAgeupMatchups, getAgeupStats, getGame, getGameSummaryFromAnyPlayer, type Aoe4WorldError } from "@/games/aoe4/aoe4world/client";
+import {
+  ageupKind,
+  compareAges,
+  feudalLandmark,
+  matchupReadings,
+  rankGroup,
+  referenceRow,
+  timingReading,
+  type TimingReading,
+} from "@/games/aoe4/analysis/age-benchmark";
+import { compareToPro, pickProGame } from "@/games/aoe4/analysis/pro-reference";
+import { getTopLadder } from "@/games/aoe4/tools/top-games";
+import { ProReference, RankBenchmark, type RankBenchmarkData } from "@/games/aoe4/components/rank-benchmark";
+import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { civLabel, formatTime, modeLabel, winReasonLabel } from "@/games/aoe4/aoe4world/labels";
 import { analyzeGame, type Finding } from "@/games/aoe4/analysis/aoe4";
 import { analyzeWholeGame, buildSteps } from "@/games/aoe4/analysis/game";
@@ -148,7 +161,9 @@ async function Analysis({
   const teamOrder = report.teams.map((t) => t[0]?.team ?? 0);
   const teamNames = report.teams.map((_, i) => (i === 0 && report.me ? "Ton équipe" : `Équipe ${i + 1}`));
   const race = ageRace(summary);
-  const ageBench = await ageBenchmark(id, gameId, player.civilization, facts);
+  const myTeam = Number(player.team);
+  const opponentCivs = summary.players.filter((p) => Number(p.team) !== myTeam).map((p) => p.civilization);
+  const bench = await rankBenchmark(id, gameId, summary, player, facts);
   const face = report.teams.flat().map((r) => ({
     name: r.player.name,
     civ: civLabel(r.player.civilization),
@@ -309,9 +324,12 @@ async function Analysis({
                   </Card>
                 ))}
               </section>
-              {ageBench && <AgeBenchmarkView {...ageBench} civ={civLabel(player.civilization)} />}
             </div>
           </div>
+          {bench && <RankBenchmark data={bench} lang={lang} />}
+          <Suspense fallback={null}>
+            <ProReferenceSection viewerId={id} player={player} duration={summary.duration} opponentCivs={opponentCivs} lang={lang} />
+          </Suspense>
         </>
       )}
 
@@ -404,68 +422,82 @@ async function Analysis({
   );
 }
 
-/** Game details from the documented API, for players without the detailed analysis yet. */
 /**
- * The viewer's ages against the average of their civilization at their rank (ranked 1v1 on aoe4world).
+ * The viewer's game against the players of their civilization at their rank, in the same mode
+ * (aoe4world age-up statistics: three cached requests per civilization, mode and rank group).
  * The rank comes from the rating shown for this game; without one, every rank counts.
  * A bonus: null when aoe4world can't answer.
  */
-async function ageBenchmark(
+async function rankBenchmark(
   id: number,
   gameId: number,
-  civ: string,
+  summary: GameSummary,
+  player: SummaryPlayer,
   facts: { feudalAt: number | null; castleAt: number | null; imperialAt: number | null },
-) {
+): Promise<RankBenchmarkData | null> {
   if (facts.feudalAt === null) return null;
+  const civ = player.civilization;
+  const myTeam = Number(player.team);
+  const kind = ageupKind(summary.leaderboard, summary.players.filter((p) => Number(p.team) === myTeam).length);
   const game = await getGame(id, gameId).catch(() => null);
   const me = game?.teams.flat().map((t) => ("player" in t ? t.player : (t as unknown as GamePlayer))).find((p) => p.profile_id === id);
   const rank = rankGroup(me?.rating ?? me?.mmr);
-  const stats = await getAgeupStats(rank).catch(() => null);
-  const rows = compareAges(facts, stats?.find((s) => s.civ === civ));
-  return rows.length ? { rows, rank } : null;
+  const [stats, dist, matchups] = await Promise.all([
+    getAgeupStats(rank, kind).catch(() => null),
+    getAgeupDistribution(civ, rank, kind).catch(() => []),
+    getAgeupMatchups(civ, rank, kind).catch(() => []),
+  ]);
+  const landmark = stats ? feudalLandmark(player, stats.landmarks) : null;
+  const ref = stats ? referenceRow(stats, civ, landmark) : undefined;
+  const ages = compareAges(facts, ref);
+  // Feudal only: later ages are biased (a player who is winning reaches Castle sooner, and short games never do).
+  const timings = [timingReading(dist, "feudal", facts.feudalAt)].filter((r): r is TimingReading => r !== null);
+  const opponents = summary.players.filter((p) => Number(p.team) !== myTeam).map((p) => p.civilization);
+  const mu = matchupReadings(matchups, opponents);
+  if (!ages.length && !timings.length && !mu.length) return null;
+  return {
+    civ,
+    kind,
+    rank,
+    landmark: ref?.landmark && landmark && ref.landmark === landmark.pbgid ? landmark : null,
+    games: ref?.games ?? 0,
+    ages,
+    timings,
+    matchups: mu,
+  };
 }
 
-/** A gap in seconds, short: "11 s", "1 min 05". */
-function gapLabel(seconds: number): string {
-  return seconds < 60 ? `${seconds} s` : formatTime(seconds);
+/**
+ * A top player's game on the same civilization, set against the viewer's. Streams in after the
+ * rest of the page: the top of the ladder is already cached for the tools, and the chosen game's
+ * summary is one more cached request. Nothing shows when no top player played the civ this week.
+ */
+async function ProReferenceSection({
+  viewerId,
+  player,
+  duration,
+  opponentCivs,
+  lang,
+}: {
+  viewerId: number;
+  player: SummaryPlayer;
+  duration: number;
+  opponentCivs: string[];
+  lang: "fr" | "en";
+}) {
+  const ladder = await getTopLadder().catch(() => null);
+  if (!ladder) return null;
+  const pick = pickProGame(ladder.games, new Set(ladder.players.map((p) => p.profile_id)), player.civilization, opponentCivs, [viewerId]);
+  if (!pick) return null;
+  const proSummary = await getGameSummaryFromAnyPlayer(pick.pro.profile_id, pick.gameId).catch(() => null);
+  const proPlayer = proSummary?.players.find((p) => Number(p.profileId) === pick.pro.profile_id);
+  if (!proSummary || !proPlayer) return null;
+  const marks = compareToPro(player, proPlayer, duration, proSummary.duration);
+  if (marks.length < 3) return null;
+  return <ProReference data={{ ...pick, marks }} lang={lang} viewerName={player.name} />;
 }
 
-function AgeBenchmarkView({ rows, rank, civ }: { rows: AgeComparison[]; rank: RankGroup | null; civ: string }) {
-  return (
-    <Card size="sm">
-      <CardHeader>
-        <CardTitle className="text-sm">
-          Tes passages d&apos;âge face à la moyenne {civ}
-          {rank ? ` en ${RANK_GROUP_LABEL[rank]}` : ""}
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-2">
-        <ul className="divide-y divide-border text-sm">
-          {rows.map((r) => (
-            <li key={r.age} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2">
-              <span className="font-medium">{r.label}</span>
-              <span className="text-muted-foreground">
-                toi {formatTime(r.mine)} · moyenne {formatTime(r.average)}
-              </span>
-              <span className={r.diff <= 0 ? "text-success" : "text-brand-text"}>
-                {Math.abs(r.diff) < 5
-                  ? "dans la moyenne"
-                  : r.diff < 0
-                    ? `${gapLabel(-r.diff)} plus tôt`
-                    : `${gapLabel(r.diff)} à gagner`}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <p className="text-xs text-muted-foreground">
-          Moyenne des parties classées 1v1 du patch en cours{rank ? `, joueurs ${RANK_GROUP_LABEL[rank]}` : ""}. Données :
-          aoe4world.com.
-        </p>
-      </CardContent>
-    </Card>
-  );
-}
-
+/** Game details from the documented API, for players without the detailed analysis yet. */
 async function BasicGame({ id, gameId }: { id: number; gameId: number }) {
   let game;
   try {

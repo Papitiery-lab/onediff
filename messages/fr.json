@@ -789,6 +789,64 @@
       "theirs": "en face",
       "none": "Aucun mur, aucune tour, aucun donjon dans cette partie.",
       "note": "Nombre de pièces construites (un segment de mur compte pour un) et heure de la première. Tours : postes avancés et tours ; donjons : donjons et forteresses."
+    },
+    "bench": {
+      "title": "Tes repères à ton rang",
+      "who": "{hasRank, select, yes {Joueurs {civ} en {rank}} other {Joueurs {civ}, tous rangs}}",
+      "mode": {
+        "rm_solo": "1v1 classé",
+        "rm_2v2": "2v2 classé",
+        "rm_3v3": "3v3 classé",
+        "rm_4v4": "4v4 classé"
+      },
+      "landmark": "même monument : {name}",
+      "agesTitle": "Tes passages d'âge face à leur moyenne",
+      "age": {
+        "feudal": "Féodal",
+        "castle": "Château",
+        "imperial": "Impérial"
+      },
+      "youVsAverage": "toi {mine} · moyenne {average}",
+      "onPar": "dans la moyenne",
+      "earlier": "{gap} plus tôt",
+      "toGain": "{gap} à gagner",
+      "timingTitle": "Le bon timing pour gagner",
+      "timingBest": "passé à {mine}, tu es dans la fourchette qui gagne le plus à ton rang ({rate} % de victoires). Garde ce rythme !",
+      "timingGoal": "à ton rang, ceux qui passent entre {range} gagnent {rate} % de leurs parties. {known, select, yes {Vers ton temps ({mine}), c'est {mineRate} %.} other {Ton temps ({mine}) est hors des fourchettes courantes.}}",
+      "barBest": "Meilleure fourchette :",
+      "barMine": "Ton timing :",
+      "barOverall": "Tous les joueurs :",
+      "timingNote": "Point vert : la meilleure fourchette. Rond orange : la tienne. Trait : la moyenne de tous les joueurs.",
+      "matchupTitle": "{civ} face à ces civilisations, à ton rang",
+      "matchupHard": "Un matchup sous 50 % n'est pas une fatalité : c'est là qu'un bon plan de jeu fait la différence.",
+      "matchupFine": "Des matchups qui te sont plutôt favorables : à toi d'en profiter.",
+      "source": "Statistiques des parties classées du patch en cours ({games, number} parties de référence). Données : aoe4world.com."
+    },
+    "pro": {
+      "title": "Ce qu'un joueur du top fait avec ta civ",
+      "intro": "{pro} ({rating}), {result, select, win {victoire} other {défaite}} en {civ}{same, select, yes { contre {opponent}, le même matchup que toi} other { contre {opponent}}}, cette semaine en 1v1 classé.",
+      "open": "Voir son analyse",
+      "mark": "Repère",
+      "marks": {
+        "villagers5": "Villageois produits à 5:00",
+        "villagers8": "Villageois produits à 8:00",
+        "villagers10": "Villageois produits à 10:00",
+        "feudal": "Féodal",
+        "firstArmy": "Première unité militaire",
+        "secondTc": "2e centre-ville",
+        "castle": "Château"
+      },
+      "focus": {
+        "villagers5": "Ta piste n° 1 : la production de villageois du début ({mine} à 5:00 pour toi, {pro} pour le pro). Un centre-ville qui ne s'arrête jamais, c'est le plus gros gain possible.",
+        "villagers8": "Ta piste n° 1 : garder le centre-ville actif ({mine} villageois à 8:00 pour toi, {pro} pour le pro). Mets des villageois en file pendant que tu gères l'armée.",
+        "villagers10": "Ta piste n° 1 : ton économie à 10:00 ({mine} villageois pour toi, {pro} pour le pro). Pense au 2e centre-ville ou à produire sans pause.",
+        "feudal": "Ta piste n° 1 : le passage en Féodal ({mine} pour toi, {pro} pour le pro). Suis un build précis jusqu'au monument.",
+        "firstArmy": "Ta piste n° 1 : ta première armée ({mine} pour toi, {pro} pour le pro). Sortir des unités plus tôt te donne la carte.",
+        "secondTc": "Ta piste n° 1 : le 2e centre-ville ({mine} pour toi, {pro} pour le pro). Plus tôt, il double ta production de villageois.",
+        "castle": "Ta piste n° 1 : le passage en Château ({mine} pour toi, {pro} pour le pro). Une économie plus large t'y amène plus vite."
+      },
+      "focusNone": "Sur ces repères, tu tiens la comparaison avec un joueur du top. Bravo, continue comme ça !",
+      "note": "Partie choisie parmi les 50 premiers du classement 1v1 sur 7 jours, même civilisation (et même matchup si possible). En vert : les repères où tu fais aussi bien ou mieux. Données : aoe4world.com."
     }
   },
   "HeaderSearch": {
