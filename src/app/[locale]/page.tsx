@@ -30,6 +30,14 @@ const GAMES: Game[] = [
     art: { src: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1466860/library_hero.jpg", position: "50% 40%" },
   },
   { name: "League of Legends", href: "/lol", preview: true, art: { src: "/games/lol-jinx.jpg", position: "62% 30%" } },
+  {
+    name: "StarCraft II",
+    href: "/sc2",
+    art: {
+      src: "https://blz-contentstack-images.akamaized.net/v3/assets/blt9c12f249ac15c7ec/bltbe2068a317e02d9f/6966bac0fb2fd910dbda4a26/og_image.webp",
+      position: "50% 30%",
+    },
+  },
 ];
 // The games to come are not tiles any more (benchmark 06/12): one discreet row of links under the open games.
 

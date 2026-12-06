@@ -71,7 +71,7 @@ export function Autocomplete({
   const [active, setActive] = useState(-1);
   const box = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
-  const min = source === "joueurs-aoe4" ? 3 : 2;
+  const min = source === "joueurs-aoe4" || source === "joueurs-sc2" ? 3 : 2;
   const query = q.trim();
   const players = source === "joueurs-aoe4" || source === "aoe4";
   const accounts = useQuickAccounts(players && quick);

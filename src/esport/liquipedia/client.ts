@@ -3,7 +3,7 @@ import { getDb } from "@/core/db";
 import { backOff, readSnapshot, saveSnapshot, takeSlot } from "@/core/db/gate";
 import { parsePlayer, type Player } from "./player";
 import { parseTournamentPage, type TournamentPage } from "./tournament";
-import { parseTournaments, splitTournaments } from "./tournaments";
+import { parseTierTournaments, parseTournaments, splitTournaments } from "./tournaments";
 
 // Liquipedia API terms: a User-Agent naming the site, gzip, at most one parse request every 30 s, cached results.
 const USER_AGENT = "1DIFF/0.1 (https://onediff.app; github.com/Papitiery-lab/replay-lab)";
@@ -134,5 +134,32 @@ export async function aoe4Player(page: string): Promise<Player | "missing" | nul
     report(e);
     cacheLife("minutes");
     return null;
+  }
+}
+
+export type Sc2Tournaments = Aoe4Tournaments;
+
+/**
+ * StarCraft II S-Tier tournaments (ESL, EWC, IEM…), the same Liquipedia layout as LoL's tier page.
+ * One parse request refreshed every few hours, through the site-wide pace; the last good list when Liquipedia is busy.
+ */
+export async function sc2Tournaments(): Promise<Sc2Tournaments | null> {
+  "use cache: remote";
+  const SNAPSHOT = "liquipedia:sc2-tournaments";
+  const db = await getDb().catch(() => null);
+  try {
+    const list = parseTierTournaments(await parsePage("starcraft2", "S-Tier Tournaments"), "S-Tier");
+    if (list.length === 0) throw new Error("Liquipedia: empty SC2 tournament list");
+    cacheLife("hours");
+    const now = new Date();
+    if (db) await saveSnapshot(db, SNAPSHOT, list).catch(report);
+    return { ...splitTournaments(list, now.toISOString().slice(0, 10)), fetchedAt: now.toISOString() };
+  } catch (e) {
+    report(e);
+    cacheLife("minutes");
+    const last = db ? await readSnapshot<Parameters<typeof splitTournaments>[0]>(db, SNAPSHOT).catch(() => null) : null;
+    if (!last?.length) return null;
+    const now = new Date();
+    return { ...splitTournaments(last, now.toISOString().slice(0, 10)), fetchedAt: now.toISOString() };
   }
 }

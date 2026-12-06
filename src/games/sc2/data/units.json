@@ -1,0 +1,2813 @@
+[
+{
+"id": "scv",
+"key": "SCV",
+"race": "terran",
+"kind": "unit",
+"fr": "VCS",
+"en": "SCV",
+"minerals": 50,
+"gas": 0,
+"time": 12,
+"supply": 1.0,
+"health": 45.0,
+"shield": 0,
+"armor": 0.0,
+"speed": 3.94,
+"sight": 8.0,
+"attributes": [
+"Light",
+"Biological",
+"Mechanical"
+],
+"flying": false,
+"weapons": [
+{
+"target": "ground",
+"damage": 5.0,
+"attacks": 1,
+"range": 0.2,
+"cooldown": 1.07,
+"bonuses": []
+}
+]
+},
+{
+"id": "mule",
+"key": "MULE",
+"race": "terran",
+"kind": "unit",
+"fr": "MULE",
+"en": "MULE",
+"minerals": 50,
+"gas": 0,
+"time": 0,
+"supply": 0.0,
+"health": 60.0,
+"shield": 0,
+"armor": 0.0,
+"speed": 3.94,
+"sight": 8.0,
+"attributes": [
+"Light",
+"Mechanical"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "marine",
+"key": "Marine",
+"race": "terran",
+"kind": "unit",
+"fr": "Marine",
+"en": "Marine",
+"minerals": 50,
+"gas": 0,
+"time": 18,
+"supply": 1.0,
+"health": 45.0,
+"shield": 0,
+"armor": 0.0,
+"speed": 3.15,
+"sight": 9.0,
+"attributes": [
+"Light",
+"Biological"
+],
+"flying": false,
+"weapons": [
+{
+"target": "any",
+"damage": 6.0,
+"attacks": 1,
+"range": 5.0,
+"cooldown": 0.61,
+"bonuses": []
+}
+]
+},
+{
+"id": "maraudeur",
+"key": "Marauder",
+"race": "terran",
+"kind": "unit",
+"fr": "Maraudeur",
+"en": "Marauder",
+"minerals": 100,
+"gas": 25,
+"time": 21,
+"supply": 2.0,
+"health": 125.0,
+"shield": 0,
+"armor": 1.0,
+"speed": 3.15,
+"sight": 10.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": false,
+"weapons": [
+{
+"target": "ground",
+"damage": 10.0,
+"attacks": 1,
+"range": 6.0,
+"cooldown": 1.07,
+"bonuses": [
+{
+"against": "Armored",
+"damage": 10.0
+}
+]
+}
+]
+},
+{
+"id": "faucheur",
+"key": "Reaper",
+"race": "terran",
+"kind": "unit",
+"fr": "Faucheur",
+"en": "Reaper",
+"minerals": 50,
+"gas": 50,
+"time": 32,
+"supply": 1.0,
+"health": 60.0,
+"shield": 0,
+"armor": 0.0,
+"speed": 5.25,
+"sight": 9.0,
+"attributes": [
+"Light",
+"Biological"
+],
+"flying": false,
+"weapons": [
+{
+"target": "ground",
+"damage": 4.0,
+"attacks": 2,
+"range": 5.0,
+"cooldown": 0.79,
+"bonuses": []
+}
+]
+},
+{
+"id": "fantome",
+"key": "Ghost",
+"race": "terran",
+"kind": "unit",
+"fr": "Fantôme",
+"en": "Ghost",
+"minerals": 150,
+"gas": 125,
+"time": 29,
+"supply": 3.0,
+"health": 100.0,
+"shield": 0,
+"armor": 0.0,
+"speed": 3.94,
+"sight": 11.0,
+"attributes": [
+"Biological",
+"Psionic"
+],
+"flying": false,
+"weapons": [
+{
+"target": "any",
+"damage": 10.0,
+"attacks": 1,
+"range": 6.0,
+"cooldown": 1.07,
+"bonuses": [
+{
+"against": "Light",
+"damage": 10.0
+}
+]
+}
+]
+},
+{
+"id": "tourmenteur",
+"key": "Hellion",
+"race": "terran",
+"kind": "unit",
+"fr": "Tourmenteur",
+"en": "Hellion",
+"minerals": 100,
+"gas": 0,
+"time": 21,
+"supply": 2.0,
+"health": 90.0,
+"shield": 0,
+"armor": 0.0,
+"speed": 5.95,
+"sight": 10.0,
+"attributes": [
+"Light",
+"Mechanical"
+],
+"flying": false,
+"weapons": [
+{
+"target": "ground",
+"damage": 8.0,
+"attacks": 1,
+"range": 5.0,
+"cooldown": 1.79,
+"bonuses": [
+{
+"against": "Light",
+"damage": 6.0
+}
+]
+}
+]
+},
+{
+"id": "hellbat",
+"key": "HellionTank",
+"race": "terran",
+"kind": "unit",
+"fr": "Hellbat",
+"en": "Hellbat",
+"minerals": 100,
+"gas": 0,
+"time": 21,
+"supply": 2.0,
+"health": 135.0,
+"shield": 0,
+"armor": 0.0,
+"speed": 3.15,
+"sight": 10.0,
+"attributes": [
+"Light",
+"Biological",
+"Mechanical"
+],
+"flying": false,
+"weapons": [
+{
+"target": "ground",
+"damage": 18.0,
+"attacks": 1,
+"range": 2.0,
+"cooldown": 1.43,
+"bonuses": []
+}
+]
+},
+{
+"id": "mine-veuve",
+"key": "WidowMine",
+"race": "terran",
+"kind": "unit",
+"fr": "Mine veuve",
+"en": "Widow Mine",
+"minerals": 75,
+"gas": 25,
+"time": 21,
+"supply": 2.0,
+"health": 90.0,
+"shield": 0,
+"armor": 0.0,
+"speed": 3.94,
+"sight": 7.0,
+"attributes": [
+"Light",
+"Mechanical"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "tank-de-siege",
+"key": "SiegeTank",
+"race": "terran",
+"kind": "unit",
+"fr": "Tank de siège",
+"en": "Siege Tank",
+"minerals": 150,
+"gas": 125,
+"time": 32,
+"supply": 3.0,
+"health": 175.0,
+"shield": 0,
+"armor": 1.0,
+"speed": 3.15,
+"sight": 11.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": false,
+"weapons": [
+{
+"target": "ground",
+"damage": 15.0,
+"attacks": 1,
+"range": 7.0,
+"cooldown": 0.74,
+"bonuses": [
+{
+"against": "Armored",
+"damage": 10.0
+}
+]
+}
+]
+},
+{
+"id": "cyclone",
+"key": "Cyclone",
+"race": "terran",
+"kind": "unit",
+"fr": "Cyclone",
+"en": "Cyclone",
+"minerals": 150,
+"gas": 100,
+"time": 32,
+"supply": 3.0,
+"health": 120.0,
+"shield": 0,
+"armor": 1.0,
+"speed": 4.72,
+"sight": 11.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": false,
+"weapons": [
+{
+"target": "any",
+"damage": 18.0,
+"attacks": 1,
+"range": 5.0,
+"cooldown": 0.71,
+"bonuses": []
+}
+]
+},
+{
+"id": "thor",
+"key": "Thor",
+"race": "terran",
+"kind": "unit",
+"fr": "Thor",
+"en": "Thor",
+"minerals": 300,
+"gas": 200,
+"time": 43,
+"supply": 6.0,
+"health": 400.0,
+"shield": 0,
+"armor": 1.0,
+"speed": 2.62,
+"sight": 11.0,
+"attributes": [
+"Armored",
+"Mechanical",
+"Massive"
+],
+"flying": false,
+"weapons": [
+{
+"target": "air",
+"damage": 6.0,
+"attacks": 4,
+"range": 10.0,
+"cooldown": 2.14,
+"bonuses": [
+{
+"against": "Light",
+"damage": 6.0
+}
+]
+},
+{
+"target": "ground",
+"damage": 30.0,
+"attacks": 2,
+"range": 7.0,
+"cooldown": 0.91,
+"bonuses": []
+}
+]
+},
+{
+"id": "viking",
+"key": "VikingFighter",
+"race": "terran",
+"kind": "unit",
+"fr": "Viking",
+"en": "Viking",
+"minerals": 150,
+"gas": 75,
+"time": 30,
+"supply": 2.0,
+"health": 135.0,
+"shield": 0,
+"armor": 0.0,
+"speed": 3.85,
+"sight": 10.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": true,
+"weapons": [
+{
+"target": "air",
+"damage": 10.0,
+"attacks": 2,
+"range": 9.0,
+"cooldown": 1.43,
+"bonuses": [
+{
+"against": "Armored",
+"damage": 4.0
+}
+]
+}
+]
+},
+{
+"id": "medivac",
+"key": "Medivac",
+"race": "terran",
+"kind": "unit",
+"fr": "Médivac",
+"en": "Medivac",
+"minerals": 100,
+"gas": 100,
+"time": 30,
+"supply": 2.0,
+"health": 150.0,
+"shield": 0,
+"armor": 1.0,
+"speed": 3.5,
+"sight": 11.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": true,
+"weapons": []
+},
+{
+"id": "liberateur",
+"key": "Liberator",
+"race": "terran",
+"kind": "unit",
+"fr": "Libérateur",
+"en": "Liberator",
+"minerals": 150,
+"gas": 125,
+"time": 43,
+"supply": 3.0,
+"health": 180.0,
+"shield": 0,
+"armor": 0.0,
+"speed": 4.72,
+"sight": 10.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": true,
+"weapons": [
+{
+"target": "air",
+"damage": 5.0,
+"attacks": 2,
+"range": 5.0,
+"cooldown": 1.29,
+"bonuses": []
+}
+]
+},
+{
+"id": "corbeau",
+"key": "Raven",
+"race": "terran",
+"kind": "unit",
+"fr": "Corbeau",
+"en": "Raven",
+"minerals": 100,
+"gas": 150,
+"time": 34,
+"supply": 2.0,
+"health": 140.0,
+"shield": 0,
+"armor": 1.0,
+"speed": 4.13,
+"sight": 11.0,
+"attributes": [
+"Light",
+"Mechanical"
+],
+"flying": true,
+"weapons": []
+},
+{
+"id": "banshee",
+"key": "Banshee",
+"race": "terran",
+"kind": "unit",
+"fr": "Banshee",
+"en": "Banshee",
+"minerals": 150,
+"gas": 100,
+"time": 43,
+"supply": 3.0,
+"health": 140.0,
+"shield": 0,
+"armor": 0.0,
+"speed": 3.85,
+"sight": 10.0,
+"attributes": [
+"Light",
+"Mechanical"
+],
+"flying": true,
+"weapons": [
+{
+"target": "ground",
+"damage": 12.0,
+"attacks": 2,
+"range": 6.0,
+"cooldown": 0.89,
+"bonuses": []
+}
+]
+},
+{
+"id": "croiseur",
+"key": "Battlecruiser",
+"race": "terran",
+"kind": "unit",
+"fr": "Croiseur",
+"en": "Battlecruiser",
+"minerals": 400,
+"gas": 300,
+"time": 64,
+"supply": 6.0,
+"health": 550.0,
+"shield": 0,
+"armor": 3.0,
+"speed": 2.62,
+"sight": 12.0,
+"attributes": [
+"Armored",
+"Mechanical",
+"Massive"
+],
+"flying": true,
+"weapons": []
+},
+{
+"id": "centre-de-commandement",
+"key": "CommandCenter",
+"race": "terran",
+"kind": "building",
+"fr": "Centre de commandement",
+"en": "Command Center",
+"minerals": 400,
+"gas": 0,
+"time": 71,
+"supply": -15.0,
+"health": 1500.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 11.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "centre-orbital",
+"key": "OrbitalCommand",
+"race": "terran",
+"kind": "building",
+"fr": "Centre orbital",
+"en": "Orbital Command",
+"minerals": 550,
+"gas": 0,
+"time": 25,
+"supply": -15.0,
+"health": 1500.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 11.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "forteresse-planetaire",
+"key": "PlanetaryFortress",
+"race": "terran",
+"kind": "building",
+"fr": "Forteresse planétaire",
+"en": "Planetary Fortress",
+"minerals": 550,
+"gas": 150,
+"time": 36,
+"supply": -15.0,
+"health": 1500.0,
+"shield": 0,
+"armor": 2.0,
+"speed": null,
+"sight": 11.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": false,
+"weapons": [
+{
+"target": "ground",
+"damage": 40.0,
+"attacks": 1,
+"range": 6.0,
+"cooldown": 1.43,
+"bonuses": []
+}
+]
+},
+{
+"id": "depot-de-ravitaillement",
+"key": "SupplyDepot",
+"race": "terran",
+"kind": "building",
+"fr": "Dépôt de ravitaillement",
+"en": "Supply Depot",
+"minerals": 100,
+"gas": 0,
+"time": 21,
+"supply": -8.0,
+"health": 400.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "raffinerie",
+"key": "Refinery",
+"race": "terran",
+"kind": "building",
+"fr": "Raffinerie",
+"en": "Refinery",
+"minerals": 75,
+"gas": 0,
+"time": 21,
+"supply": 0.0,
+"health": 500.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "caserne",
+"key": "Barracks",
+"race": "terran",
+"kind": "building",
+"fr": "Caserne",
+"en": "Barracks",
+"minerals": 150,
+"gas": 0,
+"time": 46,
+"supply": 0.0,
+"health": 1000.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "baie-d-ingenierie",
+"key": "EngineeringBay",
+"race": "terran",
+"kind": "building",
+"fr": "Baie d'ingénierie",
+"en": "Engineering Bay",
+"minerals": 125,
+"gas": 0,
+"time": 25,
+"supply": 0.0,
+"health": 850.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "bunker",
+"key": "Bunker",
+"race": "terran",
+"kind": "building",
+"fr": "Bunker",
+"en": "Bunker",
+"minerals": 100,
+"gas": 0,
+"time": 29,
+"supply": 0.0,
+"health": 400.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 10.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "tourelle-lance-missiles",
+"key": "MissileTurret",
+"race": "terran",
+"kind": "building",
+"fr": "Tourelle lance-missiles",
+"en": "Missile Turret",
+"minerals": 100,
+"gas": 0,
+"time": 18,
+"supply": 0.0,
+"health": 250.0,
+"shield": 0,
+"armor": 0.0,
+"speed": null,
+"sight": 11.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": false,
+"weapons": [
+{
+"target": "air",
+"damage": 12.0,
+"attacks": 2,
+"range": 7.0,
+"cooldown": 0.61,
+"bonuses": []
+}
+]
+},
+{
+"id": "tour-de-detection",
+"key": "SensorTower",
+"race": "terran",
+"kind": "building",
+"fr": "Tour de détection",
+"en": "Sensor Tower",
+"minerals": 100,
+"gas": 50,
+"time": 18,
+"supply": 0.0,
+"health": 200.0,
+"shield": 0,
+"armor": 0.0,
+"speed": null,
+"sight": 12.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "usine",
+"key": "Factory",
+"race": "terran",
+"kind": "building",
+"fr": "Usine",
+"en": "Factory",
+"minerals": 150,
+"gas": 100,
+"time": 43,
+"supply": 0.0,
+"health": 1250.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "academie-fantome",
+"key": "GhostAcademy",
+"race": "terran",
+"kind": "building",
+"fr": "Académie fantôme",
+"en": "Ghost Academy",
+"minerals": 150,
+"gas": 50,
+"time": 29,
+"supply": 0.0,
+"health": 1250.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "spatioport",
+"key": "Starport",
+"race": "terran",
+"kind": "building",
+"fr": "Spatioport",
+"en": "Starport",
+"minerals": 150,
+"gas": 100,
+"time": 36,
+"supply": 0.0,
+"health": 1300.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "arsenal",
+"key": "Armory",
+"race": "terran",
+"kind": "building",
+"fr": "Arsenal",
+"en": "Armory",
+"minerals": 150,
+"gas": 50,
+"time": 46,
+"supply": 0.0,
+"health": 750.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "coeur-de-fusion",
+"key": "FusionCore",
+"race": "terran",
+"kind": "building",
+"fr": "Cœur de fusion",
+"en": "Fusion Core",
+"minerals": 150,
+"gas": 150,
+"time": 46,
+"supply": 0.0,
+"health": 750.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "sonde",
+"key": "Probe",
+"race": "protoss",
+"kind": "unit",
+"fr": "Sonde",
+"en": "Probe",
+"minerals": 50,
+"gas": 0,
+"time": 12,
+"supply": 1.0,
+"health": 20.0,
+"shield": 20.0,
+"armor": 0.0,
+"speed": 3.94,
+"sight": 8.0,
+"attributes": [
+"Light",
+"Mechanical"
+],
+"flying": false,
+"weapons": [
+{
+"target": "ground",
+"damage": 5.0,
+"attacks": 1,
+"range": 0.2,
+"cooldown": 1.07,
+"bonuses": []
+}
+]
+},
+{
+"id": "zelote",
+"key": "Zealot",
+"race": "protoss",
+"kind": "unit",
+"fr": "Zélote",
+"en": "Zealot",
+"minerals": 100,
+"gas": 0,
+"time": 27,
+"supply": 2.0,
+"health": 100.0,
+"shield": 50.0,
+"armor": 1.0,
+"speed": 3.15,
+"sight": 9.0,
+"attributes": [
+"Light",
+"Biological"
+],
+"flying": false,
+"weapons": [
+{
+"target": "ground",
+"damage": 8.0,
+"attacks": 2,
+"range": 0.1,
+"cooldown": 0.86,
+"bonuses": []
+}
+]
+},
+{
+"id": "traqueur",
+"key": "Stalker",
+"race": "protoss",
+"kind": "unit",
+"fr": "Traqueur",
+"en": "Stalker",
+"minerals": 125,
+"gas": 50,
+"time": 27,
+"supply": 2.0,
+"health": 80.0,
+"shield": 80.0,
+"armor": 1.0,
+"speed": 4.13,
+"sight": 10.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": false,
+"weapons": [
+{
+"target": "any",
+"damage": 13.0,
+"attacks": 1,
+"range": 6.0,
+"cooldown": 1.34,
+"bonuses": [
+{
+"against": "Armored",
+"damage": 5.0
+}
+]
+}
+]
+},
+{
+"id": "sentinelle",
+"key": "Sentry",
+"race": "protoss",
+"kind": "unit",
+"fr": "Sentinelle",
+"en": "Sentry",
+"minerals": 50,
+"gas": 100,
+"time": 23,
+"supply": 2.0,
+"health": 40.0,
+"shield": 40.0,
+"armor": 1.0,
+"speed": 3.5,
+"sight": 10.0,
+"attributes": [
+"Mechanical",
+"Psionic"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "adepte",
+"key": "Adept",
+"race": "protoss",
+"kind": "unit",
+"fr": "Adepte",
+"en": "Adept",
+"minerals": 100,
+"gas": 25,
+"time": 30,
+"supply": 2.0,
+"health": 70.0,
+"shield": 70.0,
+"armor": 1.0,
+"speed": 3.5,
+"sight": 9.0,
+"attributes": [
+"Light",
+"Biological"
+],
+"flying": false,
+"weapons": [
+{
+"target": "ground",
+"damage": 10.0,
+"attacks": 1,
+"range": 4.0,
+"cooldown": 1.61,
+"bonuses": [
+{
+"against": "Light",
+"damage": 12.0
+}
+]
+}
+]
+},
+{
+"id": "haut-templier",
+"key": "HighTemplar",
+"race": "protoss",
+"kind": "unit",
+"fr": "Haut templier",
+"en": "High Templar",
+"minerals": 50,
+"gas": 150,
+"time": 39,
+"supply": 2.0,
+"health": 40.0,
+"shield": 40.0,
+"armor": 0.0,
+"speed": 2.82,
+"sight": 10.0,
+"attributes": [
+"Light",
+"Biological",
+"Psionic"
+],
+"flying": false,
+"weapons": [
+{
+"target": "ground",
+"damage": 4.0,
+"attacks": 1,
+"range": 6.0,
+"cooldown": 1.25,
+"bonuses": []
+}
+]
+},
+{
+"id": "templier-noir",
+"key": "DarkTemplar",
+"race": "protoss",
+"kind": "unit",
+"fr": "Templier noir",
+"en": "Dark Templar",
+"minerals": 125,
+"gas": 125,
+"time": 39,
+"supply": 2.0,
+"health": 40.0,
+"shield": 80.0,
+"armor": 1.0,
+"speed": 3.94,
+"sight": 8.0,
+"attributes": [
+"Light",
+"Biological",
+"Psionic"
+],
+"flying": false,
+"weapons": [
+{
+"target": "ground",
+"damage": 45.0,
+"attacks": 1,
+"range": 0.1,
+"cooldown": 1.21,
+"bonuses": []
+}
+]
+},
+{
+"id": "archonte",
+"key": "Archon",
+"race": "protoss",
+"kind": "unit",
+"fr": "Archonte",
+"en": "Archon",
+"minerals": 175,
+"gas": 275,
+"time": 0,
+"supply": 4.0,
+"health": 10.0,
+"shield": 350.0,
+"armor": 0.0,
+"speed": 3.94,
+"sight": 9.0,
+"attributes": [
+"Psionic",
+"Massive"
+],
+"flying": false,
+"weapons": [
+{
+"target": "any",
+"damage": 25.0,
+"attacks": 1,
+"range": 3.0,
+"cooldown": 1.25,
+"bonuses": [
+{
+"against": "Biological",
+"damage": 10.0
+}
+]
+}
+]
+},
+{
+"id": "observateur",
+"key": "Observer",
+"race": "protoss",
+"kind": "unit",
+"fr": "Observateur",
+"en": "Observer",
+"minerals": 25,
+"gas": 75,
+"time": 18,
+"supply": 1.0,
+"health": 40.0,
+"shield": 30.0,
+"armor": 0.0,
+"speed": 2.82,
+"sight": 11.0,
+"attributes": [
+"Light",
+"Mechanical"
+],
+"flying": true,
+"weapons": []
+},
+{
+"id": "prisme-de-transfert",
+"key": "WarpPrism",
+"race": "protoss",
+"kind": "unit",
+"fr": "Prisme de transfert",
+"en": "Warp Prism",
+"minerals": 250,
+"gas": 0,
+"time": 36,
+"supply": 2.0,
+"health": 80.0,
+"shield": 100.0,
+"armor": 0.0,
+"speed": 4.13,
+"sight": 10.0,
+"attributes": [
+"Armored",
+"Mechanical",
+"Psionic"
+],
+"flying": true,
+"weapons": []
+},
+{
+"id": "immortel",
+"key": "Immortal",
+"race": "protoss",
+"kind": "unit",
+"fr": "Immortel",
+"en": "Immortal",
+"minerals": 250,
+"gas": 100,
+"time": 39,
+"supply": 4.0,
+"health": 200.0,
+"shield": 100.0,
+"armor": 1.0,
+"speed": 3.15,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": false,
+"weapons": [
+{
+"target": "ground",
+"damage": 20.0,
+"attacks": 1,
+"range": 6.0,
+"cooldown": 1.14,
+"bonuses": [
+{
+"against": "Armored",
+"damage": 30.0
+}
+]
+}
+]
+},
+{
+"id": "colosse",
+"key": "Colossus",
+"race": "protoss",
+"kind": "unit",
+"fr": "Colosse",
+"en": "Colossus",
+"minerals": 300,
+"gas": 200,
+"time": 54,
+"supply": 6.0,
+"health": 250.0,
+"shield": 100.0,
+"armor": 1.0,
+"speed": 3.15,
+"sight": 10.0,
+"attributes": [
+"Armored",
+"Mechanical",
+"Massive"
+],
+"flying": false,
+"weapons": [
+{
+"target": "ground",
+"damage": 10.0,
+"attacks": 2,
+"range": 7.0,
+"cooldown": 1.07,
+"bonuses": [
+{
+"against": "Light",
+"damage": 5.0
+}
+]
+}
+]
+},
+{
+"id": "disrupteur",
+"key": "Disruptor",
+"race": "protoss",
+"kind": "unit",
+"fr": "Disrupteur",
+"en": "Disruptor",
+"minerals": 150,
+"gas": 150,
+"time": 36,
+"supply": 4.0,
+"health": 100.0,
+"shield": 100.0,
+"armor": 1.0,
+"speed": 3.15,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "phenix",
+"key": "Phoenix",
+"race": "protoss",
+"kind": "unit",
+"fr": "Phénix",
+"en": "Phoenix",
+"minerals": 150,
+"gas": 100,
+"time": 25,
+"supply": 2.0,
+"health": 120.0,
+"shield": 60.0,
+"armor": 0.0,
+"speed": 5.95,
+"sight": 10.0,
+"attributes": [
+"Light",
+"Mechanical"
+],
+"flying": true,
+"weapons": [
+{
+"target": "air",
+"damage": 5.0,
+"attacks": 2,
+"range": 5.0,
+"cooldown": 0.79,
+"bonuses": [
+{
+"against": "Light",
+"damage": 5.0
+}
+]
+}
+]
+},
+{
+"id": "rayon-du-vide",
+"key": "VoidRay",
+"race": "protoss",
+"kind": "unit",
+"fr": "Rayon du Vide",
+"en": "Void Ray",
+"minerals": 250,
+"gas": 150,
+"time": 43,
+"supply": 4.0,
+"health": 150.0,
+"shield": 100.0,
+"armor": 0.0,
+"speed": 3.85,
+"sight": 10.0,
+"attributes": [
+"Armored",
+"Mechanical"
+],
+"flying": true,
+"weapons": []
+},
+{
+"id": "oracle",
+"key": "Oracle",
+"race": "protoss",
+"kind": "unit",
+"fr": "Oracle",
+"en": "Oracle",
+"minerals": 150,
+"gas": 150,
+"time": 37,
+"supply": 3.0,
+"health": 100.0,
+"shield": 60.0,
+"armor": 0.0,
+"speed": 5.6,
+"sight": 10.0,
+"attributes": [
+"Armored",
+"Mechanical",
+"Psionic"
+],
+"flying": true,
+"weapons": []
+},
+{
+"id": "tempete",
+"key": "Tempest",
+"race": "protoss",
+"kind": "unit",
+"fr": "Tempête",
+"en": "Tempest",
+"minerals": 250,
+"gas": 175,
+"time": 43,
+"supply": 4.0,
+"health": 200.0,
+"shield": 100.0,
+"armor": 2.0,
+"speed": 3.15,
+"sight": 12.0,
+"attributes": [
+"Armored",
+"Mechanical",
+"Massive"
+],
+"flying": true,
+"weapons": [
+{
+"target": "air",
+"damage": 30.0,
+"attacks": 1,
+"range": 13.0,
+"cooldown": 2.36,
+"bonuses": [
+{
+"against": "Massive",
+"damage": 22.0
+}
+]
+},
+{
+"target": "ground",
+"damage": 40.0,
+"attacks": 1,
+"range": 10.0,
+"cooldown": 2.36,
+"bonuses": []
+}
+]
+},
+{
+"id": "porte-nefs",
+"key": "Carrier",
+"race": "protoss",
+"kind": "unit",
+"fr": "Porte-nefs",
+"en": "Carrier",
+"minerals": 350,
+"gas": 250,
+"time": 64,
+"supply": 6.0,
+"health": 300.0,
+"shield": 150.0,
+"armor": 2.0,
+"speed": 2.62,
+"sight": 12.0,
+"attributes": [
+"Armored",
+"Mechanical",
+"Massive"
+],
+"flying": true,
+"weapons": []
+},
+{
+"id": "vaisseau-mere",
+"key": "Mothership",
+"race": "protoss",
+"kind": "unit",
+"fr": "Vaisseau mère",
+"en": "Mothership",
+"minerals": 400,
+"gas": 400,
+"time": 89,
+"supply": 8.0,
+"health": 350.0,
+"shield": 350.0,
+"armor": 2.0,
+"speed": 2.82,
+"sight": 14.0,
+"attributes": [
+"Armored",
+"Mechanical",
+"Psionic",
+"Massive",
+"Heroic"
+],
+"flying": true,
+"weapons": [
+{
+"target": "any",
+"damage": 6.0,
+"attacks": 4,
+"range": 7.0,
+"cooldown": 1.58,
+"bonuses": []
+}
+]
+},
+{
+"id": "nexus",
+"key": "Nexus",
+"race": "protoss",
+"kind": "building",
+"fr": "Nexus",
+"en": "Nexus",
+"minerals": 400,
+"gas": 0,
+"time": 71,
+"supply": -15.0,
+"health": 1000.0,
+"shield": 1000.0,
+"armor": 1.0,
+"speed": null,
+"sight": 11.0,
+"attributes": [
+"Armored"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "pylone",
+"key": "Pylon",
+"race": "protoss",
+"kind": "building",
+"fr": "Pylône",
+"en": "Pylon",
+"minerals": 100,
+"gas": 0,
+"time": 18,
+"supply": -8.0,
+"health": 200.0,
+"shield": 200.0,
+"armor": 1.0,
+"speed": null,
+"sight": 10.0,
+"attributes": [
+"Armored"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "assimilateur",
+"key": "Assimilator",
+"race": "protoss",
+"kind": "building",
+"fr": "Assimilateur",
+"en": "Assimilator",
+"minerals": 75,
+"gas": 0,
+"time": 21,
+"supply": 0.0,
+"health": 300.0,
+"shield": 300.0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "portail",
+"key": "Gateway",
+"race": "protoss",
+"kind": "building",
+"fr": "Portail",
+"en": "Gateway",
+"minerals": 150,
+"gas": 0,
+"time": 46,
+"supply": 0.0,
+"health": 500.0,
+"shield": 500.0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "forge",
+"key": "Forge",
+"race": "protoss",
+"kind": "building",
+"fr": "Forge",
+"en": "Forge",
+"minerals": 150,
+"gas": 0,
+"time": 32,
+"supply": 0.0,
+"health": 400.0,
+"shield": 400.0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "noyau-cybernetique",
+"key": "CyberneticsCore",
+"race": "protoss",
+"kind": "building",
+"fr": "Noyau cybernétique",
+"en": "Cybernetics Core",
+"minerals": 150,
+"gas": 0,
+"time": 36,
+"supply": 0.0,
+"health": 550.0,
+"shield": 550.0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "canon-a-photons",
+"key": "PhotonCannon",
+"race": "protoss",
+"kind": "building",
+"fr": "Canon à photons",
+"en": "Photon Cannon",
+"minerals": 150,
+"gas": 0,
+"time": 29,
+"supply": 0.0,
+"health": 150.0,
+"shield": 150.0,
+"armor": 1.0,
+"speed": null,
+"sight": 11.0,
+"attributes": [
+"Armored"
+],
+"flying": false,
+"weapons": [
+{
+"target": "any",
+"damage": 20.0,
+"attacks": 1,
+"range": 7.0,
+"cooldown": 0.89,
+"bonuses": []
+}
+]
+},
+{
+"id": "batterie-de-boucliers",
+"key": "ShieldBattery",
+"race": "protoss",
+"kind": "building",
+"fr": "Batterie de boucliers",
+"en": "Shield Battery",
+"minerals": 100,
+"gas": 0,
+"time": 29,
+"supply": 0.0,
+"health": 200.0,
+"shield": 200.0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "conseil-du-crepuscule",
+"key": "TwilightCouncil",
+"race": "protoss",
+"kind": "building",
+"fr": "Conseil du crépuscule",
+"en": "Twilight Council",
+"minerals": 150,
+"gas": 100,
+"time": 36,
+"supply": 0.0,
+"health": 500.0,
+"shield": 500.0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "usine-robotique",
+"key": "RoboticsFacility",
+"race": "protoss",
+"kind": "building",
+"fr": "Usine robotique",
+"en": "Robotics Facility",
+"minerals": 150,
+"gas": 100,
+"time": 46,
+"supply": 0.0,
+"health": 450.0,
+"shield": 450.0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "porte-des-etoiles",
+"key": "Stargate",
+"race": "protoss",
+"kind": "building",
+"fr": "Porte des étoiles",
+"en": "Stargate",
+"minerals": 150,
+"gas": 150,
+"time": 43,
+"supply": 0.0,
+"health": 600.0,
+"shield": 600.0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "archives-templieres",
+"key": "TemplarArchive",
+"race": "protoss",
+"kind": "building",
+"fr": "Archives templières",
+"en": "Templar Archives",
+"minerals": 150,
+"gas": 200,
+"time": 36,
+"supply": 0.0,
+"health": 500.0,
+"shield": 500.0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "sanctuaire-noir",
+"key": "DarkShrine",
+"race": "protoss",
+"kind": "building",
+"fr": "Sanctuaire noir",
+"en": "Dark Shrine",
+"minerals": 150,
+"gas": 150,
+"time": 71,
+"supply": 0.0,
+"health": 500.0,
+"shield": 500.0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "baie-robotique",
+"key": "RoboticsBay",
+"race": "protoss",
+"kind": "building",
+"fr": "Baie robotique",
+"en": "Robotics Bay",
+"minerals": 150,
+"gas": 150,
+"time": 46,
+"supply": 0.0,
+"health": 500.0,
+"shield": 500.0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "balise-de-flotte",
+"key": "FleetBeacon",
+"race": "protoss",
+"kind": "building",
+"fr": "Balise de flotte",
+"en": "Fleet Beacon",
+"minerals": 300,
+"gas": 200,
+"time": 43,
+"supply": 0.0,
+"health": 500.0,
+"shield": 500.0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "larve",
+"key": "Larva",
+"race": "zerg",
+"kind": "unit",
+"fr": "Larve",
+"en": "Larva",
+"minerals": 0,
+"gas": 0,
+"time": 0,
+"supply": 0.0,
+"health": 25.0,
+"shield": 0,
+"armor": 10.0,
+"speed": 0.79,
+"sight": 5.0,
+"attributes": [
+"Light",
+"Biological"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "drone",
+"key": "Drone",
+"race": "zerg",
+"kind": "unit",
+"fr": "Drone",
+"en": "Drone",
+"minerals": 50,
+"gas": 0,
+"time": 12,
+"supply": 1.0,
+"health": 40.0,
+"shield": 0,
+"armor": 0.0,
+"speed": 3.94,
+"sight": 8.0,
+"attributes": [
+"Light",
+"Biological"
+],
+"flying": false,
+"weapons": [
+{
+"target": "ground",
+"damage": 5.0,
+"attacks": 1,
+"range": 0.2,
+"cooldown": 1.07,
+"bonuses": []
+}
+]
+},
+{
+"id": "overlord",
+"key": "Overlord",
+"race": "zerg",
+"kind": "unit",
+"fr": "Overlord",
+"en": "Overlord",
+"minerals": 100,
+"gas": 0,
+"time": 18,
+"supply": -8.0,
+"health": 200.0,
+"shield": 0,
+"armor": 0.0,
+"speed": 0.9,
+"sight": 11.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": true,
+"weapons": []
+},
+{
+"id": "overseer",
+"key": "Overseer",
+"race": "zerg",
+"kind": "unit",
+"fr": "Overseer",
+"en": "Overseer",
+"minerals": 150,
+"gas": 50,
+"time": 12,
+"supply": -8.0,
+"health": 200.0,
+"shield": 0,
+"armor": 1.0,
+"speed": 2.62,
+"sight": 11.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": true,
+"weapons": []
+},
+{
+"id": "reine",
+"key": "Queen",
+"race": "zerg",
+"kind": "unit",
+"fr": "Reine",
+"en": "Queen",
+"minerals": 175,
+"gas": 0,
+"time": 36,
+"supply": 2.0,
+"health": 175.0,
+"shield": 0,
+"armor": 1.0,
+"speed": 1.31,
+"sight": 9.0,
+"attributes": [
+"Biological",
+"Psionic"
+],
+"flying": false,
+"weapons": [
+{
+"target": "air",
+"damage": 9.0,
+"attacks": 1,
+"range": 7.0,
+"cooldown": 0.71,
+"bonuses": []
+},
+{
+"target": "ground",
+"damage": 4.0,
+"attacks": 2,
+"range": 5.0,
+"cooldown": 0.71,
+"bonuses": []
+}
+]
+},
+{
+"id": "zergling",
+"key": "Zergling",
+"race": "zerg",
+"kind": "unit",
+"fr": "Zergling",
+"en": "Zergling",
+"minerals": 25,
+"gas": 0,
+"time": 17,
+"supply": 0.5,
+"health": 35.0,
+"shield": 0,
+"armor": 0.0,
+"speed": 4.13,
+"sight": 8.0,
+"attributes": [
+"Light",
+"Biological"
+],
+"flying": false,
+"weapons": [
+{
+"target": "ground",
+"damage": 5.0,
+"attacks": 1,
+"range": 0.1,
+"cooldown": 0.5,
+"bonuses": []
+}
+]
+},
+{
+"id": "chancre",
+"key": "Baneling",
+"race": "zerg",
+"kind": "unit",
+"fr": "Chancre",
+"en": "Baneling",
+"minerals": 50,
+"gas": 25,
+"time": 14,
+"supply": 0.5,
+"health": 30.0,
+"shield": 0,
+"armor": 0.0,
+"speed": 3.5,
+"sight": 8.0,
+"attributes": [
+"Biological"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "cafard",
+"key": "Roach",
+"race": "zerg",
+"kind": "unit",
+"fr": "Cafard",
+"en": "Roach",
+"minerals": 75,
+"gas": 25,
+"time": 19,
+"supply": 2.0,
+"health": 145.0,
+"shield": 0,
+"armor": 1.0,
+"speed": 3.15,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": false,
+"weapons": [
+{
+"target": "ground",
+"damage": 16.0,
+"attacks": 1,
+"range": 4.0,
+"cooldown": 1.43,
+"bonuses": []
+}
+]
+},
+{
+"id": "saccageur",
+"key": "Ravager",
+"race": "zerg",
+"kind": "unit",
+"fr": "Saccageur",
+"en": "Ravager",
+"minerals": 100,
+"gas": 100,
+"time": 12,
+"supply": 3.0,
+"health": 120.0,
+"shield": 0,
+"armor": 1.0,
+"speed": 3.85,
+"sight": 9.0,
+"attributes": [
+"Biological"
+],
+"flying": false,
+"weapons": [
+{
+"target": "ground",
+"damage": 16.0,
+"attacks": 1,
+"range": 6.0,
+"cooldown": 1.14,
+"bonuses": []
+}
+]
+},
+{
+"id": "hydralisk",
+"key": "Hydralisk",
+"race": "zerg",
+"kind": "unit",
+"fr": "Hydralisk",
+"en": "Hydralisk",
+"minerals": 100,
+"gas": 50,
+"time": 24,
+"supply": 2.0,
+"health": 90.0,
+"shield": 0,
+"armor": 0.0,
+"speed": 3.15,
+"sight": 9.0,
+"attributes": [
+"Light",
+"Biological"
+],
+"flying": false,
+"weapons": [
+{
+"target": "any",
+"damage": 12.0,
+"attacks": 1,
+"range": 5.0,
+"cooldown": 0.59,
+"bonuses": []
+}
+]
+},
+{
+"id": "rodeur",
+"key": "LurkerMP",
+"race": "zerg",
+"kind": "unit",
+"fr": "Rôdeur",
+"en": "Lurker",
+"minerals": 150,
+"gas": 150,
+"time": 25,
+"supply": 3.0,
+"health": 190.0,
+"shield": 0,
+"armor": 1.0,
+"speed": 4.13,
+"sight": 11.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "infestateur",
+"key": "Infestor",
+"race": "zerg",
+"kind": "unit",
+"fr": "Infestateur",
+"en": "Infestor",
+"minerals": 100,
+"gas": 150,
+"time": 36,
+"supply": 2.0,
+"health": 90.0,
+"shield": 0,
+"armor": 0.0,
+"speed": 3.15,
+"sight": 10.0,
+"attributes": [
+"Armored",
+"Biological",
+"Psionic"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "essaimeur",
+"key": "SwarmHostMP",
+"race": "zerg",
+"kind": "unit",
+"fr": "Essaimeur",
+"en": "Swarm Host",
+"minerals": 100,
+"gas": 75,
+"time": 29,
+"supply": 3.0,
+"health": 160.0,
+"shield": 0,
+"armor": 1.0,
+"speed": 3.15,
+"sight": 10.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "ultralisk",
+"key": "Ultralisk",
+"race": "zerg",
+"kind": "unit",
+"fr": "Ultralisk",
+"en": "Ultralisk",
+"minerals": 275,
+"gas": 200,
+"time": 39,
+"supply": 6.0,
+"health": 500.0,
+"shield": 0,
+"armor": 2.0,
+"speed": 4.13,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Biological",
+"Massive"
+],
+"flying": false,
+"weapons": [
+{
+"target": "ground",
+"damage": 35.0,
+"attacks": 1,
+"range": 1.0,
+"cooldown": 0.61,
+"bonuses": []
+}
+]
+},
+{
+"id": "mutalisk",
+"key": "Mutalisk",
+"race": "zerg",
+"kind": "unit",
+"fr": "Mutalisk",
+"en": "Mutalisk",
+"minerals": 100,
+"gas": 100,
+"time": 24,
+"supply": 2.0,
+"health": 120.0,
+"shield": 0,
+"armor": 0.0,
+"speed": 5.6,
+"sight": 11.0,
+"attributes": [
+"Light",
+"Biological"
+],
+"flying": true,
+"weapons": [
+{
+"target": "any",
+"damage": 9.0,
+"attacks": 1,
+"range": 3.0,
+"cooldown": 1.09,
+"bonuses": []
+}
+]
+},
+{
+"id": "corrupteur",
+"key": "Corruptor",
+"race": "zerg",
+"kind": "unit",
+"fr": "Corrupteur",
+"en": "Corruptor",
+"minerals": 150,
+"gas": 100,
+"time": 29,
+"supply": 2.0,
+"health": 200.0,
+"shield": 0,
+"armor": 2.0,
+"speed": 4.72,
+"sight": 10.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": true,
+"weapons": [
+{
+"target": "air",
+"damage": 14.0,
+"attacks": 1,
+"range": 6.0,
+"cooldown": 1.36,
+"bonuses": [
+{
+"against": "Massive",
+"damage": 6.0
+}
+]
+}
+]
+},
+{
+"id": "seigneur-vermine",
+"key": "BroodLord",
+"race": "zerg",
+"kind": "unit",
+"fr": "Seigneur-vermine",
+"en": "Brood Lord",
+"minerals": 300,
+"gas": 250,
+"time": 24,
+"supply": 4.0,
+"health": 225.0,
+"shield": 0,
+"armor": 1.0,
+"speed": 2.62,
+"sight": 12.0,
+"attributes": [
+"Armored",
+"Biological",
+"Massive"
+],
+"flying": true,
+"weapons": [
+{
+"target": "ground",
+"damage": 20.0,
+"attacks": 1,
+"range": 10.0,
+"cooldown": 1.79,
+"bonuses": []
+}
+]
+},
+{
+"id": "vipere",
+"key": "Viper",
+"race": "zerg",
+"kind": "unit",
+"fr": "Vipère",
+"en": "Viper",
+"minerals": 100,
+"gas": 200,
+"time": 29,
+"supply": 3.0,
+"health": 150.0,
+"shield": 0,
+"armor": 1.0,
+"speed": 4.13,
+"sight": 11.0,
+"attributes": [
+"Armored",
+"Biological",
+"Psionic"
+],
+"flying": true,
+"weapons": []
+},
+{
+"id": "couveuse",
+"key": "Hatchery",
+"race": "zerg",
+"kind": "building",
+"fr": "Couveuse",
+"en": "Hatchery",
+"minerals": 325,
+"gas": 0,
+"time": 71,
+"supply": -6.0,
+"health": 1500.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 12.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "terrier",
+"key": "Lair",
+"race": "zerg",
+"kind": "building",
+"fr": "Terrier",
+"en": "Lair",
+"minerals": 475,
+"gas": 100,
+"time": 57,
+"supply": -6.0,
+"health": 2000.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 12.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "ruche",
+"key": "Hive",
+"race": "zerg",
+"kind": "building",
+"fr": "Ruche",
+"en": "Hive",
+"minerals": 675,
+"gas": 250,
+"time": 71,
+"supply": -6.0,
+"health": 2500.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 12.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "extracteur",
+"key": "Extractor",
+"race": "zerg",
+"kind": "building",
+"fr": "Extracteur",
+"en": "Extractor",
+"minerals": 75,
+"gas": 0,
+"time": 21,
+"supply": 0.0,
+"health": 500.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "bassin-genetique",
+"key": "SpawningPool",
+"race": "zerg",
+"kind": "building",
+"fr": "Bassin génétique",
+"en": "Spawning Pool",
+"minerals": 250,
+"gas": 0,
+"time": 46,
+"supply": 0.0,
+"health": 1000.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "chambre-d-evolution",
+"key": "EvolutionChamber",
+"race": "zerg",
+"kind": "building",
+"fr": "Chambre d'évolution",
+"en": "Evolution Chamber",
+"minerals": 125,
+"gas": 0,
+"time": 25,
+"supply": 0.0,
+"health": 750.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "rampant-epineux",
+"key": "SpineCrawler",
+"race": "zerg",
+"kind": "building",
+"fr": "Rampant épineux",
+"en": "Spine Crawler",
+"minerals": 150,
+"gas": 0,
+"time": 36,
+"supply": 0.0,
+"health": 300.0,
+"shield": 0,
+"armor": 2.0,
+"speed": null,
+"sight": 11.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": false,
+"weapons": [
+{
+"target": "ground",
+"damage": 25.0,
+"attacks": 1,
+"range": 7.0,
+"cooldown": 1.32,
+"bonuses": [
+{
+"against": "Armored",
+"damage": 5.0
+}
+]
+}
+]
+},
+{
+"id": "rampant-a-spores",
+"key": "SporeCrawler",
+"race": "zerg",
+"kind": "building",
+"fr": "Rampant à spores",
+"en": "Spore Crawler",
+"minerals": 125,
+"gas": 0,
+"time": 21,
+"supply": 0.0,
+"health": 300.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 11.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": false,
+"weapons": [
+{
+"target": "air",
+"damage": 20.0,
+"attacks": 1,
+"range": 7.0,
+"cooldown": 0.61,
+"bonuses": [
+{
+"against": "Biological",
+"damage": 10.0
+}
+]
+}
+]
+},
+{
+"id": "garenne-de-cafards",
+"key": "RoachWarren",
+"race": "zerg",
+"kind": "building",
+"fr": "Garenne de cafards",
+"en": "Roach Warren",
+"minerals": 200,
+"gas": 0,
+"time": 39,
+"supply": 0.0,
+"health": 850.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "nid-de-chancres",
+"key": "BanelingNest",
+"race": "zerg",
+"kind": "building",
+"fr": "Nid de chancres",
+"en": "Baneling Nest",
+"minerals": 150,
+"gas": 50,
+"time": 43,
+"supply": 0.0,
+"health": 850.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "antre-d-hydralisks",
+"key": "HydraliskDen",
+"race": "zerg",
+"kind": "building",
+"fr": "Antre d'hydralisks",
+"en": "Hydralisk Den",
+"minerals": 150,
+"gas": 100,
+"time": 29,
+"supply": 0.0,
+"health": 850.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "antre-de-rodeurs",
+"key": "LurkerDenMP",
+"race": "zerg",
+"kind": "building",
+"fr": "Antre de rôdeurs",
+"en": "Lurker Den",
+"minerals": 150,
+"gas": 150,
+"time": 57,
+"supply": 0.0,
+"health": 850.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "fosse-d-infestation",
+"key": "InfestationPit",
+"race": "zerg",
+"kind": "building",
+"fr": "Fosse d'infestation",
+"en": "Infestation Pit",
+"minerals": 150,
+"gas": 100,
+"time": 36,
+"supply": 0.0,
+"health": 850.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "fleche",
+"key": "Spire",
+"race": "zerg",
+"kind": "building",
+"fr": "Flèche",
+"en": "Spire",
+"minerals": 250,
+"gas": 200,
+"time": 71,
+"supply": 0.0,
+"health": 850.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "grande-fleche",
+"key": "GreaterSpire",
+"race": "zerg",
+"kind": "building",
+"fr": "Grande flèche",
+"en": "Greater Spire",
+"minerals": 350,
+"gas": 350,
+"time": 71,
+"supply": 0.0,
+"health": 1000.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "reseau-nydus",
+"key": "NydusNetwork",
+"race": "zerg",
+"kind": "building",
+"fr": "Réseau Nydus",
+"en": "Nydus Network",
+"minerals": 200,
+"gas": 150,
+"time": 36,
+"supply": 0.0,
+"health": 850.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": false,
+"weapons": []
+},
+{
+"id": "caverne-d-ultralisks",
+"key": "UltraliskCavern",
+"race": "zerg",
+"kind": "building",
+"fr": "Caverne d'ultralisks",
+"en": "Ultralisk Cavern",
+"minerals": 200,
+"gas": 200,
+"time": 46,
+"supply": 0.0,
+"health": 850.0,
+"shield": 0,
+"armor": 1.0,
+"speed": null,
+"sight": 9.0,
+"attributes": [
+"Armored",
+"Biological"
+],
+"flying": false,
+"weapons": []
+}
+]

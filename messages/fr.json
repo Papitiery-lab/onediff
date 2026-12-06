@@ -9,12 +9,13 @@
     "footerAbout": "1DIFF (prononcé « one diff »), site non commercial et open source.",
     "footerMicrosoft": "Age of Empires IV © Microsoft Corporation. 1DIFF a été créé selon les Game Content Usage Rules de Microsoft. Il n'est ni approuvé ni affilié à Microsoft.",
     "footerRiot": "1DIFF n'est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque officiellement impliqué dans la production ou la gestion des propriétés de Riot Games. Riot Games et toutes les propriétés associées sont des marques commerciales ou des marques déposées de Riot Games, Inc.",
+    "footerBlizzard": "StarCraft II © Blizzard Entertainment, Inc. Données de ladder fournies par l'API Battle.net de Blizzard, via SC2 Pulse. 1DIFF n'est ni approuvé ni affilié à Blizzard Entertainment.",
     "sources": "Sources et mentions",
     "sourceAoe4world": "Parties, classements et données de jeu : <link>aoe4world</link>.",
     "sourceAoe4guides": "Build orders : <link>aoe4guides.com</link>, écrits par la communauté.",
     "sourceDataDragon": "Champions, objets et runes de LoL : <link>Data Dragon</link>.",
     "sourceLiquipedia": "E-sport : <link>Liquipedia</link> et ses contributeurs, <license>CC BY-SA 3.0</license>.",
-    "sourceVisuals": "Visuels de l'accueil : Steam (Age of Empires IV, Microsoft) et Data Dragon (Riot Games)."
+    "sourceVisuals": "Visuels de l'accueil : Steam (Age of Empires IV, Microsoft), Data Dragon (Riot Games) et Blizzard (StarCraft II)."
   },
   "LanguageSwitcher": {
     "label": "Read 1DIFF in English",
@@ -205,7 +206,9 @@
     "productionDesc": "Les villageois nécessaires",
     "leaderboardsDesc": "Le top, par mode",
     "tournamentsDesc": "En cours et à venir",
-    "proPlayersDesc": "Les derniers vainqueurs"
+    "proPlayersDesc": "Les derniers vainqueurs",
+    "sc2EncyclopediaDesc": "Unités et bâtiments des 3 races",
+    "sc2LeaderboardsDesc": "Le top Grand Maître par région"
   },
   "Lol": {
     "loading": "Chargement…",
@@ -971,7 +974,9 @@
     "open": "Ouvrir la recherche",
     "close": "Fermer la recherche",
     "shortcut": "Rechercher (touche / ou Ctrl+K)",
-    "hint": "Tes comptes et tes favoris s'affichent en premier."
+    "hint": "Tes comptes et tes favoris s'affichent en premier.",
+    "sc2Label": "Chercher un joueur StarCraft II",
+    "sc2Placeholder": "Pseudo de joueur ou de pro"
   },
   "Aoe4Builds": {
     "searchLabel": "Chercher un build ou un auteur",
@@ -1250,6 +1255,10 @@
     "patches": {
       "title": "Patch notes Age of Empires IV en français",
       "description": "Les patch notes d'AoE IV triées par civilisation : civs renforcées et affaiblies, chiffres avant → après, correctifs. Mis à jour à chaque patch."
+    },
+    "sc2": {
+      "title": "StarCraft II : ladder, joueurs pro, e-sport et unités",
+      "description": "Cherche ton profil StarCraft II, suis le top Grand Maître par région, les grands tournois et toutes les unités des trois races."
     }
   },
   "Aoe4Maps": {
@@ -1379,5 +1388,134 @@
       "change": "Modifiée",
       "fix": "Correctifs"
     }
+  },
+  "Sc2": {
+    "title": "StarCraft II",
+    "searchLabel": "Chercher un joueur ou un pro",
+    "search": "Chercher",
+    "races": {
+      "terran": "Terran",
+      "protoss": "Protoss",
+      "zerg": "Zerg",
+      "random": "Aléatoire"
+    },
+    "leagues": {
+      "bronze": "Bronze",
+      "silver": "Argent",
+      "gold": "Or",
+      "platinum": "Platine",
+      "diamond": "Diamant",
+      "master": "Maître",
+      "grandmaster": "Grand Maître"
+    },
+    "regions": {
+      "EU": "Europe",
+      "US": "Amériques",
+      "KR": "Corée",
+      "CN": "Chine"
+    },
+    "topLadder": "Le sommet du ladder",
+    "seeLadder": "Tout le classement",
+    "raceShare": "Les races en Grand Maître",
+    "raceShareHint": "Part de chaque race chez les Grands Maîtres des trois régions.",
+    "tournaments": "Tournois",
+    "seeTournaments": "Tout l'e-sport",
+    "encyclopedia": "Encyclopédie",
+    "encyclopediaCount": "{units} unités et {buildings} bâtiments",
+    "unavailable": "SC2 Pulse ne répond pas pour le moment. Réessaie dans quelques minutes.",
+    "playersTitle": "Joueurs StarCraft II",
+    "searchHint": "Tape un pseudo de joueur ou de pro : les comptes les mieux classés apparaissent en premier.",
+    "resultsFor": "{count, plural, one {# compte} other {# comptes}} pour « {q} »",
+    "noResult": "Aucun compte trouvé pour « {q} ». Essaie un autre pseudo ou son nom de pro.",
+    "currentSeason": "Saison en cours",
+    "seasonN": "Saison {n}",
+    "mmr": "MMR",
+    "bestMmr": "Meilleur MMR",
+    "rankInRegion": "{rank}e sur {total} en {region}",
+    "winRate": "{pct} de victoires",
+    "record": "{wins} V – {losses} D",
+    "pastSeasons": "Saisons précédentes",
+    "lastGames": "Dernières parties 1v1",
+    "noGames": "Aucune partie 1v1 récente.",
+    "vs": "contre",
+    "noSeason": "Pas encore classé cette saison : une partie classée suffit pour apparaître.",
+    "pro": "Joueur pro",
+    "earnings": "Gains en tournoi",
+    "totalGames": "{n} parties classées",
+    "win": "Victoire",
+    "loss": "Défaite",
+    "other": "Autre",
+    "missing": "Ce joueur est introuvable.",
+    "streak": "{n, plural, one {# victoire} other {# victoires}} sur les {total} dernières parties",
+    "ladderTitle": "Classement 1v1",
+    "ladderIntro": "Les meilleurs Grands Maîtres de la saison {season}.",
+    "region": "Région",
+    "race": "Race",
+    "all": "Toutes",
+    "rank": "Rang",
+    "player": "Joueur",
+    "rating": "MMR",
+    "recordShort": "V – D",
+    "winRateShort": "Victoires",
+    "noLadderRows": "Personne avec cette race dans ce top pour l'instant.",
+    "esportTitle": "E-sport StarCraft II",
+    "ongoing": "En cours",
+    "upcoming": "À venir",
+    "winners": "Derniers vainqueurs",
+    "noOngoing": "Aucun tournoi en cours.",
+    "noUpcoming": "Aucun tournoi annoncé.",
+    "noWinners": "Aucun résultat récent.",
+    "beats": "bat",
+    "participants": "{n} joueurs",
+    "liquipediaDown": "Liquipedia ne répond pas pour le moment.",
+    "seeOnLiquipedia": "Voir sur Liquipedia",
+    "prosOnLadder": "Les pros sur le ladder",
+    "prosHint": "Les pros les mieux classés en Grand Maître cette saison, toutes régions.",
+    "encyclopediaTitle": "Encyclopédie StarCraft II",
+    "units": "Unités",
+    "buildings": "Bâtiments",
+    "minerals": "Minerai",
+    "gas": "Gaz",
+    "time": "Temps",
+    "supply": "Ravitaillement",
+    "providesSupply": "Fournit {n}",
+    "health": "Vie",
+    "shield": "Bouclier",
+    "armor": "Armure",
+    "speed": "Vitesse",
+    "sight": "Vision",
+    "attributes": "Attributs",
+    "flying": "Volant",
+    "weapons": "Attaque",
+    "targets": {
+      "ground": "Sol",
+      "air": "Air",
+      "any": "Sol et air"
+    },
+    "damage": "Dégâts",
+    "dps": "Dégâts par seconde",
+    "range": "Portée",
+    "cooldown": "Délai entre deux attaques",
+    "bonusVs": "+{n} contre {attr}",
+    "noWeapon": "Pas d'attaque directe.",
+    "baseValues": "Valeurs de base à la vitesse « Plus rapide », hors améliorations.",
+    "seconds": "{n} s",
+    "backToRace": "Tout le {race}",
+    "attrs": {
+      "Light": "Léger",
+      "Armored": "Blindé",
+      "Biological": "Biologique",
+      "Mechanical": "Mécanique",
+      "Psionic": "Psionique",
+      "Massive": "Massif",
+      "Heroic": "Héroïque",
+      "Detector": "Détecteur",
+      "Summoned": "Invoqué"
+    },
+    "sourcesPulse": "Joueurs et classements : <link>SC2 Pulse</link>, à partir de l'API Battle.net.",
+    "sourcesTechtree": "Unités et bâtiments : sc2-techtree (BurnySc2, licence MIT).",
+    "sourcesLiquipedia": "Tournois : Liquipedia, page « S-Tier Tournaments », mise à jour toutes les quelques heures.",
+    "unit": "Unité",
+    "building": "Bâtiment"
   }
 }

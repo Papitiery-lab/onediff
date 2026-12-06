@@ -5,12 +5,13 @@ import { CIV_GUIDE } from "@/games/aoe4/data/civ-guide";
 import { getCatalog, getTechnologies, type CatalogItem } from "@/games/aoe4/data/encyclopedia";
 import { getChampions, getItems } from "@/games/lol/data/ddragon";
 import { foldText, fuzzyRank } from "@/lib/fuzzy";
+import { searchPlayers as searchSc2Players } from "@/games/sc2/pulse/client";
 
 /** One suggestion under a search field. */
 /** `value` is what a form receives when the pick fills the field (a profile id for players). */
 export type Suggestion = { label: string; href: string; detail?: string; icon?: string; group?: string; value?: string };
 
-export const SOURCES = ["aoe4", "encyclopedie", "unites", "batiments", "technologies", "joueurs-aoe4", "champions", "objets"] as const;
+export const SOURCES = ["aoe4", "encyclopedie", "unites", "batiments", "technologies", "joueurs-aoe4", "champions", "objets", "joueurs-sc2"] as const;
 export type Source = (typeof SOURCES)[number];
 const isSource = (s: string | null): s is Source => SOURCES.includes(s as Source);
 
@@ -70,6 +71,13 @@ async function suggest(source: Source, q: string): Promise<Suggestion[]> {
         .slice(0, 8)
         .map((p) => ({ label: p.name, href: `/aoe4/joueurs/${p.profile_id}`, detail: p.country?.toUpperCase(), value: String(p.profile_id) }));
     }
+    case "joueurs-sc2":
+      return ((await searchSc2Players(q)) ?? []).slice(0, 8).map((p) => ({
+        label: p.pro ? `${p.pro.nickname} (${p.name})` : p.name,
+        href: `/sc2/joueurs/${p.id}`,
+        detail: [p.region, p.rating ?? p.ratingMax].filter(Boolean).join(" · "),
+        value: String(p.id),
+      }));
     case "champions":
       return fuzzyRank(q, await getChampions(), (c) => [c.name, c.id, c.title], (c) => c.name).map((c) => ({
         label: c.name,
@@ -93,7 +101,7 @@ export async function GET(req: Request) {
   const source = sp.get("source");
   const q = sp.get("q")?.trim() ?? "";
   // Players come from aoe4world, which needs 3 letters; the local lists answer from 2.
-  if (!isSource(source) || q.length < (source === "joueurs-aoe4" ? 3 : 2)) return Response.json({ hits: [] });
+  if (!isSource(source) || q.length < (source === "joueurs-aoe4" || source === "joueurs-sc2" ? 3 : 2)) return Response.json({ hits: [] });
   try {
     return Response.json({ hits: await suggest(source, q) });
   } catch (e) {
