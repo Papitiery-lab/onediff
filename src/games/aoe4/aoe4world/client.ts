@@ -196,7 +196,12 @@ export async function getGame(profileId: number, gameId: number): Promise<Game> 
 export async function getGameSummary(profileId: number, gameId: number): Promise<GameSummary> {
   "use cache: remote";
   cacheLife("days");
-  return getJson(`/players/${profileId}/games/${gameId}/summary?camelize=true`, SUMMARY_TIMEOUT_MS);
+  const path = `/players/${profileId}/games/${gameId}/summary?camelize=true`;
+  const summary = await getJson<GameSummary | { error?: string }>(path, SUMMARY_TIMEOUT_MS);
+  // Some games answer 200 with {"error":"No valid summaries found"}: treat it as the 404 it means,
+  // so every caller's "no summary" path applies instead of a crash on summary.players.
+  if (!summary || !Array.isArray((summary as GameSummary).players)) throw new Aoe4WorldError(404, `${BASE}${path}`);
+  return summary as GameSummary;
 }
 
 /**
