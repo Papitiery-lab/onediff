@@ -9,7 +9,8 @@ import { computeFacts, findings, THRESHOLDS, type Finding, type GameFacts } from
 
 export type UnitLine = { key: string; label: string; produced: number; lost: number };
 /** A build step; icon is the summary's icon path, for looking up the picture. */
-export type Step = { at: number; type: string; label: string; key?: string; icon?: string };
+/** named: false when no dictionary knew the item and label is only its humanized icon name. */
+export type Step = { at: number; type: string; label: string; key?: string; icon?: string; pbgid?: number; named?: boolean };
 
 export type PlayerReport = {
   player: SummaryPlayer;
@@ -101,14 +102,15 @@ export function buildSteps(player: SummaryPlayer, limit = 30): Step[] {
     if (isVillager(key)) continue;
     const at = Math.min(...[...b.finished, ...b.constructed].filter((t) => t > 0));
     if (!Number.isFinite(at)) continue;
+    const opts = { civ: player.civilization, type: b.type, icon: b.icon };
+    const upgrade = b.type === "Age" ? null : upgradeLabel(b.icon, key, player.civilization);
     const name =
-      b.type === "Age"
-        ? (AGES[Number(b.icon.match(/(\d)$/)?.[1])] ?? "Nouvel âge")
-        : upgradeLabel(b.icon, key, player.civilization) ?? label(key, "fr", { civ: player.civilization, type: b.type, icon: b.icon });
+      b.type === "Age" ? (AGES[Number(b.icon.match(/(\d)$/)?.[1])] ?? "Nouvel âge") : (upgrade ?? label(key, "fr", opts));
+    const named = b.type === "Age" || upgrade !== null || resolve(key, opts) !== undefined;
     const id = `${b.type}:${name}`;
     if (seen.has(id)) continue;
     seen.add(id);
-    steps.push({ at, type: b.type, label: name, key, icon: b.icon });
+    steps.push({ at, type: b.type, label: name, key, icon: b.icon, pbgid: b.pbgid, named });
   }
   return steps.sort((a, b) => a.at - b.at).slice(0, limit);
 }

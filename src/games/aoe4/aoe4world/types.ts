@@ -118,6 +118,8 @@ export type MapCivStats = CivStats & { map_id: number; map: string };
 export type BuildOrderItem = {
   id: string;
   icon: string;
+  /** Game id, the same as data.aoe4world variations[].pbgid. */
+  pbgid?: number;
   type: string;
   finished: number[];
   constructed: number[];
