@@ -206,9 +206,12 @@
     "productionDesc": "Les villageois nécessaires",
     "leaderboardsDesc": "Le top, par mode",
     "tournamentsDesc": "En cours et à venir",
-    "proPlayersDesc": "Les derniers vainqueurs",
+    "proPlayersDesc": "Le classement des pros",
     "sc2EncyclopediaDesc": "Unités et bâtiments des 3 races",
-    "sc2LeaderboardsDesc": "Le top Grand Maître par région"
+    "sc2LeaderboardsDesc": "Le top Grand Maître par région",
+    "proTierList": "Tier list pro",
+    "proTierListDesc": "Les civs des tournois",
+    "allToolsDesc": "Matchups, cartes, équipes…"
   },
   "Lol": {
     "loading": "Chargement…",
@@ -1284,7 +1287,7 @@
     "loseMost": "Celles qui y souffrent le plus",
     "tierList": "Tier list complète sur {map}",
     "detailLoading": "Chargement…",
-    "kind": "{kind, select, land {Terre} hybrid {Terre et eau} other {Eau}}",
+    "kind": "{kind, select, land {Terre} hybrid {Hybride (terre et eau)} other {Eau}}",
     "openness": "{value, select, open {Ouverte} mixed {Semi-ouverte} other {Fermée}}",
     "walls": "{value, select, easy {Facile à murer} medium {Se mure en partie} other {Dure à murer}}",
     "goldExposure": "{value, select, safe {Or à l'abri} mixed {Or en partie exposé} other {Or exposé}}",
@@ -1316,7 +1319,8 @@
       "lowGold": "Peu d'or : commerce, reliques et sites sacrés comptent double.",
       "highGold": "Beaucoup d'or : les unités chères (chevaliers, hommes d'armes) sont jouables longtemps.",
       "lowWood": "Peu de bois : placez bien les camps et gardez le bois pour l'essentiel."
-    }
+    },
+    "imagesSource": "Illustrations des cartes : Age of Empires Series Wiki (Fandom)."
   },
   "Privacy": {
     "title": "Confidentialité",
@@ -1526,5 +1530,37 @@
     "sourcesLiquipedia": "Tournois : Liquipedia (liste des tournois de la barre latérale), mise à jour toutes les quelques heures.",
     "unit": "Unité",
     "building": "Bâtiment"
+  },
+  "ProTier": {
+    "title": "Tier list des pros",
+    "metaTitle": "Tier list pro AoE IV (tournois)",
+    "source": "Source de la tier list",
+    "ladder": "Ladder",
+    "ladderDesc": "Les parties classées de tout le monde",
+    "pro": "Joueurs pro",
+    "proDesc": "Les derniers grands tournois",
+    "loading": "Lecture des tournois…",
+    "unavailable": "Liquipedia ne répond pas pour l'instant. Réessaie dans quelques minutes.",
+    "from": "D'après {games} parties et {drafts} drafts des derniers grands tournois :",
+    "played": "{count, plural, one {# jouée} other {# jouées}}",
+    "banned": "{count, plural, one {# ban} other {# bans}}",
+    "picked": "{count, plural, one {# choix} other {# choix}}",
+    "winRateHelp": "Taux de victoire dans ces tournois",
+    "method": "Comment on classe : 35 % pour la présence (parties jouées), 30 % pour les bans et snipes des drafts, 35 % pour le taux de victoire, ramené vers 50 % quand une civilisation a peu de parties. Puis les 12 % les mieux notées sont S, les 20 % suivantes A, 30 % B, 23 % C et le reste D.",
+    "methodNoDrafts": "Comment on classe : moitié présence (parties jouées), moitié taux de victoire, ramené vers 50 % quand une civilisation a peu de parties. Ces tournois ne publient pas leurs drafts : pas de bans.",
+    "sources": "Parties : pages Liquipedia des tournois S et A les plus récents. Bans et choix : drafts publics d'aoe2cm.net. Mise à jour toutes les quelques heures.",
+    "playersTitle": "Joueurs pro",
+    "playersMeta": "Joueurs pro AoE IV : classement Elo des tournois",
+    "playersIntro": "Le classement Elo des tournois d'aoe4world : chaque match officiel compte. Clique sur un joueur pour sa fiche e-sport, ou sur « Ses parties » pour ses parties classées analysées par 1DIFF.",
+    "rank": "Rang",
+    "player": "Joueur",
+    "rating": "Elo tournoi",
+    "games": "Matchs",
+    "winRate": "Victoires",
+    "ladderGames": "Ses parties",
+    "inactive": "inactif",
+    "more": "Joueurs suivants",
+    "prev": "Joueurs précédents",
+    "playersSource": "Classement Elo des tournois d'aoe4world, mis à jour toutes les quelques heures."
   }
 }

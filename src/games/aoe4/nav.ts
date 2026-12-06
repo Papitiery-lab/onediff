@@ -59,6 +59,7 @@ export const AOE4_NAV: GameNav = {
       links: [
         { href: "/aoe4/outils/simulateur", label: "simulator", desc: "simulatorDesc" },
         { href: "/aoe4/outils/production", label: "production", desc: "productionDesc" },
+        { href: "/aoe4/outils", label: "allTools", desc: "allToolsDesc" },
       ],
     },
     {
@@ -68,7 +69,8 @@ export const AOE4_NAV: GameNav = {
       links: [
         { href: "/aoe4/classements", label: "leaderboards", desc: "leaderboardsDesc" },
         { href: "/aoe4/esport", label: "tournaments", desc: "tournamentsDesc" },
-        { href: "/aoe4/esport#vainqueurs", label: "proPlayers", desc: "proPlayersDesc", match: ["/aoe4/esport/joueurs"] },
+        { href: "/aoe4/esport/joueurs", label: "proPlayers", desc: "proPlayersDesc" },
+        { href: "/aoe4/esport/tier-list", label: "proTierList", desc: "proTierListDesc" },
       ],
     },
   ],

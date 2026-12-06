@@ -1,0 +1,78 @@
+import type { Draft } from "./aoe2cm/draft";
+import { LP_CIVS, type TournamentPage } from "./liquipedia/tournament";
+
+/**
+ * Pro tier list: civilizations of recent tournaments, scored on how often pros play them,
+ * how often they ban them (or snipe them) in drafts, and how often they win with them.
+ */
+
+export type ProCivRow = {
+  civ: string;
+  played: number;
+  wins: number;
+  banned: number;
+  picked: number;
+  /** Win rate pulled towards 50 % when a civ has few games (5 wins and 5 losses added). */
+  adjustedWinRate: number;
+  score: number;
+  tier: "S" | "A" | "B" | "C" | "D";
+};
+
+export type ProMeta = { rows: ProCivRow[]; games: number; drafts: number };
+
+const clamp = (x: number) => Math.max(0, Math.min(1, x));
+
+/** Share of the ranking each tier takes, from the top. */
+const TIER_CUTS: [ProCivRow["tier"], number][] = [
+  ["S", 0.12],
+  ["A", 0.32],
+  ["B", 0.62],
+  ["C", 0.85],
+  ["D", 1],
+];
+
+export function proMeta(tournaments: TournamentPage[], drafts: Draft[]): ProMeta {
+  const rows = new Map<string, { played: number; wins: number; banned: number; picked: number }>();
+  const row = (civ: string) => {
+    let r = rows.get(civ);
+    if (!r) rows.set(civ, (r = { played: 0, wins: 0, banned: 0, picked: 0 }));
+    return r;
+  };
+  let games = 0;
+  for (const t of tournaments)
+    for (const s of t.stages)
+      for (const g of s.groups)
+        for (const m of g.matches)
+          for (const game of m.games) {
+            if (!game.winner) continue;
+            games++;
+            game.civs.forEach((code, i) => {
+              const civ = code ? LP_CIVS[code] : undefined;
+              if (!civ) return;
+              const r = row(civ);
+              r.played++;
+              if (game.winner === i + 1) r.wins++;
+            });
+          }
+  for (const d of drafts) {
+    for (const c of new Set([...d.bans[0], ...d.bans[1]])) row(c).banned++;
+    for (const c of new Set([...d.picks[0], ...d.picks[1]])) row(c).picked++;
+  }
+
+  const maxPlayed = Math.max(1, ...[...rows.values()].map((r) => r.played));
+  const maxBanned = Math.max(1, ...[...rows.values()].map((r) => r.banned));
+  const hasDrafts = drafts.length > 0;
+  const scored = [...rows].map(([civ, r]) => {
+    const adjustedWinRate = (r.wins + 5) / (r.played + 10);
+    // 40 % → 0, 60 % → 1: pro win rates rarely leave that band.
+    const win = clamp((adjustedWinRate - 0.4) / 0.2);
+    const play = r.played / maxPlayed;
+    const ban = r.banned / maxBanned;
+    const score = hasDrafts ? 0.35 * play + 0.3 * ban + 0.35 * win : 0.5 * play + 0.5 * win;
+    return { civ, ...r, adjustedWinRate, score };
+  });
+  scored.sort((a, b) => b.score - a.score || b.played - a.played);
+  const n = scored.length;
+  const out: ProCivRow[] = scored.map((r, i) => ({ ...r, tier: TIER_CUTS.find(([, cut]) => (i + 1) / n <= cut + 1e-9)![0] }));
+  return { rows: out, games, drafts: drafts.length };
+}

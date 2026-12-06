@@ -14,6 +14,7 @@ import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { TierSourceTabs } from "@/games/aoe4/components/tier-source-tabs";
 
 export const generateMetadata = (): Promise<Metadata> => seoPage("civs", PATH);
 
@@ -145,6 +146,7 @@ export default async function CivsPage({ searchParams }: PageProps<"/[locale]/ao
   return (
     <section className="space-y-5">
       <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
+      <TierSourceTabs current="ladder" />
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <Stats searchParams={searchParams as Promise<Search>} />
       </Suspense>

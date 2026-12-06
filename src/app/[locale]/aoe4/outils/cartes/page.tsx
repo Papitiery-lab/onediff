@@ -6,6 +6,7 @@ import { civLabel, formatTime } from "@/games/aoe4/aoe4world/labels";
 import type { CivStat } from "@/games/aoe4/aoe4world/types";
 import { MIN_GAMES, STATS_MODES } from "@/games/aoe4/aoe4world/stats";
 import { mapSheet } from "@/games/aoe4/maps/maps";
+import { MAP_IMAGES } from "@/games/aoe4/maps/map-images";
 import { MapSheetView, MapTags } from "@/games/aoe4/maps/map-sheet-view";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { Card, CardContent } from "@/components/ui/card";
@@ -84,8 +85,22 @@ async function Maps({ searchParams }: { searchParams: Promise<Search> }) {
                     aria-expanded={isOpen}
                     className="block space-y-2 hover:text-brand-text"
                   >
-                    <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                      <span className="font-medium">{m.map}</span>
+                    <span className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                      <span className="flex items-center gap-3">
+                        {sheet && MAP_IMAGES[sheet.slug] && (
+                          // Map icon from the Age of Empires Series Wiki (see map-images.ts).
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={MAP_IMAGES[sheet.slug]}
+                            alt=""
+                            width={isOpen ? 160 : 56}
+                            height={isOpen ? 160 : 56}
+                            loading="lazy"
+                            className={cn("shrink-0 rounded-md object-cover", isOpen ? "size-32 sm:size-40" : "size-14")}
+                          />
+                        )}
+                        <span className="font-medium">{m.map}</span>
+                      </span>
                       <span className="flex flex-wrap gap-x-4 text-xs text-muted-foreground tabular-nums">
                         <span>{t("share", { value: pct((m.games_count / total) * 100, lang) })}</span>
                         {m.duration_median && <span>{t("median", { value: formatTime(m.duration_median, lang) })}</span>}
@@ -124,6 +139,7 @@ export default async function MapsPage({ searchParams }: PageProps<"/[locale]/ao
     <section className="space-y-5">
       <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
       <p className="max-w-3xl text-muted-foreground">{t("intro")}</p>
+      <p className="text-xs text-muted-foreground">{t("imagesSource")}</p>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <Maps searchParams={searchParams as Promise<Search>} />
       </Suspense>
