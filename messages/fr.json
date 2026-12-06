@@ -906,7 +906,7 @@
     "vs": "Face à",
     "teamNotes": "L'équipe",
     "enemyNotes": "Contre eux",
-    "role": "{role, select, rush {Rush} pressure {Pression} fastCastle {Château rapide} other {Boom}}",
+    "role": "{role, select, rush {Rush âge sombre} pressure {Féodal agressif} fastCastle {Château rapide} other {2 TC}}",
     "position": "{position, select, flank {Flanc} other {Poche}}",
     "timing": "{key, select, army {Premières unités} feudal {Féodal} castle {Château} other {2e centre-ville}}",
     "army": "{army, select, cav {cavalerie} archer {archers} inf {infanterie} gun {unités à poudre} elephant {éléphants} other {moines}}",
@@ -925,10 +925,20 @@
       "holdEarly": "Ils sont forts plus tôt, au {age, select, 2 {Féodal} 3 {Château} other {Impérial}} : tenez puis prenez le dessus.",
       "sameSpike": "Même pic de puissance : l'économie fera la différence.",
       "answer": "Contre {army, select, cav {leur cavalerie} archer {leurs archers} inf {leur infanterie} gun {leurs unités à poudre} elephant {leurs éléphants} other {leurs moines}}, {civs} : {counter, select, spears {lanciers} cavAndMaa {cavalerie et hommes d'armes} archersXbows {archers puis arbalétriers} horsemenMangonels {cavaliers et mangonneaux} spearsXbows {lanciers et arbalétriers} other {cavalerie légère sur les moines}}.",
-      "raidTrade": "Ils commercent : coupez leurs routes avec {civs}."
+      "raidTrade": "Ils commercent : coupez leurs routes avec {civs}.",
+      "greedy": "{civs} : jeu économique, punissez-les au Féodal."
     },
-    "source": "D'après {games} parties classées du top {players} en équipe ({from} au {to}), les taux de victoire aoe4world et nos fiches de civs.",
-    "chanceLabel": "Victoire estimée"
+    "source": "D'après {games} parties classées du top {players} en équipe ({from} au {to}), les taux de victoire aoe4world, nos fiches de civs et les dégâts bonus de data.aoe4world.",
+    "chanceLabel": "Victoire estimée",
+    "tip": "{role, select, rush {Lanciers et archers dès 2 min, visez les villageois à l'or et au bois.} pressure {Féodal vers 4 min, harcelez et faites reculer les villageois.} fastCastle {Château vers 7 min, une tour ou des murs si on vous presse.} other {2e centre-ville vers 5 min, protégé par une tour.}}",
+    "usual": "D'habitude : {role, select, rush {rush âge sombre} pressure {Féodal agressif} fastCastle {Château rapide} other {2 TC}}",
+    "armyVs": "Armée à faire contre eux",
+    "armyUsual": "Armée type",
+    "theirArmy": "Leur armée habituelle",
+    "source1v1": "D'après les taux de victoire et les matchups aoe4world en classé 1v1, nos fiches de civs et les dégâts bonus de data.aoe4world.",
+    "best1v1": "Meilleures civs",
+    "bestVs1v1": "Meilleures civs contre {civs}",
+    "matchGames": "{n, plural, one {# partie} other {# parties}}"
   },
   "Seo": {
     "home": {
