@@ -10,7 +10,9 @@ import {
   deleteSession,
   normalizeEmail,
   removeGameAccount,
+  platformAccounts,
   removePlatformAccount,
+  savePlatformAccount,
   saveGameAccount,
   unlinkIdentity,
   type Provider,
@@ -19,7 +21,7 @@ import { emailConfigured, sendSignInLink } from "@/core/auth/email";
 import { getDb, hasDatabase } from "@/core/db";
 import { parseProfileIds } from "@/games/aoe4/aoe4world/accounts";
 import { getPlayer } from "@/games/aoe4/aoe4world/client";
-import { isPlatformId, platform } from "@/core/account/platforms";
+import { isPlatformId, MAX_PER_PLATFORM, parseRiotId, platform } from "@/core/account/platforms";
 
 const back = (to: string | null | undefined, fallback: string) => (to && to.startsWith("/") && !to.startsWith("//") ? to : fallback);
 
@@ -98,10 +100,26 @@ export async function signOut() {
   redirect("/compte");
 }
 
-/** Unlinks a Battle.net account (BattleTag) from the 1DIFF account. */
-export async function unlinkBattlenet(form: FormData) {
+/** Unlinks one account of a platform (a BattleTag, a Riot ID) from the 1DIFF account. */
+export async function unlinkPlatformAccount(form: FormData) {
   const c = await currentUser();
+  const p = String(form.get("platform") ?? "");
   const id = String(form.get("externalId") ?? "");
-  if (c && id) await removePlatformAccount(c.db, c.user.id, "battlenet", id);
+  if (c && isPlatformId(p) && id) await removePlatformAccount(c.db, c.user.id, p, id);
   redirect("/compte");
+}
+
+/** Adds a Riot ID ("Nom#TAG") by hand, shown as not verified until Riot sign-in is available. Several allowed. */
+export async function addRiotId(form: FormData) {
+  const riot = parseRiotId(String(form.get("riot") ?? ""));
+  if (!riot) redirect("/compte?erreur=riot");
+  const c = await currentUser();
+  if (!c) redirect("/compte?erreur=connexion");
+  const existing = await platformAccounts(c.db, c.user.id);
+  const mine = existing.filter((x) => x.platform === "riot");
+  const key = riot.id.toLowerCase();
+  if (!mine.some((x) => x.externalId === key) && mine.length >= MAX_PER_PLATFORM) redirect("/compte?erreur=trop-de-comptes");
+  // externalId is lower-cased so "Papi#EUW" and "papi#euw" are the same account; the label keeps the typing.
+  await savePlatformAccount(c.db, c.user.id, { platform: "riot", externalId: key, label: riot.id, verified: false });
+  redirect("/compte?ajout=riot");
 }

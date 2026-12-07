@@ -142,7 +142,10 @@
       "erreur:mdp-weak": "Mot de passe trop facile à deviner. Évite ton pseudo, ton e-mail et les suites courantes.",
       "erreur:mdp-different": "Les deux mots de passe ne sont pas identiques.",
       "erreur:mdp-actuel": "Le mot de passe actuel n'est pas le bon.",
-      "erreur:mdp-sans-email": "Ajoute d'abord une adresse e-mail pour pouvoir réinitialiser ton mot de passe."
+      "erreur:mdp-sans-email": "Ajoute d'abord une adresse e-mail pour pouvoir réinitialiser ton mot de passe.",
+      "ajout:riot": "Riot ID ajouté. Il reste marqué « non vérifié » en attendant la connexion Riot.",
+      "erreur:riot": "Riot ID invalide : écris-le sous la forme Nom#TAG.",
+      "erreur:trop-de-comptes": "Tu as atteint le maximum de comptes pour cette plateforme (10)."
     },
     "removed": "{name} retiré",
     "verifiedBy": "Vérifié par {platform}",
@@ -183,6 +186,28 @@
       "current": "Mot de passe actuel",
       "changePassword": "Changer le mot de passe",
       "setPassword": "Ajouter le mot de passe"
+    },
+    "platformAnother": "Relier un autre",
+    "riotLabel": "Riot ID",
+    "riotPlaceholder": "Riot ID (Nom#TAG) pour LoL et TFT",
+    "severalHint": "Tu peux relier plusieurs comptes par plateforme. Pour un autre compte Steam ou Battle.net, déconnecte-toi d'abord de la plateforme sur la page qui s'ouvre.",
+    "levels": {
+      "title": "Mes niveaux",
+      "down": "Indisponible pour le moment, réessaie plus tard.",
+      "soonRiot": "Niveau LoL et TFT bientôt (en attente de la clé Riot).",
+      "soonWow": "Niveau WoW bientôt.",
+      "game": {
+        "aoe4": "Age of Empires IV",
+        "sc2": "StarCraft II",
+        "lol": "League of Legends",
+        "tft": "Teamfight Tactics",
+        "wow": "World of Warcraft"
+      },
+      "ladder": {
+        "rm_solo": "Solo",
+        "rm_team": "Équipe",
+        "1v1": "1v1"
+      }
     }
   },
   "HomeSearch": {

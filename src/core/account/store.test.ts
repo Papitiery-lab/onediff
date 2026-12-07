@@ -126,3 +126,19 @@ describe("accounts", () => {
     expect(normalizeEmail("pas un mail")).toBeNull();
   });
 });
+
+describe("several accounts on one platform", () => {
+  it("keeps many BattleTags and Riot IDs, each removable, and never mixes users", async () => {
+    const a = await signInWith(db, discord, null);
+    const b = await signInWith(db, steam("9"), null);
+    await savePlatformAccount(db, a, { platform: "battlenet", externalId: "1", label: "Papi#1", verified: true });
+    await savePlatformAccount(db, a, { platform: "battlenet", externalId: "2", label: "Papi#2", verified: true });
+    await savePlatformAccount(db, a, { platform: "riot", externalId: "x#euw", label: "X#EUW", verified: false });
+    await savePlatformAccount(db, a, { platform: "riot", externalId: "y#euw", label: "Y#EUW", verified: false });
+    await savePlatformAccount(db, b, { platform: "riot", externalId: "x#euw", label: "X#EUW", verified: false });
+    expect((await platformAccounts(db, a)).map((x) => x.label).sort()).toEqual(["Papi#1", "Papi#2", "X#EUW", "Y#EUW"]);
+    await removePlatformAccount(db, a, "riot", "x#euw");
+    expect((await platformAccounts(db, a)).length).toBe(3);
+    expect((await platformAccounts(db, b)).length).toBe(1);
+  });
+});

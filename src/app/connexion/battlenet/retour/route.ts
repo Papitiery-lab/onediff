@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { currentUser, LINK_STATE_COOKIE } from "@/core/account/current";
-import { savePlatformAccount } from "@/core/account/store";
+import { platformAccounts, savePlatformAccount } from "@/core/account/store";
+import { MAX_PER_PLATFORM } from "@/core/account/platforms";
 import { battlenetUser } from "@/core/auth/battlenet";
 
 /** Battle.net sends the player back here with a one-time code; the BattleTag is stored as a verified account. */
@@ -22,6 +23,8 @@ export async function GET(request: NextRequest) {
     return null;
   });
   if (!user) return done("erreur=battlenet");
+  const known = (await platformAccounts(c.db, c.user.id)).filter((x) => x.platform === "battlenet");
+  if (known.length >= MAX_PER_PLATFORM && !known.some((x) => x.externalId === String(user.id))) return done("erreur=trop-de-comptes");
   await savePlatformAccount(c.db, c.user.id, { platform: "battlenet", externalId: String(user.id), label: user.battletag, verified: true });
   return done("ajout=battlenet");
 }
