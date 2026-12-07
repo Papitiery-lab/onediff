@@ -27,6 +27,16 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("World of Warcraft", "World of Warcraft"),
+        items: [
+          b("Recherche de personnage par simple pseudo : tous les personnages de ce nom, sur tous les royaumes, et leur fiche avec le score Mythic+.", "Character search by name alone: every character with that name, on every realm, and their sheet with the Mythic+ score."),
+          b("Fiche Retail : score, barre vers ton objectif (3 600 par défaut), donjons à pousser, dernières clés et raids. Fiche Forever : niveau, classe et équipement.", "Retail sheet: score, bar towards your goal (3,600 by default), dungeons to push, latest keys and raids. Forever sheet: level, class and gear."),
+          b("Mythic+ dans le site : affixes de la semaine, paliers de score (Explorateur à Mythe), donjons de la saison et meilleures clés par région et par donjon, avec un lien vers chaque joueur.", "Mythic+ in the site: this week's affixes, score levels (Explorer to Myth), season dungeons and the best keys by region and dungeon, each player linking to their sheet."),
+          b("Guides PvE : le butin de chaque donjon et raid, boss par boss. Le PvP arrive ensuite.", "PvE guides: the loot of every dungeon and raid, boss by boss. PvP comes next."),
+          b("E-sport WoW : les tournois du circuit (Arena World Championship, Mythic Dungeon International) avec une page par tournoi.", "WoW esports: the circuit's tournaments (Arena World Championship, Mythic Dungeon International) with a page per tournament."),
+        ],
+      },
+      {
         title: b("Compte et pronostics", "Account and predictions"),
         items: [
           b("Pronostics e-sport : vote pour le vainqueur d'un match, gagne des points, grimpe au classement et décroche les badges de Bronze à Conquérant.", "Esports predictions: vote for a match's winner, earn points, climb the leaderboard and unlock badges from Bronze to Conqueror."),
