@@ -48,7 +48,7 @@ async function ProTiers({ searchParams }: { searchParams: Promise<{ carte?: stri
         items={KINDS.map((k) => ({ value: k, label: t(`kind.${k}`), href: k === "all" ? "/aoe4/esport/tier-list" : `/aoe4/esport/tier-list?carte=${k}` }))}
       />
       <p className="text-sm text-muted-foreground">
-        {kind === "all" ? t("from", { games: data.games, drafts: data.drafts }) : t("fromKind", { games: view.games })}{" "}
+        {kind === "all" ? t("from", { games: data.games, drafts: data.drafts }) : t("fromKind", { games: view.games, n: data.kindTournaments })}{" "}
         {data.tournaments.map((x, i) => (
           <span key={x.page}>
             {i > 0 && ", "}
@@ -59,6 +59,22 @@ async function ProTiers({ searchParams }: { searchParams: Promise<{ carte?: stri
         ))}
         .
       </p>
+      {kind !== "all" && (
+        <div className="space-y-1.5 text-sm">
+          <p className="text-muted-foreground">{t("mapsPlayed")}</p>
+          {data.mapsByKind[kind as MapKind].length === 0 ? (
+            <p className="text-muted-foreground">{t("noMapOfKind")}</p>
+          ) : (
+            <ul className="flex flex-wrap gap-1.5">
+              {data.mapsByKind[kind as MapKind].map((m) => (
+                <li key={m.name} className="rounded-md border border-border px-2 py-0.5 text-xs">
+                  {m.name} <span className="text-muted-foreground tabular-nums">· {m.games}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
       <div className="space-y-3">
         {tiers.map(({ tier, rows }, i) => (
           <Card key={tier} size="sm" className={i === 0 ? "shadow-stack mr-2.5 mb-5" : undefined}>

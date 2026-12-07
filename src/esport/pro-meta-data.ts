@@ -28,10 +28,20 @@ export function mapKindOf(name: string | null): MapKind {
 
 /** How many recent S- or A-tier tournaments feed (Martin, 07/12: only the latest, the closest to the last patch) the pro tier list. */
 export const PRO_TOURNAMENTS = 1;
+/**
+ * The land / hybrid / water lists read more tournaments than the main one (Martin, 07/12: the "water" list was empty):
+ * a single event rarely plays every kind of map.
+ */
+export const KIND_TOURNAMENTS = 4;
 
 export type ProMetaData = ProMeta & {
   /** The same list for the games played on land, hybrid and water maps (games only, no drafts). */
-  byKind: Record<MapKind, ProMeta>; tournaments: { page: string; name: string; tier: string | null; end: string | null }[] };
+  byKind: Record<MapKind, ProMeta>;
+  /** The maps played in those games, by kind, most played first. */
+  mapsByKind: Record<MapKind, { name: string; games: number }[]>;
+  /** How many tournaments the by-kind lists read. */
+  kindTournaments: number;
+  tournaments: { page: string; name: string; tier: string | null; end: string | null }[] };
 
 /**
  * Pro tier list from the latest big tournaments (ongoing or finished, S and A tiers).
@@ -44,27 +54,36 @@ export async function proMetaData(): Promise<ProMetaData | null> {
   const picked = [...list.ongoing, ...list.finished]
     .filter((t) => t.tier === "S-Tier" || t.tier === "A-Tier")
     .sort((a, b) => (b.end ?? "").localeCompare(a.end ?? ""))
-    .slice(0, PRO_TOURNAMENTS);
+    .slice(0, KIND_TOURNAMENTS);
   const pages: TournamentPage[] = [];
+  const mainPages: TournamentPage[] = [];
   // One after the other, 2 s apart: the site-wide Liquipedia pace allows one query every 2 s.
   for (const [i, t] of picked.entries()) {
     const page = decodeURIComponent(t.url.split("/ageofempires/")[1] ?? "");
     if (!page) continue;
     if (i > 0) await new Promise((r) => setTimeout(r, 2100));
     const p = await aoe4Tournament(page);
-    if (p && p !== "missing") pages.push(p);
+    if (p && p !== "missing") {
+      pages.push(p);
+      if (i < PRO_TOURNAMENTS) mainPages.push(p);
+    }
   }
-  if (!pages.length) {
+  if (!mainPages.length) {
     cacheLife("minutes");
     return null;
   }
   // A tournament held back by the pace: try again soon rather than keep a partial list for hours.
   if (pages.length < picked.length) cacheLife("minutes");
   else cacheLife("hours");
-  const ids = pages.flatMap((p) => p.stages.flatMap((s) => s.groups.flatMap((g) => g.matches.filter((m) => m.winner).flatMap((m) => m.civDrafts))));
+  const ids = mainPages.flatMap((p) => p.stages.flatMap((s) => s.groups.flatMap((g) => g.matches.filter((m) => m.winner).flatMap((m) => m.civDrafts))));
   const { drafts } = await civDrafts(ids, 400);
   const byKind = Object.fromEntries(
     (["land", "hybrid", "water"] as const).map((k) => [k, proMeta(pages, drafts, (name) => mapKindOf(name) === k)]),
   ) as Record<MapKind, ProMeta>;
-  return { ...proMeta(pages, drafts), byKind, tournaments: pages.map((p) => ({ page: p.page, name: p.name, tier: p.tier, end: p.end })) };
+  const mapGames = new Map<string, number>();
+  for (const p of pages) for (const st of p.stages) for (const g of st.groups) for (const m of g.matches) for (const game of m.games) if (game.winner && game.map) mapGames.set(game.map, (mapGames.get(game.map) ?? 0) + 1);
+  const mapsByKind: Record<MapKind, { name: string; games: number }[]> = { land: [], hybrid: [], water: [] };
+  for (const [name, games] of mapGames) mapsByKind[mapKindOf(name)].push({ name, games });
+  for (const k of ["land", "hybrid", "water"] as const) mapsByKind[k].sort((a, b) => b.games - a.games || a.name.localeCompare(b.name));
+  return { ...proMeta(mainPages, drafts), byKind, mapsByKind, kindTournaments: pages.length, tournaments: mainPages.map((p) => ({ page: p.page, name: p.name, tier: p.tier, end: p.end })) };
 }
