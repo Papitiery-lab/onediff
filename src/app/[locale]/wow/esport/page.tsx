@@ -1,8 +1,9 @@
 import { Suspense } from "react";
+import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import { PageSources } from "@/components/common/page-sources";
 import { wowTournaments } from "@/esport/liquipedia/client";
-import { ExtLink, WowTournamentList } from "@/games/wow/components/wow-parts";
+import { WowTournamentList } from "@/games/wow/components/wow-parts";
 
 export async function generateMetadata() {
   return { title: (await getTranslations("Wow"))("esportTitle") };
@@ -52,9 +53,16 @@ export default async function Page() {
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">{t("follow")}</h2>
         <div className="grid gap-3 sm:grid-cols-3">
-          <ExtLink href="https://liquipedia.net/worldofwarcraft/Main_Page" title="Liquipedia WoW" hint={t("linkLiquipediaHint")} />
-          <ExtLink href="https://worldofwarcraft.blizzard.com/fr-fr/esports" title={t("linkBlizzard")} hint={t("linkBlizzardHint")} />
-          <ExtLink href="https://raider.io/mythic-plus-rankings" title="Raider.io" hint={t("linkRankingsHint")} />
+          {[
+            { href: "/wow/mythique-plus", title: t("esportFollowRankings"), hint: t("esportFollowRankingsHint") },
+            { href: "/wow/mythique-plus/tier-list", title: t("tierTitle"), hint: t("esportFollowTierHint") },
+            { href: "/wow/pvp", title: t("pvpMetaTitle"), hint: t("pvpMetaIntro") },
+          ].map((c) => (
+            <Link key={c.href} href={c.href} className="block rounded-xl border border-border bg-card p-4 transition-colors hover:border-brand/60">
+              <span className="block font-medium">{c.title}</span>
+              <span className="block text-sm text-muted-foreground">{c.hint}</span>
+            </Link>
+          ))}
         </div>
       </section>
       <PageSources summary={t("liquipediaCredit")}>{t("sourceLiquipedia")}</PageSources>

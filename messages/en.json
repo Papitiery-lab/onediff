@@ -1050,7 +1050,9 @@
     "wowForeverSoonDesc": "This part is coming",
     "wowMeDesc": "Find a character",
     "wowTalents": "Talents",
-    "wowTalentsDesc": "Compare two profiles and simulate a tree"
+    "wowTalentsDesc": "Compare two profiles and simulate a tree",
+    "wowPvpTier": "PvP tier list",
+    "wowPvpTierDesc": "The most played specs in arena"
   },
   "Lol": {
     "loading": "Loading…",
@@ -3497,7 +3499,7 @@
     "pveTitle": "PvE guides",
     "pveIntro": "Mythic+ and raids: what to play and where to find your gear.",
     "pvpTitle": "PvP guides",
-    "pvpIntro": "Arenas and battlegrounds. This part comes after PvE.",
+    "pvpIntro": "For each specialization, the best arena ladder players: open their sheet to see gear and talents.",
     "soonBadge": "Soon",
     "planned": "Planned",
     "pveLoot": "Items and drop sources",
@@ -3678,7 +3680,18 @@
     "simPoints": "Points",
     "simShare": "Copy link",
     "simCopied": "Link copied",
-    "simHint": "Tap a node to light or clear it. The game's point rules are not enforced."
+    "simHint": "Tap a node to light or clear it. The game's point rules are not enforced.",
+    "pvpTierTitle": "PvP tier list",
+    "pvpTierIntro": "The specializations most played by the best players of each arena bracket. The tier shows usage, not a power test.",
+    "pvpTierBasis": "Based on the top {n} EU ladder players.",
+    "pvpTierLink": "See the PvP tier list",
+    "pvpCompareTop": "Compare the top two players' talents",
+    "esportFollowRankings": "Mythic+ rankings",
+    "esportFollowRankingsHint": "The season's best keys, by dungeon and region",
+    "esportFollowTierHint": "The specializations most played at the top of keys",
+    "creditRaiderio": "Scores and keys:",
+    "creditLogs": "Parses:",
+    "pvpTierShare": "{pct}% of players"
   },
   "PokemonArena": {
     "builderTeam": "My team from the builder",
