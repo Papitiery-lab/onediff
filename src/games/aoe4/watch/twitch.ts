@@ -47,3 +47,16 @@ export async function twitchVods(login: string): Promise<TwitchVod[]> {
     return [];
   }
 }
+
+/** One authenticated Twitch Helix GET (path starts with "/helix/…"); null when no key is set or Twitch fails. */
+export async function twitchApi<T>(path: string): Promise<T | null> {
+  if (!twitchEnabled) return null;
+  try {
+    const res = await fetch(`https://api.twitch.tv${path}`, { headers: { "Client-Id": ID!, Authorization: `Bearer ${await token()}` } });
+    if (!res.ok) throw new Error(`Twitch ${res.status} on ${path}`);
+    return (await res.json()) as T;
+  } catch (e) {
+    console.error(e);
+    return null;
+  }
+}

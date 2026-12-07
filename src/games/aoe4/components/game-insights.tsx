@@ -1,9 +1,9 @@
+import { CivSlugFlag } from "./civ-flag";
 import { ScrollRow } from "@/components/common/scroll-row";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import type { GameReport } from "@/games/aoe4/analysis/game";
 import type { AgeRace, DuelRow, Leader, Opening, Title } from "@/games/aoe4/analysis/insights";
-import { civLabel } from "@/games/aoe4/aoe4world/labels";
 
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
 const nf = new Intl.NumberFormat("fr-FR");
@@ -66,14 +66,16 @@ export function PlayersOverview({ report, insights, viewer }: { report: GameRepo
                     <Link href={`/aoe4/joueurs/${p.profileId}`} className="font-medium hover:text-brand-text">
                       {p.player.name}
                     </Link>
-                    <span className="text-xs text-muted-foreground">{civLabel(p.player.civilization)}</span>
+                    <CivSlugFlag civ={p.player.civilization} className="h-5" />
                   </div>
                   {ins && (
                     <>
                       <p className="mt-2 text-sm">
                         <span className="font-pixel text-[11px] uppercase text-muted-foreground">Ouverture </span>
                         <span className="font-medium">{ins.opening.label}</span>{" "}
-                        <span className="tabular-nums text-muted-foreground">{ins.opening.confidence} %</span>
+                        <span className="tabular-nums text-muted-foreground" title="Notre certitude que cette ouverture est la bonne, d’après les premiers bâtiments et unités du build order.">
+                          (sûr à {ins.opening.confidence} %)
+                        </span>
                       </p>
                       {ins.opening.reason && <p className="text-xs text-muted-foreground">{ins.opening.reason}</p>}
                       {ins.titles.length > 0 && (

@@ -50,11 +50,11 @@ export function EconomyView({ report, viewer, myTeam, ages, solo }: { report: Ec
       <ReadingList readings={report.readings} />
 
       <div className="rounded-xl border border-border bg-card p-4">
-        <p className="mb-2 text-sm font-medium">Revenu par minute{solo ? "" : ", moyenne par joueur"}</p>
+        <p className="mb-2 text-sm font-medium">Revenu par minute{solo ? "" : " : ce joueur contre la moyenne d’en face"}</p>
         <ArmyChart
           points={report.income}
           ages={ages}
-          names={{ mine: solo ? "Toi" : "Ton équipe", theirs: "En face" }}
+          names={{ mine: solo ? "Toi" : "Ce joueur", theirs: solo ? "Adversaire" : "Moyenne d’en face" }}
           label="Ressources récoltées par minute"
           note="Toutes ressources, échantillonné toutes les 20 s. Traits pointillés : tes passages d'âge."
         />

@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 import type { GamePreview } from "@/games/aoe4/analysis/preview";
 import { CURVES } from "@/games/aoe4/analysis/scoreboard";
 import { ScoreChart } from "./score-chart";
-import { ApmBars } from "./apm-bars";
 
 type State = { status: "idle" | "loading" | "error" } | { status: "ready"; data: GamePreview };
 
@@ -78,7 +77,7 @@ export function GameRowShell({
         </Link>
       </div>
       {open && (
-        <div id={panelId} className="space-y-4 border-t border-border/60 bg-background/40 px-3 py-4 animate-in fade-in slide-in-from-top-1">
+        <div id={panelId} className="min-w-0 space-y-4 overflow-hidden border-t border-border/60 bg-background/40 px-3 py-4 animate-in fade-in slide-in-from-top-1">
           {state.status === "ready" ? (
             <Preview data={state.data} viewer={profileId} href={href} />
           ) : state.status === "error" ? (
@@ -98,13 +97,12 @@ function Preview({ data, viewer, href }: { data: GamePreview; viewer: number; hr
   const fmt = (n: number) => n.toLocaleString(lang === "en" ? "en-GB" : "fr-FR");
   const myTeam = data.rows.find((r) => r.profileId === viewer)?.team;
   const teams = [...new Set(data.rows.map((r) => r.team))].sort((a, b) => Number(b === myTeam) - Number(a === myTeam));
-  const best = (k: "score" | "military" | "workers" | "kills" | "apm") => Math.max(...data.rows.map((r) => r[k]));
+  const best = (k: "score" | "military" | "workers" | "kills") => Math.max(...data.rows.map((r) => r[k]));
   const cols = [
     { k: "score", label: t("score") },
     { k: "military", label: t("military"), cls: "hidden sm:table-cell" },
     { k: "workers", label: t("workers") },
     { k: "kills", label: t("kd") },
-    { k: "apm", label: t("apm"), cls: "hidden sm:table-cell" },
   ] as const;
   return (
     <>
@@ -120,13 +118,12 @@ function Preview({ data, viewer, href }: { data: GamePreview; viewer: number; hr
           aria: t("chartAria"),
         }}
       />
-      <ApmBars curves={data.curves} viewer={viewer} labels={{ title: t("apmTitle"), note: t("apmNote"), unit: t("apm") }} />
       <table className="w-full text-sm">
         <thead>
           <tr className="text-left text-xs text-muted-foreground">
             <th scope="col" className="py-1.5 font-medium">{t("player")}</th>
             {cols.map((c) => (
-              <th key={c.k} scope="col" className={cn("py-1.5 text-right font-medium", "cls" in c && c.cls)}>
+              <th key={c.k} scope="col" className={cn("whitespace-nowrap py-1.5 pl-3 text-right font-medium", "cls" in c && c.cls)}>
                 {c.label}
               </th>
             ))}
@@ -142,7 +139,13 @@ function Preview({ data, viewer, href }: { data: GamePreview; viewer: number; hr
                     <span className="flex min-w-0 items-center gap-2">
                       <span aria-hidden className={cn("h-5 w-1 shrink-0 rounded-full", r.won ? "bg-success" : "bg-danger")} />
                       <img src={`/aoe4/flags/${r.civ}.png`} alt="" width={36} height={20} className="h-4 w-auto shrink-0" />
-                      <span className="truncate">{r.name}</span>
+                      {r.profileId > 0 ? (
+                        <Link href={`/aoe4/joueurs/${r.profileId}`} className="max-w-[7.5rem] truncate hover:text-info-text hover:underline sm:max-w-none">
+                          {r.name}
+                        </Link>
+                      ) : (
+                        <span className="max-w-[7.5rem] truncate sm:max-w-none">{r.name}</span>
+                      )}
                     </span>
                   </td>
                   {cols.map((c) => {
@@ -150,7 +153,7 @@ function Preview({ data, viewer, href }: { data: GamePreview; viewer: number; hr
                     return (
                       <td
                         key={c.k}
-                        className={cn("py-2 text-right font-mono tabular-nums", "cls" in c && c.cls, c.k !== "kills" && v === best(c.k) && "text-mustard")}
+                        className={cn("whitespace-nowrap py-2 pl-3 text-right font-mono tabular-nums", "cls" in c && c.cls, c.k !== "kills" && v === best(c.k) && "text-mustard")}
                       >
                         {c.k === "kills" ? (
                           <>

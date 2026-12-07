@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
-import { impactPoints, mvp } from "./mvp";
+import { impactPoints, mvp, villagerWeight } from "./mvp";
 
 const empty = { timestamps: [], food: [], gold: [], stone: [], wood: [] };
 const unit = (icon: string, finished: number[], destroyed: number[] = []) => ({ id: icon, icon, type: "Unit", finished, constructed: [], destroyed });
@@ -40,8 +40,8 @@ describe("impact points", () => {
   it("credits enemy villager deaths to the player whose army was there, double before 10:00", () => {
     const raider = impactPoints(game).find((x) => x.name === "raider")!;
     expect(raider.villagersKilled).toBe(10);
-    // 10 villagers × 8 + 5 kills + 8000 / 250
-    expect(raider.points).toBe(80 + 5 + 32);
+    // 10 villagers × 8 + 5 kills + 8000 / 200
+    expect(raider.points).toBe(80 + 5 + 40);
   });
 
   it("makes the early raider MVP over a boomer with far more resources", () => {
@@ -50,5 +50,13 @@ describe("impact points", () => {
 
   it("takes away points for villagers lost", () => {
     expect(impactPoints(game).find((x) => x.name === "victim")!.points).toBe(-20);
+  });
+
+  it("lets the value of a villager fade after 20:00, down to a quarter at 40:00", () => {
+    expect(villagerWeight(600)).toBe(1);
+    expect(villagerWeight(1200)).toBe(1);
+    expect(villagerWeight(1800)).toBeCloseTo(0.625);
+    expect(villagerWeight(2400)).toBeCloseTo(0.25);
+    expect(villagerWeight(4000)).toBeCloseTo(0.25);
   });
 });

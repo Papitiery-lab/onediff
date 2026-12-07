@@ -32,7 +32,7 @@ import {
 } from "@/games/aoe4/aoe4world/player-stats";
 import type { Player } from "@/games/aoe4/aoe4world/types";
 import { PlayerTabs } from "@/games/aoe4/components/player-tabs";
-import { flagSrc } from "@/games/aoe4/components/civ-flag";
+import { CivSlugFlag, flagSrc } from "@/games/aoe4/components/civ-flag";
 import { StatBlock, TitleTag, WinRow } from "@/games/aoe4/components/stat-blocks";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Lang } from "@/i18n/format";
@@ -294,16 +294,30 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
   // Not awaited: the blocks read from the summaries stream in, the rest of the page shows at once.
   const read: Read = digests(wanted).then((list) => new Map(list.map((d) => [d.gameId, d])));
   const mates = frequentTeammates(games, ids);
-  const civs = byWinRate(civTally(games)).slice(0, 10);
+  const civs = civTally(games).sort((a, b) => b.games - a.games || b.winRate - a.winRate).slice(0, 10);
+  const civTotal = Math.max(1, civTally(games).reduce((n, c) => n + c.games, 0));
   const enemyCivs = byWinRate(enemyCivTally(games), 2).reverse().slice(0, 10);
   const maps = mapTally(games).slice(0, 8);
   const durations = durationTally(games);
   const isTeam = filter.key !== "rm_solo" && filter.key !== "qm_1v1";
-  // Matchups and strategies need many games: they use every season read, not only the chosen one.
-  const matchups = bestAndWorst(matchupTally(all, isTeam));
+  // Matchups need many games: every season read, ranked only (Martin, 07/12), 1v1 apart from team games.
+  const rankedSolo = all.filter((g) => g.game.kind === "rm_solo" || g.game.kind === "rm_1v1");
+  const rankedTeam = all.filter((g) => /^rm_(team|[2-4]v[2-4])/.test(g.game.kind));
+  const matchupBlocks = [
+    { id: "solo", title: t("matchupsSolo"), hint: t("matchupsSoloHint", { count: rankedSolo.length }), team: false, list: bestAndWorst(matchupTally(rankedSolo, false)), count: rankedSolo.length },
+    { id: "team", title: t("matchupsTeam"), hint: t("matchupsTeamHint", { count: rankedTeam.length }), team: true, list: bestAndWorst(matchupTally(rankedTeam, true)), count: rankedTeam.length },
+  ].filter((m) => m.count > 0);
   const matchupName = (key: string) => {
     const [a, b] = key.split(">");
-    return b ? t("versus", { mine: civLabel(a, lang), theirs: civLabel(b, lang) }) : t("against", { civ: civLabel(a, lang) });
+    return b ? (
+      <span className="flex items-center gap-1.5">
+        <CivSlugFlag civ={a} lang={lang} className="h-5" />
+        <span aria-hidden className="text-muted-foreground">›</span>
+        <CivSlugFlag civ={b} lang={lang} className="h-5" />
+      </span>
+    ) : (
+      <CivSlugFlag civ={a} lang={lang} className="h-5" />
+    );
   };
 
   return (
@@ -343,7 +357,18 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
             <div className="flex flex-col gap-3">
               <p className="font-pixel text-[11px] uppercase text-success">{t("myCivs")}</p>
               {civs.map((c) => (
-                <WinRow key={c.key} name={<CivName civ={c.key} lang={lang} />} rate={c.winRate} games={c.games} wins={c.wins} />
+                <WinRow
+                  key={c.key}
+                  name={
+                    <span className="flex items-center gap-2">
+                      <CivName civ={c.key} lang={lang} />
+                      <span className="font-mono text-[11px] font-normal text-muted-foreground tabular-nums">{Math.round((100 * c.games) / civTotal)} %</span>
+                    </span>
+                  }
+                  rate={c.winRate}
+                  games={c.games}
+                  wins={c.wins}
+                />
               ))}
             </div>
             <div className="flex flex-col gap-3">
@@ -359,19 +384,21 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
 
       {all.length > 0 && (
         <div className="grid items-start gap-4">
-          <StatBlock title={t("matchups")} hint={t(isTeam ? "matchupsTeamHint" : "matchupsSoloHint", { count: all.length })}>
-            <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-              {(["good", "bad"] as const).map((side) => (
-                <div key={side} className="flex flex-col gap-3">
-                  <p className={`font-pixel text-[11px] uppercase ${side === "good" ? "text-success" : "text-danger"}`}>{t(side === "good" ? "favourable" : "unfavourable")}</p>
-                  {matchups[side].length === 0 && <p className="text-[13px] text-muted-foreground">{t("notEnough")}</p>}
-                  {matchups[side].map((m) => (
-                    <WinRow key={m.key} name={matchupName(m.key)} rate={m.winRate} games={m.games} wins={m.wins} />
-                  ))}
-                </div>
-              ))}
-            </div>
-          </StatBlock>
+          {matchupBlocks.map((m) => (
+            <StatBlock key={m.id} title={m.title} hint={m.hint}>
+              <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+                {(["good", "bad"] as const).map((side) => (
+                  <div key={side} className="flex flex-col gap-3">
+                    <p className={`font-pixel text-[11px] uppercase ${side === "good" ? "text-success" : "text-danger"}`}>{t(side === "good" ? "favourable" : "unfavourable")}</p>
+                    {m.list[side].length === 0 && <p className="text-[13px] text-muted-foreground">{t("notEnough")}</p>}
+                    {m.list[side].map((x) => (
+                      <WinRow key={x.key} name={matchupName(x.key)} rate={x.winRate} games={x.games} wins={x.wins} />
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </StatBlock>
+          ))}
 
           <Suspense fallback={<BlockSkeleton title={t("strategies")} h="h-40" />}>
             <StrategiesBlock read={read} games={all.slice(0, STRATEGY_SUMMARIES)} />

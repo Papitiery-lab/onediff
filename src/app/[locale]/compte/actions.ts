@@ -54,7 +54,7 @@ export async function removeLinkedAccount(form: FormData) {
   const profileId = Number(form.get("profileId")) || undefined;
   if (hasDatabase()) {
     const c = await currentUser();
-    if (c && profileId) await removeGameAccount(c.db, c.user.id, "aoe4", profileId);
+    if (c && profileId) await removeGameAccount(c.db, c.user.id, form.get("game") === "sc2" ? "sc2" : "aoe4", profileId);
     redirect(back(String(form.get("retour") ?? ""), "/compte"));
   }
   await writeSession(removeAccount(await readSession(), { steamId, profileId }));

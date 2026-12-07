@@ -95,6 +95,10 @@ const describe = (s: HolySide) =>
     .filter(Boolean)
     .join(" et ");
 
+/** Villagers a player lost during the game (any kind, mounted ones included). */
+const villagersLostBy = (p: SummaryPlayer) =>
+  p.buildOrder.filter((it) => it.type === "Unit" && /(^|\/)(mounted_)?villager$/.test(it.icon.replace(/\.png$/, ""))).reduce((n, it) => n + it.destroyed.length, 0);
+
 /** Readings on idle town center and on sacred sites and relics. */
 export function missedReadings(summary: GameSummary, profileId: number): Reading[] {
   const me = summary.players.find((p) => Number(p.profileId) === profileId);
@@ -136,6 +140,24 @@ export function missedReadings(summary: GameSummary, profileId: number): Reading
         title: "Ton agression a coupé sa production",
         detail: `Pendant tes attaques, ${victims} ${caused.length > 1 || victims.includes(" et ") ? "ont" : "a"} arrêté de produire des villageois : environ ${count(denied, "villageois", "villageois")} en moins pour eux, comptés dans tes points MVP. La première coupure : de ${clock(caused[0].from)} à ${clock(caused[0].to)}.`,
       });
+  }
+
+  // Villagers lost to raids, and raids avoided or landed (Martin, 07/12).
+  const foes = summary.players.filter((p) => Number(p.team) !== Number(me.team));
+  const lostMine = villagersLostBy(me);
+  const lostFoes = foes.length ? foes.reduce((n, p) => n + villagersLostBy(p), 0) / foes.length : 0;
+  if (lostMine >= 8 && lostMine >= 1.5 * lostFoes) {
+    out.push({
+      tone: lostMine >= 20 ? "bad" : "risky",
+      title: "Villageois perdus",
+      detail: `${count(lostMine, "villageois perdu", "villageois perdus")}, contre ${Math.round(lostFoes)} en moyenne pour les adversaires. Chaque villageois perdu vaut environ 50 ressources de production en moins et un temps de remplacement : surveille les zones de récolte isolées, garde des unités près des lignes de villageois et rentre-les au centre-ville quand un raid arrive.`,
+    });
+  } else if (lostFoes >= 8 && lostMine <= lostFoes / 2) {
+    out.push({
+      tone: "good",
+      title: "Raids maîtrisés",
+      detail: `Tu as perdu ${count(lostMine, "villageois", "villageois")}, contre ${Math.round(lostFoes)} en moyenne en face : tes villageois sont restés à l'abri pendant que les adversaires subissaient les raids.`,
+    });
   }
 
   const holy = holyReport(summary, Number(me.team));

@@ -83,7 +83,7 @@ export function computeFacts(player: SummaryPlayer): GameFacts {
     prev = t;
   }
 
-  const bank = bankSummary(bankSamples(player, { castleAt, imperialAt }));
+  const bank = bankSummary(bankSamples(player, { feudalAt, castleAt, imperialAt }));
 
   return {
     feudalAt,

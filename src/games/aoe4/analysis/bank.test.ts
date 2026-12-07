@@ -49,3 +49,18 @@ describe("weighted bank on a real game", () => {
     if (text) expect(text.detail).toMatch(/Réserve moyenne/);
   });
 });
+
+describe("age-up allowance", () => {
+  const ages = { feudalAt: 400, castleAt: 900, imperialAt: 1500 };
+  it("lets a player save for the next age-up", async () => {
+    const { ageUpAllowance, AGE_UP } = await import("./bank");
+    expect(ageUpAllowance(150, ages)).toBe(AGE_UP.feudal.cost);
+    expect(ageUpAllowance(600, ages)).toBe(AGE_UP.castle.cost);
+    expect(ageUpAllowance(1200, ages)).toBe(AGE_UP.imperial.cost);
+  });
+  it("gives nothing between two age-ups", async () => {
+    const { ageUpAllowance } = await import("./bank");
+    expect(ageUpAllowance(450, ages)).toBe(0);
+    expect(ageUpAllowance(1700, ages)).toBe(0);
+  });
+});

@@ -14,7 +14,7 @@ export type SoonSection =
 
 export type SoonGame = {
   /** Key of the "SoonGame" messages and path of its home page (/tft…). */
-  id: "tft" | "wow" | "cs2" | "valorant" | "sc2" | "pokemon-champions" | "hots";
+  id: "wow" | "cs2" | "valorant" | "sc2" | "hots";
   name: string;
   short: string;
   rail: string;
@@ -25,18 +25,6 @@ export type SoonGame = {
 };
 
 export const SOON_GAMES: SoonGame[] = [
-  {
-    id: "tft",
-    name: "Teamfight Tactics",
-    short: "TFT",
-    rail: "#6b4fa8",
-    glow: "#9b6bff",
-    sections: ["tierList", "guides", "players", "esport", "videos"],
-    art: {
-      src: "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/2d4421dccbeccae802de94be809a4d8a19ce1859-1920x1080.jpg",
-      position: "50% 35%",
-    },
-  },
   {
     id: "wow",
     name: "World of Warcraft",
@@ -71,18 +59,6 @@ export const SOON_GAMES: SoonGame[] = [
     art: {
       src: "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/9167b57d3c081d04e75abe28387d87a27bb83953-3440x1020.jpg",
       position: "62% 30%",
-    },
-  },
-  {
-    id: "pokemon-champions",
-    name: "Pokémon Champions",
-    short: "PKM",
-    rail: "#a34d8f",
-    glow: "#ff6fb5",
-    sections: ["tierList", "guides", "players", "esport", "videos"],
-    art: {
-      src: "https://champions.pokemon.com/images/meta/share-fb.jpg",
-      position: "50% 40%",
     },
   },
   {

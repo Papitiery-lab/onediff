@@ -17,6 +17,8 @@ export type WatchGame = {
   civ: string;
   /** Civilizations of the other team. */
   against: string[];
+  /** Names of the other team's players. */
+  opponents: string[];
   rating: number | null;
   /** League of the creator at that game ("gold"), when the game is ranked. */
   league: string | null;
@@ -66,6 +68,7 @@ export async function watchGames(): Promise<WatchGame[]> {
               kind: g.kind,
               civ: me.civilization,
               against: g.teams.filter((t) => t !== myTeam).flat().map((x) => x.player.civilization),
+              opponents: g.teams.filter((t) => t !== myTeam).flat().map((x) => x.player.name),
               rating,
               league: g.leaderboard?.startsWith("rm_") ? leagueOf(rating) : null,
               result: me.result === "win" ? "win" : me.result === "loss" ? "loss" : null,

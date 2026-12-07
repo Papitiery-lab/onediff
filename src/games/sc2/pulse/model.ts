@@ -257,3 +257,17 @@ export function currentSeason(seasons: RawSeason[], region: Region, now = Date.n
 
 /** Win rate in percent, null without games. */
 export const winRate = (wins: number, losses: number) => (wins + losses > 0 ? (wins / (wins + losses)) * 100 : null);
+
+/** Wins and losses against each opposing race over a player's recent 1v1 games (games without a known race are left out). */
+export function matchupRecord(lines: MatchLine[]): { race: Race; wins: number; losses: number; rate: number | null }[] {
+  const by = new Map<Race, { wins: number; losses: number }>();
+  for (const l of lines) {
+    const r = l.opponent?.race;
+    if (!r || l.result === "other") continue;
+    const x = by.get(r) ?? { wins: 0, losses: 0 };
+    if (l.result === "win") x.wins++;
+    else x.losses++;
+    by.set(r, x);
+  }
+  return RACES.filter((r) => by.has(r)).map((race) => ({ race, ...by.get(race)!, rate: winRate(by.get(race)!.wins, by.get(race)!.losses) }));
+}

@@ -6,7 +6,6 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { endStatuses, scoreboard, scoreCurves, CURVES } from "@/games/aoe4/analysis/scoreboard";
 import { ScoreboardView } from "@/games/aoe4/components/scoreboard-view";
 import { ScoreChart } from "@/games/aoe4/components/score-chart";
-import { ApmBars } from "@/games/aoe4/components/apm-bars";
 import { unitChoiceReadings } from "@/games/aoe4/analysis/choices";
 import { defenseReadings, defenses } from "@/games/aoe4/analysis/defense";
 import { DefenseTable } from "@/games/aoe4/components/defense-table";
@@ -29,6 +28,7 @@ import { getTopLadder } from "@/games/aoe4/tools/top-games";
 import { ProReference, RankBenchmark, type RankBenchmarkData } from "@/games/aoe4/components/rank-benchmark";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { civLabel, formatTime, modeLabel } from "@/games/aoe4/aoe4world/labels";
+import { CivSlugFlag } from "@/games/aoe4/components/civ-flag";
 import { analyzeGame, type Finding } from "@/games/aoe4/analysis/aoe4";
 import { analyzeWholeGame, buildSteps } from "@/games/aoe4/analysis/game";
 import { ageRace, detectOpening, missingVillagers, playerTitles, scoreLeaders, teamDuel } from "@/games/aoe4/analysis/insights";
@@ -48,11 +48,13 @@ import { ArmyChart } from "@/games/aoe4/components/army-chart";
 import { BuildsFaceToFace } from "@/games/aoe4/components/builds-face-to-face";
 import { compositionsByPhase } from "@/games/aoe4/analysis/compositions";
 import { getUnits } from "@/games/aoe4/data/counters";
-import { listBuilds } from "@/games/aoe4/aoe4guides/client";
+import { listBuildsWide } from "@/games/aoe4/aoe4guides/client";
 import { civCodeFromSlug } from "@/games/aoe4/aoe4guides/civs";
 import type { BuildOrder } from "@/games/aoe4/aoe4guides/types";
 import { compareToBuild, referenceCheckpoints } from "@/games/aoe4/analysis/build-compare";
 import { BuildComparisonSection } from "@/games/aoe4/components/build-comparison";
+import { PlayerSplitView } from "@/games/aoe4/components/player-split-view";
+import { playerSplits } from "@/games/aoe4/analysis/player-split";
 import { Compositions, EveryPlayer, Opportunities, TeamView } from "@/games/aoe4/components/game-report";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Reveal } from "@/components/motion/reveal";
@@ -113,7 +115,7 @@ function H2({ id, children }: { id: string; children: React.ReactNode }) {
 async function comparableBuilds(civ: string): Promise<BuildOrder[]> {
   const code = civCodeFromSlug(civ);
   if (!code) return [];
-  const builds = await listBuilds(code).catch(() => []);
+  const builds = await listBuildsWide(code).catch(() => []);
   return builds.filter((b) => b.ageTimings?.feudal || referenceCheckpoints(b).length >= 4).slice(0, 6);
 }
 
@@ -330,7 +332,7 @@ async function Analysis({
                           {r.profileId === mvpId && <span className="shrink-0 rounded bg-[#f6b52a] px-1 text-[10px] font-bold text-black">MVP</span>}
                         </span>
                         <span className="block truncate text-xs text-muted-foreground">
-                          {civLabel(p.civilization, lang)} ·{" "}
+                          <CivSlugFlag civ={p.civilization} lang={lang} className="mr-1.5 align-middle" />
                           <span className={p.result === "win" ? "text-success" : "text-danger"}>{p.result === "win" ? t("board.win") : t("board.loss")}</span>
                         </span>
                       </span>
@@ -367,9 +369,6 @@ async function Analysis({
             }}
           />
         </div>
-        <div className="rounded-xl border border-border bg-card p-4">
-          <ApmBars curves={curves} viewer={id} labels={{ title: tc("apmTitle"), note: tc("apmNote"), unit: tc("apmUnit") }} />
-        </div>
       </section>
       <section className="space-y-3">
         <H2 id="tableau">{t("board.title")}</H2>
@@ -397,6 +396,18 @@ async function Analysis({
           </section>
           <div id="detail" className="scroll-mt-32" />
           <EveryPlayer report={report} openId={focusId} />
+          <section className="space-y-3">
+            <H2 id="ressources">{t("split.title")}</H2>
+            <PlayerSplitView
+              rows={playerSplits(summary, units ? unitCosts(units) : () => null)}
+              viewer={id}
+              labels={{
+                army: t("split.army"), eco: t("split.eco"), other: t("split.other"), unspent: t("split.unspent"),
+                kills: t("split.kills"), deaths: t("split.deaths"), killed: t("split.killed"), lost: t("split.lost"),
+                efficiency: t("split.efficiency"), note: t("split.note"), you: t("split.you"),
+              }}
+            />
+          </section>
           <div id="erreurs" className="scroll-mt-32" />
           <Opportunities report={report} />
           <section className="space-y-3">
@@ -627,8 +638,8 @@ async function BasicGame({ id, gameId }: { id: number; gameId: number }) {
               {team.map((p) => (
                 <Link key={p.profile_id} href={`/aoe4/joueurs/${p.profile_id}`} className="flex justify-between gap-4 py-2 text-sm hover:text-brand-text">
                   <span className={p.profile_id === id ? "font-semibold" : ""}>{p.name}</span>
-                  <span className="text-muted-foreground">
-                    {civLabel(p.civilization)}
+                  <span className="flex items-center gap-1.5 text-muted-foreground">
+                    <CivSlugFlag civ={p.civilization} />
                     {p.rating ? ` · ${p.rating}` : p.mmr ? ` · ${p.mmr}` : ""}
                     {p.rating_diff ? ` (${p.rating_diff > 0 ? "+" : ""}${p.rating_diff})` : ""}
                   </span>

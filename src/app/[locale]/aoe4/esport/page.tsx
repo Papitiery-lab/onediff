@@ -130,6 +130,9 @@ export default function EsportPage() {
     <div className="space-y-8">
       <div className="space-y-2">
         <h1 className="font-pixel text-3xl">E-sport</h1>
+        <Link href="/aoe4/esport/pronostics" className="inline-flex h-9 items-center rounded-lg border border-brand/60 px-3 text-sm font-medium text-brand-text hover:bg-brand/10">
+          Pronostics : vote pour le vainqueur et grimpe au classement
+        </Link>
       </div>
       <Suspense fallback={<p className="text-sm text-muted-foreground">Chargement des tournois…</p>}>
         <Tournaments />

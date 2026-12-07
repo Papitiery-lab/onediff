@@ -42,3 +42,7 @@ export function videoMentionsCiv(video: Pick<Video, "title" | "description">, ci
   if (!re) return false;
   return re.test(video.title) || (video.description != null && re.test(video.description));
 }
+
+const TIER_LIST = /(?<![\p{L}\p{N}])tier[\s-]?lists?(?![\p{L}\p{N}])/iu;
+/** Is this video a tier list (in its title or the start of its description)? */
+export const isTierListVideo = (video: Pick<Video, "title" | "description">): boolean => TIER_LIST.test(video.title) || (video.description != null && TIER_LIST.test(video.description));

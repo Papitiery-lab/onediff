@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { EmptyState } from "@/components/common/empty-state";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { PageSources } from "@/components/common/page-sources";
-import { AutoSubmitSelect } from "@/components/common/auto-submit-select";
+import { CivPicker } from "@/games/aoe4/components/civ-picker";
 import { CIV_IDS, civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { RANKS, rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
@@ -22,7 +22,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const PATH = "/aoe4/regarder";
 type Search = { civ?: string; rang?: string };
-const field = "h-10 rounded-md border border-border bg-card px-3 text-base sm:text-sm";
 
 function Row({ g, lang, t }: { g: WatchGame; lang: Lang; t: Awaited<ReturnType<typeof getTranslations<"Aoe4Watch">>> }) {
   const flag = (civ: string, i?: number) => (
@@ -34,6 +33,11 @@ function Row({ g, lang, t }: { g: WatchGame; lang: Lang; t: Awaited<ReturnType<t
     <li className={cn("grid gap-3 rounded-xl border bg-card p-3 sm:grid-cols-[1fr_auto] sm:items-center", g.result === "win" ? "border-l-4 border-l-success" : g.result === "loss" ? "border-l-4 border-l-danger" : "border-border")}>
       <div className="min-w-0 space-y-1.5">
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          {g.result && (
+            <span className={cn("rounded px-2 py-0.5 text-xs font-bold uppercase", g.result === "win" ? "bg-success text-white" : "bg-danger text-white")}>
+              {g.result === "win" ? t("win") : t("loss")}
+            </span>
+          )}
           <span className="font-semibold">{g.creator}</span>
           {g.league && <RankBadge level={`${g.league}_1`} size={20} label={false} />}
           {g.rating != null && <span className="font-mono text-xs text-muted-foreground tabular-nums">{g.rating}</span>}
@@ -46,6 +50,7 @@ function Row({ g, lang, t }: { g: WatchGame; lang: Lang; t: Awaited<ReturnType<t
           <span className="font-medium">{civLabel(g.civ, lang)}</span>
           <span className="text-xs text-muted-foreground">{t("vs")}</span>
           <span className="flex gap-1">{g.against.map(flag)}</span>
+          <span className="text-muted-foreground">{g.opponents.join(", ")}</span>
         </p>
       </div>
       <div className="flex flex-wrap gap-2">
@@ -84,20 +89,11 @@ async function Games({ searchParams }: { searchParams: Promise<Search> }) {
   const civs = [...new Set(all.map((g) => g.civ))].sort((a, b) => civLabel(a, lang).localeCompare(civLabel(b, lang), lang));
   return (
     <div className="space-y-4">
-      <form action={PATH} className="flex flex-wrap items-center gap-3">
-        {league && <input type="hidden" name="rang" value={league} />}
-        <label className="flex items-center gap-2 text-sm text-muted-foreground">
-          {t("civ")}
-          <AutoSubmitSelect name="civ" defaultValue={civ ?? ""} className={field}>
-            <option value="">{t("allCivs")}</option>
-            {civs.map((c) => (
-              <option key={c} value={c}>
-                {civLabel(c, lang)}
-              </option>
-            ))}
-          </AutoSubmitSelect>
-        </label>
-      </form>
+      <CivPicker
+        label={t("civ")}
+        all={{ label: t("allCivs"), href: withParams(PATH, { rang: league }, {}), active: !civ }}
+        choices={civs.map((c) => ({ key: c, slug: c, label: civLabel(c, lang), href: withParams(PATH, { rang: league }, { civ: c }), active: c === civ }))}
+      />
       <FilterLinks
         label={t("level")}
         current={league ?? "all"}

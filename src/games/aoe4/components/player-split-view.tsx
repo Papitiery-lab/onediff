@@ -1,0 +1,80 @@
+import type { PlayerSplit } from "@/games/aoe4/analysis/player-split";
+import { cn } from "@/lib/utils";
+
+const nf = new Intl.NumberFormat("fr-FR");
+const PARTS = [
+  { key: "army", color: "#e5392f" },
+  { key: "eco", color: "#3fc24a" },
+  { key: "other", color: "#2f7bff" },
+  { key: "unspent", color: "#8a8a8a" },
+] as const;
+
+export type PlayerSplitLabels = {
+  army: string;
+  eco: string;
+  other: string;
+  unspent: string;
+  kills: string;
+  deaths: string;
+  killed: string;
+  lost: string;
+  efficiency: string;
+  note: string;
+  you: string;
+};
+
+/**
+ * One card per player: where the resources went (army, economy, buildings and techs, never spent),
+ * then the fights taken alone (units killed and lost, value killed against value lost).
+ */
+export function PlayerSplitView({ rows, viewer, labels }: { rows: PlayerSplit[]; viewer: number; labels: PlayerSplitLabels }) {
+  const myTeam = rows.find((r) => r.profileId === viewer)?.team;
+  const sorted = [...rows].sort((a, b) => Number(b.team === myTeam) - Number(a.team === myTeam) || a.team - b.team);
+  return (
+    <div className="space-y-3">
+      <div className="grid gap-3 md:grid-cols-2">
+        {sorted.map((r) => (
+          <article key={r.profileId} className={cn("space-y-3 rounded-xl border bg-card p-4", r.profileId === viewer ? "border-primary/60" : "border-border")}>
+            <h3 className="text-sm font-semibold">
+              {r.name}
+              {r.profileId === viewer && <span className="ml-2 text-xs font-normal text-primary">{labels.you}</span>}
+            </h3>
+            <div className="flex h-3 overflow-hidden rounded-full bg-muted" role="img" aria-label={PARTS.map((p) => `${labels[p.key]} ${share(r[p.key], r.total)} %`).join(", ")}>
+              {PARTS.map((p) => (
+                <span key={p.key} style={{ width: `${(r[p.key] / (r.total || 1)) * 100}%`, background: p.color }} />
+              ))}
+            </div>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
+              {PARTS.map((p) => (
+                <li key={p.key} className="flex items-center gap-2">
+                  <span className="size-2.5 shrink-0 rounded-full" style={{ background: p.color }} />
+                  <span className="text-muted-foreground">{labels[p.key]}</span>
+                  <span className="ml-auto whitespace-nowrap tabular-nums">{share(r[p.key], r.total)} %</span>
+                </li>
+              ))}
+            </ul>
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-1 border-t border-border/60 pt-3 text-sm">
+              <Stat label={labels.kills} value={nf.format(r.kills)} />
+              <Stat label={labels.deaths} value={nf.format(r.deaths)} />
+              <Stat label={labels.killed} value={nf.format(r.killedValue)} />
+              <Stat label={labels.lost} value={nf.format(r.lostValue)} />
+              <Stat label={labels.efficiency} value={r.efficiency === null ? "–" : `×${r.efficiency.toFixed(2)}`} strong />
+            </dl>
+          </article>
+        ))}
+      </div>
+      <p className="text-xs text-muted-foreground">{labels.note}</p>
+    </div>
+  );
+}
+
+const share = (n: number, total: number) => (total > 0 ? Math.round((n / total) * 100) : 0);
+
+function Stat({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
+  return (
+    <>
+      <dt className="text-muted-foreground">{label}</dt>
+      <dd className={cn("text-right tabular-nums", strong && "font-semibold")}>{value}</dd>
+    </>
+  );
+}

@@ -5,6 +5,7 @@ import { FilterLinks } from "@/components/common/filter-links";
 import { seoMetadata } from "@/core/site/seo";
 import { type Lang } from "@/i18n/format";
 import { RaceMark } from "@/games/sc2/components/marks";
+import { EntryIcon } from "@/games/sc2/components/entry-icon";
 import { Sc2Sources } from "@/games/sc2/components/sources";
 import { entriesOf, entryName, isSc2Race, SC2_RACES, type Sc2Entry, type Sc2Race } from "@/games/sc2/data/units";
 
@@ -23,13 +24,16 @@ async function Grid({ title, list }: { title: string; list: Sc2Entry[] }) {
           <li key={e.id}>
             <Link
               href={`/sc2/encyclopedie/${e.id}`}
-              className="flex h-full flex-col gap-1 rounded-xl border border-border bg-card px-3.5 py-3 transition-colors hover:border-info/60"
+              className="flex h-full items-center gap-3 rounded-xl border border-border bg-card px-3 py-2.5 transition-colors hover:border-info/60"
             >
-              <span className="font-semibold">{entryName(e, lang)}</span>
-              <span className="font-mono text-xs text-muted-foreground tabular-nums">
+              <EntryIcon entry={e} name={entryName(e, lang)} className="size-12 text-xs" />
+              <span className="min-w-0">
+              <span className="block font-semibold">{entryName(e, lang)}</span>
+              <span className="block font-mono text-xs text-muted-foreground tabular-nums">
                 {e.minerals}/{e.gas}
                 {e.supply > 0 && ` · ${e.supply}`}
                 {e.time > 0 && ` · ${t("seconds", { n: e.time })}`}
+              </span>
               </span>
             </Link>
           </li>
