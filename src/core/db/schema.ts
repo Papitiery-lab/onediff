@@ -106,5 +106,8 @@ export const SCHEMA = [
     settled_at timestamptz,
     PRIMARY KEY (user_id, game, tournament, match_key)
   )`,
+  // 1Coins: a fictional currency (no real money). stake = coins bet on the pick, payout = coins given back at settlement.
+  `ALTER TABLE predictions ADD COLUMN IF NOT EXISTS stake integer NOT NULL DEFAULT 0`,
+  `ALTER TABLE predictions ADD COLUMN IF NOT EXISTS payout integer NOT NULL DEFAULT 0`,
   `CREATE INDEX IF NOT EXISTS predictions_pending ON predictions(game, tournament) WHERE status = 'pending'`,
 ];

@@ -3,33 +3,63 @@
 import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { Link } from "@/i18n/navigation";
 import { toast } from "@/components/common/toaster";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
-/** The two buttons to vote for a match. Press the picked side again to withdraw the vote. */
-export function PredictButtons({ tournament, matchKey, sides, initial, signedIn }: { tournament: string; matchKey: string; sides: [string, string]; initial: 1 | 2 | null; signedIn: boolean }) {
+const CHIPS = [0, 50, 100, 250];
+
+/** The two buttons to vote for a match, with an optional 1Coins stake. Press the picked side again to withdraw. */
+export function PredictButtons({
+  tournament,
+  matchKey,
+  sides,
+  initial,
+  initialStake,
+  available: initialAvailable,
+  signedIn,
+}: {
+  tournament: string;
+  matchKey: string;
+  sides: [string, string];
+  initial: 1 | 2 | null;
+  initialStake: number;
+  /** Coins free to bet, counting what this bet already holds. */
+  available: number;
+  signedIn: boolean;
+}) {
   const t = useTranslations("Predictions");
   const [pick, setPick] = useState<1 | 2 | null>(initial);
+  const [stake, setStake] = useState(initialStake);
+  const [available, setAvailable] = useState(initialAvailable);
   const [busy, setBusy] = useState(false);
+  const max = available + (pick ? stake : 0);
 
-  async function choose(side: 1 | 2) {
+  async function send(nextPick: 1 | 2 | null, nextStake: number) {
     if (busy) return;
-    const next = pick === side ? null : side;
-    const before = pick;
-    setPick(next);
+    const before = { pick, stake };
+    setPick(nextPick);
+    setStake(nextStake);
     setBusy(true);
     try {
       const r = await fetch("/api/pronostics", {
-        method: next ? "POST" : "DELETE",
+        method: nextPick ? "POST" : "DELETE",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tournament, matchKey, pick: next }),
+        body: JSON.stringify({ tournament, matchKey, pick: nextPick, stake: nextStake }),
       });
+      if (r.status === 409) {
+        const e = (await r.json().catch(() => ({}))) as { error?: string };
+        throw new Error(e.error);
+      }
       if (!r.ok) throw new Error(String(r.status));
-      toast(next ? t("saved", { name: sides[next - 1] }) : t("withdrawn"));
-    } catch {
-      setPick(before);
-      toast(t("error"));
+      const d = (await r.json()) as { available?: number };
+      if (nextPick && typeof d.available === "number") setAvailable(d.available);
+      else if (!nextPick) setAvailable(available + before.stake);
+      toast(nextPick ? (nextStake > 0 ? t("savedBet", { name: sides[nextPick - 1], stake: nextStake }) : t("saved", { name: sides[nextPick - 1] })) : t("withdrawn"));
+    } catch (e) {
+      setPick(before.pick);
+      setStake(before.stake);
+      toast(e instanceof Error && e.message === "insufficient" ? t("notEnough") : t("error"));
     } finally {
       setBusy(false);
     }
@@ -43,27 +73,46 @@ export function PredictButtons({ tournament, matchKey, sides, initial, signedIn 
         </Link>
       </p>
     );
+  const chips = [...CHIPS.filter((c) => c <= max), ...(max > 250 ? [max] : [])].filter((c, i, l) => l.indexOf(c) === i);
   return (
-    <div role="group" aria-label={t("vote")} className="grid grid-cols-2 gap-2">
-      {([1, 2] as const).map((side) => {
-        const on = pick === side;
-        return (
+    <div className="space-y-3">
+      <div role="group" aria-label={t("vote")} className="grid grid-cols-2 gap-2">
+        {([1, 2] as const).map((side) => {
+          const on = pick === side;
+          return (
+            <button
+              key={side}
+              type="button"
+              aria-pressed={on}
+              disabled={busy}
+              onClick={() => send(on ? null : side, on ? 0 : stake)}
+              className={cn(
+                "flex min-h-11 items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition-colors",
+                on ? "border-brand bg-brand/15 text-foreground" : "border-border hover:border-info hover:bg-info/10",
+              )}
+            >
+              {on && <Check className="size-4 text-brand-text" aria-hidden />}
+              <span className="truncate">{sides[side - 1]}</span>
+            </button>
+          );
+        })}
+      </div>
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        <span className="text-muted-foreground">{t("stakeLabel")}</span>
+        {chips.map((c) => (
           <button
-            key={side}
+            key={c}
             type="button"
-            aria-pressed={on}
-            disabled={busy}
-            onClick={() => choose(side)}
-            className={cn(
-              "flex min-h-11 items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition-colors",
-              on ? "border-brand bg-brand/15 text-foreground" : "border-border hover:border-info hover:bg-info/10",
-            )}
+            disabled={busy || (!pick && c > 0)}
+            onClick={() => (pick ? send(pick, c) : setStake(c))}
+            aria-pressed={stake === c}
+            className={cn("h-8 rounded-md border px-2.5 text-xs tabular-nums transition-colors disabled:opacity-50", stake === c ? "border-mustard bg-mustard/15" : "border-border hover:border-mustard")}
           >
-            {on && <Check className="size-4 text-brand-text" aria-hidden />}
-            <span className="truncate">{sides[side - 1]}</span>
+            {c === 0 ? t("noStake") : c === max && c > 250 ? t("allIn", { n: c }) : c}
           </button>
-        );
-      })}
+        ))}
+        <span className="ml-auto text-xs text-muted-foreground tabular-nums">{t("available", { n: available })}</span>
+      </div>
     </div>
   );
 }
