@@ -6,6 +6,7 @@ export function haloColor(path: string) {
   if (path.startsWith("/aoe4")) return "rgb(227 162 26 / 0.3)";
   if (path.startsWith("/sc2")) return "rgb(111 168 220 / 0.35)";
   if (path.startsWith("/pokemon-champions")) return "rgb(255 111 181 / 0.35)";
+  if (path.startsWith("/wow/forever")) return "rgb(47 191 143 / 0.4)";
   if (path.startsWith("/wow")) return "rgb(79 125 255 / 0.4)";
   if (path.startsWith("/tft")) return "rgb(155 107 255 / 0.4)";
   const soon = soonGameAt(path);

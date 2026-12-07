@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element -- Raider.io avatar */
+/* eslint-disable @next/next/no-img-element -- Raider.io and Blizzard images */
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -6,9 +6,13 @@ import { ExternalLink } from "lucide-react";
 import { EmptyState } from "@/components/common/empty-state";
 import { num, shortDate, type Lang } from "@/i18n/format";
 import { getCharacter, getSeason } from "@/games/wow/raiderio";
-import { getArmory, getBlizzardCharacter, getTalentTree } from "@/games/wow/blizzard";
+import { getArmory, getBlizzardCharacter, getCharacterExtras, getTalentTree } from "@/games/wow/blizzard";
+import { getCharacterLogs, WCL } from "@/games/wow/wcl";
 import { goalProgress, isRegion, readGoal } from "@/games/wow/model";
 import { ArmorySection, TalentTreeSection } from "@/games/wow/components/armory";
+import { AchievementsBlock, GuildLink, LogsBlock, ProfessionsBlock, PvpBlock, SeasonsBlock } from "@/games/wow/components/sheet-parts";
+import { ClassIcon } from "@/games/wow/components/class-icon";
+import { FavoriteButton } from "@/games/wow/components/favorites";
 import { GoalBar, WowSources } from "@/games/wow/components/wow-parts";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/wow/personnage/[region]/[realm]/[name]">) {
@@ -23,64 +27,101 @@ async function Fiche({ params, searchParams }: { params: Promise<{ region: strin
   const name = decodeURIComponent(rawName);
   const [t, lang] = await Promise.all([getTranslations("Wow"), getLocale() as Promise<Lang>]);
   const loc = lang === "fr" ? "fr_FR" : "en_GB";
-  const [rio, bliz, armory, season] = await Promise.all([getCharacter(region, realm, name, lang), getBlizzardCharacter(region, realm, name, loc), getArmory(region, realm, name, loc), getSeason()]);
+  const [rioRaw, bliz, armory, extras, season, logs] = await Promise.all([
+    getCharacter(region, realm, name, lang),
+    getBlizzardCharacter(region, realm, name, loc),
+    getArmory(region, realm, name, loc),
+    getCharacterExtras(region, realm, name, loc),
+    getSeason(),
+    getCharacterLogs(region, realm, name),
+  ]);
+  const rio = rioRaw && rioRaw !== "missing" ? rioRaw : null;
+  if (!rio && !bliz) return <EmptyState>{rioRaw === null ? t("rioDown") : t("notFound", { name, realm })}</EmptyState>;
+
   const activeSpec = armory?.specs.find((x) => x.active) ?? armory?.specs.find((x) => x.talents.length > 0);
   const tree = activeSpec?.specId ? await getTalentTree(activeSpec.specId, loc, region) : null;
-  if (rio === null && !bliz) return <EmptyState>{t("rioDown")}</EmptyState>;
-  if (rio === "missing" || rio === null) {
-    if (!bliz) return <EmptyState>{t("notFound", { name, realm })}</EmptyState>;
-    return (
-      <div className="space-y-6">
-        <h1 className="text-4xl font-semibold tracking-tight">{bliz.name}</h1>
-        {armory && <ArmorySection armory={armory} name={bliz.name} subtitle={[bliz.spec && `${bliz.spec} ${bliz.cls}`, bliz.race, bliz.ilvl && t("ilvl", { n: bliz.ilvl })].filter(Boolean).join(" · ")} />}
-        <EmptyState>{t("noMythic", { name: bliz.name, level: bliz.level, cls: bliz.cls })}</EmptyState>
-      </div>
-    );
-  }
-  const goal = goalProgress(rio.score.all, readGoal(sp.objectif));
-  const weakest = [...rio.best].sort((a, b) => a.score - b.score).slice(0, 3).map((r) => r.short);
-  const meta = [rio.spec && `${rio.spec} ${rio.cls}`, rio.race, rio.ilvl && t("ilvl", { n: Math.round(rio.ilvl) }), rio.guild && `<${rio.guild}>`].filter(Boolean).join(" · ");
+
+  const title = rio?.name ?? bliz!.name;
+  const cls = rio?.cls ?? bliz?.cls ?? "";
+  const specName = rio?.spec ?? bliz?.spec ?? activeSpec?.spec ?? null;
+  const ilvl = rio?.ilvl ?? bliz?.ilvl ?? null;
+  const guild = extras?.guild ?? null;
+  const guildName = rio?.guild ?? bliz?.guild ?? null;
+  const meta = [bliz?.level ? t("sheetLevel", { n: bliz.level }) : null, specName && `${specName} ${cls}`.trim(), rio?.race ?? bliz?.race, ilvl && t("ilvl", { n: Math.round(ilvl) })].filter(Boolean).join(" · ");
+  const seasonNames = Object.fromEntries((season?.all ?? []).map((s) => [s.slug, s.name]));
+  const goal = rio ? goalProgress(rio.score.all, readGoal(sp.objectif)) : null;
+  const weakest = rio ? [...rio.best].sort((a, b) => a.score - b.score).slice(0, 3).map((r) => r.short) : [];
+  const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const dungeons = season?.dungeons ?? [];
+  type Row = { d: { name: string; short: string; icon: string | null }; r: NonNullable<typeof rio>["best"][number] | undefined };
+  const rows: Row[] = dungeons.length
+    ? dungeons.map((d) => ({ d, r: rio?.best.find((b) => key(b.short) === key(d.short) || key(b.dungeon) === key(d.name)) }))
+    : (rio?.best ?? []).map((r) => ({ d: { name: r.dungeon, short: r.short, icon: null as string | null }, r }));
+  // Runs Raider.io lists but whose dungeon is not in the season list still show.
+  const extra = dungeons.length && rio ? rio.best.filter((b) => !rows.some((x) => x.r === b)) : [];
+  for (const r of extra) rows.push({ d: { name: r.dungeon, short: r.short, icon: null }, r });
+
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <header className="flex items-center gap-4">
-        {rio.thumbnail && <img src={rio.thumbnail} alt="" width={64} height={64} className="size-16 rounded-xl border border-border" />}
+        {(rio?.thumbnail ?? armory?.avatar) && <img src={(rio?.thumbnail ?? armory?.avatar)!} alt="" width={72} height={72} className="size-16 shrink-0 rounded-xl border border-border sm:size-[72px]" />}
         <div className="min-w-0">
-          <h1 className="truncate text-4xl font-semibold tracking-tight">{rio.name}</h1>
-          <p className="text-muted-foreground">
-            {rio.realm} · {rio.region.toUpperCase()} · {meta}
+          <h1 className="flex items-center gap-2 truncate text-3xl font-semibold tracking-tight sm:text-4xl">
+            {cls && <Suspense fallback={null}><ClassIcon cls={cls} spec={specName} size={36} /></Suspense>}
+            <span className="truncate">{title}</span>
+          </h1>
+          <p className="text-sm text-muted-foreground sm:text-base">
+            {(rio?.realm ?? bliz?.realm ?? realm)} · {region.toUpperCase()} · {meta}
           </p>
+          {(guild || guildName) && (
+            <p className="text-sm">
+              <span className="text-muted-foreground">{t("guildOf")} </span>
+              {guild ? <GuildLink region={region} realmSlug={guild.realmSlug} name={guild.name} label={`<${guild.name}>`} /> : <span className="font-medium">{`<${guildName}>`}</span>}
+            </p>
+          )}
+        </div>
+        <div className="ml-auto shrink-0 self-start">
+          <FavoriteButton fav={{ href: `/wow/personnage/${region}/${realm}/${encodeURIComponent(name)}`, label: title, sub: `${realm} · ${region.toUpperCase()}` }} />
         </div>
       </header>
 
-      {armory && <ArmorySection armory={armory} name={rio.name} ilvl={rio.ilvl ?? bliz?.ilvl} subtitle={meta} />}
+      {armory && <ArmorySection armory={armory} name={title} ilvl={ilvl} subtitle={meta} />}
       {armory && tree && activeSpec && <TalentTreeSection tree={tree} selected={activeSpec.talents.map((x) => x.id)} spec={activeSpec.spec} />}
 
-      <section className="rounded-xl border border-border bg-card p-5">
-        <div className="mb-4 flex flex-wrap items-baseline gap-x-6 gap-y-1">
-          <p className="score text-5xl font-extrabold" style={rio.score.color ? { color: rio.score.color } : undefined}>
-            {Math.round(rio.score.all)}
-          </p>
-          <p className="text-sm text-muted-foreground">
-            {t("scoreOf", { season: rio.season ?? "" })}
-            {rio.score.tank > 0 && ` · ${t("tank")} ${Math.round(rio.score.tank)}`}
-            {rio.score.healer > 0 && ` · ${t("healer")} ${Math.round(rio.score.healer)}`}
-            {rio.score.dps > 0 && ` · ${t("dps")} ${Math.round(rio.score.dps)}`}
-          </p>
-        </div>
-        <GoalBar score={rio.score.all} goal={goal.goal} reached={goal.reached} label={t("goalLabel", { goal: goal.goal })} missing={goal.reached ? t("goalReached") : t("goalMissing", { n: goal.missing })} />
-        {rio.ranks && (
-          <p className="mt-4 text-sm text-muted-foreground">
-            {[rio.ranks.world && t("rankWorld", { n: num(rio.ranks.world, lang) }), rio.ranks.region && t("rankRegion", { n: num(rio.ranks.region, lang) }), rio.ranks.realm && t("rankRealm", { n: num(rio.ranks.realm, lang) })].filter(Boolean).join(" · ")}
-          </p>
+      <section className="rounded-xl border border-border bg-card p-4 sm:p-5">
+        {rio && goal ? (
+          <>
+            <div className="mb-4 flex flex-wrap items-baseline gap-x-6 gap-y-1">
+              <p className="score text-5xl font-extrabold" style={rio.score.color ? { color: rio.score.color } : undefined}>
+                {Math.round(rio.score.all)}
+              </p>
+              <p className="text-sm text-muted-foreground">
+                {t("scoreOf", { season: seasonNames[rio.season ?? ""] ?? rio.season ?? "" })}
+                {rio.score.tank > 0 && ` · ${t("tank")} ${Math.round(rio.score.tank)}`}
+                {rio.score.healer > 0 && ` · ${t("healer")} ${Math.round(rio.score.healer)}`}
+                {rio.score.dps > 0 && ` · ${t("dps")} ${Math.round(rio.score.dps)}`}
+              </p>
+            </div>
+            <GoalBar score={rio.score.all} goal={goal.goal} reached={goal.reached} label={t("goalLabel", { goal: goal.goal })} missing={goal.reached ? t("goalReached") : t("goalMissing", { n: goal.missing })} />
+            {rio.ranks && (
+              <p className="mt-4 text-sm text-muted-foreground">
+                {[rio.ranks.world && t("rankWorld", { n: num(rio.ranks.world, lang) }), rio.ranks.region && t("rankRegion", { n: num(rio.ranks.region, lang) }), rio.ranks.realm && t("rankRealm", { n: num(rio.ranks.realm, lang) })].filter(Boolean).join(" · ")}
+              </p>
+            )}
+          </>
+        ) : (
+          <p className="text-sm text-muted-foreground">{t("noRio")}</p>
         )}
       </section>
 
-      {(season?.dungeons.length ?? 0) > 0 || rio.best.length > 0 ? (
+      {rio && <SeasonsBlock seasons={rio.seasons} names={seasonNames} />}
+
+      {rows.length > 0 && (
         <section className="space-y-2">
           <h2 className="text-lg font-semibold">{t("mplusAll")}</h2>
           <p className="text-sm text-muted-foreground">{t("bestRunsHint")}</p>
           <ul className="grid gap-2 sm:grid-cols-2">
-            {(season?.dungeons.length ? season.dungeons.map((d) => ({ d, r: rio.best.find((b) => b.short === d.short || b.dungeon === d.name) })) : rio.best.map((r) => ({ d: { name: r.dungeon, short: r.short, icon: null as string | null }, r }))).map(({ d, r }) => (
+            {rows.map(({ d, r }) => (
               <li key={d.short + d.name} className={`flex items-center gap-3 rounded-lg border border-border bg-card p-2.5 text-sm ${r ? "" : "opacity-60"}`}>
                 {d.icon ? <img src={d.icon} alt="" width={40} height={40} className="size-10 shrink-0 rounded-md" loading="lazy" /> : <span className="size-10 shrink-0 rounded-md bg-muted" />}
                 <span className="min-w-0 flex-1">
@@ -99,9 +140,9 @@ async function Fiche({ params, searchParams }: { params: Promise<{ region: strin
             ))}
           </ul>
         </section>
-      ) : null}
+      )}
 
-      {rio.recent.length > 0 && (
+      {rio && rio.recent.length > 0 && (
         <section className="space-y-2">
           <h2 className="text-lg font-semibold">{t("recentRuns")}</h2>
           <ul className="divide-y divide-border rounded-xl border border-border bg-card px-4">
@@ -116,7 +157,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ region: strin
         </section>
       )}
 
-      {rio.raids.length > 0 && (
+      {rio && rio.raids.length > 0 && (
         <section className="space-y-2">
           <h2 className="text-lg font-semibold">{t("raids")}</h2>
           <ul className="flex flex-wrap gap-2">
@@ -129,9 +170,18 @@ async function Fiche({ params, searchParams }: { params: Promise<{ region: strin
         </section>
       )}
 
-      <a href={rio.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-text hover:underline">
-        {t("openRaiderio")} <ExternalLink className="size-3.5" aria-hidden />
-      </a>
+      {logs && logs.bosses.length > 0 && <LogsBlock logs={logs} url={`${WCL}/character/${region}/${realm}/${encodeURIComponent(name)}`} />}
+      {extras && <PvpBlock extras={extras} />}
+      <div className="grid gap-4 lg:grid-cols-2">
+        {extras && <ProfessionsBlock extras={extras} />}
+        {extras && <AchievementsBlock extras={extras} lang={lang} />}
+      </div>
+
+      {rio && (
+        <a href={rio.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-text hover:underline">
+          {t("openRaiderio")} <ExternalLink className="size-3.5" aria-hidden />
+        </a>
+      )}
       <WowSources />
     </div>
   );

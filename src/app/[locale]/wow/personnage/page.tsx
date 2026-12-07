@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
 import { EmptyState } from "@/components/common/empty-state";
+import { FavoriteList } from "@/games/wow/components/favorites";
 import { CharacterSearch, WowSources } from "@/games/wow/components/wow-parts";
 import { characterPath, foreverPath, isForeverUrl, isRegion, parseCharacter } from "@/games/wow/model";
 import { searchCharacters } from "@/games/wow/raiderio";
@@ -61,6 +62,7 @@ export default async function Page({ searchParams }: PageProps<"/[locale]/wow/pe
         <p className="max-w-prose text-muted-foreground">{t("characterIntro")}</p>
       </header>
       <CharacterSearch />
+      <FavoriteList />
       <Suspense fallback={<div className="h-24 animate-pulse rounded-xl bg-muted/60" />}>
         <Search searchParams={searchParams} />
       </Suspense>
