@@ -6,7 +6,6 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { endStatuses, scoreboard, scoreCurves, CURVES } from "@/games/aoe4/analysis/scoreboard";
 import { ScoreboardView } from "@/games/aoe4/components/scoreboard-view";
 import { ScoreChart } from "@/games/aoe4/components/score-chart";
-import { ApmBars } from "@/games/aoe4/components/apm-bars";
 import { unitChoiceReadings } from "@/games/aoe4/analysis/choices";
 import { defenseReadings, defenses } from "@/games/aoe4/analysis/defense";
 import { DefenseTable } from "@/games/aoe4/components/defense-table";
@@ -368,9 +367,6 @@ async function Analysis({
               aria: tc("aria"),
             }}
           />
-        </div>
-        <div className="rounded-xl border border-border bg-card p-4">
-          <ApmBars curves={curves} viewer={id} labels={{ title: tc("apmTitle"), note: tc("apmNote"), unit: tc("apmUnit") }} />
         </div>
       </section>
       <section className="space-y-3">

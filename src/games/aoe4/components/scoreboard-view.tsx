@@ -34,7 +34,6 @@ export async function ScoreboardView({ rows, statuses, viewer }: { rows: ScoreRo
     kills: Math.max(...rows.map((r) => r.kills)),
     villagers: Math.max(...rows.map((r) => r.villagers)),
     gathered: Math.max(...rows.map((r) => r.gathered)),
-    apm: Math.max(...rows.map((r) => r.apm)),
   };
   const mark = (on: boolean) => (on ? "font-semibold text-foreground" : "");
   const detail = (s: EndStatus) => ts(`${s.id}.detail`, { value: s.id === "pioneer" || s.id === "scout" ? clock(s.value) : n(s.value) });
@@ -61,7 +60,6 @@ export async function ScoreboardView({ rows, statuses, viewer }: { rows: ScoreRo
               <th className="px-3 py-2 text-right font-medium">{t("army")}</th>
               <th className="px-3 py-2 text-right font-medium">{t("villagers")}</th>
               <th className="px-3 py-2 text-right font-medium">{t("gathered")}</th>
-              <th className="px-3 py-2 text-right font-medium">{t("apm")}</th>
             </tr>
           </thead>
           {teams.map((team, i) => {
@@ -130,7 +128,6 @@ export async function ScoreboardView({ rows, statuses, viewer }: { rows: ScoreRo
                         <p className="text-xs text-muted-foreground">{t("lost", { n: n(r.villagersLost) })}</p>
                       </td>
                       <td className={cn("px-3 py-2.5 text-right tabular-nums", mark(r.gathered === best.gathered))}>{n(r.gathered)}</td>
-                      <td className={cn("px-3 py-2.5 text-right tabular-nums", mark(r.apm === best.apm))}>{n(r.apm)}</td>
                     </tr>
                   );
                 })}
