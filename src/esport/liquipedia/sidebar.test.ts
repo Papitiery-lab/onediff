@@ -31,3 +31,13 @@ describe("Liquipedia sidebar tournaments", () => {
     expect(t.finished[0].name).toBe("Kung Fu Cup 2026 Grand Finals");
   });
 });
+
+describe("Liquipedia sidebar tournaments, TFT wiki", () => {
+  it("reads an upcoming event and tolerates empty sections", () => {
+    const tft = readFileSync(join(__dirname, "__fixtures__/tft-sidebar-tournaments.wiki"), "utf8");
+    const t = parseSidebarTournaments("tft", tft, new Date("2026-12-07T12:00:00Z"));
+    expect(t.ongoing).toEqual([]);
+    expect(t.finished).toEqual([]);
+    expect(t.upcoming[0]).toMatchObject({ name: "TFT Vegas Open 2026", start: "2026-12-11", end: "2026-12-13", url: "https://liquipedia.net/tft/TFT_Open_Series/TFT_Vegas_Open_2026" });
+  });
+});

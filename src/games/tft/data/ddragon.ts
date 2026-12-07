@@ -1,0 +1,96 @@
+import { cacheLife } from "next/cache";
+import { DDRAGON, ddragonLocale, getVersion, patchName } from "@/games/lol/data/ddragon";
+import type { Lang } from "@/i18n/format";
+
+// Teamfight Tactics: champions, traits, items and augments of the current set, in the visitor's language,
+// from Data Dragon (Riot's public files, no key). The set rotates every few months: nothing here names a set,
+// it is read from the files ("DA_19_Ahri" → set 19).
+
+type Raw<T> = { data: Record<string, T> };
+type RawChampion = { id: string; name: string; cost: number; image: { full: string } };
+type RawTrait = { id: string; name: string; image: { full: string } };
+type RawItem = { id: string; name: string; image: { full: string } };
+type RawAugment = { id: string; name: string; description: string; image: { full: string } };
+
+export type TftChampion = { id: string; name: string; cost: number; icon: string };
+export type TftTrait = { id: string; name: string; icon: string };
+export type TftItem = { id: string; name: string; icon: string };
+export type TftAugment = { id: string; name: string; description: string; icon: string };
+
+export type TftData = {
+  version: string;
+  patch: string;
+  /** Set number read from the champion ids, or null. */
+  set: number | null;
+  champions: TftChampion[];
+  traits: TftTrait[];
+  items: TftItem[];
+  augments: TftAugment[];
+};
+
+const img = (version: string, group: string, file: string) => `${DDRAGON}/cdn/${version}/img/${group}/${file}`;
+
+async function file<T>(version: string, lang: Lang, name: string): Promise<Raw<T> | null> {
+  try {
+    const res = await fetch(`${DDRAGON}/cdn/${version}/data/${ddragonLocale(lang)}/${name}.json`, { cache: "no-store", headers: { "User-Agent": "1DIFF (site non commercial)" } });
+    return res.ok ? ((await res.json()) as Raw<T>) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Riot's descriptions hold tags like <rules>…</> and line breaks: plain text for a list. */
+export function cleanText(s: string): string {
+  return s
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/<[^>]*>/g, "")
+    .replace(/\s+/g, " ")
+    .replace(/ /g, " ")
+    .trim();
+}
+
+/** One entry per name: a champion with several forms (Akali) appears once, at its lowest cost. */
+function uniqueBy<T extends { name: string }>(list: T[], key: (t: T) => string = (t) => t.name): T[] {
+  const seen = new Set<string>();
+  return list.filter((t) => !seen.has(key(t)) && seen.add(key(t)));
+}
+
+export function parseTft(
+  version: string,
+  raw: { champions?: Raw<RawChampion> | null; traits?: Raw<RawTrait> | null; items?: Raw<RawItem> | null; augments?: Raw<RawAugment> | null },
+): TftData {
+  const byName = <T extends { name: string }>(a: T, b: T) => a.name.localeCompare(b.name);
+  const rawChampions = Object.values(raw.champions?.data ?? {});
+  const set = Number(rawChampions[0]?.id.match(/^DA_(\d+)_|(\d+)$/)?.slice(1).find(Boolean)) || null;
+  return {
+    version,
+    patch: patchName(version),
+    set,
+    champions: uniqueBy(
+      rawChampions.map((c) => ({ id: c.id, name: c.name, cost: c.cost, icon: img(version, "tft-champion", c.image.full) })).sort((a, b) => a.cost - b.cost || byName(a, b)),
+    ),
+    traits: Object.values(raw.traits?.data ?? {}).map((t) => ({ id: t.id, name: t.name, icon: img(version, "tft-trait", t.image.full) })).sort(byName),
+    items: uniqueBy(Object.values(raw.items?.data ?? {}).map((i) => ({ id: i.id, name: i.name, icon: img(version, "tft-item", i.image.full) }))).sort(byName),
+    augments: Object.values(raw.augments?.data ?? {})
+      .map((a) => ({ id: a.id, name: a.name, description: cleanText(a.description ?? ""), icon: img(version, "tft-augment", a.image.full) }))
+      .sort(byName),
+  };
+}
+
+/** Everything of the current set, in one cached read (a day: the set changes with the patch). Null when Data Dragon is unreachable. */
+export async function getTft(lang: Lang = "fr"): Promise<TftData | null> {
+  "use cache: remote";
+  cacheLife("hours");
+  const version = await getVersion();
+  const [champions, traits, items, augments] = await Promise.all([
+    file<RawChampion>(version, lang, "tft-champion"),
+    file<RawTrait>(version, lang, "tft-trait"),
+    file<RawItem>(version, lang, "tft-item"),
+    file<RawAugment>(version, lang, "tft-augments"),
+  ]);
+  if (!champions) {
+    cacheLife("minutes");
+    return null;
+  }
+  return parseTft(version, { champions, traits, items, augments });
+}

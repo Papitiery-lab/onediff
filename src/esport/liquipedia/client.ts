@@ -139,30 +139,41 @@ export async function aoe4Player(page: string): Promise<Player | "missing" | nul
 }
 
 export type Sc2Tournaments = SidebarTournaments & { fetchedAt: string };
+export type TftTournaments = Sc2Tournaments;
 
 /**
- * StarCraft II tournaments from "Liquipedia:Tournaments", the small data page behind the wiki's sidebar
- * (upcoming, ongoing, completed). One light query request refreshed every few hours, through the site-wide pace;
- * the last good list when Liquipedia is busy. The SC2 wiki has no "S-Tier Tournaments" page (it redirects to a form).
+ * Tournaments of a wiki from "Liquipedia:Tournaments", the small data page behind its sidebar
+ * (upcoming, ongoing, completed). One light query request, through the site-wide pace; the last good
+ * page when Liquipedia is busy. Null when there is nothing to show.
  */
-export async function sc2Tournaments(): Promise<Sc2Tournaments | null> {
-  "use cache: remote";
-  const SNAPSHOT = "liquipedia:sc2-sidebar";
+async function sidebarTournaments(wiki: string, snapshot: string): Promise<Sc2Tournaments | null> {
   const db = await getDb().catch(() => null);
   try {
-    const raw = await wikitext("starcraft2", "Liquipedia:Tournaments");
-    if (!raw) throw new Error("Liquipedia: no page Liquipedia:Tournaments on starcraft2");
-    const list = parseSidebarTournaments("starcraft2", raw.text, new Date());
-    if (list.ongoing.length + list.upcoming.length + list.finished.length === 0) throw new Error("Liquipedia: empty SC2 tournament list");
+    const raw = await wikitext(wiki, "Liquipedia:Tournaments");
+    if (!raw) throw new Error(`Liquipedia: no page Liquipedia:Tournaments on ${wiki}`);
+    const list = parseSidebarTournaments(wiki, raw.text, new Date());
+    if (list.ongoing.length + list.upcoming.length + list.finished.length === 0) throw new Error(`Liquipedia: empty ${wiki} tournament list`);
     cacheLife("hours");
-    if (db) await saveSnapshot(db, SNAPSHOT, raw.text).catch(report);
+    if (db) await saveSnapshot(db, snapshot, raw.text).catch(report);
     return { ...list, fetchedAt: new Date().toISOString() };
   } catch (e) {
     report(e);
     cacheLife("minutes");
     // Busy or down: the last good page, read again for today.
-    const last = db ? await readSnapshot<string>(db, SNAPSHOT).catch(() => null) : null;
+    const last = db ? await readSnapshot<string>(db, snapshot).catch(() => null) : null;
     if (!last) return null;
-    return { ...parseSidebarTournaments("starcraft2", last, new Date()), fetchedAt: new Date().toISOString() };
+    return { ...parseSidebarTournaments(wiki, last, new Date()), fetchedAt: new Date().toISOString() };
   }
+}
+
+/** StarCraft II tournaments (the SC2 wiki has no "S-Tier Tournaments" page: it redirects to a form). */
+export async function sc2Tournaments(): Promise<Sc2Tournaments | null> {
+  "use cache: remote";
+  return sidebarTournaments("starcraft2", "liquipedia:sc2-sidebar");
+}
+
+/** Teamfight Tactics tournaments (TFT Open Series, Tactician's Crown, regional finals…). */
+export async function tftTournaments(): Promise<TftTournaments | null> {
+  "use cache: remote";
+  return sidebarTournaments("tft", "liquipedia:tft-sidebar");
 }

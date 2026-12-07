@@ -40,6 +40,15 @@ const GAMES: Game[] = [
       position: "50% 30%",
     },
   },
+  {
+    name: "Teamfight Tactics",
+    href: "/tft",
+    preview: true,
+    art: {
+      src: "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/2d4421dccbeccae802de94be809a4d8a19ce1859-1920x1080.jpg",
+      position: "50% 35%",
+    },
+  },
 ];
 // The games to come are not tiles any more (benchmark 06/12): one discreet row of links under the open games.
 
