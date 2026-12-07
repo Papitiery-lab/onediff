@@ -1805,7 +1805,7 @@
   "Predictions": {
     "metaTitle": "Pronostics e-sport",
     "title": "Pronostics",
-    "rules": "Vote pour le vainqueur d'un match avant qu'il commence. Chaque bon vote te rapporte 10 points, et ton total te fait gagner un badge de Bronze à Conquérant. Pas d'argent en jeu, juste le plaisir d'avoir vu juste.",
+    "rules": "Vote pour le vainqueur d'un match avant qu'il commence. Chaque bon vote te rapporte 10 points et un badge de Bronze à Conquérant. Tu peux aussi miser des 1Coins, la monnaie fictive de 1DIFF : tout le monde démarre avec 1 000, et les bons parieurs se partagent les mises du match. Aucun argent réel, jamais.",
     "pitch": "Qui va gagner ? Vote avant le début du match, 10 points si tu as vu juste.",
     "signIn": "Connecte-toi pour voter",
     "vote": "Ton pronostic",
@@ -1829,7 +1829,18 @@
     "history": "Tes derniers pronostics",
     "loading": "Chargement…",
     "unavailable": "Les pronostics arrivent bientôt.",
-    "source": "Matchs et résultats : Liquipedia, mis à jour toutes les quelques minutes pendant les tournois."
+    "source": "Matchs et résultats : Liquipedia, mis à jour toutes les quelques minutes pendant les tournois.",
+    "savedBet": "Pronostic enregistré : {name}, {stake} 1Coins misés",
+    "notEnough": "Pas assez de 1Coins pour cette mise.",
+    "stakeLabel": "Mise en 1Coins",
+    "noStake": "Sans mise",
+    "allIn": "Tout ({n})",
+    "available": "{n} 1Coins disponibles",
+    "wonBet": "Bien vu ! +{points} points et +{coins} 1Coins",
+    "lostBet": "Raté cette fois, {coins} 1Coins perdus. Tu te rattrapes au prochain.",
+    "pendingBet": "{coins} 1Coins misés, en attente du résultat.",
+    "inPlay": "{n} 1Coins en jeu",
+    "byPoints": "Points"
   },
   "Pokemon": {
     "homeTitle": "Pokémon Champions",
