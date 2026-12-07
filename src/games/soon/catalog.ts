@@ -14,7 +14,7 @@ export type SoonSection =
 
 export type SoonGame = {
   /** Key of the "SoonGame" messages and path of its home page (/tft…). */
-  id: "tft" | "wow" | "cs2" | "valorant" | "sc2" | "pokemon-champions" | "hots";
+  id: "wow" | "cs2" | "valorant" | "sc2" | "hots";
   name: string;
   short: string;
   rail: string;
