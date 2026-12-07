@@ -58,7 +58,7 @@ function AccountRow({ a }: { a: GameAccount }) {
         <span className="grid size-8 place-items-center rounded-lg bg-brand/15 text-sm font-semibold text-brand-text">{a.name.slice(0, 1).toUpperCase()}</span>
       )}
       <div className="min-w-0 flex-1">
-        <Link href={`/aoe4/joueurs/${a.profileId}`} className="font-medium hover:text-brand-text">
+        <Link href={`/${a.game}/joueurs/${a.profileId}`} className="font-medium hover:text-brand-text">
           {a.name}
         </Link>
         {a.kind === "mine" && (
@@ -74,6 +74,7 @@ function AccountRow({ a }: { a: GameAccount }) {
       </div>
       <form action={removeLinkedAccount}>
         <input type="hidden" name="profileId" value={a.profileId} />
+        <input type="hidden" name="game" value={a.game} />
         <RemoveButton label={t("remove", { name: a.name })} done={t("removed", { name: a.name })} />
       </form>
     </div>
@@ -172,7 +173,7 @@ export async function AccountWithDb() {
           <p className="text-sm text-muted-foreground">{t("noAccounts")}</p>
         ) : (
           // Own accounts: the highlighted block of the page (the logo's stacked shadow).
-          <div className="divide-y divide-border rounded-xl border border-border bg-card px-4">{a.mine.map((g) => <AccountRow key={g.profileId} a={g} />)}</div>
+          <div className="divide-y divide-border rounded-xl border border-border bg-card px-4">{a.mine.map((g) => <AccountRow key={`${g.game}-${g.profileId}`} a={g} />)}</div>
         )}
         {ids.length > 0 && (
           <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
@@ -194,7 +195,7 @@ export async function AccountWithDb() {
             <Star className="size-4" /> {t("noFavorites")}
           </p>
         ) : (
-          <div className="divide-y divide-border border-y border-border">{a.favorites.map((g) => <AccountRow key={g.profileId} a={g} />)}</div>
+          <div className="divide-y divide-border border-y border-border">{a.favorites.map((g) => <AccountRow key={`${g.game}-${g.profileId}`} a={g} />)}</div>
         )}
         <AddProfile type="favori" placeholder={t("favoritePlaceholder")} />
       </section>

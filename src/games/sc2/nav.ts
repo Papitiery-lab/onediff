@@ -9,6 +9,12 @@ export const SC2_NAV: GameNav = {
     { label: "home", href: "/sc2", exact: true, icon: "home" },
     { label: "player", href: "/sc2/joueurs", icon: "me" },
     {
+      label: "meta",
+      href: "/sc2/meta",
+      icon: "meta",
+      links: [{ href: "/sc2/meta", label: "sc2Meta", desc: "sc2MetaDesc" }],
+    },
+    {
       label: "guides",
       href: "/sc2/encyclopedie",
       icon: "guides",

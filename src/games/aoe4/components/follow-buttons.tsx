@@ -13,8 +13,8 @@ export async function FollowButtons({ id }: { id: number }) {
   const a = await currentAccount();
   if (!a) return null;
   const t = await getTranslations("Aoe4Player");
-  const mine = a.mine.some((g) => g.profileId === id);
-  const fav = a.favorites.some((g) => g.profileId === id);
+  const mine = a.mine.some((g) => g.game === "aoe4" && g.profileId === id);
+  const fav = a.favorites.some((g) => g.game === "aoe4" && g.profileId === id);
   const here = `/aoe4/joueurs/${id}`;
   if (mine)
     return (

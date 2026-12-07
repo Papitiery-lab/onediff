@@ -7,6 +7,7 @@ import {
   characterName,
   currentSeason,
   leagueOf,
+  matchupRecord,
   mainRace,
   raceFromLegacyId,
   raceShare,
@@ -15,6 +16,7 @@ import {
   toMatchLines,
   toSearchHits,
   toSeasonTeams,
+  type MatchLine,
   type RawDistinctCharacter,
   type RawMatch,
   type RawTeam,
@@ -73,5 +75,15 @@ describe("SC2 Pulse helpers", () => {
     ];
     expect(currentSeason(seasons, "EU", Date.parse("2026-12-06"))).toBe(69);
     expect(currentSeason(seasons, "KR")).toBeNull();
+  });
+
+  it("counts the record against each opposing race", () => {
+    const line = (result: "win" | "loss" | "other", race: "zerg" | "terran" | null) =>
+      ({ result, opponent: race ? { race } : null }) as unknown as MatchLine;
+    const rec = matchupRecord([line("win", "zerg"), line("loss", "zerg"), line("win", "zerg"), line("loss", "terran"), line("other", "terran"), line("win", null)]);
+    expect(rec).toEqual([
+      { race: "terran", wins: 0, losses: 1, rate: 0 },
+      { race: "zerg", wins: 2, losses: 1, rate: (2 / 3) * 100 },
+    ]);
   });
 });

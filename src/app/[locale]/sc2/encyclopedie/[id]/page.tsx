@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { seoMetadata } from "@/core/site/seo";
 import { num, type Lang } from "@/i18n/format";
 import { RaceMark } from "@/games/sc2/components/marks";
+import { EntryIcon } from "@/games/sc2/components/entry-icon";
 import { Sc2Sources } from "@/games/sc2/components/sources";
 import { dps, entryName, sc2Entry, SC2_ENTRIES } from "@/games/sc2/data/units";
 
@@ -47,9 +48,11 @@ export default async function Sc2EntryPage({ params }: PageProps<"/[locale]/sc2/
         <ArrowLeft className="size-4" aria-hidden /> {t("backToRace", { race: t(`races.${e.race}`) })}
       </Link>
       <header className="flex items-center gap-4">
-        <RaceMark race={e.race} label={t(`races.${e.race}`)} className="size-14 rounded-xl text-2xl" />
+        <EntryIcon entry={e} name={name} className="size-20 text-base" />
         <div>
-          <h1 className="text-4xl font-semibold tracking-tight">{name}</h1>
+          <h1 className="flex items-center gap-3 text-4xl font-semibold tracking-tight">
+            {name} <RaceMark race={e.race} label={t(`races.${e.race}`)} />
+          </h1>
           <p className="text-sm text-muted-foreground">
             {[other !== name ? other : null, t(e.kind), e.flying ? t("flying") : null, ...e.attributes.map(attr)]
               .filter(Boolean)

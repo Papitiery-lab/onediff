@@ -160,6 +160,8 @@
       "sources": "Games: aoe4world. Replays: creators' YouTube feeds and the Twitch API."
   },
   "Nav": {
+    "sc2Meta": "Races at the top",
+    "sc2MetaDesc": "Who plays what in Grandmaster",
     "home": "Home",
     "meta": "Meta",
     "guides": "Guides",
@@ -1502,6 +1504,30 @@
     }
   },
   "Sc2": {
+    "addFavorite": "Follow this player",
+    "removeFavorite": "Unfollow",
+    "signInToFollow": "Sign in to follow this player",
+    "myFavorites": "Players I follow",
+    "versusRaces": "By opposing race",
+    "metaTitle": "StarCraft II meta",
+    "metaHint": "Who plays what at the top: the Grandmaster races, region by region.",
+    "allRegions": "All regions",
+    "bestOfRace": "The level of each race",
+    "meanMmr": "Average MMR · {n} players",
+    "topPlayer": "Number 1",
+    "startsIn": "{n, plural, =0 {Starts today} one {Starts tomorrow} other {Starts in # days}}",
+    "endsIn": "{n, plural, =0 {Last day} one {Ends tomorrow} other {# days left}}",
+    "fromTo": "{from} to {to}",
+    "bracketTitle": "Bracket and results",
+    "bracketSoon": "This tournament's bracket, matches and winners are coming soon to 1DIFF. Meanwhile, the full source is on Liquipedia.",
+    "status": {
+      "ongoing": "Live",
+      "upcoming": "Upcoming",
+      "finished": "Finished",
+      "ongoingOthers": "Other live tournaments",
+      "upcomingOthers": "Other upcoming tournaments",
+      "finishedOthers": "Other finished tournaments"
+    },
     "title": "StarCraft II",
     "searchLabel": "Find a player or a pro",
     "search": "Search",
