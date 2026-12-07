@@ -20,6 +20,8 @@ export type SoonGame = {
   rail: string;
   glow: string;
   sections: SoonSection[];
+  /** Sections already open as a real page (their tab becomes a link). */
+  live?: Partial<Record<SoonSection, string>>;
   /** Official art from the publisher's own site or store page (Steam, Blizzard, Riot, The Pokémon Company), for the home tile. */
   art: { src: string; position?: string };
 };

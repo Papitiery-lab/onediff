@@ -1499,6 +1499,14 @@
       "title": "E-sport League of Legends",
       "description": "Résultats, calendrier et vainqueurs des tournois de League of Legends : Worlds, LCK, LEC, LPL, LCS et les autres ligues majeures."
     },
+    "wowVideos": {
+      "title": "Vidéos World of Warcraft",
+      "description": "Les dernières vidéos de WoW : guides, tier lists, patchs et PvP, en français et en anglais."
+    },
+    "pokemonVideos": {
+      "title": "Vidéos Pokémon Champions",
+      "description": "Les dernières vidéos de VGC et Pokémon Champions : équipes, guides, tournois, en français et en anglais."
+    },
     "lolVideos": {
       "title": "Vidéos League of Legends",
       "description": "Les dernières vidéos de LoL : tier lists, guides, patchs et e-sport, en français et en anglais."
@@ -2426,6 +2434,35 @@
     "seeAll": "Tout l’e-sport",
     "tournamentSeo": "Résultats, classement et équipes du tournoi."
   },
+  "GameVideos": {
+    "title": "Vidéos",
+    "loading": "Chargement…",
+    "latest": "Dernières vidéos",
+    "popular": "Les plus vues",
+    "views": "{n} vues",
+    "langFilter": "Langue",
+    "lang": "{l, select, fr {Français} en {Anglais} other {Toutes}}",
+    "topicFilter": "Thème",
+    "topic": {
+      "all": "Tous",
+      "tierlist": "Tier list",
+      "guide": "Guides",
+      "patch": "Patchs",
+      "esport": "E-sport"
+    },
+    "roleFilter": "Rôle",
+    "role": {
+      "all": "Tous",
+      "jungle": "Jungle",
+      "top": "Top",
+      "mid": "Mid",
+      "adc": "ADC",
+      "support": "Support"
+    },
+    "empty": "Aucune vidéo pour ce filtre.",
+    "unavailable": "YouTube ne répond pas pour l’instant. Réessaie dans quelques minutes.",
+    "source": "Vidéos : YouTube, chaînes {channels}."
+  },
   "LolVideos": {
     "title": "Vidéos",
     "loading": "Chargement…",
@@ -2441,6 +2478,15 @@
       "guide": "Guides",
       "patch": "Patchs",
       "esport": "E-sport"
+    },
+    "roleFilter": "Rôle",
+    "role": {
+      "all": "Tous",
+      "jungle": "Jungle",
+      "top": "Top",
+      "mid": "Mid",
+      "adc": "ADC",
+      "support": "Support"
     },
     "empty": "Aucune vidéo pour ce filtre.",
     "unavailable": "YouTube ne répond pas pour l’instant. Réessaie dans quelques minutes.",

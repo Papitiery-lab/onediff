@@ -45,11 +45,18 @@ async function PlannedTabs({ game }: { game: SoonGame }) {
           {t("home")}
         </span>
         {/* The same words and order as a game's real tabs; videos and guides are both under "Apprendre". */}
-        {TAB_ORDER.filter((tab) => game.sections.some((sec) => TAB[sec] === tab)).map((tab) => (
+        {TAB_ORDER.filter((tab) => game.sections.some((sec) => TAB[sec] === tab)).map((tab) => {
+          const liveHref = game.sections.map((sec) => (TAB[sec] === tab ? game.live?.[sec] : undefined)).find(Boolean);
+          return liveHref ? (
+            <Link key={tab} href={liveHref} className="-mb-px shrink-0 border-b-2 border-transparent px-3.5 py-3 text-muted-foreground transition-colors hover:text-foreground">
+              {t(tab)}
+            </Link>
+          ) : (
           <span key={tab} title={s("tabSoon")} className="-mb-px shrink-0 border-b-2 border-transparent px-3.5 py-3 text-muted-foreground/75">
             {t(tab)}
           </span>
-        ))}
+          );
+        })}
       </ScrollRow>
     </div>
   );

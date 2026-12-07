@@ -17,6 +17,7 @@ export const POKEMON_NAV: GameNav = {
         { href: "/pokemon-champions/pokemon", label: "pokemonList", desc: "pokemonListDesc" },
         { href: "/pokemon-champions/attaques", label: "attacks", desc: "attacksDesc" },
         { href: "/pokemon-champions/objets", label: "items", desc: "pkmItemsDesc" },
+        { href: "/pokemon-champions/videos", label: "videos" },
       ],
     },
     {

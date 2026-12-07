@@ -56,6 +56,7 @@ export const SITEMAP_PATHS = [
   "/wow/esport",
   "/wow/personnage",
   "/wow",
+  "/wow/videos",
   "/cs2",
   "/valorant",
   "/sc2",
@@ -68,6 +69,7 @@ export const SITEMAP_PATHS = [
   "/pokemon-champions/constructeur",
   "/pokemon-champions/simulateur",
   "/pokemon-champions/esport",
+  "/pokemon-champions/videos",
   "/pokemon-champions/joueur",
   "/hots",
 ];

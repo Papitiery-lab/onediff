@@ -13,3 +13,19 @@ const PATTERNS: Record<Topic, RegExp> = {
 
 /** Every topic a title matches. */
 export const topicsOf = (title: string): Topic[] => TOPICS.filter((t) => PATTERNS[t].test(title));
+
+// The role a guide is about (jungle, top, mid, bot, support), so the page can filter by role.
+export const ROLES = ["jungle", "top", "mid", "adc", "support"] as const;
+export type Role = (typeof ROLES)[number];
+export const isRole = (v: unknown): v is Role => typeof v === "string" && (ROLES as readonly string[]).includes(v);
+
+const ROLE_PATTERNS: Record<Role, RegExp> = {
+  jungle: /\bjung(?:le|ler|lers|leur|leurs)?\b|\bjgl?\b/i,
+  top: /\btop(?!\s?\d)(?:lane|laner)?\b/i,
+  mid: /\bmid(?:lane|laner)?\b/i,
+  adc: /\badc\b|\bbot(?:lane|laner)?\b|\bmarksman\b|\btireur\b/i,
+  support: /\bsupp(?:ort|orts|o)?\b/i,
+};
+
+/** Every role a title names. */
+export const rolesOf = (title: string): Role[] => ROLES.filter((r) => ROLE_PATTERNS[r].test(title));
