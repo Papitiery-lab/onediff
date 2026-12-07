@@ -11,7 +11,7 @@ import { getCivStats, getMatchupStats } from "@/games/aoe4/aoe4world/client";
 import { civLabel, formatTime } from "@/games/aoe4/aoe4world/labels";
 import { MIN_GAMES } from "@/games/aoe4/aoe4world/stats";
 import { civCodeFromSlug } from "@/games/aoe4/aoe4guides/civs";
-import { CIV_GUIDE, isCivSlug, type CivGuide } from "@/games/aoe4/data/civ-guide";
+import { CIV_GUIDE, civGuide, isCivSlug, type CivGuide } from "@/games/aoe4/data/civ-guide";
 import { getCatalog, getTechnologies, type CatalogItem } from "@/games/aoe4/data/encyclopedia";
 import { cn } from "@/lib/utils";
 import { useTranslations, useLocale } from "next-intl";
@@ -163,7 +163,7 @@ function Tiles({ items, kind, code }: { items: CatalogItem[]; kind: string; code
             <img src={i.icon} alt="" width={40} height={40} loading="lazy" className="size-10 shrink-0" />
             <span className="min-w-0">
               <span className="block truncate font-medium">{lang === "en" ? i.en : i.fr}</span>
-              {i.category && <span className="block truncate text-xs text-muted-foreground">{i.category}</span>}
+              {(lang === "en" ? i.categoryEn : i.category) && <span className="block truncate text-xs text-muted-foreground">{lang === "en" ? i.categoryEn : i.category}</span>}
             </span>
           </Link>
         </li>
@@ -233,7 +233,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
   const t = await getTranslations("Aoe4CivPage");
   const { civ: slug } = await params;
   if (!isCivSlug(slug)) notFound();
-  const guide = CIV_GUIDE[slug];
+  const guide = civGuide(slug, lang);
   const guides = civCodeFromSlug(slug);
   const variants = Object.entries(CIV_GUIDE).filter(([, g]) => g.variantOf === slug);
 

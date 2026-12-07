@@ -1,3 +1,4 @@
+import { setAnalysisLang } from "@/i18n/analysis-lang";
 import type { GameSummary } from "@/games/aoe4/aoe4world/types";
 import { computeFacts } from "@/games/aoe4/analysis/aoe4";
 import { impactPoints } from "@/games/aoe4/analysis/mvp";
@@ -37,6 +38,7 @@ const PACE_AT = 10 * 60;
 
 /** Measures of one player in one game. */
 export function habitGame(summary: GameSummary, profileId: number, meta: { gameId: number; account: number; at: string }): HabitGame | null {
+  setAnalysisLang("fr"); // stored and keyed texts stay French; the pages translate them
   const me = summary.players.find((p) => Number(p.profileId) === profileId);
   if (!me) return null;
   const facts = computeFacts(me);

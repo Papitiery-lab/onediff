@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import type { Frame } from "@/games/aoe4/tools/combat";
 import { cn } from "@/lib/utils";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { pick } from "@/i18n/format";
 
 export type ReplayArmy = {
   name: string;
@@ -106,6 +107,7 @@ function Army({ army, alive, hp, side, shooting, hit, offset }: {
 
 export function FightReplay({ frames, duration, approach, firstStrike, winner, a, b, autoStart = false }: Props) {
   const tx = useTranslations("Aoe4FightReplay");
+  const lang = useLocale();
   const [t, setT] = useState(0);
   const [playing, setPlaying] = useState(autoStart);
   const [speed, setSpeed] = useState(1);
@@ -239,7 +241,7 @@ export function FightReplay({ frames, duration, approach, firstStrike, winner, a
         </div>
       </div>
       <p className={cn("min-h-6 text-lg font-semibold transition-opacity", done ? "opacity-100" : "opacity-0")} aria-live="polite">
-        {done ? (winnerName ? `${winnerName} gagne` : "Aucun vainqueur") : ""}
+        {done ? (winnerName ? `${winnerName} ${pick(lang, "gagne", "wins")}` : pick(lang, "Aucun vainqueur", "No winner")) : ""}
       </p>
     </div>
   );

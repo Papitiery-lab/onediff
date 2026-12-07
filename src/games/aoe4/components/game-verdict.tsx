@@ -1,4 +1,5 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { pick } from "@/i18n/format";
 import type { GameVerdict, Tone } from "@/games/aoe4/analysis/verdict";
 import type { VillagerTimeline } from "@/games/aoe4/analysis/villagers";
 
@@ -72,6 +73,7 @@ export type VillagerRow = { profileId: number; name: string; civ: string; timeli
 /** One strip per player: each cell is a slice of the game, coloured by villager production. */
 export function VillagerStrips({ rows, viewer }: { rows: VillagerRow[]; viewer: number }) {
   const tx = useTranslations("Aoe4GameVerdict");
+  const lang = useLocale();
   const cell = rows[0]?.timeline.cellSeconds ?? 20;
   return (
     <div className="space-y-3">
@@ -97,10 +99,10 @@ export function VillagerStrips({ rows, viewer }: { rows: VillagerRow[]; viewer: 
                 </div>
                 <p className="mt-1.5 text-xs text-muted-foreground">
                   {t.trained === 0
-                    ? "Aucun villageois produit."
+                    ? pick(lang, "Aucun villageois produit.", "No villager produced.")
                     : t.stops.length === 0
-                      ? `Aucun arrêt jusqu'au dernier villageois (${clock(t.horizon)}).`
-                      : `${t.stops.length} arrêt${t.stops.length > 1 ? "s" : ""} · le plus long ${clock(t.longest!.to - t.longest!.from)} à partir de ${clock(t.longest!.from)}`}
+                      ? pick(lang, `Aucun arrêt jusqu'au dernier villageois (${clock(t.horizon)}).`, `No stop until the last villager (${clock(t.horizon)}).`)
+                      : pick(lang, `${t.stops.length} arrêt${t.stops.length > 1 ? "s" : ""} · le plus long ${clock(t.longest!.to - t.longest!.from)} à partir de ${clock(t.longest!.from)}`, `${t.stops.length} stop${t.stops.length > 1 ? "s" : ""} · longest ${clock(t.longest!.to - t.longest!.from)} from ${clock(t.longest!.from)}`)}
                 </p>
               </div>
               <div className="sm:text-right">
@@ -108,7 +110,7 @@ export function VillagerStrips({ rows, viewer }: { rows: VillagerRow[]; viewer: 
                   {t.missing > 0 ? `≈ ${t.missing}` : "0"}
                 </span>
                 <span className="ml-2 text-xs text-muted-foreground sm:ml-0 sm:block">
-                  {tx("missingVillagers")}{t.missing > 0 && t.missingAt !== null ? ` à ${clock(t.missingAt)}` : ""}
+                  {tx("missingVillagers")}{t.missing > 0 && t.missingAt !== null ? ` ${pick(lang, "à", "at")} ${clock(t.missingAt)}` : ""}
                 </span>
               </div>
             </div>

@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useTranslations, useLocale } from "next-intl";
 import type { Lang } from "@/i18n/format";
+import { pick } from "@/i18n/format";
 
 const time = (t: number | null) => (t === null ? "—" : formatTime(t));
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
@@ -50,9 +51,9 @@ export function Opportunities({ report }: { report: GameReport }) {
   );
 }
 
-function teamResult(team: PlayerReport[]) {
+function teamResult(team: PlayerReport[], lang: string) {
   const r = team[0]?.player.result;
-  return r === "win" ? "victoire" : r === "loss" ? "défaite" : "";
+  return r === "win" ? pick(lang, "victoire", "victory") : r === "loss" ? pick(lang, "défaite", "defeat") : "";
 }
 
 export function TeamView({ report, viewer }: { report: GameReport; viewer: number }) {
@@ -66,7 +67,7 @@ export function TeamView({ report, viewer }: { report: GameReport; viewer: numbe
         <Card key={i} data-reveal size="sm">
           <CardHeader>
             <CardTitle className="text-sm text-muted-foreground">
-              {i === 0 && report.me ? "Ton équipe" : `Équipe ${i + 1}`} · {teamResult(team)}
+              {i === 0 && report.me ? pick(lang, "Ton équipe", "Your team") : `${pick(lang, "Équipe", "Team")} ${i + 1}`} · {teamResult(team, lang)}
             </CardTitle>
           </CardHeader>
           <CardContent className="overflow-x-auto">
@@ -124,7 +125,7 @@ function PlayerDetails({ p, open }: { p: PlayerReport; open: boolean }) {
         <span className="min-w-0">
           <span className="font-medium">{p.player.name}</span>{" "}
           <span className="text-sm text-muted-foreground">
-            {civLabel(p.player.civilization, lang)} · {p.player.result === "win" ? "victoire" : "défaite"}
+            {civLabel(p.player.civilization, lang)} · {p.player.result === "win" ? pick(lang, "victoire", "victory") : pick(lang, "défaite", "defeat")}
           </span>
         </span>
         <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
@@ -188,7 +189,7 @@ export function EveryPlayer({ report, openId }: { report: GameReport; openId?: n
 
 const indexColor = (i: number | null) =>
   i === null ? "border-border text-foreground" : i >= 1.2 ? "border-success/50 bg-success/10 text-success" : i <= 0.8 ? "border-danger/50 bg-danger/10 text-danger" : "border-border text-foreground";
-const verdictOf = (i: number | null) => (i === null ? "" : i >= 1.2 ? "gagne l'échange" : i <= 0.8 ? "perd l'échange" : "échange égal");
+const verdictOf = (i: number | null, lang: string) => (i === null ? "" : i >= 1.2 ? pick(lang, "gagne l'échange", "wins the trade") : i <= 0.8 ? pick(lang, "perd l'échange", "loses the trade") : pick(lang, "échange égal", "even trade"));
 
 /**
  * Each age: what each player made, and what would have done better against what the other side
@@ -214,7 +215,7 @@ export function Compositions({ phases, viewer }: { phases: Phase[]; viewer: stri
         <Card key={ph.age} data-reveal size="sm">
           <CardHeader>
             <CardTitle className="text-sm">
-              {ph.label} <span className="font-normal text-muted-foreground">· {formatTime(ph.from)} à {formatTime(ph.to)}</span>
+              {ph.label} <span className="font-normal text-muted-foreground">· {formatTime(ph.from)} {pick(lang, "à", "to")} {formatTime(ph.to)}</span>
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -235,7 +236,7 @@ export function Compositions({ phases, viewer }: { phases: Phase[]; viewer: stri
                       ) : (
                         <ul className="flex flex-wrap gap-1.5 text-sm">
                           {p.produced.map((u) => (
-                            <li key={u.key} title={verdictOf(u.score)} className={`rounded-md border px-2 py-0.5 ${indexColor(u.score)}`}>
+                            <li key={u.key} title={verdictOf(u.score, lang)} className={`rounded-md border px-2 py-0.5 ${indexColor(u.score)}`}>
                               {u.label} <span className="tabular-nums opacity-80">({u.count})</span>
                             </li>
                           ))}
@@ -245,7 +246,7 @@ export function Compositions({ phases, viewer }: { phases: Phase[]; viewer: stri
                     <div className="min-w-0 space-y-1">
                       <p className="text-xs text-muted-foreground">{tx("whatShouldHaveBeenDone")}</p>
                       {better.length === 0 ? (
-                        <p className="text-sm text-success">{p.produced.length ? "C'était le bon choix." : "—"}</p>
+                        <p className="text-sm text-success">{p.produced.length ? pick(lang, "C'était le bon choix.", "That was the right choice.") : "—"}</p>
                       ) : (
                         <ul className="space-y-0.5 text-sm">
                           {better.map((b) => (

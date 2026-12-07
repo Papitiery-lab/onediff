@@ -1,3 +1,4 @@
+import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
 import type { OpeningKey } from "@/games/aoe4/analysis/insights";
 import { tierFor, type TierProgress } from "@/core/gamification/tiers";
 import { MASTERY_LADDER } from "./mastery";
@@ -50,11 +51,11 @@ type Rule = {
   onOpenings: boolean;
 };
 
-const RULES: Rule[] = [
+const RULES: Rule[] = lz(() => ([
   {
     key: "boomer",
     name: "2 TC Boomer",
-    rule: "Un deuxième centre-ville tôt dans 40 % de tes parties",
+    rule: tl("Un deuxième centre-ville tôt dans 40 % de tes parties", "An early second Town Center in 40% of your games"),
     share: 0.4,
     hit: (g) => g.opening === "boom",
     onOpenings: true,
@@ -62,7 +63,7 @@ const RULES: Rule[] = [
   {
     key: "fast_castle",
     name: "Fast Castle Enjoyer",
-    rule: "Le Château rapide ou semi-rapide dans 40 % de tes parties",
+    rule: tl("Le Château rapide ou semi-rapide dans 40 % de tes parties", "Fast or semi-fast Castle Age in 40% of your games"),
     share: 0.4,
     hit: (g) => g.opening === "fast_castle" || g.opening === "semi_fast_castle",
     onOpenings: true,
@@ -70,7 +71,7 @@ const RULES: Rule[] = [
   {
     key: "rusher",
     name: "Rush Enjoyer",
-    rule: "Un rush à l'Âge sombre, au Féodal ou des tours dans 40 % de tes parties",
+    rule: tl("Un rush à l'Âge sombre, au Féodal ou des tours dans 40 % de tes parties", "A Dark Age rush, Feudal rush or towers in 40% of your games"),
     share: 0.4,
     hit: (g) => g.opening === "dark_rush" || g.opening === "feudal_rush" || g.opening === "towers",
     onOpenings: true,
@@ -78,7 +79,7 @@ const RULES: Rule[] = [
   {
     key: "cav",
     name: "Cav Enjoyer",
-    rule: "Une civ à cavalerie lourde dès le Féodal (Français, Jeanne d'Arc, Jin, Templiers) dans 60 % de tes parties",
+    rule: tl("Une civ à cavalerie lourde dès le Féodal (Français, Jeanne d'Arc, Jin, Templiers) dans 60 % de tes parties", "A heavy-cavalry civ from Feudal Age (French, Joan of Arc, Jin, Templars) in 60% of your games"),
     share: 0.6,
     hit: (g) => CAV_CIVS.has(g.civilization),
     onOpenings: false,
@@ -86,12 +87,12 @@ const RULES: Rule[] = [
   {
     key: "cow",
     name: "Cow Enjoyer",
-    rule: "Une civ à bétail (Maliens, Écossais) dans 40 % de tes parties",
+    rule: tl("Une civ à bétail (Maliens, Écossais) dans 40 % de tes parties", "A livestock civ (Malians, Scots) in 40% of your games"),
     share: 0.4,
     hit: (g) => COW_CIVS.has(g.civilization),
     onOpenings: false,
   },
-];
+]));
 
 /** Every style badge, earned or not, from the most recent games (most recent first). */
 export function styleBadges(games: StyleGame[]): StyleBadge[] {
@@ -102,13 +103,13 @@ export function styleBadges(games: StyleGame[]): StyleBadge[] {
     const hits = pool.filter(r.hit).length;
     const needed = Math.max(1, Math.ceil(r.share * Math.max(pool.length, MIN_GAMES)));
     const earned = pool.length >= MIN_GAMES && hits >= needed;
-    const what = r.onOpenings ? "parties analysées" : "dernières parties";
+    const what = r.onOpenings ? tl("parties analysées", "analyzed games") : tl("dernières parties", "latest games");
     return {
       key: r.key,
       name: r.name,
       rule: r.rule,
       earned,
-      detail: pool.length ? `${hits} de tes ${pool.length} ${what}` : "Pas encore de partie analysée",
+      detail: pool.length ? tl(`${hits} de tes ${pool.length} ${what}`, `${hits} of your ${pool.length} ${what}`) : tl("Pas encore de partie analysée", "No analyzed game yet"),
       progress: Math.min(1, hits / needed),
     };
   });
@@ -121,9 +122,9 @@ export function styleBadges(games: StyleGame[]): StyleBadge[] {
   badges.push({
     key: "one_trick",
     name: "One Trick",
-    rule: "La même civ dans 70 % de tes parties",
+    rule: tl("La même civ dans 70 % de tes parties", "The same civ in 70% of your games"),
     earned: recent.length >= MIN_GAMES && n >= needed,
-    detail: civ ? `${n} de tes ${recent.length} dernières parties avec la même civ` : "Pas encore de partie",
+    detail: civ ? tl(`${n} de tes ${recent.length} dernières parties avec la même civ`, `${n} of your last ${recent.length} games with the same civ`) : tl("Pas encore de partie", "No game yet"),
     progress: Math.min(1, n / needed),
   });
   return badges;
@@ -156,13 +157,13 @@ export type TieredStyle = TierProgress & {
   active: boolean;
 };
 
-const UNITS: Record<TieredStyleKey, string> = {
-  boomer: "partie avec un deuxième centre-ville tôt",
-  fast_castle: "partie en Château rapide ou semi-rapide",
-  rusher: "partie avec un rush ou des tours",
-  cav: "partie avec une civ à cavalerie lourde (Français, Jeanne d'Arc, Jin, Templiers)",
-  cow: "partie avec une civ à bétail (Maliens, Écossais)",
-};
+const UNITS: Record<TieredStyleKey, string> = lz(() => ({
+  boomer: tl("partie avec un deuxième centre-ville tôt", "game with an early second Town Center"),
+  fast_castle: tl("partie en Château rapide ou semi-rapide", "game with a fast or semi-fast Castle Age"),
+  rusher: tl("partie avec un rush ou des tours", "game with a rush or towers"),
+  cav: tl("partie avec une civ à cavalerie lourde (Français, Jeanne d'Arc, Jin, Templiers)", "game with a heavy-cavalry civ (French, Joan of Arc, Jin, Templars)"),
+  cow: tl("partie avec une civ à bétail (Maliens, Écossais)", "game with a livestock civ (Malians, Scots)"),
+}));
 
 /** Does this recent game count toward a tiered style badge? */
 export function styleHit(key: TieredStyleKey, g: StyleGame): boolean {

@@ -1,3 +1,4 @@
+import { pick } from "@/i18n/format";
 import { Link } from "@/i18n/navigation";
 import { seoPage } from "@/core/site/seo";
 import { Suspense } from "react";
@@ -164,7 +165,7 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
 
       {builds.length === 0 ? (
         <p className="text-muted-foreground">
-          {tr("noBuild")}{" "}{styles.length ? "de ce style " : ""}{tr("for")}{" "}{civCodeLabel(civ, lang)} {tr("yet")}</p>
+          {tr("noBuild")}{" "}{styles.length ? pick(lang, "de ce style ", "in this style ") : ""}{tr("for")}{" "}{civCodeLabel(civ, lang)} {tr("yet")}</p>
       ) : (
         <Card className="shadow-stack mr-2.5 mb-2.5">
           <CardContent className="divide-y divide-border">

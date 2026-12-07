@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Lang } from "@/i18n/format";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
-import { CIV_GUIDE } from "@/games/aoe4/data/civ-guide";
+import { CIV_GUIDE, civGuide } from "@/games/aoe4/data/civ-guide";
 import { fuzzyRank, matchScore } from "@/lib/fuzzy";
 import { fold, getCatalog, getTechnologies, type CatalogItem } from "@/games/aoe4/data/encyclopedia";
 import { EncyclopediaSearch } from "@/games/aoe4/components/encyclopedia-search";
@@ -31,7 +31,7 @@ async function Results({ searchParams }: { searchParams: Promise<{ q?: string }>
   const q = fold(raw);
   const [units, buildings, techs] = await Promise.all([getCatalog("unites"), getCatalog("batiments"), getTechnologies()]);
 
-  const civs: Hit[] = Object.entries(CIV_GUIDE)
+  const civs: Hit[] = Object.keys(CIV_GUIDE).map((slug) => [slug, civGuide(slug, lang)] as const)
     .filter(([slug, g]) => matchScore(q, [civLabel(slug, lang), slug.replace(/_/g, " "), ...g.keywords]) !== null)
     .map(([slug, g]) => ({ href: `${ROOT}/civilisations/${slug}`, label: civLabel(slug, lang), sub: g.keywords.join(", ") }));
   const toHits = (kind: string, list: CatalogItem[]): Hit[] =>

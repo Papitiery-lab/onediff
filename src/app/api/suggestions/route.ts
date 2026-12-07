@@ -2,7 +2,7 @@ import { searchPlayers } from "@/games/aoe4/aoe4world/client";
 import { forgivingPlayerSearch } from "@/games/aoe4/aoe4world/forgiving-search";
 import type { Lang } from "@/i18n/format";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
-import { CIV_GUIDE } from "@/games/aoe4/data/civ-guide";
+import { CIV_GUIDE, civGuide } from "@/games/aoe4/data/civ-guide";
 import { getCatalog, getTechnologies, type CatalogItem } from "@/games/aoe4/data/encyclopedia";
 import { getChampions, getItems } from "@/games/lol/data/ddragon";
 import { foldText, fuzzyRank } from "@/lib/fuzzy";
@@ -36,7 +36,7 @@ async function catalog(kind: "unites" | "batiments" | "technologies", q: string,
 }
 
 function civs(q: string, limit: number, lang: Lang): Suggestion[] {
-  const list = Object.entries(CIV_GUIDE).map(([slug, g]) => ({ slug, label: civLabel(slug, lang), keywords: g.keywords }));
+  const list = Object.keys(CIV_GUIDE).map((slug) => ({ slug, label: civLabel(slug, lang), keywords: civGuide(slug, lang).keywords }));
   return fuzzyRank(q, list, (c) => [c.label, c.slug.replace(/_/g, " "), ...c.keywords], (c) => c.label, limit).map((c) => ({
     label: c.label,
     href: `${ENC}/civilisations/${c.slug}`,

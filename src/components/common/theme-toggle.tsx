@@ -1,3 +1,5 @@
+import { useLocale } from "next-intl";
+import { pick } from "@/i18n/format";
 "use client";
 
 import { Moon, Sun } from "lucide-react";
@@ -14,13 +16,14 @@ function subscribe(cb: () => void) {
 const isDark = () => document.documentElement.classList.contains("dark");
 
 export function ThemeToggle() {
+  const lang = useLocale();
   const dark = useSyncExternalStore(subscribe, isDark, () => null);
   if (dark === null) return <span className="size-9" />;
   return (
     <button
       type="button"
-      aria-label={dark ? "Passer en mode jour" : "Passer en mode nuit"}
-      title={dark ? "Mode jour" : "Mode nuit"}
+      aria-label={dark ? pick(lang, "Passer en mode jour", "Switch to light mode") : pick(lang, "Passer en mode nuit", "Switch to dark mode")}
+      title={dark ? pick(lang, "Mode jour", "Light mode") : pick(lang, "Mode nuit", "Dark mode")}
       onClick={() => {
         const next = !dark;
         document.documentElement.classList.toggle("dark", next);

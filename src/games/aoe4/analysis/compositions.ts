@@ -1,3 +1,4 @@
+import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { counterUnits, type Composition, type DataUnit } from "@/games/aoe4/data/counters";
 import { dataKey, label } from "@/games/aoe4/data/names";
@@ -26,7 +27,7 @@ export type PlayerComposition = {
 export type Side = { team: number; players: PlayerComposition[]; enemy: UnitCount[] };
 export type Phase = { age: 2 | 3 | 4; label: string; from: number; to: number; sides: Side[] };
 
-const PHASE_LABEL = { 2: "Âge féodal", 3: "Âge des châteaux", 4: "Âge impérial" } as const;
+const PHASE_LABEL = lz(() => ({ 2: tl("Âge féodal", "Feudal Age"), 3: tl("Âge des châteaux", "Castle Age"), 4: tl("Âge impérial", "Imperial Age") }) as const);
 const NOT_ARMY = /^(mounted_)?villager$|^scout$|^trade_cart$/;
 
 function produced(player: SummaryPlayer, from: number, to: number): UnitCount[] {
@@ -37,7 +38,7 @@ function produced(player: SummaryPlayer, from: number, to: number): UnitCount[] 
     if (NOT_ARMY.test(key)) continue;
     const count = b.finished.filter((t) => t > from && t <= to).length;
     if (!count) continue;
-    const line = byKey.get(key) ?? { key, label: label(key, "fr", { civ: player.civilization, type: "Unit", icon: b.icon }), count: 0 };
+    const line = byKey.get(key) ?? { key, label: label(key, analysisLang(), { civ: player.civilization, type: "Unit", icon: b.icon }), count: 0 };
     line.count += count;
     byKey.set(key, line);
   }
@@ -113,7 +114,7 @@ export function compositionsByPhase(summary: GameSummary, units: DataUnit[], vie
           civilization: p.civilization,
           produced: rated,
           score: geoMean(rated),
-          best: all.slice(0, 3).map((s) => ({ key: s.key, label: label(s.key, "fr", { civ: p.civilization, type: "Unit" }), score: s.score, reason: s.reason })),
+          best: all.slice(0, 3).map((s) => ({ key: s.key, label: label(s.key, analysisLang(), { civ: p.civilization, type: "Unit" }), score: s.score, reason: s.reason })),
         };
       });
       return { team, players, enemy };

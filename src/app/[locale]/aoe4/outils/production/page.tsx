@@ -1,3 +1,6 @@
+import { pick } from "@/i18n/format";
+import { toolName } from "@/games/aoe4/tools/unit-name";
+import { pageTitle } from "@/i18n/page-title";
 import { Suspense } from "react";
 import { cacheLife } from "next/cache";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
@@ -22,7 +25,7 @@ import { getTranslations, getLocale } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import type { Lang } from "@/i18n/format";
 
-export const metadata = { title: "Calculateur de production AoE IV" };
+export const generateMetadata = pageTitle("production");
 
 /**
  * Units and economy upgrades of one civilization at one age. The full data.aoe4world lists are large:
@@ -77,7 +80,7 @@ const int = (v: string | string[] | undefined, min: number, max: number, dflt: n
   return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : dflt;
 };
 const field = "h-10 w-full rounded-md border border-border bg-card px-3 text-base sm:text-sm";
-const fmt = (n: number) => Math.round(n).toLocaleString("fr-FR");
+const fmtIn = (lang: string) => (n: number) => Math.round(n).toLocaleString(lang === "en" ? "en-GB" : "fr-FR");
 const dec = (n: number) => (Math.round(n * 10) / 10).toString().replace(".", ",");
 
 function Label({ children }: { children: React.ReactNode }) {
@@ -86,6 +89,7 @@ function Label({ children }: { children: React.ReactNode }) {
 
 async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
   const lang = (await getLocale()) as Lang;
+  const fmt = fmtIn(lang);
   const tr = await getTranslations("Aoe4ProdTool");
   const sp = await searchParams;
   const civ = one(sp.civ) && one(sp.civ)! in DATA_CIVS ? one(sp.civ)! : "fr";
@@ -147,7 +151,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
           <select name="nourriture" defaultValue={food} className={field}>
             {FOOD_SOURCES.map((f) => (
               <option key={f.id} value={f.id}>
-                {f.label}
+                {lang === "en" ? f.labelEn : f.label}
               </option>
             ))}
           </select>
@@ -157,7 +161,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
           <select name="depot" defaultValue={distance} className={field}>
             {DISTANCES.map((d) => (
               <option key={d.id} value={d.id}>
-                {d.label}
+                {lang === "en" ? d.labelEn : d.label}
               </option>
             ))}
           </select>
@@ -199,8 +203,8 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
 
       {(shown.includes("oliveoil") || shown.includes("silver")) && (
         <p className="-mt-4 text-sm text-muted-foreground">
-          {shown.includes("oliveoil") && "Huile d'olive : un villageois d'une Olive Grove récolte de l'huile égale à 15 % de la nourriture qu'il ramasse, en plus de cette nourriture. "}
-          {shown.includes("silver") && "Argent : un villageois sur l'or ou la pierre extrait en plus de l'argent égal à 40 % de ce qu'il récolte. "}
+          {shown.includes("oliveoil") && pick(lang, "Huile d'olive : un villageois d'une Olive Grove récolte de l'huile égale à 15 % de la nourriture qu'il ramasse, en plus de cette nourriture. ", "Olive oil: a villager at an Olive Grove gathers oil equal to 15% of the food they collect, on top of that food. ")}
+          {shown.includes("silver") && pick(lang, "Argent : un villageois sur l'or ou la pierre extrait en plus de l'argent égal à 40 % de ce qu'il récolte. ", "Silver: a villager on gold or stone also mines silver equal to 40% of what they gather. ")}
           {tr("theseResourcesAreNotGathered")}</p>
       )}
 
@@ -214,11 +218,11 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
             </div>
             {lines.map((l, i) => (
               <div key={i} className="grid grid-cols-[1fr_6rem] gap-x-3 gap-y-1">
-                <select name={`u${i + 1}`} defaultValue={l.unit?.baseId ?? ""} aria-label={`Unité ${i + 1}`} className={field}>
+                <select name={`u${i + 1}`} defaultValue={l.unit?.baseId ?? ""} aria-label={`${pick(lang, "Unité", "Unit")} ${i + 1}`} className={field}>
                   <option value="">–</option>
                   {units.map((u) => (
                     <option key={u.baseId} value={u.baseId}>
-                      {u.name}
+                      {toolName(u, lang)}
                     </option>
                   ))}
                 </select>
@@ -229,13 +233,13 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
                   max={30}
                   defaultValue={l.unit ? l.buildings : ""}
                   placeholder="1"
-                  aria-label={`Bâtiments qui produisent l'unité ${i + 1}`}
+                  aria-label={`${pick(lang, "Bâtiments qui produisent l'unité", "Buildings producing unit")} ${i + 1}`}
                   className={field}
                 />
                 {l.unit && l.unit.costs.time > 0 && (
                   <p className="col-span-2 text-xs text-muted-foreground tabular-nums">
                     {/* What one unit costs, so the villager count can be checked by hand. */}
-                    1 {l.unit.name} ={" "}
+                    1 {toolName(l.unit, lang)} ={" "}
                     {COST_RES.filter((c) => (l.unit!.costs[c.key] ?? 0) > 0)
                       .map((c) => `${l.unit!.costs[c.key]} ${c.short}`)
                       .join(" + ")}{" "}
@@ -305,7 +309,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
                     const n = Number.isFinite(max) ? Math.floor(max) : 0;
                     return (
                       <li key={row.unit.baseId} className="flex justify-between gap-3 py-2">
-                        <span>{row.unit.name}</span>
+                        <span>{toolName(row.unit, lang)}</span>
                         <span className="tabular-nums">
                           <span className="font-semibold">{n}</span> {tr("building")}{n > 1 ? "s" : ""} {tr("nonstop")}</span>
                       </li>

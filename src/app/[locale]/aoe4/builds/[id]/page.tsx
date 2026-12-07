@@ -1,3 +1,4 @@
+import { pick } from "@/i18n/format";
 import type { Lang } from "@/i18n/format";
 import { Link } from "@/i18n/navigation";
 import { seoMetadata } from "@/core/site/seo";
@@ -16,7 +17,7 @@ import { RichText, SourceCredit } from "@/games/aoe4/components/rich-text";
 import { Card, CardContent } from "@/components/ui/card";
 import { YouTubeEmbed } from "@/games/aoe4/components/youtube-embed";
 import { watchUrl, youtubeId } from "@/games/aoe4/youtube/feed";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 function sectionTitle(s: BuildSection, lang: Lang) {
   const age = s.age ?? 0;
@@ -28,6 +29,7 @@ function sectionTitle(s: BuildSection, lang: Lang) {
   return AGES[age] || "Étapes";
 }
 
+const PILL_EN: Record<string, string> = { food: "Food", wood: "Wood", gold: "Gold", stone: "Stone" };
 const PILLS = [
   ["food", "Nourriture", "bg-res-food"],
   ["wood", "Bois", "bg-res-wood"],
@@ -42,7 +44,7 @@ function Pill({ value, color, label }: { value?: string; color: string; label: s
   const v = value?.trim();
   if (!v) return <span className="text-muted-foreground/40">·</span>;
   return (
-    <span className="inline-flex items-center gap-1 tabular-nums" title={`${label} : ${v}`}>
+    <span className="inline-flex items-center gap-1 tabular-nums" title={`${label}: ${v}`}>
       <span aria-hidden className={`inline-block size-2.5 ${color}`} />
       <span className="sr-only">{label} </span>
       {v}
@@ -52,6 +54,7 @@ function Pill({ value, color, label }: { value?: string; color: string; label: s
 
 function StepsTable({ steps, pills }: { steps: BuildStepDetail[]; pills: (typeof PILLS)[number][] }) {
   const t = useTranslations("Aoe4BuildPage");
+  const lang = useLocale();
   return (
     <div className="overflow-x-auto">
       <table className="w-full border-collapse text-sm">
@@ -59,12 +62,15 @@ function StepsTable({ steps, pills }: { steps: BuildStepDetail[]; pills: (typeof
           <tr className="border-b border-border text-left font-pixel text-[11px] uppercase text-muted-foreground">
             <th scope="col" className="w-16 py-2 pr-3 font-normal">
               {t("time")}</th>
-            {pills.map(([k, label, color]) => (
+            {pills.map(([k, labelFr, color]) => {
+              const label = lang === "en" ? PILL_EN[k] : labelFr;
+              return (
               <th key={k} scope="col" className="w-12 py-2 pr-3 font-normal" title={label}>
                 <span aria-hidden className={`inline-block size-2.5 ${color}`} />
                 <span className="sr-only">{label}</span>
               </th>
-            ))}
+              );
+            })}
             <th scope="col" className="py-2 font-normal">
               {t("step")}</th>
           </tr>
@@ -116,9 +122,9 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
   const t = b.ageTimings ?? {};
   const videoId = youtubeId(b.video);
   const timings = [
-    ["Féodal", t.feudal],
-    ["Château", t.castle],
-    ["Impérial", t.imperial],
+    [pick(lang, "Féodal", "Feudal"), t.feudal],
+    [pick(lang, "Château", "Castle"), t.castle],
+    [pick(lang, "Impérial", "Imperial"), t.imperial],
   ].filter((x): x is [string, { t: number; e?: boolean }] => Boolean(x[1]));
 
   const usesStone = b.steps.some((sec) => sec.steps.some((st) => st.stone?.trim() && st.stone.trim() !== "0"));
@@ -134,7 +140,7 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
           <CivFlag code={b.civ} />
           <span aria-hidden className={`inline-block size-3 ${styleOf(buildStyle(b)).swatch}`} />
-          {[civCodeLabel(b.civ, lang), styleLabel(buildStyle(b), lang), mapLabel(b.map), b.season?.replace(/^Season/i, "Saison"), b.author && `par ${b.author}`]
+          {[civCodeLabel(b.civ, lang), styleLabel(buildStyle(b), lang), mapLabel(b.map, lang), b.season?.replace(/^Season/i, pick(lang, "Saison", "Season")), b.author && `${pick(lang, "par", "by")} ${b.author}`]
             .filter(Boolean)
             .join(" · ")}
         </p>
@@ -147,10 +153,10 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
       </header>
 
       {videoId && (
-        <section aria-label={`Vidéo${b.creatorName ? ` de ${b.creatorName}` : ""}`} className="max-w-3xl space-y-2">
-          <YouTubeEmbed id={videoId} title={b.title} playLabel="Lire la vidéo" />
+        <section aria-label={`${pick(lang, "Vidéo", "Video")}${b.creatorName ? ` ${pick(lang, "de", "by")} ${b.creatorName}` : ""}`} className="max-w-3xl space-y-2">
+          <YouTubeEmbed id={videoId} title={b.title} playLabel={pick(lang, "Lire la vidéo", "Play the video")} />
           <p className="text-sm text-muted-foreground">
-            {tr("video")}{b.creatorName ? ` de ${b.creatorName}` : ""} ·{" "}
+            {tr("video")}{b.creatorName ? ` ${pick(lang, "de", "by")} ${b.creatorName}` : ""} ·{" "}
             <a href={watchUrl(videoId)} className="inline-flex items-center gap-1 hover:text-foreground hover:underline">
               {tr("openOnYoutube")}{" "}<ExternalLink className="size-3" />
             </a>

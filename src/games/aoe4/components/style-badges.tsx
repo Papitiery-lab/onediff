@@ -1,3 +1,5 @@
+import { pick } from "@/i18n/format";
+import { setAnalysisLang } from "@/i18n/analysis-lang";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { stepLabel } from "@/core/gamification/tiers";
 import { loadStyleProgress } from "@/games/aoe4/gamification/load";
@@ -5,13 +7,14 @@ import { mainCiv, styleBadges, STYLE_LADDER, STYLE_WINDOW, type TieredStyle } fr
 import { BadgeEmblem } from "./badge-emblem";
 import { BadgeGrid } from "./badge-grid";
 import { getTranslations, getLocale } from "next-intl/server";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { Lang } from "@/i18n/format";
 
-const plural = (n: number, word: string) => `${n} ${word.replace(/^partie/, n > 1 ? "parties" : "partie")}`;
+const plural = (n: number, word: string, lang = "fr") => lang === "en" ? `${n} ${word.replace(/^partie dans ce style/, n > 1 ? "games in this style" : "game in this style").replace(/^partie/, n > 1 ? "games" : "game")}` : `${n} ${word.replace(/^partie/, n > 1 ? "parties" : "partie")}`;
 
 function TieredCard({ b }: { b: TieredStyle }) {
   const t = useTranslations("Aoe4StyleBadges");
+  const lang = useLocale();
   const step = b.tier ? stepLabel(STYLE_LADDER, b.tier.key, b.level) : null;
   const next = stepLabel(STYLE_LADDER, b.next.key, b.next.level);
   const pct = Math.round((100 * (b.count - b.from)) / Math.max(1, b.to - b.from));
@@ -24,14 +27,14 @@ function TieredCard({ b }: { b: TieredStyle }) {
           {b.active && <span className="shrink-0 rounded-md bg-info/15 px-1.5 py-0.5 text-[11px] text-info-text">{t("rightNow")}</span>}
         </p>
         <p className="flex justify-between gap-2 text-sm">
-          <span className={step ? "font-medium" : "text-muted-foreground"}>{step ?? "En route"}</span>
-          <span className="tabular-nums text-muted-foreground">{plural(b.count, "partie")}</span>
+          <span className={step ? "font-medium" : "text-muted-foreground"}>{step ?? pick(lang, "En route", "On the way")}</span>
+          <span className="tabular-nums text-muted-foreground">{plural(b.count, "partie", lang)}</span>
         </p>
         <div className="h-2 w-full overflow-hidden bg-muted" role="progressbar" aria-valuenow={b.count} aria-valuemin={b.from} aria-valuemax={b.to}>
           <div className="h-full bg-brand" style={{ width: `${pct}%` }} />
         </div>
         <p className="text-xs text-muted-foreground">
-          {next} à {b.to} {t("still")}{" "}{plural(b.to - b.count, b.key === "cav" || b.key === "cow" ? "partie" : "partie dans ce style")}
+          {next} {pick(lang, "à", "at")} {b.to} {t("still")}{" "}{plural(b.to - b.count, b.key === "cav" || b.key === "cow" ? "partie" : "partie dans ce style", lang)}
         </p>
       </div>
     </li>
@@ -42,10 +45,11 @@ function TieredCard({ b }: { b: TieredStyle }) {
 export async function StyleBadges({ profileIds, own = false }: { profileIds: number[]; own?: boolean }) {
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("Aoe4StyleBadges");
-  const { recent, styles } = await loadStyleProgress(profileIds, own);
+  const { recent, styles } = await loadStyleProgress(profileIds, own, lang);
   if (recent.length === 0 && styles.every((s) => s.count === 0))
     return <p className="text-sm text-muted-foreground">{t("yourNextGamesWillShape")}</p>;
   const main = mainCiv(recent);
+  setAnalysisLang(lang);
   const oneTrick = styleBadges(recent)
     .filter((b) => b.key === "one_trick")
     .map((b) => (main ? { ...b, name: `One Trick ${civLabel(main, lang)}` } : b));
@@ -54,7 +58,7 @@ export async function StyleBadges({ profileIds, own = false }: { profileIds: num
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
-        {reached > 0 ? `${reached} badge${reached > 1 ? "s" : ""} de style gagné${reached > 1 ? "s" : ""}. ` : ""}
+        {reached > 0 ? pick(lang, `${reached} badge${reached > 1 ? "s" : ""} de style gagné${reached > 1 ? "s" : ""}. `, `${reached} play style badge${reached > 1 ? "s" : ""} earned. `) : ""}
         {t("everyGameInYourStyle")}</p>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {sorted.map((b) => (

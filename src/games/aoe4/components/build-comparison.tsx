@@ -6,7 +6,8 @@ import type { BuildComparison } from "@/games/aoe4/analysis/build-compare";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 import { BuildSideBySide, type SideBySideData } from "@/games/aoe4/components/build-side-by-side";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { pick } from "@/i18n/format";
 
 /** Section title, same look as the page's other h2. */
 function H2Like({ children }: { children: React.ReactNode }) {
@@ -49,6 +50,7 @@ export function BuildComparisonSection({
   hrefFor: (profileId: number, buildId?: string) => string;
 }) {
   const tx = useTranslations("Aoe4BuildCompare");
+  const lang = useLocale();
   const chip = (active: boolean) =>
     cn(
       "min-w-0 shrink-0 rounded-lg border px-3 py-2 text-left text-sm transition-colors",
@@ -63,7 +65,7 @@ export function BuildComparisonSection({
         <nav aria-label={tx("comparedPlayer")} className="flex flex-wrap gap-2">
           {players.map((p) => (
             <Link key={p.profileId} href={hrefFor(p.profileId)} scroll={false} aria-current={p.profileId === subject.profileId ? "true" : undefined} className={chip(p.profileId === subject.profileId)}>
-              <span className="block font-medium">{p.viewer ? `${p.name} (toi)` : p.name}</span>
+              <span className="block font-medium">{p.viewer ? `${p.name} (${pick(lang, "toi", "you")})` : p.name}</span>
               <span className="block text-xs">{p.civ}</span>
             </Link>
           ))}
@@ -94,8 +96,8 @@ export function BuildComparisonSection({
                     {b.title}
                   </span>
                   <span className="block text-xs">
-                    {[(b.creatorName || b.author) && `par ${b.creatorName || b.author}`, b.strategy && strategyLabel(b.strategy), feudal && `Féodal ${mmss(feudal)}`].filter(Boolean).join(" · ")}
-                    {b.id === closestId ? " · le plus proche de la partie" : ""}
+                    {[(b.creatorName || b.author) && `${pick(lang, "par", "by")} ${b.creatorName || b.author}`, b.strategy && strategyLabel(b.strategy), feudal && `${pick(lang, "Féodal", "Feudal")} ${mmss(feudal)}`].filter(Boolean).join(" · ")}
+                    {b.id === closestId ? pick(lang, " · le plus proche de la partie", " · closest to the game") : ""}
                   </span>
                 </Link>
               );
@@ -122,7 +124,7 @@ export function BuildComparisonSection({
                 <TableRow>
                   <TableHead>{tx("age")}</TableHead>
                   <TableHead className="text-right">{tx("build")}</TableHead>
-                  <TableHead className="text-right">{subject.viewer ? "Toi" : subject.name}</TableHead>
+                  <TableHead className="text-right">{subject.viewer ? pick(lang, "Toi", "You") : subject.name}</TableHead>
                   <TableHead className="text-right">{tx("gap")}</TableHead>
                 </TableRow>
               </TableHeader>
@@ -131,7 +133,7 @@ export function BuildComparisonSection({
                   <TableRow key={a.age}>
                     <TableCell>{a.label}</TableCell>
                     <TableCell className="text-right tabular-nums">{a.reference === null ? "—" : mmss(a.reference)}</TableCell>
-                    <TableCell className="text-right tabular-nums">{a.mine === null ? "pas atteint" : mmss(a.mine)}</TableCell>
+                    <TableCell className="text-right tabular-nums">{a.mine === null ? pick(lang, "pas atteint", "not reached") : mmss(a.mine)}</TableCell>
                     <TableCell className={cn("text-right tabular-nums", a.diff !== null && tone(-a.diff, 10))}>
                       {a.diff === null ? "—" : `${a.diff > 0 ? "+" : "−"}${mmss(Math.abs(a.diff))}`}
                     </TableCell>
@@ -167,7 +169,7 @@ export function BuildComparisonSection({
                     ))}
                   </TableRow>
                   <TableRow>
-                    <TableCell className="text-muted-foreground">{subject.viewer ? "Toi" : subject.name}</TableCell>
+                    <TableCell className="text-muted-foreground">{subject.viewer ? pick(lang, "Toi", "You") : subject.name}</TableCell>
                     {comparison.minutes.map((m) => (
                       <TableCell key={m.minute} className="text-right font-medium tabular-nums">
                         {m.mine}
@@ -190,7 +192,7 @@ export function BuildComparisonSection({
       </div>
 
         {sideBySide && (
-          <BuildSideBySide data={sideBySide} playerLabel={subject.viewer ? "Ton build" : subject.name} buildLabel={build.title} />
+          <BuildSideBySide data={sideBySide} playerLabel={subject.viewer ? pick(lang, "Ton build", "Your build") : subject.name} buildLabel={build.title} />
         )}
         </div>
       )}
@@ -202,7 +204,7 @@ export function BuildComparisonSection({
         <a href={buildUrl(build.id)} className="text-brand-text hover:underline">
           {build.title}
         </a>
-        {build.author ? ` par ${build.author}` : ""}
+        {build.author ? ` ${pick(lang, "par", "by")} ${build.author}` : ""}
         {build.strategy ? ` (${strategyLabel(build.strategy)})` : ""}{tx("onAoe4guidesComWhenA")}</>
         )}
       </p>

@@ -1,3 +1,5 @@
+import { pick } from "@/i18n/format";
+import { pageTitle } from "@/i18n/page-title";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
@@ -13,7 +15,7 @@ import { useTranslations, useLocale } from "next-intl";
 import type { Lang } from "@/i18n/format";
 import { intlLocale } from "@/i18n/format";
 
-export const metadata = { title: "Matchups des civilisations AoE IV" };
+export const generateMetadata = pageTitle("matchups");
 
 type Search = { mode?: string; elo?: string; rang?: string; civ?: string };
 const PATH = "/aoe4/outils/matchups";
@@ -169,7 +171,7 @@ function Table({ data, base }: { data: MatchupStat[]; base: Record<string, strin
                 return (
                   <td
                     key={c}
-                    title={m ? `${civLabel(r, lang)} contre ${civLabel(c, lang)} : ${pct(m.win_rate)} sur ${m.games_count.toLocaleString(intlLocale(lang))} parties` : undefined}
+                    title={m ? `${civLabel(r, lang)} ${pick(lang, "contre", "vs")} ${civLabel(c, lang)}: ${pct(m.win_rate)} ${pick(lang, "sur", "over")} ${m.games_count.toLocaleString(intlLocale(lang))} ${pick(lang, "parties", "games")}` : undefined}
                     className={cn("h-8 w-9 min-w-9 border border-background text-center", r === c ? "bg-muted/60 text-muted-foreground" : tone(m))}
                   >
                     {m && r !== c ? Math.round(m.win_rate) : ""}

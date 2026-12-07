@@ -1,4 +1,14 @@
 {
+  "PageTitles": {
+    "lolPatches": "Changements de patch League of Legends",
+    "progress": "Ma progression",
+    "simulator": "Simulateur de combat AoE IV",
+    "bestGames": "Meilleures parties du moment AoE IV",
+    "production": "Calculateur de production AoE IV",
+    "matchups": "Matchups des civilisations AoE IV",
+    "techTree": "Arbre des technologies AoE IV",
+    "me": "Moi"
+  },
   "Aoe4MyStats": {
     "loading": "Chargement…"
   },
@@ -11,7 +21,12 @@
     "price": "Prix",
     "g": "po",
     "patches": "Patchs",
-    "comparingTheGameFiles": "Comparaison des fichiers du jeu…"
+    "comparingTheGameFiles": "Comparaison des fichiers du jeu…",
+    "up": "Renforcé",
+    "down": "Affaibli",
+    "mixed": "Ajusté",
+    "neutral": "Modifié",
+    "isNew": "Nouveau"
   },
   "LolPlayerPage": {
     "lp": "LP ·",
@@ -350,7 +365,17 @@
     "bSLosses": "Pertes de B",
     "openGroundNoMicroOr": "Terrain ouvert, sans micro ni capacités. Forge : +1 attaque et +1 armure par niveau. Données : data.aoe4world.com.",
     "combatSimulator": "Simulateur de combat",
-    "loadingUnits": "Chargement des unités…"
+    "loadingUnits": "Chargement des unités…",
+    "rowCost": "Coût",
+    "rowHp": "Points de vie",
+    "rowArmor": "Armure corps à corps / distance",
+    "rowHit": "Dégâts par coup contre l'autre",
+    "rowDps": "Dégâts par seconde contre l'autre",
+    "rowRange": "Portée",
+    "rowMelee": "corps à corps",
+    "rowSpeed": "Vitesse",
+    "rowTime": "Temps de production",
+    "ofWhichBonus": "dont +{n} bonus"
   },
   "Aoe4ProdTool": {
     "civilization": "Civilisation",
@@ -435,7 +460,17 @@
     "yourRhythm": "Ton rythme",
     "readingYourPlaySchedule": "Lecture de ton calendrier de jeu…",
     "myProgress": "Ma progression",
-    "computingYourReview": "Calcul de ton bilan…"
+    "computingYourReview": "Calcul de ton bilan…",
+    "ok": "Réussi",
+    "missed": "Raté",
+    "allModes": "Tous les modes",
+    "estLevel": "Niveau estimé",
+    "estLevelIn": "Niveau estimé · {ladder}",
+    "leagueHint": "Ligue de ta cote moyenne ({rating}) sur tes {games} dernières parties",
+    "topCiv": "Civilisation la plus jouée",
+    "gamesN": "{n} parties",
+    "challengeLine": "Défi {civ} : {games} / {next}",
+    "noChallenge": "Aucun défi en cours"
   },
   "Aoe4UnitSheet": {
     "free": "gratuit",

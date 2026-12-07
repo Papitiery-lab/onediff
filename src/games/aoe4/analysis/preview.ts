@@ -1,3 +1,4 @@
+import { setAnalysisLang } from "@/i18n/analysis-lang";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import type { CostOf } from "./economy";
 import { itemKey } from "./game";
@@ -41,6 +42,7 @@ export function peakVillagers(p: SummaryPlayer): number {
 }
 
 export function previewOf(summary: GameSummary, costOf?: CostOf): GamePreview {
+  setAnalysisLang("fr"); // stored and keyed texts stay French; the pages translate them
   const board = new Map(scoreboard(summary).map((r) => [r.profileId, r]));
   const full = scoreCurves(summary, costOf);
   return {

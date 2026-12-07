@@ -1,3 +1,4 @@
+import { setAnalysisLang } from "@/i18n/analysis-lang";
 import { after } from "next/server";
 import { mergeGames } from "@/games/aoe4/aoe4world/accounts";
 import { getCivGameCounts, getCivStats, getPlayer, summaryOrNull, getPlayerGames } from "@/games/aoe4/aoe4world/client";
@@ -176,6 +177,7 @@ export async function loadMetaGames(profileIds: number[]): Promise<{ games: Meta
 export async function loadStyleProgress(
   profileIds: number[],
   own: boolean,
+  lang?: string,
 ): Promise<{ recent: StyleGame[]; styles: TieredStyle[]; complete: boolean }> {
   const [style, mastered, me] = await Promise.all([
     loadStyleGames(profileIds),
@@ -201,6 +203,7 @@ export async function loadStyleProgress(
     ? familyCounts(civ)
     : familyCounts(style.games.reduce((m, g) => m.set(g.civilization, (m.get(g.civilization) ?? 0) + 1), new Map<string, number>()));
   for (const [k, n] of families) counts.set(k, n);
+  setAnalysisLang(lang);
   return { recent: style.games, styles: tieredStyles(counts, style.games), complete: style.complete && civ !== null };
 }
 

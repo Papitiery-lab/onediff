@@ -2,7 +2,8 @@ import type { Rating } from "@/games/aoe4/analysis/rating";
 import { ratingTone } from "@/games/aoe4/analysis/rating";
 import { cn } from "@/lib/utils";
 import { RatingWhy } from "./rating-why";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { pick } from "@/i18n/format";
 
 /**
  * Arcade counter of the 1DIFF rating. The box stays dark in both themes, like a
@@ -13,6 +14,7 @@ export const toneColor = (v: number) => TONE[ratingTone(v)];
 
 export function RatingBadge({ score, size = "sm", className }: { score: number; size?: "sm" | "lg"; className?: string }) {
   const t = useTranslations("Aoe4RatingBadge");
+  const lang = useLocale();
   const color = toneColor(score);
   const lg = size === "lg";
   // Mockup 05/12: the figure alone, in Geist Mono and in its colour (no box, no pixel label).
@@ -20,7 +22,7 @@ export function RatingBadge({ score, size = "sm", className }: { score: number; 
     <span
       className={cn("score inline-block leading-none tabular-nums", lg ? "text-[52px]" : "text-2xl", className)}
       style={{ color }}
-      aria-label={`Note 1DIFF ${score} sur 100`}
+      aria-label={`${pick(lang, "Note 1DIFF", "1DIFF score")} ${score} ${pick(lang, "sur", "out of")} 100`}
       title={t("1diffScoreOutOf100")}
     >
       {score}

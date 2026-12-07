@@ -1,3 +1,4 @@
+import { pageTitle } from "@/i18n/page-title";
 import { Suspense } from "react";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { DATA_CIVS } from "@/games/aoe4/data/civs";
@@ -8,7 +9,7 @@ import { getTranslations, getLocale } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import type { Lang } from "@/i18n/format";
 
-export const metadata = { title: "Arbre des technologies AoE IV" };
+export const generateMetadata = pageTitle("techTree");
 
 type Search = { civ?: string };
 const CIVS = Object.keys(DATA_CIVS).sort((a, b) => civLabel(DATA_CIVS[a]).localeCompare(civLabel(DATA_CIVS[b]), "fr"));

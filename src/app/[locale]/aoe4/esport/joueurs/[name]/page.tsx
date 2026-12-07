@@ -1,3 +1,4 @@
+import { pick } from "@/i18n/format";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -40,7 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   return { title: `${decodeURIComponent((await params).name).replace(/_/g, " ")} · E-sport` };
 }
 
-const STATUS: Record<string, string> = { Active: "En activité", Inactive: "Inactif", Retired: "Retraité" };
+const STATUS = (lang: string): Record<string, string> => ({ Active: pick(lang, "En activité", "Active"), Inactive: pick(lang, "Inactif", "Inactive"), Retired: pick(lang, "Retraité", "Retired") });
 /** "1st" → "1er", "3rd - 4th" → "3e–4e". */
 const frPlace = (p: string | null) =>
   p
@@ -77,8 +78,8 @@ async function PlayerSheet({ params }: { params: Promise<Params> }) {
     [
       ["Nom", p.realName],
       ["Pays", p.country],
-      ["Équipe", p.team],
-      ["Statut", p.status && (STATUS[p.status] ?? p.status)],
+      [pick(lang, "Équipe", "Team"), p.team],
+      [pick(lang, "Statut", "Status"), p.status && (STATUS(lang)[p.status] ?? p.status)],
       ["Gains", p.earnings],
       ["Classement (MMR)", p.rating],
     ] as [string, string | null][]

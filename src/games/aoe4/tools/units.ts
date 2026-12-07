@@ -22,6 +22,8 @@ export type ToolUnit = {
   baseId: string;
   /** French name when the game has one. */
   name: string;
+  /** The game's English name. */
+  nameEn?: string;
   age: number;
   civs: string[];
   classes: string[];
@@ -82,6 +84,7 @@ export function toToolUnit(v: RawVariation): ToolUnit | null {
     id: v.id,
     baseId: v.baseId,
     name: frenchName("unites", v.baseId, v.name),
+    nameEn: v.name,
     age: v.age,
     civs: v.civs,
     classes: v.classes,

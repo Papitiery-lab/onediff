@@ -1,3 +1,4 @@
+import { pick } from "@/i18n/format";
 import { getLocale, getTranslations } from "next-intl/server";
 import { seoMetadata } from "@/core/site/seo";
 import { SubjectBackdrop } from "@/components/common/subject-backdrop";
@@ -16,31 +17,31 @@ import { useTranslations } from "next-intl";
 import type { Lang } from "@/i18n/format";
 import { intlLocale } from "@/i18n/format";
 
-const RES: [keyof Costs, string][] = [
-  ["food", "nourriture"],
-  ["wood", "bois"],
-  ["gold", "or"],
-  ["stone", "pierre"],
-  ["oliveoil", "huile"],
+const RES: [keyof Costs, string, string][] = [
+  ["food", "nourriture", "food"],
+  ["wood", "bois", "wood"],
+  ["gold", "or", "gold"],
+  ["stone", "pierre", "stone"],
+  ["oliveoil", "huile", "olive oil"],
 ];
 
-function cost(c?: Costs) {
+function cost(c: Costs | undefined, lang: string) {
   if (!c) return "—";
-  const parts = RES.filter(([k]) => (c[k] ?? 0) > 0).map(([k, l]) => `${c[k]} ${l}`);
-  return parts.length ? parts.join(", ") : "gratuit";
+  const parts = RES.filter(([k]) => (c[k] ?? 0) > 0).map(([k, fr, en]) => `${c[k]} ${pick(lang, fr, en)}`);
+  return parts.length ? parts.join(", ") : pick(lang, "gratuit", "free");
 }
 
-const num = (n: number) => n.toLocaleString("fr-FR", { maximumFractionDigits: 3 });
+const num = (n: number, lang: string) => n.toLocaleString(lang === "en" ? "en-GB" : "fr-FR", { maximumFractionDigits: 3 });
 
-const ARMOR: Record<string, string> = { melee: "mêlée", ranged: "distance", fire: "feu" };
-const WEAPON: Record<string, string> = { melee: "mêlée", ranged: "distance", siege: "siège", fire: "feu" };
+const ARMOR = (lang: string): Record<string, string> => ({ melee: pick(lang, "mêlée", "melee"), ranged: pick(lang, "distance", "ranged"), fire: pick(lang, "feu", "fire") });
+const WEAPON = (lang: string): Record<string, string> => ({ melee: pick(lang, "mêlée", "melee"), ranged: pick(lang, "distance", "ranged"), siege: pick(lang, "siège", "siege"), fire: pick(lang, "feu", "fire") });
 
-function weapons(s: Stage) {
+function weapons(s: Stage, lang: string) {
   if (!s.weapons.length) return "—";
   return s.weapons
     .map(
       (w) =>
-        `${w.damage} (${WEAPON[w.type] ?? w.type})${w.speed ? `, toutes les ${num(w.speed)} s` : ""}${w.range?.max ? `, portée ${num(w.range.max)}` : ""}`,
+        `${w.damage} (${WEAPON(lang)[w.type] ?? w.type})${w.speed ? `, ${pick(lang, "toutes les", "every")} ${num(w.speed, lang)} s` : ""}${w.range?.max ? `, ${pick(lang, "portée", "range")} ${num(w.range.max, lang)}` : ""}`,
     )
     .join(" ; ");
 }
@@ -132,7 +133,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
   if (!isKind(kind)) notFound();
   if (kind === "unites") {
     const sp = (await searchParams) as { civ?: string; age?: string };
-    const [sheet, e] = await Promise.all([UnitSheet({ id, civ: sp.civ, age: sp.age }), getEntry(kind, id)]);
+    const [sheet, e] = await Promise.all([UnitSheet({ id, civ: sp.civ, age: sp.age }), getEntry(kind, id, lang)]);
     if (!sheet || !e) notFound();
     return (
       <div className="space-y-6">
@@ -142,7 +143,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
       </div>
     );
   }
-  const e = await getEntry(kind, id);
+  const e = await getEntry(kind, id, lang);
   if (!e) notFound();
   const english = e.englishName ?? e.name;
   const wiki = await getFandomPage(english);
@@ -183,7 +184,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
           <Card size="sm">
             <CardHeader>
               <p className="text-xs text-muted-foreground">{t("cost")}</p>
-              <CardTitle className="text-base">{cost(e.stages[0].costs)}</CardTitle>
+              <CardTitle className="text-base">{cost(e.stages[0].costs, lang)}</CardTitle>
               {e.stages[0].costs.time > 0 && <p className="text-xs text-muted-foreground">{e.stages[0].costs.time} {t("sToProduce")}</p>}
             </CardHeader>
           </Card>
@@ -192,14 +193,14 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
           <Card size="sm">
             <CardHeader>
               <p className="text-xs text-muted-foreground">{t("speed")}</p>
-              <CardTitle className="text-base tabular-nums">{num(e.speed)}</CardTitle>
+              <CardTitle className="text-base tabular-nums">{num(e.speed, lang)}</CardTitle>
             </CardHeader>
           </Card>
         )}
         {e.producedBy.length > 0 && (
           <Card size="sm">
             <CardHeader>
-              <p className="text-xs text-muted-foreground">{kind === "technologies" ? "Recherchée dans" : "Produit par"}</p>
+              <p className="text-xs text-muted-foreground">{kind === "technologies" ? pick(lang, "Recherchée dans", "Researched at") : pick(lang, "Produit par", "Produced at")}</p>
               <CardTitle className="text-base">{e.producedBy.join(", ")}</CardTitle>
             </CardHeader>
           </Card>
@@ -230,11 +231,11 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
                       <span className="block text-xs text-muted-foreground">{ageName(s.age, lang)}</span>
                     </TableCell>
                     <TableCell className="text-right tabular-nums">{s.hitpoints ?? "—"}</TableCell>
-                    <TableCell className="text-sm">{weapons(s)}</TableCell>
+                    <TableCell className="text-sm">{weapons(s, lang)}</TableCell>
                     <TableCell className="text-sm">
-                      {s.armor.length ? s.armor.map((a) => `${a.value} ${ARMOR[a.type] ?? a.type}`).join(", ") : "—"}
+                      {s.armor.length ? s.armor.map((a) => `${a.value} ${ARMOR(lang)[a.type] ?? a.type}`).join(", ") : "—"}
                     </TableCell>
-                    <TableCell className="text-sm">{cost(s.costs)}</TableCell>
+                    <TableCell className="text-sm">{cost(s.costs, lang)}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>

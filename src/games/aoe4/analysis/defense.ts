@@ -1,3 +1,4 @@
+import { tl, analysisLang } from "@/i18n/analysis-lang";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { itemKey } from "./game";
 import type { Fight, Reading } from "./matchup";
@@ -75,26 +76,26 @@ export function defenseReadings(summary: GameSummary, profileId: number, fights:
     if (before === 0 && tDef === Infinity) {
       out.push({
         tone: raids.length > 1 ? "bad" : "risky",
-        title: "Aucune défense face aux raids",
-        detail: `Premier raid subi à ${clock(t0)} (${plural(raids[0].mine.villagers, "villageois perdu", "villageois perdus")}), et ${team ? "ton équipe n'a" : "tu n'as"} construit ni tour, ni donjon, ni mur dans les cinq minutes qui suivent. Un poste avancé ou une tour près de l'or et du bois, et quelques palissades sur l'accès, arrêtent la plupart des raids de cavalerie.`,
+        title: tl("Aucune défense face aux raids", "No defense against raids"),
+        detail: tl(`Premier raid subi à ${clock(t0)} (${plural(raids[0].mine.villagers, tl("villageois perdu", "villager lost"), tl("villageois perdus", "villagers lost"))}), et ${team ? tl("ton équipe n'a", "your team hasn't") : tl("tu n'as", "you haven't")} construit ni tour, ni donjon, ni mur dans les cinq minutes qui suivent. Un poste avancé ou une tour près de l'or et du bois, et quelques palissades sur l'accès, arrêtent la plupart des raids de cavalerie.`, `First raid suffered at ${clock(t0)} (${plural(raids[0].mine.villagers, tl("villageois perdu", "villager lost"), tl("villageois perdus", "villagers lost"))}), and ${team ? tl("ton équipe n'a", "your team hasn't") : tl("tu n'as", "you haven't")} built no tower, keep or wall in the five minutes after. An outpost or a tower near gold and wood, and a few palisades on the approach, stop most cavalry raids.`),
       });
     } else if (tDef !== Infinity) {
       // Villager losses per minute between the first raid and the defenses, then for as long after them.
       const span = Math.max(180, Math.min(300, tDef - t0));
       const rateBefore = (lostIn(t0, tDef) * 60) / Math.max(60, tDef - t0);
       const rateAfter = (lostIn(tDef, tDef + span) * 60) / span;
-      const fmt = (n: number) => (Math.round(n * 10) / 10).toLocaleString("fr-FR");
+      const fmt = (n: number) => (Math.round(n * 10) / 10).toLocaleString(tl("fr-FR", "en-US"));
       if (rateBefore > 0 && rateAfter <= 0.6 * rateBefore)
         out.push({
           tone: "good",
-          title: "Les défenses ont payé",
-          detail: `Après le raid de ${clock(t0)}, ${team ? "ton équipe a" : "tu as"} construit des défenses dès ${clock(tDef)}. Les pertes de villageois sont passées de ${fmt(rateBefore)} à ${fmt(rateAfter)} par minute dans les ${Math.round(span / 60)} minutes qui ont suivi.`,
+          title: tl("Les défenses ont payé", "Defenses paid off"),
+          detail: tl(`Après le raid de ${clock(t0)}, ${team ? tl("ton équipe a", "your team") : tl("tu as", "you")} construit des défenses dès ${clock(tDef)}. Les pertes de villageois sont passées de ${fmt(rateBefore)} à ${fmt(rateAfter)} par minute dans les ${Math.round(span / 60)} minutes qui ont suivi.`, `After the ${clock(t0)} raid, ${team ? tl("ton équipe a", "your team") : tl("tu as", "you")} built defenses by ${clock(tDef)}. Villager losses dropped from ${fmt(rateBefore)} to ${fmt(rateAfter)} per minute over the next ${Math.round(span / 60)} minutes.`),
         });
       else if (rateBefore > 0)
         out.push({
           tone: "risky",
-          title: "Des défenses, mais les raids passent encore",
-          detail: `Défenses construites dès ${clock(tDef)} après le raid de ${clock(t0)}, mais les pertes de villageois n'ont pas baissé (${fmt(rateBefore)} par minute avant, ${fmt(rateAfter)} après). Place les tours là où l'adversaire entre (or, bois éloigné) et garde des unités près des ressources exposées.`,
+          title: tl("Des défenses, mais les raids passent encore", "Defenses, but raids still get through"),
+          detail: tl(`Défenses construites dès ${clock(tDef)} après le raid de ${clock(t0)}, mais les pertes de villageois n'ont pas baissé (${fmt(rateBefore)} par minute avant, ${fmt(rateAfter)} après). Place les tours là où l'adversaire entre (or, bois éloigné) et garde des unités près des ressources exposées.`, `Defenses built by ${clock(tDef)} after the ${clock(t0)} raid, but villager losses didn't drop (${fmt(rateBefore)} per minute before, ${fmt(rateAfter)} after). Place towers where the opponent comes in (gold, far wood) and keep units near exposed resources.`),
         });
     }
   }
@@ -105,8 +106,8 @@ export function defenseReadings(summary: GameSummary, profileId: number, fights:
     const firstWall = Math.min(...theirs.flatMap((d) => [...d.built.palisade, ...d.built.stone]));
     out.push({
       tone: "info",
-      title: "Ils se sont murés",
-      detail: `En face : ${plural(enemyWalls, "segment de mur", "segments de murs")}, le premier à ${clock(firstWall)}${enemyGuards ? `, et ${plural(enemyGuards, "tour ou donjon", "tours et donjons")}` : ""}. Contre des murs, attaquer les ressources hors des murs ou venir avec des engins de siège ; sinon, en profiter pour prendre l'économie.`,
+      title: tl("Ils se sont murés", "They walled in"),
+      detail: tl(`En face : ${plural(enemyWalls, tl("segment de mur", "wall segment"), tl("segments de murs", "wall segments"))}, le premier à ${clock(firstWall)}${enemyGuards ? `, et ${plural(enemyGuards, tl("tour ou donjon", "tower or keep"), tl("tours et donjons", "towers and keeps"))}` : ""}. Contre des murs, attaquer les ressources hors des murs ou venir avec des engins de siège ; sinon, en profiter pour prendre l'économie.`, `Opposing side: ${plural(enemyWalls, tl("segment de mur", "wall segment"), tl("segments de murs", "wall segments"))}, the first at ${clock(firstWall)}${enemyGuards ? `, et ${plural(enemyGuards, tl("tour ou donjon", "tower or keep"), tl("tours et donjons", "towers and keeps"))}` : ""}. Against walls, attack resources outside the walls or bring siege; otherwise take advantage to grab the economy.`),
     });
   }
 
@@ -115,8 +116,8 @@ export function defenseReadings(summary: GameSummary, profileId: number, fights:
   if (!fights.some((f) => f.kind === "raided") && myWalls + myGuards >= 25 && summary.duration < 25 * 60) {
     out.push({
       tone: "info",
-      title: "Beaucoup de défenses pour peu de raids",
-      detail: `${plural(myWalls, "segment de mur", "segments de murs")} et ${plural(myGuards, "tour ou donjon", "tours et donjons")} de ton côté, sans raid subi. Les défenses coûtent des ressources et du temps de villageois : à doser selon la menace réelle.`,
+      title: tl("Beaucoup de défenses pour peu de raids", "Lots of defenses for few raids"),
+      detail: tl(`${plural(myWalls, tl("segment de mur", "wall segment"), tl("segments de murs", "wall segments"))} et ${plural(myGuards, tl("tour ou donjon", "tower or keep"), tl("tours et donjons", "towers and keeps"))} de ton côté, sans raid subi. Les défenses coûtent des ressources et du temps de villageois : à doser selon la menace réelle.`, `${plural(myWalls, tl("segment de mur", "wall segment"), tl("segments de murs", "wall segments"))} and ${plural(myGuards, tl("tour ou donjon", "tower or keep"), tl("tours et donjons", "towers and keeps"))} on your side, with no raid suffered. Defenses cost resources and villager time: size them to the real threat.`),
     });
   }
   return out;

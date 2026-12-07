@@ -1,4 +1,8 @@
+import { pick } from "@/i18n/format";
+import { pageTitle } from "@/i18n/page-title";
+import { setAnalysisLang } from "@/i18n/analysis-lang";
 import { getTranslations, getLocale } from "next-intl/server";
+import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { io } from "next/cache";
@@ -39,7 +43,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useTranslations } from "next-intl";
 import type { Lang } from "@/i18n/format";
 
-export const metadata = { title: "Ma progression" };
+export const generateMetadata = pageTitle("progress");
 
 type Search = { ids?: string; mode?: string; compte?: string };
 const PATH = "/aoe4/progression";
@@ -107,13 +111,14 @@ function GoalCurve({ curve }: { curve: NonNullable<Goal["curve"]> }) {
 
 function GoalCard({ g, tip }: { g: Goal; tip?: MatchedInsight }) {
   const t = useTranslations("Aoe4Progress");
+  const lang = useLocale();
   return (
     <Card size="sm" className={g.done ? "border-success/60" : ""}>
       <CardContent className="space-y-2">
         <div className="flex items-start justify-between gap-3">
           <p className="font-medium">{g.title}</p>
           <span className={`shrink-0 text-right text-xs tabular-nums ${g.done ? "text-success" : "text-muted-foreground"}`}>
-            {g.done ? "Objectif atteint" : `${g.progress} réussite${g.progress > 1 ? "s" : ""} sur ${g.target}`}
+            {g.done ? pick(lang, "Objectif atteint", "Goal reached") : pick(lang, `${g.progress} réussite${g.progress > 1 ? "s" : ""} sur ${g.target}`, `${g.progress} of ${g.target} done`)}
           </span>
         </div>
         <Bar value={g.progress} max={g.target} tone={g.done ? "bg-success" : "bg-brand"} />
@@ -125,7 +130,7 @@ function GoalCard({ g, tip }: { g: Goal; tip?: MatchedInsight }) {
               <span>{t("noAnalyzedGameYet")}</span>
             ) : (
               g.results.map((r, i) => (
-                <span key={i} title={r ? "Réussi" : "Raté"} className={`grid size-4 place-items-center rounded-sm text-[10px] font-bold text-white ${r ? "bg-success" : "bg-danger/80"}`}>
+                <span key={i} title={r ? t("ok") : t("missed")} className={`grid size-4 place-items-center rounded-sm text-[10px] font-bold text-white ${r ? "bg-success" : "bg-danger/80"}`}>
                   {r ? "✓" : "✗"}
                 </span>
               ))
@@ -190,6 +195,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
   const losses = history.filter((g) => g.me?.result === "loss").slice(0, BASELINE);
   const facts = await factsFor([...new Map([...week, ...baseline, ...losses].map((g) => [g.game.game_id, g])).values()], 35);
 
+  setAnalysisLang(lang);
   const a = assess(baseline, facts);
   // Level and rating change only mean something on one ladder (Martin, 06/12): the chosen mode,
   // else the ranked ladder (solo or team) played most in these games.
@@ -249,7 +255,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
         label={t("mode")}
         current={mode ?? "all"}
         items={[
-          { value: "all", label: "Tous les modes", href: withParams(PATH, keep, { mode: undefined }) },
+          { value: "all", label: t("allModes"), href: withParams(PATH, keep, { mode: undefined }) },
           ...modes.map((m) => ({ value: m, label: modeLabel(m, lang), href: withParams(PATH, keep, { mode: m }) })),
         ]}
       />
@@ -266,17 +272,17 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
       <section className="grid gap-3 sm:grid-cols-4">
         {[
           {
-            label: ladderName ? `Niveau estimé · ${ladderName}` : "Niveau estimé",
+            label: ladderName ? t("estLevelIn", { ladder: ladderName }) : t("estLevel"),
             value: rated.level ?? "—",
-            hint: rated.rating ? `Ligue de ta cote moyenne (${rated.rating}) sur tes ${rated.games} dernières parties` : "",
+            hint: rated.rating ? t("leagueHint", { rating: rated.rating, games: rated.games }) : "",
           },
-          { label: `Victoires sur ${a.games} parties`, value: a.winRate === null ? "—" : `${String(a.winRate).replace(".", ",")} %`, hint: `${a.wins} gagnées` },
+          { label: pick(lang, `Victoires sur ${a.games} parties`, `Wins over ${a.games} games`), value: a.winRate === null ? "—" : lang === "en" ? `${a.winRate}%` : `${String(a.winRate).replace(".", ",")} %`, hint: pick(lang, `${a.wins} gagnées`, `${a.wins} won`) },
           {
-            label: ladderName ? `Évolution de la cote · ${ladderName}` : "Évolution de la cote",
+            label: ladderName ? `${pick(lang, "Évolution de la cote", "Rating change")} · ${ladderName}` : pick(lang, "Évolution de la cote", "Rating change"),
             value: `${rated.ratingChange > 0 ? "+" : ""}${rated.ratingChange}`,
-            hint: `points gagnés ou perdus sur tes ${rated.games} dernières parties`,
+            hint: pick(lang, `points gagnés ou perdus sur tes ${rated.games} dernières parties`, `points won or lost over your last ${rated.games} games`),
           },
-          { label: "Civilisation la plus jouée", value: a.topCivs[0] ? civLabel(a.topCivs[0].civilization, lang) : "—", hint: a.topCivs[0] ? `${a.topCivs[0].games} parties` : "" },
+          { label: t("topCiv"), value: a.topCivs[0] ? civLabel(a.topCivs[0].civilization, lang) : "—", hint: a.topCivs[0] ? t("gamesN", { n: a.topCivs[0].games }) : "" },
         ].map((c) => (
           <Card key={c.label} size="sm">
             <CardHeader>
@@ -328,7 +334,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
             <Flame className={`size-6 shrink-0 ${s.currentKind === "win" ? "text-brand-text" : "text-muted-foreground"}`} />
             <div>
               <p className="font-medium">
-                {s.currentKind === "win" ? `${s.current} victoire${s.current > 1 ? "s" : ""} d'affilée` : s.currentKind === "loss" ? `${s.current} défaite${s.current > 1 ? "s" : ""} de suite` : "Pas encore de série"}
+                {s.currentKind === "win" ? pick(lang, `${s.current} victoire${s.current > 1 ? "s" : ""} d'affilée`, `${s.current} win${s.current > 1 ? "s" : ""} in a row`) : s.currentKind === "loss" ? pick(lang, `${s.current} défaite${s.current > 1 ? "s" : ""} de suite`, `${s.current} loss${s.current > 1 ? "es" : ""} in a row`) : pick(lang, "Pas encore de série", "No streak yet")}
               </p>
               <p className="text-sm text-muted-foreground">{t("currentStreak")}</p>
             </div>
@@ -348,7 +354,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
             <Medal className="size-6 shrink-0 text-brand-text" />
             <div className="min-w-0 flex-1 space-y-1.5">
               <p className="font-medium">
-                {challenge ? `Défi ${civLabel(challenge.civilization, lang)} : ${challenge.games} / ${challenge.next}` : "Aucun défi en cours"}
+                {challenge ? t("challengeLine", { civ: civLabel(challenge.civilization, lang), games: challenge.games, next: challenge.next }) : t("noChallenge")}
               </p>
               {challenge && <Bar value={challenge.games - challenge.previous} max={challenge.next - challenge.previous} />}
             </div>

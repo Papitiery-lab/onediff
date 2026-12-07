@@ -1,3 +1,4 @@
+import { pageTitle } from "@/i18n/page-title";
 import { Suspense } from "react";
 import { getLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
@@ -5,7 +6,7 @@ import { myProfiles } from "@/games/aoe4/my-profiles";
 import { getLastGame } from "@/games/aoe4/aoe4world/client";
 import { meHref } from "@/games/aoe4/live/live";
 
-export const metadata = { title: "Moi", robots: { index: false } };
+export const generateMetadata = pageTitle("me", { robots: { index: false } });
 
 // aoe4world can be slow: past this, the tab opens the profile rather than wait.
 const WAIT_MS = 2500;

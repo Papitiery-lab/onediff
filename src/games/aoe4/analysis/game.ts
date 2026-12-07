@@ -1,3 +1,4 @@
+import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
 import { BANK_PHASE_LABEL } from "./bank";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { label, resolve } from "@/games/aoe4/data/names";
@@ -37,7 +38,7 @@ export type GameReport = {
   opportunities: Opportunity[];
 };
 
-const mmss = (s: number) => `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, "0")}`;
+const mmss = (s: number) => tl(`${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, "0")}`, `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, "0")}`);
 
 // Civilization suffixes used by data.aoe4world icons, e.g. "kirkman_sco".
 const CIV_SUFFIX = /_(ab|ay|by|ch|de|en|fr|gol|hl|hr|ja|je|jin|kt|ma|mac|mo|od|ot|ru|sco|sen|tug|vik|zx)$/;
@@ -57,7 +58,7 @@ export function itemLabel(key: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-const AGES: Record<number, string> = { 2: "Âge féodal", 3: "Âge des châteaux", 4: "Âge impérial" };
+const AGES: Record<number, string> = lz(() => ({ 2: tl("Âge féodal", "Feudal Age"), 3: tl("Âge des châteaux", "Castle Age"), 4: tl("Âge impérial", "Imperial Age") }));
 
 const isVillager = (key: string) => /^(mounted_)?villager$/.test(key);
 
@@ -69,7 +70,7 @@ export function unitLines(player: SummaryPlayer): UnitLine[] {
     const key = itemKey(b.icon);
     const line = byKey.get(key) ?? {
       key,
-      label: label(key, "fr", { civ: player.civilization, type: "Unit", icon: b.icon }),
+      label: label(key, analysisLang(), { civ: player.civilization, type: "Unit", icon: b.icon }),
       produced: 0,
       lost: 0,
     };
@@ -83,7 +84,7 @@ export function unitLines(player: SummaryPlayer): UnitLine[] {
     .sort((a, b) => Number(isVillager(a.key)) - Number(isVillager(b.key)) || b.produced - a.produced || b.lost - a.lost);
 }
 
-const TIER: Record<string, string> = { "2": "amélioré", "3": "vétéran", "4": "d'élite" };
+const TIER: Record<string, string> = lz(() => ({ "2": tl("amélioré", "improved"), "3": tl("vétéran", "veteran"), "4": tl("d'élite", "elite") }));
 
 /** "upgrades/spearman_3" → "Lancier vétéran": unit upgrades the names dictionary does not list. */
 function upgradeLabel(icon: string, key: string, civ: string): string | null {
@@ -106,7 +107,7 @@ export function buildSteps(player: SummaryPlayer, limit = 30): Step[] {
     const opts = { civ: player.civilization, type: b.type, icon: b.icon };
     const upgrade = b.type === "Age" ? null : upgradeLabel(b.icon, key, player.civilization);
     const name =
-      b.type === "Age" ? (AGES[Number(b.icon.match(/(\d)$/)?.[1])] ?? "Nouvel âge") : (upgrade ?? label(key, "fr", opts));
+      b.type === "Age" ? (AGES[Number(b.icon.match(/(\d)$/)?.[1])] ?? tl("Nouvel âge", "New age")) : (upgrade ?? label(key, analysisLang(), opts));
     const named = b.type === "Age" || upgrade !== null || resolve(key, opts) !== undefined;
     const id = `${b.type}:${name}`;
     if (seen.has(id)) continue;
@@ -134,7 +135,7 @@ export function playedBuild(player: SummaryPlayer, until: number, slice = 30): P
     if (isVillager(key)) continue;
     const opts = { civ, type: b.type, icon: b.icon };
     const upgrade = b.type === "Age" ? null : upgradeLabel(b.icon, key, civ);
-    const name = b.type === "Age" ? (AGES[Number(b.icon.match(/(\d)$/)?.[1])] ?? "Nouvel âge") : (upgrade ?? label(key, "fr", opts));
+    const name = b.type === "Age" ? (AGES[Number(b.icon.match(/(\d)$/)?.[1])] ?? tl("Nouvel âge", "New age")) : (upgrade ?? label(key, analysisLang(), opts));
     const named = b.type === "Age" || upgrade !== null || resolve(key, opts) !== undefined;
     const base = { type: b.type, label: name, key, icon: b.icon, pbgid: b.pbgid, named };
     // Buildings carry their placing times; units, technologies and ages their finishing times.
@@ -169,38 +170,38 @@ export function opportunities(mine: PlayerReport[], theirs: PlayerReport[]): Opp
     if (gap && gap.to - gap.from > THRESHOLDS.villagerGap)
       out.push({
         opponent: name,
-        title: "Villageois arrêtés",
-        detail: `Aucun villageois de ${mmss(gap.from)} à ${mmss(gap.to)} : son économie a stagné.`,
+        title: tl("Villageois arrêtés", "Villagers stopped"),
+        detail: tl(`Aucun villageois de ${mmss(gap.from)} à ${mmss(gap.to)} : son économie a stagné.`, `No villager from ${mmss(gap.from)} to ${mmss(gap.to)}: their economy stalled.`),
       });
     const myF = fastest(myFeudal);
     if (f.feudalAt !== null && myF !== null && f.feudalAt - myF >= 60)
       out.push({
         opponent: name,
-        title: "Féodal tardif",
-        detail: `Féodal à ${mmss(f.feudalAt)}, ${mmss(f.feudalAt - myF)} après vous : une fenêtre pour attaquer.`,
+        title: tl("Féodal tardif", "Late Feudal Age"),
+        detail: tl(`Féodal à ${mmss(f.feudalAt)}, ${mmss(f.feudalAt - myF)} après vous : une fenêtre pour attaquer.`, `Feudal Age at ${mmss(f.feudalAt)}, ${mmss(f.feudalAt - myF)} after you: a window to attack.`),
       });
     const myC = fastest(myCastle);
     if (myC !== null && (f.castleAt === null ? true : f.castleAt - myC >= 90) && (f.castleAt ?? Infinity) > myC)
       out.push({
         opponent: name,
-        title: "Château tardif",
+        title: tl("Château tardif", "Late Castle Age"),
         detail:
           f.castleAt === null
-            ? `Jamais passé en Château, vous y étiez à ${mmss(myC)}.`
-            : `Château à ${mmss(f.castleAt)}, ${mmss(f.castleAt - myC)} après vous.`,
+            ? tl(`Jamais passé en Château, vous y étiez à ${mmss(myC)}.`, `Never reached Castle Age, you were there at ${mmss(myC)}.`)
+            : tl(`Château à ${mmss(f.castleAt)}, ${mmss(f.castleAt - myC)} après vous.`, `Castle Age at ${mmss(f.castleAt)}, ${mmss(f.castleAt - myC)} after you.`),
       });
     if (f.averageBank !== null && f.averageBank > THRESHOLDS.bankHigh)
       out.push({
         opponent: name,
-        title: "Ressources qui dorment",
-        detail: `${f.bank ? `Jusqu'à ${f.bank.peak.amount} ressources en réserve ${BANK_PHASE_LABEL[f.bank.peak.phase]} (à ${mmss(f.bank.peak.at)})` : `${f.averageBank} ressources en réserve en moyenne`} : son armée était plus petite que son économie.`,
+        title: tl("Ressources qui dorment", "Idle resources"),
+        detail: tl(`${f.bank ? tl(`Jusqu'à ${f.bank.peak.amount} ressources en réserve ${BANK_PHASE_LABEL[f.bank.peak.phase]} (à ${mmss(f.bank.peak.at)})`, `Up to ${f.bank.peak.amount} resources banked ${BANK_PHASE_LABEL[f.bank.peak.phase]} (at ${mmss(f.bank.peak.at)})`) : tl(`${f.averageBank} ressources en réserve en moyenne`, `${f.averageBank} resources banked on average`)} : son armée était plus petite que son économie.`, `${f.bank ? tl(`Jusqu'à ${f.bank.peak.amount} ressources en réserve ${BANK_PHASE_LABEL[f.bank.peak.phase]} (à ${mmss(f.bank.peak.at)})`, `Up to ${f.bank.peak.amount} resources banked ${BANK_PHASE_LABEL[f.bank.peak.phase]} (at ${mmss(f.bank.peak.at)})`) : tl(`${f.averageBank} ressources en réserve en moyenne`, `${f.averageBank} resources banked on average`)}: their army was smaller than their economy.`),
       });
     const worst = o.units.filter((u) => !isVillager(u.key) && u.lost >= 3).sort((a, b) => b.lost - a.lost)[0];
     if (worst && worst.lost >= worst.produced / 2)
       out.push({
         opponent: name,
-        title: `${worst.label} : mauvais choix`,
-        detail: `${worst.lost} perdus sur ${worst.produced} produits : cette unité ne passait pas contre vous.`,
+        title: tl(`${worst.label} : mauvais choix`, `${worst.label}: poor choice`),
+        detail: tl(`${worst.lost} perdus sur ${worst.produced} produits : cette unité ne passait pas contre vous.`, `${worst.lost} lost out of ${worst.produced} produced: this unit couldn't stand up to you.`),
       });
   }
   return out;

@@ -37,3 +37,6 @@ export function clock(seconds: number): string {
   const ss = String(s % 60).padStart(2, "0");
   return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
 }
+
+/** A short text in both languages, for small labels that sit in the code. */
+export const pick = (lang: string, fr: string, en: string) => (lang === "en" ? en : fr);

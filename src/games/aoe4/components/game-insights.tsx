@@ -1,12 +1,13 @@
 import { CivSlugFlag } from "./civ-flag";
 import { ScrollRow } from "@/components/common/scroll-row";
 import { Link } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { pick } from "@/i18n/format";
 import type { GameReport } from "@/games/aoe4/analysis/game";
 import type { AgeRace, DuelRow, Leader, Opening, Title } from "@/games/aoe4/analysis/insights";
 
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
-const nf = new Intl.NumberFormat("fr-FR");
+const nfIn = (lang: string) => new Intl.NumberFormat(lang === "en" ? "en-GB" : "fr-FR");
 // Your team in orange, the other in blue: teal means "good" elsewhere (mockup 05/12).
 const TEAM_TONE = ["bg-brand", "bg-info"];
 
@@ -51,12 +52,14 @@ export type PlayerInsight = { opening: Opening; titles: Title[]; missing: { coun
 /** One card per player: detected opening with its confidence, titles, missing villagers. */
 export function PlayersOverview({ report, insights, viewer }: { report: GameReport; insights: Map<number, PlayerInsight>; viewer: number }) {
   const tx = useTranslations("Aoe4GameInsights");
+  const lang = useLocale();
+  const nf = nfIn(lang);
   return (
     <div className="space-y-4">
       {report.teams.map((team, i) => (
         <div key={i} className="space-y-2">
           <p className="font-pixel text-[11px] uppercase text-muted-foreground">
-            {i === 0 && report.me ? "Ton équipe" : `Équipe ${i + 1}`} · {team[0]?.player.result === "win" ? "victoire" : "défaite"}
+            {i === 0 && report.me ? pick(lang, "Ton équipe", "Your team") : `${pick(lang, "Équipe", "Team")} ${i + 1}`} · {team[0]?.player.result === "win" ? pick(lang, "victoire", "victory") : pick(lang, "défaite", "defeat")}
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             {team.map((p) => {
@@ -97,7 +100,7 @@ export function PlayersOverview({ report, insights, viewer }: { report: GameRepo
                           <>{tx("almostContinuousVillagerProduction")}</>
                         ) : (
                           <>
-                            {tx("about")}{" "}<span className="font-medium text-danger">{ins.missing.count} {tx("missingVillagers")}</span> à{" "}
+                            {tx("about")}{" "}<span className="font-medium text-danger">{ins.missing.count} {tx("missingVillagers")}</span> {pick(lang, "à", "at")}{" "}
                             {clock(ins.missing.at)} {tx("comparedWithItsTownCenters")}</>
                         )}
                       </p>
@@ -116,6 +119,8 @@ export function PlayersOverview({ report, insights, viewer }: { report: GameRepo
 /** Age race: each age on a time track, every player placed at their time, first one marked. */
 export function AgeRaceView({ race, teamIndex }: { race: AgeRace; teamIndex: (team: number) => number }) {
   const tx = useTranslations("Aoe4GameInsights");
+  const lang = useLocale();
+  const nf = nfIn(lang);
   // One time axis for every age, from 0:00 to a bit after the last age-up.
   const span = Math.max(...race.flatMap((a) => a.entries.map((e) => e.at))) * 1.05;
   const ticks = Array.from({ length: Math.floor(span / 300) + 1 }, (_, i) => i * 300);
@@ -163,6 +168,7 @@ export function AgeRaceView({ race, teamIndex }: { race: AgeRace; teamIndex: (te
 
 /** Score leaders, then team against team bars. */
 export function LeadersAndDuel({ leaders, duel, teamNames }: { leaders: Leader[]; duel: DuelRow[]; teamNames: string[] }) {
+  const nf = nfIn(useLocale());
   return (
     <div className="grid gap-6 md:grid-cols-[1fr_1.4fr]">
       <ul className="divide-y divide-border border-y border-border text-sm">

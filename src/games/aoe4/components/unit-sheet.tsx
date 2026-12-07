@@ -18,6 +18,7 @@ import { CivMarks } from "@/games/aoe4/components/civ-marks";
 import { cn } from "@/lib/utils";
 import { getTranslations, getLocale } from "next-intl/server";
 import { useLocale, useTranslations } from "next-intl";
+import { pick } from "@/i18n/format";
 import type { Lang } from "@/i18n/format";
 
 const ROOT = "/aoe4/encyclopedie";
@@ -31,10 +32,11 @@ const RES: [keyof Costs, string, string][] = [
   ["oliveoil", "huile", "bg-mustard"],
 ];
 
-const num = (n: number, d = 2) => n.toLocaleString("fr-FR", { maximumFractionDigits: d });
+const num = (n: number, d = 2, lang = "fr") => n.toLocaleString(lang === "en" ? "en-GB" : "fr-FR", { maximumFractionDigits: d });
 
 export function CostLine({ costs, time = true }: { costs?: Costs; time?: boolean }) {
   const t = useTranslations("Aoe4UnitSheet");
+  const lang = useLocale();
   if (!costs) return <span className="text-muted-foreground">—</span>;
   const parts = RES.filter(([k]) => (costs[k] ?? 0) > 0);
   return (
@@ -46,12 +48,12 @@ export function CostLine({ costs, time = true }: { costs?: Costs; time?: boolean
           {costs[k]} <span className="sr-only">{label}</span>
         </span>
       ))}
-      {time && costs.time > 0 && <span className="text-muted-foreground">{num(costs.time)} s</span>}
+      {time && costs.time > 0 && <span className="text-muted-foreground">{num(costs.time, 2, lang)} s</span>}
     </span>
   );
 }
 
-const WEAPON: Record<string, string> = { melee: "Mêlée", ranged: "Distance", siege: "Siège", fire: "Torche" };
+const WEAPON = (lang: string): Record<string, string> => ({ melee: pick(lang, "Mêlée", "Melee"), ranged: pick(lang, "Distance", "Ranged"), siege: pick(lang, "Siège", "Siege"), fire: pick(lang, "Torche", "Fire") });
 const PROPERTY: Record<string, string> = { meleeAttack: "", rangedAttack: "", siegeAttack: "", fireAttack: "" };
 
 function WeaponBlock({ w }: { w: FullWeapon }) {
@@ -61,22 +63,22 @@ function WeaponBlock({ w }: { w: FullWeapon }) {
   return (
     <div className="rounded-xl border border-border p-3">
       <div className="flex items-baseline justify-between gap-2">
-        <span className="font-medium">{WEAPON[w.type] ?? w.type}</span>
+        <span className="font-medium">{WEAPON(lang)[w.type] ?? w.type}</span>
         <span className="text-xs text-muted-foreground" lang="en">
           {w.name}
         </span>
       </div>
       <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-4">
-        <Stat label={t("damage")} value={num(w.damage)} big />
-        <Stat label={t("interval")} value={w.speed ? `${num(w.speed)} s` : "—"} />
-        <Stat label="DPS" value={w.speed ? num(w.damage / w.speed) : "—"} />
-        <Stat label={t("range")} value={w.range?.max && w.range.max > 1 ? num(w.range.max) : "contact"} />
+        <Stat label={t("damage")} value={num(w.damage, 2, lang)} big />
+        <Stat label={t("interval")} value={w.speed ? `${num(w.speed, 2, lang)} s` : "—"} />
+        <Stat label="DPS" value={w.speed ? num(w.damage / w.speed, 2, lang) : "—"} />
+        <Stat label={t("range")} value={w.range?.max && w.range.max > 1 ? num(w.range.max, 2, lang) : pick(lang, "contact", "contact")} />
       </dl>
       {bonuses.length > 0 && (
         <ul className="mt-2 flex flex-wrap gap-1.5 text-xs">
           {bonuses.map((m, i) => (
             <li key={i} className="rounded-xl border border-success/40 bg-success/10 px-1.5 py-0.5">
-              +{num(m.value)} {t("vs")}{" "}{(m.target?.class ?? []).map((c) => classGroupLabel(c, lang)).join(lang === "en" ? " or " : " ou ") || (m.target?.id ?? []).join(", ")}
+              +{num(m.value, 2, lang)} {t("vs")}{" "}{(m.target?.class ?? []).map((c) => classGroupLabel(c, lang)).join(lang === "en" ? " or " : " ou ") || (m.target?.id ?? []).join(", ")}
             </li>
           ))}
         </ul>
@@ -127,6 +129,7 @@ async function matchups(unitId: string, age: number, civ: string | undefined, na
 
 function MatchupList({ title, items, good }: { title: string; items: Matchup[]; good: boolean }) {
   const t = useTranslations("Aoe4UnitSheet");
+  const lang = useLocale();
   return (
     <div className="space-y-2">
       <p className={cn("text-sm font-medium", good ? "text-success" : "text-danger")}>{title}</p>
@@ -141,7 +144,7 @@ function MatchupList({ title, items, good }: { title: string; items: Matchup[]; 
               </Link>
               <span className="score text-xs text-muted-foreground tabular-nums">{(() => {
                   const x = good ? m.edge : 1 / m.edge;
-                  return x >= 10 ? "×10+" : `×${num(x, 1)}`;
+                  return x >= 10 ? "×10+" : `×${num(x, 1, lang)}`;
                 })()}</span>
             </li>
           ))}
@@ -153,6 +156,7 @@ function MatchupList({ title, items, good }: { title: string; items: Matchup[]; 
 
 function Upgrades({ techs, civ, unitCivs, buildingNames }: { techs: TechInfo[]; civ?: string; unitCivs: string[]; buildingNames: Map<string, string> }) {
   const t = useTranslations("Aoe4UnitSheet");
+  const lang = useLocale();
   // One block per building where the upgrades are researched.
   const byBuilding = new Map<string, { t: TechInfo; age: number; costs?: Costs; civs: string[] }[]>();
   for (const t of techs) {
@@ -178,7 +182,7 @@ function Upgrades({ techs, civ, unitCivs, buildingNames }: { techs: TechInfo[]; 
                 {buildingNames.get(b) ?? b}
               </Link>
             ) : (
-              "Sans bâtiment"
+              pick(lang, "Sans bâtiment", "No building")
             )}
             <span className="text-xs font-normal text-muted-foreground tabular-nums">{list.length}</span>
           </h3>
@@ -195,7 +199,7 @@ function Upgrades({ techs, civ, unitCivs, buildingNames }: { techs: TechInfo[]; 
                         <span className="font-medium">{tech.fr}</span>
                         <span className="font-pixel text-[10px] text-muted-foreground">{t("age")}{" "}{ROMAN[age]}</span>
                       </span>
-                      {tech.descriptionFr && <span className="line-clamp-2 block text-xs text-muted-foreground">{tech.descriptionFr}</span>}
+                      {(lang === "en" ? tech.description : tech.descriptionFr) && <span className="line-clamp-2 block text-xs text-muted-foreground">{lang === "en" ? tech.description : tech.descriptionFr}</span>}
                       <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
                         <CostLine costs={costs} />
                         {!civ && civs.length < unitCivs.length && <CivMarks civs={civs} max={3} />}
@@ -227,12 +231,13 @@ export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: stri
   const ages = [...new Set(versions.map((v) => v.age))].sort();
   const age = ages.includes(Number(ageParam)) ? Number(ageParam) : ages[0];
   const v = pickVersion(versions, age, civ) ?? el.versions[0];
-  const unitNames = new Map(units.map((u) => [u.id, u.fr]));
-  const buildingNames = new Map(buildings.map((b) => [b.id, b.fr]));
+  const unitNames = new Map(units.map((u) => [u.id, lang === "en" ? u.en : u.fr]));
+  const buildingNames = new Map(buildings.map((b) => [b.id, lang === "en" ? b.en : b.fr]));
   const title = unitNames.get(id) ?? el.name;
-  const versionName = fr?.units[v.id]?.name ?? v.name;
-  const description = fr?.units[id]?.description ?? el.description;
-  const category = units.find((u) => u.id === id)?.category;
+  const versionName = lang === "en" ? v.name : (fr?.units[v.id]?.name ?? v.name);
+  const description = lang === "en" ? el.description : (fr?.units[id]?.description ?? el.description);
+  const cat = units.find((u) => u.id === id);
+  const category = lang === "en" ? cat?.categoryEn : cat?.category;
   const producedBy = [...new Set(versions.flatMap((x) => x.producedBy ?? []))];
   const upgrades = techs.items.filter((t) => techApplies(t, id, v.classes));
   const fights = FIGHTERS.has(units.find((u) => u.id === id)?.group ?? "")
@@ -262,7 +267,7 @@ export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: stri
           <div className="min-w-0 flex-1 space-y-1">
             <h1 className="h1-sm">{title}</h1>
             <p className="text-sm text-muted-foreground">
-              {[category, el.unique ? "unique" : null, title !== el.name ? `en anglais ${el.name}` : null].filter(Boolean).join(" · ")}
+              {[category, el.unique ? "unique" : null, title !== el.name && lang !== "en" ? `en anglais ${el.name}` : null].filter(Boolean).join(" · ")}
             </p>
           </div>
         </div>
@@ -333,8 +338,8 @@ export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: stri
             <Stat label={t("hp")} value={v.hitpoints ?? "—"} big />
             <Stat label={t("meleeArmor")} value={melee} big />
             <Stat label={t("rangedArmor")} value={ranged} big />
-            <Stat label={t("speed")} value={v.movement?.speed ? num(v.movement.speed) : "—"} />
-            <Stat label={t("sight")} value={v.sight?.line ? num(v.sight.line) : "—"} />
+            <Stat label={t("speed")} value={v.movement?.speed ? num(v.movement.speed, 2, lang) : "—"} />
+            <Stat label={t("sight")} value={v.sight?.line ? num(v.sight.line, 2, lang) : "—"} />
             <Stat label={t("population")} value={v.costs?.popcap ?? "—"} />
           </dl>
           <div className="space-y-2">
@@ -350,7 +355,7 @@ export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: stri
         <section className="space-y-4">
           <h2 className="text-lg">{t("upgrades")}</h2>
           <p className="text-sm text-muted-foreground">
-            {t("sortedByResearchBuilding")}{civ ? `, pour ${civLabel(DATA_CIVS[civ] ?? civ, lang)}` : ", toutes civilisations"}.
+            {t("sortedByResearchBuilding")}{civ ? `, ${pick(lang, "pour", "for")} ${civLabel(DATA_CIVS[civ] ?? civ, lang)}` : pick(lang, ", toutes civilisations", ", all civilizations")}.
           </p>
           <Upgrades techs={upgrades} civ={civ} unitCivs={el.civs} buildingNames={buildingNames} />
         </section>

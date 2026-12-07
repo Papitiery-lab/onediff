@@ -1,8 +1,9 @@
+import { pick } from "@/i18n/format";
 import type { ReferenceStep } from "@/games/aoe4/analysis/build-compare";
 import { StepTile, type FaceStep } from "@/games/aoe4/components/builds-face-to-face";
 import { RichText } from "@/games/aoe4/components/rich-text";
 import { cn } from "@/lib/utils";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 export type SideBySideData = {
   /** The build order really played, as pictures (units grouped by kind). */
@@ -25,6 +26,7 @@ const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60))
  */
 export function BuildSideBySide({ data, playerLabel, buildLabel }: { data: SideBySideData; playerLabel: string; buildLabel: string }) {
   const tx = useTranslations("Aoe4BuildSide");
+  const lang = useLocale();
   const { played, reference, villagers, end } = data;
   const slices = Array.from({ length: Math.floor(end / SLICE) + 1 }, (_, i) => i * SLICE).filter(
     (b) => played.some((s) => s.at >= b && s.at < b + SLICE) || reference.some((s) => s.t >= b && s.t < b + SLICE),
@@ -68,7 +70,7 @@ export function BuildSideBySide({ data, playerLabel, buildLabel }: { data: SideB
                     <ul className="space-y-1">
                       {ref.map((s, k) => (
                         <li key={k} className="leading-6">
-                          <span className="mr-1.5 font-mono text-xs tabular-nums text-muted-foreground" title={s.estimated ? "Heure estimée d'après les villageois" : undefined}>
+                          <span className="mr-1.5 font-mono text-xs tabular-nums text-muted-foreground" title={s.estimated ? pick(lang, "Heure estimée d'après les villageois", "Time estimated from the villagers") : undefined}>
                             {s.estimated ? "≈" : ""}
                             {clock(s.t)}
                           </span>
