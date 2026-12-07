@@ -3092,7 +3092,7 @@
     "traitProgress": "{count} of {next} for the next tier",
     "simulator": "Combat simulator",
     "simulatorTitle": "TFT combat simulator",
-    "simulatorHint": "Place two teams on the board and watch the fight. It is an estimate: it uses the champions' stats, stars, items (their stats only), mana and range, without trait bonuses or special effects.",
+    "simulatorHint": "Place two teams on the board and watch the fight. Stats, stars, items, trait bonuses and spells are played; summons, transformations and some traits are not yet.",
     "simTeamA": "Your team",
     "simTeamB": "Enemy team",
     "simStart": "Start the fight",

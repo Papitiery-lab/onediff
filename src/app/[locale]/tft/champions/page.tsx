@@ -47,8 +47,8 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
         items={SORTS.filter((s) => s !== "trait" || hasTraits).map((s) => ({ value: s, label: t(`sort.${s}`), href: tftHref(PATH, { ...keep, tri: s === "cost" ? undefined : s }) }))}
       />
       {hasTraits && (
-        <nav aria-label={t("traits")} className="flex flex-wrap gap-1">
-          <Link href={tftHref(PATH, { q: sp.q, tri: sp.tri })} aria-current={!trait ? "page" : undefined} className={cn("flex h-14 items-center rounded-md border px-3 text-sm", !trait ? "border-info/60 bg-info/15" : "border-transparent text-muted-foreground hover:text-foreground")}>
+        <nav aria-label={t("traits")} className="flex gap-1 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+          <Link href={tftHref(PATH, { q: sp.q, tri: sp.tri })} aria-current={!trait ? "page" : undefined} className={cn("flex h-14 shrink-0 items-center rounded-md border px-3 text-sm", !trait ? "border-info/60 bg-info/15" : "border-transparent text-muted-foreground hover:text-foreground")}>
             {t("allTraits")}
           </Link>
           {data.traits
@@ -59,7 +59,7 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
                 href={tftHref(PATH, { ...keep, trait: x.name, tri: sp.tri })}
                 aria-current={trait === x.name ? "page" : undefined}
                 title={x.name}
-                className={cn("flex w-16 flex-col items-center gap-0.5 rounded-md border px-1 py-1.5 text-center", trait === x.name ? "border-info/60 bg-info/15" : "border-transparent hover:border-brand/60")}
+                className={cn("flex w-16 shrink-0 flex-col items-center gap-0.5 rounded-md border px-1 py-1.5 text-center", trait === x.name ? "border-info/60 bg-info/15" : "border-transparent hover:border-brand/60")}
               >
                 <img src={x.icon} alt="" width={28} height={28} loading="lazy" className="size-7" />
                 <span className="w-full truncate text-[10px] leading-tight opacity-70">{x.name}</span>

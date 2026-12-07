@@ -55,9 +55,9 @@ function Palette({ champions, traits, target, counts, onTarget, onAdd }: { champ
           ))}
         </div>
       </div>
-      <ul className="flex flex-wrap gap-1" aria-label={t("simFilterTrait")}>
+      <ul className="flex gap-1 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible" aria-label={t("simFilterTrait")}>
         {used.map((x) => (
-          <li key={x.id}>
+          <li key={x.id} className="shrink-0">
             <button type="button" aria-pressed={trait === x.name} onClick={() => setTrait(trait === x.name ? null : x.name)} title={x.name} className={cn("flex w-14 flex-col items-center gap-0.5 rounded-md border p-1", trait === x.name ? "border-info/60 bg-info/15" : "border-transparent hover:border-border")}>
               {x.icon && <img src={x.icon} alt="" width={20} height={20} className="size-5" />}
               <span className="block w-full truncate text-center text-[9px] leading-tight opacity-70">{x.name}</span>
@@ -248,18 +248,73 @@ export function Simulator({
   const log = result ? result.events.filter((e) => !frame || e.t <= frame.t).slice(-12).reverse() : [];
   const ready = teams.a.length > 0 && teams.b.length > 0;
 
+  const editor = (
+    <>
+  {!running && sel && selChamp ? (
+    <section className="space-y-3 rounded-xl border border-border bg-card p-4" aria-label={selChamp.name}>
+      <div className="flex items-center gap-3">
+        <img src={selChamp.icon} alt="" width={48} height={48} className="size-12 rounded-lg" />
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-semibold">{selChamp.name}</p>
+          <p className="text-xs text-muted-foreground">{t("simMoveHint")}</p>
+        </div>
+        <button type="button" onClick={removeSel} aria-label={t("simRemoveUnit")} title={t("simRemoveUnit")} className="rounded-md border border-border p-2 hover:bg-muted hover:text-danger">
+          <Trash2 className="size-4" aria-hidden />
+        </button>
+      </div>
+      <div className="space-y-1">
+        <p className="text-sm font-medium">{t("simStars")}</p>
+        <div className="flex gap-1" role="group" aria-label={t("simStars")}>
+          {([1, 2, 3] as const).map((n) => (
+            <button key={n} type="button" aria-pressed={sel.star === n} onClick={() => patchSel((u) => ({ ...u, star: n }))} className={cn("flex h-9 flex-1 items-center justify-center gap-0.5 rounded-md border", sel.star === n ? "border-info/60 bg-info/15" : "border-border hover:bg-muted")}>
+              {Array.from({ length: n }, (_, k) => <Star key={k} className="size-3.5 fill-current text-mustard" aria-hidden />)}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="space-y-1">
+        <p className="text-sm font-medium">{t("simItems")}</p>
+        <div className="flex flex-wrap gap-2">
+          {sel.items.map((id, k) => (
+            <button key={`${id}-${k}`} type="button" onClick={() => patchSel((u) => ({ ...u, items: u.items.filter((_, i) => i !== k) }))} title={itemById.get(id)?.name} aria-label={t("teamRemove", { name: itemById.get(id)?.name ?? id })} className="relative rounded-md border border-border p-0.5 hover:border-danger/60">
+              <img src={itemById.get(id)?.icon} alt="" width={36} height={36} className="size-9 rounded" />
+            </button>
+          ))}
+          {sel.items.length < MAX_ITEMS && (
+            <button type="button" aria-pressed={itemSlot} onClick={() => setItemSlot((v) => !v)} className="flex size-10 items-center justify-center rounded-md border border-dashed border-border text-lg text-muted-foreground hover:text-foreground">
+              +
+            </button>
+          )}
+        </div>
+        {itemSlot && sel.items.length < MAX_ITEMS && (
+          <ItemPicker
+            items={items}
+            onPick={(id) => {
+              patchSel((u) => ({ ...u, items: [...u.items, id] }));
+              setItemSlot(false);
+            }}
+          />
+        )}
+      </div>
+    </section>
+  ) : (
+    !running && <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">{t("simSelectHint")}</p>
+  )}
+    </>
+  );
+
   return (
     <div className="space-y-5">
       <p className="max-w-prose text-sm text-muted-foreground">{t("simBoardHint")}</p>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="space-y-3">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="min-w-0 space-y-3">
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <span className="rounded-md bg-danger/15 px-2 py-1 text-danger">{t("simTeamB")} · {teams.b.length}/{MAX_SIDE}</span>
             <span className="rounded-md bg-success/15 px-2 py-1 text-success">{t("simTeamA")} · {teams.a.length}/{MAX_SIDE}</span>
           </div>
 
-          <div className="relative mx-auto w-full max-w-3xl overflow-hidden rounded-xl border border-border bg-card" style={{ aspectRatio: `1 / ${TOTAL_H}` }}>
+          <div className={cn("relative mx-auto w-full max-w-3xl overflow-hidden rounded-xl border border-border bg-card", running && "max-lg:sticky max-lg:top-16 max-lg:z-10 max-lg:shadow-lg")} style={{ aspectRatio: `1 / ${TOTAL_H}` }}>
             {Array.from({ length: ROWS }, (_, row) =>
               Array.from({ length: COLS }, (_, col) => {
                 const { side, r, c } = toLocal(row, col);
@@ -420,59 +475,12 @@ export function Simulator({
               </ul>
             </div>
           )}
+          <div className="lg:hidden">{editor}</div>
+          {!running && <Palette champions={champions} traits={traits} target={target} counts={{ a: teams.a.length, b: teams.b.length }} onTarget={setTarget} onAdd={addUnit} />}
         </div>
 
-        <aside className="space-y-4">
-          {!running && sel && selChamp ? (
-            <section className="space-y-3 rounded-xl border border-border bg-card p-4" aria-label={selChamp.name}>
-              <div className="flex items-center gap-3">
-                <img src={selChamp.icon} alt="" width={48} height={48} className="size-12 rounded-lg" />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate font-semibold">{selChamp.name}</p>
-                  <p className="text-xs text-muted-foreground">{t("simMoveHint")}</p>
-                </div>
-                <button type="button" onClick={removeSel} aria-label={t("simRemoveUnit")} title={t("simRemoveUnit")} className="rounded-md border border-border p-2 hover:bg-muted hover:text-danger">
-                  <Trash2 className="size-4" aria-hidden />
-                </button>
-              </div>
-              <div className="space-y-1">
-                <p className="text-sm font-medium">{t("simStars")}</p>
-                <div className="flex gap-1" role="group" aria-label={t("simStars")}>
-                  {([1, 2, 3] as const).map((n) => (
-                    <button key={n} type="button" aria-pressed={sel.star === n} onClick={() => patchSel((u) => ({ ...u, star: n }))} className={cn("flex h-9 flex-1 items-center justify-center gap-0.5 rounded-md border", sel.star === n ? "border-info/60 bg-info/15" : "border-border hover:bg-muted")}>
-                      {Array.from({ length: n }, (_, k) => <Star key={k} className="size-3.5 fill-current text-mustard" aria-hidden />)}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="space-y-1">
-                <p className="text-sm font-medium">{t("simItems")}</p>
-                <div className="flex flex-wrap gap-2">
-                  {sel.items.map((id, k) => (
-                    <button key={`${id}-${k}`} type="button" onClick={() => patchSel((u) => ({ ...u, items: u.items.filter((_, i) => i !== k) }))} title={itemById.get(id)?.name} aria-label={t("teamRemove", { name: itemById.get(id)?.name ?? id })} className="relative rounded-md border border-border p-0.5 hover:border-danger/60">
-                      <img src={itemById.get(id)?.icon} alt="" width={36} height={36} className="size-9 rounded" />
-                    </button>
-                  ))}
-                  {sel.items.length < MAX_ITEMS && (
-                    <button type="button" aria-pressed={itemSlot} onClick={() => setItemSlot((v) => !v)} className="flex size-10 items-center justify-center rounded-md border border-dashed border-border text-lg text-muted-foreground hover:text-foreground">
-                      +
-                    </button>
-                  )}
-                </div>
-                {itemSlot && sel.items.length < MAX_ITEMS && (
-                  <ItemPicker
-                    items={items}
-                    onPick={(id) => {
-                      patchSel((u) => ({ ...u, items: [...u.items, id] }));
-                      setItemSlot(false);
-                    }}
-                  />
-                )}
-              </div>
-            </section>
-          ) : (
-            !running && <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">{t("simSelectHint")}</p>
-          )}
+        <aside className="min-w-0 space-y-4">
+          <div className="hidden lg:block">{editor}</div>
 
           <section className="space-y-2 rounded-xl border border-border bg-card p-4">
             <h2 className="text-lg font-bold tracking-tight">{t("simMyTeams")}</h2>
@@ -544,7 +552,6 @@ export function Simulator({
         </aside>
       </div>
 
-      {!running && <Palette champions={champions} traits={traits} target={target} counts={{ a: teams.a.length, b: teams.b.length }} onTarget={setTarget} onAdd={addUnit} />}
     </div>
   );
 }

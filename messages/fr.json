@@ -3092,7 +3092,7 @@
     "traitProgress": "{count} sur {next} pour le palier suivant",
     "simulator": "Simulateur de combat",
     "simulatorTitle": "Simulateur de combat TFT",
-    "simulatorHint": "Place deux équipes sur le plateau et regarde le combat. C'est une estimation : elle utilise les statistiques, les étoiles, les objets (leurs statistiques seulement), le mana et la portée des champions, sans les bonus de traits ni les effets spéciaux.",
+    "simulatorHint": "Place deux équipes sur le plateau et regarde le combat. Les statistiques, les étoiles, les objets, les bonus de traits et les sorts sont joués ; les invocations, transformations et certains traits ne le sont pas encore.",
     "simTeamA": "Ton équipe",
     "simTeamB": "Équipe adverse",
     "simStart": "Lancer le combat",
