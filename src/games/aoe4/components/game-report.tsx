@@ -5,6 +5,8 @@ import type { Phase } from "@/games/aoe4/analysis/compositions";
 import { civLabel, formatTime } from "@/games/aoe4/aoe4world/labels";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { useTranslations, useLocale } from "next-intl";
+import type { Lang } from "@/i18n/format";
 
 const time = (t: number | null) => (t === null ? "—" : formatTime(t));
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
@@ -12,18 +14,17 @@ const pct = (x: number) => `${Math.round(x * 100)} %`;
 
 /** The opponents' mistakes, one short card per opponent (Martin, 06/12: "à résumer"). */
 export function Opportunities({ report }: { report: GameReport }) {
+  const t = useTranslations("Aoe4GameReport");
   if (!report.me) return null;
   const byOpponent = new Map<string, GameReport["opportunities"]>();
   for (const o of report.opportunities) byOpponent.set(o.opponent, [...(byOpponent.get(o.opponent) ?? []), o]);
   return (
     <section className="space-y-3">
       <h2 data-reveal className="text-lg font-semibold">
-        Leurs erreurs à exploiter
-      </h2>
+        {t("theirMistakesToExploit")}</h2>
       {byOpponent.size === 0 ? (
         <p data-reveal className="text-sm text-muted-foreground">
-          Aucune erreur nette en face sur cette partie.
-        </p>
+          {t("noClearMistakeOnThe")}</p>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[...byOpponent].map(([name, list]) => (
@@ -55,11 +56,12 @@ function teamResult(team: PlayerReport[]) {
 }
 
 export function TeamView({ report, viewer }: { report: GameReport; viewer: number }) {
+  const lang = useLocale() as Lang;
+  const t = useTranslations("Aoe4GameReport");
   return (
     <section className="space-y-3">
       <h2 data-reveal className="text-lg font-semibold">
-        Vue d&apos;ensemble des équipes
-      </h2>
+        {t("teamOverview")}</h2>
       {report.teams.map((team, i) => (
         <Card key={i} data-reveal size="sm">
           <CardHeader>
@@ -71,13 +73,13 @@ export function TeamView({ report, viewer }: { report: GameReport; viewer: numbe
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Joueur</TableHead>
-                  <TableHead className="text-right">Féodal</TableHead>
-                  <TableHead className="text-right">Château</TableHead>
-                  <TableHead className="text-right">Villageois</TableHead>
-                  <TableHead className="text-right">Tués / perdus</TableHead>
-                  <TableHead className="text-right">Part de l&apos;éco</TableHead>
-                  <TableHead className="text-right">Part des kills</TableHead>
+                  <TableHead>{t("player")}</TableHead>
+                  <TableHead className="text-right">{t("feudal")}</TableHead>
+                  <TableHead className="text-right">{t("castle")}</TableHead>
+                  <TableHead className="text-right">{t("villagers")}</TableHead>
+                  <TableHead className="text-right">{t("killedLost")}</TableHead>
+                  <TableHead className="text-right">{t("economyShare")}</TableHead>
+                  <TableHead className="text-right">{t("killShare")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -90,7 +92,7 @@ export function TeamView({ report, viewer }: { report: GameReport; viewer: numbe
                       >
                         {p.player.name}
                       </Link>
-                      <span className="block text-xs text-muted-foreground">{civLabel(p.player.civilization)}</span>
+                      <span className="block text-xs text-muted-foreground">{civLabel(p.player.civilization, lang)}</span>
                     </TableCell>
                     <TableCell className="text-right tabular-nums">{time(p.facts.feudalAt)}</TableCell>
                     <TableCell className="text-right tabular-nums">{time(p.facts.castleAt)}</TableCell>
@@ -114,20 +116,22 @@ export function TeamView({ report, viewer }: { report: GameReport; viewer: numbe
 const KIND_COLOR = { strength: "text-success", weakness: "text-danger", info: "text-muted-foreground" } as const;
 
 function PlayerDetails({ p, open }: { p: PlayerReport; open: boolean }) {
+  const lang = useLocale() as Lang;
+  const tx = useTranslations("Aoe4GameReport");
   return (
     <details id={`joueur-${p.profileId}`} data-reveal open={open} className="group scroll-mt-32 rounded-lg border border-border">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 [&::-webkit-details-marker]:hidden">
         <span className="min-w-0">
           <span className="font-medium">{p.player.name}</span>{" "}
           <span className="text-sm text-muted-foreground">
-            {civLabel(p.player.civilization)} · {p.player.result === "win" ? "victoire" : "défaite"}
+            {civLabel(p.player.civilization, lang)} · {p.player.result === "win" ? "victoire" : "défaite"}
           </span>
         </span>
         <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
       </summary>
       <div className="grid gap-6 border-t border-border p-4 md:grid-cols-3">
         <div className="min-w-0 space-y-2">
-          <h3 className="text-sm font-medium text-muted-foreground">Points forts et faibles</h3>
+          <h3 className="text-sm font-medium text-muted-foreground">{tx("strengthsAndWeaknesses")}</h3>
           <ul className="space-y-2 text-sm">
             {p.findings.map((f) => (
               <li key={f.title}>
@@ -138,7 +142,7 @@ function PlayerDetails({ p, open }: { p: PlayerReport; open: boolean }) {
           </ul>
         </div>
         <div className="min-w-0 space-y-2">
-          <h3 className="text-sm font-medium text-muted-foreground">Unités produites et perdues</h3>
+          <h3 className="text-sm font-medium text-muted-foreground">{tx("unitsProducedAndLost")}</h3>
           <Table>
             <TableBody>
               {p.units.map((u) => (
@@ -154,7 +158,7 @@ function PlayerDetails({ p, open }: { p: PlayerReport; open: boolean }) {
           </Table>
         </div>
         <div className="min-w-0 space-y-2">
-          <h3 className="text-sm font-medium text-muted-foreground">Ordre de construction</h3>
+          <h3 className="text-sm font-medium text-muted-foreground">{tx("buildOrder")}</h3>
           <ol className="space-y-1 text-sm">
             {p.buildOrder.map((s) => (
               <li key={`${s.type}-${s.label}`} className="flex gap-3">
@@ -170,11 +174,11 @@ function PlayerDetails({ p, open }: { p: PlayerReport; open: boolean }) {
 }
 
 export function EveryPlayer({ report, openId }: { report: GameReport; openId?: number }) {
+  const t = useTranslations("Aoe4GameReport");
   return (
     <section className="space-y-3">
       <h2 data-reveal className="text-lg font-semibold">
-        Chaque joueur en détail
-      </h2>
+        {t("eachPlayerInDetail")}</h2>
       {report.teams.flat().map((p) => (
         <PlayerDetails key={p.profileId} p={p} open={openId ? p.profileId === openId : p === report.me} />
       ))}
@@ -192,20 +196,19 @@ const verdictOf = (i: number | null) => (i === null ? "" : i >= 1.2 ? "gagne l'�
  * same resources, red ones lose it.
  */
 export function Compositions({ phases, viewer }: { phases: Phase[]; viewer: string | undefined }) {
+  const lang = useLocale() as Lang;
+  const tx = useTranslations("Aoe4GameReport");
   if (phases.length === 0) return null;
   return (
     <section className="space-y-3">
       <h2 data-reveal className="text-lg font-semibold">
-        Armées par âge : ce qui a été fait, ce qu&apos;il fallait faire
-      </h2>
+        {tx("armiesByAgeWhatWas")}</h2>
       <p data-reveal className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
-        <span>Chaque unité est jugée contre l&apos;armée d&apos;en face au même âge, à ressources égales.</span>
+        <span>{tx("eachUnitIsJudgedAgainst")}</span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="size-2.5 rounded-sm bg-success" /> gagne l&apos;échange
-        </span>
+          <span className="size-2.5 rounded-sm bg-success" /> {tx("winsTheTrade")}</span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="size-2.5 rounded-sm bg-danger" /> perd l&apos;échange
-        </span>
+          <span className="size-2.5 rounded-sm bg-danger" /> {tx("losesTheTrade")}</span>
       </p>
       {phases.map((ph) => (
         <Card key={ph.age} data-reveal size="sm">
@@ -223,12 +226,12 @@ export function Compositions({ phases, viewer }: { phases: Phase[]; viewer: stri
                   <div key={`${side.team}-${p.name}`} className="grid gap-2 border-t border-border/60 pt-3 first:border-0 first:pt-0 md:grid-cols-[10rem_minmax(0,1fr)_minmax(0,1fr)]">
                     <p className="min-w-0">
                       <span className={p.name === viewer ? "font-semibold" : "font-medium"}>{p.name}</span>
-                      <span className="block text-xs text-muted-foreground">{civLabel(p.civilization)}</span>
+                      <span className="block text-xs text-muted-foreground">{civLabel(p.civilization, lang)}</span>
                     </p>
                     <div className="min-w-0 space-y-1">
-                      <p className="text-xs text-muted-foreground">Ce qui a été fait</p>
+                      <p className="text-xs text-muted-foreground">{tx("whatWasDone")}</p>
                       {p.produced.length === 0 ? (
-                        <p className="text-sm text-muted-foreground">Aucune unité militaire</p>
+                        <p className="text-sm text-muted-foreground">{tx("noMilitaryUnit")}</p>
                       ) : (
                         <ul className="flex flex-wrap gap-1.5 text-sm">
                           {p.produced.map((u) => (
@@ -240,7 +243,7 @@ export function Compositions({ phases, viewer }: { phases: Phase[]; viewer: stri
                       )}
                     </div>
                     <div className="min-w-0 space-y-1">
-                      <p className="text-xs text-muted-foreground">Ce qu&apos;il fallait faire</p>
+                      <p className="text-xs text-muted-foreground">{tx("whatShouldHaveBeenDone")}</p>
                       {better.length === 0 ? (
                         <p className="text-sm text-success">{p.produced.length ? "C'était le bon choix." : "—"}</p>
                       ) : (

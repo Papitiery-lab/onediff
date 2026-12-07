@@ -2,6 +2,7 @@ import type { EconomyReport } from "@/games/aoe4/analysis/economy";
 import { RESOURCES, RESOURCE_LABEL } from "@/games/aoe4/analysis/economy";
 import { ArmyChart, type AgeMark } from "./army-chart";
 import { ReadingList } from "./matchup-view";
+import { useTranslations } from "next-intl";
 
 const nf = new Intl.NumberFormat("fr-FR");
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
@@ -9,6 +10,7 @@ const firstAt = (ts: number[]) => (ts.length ? `${ts.length}, dès ${clock(ts[0]
 
 /** Sacred sites and relics per side, with the gold they could bring. */
 function HolyTable({ report, solo }: { report: EconomyReport; solo: boolean }) {
+  const tx = useTranslations("Aoe4EconomyView");
   const { mine, theirs } = report.holy;
   if (!mine.sites.length && !mine.relics.length && !theirs.sites.length && !theirs.relics.length) return null;
   const rows = [
@@ -20,10 +22,10 @@ function HolyTable({ report, solo }: { report: EconomyReport; solo: boolean }) {
       <table className="w-full text-sm">
         <thead>
           <tr className="border-b border-border text-left font-pixel text-[11px] uppercase text-muted-foreground">
-            <th className="px-3 py-2 font-normal">Lieux sacrés et reliques</th>
-            <th className="px-3 py-2 text-right font-normal">Prises de lieux</th>
-            <th className="px-3 py-2 text-right font-normal">Reliques déposées</th>
-            <th className="px-3 py-2 text-right font-normal">Or, au plus</th>
+            <th className="px-3 py-2 font-normal">{tx("sacredSitesAndRelics")}</th>
+            <th className="px-3 py-2 text-right font-normal">{tx("sitesCaptured")}</th>
+            <th className="px-3 py-2 text-right font-normal">{tx("relicsDeposited")}</th>
+            <th className="px-3 py-2 text-right font-normal">{tx("goldAtMost")}</th>
           </tr>
         </thead>
         <tbody>
@@ -44,18 +46,19 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** Resources one by one: readings, income over time, and a table per player. */
 export function EconomyView({ report, viewer, myTeam, ages, solo }: { report: EconomyReport; viewer: number; myTeam: number; ages: AgeMark[]; solo: boolean }) {
+  const tx = useTranslations("Aoe4EconomyView");
   const rows = [...report.players].sort((a, b) => Number(b.team === myTeam) - Number(a.team === myTeam));
   return (
     <div className="space-y-5">
       <ReadingList readings={report.readings} />
 
       <div className="rounded-xl border border-border bg-card p-4">
-        <p className="mb-2 text-sm font-medium">Revenu par minute{solo ? "" : " : ce joueur contre la moyenne d’en face"}</p>
+        <p className="mb-2 text-sm font-medium">{tx("incomePerMinute")}{solo ? "" : " : ce joueur contre la moyenne d’en face"}</p>
         <ArmyChart
           points={report.income}
           ages={ages}
           names={{ mine: solo ? "Toi" : "Ce joueur", theirs: solo ? "Adversaire" : "Moyenne d’en face" }}
-          label="Ressources récoltées par minute"
+          label={tx("resourcesGatheredPerMinute")}
           note="Toutes ressources, échantillonné toutes les 20 s. Traits pointillés : tes passages d'âge."
         />
       </div>
@@ -66,14 +69,14 @@ export function EconomyView({ report, viewer, myTeam, ages, solo }: { report: Ec
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-border text-left font-pixel text-[11px] uppercase text-muted-foreground">
-              <th className="px-3 py-2 font-normal">Joueur</th>
+              <th className="px-3 py-2 font-normal">{tx("player")}</th>
               {RESOURCES.map((r) => (
                 <th key={r} className="px-3 py-2 text-right font-normal">
                   {cap(RESOURCE_LABEL[r])}
                 </th>
               ))}
-              <th className="px-3 py-2 text-right font-normal">Revenu à 10:00</th>
-              <th className="px-3 py-2 text-right font-normal">Pertes</th>
+              <th className="px-3 py-2 text-right font-normal">{tx("incomeAt1000")}</th>
+              <th className="px-3 py-2 text-right font-normal">{tx("losses")}</th>
             </tr>
           </thead>
           <tbody>
@@ -87,11 +90,11 @@ export function EconomyView({ report, viewer, myTeam, ages, solo }: { report: Ec
                   <td key={r} className="px-3 py-2 text-right tabular-nums">
                     {nf.format(p.gathered[r])}
                     <span className={`block text-xs ${p.bankWeighted[r] >= 500 ? "text-danger" : "text-muted-foreground"}`}>
-                      réserve {nf.format(p.bank[r])}
+                      {tx("bank")}{" "}{nf.format(p.bank[r])}
                     </span>
                   </td>
                 ))}
-                <td className="px-3 py-2 text-right tabular-nums">{nf.format(p.income10)}/min</td>
+                <td className="px-3 py-2 text-right tabular-nums">{nf.format(p.income10)}{tx("min")}</td>
                 <td className="px-3 py-2 text-right tabular-nums">{p.lostValue ? nf.format(p.lostValue) : "—"}</td>
               </tr>
             ))}
@@ -99,9 +102,7 @@ export function EconomyView({ report, viewer, myTeam, ages, solo }: { report: Ec
         </table>
       </div>
       <p className="text-xs text-muted-foreground">
-        Récolté sur la partie, avec la réserve moyenne après 5:00 (en rouge quand elle pèse trop : une réserve compte pleinement avant le Château, un peu moins au Château, très peu en Impérial ou à la population maximale). Pertes : ressources perdues en
-        unités et villageois, d&apos;après les coûts de data.aoe4world.
-      </p>
+        {tx("gatheredOverTheGameWith")}</p>
     </div>
   );
 }

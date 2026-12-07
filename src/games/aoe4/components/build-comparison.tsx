@@ -6,6 +6,7 @@ import type { BuildComparison } from "@/games/aoe4/analysis/build-compare";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 import { BuildSideBySide, type SideBySideData } from "@/games/aoe4/components/build-side-by-side";
+import { useTranslations } from "next-intl";
 
 /** Section title, same look as the page's other h2. */
 function H2Like({ children }: { children: React.ReactNode }) {
@@ -47,6 +48,7 @@ export function BuildComparisonSection({
   subject: ComparePlayer;
   hrefFor: (profileId: number, buildId?: string) => string;
 }) {
+  const tx = useTranslations("Aoe4BuildCompare");
   const chip = (active: boolean) =>
     cn(
       "min-w-0 shrink-0 rounded-lg border px-3 py-2 text-left text-sm transition-colors",
@@ -54,11 +56,11 @@ export function BuildComparisonSection({
     );
   return (
     <section className="space-y-4">
-      <H2Like>Comparer à un build</H2Like>
+      <H2Like>{tx("compareToABuild")}</H2Like>
 
       <div className="space-y-2">
-        <p className="text-sm font-medium">1. Le joueur</p>
-        <nav aria-label="Joueur comparé" className="flex flex-wrap gap-2">
+        <p className="text-sm font-medium">{tx("1ThePlayer")}</p>
+        <nav aria-label={tx("comparedPlayer")} className="flex flex-wrap gap-2">
           {players.map((p) => (
             <Link key={p.profileId} href={hrefFor(p.profileId)} scroll={false} aria-current={p.profileId === subject.profileId ? "true" : undefined} className={chip(p.profileId === subject.profileId)}>
               <span className="block font-medium">{p.viewer ? `${p.name} (toi)` : p.name}</span>
@@ -70,20 +72,19 @@ export function BuildComparisonSection({
 
       <div className="space-y-2">
         <p className="text-sm font-medium">
-          2. Le build de référence, {subject.civ}, sur{" "}
+          {tx("2TheReferenceBuild")}{" "}{subject.civ}{tx("on")}{" "}
           <a href="https://aoe4guides.com" className="text-brand-text hover:underline">
             aoe4guides.com
           </a>
         </p>
         {choices.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            Aucun build comparable pour cette civilisation.{" "}
+            {tx("noComparableBuildForThis")}{" "}
             <Link href="/aoe4/builds" className="underline hover:text-foreground">
-              Voir les builds
-            </Link>
+              {tx("seeTheBuilds")}</Link>
           </p>
         ) : (
-          <nav aria-label="Build de référence" className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <nav aria-label={tx("referenceBuild")} className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {choices.map((b) => {
               const active = b.id === build?.id;
               const feudal = b.ageTimings?.feudal?.t;
@@ -106,7 +107,7 @@ export function BuildComparisonSection({
       {build && comparison && (
         <div className="space-y-4 rounded-xl border border-border bg-card p-4">
           <p className="text-sm text-muted-foreground">
-            {subject.name} comparé à{" "}
+            {subject.name} {tx("comparedTo")}{" "}
             <a href={buildUrl(build.id)} className="text-brand-text hover:underline">
               {build.title}
             </a>
@@ -115,14 +116,14 @@ export function BuildComparisonSection({
       <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         {comparison.ages.length > 0 && (
           <div className="space-y-2">
-            <h3 className="text-sm font-medium text-muted-foreground">Passages d&apos;âge</h3>
+            <h3 className="text-sm font-medium text-muted-foreground">{tx("ageUps")}</h3>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Âge</TableHead>
-                  <TableHead className="text-right">Build</TableHead>
+                  <TableHead>{tx("age")}</TableHead>
+                  <TableHead className="text-right">{tx("build")}</TableHead>
                   <TableHead className="text-right">{subject.viewer ? "Toi" : subject.name}</TableHead>
-                  <TableHead className="text-right">Écart</TableHead>
+                  <TableHead className="text-right">{tx("gap")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -143,12 +144,12 @@ export function BuildComparisonSection({
 
         {comparison.minutes.length > 0 && (
           <div className="min-w-0 space-y-2">
-            <h3 className="text-sm font-medium text-muted-foreground">Villageois, minute par minute</h3>
+            <h3 className="text-sm font-medium text-muted-foreground">{tx("villagersMinuteByMinute")}</h3>
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Minute</TableHead>
+                    <TableHead>{tx("minute")}</TableHead>
                     {comparison.minutes.map((m) => (
                       <TableHead key={m.minute} className="text-right">
                         {m.minute}
@@ -158,7 +159,7 @@ export function BuildComparisonSection({
                 </TableHeader>
                 <TableBody>
                   <TableRow>
-                    <TableCell className="text-muted-foreground">Build</TableCell>
+                    <TableCell className="text-muted-foreground">{tx("build")}</TableCell>
                     {comparison.minutes.map((m) => (
                       <TableCell key={m.minute} className="text-right tabular-nums">
                         {m.reference}
@@ -174,7 +175,7 @@ export function BuildComparisonSection({
                     ))}
                   </TableRow>
                   <TableRow>
-                    <TableCell className="text-muted-foreground">Écart</TableCell>
+                    <TableCell className="text-muted-foreground">{tx("gap")}</TableCell>
                     {comparison.minutes.map((m) => (
                       <TableCell key={m.minute} className={cn("text-right tabular-nums", tone(m.diff, 2))}>
                         {signed(m.diff)}
@@ -197,15 +198,12 @@ export function BuildComparisonSection({
       <p className="text-xs text-muted-foreground">
         {build && (
           <>
-            Build de référence :{" "}
+            {tx("referenceBuild2")}{" "}
         <a href={buildUrl(build.id)} className="text-brand-text hover:underline">
           {build.title}
         </a>
         {build.author ? ` par ${build.author}` : ""}
-        {build.strategy ? ` (${strategyLabel(build.strategy)})` : ""}, sur aoe4guides.com. Quand une étape du build n&apos;a
-        pas d&apos;heure, elle est estimée d&apos;après le nombre de villageois. Les villageois morts ne sont pas déduits :
-        aoe4world ne les donne pas.
-          </>
+        {build.strategy ? ` (${strategyLabel(build.strategy)})` : ""}{tx("onAoe4guidesComWhenA")}</>
         )}
       </p>
     </section>
