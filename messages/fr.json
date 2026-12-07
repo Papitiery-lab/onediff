@@ -3644,7 +3644,17 @@
     "routesTitle": "Routes Mythique+",
     "routesIntro": "Les donjons de la saison avec leurs routes.",
     "routesSoon": "Routes en préparation, avec l'accord de Keystone.guru.",
-    "routesCredit": "Routes et données de donjon : Keystone.guru"
+    "routesCredit": "Routes et données de donjon : Keystone.guru",
+    "myCharsTitle": "Mes personnages",
+    "myCharsSignIn": "Connecte-toi à ton compte 1DIFF puis relie Battle.net : tes personnages apparaissent ici tout seuls.",
+    "myCharsSignInLink": "Ouvrir mon compte",
+    "myCharsEmpty": "Relie ton compte Battle.net pour retrouver tes personnages ici.",
+    "myCharsConnect": "Relier Battle.net",
+    "myCharsRefresh": "Actualiser depuis Battle.net",
+    "matches": "Matchs",
+    "videosTitle": "Vidéos WoW",
+    "seeVideos": "Toutes les vidéos",
+    "views": "{n} vues"
   },
   "PokemonArena": {
     "builderTeam": "Mon équipe du constructeur",

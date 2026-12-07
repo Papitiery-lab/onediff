@@ -208,6 +208,25 @@ export async function wowTournaments(): Promise<TftTournaments | null> {
 }
 
 /**
+ * The matches of a World of Warcraft tournament page. The bracket markup is the same on every Liquipedia wiki, so the StarCraft II
+ * reader serves (race and country stay empty). Null when the page can't be read or has no match; never blocks the tournament page.
+ */
+export async function wowTournamentMatches(page: string): Promise<Sc2TournamentPage["matches"] | null> {
+  "use cache: remote";
+  try {
+    const t = parseSc2Tournament(await parsePage("worldofwarcraft", page.replace(/_/g, " ")));
+    const end = t.info.end ? Date.parse(t.info.end) : NaN;
+    if (!Number.isFinite(end) || end + RECENT_MS > Date.now()) cacheLife({ stale: 300, revalidate: 900, expire: 86400 });
+    else cacheLife("days");
+    return t.matches.length > 0 ? t.matches : null;
+  } catch (e) {
+    report(e);
+    cacheLife("minutes");
+    return null;
+  }
+}
+
+/**
  * One StarCraft II tournament page (rendered HTML: infobox and brackets). "missing" when Liquipedia has no such page,
  * null when it can't be reached. Running tournaments refresh every quarter of an hour, finished ones daily.
  */

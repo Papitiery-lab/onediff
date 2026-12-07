@@ -3644,7 +3644,17 @@
     "routesTitle": "Mythic+ routes",
     "routesIntro": "The season's dungeons with their routes.",
     "routesSoon": "Routes coming, with Keystone.guru's agreement.",
-    "routesCredit": "Routes and dungeon data: Keystone.guru"
+    "routesCredit": "Routes and dungeon data: Keystone.guru",
+    "myCharsTitle": "My characters",
+    "myCharsSignIn": "Sign in to your 1DIFF account, then link Battle.net: your characters show here on their own.",
+    "myCharsSignInLink": "Open my account",
+    "myCharsEmpty": "Link your Battle.net account to find your characters here.",
+    "myCharsConnect": "Link Battle.net",
+    "myCharsRefresh": "Refresh from Battle.net",
+    "matches": "Matches",
+    "videosTitle": "WoW videos",
+    "seeVideos": "All videos",
+    "views": "{n} views"
   },
   "PokemonArena": {
     "builderTeam": "My team from the builder",

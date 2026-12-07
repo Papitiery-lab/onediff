@@ -4,7 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { EmptyState } from "@/components/common/empty-state";
 import { PageSources } from "@/components/common/page-sources";
-import { wikiTournament } from "@/esport/liquipedia/client";
+import { wikiTournament, wowTournamentMatches } from "@/esport/liquipedia/client";
 import { intlLocale, num, type Lang } from "@/i18n/format";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/wow/esport/[...page]">) {
@@ -17,7 +17,8 @@ const place = (from: number, to: number) => (from === to ? `${from}` : `${from}�
 async function Tournament({ params }: { params: Promise<{ page: string[] }> }) {
   const { page } = await params;
   const [t, lang] = await Promise.all([getTranslations("Wow"), getLocale() as Promise<Lang>]);
-  const res = await wikiTournament("worldofwarcraft", decodeURIComponent(page.join("/")));
+  const slug = decodeURIComponent(page.join("/"));
+  const [res, matches] = await Promise.all([wikiTournament("worldofwarcraft", slug), wowTournamentMatches(slug)]);
   if (res === "missing") notFound();
   if (!res) return <EmptyState>{t("liquipediaDown")}</EmptyState>;
   const date = (d: string | null) => (d ? new Date(`${d}T12:00:00Z`).toLocaleDateString(intlLocale(lang), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : null);
@@ -62,6 +63,23 @@ async function Tournament({ params }: { params: Promise<{ page: string[] }> }) {
           </ol>
         </section>
       )}
+      {matches && matches.length > 0 && (
+        <section className="space-y-2">
+          <h2 className="text-xl font-bold tracking-tight">{t("matches")}</h2>
+          <ul className="divide-y divide-border rounded-xl border border-border bg-card px-3 sm:px-4">
+            {matches.slice(0, 120).map((m, i) => (
+              <li key={`${m.at}-${i}`} className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 py-2.5 text-sm sm:gap-4">
+                <span className={`min-w-0 truncate text-right ${m.a.win ? "font-bold" : "text-muted-foreground"}`}>{m.a.name}</span>
+                <span className="score shrink-0 rounded-md bg-muted/60 px-2 py-0.5 text-center font-bold">
+                  {m.a.score ?? "–"} : {m.b.score ?? "–"}
+                </span>
+                <span className={`min-w-0 truncate ${m.b.win ? "font-bold" : "text-muted-foreground"}`}>{m.b.name}</span>
+                {m.at && <span className="col-span-3 text-center text-xs text-muted-foreground">{new Date(m.at * 1000).toLocaleString(intlLocale(lang), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" })}{m.bestOf ? ` · Bo${m.bestOf}` : ""}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {res.participants.length > 0 && (
         <section className="space-y-2">
           <h2 className="text-xl font-bold tracking-tight">{t("players", { n: res.participants.length })}</h2>
@@ -74,7 +92,7 @@ async function Tournament({ params }: { params: Promise<{ page: string[] }> }) {
           </ul>
         </section>
       )}
-      {slots.length === 0 && res.participants.length === 0 && <EmptyState>{t("noResultsYet")}</EmptyState>}
+      {slots.length === 0 && res.participants.length === 0 && !(matches && matches.length > 0) && <EmptyState>{t("noResultsYet")}</EmptyState>}
       <PageSources summary={t("liquipediaCredit")}>{t("sourceLiquipedia")}</PageSources>
     </article>
   );

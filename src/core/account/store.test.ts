@@ -17,6 +17,8 @@ import {
   unlinkIdentity,
   consumeEmailToken,
   userForSession,
+  saveWowCharacters,
+  wowCharacters,
 } from "./store";
 
 let db: Db;
@@ -140,5 +142,15 @@ describe("several accounts on one platform", () => {
     await removePlatformAccount(db, a, "riot", "x#euw");
     expect((await platformAccounts(db, a)).length).toBe(3);
     expect((await platformAccounts(db, b)).length).toBe(1);
+  });
+});
+
+describe("wow characters", () => {
+  it("replaces the characters of a region and keeps the others", async () => {
+    const uid = await signInWith(db, steam("1"), null);
+    const c = (name: string, region = "eu") => ({ region, realmSlug: "stormscale", name, level: 80, cls: "Mage", faction: "HORDE" });
+    await saveWowCharacters(db, uid, [c("Livarila"), c("Autre"), c("Usonly", "us")]);
+    await saveWowCharacters(db, uid, [c("Livarila")]);
+    expect((await wowCharacters(db, uid)).map((x) => x.name).sort()).toEqual(["Livarila", "Usonly"]);
   });
 });
