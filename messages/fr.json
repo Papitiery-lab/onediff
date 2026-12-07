@@ -3260,7 +3260,8 @@
     "fieldHint": "Les écrans comptent pour celui qui reçoit l'attaque. Les talents et objets courants sont pris en compte (types, puissance, résistances, immunités).",
     "attacks": "{name} attaque {target}",
     "noMoves": "Choisis au moins une attaque offensive.",
-    "method": "Calcul au niveau 50 avec la formule de la 9e génération et les points d'entraînement de Pokémon Champions. Les attaques à puissance variable demandent la puissance à la main. Estimation : vérifie dans le jeu pour les cas rares."
+    "method": "Calcul au niveau 50 avec la formule de la 9e génération et les points d'entraînement de Pokémon Champions. Les attaques à puissance variable demandent la puissance à la main. Estimation : vérifie dans le jeu pour les cas rares.",
+    "seeDamage": "Voir les dégâts"
   },
   "LolEsport": {
     "title": "E-sport",

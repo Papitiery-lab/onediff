@@ -167,6 +167,13 @@ export function BattleStage(p: {
   const [stopped, setStopped] = useState(false);
   const [quit, setQuit] = useState(false);
   const [record, setRecord] = useState<Omit<BattleRecord, "snap" | "log"> | null>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const shown = !!snap;
+  // When the battle appears, the page scrolls once to it: on a phone the title and intro would otherwise fill the
+  // screen, and the field, the attacks and the log no longer need any scrolling between turns.
+  useEffect(() => {
+    if (shown) stage.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  }, [shown]);
   const transport = useRef<Transport | null>(null);
   const reader = useRef<LogReader | null>(null);
   const lines = useRef<string[]>([]);
@@ -295,8 +302,8 @@ export function BattleStage(p: {
   const me = sideView(snap, 0, over);
   const ended = snap.ended && !playing && !!record;
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
-      <div className="space-y-4">
+    <div ref={stage} className="grid scroll-mt-20 gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="space-y-2.5 sm:space-y-4">
         <Field snap={snap} lang={lang} foeName={p.foeName} />
         <SideRow side={foe} foe foeName={p.foeName} lang={lang} preview={!!request?.teamPreview} fx={fx} />
         <MoveBanner fx={fx} lang={lang} />
@@ -657,11 +664,11 @@ function MoveBanner({ fx, lang }: { fx: Fx; lang: Lang }) {
   const mv = fx.move ? MOVES[fx.move.id] : undefined;
   const sp = fx.move ? speciesByName(fx.move.mon) : undefined;
   return (
-    <div className="flex h-11 items-center justify-center" aria-live="polite">
+    <div className="flex h-8 items-center justify-center sm:h-11" aria-live="polite">
       {fx.move && (
         <span
           key={fx.n}
-          className="pkm-pop inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold text-white shadow-lg"
+          className="pkm-pop inline-flex max-w-full items-center gap-2 truncate rounded-full px-3 py-1 text-xs font-bold sm:px-4 sm:py-1.5 sm:text-sm text-white shadow-lg"
           style={{ backgroundColor: TYPE_COLOR[(mv?.type ?? "Normal") as PType] ?? "#777", textShadow: "0 1px 1px rgb(0 0 0 / .4)" }}
         >
           {sp && <MonSprite species={sp} size={28} />}
@@ -882,7 +889,7 @@ function Actions({ request, snap, lang, onChoose }: { request: ArenaRequest; sna
   };
 
   return (
-    <section className="space-y-3 rounded-xl border border-border bg-card p-4">
+    <section className="space-y-2.5 rounded-xl border border-border bg-card p-3 sm:space-y-3 sm:p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="font-semibold">{t("whatDo", { mon: sp ? speciesName(sp, lang) : "" })}</p>
         <div className="flex items-center gap-2">
@@ -930,7 +937,7 @@ function Actions({ request, snap, lang, onChoose }: { request: ArenaRequest; sna
               const best = mults.length ? Math.max(...mults) : 1;
               const disabled = !!m.disabled || m.pp === 0;
               return (
-                <button key={m.id} type="button" disabled={disabled} onClick={() => aim(i, m.target)} aria-describedby={`mv-${m.id}`} className="group relative flex min-w-0 items-center gap-2 rounded-lg border-2 bg-background px-2.5 py-2 text-left transition-colors hover:bg-muted disabled:opacity-40 sm:gap-3 sm:px-3" style={{ borderColor: color }}>
+                <button key={m.id} type="button" disabled={disabled} onClick={() => aim(i, m.target)} aria-describedby={`mv-${m.id}`} className="group relative flex min-w-0 items-center gap-2 rounded-lg border-2 bg-background px-2.5 py-1.5 text-left sm:py-2 transition-colors hover:bg-muted disabled:opacity-40 sm:gap-3 sm:px-3" style={{ borderColor: color }}>
                   {mv && <MoveTip id={m.id} lang={lang} />}
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-semibold">{moveName(m.id, lang)}</span>
@@ -1006,14 +1013,23 @@ function SwitchList({ mons, foes, lang, onPick }: { mons: MonView[]; foes: MonVi
 
 function Log({ entries }: { entries: LogEntry[] }) {
   const t = useTranslations("PokemonArena");
-  const end = useRef<HTMLLIElement>(null);
+  const list = useRef<HTMLOListElement>(null);
+  // On a phone the log is folded under the battle (its last line shows), so the field stays in view.
+  const [open, setOpen] = useState(false);
+  // Only the log's own box scrolls to the newest line: scrollIntoView would also scroll the page away from the field.
   useEffect(() => {
-    end.current?.scrollIntoView({ block: "nearest" });
-  }, [entries.length]);
+    const el = list.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [entries.length, open]);
+  const last = [...entries].reverse().find((e) => e.kind !== "turn");
   return (
     <aside className="flex max-h-[36rem] flex-col rounded-xl border border-border bg-card lg:sticky lg:top-20" aria-label={t("log.title")}>
-      <p className="border-b border-border px-4 py-2 text-sm font-semibold">{t("log.title")}</p>
-      <ol className="flex-1 space-y-0.5 overflow-y-auto px-4 py-2 text-[13px] leading-5" aria-live="polite">
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex items-center gap-2 border-b border-border px-4 py-2 text-left text-sm font-semibold lg:pointer-events-none">
+        <span className="shrink-0">{t("log.title")}</span>
+        {!open && last && <span className="min-w-0 flex-1 truncate text-xs font-normal text-muted-foreground lg:hidden">{last.text}</span>}
+        <ChevronDown className={cn("ml-auto size-4 shrink-0 transition-transform lg:hidden", open && "rotate-180")} aria-hidden />
+      </button>
+      <ol ref={list} className={cn("max-h-72 flex-1 space-y-0.5 overflow-y-auto px-4 py-2 text-[13px] leading-5 lg:block lg:max-h-none", !open && "hidden")} aria-live="polite">
         {entries.map((e, i) => (
           <li
             key={i}
@@ -1030,7 +1046,6 @@ function Log({ entries }: { entries: LogEntry[] }) {
             {e.text}
           </li>
         ))}
-        <li ref={end} aria-hidden />
       </ol>
     </aside>
   );
