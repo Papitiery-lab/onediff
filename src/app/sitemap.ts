@@ -46,6 +46,13 @@ export const SITEMAP_PATHS = [
   "/valorant",
   "/sc2",
   "/pokemon-champions",
+  "/pokemon-champions/pokemon",
+  "/pokemon-champions/attaques",
+  "/pokemon-champions/objets",
+  "/pokemon-champions/equipes",
+  "/pokemon-champions/constructeur",
+  "/pokemon-champions/esport",
+  "/pokemon-champions/joueur",
   "/hots",
 ];
 

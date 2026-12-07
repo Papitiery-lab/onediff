@@ -6,12 +6,13 @@ import { getCatalog, getTechnologies, type CatalogItem } from "@/games/aoe4/data
 import { getChampions, getItems } from "@/games/lol/data/ddragon";
 import { foldText, fuzzyRank } from "@/lib/fuzzy";
 import { searchPlayers as searchSc2Players } from "@/games/sc2/pulse/client";
+import { ITEMS, MOVES, SPECIES } from "@/games/pokemon/dex";
 
 /** One suggestion under a search field. */
 /** `value` is what a form receives when the pick fills the field (a profile id for players). */
 export type Suggestion = { label: string; href: string; detail?: string; icon?: string; group?: string; value?: string };
 
-export const SOURCES = ["aoe4", "encyclopedie", "unites", "batiments", "technologies", "joueurs-aoe4", "champions", "objets", "joueurs-sc2"] as const;
+export const SOURCES = ["aoe4", "encyclopedie", "unites", "batiments", "technologies", "joueurs-aoe4", "champions", "objets", "joueurs-sc2", "pokemon"] as const;
 export type Source = (typeof SOURCES)[number];
 const isSource = (s: string | null): s is Source => SOURCES.includes(s as Source);
 
@@ -78,6 +79,13 @@ async function suggest(source: Source, q: string): Promise<Suggestion[]> {
         detail: [p.region, p.rating ?? p.ratingMax].filter(Boolean).join(" · "),
         value: String(p.id),
       }));
+    case "pokemon": {
+      // Pokémon Champions: Pokémon first, then attacks and items (names in both languages).
+      const mons = fuzzyRank(q, SPECIES, (s) => [s.name, s.fr], (s) => s.name, 6).map((s) => ({ label: s.fr, href: `/pokemon-champions/pokemon/${s.id}`, detail: s.fr !== s.name ? s.name : undefined, group: "Pokémon" }));
+      const moves = fuzzyRank(q, Object.entries(MOVES), ([, m]) => [m.name, m.fr], ([, m]) => m.name, 3).map(([id, m]) => ({ label: m.fr, href: `/pokemon-champions/attaques?q=${encodeURIComponent(m.name)}`, detail: m.type, group: "Attaque", value: id }));
+      const items = fuzzyRank(q, Object.entries(ITEMS), ([, i]) => [i.name, i.fr], ([, i]) => i.name, 3).map(([id, i]) => ({ label: i.fr, href: `/pokemon-champions/objets?q=${encodeURIComponent(i.name)}`, group: "Objet", value: id }));
+      return [...mons, ...moves, ...items];
+    }
     case "champions":
       return fuzzyRank(q, await getChampions(), (c) => [c.name, c.id, c.title], (c) => c.name).map((c) => ({
         label: c.name,

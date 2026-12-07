@@ -1,0 +1,113 @@
+import { Suspense } from "react";
+import { getLocale, getTranslations } from "next-intl/server";
+import { FilterLinks, withParams } from "@/components/common/filter-links";
+import { Link } from "@/i18n/navigation";
+import { seoMetadata } from "@/core/site/seo";
+import { pct, type Lang } from "@/i18n/format";
+import { foldText } from "@/lib/fuzzy";
+import { isType, SPECIES, speciesName, TYPES, typeName } from "@/games/pokemon/dex";
+import { MonSprite, TypeBadgeView } from "@/games/pokemon/components/marks";
+import { PokemonSources } from "@/games/pokemon/components/sources";
+import { getMeta } from "@/games/pokemon/stats/client";
+import { toId } from "@/games/pokemon/dex";
+
+export async function generateMetadata() {
+  const [t, locale] = await Promise.all([getTranslations("Pokemon"), getLocale()]);
+  return seoMetadata({ path: "/pokemon-champions/pokemon", locale, title: t("listTitle"), description: t("listIntro") });
+}
+
+type Params = PageProps<"/[locale]/pokemon-champions/pokemon">["searchParams"];
+
+export default function PokemonList({ searchParams }: PageProps<"/[locale]/pokemon-champions/pokemon">) {
+  return (
+    <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-muted/60" />}>
+      <Body searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function Body({ searchParams }: { searchParams: Params }) {
+  const sp = await searchParams;
+  const [t, lang, meta] = await Promise.all([getTranslations("Pokemon"), getLocale() as Promise<Lang>, getMeta()]);
+  const type = isType(sp.type) ? sp.type : "";
+  const sort = sp.tri === "az" || !meta ? "az" : "meta";
+  const forme = sp.forme === "mega" || sp.forme === "base" ? sp.forme : "";
+  const q = typeof sp.q === "string" ? foldText(sp.q.trim()) : "";
+  const usage = new Map((meta?.mons ?? []).map((m) => [toId(m.name), m]));
+
+  let list = SPECIES.filter((s) => (!type || s.types.includes(type)) && (!forme || (forme === "mega") === s.mega) && (!q || foldText(`${s.name} ${s.fr}`).includes(q)));
+  list = [...list].sort((a, b) =>
+    sort === "meta" ? (usage.get(a.id)?.rank ?? 9999) - (usage.get(b.id)?.rank ?? 9999) || a.num - b.num : speciesName(a, lang).localeCompare(speciesName(b, lang), lang),
+  );
+  const base = { type: type || undefined, tri: sort === "az" ? "az" : undefined, forme: forme || undefined, q: typeof sp.q === "string" ? sp.q : undefined };
+  const href = (change: Record<string, string | undefined>) => withParams("/pokemon-champions/pokemon", base, change);
+
+  return (
+    <div className="space-y-6">
+      <header className="space-y-2">
+        <h1 className="text-4xl font-semibold tracking-tight">{t("listTitle")}</h1>
+        <p className="text-muted-foreground">{t("listIntro", { n: SPECIES.length })}</p>
+      </header>
+      <form action="/pokemon-champions/pokemon" className="flex flex-wrap gap-2" role="search">
+        {type && <input type="hidden" name="type" value={type} />}
+        {sort === "az" && <input type="hidden" name="tri" value="az" />}
+        {forme && <input type="hidden" name="forme" value={forme} />}
+        <input name="q" defaultValue={typeof sp.q === "string" ? sp.q : ""} placeholder={t("searchPokemon")} aria-label={t("searchPokemon")} className="h-10 min-w-0 flex-1 rounded-lg border border-border bg-card px-3 text-sm outline-none focus:border-info sm:max-w-sm" />
+        <button className="btn-press h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand">{t("search")}</button>
+      </form>
+      <FilterLinks
+        label={t("type")}
+        current={type}
+        wrap
+        items={[{ value: "", label: t("allTypes"), href: href({ type: undefined }) }, ...TYPES.map((x) => ({ value: x, label: typeName(x, lang), href: href({ type: x }) }))]}
+      />
+      <div className="flex flex-wrap gap-x-6 gap-y-2">
+        <FilterLinks
+          label={t("sort")}
+          current={sort}
+          items={[
+            { value: "meta", label: t("sortMeta"), href: href({ tri: undefined }) },
+            { value: "az", label: t("sortAz"), href: href({ tri: "az" }) },
+          ]}
+        />
+        <FilterLinks
+          label={t("forme")}
+          current={forme}
+          items={[
+            { value: "", label: t("formeAll"), href: href({ forme: undefined }) },
+            { value: "base", label: t("formeBase"), href: href({ forme: "base" }) },
+            { value: "mega", label: t("formeMega"), href: href({ forme: "mega" }) },
+          ]}
+        />
+      </div>
+      {list.length === 0 ? (
+        <p className="text-muted-foreground">{t("noResult")}</p>
+      ) : (
+        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          {list.map((s) => {
+            const u = usage.get(s.id);
+            return (
+              <li key={s.id}>
+                <Link href={`/pokemon-champions/pokemon/${s.id}`} className="flex h-full flex-col items-center gap-1 rounded-xl border border-border bg-card px-3 py-3 text-center transition-colors hover:border-info/60">
+                  <MonSprite species={s} size={72} />
+                  <span className="font-semibold">{speciesName(s, lang)}</span>
+                  <span className="flex flex-wrap justify-center gap-1">
+                    {s.types.map((x) => (
+                      <TypeBadgeView key={x} type={x} lang={lang} />
+                    ))}
+                  </span>
+                  {u && (
+                    <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                      #{u.rank} · {pct(u.usage, lang, 1)}
+                    </span>
+                  )}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <PokemonSources smogon />
+    </div>
+  );
+}
