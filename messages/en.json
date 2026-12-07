@@ -1415,6 +1415,14 @@
     "lolTierList": {
       "title": "League of Legends tier list",
       "description": "The strongest LoL champions by role, in solo queue and in pro play: win, pick, ban and presence rates."
+    },
+    "lolEsport": {
+      "title": "League of Legends esports",
+      "description": "Results, schedule and winners of League of Legends tournaments: Worlds, LCK, LEC, LPL, LCS and the other major leagues."
+    },
+    "lolVideos": {
+      "title": "League of Legends videos",
+      "description": "The latest LoL videos: tier lists, guides, patches and esports, in French and English."
     }
   },
   "Aoe4Maps": {
@@ -2070,5 +2078,82 @@
     "seeVideos": "All videos",
     "sourceYoutube": "YouTube videos from {channels}, updated every hour.",
     "sourceDdragon": "Champions, traits, items and augments: Data Dragon (Riot Games), updated every patch."
+  },
+  "LolEsport": {
+    "title": "Esports",
+    "live": "Live",
+    "upcoming": "Upcoming matches",
+    "results": "Latest results",
+    "noUpcoming": "No match announced.",
+    "noResults": "No recent result.",
+    "tournaments": "Tournaments",
+    "ongoing": "Ongoing",
+    "comingTournaments": "Upcoming",
+    "winners": "Latest winners",
+    "noOngoing": "No tournament under way.",
+    "noComing": "No tournament announced.",
+    "noWinners": "No recent result.",
+    "unavailable": "Leaguepedia isn’t answering right now. Try again in a few minutes.",
+    "beats": "beats {team}",
+    "tbd": "To be decided",
+    "bo": "BO{n}",
+    "watch": "Watch",
+    "highlights": "Highlights",
+    "back": "Esports",
+    "champion": "Winner",
+    "runnerUp": "Runner-up",
+    "finalScore": "{score} in the final",
+    "matches": "Matches",
+    "standings": "Standings",
+    "teams": "Teams",
+    "team": "Team",
+    "wins": "W",
+    "losses": "L",
+    "games": "Games",
+    "datesRange": "{from} – {to}",
+    "status": {
+      "ongoing": "Ongoing",
+      "upcoming": "Upcoming",
+      "finished": "Finished"
+    },
+    "stage": {
+      "final": "Final",
+      "thirdPlace": "Third place match",
+      "semifinal": "Semifinals",
+      "quarterfinal": "Quarterfinals",
+      "round": "Round {n}",
+      "week": "Week {n}",
+      "day": "Day {n}",
+      "playIn": "Play-in"
+    },
+    "sources": "Matches and tournaments: Leaguepedia, refreshed every few minutes.",
+    "seeAll": "All esports",
+    "tournamentSeo": "Results, standings and teams of the tournament."
+  },
+  "LolVideos": {
+    "title": "Videos",
+    "loading": "Loading…",
+    "latest": "Latest videos",
+    "popular": "Most viewed",
+    "views": "{n} views",
+    "langFilter": "Language",
+    "lang": "{l, select, fr {French} en {English} other {All}}",
+    "topicFilter": "Topic",
+    "topic": {
+      "all": "All",
+      "tierlist": "Tier list",
+      "guide": "Guides",
+      "patch": "Patches",
+      "esport": "Esports"
+    },
+    "empty": "No video for this filter.",
+    "unavailable": "YouTube isn’t answering right now. Try again in a few minutes.",
+    "source": "Videos: YouTube, channels {channels}."
+  },
+  "LolHome": {
+    "seeAll": "See all",
+    "proTierList": "Pro tier list",
+    "patchTitle": "Patch {patch}",
+    "patchCount": "{champions, plural, one {# champion changed} other {# champions changed}} · {items, plural, one {# item changed} other {# items changed}}"
   }
 }

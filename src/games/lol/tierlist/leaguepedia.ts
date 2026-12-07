@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { cargo, type Row } from "@/games/lol/leaguepedia/cargo";
 import { champKey, PRO_ROLES, proTierList, type ProPick, type ProRow } from "./pro";
 import type { Role } from "./stats";
 
@@ -6,29 +7,10 @@ import type { Role } from "./stats";
 // the page names the source. Few requests, kept for hours.
 // https://lol.fandom.com/wiki/Help:Leaguepedia_API
 
-const API = "https://lol.fandom.com/api.php";
-const UA = "1DIFF (onediff.app; site non commercial)";
 export const PRO_DAYS = 30;
 
 /** Fun events (casters, streamers, all-stars) say nothing about the meta. */
 const NOT_FUN = ["Caster", "Streamer", "Showmatch", "All-Star", "Charity"].map((w) => `SG.Tournament NOT LIKE "%${w}%"`).join(" AND ");
-
-type Row = Record<string, string>;
-
-async function cargo(params: Record<string, string>): Promise<Row[]> {
-  const out: Row[] = [];
-  for (let offset = 0; offset < 5000; offset += 500) {
-    const q = new URLSearchParams({ action: "cargoquery", format: "json", limit: "500", offset: String(offset), ...params });
-    const res = await fetch(`${API}?${q}`, { cache: "no-store", headers: { "User-Agent": UA } });
-    if (!res.ok) throw new Error(`Leaguepedia ${res.status}`);
-    const j = (await res.json()) as { cargoquery?: { title: Row }[]; error?: { info?: string } };
-    if (j.error) throw new Error(`Leaguepedia : ${j.error.info ?? "erreur"}`);
-    const rows = (j.cargoquery ?? []).map((r) => r.title);
-    out.push(...rows);
-    if (rows.length < 500) break;
-  }
-  return out;
-}
 
 const SPSG = { tables: "ScoreboardPlayers=SP,ScoreboardGames=SG", join_on: "SP.GameId=SG.GameId" };
 
