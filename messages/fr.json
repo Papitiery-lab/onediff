@@ -310,7 +310,9 @@
     "tftItemsDesc": "Tous les objets du set",
     "tftAugmentsDesc": "Ce qu'ils font, en clair",
     "predictions": "Pronostics",
-    "predictionsDesc": "Mise des 1Coins sur les matchs"
+    "predictionsDesc": "Mise des 1Coins sur les matchs",
+    "pkmSimulator": "Simulateur",
+    "pkmSimulatorDesc": "Dégâts, critiques, météo et terrains"
   },
   "Lol": {
     "loading": "Chargement…",
@@ -2028,7 +2030,10 @@
     "sourcesSmogon": "Statistiques d'utilisation du combat classé : <link>Smogon</link>, mises à jour chaque mois.",
     "sourcesLimitless": "Tournois et équipes : <link>Limitless</link>.",
     "sourcesReplica": "Équipes de référence et codes de location : <link>Victory Road</link>.",
-    "sourcesDisclaimer": "Pokémon Champions et ses personnages appartiennent à The Pokémon Company, Nintendo et Game Freak. 1DIFF n'est pas affilié à ces sociétés."
+    "sourcesDisclaimer": "Pokémon Champions et ses personnages appartiennent à The Pokémon Company, Nintendo et Game Freak. 1DIFF n'est pas affilié à ces sociétés.",
+    "simTitle": "Simulateur de combat",
+    "simIntro": "Un Pokémon face à un autre, avec les objets, natures et points les plus joués en classé. Modifie tout et vois les dégâts avec et sans coup critique.",
+    "simulate": "Simuler un combat"
   },
   "PokemonBuilder": {
     "stat": {
@@ -2065,7 +2070,21 @@
     "importButton": "Importer l'équipe",
     "imported": "{n} Pokémon importés",
     "cleared": "Équipe vidée",
-    "clear": "Tout vider"
+    "clear": "Tout vider",
+    "myTeams": "Mes équipes",
+    "teamName": "Nom de l'équipe",
+    "defaultName": "Équipe {n}",
+    "save": "Enregistrer",
+    "update": "Mettre à jour",
+    "saveAsNew": "Enregistrer comme nouvelle",
+    "savedAsNew": "Nouvelle équipe enregistrée",
+    "saved": "Équipe enregistrée",
+    "updated": "Équipe mise à jour",
+    "noSaved": "Enregistre une équipe pour la retrouver dans Mes résultats.",
+    "load": "Charger",
+    "delete": "Supprimer",
+    "deleted": "Équipe supprimée",
+    "loaded": "Équipe chargée"
   },
   "PokemonPlayer": {
     "games": "Combats",
@@ -2085,7 +2104,40 @@
     "history": "Historique",
     "empty": "Ajoute ton premier combat pour voir tes statistiques.",
     "remove": "Retirer",
-    "removed": "Retiré"
+    "removed": "Retiré",
+    "teamSaved": "Équipe ajoutée à Mes équipes",
+    "inMyTeams": "Dans mes équipes",
+    "saveTeam": "Enregistrer dans mes équipes",
+    "solo": "Solo",
+    "double": "Double",
+    "mode": "Mode de combat",
+    "soloHint": "Solo : 1 contre 1, tu amènes 3 Pokémon sur 6.",
+    "doubleHint": "Double : 2 contre 2, tu amènes 4 Pokémon sur 6.",
+    "myTeam": "Mon équipe",
+    "noTeam": "Sans équipe enregistrée",
+    "buildTeam": "Créer une équipe",
+    "pickHint": "Touche les {n} Pokémon amenés",
+    "leadHint": "Touche ceux envoyés en premier ({n})",
+    "noTeamHint": "Choisis ce que tu as envoyé en premier.",
+    "oppTeam": "Équipe adverse",
+    "oppLeadTap": "Touche ceux envoyés en premier",
+    "oppAdd": "Ajouter un Pokémon adverse",
+    "clearOpp": "Vider",
+    "timeline": "Déroulé du combat",
+    "timelineHint": "Une ligne par moment clé. Ex. : tour 1, Garde sur le partenaire",
+    "lesson": "Ce que je ferais mieux",
+    "lessonHint": "Une erreur, une meilleure option, un choix à retenir",
+    "analysis": "Ce que tes combats racontent",
+    "troubleLine": "Les Pokémon qui te posent problème :",
+    "bestLeadLine": "Ton meilleur duo de départ : {name} ({rate} de victoires sur {n} combats).",
+    "moreData": "Ajoute quelques combats de plus pour voir apparaître des tendances.",
+    "vsOpp": "Face à quels adversaires",
+    "vsOppLead": "Leads adverses",
+    "byTeam": "Par équipe",
+    "vs": "contre",
+    "withTeam": "Équipe : {name}",
+    "brought": "Amenés",
+    "simulateVs": "Simuler ce duel"
   },
   "Tft": {
     "title": "Teamfight Tactics",
@@ -2208,5 +2260,70 @@
     "results": "Résultats",
     "players": "{n} joueurs",
     "noResultsYet": "Les résultats arrivent pendant et après le tournoi."
+  },
+  "PokemonSim": {
+    "item": "Objet",
+    "none": "Aucun",
+    "clearItem": "Retirer l'objet",
+    "ability": "Talent",
+    "nature": "Nature",
+    "hp": "PV restants : {pct} %",
+    "burned": "Brûlé",
+    "points": "Points d'entraînement",
+    "boosts": "Changements de stats",
+    "moves": "Attaque",
+    "power": "Puissance",
+    "stat": {
+      "hp": "PV",
+      "atk": "Atq",
+      "def": "Déf",
+      "spa": "Atq Spé",
+      "spd": "Déf Spé",
+      "spe": "Vit"
+    },
+    "presetMeta": "Set le plus joué en classé, modifiable.",
+    "presetDefault": "Set de départ (pas encore de statistiques), modifiable.",
+    "cat": {
+      "Physical": "Physique",
+      "Special": "Spéciale",
+      "Status": "Statut"
+    },
+    "immune": "Aucun effet",
+    "statusMove": "Attaque de statut",
+    "koGuaranteed1": "KO garanti en 1 coup",
+    "koPossible1": "KO possible en 1 coup ({pct} % des tirages)",
+    "koGuaranteedN": "KO garanti en {n} coups",
+    "koPossibleN": "KO possible en {n} coups",
+    "koNone": "Ne met pas KO en 4 coups",
+    "critical": "Coup critique",
+    "sideA": "Pokémon A",
+    "sideB": "Pokémon B",
+    "swap": "Inverser les deux Pokémon",
+    "field": "Terrain de combat",
+    "weather": "Météo",
+    "terrain": "Champ",
+    "weatherOpt": {
+      "none": "Aucune",
+      "sun": "Soleil",
+      "rain": "Pluie",
+      "sand": "Tempête de sable",
+      "snow": "Neige"
+    },
+    "terrainOpt": {
+      "none": "Aucun",
+      "electric": "Électrique",
+      "grassy": "Herbu",
+      "misty": "Brumeux",
+      "psychic": "Psychique"
+    },
+    "doubles": "Combat en double",
+    "reflect": "Protection",
+    "lightScreen": "Mur Lumière",
+    "auroraVeil": "Voile Aurore",
+    "helpingHand": "Coup d'Main",
+    "fieldHint": "Les écrans comptent pour celui qui reçoit l'attaque. Les talents et objets courants sont pris en compte (types, puissance, résistances, immunités).",
+    "attacks": "{name} attaque {target}",
+    "noMoves": "Choisis au moins une attaque offensive.",
+    "method": "Calcul au niveau 50 avec la formule de la 9e génération et les points d'entraînement de Pokémon Champions. Les attaques à puissance variable demandent la puissance à la main. Estimation : vérifie dans le jeu pour les cas rares."
   }
 }

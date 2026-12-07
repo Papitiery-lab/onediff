@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import type { Lang } from "@/i18n/format";
 import { speciesByName, speciesName } from "@/games/pokemon/dex";
 import { CopyButton } from "@/games/pokemon/components/copy-button";
+import { SaveReferenceTeam } from "@/games/pokemon/components/save-reference-team";
 import { MonSprite } from "@/games/pokemon/components/marks";
 import { PokemonSources } from "@/games/pokemon/components/sources";
 import { getReplicaTeams } from "@/games/pokemon/replica/client";
@@ -70,6 +71,7 @@ async function List() {
                 <span className="flex items-center gap-2">
                   <code className="rounded-md bg-muted px-2 py-1 font-mono text-sm tracking-wider">{tm.code}</code>
                   <CopyButton text={tm.code} label={t("copyCode")} done={t("codeCopied")} />
+                  <SaveReferenceTeam name={`${tm.player} · ${tm.event}`} code={tm.code} species={tm.mons.map((n) => speciesByName(n)?.id).filter((x): x is string => !!x)} />
                   {tm.paste && (
                     <a className="text-xs font-medium text-brand-text hover:underline" href={tm.paste}>{t("showdownPaste")}</a>
                   )}

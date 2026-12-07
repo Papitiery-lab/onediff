@@ -23,13 +23,40 @@ export type Species = {
   stats: number[];
   abilities: string[];
   mega: boolean;
+  /** PokeAPI number of this form: its pictures exist for every form, Méga included. */
+  pid: number;
   tier: string;
 };
-export type Move = { name: string; fr: string; type: string; cat: "Physical" | "Special" | "Status"; bp: number; acc: number; pp: number; prio: number; desc: string };
+export type Move = {
+  name: string;
+  fr: string;
+  type: string;
+  cat: "Physical" | "Special" | "Status";
+  bp: number;
+  acc: number;
+  pp: number;
+  prio: number;
+  desc: string;
+  /** Hits both foes (reduced in doubles). */
+  spread?: boolean;
+  /** Number of hits, or [min, max]. */
+  hits?: number | [number, number];
+  /** 1 = high critical ratio, 2 = always critical. */
+  crit?: number;
+  flags?: string[];
+  offStat?: Stat;
+  defStat?: Stat;
+  offTarget?: boolean;
+  /** Fixed damage (Seismic Toss: the level). */
+  fixed?: number;
+  ohko?: boolean;
+  /** Its power depends on the situation: the calculator asks for it. */
+  varBp?: boolean;
+};
 export type Item = { name: string; fr: string; desc: string; mega: boolean };
 
 export const SPECIES = speciesJson as Species[];
-export const MOVES = movesJson as Record<string, Move>;
+export const MOVES = movesJson as unknown as Record<string, Move>;
 export const ITEMS = itemsJson as Record<string, Item>;
 export const ABILITIES = abilitiesJson as Record<string, { fr: string; desc: string }>;
 const CHART = typesJson as Record<string, Record<string, number>>;
@@ -70,6 +97,11 @@ export const spriteUrl = (s: Species) => {
   const forme = toId(s.forme);
   return `https://play.pokemonshowdown.com/sprites/home/${forme ? `${base}-${forme}` : base}.png`;
 };
+/** PokeAPI's pictures of a form (the Showdown ones miss the newest Méga forms), same HOME renders then the official artwork. */
+export const fallbackSpriteUrls = (s: Species) => [
+  `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/${s.pid}.png`,
+  `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${s.pid}.png`,
+];
 /** PokeAPI's item pictures: "Focus Sash" → focus-sash.png. */
 export const itemIconUrl = (name: string) =>
   `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/${name.toLowerCase().replace(/['.’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.png`;

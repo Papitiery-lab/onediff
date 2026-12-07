@@ -109,6 +109,10 @@ const [frSpecies, frMoves, frItems, frAbil] = await Promise.all([
   frMap("ability_names.csv"),
 ]);
 
+// PokeAPI numbers (pictures of every form, Méga included): identifier without punctuation = Showdown id.
+const pokeApiIds = new Map();
+for (const l of csv(await get(PA + "pokemon.csv"))) pokeApiIds.set(norm(l[1]), Number(l[0]));
+
 const FORME_FR = { Alola: "d'Alola", Galar: "de Galar", Hisui: "de Hisui", Paldea: "de Paldea" };
 const frSpeciesName = (s) => {
   const base = frSpecies.get(norm(s.baseSpecies ?? s.name)) ?? s.baseSpecies ?? s.name;
@@ -141,6 +145,7 @@ for (const [id, f] of Object.entries(fmt)) {
     stats: ["hp", "atk", "def", "spa", "spd", "spe"].map((k) => s.baseStats[k]),
     abilities: Object.values(s.abilities),
     mega: !!(s.requiredItem || s.requiredItems),
+    pid: pokeApiIds.get(id) ?? s.num,
     tier: f.doublesTier ?? f.tier ?? "",
   });
 }
@@ -166,7 +171,19 @@ for (const id of [...moveIds].sort()) {
     pp: Math.min(b.pp ?? 20, 20),
     prio: b.priority || 0,
     desc: tMoves[id]?.shortDesc ?? "",
+    // Fields of the damage calculator.
+    spread: b.target === "allAdjacentFoes" || b.target === "allAdjacent",
+    hits: b.multihit ?? undefined,
+    crit: b.willCrit ? 2 : (b.critRatio ?? 1) > 1 ? 1 : 0,
+    flags: ["contact", "punch", "bite", "slicing", "pulse", "sound", "wind"].filter((f) => b.flags?.[f]),
+    offStat: b.overrideOffensiveStat,
+    defStat: b.overrideDefensiveStat,
+    offTarget: b.overrideOffensivePokemon === "target" || undefined,
+    fixed: b.damage === "level" ? 50 : typeof b.damage === "number" ? b.damage : undefined,
+    ohko: b.ohko ? true : undefined,
   };
+  // Moves whose power depends on the situation (weight, speed, HP…) have no fixed power in the data.
+  if (b.category !== "Status" && !b.basePower && moves[id].fixed === undefined && !b.ohko) moves[id].varBp = true;
 }
 const items = {};
 for (const id of Object.keys(bItems)) {
