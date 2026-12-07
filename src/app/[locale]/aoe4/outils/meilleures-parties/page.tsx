@@ -5,6 +5,9 @@ import { averageRating, bestGames, getTopLadder, topMeta, type TopGame } from "@
 import { ResultMark } from "@/components/common/result-mark";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { Card, CardContent } from "@/components/ui/card";
+import { getTranslations, getLocale } from "next-intl/server";
+import { useTranslations, useLocale } from "next-intl";
+import type { Lang } from "@/i18n/format";
 
 export const metadata = { title: "Meilleures parties du moment AoE IV" };
 
@@ -14,6 +17,8 @@ const day = (iso: string) =>
   new Date(iso).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short", timeZone: "Europe/Paris" });
 
 function GameRow({ g, top }: { g: TopGame; top: Set<number> }) {
+  const lang = useLocale() as Lang;
+  const tr = useTranslations("Aoe4BestGames");
   const players = g.teams.flat().map((t) => t.player);
   const anchor = players.find((p) => top.has(p.profile_id)) ?? players[0];
   return (
@@ -29,8 +34,7 @@ function GameRow({ g, top }: { g: TopGame; top: Set<number> }) {
             href={`/aoe4/joueurs/${anchor.profile_id}/parties/${g.game_id}`}
             className="text-brand-text after:absolute after:inset-0 after:content-[''] hover:underline"
           >
-            Analyser →
-          </Link>
+            {tr("analyze")}</Link>
           <a
             href={`https://aoe4world.com/players/${anchor.profile_id}/games/${g.game_id}`}
             target="_blank"
@@ -48,8 +52,8 @@ function GameRow({ g, top }: { g: TopGame; top: Set<number> }) {
             {/* eslint-disable-next-line @next/next/no-img-element -- tiny static flag */}
             <img
               src={flagSrc(p.civilization)}
-              alt={civLabel(p.civilization)}
-              title={civLabel(p.civilization)}
+              alt={civLabel(p.civilization, lang)}
+              title={civLabel(p.civilization, lang)}
               width={30}
               height={20}
               loading="lazy"
@@ -67,19 +71,20 @@ function GameRow({ g, top }: { g: TopGame; top: Set<number> }) {
 }
 
 async function Content() {
+  const lang = (await getLocale()) as Lang;
+  const t = await getTranslations("Aoe4BestGames");
   const { players, games } = await getTopLadder();
   const top = new Set(players.map((p) => p.profile_id));
   const best = bestGames(games);
   const meta = topMeta(games, top);
-  if (!best.length) return <p className="text-muted-foreground">Pas de partie terminée récente chez les meilleurs joueurs.</p>;
+  if (!best.length) return <p className="text-muted-foreground">{t("noRecentFinishedGameAmong")}</p>;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_18rem]">
       <section className="min-w-0 space-y-2">
-        <h2 className="text-lg font-semibold">Les parties</h2>
+        <h2 className="text-lg font-semibold">{t("theGames")}</h2>
         <p className="text-sm text-muted-foreground">
-          Les 20 parties à l&apos;Elo moyen le plus haut parmi les 100 dernières parties classées 1v1 du top 50. Les abandons de moins de 3 minutes sont écartés.
-        </p>
+          {t("the20GamesWithThe")}</p>
         <Card>
           <CardContent>
             <ul className="divide-y divide-border">
@@ -91,10 +96,9 @@ async function Content() {
         </Card>
       </section>
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold">Ce que joue le top 50</h2>
+        <h2 className="text-lg font-semibold">{t("whatTheTop50Play")}</h2>
         <p className="text-sm text-muted-foreground">
-          Sur leurs {meta.games} dernières parties, soit {meta.picks} choix de civilisation.
-        </p>
+          {t("overTheir")}{" "}{meta.games} {t("lastGamesThatIs")}{" "}{meta.picks} {t("civilizationPicks")}</p>
         <ul className="space-y-1.5">
           {meta.civs.map((c) => (
             <li key={c.civilization} className="text-sm">
@@ -102,11 +106,10 @@ async function Content() {
                 <span className="flex items-center gap-2">
                   {/* eslint-disable-next-line @next/next/no-img-element -- tiny static flag */}
                   <img src={flagSrc(c.civilization)} alt="" width={30} height={20} loading="lazy" className="h-4 w-[24px] rounded-[2px] object-cover" />
-                  {civLabel(c.civilization)}
+                  {civLabel(c.civilization, lang)}
                 </span>
                 <span className="tabular-nums text-muted-foreground">
-                  {c.picks} · {pct(c.winRate)} de victoires
-                </span>
+                  {c.picks} · {pct(c.winRate)} {t("winRate")}</span>
               </div>
               <span className="mt-1 block h-1.5 bg-muted" aria-hidden>
                 <span className="block h-full bg-brand" style={{ width: `${Math.min(100, c.share * 3)}%` }} />
@@ -115,11 +118,9 @@ async function Content() {
           ))}
         </ul>
         <p className="text-xs text-muted-foreground">
-          Le taux de victoire porte sur peu de parties : il donne une tendance, pas une tier list. Pour les chiffres sur des milliers de
-          parties, filtre la{" "}
+          {t("theWinRateCoversFew")}{" "}
           <Link href="/aoe4/civilisations?rang=conqueror" className="text-brand-text hover:underline">
-            tier list des Conquérants
-          </Link>
+            {t("conquerorsTierList")}</Link>
           .
         </p>
       </section>
@@ -128,10 +129,11 @@ async function Content() {
 }
 
 export default function BestGamesPage() {
+  const t = useTranslations("Aoe4BestGames");
   return (
     <section className="space-y-5">
-      <h1 className="text-4xl font-semibold tracking-tight">Meilleures parties</h1>
-      <Suspense fallback={<p className="animate-pulse text-muted-foreground">Chargement des parties…</p>}>
+      <h1 className="text-4xl font-semibold tracking-tight">{t("bestGames")}</h1>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loadingGames")}</p>}>
         <Content />
       </Suspense>
     </section>
