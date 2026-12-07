@@ -68,7 +68,28 @@ export function IconGrid({ items, href }: { items: { id: string; name: string; i
   );
 }
 
-export async function TftSources() {
+export async function TftSources({ wiki = false }: { wiki?: boolean }) {
   const t = await getTranslations("Tft");
-  return <PageSources>{t("sourceDdragon")}</PageSources>;
+  return (
+    <PageSources>
+      {t("sourceDdragon")}
+      {wiki ? ` ${t("sourceWiki")}` : ""}
+    </PageSources>
+  );
+}
+
+/** Link to a list page with its filters, empty ones left out. */
+export const tftHref = (path: string, params: Record<string, string | undefined>) => {
+  const sp = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) if (v) sp.set(k, v);
+  return sp.size ? `${path}?${sp}` : path;
+};
+
+/** Origin or class of a trait, from the wiki ("Origin", "Class") or Data Dragon's own names. */
+export const traitKind = (kind?: string): "origin" | "class" | "other" => (/origin/i.test(kind ?? "") ? "origin" : /class/i.test(kind ?? "") ? "class" : "other");
+
+/** The text of a trait or ability comes from the English wiki: said once, where it shows. */
+export async function WikiNote() {
+  const t = await getTranslations("Tft");
+  return <p className="text-xs text-muted-foreground">{t("wikiNote")}</p>;
 }

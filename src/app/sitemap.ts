@@ -46,6 +46,8 @@ export const SITEMAP_PATHS = [
   "/tft/traits",
   "/tft/objets",
   "/tft/augments",
+  "/tft/equipes",
+  "/tft/simulateur",
   "/tft/esport",
   "/tft/videos",
   "/tft/meta",

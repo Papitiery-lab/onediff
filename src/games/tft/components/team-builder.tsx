@@ -1,0 +1,167 @@
+"use client";
+/* eslint-disable @next/next/no-img-element -- Data Dragon icons */
+
+import { Trash2, X } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useEffect, useMemo, useState } from "react";
+import { toast } from "@/components/common/toaster";
+import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
+import { activeTraits, MAX_TEAM, type BuilderChampion, type BuilderTrait } from "../team";
+
+export function TeamBuilder({ champions, traits, initial }: { champions: BuilderChampion[]; traits: BuilderTrait[]; initial: string[] }) {
+  const t = useTranslations("Tft");
+  const [ids, setIds] = useState<string[]>(initial);
+  const [cost, setCost] = useState<number | null>(null);
+  const [q, setQ] = useState("");
+  const team = useMemo(() => ids.map((id) => champions.find((c) => c.id === id)).filter((c): c is BuilderChampion => !!c), [ids, champions]);
+  const active = useMemo(() => activeTraits(team, traits), [team, traits]);
+  const costs = useMemo(() => [...new Set(champions.map((c) => c.cost))].sort((a, b) => a - b), [champions]);
+  const shown = champions.filter((c) => (cost === null || c.cost === cost) && (!q.trim() || `${c.name} ${c.traits.join(" ")}`.toLowerCase().includes(q.trim().toLowerCase())));
+
+  // The team lives in the link, so it can be shared.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (ids.length) url.searchParams.set("e", ids.join(","));
+    else url.searchParams.delete("e");
+    window.history.replaceState(null, "", url);
+  }, [ids]);
+
+  const toggle = (id: string) => setIds((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : cur.length < MAX_TEAM ? [...cur, id] : cur));
+  const total = team.reduce((n, c) => n + c.cost, 0);
+
+  return (
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="space-y-6">
+        <section className="space-y-3" aria-live="polite">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-sm text-muted-foreground">
+              {t("teamSize", { n: team.length, max: MAX_TEAM })} · {t("teamCost", { n: total })}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                disabled={team.length === 0}
+                onClick={() => {
+                  navigator.clipboard?.writeText(window.location.href).then(() => toast(t("teamShared")));
+                }}
+                className="h-9 rounded-md border border-border px-3 text-sm hover:bg-muted disabled:opacity-40"
+              >
+                {t("teamShare")}
+              </button>
+              <button type="button" disabled={team.length === 0} onClick={() => setIds([])} className="flex h-9 items-center gap-1.5 rounded-md border border-border px-3 text-sm hover:bg-muted disabled:opacity-40">
+                <Trash2 className="size-4" aria-hidden />
+                {t("teamClear")}
+              </button>
+            </div>
+          </div>
+          {team.length === 0 ? (
+            <p className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">{t("teamEmpty")}</p>
+          ) : (
+            <ul className="grid grid-cols-5 gap-2 sm:grid-cols-10">
+              {team.map((c) => (
+                <li key={c.id} className="relative">
+                  <Link href={`/tft/champions/${c.id}`} title={c.name} className="block rounded-xl border border-border bg-card p-1 transition-colors hover:border-brand/60">
+                    <img src={c.icon} alt={c.name} width={64} height={64} className="aspect-square w-full rounded-lg" />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => toggle(c.id)}
+                    aria-label={t("teamRemove", { name: c.name })}
+                    className="absolute -top-1.5 -right-1.5 flex size-6 items-center justify-center rounded-full border border-border bg-background text-muted-foreground hover:text-danger"
+                  >
+                    <X className="size-3.5" aria-hidden />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          {team.length > 0 && (
+            <Link href={`/tft/simulateur?a=${ids.join(",")}`} className="inline-flex h-10 items-center rounded-md bg-brand px-4 text-sm font-medium text-brand-foreground">
+              {t("teamSimulate")}
+            </Link>
+          )}
+        </section>
+
+        <section className="space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              aria-label={t("searchLabel")}
+              placeholder={t("searchPlaceholder")}
+              className="h-10 min-w-0 flex-1 rounded-md border border-border bg-card px-3 text-base sm:max-w-xs sm:text-sm"
+            />
+            <div className="flex flex-wrap gap-1" role="group" aria-label={t("teamFilterCost")}>
+              {[null, ...costs].map((c) => (
+                <button
+                  key={c ?? "all"}
+                  type="button"
+                  aria-pressed={cost === c}
+                  onClick={() => setCost(c)}
+                  className={cn("rounded-md border px-3 py-2 text-sm", cost === c ? "border-info/60 bg-info/15" : "border-transparent text-muted-foreground hover:text-foreground")}
+                >
+                  {c === null ? t("all") : c <= 5 ? t("cost", { n: c }) : t("special")}
+                </button>
+              ))}
+            </div>
+          </div>
+          <ul className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8">
+            {shown.map((c) => {
+              const on = ids.includes(c.id);
+              return (
+                <li key={c.id}>
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    aria-label={on ? t("teamRemove", { name: c.name }) : t("teamAdd", { name: c.name })}
+                    onClick={() => toggle(c.id)}
+                    className={cn("flex w-full flex-col items-center gap-1 rounded-xl border p-1.5 text-center transition-colors", on ? "border-info/70 bg-info/15" : "border-transparent hover:border-brand/60")}
+                  >
+                    <img src={c.icon} alt="" width={56} height={56} loading="lazy" className="aspect-square w-full max-w-14 rounded-lg" />
+                    <span className="w-full truncate text-xs">{c.name}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      </div>
+
+      <aside className="space-y-2 lg:sticky lg:top-24 lg:self-start">
+        <h2 className="text-xl font-bold tracking-tight">{t("teamTraits")}</h2>
+        {active.length === 0 ? (
+          <p className="text-sm text-muted-foreground">{t("teamNoTrait")}</p>
+        ) : (
+          <ul className="space-y-1.5">
+            {active.map((a) => (
+              <li key={a.trait.name}>
+                <Link
+                  href={a.trait.id && a.trait.icon ? `/tft/traits/${a.trait.id}` : "/tft/traits"}
+                  className={cn("flex items-center gap-3 rounded-xl border bg-card p-2 transition-colors hover:border-brand/60", a.tier > 0 ? "border-info/50" : "border-border opacity-70")}
+                >
+                  {a.trait.icon && <img src={a.trait.icon} alt="" width={32} height={32} className="size-8 shrink-0" />}
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-medium">{a.trait.name}</span>
+                    <span className="block text-xs text-muted-foreground">
+                      {a.trait.tiers.length === 0 ? t("traitCount", { count: a.count }) : a.tier > 0 ? t("traitActive", { count: a.count, tier: a.tier }) : t("traitProgress", { count: a.count, next: a.next ?? a.count })}
+                    </span>
+                  </span>
+                  {a.trait.tiers.length > 0 && (
+                    <span className="flex shrink-0 gap-1 font-mono text-xs">
+                      {a.trait.tiers.map((n) => (
+                        <span key={n} className={cn("rounded px-1.5 py-0.5", n === a.tier ? "bg-info/20 text-info-text" : "text-muted-foreground")}>
+                          {n}
+                        </span>
+                      ))}
+                    </span>
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </aside>
+    </div>
+  );
+}

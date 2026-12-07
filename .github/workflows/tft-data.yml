@@ -1,6 +1,6 @@
 name: Données TFT (CommunityDragon)
 
-# Relance scripts/tft-cdragon.mjs chaque jour. Une PR s'ouvre seulement si les fichiers de
+# Relance scripts/tft-cdragon.mjs et scripts/tft-wiki.mjs (wiki officiel de LoL, CC BY-SA) chaque jour. Une PR s'ouvre seulement si les fichiers de
 # src/games/tft/data changent : typiquement quand CommunityDragon publie le set en cours
 # (traits, sorts et stats des champions) ou après un patch. Pas de changement, pas de PR.
 # Réglage requis une fois : Settings > Actions > General > « Allow GitHub Actions to create and approve pull requests ».
@@ -23,7 +23,17 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/tft-cdragon.mjs
+      - run: node scripts/tft-wiki.mjs
+      # Lancé à la main sur une branche : pousse les données sur cette branche, pour les voir avant de fusionner.
+      - name: Données sur la branche (lancement manuel)
+        if: github.event_name == 'workflow_dispatch' && github.ref_name != 'main'
+        run: |
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add src/games/tft/data/*.json
+          git diff --cached --quiet || (git commit -m "TFT : données du wiki et de CommunityDragon" && git push)
       - uses: peter-evans/create-pull-request@v7
+        if: github.ref_name == 'main'
         with:
           branch: bot/tft-data
           add-paths: src/games/tft/data/*.json
