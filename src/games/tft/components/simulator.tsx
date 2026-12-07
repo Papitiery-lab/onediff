@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- Data Dragon icons */
 
-import { Pause, Play, RotateCcw, Star, Trash2, X } from "lucide-react";
+import { Pause, Play, RotateCcw, Star, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "@/components/common/toaster";
@@ -27,14 +27,24 @@ function Label({ name }: { name: string }) {
   return <span className="block w-full truncate text-center text-[10px] leading-tight opacity-70">{name}</span>;
 }
 
-function Palette({ champions, armed, onArm }: { champions: BuilderChampion[]; armed: string | null; onArm: (id: string | null) => void }) {
+function Palette({ champions, traits, target, counts, onTarget, onAdd }: { champions: BuilderChampion[]; traits: BuilderTrait[]; target: Side; counts: Record<Side, number>; onTarget: (s: Side) => void; onAdd: (id: string) => void }) {
   const t = useTranslations("Tft");
   const [q, setQ] = useState("");
   const [cost, setCost] = useState<number | null>(null);
+  const [trait, setTrait] = useState<string | null>(null);
   const costs = useMemo(() => [...new Set(champions.map((c) => c.cost))].sort((a, b) => a - b), [champions]);
-  const list = champions.filter((c) => (cost === null || c.cost === cost) && (!q.trim() || c.name.toLowerCase().includes(q.trim().toLowerCase())));
+  const used = useMemo(() => traits.filter((x) => champions.some((c) => c.traits.includes(x.name))), [traits, champions]);
+  const list = champions.filter((c) => (cost === null || c.cost === cost) && (trait === null || c.traits.includes(trait)) && (!q.trim() || c.name.toLowerCase().includes(q.trim().toLowerCase())));
   return (
     <section className="space-y-2">
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("simAddTo")}>
+        <span className="text-sm text-muted-foreground">{t("simAddTo")}</span>
+        {(["a", "b"] as const).map((s) => (
+          <button key={s} type="button" aria-pressed={target === s} onClick={() => onTarget(s)} className={cn("rounded-md border px-3 py-1.5 text-sm", target === s ? (s === "a" ? "border-success/60 bg-success/15 text-success" : "border-danger/60 bg-danger/15 text-danger") : "border-border text-muted-foreground hover:text-foreground")}>
+            {s === "a" ? t("simTeamA") : t("simTeamB")} · {counts[s]}/{MAX_SIDE}
+          </button>
+        ))}
+      </div>
       <div className="flex flex-wrap items-center gap-2">
         <input value={q} onChange={(e) => setQ(e.target.value)} aria-label={t("simPick")} placeholder={t("simPick")} className="h-9 min-w-0 flex-1 rounded-md border border-border bg-card px-3 text-base sm:max-w-xs sm:text-sm" />
         <div className="flex flex-wrap gap-1" role="group" aria-label={t("teamFilterCost")}>
@@ -45,16 +55,20 @@ function Palette({ champions, armed, onArm }: { champions: BuilderChampion[]; ar
           ))}
         </div>
       </div>
+      <ul className="flex flex-wrap gap-1" aria-label={t("simFilterTrait")}>
+        {used.map((x) => (
+          <li key={x.id}>
+            <button type="button" aria-pressed={trait === x.name} onClick={() => setTrait(trait === x.name ? null : x.name)} title={x.name} className={cn("flex w-14 flex-col items-center gap-0.5 rounded-md border p-1", trait === x.name ? "border-info/60 bg-info/15" : "border-transparent hover:border-border")}>
+              {x.icon && <img src={x.icon} alt="" width={20} height={20} className="size-5" />}
+              <span className="block w-full truncate text-center text-[9px] leading-tight opacity-70">{x.name}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
       <ul className="grid grid-cols-5 gap-1.5 sm:grid-cols-8 lg:grid-cols-10">
         {list.map((c) => (
           <li key={c.id}>
-            <button
-              type="button"
-              aria-pressed={armed === c.id}
-              onClick={() => onArm(armed === c.id ? null : c.id)}
-              title={c.name}
-              className={cn("w-full rounded-lg border p-1 transition-colors", armed === c.id ? "border-info/70 bg-info/15" : "border-transparent hover:border-brand/60")}
-            >
+            <button type="button" onClick={() => onAdd(c.id)} title={c.name} className="w-full rounded-lg border border-transparent p-1 transition-colors hover:border-brand/60 active:scale-95">
               <img src={c.icon} alt="" width={48} height={48} loading="lazy" className="aspect-square w-full rounded-md" />
               <Label name={c.name} />
             </button>
@@ -101,7 +115,7 @@ export function Simulator({
   const known = useMemo(() => new Set(champions.map((c) => c.id)), [champions]);
   const rangeOf = (id: string) => byId.get(id)?.stats?.range ?? 1;
   const [teams, setTeams] = useState<Teams>(() => ({ a: decodeTeam(initialA, known, rangeOf, MAX_SIDE), b: decodeTeam(initialB, known, rangeOf, MAX_SIDE) }));
-  const [armed, setArmed] = useState<string | null>(null);
+  const [target, setTarget] = useState<Side>("a");
   const [selected, setSelected] = useState<{ side: Side; index: number } | null>(null);
   const [itemSlot, setItemSlot] = useState(false);
   const [result, setResult] = useState<SimResult | null>(null);
@@ -176,12 +190,6 @@ export function Simulator({
     if (at >= 0) {
       setSelected({ side, index: at });
       setItemSlot(false);
-      setArmed(null);
-      return;
-    }
-    if (armed) {
-      if (teams[side].length >= MAX_SIDE) return toast(t("simFull", { max: MAX_SIDE }));
-      edit((cur) => ({ ...cur, [side]: [...cur[side], { champ: armed, r, c, star: 1, items: [] }] }));
       return;
     }
     if (selected) {
@@ -203,6 +211,15 @@ export function Simulator({
     if (!selected) return;
     edit((cur) => ({ ...cur, [selected.side]: cur[selected.side].map((u, i) => (i === selected.index ? fn(u) : u)) }));
   };
+  // One tap on a champion puts it on the chosen side, melee in front and ranged behind, in the first free spot.
+  const addUnit = (id: string) => {
+    if (teams[target].length >= MAX_SIDE) return toast(t("simFull", { max: MAX_SIDE }));
+    const [unit] = autoPlace([{ id, range: rangeOf(id) }], teams[target]);
+    if (!unit) return toast(t("simFull", { max: MAX_SIDE }));
+    setSelected({ side: target, index: teams[target].length });
+    setItemSlot(false);
+    edit((cur) => ({ ...cur, [target]: [...cur[target], unit] }));
+  };
   const removeSel = () => {
     if (!selected) return;
     edit((cur) => ({ ...cur, [selected.side]: cur[selected.side].filter((_, i) => i !== selected.index) }));
@@ -211,7 +228,6 @@ export function Simulator({
   const start = () => {
     const r = simulate(simUnits);
     setSelected(null);
-    setArmed(null);
     setResult(r);
     setStep(0);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -241,15 +257,6 @@ export function Simulator({
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <span className="rounded-md bg-danger/15 px-2 py-1 text-danger">{t("simTeamB")} · {teams.b.length}/{MAX_SIDE}</span>
             <span className="rounded-md bg-success/15 px-2 py-1 text-success">{t("simTeamA")} · {teams.a.length}/{MAX_SIDE}</span>
-            {armed && byId.get(armed) && (
-              <span className="flex items-center gap-1.5 rounded-md bg-info/15 px-2 py-1">
-                <img src={byId.get(armed)!.icon} alt="" width={20} height={20} className="size-5 rounded" />
-                {t("simArmed", { name: byId.get(armed)!.name })}
-                <button type="button" aria-label={t("simClear")} onClick={() => setArmed(null)}>
-                  <X className="size-3.5" aria-hidden />
-                </button>
-              </span>
-            )}
           </div>
 
           <div className="relative mx-auto w-full max-w-3xl overflow-hidden rounded-xl border border-border bg-card" style={{ aspectRatio: `1 / ${TOTAL_H}` }}>
@@ -537,7 +544,7 @@ export function Simulator({
         </aside>
       </div>
 
-      {!running && <Palette champions={champions} armed={armed} onArm={(id) => { setArmed(id); if (id) setSelected(null); }} />}
+      {!running && <Palette champions={champions} traits={traits} target={target} counts={{ a: teams.a.length, b: teams.b.length }} onTarget={setTarget} onAdd={addUnit} />}
     </div>
   );
 }
