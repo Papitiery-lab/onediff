@@ -1030,7 +1030,11 @@
     "wowLootDesc": "Quel boss lâche quel objet",
     "pkmTierListDesc": "Les Pokémon par niveau de présence",
     "wowBuilds": "Builds",
-    "wowBuildsDesc": "Talents et équipement des meilleurs joueurs"
+    "wowBuildsDesc": "Talents et équipement des meilleurs joueurs",
+    "wowMythic": "Mythique+",
+    "wowMythicDesc": "Affixes, scores et meilleures clés",
+    "wowTier": "Tier list",
+    "wowTierDesc": "Spécialisations les plus jouées par rôle"
   },
   "Lol": {
     "loading": "Chargement…",
@@ -3548,7 +3552,7 @@
     "slot_mainHand": "Arme principale",
     "slot_offHand": "Main gauche",
     "slot_tabard": "Tabard",
-    "itemLevel": "Niveau d'objet {n}",
+    "itemLevel": "niveau d'objet",
     "itemRequires": "Niveau requis {n}",
     "seeWowhead": "Voir aussi sur Wowhead",
     "equipmentTitle": "Équipement",
@@ -3558,7 +3562,23 @@
     "stat_crit": "Critique",
     "stat_haste": "Hâte",
     "stat_mastery": "Maîtrise",
-    "stat_versatility": "Polyvalence"
+    "stat_versatility": "Polyvalence",
+    "enchanted": "enchanté",
+    "noEquipment": "Équipement indisponible pour ce personnage.",
+    "classTree": "Arbre de classe",
+    "specTree": "Arbre de spécialisation",
+    "mplusAll": "Donjons de la saison",
+    "noKey": "Pas encore de clé",
+    "tierTitle": "Tier list Mythique+",
+    "tierIntro": "Spécialisations les plus jouées dans les meilleures clés de la saison, par rôle. Le palier reflète l'usage, pas un test de puissance.",
+    "tierBasis": "Base : {n} meilleures clés de la saison, monde entier.",
+    "tierDown": "Raider.io ne répond pas, la tier list reviendra dans un instant.",
+    "tierPvp": "La tier list JcJ arrive dans un second temps.",
+    "tierRole_tank": "Tanks",
+    "tierRole_healer": "Soigneurs",
+    "tierRole_dps": "DPS",
+    "tierShare": "{pct} % des clés",
+    "seeTier": "Tier list"
   },
   "PokemonArena": {
     "builderTeam": "Mon équipe du constructeur",

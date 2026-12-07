@@ -1030,7 +1030,11 @@
     "wowLootDesc": "Which boss drops which item",
     "pkmTierListDesc": "Pokémon by level of presence",
     "wowBuilds": "Builds",
-    "wowBuildsDesc": "Talents and gear of the best players"
+    "wowBuildsDesc": "Talents and gear of the best players",
+    "wowMythic": "Mythic+",
+    "wowMythicDesc": "Affixes, scores and best keys",
+    "wowTier": "Tier list",
+    "wowTierDesc": "Most played specs by role"
   },
   "Lol": {
     "loading": "Loading…",
@@ -3548,7 +3552,7 @@
     "slot_mainHand": "Main hand",
     "slot_offHand": "Off hand",
     "slot_tabard": "Tabard",
-    "itemLevel": "Item level {n}",
+    "itemLevel": "item level",
     "itemRequires": "Requires level {n}",
     "seeWowhead": "Also on Wowhead",
     "equipmentTitle": "Equipment",
@@ -3558,7 +3562,23 @@
     "stat_crit": "Critical strike",
     "stat_haste": "Haste",
     "stat_mastery": "Mastery",
-    "stat_versatility": "Versatility"
+    "stat_versatility": "Versatility",
+    "enchanted": "enchanted",
+    "noEquipment": "Equipment unavailable for this character.",
+    "classTree": "Class tree",
+    "specTree": "Specialization tree",
+    "mplusAll": "Season dungeons",
+    "noKey": "No key yet",
+    "tierTitle": "Mythic+ tier list",
+    "tierIntro": "Most played specializations in the season's best keys, by role. The tier reflects usage, not a power test.",
+    "tierBasis": "Based on the season's {n} best keys, worldwide.",
+    "tierDown": "Raider.io is not answering, the tier list will be back shortly.",
+    "tierPvp": "The PvP tier list comes in a second step.",
+    "tierRole_tank": "Tanks",
+    "tierRole_healer": "Healers",
+    "tierRole_dps": "DPS",
+    "tierShare": "{pct}% of keys",
+    "seeTier": "Tier list"
   },
   "PokemonArena": {
     "builderTeam": "My team from the builder",

@@ -7,7 +7,15 @@ export const WOW_NAV: GameNav = {
   colorClass: "text-game-wow-text",
   tabs: [
     { label: "home", href: "/wow", exact: true, icon: "home" },
-    { label: "meta", href: "/wow/mythique-plus", icon: "meta" },
+    {
+      label: "meta",
+      href: "/wow/mythique-plus",
+      icon: "meta",
+      links: [
+        { href: "/wow/mythique-plus", label: "wowMythic", desc: "wowMythicDesc" },
+        { href: "/wow/mythique-plus/tier-list", label: "wowTier", desc: "wowTierDesc" },
+      ],
+    },
     {
       label: "guides",
       href: "/wow/guides",
