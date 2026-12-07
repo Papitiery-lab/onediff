@@ -8,9 +8,10 @@ import { gameDay, num, pct, type Lang } from "@/i18n/format";
 import { cn } from "@/lib/utils";
 import { seoMetadata } from "@/core/site/seo";
 import { LeagueBadge, RaceMark } from "@/games/sc2/components/marks";
+import { Sc2FavoriteButton, sc2Favorites } from "@/games/sc2/components/favorite-button";
 import { Sc2Sources } from "@/games/sc2/components/sources";
 import { getPlayer, seasonNow } from "@/games/sc2/pulse/client";
-import { isRegion, winRate, type MatchLine, type SeasonTeam } from "@/games/sc2/pulse/model";
+import { isRegion, matchupRecord, winRate, type MatchLine, type SeasonTeam } from "@/games/sc2/pulse/model";
 
 type RegionKey = "EU" | "US" | "KR" | "CN";
 const LINK_LABEL: Record<string, string> = { LIQUIPEDIA: "Liquipedia", TWITCH: "Twitch", YOUTUBE: "YouTube", ALIGULAC: "Aligulac", TWITTER: "X" };
@@ -45,7 +46,12 @@ function SeasonCard({ team, best, t, lang }: { team: SeasonTeam | null; best: nu
         <p className="text-sm font-semibold text-muted-foreground">
           {t("currentSeason")} · {t("seasonN", { n: team.season })}
         </p>
-        <LeagueBadge league={team.league} label={team.league ? t(`leagues.${team.league}`) : ""} />
+        {team.league && (
+          <span className="inline-flex items-center gap-2 text-sm font-semibold">
+            <LeagueBadge league={team.league} label={t(`leagues.${team.league}`)} className="size-12" />
+            {t(`leagues.${team.league}`)}
+          </span>
+        )}
       </div>
       <div className="mt-3 flex flex-wrap items-end gap-x-8 gap-y-3">
         <div>
@@ -118,17 +124,18 @@ function Games({ games, t, lang }: { games: MatchLine[]; t: Awaited<ReturnType<t
 
 async function Profile({ id }: { id: number }) {
   const [t, lang] = await Promise.all([getTranslations("Sc2"), getLocale() as Promise<Lang>]);
-  const p = await getPlayer(id);
+  const [p, fav] = await Promise.all([getPlayer(id), sc2Favorites()]);
   if (p === "missing") notFound();
   if (!p) return <EmptyState>{t("unavailable")}</EmptyState>;
   const now = isRegion(p.region) ? await seasonNow(p.region) : null;
   const current = p.teams.find((s) => s.season === now) ?? null;
   const past = p.teams.filter((s) => s !== current);
   const title = p.pro?.nickname ?? p.name;
+  const versus = matchupRecord(p.matches);
   return (
     <div className="space-y-8">
       <header className="flex flex-wrap items-center gap-4 pt-2">
-        <RaceMark race={p.race} label={p.race ? t(`races.${p.race}`) : ""} className="size-14 rounded-xl text-2xl" />
+        <RaceMark race={p.race} label={p.race ? t(`races.${p.race}`) : ""} className="size-14 rounded-xl" />
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-4xl font-semibold tracking-tight">{title}</h1>
           <p className="text-sm text-muted-foreground">
@@ -142,6 +149,7 @@ async function Profile({ id }: { id: number }) {
               .join(" · ")}
           </p>
         </div>
+        <Sc2FavoriteButton id={id} favorite={fav.ids.has(id)} signedIn={fav.signedIn} retour={`/sc2/joueurs/${id}`} />
         {p.pro && p.pro.links.length > 0 && (
           <ul className="flex flex-wrap gap-2">
             {p.pro.links.map((l) => (
@@ -161,6 +169,27 @@ async function Profile({ id }: { id: number }) {
 
       <SeasonCard team={current} best={p.ratingMax} t={t} lang={lang} />
 
+      {versus.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="text-2xl font-bold tracking-tight">{t("versusRaces")}</h2>
+          <ul className="grid gap-2 sm:grid-cols-3">
+            {versus.map((v) => (
+              <li key={v.race} className="rounded-xl border border-border bg-card px-4 py-3">
+                <div className="flex items-center gap-2">
+                  <RaceMark race={v.race} label={t(`races.${v.race}`)} className="size-6" />
+                  <span className="text-sm font-semibold">{t(`races.${v.race}`)}</span>
+                  <span className={cn("ml-auto font-mono text-lg font-bold tabular-nums", (v.rate ?? 0) >= 50 ? "text-success" : "text-danger")}>{pct(v.rate ?? 0, lang, 0)}</span>
+                </div>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
+                  <div className={cn("h-full rounded-full", (v.rate ?? 0) >= 50 ? "bg-success" : "bg-danger")} style={{ width: `${v.rate ?? 0}%` }} />
+                </div>
+                <p className="mt-1.5 text-xs text-muted-foreground">{t("record", { wins: v.wins, losses: v.losses })}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <section className="space-y-3">
         <h2 className="text-2xl font-bold tracking-tight">{t("lastGames")}</h2>
         <Games games={p.matches} t={t} lang={lang} />
@@ -175,7 +204,7 @@ async function Profile({ id }: { id: number }) {
                 <RaceMark race={s.race} label={s.race ? t(`races.${s.race}`) : ""} className="size-5 text-[10px]" />
                 <span className="text-muted-foreground">{t("seasonN", { n: s.season })}</span>
                 <span className="ml-auto font-mono tabular-nums">{num(s.rating, lang)}</span>
-                <LeagueBadge league={s.league} label={s.league ? t(`leagues.${s.league}`) : ""} className="px-2 text-[10px]" />
+                <LeagueBadge league={s.league} label={s.league ? t(`leagues.${s.league}`) : ""} className="size-7" />
               </li>
             ))}
           </ul>
