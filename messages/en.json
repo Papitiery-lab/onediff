@@ -1,4 +1,86 @@
 {
+  "Aoe4Enc": {
+    "title": "Encyclopedia",
+    "loading": "Loading…",
+    "soon": "Soon",
+    "civsTitle": "Civilizations",
+    "variant": "variant",
+    "toolsTitle": "Tools",
+    "rolesTitle": "Units by role",
+    "unitsLabel": "Units",
+    "unitsText": "Cost, stats and counters.",
+    "buildingsLabel": "Buildings",
+    "buildingsText": "Production and landmarks.",
+    "techLabel": "Technologies",
+    "techText": "Effect, cost and age.",
+    "tool": {
+      "tier": {
+        "label": "Civ tier list",
+        "text": "Win rate by mode, Elo and map."
+      },
+      "builds": {
+        "label": "Builds",
+        "text": "By civ and by strategy."
+      },
+      "patches": {
+        "label": "Patch notes",
+        "text": "Every patch sorted by civ: buffed or nerfed."
+      },
+      "matchups": {
+        "label": "Matchups",
+        "text": "Every civ against every other."
+      },
+      "sim": {
+        "label": "Combat simulator",
+        "text": "Army against army, with the real stats."
+      },
+      "prod": {
+        "label": "Production calculator",
+        "text": "The villagers you need."
+      },
+      "compare": {
+        "label": "Compare",
+        "text": "Two units or two civs side by side."
+      },
+      "maps": {
+        "label": "Maps",
+        "text": "Resources and quirks."
+      }
+    },
+    "source": "Figures: {link} (extracted from the game files, MIT licence), official game names and descriptions in French. Civ keywords: 1DIFF.",
+    "kindunites": "Units",
+    "kindbatiments": "Buildings",
+    "kindtechnologies": "Technologies",
+    "kindOne_unites": "units",
+    "kindOne_batiments": "buildings",
+    "kindOne_technologies": "technologies",
+    "introunites": "One sheet per unit, whatever the civilization, sorted by role.",
+    "introbatiments": "Sorted by function, with the landmarks of each age-up.",
+    "introtechnologies": "Sorted by the building that researches them. Civ-specific technologies are listed apart.",
+    "metaTitle": "{kind} · AoE IV Encyclopedia",
+    "metaTitleHub": "AoE IV Encyclopedia",
+    "civ": "Civilization",
+    "all": "All",
+    "filterByName": "Filter by name",
+    "filterPlaceholder": "Filter by name, in French or English",
+    "filter": "Filter",
+    "forCiv": " for {civ}",
+    "groups": "Groups",
+    "noMatch": "Nothing matches this filter.",
+    "back": "← Encyclopedia",
+    "searchTitle": "Search",
+    "searchMeta": "Search · AoE IV Encyclopedia",
+    "searching": "Searching…",
+    "min2": "Type at least 2 letters.",
+    "nothing": "Nothing in the encyclopedia for “{q}”.",
+    "andMore": "And {n} more: narrow your search.",
+    "lookPlayer": "Looking for a player?",
+    "searchPlayers": "Search “{q}” among players",
+    "searchField": "Search the encyclopedia",
+    "searchPh": "Search a civ, a unit, a building or a tech",
+    "searchPhShort": "Unit, civ, tech…",
+    "searchBtn": "Search"
+  },
   "Aoe4EsportHome": {
     "title": "Esports",
     "predict": "Predictions: vote for the winner and climb the leaderboard",
@@ -2361,15 +2443,35 @@
     },
     "sameCost": "Other {n}-gold champions",
     "sortBy": "Sort",
-    "sort": { "cost": "By cost", "name": "By name", "trait": "By trait" },
+    "sort": {
+      "cost": "By cost",
+      "name": "By name",
+      "trait": "By trait"
+    },
     "allTraits": "All traits",
-    "traitSort": { "name": "By name", "type": "Origins and classes", "size": "By number of champions" },
-    "traitKind": { "origin": "Origins", "class": "Classes", "other": "Other" },
+    "traitSort": {
+      "name": "By name",
+      "type": "Origins and classes",
+      "size": "By number of champions"
+    },
+    "traitKind": {
+      "origin": "Origins",
+      "class": "Classes",
+      "other": "Other"
+    },
     "traitBonus": "Trait bonus",
     "tiers": "Tiers: {list}",
     "traitChampions": "{n} champions",
-    "itemSort": { "name": "Name, A to Z", "nameDesc": "Name, Z to A", "stats": "By stat" },
-    "augmentSort": { "name": "Name, A to Z", "nameDesc": "Name, Z to A", "recent": "Most recent" },
+    "itemSort": {
+      "name": "Name, A to Z",
+      "nameDesc": "Name, Z to A",
+      "stats": "By stat"
+    },
+    "augmentSort": {
+      "name": "Name, A to Z",
+      "nameDesc": "Name, Z to A",
+      "recent": "Most recent"
+    },
     "augmentScope": "Which augments",
     "augmentCurrent": "Set {set}",
     "augmentOlder": "Older sets",

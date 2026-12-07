@@ -1,4 +1,86 @@
 {
+  "Aoe4Enc": {
+    "title": "Encyclopédie",
+    "loading": "Chargement…",
+    "soon": "Bientôt",
+    "civsTitle": "Civilisations",
+    "variant": "variante",
+    "toolsTitle": "Outils",
+    "rolesTitle": "Unités par rôle",
+    "unitsLabel": "Unités",
+    "unitsText": "Coût, stats et contres.",
+    "buildingsLabel": "Bâtiments",
+    "buildingsText": "Production et monuments.",
+    "techLabel": "Technologies",
+    "techText": "Effet, coût et âge.",
+    "tool": {
+      "tier": {
+        "label": "Tier list des civs",
+        "text": "Taux de victoire par mode, Elo et carte."
+      },
+      "builds": {
+        "label": "Builds",
+        "text": "Par civ et par stratégie."
+      },
+      "patches": {
+        "label": "Patch notes",
+        "text": "Chaque patch trié par civ : renforcée ou affaiblie."
+      },
+      "matchups": {
+        "label": "Matchups",
+        "text": "Chaque civ contre chaque autre."
+      },
+      "sim": {
+        "label": "Simulateur de combat",
+        "text": "Armée contre armée, avec les vraies stats."
+      },
+      "prod": {
+        "label": "Calculateur de production",
+        "text": "Les villageois qu'il faut."
+      },
+      "compare": {
+        "label": "Comparer",
+        "text": "Deux unités ou deux civs côte à côte."
+      },
+      "maps": {
+        "label": "Cartes",
+        "text": "Ressources et particularités."
+      }
+    },
+    "source": "Chiffres : {link} (extraits des fichiers du jeu, licence MIT), noms et descriptions officiels du jeu en français. Mots-clés des civs : 1DIFF.",
+    "kindunites": "Unités",
+    "kindbatiments": "Bâtiments",
+    "kindtechnologies": "Technologies",
+    "kindOne_unites": "unités",
+    "kindOne_batiments": "bâtiments",
+    "kindOne_technologies": "technologies",
+    "introunites": "Une seule fiche par unité, quelle que soit la civilisation, rangées par rôle.",
+    "introbatiments": "Rangés par fonction, avec les monuments de chaque passage d'âge.",
+    "introtechnologies": "Rangées par bâtiment de recherche. Les technologies propres à une civ sont à part.",
+    "metaTitle": "{kind} · Encyclopédie AoE IV",
+    "metaTitleHub": "Encyclopédie AoE IV",
+    "civ": "Civilisation",
+    "all": "Toutes",
+    "filterByName": "Filtrer par nom",
+    "filterPlaceholder": "Filtrer par nom, en français ou en anglais",
+    "filter": "Filtrer",
+    "forCiv": " pour {civ}",
+    "groups": "Groupes",
+    "noMatch": "Rien ne correspond à ce filtre.",
+    "back": "← Encyclopédie",
+    "searchTitle": "Recherche",
+    "searchMeta": "Recherche · Encyclopédie AoE IV",
+    "searching": "Recherche…",
+    "min2": "Tape au moins 2 lettres.",
+    "nothing": "Rien dans l'encyclopédie pour « {q} ».",
+    "andMore": "Et {n} autres : précise ta recherche.",
+    "lookPlayer": "Tu cherches un joueur ?",
+    "searchPlayers": "Chercher « {q} » parmi les joueurs",
+    "searchField": "Chercher dans l'encyclopédie",
+    "searchPh": "Chercher une civ, une unité, un bâtiment ou une techno",
+    "searchPhShort": "Unité, civ, techno…",
+    "searchBtn": "Chercher"
+  },
   "Aoe4EsportHome": {
     "title": "E-sport",
     "predict": "Pronostics : vote pour le vainqueur et grimpe au classement",
@@ -2361,15 +2443,35 @@
     },
     "sameCost": "Autres champions à {n} PO",
     "sortBy": "Trier",
-    "sort": { "cost": "Par coût", "name": "Par nom", "trait": "Par trait" },
+    "sort": {
+      "cost": "Par coût",
+      "name": "Par nom",
+      "trait": "Par trait"
+    },
     "allTraits": "Tous les traits",
-    "traitSort": { "name": "Par nom", "type": "Origines et classes", "size": "Par nombre de champions" },
-    "traitKind": { "origin": "Origines", "class": "Classes", "other": "Autres" },
+    "traitSort": {
+      "name": "Par nom",
+      "type": "Origines et classes",
+      "size": "Par nombre de champions"
+    },
+    "traitKind": {
+      "origin": "Origines",
+      "class": "Classes",
+      "other": "Autres"
+    },
     "traitBonus": "Bonus du trait",
     "tiers": "Paliers : {list}",
     "traitChampions": "{n} champions",
-    "itemSort": { "name": "Nom, A à Z", "nameDesc": "Nom, Z à A", "stats": "Par statistique" },
-    "augmentSort": { "name": "Nom, A à Z", "nameDesc": "Nom, Z à A", "recent": "Les plus récents" },
+    "itemSort": {
+      "name": "Nom, A à Z",
+      "nameDesc": "Nom, Z à A",
+      "stats": "Par statistique"
+    },
+    "augmentSort": {
+      "name": "Nom, A à Z",
+      "nameDesc": "Nom, Z à A",
+      "recent": "Les plus récents"
+    },
     "augmentScope": "Quels augments",
     "augmentCurrent": "Set {set}",
     "augmentOlder": "Anciens sets",

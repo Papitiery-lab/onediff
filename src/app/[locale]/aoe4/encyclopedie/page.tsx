@@ -2,6 +2,9 @@ import { Link } from "@/i18n/navigation";
 import { seoPage } from "@/core/site/seo";
 import { localRedirect } from "@/i18n/local-redirect";
 import { Suspense } from "react";
+import { getLocale, getTranslations } from "next-intl/server";
+import type { Lang } from "@/i18n/format";
+import { groupLabel } from "@/games/aoe4/data/role-labels";
 import { getCatalog, getTechnologies, UNIT_ROLES } from "@/games/aoe4/data/encyclopedia";
 import { isKind } from "@/games/aoe4/data/catalog";
 import { orderedCivs } from "@/games/aoe4/data/civ-guide";
@@ -13,55 +16,57 @@ export const generateMetadata = () => seoPage("encyclopedia", "/aoe4/encyclopedi
 
 const PATH = "/aoe4/encyclopedie";
 
-const TOOLS: { label: string; text: string; href?: string }[] = [
-  { label: "Tier list des civs", text: "Taux de victoire par mode, Elo et carte.", href: "/aoe4/civilisations" },
-  { label: "Builds", text: "Par civ et par stratégie.", href: "/aoe4/builds" },
-  { label: "Patch notes", text: "Chaque patch trié par civ : renforcée ou affaiblie.", href: "/aoe4/patchs" },
-  { label: "Matchups", text: "Chaque civ contre chaque autre.", href: "/aoe4/outils/matchups" },
-  { label: "Simulateur de combat", text: "Armée contre armée, avec les vraies stats.", href: "/aoe4/outils/simulateur" },
-  { label: "Calculateur de production", text: "Les villageois qu'il faut.", href: "/aoe4/outils/production" },
-  { label: "Comparer", text: "Deux unités ou deux civs côte à côte." },
-  { label: "Cartes", text: "Ressources et particularités.", href: "/aoe4/outils/cartes" },
+const TOOLS: { key: "tier" | "builds" | "patches" | "matchups" | "sim" | "prod" | "compare" | "maps"; href?: string }[] = [
+  { key: "tier", href: "/aoe4/civilisations" },
+  { key: "builds", href: "/aoe4/builds" },
+  { key: "patches", href: "/aoe4/patchs" },
+  { key: "matchups", href: "/aoe4/outils/matchups" },
+  { key: "sim", href: "/aoe4/outils/simulateur" },
+  { key: "prod", href: "/aoe4/outils/production" },
+  { key: "compare" },
+  { key: "maps", href: "/aoe4/outils/cartes" },
 ];
 
 async function Overview() {
+  const t = await getTranslations("Aoe4Enc");
+  const lang = (await getLocale()) as Lang;
   const [units, buildings, techs] = await Promise.all([getCatalog("unites"), getCatalog("batiments"), getTechnologies()]);
   const tiles = [
-    { kind: "unites", label: "Unités", n: units.length, text: "Coût, stats et contres." },
-    { kind: "batiments", label: "Bâtiments", n: buildings.length, text: "Production et monuments." },
-    { kind: "technologies", label: "Technologies", n: techs.items.length, text: "Effet, coût et âge." },
+    { kind: "unites", label: t("unitsLabel"), n: units.length, text: t("unitsText") },
+    { kind: "batiments", label: t("buildingsLabel"), n: buildings.length, text: t("buildingsText") },
+    { kind: "technologies", label: t("techLabel"), n: techs.items.length, text: t("techText") },
   ];
   const roles = UNIT_ROLES.map((r) => ({ ...r, n: units.filter((u) => u.group === r.id).length })).filter((r) => r.n > 0);
 
   return (
     <>
       <div className="grid gap-4 md:grid-cols-[1.3fr_1fr_1fr]">
-        {tiles.map((t, i) => (
+        {tiles.map((tile, i) => (
           <Link
-            key={t.kind}
-            href={`${PATH}/${t.kind}`}
+            key={tile.kind}
+            href={`${PATH}/${tile.kind}`}
             className={
               i === 0
                 ? "featured-gold group flex flex-col justify-between gap-6 p-5"
                 : "group flex flex-col justify-between gap-6 rounded-xl border border-border bg-card p-5 hover:border-brand/60"
             }
           >
-            <span className="score text-4xl tabular-nums">{t.n}</span>
+            <span className="score text-4xl tabular-nums">{tile.n}</span>
             <span>
-              <span className="block text-lg font-semibold group-hover:underline">{t.label}</span>
-              <span className={i === 0 ? "block text-sm opacity-80" : "block text-sm text-muted-foreground"}>{t.text}</span>
+              <span className="block text-lg font-semibold group-hover:underline">{tile.label}</span>
+              <span className={i === 0 ? "block text-sm opacity-80" : "block text-sm text-muted-foreground"}>{tile.text}</span>
             </span>
           </Link>
         ))}
       </div>
 
       <section className="space-y-3">
-        <h2 className="text-lg">Unités par rôle</h2>
+        <h2 className="text-lg">{t("rolesTitle")}</h2>
         <ul className="grid grid-cols-2 border-t border-l border-border sm:grid-cols-3 lg:grid-cols-5">
           {roles.map((r) => (
             <li key={r.id} className="border-r border-b border-border">
               <Link href={`${PATH}/unites#${r.id}`} className="flex items-baseline justify-between gap-2 px-3 py-3 text-sm hover:bg-muted">
-                <span>{r.label}</span>
+                <span>{groupLabel(r, lang)}</span>
                 <span className="score text-muted-foreground tabular-nums">{r.n}</span>
               </Link>
             </li>
@@ -72,44 +77,46 @@ async function Overview() {
   );
 }
 
-function Civs() {
+async function Civs() {
+  const [t, lang] = await Promise.all([getTranslations("Aoe4Enc"), getLocale() as Promise<Lang>]);
   return (
     <section id="civilisations" className="scroll-mt-24 space-y-3">
-      <h2 className="text-lg">Civilisations</h2>
+      <h2 className="text-lg">{t("civsTitle")}</h2>
       <CivPicker
-        label="Civilisations"
+        label={t("civsTitle")}
         wrap
         choices={orderedCivs().map(({ slug, guide }) => ({
           key: slug,
           slug,
-          label: civLabel(slug),
+          label: civLabel(slug, lang),
           href: `${PATH}/civilisations/${slug}`,
-          note: guide.variantOf ? "variante" : undefined,
+          note: guide.variantOf ? t("variant") : undefined,
         }))}
       />
     </section>
   );
 }
 
-function Tools() {
+async function Tools() {
+  const t = await getTranslations("Aoe4Enc");
   return (
     <section className="space-y-3">
-      <h2 className="text-lg">Outils</h2>
+      <h2 className="text-lg">{t("toolsTitle")}</h2>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {TOOLS.map((t) => (
-          <li key={t.label}>
-            {t.href ? (
-              <Link href={t.href} className="block h-full rounded-xl border border-border bg-card p-3 hover:border-brand/60">
-                <span className="block font-medium">{t.label}</span>
-                <span className="block text-sm text-muted-foreground">{t.text}</span>
+        {TOOLS.map((tool) => (
+          <li key={tool.key}>
+            {tool.href ? (
+              <Link href={tool.href} className="block h-full rounded-xl border border-border bg-card p-3 hover:border-brand/60">
+                <span className="block font-medium">{t(`tool.${tool.key}.label`)}</span>
+                <span className="block text-sm text-muted-foreground">{t(`tool.${tool.key}.text`)}</span>
               </Link>
             ) : (
               <div className="rounded-xl h-full border border-dashed border-border p-3 text-muted-foreground">
                 <span className="flex items-baseline justify-between gap-2">
-                  <span className="font-medium">{t.label}</span>
-                  <span className="font-pixel text-[10px] uppercase">Bientôt</span>
+                  <span className="font-medium">{t(`tool.${tool.key}.label`)}</span>
+                  <span className="font-pixel text-[10px] uppercase">{t("soon")}</span>
                 </span>
-                <span className="block text-sm">{t.text}</span>
+                <span className="block text-sm">{t(`tool.${tool.key}.text`)}</span>
               </div>
             )}
           </li>
@@ -132,27 +139,24 @@ async function LegacyRedirect({ searchParams }: { searchParams: Promise<Record<s
   return null;
 }
 
-export default function EncyclopediaPage({ searchParams }: PageProps<"/[locale]/aoe4/encyclopedie">) {
+export default async function EncyclopediaPage({ searchParams }: PageProps<"/[locale]/aoe4/encyclopedie">) {
+  const t = await getTranslations("Aoe4Enc");
   return (
     <section className="space-y-8">
       <Suspense>
         <LegacyRedirect searchParams={searchParams as Promise<Record<string, string | undefined>>} />
       </Suspense>
       <header className="space-y-3">
-        <h1>Encyclopédie</h1>
+        <h1>{t("title")}</h1>
         <EncyclopediaSearch />
       </header>
-      <Suspense fallback={<p className="animate-pulse text-muted-foreground">Chargement…</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <Overview />
       </Suspense>
       <Civs />
       <Tools />
       <p className="border-t border-border pt-4 text-xs text-muted-foreground">
-        Chiffres :{" "}
-        <a href="https://data.aoe4world.com" className="text-brand-text hover:underline">
-          data.aoe4world.com
-        </a>{" "}
-        (extraits des fichiers du jeu, licence MIT), noms et descriptions officiels du jeu en français. Mots-clés des civs : 1DIFF.
+        {t.rich("source", { link: () => <a href="https://data.aoe4world.com" className="text-brand-text hover:underline">data.aoe4world.com</a> })}
       </p>
     </section>
   );
