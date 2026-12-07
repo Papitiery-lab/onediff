@@ -11,8 +11,10 @@ export type BuilderChampion = {
   traits: string[];
   stats: { hp?: number; mana?: number; initialMana?: number; armor?: number; magicResist?: number; damage?: number; attackSpeed?: number; range?: number } | null;
   ability: string | null;
+  /** English text of the ability, for the simulation. */
+  abilityEn?: string | null;
 };
-export type BuilderTrait = { id: string; name: string; icon: string; tiers: number[]; kind: string };
+export type BuilderTrait = { id: string; name: string; icon: string; tiers: number[]; kind: string; /** English name, desc and tier texts for the simulation. */ key?: string; descEn?: string; levelsEn?: Record<string, string> };
 
 export type ActiveTrait = {
   trait: BuilderTrait;

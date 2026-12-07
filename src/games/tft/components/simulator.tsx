@@ -10,6 +10,7 @@ import type { BuilderItem } from "../builder-data";
 import { autoPlace, COLS, decodeTeam, encodeTeam, MAX_ITEMS, ROWS, toGlobal, toLocal, type PlacedUnit, type Side } from "../board";
 import { useSavedTeams } from "../saved";
 import { FRAME, simulate, sumBonus, toSimUnit, type SimResult, type SimUnit } from "../sim";
+import { applyTraits, type AppliedTrait } from "../rules";
 import { suggestTeams, type BuilderChampion, type BuilderTrait } from "../team";
 
 const MAX_SIDE = 10;
@@ -140,14 +141,23 @@ export function Simulator({
     for (const side of ["a", "b"] as const) teams[side].forEach((unit, index) => out.push({ side, unit, index }));
     return out;
   }, [teams]);
-  const simUnits = useMemo<SimUnit[]>(
-    () =>
-      flat.map(({ side, unit }) => {
+  // Both armies with the bonuses of their traits; `applied` lists the traits of each side and whether they are played.
+  const { simUnits, applied } = useMemo(() => {
+    const out: SimUnit[] = new Array(flat.length);
+    const applied: Record<Side, AppliedTrait[]> = { a: [], b: [] };
+    for (const side of ["a", "b"] as const) {
+      const idx = flat.map((f, i) => (f.side === side ? i : -1)).filter((i) => i >= 0);
+      const army = idx.map((i) => ({ champ: byId.get(flat[i].unit.champ)!, star: flat[i].unit.star, items: flat[i].unit.items.length, row: flat[i].unit.r }));
+      const r = applyTraits(army, traits);
+      applied[side] = r.applied;
+      idx.forEach((i, k) => {
+        const { unit } = flat[i];
         const g = toGlobal(side, unit.r, unit.c);
-        return toSimUnit(byId.get(unit.champ)!, { side, row: g.row, col: g.col, star: unit.star, bonus: sumBonus(unit.items.map((i) => itemById.get(i)?.bonus)) });
-      }),
-    [flat, byId, itemById],
-  );
+        out[i] = toSimUnit(army[k].champ, { side, row: g.row, col: g.col, star: unit.star, bonus: sumBonus(unit.items.map((it) => itemById.get(it)?.bonus)), mods: r.mods[k] });
+      });
+    }
+    return { simUnits: out, applied };
+  }, [flat, byId, itemById, traits]);
 
   const edit = (fn: (cur: Teams) => Teams) => {
     setPlaying(false);
@@ -267,6 +277,7 @@ export function Simulator({
               const hp = frame ? frame.hp[i] : simUnits[i].hp;
               const dead = frame ? hp <= 0 : false;
               const pct = Math.max(0, Math.min(100, (hp / simUnits[i].hp) * 100));
+              const shieldPct = frame ? Math.max(0, Math.min(100, (frame.shield[i] / simUnits[i].hp) * 100)) : 0;
               const isSel = !running && selected?.side === side && selected.index === index;
               return (
                 <button
@@ -294,7 +305,10 @@ export function Simulator({
                   <span className="mt-1 block w-full truncate text-center text-[8px] leading-none text-foreground opacity-70 sm:text-[10px]">{ch.name}</span>
                   {running && (
                     <span className="mt-0.5 block h-1 w-[78%] overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} aria-label={ch.name}>
-                      <span className={cn("block h-full rounded-full transition-[width] duration-200 ease-linear", side === "a" ? "bg-success" : "bg-danger")} style={{ width: `${pct}%` }} />
+                      <span className="relative block h-full w-full">
+                        <span className={cn("absolute inset-y-0 left-0 rounded-full transition-[width] duration-200 ease-linear", side === "a" ? "bg-success" : "bg-danger")} style={{ width: `${pct}%` }} />
+                        <span className="absolute inset-y-0 rounded-full bg-info/80 transition-[width] duration-200 ease-linear" style={{ left: `${pct}%`, width: `${Math.min(shieldPct, 100 - pct)}%` }} />
+                      </span>
                     </span>
                   )}
                 </button>
@@ -335,6 +349,52 @@ export function Simulator({
               {result.winner !== "draw" && <span className="ml-2 text-sm font-normal text-muted-foreground">{t("simSurvivors", { n: result.survivors })} · {t("simTime", { s: result.seconds })}</span>}
             </p>
           )}
+          {done && result && (
+            <section className="space-y-1 overflow-x-auto">
+              <h3 className="text-sm font-semibold">{t("simStatsTitle")}</h3>
+              <table className="w-full min-w-[26rem] text-sm">
+                <thead>
+                  <tr className="text-left text-xs text-muted-foreground">
+                    <th className="py-1 font-normal">{t("simStatUnit")}</th>
+                    <th className="font-normal">{t("simStatDamage")}</th>
+                    <th className="font-normal">{t("simStatTaken")}</th>
+                    <th className="font-normal">{t("simStatHealed")}</th>
+                    <th className="font-normal">{t("simStatShield")}</th>
+                    <th className="font-normal">{t("simStatCasts")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {simUnits.map((u, i) => (
+                    <tr key={i} className="border-t border-border/60">
+                      <td className={cn("py-1", u.side === "a" ? "text-success" : "text-danger")}>{u.name}</td>
+                      <td className="font-mono">{Math.round(result.stats[i].damage)}</td>
+                      <td className="font-mono">{Math.round(result.stats[i].taken)}</td>
+                      <td className="font-mono">{Math.round(result.stats[i].healed)}</td>
+                      <td className="font-mono">{Math.round(result.stats[i].shielded)}</td>
+                      <td className="font-mono">{result.stats[i].casts}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )}
+          {(["a", "b"] as const).map((side) =>
+            applied[side].length > 0 ? (
+              <section key={side} className="space-y-1">
+                <h3 className={cn("text-sm font-semibold", side === "a" ? "text-success" : "text-danger")}>{t("simTraits", { team: side === "a" ? t("simTeamA") : t("simTeamB") })}</h3>
+                <ul className="flex flex-wrap gap-1.5">
+                  {applied[side].map((a) => (
+                    <li key={a.trait.id} title={a.simulated ? t("simTraitSim") : t("simTraitNot")} className={cn("flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs", a.simulated ? "border-info/50 bg-info/10" : "border-border text-muted-foreground")}>
+                      {a.trait.icon && <img src={a.trait.icon} alt="" className="size-4" />}
+                      {a.trait.name} {a.count}
+                      {!a.simulated && <span className="opacity-70">· {t("simTraitNot")}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null,
+          )}
+          <p className="text-xs text-muted-foreground">{t("simModelNote")}</p>
           {running && (
             <div className="space-y-1">
               <h3 className="text-sm font-semibold">{t("simLog")}</h3>
@@ -343,6 +403,11 @@ export function Simulator({
                   <li key={`${e.t}-${e.unit}-${e.kind}-${i}`}>
                     <span className="mr-2 font-mono text-xs">{t("simTime", { s: e.t })}</span>
                     {e.kind === "cast" ? t("simCast", { name: simUnits[e.unit].name, ability: simUnits[e.unit].ability ?? "" }) : t("simDeath", { name: simUnits[e.unit].name })}
+                    {e.kind === "cast" && (
+                      <span className="ml-1 text-xs">
+                        {[e.damage ? t("simFxDamage", { n: Math.round(e.damage), targets: e.targets ?? 1 }) : "", e.shield ? t("simFxShield", { n: Math.round(e.shield) }) : "", e.heal ? t("simFxHeal", { n: Math.round(e.heal) }) : "", e.stun ? t("simFxStun", { s: e.stun }) : ""].filter(Boolean).join(" · ")}
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>

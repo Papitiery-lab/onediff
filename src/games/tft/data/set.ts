@@ -13,10 +13,10 @@ import { hashText } from "./hash";
 export type ChampionDetail = {
   cost: number;
   traits: string[];
-  ability: { name: string; desc: string; variables: { name: string; value: (number | undefined)[] }[] } | null;
+  ability: { name: string; desc: string; /** English text, read by the simulation. */ descEn?: string; variables: { name: string; value: (number | undefined)[] }[] } | null;
   stats: { hp?: number; mana?: number; initialMana?: number; armor?: number; magicResist?: number; damage?: number; attackSpeed?: number; range?: number; critChance?: number } | null;
 };
-export type TraitInfo = { desc: string; tiers: number[]; /** Text of each tier ("2": "+250 health"), when known. */ levels?: Record<string, string>; kind?: string };
+export type TraitInfo = { desc: string; tiers: number[]; /** English name and texts, which the simulation reads its numbers from. */ key?: string; descEn?: string; levelsEn?: Record<string, string>; /** Text of each tier ("2": "+250 health"), when known. */ levels?: Record<string, string>; kind?: string };
 
 type SetFile = {
   set: number | null;
@@ -47,9 +47,9 @@ export function setFile(lang: Lang, set: number | null, names?: NameMap): SetDet
   const ch = (n: string) => names?.champions[n.toLowerCase()] ?? n;
   return {
     champions: Object.fromEntries(
-      (w.champions ?? []).map((c) => [ch(c.name), { cost: c.cost, traits: c.traits.filter(Boolean).map(tr), ability: c.ability ? { ...c.ability, desc: fr(c.ability.desc) } : null, stats: c.stats }]),
+      (w.champions ?? []).map((c) => [ch(c.name), { cost: c.cost, traits: c.traits.filter(Boolean).map(tr), ability: c.ability ? { ...c.ability, desc: fr(c.ability.desc), descEn: c.ability.desc } : null, stats: c.stats }]),
     ),
-    traits: Object.fromEntries((w.traits ?? []).map((t) => [tr(t.name), { desc: fr(t.desc), tiers: t.tiers, levels: t.levels && Object.fromEntries(Object.entries(t.levels).map(([n, v]) => [n, fr(v)])), kind: t.kind }])),
+    traits: Object.fromEntries((w.traits ?? []).map((t) => [tr(t.name), { key: t.name, descEn: t.desc, levelsEn: t.levels, desc: fr(t.desc), tiers: t.tiers, levels: t.levels && Object.fromEntries(Object.entries(t.levels).map(([n, v]) => [n, fr(v)])), kind: t.kind }])),
     source: "wiki",
   };
 }

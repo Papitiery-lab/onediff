@@ -101,3 +101,58 @@ describe("team builder", () => {
     expect(new Set(s[0].ids).size).toBe(4);
   });
 });
+
+import { parseAbility, starValue } from "./ability";
+import { applyTraits, parseStats } from "./rules";
+
+describe("ability text", () => {
+  it("reads damage, shield and stun of a spell", () => {
+    const fx = parseAbility("Gain (10% max HP + 275/325/375% AP) Shield for 4 seconds. Then slam the ground, dealing 120/180/300% AP magic damage to adjacent enemies and Stunning them for 1.5 seconds.", 2);
+    expect(fx.shield?.amount).toMatchObject({ ap: 325, maxHp: 10 });
+    expect(fx.hits[0]).toMatchObject({ type: "magic", adjacent: true });
+    expect(fx.hits[0].amount.ap).toBe(180);
+    expect(fx.stun).toBe(1.5);
+  });
+  it("caps the placeholder 3-star values", () => {
+    expect(starValue("70/105/5000", 3)).toBe(157.5);
+    expect(starValue("28/42/60", 3)).toBe(60);
+  });
+});
+
+describe("trait bonuses", () => {
+  const champ = (id: string, traits: string[]): BuilderChampion => ({ id, name: id, cost: 1, icon: "", traits, stats: null, ability: null });
+  const traits: BuilderTrait[] = [
+    { id: "arc", name: "Arcanist", icon: "", tiers: [2, 4, 6], kind: "", key: "Arcanist", levelsEn: { "2": "12% AP, 25% AP to Arcanists" } },
+    { id: "odd", name: "Odd", icon: "", tiers: [1], kind: "", key: "Unknown", levelsEn: { "1": "whatever" } },
+  ];
+  it("gives members more than the rest of the team", () => {
+    const r = applyTraits([{ champ: champ("a", ["Arcanist"]), star: 1, items: 0, row: 0 }, { champ: champ("b", ["Arcanist"]), star: 1, items: 0, row: 0 }, { champ: champ("c", []), star: 1, items: 0, row: 1 }], traits);
+    expect(r.mods.map((m) => m.ap)).toEqual([25, 25, 12]);
+    expect(r.applied[0].simulated).toBe(true);
+  });
+  it("flags unknown traits as not simulated", () => {
+    const r = applyTraits([{ champ: champ("a", ["Odd"]), star: 1, items: 0, row: 0 }], traits);
+    expect(r.applied[0].simulated).toBe(false);
+  });
+  it("reads plain stats", () => {
+    expect(parseStats("150 Shield; 6% Damage Amp")).toMatchObject({ shield: 150, dmgAmp: 6 });
+    expect(parseStats("22 ArmorMR")).toMatchObject({ armor: 22, mr: 22 });
+  });
+});
+
+describe("spells in the fight", () => {
+  it("a shield and a stun change the outcome", () => {
+    const fx = parseAbility("Gain 300% AP Shield for 4 seconds. Slam the target, dealing 100% AP magic damage and Stunning them for 2 seconds.", 1);
+    const caster = a({ hp: 600, ad: 30, mana: 10, startMana: 10, fx, ap: 0, range: 1 });
+    const r = simulate([caster, b({ hp: 600, ad: 40 })]);
+    const cast = r.events.find((e) => e.kind === "cast");
+    expect(cast?.shield).toBe(300);
+    expect(cast?.stun).toBe(2);
+    expect(r.stats[0].shielded).toBe(300 * r.stats[0].casts);
+  });
+  it("durability and damage amp scale damage", () => {
+    const plain = simulate([a({ hp: 5000, ad: 100 }), b({ hp: 5000, ad: 1 })]).stats[0].damage;
+    const amped = simulate([a({ hp: 5000, ad: 100, dmgAmp: 50 }), b({ hp: 5000, ad: 1 })]).stats[0].damage;
+    expect(amped).toBeGreaterThan(plain * 1.3);
+  });
+});
