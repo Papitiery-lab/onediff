@@ -88,5 +88,11 @@ export function ExtLink({ href, title, hint }: { href: string; title: string; hi
 
 export async function WowSources() {
   const t = await getTranslations("Wow");
-  return <PageSources>{t("sourceRaiderio")}</PageSources>;
+  return (
+    <PageSources>
+      {t("sourceRaiderio")}
+      <br />
+      {t("sourceBlizzard")}
+    </PageSources>
+  );
 }

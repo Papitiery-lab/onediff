@@ -14,6 +14,7 @@ export const WOW_NAV: GameNav = {
       icon: "guides",
       links: [
         { href: "/wow/guides", label: "wowPve", desc: "wowPveDesc" },
+        { href: "/wow/guides/butin", label: "wowLoot", desc: "wowLootDesc" },
         { href: "/wow/guides/pvp", label: "wowPvp", desc: "wowPvpDesc" },
       ],
     },

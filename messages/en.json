@@ -316,7 +316,9 @@
     "wowPve": "PvE",
     "wowPveDesc": "Mythic+, raids, items to chase",
     "wowPvp": "PvP",
-    "wowPvpDesc": "Arenas and battlegrounds"
+    "wowPvpDesc": "Arenas and battlegrounds",
+    "wowLoot": "Loot",
+    "wowLootDesc": "Which boss drops which item"
   },
   "Lol": {
     "loading": "Loading…",
@@ -2518,6 +2520,15 @@
     "linkMurlok": "Murlok.io",
     "linkMurlokHint": "Builds, talents and gear by spec",
     "site_skillcapped": "Skill-Capped WoW PvP",
-    "site_skillcapped_hint": "PvP videos and guides"
+    "site_skillcapped_hint": "PvP videos and guides",
+    "lootTitle": "Dungeon and raid loot",
+    "lootIntro": "Which boss drops which item, for the current expansion. Click an item to see it on Wowhead.",
+    "lootNoKey": "The Blizzard key is not configured: loot is unavailable.",
+    "lootDown": "Loot is unavailable right now. Try again in a few minutes.",
+    "lootNone": "Nothing to show.",
+    "raidsTitle": "Raids",
+    "dungeonsTitle": "Dungeons",
+    "lootBack": "All dungeons and raids",
+    "sourceBlizzard": "Loot: Blizzard game data (dungeon journal), refreshed every patch."
   }
 }

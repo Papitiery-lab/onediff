@@ -316,7 +316,9 @@
     "wowPve": "PvE",
     "wowPveDesc": "Mythic+, raids, objets à aller chercher",
     "wowPvp": "PvP",
-    "wowPvpDesc": "Arènes et champs de bataille"
+    "wowPvpDesc": "Arènes et champs de bataille",
+    "wowLoot": "Butin",
+    "wowLootDesc": "Quel boss lâche quel objet"
   },
   "Lol": {
     "loading": "Chargement…",
@@ -2518,6 +2520,15 @@
     "linkMurlok": "Murlok.io",
     "linkMurlokHint": "Builds, talents et équipement par spé",
     "site_skillcapped": "Skill-Capped WoW PvP",
-    "site_skillcapped_hint": "Vidéos et guides PvP"
+    "site_skillcapped_hint": "Vidéos et guides PvP",
+    "lootTitle": "Butin des donjons et raids",
+    "lootIntro": "Quel boss lâche quel objet, pour l'extension en cours. Clique un objet pour le voir sur Wowhead.",
+    "lootNoKey": "La clé Blizzard n'est pas configurée : le butin est indisponible.",
+    "lootDown": "Le butin est indisponible pour le moment. Réessaie dans quelques minutes.",
+    "lootNone": "Rien à afficher.",
+    "raidsTitle": "Raids",
+    "dungeonsTitle": "Donjons",
+    "lootBack": "Tous les donjons et raids",
+    "sourceBlizzard": "Butin : données de jeu Blizzard (journal des donjons), mises à jour à chaque patch."
   }
 }
