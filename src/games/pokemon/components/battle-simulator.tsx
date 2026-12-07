@@ -100,7 +100,7 @@ function SideEditor({ side, set, label, accent }: { side: Side; set: (patch: Par
           {STATS.map((k) => {
             const c = toCombatant(side)!;
             return (
-              <li key={k} className="grid grid-cols-[3.2rem_1fr_1.6rem_2.4rem] items-center gap-2 text-sm">
+              <li key={k} className="grid grid-cols-[4.2rem_1fr_1.6rem_2.4rem] items-center gap-2 text-sm whitespace-nowrap">
                 <span className="text-muted-foreground">{t(`stat.${k}`)}</span>
                 <input type="range" min={0} max={MAX_PER_STAT} value={side.points[k]} onChange={(e) => setPoints(k, Number(e.target.value))} aria-label={t(`stat.${k}`)} className="accent-[var(--color-brand)]" />
                 <span className="text-right font-mono text-xs tabular-nums">{side.points[k]}</span>

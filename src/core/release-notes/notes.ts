@@ -99,6 +99,9 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("Nouveau module : Pokédex, attaques, objets, tournois (Limitless), équipes de référence avec codes de location, constructeur d'équipe avec import / export Showdown et résultats de combats.", "New module: Pokédex, moves, items, tournaments (Limitless), reference teams with rental codes, a team builder with Showdown import / export and battle results."),
           b("Simulateur de combat, badges de type colorés, historique de combats et images de secours.", "Battle simulator, colored type badges, battle history and fallback images."),
+          b("Images corrigées : les Pokémon et objets sans image (nouvelles Méga, équipes de référence) retrouvent maintenant une image de secours au lieu d'une case cassée.", "Fixed images: Pokémon and items with a missing picture (new Megas, reference teams) now fall back to another picture instead of a broken box."),
+          b("Tier list du moment (S à D) construite sur la méta du classé, avec une entrée dans le menu Méta.", "Current tier list (S to D) built from the ranked meta, with an entry in the Meta menu."),
+          b("Plus de vidéos : de nouveaux créateurs Pokémon s'ajoutent à la page Vidéos.", "More videos: new Pokémon creators join the Videos page."),
           b("Combat d'équipe contre 1DIFF, menu Méta, filtre sur deux types et pronostics sur les tournois.", "Team battles against 1DIFF, a Meta menu, a two-type filter and predictions on tournaments."),
         ],
       },

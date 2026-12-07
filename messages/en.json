@@ -347,7 +347,8 @@
     "wowPvp": "PvP",
     "wowPvpDesc": "Arenas and battlegrounds",
     "wowLoot": "Loot",
-    "wowLootDesc": "Which boss drops which item"
+    "wowLootDesc": "Which boss drops which item",
+    "pkmTierListDesc": "Pokémon by level of presence"
   },
   "Lol": {
     "loading": "Loading…",
@@ -2106,7 +2107,10 @@
     "metaTitle": "Current meta",
     "metaIntro": "The most played Pokémon in ranked, with their most common ability, item and moves.",
     "arenaTitle": "Team battle",
-    "arenaIntro": "Play your team against a reference team, turn by turn, with Pokémon Champions' real rules. Great to test a team or practise before a tournament."
+    "arenaIntro": "Play your team against a reference team, turn by turn, with Pokémon Champions' real rules. Great to test a team or practise before a tournament.",
+    "tierTitle": "Current tier list",
+    "tierIntro": "Pokémon ranked by ranked-ladder presence: the more they are played, the higher they go.",
+    "tierHow": "Built from the {month} meta (share of teams bringing the Pokémon), no personal opinion. S from 20%, A from 10%, B from 5%, C from 2.5%, D from 1%."
   },
   "PokemonBuilder": {
     "stat": {
