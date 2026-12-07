@@ -2410,5 +2410,9 @@
     "proTierList": "Pro tier list",
     "patchTitle": "Patch {patch}",
     "patchCount": "{champions, plural, one {# champion changed} other {# champions changed}} · {items, plural, one {# item changed} other {# items changed}}"
+  },
+  "AccountsSummary": {
+    "title": "My accounts",
+    "soonLevel": "Level coming soon"
   }
 }

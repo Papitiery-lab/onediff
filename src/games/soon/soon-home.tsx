@@ -1,4 +1,5 @@
 import { ScrollRow } from "@/components/common/scroll-row";
+import { GameTile } from "@/components/common/game-tile";
 import { HeroBackdrop } from "@/components/common/hero-backdrop";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -15,17 +16,19 @@ const ICON: Record<SoonSection, LucideIcon> = {
 };
 
 /** The tab each section will open, as on AoE IV and LoL (keys of the "Nav" messages). */
-const TAB: Record<SoonSection, "meta" | "guides" | "me" | "esport" | "videos"> = {
+const TAB: Record<SoonSection, "meta" | "learn" | "myProfile" | "competition"> = {
   tierList: "meta",
-  guides: "guides",
-  players: "me",
-  esport: "esport",
-  videos: "videos",
+  guides: "learn",
+  players: "myProfile",
+  esport: "competition",
+  videos: "learn",
 };
 
 /** The game's colour as text: the deep shade by day, the bright one by night (contrast on both backgrounds). */
 const INK = "text-(--ink-day) dark:text-(--ink-night)";
 const ink = (g: SoonGame) => ({ "--ink-day": g.rail, "--ink-night": g.glow }) as React.CSSProperties;
+
+const TAB_ORDER = ["myProfile", "meta", "learn", "competition"] as const;
 
 /** The planned tabs, in the same place as a game's real tabs: only the home is open for now. */
 async function PlannedTabs({ game }: { game: SoonGame }) {
@@ -34,15 +37,17 @@ async function PlannedTabs({ game }: { game: SoonGame }) {
   return (
     <div className="-mt-10 mb-8 mx-[calc(50%-50vw)] border-b border-border/60">
       <ScrollRow aria-label={game.name} className="mx-auto flex max-w-5xl items-center gap-1 overflow-x-auto px-4 text-sm whitespace-nowrap [scrollbar-width:none]">
-        <span className={cn("mr-3 shrink-0 py-3 font-semibold", INK)} style={ink(game)}>
+        <span className={cn("mr-3 flex shrink-0 items-center gap-2 py-2 font-semibold", INK)} style={ink(game)}>
+          <GameTile game={game.id} soon className="size-7 rounded-lg" />
           {game.short}
         </span>
         <span aria-current="page" className="-mb-px shrink-0 rounded-t-lg border-b-2 border-info bg-info/15 px-3.5 py-3 font-semibold">
           {t("home")}
         </span>
-        {game.sections.map((sec) => (
-          <span key={sec} title={s("tabSoon")} className="-mb-px shrink-0 border-b-2 border-transparent px-3.5 py-3 text-muted-foreground/75">
-            {t(TAB[sec])}
+        {/* The same words and order as a game's real tabs; videos and guides are both under "Apprendre". */}
+        {TAB_ORDER.filter((tab) => game.sections.some((sec) => TAB[sec] === tab)).map((tab) => (
+          <span key={tab} title={s("tabSoon")} className="-mb-px shrink-0 border-b-2 border-transparent px-3.5 py-3 text-muted-foreground/75">
+            {t(tab)}
           </span>
         ))}
       </ScrollRow>

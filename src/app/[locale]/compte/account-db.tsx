@@ -120,10 +120,10 @@ function Platforms({ identities, mine, linked: accounts }: { identities: Identit
         const dot = <span aria-hidden className="size-2.5 rounded-full" style={{ background: p.color }} />;
         const linked =
           p.id === "steam" ? identities.some((i) => i.provider === "steam") : mine.some((g) => g.platform === p.id) || accounts.some((x) => x.platform === p.id);
-        const bnet = p.id === "battlenet" ? accounts.find((x) => x.platform === "battlenet") : undefined;
-        if (bnet) {
-          return (
-            <li key={p.id} className={`${pill} border-info/40 bg-info-surface`}>
+        const bnets = p.id === "battlenet" ? accounts.filter((x) => x.platform === "battlenet") : [];
+        if (bnets.length) {
+          return [...bnets.map((bnet) => (
+            <li key={`${p.id}-${bnet.externalId}`} className={`${pill} border-info/40 bg-info-surface`}>
               {dot} {bnet.label}
               <span className="inline-flex items-center gap-1 text-xs text-success">
                 <Check className="size-3.5" /> {t("platformLinked")}
@@ -133,7 +133,14 @@ function Platforms({ identities, mine, linked: accounts }: { identities: Identit
                 <button className="text-xs text-muted-foreground underline underline-offset-2 hover:text-danger">{t("unlink")}</button>
               </form>
             </li>
-          );
+          )),
+          <li key="battlenet-add">
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- route handler that redirects to the provider */}
+            <a href="/connexion/battlenet" className={`${pill} border-info/40 bg-info-surface text-info-text hover:border-info`}>
+              <Plus className="size-3.5" /> {p.name}
+            </a>
+          </li>,
+          ];
         }
         if (p.status === "soon") {
           return (
