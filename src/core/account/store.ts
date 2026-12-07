@@ -229,3 +229,34 @@ export async function wowCharacters(db: Db, userId: string): Promise<WowCharacte
     [userId],
   );
 }
+
+export type WowFavorite = { href: string; label: string; sub: string };
+const MAX_FAVS = 50;
+
+/** Cleans a list coming from the browser: WoW pages only, bounded text, no duplicates, newest first as sent. */
+export function cleanWowFavorites(list: unknown): WowFavorite[] {
+  if (!Array.isArray(list)) return [];
+  const seen = new Set<string>();
+  const out: WowFavorite[] = [];
+  for (const x of list as Partial<WowFavorite>[]) {
+    if (!x || typeof x.href !== "string" || typeof x.label !== "string") continue;
+    if (!/^\/wow\/(forever\/)?(personnage|guilde)\/[^\s?#]*$/.test(x.href) || x.href.length > 200 || seen.has(x.href)) continue;
+    seen.add(x.href);
+    out.push({ href: x.href, label: x.label.slice(0, 60), sub: typeof x.sub === "string" ? x.sub.slice(0, 60) : "" });
+  }
+  return out.slice(0, MAX_FAVS);
+}
+
+export async function wowFavorites(db: Db, userId: string): Promise<WowFavorite[]> {
+  return db.query<WowFavorite>(`SELECT href, label, sub FROM wow_favorites WHERE user_id = $1 ORDER BY position`, [userId]);
+}
+
+/** Replaces the favourites of a user with the list the browser holds (already merged with the stored one). */
+export async function saveWowFavorites(db: Db, userId: string, list: unknown): Promise<WowFavorite[]> {
+  const clean = cleanWowFavorites(list);
+  await db.query(`DELETE FROM wow_favorites WHERE user_id = $1`, [userId]);
+  for (const [i, f] of clean.entries()) {
+    await db.query(`INSERT INTO wow_favorites (user_id, href, label, sub, position) VALUES ($1, $2, $3, $4, $5)`, [userId, f.href, f.label, f.sub, i]);
+  }
+  return clean;
+}

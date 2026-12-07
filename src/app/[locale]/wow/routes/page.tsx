@@ -5,13 +5,11 @@ import { ExternalLink } from "lucide-react";
 import { EmptyState } from "@/components/common/empty-state";
 import { getSeason } from "@/games/wow/raiderio";
 import { WowSources } from "@/games/wow/components/wow-parts";
+import { routesFor } from "@/games/wow/routes";
 
 export async function generateMetadata() {
   return { title: (await getTranslations("Wow"))("routesTitle") };
 }
-
-/** Public keys of Keystone.guru routes we show with its official embed, by dungeon short name. Filled with the routes Keystone.guru recommends. */
-const ROUTES: Record<string, string[]> = {};
 
 async function List() {
   const [t, season] = await Promise.all([getTranslations("Wow"), getSeason()]);
@@ -25,10 +23,10 @@ async function List() {
             <h2 className="min-w-0 flex-1 truncate text-lg font-semibold">{d.name}</h2>
             <span className="score text-sm text-muted-foreground">{d.timerMs ? `${Math.round(d.timerMs / 60000)} min` : ""}</span>
           </div>
-          {(ROUTES[d.short] ?? []).map((key) => (
+          {routesFor(d.name).map((key) => (
             <iframe key={key} src={`https://keystone.guru/route/${key}/embed`} title={d.name} loading="lazy" className="mt-3 h-[420px] w-full rounded-lg border border-border" />
           ))}
-          {(ROUTES[d.short] ?? []).length === 0 && <p className="mt-3 text-sm text-muted-foreground">{t("routesSoon")}</p>}
+          {routesFor(d.name).length === 0 && <p className="mt-3 text-sm text-muted-foreground">{t("routesSoon")}</p>}
         </li>
       ))}
     </ul>

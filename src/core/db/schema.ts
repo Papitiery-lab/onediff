@@ -55,6 +55,14 @@ export const SCHEMA = [
     updated_at timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (user_id, region, realm_slug, name)
   )`,
+  `CREATE TABLE IF NOT EXISTS wow_favorites (
+    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    href text NOT NULL,
+    label text NOT NULL,
+    sub text NOT NULL DEFAULT '',
+    position integer NOT NULL DEFAULT 0,
+    PRIMARY KEY (user_id, href)
+  )`,
   `CREATE TABLE IF NOT EXISTS sessions (
     token_hash text PRIMARY KEY,
     user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,

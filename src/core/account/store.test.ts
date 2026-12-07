@@ -19,6 +19,8 @@ import {
   userForSession,
   saveWowCharacters,
   wowCharacters,
+  saveWowFavorites,
+  wowFavorites,
 } from "./store";
 
 let db: Db;
@@ -152,5 +154,14 @@ describe("wow characters", () => {
     await saveWowCharacters(db, uid, [c("Livarila"), c("Autre"), c("Usonly", "us")]);
     await saveWowCharacters(db, uid, [c("Livarila")]);
     expect((await wowCharacters(db, uid)).map((x) => x.name).sort()).toEqual(["Livarila", "Usonly"]);
+  });
+
+  it("keeps WoW favourites in order and refuses anything but WoW sheets", async () => {
+    const uid = await signInWith(db, steam("1"), null);
+    const f = (href: string) => ({ href, label: "x", sub: "" });
+    await saveWowFavorites(db, uid, [f("/wow/personnage/eu/stormscale/Livarila"), f("/evil"), f("/wow/guilde/eu/x/y"), f("/wow/guilde/eu/x/y")]);
+    expect((await wowFavorites(db, uid)).map((x) => x.href)).toEqual(["/wow/personnage/eu/stormscale/Livarila", "/wow/guilde/eu/x/y"]);
+    await saveWowFavorites(db, uid, [f("/wow/guilde/eu/x/y")]);
+    expect(await wowFavorites(db, uid)).toHaveLength(1);
   });
 });

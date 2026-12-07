@@ -27,6 +27,7 @@ export const WOW_NAV: GameNav = {
         { href: "/wow/guides", label: "wowPve", desc: "wowPveDesc" },
         { href: "/wow/guides/builds", label: "wowBuilds", desc: "wowBuildsDesc" },
         { href: "/wow/guides/butin", label: "wowLoot", desc: "wowLootDesc" },
+        { href: "/wow/talents", label: "wowTalents", desc: "wowTalentsDesc" },
         { href: "/wow/guides/pvp", label: "wowPvp", desc: "wowPvpDesc" },
       ],
     },

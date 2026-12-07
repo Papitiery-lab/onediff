@@ -1048,7 +1048,9 @@
     "wowForeverHome": "Accueil",
     "wowForeverSoon": "Bientôt",
     "wowForeverSoonDesc": "Cette partie arrive",
-    "wowMeDesc": "Chercher un personnage"
+    "wowMeDesc": "Chercher un personnage",
+    "wowTalents": "Talents",
+    "wowTalentsDesc": "Comparer deux profils et simuler un arbre"
   },
   "Lol": {
     "loading": "Chargement…",
@@ -3654,7 +3656,29 @@
     "matches": "Matchs",
     "videosTitle": "Vidéos WoW",
     "seeVideos": "Toutes les vidéos",
-    "views": "{n} vues"
+    "views": "{n} vues",
+    "bossAbilities": "Capacités et mécaniques ({n})",
+    "dungeonRoutes": "Routes",
+    "realm": "Royaume",
+    "character": "Personnage",
+    "talentsPageTitle": "Talents : comparer et simuler",
+    "talentsPageIntro": "Compare les talents de deux joueurs de la même spécialisation, puis essaie tes propres choix sur l'arbre.",
+    "talentsProfileA": "Profil A",
+    "talentsProfileB": "Profil B",
+    "talentsGo": "Comparer",
+    "talentsHint": "Indique un personnage, ou deux pour les comparer. Retail uniquement.",
+    "talentsCompare": "Talents {spec} côte à côte",
+    "talentsCommon": "{n} talents en commun",
+    "talentsOnly": "Seulement {name}",
+    "talentsNothing": "Rien de plus.",
+    "talentsDifferentSpec": "Spécialisations différentes ({a} et {b}) : chaque arbre est montré séparément.",
+    "talentsMissing": "Talents introuvables pour {names}. Le personnage doit exister et avoir un profil public.",
+    "simTitle": "Simulateur {spec}",
+    "simReset": "Tout effacer",
+    "simPoints": "Points",
+    "simShare": "Copier le lien",
+    "simCopied": "Lien copié",
+    "simHint": "Touche un nœud pour l'allumer ou l'éteindre. Les règles de points du jeu ne sont pas imposées."
   },
   "PokemonArena": {
     "builderTeam": "Mon équipe du constructeur",

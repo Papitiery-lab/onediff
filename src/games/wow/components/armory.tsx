@@ -11,7 +11,7 @@ const STAT_ICON: Record<string, LucideIcon> = { main: Sword, stamina: Heart, cri
 
 type Tr = Awaited<ReturnType<typeof getTranslations<"Wow">>>;
 
-function CompactSlot({ item, t }: { item: ArmoryItem; t: Tr }) {
+function CompactSlot({ item }: { item: ArmoryItem }) {
   const color = QUALITY_COLOR[item.quality];
   return (
     <Link href={`/wow/guides/butin/objet/${item.id}`} className="flex h-full items-center gap-2 rounded-lg border border-border bg-background/50 p-1.5 transition hover:border-brand">
@@ -59,7 +59,7 @@ export async function ArmorySection({ armory, name, subtitle, ilvl }: { armory: 
       <ul className="grid grid-cols-2 gap-1.5 md:hidden">
         {bySlot([...LEFT, ...RIGHT, ...BOTTOM]).map((i) => (
           <li key={i.slotType}>
-            <CompactSlot item={i} t={t} />
+            <CompactSlot item={i} />
           </li>
         ))}
       </ul>
@@ -124,7 +124,15 @@ function indexOf(values: number[]) {
   return new Map(sorted.map((v, i) => [v, i]));
 }
 
-function Tree({ title, nodes, selected }: { title: string; nodes: TalentNode[]; selected: Set<number> }) {
+export type Tone = "off" | "on" | "a" | "b";
+const TONE: Record<Tone, string> = {
+  off: "border-border bg-muted/40 text-transparent",
+  on: "border-brand bg-brand/80 text-black shadow-[0_0_8px] shadow-brand/60",
+  a: "border-info bg-info/80 text-black shadow-[0_0_8px] shadow-info/60",
+  b: "border-danger bg-danger/80 text-black shadow-[0_0_8px] shadow-danger/60",
+};
+
+export function Tree({ title, nodes, selected, tone }: { title: string; nodes: TalentNode[]; selected: Set<number>; tone?: (n: TalentNode) => Tone }) {
   if (nodes.length === 0) return null;
   const rows = indexOf(nodes.map((n) => n.row));
   const cols = indexOf(nodes.map((n) => n.col));
@@ -136,14 +144,15 @@ function Tree({ title, nodes, selected }: { title: string; nodes: TalentNode[]; 
       <div className="relative mx-auto w-full max-w-[560px]" style={{ aspectRatio: `${cols.size} / ${rows.size}` }}>
         {nodes.map((n) => {
           const on = n.talentIds.some((id) => selected.has(id));
+          const tn: Tone = tone ? tone(n) : on ? "on" : "off";
           return (
             <span
               key={n.id}
               title={n.names.join(" / ")}
-              className={`absolute flex items-center justify-center border text-[10px] font-bold ${n.choice ? "rotate-45 rounded-md" : "rounded-full"} ${on ? "border-brand bg-brand/80 text-black shadow-[0_0_8px] shadow-brand/60" : "border-border bg-muted/40 text-transparent"}`}
+              className={`absolute flex items-center justify-center border text-[10px] font-bold ${n.choice ? "rotate-45 rounded-md" : "rounded-full"} ${TONE[tn]}`}
               style={{ left: `${cols.get(n.col)! * w + w * 0.1}%`, top: `${(rows.get(n.row)! / rows.size) * 100 + (w * cols.size) / rows.size * 0.1}%`, width: `${w * 0.8}%`, aspectRatio: "1 / 1" }}
             >
-              <span className={n.choice ? "-rotate-45" : ""}>{on && n.max > 1 ? n.max : ""}</span>
+              <span className={n.choice ? "-rotate-45" : ""}>{tn !== "off" && n.max > 1 ? n.max : ""}</span>
             </span>
           );
         })}
