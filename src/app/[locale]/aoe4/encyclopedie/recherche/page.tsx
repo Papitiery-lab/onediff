@@ -1,5 +1,5 @@
 import { Link } from "@/i18n/navigation";
-import { redirect } from "next/navigation";
+import { localRedirect } from "@/i18n/local-redirect";
 import { Suspense } from "react";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { CIV_GUIDE } from "@/games/aoe4/data/civ-guide";
@@ -38,7 +38,7 @@ async function Results({ searchParams }: { searchParams: Promise<{ q?: string }>
     { label: "Technologies", hits: toHits("technologies", rank(techs.items, q)) },
   ].filter((g) => g.hits.length);
   const total = groups.reduce((s, g) => s + g.hits.length, 0);
-  if (total === 1) redirect(groups[0].hits[0].href);
+  if (total === 1) await localRedirect(groups[0].hits[0].href);
 
   return (
     <>

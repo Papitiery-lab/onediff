@@ -4,7 +4,7 @@ import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { seoMetadata } from "@/core/site/seo";
 import type { Lang } from "@/i18n/format";
 import { foldText } from "@/lib/fuzzy";
-import { isType, MOVES } from "@/games/pokemon/dex";
+import { descText, isType, MOVES } from "@/games/pokemon/dex";
 import { TypeBadgeView } from "@/games/pokemon/components/marks";
 import { TypeFilter } from "@/games/pokemon/components/type-filter";
 import { PokemonSources } from "@/games/pokemon/components/sources";
@@ -72,7 +72,7 @@ async function Body({ searchParams }: { searchParams: PageProps<"/[locale]/pokem
                   <td className="px-3 py-2 whitespace-nowrap text-muted-foreground">{t(`cat.${m.cat}`)}</td>
                   <td className="px-3 py-2 text-right font-mono tabular-nums">{m.bp || "–"}</td>
                   <td className="px-3 py-2 text-right font-mono tabular-nums">{m.acc || "–"}</td>
-                  <td className="px-3 py-2 text-muted-foreground">{m.desc}</td>
+                  <td className="px-3 py-2 text-muted-foreground">{descText(m, lang)}</td>
                 </tr>
               ))}
             </tbody>

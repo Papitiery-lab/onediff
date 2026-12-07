@@ -1,4 +1,21 @@
 {
+  "Aoe4EsportHome": {
+    "title": "E-sport",
+    "predict": "Pronostics : vote pour le vainqueur et grimpe au classement",
+    "loading": "Chargement des tournois…",
+    "down": "Liquipedia ne répond pas pour l'instant. Réessaie dans quelques minutes, ou consulte <link>leur page des tournois</link>.",
+    "ongoing": "En cours",
+    "noOngoing": "Aucun tournoi en cours.",
+    "upcoming": "À venir",
+    "noUpcoming": "Aucun tournoi annoncé.",
+    "winners": "Derniers vainqueurs",
+    "noResults": "Aucun résultat récent.",
+    "updated": "Mis à jour le {date}.",
+    "beats": "bat",
+    "players": "{n} joueurs",
+    "tierLabel": "Niveau {tier}",
+    "sources": "Tournois : Liquipedia, page « Age of Empires IV/Tournaments », mise à jour toutes les quelques heures."
+  },
   "Metadata": {
     "description": "Profils, analyse de parties, patch notes, tier lists et e-sport. Sans pub."
   },
@@ -440,7 +457,8 @@
     "empty": "Rien trouvé pour « {query} ».",
     "mine": "Mon compte",
     "favorite": "Favori",
-    "goTo": "Aller à"
+    "goTo": "Aller à",
+    "searching": "Recherche…"
   },
   "Aoe4Home": {
     "lastGames": "Tes 4 dernières parties",

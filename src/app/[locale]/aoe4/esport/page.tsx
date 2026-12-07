@@ -1,32 +1,19 @@
 import { Suspense } from "react";
+import { getLocale, getTranslations } from "next-intl/server";
+import type { Lang } from "@/i18n/format";
 import { seoPage } from "@/core/site/seo";
 import { Link } from "@/i18n/navigation";
 import { ChevronRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { PageSources } from "@/components/common/page-sources";
-import { tournamentHref } from "@/esport/components/format";
+import { dateRange, tournamentHref } from "@/esport/components/format";
 import { aoe4Tournaments } from "@/esport/liquipedia/client";
 import { wikiPage } from "@/esport/liquipedia/player";
 import { tierRank, type Tournament } from "@/esport/liquipedia/tournaments";
 
 export const generateMetadata = () => seoPage("esport", "/aoe4/esport");
 
-const MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
-const parts = (d: string) => {
-  const [y, m, day] = d.split("-").map(Number);
-  return { y, m: MONTHS[m - 1], d: day };
-};
-
-/** "10–20 déc. 2026", "16 nov. – 14 déc. 2026", "25 sept. 2025 – 31 déc. 2026". */
-function frDates(t: Tournament): string {
-  if (!t.start || !t.end) return t.dates;
-  const a = parts(t.start);
-  const b = parts(t.end);
-  if (t.start === t.end) return `${a.d} ${a.m} ${a.y}`;
-  if (a.y !== b.y) return `${a.d} ${a.m} ${a.y} – ${b.d} ${b.m} ${b.y}`;
-  if (a.m !== b.m) return `${a.d} ${a.m} – ${b.d} ${b.m} ${b.y}`;
-  return `${a.d}–${b.d} ${b.m} ${b.y}`;
-}
+type T = (key: "tierLabel" | "beats" | "players", values?: Record<string, string | number>) => string;
 
 const TIER_STYLE: Record<string, string> = {
   "S-Tier": "border-mustard bg-mustard/15",
@@ -40,12 +27,12 @@ function tierLetter(tier: string): string {
   return m ? m[1] : tier.slice(0, 1).toUpperCase();
 }
 
-function Tier({ tier }: { tier: string }) {
+function Tier({ tier, t }: { tier: string; t: T }) {
   const letter = tierLetter(tier);
   return (
     <span
       title={tier}
-      aria-label={`Niveau ${tier}`}
+      aria-label={t("tierLabel", { tier })}
       className={`inline-flex size-7 shrink-0 rounded-md items-center justify-center border font-pixel text-xs leading-none text-foreground ${TIER_STYLE[`${letter}-Tier`] ?? "border-border"}`}
     >
       {letter}
@@ -53,41 +40,42 @@ function Tier({ tier }: { tier: string }) {
   );
 }
 
-function Row({ t, result }: { t: Tournament; result?: boolean }) {
+function Row({ tr, result, t, lang }: { tr: Tournament; result?: boolean; t: T; lang: Lang }) {
+  const dates = dateRange(tr.start, tr.end, lang) ?? tr.dates;
   return (
-    <Link href={tournamentHref(wikiPage(t.url) ?? "")} className="group flex items-center gap-3 py-2.5 text-sm hover:text-brand-text">
-      <Tier tier={t.tier} />
+    <Link href={tournamentHref(wikiPage(tr.url) ?? "")} className="group flex items-center gap-3 py-2.5 text-sm hover:text-brand-text">
+      <Tier tier={tr.tier} t={t} />
       <span className="min-w-0 flex-1">
-        <span className="block truncate font-medium">{t.name}</span>
+        <span className="block truncate font-medium">{tr.name}</span>
         <span className="block truncate text-xs text-muted-foreground">
-          {result && t.winner ? (
+          {result && tr.winner ? (
             <>
-              <span className="text-foreground">{t.winner}</span> bat {t.runnerUp ?? "?"}
+              <span className="text-foreground">{tr.winner}</span> {t("beats")} {tr.runnerUp ?? "?"}
             </>
           ) : (
-            [t.location, t.participants && `${t.participants} joueurs`].filter(Boolean).join(" · ")
+            [tr.location, tr.participants && t("players", { n: tr.participants })].filter(Boolean).join(" · ")
           )}
         </span>
         <span className="block text-xs tabular-nums text-muted-foreground sm:hidden">
-          {[frDates(t), t.prize].filter(Boolean).join(" · ")}
+          {[dates, tr.prize].filter(Boolean).join(" · ")}
         </span>
       </span>
       <span className="hidden shrink-0 text-right text-xs tabular-nums text-muted-foreground sm:block">
-        <span className="block">{frDates(t)}</span>
-        {t.prize && <span className="block text-foreground">{t.prize}</span>}
+        <span className="block">{dates}</span>
+        {tr.prize && <span className="block text-foreground">{tr.prize}</span>}
       </span>
       <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
     </Link>
   );
 }
 
-function Block({ id, title, list, result, empty, featured }: { id?: string; title: string; list: Tournament[]; result?: boolean; empty: string; featured?: boolean }) {
+function Block({ id, title, list, result, empty, featured, t, lang }: { id?: string; title: string; list: Tournament[]; result?: boolean; empty: string; featured?: boolean; t: T; lang: Lang }) {
   return (
     <section id={id} className="min-w-0 scroll-mt-24 space-y-2">
       <h2 className="text-lg font-semibold">{title}</h2>
       <Card className={featured ? "shadow-stack mr-2.5 mb-2.5" : undefined}>
         <CardContent className="divide-y divide-border">
-          {list.length === 0 ? <p className="py-3 text-sm text-muted-foreground">{empty}</p> : list.map((t) => <Row key={t.url} t={t} result={result} />)}
+          {list.length === 0 ? <p className="py-3 text-sm text-muted-foreground">{empty}</p> : list.map((x) => <Row key={x.url} tr={x} result={result} t={t} lang={lang} />)}
         </CardContent>
       </Card>
     </section>
@@ -95,15 +83,12 @@ function Block({ id, title, list, result, empty, featured }: { id?: string; titl
 }
 
 async function Tournaments() {
+  const [t, lang] = await Promise.all([getTranslations("Aoe4EsportHome"), getLocale() as Promise<Lang>]);
   const data = await aoe4Tournaments();
   if (!data)
     return (
       <p className="text-sm text-muted-foreground">
-        Liquipedia ne répond pas pour l&apos;instant. Réessayez dans quelques minutes, ou consultez{" "}
-        <a className="underline underline-offset-2" href="https://liquipedia.net/ageofempires/Age_of_Empires_IV/Tournaments">
-          leur page des tournois
-        </a>
-        .
+        {t.rich("down", { link: (c) => <a className="underline underline-offset-2" href="https://liquipedia.net/ageofempires/Age_of_Empires_IV/Tournaments">{c}</a> })}
       </p>
     );
   const major = (t: Tournament) => tierRank(t.tier) < 3;
@@ -113,28 +98,28 @@ async function Tournaments() {
   return (
     <>
       <div className="grid gap-8 lg:grid-cols-2">
-        <Block featured title="En cours" list={ongoing} empty="Aucun tournoi en cours." />
-        <Block title="À venir" list={upcoming} empty="Aucun tournoi annoncé." />
+        <Block featured title={t("ongoing")} list={ongoing} empty={t("noOngoing")} t={t} lang={lang} />
+        <Block title={t("upcoming")} list={upcoming} empty={t("noUpcoming")} t={t} lang={lang} />
       </div>
-      <Block id="vainqueurs" title="Derniers vainqueurs" list={results} result empty="Aucun résultat récent." />
+      <Block id="vainqueurs" title={t("winners")} list={results} result empty={t("noResults")} t={t} lang={lang} />
       <p className="text-xs text-muted-foreground">
-        Mis à jour le{" "}
-        {new Date(data.fetchedAt).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Paris" })}.
+        {t("updated", { date: new Date(data.fetchedAt).toLocaleString(lang === "en" ? "en-GB" : "fr-FR", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Paris" }) })}
       </p>
     </>
   );
 }
 
-export default function EsportPage() {
+export default async function EsportPage() {
+  const t = await getTranslations("Aoe4EsportHome");
   return (
     <div className="space-y-8">
       <div className="space-y-2">
-        <h1 className="font-pixel text-3xl">E-sport</h1>
+        <h1 className="font-pixel text-3xl">{t("title")}</h1>
         <Link href="/aoe4/esport/pronostics" className="inline-flex h-9 items-center rounded-lg border border-brand/60 px-3 text-sm font-medium text-brand-text hover:bg-brand/10">
-          Pronostics : vote pour le vainqueur et grimpe au classement
+          {t("predict")}
         </Link>
       </div>
-      <Suspense fallback={<p className="text-sm text-muted-foreground">Chargement des tournois…</p>}>
+      <Suspense fallback={<p className="text-sm text-muted-foreground">{t("loading")}</p>}>
         <Tournaments />
       </Suspense>
       <PageSources
@@ -150,7 +135,7 @@ export default function EsportPage() {
           </>
         }
       >
-        Tournois : Liquipedia, page « Age of Empires IV/Tournaments », mise à jour toutes les quelques heures.
+        {t("sources")}
       </PageSources>
     </div>
   );

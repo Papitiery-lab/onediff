@@ -4,7 +4,7 @@ import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { seoMetadata } from "@/core/site/seo";
 import type { Lang } from "@/i18n/format";
 import { foldText } from "@/lib/fuzzy";
-import { ITEMS } from "@/games/pokemon/dex";
+import { descText, ITEMS } from "@/games/pokemon/dex";
 import { ItemIcon } from "@/games/pokemon/components/item-icon";
 import { PokemonSources } from "@/games/pokemon/components/sources";
 
@@ -60,7 +60,7 @@ async function Body({ searchParams }: { searchParams: PageProps<"/[locale]/pokem
               <ItemIcon name={i.name} size={36} />
               <div className="min-w-0">
                 <p className="font-semibold">{lang === "fr" ? i.fr : i.name}</p>
-                <p className="text-sm text-muted-foreground">{i.desc}</p>
+                <p className="text-sm text-muted-foreground">{descText(i, lang)}</p>
               </div>
             </li>
           ))}

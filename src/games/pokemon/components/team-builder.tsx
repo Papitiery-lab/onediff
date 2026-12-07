@@ -8,7 +8,7 @@ import { toast } from "@/components/common/toaster";
 import { cn } from "@/lib/utils";
 import type { Lang } from "@/i18n/format";
 import {
-  ITEMS, MOVES, NATURES, natureMod, SPECIES, speciesById, speciesName, statValue, STATS, TYPES, effectiveness, itemName, moveName, abilityName, type Stat,
+  ITEMS, MOVES, NATURES, natureName, descText, typeName, natureMod, SPECIES, speciesById, speciesName, statValue, STATS, TYPES, effectiveness, itemName, moveName, abilityName, type Stat,
 } from "../dex";
 import { emptyPoints, exportTeam, importTeam, MAX_PER_STAT, MAX_POINTS, spentPoints, type SetData } from "../showdown";
 import { CopyButton } from "./copy-button";
@@ -67,7 +67,7 @@ export function TeamBuilder({ initialAdd }: { initialAdd?: string }) {
   };
 
   const speciesOptions = useMemo<ComboOption[]>(
-    () => SPECIES.map((s) => ({ value: s.id, label: speciesName(s, lang), detail: s.types.join(" / "), aliases: [s.name, s.fr] })),
+    () => SPECIES.map((s) => ({ value: s.id, label: speciesName(s, lang), detail: s.types.map((x) => typeName(x, lang)).join(" / "), aliases: [s.name, s.fr] })),
     [lang],
   );
   const itemOptions = useMemo<ComboOption[]>(
@@ -75,7 +75,7 @@ export function TeamBuilder({ initialAdd }: { initialAdd?: string }) {
     [lang],
   );
   const moveOptions = useMemo<ComboOption[]>(
-    () => learn.filter((m) => MOVES[m]).map((m) => ({ value: m, label: moveName(m, lang), detail: `${MOVES[m].type}${MOVES[m].bp ? ` · ${MOVES[m].bp}` : ""}`, aliases: [MOVES[m].name, MOVES[m].fr] })),
+    () => learn.filter((m) => MOVES[m]).map((m) => ({ value: m, label: moveName(m, lang), detail: `${typeName(MOVES[m].type, lang)}${MOVES[m].bp ? ` · ${MOVES[m].bp}` : ""}`, aliases: [MOVES[m].name, MOVES[m].fr] })),
     [learn, lang],
   );
 
@@ -150,7 +150,7 @@ export function TeamBuilder({ initialAdd }: { initialAdd?: string }) {
                 {cur.item && <ItemIcon name={ITEMS[cur.item]?.name ?? ""} size={28} />}
                 <LocalCombobox inputClassName="h-10 rounded-lg border border-border bg-background px-3 text-sm" key={`${sel}-${cur.item}`} options={itemOptions} label={t("item")} placeholder={t("item")} defaultValue={cur.item} onPick={(o) => update({ item: o.value })} className="flex-1" />
               </div>
-              {cur.item && ITEMS[cur.item] && <span className="block text-xs text-muted-foreground">{ITEMS[cur.item].desc}</span>}
+              {cur.item && ITEMS[cur.item] && <span className="block text-xs text-muted-foreground">{descText(ITEMS[cur.item], lang)}</span>}
             </label>
             <label className="space-y-1.5 text-sm">
               <span className="font-semibold">{t("ability")}</span>
@@ -165,7 +165,7 @@ export function TeamBuilder({ initialAdd }: { initialAdd?: string }) {
               <select value={cur.nature} onChange={(e) => update({ nature: e.target.value })} className="h-10 w-full rounded-lg border border-border bg-background px-2">
                 <option value="">–</option>
                 {Object.entries(NATURES).map(([n, [plus, minus]]) => (
-                  <option key={n} value={n}>{n}{plus ? ` (+${t(`stat.${plus}`)} −${t(`stat.${minus!}`)})` : ""}</option>
+                  <option key={n} value={n}>{natureName(n, lang)}{plus ? ` (+${t(`stat.${plus}`)} −${t(`stat.${minus!}`)})` : ""}</option>
                 ))}
               </select>
             </label>
