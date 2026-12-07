@@ -1,19 +1,20 @@
+import { pageTitle } from "@/i18n/page-title";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { getPatchChanges, getPatches, type ChampionChanges } from "@/games/lol/data/patch";
 import type { ValueChange } from "@/games/lol/data/patch-diff";
 import { FilterLinks } from "@/components/common/filter-links";
 import { cn } from "@/lib/utils";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
 
-export const metadata = { title: "Changements de patch League of Legends" };
+export const generateMetadata = pageTitle("lolPatches");
 
-const EFFECT: Record<ChampionChanges["effect"], { label: string; cls: string }> = {
-  up: { label: "Renforcé", cls: "bg-success text-background" },
-  down: { label: "Affaibli", cls: "bg-danger text-background" },
-  mixed: { label: "Ajusté", cls: "border border-border text-muted-foreground" },
-  neutral: { label: "Modifié", cls: "border border-border text-muted-foreground" },
+const EFFECT: Record<ChampionChanges["effect"], { cls: string }> = {
+  up: { cls: "bg-success text-background" },
+  down: { cls: "bg-danger text-background" },
+  mixed: { cls: "border border-border text-muted-foreground" },
+  neutral: { cls: "border border-border text-muted-foreground" },
 };
 
 function Line({ c }: { c: ValueChange }) {
@@ -30,9 +31,10 @@ function Line({ c }: { c: ValueChange }) {
 
 async function Changes({ searchParams }: { searchParams: Promise<{ patch?: string }> }) {
   const tx = await getTranslations("LolPatchesPage");
+  const lang = (await getLocale()) === "en" ? "en" : "fr";
   const [{ patch }, patches] = await Promise.all([searchParams, getPatches(10)]);
   const current = patches.find((p) => p.name === patch)?.name ?? patches[0]?.name;
-  const data = current ? await getPatchChanges(current) : null;
+  const data = current ? await getPatchChanges(current, lang) : null;
 
   return (
     <>
@@ -64,7 +66,7 @@ async function Changes({ searchParams }: { searchParams: Promise<{ patch?: strin
                     {ch.name}
                   </Link>
                   <span className={cn("px-2 py-0.5 text-xs", ch.isNew ? EFFECT.up.cls : EFFECT[ch.effect].cls)}>
-                    {ch.isNew ? "Nouveau" : EFFECT[ch.effect].label}
+                    {ch.isNew ? tx("isNew") : tx(ch.effect)}
                   </span>
                 </div>
                 {ch.stats.length > 0 && (

@@ -1,3 +1,4 @@
+import { pageTitle } from "@/i18n/page-title";
 import { Suspense } from "react";
 import { cacheLife } from "next/cache";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
@@ -22,7 +23,7 @@ import { getTranslations, getLocale } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import type { Lang } from "@/i18n/format";
 
-export const metadata = { title: "Calculateur de production AoE IV" };
+export const generateMetadata = pageTitle("production");
 
 /**
  * Units and economy upgrades of one civilization at one age. The full data.aoe4world lists are large:

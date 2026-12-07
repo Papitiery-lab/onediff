@@ -1,3 +1,4 @@
+import { pageTitle } from "@/i18n/page-title";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
@@ -9,7 +10,7 @@ import { getTranslations, getLocale } from "next-intl/server";
 import { useTranslations, useLocale } from "next-intl";
 import type { Lang } from "@/i18n/format";
 
-export const metadata = { title: "Meilleures parties du moment AoE IV" };
+export const generateMetadata = pageTitle("bestGames");
 
 const minutes = (s: number) => `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, "0")}`;
 const pct = (n: number) => `${n.toFixed(0)} %`;

@@ -1,3 +1,4 @@
+import { pageTitle } from "@/i18n/page-title";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
@@ -14,7 +15,7 @@ import { useTranslations, useLocale } from "next-intl";
 import type { Lang } from "@/i18n/format";
 import { intlLocale } from "@/i18n/format";
 
-export const metadata = { title: "Simulateur de combat AoE IV" };
+export const generateMetadata = pageTitle("simulator");
 
 const PATH = "/aoe4/outils/simulateur";
 type Search = Partial<Record<"ca" | "aa" | "ua" | "na" | "fa" | "cb" | "ab" | "ub" | "nb" | "fb", string>>;

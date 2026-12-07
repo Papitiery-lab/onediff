@@ -1,3 +1,4 @@
+import { pageTitle } from "@/i18n/page-title";
 import { setAnalysisLang } from "@/i18n/analysis-lang";
 import { getTranslations, getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -40,7 +41,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useTranslations } from "next-intl";
 import type { Lang } from "@/i18n/format";
 
-export const metadata = { title: "Ma progression" };
+export const generateMetadata = pageTitle("progress");
 
 type Search = { ids?: string; mode?: string; compte?: string };
 const PATH = "/aoe4/progression";
