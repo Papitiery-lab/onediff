@@ -59,6 +59,7 @@ export const SITEMAP_PATHS = [
   "/wow/guides/pvp",
   "/wow/guides/butin",
   "/wow/talents",
+  "/wow/pvp/tier-list",
   "/wow/guides/builds",
   "/wow/esport",
   "/wow/personnage",

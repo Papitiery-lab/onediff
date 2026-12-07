@@ -132,13 +132,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ region: strin
               <li key={d.short + d.name} className={`flex items-center gap-3 rounded-lg border border-border bg-card p-2.5 text-sm ${r ? "" : "opacity-60"}`}>
                 {d.icon ? <img src={d.icon} alt="" width={40} height={40} className="size-10 shrink-0 rounded-md" loading="lazy" /> : <span className="size-10 shrink-0 rounded-md bg-muted" />}
                 <span className="min-w-0 flex-1">
-                  {r ? (
-                    <a href={r.url} target="_blank" rel="noopener" className="block truncate font-medium hover:text-brand-text">
-                      {d.name}
-                    </a>
-                  ) : (
-                    <span className="block truncate font-medium">{d.name}</span>
-                  )}
+                  <span className="block truncate font-medium">{d.name}</span>
                   <span className="block text-xs text-muted-foreground">{r ? `${Math.round(r.score)} · ${"★".repeat(Math.max(0, r.upgrades))}` : t("noKey")}</span>
                 </span>
                 {r ? <span className="score shrink-0 text-xl font-bold">+{r.level}</span> : <span className="shrink-0 text-xl text-muted-foreground">–</span>}
@@ -185,9 +179,12 @@ async function Fiche({ params, searchParams }: { params: Promise<{ region: strin
       </div>
 
       {rio && (
-        <a href={rio.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-text hover:underline">
-          {t("openRaiderio")} <ExternalLink className="size-3.5" aria-hidden />
-        </a>
+        <p className="text-xs text-muted-foreground">
+          {t("creditRaiderio")}{" "}
+          <a href={rio.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1 underline">
+            Raider.io <ExternalLink className="size-3" aria-hidden />
+          </a>
+        </p>
       )}
       <WowSources />
     </div>

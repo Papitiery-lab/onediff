@@ -1050,7 +1050,9 @@
     "wowForeverSoonDesc": "Cette partie arrive",
     "wowMeDesc": "Chercher un personnage",
     "wowTalents": "Talents",
-    "wowTalentsDesc": "Comparer deux profils et simuler un arbre"
+    "wowTalentsDesc": "Comparer deux profils et simuler un arbre",
+    "wowPvpTier": "Tier list PvP",
+    "wowPvpTierDesc": "Les spés les plus jouées en arène"
   },
   "Lol": {
     "loading": "Chargement…",
@@ -3497,7 +3499,7 @@
     "pveTitle": "Guides PvE",
     "pveIntro": "Mythic+ et raids : ce qu'il faut jouer et où trouver son équipement.",
     "pvpTitle": "Guides PvP",
-    "pvpIntro": "Arènes et champs de bataille. Cette partie arrive après le PvE.",
+    "pvpIntro": "Pour chaque spécialisation, les meilleurs joueurs du classement d'arène : ouvre leur fiche pour voir équipement et talents.",
     "soonBadge": "Bientôt",
     "planned": "Prévu",
     "pveLoot": "Objets et pistes de drop",
@@ -3678,7 +3680,18 @@
     "simPoints": "Points",
     "simShare": "Copier le lien",
     "simCopied": "Lien copié",
-    "simHint": "Touche un nœud pour l'allumer ou l'éteindre. Les règles de points du jeu ne sont pas imposées."
+    "simHint": "Touche un nœud pour l'allumer ou l'éteindre. Les règles de points du jeu ne sont pas imposées.",
+    "pvpTierTitle": "Tier list PvP",
+    "pvpTierIntro": "Les spécialisations les plus jouées par les meilleurs joueurs de chaque format d'arène. Le palier reflète l'usage, pas un test de puissance.",
+    "pvpTierBasis": "Base : les {n} meilleurs joueurs EU du classement.",
+    "pvpTierLink": "Voir la tier list PvP",
+    "pvpCompareTop": "Comparer les talents des deux meilleurs",
+    "esportFollowRankings": "Classements Mythique+",
+    "esportFollowRankingsHint": "Meilleures clés de la saison, par donjon et par région",
+    "esportFollowTierHint": "Les spécialisations les plus jouées en haut des clés",
+    "creditRaiderio": "Scores et clés :",
+    "creditLogs": "Parses :",
+    "pvpTierShare": "{pct} % des joueurs"
   },
   "PokemonArena": {
     "builderTeam": "Mon équipe du constructeur",

@@ -92,6 +92,8 @@ export const NOTES: ReleaseNote[] = [
           b("WoW : page Talents pour comparer deux joueurs de la même spécialisation (ce qu'ils ont en commun, ce que l'un a et pas l'autre) et simuler ton propre arbre, avec un lien à partager.", "WoW: a Talents page to compare two players of the same specialization (what they share, what only one has) and simulate your own tree, with a link to share."),
           b("WoW : les pages de donjon montrent maintenant, pour chaque boss, ses capacités et mécaniques, son butin et un emplacement pour les routes Keystone.guru (intégration officielle, source citée).", "WoW: dungeon pages now show each boss's abilities and mechanics, its loot and a spot for Keystone.guru routes (official embed, source credited)."),
           b("WoW : fiche personnage et pages refaites pour le téléphone, et favoris désormais rattachés à ton compte 1DIFF quand tu es connecté.", "WoW: character sheet and pages reworked for phones, and favorites now tied to your 1DIFF account when signed in."),
+          b("WoW : l'arbre de talents affiche enfin les icônes des sorts, les liens entre les nœuds et, au toucher, le nom et le texte de chaque talent.", "WoW: the talent tree finally shows spell icons, the links between nodes and, on tap, each talent's name and text."),
+          b("WoW : tier list PvP (spés les plus jouées par les meilleurs de chaque format d'arène) et guide PvP avec les meilleurs joueurs de chaque spé. Les pages Guides et E-sport renvoient vers nos propres pages au lieu de sites externes.", "WoW: PvP tier list (specs most played by the best of each arena bracket) and a PvP guide with the best players of each spec. The Guides and Esports pages now point to our own pages instead of external sites."),
         ],
       },
       {

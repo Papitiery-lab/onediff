@@ -338,16 +338,20 @@ async function loadArmory(region: string, path: string, namespace: string, local
 }
 
 
-export type TalentNode = { id: number; row: number; col: number; choice: boolean; names: string[]; talentIds: number[]; max: number };
+export type TalentChoice = { id: number; name: string; desc: string; spellId: number | null; icon: string | null };
+export type TalentNode = { id: number; row: number; col: number; choice: boolean; names: string[]; talentIds: number[]; max: number; unlocks: number[]; icon: string | null; talents: TalentChoice[] };
 export type TalentTree = { classNodes: TalentNode[]; specNodes: TalentNode[] };
 
-type RawNode = { id?: number; display_row?: number; display_col?: number; node_type?: { type?: string }; ranks?: { rank?: number; tooltip?: { talent?: { id?: number; name?: string }; spell_tooltip?: { spell?: { name?: string } } } }[] };
+type RawTip = { talent?: { id?: number; name?: string }; spell_tooltip?: { spell?: { id?: number; name?: string }; description?: string } };
+type RawNode = { id?: number; display_row?: number; display_col?: number; node_type?: { type?: string }; unlocks?: number[]; ranks?: { rank?: number; tooltip?: RawTip }[] };
 const toNodes = (v: RawNode[] | undefined): TalentNode[] =>
   (v ?? []).flatMap((n) => {
     if (!n.id || n.display_row == null || n.display_col == null) return [];
-    const talents = (n.ranks ?? []).flatMap((r) => (r.tooltip?.talent?.id ? [{ id: r.tooltip.talent.id, name: r.tooltip.talent.name ?? r.tooltip.spell_tooltip?.spell?.name ?? "" }] : []));
+    const talents: TalentChoice[] = (n.ranks ?? []).flatMap((r) =>
+      r.tooltip?.talent?.id ? [{ id: r.tooltip.talent.id, name: r.tooltip.talent.name ?? r.tooltip.spell_tooltip?.spell?.name ?? "", desc: r.tooltip.spell_tooltip?.description ?? "", spellId: r.tooltip.spell_tooltip?.spell?.id ?? null, icon: null }] : [],
+    );
     const uniq = talents.filter((x, i) => talents.findIndex((y) => y.id === x.id) === i);
-    return [{ id: n.id, row: n.display_row, col: n.display_col, choice: n.node_type?.type === "CHOICE" || uniq.length > 1, names: uniq.map((x) => x.name), talentIds: uniq.map((x) => x.id), max: Math.max(1, ...(n.ranks ?? []).map((r) => r.rank ?? 1)) }];
+    return [{ id: n.id, row: n.display_row, col: n.display_col, choice: n.node_type?.type === "CHOICE" || uniq.length > 1, names: uniq.map((x) => x.name), talentIds: uniq.map((x) => x.id), max: Math.max(1, ...(n.ranks ?? []).map((r) => r.rank ?? 1)), unlocks: n.unlocks ?? [], icon: null, talents: uniq }];
   });
 
 /** The talent tree of one specialization (class tree and spec tree with node positions), from the game data. Cached for days. */
@@ -360,8 +364,24 @@ export async function getTalentTree(specId: number, locale = "fr_FR", region = "
     if (!m) throw new Error(`Blizzard talent tree: spec ${specId} not found`);
     const tree = await staticGet<{ class_talent_nodes?: RawNode[]; spec_talent_nodes?: RawNode[] }>(`talent-tree/${m[1]}/playable-specialization/${m[2]}`, locale, region);
     if (!tree) throw new Error("Blizzard talent tree unreadable");
+    const classNodes = toNodes(tree.class_talent_nodes);
+    const specNodes = toNodes(tree.spec_talent_nodes);
+    // One icon per node: the spell media of its first talent (cached with the tree for days; a missing icon leaves the node without one).
+    const spells = [...new Set([...classNodes, ...specNodes].flatMap((n) => n.talents.flatMap((x) => (x.spellId ? [x.spellId] : []))))];
+    const icons = new Map<number, string>();
+    await Promise.all(
+      spells.map(async (id) => {
+        const m = await staticGet<{ assets?: { key?: string; value?: string }[] }>(`media/spell/${id}`, locale, region).catch(() => null);
+        const url = m?.assets?.find((a) => a.key === "icon")?.value;
+        if (url) icons.set(id, url);
+      }),
+    );
+    for (const n of [...classNodes, ...specNodes]) {
+      for (const x of n.talents) x.icon = (x.spellId && icons.get(x.spellId)) || null;
+      n.icon = n.talents.find((x) => x.icon)?.icon ?? null;
+    }
     cacheLife("days");
-    return { classNodes: toNodes(tree.class_talent_nodes), specNodes: toNodes(tree.spec_talent_nodes) };
+    return { classNodes, specNodes };
   } catch (e) {
     console.error(e);
     cacheLife("minutes");

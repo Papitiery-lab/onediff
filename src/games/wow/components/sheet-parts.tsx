@@ -118,9 +118,12 @@ export async function LogsBlock({ logs, url }: { logs: CharacterLogs; url: strin
           </li>
         ))}
       </ul>
-      <a href={url} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-medium text-brand-text hover:underline">
-        {t("openLogs")}
-      </a>
+      <p className="mt-3 text-xs text-muted-foreground">
+        {t("creditLogs")}{" "}
+        <a href={url} target="_blank" rel="noopener" className="underline">
+          Warcraft Logs
+        </a>
+      </p>
     </section>
   );
 }
