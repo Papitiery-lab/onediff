@@ -1,5 +1,6 @@
 import type { Lang } from "@/i18n/format";
 import { cleanText, type TftItem } from "./ddragon";
+import type { ItemBonus } from "../sim";
 import itemsFr from "./items.fr.json";
 import itemsEn from "./items.en.json";
 
@@ -18,6 +19,8 @@ export type TftItemFull = TftItem & {
   /** The two components of a complete item. */
   recipe: { name: string; icon: string; id?: string }[];
   stats: StatKey[];
+  /** Numbers the combat simulator uses (attack damage is a share of the base, attack speed a percentage). */
+  bonus: ItemBonus;
   /** For a component: the complete items it builds into. */
   buildsInto: { id: string; name: string; icon: string }[];
 };
@@ -83,6 +86,7 @@ export function enrichItems(items: TftItem[], cd: Record<string, CdItem>, lang: 
       desc: c ? describe(c.desc, effects, lang) : "",
       recipe,
       stats: STAT_KEYS.filter((k) => k in effects),
+      bonus: Object.fromEntries(((["AD", "AP", "AS", "Armor", "MagicResist", "Health"]) as const).filter((k) => typeof effects[k] === "number").map((k) => [k, effects[k]])),
       buildsInto: [],
     };
   });

@@ -47,3 +47,28 @@ export function parseTeam(raw: string | undefined, all: BuilderChampion[], max: 
   }
   return out;
 }
+
+export type Suggestion = { name: string; ids: string[]; score: number };
+
+/**
+ * Team ideas computed from the set itself (no game statistics): for the traits that reach the highest tiers, the roster that
+ * lights the most tiers with `size` champions, cheap ones first. Not a ranking: a starting point to adapt.
+ */
+export function suggestTeams(champions: BuilderChampion[], traits: BuilderTrait[], size: number, count: number): Suggestion[] {
+  const tiered = traits.filter((t) => t.tiers.length >= 2);
+  const scoreOf = (team: BuilderChampion[]) => activeTraits(team, traits).reduce((n, a) => n + (a.tier > 0 && a.trait.tiers.length ? a.tier : 0), 0);
+  const out: Suggestion[] = [];
+  for (const trait of tiered) {
+    const core = champions.filter((c) => c.traits.includes(trait.name)).sort((x, y) => x.cost - y.cost);
+    if (core.length < trait.tiers[0]) continue;
+    const team: BuilderChampion[] = core.slice(0, Math.min(core.length, trait.tiers.filter((t) => t <= core.length && t <= size).pop() ?? trait.tiers[0], size));
+    while (team.length < size) {
+      const pool = champions.filter((c) => !team.includes(c));
+      if (!pool.length) break;
+      const best = pool.map((c) => ({ c, s: scoreOf([...team, c]) })).sort((x, y) => y.s - x.s || x.c.cost - y.c.cost)[0];
+      team.push(best.c);
+    }
+    out.push({ name: trait.name, ids: team.map((c) => c.id), score: scoreOf(team) });
+  }
+  return out.sort((x, y) => y.score - x.score).slice(0, count);
+}

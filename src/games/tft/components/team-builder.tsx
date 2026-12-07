@@ -7,13 +7,18 @@ import { useEffect, useMemo, useState } from "react";
 import { toast } from "@/components/common/toaster";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { activeTraits, MAX_TEAM, type BuilderChampion, type BuilderTrait } from "../team";
+import { autoPlace } from "../board";
+import { useSavedTeams } from "../saved";
+import { activeTraits, MAX_TEAM, suggestTeams, type BuilderChampion, type BuilderTrait } from "../team";
 
 export function TeamBuilder({ champions, traits, initial }: { champions: BuilderChampion[]; traits: BuilderTrait[]; initial: string[] }) {
   const t = useTranslations("Tft");
   const [ids, setIds] = useState<string[]>(initial);
   const [cost, setCost] = useState<number | null>(null);
   const [q, setQ] = useState("");
+  const [label, setLabel] = useState("");
+  const saved = useSavedTeams();
+  const suggestions = useMemo(() => suggestTeams(champions, traits, MAX_TEAM, 4), [champions, traits]);
   const team = useMemo(() => ids.map((id) => champions.find((c) => c.id === id)).filter((c): c is BuilderChampion => !!c), [ids, champions]);
   const active = useMemo(() => activeTraits(team, traits), [team, traits]);
   const costs = useMemo(() => [...new Set(champions.map((c) => c.cost))].sort((a, b) => a - b), [champions]);
@@ -27,7 +32,11 @@ export function TeamBuilder({ champions, traits, initial }: { champions: Builder
     window.history.replaceState(null, "", url);
   }, [ids]);
 
-  const toggle = (id: string) => setIds((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : cur.length < MAX_TEAM ? [...cur, id] : cur));
+  const toggle = (id: string) => {
+    if (!ids.includes(id) && ids.length >= MAX_TEAM) return toast(t("teamFull", { max: MAX_TEAM }));
+    setIds((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]));
+  };
+  const loadUnits = (list: string[]) => setIds(list.filter((id) => champions.some((c) => c.id === id)).slice(0, MAX_TEAM));
   const total = team.reduce((n, c) => n + c.cost, 0);
 
   return (
@@ -77,6 +86,22 @@ export function TeamBuilder({ champions, traits, initial }: { champions: Builder
             </ul>
           )}
           {team.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              <input value={label} onChange={(e) => setLabel(e.target.value)} maxLength={40} aria-label={t("simSaveName")} placeholder={t("simSaveName")} className="h-10 min-w-0 flex-1 rounded-md border border-border bg-card px-3 text-base sm:max-w-xs sm:text-sm" />
+              <button
+                type="button"
+                onClick={() => {
+                  saved.save(label, autoPlace(team.map((c) => ({ id: c.id, range: c.stats?.range ?? 1 }))));
+                  setLabel("");
+                  toast(t("simSaved"));
+                }}
+                className="h-10 rounded-md border border-border px-4 text-sm hover:bg-muted"
+              >
+                {t("teamSave")}
+              </button>
+            </div>
+          )}
+          {team.length > 0 && (
             <Link href={`/tft/simulateur?a=${ids.join(",")}`} className="inline-flex h-10 items-center rounded-md bg-brand px-4 text-sm font-medium text-brand-foreground">
               {t("teamSimulate")}
             </Link>
@@ -119,7 +144,7 @@ export function TeamBuilder({ champions, traits, initial }: { champions: Builder
                     className={cn("flex w-full flex-col items-center gap-1 rounded-xl border p-1.5 text-center transition-colors", on ? "border-info/70 bg-info/15" : "border-transparent hover:border-brand/60")}
                   >
                     <img src={c.icon} alt="" width={56} height={56} loading="lazy" className="aspect-square w-full max-w-14 rounded-lg" />
-                    <span className="w-full truncate text-xs">{c.name}</span>
+                    <span className="w-full truncate text-xs opacity-70">{c.name}</span>
                   </button>
                 </li>
               );
@@ -128,7 +153,7 @@ export function TeamBuilder({ champions, traits, initial }: { champions: Builder
         </section>
       </div>
 
-      <aside className="space-y-2 lg:sticky lg:top-24 lg:self-start">
+      <aside className="space-y-2">
         <h2 className="text-xl font-bold tracking-tight">{t("teamTraits")}</h2>
         {active.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("teamNoTrait")}</p>
@@ -160,6 +185,50 @@ export function TeamBuilder({ champions, traits, initial }: { champions: Builder
               </li>
             ))}
           </ul>
+        )}
+        <section className="space-y-2 pt-4">
+          <h2 className="text-xl font-bold tracking-tight">{t("simMyTeams")}</h2>
+          {saved.teams.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{t("simNoTeams")}</p>
+          ) : (
+            <ul className="space-y-2">
+              {saved.teams.map((tm) => (
+                <li key={tm.id} className="space-y-1 rounded-lg border border-border bg-card p-2">
+                  <div className="flex items-center gap-2">
+                    <p className="min-w-0 flex-1 truncate text-sm font-medium">{tm.name}</p>
+                    <button type="button" onClick={() => { saved.remove(tm.id); toast(t("simDeleted")); }} aria-label={t("simDelete", { name: tm.name })} className="rounded-md p-1.5 text-muted-foreground hover:text-danger">
+                      <Trash2 className="size-4" aria-hidden />
+                    </button>
+                  </div>
+                  <div className="flex flex-wrap gap-0.5">
+                    {tm.units.map((u, k) => (champions.find((c) => c.id === u.champ) ? <img key={k} src={champions.find((c) => c.id === u.champ)!.icon} alt="" className="size-6 rounded" /> : null))}
+                  </div>
+                  <button type="button" onClick={() => loadUnits(tm.units.map((u) => u.champ))} className="rounded-md border border-border px-2 py-1 text-xs hover:bg-muted">
+                    {t("teamLoad")}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+        {suggestions.length > 0 && (
+          <section className="space-y-2 pt-4">
+            <h2 className="text-xl font-bold tracking-tight">{t("simSuggest")}</h2>
+            <p className="text-xs text-muted-foreground">{t("simSuggestHint")}</p>
+            <ul className="space-y-2">
+              {suggestions.map((s) => (
+                <li key={s.name} className="space-y-1 rounded-lg border border-border bg-card p-2">
+                  <p className="text-sm font-medium">{t("simSuggestName", { name: s.name })}</p>
+                  <div className="flex flex-wrap gap-0.5">
+                    {s.ids.map((id) => <img key={id} src={champions.find((c) => c.id === id)?.icon} alt="" className="size-6 rounded" />)}
+                  </div>
+                  <button type="button" onClick={() => loadUnits(s.ids)} className="rounded-md border border-border px-2 py-1 text-xs hover:bg-muted">
+                    {t("teamLoad")}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
       </aside>
     </div>

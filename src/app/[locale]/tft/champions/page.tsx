@@ -1,7 +1,10 @@
+/* eslint-disable @next/next/no-img-element -- Data Dragon icons */
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import { FilterLinks } from "@/components/common/filter-links";
+import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
 import type { Lang } from "@/i18n/format";
 import { getTft } from "@/games/tft/data/ddragon";
 import { IconGrid, matches, tftHref, TftHeader, TftSearch, TftSources } from "@/games/tft/components/tft-parts";
@@ -44,12 +47,25 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
         items={SORTS.filter((s) => s !== "trait" || hasTraits).map((s) => ({ value: s, label: t(`sort.${s}`), href: tftHref(PATH, { ...keep, tri: s === "cost" ? undefined : s }) }))}
       />
       {hasTraits && (
-        <FilterLinks
-          label={t("traits")}
-          wrap
-          current={trait ?? "all"}
-          items={[{ value: "all", label: t("allTraits"), href: tftHref(PATH, { q: sp.q, tri: sp.tri }) }, ...data.traits.filter((x) => data.details && Object.values(data.details).some((d) => d.traits.includes(x.name))).map((x) => ({ value: x.name, label: x.name, href: tftHref(PATH, { ...keep, trait: x.name, tri: sp.tri }) }))]}
-        />
+        <nav aria-label={t("traits")} className="flex flex-wrap gap-1">
+          <Link href={tftHref(PATH, { q: sp.q, tri: sp.tri })} aria-current={!trait ? "page" : undefined} className={cn("flex h-14 items-center rounded-md border px-3 text-sm", !trait ? "border-info/60 bg-info/15" : "border-transparent text-muted-foreground hover:text-foreground")}>
+            {t("allTraits")}
+          </Link>
+          {data.traits
+            .filter((x) => Object.values(data.details).some((d) => d.traits.includes(x.name)))
+            .map((x) => (
+              <Link
+                key={x.id}
+                href={tftHref(PATH, { ...keep, trait: x.name, tri: sp.tri })}
+                aria-current={trait === x.name ? "page" : undefined}
+                title={x.name}
+                className={cn("flex w-16 flex-col items-center gap-0.5 rounded-md border px-1 py-1.5 text-center", trait === x.name ? "border-info/60 bg-info/15" : "border-transparent hover:border-brand/60")}
+              >
+                <img src={x.icon} alt="" width={28} height={28} loading="lazy" className="size-7" />
+                <span className="w-full truncate text-[10px] leading-tight opacity-70">{x.name}</span>
+              </Link>
+            ))}
+        </nav>
       )}
       <TftSearch path={PATH} q={sp.q} />
       {list.length === 0 && <p className="text-sm text-muted-foreground">{t("none")}</p>}
