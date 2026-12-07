@@ -1,8 +1,10 @@
 import { io } from "next/cache";
 import { Suspense } from "react";
+import { Trophy } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
+import { VoteSlot } from "@/esport/components/vote-slot";
 import { LeaguepediaSources } from "@/games/lol/esport/sources";
 import { seoPage } from "@/core/site/seo";
 import { dateRange, requestTime } from "@/esport/components/format";
@@ -86,6 +88,13 @@ async function Content() {
               {next.map((m) => (
                 <li key={m.id}>
                   <MatchRow m={m} teams={o.teams} t={t} lang={lang} now={now} tournament={withTournament(m.tournament)} />
+                  <VoteSlot
+                    game="lol"
+                    tournament={m.tournament.replace(/ /g, "_")}
+                    now={now}
+                    className="-mt-px rounded-b-xl border border-t-0 border-border bg-card"
+                    match={{ key: m.id, date: m.hasTime ? m.date : m.date.slice(0, 10), opponents: m.teams, winner: m.winner, games: [] }}
+                  />
                 </li>
               ))}
             </ul>
@@ -110,7 +119,36 @@ async function Content() {
         <Block title={t("ongoing")} list={by("ongoing")} empty={t("noOngoing")} teams={o.teams} t={t} lang={lang} />
         <Block title={t("comingTournaments")} list={by("upcoming").reverse()} empty={t("noComing")} teams={o.teams} t={t} lang={lang} />
       </div>
-      <Block title={t("winners")} list={finished} empty={t("noWinners")} teams={o.teams} t={t} lang={lang} finished />
+      <section className="min-w-0 space-y-3">
+        <h2 className="text-lg font-semibold">{t("winners")}</h2>
+        {finished.length === 0 ? (
+          <p className="text-sm text-muted-foreground">{t("noWinners")}</p>
+        ) : (
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {finished.map((x) => (
+              <li key={x.page} className="min-w-0">
+                <Link
+                  href={tournamentHref(x.page)}
+                  className="flex h-full items-center gap-3 rounded-xl border border-border bg-card p-3 transition hover:border-info"
+                >
+                  <TeamLogo name={x.winner} teams={o.teams} size={56} />
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center gap-1 text-sm font-semibold">
+                      <Trophy className="size-3.5 shrink-0 text-mustard" aria-hidden />
+                      <span className="truncate">{x.winner}</span>
+                    </span>
+                    <span className="block truncate text-xs text-muted-foreground">{x.name}</span>
+                    <span className="block truncate text-[11px] tabular-nums text-muted-foreground">
+                      {x.runnerUp && x.finalScore ? `${t("beats", { team: x.runnerUp })} · ${x.finalScore.join("–")} · ` : ""}
+                      {dateRange(x.start, x.end, lang)}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </>
   );
 }

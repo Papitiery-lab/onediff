@@ -15,7 +15,6 @@ export const LOL_CHANNELS: CreatorChannel[] = [
   // Added 07/12 from Martin's subscriptions: guides, tier lists and patches.
   { id: "UCFl1mGlf5j0Qno1Kxnyv6FA", name: "Skill Capped", lang: "en" },
   { id: "UCLrwY-46wPor7pjCaDz2NgA", name: "Coach Kirei", lang: "en" },
-  { id: "UCpckeTB3GjRus0eqU-1lnRQ", name: "Hybradge", lang: "en" },
   { id: "UCi_CgJh7KQTg0wsa5oKrFKw", name: "Coach K", lang: "en" },
   { id: "UCmAB8nAI6BbuwBiGkYIc5Xw", name: "Santorin", lang: "en" },
   { id: "UCYuf8JfT8paugnW-wKxBGaA", name: "Neon", lang: "en" },

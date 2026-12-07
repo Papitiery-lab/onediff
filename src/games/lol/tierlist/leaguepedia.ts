@@ -104,6 +104,8 @@ export async function getProTierList(): Promise<ProData | null> {
     return data.games > 0 ? data : null;
   } catch (e) {
     console.error(e);
+    // Don't keep a failure for hours: try again soon.
+    cacheLife("minutes");
     return null;
   }
 }
