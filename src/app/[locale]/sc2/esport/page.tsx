@@ -29,12 +29,7 @@ async function Tournaments() {
   const data = await sc2Tournaments();
   if (!data) {
     return (
-      <p className="text-sm text-muted-foreground">
-        {t("liquipediaDown")}{" "}
-        <a className="underline underline-offset-2" href="https://liquipedia.net/starcraft2/Portal:Tournaments">
-          {t("seeOnLiquipedia")}
-        </a>
-      </p>
+      <p className="text-sm text-muted-foreground">{t("liquipediaDown")}</p>
     );
   }
   return (

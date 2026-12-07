@@ -69,6 +69,8 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("Tournois directement dans 1DIFF, avec pages de tournoi internes.", "Tournaments right inside 1DIFF, with in-site tournament pages."),
           b("Page Regarder : streams Twitch en direct, et vidéos filtrées.", "Watch page: live Twitch streams, and filtered videos."),
+          b("Tout le module StarCraft II s'affiche mieux sur téléphone : onglets, listes de tournois, matchs et filtres, avec un écran d'attente immédiat entre les pages.", "The whole StarCraft II module now fits phones better: tabs, tournament lists, matches and filters, with an instant loading screen between pages."),
+          b("Plus aucun renvoi vers un autre site pour les tournois : résultats, joueurs, matchs et pronostics en 1Coins sur chaque match restent dans 1DIFF.", "No more sending you to another site for tournaments: results, players, matches and 1Coins predictions on every match stay inside 1DIFF."),
           b("Icônes de race, médailles de ligue, favoris, images d'encyclopédie, méta et match-ups par race.", "Race icons, league medals, favorites, encyclopedia images, meta and matchups by race."),
         ],
       },
