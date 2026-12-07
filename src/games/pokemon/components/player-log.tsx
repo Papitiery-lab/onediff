@@ -80,7 +80,9 @@ export function PlayerLog({ refTeams = [] }: { refTeams?: { name: string; specie
     toast(win ? t("addedWin") : t("addedLoss"));
   };
 
-  const shown = battles;
+  const [withTraining, setWithTraining] = useState(true);
+  const hasTraining = battles.some((b) => b.training);
+  const shown = withTraining ? battles : battles.filter((b) => !b.training);
   const last10 = shown.slice(0, 10);
   const vsOpp = groupBy(shown, (b) => b.opp).filter((x) => x.n >= 2).sort((a, b) => a.rate - b.rate || b.n - a.n);
   const myLeads = groupBy(shown, (b) => b.lead).filter((x) => x.n >= 2).sort((a, b) => b.rate - a.rate || b.n - a.n);
@@ -104,6 +106,19 @@ export function PlayerLog({ refTeams = [] }: { refTeams?: { name: string; specie
           </div>
         ))}
       </section>
+
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand/40 bg-brand/10 px-5 py-4">
+        <div className="space-y-0.5">
+          <p className="font-semibold">{t("trainCta")}</p>
+          <p className="text-sm text-muted-foreground">{t("trainCtaHint")}</p>
+        </div>
+        <Link href="/pokemon-champions/combat" className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-on-brand hover:opacity-90">{t("trainCta")}</Link>
+        {hasTraining && (
+          <label className="flex w-full items-center gap-2 text-xs text-muted-foreground">
+            <input type="checkbox" checked={withTraining} onChange={(e) => setWithTraining(e.target.checked)} /> {t("includeTraining")}
+          </label>
+        )}
+      </div>
 
       <section className="space-y-5 rounded-xl border border-border bg-card p-5">
         <h2 className="text-xl font-bold">{t("addGame")}</h2>
@@ -265,7 +280,7 @@ export function PlayerLog({ refTeams = [] }: { refTeams?: { name: string; specie
                       <span className="hidden shrink-0 rounded-full bg-muted px-2 py-0.5 text-xs sm:inline">{t(e.mode)}</span>
                       <span className="flex shrink-0 items-center">{e.lead.map((id) => { const s = speciesById(id); return s ? <MonSprite key={id} species={s} size={28} /> : null; })}</span>
                       <span className="text-muted-foreground">{t("vs")}</span>
-                      <span className="flex min-w-0 flex-1 items-center overflow-hidden">{(e.oppLead.length ? e.oppLead : e.opp.slice(0, 2)).map((id) => { const s = speciesById(id); return s ? <MonSprite key={id} species={s} size={28} /> : null; })}<span className="ml-2 truncate text-muted-foreground">{e.oppName}</span></span>
+                      <span className="flex min-w-0 flex-1 items-center overflow-hidden">{(e.oppLead.length ? e.oppLead : e.opp.slice(0, 2)).map((id) => { const s = speciesById(id); return s ? <MonSprite key={id} species={s} size={28} /> : null; })}<span className="ml-2 truncate text-muted-foreground">{e.oppName}</span>{e.training && <span className="ml-2 shrink-0 rounded-full bg-brand/15 px-2 py-0.5 text-xs font-semibold text-brand-text">{t("training")}</span>}</span>
                     </summary>
                     <div className="space-y-3 border-t border-border px-3 py-3">
                       {tm && <p className="text-xs text-muted-foreground">{t("withTeam", { name: tm.name })}</p>}

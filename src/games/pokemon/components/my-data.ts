@@ -35,6 +35,8 @@ export type Battle = {
   /** What happened, one event per line, and what to do better next time. */
   timeline: string[];
   lesson: string;
+  /** Played on 1DIFF against the site's scripted opponent (team battle page), not in the game. */
+  training?: boolean;
 };
 
 export const TEAMS_KEY = "1diff:pokemon:teams";
