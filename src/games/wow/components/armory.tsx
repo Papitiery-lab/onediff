@@ -11,6 +11,21 @@ const STAT_ICON: Record<string, LucideIcon> = { main: Sword, stamina: Heart, cri
 
 type Tr = Awaited<ReturnType<typeof getTranslations<"Wow">>>;
 
+function CompactSlot({ item, t }: { item: ArmoryItem; t: Tr }) {
+  const color = QUALITY_COLOR[item.quality];
+  return (
+    <Link href={`/wow/guides/butin/objet/${item.id}`} className="flex h-full items-center gap-2 rounded-lg border border-border bg-background/50 p-1.5 transition hover:border-brand">
+      {item.icon ? <img src={item.icon} alt="" width={36} height={36} className="size-9 shrink-0 rounded-md border-2" style={{ borderColor: color }} loading="lazy" /> : <span className="size-9 shrink-0 rounded-md bg-muted" />}
+      <span className="min-w-0 flex-1">
+        <span className="line-clamp-2 text-xs leading-tight font-medium break-words" style={{ color }}>
+          {item.name}
+        </span>
+        <span className="block truncate text-[11px] text-muted-foreground">{[item.level, item.enchant && "✦", item.gems > 0 && "◆"].filter(Boolean).join(" ")}</span>
+      </span>
+    </Link>
+  );
+}
+
 function Slot({ item, align, t }: { item: ArmoryItem; align: "left" | "right"; t: Tr }) {
   const color = QUALITY_COLOR[item.quality];
   return (
@@ -33,9 +48,24 @@ export async function ArmorySection({ armory, name, subtitle, ilvl }: { armory: 
   const missing = armory.items.length === 0;
   return (
     <section className="space-y-4 rounded-xl border border-border bg-card p-4">
-      <div className="grid gap-3 md:grid-cols-[1fr_minmax(0,280px)_1fr] md:items-start">
-        <ul className="order-2 grid gap-2 md:order-none">{bySlot(LEFT).map((i) => <li key={i.slotType}><Slot item={i} align="left" t={t} /></li>)}</ul>
-        <div className="order-1 flex flex-col items-center gap-2 md:order-none">
+      <div className="flex flex-col items-center gap-2 md:hidden">
+        {armory.render ? <img src={armory.render} alt={name} className="max-h-72 w-auto object-contain" loading="lazy" /> : armory.avatar ? <img src={armory.avatar} alt={name} width={96} height={96} className="rounded-xl" loading="lazy" /> : null}
+        {ilvl ? (
+          <p className="score text-3xl font-extrabold">
+            {Math.round(ilvl)} <span className="text-sm font-medium text-muted-foreground">{t("itemLevel")}</span>
+          </p>
+        ) : null}
+      </div>
+      <ul className="grid grid-cols-2 gap-1.5 md:hidden">
+        {bySlot([...LEFT, ...RIGHT, ...BOTTOM]).map((i) => (
+          <li key={i.slotType}>
+            <CompactSlot item={i} t={t} />
+          </li>
+        ))}
+      </ul>
+      <div className="hidden gap-3 md:grid md:grid-cols-[1fr_minmax(0,280px)_1fr] md:items-start">
+        <ul className="grid gap-2">{bySlot(LEFT).map((i) => <li key={i.slotType}><Slot item={i} align="left" t={t} /></li>)}</ul>
+        <div className="flex flex-col items-center gap-2">
           {armory.render ? <img src={armory.render} alt={name} className="max-h-[26rem] w-auto object-contain" loading="lazy" /> : armory.avatar ? <img src={armory.avatar} alt={name} width={128} height={128} className="rounded-xl" loading="lazy" /> : null}
           {ilvl ? (
             <p className="score text-3xl font-extrabold">
@@ -44,9 +74,9 @@ export async function ArmorySection({ armory, name, subtitle, ilvl }: { armory: 
           ) : null}
           {subtitle && <p className="text-center text-sm text-muted-foreground">{subtitle}</p>}
         </div>
-        <ul className="order-3 grid gap-2 md:order-none">{bySlot(RIGHT).map((i) => <li key={i.slotType}><Slot item={i} align="right" t={t} /></li>)}</ul>
+        <ul className="grid gap-2">{bySlot(RIGHT).map((i) => <li key={i.slotType}><Slot item={i} align="right" t={t} /></li>)}</ul>
       </div>
-      {bySlot(BOTTOM).length > 0 && <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{bySlot(BOTTOM).map((i) => <li key={i.slotType}><Slot item={i} align="left" t={t} /></li>)}</ul>}
+      {bySlot(BOTTOM).length > 0 && <ul className="hidden gap-2 md:grid md:grid-cols-2 lg:grid-cols-3">{bySlot(BOTTOM).map((i) => <li key={i.slotType}><Slot item={i} align="left" t={t} /></li>)}</ul>}
       {missing && <p className="text-sm text-muted-foreground">{t("noEquipment")}</p>}
       {armory.sets.length > 0 && (
         <ul className="grid gap-2 sm:grid-cols-2">
@@ -98,26 +128,25 @@ function Tree({ title, nodes, selected }: { title: string; nodes: TalentNode[]; 
   if (nodes.length === 0) return null;
   const rows = indexOf(nodes.map((n) => n.row));
   const cols = indexOf(nodes.map((n) => n.col));
-  const step = 38;
+  const w = 100 / cols.size;
   return (
     <div className="min-w-0">
       <h3 className="mb-2 text-sm font-semibold text-muted-foreground">{title}</h3>
-      <div className="overflow-x-auto">
-        <div className="relative mx-auto" style={{ width: cols.size * step, height: rows.size * step }}>
-          {nodes.map((n) => {
-            const on = n.talentIds.some((id) => selected.has(id));
-            return (
-              <span
-                key={n.id}
-                title={n.names.join(" / ")}
-                className={`absolute flex size-7 items-center justify-center border text-[10px] font-bold ${n.choice ? "rotate-45 rounded-md" : "rounded-full"} ${on ? "border-brand bg-brand/80 text-black shadow-[0_0_10px] shadow-brand/60" : "border-border bg-muted/40 text-transparent"}`}
-                style={{ left: cols.get(n.col)! * step + 2, top: rows.get(n.row)! * step + 2 }}
-              >
-                <span className={n.choice ? "-rotate-45" : ""}>{on && n.max > 1 ? n.max : ""}</span>
-              </span>
-            );
-          })}
-        </div>
+      {/* Square cells: the tree scales to the width, from a phone to a desktop. */}
+      <div className="relative mx-auto w-full max-w-[560px]" style={{ aspectRatio: `${cols.size} / ${rows.size}` }}>
+        {nodes.map((n) => {
+          const on = n.talentIds.some((id) => selected.has(id));
+          return (
+            <span
+              key={n.id}
+              title={n.names.join(" / ")}
+              className={`absolute flex items-center justify-center border text-[10px] font-bold ${n.choice ? "rotate-45 rounded-md" : "rounded-full"} ${on ? "border-brand bg-brand/80 text-black shadow-[0_0_8px] shadow-brand/60" : "border-border bg-muted/40 text-transparent"}`}
+              style={{ left: `${cols.get(n.col)! * w + w * 0.1}%`, top: `${(rows.get(n.row)! / rows.size) * 100 + (w * cols.size) / rows.size * 0.1}%`, width: `${w * 0.8}%`, aspectRatio: "1 / 1" }}
+            >
+              <span className={n.choice ? "-rotate-45" : ""}>{on && n.max > 1 ? n.max : ""}</span>
+            </span>
+          );
+        })}
       </div>
     </div>
   );
