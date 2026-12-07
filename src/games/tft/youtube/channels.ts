@@ -18,6 +18,7 @@ export const TFT_CHANNELS: TftChannel[] = [
   { id: "UCdhSQcWU_ih8LbssoxCvFFQ", name: "Un33D", lang: "fr", onlyTft: true },
   { id: "UClQd49nuN0RyD6Dgr0LF2dQ", name: "Fresh.LoL", lang: "fr", onlyTft: true },
   { id: "UCq8kK4R13At1-volSvpV9uQ", name: "merci_raph", lang: "fr", onlyTft: true },
+  { id: "UCz89hBiXXcVkCv7Nwjwg_uQ", name: "Breakflip", lang: "fr", onlyTft: true },
   { id: "UCpdmH0EPVKzkJjGIKnuzrxA", name: "BunnyMuffins", lang: "en" },
   { id: "UC4jVuh2s4QaJOPplU89Z0CA", name: "ExTIRIA", lang: "en" },
   { id: "UCVazGVxQ-VbtjqMXy7RII9Q", name: "Upsetmax", lang: "en" },

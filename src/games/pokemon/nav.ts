@@ -28,6 +28,7 @@ export const POKEMON_NAV: GameNav = {
       ],
     },
     { label: "competition", href: "/pokemon-champions/esport", icon: "competition", links: [{ href: "/pokemon-champions/esport", label: "tournaments", desc: "pkmTournamentsDesc" }] },
+    { label: "videos", href: "/pokemon-champions/videos", icon: "videos" },
     { label: "myResults", href: "/pokemon-champions/joueur", icon: "me" },
   ],
 };

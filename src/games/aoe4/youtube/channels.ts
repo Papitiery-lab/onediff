@@ -22,6 +22,14 @@ export const CHANNELS: Channel[] = [
   { id: "UC0IMY7nkVsUimZDMAWWcDsg", name: "Aussie Drongo", lang: "en", keep: "notOther" },
   { id: "UCmvCrsrR153rGjyYr3tnwVQ", name: "Jeando Tutos", lang: "fr", keep: "notOther" },
   { id: "UCYk9AH19xF7dtzM9OY7obmA", name: "VortiX", lang: "es", keep: "notOther" },
+  // Added 07/12 from Martin's YouTube subscriptions.
+  { id: "UCHheEmSTX_NaAHSq2uwmlMg", name: "Marinelord", lang: "fr", keep: "notOther" },
+  { id: "UCBzfveDzrpCUcowXcqFhT-g", name: "Valdemar", lang: "en", keep: "notOther" },
+  { id: "UC5t4uiC5T6sLI_nYMSH_6IQ", name: "Elyona", lang: "fr", keep: "notOther" },
+  { id: "UCkQOO6_iQkPxqK2j4MBUznw", name: "DeMu", lang: "fr", keep: "notOther" },
+  { id: "UCJYPsyIdAAKSmM0o7B16ZVQ", name: "Mao Mao", lang: "en", keep: "notOther" },
+  { id: "UC08uPtQCLfw-BmH5BF4yXGA", name: "Corvinus", lang: "en", keep: "aoe4" },
+  { id: "UCz3evO094jn96uz8aGAw53Q", name: "Jeando Gaming", lang: "fr", keep: "aoe4" },
   { id: "UCidjrp1fZd8TehYD2eYYPvg", name: "Age of Empires", lang: "en", keep: "aoe4" },
 ];
 

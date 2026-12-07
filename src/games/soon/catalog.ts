@@ -20,6 +20,8 @@ export type SoonGame = {
   rail: string;
   glow: string;
   sections: SoonSection[];
+  /** Sections already open as a real page (their tab becomes a link). */
+  live?: Partial<Record<SoonSection, string>>;
   /** Official art from the publisher's own site or store page (Steam, Blizzard, Riot, The Pokémon Company), for the home tile. */
   art: { src: string; position?: string };
 };
@@ -32,6 +34,7 @@ export const SOON_GAMES: SoonGame[] = [
     rail: "#3f5f9e",
     glow: "#3d8bff",
     sections: ["tierList", "guides", "players", "esport", "videos"],
+    live: { videos: "/wow/videos" },
     art: {
       src: "https://blz-contentstack-images.akamaized.net/v3/assets/blt9c12f249ac15c7ec/blt95337a370ecaa8b8/6ab1bdcb4b66aa5dac91d54b/BG_Masthead_3_2600.jpg",
       position: "25% 40%",

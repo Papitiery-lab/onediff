@@ -40,11 +40,17 @@ async function PlannedTabs({ game }: { game: SoonGame }) {
         <span aria-current="page" className="-mb-px shrink-0 rounded-t-lg border-b-2 border-info bg-info/15 px-3.5 py-3 font-semibold">
           {t("home")}
         </span>
-        {game.sections.map((sec) => (
+        {game.sections.map((sec) =>
+          game.live?.[sec] ? (
+            <Link key={sec} href={game.live[sec]} className="-mb-px shrink-0 border-b-2 border-transparent px-3.5 py-3 text-muted-foreground transition-colors hover:text-foreground">
+              {t(TAB[sec])}
+            </Link>
+          ) : (
           <span key={sec} title={s("tabSoon")} className="-mb-px shrink-0 border-b-2 border-transparent px-3.5 py-3 text-muted-foreground/75">
             {t(TAB[sec])}
           </span>
-        ))}
+          ),
+        )}
       </ScrollRow>
     </div>
   );

@@ -1472,6 +1472,14 @@
       "title": "League of Legends esports",
       "description": "Results, schedule and winners of League of Legends tournaments: Worlds, LCK, LEC, LPL, LCS and the other major leagues."
     },
+    "wowVideos": {
+      "title": "World of Warcraft videos",
+      "description": "The latest WoW videos: guides, tier lists, patches and PvP, in French and English."
+    },
+    "pokemonVideos": {
+      "title": "Pokémon Champions videos",
+      "description": "The latest VGC and Pokémon Champions videos: teams, guides and tournaments, in French and English."
+    },
     "lolVideos": {
       "title": "League of Legends videos",
       "description": "The latest LoL videos: tier lists, guides, patches and esports, in French and English."
@@ -2385,6 +2393,35 @@
     "seeAll": "All esports",
     "tournamentSeo": "Results, standings and teams of the tournament."
   },
+  "GameVideos": {
+    "title": "Videos",
+    "loading": "Loading…",
+    "latest": "Latest videos",
+    "popular": "Most viewed",
+    "views": "{n} views",
+    "langFilter": "Language",
+    "lang": "{l, select, fr {French} en {English} other {All}}",
+    "topicFilter": "Topic",
+    "topic": {
+      "all": "All",
+      "tierlist": "Tier list",
+      "guide": "Guides",
+      "patch": "Patches",
+      "esport": "Esports"
+    },
+    "roleFilter": "Role",
+    "role": {
+      "all": "All",
+      "jungle": "Jungle",
+      "top": "Top",
+      "mid": "Mid",
+      "adc": "ADC",
+      "support": "Support"
+    },
+    "empty": "No video for this filter.",
+    "unavailable": "YouTube isn't responding right now. Try again in a few minutes.",
+    "source": "Videos: YouTube, channels {channels}."
+  },
   "LolVideos": {
     "title": "Videos",
     "loading": "Loading…",
@@ -2400,6 +2437,15 @@
       "guide": "Guides",
       "patch": "Patches",
       "esport": "Esports"
+    },
+    "roleFilter": "Role",
+    "role": {
+      "all": "All",
+      "jungle": "Jungle",
+      "top": "Top",
+      "mid": "Mid",
+      "adc": "ADC",
+      "support": "Support"
     },
     "empty": "No video for this filter.",
     "unavailable": "YouTube isn’t answering right now. Try again in a few minutes.",
