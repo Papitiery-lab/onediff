@@ -20,7 +20,7 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-07",
-    title: b("Pronostics, comptes, et cinq jeux qui s'étoffent", "Predictions, accounts, and five games growing"),
+    title: b("Pronostics, comptes, et six jeux qui s'étoffent", "Predictions, accounts, and six games growing"),
     summary: b(
       "Tu peux maintenant parier des 1Coins sur les matchs e-sport, te connecter avec un mot de passe ou Battle.net, et StarCraft II, TFT, LoL et Pokémon Champions gagnent de grosses pages.",
       "You can now bet 1Coins on esports matches, sign in with a password or Battle.net, and StarCraft II, TFT, LoL and Pokémon Champions get big new pages.",
@@ -34,12 +34,20 @@ export const NOTES: ReleaseNote[] = [
           b("Prime hebdomadaire de 200 1Coins et récompenses à chaque palier de badge. Un lien « Pronostiquer » apparaît sur chaque match et une entrée dans le menu Compétition.", "A weekly bonus of 200 1Coins and rewards at every badge tier. A “Predict” link appears on every match and in the Competition menu."),
           b("Connexion par e-mail ou pseudo + mot de passe, pseudo unique modifiable, mot de passe oublié par e-mail.", "Sign in with email or username + password, a unique editable username, and password reset by email."),
           b("Connexion Battle.net (BattleTag vérifié), pour StarCraft II et WoW.", "Battle.net sign-in (verified BattleTag), for StarCraft II and WoW."),
+          b("Pronostics sur tous les jeux, avec une page multijeux. Les matchs de CS2, Valorant et Rocket League arrivent via PandaScore.", "Predictions on every game, with a multi-game page. CS2, Valorant and Rocket League matches come in through PandaScore."),
+          b("1Coins rééquilibrés : gains de badges revus et solde détaillé pour comprendre d'où viennent tes pièces.", "1Coins rebalanced: badge rewards revisited and a detailed balance so you see where your coins come from."),
+          b("Mes comptes : Battle.net et Riot ID listés, plusieurs comptes par plateforme, un résumé en tête de Mon profil.", "My accounts: Battle.net and Riot ID listed, several accounts per platform, and a summary at the top of My profile."),
+          b("Ligues, habitudes de jeu et une page Progression avec des courbes pour voir tes progrès dans AoE IV.", "Leagues, play habits and a Progression page with curves so you can see your AoE IV progress."),
         ],
       },
       {
         title: b("Tout le site", "Whole site"),
         items: [
           b("Nouvelles icônes de jeux en illustrations pixel arcade, aussi sur les tuiles de la page d'accueil.", "New game icons as pixel-arcade illustrations, also on the home page tiles."),
+          b("Mode jour adouci : fond bleuté, couleurs plus marquées et plus faciles à lire.", "Softer day mode: a bluish background and bolder colors that are easier to read."),
+          b("Les mêmes onglets dans tous les jeux : Accueil, Mon profil, Méta, Apprendre, Outils, Compétition.", "The same tabs in every game: Home, My profile, Meta, Learn, Tools, Competition."),
+          b("Vidéos de tous les jeux : des créateurs pour LoL, WoW, TFT, Pokémon et AoE IV, au même endroit.", "Videos for every game: creators for LoL, WoW, TFT, Pokémon and AoE IV, in one place."),
+          b("Une page Notes de version, avec un lien en bas de chaque page.", "A Release notes page, with a link at the bottom of every page."),
         ],
       },
       {
@@ -50,6 +58,10 @@ export const NOTES: ReleaseNote[] = [
           b("Analyse plus juste : coût des âges vérifié, raids et défense mieux lus, économie du joueur lue, builds prioritaires.", "Fairer analysis: age-up costs checked, raids and defense better read, player economy read, priority builds."),
           b("Historique : dépli sans APM, joueurs cliquables, répartition des ressources par joueur (armée, économie, autre, non dépensé) et efficacité des combats.", "History: expandable games without APM, clickable players, per-player resource split (army, economy, other, unspent) and fight efficiency."),
           b("E-sport : phases finales en premier, derniers matchs joués en tête, joueur de chaque civ dans l'info-bulle, liserés vert et rouge pour gagnant et perdant. Match-ups classés 1v1 / équipe avec drapeaux, page Regarder plus lisible.", "Esports: playoffs first, latest played matches on top, each civ's player in the tooltip, green and red edges for winner and loser. Matchups sorted 1v1 / team with flags, a clearer Watch page."),
+          b("Statistiques complètes : toutes tes parties de tous tes comptes sont lues, par saison, pour retrouver les mêmes chiffres qu'aoe4world.", "Complete stats: all the games of all your accounts are read, by season, so you find the same numbers as aoe4world."),
+          b("Classement et Elo actuels, en solo et en équipe, de chaque joueur : en haut de l'analyse, dans le tableau final et dans l'historique.", "Current rank and Elo, solo and team, for every player: at the top of the analysis, in the end table and in the history."),
+          b("Tier list des pros basée sur le dernier grand tournoi, avec les cartes hybrides (eau et terre) mieux reconnues. Joueurs pros avec drapeaux et ligne entière cliquable.", "Pro tier list based on the latest big tournament, with hybrid maps (water and land) better recognized. Pro players with flags and a fully clickable row."),
+          b("Les builds des meilleurs joueurs sont maintenant juste sous « Comparer à un build ».", "The top players' builds now sit right under “Compare to a build”."),
         ],
       },
       {
@@ -65,12 +77,21 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("Nouveau module : champions par coût, traits, objets, augments, e-sport et vidéos (créateurs francophones et internationaux).", "New module: champions by cost, traits, items, augments, esports and videos (French-speaking and international creators)."),
           b("Fiches de champion, objets avec recettes et filtres par statistique, tournois dans le site, filtre « tier list » dans les vidéos.", "Champion pages, items with recipes and stat filters, tournaments inside the site, and a “tier list” filter in the videos."),
+          b("Traits sur les champions (liste, recherche, fiche) et données mises à jour chaque jour automatiquement.", "Traits on champions (list, search, page) and data refreshed automatically every day."),
         ],
       },
       {
         title: b("League of Legends", "League of Legends"),
         items: [
           b("Accueil enrichi, e-sport intégré (logos, vainqueurs, tournois) et vidéos filtrables.", "Richer home page, integrated esports (logos, winners, tournaments) and filterable videos."),
+          b("Pronostics sur les matchs et menu Compétition aligné sur les autres jeux.", "Predictions on matches and a Competition menu in line with the other games."),
+        ],
+      },
+      {
+        title: b("World of Warcraft", "World of Warcraft"),
+        items: [
+          b("Nouveau module Retail : fiche de personnage, objectif Mythique+ de 3 600, e-sport, guides et pistes de butin.", "New Retail module: character page, a 3,600 Mythic+ goal, esports, guides and loot leads."),
+          b("WoW Forever est annoncé : ses données ne sont pas encore lisibles, on y revient dès que possible.", "WoW Forever is announced: its data is not readable yet, we will come back to it as soon as we can."),
         ],
       },
       {
@@ -78,6 +99,7 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("Nouveau module : Pokédex, attaques, objets, tournois (Limitless), équipes de référence avec codes de location, constructeur d'équipe avec import / export Showdown et résultats de combats.", "New module: Pokédex, moves, items, tournaments (Limitless), reference teams with rental codes, a team builder with Showdown import / export and battle results."),
           b("Simulateur de combat, badges de type colorés, historique de combats et images de secours.", "Battle simulator, colored type badges, battle history and fallback images."),
+          b("Combat d'équipe contre 1DIFF, menu Méta, filtre sur deux types et pronostics sur les tournois.", "Team battles against 1DIFF, a Meta menu, a two-type filter and predictions on tournaments."),
         ],
       },
     ],
