@@ -116,6 +116,44 @@ export function buildSteps(player: SummaryPlayer, limit = 30): Step[] {
   return steps.sort((a, b) => a.at - b.at).slice(0, limit);
 }
 
+/** A step of the build order as played: every building, technology and age, units grouped by kind. */
+export type PlayedStep = Step & { count: number };
+
+/**
+ * The build order a player really played, up to `until` seconds, in the shape of a written
+ * build: each building placed (a second house is a step too), each technology, each age,
+ * and the units produced, grouped by kind within `slice` seconds. Villagers are left out:
+ * they are counted apart.
+ */
+export function playedBuild(player: SummaryPlayer, until: number, slice = 30): PlayedStep[] {
+  const out: PlayedStep[] = [];
+  const civ = player.civilization;
+  for (const b of player.buildOrder) {
+    if (b.type === "Animal") continue;
+    const key = itemKey(b.icon);
+    if (isVillager(key)) continue;
+    const opts = { civ, type: b.type, icon: b.icon };
+    const upgrade = b.type === "Age" ? null : upgradeLabel(b.icon, key, civ);
+    const name = b.type === "Age" ? (AGES[Number(b.icon.match(/(\d)$/)?.[1])] ?? "Nouvel âge") : (upgrade ?? label(key, "fr", opts));
+    const named = b.type === "Age" || upgrade !== null || resolve(key, opts) !== undefined;
+    const base = { type: b.type, label: name, key, icon: b.icon, pbgid: b.pbgid, named };
+    // Buildings carry their placing times; units, technologies and ages their finishing times.
+    const times = (b.type === "Building" ? (b.constructed.length ? b.constructed : b.finished) : b.finished).filter((t) => t > 0 && t <= until);
+    if (b.type === "Unit") {
+      const bySlice = new Map<number, number[]>();
+      for (const t of times) bySlice.set(Math.floor(t / slice), [...(bySlice.get(Math.floor(t / slice)) ?? []), t]);
+      for (const ts of bySlice.values()) out.push({ ...base, at: Math.min(...ts), count: ts.length });
+    } else if (b.type === "Age") {
+      if (times.length) out.push({ ...base, at: Math.min(...times), count: 1 });
+    } else {
+      for (const t of new Set(times)) out.push({ ...base, at: t, count: 1 });
+    }
+  }
+  // Same time: the age first, then buildings, technologies and units.
+  const order: Record<string, number> = { Age: 0, Building: 1, Upgrade: 2, Unit: 3 };
+  return out.sort((a, b) => a.at - b.at || (order[a.type] ?? 4) - (order[b.type] ?? 4));
+}
+
 const total = (r: Record<string, number>) => r.total ?? Object.values(r).reduce((s, v) => s + (v || 0), 0);
 
 export function opportunities(mine: PlayerReport[], theirs: PlayerReport[]): Opportunity[] {

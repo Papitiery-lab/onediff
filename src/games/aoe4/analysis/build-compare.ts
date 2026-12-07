@@ -43,18 +43,25 @@ export function stepVillagers(step: BuildStepDetail): number {
   return num(step.builders) + num(step.food) + num(step.wood) + num(step.gold) + num(step.stone);
 }
 
-/** Villager count over time in a build order, sorted by time. */
-export function referenceCheckpoints(build: BuildOrder): Checkpoint[] {
-  const raw = build.steps.flatMap((s) => s.steps).map((st) => ({ t: parseTime(st.time), villagers: stepVillagers(st) }));
+type TimedStep = Checkpoint & { index: number };
+
+/** Every step of a build, flattened across age sections, with the age it belongs to. */
+function flatSteps(build: BuildOrder) {
+  return build.steps.flatMap((sec) => sec.steps.map((st) => ({ st, age: st.age ?? sec.age })));
+}
+
+/** Time of each step that asks for villagers: the author's time, else an interpolated one. */
+function timeSteps(build: BuildOrder): { start: number; timed: TimedStep[] } {
+  const raw = flatSteps(build).map(({ st }, index) => ({ t: parseTime(st.time), villagers: stepVillagers(st), index }));
   const steps = raw.filter((s) => s.villagers > 0);
-  const out: Checkpoint[] = [];
+  const timed: TimedStep[] = [];
   // The first step gives the starting villagers (3 mounted ones for the Jin, 6 for most civs).
   const start = steps[0] && (steps[0].t ?? 0) === 0 ? steps[0].villagers : START_VILLAGERS;
   let prev = { t: 0, villagers: start };
   for (let i = 0; i < steps.length; i++) {
     const s = steps[i];
     if (s.t !== null) {
-      out.push({ t: s.t, villagers: s.villagers, estimated: false });
+      timed.push({ t: s.t, villagers: s.villagers, estimated: false, index: s.index });
       prev = { t: s.t, villagers: s.villagers };
       continue;
     }
@@ -67,14 +74,49 @@ export function referenceCheckpoints(build: BuildOrder): Checkpoint[] {
       t = prev.t + Math.max(0, s.villagers - prev.villagers) * VILLAGER_TIME;
     }
     t = Math.max(prev.t, Math.round(t));
-    out.push({ t, villagers: s.villagers, estimated: true });
+    timed.push({ t, villagers: s.villagers, estimated: true, index: s.index });
     prev = { t, villagers: Math.max(prev.villagers, s.villagers) };
   }
+  return { start, timed };
+}
+
+/** Villager count over time in a build order, sorted by time. */
+export function referenceCheckpoints(build: BuildOrder): Checkpoint[] {
+  const { start, timed } = timeSteps(build);
   // Keep the count non-decreasing in time: a step that moves villagers lowers no total.
   let max = start;
-  return out
+  return timed
     .sort((a, b) => a.t - b.t)
-    .map((c) => ({ ...c, villagers: (max = Math.max(max, c.villagers)) }));
+    .map(({ t, villagers, estimated }) => ({ t, estimated, villagers: (max = Math.max(max, villagers)) }));
+}
+
+export type ReferenceStep = {
+  t: number;
+  /** The author gave no time: it is estimated from the villager count. */
+  estimated: boolean;
+  /** Villagers the build has at this step (never lower than at the step before). */
+  villagers: number;
+  age?: number;
+  /** aoe4guides HTML: render it with RichText, never as raw HTML. */
+  description?: string;
+};
+
+/** The steps of a build order in reading order, each with a time, to set next to the game. */
+export function referenceSteps(build: BuildOrder): ReferenceStep[] {
+  const { start, timed } = timeSteps(build);
+  const byIndex = new Map(timed.map((x) => [x.index, x]));
+  let t = 0;
+  let villagers = start;
+  return flatSteps(build)
+    .map(({ st, age }, index) => {
+      const x = byIndex.get(index);
+      const own = x?.t ?? parseTime(st.time);
+      // A step without villagers or time happens with the step before it.
+      t = Math.max(t, own ?? t);
+      villagers = Math.max(villagers, x?.villagers ?? 0);
+      return { t, estimated: x ? x.estimated : own === null, villagers, age, description: st.description };
+    })
+    .filter((s) => s.description?.trim());
 }
 
 /** Reference villager count at time t (step function: the last checkpoint reached). */
@@ -84,10 +126,16 @@ function referenceAt(points: Checkpoint[], t: number): number {
   return v;
 }
 
-function villagersAt(player: SummaryPlayer, t: number): number {
+/** When each villager came out (the starting ones at 0), sorted. Deaths are not in the summary. */
+export function villagerTimes(player: SummaryPlayer): number[] {
   return player.buildOrder
     .filter((b) => b.type === "Unit" && /\/units\/(mounted_)?villager$/.test(b.icon))
-    .reduce((n, b) => n + b.finished.filter((x) => x <= t).length, 0);
+    .flatMap((b) => b.finished)
+    .sort((a, b) => a - b);
+}
+
+function villagersAt(player: SummaryPlayer, t: number): number {
+  return villagerTimes(player).filter((x) => x <= t).length;
 }
 
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;

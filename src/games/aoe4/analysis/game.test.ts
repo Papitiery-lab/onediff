@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { GameSummary } from "@/games/aoe4/aoe4world/types";
 import summary from "./__fixtures__/game-263557723-summary.json";
-import { analyzeWholeGame, buildSteps, itemKey, unitLines } from "./game";
+import { analyzeWholeGame, buildSteps, itemKey, playedBuild, unitLines } from "./game";
 
 // Real 2v2 game on The Pit (2 Dec 2026): Papitiery (Jin) and Algea (Scots) against FEDA (Vikings) and meftunroket (Byzantines).
 const game = summary as unknown as GameSummary;
@@ -68,5 +68,18 @@ describe("analyzeWholeGame", () => {
     const r = analyzeWholeGame(game, 1);
     expect(r.me).toBeNull();
     expect(r.opportunities).toEqual([]);
+  });
+});
+
+describe("playedBuild", () => {
+  const jin = game.players.find((p) => p.civilization === "jin_dynasty")!;
+  const steps = playedBuild(jin, 600);
+  it("lists every house placed, not only the first", () => {
+    expect(steps.filter((s) => s.key === "house").map((s) => s.at)).toEqual([28, 416, 577]);
+  });
+  it("leaves villagers out and stays in time order within the span", () => {
+    expect(steps.some((s) => /villager/.test(s.key ?? ""))).toBe(false);
+    expect(steps.every((s, i) => s.at <= 600 && (i === 0 || s.at >= steps[i - 1].at))).toBe(true);
+    expect(steps.find((s) => s.type === "Age")?.at).toBe(245);
   });
 });

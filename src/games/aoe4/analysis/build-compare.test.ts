@@ -3,7 +3,7 @@ import type { BuildOrder } from "@/games/aoe4/aoe4guides/types";
 import type { GameSummary } from "@/games/aoe4/aoe4world/types";
 import build from "@/games/aoe4/aoe4guides/__fixtures__/build-knight-rush.json";
 import summary from "./__fixtures__/game-263557723-summary.json";
-import { compareToBuild, referenceCheckpoints, stepVillagers } from "./build-compare";
+import { compareToBuild, referenceCheckpoints, referenceSteps, stepVillagers, villagerTimes } from "./build-compare";
 
 const game = summary as unknown as GameSummary;
 const ref = build as unknown as BuildOrder;
@@ -39,5 +39,25 @@ describe("compareToBuild", () => {
     // Feudal at 4:05 against 3:10 in the build.
     expect(c.ages[0]).toMatchObject({ age: 2, reference: 190, mine: 245, diff: 55 });
     expect(c.verdict).toMatch(/^Féodal 0:55 plus tard que le build/);
+  });
+});
+
+describe("referenceSteps", () => {
+  const steps = referenceSteps(ref);
+  it("gives every written step a time that never goes back", () => {
+    expect(steps).toHaveLength(5);
+    for (let i = 1; i < steps.length; i++) expect(steps[i].t).toBeGreaterThanOrEqual(steps[i - 1].t);
+    expect(steps.every((s) => s.description)).toBe(true);
+  });
+  it("keeps the author's times", () => {
+    expect(steps.some((s) => s.t === 190 && !s.estimated)).toBe(true);
+  });
+});
+
+describe("villagerTimes", () => {
+  it("counts the starting villagers at 0", () => {
+    const ts = villagerTimes(me);
+    expect(ts[0]).toBe(0);
+    expect(ts).toEqual([...ts].sort((a, b) => a - b));
   });
 });
