@@ -2215,7 +2215,28 @@
     "training": "Entraînement",
     "trainCta": "Entraîne-toi contre 1DIFF",
     "trainCtaHint": "Joue ton équipe contre une équipe de référence sur le site, puis enregistre le résultat ici.",
-    "includeTraining": "Compter les entraînements contre 1DIFF"
+    "includeTraining": "Compter les entraînements contre 1DIFF",
+    "review": {
+      "goodTitle": "Bien joué",
+      "workTitle": "À travailler",
+      "kos": "Tu as mis K.O. {n, plural, one {# Pokémon adverse} other {# Pokémon adverses}} (sur {of}).",
+      "superEffective": "{n} attaques super efficaces : tu as bien lu les types.",
+      "damageEdge": "Tu as infligé bien plus de dégâts que tu n'en as reçu ({dealt} % contre {taken} %).",
+      "speedControl": "Tu as pris le contrôle de la vitesse (Vent Arrière ou Distorsion).",
+      "protects": "Ton Abri a bloqué {n, plural, one {# attaque} other {# attaques}} au bon moment.",
+      "statuses": "Tu as infligé {n, plural, one {# altération} other {# altérations}} de statut.",
+      "mega": "Tu as utilisé ta Méga-Évolution.",
+      "firstBlood": "Premier K.O. pour toi, au tour {n}.",
+      "keepGoing": "Chaque combat t'apprend la méta : continue !",
+      "immune": "{n, plural, one {# attaque} other {# attaques}} sur une immunité : vérifie les types (et les talents comme Lévitation) avant d'attaquer.",
+      "seTaken": "Tu as encaissé {n} coups super efficaces : pense à changer de Pokémon ou à utiliser Abri face à une menace.",
+      "resisted": "{n} attaques résistées : vise plutôt le Pokémon que ton attaque touche fort.",
+      "megaMissed": "Ton équipe avait une Méga-Gemme, mais tu n'as pas méga-évolué.",
+      "earlyLoss": "Tu as perdu un Pokémon dès le tour {n} : revois tes Pokémon envoyés en premier.",
+      "noSpeed": "L'adversaire a souvent frappé en premier : essaie Vent Arrière, Distorsion ou un Pokémon plus rapide.",
+      "missed": "{n} attaques ratées : une attaque plus précise peut être plus sûre.",
+      "clean": "Rien de flagrant à corriger : combat propre !"
+    }
   },
   "Tft": {
     "title": "Teamfight Tactics",
@@ -2771,7 +2792,45 @@
         "encore": "Encore",
         "leechseed": "Vampigraine"
       }
-    }
+    },
+    "step1": "1. Ton équipe",
+    "step2": "2. L'équipe de 1DIFF",
+    "youPlay": "Tu joues : {team}",
+    "filterPlan": "Filtrer par style de jeu",
+    "allTeams": "Toutes",
+    "mineOnly": "Mes équipes",
+    "referenceTeam": "Équipe de référence",
+    "showMore": "Voir les {n} autres",
+    "showLess": "Voir moins",
+    "arch": {
+      "rain": "Pluie",
+      "sun": "Soleil",
+      "sand": "Sable",
+      "snow": "Neige",
+      "trickroom": "Distorsion",
+      "tailwind": "Vent Arrière",
+      "offense": "Offensive",
+      "balance": "Équilibrée"
+    },
+    "playing": "Le tour se joue…",
+    "skip": "Passer l'animation",
+    "uses": "{mon} utilise {move}",
+    "fx": {
+      "super": "Super efficace !",
+      "crit": "Critique !",
+      "resisted": "Pas très efficace",
+      "immune": "Aucun effet",
+      "miss": "Raté !"
+    },
+    "cat": {
+      "Physical": "Physique",
+      "Special": "Spéciale",
+      "Status": "Statut"
+    },
+    "spread": "Touche les deux adversaires",
+    "tipPower": "Puiss.",
+    "tipAcc": "Préc.",
+    "tipPrio": "Prio."
   },
   "Aoe4Habits": {
     "leaguesTitle": "Tes ligues",

@@ -81,6 +81,7 @@ function view(battle: Battle, n: 0 | 1, brought: boolean): SideView {
   const own = n === 0;
   const mons: MonView[] = side.pokemon.map((p, i) => ({
     species: speciesId(p.species.name),
+    name: p.name,
     slot: i + 1,
     hp: own ? p.hp : p.hp && Math.max(1, Math.floor((100 * p.hp) / p.maxhp)),
     maxhp: own ? p.maxhp : 100,
@@ -88,8 +89,8 @@ function view(battle: Battle, n: 0 | 1, brought: boolean): SideView {
     fainted: p.fainted || p.hp <= 0,
     active: p.isActive ? p.position : -1,
     boosts: Object.fromEntries(Object.entries(p.boosts).filter(([, v]) => v)),
-    // Champions' tournaments use open team sheets: items, abilities and attacks of both teams are public.
-    item: p.item,
+    // The opponent's items stay hidden, as in the game (the log tells when one is used).
+    item: own ? p.item : "",
     ability: battle.dex.abilities.get(p.ability).name,
     moves: p.moveSlots.map((m) => m.id),
     brought,

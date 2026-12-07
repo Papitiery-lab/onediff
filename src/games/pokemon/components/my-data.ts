@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { speciesById } from "../dex";
 import { emptyPoints, type SetData } from "../showdown";
+import type { Review } from "../arena/review";
 
 /**
  * The player's own data, kept in the browser (no account yet): saved teams and the log of battles.
@@ -37,6 +38,8 @@ export type Battle = {
   lesson: string;
   /** Played on 1DIFF against the site's scripted opponent (team battle page), not in the game. */
   training?: boolean;
+  /** For a training battle: what the log says went well and what to work on (counts, written out on the page). */
+  review?: Review;
 };
 
 export const TEAMS_KEY = "1diff:pokemon:teams";

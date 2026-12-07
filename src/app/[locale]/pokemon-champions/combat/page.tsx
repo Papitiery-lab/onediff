@@ -39,19 +39,24 @@ async function Header() {
 }
 
 /** Proven teams used when the live sources can't be read: classic Champions cores. */
-const FALLBACK: { label: string; mons: string[] }[] = [
-  { label: "Rain", mons: ["pelipper", "archaludon", "basculegion", "incineroar", "sinistcha", "garchomp"] },
-  { label: "Trick Room", mons: ["sinistcha", "kingambit", "incineroar", "farigiraf", "hatterene", "torkoal"] },
-  { label: "Sun", mons: ["charizardmegay", "venusaur", "incineroar", "garchomp", "whimsicott", "dragonite"] },
-  { label: "Balance", mons: ["garchomp", "incineroar", "rotomwash", "dragonite", "kingambit", "gengar"] },
+const FALLBACK: string[][] = [
+  ["pelipper", "archaludon", "basculegion", "incineroar", "sinistcha", "garchomp"],
+  ["sinistcha", "kingambit", "incineroar", "farigiraf", "hatterene", "snorlax"],
+  ["charizardmegay", "venusaur", "incineroar", "garchomp", "whimsicott", "dragonite"],
+  ["garchomp", "incineroar", "rotomwash", "dragonite", "kingambit", "gengar"],
 ];
+
+const WEATHER_ABILITIES = ["Drizzle", "Drought", "Sand Stream", "Snow Warning"];
 
 const setsOf = (ids: string[], meta: Meta | null): SetData[] =>
   ids.flatMap((id) => {
     const sp = speciesById(id);
     if (!sp) return [];
     const p = presetFromMeta(sp, meta?.mons.find((m) => toId(m.name) === id));
-    return [{ species: id, item: p.item, ability: p.ability, nature: p.nature, moves: p.moves, points: p.points }];
+    // Without ladder statistics, a weather setter gets its weather ability (Pelipper: Drizzle, not Keen Eye).
+    const weather = sp.abilities.find((a) => WEATHER_ABILITIES.includes(a));
+    const ability = p.from === "default" && weather ? weather : p.ability;
+    return [{ species: id, item: p.item, ability, nature: p.nature, moves: p.moves, points: p.points }];
   });
 
 /** The reference teams (Victory Road's replica list) with each Pokémon's usual set from the ranked statistics. */
@@ -62,7 +67,8 @@ async function Body() {
     .slice(0, 40)
     .map((tm, i) => ({
       id: `vr${i}`,
-      label: `${tm.player} · ${tm.result} · ${tm.event}`.slice(0, 90),
+      label: "",
+      detail: `${tm.player} · ${tm.result} · ${tm.event}`.slice(0, 90),
       sets: setsOf(tm.mons.map((n) => speciesByName(n)?.id).filter((x): x is string => !!x), meta),
     }))
     .filter((x) => x.sets.length >= 4);
@@ -74,7 +80,7 @@ async function Body() {
       if (s.item) seen.add(s.item);
     }
   }
-  const references = refs.length ? refs : FALLBACK.map((f, i) => ({ id: `fb${i}`, label: f.label, sets: setsOf(f.mons, meta) })).filter((x) => x.sets.length >= 4);
+  const references = refs.length ? refs : FALLBACK.map((mons, i) => ({ id: `fb${i}`, label: "", detail: "", sets: setsOf(mons, meta) })).filter((x) => x.sets.length >= 4);
   // The battle screen's texts go to this page only, not to every page of the site.
   return (
     <NextIntlClientProvider messages={{ PokemonArena: messages.PokemonArena }}>

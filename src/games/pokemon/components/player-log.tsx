@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import { pct, shortDate, type Lang } from "@/i18n/format";
 import { speciesById, SPECIES, speciesName } from "../dex";
 import { MonSprite } from "./marks";
+import { reviewPoints, type Review } from "../arena/review";
 import { MODE_PICKS, newId, useBattles, useTeams, type Battle, type Mode } from "./my-data";
 
 const winRate = (list: Battle[]) => (list.length ? (list.filter((e) => e.win).length / list.length) * 100 : 0);
@@ -298,6 +299,7 @@ export function PlayerLog({ refTeams = [] }: { refTeams?: { name: string; specie
                         <ol className="list-decimal space-y-0.5 pl-5 text-muted-foreground">{e.timeline.map((l, i) => <li key={i}>{l}</li>)}</ol>
                       )}
                       {e.lesson && <p className="rounded-md bg-muted/60 px-3 py-2"><span className="font-semibold">{t("lesson")} : </span>{e.lesson}</p>}
+                      {e.review && <BattleReview review={e.review} />}
                       <button type="button" onClick={() => { updateBattles((cur) => cur.filter((x) => x.id !== e.id)); toast(t("removed")); }} className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-danger">
                         <Trash2 className="size-3.5" aria-hidden /> {t("remove")}
                       </button>
@@ -309,6 +311,25 @@ export function PlayerLog({ refTeams = [] }: { refTeams?: { name: string; specie
           </ul>
         )}
       </section>
+    </div>
+  );
+}
+
+/** What went well and what to work on in a training battle, read from its log. */
+function BattleReview({ review }: { review: Review }) {
+  const t = useTranslations("PokemonPlayer");
+  const { good, work } = reviewPoints(review);
+  const say = (k: string, v?: Record<string, number>) => t(`review.${k}` as "review.kos", v as { n: number; of: number });
+  return (
+    <div className="grid gap-3 sm:grid-cols-2">
+      <div className="space-y-1 rounded-md border border-success/30 bg-success/10 px-3 py-2">
+        <p className="text-xs font-semibold text-success uppercase">{t("review.goodTitle")}</p>
+        <ul className="list-disc space-y-0.5 pl-4">{good.map((p) => <li key={p.key}>{say(p.key, p.values)}</li>)}</ul>
+      </div>
+      <div className="space-y-1 rounded-md border border-warning/40 bg-warning/10 px-3 py-2">
+        <p className="text-xs font-semibold text-warning uppercase">{t("review.workTitle")}</p>
+        <ul className="list-disc space-y-0.5 pl-4">{work.map((p) => <li key={p.key}>{say(p.key, p.values)}</li>)}</ul>
+      </div>
     </div>
   );
 }
