@@ -1999,7 +1999,8 @@
     "guide": "How it works",
     "coinsBalance": "Your balance",
     "coinsBreakdown": "{start} to start, {bets} from bets, {grants} from bonuses and badges",
-    "calendarDown": "The {game} calendar is not responding right now, try again in a few minutes."
+    "calendarDown": "The {game} calendar is not responding right now, try again in a few minutes.",
+    "followed": "Tournaments we follow, their matches open as soon as the time and both sides are known:"
   },
   "Pokemon": {
     "homeTitle": "Pokémon Champions",

@@ -37,6 +37,15 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("Pronostics : vote sous chaque match", "Predictions: vote under each match"),
+        items: [
+          b("Age of Empires IV : le vote se fait directement sous chaque match à venir d'un tournoi, sans ouvrir la fiche du match.", "Age of Empires IV: vote right under each upcoming tournament match, without opening the match page."),
+          b("Les tournois à venir sont suivis, pas seulement ceux en cours : leurs matchs s'ouvrent au vote dès que l'horaire et les deux camps sont connus.", "Upcoming tournaments are followed too, not only the running ones: their matches open for votes as soon as the time and both sides are known."),
+          b("La page Pronostics liste les tournois suivis avec un lien direct vers chacun.", "The Predictions page lists the followed tournaments with a direct link to each."),
+          b("Le bouton « Connecte-toi pour voter » affiche enfin son vrai texte.", "The \"Sign in to vote\" button finally shows its real text."),
+        ],
+      },
+      {
         title: b("Compte et pronostics", "Account and predictions"),
         items: [
           b("Pronostics e-sport : vote pour le vainqueur d'un match, gagne des points, grimpe au classement et décroche les badges de Bronze à Conquérant.", "Esports predictions: vote for a match's winner, earn points, climb the leaderboard and unlock badges from Bronze to Conqueror."),

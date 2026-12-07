@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { LP_CIVS, type Match } from "@/esport/liquipedia/tournament";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
@@ -109,6 +110,7 @@ export function MatchCard({
   className,
   href,
   featured = false,
+  vote,
 }: {
   m: Match;
   now: number;
@@ -118,6 +120,8 @@ export function MatchCard({
   href?: string;
   /** The next match at the top of a tournament: its "games and civilizations" and watch buttons show right away. */
   featured?: boolean;
+  /** The vote strip of the match (buttons while it is open, the player's own vote afterwards). */
+  vote?: ReactNode;
 }) {
   const hasGames = m.games.some((g) => g.winner || g.civs[0] || g.civs[1]);
   const detailed = Boolean(href) && (hasGames || featured);
@@ -141,7 +145,8 @@ export function MatchCard({
           );
         })}
         {(live || (featured && !m.winner)) && <WatchLinks m={m} />}
-        {votable && !detailed && (
+        {vote}
+        {!vote && votable && !detailed && (
           <Link href={href!} className="flex items-center gap-1 border-t border-foreground/10 px-2 py-1 text-[11px] font-medium text-mustard hover:underline">
             <span className="truncate">Voter pour ce match (1Coins)</span>
             <span className="ml-auto" aria-hidden>

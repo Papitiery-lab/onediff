@@ -1999,7 +1999,8 @@
     "guide": "Comment ça marche",
     "coinsBalance": "Ton solde",
     "coinsBreakdown": "{start} de départ, {bets} de paris, {grants} de primes et de badges",
-    "calendarDown": "Le calendrier {game} ne répond pas pour l'instant, réessaie dans quelques minutes."
+    "calendarDown": "Le calendrier {game} ne répond pas pour l'instant, réessaie dans quelques minutes.",
+    "followed": "Tournois suivis, leurs matchs s'ouvrent dès que l'horaire et les deux camps sont connus :"
   },
   "Pokemon": {
     "homeTitle": "Pokémon Champions",
