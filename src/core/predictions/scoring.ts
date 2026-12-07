@@ -65,9 +65,9 @@ export function payouts(bets: { id: string; stake: number; status: "won" | "lost
  * reward the first time a badge tier is reached in any game.
  */
 export const WEEKLY_COINS = 200;
-export const TIER_COINS: Record<string, number> = { bronze: 20, silver: 40, gold: 80, platinum: 150, diamond: 250, conqueror: 400 };
+export const TIER_COINS: Record<string, number> = { bronze: 5, silver: 10, gold: 20, platinum: 35, diamond: 60, conqueror: 100 };
 /** Each extra Conqueror level (II, III…) pays this much. */
-export const CONQUEROR_LEVEL_COINS = 100;
+export const CONQUEROR_LEVEL_COINS = 25;
 
 /** Week of a date as "2026-W50", weeks starting on Monday (UTC). */
 export function weekKey(now: Date): string {

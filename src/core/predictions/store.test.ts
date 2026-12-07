@@ -83,6 +83,15 @@ describe("1Coins", () => {
   });
 });
 
+describe("badge coins are priced from today's rates", () => {
+  it("reprices grants paid at old rates", async () => {
+    const a = await user("a");
+    await db.query(`INSERT INTO coin_grants (user_id, kind, ref, amount) VALUES ($1, 'badge', 'aoe4:mastery:jin:bronze', 20), ($1, 'badge', 'aoe4:mastery:jin:silver', 40)`, [a]);
+    const w = await wallet(db, a);
+    expect([w.grants, w.balance]).toEqual([15, 1015]);
+  });
+});
+
 describe("scoring", () => {
   it("voids a vote when the draw changed", () => {
     expect(outcome(1, "Hera", 1, ["Hera", "Viper"])).toEqual({ status: "won", points: 10 });
@@ -112,16 +121,16 @@ describe("other 1Coins sources", () => {
     expect(await claimWeekly(db, a, new Date("2026-12-14T10:00:00Z"))).toBe(200);
     expect((await wallet(db, a)).balance).toBe(1400);
     await db.query(`INSERT INTO user_badges (user_id, game, badge, step) VALUES ($1, 'aoe4', 'mastery:jin', 'silver-1'), ($1, 'aoe4', 'style:cav', 'on')`, [a]);
-    expect(await claimBadgeCoins(db, a)).toBe(60);
+    expect(await claimBadgeCoins(db, a)).toBe(15);
     expect(await claimBadgeCoins(db, a)).toBe(0);
-    expect((await wallet(db, a)).balance).toBe(1460);
+    expect((await wallet(db, a)).balance).toBe(1415);
   });
   it("numbers weeks from Monday", () => {
     expect(weekKey(new Date("2026-12-07T00:00:00Z"))).toBe(weekKey(new Date("2026-12-13T23:00:00Z")));
     expect(weekKey(new Date("2026-12-13T23:00:00Z"))).not.toBe(weekKey(new Date("2026-12-14T00:00:00Z")));
   });
   it("pays each Conqueror level beyond the first", () => {
-    expect(badgeGrants("aoe4", "m", "conqueror-3").reduce((n, g) => n + g.amount, 0)).toBe(20 + 40 + 80 + 150 + 250 + 400 + 200);
+    expect(badgeGrants("aoe4", "m", "conqueror-3").reduce((n, g) => n + g.amount, 0)).toBe(5 + 10 + 20 + 35 + 60 + 100 + 50);
     expect(badgeGrants("aoe4", "m", "on")).toEqual([]);
   });
 });

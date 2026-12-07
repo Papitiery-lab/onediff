@@ -1950,7 +1950,7 @@
     "lost": "Missed",
     "void": "Cancelled",
     "pending": "Waiting for the result.",
-    "yourPoints": "Your points",
+    "yourPoints": "Prediction points",
     "record": "Ranked {rank}, {won} right out of {total}",
     "noVotesYet": "Vote on a match to join the ranking.",
     "nextStep": "{left} more points to the next badge",
@@ -1984,7 +1984,9 @@
     "games": "Games",
     "allGames": "All games",
     "soon": "soon",
-    "guide": "How it works"
+    "guide": "How it works",
+    "coinsBalance": "Your balance",
+    "coinsBreakdown": "{start} to start, {bets} from bets, {grants} from bonuses and badges"
   },
   "Pokemon": {
     "homeTitle": "Pokémon Champions",
