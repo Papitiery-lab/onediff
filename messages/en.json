@@ -2231,7 +2231,28 @@
     "training": "Practice",
     "trainCta": "Practise against 1DIFF",
     "trainCtaHint": "Play your team against a reference team on the site, then save the result here.",
-    "includeTraining": "Count practice battles against 1DIFF"
+    "includeTraining": "Count practice battles against 1DIFF",
+    "review": {
+      "goodTitle": "Well played",
+      "workTitle": "To work on",
+      "kos": "You knocked out {n, plural, one {# opposing Pokémon} other {# opposing Pokémon}} (out of {of}).",
+      "superEffective": "{n} super effective hits: you read the types well.",
+      "damageEdge": "You dealt far more damage than you took ({dealt}% vs {taken}%).",
+      "speedControl": "You took control of speed (Tailwind or Trick Room).",
+      "protects": "Your Protect blocked {n, plural, one {# attack} other {# attacks}} at the right time.",
+      "statuses": "You inflicted {n, plural, one {# status condition} other {# status conditions}}.",
+      "mega": "You used your Mega Evolution.",
+      "firstBlood": "First K.O. was yours, on turn {n}.",
+      "keepGoing": "Every battle teaches you the meta: keep going!",
+      "immune": "{n, plural, one {# attack} other {# attacks}} into an immunity: check types (and abilities like Levitate) before attacking.",
+      "seTaken": "You took {n} super effective hits: switch out or Protect when facing a threat.",
+      "resisted": "{n} resisted attacks: target the Pokémon your attack hits hard.",
+      "megaMissed": "Your team held a Mega Stone, but you never Mega Evolved.",
+      "earlyLoss": "You lost a Pokémon on turn {n}: rethink your leads.",
+      "noSpeed": "The opponent often moved first: try Tailwind, Trick Room or a faster Pokémon.",
+      "missed": "{n} missed attacks: a more accurate attack can be safer.",
+      "clean": "Nothing obvious to fix: a clean battle!"
+    }
   },
   "Tft": {
     "title": "Teamfight Tactics",
@@ -2815,7 +2836,45 @@
         "encore": "Encore",
         "leechseed": "Leech Seed"
       }
-    }
+    },
+    "step1": "1. Your team",
+    "step2": "2. 1DIFF's team",
+    "youPlay": "You play: {team}",
+    "filterPlan": "Filter by play style",
+    "allTeams": "All",
+    "mineOnly": "My teams",
+    "referenceTeam": "Reference team",
+    "showMore": "See {n} more",
+    "showLess": "See less",
+    "arch": {
+      "rain": "Rain",
+      "sun": "Sun",
+      "sand": "Sand",
+      "snow": "Snow",
+      "trickroom": "Trick Room",
+      "tailwind": "Tailwind",
+      "offense": "Offense",
+      "balance": "Balance"
+    },
+    "playing": "The turn is playing…",
+    "skip": "Skip animation",
+    "uses": "{mon} uses {move}",
+    "fx": {
+      "super": "Super effective!",
+      "crit": "Critical!",
+      "resisted": "Not very effective",
+      "immune": "No effect",
+      "miss": "Missed!"
+    },
+    "cat": {
+      "Physical": "Physical",
+      "Special": "Special",
+      "Status": "Status"
+    },
+    "spread": "Hits both foes",
+    "tipPower": "Pow.",
+    "tipAcc": "Acc.",
+    "tipPrio": "Prio."
   },
   "Aoe4Habits": {
     "leaguesTitle": "Your leagues",
