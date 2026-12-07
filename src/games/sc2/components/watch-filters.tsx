@@ -21,7 +21,7 @@ const chip = (on: boolean) =>
 export async function WatchTabs({ current }: { current: "live" | "videos" }) {
   const t = await getTranslations("Sc2");
   return (
-    <nav className="flex gap-2" aria-label={t("watchTitle")}>
+    <nav className="flex flex-wrap gap-2" aria-label={t("watchTitle")}>
       <Link href="/sc2/regarder" className={chip(current === "live")}>{t("tabLive")}</Link>
       <Link href="/sc2/videos" className={chip(current === "videos")}>{t("tabVideos")}</Link>
     </nav>

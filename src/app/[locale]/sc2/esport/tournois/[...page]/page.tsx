@@ -44,7 +44,7 @@ function Player({ side, t, align }: { side: Sc2Side; t: Awaited<ReturnType<typeo
       href={`/sc2/joueurs?q=${encodeURIComponent(side.name)}`}
       className={cn("flex min-w-0 items-center gap-2 hover:text-brand-text", align === "right" && "flex-row-reverse text-right")}
     >
-      <RaceMark race={side.race} label={side.race ? t(`races.${side.race}`) : ""} className="size-6" />
+      <RaceMark race={side.race} label={side.race ? t(`races.${side.race}`) : ""} className="size-5 shrink-0 sm:size-6" />
       <span className={cn("truncate", side.win ? "font-bold" : "text-muted-foreground")}>{side.name}</span>
     </Link>
   );
@@ -102,7 +102,7 @@ async function Body({ params }: { params: Promise<{ page: string[] }> }) {
           {status === "ongoing" && <Radio className="size-3.5" aria-hidden />}
           {t(`status.${status}`)}
         </span>
-        <h1 className="text-4xl font-semibold tracking-tight">{name}</h1>
+        <h1 className="text-3xl font-semibold tracking-tight break-words sm:text-4xl">{name}</h1>
         <p className="flex flex-wrap items-center gap-x-5 gap-y-1 text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
             <CalendarDays className="size-4" aria-hidden />
@@ -146,7 +146,7 @@ async function Body({ params }: { params: Promise<{ page: string[] }> }) {
           <ul className="grid gap-2 lg:grid-cols-2">
             {info.matches.map((m, i) => (
               <li key={i} className="rounded-xl border border-border bg-card">
-                <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3">
+                <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-4 py-3 sm:gap-3">
                   <div className={cn("-ml-4 border-l-4 pl-3", m.a.win ? "border-success" : m.b.win ? "border-danger" : "border-transparent")}>
                     <Player side={m.a} t={t} align="left" />
                   </div>

@@ -23,9 +23,9 @@ export async function TournamentList({ list, result, empty }: { list: Tournament
     <ul className="divide-y divide-border">
       {list.map((x) => (
         <li key={x.url}>
-          <Link href={`/sc2/esport/tournois/${sc2TournamentSlug(x.url)}`} className="group flex items-center gap-3 py-2.5 text-sm hover:text-brand-text">
+          <Link href={`/sc2/esport/tournois/${sc2TournamentSlug(x.url)}`} className="group flex items-center gap-2 py-3 text-sm hover:text-brand-text sm:gap-3">
             <span className="min-w-0 flex-1">
-              <span className="block truncate font-medium">{x.name}</span>
+              <span className="block font-medium break-words sm:truncate">{x.name}</span>
               <span className="block truncate text-xs text-muted-foreground">
                 {result && x.winner ? (
                   <>
@@ -36,7 +36,7 @@ export async function TournamentList({ list, result, empty }: { list: Tournament
                 )}
               </span>
             </span>
-            <span className="shrink-0 text-right text-xs tabular-nums text-muted-foreground">
+            <span className="max-w-[40%] shrink-0 text-right text-xs tabular-nums text-muted-foreground sm:max-w-none">
               <span className="block">{dates(x, lang)}</span>
               {x.prize && <span className="block text-foreground">{x.prize}</span>}
             </span>
