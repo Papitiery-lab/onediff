@@ -6,7 +6,7 @@ import { GameHalo } from "@/components/common/game-halo";
 import { OneMark } from "@/components/common/one-mark";
 
 // The homes have their own big hero (HeroBackdrop).
-const HOMES = new Set(["/", "/aoe4", "/lol", "/sc2"]);
+const HOMES = new Set(["/", "/aoe4", "/lol", "/sc2", "/pokemon-champions"]);
 // Detail pages show the image of their subject instead of the "1" (unit, civilisation, champion).
 const SUBJECT = [/^\/aoe4\/encyclopedie\/[^/]+\/[^/]+/, /^\/lol\/champions\/[^/]+/];
 

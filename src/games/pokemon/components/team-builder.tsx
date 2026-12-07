@@ -1,0 +1,294 @@
+"use client";
+
+import { Trash2 } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import { useEffect, useMemo, useState } from "react";
+import { LocalCombobox, type ComboOption } from "@/components/common/local-combobox";
+import { toast } from "@/components/common/toaster";
+import { cn } from "@/lib/utils";
+import type { Lang } from "@/i18n/format";
+import {
+  ITEMS, MOVES, NATURES, natureMod, SPECIES, speciesById, speciesName, statValue, STATS, TYPES, effectiveness, itemName, moveName, abilityName, type Stat,
+} from "../dex";
+import { emptyPoints, exportTeam, importTeam, MAX_PER_STAT, MAX_POINTS, spentPoints, type SetData } from "../showdown";
+import { CopyButton } from "./copy-button";
+import { ItemIcon } from "./item-icon";
+import { MonSprite, TypeBadgeView } from "./marks";
+
+const KEY = "1diff:pokemon:team";
+type Saved = { team: SetData[]; code: string };
+
+const blank = (species: string): SetData => {
+  const sp = speciesById(species);
+  return { species, item: "", ability: sp?.abilities[0] ?? "", nature: "", moves: [], points: emptyPoints() };
+};
+
+/** Cache of the attacks each Pokémon can learn, fetched on demand (the whole table is too heavy for the page). */
+const learnCache = new Map<string, string[]>();
+function useLearnset(species: string | undefined) {
+  const [moves, setMoves] = useState<string[]>(() => (species ? (learnCache.get(species) ?? []) : []));
+  useEffect(() => {
+    if (!species) return;
+    const hit = learnCache.get(species);
+    if (hit) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setMoves(hit);
+      return;
+    }
+    let live = true;
+    fetch(`/api/pokemon/learnset/${species}`)
+      .then((r) => (r.ok ? r.json() : { moves: [] }))
+      .then((j: { moves: string[] }) => {
+        learnCache.set(species, j.moves);
+        if (live) setMoves(j.moves);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [species]);
+  return moves;
+}
+
+export function TeamBuilder({ initialAdd }: { initialAdd?: string }) {
+  const t = useTranslations("PokemonBuilder");
+  const lang = useLocale() as Lang;
+  const [team, setTeam] = useState<SetData[]>([]);
+  const [code, setCode] = useState("");
+  const [sel, setSel] = useState(0);
+  const [paste, setPaste] = useState("");
+  const [ready, setReady] = useState(false);
+
+  // The team is kept in the browser (no account needed).
+  useEffect(() => {
+    let saved: Saved | null = null;
+    try {
+      saved = JSON.parse(localStorage.getItem(KEY) ?? "null");
+    } catch {}
+    let next = saved?.team?.filter((s) => speciesById(s.species)) ?? [];
+    if (initialAdd && speciesById(initialAdd) && next.length < 6 && !next.some((s) => s.species === initialAdd)) next = [...next, blank(initialAdd)];
+    /* eslint-disable react-hooks/set-state-in-effect */
+    setTeam(next);
+    setCode(saved?.code ?? "");
+    setSel(initialAdd ? Math.max(0, next.findIndex((s) => s.species === initialAdd)) : 0);
+    setReady(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [initialAdd]);
+  useEffect(() => {
+    if (ready) localStorage.setItem(KEY, JSON.stringify({ team, code } satisfies Saved));
+  }, [team, code, ready]);
+
+  const cur = team[sel];
+  const sp = cur && speciesById(cur.species);
+  const learn = useLearnset(cur?.species);
+  const update = (patch: Partial<SetData>) => setTeam((tm) => tm.map((s, i) => (i === sel ? { ...s, ...patch } : s)));
+  const setPoints = (k: Stat, v: number) => {
+    if (!cur) return;
+    const others = spentPoints(cur.points) - cur.points[k];
+    update({ points: { ...cur.points, [k]: Math.max(0, Math.min(MAX_PER_STAT, MAX_POINTS - others, v)) } });
+  };
+
+  const speciesOptions = useMemo<ComboOption[]>(
+    () => SPECIES.map((s) => ({ value: s.id, label: speciesName(s, lang), detail: s.types.join(" / "), aliases: [s.name, s.fr] })),
+    [lang],
+  );
+  const itemOptions = useMemo<ComboOption[]>(
+    () => Object.entries(ITEMS).map(([id, i]) => ({ value: id, label: itemName(id, lang), aliases: [i.name, i.fr] })),
+    [lang],
+  );
+  const moveOptions = useMemo<ComboOption[]>(
+    () => learn.filter((m) => MOVES[m]).map((m) => ({ value: m, label: moveName(m, lang), detail: `${MOVES[m].type}${MOVES[m].bp ? ` · ${MOVES[m].bp}` : ""}`, aliases: [MOVES[m].name, MOVES[m].fr] })),
+    [learn, lang],
+  );
+
+  const add = (id: string) => {
+    if (team.length >= 6) return toast(t("full"));
+    if (team.some((s) => s.species === id)) return toast(t("duplicate"));
+    setTeam([...team, blank(id)]);
+    setSel(team.length);
+  };
+  const remove = (i: number) => {
+    setTeam(team.filter((_, j) => j !== i));
+    setSel(Math.max(0, Math.min(sel, team.length - 2)));
+    toast(t("removed"));
+  };
+
+  // Team balance: for each attacking type, how many members it hits hard and how many resist it.
+  const balance = useMemo(
+    () =>
+      TYPES.map((tp) => {
+        const m = team.map((s) => effectiveness(tp, speciesById(s.species)?.types ?? []));
+        return { tp, weak: m.filter((x) => x > 1).length, res: m.filter((x) => x < 1).length };
+      }),
+    [team],
+  );
+  const itemsDup = team.map((s) => s.item).filter((x, i, a) => x && a.indexOf(x) !== i);
+  const text = exportTeam(team);
+
+  return (
+    <div className="space-y-6">
+      <section className="space-y-3">
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+          {Array.from({ length: 6 }, (_, i) => {
+            const s = team[i];
+            const spc = s && speciesById(s.species);
+            return (
+              <div key={i} className={cn("relative rounded-xl border bg-card p-2 text-center", i === sel && s ? "border-info" : "border-border")}>
+                {spc ? (
+                  <>
+                    <button type="button" onClick={() => setSel(i)} className="flex w-full flex-col items-center gap-1" aria-label={speciesName(spc, lang)}>
+                      <MonSprite species={spc} size={64} />
+                      <span className="w-full truncate text-xs font-semibold">{speciesName(spc, lang)}</span>
+                    </button>
+                    <button type="button" onClick={() => remove(i)} aria-label={t("remove")} className="absolute top-1 right-1 rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-danger">
+                      <Trash2 className="size-3.5" aria-hidden />
+                    </button>
+                  </>
+                ) : (
+                  <div className="grid h-[5.5rem] place-items-center text-xs text-muted-foreground">{i + 1}</div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        {team.length < 6 && (
+          <LocalCombobox inputClassName="h-10 rounded-lg border border-border bg-background px-3 text-sm" key={team.length} options={speciesOptions} label={t("addPokemon")} placeholder={t("addPokemon")} onPick={(o) => add(o.value)} />
+        )}
+      </section>
+
+      {cur && sp && (
+        <section className="space-y-5 rounded-xl border border-border bg-card p-5">
+          <div className="flex flex-wrap items-center gap-3">
+            <MonSprite species={sp} size={56} />
+            <h2 className="text-2xl font-bold">{speciesName(sp, lang)}</h2>
+            {sp.types.map((x) => (
+              <TypeBadgeView key={x} type={x} lang={lang} />
+            ))}
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            <label className="space-y-1.5 text-sm">
+              <span className="font-semibold">{t("item")}</span>
+              <div className="flex items-center gap-2">
+                {cur.item && <ItemIcon name={ITEMS[cur.item]?.name ?? ""} size={28} />}
+                <LocalCombobox inputClassName="h-10 rounded-lg border border-border bg-background px-3 text-sm" key={`${sel}-${cur.item}`} options={itemOptions} label={t("item")} placeholder={t("item")} defaultValue={cur.item} onPick={(o) => update({ item: o.value })} className="flex-1" />
+              </div>
+              {cur.item && ITEMS[cur.item] && <span className="block text-xs text-muted-foreground">{ITEMS[cur.item].desc}</span>}
+            </label>
+            <label className="space-y-1.5 text-sm">
+              <span className="font-semibold">{t("ability")}</span>
+              <select value={cur.ability} onChange={(e) => update({ ability: e.target.value })} className="h-10 w-full rounded-lg border border-border bg-background px-2">
+                {sp.abilities.map((a) => (
+                  <option key={a} value={a}>{abilityName(a, lang)}</option>
+                ))}
+              </select>
+            </label>
+            <label className="space-y-1.5 text-sm">
+              <span className="font-semibold">{t("nature")}</span>
+              <select value={cur.nature} onChange={(e) => update({ nature: e.target.value })} className="h-10 w-full rounded-lg border border-border bg-background px-2">
+                <option value="">–</option>
+                {Object.entries(NATURES).map(([n, [plus, minus]]) => (
+                  <option key={n} value={n}>{n}{plus ? ` (+${t(`stat.${plus}`)} −${t(`stat.${minus!}`)})` : ""}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <div className="space-y-2">
+            <p className="text-sm font-semibold">{t("moves")}</p>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {[0, 1, 2, 3].map((i) => (
+                <div key={`${sel}-${i}-${cur.moves[i] ?? ""}`} className="flex items-center gap-2">
+                  <LocalCombobox inputClassName="h-10 rounded-lg border border-border bg-background px-3 text-sm" options={moveOptions} label={`${t("moves")} ${i + 1}`} placeholder={`${t("moves")} ${i + 1}`} defaultValue={cur.moves[i]} onPick={(o) => update({ moves: Object.assign([...cur.moves, "", "", "", ""].slice(0, 4), { [i]: o.value }).filter(Boolean) })} className="flex-1" />
+                  {cur.moves[i] && MOVES[cur.moves[i]] && <TypeBadgeView type={MOVES[cur.moves[i]].type} lang={lang} />}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-2">
+            <div className="flex items-baseline justify-between">
+              <p className="text-sm font-semibold">{t("points")}</p>
+              <p className={cn("font-mono text-xs tabular-nums", spentPoints(cur.points) === MAX_POINTS ? "text-success" : "text-muted-foreground")}>{spentPoints(cur.points)} / {MAX_POINTS}</p>
+            </div>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {STATS.map((k, i) => (
+                <li key={k} className="grid grid-cols-[4.5rem_1fr_2.5rem_2.5rem] items-center gap-2 text-sm">
+                  <span className="text-muted-foreground">{t(`stat.${k}`)}</span>
+                  <input type="range" min={0} max={MAX_PER_STAT} value={cur.points[k]} onChange={(e) => setPoints(k, Number(e.target.value))} aria-label={t(`stat.${k}`)} className="accent-[var(--color-brand)]" />
+                  <span className="text-right font-mono text-xs tabular-nums">{cur.points[k]}</span>
+                  <span className="text-right font-mono font-semibold tabular-nums">{statValue(k, sp.stats[i], cur.points[k], natureMod(cur.nature, k))}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {team.length > 0 && (
+        <section className="space-y-3 rounded-xl border border-border bg-card p-5">
+          <h2 className="text-xl font-bold">{t("balance")}</h2>
+          <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6 lg:grid-cols-9">
+            {balance.map((b) => (
+              <div key={b.tp} className={cn("rounded-lg border px-2 py-1.5 text-center", b.weak >= 3 ? "border-danger/60 bg-danger/10" : "border-border")}>
+                <TypeBadgeView type={b.tp} lang={lang} className="w-full justify-center" />
+                <p className="mt-1 font-mono text-xs tabular-nums">
+                  <span className={b.weak ? "text-danger" : "text-muted-foreground"}>−{b.weak}</span> <span className={b.res ? "text-success" : "text-muted-foreground"}>+{b.res}</span>
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="text-xs text-muted-foreground">{t("balanceHint")}</p>
+          {itemsDup.length > 0 && <p className="text-sm text-danger">{t("itemClause")}</p>}
+        </section>
+      )}
+
+      <section className="grid gap-4 md:grid-cols-2">
+        <div className="space-y-2 rounded-xl border border-border bg-card p-5">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-xl font-bold">{t("export")}</h2>
+            <CopyButton text={text} label={t("copyShowdown")} done={t("copied")} />
+          </div>
+          <textarea readOnly value={text} rows={8} aria-label={t("export")} className="w-full rounded-lg border border-border bg-background p-2 font-mono text-xs" />
+          <label className="block space-y-1 text-sm">
+            <span className="font-semibold">{t("rentalCode")}</span>
+            <span className="flex items-center gap-2">
+              <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 10))} placeholder="ABCDE12345" maxLength={10} className="h-10 flex-1 rounded-lg border border-border bg-background px-3 font-mono tracking-wider" />
+              {code && <CopyButton text={code} label={t("copyCode")} done={t("codeCopied")} />}
+            </span>
+            <span className="block text-xs text-muted-foreground">{t("rentalHint")}</span>
+          </label>
+        </div>
+        <div className="space-y-2 rounded-xl border border-border bg-card p-5">
+          <h2 className="text-xl font-bold">{t("import")}</h2>
+          <textarea value={paste} onChange={(e) => setPaste(e.target.value)} rows={8} placeholder={t("importHint")} aria-label={t("import")} className="w-full rounded-lg border border-border bg-background p-2 font-mono text-xs" />
+          <button
+            type="button"
+            className="btn-press h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand"
+            onClick={() => {
+              const next = importTeam(paste);
+              if (!next.length) return toast(t("importFail"));
+              setTeam(next);
+              setSel(0);
+              setPaste("");
+              toast(t("imported", { n: next.length }));
+            }}
+          >
+            {t("importButton")}
+          </button>
+          {team.length > 0 && (
+            <button
+              type="button"
+              className="ml-2 h-10 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted"
+              onClick={() => {
+                setTeam([]);
+                setCode("");
+                setSel(0);
+                toast(t("cleared"));
+              }}
+            >
+              {t("clear")}
+            </button>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}

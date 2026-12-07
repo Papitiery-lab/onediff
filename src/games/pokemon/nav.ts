@@ -1,0 +1,32 @@
+import type { GameNav } from "@/components/common/game-tabs";
+
+/** Pokémon Champions tabs. Labels and descriptions are keys of the "Nav" messages. */
+export const POKEMON_NAV: GameNav = {
+  game: "Pokémon Champions",
+  short: "PKM",
+  colorClass: "text-game-pkm-text",
+  tabs: [
+    { label: "home", href: "/pokemon-champions", exact: true, icon: "home" },
+    {
+      label: "pokedex",
+      href: "/pokemon-champions/pokemon",
+      icon: "guides",
+      links: [
+        { href: "/pokemon-champions/pokemon", label: "pokemonList", desc: "pokemonListDesc" },
+        { href: "/pokemon-champions/attaques", label: "attacks", desc: "attacksDesc" },
+        { href: "/pokemon-champions/objets", label: "items", desc: "pkmItemsDesc" },
+      ],
+    },
+    {
+      label: "pkmTeams",
+      href: "/pokemon-champions/equipes",
+      icon: "tools",
+      links: [
+        { href: "/pokemon-champions/equipes", label: "replicaTeams", desc: "replicaTeamsDesc" },
+        { href: "/pokemon-champions/constructeur", label: "teamBuilder", desc: "teamBuilderDesc" },
+      ],
+    },
+    { label: "competition", href: "/pokemon-champions/esport", icon: "competition", links: [{ href: "/pokemon-champions/esport", label: "tournaments", desc: "pkmTournamentsDesc" }] },
+    { label: "myResults", href: "/pokemon-champions/joueur", icon: "me" },
+  ],
+};

@@ -11,6 +11,7 @@ export const RAIL = [
   { id: "aoe4", href: "/aoe4", short: "IV", name: "Age of Empires IV", color: "bg-game-aoe4 text-[#120904]" },
   { id: "lol", href: "/lol", short: "LoL", name: "League of Legends", color: "bg-game-lol text-white" },
   { id: "sc2", href: "/sc2", short: "SC2", name: "StarCraft II", color: "bg-game-sc2 text-white" },
+  { id: "pokemon-champions", href: "/pokemon-champions", short: "PKM", name: "Pokémon Champions", color: "bg-game-pkm text-white" },
 ];
 
 /** The games, in a rail on the left of wide screens: you enter 1DIFF through a game. */

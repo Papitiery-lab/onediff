@@ -40,6 +40,11 @@ const GAMES: Game[] = [
       position: "50% 30%",
     },
   },
+  {
+    name: "Pokémon Champions",
+    href: "/pokemon-champions",
+    art: { src: "https://champions.pokemon.com/images/meta/share-fb.jpg", position: "50% 40%" },
+  },
 ];
 // The games to come are not tiles any more (benchmark 06/12): one discreet row of links under the open games.
 
