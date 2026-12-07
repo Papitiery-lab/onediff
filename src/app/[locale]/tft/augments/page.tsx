@@ -18,6 +18,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ q?: string }>
   return (
     <>
       <TftHeader title={t("augments")} data={data} />
+      <p className="max-w-prose text-sm text-muted-foreground">{t("augmentsHint")}</p>
       <TftSearch path="/tft/augments" q={q} />
       <p className="text-sm text-muted-foreground">{t("count", { n: list.length })}</p>
       <ul className="grid gap-2 md:grid-cols-2">

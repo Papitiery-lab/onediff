@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import type { Lang } from "@/i18n/format";
-import { getTft } from "@/games/tft/data/ddragon";
+import { cleanText, getTft } from "@/games/tft/data/ddragon";
 import { IconGrid, matches, TftHeader, TftSearch, TftSources } from "@/games/tft/components/tft-parts";
 
 export async function generateMetadata() {
@@ -18,9 +18,29 @@ async function Content({ searchParams }: { searchParams: Promise<{ q?: string }>
   return (
     <>
       <TftHeader title={t("traits")} data={data} />
-      <p className="max-w-prose text-sm text-muted-foreground">{t("traitsHint")}</p>
+      <p className="max-w-prose text-sm text-muted-foreground">{t("traitsExplain")}</p>
       <TftSearch path="/tft/traits" q={q} />
-      {list.length === 0 ? <p className="text-sm text-muted-foreground">{t("none")}</p> : <IconGrid items={list} />}
+      {list.length === 0 ? (
+        <p className="text-sm text-muted-foreground">{t("none")}</p>
+      ) : Object.keys(data.traitInfo).length > 0 ? (
+        <ul className="grid gap-2 md:grid-cols-2">
+          {list.map((x) => (
+            <li key={x.id} className="flex gap-3 rounded-xl border border-border bg-card p-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={x.icon} alt="" width={48} height={48} loading="lazy" className="size-12 shrink-0 rounded-lg" />
+              <div className="min-w-0">
+                <p className="font-semibold">
+                  {x.name}
+                  {data.traitInfo[x.name]?.tiers.length ? <span className="ml-2 font-mono text-xs text-muted-foreground">{data.traitInfo[x.name].tiers.join(" / ")}</span> : null}
+                </p>
+                <p className="text-sm text-muted-foreground">{data.traitInfo[x.name] ? cleanText(data.traitInfo[x.name].desc) : ""}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <IconGrid items={list} />
+      )}
       <TftSources />
     </>
   );
