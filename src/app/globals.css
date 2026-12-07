@@ -33,6 +33,8 @@
   --color-game-sc2-text: var(--game-sc2-text);
   --color-game-pkm: var(--game-pkm);
   --color-game-pkm-text: var(--game-pkm-text);
+  --color-game-tft: var(--game-tft);
+  --color-game-tft-text: var(--game-tft-text);
   --color-res-food: var(--res-food);
   --color-res-wood: var(--res-wood);
   --color-res-gold: var(--res-gold);
@@ -124,6 +126,8 @@
   --game-sc2-text: #3a5166;
   --game-pkm: #c2447f;
   --game-pkm-text: #a8326b;
+  --game-tft: #7b52d6;
+  --game-tft-text: #5b35b0;
   --res-food: #c0261b;
   --res-wood: #8a5a12;
   --res-gold: #916711;
@@ -176,6 +180,7 @@
   --game-lol-text: #7fb3f5;
   --game-sc2-text: #9cc3e6;
   --game-pkm-text: #ff8cc4;
+  --game-tft-text: #c4a8ff;
   --res-food: #ff6a55;
   --res-wood: #e3a21a;
   --res-gold: #f6b52a;

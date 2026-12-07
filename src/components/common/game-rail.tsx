@@ -12,6 +12,7 @@ export const RAIL = [
   { id: "lol", href: "/lol", short: "LoL", name: "League of Legends", color: "bg-game-lol text-white" },
   { id: "sc2", href: "/sc2", short: "SC2", name: "StarCraft II", color: "bg-game-sc2 text-white" },
   { id: "pokemon-champions", href: "/pokemon-champions", short: "PKM", name: "Pokémon Champions", color: "bg-game-pkm text-white" },
+  { id: "tft", href: "/tft", short: "TFT", name: "Teamfight Tactics", color: "bg-game-tft text-white" },
 ];
 
 /** The games, in a rail on the left of wide screens: you enter 1DIFF through a game. */
