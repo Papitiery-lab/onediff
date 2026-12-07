@@ -126,6 +126,7 @@ export function MatchCard({
   /** The vote strip of the match (buttons while it is open, the player's own vote afterwards). */
   vote?: ReactNode;
 }) {
+  const lang = useLocale() as Lang;
   const tx = useTranslations("EsportMatch");
   const hasGames = m.games.some((g) => g.winner || g.civs[0] || g.civs[1]);
   const detailed = Boolean(href) && (hasGames || featured);
@@ -135,7 +136,7 @@ export function MatchCard({
     <div className={cn("group/match relative w-full min-w-0 text-sm", className)} tabIndex={hasGames ? 0 : undefined}>
       <div className={cn("overflow-hidden rounded-lg border bg-card", live ? "border-destructive/60" : featured ? "border-brand/60 shadow-stack" : "border-foreground/20")}>
         <div className="flex items-center gap-2 border-b border-foreground/10 px-2 py-1 text-[11px] text-muted-foreground">
-          {live ? <LiveBadge /> : <span className="truncate">{[label, matchDate(m.date)].filter(Boolean).join(" · ")}</span>}
+          {live ? <LiveBadge /> : <span className="truncate">{[label, matchDate(m.date, lang)].filter(Boolean).join(" · ")}</span>}
           <span className="ml-auto shrink-0 tabular-nums">{m.bestOf ? `BO${m.bestOf}` : ""}</span>
         </div>
         {[0, 1].map((i) => {

@@ -8,7 +8,7 @@ import { ExternalLink } from "lucide-react";
 import { buildUrl, getBuild, type Aoe4GuidesError } from "@/games/aoe4/aoe4guides/client";
 import { ageName } from "@/games/aoe4/data/catalog";
 import { AGES, civCodeLabel, mapLabel } from "@/games/aoe4/aoe4guides/civs";
-import { buildStyle, styleOf } from "@/games/aoe4/aoe4guides/styles";
+import { buildStyle, styleLabel, styleOf } from "@/games/aoe4/aoe4guides/styles";
 import { CivFlag } from "@/games/aoe4/components/civ-flag";
 import { formatSeconds } from "@/games/aoe4/aoe4guides/rich-text";
 import type { BuildSection, BuildStepDetail } from "@/games/aoe4/aoe4guides/types";
@@ -134,7 +134,7 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
           <CivFlag code={b.civ} />
           <span aria-hidden className={`inline-block size-3 ${styleOf(buildStyle(b)).swatch}`} />
-          {[civCodeLabel(b.civ, lang), styleOf(buildStyle(b)).label, mapLabel(b.map), b.season?.replace(/^Season/i, "Saison"), b.author && `par ${b.author}`]
+          {[civCodeLabel(b.civ, lang), styleLabel(buildStyle(b), lang), mapLabel(b.map), b.season?.replace(/^Season/i, "Saison"), b.author && `par ${b.author}`]
             .filter(Boolean)
             .join(" · ")}
         </p>

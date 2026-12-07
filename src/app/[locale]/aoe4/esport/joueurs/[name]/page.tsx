@@ -8,7 +8,7 @@ import { matchDate, tournamentHref } from "@/esport/components/format";
 import { PlayerName } from "@/esport/components/match";
 import { aoe4Player } from "@/esport/liquipedia/client";
 import { profileFromLinks, proProfileId } from "@/esport/pros";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, getLocale } from "next-intl/server";
 
 /** The pro's ranked games, which 1DIFF analyses: tournament games themselves are private lobbies. */
 async function ProGames({ name, links }: { name: string; links: { url: string }[] }) {
@@ -32,6 +32,7 @@ async function ProGames({ name, links }: { name: string; links: { url: string }[
 }
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
+import type { Lang } from "@/i18n/format";
 
 type Params = { name: string };
 
@@ -58,6 +59,7 @@ function TournamentLink({ page, name }: { page: string | null; name: string }) {
 }
 
 async function PlayerSheet({ params }: { params: Promise<Params> }) {
+  const lang = (await getLocale()) as Lang;
   const t = await getTranslations("Aoe4EsportPlayer");
   const page = decodeURIComponent((await params).name);
   const p = await aoe4Player(page);
@@ -146,7 +148,7 @@ async function PlayerSheet({ params }: { params: Promise<Params> }) {
                         <TournamentLink page={m.page} name={m.tournament} />
                       </span>
                     </span>
-                    <span className="shrink-0 text-xs text-muted-foreground">{matchDate(m.date)?.split(",")[0]}</span>
+                    <span className="shrink-0 text-xs text-muted-foreground">{matchDate(m.date, lang)?.split(",")[0]}</span>
                   </div>
                 ))}
               </CardContent>

@@ -63,6 +63,7 @@ function Section({ title, children, className }: { title: string; children: Reac
 }
 
 function Overview({ t, now }: { t: TournamentPage; now: number }) {
+  const lang = useLocale() as Lang;
   const tx = useTranslations("Aoe4Tournament");
   const matches = allMatches(t);
   const upcoming = matches
@@ -75,9 +76,9 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
       ["Format", t.format],
       ["Type", t.type && (TYPES[t.type] ?? t.type)],
       ["Lieu", t.location && (LOCATIONS[t.location] ?? t.location)],
-      ["Dates", dateRange(t.start, t.end)],
+      ["Dates", dateRange(t.start, t.end, lang)],
       ["Version du jeu", t.version],
-      ["Cagnotte", usd(t.prizeUsd)],
+      ["Cagnotte", usd(t.prizeUsd, lang)],
       ["Joueurs", t.participants.length || null],
     ] as [string, React.ReactNode][]
   ).filter(([, v]) => v);
@@ -90,7 +91,7 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
             <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {lastPlayed(t, 3).map((m) => (
                 <li key={m.key}>
-                  <MatchCard m={m} now={now} label={roundLabel(m.label)} href={matchHrefOf(t)(m)} vote={<VoteSlot game="aoe4" tournament={t.page} match={m} now={now} />} />
+                  <MatchCard m={m} now={now} label={roundLabel(m.label, lang)} href={matchHrefOf(t)(m)} vote={<VoteSlot game="aoe4" tournament={t.page} match={m} now={now} />} />
                 </li>
               ))}
             </ul>
@@ -101,7 +102,7 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
             <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {upcoming.map((m, i) => (
                 <li key={m.key}>
-                  <MatchCard m={m} now={now} label={roundLabel(m.label)} href={matchHrefOf(t)(m)} featured={i === 0} vote={<VoteSlot game="aoe4" tournament={t.page} match={m} now={now} />} />
+                  <MatchCard m={m} now={now} label={roundLabel(m.label, lang)} href={matchHrefOf(t)(m)} featured={i === 0} vote={<VoteSlot game="aoe4" tournament={t.page} match={m} now={now} />} />
                 </li>
               ))}
             </ul>
@@ -126,7 +127,7 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
               <CardContent className="divide-y divide-border">
                 {t.prizes.map((p) => (
                   <div key={p.from} className="flex items-center gap-4 py-2 text-sm">
-                    <span className={cn("w-24 shrink-0 font-pixel text-xs whitespace-nowrap", p.from === 1 && "text-mustard")}>{place(p.from, p.to)}</span>
+                    <span className={cn("w-24 shrink-0 font-pixel text-xs whitespace-nowrap", p.from === 1 && "text-mustard")}>{place(p.from, p.to, lang)}</span>
                     <span className="min-w-0 flex-1 truncate">
                       {p.opponents.length ? (
                         p.opponents.map((o, i) => (
@@ -139,7 +140,7 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
                         <span className="text-muted-foreground">{tx("toPlay")}</span>
                       )}
                     </span>
-                    <span className="shrink-0 tabular-nums">{usd(p.usd)}</span>
+                    <span className="shrink-0 tabular-nums">{usd(p.usd, lang)}</span>
                   </div>
                 ))}
               </CardContent>
@@ -205,6 +206,7 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
 const matchHrefOf = (t: TournamentPage) => (m: Match) => `${tournamentHref(t.page)}?match=${encodeURIComponent(m.key)}`;
 
 function Matches({ t, now }: { t: TournamentPage; now: number }) {
+  const lang = useLocale() as Lang;
   const tx = useTranslations("Aoe4Tournament");
   const href = matchHrefOf(t);
   if (!t.stages.length) return <p className="text-muted-foreground">{tx("matchesHaveNotBeenAnnounced")}</p>;
@@ -215,7 +217,7 @@ function Matches({ t, now }: { t: TournamentPage; now: number }) {
           <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {lastPlayed(t, 4).map((m) => (
               <li key={m.key}>
-                <MatchCard m={m} now={now} label={roundLabel(m.label)} href={href(m)} vote={<VoteSlot game="aoe4" tournament={t.page} match={m} now={now} />} />
+                <MatchCard m={m} now={now} label={roundLabel(m.label, lang)} href={href(m)} vote={<VoteSlot game="aoe4" tournament={t.page} match={m} now={now} />} />
               </li>
             ))}
           </ul>
@@ -225,17 +227,17 @@ function Matches({ t, now }: { t: TournamentPage; now: number }) {
       {[...t.stages].reverse().map((s) => {
         const small = s.groups.length > 1 && s.groups.every((g) => g.matches.length <= 8);
         return (
-          <Section key={s.title} title={stageLabel(s.title)}>
+          <Section key={s.title} title={stageLabel(s.title, lang)}>
             {small ? (
               <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
                 {s.groups.map((g, i) => (
-                  <GroupCard key={i} group={g} now={now} title={g.title && stageLabel(g.title)} matchHref={href} />
+                  <GroupCard key={i} group={g} now={now} title={g.title && stageLabel(g.title, lang)} matchHref={href} />
                 ))}
               </div>
             ) : (
               s.groups.map((g, i) => (
                 <div key={i} className="space-y-2">
-                  {g.title && s.groups.length > 1 && <h3 className="font-semibold">{stageLabel(g.title)}</h3>}
+                  {g.title && s.groups.length > 1 && <h3 className="font-semibold">{stageLabel(g.title, lang)}</h3>}
                   <Bracket group={g} now={now} matchHref={href} />
                 </div>
               ))
@@ -298,7 +300,7 @@ async function Games({ t }: { t: TournamentPage }) {
                         {m.score[0]}–{m.score[1]}
                       </span>
                       <PlayerName name={m.opponents[1]} className={cn(m.winner === 2 && "font-semibold")} />
-                      <span className="ml-auto text-xs text-muted-foreground">{[roundLabel(m.label), matchDate(m.date)?.split(", ")[1]].filter(Boolean).join(" · ")}</span>
+                      <span className="ml-auto text-xs text-muted-foreground">{[roundLabel(m.label, lang), matchDate(m.date, lang)?.split(", ")[1]].filter(Boolean).join(" · ")}</span>
                     </p>
                     <ol className="divide-y divide-foreground/10 text-sm">
                       {m.games
@@ -374,7 +376,7 @@ async function MatchDetail({ t, m, now }: { t: TournamentPage; m: Match; now: nu
         ← {tr("allMatches")}
       </Link>
       <header className="space-y-1">
-        <p className="text-xs text-muted-foreground">{[roundLabel(m.label), matchDate(m.date), m.bestOf ? `BO${m.bestOf}` : null].filter(Boolean).join(" · ")}</p>
+        <p className="text-xs text-muted-foreground">{[roundLabel(m.label, lang), matchDate(m.date, lang), m.bestOf ? `BO${m.bestOf}` : null].filter(Boolean).join(" · ")}</p>
         <h2 className="flex flex-wrap items-baseline gap-x-3 text-2xl font-semibold">
           <PlayerName name={m.opponents[0]} className={cn(m.winner === 2 && "text-muted-foreground")} />
           <span className="tabular-nums">
@@ -630,6 +632,7 @@ async function Stats({ t, sort, base }: { t: TournamentPage; sort: Sort; base: s
 }
 
 async function Tournament({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<Search> }) {
+  const lang = (await getLocale()) as Lang;
   const tx = await getTranslations("Aoe4Tournament");
   const [{ page: segments }, sp] = await Promise.all([params, searchParams]);
   const page = pageOf(segments);
@@ -663,7 +666,7 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
           {live && <LiveBadge />}
         </div>
         <p className="text-sm text-muted-foreground">
-          {[dateRange(t.start, t.end), usd(t.prizeUsd), t.organizer && `par ${t.organizer}`].filter(Boolean).join(" · ")}
+          {[dateRange(t.start, t.end, lang), usd(t.prizeUsd, lang), t.organizer && `par ${t.organizer}`].filter(Boolean).join(" · ")}
         </p>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-mustard/40 bg-mustard/10 px-3 py-2 text-sm">
           <span>
@@ -683,7 +686,7 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
                   x.page === t.page ? "border-info bg-info/15" : "border-border text-muted-foreground hover:text-foreground",
                 )}
               >
-                {stageLabel(x.name)}
+                {stageLabel(x.name, lang)}
               </Link>
             ))}
           </nav>

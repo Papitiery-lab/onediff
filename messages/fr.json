@@ -404,7 +404,8 @@
     "others": "autres",
     "builds": "Builds",
     "communityBuildOrdersByCivilization": "Les build orders de la communauté, par civilisation et par style de jeu.",
-    "loadingBuilds": "Chargement des builds…"
+    "loadingBuilds": "Chargement des builds…",
+    "by": "par {author}"
   },
   "Aoe4Progress": {
     "lastGames": "dernières parties",

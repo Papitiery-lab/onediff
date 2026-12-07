@@ -5,7 +5,7 @@ import { Eye } from "lucide-react";
 import { listBuildsWide } from "@/games/aoe4/aoe4guides/client";
 import { CIVS, civCodeLabel, isCivCode, mapLabel, type CivCode } from "@/games/aoe4/aoe4guides/civs";
 import { formatSeconds } from "@/games/aoe4/aoe4guides/rich-text";
-import { buildStyle, isStyleId, STYLES, styleOf, type StyleId } from "@/games/aoe4/aoe4guides/styles";
+import { buildStyle, isStyleId, STYLES, styleLabel, styleOf, type StyleId } from "@/games/aoe4/aoe4guides/styles";
 import type { BuildOrder } from "@/games/aoe4/aoe4guides/types";
 import { CivPicker } from "@/games/aoe4/components/civ-picker";
 import { CivFlag } from "@/games/aoe4/components/civ-flag";
@@ -58,7 +58,7 @@ function BuildRow({ b }: { b: BuildOrder }) {
           <span className="block truncate font-medium">{b.title}</span>
           <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Swatch id={style} />
-            {[styleOf(style).label, mapLabel(b.map), b.author && `par ${b.author}`].filter(Boolean).join(" · ")}
+            {[styleLabel(style, lang), mapLabel(b.map), b.author && t("by", { author: b.author })].filter(Boolean).join(" · ")}
           </span>
         </span>
       </span>
@@ -90,7 +90,7 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
   const builds = author ? byStyle.filter((b) => authorOf(b) === author) : byStyle;
   const counts = new Map<StyleId, number>();
   for (const b of all) counts.set(buildStyle(b), (counts.get(buildStyle(b)) ?? 0) + 1);
-  const civs = (Object.keys(CIVS) as CivCode[]).sort((a, b) => CIVS[a].label.localeCompare(CIVS[b].label, "fr"));
+  const civs = (Object.keys(CIVS) as CivCode[]).sort((a, b) => civCodeLabel(a, lang).localeCompare(civCodeLabel(b, lang), lang));
   const [visible, rest] = [builds.slice(0, VISIBLE), builds.slice(VISIBLE)];
 
   const t = await getTranslations("Aoe4Builds");
@@ -112,7 +112,7 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
       <CivPicker
         label={tr("civilization")}
         all={{ label: "Toutes", href: href(undefined, styles, author), active: !civ }}
-        choices={civs.map((c) => ({ key: c, slug: CIVS[c].slug, label: CIVS[c].label, href: href(c, styles, author), active: civ === c }))}
+        choices={civs.map((c) => ({ key: c, slug: CIVS[c].slug, label: civCodeLabel(c, lang), href: href(c, styles, author), active: civ === c }))}
       />
 
       <nav aria-label={tr("style")} className="flex flex-wrap gap-1.5">
@@ -131,7 +131,7 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
               )}
             >
               <Swatch id={s.id} />
-              {s.label}
+              {styleLabel(s.id, lang)}
               <span className="text-xs tabular-nums text-muted-foreground">{n}</span>
             </Link>
           );
