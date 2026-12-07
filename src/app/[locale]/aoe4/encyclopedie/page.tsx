@@ -156,7 +156,7 @@ export default async function EncyclopediaPage({ searchParams }: PageProps<"/[lo
       <Civs />
       <Tools />
       <p className="border-t border-border pt-4 text-xs text-muted-foreground">
-        {t.rich("source", { link: () => <a href="https://data.aoe4world.com" className="text-brand-text hover:underline">data.aoe4world.com</a> })}
+        {t.rich("source", { link: (chunks) => <a href="https://data.aoe4world.com" className="text-brand-text hover:underline">{chunks}</a> })}
       </p>
     </section>
   );
