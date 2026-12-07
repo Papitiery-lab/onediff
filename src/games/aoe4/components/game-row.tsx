@@ -71,10 +71,9 @@ export function GameRow({
         {win ? t("winShort") : loss ? t("lossShort") : "–"}
       </span>
       {me && (
-        <img src={flagSrc(me.civilization)} alt="" width={104} height={56} loading="lazy" className="hidden h-7 w-auto shrink-0 sm:block" />
+        <img src={flagSrc(me.civilization)} alt={civLabel(me.civilization, lang)} title={civLabel(me.civilization, lang)} width={104} height={56} loading="lazy" className="h-7 w-auto shrink-0" />
       )}
       <span className="w-40 min-w-0">
-        <span className="block truncate font-medium">{me ? civLabel(me.civilization, lang) : ""}</span>
         <span className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
           {mode.size && (
             <span className={cn("shrink-0 rounded px-1.5 py-px font-mono text-[11px] font-bold", mode.ranked ? "bg-info/20 text-info-text" : "bg-muted text-foreground")}>

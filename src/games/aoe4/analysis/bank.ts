@@ -20,6 +20,28 @@ export const MAXED_POP = 180;
 /** Bank samples counted from this time on: the opening bank (resources banked for the age-up) is normal. */
 export const BANK_FROM = 300;
 
+/**
+ * Resources an age-up costs (Martin, 07/12: saving for it is normal, only the excess is floating):
+ * Feudal 400 food + 200 gold, Castle 1200 + 600, Imperial 2000 + 1200.
+ */
+export const AGE_UP_COST = { feudal: 600, castle: 1800, imperial: 3200 } as const;
+/** The landmark is placed (and paid) up to this long before the age is reached. */
+const AGE_UP_LEAD = 240;
+
+type AgeTimes = { feudalAt?: number | null; castleAt: number | null; imperialAt: number | null };
+
+/** The age-up cost the player may be saving for at time t: 0 when no age-up is about to start. */
+export function ageUpAllowance(t: number, ages: AgeTimes): number {
+  const next = (
+    [
+      [ages.feudalAt, AGE_UP_COST.feudal],
+      [ages.castleAt, AGE_UP_COST.castle],
+      [ages.imperialAt, AGE_UP_COST.imperial],
+    ] as const
+  ).find(([at]) => at != null && t <= at && t >= at - AGE_UP_LEAD);
+  return next ? next[1] : 0;
+}
+
 export type BankSample = { at: number; amount: number; phase: BankPhase; weight: number };
 
 const VILLAGER = /\/units\/(mounted_)?villager$|^(mounted_)?villager$/;
@@ -48,7 +70,7 @@ export function bankPhase(t: number, ages: { castleAt: number | null; imperialAt
 }
 
 /** Every bank sample after 5:00, with its phase and weight. */
-export function bankSamples(p: SummaryPlayer, ages: { castleAt: number | null; imperialAt: number | null }): BankSample[] {
+export function bankSamples(p: SummaryPlayer, ages: AgeTimes): BankSample[] {
   const r = p.resources;
   const idx = r.timestamps.map((at, i) => ({ at, i })).filter((x) => x.at >= BANK_FROM);
   const pops = populationAt(
@@ -56,7 +78,9 @@ export function bankSamples(p: SummaryPlayer, ages: { castleAt: number | null; i
     idx.map((x) => x.at),
   );
   return idx.map(({ at, i }, k) => {
-    const amount = (r.food[i] ?? 0) + (r.wood[i] ?? 0) + (r.gold[i] ?? 0) + (r.stone[i] ?? 0) + (r.oliveoil?.[i] ?? 0);
+    const total = (r.food[i] ?? 0) + (r.wood[i] ?? 0) + (r.gold[i] ?? 0) + (r.stone[i] ?? 0) + (r.oliveoil?.[i] ?? 0);
+    // Saving for an age-up is normal: only what exceeds its cost counts as floating.
+    const amount = Math.max(0, total - ageUpAllowance(at, ages));
     const phase = bankPhase(at, ages, pops[k]);
     return { at, amount, phase, weight: BANK_WEIGHT[phase] };
   });

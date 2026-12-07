@@ -25,9 +25,8 @@ export async function PlanCheckView({ check, solo, lang }: { check: PlanCheck; s
           <li key={p.profileId} className="space-y-2 rounded-xl border border-border bg-card p-4">
             <p className="flex items-center gap-2 font-medium">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={flagSrc(p.civ)} alt="" width={36} height={24} className="h-5 w-7 shrink-0 rounded object-cover" />
+              <img src={flagSrc(p.civ)} alt={civLabel(p.civ, lang)} title={civLabel(p.civ, lang)} width={36} height={24} className="h-5 w-7 shrink-0 rounded object-cover" />
               <span className="truncate">{p.name}</span>
-              <span className="truncate text-xs font-normal text-muted-foreground">{civLabel(p.civ, lang)}</span>
             </p>
             <p className="flex items-start gap-2 text-sm">
               {p.followed ? <Check className="mt-0.5 size-4 shrink-0 text-teal" /> : <X className="mt-0.5 size-4 shrink-0 text-brand-text" />}

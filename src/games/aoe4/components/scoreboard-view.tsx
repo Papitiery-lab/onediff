@@ -3,10 +3,12 @@ import type { EndStatus, ScoreRow } from "@/games/aoe4/analysis/scoreboard";
 import { SCORE_PARTS } from "@/games/aoe4/analysis/scoreboard";
 import { Link } from "@/i18n/navigation";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
+import { flagSrc } from "./civ-flag";
 import { num, type Lang } from "@/i18n/format";
 import { cn } from "@/lib/utils";
 import { TitleEmblem } from "./title-emblem";
 
+const ratio = (r: ScoreRow) => r.kills / Math.max(1, r.losses);
 const clock = (t: number | null) => (t === null ? "—" : `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`);
 
 // Score parts, always in the same order and colours (legend above the table).
@@ -34,8 +36,11 @@ export async function ScoreboardView({ rows, statuses, viewer }: { rows: ScoreRo
     kills: Math.max(...rows.map((r) => r.kills)),
     villagers: Math.max(...rows.map((r) => r.villagers)),
     gathered: Math.max(...rows.map((r) => r.gathered)),
+    apm: Math.max(...rows.map((r) => r.apm)),
+    ratio: Math.max(...rows.map((r) => ratio(r))),
   };
-  const mark = (on: boolean) => (on ? "font-semibold text-foreground" : "");
+  const mark = (on: boolean) => (on ? "font-semibold text-mustard" : "");
+  const ratioText = (r: ScoreRow) => ratio(r).toLocaleString(lang === "en" ? "en-GB" : "fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const detail = (s: EndStatus) => ts(`${s.id}.detail`, { value: s.id === "pioneer" || s.id === "scout" ? clock(s.value) : n(s.value) });
   // The best of the game, a strong point (closest to the best), or plain support.
   const statusText = (s: EndStatus) => (s.id === "support" ? detail(s) : ts(s.best ? "best" : "strong", { detail: detail(s) }));
@@ -51,11 +56,12 @@ export async function ScoreboardView({ rows, statuses, viewer }: { rows: ScoreRo
         ))}
       </p>
       <div className="overflow-x-auto rounded-xl border border-border bg-card">
-        <table className="w-full min-w-[52rem] text-sm">
+        <table className="w-full min-w-[46rem] text-sm">
           <thead>
             <tr className="border-b border-border text-left text-xs text-muted-foreground">
               <th className="px-3 py-2 font-medium">{t("player")}</th>
               <th className="px-3 py-2 font-medium">{t("score")}</th>
+              <th className="px-3 py-2 text-right font-medium">{t("apm")}</th>
               <th className="px-3 py-2 text-right font-medium">{t("ages")}</th>
               <th className="px-3 py-2 text-right font-medium">{t("army")}</th>
               <th className="px-3 py-2 text-right font-medium">{t("villagers")}</th>
@@ -68,7 +74,7 @@ export async function ScoreboardView({ rows, statuses, viewer }: { rows: ScoreRo
             return (
               <tbody key={team}>
                 <tr className="border-t border-border bg-muted/40">
-                  <td colSpan={7} className="px-3 py-1.5 text-xs font-medium">
+                  <td colSpan={8} className="px-3 py-1.5 text-xs font-medium">
                     <span className={won ? "text-success" : "text-danger"}>{won ? t("win") : t("loss")}</span>
                     <span className="text-muted-foreground"> · {team === myTeam ? t("yourTeam") : t("team", { n: i + 1 })}</span>
                   </td>
@@ -78,16 +84,17 @@ export async function ScoreboardView({ rows, statuses, viewer }: { rows: ScoreRo
                   return (
                     <tr key={r.profileId} className="border-t border-border/60 align-top">
                       <td className="px-3 py-2.5">
-                        <p className={cn("font-medium", r.profileId === viewer && "text-brand-text")}>
+                        <p className={cn("flex items-center gap-2 font-medium", r.profileId === viewer && "text-brand-text")}>
+                          {/* eslint-disable-next-line @next/next/no-img-element -- tiny static flag */}
+                          <img src={flagSrc(r.civ)} alt={civLabel(r.civ, lang)} title={civLabel(r.civ, lang)} width={30} height={16} loading="lazy" className="h-4 w-auto shrink-0 rounded-[2px]" />
                           {r.profileId > 0 ? (
-                            <Link href={`/aoe4/joueurs/${r.profileId}`} className="hover:text-info-text hover:underline focus-visible:underline">
+                            <Link href={`/aoe4/joueurs/${r.profileId}`} className="min-w-0 truncate hover:text-info-text hover:underline focus-visible:underline">
                               {r.name}
                             </Link>
                           ) : (
-                            r.name
+                            <span className="min-w-0 truncate">{r.name}</span>
                           )}
                         </p>
-                        <p className="text-xs text-muted-foreground">{civLabel(r.civ, lang)}</p>
                         {s && s.length > 0 && (
                           <ul aria-label={ts("listLabel", { name: r.name })} className="-ml-1.5 mt-1 flex flex-wrap items-center">
                             {s.map((x) => (
@@ -98,7 +105,7 @@ export async function ScoreboardView({ rows, statuses, viewer }: { rows: ScoreRo
                           </ul>
                         )}
                       </td>
-                      <td className="w-56 px-3 py-2.5">
+                      <td className="w-44 px-3 py-2.5">
                         <p className={cn("tabular-nums", mark(r.scores.total === best.total))}>{n(r.scores.total)}</p>
                         <div className="mt-1 flex h-2 overflow-hidden rounded-sm bg-muted" style={{ width: `${(100 * r.scores.total) / maxScore}%` }}>
                           {SCORE_PARTS.map((p) => (
@@ -114,6 +121,7 @@ export async function ScoreboardView({ rows, statuses, viewer }: { rows: ScoreRo
                           {SCORE_PARTS.map((p) => n(r.scores[p])).join(" · ")}
                         </p>
                       </td>
+                      <td className={cn("px-3 py-2.5 text-right tabular-nums", mark(r.apm === best.apm))}>{n(r.apm)}</td>
                       <td className="px-3 py-2.5 text-right text-xs tabular-nums text-muted-foreground">
                         <p>II {clock(r.feudalAt)}</p>
                         <p>III {clock(r.castleAt)}</p>
@@ -122,6 +130,7 @@ export async function ScoreboardView({ rows, statuses, viewer }: { rows: ScoreRo
                       <td className="px-3 py-2.5 text-right tabular-nums">
                         <p className={mark(r.kills === best.kills)}>{t("killed", { n: n(r.kills) })}</p>
                         <p className="text-xs text-muted-foreground">{t("lost", { n: n(r.losses) })}</p>
+                        <p className={cn("text-xs", ratio(r) === best.ratio ? "font-semibold text-mustard" : "text-muted-foreground")}>{ratioText(r)}</p>
                       </td>
                       <td className="px-3 py-2.5 text-right tabular-nums">
                         <p className={mark(r.villagers === best.villagers)}>{t("trained", { n: n(r.villagers) })}</p>

@@ -28,6 +28,7 @@ import { getTopLadder } from "@/games/aoe4/tools/top-games";
 import { ProReference, RankBenchmark, type RankBenchmarkData } from "@/games/aoe4/components/rank-benchmark";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { civLabel, formatTime, modeLabel } from "@/games/aoe4/aoe4world/labels";
+import { CivSlugFlag } from "@/games/aoe4/components/civ-flag";
 import { analyzeGame, type Finding } from "@/games/aoe4/analysis/aoe4";
 import { analyzeWholeGame, buildSteps } from "@/games/aoe4/analysis/game";
 import { ageRace, detectOpening, missingVillagers, playerTitles, scoreLeaders, teamDuel } from "@/games/aoe4/analysis/insights";
@@ -331,7 +332,7 @@ async function Analysis({
                           {r.profileId === mvpId && <span className="shrink-0 rounded bg-[#f6b52a] px-1 text-[10px] font-bold text-black">MVP</span>}
                         </span>
                         <span className="block truncate text-xs text-muted-foreground">
-                          {civLabel(p.civilization, lang)} ·{" "}
+                          <CivSlugFlag civ={p.civilization} lang={lang} className="mr-1.5 align-middle" />
                           <span className={p.result === "win" ? "text-success" : "text-danger"}>{p.result === "win" ? t("board.win") : t("board.loss")}</span>
                         </span>
                       </span>
@@ -637,8 +638,8 @@ async function BasicGame({ id, gameId }: { id: number; gameId: number }) {
               {team.map((p) => (
                 <Link key={p.profile_id} href={`/aoe4/joueurs/${p.profile_id}`} className="flex justify-between gap-4 py-2 text-sm hover:text-brand-text">
                   <span className={p.profile_id === id ? "font-semibold" : ""}>{p.name}</span>
-                  <span className="text-muted-foreground">
-                    {civLabel(p.civilization)}
+                  <span className="flex items-center gap-1.5 text-muted-foreground">
+                    <CivSlugFlag civ={p.civilization} />
                     {p.rating ? ` · ${p.rating}` : p.mmr ? ` · ${p.mmr}` : ""}
                     {p.rating_diff ? ` (${p.rating_diff > 0 ? "+" : ""}${p.rating_diff})` : ""}
                   </span>

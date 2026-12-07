@@ -523,7 +523,7 @@
     "allSeasons": "All seasons",
     "civsTitle": "Civilizations",
     "civsHint": "Your win rate with each civilization, and against each enemy civilization.",
-    "myCivs": "My civs, best to worst",
+    "myCivs": "My civs, most played to least played, with their share of my games",
     "enemyCivs": "Enemy civs that beat me most"
   },
   "Aoe4Compare": {

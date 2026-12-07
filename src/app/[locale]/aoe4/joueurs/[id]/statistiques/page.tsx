@@ -294,7 +294,8 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
   // Not awaited: the blocks read from the summaries stream in, the rest of the page shows at once.
   const read: Read = digests(wanted).then((list) => new Map(list.map((d) => [d.gameId, d])));
   const mates = frequentTeammates(games, ids);
-  const civs = byWinRate(civTally(games)).slice(0, 10);
+  const civs = civTally(games).sort((a, b) => b.games - a.games || b.winRate - a.winRate).slice(0, 10);
+  const civTotal = Math.max(1, civTally(games).reduce((n, c) => n + c.games, 0));
   const enemyCivs = byWinRate(enemyCivTally(games), 2).reverse().slice(0, 10);
   const maps = mapTally(games).slice(0, 8);
   const durations = durationTally(games);
@@ -343,7 +344,18 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
             <div className="flex flex-col gap-3">
               <p className="font-pixel text-[11px] uppercase text-success">{t("myCivs")}</p>
               {civs.map((c) => (
-                <WinRow key={c.key} name={<CivName civ={c.key} lang={lang} />} rate={c.winRate} games={c.games} wins={c.wins} />
+                <WinRow
+                  key={c.key}
+                  name={
+                    <span className="flex items-center gap-2">
+                      <CivName civ={c.key} lang={lang} />
+                      <span className="font-mono text-[11px] font-normal text-muted-foreground tabular-nums">{Math.round((100 * c.games) / civTotal)} %</span>
+                    </span>
+                  }
+                  rate={c.winRate}
+                  games={c.games}
+                  wins={c.wins}
+                />
               ))}
             </div>
             <div className="flex flex-col gap-3">
