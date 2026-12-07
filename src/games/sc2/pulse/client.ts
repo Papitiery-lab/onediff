@@ -7,6 +7,9 @@ import {
   toSearchHits,
   toSeasonTeams,
   mainRace,
+  matchupTable,
+  REGIONS,
+  type MatchupCell,
   characterName,
   leagueOf,
   type LadderRow,
@@ -163,6 +166,37 @@ export async function getLadder(region: Region): Promise<Ladder | null> {
     });
     cacheLife({ stale: 600, revalidate: 1800, expire: 86400 });
     return { region, season, rows: toLadderRows(raw.result ?? []).sort((a, b) => b.rating - a.rating).map((r, i) => ({ ...r, rank: i + 1 })) };
+  } catch (e) {
+    console.error(e);
+    cacheLife("minutes");
+    return null;
+  }
+}
+
+/**
+ * Race against race among the best players: the last 1v1 games of the top Grandmasters of each region.
+ * About 70 requests, spread by the SC2 Pulse client's own pace, cached for hours. null when SC2 Pulse is down.
+ */
+export async function getMatchups(): Promise<{ cells: Record<string, MatchupCell>; games: number; players: number } | null> {
+  "use cache: remote";
+  try {
+    const ladders = (await Promise.all(REGIONS.map((r) => getLadder(r)))).filter((l) => l !== null);
+    const ids = [...new Set(ladders.flatMap((l) => l.rows.slice(0, 24).map((r) => r.id)))];
+    const lines: Parameters<typeof matchupTable>[0] = [];
+    for (let i = 0; i < ids.length; i += 6) {
+      const batch = await Promise.all(
+        ids.slice(i, i + 6).map(async (id) => {
+          const m = await pulse<{ result: RawMatch[] }>("character-matches", { characterId: id, type: "_1V1", limit: 25 }).catch(() => null);
+          return toMatchLines(m?.result ?? [], id).map((l) => ({ id: l.id, race: l.race, opponentRace: l.opponent?.race ?? null, result: l.result }));
+        }),
+      );
+      lines.push(...batch.flat());
+    }
+    const cells = matchupTable(lines);
+    const games = new Set(lines.map((l) => l.id)).size;
+    if (games < 50) throw new Error("SC2 Pulse: too few games for the matchup table");
+    cacheLife({ stale: 3600, revalidate: 21600, expire: 86400 });
+    return { cells, games, players: ids.length };
   } catch (e) {
     console.error(e);
     cacheLife("minutes");

@@ -1,14 +1,17 @@
 import { Suspense } from "react";
 import { io } from "next/cache";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, CalendarDays, Radio } from "lucide-react";
+import { ArrowLeft, CalendarDays, Radio, Trophy } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
 import { EmptyState } from "@/components/common/empty-state";
+import { Link } from "@/i18n/navigation";
 import { seoMetadata } from "@/core/site/seo";
 import { requestTime } from "@/esport/components/format";
-import { sc2Tournaments } from "@/esport/liquipedia/client";
+import { sc2Tournament, sc2Tournaments } from "@/esport/liquipedia/client";
+import type { Sc2Side } from "@/esport/liquipedia/sc2-tournament";
 import { intlLocale, type Lang } from "@/i18n/format";
+import { RaceMark } from "@/games/sc2/components/marks";
+import { cn } from "@/lib/utils";
 import { Sc2Sources } from "@/games/sc2/components/sources";
 import { sc2TournamentSlug } from "@/games/sc2/components/tournaments";
 
@@ -33,24 +36,54 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/sc2/espo
   return seoMetadata({ path: `/sc2/esport/tournois/${page.join("/")}`, locale, title: `${name} · StarCraft II`, description: t("prosHint"), noindex: true });
 }
 
+function Player({ side, t, align }: { side: Sc2Side; t: Awaited<ReturnType<typeof getTranslations<"Sc2">>>; align: "left" | "right" }) {
+  return (
+    <Link
+      href={`/sc2/joueurs?q=${encodeURIComponent(side.name)}`}
+      className={cn("flex min-w-0 items-center gap-2 hover:text-brand-text", align === "right" && "flex-row-reverse text-right")}
+    >
+      <RaceMark race={side.race} label={side.race ? t(`races.${side.race}`) : ""} className="size-6" />
+      <span className={cn("truncate", side.win ? "font-bold" : "text-muted-foreground")}>{side.name}</span>
+    </Link>
+  );
+}
+
 async function Body({ params }: { params: Promise<{ page: string[] }> }) {
   const [{ page }, t, lang] = await Promise.all([params, getTranslations("Sc2"), getLocale() as Promise<Lang>]);
-  const { data, hit } = await find(page);
-  if (!data) return <EmptyState>{t("liquipediaDown")}</EmptyState>;
-  if (!hit) notFound();
-  const { x, status } = hit;
+  const slug = page.map(decodeURIComponent).join("/");
+  const [{ hit }, detail] = await Promise.all([find(page), sc2Tournament(slug)]);
+  if (detail === "missing") notFound();
+  if (!hit && !detail) return <EmptyState>{t("liquipediaDown")}</EmptyState>;
+  const info = detail;
+  const x = hit?.x;
+  const name = x?.name ?? slug.replace(/_/g, " ");
+  const start = x?.start ?? info?.info.start ?? null;
+  const end = x?.end ?? info?.info.end ?? null;
   const day = (d: string | null) => (d ? new Date(`${d}T12:00:00Z`).toLocaleDateString(intlLocale(lang), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : null);
   await io();
   const now = requestTime();
-  const startIn = x.start ? Math.ceil((Date.parse(`${x.start}T00:00:00Z`) - now) / DAY) : null;
-  const left = x.end ? Math.ceil((Date.parse(`${x.end}T23:59:59Z`) - now) / DAY) : null;
+  const status = hit?.status ?? (end && Date.parse(`${end}T23:59:59Z`) < now ? "finished" : start && Date.parse(`${start}T00:00:00Z`) > now ? "upcoming" : "ongoing");
+  const startIn = start ? Math.ceil((Date.parse(`${start}T00:00:00Z`) - now) / DAY) : null;
+  const left = end ? Math.ceil((Date.parse(`${end}T23:59:59Z`) - now) / DAY) : null;
   const when =
     status === "upcoming" && startIn !== null
       ? t("startsIn", { n: Math.max(startIn, 0) })
       : status === "ongoing" && left !== null
         ? t("endsIn", { n: Math.max(left, 0) })
         : null;
-  const others = (status === "finished" ? data.finished : status === "upcoming" ? data.upcoming : data.ongoing).filter((o) => o.url !== x.url).slice(0, 5);
+  const facts = info
+    ? ([
+        ["organizer", info.info.organizer],
+        ["location", info.info.location],
+        ["prize", info.info.prize],
+        ["tier", info.info.tier],
+        ["version", info.info.version],
+        ["format", info.info.format],
+        ["type", info.info.type],
+        ["players", info.info.players],
+      ] as const).filter(([, v]) => v)
+    : [];
+  const time = (at: number | null) => (at ? new Date(at * 1000).toLocaleString(intlLocale(lang), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC" : "");
   return (
     <div className="space-y-8">
       <Link href="/sc2/esport" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
@@ -67,37 +100,69 @@ async function Body({ params }: { params: Promise<{ page: string[] }> }) {
           {status === "ongoing" && <Radio className="size-3.5" aria-hidden />}
           {t(`status.${status}`)}
         </span>
-        <h1 className="text-4xl font-semibold tracking-tight">{x.name}</h1>
+        <h1 className="text-4xl font-semibold tracking-tight">{name}</h1>
         <p className="flex flex-wrap items-center gap-x-5 gap-y-1 text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
             <CalendarDays className="size-4" aria-hidden />
-            {x.start && x.end && x.start !== x.end ? t("fromTo", { from: day(x.start)!, to: day(x.end)! }) : (day(x.start) ?? x.dates)}
+            {start && end && start !== end ? t("fromTo", { from: day(start)!, to: day(end)! }) : (day(start) ?? x?.dates ?? "")}
           </span>
           {when && <span className="font-semibold text-foreground">{when}</span>}
         </p>
       </header>
-      <section className="rounded-xl border border-border bg-card p-5">
-        <h2 className="text-lg font-semibold">{t("bracketTitle")}</h2>
-        <p className="mt-1 text-sm text-muted-foreground">{t("bracketSoon")}</p>
-        <a href={x.url} rel="noopener" className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-brand-text hover:underline">
-          {t("seeOnLiquipedia")} <ArrowUpRight className="size-3.5" aria-hidden />
-        </a>
-      </section>
-      {others.length > 0 && (
-        <section className="space-y-2">
-          <h2 className="text-lg font-semibold">{t(`status.${status}Others`)}</h2>
-          <ul className="divide-y divide-border rounded-xl border border-border bg-card px-4">
-            {others.map((o) => (
-              <li key={o.url}>
-                <Link href={`/sc2/esport/tournois/${sc2TournamentSlug(o.url)}`} className="flex items-center justify-between gap-3 py-2.5 text-sm hover:text-brand-text">
-                  <span className="truncate font-medium">{o.name}</span>
-                  <span className="shrink-0 text-xs text-muted-foreground">{o.dates}</span>
-                </Link>
+
+      {info?.champion && status === "finished" && (
+        <section className="featured-gold flex items-center gap-4 rounded-xl border border-border bg-card p-5">
+          <Trophy className="size-9 text-mustard" aria-hidden />
+          <div>
+            <p className="text-sm font-semibold text-muted-foreground">{t("champion")}</p>
+            <Link href={`/sc2/joueurs?q=${encodeURIComponent(info.champion.name)}`} className="flex items-center gap-2 text-2xl font-bold hover:text-brand-text">
+              <RaceMark race={info.champion.race} label={info.champion.race ? t(`races.${info.champion.race}`) : ""} className="size-8" />
+              {info.champion.name}
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {facts.length > 0 && (
+        <dl className="grid gap-x-8 gap-y-4 rounded-xl border border-border bg-card p-5 sm:grid-cols-2 lg:grid-cols-4">
+          {facts.map(([k, v]) => (
+            <div key={k} className="min-w-0">
+              <dt className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t(`facts.${k}`)}</dt>
+              <dd className="mt-0.5 truncate font-medium">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      <section className="space-y-3">
+        <h2 className="text-2xl font-bold tracking-tight">{t("matches")}</h2>
+        {info === null ? (
+          <p className="text-sm text-muted-foreground">{t("liquipediaDown")}</p>
+        ) : info.matches.length === 0 ? (
+          <p className="text-sm text-muted-foreground">{t("noMatches")}</p>
+        ) : (
+          <ul className="grid gap-2 lg:grid-cols-2">
+            {info.matches.map((m, i) => (
+              <li key={i} className="rounded-xl border border-border bg-card">
+                <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3">
+                  <div className={cn("-ml-4 border-l-4 pl-3", m.a.win ? "border-success" : m.b.win ? "border-danger" : "border-transparent")}>
+                    <Player side={m.a} t={t} align="left" />
+                  </div>
+                  <span className="font-mono text-lg font-bold tabular-nums">
+                    {m.a.score ?? "-"} : {m.b.score ?? "-"}
+                  </span>
+                  <div className={cn("-mr-4 border-r-4 pr-3", m.b.win ? "border-success" : m.a.win ? "border-danger" : "border-transparent")}>
+                    <Player side={m.b} t={t} align="right" />
+                  </div>
+                </div>
+                <p className="border-t border-border px-4 py-1.5 text-xs text-muted-foreground">
+                  {[time(m.at), m.bestOf ? `Bo${m.bestOf}` : null, m.maps.length ? m.maps.join(" · ") : null].filter(Boolean).join(" · ")}
+                </p>
               </li>
             ))}
           </ul>
-        </section>
-      )}
+        )}
+      </section>
       <Sc2Sources liquipedia />
     </div>
   );

@@ -4,6 +4,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import { seoMetadata } from "@/core/site/seo";
 import { num, type Lang } from "@/i18n/format";
+import { parseWatchFilter, WatchFilters, WatchTabs, type WatchFilter } from "@/games/sc2/components/watch-filters";
+import { mentionsRace } from "@/games/sc2/youtube/race";
 import { sc2LiveStreams } from "@/games/sc2/watch/live";
 
 export async function generateMetadata() {
@@ -11,12 +13,18 @@ export async function generateMetadata() {
   return seoMetadata({ path: "/sc2/regarder", locale, title: t("watchTitle"), description: t("watchHint") });
 }
 
-async function Streams() {
+async function Streams({ searchParams }: { searchParams: Promise<WatchFilter> }) {
+  const filter = parseWatchFilter(await searchParams);
   const [t, lang] = await Promise.all([getTranslations("Sc2"), getLocale() as Promise<Lang>]);
-  const streams = await sc2LiveStreams();
-  if (streams === null) return <EmptyState>{t("watchDown")}</EmptyState>;
-  if (streams.length === 0) return <EmptyState>{t("watchNone")}</EmptyState>;
+  const all = await sc2LiveStreams();
+  if (all === null) return <EmptyState>{t("watchDown")}</EmptyState>;
+  const streams = all
+    .filter((s) => !filter.lang || s.lang === filter.lang)
+    .filter((s) => !filter.race || mentionsRace(`${s.title} ${s.tags.join(" ")}`, filter.race));
   return (
+    <>
+      <WatchFilters path="/sc2/regarder" filter={filter} />
+      {streams.length === 0 ? <EmptyState>{t("watchNone")}</EmptyState> : (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {streams.map((s) => (
         <li key={s.login}>
@@ -38,10 +46,12 @@ async function Streams() {
         </li>
       ))}
     </ul>
+      )}
+    </>
   );
 }
 
-export default async function Sc2Watch() {
+export default async function Sc2Watch({ searchParams }: PageProps<"/[locale]/sc2/regarder">) {
   const t = await getTranslations("Sc2");
   return (
     <div className="space-y-8">
@@ -49,8 +59,9 @@ export default async function Sc2Watch() {
         <h1 className="text-4xl font-semibold tracking-tight">{t("watchTitle")}</h1>
         <p className="mt-1 text-muted-foreground">{t("watchHint")}</p>
       </div>
+      <WatchTabs current="live" />
       <Suspense fallback={<div className="h-72 animate-pulse rounded-xl bg-muted/60" />}>
-        <Streams />
+        <Streams searchParams={searchParams as Promise<WatchFilter>} />
       </Suspense>
       <p className="text-xs text-muted-foreground">{t("watchSource")}</p>
     </div>
