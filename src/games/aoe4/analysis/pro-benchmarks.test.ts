@@ -21,3 +21,18 @@ describe("pro benchmarks", () => {
     expect([placeInRange(8, r), placeInRange(12, r), placeInRange(20, r)]).toEqual(["below", "within", "above"]);
   });
 });
+
+import { markRows, readPlan, schoolsFor } from "./pro-benchmarks";
+describe("reading a game against the benchmark", () => {
+  const b = proBenchmarkFor("jin_dynasty", null)!.benchmark;
+  it("lists rows and reads the school from the second town center", () => {
+    const mine = { feudal: 270, villagers10: 17, army10: 12, secondTc: 400 };
+    expect(markRows(mine, b).length).toBeGreaterThan(0);
+    expect(readPlan(mine, b).school).toBe("boom");
+    expect(readPlan({ ...mine, secondTc: 900 }, b).school).toBe("pressure");
+    expect(readPlan({ feudal: 270 }, b).school).toBe("pressure");
+  });
+  it("has both schools for Jin", () => {
+    expect(schoolsFor("jin_dynasty")?.boom.games).toBeGreaterThanOrEqual(3);
+  });
+});

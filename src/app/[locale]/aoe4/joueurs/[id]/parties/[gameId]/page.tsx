@@ -66,6 +66,8 @@ import { keyFigures } from "@/games/aoe4/analysis/synthesis";
 import { mvp } from "@/games/aoe4/analysis/mvp";
 import { proInsightsFor } from "@/games/aoe4/analysis/pro-insights";
 import { planCheck } from "@/games/aoe4/analysis/plan-check";
+import { ProBenchmarksView } from "@/games/aoe4/components/pro-benchmarks-view";
+import { playerMarks } from "@/games/aoe4/analysis/pro-benchmarks";
 import { PlanCheckView } from "@/games/aoe4/components/plan-check-view";
 import { Block } from "@/games/aoe4/components/game-synthesis";
 import { modelFor } from "@/games/aoe4/tools/plan-view";
@@ -489,6 +491,13 @@ async function Analysis({
             <FindingList title={t("improve")} items={findings.filter((f) => f.kind === "weakness")} />
           </div>
           <ProInsights tips={proInsightsFor({ civ: player.civilization, opponents: opponentCivs, map: summary.mapName, focus: weakFocus }, lang, 4)} lang={lang} focused={weakFocus.length > 0} />
+          <ProBenchmarksView
+            mine={playerMarks(player, summary.duration)}
+            civ={player.civilization}
+            opponent={summary.players.length === 2 ? (summary.players.find((p) => Number(p.team) !== myTeam)?.civilization ?? null) : null}
+            won={player.result === "win"}
+            lang={lang}
+          />
           {bench && <RankBenchmark data={bench} lang={lang} />}
           <div id="build-ref" className="scroll-mt-32">
             <BuildComparisonSection
