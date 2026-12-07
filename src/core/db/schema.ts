@@ -43,6 +43,18 @@ export const SCHEMA = [
     added_at timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (user_id, platform, external_id)
   )`,
+  // WoW characters read from the player's Battle.net account when they sign in (scope wow.profile): "my characters".
+  `CREATE TABLE IF NOT EXISTS wow_characters (
+    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    region text NOT NULL,
+    realm_slug text NOT NULL,
+    name text NOT NULL,
+    level integer NOT NULL DEFAULT 0,
+    class text NOT NULL DEFAULT '',
+    faction text NOT NULL DEFAULT '',
+    updated_at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (user_id, region, realm_slug, name)
+  )`,
   `CREATE TABLE IF NOT EXISTS sessions (
     token_hash text PRIMARY KEY,
     user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,

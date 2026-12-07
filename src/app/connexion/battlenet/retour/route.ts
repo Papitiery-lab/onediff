@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { currentUser, LINK_STATE_COOKIE } from "@/core/account/current";
-import { platformAccounts, savePlatformAccount } from "@/core/account/store";
+import { platformAccounts, savePlatformAccount, saveWowCharacters } from "@/core/account/store";
 import { MAX_PER_PLATFORM } from "@/core/account/platforms";
-import { battlenetUser } from "@/core/auth/battlenet";
+import { battlenetCharacters, battlenetUser } from "@/core/auth/battlenet";
 
 /** Battle.net sends the player back here with a one-time code; the BattleTag is stored as a verified account. */
 export async function GET(request: NextRequest) {
@@ -26,5 +26,9 @@ export async function GET(request: NextRequest) {
   const known = (await platformAccounts(c.db, c.user.id)).filter((x) => x.platform === "battlenet");
   if (known.length >= MAX_PER_PLATFORM && !known.some((x) => x.externalId === String(user.id))) return done("erreur=trop-de-comptes");
   await savePlatformAccount(c.db, c.user.id, { platform: "battlenet", externalId: String(user.id), label: user.battletag, verified: true });
+  // The characters come with the same sign-in; a failure here never blocks the link.
+  await battlenetCharacters(user.token)
+    .then((list) => saveWowCharacters(c.db, c.user.id, list))
+    .catch((e) => console.error(e));
   return done("ajout=battlenet");
 }

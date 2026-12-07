@@ -207,3 +207,25 @@ export const normalizeEmail = (raw: string): string | null => {
   const e = raw.trim().toLowerCase();
   return /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/.test(e) ? e : null;
 };
+
+export type WowCharacter = { region: string; realmSlug: string; name: string; level: number; cls: string; faction: string };
+
+/** Replaces the WoW characters of a user with the ones just read from Battle.net (a region is replaced only when it came back). */
+export async function saveWowCharacters(db: Db, userId: string, list: WowCharacter[]): Promise<void> {
+  const regions = [...new Set(list.map((c) => c.region))];
+  for (const r of regions) await db.query(`DELETE FROM wow_characters WHERE user_id = $1 AND region = $2`, [userId, r]);
+  for (const c of list.slice(0, 200)) {
+    await db.query(
+      `INSERT INTO wow_characters (user_id, region, realm_slug, name, level, class, faction) VALUES ($1, $2, $3, $4, $5, $6, $7)
+       ON CONFLICT (user_id, region, realm_slug, name) DO UPDATE SET level = EXCLUDED.level, class = EXCLUDED.class, faction = EXCLUDED.faction, updated_at = now()`,
+      [userId, c.region, c.realmSlug, c.name.slice(0, 24), c.level, c.cls.slice(0, 40), c.faction.slice(0, 20)],
+    );
+  }
+}
+
+export async function wowCharacters(db: Db, userId: string): Promise<WowCharacter[]> {
+  return db.query<WowCharacter>(
+    `SELECT region, realm_slug AS "realmSlug", name, level, class AS cls, faction FROM wow_characters WHERE user_id = $1 ORDER BY level DESC, name`,
+    [userId],
+  );
+}

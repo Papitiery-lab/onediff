@@ -1,9 +1,13 @@
 import { Suspense } from "react";
 import { ArrowRight } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { HeroBackdrop } from "@/components/common/hero-backdrop";
 import { Link } from "@/i18n/navigation";
 import { seoPage } from "@/core/site/seo";
+import { compact, shortDate, type Lang } from "@/i18n/format";
+import { VideoCard } from "@/games/aoe4/components/video-card";
+import { latest } from "@/games/aoe4/youtube/feed";
+import { wowVideos } from "@/games/wow/youtube/client";
 import { wowTournaments } from "@/esport/liquipedia/client";
 import { getAffixes } from "@/games/wow/raiderio";
 import { DEFAULT_GOAL } from "@/games/wow/model";
@@ -21,6 +25,24 @@ function Head({ title, href, more }: { title: string; href: string; more: string
         {more} <ArrowRight className="size-3.5" aria-hidden />
       </Link>
     </div>
+  );
+}
+
+async function VideosPreview() {
+  const [t, lang] = await Promise.all([getTranslations("Wow"), getLocale() as Promise<Lang>]);
+  const all = await wowVideos();
+  const mine = all.filter((v) => v.lang === lang);
+  const videos = latest(mine.length >= 4 ? mine : all, 4);
+  if (videos.length === 0) return null;
+  return (
+    <section>
+      <Head title={t("videosTitle")} href="/wow/videos" more={t("seeVideos")} />
+      <div className="grid grid-cols-2 gap-x-2 gap-y-4 lg:grid-cols-4">
+        {videos.map((v) => (
+          <VideoCard key={v.id} video={v} meta={[v.channel, v.published && shortDate(v.published, lang), v.views != null && t("views", { n: compact(v.views, lang) })].filter(Boolean).join(" · ")} />
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -75,6 +97,10 @@ export default async function WowHome() {
           </Link>
         </div>
       </section>
+
+      <Suspense fallback={null}>
+        <VideosPreview />
+      </Suspense>
 
       <section className={`${CARD} p-5`}>
         <h2 className="text-xl font-bold tracking-tight">{t("forever")}</h2>
