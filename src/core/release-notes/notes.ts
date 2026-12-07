@@ -46,6 +46,15 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("Tous les jeux", "All games"),
+        items: [
+          b("Les pages des menus se chargent dès que tu t'en approches : le clic est immédiat.", "Menu pages load as soon as you get near them, so the click is instant."),
+          b("Le menu de ton profil liste chaque compte avec l'icône du jeu et son rang, et mène à « Mes niveaux ».", "Your profile menu lists each account with the game's icon and its rank, and links to \"My levels\"."),
+          b("StarCraft II et TFT s'affichent sans défilement de côté sur téléphone.", "StarCraft II and TFT no longer scroll sideways on a phone."),
+          b("Le bouton « Se connecter pour pronostiquer » s'affiche correctement sur la page des pronostics.", "The \"Sign in to predict\" button now shows properly on the predictions page."),
+        ],
+      },
+      {
         title: b("Compte et pronostics", "Account and predictions"),
         items: [
           b("Pronostics e-sport : vote pour le vainqueur d'un match, gagne des points, grimpe au classement et décroche les badges de Bronze à Conquérant.", "Esports predictions: vote for a match's winner, earn points, climb the leaderboard and unlock badges from Bronze to Conqueror."),
@@ -86,7 +95,6 @@ export const NOTES: ReleaseNote[] = [
           b("Builds: filtre par auteur pour retrouver ceux de tes créateurs préférés.", "Builds: an author filter to find your favorite creators' builds."),
           b("Cartes: toutes les cartes ont maintenant la même présentation, avec ou sans illustration.", "Maps: every map now has the same look, with or without an illustration."),
           b("Pronostics AoE IV et SC2 sur tous les tournois trouvés, en cours ou sur le point de commencer.", "AoE IV and SC2 predictions on every tournament found, running or about to start."),
-          b("Menu de ton profil en haut à droite: la liste de tes comptes avec leur classement.", "Your profile menu at the top right: the list of your accounts with their rank."),
           b("Joueurs pros: la ligne entière mène au profil du joueur.", "Pro players: the whole row opens the player's profile."),
         ],
       },

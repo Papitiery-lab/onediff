@@ -115,7 +115,7 @@ export default async function Sc2Home() {
         </Suspense>
       </section>
 
-      <section className="grid gap-4 lg:grid-cols-[1.35fr_1fr]">
+      <section className="grid grid-cols-1 gap-4 lg:grid-cols-[1.35fr_1fr] [&>*]:min-w-0">
         <div className={`${CARD} px-5 pt-5 pb-3`}>
           <Head title={t("tournaments")} href="/sc2/esport" more={t("seeTournaments")} />
           <Suspense fallback={null}>

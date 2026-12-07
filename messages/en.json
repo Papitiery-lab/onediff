@@ -58,7 +58,8 @@
     "myAccounts": "My game accounts",
     "favorites": "Favorite players",
     "signOut": "Sign out",
-    "email": "email"
+    "email": "email",
+    "levels": "My levels"
   },
   "Account": {
     "title": "My account",
@@ -1962,7 +1963,7 @@
     "title": "Predictions",
     "rules": "Pick the winner of a match before it starts. Every right pick earns 10 points and a badge from Bronze to Conqueror. You can also stake 1Coins, 1DIFF's fictional currency: everyone starts with 1,000, and right pickers share the match's stakes. No real money, ever.",
     "pitch": "Who will win? Vote before the match starts, 10 points if you call it right.",
-    "signIn": "Sign in to vote",
+    "signIn": "Sign in to predict",
     "vote": "Your prediction",
     "saved": "Prediction saved: {name}",
     "withdrawn": "Prediction withdrawn",
@@ -2544,7 +2545,7 @@
     "latest": "Latest update"
   },
   "AccountsSummary": {
-    "title": "My accounts",
+    "title": "My levels",
     "soonLevel": "Level coming soon"
   },
   "Wow": {
