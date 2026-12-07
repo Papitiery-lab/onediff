@@ -8,7 +8,16 @@ export const WOW_NAV: GameNav = {
   tabs: [
     { label: "home", href: "/wow", exact: true, icon: "home" },
     { label: "meta", href: "/wow/mythique-plus", icon: "meta" },
-    { label: "guides", href: "/wow/guides", icon: "guides" },
+    {
+      label: "guides",
+      href: "/wow/guides",
+      icon: "guides",
+      links: [
+        { href: "/wow/guides", label: "wowPve", desc: "wowPveDesc" },
+        { href: "/wow/guides/butin", label: "wowLoot", desc: "wowLootDesc" },
+        { href: "/wow/guides/pvp", label: "wowPvp", desc: "wowPvpDesc" },
+      ],
+    },
     { label: "esport", href: "/wow/esport", icon: "esport" },
     { label: "me", href: "/wow/personnage", icon: "me", also: ["/wow/personnage/"] },
   ],

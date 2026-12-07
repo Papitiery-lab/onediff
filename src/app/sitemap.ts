@@ -53,6 +53,8 @@ export const SITEMAP_PATHS = [
   "/wow",
   "/wow/mythique-plus",
   "/wow/guides",
+  "/wow/guides/pvp",
+  "/wow/guides/butin",
   "/wow/esport",
   "/wow/personnage",
   "/wow",

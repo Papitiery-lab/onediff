@@ -63,3 +63,107 @@ export async function getBlizzardCharacter(region: string, realm: string, name: 
     return null;
   }
 }
+
+export type ForeverCharacter = { name: string; surname: string; level: number; cls: string; race: string; faction: string; ruleset: string | null; guild: string | null; ilvl: number | null; items: { slot: string; name: string }[] };
+
+/**
+ * WoW Forever character: namespace profile-forever-{region}, path "name-surname" (the surname plays the part of the realm).
+ * Undocumented by Blizzard and liable to change; characters show from level 10 and only after logging out. Null when missing or unreachable.
+ */
+export async function getForeverCharacter(region: string, name: string, surname: string, locale = "fr_FR"): Promise<ForeverCharacter | null> {
+  "use cache: remote";
+  const t = await token();
+  if (!t) return null;
+  const base = `https://${region}.api.blizzard.com/profile/wow/character/${encodeURIComponent(name.toLowerCase())}-${encodeURIComponent(surname.toLowerCase())}`;
+  const q = `namespace=profile-forever-${region}&locale=${locale}`;
+  const headers = { Authorization: `Bearer ${t}` };
+  try {
+    type Named = { name?: string };
+    const res = await fetch(`${base}?${q}`, { headers });
+    if (!res.ok) {
+      cacheLife("minutes");
+      return null;
+    }
+    const j = (await res.json()) as { name?: string; surname?: string; level?: number; character_class?: Named; race?: Named; faction?: Named; ruleset?: Named | string; guild?: Named; equipped_item_level?: number };
+    const eq = await fetch(`${base}/equipment?${q}`, { headers })
+      .then((r) => (r.ok ? (r.json() as Promise<{ equipped_items?: { slot?: Named; name?: string }[] }>) : null))
+      .catch(() => null);
+    cacheLife("hours");
+    return {
+      name: String(j.name ?? name),
+      surname: String(j.surname ?? surname),
+      level: Number(j.level ?? 0),
+      cls: String(j.character_class?.name ?? ""),
+      race: String(j.race?.name ?? ""),
+      faction: String(j.faction?.name ?? ""),
+      ruleset: typeof j.ruleset === "string" ? j.ruleset : (j.ruleset?.name ?? null),
+      guild: j.guild?.name ?? null,
+      ilvl: typeof j.equipped_item_level === "number" ? j.equipped_item_level : null,
+      items: (eq?.equipped_items ?? []).flatMap((i) => (i.name ? [{ slot: i.slot?.name ?? "", name: i.name }] : [])),
+    };
+  } catch (e) {
+    console.error(e);
+    cacheLife("seconds");
+    return null;
+  }
+}
+
+// Game data (static-{region}): the dungeon journal, which says which boss drops which item. Retail. Cached for days: it changes with patches.
+type Ref = { id?: number; name?: string };
+async function staticGet<T>(path: string, locale: string, region = "eu"): Promise<T | null> {
+  const t = await token();
+  if (!t) return null;
+  const res = await fetch(`https://${region}.api.blizzard.com/data/wow/${path}${path.includes("?") ? "&" : "?"}namespace=static-${region}&locale=${locale}`, { headers: { Authorization: `Bearer ${t}` } });
+  return res.ok ? ((await res.json()) as T) : null;
+}
+
+export type JournalInstance = { id: number; name: string };
+export type Expansion = { id: number; name: string; dungeons: JournalInstance[]; raids: JournalInstance[] };
+
+const refs = (v: Ref[] | undefined): JournalInstance[] => (v ?? []).flatMap((r) => (r.id && r.name ? [{ id: r.id, name: r.name }] : []));
+
+/** The latest expansion of the journal (highest id) with its dungeons and raids. Null without key or when Blizzard is down. */
+export async function getCurrentExpansion(locale = "fr_FR"): Promise<Expansion | null> {
+  "use cache: remote";
+  try {
+    const index = await staticGet<{ tiers?: Ref[] }>("journal-expansion/index", locale);
+    const last = [...(index?.tiers ?? [])].filter((x) => x.id).sort((a, b) => (b.id ?? 0) - (a.id ?? 0))[0];
+    if (!last?.id) throw new Error("Blizzard journal: no expansion");
+    const e = await staticGet<{ id: number; name?: string; dungeons?: Ref[]; raids?: Ref[] }>(`journal-expansion/${last.id}`, locale);
+    if (!e) throw new Error("Blizzard journal: expansion unreadable");
+    cacheLife("days");
+    return { id: e.id, name: e.name ?? last.name ?? "", dungeons: refs(e.dungeons), raids: refs(e.raids) };
+  } catch (err) {
+    console.error(err);
+    cacheLife("minutes");
+    return null;
+  }
+}
+
+export type LootItem = { id: number; name: string };
+export type Boss = { id: number; name: string; items: LootItem[] };
+export type InstanceLoot = { id: number; name: string; bosses: Boss[] };
+
+/** One dungeon or raid: its bosses and the items each one drops, from the journal. */
+export async function getInstanceLoot(id: number, locale = "fr_FR"): Promise<InstanceLoot | null> {
+  "use cache: remote";
+  try {
+    const inst = await staticGet<{ id: number; name?: string; encounters?: Ref[] }>(`journal-instance/${id}`, locale);
+    if (!inst) throw new Error(`Blizzard journal: instance ${id} unreadable`);
+    const bosses = await Promise.all(
+      (inst.encounters ?? []).flatMap((e) => (e.id ? [e.id] : [])).map(async (eid): Promise<Boss | null> => {
+        const e = await staticGet<{ id: number; name?: string; items?: { item?: Ref }[] }>(`journal-encounter/${eid}`, locale);
+        if (!e) return null;
+        const seen = new Set<number>();
+        const items = (e.items ?? []).flatMap((i) => (i.item?.id && i.item.name && !seen.has(i.item.id) ? (seen.add(i.item.id), [{ id: i.item.id, name: i.item.name }]) : []));
+        return { id: e.id, name: e.name ?? "", items };
+      }),
+    );
+    cacheLife("days");
+    return { id: inst.id, name: inst.name ?? "", bosses: bosses.filter((b): b is Boss => b !== null) };
+  } catch (err) {
+    console.error(err);
+    cacheLife("minutes");
+    return null;
+  }
+}
