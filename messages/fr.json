@@ -2466,7 +2466,7 @@
       "day": "Jour {n}",
       "playIn": "Play-in"
     },
-    "sources": "Matchs et tournois : Leaguepedia, mis à jour toutes les quelques minutes.",
+    "sources": "Matchs et tournois : PandaScore et Leaguepedia, mis à jour toutes les quelques minutes.",
     "seeAll": "Tout l’e-sport",
     "tournamentSeo": "Résultats, classement et équipes du tournoi."
   },
@@ -2530,6 +2530,9 @@
   },
   "LolHome": {
     "seeAll": "Tout voir",
+    "openTierList": "Voir la tier list",
+    "patches": "Changements de patch",
+    "openPatches": "Voir les changements du patch",
     "proTierList": "Tier list pro",
     "patchTitle": "Patch {patch}",
     "patchCount": "{champions, plural, one {# champion modifié} other {# champions modifiés}} · {items, plural, one {# objet modifié} other {# objets modifiés}}"

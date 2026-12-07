@@ -113,6 +113,9 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("Accueil enrichi, e-sport intégré (logos, vainqueurs, tournois) et vidéos filtrables.", "Richer home page, integrated esports (logos, winners, tournaments) and filterable videos."),
           b("Pronostics sur les matchs et menu Compétition aligné sur les autres jeux.", "Predictions on matches and a Competition menu in line with the other games."),
+          b("E-sport LoL plus fiable : matchs, résultats et vainqueurs viennent de PandaScore, avec les logos des équipes et un lien pour regarder chaque match.", "More reliable LoL esports: matches, results and winners now come from PandaScore, with team logos and a link to watch each match."),
+          b("Tu peux pronostiquer chaque match à venir directement depuis la page E-sport et depuis la page du tournoi.", "You can predict every upcoming match right from the Esports page and the tournament page."),
+          b("L'accueil LoL affiche toujours la tier list et les changements de patch, même quand une source met du temps à répondre.", "The LoL home page always shows the tier list and the patch changes, even when a source is slow to answer."),
         ],
       },
       {
