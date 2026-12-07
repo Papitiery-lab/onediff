@@ -121,6 +121,28 @@ export async function aoe4Tournament(page: string): Promise<TournamentPage | "mi
   }
 }
 
+/** A tournament page of any wiki, parsed from its wikitext. "missing" when the page does not exist. */
+export async function wikiTournament(wiki: string, page: string): Promise<TournamentPage | "missing" | null> {
+  "use cache: remote";
+  try {
+    const raw = await wikitext(wiki, page.replace(/_/g, " "));
+    if (!raw) {
+      cacheLife("hours");
+      return "missing";
+    }
+    const t = parseTournamentPage(raw.title.replace(/ /g, "_"), raw.text);
+    const end = t.end ? Date.parse(t.end) : NaN;
+    const live = !Number.isFinite(end) || end + RECENT_MS > Date.now();
+    if (live) cacheLife({ stale: 300, revalidate: 900, expire: 86400 });
+    else cacheLife("days");
+    return t;
+  } catch (e) {
+    report(e);
+    cacheLife("minutes");
+    return null;
+  }
+}
+
 /** A player page (rendered HTML: the results and matches tables are computed by Liquipedia). Refreshed every few hours. */
 export async function aoe4Player(page: string): Promise<Player | "missing" | null> {
   "use cache: remote";

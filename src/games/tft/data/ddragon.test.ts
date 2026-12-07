@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { cleanText, parseTft } from "./ddragon";
 
 describe("TFT Data Dragon", () => {
-  const data = parseTft("16.23.1", {
+  const data = parseTft("16.23.1", "fr", {
     champions: {
       data: {
         a: { id: "DA_19_Ahri", name: "Ahri", cost: 4, image: { full: "DA_19_Ahri.png" } },

@@ -19,12 +19,13 @@ async function Content({ searchParams }: { searchParams: Promise<{ q?: string }>
   return (
     <>
       <TftHeader title={t("champions")} data={data} />
+      <p className="max-w-prose text-sm text-muted-foreground">{t("championsHint")}</p>
       <TftSearch path="/tft/champions" q={q} />
       {list.length === 0 && <p className="text-sm text-muted-foreground">{t("none")}</p>}
       {costs.map((cost) => (
         <section key={cost} className="space-y-2">
           <h2 className="text-xl font-bold tracking-tight">{cost <= 5 ? t("cost", { n: cost }) : t("special")}</h2>
-          <IconGrid items={list.filter((c) => c.cost === cost)} />
+          <IconGrid items={list.filter((c) => c.cost === cost)} href="/tft/champions" />
         </section>
       ))}
       <TftSources />
