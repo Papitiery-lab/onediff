@@ -82,6 +82,12 @@ async function Dungeons() {
   );
 }
 
+/** The region comes from the address: read inside the Suspense so the rest of the page can be prepared in advance. */
+async function LevelsFor({ searchParams }: { searchParams: SP }) {
+  const r = one((await searchParams).region).toLowerCase();
+  return <Levels region={isRegion(r) ? r : "eu"} />;
+}
+
 async function Runs({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const [t, lang, season] = await Promise.all([getTranslations("Wow"), getLocale() as Promise<Lang>, getSeason()]);
@@ -160,8 +166,6 @@ async function Runs({ searchParams }: { searchParams: SP }) {
 
 export default async function Page({ searchParams }: PageProps<"/[locale]/wow/mythique-plus">) {
   const t = await getTranslations("Wow");
-  const sp = await searchParams;
-  const r = one(sp.region).toLowerCase();
   return (
     <div className="space-y-10">
       <header className="space-y-1">
@@ -178,7 +182,7 @@ export default async function Page({ searchParams }: PageProps<"/[locale]/wow/my
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">{t("levelsTitle")}</h2>
         <Suspense fallback={<div className="h-24 animate-pulse rounded-xl bg-muted/60" />}>
-          <Levels region={isRegion(r) ? r : "eu"} />
+          <LevelsFor searchParams={searchParams} />
         </Suspense>
       </section>
       <Suspense fallback={null}>
