@@ -160,6 +160,7 @@
       "sources": "Parties : aoe4world. Replays : flux YouTube des créateurs et API Twitch."
   },
   "Nav": {
+    "sc2WatchDesc": "Les streams en direct",
     "sc2Meta": "Races au sommet",
     "sc2MetaDesc": "Qui joue quoi en Grand Maître",
     "home": "Accueil",
@@ -1504,6 +1505,13 @@
     }
   },
   "Sc2": {
+    "watchTitle": "Regarder StarCraft II",
+    "watchHint": "Les streams StarCraft II en direct sur Twitch, en français et en anglais.",
+    "watchDown": "Twitch ne répond pas pour le moment. Réessaie dans quelques minutes.",
+    "watchNone": "Personne ne streame StarCraft II en ce moment.",
+    "live": "EN DIRECT",
+    "viewers": "{n} spectateurs",
+    "watchSource": "Données Twitch, mises à jour toutes les deux minutes.",
     "addFavorite": "Suivre ce joueur",
     "removeFavorite": "Ne plus suivre",
     "signInToFollow": "Connecte-toi pour suivre ce joueur",

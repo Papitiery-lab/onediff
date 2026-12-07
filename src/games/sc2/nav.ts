@@ -18,7 +18,10 @@ export const SC2_NAV: GameNav = {
       label: "guides",
       href: "/sc2/encyclopedie",
       icon: "guides",
-      links: [{ href: "/sc2/encyclopedie", label: "encyclopedia", desc: "sc2EncyclopediaDesc" }],
+      links: [
+        { href: "/sc2/encyclopedie", label: "encyclopedia", desc: "sc2EncyclopediaDesc" },
+        { href: "/sc2/regarder", label: "watch", desc: "sc2WatchDesc" },
+      ],
     },
     {
       label: "competition",

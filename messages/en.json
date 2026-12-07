@@ -160,6 +160,7 @@
       "sources": "Games: aoe4world. Replays: creators' YouTube feeds and the Twitch API."
   },
   "Nav": {
+    "sc2WatchDesc": "Live streams",
     "sc2Meta": "Races at the top",
     "sc2MetaDesc": "Who plays what in Grandmaster",
     "home": "Home",
@@ -1504,6 +1505,13 @@
     }
   },
   "Sc2": {
+    "watchTitle": "Watch StarCraft II",
+    "watchHint": "Live StarCraft II streams on Twitch, in French and English.",
+    "watchDown": "Twitch is not answering right now. Try again in a few minutes.",
+    "watchNone": "Nobody is streaming StarCraft II right now.",
+    "live": "LIVE",
+    "viewers": "{n} viewers",
+    "watchSource": "Twitch data, refreshed every two minutes.",
     "addFavorite": "Follow this player",
     "removeFavorite": "Unfollow",
     "signInToFollow": "Sign in to follow this player",
