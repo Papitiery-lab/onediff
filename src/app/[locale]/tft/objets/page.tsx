@@ -51,11 +51,11 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
       {kinds.map((k) => (
         <section key={k} className="space-y-2">
           <h2 className="text-xl font-bold tracking-tight">{t(`kinds.${k}`)}</h2>
-          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {list
               .filter((i) => i.kind === k)
               .map((i) => (
-                <li key={i.id}>
+                <li key={i.id} className="min-w-0">
                   <Link href={`${PATH}/${i.id}`} className="flex items-center gap-3 rounded-xl border border-border bg-card p-3 transition-colors hover:border-brand/60">
                     <img src={i.icon} alt="" width={44} height={44} loading="lazy" className="size-11 shrink-0 rounded-lg" />
                     <span className="min-w-0 flex-1">

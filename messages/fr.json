@@ -58,7 +58,8 @@
     "myAccounts": "Mes comptes de jeu",
     "favorites": "Comptes favoris",
     "signOut": "Se déconnecter",
-    "email": "e-mail"
+    "email": "e-mail",
+    "levels": "Mes niveaux"
   },
   "Account": {
     "title": "Mon compte",
@@ -1951,7 +1952,7 @@
     "title": "Pronostics",
     "rules": "Vote pour le vainqueur d'un match avant qu'il commence. Chaque bon vote te rapporte 10 points et un badge de Bronze à Conquérant. Tu peux aussi miser des 1Coins, la monnaie fictive de 1DIFF : tout le monde démarre avec 1 000, et les bons parieurs se partagent les mises du match. Aucun argent réel, jamais.",
     "pitch": "Qui va gagner ? Vote avant le début du match, 10 points si tu as vu juste.",
-    "signIn": "Connecte-toi pour voter",
+    "signIn": "Se connecter pour pronostiquer",
     "vote": "Ton pronostic",
     "saved": "Pronostic enregistré : {name}",
     "withdrawn": "Pronostic retiré",
@@ -2526,7 +2527,7 @@
     "latest": "Dernière mise à jour"
   },
   "AccountsSummary": {
-    "title": "Mes comptes",
+    "title": "Mes niveaux",
     "soonLevel": "Niveau bientôt"
   },
   "Wow": {

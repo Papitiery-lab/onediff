@@ -27,6 +27,15 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Tous les jeux", "All games"),
+        items: [
+          b("Les pages des menus se chargent dès que tu t'en approches : le clic est immédiat.", "Menu pages load as soon as you get near them, so the click is instant."),
+          b("Le menu de ton profil liste chaque compte avec l'icône du jeu et son rang, et mène à « Mes niveaux ».", "Your profile menu lists each account with the game's icon and its rank, and links to \"My levels\"."),
+          b("StarCraft II et TFT s'affichent sans défilement de côté sur téléphone.", "StarCraft II and TFT no longer scroll sideways on a phone."),
+          b("Le bouton « Se connecter pour pronostiquer » s'affiche correctement sur la page des pronostics.", "The \"Sign in to predict\" button now shows properly on the predictions page."),
+        ],
+      },
+      {
         title: b("Compte et pronostics", "Account and predictions"),
         items: [
           b("Pronostics e-sport : vote pour le vainqueur d'un match, gagne des points, grimpe au classement et décroche les badges de Bronze à Conquérant.", "Esports predictions: vote for a match's winner, earn points, climb the leaderboard and unlock badges from Bronze to Conqueror."),

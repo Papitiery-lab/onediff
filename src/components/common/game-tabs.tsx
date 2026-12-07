@@ -1,6 +1,6 @@
 "use client";
 
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { BookOpen, ChartColumn, GraduationCap, House, Trophy, UserRound, Wrench, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -156,6 +156,14 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
     timer.current = window.setTimeout(() => setMenu(null), ms);
   };
   const close = () => hide(0);
+  // The menu pages load as soon as the pointer or the keyboard comes near the tabs: the click is then instant.
+  const router = useRouter();
+  const warmed = useRef(false);
+  const warm = () => {
+    if (warmed.current) return;
+    warmed.current = true;
+    for (const t of nav.tabs) for (const l of t.links ?? []) router.prefetch(l.href);
+  };
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   return (
@@ -164,7 +172,11 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
         ref={row}
         className="relative max-md:hidden"
         onPointerLeave={(e) => e.pointerType === "mouse" && hide()}
-        onPointerEnter={() => window.clearTimeout(timer.current)}
+        onPointerEnter={() => {
+          warm();
+          window.clearTimeout(timer.current);
+        }}
+        onFocus={warm}
         onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && close()}
         onKeyDown={(e) => e.key === "Escape" && close()}
       >
