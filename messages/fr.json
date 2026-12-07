@@ -1,4 +1,88 @@
 {
+  "Aoe4CivMarks": {
+    "allCivs": "Toutes les civs"
+  },
+  "Aoe4RhythmBadges": {
+    "theyFollowWhenAndHow": "Ils suivent quand et combien tu joues sur les dernières semaines, à l'heure de Paris."
+  },
+  "Aoe4RatingBadge": {
+    "1diffScoreOutOf100": "Note 1DIFF sur 100",
+    "theOtherPlayers": "Les autres joueurs"
+  },
+  "Aoe4RichText": {
+    "buildOrder": "Build order :",
+    "writtenByTheCommunity": ", écrit par la communauté."
+  },
+  "Aoe4GameVerdict": {
+    "toExploitNextTime": "À exploiter la prochaine fois",
+    "eachBoxIs": "Chaque case vaut",
+    "secondsTurquoiseVillagersComeOut": "secondes. Turquoise : des villageois sortent. Rouge : aucun villageois pendant plus de 35 s. Gris : après le dernier villageois. Le chiffre compte les villageois manquants au pire moment, par rapport à des centres-villes du joueur produisant chacun un villageois toutes les 20 s sans s'arrêter (un deuxième centre-ville compte dès qu'il est construit).",
+    "missingVillagers": "villageois manquants"
+  },
+  "Aoe4BuildSide": {
+    "thePlayedBuildAgainstThe": "Le build joué face au build de référence",
+    "time": "Temps",
+    "vil": "vill.",
+    "onTheLeftEveryBuilding": "À gauche, chaque bâtiment posé, chaque technologie, chaque âge et les unités produites, regroupées par type. Villageois comptés à la fin de chaque tranche de 30 secondes."
+  },
+  "Aoe4Celebration": {
+    "close": "Fermer",
+    "yourCollectionStartsWith": "Ta collection démarre avec",
+    "theNextTiersWillBe": ". Les prochains paliers seront fêtés ici.",
+    "toWinBack": "À reconquérir :",
+    "theyComeBackAsSoon": ". Ils reviennent dès que ton jeu les retrouve."
+  },
+  "Aoe4CivMasteries": {
+    "yourFirstGameWillStart": "Ta première partie lancera ta première maîtrise.",
+    "everyGameBringsYouCloser": "Chaque partie te rapproche du palier suivant, et une maîtrise gagnée reste à toi.",
+    "game": "partie",
+    "toDiscover": "À découvrir :",
+    "tiersBronze10GamesSilver": "Paliers : Bronze 10 parties, Argent 25, Or 50, Platine 100, Diamant 250, Conquérant 500, puis un niveau de Conquérant de plus toutes les 500 parties. Tous modes et toutes saisons, d'après aoe4world."
+  },
+  "Aoe4FightReplay": {
+    "1Icon": "1 icône =",
+    "units": "unités",
+    "seconds": "secondes",
+    "replay": "Rejouer",
+    "fightMoment": "Moment du combat",
+    "speed": "Vitesse"
+  },
+  "Aoe4StyleBadges": {
+    "rightNow": "En ce moment",
+    "still": ": encore",
+    "yourNextGamesWillShape": "Tes prochaines parties dessineront ton style.",
+    "everyGameInYourStyle": "Chaque partie dans ton style te rapproche du palier suivant, et un palier gagné reste à toi.",
+    "tiersBronze10GamesSilver": "Paliers : Bronze 10 parties, Argent 25, Or 50, Platine 100, Diamant 250, Conquérant 500. Cav et Cow Enjoyer comptent toutes tes parties avec ces civs. Les ouvertures se lisent dans le résumé aoe4world de tes",
+    "lastGamesAndAreAdded": "dernières parties et s'ajoutent à ta collection à chaque visite. « En ce moment » : c'est aussi ton style sur tes dernières parties."
+  },
+  "Aoe4BuildsFace": {
+    "goTo": "Aller à",
+    "unit": "unité",
+    "building": "bâtiment",
+    "technology": "technologie",
+    "hoverAnImageForIts": "Survole une image pour son nom. Première apparition de chaque élément, villageois à part.",
+    "time": "Temps",
+    "team": "· équipe"
+  },
+  "Aoe4GameInsights": {
+    "opening": "Ouverture",
+    "howSureWeAreThat": "Notre certitude que cette ouverture est la bonne, d’après les premiers bâtiments et unités du build order.",
+    "sureAt": "(sûr à",
+    "almostContinuousVillagerProduction": "Production de villageois quasi continue.",
+    "about": "Environ",
+    "missingVillagers": "villageois manquants",
+    "comparedWithItsTownCenters": "par rapport à ses centres-villes produisant chacun un villageois toutes les 20 s sans s'arrêter.",
+    "orangeYourTeamOrTeam": "Orange : ton équipe (ou l'équipe 1). Turquoise : l'équipe d'en face."
+  },
+  "Aoe4TechTree": {
+    "hoverAnIconToSee": "Survole une icône pour voir son coût.",
+    "civSpecific": "Propre à la civ",
+    "free": "Gratuit",
+    "unitTechBuilding": "Unité, techno, bâtiment…",
+    "searchTheTree": "Chercher dans l'arbre",
+    "clear": "Effacer",
+    "item": "élément"
+  },
   "Aoe4MatchupView": {
     "you": "Toi",
     "opponent": "En face",

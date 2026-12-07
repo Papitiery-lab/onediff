@@ -6,6 +6,7 @@ import { Search, X } from "lucide-react";
 import type { TechTree, TreeItem } from "@/games/aoe4/tools/tech-tree";
 import { cn } from "@/lib/utils";
 import { LocalCombobox, type ComboOption } from "@/components/common/local-combobox";
+import { useTranslations } from "next-intl";
 
 const AGES = ["I", "II", "III", "IV"];
 const AGE_NAMES = ["Âge sombre", "Âge féodal", "Âge des châteaux", "Âge impérial"];
@@ -43,7 +44,8 @@ function Tile({ item, state, delay, onShow }: { item: TreeItem; state: "normal" 
 }
 
 function Details({ item }: { item: TreeItem | null }) {
-  if (!item) return <p className="text-sm text-muted-foreground">Survole une icône pour voir son coût.</p>;
+  const tx = useTranslations("Aoe4TechTree");
+  if (!item) return <p className="text-sm text-muted-foreground">{tx("hoverAnIconToSee")}</p>;
   const c = item.costs;
   return (
     <div className="flex min-w-0 items-center gap-3">
@@ -53,7 +55,7 @@ function Details({ item }: { item: TreeItem | null }) {
         <p className="flex flex-wrap items-baseline gap-x-2">
           <span className="font-semibold">{item.name}</span>
           {item.nameEn !== item.name && <span className="text-xs text-muted-foreground">{item.nameEn}</span>}
-          {item.unique && <span className="text-xs font-medium text-brand-text">Propre à la civ</span>}
+          {item.unique && <span className="text-xs font-medium text-brand-text">{tx("civSpecific")}</span>}
         </p>
         <p className="flex flex-wrap gap-x-3 text-sm tabular-nums">
           {c ? (
@@ -66,7 +68,7 @@ function Details({ item }: { item: TreeItem | null }) {
               {c.time > 0 && <span className="text-muted-foreground">{c.time} s</span>}
             </>
           ) : (
-            <span className="text-muted-foreground">Gratuit</span>
+            <span className="text-muted-foreground">{tx("free")}</span>
           )}
           <span className="text-muted-foreground">{AGE_NAMES[item.age - 1]}</span>
         </p>
@@ -76,6 +78,7 @@ function Details({ item }: { item: TreeItem | null }) {
 }
 
 export function TechTreeView({ tree }: { tree: TechTree }) {
+  const t = useTranslations("Aoe4TechTree");
   const [query, setQuery] = useState("");
   const [onlyUnique, setOnlyUnique] = useState(false);
   const [shown, setShown] = useState<TreeItem | null>(null);
@@ -125,12 +128,12 @@ export function TechTreeView({ tree }: { tree: TechTree }) {
               setQuery(o.label);
               scroller.current?.querySelector(`[data-id="${o.value}"]`)?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
             }}
-            placeholder="Unité, techno, bâtiment…"
-            label="Chercher dans l'arbre"
+            placeholder={t("unitTechBuilding")}
+            label={t("searchTheTree")}
             inputClassName="h-10 rounded-md border border-border bg-card pr-9 pl-9 text-base sm:text-sm"
           />
           {query && (
-            <button type="button" onClick={() => setQuery("")} aria-label="Effacer" className="absolute top-1/2 right-2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground">
+            <button type="button" onClick={() => setQuery("")} aria-label={t("clear")} className="absolute top-1/2 right-2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground">
               <X className="size-4" />
             </button>
           )}
@@ -145,10 +148,9 @@ export function TechTreeView({ tree }: { tree: TechTree }) {
           )}
         >
           <span className="size-3 border-2 border-brand ring-2 ring-brand/40" aria-hidden />
-          Propre à la civ
-        </button>
+          {t("civSpecific")}</button>
         <span className="text-sm text-muted-foreground tabular-nums" aria-live="polite">
-          {count} élément{count > 1 ? "s" : ""}
+          {count} {t("item")}{count > 1 ? "s" : ""}
         </span>
       </div>
 

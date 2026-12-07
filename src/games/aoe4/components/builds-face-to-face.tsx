@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 
 /** img: picture URL from data.aoe4world, when one is known. */
 /** count: units of that kind made together (the side-by-side view groups them). */
@@ -53,6 +54,7 @@ export function StepTile({ step }: { step: FaceStep }) {
 
 /** Every player's build side by side, by 30-second slices, with filters and jumps to key moments. */
 export function BuildsFaceToFace({ players }: { players: FacePlayer[] }) {
+  const tx = useTranslations("Aoe4BuildsFace");
   const [filter, setFilter] = useState<(typeof FILTERS)[number]["id"]>("all");
   const box = useRef<HTMLDivElement>(null);
   const test = FILTERS.find((f) => f.id === filter)!.test;
@@ -91,7 +93,7 @@ export function BuildsFaceToFace({ players }: { players: FacePlayer[] }) {
           </button>
         ))}
         <span className="ml-auto flex flex-wrap items-center gap-2 text-sm">
-          <span className="text-muted-foreground">Aller à</span>
+          <span className="text-muted-foreground">{tx("goTo")}</span>
           {jumps.map((j) => (
             <button key={j.label} type="button" onClick={() => jump(j.at)} className={chip(false)}>
               {j.label}
@@ -100,21 +102,21 @@ export function BuildsFaceToFace({ players }: { players: FacePlayer[] }) {
         </span>
       </div>
       <p className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-        <span className="inline-flex items-center gap-1"><span className="size-3 border-2 border-[#6b5442] bg-[#2a1f17]" /> unité</span>
-        <span className="inline-flex items-center gap-1"><span className="size-3 border-2 border-mustard bg-[#2a1f17]" /> bâtiment</span>
-        <span className="inline-flex items-center gap-1"><span className="size-3 border-2 border-teal bg-[#2a1f17]" /> technologie</span>
-        <span>Survole une image pour son nom. Première apparition de chaque élément, villageois à part.</span>
+        <span className="inline-flex items-center gap-1"><span className="size-3 border-2 border-[#6b5442] bg-[#2a1f17]" /> {tx("unit")}</span>
+        <span className="inline-flex items-center gap-1"><span className="size-3 border-2 border-mustard bg-[#2a1f17]" /> {tx("building")}</span>
+        <span className="inline-flex items-center gap-1"><span className="size-3 border-2 border-teal bg-[#2a1f17]" /> {tx("technology")}</span>
+        <span>{tx("hoverAnImageForIts")}</span>
       </p>
       <div ref={box} className="relative max-h-[28rem] overflow-auto border border-border">
         <table className="w-full min-w-[40rem] border-collapse text-sm">
           <thead className="sticky top-0 z-10 bg-card">
             <tr>
-              <th className="w-14 border-b border-border px-2 py-2 text-left font-normal text-muted-foreground">Temps</th>
+              <th className="w-14 border-b border-border px-2 py-2 text-left font-normal text-muted-foreground">{tx("time")}</th>
               {players.map((p) => (
                 <th key={p.name} className="border-b border-border px-2 py-2 text-left">
                   <span className="block">{p.name}</span>
                   <span className="block text-xs font-normal text-muted-foreground">
-                    {p.civ} · équipe {p.team + 1}
+                    {p.civ} {tx("team")}{" "}{p.team + 1}
                   </span>
                 </th>
               ))}

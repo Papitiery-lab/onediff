@@ -1,4 +1,88 @@
 {
+  "Aoe4CivMarks": {
+    "allCivs": "All civs"
+  },
+  "Aoe4RhythmBadges": {
+    "theyFollowWhenAndHow": "They follow when and how much you play over the last weeks, in Paris time."
+  },
+  "Aoe4RatingBadge": {
+    "1diffScoreOutOf100": "1DIFF score out of 100",
+    "theOtherPlayers": "The other players"
+  },
+  "Aoe4RichText": {
+    "buildOrder": "Build order:",
+    "writtenByTheCommunity": ", written by the community."
+  },
+  "Aoe4GameVerdict": {
+    "toExploitNextTime": "To exploit next time",
+    "eachBoxIs": "Each box is",
+    "secondsTurquoiseVillagersComeOut": "seconds. Turquoise: villagers come out. Red: no villager for more than 35 s. Grey: after the last villager. The number counts the missing villagers at the worst moment, compared with the player's town centers each producing a villager every 20 s without stopping (a second town center counts as soon as it is built).",
+    "missingVillagers": "missing villagers"
+  },
+  "Aoe4BuildSide": {
+    "thePlayedBuildAgainstThe": "The played build against the reference build",
+    "time": "Time",
+    "vil": "vil.",
+    "onTheLeftEveryBuilding": "On the left, every building placed, every technology, every age and the units produced, grouped by type. Villagers counted at the end of each 30-second slice."
+  },
+  "Aoe4Celebration": {
+    "close": "Close",
+    "yourCollectionStartsWith": "Your collection starts with",
+    "theNextTiersWillBe": ". The next tiers will be celebrated here.",
+    "toWinBack": "To win back:",
+    "theyComeBackAsSoon": ". They come back as soon as your play earns them again."
+  },
+  "Aoe4CivMasteries": {
+    "yourFirstGameWillStart": "Your first game will start your first mastery.",
+    "everyGameBringsYouCloser": "Every game brings you closer to the next tier, and a mastery you earned is yours to keep.",
+    "game": "game",
+    "toDiscover": "To discover:",
+    "tiersBronze10GamesSilver": "Tiers: Bronze 10 games, Silver 25, Gold 50, Platinum 100, Diamond 250, Conqueror 500, then one more Conqueror level every 500 games. All modes and all seasons, from aoe4world."
+  },
+  "Aoe4FightReplay": {
+    "1Icon": "1 icon =",
+    "units": "units",
+    "seconds": "seconds",
+    "replay": "Replay",
+    "fightMoment": "Fight moment",
+    "speed": "Speed"
+  },
+  "Aoe4StyleBadges": {
+    "rightNow": "Right now",
+    "still": ": still",
+    "yourNextGamesWillShape": "Your next games will shape your style.",
+    "everyGameInYourStyle": "Every game in your style brings you closer to the next tier, and a tier you earned is yours to keep.",
+    "tiersBronze10GamesSilver": "Tiers: Bronze 10 games, Silver 25, Gold 50, Platinum 100, Diamond 250, Conqueror 500. Cav and Cow Enjoyer count all your games with those civs. Openings are read from the aoe4world summary of your",
+    "lastGamesAndAreAdded": "last games and are added to your collection at each visit. “Right now”: it is also your style over your latest games."
+  },
+  "Aoe4BuildsFace": {
+    "goTo": "Go to",
+    "unit": "unit",
+    "building": "building",
+    "technology": "technology",
+    "hoverAnImageForIts": "Hover an image for its name. First appearance of each item, villagers aside.",
+    "time": "Time",
+    "team": "· team"
+  },
+  "Aoe4GameInsights": {
+    "opening": "Opening",
+    "howSureWeAreThat": "How sure we are that this opening is the right one, based on the first buildings and units of the build order.",
+    "sureAt": "(sure at",
+    "almostContinuousVillagerProduction": "Almost continuous villager production.",
+    "about": "About",
+    "missingVillagers": "missing villagers",
+    "comparedWithItsTownCenters": "compared with its town centers each producing a villager every 20 s without stopping.",
+    "orangeYourTeamOrTeam": "Orange: your team (or team 1). Turquoise: the opposing team."
+  },
+  "Aoe4TechTree": {
+    "hoverAnIconToSee": "Hover an icon to see its cost.",
+    "civSpecific": "Civ-specific",
+    "free": "Free",
+    "unitTechBuilding": "Unit, tech, building…",
+    "searchTheTree": "Search the tree",
+    "clear": "Clear",
+    "item": "item"
+  },
   "Aoe4MatchupView": {
     "you": "You",
     "opponent": "Opponent",

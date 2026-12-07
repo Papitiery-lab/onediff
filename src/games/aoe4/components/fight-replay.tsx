@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import type { Frame } from "@/games/aoe4/tools/combat";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 export type ReplayArmy = {
   name: string;
@@ -47,6 +48,7 @@ function Army({ army, alive, hp, side, shooting, hit, offset }: {
   hit: boolean;
   offset: number;
 }) {
+  const t = useTranslations("Aoe4FightReplay");
   const per = Math.max(1, Math.ceil(army.count / MAX_ICONS));
   const icons = Math.ceil(army.count / per);
   const dead = (army.count - alive) / per;
@@ -95,12 +97,13 @@ function Army({ army, alive, hp, side, shooting, hit, offset }: {
           );
         })}
       </div>
-      {per > 1 && <p className="text-xs text-muted-foreground">1 icône = {per} unités</p>}
+      {per > 1 && <p className="text-xs text-muted-foreground">{t("1Icon")}{" "}{per} {t("units")}</p>}
     </div>
   );
 }
 
 export function FightReplay({ frames, duration, approach, firstStrike, winner, a, b }: Props) {
+  const tx = useTranslations("Aoe4FightReplay");
   const [t, setT] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [speed, setSpeed] = useState(1);
@@ -160,7 +163,7 @@ export function FightReplay({ frames, duration, approach, firstStrike, winner, a
         <Army army={a} alive={f.a} hp={f.hpA} side="a" shooting={fighting && a.ranged && started.a} hit={fighting && started.b} offset={offA} />
         <div className="flex w-16 shrink-0 flex-col items-center gap-1 pt-1">
           <span className="text-2xl font-semibold tabular-nums">{t.toFixed(1).replace(".", ",")}</span>
-          <span className="text-xs text-muted-foreground">secondes</span>
+          <span className="text-xs text-muted-foreground">{tx("seconds")}</span>
         </div>
         <Army army={b} alive={f.b} hp={f.hpB} side="b" shooting={fighting && b.ranged && started.b} hit={fighting && started.a} offset={offB} />
       </div>
@@ -184,7 +187,7 @@ export function FightReplay({ frames, duration, approach, firstStrike, winner, a
             setPlaying(true);
           }}
           className="inline-flex size-10 items-center justify-center border border-border hover:bg-muted"
-          aria-label="Rejouer"
+          aria-label={tx("replay")}
         >
           <RotateCcw className="size-4" />
         </button>
@@ -198,10 +201,10 @@ export function FightReplay({ frames, duration, approach, firstStrike, winner, a
             setPlaying(false);
             setT(Number(e.target.value));
           }}
-          aria-label="Moment du combat"
+          aria-label={tx("fightMoment")}
           className="h-10 min-w-32 flex-1 accent-brand"
         />
-        <div className="flex border border-border" role="group" aria-label="Vitesse">
+        <div className="flex border border-border" role="group" aria-label={tx("speed")}>
           {SPEEDS.map((s) => (
             <button
               key={s}
