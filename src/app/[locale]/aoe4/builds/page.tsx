@@ -5,7 +5,7 @@ import { Eye } from "lucide-react";
 import { listBuildsWide } from "@/games/aoe4/aoe4guides/client";
 import { CIVS, civCodeLabel, isCivCode, mapLabel, type CivCode } from "@/games/aoe4/aoe4guides/civs";
 import { formatSeconds } from "@/games/aoe4/aoe4guides/rich-text";
-import { buildStyle, isStyleId, STYLES, styleOf, type StyleId } from "@/games/aoe4/aoe4guides/styles";
+import { buildStyle, isStyleId, STYLES, styleLabel, styleOf, type StyleId } from "@/games/aoe4/aoe4guides/styles";
 import type { BuildOrder } from "@/games/aoe4/aoe4guides/types";
 import { CivPicker } from "@/games/aoe4/components/civ-picker";
 import { CivFlag } from "@/games/aoe4/components/civ-flag";
@@ -13,7 +13,10 @@ import { SourceCredit } from "@/games/aoe4/components/rich-text";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { LocalCombobox } from "@/components/common/local-combobox";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { useTranslations, useLocale } from "next-intl";
+import type { Lang } from "@/i18n/format";
+import { intlLocale } from "@/i18n/format";
 
 export const generateMetadata = () => seoPage("builds", "/aoe4/builds");
 
@@ -39,6 +42,8 @@ function Swatch({ id, className }: { id: StyleId; className?: string }) {
 }
 
 function BuildRow({ b }: { b: BuildOrder }) {
+  const lang = useLocale() as Lang;
+  const t = useTranslations("Aoe4BuildsPage");
   const style = buildStyle(b);
   const feudal = b.ageTimings?.feudal;
   const castle = b.ageTimings?.castle;
@@ -53,17 +58,17 @@ function BuildRow({ b }: { b: BuildOrder }) {
           <span className="block truncate font-medium">{b.title}</span>
           <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Swatch id={style} />
-            {[styleOf(style).label, mapLabel(b.map), b.author && `par ${b.author}`].filter(Boolean).join(" · ")}
+            {[styleLabel(style, lang), mapLabel(b.map), b.author && t("by", { author: b.author })].filter(Boolean).join(" · ")}
           </span>
         </span>
       </span>
       <span className="flex gap-4 pl-11 text-xs text-muted-foreground tabular-nums sm:pl-0">
-        {feudal && <span>Féodal {formatSeconds(feudal.t)}</span>}
-        {castle && <span>Château {formatSeconds(castle.t)}</span>}
+        {feudal && <span>{t("feudal")}{" "}{formatSeconds(feudal.t)}</span>}
+        {castle && <span>{t("castle")}{" "}{formatSeconds(castle.t)}</span>}
         <span className="inline-flex items-center gap-1">
           <Eye className="size-3.5" aria-hidden />
-          {b.views.toLocaleString("fr-FR")}
-          <span className="sr-only">vues</span>
+          {b.views.toLocaleString(intlLocale(lang))}
+          <span className="sr-only">{t("views")}</span>
         </span>
       </span>
     </Link>
@@ -71,6 +76,8 @@ function BuildRow({ b }: { b: BuildOrder }) {
 }
 
 async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
+  const lang = (await getLocale()) as Lang;
+  const tr = await getTranslations("Aoe4BuildsPage");
   const sp = await searchParams;
   const civ = isCivCode(sp.civ) ? sp.civ : undefined;
   const styles = (sp.style ?? "").split(",").filter(isStyleId);
@@ -83,7 +90,7 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
   const builds = author ? byStyle.filter((b) => authorOf(b) === author) : byStyle;
   const counts = new Map<StyleId, number>();
   for (const b of all) counts.set(buildStyle(b), (counts.get(buildStyle(b)) ?? 0) + 1);
-  const civs = (Object.keys(CIVS) as CivCode[]).sort((a, b) => CIVS[a].label.localeCompare(CIVS[b].label, "fr"));
+  const civs = (Object.keys(CIVS) as CivCode[]).sort((a, b) => civCodeLabel(a, lang).localeCompare(civCodeLabel(b, lang), lang));
   const [visible, rest] = [builds.slice(0, VISIBLE), builds.slice(VISIBLE)];
 
   const t = await getTranslations("Aoe4Builds");
@@ -96,19 +103,19 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
           value: b.id,
           label: b.title.replace(/\s+/g, " ").trim(),
           aliases: b.author ? [b.author] : [],
-          detail: [civCodeLabel(b.civ), b.author].filter(Boolean).join(" · "),
+          detail: [civCodeLabel(b.civ, lang), b.author].filter(Boolean).join(" · "),
           href: `/aoe4/builds/${b.id}`,
         }))}
         className="max-w-xl"
         inputClassName="h-11 rounded-xl border border-border bg-card px-4 text-base sm:text-sm"
       />
       <CivPicker
-        label="Civilisation"
+        label={tr("civilization")}
         all={{ label: "Toutes", href: href(undefined, styles, author), active: !civ }}
-        choices={civs.map((c) => ({ key: c, slug: CIVS[c].slug, label: CIVS[c].label, href: href(c, styles, author), active: civ === c }))}
+        choices={civs.map((c) => ({ key: c, slug: CIVS[c].slug, label: civCodeLabel(c, lang), href: href(c, styles, author), active: civ === c }))}
       />
 
-      <nav aria-label="Style" className="flex flex-wrap gap-1.5">
+      <nav aria-label={tr("style")} className="flex flex-wrap gap-1.5">
         {STYLES.map((s) => {
           const on = styles.includes(s.id);
           const n = counts.get(s.id) ?? 0;
@@ -124,7 +131,7 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
               )}
             >
               <Swatch id={s.id} />
-              {s.label}
+              {styleLabel(s.id, lang)}
               <span className="text-xs tabular-nums text-muted-foreground">{n}</span>
             </Link>
           );
@@ -157,8 +164,7 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
 
       {builds.length === 0 ? (
         <p className="text-muted-foreground">
-          Aucun build {styles.length ? "de ce style " : ""}pour {civCodeLabel(civ)} pour l&apos;instant.
-        </p>
+          {tr("noBuild")}{" "}{styles.length ? "de ce style " : ""}{tr("for")}{" "}{civCodeLabel(civ, lang)} {tr("yet")}</p>
       ) : (
         <Card className="shadow-stack mr-2.5 mb-2.5">
           <CardContent className="divide-y divide-border">
@@ -168,8 +174,7 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
             {rest.length > 0 && (
               <details className="group">
                 <summary className="cursor-pointer list-none py-3 text-sm font-medium text-brand-text hover:underline group-open:hidden [&::-webkit-details-marker]:hidden">
-                  Voir les {rest.length} autres
-                </summary>
+                  {tr("seeThe")}{" "}{rest.length} {tr("others")}</summary>
                 <div className="divide-y divide-border">
                   {rest.map((b) => (
                     <BuildRow key={b.id} b={b} />
@@ -185,16 +190,16 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
 }
 
 export default function BuildsPage({ searchParams }: PageProps<"/[locale]/aoe4/builds">) {
+  const t = useTranslations("Aoe4BuildsPage");
   return (
     <section className="space-y-6">
       <header className="space-y-2">
-        <h1>Builds</h1>
+        <h1>{t("builds")}</h1>
         <p className="max-w-prose text-muted-foreground">
-          Les build orders de la communauté, par civilisation et par style de jeu.
-        </p>
+          {t("communityBuildOrdersByCivilization")}</p>
         <SourceCredit />
       </header>
-      <Suspense fallback={<p className="animate-pulse text-muted-foreground">Chargement des builds…</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loadingBuilds")}</p>}>
         <Builds searchParams={searchParams as Promise<Search>} />
       </Suspense>
     </section>

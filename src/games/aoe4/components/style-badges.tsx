@@ -4,10 +4,14 @@ import { loadStyleProgress } from "@/games/aoe4/gamification/load";
 import { mainCiv, styleBadges, STYLE_LADDER, STYLE_WINDOW, type TieredStyle } from "@/games/aoe4/gamification/styles";
 import { BadgeEmblem } from "./badge-emblem";
 import { BadgeGrid } from "./badge-grid";
+import { getTranslations, getLocale } from "next-intl/server";
+import { useTranslations } from "next-intl";
+import type { Lang } from "@/i18n/format";
 
 const plural = (n: number, word: string) => `${n} ${word.replace(/^partie/, n > 1 ? "parties" : "partie")}`;
 
 function TieredCard({ b }: { b: TieredStyle }) {
+  const t = useTranslations("Aoe4StyleBadges");
   const step = b.tier ? stepLabel(STYLE_LADDER, b.tier.key, b.level) : null;
   const next = stepLabel(STYLE_LADDER, b.next.key, b.next.level);
   const pct = Math.round((100 * (b.count - b.from)) / Math.max(1, b.to - b.from));
@@ -17,7 +21,7 @@ function TieredCard({ b }: { b: TieredStyle }) {
       <div className="min-w-0 flex-1 space-y-1.5">
         <p className="flex items-center justify-between gap-2">
           <span className={`truncate font-medium ${b.tier ? "" : "text-muted-foreground"}`}>{b.name}</span>
-          {b.active && <span className="shrink-0 rounded-md bg-info/15 px-1.5 py-0.5 text-[11px] text-info-text">En ce moment</span>}
+          {b.active && <span className="shrink-0 rounded-md bg-info/15 px-1.5 py-0.5 text-[11px] text-info-text">{t("rightNow")}</span>}
         </p>
         <p className="flex justify-between gap-2 text-sm">
           <span className={step ? "font-medium" : "text-muted-foreground"}>{step ?? "En route"}</span>
@@ -27,7 +31,7 @@ function TieredCard({ b }: { b: TieredStyle }) {
           <div className="h-full bg-brand" style={{ width: `${pct}%` }} />
         </div>
         <p className="text-xs text-muted-foreground">
-          {next} à {b.to} : encore {plural(b.to - b.count, b.key === "cav" || b.key === "cow" ? "partie" : "partie dans ce style")}
+          {next} à {b.to} {t("still")}{" "}{plural(b.to - b.count, b.key === "cav" || b.key === "cow" ? "partie" : "partie dans ce style")}
         </p>
       </div>
     </li>
@@ -36,21 +40,22 @@ function TieredCard({ b }: { b: TieredStyle }) {
 
 /** Style badges with tiers (Bronze → Conquérant, kept once reached), then One Trick, the style of the moment. */
 export async function StyleBadges({ profileIds, own = false }: { profileIds: number[]; own?: boolean }) {
+  const lang = (await getLocale()) as Lang;
+  const t = await getTranslations("Aoe4StyleBadges");
   const { recent, styles } = await loadStyleProgress(profileIds, own);
   if (recent.length === 0 && styles.every((s) => s.count === 0))
-    return <p className="text-sm text-muted-foreground">Tes prochaines parties dessineront ton style.</p>;
+    return <p className="text-sm text-muted-foreground">{t("yourNextGamesWillShape")}</p>;
   const main = mainCiv(recent);
   const oneTrick = styleBadges(recent)
     .filter((b) => b.key === "one_trick")
-    .map((b) => (main ? { ...b, name: `One Trick ${civLabel(main)}` } : b));
+    .map((b) => (main ? { ...b, name: `One Trick ${civLabel(main, lang)}` } : b));
   const sorted = [...styles].sort((a, b) => b.count - a.count);
   const reached = styles.filter((s) => s.tier).length;
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
         {reached > 0 ? `${reached} badge${reached > 1 ? "s" : ""} de style gagné${reached > 1 ? "s" : ""}. ` : ""}
-        Chaque partie dans ton style te rapproche du palier suivant, et un palier gagné reste à toi.
-      </p>
+        {t("everyGameInYourStyle")}</p>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {sorted.map((b) => (
           <TieredCard key={b.key} b={b} />
@@ -58,10 +63,7 @@ export async function StyleBadges({ profileIds, own = false }: { profileIds: num
       </ul>
       <BadgeGrid badges={oneTrick} />
       <p className="text-xs text-muted-foreground">
-        Paliers : Bronze 10 parties, Argent 25, Or 50, Platine 100, Diamant 250, Conquérant 500. Cav et Cow Enjoyer comptent toutes
-        tes parties avec ces civs. Les ouvertures se lisent dans le résumé aoe4world de tes {STYLE_WINDOW} dernières parties et
-        s&apos;ajoutent à ta collection à chaque visite. « En ce moment » : c&apos;est aussi ton style sur tes dernières parties.
-      </p>
+        {t("tiersBronze10GamesSilver")}{" "}{STYLE_WINDOW} {t("lastGamesAndAreAdded")}</p>
     </div>
   );
 }

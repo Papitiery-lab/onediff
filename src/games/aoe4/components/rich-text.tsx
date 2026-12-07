@@ -2,6 +2,7 @@ import { PageSources } from "@/components/common/page-sources";
 import { Fragment } from "react";
 import { parseRichText } from "@/games/aoe4/aoe4guides/rich-text";
 import { resolve } from "@/games/aoe4/data/names";
+import { useTranslations } from "next-intl";
 
 /** French name of a game icon when the names dictionary knows it ("Villager" → "Villageois"). */
 const frAlt = (alt: string) => resolve(alt.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""))?.fr ?? alt;
@@ -36,13 +37,13 @@ export function RichText({ html }: { html?: string }) {
 
 /** Credit for a build order, shown in the footer's "Sources" panel rather than in the page. */
 export function SourceCredit({ href = "https://aoe4guides.com", label = "aoe4guides.com" }: { href?: string; label?: string }) {
+  const t = useTranslations("Aoe4RichText");
   return (
     <PageSources>
-      Build order :{" "}
+      {t("buildOrder")}{" "}
       <a href={href} className="underline underline-offset-2">
         {label}
       </a>
-      , écrit par la communauté.
-    </PageSources>
+      {t("writtenByTheCommunity")}</PageSources>
   );
 }

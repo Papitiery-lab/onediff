@@ -6,6 +6,7 @@ import { useGSAP } from "@gsap/react";
 import { X } from "lucide-react";
 import { MasteryBadge } from "./mastery-badge";
 import { BadgeEmblem } from "./badge-emblem";
+import { useTranslations } from "next-intl";
 
 gsap.registerPlugin(useGSAP);
 
@@ -24,6 +25,7 @@ export type CelebrationItem = {
  * in quietly. Motion is skipped for people who ask for less of it.
  */
 export function Celebration({ items }: { items: CelebrationItem[] }) {
+  const tx = useTranslations("Aoe4Celebration");
   const root = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(true);
   useGSAP(
@@ -42,13 +44,12 @@ export function Celebration({ items }: { items: CelebrationItem[] }) {
   const start = items.find((i) => i.kind === "start");
   return (
     <section ref={root} aria-live="polite" className="relative rounded-xl border border-border bg-card p-4">
-      <button type="button" onClick={() => setOpen(false)} className="absolute right-2 top-2 p-1 text-muted-foreground hover:text-foreground" aria-label="Fermer">
+      <button type="button" onClick={() => setOpen(false)} className="absolute right-2 top-2 p-1 text-muted-foreground hover:text-foreground" aria-label={tx("close")}>
         <X className="size-4" />
       </button>
       {start && (
         <p data-line className="pr-6 font-medium">
-          Ta collection démarre avec {start.label}. Les prochains paliers seront fêtés ici.
-        </p>
+          {tx("yourCollectionStartsWith")}{" "}{start.label}{tx("theNextTiersWillBe")}</p>
       )}
       {gained.length > 0 && (
         <>
@@ -79,8 +80,7 @@ export function Celebration({ items }: { items: CelebrationItem[] }) {
       )}
       {lost.length > 0 && (
         <p data-line className="mt-3 text-sm text-muted-foreground">
-          À reconquérir : {lost.map((l) => l.label).join(", ")}. Ils reviennent dès que ton jeu les retrouve.
-        </p>
+          {tx("toWinBack")}{" "}{lost.map((l) => l.label).join(", ")}{tx("theyComeBackAsSoon")}</p>
       )}
     </section>
   );

@@ -1,5 +1,5 @@
 import { Link } from "@/i18n/navigation";
-import { AGE_NAMES, getFrench, type Costs } from "@/games/aoe4/data/catalog";
+import { ageName, getFrench, type Costs } from "@/games/aoe4/data/catalog";
 import {
   classGroupLabel,
   getCatalog,
@@ -16,6 +16,9 @@ import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { CivPicker } from "@/games/aoe4/components/civ-picker";
 import { CivMarks } from "@/games/aoe4/components/civ-marks";
 import { cn } from "@/lib/utils";
+import { getTranslations, getLocale } from "next-intl/server";
+import { useLocale, useTranslations } from "next-intl";
+import type { Lang } from "@/i18n/format";
 
 const ROOT = "/aoe4/encyclopedie";
 const ROMAN = ["", "I", "II", "III", "IV"];
@@ -31,11 +34,12 @@ const RES: [keyof Costs, string, string][] = [
 const num = (n: number, d = 2) => n.toLocaleString("fr-FR", { maximumFractionDigits: d });
 
 export function CostLine({ costs, time = true }: { costs?: Costs; time?: boolean }) {
+  const t = useTranslations("Aoe4UnitSheet");
   if (!costs) return <span className="text-muted-foreground">—</span>;
   const parts = RES.filter(([k]) => (costs[k] ?? 0) > 0);
   return (
     <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 tabular-nums">
-      {parts.length === 0 && <span>gratuit</span>}
+      {parts.length === 0 && <span>{t("free")}</span>}
       {parts.map(([k, label, color]) => (
         <span key={k} className="inline-flex items-center gap-1" title={label}>
           <span aria-hidden className={cn("inline-block size-2.5", color)} />
@@ -51,6 +55,8 @@ const WEAPON: Record<string, string> = { melee: "Mêlée", ranged: "Distance", s
 const PROPERTY: Record<string, string> = { meleeAttack: "", rangedAttack: "", siegeAttack: "", fireAttack: "" };
 
 function WeaponBlock({ w }: { w: FullWeapon }) {
+  const t = useTranslations("Aoe4UnitSheet");
+  const lang = useLocale() as Lang;
   const bonuses = (w.modifiers ?? []).filter((m) => m.effect === "change" && m.value > 0 && m.property in PROPERTY);
   return (
     <div className="rounded-xl border border-border p-3">
@@ -61,16 +67,16 @@ function WeaponBlock({ w }: { w: FullWeapon }) {
         </span>
       </div>
       <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-4">
-        <Stat label="Dégâts" value={num(w.damage)} big />
-        <Stat label="Intervalle" value={w.speed ? `${num(w.speed)} s` : "—"} />
+        <Stat label={t("damage")} value={num(w.damage)} big />
+        <Stat label={t("interval")} value={w.speed ? `${num(w.speed)} s` : "—"} />
         <Stat label="DPS" value={w.speed ? num(w.damage / w.speed) : "—"} />
-        <Stat label="Portée" value={w.range?.max && w.range.max > 1 ? num(w.range.max) : "contact"} />
+        <Stat label={t("range")} value={w.range?.max && w.range.max > 1 ? num(w.range.max) : "contact"} />
       </dl>
       {bonuses.length > 0 && (
         <ul className="mt-2 flex flex-wrap gap-1.5 text-xs">
           {bonuses.map((m, i) => (
             <li key={i} className="rounded-xl border border-success/40 bg-success/10 px-1.5 py-0.5">
-              +{num(m.value)} contre {(m.target?.class ?? []).map(classGroupLabel).join(" ou ") || (m.target?.id ?? []).join(", ")}
+              +{num(m.value)} {t("vs")}{" "}{(m.target?.class ?? []).map((c) => classGroupLabel(c, lang)).join(lang === "en" ? " or " : " ou ") || (m.target?.id ?? []).join(", ")}
             </li>
           ))}
         </ul>
@@ -120,11 +126,12 @@ async function matchups(unitId: string, age: number, civ: string | undefined, na
 }
 
 function MatchupList({ title, items, good }: { title: string; items: Matchup[]; good: boolean }) {
+  const t = useTranslations("Aoe4UnitSheet");
   return (
     <div className="space-y-2">
       <p className={cn("text-sm font-medium", good ? "text-success" : "text-danger")}>{title}</p>
       {items.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Aucune unité nettement.</p>
+        <p className="text-sm text-muted-foreground">{t("noClearWinAgainstAny")}</p>
       ) : (
         <ul className="space-y-1 text-sm">
           {items.map((m) => (
@@ -145,6 +152,7 @@ function MatchupList({ title, items, good }: { title: string; items: Matchup[]; 
 }
 
 function Upgrades({ techs, civ, unitCivs, buildingNames }: { techs: TechInfo[]; civ?: string; unitCivs: string[]; buildingNames: Map<string, string> }) {
+  const t = useTranslations("Aoe4UnitSheet");
   // One block per building where the upgrades are researched.
   const byBuilding = new Map<string, { t: TechInfo; age: number; costs?: Costs; civs: string[] }[]>();
   for (const t of techs) {
@@ -159,7 +167,7 @@ function Upgrades({ techs, civ, unitCivs, buildingNames }: { techs: TechInfo[]; 
     byBuilding.set(b, list);
   }
   const blocks = [...byBuilding.entries()].sort((a, b) => b[1].length - a[1].length);
-  if (!blocks.length) return <p className="text-sm text-muted-foreground">Aucune amélioration trouvée pour cette unité.</p>;
+  if (!blocks.length) return <p className="text-sm text-muted-foreground">{t("noUpgradeFoundForThis")}</p>;
   return (
     <div className="space-y-4">
       {blocks.map(([b, list]) => (
@@ -177,17 +185,17 @@ function Upgrades({ techs, civ, unitCivs, buildingNames }: { techs: TechInfo[]; 
           <ul className="divide-y divide-border border border-border">
             {list
               .sort((x, y) => x.age - y.age || x.t.fr.localeCompare(y.t.fr, "fr"))
-              .map(({ t, age, costs, civs }) => (
-                <li key={t.id}>
-                  <Link href={`${ROOT}/technologies/${t.id}${civ ? `?civ=${civ}` : ""}`} className="flex items-start gap-2.5 p-2 hover:bg-muted">
+              .map(({ t: tech, age, costs, civs }) => (
+                <li key={tech.id}>
+                  <Link href={`${ROOT}/technologies/${tech.id}${civ ? `?civ=${civ}` : ""}`} className="flex items-start gap-2.5 p-2 hover:bg-muted">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={t.icon} alt="" width={32} height={32} loading="lazy" className="size-8 shrink-0" />
+                    <img src={tech.icon} alt="" width={32} height={32} loading="lazy" className="size-8 shrink-0" />
                     <span className="min-w-0 flex-1">
                       <span className="flex flex-wrap items-baseline gap-x-2">
-                        <span className="font-medium">{t.fr}</span>
-                        <span className="font-pixel text-[10px] text-muted-foreground">Âge {ROMAN[age]}</span>
+                        <span className="font-medium">{tech.fr}</span>
+                        <span className="font-pixel text-[10px] text-muted-foreground">{t("age")}{" "}{ROMAN[age]}</span>
                       </span>
-                      {t.descriptionFr && <span className="line-clamp-2 block text-xs text-muted-foreground">{t.descriptionFr}</span>}
+                      {tech.descriptionFr && <span className="line-clamp-2 block text-xs text-muted-foreground">{tech.descriptionFr}</span>}
                       <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
                         <CostLine costs={costs} />
                         {!civ && civs.length < unitCivs.length && <CivMarks civs={civs} max={3} />}
@@ -204,6 +212,8 @@ function Upgrades({ techs, civ, unitCivs, buildingNames }: { techs: TechInfo[]; 
 }
 
 export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: string; civ?: string; age?: string }) {
+  const lang = (await getLocale()) as Lang;
+  const t = await getTranslations("Aoe4UnitSheet");
   const [el, fr, techs, buildings, units] = await Promise.all([
     getElement("unites", id),
     getFrench().catch(() => null),
@@ -245,8 +255,7 @@ export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: stri
     <article className="space-y-6">
       <header className="space-y-4">
         <Link href={`${ROOT}/unites${civ ? `?civ=${civ}` : ""}`} className="text-sm text-muted-foreground hover:text-foreground">
-          ← Unités
-        </Link>
+          {t("units")}</Link>
         <div className="flex flex-wrap items-center gap-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={v.icon ?? el.icon} alt="" width={72} height={72} className="size-18 border border-border" />
@@ -259,12 +268,12 @@ export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: stri
         </div>
         <div className="flex flex-wrap gap-x-8 gap-y-3 text-sm">
           <div>
-            <p className="text-xs text-muted-foreground">Coût</p>
+            <p className="text-xs text-muted-foreground">{t("cost")}</p>
             <CostLine costs={v.costs} />
           </div>
           {producedBy.length > 0 && (
             <div>
-              <p className="text-xs text-muted-foreground">Produite par</p>
+              <p className="text-xs text-muted-foreground">{t("producedBy")}</p>
               <p className="flex flex-wrap gap-x-2">
                 {producedBy.map((b, i) => (
                   <Link key={b} href={`${ROOT}/batiments/${b}`} className="hover:text-brand-text">
@@ -277,9 +286,9 @@ export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: stri
           )}
         </div>
         <CivPicker
-          label="Civilisation"
+          label={t("civilization")}
           all={{ label: `${el.civs.length} civs`, href: href({ civ: undefined }), active: !civ }}
-          choices={el.civs.map((c) => ({ key: c, slug: DATA_CIVS[c] ?? c, label: civLabel(DATA_CIVS[c] ?? c), href: href({ civ: c }), active: civ === c }))}
+          choices={el.civs.map((c) => ({ key: c, slug: DATA_CIVS[c] ?? c, label: civLabel(DATA_CIVS[c] ?? c, lang), href: href({ civ: c }), active: civ === c }))}
         />
       </header>
 
@@ -287,19 +296,17 @@ export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: stri
 
       {fights && (
         <section className="grid gap-6 rounded-xl border border-border bg-card p-4 sm:grid-cols-2">
-          <MatchupList title="Gagne l'échange contre" items={fights.beats} good />
-          <MatchupList title="Perd l'échange contre" items={fights.loses} good={false} />
+          <MatchupList title={t("winsTheTradeAgainst")} items={fights.beats} good />
+          <MatchupList title={t("losesTheTradeAgainst")} items={fights.loses} good={false} />
           <p className="text-xs text-muted-foreground sm:col-span-2">
-            À ressources égales, à l&apos;{AGE_NAMES[age]?.toLowerCase()}, d&apos;après les dégâts, bonus, armures, PV et coûts, sans
-            améliorations ni micro. ×2 : deux fois plus efficace.
-          </p>
+            {t("withEqualResourcesInThe")}{ageName(age, lang).toLowerCase()}{t("basedOnDamageBonusesArmor")}</p>
         </section>
       )}
 
       <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr]">
         <section className="space-y-4">
-          <h2 className="text-lg">Statistiques</h2>
-          <nav aria-label="Âge" className="flex border-b border-border">
+          <h2 className="text-lg">{t("stats")}</h2>
+          <nav aria-label={t("age")} className="flex border-b border-border">
             {ages.map((a) => (
               <Link
                 key={a}
@@ -311,24 +318,24 @@ export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: stri
                   a === age ? "border-info text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
                 )}
               >
-                Âge {ROMAN[a]}
+                {t("age")}{" "}{ROMAN[a]}
               </Link>
             ))}
           </nav>
           <p className="text-sm">
             <span className="font-medium">{versionName}</span>{" "}
             <span className="text-muted-foreground">
-              · {AGE_NAMES[age]}
-              {civ ? ` · ${civLabel(DATA_CIVS[civ] ?? civ)}` : ""}
+              · {ageName(age, lang)}
+              {civ ? ` · ${civLabel(DATA_CIVS[civ] ?? civ, lang)}` : ""}
             </span>
           </p>
           <dl className="rounded-xl grid grid-cols-3 gap-x-4 gap-y-3 border border-border p-3 text-sm sm:grid-cols-6">
-            <Stat label="PV" value={v.hitpoints ?? "—"} big />
-            <Stat label="Armure mêlée" value={melee} big />
-            <Stat label="Armure distance" value={ranged} big />
-            <Stat label="Vitesse" value={v.movement?.speed ? num(v.movement.speed) : "—"} />
-            <Stat label="Vision" value={v.sight?.line ? num(v.sight.line) : "—"} />
-            <Stat label="Population" value={v.costs?.popcap ?? "—"} />
+            <Stat label={t("hp")} value={v.hitpoints ?? "—"} big />
+            <Stat label={t("meleeArmor")} value={melee} big />
+            <Stat label={t("rangedArmor")} value={ranged} big />
+            <Stat label={t("speed")} value={v.movement?.speed ? num(v.movement.speed) : "—"} />
+            <Stat label={t("sight")} value={v.sight?.line ? num(v.sight.line) : "—"} />
+            <Stat label={t("population")} value={v.costs?.popcap ?? "—"} />
           </dl>
           <div className="space-y-2">
             {(v.weapons ?? []).map((w, i) => (
@@ -336,14 +343,14 @@ export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: stri
             ))}
           </div>
           {!civ && el.civs.length > 1 && (
-            <p className="text-xs text-muted-foreground">Valeurs de base. Choisissez une civilisation pour voir sa version.</p>
+            <p className="text-xs text-muted-foreground">{t("baseValuesPickACivilization")}</p>
           )}
         </section>
 
         <section className="space-y-4">
-          <h2 className="text-lg">Améliorations</h2>
+          <h2 className="text-lg">{t("upgrades")}</h2>
           <p className="text-sm text-muted-foreground">
-            Rangées par bâtiment de recherche{civ ? `, pour ${civLabel(DATA_CIVS[civ] ?? civ)}` : ", toutes civilisations"}.
+            {t("sortedByResearchBuilding")}{civ ? `, pour ${civLabel(DATA_CIVS[civ] ?? civ, lang)}` : ", toutes civilisations"}.
           </p>
           <Upgrades techs={upgrades} civ={civ} unitCivs={el.civs} buildingNames={buildingNames} />
         </section>
@@ -351,7 +358,7 @@ export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: stri
 
       {siblings.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-lg">Même rôle</h2>
+          <h2 className="text-lg">{t("sameRole")}</h2>
           <ul className="flex gap-2 overflow-x-auto pb-1">
             {siblings.map((u) => (
               <li key={u.id} className="shrink-0">

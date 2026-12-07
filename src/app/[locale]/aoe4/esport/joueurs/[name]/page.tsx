@@ -8,7 +8,7 @@ import { matchDate, tournamentHref } from "@/esport/components/format";
 import { PlayerName } from "@/esport/components/match";
 import { aoe4Player } from "@/esport/liquipedia/client";
 import { profileFromLinks, proProfileId } from "@/esport/pros";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, getLocale } from "next-intl/server";
 
 /** The pro's ranked games, which 1DIFF analyses: tournament games themselves are private lobbies. */
 async function ProGames({ name, links }: { name: string; links: { url: string }[] }) {
@@ -31,6 +31,8 @@ async function ProGames({ name, links }: { name: string; links: { url: string }[
   );
 }
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
+import type { Lang } from "@/i18n/format";
 
 type Params = { name: string };
 
@@ -57,16 +59,17 @@ function TournamentLink({ page, name }: { page: string | null; name: string }) {
 }
 
 async function PlayerSheet({ params }: { params: Promise<Params> }) {
+  const lang = (await getLocale()) as Lang;
+  const t = await getTranslations("Aoe4EsportPlayer");
   const page = decodeURIComponent((await params).name);
   const p = await aoe4Player(page);
   if (p === "missing") notFound();
   if (!p)
     return (
       <p className="text-muted-foreground">
-        Liquipedia ne répond pas pour l&apos;instant. Réessaie dans quelques minutes, ou ouvre{" "}
+        {t("liquipediaIsnTAnsweringRight")}{" "}
         <a className="underline underline-offset-2" href={`https://liquipedia.net/ageofempires/${page}`}>
-          sa page sur Liquipedia
-        </a>
+          {t("theirPageOnLiquipedia")}</a>
         .
       </p>
     );
@@ -87,8 +90,7 @@ async function PlayerSheet({ params }: { params: Promise<Params> }) {
     <article className="space-y-8">
       <header className="space-y-3">
         <Link href="/aoe4/esport" className="text-sm text-muted-foreground hover:text-foreground">
-          ← E-sport
-        </Link>
+          {t("esports")}</Link>
         <h1 className="font-pixel text-3xl">{p.name}</h1>
         <dl className="flex flex-wrap gap-x-8 gap-y-2 text-sm">
           {facts.map(([k, v]) => (
@@ -120,9 +122,9 @@ async function PlayerSheet({ params }: { params: Promise<Params> }) {
         {p.matches.length > 0 && (
           <section className="min-w-0 space-y-2">
             <h2 className="text-lg font-semibold">
-              Derniers matchs{" "}
+              {t("latestMatches")}{" "}
               <span className="text-sm font-normal text-muted-foreground">
-                {wins} victoire{wins > 1 ? "s" : ""}, {losses} défaite{losses > 1 ? "s" : ""}
+                {wins} {t("win")}{wins > 1 ? "s" : ""}, {losses} {t("loss")}{losses > 1 ? "s" : ""}
               </span>
             </h2>
             <Card size="sm">
@@ -139,14 +141,14 @@ async function PlayerSheet({ params }: { params: Promise<Params> }) {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="flex min-w-0 gap-1">
-                        <span className="shrink-0 text-muted-foreground">contre</span>
+                        <span className="shrink-0 text-muted-foreground">{t("vs")}</span>
                         <PlayerName name={m.opponent} />
                       </span>
                       <span className="flex min-w-0 text-xs text-muted-foreground">
                         <TournamentLink page={m.page} name={m.tournament} />
                       </span>
                     </span>
-                    <span className="shrink-0 text-xs text-muted-foreground">{matchDate(m.date)?.split(",")[0]}</span>
+                    <span className="shrink-0 text-xs text-muted-foreground">{matchDate(m.date, lang)?.split(",")[0]}</span>
                   </div>
                 ))}
               </CardContent>
@@ -156,7 +158,7 @@ async function PlayerSheet({ params }: { params: Promise<Params> }) {
 
         {p.results.length > 0 && (
           <section className="min-w-0 space-y-2">
-            <h2 className="text-lg font-semibold">Palmarès</h2>
+            <h2 className="text-lg font-semibold">{t("achievements")}</h2>
             <Card size="sm">
               <CardContent className="divide-y divide-border">
                 {p.results.map((r, i) => (
@@ -190,15 +192,15 @@ async function PlayerSheet({ params }: { params: Promise<Params> }) {
           </>
         }
       >
-        Joueur : page Liquipedia « {p.name} », mise à jour toutes les quelques heures.
-      </PageSources>
+        {t("playerLiquipediaPage")}{" "}{p.name} {t("refreshedEveryFewHours")}</PageSources>
     </article>
   );
 }
 
 export default function PlayerPage({ params }: PageProps<"/[locale]/aoe4/esport/joueurs/[name]">) {
+  const t = useTranslations("Aoe4EsportPlayer");
   return (
-    <Suspense fallback={<p className="animate-pulse text-muted-foreground">Chargement du joueur…</p>}>
+    <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loadingThePlayer")}</p>}>
       <PlayerSheet params={params as Promise<Params>} />
     </Suspense>
   );

@@ -340,7 +340,8 @@ const CLASS_FR: Record<string, string> = {
 };
 
 /** French label of a class group: ["cavalry"] → "cavalerie", ["war", "elephant"] → "éléphants de guerre". */
-export function classGroupLabel(group: string[]): string {
+export function classGroupLabel(group: string[], lang: "fr" | "en" = "fr"): string {
+  if (lang === "en") return group.flatMap((c) => c.split("_")).join(" ").replace(/-/g, " ");
   const words = group
     .flatMap((c) => c.split("_"))
     .map((w) => CLASS_FR[w] ?? w.replace(/-/g, " "))

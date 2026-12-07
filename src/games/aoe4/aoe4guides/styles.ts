@@ -13,6 +13,9 @@ export const STYLES = [
 export type StyleId = (typeof STYLES)[number]["id"];
 export const isStyleId = (v: string): v is StyleId => STYLES.some((s) => s.id === v);
 export const styleOf = (id: StyleId) => STYLES.find((s) => s.id === id)!;
+const STYLE_EN: Record<StyleId, string> = { rush: "Rush", pression: "Feudal pressure", chateau: "Fast Castle", boom: "Boom", economie: "Economy", imperial: "Fast Imperial" };
+/** Label of a style in the reader's language. */
+export const styleLabel = (id: StyleId, lang: "fr" | "en" = "fr") => (lang === "en" ? STYLE_EN[id] : styleOf(id).label);
 
 /** Imperial reached by 18:00 counts as a fast imperial, whatever the stated strategy. */
 const FAST_IMPERIAL = 18 * 60;

@@ -14,6 +14,7 @@ const TONE: Record<Tone, string> = {
 
 /** "What made the difference", one short sentence per age, then the opponents' mistakes to use next time. */
 export function VerdictView({ verdict }: { verdict: GameVerdict }) {
+  const tx = useTranslations("Aoe4GameVerdict");
   const t = useTranslations("GameAnalysis");
   const solo = String(verdict.solo);
   return (
@@ -33,7 +34,7 @@ export function VerdictView({ verdict }: { verdict: GameVerdict }) {
       ))}
       {verdict.exploit.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3.5">
-          <span className="text-sm text-muted-foreground">À exploiter la prochaine fois</span>
+          <span className="text-sm text-muted-foreground">{tx("toExploitNextTime")}</span>
           {/* Two at most in the summary (mockup 05/12); every one stays in the Joueurs tab. */}
           {verdict.exploit.slice(0, 2).map((e) => (
             <span key={e} className="inline-flex h-6 items-center rounded-md border border-teal/60 px-2 text-xs">
@@ -70,15 +71,12 @@ export type VillagerRow = { profileId: number; name: string; civ: string; timeli
 
 /** One strip per player: each cell is a slice of the game, coloured by villager production. */
 export function VillagerStrips({ rows, viewer }: { rows: VillagerRow[]; viewer: number }) {
+  const tx = useTranslations("Aoe4GameVerdict");
   const cell = rows[0]?.timeline.cellSeconds ?? 20;
   return (
     <div className="space-y-3">
       <p className="max-w-[70ch] text-sm text-muted-foreground">
-        Chaque case vaut {cell} secondes. Turquoise : des villageois sortent. Rouge : aucun villageois pendant plus de
-        35 s. Gris : après le dernier villageois. Le chiffre compte les villageois manquants au pire moment, par rapport à
-        des centres-villes du joueur produisant chacun un villageois toutes les 20 s sans s&apos;arrêter (un deuxième
-        centre-ville compte dès qu&apos;il est construit).
-      </p>
+        {tx("eachBoxIs")}{" "}{cell} {tx("secondsTurquoiseVillagersComeOut")}</p>
       <div className="rounded-xl border border-border bg-card px-4">
         {rows.map((r) => {
           const t = r.timeline;
@@ -110,7 +108,7 @@ export function VillagerStrips({ rows, viewer }: { rows: VillagerRow[]; viewer: 
                   {t.missing > 0 ? `≈ ${t.missing}` : "0"}
                 </span>
                 <span className="ml-2 text-xs text-muted-foreground sm:ml-0 sm:block">
-                  villageois manquants{t.missing > 0 && t.missingAt !== null ? ` à ${clock(t.missingAt)}` : ""}
+                  {tx("missingVillagers")}{t.missing > 0 && t.missingAt !== null ? ` à ${clock(t.missingAt)}` : ""}
                 </span>
               </div>
             </div>

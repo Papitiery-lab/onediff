@@ -162,3 +162,4 @@ export async function getEntry(kind: Kind, id: string): Promise<Entry | null> {
 }
 
 export const AGE_NAMES = ["", "Âge sombre", "Âge féodal", "Âge des châteaux", "Âge impérial"];
+export { ageName } from "./ages";

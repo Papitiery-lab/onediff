@@ -1,6 +1,7 @@
 import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react";
 import type { Fight, MatchupReport, Reading } from "@/games/aoe4/analysis/matchup";
 import { ArmyChart } from "./army-chart";
+import { useTranslations } from "next-intl";
 
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
 
@@ -38,6 +39,7 @@ export function ReadingList({ readings }: { readings: Reading[] }) {
 
 /** Your opening against theirs, the reading of the match-up, armies over time and every fight. */
 export function MatchupView({ report, solo }: { report: MatchupReport; solo: boolean }) {
+  const tx = useTranslations("Aoe4MatchupView");
   const f = report.me.facts;
   const ages = [
     f.feudalAt !== null && { at: f.feudalAt, label: "Féodal" },
@@ -49,14 +51,14 @@ export function MatchupView({ report, solo }: { report: MatchupReport; solo: boo
     <div className="space-y-5">
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="rounded-xl border border-border bg-card p-4">
-          <p className="font-pixel text-[11px] uppercase text-muted-foreground">Toi</p>
+          <p className="font-pixel text-[11px] uppercase text-muted-foreground">{tx("you")}</p>
           <p className="mt-1 font-medium">
             {report.me.opening.label} <span className="tabular-nums text-muted-foreground">{report.me.opening.confidence} %</span>
           </p>
           <p className="text-xs text-muted-foreground">{report.me.opening.reason}</p>
         </div>
         <div className="rounded-xl border border-border bg-card p-4">
-          <p className="font-pixel text-[11px] uppercase text-muted-foreground">En face</p>
+          <p className="font-pixel text-[11px] uppercase text-muted-foreground">{tx("opponent")}</p>
           <ul className="mt-1 space-y-1">
             {report.opponents.map((o) => (
               <li key={o.name}>
@@ -72,7 +74,7 @@ export function MatchupView({ report, solo }: { report: MatchupReport; solo: boo
       <ReadingList readings={report.readings} />
 
       <div className="rounded-xl border border-border bg-card p-4">
-        <p className="mb-2 text-sm font-medium">Unités militaires en vie</p>
+        <p className="mb-2 text-sm font-medium">{tx("militaryUnitsAlive")}</p>
         <ArmyChart
           points={report.armies}
           ages={ages}
@@ -86,11 +88,11 @@ export function MatchupView({ report, solo }: { report: MatchupReport; solo: boo
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-border text-left font-pixel text-[11px] uppercase text-muted-foreground">
-                <th className="px-3 py-2 font-normal">Moment</th>
-                <th className="px-3 py-2 font-normal">Type</th>
-                <th className="px-3 py-2 font-normal">Armées au départ</th>
-                <th className="px-3 py-2 font-normal">Tes pertes</th>
-                <th className="px-3 py-2 font-normal">Ses pertes</th>
+                <th className="px-3 py-2 font-normal">{tx("moment")}</th>
+                <th className="px-3 py-2 font-normal">{tx("type")}</th>
+                <th className="px-3 py-2 font-normal">{tx("startingArmies")}</th>
+                <th className="px-3 py-2 font-normal">{tx("yourLosses")}</th>
+                <th className="px-3 py-2 font-normal">{tx("theirLosses")}</th>
               </tr>
             </thead>
             <tbody>
@@ -103,7 +105,7 @@ export function MatchupView({ report, solo }: { report: MatchupReport; solo: boo
                     {FIGHT[x.kind]}
                   </td>
                   <td className="px-3 py-2 tabular-nums">
-                    {x.armies.mine} contre {x.armies.theirs}
+                    {x.armies.mine} {tx("vs")}{" "}{x.armies.theirs}
                   </td>
                   <td className="px-3 py-2">{losses(x.mine)}</td>
                   <td className="px-3 py-2">{losses(x.theirs)}</td>
@@ -114,10 +116,7 @@ export function MatchupView({ report, solo }: { report: MatchupReport; solo: boo
         </div>
       )}
       <p className="text-xs text-muted-foreground">
-        Calculé avec les heures de production et de mort de chaque unité du résumé aoe4world. Le résumé ne dit pas où ni
-        par qui une unité a été tuée : un raid, c&apos;est un moment où un camp perd des villageois ou des bâtiments
-        nettement plus que l&apos;autre.
-      </p>
+        {tx("computedFromTheProductionAnd")}</p>
     </div>
   );
 }

@@ -4,6 +4,8 @@ import { getPatchChanges, getPatches, type ChampionChanges } from "@/games/lol/d
 import type { ValueChange } from "@/games/lol/data/patch-diff";
 import { FilterLinks } from "@/components/common/filter-links";
 import { cn } from "@/lib/utils";
+import { getTranslations } from "next-intl/server";
+import { useTranslations } from "next-intl";
 
 export const metadata = { title: "Changements de patch League of Legends" };
 
@@ -27,6 +29,7 @@ function Line({ c }: { c: ValueChange }) {
 }
 
 async function Changes({ searchParams }: { searchParams: Promise<{ patch?: string }> }) {
+  const tx = await getTranslations("LolPatchesPage");
   const [{ patch }, patches] = await Promise.all([searchParams, getPatches(10)]);
   const current = patches.find((p) => p.name === patch)?.name ?? patches[0]?.name;
   const data = current ? await getPatchChanges(current) : null;
@@ -34,7 +37,7 @@ async function Changes({ searchParams }: { searchParams: Promise<{ patch?: strin
   return (
     <>
       <FilterLinks
-        label="Patch"
+        label={tx("patch")}
         current={current ?? ""}
         items={patches.slice(0, 10).map((p, i) => ({
           value: p.name,
@@ -43,11 +46,11 @@ async function Changes({ searchParams }: { searchParams: Promise<{ patch?: strin
         }))}
       />
       {!data ? (
-        <p className="text-muted-foreground">Données indisponibles pour ce patch.</p>
+        <p className="text-muted-foreground">{tx("dataNotAvailableForThis")}</p>
       ) : (
         <>
           <p className="text-sm text-muted-foreground">
-            {data.champions.length} champions et {data.items.length} objets modifiés depuis le {data.previous}.
+            {data.champions.length} {tx("championsAnd")}{" "}{data.items.length} {tx("itemsChangedSince")}{" "}{data.previous}.
           </p>
           <ul className="space-y-4">
             {data.champions.map((ch) => (
@@ -93,7 +96,7 @@ async function Changes({ searchParams }: { searchParams: Promise<{ patch?: strin
           </ul>
           {data.items.length > 0 && (
             <section className="space-y-3">
-              <h2>Objets</h2>
+              <h2>{tx("items")}</h2>
               <ul className="space-y-3">
                 {data.items.map((it) => (
                   <li key={it.id} className="rounded-xl border border-border bg-card p-4 text-sm">
@@ -104,8 +107,7 @@ async function Changes({ searchParams }: { searchParams: Promise<{ patch?: strin
                     </Link>
                     {it.price && (
                       <p className="mt-2 tabular-nums">
-                        <span className="text-muted-foreground">Prix</span> {it.price[0]} → {it.price[1]} po
-                      </p>
+                        <span className="text-muted-foreground">{tx("price")}</span> {it.price[0]} → {it.price[1]} {tx("g")}</p>
                     )}
                     {it.removed.map((l) => (
                       <p key={`-${l}`} className="mt-1 text-muted-foreground line-through">
@@ -129,10 +131,11 @@ async function Changes({ searchParams }: { searchParams: Promise<{ patch?: strin
 }
 
 export default function PatchPage({ searchParams }: PageProps<"/[locale]/lol/patchs">) {
+  const t = useTranslations("LolPatchesPage");
   return (
     <section className="space-y-5">
-      <h1 className="text-4xl font-semibold tracking-tight">Patchs</h1>
-      <Suspense fallback={<p className="animate-pulse text-muted-foreground">Comparaison des fichiers du jeu…</p>}>
+      <h1 className="text-4xl font-semibold tracking-tight">{t("patches")}</h1>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("comparingTheGameFiles")}</p>}>
         <Changes searchParams={searchParams as Promise<{ patch?: string }>} />
       </Suspense>
     </section>

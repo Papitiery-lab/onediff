@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Version anglaise", "English version"),
+        items: [
+          b("Encyclopédie, builds, progression, outils, tournois, analyse de partie et fiches joueurs AoE IV, plus patchs et joueurs LoL : tout est maintenant disponible en anglais.", "Encyclopedia, builds, progression, tools, tournaments, game analysis and player pages for AoE IV, plus LoL patches and players: everything is now available in English."),
+        ],
+      },
+      {
         title: b("World of Warcraft", "World of Warcraft"),
         items: [
           b("Recherche de personnage par simple pseudo : tous les personnages de ce nom, sur tous les royaumes, et leur fiche avec le score Mythic+.", "Character search by name alone: every character with that name, on every realm, and their sheet with the Mythic+ score."),
