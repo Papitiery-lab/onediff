@@ -6,7 +6,7 @@ import { seoMetadata } from "@/core/site/seo";
 import { pct, type Lang } from "@/i18n/format";
 import learnsets from "@/games/pokemon/data/learnsets.json";
 import {
-  abilityName, ABILITIES, bst, itemName, MOVES, moveName, SPECIES, speciesById, speciesByName, speciesName, statValue, STATS, toId, typeMatchups,
+  abilityName, ABILITIES, bst, descText, itemName, MOVES, moveName, SPECIES, speciesById, speciesByName, speciesName, statValue, STATS, toId, typeMatchups,
 } from "@/games/pokemon/dex";
 import { ItemIcon, MonSprite, TypeBadgeView } from "@/games/pokemon/components/marks";
 import { PokemonSources } from "@/games/pokemon/components/sources";
@@ -119,7 +119,7 @@ async function Body({ params }: { params: PageProps<"/[locale]/pokemon-champions
             {s.abilities.map((a) => (
               <li key={a}>
                 <p className="font-medium">{abilityName(a, lang)}</p>
-                <p className="text-sm text-muted-foreground">{ABILITIES[a]?.desc}</p>
+                <p className="text-sm text-muted-foreground">{descText(ABILITIES[a], lang)}</p>
               </li>
             ))}
           </ul>
@@ -181,7 +181,7 @@ async function Body({ params }: { params: PageProps<"/[locale]/pokemon-champions
                     <td className="px-3 py-1.5"><TypeBadgeView type={mv.type} lang={lang} /></td>
                     <td className="px-3 py-1.5 whitespace-nowrap text-muted-foreground">{t(`cat.${mv.cat}`)}</td>
                     <td className="px-3 py-1.5 text-right font-mono tabular-nums">{mv.bp || "–"}</td>
-                    <td className="px-3 py-1.5 text-muted-foreground">{mv.desc}</td>
+                    <td className="px-3 py-1.5 text-muted-foreground">{descText(mv, lang)}</td>
                   </tr>
                 );
               })}

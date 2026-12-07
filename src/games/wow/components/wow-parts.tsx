@@ -1,5 +1,6 @@
 import { ChevronRight, ExternalLink } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { PageSources } from "@/components/common/page-sources";
 import type { Tournament } from "@/esport/liquipedia/tournaments";
 import { intlLocale, type Lang } from "@/i18n/format";
@@ -11,8 +12,8 @@ const INPUT = "h-14 w-full rounded-[14px] border border-info bg-info-surface px-
 export async function CharacterSearch() {
   const t = await getTranslations("Wow");
   return (
-    <form action="/wow/personnage" role="search" className="mx-auto flex max-w-[1040px] flex-col items-stretch gap-2.5 sm:flex-row sm:items-center">
-      <input name="q" type="text" required autoComplete="off" aria-label={t("searchLabel")} placeholder={t("searchPlaceholder")} className={`${INPUT} flex-1`} />
+    <form action="/wow/personnage" role="search" className="mx-auto flex max-w-[1040px] flex-col items-stretch gap-2.5 sm:flex-row sm:flex-wrap sm:items-center lg:flex-nowrap">
+      <input name="q" type="text" required autoComplete="off" aria-label={t("searchLabel")} placeholder={t("searchPlaceholder")} className={`${INPUT} min-w-0 flex-1`} />
       <select name="version" aria-label={t("version")} defaultValue="retail" className="h-12 rounded-[14px] border border-border bg-card px-4 text-sm sm:h-[52px]">
         <option value="retail">Retail</option>
         <option value="forever">Forever</option>
@@ -55,7 +56,10 @@ function dates(t: Tournament, lang: Lang): string {
   return `${f(t.start, { day: "numeric", month: "short" })} – ${f(t.end, { day: "numeric", month: "short", year: "numeric" })}`;
 }
 
-/** WoW tournaments: each row opens its Liquipedia page (no internal tournament page yet). */
+/** "Arena_World_Championship/2026/MN/S1" from the Liquipedia address: the path of the tournament's page on 1DIFF. */
+export const wowTournamentSlug = (url: string) => url.replace(/^https:\/\/liquipedia\.net\/worldofwarcraft\//, "");
+
+/** WoW tournaments: each row opens the tournament's page on 1DIFF. */
 export async function WowTournamentList({ list, empty }: { list: Tournament[]; empty: string }) {
   const lang = (await getLocale()) as Lang;
   if (list.length === 0) return <p className="py-3 text-sm text-muted-foreground">{empty}</p>;
@@ -63,11 +67,11 @@ export async function WowTournamentList({ list, empty }: { list: Tournament[]; e
     <ul className="divide-y divide-border">
       {list.map((x) => (
         <li key={x.url}>
-          <a href={x.url} target="_blank" rel="noopener" className="group flex items-center gap-3 py-2.5 text-sm hover:text-brand-text">
+          <Link href={`/wow/esport/${wowTournamentSlug(x.url)}`} className="group flex items-center gap-3 py-2.5 text-sm hover:text-brand-text">
             <span className="min-w-0 flex-1 truncate font-medium">{x.name}</span>
             <span className="shrink-0 text-right text-xs tabular-nums text-muted-foreground">{dates(x, lang)}</span>
             <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
-          </a>
+          </Link>
         </li>
       ))}
     </ul>

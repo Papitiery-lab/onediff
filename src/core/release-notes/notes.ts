@@ -27,6 +27,34 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("World of Warcraft", "World of Warcraft"),
+        items: [
+          b("Recherche de personnage par simple pseudo : tous les personnages de ce nom, sur tous les royaumes, et leur fiche avec le score Mythic+.", "Character search by name alone: every character with that name, on every realm, and their sheet with the Mythic+ score."),
+          b("Fiche Retail : score, barre vers ton objectif (3 600 par défaut), donjons à pousser, dernières clés et raids. Fiche Forever : niveau, classe et équipement.", "Retail sheet: score, bar towards your goal (3,600 by default), dungeons to push, latest keys and raids. Forever sheet: level, class and gear."),
+          b("Mythic+ dans le site : affixes de la semaine, paliers de score (Explorateur à Mythe), donjons de la saison et meilleures clés par région et par donjon, avec un lien vers chaque joueur.", "Mythic+ in the site: this week's affixes, score levels (Explorer to Myth), season dungeons and the best keys by region and dungeon, each player linking to their sheet."),
+          b("Guides PvE : le butin de chaque donjon et raid, boss par boss. Le PvP arrive ensuite.", "PvE guides: the loot of every dungeon and raid, boss by boss. PvP comes next."),
+          b("E-sport WoW : les tournois du circuit (Arena World Championship, Mythic Dungeon International) avec une page par tournoi.", "WoW esports: the circuit's tournaments (Arena World Championship, Mythic Dungeon International) with a page per tournament."),
+        ],
+      },
+      {
+        title: b("Pronostics : vote sous chaque match", "Predictions: vote under each match"),
+        items: [
+          b("Age of Empires IV : le vote se fait directement sous chaque match à venir d'un tournoi, sans ouvrir la fiche du match.", "Age of Empires IV: vote right under each upcoming tournament match, without opening the match page."),
+          b("Les tournois à venir sont suivis, pas seulement ceux en cours : leurs matchs s'ouvrent au vote dès que l'horaire et les deux camps sont connus.", "Upcoming tournaments are followed too, not only the running ones: their matches open for votes as soon as the time and both sides are known."),
+          b("La page Pronostics liste les tournois suivis avec un lien direct vers chacun.", "The Predictions page lists the followed tournaments with a direct link to each."),
+          b("Le bouton « Connecte-toi pour voter » affiche enfin son vrai texte.", "The \"Sign in to vote\" button finally shows its real text."),
+        ],
+      },
+      {
+        title: b("Tous les jeux", "All games"),
+        items: [
+          b("Les pages des menus se chargent dès que tu t'en approches : le clic est immédiat.", "Menu pages load as soon as you get near them, so the click is instant."),
+          b("Le menu de ton profil liste chaque compte avec l'icône du jeu et son rang, et mène à « Mes niveaux ».", "Your profile menu lists each account with the game's icon and its rank, and links to \"My levels\"."),
+          b("StarCraft II et TFT s'affichent sans défilement de côté sur téléphone.", "StarCraft II and TFT no longer scroll sideways on a phone."),
+          b("Le bouton « Se connecter pour pronostiquer » s'affiche correctement sur la page des pronostics.", "The \"Sign in to predict\" button now shows properly on the predictions page."),
+        ],
+      },
+      {
         title: b("Compte et pronostics", "Account and predictions"),
         items: [
           b("Pronostics e-sport : vote pour le vainqueur d'un match, gagne des points, grimpe au classement et décroche les badges de Bronze à Conquérant.", "Esports predictions: vote for a match's winner, earn points, climb the leaderboard and unlock badges from Bronze to Conqueror."),
@@ -51,6 +79,17 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("Teamfight Tactics", "Teamfight Tactics"),
+        items: [
+          b("Les traits, les sorts et les statistiques du set 19 sont là : chaque champion affiche ses traits, son sort et ses stats, lus chaque jour sur le wiki officiel de League of Legends (CC BY-SA).", "Set 19 traits, abilities and stats are in: every champion shows its traits, ability and stats, read daily from the official League of Legends wiki (CC BY-SA)."),
+          b("Les traits sont cliquables partout : une fiche par trait avec ses paliers, son bonus et la liste des champions qui le partagent.", "Traits are clickable everywhere: a page per trait with its tiers, its bonus and the champions that share it."),
+          b("Tris sur les champions (coût, nom, trait), les traits (nom, origines et classes, taille), les objets (nom, statistique) et les augments (nom, récents, set courant), avec un filtre par trait sur les champions.", "Sorting on champions (cost, name, trait), traits (name, origins and classes, size), items (name, stat) and augments (name, newest, current set), with a trait filter on champions."),
+          b("Constructeur d'équipe : choisis jusqu'à 10 champions, les traits actifs et leurs paliers se calculent tout seuls, et ton équipe se partage par lien.", "Team builder: pick up to 10 champions, active traits and their tiers are worked out for you, and your team can be shared by link."),
+          b("Simulateur de combat : deux équipes face à face, barres de vie animées et déroulé du combat (estimation sans bonus de traits ni d'objets).", "Combat simulator: two teams head to head, animated health bars and a fight log (an estimate, without trait or item bonuses)."),
+          b("Une tâche automatique vérifie chaque jour les nouvelles données de Riot et de CommunityDragon et propose leur mise à jour.", "An automatic task checks Riot and CommunityDragon data every day and proposes the update."),
+        ],
+      },
+      {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
           b("Repères des meilleurs joueurs : comment les Conquérants ouvrent chaque civilisation et chaque match-up (737 parties étudiées), avec les deux grandes écoles « boom » et « pression ». L'analyse de ta partie dit désormais « plan différent, mais gagnant chez les meilleurs » quand c'est le cas.", "Top-player benchmarks: how Conqueror players open every civilization and matchup (737 games studied), with the two main schools, “boom” and “pressure”. Your game analysis now says “different plan, but winning among the best” when it applies."),
@@ -62,6 +101,12 @@ export const NOTES: ReleaseNote[] = [
           b("Classement et Elo actuels, en solo et en équipe, de chaque joueur : en haut de l'analyse, dans le tableau final et dans l'historique.", "Current rank and Elo, solo and team, for every player: at the top of the analysis, in the end table and in the history."),
           b("Tier list des pros basée sur le dernier grand tournoi, avec les cartes hybrides (eau et terre) mieux reconnues. Joueurs pros avec drapeaux et ligne entière cliquable.", "Pro tier list based on the latest big tournament, with hybrid maps (water and land) better recognized. Pro players with flags and a fully clickable row."),
           b("Les builds des meilleurs joueurs sont maintenant juste sous « Comparer à un build ».", "The top players' builds now sit right under “Compare to a build”."),
+          b("Regarder: logos YouTube et Twitch sur les boutons de replay, vérification que la partie tombe bien dans la vidéo, médailles de rang (avec la division réelle) à la place du texte, joueurs et adversaires cliquables, et tri par date.", "Watch: YouTube and Twitch logos on the replay buttons, a check that the game really falls inside the video, rank medals (with the real division) instead of text, clickable players and opponents, and a sort by date."),
+          b("Vidéos AoE IV: tri par date, plus récentes ou plus anciennes.", "AoE IV videos: sort by date, newest or oldest."),
+          b("Builds: filtre par auteur pour retrouver ceux de tes créateurs préférés.", "Builds: an author filter to find your favorite creators' builds."),
+          b("Cartes: toutes les cartes ont maintenant la même présentation, avec ou sans illustration.", "Maps: every map now has the same look, with or without an illustration."),
+          b("Pronostics AoE IV et SC2 sur tous les tournois trouvés, en cours ou sur le point de commencer.", "AoE IV and SC2 predictions on every tournament found, running or about to start."),
+          b("Joueurs pros: la ligne entière mène au profil du joueur.", "Pro players: the whole row opens the player's profile."),
         ],
       },
       {
@@ -69,6 +114,8 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("Tournois directement dans 1DIFF, avec pages de tournoi internes.", "Tournaments right inside 1DIFF, with in-site tournament pages."),
           b("Page Regarder : streams Twitch en direct, et vidéos filtrées.", "Watch page: live Twitch streams, and filtered videos."),
+          b("Tout le module StarCraft II s'affiche mieux sur téléphone : onglets, listes de tournois, matchs et filtres, avec un écran d'attente immédiat entre les pages.", "The whole StarCraft II module now fits phones better: tabs, tournament lists, matches and filters, with an instant loading screen between pages."),
+          b("Plus aucun renvoi vers un autre site pour les tournois : résultats, joueurs, matchs et pronostics en 1Coins sur chaque match restent dans 1DIFF.", "No more sending you to another site for tournaments: results, players, matches and 1Coins predictions on every match stay inside 1DIFF."),
           b("Icônes de race, médailles de ligue, favoris, images d'encyclopédie, méta et match-ups par race.", "Race icons, league medals, favorites, encyclopedia images, meta and matchups by race."),
         ],
       },
@@ -85,6 +132,9 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("Accueil enrichi, e-sport intégré (logos, vainqueurs, tournois) et vidéos filtrables.", "Richer home page, integrated esports (logos, winners, tournaments) and filterable videos."),
           b("Pronostics sur les matchs et menu Compétition aligné sur les autres jeux.", "Predictions on matches and a Competition menu in line with the other games."),
+          b("E-sport LoL plus fiable : matchs, résultats et vainqueurs viennent de PandaScore, avec les logos des équipes et un lien pour regarder chaque match.", "More reliable LoL esports: matches, results and winners now come from PandaScore, with team logos and a link to watch each match."),
+          b("Tu peux pronostiquer chaque match à venir directement depuis la page E-sport et depuis la page du tournoi.", "You can predict every upcoming match right from the Esports page and the tournament page."),
+          b("L'accueil LoL affiche toujours la tier list et les changements de patch, même quand une source met du temps à répondre.", "The LoL home page always shows the tier list and the patch changes, even when a source is slow to answer."),
         ],
       },
       {
@@ -99,7 +149,26 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("Nouveau module : Pokédex, attaques, objets, tournois (Limitless), équipes de référence avec codes de location, constructeur d'équipe avec import / export Showdown et résultats de combats.", "New module: Pokédex, moves, items, tournaments (Limitless), reference teams with rental codes, a team builder with Showdown import / export and battle results."),
           b("Simulateur de combat, badges de type colorés, historique de combats et images de secours.", "Battle simulator, colored type badges, battle history and fallback images."),
+          b("Images corrigées : les Pokémon et objets sans image (nouvelles Méga, équipes de référence) retrouvent maintenant une image de secours au lieu d'une case cassée.", "Fixed images: Pokémon and items with a missing picture (new Megas, reference teams) now fall back to another picture instead of a broken box."),
+          b("Tier list du moment (S à D) construite sur la méta du classé, avec une entrée dans le menu Méta.", "Current tier list (S to D) built from the ranked meta, with an entry in the Meta menu."),
+          b("Plus de vidéos : de nouveaux créateurs Pokémon s'ajoutent à la page Vidéos.", "More videos: new Pokémon creators join the Videos page."),
           b("Combat d'équipe contre 1DIFF, menu Méta, filtre sur deux types et pronostics sur les tournois.", "Team battles against 1DIFF, a Meta menu, a two-type filter and predictions on tournaments."),
+          b("Combat d'équipe plus vivant : chaque attaque s'affiche à l'écran, les PV baissent en direct, les dégâts s'envolent au-dessus du Pokémon touché, et le détail de chaque attaque apparaît au survol. Les objets adverses restent cachés, comme dans le jeu.", "Livelier team battles: every attack shows on screen, HP drains live, damage floats over the Pokémon hit, and each attack's details appear on hover. Opposing items stay hidden, as in the game."),
+          b("Choix des équipes simplifié : chaque équipe a un nom (Pluie · Archaludon, Distorsion · Kingambit…), un filtre par style de jeu et six équipes à la fois.", "Simpler team choice: every team has a name (Rain · Archaludon, Trick Room · Kingambit…), a play-style filter and six teams at a time."),
+          b("Mes résultats : chaque combat d'entraînement a son analyse, avec ce qui a été bien joué et ce qu'il faut travailler.", "My results: every practice battle gets its own review, with what went well and what to work on."),
+        ],
+      },
+      {
+        title: b("Pokémon Champions", "Pokémon Champions"),
+        items: [
+          b("Les descriptions des attaques, objets et talents sont maintenant en français (textes officiels des jeux), et les natures et types du constructeur et du simulateur aussi.", "Move, item and ability descriptions are now in French (the games' official texts), and so are the natures and types in the builder and the simulator."),
+        ],
+      },
+      {
+        title: b("Tout le site", "Whole site"),
+        items: [
+          b("Traductions : la recherche du menu répond dans la langue du site (noms d'unités, de civilisations, de Pokémon, d'attaques et d'objets, et titres des groupes), et les liens e-sport, encyclopédie et Moi gardent ta langue.", "Translations: the header search answers in the site's language (unit, civilization, Pokémon, move and item names, and group titles), and the esports, encyclopedia and Me links keep your language."),
+          b("L'image de partage des liens (Discord, X…) existe en anglais.", "The link preview picture (Discord, X…) now exists in English."),
         ],
       },
     ],

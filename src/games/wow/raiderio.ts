@@ -131,3 +131,152 @@ export async function getAffixes(region = "eu", locale = "fr"): Promise<{ title:
     return null;
   }
 }
+
+// ---- Search by name, seasons, dungeons, score levels, best runs (07/12: checked live from a browser, Raider.io answers JSON) ----
+
+export type Hit = { name: string; realm: string; realmSlug: string; region: string; cls: string; faction: string; thumbnail: string | null };
+
+/** Characters of that name on every realm (Raider.io's own search, the one behind its search bar). Null when unreachable. */
+export async function searchCharacters(term: string): Promise<Hit[] | null> {
+  "use cache: remote";
+  const q = term.trim();
+  if (q.length < 2) return [];
+  try {
+    const res = await fetch(`${RAIDERIO}/api/search?${new URLSearchParams({ term: q, type: "character" })}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
+    if (!res.ok) throw new Error(`Raider.io search ${res.status}`);
+    const j = (await res.json()) as { matches?: { type?: string; name?: string; data?: Obj }[] };
+    cacheLife("minutes");
+    return (j.matches ?? []).flatMap((m): Hit[] => {
+      const d = m.data ?? {};
+      const realm = d.realm as Obj | undefined;
+      const region = d.region as Obj | undefined;
+      const name = str(d.name);
+      if (m.type !== "character" || !name || !realm || !region) return [];
+      const thumb = str(d.thumbnail_url);
+      return [
+        {
+          name,
+          realm: str(realm.name) ?? "",
+          realmSlug: str(realm.slug) ?? "",
+          region: str(region.slug) ?? "eu",
+          cls: str((d.class as Obj)?.name) ?? "",
+          faction: str(d.faction) ?? "",
+          thumbnail: thumb ? (thumb.startsWith("//") ? `https:${thumb}` : thumb) : null,
+        },
+      ];
+    });
+  } catch (e) {
+    console.error(e);
+    cacheLife("seconds");
+    return null;
+  }
+}
+
+export type Dungeon = { slug: string; name: string; short: string; timerMs: number; icon: string | null };
+export type Season = { slug: string; name: string; dungeons: Dungeon[] };
+
+/** The current Mythic+ season and its dungeons: the newest expansion that has one. */
+export async function getSeason(): Promise<Season | null> {
+  "use cache: remote";
+  try {
+    for (const expansion of [12, 11]) {
+      const res = await fetch(`${RAIDERIO}/api/v1/mythic-plus/static-data?expansion_id=${expansion}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
+      if (!res.ok) continue;
+      const j = (await res.json()) as { seasons?: Obj[] };
+      const s = (j.seasons ?? []).find((x) => x.is_main_season) ?? (j.seasons ?? [])[0];
+      if (!s) continue;
+      cacheLife("hours");
+      return {
+        slug: str(s.slug) ?? "",
+        name: str(s.name) ?? "",
+        dungeons: ((s.dungeons as Obj[]) ?? []).map((d) => ({ slug: str(d.slug) ?? "", name: str(d.name) ?? "", short: str(d.short_name) ?? "", timerMs: (num(d.keystone_timer_seconds) ?? 0) * 1000, icon: str(d.icon_url) })).filter((d) => d.slug),
+      };
+    }
+    throw new Error("Raider.io: no current season");
+  } catch (e) {
+    console.error(e);
+    cacheLife("minutes");
+    return null;
+  }
+}
+
+export type Levels = { updatedAt: string | null; levels: { key: string; score: number }[]; top: { key: string; score: number }[] };
+
+const LEVEL_KEYS = ["keystoneExplorer", "keystoneConqueror", "keystoneMaster", "keystoneHero", "keystoneLegend", "keystoneMyth"] as const;
+const TOP_KEYS = ["p600", "p750", "p900", "p990", "p999"] as const;
+
+/** Score needed for each title (Explorer to Myth) and for the top percentiles, in a region. Null when unreachable. */
+export async function getLevels(season: string, region = "eu"): Promise<Levels | null> {
+  "use cache: remote";
+  try {
+    const res = await fetch(`${RAIDERIO}/api/v1/mythic-plus/season-cutoffs?${new URLSearchParams({ season, region })}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
+    if (!res.ok) throw new Error(`Raider.io ${res.status}`);
+    const c = ((await res.json()) as { cutoffs?: Record<string, Obj> }).cutoffs ?? {};
+    const value = (k: string) => {
+      const v = c[k] as { all?: Obj; horde?: Obj } | undefined;
+      return num(v?.all?.quantileMinValue) ?? num(v?.horde?.quantileMinValue);
+    };
+    const pick = (keys: readonly string[]) => keys.flatMap((key) => (value(key) != null ? [{ key, score: Math.round(value(key)!) }] : []));
+    cacheLife("hours");
+    return { updatedAt: str((c as Obj).updatedAt), levels: pick(LEVEL_KEYS), top: pick(TOP_KEYS) };
+  } catch (e) {
+    console.error(e);
+    cacheLife("minutes");
+    return null;
+  }
+}
+
+export type TopRun = {
+  rank: number;
+  score: number;
+  dungeon: string;
+  short: string;
+  level: number;
+  clearMs: number;
+  timerMs: number;
+  upgrades: number;
+  completedAt: string;
+  affixes: string[];
+  roster: { name: string; realmSlug: string; region: string; cls: string; spec: string; role: string }[];
+};
+
+/** The best runs of the season in a region (20 a page), optionally for one dungeon slug. Null when unreachable. */
+export async function getTopRuns(season: string, region: string, dungeon: string, page: number): Promise<TopRun[] | null> {
+  "use cache: remote";
+  try {
+    const q = new URLSearchParams({ season, region, dungeon: dungeon || "all", page: String(Math.max(0, page)) });
+    const res = await fetch(`${RAIDERIO}/api/v1/mythic-plus/runs?${q}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
+    if (!res.ok) throw new Error(`Raider.io ${res.status}`);
+    const j = (await res.json()) as { rankings?: { rank?: number; score?: number; run?: Obj }[] };
+    cacheLife("minutes");
+    return (j.rankings ?? []).flatMap((r): TopRun[] => {
+      const run = r.run;
+      const d = run?.dungeon as Obj | undefined;
+      if (!run || !d) return [];
+      return [
+        {
+          rank: r.rank ?? 0,
+          score: r.score ?? 0,
+          dungeon: str(d.name) ?? "",
+          short: str(d.short_name) ?? "",
+          level: num(run.mythic_level) ?? 0,
+          clearMs: num(run.clear_time_ms) ?? 0,
+          timerMs: num(d.keystone_timer_ms) ?? num(run.keystone_time_ms) ?? 0,
+          upgrades: num(run.num_chests) ?? 0,
+          completedAt: str(run.completed_at) ?? "",
+          affixes: ((run.weekly_modifiers as Obj[]) ?? []).map((m) => str(m.name) ?? "").filter(Boolean),
+          roster: ((run.roster as Obj[]) ?? []).flatMap((m) => {
+            const c = m.character as Obj | undefined;
+            const name = str(c?.name);
+            if (!c || !name) return [];
+            return [{ name, realmSlug: str((c.realm as Obj)?.slug) ?? "", region: str((c.region as Obj)?.slug) ?? region, cls: str((c.class as Obj)?.name) ?? "", spec: str((c.spec as Obj)?.name) ?? "", role: str(m.role) ?? "" }];
+          }),
+        },
+      ];
+    });
+  } catch (e) {
+    console.error(e);
+    cacheLife("seconds");
+    return null;
+  }
+}

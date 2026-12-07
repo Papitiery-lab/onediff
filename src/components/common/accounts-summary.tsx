@@ -8,7 +8,7 @@ import { rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
 import { RankBadge } from "@/games/aoe4/components/rank-badge";
 import { GameTile } from "./game-tile";
 
-type Row = {
+export type AccountRow = {
   key: string;
   game: string;
   name: string;
@@ -26,17 +26,8 @@ const PLATFORM_GAMES: Partial<Record<PlatformId, string[]>> = {
   riot: ["lol", "tft"],
 };
 
-/**
- * Top of "Mon profil": one row per linked game account, whatever the game or the platform (Steam, Riot, Battle.net),
- * with the game icon, the name, the platform and the level when we have it (Martin, 07/12).
- */
-export async function AccountsSummary() {
-  const acc = await currentAccount();
-  if (!acc) return null;
-  const [t, locale] = await Promise.all([
-    getTranslations("AccountsSummary"),
-    getLocale(),
-  ]);
+/** One row per linked game account and per platform account, with the current solo level of AoE IV accounts. */
+export async function accountRows(acc: NonNullable<Awaited<ReturnType<typeof currentAccount>>>): Promise<AccountRow[]> {
   const ranks = await Promise.all(
     acc.mine.map((g) =>
       g.game === "aoe4"
@@ -46,7 +37,7 @@ export async function AccountsSummary() {
         : undefined,
     ),
   );
-  const rows: Row[] = acc.mine.map((g, i) => {
+  const rows: AccountRow[] = acc.mine.map((g, i) => {
     const m = ranks[i];
     return {
       key: `${g.game}-${g.profileId}`,
@@ -70,6 +61,21 @@ export async function AccountsSummary() {
       });
     }
   }
+  return rows;
+}
+
+/**
+ * Top of "Mon profil": one row per linked game account, whatever the game or the platform (Steam, Riot, Battle.net),
+ * with the game icon, the name, the platform and the level when we have it (Martin, 07/12).
+ */
+export async function AccountsSummary() {
+  const acc = await currentAccount();
+  if (!acc) return null;
+  const [t, locale] = await Promise.all([
+    getTranslations("AccountsSummary"),
+    getLocale(),
+  ]);
+  const rows = await accountRows(acc);
   if (rows.length === 0) return null;
   return (
     <section

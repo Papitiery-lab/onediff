@@ -3,7 +3,7 @@
 import { LayoutGrid, X } from "lucide-react";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { SOON_GAMES } from "@/games/soon/catalog";
 import { RAIL } from "./game-rail";
@@ -19,6 +19,14 @@ function Switcher({ path }: { path: string }) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLUListElement>(null);
+  const router = useRouter();
+  const warmed = useRef(false);
+  // The first sign of intent (hover, focus, touch) loads the pages of every game, so the click is instant.
+  const warm = () => {
+    if (warmed.current) return;
+    warmed.current = true;
+    for (const g of RAIL) router.prefetch(g.href);
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -38,7 +46,7 @@ function Switcher({ path }: { path: string }) {
     let gone = false;
     import("gsap").then(({ default: gsap }) => {
       if (gone || !list.current) return;
-      tween = gsap.from(list.current.children, { opacity: 0, x: -14, duration: 0.28, ease: "power2.out", stagger: 0.035, clearProps: "all" });
+      tween = gsap.from(list.current.children, { opacity: 0, x: -14, duration: 0.18, ease: "power2.out", stagger: 0.02, clearProps: "all" });
     });
     return () => {
       gone = true;
@@ -58,6 +66,9 @@ function Switcher({ path }: { path: string }) {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
+        onPointerEnter={warm}
+        onFocus={warm}
+        onTouchStart={warm}
         aria-expanded={open}
         aria-label={t(open ? "closeGames" : "openGames")}
         title={t("games")}

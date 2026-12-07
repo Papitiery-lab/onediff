@@ -113,9 +113,16 @@ export async function MetaBlock() {
   const byName = new Map(champions.map((c) => [champKey(c.name), local.get(c.key)]));
   const top = (pro?.rows ?? []).filter((r) => r.games > 0).slice(0, 6);
   const changes = patches[0] ? await getPatchChanges(patches[0].name) : null;
-  if (top.length === 0 && !changes) return null;
   return (
     <div className="grid gap-6 lg:grid-cols-2">
+      {top.length === 0 && (
+        <section className="min-w-0 space-y-3">
+          <Heading title={t("proTierList")} href="/lol/tier-list" more={t("seeAll")} />
+          <Link href="/lol/tier-list" className="block rounded-xl border border-border bg-card p-4 text-sm font-medium transition hover:border-info">
+            {t("openTierList")}
+          </Link>
+        </section>
+      )}
       {top.length > 0 && (
         <section className="min-w-0 space-y-3">
           <Heading title={t("proTierList")} href="/lol/tier-list?source=pro" more={t("seeAll")} />
@@ -138,6 +145,14 @@ export async function MetaBlock() {
               );
             })}
           </ul>
+        </section>
+      )}
+      {!changes && (
+        <section className="min-w-0 space-y-3">
+          <Heading title={t("patches")} href="/lol/patchs" more={t("seeAll")} />
+          <Link href="/lol/patchs" className="block rounded-xl border border-border bg-card p-4 text-sm font-medium transition hover:border-info">
+            {t("openPatches")}
+          </Link>
         </section>
       )}
       {changes && patches[0] && (

@@ -6,7 +6,52 @@ import { readSession } from "@/core/auth/cookies";
 import { currentAccount } from "@/core/account/current";
 import { hasDatabase } from "@/core/db";
 import { signOut } from "@/app/[locale]/compte/actions";
+import { Suspense } from "react";
+import { getPlayer } from "@/games/aoe4/aoe4world/client";
+import { rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
+import { platform, type PlatformId } from "@/core/account/platforms";
 import { DismissibleDetails } from "./dismissible-details";
+import { GameTile } from "./game-tile";
+
+type MenuRow = { key: string; game: string; name: string; href?: string; aoe4Id?: number; platform?: PlatformId | null };
+
+/** Solo rank and rating of an AoE IV account: loaded after the menu is there, never in its way. */
+async function MenuRank({ id }: { id: number }) {
+  const m = await getPlayer(id).then((p) => p.modes.rm_solo).catch(() => undefined);
+  if (!m?.rating) return <span className="text-xs text-muted-foreground">—</span>;
+  return (
+    <span className="text-xs whitespace-nowrap text-muted-foreground">
+      {rankLevelLabel(m.rank_level)} <b className="font-mono font-semibold text-foreground tabular-nums">{m.rating}</b>
+    </span>
+  );
+}
+
+/** "My accounts" in the profile menu: one line per account, with the game's icon and its rank. */
+async function MenuAccounts({ rows }: { rows: MenuRow[] }) {
+  const t = await getTranslations("AccountsSummary");
+  return (
+    <ul aria-label={t("title")} className="max-h-72 overflow-y-auto border-b border-border py-1">
+      {rows.map((r) => (
+        <li key={r.key}>
+          <Link href={r.href ?? "/compte"} className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 hover:bg-muted">
+            <GameTile game={r.game} className="size-7 shrink-0 rounded-lg" />
+            <span className="min-w-0 flex-1">
+              <span className="block truncate font-medium">{r.name}</span>
+              <span className="block truncate text-xs text-muted-foreground">{platform(r.platform)?.name}</span>
+            </span>
+            {r.aoe4Id ? (
+              <Suspense fallback={<span className="text-xs text-muted-foreground">…</span>}>
+                <MenuRank id={r.aoe4Id} />
+              </Suspense>
+            ) : (
+              <span className="text-xs text-muted-foreground">{t("soonLevel")}</span>
+            )}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 /** Signed-out header link. Also the fallback while the session cookie is read. */
 export function SignInLink() {
@@ -42,12 +87,15 @@ export async function AccountIndicator() {
   let accounts: { name: string; avatar?: string }[];
   let via: string | null = null;
   let display: string | null = null;
+  const rows: MenuRow[] = [];
   if (hasDatabase()) {
     const a = await currentAccount();
     if (!a) return <SignInLink />;
     accounts = a.mine.map((g) => ({ name: g.name, avatar: g.avatar ?? undefined }));
     via = { discord: "Discord", steam: "Steam", email: t("email") }[a.identities[0]?.provider ?? "steam"];
     display = a.user.name;
+    for (const g of a.mine) rows.push({ key: `${g.game}-${g.profileId}`, game: g.game, name: g.name, href: `/${g.game}/joueurs/${g.profileId}`, aoe4Id: g.game === "aoe4" ? g.profileId : undefined, platform: g.platform ?? "steam" });
+    for (const p of a.platforms) for (const game of p.platform === "battlenet" ? ["sc2", "wow"] : p.platform === "riot" ? ["lol", "tft"] : []) rows.push({ key: `${p.platform}-${game}-${p.externalId}`, game, name: p.label, platform: p.platform });
   } else {
     const session = await readSession();
     accounts = [...session.steam.map((s) => ({ name: s.name, avatar: s.avatar })), ...session.manual.map((m) => ({ name: m.name }))];
@@ -74,12 +122,18 @@ export async function AccountIndicator() {
         {/* Signed in: a teal dot. */}
         <span aria-hidden className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 border-background bg-teal shadow-[0_0_8px_var(--teal)]" />
       </summary>
-      <div className="absolute right-0 z-40 mt-2 w-60 animate-in overflow-hidden rounded-xl border border-border bg-popover p-1 text-sm shadow-xl fade-in slide-in-from-top-1 duration-150">
+      <div className="absolute right-0 z-40 mt-2 w-72 animate-in overflow-hidden rounded-xl border border-border bg-popover p-1 text-sm shadow-xl fade-in slide-in-from-top-1 duration-150">
         <p className="border-b border-border px-3 pt-1 pb-2 text-xs text-muted-foreground">
           {via && <span className="block">{t("via", { provider: via })}</span>}
           {/* The accounts by name (Martin, 06/12), not a count. */}
-          <span className="block truncate">{accounts.map((x) => x.name).join(" · ") || first.name}</span>
+          {rows.length === 0 && <span className="block truncate">{accounts.map((x) => x.name).join(" · ") || first.name}</span>}
         </p>
+        {rows.length > 0 && <MenuAccounts rows={rows} />}
+        {rows.length > 0 && (
+          <Link href="/aoe4/progression#niveaux" className="block rounded-lg px-3 py-2 hover:bg-muted">
+            {t("levels")}
+          </Link>
+        )}
         <Link href="/compte" className="block rounded-lg px-3 py-2 hover:bg-muted">
           {t("myAccounts")}
         </Link>

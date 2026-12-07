@@ -15,6 +15,10 @@ export async function LeaguepediaSources() {
           <a className="underline underline-offset-2" href="https://creativecommons.org/licenses/by-sa/3.0/">
             CC BY-SA
           </a>
+          {" · "}
+          <a className="underline underline-offset-2" href="https://pandascore.co/">
+            PandaScore
+          </a>
         </>
       }
     >

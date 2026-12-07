@@ -19,6 +19,8 @@ export type ArenaStart = { mode: Mode; p1: { name: string; sets: ArenaSet[] }; p
 export type MonView = {
   /** Our species id (the current form: a Méga after evolving). */
   species: string;
+  /** The name the battle log uses for it ("Charizard", even once Méga-evolved). */
+  name: string;
   /** Position in the request's team: what "switch N" uses (1-based). */
   slot: number;
   hp: number;

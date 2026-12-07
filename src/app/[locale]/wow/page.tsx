@@ -55,7 +55,6 @@ export default async function WowHome() {
         <HeroBackdrop game="/wow" />
         <h1 className="hero-title mb-6 text-4xl font-extrabold tracking-tight sm:text-[52px]">{t("title")}</h1>
         <CharacterSearch />
-        <p className="mt-3 text-sm text-muted-foreground">{t("searchHint")}</p>
       </section>
 
       <section className="grid gap-4 lg:grid-cols-[1.35fr_1fr]">

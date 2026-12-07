@@ -13,9 +13,9 @@ export async function generateMetadata() {
   return { title: (await getTranslations("Tft"))("itemsTitle") };
 }
 
-type Search = { q?: string; type?: string; stat?: string };
+type Search = { q?: string; type?: string; stat?: string; tri?: string };
 const PATH = "/tft/objets";
-const href = (p: { q?: string; type?: string; stat?: string }) => {
+const href = (p: { q?: string; type?: string; stat?: string; tri?: string }) => {
   const sp = new URLSearchParams();
   for (const [k, v] of Object.entries(p)) if (v) sp.set(k, v);
   return sp.size ? `${PATH}?${sp}` : PATH;
@@ -28,7 +28,10 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
   if (!data) return <EmptyState>{t("unavailable")}</EmptyState>;
   const kind = ITEM_KINDS.find((k) => k === sp.type) as ItemKind | undefined;
   const stat = STAT_KEYS.find((k) => k === sp.stat) as StatKey | undefined;
-  const list = data.items.filter((i) => (!kind || i.kind === kind) && (!stat || i.stats.includes(stat)) && matches(sp.q, i.name));
+  const sort = sp.tri === "stats" ? "stats" : sp.tri === "nameDesc" ? "nameDesc" : "name";
+  const list = data.items
+    .filter((i) => (!kind || i.kind === kind) && (!stat || i.stats.includes(stat)) && matches(sp.q, i.name))
+    .sort((a, b) => (sort === "stats" ? STAT_KEYS.indexOf(a.stats[0]) - STAT_KEYS.indexOf(b.stats[0]) : 0) || a.name.localeCompare(b.name, lang) * (sort === "nameDesc" ? -1 : 1));
   const kinds = ITEM_KINDS.filter((k) => list.some((i) => i.kind === k));
   return (
     <>
@@ -38,24 +41,29 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
         label={t("itemKind")}
         wrap
         current={kind ?? "all"}
-        items={[{ value: "all", label: t("all"), href: href({ q: sp.q, stat }) }, ...ITEM_KINDS.map((k) => ({ value: k, label: t(`kinds.${k}`), href: href({ q: sp.q, type: k, stat }) }))]}
+        items={[{ value: "all", label: t("all"), href: href({ q: sp.q, stat, tri: sp.tri }) }, ...ITEM_KINDS.map((k) => ({ value: k, label: t(`kinds.${k}`), href: href({ q: sp.q, type: k, stat, tri: sp.tri }) }))]}
       />
       <FilterLinks
         label={t("itemStat")}
         wrap
         current={stat ?? "all"}
-        items={[{ value: "all", label: t("allStats"), href: href({ q: sp.q, type: kind }) }, ...STAT_KEYS.map((k) => ({ value: k, label: t(`itemStats.${k}`), href: href({ q: sp.q, type: kind, stat: k }) }))]}
+        items={[{ value: "all", label: t("allStats"), href: href({ q: sp.q, type: kind, tri: sp.tri }) }, ...STAT_KEYS.map((k) => ({ value: k, label: t(`itemStats.${k}`), href: href({ q: sp.q, type: kind, stat: k, tri: sp.tri }) }))]}
+      />
+      <FilterLinks
+        label={t("sortBy")}
+        current={sort}
+        items={(["name", "nameDesc", "stats"] as const).map((s) => ({ value: s, label: t(`itemSort.${s}`), href: href({ q: sp.q, type: kind, stat, tri: s === "name" ? undefined : s }) }))}
       />
       <TftSearch path={PATH} q={sp.q} />
       {list.length === 0 && <p className="text-sm text-muted-foreground">{t("none")}</p>}
       {kinds.map((k) => (
         <section key={k} className="space-y-2">
           <h2 className="text-xl font-bold tracking-tight">{t(`kinds.${k}`)}</h2>
-          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {list
               .filter((i) => i.kind === k)
               .map((i) => (
-                <li key={i.id}>
+                <li key={i.id} className="min-w-0">
                   <Link href={`${PATH}/${i.id}`} className="flex items-center gap-3 rounded-xl border border-border bg-card p-3 transition-colors hover:border-brand/60">
                     <img src={i.icon} alt="" width={44} height={44} loading="lazy" className="size-11 shrink-0 rounded-lg" />
                     <span className="min-w-0 flex-1">

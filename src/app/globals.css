@@ -535,3 +535,33 @@ main h1.text-center:not(.no-bar)::after {
     stroke-dashoffset: 1;
   }
 }
+
+/* Pokémon team battle (Martin, 07/12): the attack's banner pops in, the damage floats up over the Pokémon hit. */
+@media (prefers-reduced-motion: no-preference) {
+  .pkm-pop {
+    animation: pkm-pop 320ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .pkm-float {
+    animation: pkm-float 900ms ease-out forwards;
+  }
+}
+@keyframes pkm-pop {
+  from {
+    scale: 0.6;
+    opacity: 0;
+  }
+}
+@keyframes pkm-float {
+  0% {
+    translate: 0 6px;
+    opacity: 0;
+  }
+  20% {
+    translate: 0 0;
+    opacity: 1;
+  }
+  100% {
+    translate: 0 -18px;
+    opacity: 0;
+  }
+}

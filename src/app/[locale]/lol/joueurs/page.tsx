@@ -1,5 +1,5 @@
 import { EmptyState } from "@/components/common/empty-state";
-import { redirect } from "next/navigation";
+import { localRedirect } from "@/i18n/local-redirect";
 import { Suspense } from "react";
 import { hasRiotKey } from "@/games/lol/riot/client";
 import { DEFAULT_PLATFORM, isPlatform, parseRiotId, riotIdSlug } from "@/games/lol/riot/regions";
@@ -19,7 +19,7 @@ async function Finder({ searchParams }: { searchParams: Promise<Search> }) {
   const platform = isPlatform(sp.serveur) ? sp.serveur : DEFAULT_PLATFORM;
   const parsed = sp.id ? parseRiotId(sp.id) : null;
   const t = await getTranslations("Lol");
-  if (parsed && hasRiotKey()) redirect(`/lol/joueurs/${platform}/${riotIdSlug(parsed.gameName, parsed.tagLine)}`);
+  if (parsed && hasRiotKey()) await localRedirect(`/lol/joueurs/${platform}/${riotIdSlug(parsed.gameName, parsed.tagLine)}`);
 
   return (
     <>

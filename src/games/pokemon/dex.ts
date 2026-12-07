@@ -37,6 +37,8 @@ export type Move = {
   pp: number;
   prio: number;
   desc: string;
+  /** Texte français des jeux (PokeAPI), s'il existe. */
+  frDesc?: string;
   /** Hits both foes (reduced in doubles). */
   spread?: boolean;
   /** Number of hits, or [min, max]. */
@@ -53,12 +55,12 @@ export type Move = {
   /** Its power depends on the situation: the calculator asks for it. */
   varBp?: boolean;
 };
-export type Item = { name: string; fr: string; desc: string; mega: boolean };
+export type Item = { name: string; fr: string; desc: string; frDesc?: string; mega: boolean };
 
 export const SPECIES = speciesJson as Species[];
 export const MOVES = movesJson as unknown as Record<string, Move>;
 export const ITEMS = itemsJson as Record<string, Item>;
-export const ABILITIES = abilitiesJson as Record<string, { fr: string; desc: string }>;
+export const ABILITIES = abilitiesJson as Record<string, { fr: string; desc: string; frDesc?: string }>;
 const CHART = typesJson as Record<string, Record<string, number>>;
 
 /** Showdown's id: lowercase letters and digits only. */
@@ -90,6 +92,11 @@ export const speciesName = (s: Species, lang: Lang) => (lang === "fr" ? s.fr : s
 export const moveName = (id: string, lang: Lang) => (lang === "fr" ? (MOVES[id]?.fr ?? id) : (MOVES[id]?.name ?? id));
 export const itemName = (id: string, lang: Lang) => (lang === "fr" ? (ITEMS[id]?.fr ?? id) : (ITEMS[id]?.name ?? id));
 export const abilityName = (name: string, lang: Lang) => (lang === "fr" ? (ABILITIES[name]?.fr ?? name) : name);
+
+/** Description in the reader's language: French game text when we have it, else the English one (Showdown). */
+export const descText = (e: { desc: string; frDesc?: string } | undefined, lang: Lang) => (lang === "fr" ? (e?.frDesc ?? e?.desc ?? "") : (e?.desc ?? ""));
+/** True when the French page shows an English description because no French game text exists. */
+export const descIsFallback = (e: { desc: string; frDesc?: string } | undefined, lang: Lang) => lang === "fr" && !!e?.desc && !e.frDesc;
 
 /** Pokémon Showdown's picture of a form: base name, then the form without punctuation ("charizard-megax"). */
 export const spriteUrl = (s: Species) => {
@@ -127,6 +134,12 @@ export const NATURES: Record<string, [Stat | null, Stat | null]> = {
   Modest: ["spa", "atk"], Mild: ["spa", "def"], Quiet: ["spa", "spe"], Bashful: [null, null], Rash: ["spa", "spd"],
   Calm: ["spd", "atk"], Gentle: ["spd", "def"], Sassy: ["spd", "spe"], Careful: ["spd", "spa"], Quirky: [null, null],
 };
+const NATURE_FR: Record<string, string> = {
+  Hardy: "Hardi", Lonely: "Solo", Brave: "Brave", Adamant: "Rigide", Naughty: "Mauvais", Bold: "Assuré", Docile: "Docile", Relaxed: "Relax",
+  Impish: "Malin", Lax: "Lâche", Timid: "Timide", Hasty: "Pressé", Serious: "Sérieux", Jolly: "Jovial", Naive: "Naïf", Modest: "Modeste",
+  Mild: "Doux", Quiet: "Discret", Bashful: "Pudique", Rash: "Foufou", Calm: "Calme", Gentle: "Gentil", Sassy: "Malpoli", Careful: "Prudent", Quirky: "Bizarre",
+};
+export const natureName = (n: string, lang: Lang) => (lang === "fr" ? (NATURE_FR[n] ?? n) : n);
 export const natureMod = (nature: string, stat: Stat) => {
   const [plus, minus] = NATURES[nature] ?? [null, null];
   return plus === stat ? 1 : minus === stat ? -1 : 0;

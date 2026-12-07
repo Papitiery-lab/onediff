@@ -11,7 +11,7 @@ export function FilterLinks({
   wrap = false,
 }: {
   label: string;
-  items: { value: string; label: string; href: string; icon?: ReactNode }[];
+  items: { value: string; label: string; href: string; icon?: ReactNode; /** Show only the icon (the label stays for screen readers and the tooltip). */ iconOnly?: boolean }[];
   current: string;
   wrap?: boolean;
 }) {
@@ -24,6 +24,7 @@ export function FilterLinks({
             key={i.value}
             href={i.href}
             aria-current={active ? "page" : undefined}
+            title={i.iconOnly ? i.label : undefined}
             className={cn(
               "flex shrink-0 items-center gap-1.5 rounded-md border px-3 py-2 text-sm whitespace-nowrap transition-colors",
               active
@@ -32,7 +33,7 @@ export function FilterLinks({
             )}
           >
             {i.icon}
-            {i.label}
+            <span className={i.iconOnly ? "sr-only" : undefined}>{i.label}</span>
           </Link>
         );
       })}

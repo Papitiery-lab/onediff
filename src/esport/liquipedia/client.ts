@@ -201,10 +201,10 @@ export async function tftTournaments(): Promise<TftTournaments | null> {
   return sidebarTournaments("tft", "liquipedia:tft-sidebar");
 }
 
-/** World of Warcraft tournaments (Arena World Championship, Mythic Dungeon International…). Page "Liquipedia:Tournaments" of the "wow" wiki, not checked live from the cloud. */
+/** World of Warcraft tournaments (Arena World Championship, Mythic Dungeon International…). Page "Liquipedia:Tournaments" of the "worldofwarcraft" wiki (slug confirmed: liquipedia.net/worldofwarcraft; "wow" is a 404). */
 export async function wowTournaments(): Promise<TftTournaments | null> {
   "use cache: remote";
-  return sidebarTournaments("wow", "liquipedia:wow-sidebar");
+  return sidebarTournaments("worldofwarcraft", "liquipedia:wow-sidebar");
 }
 
 /**

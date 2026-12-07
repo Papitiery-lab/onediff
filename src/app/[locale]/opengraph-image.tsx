@@ -7,7 +7,13 @@ export const alt = "1DIFF : profils, analyse de parties, tier lists et e-sport, 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default async function OpenGraphImage() {
+const TEXT = {
+  fr: { tagline: "Analyse tes parties, progresse. Sans pub.", games: "AoE IV · LoL · et d'autres jeux bientôt" },
+  en: { tagline: "Analyze your games, get better. No ads.", games: "AoE IV · LoL · and more games soon" },
+};
+
+export default async function OpenGraphImage({ params }: { params: Promise<{ locale: string }> }) {
+  const text = TEXT[(await params).locale === "en" ? "en" : "fr"];
   const logo = await readFile(join(process.cwd(), "public/brand/1diff-carre-jour.png"));
   const src = `data:image/png;base64,${logo.toString("base64")}`;
   return new ImageResponse(
@@ -34,8 +40,8 @@ export default async function OpenGraphImage() {
             <div style={{ flex: 1, background: "#c8401c" }} />
             <div style={{ flex: 1, background: "#ff2f7d" }} />
           </div>
-          <div style={{ fontSize: 44, color: "#d9c7a8", maxWidth: 620 }}>Analyse tes parties, progresse. Sans pub.</div>
-          <div style={{ fontSize: 30, color: "#a8977c", maxWidth: 620 }}>AoE IV · LoL · et d&apos;autres jeux bientôt</div>
+          <div style={{ fontSize: 44, color: "#d9c7a8", maxWidth: 620 }}>{text.tagline}</div>
+          <div style={{ fontSize: 30, color: "#a8977c", maxWidth: 620 }}>{text.games}</div>
         </div>
       </div>
     ),

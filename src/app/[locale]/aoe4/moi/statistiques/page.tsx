@@ -1,10 +1,10 @@
-import { redirect } from "next/navigation";
+import { localRedirect } from "@/i18n/local-redirect";
 import { Suspense } from "react";
 import { myProfiles } from "@/games/aoe4/my-profiles";
 
 async function Go(): Promise<null> {
   const [id] = await myProfiles();
-  redirect(id ? `/aoe4/joueurs/${id}/statistiques` : "/compte");
+  return localRedirect(id ? `/aoe4/joueurs/${id}/statistiques` : "/compte");
 }
 
 /** "Moi" tab: opens the signed-in player's own statistiques page, or the account page to link one. */

@@ -1,4 +1,21 @@
 {
+  "Aoe4EsportHome": {
+    "title": "Esports",
+    "predict": "Predictions: vote for the winner and climb the leaderboard",
+    "loading": "Loading tournaments…",
+    "down": "Liquipedia isn't answering right now. Try again in a few minutes, or open <link>their tournaments page</link>.",
+    "ongoing": "Ongoing",
+    "noOngoing": "No tournament in progress.",
+    "upcoming": "Upcoming",
+    "noUpcoming": "No tournament announced.",
+    "winners": "Latest winners",
+    "noResults": "No recent result.",
+    "updated": "Updated {date}.",
+    "beats": "beats",
+    "players": "{n} players",
+    "tierLabel": "Tier {tier}",
+    "sources": "Tournaments: Liquipedia, “Age of Empires IV/Tournaments” page, refreshed every few hours."
+  },
   "Metadata": {
     "description": "Player profiles, game analysis, patch notes, tier lists and esports. No ads."
   },
@@ -58,7 +75,8 @@
     "myAccounts": "My game accounts",
     "favorites": "Favorite players",
     "signOut": "Sign out",
-    "email": "email"
+    "email": "email",
+    "levels": "My levels"
   },
   "Account": {
     "title": "My account",
@@ -236,7 +254,12 @@
     "analysis": "Analysis",
     "noteApp": "Links open the Twitch or YouTube app when it is installed, right at the start of the game (within a few minutes on YouTube).",
     "noteNoTwitch": "YouTube replays open in the YouTube app when it is installed, at the start of the game (within a few minutes). For Twitch, the link goes to the channel's replays: the exact link to the second comes with the site's Twitch key.",
-    "sources": "Games: aoe4world. Replays: creators' YouTube feeds and the Twitch API."
+    "sources": "Games: aoe4world. Replays: creators' YouTube feeds and the Twitch API.",
+    "replay": "Replay",
+    "channel": "Channel",
+    "sort": "Sort by date",
+    "sortRecent": "Newest",
+    "sortOldest": "Oldest"
   },
   "Nav": {
     "sc2WatchDesc": "Live streams",
@@ -334,6 +357,9 @@
     "tftTraitsDesc": "The set's synergies",
     "tftItemsDesc": "Every item of the set",
     "tftAugmentsDesc": "What they do, in plain words",
+    "tftTeamBuilderDesc": "Your team's synergies",
+    "tftSimulator": "Simulator",
+    "tftSimulatorDesc": "Two teams head to head",
     "predictions": "Predictions",
     "predictionsDesc": "Bet 1Coins on matches",
     "pkmSimulator": "Simulator",
@@ -347,7 +373,8 @@
     "wowPvp": "PvP",
     "wowPvpDesc": "Arenas and battlegrounds",
     "wowLoot": "Loot",
-    "wowLootDesc": "Which boss drops which item"
+    "wowLootDesc": "Which boss drops which item",
+    "pkmTierListDesc": "Pokémon by level of presence"
   },
   "Lol": {
     "loading": "Loading…",
@@ -440,7 +467,8 @@
     "empty": "Nothing found for “{query}”.",
     "mine": "My account",
     "favorite": "Favorite",
-    "goTo": "Go to"
+    "goTo": "Go to",
+    "searching": "Searching…"
   },
   "Aoe4Home": {
     "lastGames": "Your last 4 games",
@@ -838,7 +866,10 @@
     "views": "{n} views",
     "none": "No new video in this language yet.",
     "youtubeDown": "YouTube isn't answering right now. Check back in a few minutes.",
-    "play": "Play the video"
+    "play": "Play the video",
+    "sort": "Sort by date",
+    "sortRecent": "Newest",
+    "sortOldest": "Oldest"
   },
   "AppManifest": {
     "description": "Level up in your games: match analysis, builds, encyclopedia and esports. No ads.",
@@ -1192,7 +1223,9 @@
   },
   "Aoe4Builds": {
     "searchLabel": "Search a build or an author",
-    "searchPlaceholder": "Search a build or an author…"
+    "searchPlaceholder": "Search a build or an author…",
+    "author": "Author",
+    "allAuthors": "All"
   },
   "EsportPro": {
     "draftTitle": "Civilization draft",
@@ -1951,7 +1984,7 @@
     "title": "Predictions",
     "rules": "Pick the winner of a match before it starts. Every right pick earns 10 points and a badge from Bronze to Conqueror. You can also stake 1Coins, 1DIFF's fictional currency: everyone starts with 1,000, and right pickers share the match's stakes. No real money, ever.",
     "pitch": "Who will win? Vote before the match starts, 10 points if you call it right.",
-    "signIn": "Sign in to vote",
+    "signIn": "Sign in to predict",
     "vote": "Your prediction",
     "saved": "Prediction saved: {name}",
     "withdrawn": "Prediction withdrawn",
@@ -1999,7 +2032,8 @@
     "guide": "How it works",
     "coinsBalance": "Your balance",
     "coinsBreakdown": "{start} to start, {bets} from bets, {grants} from bonuses and badges",
-    "calendarDown": "The {game} calendar is not responding right now, try again in a few minutes."
+    "calendarDown": "The {game} calendar is not responding right now, try again in a few minutes.",
+    "followed": "Tournaments we follow, their matches open as soon as the time and both sides are known:"
   },
   "Pokemon": {
     "homeTitle": "Pokémon Champions",
@@ -2106,7 +2140,10 @@
     "metaTitle": "Current meta",
     "metaIntro": "The most played Pokémon in ranked, with their most common ability, item and moves.",
     "arenaTitle": "Team battle",
-    "arenaIntro": "Play your team against a reference team, turn by turn, with Pokémon Champions' real rules. Great to test a team or practise before a tournament."
+    "arenaIntro": "Play your team against a reference team, turn by turn, with Pokémon Champions' real rules. Great to test a team or practise before a tournament.",
+    "tierTitle": "Current tier list",
+    "tierIntro": "Pokémon ranked by ranked-ladder presence: the more they are played, the higher they go.",
+    "tierHow": "Built from the {month} meta (share of teams bringing the Pokémon), no personal opinion. S from 20%, A from 10%, B from 5%, C from 2.5%, D from 1%."
   },
   "PokemonBuilder": {
     "stat": {
@@ -2215,7 +2252,28 @@
     "training": "Practice",
     "trainCta": "Practise against 1DIFF",
     "trainCtaHint": "Play your team against a reference team on the site, then save the result here.",
-    "includeTraining": "Count practice battles against 1DIFF"
+    "includeTraining": "Count practice battles against 1DIFF",
+    "review": {
+      "goodTitle": "Well played",
+      "workTitle": "To work on",
+      "kos": "You knocked out {n, plural, one {# opposing Pokémon} other {# opposing Pokémon}} (out of {of}).",
+      "superEffective": "{n} super effective hits: you read the types well.",
+      "damageEdge": "You dealt far more damage than you took ({dealt}% vs {taken}%).",
+      "speedControl": "You took control of speed (Tailwind or Trick Room).",
+      "protects": "Your Protect blocked {n, plural, one {# attack} other {# attacks}} at the right time.",
+      "statuses": "You inflicted {n, plural, one {# status condition} other {# status conditions}}.",
+      "mega": "You used your Mega Evolution.",
+      "firstBlood": "First K.O. was yours, on turn {n}.",
+      "keepGoing": "Every battle teaches you the meta: keep going!",
+      "immune": "{n, plural, one {# attack} other {# attacks}} into an immunity: check types (and abilities like Levitate) before attacking.",
+      "seTaken": "You took {n} super effective hits: switch out or Protect when facing a threat.",
+      "resisted": "{n} resisted attacks: target the Pokémon your attack hits hard.",
+      "megaMissed": "Your team held a Mega Stone, but you never Mega Evolved.",
+      "earlyLoss": "You lost a Pokémon on turn {n}: rethink your leads.",
+      "noSpeed": "The opponent often moved first: try Tailwind, Trick Room or a faster Pokémon.",
+      "missed": "{n} missed attacks: a more accurate attack can be safer.",
+      "clean": "Nothing obvious to fix: a clean battle!"
+    }
   },
   "Tft": {
     "title": "Teamfight Tactics",
@@ -2302,6 +2360,60 @@
       "critChance": "Crit chance"
     },
     "sameCost": "Other {n}-gold champions",
+    "sortBy": "Sort",
+    "sort": { "cost": "By cost", "name": "By name", "trait": "By trait" },
+    "allTraits": "All traits",
+    "traitSort": { "name": "By name", "type": "Origins and classes", "size": "By number of champions" },
+    "traitKind": { "origin": "Origins", "class": "Classes", "other": "Other" },
+    "traitBonus": "Trait bonus",
+    "tiers": "Tiers: {list}",
+    "traitChampions": "{n} champions",
+    "itemSort": { "name": "Name, A to Z", "nameDesc": "Name, Z to A", "stats": "By stat" },
+    "augmentSort": { "name": "Name, A to Z", "nameDesc": "Name, Z to A", "recent": "Most recent" },
+    "augmentScope": "Which augments",
+    "augmentCurrent": "Set {set}",
+    "augmentOlder": "Older sets",
+    "wikiNote": "Trait and ability texts come from the official League of Legends wiki (in English, CC BY-SA 3.0 license). Names stay the in-game ones.",
+    "sourceWiki": "Traits, abilities and stats: official League of Legends wiki (CC BY-SA 3.0).",
+    "teamBuilder": "Team builder",
+    "teamBuilderTitle": "TFT team builder",
+    "teamBuilderHint": "Pick up to {n} champions: active traits and their tiers update as you go.",
+    "teamEmpty": "Click champions to start your team.",
+    "teamSize": "{n} of {max} champions",
+    "teamCost": "Total cost: {n} gold",
+    "teamClear": "Remove all",
+    "teamShare": "Copy link",
+    "teamShared": "Link copied",
+    "teamSimulate": "Try it in the simulator",
+    "teamTraits": "Team traits",
+    "teamNoTrait": "No active trait yet.",
+    "teamRemove": "Remove {name}",
+    "teamAdd": "Add {name}",
+    "teamFilterCost": "Cost",
+    "traitCount": "{count, plural, one {# champion} other {# champions}}",
+    "traitActive": "{count}: tier {tier}",
+    "traitProgress": "{count} of {next} for the next tier",
+    "simulator": "Combat simulator",
+    "simulatorTitle": "TFT combat simulator",
+    "simulatorHint": "Build two teams and watch the fight. It is an estimate: it uses the champions' stats, mana and damage, without trait or item bonuses or movement.",
+    "simTeamA": "Your team",
+    "simTeamB": "Enemy team",
+    "simStart": "Start the fight",
+    "simRestart": "Replay",
+    "simNeed": "You need at least one champion on each side.",
+    "simWinA": "Your team wins",
+    "simWinB": "The enemy team wins",
+    "simDraw": "Draw: nobody falls",
+    "simSurvivors": "{n} survivors",
+    "simTime": "{s} s",
+    "simLog": "How the fight went",
+    "simCast": "{name} casts {ability}",
+    "simDeath": "{name} falls",
+    "simPick": "Pick a champion",
+    "simSwap": "Copy the team to the other side",
+    "simFromBuilder": "Team taken from the builder",
+    "simPlay": "Playback",
+    "simClear": "Clear",
     "itemsHint": "Components combine two by two into complete items. Open an item to see its recipe and what it builds into.",
     "itemKind": "Item type",
     "itemStat": "Stat",
@@ -2451,7 +2563,7 @@
       "day": "Day {n}",
       "playIn": "Play-in"
     },
-    "sources": "Matches and tournaments: Leaguepedia, refreshed every few minutes.",
+    "sources": "Matches and tournaments: PandaScore and Leaguepedia, refreshed every few minutes.",
     "seeAll": "All esports",
     "tournamentSeo": "Results, standings and teams of the tournament."
   },
@@ -2515,6 +2627,9 @@
   },
   "LolHome": {
     "seeAll": "See all",
+    "openTierList": "Open the tier list",
+    "patches": "Patch changes",
+    "openPatches": "See the patch changes",
     "proTierList": "Pro tier list",
     "patchTitle": "Patch {patch}",
     "patchCount": "{champions, plural, one {# champion changed} other {# champions changed}} · {items, plural, one {# item changed} other {# items changed}}"
@@ -2526,13 +2641,13 @@
     "latest": "Latest update"
   },
   "AccountsSummary": {
-    "title": "My accounts",
+    "title": "My levels",
     "soonLevel": "Level coming soon"
   },
   "Wow": {
     "title": "World of Warcraft",
     "searchLabel": "Search a character",
-    "searchPlaceholder": "Name-Realm, for example algea-vivelune",
+    "searchPlaceholder": "Name",
     "region": "Region",
     "search": "Search",
     "searchHint": "Retail only: Name-Realm or a Blizzard armory address.",
@@ -2637,7 +2752,32 @@
     "raidsTitle": "Raids",
     "dungeonsTitle": "Dungeons",
     "lootBack": "All dungeons and raids",
-    "sourceBlizzard": "Loot: Blizzard game data (dungeon journal), refreshed every patch."
+    "sourceBlizzard": "Loot: Blizzard game data (dungeon journal), refreshed every patch.",
+    "foreverNeedsSurname": "For WoW Forever, type the name followed by the surname.",
+    "noHit": "No character named {q} found. Check the spelling, or log in once in game so it gets picked up.",
+    "hitsTitle": "{n} characters named {q}",
+    "levelsTitle": "Score levels",
+    "levelsDown": "Levels are unavailable right now.",
+    "level_keystoneExplorer": "Explorer",
+    "level_keystoneConqueror": "Conqueror",
+    "level_keystoneMaster": "Master",
+    "level_keystoneHero": "Hero",
+    "level_keystoneLegend": "Legend",
+    "level_keystoneMyth": "Myth",
+    "yourGoal": "Your goal",
+    "topScore": "Top {top}%: {score}",
+    "dungeonsSeason": "Season dungeons ({season})",
+    "timer": "Timer {time}",
+    "topRuns": "Best keys of the season",
+    "allDungeons": "All",
+    "when": "Dates",
+    "where": "Location",
+    "organizer": "Organizer",
+    "prizePool": "Prize pool",
+    "format": "Format",
+    "results": "Results",
+    "players": "{n} players",
+    "noResultsYet": "Results arrive during and after the tournament."
   },
   "PokemonArena": {
     "builderTeam": "My team from the builder",
@@ -2771,7 +2911,45 @@
         "encore": "Encore",
         "leechseed": "Leech Seed"
       }
-    }
+    },
+    "step1": "1. Your team",
+    "step2": "2. 1DIFF's team",
+    "youPlay": "You play: {team}",
+    "filterPlan": "Filter by play style",
+    "allTeams": "All",
+    "mineOnly": "My teams",
+    "referenceTeam": "Reference team",
+    "showMore": "See {n} more",
+    "showLess": "See less",
+    "arch": {
+      "rain": "Rain",
+      "sun": "Sun",
+      "sand": "Sand",
+      "snow": "Snow",
+      "trickroom": "Trick Room",
+      "tailwind": "Tailwind",
+      "offense": "Offense",
+      "balance": "Balance"
+    },
+    "playing": "The turn is playing…",
+    "skip": "Skip animation",
+    "uses": "{mon} uses {move}",
+    "fx": {
+      "super": "Super effective!",
+      "crit": "Critical!",
+      "resisted": "Not very effective",
+      "immune": "No effect",
+      "miss": "Missed!"
+    },
+    "cat": {
+      "Physical": "Physical",
+      "Special": "Special",
+      "Status": "Status"
+    },
+    "spread": "Hits both foes",
+    "tipPower": "Pow.",
+    "tipAcc": "Acc.",
+    "tipPrio": "Prio."
   },
   "Aoe4Habits": {
     "leaguesTitle": "Your leagues",

@@ -1,22 +1,23 @@
 "use client";
 
-import { ArrowLeftRight, RotateCcw, Save, Shield, Sparkles, Swords } from "lucide-react";
+import { ArrowLeftRight, FastForward, RotateCcw, Save, Shield, Sparkles, Swords } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "@/components/common/toaster";
 import { Link } from "@/i18n/navigation";
 import type { Lang } from "@/i18n/format";
 import { cn } from "@/lib/utils";
-import { effectiveness, MOVES, moveName, speciesById, speciesName, TYPE_COLOR, type PType, abilityName, itemName } from "../dex";
+import { effectiveness, ITEMS, MOVES, moveName, speciesById, speciesByName, speciesName, TYPE_COLOR, type PType, abilityName, itemName } from "../dex";
 import type { SetData } from "../showdown";
 import { LogReader, type LogEntry } from "../arena/log";
+import { reviewBattle } from "../arena/review";
 import type { ArenaRequest, FromEngine, MonView, Snapshot, ToEngine } from "../arena/types";
 import { fetchPreset } from "./hooks";
 import { ItemIcon, MonSprite, TypeBadgeView } from "./marks";
 import { MODE_PICKS, newId, useBattles, useTeams, type Mode } from "./my-data";
+import { TeamPicker, useNamedTeams, type ArenaTeam, type NamedTeam } from "./team-picker";
 
-/** A team the player can pick (theirs, the builder's, or a proven one) or face. */
-export type ArenaTeam = { id: string; label: string; detail?: string; sets: SetData[] };
+export type { ArenaTeam };
 
 const BUILDER_KEY = "1diff:pokemon:team";
 const SITE_NAME = "1DIFF";
@@ -37,6 +38,53 @@ async function complete(sets: SetData[]): Promise<SetData[]> {
 
 type Phase = "setup" | "loading" | "battle";
 
+/**
+ * What the screen shows while a turn is replayed: the last picture of the battle, with the HP, K.O., statuses and
+ * Pokémon on the field changed line by line, so each attack and its damage can be seen in turn.
+ */
+type Over = { hp: Record<string, [number, number]>; fainted: Record<string, boolean>; status: Record<string, string>; active: Record<string, string> };
+const NO_OVER: Over = { hp: {}, fainted: {}, status: {}, active: {} };
+/** The attack being played, the Pokémon hit, and the numbers that float over them. */
+type Fx = { n: number; attacker?: string; targets: string[]; move?: { id: string; mon: string; side: string }; pops: Record<string, { n: number; text: string; tone: "bad" | "good" | "info" }> };
+const NO_FX: Fx = { n: 0, targets: [], pops: {} };
+
+/** "p2a: Garchomp" → side "p2", place 0, name "Garchomp". */
+function ident(s = "") {
+  const m = /^(p\d)([a-z]?):\s*(.*)$/.exec(s.trim());
+  return m ? { side: m[1], pos: m[2] ? m[2].charCodeAt(0) - 97 : -1, name: m[3], key: `${m[1]}:${m[3]}` } : null;
+}
+function hpOf(cond = ""): [number, number] {
+  if (!cond || cond.endsWith("fnt")) return [0, 100];
+  const [a, b] = cond.split(" ")[0].split("/").map(Number);
+  return [a || 0, b || 100];
+}
+
+/** The picture of a side once the replayed lines are applied. */
+function sideView(snap: Snapshot, n: 0 | 1, over: Over): Snapshot["sides"][number] {
+  const side = `p${n + 1}`;
+  const base = snap.sides[n];
+  const slots = new Map<number, string>();
+  for (const m of base.mons) if (m.active >= 0) slots.set(m.active, m.name);
+  for (const [k, name] of Object.entries(over.active)) if (k.startsWith(`${side}:`)) slots.set(Number(k.split(":")[1]), name);
+  const mons = base.mons.map((m) => {
+    const k = `${side}:${m.name}`;
+    const place = [...slots.entries()].find(([, name]) => name === m.name)?.[0] ?? -1;
+    const hp = over.hp[k];
+    return {
+      ...m,
+      hp: hp ? hp[0] : m.hp,
+      maxhp: hp ? hp[1] : m.maxhp,
+      fainted: over.fainted[k] ?? m.fainted,
+      status: over.status[k] ?? m.status,
+      active: place,
+      seen: m.seen || place >= 0,
+    };
+  });
+  return { ...base, mons };
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
 export function TeamBattle({ references }: { references: ArenaTeam[] }) {
   const t = useTranslations("PokemonArena");
   const tLog = useTranslations("PokemonArena.log");
@@ -51,7 +99,7 @@ export function TeamBattle({ references }: { references: ArenaTeam[] }) {
     } catch {}
   }, []);
 
-  const mine = useMemo<ArenaTeam[]>(
+  const raw = useMemo<ArenaTeam[]>(
     () => [
       ...(builder.length ? [{ id: "builder", label: t("builderTeam"), sets: builder }] : []),
       ...teams.filter((x) => x.sets.length >= 3).map((x) => ({ id: `saved:${x.id}`, label: x.name, sets: x.sets })),
@@ -59,6 +107,9 @@ export function TeamBattle({ references }: { references: ArenaTeam[] }) {
     ],
     [builder, teams, references, t],
   );
+  const isMine = useMemo(() => (x: ArenaTeam) => !x.id.startsWith("ref:"), []);
+  const mine = useNamedTeams(raw, isMine);
+  const refsNamed = useMemo(() => mine.filter((x) => x.id.startsWith("ref:")).map((x) => ({ ...x, id: x.id.slice(4), mine: false })), [mine]);
 
   const [mode, setMode] = useState<Mode>("double");
   const [myId, setMyId] = useState("");
@@ -67,40 +118,111 @@ export function TeamBattle({ references }: { references: ArenaTeam[] }) {
 
   const [phase, setPhase] = useState<Phase>("setup");
   const [snap, setSnap] = useState<Snapshot | null>(null);
+  const snapRef = useRef<Snapshot | null>(null);
+  const [over, setOver] = useState<Over>(NO_OVER);
+  const [fx, setFx] = useState<Fx>(NO_FX);
   const [request, setRequest] = useState<ArenaRequest | null>(null);
+  const [playing, setPlaying] = useState(false);
   const [log, setLog] = useState<LogEntry[]>([]);
   const [failed, setFailed] = useState("");
-  const [opp, setOpp] = useState<ArenaTeam | null>(null);
+  const [opp, setOpp] = useState<NamedTeam | null>(null);
   const [saved, setSaved] = useState(false);
   const worker = useRef<Worker | null>(null);
   const reader = useRef<LogReader | null>(null);
+  const lines = useRef<string[]>([]);
+  const queue = useRef<FromEngine[]>([]);
+  const busy = useRef(false);
+  const skip = useRef(false);
   const first = useRef<{ lead: string[]; oppLead: string[] }>({ lead: [], oppLead: [] });
-  const last = useRef<{ my: ArenaTeam; opp: ArenaTeam; mode: Mode } | null>(null);
+  const last = useRef<{ my: NamedTeam; opp: NamedTeam; mode: Mode } | null>(null);
   const [, updateBattles] = useBattles();
 
   useEffect(() => () => worker.current?.terminate(), []);
 
-  const onMessage = useCallback(
-    (msg: FromEngine) => {
+  /** Replays each update line by line: the attack shows, then the damage, then the K.O., at a readable pace. */
+  async function drain() {
+    if (busy.current) return;
+    busy.current = true;
+    const calm = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wait = (ms: number) => (skip.current ? Promise.resolve() : sleep(calm ? Math.min(ms, 150) : ms));
+    while (queue.current.length) {
+      const msg = queue.current.shift()!;
       if (msg.t === "fail") {
         setFailed(msg.message);
         setPhase("setup");
-        return;
+        continue;
       }
       setPhase("battle");
-      setSnap(msg.snap);
-      setRequest(msg.request);
       if (msg.error) toast(t("invalid"));
-      const entries = msg.lines.map((l) => reader.current!.read(l)).filter((e): e is LogEntry => !!e);
-      if (entries.length) setLog((cur) => [...cur, ...entries]);
+      lines.current.push(...msg.lines);
+      // The very first picture (team preview) has nothing to replay.
+      const animate = msg.snap.turn > 0 && msg.lines.length > 0;
+      if (animate) {
+        setPlaying(true);
+        setRequest(null);
+        let o: Over = { ...NO_OVER, hp: {}, fainted: {}, status: {}, active: {} };
+        let f: Fx = { ...NO_FX, pops: {} };
+        for (const line of msg.lines) {
+          const entry = reader.current!.read(line);
+          if (entry) setLog((cur) => [...cur, entry]);
+          const [, cmd, a0, a1, a2] = line.split("|");
+          const who = ident(a0);
+          if (cmd === "move" && who) {
+            f = { n: f.n + 1, attacker: who.key, targets: [], move: { id: (a1 ?? "").toLowerCase().replace(/[^a-z0-9]/g, ""), mon: who.name, side: who.side }, pops: {} };
+            setFx(f);
+            await wait(650);
+          } else if ((cmd === "switch" || cmd === "drag") && who) {
+            o = { ...o, active: { ...o.active, [`${who.side}:${who.pos}`]: who.name }, hp: { ...o.hp, [who.key]: hpOf(a2) }, fainted: { ...o.fainted, [who.key]: false } };
+            setOver(o);
+            await wait(350);
+          } else if ((cmd === "-damage" || cmd === "-heal") && who) {
+            const base = snapRef.current?.sides[who.side === "p1" ? 0 : 1].mons.find((m) => m.name === who.name);
+            const before = o.hp[who.key] ?? (base ? ([base.hp, base.maxhp] as [number, number]) : undefined);
+            const now = hpOf(a1);
+            const prev = before ? (100 * before[0]) / before[1] : null;
+            const diff = prev === null ? 0 : Math.round(Math.abs(prev - (100 * now[0]) / now[1]));
+            o = { ...o, hp: { ...o.hp, [who.key]: now } };
+            f = { ...f, n: f.n + 1, targets: cmd === "-damage" ? [...f.targets, who.key] : f.targets, pops: { ...f.pops, [who.key]: { n: f.n + 1, text: `${cmd === "-damage" ? "−" : "+"}${diff || ""}${diff ? " %" : ""}`, tone: cmd === "-damage" ? "bad" : "good" } } };
+            setOver(o);
+            setFx(f);
+            await wait(550);
+          } else if (cmd === "faint" && who) {
+            o = { ...o, fainted: { ...o.fainted, [who.key]: true }, hp: { ...o.hp, [who.key]: [0, o.hp[who.key]?.[1] ?? 100] } };
+            setOver(o);
+            await wait(500);
+          } else if ((cmd === "-supereffective" || cmd === "-crit" || cmd === "-resisted" || cmd === "-immune" || cmd === "-miss") && who) {
+            const text = cmd === "-supereffective" ? t("fx.super") : cmd === "-crit" ? t("fx.crit") : cmd === "-resisted" ? t("fx.resisted") : cmd === "-immune" ? t("fx.immune") : t("fx.miss");
+            const target = cmd === "-miss" ? (ident(a1)?.key ?? who.key) : who.key;
+            f = { ...f, n: f.n + 1, pops: { ...f.pops, [target]: { n: f.n + 1, text, tone: cmd === "-supereffective" || cmd === "-crit" ? "good" : "info" } } };
+            setFx(f);
+            await wait(300);
+          } else if ((cmd === "-status" || cmd === "-curestatus") && who) {
+            o = { ...o, status: { ...o.status, [who.key]: cmd === "-status" ? a1 : "" } };
+            setOver(o);
+            await wait(250);
+          } else if (cmd === "turn") {
+            await wait(200);
+          }
+        }
+        setFx(NO_FX);
+      } else {
+        const entries = msg.lines.map((l) => reader.current!.read(l)).filter((e): e is LogEntry => !!e);
+        if (entries.length) setLog((cur) => [...cur, ...entries]);
+      }
+      snapRef.current = msg.snap;
+      setSnap(msg.snap);
+      setOver(NO_OVER);
+      setRequest(msg.request);
       // The Pokémon sent first, for "Mes résultats".
       if (!first.current.lead.length && msg.snap.turn >= 1) {
         const act = (n: 0 | 1) => msg.snap.sides[n].mons.filter((m) => m.active >= 0).sort((a, b) => a.active - b.active).map((m) => m.species);
         first.current = { lead: act(0), oppLead: act(1) };
       }
-    },
-    [t],
-  );
+    }
+    setPlaying(false);
+    skip.current = false;
+    busy.current = false;
+  }
 
   const send = (m: ToEngine) => worker.current?.postMessage(m);
 
@@ -111,16 +233,24 @@ export function TeamBattle({ references }: { references: ArenaTeam[] }) {
     setPhase("loading");
     setLog([]);
     setSnap(null);
+    snapRef.current = null;
+    setOver(NO_OVER);
+    setFx(NO_FX);
     setRequest(null);
     setSaved(false);
+    lines.current = [];
+    queue.current = [];
     first.current = { lead: [], oppLead: [] };
     reader.current = new LogReader((k, v) => tLog(k as Parameters<typeof tLog>[0], v), lang, SITE_NAME);
     const [p1, p2] = await Promise.all([complete(ctx.my.sets), complete(ctx.opp.sets)]);
-    last.current = ctx;
+    last.current = { ...ctx, my: { ...ctx.my, sets: p1 } };
     setOpp(ctx.opp);
     worker.current?.terminate();
     const w = new Worker(new URL("../arena/battle.worker.ts", import.meta.url), { type: "module" });
-    w.onmessage = (e: MessageEvent<FromEngine>) => onMessage(e.data);
+    w.onmessage = (e: MessageEvent<FromEngine>) => {
+      queue.current.push(e.data);
+      void drain();
+    };
     w.onerror = () => {
       setFailed(t("loadError"));
       setPhase("setup");
@@ -129,15 +259,19 @@ export function TeamBattle({ references }: { references: ArenaTeam[] }) {
     send({ t: "start", start: { mode: ctx.mode, p1: { name: t("you"), sets: p1 }, p2: { name: SITE_NAME, sets: p2 } } });
   };
 
-  function pickOpp(): ArenaTeam {
-    const pool = references.filter((r) => `ref:${r.id}` !== my?.id);
-    const chosen = references.find((r) => r.id === oppId);
-    return chosen ?? pool[Math.floor(Math.random() * pool.length)] ?? references[0];
+  function pickOpp(): NamedTeam {
+    const pool = refsNamed.filter((r) => `ref:${r.id}` !== my?.id);
+    const chosen = refsNamed.find((r) => r.id === oppId);
+    return chosen ?? pool[Math.floor(Math.random() * pool.length)] ?? refsNamed[0];
   }
 
   const saveResult = () => {
     if (!snap || !last.current) return;
     const ctx = last.current;
+    const review = reviewBattle(lines.current, {
+      brought: snap.sides[0].mons.length,
+      hadMegaStone: ctx.my.sets.some((s) => !!ITEMS[s.item]?.mega),
+    });
     updateBattles((cur) => [
       {
         id: newId(),
@@ -149,10 +283,11 @@ export function TeamBattle({ references }: { references: ArenaTeam[] }) {
         lead: first.current.lead.map(baseId),
         opp: ctx.opp.sets.map((s) => s.species),
         oppLead: first.current.oppLead.map(baseId),
-        oppName: `${SITE_NAME} · ${t("training")}`,
+        oppName: `${SITE_NAME} · ${ctx.opp.title}`.slice(0, 60),
         timeline: [...log.filter((e) => e.kind === "ko" || e.kind === "end").map((e) => e.text), t("turns", { n: snap.turn })].slice(0, 60),
         lesson: "",
         training: true,
+        review,
       },
       ...cur,
     ]);
@@ -163,19 +298,23 @@ export function TeamBattle({ references }: { references: ArenaTeam[] }) {
   if (phase !== "battle" || !snap) {
     return (
       <Setup
-        {...{ mode, setMode, mine, my, setMyId, oppId, setOppId, references, ready: teamsReady, loading: phase === "loading", failed }}
+        {...{ mode, setMode, mine, my, setMyId, oppId, setOppId, references: refsNamed, ready: teamsReady, loading: phase === "loading", failed }}
         onStart={() => start()}
       />
     );
   }
 
+  const foe = sideView(snap, 1, over);
+  const me = sideView(snap, 0, over);
+  const ended = snap.ended && !playing;
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <div className="space-y-4">
         <Field snap={snap} lang={lang} />
-        <SideRow side={snap.sides[1]} foe lang={lang} preview={!!request?.teamPreview} />
-        <SideRow side={snap.sides[0]} lang={lang} preview={!!request?.teamPreview} />
-        {snap.ended ? (
+        <SideRow side={foe} foe lang={lang} preview={!!request?.teamPreview} fx={fx} />
+        <MoveBanner fx={fx} lang={lang} />
+        <SideRow side={me} lang={lang} preview={!!request?.teamPreview} fx={fx} />
+        {ended ? (
           <section className={cn("space-y-3 rounded-xl border p-5", snap.winner === "p1" ? "border-success/50 bg-success/10" : "border-border bg-card")}>
             <p className="text-2xl font-bold">{snap.winner === "p1" ? t("won") : snap.winner === "p2" ? t("lost") : t("draw")}</p>
             <p className="text-sm text-muted-foreground">{snap.winner === "p1" ? t("wonHint") : t("lostHint")}</p>
@@ -192,12 +331,19 @@ export function TeamBattle({ references }: { references: ArenaTeam[] }) {
               {saved && <Link href="/pokemon-champions/joueur" className={cn(btn, "text-brand-text hover:underline")}>{t("seeResults")}</Link>}
             </div>
           </section>
-        ) : request ? (
+        ) : request && !playing ? (
           <Actions key={`${snap.turn}-${request.teamPreview ? "p" : request.forceSwitch ? "s" : "m"}-${log.length}`} request={request} snap={snap} lang={lang} onChoose={(choice) => send({ t: "choose", choice })} />
         ) : (
-          <p className="animate-pulse rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">{t("waiting")}</p>
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">
+            <span className="animate-pulse">{playing ? t("playing") : t("waiting")}</span>
+            {playing && (
+              <button type="button" onClick={() => (skip.current = true)} className={cn(btn, "border border-border px-3 py-1.5 hover:bg-muted")}>
+                <FastForward className="size-4" aria-hidden /> {t("skip")}
+              </button>
+            )}
+          </div>
         )}
-        {opp && <p className="text-xs text-muted-foreground">{t("facing", { team: opp.label })}</p>}
+        {opp && <p className="text-xs text-muted-foreground">{t("facing", { team: opp.title })}</p>}
       </div>
       <Log entries={log} />
     </div>
@@ -213,23 +359,20 @@ const baseId = (id: string) => {
 function Setup(p: {
   mode: Mode;
   setMode: (m: Mode) => void;
-  mine: ArenaTeam[];
-  my: ArenaTeam | undefined;
+  mine: NamedTeam[];
+  my: NamedTeam | undefined;
   setMyId: (id: string) => void;
   oppId: string;
   setOppId: (id: string) => void;
-  references: ArenaTeam[];
+  references: NamedTeam[];
   ready: boolean;
   loading: boolean;
   failed: string;
   onStart: () => void;
 }) {
   const t = useTranslations("PokemonArena");
-  const lang = useLocale() as Lang;
-  const sel = "h-10 w-full rounded-lg border border-border bg-background px-3 text-sm";
-  const opp = p.references.find((r) => r.id === p.oppId);
   return (
-    <section className="space-y-5 rounded-xl border border-border bg-card p-5">
+    <section className="space-y-6 rounded-xl border border-border bg-card p-5">
       <div className="flex flex-wrap items-center gap-3">
         <div role="group" aria-label={t("mode")} className="flex rounded-lg border border-border p-0.5">
           {(["double", "solo"] as const).map((m) => (
@@ -241,48 +384,30 @@ function Setup(p: {
         <p className="text-xs text-muted-foreground">{t(`${p.mode}Hint`, { n: MODE_PICKS[p.mode].picks })}</p>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2">
-        <label className="space-y-2 text-sm">
-          <span className="font-semibold">{t("myTeam")}</span>
-          <select value={p.my?.id ?? ""} onChange={(e) => p.setMyId(e.target.value)} className={sel}>
-            {p.mine.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}
-          </select>
-          {p.my && <TeamStrip sets={p.my.sets} lang={lang} />}
-          {p.ready && !p.mine.some((x) => !x.id.startsWith("ref:")) && (
-            <span className="block text-xs text-muted-foreground">
-              {t("noOwnTeam")} <Link href="/pokemon-champions/constructeur" className="font-medium text-brand-text hover:underline">{t("buildTeam")}</Link>
-            </span>
-          )}
-        </label>
-        <label className="space-y-2 text-sm">
-          <span className="font-semibold">{t("oppTeam")}</span>
-          <select value={p.oppId} onChange={(e) => p.setOppId(e.target.value)} className={sel}>
-            <option value="random">{t("randomTeam")}</option>
-            {p.references.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}
-          </select>
-          {opp ? <TeamStrip sets={opp.sets} lang={lang} /> : <span className="block text-xs text-muted-foreground">{t("randomHint")}</span>}
-        </label>
+      <div className="space-y-2">
+        <h2 className="text-lg font-bold">{t("step1")}</h2>
+        {p.ready && !p.mine.some((x) => x.mine) && (
+          <p className="text-xs text-muted-foreground">
+            {t("noOwnTeam")} <Link href="/pokemon-champions/constructeur" className="font-medium text-brand-text hover:underline">{t("buildTeam")}</Link>
+          </p>
+        )}
+        <TeamPicker teams={p.mine} value={p.my?.id ?? ""} onChange={p.setMyId} />
       </div>
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="space-y-2">
+        <h2 className="text-lg font-bold">{t("step2")}</h2>
+        <TeamPicker teams={p.references} value={p.oppId} onChange={p.setOppId} random />
+      </div>
+
+      <div className="flex flex-wrap items-center gap-3 border-t border-border pt-4">
         <button type="button" onClick={p.onStart} disabled={!p.my || p.loading || !p.references.length} className={cn(btn, "bg-brand px-6 py-2.5 text-base text-on-brand hover:opacity-90")}>
           <Swords className="size-5" aria-hidden /> {p.loading ? t("loading") : t("start")}
         </button>
-        <p className="max-w-xl text-xs text-muted-foreground">{t("startHint")}</p>
+        {p.my && <p className="text-sm font-medium">{t("youPlay", { team: p.my.title })}</p>}
+        <p className="w-full max-w-2xl text-xs text-muted-foreground">{t("startHint")}</p>
       </div>
       {p.failed && <p className="text-sm text-danger">{p.failed}</p>}
     </section>
-  );
-}
-
-function TeamStrip({ sets, lang }: { sets: SetData[]; lang: Lang }) {
-  return (
-    <span className="flex flex-wrap gap-1">
-      {sets.map((s, i) => {
-        const sp = speciesById(s.species);
-        return sp ? <span key={i} title={speciesName(sp, lang)}><MonSprite species={sp} size={40} /></span> : null;
-      })}
-    </span>
   );
 }
 
@@ -307,39 +432,89 @@ function Field({ snap, lang }: { snap: Snapshot; lang: Lang }) {
   );
 }
 
+/** The attack being played, between the two sides: who uses what, in the attack's type colour. */
+function MoveBanner({ fx, lang }: { fx: Fx; lang: Lang }) {
+  const t = useTranslations("PokemonArena");
+  const mv = fx.move ? MOVES[fx.move.id] : undefined;
+  const sp = fx.move ? speciesByName(fx.move.mon) : undefined;
+  return (
+    <div className="flex h-11 items-center justify-center" aria-live="polite">
+      {fx.move && (
+        <span
+          key={fx.n}
+          className="pkm-pop inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold text-white shadow-lg"
+          style={{ backgroundColor: TYPE_COLOR[(mv?.type ?? "Normal") as PType] ?? "#777", textShadow: "0 1px 1px rgb(0 0 0 / .4)" }}
+        >
+          {sp && <MonSprite species={sp} size={28} />}
+          {t("uses", { mon: sp ? speciesName(sp, lang) : fx.move.mon, move: moveName(fx.move.id, lang) })}
+        </span>
+      )}
+    </div>
+  );
+}
+
 const STATUS_COLOR: Record<string, string> = { brn: "#d4571f", par: "#c79a0c", slp: "#7d7d6f", psn: "#8a3d9c", tox: "#8a3d9c", frz: "#3aa6a6" };
 
 function HpBar({ hp, maxhp }: { hp: number; maxhp: number }) {
   const share = maxhp ? hp / maxhp : 0;
   const color = share > 0.5 ? "bg-success" : share > 0.2 ? "bg-warning" : "bg-danger";
   return (
-    <span className="block h-2 w-full overflow-hidden rounded-full bg-muted" role="meter" aria-valuemin={0} aria-valuemax={maxhp} aria-valuenow={hp}>
-      <span className={cn("block h-full rounded-full transition-[width] duration-500", color)} style={{ width: `${Math.max(0, Math.min(100, share * 100))}%` }} />
+    <span className="relative block h-2.5 w-full overflow-hidden rounded-full bg-muted" role="meter" aria-valuemin={0} aria-valuemax={maxhp} aria-valuenow={hp}>
+      {/* The lost part fades out behind the bar, so a hit reads as a chunk going away. */}
+      <span className="absolute inset-y-0 left-0 rounded-full bg-danger/50 transition-[width] delay-300 duration-700" style={{ width: `${Math.max(0, Math.min(100, share * 100))}%` }} />
+      <span className={cn("absolute inset-y-0 left-0 rounded-full transition-[width,background-color] duration-500 ease-out", color)} style={{ width: `${Math.max(0, Math.min(100, share * 100))}%` }} />
     </span>
   );
 }
 
-function MonCard({ mon, foe, lang }: { mon: MonView; foe?: boolean; lang: Lang }) {
+function MonCard({ mon, foe, lang, fx, side }: { mon: MonView; foe?: boolean; lang: Lang; fx: Fx; side: string }) {
   const t = useTranslations("PokemonArena");
+  const card = useRef<HTMLDivElement>(null);
+  const key = `${side}:${mon.name}`;
+  const attacking = fx.attacker === key;
+  const hit = fx.targets.includes(key);
+  // The attacker leaps toward the other side; a Pokémon hit shakes and flashes. Skipped when motion is reduced.
+  useEffect(() => {
+    const el = card.current;
+    if (!el || (!attacking && !hit) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (attacking) {
+      const dy = foe ? 14 : -14;
+      el.animate([{ transform: "none" }, { transform: `translateY(${dy}px) scale(1.03)` }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.3,1.4,.5,1)" });
+    } else {
+      el.animate(
+        [{ transform: "none", filter: "none" }, { transform: "translateX(-6px)", filter: "brightness(1.8)" }, { transform: "translateX(6px)" }, { transform: "translateX(-3px)" }, { transform: "none", filter: "none" }],
+        { duration: 380, easing: "ease-out" },
+      );
+    }
+  }, [fx.n, attacking, hit, foe]);
   const sp = speciesById(mon.species);
   if (!sp) return null;
   const boosts = Object.entries(mon.boosts);
+  const pop = fx.pops[key];
   return (
-    <div className={cn("flex min-w-0 flex-1 items-center gap-3 rounded-xl border bg-card p-3", foe ? "border-danger/30" : "border-info/40", mon.fainted && "opacity-50")}>
-      <MonSprite species={sp} size={72} className={foe ? "" : "-scale-x-100"} />
+    <div
+      ref={card}
+      className={cn("relative flex min-w-0 flex-1 items-center gap-2 rounded-xl border bg-card p-2 transition-opacity sm:gap-3 sm:p-3", foe ? "border-danger/30" : "border-info/40", mon.fainted && "opacity-40 grayscale")}
+    >
+      {pop && (
+        <span key={pop.n} className={cn("pkm-float pointer-events-none absolute top-1 left-1/2 z-10 -translate-x-1/2 rounded-md bg-card/95 px-2 font-mono text-sm font-bold whitespace-nowrap shadow", pop.tone === "bad" ? "text-danger" : pop.tone === "good" ? "text-success" : "text-muted-foreground")}>
+          {pop.text}
+        </span>
+      )}
+      <MonSprite species={sp} size={72} className={cn("!size-11 sm:!size-[72px]", foe ? "" : "-scale-x-100", mon.fainted && "translate-y-2 transition-transform duration-500")} />
       <div className="min-w-0 flex-1 space-y-1">
         <p className="flex items-center gap-2">
-          <span className="truncate font-bold">{speciesName(sp, lang)}</span>
+          <span className="truncate text-sm font-bold sm:text-base">{speciesName(sp, lang)}</span>
           {mon.status && <span className="rounded px-1.5 py-0.5 text-[10px] font-bold text-white uppercase" style={{ backgroundColor: STATUS_COLOR[mon.status] ?? "#777" }}>{t(`log.st.${mon.status as "brn"}`)}</span>}
         </p>
         <HpBar hp={mon.hp} maxhp={mon.maxhp} />
         <p className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
           <span className="font-mono tabular-nums">{foe ? `${mon.hp} %` : `${mon.hp} / ${mon.maxhp}`}</span>
-          <span className="flex gap-1">{mon.types.map((x) => <TypeBadgeView key={x} type={x} lang={lang} className="px-1.5 text-[9px]" />)}</span>
+          <span className="hidden gap-1 sm:flex">{mon.types.map((x) => <TypeBadgeView key={x} type={x} lang={lang} className="px-1.5 text-[9px]" />)}</span>
         </p>
         <p className="flex flex-wrap items-center gap-x-2 text-[11px] text-muted-foreground">
-          {mon.item && <span className="inline-flex items-center gap-1"><ItemIcon name={itemName(mon.item, "en")} size={16} />{itemName(mon.item, lang)}</span>}
-          {mon.ability && <span>{abilityName(mon.ability, lang)}</span>}
+          {!foe && mon.item && <span className="hidden items-center gap-1 sm:inline-flex"><ItemIcon name={itemName(mon.item, "en")} size={16} />{itemName(mon.item, lang)}</span>}
+          {mon.ability && <span className="hidden sm:inline">{abilityName(mon.ability, lang)}</span>}
           {boosts.map(([k, v]) => <span key={k} className={cn("font-mono font-semibold", v > 0 ? "text-success" : "text-danger")}>{t(`log.stat.${k as "atk"}`)} {v > 0 ? `+${v}` : v}</span>)}
         </p>
       </div>
@@ -347,10 +522,11 @@ function MonCard({ mon, foe, lang }: { mon: MonView; foe?: boolean; lang: Lang }
   );
 }
 
-function SideRow({ side, foe, lang, preview }: { side: Snapshot["sides"][number]; foe?: boolean; lang: Lang; preview: boolean }) {
+function SideRow({ side, foe, lang, preview, fx }: { side: Snapshot["sides"][number]; foe?: boolean; lang: Lang; preview: boolean; fx: Fx }) {
   const t = useTranslations("PokemonArena");
   const active = side.mons.filter((m) => m.active >= 0).sort((a, b) => a.active - b.active);
   const bench = side.mons.filter((m) => m.active < 0);
+  const id = foe ? "p2" : "p1";
   return (
     <section className="space-y-2" aria-label={foe ? SITE_NAME : t("you")}>
       <div className="flex items-center justify-between gap-2">
@@ -367,7 +543,7 @@ function SideRow({ side, foe, lang, preview }: { side: Snapshot["sides"][number]
           })}
         </span>
       </div>
-      {active.length > 0 && <div className="flex flex-col gap-2 sm:flex-row">{active.map((m) => <MonCard key={m.slot} mon={m} foe={foe} lang={lang} />)}</div>}
+      {active.length > 0 && <div className={cn("grid gap-2", active.length > 1 && "grid-cols-2")}>{active.map((m) => <MonCard key={m.name} mon={m} foe={foe} lang={lang} fx={fx} side={id} />)}</div>}
     </section>
   );
 }
@@ -518,7 +694,8 @@ function Actions({ request, snap, lang, onChoose }: { request: ArenaRequest; sna
               const best = mults.length ? Math.max(...mults) : 1;
               const disabled = !!m.disabled || m.pp === 0;
               return (
-                <button key={m.id} type="button" disabled={disabled} onClick={() => aim(i, m.target)} className="group flex min-w-0 items-center gap-2 rounded-lg border-2 bg-background px-2.5 py-2 text-left sm:gap-3 sm:px-3 transition-colors hover:bg-muted disabled:opacity-40" style={{ borderColor: color }}>
+                <button key={m.id} type="button" disabled={disabled} onClick={() => aim(i, m.target)} aria-describedby={`mv-${m.id}`} className="group relative flex min-w-0 items-center gap-2 rounded-lg border-2 bg-background px-2.5 py-2 text-left transition-colors hover:bg-muted disabled:opacity-40 sm:gap-3 sm:px-3" style={{ borderColor: color }}>
+                  {mv && <MoveTip id={m.id} lang={lang} />}
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-semibold">{moveName(m.id, lang)}</span>
                     <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
@@ -543,6 +720,28 @@ function Actions({ request, snap, lang, onChoose }: { request: ArenaRequest; sna
         </>
       )}
     </section>
+  );
+}
+
+/** The attack's details, shown when the button is hovered or focused: category, power, accuracy, priority, effect. */
+function MoveTip({ id, lang }: { id: string; lang: Lang }) {
+  const t = useTranslations("PokemonArena");
+  const mv = MOVES[id];
+  if (!mv) return null;
+  return (
+    <span id={`mv-${id}`} role="tooltip" className="pointer-events-none absolute bottom-full left-0 z-20 mb-2 hidden w-72 max-w-[80vw] space-y-1.5 rounded-lg border border-border bg-popover p-3 text-xs font-normal text-popover-foreground shadow-xl group-hover:block group-focus-visible:block">
+      <span className="flex items-center gap-2">
+        <TypeBadgeView type={mv.type} lang={lang} />
+        <span className="font-semibold">{t(`cat.${mv.cat}`)}</span>
+        {mv.spread && <span className="text-muted-foreground">{t("spread")}</span>}
+      </span>
+      <span className="grid grid-cols-3 gap-1 font-mono tabular-nums">
+        <span>{t("tipPower")} <b>{mv.bp || "–"}</b></span>
+        <span>{t("tipAcc")} <b>{mv.acc ? `${mv.acc} %` : "–"}</b></span>
+        <span>{t("tipPrio")} <b>{mv.prio > 0 ? `+${mv.prio}` : mv.prio}</b></span>
+      </span>
+      {mv.desc && <span className="block leading-snug text-muted-foreground">{mv.desc}</span>}
+    </span>
   );
 }
 

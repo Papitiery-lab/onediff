@@ -21,6 +21,15 @@ export const TFT_NAV: GameNav = {
         { href: "/tft/videos", label: "videos", desc: "videosDesc" },
       ],
     },
+    {
+      label: "tools",
+      href: "/tft/equipes",
+      icon: "tools",
+      links: [
+        { href: "/tft/equipes", label: "teamBuilder", desc: "tftTeamBuilderDesc" },
+        { href: "/tft/simulateur", label: "tftSimulator", desc: "tftSimulatorDesc" },
+      ],
+    },
     { label: "competition", href: "/tft/esport", icon: "competition" },
   ],
 };

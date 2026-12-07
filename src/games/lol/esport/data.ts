@@ -1,5 +1,7 @@
 import { cacheLife } from "next/cache";
 import { cargo, fileKey, fileUrls, sql, type Row } from "@/games/lol/leaguepedia/cargo";
+import { pandaEnabled } from "@/esport/pandascore/client";
+import { pandaOverview, pandaTournament } from "./panda";
 import { parseMatches, parseTournament, teamsOf, withWinner, type EsMatch, type EsTeam, type EsTournament, type EsTournamentCard } from "./model";
 
 // Pro play from Leaguepedia (CC BY-SA), a few requests refreshed every quarter hour. Null when the wiki doesn't answer.
@@ -39,6 +41,13 @@ export type Overview = {
 /** The big leagues and international events of the last months and the coming ones, with their winners. */
 export async function getOverview(): Promise<Overview | null> {
   "use cache: remote";
+  if (pandaEnabled()) {
+    const p = await pandaOverview();
+    if (p && p.tournaments.length > 0) {
+      cacheLife({ stale: 120, revalidate: 300, expire: 3600 });
+      return p;
+    }
+  }
   try {
     const rows = await cargo({
       tables: "Tournaments",
@@ -92,6 +101,11 @@ export type TournamentData = { tournament: EsTournamentCard; matches: EsMatch[];
 /** One tournament, by its wiki page ("LEC/2026 Season/Summer Season"): every match of it. Null if unreachable, "missing" if unknown. */
 export async function getTournament(page: string): Promise<TournamentData | "missing" | null> {
   "use cache: remote";
+  // Numbers are PandaScore tournaments, anything else is a Leaguepedia page.
+  if (/^\d+$/.test(page)) {
+    cacheLife({ stale: 120, revalidate: 300, expire: 3600 });
+    return pandaTournament(page);
+  }
   try {
     const rows = await cargo({ tables: "Tournaments", fields: TOURNAMENT_FIELDS, where: `OverviewPage=${sql(page)}`, limit: "1" });
     if (rows.length === 0) {

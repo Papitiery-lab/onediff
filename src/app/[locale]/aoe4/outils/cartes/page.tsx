@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { Map as MapIcon } from "lucide-react";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getMapCivStats, getMapStats } from "@/games/aoe4/aoe4world/client";
@@ -87,7 +88,7 @@ async function Maps({ searchParams }: { searchParams: Promise<Search> }) {
                   >
                     <span className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
                       <span className="flex items-center gap-3">
-                        {sheet && MAP_IMAGES[sheet.slug] && (
+                        {sheet && MAP_IMAGES[sheet.slug] ? (
                           // Map icon from the Age of Empires Series Wiki (see map-images.ts).
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
@@ -98,6 +99,14 @@ async function Maps({ searchParams }: { searchParams: Promise<Search> }) {
                             loading="lazy"
                             className={cn("shrink-0 rounded-md object-cover", isOpen ? "size-32 sm:size-40" : "size-14")}
                           />
+                        ) : (
+                          // Same tile for the maps without an illustration, so the list looks the same everywhere.
+                          <span
+                            aria-hidden
+                            className={cn("grid shrink-0 place-items-center rounded-md border border-border bg-info-surface text-info-text", isOpen ? "size-32 sm:size-40" : "size-14")}
+                          >
+                            <MapIcon className={isOpen ? "size-12" : "size-6"} />
+                          </span>
                         )}
                         <span className="font-medium">{m.map}</span>
                       </span>

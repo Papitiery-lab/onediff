@@ -7,7 +7,7 @@ import { LocalCombobox, type ComboOption } from "@/components/common/local-combo
 import { cn } from "@/lib/utils";
 import { num, pct, type Lang } from "@/i18n/format";
 import { calcDamage, maxHp, noBoosts, NO_FIELD, statOf, type Boosts, type Combatant, type Field, type Result, type Terrain, type Weather } from "../calc";
-import { ITEMS, MOVES, moveName, NATURES, SPECIES, speciesById, speciesName, STATS, abilityName, itemName, ABILITIES } from "../dex";
+import { ITEMS, MOVES, moveName, NATURES, SPECIES, speciesById, speciesName, STATS, abilityName, itemName, ABILITIES, descText, typeName, natureName } from "../dex";
 import { emptyPoints, MAX_PER_STAT, MAX_POINTS, spentPoints } from "../showdown";
 import type { Preset } from "../presets";
 import { fetchPreset, useLearnset } from "./hooks";
@@ -41,7 +41,7 @@ function SideEditor({ side, set, label, accent }: { side: Side; set: (patch: Par
   const lang = useLocale() as Lang;
   const sp = speciesById(side.species);
   const learn = useLearnset(side.species);
-  const speciesOptions = useMemo<ComboOption[]>(() => SPECIES.map((s) => ({ value: s.id, label: speciesName(s, lang), detail: s.types.join(" / "), aliases: [s.name, s.fr] })), [lang]);
+  const speciesOptions = useMemo<ComboOption[]>(() => SPECIES.map((s) => ({ value: s.id, label: speciesName(s, lang), detail: s.types.map((x) => typeName(x, lang)).join(" / "), aliases: [s.name, s.fr] })), [lang]);
   const itemOptions = useMemo<ComboOption[]>(() => Object.entries(ITEMS).map(([id, i]) => ({ value: id, label: itemName(id, lang), aliases: [i.name, i.fr] })), [lang]);
   const moveOptions = useMemo<ComboOption[]>(() => learn.filter((m) => MOVES[m]).map((m) => ({ value: m, label: moveName(m, lang), detail: `${MOVES[m].type}${MOVES[m].bp ? ` · ${MOVES[m].bp}` : ""}`, aliases: [MOVES[m].name, MOVES[m].fr] })), [learn, lang]);
   if (!sp) return null;
@@ -76,12 +76,12 @@ function SideEditor({ side, set, label, accent }: { side: Side; set: (patch: Par
           <select value={side.ability} onChange={(e) => set({ ability: e.target.value })} className={cn(inputCls, "w-full")}>
             {sp.abilities.map((a) => <option key={a} value={a}>{abilityName(a, lang)}</option>)}
           </select>
-          <span className="block text-xs text-muted-foreground">{ABILITIES[side.ability]?.desc}</span>
+          <span className="block text-xs text-muted-foreground">{descText(ABILITIES[side.ability], lang)}</span>
         </label>
         <label className="space-y-1 text-sm">
           <span className="font-semibold">{t("nature")}</span>
           <select value={side.nature} onChange={(e) => set({ nature: e.target.value })} className={cn(inputCls, "w-full")}>
-            {Object.entries(NATURES).map(([n, [plus, minus]]) => <option key={n} value={n}>{n}{plus ? ` (+${t(`stat.${plus}`)} −${t(`stat.${minus!}`)})` : ""}</option>)}
+            {Object.entries(NATURES).map(([n, [plus, minus]]) => <option key={n} value={n}>{natureName(n, lang)}{plus ? ` (+${t(`stat.${plus}`)} −${t(`stat.${minus!}`)})` : ""}</option>)}
           </select>
         </label>
         <label className="space-y-1 text-sm">
@@ -100,7 +100,7 @@ function SideEditor({ side, set, label, accent }: { side: Side; set: (patch: Par
           {STATS.map((k) => {
             const c = toCombatant(side)!;
             return (
-              <li key={k} className="grid grid-cols-[3.2rem_1fr_1.6rem_2.4rem] items-center gap-2 text-sm">
+              <li key={k} className="grid grid-cols-[4.2rem_1fr_1.6rem_2.4rem] items-center gap-2 text-sm whitespace-nowrap">
                 <span className="text-muted-foreground">{t(`stat.${k}`)}</span>
                 <input type="range" min={0} max={MAX_PER_STAT} value={side.points[k]} onChange={(e) => setPoints(k, Number(e.target.value))} aria-label={t(`stat.${k}`)} className="accent-[var(--color-brand)]" />
                 <span className="text-right font-mono text-xs tabular-nums">{side.points[k]}</span>

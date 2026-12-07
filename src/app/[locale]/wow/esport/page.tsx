@@ -52,7 +52,7 @@ export default async function Page() {
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">{t("follow")}</h2>
         <div className="grid gap-3 sm:grid-cols-3">
-          <ExtLink href="https://liquipedia.net/wow/Main_Page" title="Liquipedia WoW" hint={t("linkLiquipediaHint")} />
+          <ExtLink href="https://liquipedia.net/worldofwarcraft/Main_Page" title="Liquipedia WoW" hint={t("linkLiquipediaHint")} />
           <ExtLink href="https://worldofwarcraft.blizzard.com/fr-fr/esports" title={t("linkBlizzard")} hint={t("linkBlizzardHint")} />
           <ExtLink href="https://raider.io/mythic-plus-rankings" title="Raider.io" hint={t("linkRankingsHint")} />
         </div>

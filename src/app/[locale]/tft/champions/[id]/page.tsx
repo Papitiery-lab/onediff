@@ -6,7 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { EmptyState } from "@/components/common/empty-state";
 import { num, type Lang } from "@/i18n/format";
 import { getTft } from "@/games/tft/data/ddragon";
-import { TftSources } from "@/games/tft/components/tft-parts";
+import { TftSources, WikiNote } from "@/games/tft/components/tft-parts";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/tft/champions/[id]">) {
   const { id } = await params;
@@ -26,7 +26,7 @@ async function Fiche({ params }: { params: Promise<{ id: string }> }) {
   const detail = data.details[champ.name];
   const unique = data.traits.find((x) => x.id === champ.uniqueTrait);
   const traitNames = detail?.traits ?? (unique ? [unique.name] : []);
-  const iconOf = (name: string) => data.traits.find((x) => x.name === name)?.icon;
+  const traitOf = (name: string) => data.traits.find((x) => x.name === name);
   const same = data.champions.filter((c) => c.cost === champ.cost && c.id !== champ.id).slice(0, 8);
   return (
     <article className="space-y-8">
@@ -52,8 +52,8 @@ async function Fiche({ params }: { params: Promise<{ id: string }> }) {
           <ul className="flex flex-wrap gap-2">
             {traitNames.map((n) => (
               <li key={n}>
-                <Link href={`/tft/traits?q=${encodeURIComponent(n)}`} className="flex items-center gap-2 rounded-xl border border-border bg-card p-2 pr-3 text-sm hover:border-brand/60">
-                  {iconOf(n) && <img src={iconOf(n)} alt="" width={28} height={28} className="size-7" />}
+                <Link href={traitOf(n) ? `/tft/traits/${traitOf(n)!.id}` : `/tft/traits?q=${encodeURIComponent(n)}`} className="flex items-center gap-2 rounded-xl border border-border bg-card p-2 pr-3 text-sm hover:border-brand/60">
+                  {traitOf(n) && <img src={traitOf(n)!.icon} alt="" width={28} height={28} className="size-7" />}
                   {n}
                 </Link>
               </li>
@@ -103,7 +103,8 @@ async function Fiche({ params }: { params: Promise<{ id: string }> }) {
           </ul>
         </section>
       )}
-      <TftSources />
+      {data.detailsSource === "wiki" && lang !== "en" && <WikiNote />}
+      <TftSources wiki={data.detailsSource === "wiki"} />
     </article>
   );
 }

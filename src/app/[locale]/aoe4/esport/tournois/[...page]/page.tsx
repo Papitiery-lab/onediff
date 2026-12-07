@@ -10,6 +10,7 @@ import { Bracket, GroupCard } from "@/esport/components/bracket";
 import { dateRange, dayKey, isLive, matchDate, place, requestTime, roundLabel, stageLabel, tournamentHref, usd } from "@/esport/components/format";
 import { LiveBadge, LpCivFlag, MatchCard, PlayerName, streamUrl, vodUrl } from "@/esport/components/match";
 import { getTranslations } from "next-intl/server";
+import { VoteSlot } from "@/esport/components/vote-slot";
 import { PredictionBlock } from "@/esport/components/prediction-block";
 import { civDraft, civDrafts } from "@/esport/aoe2cm/client";
 import type { Draft } from "@/esport/aoe2cm/draft";
@@ -85,7 +86,7 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
             <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {lastPlayed(t, 3).map((m) => (
                 <li key={m.key}>
-                  <MatchCard m={m} now={now} label={roundLabel(m.label)} href={matchHrefOf(t)(m)} />
+                  <MatchCard m={m} now={now} label={roundLabel(m.label)} href={matchHrefOf(t)(m)} vote={<VoteSlot game="aoe4" tournament={t.page} match={m} now={now} />} />
                 </li>
               ))}
             </ul>
@@ -96,7 +97,7 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
             <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {upcoming.map((m, i) => (
                 <li key={m.key}>
-                  <MatchCard m={m} now={now} label={roundLabel(m.label)} href={matchHrefOf(t)(m)} featured={i === 0} />
+                  <MatchCard m={m} now={now} label={roundLabel(m.label)} href={matchHrefOf(t)(m)} featured={i === 0} vote={<VoteSlot game="aoe4" tournament={t.page} match={m} now={now} />} />
                 </li>
               ))}
             </ul>
@@ -209,7 +210,7 @@ function Matches({ t, now }: { t: TournamentPage; now: number }) {
           <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {lastPlayed(t, 4).map((m) => (
               <li key={m.key}>
-                <MatchCard m={m} now={now} label={roundLabel(m.label)} href={href(m)} />
+                <MatchCard m={m} now={now} label={roundLabel(m.label)} href={href(m)} vote={<VoteSlot game="aoe4" tournament={t.page} match={m} now={now} />} />
               </li>
             ))}
           </ul>
@@ -655,7 +656,7 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
         </p>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-mustard/40 bg-mustard/10 px-3 py-2 text-sm">
           <span>
-            <strong>Pronostics :</strong> ouvre un match à venir dans l&apos;onglet Matchs, choisis le vainqueur et mise des 1Coins avant le début.
+            <strong>Pronostics :</strong> choisis le vainqueur directement sous chaque match à venir et mise des 1Coins avant le début. Les matchs s&apos;ouvrent dès que l&apos;horaire et les deux joueurs sont connus.
           </span>
           <Link href="/pronostics?jeu=aoe4" className="font-medium text-brand-text hover:underline">
             Voir le classement →
