@@ -2410,5 +2410,11 @@
     "proTierList": "Tier list pro",
     "patchTitle": "Patch {patch}",
     "patchCount": "{champions, plural, one {# champion modifié} other {# champions modifiés}} · {items, plural, one {# objet modifié} other {# objets modifiés}}"
+  },
+  "ReleaseNotes": {
+    "title": "Notes de version",
+    "intro": "Toutes les nouveautés de 1DIFF, lot après lot : nouvelles fonctionnalités et améliorations, jeu par jeu.",
+    "link": "Notes de version",
+    "latest": "Dernière mise à jour"
   }
 }
