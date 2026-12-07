@@ -76,13 +76,15 @@ export async function ongoingTournaments(game: PredGame): Promise<string[]> {
   if (isPandaGame(game)) return pandaEnabled() ? [CALENDAR_ID] : [];
   if (game === "aoe4") {
     const d = await aoe4Tournaments();
-    return (d?.ongoing ?? []).slice(0, 3).flatMap((x) => wikiPage(x.url) ?? []);
+    // Running tournaments first, then the ones coming up: their matches open as soon as the two sides are known.
+    return [...(d?.ongoing ?? []).slice(0, 4), ...(d?.upcoming ?? []).slice(0, 4)].flatMap((x) => wikiPage(x.url) ?? []);
   }
   if (game === "sc2") {
     const d = await sc2Tournaments();
-    return (d?.ongoing ?? []).slice(0, 3).map((x) => sc2TournamentSlug(x.url));
+    return [...(d?.ongoing ?? []).slice(0, 4), ...(d?.upcoming ?? []).slice(0, 4)].map((x) => sc2TournamentSlug(x.url));
   }
   const o = await getOverview();
   const today = new Date().toISOString().slice(0, 10);
-  return (o?.tournaments ?? []).filter((t) => t.start <= today && t.end >= today).slice(0, 3).map((t) => tournamentId(t.page));
+  const soon = new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
+  return (o?.tournaments ?? []).filter((t) => t.start <= soon && t.end >= today).slice(0, 5).map((t) => tournamentId(t.page));
 }

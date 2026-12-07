@@ -65,11 +65,13 @@ function matchHref(game: PredGame, tournament: string, key: string) {
 async function Open({ now, games }: { now: number; games: PredGame[] }) {
   const t = await getTranslations("Predictions");
   const open: { game: PredGame; id: string; name: string; m: PredMatch }[] = [];
+  const followed: { game: PredGame; id: string; name: string }[] = [];
   await Promise.all(
     games.map(async (game) => {
       if (isCalendarGame(game)) return;
       const ids = await ongoingTournaments(game).catch(() => []);
       const loaded = await Promise.all(ids.map((id) => loadTournament(game, id).catch(() => null)));
+      for (const tp of loaded) if (tp) followed.push({ game, id: tp.id, name: tp.name });
       for (const tp of loaded) if (tp) for (const m of tp.matches) if (votingState(m, now) === "open") open.push({ game, id: tp.id, name: tp.name, m });
     }),
   );
@@ -92,6 +94,16 @@ async function Open({ now, games }: { now: number; games: PredGame[] }) {
             </li>
           ))}
         </ul>
+      )}
+      {followed.length > 0 && (
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+          <span>{t("followed")}</span>
+          {followed.map((f) => (
+            <Link key={`${f.game}:${f.id}`} href={f.game === "aoe4" ? tournamentHref(f.id) : `/${f.game}/esport/tournois/${f.id}`} className="rounded-md border border-border px-2 py-0.5 hover:border-info">
+              {f.name}
+            </Link>
+          ))}
+        </p>
       )}
     </section>
   );
