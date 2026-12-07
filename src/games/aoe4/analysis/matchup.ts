@@ -1,3 +1,4 @@
+import { digestLabel } from "./digest-labels";
 import { tl, analysisLang } from "@/i18n/analysis-lang";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { computeFacts, type GameFacts } from "./aoe4";
@@ -21,6 +22,7 @@ export const STEP = 20;
 export const FIGHT_GAP = 45;
 
 const isVillager = (key: string) => /^(mounted_)?villager$/.test(key);
+const ol = (o: { label: string }) => digestLabel(o.label, analysisLang());
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n > 1 ? many : one}`;
 
@@ -207,20 +209,20 @@ function readings(
     if (under && myVillsLost >= 8)
       out.push({
         tone: "bad",
-        title: tl(`${mine.opening.label} sous pression : trop risqué`, `${mine.opening.label} under pressure: too risky`),
-        detail: tl(`${what} pendant qu'en face ${p.theirs} unités militaires étaient en vie (${clock(p.at)}), contre ${p.mine} chez toi. Tu as perdu ${plural(myVillsLost, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} avant ${clock(after)}${raids.length ? ` en ${plural(raids.length, tl("raid", "raid"))}` : ""}. Face à ${aggressors.length ? tl(`l'agression de ${names(aggressors)}`, `${names(aggressors)}'s aggression`) : tl("cette armée", "that army")}, il fallait d'abord tenir : lanciers ou archers selon son armée, une tour sur l'or, puis le Château une fois l'attaque repoussée.`, `${what} while on the other side ${p.theirs} military units were alive (${clock(p.at)}), against ${p.mine} on yours. You lost ${plural(myVillsLost, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} before ${clock(after)}${raids.length ? ` en ${plural(raids.length, tl("raid", "raid"))}` : ""}. Facing ${aggressors.length ? tl(`l'agression de ${names(aggressors)}`, `${names(aggressors)}'s aggression`) : tl("cette armée", "that army")}, you first had to hold: spearmen or archers depending on their army, a tower on gold, then Castle Age once the attack was pushed back.`),
+        title: tl(`${ol(mine.opening)} sous pression : trop risqué`, `${ol(mine.opening)} under pressure: too risky`),
+        detail: tl(`${what} pendant qu'en face ${p.theirs} unités militaires étaient en vie (${clock(p.at)}), contre ${p.mine} chez toi. Tu as perdu ${plural(myVillsLost, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} avant ${clock(after)}${raids.length ? ` ${tl("en", "in")} ${plural(raids.length, tl("raid", "raid"))}` : ""}. Face à ${aggressors.length ? tl(`l'agression de ${names(aggressors)}`, `${names(aggressors)}'s aggression`) : tl("cette armée", "that army")}, il fallait d'abord tenir : lanciers ou archers selon son armée, une tour sur l'or, puis le Château une fois l'attaque repoussée.`, `${what} while on the other side ${p.theirs} military units were alive (${clock(p.at)}), against ${p.mine} on yours. You lost ${plural(myVillsLost, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} before ${clock(after)}${raids.length ? ` ${tl("en", "in")} ${plural(raids.length, tl("raid", "raid"))}` : ""}. Facing ${aggressors.length ? tl(`l'agression de ${names(aggressors)}`, `${names(aggressors)}'s aggression`) : tl("cette armée", "that army")}, you first had to hold: spearmen or archers depending on their army, a tower on gold, then Castle Age once the attack was pushed back.`),
       });
     else if (under)
       out.push({
         tone: "good",
-        title: tl(`${mine.opening.label} sous pression : risque payant`, `${mine.opening.label} under pressure: the risk paid off`),
+        title: tl(`${ol(mine.opening)} sous pression : risque payant`, `${ol(mine.opening)} under pressure: the risk paid off`),
         detail: tl(`En face, ${p.theirs} unités militaires à ${clock(p.at)} contre ${p.mine} chez toi, mais tu n'as perdu que ${plural(myVillsLost, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} jusqu'à ${clock(after)}. Ton avance d'âge était méritée.`, `On the other side, ${p.theirs} military units at ${clock(p.at)} against ${p.mine} on yours, but you only lost ${plural(myVillsLost, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} until ${clock(after)}. Your age lead was deserved.`),
       });
     else if (greedy.length === opponents.length)
       out.push({
         tone: "info",
         title: tl("Deux économies face à face", "Two economies face to face"),
-        detail: tl(`${names(greedy)} a aussi joué l'économie (${greedy.map((o) => o.opening.label.toLowerCase()).join(", ")}) : personne n'a puni l'autre en Féodal.`, `${names(greedy)} also played economy (${greedy.map((o) => o.opening.label.toLowerCase()).join(", ")}): nobody punished the other in Feudal Age.`),
+        detail: tl(`${names(greedy)} a aussi joué l'économie (${greedy.map((o) => ol(o.opening).toLowerCase()).join(", ")}) : personne n'a puni l'autre en Féodal.`, `${names(greedy)} also played economy (${greedy.map((o) => ol(o.opening).toLowerCase()).join(", ")}): nobody punished the other in Feudal Age.`),
       });
   }
 
@@ -234,12 +236,12 @@ function readings(
       killed >= 5
         ? {
             tone: "good",
-            title: tl(`${mine.opening.label} rentable`, `${mine.opening.label} paid off`),
+            title: tl(`${ol(mine.opening)} rentable`, `${ol(mine.opening)} paid off`),
             detail: tl(`${plural(killed, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} adverses tués avant ${clock(end)} pour ${plural(lost, tl("unité", "unit"))} perdue${lost > 1 ? "s" : ""}.`, `${plural(killed, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} opposing killed before ${clock(end)} for ${plural(lost, tl("unité", "unit"))} lost.`),
           }
         : {
             tone: "bad",
-            title: tl(`${mine.opening.label} sans dégâts`, `${mine.opening.label} without damage`),
+            title: tl(`${ol(mine.opening)} sans dégâts`, `${ol(mine.opening)} without damage`),
             detail: tl(`Seulement ${plural(killed, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} adverse${killed > 1 ? "s" : ""} tué${killed > 1 ? "s" : ""} avant ${clock(end)}, pour ${plural(lost, tl("unité", "unit"))} perdue${lost > 1 ? "s" : ""}. Une agression doit tuer 4 à 5 villageois pour compenser l'économie qu'elle coûte : sinon, repasser à l'économie plus tôt.`, `Only ${plural(killed, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} opposing killed before ${clock(end)}, for ${plural(lost, tl("unité", "unit"))} lost. An aggression has to kill 4 to 5 villagers to make up for the economy it costs: otherwise, go back to economy sooner.`),
           },
     );
@@ -256,7 +258,7 @@ function readings(
       out.push({
         tone: "risky",
         title: tl(`Fenêtre ouverte chez ${o.name}`, `Open window at ${o.name}`),
-        detail: tl(`${o.name} jouait ${o.opening.label.toLowerCase()} et son équipe n'avait jamais plus de ${theirArmy} unités militaires entre ${clock(lo)} et ${clock(hi)}. Seulement ${plural(hit, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} tué${hit > 1 ? "s" : ""} pendant ce temps : une attaque en Féodal (cavalerie, archers) l'aurait puni.`, `${o.name} played ${o.opening.label.toLowerCase()} and their team never had more than ${theirArmy} military units between ${clock(lo)} and ${clock(hi)}. Only ${plural(hit, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} killed in that time: a Feudal attack (cavalry, archers) would have punished it.`),
+        detail: tl(`${o.name} jouait ${ol(o.opening).toLowerCase()} et son équipe n'avait jamais plus de ${theirArmy} unités militaires entre ${clock(lo)} et ${clock(hi)}. Seulement ${plural(hit, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} tué${hit > 1 ? "s" : ""} pendant ce temps : une attaque en Féodal (cavalerie, archers) l'aurait puni.`, `${o.name} played ${ol(o.opening).toLowerCase()} and their team never had more than ${theirArmy} military units between ${clock(lo)} and ${clock(hi)}. Only ${plural(hit, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} killed in that time: a Feudal attack (cavalry, archers) would have punished it.`),
       });
   }
 

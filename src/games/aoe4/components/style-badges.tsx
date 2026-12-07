@@ -1,3 +1,4 @@
+import { setAnalysisLang } from "@/i18n/analysis-lang";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { stepLabel } from "@/core/gamification/tiers";
 import { loadStyleProgress } from "@/games/aoe4/gamification/load";
@@ -42,10 +43,11 @@ function TieredCard({ b }: { b: TieredStyle }) {
 export async function StyleBadges({ profileIds, own = false }: { profileIds: number[]; own?: boolean }) {
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("Aoe4StyleBadges");
-  const { recent, styles } = await loadStyleProgress(profileIds, own);
+  const { recent, styles } = await loadStyleProgress(profileIds, own, lang);
   if (recent.length === 0 && styles.every((s) => s.count === 0))
     return <p className="text-sm text-muted-foreground">{t("yourNextGamesWillShape")}</p>;
   const main = mainCiv(recent);
+  setAnalysisLang(lang);
   const oneTrick = styleBadges(recent)
     .filter((b) => b.key === "one_trick")
     .map((b) => (main ? { ...b, name: `One Trick ${civLabel(main, lang)}` } : b));

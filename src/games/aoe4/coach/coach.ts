@@ -1,3 +1,4 @@
+import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
 import type { AccountGame } from "@/games/aoe4/aoe4world/accounts";
 import { THRESHOLDS, type GameFacts } from "@/games/aoe4/analysis/aoe4";
 
@@ -57,15 +58,15 @@ type Defect = {
   detail: string;
 };
 
-const DEFECTS: Defect[] = [
+const DEFECTS: Defect[] = lz(() => ([
   {
     key: "villagers",
     measure: (f) => gap(f),
     limit: THRESHOLDS.villagerGap,
     better: "lower",
     unit: "s",
-    title: "Aucune coupure de villageois",
-    detail: `Pas plus de ${THRESHOLDS.villagerGap} s sans lancer de villageois avant le Château.`,
+    title: tl("Aucune coupure de villageois", "No villager production gaps"),
+    detail: tl(`Pas plus de ${THRESHOLDS.villagerGap} s sans lancer de villageois avant le Château.`, `No more than ${THRESHOLDS.villagerGap} s without queuing a villager before Castle Age.`),
   },
   {
     key: "trade",
@@ -73,8 +74,8 @@ const DEFECTS: Defect[] = [
     limit: 1,
     better: "higher",
     unit: "",
-    title: "Gagner tes combats",
-    detail: "Tuer plus d'unités que tu n'en perds : se battre sous tes tours, avec les bonnes unités.",
+    title: tl("Gagner tes combats", "Win your fights"),
+    detail: tl("Tuer plus d'unités que tu n'en perds : se battre sous tes tours, avec les bonnes unités.", "Kill more units than you lose: fight under your towers, with the right units."),
   },
   {
     key: "bank",
@@ -82,8 +83,8 @@ const DEFECTS: Defect[] = [
     limit: THRESHOLDS.bankHigh,
     better: "lower",
     unit: "",
-    title: "Dépenser tes ressources",
-    detail: `Moins de ${THRESHOLDS.bankHigh} ressources qui dorment en moyenne : plus de bâtiments de production, d'unités, de technologies.`,
+    title: tl("Dépenser tes ressources", "Spend your resources"),
+    detail: tl(`Moins de ${THRESHOLDS.bankHigh} ressources qui dorment en moyenne : plus de bâtiments de production, d'unités, de technologies.`, `Fewer than ${THRESHOLDS.bankHigh} idle resources on average: more production buildings, units and technologies.`),
   },
   {
     key: "castle",
@@ -91,8 +92,8 @@ const DEFECTS: Defect[] = [
     limit: THRESHOLDS.castleSlow,
     better: "lower",
     unit: "time",
-    title: `Château avant ${mmss(THRESHOLDS.castleSlow)}`,
-    detail: "Le Château débloque les unités qui décident des parties.",
+    title: tl(`Château avant ${mmss(THRESHOLDS.castleSlow)}`, `Castle Age before ${mmss(THRESHOLDS.castleSlow)}`),
+    detail: tl("Le Château débloque les unités qui décident des parties.", "Castle Age unlocks the units that decide games."),
   },
   {
     key: "feudal",
@@ -100,10 +101,10 @@ const DEFECTS: Defect[] = [
     limit: THRESHOLDS.feudalSlow,
     better: "lower",
     unit: "time",
-    title: `Féodal avant ${mmss(THRESHOLDS.feudalSlow)}`,
-    detail: "Un Féodal tardif laisse l'adversaire prendre la carte.",
+    title: tl(`Féodal avant ${mmss(THRESHOLDS.feudalSlow)}`, `Feudal Age before ${mmss(THRESHOLDS.feudalSlow)}`),
+    detail: tl("Un Féodal tardif laisse l'adversaire prendre la carte.", "A late Feudal Age lets the opponent take the map."),
   },
-];
+]));
 
 const failed = (d: Defect, f: GameFacts) => {
   const v = d.measure(f);
@@ -135,11 +136,11 @@ const scale = (v: number, best: number, worst: number) => clamp(((worst - v) / (
 /** Rough level from the rating, on the ranked ladder bands. */
 export function levelFor(rating: number | null): string | null {
   if (rating === null) return null;
-  if (rating >= 1600) return "Conquérant";
-  if (rating >= 1400) return "Diamant";
-  if (rating >= 1200) return "Platine";
-  if (rating >= 1000) return "Or";
-  if (rating >= 800) return "Argent";
+  if (rating >= 1600) return tl("Conquérant", "Conqueror");
+  if (rating >= 1400) return tl("Diamant", "Diamond");
+  if (rating >= 1200) return tl("Platine", "Platinum");
+  if (rating >= 1000) return tl("Or", "Gold");
+  if (rating >= 800) return tl("Argent", "Silver");
   return "Bronze";
 }
 
@@ -153,19 +154,19 @@ export function axesFrom(facts: GameFacts[]): Axis[] {
   const feudal = facts.map((f) => f.feudalAt).filter((t): t is number => t !== null);
   const f = avg(feudal);
   if (f !== null)
-    out.push({ key: "feudal", label: "Passage en Féodal", value: f, display: mmss(f), score: scale(f, T.feudalFast, T.feudalSlow + 60), games: feudal.length });
+    out.push({ key: "feudal", label: tl("Passage en Féodal", "Reaching Feudal Age"), value: f, display: mmss(f), score: scale(f, T.feudalFast, T.feudalSlow + 60), games: feudal.length });
   const gaps = facts.map(gap).filter((g): g is number => g !== null);
   const g = avg(gaps);
   if (g !== null)
-    out.push({ key: "villagers", label: "Production de villageois", value: g, display: `${Math.round(g)} s de coupure max`, score: scale(g, 20, T.villagerGap * 2), games: gaps.length });
+    out.push({ key: "villagers", label: tl("Production de villageois", "Villager production"), value: g, display: tl(`${Math.round(g)} s de coupure max`, `${Math.round(g)} s max gap`), score: scale(g, 20, T.villagerGap * 2), games: gaps.length });
   const banks = facts.map((x) => x.averageBank).filter((b): b is number => b !== null);
   const b = avg(banks);
   if (b !== null)
-    out.push({ key: "bank", label: "Ressources dépensées", value: b, display: `${Math.round(b)} en réserve (pondérée selon l'âge)`, score: scale(b, T.bankLow - 200, T.bankHigh + 500), games: banks.length });
+    out.push({ key: "bank", label: tl("Ressources dépensées", "Resources spent"), value: b, display: tl(`${Math.round(b)} en réserve (pondérée selon l'âge)`, `${Math.round(b)} banked (weighted by age)`), score: scale(b, T.bankLow - 200, T.bankHigh + 500), games: banks.length });
   const fights = facts.filter((x) => x.kills + x.losses > 0);
   if (fights.length) {
     const ratio = fights.reduce((s, x) => s + x.kills, 0) / Math.max(1, fights.reduce((s, x) => s + x.losses, 0));
-    out.push({ key: "trade", label: "Combats", value: ratio, display: `${ratio.toFixed(2).replace(".", ",")} tué pour 1 perdu`, score: scale(ratio, 1.5, 0.5), games: fights.length });
+    out.push({ key: "trade", label: "Combats", value: ratio, display: tl(`${ratio.toFixed(2).replace(".", ",")} tué pour 1 perdu`, `${ratio.toFixed(2).replace(".", ",")} killed per 1 lost`), score: scale(ratio, 1.5, 0.5), games: fights.length });
   }
   return out;
 }
@@ -238,7 +239,7 @@ export function weeklyGoals(
     goals.push({
       key: d.key,
       title: d.title,
-      detail: `${d.detail} Revenu dans ${r.count} de tes ${r.of} dernières défaites.`,
+      detail: tl(`${d.detail} Revenu dans ${r.count} de tes ${r.of} dernières défaites.`, `${d.detail} Income in ${r.count} of your last ${r.of} defeats.`),
       target: GOAL_GAMES,
       progress: Math.min(n, GOAL_GAMES),
       done: n >= GOAL_GAMES,
@@ -256,25 +257,25 @@ export function weeklyGoals(
       // Aim 15 s faster than the current average, never slower than the "fast" reference.
       const target = Math.max(THRESHOLDS.feudalFast, Math.round((axis.value - 15) / 5) * 5);
       const n = weekFacts.filter((f) => f.feudalAt !== null && f.feudalAt <= target).length;
-      goals.push({ key: "feudal", title: `Féodal avant ${mmss(target)}`, detail: `Objectif : ${GOAL_GAMES} parties cette semaine. Ta moyenne : ${axis.display}.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
+      goals.push({ key: "feudal", title: tl(`Féodal avant ${mmss(target)}`, `Feudal Age before ${mmss(target)}`), detail: tl(`Objectif : ${GOAL_GAMES} parties cette semaine. Ta moyenne : ${axis.display}.`, `Goal: ${GOAL_GAMES} games this week. Your average: ${axis.display}.`), target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
     } else if (axis.key === "villagers") {
       const n = weekFacts.filter((f) => (gap(f) ?? Infinity) <= THRESHOLDS.villagerGap).length;
-      goals.push({ key: "villagers", title: "Aucune coupure de villageois", detail: `Pas plus de ${THRESHOLDS.villagerGap} s sans lancer de villageois avant le Château, dans ${GOAL_GAMES} parties.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
+      goals.push({ key: "villagers", title: tl("Aucune coupure de villageois", "No villager production gaps"), detail: tl(`Pas plus de ${THRESHOLDS.villagerGap} s sans lancer de villageois avant le Château, dans ${GOAL_GAMES} parties.`, `No more than ${THRESHOLDS.villagerGap} s without queuing a villager before Castle Age, in ${GOAL_GAMES} games.`), target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
     } else if (axis.key === "bank") {
       const target = Math.max(THRESHOLDS.bankLow, Math.round((axis.value * 0.8) / 50) * 50);
       const n = weekFacts.filter((f) => f.averageBank !== null && f.averageBank <= target).length;
-      goals.push({ key: "bank", title: `Moins de ${target} ressources en réserve`, detail: `En moyenne sur la partie, dans ${GOAL_GAMES} parties. Aujourd'hui : ${Math.round(axis.value)}.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
+      goals.push({ key: "bank", title: tl(`Moins de ${target} ressources en réserve`, `Fewer than ${target} resources banked`), detail: tl(`En moyenne sur la partie, dans ${GOAL_GAMES} parties. Aujourd'hui : ${Math.round(axis.value)}.`, `On average over the game, in ${GOAL_GAMES} games. Today: ${Math.round(axis.value)}.`), target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
     } else if (axis.key === "trade") {
       const n = weekFacts.filter((f) => f.kills > f.losses).length;
-      goals.push({ key: "trade", title: "Gagner tes combats", detail: `Tue plus d'unités que tu n'en perds. Objectif : ${GOAL_GAMES} parties cette semaine.`, target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
+      goals.push({ key: "trade", title: tl("Gagner tes combats", "Win your fights"), detail: tl(`Tue plus d'unités que tu n'en perds. Objectif : ${GOAL_GAMES} parties cette semaine.`, `Kill more units than you lose. Goal: ${GOAL_GAMES} games this week.`), target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
     }
   }
 
   if (challenge) {
     goals.push({
       key: "civ",
-      title: `${challenge.next} parties en ${challenge.civilization}`,
-      detail: `Défi de civilisation, palier suivant après ${challenge.previous || "le début"}.`,
+      title: tl(`${challenge.next} parties en ${challenge.civilization}`, `${challenge.next} games in ${challenge.civilization}`),
+      detail: tl(`Défi de civilisation, palier suivant après ${challenge.previous || tl("le début", "the start")}.`, `Civilization challenge, next tier after ${challenge.previous || tl("le début", "the start")}.`),
       target: challenge.next,
       progress: Math.min(challenge.games, challenge.next),
       done: challenge.games >= challenge.next,
@@ -282,7 +283,7 @@ export function weeklyGoals(
   }
   const volume = 10;
   if (goals.length < 3)
-    goals.push({ key: "volume", title: `${volume} parties cette semaine`, detail: "La régularité fait progresser plus vite que les grosses sessions.", target: volume, progress: Math.min(week.length, volume), done: week.length >= volume });
+    goals.push({ key: "volume", title: tl(`${volume} parties cette semaine`, `${volume} games this week`), detail: tl("La régularité fait progresser plus vite que les grosses sessions.", "Consistency makes you improve faster than big sessions."), target: volume, progress: Math.min(week.length, volume), done: week.length >= volume });
   return goals.slice(0, 3);
 }
 
@@ -322,9 +323,9 @@ export function coachLine(a: Assessment, s: Streaks, goals: Goal[]): string {
   const best = [...a.axes].sort((x, y) => y.score - x.score)[0];
   const weak = [...a.axes].sort((x, y) => x.score - y.score)[0];
   const done = goals.filter((g) => g.done).length;
-  if (s.currentKind === "win" && s.current >= 3) return `${s.current} victoires d'affilée : garde le même plan de jeu, il marche.`;
-  if (s.currentKind === "loss" && s.current >= 3) return `${s.current} défaites de suite : fais une pause, puis concentre-toi sur un seul objectif, ${weak ? weak.label.toLowerCase() : "ton ouverture"}.`;
-  if (done === goals.length && goals.length) return "Tous tes objectifs de la semaine sont remplis. Bravo, on monte la barre la semaine prochaine.";
-  if (best && weak && best !== weak) return `Ton point fort : ${best.label.toLowerCase()}. Le plus rentable à travailler : ${weak.label.toLowerCase()}.`;
-  return "Joue quelques parties classées : le bilan se précise à chaque partie.";
+  if (s.currentKind === "win" && s.current >= 3) return tl(`${s.current} victoires d'affilée : garde le même plan de jeu, il marche.`, `${s.current} wins in a row: keep the same game plan, it works.`);
+  if (s.currentKind === "loss" && s.current >= 3) return tl(`${s.current} défaites de suite : fais une pause, puis concentre-toi sur un seul objectif, ${weak ? weak.label.toLowerCase() : tl("ton ouverture", "your opening")}.`, `${s.current} losses in a row: take a break, then focus on a single goal, ${weak ? weak.label.toLowerCase() : tl("ton ouverture", "your opening")}.`);
+  if (done === goals.length && goals.length) return tl("Tous tes objectifs de la semaine sont remplis. Bravo, on monte la barre la semaine prochaine.", "All your goals for the week are done. Well played, we raise the bar next week.");
+  if (best && weak && best !== weak) return tl(`Ton point fort : ${best.label.toLowerCase()}. Le plus rentable à travailler : ${weak.label.toLowerCase()}.`, `Your strength: ${best.label.toLowerCase()}. Most worthwhile to work on: ${weak.label.toLowerCase()}.`);
+  return tl("Joue quelques parties classées : le bilan se précise à chaque partie.", "Play a few ranked games: the picture gets sharper with every game.");
 }

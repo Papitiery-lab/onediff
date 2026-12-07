@@ -1,3 +1,4 @@
+import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
 import { cacheLife } from "next/cache";
 import { AOE4WORLD_HEADERS } from "../aoe4world/user-agent";
 import { DATA_CIVS } from "./civs";
@@ -157,14 +158,14 @@ export function availableUnits(units: DataUnit[], age: number, civ?: string): Ma
   return out;
 }
 
-const ARMOR_FR: Record<string, string> = { melee: "au corps à corps", ranged: "à distance" };
+const ARMOR_FR: Record<string, string> = lz(() => ({ melee: tl("au corps à corps", "in melee"), ranged: tl("à distance", "at range") }));
 
 function reasonFor(c: DataVariation, main: { v: DataVariation; hitC: Hit; hitE: Hit }): string {
   const parts: string[] = [];
-  if (main.hitC.bonus > 0) parts.push(`+${main.hitC.bonus} dégâts bonus contre ${main.v.name}`);
+  if (main.hitC.bonus > 0) parts.push(tl(`+${main.hitC.bonus} dégâts bonus contre ${main.v.name}`, `+${main.hitC.bonus} bonus damage against ${main.v.name}`));
   const armor = (c.armor ?? []).find((a) => a.type === main.hitE.weapon)?.value ?? 0;
-  if (armor > 0) parts.push(`armure ${ARMOR_FR[main.hitE.weapon] ?? main.hitE.weapon} ${armor} face à ses attaques`);
-  if (!parts.length) parts.push(`meilleur rapport dégâts, PV et coût face à ${main.v.name}`);
+  if (armor > 0) parts.push(tl(`armure ${ARMOR_FR[main.hitE.weapon] ?? main.hitE.weapon} ${armor} face à ses attaques`, `${ARMOR_FR[main.hitE.weapon] ?? main.hitE.weapon} ${armor} armor against its attacks`));
+  if (!parts.length) parts.push(tl(`meilleur rapport dégâts, PV et coût face à ${main.v.name}`, `best damage, HP and cost ratio against ${main.v.name}`));
   return parts.join(", ");
 }
 

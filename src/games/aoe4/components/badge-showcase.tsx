@@ -1,3 +1,4 @@
+import { setAnalysisLang } from "@/i18n/analysis-lang";
 import { io } from "next/cache";
 import { getLocale, getTranslations } from "next-intl/server";
 import { stepLabel } from "@/core/gamification/tiers";
@@ -25,19 +26,21 @@ import { MasteryBadge } from "./mastery-badge";
  * the highest tiers and the rarest first, with a link down to the whole collection.
  */
 export async function BadgeShowcase({ profileIds, own = false, href = "#badges" }: { profileIds: number[]; own?: boolean; href?: string }) {
+  const locale = await getLocale();
   const [t, tg, th, mastered, style, rhythm, metaLoad, players, habitLoad] = await Promise.all([
     getTranslations("Aoe4MyAccounts"),
     getTranslations("Aoe4Gamification"),
     getTranslations("Aoe4Habits"),
     loadMasteries(profileIds, 2500),
-    loadStyleProgress(profileIds, own),
+    loadStyleProgress(profileIds, own, locale),
     loadStartTimes(profileIds),
     loadMetaGames(profileIds),
     Promise.all(profileIds.map((id) => getPlayer(id).catch(() => null))),
     loadHabitGames(profileIds),
   ]);
   await io();
-  const lang = (await getLocale()) === "en" ? "en" : "fr";
+  const lang = locale === "en" ? "en" : "fr";
+  setAnalysisLang(lang);
 
   const items: ShowcaseItem[] = [];
   for (const m of mastered?.list ?? [])

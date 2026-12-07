@@ -1,3 +1,4 @@
+import { setAnalysisLang } from "@/i18n/analysis-lang";
 import { getTranslations, getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
@@ -125,7 +126,7 @@ function GoalCard({ g, tip }: { g: Goal; tip?: MatchedInsight }) {
               <span>{t("noAnalyzedGameYet")}</span>
             ) : (
               g.results.map((r, i) => (
-                <span key={i} title={r ? "Réussi" : "Raté"} className={`grid size-4 place-items-center rounded-sm text-[10px] font-bold text-white ${r ? "bg-success" : "bg-danger/80"}`}>
+                <span key={i} title={r ? t("ok") : t("missed")} className={`grid size-4 place-items-center rounded-sm text-[10px] font-bold text-white ${r ? "bg-success" : "bg-danger/80"}`}>
                   {r ? "✓" : "✗"}
                 </span>
               ))
@@ -190,6 +191,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
   const losses = history.filter((g) => g.me?.result === "loss").slice(0, BASELINE);
   const facts = await factsFor([...new Map([...week, ...baseline, ...losses].map((g) => [g.game.game_id, g])).values()], 35);
 
+  setAnalysisLang(lang);
   const a = assess(baseline, facts);
   // Level and rating change only mean something on one ladder (Martin, 06/12): the chosen mode,
   // else the ranked ladder (solo or team) played most in these games.
@@ -249,7 +251,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
         label={t("mode")}
         current={mode ?? "all"}
         items={[
-          { value: "all", label: "Tous les modes", href: withParams(PATH, keep, { mode: undefined }) },
+          { value: "all", label: t("allModes"), href: withParams(PATH, keep, { mode: undefined }) },
           ...modes.map((m) => ({ value: m, label: modeLabel(m, lang), href: withParams(PATH, keep, { mode: m }) })),
         ]}
       />
@@ -266,9 +268,9 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
       <section className="grid gap-3 sm:grid-cols-4">
         {[
           {
-            label: ladderName ? `Niveau estimé · ${ladderName}` : "Niveau estimé",
+            label: ladderName ? t("estLevelIn", { ladder: ladderName }) : t("estLevel"),
             value: rated.level ?? "—",
-            hint: rated.rating ? `Ligue de ta cote moyenne (${rated.rating}) sur tes ${rated.games} dernières parties` : "",
+            hint: rated.rating ? t("leagueHint", { rating: rated.rating, games: rated.games }) : "",
           },
           { label: `Victoires sur ${a.games} parties`, value: a.winRate === null ? "—" : `${String(a.winRate).replace(".", ",")} %`, hint: `${a.wins} gagnées` },
           {
@@ -276,7 +278,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
             value: `${rated.ratingChange > 0 ? "+" : ""}${rated.ratingChange}`,
             hint: `points gagnés ou perdus sur tes ${rated.games} dernières parties`,
           },
-          { label: "Civilisation la plus jouée", value: a.topCivs[0] ? civLabel(a.topCivs[0].civilization, lang) : "—", hint: a.topCivs[0] ? `${a.topCivs[0].games} parties` : "" },
+          { label: t("topCiv"), value: a.topCivs[0] ? civLabel(a.topCivs[0].civilization, lang) : "—", hint: a.topCivs[0] ? t("gamesN", { n: a.topCivs[0].games }) : "" },
         ].map((c) => (
           <Card key={c.label} size="sm">
             <CardHeader>
@@ -348,7 +350,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
             <Medal className="size-6 shrink-0 text-brand-text" />
             <div className="min-w-0 flex-1 space-y-1.5">
               <p className="font-medium">
-                {challenge ? `Défi ${civLabel(challenge.civilization, lang)} : ${challenge.games} / ${challenge.next}` : "Aucun défi en cours"}
+                {challenge ? t("challengeLine", { civ: civLabel(challenge.civilization, lang), games: challenge.games, next: challenge.next }) : t("noChallenge")}
               </p>
               {challenge && <Bar value={challenge.games - challenge.previous} max={challenge.next - challenge.previous} />}
             </div>
