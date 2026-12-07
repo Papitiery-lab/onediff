@@ -2597,14 +2597,14 @@
     "soloSources": "Solo queue : parties classées lues par 1DIFF via l’API Riot Games."
   },
   "ProTier": {
-    "mapKind": "Type de carte",
+    "mapsPlayed": "Cartes jouées dans ces tournois (parties)", "noMapOfKind": "Aucune carte de ce type n'a été jouée dans les derniers grands tournois : pas de classement possible.", "mapKind": "Type de carte",
     "kind": {
       "all": "Toutes les cartes",
       "land": "Terrestres",
       "hybrid": "Hybrides",
       "water": "Eau"
     },
-    "fromKind": "D'après {games} parties de ce type de carte dans les derniers grands tournois (les drafts ne disent pas la carte : seuls les jeux comptent) :",
+    "fromKind": "D'après {games} parties de ce type de carte dans les {n} derniers grands tournois (les drafts ne disent pas la carte : seuls les jeux comptent) :",
     "title": "Tier list des pros",
     "metaTitle": "Tier list pro AoE IV (tournois)",
     "source": "Source de la tier list",
@@ -2657,6 +2657,7 @@
     "noVotesYet": "Vote sur un match pour entrer au classement.",
     "nextStep": "Encore {left} points pour le prochain badge",
     "toPredict": "À pronostiquer",
+    "waitingNote": "Pas encore de vote pour {names} : les matchs sont encore « à déterminer ». Chaque match s'ouvre au vote dès que l'horaire et les deux joueurs sont publiés sur Liquipedia, jusqu'au début du match.",
     "noneOpen": "Aucun match ouvert aux votes pour l'instant. Reviens quand les prochains matchs sont annoncés.",
     "leaderboard": "Classement 1DIFF",
     "emptyBoard": "Le classement se remplit dès les premiers résultats.",

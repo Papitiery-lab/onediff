@@ -2597,14 +2597,14 @@
     "soloSources": "Solo queue: ranked games read by 1DIFF through the Riot Games API."
   },
   "ProTier": {
-    "mapKind": "Map type",
+    "mapsPlayed": "Maps played in these tournaments (games)", "noMapOfKind": "No map of this type was played in the latest big tournaments: no ranking possible.", "mapKind": "Map type",
     "kind": {
       "all": "All maps",
       "land": "Land",
       "hybrid": "Hybrid",
       "water": "Water"
     },
-    "fromKind": "From {games} games on this type of map in the latest big tournaments (drafts do not say the map: only the games count):",
+    "fromKind": "From {games} games on this type of map in the latest {n} big tournaments (drafts do not say the map: only the games count):",
     "title": "Pro tier list",
     "metaTitle": "AoE IV pro tier list (tournaments)",
     "source": "Tier list source",
@@ -2657,6 +2657,7 @@
     "noVotesYet": "Vote on a match to join the ranking.",
     "nextStep": "{left} more points to the next badge",
     "toPredict": "Open for predictions",
+    "waitingNote": "No votes yet for {names}: the matches are still \"to be determined\". Each match opens for votes as soon as the time and both players are published on Liquipedia, until the match starts.",
     "noneOpen": "No match is open for votes right now. Come back when the next matches are announced.",
     "leaderboard": "1DIFF ranking",
     "emptyBoard": "The ranking fills up as soon as the first results are in.",

@@ -27,6 +27,13 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Age of Empires IV : tier list des pros et pronostics", "Age of Empires IV: pro tier list and predictions"),
+        items: [
+          b("Tier list des pros : les listes terrestres, hybrides et eau lisent maintenant les 4 derniers grands tournois (au lieu d'un seul) et montrent les cartes jouées avec leur nombre de parties, pour ne plus tomber sur une catégorie vide.", "Pro tier list: the land, hybrid and water lists now read the latest 4 big tournaments (instead of one) and show the maps played with their game counts, so no category stays empty."),
+          b("Pronostics : quand les matchs d'un tournoi sont encore « à déterminer » (comme la Noodle Air Cup), un message explique que le vote s'ouvre match par match dès que l'horaire et les deux joueurs sont publiés.", "Predictions: when a tournament's matches are still \"to be determined\" (like the Noodle Air Cup), a message explains that voting opens match by match once the time and both players are published."),
+        ],
+      },
+      {
         title: b("Version anglaise", "English version"),
         items: [
           b("Encyclopédie, builds, progression, outils, tournois, analyse de partie et fiches joueurs AoE IV, plus patchs et joueurs LoL : tout est maintenant disponible en anglais.", "Encyclopedia, builds, progression, tools, tournaments, game analysis and player pages for AoE IV, plus LoL patches and players: everything is now available in English."),
