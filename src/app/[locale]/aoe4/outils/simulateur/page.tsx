@@ -1,3 +1,4 @@
+import { pick } from "@/i18n/format";
 import { toolName } from "@/games/aoe4/tools/unit-name";
 import { pageTitle } from "@/i18n/page-title";
 import { Link } from "@/i18n/navigation";
@@ -22,7 +23,7 @@ const PATH = "/aoe4/outils/simulateur";
 type Search = Partial<Record<"ca" | "aa" | "ua" | "na" | "fa" | "cb" | "ab" | "ub" | "nb" | "fb", string>>;
 
 const CIVS = Object.keys(DATA_CIVS).sort((a, b) => civLabel(DATA_CIVS[a]).localeCompare(civLabel(DATA_CIVS[b]), "fr"));
-const FORGE = ["Aucune", "Niveau 1", "Niveau 2", "Niveau 3"];
+const FORGE = (lang: string) => [pick(lang, "Aucune", "None"), pick(lang, "Niveau 1", "Level 1"), pick(lang, "Niveau 2", "Level 2"), pick(lang, "Niveau 3", "Level 3")];
 const clampInt = (v: string | undefined, min: number, max: number, dflt: number) => {
   const n = Number.parseInt(v ?? "", 10);
   return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : dflt;
@@ -89,7 +90,7 @@ function SideForm({ s, side, title, accent }: { s: "a" | "b"; side: SideIn; titl
         <label className="block space-y-1 text-sm">
           <span className="text-muted-foreground">{t("blacksmith")}</span>
           <select name={`f${s}`} defaultValue={side.forge} className={field}>
-            {FORGE.map((f, i) => (
+            {FORGE(lang).map((f, i) => (
               <option key={f} value={i}>
                 {f}
               </option>

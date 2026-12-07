@@ -13,9 +13,9 @@ import type { Lang } from "@/i18n/format";
 export const generateMetadata = pageTitle("bestGames");
 
 const minutes = (s: number) => `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, "0")}`;
-const pct = (n: number) => `${n.toFixed(0)} %`;
-const day = (iso: string) =>
-  new Date(iso).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short", timeZone: "Europe/Paris" });
+const pct = (n: number, lang = "fr") => `${n.toFixed(0)}${lang === "en" ? "%" : " %"}`;
+const day = (iso: string, lang: string) =>
+  new Date(iso).toLocaleDateString(lang === "en" ? "en-GB" : "fr-FR", { weekday: "short", day: "numeric", month: "short", timeZone: "Europe/Paris" });
 
 function GameRow({ g, top }: { g: TopGame; top: Set<number> }) {
   const lang = useLocale() as Lang;
@@ -28,7 +28,7 @@ function GameRow({ g, top }: { g: TopGame; top: Set<number> }) {
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-xs text-muted-foreground">
         <span>
           <span className="score mr-2 text-sm text-foreground">{averageRating(g)}</span>
-          {g.map} · {minutes(g.duration)} · {day(g.started_at)}
+          {g.map} · {minutes(g.duration)} · {day(g.started_at, lang)}
         </span>
         <span className="flex gap-3">
           <Link
@@ -110,7 +110,7 @@ async function Content() {
                   {civLabel(c.civilization, lang)}
                 </span>
                 <span className="tabular-nums text-muted-foreground">
-                  {c.picks} · {pct(c.winRate)} {t("winRate")}</span>
+                  {c.picks} · {pct(c.winRate, lang)} {t("winRate")}</span>
               </div>
               <span className="mt-1 block h-1.5 bg-muted" aria-hidden>
                 <span className="block h-full bg-brand" style={{ width: `${Math.min(100, c.share * 3)}%` }} />

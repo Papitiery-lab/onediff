@@ -1,3 +1,4 @@
+import { pick } from "@/i18n/format";
 import { toolName } from "@/games/aoe4/tools/unit-name";
 import { pageTitle } from "@/i18n/page-title";
 import { Suspense } from "react";
@@ -79,7 +80,7 @@ const int = (v: string | string[] | undefined, min: number, max: number, dflt: n
   return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : dflt;
 };
 const field = "h-10 w-full rounded-md border border-border bg-card px-3 text-base sm:text-sm";
-const fmt = (n: number) => Math.round(n).toLocaleString("fr-FR");
+const fmtIn = (lang: string) => (n: number) => Math.round(n).toLocaleString(lang === "en" ? "en-GB" : "fr-FR");
 const dec = (n: number) => (Math.round(n * 10) / 10).toString().replace(".", ",");
 
 function Label({ children }: { children: React.ReactNode }) {
@@ -88,6 +89,7 @@ function Label({ children }: { children: React.ReactNode }) {
 
 async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
   const lang = (await getLocale()) as Lang;
+  const fmt = fmtIn(lang);
   const tr = await getTranslations("Aoe4ProdTool");
   const sp = await searchParams;
   const civ = one(sp.civ) && one(sp.civ)! in DATA_CIVS ? one(sp.civ)! : "fr";
@@ -201,8 +203,8 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
 
       {(shown.includes("oliveoil") || shown.includes("silver")) && (
         <p className="-mt-4 text-sm text-muted-foreground">
-          {shown.includes("oliveoil") && "Huile d'olive : un villageois d'une Olive Grove récolte de l'huile égale à 15 % de la nourriture qu'il ramasse, en plus de cette nourriture. "}
-          {shown.includes("silver") && "Argent : un villageois sur l'or ou la pierre extrait en plus de l'argent égal à 40 % de ce qu'il récolte. "}
+          {shown.includes("oliveoil") && pick(lang, "Huile d'olive : un villageois d'une Olive Grove récolte de l'huile égale à 15 % de la nourriture qu'il ramasse, en plus de cette nourriture. ", "Olive oil: a villager at an Olive Grove gathers oil equal to 15% of the food they collect, on top of that food. ")}
+          {shown.includes("silver") && pick(lang, "Argent : un villageois sur l'or ou la pierre extrait en plus de l'argent égal à 40 % de ce qu'il récolte. ", "Silver: a villager on gold or stone also mines silver equal to 40% of what they gather. ")}
           {tr("theseResourcesAreNotGathered")}</p>
       )}
 
@@ -216,7 +218,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
             </div>
             {lines.map((l, i) => (
               <div key={i} className="grid grid-cols-[1fr_6rem] gap-x-3 gap-y-1">
-                <select name={`u${i + 1}`} defaultValue={l.unit?.baseId ?? ""} aria-label={`Unité ${i + 1}`} className={field}>
+                <select name={`u${i + 1}`} defaultValue={l.unit?.baseId ?? ""} aria-label={`${pick(lang, "Unité", "Unit")} ${i + 1}`} className={field}>
                   <option value="">–</option>
                   {units.map((u) => (
                     <option key={u.baseId} value={u.baseId}>
@@ -231,7 +233,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
                   max={30}
                   defaultValue={l.unit ? l.buildings : ""}
                   placeholder="1"
-                  aria-label={`Bâtiments qui produisent l'unité ${i + 1}`}
+                  aria-label={`${pick(lang, "Bâtiments qui produisent l'unité", "Buildings producing unit")} ${i + 1}`}
                   className={field}
                 />
                 {l.unit && l.unit.costs.time > 0 && (

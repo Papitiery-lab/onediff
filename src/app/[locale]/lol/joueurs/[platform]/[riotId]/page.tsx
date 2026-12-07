@@ -1,3 +1,4 @@
+import { pick } from "@/i18n/format";
 import { Link } from "@/i18n/navigation";
 import { seoMetadata } from "@/core/site/seo";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -171,7 +172,7 @@ async function Profile({ params }: { params: Promise<{ platform: string; riotId:
                 {s.champions.slice(0, 5).map((c) => {
                   const ch = champById.get(c.champion);
                   return (
-                    <li key={c.champion} title={`${ch?.name ?? c.champion} : ${c.wins} V sur ${c.games}`}>
+                    <li key={c.champion} title={`${ch?.name ?? c.champion}: ${c.wins} ${pick(lang, "V sur", "W of")} ${c.games}`}>
                       {ch && (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={ch.icon} alt={ch.name} width={28} height={28} className="size-7" />

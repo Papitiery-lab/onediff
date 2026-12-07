@@ -1,3 +1,4 @@
+import { pick } from "@/i18n/format";
 import { ScrollRow } from "@/components/common/scroll-row";
 import { Link } from "@/i18n/navigation";
 import { io } from "next/cache";
@@ -27,10 +28,10 @@ type Params = { page: string[] };
 type Search = { vue?: string; match?: string; tri?: string };
 
 const VIEWS = [
-  { id: "apercu", label: "Aperçu" },
-  { id: "matchs", label: "Matchs" },
-  { id: "parties", label: "Parties" },
-  { id: "stats", label: "Statistiques" },
+  { id: "apercu", label: "Aperçu", en: "Overview" },
+  { id: "matchs", label: "Matchs", en: "Matches" },
+  { id: "parties", label: "Parties", en: "Games" },
+  { id: "stats", label: "Statistiques", en: "Stats" },
 ] as const;
 type View = (typeof VIEWS)[number]["id"];
 
@@ -38,7 +39,7 @@ const pageOf = (segments: string[]) => segments.map(decodeURIComponent).join("/"
 
 export async function generateMetadata({ params }: { params: Promise<Params> }) {
   const page = pageOf((await params).page);
-  return { title: `${page.split("/")[0].replace(/_/g, " ")} · E-sport` };
+  return { title: `${page.split("/")[0].replace(/_/g, " ")} · Esports` };
 }
 
 const allMatches = (t: TournamentPage) => t.stages.flatMap((s) => s.groups.flatMap((g) => g.matches));
@@ -50,8 +51,8 @@ const lastPlayed = (t: TournamentPage, n: number) =>
     .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))
     .slice(0, n);
 
-const TYPES: Record<string, string> = { Online: "En ligne", Offline: "Sur place (LAN)", Hybrid: "Hybride" };
-const LOCATIONS: Record<string, string> = { World: "Monde", Europe: "Europe", "North America": "Amérique du Nord", Asia: "Asie", China: "Chine" };
+const TYPES = (lang: string): Record<string, string> => ({ Online: pick(lang, "En ligne", "Online"), Offline: pick(lang, "Sur place (LAN)", "On site (LAN)"), Hybrid: pick(lang, "Hybride", "Hybrid") });
+const LOCATIONS = (lang: string): Record<string, string> => ({ World: pick(lang, "Monde", "World"), Europe: "Europe", "North America": pick(lang, "Amérique du Nord", "North America"), Asia: pick(lang, "Asie", "Asia"), China: pick(lang, "Chine", "China") });
 
 function Section({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) {
   return (
@@ -72,14 +73,14 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
     .slice(0, 6);
   const info: [string, React.ReactNode][] = (
     [
-      ["Organisateur", t.organizer],
+      [pick(lang, "Organisateur", "Organizer"), t.organizer],
       ["Format", t.format],
-      ["Type", t.type && (TYPES[t.type] ?? t.type)],
-      ["Lieu", t.location && (LOCATIONS[t.location] ?? t.location)],
+      ["Type", t.type && (TYPES(lang)[t.type] ?? t.type)],
+      [pick(lang, "Lieu", "Location"), t.location && (LOCATIONS(lang)[t.location] ?? t.location)],
       ["Dates", dateRange(t.start, t.end, lang)],
-      ["Version du jeu", t.version],
-      ["Cagnotte", usd(t.prizeUsd, lang)],
-      ["Joueurs", t.participants.length || null],
+      [pick(lang, "Version du jeu", "Game version"), t.version],
+      [pick(lang, "Cagnotte", "Prize pool"), usd(t.prizeUsd, lang)],
+      [pick(lang, "Joueurs", "Players"), t.participants.length || null],
     ] as [string, React.ReactNode][]
   ).filter(([, v]) => v);
 
@@ -110,7 +111,7 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
         )}
 
         {t.participants.length > 0 && (
-          <Section title={`Participants (${t.participants.length})`}>
+          <Section title={`${pick(lang, "Participants", "Participants")} (${t.participants.length})`}>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3 xl:grid-cols-4">
               {t.participants.map((p) => (
                 <li key={p} className="flex min-w-0 border-b border-foreground/10 py-1.5 text-sm">
@@ -288,7 +289,7 @@ async function Games({ t }: { t: TournamentPage }) {
   return (
     <div className="space-y-8">
       {[...days].map(([day, list]) => (
-        <Section key={day} title={day ? new Date(`${day}T12:00:00Z`).toLocaleDateString(intlLocale(lang), { weekday: "long", day: "numeric", month: "long" }) : "Sans date"}>
+        <Section key={day} title={day ? new Date(`${day}T12:00:00Z`).toLocaleDateString(intlLocale(lang), { weekday: "long", day: "numeric", month: "long" }) : pick(lang, "Sans date", "No date")}>
           <ul className="grid gap-3 lg:grid-cols-2">
             {list.map((m) => (
               <li key={m.key}>
@@ -309,7 +310,7 @@ async function Games({ t }: { t: TournamentPage }) {
                           <li key={i} className="grid grid-cols-[1.5rem_minmax(0,1fr)_auto_auto_auto] items-center gap-2 py-1.5">
                             <span className="text-xs text-muted-foreground tabular-nums">{i + 1}</span>
                             <span className="flex min-w-0 items-center gap-1.5">
-                              <span className="truncate">{g.map ?? "Carte inconnue"}</span>
+                              <span className="truncate">{g.map ?? pick(lang, "Carte inconnue", "Unknown map")}</span>
                               {vodUrl(g.vod) && (
                                 <a href={vodUrl(g.vod)!} className="shrink-0 text-xs text-brand-text hover:underline" aria-label={tr("replayGame", { n: i + 1 })}>
                                   ▶
@@ -399,7 +400,7 @@ async function MatchDetail({ t, m, now }: { t: TournamentPage; m: Match; now: nu
                 <div key={i} className="grid grid-cols-[2rem_minmax(0,1fr)] items-center gap-3 py-3 text-sm sm:grid-cols-[2rem_10rem_minmax(0,1fr)]">
                   <span className="font-pixel text-xs text-muted-foreground tabular-nums">{i + 1}</span>
                   <span className="flex min-w-0 items-center gap-1.5">
-                    <span className="truncate font-medium">{g.map ?? "Carte inconnue"}</span>
+                    <span className="truncate font-medium">{g.map ?? pick(lang, "Carte inconnue", "Unknown map")}</span>
                     {vodUrl(g.vod) && (
                       <a href={vodUrl(g.vod)!} className="shrink-0 text-xs text-brand-text hover:underline" aria-label={tr("replayGame", { n: i + 1 })}>
                         ▶
@@ -533,7 +534,7 @@ async function Stats({ t, sort, base }: { t: TournamentPage; sort: Sort; base: s
   const code = (slug: string) => Object.keys(LP_CIVS).find((k) => LP_CIVS[k] === slug) ?? null;
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-      <Section title={`Civilisations (${games.length} parties)`}>
+      <Section title={`${pick(lang, "Civilisations", "Civilizations")} (${games.length} ${pick(lang, "parties", "games")})`}>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[30rem] text-sm">
             <thead className="text-left text-xs text-muted-foreground">
@@ -666,7 +667,7 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
           {live && <LiveBadge />}
         </div>
         <p className="text-sm text-muted-foreground">
-          {[dateRange(t.start, t.end, lang), usd(t.prizeUsd, lang), t.organizer && `par ${t.organizer}`].filter(Boolean).join(" · ")}
+          {[dateRange(t.start, t.end, lang), usd(t.prizeUsd, lang), t.organizer && `${pick(lang, "par", "by")} ${t.organizer}`].filter(Boolean).join(" · ")}
         </p>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-mustard/40 bg-mustard/10 px-3 py-2 text-sm">
           <span>
@@ -704,7 +705,7 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
               view === v.id ? "border-info text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
             )}
           >
-            {v.label}
+            {pick(lang, v.label, v.en)}
           </Link>
         ))}
       </ScrollRow>

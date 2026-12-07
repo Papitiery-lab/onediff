@@ -1,7 +1,8 @@
+import { useLocale } from "next-intl";
 import type { PlayerSplit } from "@/games/aoe4/analysis/player-split";
 import { cn } from "@/lib/utils";
 
-const nf = new Intl.NumberFormat("fr-FR");
+const nfIn = (lang: string) => new Intl.NumberFormat(lang === "en" ? "en-GB" : "fr-FR");
 const PARTS = [
   { key: "army", color: "#e5392f" },
   { key: "eco", color: "#3fc24a" },
@@ -28,6 +29,7 @@ export type PlayerSplitLabels = {
  * then the fights taken alone (units killed and lost, value killed against value lost).
  */
 export function PlayerSplitView({ rows, viewer, labels }: { rows: PlayerSplit[]; viewer: number; labels: PlayerSplitLabels }) {
+  const nf = nfIn(useLocale());
   const myTeam = rows.find((r) => r.profileId === viewer)?.team;
   const sorted = [...rows].sort((a, b) => Number(b.team === myTeam) - Number(a.team === myTeam) || a.team - b.team);
   return (

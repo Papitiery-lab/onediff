@@ -49,7 +49,7 @@ const STRATEGIES: Record<string, string> = {
 };
 export const strategyLabel = (s?: string) => (s ? (STRATEGIES[s] ?? s) : undefined);
 
-const MAPS: Record<string, string> = { Land: "Terre", Water: "Eau", Hybrid: "Hybride" };
-export const mapLabel = (m?: string) => (m ? (MAPS[m] ?? m) : undefined);
+const MAPS: Record<string, [string, string]> = { Land: ["Terre", "Land"], Water: ["Eau", "Water"], Hybrid: ["Hybride", "Hybrid"] };
+export const mapLabel = (m?: string, lang: "fr" | "en" = "fr") => (m ? (MAPS[m]?.[lang === "en" ? 1 : 0] ?? m) : undefined);
 
 export const AGES = ["", "Âge sombre", "Âge féodal", "Âge des châteaux", "Âge impérial"] as const;

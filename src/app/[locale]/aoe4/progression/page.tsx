@@ -1,6 +1,8 @@
+import { pick } from "@/i18n/format";
 import { pageTitle } from "@/i18n/page-title";
 import { setAnalysisLang } from "@/i18n/analysis-lang";
 import { getTranslations, getLocale } from "next-intl/server";
+import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { io } from "next/cache";
@@ -109,13 +111,14 @@ function GoalCurve({ curve }: { curve: NonNullable<Goal["curve"]> }) {
 
 function GoalCard({ g, tip }: { g: Goal; tip?: MatchedInsight }) {
   const t = useTranslations("Aoe4Progress");
+  const lang = useLocale();
   return (
     <Card size="sm" className={g.done ? "border-success/60" : ""}>
       <CardContent className="space-y-2">
         <div className="flex items-start justify-between gap-3">
           <p className="font-medium">{g.title}</p>
           <span className={`shrink-0 text-right text-xs tabular-nums ${g.done ? "text-success" : "text-muted-foreground"}`}>
-            {g.done ? "Objectif atteint" : `${g.progress} réussite${g.progress > 1 ? "s" : ""} sur ${g.target}`}
+            {g.done ? pick(lang, "Objectif atteint", "Goal reached") : pick(lang, `${g.progress} réussite${g.progress > 1 ? "s" : ""} sur ${g.target}`, `${g.progress} of ${g.target} done`)}
           </span>
         </div>
         <Bar value={g.progress} max={g.target} tone={g.done ? "bg-success" : "bg-brand"} />
@@ -273,11 +276,11 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
             value: rated.level ?? "—",
             hint: rated.rating ? t("leagueHint", { rating: rated.rating, games: rated.games }) : "",
           },
-          { label: `Victoires sur ${a.games} parties`, value: a.winRate === null ? "—" : `${String(a.winRate).replace(".", ",")} %`, hint: `${a.wins} gagnées` },
+          { label: pick(lang, `Victoires sur ${a.games} parties`, `Wins over ${a.games} games`), value: a.winRate === null ? "—" : lang === "en" ? `${a.winRate}%` : `${String(a.winRate).replace(".", ",")} %`, hint: pick(lang, `${a.wins} gagnées`, `${a.wins} won`) },
           {
-            label: ladderName ? `Évolution de la cote · ${ladderName}` : "Évolution de la cote",
+            label: ladderName ? `${pick(lang, "Évolution de la cote", "Rating change")} · ${ladderName}` : pick(lang, "Évolution de la cote", "Rating change"),
             value: `${rated.ratingChange > 0 ? "+" : ""}${rated.ratingChange}`,
-            hint: `points gagnés ou perdus sur tes ${rated.games} dernières parties`,
+            hint: pick(lang, `points gagnés ou perdus sur tes ${rated.games} dernières parties`, `points won or lost over your last ${rated.games} games`),
           },
           { label: t("topCiv"), value: a.topCivs[0] ? civLabel(a.topCivs[0].civilization, lang) : "—", hint: a.topCivs[0] ? t("gamesN", { n: a.topCivs[0].games }) : "" },
         ].map((c) => (
@@ -331,7 +334,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
             <Flame className={`size-6 shrink-0 ${s.currentKind === "win" ? "text-brand-text" : "text-muted-foreground"}`} />
             <div>
               <p className="font-medium">
-                {s.currentKind === "win" ? `${s.current} victoire${s.current > 1 ? "s" : ""} d'affilée` : s.currentKind === "loss" ? `${s.current} défaite${s.current > 1 ? "s" : ""} de suite` : "Pas encore de série"}
+                {s.currentKind === "win" ? pick(lang, `${s.current} victoire${s.current > 1 ? "s" : ""} d'affilée`, `${s.current} win${s.current > 1 ? "s" : ""} in a row`) : s.currentKind === "loss" ? pick(lang, `${s.current} défaite${s.current > 1 ? "s" : ""} de suite`, `${s.current} loss${s.current > 1 ? "es" : ""} in a row`) : pick(lang, "Pas encore de série", "No streak yet")}
               </p>
               <p className="text-sm text-muted-foreground">{t("currentStreak")}</p>
             </div>
