@@ -27,6 +27,15 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Pronostics : miser librement", "Predictions: bet any amount"),
+        items: [
+          b("Mise libre : tape le montant de 1Coins que tu veux, en plus des montants rapides.", "Free stake: type any amount of 1Coins you like, on top of the quick amounts."),
+          b("Tu votes et tu mises directement dans la liste « À pronostiquer », sans ouvrir le match.", "Vote and bet right in the \"To predict\" list, without opening the match."),
+          b("LoL : le pari ne renvoie plus d'erreur (l'adresse PandaScore du tournoi était mauvaise).", "LoL: betting no longer errors out (the PandaScore tournament address was wrong)."),
+          b("Quand les calendriers ne répondent pas, la page l'explique au lieu de rester vide.", "When the calendars don't answer, the page says so instead of staying empty."),
+        ],
+      },
+      {
         title: b("Age of Empires IV : tier list des pros et pronostics", "Age of Empires IV: pro tier list and predictions"),
         items: [
           b("Tier list des pros : les listes terrestres, hybrides et eau lisent maintenant les 4 derniers grands tournois (au lieu d'un seul) et montrent les cartes jouées avec leur nombre de parties, pour ne plus tomber sur une catégorie vide.", "Pro tier list: the land, hybrid and water lists now read the latest 4 big tournaments (instead of one) and show the maps played with their game counts, so no category stays empty."),
