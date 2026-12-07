@@ -114,6 +114,9 @@
       "ajout:discord": "Discord added: it now opens this account.",
       "ajout:email": "Email added: it now opens this account.",
       "ajout:favori": "Player added to your favorites.",
+      "ajout:battlenet": "Battle.net linked: your BattleTag is now verified.",
+      "erreur:battlenet": "Battle.net did not confirm the sign-in. Try again.",
+      "erreur:connexion-requise": "Sign in to your 1DIFF account first, then link Battle.net.",
       "ajout:email-envoye": "Link sent. Open the email on this device: the link works for 15 minutes, once.",
       "erreur:deja-relie": "This account is already linked to another 1DIFF account. Sign out, then sign in with it.",
       "erreur:derniere-methode": "Keep at least one way to sign in.",
@@ -130,6 +133,7 @@
     "platforms": "Platforms",
     "platformSoon": "Soon",
     "platformLinked": "Linked",
+    "unlink": "Unlink",
     "platformLink": "Link",
     "platformManual": "Add my profile"
   },

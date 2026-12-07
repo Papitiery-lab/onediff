@@ -10,6 +10,7 @@ import {
   deleteSession,
   normalizeEmail,
   removeGameAccount,
+  removePlatformAccount,
   saveGameAccount,
   unlinkIdentity,
   type Provider,
@@ -94,5 +95,13 @@ export async function signOut() {
     redirect("/compte");
   }
   await writeSession({ steam: [], manual: [] });
+  redirect("/compte");
+}
+
+/** Unlinks a Battle.net account (BattleTag) from the 1DIFF account. */
+export async function unlinkBattlenet(form: FormData) {
+  const c = await currentUser();
+  const id = String(form.get("externalId") ?? "");
+  if (c && id) await removePlatformAccount(c.db, c.user.id, "battlenet", id);
   redirect("/compte");
 }
