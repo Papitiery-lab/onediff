@@ -6,8 +6,8 @@ import { PageSources } from "@/components/common/page-sources";
 import { Card, CardContent } from "@/components/ui/card";
 import { currentUser } from "@/core/account/current";
 import { hasDatabase, type Db } from "@/core/db";
-import { predictionBadge, votingState } from "@/core/predictions/scoring";
-import { leaderboard, pendingTournaments, settleTournament, standingOf, userPredictions } from "@/core/predictions/store";
+import { COIN, predictionBadge, votingState } from "@/core/predictions/scoring";
+import { leaderboard, pendingTournaments, settleTournament, standingOf, userPredictions, wallet, type Ranking } from "@/core/predictions/store";
 import { matchDate, requestTime, tournamentHref } from "@/esport/components/format";
 import { aoe4Tournament, aoe4Tournaments } from "@/esport/liquipedia/client";
 import { wikiPage } from "@/esport/liquipedia/player";
@@ -80,7 +80,8 @@ async function Open({ now }: { now: number }) {
   );
 }
 
-async function Content() {
+async function Content({ search }: { search: Promise<{ tri?: string }> }) {
+  const by: Ranking = (await search).tri === "coins" ? "coins" : "points";
   const [t, locale] = await Promise.all([getTranslations("Predictions"), getLocale()]);
   const lang = locale === "en" ? "en" : "fr";
   await io();
@@ -102,7 +103,12 @@ async function Content() {
     );
 
   await settleAll(c.db);
-  const [board, me, mine] = await Promise.all([leaderboard(c.db, null, 30), standingOf(c.db, c.user.id, null), userPredictions(c.db, c.user.id, "aoe4", 20)]);
+  const [board, me, mine, w] = await Promise.all([
+    leaderboard(c.db, null, 30, by),
+    standingOf(c.db, c.user.id, null, by),
+    userPredictions(c.db, c.user.id, "aoe4", 20),
+    wallet(c.db, c.user.id),
+  ]);
   return (
     <>
       <Card size="sm" className="featured-gold">
@@ -111,9 +117,14 @@ async function Content() {
             <p className="text-xs text-muted-foreground">{t("yourPoints")}</p>
             <p className="font-pixel text-3xl tabular-nums">{me?.points ?? 0}</p>
           </div>
+          <div>
+            <p className="text-xs text-muted-foreground">{COIN}</p>
+            <p className="font-pixel text-3xl text-mustard tabular-nums">{w.balance}</p>
+          </div>
           <Badge points={me?.points ?? 0} locale={lang} />
           <p className="text-sm text-muted-foreground">
             {me ? t("record", { rank: me.rank, won: me.won, total: me.won + me.lost }) : t("noVotesYet")}
+            {w.pending > 0 && <span className="block">{t("inPlay", { n: w.pending })}</span>}
           </p>
           {(() => {
             const b = predictionBadge(me?.points ?? 0, lang);
@@ -128,7 +139,22 @@ async function Content() {
 
       <div className="grid gap-8 lg:grid-cols-2">
         <section className="space-y-2">
-          <h2 className="text-lg font-semibold">{t("leaderboard")}</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-lg font-semibold">{t("leaderboard")}</h2>
+            <nav aria-label={t("leaderboard")} className="flex gap-1.5 text-xs">
+              {(["points", "coins"] as const).map((r) => (
+                <Link
+                  key={r}
+                  href={r === "points" ? "/aoe4/esport/pronostics" : "/aoe4/esport/pronostics?tri=coins"}
+                  scroll={false}
+                  aria-current={by === r ? "true" : undefined}
+                  className={cn("rounded-md border px-2.5 py-1", by === r ? "border-info bg-info/15" : "border-border text-muted-foreground hover:text-foreground")}
+                >
+                  {r === "points" ? t("byPoints") : COIN}
+                </Link>
+              ))}
+            </nav>
+          </div>
           {board.length === 0 ? (
             <p className="text-sm text-muted-foreground">{t("emptyBoard")}</p>
           ) : (
@@ -138,7 +164,7 @@ async function Content() {
                   <span className="w-6 text-muted-foreground tabular-nums">{i + 1}</span>
                   <span className="min-w-0 flex-1 truncate">{s.name}</span>
                   <Badge points={s.points} locale={lang} />
-                  <span className="w-14 text-right tabular-nums">{s.points}</span>
+                  <span className="w-16 text-right tabular-nums">{by === "coins" ? s.coins : s.points}</span>
                 </li>
               ))}
             </ol>
@@ -156,7 +182,7 @@ async function Content() {
                     <span className="font-medium">{p.pickName}</span> <span className="text-muted-foreground">({p.sides[0]} vs {p.sides[1]})</span>
                   </Link>
                   <span className={cn("shrink-0 text-xs", p.status === "won" ? "text-success" : "text-muted-foreground")}>
-                    {p.status === "won" ? `+${p.points}` : t(p.status)}
+                    {p.status === "won" ? `+${p.points}${p.stake > 0 ? ` · +${p.payout - p.stake} ${COIN}` : ""}` : p.status === "lost" && p.stake > 0 ? `${t("lost")} · -${p.stake} ${COIN}` : t(p.status)}
                   </span>
                 </li>
               ))}
@@ -168,7 +194,7 @@ async function Content() {
   );
 }
 
-export default async function PredictionsPage() {
+export default async function PredictionsPage({ searchParams }: { searchParams: Promise<{ tri?: string }> }) {
   const t = await getTranslations("Predictions");
   return (
     <div className="space-y-8">
@@ -177,7 +203,7 @@ export default async function PredictionsPage() {
         <p className="text-sm text-muted-foreground">{t("rules")}</p>
       </div>
       <Suspense fallback={<p className="text-sm text-muted-foreground">{t("loading")}</p>}>
-        <Content />
+        <Content search={searchParams} />
       </Suspense>
       <PageSources summary={<a className="underline underline-offset-2" href="https://liquipedia.net/ageofempires">Liquipedia</a>}>{t("source")}</PageSources>
     </div>
