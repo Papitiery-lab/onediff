@@ -2,7 +2,10 @@ import { io } from "next/cache";
 import { currentUser } from "@/core/account/current";
 import { syncBadges } from "@/core/gamification/store";
 import { getPlayer } from "@/games/aoe4/aoe4world/client";
-import { loadMasteries, loadMetaGames, loadStartTimes, loadStyleProgress } from "@/games/aoe4/gamification/load";
+import { loadHabitGames, loadMasteries, loadMetaGames, loadStartTimes, loadStyleProgress } from "@/games/aoe4/gamification/load";
+import { HABITS } from "@/games/aoe4/gamification/habits";
+import { readHabits } from "@/core/gamification/habits";
+import { leagueSteps } from "@/games/aoe4/gamification/leagues";
 import { metaBadges } from "@/games/aoe4/gamification/meta";
 import { bestLeagueStreak, PILLAR_SEASONS, pillarBadge, progressBadge, type WeekProgress } from "@/games/aoe4/gamification/moment";
 import { rhythmBadges } from "@/games/aoe4/gamification/rhythm";
@@ -29,12 +32,13 @@ function changeDetail(badge: string): string {
 export async function BadgeSync({ profileIds, week, weekId }: { profileIds: number[]; week: WeekProgress; weekId: string }) {
   const me = await currentUser();
   if (!me || profileIds.length === 0) return null;
-  const [mastered, style, rhythm, players, metaLoad] = await Promise.all([
+  const [mastered, style, rhythm, players, metaLoad, habitLoad] = await Promise.all([
     loadMasteries(profileIds),
     loadStyleProgress(profileIds, true),
     loadStartTimes(profileIds),
     Promise.all(profileIds.map((id) => getPlayer(id).catch(() => null))),
     loadMetaGames(profileIds),
+    loadHabitGames(profileIds),
   ]);
   await io();
   // Only what loaded in full is saved: a slow aoe4world must never take a badge away.
@@ -46,6 +50,9 @@ export async function BadgeSync({ profileIds, week, weekId }: { profileIds: numb
     masteries: mastered?.list ?? [],
     styles: styleBadges(styleGames).filter(() => style.complete),
     tiered: style.complete ? style.styles : [],
+    // Leagues and habit levels only go up (see the store), so what loaded is always safe to save.
+    leagues: leagueSteps(players),
+    habits: readHabits(HABITS, habitLoad.games),
     mainCiv: mainCiv(styleGames),
     meta: metaLoad.complete ? metaBadges(metaLoad.games, metaLoad.meta) : [],
     rhythm: rhythm.complete ? rhythmBadges(rhythm.times, new Date()) : [],

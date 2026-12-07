@@ -60,6 +60,21 @@ export async function GamificationHelp() {
           </p>
         </div>
         <div className="space-y-2">
+          <p className="font-medium text-foreground">Ligues</p>
+          <p>
+            Chaque nouvelle ligue atteinte en classé solo ou en équipe, et chaque nouvelle division, te rapporte des 1Coins une
+            seule fois. Si tu redescends, tu ne perds rien, et remonter ne repaie pas ce qui l&apos;a déjà été.
+          </p>
+        </div>
+        <div className="space-y-2">
+          <p className="font-medium text-foreground">Habitudes de jeu</p>
+          <p>
+            Production sans trous, villageois à l&apos;heure à 10:00, villageois protégés, pression sur l&apos;adversaire et départ
+            rapide se lisent dans le résumé de tes 10 dernières parties analysées. Chaque habitude a ses paliers, de Bronze à
+            Conquérant, et une courbe pour voir si tu progresses. Un palier atteint reste à toi.
+          </p>
+        </div>
+        <div className="space-y-2">
           <p className="font-medium text-foreground">{t("helpMetaTitle")}</p>
           <p>{t("helpMeta")}</p>
         </div>

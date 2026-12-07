@@ -309,8 +309,8 @@
     "proPlayersDesc": "Le classement des pros",
     "sc2EncyclopediaDesc": "Unités et bâtiments des 3 races",
     "sc2LeaderboardsDesc": "Le top Grand Maître par région",
-    "overview": "Vue d'ensemble",
-    "overviewDesc": "Rang, vitrine, objectifs",
+    "overview": "Progression",
+    "overviewDesc": "Ligues, habitudes, courbes et badges",
     "eloHistoryDesc": "Saisons, Elo",
     "proTierList": "Tier list pro",
     "proTierListDesc": "Les civs des tournois",
@@ -2770,6 +2770,64 @@
         "taunt": "Provoc",
         "encore": "Encore",
         "leechseed": "Vampigraine"
+      }
+    }
+  },
+  "Aoe4Habits": {
+    "leaguesTitle": "Tes ligues",
+    "leaguesLead": "Chaque nouvelle ligue ou division atteinte te rapporte des 1Coins, une seule fois. Redescendre ne t'en retire pas.",
+    "ladder": {
+      "rm_solo": "Classé solo",
+      "rm_team": "Classé équipe"
+    },
+    "bestLeague": "Meilleure ligue : {league}",
+    "unranked": "Pas encore classé",
+    "habitsTitle": "Tes habitudes de jeu",
+    "habitsLead": "Lues sur tes dernières parties analysées. Chaque palier atteint est un badge à toi, et la courbe montre où tu en es.",
+    "habitsEmpty": "Tes prochaines parties analysées dessineront tes habitudes.",
+    "habitsHelp": "Chaque habitude est la moyenne de tes 10 dernières parties analysées. Bronze, Argent, Or, Platine, Diamant puis Conquérant : un palier atteint reste à toi, même si ta moyenne varie ensuite. Les seuils sont de premières valeurs, ajustées quand on aura mesuré plus de joueurs.",
+    "measured": "{n, plural, one {# partie lue} other {# parties lues}}",
+    "notEnough": "Encore {n, plural, one {# partie analysée} other {# parties analysées}} pour lire cette habitude.",
+    "average": "En moyenne : {value}",
+    "next": "Prochain palier, {tier} : {value}",
+    "top": "Palier maximum atteint",
+    "improving": "Tu progresses : {before} sur les parties d'avant, {value} maintenant.",
+    "steady": "Stable par rapport aux parties d'avant.",
+    "curve": "Évolution sur {count} parties",
+    "curveLegend": "Chaque point est une partie, la ligne est la moyenne des 10 dernières. Plus haut, c'est mieux.",
+    "tier": {
+      "bronze": "Bronze",
+      "silver": "Argent",
+      "gold": "Or",
+      "platinum": "Platine",
+      "diamond": "Diamant",
+      "conqueror": "Conquérant"
+    },
+    "habit": {
+      "production": {
+        "name": "Production sans trous",
+        "rule": "Part du temps où tes centres-villes ne produisent pas de villageois, sur les premières minutes. Moins c'est mieux.",
+        "value": "{value} % du temps sans production"
+      },
+      "pace": {
+        "name": "Villageois à l'heure",
+        "rule": "Villageois sortis à 10:00 par rapport à ce que tes centres-villes pouvaient produire. Plus c'est mieux.",
+        "value": "{value} % des villageois attendus à 10:00"
+      },
+      "safe": {
+        "name": "Villageois protégés",
+        "rule": "Villageois perdus par partie. Moins c'est mieux.",
+        "value": "{value} villageois perdus par partie"
+      },
+      "pressure": {
+        "name": "Pression sur l'adversaire",
+        "rule": "Villageois adverses tués ou empêchés de sortir, par partie. Plus c'est mieux.",
+        "value": "{value} villageois adverses par partie"
+      },
+      "start": {
+        "name": "Départ rapide",
+        "rule": "Heure de passage en Âge féodal. Plus tôt, mieux.",
+        "value": "Âge féodal à {value}"
       }
     }
   }
