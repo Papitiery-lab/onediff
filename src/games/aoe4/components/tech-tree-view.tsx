@@ -55,8 +55,8 @@ function Details({ item }: { item: TreeItem | null }) {
       <img src={item.icon} alt="" width={40} height={40} className={cn("size-10 shrink-0 border border-border object-contain", item.kind === "technology" && "rounded-full")} />
       <div className="min-w-0">
         <p className="flex flex-wrap items-baseline gap-x-2">
-          <span className="font-semibold">{item.name}</span>
-          {item.nameEn !== item.name && <span className="text-xs text-muted-foreground">{item.nameEn}</span>}
+          <span className="font-semibold">{lang === "en" ? item.nameEn : item.name}</span>
+          {lang !== "en" && item.nameEn !== item.name && <span className="text-xs text-muted-foreground">{item.nameEn}</span>}
           {item.unique && <span className="text-xs font-medium text-brand-text">{tx("civSpecific")}</span>}
         </p>
         <p className="flex flex-wrap gap-x-3 text-sm tabular-nums">

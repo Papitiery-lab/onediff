@@ -1,3 +1,4 @@
+import { toolName } from "@/games/aoe4/tools/unit-name";
 import { pageTitle } from "@/i18n/page-title";
 import { Suspense } from "react";
 import { cacheLife } from "next/cache";
@@ -219,7 +220,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
                   <option value="">–</option>
                   {units.map((u) => (
                     <option key={u.baseId} value={u.baseId}>
-                      {u.name}
+                      {toolName(u, lang)}
                     </option>
                   ))}
                 </select>
@@ -236,7 +237,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
                 {l.unit && l.unit.costs.time > 0 && (
                   <p className="col-span-2 text-xs text-muted-foreground tabular-nums">
                     {/* What one unit costs, so the villager count can be checked by hand. */}
-                    1 {l.unit.name} ={" "}
+                    1 {toolName(l.unit, lang)} ={" "}
                     {COST_RES.filter((c) => (l.unit!.costs[c.key] ?? 0) > 0)
                       .map((c) => `${l.unit!.costs[c.key]} ${c.short}`)
                       .join(" + ")}{" "}
@@ -306,7 +307,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
                     const n = Number.isFinite(max) ? Math.floor(max) : 0;
                     return (
                       <li key={row.unit.baseId} className="flex justify-between gap-3 py-2">
-                        <span>{row.unit.name}</span>
+                        <span>{toolName(row.unit, lang)}</span>
                         <span className="tabular-nums">
                           <span className="font-semibold">{n}</span> {tr("building")}{n > 1 ? "s" : ""} {tr("nonstop")}</span>
                       </li>

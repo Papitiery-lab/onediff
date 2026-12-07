@@ -1,3 +1,4 @@
+import { toolName } from "@/games/aoe4/tools/unit-name";
 import { pageTitle } from "@/i18n/page-title";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
@@ -75,7 +76,7 @@ function SideForm({ s, side, title, accent }: { s: "a" | "b"; side: SideIn; titl
         <select key={`${side.civ}-${side.age}`} name={`u${s}`} defaultValue={side.unit.baseId} aria-label={t("unit")} className={field}>
           {side.units.map((u) => (
             <option key={u.baseId} value={u.baseId}>
-              {u.name}
+              {toolName(u, lang)}
             </option>
           ))}
         </select>
@@ -100,21 +101,24 @@ function SideForm({ s, side, title, accent }: { s: "a" | "b"; side: SideIn; titl
   );
 }
 
-const sec = (n: number) => `${n.toString().replace(".", ",")} s`;
-const num = (n: number) => (Math.round(n * 10) / 10).toString().replace(".", ",");
+const numIn = (lang: string) => (n: number) => (Math.round(n * 10) / 10).toLocaleString(lang === "en" ? "en-US" : "fr-FR", { maximumFractionDigits: 1 });
+const secIn = (lang: string) => (n: number) => `${numIn(lang)(n)} s`;
 
 function StatsTable({ a, b, r }: { a: SideIn; b: SideIn; r: FightResult }) {
   const t = useTranslations("Aoe4SimTool");
-  const hitText = (h: Hit) => `${num(h.damage)}${h.bonus ? ` (dont +${h.bonus} bonus)` : ""}`;
+  const lang = useLocale();
+  const num = numIn(lang);
+  const sec = secIn(lang);
+  const hitText = (h: Hit) => `${num(h.damage)}${h.bonus ? ` (${t("ofWhichBonus", { n: h.bonus })})` : ""}`;
   const rows: [string, string, string][] = [
-    ["Coût", `${a.unit.costs.total}`, `${b.unit.costs.total}`],
-    ["Points de vie", `${a.unit.hitpoints}`, `${b.unit.hitpoints}`],
-    ["Armure corps à corps / distance", `${a.unit.armor.melee + a.forge} / ${a.unit.armor.ranged + a.forge}`, `${b.unit.armor.melee + b.forge} / ${b.unit.armor.ranged + b.forge}`],
-    ["Dégâts par coup contre l'autre", hitText(r.hitA), hitText(r.hitB)],
-    ["Dégâts par seconde contre l'autre", num(r.hitA.dps), num(r.hitB.dps)],
-    ["Portée", r.hitA.type === "ranged" ? num(r.hitA.range) : "corps à corps", r.hitB.type === "ranged" ? num(r.hitB.range) : "corps à corps"],
-    ["Vitesse", num(a.unit.speed), num(b.unit.speed)],
-    ["Temps de production", sec(a.unit.costs.time), sec(b.unit.costs.time)],
+    [t("rowCost"), `${a.unit.costs.total}`, `${b.unit.costs.total}`],
+    [t("rowHp"), `${a.unit.hitpoints}`, `${b.unit.hitpoints}`],
+    [t("rowArmor"), `${a.unit.armor.melee + a.forge} / ${a.unit.armor.ranged + a.forge}`, `${b.unit.armor.melee + b.forge} / ${b.unit.armor.ranged + b.forge}`],
+    [t("rowHit"), hitText(r.hitA), hitText(r.hitB)],
+    [t("rowDps"), num(r.hitA.dps), num(r.hitB.dps)],
+    [t("rowRange"), r.hitA.type === "ranged" ? num(r.hitA.range) : t("rowMelee"), r.hitB.type === "ranged" ? num(r.hitB.range) : t("rowMelee")],
+    [t("rowSpeed"), num(a.unit.speed), num(b.unit.speed)],
+    [t("rowTime"), sec(a.unit.costs.time), sec(b.unit.costs.time)],
   ];
   return (
     <div className="overflow-x-auto">
@@ -123,10 +127,10 @@ function StatsTable({ a, b, r }: { a: SideIn; b: SideIn; r: FightResult }) {
           <tr className="border-b border-border text-left">
             <th className="py-2 pr-4 font-pixel text-xs font-normal uppercase">{t("comparison")}</th>
             <th className="py-2 pr-4 font-medium">
-              <Link href={`/aoe4/encyclopedie/unites/${a.unit.baseId}`} className="hover:text-brand-text">{a.unit.name}</Link>
+              <Link href={`/aoe4/encyclopedie/unites/${a.unit.baseId}`} className="hover:text-brand-text">{toolName(a.unit, lang)}</Link>
             </th>
             <th className="py-2 font-medium">
-              <Link href={`/aoe4/encyclopedie/unites/${b.unit.baseId}`} className="hover:text-brand-text">{b.unit.name}</Link>
+              <Link href={`/aoe4/encyclopedie/unites/${b.unit.baseId}`} className="hover:text-brand-text">{toolName(b.unit, lang)}</Link>
             </th>
           </tr>
         </thead>
@@ -173,7 +177,7 @@ async function Simulator({ searchParams }: { searchParams: Promise<Search> }) {
         <div className="flex flex-wrap items-center gap-3">
           <button className="inline-flex h-10 items-center bg-brand px-4 text-sm font-medium text-on-brand btn-press">{t("startTheFight")}</button>
           <Link href={withParams(PATH, {}, params({ nb: String(fair) }))} className="text-sm text-brand-text hover:underline">
-            {t("withEqualResources")}{fair} {b.unit.name})
+            {t("withEqualResources")}{fair} {toolName(b.unit, lang)})
           </Link>
           <Link href={withParams(PATH, {}, swap)} className="text-sm text-brand-text hover:underline">
             {t("swapSides")}</Link>
@@ -188,13 +192,13 @@ async function Simulator({ searchParams }: { searchParams: Promise<Search> }) {
           approach={r.approach}
           firstStrike={r.firstStrike}
           winner={r.winner}
-          a={{ name: a.unit.name, civ: civLabel(DATA_CIVS[a.civ], lang), icon: a.unit.icon, count: a.count, hitpoints: a.unit.hitpoints, ranged: r.hitA.type === "ranged" }}
-          b={{ name: b.unit.name, civ: civLabel(DATA_CIVS[b.civ], lang), icon: b.unit.icon, count: b.count, hitpoints: b.unit.hitpoints, ranged: r.hitB.type === "ranged" }}
+          a={{ name: toolName(a.unit, lang), civ: civLabel(DATA_CIVS[a.civ], lang), icon: a.unit.icon, count: a.count, hitpoints: a.unit.hitpoints, ranged: r.hitA.type === "ranged" }}
+          b={{ name: toolName(b.unit, lang), civ: civLabel(DATA_CIVS[b.civ], lang), icon: b.unit.icon, count: b.count, hitpoints: b.unit.hitpoints, ranged: r.hitB.type === "ranged" }}
         />
         <dl className="grid grid-cols-2 gap-4 border-t border-border pt-4 text-sm sm:grid-cols-4">
           <div>
             <dt className="text-muted-foreground">{t("duration")}</dt>
-            <dd className="text-xl font-semibold tabular-nums">{sec(r.duration)}</dd>
+            <dd className="text-xl font-semibold tabular-nums">{secIn(lang)(r.duration)}</dd>
           </div>
           <div>
             <dt className="text-muted-foreground">{t("survivors")}</dt>

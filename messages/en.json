@@ -1,4 +1,14 @@
 {
+  "PageTitles": {
+    "lolPatches": "League of Legends patch changes",
+    "progress": "My progress",
+    "simulator": "AoE IV combat simulator",
+    "bestGames": "Best games right now · AoE IV",
+    "production": "AoE IV production calculator",
+    "matchups": "AoE IV civilization matchups",
+    "techTree": "AoE IV technology tree",
+    "me": "Me"
+  },
   "Aoe4MyStats": {
     "loading": "Loading…"
   },
@@ -11,7 +21,12 @@
     "price": "Price",
     "g": "g",
     "patches": "Patches",
-    "comparingTheGameFiles": "Comparing the game files…"
+    "comparingTheGameFiles": "Comparing the game files…",
+    "up": "Buffed",
+    "down": "Nerfed",
+    "mixed": "Adjusted",
+    "neutral": "Changed",
+    "isNew": "New"
   },
   "LolPlayerPage": {
     "lp": "LP ·",
@@ -350,7 +365,17 @@
     "bSLosses": "B's losses",
     "openGroundNoMicroOr": "Open ground, no micro or abilities. Blacksmith: +1 attack and +1 armor per level. Data: data.aoe4world.com.",
     "combatSimulator": "Combat simulator",
-    "loadingUnits": "Loading units…"
+    "loadingUnits": "Loading units…",
+    "rowCost": "Cost",
+    "rowHp": "Hit points",
+    "rowArmor": "Melee / ranged armor",
+    "rowHit": "Damage per hit against the other",
+    "rowDps": "Damage per second against the other",
+    "rowRange": "Range",
+    "rowMelee": "melee",
+    "rowSpeed": "Speed",
+    "rowTime": "Production time",
+    "ofWhichBonus": "incl. +{n} bonus"
   },
   "Aoe4ProdTool": {
     "civilization": "Civilization",
@@ -435,7 +460,17 @@
     "yourRhythm": "Your rhythm",
     "readingYourPlaySchedule": "Reading your play schedule…",
     "myProgress": "My progress",
-    "computingYourReview": "Computing your review…"
+    "computingYourReview": "Computing your review…",
+    "ok": "Done",
+    "missed": "Missed",
+    "allModes": "All modes",
+    "estLevel": "Estimated level",
+    "estLevelIn": "Estimated level · {ladder}",
+    "leagueHint": "League of your average rating ({rating}) over your last {games} games",
+    "topCiv": "Most played civilization",
+    "gamesN": "{n} games",
+    "challengeLine": "{civ} challenge: {games} / {next}",
+    "noChallenge": "No challenge in progress"
   },
   "Aoe4UnitSheet": {
     "free": "free",
