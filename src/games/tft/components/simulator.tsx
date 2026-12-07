@@ -1,28 +1,83 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- Data Dragon icons */
 
-import { Play, RotateCcw, Trash2 } from "lucide-react";
+import { Pause, Play, RotateCcw, Star, Trash2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { toast } from "@/components/common/toaster";
 import { cn } from "@/lib/utils";
-import { simulate, toSimUnit, type SimResult, type SimUnit } from "../sim";
-import type { BuilderChampion } from "../team";
+import type { BuilderItem } from "../builder-data";
+import { autoPlace, COLS, decodeTeam, encodeTeam, MAX_ITEMS, ROWS, toGlobal, toLocal, type PlacedUnit, type Side } from "../board";
+import { useSavedTeams } from "../saved";
+import { FRAME, simulate, sumBonus, toSimUnit, type SimResult, type SimUnit } from "../sim";
+import { applyTraits, type AppliedTrait } from "../rules";
+import { suggestTeams, type BuilderChampion, type BuilderTrait } from "../team";
 
-const MAX_SIDE = 8;
-type Side = "a" | "b";
+const MAX_SIDE = 10;
+// Pointy-top hexagons: a hex is 1/(COLS+0.5) of the board's width, and 2/sqrt(3) times that tall.
+const W = 1 / (COLS + 0.5);
+const HEX_H = (2 / Math.sqrt(3)) * W;
+const TOTAL_H = ((ROWS - 1) * 0.75 + 1) * HEX_H;
+const HEX = "polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%)";
+const center = (row: number, col: number) => ({ left: `${(col + 0.5 + (row & 1 ? 0.5 : 0)) * W * 100}%`, top: `${((row * 0.75 + 0.5) * HEX_H * 100) / TOTAL_H}%` });
 
-function Picker({ champions, onPick }: { champions: BuilderChampion[]; onPick: (c: BuilderChampion) => void }) {
+type Teams = Record<Side, PlacedUnit[]>;
+
+function Label({ name }: { name: string }) {
+  return <span className="block w-full truncate text-center text-[10px] leading-tight opacity-70">{name}</span>;
+}
+
+function Palette({ champions, armed, onArm }: { champions: BuilderChampion[]; armed: string | null; onArm: (id: string | null) => void }) {
   const t = useTranslations("Tft");
   const [q, setQ] = useState("");
-  const list = champions.filter((c) => !q.trim() || c.name.toLowerCase().includes(q.trim().toLowerCase()));
+  const [cost, setCost] = useState<number | null>(null);
+  const costs = useMemo(() => [...new Set(champions.map((c) => c.cost))].sort((a, b) => a - b), [champions]);
+  const list = champions.filter((c) => (cost === null || c.cost === cost) && (!q.trim() || c.name.toLowerCase().includes(q.trim().toLowerCase())));
   return (
-    <div className="space-y-2">
-      <input value={q} onChange={(e) => setQ(e.target.value)} aria-label={t("simPick")} placeholder={t("simPick")} className="h-9 w-full rounded-md border border-border bg-card px-3 text-base sm:text-sm" />
-      <ul className="grid max-h-56 grid-cols-5 gap-1 overflow-y-auto sm:grid-cols-6">
+    <section className="space-y-2">
+      <div className="flex flex-wrap items-center gap-2">
+        <input value={q} onChange={(e) => setQ(e.target.value)} aria-label={t("simPick")} placeholder={t("simPick")} className="h-9 min-w-0 flex-1 rounded-md border border-border bg-card px-3 text-base sm:max-w-xs sm:text-sm" />
+        <div className="flex flex-wrap gap-1" role="group" aria-label={t("teamFilterCost")}>
+          {[null, ...costs].map((c) => (
+            <button key={c ?? "all"} type="button" aria-pressed={cost === c} onClick={() => setCost(c)} className={cn("rounded-md border px-2.5 py-1.5 text-sm", cost === c ? "border-info/60 bg-info/15" : "border-transparent text-muted-foreground hover:text-foreground")}>
+              {c === null ? t("all") : c <= 5 ? t("cost", { n: c }) : t("special")}
+            </button>
+          ))}
+        </div>
+      </div>
+      <ul className="grid grid-cols-5 gap-1.5 sm:grid-cols-8 lg:grid-cols-10">
         {list.map((c) => (
           <li key={c.id}>
-            <button type="button" onClick={() => onPick(c)} title={c.name} aria-label={t("teamAdd", { name: c.name })} className="block w-full rounded-lg border border-transparent p-0.5 hover:border-brand/60">
-              <img src={c.icon} alt="" width={40} height={40} loading="lazy" className="aspect-square w-full rounded-md" />
+            <button
+              type="button"
+              aria-pressed={armed === c.id}
+              onClick={() => onArm(armed === c.id ? null : c.id)}
+              title={c.name}
+              className={cn("w-full rounded-lg border p-1 transition-colors", armed === c.id ? "border-info/70 bg-info/15" : "border-transparent hover:border-brand/60")}
+            >
+              <img src={c.icon} alt="" width={48} height={48} loading="lazy" className="aspect-square w-full rounded-md" />
+              <Label name={c.name} />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function ItemPicker({ items, onPick }: { items: BuilderItem[]; onPick: (id: string) => void }) {
+  const t = useTranslations("Tft");
+  const [q, setQ] = useState("");
+  const list = items.filter((i) => !q.trim() || i.name.toLowerCase().includes(q.trim().toLowerCase()));
+  return (
+    <div className="space-y-2">
+      <input value={q} onChange={(e) => setQ(e.target.value)} aria-label={t("simPickItem")} placeholder={t("simPickItem")} className="h-9 w-full rounded-md border border-border bg-background px-3 text-base sm:text-sm" />
+      <ul className="grid max-h-48 grid-cols-5 gap-1 overflow-y-auto sm:grid-cols-6">
+        {list.map((i) => (
+          <li key={i.id}>
+            <button type="button" onClick={() => onPick(i.id)} title={i.name} className="w-full rounded-md border border-transparent p-0.5 hover:border-brand/60">
+              <img src={i.icon} alt="" width={36} height={36} loading="lazy" className="aspect-square w-full rounded" />
+              <Label name={i.name} />
             </button>
           </li>
         ))}
@@ -31,144 +86,458 @@ function Picker({ champions, onPick }: { champions: BuilderChampion[]; onPick: (
   );
 }
 
-function Bar({ unit, hp, side }: { unit: SimUnit; hp: number; side: Side }) {
-  const pct = Math.max(0, Math.min(100, (hp / unit.hp) * 100));
-  return (
-    <li className={cn("flex items-center gap-2 transition-opacity duration-500", hp <= 0 && "opacity-30 grayscale")}>
-      <img src={unit.icon} alt="" width={36} height={36} className="size-9 shrink-0 rounded-md" />
-      <div className="min-w-0 flex-1">
-        <div className="flex justify-between text-xs">
-          <span className="truncate">{unit.name}</span>
-          <span className="font-mono text-muted-foreground">{Math.round(hp)}</span>
-        </div>
-        <div className="h-2 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} aria-label={unit.name}>
-          <div className={cn("h-full rounded-full transition-[width] duration-500 ease-linear", side === "a" ? "bg-success" : "bg-danger")} style={{ width: `${pct}%` }} />
-        </div>
-      </div>
-    </li>
-  );
-}
-
-export function Simulator({ champions, initialA, initialB }: { champions: BuilderChampion[]; initialA: string[]; initialB: string[] }) {
+export function Simulator({
+  champions, traits, items, initialA, initialB,
+}: {
+  champions: BuilderChampion[];
+  traits: BuilderTrait[];
+  items: BuilderItem[];
+  initialA: string;
+  initialB: string;
+}) {
   const t = useTranslations("Tft");
-  const find = (ids: string[]) => ids.map((id) => champions.find((c) => c.id === id)).filter((c): c is BuilderChampion => !!c);
-  const [teams, setTeams] = useState<Record<Side, BuilderChampion[]>>({ a: find(initialA), b: find(initialB) });
+  const byId = useMemo(() => new Map(champions.map((c) => [c.id, c])), [champions]);
+  const itemById = useMemo(() => new Map(items.map((i) => [i.id, i])), [items]);
+  const known = useMemo(() => new Set(champions.map((c) => c.id)), [champions]);
+  const rangeOf = (id: string) => byId.get(id)?.stats?.range ?? 1;
+  const [teams, setTeams] = useState<Teams>(() => ({ a: decodeTeam(initialA, known, rangeOf, MAX_SIDE), b: decodeTeam(initialB, known, rangeOf, MAX_SIDE) }));
+  const [armed, setArmed] = useState<string | null>(null);
+  const [selected, setSelected] = useState<{ side: Side; index: number } | null>(null);
+  const [itemSlot, setItemSlot] = useState(false);
   const [result, setResult] = useState<SimResult | null>(null);
   const [step, setStep] = useState(0);
-  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
-  const units = useMemo(() => ({ a: teams.a.map(toSimUnit), b: teams.b.map(toSimUnit) }), [teams]);
-  const all = [...units.a, ...units.b];
+  const [playing, setPlaying] = useState(false);
+  const [name, setName] = useState("");
+  const saved = useSavedTeams();
+  const suggestions = useMemo(() => suggestTeams(champions, traits, 8, 4), [champions, traits]);
 
-  useEffect(() => () => void (timer.current && clearInterval(timer.current)), []);
-  const stop = () => {
-    if (timer.current) clearInterval(timer.current);
-    timer.current = null;
-  };
-  const change = (side: Side, fn: (cur: BuilderChampion[]) => BuilderChampion[]) => {
-    stop();
-    setResult(null);
-    setStep(0);
-    setTeams((cur) => ({ ...cur, [side]: fn(cur[side]) }));
-  };
-  const start = () => {
-    stop();
-    const r = simulate(units.a, units.b);
-    setResult(r);
-    setStep(0);
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      setStep(r.frames.length - 1);
-      return;
+  // The board lives in the link so a fight can be shared.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    for (const s of ["a", "b"] as const) {
+      if (teams[s].length) url.searchParams.set(s, encodeTeam(teams[s]));
+      else url.searchParams.delete(s);
     }
-    timer.current = setInterval(() => {
+    window.history.replaceState(null, "", url);
+  }, [teams]);
+
+  // Playback: one step per frame of the simulation; stops by itself at the end, on pause and when the page is left.
+  useEffect(() => {
+    if (!playing || !result) return;
+    const id = setInterval(() => {
       setStep((s) => {
-        if (s >= r.frames.length - 1) {
-          stop();
+        if (s >= result.frames.length - 1) {
+          setPlaying(false);
           return s;
         }
         return s + 1;
       });
-    }, 220);
+    }, FRAME * 1000);
+    return () => clearInterval(id);
+  }, [playing, result]);
+
+  const flat = useMemo(() => {
+    const out: { side: Side; unit: PlacedUnit; index: number }[] = [];
+    for (const side of ["a", "b"] as const) teams[side].forEach((unit, index) => out.push({ side, unit, index }));
+    return out;
+  }, [teams]);
+  // Both armies with the bonuses of their traits; `applied` lists the traits of each side and whether they are played.
+  const { simUnits, applied } = useMemo(() => {
+    const out: SimUnit[] = new Array(flat.length);
+    const applied: Record<Side, AppliedTrait[]> = { a: [], b: [] };
+    for (const side of ["a", "b"] as const) {
+      const idx = flat.map((f, i) => (f.side === side ? i : -1)).filter((i) => i >= 0);
+      const army = idx.map((i) => ({ champ: byId.get(flat[i].unit.champ)!, star: flat[i].unit.star, items: flat[i].unit.items.length, row: flat[i].unit.r }));
+      const r = applyTraits(army, traits);
+      applied[side] = r.applied;
+      idx.forEach((i, k) => {
+        const { unit } = flat[i];
+        const g = toGlobal(side, unit.r, unit.c);
+        out[i] = toSimUnit(army[k].champ, { side, row: g.row, col: g.col, star: unit.star, bonus: sumBonus(unit.items.map((it) => itemById.get(it)?.bonus)), mods: r.mods[k] });
+      });
+    }
+    return { simUnits: out, applied };
+  }, [flat, byId, itemById, traits]);
+
+  const edit = (fn: (cur: Teams) => Teams) => {
+    setPlaying(false);
+    setResult(null);
+    setStep(0);
+    setTeams(fn);
+  };
+  const frame = result?.frames[Math.min(step, result.frames.length - 1)];
+  const running = !!result;
+  const done = !!result && step >= result.frames.length - 1;
+
+  const onCell = (row: number, col: number) => {
+    if (running) return;
+    const { side, r, c } = toLocal(row, col);
+    const at = teams[side].findIndex((u) => u.r === r && u.c === c);
+    if (at >= 0) {
+      setSelected({ side, index: at });
+      setItemSlot(false);
+      setArmed(null);
+      return;
+    }
+    if (armed) {
+      if (teams[side].length >= MAX_SIDE) return toast(t("simFull", { max: MAX_SIDE }));
+      edit((cur) => ({ ...cur, [side]: [...cur[side], { champ: armed, r, c, star: 1, items: [] }] }));
+      return;
+    }
+    if (selected) {
+      const moving = teams[selected.side][selected.index];
+      if (!moving) return;
+      if (side !== selected.side && teams[side].length >= MAX_SIDE) return toast(t("simFull", { max: MAX_SIDE }));
+      edit((cur) => {
+        const from = cur[selected.side].filter((_, i) => i !== selected.index);
+        if (side === selected.side) return { ...cur, [side]: [...from, { ...moving, r, c }] };
+        return { ...cur, [selected.side]: from, [side]: [...cur[side], { ...moving, r, c }] };
+      });
+      setSelected(side === selected.side ? { side, index: teams[side].length - 1 } : { side, index: teams[side].length });
+    }
   };
 
-  const frame = result?.frames[Math.min(step, result.frames.length - 1)];
-  const done = !!result && step >= result.frames.length - 1;
-  const hpOf = (i: number) => (frame ? frame.hp[i] : all[i].hp);
-  const log = result
-    ? result.events
-        .filter((e) => !frame || e.t <= frame.t)
-        .slice(-14)
-        .reverse()
-    : [];
+  const sel = selected ? teams[selected.side][selected.index] : undefined;
+  const selChamp = sel ? byId.get(sel.champ) : undefined;
+  const patchSel = (fn: (u: PlacedUnit) => PlacedUnit) => {
+    if (!selected) return;
+    edit((cur) => ({ ...cur, [selected.side]: cur[selected.side].map((u, i) => (i === selected.index ? fn(u) : u)) }));
+  };
+  const removeSel = () => {
+    if (!selected) return;
+    edit((cur) => ({ ...cur, [selected.side]: cur[selected.side].filter((_, i) => i !== selected.index) }));
+    setSelected(null);
+  };
+  const start = () => {
+    const r = simulate(simUnits);
+    setSelected(null);
+    setArmed(null);
+    setResult(r);
+    setStep(0);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) setStep(r.frames.length - 1);
+    else setPlaying(true);
+  };
+  const reset = () => {
+    setPlaying(false);
+    setResult(null);
+    setStep(0);
+  };
+  const load = (side: Side, units: PlacedUnit[]) => {
+    setSelected(null);
+    edit((cur) => ({ ...cur, [side]: units.filter((u) => known.has(u.champ)).slice(0, MAX_SIDE) }));
+  };
+  const loadIds = (side: Side, ids: string[]) => load(side, autoPlace(ids.map((id) => ({ id, range: rangeOf(id) }))));
+
+  const log = result ? result.events.filter((e) => !frame || e.t <= frame.t).slice(-12).reverse() : [];
+  const ready = teams.a.length > 0 && teams.b.length > 0;
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-5 md:grid-cols-2">
-        {(["a", "b"] as const).map((side) => (
-          <section key={side} className="space-y-3 rounded-xl border border-border bg-card p-4">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-lg font-bold tracking-tight">{side === "a" ? t("simTeamA") : t("simTeamB")}</h2>
-              <div className="flex gap-1">
-                <button type="button" onClick={() => change(side === "a" ? "b" : "a", () => teams[side])} className="rounded-md border border-border px-2 py-1 text-xs hover:bg-muted">
-                  {t("simSwap")}
+      <p className="max-w-prose text-sm text-muted-foreground">{t("simBoardHint")}</p>
+
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <span className="rounded-md bg-danger/15 px-2 py-1 text-danger">{t("simTeamB")} · {teams.b.length}/{MAX_SIDE}</span>
+            <span className="rounded-md bg-success/15 px-2 py-1 text-success">{t("simTeamA")} · {teams.a.length}/{MAX_SIDE}</span>
+            {armed && byId.get(armed) && (
+              <span className="flex items-center gap-1.5 rounded-md bg-info/15 px-2 py-1">
+                <img src={byId.get(armed)!.icon} alt="" width={20} height={20} className="size-5 rounded" />
+                {t("simArmed", { name: byId.get(armed)!.name })}
+                <button type="button" aria-label={t("simClear")} onClick={() => setArmed(null)}>
+                  <X className="size-3.5" aria-hidden />
                 </button>
-                <button type="button" disabled={teams[side].length === 0} onClick={() => change(side, () => [])} aria-label={t("simClear")} className="rounded-md border border-border p-1.5 hover:bg-muted disabled:opacity-40">
-                  <Trash2 className="size-4" aria-hidden />
+              </span>
+            )}
+          </div>
+
+          <div className="relative mx-auto w-full max-w-3xl overflow-hidden rounded-xl border border-border bg-card" style={{ aspectRatio: `1 / ${TOTAL_H}` }}>
+            {Array.from({ length: ROWS }, (_, row) =>
+              Array.from({ length: COLS }, (_, col) => {
+                const { side, r, c } = toLocal(row, col);
+                const occupied = teams[side].some((u) => u.r === r && u.c === c);
+                return (
+                  <button
+                    key={`${row}-${col}`}
+                    type="button"
+                    disabled={running}
+                    onClick={() => onCell(row, col)}
+                    aria-label={`${side === "a" ? t("simTeamA") : t("simTeamB")} ${r + 1}-${c + 1}`}
+                    className={cn("absolute -translate-x-1/2 -translate-y-1/2 transition-colors", side === "a" ? "bg-success/10 hover:bg-success/30" : "bg-danger/10 hover:bg-danger/30", occupied && "pointer-events-none")}
+                    style={{ ...center(row, col), width: `${W * 100 - 0.6}%`, height: `${(HEX_H * 100) / TOTAL_H - 0.6}%`, clipPath: HEX }}
+                  />
+                );
+              }),
+            )}
+            {flat.map(({ side, unit, index }, i) => {
+              const g = frame ? frame.pos[i] : toGlobal(side, unit.r, unit.c);
+              const ch = byId.get(unit.champ);
+              if (!ch) return null;
+              const hp = frame ? frame.hp[i] : simUnits[i].hp;
+              const dead = frame ? hp <= 0 : false;
+              const pct = Math.max(0, Math.min(100, (hp / simUnits[i].hp) * 100));
+              const shieldPct = frame ? Math.max(0, Math.min(100, (frame.shield[i] / simUnits[i].hp) * 100)) : 0;
+              const isSel = !running && selected?.side === side && selected.index === index;
+              return (
+                <button
+                  key={`${side}-${index}-${unit.champ}`}
+                  type="button"
+                  disabled={running}
+                  onClick={() => onCell(toGlobal(side, unit.r, unit.c).row, toGlobal(side, unit.r, unit.c).col)}
+                  aria-label={ch.name}
+                  className={cn("absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center transition-[left,top,opacity] duration-200 ease-linear", dead && "opacity-0", running && "pointer-events-none")}
+                  style={{ ...center(g.row, g.col), width: `${W * 100 * 0.92}%` }}
+                >
+                  <span className="relative block w-[78%]">
+                    <img src={ch.icon} alt="" className={cn("aspect-square w-full rounded-lg border-2", side === "a" ? "border-success" : "border-danger", isSel && "ring-2 ring-info")} />
+                    {unit.star > 1 && (
+                      <span className="absolute -top-1 left-1/2 flex -translate-x-1/2 text-mustard" aria-label={`${unit.star}`}>
+                        {Array.from({ length: unit.star }, (_, k) => <Star key={k} className="size-2.5 fill-current sm:size-3" aria-hidden />)}
+                      </span>
+                    )}
+                    {unit.items.length > 0 && (
+                      <span className="absolute inset-x-0 -bottom-1 flex justify-center">
+                        {unit.items.map((it, k) => <img key={k} src={itemById.get(it)?.icon} alt="" className="size-3 rounded-sm border border-background sm:size-3.5" />)}
+                      </span>
+                    )}
+                  </span>
+                  <span className="mt-1 block w-full truncate text-center text-[8px] leading-none text-foreground opacity-70 sm:text-[10px]">{ch.name}</span>
+                  {running && (
+                    <span className="mt-0.5 block h-1 w-[78%] overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} aria-label={ch.name}>
+                      <span className="relative block h-full w-full">
+                        <span className={cn("absolute inset-y-0 left-0 rounded-full transition-[width] duration-200 ease-linear", side === "a" ? "bg-success" : "bg-danger")} style={{ width: `${pct}%` }} />
+                        <span className="absolute inset-y-0 rounded-full bg-info/80 transition-[width] duration-200 ease-linear" style={{ left: `${pct}%`, width: `${Math.min(shieldPct, 100 - pct)}%` }} />
+                      </span>
+                    </span>
+                  )}
                 </button>
-              </div>
-            </div>
-            <ul className="flex min-h-12 flex-wrap gap-1.5">
-              {teams[side].map((c) => (
-                <li key={c.id}>
-                  <button type="button" onClick={() => change(side, (cur) => cur.filter((x) => x.id !== c.id))} aria-label={t("teamRemove", { name: c.name })} title={c.name} className="rounded-lg border border-border p-0.5 hover:border-danger/60">
-                    <img src={c.icon} alt="" width={44} height={44} className="size-11 rounded-md" />
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {!running ? (
+              <button type="button" disabled={!ready} onClick={start} className="flex h-11 items-center gap-2 rounded-md bg-brand px-5 text-sm font-medium text-brand-foreground disabled:opacity-40">
+                <Play className="size-4" aria-hidden />
+                {t("simStart")}
+              </button>
+            ) : (
+              <>
+                {done ? (
+                  <button type="button" onClick={start} className="flex h-11 items-center gap-2 rounded-md bg-brand px-5 text-sm font-medium text-brand-foreground">
+                    <RotateCcw className="size-4" aria-hidden />
+                    {t("simRestart")}
                   </button>
-                </li>
-              ))}
-            </ul>
-            {teams[side].length < MAX_SIDE && <Picker champions={champions} onPick={(c) => change(side, (cur) => (cur.some((x) => x.id === c.id) ? cur : [...cur, c]))} />}
-          </section>
-        ))}
-      </div>
+                ) : (
+                  <button type="button" onClick={() => setPlaying((p) => !p)} className="flex h-11 items-center gap-2 rounded-md bg-brand px-5 text-sm font-medium text-brand-foreground">
+                    {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
+                    {playing ? t("simPause") : t("simResume")}
+                  </button>
+                )}
+                <button type="button" onClick={reset} className="h-11 rounded-md border border-border px-4 text-sm hover:bg-muted">
+                  {t("simReset")}
+                </button>
+              </>
+            )}
+            {!ready && <p className="text-sm text-muted-foreground">{t("simNeed")}</p>}
+          </div>
 
-      <div className="flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          disabled={!units.a.length || !units.b.length}
-          onClick={start}
-          className="flex h-11 items-center gap-2 rounded-md bg-brand px-5 text-sm font-medium text-brand-foreground disabled:opacity-40"
-        >
-          {result ? <RotateCcw className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
-          {result ? t("simRestart") : t("simStart")}
-        </button>
-        {(!units.a.length || !units.b.length) && <p className="text-sm text-muted-foreground">{t("simNeed")}</p>}
-      </div>
-
-      {result && (
-        <section className="space-y-4" aria-live="polite">
-          {done && (
-            <p className={cn("rounded-xl border p-3 text-lg font-semibold", result.winner === "a" ? "border-success/50 text-success" : result.winner === "b" ? "border-danger/50 text-danger" : "border-border")}>
+          {done && result && (
+            <p aria-live="polite" className={cn("rounded-xl border p-3 text-lg font-semibold", result.winner === "a" ? "border-success/50 text-success" : result.winner === "b" ? "border-danger/50 text-danger" : "border-border")}>
               {result.winner === "a" ? t("simWinA") : result.winner === "b" ? t("simWinB") : t("simDraw")}
               {result.winner !== "draw" && <span className="ml-2 text-sm font-normal text-muted-foreground">{t("simSurvivors", { n: result.survivors })} · {t("simTime", { s: result.seconds })}</span>}
             </p>
           )}
-          <div className="grid gap-5 md:grid-cols-2">
-            <ul className="space-y-2">{units.a.map((u, i) => <Bar key={`a${i}`} unit={u} hp={hpOf(i)} side="a" />)}</ul>
-            <ul className="space-y-2">{units.b.map((u, i) => <Bar key={`b${i}`} unit={u} hp={hpOf(units.a.length + i)} side="b" />)}</ul>
-          </div>
-          <div className="space-y-1">
-            <h3 className="text-sm font-semibold">{t("simLog")}</h3>
-            <ul className="space-y-0.5 text-sm text-muted-foreground">
-              {log.map((e, i) => (
-                <li key={`${e.t}-${e.unit}-${e.kind}-${i}`}>
-                  <span className="mr-2 font-mono text-xs">{t("simTime", { s: e.t })}</span>
-                  {e.kind === "cast" ? t("simCast", { name: all[e.unit].name, ability: all[e.unit].ability ?? "" }) : t("simDeath", { name: all[e.unit].name })}
-                </li>
+          {done && result && (
+            <section className="space-y-1 overflow-x-auto">
+              <h3 className="text-sm font-semibold">{t("simStatsTitle")}</h3>
+              <table className="w-full min-w-[26rem] text-sm">
+                <thead>
+                  <tr className="text-left text-xs text-muted-foreground">
+                    <th className="py-1 font-normal">{t("simStatUnit")}</th>
+                    <th className="font-normal">{t("simStatDamage")}</th>
+                    <th className="font-normal">{t("simStatTaken")}</th>
+                    <th className="font-normal">{t("simStatHealed")}</th>
+                    <th className="font-normal">{t("simStatShield")}</th>
+                    <th className="font-normal">{t("simStatCasts")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {simUnits.map((u, i) => (
+                    <tr key={i} className="border-t border-border/60">
+                      <td className={cn("py-1", u.side === "a" ? "text-success" : "text-danger")}>{u.name}</td>
+                      <td className="font-mono">{Math.round(result.stats[i].damage)}</td>
+                      <td className="font-mono">{Math.round(result.stats[i].taken)}</td>
+                      <td className="font-mono">{Math.round(result.stats[i].healed)}</td>
+                      <td className="font-mono">{Math.round(result.stats[i].shielded)}</td>
+                      <td className="font-mono">{result.stats[i].casts}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )}
+          {(["a", "b"] as const).map((side) =>
+            applied[side].length > 0 ? (
+              <section key={side} className="space-y-1">
+                <h3 className={cn("text-sm font-semibold", side === "a" ? "text-success" : "text-danger")}>{t("simTraits", { team: side === "a" ? t("simTeamA") : t("simTeamB") })}</h3>
+                <ul className="flex flex-wrap gap-1.5">
+                  {applied[side].map((a) => (
+                    <li key={a.trait.id} title={a.simulated ? t("simTraitSim") : t("simTraitNot")} className={cn("flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs", a.simulated ? "border-info/50 bg-info/10" : "border-border text-muted-foreground")}>
+                      {a.trait.icon && <img src={a.trait.icon} alt="" className="size-4" />}
+                      {a.trait.name} {a.count}
+                      {!a.simulated && <span className="opacity-70">· {t("simTraitNot")}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null,
+          )}
+          <p className="text-xs text-muted-foreground">{t("simModelNote")}</p>
+          {running && (
+            <div className="space-y-1">
+              <h3 className="text-sm font-semibold">{t("simLog")}</h3>
+              <ul className="space-y-0.5 text-sm text-muted-foreground">
+                {log.map((e, i) => (
+                  <li key={`${e.t}-${e.unit}-${e.kind}-${i}`}>
+                    <span className="mr-2 font-mono text-xs">{t("simTime", { s: e.t })}</span>
+                    {e.kind === "cast" ? t("simCast", { name: simUnits[e.unit].name, ability: simUnits[e.unit].ability ?? "" }) : t("simDeath", { name: simUnits[e.unit].name })}
+                    {e.kind === "cast" && (
+                      <span className="ml-1 text-xs">
+                        {[e.damage ? t("simFxDamage", { n: Math.round(e.damage), targets: e.targets ?? 1 }) : "", e.shield ? t("simFxShield", { n: Math.round(e.shield) }) : "", e.heal ? t("simFxHeal", { n: Math.round(e.heal) }) : "", e.stun ? t("simFxStun", { s: e.stun }) : ""].filter(Boolean).join(" · ")}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        <aside className="space-y-4">
+          {!running && sel && selChamp ? (
+            <section className="space-y-3 rounded-xl border border-border bg-card p-4" aria-label={selChamp.name}>
+              <div className="flex items-center gap-3">
+                <img src={selChamp.icon} alt="" width={48} height={48} className="size-12 rounded-lg" />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-semibold">{selChamp.name}</p>
+                  <p className="text-xs text-muted-foreground">{t("simMoveHint")}</p>
+                </div>
+                <button type="button" onClick={removeSel} aria-label={t("simRemoveUnit")} title={t("simRemoveUnit")} className="rounded-md border border-border p-2 hover:bg-muted hover:text-danger">
+                  <Trash2 className="size-4" aria-hidden />
+                </button>
+              </div>
+              <div className="space-y-1">
+                <p className="text-sm font-medium">{t("simStars")}</p>
+                <div className="flex gap-1" role="group" aria-label={t("simStars")}>
+                  {([1, 2, 3] as const).map((n) => (
+                    <button key={n} type="button" aria-pressed={sel.star === n} onClick={() => patchSel((u) => ({ ...u, star: n }))} className={cn("flex h-9 flex-1 items-center justify-center gap-0.5 rounded-md border", sel.star === n ? "border-info/60 bg-info/15" : "border-border hover:bg-muted")}>
+                      {Array.from({ length: n }, (_, k) => <Star key={k} className="size-3.5 fill-current text-mustard" aria-hidden />)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="space-y-1">
+                <p className="text-sm font-medium">{t("simItems")}</p>
+                <div className="flex flex-wrap gap-2">
+                  {sel.items.map((id, k) => (
+                    <button key={`${id}-${k}`} type="button" onClick={() => patchSel((u) => ({ ...u, items: u.items.filter((_, i) => i !== k) }))} title={itemById.get(id)?.name} aria-label={t("teamRemove", { name: itemById.get(id)?.name ?? id })} className="relative rounded-md border border-border p-0.5 hover:border-danger/60">
+                      <img src={itemById.get(id)?.icon} alt="" width={36} height={36} className="size-9 rounded" />
+                    </button>
+                  ))}
+                  {sel.items.length < MAX_ITEMS && (
+                    <button type="button" aria-pressed={itemSlot} onClick={() => setItemSlot((v) => !v)} className="flex size-10 items-center justify-center rounded-md border border-dashed border-border text-lg text-muted-foreground hover:text-foreground">
+                      +
+                    </button>
+                  )}
+                </div>
+                {itemSlot && sel.items.length < MAX_ITEMS && (
+                  <ItemPicker
+                    items={items}
+                    onPick={(id) => {
+                      patchSel((u) => ({ ...u, items: [...u.items, id] }));
+                      setItemSlot(false);
+                    }}
+                  />
+                )}
+              </div>
+            </section>
+          ) : (
+            !running && <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">{t("simSelectHint")}</p>
+          )}
+
+          <section className="space-y-2 rounded-xl border border-border bg-card p-4">
+            <h2 className="text-lg font-bold tracking-tight">{t("simMyTeams")}</h2>
+            <div className="flex gap-2">
+              <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} aria-label={t("simSaveName")} placeholder={t("simSaveName")} className="h-9 min-w-0 flex-1 rounded-md border border-border bg-background px-3 text-base sm:text-sm" />
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {(["a", "b"] as const).map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  disabled={teams[s].length === 0}
+                  onClick={() => {
+                    saved.save(name, teams[s]);
+                    setName("");
+                    toast(t("simSaved"));
+                  }}
+                  className="h-9 rounded-md border border-border px-3 text-sm hover:bg-muted disabled:opacity-40"
+                >
+                  {s === "a" ? t("simSaveA") : t("simSaveB")}
+                </button>
               ))}
-            </ul>
-          </div>
-        </section>
-      )}
+            </div>
+            {saved.teams.length === 0 ? (
+              <p className="text-sm text-muted-foreground">{t("simNoTeams")}</p>
+            ) : (
+              <ul className="space-y-2">
+                {saved.teams.map((tm) => (
+                  <li key={tm.id} className="space-y-1 rounded-lg border border-border p-2">
+                    <div className="flex items-center gap-2">
+                      <p className="min-w-0 flex-1 truncate text-sm font-medium">{tm.name}</p>
+                      <button type="button" onClick={() => { saved.remove(tm.id); toast(t("simDeleted")); }} aria-label={t("simDelete", { name: tm.name })} className="rounded-md p-1.5 text-muted-foreground hover:text-danger">
+                        <Trash2 className="size-4" aria-hidden />
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap gap-0.5">
+                      {tm.units.map((u, k) => (byId.get(u.champ) ? <img key={k} src={byId.get(u.champ)!.icon} alt="" title={byId.get(u.champ)!.name} className="size-6 rounded" /> : null))}
+                    </div>
+                    <div className="flex flex-wrap gap-1">
+                      <button type="button" onClick={() => load("a", tm.units)} className="rounded-md border border-border px-2 py-1 text-xs hover:bg-muted">{t("simLoadA")}</button>
+                      <button type="button" onClick={() => load("b", tm.units)} className="rounded-md border border-border px-2 py-1 text-xs hover:bg-muted">{t("simLoadB")}</button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          {suggestions.length > 0 && (
+            <section className="space-y-2 rounded-xl border border-border bg-card p-4">
+              <h2 className="text-lg font-bold tracking-tight">{t("simSuggest")}</h2>
+              <p className="text-xs text-muted-foreground">{t("simSuggestHint")}</p>
+              <ul className="space-y-2">
+                {suggestions.map((s) => (
+                  <li key={s.name} className="space-y-1 rounded-lg border border-border p-2">
+                    <p className="text-sm font-medium">{t("simSuggestName", { name: s.name })}</p>
+                    <div className="flex flex-wrap gap-0.5">
+                      {s.ids.map((id) => <img key={id} src={byId.get(id)?.icon} alt="" title={byId.get(id)?.name} className="size-6 rounded" />)}
+                    </div>
+                    <div className="flex flex-wrap gap-1">
+                      <button type="button" onClick={() => loadIds("a", s.ids)} className="rounded-md border border-border px-2 py-1 text-xs hover:bg-muted">{t("simLoadA")}</button>
+                      <button type="button" onClick={() => loadIds("b", s.ids)} className="rounded-md border border-border px-2 py-1 text-xs hover:bg-muted">{t("simLoadB")}</button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </aside>
+      </div>
+
+      {!running && <Palette champions={champions} armed={armed} onArm={(id) => { setArmed(id); if (id) setSelected(null); }} />}
     </div>
   );
 }

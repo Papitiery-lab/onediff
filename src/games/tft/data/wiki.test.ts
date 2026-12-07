@@ -18,3 +18,18 @@ describe("wiki des données TFT", () => {
     expect(s.traits).toEqual([{ name: "K", kind: "Origin", desc: "s", tiers: [2, 4], levels: { 2: "a", 4: "b" } }]);
   });
 });
+
+describe("traductions des textes du wiki", () => {
+  it("presque tous les sorts et traits ont leur traduction française", async () => {
+    const { default: wiki } = await import("./set.wiki.json");
+    const { default: fr } = await import("./set.wiki.fr.json");
+    const { hashText } = await import("./hash");
+    const table = fr as Record<string, string>;
+    const missing = [
+      ...wiki.champions.filter((c) => c.ability?.desc && !table[hashText(c.ability.desc)]).map((c) => c.name),
+      ...wiki.traits.filter((t) => t.desc && !table[hashText(t.desc)]).map((t) => t.name),
+    ];
+    // A text the wiki changes shows in English until it is translated again, so the daily data update must not fail on a few of them.
+    expect(missing.length).toBeLessThan((wiki.champions.length + wiki.traits.length) * 0.1);
+  });
+});
