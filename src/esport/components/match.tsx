@@ -2,6 +2,7 @@ import { Link } from "@/i18n/navigation";
 import { LP_CIVS, type Match } from "@/esport/liquipedia/tournament";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
+import { votingState } from "@/core/predictions/scoring";
 import { cn } from "@/lib/utils";
 import { isLive, matchDate, playerHref } from "./format";
 
@@ -121,6 +122,7 @@ export function MatchCard({
   const hasGames = m.games.some((g) => g.winner || g.civs[0] || g.civs[1]);
   const detailed = Boolean(href) && (hasGames || featured);
   const live = isLive(m, now);
+  const votable = Boolean(href) && votingState(m, now) === "open";
   return (
     <div className={cn("group/match relative w-full min-w-0 text-sm", className)} tabIndex={hasGames ? 0 : undefined}>
       <div className={cn("overflow-hidden rounded-lg border bg-card", live ? "border-destructive/60" : featured ? "border-brand/60 shadow-stack" : "border-foreground/20")}>
@@ -139,6 +141,14 @@ export function MatchCard({
           );
         })}
         {(live || (featured && !m.winner)) && <WatchLinks m={m} />}
+        {votable && !detailed && (
+          <Link href={href!} className="flex items-center gap-1 border-t border-foreground/10 px-2 py-1 text-[11px] font-medium text-mustard hover:underline">
+            <span className="truncate">Pronostiquer avec des 1Coins</span>
+            <span className="ml-auto" aria-hidden>
+              →
+            </span>
+          </Link>
+        )}
         {detailed && (
           <Link
             href={href!}

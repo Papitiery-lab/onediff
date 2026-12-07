@@ -6,12 +6,13 @@ import { PageSources } from "@/components/common/page-sources";
 import { Card, CardContent } from "@/components/ui/card";
 import { currentUser } from "@/core/account/current";
 import { hasDatabase, type Db } from "@/core/db";
-import { COIN, predictionBadge, votingState } from "@/core/predictions/scoring";
-import { leaderboard, pendingTournaments, settleTournament, standingOf, userPredictions, wallet, type Ranking } from "@/core/predictions/store";
+import { COIN, predictionBadge, votingState, WEEKLY_COINS } from "@/core/predictions/scoring";
+import { claimBadgeCoins, leaderboard, pendingTournaments, settleTournament, standingOf, userPredictions, wallet, weeklyClaimed, type Ranking } from "@/core/predictions/store";
 import { matchDate, requestTime, tournamentHref } from "@/esport/components/format";
 import { aoe4Tournament, aoe4Tournaments } from "@/esport/liquipedia/client";
 import { wikiPage } from "@/esport/liquipedia/player";
 import type { Match } from "@/esport/liquipedia/tournament";
+import { WeeklyClaim } from "@/esport/components/weekly-claim";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -103,6 +104,9 @@ async function Content({ search }: { search: Promise<{ tri?: string }> }) {
     );
 
   await settleAll(c.db);
+  // Coins of the badge tiers earned in any game, paid once each.
+  const badgeCoins = await claimBadgeCoins(c.db, c.user.id);
+  const claimed = await weeklyClaimed(c.db, c.user.id);
   const [board, me, mine, w] = await Promise.all([
     leaderboard(c.db, null, 30, by),
     standingOf(c.db, c.user.id, null, by),
@@ -132,6 +136,12 @@ async function Content({ search }: { search: Promise<{ tri?: string }> }) {
           })()}
         </CardContent>
       </Card>
+
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        {claimed ? <p className="text-muted-foreground">{t("weeklyClaimed")}</p> : <WeeklyClaim amount={WEEKLY_COINS} />}
+        {badgeCoins > 0 && <p className="font-medium text-success">{t("badgeCoins", { n: badgeCoins })}</p>}
+        <p className="text-xs text-muted-foreground">{t("earnHelp")}</p>
+      </div>
 
       <Suspense fallback={<p className="text-sm text-muted-foreground">{t("loading")}</p>}>
         <Open now={now} />
