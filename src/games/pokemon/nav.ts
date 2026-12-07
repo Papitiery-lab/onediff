@@ -28,7 +28,11 @@ export const POKEMON_NAV: GameNav = {
         { href: "/pokemon-champions/simulateur", label: "pkmSimulator", desc: "pkmSimulatorDesc" },
       ],
     },
-    { label: "competition", href: "/pokemon-champions/esport", icon: "competition", links: [{ href: "/pokemon-champions/esport", label: "tournaments", desc: "pkmTournamentsDesc" }] },
+    { label: "competition", href: "/pokemon-champions/esport", icon: "competition", links: [
+        { href: "/pokemon-champions/esport", label: "tournaments", desc: "pkmTournamentsDesc" },
+        { href: "/pronostics", label: "predictions", desc: "predictionsDesc" },
+      ],
+    },
     { label: "myResults", href: "/pokemon-champions/joueur", icon: "me" },
   ],
 };

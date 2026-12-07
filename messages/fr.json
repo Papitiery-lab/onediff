@@ -1940,7 +1940,14 @@
     "weeklyDone": "+{n} 1Coins, bonne semaine !",
     "weeklyClaimed": "Prime de la semaine récupérée, la prochaine arrive lundi.",
     "badgeCoins": "+{n} 1Coins pour tes nouveaux badges",
-    "earnHelp": "Gagne des 1Coins en pronostiquant juste, avec la prime de chaque semaine et en débloquant des paliers de badges."
+    "earnHelp": "Gagne des 1Coins en pronostiquant juste, avec la prime de chaque semaine et en débloquant des paliers de badges.",
+    "how1": "Ouvre un tournoi dans Compétition, puis ses matchs : chaque match à venir a ses boutons de vote.",
+    "how2": "Choisis le vainqueur et mise des 1Coins si tu veux. Tu peux changer jusqu'au début du match.",
+    "how3": "Un bon pari te rapporte des points et une part de la cagnotte, qui te font monter au classement.",
+    "games": "Jeux",
+    "allGames": "Tous les jeux",
+    "soon": "bientôt",
+    "guide": "Comment ça marche"
   },
   "Pokemon": {
     "homeTitle": "Pokémon Champions",

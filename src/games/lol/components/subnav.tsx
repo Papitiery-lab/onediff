@@ -29,7 +29,15 @@ export const LOL_NAV: GameNav = {
         { href: "/lol/runes", label: "runes" },
       ],
     },
-    { label: "esport", href: "/lol/esport", icon: "esport" },
+    {
+      label: "esport",
+      href: "/lol/esport",
+      icon: "esport",
+      links: [
+        { href: "/lol/esport", label: "tournaments", desc: "tournamentsDesc" },
+        { href: "/pronostics", label: "predictions", desc: "predictionsDesc" },
+      ],
+    },
     { label: "videos", href: "/lol/videos", icon: "videos" },
     { label: "me", href: "/lol/joueurs", icon: "me" },
   ],
