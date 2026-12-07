@@ -30,6 +30,7 @@ export const LOL_NAV: GameNav = {
       ],
     },
     { label: "esport", href: "/lol/esport", icon: "esport" },
+    { label: "videos", href: "/lol/videos", icon: "videos" },
     { label: "me", href: "/lol/joueurs", icon: "me" },
   ],
 };

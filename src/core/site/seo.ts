@@ -61,6 +61,8 @@ type SeoKey =
   | "lol"
   | "lolChampions"
   | "lolTierList"
+  | "lolEsport"
+  | "lolVideos"
   | "sc2"
   | "tft"
   | "patches";
