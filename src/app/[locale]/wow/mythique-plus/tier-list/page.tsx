@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import { getSeason, getSpecUsage, type SpecUse } from "@/games/wow/raiderio";
+import { ClassIcon } from "@/games/wow/components/class-icon";
 import { WowSources } from "@/games/wow/components/wow-parts";
 
 export async function generateMetadata() {
@@ -36,7 +37,8 @@ async function Tiers() {
                     </span>
                     <ul className="flex flex-1 flex-wrap gap-2">
                       {row.map((s) => (
-                        <li key={s.cls + s.spec} className="rounded-lg border border-border bg-background/50 px-3 py-1.5 text-sm" style={{ borderLeft: `4px solid ${CLASS_COLOR[s.cls] ?? "#888"}` }}>
+                        <li key={s.cls + s.spec} className="flex items-center gap-2 rounded-lg border border-border bg-background/50 px-2.5 py-1.5 text-sm" style={{ borderLeft: `4px solid ${CLASS_COLOR[s.cls] ?? "#888"}` }}>
+                          <Suspense fallback={null}><ClassIcon cls={s.cls} spec={s.spec} size={28} /></Suspense>
                           <span className="font-semibold">{s.spec}</span> <span className="text-muted-foreground">{s.cls}</span>
                           <span className="score ml-2 text-xs text-muted-foreground">{t("tierShare", { pct: Math.round(s.share * 100) })}</span>
                         </li>

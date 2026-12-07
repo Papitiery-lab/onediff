@@ -406,6 +406,7 @@ export async function getClassIcons(): Promise<ClassIcons | null> {
     cacheLife("minutes");
     return null;
   }
+}
 
 export type Profession = { name: string; skill: number; max: number; primary: boolean };
 export type PvpBracket = { label: string; rating: number; played: number; won: number };
@@ -514,6 +515,39 @@ export async function getGuild(region: string, realm: string, name: string, loca
   } catch (e) {
     console.error(e);
     cacheLife("seconds");
+    return null;
+  }
+}
+
+export type PvpEntry = { rank: number; name: string; realmSlug: string; faction: string; rating: number; played: number; won: number };
+export const PVP_BRACKETS = ["2v2", "3v3", "rbg"] as const;
+export type PvpBracketId = (typeof PVP_BRACKETS)[number];
+
+/** Top of the current PvP season for a bracket (dynamic game data). Class is not in this feed. Null when unreachable. */
+export async function getPvpLeaderboard(bracket: PvpBracketId, region = "eu", locale = "fr_FR"): Promise<{ season: number; entries: PvpEntry[] } | null> {
+  "use cache: remote";
+  const t = await token();
+  if (!t) return null;
+  const get = async <T>(path: string): Promise<T | null> => {
+    const r = await fetch(`https://${region}.api.blizzard.com/data/wow/${path}?namespace=dynamic-${region}&locale=${locale}`, { headers: { Authorization: `Bearer ${t}` } });
+    return r.ok ? ((await r.json()) as T) : null;
+  };
+  try {
+    const idx = await get<{ current_season?: { id?: number } }>("pvp-season/index");
+    const id = idx?.current_season?.id;
+    if (!id) throw new Error("Blizzard PvP season unreadable");
+    const lb = await get<{ entries?: { character?: { name?: string; realm?: { slug?: string } }; faction?: { type?: string }; rank?: number; rating?: number; season_match_statistics?: { played?: number; won?: number } }[] }>(`pvp-season/${id}/pvp-leaderboard/${bracket}`);
+    if (!lb) throw new Error("Blizzard PvP leaderboard unreadable");
+    cacheLife("hours");
+    return {
+      season: id,
+      entries: (lb.entries ?? []).flatMap((e) =>
+        e.character?.name && e.character.realm?.slug ? [{ rank: e.rank ?? 0, name: e.character.name, realmSlug: e.character.realm.slug, faction: e.faction?.type ?? "", rating: e.rating ?? 0, played: e.season_match_statistics?.played ?? 0, won: e.season_match_statistics?.won ?? 0 }] : [],
+      ).slice(0, 100),
+    };
+  } catch (e) {
+    console.error(e);
+    cacheLife("minutes");
     return null;
   }
 }

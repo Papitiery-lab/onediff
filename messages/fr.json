@@ -3632,7 +3632,14 @@
     "guildNotFound": "Guilde introuvable. Vérifie le nom et le royaume.",
     "guildMembers": "{n} membres",
     "guildRoster": "Membres",
-    "guildIntro": "Retrouve une guilde et ses membres, comme dans l'armurerie."
+    "guildIntro": "Retrouve une guilde et ses membres, comme dans l'armurerie.",
+    "pvpMetaTitle": "Méta PvP",
+    "pvpMetaIntro": "Le haut du classement de la saison JcJ en cours, par mode. Cliquer sur un joueur ouvre sa fiche.",
+    "pvpDown": "Le classement JcJ de Blizzard est indisponible pour l'instant.",
+    "routesTitle": "Routes Mythique+",
+    "routesIntro": "Les donjons de la saison avec leurs routes.",
+    "routesSoon": "Routes en préparation, avec l'accord de Keystone.guru.",
+    "routesCredit": "Routes et données de donjon : Keystone.guru"
   },
   "PokemonArena": {
     "builderTeam": "Mon équipe du constructeur",

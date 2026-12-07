@@ -3632,7 +3632,14 @@
     "guildNotFound": "Guild not found. Check the name and realm.",
     "guildMembers": "{n} members",
     "guildRoster": "Members",
-    "guildIntro": "Find a guild and its members, like in the armory."
+    "guildIntro": "Find a guild and its members, like in the armory.",
+    "pvpMetaTitle": "PvP meta",
+    "pvpMetaIntro": "The top of the current PvP season ladder, by mode. Click a player to open their sheet.",
+    "pvpDown": "Blizzard's PvP ladder is unavailable right now.",
+    "routesTitle": "Mythic+ routes",
+    "routesIntro": "The season's dungeons with their routes.",
+    "routesSoon": "Routes coming, with Keystone.guru's agreement.",
+    "routesCredit": "Routes and dungeon data: Keystone.guru"
   },
   "PokemonArena": {
     "builderTeam": "My team from the builder",

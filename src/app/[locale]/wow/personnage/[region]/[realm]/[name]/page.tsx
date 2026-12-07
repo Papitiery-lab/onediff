@@ -11,6 +11,7 @@ import { getCharacterLogs, WCL } from "@/games/wow/wcl";
 import { goalProgress, isRegion, readGoal } from "@/games/wow/model";
 import { ArmorySection, TalentTreeSection } from "@/games/wow/components/armory";
 import { AchievementsBlock, GuildLink, LogsBlock, ProfessionsBlock, PvpBlock, SeasonsBlock } from "@/games/wow/components/sheet-parts";
+import { ClassIcon } from "@/games/wow/components/class-icon";
 import { FavoriteButton } from "@/games/wow/components/favorites";
 import { GoalBar, WowSources } from "@/games/wow/components/wow-parts";
 
@@ -65,7 +66,10 @@ async function Fiche({ params, searchParams }: { params: Promise<{ region: strin
       <header className="flex items-center gap-4">
         {(rio?.thumbnail ?? armory?.avatar) && <img src={(rio?.thumbnail ?? armory?.avatar)!} alt="" width={72} height={72} className="size-16 shrink-0 rounded-xl border border-border sm:size-[72px]" />}
         <div className="min-w-0">
-          <h1 className="truncate text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+          <h1 className="flex items-center gap-2 truncate text-3xl font-semibold tracking-tight sm:text-4xl">
+            {cls && <Suspense fallback={null}><ClassIcon cls={cls} spec={specName} size={36} /></Suspense>}
+            <span className="truncate">{title}</span>
+          </h1>
           <p className="text-sm text-muted-foreground sm:text-base">
             {(rio?.realm ?? bliz?.realm ?? realm)} · {region.toUpperCase()} · {meta}
           </p>
