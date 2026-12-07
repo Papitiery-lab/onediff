@@ -107,6 +107,7 @@ export const GAME_TILE_COLOR: Record<string, string> = {
   "sc2": "#4f8dff",
   "tft": "#9b6bff",
   "wow": "#4f7dff",
+  "wow-forever": "#2fbf8f",
   "cs2": "#c08a3a",
   "valorant": "#ff4655",
   "pokemon-champions": "#ff2f7d",
@@ -115,3 +116,6 @@ export const GAME_TILE_COLOR: Record<string, string> = {
 
 /** Counter-Strike 2: a tile cut in two, gold and navy (the two sides). */
 export const GAME_TILE_BACKGROUND: Record<string, string> = { cs2: "linear-gradient(100deg, #f5a623 50%, #283a82 50%)" };
+
+/** WoW Forever wears the WoW pictogram in its own colour (two games, one family). */
+GAME_GLYPHS["wow-forever"] = GAME_GLYPHS["wow"];

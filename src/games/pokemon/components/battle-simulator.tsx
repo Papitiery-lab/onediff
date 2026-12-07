@@ -1,8 +1,8 @@
 "use client";
 
-import { ArrowLeftRight } from "lucide-react";
+import { ArrowDown, ArrowLeftRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { LocalCombobox, type ComboOption } from "@/components/common/local-combobox";
 import { cn } from "@/lib/utils";
 import { num, pct, type Lang } from "@/i18n/format";
@@ -200,7 +200,29 @@ function Row({ id, att, def, field, bp, side }: { id: string; att: Combatant; de
 const WEATHER: Weather[] = ["", "sun", "rain", "sand", "snow"];
 const TERRAIN: Terrain[] = ["", "electric", "grassy", "misty", "psychic"];
 
+/**
+ * On a phone the damage comes after both long editors: a button floating over the bottom bar jumps to it, and hides
+ * while the damage is on screen.
+ */
+function JumpToResults({ target, label }: { target: RefObject<HTMLDivElement | null>; label: string }) {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = target.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "0px 0px -30% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [target]);
+  if (visible) return null;
+  return (
+    <button type="button" onClick={() => target.current?.scrollIntoView({ behavior: "smooth", block: "start" })} className="fixed right-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-30 inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-on-brand shadow-xl lg:hidden">
+      <ArrowDown className="size-4" aria-hidden /> {label}
+    </button>
+  );
+}
+
 export function BattleSimulator({ initial }: { initial: [string, string] }) {
+  const results = useRef<HTMLDivElement>(null);
   const t = useTranslations("PokemonSim");
   const lang = useLocale() as Lang;
   const [a, setA] = useState<Side>(() => sideFrom(initial[0]));
@@ -270,8 +292,9 @@ export function BattleSimulator({ initial }: { initial: [string, string] }) {
         <p className="text-xs text-muted-foreground">{t("fieldHint")}</p>
       </section>
 
+      {ca && cb && <JumpToResults target={results} label={t("seeDamage")} />}
       {ca && cb && (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div ref={results} className="grid scroll-mt-20 gap-4 lg:grid-cols-2">
           {([["a", ca, cb, a], ["b", cb, ca, b]] as const).map(([side, att, def, s]) => (
             <section key={side} className="space-y-3">
               <h2 className="flex items-center gap-2 text-xl font-bold">

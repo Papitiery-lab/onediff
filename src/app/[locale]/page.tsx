@@ -26,6 +26,7 @@ const GAMES: Game[] = [
   { name: "Pokémon Champions", href: "/pokemon-champions", scene: { game: "pokemon-champions", top: "#ffcb05", mid: "#3b5ba7" } },
   { name: "Teamfight Tactics", href: "/tft", preview: true, scene: { game: "tft", top: "#e8c46a", mid: "#0f4a5a" } },
   { name: "World of Warcraft", href: "/wow", scene: { game: "wow", top: "#7fb0ff", mid: "#1f3f8f" } },
+  { name: "WoW Forever", href: "/wow/forever", preview: true, scene: { game: "wow-forever", top: "#7fe0b8", mid: "#1f6f55" } },
 ];
 // The games to come are not tiles any more (benchmark 06/12): one discreet row of links under the open games.
 

@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/common/empty-state";
 import { clock, shortDate, type Lang } from "@/i18n/format";
 import { getAffixes, getLevels, getSeason, getTopRuns } from "@/games/wow/raiderio";
 import { DEFAULT_GOAL, characterPath, isRegion, type WowRegion } from "@/games/wow/model";
+import { ClassIcon } from "@/games/wow/components/class-icon";
 import { CharacterSearch, WowSources } from "@/games/wow/components/wow-parts";
 
 export async function generateMetadata() {
@@ -137,8 +138,9 @@ async function Runs({ searchParams }: { searchParams: SP }) {
                 </span>
                 <span className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-xs">
                   {run.roster.map((m) => (
-                    <Link key={`${m.name}-${m.realmSlug}`} href={characterPath({ region: isRegion(m.region) ? m.region : region, realm: m.realmSlug, name: m.name })} className="hover:text-brand-text hover:underline">
-                      {m.name} <span className="text-muted-foreground">{m.spec} {m.cls}</span>
+                    <Link key={`${m.name}-${m.realmSlug}`} href={characterPath({ region: isRegion(m.region) ? m.region : region, realm: m.realmSlug, name: m.name })} className="inline-flex items-center gap-1 hover:text-brand-text hover:underline">
+                      <Suspense fallback={null}><ClassIcon cls={m.cls} spec={m.spec} size={18} /></Suspense>
+                      {m.name}
                     </Link>
                   ))}
                 </span>

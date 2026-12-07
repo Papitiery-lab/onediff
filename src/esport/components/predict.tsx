@@ -37,6 +37,8 @@ export function PredictButtons({
   const [stake, setStake] = useState(initialStake);
   const [available, setAvailable] = useState(initialAvailable);
   const [busy, setBusy] = useState(false);
+  /** The amount typed in the free field (Martin, 07/12: any amount, not only the chips). */
+  const [typed, setTyped] = useState("");
   const max = available + (pick ? stake : 0);
 
   async function send(nextPick: 1 | 2 | null, nextStake: number) {
@@ -117,6 +119,38 @@ export function PredictButtons({
         ))}
         <span className="ml-auto text-xs text-muted-foreground tabular-nums">{t("available", { n: available })}</span>
       </div>
+      <form
+        className="flex flex-wrap items-center gap-2 text-sm"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const n = Math.min(max, Math.max(0, Math.floor(Number(typed))));
+          if (!Number.isFinite(n) || typed.trim() === "") return;
+          setTyped(String(n));
+          if (pick) send(pick, n);
+          else setStake(n);
+        }}
+      >
+        <label htmlFor={`stake-${matchKey}`} className="text-muted-foreground">
+          {t("stakeCustom")}
+        </label>
+        <input
+          id={`stake-${matchKey}`}
+          type="number"
+          inputMode="numeric"
+          min={0}
+          max={max}
+          step={1}
+          value={typed}
+          onChange={(e) => setTyped(e.target.value)}
+          placeholder={String(stake || "")}
+          disabled={busy}
+          className="h-9 w-28 rounded-md border border-border bg-background px-2 text-sm tabular-nums"
+        />
+        <button type="submit" disabled={busy || typed.trim() === ""} className="h-9 rounded-md border border-mustard px-3 text-xs font-medium hover:bg-mustard/15 disabled:opacity-50">
+          {t("stakeApply")}
+        </button>
+        {pick === null && stake > 0 && <span className="text-xs text-muted-foreground">{t("stakeReady", { n: stake })}</span>}
+      </form>
     </div>
   );
 }

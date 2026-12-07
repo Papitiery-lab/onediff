@@ -31,6 +31,7 @@ export type Character = {
   season: string | null;
   score: { all: number; dps: number; healer: number; tank: number; color: string | null };
   ranks: { world: number | null; region: number | null; realm: number | null } | null;
+  seasons: { season: string; all: number; dps: number; healer: number; tank: number }[];
   best: Run[];
   recent: Run[];
   raids: { raid: string; summary: string }[];
@@ -77,6 +78,11 @@ export function toCharacter(raw: Obj): Character | null {
     season: str(cur.season),
     score: { all: num(scores.all) ?? 0, dps: num(scores.dps) ?? 0, healer: num(scores.healer) ?? 0, tank: num(scores.tank) ?? 0, color: str(segAll.color) },
     ranks: ranks ? { world: num(ranks.world), region: num(ranks.region), realm: num(ranks.realm) } : null,
+    seasons: seasons.flatMap((x) => {
+      const sc = (x.scores as Obj) ?? {};
+      const season = str(x.season);
+      return season && (num(sc.all) ?? 0) > 0 ? [{ season, all: num(sc.all) ?? 0, dps: num(sc.dps) ?? 0, healer: num(sc.healer) ?? 0, tank: num(sc.tank) ?? 0 }] : [];
+    }),
     best: runs(raw.mythic_plus_best_runs).sort((a, b) => b.score - a.score),
     recent: runs(raw.mythic_plus_recent_runs).slice(0, 8),
     raids: raids.map(([raid, v]) => ({ raid, summary: str(v.summary) ?? "" })).filter((r) => r.summary).reverse().slice(0, 3),
@@ -86,15 +92,14 @@ export function toCharacter(raw: Obj): Character | null {
 /** "missing" when Raider.io has never seen the character; null when it can't be reached. */
 export async function getCharacter(region: string, realm: string, name: string, locale = "fr"): Promise<Character | "missing" | null> {
   "use cache: remote";
-  const q = new URLSearchParams({
-    region,
-    realm,
-    name,
-    locale,
-    fields: "gear,guild,mythic_plus_scores_by_season:current,mythic_plus_ranks,mythic_plus_best_runs,mythic_plus_recent_runs,raid_progression",
-  });
+  const base = { region, realm, name, locale };
+  const fields = (seasons: string) => `gear,guild,mythic_plus_scores_by_season:${seasons},mythic_plus_ranks,mythic_plus_best_runs,mythic_plus_recent_runs,raid_progression`;
+  const slugs = (await getSeason())?.all.map((x) => x.slug).join(":") ?? "";
   try {
-    const res = await fetch(`${RAIDERIO}/api/v1/characters/profile?${q}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
+    const call = (seasons: string) => fetch(`${RAIDERIO}/api/v1/characters/profile?${new URLSearchParams({ ...base, fields: fields(seasons) })}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
+    // All seasons of the expansion; a rejected season list falls back to the current one.
+    let res = await call(slugs ? `current:${slugs}` : "current");
+    if (res.status === 400 && slugs) res = await call("current");
     if (res.status === 400 || res.status === 404) {
       cacheLife("minutes");
       return "missing";
@@ -173,7 +178,7 @@ export async function searchCharacters(term: string): Promise<Hit[] | null> {
 }
 
 export type Dungeon = { slug: string; name: string; short: string; timerMs: number; icon: string | null };
-export type Season = { slug: string; name: string; dungeons: Dungeon[] };
+export type Season = { slug: string; name: string; dungeons: Dungeon[]; all: { slug: string; name: string }[] };
 
 /** The current Mythic+ season and its dungeons: the newest expansion that has one. */
 export async function getSeason(): Promise<Season | null> {
@@ -189,6 +194,7 @@ export async function getSeason(): Promise<Season | null> {
       return {
         slug: str(s.slug) ?? "",
         name: str(s.name) ?? "",
+        all: (j.seasons ?? []).flatMap((x) => (str(x.slug) ? [{ slug: str(x.slug)!, name: str(x.name) ?? "" }] : [])),
         dungeons: ((s.dungeons as Obj[]) ?? []).map((d) => ({ slug: str(d.slug) ?? "", name: str(d.name) ?? "", short: str(d.short_name) ?? "", timerMs: (num(d.keystone_timer_seconds) ?? 0) * 1000, icon: str(d.icon_url) })).filter((d) => d.slug),
       };
     }

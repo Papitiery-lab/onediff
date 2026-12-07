@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { SOON_GAMES } from "@/games/soon/catalog";
-import { RAIL } from "./game-rail";
+import { RAIL, inGame } from "./game-rail";
 import { GameTile } from "./game-tile";
 
 /**
@@ -96,7 +96,7 @@ function Switcher({ path }: { path: string }) {
             </li>
             <li aria-hidden className="mx-2 my-1 h-px bg-border" />
             {RAIL.map((g) => {
-              const active = path === g.href || path.startsWith(`${g.href}/`);
+              const active = inGame(path, g.href);
               return (
                 <li key={g.href}>
                   <Link href={g.href} className={row(active)} aria-current={active ? "page" : undefined}>
