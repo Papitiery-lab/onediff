@@ -22,3 +22,13 @@ describe("videoMentionsCiv", () => {
     expect(videoMentionsCiv(v("Mongols"), "nope")).toBe(false);
   });
 });
+
+describe("isTierListVideo", () => {
+  it("spots tier lists in the title or description", async () => {
+    const { isTierListVideo } = await import("./civ-match");
+    expect(isTierListVideo({ title: "AoE4 Tier List patch 17.1" })).toBe(true);
+    expect(isTierListVideo({ title: "La tierlist des civs" })).toBe(true);
+    expect(isTierListVideo({ title: "Guide", description: "Ma tier-list du moment" })).toBe(true);
+    expect(isTierListVideo({ title: "Mongols build order" })).toBe(false);
+  });
+});

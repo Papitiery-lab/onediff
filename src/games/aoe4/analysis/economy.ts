@@ -139,7 +139,8 @@ export function economyReport(summary: GameSummary, profileId: number, fights: F
   const avg = (ps: SummaryPlayer[], f: (p: SummaryPlayer) => number) => (ps.length ? ps.reduce((n, p) => n + f(p), 0) / ps.length : 0);
   const income: IncomePoint[] = (series(me).timestamps ?? []).map((t) => ({
     at: t,
-    mine: Math.round(avg(mine, (p) => incomeAt(p, t))),
+    // The player being read, not the team average (Martin, 07/12): in a team game, that player's own economy.
+    mine: Math.round(incomeAt(me, t)),
     theirs: Math.round(avg(theirs, (p) => incomeAt(p, t))),
   }));
 

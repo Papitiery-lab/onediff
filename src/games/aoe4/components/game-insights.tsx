@@ -73,7 +73,9 @@ export function PlayersOverview({ report, insights, viewer }: { report: GameRepo
                       <p className="mt-2 text-sm">
                         <span className="font-pixel text-[11px] uppercase text-muted-foreground">Ouverture </span>
                         <span className="font-medium">{ins.opening.label}</span>{" "}
-                        <span className="tabular-nums text-muted-foreground">{ins.opening.confidence} %</span>
+                        <span className="tabular-nums text-muted-foreground" title="Notre certitude que cette ouverture est la bonne, d’après les premiers bâtiments et unités du build order.">
+                          (sûr à {ins.opening.confidence} %)
+                        </span>
                       </p>
                       {ins.opening.reason && <p className="text-xs text-muted-foreground">{ins.opening.reason}</p>}
                       {ins.titles.length > 0 && (

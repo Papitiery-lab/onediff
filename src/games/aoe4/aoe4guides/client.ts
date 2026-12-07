@@ -70,6 +70,11 @@ export function normalizeBuild(build: BuildOrder): BuildOrder {
   return { ...build, steps: sections };
 }
 
+/** Creators whose builds come first, without any mark on the page (Martin, 07/12). */
+const PRIORITY_CREATORS = /valdi|swagg|beast/i;
+export const isPriorityBuild = (b: Pick<BuildOrder, "creatorName" | "author">) => PRIORITY_CREATORS.test(`${b.creatorName ?? ""} ${b.author ?? ""}`);
+export const byPriorityThenScore = (a: BuildOrder, b: BuildOrder) => Number(isPriorityBuild(b)) - Number(isPriorityBuild(a)) || b.score - a.score;
+
 /**
  * Up to 30 builds for one civilization (or all): the API returns 10 per ordering and has no
  * pagination, so the three orderings are merged. Each call is cached, so this stays 3 requests per hour at most.
@@ -80,5 +85,5 @@ export async function listBuildsWide(civ?: CivCode): Promise<BuildOrder[]> {
   const lists = await Promise.all(ORDER_BY.map((o) => listBuilds(civ, o).catch(() => [] as BuildOrder[])));
   const byId = new Map<string, BuildOrder>();
   for (const b of lists.flat()) if (!byId.has(b.id)) byId.set(b.id, b);
-  return [...byId.values()].sort((a, b) => b.score - a.score);
+  return [...byId.values()].sort(byPriorityThenScore);
 }

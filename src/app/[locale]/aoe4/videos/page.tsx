@@ -8,7 +8,7 @@ import { civCodeLabel } from "@/games/aoe4/aoe4guides/civs";
 import { aoe4Videos } from "@/games/aoe4/youtube/client";
 import { CHANNELS } from "@/games/aoe4/youtube/channels";
 import { latest, mostViewed, youtubeId, type Video } from "@/games/aoe4/youtube/feed";
-import { videoMentionsCiv } from "@/games/aoe4/youtube/civ-match";
+import { isTierListVideo, videoMentionsCiv } from "@/games/aoe4/youtube/civ-match";
 import { CivPicker } from "@/games/aoe4/components/civ-picker";
 import { CIV_IDS, civLabel } from "@/games/aoe4/aoe4world/labels";
 import { VideoCard } from "@/games/aoe4/components/video-card";
@@ -36,19 +36,22 @@ function Section({ title, hint, children }: { title: string; hint?: string; chil
   );
 }
 
-async function ChannelVideos({ searchParams }: { searchParams: Promise<{ langue?: string; civ?: string }> }) {
-  const { langue, civ: civParam } = await searchParams;
+async function ChannelVideos({ searchParams }: { searchParams: Promise<{ langue?: string; civ?: string; tier?: string }> }) {
+  const { langue, civ: civParam, tier: tierParam } = await searchParams;
+  const tier = tierParam === "1";
   const civ = civParam && CIV_IDS.includes(civParam) ? civParam : undefined;
   const only = isVideoLang(langue) ? langue : undefined;
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("Aoe4Videos");
   const all = await aoe4Videos();
   const byLang = only ? all.filter((v) => v.lang === only) : all;
-  const videos = civ ? byLang.filter((v) => videoMentionsCiv(v, civ)) : byLang;
-  const href = (l?: string, c?: string) => {
+  const byCiv = civ ? byLang.filter((v) => videoMentionsCiv(v, civ)) : byLang;
+  const videos = tier ? byCiv.filter(isTierListVideo) : byCiv;
+  const href = (l?: string, c?: string, tl = tier) => {
     const q = new URLSearchParams();
     if (l) q.set("langue", l);
     if (c) q.set("civ", c);
+    if (tl) q.set("tier", "1");
     return q.size ? `/aoe4/videos?${q}` : "/aoe4/videos";
   };
   const meta = (v: Video) =>
@@ -76,6 +79,17 @@ async function ChannelVideos({ searchParams }: { searchParams: Promise<{ langue?
             {t("lang", { l: l ?? "all" })}
           </Link>
         ))}
+        <Link
+          href={href(only, civ, !tier)}
+          scroll={false}
+          aria-pressed={tier}
+          className={cn(
+            "rounded-lg border px-3 py-1.5 text-sm transition-colors",
+            tier ? "border-info bg-info-surface font-semibold text-info-text" : "border-border text-muted-foreground hover:border-info/60 hover:text-foreground",
+          )}
+        >
+          {t("tierListOnly")}
+        </Link>
       </nav>
 
       <CivPicker
@@ -147,7 +161,7 @@ export default async function VideosPage({ searchParams }: PageProps<"/[locale]/
         </PageSources>
       </header>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
-        <ChannelVideos searchParams={searchParams as Promise<{ langue?: string; civ?: string }>} />
+        <ChannelVideos searchParams={searchParams as Promise<{ langue?: string; civ?: string; tier?: string }>} />
       </Suspense>
       <Suspense fallback={null}>
         <BuildVideos />

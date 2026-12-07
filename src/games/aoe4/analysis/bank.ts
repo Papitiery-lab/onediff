@@ -21,12 +21,17 @@ export const MAXED_POP = 180;
 export const BANK_FROM = 300;
 
 /**
- * Resources an age-up costs (Martin, 07/12: saving for it is normal, only the excess is floating):
- * Feudal 400 food + 200 gold, Castle 1200 + 600, Imperial 2000 + 1200.
+ * What an age-up costs and how long its landmark takes to build (data.aoe4world, checked 07/12):
+ * Feudal 400 food + 200 gold, Castle 1200 + 600, Imperial 2400 + 1200. The resources are paid when
+ * the landmark is placed, `build` seconds before the age is reached, so the bank piles up before that.
  */
-export const AGE_UP_COST = { feudal: 600, castle: 1800, imperial: 3200 } as const;
-/** The landmark is placed (and paid) up to this long before the age is reached. */
-const AGE_UP_LEAD = 240;
+export const AGE_UP = {
+  feudal: { cost: 600, build: 190 },
+  castle: { cost: 1800, build: 220 },
+  imperial: { cost: 3600, build: 250 },
+} as const;
+/** Saving for an age-up is normal for this long before the landmark is placed. */
+const SAVING = 150;
 
 type AgeTimes = { feudalAt?: number | null; castleAt: number | null; imperialAt: number | null };
 
@@ -34,12 +39,12 @@ type AgeTimes = { feudalAt?: number | null; castleAt: number | null; imperialAt:
 export function ageUpAllowance(t: number, ages: AgeTimes): number {
   const next = (
     [
-      [ages.feudalAt, AGE_UP_COST.feudal],
-      [ages.castleAt, AGE_UP_COST.castle],
-      [ages.imperialAt, AGE_UP_COST.imperial],
+      [ages.feudalAt, AGE_UP.feudal],
+      [ages.castleAt, AGE_UP.castle],
+      [ages.imperialAt, AGE_UP.imperial],
     ] as const
-  ).find(([at]) => at != null && t <= at && t >= at - AGE_UP_LEAD);
-  return next ? next[1] : 0;
+  ).find(([at, up]) => at != null && t <= at - up.build + 15 && t >= at - up.build - SAVING);
+  return next ? next[1].cost : 0;
 }
 
 export type BankSample = { at: number; amount: number; phase: BankPhase; weight: number };

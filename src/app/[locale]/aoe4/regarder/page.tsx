@@ -33,6 +33,11 @@ function Row({ g, lang, t }: { g: WatchGame; lang: Lang; t: Awaited<ReturnType<t
     <li className={cn("grid gap-3 rounded-xl border bg-card p-3 sm:grid-cols-[1fr_auto] sm:items-center", g.result === "win" ? "border-l-4 border-l-success" : g.result === "loss" ? "border-l-4 border-l-danger" : "border-border")}>
       <div className="min-w-0 space-y-1.5">
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          {g.result && (
+            <span className={cn("rounded px-2 py-0.5 text-xs font-bold uppercase", g.result === "win" ? "bg-success text-white" : "bg-danger text-white")}>
+              {g.result === "win" ? t("win") : t("loss")}
+            </span>
+          )}
           <span className="font-semibold">{g.creator}</span>
           {g.league && <RankBadge level={`${g.league}_1`} size={20} label={false} />}
           {g.rating != null && <span className="font-mono text-xs text-muted-foreground tabular-nums">{g.rating}</span>}
@@ -45,6 +50,7 @@ function Row({ g, lang, t }: { g: WatchGame; lang: Lang; t: Awaited<ReturnType<t
           <span className="font-medium">{civLabel(g.civ, lang)}</span>
           <span className="text-xs text-muted-foreground">{t("vs")}</span>
           <span className="flex gap-1">{g.against.map(flag)}</span>
+          <span className="text-muted-foreground">{g.opponents.join(", ")}</span>
         </p>
       </div>
       <div className="flex flex-wrap gap-2">

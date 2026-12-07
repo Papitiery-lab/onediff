@@ -48,7 +48,7 @@ import { ArmyChart } from "@/games/aoe4/components/army-chart";
 import { BuildsFaceToFace } from "@/games/aoe4/components/builds-face-to-face";
 import { compositionsByPhase } from "@/games/aoe4/analysis/compositions";
 import { getUnits } from "@/games/aoe4/data/counters";
-import { listBuilds } from "@/games/aoe4/aoe4guides/client";
+import { listBuildsWide } from "@/games/aoe4/aoe4guides/client";
 import { civCodeFromSlug } from "@/games/aoe4/aoe4guides/civs";
 import type { BuildOrder } from "@/games/aoe4/aoe4guides/types";
 import { compareToBuild, referenceCheckpoints } from "@/games/aoe4/analysis/build-compare";
@@ -115,7 +115,7 @@ function H2({ id, children }: { id: string; children: React.ReactNode }) {
 async function comparableBuilds(civ: string): Promise<BuildOrder[]> {
   const code = civCodeFromSlug(civ);
   if (!code) return [];
-  const builds = await listBuilds(code).catch(() => []);
+  const builds = await listBuildsWide(code).catch(() => []);
   return builds.filter((b) => b.ageTimings?.feudal || referenceCheckpoints(b).length >= 4).slice(0, 6);
 }
 
