@@ -90,3 +90,32 @@ export async function getEncounterTop(encounter: number, className: string, spec
     return null;
   }
 }
+
+export type CharacterLogs = { best: number | null; median: number | null; bosses: { name: string; percent: number; kills: number; spec: string }[] };
+
+/** Warcraft Logs ranking of one character (best and median percentile, per boss) in the latest raid zone. Null when unknown or unreachable. */
+export async function getCharacterLogs(region: string, realmSlug: string, name: string): Promise<CharacterLogs | null> {
+  "use cache: remote";
+  if (!hasWclKey()) return null;
+  try {
+    const esc = (v: string) => v.replace(/["\\]/g, "");
+    const d = await gql<{ characterData?: { character?: { zoneRankings?: unknown } | null } }>(
+      `{ characterData { character(name: "${esc(name)}", serverSlug: "${esc(realmSlug)}", serverRegion: "${esc(region)}") { zoneRankings } } }`,
+    );
+    const z = d.characterData?.character?.zoneRankings as { bestPerformanceAverage?: number; medianPerformanceAverage?: number; rankings?: { encounter?: { name?: string }; rankPercent?: number | null; totalKills?: number; spec?: string }[] } | null | undefined;
+    if (!z) {
+      cacheLife("minutes");
+      return null;
+    }
+    cacheLife("hours");
+    return {
+      best: typeof z.bestPerformanceAverage === "number" ? Math.round(z.bestPerformanceAverage) : null,
+      median: typeof z.medianPerformanceAverage === "number" ? Math.round(z.medianPerformanceAverage) : null,
+      bosses: (z.rankings ?? []).flatMap((r) => (r.encounter?.name && typeof r.rankPercent === "number" ? [{ name: r.encounter.name, percent: Math.round(r.rankPercent), kills: r.totalKills ?? 0, spec: r.spec ?? "" }] : [])),
+    };
+  } catch (e) {
+    console.error(e);
+    cacheLife("minutes");
+    return null;
+  }
+}

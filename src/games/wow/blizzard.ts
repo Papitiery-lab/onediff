@@ -234,7 +234,8 @@ export async function getItem(id: number, locale = "fr_FR"): Promise<ItemInfo | 
 export type ArmoryItem = { slot: string; slotType: string; id: number; name: string; quality: string; level: number | null; icon: string | null; enchant: string | null; gems: number };
 export type ArmoryStat = { label: string; value: number; pct?: number };
 export type ArmoryTalents = { spec: string; specId: number | null; active: boolean; talents: { id: number; name: string; rank: number }[] };
-export type Armory = { render: string | null; avatar: string | null; items: ArmoryItem[]; stats: ArmoryStat[]; specs: ArmoryTalents[] };
+export type ArmorySet = { name: string; worn: number; total: number; effects: { text: string; required: number; active: boolean }[] };
+export type Armory = { render: string | null; avatar: string | null; items: ArmoryItem[]; stats: ArmoryStat[]; specs: ArmoryTalents[]; sets: ArmorySet[] };
 
 /**
  * What the Blizzard armory shows beyond the summary: character render, equipment with icons, main stats, specs and chosen talents.
@@ -266,7 +267,7 @@ async function loadArmory(region: string, path: string, namespace: string, local
   };
   type Named = { name?: string; type?: string };
   const [eq, media, st, sp] = await Promise.all([
-    get<{ equipped_items?: { slot?: Named; item?: { id?: number }; name?: string; quality?: Named; level?: { value?: number }; enchantments?: { display_string?: string }[]; sockets?: unknown[] }[] }>("equipment"),
+    get<{ equipped_items?: { slot?: Named; item?: { id?: number }; name?: string; quality?: Named; level?: { value?: number }; enchantments?: { display_string?: string }[]; sockets?: unknown[]; set?: { item_set?: { id?: number; name?: string }; items?: { is_equipped?: boolean }[]; effects?: { display_string?: string; required_count?: number; is_active?: boolean }[] } }[] }>("equipment"),
     get<{ assets?: { key?: string; value?: string }[] }>("character-media"),
     get<{ strength?: { effective?: number }; agility?: { effective?: number }; intellect?: { effective?: number }; stamina?: { effective?: number }; melee_crit?: { rating?: number; value?: number }; spell_crit?: { rating?: number; value?: number }; melee_haste?: { rating?: number; value?: number }; mastery?: { rating?: number; value?: number }; versatility?: number; versatility_damage_done_bonus?: number; health?: number }>("statistics"),
     get<{ specializations?: { specialization?: Named & { id?: number }; loadouts?: { is_active?: boolean; selected_class_talents?: { tooltip?: { talent?: { id?: number; name?: string }; spell_tooltip?: { spell?: { name?: string } } }; rank?: number }[]; selected_spec_talents?: { tooltip?: { talent?: { id?: number; name?: string }; spell_tooltip?: { spell?: { name?: string } } }; rank?: number }[] }[] }[]; active_specialization?: Named }>("specializations"),
@@ -291,6 +292,18 @@ async function loadArmory(region: string, path: string, namespace: string, local
       };
     }),
   );
+  const sets: ArmorySet[] = [];
+  for (const i of eq?.equipped_items ?? []) {
+    const st2 = i.set;
+    const id = st2?.item_set?.id;
+    if (!st2 || !id || sets.some((x) => x.name === st2.item_set?.name)) continue;
+    sets.push({
+      name: st2.item_set?.name ?? "",
+      worn: (st2.items ?? []).filter((x) => x.is_equipped).length,
+      total: st2.items?.length ?? 0,
+      effects: (st2.effects ?? []).map((e) => ({ text: e.display_string ?? "", required: e.required_count ?? 0, active: Boolean(e.is_active) })).filter((e) => e.text),
+    });
+  }
   const asset = (k: string) => media?.assets?.find((a) => a.key === k)?.value ?? null;
   const stats: ArmoryStat[] = [];
   const push = (label: string, value: number | undefined, pct?: number) => value ? stats.push({ label, value: Math.round(value), pct: pct === undefined ? undefined : Math.round(pct * 10) / 10 }) : null;
@@ -317,7 +330,7 @@ async function loadArmory(region: string, path: string, namespace: string, local
     };
   });
   cacheLife("hours");
-  return { render: asset("main-raw") ?? asset("main"), avatar: asset("avatar"), items, stats, specs };
+  return { render: asset("main-raw") ?? asset("main"), avatar: asset("avatar"), items, stats, specs, sets };
 }
 
 
@@ -348,6 +361,118 @@ export async function getTalentTree(specId: number, locale = "fr_FR", region = "
   } catch (e) {
     console.error(e);
     cacheLife("minutes");
+    return null;
+  }
+}
+
+
+export type Profession = { name: string; skill: number; max: number; primary: boolean };
+export type PvpBracket = { label: string; rating: number; played: number; won: number };
+export type Extras = {
+  professions: Profession[];
+  achievementPoints: number | null;
+  recentAchievements: { name: string; at: number }[];
+  honorLevel: number | null;
+  honorableKills: number | null;
+  pvp: PvpBracket[];
+  guild: { name: string; realmSlug: string } | null;
+};
+
+/**
+ * Rest of the armory (retail): professions, achievements, PvP ratings and honor, guild. Every block optional. Past PvP seasons are not exposed
+ * by Blizzard's profile API, so only the current season shows. Null without key.
+ */
+export async function getCharacterExtras(region: string, realm: string, name: string, locale = "fr_FR"): Promise<Extras | null> {
+  "use cache: remote";
+  return loadExtras(region, `${encodeURIComponent(realm)}/${encodeURIComponent(name.toLowerCase())}`, `profile-${region}`, locale);
+}
+
+/** The same extras for a WoW Forever character (undocumented namespace: any block may be missing). */
+export async function getForeverExtras(region: string, name: string, surname: string, locale = "fr_FR"): Promise<Extras | null> {
+  "use cache: remote";
+  return loadExtras(region, `${encodeURIComponent(name.toLowerCase())}-${encodeURIComponent(surname.toLowerCase())}`, `profile-forever-${region}`, locale);
+}
+
+async function loadExtras(region: string, path: string, namespace: string, locale: string): Promise<Extras | null> {
+  const t = await token();
+  if (!t) return null;
+  const base = `https://${region}.api.blizzard.com/profile/wow/character/${path}`;
+  const q = `namespace=${namespace}&locale=${locale}`;
+  const get = async <T>(sub: string): Promise<T | null> => {
+    try {
+      const r = await fetch(`${base}${sub ? `/${sub}` : ""}?${q}`, { headers: { Authorization: `Bearer ${t}` } });
+      return r.ok ? ((await r.json()) as T) : null;
+    } catch {
+      return null;
+    }
+  };
+  type Named = { name?: string };
+  type Tier = { skill_points?: number; max_skill_points?: number };
+  type Prof = { profession?: Named; tiers?: Tier[] };
+  const BRACKETS = [["2v2", "ARENA_2v2"], ["3v3", "ARENA_3v3"], ["rbg", "BATTLEGROUND"]] as const;
+  const [profs, ach, pvp, summary, ...brackets] = await Promise.all([
+    get<{ primaries?: Prof[]; secondaries?: Prof[] }>("professions"),
+    get<{ total_points?: number; recent_events?: { achievement?: Named; timestamp?: number }[] }>("achievements"),
+    get<{ honor_level?: number; honorable_kills?: number }>("pvp-summary"),
+    get<{ guild?: { name?: string; realm?: { slug?: string } } }>(""),
+    ...BRACKETS.map(([b]) => get<{ rating?: number; season_match_statistics?: { played?: number; won?: number } }>(`pvp-bracket/${b}`)),
+  ]);
+  if (!profs && !ach && !pvp && !summary) {
+    cacheLife("minutes");
+    return null;
+  }
+  const toProf = (list: Prof[] | undefined, primary: boolean): Profession[] =>
+    (list ?? []).flatMap((p) => {
+      const tiers = p.tiers ?? [];
+      const max = Math.max(0, ...tiers.map((x) => x.max_skill_points ?? 0));
+      const best = tiers.reduce<Tier | null>((acc, x) => (!acc || (x.skill_points ?? 0) > (acc.skill_points ?? 0) ? x : acc), null);
+      return p.profession?.name ? [{ name: p.profession.name, skill: best?.skill_points ?? 0, max, primary }] : [];
+    });
+  cacheLife("hours");
+  return {
+    professions: [...toProf(profs?.primaries, true), ...toProf(profs?.secondaries, false)],
+    achievementPoints: typeof ach?.total_points === "number" ? ach.total_points : null,
+    recentAchievements: (ach?.recent_events ?? []).flatMap((e) => (e.achievement?.name ? [{ name: e.achievement.name, at: e.timestamp ?? 0 }] : [])).slice(0, 6),
+    honorLevel: pvp?.honor_level ?? null,
+    honorableKills: pvp?.honorable_kills ?? null,
+    pvp: brackets.flatMap((b, i) => (b?.rating ? [{ label: BRACKETS[i][0], rating: b.rating, played: b.season_match_statistics?.played ?? 0, won: b.season_match_statistics?.won ?? 0 }] : [])),
+    guild: summary?.guild?.name && summary.guild.realm?.slug ? { name: summary.guild.name, realmSlug: summary.guild.realm.slug } : null,
+  };
+}
+
+export type GuildMember = { name: string; level: number; rank: number; realmSlug: string };
+export type Guild = { name: string; realm: string; faction: string; members: number; achievementPoints: number | null; roster: GuildMember[] };
+
+/** A guild and its roster (retail, public). Null when unknown or unreachable. */
+export async function getGuild(region: string, realm: string, name: string, locale = "fr_FR"): Promise<Guild | null> {
+  "use cache: remote";
+  const t = await token();
+  if (!t) return null;
+  const slug = name.toLowerCase().trim().replace(/['’]/g, "").replace(/\s+/g, "-");
+  const base = `https://${region}.api.blizzard.com/data/wow/guild/${encodeURIComponent(realm)}/${encodeURIComponent(slug)}`;
+  const q = `namespace=profile-${region}&locale=${locale}`;
+  try {
+    type Named = { name?: string };
+    const [g, r] = await Promise.all([
+      fetch(`${base}?${q}`, { headers: { Authorization: `Bearer ${t}` } }).then((x) => (x.ok ? (x.json() as Promise<{ name?: string; realm?: Named; faction?: Named; member_count?: number; achievement_points?: number }>) : null)),
+      fetch(`${base}/roster?${q}`, { headers: { Authorization: `Bearer ${t}` } }).then((x) => (x.ok ? (x.json() as Promise<{ members?: { character?: { name?: string; level?: number; realm?: { slug?: string } }; rank?: number }[] }>) : null)),
+    ]);
+    if (!g?.name) {
+      cacheLife("minutes");
+      return null;
+    }
+    cacheLife("hours");
+    return {
+      name: g.name,
+      realm: g.realm?.name ?? realm,
+      faction: g.faction?.name ?? "",
+      members: g.member_count ?? r?.members?.length ?? 0,
+      achievementPoints: g.achievement_points ?? null,
+      roster: (r?.members ?? []).flatMap((m) => (m.character?.name ? [{ name: m.character.name, level: m.character.level ?? 0, rank: m.rank ?? 99, realmSlug: m.character.realm?.slug ?? realm }] : [])).sort((a, b) => a.rank - b.rank || b.level - a.level),
+    };
+  } catch (e) {
+    console.error(e);
+    cacheLife("seconds");
     return null;
   }
 }

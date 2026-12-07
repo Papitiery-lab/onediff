@@ -26,6 +26,9 @@ export async function CharacterSearch() {
         ))}
       </select>
       <button className="btn-press h-12 shrink-0 bg-brand px-6 font-bold text-on-brand sm:h-[52px]">{t("search")}</button>
+      <Link href="/wow/guilde" className="text-center text-sm font-medium text-brand-text hover:underline sm:px-2">
+        {t("guildSearch")}
+      </Link>
     </form>
   );
 }

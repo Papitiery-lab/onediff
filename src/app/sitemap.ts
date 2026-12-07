@@ -61,6 +61,7 @@ export const SITEMAP_PATHS = [
   "/wow/guides/builds",
   "/wow/esport",
   "/wow/personnage",
+  "/wow/guilde",
   "/wow",
   "/wow/videos",
   "/cs2",
