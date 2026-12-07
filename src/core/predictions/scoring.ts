@@ -81,6 +81,9 @@ export function weekKey(now: Date): string {
 
 const TIER_ORDER = ["bronze", "silver", "gold", "platinum", "diamond", "conqueror"];
 
+/** A new division inside a league (Platine II after Platine I): small, on top of the tier's coins. */
+export const DIVISION_COINS = 5;
+
 /** The grants a badge step is worth: every tier up to the one reached, and each Conqueror level beyond the first. Other steps pay nothing. */
 export function badgeGrants(game: string, badge: string, step: string): { ref: string; amount: number }[] {
   const m = step.match(/^(bronze|silver|gold|platinum|diamond|conqueror)(?:-(\d+))?$/);
@@ -88,5 +91,7 @@ export function badgeGrants(game: string, badge: string, step: string): { ref: s
   const upto = TIER_ORDER.indexOf(m[1]);
   const out = TIER_ORDER.slice(0, upto + 1).map((k) => ({ ref: `${game}:${badge}:${k}`, amount: TIER_COINS[k] }));
   if (m[1] === "conqueror") for (let l = 2; l <= Number(m[2] ?? 1); l++) out.push({ ref: `${game}:${badge}:conqueror-${l}`, amount: CONQUEROR_LEVEL_COINS });
+  // Leagues (Martin, 07/12): each division climbed inside the league reached pays a little, once (Platine II, III…).
+  else if (badge.startsWith("league:")) for (let d = 2; d <= Number(m[2] ?? 1); d++) out.push({ ref: `${game}:${badge}:${m[1]}:d${d}`, amount: DIVISION_COINS });
   return out;
 }

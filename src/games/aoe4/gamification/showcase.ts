@@ -1,5 +1,3 @@
-import type { TierProgress } from "@/core/gamification/tiers";
-
 /**
  * The showcase at the top of the profile (Martin, 05/12): a few of the player's badges, the highest
  * tiers and the rarest first, so the best of the collection shows without scrolling.
@@ -39,7 +37,7 @@ export const SHOWCASE_SIZE = 6;
 /** Civ masteries in the showcase at most, so it keeps a mix of badges. */
 const MAX_MASTERIES = 2;
 
-export function tierScore(p: Pick<TierProgress, "tier" | "level">): number {
+export function tierScore(p: { tier: { key: string } | null; level: number }): number {
   if (!p.tier) return 0;
   return 10 * (TIER_RANK[p.tier.key] ?? 0) + 10 * (p.level - 1);
 }

@@ -517,3 +517,16 @@ main h1.text-center:not(.no-bar)::after {
 .game-tile-soon {
   filter: saturate(0.55) brightness(0.8);
 }
+
+/* A progress curve (Sparkline) draws itself once, unless the person asks for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .curve-draw {
+    stroke-dasharray: 1;
+    animation: curve-draw 1100ms cubic-bezier(0.3, 0.6, 0.3, 1) both;
+  }
+}
+@keyframes curve-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

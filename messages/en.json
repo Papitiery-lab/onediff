@@ -284,8 +284,8 @@
     "proPlayersDesc": "The pros' ranking",
     "sc2EncyclopediaDesc": "Units and buildings of the 3 races",
     "sc2LeaderboardsDesc": "Top Grandmasters by region",
-    "overview": "Overview",
-    "overviewDesc": "Rank, showcase, goals",
+    "overview": "Progress",
+    "overviewDesc": "Leagues, habits, trends and badges",
     "eloHistoryDesc": "Seasons, Elo",
     "proTierList": "Pro tier list",
     "proTierListDesc": "Tournament civs",
@@ -2410,5 +2410,63 @@
     "proTierList": "Pro tier list",
     "patchTitle": "Patch {patch}",
     "patchCount": "{champions, plural, one {# champion changed} other {# champions changed}} · {items, plural, one {# item changed} other {# items changed}}"
+  },
+  "Aoe4Habits": {
+    "leaguesTitle": "Your leagues",
+    "leaguesLead": "Every new league or division you reach earns you 1Coins, once. Dropping back never takes them away.",
+    "ladder": {
+      "rm_solo": "Ranked solo",
+      "rm_team": "Ranked team"
+    },
+    "bestLeague": "Best league: {league}",
+    "unranked": "Not ranked yet",
+    "habitsTitle": "Your game habits",
+    "habitsLead": "Read on your latest analysed games. Every tier you reach is a badge that stays yours, and the curve shows where you stand.",
+    "habitsEmpty": "Your next analysed games will draw your habits.",
+    "habitsHelp": "Each habit is the average of your last 10 analysed games. Bronze, Silver, Gold, Platinum, Diamond then Conqueror: a tier you reach stays yours, even if your average moves later. The thresholds are first values, adjusted once more players are measured.",
+    "measured": "{n, plural, one {# game read} other {# games read}}",
+    "notEnough": "{n, plural, one {# more analysed game} other {# more analysed games}} to read this habit.",
+    "average": "On average: {value}",
+    "next": "Next tier, {tier}: {value}",
+    "top": "Top tier reached",
+    "improving": "You are improving: {before} over the games before, {value} now.",
+    "steady": "Steady compared with the games before.",
+    "curve": "Trend over {count} games",
+    "curveLegend": "Each dot is a game, the line is the average of the last 10. Higher is better.",
+    "tier": {
+      "bronze": "Bronze",
+      "silver": "Silver",
+      "gold": "Gold",
+      "platinum": "Platinum",
+      "diamond": "Diamond",
+      "conqueror": "Conqueror"
+    },
+    "habit": {
+      "production": {
+        "name": "Production without gaps",
+        "rule": "Share of the early minutes when your town centers train no villager. Lower is better.",
+        "value": "{value}% of the time without production"
+      },
+      "pace": {
+        "name": "Villagers on time",
+        "rule": "Villagers out by 10:00 against what your town centers could have trained. Higher is better.",
+        "value": "{value}% of the expected villagers at 10:00"
+      },
+      "safe": {
+        "name": "Villagers kept safe",
+        "rule": "Villagers lost per game. Lower is better.",
+        "value": "{value} villagers lost per game"
+      },
+      "pressure": {
+        "name": "Pressure on the opponent",
+        "rule": "Enemy villagers killed or kept from coming out, per game. Higher is better.",
+        "value": "{value} enemy villagers per game"
+      },
+      "start": {
+        "name": "Fast start",
+        "rule": "When you reach the Feudal Age. Earlier is better.",
+        "value": "Feudal Age at {value}"
+      }
+    }
   }
 }

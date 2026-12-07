@@ -3,6 +3,8 @@ import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
 import { stepLabel } from "@/core/gamification/tiers";
 import { MASTERY_LADDER, type CivMastery } from "./mastery";
+import type { HabitReading } from "@/core/gamification/habits";
+import type { HabitKey } from "./habits";
 import type { MomentBadge } from "./moment";
 import type { MetaBadge } from "./meta";
 import type { RhythmBadge } from "./rhythm";
@@ -17,6 +19,10 @@ export function aoe4Snapshot(input: {
   styles: StyleBadge[];
   /** Style badges with tiers (Bronze → Conquérant), only when their counts loaded in full. */
   tiered?: TieredStyle[];
+  /** Best league of each ranked ladder ("league:rm_solo" → "platinum-2"), see leagues.ts. */
+  leagues?: Map<string, string>;
+  /** Game habits (production gaps, villagers lost…), kept at the best tier reached. */
+  habits?: HabitReading<HabitKey>[];
   mainCiv: string | null;
   rhythm: RhythmBadge[];
   /** Meta badges, only when their sources loaded in full. */
@@ -31,6 +37,8 @@ export function aoe4Snapshot(input: {
   for (const m of input.masteries) if (m.tier) s.set(`mastery:${m.civilization}`, `${m.tier.key}-${m.level}`);
   // Tiered styles have their own keys (style:* was the on/off version): a tier reached is kept.
   for (const b of input.tiered ?? []) if (b.tier) s.set(`tier:${b.key}`, `${b.tier.key}-${b.level}`);
+  for (const [badge, step] of input.leagues ?? []) s.set(badge, step);
+  for (const h of input.habits ?? []) if (h.tier) s.set(`habit:${h.key}`, `${h.tier}-1`);
   for (const b of input.styles)
     if (b.key === "one_trick") s.set("style:one_trick", b.earned ? (input.mainCiv ?? "on") : null);
   for (const b of input.rhythm) s.set(`rhythm:${b.key}`, b.earned ? "on" : null);
@@ -60,8 +68,25 @@ const NAMES: Record<string, string> = {
   "meta:out_meta": "Out Meta",
 };
 
+const LADDER_NAMES: Record<string, string> = { rm_solo: "en classé solo", rm_team: "en classé équipe" };
+const HABIT_NAMES: Record<string, string> = {
+  "habit:production": "Production sans trous",
+  "habit:pace": "Villageois à l'heure",
+  "habit:safe": "Villageois protégés",
+  "habit:pressure": "Pression en début de partie",
+  "habit:start": "Départ rapide",
+};
+
 /** Short name of a badge at a step: "Or en Dynastie Jin", "Cav Enjoyer Or", "Pilier du Platine". */
 export function changeLabel(c: Pick<BadgeChange, "badge" | "step">): string {
+  if (c.badge.startsWith("league:")) {
+    const [league, n] = c.step.split("-");
+    return `${rankLevelLabel(`${league}_${n}`) ?? c.step} ${LADDER_NAMES[c.badge.slice(7)] ?? ""}`.trim();
+  }
+  if (c.badge.startsWith("habit:")) {
+    const [key, level] = c.step.split("-");
+    return `${HABIT_NAMES[c.badge] ?? c.badge} ${stepLabel(MASTERY_LADDER, key, Number(level) || 1)}`;
+  }
   if (c.badge.startsWith("tier:")) {
     const [key, level] = c.step.split("-");
     return `${NAMES[`style:${c.badge.slice(5)}`] ?? c.badge} ${stepLabel(STYLE_LADDER, key, Number(level) || 1)}`;
@@ -80,11 +105,12 @@ export function changeLabel(c: Pick<BadgeChange, "badge" | "step">): string {
 
 /** Tier key of a change with tiers (mastery or style), or null for other badges. */
 export const masteryTier = (c: Pick<BadgeChange, "badge" | "step">) =>
-  c.badge.startsWith("mastery:") || c.badge.startsWith("tier:") ? c.step.split("-")[0] : null;
+  /^(mastery|tier|league|habit):/.test(c.badge) ? c.step.split("-")[0] : null;
 
 /** Glyph of the badge's emblem, or null for a mastery (it has its medal). */
 export function changeGlyph(c: Pick<BadgeChange, "badge">): string | null {
   if (c.badge.startsWith("mastery:")) return null;
   if (c.badge === "season:pillar") return "pillar";
+  if (c.badge.startsWith("league:")) return "league";
   return c.badge.split(":")[1] ?? null;
 }
