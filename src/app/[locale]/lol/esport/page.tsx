@@ -1,55 +1,42 @@
+import { io } from "next/cache";
 import { Suspense } from "react";
-import { ArrowUpRight } from "lucide-react";
-import { PageSources } from "@/components/common/page-sources";
-import { lolTournaments } from "@/games/lol/esport/client";
-import type { Tournament } from "@/esport/liquipedia/tournaments";
+import { getLocale, getTranslations } from "next-intl/server";
+import { EmptyState } from "@/components/common/empty-state";
+import { Link } from "@/i18n/navigation";
+import { LeaguepediaSources } from "@/games/lol/esport/sources";
+import { seoPage } from "@/core/site/seo";
+import { dateRange, requestTime } from "@/esport/components/format";
+import { getOverview } from "@/games/lol/esport/data";
+import { matchLists, parisDay, statusOn, type EsTournamentCard } from "@/games/lol/esport/model";
+import { MatchRow, TeamLogo, tournamentHref, type T, type Teams } from "@/games/lol/esport/components";
+import type { Lang } from "@/i18n/format";
 
-export const metadata = { title: "E-sport League of Legends" };
+export const generateMetadata = () => seoPage("lolEsport", "/lol/esport");
 
-const MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
-const parts = (d: string) => {
-  const [y, m, day] = d.split("-").map(Number);
-  return { y, m: MONTHS[m - 1], d: day };
-};
-
-/** "15 oct. – 14 nov. 2026". */
-function frDates(t: Tournament): string {
-  if (!t.start || !t.end) return t.dates;
-  const a = parts(t.start);
-  const b = parts(t.end);
-  if (t.start === t.end) return `${a.d} ${a.m} ${a.y}`;
-  if (a.y !== b.y) return `${a.d} ${a.m} ${a.y} – ${b.d} ${b.m} ${b.y}`;
-  if (a.m !== b.m) return `${a.d} ${a.m} – ${b.d} ${b.m} ${b.y}`;
-  return `${a.d}–${b.d} ${b.m} ${b.y}`;
-}
-
-function Row({ t, result }: { t: Tournament; result?: boolean }) {
+function Row({ x, teams, t, lang, finished }: { x: EsTournamentCard; teams: Teams; t: T; lang: Lang; finished?: boolean }) {
   return (
     <li>
-      <a href={t.url} className="group flex items-center gap-3 py-2.5 text-sm hover:text-brand-text">
+      <Link href={tournamentHref(x.page)} className="group flex items-center gap-3 py-2.5 text-sm hover:text-brand-text">
+        {finished && x.winner ? <TeamLogo name={x.winner} teams={teams} size={36} /> : <span className="size-9 shrink-0" aria-hidden />}
         <span className="min-w-0 flex-1">
-          <span className="block truncate font-medium">{t.name}</span>
+          <span className="block truncate font-medium">{x.name}</span>
           <span className="block truncate text-xs text-muted-foreground">
-            {result && t.winner ? (
+            {finished && x.winner && x.runnerUp && x.finalScore ? (
               <>
-                <span className="text-foreground">{t.winner}</span> bat {t.runnerUp ?? "?"}
+                <span className="text-foreground">{x.winner}</span> {t("beats", { team: x.runnerUp })} · {x.finalScore.join("–")}
               </>
             ) : (
-              [t.location, t.participants && `${t.participants} équipes`].filter(Boolean).join(" · ")
+              [x.region, x.country].filter(Boolean).join(" · ")
             )}
           </span>
         </span>
-        <span className="shrink-0 text-right text-xs tabular-nums text-muted-foreground">
-          <span className="block">{frDates(t)}</span>
-          {t.prize && <span className="block text-foreground">{t.prize}</span>}
-        </span>
-        <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-      </a>
+        <span className="shrink-0 text-right text-xs tabular-nums text-muted-foreground">{dateRange(x.start, x.end, lang)}</span>
+      </Link>
     </li>
   );
 }
 
-function Block({ title, list, result, empty }: { title: string; list: Tournament[]; result?: boolean; empty: string }) {
+function Block({ title, list, empty, ...rest }: { title: string; list: EsTournamentCard[]; empty: string; teams: Teams; t: T; lang: Lang; finished?: boolean }) {
   return (
     <section className="min-w-0 space-y-2">
       <h2 className="text-lg font-semibold">{title}</h2>
@@ -58,8 +45,8 @@ function Block({ title, list, result, empty }: { title: string; list: Tournament
           <p className="py-3 text-sm text-muted-foreground">{empty}</p>
         ) : (
           <ul className="divide-y divide-border">
-            {list.map((t) => (
-              <Row key={t.url} t={t} result={result} />
+            {list.map((x) => (
+              <Row key={x.page} x={x} {...rest} />
             ))}
           </ul>
         )}
@@ -68,51 +55,75 @@ function Block({ title, list, result, empty }: { title: string; list: Tournament
   );
 }
 
-async function Tournaments() {
-  const data = await lolTournaments();
-  if (!data) {
-    return (
-      <p className="text-sm text-muted-foreground">
-        Liquipedia ne répond pas.{" "}
-        <a className="underline underline-offset-2" href="https://liquipedia.net/leagueoflegends/S-Tier_Tournaments">
-          Voir sur Liquipedia
-        </a>
-      </p>
-    );
-  }
+async function Content() {
+  const [o, t, lang] = await Promise.all([getOverview(), getTranslations("LolEsport"), getLocale() as Promise<Lang>]);
+  if (!o) return <EmptyState>{t("unavailable")}</EmptyState>;
+  await io();
+  const now = requestTime();
+  const today = parisDay(new Date(now).toISOString());
+  const { live, upcoming, results } = matchLists(o.matches, now);
+  const by = (s: ReturnType<typeof statusOn>) => o.tournaments.filter((x) => statusOn(x, today) === s);
+  const name = new Map(o.tournaments.map((x) => [x.page, x]));
+  const withTournament = (page: string) => {
+    const x = name.get(page);
+    return x ? { name: x.name, href: tournamentHref(x.page) } : undefined;
+  };
+  const next = [...live, ...upcoming.slice(0, 6 - live.length)];
+  const finished = by("finished")
+    .filter((x) => x.winner)
+    .sort((a, b) => b.end.localeCompare(a.end))
+    .slice(0, 12);
+
   return (
     <>
       <div className="grid gap-8 lg:grid-cols-2">
-        <Block title="En cours" list={data.ongoing.slice(0, 8)} empty="Aucun tournoi en cours." />
-        <Block title="À venir" list={data.upcoming.slice(0, 8)} empty="Aucun tournoi annoncé." />
+        <section className="min-w-0 space-y-3">
+          <h2 className="text-lg font-semibold">{t("upcoming")}</h2>
+          {next.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{t("noUpcoming")}</p>
+          ) : (
+            <ul className="space-y-3">
+              {next.map((m) => (
+                <li key={m.id}>
+                  <MatchRow m={m} teams={o.teams} t={t} lang={lang} now={now} tournament={withTournament(m.tournament)} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+        <section className="min-w-0 space-y-3">
+          <h2 className="text-lg font-semibold">{t("results")}</h2>
+          {results.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{t("noResults")}</p>
+          ) : (
+            <ul className="space-y-3">
+              {results.slice(0, 6).map((m) => (
+                <li key={m.id}>
+                  <MatchRow m={m} teams={o.teams} t={t} lang={lang} now={now} tournament={withTournament(m.tournament)} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       </div>
-      <Block title="Derniers vainqueurs" list={data.finished.slice(0, 12)} result empty="Aucun résultat récent." />
+      <div className="grid gap-8 lg:grid-cols-2">
+        <Block title={t("ongoing")} list={by("ongoing")} empty={t("noOngoing")} teams={o.teams} t={t} lang={lang} />
+        <Block title={t("comingTournaments")} list={by("upcoming").reverse()} empty={t("noComing")} teams={o.teams} t={t} lang={lang} />
+      </div>
+      <Block title={t("winners")} list={finished} empty={t("noWinners")} teams={o.teams} t={t} lang={lang} finished />
     </>
   );
 }
 
-export default function LolEsportPage() {
+export default async function LolEsportPage() {
+  const t = await getTranslations("LolEsport");
   return (
     <div className="space-y-8">
-      <h1 className="text-4xl font-semibold tracking-tight">E-sport</h1>
-      <Suspense fallback={<p className="text-sm text-muted-foreground">Chargement des tournois…</p>}>
-        <Tournaments />
+      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
+      <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
+        <Content />
       </Suspense>
-      <PageSources
-        summary={
-          <>
-            <a className="underline underline-offset-2" href="https://liquipedia.net/leagueoflegends">
-              Liquipedia
-            </a>
-            ,{" "}
-            <a className="underline underline-offset-2" href="https://creativecommons.org/licenses/by-sa/3.0/">
-              CC BY-SA
-            </a>
-          </>
-        }
-      >
-        Tournois : Liquipedia, page « S-Tier Tournaments », mise à jour toutes les quelques heures.
-      </PageSources>
+      <LeaguepediaSources />
     </div>
   );
 }

@@ -5,8 +5,9 @@ import { Link } from "@/i18n/navigation";
 import { seoMetadata } from "@/core/site/seo";
 import { pct, type Lang } from "@/i18n/format";
 import { foldText } from "@/lib/fuzzy";
-import { isType, SPECIES, speciesName, TYPES, typeName } from "@/games/pokemon/dex";
+import { isType, SPECIES, speciesName } from "@/games/pokemon/dex";
 import { MonSprite, TypeBadgeView } from "@/games/pokemon/components/marks";
+import { TypeFilter } from "@/games/pokemon/components/type-filter";
 import { PokemonSources } from "@/games/pokemon/components/sources";
 import { getMeta } from "@/games/pokemon/stats/client";
 import { toId } from "@/games/pokemon/dex";
@@ -55,12 +56,7 @@ async function Body({ searchParams }: { searchParams: Params }) {
         <input name="q" defaultValue={typeof sp.q === "string" ? sp.q : ""} placeholder={t("searchPokemon")} aria-label={t("searchPokemon")} className="h-10 min-w-0 flex-1 rounded-lg border border-border bg-card px-3 text-sm outline-none focus:border-info sm:max-w-sm" />
         <button className="btn-press h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand">{t("search")}</button>
       </form>
-      <FilterLinks
-        label={t("type")}
-        current={type}
-        wrap
-        items={[{ value: "", label: t("allTypes"), href: href({ type: undefined }) }, ...TYPES.map((x) => ({ value: x, label: typeName(x, lang), href: href({ type: x }) }))]}
-      />
+      <TypeFilter label={t("type")} current={type} lang={lang} allLabel={t("allTypes")} href={(x) => href({ type: x })} />
       <div className="flex flex-wrap gap-x-6 gap-y-2">
         <FilterLinks
           label={t("sort")}

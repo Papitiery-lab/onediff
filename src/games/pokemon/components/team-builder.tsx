@@ -12,6 +12,8 @@ import {
 } from "../dex";
 import { emptyPoints, exportTeam, importTeam, MAX_PER_STAT, MAX_POINTS, spentPoints, type SetData } from "../showdown";
 import { CopyButton } from "./copy-button";
+import { useLearnset } from "./hooks";
+import { newId, useTeams } from "./my-data";
 import { ItemIcon } from "./item-icon";
 import { MonSprite, TypeBadgeView } from "./marks";
 
@@ -23,33 +25,6 @@ const blank = (species: string): SetData => {
   return { species, item: "", ability: sp?.abilities[0] ?? "", nature: "", moves: [], points: emptyPoints() };
 };
 
-/** Cache of the attacks each Pokémon can learn, fetched on demand (the whole table is too heavy for the page). */
-const learnCache = new Map<string, string[]>();
-function useLearnset(species: string | undefined) {
-  const [moves, setMoves] = useState<string[]>(() => (species ? (learnCache.get(species) ?? []) : []));
-  useEffect(() => {
-    if (!species) return;
-    const hit = learnCache.get(species);
-    if (hit) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setMoves(hit);
-      return;
-    }
-    let live = true;
-    fetch(`/api/pokemon/learnset/${species}`)
-      .then((r) => (r.ok ? r.json() : { moves: [] }))
-      .then((j: { moves: string[] }) => {
-        learnCache.set(species, j.moves);
-        if (live) setMoves(j.moves);
-      })
-      .catch(() => {});
-    return () => {
-      live = false;
-    };
-  }, [species]);
-  return moves;
-}
-
 export function TeamBuilder({ initialAdd }: { initialAdd?: string }) {
   const t = useTranslations("PokemonBuilder");
   const lang = useLocale() as Lang;
@@ -58,6 +33,9 @@ export function TeamBuilder({ initialAdd }: { initialAdd?: string }) {
   const [sel, setSel] = useState(0);
   const [paste, setPaste] = useState("");
   const [ready, setReady] = useState(false);
+  const [teams, updateTeams] = useTeams();
+  const [name, setName] = useState("");
+  const [editId, setEditId] = useState("");
 
   // The team is kept in the browser (no account needed).
   useEffect(() => {
@@ -288,6 +266,55 @@ export function TeamBuilder({ initialAdd }: { initialAdd?: string }) {
             </button>
           )}
         </div>
+      </section>
+
+      <section className="space-y-4 rounded-xl border border-border bg-card p-5">
+        <h2 className="text-xl font-bold">{t("myTeams")}</h2>
+        <div className="flex flex-wrap items-center gap-2">
+          <input value={name} onChange={(e) => setName(e.target.value)} maxLength={50} placeholder={t("teamName")} aria-label={t("teamName")} className="h-10 min-w-0 flex-1 rounded-lg border border-border bg-background px-3 text-sm sm:max-w-xs" />
+          <button
+            type="button"
+            disabled={team.length === 0}
+            className="btn-press h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand disabled:opacity-50"
+            onClick={() => {
+              const label = name.trim() || t("defaultName", { n: teams.length + 1 });
+              const keep = editId && teams.some((x) => x.id === editId);
+              updateTeams((cur) => (keep ? cur.map((x) => (x.id === editId ? { ...x, name: label, sets: team, code } : x)) : [{ id: newId(), name: label, sets: team, code, source: "builder", at: new Date().toISOString() }, ...cur]));
+              if (!keep) setEditId("");
+              setName(label);
+              toast(keep ? t("updated") : t("saved"));
+            }}
+          >
+            {editId && teams.some((x) => x.id === editId) ? t("update") : t("save")}
+          </button>
+          {editId && teams.some((x) => x.id === editId) && (
+            <button type="button" className="h-10 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted" onClick={() => { setEditId(""); toast(t("savedAsNew")); }}>{t("saveAsNew")}</button>
+          )}
+        </div>
+        {teams.length === 0 ? (
+          <p className="text-sm text-muted-foreground">{t("noSaved")}</p>
+        ) : (
+          <ul className="space-y-2">
+            {teams.map((tm) => (
+              <li key={tm.id} className={cn("flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border px-3 py-2", tm.id === editId ? "border-info" : "border-border")}>
+                <span className="min-w-0 basis-40 flex-1">
+                  <span className="block truncate text-sm font-semibold">{tm.name}</span>
+                  {tm.code && <span className="font-mono text-xs text-muted-foreground">{tm.code}</span>}
+                </span>
+                <span className="flex">
+                  {tm.sets.map((s) => {
+                    const spc = speciesById(s.species);
+                    return spc ? <MonSprite key={s.species} species={spc} size={32} /> : null;
+                  })}
+                </span>
+                <button type="button" className="rounded-md border border-border px-2.5 py-1 text-xs font-medium hover:bg-muted" onClick={() => { setTeam(tm.sets); setCode(tm.code); setSel(0); setEditId(tm.id); setName(tm.name); toast(t("loaded")); }}>{t("load")}</button>
+                <button type="button" aria-label={t("delete")} className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-danger" onClick={() => { updateTeams((cur) => cur.filter((x) => x.id !== tm.id)); if (editId === tm.id) setEditId(""); toast(t("deleted")); }}>
+                  <Trash2 className="size-4" aria-hidden />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
     </div>
   );
