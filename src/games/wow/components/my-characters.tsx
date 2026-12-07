@@ -5,9 +5,6 @@ import { wowCharacters } from "@/core/account/store";
 import { Link } from "@/i18n/navigation";
 import { ClassIcon } from "@/games/wow/components/class-icon";
 
-// A route handler (not a page), so a plain link.
-const BATTLENET_LINK: string = ["", "connexion", "battlenet"].join("/");
-
 async function List() {
   const t = await getTranslations("Wow");
   const c = await currentUser();
@@ -46,7 +43,8 @@ async function List() {
           ))}
         </ul>
       )}
-      <a href={BATTLENET_LINK} className="inline-block text-sm font-medium text-brand-text hover:underline">
+      {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a route handler (OAuth redirect), not a page */}
+      <a href="/connexion/battlenet" className="inline-block text-sm font-medium text-brand-text hover:underline">
         {list.length === 0 ? t("myCharsConnect") : t("myCharsRefresh")}
       </a>
     </div>
