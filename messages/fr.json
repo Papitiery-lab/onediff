@@ -312,7 +312,11 @@
     "predictions": "Pronostics",
     "predictionsDesc": "Mise des 1Coins sur les matchs",
     "pkmSimulator": "Simulateur",
-    "pkmSimulatorDesc": "Dégâts, critiques, météo et terrains"
+    "pkmSimulatorDesc": "Dégâts, critiques, météo et terrains",
+    "wowPve": "PvE",
+    "wowPveDesc": "Mythic+, raids, objets à aller chercher",
+    "wowPvp": "PvP",
+    "wowPvpDesc": "Arènes et champs de bataille"
   },
   "Lol": {
     "loading": "Chargement…",
@@ -2499,6 +2503,21 @@
     "equipment": "Équipement",
     "foreverNoKey": "La clé Blizzard n'est pas configurée : impossible de lire les personnages Forever.",
     "foreverNotFound": "Personnage {name} {surname} introuvable sur WoW Forever. Il apparaît à partir du niveau 10, après s'être déconnecté en jeu, parfois avec quelques minutes de retard.",
-    "foreverWarn": "WoW Forever : API non documentée par Blizzard, elle peut changer. Spécialisation et score Mythic+ ne sont pas disponibles."
+    "foreverWarn": "WoW Forever : API non documentée par Blizzard, elle peut changer. Spécialisation et score Mythic+ ne sont pas disponibles.",
+    "pveTitle": "Guides PvE",
+    "pveIntro": "Mythic+ et raids : ce qu'il faut jouer et où trouver son équipement.",
+    "pvpTitle": "Guides PvP",
+    "pvpIntro": "Arènes et champs de bataille. Cette partie arrive après le PvE.",
+    "soonBadge": "Bientôt",
+    "planned": "Prévu",
+    "pveLoot": "Objets et pistes de drop",
+    "pveLootText": "Pour chaque objet : le boss, le donjon ou le raid qui le donne. Source : les données de jeu de Blizzard.",
+    "pveBuilds": "Builds par spécialisation",
+    "pveBuildsText": "Talents et équipement des meilleurs joueurs de chaque spé. Source en cours de choix (Warcraft Logs ou accord avec un site existant).",
+    "pvpSoon": "Cotes, builds d'arène et tier lists PvP arrivent après le PvE. En attendant :",
+    "linkMurlok": "Murlok.io",
+    "linkMurlokHint": "Builds, talents et équipement par spé",
+    "site_skillcapped": "Skill-Capped WoW PvP",
+    "site_skillcapped_hint": "Vidéos et guides PvP"
   }
 }

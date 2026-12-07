@@ -312,7 +312,11 @@
     "predictions": "Predictions",
     "predictionsDesc": "Bet 1Coins on matches",
     "pkmSimulator": "Simulator",
-    "pkmSimulatorDesc": "Damage, crits, weather and terrains"
+    "pkmSimulatorDesc": "Damage, crits, weather and terrains",
+    "wowPve": "PvE",
+    "wowPveDesc": "Mythic+, raids, items to chase",
+    "wowPvp": "PvP",
+    "wowPvpDesc": "Arenas and battlegrounds"
   },
   "Lol": {
     "loading": "Loading…",
@@ -2499,6 +2503,21 @@
     "equipment": "Equipment",
     "foreverNoKey": "The Blizzard key is not configured: Forever characters can't be read.",
     "foreverNotFound": "Character {name} {surname} not found on WoW Forever. It shows from level 10, after logging out in game, sometimes a few minutes late.",
-    "foreverWarn": "WoW Forever: Blizzard has not documented this API and it may change. Specialisation and Mythic+ score are not available."
+    "foreverWarn": "WoW Forever: Blizzard has not documented this API and it may change. Specialisation and Mythic+ score are not available.",
+    "pveTitle": "PvE guides",
+    "pveIntro": "Mythic+ and raids: what to play and where to find your gear.",
+    "pvpTitle": "PvP guides",
+    "pvpIntro": "Arenas and battlegrounds. This part comes after PvE.",
+    "soonBadge": "Soon",
+    "planned": "Planned",
+    "pveLoot": "Items and drop sources",
+    "pveLootText": "For each item: the boss, dungeon or raid that drops it. Source: Blizzard's game data.",
+    "pveBuilds": "Builds by specialisation",
+    "pveBuildsText": "Talents and gear of the best players of each spec. Source still being chosen (Warcraft Logs or an agreement with an existing site).",
+    "pvpSoon": "Ratings, arena builds and PvP tier lists come after PvE. Meanwhile:",
+    "linkMurlok": "Murlok.io",
+    "linkMurlokHint": "Builds, talents and gear by spec",
+    "site_skillcapped": "Skill-Capped WoW PvP",
+    "site_skillcapped_hint": "PvP videos and guides"
   }
 }
