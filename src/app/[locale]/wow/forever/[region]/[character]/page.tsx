@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import type { Lang } from "@/i18n/format";
-import { getForeverCharacter, hasBlizzardKey } from "@/games/wow/blizzard";
+import { getForeverArmory, getForeverCharacter, hasBlizzardKey } from "@/games/wow/blizzard";
 import { isRegion } from "@/games/wow/model";
+import { ArmorySection } from "@/games/wow/components/armory";
 import { WowSources } from "@/games/wow/components/wow-parts";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/wow/forever/[region]/[character]">) {
@@ -21,7 +22,8 @@ async function Fiche({ params }: { params: Promise<{ region: string; character: 
   if (!hasBlizzardKey()) return <EmptyState>{t("foreverNoKey")}</EmptyState>;
   const name = slug.slice(0, i);
   const surname = slug.slice(i + 1);
-  const c = await getForeverCharacter(region, name, surname, lang === "fr" ? "fr_FR" : "en_GB");
+  const loc = lang === "fr" ? "fr_FR" : "en_GB";
+  const [c, armory] = await Promise.all([getForeverCharacter(region, name, surname, loc), getForeverArmory(region, name, surname, loc)]);
   if (!c) return <EmptyState>{t("foreverNotFound", { name, surname })}</EmptyState>;
   const meta = [`${c.cls} ${t("level", { n: c.level })}`, c.race, c.ilvl && t("ilvl", { n: Math.round(c.ilvl) }), c.guild && `<${c.guild}>`, c.ruleset].filter(Boolean).join(" · ");
   return (
@@ -34,9 +36,10 @@ async function Fiche({ params }: { params: Promise<{ region: string; character: 
           {region.toUpperCase()} · Forever · {meta}
         </p>
       </header>
-      {c.items.length > 0 && (
-        <section className="space-y-2">
-          <h2 className="text-lg font-semibold">{t("equipment")}</h2>
+      {armory ? (
+        <ArmorySection armory={armory} name={c.name} ilvl={c.ilvl} subtitle={meta} />
+      ) : (
+        c.items.length > 0 && (
           <ul className="divide-y divide-border rounded-xl border border-border bg-card px-4">
             {c.items.map((it) => (
               <li key={it.slot + it.name} className="flex items-center gap-3 py-2 text-sm">
@@ -45,7 +48,7 @@ async function Fiche({ params }: { params: Promise<{ region: string; character: 
               </li>
             ))}
           </ul>
-        </section>
+        )
       )}
       <p className="text-sm text-muted-foreground">{t("foreverWarn")}</p>
       <WowSources />
