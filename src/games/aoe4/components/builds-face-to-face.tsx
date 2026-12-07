@@ -3,7 +3,8 @@
 import { useRef, useState } from "react";
 
 /** img: picture URL from data.aoe4world, when one is known. */
-export type FaceStep = { at: number; type: string; label: string; img?: string };
+/** count: units of that kind made together (the side-by-side view groups them). */
+export type FaceStep = { at: number; type: string; label: string; img?: string; count?: number };
 export type FacePlayer = { name: string; civ: string; team: number; steps: FaceStep[]; ages: { feudal: number | null; castle: number | null } };
 
 const FILTERS = [
@@ -21,7 +22,16 @@ const ROMAN: Record<string, string> = { "Âge féodal": "II", "Âge des château
 const KIND: Record<string, string> = { Unit: "Unité", Building: "Bâtiment", Upgrade: "Technologie", Age: "Âge" };
 
 /** One step as a picture; the name and time show on hover and for screen readers. */
-function StepTile({ step }: { step: FaceStep }) {
+export function StepTile({ step }: { step: FaceStep }) {
+  if (step.count && step.count > 1)
+    return (
+      <span className="relative inline-flex">
+        <StepTile step={{ ...step, count: 1, label: `${step.label} ×${step.count}` }} />
+        <span aria-hidden className="absolute -right-1 -bottom-1 rounded bg-card px-1 font-mono text-[10px] leading-4 tabular-nums text-foreground ring-1 ring-border">
+          ×{step.count}
+        </span>
+      </span>
+    );
   const title = `${step.label} · ${KIND[step.type] ?? step.type} · ${clock(step.at)}`;
   if (step.type === "Age")
     return (

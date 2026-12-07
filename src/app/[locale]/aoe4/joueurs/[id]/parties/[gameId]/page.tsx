@@ -30,7 +30,7 @@ import { ProReference, RankBenchmark, type RankBenchmarkData } from "@/games/aoe
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { civLabel, formatTime, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { analyzeGame, type Finding } from "@/games/aoe4/analysis/aoe4";
-import { analyzeWholeGame, buildSteps } from "@/games/aoe4/analysis/game";
+import { analyzeWholeGame, buildSteps, playedBuild } from "@/games/aoe4/analysis/game";
 import { ageRace, detectOpening, missingVillagers, playerTitles, scoreLeaders, teamDuel } from "@/games/aoe4/analysis/insights";
 import { AgeRaceView, ANALYSIS_VIEWS, LeadersAndDuel, PlayersOverview, type PlayerInsight } from "@/games/aoe4/components/game-insights";
 import { gameVerdict } from "@/games/aoe4/analysis/verdict";
@@ -48,10 +48,11 @@ import { ArmyChart } from "@/games/aoe4/components/army-chart";
 import { BuildsFaceToFace } from "@/games/aoe4/components/builds-face-to-face";
 import { compositionsByPhase } from "@/games/aoe4/analysis/compositions";
 import { getUnits } from "@/games/aoe4/data/counters";
-import { listBuilds } from "@/games/aoe4/aoe4guides/client";
+import { listBuildsWide } from "@/games/aoe4/aoe4guides/client";
+import { proBuildRank } from "@/games/aoe4/aoe4guides/pro-builds";
 import { civCodeFromSlug } from "@/games/aoe4/aoe4guides/civs";
 import type { BuildOrder } from "@/games/aoe4/aoe4guides/types";
-import { compareToBuild, referenceCheckpoints } from "@/games/aoe4/analysis/build-compare";
+import { compareToBuild, referenceCheckpoints, referenceSteps, villagerTimes } from "@/games/aoe4/analysis/build-compare";
 import { BuildComparisonSection } from "@/games/aoe4/components/build-comparison";
 import { Compositions, EveryPlayer, Opportunities, TeamView } from "@/games/aoe4/components/game-report";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -113,8 +114,8 @@ function H2({ id, children }: { id: string; children: React.ReactNode }) {
 async function comparableBuilds(civ: string): Promise<BuildOrder[]> {
   const code = civCodeFromSlug(civ);
   if (!code) return [];
-  const builds = await listBuilds(code).catch(() => []);
-  return builds.filter((b) => b.ageTimings?.feudal || referenceCheckpoints(b).length >= 4).slice(0, 6);
+  const builds = await listBuildsWide(code).catch(() => []);
+  return builds.filter((b) => b.ageTimings?.feudal || referenceCheckpoints(b).length >= 4);
 }
 
 async function Analysis({
@@ -165,9 +166,14 @@ async function Analysis({
   // The build whose Feudal time is closest to the game comes first.
   // The builds and the rank benchmark don't depend on each other: both are read at once.
   const benchP = rankBenchmark(routeId, gameId, summary, player, result.facts);
-  const builds = (await comparableBuilds(subject.civilization)).sort((a, b) => gap(a) - gap(b));
+  // Builds by the pros come first, then the closest to the game.
+  const builds = (await comparableBuilds(subject.civilization)).sort((a, b) => proBuildRank(a) - proBuildRank(b) || gap(a) - gap(b)).slice(0, 6);
   const build = builds.find((b) => b.id === buildId) ?? builds[0] ?? null;
+  const closestId = builds.reduce<BuildOrder | null>((best, b) => (gap(b) < 9999 && (!best || gap(b) < gap(best)) ? b : best), null)?.id ?? null;
   const comparison = build ? compareToBuild(subject, build, summary.duration) : null;
+  // The build order really played next to the reference, step by step, over the same span.
+  const refSteps = build ? referenceSteps(build) : [];
+  const sideEnd = Math.min(summary.duration, Math.max(0, ...refSteps.map((s) => s.t)) + 60);
 
   const comparePlayers = report.teams.flat().map((r) => ({
     profileId: r.profileId,
@@ -201,6 +207,19 @@ async function Analysis({
     })),
     ages: { feudal: r.facts.feudalAt, castle: r.facts.castleAt },
   }));
+  const sideBySide = build
+    ? {
+        played: playedBuild(subject, sideEnd).map((st) => ({
+          at: st.at,
+          type: st.type,
+          count: st.count,
+          ...stepPicture(pbgids, icons, st, subject.civilization),
+        })),
+        reference: refSteps,
+        villagers: villagerTimes(subject),
+        end: sideEnd,
+      }
+    : null;
   const verdict = gameVerdict(summary, id, report.opportunities);
   const villagerRows = report.teams.flat().map((r) => ({
     profileId: r.profileId,
@@ -347,7 +366,7 @@ async function Analysis({
       <Takeaways
         worked={findings.find((f) => f.kind === "strength")}
         improve={findings.find((f) => f.kind === "weakness")}
-        practiseHref={`${href("economie")}#build-ref`}
+        practiseHref={`${href("builds")}#build-ref`}
       />
 
       {/* The game in curves and in one table, on the page (Martin, 06/12): army value is a figure the game never shows. */}
@@ -423,16 +442,6 @@ async function Analysis({
             <H2 id="villageois">{lang === "en" ? "Villagers" : "Villageois"}</H2>
             <VillagerStrips rows={villagerRows} viewer={id} />
           </section>
-          <div id="build-ref" className="scroll-mt-32">
-            <BuildComparisonSection
-              comparison={comparison}
-              build={build}
-              choices={builds}
-              players={comparePlayers}
-              subject={comparePlayers.find((p) => p.profileId === Number(subject.profileId))!}
-              hrefFor={(pid, b) => `${href("economie", `&joueur=${pid}${b ? `&build=${encodeURIComponent(b)}` : ""}`)}#build-ref`}
-            />
-          </div>
         </Block>
 
         <Block id="combats" title={t("blocks.combats")} hint={t("blocks.combatsHint")} open={view === "combats"}>
@@ -470,6 +479,18 @@ async function Analysis({
           </div>
           <ProInsights tips={proInsightsFor({ civ: player.civilization, opponents: opponentCivs, map: summary.mapName, focus: weakFocus }, lang, 4)} lang={lang} focused={weakFocus.length > 0} />
           {bench && <RankBenchmark data={bench} lang={lang} />}
+          <div id="build-ref" className="scroll-mt-32">
+            <BuildComparisonSection
+              comparison={comparison}
+              build={build}
+              choices={builds}
+              sideBySide={sideBySide}
+              closestId={closestId}
+              players={comparePlayers}
+              subject={comparePlayers.find((p) => p.profileId === Number(subject.profileId))!}
+              hrefFor={(pid, b) => `${href("builds", `&joueur=${pid}${b ? `&build=${encodeURIComponent(b)}` : ""}`)}#build-ref`}
+            />
+          </div>
           <Suspense fallback={null}>
             <ProReferenceSection viewerId={id} player={player} duration={summary.duration} opponentCivs={opponentCivs} lang={lang} />
           </Suspense>

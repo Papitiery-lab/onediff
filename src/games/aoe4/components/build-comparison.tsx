@@ -5,6 +5,7 @@ import { strategyLabel } from "@/games/aoe4/aoe4guides/civs";
 import type { BuildComparison } from "@/games/aoe4/analysis/build-compare";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
+import { BuildSideBySide, type SideBySideData } from "@/games/aoe4/components/build-side-by-side";
 
 /** Section title, same look as the page's other h2. */
 function H2Like({ children }: { children: React.ReactNode }) {
@@ -30,6 +31,8 @@ export function BuildComparisonSection({
   comparison,
   build,
   choices,
+  closestId,
+  sideBySide,
   players,
   subject,
   hrefFor,
@@ -37,6 +40,9 @@ export function BuildComparisonSection({
   comparison: BuildComparison | null;
   build: BuildOrder | null;
   choices: BuildOrder[];
+  /** The build whose Feudal time is the closest to the game's. */
+  closestId?: string | null;
+  sideBySide?: SideBySideData | null;
   players: ComparePlayer[];
   subject: ComparePlayer;
   hrefFor: (profileId: number, buildId?: string) => string;
@@ -78,7 +84,7 @@ export function BuildComparisonSection({
           </p>
         ) : (
           <nav aria-label="Build de référence" className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {choices.map((b, i) => {
+            {choices.map((b) => {
               const active = b.id === build?.id;
               const feudal = b.ageTimings?.feudal?.t;
               return (
@@ -87,8 +93,8 @@ export function BuildComparisonSection({
                     {b.title}
                   </span>
                   <span className="block text-xs">
-                    {[b.author && `par ${b.author}`, b.strategy && strategyLabel(b.strategy), feudal && `Féodal ${mmss(feudal)}`].filter(Boolean).join(" · ")}
-                    {i === 0 ? " · le plus proche de la partie" : ""}
+                    {[(b.creatorName || b.author) && `par ${b.creatorName || b.author}`, b.strategy && strategyLabel(b.strategy), feudal && `Féodal ${mmss(feudal)}`].filter(Boolean).join(" · ")}
+                    {b.id === closestId ? " · le plus proche de la partie" : ""}
                   </span>
                 </Link>
               );
@@ -182,6 +188,9 @@ export function BuildComparisonSection({
         )}
       </div>
 
+        {sideBySide && (
+          <BuildSideBySide data={sideBySide} playerLabel={subject.viewer ? "Ton build" : subject.name} buildLabel={build.title} />
+        )}
         </div>
       )}
 
