@@ -142,7 +142,10 @@
       "erreur:mdp-weak": "Password too easy to guess. Avoid your username, your e-mail and common sequences.",
       "erreur:mdp-different": "The two passwords don't match.",
       "erreur:mdp-actuel": "The current password is wrong.",
-      "erreur:mdp-sans-email": "First add an e-mail address so your password can be reset."
+      "erreur:mdp-sans-email": "First add an e-mail address so your password can be reset.",
+      "ajout:riot": "Riot ID added. It stays marked \"not verified\" until Riot sign-in is available.",
+      "erreur:riot": "Invalid Riot ID: write it as Name#TAG.",
+      "erreur:trop-de-comptes": "You reached the maximum of accounts for this platform (10)."
     },
     "removed": "{name} removed",
     "verifiedBy": "Verified by {platform}",
@@ -183,6 +186,28 @@
       "current": "Current password",
       "changePassword": "Change password",
       "setPassword": "Add password"
+    },
+    "platformAnother": "Link another",
+    "riotLabel": "Riot ID",
+    "riotPlaceholder": "Riot ID (Name#TAG) for LoL and TFT",
+    "severalHint": "You can link several accounts per platform. For another Steam or Battle.net account, sign out of the platform first on the page that opens.",
+    "levels": {
+      "title": "My levels",
+      "down": "Unavailable right now, try again later.",
+      "soonRiot": "LoL and TFT levels soon (waiting for the Riot key).",
+      "soonWow": "WoW level soon.",
+      "game": {
+        "aoe4": "Age of Empires IV",
+        "sc2": "StarCraft II",
+        "lol": "League of Legends",
+        "tft": "Teamfight Tactics",
+        "wow": "World of Warcraft"
+      },
+      "ladder": {
+        "rm_solo": "Solo",
+        "rm_team": "Team",
+        "1v1": "1v1"
+      }
     }
   },
   "HomeSearch": {

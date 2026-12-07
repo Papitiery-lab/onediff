@@ -11,8 +11,10 @@ import { emailConfigured } from "@/core/auth/email";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { hasPassword } from "@/core/account/credentials";
+import { LevelsSummary } from "./levels-summary";
+import { Suspense } from "react";
 import { PasswordSignIn, ProfileSecurity } from "./password-forms";
-import { addManualAccount, removeLinkedAccount, removeSignInMethod, sendEmailLink, signOut, unlinkBattlenet } from "./actions";
+import { addManualAccount, removeLinkedAccount, removeSignInMethod, sendEmailLink, signOut, unlinkPlatformAccount, addRiotId } from "./actions";
 
 
 function SignInButtons({ linking }: { linking: boolean }) {
@@ -107,6 +109,47 @@ function AddProfile({ type, placeholder }: { type: "mien" | "favori"; placeholde
   );
 }
 
+/** Accounts that are not an aoe4world profile (BattleTags, Riot IDs), in the same rows as the game accounts. */
+function PlatformRow({ x }: { x: PlatformAccount }) {
+  const t = useTranslations("Account");
+  const p = platform(x.platform);
+  return (
+    <div data-removable className="flex items-center gap-3 py-2.5">
+      <span className="grid size-8 place-items-center rounded-lg bg-brand/15 text-sm font-semibold text-brand-text">{x.label.slice(0, 1).toUpperCase()}</span>
+      <div className="min-w-0 flex-1">
+        <span className="font-medium">{x.label}</span>
+        <span className={`flex items-center gap-1 text-xs ${x.verified ? "text-success" : "text-muted-foreground"}`}>
+          {x.verified ? <BadgeCheck className="size-3.5" /> : <CircleHelp className="size-3.5" />}
+          {x.verified ? t("verifiedBy", { platform: p?.name ?? x.platform }) : t("unverifiedOn", { platform: p?.name ?? x.platform })}
+        </span>
+      </div>
+      <form action={unlinkPlatformAccount}>
+        <input type="hidden" name="platform" value={x.platform} />
+        <input type="hidden" name="externalId" value={x.externalId} />
+        <RemoveButton label={t("remove", { name: x.label })} done={t("removed", { name: x.label })} />
+      </form>
+    </div>
+  );
+}
+
+function AddRiotId() {
+  const t = useTranslations("Account");
+  return (
+    <form id="ajout-riot" action={addRiotId} className="flex max-w-xl scroll-mt-24 flex-wrap gap-2 pt-2">
+      <input
+        name="riot"
+        required
+        maxLength={22}
+        autoComplete="off"
+        aria-label={t("riotLabel")}
+        placeholder={t("riotPlaceholder")}
+        className="h-10 min-w-0 flex-1 rounded-xl border border-border bg-card px-3 text-base sm:text-sm"
+      />
+      <button className="h-10 rounded-lg border border-border px-4 text-sm hover:border-info hover:bg-muted">{t("add")}</button>
+    </form>
+  );
+}
+
 /**
  * Every platform a player can link, in one row: Steam signs in and verifies, Xbox is added
  * by hand (aoe4world profile), the others say "Bientôt" until their game or key is ready.
@@ -120,21 +163,6 @@ function Platforms({ identities, mine, linked: accounts }: { identities: Identit
         const dot = <span aria-hidden className="size-2.5 rounded-full" style={{ background: p.color }} />;
         const linked =
           p.id === "steam" ? identities.some((i) => i.provider === "steam") : mine.some((g) => g.platform === p.id) || accounts.some((x) => x.platform === p.id);
-        const bnet = p.id === "battlenet" ? accounts.find((x) => x.platform === "battlenet") : undefined;
-        if (bnet) {
-          return (
-            <li key={p.id} className={`${pill} border-info/40 bg-info-surface`}>
-              {dot} {bnet.label}
-              <span className="inline-flex items-center gap-1 text-xs text-success">
-                <Check className="size-3.5" /> {t("platformLinked")}
-              </span>
-              <form action={unlinkBattlenet}>
-                <input type="hidden" name="externalId" value={bnet.externalId} />
-                <button className="text-xs text-muted-foreground underline underline-offset-2 hover:text-danger">{t("unlink")}</button>
-              </form>
-            </li>
-          );
-        }
         if (p.status === "soon") {
           return (
             <li key={p.id} className={`${pill} border-border text-muted-foreground`}>
@@ -142,10 +170,16 @@ function Platforms({ identities, mine, linked: accounts }: { identities: Identit
             </li>
           );
         }
-        const href = p.id === "steam" ? "/connexion/steam" : p.id === "battlenet" ? "/connexion/battlenet" : "#ajout-profil";
-        const action = linked ? (
+        const href = p.id === "steam" ? "/connexion/steam" : p.id === "battlenet" ? "/connexion/battlenet" : p.id === "riot" ? "#ajout-riot" : "#ajout-profil";
+        // Battle.net can be linked again for another BattleTag; Riot IDs are typed below, several allowed.
+        const several = p.id === "battlenet" || p.id === "riot";
+        const action = linked && !several ? (
           <span className="inline-flex items-center gap-1 text-xs text-success">
             <Check className="size-3.5" /> {t("platformLinked")}
+          </span>
+        ) : linked ? (
+          <span className="inline-flex items-center gap-1 text-xs text-success">
+            <Check className="size-3.5" /> {t("platformAnother")}
           </span>
         ) : (
           <span className="inline-flex items-center gap-1 text-xs text-info-text">
@@ -190,11 +224,14 @@ export async function AccountWithDb() {
       <section className="space-y-3">
         <h2 className="text-2xl font-bold">{t("myAccounts")}</h2>
         <Platforms identities={a.identities} mine={a.mine} linked={a.platforms} />
-        {a.mine.length === 0 ? (
+        {a.mine.length === 0 && a.platforms.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("noAccounts")}</p>
         ) : (
           // Own accounts: the highlighted block of the page (the logo's stacked shadow).
-          <div className="divide-y divide-border rounded-xl border border-border bg-card px-4">{a.mine.map((g) => <AccountRow key={`${g.game}-${g.profileId}`} a={g} />)}</div>
+          <div className="divide-y divide-border rounded-xl border border-border bg-card px-4">
+            {a.mine.map((g) => <AccountRow key={`${g.game}-${g.profileId}`} a={g} />)}
+            {a.platforms.map((x) => <PlatformRow key={`${x.platform}-${x.externalId}`} x={x} />)}
+          </div>
         )}
         {ids.length > 0 && (
           <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
@@ -207,7 +244,13 @@ export async function AccountWithDb() {
           </p>
         )}
         <AddProfile type="mien" placeholder={t("manualPlaceholder")} />
+        <AddRiotId />
+        <p className="text-xs text-muted-foreground">{t("severalHint")}</p>
       </section>
+
+      <Suspense fallback={<p className="animate-pulse text-sm text-muted-foreground">…</p>}>
+        <LevelsSummary account={a} />
+      </Suspense>
 
       <section className="space-y-3">
         <h2 id="favoris" className="text-2xl font-bold">{t("favorites")}</h2>
