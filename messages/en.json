@@ -2410,5 +2410,11 @@
     "proTierList": "Pro tier list",
     "patchTitle": "Patch {patch}",
     "patchCount": "{champions, plural, one {# champion changed} other {# champions changed}} · {items, plural, one {# item changed} other {# items changed}}"
+  },
+  "ReleaseNotes": {
+    "title": "Release notes",
+    "intro": "Everything new on 1DIFF, batch after batch: new features and improvements, game by game.",
+    "link": "Release notes",
+    "latest": "Latest update"
   }
 }

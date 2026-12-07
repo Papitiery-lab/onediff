@@ -29,6 +29,7 @@ export const SITEMAP_PATHS = [
   "/aoe4/videos",
   "/aoe4/regarder",
   "/esport",
+  "/notes-de-version",
   "/lol",
   "/lol/champions",
   "/lol/objets",
