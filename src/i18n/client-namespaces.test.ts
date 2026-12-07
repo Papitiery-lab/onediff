@@ -26,7 +26,7 @@ describe("client components and their messages", () => {
       }
     }
     // A page can also wrap a client component in its own provider (the Pokémon arena does): those are listed here.
-    const own = new Set(["PokemonArena"]);
+    const own = new Set(["PokemonArena", "Tft"]);
     expect(missing.filter((x) => !own.has(x.split("→ ")[1]))).toEqual([]);
   });
 });
