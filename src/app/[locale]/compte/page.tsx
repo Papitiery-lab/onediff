@@ -8,6 +8,7 @@ import { profileIds, secret } from "@/core/auth/session";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { hasDatabase } from "@/core/db";
 import { AccountWithDb } from "./account-db";
+import { ResetForm } from "./password-forms";
 import { addManualAccount, removeLinkedAccount, signOut } from "./actions";
 import type { Messages } from "next-intl";
 import { useTranslations } from "next-intl";
@@ -18,7 +19,7 @@ export async function generateMetadata() {
   return { title: t("title") };
 }
 
-type Search = { ajout?: string; erreur?: string };
+type Search = { ajout?: string; erreur?: string; reinit?: string };
 
 type NoticeKey = keyof Messages["Account"]["notices"];
 
@@ -75,7 +76,7 @@ async function Account({ searchParams }: { searchParams: Promise<Search> }) {
             {notice.text}
           </p>
         )}
-        <AccountWithDb />
+        {sp.reinit ? <ResetForm token={sp.reinit} /> : <AccountWithDb />}
       </>
     );
   }

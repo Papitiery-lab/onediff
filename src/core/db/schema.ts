@@ -55,6 +55,26 @@ export const SCHEMA = [
     expires_at timestamptz NOT NULL,
     used_at timestamptz
   )`,
+  // Pseudo: unique whatever the case (users.name keeps the displayed copy). Null until the player picks one.
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS username text`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS users_username_lower ON users (lower(username))`,
+  // Password (scrypt hash) of an account, for sign-in with an e-mail or a pseudo.
+  `CREATE TABLE IF NOT EXISTS passwords (
+    user_id uuid PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    hash text NOT NULL,
+    updated_at timestamptz NOT NULL DEFAULT now()
+  )`,
+  // E-mail tokens come in three kinds: a sign-in link, a sign-up confirmation (pseudo + password hash
+  // wait here until the address is proven) and a password reset.
+  `ALTER TABLE email_tokens ADD COLUMN IF NOT EXISTS kind text NOT NULL DEFAULT 'login'`,
+  `ALTER TABLE email_tokens ADD COLUMN IF NOT EXISTS username text`,
+  `ALTER TABLE email_tokens ADD COLUMN IF NOT EXISTS pwd_hash text`,
+  // Attempts counted per key (e-mail, IP, action) to slow down guessing and mail bombing.
+  `CREATE TABLE IF NOT EXISTS rate_events (
+    key text NOT NULL,
+    at timestamptz NOT NULL DEFAULT now()
+  )`,
+  `CREATE INDEX IF NOT EXISTS rate_events_key ON rate_events (key, at)`,
   // Gamification: the last step reached for each badge of each game (mastery tier, style badge…), kept over time.
   `CREATE TABLE IF NOT EXISTS user_badges (
     user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,

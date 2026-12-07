@@ -5,10 +5,13 @@ import { Autocomplete } from "@/components/common/autocomplete";
 import { currentAccount } from "@/core/account/current";
 import type { GameAccount, Identity, Provider } from "@/core/account/store";
 import { platform, PLATFORMS } from "@/core/account/platforms";
+import { getDb } from "@/core/db";
 import { discordConfigured } from "@/core/auth/discord";
 import { emailConfigured } from "@/core/auth/email";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
+import { hasPassword } from "@/core/account/credentials";
+import { PasswordSignIn, ProfileSecurity } from "./password-forms";
 import { addManualAccount, removeLinkedAccount, removeSignInMethod, sendEmailLink, signOut } from "./actions";
 
 
@@ -153,13 +156,16 @@ export async function AccountWithDb() {
   const a = await currentAccount();
   if (!a) {
     return (
-      <section className="max-w-xl space-y-4">
-        <p className="text-muted-foreground">{t("dbIntro")}</p>
+      <section className="space-y-6">
+        <p className="max-w-xl text-muted-foreground">{t("dbIntro")}</p>
         <SignInButtons linking={false} />
+        <PasswordSignIn canMail={emailConfigured()} />
       </section>
     );
   }
   const ids = a.mine.map((g) => g.profileId);
+  const db = await getDb();
+  const pw = db ? await hasPassword(db, a.user.id) : false;
   return (
     <div className="space-y-10">
       <p className="text-muted-foreground">
@@ -199,6 +205,8 @@ export async function AccountWithDb() {
         )}
         <AddProfile type="favori" placeholder={t("favoritePlaceholder")} />
       </section>
+
+      <ProfileSecurity username={a.user.username} hasPassword={pw} hasEmail={a.identities.some((i) => i.provider === "email")} />
 
       <section className="space-y-3">
         <h2 className="text-2xl font-bold">{t("signIn")}</h2>
