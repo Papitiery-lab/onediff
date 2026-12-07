@@ -51,6 +51,17 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("Teamfight Tactics", "Teamfight Tactics"),
+        items: [
+          b("Les traits, les sorts et les statistiques du set 19 sont là : chaque champion affiche ses traits, son sort et ses stats, lus chaque jour sur le wiki officiel de League of Legends (CC BY-SA).", "Set 19 traits, abilities and stats are in: every champion shows its traits, ability and stats, read daily from the official League of Legends wiki (CC BY-SA)."),
+          b("Les traits sont cliquables partout : une fiche par trait avec ses paliers, son bonus et la liste des champions qui le partagent.", "Traits are clickable everywhere: a page per trait with its tiers, its bonus and the champions that share it."),
+          b("Tris sur les champions (coût, nom, trait), les traits (nom, origines et classes, taille), les objets (nom, statistique) et les augments (nom, récents, set courant), avec un filtre par trait sur les champions.", "Sorting on champions (cost, name, trait), traits (name, origins and classes, size), items (name, stat) and augments (name, newest, current set), with a trait filter on champions."),
+          b("Constructeur d'équipe : choisis jusqu'à 10 champions, les traits actifs et leurs paliers se calculent tout seuls, et ton équipe se partage par lien.", "Team builder: pick up to 10 champions, active traits and their tiers are worked out for you, and your team can be shared by link."),
+          b("Simulateur de combat : deux équipes face à face, barres de vie animées et déroulé du combat (estimation sans bonus de traits ni d'objets).", "Combat simulator: two teams head to head, animated health bars and a fight log (an estimate, without trait or item bonuses)."),
+          b("Une tâche automatique vérifie chaque jour les nouvelles données de Riot et de CommunityDragon et propose leur mise à jour.", "An automatic task checks Riot and CommunityDragon data every day and proposes the update."),
+        ],
+      },
+      {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
           b("Repères des meilleurs joueurs : comment les Conquérants ouvrent chaque civilisation et chaque match-up (737 parties étudiées), avec les deux grandes écoles « boom » et « pression ». L'analyse de ta partie dit désormais « plan différent, mais gagnant chez les meilleurs » quand c'est le cas.", "Top-player benchmarks: how Conqueror players open every civilization and matchup (737 games studied), with the two main schools, “boom” and “pressure”. Your game analysis now says “different plan, but winning among the best” when it applies."),
