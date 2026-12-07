@@ -14,6 +14,7 @@ scope.onmessage = (e) => {
       arena = new Arena((m) => scope.postMessage(m));
       arena.start(e.data.start);
     } else if (e.data.t === "choose") arena?.choose(e.data.choice);
+    else if (e.data.t === "forfeit") arena?.forfeit();
   } catch (err) {
     scope.postMessage({ t: "fail", message: err instanceof Error ? err.message : String(err) });
   }

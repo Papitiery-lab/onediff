@@ -16,7 +16,8 @@ const WEATHER: Record<string, string> = { raindance: "rain", primordialsea: "rai
 /** Keeps the HP share of each Pokémon between lines, to say how much a hit took. */
 export class LogReader {
   private hp = new Map<string, number>();
-  constructor(private t: Translate, private lang: Lang, private foeName = "1DIFF") {}
+  /** `meName`: the player's own name in the battle, when it can be told apart from the opponent's by it. */
+  constructor(private t: Translate, private lang: Lang, private foeName = "1DIFF", private meName = "") {}
 
   private side(ident: string): "p1" | "p2" | "" {
     return ident.startsWith("p1") ? "p1" : ident.startsWith("p2") ? "p2" : "";
@@ -79,8 +80,8 @@ export class LogReader {
       case "switch":
       case "drag": {
         this.hp.set(this.key(a[0]), this.pct(a[2]));
-        const player = this.side(a[0]) === "p1" ? t("you") : t("opponent");
-        return E("info", t("switchIn", { player, mon: this.plain(a[0]) }), a[0]);
+        if (this.side(a[0]) === "p1") return E("info", t("switchInYou", { mon: this.plain(a[0]) }), a[0]);
+        return E("info", t("switchIn", { player: this.foeName, mon: this.plain(a[0]) }), a[0]);
       }
       case "move":
         return E("move", t("move", { mon: this.mon(a[0]), move: this.move(a[1]) }), a[0]);
@@ -128,9 +129,9 @@ export class LogReader {
       case "-fieldend":
         return E("info", t("fieldEnd", { effect: this.effect(a[0]) }));
       case "-sidestart":
-        return E("info", t("sideStart", { effect: this.effect(a[1]), player: a[0].startsWith("p1") ? t("you") : t("opponent") }), a[0]);
+        return E("info", t("sideStart", { effect: this.effect(a[1]), player: a[0].startsWith("p1") ? t("you") : this.foeName }), a[0]);
       case "-sideend":
-        return E("info", t("sideEnd", { effect: this.effect(a[1]), player: a[0].startsWith("p1") ? t("you") : t("opponent") }), a[0]);
+        return E("info", t("sideEnd", { effect: this.effect(a[1]), player: a[0].startsWith("p1") ? t("you") : this.foeName }), a[0]);
       case "-ability":
         return E("info", t("ability", { mon: this.mon(a[0]), ability: this.ability(a[1]) }), a[0]);
       case "-enditem":
@@ -153,8 +154,12 @@ export class LogReader {
         return E("info", t("cant", { mon: this.mon(a[0]), reason: this.named(a[1]) }), a[0]);
       case "-start":
         return a[1] && /substitute|confusion|taunt|encore|leechseed/i.test(a[1]) ? E("info", t("start", { mon: this.mon(a[0]), effect: this.named(a[1].replace(/^move:\s*/, "")) }), a[0]) : null;
-      case "win":
-        return E("end", a[0] === this.foeName ? t("winFoe", { name: a[0] }) : t("winYou"));
+      case "win": {
+        const mine = this.meName ? a[0] === this.meName : a[0] !== this.foeName;
+        return E("end", mine ? t("winYou") : t("winFoe", { name: a[0] }));
+      }
+      case "forfeit":
+        return E("end", a[0] === "p1" ? t("forfeitYou") : t("forfeitFoe", { name: this.foeName }), a[0]);
       case "tie":
         return E("end", t("tie"));
       default:

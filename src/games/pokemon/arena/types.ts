@@ -66,7 +66,13 @@ export type ArenaRequest = {
   side: { pokemon: { ident: string; details: string; condition: string; active: boolean; item: string; moves: string[] }[] };
 };
 
-export type ToEngine = { t: "start"; start: ArenaStart } | { t: "choose"; choice: string };
+/**
+ * Bumped whenever the messages or the picture change shape: a page that gets an update from an engine of another
+ * version (an old copy kept by the browser) reloads instead of drawing it wrong.
+ */
+export const ARENA_VERSION = 3;
+
+export type ToEngine = { t: "start"; start: ArenaStart } | { t: "choose"; choice: string } | { t: "forfeit" };
 export type FromEngine =
-  | { t: "update"; lines: string[]; snap: Snapshot; request: ArenaRequest | null; error?: string }
+  | { t: "update"; v?: number; lines: string[]; snap: Snapshot; request: ArenaRequest | null; error?: string }
   | { t: "fail"; message: string };

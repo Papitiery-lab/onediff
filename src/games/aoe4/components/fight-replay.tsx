@@ -22,6 +22,8 @@ type Props = {
   winner: "a" | "b" | "draw";
   a: ReplayArmy;
   b: ReplayArmy;
+  /** Play at once (the "Lancer le combat" button was pressed); otherwise the fight waits for Play. */
+  autoStart?: boolean;
 };
 
 const MAX_ICONS = 40;
@@ -100,9 +102,9 @@ function Army({ army, alive, hp, side, shooting, hit, offset }: {
   );
 }
 
-export function FightReplay({ frames, duration, approach, firstStrike, winner, a, b }: Props) {
+export function FightReplay({ frames, duration, approach, firstStrike, winner, a, b, autoStart = false }: Props) {
   const [t, setT] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(autoStart);
   const [speed, setSpeed] = useState(1);
   const last = useRef<number | null>(null);
   const end = Math.max(duration, frames[frames.length - 1]?.t ?? 0);
@@ -136,9 +138,23 @@ export function FightReplay({ frames, duration, approach, firstStrike, winner, a
     return () => cancelAnimationFrame(raf);
   }, [playing, speed, end]);
 
+  // Stopped for good when the tab is hidden or the page is left (a page kept in the background must not come back
+  // playing): Play starts it again.
+  useEffect(() => {
+    const onHide = () => {
+      if (document.hidden) setPlaying(false);
+    };
+    document.addEventListener("visibilitychange", onHide);
+    return () => {
+      document.removeEventListener("visibilitychange", onHide);
+      setPlaying(false);
+    };
+  }, []);
+
   const f = frameAt(frames, t);
   const started = { a: firstStrike !== "b" || t >= approach, b: firstStrike !== "a" || t >= approach };
-  const fighting = t < end && f.a > 0 && f.b > 0;
+  // Hits and shots only move while the fight plays: paused, everything stands still.
+  const fighting = playing && t < end && f.a > 0 && f.b > 0;
   // The side that walks in closes the gap during the approach.
   const walk = approach > 0 ? Math.min(1, t / approach) : 1;
   const gap = 48;
@@ -172,10 +188,14 @@ export function FightReplay({ frames, duration, approach, firstStrike, winner, a
             if (done) setT(0);
             setPlaying((p) => !p || done);
           }}
-          className="inline-flex size-10 items-center justify-center border border-border hover:bg-muted"
-          aria-label={playing ? "Pause" : "Lecture"}
+          className={cn(
+            "inline-flex h-10 items-center justify-center gap-2 border",
+            !playing && t === 0 ? "border-brand bg-brand px-4 text-sm font-medium text-on-brand btn-press" : "w-10 border-border hover:bg-muted",
+          )}
+          aria-label={playing ? "Pause" : t === 0 ? "Lancer" : "Lecture"}
         >
           {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
+          {!playing && t === 0 && "Lancer"}
         </button>
         <button
           type="button"

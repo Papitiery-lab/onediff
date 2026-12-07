@@ -2143,7 +2143,10 @@
     "arenaIntro": "Play your team against a reference team, turn by turn, with Pokémon Champions' real rules. Great to test a team or practise before a tournament.",
     "tierTitle": "Current tier list",
     "tierIntro": "Pokémon ranked by ranked-ladder presence: the more they are played, the higher they go.",
-    "tierHow": "Built from the {month} meta (share of teams bringing the Pokémon), no personal opinion. S from 20%, A from 10%, B from 5%, C from 2.5%, D from 1%."
+    "tierHow": "Built from the {month} meta (share of teams bringing the Pokémon), no personal opinion. S from 20%, A from 10%, B from 5%, C from 2.5%, D from 1%.",
+    "videosTitle": "Featured videos",
+    "seeVideos": "All videos",
+    "views": "{n} views"
   },
   "PokemonBuilder": {
     "stat": {
@@ -2910,7 +2913,10 @@
         "taunt": "Taunt",
         "encore": "Encore",
         "leechseed": "Leech Seed"
-      }
+      },
+      "forfeitYou": "You forfeit the battle.",
+      "forfeitFoe": "{name} forfeits the battle.",
+      "switchInYou": "You send out {mon}!"
     },
     "step1": "1. Your team",
     "step2": "2. 1DIFF's team",
@@ -2929,7 +2935,8 @@
       "trickroom": "Trick Room",
       "tailwind": "Tailwind",
       "offense": "Offense",
-      "balance": "Balance"
+      "balance": "Balance",
+      "perishtrap": "Perish Trap"
     },
     "playing": "The turn is playing…",
     "skip": "Skip animation",
@@ -2949,7 +2956,21 @@
     "spread": "Hits both foes",
     "tipPower": "Pow.",
     "tipAcc": "Acc.",
-    "tipPrio": "Prio."
+    "tipPrio": "Prio.",
+    "reserve": "In reserve",
+    "team": "Team",
+    "onField": "on the field",
+    "teamDeleted": "Team deleted.",
+    "deleteTeam": "Delete team",
+    "deleteAsk": "Delete “{team}”?",
+    "deleteYes": "Delete",
+    "forfeit": "Forfeit",
+    "forfeitAsk": "Forfeit this battle?",
+    "forfeitYes": "Yes, forfeit",
+    "forfeitNo": "Cancel",
+    "stoppedTitle": "Battle stopped",
+    "stoppedHint": "You left the page, so the battle stopped instead of running in the background. Start it again whenever you like.",
+    "duel": {"error": "Player battles are not answering. Try again in a moment.", "inviteTitle": "Challenge a 1DIFF friend", "inviteHint": "You get a link with the team picked above. Your friend opens it, picks a team, and you each play from your own screen.", "invite": "Create challenge link", "signIn": "Sign in to challenge a friend", "missing": "This challenge no longer exists", "missingHint": "It was cancelled or is more than 7 days old. Create a new one from the team battle.", "full": "This battle already has its two players", "fullHint": "Ask your friend for a new link, or create your own challenge.", "back": "Back to team battle", "waitTitle": "Your challenge is ready", "waitHint": "Send this link to your friend. {mode} battle, with your team “{team}”.", "copy": "Copy link", "copied": "Link copied", "waiting": "Waiting for your friend… The battle starts as soon as they pick a team.", "cancel": "Cancel challenge", "joinTitle": "{name} challenges you!", "joinHint": "{mode} battle: pick your team, then {n} Pokémon when the battle starts.", "accept": "Accept challenge", "foeTurn": "{name} is choosing…", "facing": "Against {name}", "idle": "{name} has not answered for 3 minutes.", "claim": "Claim the win", "wonHint": "Well played against {name}! Keep this battle in My results to track your progress.", "lostHint": "Every loss teaches something: check the review in My results, then offer a rematch.", "again": "New challenge", "pageTitle": "Player battle", "pageIntro": "A Pokémon Champions battle against another 1DIFF player, with the real game rules.", "signInTitle": "Sign in to play this battle", "signInHint": "Player battles use a 1DIFF account, to know who plays which side. Come back to this link once signed in."}
   },
   "Aoe4Habits": {
     "leaguesTitle": "Your leagues",

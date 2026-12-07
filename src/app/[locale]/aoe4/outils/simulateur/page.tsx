@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 export const metadata = { title: "Simulateur de combat AoE IV" };
 
 const PATH = "/aoe4/outils/simulateur";
-type Search = Partial<Record<"ca" | "aa" | "ua" | "na" | "fa" | "cb" | "ab" | "ub" | "nb" | "fb", string>>;
+type Search = Partial<Record<"ca" | "aa" | "ua" | "na" | "fa" | "cb" | "ab" | "ub" | "nb" | "fb" | "go", string>>;
 
 const CIVS = Object.keys(DATA_CIVS).sort((a, b) => civLabel(DATA_CIVS[a]).localeCompare(civLabel(DATA_CIVS[b]), "fr"));
 const FORGE = ["Aucune", "Niveau 1", "Niveau 2", "Niveau 3"];
@@ -161,7 +161,7 @@ async function Simulator({ searchParams }: { searchParams: Promise<Search> }) {
           <SideForm s="b" side={b} title="Armée B" accent="border-t-teal" />
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <button className="inline-flex h-10 items-center bg-brand px-4 text-sm font-medium text-on-brand btn-press">Lancer le combat</button>
+          <button name="go" value="1" className="inline-flex h-10 items-center bg-brand px-4 text-sm font-medium text-on-brand btn-press">Lancer le combat</button>
           <Link href={withParams(PATH, {}, params({ nb: String(fair) }))} className="text-sm text-brand-text hover:underline">
             À ressources égales ({fair} {b.unit.name})
           </Link>
@@ -174,6 +174,7 @@ async function Simulator({ searchParams }: { searchParams: Promise<Search> }) {
       <section className="space-y-6 rounded-xl border border-border bg-card/60 p-5 shadow-stack">
         <FightReplay
           key={JSON.stringify(params({}))}
+          autoStart={sp.go === "1"}
           frames={r.frames}
           duration={r.duration}
           approach={r.approach}

@@ -5,7 +5,7 @@
  * - Next.js build files (/_next/static, names change on every build) and the logo are cached.
  * Bump VERSION to drop the old caches.
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const STATIC_CACHE = `1diff-static-${VERSION}`;
 const OFFLINE_URL = "/offline.html";
 const PRECACHE = [OFFLINE_URL, "/app-icons/icon-192.png", "/brand/1diff-logo-nuit.svg"];

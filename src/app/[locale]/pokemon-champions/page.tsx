@@ -4,12 +4,15 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { HeroBackdrop } from "@/components/common/hero-backdrop";
 import { Link } from "@/i18n/navigation";
 import { seoMetadata } from "@/core/site/seo";
-import { gameDay, num, pct, type Lang } from "@/i18n/format";
+import { compact, gameDay, num, pct, shortDate, type Lang } from "@/i18n/format";
 import { speciesByName, speciesName, SPECIES, MOVES, ITEMS } from "@/games/pokemon/dex";
 import { MonSprite, TypeBadgeView } from "@/games/pokemon/components/marks";
 import { PokemonSources } from "@/games/pokemon/components/sources";
 import { getTournaments } from "@/games/pokemon/limitless/client";
 import { getMeta } from "@/games/pokemon/stats/client";
+import { pokemonVideos } from "@/games/pokemon/youtube/client";
+import { latest } from "@/games/aoe4/youtube/feed";
+import { VideoCard } from "@/games/aoe4/components/video-card";
 
 export async function generateMetadata() {
   const [t, locale] = await Promise.all([getTranslations("Pokemon"), getLocale()]);
@@ -82,6 +85,24 @@ async function EventsPreview() {
   );
 }
 
+/** The 4 latest videos of the followed creators, in the visitor's language first. Nothing when YouTube does not answer. */
+async function VideosPreview() {
+  const [t, lang, all] = await Promise.all([getTranslations("Pokemon"), getLocale() as Promise<Lang>, pokemonVideos()]);
+  const mine = all.filter((v) => v.lang === lang);
+  const videos = latest(mine.length >= 4 ? mine : all, 4);
+  if (videos.length === 0) return null;
+  return (
+    <section>
+      <Head title={t("videosTitle")} href="/pokemon-champions/videos" more={t("seeVideos")} />
+      <div className="grid grid-cols-2 gap-x-2 gap-y-4 sm:gap-x-3 sm:gap-y-5 lg:grid-cols-4">
+        {videos.map((v) => (
+          <VideoCard key={v.id} video={v} meta={[v.channel, v.published && shortDate(v.published, lang), v.views != null && t("views", { n: compact(v.views, lang) })].filter(Boolean).join(" · ")} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default async function PokemonHome() {
   const t = await getTranslations("Pokemon");
   const tiles = [
@@ -130,6 +151,9 @@ export default async function PokemonHome() {
           ))}
         </div>
       </section>
+      <Suspense fallback={null}>
+        <VideosPreview />
+      </Suspense>
       <PokemonSources smogon limitless />
     </div>
   );

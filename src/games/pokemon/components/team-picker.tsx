@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Shuffle } from "lucide-react";
+import { Check, Shuffle, Trash2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import type { Lang } from "@/i18n/format";
@@ -38,11 +38,12 @@ const PAGE = 6;
  * Teams as cards (name, six Pokémon, where it comes from), filtered by plan: rain, sun, Trick Room… Six are shown,
  * the rest on demand, so the choice stays simple even with forty reference teams.
  */
-export function TeamPicker({ teams, value, onChange, random }: { teams: NamedTeam[]; value: string; onChange: (id: string) => void; random?: boolean }) {
+export function TeamPicker({ teams, value, onChange, random, onRemove }: { teams: NamedTeam[]; value: string; onChange: (id: string) => void; random?: boolean; onRemove?: (id: string) => void }) {
   const t = useTranslations("PokemonArena");
   const lang = useLocale() as Lang;
   const [arch, setArch] = useState<Archetype | "all" | "mine">("all");
   const [open, setOpen] = useState(false);
+  const [asking, setAsking] = useState("");
   const present = ARCHETYPES.filter((a) => teams.some((x) => x.arch === a));
   const hasMine = teams.some((x) => x.mine);
   const list = teams.filter((x) => (arch === "all" ? true : arch === "mine" ? x.mine : x.arch === arch));
@@ -71,18 +72,35 @@ export function TeamPicker({ teams, value, onChange, random }: { teams: NamedTea
         )}
         {shown.map((tm) => {
           const on = tm.id === value;
+          const removable = !!onRemove && tm.mine;
           return (
-            <button key={tm.id} type="button" aria-pressed={on} onClick={() => onChange(tm.id)} className={cn("relative space-y-1.5 rounded-xl border p-3 text-left transition-colors", on ? "border-brand bg-brand/10" : "border-border hover:border-brand/50")}>
-              {on && <Check className="absolute top-2 right-2 size-4 text-brand-text" aria-hidden />}
-              <span className="block truncate pr-5 font-semibold">{tm.title}</span>
-              <span className="flex">
-                {tm.sets.map((s, i) => {
-                  const sp = speciesById(s.species);
-                  return sp ? <span key={i} title={speciesName(sp, lang)}><MonSprite species={sp} size={36} /></span> : null;
-                })}
-              </span>
-              <span className="block truncate text-xs text-muted-foreground">{tm.mine ? (tm.label ? t(`arch.${tm.arch}`) : t("mineOnly")) : tm.detail || t("referenceTeam")}</span>
-            </button>
+            <div key={tm.id} className={cn("relative rounded-xl border transition-colors", on ? "border-brand bg-brand/10" : "border-border hover:border-brand/50")}>
+              <button type="button" aria-pressed={on} onClick={() => onChange(tm.id)} className="block w-full space-y-1.5 rounded-xl p-3 text-left">
+                {on && <Check className="absolute top-2 right-2 size-4 text-brand-text" aria-hidden />}
+                <span className={cn("block truncate font-semibold", removable ? "pr-12" : "pr-5")}>{tm.title}</span>
+                <span className="flex">
+                  {tm.sets.map((s, i) => {
+                    const sp = speciesById(s.species);
+                    return sp ? <span key={i} title={speciesName(sp, lang)}><MonSprite species={sp} size={36} /></span> : null;
+                  })}
+                </span>
+                <span className="block truncate text-xs text-muted-foreground">{tm.mine ? (tm.label ? t(`arch.${tm.arch}`) : t("mineOnly")) : tm.detail || t("referenceTeam")}</span>
+              </button>
+              {removable && asking !== tm.id && (
+                <button type="button" onClick={() => setAsking(tm.id)} title={t("deleteTeam")} aria-label={`${t("deleteTeam")} : ${tm.title}`} className="absolute top-1.5 right-7 grid size-7 place-items-center rounded-md text-muted-foreground hover:bg-danger/10 hover:text-danger">
+                  <Trash2 className="size-4" aria-hidden />
+                </button>
+              )}
+              {removable && asking === tm.id && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-xl bg-card/95 p-3 text-center text-sm">
+                  <span>{t("deleteAsk", { team: tm.title })}</span>
+                  <span className="flex gap-2">
+                    <button type="button" onClick={() => { setAsking(""); onRemove!(tm.id); }} className="rounded-lg bg-danger px-3 py-1 text-xs font-semibold text-white hover:opacity-90">{t("deleteYes")}</button>
+                    <button type="button" onClick={() => setAsking("")} className="rounded-lg border border-border px-3 py-1 text-xs font-semibold hover:bg-muted">{t("forfeitNo")}</button>
+                  </span>
+                </div>
+              )}
+            </div>
           );
         })}
       </div>

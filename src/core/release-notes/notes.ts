@@ -27,6 +27,17 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Pokémon Champions : défie tes amis", "Pokémon Champions: challenge your friends"),
+        items: [
+          b("Combat entre joueurs : crée un lien de défi avec ton équipe, ton ami de 1DIFF l'ouvre, choisit la sienne, et vous jouez chacun sur votre écran.", "Player battles: create a challenge link with your team, your 1DIFF friend opens it, picks theirs, and you each play on your own screen."),
+          b("Bouton Abandonner pendant un combat, et combat arrêté proprement quand tu quittes la page.", "A Forfeit button during a battle, and the battle stops cleanly when you leave the page."),
+          b("Les 2 Pokémon sur le terrain et ceux en réserve sont bien séparés à l'écran.", "The 2 Pokémon on the field and the ones in reserve are clearly apart on screen."),
+          b("Nouvelles équipes Distorsion et Piège Requiem, et les vraies capacités de soutien (Abri, Bluff, Distorsion) dans les équipes du moment.", "New Trick Room and Perish Trap teams, and the real support moves (Protect, Fake Out, Trick Room) in the current teams."),
+          b("Tu peux supprimer tes équipes depuis le choix d'équipe, et l'accueil Pokémon Champions montre les vidéos à la une.", "You can delete your teams from the team picker, and the Pokémon Champions home shows featured videos."),
+          b("AoE IV, simulateur de combat : il démarre quand tu cliques sur Lancer, reste immobile en pause et s'arrête quand tu changes de page.", "AoE IV fight simulator: it starts when you press Start, stands still when paused and stops when you change page."),
+        ],
+      },
+      {
         title: b("World of Warcraft", "World of Warcraft"),
         items: [
           b("Recherche de personnage par simple pseudo : tous les personnages de ce nom, sur tous les royaumes, et leur fiche avec le score Mythic+.", "Character search by name alone: every character with that name, on every realm, and their sheet with the Mythic+ score."),
