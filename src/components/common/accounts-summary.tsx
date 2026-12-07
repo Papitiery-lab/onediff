@@ -68,14 +68,14 @@ export async function accountRows(acc: NonNullable<Awaited<ReturnType<typeof cur
  * Top of "Mon profil": one row per linked game account, whatever the game or the platform (Steam, Riot, Battle.net),
  * with the game icon, the name, the platform and the level when we have it (Martin, 07/12).
  */
-export async function AccountsSummary() {
+export async function AccountsSummary({ games }: { games?: string[] } = {}) {
   const acc = await currentAccount();
   if (!acc) return null;
   const [t, locale] = await Promise.all([
     getTranslations("AccountsSummary"),
     getLocale(),
   ]);
-  const rows = await accountRows(acc);
+  const rows = (await accountRows(acc)).filter((r) => !games || games.includes(r.game));
   if (rows.length === 0) return null;
   return (
     <section
@@ -117,11 +117,7 @@ export async function AccountsSummary() {
                   {r.rating ?? ""}
                 </span>
               </div>
-            ) : (
-              <span className="text-xs text-muted-foreground">
-                {t("soonLevel")}
-              </span>
-            )}
+            ) : null}
           </li>
         ))}
       </ul>

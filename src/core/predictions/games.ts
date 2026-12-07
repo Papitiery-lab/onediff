@@ -8,8 +8,8 @@ import { isPandaGame, pandaEnabled, pandaUpcoming } from "@/esport/pandascore/cl
  * The games with predictions. Each reads its matches from its own e-sport source, and every match is brought
  * to the same shape so that votes, 1Coins and settlement work the same way everywhere.
  */
-export type PredGame = "aoe4" | "sc2" | "lol" | "cs2" | "valorant" | "rl";
-export const PRED_GAMES: PredGame[] = ["aoe4", "sc2", "lol", "cs2", "valorant", "rl"];
+export type PredGame = "aoe4" | "sc2" | "lol" | "cs2" | "valorant";
+export const PRED_GAMES: PredGame[] = ["aoe4", "sc2", "lol", "cs2", "valorant"];
 /** Games whose matches come from PandaScore as one rolling calendar (no tournament pages on the site). */
 export const isCalendarGame = (g: PredGame) => isPandaGame(g);
 export const CALENDAR_ID = "calendrier";

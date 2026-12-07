@@ -1882,7 +1882,8 @@
     "sourcesTechtree": "Unités et bâtiments : sc2-techtree (BurnySc2, licence MIT).",
     "sourcesLiquipedia": "Tournois : Liquipedia (liste des tournois de la barre latérale), mise à jour toutes les quelques heures.",
     "unit": "Unité",
-    "building": "Bâtiment"
+    "building": "Bâtiment",
+    "seeVideos": "Toutes les vidéos"
   },
   "Aoe4Preview": {
     "unfold": "Déplier la partie",

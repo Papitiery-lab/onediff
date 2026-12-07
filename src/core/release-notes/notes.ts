@@ -27,6 +27,15 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Pronostics, profil et StarCraft II", "Predictions, profile and StarCraft II"),
+        items: [
+          b("Pronostics : les jeux se choisissent par leur logo. Rocket League est retiré, Counter-Strike 2 passe en « bientôt » tant que son calendrier n'est pas là.", "Predictions: games are picked by their logo. Rocket League is gone, and Counter-Strike 2 is marked \"soon\" until its calendar is ready."),
+          b("Menu du profil : tes comptes Age of Empires IV Steam affichent leur rang (solo, sinon équipe) au lieu d'un tiret. Plus de « Niveau bientôt » ni de « Mes niveaux ».", "Profile menu: your Steam Age of Empires IV accounts show their rank (solo, else team) instead of a dash. No more \"Level soon\" or \"My levels\"."),
+          b("La progression Age of Empires IV ne montre plus StarCraft II ni Battle.net.", "Age of Empires IV progression no longer lists StarCraft II or Battle.net."),
+          b("StarCraft II : les dernières vidéos et les plus vues sont mises en avant sur l'accueil.", "StarCraft II: the latest and most viewed videos are featured on the home page."),
+        ],
+      },
+      {
         title: b("World of Warcraft", "World of Warcraft"),
         items: [
           b("Recherche de personnage par simple pseudo : tous les personnages de ce nom, sur tous les royaumes, et leur fiche avec le score Mythic+.", "Character search by name alone: every character with that name, on every realm, and their sheet with the Mythic+ score."),

@@ -3,15 +3,15 @@ import type { PredMatch } from "@/core/predictions/games";
 
 /**
  * PandaScore, free "schedules and results" plan (1 000 requests an hour, 60 a minute): match calendars and results
- * for CS2, Valorant and Rocket League. Everything is cached, and the token stays on the server (PANDASCORE_TOKEN).
+ * for CS2 and Valorant. Everything is cached, and the token stays on the server (PANDASCORE_TOKEN).
  */
-export type PandaGame = "cs2" | "valorant" | "rl";
-export const PANDA_GAMES: PandaGame[] = ["cs2", "valorant", "rl"];
+export type PandaGame = "cs2" | "valorant";
+export const PANDA_GAMES: PandaGame[] = ["cs2", "valorant"];
 export const isPandaGame = (g: unknown): g is PandaGame => PANDA_GAMES.includes(g as PandaGame);
 export const pandaEnabled = () => Boolean(process.env.PANDASCORE_TOKEN);
 
 /** Path prefix of each game in the PandaScore API. */
-const PATH: Record<PandaGame, string> = { cs2: "csgo", valorant: "valorant", rl: "rl" };
+const PATH: Record<PandaGame, string> = { cs2: "csgo", valorant: "valorant" };
 
 export type PandaMatch = PredMatch & { label: string | null; tier: string | null };
 
