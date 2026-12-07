@@ -312,7 +312,9 @@
     "predictions": "Pronostics",
     "predictionsDesc": "Mise des 1Coins sur les matchs",
     "pkmSimulator": "Simulateur",
-    "pkmSimulatorDesc": "Dégâts, critiques, météo et terrains"
+    "pkmSimulatorDesc": "Dégâts, critiques, météo et terrains",
+    "pkmMeta": "Méta du moment",
+    "pkmMetaDesc": "Les Pokémon les plus joués"
   },
   "Lol": {
     "loading": "Chargement…",
@@ -2041,7 +2043,9 @@
     "sourcesDisclaimer": "Pokémon Champions et ses personnages appartiennent à The Pokémon Company, Nintendo et Game Freak. 1DIFF n'est pas affilié à ces sociétés.",
     "simTitle": "Simulateur de combat",
     "simIntro": "Un Pokémon face à un autre, avec les objets, natures et points les plus joués en classé. Modifie tout et vois les dégâts avec et sans coup critique.",
-    "simulate": "Simuler un combat"
+    "simulate": "Simuler un combat",
+    "metaTitle": "Méta du moment",
+    "metaIntro": "Les Pokémon les plus joués en classé, avec leur talent, objet et attaques les plus courants."
   },
   "PokemonBuilder": {
     "stat": {
@@ -2145,7 +2149,8 @@
     "vs": "contre",
     "withTeam": "Équipe : {name}",
     "brought": "Amenés",
-    "simulateVs": "Simuler ce duel"
+    "simulateVs": "Simuler ce duel",
+    "oppFromRef": "Choisir une équipe de référence"
   },
   "Tft": {
     "title": "Teamfight Tactics",

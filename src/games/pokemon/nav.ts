@@ -7,6 +7,7 @@ export const POKEMON_NAV: GameNav = {
   colorClass: "text-game-pkm-text",
   tabs: [
     { label: "home", href: "/pokemon-champions", exact: true, icon: "home" },
+    { label: "meta", href: "/pokemon-champions/meta", icon: "meta", links: [{ href: "/pokemon-champions/meta", label: "pkmMeta", desc: "pkmMetaDesc" }] },
     {
       label: "pokedex",
       href: "/pokemon-champions/pokemon",
