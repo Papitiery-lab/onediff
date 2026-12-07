@@ -69,24 +69,32 @@ export function WatchLinks({ m, query }: { m: Match; query?: string }) {
 
 /** Liquipedia-style preview: the civilizations played in each game, on hover, focus or tap of the match. */
 function CivPreview({ m }: { m: Match }) {
+  const [a, b] = m.opponents;
   const games = m.games.filter((g) => g.civs[0] || g.civs[1]);
   if (games.length === 0) return null;
   return (
     <div
       role="tooltip"
-      className="pointer-events-none invisible absolute top-full left-0 z-30 mt-1 w-64 max-w-[85vw] rounded-lg border border-foreground/20 bg-popover p-2 text-xs opacity-0 shadow-lg transition-opacity group-focus-within/match:visible group-focus-within/match:opacity-100 group-hover/match:visible group-hover/match:opacity-100"
+      className="pointer-events-none invisible absolute top-full left-0 z-30 mt-1 w-80 max-w-[92vw] rounded-lg border border-foreground/20 bg-popover p-2 text-xs opacity-0 shadow-lg transition-opacity group-focus-within/match:visible group-focus-within/match:opacity-100 group-hover/match:visible group-hover/match:opacity-100"
     >
       <p className="mb-1 font-semibold text-muted-foreground">Civilisations jouées</p>
-      <ul className="space-y-1">
-        {games.map((g, i) => (
-          <li key={i} className="flex items-center gap-2">
-            <span className="w-4 shrink-0 text-muted-foreground tabular-nums">{i + 1}</span>
-            <LpCivFlag code={g.civs[0]} className={cn(g.winner === 1 && "ring-2 ring-success")} />
-            <span className="text-muted-foreground">vs</span>
-            <LpCivFlag code={g.civs[1]} className={cn(g.winner === 2 && "ring-2 ring-success")} />
-            <span className="min-w-0 flex-1 truncate text-right text-muted-foreground">{g.map}</span>
-          </li>
-        ))}
+      <ul className="space-y-1.5">
+        {games.map((g, i) => {
+          const ring = (side: 1 | 2) => (g.winner === side ? "ring-2 ring-info" : g.winner ? "ring-2 ring-danger" : "");
+          return (
+            <li key={i} className="space-y-0.5">
+              <div className="flex items-center gap-1.5">
+                <span className="w-4 shrink-0 text-muted-foreground tabular-nums">{i + 1}</span>
+                <span className="min-w-0 flex-1 truncate text-right">{a ?? "?"}</span>
+                <LpCivFlag code={g.civs[0]} className={ring(1)} />
+                <span className="text-muted-foreground">vs</span>
+                <LpCivFlag code={g.civs[1]} className={ring(2)} />
+                <span className="min-w-0 flex-1 truncate">{b ?? "?"}</span>
+              </div>
+              {g.map && <p className="truncate pl-5 text-[11px] text-muted-foreground">{g.map}</p>}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
@@ -124,7 +132,7 @@ export function MatchCard({
           const won = m.winner === i + 1;
           const lost = m.winner !== 0 && !won;
           return (
-            <div key={i} className={cn("flex items-center gap-2 px-2 py-1", lost && "text-muted-foreground")}>
+            <div key={i} className={cn("flex items-center gap-2 border-l-4 px-2 py-1", won ? "border-l-info" : lost ? "border-l-danger" : "border-l-transparent", lost && "text-muted-foreground")}>
               <PlayerName name={m.opponents[i]} className={cn("min-w-0 flex-1", won && "font-semibold")} />
               <span className={cn("w-4 shrink-0 text-right tabular-nums", won && "font-semibold text-brand-text")}>{m.score[i] ?? ""}</span>
             </div>
