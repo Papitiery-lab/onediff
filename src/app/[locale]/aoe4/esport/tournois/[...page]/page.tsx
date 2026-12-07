@@ -10,6 +10,7 @@ import { Bracket, GroupCard } from "@/esport/components/bracket";
 import { dateRange, dayKey, isLive, matchDate, place, requestTime, roundLabel, stageLabel, tournamentHref, usd } from "@/esport/components/format";
 import { LiveBadge, LpCivFlag, MatchCard, PlayerName, streamUrl, vodUrl } from "@/esport/components/match";
 import { getTranslations } from "next-intl/server";
+import { PredictionBlock } from "@/esport/components/prediction-block";
 import { civDraft, civDrafts } from "@/esport/aoe2cm/client";
 import type { Draft } from "@/esport/aoe2cm/draft";
 import { AOE2CM, draftStats } from "@/esport/aoe2cm/draft";
@@ -319,7 +320,7 @@ function CivList({ slugs, tone }: { slugs: string[]; tone?: "ban" }) {
 }
 
 /** One match: each game with its map and both civilizations, then the drafts (bans and picks) from aoe2cm. */
-async function MatchDetail({ t, m }: { t: TournamentPage; m: Match }) {
+async function MatchDetail({ t, m, now }: { t: TournamentPage; m: Match; now: number }) {
   const tr = await getTranslations("EsportPro");
   const results = await Promise.all(m.civDrafts.map((id) => civDraft(id)));
   const drafts = results.filter((d): d is Draft => d !== null && d !== "gone");
@@ -342,6 +343,8 @@ async function MatchDetail({ t, m }: { t: TournamentPage; m: Match }) {
         </h2>
         <MatchLinks m={m} />
       </header>
+
+      <PredictionBlock tournament={t.page} m={m} now={now} />
 
       <Section title={tr("gamesTitle")}>
         {games.length === 0 ? (
@@ -656,7 +659,7 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
       </ScrollRow>
 
       {match ? (
-        <MatchDetail t={t} m={match} />
+        <MatchDetail t={t} m={match} now={now} />
       ) : (
         <>
           {view === "apercu" && <Overview t={t} now={now} />}

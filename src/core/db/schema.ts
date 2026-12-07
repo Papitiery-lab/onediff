@@ -88,4 +88,23 @@ export const SCHEMA = [
     data jsonb NOT NULL,
     saved_at timestamptz NOT NULL DEFAULT now()
   )`,
+  // E-sport predictions (pronostics): one vote per user per match, for every game. pick = side (1 or 2)
+  // of the match, pick_name = the player or team picked, kept to void the vote if the draw changes.
+  `CREATE TABLE IF NOT EXISTS predictions (
+    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    game text NOT NULL,
+    tournament text NOT NULL,
+    match_key text NOT NULL,
+    pick smallint NOT NULL CHECK (pick IN (1, 2)),
+    pick_name text NOT NULL,
+    side1 text NOT NULL,
+    side2 text NOT NULL,
+    starts_at timestamptz NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    status text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'won', 'lost', 'void')),
+    points integer NOT NULL DEFAULT 0,
+    settled_at timestamptz,
+    PRIMARY KEY (user_id, game, tournament, match_key)
+  )`,
+  `CREATE INDEX IF NOT EXISTS predictions_pending ON predictions(game, tournament) WHERE status = 'pending'`,
 ];
