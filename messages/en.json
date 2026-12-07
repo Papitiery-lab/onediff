@@ -2453,5 +2453,9 @@
     "intro": "Everything new on 1DIFF, batch after batch: new features and improvements, game by game.",
     "link": "Release notes",
     "latest": "Latest update"
+  },
+  "AccountsSummary": {
+    "title": "My accounts",
+    "soonLevel": "Level coming soon"
   }
 }

@@ -2453,5 +2453,9 @@
     "intro": "Toutes les nouveautés de 1DIFF, lot après lot : nouvelles fonctionnalités et améliorations, jeu par jeu.",
     "link": "Notes de version",
     "latest": "Dernière mise à jour"
+  },
+  "AccountsSummary": {
+    "title": "Mes comptes",
+    "soonLevel": "Niveau bientôt"
   }
 }

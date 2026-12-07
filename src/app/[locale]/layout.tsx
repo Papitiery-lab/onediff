@@ -45,7 +45,7 @@ export const viewport: Viewport = {
   // Colours the phone's status bar and the app's title bar: night by default, cream by day.
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#120904" },
-    { media: "(prefers-color-scheme: light)", color: "#eaf4ff" },
+    { media: "(prefers-color-scheme: light)", color: "#dde6f1" },
   ],
   viewportFit: "cover",
 };

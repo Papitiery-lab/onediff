@@ -7,11 +7,12 @@ export const POKEMON_NAV: GameNav = {
   colorClass: "text-game-pkm-text",
   tabs: [
     { label: "home", href: "/pokemon-champions", exact: true, icon: "home" },
+    { label: "myProfile", href: "/pokemon-champions/joueur", icon: "me" },
     { label: "meta", href: "/pokemon-champions/meta", icon: "meta", links: [{ href: "/pokemon-champions/meta", label: "pkmMeta", desc: "pkmMetaDesc" }] },
     {
-      label: "pokedex",
+      label: "learn",
       href: "/pokemon-champions/pokemon",
-      icon: "guides",
+      icon: "learn",
       links: [
         { href: "/pokemon-champions/pokemon", label: "pokemonList", desc: "pokemonListDesc" },
         { href: "/pokemon-champions/attaques", label: "attacks", desc: "attacksDesc" },
@@ -19,7 +20,7 @@ export const POKEMON_NAV: GameNav = {
       ],
     },
     {
-      label: "pkmTeams",
+      label: "tools",
       href: "/pokemon-champions/equipes",
       icon: "tools",
       links: [
@@ -33,6 +34,5 @@ export const POKEMON_NAV: GameNav = {
         { href: "/pronostics", label: "predictions", desc: "predictionsDesc" },
       ],
     },
-    { label: "myResults", href: "/pokemon-champions/joueur", icon: "me" },
   ],
 };

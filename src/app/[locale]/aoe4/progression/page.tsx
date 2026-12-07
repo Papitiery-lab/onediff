@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { io } from "next/cache";
 import { Flame, Medal, Target, Trophy } from "lucide-react";
 import { myProfiles } from "@/games/aoe4/my-profiles";
+import { AccountsSummary } from "@/components/common/accounts-summary";
 import { MyProfileHeader } from "@/games/aoe4/components/my-profile-header";
 import { mergeGames, parseProfileIds, type AccountGame } from "@/games/aoe4/aoe4world/accounts";
 import { summaryOrNull, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
@@ -211,6 +212,10 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
 
   return (
     <>
+      <Suspense fallback={null}>
+        <AccountsSummary />
+      </Suspense>
+
       <Suspense fallback={null}>
         <MyProfileHeader ids={ids} />
       </Suspense>
