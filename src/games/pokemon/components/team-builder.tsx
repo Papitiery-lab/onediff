@@ -12,6 +12,7 @@ import {
 } from "../dex";
 import { emptyPoints, exportTeam, importTeam, MAX_PER_STAT, MAX_POINTS, spentPoints, type SetData } from "../showdown";
 import { CopyButton } from "./copy-button";
+import { suggestFor, type Partners } from "../partners";
 import { useLearnset } from "./hooks";
 import { newId, useTeams } from "./my-data";
 import { ItemIcon } from "./item-icon";
@@ -25,7 +26,7 @@ const blank = (species: string): SetData => {
   return { species, item: "", ability: sp?.abilities[0] ?? "", nature: "", moves: [], points: emptyPoints() };
 };
 
-export function TeamBuilder({ initialAdd }: { initialAdd?: string }) {
+export function TeamBuilder({ initialAdd, partners }: { initialAdd?: string; partners?: Partners }) {
   const t = useTranslations("PokemonBuilder");
   const lang = useLocale() as Lang;
   const [team, setTeam] = useState<SetData[]>([]);
@@ -100,6 +101,7 @@ export function TeamBuilder({ initialAdd }: { initialAdd?: string }) {
       }),
     [team],
   );
+  const ideas = useMemo(() => (partners && team.length < 6 ? suggestFor(team.map((s) => s.species), partners) : []), [partners, team]);
   const itemsDup = team.map((s) => s.item).filter((x, i, a) => x && a.indexOf(x) !== i);
   const text = exportTeam(team);
 
@@ -131,6 +133,26 @@ export function TeamBuilder({ initialAdd }: { initialAdd?: string }) {
         </div>
         {team.length < 6 && (
           <LocalCombobox inputClassName="h-10 rounded-lg border border-border bg-background px-3 text-sm" key={team.length} options={speciesOptions} label={t("addPokemon")} placeholder={t("addPokemon")} onPick={(o) => add(o.value)} />
+        )}
+        {ideas.length > 0 && (
+          <div className="space-y-2 rounded-xl border border-dashed border-border bg-muted/20 p-3">
+            <p className="text-sm font-semibold">{team.length ? t("ideasTitle") : t("ideasStart")}</p>
+            <div className="flex flex-wrap gap-2">
+              {ideas.map((x) => {
+                const spc = speciesById(x.id);
+                if (!spc) return null;
+                const mates = x.with.map((w) => speciesById(w)).filter((w) => !!w).map((w) => speciesName(w, lang));
+                return (
+                  <button key={x.id} type="button" onClick={() => add(x.id)} title={mates.length ? t("ideasWith", { list: mates.join(", ") }) : undefined} className="flex items-center gap-1.5 rounded-lg border border-border bg-card py-1 pr-3 pl-1 text-sm hover:border-info/60">
+                    <MonSprite species={spc} size={36} />
+                    <span className="font-medium">{speciesName(spc, lang)}</span>
+                    {mates.length > 0 && <span className="text-xs text-muted-foreground">+{mates.length}</span>}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-xs text-muted-foreground">{t("ideasHint")}</p>
+          </div>
         )}
       </section>
 

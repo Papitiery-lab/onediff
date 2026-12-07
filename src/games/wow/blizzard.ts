@@ -233,7 +233,7 @@ export async function getItem(id: number, locale = "fr_FR"): Promise<ItemInfo | 
 
 export type ArmoryItem = { slot: string; slotType: string; id: number; name: string; quality: string; level: number | null; icon: string | null; enchant: string | null; gems: number };
 export type ArmoryStat = { label: string; value: number; pct?: number };
-export type ArmoryTalents = { spec: string; active: boolean; talents: { id: number; name: string; rank: number }[] };
+export type ArmoryTalents = { spec: string; specId: number | null; active: boolean; talents: { id: number; name: string; rank: number }[] };
 export type Armory = { render: string | null; avatar: string | null; items: ArmoryItem[]; stats: ArmoryStat[]; specs: ArmoryTalents[] };
 
 /**
@@ -242,10 +242,20 @@ export type Armory = { render: string | null; avatar: string | null; items: Armo
  */
 export async function getArmory(region: string, realm: string, name: string, locale = "fr_FR"): Promise<Armory | null> {
   "use cache: remote";
+  return loadArmory(region, `${encodeURIComponent(realm)}/${encodeURIComponent(name.toLowerCase())}`, `profile-${region}`, locale);
+}
+
+/** Same armory block for a WoW Forever character (namespace profile-forever, "name-surname" path). Fewer blocks may exist. */
+export async function getForeverArmory(region: string, name: string, surname: string, locale = "fr_FR"): Promise<Armory | null> {
+  "use cache: remote";
+  return loadArmory(region, `${encodeURIComponent(name.toLowerCase())}-${encodeURIComponent(surname.toLowerCase())}`, `profile-forever-${region}`, locale);
+}
+
+async function loadArmory(region: string, path: string, namespace: string, locale: string): Promise<Armory | null> {
   const t = await token();
   if (!t) return null;
-  const base = `https://${region}.api.blizzard.com/profile/wow/character/${encodeURIComponent(realm)}/${encodeURIComponent(name.toLowerCase())}`;
-  const q = `namespace=profile-${region}&locale=${locale}`;
+  const base = `https://${region}.api.blizzard.com/profile/wow/character/${path}`;
+  const q = `namespace=${namespace}&locale=${locale}`;
   const get = async <T>(sub: string): Promise<T | null> => {
     try {
       const r = await fetch(`${base}/${sub}?${q}`, { headers: { Authorization: `Bearer ${t}` } });
@@ -259,7 +269,7 @@ export async function getArmory(region: string, realm: string, name: string, loc
     get<{ equipped_items?: { slot?: Named; item?: { id?: number }; name?: string; quality?: Named; level?: { value?: number }; enchantments?: { display_string?: string }[]; sockets?: unknown[] }[] }>("equipment"),
     get<{ assets?: { key?: string; value?: string }[] }>("character-media"),
     get<{ strength?: { effective?: number }; agility?: { effective?: number }; intellect?: { effective?: number }; stamina?: { effective?: number }; melee_crit?: { rating?: number; value?: number }; spell_crit?: { rating?: number; value?: number }; melee_haste?: { rating?: number; value?: number }; mastery?: { rating?: number; value?: number }; versatility?: number; versatility_damage_done_bonus?: number; health?: number }>("statistics"),
-    get<{ specializations?: { specialization?: Named; loadouts?: { is_active?: boolean; selected_class_talents?: { tooltip?: { talent?: { id?: number; name?: string }; spell_tooltip?: { spell?: { name?: string } } }; rank?: number }[]; selected_spec_talents?: { tooltip?: { talent?: { id?: number; name?: string }; spell_tooltip?: { spell?: { name?: string } } }; rank?: number }[] }[] }[]; active_specialization?: Named }>("specializations"),
+    get<{ specializations?: { specialization?: Named & { id?: number }; loadouts?: { is_active?: boolean; selected_class_talents?: { tooltip?: { talent?: { id?: number; name?: string }; spell_tooltip?: { spell?: { name?: string } } }; rank?: number }[]; selected_spec_talents?: { tooltip?: { talent?: { id?: number; name?: string }; spell_tooltip?: { spell?: { name?: string } } }; rank?: number }[] }[] }[]; active_specialization?: Named }>("specializations"),
   ]);
   if (!eq && !media && !st && !sp) {
     cacheLife("minutes");
@@ -297,6 +307,7 @@ export async function getArmory(region: string, realm: string, name: string, loc
     const sel = [...(l?.selected_class_talents ?? []), ...(l?.selected_spec_talents ?? [])];
     return {
       spec: s.specialization?.name ?? "",
+      specId: s.specialization?.id ?? null,
       active: s.specialization?.name === active,
       talents: sel.flatMap((x) => {
         const tl = x.tooltip?.talent;
@@ -307,4 +318,36 @@ export async function getArmory(region: string, realm: string, name: string, loc
   });
   cacheLife("hours");
   return { render: asset("main-raw") ?? asset("main"), avatar: asset("avatar"), items, stats, specs };
+}
+
+
+export type TalentNode = { id: number; row: number; col: number; choice: boolean; names: string[]; talentIds: number[]; max: number };
+export type TalentTree = { classNodes: TalentNode[]; specNodes: TalentNode[] };
+
+type RawNode = { id?: number; display_row?: number; display_col?: number; node_type?: { type?: string }; ranks?: { rank?: number; tooltip?: { talent?: { id?: number; name?: string }; spell_tooltip?: { spell?: { name?: string } } } }[] };
+const toNodes = (v: RawNode[] | undefined): TalentNode[] =>
+  (v ?? []).flatMap((n) => {
+    if (!n.id || n.display_row == null || n.display_col == null) return [];
+    const talents = (n.ranks ?? []).flatMap((r) => (r.tooltip?.talent?.id ? [{ id: r.tooltip.talent.id, name: r.tooltip.talent.name ?? r.tooltip.spell_tooltip?.spell?.name ?? "" }] : []));
+    const uniq = talents.filter((x, i) => talents.findIndex((y) => y.id === x.id) === i);
+    return [{ id: n.id, row: n.display_row, col: n.display_col, choice: n.node_type?.type === "CHOICE" || uniq.length > 1, names: uniq.map((x) => x.name), talentIds: uniq.map((x) => x.id), max: Math.max(1, ...(n.ranks ?? []).map((r) => r.rank ?? 1)) }];
+  });
+
+/** The talent tree of one specialization (class tree and spec tree with node positions), from the game data. Cached for days. */
+export async function getTalentTree(specId: number, locale = "fr_FR", region = "eu"): Promise<TalentTree | null> {
+  "use cache: remote";
+  try {
+    const index = await staticGet<{ spec_talent_trees?: { key?: { href?: string } }[] }>("talent-tree/index", locale, region);
+    const href = index?.spec_talent_trees?.map((x) => x.key?.href ?? "").find((h) => new RegExp(`/playable-specialization/${specId}(?:\\?|$)`).test(h));
+    const m = href?.match(/talent-tree\/(\d+)\/playable-specialization\/(\d+)/);
+    if (!m) throw new Error(`Blizzard talent tree: spec ${specId} not found`);
+    const tree = await staticGet<{ class_talent_nodes?: RawNode[]; spec_talent_nodes?: RawNode[] }>(`talent-tree/${m[1]}/playable-specialization/${m[2]}`, locale, region);
+    if (!tree) throw new Error("Blizzard talent tree unreadable");
+    cacheLife("days");
+    return { classNodes: toNodes(tree.class_talent_nodes), specNodes: toNodes(tree.spec_talent_nodes) };
+  } catch (e) {
+    console.error(e);
+    cacheLife("minutes");
+    return null;
+  }
 }

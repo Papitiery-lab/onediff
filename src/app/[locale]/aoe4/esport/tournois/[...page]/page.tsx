@@ -98,6 +98,15 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
             </ul>
           </Section>
         )}
+        {upcoming.length === 0 && !matches.some((m) => m.winner) && !(t.end && Date.parse(t.end) + 86400000 < now) && (
+          <p className="rounded-lg border border-info/40 bg-info/10 p-3 text-sm">
+            {pick(
+              lang,
+              "Pronostics pas encore ouverts : les matchs de ce tournoi sont encore « à déterminer ». Le vote s'ouvre match par match dès que l'horaire et les deux joueurs sont publiés sur Liquipedia, et il reste ouvert jusqu'au début du match.",
+              "Predictions are not open yet: this tournament's matches are still \"to be determined\". Voting opens match by match as soon as the time and both players are published on Liquipedia, and stays open until the match starts.",
+            )}
+          </p>
+        )}
         {upcoming.length > 0 && (
           <Section title={tx("upcomingMatches")}>
             <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">

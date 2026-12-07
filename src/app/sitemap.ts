@@ -54,6 +54,7 @@ export const SITEMAP_PATHS = [
   "/tft/joueurs",
   "/wow",
   "/wow/mythique-plus",
+  "/wow/mythique-plus/tier-list",
   "/wow/guides",
   "/wow/guides/pvp",
   "/wow/guides/butin",

@@ -280,3 +280,43 @@ export async function getTopRuns(season: string, region: string, dungeon: string
     return null;
   }
 }
+
+export type SpecUse = { cls: string; spec: string; role: "tank" | "healer" | "dps"; runs: number; share: number; tier: "S" | "A" | "B" | "C" };
+
+/** Spec usage in a list of top runs, per role, with a tier by rank inside the role (top 15 % S, next 25 % A, next 30 % B, the rest C). Pure. */
+export function specUsage(runs: Pick<TopRun, "roster">[]): SpecUse[] {
+  const count = new Map<string, { cls: string; spec: string; role: SpecUse["role"]; n: number }>();
+  const total = { tank: 0, healer: 0, dps: 0 };
+  for (const r of runs)
+    for (const m of r.roster) {
+      const role = m.role === "tank" || m.role === "healer" ? m.role : m.role === "dps" ? "dps" : null;
+      if (!role || !m.cls || !m.spec) continue;
+      const key = `${m.cls}|${m.spec}`;
+      const cur = count.get(key) ?? { cls: m.cls, spec: m.spec, role, n: 0 };
+      cur.n += 1;
+      count.set(key, cur);
+      total[role] += 1;
+    }
+  const out: SpecUse[] = [];
+  for (const role of ["tank", "healer", "dps"] as const) {
+    const list = [...count.values()].filter((x) => x.role === role).sort((a, b) => b.n - a.n);
+    list.forEach((x, i) => {
+      const f = list.length > 1 ? i / list.length : 0;
+      out.push({ cls: x.cls, spec: x.spec, role, runs: x.n, share: total[role] ? x.n / total[role] : 0, tier: f < 0.15 ? "S" : f < 0.4 ? "A" : f < 0.7 ? "B" : "C" });
+    });
+  }
+  return out;
+}
+
+/** Spec usage in the best runs of the season (5 pages of 20, all dungeons, in a region or "world"). Null when unreachable. */
+export async function getSpecUsage(season: string, region = "world"): Promise<{ runs: number; specs: SpecUse[] } | null> {
+  "use cache: remote";
+  const pages = await Promise.all([0, 1, 2, 3, 4].map((p) => getTopRuns(season, region, "", p)));
+  const runs = pages.flatMap((p) => p ?? []);
+  if (runs.length === 0) {
+    cacheLife("minutes");
+    return null;
+  }
+  cacheLife("hours");
+  return { runs: runs.length, specs: specUsage(runs) };
+}

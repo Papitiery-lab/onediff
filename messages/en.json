@@ -1030,7 +1030,11 @@
     "wowLootDesc": "Which boss drops which item",
     "pkmTierListDesc": "Pokémon by level of presence",
     "wowBuilds": "Builds",
-    "wowBuildsDesc": "Talents and gear of the best players"
+    "wowBuildsDesc": "Talents and gear of the best players",
+    "wowMythic": "Mythic+",
+    "wowMythicDesc": "Affixes, scores and best keys",
+    "wowTier": "Tier list",
+    "wowTierDesc": "Most played specs by role"
   },
   "Lol": {
     "loading": "Loading…",
@@ -2597,14 +2601,14 @@
     "soloSources": "Solo queue: ranked games read by 1DIFF through the Riot Games API."
   },
   "ProTier": {
-    "mapKind": "Map type",
+    "mapsPlayed": "Maps played in these tournaments (games)", "noMapOfKind": "No map of this type was played in the latest big tournaments: no ranking possible.", "mapKind": "Map type",
     "kind": {
       "all": "All maps",
       "land": "Land",
       "hybrid": "Hybrid",
       "water": "Water"
     },
-    "fromKind": "From {games} games on this type of map in the latest big tournaments (drafts do not say the map: only the games count):",
+    "fromKind": "From {games} games on this type of map in the latest {n} big tournaments (drafts do not say the map: only the games count):",
     "title": "Pro tier list",
     "metaTitle": "AoE IV pro tier list (tournaments)",
     "source": "Tier list source",
@@ -2657,6 +2661,7 @@
     "noVotesYet": "Vote on a match to join the ranking.",
     "nextStep": "{left} more points to the next badge",
     "toPredict": "Open for predictions",
+    "waitingNote": "No votes yet for {names}: the matches are still \"to be determined\". Each match opens for votes as soon as the time and both players are published on Liquipedia, until the match starts.",
     "noneOpen": "No match is open for votes right now. Come back when the next matches are announced.",
     "leaderboard": "1DIFF ranking",
     "emptyBoard": "The ranking fills up as soon as the first results are in.",
@@ -2803,7 +2808,15 @@
     "tierHow": "Built from the {month} meta (share of teams bringing the Pokémon), no personal opinion. S from 20%, A from 10%, B from 5%, C from 2.5%, D from 1%.",
     "videosTitle": "Featured videos",
     "seeVideos": "All videos",
-    "views": "{n} views"
+    "views": "{n} views",
+    "buildAround": "Build around",
+    "buildAroundPlaceholder": "A Pokémon, e.g. Garchomp",
+    "removeFilter": "Remove",
+    "teamsFound": "{n, plural, one {# team} other {# teams}}",
+    "clearFilter": "Clear all",
+    "oftenWith": "Often with:",
+    "mostSeen": "Most seen:",
+    "noTeamWith": "No reference team has all these Pokémon. Remove one to widen the search."
   },
   "PokemonBuilder": {
     "stat": {
@@ -2854,7 +2867,11 @@
     "load": "Load",
     "delete": "Delete",
     "deleted": "Team deleted",
-    "loaded": "Team loaded"
+    "loaded": "Team loaded",
+    "ideasTitle": "Goes well with your team",
+    "ideasStart": "To start: the most played Pokémon",
+    "ideasWith": "Often played with {list}",
+    "ideasHint": "From ranked and tournament teams: the more a Pokémon is seen with yours, the higher it ranks."
   },
   "PokemonPlayer": {
     "games": "Battles",
@@ -3109,7 +3126,9 @@
     "simFromBuilder": "Team taken from the builder",
     "simPlay": "Playback",
     "simClear": "Clear",
-    "simBoardHint": "Pick a champion below, then click a hex on your side (bottom, green) or the enemy's (top, red). Click a placed champion to move it, give it stars and items.",
+    "simBoardHint": "Tap a champion below: it lands by itself on the chosen side (melee in front, ranged behind). Then tap it on the board to change its stars and items, or tap an empty hex to move it.",
+    "simAddTo": "Add to",
+    "simFilterTrait": "Filter by trait",
     "simArmed": "Placing: {name}",
     "simFull": "Board full: {max} champions per team.",
     "simStars": "Stars",
@@ -3533,7 +3552,7 @@
     "slot_mainHand": "Main hand",
     "slot_offHand": "Off hand",
     "slot_tabard": "Tabard",
-    "itemLevel": "Item level {n}",
+    "itemLevel": "item level",
     "itemRequires": "Requires level {n}",
     "seeWowhead": "Also on Wowhead",
     "equipmentTitle": "Equipment",
@@ -3543,7 +3562,23 @@
     "stat_crit": "Critical strike",
     "stat_haste": "Haste",
     "stat_mastery": "Mastery",
-    "stat_versatility": "Versatility"
+    "stat_versatility": "Versatility",
+    "enchanted": "enchanted",
+    "noEquipment": "Equipment unavailable for this character.",
+    "classTree": "Class tree",
+    "specTree": "Specialization tree",
+    "mplusAll": "Season dungeons",
+    "noKey": "No key yet",
+    "tierTitle": "Mythic+ tier list",
+    "tierIntro": "Most played specializations in the season's best keys, by role. The tier reflects usage, not a power test.",
+    "tierBasis": "Based on the season's {n} best keys, worldwide.",
+    "tierDown": "Raider.io is not answering, the tier list will be back shortly.",
+    "tierPvp": "The PvP tier list comes in a second step.",
+    "tierRole_tank": "Tanks",
+    "tierRole_healer": "Healers",
+    "tierRole_dps": "DPS",
+    "tierShare": "{pct}% of keys",
+    "seeTier": "Tier list"
   },
   "PokemonArena": {
     "builderTeam": "My team from the builder",
@@ -3733,7 +3768,12 @@
     "forfeitNo": "Cancel",
     "stoppedTitle": "Battle stopped",
     "stoppedHint": "You left the page, so the battle stopped instead of running in the background. Start it again whenever you like.",
-    "duel": {"error": "Player battles are not answering. Try again in a moment.", "inviteTitle": "Challenge a 1DIFF friend", "inviteHint": "You get a link with the team picked above. Your friend opens it, picks a team, and you each play from your own screen.", "invite": "Create challenge link", "signIn": "Sign in to challenge a friend", "missing": "This challenge no longer exists", "missingHint": "It was cancelled or is more than 7 days old. Create a new one from the team battle.", "full": "This battle already has its two players", "fullHint": "Ask your friend for a new link, or create your own challenge.", "back": "Back to team battle", "waitTitle": "Your challenge is ready", "waitHint": "Send this link to your friend. {mode} battle, with your team “{team}”.", "copy": "Copy link", "copied": "Link copied", "waiting": "Waiting for your friend… The battle starts as soon as they pick a team.", "cancel": "Cancel challenge", "joinTitle": "{name} challenges you!", "joinHint": "{mode} battle: pick your team, then {n} Pokémon when the battle starts.", "accept": "Accept challenge", "foeTurn": "{name} is choosing…", "facing": "Against {name}", "idle": "{name} has not answered for 3 minutes.", "claim": "Claim the win", "wonHint": "Well played against {name}! Keep this battle in My results to track your progress.", "lostHint": "Every loss teaches something: check the review in My results, then offer a rematch.", "again": "New challenge", "pageTitle": "Player battle", "pageIntro": "A Pokémon Champions battle against another 1DIFF player, with the real game rules.", "signInTitle": "Sign in to play this battle", "signInHint": "Player battles use a 1DIFF account, to know who plays which side. Come back to this link once signed in."}
+    "duel": {"error": "Player battles are not answering. Try again in a moment.", "inviteTitle": "Challenge a 1DIFF friend", "inviteHint": "You get a link with the team picked above. Your friend opens it, picks a team, and you each play from your own screen.", "invite": "Create challenge link", "signIn": "Sign in to challenge a friend", "missing": "This challenge no longer exists", "missingHint": "It was cancelled or is more than 7 days old. Create a new one from the team battle.", "full": "This battle already has its two players", "fullHint": "Ask your friend for a new link, or create your own challenge.", "back": "Back to team battle", "waitTitle": "Your challenge is ready", "waitHint": "Send this link to your friend. {mode} battle, with your team “{team}”.", "copy": "Copy link", "copied": "Link copied", "waiting": "Waiting for your friend… The battle starts as soon as they pick a team.", "cancel": "Cancel challenge", "joinTitle": "{name} challenges you!", "joinHint": "{mode} battle: pick your team, then {n} Pokémon when the battle starts.", "accept": "Accept challenge", "foeTurn": "{name} is choosing…", "facing": "Against {name}", "idle": "{name} has not answered for 3 minutes.", "claim": "Claim the win", "wonHint": "Well played against {name}! Keep this battle in My results to track your progress.", "lostHint": "Every loss teaches something: check the review in My results, then offer a rematch.", "again": "New challenge", "pageTitle": "Player battle", "pageIntro": "A Pokémon Champions battle against another 1DIFF player, with the real game rules.", "signInTitle": "Sign in to play this battle", "signInHint": "Player battles use a 1DIFF account, to know who plays which side. Come back to this link once signed in."},
+    "withMon": "With this Pokémon…",
+    "clearMon": "Clear the Pokémon",
+    "monTeams": "{n, plural, =0 {No team} one {# team} other {# teams}} with {mon}",
+    "noMon": "No Pokémon by that name in these teams",
+    "sheet": {"see": "See the details of “{team}” (moves, abilities, items, stats)", "myTeam": "My team", "myTeamHint": "moves, abilities, items, stats", "refHint": "Reference teams only list the Pokémon: moves, nature and points are the ones played most on the ladder.", "nature": "Nature", "hp": "HP", "ko": "Fainted", "noMoves": "Moves unknown", "stats": "Stats at level 50", "base": "Base", "points": "points"}
   },
   "Aoe4Habits": {
     "leaguesTitle": "Your leagues",

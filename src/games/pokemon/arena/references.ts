@@ -1,4 +1,4 @@
-import { speciesById, speciesByName, toId } from "../dex";
+import { speciesById, speciesLoose, toId } from "../dex";
 import { presetFromMeta } from "../presets";
 import type { SetData } from "../showdown";
 import { getReplicaTeams } from "../replica/client";
@@ -38,9 +38,10 @@ export async function arenaReferences(): Promise<ArenaTeam[]> {
       id: `vr${i}`,
       label: "",
       detail: `${tm.player} · ${tm.result} · ${tm.event}`.slice(0, 90),
-      sets: setsOf(tm.mons.map((n) => speciesByName(n)?.id).filter((x): x is string => !!x), meta),
+      sets: setsOf(tm.mons.map((n) => speciesLoose(n)?.id).filter((x): x is string => !!x), meta),
     }))
-    .filter((x) => x.sets.length >= 4);
+    // A team is six Pokémon: one whose names could not all be read is left out rather than shown short.
+    .filter((x) => x.sets.length === 6);
   // Avoid duplicate items inside one team (Item Clause): a repeated item is dropped on the later Pokémon.
   for (const r of refs) {
     const seen = new Set<string>();

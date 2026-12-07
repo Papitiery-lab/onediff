@@ -27,6 +27,13 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Age of Empires IV : tier list des pros et pronostics", "Age of Empires IV: pro tier list and predictions"),
+        items: [
+          b("Tier list des pros : les listes terrestres, hybrides et eau lisent maintenant les 4 derniers grands tournois (au lieu d'un seul) et montrent les cartes jouées avec leur nombre de parties, pour ne plus tomber sur une catégorie vide.", "Pro tier list: the land, hybrid and water lists now read the latest 4 big tournaments (instead of one) and show the maps played with their game counts, so no category stays empty."),
+          b("Pronostics : quand les matchs d'un tournoi sont encore « à déterminer » (comme la Noodle Air Cup), un message explique que le vote s'ouvre match par match dès que l'horaire et les deux joueurs sont publiés.", "Predictions: when a tournament's matches are still \"to be determined\" (like the Noodle Air Cup), a message explains that voting opens match by match once the time and both players are published."),
+        ],
+      },
+      {
         title: b("Version anglaise", "English version"),
         items: [
           b("Encyclopédie, builds, progression, outils, tournois, analyse de partie et fiches joueurs AoE IV, plus patchs et joueurs LoL : tout est maintenant disponible en anglais.", "Encyclopedia, builds, progression, tools, tournaments, game analysis and player pages for AoE IV, plus LoL patches and players: everything is now available in English."),
@@ -50,6 +57,10 @@ export const NOTES: ReleaseNote[] = [
           b("Les 2 Pokémon sur le terrain et ceux en réserve sont bien séparés à l'écran.", "The 2 Pokémon on the field and the ones in reserve are clearly apart on screen."),
           b("Nouvelles équipes Distorsion et Piège Requiem, et les vraies capacités de soutien (Abri, Bluff, Distorsion) dans les équipes du moment.", "New Trick Room and Perish Trap teams, and the real support moves (Protect, Fake Out, Trick Room) in the current teams."),
           b("Tu peux supprimer tes équipes depuis le choix d'équipe, et l'accueil Pokémon Champions montre les vidéos à la une.", "You can delete your teams from the team picker, and the Pokémon Champions home shows featured videos."),
+          b("Équipes de référence : choisis un ou plusieurs Pokémon pour construire autour d'eux, et seules les équipes qui les jouent restent (les Méga comptent). Chaque équipe a bien ses 6 Pokémon.", "Reference teams: pick one or more Pokémon to build around them, and only the teams that play them stay (Megas count). Every team now shows all 6 Pokémon."),
+          b("Constructeur : des suggestions de Pokémon qui vont bien avec ton équipe, d'après le classé et les tournois, à ajouter en un clic.", "Team builder: suggestions of Pokémon that go well with your team, from ranked and tournaments, added in one click."),
+          b("Combat d'équipe : « Voir le détail » montre chaque Pokémon de ton équipe (attaques, talent, objet, nature, stats), au choix de l'équipe comme pendant le combat, et un filtre retrouve les équipes avec un Pokémon donné.", "Team battle: \"See the details\" shows each Pokémon of your team (moves, ability, item, nature, stats), both when picking the team and during the battle, and a filter finds the teams with a given Pokémon."),
+          b("Vidéos Pokémon : les chaînes qui ne répondaient plus sont corrigées.", "Pokémon videos: the channels that no longer answered are fixed."),
           b("AoE IV, simulateur de combat : il démarre quand tu cliques sur Lancer, reste immobile en pause et s'arrête quand tu changes de page.", "AoE IV fight simulator: it starts when you press Start, stands still when paused and stops when you change page."),
         ],
       },
@@ -61,6 +72,8 @@ export const NOTES: ReleaseNote[] = [
           b("Mythic+ dans le site : affixes de la semaine, paliers de score (Explorateur à Mythe), donjons de la saison et meilleures clés par région et par donjon, avec un lien vers chaque joueur.", "Mythic+ in the site: this week's affixes, score levels (Explorer to Myth), season dungeons and the best keys by region and dungeon, each player linking to their sheet."),
           b("Guides PvE : le butin de chaque donjon et raid, boss par boss, avec l'icône, le niveau et l'emplacement de chaque objet et une fiche par objet. Le PvP arrive ensuite.", "PvE guides: the loot of every dungeon and raid, boss by boss, with each item's icon, level and slot and a page per item. PvP comes next."),
           b("Builds WoW : les talents et l'équipement les plus joués par les meilleurs joueurs de chaque spécialisation, d'après Warcraft Logs.", "WoW builds: the talents and gear most played by the best players of each specialisation, from Warcraft Logs."),
+          b("Fiche personnage WoW façon armurerie : rendu, équipement de chaque côté, stats, arbre de talents, tous les donjons de la saison. Même mise en page pour WoW Forever.", "WoW character sheet in the armory style: render, equipment on both sides, stats, talent tree, every season dungeon. Same layout for WoW Forever."),
+          b("Tier list WoW Mythique+ par rôle (tanks, soigneurs, DPS), d'après les meilleures clés de la saison.", "WoW Mythic+ tier list by role (tanks, healers, DPS), from the season's best keys."),
           b("E-sport WoW : les tournois du circuit (Arena World Championship, Mythic Dungeon International) avec une page par tournoi.", "WoW esports: the circuit's tournaments (Arena World Championship, Mythic Dungeon International) with a page per tournament."),
         ],
       },
@@ -116,6 +129,7 @@ export const NOTES: ReleaseNote[] = [
           b("Simulateur de combat : deux équipes face à face, barres de vie animées et déroulé du combat (estimation sans bonus de traits ni d'objets).", "Combat simulator: two teams head to head, animated health bars and a fight log (an estimate, without trait or item bonuses)."),
           b("Le simulateur de combat passe sur un vrai plateau hexagonal : place tes champions et ceux d'en face, donne-leur des étoiles et jusqu'à 3 objets, et regarde-les avancer, attaquer et lancer leurs sorts. Pause et reprise à tout moment.", "The combat simulator moves to a real hexagonal board: place your champions and the enemy's, give them stars and up to 3 items, and watch them move, attack and cast. Pause and resume at any time."),
           b("Le simulateur joue maintenant les bonus de traits (18 traits dont Arcanist, Bodyguard, Slayer, Juggernaut, Renegade, Pentakill), les sorts lus dans leur description (dégâts, zones, boucliers, soins, étourdissements, bonus temporaires), les critiques, les boucliers qui encaissent, le bilan de chaque champion et les traits qu'il ne sait pas encore jouer, signalés comme tels.", "The simulator now plays trait bonuses (18 traits including Arcanist, Bodyguard, Slayer, Juggernaut, Renegade, Pentakill), spells read from their description (damage, areas, shields, heals, stuns, temporary buffs), critical strikes, shields that absorb, a per-champion summary, and flags the traits it cannot play yet."),
+          b("Simulateur plus simple : un toucher sur un champion le place tout seul dans le camp choisi (mêlée devant, distance derrière), et le choix du champion se filtre aussi par trait, avec les logos.", "Simpler simulator: one tap on a champion places it by itself on the chosen side (melee in front, ranged behind), and the champion picker can also be filtered by trait, with logos."),
           b("Enregistre tes équipes avec le nom de ton choix, retrouve-les dans le constructeur et le simulateur, et pars d'idées de compos calculées à partir des traits du set.", "Save your teams under a name of your choice, find them again in the builder and the simulator, and start from team ideas worked out from the set's traits."),
           b("Les textes des traits et des sorts du set 19 sont traduits en français, et le filtre par trait des champions s'affiche avec les logos.", "Set 19 trait and ability texts are translated into French, and the champions' trait filter shows the logos."),
           b("Une tâche automatique vérifie chaque jour les nouvelles données de Riot et de CommunityDragon et propose leur mise à jour.", "An automatic task checks Riot and CommunityDragon data every day and proposes the update."),

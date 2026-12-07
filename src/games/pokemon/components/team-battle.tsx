@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeftRight, FastForward, Flag, Link as LinkIcon, RotateCcw, Save, Shield, Sparkles, Swords, Users } from "lucide-react";
+import { ArrowLeftRight, ChevronDown, ClipboardList, FastForward, Flag, Link as LinkIcon, RotateCcw, Save, Shield, Sparkles, Swords, Users } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { toast } from "@/components/common/toaster";
@@ -16,6 +16,7 @@ import { fetchPreset } from "./hooks";
 import { ItemIcon, MonSprite, TypeBadgeView } from "./marks";
 import { MODE_PICKS, newId, useBattles, useTeams, type Mode } from "./my-data";
 import { TeamPicker, useNamedTeams, type ArenaTeam, type NamedTeam } from "./team-picker";
+import { TeamSheet } from "./team-sheet";
 
 export type { ArenaTeam };
 
@@ -106,6 +107,39 @@ function staleEngine() {
  * line (attack, damage, K.O.) at a readable pace. `connect` opens the engine; `local` battles stop for good when the
  * page is left (nothing keeps running in the background), the others pick up where they were.
  */
+/**
+ * "My team" during the battle: what each of my Pokémon does (attacks, ability, item, stats) and its HP now, folded
+ * away so the field stays in view.
+ */
+function MyTeamPanel({ me, sets }: { me: Snapshot["sides"][number]; sets?: SetData[] }) {
+  const t = useTranslations("PokemonArena");
+  const [open, setOpen] = useState(false);
+  const mons = me.mons.filter((m) => m.brought !== false);
+  // The sets brought to the battle, in the battle's order; the battle's own data fills in what the sets lack.
+  const shown: { set: SetData; mon: MonView }[] = mons.map((m) => {
+    const set = sets?.find((s) => baseId(s.species) === baseId(m.species));
+    return {
+      mon: m,
+      set: set
+        ? { ...set, species: m.species }
+        : { species: m.species, item: m.item, ability: m.ability, nature: "", moves: m.moves, points: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 } },
+    };
+  });
+  if (!shown.length) return null;
+  return (
+    <section className="rounded-xl border border-border bg-card">
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex w-full items-center gap-2 p-3 text-left text-sm font-semibold">
+        <ClipboardList className="size-4 text-brand-text" aria-hidden /> {t("sheet.myTeam")}
+        <span className="text-xs font-normal text-muted-foreground">{t("sheet.myTeamHint")}</span>
+        <ChevronDown className={cn("ml-auto size-4 transition-transform", open && "rotate-180")} aria-hidden />
+      </button>
+      {open && (
+        <TeamSheet className="border-t border-border p-3" sets={shown.map((x) => x.set)} live={(_, i) => ({ hp: shown[i].mon.hp, maxhp: shown[i].mon.maxhp, fainted: shown[i].mon.fainted })} />
+      )}
+    </section>
+  );
+}
+
 export function BattleStage(p: {
   connect: (onMsg: (m: FromEngine) => void, seen: number) => Transport;
   foeName: string;
@@ -114,6 +148,8 @@ export function BattleStage(p: {
   waitText: string;
   facing?: string;
   extra?: ReactNode;
+  /** My team as picked (nature and stat points included), for the "my team" sheet; else read from the battle. */
+  mySets?: SetData[];
   end: (r: BattleRecord) => ReactNode;
   stopped: ReactNode;
   onFail: (message: string) => void;
@@ -280,6 +316,7 @@ export function BattleStage(p: {
           </div>
         )}
         {!ended && p.extra}
+        <MyTeamPanel me={me} sets={p.mySets} />
         <div className="flex flex-wrap items-center justify-between gap-3">
           {p.facing ? <p className="text-xs text-muted-foreground">{p.facing}</p> : <span />}
           {!snap.ended && (
@@ -437,6 +474,7 @@ export function TeamBattle({ references, signedIn }: { references: ArenaTeam[]; 
       meName={t("you")}
       waitText={t("waiting")}
       facing={t("facing", { team: run.opp.title })}
+      mySets={run.p1}
       onFail={(m) => {
         setFailed(m);
         setPhase("setup");
@@ -533,6 +571,7 @@ function Setup(p: {
           </p>
         )}
         <TeamPicker teams={p.mine} value={p.my?.id ?? ""} onChange={p.setMyId} onRemove={p.onRemove} />
+        {p.my && <TeamDetail key={p.my.id} team={p.my} />}
       </div>
 
       <div className="space-y-2">
@@ -563,6 +602,31 @@ function Setup(p: {
         )}
       </div>
     </section>
+  );
+}
+
+/** "See my team": the picked team in full, its reference sets completed with the ladder's usual attacks and stats. */
+function TeamDetail({ team }: { team: NamedTeam }) {
+  const t = useTranslations("PokemonArena");
+  const [open, setOpen] = useState(false);
+  const [sets, setSets] = useState<SetData[] | null>(null);
+  const toggle = () => {
+    setOpen(!open);
+    if (!sets) void complete(team.sets).then(setSets, () => setSets(team.sets));
+  };
+  return (
+    <div className="rounded-xl border border-border">
+      <button type="button" aria-expanded={open} onClick={toggle} className="flex w-full items-center gap-2 p-3 text-left text-sm font-semibold">
+        <ClipboardList className="size-4 text-brand-text" aria-hidden /> {t("sheet.see", { team: team.title })}
+        <ChevronDown className={cn("ml-auto size-4 transition-transform", open && "rotate-180")} aria-hidden />
+      </button>
+      {open && (
+        <div className="space-y-2 border-t border-border p-3">
+          {sets ? <TeamSheet sets={sets} /> : <p className="animate-pulse text-sm text-muted-foreground">{t("loading")}</p>}
+          {sets && !team.mine && <p className="text-xs text-muted-foreground">{t("sheet.refHint")}</p>}
+        </div>
+      )}
+    </div>
   );
 }
 

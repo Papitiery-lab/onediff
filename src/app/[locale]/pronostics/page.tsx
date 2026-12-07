@@ -74,12 +74,15 @@ async function Open({ now, games }: { now: number; games: PredGame[] }) {
   const t = await getTranslations("Predictions");
   const open: { game: PredGame; id: string; name: string; m: PredMatch }[] = [];
   const followed: { game: PredGame; id: string; name: string }[] = [];
+  /** Followed tournaments whose matches are all still "to be determined": no vote can open yet. */
+  const waiting: string[] = [];
   await Promise.all(
     games.map(async (game) => {
       if (isCalendarGame(game)) return;
       const ids = await ongoingTournaments(game).catch(() => []);
       const loaded = await Promise.all(ids.map((id) => loadTournament(game, id).catch(() => null)));
       for (const tp of loaded) if (tp) followed.push({ game, id: tp.id, name: tp.name });
+      for (const tp of loaded) if (tp && !tp.matches.some((m) => votingState(m, now) === "open" || m.winner)) waiting.push(tp.name);
       for (const tp of loaded) if (tp) for (const m of tp.matches) if (votingState(m, now) === "open") open.push({ game, id: tp.id, name: tp.name, m });
     }),
   );
@@ -103,6 +106,7 @@ async function Open({ now, games }: { now: number; games: PredGame[] }) {
           ))}
         </ul>
       )}
+      {waiting.length > 0 && <p className="rounded-lg border border-info/40 bg-info/10 p-3 text-sm">{t("waitingNote", { names: waiting.join(", ") })}</p>}
       {followed.length > 0 && (
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
           <span>{t("followed")}</span>
