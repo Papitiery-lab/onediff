@@ -141,7 +141,8 @@ export async function getCurrentExpansion(locale = "fr_FR"): Promise<Expansion |
 }
 
 export type LootItem = { id: number; name: string };
-export type Boss = { id: number; name: string; items: LootItem[] };
+export type Ability = { title: string; text: string };
+export type Boss = { id: number; name: string; items: LootItem[]; description: string; abilities: Ability[] };
 export type InstanceLoot = { id: number; name: string; bosses: Boss[] };
 
 /** One dungeon or raid: its bosses and the items each one drops, from the journal. */
@@ -152,11 +153,14 @@ export async function getInstanceLoot(id: number, locale = "fr_FR"): Promise<Ins
     if (!inst) throw new Error(`Blizzard journal: instance ${id} unreadable`);
     const bosses = await Promise.all(
       (inst.encounters ?? []).flatMap((e) => (e.id ? [e.id] : [])).map(async (eid): Promise<Boss | null> => {
-        const e = await staticGet<{ id: number; name?: string; items?: { item?: Ref }[] }>(`journal-encounter/${eid}`, locale);
+        type Section = { title?: string; body_text?: string; sections?: Section[] };
+        const e = await staticGet<{ id: number; name?: string; description?: string; items?: { item?: Ref }[]; sections?: Section[] }>(`journal-encounter/${eid}`, locale);
         if (!e) return null;
         const seen = new Set<number>();
         const items = (e.items ?? []).flatMap((i) => (i.item?.id && i.item.name && !seen.has(i.item.id) ? (seen.add(i.item.id), [{ id: i.item.id, name: i.item.name }]) : []));
-        return { id: e.id, name: e.name ?? "", items };
+        // The journal's ability sections (title and text, nested ones flattened): what the boss does, which is the base of any strategy.
+        const flat = (v: Section[] | undefined): Ability[] => (v ?? []).flatMap((x) => [...(x.title && x.body_text ? [{ title: x.title, text: x.body_text }] : []), ...flat(x.sections)]);
+        return { id: e.id, name: e.name ?? "", items, description: e.description ?? "", abilities: flat(e.sections).slice(0, 12) };
       }),
     );
     cacheLife("days");

@@ -7,6 +7,8 @@ import { EmptyState } from "@/components/common/empty-state";
 import type { Lang } from "@/i18n/format";
 import { QUALITY_COLOR, getInstanceLoot, getItem, hasBlizzardKey, type LootItem } from "@/games/wow/blizzard";
 import { WowSources } from "@/games/wow/components/wow-parts";
+import { routesFor } from "@/games/wow/routes";
+import { ExternalLink } from "lucide-react";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/wow/guides/butin/[id]">) {
   const id = Number((await params).id);
@@ -60,6 +62,23 @@ async function Loot({ params }: { params: Promise<{ id: string }> }) {
       {x.bosses.map((b) => (
         <section key={b.id} className="space-y-2">
           <h2 className="text-lg font-semibold">{b.name}</h2>
+          {b.description && <p className="max-w-prose text-sm text-muted-foreground">{b.description}</p>}
+          {b.abilities.length > 0 && (
+            <details className="group rounded-xl border border-border bg-card">
+              <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-2 px-3 text-sm font-medium">
+                {t("bossAbilities", { n: b.abilities.length })}
+                <span className="text-muted-foreground transition-transform group-open:rotate-180" aria-hidden>▾</span>
+              </summary>
+              <dl className="space-y-3 border-t border-border p-3">
+                {b.abilities.map((a, k) => (
+                  <div key={k}>
+                    <dt className="text-sm font-semibold">{a.title}</dt>
+                    <dd className="text-sm text-muted-foreground">{a.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
+          )}
           {b.items.length === 0 ? (
             <p className="text-sm text-muted-foreground">{t("lootNone")}</p>
           ) : (
@@ -69,6 +88,16 @@ async function Loot({ params }: { params: Promise<{ id: string }> }) {
           )}
         </section>
       ))}
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold">{t("dungeonRoutes")}</h2>
+        {routesFor(x.name).map((key) => (
+          <iframe key={key} src={`https://keystone.guru/route/${key}/embed`} title={x.name} loading="lazy" className="h-[420px] w-full rounded-lg border border-border" />
+        ))}
+        {routesFor(x.name).length === 0 && <p className="text-sm text-muted-foreground">{t("routesSoon")}</p>}
+        <a href="https://keystone.guru" target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-brand-text hover:underline">
+          {t("routesCredit")} <ExternalLink className="size-3.5" aria-hidden />
+        </a>
+      </section>
       <WowSources />
     </div>
   );

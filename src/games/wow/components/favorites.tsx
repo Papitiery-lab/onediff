@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { Star } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -26,8 +26,44 @@ const subscribe = (cb: () => void) => {
     window.removeEventListener("storage", cb);
   };
 };
+const writeLocal = (list: Fav[]) => {
+  localStorage.setItem(KEY, JSON.stringify(list));
+  window.dispatchEvent(new Event(EVENT));
+};
+
+// Signed-in players: the list also lives in their account. Once per page load the stored list and this browser's are merged
+// (this browser's first, so a fresh star stays on top); every change is then sent. Signed out, the call answers 401 and nothing happens.
+let account: "unknown" | "yes" | "no" = "unknown";
+async function pushAccount(list: Fav[]) {
+  if (account === "no") return;
+  try {
+    const r = await fetch("/api/wow/favoris", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ favorites: list }) });
+    account = r.ok ? "yes" : "no";
+  } catch {
+    /* offline: the browser copy is kept, the next change sends it */
+  }
+}
+async function syncAccount() {
+  if (account !== "unknown") return;
+  try {
+    const r = await fetch("/api/wow/favoris", { cache: "no-store" });
+    const d = (await r.json()) as { signedIn?: boolean; favorites?: Fav[] };
+    account = d.signedIn ? "yes" : "no";
+    if (!d.signedIn) return;
+    const local = read();
+    const merged = [...local, ...(d.favorites ?? []).filter((f) => !local.some((l) => l.href === f.href))].slice(0, 50);
+    if (JSON.stringify(merged) !== JSON.stringify(local)) writeLocal(merged);
+    if (JSON.stringify(merged) !== JSON.stringify(d.favorites ?? [])) await pushAccount(merged);
+  } catch {
+    /* keep the browser copy */
+  }
+}
+
 const snapshot = () => localStorage.getItem(KEY) ?? "[]";
 function useFavs(): Fav[] {
+  useEffect(() => {
+    void syncAccount();
+  }, []);
   const raw = useSyncExternalStore(subscribe, snapshot, () => "[]");
   return (() => {
     try {
@@ -49,8 +85,8 @@ export function FavoriteButton({ fav }: { fav: Fav }) {
       aria-pressed={on}
       onClick={() => {
         const next = on ? read().filter((f) => f.href !== fav.href) : [fav, ...read().filter((f) => f.href !== fav.href)].slice(0, 50);
-        localStorage.setItem(KEY, JSON.stringify(next));
-        window.dispatchEvent(new Event(EVENT));
+        writeLocal(next);
+        void pushAccount(next);
         toast(on ? t("removed", { name: fav.label }) : t("added", { name: fav.label }));
       }}
       className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-3 text-sm font-medium transition ${on ? "border-brand bg-brand/15 text-brand-text" : "border-border bg-card hover:border-brand"}`}

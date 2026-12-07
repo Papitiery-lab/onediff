@@ -1048,7 +1048,9 @@
     "wowForeverHome": "Home",
     "wowForeverSoon": "Coming soon",
     "wowForeverSoonDesc": "This part is coming",
-    "wowMeDesc": "Find a character"
+    "wowMeDesc": "Find a character",
+    "wowTalents": "Talents",
+    "wowTalentsDesc": "Compare two profiles and simulate a tree"
   },
   "Lol": {
     "loading": "Loading…",
@@ -3654,7 +3656,29 @@
     "matches": "Matches",
     "videosTitle": "WoW videos",
     "seeVideos": "All videos",
-    "views": "{n} views"
+    "views": "{n} views",
+    "bossAbilities": "Abilities and mechanics ({n})",
+    "dungeonRoutes": "Routes",
+    "realm": "Realm",
+    "character": "Character",
+    "talentsPageTitle": "Talents: compare and simulate",
+    "talentsPageIntro": "Compare the talents of two players of the same specialization, then try your own choices on the tree.",
+    "talentsProfileA": "Profile A",
+    "talentsProfileB": "Profile B",
+    "talentsGo": "Compare",
+    "talentsHint": "Enter one character, or two to compare them. Retail only.",
+    "talentsCompare": "{spec} talents side by side",
+    "talentsCommon": "{n} talents in common",
+    "talentsOnly": "Only {name}",
+    "talentsNothing": "Nothing more.",
+    "talentsDifferentSpec": "Different specializations ({a} and {b}): each tree is shown on its own.",
+    "talentsMissing": "No talents found for {names}. The character must exist and have a public profile.",
+    "simTitle": "{spec} simulator",
+    "simReset": "Clear all",
+    "simPoints": "Points",
+    "simShare": "Copy link",
+    "simCopied": "Link copied",
+    "simHint": "Tap a node to light or clear it. The game's point rules are not enforced."
   },
   "PokemonArena": {
     "builderTeam": "My team from the builder",

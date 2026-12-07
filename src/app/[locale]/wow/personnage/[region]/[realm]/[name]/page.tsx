@@ -63,25 +63,32 @@ async function Fiche({ params, searchParams }: { params: Promise<{ region: strin
 
   return (
     <div className="space-y-6">
-      <header className="flex items-center gap-4">
-        {(rio?.thumbnail ?? armory?.avatar) && <img src={(rio?.thumbnail ?? armory?.avatar)!} alt="" width={72} height={72} className="size-16 shrink-0 rounded-xl border border-border sm:size-[72px]" />}
-        <div className="min-w-0">
-          <h1 className="flex items-center gap-2 truncate text-3xl font-semibold tracking-tight sm:text-4xl">
-            {cls && <Suspense fallback={null}><ClassIcon cls={cls} spec={specName} size={36} /></Suspense>}
-            <span className="truncate">{title}</span>
-          </h1>
-          <p className="text-sm text-muted-foreground sm:text-base">
-            {(rio?.realm ?? bliz?.realm ?? realm)} · {region.toUpperCase()} · {meta}
-          </p>
+      <header className="space-y-3">
+        <div className="flex items-start gap-3 sm:gap-4">
+          {(rio?.thumbnail ?? armory?.avatar) && <img src={(rio?.thumbnail ?? armory?.avatar)!} alt="" width={72} height={72} className="size-14 shrink-0 rounded-xl border border-border sm:size-[72px]" />}
+          <div className="min-w-0 flex-1">
+            <h1 className="flex items-center gap-2 text-2xl leading-tight font-semibold tracking-tight break-words sm:text-4xl">
+              {cls && <Suspense fallback={null}><ClassIcon cls={cls} spec={specName} size={32} /></Suspense>}
+              <span className="min-w-0">{title}</span>
+            </h1>
+            <p className="text-sm text-muted-foreground sm:text-base">
+              {(rio?.realm ?? bliz?.realm ?? realm)} · {region.toUpperCase()} · {meta}
+            </p>
+          </div>
+          <div className="hidden shrink-0 sm:block">
+            <FavoriteButton fav={{ href: `/wow/personnage/${region}/${realm}/${encodeURIComponent(name)}`, label: title, sub: `${realm} · ${region.toUpperCase()}` }} />
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           {(guild || guildName) && (
-            <p className="text-sm">
+            <p className="min-w-0 text-sm break-words">
               <span className="text-muted-foreground">{t("guildOf")} </span>
               {guild ? <GuildLink region={region} realmSlug={guild.realmSlug} name={guild.name} label={`<${guild.name}>`} /> : <span className="font-medium">{`<${guildName}>`}</span>}
             </p>
           )}
-        </div>
-        <div className="ml-auto shrink-0 self-start">
-          <FavoriteButton fav={{ href: `/wow/personnage/${region}/${realm}/${encodeURIComponent(name)}`, label: title, sub: `${realm} · ${region.toUpperCase()}` }} />
+          <div className="sm:hidden">
+            <FavoriteButton fav={{ href: `/wow/personnage/${region}/${realm}/${encodeURIComponent(name)}`, label: title, sub: `${realm} · ${region.toUpperCase()}` }} />
+          </div>
         </div>
       </header>
 
