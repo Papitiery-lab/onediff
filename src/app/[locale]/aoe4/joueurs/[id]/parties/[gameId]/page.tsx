@@ -190,6 +190,7 @@ async function Analysis({
   const refSteps = build ? referenceSteps(build) : [];
   const sideEnd = Math.min(summary.duration, Math.max(0, ...refSteps.map((s) => s.t)) + 60);
 
+  const lang = (await getLocale()) === "en" ? "en" : "fr";
   const comparePlayers = report.teams.flat().map((r) => ({
     profileId: r.profileId,
     name: r.player.name,
@@ -254,7 +255,6 @@ async function Analysis({
     facts.imperialAt !== null && { at: facts.imperialAt, label: pick(analysisLocale, "Impérial", "Imperial") },
   ].filter((a): a is { at: number; label: string } => Boolean(a));
   const solo = summary.players.filter((p) => Number(p.team) === Number(player.team)).length === 1;
-  const lang = (await getLocale()) === "en" ? "en" : "fr";
   const tc = await getTranslations("GameAnalysis.chart");
   setAnalysisLang(analysisLocale);
   const curves = scoreCurves(summary, units ? unitCosts(units) : undefined);
