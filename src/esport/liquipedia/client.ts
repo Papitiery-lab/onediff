@@ -201,6 +201,12 @@ export async function tftTournaments(): Promise<TftTournaments | null> {
   return sidebarTournaments("tft", "liquipedia:tft-sidebar");
 }
 
+/** World of Warcraft tournaments (Arena World Championship, Mythic Dungeon International…). Page "Liquipedia:Tournaments" of the "wow" wiki, not checked live from the cloud. */
+export async function wowTournaments(): Promise<TftTournaments | null> {
+  "use cache: remote";
+  return sidebarTournaments("wow", "liquipedia:wow-sidebar");
+}
+
 /**
  * One StarCraft II tournament page (rendered HTML: infobox and brackets). "missing" when Liquipedia has no such page,
  * null when it can't be reached. Running tournaments refresh every quarter of an hour, finished ones daily.
