@@ -2803,7 +2803,15 @@
     "tierHow": "Built from the {month} meta (share of teams bringing the Pokémon), no personal opinion. S from 20%, A from 10%, B from 5%, C from 2.5%, D from 1%.",
     "videosTitle": "Featured videos",
     "seeVideos": "All videos",
-    "views": "{n} views"
+    "views": "{n} views",
+    "buildAround": "Build around",
+    "buildAroundPlaceholder": "A Pokémon, e.g. Garchomp",
+    "removeFilter": "Remove",
+    "teamsFound": "{n, plural, one {# team} other {# teams}}",
+    "clearFilter": "Clear all",
+    "oftenWith": "Often with:",
+    "mostSeen": "Most seen:",
+    "noTeamWith": "No reference team has all these Pokémon. Remove one to widen the search."
   },
   "PokemonBuilder": {
     "stat": {
@@ -2854,7 +2862,11 @@
     "load": "Load",
     "delete": "Delete",
     "deleted": "Team deleted",
-    "loaded": "Team loaded"
+    "loaded": "Team loaded",
+    "ideasTitle": "Goes well with your team",
+    "ideasStart": "To start: the most played Pokémon",
+    "ideasWith": "Often played with {list}",
+    "ideasHint": "From ranked and tournament teams: the more a Pokémon is seen with yours, the higher it ranks."
   },
   "PokemonPlayer": {
     "games": "Battles",
@@ -3733,7 +3745,12 @@
     "forfeitNo": "Cancel",
     "stoppedTitle": "Battle stopped",
     "stoppedHint": "You left the page, so the battle stopped instead of running in the background. Start it again whenever you like.",
-    "duel": {"error": "Player battles are not answering. Try again in a moment.", "inviteTitle": "Challenge a 1DIFF friend", "inviteHint": "You get a link with the team picked above. Your friend opens it, picks a team, and you each play from your own screen.", "invite": "Create challenge link", "signIn": "Sign in to challenge a friend", "missing": "This challenge no longer exists", "missingHint": "It was cancelled or is more than 7 days old. Create a new one from the team battle.", "full": "This battle already has its two players", "fullHint": "Ask your friend for a new link, or create your own challenge.", "back": "Back to team battle", "waitTitle": "Your challenge is ready", "waitHint": "Send this link to your friend. {mode} battle, with your team “{team}”.", "copy": "Copy link", "copied": "Link copied", "waiting": "Waiting for your friend… The battle starts as soon as they pick a team.", "cancel": "Cancel challenge", "joinTitle": "{name} challenges you!", "joinHint": "{mode} battle: pick your team, then {n} Pokémon when the battle starts.", "accept": "Accept challenge", "foeTurn": "{name} is choosing…", "facing": "Against {name}", "idle": "{name} has not answered for 3 minutes.", "claim": "Claim the win", "wonHint": "Well played against {name}! Keep this battle in My results to track your progress.", "lostHint": "Every loss teaches something: check the review in My results, then offer a rematch.", "again": "New challenge", "pageTitle": "Player battle", "pageIntro": "A Pokémon Champions battle against another 1DIFF player, with the real game rules.", "signInTitle": "Sign in to play this battle", "signInHint": "Player battles use a 1DIFF account, to know who plays which side. Come back to this link once signed in."}
+    "duel": {"error": "Player battles are not answering. Try again in a moment.", "inviteTitle": "Challenge a 1DIFF friend", "inviteHint": "You get a link with the team picked above. Your friend opens it, picks a team, and you each play from your own screen.", "invite": "Create challenge link", "signIn": "Sign in to challenge a friend", "missing": "This challenge no longer exists", "missingHint": "It was cancelled or is more than 7 days old. Create a new one from the team battle.", "full": "This battle already has its two players", "fullHint": "Ask your friend for a new link, or create your own challenge.", "back": "Back to team battle", "waitTitle": "Your challenge is ready", "waitHint": "Send this link to your friend. {mode} battle, with your team “{team}”.", "copy": "Copy link", "copied": "Link copied", "waiting": "Waiting for your friend… The battle starts as soon as they pick a team.", "cancel": "Cancel challenge", "joinTitle": "{name} challenges you!", "joinHint": "{mode} battle: pick your team, then {n} Pokémon when the battle starts.", "accept": "Accept challenge", "foeTurn": "{name} is choosing…", "facing": "Against {name}", "idle": "{name} has not answered for 3 minutes.", "claim": "Claim the win", "wonHint": "Well played against {name}! Keep this battle in My results to track your progress.", "lostHint": "Every loss teaches something: check the review in My results, then offer a rematch.", "again": "New challenge", "pageTitle": "Player battle", "pageIntro": "A Pokémon Champions battle against another 1DIFF player, with the real game rules.", "signInTitle": "Sign in to play this battle", "signInHint": "Player battles use a 1DIFF account, to know who plays which side. Come back to this link once signed in."},
+    "withMon": "With this Pokémon…",
+    "clearMon": "Clear the Pokémon",
+    "monTeams": "{n, plural, =0 {No team} one {# team} other {# teams}} with {mon}",
+    "noMon": "No Pokémon by that name in these teams",
+    "sheet": {"see": "See the details of “{team}” (moves, abilities, items, stats)", "myTeam": "My team", "myTeamHint": "moves, abilities, items, stats", "refHint": "Reference teams only list the Pokémon: moves, nature and points are the ones played most on the ladder.", "nature": "Nature", "hp": "HP", "ko": "Fainted", "noMoves": "Moves unknown", "stats": "Stats at level 50", "base": "Base", "points": "points"}
   },
   "Aoe4Habits": {
     "leaguesTitle": "Your leagues",

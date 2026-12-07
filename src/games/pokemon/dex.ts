@@ -71,6 +71,29 @@ export const speciesById = (id: string) => BY_ID.get(id);
 /** A species from its Showdown name ("Charizard-Mega-Y"), as used by the Smogon statistics and Limitless. */
 export const speciesByName = (name: string) => BY_ID.get(toId(name));
 
+const REGION: Record<string, string> = { alolan: "alola", galarian: "galar", hisuian: "hisui", paldean: "paldea" };
+/**
+ * A species from a name written by hand on a team list ("Staraptor Mega", "Hisuian Samurott", "Indeedee Female",
+ * "Basculegion (M)", "Maushold Family of Four"): the exact name first, then the region before the name, the gender,
+ * and finally the base species when only a cosmetic form is written.
+ */
+export function speciesLoose(name: string) {
+  const exact = speciesByName(name);
+  if (exact) return exact;
+  let words = name.replace(/[()]/g, " ").trim().split(/[\s-]+/).filter(Boolean);
+  const region = REGION[words[0]?.toLowerCase()];
+  if (region) words = [...words.slice(1), region];
+  const gender = words.findIndex((w) => /^(f|female|femelle)$/i.test(w));
+  const male = words.findIndex((w) => /^(m|male|mâle)$/i.test(w));
+  if (gender >= 0) words = [...words.filter((_, i) => i !== gender), "f"];
+  else if (male >= 0) words = words.filter((_, i) => i !== male);
+  for (let n = words.length; n > 0; n--) {
+    const sp = BY_ID.get(toId(words.slice(0, n).join("")));
+    if (sp) return sp;
+  }
+  return undefined;
+}
+
 export const TYPES = ["Normal", "Fire", "Water", "Electric", "Grass", "Ice", "Fighting", "Poison", "Ground", "Flying", "Psychic", "Bug", "Rock", "Ghost", "Dragon", "Dark", "Steel", "Fairy"] as const;
 export type PType = (typeof TYPES)[number];
 export const isType = (s: unknown): s is PType => typeof s === "string" && (TYPES as readonly string[]).includes(s);

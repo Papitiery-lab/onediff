@@ -4,6 +4,9 @@ import { seoMetadata } from "@/core/site/seo";
 import { speciesById } from "@/games/pokemon/dex";
 import { PokemonSources } from "@/games/pokemon/components/sources";
 import { TeamBuilder } from "@/games/pokemon/components/team-builder";
+import { buildPartners } from "@/games/pokemon/partners";
+import { getReplicaTeams } from "@/games/pokemon/replica/client";
+import { getMeta } from "@/games/pokemon/stats/client";
 
 export async function generateMetadata() {
   const [t, locale] = await Promise.all([getTranslations("Pokemon"), getLocale()]);
@@ -33,7 +36,9 @@ async function Header() {
 }
 
 async function Body({ searchParams }: { searchParams: PageProps<"/[locale]/pokemon-champions/constructeur">["searchParams"] }) {
-  const sp = await searchParams;
+  const [sp, meta, replica] = await Promise.all([searchParams, getMeta(), getReplicaTeams()]);
   const add = typeof sp.add === "string" && speciesById(sp.add) ? sp.add : undefined;
-  return <TeamBuilder initialAdd={add} />;
+  // Who goes well with whom: the ladder's teammates, else the reference teams.
+  const partners = buildPartners(meta, (replica?.sections ?? []).flatMap((s) => s.teams.map((t) => t.mons)));
+  return <TeamBuilder initialAdd={add} partners={partners} />;
 }

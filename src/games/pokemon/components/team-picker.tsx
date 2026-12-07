@@ -1,11 +1,11 @@
 "use client";
 
-import { Check, Shuffle, Trash2 } from "lucide-react";
+import { Check, Search, Shuffle, Trash2, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import type { Lang } from "@/i18n/format";
 import { cn } from "@/lib/utils";
-import { speciesById, speciesName } from "../dex";
+import { speciesById, speciesName, toId } from "../dex";
 import type { SetData } from "../showdown";
 import { ARCHETYPES, archetypeOf, keyMon, type Archetype } from "../arena/teams";
 import { MonSprite } from "./marks";
@@ -34,6 +34,12 @@ export function useNamedTeams(teams: ArenaTeam[], mine: (t: ArenaTeam) => boolea
 
 const PAGE = 6;
 
+/** "Méga-Dracaufeu Y" counts as Dracaufeu: building around a Pokémon includes its Méga. */
+const baseOf = (id: string) => {
+  const sp = speciesById(id);
+  return sp ? toId(sp.base) : id;
+};
+
 /**
  * Teams as cards (name, six Pokémon, where it comes from), filtered by plan: rain, sun, Trick Room… Six are shown,
  * the rest on demand, so the choice stays simple even with forty reference teams.
@@ -44,9 +50,19 @@ export function TeamPicker({ teams, value, onChange, random, onRemove }: { teams
   const [arch, setArch] = useState<Archetype | "all" | "mine">("all");
   const [open, setOpen] = useState(false);
   const [asking, setAsking] = useState("");
+  const [query, setQuery] = useState("");
   const present = ARCHETYPES.filter((a) => teams.some((x) => x.arch === a));
   const hasMine = teams.some((x) => x.mine);
-  const list = teams.filter((x) => (arch === "all" ? true : arch === "mine" ? x.mine : x.arch === arch));
+  // The Pokémon found in these teams (by base species), most played first, for the "with this Pokémon" filter.
+  const mons = useMemo(() => {
+    const n = new Map<string, number>();
+    for (const tm of teams) for (const b of new Set(tm.sets.map((s) => baseOf(s.species)))) n.set(b, (n.get(b) ?? 0) + 1);
+    return [...n].sort((a, b) => b[1] - a[1]).map(([id]) => speciesById(id)).filter((x) => !!x);
+  }, [teams]);
+  const q = query.trim().toLowerCase();
+  const mon = q ? mons.find((s) => speciesName(s, lang).toLowerCase() === q || s.name.toLowerCase() === q) ?? mons.find((s) => speciesName(s, lang).toLowerCase().startsWith(q)) : undefined;
+  const listId = `mons-${useId()}`;
+  const list = teams.filter((x) => (arch === "all" ? true : arch === "mine" ? x.mine : x.arch === arch) && (!q || (!!mon && x.sets.some((s) => baseOf(s.species) === mon.id))));
   // The picked team stays visible even when it is past the first six.
   const shown = open ? list : [...list.slice(0, PAGE), ...list.slice(PAGE).filter((x) => x.id === value)];
   const chip = (on: boolean) => cn("rounded-full border px-3 py-1 text-xs font-semibold transition-colors", on ? "border-brand bg-brand text-on-brand" : "border-border text-muted-foreground hover:text-foreground");
@@ -60,6 +76,27 @@ export function TeamPicker({ teams, value, onChange, random, onRemove }: { teams
           <button key={a} type="button" aria-pressed={arch === a} onClick={() => setArch(a)} className={chip(arch === a)}>{t(`arch.${a}`)}</button>
         ))}
       </div>
+      {mons.length > 1 && (
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="relative flex items-center">
+            <Search className="pointer-events-none absolute left-2.5 size-4 text-muted-foreground" aria-hidden />
+            <span className="sr-only">{t("withMon")}</span>
+            <input value={query} onChange={(e) => setQuery(e.target.value)} list={listId} placeholder={t("withMon")} className="h-9 w-56 rounded-lg border border-border bg-background pr-8 pl-8 text-sm" />
+            {query && (
+              <button type="button" onClick={() => setQuery("")} aria-label={t("clearMon")} className="absolute right-1.5 grid size-6 place-items-center rounded text-muted-foreground hover:text-foreground">
+                <X className="size-3.5" aria-hidden />
+              </button>
+            )}
+          </label>
+          <datalist id={listId}>{mons.map((s) => <option key={s.id} value={speciesName(s, lang)} />)}</datalist>
+          {!q && mons.slice(0, 8).map((s) => (
+            <button key={s.id} type="button" title={speciesName(s, lang)} aria-label={`${t("withMon")} : ${speciesName(s, lang)}`} onClick={() => setQuery(speciesName(s, lang))} className="rounded-lg p-0.5 hover:bg-muted">
+              <MonSprite species={s} size={30} />
+            </button>
+          ))}
+          {q && <span className="text-xs text-muted-foreground">{mon ? t("monTeams", { n: list.length, mon: speciesName(mon, lang) }) : t("noMon")}</span>}
+        </div>
+      )}
       <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
         {random && (
           <button type="button" aria-pressed={value === "random"} onClick={() => onChange("random")} className={cn("flex items-center gap-3 rounded-xl border p-3 text-left transition-colors", value === "random" ? "border-brand bg-brand/10" : "border-border hover:border-brand/50")}>
