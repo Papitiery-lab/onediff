@@ -58,3 +58,35 @@ export function payouts(bets: { id: string; stake: number; status: "won" | "lost
   }
   return out;
 }
+
+/**
+ * Other ways to earn 1Coins, kept small so that winning bets stays the main source (Martin, 07/12/2026):
+ * a weekly bonus anyone can claim once per week (also the way back after losing everything), and a one-time
+ * reward the first time a badge tier is reached in any game.
+ */
+export const WEEKLY_COINS = 200;
+export const TIER_COINS: Record<string, number> = { bronze: 20, silver: 40, gold: 80, platinum: 150, diamond: 250, conqueror: 400 };
+/** Each extra Conqueror level (II, III…) pays this much. */
+export const CONQUEROR_LEVEL_COINS = 100;
+
+/** Week of a date as "2026-W50", weeks starting on Monday (UTC). */
+export function weekKey(now: Date): string {
+  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  const day = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - day);
+  const year = d.getUTCFullYear();
+  const week = Math.ceil(((d.getTime() - Date.UTC(year, 0, 1)) / 86400000 + 1) / 7);
+  return `${year}-W${String(week).padStart(2, "0")}`;
+}
+
+const TIER_ORDER = ["bronze", "silver", "gold", "platinum", "diamond", "conqueror"];
+
+/** The grants a badge step is worth: every tier up to the one reached, and each Conqueror level beyond the first. Other steps pay nothing. */
+export function badgeGrants(game: string, badge: string, step: string): { ref: string; amount: number }[] {
+  const m = step.match(/^(bronze|silver|gold|platinum|diamond|conqueror)(?:-(\d+))?$/);
+  if (!m) return [];
+  const upto = TIER_ORDER.indexOf(m[1]);
+  const out = TIER_ORDER.slice(0, upto + 1).map((k) => ({ ref: `${game}:${badge}:${k}`, amount: TIER_COINS[k] }));
+  if (m[1] === "conqueror") for (let l = 2; l <= Number(m[2] ?? 1); l++) out.push({ ref: `${game}:${badge}:conqueror-${l}`, amount: CONQUEROR_LEVEL_COINS });
+  return out;
+}

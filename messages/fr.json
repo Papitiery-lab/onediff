@@ -260,7 +260,9 @@
     "tftChampionsDesc": "Coût, du plus faible au plus fort",
     "tftTraitsDesc": "Les synergies du set",
     "tftItemsDesc": "Tous les objets du set",
-    "tftAugmentsDesc": "Ce qu'ils font, en clair"
+    "tftAugmentsDesc": "Ce qu'ils font, en clair",
+    "predictions": "Pronostics",
+    "predictionsDesc": "Mise des 1Coins sur les matchs"
   },
   "Lol": {
     "loading": "Chargement…",
@@ -1844,7 +1846,12 @@
     "lostBet": "Raté cette fois, {coins} 1Coins perdus. Tu te rattrapes au prochain.",
     "pendingBet": "{coins} 1Coins misés, en attente du résultat.",
     "inPlay": "{n} 1Coins en jeu",
-    "byPoints": "Points"
+    "byPoints": "Points",
+    "weeklyClaim": "Récupérer ma prime de la semaine (+{n} 1Coins)",
+    "weeklyDone": "+{n} 1Coins, bonne semaine !",
+    "weeklyClaimed": "Prime de la semaine récupérée, la prochaine arrive lundi.",
+    "badgeCoins": "+{n} 1Coins pour tes nouveaux badges",
+    "earnHelp": "Gagne des 1Coins en pronostiquant juste, avec la prime de chaque semaine et en débloquant des paliers de badges."
   },
   "Pokemon": {
     "homeTitle": "Pokémon Champions",

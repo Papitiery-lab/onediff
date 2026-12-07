@@ -1,5 +1,5 @@
 import type { Db } from "@/core/db";
-import { MIN_COINS, outcome, payouts, START_COINS, type Pick } from "./scoring";
+import { badgeGrants, MIN_COINS, outcome, payouts, START_COINS, WEEKLY_COINS, weekKey, type Pick } from "./scoring";
 
 export type Prediction = {
   game: string;
@@ -27,17 +27,45 @@ const toPrediction = (r: Row): Prediction => ({
 
 export type NewPrediction = { userId: string; game: string; tournament: string; matchKey: string; pick: Pick; sides: [string, string]; startsAt: string; stake: number };
 
-/** Coins of a player: settled results since the start (never below the 100 safety floor), minus the stakes still waiting. */
+/** Coins of a player: start + settled bet results + grants (weekly bonus, badges), never below the 100 safety floor, minus the stakes still waiting. */
 export async function wallet(db: Db, userId: string): Promise<{ balance: number; pending: number; available: number }> {
-  const [r] = await db.query<{ net: string; pending: string }>(
+  const [r] = await db.query<{ net: string; pending: string; grants: string }>(
     `SELECT coalesce(sum(payout - stake) FILTER (WHERE status <> 'pending'), 0) AS net,
-            coalesce(sum(stake) FILTER (WHERE status = 'pending'), 0) AS pending
+            coalesce(sum(stake) FILTER (WHERE status = 'pending'), 0) AS pending,
+            (SELECT coalesce(sum(amount), 0) FROM coin_grants WHERE user_id = $1) AS grants
      FROM predictions WHERE user_id = $1`,
     [userId],
   );
-  const balance = Math.max(START_COINS + Number(r.net), MIN_COINS);
+  const balance = Math.max(START_COINS + Number(r.net) + Number(r.grants), MIN_COINS);
   const pending = Number(r.pending);
   return { balance, pending, available: Math.max(balance - pending, 0) };
+}
+
+/** Pays a grant once; false when it was already paid. */
+async function grantOnce(db: Db, userId: string, kind: "weekly" | "badge", ref: string, amount: number): Promise<boolean> {
+  const rows = await db.query<{ ref: string }>(
+    `INSERT INTO coin_grants (user_id, kind, ref, amount) VALUES ($1, $2, $3, $4) ON CONFLICT DO NOTHING RETURNING ref`,
+    [userId, kind, ref, amount],
+  );
+  return rows.length > 0;
+}
+
+/** Weekly bonus: once per week. Returns the coins given, or null when this week's is already claimed. */
+export async function claimWeekly(db: Db, userId: string, now = new Date()): Promise<number | null> {
+  return (await grantOnce(db, userId, "weekly", weekKey(now), WEEKLY_COINS)) ? WEEKLY_COINS : null;
+}
+
+export async function weeklyClaimed(db: Db, userId: string, now = new Date()): Promise<boolean> {
+  const rows = await db.query(`SELECT 1 FROM coin_grants WHERE user_id = $1 AND kind = 'weekly' AND ref = $2`, [userId, weekKey(now)]);
+  return rows.length > 0;
+}
+
+/** Pays the coins of every badge tier the player holds and has not been paid for yet. Returns the new coins. */
+export async function claimBadgeCoins(db: Db, userId: string): Promise<number> {
+  const rows = await db.query<{ game: string; badge: string; step: string }>(`SELECT game, badge, step FROM user_badges WHERE user_id = $1 AND lost_at IS NULL`, [userId]);
+  let total = 0;
+  for (const r of rows) for (const g of badgeGrants(r.game, r.badge, r.step)) if (await grantOnce(db, userId, "badge", g.ref, g.amount)) total += g.amount;
+  return total;
 }
 
 /** Records or changes a vote and its stake. A settled vote is never touched again; the caller has checked the match is still open. */
@@ -118,12 +146,12 @@ export type Ranking = "points" | "coins";
 /** Ranking by points or by 1Coins (every game, or one), ties broken by fewer wrong votes then name. */
 export async function leaderboard(db: Db, game: string | null, limit = 50, by: Ranking = "points"): Promise<Standing[]> {
   const rows = await db.query<{ user_id: string; name: string; points: string; won: string; lost: string; net: string }>(
-    `SELECT p.user_id, u.name, sum(p.points) AS points, coalesce(sum(p.payout - p.stake), 0) AS net,
+    `SELECT p.user_id, u.name, sum(p.points) AS points, coalesce(sum(p.payout - p.stake), 0) + (SELECT coalesce(sum(amount), 0) FROM coin_grants c WHERE c.user_id = p.user_id) AS net,
             count(*) FILTER (WHERE p.status = 'won') AS won, count(*) FILTER (WHERE p.status = 'lost') AS lost
      FROM predictions p JOIN users u ON u.id = p.user_id
      WHERE ($1::text IS NULL OR p.game = $1) AND p.status IN ('won', 'lost')
      GROUP BY p.user_id, u.name
-     ORDER BY ${by === "coins" ? "coalesce(sum(p.payout - p.stake), 0)" : "sum(p.points)"} DESC, sum(p.points) DESC, count(*) FILTER (WHERE p.status = 'lost') ASC, u.name ASC
+     ORDER BY ${by === "coins" ? "coalesce(sum(p.payout - p.stake), 0) + (SELECT coalesce(sum(amount), 0) FROM coin_grants c WHERE c.user_id = p.user_id)" : "sum(p.points)"} DESC, sum(p.points) DESC, count(*) FILTER (WHERE p.status = 'lost') ASC, u.name ASC
      LIMIT $2`,
     [game, limit],
   );

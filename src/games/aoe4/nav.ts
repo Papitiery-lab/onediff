@@ -75,6 +75,7 @@ export const AOE4_NAV: GameNav = {
         { href: "/aoe4/esport", label: "tournaments", desc: "tournamentsDesc" },
         { href: "/aoe4/esport/joueurs", label: "proPlayers", desc: "proPlayersDesc" },
         { href: "/aoe4/esport/tier-list", label: "proTierList", desc: "proTierListDesc" },
+        { href: "/aoe4/esport/pronostics", label: "predictions", desc: "predictionsDesc" },
       ],
     },
   ],

@@ -110,4 +110,13 @@ export const SCHEMA = [
   `ALTER TABLE predictions ADD COLUMN IF NOT EXISTS stake integer NOT NULL DEFAULT 0`,
   `ALTER TABLE predictions ADD COLUMN IF NOT EXISTS payout integer NOT NULL DEFAULT 0`,
   `CREATE INDEX IF NOT EXISTS predictions_pending ON predictions(game, tournament) WHERE status = 'pending'`,
+  // 1Coins given outside bets: the weekly bonus and the coins of badge tiers. One row per grant, so none is paid twice.
+  `CREATE TABLE IF NOT EXISTS coin_grants (
+    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    kind text NOT NULL CHECK (kind IN ('weekly', 'badge')),
+    ref text NOT NULL,
+    amount integer NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (user_id, kind, ref)
+  )`,
 ];
