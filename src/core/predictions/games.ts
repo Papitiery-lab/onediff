@@ -75,12 +75,13 @@ export const sc2MatchKey = (m: { at: number | null; a: { name: string }; b: { na
 export async function ongoingTournaments(game: PredGame): Promise<string[]> {
   if (isPandaGame(game)) return pandaEnabled() ? [CALENDAR_ID] : [];
   if (game === "aoe4") {
+    // Running tournaments, then the ones about to start: every tournament found, not only the live ones.
     const d = await aoe4Tournaments();
-    return (d?.ongoing ?? []).slice(0, 3).flatMap((x) => wikiPage(x.url) ?? []);
+    return [...(d?.ongoing ?? []), ...(d?.upcoming ?? []).slice(0, 4)].slice(0, 6).flatMap((x) => wikiPage(x.url) ?? []);
   }
   if (game === "sc2") {
     const d = await sc2Tournaments();
-    return (d?.ongoing ?? []).slice(0, 3).map((x) => sc2TournamentSlug(x.url));
+    return [...(d?.ongoing ?? []), ...(d?.upcoming ?? []).slice(0, 4)].slice(0, 6).map((x) => sc2TournamentSlug(x.url));
   }
   const o = await getOverview();
   const today = new Date().toISOString().slice(0, 10);

@@ -236,7 +236,12 @@
     "analysis": "Analyse",
     "noteApp": "Les liens ouvrent l'appli Twitch ou YouTube si elle est installée, directement au début de la partie (à quelques minutes près sur YouTube).",
     "noteNoTwitch": "Les replays YouTube s'ouvrent dans l'appli YouTube si elle est installée, au début de la partie (à quelques minutes près). Pour Twitch, le lien mène aux replays de la chaîne : le lien exact à la seconde arrive avec la clé Twitch du site.",
-    "sources": "Parties : aoe4world. Replays : flux YouTube des créateurs et API Twitch."
+    "sources": "Parties : aoe4world. Replays : flux YouTube des créateurs et API Twitch.",
+    "replay": "Replay",
+    "channel": "Chaîne",
+    "sort": "Tri par date",
+    "sortRecent": "Plus récentes",
+    "sortOldest": "Plus anciennes"
   },
   "Nav": {
     "sc2WatchDesc": "Les streams en direct",
@@ -838,7 +843,10 @@
     "views": "{n} vues",
     "none": "Pas de nouvelle vidéo dans cette langue pour l'instant.",
     "youtubeDown": "YouTube ne répond pas pour l'instant. Reviens dans quelques minutes.",
-    "play": "Lire la vidéo"
+    "play": "Lire la vidéo",
+    "sort": "Tri par date",
+    "sortRecent": "Plus récentes",
+    "sortOldest": "Plus anciennes"
   },
   "AppManifest": {
     "description": "Progresse sur tes jeux : analyse de parties, builds, encyclopédie et e-sport. Sans pub.",
@@ -1192,7 +1200,9 @@
   },
   "Aoe4Builds": {
     "searchLabel": "Chercher un build ou un auteur",
-    "searchPlaceholder": "Chercher un build ou un auteur…"
+    "searchPlaceholder": "Chercher un build ou un auteur…",
+    "author": "Auteur",
+    "allAuthors": "Tous"
   },
   "EsportPro": {
     "draftTitle": "Draft des civilisations",

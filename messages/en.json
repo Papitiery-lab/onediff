@@ -236,7 +236,12 @@
     "analysis": "Analysis",
     "noteApp": "Links open the Twitch or YouTube app when it is installed, right at the start of the game (within a few minutes on YouTube).",
     "noteNoTwitch": "YouTube replays open in the YouTube app when it is installed, at the start of the game (within a few minutes). For Twitch, the link goes to the channel's replays: the exact link to the second comes with the site's Twitch key.",
-    "sources": "Games: aoe4world. Replays: creators' YouTube feeds and the Twitch API."
+    "sources": "Games: aoe4world. Replays: creators' YouTube feeds and the Twitch API.",
+    "replay": "Replay",
+    "channel": "Channel",
+    "sort": "Sort by date",
+    "sortRecent": "Newest",
+    "sortOldest": "Oldest"
   },
   "Nav": {
     "sc2WatchDesc": "Live streams",
@@ -838,7 +843,10 @@
     "views": "{n} views",
     "none": "No new video in this language yet.",
     "youtubeDown": "YouTube isn't answering right now. Check back in a few minutes.",
-    "play": "Play the video"
+    "play": "Play the video",
+    "sort": "Sort by date",
+    "sortRecent": "Newest",
+    "sortOldest": "Oldest"
   },
   "AppManifest": {
     "description": "Level up in your games: match analysis, builds, encyclopedia and esports. No ads.",
@@ -1192,7 +1200,9 @@
   },
   "Aoe4Builds": {
     "searchLabel": "Search a build or an author",
-    "searchPlaceholder": "Search a build or an author…"
+    "searchPlaceholder": "Search a build or an author…",
+    "author": "Author",
+    "allAuthors": "All"
   },
   "EsportPro": {
     "draftTitle": "Civilization draft",

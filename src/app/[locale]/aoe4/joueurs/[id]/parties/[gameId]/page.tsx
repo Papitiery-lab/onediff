@@ -496,6 +496,12 @@ async function Analysis({
           </div>
           <ProInsights tips={proInsightsFor({ civ: player.civilization, opponents: opponentCivs, map: summary.mapName, focus: weakFocus }, lang, 4)} lang={lang} focused={weakFocus.length > 0} />
           {bench && <RankBenchmark data={bench} lang={lang} />}
+          <p className="text-sm text-muted-foreground">
+            {lang === "en" ? "Compare your game to a build, then to how the best players of your civilization open: " : "Compare ta partie à un build, puis à la façon dont les meilleurs joueurs de ta civilisation ouvrent : "}
+            <a href="#meilleurs" className="font-medium text-brand-text hover:underline">
+              {lang === "en" ? "see the best players" : "voir les meilleurs joueurs"}
+            </a>
+          </p>
           <div id="build-ref" className="scroll-mt-32">
             <BuildComparisonSection
               comparison={comparison}
@@ -508,6 +514,7 @@ async function Analysis({
               hrefFor={(pid, b) => `${href("builds", `&joueur=${pid}${b ? `&build=${encodeURIComponent(b)}` : ""}`)}#build-ref`}
             />
           </div>
+          <div id="meilleurs" className="scroll-mt-32 space-y-6">
           <ProBenchmarksView
             mine={playerMarks(player, summary.duration)}
             civ={player.civilization}
@@ -518,6 +525,7 @@ async function Analysis({
           <Suspense fallback={null}>
             <ProReferenceSection viewerId={id} player={player} duration={summary.duration} opponentCivs={opponentCivs} lang={lang} />
           </Suspense>
+          </div>
           <section className="space-y-3">
             <H2 id="builds">{lang === "en" ? "Build orders side by side" : "Build orders face à face"}</H2>
             <BuildsFaceToFace players={face} />

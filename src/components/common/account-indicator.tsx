@@ -7,6 +7,9 @@ import { currentAccount } from "@/core/account/current";
 import { hasDatabase } from "@/core/db";
 import { signOut } from "@/app/[locale]/compte/actions";
 import { DismissibleDetails } from "./dismissible-details";
+import { accountRows, type AccountRow } from "./accounts-summary";
+import { GameTile } from "./game-tile";
+import { RankBadge } from "@/games/aoe4/components/rank-badge";
 
 /** Signed-out header link. Also the fallback while the session cookie is read. */
 export function SignInLink() {
@@ -42,12 +45,14 @@ export async function AccountIndicator() {
   let accounts: { name: string; avatar?: string }[];
   let via: string | null = null;
   let display: string | null = null;
+  let rows: AccountRow[] = [];
   if (hasDatabase()) {
     const a = await currentAccount();
     if (!a) return <SignInLink />;
     accounts = a.mine.map((g) => ({ name: g.name, avatar: g.avatar ?? undefined }));
     via = { discord: "Discord", steam: "Steam", email: t("email") }[a.identities[0]?.provider ?? "steam"];
     display = a.user.name;
+    rows = await accountRows(a).catch(() => []);
   } else {
     const session = await readSession();
     accounts = [...session.steam.map((s) => ({ name: s.name, avatar: s.avatar })), ...session.manual.map((m) => ({ name: m.name }))];
@@ -74,12 +79,30 @@ export async function AccountIndicator() {
         {/* Signed in: a teal dot. */}
         <span aria-hidden className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 border-background bg-teal shadow-[0_0_8px_var(--teal)]" />
       </summary>
-      <div className="absolute right-0 z-40 mt-2 w-60 animate-in overflow-hidden rounded-xl border border-border bg-popover p-1 text-sm shadow-xl fade-in slide-in-from-top-1 duration-150">
+      <div className="absolute right-0 z-40 mt-2 w-72 animate-in overflow-hidden rounded-xl border border-border bg-popover p-1 text-sm shadow-xl fade-in slide-in-from-top-1 duration-150">
         <p className="border-b border-border px-3 pt-1 pb-2 text-xs text-muted-foreground">
           {via && <span className="block">{t("via", { provider: via })}</span>}
           {/* The accounts by name (Martin, 06/12), not a count. */}
           <span className="block truncate">{accounts.map((x) => x.name).join(" · ") || first.name}</span>
         </p>
+        {rows.length > 0 && (
+          <ul className="max-h-72 space-y-0.5 overflow-y-auto border-b border-border py-1">
+            {rows.map((r) => (
+              <li key={r.key}>
+                <Link href={r.href ?? "/compte"} className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 hover:bg-muted">
+                  <GameTile game={r.game} className="size-7 shrink-0 rounded-[7px]" />
+                  <span className="min-w-0 flex-1 truncate font-medium">{r.name}</span>
+                  {r.level ? (
+                    <span className="flex items-center gap-1.5">
+                      <RankBadge level={r.level} size={22} label={false} />
+                      <span className="font-mono text-xs font-semibold tabular-nums">{r.rating ?? ""}</span>
+                    </span>
+                  ) : null}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
         <Link href="/compte" className="block rounded-lg px-3 py-2 hover:bg-muted">
           {t("myAccounts")}
         </Link>

@@ -19,12 +19,15 @@ export const generateMetadata = () => seoPage("builds", "/aoe4/builds");
 
 const VISIBLE = 12;
 
-type Search = { civ?: string; style?: string };
+type Search = { civ?: string; style?: string; auteur?: string };
 
-function href(civ: CivCode | undefined, styles: StyleId[]) {
+const authorOf = (b: BuildOrder) => (b.creatorName ?? b.author ?? "").trim();
+
+function href(civ: CivCode | undefined, styles: StyleId[], author?: string) {
   const q = new URLSearchParams();
   if (civ) q.set("civ", civ);
   if (styles.length) q.set("style", styles.join(","));
+  if (author) q.set("auteur", author);
   const s = q.toString();
   return s ? `/aoe4/builds?${s}` : "/aoe4/builds";
 }
@@ -72,7 +75,12 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
   const civ = isCivCode(sp.civ) ? sp.civ : undefined;
   const styles = (sp.style ?? "").split(",").filter(isStyleId);
   const all = await listBuildsWide(civ);
-  const builds = styles.length ? all.filter((b) => styles.includes(buildStyle(b))) : all;
+  const authorCounts = new Map<string, number>();
+  for (const b of all) if (authorOf(b)) authorCounts.set(authorOf(b), (authorCounts.get(authorOf(b)) ?? 0) + 1);
+  const authors = [...authorCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 16);
+  const author = sp.auteur && authorCounts.has(sp.auteur) ? sp.auteur : undefined;
+  const byStyle = styles.length ? all.filter((b) => styles.includes(buildStyle(b))) : all;
+  const builds = author ? byStyle.filter((b) => authorOf(b) === author) : byStyle;
   const counts = new Map<StyleId, number>();
   for (const b of all) counts.set(buildStyle(b), (counts.get(buildStyle(b)) ?? 0) + 1);
   const civs = (Object.keys(CIVS) as CivCode[]).sort((a, b) => CIVS[a].label.localeCompare(CIVS[b].label, "fr"));
@@ -96,8 +104,8 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
       />
       <CivPicker
         label="Civilisation"
-        all={{ label: "Toutes", href: href(undefined, styles), active: !civ }}
-        choices={civs.map((c) => ({ key: c, slug: CIVS[c].slug, label: CIVS[c].label, href: href(c, styles), active: civ === c }))}
+        all={{ label: "Toutes", href: href(undefined, styles, author), active: !civ }}
+        choices={civs.map((c) => ({ key: c, slug: CIVS[c].slug, label: CIVS[c].label, href: href(c, styles, author), active: civ === c }))}
       />
 
       <nav aria-label="Style" className="flex flex-wrap gap-1.5">
@@ -107,7 +115,7 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
           return (
             <Link
               key={s.id}
-              href={href(civ, toggle(styles, s.id))}
+              href={href(civ, toggle(styles, s.id), author)}
               aria-pressed={on}
               className={cn(
                 "inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-sm transition-colors",
@@ -122,6 +130,30 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
           );
         })}
       </nav>
+
+      {authors.length > 1 && (
+        <nav aria-label={t("author")} className="flex flex-wrap items-center gap-1.5">
+          <span className="mr-1 text-sm text-muted-foreground">{t("author")}</span>
+          <Link
+            href={href(civ, styles)}
+            aria-current={!author ? "page" : undefined}
+            className={cn("inline-flex h-8 items-center rounded-lg border px-3 text-sm transition-colors", !author ? "border-info bg-info/10" : "border-border text-muted-foreground hover:text-foreground")}
+          >
+            {t("allAuthors")}
+          </Link>
+          {authors.map(([name, n]) => (
+            <Link
+              key={name}
+              href={href(civ, styles, name)}
+              aria-current={author === name ? "page" : undefined}
+              className={cn("inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-sm transition-colors", author === name ? "border-info bg-info/10" : "border-border text-muted-foreground hover:text-foreground")}
+            >
+              {name}
+              <span className="text-xs tabular-nums text-muted-foreground">{n}</span>
+            </Link>
+          ))}
+        </nav>
+      )}
 
       {builds.length === 0 ? (
         <p className="text-muted-foreground">
