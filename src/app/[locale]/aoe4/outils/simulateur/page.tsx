@@ -1,7 +1,7 @@
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
-import { AGE_NAMES } from "@/games/aoe4/data/catalog";
+import { ageName } from "@/games/aoe4/data/catalog";
 import { DATA_CIVS } from "@/games/aoe4/data/civs";
 import { equalCost, simulate, type FightResult, type Hit } from "@/games/aoe4/tools/combat";
 import { closestUnit, getToolUnits, unitsFor, type ToolUnit } from "@/games/aoe4/tools/units";
@@ -64,7 +64,7 @@ function SideForm({ s, side, title, accent }: { s: "a" | "b"; side: SideIn; titl
         <AutoSubmitSelect name={`a${s}`} defaultValue={side.age} className={field}>
           {[1, 2, 3, 4].map((a) => (
             <option key={a} value={a}>
-              {AGE_NAMES[a]}
+              {ageName(a, lang)}
             </option>
           ))}
         </AutoSubmitSelect>

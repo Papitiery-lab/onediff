@@ -6,10 +6,11 @@ import { Search, X } from "lucide-react";
 import type { TechTree, TreeItem } from "@/games/aoe4/tools/tech-tree";
 import { cn } from "@/lib/utils";
 import { LocalCombobox, type ComboOption } from "@/components/common/local-combobox";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { ageName } from "@/games/aoe4/data/ages";
+import type { Lang } from "@/i18n/format";
 
 const AGES = ["I", "II", "III", "IV"];
-const AGE_NAMES = ["Âge sombre", "Âge féodal", "Âge des châteaux", "Âge impérial"];
 const RES = [
   { key: "food", label: "nourriture", cls: "text-res-food" },
   { key: "wood", label: "bois", cls: "text-res-wood" },
@@ -45,6 +46,7 @@ function Tile({ item, state, delay, onShow }: { item: TreeItem; state: "normal" 
 
 function Details({ item }: { item: TreeItem | null }) {
   const tx = useTranslations("Aoe4TechTree");
+  const lang = useLocale() as Lang;
   if (!item) return <p className="text-sm text-muted-foreground">{tx("hoverAnIconToSee")}</p>;
   const c = item.costs;
   return (
@@ -70,7 +72,7 @@ function Details({ item }: { item: TreeItem | null }) {
           ) : (
             <span className="text-muted-foreground">{tx("free")}</span>
           )}
-          <span className="text-muted-foreground">{AGE_NAMES[item.age - 1]}</span>
+          <span className="text-muted-foreground">{ageName(item.age, lang)}</span>
         </p>
       </div>
     </div>
@@ -79,6 +81,7 @@ function Details({ item }: { item: TreeItem | null }) {
 
 export function TechTreeView({ tree }: { tree: TechTree }) {
   const t = useTranslations("Aoe4TechTree");
+  const lang = useLocale() as Lang;
   const [query, setQuery] = useState("");
   const [onlyUnique, setOnlyUnique] = useState(false);
   const [shown, setShown] = useState<TreeItem | null>(null);
@@ -183,7 +186,7 @@ export function TechTreeView({ tree }: { tree: TechTree }) {
               <tr key={roman} className="group/age">
                 <th scope="row" className="sticky left-0 z-20 border-b border-border bg-background pr-3 text-left align-top">
                   <span className="block pt-3 text-2xl font-semibold tabular-nums">{roman}</span>
-                  <span className="block w-14 text-[10px] leading-tight font-normal text-muted-foreground">{AGE_NAMES[a]}</span>
+                  <span className="block w-14 text-[10px] leading-tight font-normal text-muted-foreground">{ageName(a + 1, lang)}</span>
                 </th>
                 {columns.map((c) => (
                   <td key={c.key} className={cn("border-b border-border px-2 py-3 align-top", a % 2 === 1 && "bg-muted/25")}>

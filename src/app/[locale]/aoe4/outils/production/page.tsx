@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { cacheLife } from "next/cache";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
-import { AGE_NAMES } from "@/games/aoe4/data/catalog";
+import { ageName } from "@/games/aoe4/data/catalog";
 import { DATA_CIVS } from "@/games/aoe4/data/civs";
 import {
   DISTANCES,
@@ -137,7 +137,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
           <AutoSubmitSelect name="age" defaultValue={age} className={field}>
             {[1, 2, 3, 4].map((a) => (
               <option key={a} value={a}>
-                {AGE_NAMES[a]}
+                {ageName(a, lang)}
               </option>
             ))}
           </AutoSubmitSelect>
@@ -178,7 +178,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
               >
                 <input type="checkbox" name="eco" value={key} defaultChecked={picked.has(key)} className="accent-brand" />
                 {t.name}
-                <span className="text-xs text-muted-foreground">{AGE_NAMES[t.age].replace("Âge ", "")}</span>
+                <span className="text-xs text-muted-foreground">{ageName(t.age, lang).replace(/^Âge | Age$/g, "")}</span>
               </label>
             );
           })}

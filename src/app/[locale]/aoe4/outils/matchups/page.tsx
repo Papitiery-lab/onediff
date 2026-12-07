@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
-import { civLabel } from "@/games/aoe4/aoe4world/labels";
+import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { levelFilter } from "@/games/aoe4/aoe4world/stats";
 import { LevelFilter } from "@/games/aoe4/components/level-filter";
 import { getMatchupStats, matchupsOf, matrix, MIN_MATCHUP_GAMES, type MatchupStat } from "@/games/aoe4/tools/matchups";
@@ -187,6 +187,7 @@ function Table({ data, base }: { data: MatchupStat[]; base: Record<string, strin
 async function Matchups({ searchParams }: { searchParams: Promise<Search> }) {
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("Aoe4MatchupsTool");
+  const tc = await getTranslations("Aoe4Civs");
   const sp = await searchParams;
   const mode = MODES.some((m) => m.id === sp.mode) ? sp.mode! : "rm_solo";
   const level = levelFilter(mode, sp);
@@ -201,9 +202,9 @@ async function Matchups({ searchParams }: { searchParams: Promise<Search> }) {
         <FilterLinks
           label={t("mode")}
           current={mode}
-          items={MODES.map((m) => ({ value: m.id, label: m.label, href: withParams(PATH, {}, { mode: m.id === "rm_solo" ? undefined : m.id, civ, rang: !m.id.startsWith("qm_") && level.ranks ? level.value : undefined }) }))}
+          items={MODES.map((m) => ({ value: m.id, label: modeLabel(m.id, lang), href: withParams(PATH, {}, { mode: m.id === "rm_solo" ? undefined : m.id, civ, rang: !m.id.startsWith("qm_") && level.ranks ? level.value : undefined }) }))}
         />
-        <LevelFilter filter={level} path={PATH} base={base} lang="fr" labels={{ rank: "Rang", allRanks: "Tous les rangs", elo: "Elo", allElo: "Tous les Elo" }} />
+        <LevelFilter filter={level} path={PATH} base={base} lang={lang} plus={(r) => tc("plus", { rank: r })} labels={{ rank: tc("rank"), allRanks: tc("allRanksPlus"), elo: tc("elo"), allElo: tc("allElo") }} />
       </div>
       <p className="text-sm text-muted-foreground">
         {Math.round(games).toLocaleString(intlLocale(lang))} {t("gamesAnalyzedByAoe4worldPatch")}{" "}{stats.patch.split(",").pop()}.

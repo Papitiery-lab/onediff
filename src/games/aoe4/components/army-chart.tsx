@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import type { ArmyPoint } from "@/games/aoe4/analysis/matchup";
+import type { Lang } from "@/i18n/format";
+import { intlLocale } from "@/i18n/format";
+import { useLocale } from "next-intl";
 
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
 
@@ -38,6 +41,7 @@ export function ArmyChart({
   label?: string;
   note?: string;
 }) {
+  const lang = useLocale() as Lang;
   const [hover, setHover] = useState<number | null>(null);
   if (points.length < 2) return null;
   const end = points.at(-1)!.at;
@@ -84,7 +88,7 @@ export function ArmyChart({
             <g key={v}>
               <line x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} className="stroke-border" strokeWidth={1} />
               <text x={PAD.l - 6} y={y(v) + 3} textAnchor="end" className="fill-muted-foreground text-[10px]">
-                {v.toLocaleString("fr-FR")}
+                {v.toLocaleString(intlLocale(lang))}
               </text>
             </g>
           ))}
@@ -119,11 +123,11 @@ export function ArmyChart({
             <p className="text-muted-foreground">{clock(h.at)}</p>
             <p className="flex items-center gap-1.5">
               <span className={`inline-block h-0.5 w-3 ${MINE_FILL}`} />
-              <strong className="tabular-nums">{h.mine.toLocaleString("fr-FR")}</strong> {names.mine}
+              <strong className="tabular-nums">{h.mine.toLocaleString(intlLocale(lang))}</strong> {names.mine}
             </p>
             <p className="flex items-center gap-1.5">
               <span className={`inline-block h-0.5 w-3 ${THEIRS_FILL}`} />
-              <strong className="tabular-nums">{h.theirs.toLocaleString("fr-FR")}</strong> {names.theirs}
+              <strong className="tabular-nums">{h.theirs.toLocaleString(intlLocale(lang))}</strong> {names.theirs}
             </p>
           </div>
         )}

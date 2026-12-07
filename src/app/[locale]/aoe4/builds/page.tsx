@@ -13,7 +13,7 @@ import { SourceCredit } from "@/games/aoe4/components/rich-text";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { LocalCombobox } from "@/components/common/local-combobox";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { useTranslations, useLocale } from "next-intl";
 import type { Lang } from "@/i18n/format";
 import { intlLocale } from "@/i18n/format";
@@ -76,6 +76,7 @@ function BuildRow({ b }: { b: BuildOrder }) {
 }
 
 async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
+  const lang = (await getLocale()) as Lang;
   const tr = await getTranslations("Aoe4BuildsPage");
   const sp = await searchParams;
   const civ = isCivCode(sp.civ) ? sp.civ : undefined;
@@ -102,7 +103,7 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
           value: b.id,
           label: b.title.replace(/\s+/g, " ").trim(),
           aliases: b.author ? [b.author] : [],
-          detail: [civCodeLabel(b.civ), b.author].filter(Boolean).join(" · "),
+          detail: [civCodeLabel(b.civ, lang), b.author].filter(Boolean).join(" · "),
           href: `/aoe4/builds/${b.id}`,
         }))}
         className="max-w-xl"
@@ -163,7 +164,7 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
 
       {builds.length === 0 ? (
         <p className="text-muted-foreground">
-          {tr("noBuild")}{" "}{styles.length ? "de ce style " : ""}{tr("for")}{" "}{civCodeLabel(civ)} {tr("yet")}</p>
+          {tr("noBuild")}{" "}{styles.length ? "de ce style " : ""}{tr("for")}{" "}{civCodeLabel(civ, lang)} {tr("yet")}</p>
       ) : (
         <Card className="shadow-stack mr-2.5 mb-2.5">
           <CardContent className="divide-y divide-border">

@@ -1,3 +1,5 @@
+import { civLabel } from "../aoe4world/labels";
+
 // aoe4guides uses 3-letter civilization codes; aoe4world uses slugs.
 
 export const CIVS = {
@@ -31,7 +33,8 @@ export const CIVS = {
 export type CivCode = keyof typeof CIVS;
 
 export const isCivCode = (v: unknown): v is CivCode => typeof v === "string" && v in CIVS;
-export const civCodeLabel = (code?: string) => (isCivCode(code) ? CIVS[code].label : (code ?? "Toutes"));
+export const civCodeLabel = (code?: string, lang: "fr" | "en" = "fr") =>
+  isCivCode(code) ? (civLabel(CIVS[code].slug, lang)) : (code ?? (lang === "en" ? "All" : "Toutes"));
 export const civCodeFromSlug = (slug: string): CivCode | undefined =>
   (Object.keys(CIVS) as CivCode[]).find((c) => CIVS[c].slug === slug);
 

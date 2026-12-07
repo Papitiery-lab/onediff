@@ -1,3 +1,4 @@
+import type { Lang } from "@/i18n/format";
 import { Link } from "@/i18n/navigation";
 import { seoMetadata } from "@/core/site/seo";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -5,6 +6,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ExternalLink } from "lucide-react";
 import { buildUrl, getBuild, type Aoe4GuidesError } from "@/games/aoe4/aoe4guides/client";
+import { ageName } from "@/games/aoe4/data/catalog";
 import { AGES, civCodeLabel, mapLabel } from "@/games/aoe4/aoe4guides/civs";
 import { buildStyle, styleOf } from "@/games/aoe4/aoe4guides/styles";
 import { CivFlag } from "@/games/aoe4/components/civ-flag";
@@ -16,8 +18,12 @@ import { YouTubeEmbed } from "@/games/aoe4/components/youtube-embed";
 import { watchUrl, youtubeId } from "@/games/aoe4/youtube/feed";
 import { useTranslations } from "next-intl";
 
-function sectionTitle(s: BuildSection) {
+function sectionTitle(s: BuildSection, lang: Lang) {
   const age = s.age ?? 0;
+  if (lang === "en") {
+    if (s.type === "ageUp") return ageName(age + 1, "en") ? `Advancing to the ${ageName(age + 1, "en")}` : "Age up";
+    return ageName(age, "en") || "Steps";
+  }
   if (s.type === "ageUp") return AGES[age + 1] ? `Passage à l'${AGES[age + 1].replace(/^Âge /, "âge ")}` : "Passage d'âge";
   return AGES[age] || "Étapes";
 }
@@ -95,6 +101,7 @@ function StepsTable({ steps, pills }: { steps: BuildStepDetail[]; pills: (typeof
 }
 
 async function Build({ params }: { params: Promise<{ id: string }> }) {
+  const lang = (await getLocale()) as Lang;
   const tr = await getTranslations("Aoe4BuildPage");
   const { id } = await params;
   let b;
@@ -121,13 +128,13 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
     <article className="space-y-8">
       <header className="space-y-3">
         <Link href={`/aoe4/builds?civ=${b.civ ?? ""}`} className="text-sm text-muted-foreground hover:text-foreground">
-          {tr("builds")}{" "}{civCodeLabel(b.civ)}
+          {tr("builds")}{" "}{civCodeLabel(b.civ, lang)}
         </Link>
         <h1 className="h1-sm">{b.title}</h1>
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
           <CivFlag code={b.civ} />
           <span aria-hidden className={`inline-block size-3 ${styleOf(buildStyle(b)).swatch}`} />
-          {[civCodeLabel(b.civ), styleOf(buildStyle(b)).label, mapLabel(b.map), b.season?.replace(/^Season/i, "Saison"), b.author && `par ${b.author}`]
+          {[civCodeLabel(b.civ, lang), styleOf(buildStyle(b)).label, mapLabel(b.map), b.season?.replace(/^Season/i, "Saison"), b.author && `par ${b.author}`]
             .filter(Boolean)
             .join(" · ")}
         </p>
@@ -176,7 +183,7 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
 
       {b.steps.filter((s) => s.steps.length > 0 || s.gameplan).map((s, i) => (
         <section key={i} className="space-y-2">
-          <h2 className="text-lg font-semibold">{sectionTitle(s)}</h2>
+          <h2 className="text-lg font-semibold">{sectionTitle(s, lang)}</h2>
           {s.gameplan && (
             <p className="text-sm text-muted-foreground">
               <RichText html={s.gameplan} />
@@ -196,11 +203,12 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
 }
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/aoe4/builds/[id]">) {
+  const lang = (await getLocale()) as Lang;
   const { id } = await params;
   const [locale, t, b] = await Promise.all([getLocale(), getTranslations("Seo"), getBuild(id).catch(() => null)]);
   const path = `/aoe4/builds/${id}`;
   if (!b) return seoMetadata({ path, locale, title: t("builds.title"), description: t("builds.description"), noindex: true });
-  const values = { title: b.title, civ: civCodeLabel(b.civ) };
+  const values = { title: b.title, civ: civCodeLabel(b.civ, lang) };
   return seoMetadata({ path, locale, title: t("build.title", values), description: t("build.description", values) });
 }
 
