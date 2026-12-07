@@ -30,6 +30,7 @@ export const NOTES: ReleaseNote[] = [
         title: b("Version anglaise", "English version"),
         items: [
           b("Encyclopédie, builds, progression, outils, tournois, analyse de partie et fiches joueurs AoE IV, plus patchs et joueurs LoL : tout est maintenant disponible en anglais.", "Encyclopedia, builds, progression, tools, tournaments, game analysis and player pages for AoE IV, plus LoL patches and players: everything is now available in English."),
+          b("Les descriptions des unités, bâtiments et civilisations, les textes de l'analyse de partie, du coach et des badges, les données de patch LoL et les noms d'unités des outils existent aussi en anglais.", "Unit, building and civilization descriptions, game analysis, coach and badge texts, LoL patch data and tool unit names are now in English too."),
         ],
       },
       {

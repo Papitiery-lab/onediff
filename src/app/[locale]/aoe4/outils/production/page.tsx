@@ -151,7 +151,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
           <select name="nourriture" defaultValue={food} className={field}>
             {FOOD_SOURCES.map((f) => (
               <option key={f.id} value={f.id}>
-                {f.label}
+                {lang === "en" ? f.labelEn : f.label}
               </option>
             ))}
           </select>
@@ -161,7 +161,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
           <select name="depot" defaultValue={distance} className={field}>
             {DISTANCES.map((d) => (
               <option key={d.id} value={d.id}>
-                {d.label}
+                {lang === "en" ? d.labelEn : d.label}
               </option>
             ))}
           </select>

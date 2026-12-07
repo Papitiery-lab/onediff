@@ -199,7 +199,7 @@ function Upgrades({ techs, civ, unitCivs, buildingNames }: { techs: TechInfo[]; 
                         <span className="font-medium">{tech.fr}</span>
                         <span className="font-pixel text-[10px] text-muted-foreground">{t("age")}{" "}{ROMAN[age]}</span>
                       </span>
-                      {tech.descriptionFr && <span className="line-clamp-2 block text-xs text-muted-foreground">{tech.descriptionFr}</span>}
+                      {(lang === "en" ? tech.description : tech.descriptionFr) && <span className="line-clamp-2 block text-xs text-muted-foreground">{lang === "en" ? tech.description : tech.descriptionFr}</span>}
                       <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
                         <CostLine costs={costs} />
                         {!civ && civs.length < unitCivs.length && <CivMarks civs={civs} max={3} />}
@@ -231,12 +231,13 @@ export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: stri
   const ages = [...new Set(versions.map((v) => v.age))].sort();
   const age = ages.includes(Number(ageParam)) ? Number(ageParam) : ages[0];
   const v = pickVersion(versions, age, civ) ?? el.versions[0];
-  const unitNames = new Map(units.map((u) => [u.id, u.fr]));
-  const buildingNames = new Map(buildings.map((b) => [b.id, b.fr]));
+  const unitNames = new Map(units.map((u) => [u.id, lang === "en" ? u.en : u.fr]));
+  const buildingNames = new Map(buildings.map((b) => [b.id, lang === "en" ? b.en : b.fr]));
   const title = unitNames.get(id) ?? el.name;
-  const versionName = fr?.units[v.id]?.name ?? v.name;
-  const description = fr?.units[id]?.description ?? el.description;
-  const category = units.find((u) => u.id === id)?.category;
+  const versionName = lang === "en" ? v.name : (fr?.units[v.id]?.name ?? v.name);
+  const description = lang === "en" ? el.description : (fr?.units[id]?.description ?? el.description);
+  const cat = units.find((u) => u.id === id);
+  const category = lang === "en" ? cat?.categoryEn : cat?.category;
   const producedBy = [...new Set(versions.flatMap((x) => x.producedBy ?? []))];
   const upgrades = techs.items.filter((t) => techApplies(t, id, v.classes));
   const fights = FIGHTERS.has(units.find((u) => u.id === id)?.group ?? "")

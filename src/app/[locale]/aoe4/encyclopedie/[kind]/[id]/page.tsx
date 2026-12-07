@@ -133,7 +133,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
   if (!isKind(kind)) notFound();
   if (kind === "unites") {
     const sp = (await searchParams) as { civ?: string; age?: string };
-    const [sheet, e] = await Promise.all([UnitSheet({ id, civ: sp.civ, age: sp.age }), getEntry(kind, id)]);
+    const [sheet, e] = await Promise.all([UnitSheet({ id, civ: sp.civ, age: sp.age }), getEntry(kind, id, lang)]);
     if (!sheet || !e) notFound();
     return (
       <div className="space-y-6">
@@ -143,7 +143,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
       </div>
     );
   }
-  const e = await getEntry(kind, id);
+  const e = await getEntry(kind, id, lang);
   if (!e) notFound();
   const english = e.englishName ?? e.name;
   const wiki = await getFandomPage(english);

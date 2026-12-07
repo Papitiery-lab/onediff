@@ -1,5 +1,6 @@
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import GUIDE from "./civ-guide.json";
+import GUIDE_EN from "./civ-guide-en.json";
 
 /**
  * Civilization guide: official French texts of the game (description, civilization bonuses and
@@ -16,6 +17,15 @@ export type CivGuide = {
 };
 
 export const CIV_GUIDE = GUIDE as Record<string, CivGuide>;
+
+type CivTexts = Pick<CivGuide, "description" | "bonuses" | "features" | "keywords">;
+
+/** The guide in the requested language: English texts come from data.aoe4world, keywords stay 1DIFF's. */
+export function civGuide(slug: string, lang: "fr" | "en" = "fr"): CivGuide {
+  const g = CIV_GUIDE[slug];
+  const en = (GUIDE_EN as Record<string, CivTexts>)[slug];
+  return lang === "en" && en ? { ...g, ...en } : g;
+}
 
 export const isCivSlug = (s: string): boolean => s in CIV_GUIDE;
 
