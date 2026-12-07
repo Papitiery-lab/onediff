@@ -9,7 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Bracket, GroupCard } from "@/esport/components/bracket";
 import { dateRange, dayKey, isLive, matchDate, place, requestTime, roundLabel, stageLabel, tournamentHref, usd } from "@/esport/components/format";
 import { LiveBadge, LpCivFlag, MatchCard, PlayerName, streamUrl, vodUrl } from "@/esport/components/match";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, getLocale } from "next-intl/server";
 import { VoteSlot } from "@/esport/components/vote-slot";
 import { PredictionBlock } from "@/esport/components/prediction-block";
 import { civDraft, civDrafts } from "@/esport/aoe2cm/client";
@@ -19,6 +19,9 @@ import { aoe4Tournament } from "@/esport/liquipedia/client";
 import { LP_CIVS, type Match, type TournamentPage } from "@/esport/liquipedia/tournament";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { cn } from "@/lib/utils";
+import { useTranslations, useLocale } from "next-intl";
+import type { Lang } from "@/i18n/format";
+import { intlLocale } from "@/i18n/format";
 
 type Params = { page: string[] };
 type Search = { vue?: string; match?: string; tri?: string };
@@ -60,6 +63,7 @@ function Section({ title, children, className }: { title: string; children: Reac
 }
 
 function Overview({ t, now }: { t: TournamentPage; now: number }) {
+  const tx = useTranslations("Aoe4Tournament");
   const matches = allMatches(t);
   const upcoming = matches
     .filter((m) => !m.winner && m.opponents[0] && m.opponents[1] && m.date && Date.parse(m.date) + 5 * 3600 * 1000 > now)
@@ -82,7 +86,7 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
       <div className="min-w-0 space-y-8">
         {lastPlayed(t, 3).length > 0 && (
-          <Section title="Derniers matchs joués">
+          <Section title={tx("latestMatchesPlayed")}>
             <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {lastPlayed(t, 3).map((m) => (
                 <li key={m.key}>
@@ -93,7 +97,7 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
           </Section>
         )}
         {upcoming.length > 0 && (
-          <Section title="Prochains matchs">
+          <Section title={tx("upcomingMatches")}>
             <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {upcoming.map((m, i) => (
                 <li key={m.key}>
@@ -117,7 +121,7 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
         )}
 
         {t.prizes.length > 0 && (
-          <Section title="Cagnotte">
+          <Section title={tx("prizePool")}>
             <Card size="sm">
               <CardContent className="divide-y divide-border">
                 {t.prizes.map((p) => (
@@ -132,7 +136,7 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
                           </span>
                         ))
                       ) : (
-                        <span className="text-muted-foreground">À jouer</span>
+                        <span className="text-muted-foreground">{tx("toPlay")}</span>
                       )}
                     </span>
                     <span className="shrink-0 tabular-nums">{usd(p.usd)}</span>
@@ -145,7 +149,7 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
       </div>
 
       <aside className="space-y-8">
-        <Section title="Infos">
+        <Section title={tx("info")}>
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
             {info.map(([k, v]) => (
               <div key={k} className="contents">
@@ -156,7 +160,7 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
           </dl>
         </Section>
         {t.maps.length > 0 && (
-          <Section title="Cartes">
+          <Section title={tx("maps")}>
             <ul className="flex flex-wrap gap-1.5">
               {t.maps.map((m) => (
                 <li key={m} className="rounded-md border border-foreground/20 px-2 py-1 text-xs">
@@ -167,7 +171,7 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
           </Section>
         )}
         {t.broadcasts.length > 0 && (
-          <Section title="Diffusion">
+          <Section title={tx("broadcast")}>
             <ul className="space-y-2 text-sm">
               {t.broadcasts.map((b, i) => (
                 <li key={i}>
@@ -179,7 +183,7 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
           </Section>
         )}
         {t.links.length > 0 && (
-          <Section title="Liens">
+          <Section title={tx("links")}>
             <ul className="space-y-1 text-sm">
               {t.links.map((l) => (
                 <li key={l.url}>
@@ -201,12 +205,13 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
 const matchHrefOf = (t: TournamentPage) => (m: Match) => `${tournamentHref(t.page)}?match=${encodeURIComponent(m.key)}`;
 
 function Matches({ t, now }: { t: TournamentPage; now: number }) {
+  const tx = useTranslations("Aoe4Tournament");
   const href = matchHrefOf(t);
-  if (!t.stages.length) return <p className="text-muted-foreground">Les matchs ne sont pas encore annoncés.</p>;
+  if (!t.stages.length) return <p className="text-muted-foreground">{tx("matchesHaveNotBeenAnnounced")}</p>;
   return (
     <div className="space-y-10">
       {lastPlayed(t, 4).length > 0 && (
-        <Section title="Derniers matchs joués">
+        <Section title={tx("latestMatchesPlayed")}>
           <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {lastPlayed(t, 4).map((m) => (
               <li key={m.key}>
@@ -268,18 +273,20 @@ async function MatchLinks({ m }: { m: Match }) {
 }
 
 async function Games({ t }: { t: TournamentPage }) {
+  const lang = (await getLocale()) as Lang;
+  const tx = await getTranslations("Aoe4Tournament");
   const tr = await getTranslations("EsportPro");
   const href = matchHrefOf(t);
   const ms = allMatches(t)
     .filter((m) => m.games.some((g) => g.winner))
     .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
-  if (!ms.length) return <p className="text-muted-foreground">Aucune partie jouée pour l&apos;instant.</p>;
+  if (!ms.length) return <p className="text-muted-foreground">{tx("noGamePlayedYet")}</p>;
   const days = new Map<string, Match[]>();
   for (const m of ms) days.set(dayKey(m.date), [...(days.get(dayKey(m.date)) ?? []), m]);
   return (
     <div className="space-y-8">
       {[...days].map(([day, list]) => (
-        <Section key={day} title={day ? new Date(`${day}T12:00:00Z`).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) : "Sans date"}>
+        <Section key={day} title={day ? new Date(`${day}T12:00:00Z`).toLocaleDateString(intlLocale(lang), { weekday: "long", day: "numeric", month: "long" }) : "Sans date"}>
           <ul className="grid gap-3 lg:grid-cols-2">
             {list.map((m) => (
               <li key={m.key}>
@@ -310,7 +317,7 @@ async function Games({ t }: { t: TournamentPage }) {
                             <span className={cn("flex items-center gap-1", g.winner !== 1 && "opacity-40")}>
                               <LpCivFlag code={g.civs[0]} />
                             </span>
-                            <span className="text-xs text-muted-foreground">contre</span>
+                            <span className="text-xs text-muted-foreground">{tx("vs")}</span>
                             <span className={cn("flex items-center gap-1", g.winner !== 2 && "opacity-40")}>
                               <LpCivFlag code={g.civs[1]} />
                             </span>
@@ -336,6 +343,7 @@ async function Games({ t }: { t: TournamentPage }) {
 
 /** Flags of a list of civilizations (aoe4world slugs), with their names for screen readers and on hover. */
 function CivList({ slugs, tone }: { slugs: string[]; tone?: "ban" }) {
+  const lang = useLocale() as Lang;
   if (!slugs.length) return <span className="text-xs text-muted-foreground">–</span>;
   const code = (slug: string) => Object.keys(LP_CIVS).find((k) => LP_CIVS[k] === slug) ?? null;
   return (
@@ -343,7 +351,7 @@ function CivList({ slugs, tone }: { slugs: string[]; tone?: "ban" }) {
       {slugs.map((c) => (
         <li key={c} className={cn("inline-flex items-center gap-1.5 rounded-md border px-1.5 py-0.5 text-xs", tone === "ban" ? "border-danger/40 text-muted-foreground line-through decoration-danger/70" : "border-foreground/20")}>
           <LpCivFlag code={code(c)} className={cn("h-3", tone === "ban" && "opacity-50 grayscale")} />
-          {civLabel(c)}
+          {civLabel(c, lang)}
         </li>
       ))}
     </ul>
@@ -352,6 +360,8 @@ function CivList({ slugs, tone }: { slugs: string[]; tone?: "ban" }) {
 
 /** One match: each game with its map and both civilizations, then the drafts (bans and picks) from aoe2cm. */
 async function MatchDetail({ t, m, now }: { t: TournamentPage; m: Match; now: number }) {
+  const lang = (await getLocale()) as Lang;
+  const tx = await getTranslations("Aoe4Tournament");
   const tr = await getTranslations("EsportPro");
   const results = await Promise.all(m.civDrafts.map((id) => civDraft(id)));
   const drafts = results.filter((d): d is Draft => d !== null && d !== "gone");
@@ -402,7 +412,7 @@ async function MatchDetail({ t, m, now }: { t: TournamentPage; m: Match; now: nu
                         <span key={side} className={cn("flex min-w-0 items-center gap-2", side === 0 && "justify-end text-right", g.winner && !won && "opacity-50")}>
                           {side === 1 && <LpCivFlag code={g.civs[side]} />}
                           <span className="min-w-0">
-                            <span className={cn("block truncate", won && "font-semibold")}>{slug ? civLabel(slug) : "?"}</span>
+                            <span className={cn("block truncate", won && "font-semibold")}>{slug ? civLabel(slug, lang) : "?"}</span>
                             <span className="block truncate text-xs text-muted-foreground">
                               {name(side)}
                               {won && <span className="ml-1 text-success">· {tr("won")}</span>}
@@ -415,7 +425,7 @@ async function MatchDetail({ t, m, now }: { t: TournamentPage; m: Match; now: nu
                         cell
                       ) : (
                         <span key="pair" className="contents">
-                          <span className="text-xs text-muted-foreground">vs</span>
+                          <span className="text-xs text-muted-foreground">{tx("vs2")}</span>
                           {cell}
                         </span>
                       );
@@ -470,10 +480,12 @@ const SORTS = ["played", "wins", "picked", "banned"] as const;
 type Sort = (typeof SORTS)[number];
 
 async function Stats({ t, sort, base }: { t: TournamentPage; sort: Sort; base: string }) {
+  const lang = (await getLocale()) as Lang;
+  const tx = await getTranslations("Aoe4Tournament");
   const tr = await getTranslations("EsportPro");
   const played = allMatches(t).filter((m) => m.games.some((g) => g.winner));
   const games = played.flatMap((m) => m.games.filter((g) => g.winner));
-  if (!games.length) return <p className="text-muted-foreground">Les statistiques arrivent avec les premières parties.</p>;
+  if (!games.length) return <p className="text-muted-foreground">{tx("statsArriveWithTheFirst")}</p>;
   const { drafts, missing, skipped } = await civDrafts(played.flatMap((m) => m.civDrafts));
   const drafted = draftStats(drafts);
   const civs = new Map<string, { picks: number; wins: number }>();
@@ -524,7 +536,7 @@ async function Stats({ t, sort, base }: { t: TournamentPage; sort: Sort; base: s
           <table className="w-full min-w-[30rem] text-sm">
             <thead className="text-left text-xs text-muted-foreground">
               <tr>
-                <th className="py-1 font-normal">Civilisation</th>
+                <th className="py-1 font-normal">{tx("civilization")}</th>
                 <th className="w-1/4 py-1 font-normal">{sortHead("played", tr("played"))}</th>
                 <th className="py-1 text-right font-normal">{sortHead("wins", tr("winRate"))}</th>
                 {hasDrafts && (
@@ -543,7 +555,7 @@ async function Stats({ t, sort, base }: { t: TournamentPage; sort: Sort; base: s
                     <td className="py-1.5">
                       <span className="flex items-center gap-2">
                         <LpCivFlag code={code(slug)} />
-                        {civLabel(slug)}
+                        {civLabel(slug, lang)}
                       </span>
                     </td>
                     <td className="py-1.5">
@@ -593,7 +605,7 @@ async function Stats({ t, sort, base }: { t: TournamentPage; sort: Sort; base: s
               {mostBanned.map(([slug, d]) => (
                 <li key={slug} className="flex items-center gap-2 py-1.5">
                   <LpCivFlag code={code(slug)} />
-                  <span className="min-w-0 flex-1 truncate">{civLabel(slug)}</span>
+                  <span className="min-w-0 flex-1 truncate">{civLabel(slug, lang)}</span>
                   <span className="tabular-nums text-muted-foreground">
                     {d.banned}/{drafts.length}
                   </span>
@@ -602,7 +614,7 @@ async function Stats({ t, sort, base }: { t: TournamentPage; sort: Sort; base: s
             </ul>
           </Section>
         )}
-        <Section title="Cartes jouées">
+        <Section title={tx("mapsPlayed")}>
           <ul className="divide-y divide-foreground/10 text-sm">
             {mapRows.map(([m, n]) => (
               <li key={m} className="flex justify-between py-1.5">
@@ -618,6 +630,7 @@ async function Stats({ t, sort, base }: { t: TournamentPage; sort: Sort; base: s
 }
 
 async function Tournament({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<Search> }) {
+  const tx = await getTranslations("Aoe4Tournament");
   const [{ page: segments }, sp] = await Promise.all([params, searchParams]);
   const page = pageOf(segments);
   const t = await aoe4Tournament(page);
@@ -625,10 +638,9 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
   if (!t)
     return (
       <p className="text-muted-foreground">
-        Liquipedia ne répond pas pour l&apos;instant. Réessaie dans quelques minutes, ou ouvre{" "}
+        {tx("liquipediaIsnTAnsweringRight")}{" "}
         <a className="underline underline-offset-2" href={`https://liquipedia.net/ageofempires/${page}`}>
-          la page du tournoi sur Liquipedia
-        </a>
+          {tx("theTournamentPageOnLiquipedia")}</a>
         .
       </p>
     );
@@ -644,10 +656,9 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
     <article className="space-y-6">
       <header className="space-y-3">
         <Link href="/aoe4/esport" className="text-sm text-muted-foreground hover:text-foreground">
-          ← E-sport
-        </Link>
+          {tx("esports")}</Link>
         <div className="flex flex-wrap items-center gap-3">
-          {t.tier && <span className="rounded-md border border-mustard bg-mustard/15 px-2 py-1 font-pixel text-xs">Tier {t.tier.replace("-Tier", "")}</span>}
+          {t.tier && <span className="rounded-md border border-mustard bg-mustard/15 px-2 py-1 font-pixel text-xs">{tx("tier")}{" "}{t.tier.replace("-Tier", "")}</span>}
           <h1 className="h1-sm">{t.name}</h1>
           {live && <LiveBadge />}
         </div>
@@ -656,14 +667,12 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
         </p>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-mustard/40 bg-mustard/10 px-3 py-2 text-sm">
           <span>
-            <strong>Pronostics :</strong> choisis le vainqueur directement sous chaque match à venir et mise des 1Coins avant le début. Les matchs s&apos;ouvrent dès que l&apos;horaire et les deux joueurs sont connus.
-          </span>
+            <strong>{tx("predictions")}</strong> {tx("pickTheWinnerRightUnder")}</span>
           <Link href="/pronostics?jeu=aoe4" className="font-medium text-brand-text hover:underline">
-            Voir le classement →
-          </Link>
+            {tx("seeTheLeaderboard")}</Link>
         </p>
         {t.tabs.length > 1 && (
-          <nav aria-label="Étapes du tournoi" className="flex flex-wrap gap-1.5">
+          <nav aria-label={tx("tournamentStages")} className="flex flex-wrap gap-1.5">
             {t.tabs.map((x) => (
               <Link
                 key={x.page}
@@ -681,7 +690,7 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
         )}
       </header>
 
-      <ScrollRow aria-label="Vues" className="-mx-4 flex gap-1 overflow-x-auto border-b border-border px-4">
+      <ScrollRow aria-label={tx("views")} className="-mx-4 flex gap-1 overflow-x-auto border-b border-border px-4">
         {VIEWS.map((v) => (
           <Link
             key={v.id}
@@ -709,10 +718,9 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
       )}
 
       <p className="text-xs text-muted-foreground">
-        D&apos;après{" "}
+        {tx("basedOn")}{" "}
         <a className="underline underline-offset-2" href={t.url}>
-          la page Liquipedia du tournoi
-        </a>
+          {tx("theTournamentSLiquipediaPage")}</a>
         .
       </p>
       <PageSources
@@ -728,16 +736,15 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
           </>
         }
       >
-        Tournoi : page Liquipedia « {t.page.replace(/_/g, " ")} », mise à jour toutes les quinze minutes pendant le tournoi. Bans et choix des
-        civilisations : drafts publics d&apos;aoe2cm.net, lus une seule fois par match.
-      </PageSources>
+        {tx("tournamentLiquipediaPage")}{" "}{t.page.replace(/_/g, " ")} {tx("refreshedEveryFifteenMinutesDuring")}</PageSources>
     </article>
   );
 }
 
 export default function TournamentPageRoute({ params, searchParams }: PageProps<"/[locale]/aoe4/esport/tournois/[...page]">) {
+  const t = useTranslations("Aoe4Tournament");
   return (
-    <Suspense fallback={<p className="animate-pulse text-muted-foreground">Chargement du tournoi…</p>}>
+    <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loadingTheTournament")}</p>}>
       <Tournament params={params as Promise<Params>} searchParams={searchParams as Promise<Search>} />
     </Suspense>
   );
