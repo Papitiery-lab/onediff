@@ -14,6 +14,7 @@ import { RichText, SourceCredit } from "@/games/aoe4/components/rich-text";
 import { Card, CardContent } from "@/components/ui/card";
 import { YouTubeEmbed } from "@/games/aoe4/components/youtube-embed";
 import { watchUrl, youtubeId } from "@/games/aoe4/youtube/feed";
+import { useTranslations } from "next-intl";
 
 function sectionTitle(s: BuildSection) {
   const age = s.age ?? 0;
@@ -44,14 +45,14 @@ function Pill({ value, color, label }: { value?: string; color: string; label: s
 }
 
 function StepsTable({ steps, pills }: { steps: BuildStepDetail[]; pills: (typeof PILLS)[number][] }) {
+  const t = useTranslations("Aoe4BuildPage");
   return (
     <div className="overflow-x-auto">
       <table className="w-full border-collapse text-sm">
         <thead>
           <tr className="border-b border-border text-left font-pixel text-[11px] uppercase text-muted-foreground">
             <th scope="col" className="w-16 py-2 pr-3 font-normal">
-              Temps
-            </th>
+              {t("time")}</th>
             {pills.map(([k, label, color]) => (
               <th key={k} scope="col" className="w-12 py-2 pr-3 font-normal" title={label}>
                 <span aria-hidden className={`inline-block size-2.5 ${color}`} />
@@ -59,8 +60,7 @@ function StepsTable({ steps, pills }: { steps: BuildStepDetail[]; pills: (typeof
               </th>
             ))}
             <th scope="col" className="py-2 font-normal">
-              Étape
-            </th>
+              {t("step")}</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-border">
@@ -95,6 +95,7 @@ function StepsTable({ steps, pills }: { steps: BuildStepDetail[]; pills: (typeof
 }
 
 async function Build({ params }: { params: Promise<{ id: string }> }) {
+  const tr = await getTranslations("Aoe4BuildPage");
   const { id } = await params;
   let b;
   try {
@@ -120,7 +121,7 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
     <article className="space-y-8">
       <header className="space-y-3">
         <Link href={`/aoe4/builds?civ=${b.civ ?? ""}`} className="text-sm text-muted-foreground hover:text-foreground">
-          ← Builds {civCodeLabel(b.civ)}
+          {tr("builds")}{" "}{civCodeLabel(b.civ)}
         </Link>
         <h1 className="h1-sm">{b.title}</h1>
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
@@ -131,9 +132,9 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
             .join(" · ")}
         </p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <SourceCredit href={buildUrl(b.id)} label="ce build sur aoe4guides.com" />
+          <SourceCredit href={buildUrl(b.id)} label={tr("thisBuildOnAoe4guidesCom")} />
           <a href={buildUrl(b.id)} className="inline-flex items-center gap-1 text-sm font-medium text-brand-text hover:underline">
-            Voir le guide complet <ExternalLink className="size-3" />
+            {tr("seeTheFullGuide")}{" "}<ExternalLink className="size-3" />
           </a>
         </div>
       </header>
@@ -142,9 +143,9 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
         <section aria-label={`Vidéo${b.creatorName ? ` de ${b.creatorName}` : ""}`} className="max-w-3xl space-y-2">
           <YouTubeEmbed id={videoId} title={b.title} playLabel="Lire la vidéo" />
           <p className="text-sm text-muted-foreground">
-            Vidéo{b.creatorName ? ` de ${b.creatorName}` : ""} ·{" "}
+            {tr("video")}{b.creatorName ? ` de ${b.creatorName}` : ""} ·{" "}
             <a href={watchUrl(videoId)} className="inline-flex items-center gap-1 hover:text-foreground hover:underline">
-              Ouvrir sur YouTube <ExternalLink className="size-3" />
+              {tr("openOnYoutube")}{" "}<ExternalLink className="size-3" />
             </a>
           </p>
         </section>
@@ -157,7 +158,7 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
               <dt className="text-xs text-muted-foreground">{label}</dt>
               <dd className="score text-2xl tabular-nums">
                 {formatSeconds(v.t)}
-                {v.e && <span className="ml-1 text-xs font-normal text-muted-foreground">estimé</span>}
+                {v.e && <span className="ml-1 text-xs font-normal text-muted-foreground">{tr("estimated")}</span>}
               </dd>
             </div>
           ))}
@@ -165,9 +166,7 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
       )}
 
       <p className="max-w-2xl text-sm text-muted-foreground">
-        Les étapes sont écrites par l&apos;auteur du build, souvent en anglais. Les icônes, les âges et les ressources
-        sont en français.
-      </p>
+        {tr("theStepsAreWrittenBy")}</p>
 
       {b.description && (
         <p lang="en" className="max-w-2xl whitespace-pre-line text-muted-foreground">
@@ -206,8 +205,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/aoe4/bui
 }
 
 export default function BuildPage({ params }: PageProps<"/[locale]/aoe4/builds/[id]">) {
+  const t = useTranslations("Aoe4BuildPage");
   return (
-    <Suspense fallback={<p className="animate-pulse text-muted-foreground">Chargement du build…</p>}>
+    <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loadingBuild")}</p>}>
       <Build params={params} />
     </Suspense>
   );
