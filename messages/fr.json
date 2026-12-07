@@ -2831,7 +2831,10 @@
     "slot_back": "Dos",
     "slot_mainHand": "Arme principale",
     "slot_offHand": "Main gauche",
-    "slot_tabard": "Tabard"
+    "slot_tabard": "Tabard",
+    "itemLevel": "Niveau d'objet {n}",
+    "itemRequires": "Niveau requis {n}",
+    "seeWowhead": "Voir aussi sur Wowhead"
   },
   "PokemonArena": {
     "builderTeam": "Mon équipe du constructeur",

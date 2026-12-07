@@ -167,3 +167,66 @@ export async function getInstanceLoot(id: number, locale = "fr_FR"): Promise<Ins
     return null;
   }
 }
+
+export type ItemInfo = {
+  id: number;
+  name: string;
+  quality: string;
+  level: number | null;
+  requiredLevel: number | null;
+  slot: string | null;
+  kind: string | null;
+  binding: string | null;
+  icon: string | null;
+  stats: string[];
+  effects: string[];
+};
+
+/** Quality colours of the game (rare blue, epic purple…), readable on both themes. */
+export const QUALITY_COLOR: Record<string, string> = { POOR: "#9d9d9d", COMMON: "#c8c8c8", UNCOMMON: "#2fbf3a", RARE: "#3d8bff", EPIC: "#b46cff", LEGENDARY: "#ff8f1f", ARTIFACT: "#e6cc80", HEIRLOOM: "#00ccff" };
+
+/**
+ * One item from Blizzard's game data (name, level, slot, type, stats, effects) and its icon (item media).
+ * Retail. Cached for days. Null without key, for an unknown item, or when Blizzard is down.
+ */
+export async function getItem(id: number, locale = "fr_FR"): Promise<ItemInfo | null> {
+  "use cache: remote";
+  try {
+    type Named = { name?: string; type?: string };
+    type Spell = { description?: string };
+    const [it, media] = await Promise.all([
+      staticGet<{
+        id: number;
+        name?: string;
+        quality?: Named;
+        level?: number;
+        required_level?: number;
+        inventory_type?: Named;
+        item_subclass?: Named;
+        item_class?: Named;
+        preview_item?: { binding?: Named; stats?: { display?: { display_string?: string } }[]; spells?: Spell[]; armor?: { display?: { display_string?: string } } };
+      }>(`item/${id}`, locale),
+      staticGet<{ assets?: { key?: string; value?: string }[] }>(`media/item/${id}`, locale),
+    ]);
+    if (!it?.name) throw new Error(`Blizzard item ${id} unreadable`);
+    cacheLife("days");
+    const p = it.preview_item;
+    return {
+      id: it.id,
+      name: it.name,
+      quality: it.quality?.type ?? "COMMON",
+      level: it.level ?? null,
+      requiredLevel: it.required_level ?? null,
+      slot: it.inventory_type?.name ?? null,
+      kind: [it.item_class?.name, it.item_subclass?.name].filter((x) => x && x !== it.inventory_type?.name).join(" · ") || null,
+      binding: p?.binding?.name ?? null,
+      icon: media?.assets?.find((a) => a.key === "icon")?.value ?? null,
+      stats: [p?.armor?.display?.display_string, ...(p?.stats ?? []).map((s) => s.display?.display_string)].filter((x): x is string => !!x),
+      effects: (p?.spells ?? []).map((s) => s.description).filter((x): x is string => !!x),
+    };
+  } catch (e) {
+    console.error(e);
+    cacheLife("minutes");
+    return null;
+  }
+}

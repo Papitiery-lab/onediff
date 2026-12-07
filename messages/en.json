@@ -2831,7 +2831,10 @@
     "slot_back": "Back",
     "slot_mainHand": "Main hand",
     "slot_offHand": "Off hand",
-    "slot_tabard": "Tabard"
+    "slot_tabard": "Tabard",
+    "itemLevel": "Item level {n}",
+    "itemRequires": "Requires level {n}",
+    "seeWowhead": "Also on Wowhead"
   },
   "PokemonArena": {
     "builderTeam": "My team from the builder",
