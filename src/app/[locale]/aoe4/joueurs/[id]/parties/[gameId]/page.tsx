@@ -31,6 +31,7 @@ import { civLabel, formatTime, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { CivSlugFlag } from "@/games/aoe4/components/civ-flag";
 import { LadderLine } from "@/games/aoe4/components/ladder-line";
 import { playerLadders } from "@/games/aoe4/ladder";
+import { setAnalysisLang } from "@/i18n/analysis-lang";
 import { analyzeGame, type Finding } from "@/games/aoe4/analysis/aoe4";
 import { analyzeWholeGame, buildSteps, playedBuild } from "@/games/aoe4/analysis/game";
 import { ageRace, detectOpening, missingVillagers, playerTitles, scoreLeaders, teamDuel } from "@/games/aoe4/analysis/insights";
@@ -139,6 +140,7 @@ async function Analysis({
   const { build: buildId, joueur, vue, focus, pov: povParam } = await searchParams;
   const view = ANALYSIS_VIEWS.find((v) => v === vue) ?? "resume";
   const t = await getTranslations("GameAnalysis");
+  const analysisLocale = await getLocale();
   const routeId = Number(rawId);
   const gameId = Number(rawGame);
   if (!Number.isInteger(routeId) || !Number.isInteger(gameId)) notFound();
@@ -167,6 +169,7 @@ async function Analysis({
   const report = analyzeWholeGame(summary, id);
   // The comparison is a bonus: the analysis still shows if data.aoe4world is unreachable.
   const [units, icons] = await Promise.all([unitsP, iconsP]);
+  setAnalysisLang(analysisLocale);
   const phases = units ? compositionsByPhase(summary, units, id) : [];
   // One cached aoe4guides request per civilization: the list already holds every step.
   // Compare the viewer by default, or the player picked in the section.
@@ -178,6 +181,7 @@ async function Analysis({
   const benchP = rankBenchmark(routeId, gameId, summary, player, result.facts);
   // Builds by the pros come first, then the closest to the game.
   const builds = (await comparableBuilds(subject.civilization)).sort((a, b) => proBuildRank(a) - proBuildRank(b) || gap(a) - gap(b)).slice(0, 6);
+  setAnalysisLang(analysisLocale);
   const build = builds.find((b) => b.id === buildId) ?? builds[0] ?? null;
   const closestId = builds.reduce<BuildOrder | null>((best, b) => (gap(b) < 9999 && (!best || gap(b) < gap(best)) ? b : best), null)?.id ?? null;
   const comparison = build ? compareToBuild(subject, build, summary.duration) : null;
@@ -206,6 +210,7 @@ async function Analysis({
   const opponentCivs = summary.players.filter((p) => Number(p.team) !== myTeam).map((p) => p.civilization);
   const bench = await benchP;
   const pbgids = await pbgidsP;
+  setAnalysisLang(analysisLocale);
   const face = report.teams.flat().map((r) => ({
     name: r.player.name,
     civ: civLabel(r.player.civilization, lang),
@@ -239,6 +244,7 @@ async function Analysis({
   }));
   const ratings = oneDiffRatings(summary, phases);
   const ladders = await playerLadders(summary.players.map((x) => Number(x.profileId)));
+  setAnalysisLang(analysisLocale);
   const matchup = matchupReport(summary, id);
   const economy = economyReport(summary, id, matchup?.fights ?? [], units ? unitCosts(units) : undefined);
   const myAges = [
@@ -249,10 +255,12 @@ async function Analysis({
   const solo = summary.players.filter((p) => Number(p.team) === Number(player.team)).length === 1;
   const lang = (await getLocale()) === "en" ? "en" : "fr";
   const tc = await getTranslations("GameAnalysis.chart");
+  setAnalysisLang(analysisLocale);
   const curves = scoreCurves(summary, units ? unitCosts(units) : undefined);
   const keyChoices = [...unitChoiceReadings(phases, player.name), ...defenseReadings(summary, id, matchup?.fights ?? [], matchup?.villagerDeaths.mine ?? [])];
   const romanAges = myAges.map((a, i) => ({ at: a.at, label: ["II", "III", "IV"][i] }));
   const game = await gameP;
+  setAnalysisLang(analysisLocale);
   const meInGame = game?.teams.flat().map((x) => ("player" in x ? x.player : (x as unknown as GamePlayer))).find((p) => p.profile_id === id);
   const eloDiff = meInGame?.rating_diff ?? meInGame?.mmr_diff ?? null;
   const startedAt = game?.started_at
@@ -270,6 +278,7 @@ async function Analysis({
     findings.some((f) => f.kind === "weakness" && /Féodal tardif/.test(f.title)) && "feudal",
   ].filter((x): x is string => Boolean(x));
   const check = await teamPlanCheck(summary, id, phases);
+  setAnalysisLang(analysisLocale);
   const povQ = id !== routeId ? `&pov=${id}` : "";
   const href = (v: string, extra = "") => `/aoe4/joueurs/${routeId}/parties/${gameId}?vue=${v}${povQ}${extra}`;
   const routeName = summary.players.find((p) => Number(p.profileId) === routeId)?.name ?? player.name;

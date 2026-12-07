@@ -1,3 +1,4 @@
+import { tl, analysisLang } from "@/i18n/analysis-lang";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { computeFacts, type GameFacts } from "./aoe4";
 import { itemKey } from "./game";
@@ -178,7 +179,7 @@ function readings(
   const style = OPENING_STYLE[mine.opening.key];
   const aggressors = opponents.filter((o) => OPENING_STYLE[o.opening.key] === "aggressive");
   const greedy = opponents.filter((o) => OPENING_STYLE[o.opening.key] === "greedy");
-  const names = (os: { name: string }[]) => os.map((o) => o.name).join(" et ");
+  const names = (os: { name: string }[]) => os.map((o) => o.name).join(tl(" et ", " and "));
 
   // The window where the viewer invests: from Feudal (or 4:00) to Castle (or 15:00).
   const from = f.feudalAt ?? 240;
@@ -202,24 +203,24 @@ function readings(
 
   // 1. Greedy opening under pressure: was the risk paid for?
   if (style === "greedy" || (f.castleAt !== null && f.castleAt <= 12 * 60)) {
-    const what = mine.opening.key === "boom" ? "Tu boomais" : "Tu montais en Château";
+    const what = mine.opening.key === "boom" ? tl("Tu boomais", "You were booming") : tl("Tu montais en Château", "You were aging up to Castle Age");
     if (under && myVillsLost >= 8)
       out.push({
         tone: "bad",
-        title: `${mine.opening.label} sous pression : trop risqué`,
-        detail: `${what} pendant qu'en face ${p.theirs} unités militaires étaient en vie (${clock(p.at)}), contre ${p.mine} chez toi. Tu as perdu ${plural(myVillsLost, "villageois", "villageois")} avant ${clock(after)}${raids.length ? ` en ${plural(raids.length, "raid")}` : ""}. Face à ${aggressors.length ? `l'agression de ${names(aggressors)}` : "cette armée"}, il fallait d'abord tenir : lanciers ou archers selon son armée, une tour sur l'or, puis le Château une fois l'attaque repoussée.`,
+        title: tl(`${mine.opening.label} sous pression : trop risqué`, `${mine.opening.label} under pressure: too risky`),
+        detail: tl(`${what} pendant qu'en face ${p.theirs} unités militaires étaient en vie (${clock(p.at)}), contre ${p.mine} chez toi. Tu as perdu ${plural(myVillsLost, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} avant ${clock(after)}${raids.length ? ` en ${plural(raids.length, tl("raid", "raid"))}` : ""}. Face à ${aggressors.length ? tl(`l'agression de ${names(aggressors)}`, `${names(aggressors)}'s aggression`) : tl("cette armée", "that army")}, il fallait d'abord tenir : lanciers ou archers selon son armée, une tour sur l'or, puis le Château une fois l'attaque repoussée.`, `${what} while on the other side ${p.theirs} military units were alive (${clock(p.at)}), against ${p.mine} on yours. You lost ${plural(myVillsLost, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} before ${clock(after)}${raids.length ? ` en ${plural(raids.length, tl("raid", "raid"))}` : ""}. Facing ${aggressors.length ? tl(`l'agression de ${names(aggressors)}`, `${names(aggressors)}'s aggression`) : tl("cette armée", "that army")}, you first had to hold: spearmen or archers depending on their army, a tower on gold, then Castle Age once the attack was pushed back.`),
       });
     else if (under)
       out.push({
         tone: "good",
-        title: `${mine.opening.label} sous pression : risque payant`,
-        detail: `En face, ${p.theirs} unités militaires à ${clock(p.at)} contre ${p.mine} chez toi, mais tu n'as perdu que ${plural(myVillsLost, "villageois", "villageois")} jusqu'à ${clock(after)}. Ton avance d'âge était méritée.`,
+        title: tl(`${mine.opening.label} sous pression : risque payant`, `${mine.opening.label} under pressure: the risk paid off`),
+        detail: tl(`En face, ${p.theirs} unités militaires à ${clock(p.at)} contre ${p.mine} chez toi, mais tu n'as perdu que ${plural(myVillsLost, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} jusqu'à ${clock(after)}. Ton avance d'âge était méritée.`, `On the other side, ${p.theirs} military units at ${clock(p.at)} against ${p.mine} on yours, but you only lost ${plural(myVillsLost, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} until ${clock(after)}. Your age lead was deserved.`),
       });
     else if (greedy.length === opponents.length)
       out.push({
         tone: "info",
-        title: "Deux économies face à face",
-        detail: `${names(greedy)} a aussi joué l'économie (${greedy.map((o) => o.opening.label.toLowerCase()).join(", ")}) : personne n'a puni l'autre en Féodal.`,
+        title: tl("Deux économies face à face", "Two economies face to face"),
+        detail: tl(`${names(greedy)} a aussi joué l'économie (${greedy.map((o) => o.opening.label.toLowerCase()).join(", ")}) : personne n'a puni l'autre en Féodal.`, `${names(greedy)} also played economy (${greedy.map((o) => o.opening.label.toLowerCase()).join(", ")}): nobody punished the other in Feudal Age.`),
       });
   }
 
@@ -233,13 +234,13 @@ function readings(
       killed >= 5
         ? {
             tone: "good",
-            title: `${mine.opening.label} rentable`,
-            detail: `${plural(killed, "villageois", "villageois")} adverses tués avant ${clock(end)} pour ${plural(lost, "unité")} perdue${lost > 1 ? "s" : ""}.`,
+            title: tl(`${mine.opening.label} rentable`, `${mine.opening.label} paid off`),
+            detail: tl(`${plural(killed, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} adverses tués avant ${clock(end)} pour ${plural(lost, tl("unité", "unit"))} perdue${lost > 1 ? "s" : ""}.`, `${plural(killed, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} opposing killed before ${clock(end)} for ${plural(lost, tl("unité", "unit"))} lost.`),
           }
         : {
             tone: "bad",
-            title: `${mine.opening.label} sans dégâts`,
-            detail: `Seulement ${plural(killed, "villageois", "villageois")} adverse${killed > 1 ? "s" : ""} tué${killed > 1 ? "s" : ""} avant ${clock(end)}, pour ${plural(lost, "unité")} perdue${lost > 1 ? "s" : ""}. Une agression doit tuer 4 à 5 villageois pour compenser l'économie qu'elle coûte : sinon, repasser à l'économie plus tôt.`,
+            title: tl(`${mine.opening.label} sans dégâts`, `${mine.opening.label} without damage`),
+            detail: tl(`Seulement ${plural(killed, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} adverse${killed > 1 ? "s" : ""} tué${killed > 1 ? "s" : ""} avant ${clock(end)}, pour ${plural(lost, tl("unité", "unit"))} perdue${lost > 1 ? "s" : ""}. Une agression doit tuer 4 à 5 villageois pour compenser l'économie qu'elle coûte : sinon, repasser à l'économie plus tôt.`, `Only ${plural(killed, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} opposing killed before ${clock(end)}, for ${plural(lost, tl("unité", "unit"))} lost. An aggression has to kill 4 to 5 villagers to make up for the economy it costs: otherwise, go back to economy sooner.`),
           },
     );
   }
@@ -254,8 +255,8 @@ function readings(
     if (theirArmy <= 6 && hit < 4)
       out.push({
         tone: "risky",
-        title: `Fenêtre ouverte chez ${o.name}`,
-        detail: `${o.name} jouait ${o.opening.label.toLowerCase()} et son équipe n'avait jamais plus de ${theirArmy} unités militaires entre ${clock(lo)} et ${clock(hi)}. Seulement ${plural(hit, "villageois", "villageois")} tué${hit > 1 ? "s" : ""} pendant ce temps : une attaque en Féodal (cavalerie, archers) l'aurait puni.`,
+        title: tl(`Fenêtre ouverte chez ${o.name}`, `Open window at ${o.name}`),
+        detail: tl(`${o.name} jouait ${o.opening.label.toLowerCase()} et son équipe n'avait jamais plus de ${theirArmy} unités militaires entre ${clock(lo)} et ${clock(hi)}. Seulement ${plural(hit, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} tué${hit > 1 ? "s" : ""} pendant ce temps : une attaque en Féodal (cavalerie, archers) l'aurait puni.`, `${o.name} played ${o.opening.label.toLowerCase()} and their team never had more than ${theirArmy} military units between ${clock(lo)} and ${clock(hi)}. Only ${plural(hit, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} killed in that time: a Feudal attack (cavalry, archers) would have punished it.`),
       });
   }
 
@@ -269,18 +270,18 @@ function readings(
     const { r: first, answer, enough } = reactions[0];
     out.push({
       tone: enough ? "good" : "risky",
-      title: `Premier raid subi à ${clock(first.from)}`,
-      detail: `${plural(first.mine.villagers, "villageois", "villageois")} perdu${first.mine.villagers > 1 ? "s" : ""}, ${plural(first.armies.theirs, "unité")} adverse${first.armies.theirs > 1 ? "s" : ""} en vie contre ${first.armies.mine} chez toi. Ton équipe a produit ${plural(answer, "unité")} militaire${answer > 1 ? "s" : ""} dans la minute qui suit${enough ? " : bonne réaction." : " : trop peu face à l'écart, garde une production militaire en continu dès que tu vois son armée."}`,
+      title: tl(`Premier raid subi à ${clock(first.from)}`, `First raid suffered at ${clock(first.from)}`),
+      detail: tl(`${plural(first.mine.villagers, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} perdu${first.mine.villagers > 1 ? "s" : ""}, ${plural(first.armies.theirs, tl("unité", "unit"))} adverse${first.armies.theirs > 1 ? "s" : ""} en vie contre ${first.armies.mine} chez toi. Ton équipe a produit ${plural(answer, tl("unité", "unit"))} militaire${answer > 1 ? "s" : ""} dans la minute qui suit${enough ? tl(" : bonne réaction.", " : good reaction.") : tl(" : trop peu face à l'écart, garde une production militaire en continu dès que tu vois son armée.", " : too little for the gap, keep military production going as soon as you see their army.")}`, `${plural(first.mine.villagers, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} lost, ${plural(first.armies.theirs, tl("unité", "unit"))} opposing alive against ${first.armies.mine} on yours. Your team produced ${plural(answer, tl("unité", "unit"))} military in the next minute${enough ? tl(" : bonne réaction.", " : good reaction.") : tl(" : trop peu face à l'écart, garde une production militaire en continu dès que tu vois son armée.", " : too little for the gap, keep military production going as soon as you see their army.")}`),
     });
   } else if (reactions.length > 1) {
     const good = reactions.filter((x) => x.enough).length;
     const list = reactions
-      .map((x) => `${clock(x.r.from)} : ${plural(x.r.mine.villagers, "villageois", "villageois")} perdu${x.r.mine.villagers > 1 ? "s" : ""}, ${plural(x.answer, "unité")} produite${x.answer > 1 ? "s" : ""} dans la minute${x.enough ? "" : " (trop peu)"}`)
+      .map((x) => tl(`${clock(x.r.from)} : ${plural(x.r.mine.villagers, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} perdu${x.r.mine.villagers > 1 ? "s" : ""}, ${plural(x.answer, tl("unité", "unit"))} produite${x.answer > 1 ? "s" : ""} dans la minute${x.enough ? "" : tl(" (trop peu)", " (too little)")}`, `${clock(x.r.from)}: ${plural(x.r.mine.villagers, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} lost, ${plural(x.answer, tl("unité", "unit"))} produced within the minute${x.enough ? "" : tl(" (trop peu)", " (too little)")}`))
       .join(" ; ");
     out.push({
       tone: good === reactions.length ? "good" : good * 2 >= reactions.length ? "risky" : "bad",
-      title: `Réaction aux raids : ${good} sur ${reactions.length}`,
-      detail: `${list}. Une bonne réaction, c'est au moins 4 unités militaires produites dans la minute, et assez pour combler un tiers de l'écart entre les armées.${good < reactions.length ? " Garde une production militaire en continu dès que tu vois son armée, et des unités rapides près des ressources exposées." : ""}`,
+      title: tl(`Réaction aux raids : ${good} sur ${reactions.length}`, `Reaction to raids: ${good} out of ${reactions.length}`),
+      detail: tl(`${list}. Une bonne réaction, c'est au moins 4 unités militaires produites dans la minute, et assez pour combler un tiers de l'écart entre les armées.${good < reactions.length ? tl(" Garde une production militaire en continu dès que tu vois son armée, et des unités rapides près des ressources exposées.", " Keep military production going as soon as you see their army, and fast units near exposed resources.") : ""}`, `${list}. A good reaction is at least 4 military units produced within the minute, and enough to close a third of the gap between armies.${good < reactions.length ? tl(" Garde une production militaire en continu dès que tu vois son armée, et des unités rapides près des ressources exposées.", " Keep military production going as soon as you see their army, and fast units near exposed resources.") : ""}`),
     });
   }
 
@@ -292,12 +293,14 @@ function readings(
     const vills = (ps: SummaryPlayer[]) => ps.reduce((n, x) => n + villagersTrained(x, until), 0);
     out.push({
       tone: "bad",
-      title: `Débordé de ${clock(best.from)} à ${clock(best.to)}`,
-      detail: `Jusqu'à ${best.peak.theirs} unités militaires en face contre ${best.peak.mine} chez toi (${clock(best.peak.at)}). D'ici ${clock(until)}, ton équipe a produit ${made(livesMine)} unités militaires et ${vills(mineTeam)} villageois, l'équipe adverse ${made(livesTheirs)} et ${vills(theirTeam)}. ${
+      title: tl(`Débordé de ${clock(best.from)} à ${clock(best.to)}`, `Overrun from ${clock(best.from)} to ${clock(best.to)}`),
+      detail: tl(`Jusqu'à ${best.peak.theirs} unités militaires en face contre ${best.peak.mine} chez toi (${clock(best.peak.at)}). D'ici ${clock(until)}, ton équipe a produit ${made(livesMine)} unités militaires et ${vills(mineTeam)} villageois, l'équipe adverse ${made(livesTheirs)} et ${vills(theirTeam)}. ${
         (f.castleAt ?? Infinity) < best.to
-          ? "Ton Château n'a pas compensé l'écart de nombre : produis en continu pendant la montée, sinon l'avance d'âge arrive trop tard."
-          : "Ils ont mis leurs ressources dans l'armée : il fallait suivre la production militaire ou se défendre derrière des tours et des murs."
-      }`,
+          ? tl("Ton Château n'a pas compensé l'écart de nombre : produis en continu pendant la montée, sinon l'avance d'âge arrive trop tard.", "Your Castle Age didn't make up for the numbers gap: produce continuously while aging up, otherwise the age lead arrives too late.")
+          : tl("Ils ont mis leurs ressources dans l'armée : il fallait suivre la production militaire ou se défendre derrière des tours et des murs.", "They put their resources into army: you had to keep up military production or defend behind towers and walls.")
+      }`, `Up to ${best.peak.theirs} military units on the other side against ${best.peak.mine} on yours (${clock(best.peak.at)}). By ${clock(until)}, your team produced ${made(livesMine)} military units and ${vills(mineTeam)} villagers, the opposing team ${made(livesTheirs)} and ${vills(theirTeam)}. ${(f.castleAt ?? Infinity) < best.to
+          ? tl("Ton Château n'a pas compensé l'écart de nombre : produis en continu pendant la montée, sinon l'avance d'âge arrive trop tard.", "Your Castle Age didn't make up for the numbers gap: produce continuously while aging up, otherwise the age lead arrives too late.")
+          : tl("Ils ont mis leurs ressources dans l'armée : il fallait suivre la production militaire ou se défendre derrière des tours et des murs.", "They put their resources into army: you had to keep up military production or defend behind towers and walls.")}`),
     });
   }
 
@@ -307,12 +310,14 @@ function readings(
     const hit = lostIn(villagerDeaths.theirs, mbest.from, mbest.to + 60);
     out.push({
       tone: hit >= 5 ? "good" : "risky",
-      title: `Supériorité de ${clock(mbest.from)} à ${clock(mbest.to)}`,
-      detail: `Jusqu'à ${mbest.peak.mine} unités militaires chez toi contre ${mbest.peak.theirs} en face (${clock(mbest.peak.at)}). ${
+      title: tl(`Supériorité de ${clock(mbest.from)} à ${clock(mbest.to)}`, `Superiority from ${clock(mbest.from)} to ${clock(mbest.to)}`),
+      detail: tl(`Jusqu'à ${mbest.peak.mine} unités militaires chez toi contre ${mbest.peak.theirs} en face (${clock(mbest.peak.at)}). ${
         hit >= 5
-          ? `Bien converti : ${hit} villageois adverses tués pendant ce temps.`
-          : `Seulement ${plural(hit, "villageois", "villageois")} adverse${hit > 1 ? "s" : ""} tué${hit > 1 ? "s" : ""} : une armée qui ne frappe pas l'économie d'en face ne rapporte rien, va chercher ses villageois.`
-      }`,
+          ? tl(`Bien converti : ${hit} villageois adverses tués pendant ce temps.`, `Well converted: ${hit} opposing villagers killed during that time.`)
+          : tl(`Seulement ${plural(hit, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} adverse${hit > 1 ? "s" : ""} tué${hit > 1 ? "s" : ""} : une armée qui ne frappe pas l'économie d'en face ne rapporte rien, va chercher ses villageois.`, `Only ${plural(hit, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} opposing killed: an army that doesn't hit the other economy gains nothing, go after their villagers.`)
+      }`, `Up to ${mbest.peak.mine} military units on your side against ${mbest.peak.theirs} on the other (${clock(mbest.peak.at)}). ${hit >= 5
+          ? tl(`Bien converti : ${hit} villageois adverses tués pendant ce temps.`, `Well converted: ${hit} opposing villagers killed during that time.`)
+          : tl(`Seulement ${plural(hit, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} adverse${hit > 1 ? "s" : ""} tué${hit > 1 ? "s" : ""} : une armée qui ne frappe pas l'économie d'en face ne rapporte rien, va chercher ses villageois.`, `Only ${plural(hit, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} opposing killed: an army that doesn't hit the other economy gains nothing, go after their villagers.`)}`),
     });
   }
 
@@ -322,8 +327,8 @@ function readings(
   if (vm + vt >= 6)
     out.push({
       tone: vm > vt * 1.5 ? "bad" : vt > vm * 1.5 ? "good" : "info",
-      title: "Villageois perdus sur la partie",
-      detail: `${vm} de ton côté contre ${vt} en face${theirVillsLost + myVillsLost ? `, dont ${myVillsLost} contre ${theirVillsLost} entre ${clock(from)} et ${clock(after)}` : ""}.`,
+      title: tl("Villageois perdus sur la partie", "Villagers lost over the game"),
+      detail: tl(`${vm} de ton côté contre ${vt} en face${theirVillsLost + myVillsLost ? tl(`, dont ${myVillsLost} contre ${theirVillsLost} entre ${clock(from)} et ${clock(after)}`, `, including ${myVillsLost} against ${theirVillsLost} between ${clock(from)} and ${clock(after)}`) : ""}.`, `${vm} on your side against ${vt} on the other${theirVillsLost + myVillsLost ? tl(`, dont ${myVillsLost} contre ${theirVillsLost} entre ${clock(from)} et ${clock(after)}`, `, including ${myVillsLost} against ${theirVillsLost} between ${clock(from)} and ${clock(after)}`) : ""}.`),
     });
 
   return out;

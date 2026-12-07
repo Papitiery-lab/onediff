@@ -1,3 +1,4 @@
+import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { aliveAt, militaryLives } from "./army";
 import { computeFacts } from "./aoe4";
@@ -123,6 +124,6 @@ export function mvp(summary: GameSummary): Impact | null {
   return [...(pool.length ? pool : all)].sort((a, b) => b.points - a.points)[0];
 }
 
-const nf = new Intl.NumberFormat("fr-FR");
+const nf = { format: (n: number) => new Intl.NumberFormat(tl("fr-FR", "en-US")).format(n) };
 export const impactDetail = (x: Impact) =>
-  `${x.points} points d'impact : ${x.villagersKilled} villageois et ${x.buildingsKilled} bâtiments adverses détruits, ${x.unitsKilled} unités tuées${x.villagersDenied ? `, ${x.villagersDenied} villageois adverses empêchés de sortir` : ""}, ${nf.format(x.gathered)} ressources récoltées`;
+  tl(`${x.points} points d'impact : ${x.villagersKilled} villageois et ${x.buildingsKilled} bâtiments adverses détruits, ${x.unitsKilled} unités tuées${x.villagersDenied ? tl(`, ${x.villagersDenied} villageois adverses empêchés de sortir`, `, ${x.villagersDenied} opposing villagers kept from coming out`) : ""}, ${nf.format(x.gathered)} ressources récoltées`, `${x.points} impact points: ${x.villagersKilled} villagers and ${x.buildingsKilled} buildings destroyed, ${x.unitsKilled} units killed${x.villagersDenied ? tl(`, ${x.villagersDenied} villageois adverses empêchés de sortir`, `, ${x.villagersDenied} opposing villagers kept from coming out`) : ""}, ${nf.format(x.gathered)} resources gathered`);

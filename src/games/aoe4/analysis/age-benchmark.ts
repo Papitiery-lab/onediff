@@ -1,3 +1,4 @@
+import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
 // Compares a player's game to the players of their civilization at their rank, in the same mode,
 // from aoe4world's age-up statistics (undocumented routes behind aoe4world.com/stats/analytics/ageups,
 // open to us "within reason": aoe4world on Discord, Dec 2026).
@@ -38,14 +39,14 @@ export function rankGroup(rating: number | null | undefined): RankGroup | null {
   return GROUPS.findLast((g) => rating >= g.min)!.group;
 }
 
-export const RANK_GROUP_LABEL: Record<RankGroup, string> = {
+export const RANK_GROUP_LABEL: Record<RankGroup, string> = lz(() => ({
   bronze: "Bronze",
-  silver: "Argent",
-  gold: "Or",
-  platinum: "Platine",
-  diamond: "Diamant",
-  conqueror: "Conquérant",
-};
+  silver: tl("Argent", "Silver"),
+  gold: tl("Or", "Gold"),
+  platinum: tl("Platine", "Platinum"),
+  diamond: tl("Diamant", "Diamond"),
+  conqueror: tl("Conquérant", "Conqueror"),
+}));
 
 export const RANK_GROUP_LABEL_EN: Record<RankGroup, string> = {
   bronze: "Bronze",

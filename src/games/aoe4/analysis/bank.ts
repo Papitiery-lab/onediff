@@ -1,3 +1,4 @@
+import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
 import type { SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 
 /**
@@ -132,9 +133,9 @@ export function bankWeightAt(p: SummaryPlayer, t: number, ages: { castleAt: numb
   return BANK_WEIGHT[bankPhase(t, ages, populationAt(p, [t])[0])];
 }
 
-export const BANK_PHASE_LABEL: Record<BankPhase, string> = {
-  early: "avant le Château",
-  castle: "au Château",
-  imperial: "en Impérial",
-  maxed: "à la population maximale",
-};
+export const BANK_PHASE_LABEL: Record<BankPhase, string> = lz(() => ({
+  early: tl("avant le Château", "before Castle Age"),
+  castle: tl("au Château", "in Castle Age"),
+  imperial: tl("en Impérial", "in Imperial Age"),
+  maxed: tl("à la population maximale", "at max population"),
+}));
