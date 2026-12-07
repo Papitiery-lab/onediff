@@ -2,13 +2,17 @@ import { aoe4Tournament, aoe4Tournaments, sc2Tournament, sc2Tournaments } from "
 import { wikiPage } from "@/esport/liquipedia/player";
 import { sc2TournamentSlug } from "@/games/sc2/components/tournaments";
 import { getOverview, getTournament } from "@/games/lol/esport/data";
+import { isPandaGame, pandaEnabled, pandaUpcoming } from "@/esport/pandascore/client";
 
 /**
  * The games with predictions. Each reads its matches from its own e-sport source, and every match is brought
  * to the same shape so that votes, 1Coins and settlement work the same way everywhere.
  */
-export type PredGame = "aoe4" | "sc2" | "lol";
-export const PRED_GAMES: PredGame[] = ["aoe4", "sc2", "lol"];
+export type PredGame = "aoe4" | "sc2" | "lol" | "cs2" | "valorant" | "rl";
+export const PRED_GAMES: PredGame[] = ["aoe4", "sc2", "lol", "cs2", "valorant", "rl"];
+/** Games whose matches come from PandaScore as one rolling calendar (no tournament pages on the site). */
+export const isCalendarGame = (g: PredGame) => isPandaGame(g);
+export const CALENDAR_ID = "calendrier";
 export const isPredGame = (g: unknown): g is PredGame => PRED_GAMES.includes(g as PredGame);
 
 export type PredMatch = {
@@ -26,6 +30,11 @@ export type PredTournament = { id: string; name: string; matches: PredMatch[] };
 export const tournamentId = (page: string) => page.replace(/ /g, "_");
 
 export async function loadTournament(game: PredGame, id: string): Promise<PredTournament | null> {
+  if (isPandaGame(game)) {
+    if (!pandaEnabled()) return null;
+    const m = await pandaUpcoming(game);
+    return m ? { id: CALENDAR_ID, name: CALENDAR_ID, matches: m } : null;
+  }
   if (game === "aoe4") {
     const t = await aoe4Tournament(id);
     if (!t || t === "missing") return null;
@@ -64,6 +73,7 @@ export const sc2MatchKey = (m: { at: number | null; a: { name: string }; b: { na
 
 /** Tournaments running now for a game, to list the matches that are open for votes. Few, to stay light. */
 export async function ongoingTournaments(game: PredGame): Promise<string[]> {
+  if (isPandaGame(game)) return pandaEnabled() ? [CALENDAR_ID] : [];
   if (game === "aoe4") {
     const d = await aoe4Tournaments();
     return (d?.ongoing ?? []).slice(0, 3).flatMap((x) => wikiPage(x.url) ?? []);

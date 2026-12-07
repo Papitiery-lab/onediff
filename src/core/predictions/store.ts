@@ -122,6 +122,12 @@ export async function pendingTournaments(db: Db, game: string): Promise<string[]
   return rows.map((r) => r.tournament);
 }
 
+/** Keys of the matches of a game whose votes are still waiting for a result and whose start has passed. */
+export async function pendingKeys(db: Db, game: string): Promise<string[]> {
+  const rows = await db.query<{ match_key: string }>(`SELECT DISTINCT match_key FROM predictions WHERE game = $1 AND status = 'pending' AND starts_at < now() LIMIT 100`, [game]);
+  return rows.map((r) => r.match_key);
+}
+
 export type MatchResult = { key: string; winner: 0 | 1 | 2; sides: [string | null, string | null] };
 
 /** Settles the pending votes of a tournament from the results read on its page. Returns how many were settled. */
