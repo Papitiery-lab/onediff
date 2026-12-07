@@ -260,7 +260,9 @@
     "tftChampionsDesc": "By cost, cheapest first",
     "tftTraitsDesc": "The set's synergies",
     "tftItemsDesc": "Every item of the set",
-    "tftAugmentsDesc": "What they do, in plain words"
+    "tftAugmentsDesc": "What they do, in plain words",
+    "pkmSimulator": "Simulator",
+    "pkmSimulatorDesc": "Damage, crits, weather and terrains"
   },
   "Lol": {
     "loading": "Loading…",
@@ -1944,7 +1946,10 @@
     "sourcesSmogon": "Ranked battle usage statistics: <link>Smogon</link>, updated monthly.",
     "sourcesLimitless": "Tournaments and teams: <link>Limitless</link>.",
     "sourcesReplica": "Proven teams and rental codes: <link>Victory Road</link>.",
-    "sourcesDisclaimer": "Pokémon Champions and its characters belong to The Pokémon Company, Nintendo and Game Freak. 1DIFF is not affiliated with them."
+    "sourcesDisclaimer": "Pokémon Champions and its characters belong to The Pokémon Company, Nintendo and Game Freak. 1DIFF is not affiliated with them.",
+    "simTitle": "Battle simulator",
+    "simIntro": "One Pokémon against another, with the items, natures and points most played in ranked. Change anything and see the damage with and without a critical hit.",
+    "simulate": "Simulate a battle"
   },
   "PokemonBuilder": {
     "stat": {
@@ -1981,7 +1986,21 @@
     "importButton": "Import team",
     "imported": "{n} Pokémon imported",
     "cleared": "Team cleared",
-    "clear": "Clear all"
+    "clear": "Clear all",
+    "myTeams": "My teams",
+    "teamName": "Team name",
+    "defaultName": "Team {n}",
+    "save": "Save",
+    "update": "Update",
+    "saveAsNew": "Save as new",
+    "savedAsNew": "New team saved",
+    "saved": "Team saved",
+    "updated": "Team updated",
+    "noSaved": "Save a team to find it again in My results.",
+    "load": "Load",
+    "delete": "Delete",
+    "deleted": "Team deleted",
+    "loaded": "Team loaded"
   },
   "PokemonPlayer": {
     "games": "Battles",
@@ -2001,7 +2020,40 @@
     "history": "History",
     "empty": "Add your first battle to see your stats.",
     "remove": "Remove",
-    "removed": "Removed"
+    "removed": "Removed",
+    "teamSaved": "Team added to My teams",
+    "inMyTeams": "In my teams",
+    "saveTeam": "Save to my teams",
+    "solo": "Solo",
+    "double": "Double",
+    "mode": "Battle mode",
+    "soloHint": "Solo: 1 vs 1, you bring 3 Pokémon out of 6.",
+    "doubleHint": "Double: 2 vs 2, you bring 4 Pokémon out of 6.",
+    "myTeam": "My team",
+    "noTeam": "No saved team",
+    "buildTeam": "Build a team",
+    "pickHint": "Tap the {n} Pokémon you brought",
+    "leadHint": "Tap the ones sent first ({n})",
+    "noTeamHint": "Pick what you sent first.",
+    "oppTeam": "Opponent team",
+    "oppLeadTap": "Tap the ones sent first",
+    "oppAdd": "Add an opposing Pokémon",
+    "clearOpp": "Clear",
+    "timeline": "Battle timeline",
+    "timelineHint": "One line per key moment. E.g. turn 1, Protect on the partner",
+    "lesson": "What I would do better",
+    "lessonHint": "A mistake, a better option, a choice to remember",
+    "analysis": "What your battles say",
+    "troubleLine": "The Pokémon giving you trouble:",
+    "bestLeadLine": "Your best opening: {name} ({rate} wins over {n} battles).",
+    "moreData": "Add a few more battles to see trends appear.",
+    "vsOpp": "Against which opponents",
+    "vsOppLead": "Opposing leads",
+    "byTeam": "By team",
+    "vs": "vs",
+    "withTeam": "Team: {name}",
+    "brought": "Brought",
+    "simulateVs": "Simulate this matchup"
   },
   "Tft": {
     "title": "Teamfight Tactics",
@@ -2070,5 +2122,70 @@
     "seeVideos": "All videos",
     "sourceYoutube": "YouTube videos from {channels}, updated every hour.",
     "sourceDdragon": "Champions, traits, items and augments: Data Dragon (Riot Games), updated every patch."
+  },
+  "PokemonSim": {
+    "item": "Item",
+    "none": "None",
+    "clearItem": "Remove item",
+    "ability": "Ability",
+    "nature": "Nature",
+    "hp": "HP left: {pct}%",
+    "burned": "Burned",
+    "points": "Training points",
+    "boosts": "Stat changes",
+    "moves": "Move",
+    "power": "Power",
+    "stat": {
+      "hp": "HP",
+      "atk": "Atk",
+      "def": "Def",
+      "spa": "SpA",
+      "spd": "SpD",
+      "spe": "Spe"
+    },
+    "presetMeta": "Most played set in ranked, editable.",
+    "presetDefault": "Starting set (no statistics yet), editable.",
+    "cat": {
+      "Physical": "Physical",
+      "Special": "Special",
+      "Status": "Status"
+    },
+    "immune": "No effect",
+    "statusMove": "Status move",
+    "koGuaranteed1": "Guaranteed KO in 1 hit",
+    "koPossible1": "Possible KO in 1 hit ({pct}% of rolls)",
+    "koGuaranteedN": "Guaranteed KO in {n} hits",
+    "koPossibleN": "Possible KO in {n} hits",
+    "koNone": "Does not KO in 4 hits",
+    "critical": "Critical hit",
+    "sideA": "Pokémon A",
+    "sideB": "Pokémon B",
+    "swap": "Swap the two Pokémon",
+    "field": "Battlefield",
+    "weather": "Weather",
+    "terrain": "Terrain",
+    "weatherOpt": {
+      "none": "None",
+      "sun": "Sun",
+      "rain": "Rain",
+      "sand": "Sandstorm",
+      "snow": "Snow"
+    },
+    "terrainOpt": {
+      "none": "None",
+      "electric": "Electric",
+      "grassy": "Grassy",
+      "misty": "Misty",
+      "psychic": "Psychic"
+    },
+    "doubles": "Doubles battle",
+    "reflect": "Reflect",
+    "lightScreen": "Light Screen",
+    "auroraVeil": "Aurora Veil",
+    "helpingHand": "Helping Hand",
+    "fieldHint": "Screens count for whoever receives the attack. Common abilities and items are taken into account (types, power, resistances, immunities).",
+    "attacks": "{name} attacks {target}",
+    "noMoves": "Pick at least one offensive move.",
+    "method": "Calculated at level 50 with the generation 9 formula and Pokémon Champions training points. Variable-power moves ask for their power by hand. An estimate: check in the game for rare cases."
   }
 }

@@ -82,6 +82,7 @@ async function Body({ params }: { params: PageProps<"/[locale]/pokemon-champions
           </div>
           <div className="flex flex-wrap gap-3 text-sm">
             <Link href={`/pokemon-champions/constructeur?add=${s.id}`} className="font-medium text-brand-text hover:underline">{t("addToBuilder")}</Link>
+            <Link href={`/pokemon-champions/simulateur?a=${s.id}`} className="font-medium text-brand-text hover:underline">{t("simulate")}</Link>
             {forms.map((f) => (
               <Link key={f.id} href={`/pokemon-champions/pokemon/${f.id}`} className="text-muted-foreground hover:text-foreground hover:underline">{speciesName(f, lang)}</Link>
             ))}
