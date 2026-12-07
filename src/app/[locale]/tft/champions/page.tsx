@@ -14,7 +14,8 @@ async function Content({ searchParams }: { searchParams: Promise<{ q?: string }>
   const [t, lang] = await Promise.all([getTranslations("Tft"), getLocale() as Promise<Lang>]);
   const data = await getTft(lang);
   if (!data) return <EmptyState>{t("unavailable")}</EmptyState>;
-  const list = data.champions.filter((c) => matches(q, c.name));
+  const traitsOf = (c: { name: string }) => data.details[c.name]?.traits ?? [];
+  const list = data.champions.filter((c) => matches(q, c.name, ...traitsOf(c)));
   const costs = [...new Set(list.map((c) => c.cost))];
   return (
     <>
@@ -25,7 +26,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ q?: string }>
       {costs.map((cost) => (
         <section key={cost} className="space-y-2">
           <h2 className="text-xl font-bold tracking-tight">{cost <= 5 ? t("cost", { n: cost }) : t("special")}</h2>
-          <IconGrid items={list.filter((c) => c.cost === cost)} href="/tft/champions" />
+          <IconGrid items={list.filter((c) => c.cost === cost).map((c) => ({ ...c, sub: traitsOf(c) }))} href="/tft/champions" />
         </section>
       ))}
       <TftSources />

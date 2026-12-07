@@ -1,0 +1,127 @@
+/**
+ * Release notes of 1DIFF, newest first.
+ *
+ * RULE: every important merge to main adds an entry at the TOP of NOTES (or new lines in today's entry),
+ * written for players, in French and English, grouped by game. No technical jargon, positive tone.
+ * The page /notes-de-version and the footer link read this file: nothing else to touch.
+ */
+export type Bilingual = { fr: string; en: string };
+export type NoteGroup = { title: Bilingual; items: Bilingual[] };
+export type ReleaseNote = {
+  /** ISO date of the merge (YYYY-MM-DD). */
+  date: string;
+  title: Bilingual;
+  summary: Bilingual;
+  groups: NoteGroup[];
+};
+
+const b = (fr: string, en: string): Bilingual => ({ fr, en });
+
+export const NOTES: ReleaseNote[] = [
+  {
+    date: "2026-12-07",
+    title: b("Pronostics, comptes, et cinq jeux qui s'étoffent", "Predictions, accounts, and five games growing"),
+    summary: b(
+      "Tu peux maintenant parier des 1Coins sur les matchs e-sport, te connecter avec un mot de passe ou Battle.net, et StarCraft II, TFT, LoL et Pokémon Champions gagnent de grosses pages.",
+      "You can now bet 1Coins on esports matches, sign in with a password or Battle.net, and StarCraft II, TFT, LoL and Pokémon Champions get big new pages.",
+    ),
+    groups: [
+      {
+        title: b("Compte et pronostics", "Account and predictions"),
+        items: [
+          b("Pronostics e-sport : vote pour le vainqueur d'un match, gagne des points, grimpe au classement et décroche les badges de Bronze à Conquérant.", "Esports predictions: vote for a match's winner, earn points, climb the leaderboard and unlock badges from Bronze to Conqueror."),
+          b("1Coins : une monnaie fictive (jamais d'argent réel) pour miser sur tes pronostics. Les bons parieurs se partagent la cagnotte du match, et un classement par 1Coins est disponible.", "1Coins: a play-money currency (never real money) to stake on your predictions. Correct bettors share the match's pot, and there is a 1Coins leaderboard."),
+          b("Prime hebdomadaire de 200 1Coins et récompenses à chaque palier de badge. Un lien « Pronostiquer » apparaît sur chaque match et une entrée dans le menu Compétition.", "A weekly bonus of 200 1Coins and rewards at every badge tier. A “Predict” link appears on every match and in the Competition menu."),
+          b("Connexion par e-mail ou pseudo + mot de passe, pseudo unique modifiable, mot de passe oublié par e-mail.", "Sign in with email or username + password, a unique editable username, and password reset by email."),
+          b("Connexion Battle.net (BattleTag vérifié), pour StarCraft II et WoW.", "Battle.net sign-in (verified BattleTag), for StarCraft II and WoW."),
+        ],
+      },
+      {
+        title: b("Tout le site", "Whole site"),
+        items: [
+          b("Nouvelles icônes de jeux en illustrations pixel arcade, aussi sur les tuiles de la page d'accueil.", "New game icons as pixel-arcade illustrations, also on the home page tiles."),
+        ],
+      },
+      {
+        title: b("Age of Empires IV", "Age of Empires IV"),
+        items: [
+          b("Repères des meilleurs joueurs : comment les Conquérants ouvrent chaque civilisation et chaque match-up (737 parties étudiées), avec les deux grandes écoles « boom » et « pression ». L'analyse de ta partie dit désormais « plan différent, mais gagnant chez les meilleurs » quand c'est le cas.", "Top-player benchmarks: how Conqueror players open every civilization and matchup (737 games studied), with the two main schools, “boom” and “pressure”. Your game analysis now says “different plan, but winning among the best” when it applies."),
+          b("Analyse de partie : ton build réellement joué face au build de référence, tableau de fin plus court (ratio, meilleures valeurs, drapeaux), villageois montés et dorés comptés à leur vrai coût.", "Game analysis: the build you actually played against the reference build, a shorter end table (ratio, best values, flags), and mounted and gilded villagers counted at their real cost."),
+          b("Analyse plus juste : coût des âges vérifié, raids et défense mieux lus, économie du joueur lue, builds prioritaires.", "Fairer analysis: age-up costs checked, raids and defense better read, player economy read, priority builds."),
+          b("Historique : dépli sans APM, joueurs cliquables, répartition des ressources par joueur (armée, économie, autre, non dépensé) et efficacité des combats.", "History: expandable games without APM, clickable players, per-player resource split (army, economy, other, unspent) and fight efficiency."),
+          b("E-sport : phases finales en premier, derniers matchs joués en tête, joueur de chaque civ dans l'info-bulle, liserés vert et rouge pour gagnant et perdant. Match-ups classés 1v1 / équipe avec drapeaux, page Regarder plus lisible.", "Esports: playoffs first, latest played matches on top, each civ's player in the tooltip, green and red edges for winner and loser. Matchups sorted 1v1 / team with flags, a clearer Watch page."),
+        ],
+      },
+      {
+        title: b("StarCraft II", "StarCraft II"),
+        items: [
+          b("Tournois directement dans 1DIFF, avec pages de tournoi internes.", "Tournaments right inside 1DIFF, with in-site tournament pages."),
+          b("Page Regarder : streams Twitch en direct, et vidéos filtrées.", "Watch page: live Twitch streams, and filtered videos."),
+          b("Icônes de race, médailles de ligue, favoris, images d'encyclopédie, méta et match-ups par race.", "Race icons, league medals, favorites, encyclopedia images, meta and matchups by race."),
+        ],
+      },
+      {
+        title: b("Teamfight Tactics", "Teamfight Tactics"),
+        items: [
+          b("Nouveau module : champions par coût, traits, objets, augments, e-sport et vidéos (créateurs francophones et internationaux).", "New module: champions by cost, traits, items, augments, esports and videos (French-speaking and international creators)."),
+          b("Fiches de champion, objets avec recettes et filtres par statistique, tournois dans le site, filtre « tier list » dans les vidéos.", "Champion pages, items with recipes and stat filters, tournaments inside the site, and a “tier list” filter in the videos."),
+        ],
+      },
+      {
+        title: b("League of Legends", "League of Legends"),
+        items: [
+          b("Accueil enrichi, e-sport intégré (logos, vainqueurs, tournois) et vidéos filtrables.", "Richer home page, integrated esports (logos, winners, tournaments) and filterable videos."),
+        ],
+      },
+      {
+        title: b("Pokémon Champions", "Pokémon Champions"),
+        items: [
+          b("Nouveau module : Pokédex, attaques, objets, tournois (Limitless), équipes de référence avec codes de location, constructeur d'équipe avec import / export Showdown et résultats de combats.", "New module: Pokédex, moves, items, tournaments (Limitless), reference teams with rental codes, a team builder with Showdown import / export and battle results."),
+          b("Simulateur de combat, badges de type colorés, historique de combats et images de secours.", "Battle simulator, colored type badges, battle history and fallback images."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-06",
+    title: b("Un site plus rapide, une navigation repensée et StarCraft II", "A faster site, rethought navigation and StarCraft II"),
+    summary: b(
+      "Nouvelle navigation par intention, analyse de partie en un écran, des centaines de conseils de pros, et un premier module StarCraft II.",
+      "New intent-based navigation, one-screen game analysis, hundreds of pro tips, and a first StarCraft II module.",
+    ),
+    groups: [
+      {
+        title: b("Tout le site", "Whole site"),
+        items: [
+          b("Navigation par intention : 6 onglets, grand menu, barre du bas sur mobile et recherche « Aller à ».", "Intent-based navigation: 6 tabs, a mega-menu, a mobile bottom bar and a “Go to” search."),
+          b("Accueil plus identitaire, mode jour bleu ciel, pages qui ne sautent plus pendant le chargement, premier affichage plus rapide.", "A more distinctive home page, a sky-blue day mode, pages that no longer jump while loading, and faster first display."),
+          b("Meilleur référencement (Google, Bing) et mesure d'audience respectueuse.", "Better search-engine presence (Google, Bing) and privacy-friendly analytics."),
+          b("Politique de confidentialité, et site installable comme une appli (téléphone et PC).", "A privacy policy, and the site can be installed like an app (phone and PC)."),
+        ],
+      },
+      {
+        title: b("Age of Empires IV", "Age of Empires IV"),
+        items: [
+          b("Analyse de partie en un écran, stats avancées sur demande, conseils ciblés, point de vue par joueur, couleurs du jeu, plan vs jeu et armées « fait / à faire ».", "One-screen game analysis, advanced stats on demand, targeted advice, per-player viewpoint, in-game colors, plan vs play and “done / to do” armies."),
+          b("« Ce que disent les pros » : plus de 1 200 conseils tirés des masterclasses et casts de BeastyQt, Valdy et Aussie Drongo.", "“What the pros say”: over 1,200 tips drawn from masterclasses and casts by BeastyQt, Valdy and Aussie Drongo."),
+          b("Mes parties dépliables avec filtres, statistiques par saison et par civilisation, date, heure et durée de chaque partie, note 1DIFF distincte de l'Elo.", "Expandable My games with filters, stats by season and by civilization, date, time and length of each game, 1DIFF rating clearly separate from Elo."),
+          b("Compétition et outils : bans et tier list de pros, page Joueurs pro, détail d'un match (carte, civs, draft), cartes illustrées, production de villageois selon la civilisation, tableaux de tournoi triables.", "Competition and tools: pro bans and tier list, Pro players page, match detail (map, civs, draft), illustrated maps, villager production by civilization, sortable tournament tables."),
+          b("Patchs traduits en français et résumés par civilisation, huile d'olive et argent dans le calculateur, mode « partie en cours » avec deux files.", "Patch notes translated into French and summarized per civilization, olive oil and silver in the calculator, and a “live game” mode with two queues."),
+          b("Mon profil, menus au survol et icônes pixel, fin de partie avec titres cumulables, noms de joueurs cliquables, Regarder avec les civs au drapeau.", "My profile, hover menus and pixel icons, end-of-game titles that stack, clickable player names, and Watch with civ flags."),
+        ],
+      },
+      {
+        title: b("StarCraft II", "StarCraft II"),
+        items: [
+          b("Premier module : accueil, recherche et profil de joueur, classement, e-sport et encyclopédie.", "First module: home, player search and profile, ladder, esports and encyclopedia."),
+        ],
+      },
+      {
+        title: b("League of Legends", "League of Legends"),
+        items: [
+          b("Tier list des pros (Leaguepedia) à côté de celle de la solo queue.", "Pro tier list (Leaguepedia) next to the solo queue one."),
+        ],
+      },
+    ],
+  },
+];

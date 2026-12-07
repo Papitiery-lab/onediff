@@ -47,7 +47,7 @@ async function Body({ searchParams }: { searchParams: PageProps<"/[locale]/pokem
         <input name="q" defaultValue={qRaw} placeholder={t("searchAttack")} aria-label={t("searchAttack")} className="h-10 min-w-0 flex-1 rounded-lg border border-border bg-card px-3 text-sm outline-none focus:border-info sm:max-w-sm" />
         <button className="btn-press h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand">{t("search")}</button>
       </form>
-      <TypeFilter label={t("type")} current={type} lang={lang} allLabel={t("allTypes")} href={(x) => href({ type: x })} />
+      <TypeFilter label={t("type")} current={type ? [type] : []} lang={lang} allLabel={t("allTypes")} href={(x) => href({ type: x[0] })} />
       <FilterLinks label={t("category")} current={cat} items={[{ value: "", label: t("allCategories"), href: href({ cat: undefined }) }, ...CATS.map((c) => ({ value: c, label: t(`cat.${c}`), href: href({ cat: c }) }))]} />
       {list.length === 0 ? (
         <p className="text-muted-foreground">{t("noResult")}</p>

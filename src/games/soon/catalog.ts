@@ -14,29 +14,19 @@ export type SoonSection =
 
 export type SoonGame = {
   /** Key of the "SoonGame" messages and path of its home page (/tft…). */
-  id: "wow" | "cs2" | "valorant" | "sc2" | "hots";
+  id: "cs2" | "valorant" | "sc2" | "hots";
   name: string;
   short: string;
   rail: string;
   glow: string;
   sections: SoonSection[];
+  /** Sections already open as a real page (their tab becomes a link). */
+  live?: Partial<Record<SoonSection, string>>;
   /** Official art from the publisher's own site or store page (Steam, Blizzard, Riot, The Pokémon Company), for the home tile. */
   art: { src: string; position?: string };
 };
 
 export const SOON_GAMES: SoonGame[] = [
-  {
-    id: "wow",
-    name: "World of Warcraft",
-    short: "WoW",
-    rail: "#3f5f9e",
-    glow: "#3d8bff",
-    sections: ["tierList", "guides", "players", "esport", "videos"],
-    art: {
-      src: "https://blz-contentstack-images.akamaized.net/v3/assets/blt9c12f249ac15c7ec/blt95337a370ecaa8b8/6ab1bdcb4b66aa5dac91d54b/BG_Masthead_3_2600.jpg",
-      position: "25% 40%",
-    },
-  },
   {
     id: "cs2",
     name: "Counter-Strike 2",

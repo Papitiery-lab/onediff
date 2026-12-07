@@ -20,7 +20,7 @@ export type PreviewRow = {
   apm: number;
 };
 
-export type GamePreview = { curves: ScoreCurves; rows: PreviewRow[] };
+export type GamePreview = { curves: ScoreCurves; rows: PreviewRow[]; /** Current solo and team ladder of each player, added by the API route. */ ladders?: Record<number, import("@/games/aoe4/ladder").PlayerLadder> };
 
 /** Most villagers alive at the same time, from their birth and death times. */
 export function peakVillagers(p: SummaryPlayer): number {

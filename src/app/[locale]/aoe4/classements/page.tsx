@@ -1,4 +1,5 @@
 import { EmptyState } from "@/components/common/empty-state";
+import { CountryFlag } from "@/components/common/country-flag";
 import { seoPage } from "@/core/site/seo";
 import { Link } from "@/i18n/navigation";
 import { Autocomplete } from "@/components/common/autocomplete";
@@ -85,7 +86,7 @@ async function Board({ searchParams }: { searchParams: Promise<Search> }) {
                       <Link href={`/aoe4/joueurs/${p.profile_id}`} className="font-medium hover:text-brand-text">
                         {p.name}
                       </Link>
-                      {p.country && <span className="ml-2 text-xs text-muted-foreground uppercase">{p.country}</span>}
+                      {p.country && <span className="ml-2 inline-flex align-middle"><CountryFlag code={p.country} /></span>}
                     </TableCell>
                     <TableCell className="hidden sm:table-cell">
                       <span className="flex items-center gap-2" title={rankLevelLabel(p.rank_level, lang) ?? undefined}>

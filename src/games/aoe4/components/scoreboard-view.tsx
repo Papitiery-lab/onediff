@@ -7,6 +7,8 @@ import { flagSrc } from "./civ-flag";
 import { num, type Lang } from "@/i18n/format";
 import { cn } from "@/lib/utils";
 import { TitleEmblem } from "./title-emblem";
+import { LadderLine } from "./ladder-line";
+import type { PlayerLadder } from "@/games/aoe4/ladder";
 
 const ratio = (r: ScoreRow) => r.kills / Math.max(1, r.losses);
 const clock = (t: number | null) => (t === null ? "—" : `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`);
@@ -23,9 +25,10 @@ const PART_COLOR: Record<(typeof SCORE_PARTS)[number], string> = {
  * The end-of-game table: one block per team, the score split into its four parts, ages,
  * army and villagers, with the best value of each column marked.
  */
-export async function ScoreboardView({ rows, statuses, viewer }: { rows: ScoreRow[]; statuses: Map<number, EndStatus[]>; viewer: number }) {
+export async function ScoreboardView({ rows, statuses, viewer, ladders }: { rows: ScoreRow[]; statuses: Map<number, EndStatus[]>; viewer: number; ladders?: Map<number, PlayerLadder> }) {
   const t = await getTranslations("GameAnalysis.board");
   const ts = await getTranslations("GameAnalysis.status");
+  const tg = await getTranslations("GameAnalysis");
   const lang = (await getLocale()) as Lang;
   const n = (v: number) => num(v, lang);
   const myTeam = rows.find((r) => r.profileId === viewer)?.team;
@@ -95,6 +98,7 @@ export async function ScoreboardView({ rows, statuses, viewer }: { rows: ScoreRo
                             <span className="min-w-0 truncate">{r.name}</span>
                           )}
                         </p>
+                        <LadderLine ladder={ladders?.get(r.profileId)} solo={tg("ladderSolo")} team={tg("ladderTeam")} className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px]" />
                         {s && s.length > 0 && (
                           <ul aria-label={ts("listLabel", { name: r.name })} className="-ml-1.5 mt-1 flex flex-wrap items-center">
                             {s.map((x) => (

@@ -30,17 +30,17 @@ export default function PokemonList({ searchParams }: PageProps<"/[locale]/pokem
 async function Body({ searchParams }: { searchParams: Params }) {
   const sp = await searchParams;
   const [t, lang, meta] = await Promise.all([getTranslations("Pokemon"), getLocale() as Promise<Lang>, getMeta()]);
-  const type = isType(sp.type) ? sp.type : "";
+  const types = (typeof sp.type === "string" ? sp.type.split(",") : []).filter(isType).slice(0, 2);
   const sort = sp.tri === "az" || !meta ? "az" : "meta";
   const forme = sp.forme === "mega" || sp.forme === "base" ? sp.forme : "";
   const q = typeof sp.q === "string" ? foldText(sp.q.trim()) : "";
   const usage = new Map((meta?.mons ?? []).map((m) => [toId(m.name), m]));
 
-  let list = SPECIES.filter((s) => (!type || s.types.includes(type)) && (!forme || (forme === "mega") === s.mega) && (!q || foldText(`${s.name} ${s.fr}`).includes(q)));
+  let list = SPECIES.filter((s) => types.every((x) => s.types.includes(x)) && (!forme || (forme === "mega") === s.mega) && (!q || foldText(`${s.name} ${s.fr}`).includes(q)));
   list = [...list].sort((a, b) =>
     sort === "meta" ? (usage.get(a.id)?.rank ?? 9999) - (usage.get(b.id)?.rank ?? 9999) || a.num - b.num : speciesName(a, lang).localeCompare(speciesName(b, lang), lang),
   );
-  const base = { type: type || undefined, tri: sort === "az" ? "az" : undefined, forme: forme || undefined, q: typeof sp.q === "string" ? sp.q : undefined };
+  const base = { type: types.join(",") || undefined, tri: sort === "az" ? "az" : undefined, forme: forme || undefined, q: typeof sp.q === "string" ? sp.q : undefined };
   const href = (change: Record<string, string | undefined>) => withParams("/pokemon-champions/pokemon", base, change);
 
   return (
@@ -50,13 +50,13 @@ async function Body({ searchParams }: { searchParams: Params }) {
         <p className="text-muted-foreground">{t("listIntro", { n: SPECIES.length })}</p>
       </header>
       <form action="/pokemon-champions/pokemon" className="flex flex-wrap gap-2" role="search">
-        {type && <input type="hidden" name="type" value={type} />}
+        {types.length > 0 && <input type="hidden" name="type" value={types.join(",")} />}
         {sort === "az" && <input type="hidden" name="tri" value="az" />}
         {forme && <input type="hidden" name="forme" value={forme} />}
         <input name="q" defaultValue={typeof sp.q === "string" ? sp.q : ""} placeholder={t("searchPokemon")} aria-label={t("searchPokemon")} className="h-10 min-w-0 flex-1 rounded-lg border border-border bg-card px-3 text-sm outline-none focus:border-info sm:max-w-sm" />
         <button className="btn-press h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand">{t("search")}</button>
       </form>
-      <TypeFilter label={t("type")} current={type} lang={lang} allLabel={t("allTypes")} href={(x) => href({ type: x })} />
+      <TypeFilter label={t("type")} current={types} max={2} lang={lang} allLabel={t("allTypes")} href={(x) => href({ type: x.join(",") || undefined })} />
       <div className="flex flex-wrap gap-x-6 gap-y-2">
         <FilterLinks
           label={t("sort")}

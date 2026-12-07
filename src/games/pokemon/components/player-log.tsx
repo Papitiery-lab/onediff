@@ -37,7 +37,7 @@ function Chip({ id, on, onClick, label, lang }: { id: string; on?: boolean; onCl
  * sent first, the opponent's team and lead, what happened and what to do better. Pokémon Champions has no public
  * history for a Nintendo account, so every result is entered here and stays in the browser.
  */
-export function PlayerLog() {
+export function PlayerLog({ refTeams = [] }: { refTeams?: { name: string; species: string[] }[] }) {
   const t = useTranslations("PokemonPlayer");
   const lang = useLocale() as Lang;
   const [battles, updateBattles] = useBattles();
@@ -57,6 +57,7 @@ export function PlayerLog() {
   const team = teams.find((x) => x.id === teamId);
   const teamMons = team?.sets.map((s) => s.species) ?? [];
   const options = useMemo<ComboOption[]>(() => SPECIES.map((s) => ({ value: s.id, label: speciesName(s, lang), aliases: [s.name, s.fr] })), [lang]);
+  const refOptions = useMemo<ComboOption[]>(() => refTeams.map((r, i) => ({ value: String(i), label: r.name })), [refTeams]);
   const toggle = (list: string[], id: string, max: number) => (list.includes(id) ? list.filter((x) => x !== id) : list.length < max ? [...list, id] : [...list.slice(1), id]);
 
   const reset = () => {
@@ -79,7 +80,9 @@ export function PlayerLog() {
     toast(win ? t("addedWin") : t("addedLoss"));
   };
 
-  const shown = battles;
+  const [withTraining, setWithTraining] = useState(true);
+  const hasTraining = battles.some((b) => b.training);
+  const shown = withTraining ? battles : battles.filter((b) => !b.training);
   const last10 = shown.slice(0, 10);
   const vsOpp = groupBy(shown, (b) => b.opp).filter((x) => x.n >= 2).sort((a, b) => a.rate - b.rate || b.n - a.n);
   const myLeads = groupBy(shown, (b) => b.lead).filter((x) => x.n >= 2).sort((a, b) => b.rate - a.rate || b.n - a.n);
@@ -103,6 +106,19 @@ export function PlayerLog() {
           </div>
         ))}
       </section>
+
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand/40 bg-brand/10 px-5 py-4">
+        <div className="space-y-0.5">
+          <p className="font-semibold">{t("trainCta")}</p>
+          <p className="text-sm text-muted-foreground">{t("trainCtaHint")}</p>
+        </div>
+        <Link href="/pokemon-champions/combat" className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-on-brand hover:opacity-90">{t("trainCta")}</Link>
+        {hasTraining && (
+          <label className="flex w-full items-center gap-2 text-xs text-muted-foreground">
+            <input type="checkbox" checked={withTraining} onChange={(e) => setWithTraining(e.target.checked)} /> {t("includeTraining")}
+          </label>
+        )}
+      </div>
 
       <section className="space-y-5 rounded-xl border border-border bg-card p-5">
         <h2 className="text-xl font-bold">{t("addGame")}</h2>
@@ -156,6 +172,9 @@ export function PlayerLog() {
 
         <div className="space-y-2">
           <p className="text-sm font-semibold">{t("oppTeam")}</p>
+          {refOptions.length > 0 && (
+            <LocalCombobox key={`ref${opp.join()}`} inputClassName={inputCls} options={refOptions} label={t("oppFromRef")} placeholder={t("oppFromRef")} className="max-w-md" onPick={(o) => { const r = refTeams[Number(o.value)]; if (!r) return; setOpp(r.species.slice(0, 6)); setOppLead([]); if (!oppName.trim()) setOppName(r.name.slice(0, 40)); }} />
+          )}
           <div className="flex flex-wrap items-center gap-2">
             {opp.map((id) => <Chip key={id} id={id} lang={lang} on={oppLead.includes(id)} label={t("oppLeadTap")} onClick={() => setOppLead(toggle(oppLead, id, limits.lead))} />)}
             {opp.length < 6 && <LocalCombobox key={opp.length} inputClassName={inputCls} options={options.filter((o) => !opp.includes(o.value))} label={t("oppAdd")} placeholder={t("oppAdd")} onPick={(o) => setOpp([...opp, o.value])} className="min-w-56 flex-1 sm:max-w-xs" />}
@@ -261,7 +280,7 @@ export function PlayerLog() {
                       <span className="hidden shrink-0 rounded-full bg-muted px-2 py-0.5 text-xs sm:inline">{t(e.mode)}</span>
                       <span className="flex shrink-0 items-center">{e.lead.map((id) => { const s = speciesById(id); return s ? <MonSprite key={id} species={s} size={28} /> : null; })}</span>
                       <span className="text-muted-foreground">{t("vs")}</span>
-                      <span className="flex min-w-0 flex-1 items-center overflow-hidden">{(e.oppLead.length ? e.oppLead : e.opp.slice(0, 2)).map((id) => { const s = speciesById(id); return s ? <MonSprite key={id} species={s} size={28} /> : null; })}<span className="ml-2 truncate text-muted-foreground">{e.oppName}</span></span>
+                      <span className="flex min-w-0 flex-1 items-center overflow-hidden">{(e.oppLead.length ? e.oppLead : e.opp.slice(0, 2)).map((id) => { const s = speciesById(id); return s ? <MonSprite key={id} species={s} size={28} /> : null; })}<span className="ml-2 truncate text-muted-foreground">{e.oppName}</span>{e.training && <span className="ml-2 shrink-0 rounded-full bg-brand/15 px-2 py-0.5 text-xs font-semibold text-brand-text">{t("training")}</span>}</span>
                     </summary>
                     <div className="space-y-3 border-t border-border px-3 py-3">
                       {tm && <p className="text-xs text-muted-foreground">{t("withTeam", { name: tm.name })}</p>}

@@ -1,13 +1,13 @@
 import { cn } from "@/lib/utils";
-import { GAME_GLYPHS, GAME_TILE_COLOR } from "./game-glyphs";
+import { GAME_GLYPHS, GAME_TILE_BACKGROUND, GAME_TILE_COLOR } from "./game-glyphs";
 
 /** The pixel pictogram of a game with its hard shadow, on a transparent square. Also the big one of the home tiles. */
 export function GameGlyph({ game, className }: { game: string; className?: string }) {
   const layers = GAME_GLYPHS[game];
   if (!layers) return null;
   return (
-    <svg aria-hidden viewBox="0 0 16 16" shapeRendering="crispEdges" className={className}>
-      <path d={layers.map(([, d]) => d).join("")} fill="rgb(18 9 4 / 0.5)" transform="translate(.5 .5)" />
+    <svg aria-hidden viewBox="-1 -1 18 18" shapeRendering="crispEdges" className={className}>
+      <path d={layers.map(([, d]) => d).join("")} fill="rgb(18 9 4 / 0.5)" transform="translate(.9 .9)" />
       {layers.map(([fill, d], i) => (
         <path key={i} d={d} fill={fill} />
       ))}
@@ -25,7 +25,7 @@ export function GameTile({ game, active = false, soon = false, className }: { ga
     <span
       aria-hidden
       className={cn("game-tile grid size-11 place-items-center rounded-xl", active && "game-tile-on", soon && "game-tile-soon", className)}
-      style={{ "--c": GAME_TILE_COLOR[game] ?? "#7a7a7a" } as React.CSSProperties}
+      style={{ "--c": GAME_TILE_COLOR[game] ?? "#7a7a7a", background: GAME_TILE_BACKGROUND[game] } as React.CSSProperties}
     >
       <GameGlyph game={game} className="size-[74%]" />
     </span>

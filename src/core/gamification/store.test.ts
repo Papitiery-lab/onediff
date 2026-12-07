@@ -32,4 +32,15 @@ describe("syncBadges", () => {
     await syncBadges(db, user, "aoe4", new Map([["style:cav", "on"]]));
     expect((await syncBadges(db, user, "lol", new Map([["style:cav", "on"]]))).first).toBe(true);
   });
+
+  it("keeps the best league: going back down loses nothing and pays nothing twice", async () => {
+    await syncBadges(db, user, "aoe4", new Map([["league:rm_solo", "platinum-2"]]));
+    const down = await syncBadges(db, user, "aoe4", new Map([["league:rm_solo", "gold-3"]]));
+    expect(down.gained).toEqual([]);
+    expect(down.lost).toEqual([]);
+    const gone = await syncBadges(db, user, "aoe4", new Map([["league:rm_solo", null]]));
+    expect(gone.lost).toEqual([]);
+    const up = await syncBadges(db, user, "aoe4", new Map([["league:rm_solo", "platinum-3"]]));
+    expect(up.gained).toEqual([{ badge: "league:rm_solo", step: "platinum-3", previous: "platinum-2" }]);
+  });
 });

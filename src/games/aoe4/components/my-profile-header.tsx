@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- avatar from Steam via aoe4world */
+import { CountryFlag } from "@/components/common/country-flag";
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import { getPlayer } from "@/games/aoe4/aoe4world/client";
@@ -60,7 +61,7 @@ export async function MyProfileHeader({ ids }: { ids: number[] }) {
             <Link href={`/aoe4/joueurs/${p.profile_id}`} className="text-2xl font-bold tracking-tight hover:text-brand-text">
               {p.name}
             </Link>
-            {p.country && <p className="text-sm text-muted-foreground">{p.country.toUpperCase()}</p>}
+            {p.country && <p className="flex items-center gap-1.5 text-sm text-muted-foreground"><CountryFlag code={p.country} /></p>}
           </>
         )}
       </div>

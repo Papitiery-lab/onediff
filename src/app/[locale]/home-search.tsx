@@ -6,6 +6,7 @@ import { Search } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { SearchHit } from "@/app/api/recherche/route";
 import { cn } from "@/lib/utils";
+import { GameTile } from "@/components/common/game-tile";
 
 const GAME_MARK: Record<
   SearchHit["game"],
@@ -184,14 +185,8 @@ export function HomeSearch() {
                         "bg-info/15 shadow-[inset_3px_0_0_var(--info)]",
                     )}
                   >
-                    <span
-                      title={g.name}
-                      className={cn(
-                        "grid size-9 shrink-0 place-items-center rounded-[9px] text-[11px] font-extrabold",
-                        g.color,
-                      )}
-                    >
-                      {g.short}
+                    <span title={g.name} className="shrink-0">
+                      <GameTile game={h.game} className="size-9 rounded-[9px]" />
                     </span>
                     <span className="min-w-0 flex-1 truncate">
                       {h.name}

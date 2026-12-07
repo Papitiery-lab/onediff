@@ -3,8 +3,13 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { stepLabel } from "@/core/gamification/tiers";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { getPlayer } from "@/games/aoe4/aoe4world/client";
-import { loadMetaGames, loadStartTimes, loadStyleProgress } from "@/games/aoe4/gamification/load";
+import { loadHabitGames, loadMetaGames, loadStartTimes, loadStyleProgress } from "@/games/aoe4/gamification/load";
 import { loadMasteries } from "@/games/aoe4/gamification/load";
+import { HABITS } from "@/games/aoe4/gamification/habits";
+import { readHabits } from "@/core/gamification/habits";
+import { ladderPeak, AOE4_LADDERS } from "@/games/aoe4/gamification/leagues";
+import { rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
+import { parseStep } from "@/core/gamification/leagues";
 import { masteryName } from "@/games/aoe4/gamification/mastery";
 import { metaBadges } from "@/games/aoe4/gamification/meta";
 import { pillarBadge } from "@/games/aoe4/gamification/moment";
@@ -20,14 +25,16 @@ import { MasteryBadge } from "./mastery-badge";
  * the highest tiers and the rarest first, with a link down to the whole collection.
  */
 export async function BadgeShowcase({ profileIds, own = false, href = "#badges" }: { profileIds: number[]; own?: boolean; href?: string }) {
-  const [t, tg, mastered, style, rhythm, metaLoad, players] = await Promise.all([
+  const [t, tg, th, mastered, style, rhythm, metaLoad, players, habitLoad] = await Promise.all([
     getTranslations("Aoe4MyAccounts"),
     getTranslations("Aoe4Gamification"),
+    getTranslations("Aoe4Habits"),
     loadMasteries(profileIds, 2500),
     loadStyleProgress(profileIds, own),
     loadStartTimes(profileIds),
     loadMetaGames(profileIds),
     Promise.all(profileIds.map((id) => getPlayer(id).catch(() => null))),
+    loadHabitGames(profileIds),
   ]);
   await io();
   const lang = (await getLocale()) === "en" ? "en" : "fr";
@@ -48,6 +55,15 @@ export async function BadgeShowcase({ profileIds, own = false, href = "#badges" 
   ];
   for (const b of untiered)
     if (b.earned) items.push({ id: b.key, glyph: b.key, tier: null, level: 1, name: b.name, step: null, score: RARITY[b.key] ?? 10 });
+
+  // Best leagues and habit levels: the same tiers as the badges, so they compete on the same scale.
+  for (const ladder of AOE4_LADDERS) {
+    const step = ladderPeak(players, ladder);
+    const p = step ? parseStep(step) : null;
+    if (step && p) items.push({ id: `league:${ladder}`, glyph: "league", tier: p.tier, level: p.tier === "conqueror" ? p.n : 1, name: th(`ladder.${ladder}`), step: rankLevelLabel(step.replace("-", "_"), lang), score: tierScore({ tier: { key: p.tier }, level: p.tier === "conqueror" ? p.n : 1 }) + 1 });
+  }
+  for (const h of readHabits(HABITS, habitLoad.games))
+    if (h.tier) items.push({ id: `habit:${h.key}`, glyph: h.key, tier: h.tier, level: 1, name: th(`habit.${h.key}.name`), step: th(`tier.${h.tier}`), score: tierScore({ tier: { key: h.tier }, level: 1 }) - 2 });
 
   const shown = pickShowcase(items);
   return (

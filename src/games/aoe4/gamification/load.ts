@@ -9,6 +9,7 @@ import { masteries, sumCounts, type CivMastery } from "./mastery";
 import { CIV_FAMILY, familyCounts, STYLE_WINDOW, styleHit, TIERED_STYLES, tieredStyles, type StyleGame, type TieredStyle } from "./styles";
 import { currentUser } from "@/core/account/current";
 import { countHits, recordHits, type BadgeHit } from "@/core/gamification/hits";
+import { habitGame, type HabitGame } from "./habits";
 import { bracketOf, civMeta, statsModeOf, type MetaByMode, type MetaGame } from "./meta";
 
 /** Runs `fn` over `items` a few at a time, to stay gentle with aoe4world. */
@@ -201,4 +202,43 @@ export async function loadStyleProgress(
     : familyCounts(style.games.reduce((m, g) => m.set(g.civilization, (m.get(g.civilization) ?? 0) + 1), new Map<string, number>()));
   for (const [k, n] of families) counts.set(k, n);
   return { recent: style.games, styles: tieredStyles(counts, style.games), complete: style.complete && civ !== null };
+}
+
+/** How many recent games the habits read: two windows of HABIT_WINDOW, to compare the last games with the ones before. */
+export const HABIT_GAMES = 24;
+
+/**
+ * The habit measures of the last games (production gaps, villagers lost…), newest first, from the aoe4world
+ * summaries (cached for days). `complete` is false when a list or a summary was missing: the habits then show
+ * but are not saved. Games without a summary (not analysed by aoe4world) are left out.
+ */
+export async function loadHabitGames(profileIds: number[]): Promise<{ games: HabitGame[]; complete: boolean }> {
+  let complete = true;
+  const lists = await Promise.all(
+    profileIds.map(async (id) => ({
+      account: id,
+      games: (
+        await getPlayerGames(id, { limit: HABIT_GAMES }).catch(() => {
+          complete = false;
+          return { games: [] };
+        })
+      ).games,
+    })),
+  );
+  const recent = mergeGames(lists)
+    .filter((g) => g.me && g.game.kind !== undefined && isListedMode(g.game.kind))
+    .slice(0, HABIT_GAMES);
+  const read = await inBatches(recent, 4, async (g) => {
+    const summary = await summaryOrNull(g.account, g.game.game_id);
+    if (!summary) {
+      complete = false;
+      return null;
+    }
+    try {
+      return habitGame(summary, g.account, { gameId: g.game.game_id, account: g.account, at: g.game.started_at });
+    } catch {
+      return null;
+    }
+  });
+  return { games: read.filter((x): x is HabitGame => x !== null), complete };
 }

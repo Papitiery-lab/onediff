@@ -34,7 +34,15 @@ export async function PlanCheckView({ check, solo, lang }: { check: PlanCheck; s
                 {p.followed
                   ? t("followedLine", { plan: t("role", { role: p.recommended }) })
                   : t("differedLine", { plan: t("role", { role: p.recommended }), played: t("openingName", { key: p.played }) })}
-                {!p.followed && <span className="block text-xs text-muted-foreground">{t(`why.${p.recommended}`)}</span>}
+                {!p.followed && (
+                  <span className="block text-xs text-muted-foreground">
+                    {check.won
+                      ? lang === "en"
+                        ? "A different plan, and it won: the best players vary their openings too (see the marks of the top players in Builds)."
+                        : "Plan différent, mais gagnant : les meilleurs joueurs varient aussi leurs ouvertures (voir les repères des meilleurs dans Builds)."
+                      : t(`why.${p.recommended}`)}
+                  </span>
+                )}
               </span>
             </p>
             {p.armies.map((a) => (

@@ -94,7 +94,12 @@ for (const civ of [...new Set(rows.map((r) => r.civ))].sort()) {
     const m = mine.filter((r) => r.opp === opp);
     if (m.length >= MIN_MATCHUP) matchups[opp] = summarize(m);
   }
-  civs[civ] = { ...summarize(mine), matchups };
+  // Two schools of play: boom (second town center within 10 minutes) and pressure (later or never).
+  const SCHOOL_TC = 600;
+  const boom = mine.filter((r) => r.k.secondTc !== null && r.k.secondTc <= SCHOOL_TC);
+  const pressure = mine.filter((r) => !(r.k.secondTc !== null && r.k.secondTc <= SCHOOL_TC));
+  const schools = boom.length >= 3 && pressure.length >= 3 ? { boom: summarize(boom), pressure: summarize(pressure) } : undefined;
+  civs[civ] = { ...summarize(mine), ...(schools && { schools }), matchups };
 }
 const patches = [...new Set(rows.map((r) => r.patch))].sort();
 writeFileSync(

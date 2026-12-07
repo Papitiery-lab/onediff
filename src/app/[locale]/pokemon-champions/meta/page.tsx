@@ -1,0 +1,78 @@
+import { Suspense } from "react";
+import { getLocale, getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { seoMetadata } from "@/core/site/seo";
+import { num, pct, type Lang } from "@/i18n/format";
+import { abilityName, itemName, moveName, speciesByName, speciesName, toId } from "@/games/pokemon/dex";
+import { ItemIcon, MonSprite, TypeBadgeView } from "@/games/pokemon/components/marks";
+import { PokemonSources } from "@/games/pokemon/components/sources";
+import { getMeta } from "@/games/pokemon/stats/client";
+
+export async function generateMetadata() {
+  const [t, locale] = await Promise.all([getTranslations("Pokemon"), getLocale()]);
+  return seoMetadata({ path: "/pokemon-champions/meta", locale, title: t("metaTitle"), description: t("metaIntro") });
+}
+
+export default function PokemonMeta() {
+  return (
+    <div className="space-y-6">
+      <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-muted/60" />}>
+        <Body />
+      </Suspense>
+      <PokemonSources smogon />
+    </div>
+  );
+}
+
+async function Body() {
+  const [t, lang, meta] = await Promise.all([getTranslations("Pokemon"), getLocale() as Promise<Lang>, getMeta()]);
+  return (
+    <>
+      <header className="space-y-2">
+        <h1 className="text-4xl font-semibold tracking-tight">{t("metaTitle")}</h1>
+        <p className="text-muted-foreground">{t("metaIntro")}</p>
+      </header>
+      {!meta ? (
+        <p className="text-muted-foreground">{t("smogonDown")}</p>
+      ) : (
+        <>
+          <p className="text-sm text-muted-foreground">{t("metaHint", { month: meta.month, battles: num(meta.battles, lang) })}</p>
+          <ol className="space-y-1.5">
+            {meta.mons.slice(0, 60).map((m) => {
+              const sp = speciesByName(m.name);
+              if (!sp) return null;
+              const item = m.items[0]?.[0];
+              return (
+                <li key={m.name}>
+                  <Link href={`/pokemon-champions/pokemon/${sp.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-border bg-card px-3 py-2 transition-colors hover:border-info/60">
+                    <span className="w-8 font-mono text-sm text-muted-foreground tabular-nums">#{m.rank}</span>
+                    <MonSprite species={sp} size={48} />
+                    <span className="min-w-36 flex-1">
+                      <span className="block font-semibold">{speciesName(sp, lang)}</span>
+                      <span className="flex gap-1">{sp.types.map((x) => <TypeBadgeView key={x} type={x} lang={lang} className="px-1.5 py-0 text-[9px]" />)}</span>
+                    </span>
+                    <span className="hidden min-w-40 text-sm md:block">
+                      {m.abilities[0] && <span className="block text-muted-foreground">{abilityName(m.abilities[0][0], lang)}</span>}
+                      {item && (
+                        <span className="flex items-center gap-1.5">
+                          <ItemIcon name={item} size={20} />
+                          {itemName(toId(item), lang) === toId(item) ? item : itemName(toId(item), lang)}
+                        </span>
+                      )}
+                    </span>
+                    <span className="hidden flex-[2] flex-wrap gap-1 lg:flex">
+                      {m.moves.slice(0, 4).map(([mv]) => (
+                        <span key={mv} className="rounded-full bg-muted px-2 py-0.5 text-xs">{moveName(toId(mv), lang) === toId(mv) ? mv : moveName(toId(mv), lang)}</span>
+                      ))}
+                    </span>
+                    <span className="font-mono text-lg font-bold tabular-nums">{pct(m.usage, lang, 1)}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+        </>
+      )}
+    </>
+  );
+}

@@ -1,4 +1,5 @@
 import type { Db } from "@/core/db";
+import { MONOTONE_BADGE, stepRank } from "./leagues";
 
 /**
  * Badges kept in the 1DIFF account, for every game. Each badge holds the last step reached
@@ -27,6 +28,10 @@ export async function syncBadges(db: Db, userId: string, game: string, now: Badg
 
   for (const [badge, step] of now) {
     const row = stored.get(badge);
+    // Leagues and habit levels only go up: a lower step (the player went back down) changes nothing, and nothing is lost.
+    if (MONOTONE_BADGE.test(badge)) {
+      if (step === null || (row && row.lost_at === null && stepRank(step) <= stepRank(row.step))) continue;
+    }
     if (step !== null && (!row || row.step !== step || row.lost_at !== null)) {
       gained.push({ badge, step, previous: row && row.lost_at === null ? row.step : null });
       await db.query(

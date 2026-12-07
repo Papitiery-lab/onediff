@@ -45,7 +45,7 @@ export const viewport: Viewport = {
   // Colours the phone's status bar and the app's title bar: night by default, cream by day.
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#120904" },
-    { media: "(prefers-color-scheme: light)", color: "#eaf4ff" },
+    { media: "(prefers-color-scheme: light)", color: "#dde6f1" },
   ],
   viewportFit: "cover",
 };
@@ -74,6 +74,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
   const locale = await getLocale();
   const t = await getTranslations("Layout");
   const tPrivacy = await getTranslations("Privacy");
+  const tNotes = await getTranslations("ReleaseNotes");
   const messages = await getMessages();
   return (
     <html
@@ -139,6 +140,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
               <InstallApp />
               <Link href="/confidentialite" className="block underline underline-offset-2 hover:text-foreground">
                 {tPrivacy("link")}
+              </Link>
+              <Link href="/notes-de-version" className="block underline underline-offset-2 hover:text-foreground">
+                {tNotes("link")}
               </Link>
             </div>
             <details className="group shrink-0 sm:max-w-sm sm:text-right">

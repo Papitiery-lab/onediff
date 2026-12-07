@@ -1,0 +1,38 @@
+name: Données TFT (CommunityDragon)
+
+# Relance scripts/tft-cdragon.mjs chaque jour. Une PR s'ouvre seulement si les fichiers de
+# src/games/tft/data changent : typiquement quand CommunityDragon publie le set en cours
+# (traits, sorts et stats des champions) ou après un patch. Pas de changement, pas de PR.
+# Réglage requis une fois : Settings > Actions > General > « Allow GitHub Actions to create and approve pull requests ».
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/tft-cdragon.mjs
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: bot/tft-data
+          add-paths: src/games/tft/data/*.json
+          commit-message: "TFT : données CommunityDragon mises à jour"
+          author: "Claude <noreply@anthropic.com>"
+          committer: "Claude <noreply@anthropic.com>"
+          title: "TFT : données CommunityDragon mises à jour"
+          body: |
+            Mise à jour automatique de `src/games/tft/data/*.json` par `scripts/tft-cdragon.mjs`
+            (recettes d'objets et, dès que CommunityDragon publie le set, traits, sorts et stats des champions).
+            Relire le diff, puis fusionner avec le prochain lot.
+          delete-branch: true

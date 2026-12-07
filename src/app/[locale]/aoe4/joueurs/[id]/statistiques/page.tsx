@@ -7,7 +7,7 @@ import { myProfiles } from "@/games/aoe4/my-profiles";
 import { AccountSwitch } from "@/games/aoe4/components/account-switch";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { mergeGames, parseProfileIds, type AccountGame } from "@/games/aoe4/aoe4world/accounts";
-import { Aoe4WorldError, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import { Aoe4WorldError, getAllPlayerGames, getPlayer } from "@/games/aoe4/aoe4world/client";
 import { digestOrNull } from "@/games/aoe4/aoe4world/digest-cache";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import {
@@ -40,8 +40,6 @@ import { digestLabel, titleHelp } from "@/games/aoe4/analysis/digest-labels";
 
 type Search = { mode?: string; saison?: string; avec?: string; seul?: string };
 
-/** Games read per account and filter: two pages of the aoe4world list. */
-const PAGES = 2;
 /** Game summaries read for the age times (cached for days once read). */
 const SUMMARIES = 20;
 /** Summaries read for the strategies, across seasons (most overlap with the ones above). */
@@ -60,12 +58,7 @@ function gamesIn(players: Player[], key: string) {
 }
 
 async function gamesOf(account: number, filter: string) {
-  const pages = await Promise.all(
-    Array.from({ length: PAGES }, (_, i) =>
-      getPlayerGames(account, { limit: 50, page: i + 1, leaderboard: filter }).catch(() => ({ games: [] })),
-    ),
-  );
-  return { account, games: pages.flatMap((p) => p.games) };
+  return { account, games: await getAllPlayerGames(account, filter) };
 }
 
 /** Opening, titles, place in the team and age times of the latest games (from their summaries). */
@@ -503,8 +496,8 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
 
       <PageSources>
         {season
-          ? t("sourcesSeason", { count: s.games, filter: t("filterLower", { key: filter.key }), season, max: PAGES * 50 })
-          : t("sources", { count: s.games, filter: t("filterLower", { key: filter.key }), max: PAGES * 50 })}
+          ? t("sourcesSeason", { count: s.games, filter: t("filterLower", { key: filter.key }), season, max: 1200 })
+          : t("sources", { count: s.games, filter: t("filterLower", { key: filter.key }), max: 1200 })}
       </PageSources>
     </div>
   );

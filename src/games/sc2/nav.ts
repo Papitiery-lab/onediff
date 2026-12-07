@@ -7,7 +7,7 @@ export const SC2_NAV: GameNav = {
   colorClass: "text-game-sc2-text",
   tabs: [
     { label: "home", href: "/sc2", exact: true, icon: "home" },
-    { label: "player", href: "/sc2/joueurs", icon: "me" },
+    { label: "myProfile", href: "/sc2/joueurs", icon: "me" },
     {
       label: "meta",
       href: "/sc2/meta",
@@ -15,9 +15,9 @@ export const SC2_NAV: GameNav = {
       links: [{ href: "/sc2/meta", label: "sc2Meta", desc: "sc2MetaDesc" }],
     },
     {
-      label: "guides",
+      label: "learn",
       href: "/sc2/encyclopedie",
-      icon: "guides",
+      icon: "learn",
       links: [
         { href: "/sc2/encyclopedie", label: "encyclopedia", desc: "sc2EncyclopediaDesc" },
         { href: "/sc2/regarder", label: "watch", desc: "sc2WatchDesc" },
@@ -31,6 +31,7 @@ export const SC2_NAV: GameNav = {
       links: [
         { href: "/sc2/classements", label: "leaderboards", desc: "sc2LeaderboardsDesc" },
         { href: "/sc2/esport", label: "tournaments", desc: "tournamentsDesc" },
+        { href: "/pronostics", label: "predictions", desc: "predictionsDesc" },
       ],
     },
   ],

@@ -7,27 +7,34 @@ export const POKEMON_NAV: GameNav = {
   colorClass: "text-game-pkm-text",
   tabs: [
     { label: "home", href: "/pokemon-champions", exact: true, icon: "home" },
+    { label: "myProfile", href: "/pokemon-champions/joueur", icon: "me" },
+    { label: "meta", href: "/pokemon-champions/meta", icon: "meta", links: [{ href: "/pokemon-champions/meta", label: "pkmMeta", desc: "pkmMetaDesc" }] },
     {
-      label: "pokedex",
+      label: "learn",
       href: "/pokemon-champions/pokemon",
-      icon: "guides",
+      icon: "learn",
       links: [
         { href: "/pokemon-champions/pokemon", label: "pokemonList", desc: "pokemonListDesc" },
         { href: "/pokemon-champions/attaques", label: "attacks", desc: "attacksDesc" },
         { href: "/pokemon-champions/objets", label: "items", desc: "pkmItemsDesc" },
+        { href: "/pokemon-champions/videos", label: "videos" },
       ],
     },
     {
-      label: "pkmTeams",
+      label: "tools",
       href: "/pokemon-champions/equipes",
       icon: "tools",
       links: [
         { href: "/pokemon-champions/equipes", label: "replicaTeams", desc: "replicaTeamsDesc" },
         { href: "/pokemon-champions/constructeur", label: "teamBuilder", desc: "teamBuilderDesc" },
         { href: "/pokemon-champions/simulateur", label: "pkmSimulator", desc: "pkmSimulatorDesc" },
+        { href: "/pokemon-champions/combat", label: "pkmArena", desc: "pkmArenaDesc" },
       ],
     },
-    { label: "competition", href: "/pokemon-champions/esport", icon: "competition", links: [{ href: "/pokemon-champions/esport", label: "tournaments", desc: "pkmTournamentsDesc" }] },
-    { label: "myResults", href: "/pokemon-champions/joueur", icon: "me" },
+    { label: "competition", href: "/pokemon-champions/esport", icon: "competition", links: [
+        { href: "/pokemon-champions/esport", label: "tournaments", desc: "pkmTournamentsDesc" },
+        { href: "/pronostics", label: "predictions", desc: "predictionsDesc" },
+      ],
+    },
   ],
 };

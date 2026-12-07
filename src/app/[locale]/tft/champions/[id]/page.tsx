@@ -82,7 +82,7 @@ async function Fiche({ params }: { params: Promise<{ id: string }> }) {
             {STATS.filter((k) => detail.stats![k] !== undefined).map((k) => (
               <div key={k} className="rounded-xl border border-border bg-card px-3 py-2">
                 <dt className="text-xs text-muted-foreground">{t(`stat.${k}`)}</dt>
-                <dd className="font-mono tabular-nums">{k === "critChance" ? `${Math.round((detail.stats![k] ?? 0) * 100)} %` : num(detail.stats![k]!, lang)}</dd>
+                <dd className="font-mono tabular-nums">{k === "critChance" ? `${Math.round((detail.stats![k] ?? 0) * 100)} %` : num(detail.stats![k]!, lang, k === "attackSpeed" ? 2 : 0)}</dd>
               </div>
             ))}
           </dl>

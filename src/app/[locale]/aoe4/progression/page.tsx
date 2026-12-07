@@ -1,8 +1,10 @@
+import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { io } from "next/cache";
 import { Flame, Medal, Target, Trophy } from "lucide-react";
 import { myProfiles } from "@/games/aoe4/my-profiles";
+import { AccountsSummary } from "@/components/common/accounts-summary";
 import { MyProfileHeader } from "@/games/aoe4/components/my-profile-header";
 import { mergeGames, parseProfileIds, type AccountGame } from "@/games/aoe4/aoe4world/accounts";
 import { summaryOrNull, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
@@ -20,6 +22,8 @@ import {
   type Goal,
 } from "@/games/aoe4/coach/coach";
 import { FOCUS_TOPICS, proInsightsFor, type MatchedInsight } from "@/games/aoe4/analysis/pro-insights";
+import { HabitCards } from "@/games/aoe4/components/habit-cards";
+import { LeagueCards } from "@/games/aoe4/components/league-cards";
 import { CivMasteries } from "@/games/aoe4/components/civ-masteries";
 import { GamificationHelp } from "@/games/aoe4/components/gamification-help";
 import { BadgeSync } from "@/games/aoe4/components/badge-sync";
@@ -33,7 +37,7 @@ import { StyleBadges } from "@/games/aoe4/components/style-badges";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-export const metadata = { title: "Mon profil" };
+export const metadata = { title: "Ma progression" };
 
 type Search = { ids?: string; mode?: string; compte?: string };
 const PATH = "/aoe4/progression";
@@ -147,6 +151,7 @@ async function Seasons({ id }: { id: number }) {
 
 async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
+  const th = await getTranslations("Aoe4Habits");
   // By default all the player's own accounts added up; ?compte= narrows to one of them.
   const mine = sp.ids ? [] : await myProfiles();
   const one = mine.find((id) => String(id) === sp.compte);
@@ -211,6 +216,10 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
 
   return (
     <>
+      <Suspense fallback={null}>
+        <AccountsSummary />
+      </Suspense>
+
       <Suspense fallback={null}>
         <MyProfileHeader ids={ids} />
       </Suspense>
@@ -347,6 +356,20 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
         </Card>
       </section>
 
+      <section id="ligues" className="scroll-mt-24 space-y-3">
+        <h2 className="text-lg font-semibold">{th("leaguesTitle")}</h2>
+        <Suspense fallback={<p className="text-sm text-muted-foreground">…</p>}>
+          <LeagueCards profileIds={ids} />
+        </Suspense>
+      </section>
+
+      <section id="habitudes" className="scroll-mt-24 space-y-3">
+        <h2 className="text-lg font-semibold">{th("habitsTitle")}</h2>
+        <Suspense fallback={<p className="animate-pulse text-sm text-muted-foreground">Lecture de tes dernières parties…</p>}>
+          <HabitCards profileIds={ids} />
+        </Suspense>
+      </section>
+
       <section id="badges" className="scroll-mt-24 space-y-3">
         <h2 className="text-lg font-semibold">Badges de la semaine</h2>
         <Suspense fallback={<p className="text-sm text-muted-foreground">Calcul de tes badges…</p>}>
@@ -387,7 +410,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
 export default function ProgressPage({ searchParams }: PageProps<"/[locale]/aoe4/progression">) {
   return (
     <section className="space-y-6">
-      <h1 className="text-4xl font-semibold tracking-tight">Mon profil</h1>
+      <h1 className="text-4xl font-semibold tracking-tight">Ma progression</h1>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">Calcul de ton bilan…</p>}>
         <Progress searchParams={searchParams as Promise<Search>} />
       </Suspense>

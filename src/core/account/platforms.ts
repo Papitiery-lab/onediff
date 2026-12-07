@@ -22,12 +22,16 @@ export const PLATFORMS: Platform[] = [
   { id: "steam", name: "Steam", status: "active", games: ["aoe4"], color: "#66c0f4" },
   // AoE IV on Xbox has no sign-in we can use: the player adds their aoe4world profile.
   { id: "xbox", name: "Xbox", status: "manual", games: ["aoe4"], color: "#2ca243" },
-  // Riot Sign On waits for a Riot key; a Riot ID typed by hand will work for LoL and TFT (not Valorant).
-  { id: "riot", name: "Riot ID", status: "soon", games: ["lol", "tft"], color: "#ff4655" },
+  // Riot Sign On waits for a Riot key: until then a Riot ID is typed by hand ("non vérifié"), several allowed.
+  // For LoL and TFT (not Valorant).
+  { id: "riot", name: "Riot ID", status: "manual", games: ["lol", "tft"], color: "#ff4655" },
   // Battle.net OAuth (BLIZZARD_CLIENT_ID/SECRET): verified BattleTag, for StarCraft II and WoW.
   { id: "battlenet", name: "Battle.net", status: "active", games: ["sc2", "wow"], color: "#3d8bff" },
   { id: "faceit", name: "FACEIT", status: "soon", games: ["cs"], color: "#ff5500" },
 ];
+
+/** Most accounts of one platform a player can link (BattleTags, Riot IDs…). */
+export const MAX_PER_PLATFORM = 10;
 
 export const PLATFORM_IDS = PLATFORMS.map((p) => p.id);
 
