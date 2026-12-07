@@ -1,0 +1,27 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { currentUser, LINK_STATE_COOKIE } from "@/core/account/current";
+import { savePlatformAccount } from "@/core/account/store";
+import { battlenetUser } from "@/core/auth/battlenet";
+
+/** Battle.net sends the player back here with a one-time code; the BattleTag is stored as a verified account. */
+export async function GET(request: NextRequest) {
+  const origin = request.nextUrl.origin;
+  const p = request.nextUrl.searchParams;
+  const done = (q: string) => {
+    const res = NextResponse.redirect(`${origin}/compte?${q}`);
+    res.cookies.delete(LINK_STATE_COOKIE);
+    return res;
+  };
+  if (!p.get("state") || p.get("state") !== request.cookies.get(LINK_STATE_COOKIE)?.value) return done("erreur=session");
+  const code = p.get("code");
+  if (!code) return done("erreur=annule");
+  const c = await currentUser();
+  if (!c) return done("erreur=connexion-requise");
+  const user = await battlenetUser(code, `${origin}/connexion/battlenet/retour`).catch((e) => {
+    console.error(e);
+    return null;
+  });
+  if (!user) return done("erreur=battlenet");
+  await savePlatformAccount(c.db, c.user.id, { platform: "battlenet", externalId: String(user.id), label: user.battletag, verified: true });
+  return done("ajout=battlenet");
+}

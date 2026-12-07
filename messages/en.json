@@ -114,6 +114,9 @@
       "ajout:discord": "Discord added: it now opens this account.",
       "ajout:email": "Email added: it now opens this account.",
       "ajout:favori": "Player added to your favorites.",
+      "ajout:battlenet": "Battle.net linked: your BattleTag is now verified.",
+      "erreur:battlenet": "Battle.net did not confirm the sign-in. Try again.",
+      "erreur:connexion-requise": "Sign in to your 1DIFF account first, then link Battle.net.",
       "ajout:email-envoye": "Link sent. Open the email on this device: the link works for 15 minutes, once.",
       "erreur:deja-relie": "This account is already linked to another 1DIFF account. Sign out, then sign in with it.",
       "erreur:derniere-methode": "Keep at least one way to sign in.",
@@ -130,6 +133,7 @@
     "platforms": "Platforms",
     "platformSoon": "Soon",
     "platformLinked": "Linked",
+    "unlink": "Unlink",
     "platformLink": "Link",
     "platformManual": "Add my profile"
   },
@@ -1805,7 +1809,7 @@
   "Predictions": {
     "metaTitle": "Esports predictions",
     "title": "Predictions",
-    "rules": "Pick the winner of a match before it starts. Every right pick earns 10 points, and your total earns a badge from Bronze to Conqueror. No money involved, just the fun of calling it right.",
+    "rules": "Pick the winner of a match before it starts. Every right pick earns 10 points and a badge from Bronze to Conqueror. You can also stake 1Coins, 1DIFF's fictional currency: everyone starts with 1,000, and right pickers share the match's stakes. No real money, ever.",
     "pitch": "Who will win? Vote before the match starts, 10 points if you call it right.",
     "signIn": "Sign in to vote",
     "vote": "Your prediction",
@@ -1829,7 +1833,18 @@
     "history": "Your latest predictions",
     "loading": "Loading…",
     "unavailable": "Predictions are coming soon.",
-    "source": "Matches and results: Liquipedia, refreshed every few minutes during tournaments."
+    "source": "Matches and results: Liquipedia, refreshed every few minutes during tournaments.",
+    "savedBet": "Prediction saved: {name}, {stake} 1Coins staked",
+    "notEnough": "Not enough 1Coins for that stake.",
+    "stakeLabel": "1Coins stake",
+    "noStake": "No stake",
+    "allIn": "All in ({n})",
+    "available": "{n} 1Coins available",
+    "wonBet": "Well called! +{points} points and +{coins} 1Coins",
+    "lostBet": "Missed this time, {coins} 1Coins lost. You'll get the next one.",
+    "pendingBet": "{coins} 1Coins staked, waiting for the result.",
+    "inPlay": "{n} 1Coins in play",
+    "byPoints": "Points"
   },
   "Pokemon": {
     "homeTitle": "Pokémon Champions",

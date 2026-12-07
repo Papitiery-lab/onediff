@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { getDb, hasDatabase, type Db } from "@/core/db";
-import { gameAccounts, identities, SESSION_DAYS, userForSession, type GameAccount, type Identity, type User } from "./store";
+import { gameAccounts, identities, platformAccounts, SESSION_DAYS, userForSession, type GameAccount, type Identity, type PlatformAccount, type User } from "./store";
 
 export const USER_COOKIE = "1diff_sid";
 export const LINK_STATE_COOKIE = "1diff_oauth_state";
@@ -25,16 +25,17 @@ export async function currentUser(): Promise<{ db: Db; user: User } | null> {
   return user ? { db, user } : null;
 }
 
-export type AccountView = { user: User; identities: Identity[]; mine: GameAccount[]; favorites: GameAccount[] };
+export type AccountView = { user: User; identities: Identity[]; mine: GameAccount[]; favorites: GameAccount[]; platforms: PlatformAccount[] };
 
 export async function currentAccount(): Promise<AccountView | null> {
   const c = await currentUser();
   if (!c) return null;
-  const [ids, games] = await Promise.all([identities(c.db, c.user.id), gameAccounts(c.db, c.user.id)]);
+  const [ids, games, platforms] = await Promise.all([identities(c.db, c.user.id), gameAccounts(c.db, c.user.id), platformAccounts(c.db, c.user.id)]);
   return {
     user: c.user,
     identities: ids,
     mine: games.filter((g) => g.kind === "mine"),
     favorites: games.filter((g) => g.kind === "favorite"),
+    platforms,
   };
 }

@@ -34,3 +34,27 @@ export function outcome(pick: Pick, pickName: string, winner: 1 | 2, sides: [str
   if (sides[pick - 1] !== pickName) return { status: "void", points: 0 };
   return pick === winner ? { status: "won", points: POINTS_PER_WIN } : { status: "lost", points: 0 };
 }
+
+/**
+ * 1Coins (Martin, 07/12/2026): a fictional currency, never real money. Everyone starts with 1000, bets any amount
+ * on a pick before the match starts, and the winners share the pool of all stakes on that match in proportion
+ * to what they staked (parimutuel). Nobody on the winning side, or a voided draw: stakes are refunded.
+ * A player who loses everything is always back to 100 coins, so nobody is locked out.
+ */
+export const START_COINS = 1000;
+export const MIN_COINS = 100;
+export const COIN = "1Coins";
+
+/** Payouts of one match: each valid bet's coins back (winners' share of the pool, refunds, or 0). */
+export function payouts(bets: { id: string; stake: number; status: "won" | "lost" | "void" }[]): Map<string, number> {
+  const out = new Map<string, number>();
+  const valid = bets.filter((b) => b.status !== "void");
+  const pool = valid.reduce((n, b) => n + b.stake, 0);
+  const winners = valid.filter((b) => b.status === "won").reduce((n, b) => n + b.stake, 0);
+  for (const b of bets) {
+    if (b.status === "void" || (winners === 0 && b.status === "lost")) out.set(b.id, b.stake);
+    else if (b.status === "lost") out.set(b.id, 0);
+    else out.set(b.id, winners === 0 ? b.stake : Math.floor((b.stake * pool) / winners));
+  }
+  return out;
+}

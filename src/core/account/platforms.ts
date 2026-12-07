@@ -24,7 +24,8 @@ export const PLATFORMS: Platform[] = [
   { id: "xbox", name: "Xbox", status: "manual", games: ["aoe4"], color: "#2ca243" },
   // Riot Sign On waits for a Riot key; a Riot ID typed by hand will work for LoL and TFT (not Valorant).
   { id: "riot", name: "Riot ID", status: "soon", games: ["lol", "tft"], color: "#ff4655" },
-  { id: "battlenet", name: "Battle.net", status: "soon", games: ["wow"], color: "#3d8bff" },
+  // Battle.net OAuth (BLIZZARD_CLIENT_ID/SECRET): verified BattleTag, for StarCraft II and WoW.
+  { id: "battlenet", name: "Battle.net", status: "active", games: ["sc2", "wow"], color: "#3d8bff" },
   { id: "faceit", name: "FACEIT", status: "soon", games: ["cs"], color: "#ff5500" },
 ];
 
