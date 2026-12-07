@@ -2834,7 +2834,15 @@
     "slot_tabard": "Tabard",
     "itemLevel": "Niveau d'objet {n}",
     "itemRequires": "Niveau requis {n}",
-    "seeWowhead": "Voir aussi sur Wowhead"
+    "seeWowhead": "Voir aussi sur Wowhead",
+    "equipmentTitle": "Équipement",
+    "talentsTitle": "Talents ({spec})",
+    "stat_main": "Stat principale",
+    "stat_stamina": "Endurance",
+    "stat_crit": "Critique",
+    "stat_haste": "Hâte",
+    "stat_mastery": "Maîtrise",
+    "stat_versatility": "Polyvalence"
   },
   "PokemonArena": {
     "builderTeam": "Mon équipe du constructeur",

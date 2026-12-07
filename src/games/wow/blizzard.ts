@@ -230,3 +230,81 @@ export async function getItem(id: number, locale = "fr_FR"): Promise<ItemInfo | 
     return null;
   }
 }
+
+export type ArmoryItem = { slot: string; slotType: string; id: number; name: string; quality: string; level: number | null; icon: string | null; enchant: string | null; gems: number };
+export type ArmoryStat = { label: string; value: number; pct?: number };
+export type ArmoryTalents = { spec: string; active: boolean; talents: { id: number; name: string; rank: number }[] };
+export type Armory = { render: string | null; avatar: string | null; items: ArmoryItem[]; stats: ArmoryStat[]; specs: ArmoryTalents[] };
+
+/**
+ * What the Blizzard armory shows beyond the summary: character render, equipment with icons, main stats, specs and chosen talents.
+ * Retail, one call per block, all optional: a block that fails is simply left out. Null without key.
+ */
+export async function getArmory(region: string, realm: string, name: string, locale = "fr_FR"): Promise<Armory | null> {
+  "use cache: remote";
+  const t = await token();
+  if (!t) return null;
+  const base = `https://${region}.api.blizzard.com/profile/wow/character/${encodeURIComponent(realm)}/${encodeURIComponent(name.toLowerCase())}`;
+  const q = `namespace=profile-${region}&locale=${locale}`;
+  const get = async <T>(sub: string): Promise<T | null> => {
+    try {
+      const r = await fetch(`${base}/${sub}?${q}`, { headers: { Authorization: `Bearer ${t}` } });
+      return r.ok ? ((await r.json()) as T) : null;
+    } catch {
+      return null;
+    }
+  };
+  type Named = { name?: string; type?: string };
+  const [eq, media, st, sp] = await Promise.all([
+    get<{ equipped_items?: { slot?: Named; item?: { id?: number }; name?: string; quality?: Named; level?: { value?: number }; enchantments?: { display_string?: string }[]; sockets?: unknown[] }[] }>("equipment"),
+    get<{ assets?: { key?: string; value?: string }[] }>("character-media"),
+    get<{ strength?: { effective?: number }; agility?: { effective?: number }; intellect?: { effective?: number }; stamina?: { effective?: number }; melee_crit?: { rating?: number; value?: number }; spell_crit?: { rating?: number; value?: number }; melee_haste?: { rating?: number; value?: number }; mastery?: { rating?: number; value?: number }; versatility?: number; versatility_damage_done_bonus?: number; health?: number }>("statistics"),
+    get<{ specializations?: { specialization?: Named; loadouts?: { is_active?: boolean; selected_class_talents?: { tooltip?: { talent?: { id?: number; name?: string }; spell_tooltip?: { spell?: { name?: string } } }; rank?: number }[]; selected_spec_talents?: { tooltip?: { talent?: { id?: number; name?: string }; spell_tooltip?: { spell?: { name?: string } } }; rank?: number }[] }[] }[]; active_specialization?: Named }>("specializations"),
+  ]);
+  if (!eq && !media && !st && !sp) {
+    cacheLife("minutes");
+    return null;
+  }
+  const items = await Promise.all(
+    (eq?.equipped_items ?? []).flatMap((i) => (i.item?.id ? [i] : [])).map(async (i): Promise<ArmoryItem> => {
+      const info = await getItem(i.item!.id!, locale);
+      return {
+        slot: i.slot?.name ?? "",
+        slotType: i.slot?.type ?? "",
+        id: i.item!.id!,
+        name: i.name ?? info?.name ?? "",
+        quality: i.quality?.type ?? info?.quality ?? "COMMON",
+        level: i.level?.value ?? info?.level ?? null,
+        icon: info?.icon ?? null,
+        enchant: i.enchantments?.[0]?.display_string ?? null,
+        gems: i.sockets?.length ?? 0,
+      };
+    }),
+  );
+  const asset = (k: string) => media?.assets?.find((a) => a.key === k)?.value ?? null;
+  const stats: ArmoryStat[] = [];
+  const push = (label: string, value: number | undefined, pct?: number) => value ? stats.push({ label, value: Math.round(value), pct: pct === undefined ? undefined : Math.round(pct * 10) / 10 }) : null;
+  const main = st && Math.max(st.strength?.effective ?? 0, st.agility?.effective ?? 0, st.intellect?.effective ?? 0);
+  push("main", main || undefined);
+  push("stamina", st?.stamina?.effective);
+  push("crit", st?.spell_crit?.rating || st?.melee_crit?.rating, st?.spell_crit?.value || st?.melee_crit?.value);
+  push("haste", st?.melee_haste?.rating, st?.melee_haste?.value);
+  push("mastery", st?.mastery?.rating, st?.mastery?.value);
+  push("versatility", st?.versatility, st?.versatility_damage_done_bonus);
+  const active = sp?.active_specialization?.name;
+  const specs = (sp?.specializations ?? []).map((s): ArmoryTalents => {
+    const l = s.loadouts?.find((x) => x.is_active) ?? s.loadouts?.[0];
+    const sel = [...(l?.selected_class_talents ?? []), ...(l?.selected_spec_talents ?? [])];
+    return {
+      spec: s.specialization?.name ?? "",
+      active: s.specialization?.name === active,
+      talents: sel.flatMap((x) => {
+        const tl = x.tooltip?.talent;
+        const nm = tl?.name ?? x.tooltip?.spell_tooltip?.spell?.name;
+        return tl?.id && nm ? [{ id: tl.id, name: nm, rank: x.rank ?? 1 }] : [];
+      }),
+    };
+  });
+  cacheLife("hours");
+  return { render: asset("main-raw") ?? asset("main"), avatar: asset("avatar"), items, stats, specs };
+}

@@ -2834,7 +2834,15 @@
     "slot_tabard": "Tabard",
     "itemLevel": "Item level {n}",
     "itemRequires": "Requires level {n}",
-    "seeWowhead": "Also on Wowhead"
+    "seeWowhead": "Also on Wowhead",
+    "equipmentTitle": "Equipment",
+    "talentsTitle": "Talents ({spec})",
+    "stat_main": "Main stat",
+    "stat_stamina": "Stamina",
+    "stat_crit": "Critical strike",
+    "stat_haste": "Haste",
+    "stat_mastery": "Mastery",
+    "stat_versatility": "Versatility"
   },
   "PokemonArena": {
     "builderTeam": "My team from the builder",
