@@ -312,7 +312,9 @@
     "predictions": "Predictions",
     "predictionsDesc": "Bet 1Coins on matches",
     "pkmSimulator": "Simulator",
-    "pkmSimulatorDesc": "Damage, crits, weather and terrains"
+    "pkmSimulatorDesc": "Damage, crits, weather and terrains",
+    "pkmMeta": "Current meta",
+    "pkmMetaDesc": "The most played Pokémon"
   },
   "Lol": {
     "loading": "Loading…",
@@ -2041,7 +2043,9 @@
     "sourcesDisclaimer": "Pokémon Champions and its characters belong to The Pokémon Company, Nintendo and Game Freak. 1DIFF is not affiliated with them.",
     "simTitle": "Battle simulator",
     "simIntro": "One Pokémon against another, with the items, natures and points most played in ranked. Change anything and see the damage with and without a critical hit.",
-    "simulate": "Simulate a battle"
+    "simulate": "Simulate a battle",
+    "metaTitle": "Current meta",
+    "metaIntro": "The most played Pokémon in ranked, with their most common ability, item and moves."
   },
   "PokemonBuilder": {
     "stat": {
@@ -2145,7 +2149,8 @@
     "vs": "vs",
     "withTeam": "Team: {name}",
     "brought": "Brought",
-    "simulateVs": "Simulate this matchup"
+    "simulateVs": "Simulate this matchup",
+    "oppFromRef": "Pick a reference team"
   },
   "Tft": {
     "title": "Teamfight Tactics",

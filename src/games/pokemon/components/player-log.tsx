@@ -37,7 +37,7 @@ function Chip({ id, on, onClick, label, lang }: { id: string; on?: boolean; onCl
  * sent first, the opponent's team and lead, what happened and what to do better. Pokémon Champions has no public
  * history for a Nintendo account, so every result is entered here and stays in the browser.
  */
-export function PlayerLog() {
+export function PlayerLog({ refTeams = [] }: { refTeams?: { name: string; species: string[] }[] }) {
   const t = useTranslations("PokemonPlayer");
   const lang = useLocale() as Lang;
   const [battles, updateBattles] = useBattles();
@@ -57,6 +57,7 @@ export function PlayerLog() {
   const team = teams.find((x) => x.id === teamId);
   const teamMons = team?.sets.map((s) => s.species) ?? [];
   const options = useMemo<ComboOption[]>(() => SPECIES.map((s) => ({ value: s.id, label: speciesName(s, lang), aliases: [s.name, s.fr] })), [lang]);
+  const refOptions = useMemo<ComboOption[]>(() => refTeams.map((r, i) => ({ value: String(i), label: r.name })), [refTeams]);
   const toggle = (list: string[], id: string, max: number) => (list.includes(id) ? list.filter((x) => x !== id) : list.length < max ? [...list, id] : [...list.slice(1), id]);
 
   const reset = () => {
@@ -156,6 +157,9 @@ export function PlayerLog() {
 
         <div className="space-y-2">
           <p className="text-sm font-semibold">{t("oppTeam")}</p>
+          {refOptions.length > 0 && (
+            <LocalCombobox key={`ref${opp.join()}`} inputClassName={inputCls} options={refOptions} label={t("oppFromRef")} placeholder={t("oppFromRef")} className="max-w-md" onPick={(o) => { const r = refTeams[Number(o.value)]; if (!r) return; setOpp(r.species.slice(0, 6)); setOppLead([]); if (!oppName.trim()) setOppName(r.name.slice(0, 40)); }} />
+          )}
           <div className="flex flex-wrap items-center gap-2">
             {opp.map((id) => <Chip key={id} id={id} lang={lang} on={oppLead.includes(id)} label={t("oppLeadTap")} onClick={() => setOppLead(toggle(oppLead, id, limits.lead))} />)}
             {opp.length < 6 && <LocalCombobox key={opp.length} inputClassName={inputCls} options={options.filter((o) => !opp.includes(o.value))} label={t("oppAdd")} placeholder={t("oppAdd")} onPick={(o) => setOpp([...opp, o.value])} className="min-w-56 flex-1 sm:max-w-xs" />}
