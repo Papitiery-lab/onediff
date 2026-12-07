@@ -7,8 +7,8 @@ export async function generateMetadata() {
   return { title: (await getTranslations("Wow"))("pvpTitle") };
 }
 
-export default async function Page(props: PageProps<"/[locale]/wow/guides/pvp">) {
-  const [t, sp] = await Promise.all([getTranslations("Wow"), props.searchParams]);
+async function Body({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const [t, sp] = await Promise.all([getTranslations("Wow"), searchParams]);
   const bracket = parseBracket(sp.mode);
   return (
     <div className="space-y-6">
@@ -22,5 +22,13 @@ export default async function Page(props: PageProps<"/[locale]/wow/guides/pvp">)
       </Suspense>
       <WowSources />
     </div>
+  );
+}
+
+export default function Page(props: PageProps<"/[locale]/wow/guides/pvp">) {
+  return (
+    <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-muted/60" />}>
+      <Body searchParams={props.searchParams} />
+    </Suspense>
   );
 }
