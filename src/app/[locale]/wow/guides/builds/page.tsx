@@ -1,0 +1,155 @@
+import { Suspense } from "react";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { EmptyState } from "@/components/common/empty-state";
+import { PageSources } from "@/components/common/page-sources";
+import { num } from "@/i18n/format";
+import { getLocale } from "next-intl/server";
+import { popularGear, popularTalents, type RankedPlayer } from "@/games/wow/builds";
+import { WCL, getClasses, getEncounterTop, getZones, hasWclKey, type WclClass, type WclZone } from "@/games/wow/wcl";
+
+export async function generateMetadata() {
+  return { title: (await getTranslations("Wow"))("buildsTitle") };
+}
+
+type SP = Promise<Record<string, string | string[] | undefined>>;
+const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
+const CARD = "rounded-xl border border-border bg-card";
+const HEALER_SPECS = new Set(["holy", "restoration", "mistweaver", "preservation", "discipline"]);
+const chip = (on: boolean) => `rounded-lg border px-3 py-1.5 text-sm ${on ? "border-info bg-info/15 font-semibold" : "border-border hover:border-info/60"}`;
+
+async function Results({ cls, spec, zone }: { cls: WclClass; spec: WclClass["specs"][number]; zone: WclZone }) {
+  const [t, lang] = await Promise.all([getTranslations("Wow"), getLocale() as Promise<"fr" | "en">]);
+  const metric = HEALER_SPECS.has(spec.slug.toLowerCase()) ? "hps" : "dps";
+  const lists = await Promise.all(zone.encounters.slice(0, 10).map((e) => getEncounterTop(e.id, cls.slug, spec.slug, metric)));
+  const players: RankedPlayer[] = lists.flatMap((l) => (l ?? []).slice(0, 25));
+  if (lists.every((l) => l === null)) return <EmptyState>{t("wclDown")}</EmptyState>;
+  if (players.length === 0) return <EmptyState>{t("buildsNone")}</EmptyState>;
+  const talents = popularTalents(players, 24);
+  const gear = popularGear(players);
+  const best = [...players].sort((a, b) => b.amount - a.amount).slice(0, 10);
+  return (
+    <div className="space-y-8">
+      <p className="text-sm text-muted-foreground">{t("buildsBasis", { n: players.length, zone: zone.name })}</p>
+      {talents.length > 0 && (
+        <section className="space-y-2">
+          <h2 className="text-lg font-semibold">{t("buildsTalents")}</h2>
+          <ul className="grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
+            {talents.map((x) => (
+              <li key={x.id || x.name} className="space-y-0.5">
+                <div className="flex justify-between gap-2 text-sm">
+                  <span className="truncate font-medium">{x.name}</span>
+                  <span className="score text-muted-foreground">{Math.round(x.share * 100)} %</span>
+                </div>
+                <div className="h-1.5 overflow-hidden rounded-full bg-muted">
+                  <div className="h-full rounded-full bg-brand" style={{ width: `${Math.max(3, x.share * 100)}%` }} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {gear.length > 0 && (
+        <section className="space-y-2">
+          <h2 className="text-lg font-semibold">{t("buildsGear")}</h2>
+          <ul className={`${CARD} divide-y divide-border px-3 sm:px-4`}>
+            {gear.map((g) => (
+              <li key={g.slot} className="grid gap-x-4 gap-y-0.5 py-2.5 text-sm sm:grid-cols-[9rem_1fr]">
+                <span className="text-muted-foreground">{t(`slot_${g.slot}` as "slot_head")}</span>
+                <span className="flex flex-wrap gap-x-4 gap-y-0.5">
+                  {g.items.map((i, k) => (
+                    <span key={i.id || i.name} className={k === 0 ? "font-semibold" : "text-muted-foreground"}>
+                      {i.name} <span className="score text-xs">{Math.round(i.share * 100)} %{i.itemLevel ? ` · ${i.itemLevel}` : ""}</span>
+                    </span>
+                  ))}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <section className="space-y-2">
+        <h2 className="text-lg font-semibold">{t("buildsBest")}</h2>
+        <ol className={`${CARD} divide-y divide-border px-3 sm:px-4`}>
+          {best.map((p, i) => (
+            <li key={`${p.name}-${i}`} className="flex items-center gap-3 py-2 text-sm">
+              <span className="score w-6 text-muted-foreground">{i + 1}</span>
+              <span className="min-w-0 flex-1 truncate font-medium">{p.name}</span>
+              <span className="hidden truncate text-muted-foreground sm:block">{[p.server, p.region].filter(Boolean).join(" · ")}</span>
+              <span className="score">{num(p.amount, lang)}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
+  );
+}
+
+async function Builder({ searchParams }: { searchParams: SP }) {
+  const sp = await searchParams;
+  const t = await getTranslations("Wow");
+  if (!hasWclKey()) return <EmptyState>{t("wclNoKey")}</EmptyState>;
+  const [classes, zones] = await Promise.all([getClasses(), getZones()]);
+  if (!classes || !zones || zones.length === 0) return <EmptyState>{t("wclDown")}</EmptyState>;
+  const cls = classes.find((c) => c.slug === one(sp.classe)) ?? null;
+  const spec = cls?.specs.find((s) => s.slug === one(sp.spec)) ?? cls?.specs[0] ?? null;
+  const zone = zones.find((z) => String(z.id) === one(sp.zone)) ?? zones[0];
+  const href = (o: Record<string, string>) => `/wow/guides/builds?${new URLSearchParams({ ...(cls ? { classe: cls.slug } : {}), ...(spec ? { spec: spec.slug } : {}), zone: String(zone.id), ...o })}`;
+  return (
+    <div className="space-y-6">
+      <div className="space-y-3">
+        <div className="flex flex-wrap gap-2" role="group" aria-label={t("buildsClass")}>
+          {classes.map((c) => (
+            <Link key={c.slug} href={`/wow/guides/builds?${new URLSearchParams({ classe: c.slug, zone: String(zone.id) })}`} className={chip(c.slug === cls?.slug)}>
+              {c.name}
+            </Link>
+          ))}
+        </div>
+        {cls && (
+          <div className="flex flex-wrap gap-2" role="group" aria-label={t("buildsSpec")}>
+            {cls.specs.map((s) => (
+              <Link key={s.slug} href={href({ spec: s.slug })} className={chip(s.slug === spec?.slug)}>
+                {s.name}
+              </Link>
+            ))}
+          </div>
+        )}
+        <div className="flex flex-wrap gap-2" role="group" aria-label={t("buildsZone")}>
+          {zones.slice(0, 6).map((z) => (
+            <Link key={z.id} href={href({ zone: String(z.id) })} className={chip(z.id === zone.id)}>
+              {z.name}
+            </Link>
+          ))}
+        </div>
+      </div>
+      {!cls || !spec ? (
+        <EmptyState>{t("buildsPick")}</EmptyState>
+      ) : (
+        <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
+          <Results cls={cls} spec={spec} zone={zone} />
+        </Suspense>
+      )}
+    </div>
+  );
+}
+
+export default async function Page({ searchParams }: PageProps<"/[locale]/wow/guides/builds">) {
+  const t = await getTranslations("Wow");
+  return (
+    <div className="space-y-8">
+      <header className="space-y-1">
+        <h1 className="text-4xl font-semibold tracking-tight">{t("buildsTitle")}</h1>
+        <p className="max-w-prose text-muted-foreground">{t("buildsIntro")}</p>
+      </header>
+      <Suspense fallback={<div className="h-48 animate-pulse rounded-xl bg-muted/60" />}>
+        <Builder searchParams={searchParams} />
+      </Suspense>
+      <PageSources>
+        {t("sourceWcl")}{" "}
+        <a href={WCL} target="_blank" rel="noopener" className="underline">
+          Warcraft Logs
+        </a>
+      </PageSources>
+    </div>
+  );
+}

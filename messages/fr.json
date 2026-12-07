@@ -374,7 +374,9 @@
     "wowPvpDesc": "Arènes et champs de bataille",
     "wowLoot": "Butin",
     "wowLootDesc": "Quel boss lâche quel objet",
-    "pkmTierListDesc": "Les Pokémon par niveau de présence"
+    "pkmTierListDesc": "Les Pokémon par niveau de présence",
+    "wowBuilds": "Builds",
+    "wowBuildsDesc": "Talents et équipement des meilleurs joueurs"
   },
   "Lol": {
     "loading": "Chargement…",
@@ -2361,15 +2363,35 @@
     },
     "sameCost": "Autres champions à {n} PO",
     "sortBy": "Trier",
-    "sort": { "cost": "Par coût", "name": "Par nom", "trait": "Par trait" },
+    "sort": {
+      "cost": "Par coût",
+      "name": "Par nom",
+      "trait": "Par trait"
+    },
     "allTraits": "Tous les traits",
-    "traitSort": { "name": "Par nom", "type": "Origines et classes", "size": "Par nombre de champions" },
-    "traitKind": { "origin": "Origines", "class": "Classes", "other": "Autres" },
+    "traitSort": {
+      "name": "Par nom",
+      "type": "Origines et classes",
+      "size": "Par nombre de champions"
+    },
+    "traitKind": {
+      "origin": "Origines",
+      "class": "Classes",
+      "other": "Autres"
+    },
     "traitBonus": "Bonus du trait",
     "tiers": "Paliers : {list}",
     "traitChampions": "{n} champions",
-    "itemSort": { "name": "Nom, A à Z", "nameDesc": "Nom, Z à A", "stats": "Par statistique" },
-    "augmentSort": { "name": "Nom, A à Z", "nameDesc": "Nom, Z à A", "recent": "Les plus récents" },
+    "itemSort": {
+      "name": "Nom, A à Z",
+      "nameDesc": "Nom, Z à A",
+      "stats": "Par statistique"
+    },
+    "augmentSort": {
+      "name": "Nom, A à Z",
+      "nameDesc": "Nom, Z à A",
+      "recent": "Les plus récents"
+    },
     "augmentScope": "Quels augments",
     "augmentCurrent": "Set {set}",
     "augmentOlder": "Anciens sets",
@@ -2777,7 +2799,39 @@
     "format": "Format",
     "results": "Résultats",
     "players": "{n} joueurs",
-    "noResultsYet": "Les résultats arrivent pendant et après le tournoi."
+    "noResultsYet": "Les résultats arrivent pendant et après le tournoi.",
+    "buildsTitle": "Builds des meilleurs joueurs",
+    "buildsIntro": "Les talents et l'équipement les plus joués par les meilleurs joueurs de chaque spécialisation.",
+    "buildsClass": "Classe",
+    "buildsSpec": "Spécialisation",
+    "buildsZone": "Contenu",
+    "buildsPick": "Choisis une classe pour voir ses builds.",
+    "buildsBasis": "D'après les meilleurs joueurs ({n} classements) de {zone}.",
+    "buildsTalents": "Talents les plus joués",
+    "buildsGear": "Équipement le plus porté",
+    "buildsBest": "Meilleurs joueurs",
+    "buildsNone": "Pas encore de classement pour cette spécialisation.",
+    "wclNoKey": "Disponible dès que la clé Warcraft Logs est configurée.",
+    "wclDown": "Les classements sont indisponibles pour le moment. Réessaie dans quelques minutes.",
+    "sourceWcl": "Builds : classements de",
+    "slot_head": "Tête",
+    "slot_neck": "Cou",
+    "slot_shoulder": "Épaules",
+    "slot_shirt": "Chemise",
+    "slot_chest": "Torse",
+    "slot_waist": "Taille",
+    "slot_legs": "Jambes",
+    "slot_feet": "Pieds",
+    "slot_wrist": "Poignets",
+    "slot_hands": "Mains",
+    "slot_finger1": "Anneau 1",
+    "slot_finger2": "Anneau 2",
+    "slot_trinket1": "Bijou 1",
+    "slot_trinket2": "Bijou 2",
+    "slot_back": "Dos",
+    "slot_mainHand": "Arme principale",
+    "slot_offHand": "Main gauche",
+    "slot_tabard": "Tabard"
   },
   "PokemonArena": {
     "builderTeam": "Mon équipe du constructeur",

@@ -33,6 +33,7 @@ export const NOTES: ReleaseNote[] = [
           b("Fiche Retail : score, barre vers ton objectif (3 600 par défaut), donjons à pousser, dernières clés et raids. Fiche Forever : niveau, classe et équipement.", "Retail sheet: score, bar towards your goal (3,600 by default), dungeons to push, latest keys and raids. Forever sheet: level, class and gear."),
           b("Mythic+ dans le site : affixes de la semaine, paliers de score (Explorateur à Mythe), donjons de la saison et meilleures clés par région et par donjon, avec un lien vers chaque joueur.", "Mythic+ in the site: this week's affixes, score levels (Explorer to Myth), season dungeons and the best keys by region and dungeon, each player linking to their sheet."),
           b("Guides PvE : le butin de chaque donjon et raid, boss par boss. Le PvP arrive ensuite.", "PvE guides: the loot of every dungeon and raid, boss by boss. PvP comes next."),
+          b("Builds WoW : les talents et l'équipement les plus joués par les meilleurs joueurs de chaque spécialisation, d'après Warcraft Logs.", "WoW builds: the talents and gear most played by the best players of each specialisation, from Warcraft Logs."),
           b("E-sport WoW : les tournois du circuit (Arena World Championship, Mythic Dungeon International) avec une page par tournoi.", "WoW esports: the circuit's tournaments (Arena World Championship, Mythic Dungeon International) with a page per tournament."),
         ],
       },

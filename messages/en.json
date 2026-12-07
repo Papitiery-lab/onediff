@@ -374,7 +374,9 @@
     "wowPvpDesc": "Arenas and battlegrounds",
     "wowLoot": "Loot",
     "wowLootDesc": "Which boss drops which item",
-    "pkmTierListDesc": "Pokémon by level of presence"
+    "pkmTierListDesc": "Pokémon by level of presence",
+    "wowBuilds": "Builds",
+    "wowBuildsDesc": "Talents and gear of the best players"
   },
   "Lol": {
     "loading": "Loading…",
@@ -2361,15 +2363,35 @@
     },
     "sameCost": "Other {n}-gold champions",
     "sortBy": "Sort",
-    "sort": { "cost": "By cost", "name": "By name", "trait": "By trait" },
+    "sort": {
+      "cost": "By cost",
+      "name": "By name",
+      "trait": "By trait"
+    },
     "allTraits": "All traits",
-    "traitSort": { "name": "By name", "type": "Origins and classes", "size": "By number of champions" },
-    "traitKind": { "origin": "Origins", "class": "Classes", "other": "Other" },
+    "traitSort": {
+      "name": "By name",
+      "type": "Origins and classes",
+      "size": "By number of champions"
+    },
+    "traitKind": {
+      "origin": "Origins",
+      "class": "Classes",
+      "other": "Other"
+    },
     "traitBonus": "Trait bonus",
     "tiers": "Tiers: {list}",
     "traitChampions": "{n} champions",
-    "itemSort": { "name": "Name, A to Z", "nameDesc": "Name, Z to A", "stats": "By stat" },
-    "augmentSort": { "name": "Name, A to Z", "nameDesc": "Name, Z to A", "recent": "Most recent" },
+    "itemSort": {
+      "name": "Name, A to Z",
+      "nameDesc": "Name, Z to A",
+      "stats": "By stat"
+    },
+    "augmentSort": {
+      "name": "Name, A to Z",
+      "nameDesc": "Name, Z to A",
+      "recent": "Most recent"
+    },
     "augmentScope": "Which augments",
     "augmentCurrent": "Set {set}",
     "augmentOlder": "Older sets",
@@ -2777,7 +2799,39 @@
     "format": "Format",
     "results": "Results",
     "players": "{n} players",
-    "noResultsYet": "Results arrive during and after the tournament."
+    "noResultsYet": "Results arrive during and after the tournament.",
+    "buildsTitle": "Best players' builds",
+    "buildsIntro": "The talents and gear most played by the best players of each specialisation.",
+    "buildsClass": "Class",
+    "buildsSpec": "Specialisation",
+    "buildsZone": "Content",
+    "buildsPick": "Pick a class to see its builds.",
+    "buildsBasis": "Based on the best players ({n} rankings) of {zone}.",
+    "buildsTalents": "Most played talents",
+    "buildsGear": "Most worn gear",
+    "buildsBest": "Best players",
+    "buildsNone": "No ranking for this specialisation yet.",
+    "wclNoKey": "Available once the Warcraft Logs key is configured.",
+    "wclDown": "Rankings are unavailable right now. Try again in a few minutes.",
+    "sourceWcl": "Builds: rankings from",
+    "slot_head": "Head",
+    "slot_neck": "Neck",
+    "slot_shoulder": "Shoulders",
+    "slot_shirt": "Shirt",
+    "slot_chest": "Chest",
+    "slot_waist": "Waist",
+    "slot_legs": "Legs",
+    "slot_feet": "Feet",
+    "slot_wrist": "Wrists",
+    "slot_hands": "Hands",
+    "slot_finger1": "Ring 1",
+    "slot_finger2": "Ring 2",
+    "slot_trinket1": "Trinket 1",
+    "slot_trinket2": "Trinket 2",
+    "slot_back": "Back",
+    "slot_mainHand": "Main hand",
+    "slot_offHand": "Off hand",
+    "slot_tabard": "Tabard"
   },
   "PokemonArena": {
     "builderTeam": "My team from the builder",
