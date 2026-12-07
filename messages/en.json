@@ -3256,7 +3256,8 @@
     "fieldHint": "Screens count for whoever receives the attack. Common abilities and items are taken into account (types, power, resistances, immunities).",
     "attacks": "{name} attacks {target}",
     "noMoves": "Pick at least one offensive move.",
-    "method": "Calculated at level 50 with the generation 9 formula and Pokémon Champions training points. Variable-power moves ask for their power by hand. An estimate: check in the game for rare cases."
+    "method": "Calculated at level 50 with the generation 9 formula and Pokémon Champions training points. Variable-power moves ask for their power by hand. An estimate: check in the game for rare cases.",
+    "seeDamage": "See the damage"
   },
   "LolEsport": {
     "title": "Esports",

@@ -11,6 +11,6 @@ export const POKEMON_CHANNELS: CreatorChannel[] = [
   { id: "UCAEhlJXdFkR9V5Sqeu-vptg", name: "RedEmption", lang: "fr" },
   { handle: "hybradge", name: "Hybradge", lang: "fr" },
   // @CTVGC and @AaronZhengVGC do not exist (404 in production); Aaron Zheng is CybertronVGC, already above.
-  { handle: "jameswbaekpkmn", name: "James Baek", lang: "en" },
+  { handle: "JamesWBaek", name: "James Baek", lang: "en" },
   { id: "UCimuIKQp7_Wlk9lcoSgtaFA", name: "Play! Pokémon", lang: "en", only: "vgc|video game|champions" },
 ];
