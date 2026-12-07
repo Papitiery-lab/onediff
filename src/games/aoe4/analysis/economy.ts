@@ -82,7 +82,7 @@ function lostValue(p: SummaryPlayer, costOf?: CostOf): number {
   for (const b of p.buildOrder) {
     if (b.type !== "Unit" || b.destroyed.length === 0) continue;
     const key = itemKey(b.icon);
-    const cost = /^(mounted_)?villager$/.test(key) ? VILLAGER_COST : (costOf?.(key, p.civilization) ?? null);
+    const cost = costOf?.(key, p.civilization) ?? (/^(mounted_|gilded_)?villager$/.test(key) ? VILLAGER_COST : null);
     if (cost) total += cost * b.destroyed.length;
   }
   return total;

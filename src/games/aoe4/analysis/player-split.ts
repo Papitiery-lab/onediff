@@ -37,7 +37,7 @@ function unitValue(p: SummaryPlayer, costOf: CostOf, pick: (key: string) => bool
     if (b.type !== "Unit") continue;
     const key = itemKey(b.icon);
     if (!pick(key)) continue;
-    const cost = /^(mounted_)?villager$/.test(key) ? VILLAGER_COST : (costOf(key, p.civilization) ?? 0);
+    const cost = costOf(key, p.civilization) ?? (/^(mounted_|gilded_)?villager$/.test(key) ? VILLAGER_COST : 0);
     total += cost * b.finished.filter((t) => t > 0).length;
   }
   return total;
@@ -48,7 +48,7 @@ function lostUnits(p: SummaryPlayer, costOf: CostOf): number {
   for (const b of p.buildOrder) {
     if (b.type !== "Unit" || !b.destroyed.length) continue;
     const key = itemKey(b.icon);
-    const cost = /^(mounted_)?villager$/.test(key) ? VILLAGER_COST : (costOf(key, p.civilization) ?? 0);
+    const cost = costOf(key, p.civilization) ?? (/^(mounted_|gilded_)?villager$/.test(key) ? VILLAGER_COST : 0);
     total += cost * b.destroyed.length;
   }
   return total;
