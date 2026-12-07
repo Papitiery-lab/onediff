@@ -63,3 +63,47 @@ export async function getBlizzardCharacter(region: string, realm: string, name: 
     return null;
   }
 }
+
+export type ForeverCharacter = { name: string; surname: string; level: number; cls: string; race: string; faction: string; ruleset: string | null; guild: string | null; ilvl: number | null; items: { slot: string; name: string }[] };
+
+/**
+ * WoW Forever character: namespace profile-forever-{region}, path "name-surname" (the surname plays the part of the realm).
+ * Undocumented by Blizzard and liable to change; characters show from level 10 and only after logging out. Null when missing or unreachable.
+ */
+export async function getForeverCharacter(region: string, name: string, surname: string, locale = "fr_FR"): Promise<ForeverCharacter | null> {
+  "use cache: remote";
+  const t = await token();
+  if (!t) return null;
+  const base = `https://${region}.api.blizzard.com/profile/wow/character/${encodeURIComponent(name.toLowerCase())}-${encodeURIComponent(surname.toLowerCase())}`;
+  const q = `namespace=profile-forever-${region}&locale=${locale}`;
+  const headers = { Authorization: `Bearer ${t}` };
+  try {
+    type Named = { name?: string };
+    const res = await fetch(`${base}?${q}`, { headers });
+    if (!res.ok) {
+      cacheLife("minutes");
+      return null;
+    }
+    const j = (await res.json()) as { name?: string; surname?: string; level?: number; character_class?: Named; race?: Named; faction?: Named; ruleset?: Named | string; guild?: Named; equipped_item_level?: number };
+    const eq = await fetch(`${base}/equipment?${q}`, { headers })
+      .then((r) => (r.ok ? (r.json() as Promise<{ equipped_items?: { slot?: Named; name?: string }[] }>) : null))
+      .catch(() => null);
+    cacheLife("hours");
+    return {
+      name: String(j.name ?? name),
+      surname: String(j.surname ?? surname),
+      level: Number(j.level ?? 0),
+      cls: String(j.character_class?.name ?? ""),
+      race: String(j.race?.name ?? ""),
+      faction: String(j.faction?.name ?? ""),
+      ruleset: typeof j.ruleset === "string" ? j.ruleset : (j.ruleset?.name ?? null),
+      guild: j.guild?.name ?? null,
+      ilvl: typeof j.equipped_item_level === "number" ? j.equipped_item_level : null,
+      items: (eq?.equipped_items ?? []).flatMap((i) => (i.name ? [{ slot: i.slot?.name ?? "", name: i.name }] : [])),
+    };
+  } catch (e) {
+    console.error(e);
+    cacheLife("seconds");
+    return null;
+  }
+}

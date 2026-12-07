@@ -40,6 +40,11 @@ function clean(c: CharacterRef): CharacterRef | null {
   return { region: c.region, realm, name };
 }
 
+/** An armory address of the WoW Forever version ("…/forever/eu/armory/character/algea-vivelune"). */
+export const isForeverUrl = (raw: string) => /\/forever\//i.test(raw);
+
+export const foreverPath = (c: CharacterRef) => `/wow/forever/${c.region}/${encodeURIComponent(c.name.toLowerCase())}-${encodeURIComponent(c.realm)}`;
+
 export const characterPath = (c: CharacterRef) => `/wow/personnage/${c.region}/${encodeURIComponent(c.realm)}/${encodeURIComponent(c.name)}`;
 
 /** Score still to earn, and the share of the goal reached (0 to 1). */

@@ -2428,7 +2428,7 @@
     "goalText": "Search your character to see your score, the dungeons to push and what you still need for your goal. This week's affixes:",
     "seeMythic": "Everything about Mythic+",
     "forever": "What about WoW Forever?",
-    "foreverText": "Blizzard has not opened its API to WoW Forever characters yet, so we can't read their sheets. We'll add them as soon as it is possible.",
+    "foreverText": "Forever characters can be searched too: pick \"Forever\" and type Name-Surname, or paste the armory address. Blizzard has not documented this API, so it may change.",
     "characterTitle": "WoW characters",
     "characterIntro": "Mythic+ score, best dungeons and raid progress of a Retail character.",
     "badInput": "Write the character as Name-Realm, for example algea-vivelune.",
@@ -2493,6 +2493,12 @@
     "site_wcl": "Warcraft Logs",
     "site_wcl_hint": "Raid fight analysis",
     "sourceRaiderio": "Characters and Mythic+: Raider.io, refreshed every few minutes. WoW Retail only.",
-    "apiLocale": "en"
+    "apiLocale": "en",
+    "version": "Version",
+    "level": "level {n}",
+    "equipment": "Equipment",
+    "foreverNoKey": "The Blizzard key is not configured: Forever characters can't be read.",
+    "foreverNotFound": "Character {name} {surname} not found on WoW Forever. It shows from level 10, after logging out in game, sometimes a few minutes late.",
+    "foreverWarn": "WoW Forever: Blizzard has not documented this API and it may change. Specialisation and Mythic+ score are not available."
   }
 }
