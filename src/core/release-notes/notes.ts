@@ -74,6 +74,8 @@ export const NOTES: ReleaseNote[] = [
           b("Builds WoW : les talents et l'équipement les plus joués par les meilleurs joueurs de chaque spécialisation, d'après Warcraft Logs.", "WoW builds: the talents and gear most played by the best players of each specialisation, from Warcraft Logs."),
           b("Fiche personnage WoW façon armurerie : rendu, équipement de chaque côté, stats, arbre de talents, tous les donjons de la saison. Même mise en page pour WoW Forever.", "WoW character sheet in the armory style: render, equipment on both sides, stats, talent tree, every season dungeon. Same layout for WoW Forever."),
           b("Tier list WoW Mythique+ par rôle (tanks, soigneurs, DPS), d'après les meilleures clés de la saison.", "WoW Mythic+ tier list by role (tanks, healers, DPS), from the season's best keys."),
+          b("Fiche WoW complète : niveau, guilde, sets et bonus de set, métiers, hauts faits, JcJ et honneur, cotes Mythique+ de toutes les saisons, Warcraft Logs. La fiche s'affiche même si Raider.io ne connaît pas le personnage.", "Complete WoW sheet: level, guild, sets and set bonuses, professions, achievements, PvP and honor, Mythic+ scores of every season, Warcraft Logs. The sheet shows even when Raider.io does not know the character."),
+          b("Recherche de guilde WoW avec la liste de ses membres, et favoris pour les personnages et les guildes.", "WoW guild search with its member list, and favorites for characters and guilds."),
           b("E-sport WoW : les tournois du circuit (Arena World Championship, Mythic Dungeon International) avec une page par tournoi.", "WoW esports: the circuit's tournaments (Arena World Championship, Mythic Dungeon International) with a page per tournament."),
         ],
       },

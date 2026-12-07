@@ -3602,7 +3602,37 @@
     "foreverSoonText": "Blizzard does not open this data for WoW Forever yet: rankings, tier lists and guides come as soon as it is readable. Meanwhile, character sheets work.",
     "foreverSoonPve": "PvE meta and guides",
     "foreverSoonPvp": "PvP meta and guides",
-    "foreverGoSheet": "Find a character"
+    "foreverGoSheet": "Find a character",
+    "sheetLevel": "Level {n}",
+    "noRio": "Raider.io does not know this character yet: Mythic+ scores will show after their first key.",
+    "seasonsTitle": "Mythic+ scores by season",
+    "seasonCol": "Season",
+    "honorLevel": "Honor level {n}",
+    "honorKills": "{n} honorable kills",
+    "pvpNone": "No PvP rating this season.",
+    "pvpPast": "Blizzard only exposes the current PvP season.",
+    "bracket_2v2": "Arena 2v2",
+    "bracket_3v3": "Arena 3v3",
+    "bracket_rbg": "Rated battlegrounds",
+    "record": "{won} wins out of {played}",
+    "profTitle": "Professions",
+    "achTitle": "Achievements",
+    "achPoints": "{n} achievement points",
+    "guildOf": "Guild",
+    "logsTitle": "Warcraft Logs",
+    "logsBest": "Best {n}%",
+    "logsMedian": "Median {n}%",
+    "setBonus": "Set bonus",
+    "setWorn": "{worn}/{total} pieces",
+    "openLogs": "See on Warcraft Logs",
+    "guildTitle": "Guild",
+    "guildSearch": "Find a guild",
+    "guildName": "Guild name",
+    "guildRealm": "Realm",
+    "guildNotFound": "Guild not found. Check the name and realm.",
+    "guildMembers": "{n} members",
+    "guildRoster": "Members",
+    "guildIntro": "Find a guild and its members, like in the armory."
   },
   "PokemonArena": {
     "builderTeam": "My team from the builder",
@@ -3899,5 +3929,13 @@
         "value": "Feudal Age at {value}"
       }
     }
+  },
+  "WowFavorites": {
+    "title": "My favorites",
+    "empty": "Add a character or guild with the star: they will show here.",
+    "save": "Favorite",
+    "saved": "Favorited",
+    "added": "{name} added to favorites",
+    "removed": "{name} removed from favorites"
   }
 }

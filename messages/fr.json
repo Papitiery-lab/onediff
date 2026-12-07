@@ -3602,7 +3602,37 @@
     "foreverSoonText": "Blizzard n'ouvre pas encore ces données pour WoW Forever : les classements, les tier lists et les guides arrivent dès qu'elles sont lisibles. En attendant, les fiches de personnage fonctionnent.",
     "foreverSoonPve": "Méta et guides PvE",
     "foreverSoonPvp": "Méta et guides PvP",
-    "foreverGoSheet": "Chercher un personnage"
+    "foreverGoSheet": "Chercher un personnage",
+    "sheetLevel": "Niveau {n}",
+    "noRio": "Raider.io ne connaît pas encore ce personnage : les cotes Mythique+ apparaîtront après sa première clé.",
+    "seasonsTitle": "Cotes Mythique+ par saison",
+    "seasonCol": "Saison",
+    "honorLevel": "Niveau d'honneur {n}",
+    "honorKills": "{n} victoires honorables",
+    "pvpNone": "Pas de cote JcJ cette saison.",
+    "pvpPast": "Blizzard ne donne que la saison JcJ en cours.",
+    "bracket_2v2": "Arène 2c2",
+    "bracket_3v3": "Arène 3c3",
+    "bracket_rbg": "Champs de bataille cotés",
+    "record": "{won} victoires sur {played}",
+    "profTitle": "Métiers",
+    "achTitle": "Hauts faits",
+    "achPoints": "{n} points de hauts faits",
+    "guildOf": "Guilde",
+    "logsTitle": "Warcraft Logs",
+    "logsBest": "Meilleur {n} %",
+    "logsMedian": "Médiane {n} %",
+    "setBonus": "Bonus de set",
+    "setWorn": "{worn}/{total} pièces",
+    "openLogs": "Voir sur Warcraft Logs",
+    "guildTitle": "Guilde",
+    "guildSearch": "Chercher une guilde",
+    "guildName": "Nom de la guilde",
+    "guildRealm": "Royaume",
+    "guildNotFound": "Guilde introuvable. Vérifie le nom et le royaume.",
+    "guildMembers": "{n} membres",
+    "guildRoster": "Membres",
+    "guildIntro": "Retrouve une guilde et ses membres, comme dans l'armurerie."
   },
   "PokemonArena": {
     "builderTeam": "Mon équipe du constructeur",
@@ -3899,5 +3929,13 @@
         "value": "Âge féodal à {value}"
       }
     }
+  },
+  "WowFavorites": {
+    "title": "Mes favoris",
+    "empty": "Ajoute un personnage ou une guilde avec l'étoile : ils apparaîtront ici.",
+    "save": "Favori",
+    "saved": "Favori ajouté",
+    "added": "{name} ajouté aux favoris",
+    "removed": "{name} retiré des favoris"
   }
 }

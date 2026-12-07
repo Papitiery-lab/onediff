@@ -48,6 +48,24 @@ export async function ArmorySection({ armory, name, subtitle, ilvl }: { armory: 
       </div>
       {bySlot(BOTTOM).length > 0 && <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{bySlot(BOTTOM).map((i) => <li key={i.slotType}><Slot item={i} align="left" t={t} /></li>)}</ul>}
       {missing && <p className="text-sm text-muted-foreground">{t("noEquipment")}</p>}
+      {armory.sets.length > 0 && (
+        <ul className="grid gap-2 sm:grid-cols-2">
+          {armory.sets.map((st) => (
+            <li key={st.name} className="rounded-lg border border-border bg-background/50 p-3 text-sm">
+              <p className="font-semibold" style={{ color: QUALITY_COLOR.EPIC }}>
+                {st.name} <span className="font-normal text-muted-foreground">{t("setWorn", { worn: st.worn, total: st.total })}</span>
+              </p>
+              <ul className="mt-1 space-y-0.5 text-xs">
+                {st.effects.map((e) => (
+                  <li key={e.text} className={e.active ? "text-success" : "text-muted-foreground"}>
+                    ({e.required}) {e.text}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      )}
       {armory.stats.length > 0 && (
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
           {armory.stats.map((s) => {
