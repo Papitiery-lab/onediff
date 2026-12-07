@@ -352,7 +352,8 @@
     "wowPvp": "PvP",
     "wowPvpDesc": "Arènes et champs de bataille",
     "wowLoot": "Butin",
-    "wowLootDesc": "Quel boss lâche quel objet"
+    "wowLootDesc": "Quel boss lâche quel objet",
+    "pkmTierListDesc": "Les Pokémon par niveau de présence"
   },
   "Lol": {
     "loading": "Chargement…",
@@ -2117,7 +2118,10 @@
     "metaTitle": "Méta du moment",
     "metaIntro": "Les Pokémon les plus joués en classé, avec leur talent, objet et attaques les plus courants.",
     "arenaTitle": "Combat d'équipe",
-    "arenaIntro": "Joue ton équipe contre une équipe de référence, tour par tour, avec les vraies règles de Pokémon Champions. Idéal pour tester une équipe ou t'entraîner avant un tournoi."
+    "arenaIntro": "Joue ton équipe contre une équipe de référence, tour par tour, avec les vraies règles de Pokémon Champions. Idéal pour tester une équipe ou t'entraîner avant un tournoi.",
+    "tierTitle": "Tier list du moment",
+    "tierIntro": "Les Pokémon classés par présence en classé : plus ils sont joués, plus ils montent.",
+    "tierHow": "Classement construit sur la méta de {month} (part des équipes qui amènent le Pokémon), sans avis personnel. S dès 20 %, A dès 10 %, B dès 5 %, C dès 2,5 %, D dès 1 %."
   },
   "PokemonBuilder": {
     "stat": {

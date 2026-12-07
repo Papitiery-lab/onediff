@@ -9,5 +9,9 @@ export const POKEMON_CHANNELS: CreatorChannel[] = [
   { id: "UCYoTO-akZCsiusTe4rBxfhA", name: "CybertronVGC", lang: "en" },
   { id: "UCV1aAmztXWk-uM-nw57hFLQ", name: "HARI", lang: "fr" },
   { id: "UCAEhlJXdFkR9V5Sqeu-vptg", name: "RedEmption", lang: "fr" },
+  { handle: "hybradge", name: "Hybradge", lang: "fr" },
+  { handle: "CTVGC", name: "CTVGC", lang: "en" },
+  { handle: "JamesBaekVGC", name: "James Baek", lang: "en" },
+  { handle: "AaronZhengVGC", name: "Aaron Zheng", lang: "en" },
   { id: "UCimuIKQp7_Wlk9lcoSgtaFA", name: "Play! Pokémon", lang: "en", only: "vgc|video game|champions" },
 ];

@@ -8,7 +8,11 @@ export const POKEMON_NAV: GameNav = {
   tabs: [
     { label: "home", href: "/pokemon-champions", exact: true, icon: "home" },
     { label: "myProfile", href: "/pokemon-champions/joueur", icon: "me" },
-    { label: "meta", href: "/pokemon-champions/meta", icon: "meta", links: [{ href: "/pokemon-champions/meta", label: "pkmMeta", desc: "pkmMetaDesc" }] },
+    { label: "meta", href: "/pokemon-champions/meta", icon: "meta", links: [
+        { href: "/pokemon-champions/meta", label: "pkmMeta", desc: "pkmMetaDesc" },
+        { href: "/pokemon-champions/tier-list", label: "tierList", desc: "pkmTierListDesc" },
+      ],
+    },
     {
       label: "learn",
       href: "/pokemon-champions/pokemon",
