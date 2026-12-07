@@ -34,13 +34,14 @@ export function defaultPreset(sp: Species): Preset {
 }
 
 /** The most used item, ability, spread and attacks of the ranked ladder. Falls back to the default for what is missing. */
-export function presetFromMeta(sp: Species, m: MonMeta | undefined): Preset {
+export function presetFromMeta(sp: Species, m: MonMeta | undefined, opts: { support?: boolean } = {}): Preset {
   const base = defaultPreset(sp);
   if (!m) return base;
   const item = m.items.map(([n]) => toId(n)).find((id) => ITEMS[id]) ?? "";
   const ability = m.abilities.map(([n]) => n).find((n) => sp.abilities.includes(n)) ?? base.ability;
   const spread = m.spreads.map(([n]) => parseSpread(n)).find(Boolean);
-  const moves = m.moves.map(([n]) => toId(n)).filter(damaging).slice(0, 4);
+  // The calculator wants attacks only; a battle wants the real set, Trick Room, Protect and Fake Out included.
+  const moves = m.moves.map(([n]) => toId(n)).filter(opts.support ? (id) => !!MOVES[id] : damaging).slice(0, 4);
   const filled = [...moves, ...base.moves.filter((x) => !moves.includes(x))].slice(0, 4);
   return { item, ability, nature: spread?.nature ?? base.nature, points: spread?.points ?? base.points, moves: filled, from: "meta" };
 }

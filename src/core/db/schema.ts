@@ -139,4 +139,27 @@ export const SCHEMA = [
     created_at timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (user_id, kind, ref)
   )`,
+  // Pokémon Champions battles between two 1DIFF players, through a link: the seed, both teams and every choice, so the
+  // server replays the battle on each call (src/games/pokemon/arena/duel.ts). Old ones are cleared after 7 days.
+  `CREATE TABLE IF NOT EXISTS pkm_duels (
+    id text PRIMARY KEY,
+    mode text NOT NULL CHECK (mode IN ('double', 'solo')),
+    seed text NOT NULL,
+    host_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    host_name text NOT NULL,
+    host_team jsonb NOT NULL,
+    host_title text NOT NULL DEFAULT '',
+    guest_id uuid REFERENCES users(id) ON DELETE CASCADE,
+    guest_name text,
+    guest_team jsonb,
+    guest_title text NOT NULL DEFAULT '',
+    choices jsonb NOT NULL DEFAULT '[]',
+    version integer NOT NULL DEFAULT 0,
+    status text NOT NULL DEFAULT 'waiting' CHECK (status IN ('waiting', 'active', 'ended')),
+    winner text,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now()
+  )`,
+  `CREATE INDEX IF NOT EXISTS pkm_duels_host ON pkm_duels(host_id, updated_at)`,
+  `CREATE INDEX IF NOT EXISTS pkm_duels_guest ON pkm_duels(guest_id, updated_at)`,
 ];

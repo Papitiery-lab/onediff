@@ -1,7 +1,7 @@
-import { Battle, Dex, toID, type PokemonSet } from "@pkmn/sim";
+import { Battle, Dex, PRNG, toID, type PokemonSet } from "@pkmn/sim";
 import * as champions from "@pkmn/mods/champions";
 import { chooseFor } from "./ai";
-import type { ArenaRequest, ArenaSet, ArenaStart, FromEngine, MonView, SideView, Snapshot } from "./types";
+import { ARENA_VERSION, type ArenaRequest, type ArenaSet, type ArenaStart, type FromEngine, type MonView, type SideView, type Snapshot } from "./types";
 
 /**
  * A team battle against the site, run by Pokémon Showdown's simulator (@pkmn/sim, MIT) with its Pokémon Champions mod
@@ -11,7 +11,7 @@ import type { ArenaRequest, ArenaSet, ArenaStart, FromEngine, MonView, SideView,
 export const FORMAT = { double: "gen9championsvgc2026regmd", solo: "gen9championsbssregmd" } as const;
 
 let loaded = false;
-function championsDex() {
+export function championsDex() {
   if (!loaded) {
     // The mod's tables have the shape the simulator reads; its types come from a different build of them.
     const mod = champions as unknown as Parameters<typeof Dex.mod>[1] & { Formats: Parameters<typeof Dex.formats.extend>[0] };
@@ -76,9 +76,17 @@ function fallbackMoves(id: string): string[] {
 
 const speciesId = (name: string) => toID(name);
 
-function view(battle: Battle, n: 0 | 1, brought: boolean): SideView {
+/** A side gives up: a "|forfeit|p1" line (read by log.ts), then the other side wins. */
+export function forfeit(battle: Battle, side: "p1" | "p2") {
+  battle.add("forfeit", side);
+  battle.lose(side);
+}
+
+/** A new random seed: a battle replayed from the same seed and choices gives the same result. */
+export const newSeed = () => PRNG.generateSeed();
+
+function view(battle: Battle, n: 0 | 1, brought: boolean, own: boolean): SideView {
   const side = battle.sides[n];
-  const own = n === 0;
   const mons: MonView[] = side.pokemon.map((p, i) => ({
     species: speciesId(p.species.name),
     name: p.name,
@@ -101,28 +109,31 @@ function view(battle: Battle, n: 0 | 1, brought: boolean): SideView {
   return { name: side.name, mons, conditions };
 }
 
-export function snapshot(battle: Battle, started: boolean): Snapshot {
+/** The battle as player `me` sees it: their side first (exact HP, items), the other side second. */
+export function snapshot(battle: Battle, started: boolean, me: 0 | 1 = 0): Snapshot {
+  const foe = me === 0 ? 1 : 0;
+  const winner = battle.winner === battle.sides[me].name ? "p1" : battle.winner === battle.sides[foe].name ? "p2" : "";
   return {
     doubles: battle.gameType === "doubles",
     turn: battle.turn,
     weather: battle.field.weather,
     terrain: battle.field.terrain,
     pseudo: Object.keys(battle.field.pseudoWeather),
-    sides: [view(battle, 0, started), view(battle, 1, started)],
+    sides: [view(battle, me, started, true), view(battle, foe, started, false)],
     ended: battle.ended,
-    winner: battle.winner === battle.sides[0].name ? "p1" : battle.winner === battle.sides[1].name ? "p2" : "",
+    winner,
   };
 }
 
 /** Lines of the battle as the player sees them: their own exact HP, the opponent's in percent. */
-export function playerLines(data: string | string[]): string[] {
+export function playerLines(data: string | string[], me: "p1" | "p2" = "p1"): string[] {
   const lines = Array.isArray(data) ? data : data.split("\n");
   const out: string[] = [];
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i];
     if (l.startsWith("|split|")) {
       const side = l.slice(7);
-      out.push(side === "p1" ? lines[i + 1] : lines[i + 2]);
+      out.push(side === me ? lines[i + 1] : lines[i + 2]);
       i += 2;
     } else out.push(l);
   }
@@ -146,6 +157,13 @@ export class Arena {
     });
     this.battle.setPlayer("p1", { name: opts.p1.name, team: toSets(opts.p1.sets) });
     this.battle.setPlayer("p2", { name: opts.p2.name, team: toSets(opts.p2.sets) });
+    this.step();
+  }
+
+  /** The player gives up: the opponent wins at once. */
+  forfeit() {
+    if (!this.battle || this.battle.ended) return;
+    forfeit(this.battle, "p1");
     this.step();
   }
 
@@ -187,6 +205,6 @@ export class Arena {
     const open = !battle.ended && p1.activeRequest && !p1.activeRequest.wait && !p1.isChoiceDone();
     // A plain copy: the request holds no references to the battle once serialised.
     const request = open ? (JSON.parse(JSON.stringify(p1.activeRequest)) as ArenaRequest) : null;
-    this.emit({ t: "update", lines: this.pending.splice(0), snap: snapshot(battle, this.started), request, error: this.error || undefined });
+    this.emit({ t: "update", v: ARENA_VERSION, lines: this.pending.splice(0), snap: snapshot(battle, this.started), request, error: this.error || undefined });
   }
 }
