@@ -11,6 +11,8 @@ const CHIPS = [0, 50, 100, 250];
 
 /** The two buttons to vote for a match, with an optional 1Coins stake. Press the picked side again to withdraw. */
 export function PredictButtons({
+  game = "aoe4",
+  compact = false,
   tournament,
   matchKey,
   sides,
@@ -19,6 +21,8 @@ export function PredictButtons({
   available: initialAvailable,
   signedIn,
 }: {
+  game?: string;
+  compact?: boolean;
   tournament: string;
   matchKey: string;
   sides: [string, string];
@@ -45,7 +49,7 @@ export function PredictButtons({
       const r = await fetch("/api/pronostics", {
         method: nextPick ? "POST" : "DELETE",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tournament, matchKey, pick: nextPick, stake: nextStake }),
+        body: JSON.stringify({ game, tournament, matchKey, pick: nextPick, stake: nextStake }),
       });
       if (r.status === 409) {
         const e = (await r.json().catch(() => ({}))) as { error?: string };
@@ -75,7 +79,7 @@ export function PredictButtons({
     );
   const chips = [...CHIPS.filter((c) => c <= max), ...(max > 250 ? [max] : [])].filter((c, i, l) => l.indexOf(c) === i);
   return (
-    <div className="space-y-3">
+    <div className={cn(compact ? "space-y-2 p-3" : "space-y-3")}>
       <div role="group" aria-label={t("vote")} className="grid grid-cols-2 gap-2">
         {([1, 2] as const).map((side) => {
           const on = pick === side;
@@ -87,7 +91,7 @@ export function PredictButtons({
               disabled={busy}
               onClick={() => send(on ? null : side, on ? 0 : stake)}
               className={cn(
-                "flex min-h-11 items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition-colors",
+                compact ? "flex min-h-9 items-center justify-center gap-1.5 rounded-lg border px-2 py-1 text-xs font-medium transition-colors" : "flex min-h-11 items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition-colors",
                 on ? "border-brand bg-brand/15 text-foreground" : "border-border hover:border-info hover:bg-info/10",
               )}
             >

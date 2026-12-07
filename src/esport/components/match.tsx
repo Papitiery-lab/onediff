@@ -143,7 +143,7 @@ export function MatchCard({
         {(live || (featured && !m.winner)) && <WatchLinks m={m} />}
         {votable && !detailed && (
           <Link href={href!} className="flex items-center gap-1 border-t border-foreground/10 px-2 py-1 text-[11px] font-medium text-mustard hover:underline">
-            <span className="truncate">Pronostiquer avec des 1Coins</span>
+            <span className="truncate">Voter pour ce match (1Coins)</span>
             <span className="ml-auto" aria-hidden>
               →
             </span>

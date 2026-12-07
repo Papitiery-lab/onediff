@@ -1938,7 +1938,14 @@
     "weeklyDone": "+{n} 1Coins, have a great week!",
     "weeklyClaimed": "Weekly bonus claimed, the next one arrives Monday.",
     "badgeCoins": "+{n} 1Coins for your new badges",
-    "earnHelp": "Earn 1Coins by calling matches right, with the weekly bonus and by unlocking badge tiers."
+    "earnHelp": "Earn 1Coins by calling matches right, with the weekly bonus and by unlocking badge tiers.",
+    "how1": "Open a tournament in Competition, then its matches: every upcoming match has its vote buttons.",
+    "how2": "Pick the winner and stake 1Coins if you like. You can change until the match starts.",
+    "how3": "A right pick earns points and a share of the pot, which move you up the ranking.",
+    "games": "Games",
+    "allGames": "All games",
+    "soon": "soon",
+    "guide": "How it works"
   },
   "Pokemon": {
     "homeTitle": "Pokémon Champions",

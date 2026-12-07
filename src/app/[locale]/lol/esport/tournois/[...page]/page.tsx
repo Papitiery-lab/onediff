@@ -10,6 +10,7 @@ import { dateRange, requestTime } from "@/esport/components/format";
 import { getTournament } from "@/games/lol/esport/data";
 import { isLive, parisDay, stages, standings, statusOn, teamsOf } from "@/games/lol/esport/model";
 import { MatchRow, stageLabel, TeamLogo, TeamName } from "@/games/lol/esport/components";
+import { VoteSlot } from "@/esport/components/vote-slot";
 import { LeaguepediaSources } from "@/games/lol/esport/sources";
 import type { Lang } from "@/i18n/format";
 import { cn } from "@/lib/utils";
@@ -121,6 +122,13 @@ async function Body({ params }: { params: Promise<{ page: string[] }> }) {
             {g.matches.map((m) => (
               <li key={m.id}>
                 <MatchRow m={m} teams={teams} t={t} lang={lang} now={now} />
+                <VoteSlot
+                  game="lol"
+                  tournament={pageOf(page).replace(/ /g, "_")}
+                  now={now}
+                  className="-mt-px rounded-b-xl border border-t-0 border-border bg-card"
+                  match={{ key: m.id, date: m.hasTime ? m.date : m.date.slice(0, 10), opponents: m.teams, winner: m.winner, games: [] }}
+                />
               </li>
             ))}
           </ul>

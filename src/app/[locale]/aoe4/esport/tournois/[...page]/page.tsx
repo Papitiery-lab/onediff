@@ -653,6 +653,14 @@ async function Tournament({ params, searchParams }: { params: Promise<Params>; s
         <p className="text-sm text-muted-foreground">
           {[dateRange(t.start, t.end), usd(t.prizeUsd), t.organizer && `par ${t.organizer}`].filter(Boolean).join(" · ")}
         </p>
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-mustard/40 bg-mustard/10 px-3 py-2 text-sm">
+          <span>
+            <strong>Pronostics :</strong> ouvre un match à venir dans l&apos;onglet Matchs, choisis le vainqueur et mise des 1Coins avant le début.
+          </span>
+          <Link href="/pronostics?jeu=aoe4" className="font-medium text-brand-text hover:underline">
+            Voir le classement →
+          </Link>
+        </p>
         {t.tabs.length > 1 && (
           <nav aria-label="Étapes du tournoi" className="flex flex-wrap gap-1.5">
             {t.tabs.map((x) => (

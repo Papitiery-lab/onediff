@@ -7,6 +7,8 @@ import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
 import { seoMetadata } from "@/core/site/seo";
 import { requestTime } from "@/esport/components/format";
+import { sc2MatchKey } from "@/core/predictions/games";
+import { VoteSlot } from "@/esport/components/vote-slot";
 import { sc2Tournament, sc2Tournaments } from "@/esport/liquipedia/client";
 import type { Sc2Side } from "@/esport/liquipedia/sc2-tournament";
 import { intlLocale, type Lang } from "@/i18n/format";
@@ -158,6 +160,12 @@ async function Body({ params }: { params: Promise<{ page: string[] }> }) {
                 <p className="border-t border-border px-4 py-1.5 text-xs text-muted-foreground">
                   {[time(m.at), m.bestOf ? `Bo${m.bestOf}` : null, m.maps.length ? m.maps.join(" · ") : null].filter(Boolean).join(" · ")}
                 </p>
+                <VoteSlot
+                  game="sc2"
+                  tournament={slug}
+                  now={now}
+                  match={{ key: sc2MatchKey(m), date: m.at ? new Date(m.at * 1000).toISOString() : null, opponents: [m.a.name || null, m.b.name || null], winner: m.a.win ? 1 : m.b.win ? 2 : 0, games: [] }}
+                />
               </li>
             ))}
           </ul>

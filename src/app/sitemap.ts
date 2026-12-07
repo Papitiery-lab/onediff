@@ -25,7 +25,7 @@ export const SITEMAP_PATHS = [
   "/aoe4/outils/production",
   "/aoe4/outils/simulateur",
   "/aoe4/esport",
-  "/aoe4/esport/pronostics",
+  "/pronostics",
   "/aoe4/videos",
   "/aoe4/regarder",
   "/esport",
