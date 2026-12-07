@@ -1,5 +1,5 @@
 import type { Db } from "@/core/db";
-import { badgeGrants, MIN_COINS, outcome, payouts, START_COINS, WEEKLY_COINS, weekKey, type Pick } from "./scoring";
+import { badgeGrants, CONQUEROR_LEVEL_COINS, MIN_COINS, TIER_COINS, outcome, payouts, START_COINS, WEEKLY_COINS, weekKey, type Pick } from "./scoring";
 
 export type Prediction = {
   game: string;
@@ -27,18 +27,25 @@ const toPrediction = (r: Row): Prediction => ({
 
 export type NewPrediction = { userId: string; game: string; tournament: string; matchKey: string; pick: Pick; sides: [string, string]; startsAt: string; stake: number };
 
+/**
+ * Sum of the grants of a user as an SQL expression. A badge grant is priced from its ref (the last part is the tier:
+ * "gold", "conqueror-3") at today's rates, so changing the rates in scoring.ts also fixes what was paid before.
+ */
+const tierCase = `CASE substring(ref from '[^:]+$') ${Object.entries(TIER_COINS).map(([k, v]) => `WHEN '${k}' THEN ${v}`).join(" ")} ELSE ${CONQUEROR_LEVEL_COINS} END`;
+const grantsOf = (user: string) => `(SELECT coalesce(sum(CASE WHEN kind = 'badge' THEN ${tierCase} ELSE amount END), 0) FROM coin_grants WHERE user_id = ${user})`;
+
 /** Coins of a player: start + settled bet results + grants (weekly bonus, badges), never below the 100 safety floor, minus the stakes still waiting. */
-export async function wallet(db: Db, userId: string): Promise<{ balance: number; pending: number; available: number }> {
+export async function wallet(db: Db, userId: string): Promise<{ balance: number; pending: number; available: number; grants: number; bets: number }> {
   const [r] = await db.query<{ net: string; pending: string; grants: string }>(
     `SELECT coalesce(sum(payout - stake) FILTER (WHERE status <> 'pending'), 0) AS net,
             coalesce(sum(stake) FILTER (WHERE status = 'pending'), 0) AS pending,
-            (SELECT coalesce(sum(amount), 0) FROM coin_grants WHERE user_id = $1) AS grants
+            ${grantsOf("$1")} AS grants
      FROM predictions WHERE user_id = $1`,
     [userId],
   );
   const balance = Math.max(START_COINS + Number(r.net) + Number(r.grants), MIN_COINS);
   const pending = Number(r.pending);
-  return { balance, pending, available: Math.max(balance - pending, 0) };
+  return { balance, pending, available: Math.max(balance - pending, 0), grants: Number(r.grants), bets: Number(r.net) };
 }
 
 /** Pays a grant once; false when it was already paid. */
@@ -146,12 +153,12 @@ export type Ranking = "points" | "coins";
 /** Ranking by points or by 1Coins (every game, or one), ties broken by fewer wrong votes then name. */
 export async function leaderboard(db: Db, game: string | null, limit = 50, by: Ranking = "points"): Promise<Standing[]> {
   const rows = await db.query<{ user_id: string; name: string; points: string; won: string; lost: string; net: string }>(
-    `SELECT p.user_id, u.name, sum(p.points) AS points, coalesce(sum(p.payout - p.stake), 0) + (SELECT coalesce(sum(amount), 0) FROM coin_grants c WHERE c.user_id = p.user_id) AS net,
+    `SELECT p.user_id, u.name, sum(p.points) AS points, coalesce(sum(p.payout - p.stake), 0) + ${grantsOf("p.user_id")} AS net,
             count(*) FILTER (WHERE p.status = 'won') AS won, count(*) FILTER (WHERE p.status = 'lost') AS lost
      FROM predictions p JOIN users u ON u.id = p.user_id
      WHERE ($1::text IS NULL OR p.game = $1) AND p.status IN ('won', 'lost')
      GROUP BY p.user_id, u.name
-     ORDER BY ${by === "coins" ? "coalesce(sum(p.payout - p.stake), 0) + (SELECT coalesce(sum(amount), 0) FROM coin_grants c WHERE c.user_id = p.user_id)" : "sum(p.points)"} DESC, sum(p.points) DESC, count(*) FILTER (WHERE p.status = 'lost') ASC, u.name ASC
+     ORDER BY ${by === "coins" ? `coalesce(sum(p.payout - p.stake), 0) + ${grantsOf("p.user_id")}` : "sum(p.points)"} DESC, sum(p.points) DESC, count(*) FILTER (WHERE p.status = 'lost') ASC, u.name ASC
      LIMIT $2`,
     [game, limit],
   );

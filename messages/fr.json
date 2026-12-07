@@ -1911,7 +1911,7 @@
     "lost": "Raté",
     "void": "Annulé",
     "pending": "En attente du résultat.",
-    "yourPoints": "Tes points",
+    "yourPoints": "Points de pronostics",
     "record": "{rank}e du classement, {won} bons pronostics sur {total}",
     "noVotesYet": "Vote sur un match pour entrer au classement.",
     "nextStep": "Encore {left} points pour le prochain badge",
@@ -1945,7 +1945,9 @@
     "games": "Jeux",
     "allGames": "Tous les jeux",
     "soon": "bientôt",
-    "guide": "Comment ça marche"
+    "guide": "Comment ça marche",
+    "coinsBalance": "Ton solde",
+    "coinsBreakdown": "{start} de départ, {bets} de paris, {grants} de primes et de badges"
   },
   "Pokemon": {
     "homeTitle": "Pokémon Champions",

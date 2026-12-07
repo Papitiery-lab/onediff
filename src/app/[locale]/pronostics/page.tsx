@@ -6,7 +6,7 @@ import { PageSources } from "@/components/common/page-sources";
 import { Card, CardContent } from "@/components/ui/card";
 import { currentUser } from "@/core/account/current";
 import { hasDatabase, type Db } from "@/core/db";
-import { COIN, predictionBadge, votingState, WEEKLY_COINS } from "@/core/predictions/scoring";
+import { COIN, predictionBadge, START_COINS, votingState, WEEKLY_COINS } from "@/core/predictions/scoring";
 import { claimBadgeCoins, leaderboard, pendingTournaments, settleTournament, standingOf, userPredictions, wallet, weeklyClaimed, type Ranking } from "@/core/predictions/store";
 import { matchDate, requestTime, tournamentHref } from "@/esport/components/format";
 import { isPredGame, loadTournament, ongoingTournaments, PRED_GAMES, type PredGame, type PredMatch } from "@/core/predictions/games";
@@ -162,8 +162,11 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
             <p className="font-pixel text-3xl tabular-nums">{me?.points ?? 0}</p>
           </div>
           <div>
-            <p className="text-xs text-muted-foreground">{COIN}</p>
-            <p className="font-pixel text-3xl text-mustard tabular-nums">{w.balance}</p>
+            <p className="text-xs text-muted-foreground">{t("coinsBalance")}</p>
+            <p className="font-pixel text-3xl text-mustard tabular-nums">
+              {w.balance} <span className="text-base">{COIN}</span>
+            </p>
+            <p className="text-xs text-muted-foreground">{t("coinsBreakdown", { start: START_COINS, bets: w.bets, grants: w.grants })}</p>
           </div>
           <Badge points={me?.points ?? 0} locale={lang} />
           <p className="text-sm text-muted-foreground">
