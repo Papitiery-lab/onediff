@@ -27,12 +27,40 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Version anglaise", "English version"),
+        items: [
+          b("Encyclopédie, builds, progression, outils, tournois, analyse de partie et fiches joueurs AoE IV, plus patchs et joueurs LoL : tout est maintenant disponible en anglais.", "Encyclopedia, builds, progression, tools, tournaments, game analysis and player pages for AoE IV, plus LoL patches and players: everything is now available in English."),
+          b("Les descriptions des unités, bâtiments et civilisations, les textes de l'analyse de partie, du coach et des badges, les données de patch LoL et les noms d'unités des outils existent aussi en anglais.", "Unit, building and civilization descriptions, game analysis, coach and badge texts, LoL patch data and tool unit names are now in English too."),
+        ],
+      },
+      {
+        title: b("Pronostics, profil et StarCraft II", "Predictions, profile and StarCraft II"),
+        items: [
+          b("Pronostics : les jeux se choisissent par leur logo. Rocket League est retiré, Counter-Strike 2 passe en « bientôt » tant que son calendrier n'est pas là.", "Predictions: games are picked by their logo. Rocket League is gone, and Counter-Strike 2 is marked \"soon\" until its calendar is ready."),
+          b("Menu du profil : tes comptes Age of Empires IV Steam affichent leur rang (solo, sinon équipe) au lieu d'un tiret. Plus de « Niveau bientôt » ni de « Mes niveaux ».", "Profile menu: your Steam Age of Empires IV accounts show their rank (solo, else team) instead of a dash. No more \"Level soon\" or \"My levels\"."),
+          b("La progression Age of Empires IV ne montre plus StarCraft II ni Battle.net.", "Age of Empires IV progression no longer lists StarCraft II or Battle.net."),
+          b("StarCraft II : les dernières vidéos et les plus vues sont mises en avant sur l'accueil.", "StarCraft II: the latest and most viewed videos are featured on the home page."),
+        ],
+      },
+      {
+        title: b("Pokémon Champions : défie tes amis", "Pokémon Champions: challenge your friends"),
+        items: [
+          b("Combat entre joueurs : crée un lien de défi avec ton équipe, ton ami de 1DIFF l'ouvre, choisit la sienne, et vous jouez chacun sur votre écran.", "Player battles: create a challenge link with your team, your 1DIFF friend opens it, picks theirs, and you each play on your own screen."),
+          b("Bouton Abandonner pendant un combat, et combat arrêté proprement quand tu quittes la page.", "A Forfeit button during a battle, and the battle stops cleanly when you leave the page."),
+          b("Les 2 Pokémon sur le terrain et ceux en réserve sont bien séparés à l'écran.", "The 2 Pokémon on the field and the ones in reserve are clearly apart on screen."),
+          b("Nouvelles équipes Distorsion et Piège Requiem, et les vraies capacités de soutien (Abri, Bluff, Distorsion) dans les équipes du moment.", "New Trick Room and Perish Trap teams, and the real support moves (Protect, Fake Out, Trick Room) in the current teams."),
+          b("Tu peux supprimer tes équipes depuis le choix d'équipe, et l'accueil Pokémon Champions montre les vidéos à la une.", "You can delete your teams from the team picker, and the Pokémon Champions home shows featured videos."),
+          b("AoE IV, simulateur de combat : il démarre quand tu cliques sur Lancer, reste immobile en pause et s'arrête quand tu changes de page.", "AoE IV fight simulator: it starts when you press Start, stands still when paused and stops when you change page."),
+        ],
+      },
+      {
         title: b("World of Warcraft", "World of Warcraft"),
         items: [
           b("Recherche de personnage par simple pseudo : tous les personnages de ce nom, sur tous les royaumes, et leur fiche avec le score Mythic+.", "Character search by name alone: every character with that name, on every realm, and their sheet with the Mythic+ score."),
           b("Fiche Retail : score, barre vers ton objectif (3 600 par défaut), donjons à pousser, dernières clés et raids. Fiche Forever : niveau, classe et équipement.", "Retail sheet: score, bar towards your goal (3,600 by default), dungeons to push, latest keys and raids. Forever sheet: level, class and gear."),
           b("Mythic+ dans le site : affixes de la semaine, paliers de score (Explorateur à Mythe), donjons de la saison et meilleures clés par région et par donjon, avec un lien vers chaque joueur.", "Mythic+ in the site: this week's affixes, score levels (Explorer to Myth), season dungeons and the best keys by region and dungeon, each player linking to their sheet."),
-          b("Guides PvE : le butin de chaque donjon et raid, boss par boss. Le PvP arrive ensuite.", "PvE guides: the loot of every dungeon and raid, boss by boss. PvP comes next."),
+          b("Guides PvE : le butin de chaque donjon et raid, boss par boss, avec l'icône, le niveau et l'emplacement de chaque objet et une fiche par objet. Le PvP arrive ensuite.", "PvE guides: the loot of every dungeon and raid, boss by boss, with each item's icon, level and slot and a page per item. PvP comes next."),
+          b("Builds WoW : les talents et l'équipement les plus joués par les meilleurs joueurs de chaque spécialisation, d'après Warcraft Logs.", "WoW builds: the talents and gear most played by the best players of each specialisation, from Warcraft Logs."),
           b("E-sport WoW : les tournois du circuit (Arena World Championship, Mythic Dungeon International) avec une page par tournoi.", "WoW esports: the circuit's tournaments (Arena World Championship, Mythic Dungeon International) with a page per tournament."),
         ],
       },
@@ -86,6 +114,10 @@ export const NOTES: ReleaseNote[] = [
           b("Tris sur les champions (coût, nom, trait), les traits (nom, origines et classes, taille), les objets (nom, statistique) et les augments (nom, récents, set courant), avec un filtre par trait sur les champions.", "Sorting on champions (cost, name, trait), traits (name, origins and classes, size), items (name, stat) and augments (name, newest, current set), with a trait filter on champions."),
           b("Constructeur d'équipe : choisis jusqu'à 10 champions, les traits actifs et leurs paliers se calculent tout seuls, et ton équipe se partage par lien.", "Team builder: pick up to 10 champions, active traits and their tiers are worked out for you, and your team can be shared by link."),
           b("Simulateur de combat : deux équipes face à face, barres de vie animées et déroulé du combat (estimation sans bonus de traits ni d'objets).", "Combat simulator: two teams head to head, animated health bars and a fight log (an estimate, without trait or item bonuses)."),
+          b("Le simulateur de combat passe sur un vrai plateau hexagonal : place tes champions et ceux d'en face, donne-leur des étoiles et jusqu'à 3 objets, et regarde-les avancer, attaquer et lancer leurs sorts. Pause et reprise à tout moment.", "The combat simulator moves to a real hexagonal board: place your champions and the enemy's, give them stars and up to 3 items, and watch them move, attack and cast. Pause and resume at any time."),
+          b("Le simulateur joue maintenant les bonus de traits (18 traits dont Arcanist, Bodyguard, Slayer, Juggernaut, Renegade, Pentakill), les sorts lus dans leur description (dégâts, zones, boucliers, soins, étourdissements, bonus temporaires), les critiques, les boucliers qui encaissent, le bilan de chaque champion et les traits qu'il ne sait pas encore jouer, signalés comme tels.", "The simulator now plays trait bonuses (18 traits including Arcanist, Bodyguard, Slayer, Juggernaut, Renegade, Pentakill), spells read from their description (damage, areas, shields, heals, stuns, temporary buffs), critical strikes, shields that absorb, a per-champion summary, and flags the traits it cannot play yet."),
+          b("Enregistre tes équipes avec le nom de ton choix, retrouve-les dans le constructeur et le simulateur, et pars d'idées de compos calculées à partir des traits du set.", "Save your teams under a name of your choice, find them again in the builder and the simulator, and start from team ideas worked out from the set's traits."),
+          b("Les textes des traits et des sorts du set 19 sont traduits en français, et le filtre par trait des champions s'affiche avec les logos.", "Set 19 trait and ability texts are translated into French, and the champions' trait filter shows the logos."),
           b("Une tâche automatique vérifie chaque jour les nouvelles données de Riot et de CommunityDragon et propose leur mise à jour.", "An automatic task checks Riot and CommunityDragon data every day and proposes the update."),
         ],
       },

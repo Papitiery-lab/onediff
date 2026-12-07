@@ -1,7 +1,10 @@
+import { pick } from "@/i18n/format";
+import { toolName } from "@/games/aoe4/tools/unit-name";
+import { pageTitle } from "@/i18n/page-title";
 import { Suspense } from "react";
 import { cacheLife } from "next/cache";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
-import { AGE_NAMES } from "@/games/aoe4/data/catalog";
+import { ageName } from "@/games/aoe4/data/catalog";
 import { DATA_CIVS } from "@/games/aoe4/data/civs";
 import {
   DISTANCES,
@@ -18,8 +21,11 @@ import { getToolUnits, unitsFor } from "@/games/aoe4/tools/units";
 import { AutoSubmitSelect } from "@/components/common/auto-submit-select";
 import { cn } from "@/lib/utils";
 import { CivPicker } from "@/games/aoe4/components/civ-picker";
+import { getTranslations, getLocale } from "next-intl/server";
+import { useTranslations } from "next-intl";
+import type { Lang } from "@/i18n/format";
 
-export const metadata = { title: "Calculateur de production AoE IV" };
+export const generateMetadata = pageTitle("production");
 
 /**
  * Units and economy upgrades of one civilization at one age. The full data.aoe4world lists are large:
@@ -74,7 +80,7 @@ const int = (v: string | string[] | undefined, min: number, max: number, dflt: n
   return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : dflt;
 };
 const field = "h-10 w-full rounded-md border border-border bg-card px-3 text-base sm:text-sm";
-const fmt = (n: number) => Math.round(n).toLocaleString("fr-FR");
+const fmtIn = (lang: string) => (n: number) => Math.round(n).toLocaleString(lang === "en" ? "en-GB" : "fr-FR");
 const dec = (n: number) => (Math.round(n * 10) / 10).toString().replace(".", ",");
 
 function Label({ children }: { children: React.ReactNode }) {
@@ -82,6 +88,9 @@ function Label({ children }: { children: React.ReactNode }) {
 }
 
 async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
+  const lang = (await getLocale()) as Lang;
+  const fmt = fmtIn(lang);
+  const tr = await getTranslations("Aoe4ProdTool");
   const sp = await searchParams;
   const civ = one(sp.civ) && one(sp.civ)! in DATA_CIVS ? one(sp.civ)! : "fr";
   const age = int(sp.age, 1, 4, 3);
@@ -116,43 +125,43 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
       <input type="hidden" name="civ" value={civ} />
       {/* The civilization changes the units and upgrades: a click reloads the calculator for it. */}
       <CivPicker
-        label="Civilisation"
+        label={tr("civilization")}
         choices={CIVS.map((c) => ({
           key: c,
           slug: DATA_CIVS[c],
-          label: civLabel(DATA_CIVS[c]),
+          label: civLabel(DATA_CIVS[c], lang),
           href: `${PATH}?${new URLSearchParams({ civ: c, age: String(age), nourriture: food, depot: distance })}`,
           active: c === civ,
         }))}
       />
       <div className="grid gap-3 sm:grid-cols-3">
         <label className="block space-y-1">
-          <Label>Âge</Label>
+          <Label>{tr("age")}</Label>
           {/* The units and upgrades depend on the age: a change reloads them. */}
           <AutoSubmitSelect name="age" defaultValue={age} className={field}>
             {[1, 2, 3, 4].map((a) => (
               <option key={a} value={a}>
-                {AGE_NAMES[a]}
+                {ageName(a, lang)}
               </option>
             ))}
           </AutoSubmitSelect>
         </label>
         <label className="block space-y-1">
-          <Label>Nourriture</Label>
+          <Label>{tr("food")}</Label>
           <select name="nourriture" defaultValue={food} className={field}>
             {FOOD_SOURCES.map((f) => (
               <option key={f.id} value={f.id}>
-                {f.label}
+                {lang === "en" ? f.labelEn : f.label}
               </option>
             ))}
           </select>
         </label>
         <label className="block space-y-1">
-          <Label>Dépôt</Label>
+          <Label>{tr("dropOff")}</Label>
           <select name="depot" defaultValue={distance} className={field}>
             {DISTANCES.map((d) => (
               <option key={d.id} value={d.id}>
-                {d.label}
+                {lang === "en" ? d.labelEn : d.label}
               </option>
             ))}
           </select>
@@ -161,7 +170,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
 
       <fieldset className="space-y-2">
         <legend className="mb-2">
-          <Label>Améliorations éco</Label>
+          <Label>{tr("ecoUpgrades")}</Label>
         </legend>
         <div className="flex flex-wrap gap-2">
           {available.map((t) => {
@@ -173,7 +182,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
               >
                 <input type="checkbox" name="eco" value={key} defaultChecked={picked.has(key)} className="accent-brand" />
                 {t.name}
-                <span className="text-xs text-muted-foreground">{AGE_NAMES[t.age].replace("Âge ", "")}</span>
+                <span className="text-xs text-muted-foreground">{ageName(t.age, lang).replace(/^Âge | Age$/g, "")}</span>
               </label>
             );
           })}
@@ -186,7 +195,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
             <p className={cn("text-sm font-medium", RES_COLOR[r])}>{RESOURCE_LABEL[r]}</p>
             <p className="mt-1 text-2xl font-semibold tabular-nums">
               {dec(rates[r].perMinute)}
-              <span className="ml-1 text-xs font-normal text-muted-foreground">/ min / villageois</span>
+              <span className="ml-1 text-xs font-normal text-muted-foreground">{tr("minVillager")}</span>
             </p>
           </div>
         ))}
@@ -194,27 +203,26 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
 
       {(shown.includes("oliveoil") || shown.includes("silver")) && (
         <p className="-mt-4 text-sm text-muted-foreground">
-          {shown.includes("oliveoil") && "Huile d'olive : un villageois d'une Olive Grove récolte de l'huile égale à 15 % de la nourriture qu'il ramasse, en plus de cette nourriture. "}
-          {shown.includes("silver") && "Argent : un villageois sur l'or ou la pierre extrait en plus de l'argent égal à 40 % de ce qu'il récolte. "}
-          Ces ressources ne se récoltent pas à part, elles viennent avec la ressource principale : les villageois comptés ici sont ceux qu&apos;il faut sur cette ressource-là.
-        </p>
+          {shown.includes("oliveoil") && pick(lang, "Huile d'olive : un villageois d'une Olive Grove récolte de l'huile égale à 15 % de la nourriture qu'il ramasse, en plus de cette nourriture. ", "Olive oil: a villager at an Olive Grove gathers oil equal to 15% of the food they collect, on top of that food. ")}
+          {shown.includes("silver") && pick(lang, "Argent : un villageois sur l'or ou la pierre extrait en plus de l'argent égal à 40 % de ce qu'il récolte. ", "Silver: a villager on gold or stone also mines silver equal to 40% of what they gather. ")}
+          {tr("theseResourcesAreNotGathered")}</p>
       )}
 
       <div className="grid gap-8 lg:grid-cols-2">
         <section className="space-y-4">
-          <h2 className="text-lg font-semibold">Ce que je produis</h2>
+          <h2 className="text-lg font-semibold">{tr("whatIProduce")}</h2>
           <div className="space-y-2">
             <div className="grid grid-cols-[1fr_6rem] gap-3">
-              <Label>Unité</Label>
-              <Label>Bâtiments</Label>
+              <Label>{tr("unit")}</Label>
+              <Label>{tr("buildings")}</Label>
             </div>
             {lines.map((l, i) => (
               <div key={i} className="grid grid-cols-[1fr_6rem] gap-x-3 gap-y-1">
-                <select name={`u${i + 1}`} defaultValue={l.unit?.baseId ?? ""} aria-label={`Unité ${i + 1}`} className={field}>
+                <select name={`u${i + 1}`} defaultValue={l.unit?.baseId ?? ""} aria-label={`${pick(lang, "Unité", "Unit")} ${i + 1}`} className={field}>
                   <option value="">–</option>
                   {units.map((u) => (
                     <option key={u.baseId} value={u.baseId}>
-                      {u.name}
+                      {toolName(u, lang)}
                     </option>
                   ))}
                 </select>
@@ -225,18 +233,17 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
                   max={30}
                   defaultValue={l.unit ? l.buildings : ""}
                   placeholder="1"
-                  aria-label={`Bâtiments qui produisent l'unité ${i + 1}`}
+                  aria-label={`${pick(lang, "Bâtiments qui produisent l'unité", "Buildings producing unit")} ${i + 1}`}
                   className={field}
                 />
                 {l.unit && l.unit.costs.time > 0 && (
                   <p className="col-span-2 text-xs text-muted-foreground tabular-nums">
                     {/* What one unit costs, so the villager count can be checked by hand. */}
-                    1 {l.unit.name} ={" "}
+                    1 {toolName(l.unit, lang)} ={" "}
                     {COST_RES.filter((c) => (l.unit!.costs[c.key] ?? 0) > 0)
                       .map((c) => `${l.unit!.costs[c.key]} ${c.short}`)
                       .join(" + ")}{" "}
-                    en {dec(l.unit.costs.time)} s · soit {dec((60 / l.unit.costs.time) * l.buildings)} par minute sur {l.buildings} bâtiment
-                    {l.buildings > 1 ? "s" : ""}
+                    {tr("in")}{" "}{dec(l.unit.costs.time)} {tr("sThatIs")}{" "}{dec((60 / l.unit.costs.time) * l.buildings)} {tr("perMinuteFrom")}{" "}{l.buildings} {tr("building")}{l.buildings > 1 ? "s" : ""}
                   </p>
                 )}
               </div>
@@ -244,7 +251,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
           </div>
           {p.rows.length > 0 && (
             <div className="space-y-3 rounded-xl border border-border bg-card/60 p-4 shadow-stack">
-              <p className="text-sm text-muted-foreground">Villageois nécessaires</p>
+              <p className="text-sm text-muted-foreground">{tr("villagersNeeded")}</p>
               <p className="text-4xl font-semibold tabular-nums">{p.totalVillagers}</p>
               <ul className="space-y-2">
                 {shown
@@ -257,22 +264,20 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
                       </span>
                       <span className="tabular-nums">
                         <span className="font-semibold">{p.villagers[r]}</span>
-                        <span className="ml-2 text-xs text-muted-foreground">{fmt(p.perMinute[r])} / min</span>
+                        <span className="ml-2 text-xs text-muted-foreground">{fmt(p.perMinute[r])} {tr("min")}</span>
                       </span>
                     </li>
                   ))}
               </ul>
-              <p className="text-xs text-muted-foreground">+{dec(p.popPerMinute)} population par minute</p>
+              <p className="text-xs text-muted-foreground">+{dec(p.popPerMinute)} {tr("populationPerMinute")}</p>
               <p className="text-xs text-muted-foreground">
-                Comment on compte : ce que coûtent tes unités par minute, divisé par ce qu&apos;un villageois récolte par minute (cases du
-                haut, selon tes améliorations, ta nourriture et la distance au dépôt). Arrondi au villageois supérieur.
-              </p>
+                {tr("howWeCountWhatYour")}</p>
             </div>
           )}
         </section>
 
         <section className="space-y-4">
-          <h2 className="text-lg font-semibold">Avec mes villageois</h2>
+          <h2 className="text-lg font-semibold">{tr("withMyVillagers")}</h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {shown.map((r) => (
               <label key={r} className="block space-y-1">
@@ -283,7 +288,7 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
           </div>
           {hasVillagers && (
             <div className="rounded-xl space-y-3 border border-border p-4">
-              <p className="text-sm text-muted-foreground">Revenu par minute</p>
+              <p className="text-sm text-muted-foreground">{tr("incomePerMinute")}</p>
               <p className="flex flex-wrap gap-x-5 gap-y-1 tabular-nums">
                 {shown
                   .filter((r) => earn[r] > 0)
@@ -304,10 +309,9 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
                     const n = Number.isFinite(max) ? Math.floor(max) : 0;
                     return (
                       <li key={row.unit.baseId} className="flex justify-between gap-3 py-2">
-                        <span>{row.unit.name}</span>
+                        <span>{toolName(row.unit, lang)}</span>
                         <span className="tabular-nums">
-                          <span className="font-semibold">{n}</span> bâtiment{n > 1 ? "s" : ""} en continu
-                        </span>
+                          <span className="font-semibold">{n}</span> {tr("building")}{n > 1 ? "s" : ""} {tr("nonstop")}</span>
                       </li>
                     );
                   })}
@@ -318,17 +322,18 @@ async function Calculator({ searchParams }: { searchParams: Promise<Search> }) {
         </section>
       </div>
 
-      <button className="inline-flex h-10 items-center bg-brand px-4 text-sm font-medium text-on-brand btn-press">Calculer</button>
+      <button className="inline-flex h-10 items-center bg-brand px-4 text-sm font-medium text-on-brand btn-press">{tr("calculate")}</button>
     </form>
   );
 }
 
 export default function ProductionPage({ searchParams }: PageProps<"/[locale]/aoe4/outils/production">) {
+  const t = useTranslations("Aoe4ProdTool");
   return (
     <section className="space-y-5">
-      <h1 className="text-4xl font-semibold tracking-tight">Calculateur de production</h1>
-      <p className="text-muted-foreground">Choisis ce que tu produis sans t&apos;arrêter : on calcule les villageois qu&apos;il te faut.</p>
-      <Suspense fallback={<p className="animate-pulse text-muted-foreground">Chargement…</p>}>
+      <h1 className="text-4xl font-semibold tracking-tight">{t("productionCalculator")}</h1>
+      <p className="text-muted-foreground">{t("pickWhatYouProduceNonstop")}</p>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <Calculator searchParams={searchParams as Promise<Search>} />
       </Suspense>
     </section>

@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
-import { DDRAGON, type RawItem } from "./ddragon";
+import { DDRAGON, ddragonLocale, type RawItem } from "./ddragon";
+import type { Lang } from "@/i18n/format";
 import { diffChampion, flattenBin, slotOf, type Direction, type SpellValues, type ValueChange } from "./patch-diff";
 import { toLines } from "./text";
 
@@ -50,24 +51,24 @@ export async function getPatches(count = 12): Promise<Patch[]> {
   return out;
 }
 
-const STAT_LABELS: Record<string, string> = {
-  hp: "Points de vie",
-  hpperlevel: "PV par niveau",
-  mp: "Ressource",
-  mpperlevel: "Ressource par niveau",
-  movespeed: "Vitesse de déplacement",
-  armor: "Armure",
-  armorperlevel: "Armure par niveau",
-  spellblock: "Résistance magique",
-  spellblockperlevel: "Résistance magique par niveau",
-  attackrange: "Portée d'attaque",
-  hpregen: "Régénération des PV",
-  hpregenperlevel: "Régénération des PV par niveau",
-  mpregen: "Régénération de la ressource",
-  attackdamage: "Dégâts d'attaque",
-  attackdamageperlevel: "Dégâts d'attaque par niveau",
-  attackspeed: "Vitesse d'attaque",
-  attackspeedperlevel: "Vitesse d'attaque par niveau",
+const STAT_LABELS: Record<string, [string, string]> = {
+  hp: ["Points de vie", "Health"],
+  hpperlevel: ["PV par niveau", "Health per level"],
+  mp: ["Ressource", "Resource"],
+  mpperlevel: ["Ressource par niveau", "Resource per level"],
+  movespeed: ["Vitesse de déplacement", "Move speed"],
+  armor: ["Armure", "Armor"],
+  armorperlevel: ["Armure par niveau", "Armor per level"],
+  spellblock: ["Résistance magique", "Magic resist"],
+  spellblockperlevel: ["Résistance magique par niveau", "Magic resist per level"],
+  attackrange: ["Portée d'attaque", "Attack range"],
+  hpregen: ["Régénération des PV", "Health regen"],
+  hpregenperlevel: ["Régénération des PV par niveau", "Health regen per level"],
+  mpregen: ["Régénération de la ressource", "Resource regen"],
+  attackdamage: ["Dégâts d'attaque", "Attack damage"],
+  attackdamageperlevel: ["Dégâts d'attaque par niveau", "Attack damage per level"],
+  attackspeed: ["Vitesse d'attaque", "Attack speed"],
+  attackspeedperlevel: ["Vitesse d'attaque par niveau", "Attack speed per level"],
 };
 
 type RawChamp = { id: string; key: string; name: string; image: { full: string }; stats: Record<string, number> };
@@ -89,7 +90,7 @@ export type ChampionChanges = {
 export type ItemChanges = { id: string; name: string; icon: string; price?: [number, number]; removed: string[]; added: string[] };
 export type PatchChanges = { patch: string; previous: string; champions: ChampionChanges[]; items: ItemChanges[] };
 
-const numFr = (n: number) => n.toLocaleString("fr-FR", { maximumFractionDigits: 3 });
+const numIn = (lang: Lang) => (n: number) => n.toLocaleString(lang === "en" ? "en-US" : "fr-FR", { maximumFractionDigits: 3 });
 
 function overall(changes: ValueChange[]): ChampionChanges["effect"] {
   const up = changes.some((c) => c.effect === "up");
@@ -98,7 +99,7 @@ function overall(changes: ValueChange[]): ChampionChanges["effect"] {
 }
 
 /** Everything that changed in `patchName` compared to the patch before it. */
-export async function getPatchChanges(patchName: string): Promise<PatchChanges | null> {
+export async function getPatchChanges(patchName: string, lang: Lang = "fr"): Promise<PatchChanges | null> {
   "use cache: remote";
   cacheLife("max");
   const patches = await getPatches(40);
@@ -106,7 +107,7 @@ export async function getPatchChanges(patchName: string): Promise<PatchChanges |
   if (i < 0 || !patches[i + 1]) return null;
   const cur = patches[i];
   const prev = patches[i + 1];
-  const data = (v: string, file: string) => `${DDRAGON}/cdn/${v}/data/fr_FR/${file}`;
+  const data = (v: string, file: string) => `${DDRAGON}/cdn/${v}/data/${ddragonLocale(lang)}/${file}`;
 
   const [champsNow, champsBefore, itemsNow, itemsBefore] = await Promise.all([
     json<{ data: Record<string, RawChamp> }>(data(cur.version, "champion.json")),
@@ -130,9 +131,9 @@ export async function getPatchChanges(patchName: string): Promise<PatchChanges |
       .map(([k, v]) => ({
         spellKey: "stats",
         name: k,
-        label: STAT_LABELS[k],
-        before: numFr(before.stats[k]),
-        after: numFr(v),
+        label: STAT_LABELS[k][lang === "en" ? 1 : 0],
+        before: numIn(lang)(before.stats[k]),
+        after: numIn(lang)(v),
         effect: v > before.stats[k] ? "up" : "down",
       }));
     return { id, isNew: false, stats, values: a && b ? ([flattenBin(a), flattenBin(b)] as [SpellValues, SpellValues]) : [] };
@@ -153,14 +154,14 @@ export async function getPatchChanges(patchName: string): Promise<PatchChanges |
     let full: RawFull | undefined;
     if (r.values.length) {
       const [before, after] = r.values;
-      const probe = diffChampion(before, after, () => 5);
+      const probe = diffChampion(before, after, () => 5, lang);
       if (probe.length) {
         full = (await json<{ data: Record<string, RawFull> }>(data(cur.version, `champion/${c.id}.json`)))?.data?.[c.id];
         const slots = (full?.spells ?? []).map((s, k) => ({ id: s.id, slot: "QWER"[k], maxrank: s.maxrank }));
         spellChanges = diffChampion(before, after, (key) => {
           const slot = slotOf(key, slots);
           return slots.find((s) => s.slot === slot)?.maxrank ?? 5;
-        }).map((ch) => ({ ...ch, spellKey: slotOf(ch.spellKey, slots) ?? ch.spellKey }));
+        }, lang).map((ch) => ({ ...ch, spellKey: slotOf(ch.spellKey, slots) ?? ch.spellKey }));
       }
     }
     if (!spellChanges.length && !stats.length) continue;
@@ -183,7 +184,7 @@ export async function getPatchChanges(patchName: string): Promise<PatchChanges |
       });
     champions.push({ id: c.id, name: c.name, icon, isNew: false, effect: overall([...stats, ...spellChanges]), stats, spells });
   }
-  champions.sort((a, b) => a.name.localeCompare(b.name, "fr"));
+  champions.sort((a, b) => a.name.localeCompare(b.name, lang));
 
   const items: ItemChanges[] = [];
   for (const [id, it] of Object.entries(itemsNow?.data ?? {})) {
@@ -197,7 +198,7 @@ export async function getPatchChanges(patchName: string): Promise<PatchChanges |
     if (!price && !removed.length && !added.length) continue;
     items.push({ id, name: it.name, icon: `${DDRAGON}/cdn/${cur.version}/img/item/${it.image.full}`, price, removed, added });
   }
-  items.sort((a, b) => a.name.localeCompare(b.name, "fr"));
+  items.sort((a, b) => a.name.localeCompare(b.name, lang));
 
   return { patch: cur.name, previous: prev.name, champions, items };
 }

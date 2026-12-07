@@ -1,10 +1,11 @@
+/* eslint-disable @next/next/no-img-element -- Blizzard item icons */
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { EmptyState } from "@/components/common/empty-state";
 import type { Lang } from "@/i18n/format";
-import { getInstanceLoot, hasBlizzardKey } from "@/games/wow/blizzard";
+import { QUALITY_COLOR, getInstanceLoot, getItem, hasBlizzardKey, type LootItem } from "@/games/wow/blizzard";
 import { WowSources } from "@/games/wow/components/wow-parts";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/wow/guides/butin/[id]">) {
@@ -14,6 +15,32 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/wow/guid
   return { title: x?.name ?? "WoW" };
 }
 
+/** The items of a boss, with icon, level and slot from Blizzard's game data. */
+async function Items({ items, lang }: { items: LootItem[]; lang: Lang }) {
+  const t = await getTranslations("Wow");
+  const infos = await Promise.all(items.map((i) => getItem(i.id, lang === "fr" ? "fr_FR" : "en_GB")));
+  return (
+    <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((i, k) => {
+        const x = infos[k];
+        return (
+          <li key={i.id}>
+            <Link href={`/wow/guides/butin/objet/${i.id}`} className="flex items-center gap-3 rounded-xl border border-border bg-card p-2.5 transition-colors hover:border-brand/60">
+              {x?.icon ? <img src={x.icon} alt="" width={40} height={40} loading="lazy" className="size-10 shrink-0 rounded-lg border" style={{ borderColor: QUALITY_COLOR[x.quality] }} /> : <span className="size-10 shrink-0 rounded-lg bg-muted" />}
+              <span className="min-w-0">
+                <span className="block truncate text-sm font-medium" style={x ? { color: QUALITY_COLOR[x.quality] } : undefined}>
+                  {x?.name ?? i.name}
+                </span>
+                <span className="block truncate text-xs text-muted-foreground">{x ? [x.slot, x.level != null && t("itemLevel", { n: x.level })].filter(Boolean).join(" · ") : ""}</span>
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 async function Loot({ params }: { params: Promise<{ id: string }> }) {
   const id = Number((await params).id);
   if (!Number.isInteger(id) || id <= 0) notFound();
@@ -21,7 +48,6 @@ async function Loot({ params }: { params: Promise<{ id: string }> }) {
   if (!hasBlizzardKey()) return <EmptyState>{t("lootNoKey")}</EmptyState>;
   const x = await getInstanceLoot(id, lang === "fr" ? "fr_FR" : "en_GB");
   if (!x) return <EmptyState>{t("lootDown")}</EmptyState>;
-  const wowhead = lang === "fr" ? "https://www.wowhead.com/fr/item=" : "https://www.wowhead.com/item=";
   return (
     <div className="space-y-8">
       <header className="space-y-1">
@@ -37,15 +63,9 @@ async function Loot({ params }: { params: Promise<{ id: string }> }) {
           {b.items.length === 0 ? (
             <p className="text-sm text-muted-foreground">{t("lootNone")}</p>
           ) : (
-            <ul className="grid gap-x-6 gap-y-1 rounded-xl border border-border bg-card p-4 text-sm sm:grid-cols-2">
-              {b.items.map((i) => (
-                <li key={i.id}>
-                  <a href={`${wowhead}${i.id}`} target="_blank" rel="noopener" className="hover:text-brand-text hover:underline">
-                    {i.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <Suspense fallback={<div className="h-20 animate-pulse rounded-xl bg-muted/60" />}>
+              <Items items={b.items} lang={lang} />
+            </Suspense>
           )}
         </section>
       ))}

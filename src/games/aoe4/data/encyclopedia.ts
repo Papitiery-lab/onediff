@@ -152,6 +152,8 @@ export type CatalogItem = {
   minAge: number;
   /** French class shown under the name ("Infanterie légère de mêlée"). */
   category?: string;
+  /** Same class label in English (the game's own wording). */
+  categoryEn?: string;
   group: string;
 };
 
@@ -160,6 +162,7 @@ export type TechInfo = CatalogItem & {
   versions: { civs: string[]; age: number; costs?: Costs; producedBy: string[] }[];
   targets: { ids: string[]; classes: string[][] };
   descriptionFr?: string;
+  description?: string;
 };
 
 type FrLocale = Awaited<ReturnType<typeof getFrench>>;
@@ -195,6 +198,7 @@ function baseItem(kind: Kind, r: RawElement, fr: FrLocale | null): Omit<CatalogI
     unique: !!r.unique,
     minAge: r.minAge,
     category: t?.displayClasses?.[0] ?? firstOf(vs, (v) => v.displayClasses?.[0]),
+    categoryEn: firstOf(vs, (v) => v.displayClasses?.[0]),
   };
 }
 
@@ -240,6 +244,7 @@ export async function getTechnologies(): Promise<{ items: TechInfo[]; groups: Gr
       ...baseItem("technologies", r, fr),
       group,
       descriptionFr: fr?.technologies[r.id]?.description,
+      description: firstOf(vs, (v) => v.description),
       versions: vs.map((v) => ({ civs: v.civs, age: v.age, costs: v.costs, producedBy: v.producedBy ?? [] })),
       targets: { ids: [...ids], classes },
     };
@@ -340,7 +345,8 @@ const CLASS_FR: Record<string, string> = {
 };
 
 /** French label of a class group: ["cavalry"] → "cavalerie", ["war", "elephant"] → "éléphants de guerre". */
-export function classGroupLabel(group: string[]): string {
+export function classGroupLabel(group: string[], lang: "fr" | "en" = "fr"): string {
+  if (lang === "en") return group.flatMap((c) => c.split("_")).join(" ").replace(/-/g, " ");
   const words = group
     .flatMap((c) => c.split("_"))
     .map((w) => CLASS_FR[w] ?? w.replace(/-/g, " "))

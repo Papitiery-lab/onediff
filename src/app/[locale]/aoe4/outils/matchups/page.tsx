@@ -1,6 +1,8 @@
+import { pick } from "@/i18n/format";
+import { pageTitle } from "@/i18n/page-title";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
-import { civLabel } from "@/games/aoe4/aoe4world/labels";
+import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { levelFilter } from "@/games/aoe4/aoe4world/stats";
 import { LevelFilter } from "@/games/aoe4/components/level-filter";
 import { getMatchupStats, matchupsOf, matrix, MIN_MATCHUP_GAMES, type MatchupStat } from "@/games/aoe4/tools/matchups";
@@ -8,8 +10,12 @@ import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
+import { getTranslations, getLocale } from "next-intl/server";
+import { useTranslations, useLocale } from "next-intl";
+import type { Lang } from "@/i18n/format";
+import { intlLocale } from "@/i18n/format";
 
-export const metadata = { title: "Matchups des civilisations AoE IV" };
+export const generateMetadata = pageTitle("matchups");
 
 type Search = { mode?: string; elo?: string; rang?: string; civ?: string };
 const PATH = "/aoe4/outils/matchups";
@@ -34,6 +40,8 @@ function tone(m?: MatchupStat) {
 }
 
 function List({ title, rows, base }: { title: string; rows: MatchupStat[]; base: Record<string, string | undefined> }) {
+  const lang = useLocale() as Lang;
+  const t = useTranslations("Aoe4MatchupsTool");
   return (
     <section className="space-y-2">
       <h2 className="text-lg font-semibold">{title}</h2>
@@ -45,10 +53,10 @@ function List({ title, rows, base }: { title: string; rows: MatchupStat[]; base:
               href={withParams(PATH, base, { civ: m.other_civilization })}
               className="flex items-baseline justify-between gap-3 py-2 text-sm hover:text-brand-text"
             >
-              <span>contre {civLabel(m.other_civilization)}</span>
+              <span>{t("vs")}{" "}{civLabel(m.other_civilization, lang)}</span>
               <span className="flex gap-3 tabular-nums text-muted-foreground">
                 <span className={cn("font-medium", m.win_rate >= 50 ? "text-success" : "text-danger")}>{pct(m.win_rate)}</span>
-                <span className="hidden sm:inline">{m.games_count.toLocaleString("fr-FR")} parties</span>
+                <span className="hidden sm:inline">{m.games_count.toLocaleString(intlLocale(lang))} {t("games")}</span>
                 <span>{minutes(m.duration_median)}</span>
               </span>
             </Link>
@@ -60,21 +68,23 @@ function List({ title, rows, base }: { title: string; rows: MatchupStat[]; base:
 }
 
 function OneCiv({ data, civ, base }: { data: MatchupStat[]; civ: string; base: Record<string, string | undefined> }) {
+  const lang = useLocale() as Lang;
+  const t = useTranslations("Aoe4MatchupsTool");
   const { all, tooFew } = matchupsOf(data, civ);
   const best = all.slice(0, 5);
   const worst = all.slice(-5).reverse();
   return (
     <div className="space-y-6">
       <div className="grid gap-6 md:grid-cols-2">
-        <List title="Ses meilleurs matchups" rows={best} base={base} />
-        <List title="Ses pires matchups" rows={worst} base={base} />
+        <List title={t("itsBestMatchups")} rows={best} base={base} />
+        <List title={t("itsWorstMatchups")} rows={worst} base={base} />
       </div>
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold">Tous ses matchups</h2>
+        <h2 className="text-lg font-semibold">{t("allItsMatchups")}</h2>
         <ul className="grid gap-x-6 sm:grid-cols-2">
           {all.map((m) => (
             <li key={m.other_civilization} className="flex items-center gap-3 py-1.5 text-sm">
-              <span className="w-40 shrink-0 truncate">{civLabel(m.other_civilization)}</span>
+              <span className="w-40 shrink-0 truncate">{civLabel(m.other_civilization, lang)}</span>
               <span className="relative h-2 flex-1 bg-muted" aria-hidden>
                 <span className="absolute inset-y-0 left-1/2 w-px bg-foreground/40" />
                 <span
@@ -88,7 +98,7 @@ function OneCiv({ data, civ, base }: { data: MatchupStat[]; civ: string; base: R
         </ul>
         {tooFew.length > 0 && (
           <p className="text-sm text-muted-foreground">
-            Moins de {MIN_MATCHUP_GAMES} parties contre : {tooFew.map((m) => civLabel(m.other_civilization)).join(", ")}.
+            {t("fewerThan")}{" "}{MIN_MATCHUP_GAMES} {t("gamesAgainst")}{" "}{tooFew.map((m) => civLabel(m.other_civilization, lang)).join(", ")}.
           </p>
         )}
       </section>
@@ -98,6 +108,8 @@ function OneCiv({ data, civ, base }: { data: MatchupStat[]; civ: string; base: R
 
 /** Phone view: the matrix needs ~25 columns, so pick a civilization and read its matchups as a list. */
 function CivPicker({ data, base }: { data: MatchupStat[]; base: Record<string, string | undefined> }) {
+  const lang = useLocale() as Lang;
+  const t = useTranslations("Aoe4MatchupsTool");
   const { civs } = matrix(data, civLabel);
   const overall = (c: string) => {
     const rows = data.filter((m) => m.civilization === c && m.other_civilization !== c);
@@ -106,7 +118,7 @@ function CivPicker({ data, base }: { data: MatchupStat[]; base: Record<string, s
   };
   return (
     <section className="space-y-2 md:hidden">
-      <h2 className="text-lg font-semibold">Choisis une civilisation</h2>
+      <h2 className="text-lg font-semibold">{t("pickACivilization")}</h2>
       <ul className="divide-y divide-border">
         {civs.map((c) => {
           const w = overall(c);
@@ -115,7 +127,7 @@ function CivPicker({ data, base }: { data: MatchupStat[]; base: Record<string, s
               <Link href={withParams(PATH, base, { civ: c })} className="flex items-center gap-3 py-2.5 text-sm hover:text-brand-text">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={flagSrc(c)} alt="" width={24} height={16} className="h-4 w-6 shrink-0 rounded-sm object-cover" />
-                <span className="min-w-0 flex-1 truncate">{civLabel(c)}</span>
+                <span className="min-w-0 flex-1 truncate">{civLabel(c, lang)}</span>
                 <span className={cn("tabular-nums", w >= 50 ? "text-success" : "text-danger")}>{pct(w)}</span>
               </Link>
             </li>
@@ -127,18 +139,20 @@ function CivPicker({ data, base }: { data: MatchupStat[]; base: Record<string, s
 }
 
 function Table({ data, base }: { data: MatchupStat[]; base: Record<string, string | undefined> }) {
+  const lang = useLocale() as Lang;
+  const t = useTranslations("Aoe4MatchupsTool");
   const { civs, cell } = matrix(data, civLabel);
   return (
     <div className="-mx-4 hidden overflow-x-auto px-4 md:block">
       <table className="table-fixed border-collapse text-xs tabular-nums">
-        <caption className="sr-only">Taux de victoire de la civilisation en ligne contre la civilisation en colonne</caption>
+        <caption className="sr-only">{t("winRateOfTheRow")}</caption>
         <thead>
           <tr>
             <th className="sticky left-0 z-10 w-44 bg-background" />
             {civs.map((c) => (
               <th key={c} scope="col" className="relative h-40 w-9 min-w-9 p-0 align-bottom">
                 <span className="absolute bottom-2 left-1/2 origin-bottom-left -rotate-60 font-sans text-xs font-normal whitespace-nowrap text-muted-foreground">
-                  {civLabel(c)}
+                  {civLabel(c, lang)}
                 </span>
               </th>
             ))}
@@ -149,7 +163,7 @@ function Table({ data, base }: { data: MatchupStat[]; base: Record<string, strin
             <tr key={r}>
               <th scope="row" className="sticky left-0 z-10 bg-background pr-2 text-left font-sans text-xs font-normal whitespace-nowrap">
                 <Link href={withParams(PATH, base, { civ: r })} className="hover:text-brand-text">
-                  {civLabel(r)}
+                  {civLabel(r, lang)}
                 </Link>
               </th>
               {civs.map((c) => {
@@ -157,7 +171,7 @@ function Table({ data, base }: { data: MatchupStat[]; base: Record<string, strin
                 return (
                   <td
                     key={c}
-                    title={m ? `${civLabel(r)} contre ${civLabel(c)} : ${pct(m.win_rate)} sur ${m.games_count.toLocaleString("fr-FR")} parties` : undefined}
+                    title={m ? `${civLabel(r, lang)} ${pick(lang, "contre", "vs")} ${civLabel(c, lang)}: ${pct(m.win_rate)} ${pick(lang, "sur", "over")} ${m.games_count.toLocaleString(intlLocale(lang))} ${pick(lang, "parties", "games")}` : undefined}
                     className={cn("h-8 w-9 min-w-9 border border-background text-center", r === c ? "bg-muted/60 text-muted-foreground" : tone(m))}
                   >
                     {m && r !== c ? Math.round(m.win_rate) : ""}
@@ -173,6 +187,9 @@ function Table({ data, base }: { data: MatchupStat[]; base: Record<string, strin
 }
 
 async function Matchups({ searchParams }: { searchParams: Promise<Search> }) {
+  const lang = (await getLocale()) as Lang;
+  const t = await getTranslations("Aoe4MatchupsTool");
+  const tc = await getTranslations("Aoe4Civs");
   const sp = await searchParams;
   const mode = MODES.some((m) => m.id === sp.mode) ? sp.mode! : "rm_solo";
   const level = levelFilter(mode, sp);
@@ -185,27 +202,25 @@ async function Matchups({ searchParams }: { searchParams: Promise<Search> }) {
     <>
       <div className="space-y-2">
         <FilterLinks
-          label="Mode"
+          label={t("mode")}
           current={mode}
-          items={MODES.map((m) => ({ value: m.id, label: m.label, href: withParams(PATH, {}, { mode: m.id === "rm_solo" ? undefined : m.id, civ, rang: !m.id.startsWith("qm_") && level.ranks ? level.value : undefined }) }))}
+          items={MODES.map((m) => ({ value: m.id, label: modeLabel(m.id, lang), href: withParams(PATH, {}, { mode: m.id === "rm_solo" ? undefined : m.id, civ, rang: !m.id.startsWith("qm_") && level.ranks ? level.value : undefined }) }))}
         />
-        <LevelFilter filter={level} path={PATH} base={base} lang="fr" labels={{ rank: "Rang", allRanks: "Tous les rangs", elo: "Elo", allElo: "Tous les Elo" }} />
+        <LevelFilter filter={level} path={PATH} base={base} lang={lang} plus={(r) => tc("plus", { rank: r })} labels={{ rank: tc("rank"), allRanks: tc("allRanksPlus"), elo: tc("elo"), allElo: tc("allElo") }} />
       </div>
       <p className="text-sm text-muted-foreground">
-        {Math.round(games).toLocaleString("fr-FR")} parties analysées par aoe4world, patch {stats.patch.split(",").pop()}.
+        {Math.round(games).toLocaleString(intlLocale(lang))} {t("gamesAnalyzedByAoe4worldPatch")}{" "}{stats.patch.split(",").pop()}.
         {civ ? null : (
           <span className="hidden md:inline">
-            {" "}Chaque case donne le taux de victoire de la civilisation en ligne contre celle en colonne. En gris : moins de {MIN_MATCHUP_GAMES} parties.
-          </span>
+            {" "}{t("eachBoxGivesTheWin")}{" "}{MIN_MATCHUP_GAMES} {t("games2")}</span>
         )}
       </p>
       {civ ? (
         <>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="text-2xl font-semibold">{civLabel(civ)}</p>
+            <p className="text-2xl font-semibold">{civLabel(civ, lang)}</p>
             <Link href={withParams(PATH, base, { civ: undefined })} className="text-sm text-brand-text hover:underline">
-              Voir le tableau complet
-            </Link>
+              {t("seeTheFullTable")}</Link>
           </div>
           <OneCiv data={stats.data} civ={civ} base={base} />
         </>
@@ -220,10 +235,11 @@ async function Matchups({ searchParams }: { searchParams: Promise<Search> }) {
 }
 
 export default function MatchupsPage({ searchParams }: PageProps<"/[locale]/aoe4/outils/matchups">) {
+  const t = useTranslations("Aoe4MatchupsTool");
   return (
     <section className="space-y-5">
-      <h1 className="text-4xl font-semibold tracking-tight">Matchups</h1>
-      <Suspense fallback={<p className="animate-pulse text-muted-foreground">Chargement des matchups…</p>}>
+      <h1 className="text-4xl font-semibold tracking-tight">{t("matchups")}</h1>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loadingMatchups")}</p>}>
         <Matchups searchParams={searchParams as Promise<Search>} />
       </Suspense>
     </section>

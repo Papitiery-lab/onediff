@@ -2,6 +2,8 @@ import type { Rating } from "@/games/aoe4/analysis/rating";
 import { ratingTone } from "@/games/aoe4/analysis/rating";
 import { cn } from "@/lib/utils";
 import { RatingWhy } from "./rating-why";
+import { useLocale, useTranslations } from "next-intl";
+import { pick } from "@/i18n/format";
 
 /**
  * Arcade counter of the 1DIFF rating. The box stays dark in both themes, like a
@@ -11,6 +13,8 @@ const TONE = { good: "#14c4b4", mid: "#f6b52a", low: "#ff6a55" } as const;
 export const toneColor = (v: number) => TONE[ratingTone(v)];
 
 export function RatingBadge({ score, size = "sm", className }: { score: number; size?: "sm" | "lg"; className?: string }) {
+  const t = useTranslations("Aoe4RatingBadge");
+  const lang = useLocale();
   const color = toneColor(score);
   const lg = size === "lg";
   // Mockup 05/12: the figure alone, in Geist Mono and in its colour (no box, no pixel label).
@@ -18,8 +22,8 @@ export function RatingBadge({ score, size = "sm", className }: { score: number; 
     <span
       className={cn("score inline-block leading-none tabular-nums", lg ? "text-[52px]" : "text-2xl", className)}
       style={{ color }}
-      aria-label={`Note 1DIFF ${score} sur 100`}
-      title="Note 1DIFF sur 100"
+      aria-label={`${pick(lang, "Note 1DIFF", "1DIFF score")} ${score} ${pick(lang, "sur", "out of")} 100`}
+      title={t("1diffScoreOutOf100")}
     >
       {score}
     </span>
@@ -41,6 +45,7 @@ export function AxisCells({ value }: { value: number | null }) {
 
 /** The viewer's rating in big with its six axes, then the other players' ratings. */
 export function RatingPanel({ ratings, viewer }: { ratings: Rating[]; viewer: number }) {
+  const tx = useTranslations("Aoe4RatingBadge");
   const me = ratings.find((r) => r.profileId === viewer) ?? ratings[0];
   if (!me) return null;
   const others = ratings.filter((r) => r !== me);
@@ -63,7 +68,7 @@ export function RatingPanel({ ratings, viewer }: { ratings: Rating[]; viewer: nu
       </div>
       {others.length > 0 && (
         <div className="flex-[1_1_16rem] rounded-xl border border-border bg-card px-4 py-3">
-          <p className="pb-1.5 text-sm text-muted-foreground">Les autres joueurs</p>
+          <p className="pb-1.5 text-sm text-muted-foreground">{tx("theOtherPlayers")}</p>
           <ul>
             {others.map((r) => (
               <li key={r.profileId} className="flex items-center gap-3 border-t border-border py-2">

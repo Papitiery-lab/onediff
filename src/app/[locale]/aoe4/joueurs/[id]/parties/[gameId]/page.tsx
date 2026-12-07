@@ -1,3 +1,4 @@
+import { pick } from "@/i18n/format";
 import { Link } from "@/i18n/navigation";
 import { gamePageMetadata } from "@/games/aoe4/seo";
 import { notFound } from "next/navigation";
@@ -31,6 +32,7 @@ import { civLabel, formatTime, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { CivSlugFlag } from "@/games/aoe4/components/civ-flag";
 import { LadderLine } from "@/games/aoe4/components/ladder-line";
 import { playerLadders } from "@/games/aoe4/ladder";
+import { setAnalysisLang } from "@/i18n/analysis-lang";
 import { analyzeGame, type Finding } from "@/games/aoe4/analysis/aoe4";
 import { analyzeWholeGame, buildSteps, playedBuild } from "@/games/aoe4/analysis/game";
 import { ageRace, detectOpening, missingVillagers, playerTitles, scoreLeaders, teamDuel } from "@/games/aoe4/analysis/insights";
@@ -76,6 +78,9 @@ import { modelFor } from "@/games/aoe4/tools/plan-view";
 import { TEAM_CIVS, teamPlan, type TeamMode } from "@/games/aoe4/tools/teams";
 import { mapSheet } from "@/games/aoe4/maps/maps";
 import type { Phase } from "@/games/aoe4/analysis/compositions";
+import { useTranslations } from "next-intl";
+import type { Lang } from "@/i18n/format";
+import { intlLocale } from "@/i18n/format";
 
 const KIND = {
   strength: { icon: CircleCheck, color: "text-success", ring: "border-success/60" },
@@ -131,10 +136,12 @@ async function Analysis({
   params: Promise<{ id: string; gameId: string }>;
   searchParams: Promise<{ build?: string; joueur?: string; vue?: string; focus?: string; pov?: string }>;
 }) {
+  const tx = await getTranslations("Aoe4GamePage");
   const { id: rawId, gameId: rawGame } = await params;
   const { build: buildId, joueur, vue, focus, pov: povParam } = await searchParams;
   const view = ANALYSIS_VIEWS.find((v) => v === vue) ?? "resume";
   const t = await getTranslations("GameAnalysis");
+  const analysisLocale = await getLocale();
   const routeId = Number(rawId);
   const gameId = Number(rawGame);
   if (!Number.isInteger(routeId) || !Number.isInteger(gameId)) notFound();
@@ -163,6 +170,7 @@ async function Analysis({
   const report = analyzeWholeGame(summary, id);
   // The comparison is a bonus: the analysis still shows if data.aoe4world is unreachable.
   const [units, icons] = await Promise.all([unitsP, iconsP]);
+  setAnalysisLang(analysisLocale);
   const phases = units ? compositionsByPhase(summary, units, id) : [];
   // One cached aoe4guides request per civilization: the list already holds every step.
   // Compare the viewer by default, or the player picked in the section.
@@ -174,6 +182,7 @@ async function Analysis({
   const benchP = rankBenchmark(routeId, gameId, summary, player, result.facts);
   // Builds by the pros come first, then the closest to the game.
   const builds = (await comparableBuilds(subject.civilization)).sort((a, b) => proBuildRank(a) - proBuildRank(b) || gap(a) - gap(b)).slice(0, 6);
+  setAnalysisLang(analysisLocale);
   const build = builds.find((b) => b.id === buildId) ?? builds[0] ?? null;
   const closestId = builds.reduce<BuildOrder | null>((best, b) => (gap(b) < 9999 && (!best || gap(b) < gap(best)) ? b : best), null)?.id ?? null;
   const comparison = build ? compareToBuild(subject, build, summary.duration) : null;
@@ -184,7 +193,7 @@ async function Analysis({
   const comparePlayers = report.teams.flat().map((r) => ({
     profileId: r.profileId,
     name: r.player.name,
-    civ: civLabel(r.player.civilization),
+    civ: civLabel(r.player.civilization, lang),
     viewer: r.profileId === id,
   }));
 
@@ -196,15 +205,16 @@ async function Analysis({
     ]),
   );
   const teamOrder = report.teams.map((t) => t[0]?.team ?? 0);
-  const teamNames = report.teams.map((_, i) => (i === 0 && report.me ? "Ton équipe" : `Équipe ${i + 1}`));
+  const teamNames = report.teams.map((_, i) => (i === 0 && report.me ? pick(lang, "Ton équipe", "Your team") : `${pick(lang, "Équipe", "Team")} ${i + 1}`));
   const race = ageRace(summary);
   const myTeam = Number(player.team);
   const opponentCivs = summary.players.filter((p) => Number(p.team) !== myTeam).map((p) => p.civilization);
   const bench = await benchP;
   const pbgids = await pbgidsP;
+  setAnalysisLang(analysisLocale);
   const face = report.teams.flat().map((r) => ({
     name: r.player.name,
-    civ: civLabel(r.player.civilization),
+    civ: civLabel(r.player.civilization, lang),
     team: teamOrder.indexOf(r.team),
     steps: buildSteps(r.player, 80).map((st) => ({
       at: st.at,
@@ -230,25 +240,28 @@ async function Analysis({
   const villagerRows = report.teams.flat().map((r) => ({
     profileId: r.profileId,
     name: r.player.name,
-    civ: civLabel(r.player.civilization),
+    civ: civLabel(r.player.civilization, lang),
     timeline: villagerTimeline(r.player, summary.duration),
   }));
   const ratings = oneDiffRatings(summary, phases);
   const ladders = await playerLadders(summary.players.map((x) => Number(x.profileId)));
+  setAnalysisLang(analysisLocale);
   const matchup = matchupReport(summary, id);
   const economy = economyReport(summary, id, matchup?.fights ?? [], units ? unitCosts(units) : undefined);
   const myAges = [
-    facts.feudalAt !== null && { at: facts.feudalAt, label: "Féodal" },
-    facts.castleAt !== null && { at: facts.castleAt, label: "Château" },
-    facts.imperialAt !== null && { at: facts.imperialAt, label: "Impérial" },
+    facts.feudalAt !== null && { at: facts.feudalAt, label: pick(analysisLocale, "Féodal", "Feudal") },
+    facts.castleAt !== null && { at: facts.castleAt, label: pick(analysisLocale, "Château", "Castle") },
+    facts.imperialAt !== null && { at: facts.imperialAt, label: pick(analysisLocale, "Impérial", "Imperial") },
   ].filter((a): a is { at: number; label: string } => Boolean(a));
   const solo = summary.players.filter((p) => Number(p.team) === Number(player.team)).length === 1;
   const lang = (await getLocale()) === "en" ? "en" : "fr";
   const tc = await getTranslations("GameAnalysis.chart");
+  setAnalysisLang(analysisLocale);
   const curves = scoreCurves(summary, units ? unitCosts(units) : undefined);
   const keyChoices = [...unitChoiceReadings(phases, player.name), ...defenseReadings(summary, id, matchup?.fights ?? [], matchup?.villagerDeaths.mine ?? [])];
   const romanAges = myAges.map((a, i) => ({ at: a.at, label: ["II", "III", "IV"][i] }));
   const game = await gameP;
+  setAnalysisLang(analysisLocale);
   const meInGame = game?.teams.flat().map((x) => ("player" in x ? x.player : (x as unknown as GamePlayer))).find((p) => p.profile_id === id);
   const eloDiff = meInGame?.rating_diff ?? meInGame?.mmr_diff ?? null;
   const startedAt = game?.started_at
@@ -266,6 +279,7 @@ async function Analysis({
     findings.some((f) => f.kind === "weakness" && /Féodal tardif/.test(f.title)) && "feudal",
   ].filter((x): x is string => Boolean(x));
   const check = await teamPlanCheck(summary, id, phases);
+  setAnalysisLang(analysisLocale);
   const povQ = id !== routeId ? `&pov=${id}` : "";
   const href = (v: string, extra = "") => `/aoe4/joueurs/${routeId}/parties/${gameId}?vue=${v}${povQ}${extra}`;
   const routeName = summary.players.find((p) => Number(p.profileId) === routeId)?.name ?? player.name;
@@ -292,7 +306,7 @@ async function Analysis({
           </h1>
           {/* No win reason: nearly every game ends on a surrender (Martin, 06/12). */}
           <ul className="mt-2 flex flex-wrap gap-1.5 text-xs text-muted-foreground">
-            {[modeLabel(summary.leaderboard), summary.mapName, startedAt, formatTime(summary.duration)]
+            {[modeLabel(summary.leaderboard, lang), summary.mapName, startedAt, formatTime(summary.duration)]
               .filter((c): c is string => Boolean(c))
               .map((c) => (
                 <li key={c} className="rounded-md border border-border px-2 py-0.5">
@@ -412,11 +426,7 @@ async function Analysis({
             <details className="text-xs text-muted-foreground">
               <summary className="cursor-pointer hover:text-foreground">{t("scoreHow")}</summary>
               <p className="mt-2">
-                Note sur 100 : 50 correspond à la moyenne de la partie. Économie : ressources récoltées par minute face aux autres
-                joueurs. Production : villageois manquants. Armée : unités tuées contre perdues. Raids : villageois adverses tués
-                contre les tiens perdus. Contres : efficacité de tes unités contre l&apos;armée d&apos;en face. Objectifs : Féodal
-                avant 5:00, Château avant 12:00.
-              </p>
+                {tx("scoreOutOf10050")}</p>
             </details>
           </section>
           <div id="detail" className="scroll-mt-32" />
@@ -464,7 +474,7 @@ async function Analysis({
         <Block id="combats" title={t("blocks.combats")} hint={t("blocks.combatsHint")} open={view === "combats"}>
           {matchup && (
             <section className="space-y-3">
-              <H2 id="strategie">{solo ? "Ta stratégie face à la sienne" : "Votre stratégie face à la leur"}</H2>
+              <H2 id="strategie">{solo ? pick(lang, "Ta stratégie face à la sienne", "Your strategy against theirs") : pick(lang, "Votre stratégie face à la leur", "Your strategy against theirs")}</H2>
               <MatchupView report={matchup} solo={solo} />
               <div className="rounded-xl border border-border bg-card p-4">
                 <p className="mb-2 text-sm font-medium">{t("armies")}</p>
@@ -638,6 +648,8 @@ async function ProReferenceSection({
 
 /** Game details from the documented API, for players without the detailed analysis yet. */
 async function BasicGame({ id, gameId }: { id: number; gameId: number }) {
+  const lang = (await getLocale()) as Lang;
+  const tx = await getTranslations("Aoe4GamePage");
   let game;
   try {
     game = await getGame(id, gameId);
@@ -652,19 +664,19 @@ async function BasicGame({ id, gameId }: { id: number; gameId: number }) {
     <Reveal className="space-y-8">
       <header data-reveal>
         <Link href={`/aoe4/joueurs/${id}`} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-          <ArrowLeft className="size-3.5" /> {me?.name ?? "Joueur"}
+          <ArrowLeft className="size-3.5" /> {me?.name ?? pick(lang, "Joueur", "Player")}
         </Link>
         <h1 className="h1-sm mt-3">
           {me?.result && (
             <span className={me.result === "win" ? "text-success" : "text-danger"}>
-              {me.result === "win" ? "Victoire" : "Défaite"}{" "}
+              {me.result === "win" ? pick(lang, "Victoire", "Victory") : pick(lang, "Défaite", "Defeat")}{" "}
             </span>
           )}
-          {me ? `en ${civLabel(me.civilization)}` : "Partie"}
+          {me ? `${pick(lang, "en", "as")} ${civLabel(me.civilization, lang)}` : pick(lang, "Partie", "Game")}
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          {modeLabel(game.kind)} · {game.map} · {formatTime(game.duration)} ·{" "}
-          {new Date(game.started_at).toLocaleDateString("fr-FR", { dateStyle: "long" })}
+          {modeLabel(game.kind, lang)} · {game.map} · {formatTime(game.duration)} ·{" "}
+          {new Date(game.started_at).toLocaleDateString(intlLocale(lang), { dateStyle: "long" })}
         </p>
       </header>
       <section className="grid gap-3 sm:grid-cols-2">
@@ -672,8 +684,8 @@ async function BasicGame({ id, gameId }: { id: number; gameId: number }) {
           <Card key={i} data-reveal size="sm">
             <CardHeader>
               <CardTitle className="text-sm text-muted-foreground">
-                Équipe {i + 1}
-                {team[0]?.result === "win" ? " · victoire" : team[0]?.result === "loss" ? " · défaite" : ""}
+                {tx("team")}{" "}{i + 1}
+                {team[0]?.result === "win" ? ` · ${pick(lang, "victoire", "victory")}` : team[0]?.result === "loss" ? ` · ${pick(lang, "défaite", "defeat")}` : ""}
               </CardTitle>
             </CardHeader>
             <CardContent className="divide-y divide-border">
@@ -692,10 +704,7 @@ async function BasicGame({ id, gameId }: { id: number; gameId: number }) {
         ))}
       </section>
       <p data-reveal className="text-sm text-muted-foreground">
-        Pas d&apos;analyse détaillée pour cette partie (passages d&apos;âge, build, économie) : aoe4world ne la donne que
-        si au moins un joueur a rendu son historique de parties public, et seulement pour les parties récentes. Les
-        résultats restent disponibles ci-dessus.
-      </p>
+        {tx("noDetailedAnalysisForThis")}</p>
     </Reveal>
   );
 }
@@ -706,8 +715,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/aoe4/jou
 }
 
 export default function GamePage({ params, searchParams }: PageProps<"/[locale]/aoe4/joueurs/[id]/parties/[gameId]">) {
+  const t = useTranslations("Aoe4GamePage");
   return (
-    <Suspense fallback={<p className="animate-pulse text-muted-foreground">Analyse de la partie…</p>}>
+    <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("analyzingTheGame")}</p>}>
       <Analysis params={params} searchParams={searchParams as Promise<{ build?: string; joueur?: string }>} />
     </Suspense>
   );

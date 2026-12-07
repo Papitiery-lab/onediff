@@ -1,3 +1,4 @@
+import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
 import DATA from "@/games/aoe4/data/pro-insights.json";
 import { CIV_GUIDE } from "@/games/aoe4/data/civ-guide";
 

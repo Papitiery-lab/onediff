@@ -1,4 +1,8 @@
-import { getTranslations } from "next-intl/server";
+import { pick } from "@/i18n/format";
+import { pageTitle } from "@/i18n/page-title";
+import { setAnalysisLang } from "@/i18n/analysis-lang";
+import { getTranslations, getLocale } from "next-intl/server";
+import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { io } from "next/cache";
@@ -36,8 +40,10 @@ import { RhythmBadges } from "@/games/aoe4/components/rhythm-badges";
 import { StyleBadges } from "@/games/aoe4/components/style-badges";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useTranslations } from "next-intl";
+import type { Lang } from "@/i18n/format";
 
-export const metadata = { title: "Ma progression" };
+export const generateMetadata = pageTitle("progress");
 
 type Search = { ids?: string; mode?: string; compte?: string };
 const PATH = "/aoe4/progression";
@@ -75,6 +81,7 @@ const fmt = (v: number, unit: string) =>
 
 /** The measure over the recent games, oldest on the left, with the line to beat. */
 function GoalCurve({ curve }: { curve: NonNullable<Goal["curve"]> }) {
+  const t = useTranslations("Aoe4Progress");
   const { values, limit, better, unit } = curve;
   if (values.length < 2) return null;
   const max = Math.max(limit * 1.3, ...values);
@@ -93,9 +100,9 @@ function GoalCurve({ curve }: { curve: NonNullable<Goal["curve"]> }) {
         ))}
       </svg>
       <figcaption className="flex justify-between text-[11px] text-muted-foreground">
-        <span>{values.length} dernières parties</span>
+        <span>{values.length} {t("lastGames")}</span>
         <span>
-          Ligne : {fmt(limit, unit)} · dernière : {fmt(values[values.length - 1], unit)}
+          {t("line")}{" "}{fmt(limit, unit)} {t("latest")}{" "}{fmt(values[values.length - 1], unit)}
         </span>
       </figcaption>
     </figure>
@@ -103,25 +110,27 @@ function GoalCurve({ curve }: { curve: NonNullable<Goal["curve"]> }) {
 }
 
 function GoalCard({ g, tip }: { g: Goal; tip?: MatchedInsight }) {
+  const t = useTranslations("Aoe4Progress");
+  const lang = useLocale();
   return (
     <Card size="sm" className={g.done ? "border-success/60" : ""}>
       <CardContent className="space-y-2">
         <div className="flex items-start justify-between gap-3">
           <p className="font-medium">{g.title}</p>
           <span className={`shrink-0 text-right text-xs tabular-nums ${g.done ? "text-success" : "text-muted-foreground"}`}>
-            {g.done ? "Objectif atteint" : `${g.progress} réussite${g.progress > 1 ? "s" : ""} sur ${g.target}`}
+            {g.done ? pick(lang, "Objectif atteint", "Goal reached") : pick(lang, `${g.progress} réussite${g.progress > 1 ? "s" : ""} sur ${g.target}`, `${g.progress} of ${g.target} done`)}
           </span>
         </div>
         <Bar value={g.progress} max={g.target} tone={g.done ? "bg-success" : "bg-brand"} />
         <p className="text-sm text-muted-foreground">{g.detail}</p>
         {g.results && (
           <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-            <span>Cette semaine</span>
+            <span>{t("thisWeek")}</span>
             {g.results.length === 0 ? (
-              <span>: pas encore de partie analysée.</span>
+              <span>{t("noAnalyzedGameYet")}</span>
             ) : (
               g.results.map((r, i) => (
-                <span key={i} title={r ? "Réussi" : "Raté"} className={`grid size-4 place-items-center rounded-sm text-[10px] font-bold text-white ${r ? "bg-success" : "bg-danger/80"}`}>
+                <span key={i} title={r ? t("ok") : t("missed")} className={`grid size-4 place-items-center rounded-sm text-[10px] font-bold text-white ${r ? "bg-success" : "bg-danger/80"}`}>
                   {r ? "✓" : "✗"}
                 </span>
               ))
@@ -131,11 +140,10 @@ function GoalCard({ g, tip }: { g: Goal; tip?: MatchedInsight }) {
         {g.curve && <GoalCurve curve={g.curve} />}
         {tip && (
           <p className="rounded-lg bg-muted/50 px-3 py-2 text-xs leading-relaxed">
-            <span className="font-medium">Ce que disent les pros : </span>
+            <span className="font-medium">{t("whatTheProsSay")}{" "}</span>
             {tip.fr}{" "}
             <a href={tip.link} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-text underline-offset-4 hover:underline">
-              Voir
-            </a>
+              {t("see")}</a>
           </p>
         )}
       </CardContent>
@@ -150,6 +158,8 @@ async function Seasons({ id }: { id: number }) {
 }
 
 async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
+  const lang = (await getLocale()) as Lang;
+  const t = await getTranslations("Aoe4Progress");
   const sp = await searchParams;
   const th = await getTranslations("Aoe4Habits");
   // By default all the player's own accounts added up; ?compte= narrows to one of them.
@@ -160,10 +170,9 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
   if (ids.length === 0) {
     return (
       <div className="max-w-xl space-y-4">
-        <p className="text-muted-foreground">Relie tes comptes pour suivre ta progression.</p>
+        <p className="text-muted-foreground">{t("linkYourAccountsToFollow")}</p>
         <Link href="/compte" className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-medium text-on-brand btn-press">
-          Relier mes comptes
-        </Link>
+          {t("linkMyAccounts")}</Link>
       </div>
     );
   }
@@ -186,6 +195,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
   const losses = history.filter((g) => g.me?.result === "loss").slice(0, BASELINE);
   const facts = await factsFor([...new Map([...week, ...baseline, ...losses].map((g) => [g.game.game_id, g])).values()], 35);
 
+  setAnalysisLang(lang);
   const a = assess(baseline, facts);
   // Level and rating change only mean something on one ladder (Martin, 06/12): the chosen mode,
   // else the ranked ladder (solo or team) played most in these games.
@@ -194,9 +204,9 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
   const ladder = mode ?? (counts("rm_solo") >= counts("rm_team") ? (counts("rm_solo") ? "rm_solo" : null) : "rm_team");
   const ladderGames = (mode ? history : history.filter((g) => ladderOf(g) === ladder)).slice(0, BASELINE);
   const rated = assess(ladderGames, new Map());
-  const ladderName = ladder ? modeLabel(ladder) : null;
+  const ladderName = ladder ? modeLabel(ladder, lang) : null;
   const challenge = civChallenge(history);
-  const labelled = challenge && { ...challenge, civilization: civLabel(challenge.civilization) };
+  const labelled = challenge && { ...challenge, civilization: civLabel(challenge.civilization, lang) };
   const goals = weeklyGoals(a, week, facts, labelled, losses, history.slice(0, 15));
   const s = streaks(history);
   // One pro tip per skill goal, picked for the civilization played the most (knowledge base).
@@ -217,7 +227,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
   return (
     <>
       <Suspense fallback={null}>
-        <AccountsSummary />
+        <AccountsSummary games={["aoe4"]} />
       </Suspense>
 
       <Suspense fallback={null}>
@@ -242,11 +252,11 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
       </Suspense>
 
       <FilterLinks
-        label="Mode"
+        label={t("mode")}
         current={mode ?? "all"}
         items={[
-          { value: "all", label: "Tous les modes", href: withParams(PATH, keep, { mode: undefined }) },
-          ...modes.map((m) => ({ value: m, label: modeLabel(m), href: withParams(PATH, keep, { mode: m }) })),
+          { value: "all", label: t("allModes"), href: withParams(PATH, keep, { mode: undefined }) },
+          ...modes.map((m) => ({ value: m, label: modeLabel(m, lang), href: withParams(PATH, keep, { mode: m }) })),
         ]}
       />
 
@@ -262,17 +272,17 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
       <section className="grid gap-3 sm:grid-cols-4">
         {[
           {
-            label: ladderName ? `Niveau estimé · ${ladderName}` : "Niveau estimé",
+            label: ladderName ? t("estLevelIn", { ladder: ladderName }) : t("estLevel"),
             value: rated.level ?? "—",
-            hint: rated.rating ? `Ligue de ta cote moyenne (${rated.rating}) sur tes ${rated.games} dernières parties` : "",
+            hint: rated.rating ? t("leagueHint", { rating: rated.rating, games: rated.games }) : "",
           },
-          { label: `Victoires sur ${a.games} parties`, value: a.winRate === null ? "—" : `${String(a.winRate).replace(".", ",")} %`, hint: `${a.wins} gagnées` },
+          { label: pick(lang, `Victoires sur ${a.games} parties`, `Wins over ${a.games} games`), value: a.winRate === null ? "—" : lang === "en" ? `${a.winRate}%` : `${String(a.winRate).replace(".", ",")} %`, hint: pick(lang, `${a.wins} gagnées`, `${a.wins} won`) },
           {
-            label: ladderName ? `Évolution de la cote · ${ladderName}` : "Évolution de la cote",
+            label: ladderName ? `${pick(lang, "Évolution de la cote", "Rating change")} · ${ladderName}` : pick(lang, "Évolution de la cote", "Rating change"),
             value: `${rated.ratingChange > 0 ? "+" : ""}${rated.ratingChange}`,
-            hint: `points gagnés ou perdus sur tes ${rated.games} dernières parties`,
+            hint: pick(lang, `points gagnés ou perdus sur tes ${rated.games} dernières parties`, `points won or lost over your last ${rated.games} games`),
           },
-          { label: "Civilisation la plus jouée", value: a.topCivs[0] ? civLabel(a.topCivs[0].civilization) : "—", hint: a.topCivs[0] ? `${a.topCivs[0].games} parties` : "" },
+          { label: t("topCiv"), value: a.topCivs[0] ? civLabel(a.topCivs[0].civilization, lang) : "—", hint: a.topCivs[0] ? t("gamesN", { n: a.topCivs[0].games }) : "" },
         ].map((c) => (
           <Card key={c.label} size="sm">
             <CardHeader>
@@ -286,11 +296,9 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
 
       <section className="space-y-3">
         <h2 className="no-pixel flex items-center gap-2 text-lg font-semibold">
-          <Target className="size-5 text-brand-text" /> Objectifs de la semaine
-        </h2>
+          <Target className="size-5 text-brand-text" /> {t("thisWeekSGoals")}</h2>
         <p className="text-sm text-muted-foreground">
-          Tirés de ce qui revient le plus dans tes {losses.length} dernières défaites. Chaque partie de la semaine compte : réussi ou raté.
-        </p>
+          {t("drawnFromWhatComesUp")}{" "}{losses.length} {t("lastLossesEveryGameThis")}</p>
         <div className="grid gap-3 md:grid-cols-3">
           {goals.map((g) => (
             <GoalCard key={g.key} g={g} tip={goalTips.get(g.key)} />
@@ -299,12 +307,10 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Bilan sur tes {a.games} dernières parties</h2>
+        <h2 className="text-lg font-semibold">{t("reviewOfYour")}{" "}{a.games} {t("lastGames")}</h2>
         {a.axes.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            aoe4world n&apos;a pas encore de résumé détaillé pour tes dernières parties (passages d&apos;âge, villageois,
-            ressources, combats).
-          </p>
+            {t("aoe4worldDoesnTHaveA")}</p>
         ) : (
           <Card>
             <CardContent className="space-y-4">
@@ -328,9 +334,9 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
             <Flame className={`size-6 shrink-0 ${s.currentKind === "win" ? "text-brand-text" : "text-muted-foreground"}`} />
             <div>
               <p className="font-medium">
-                {s.currentKind === "win" ? `${s.current} victoire${s.current > 1 ? "s" : ""} d'affilée` : s.currentKind === "loss" ? `${s.current} défaite${s.current > 1 ? "s" : ""} de suite` : "Pas encore de série"}
+                {s.currentKind === "win" ? pick(lang, `${s.current} victoire${s.current > 1 ? "s" : ""} d'affilée`, `${s.current} win${s.current > 1 ? "s" : ""} in a row`) : s.currentKind === "loss" ? pick(lang, `${s.current} défaite${s.current > 1 ? "s" : ""} de suite`, `${s.current} loss${s.current > 1 ? "es" : ""} in a row`) : pick(lang, "Pas encore de série", "No streak yet")}
               </p>
-              <p className="text-sm text-muted-foreground">Série en cours</p>
+              <p className="text-sm text-muted-foreground">{t("currentStreak")}</p>
             </div>
           </CardContent>
         </Card>
@@ -338,8 +344,8 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
           <CardContent className="flex gap-3">
             <Trophy className="size-6 shrink-0 text-brand-text" />
             <div>
-              <p className="font-medium">{s.bestWin} victoires</p>
-              <p className="text-sm text-muted-foreground">Meilleure série sur tes {history.length} dernières parties</p>
+              <p className="font-medium">{s.bestWin} {t("wins")}</p>
+              <p className="text-sm text-muted-foreground">{t("bestStreakOverYour")}{" "}{history.length} {t("lastGames")}</p>
             </div>
           </CardContent>
         </Card>
@@ -348,7 +354,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
             <Medal className="size-6 shrink-0 text-brand-text" />
             <div className="min-w-0 flex-1 space-y-1.5">
               <p className="font-medium">
-                {challenge ? `Défi ${civLabel(challenge.civilization)} : ${challenge.games} / ${challenge.next}` : "Aucun défi en cours"}
+                {challenge ? t("challengeLine", { civ: civLabel(challenge.civilization, lang), games: challenge.games, next: challenge.next }) : t("noChallenge")}
               </p>
               {challenge && <Bar value={challenge.games - challenge.previous} max={challenge.next - challenge.previous} />}
             </div>
@@ -365,35 +371,35 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
 
       <section id="habitudes" className="scroll-mt-24 space-y-3">
         <h2 className="text-lg font-semibold">{th("habitsTitle")}</h2>
-        <Suspense fallback={<p className="animate-pulse text-sm text-muted-foreground">Lecture de tes dernières parties…</p>}>
+        <Suspense fallback={<p className="animate-pulse text-sm text-muted-foreground">{t("readingYourLatestGames")}</p>}>
           <HabitCards profileIds={ids} />
         </Suspense>
       </section>
 
       <section id="badges" className="scroll-mt-24 space-y-3">
-        <h2 className="text-lg font-semibold">Badges de la semaine</h2>
-        <Suspense fallback={<p className="text-sm text-muted-foreground">Calcul de tes badges…</p>}>
+        <h2 className="text-lg font-semibold">{t("badgesOfTheWeek")}</h2>
+        <Suspense fallback={<p className="text-sm text-muted-foreground">{t("computingYourBadges")}</p>}>
           <MomentBadges profileIds={ids} week={weekProgress} />
         </Suspense>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Maîtrises de civilisation</h2>
-        <Suspense fallback={<p className="text-sm text-muted-foreground">Calcul de tes maîtrises…</p>}>
+        <h2 className="text-lg font-semibold">{t("civilizationMasteries")}</h2>
+        <Suspense fallback={<p className="text-sm text-muted-foreground">{t("computingYourMasteries")}</p>}>
           <CivMasteries profileIds={ids} />
         </Suspense>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Ton style de jeu</h2>
-        <Suspense fallback={<p className="text-sm text-muted-foreground">Lecture de tes dernières parties…</p>}>
+        <h2 className="text-lg font-semibold">{t("yourPlayStyle")}</h2>
+        <Suspense fallback={<p className="text-sm text-muted-foreground">{t("readingYourLatestGames")}</p>}>
           <StyleBadges profileIds={ids} own={!sp.ids} />
         </Suspense>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Ton rythme</h2>
-        <Suspense fallback={<p className="text-sm text-muted-foreground">Lecture de ton calendrier de jeu…</p>}>
+        <h2 className="text-lg font-semibold">{t("yourRhythm")}</h2>
+        <Suspense fallback={<p className="text-sm text-muted-foreground">{t("readingYourPlaySchedule")}</p>}>
           <RhythmBadges profileIds={ids} />
         </Suspense>
       </section>
@@ -408,10 +414,11 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
 }
 
 export default function ProgressPage({ searchParams }: PageProps<"/[locale]/aoe4/progression">) {
+  const t = useTranslations("Aoe4Progress");
   return (
     <section className="space-y-6">
-      <h1 className="text-4xl font-semibold tracking-tight">Ma progression</h1>
-      <Suspense fallback={<p className="animate-pulse text-muted-foreground">Calcul de ton bilan…</p>}>
+      <h1 className="text-4xl font-semibold tracking-tight">{t("myProgress")}</h1>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("computingYourReview")}</p>}>
         <Progress searchParams={searchParams as Promise<Search>} />
       </Suspense>
     </section>

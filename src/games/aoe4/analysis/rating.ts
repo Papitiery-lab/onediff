@@ -1,3 +1,4 @@
+import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { computeFacts } from "./aoe4";
 import { itemKey } from "./game";
@@ -18,14 +19,14 @@ export type AxisKey = "economy" | "production" | "army" | "raids" | "counters" |
 export type Axis = { key: AxisKey; label: string; value: number | null };
 export type Rating = { profileId: number; name: string; score: number; axes: Axis[] };
 
-const LABELS: Record<AxisKey, string> = {
-  economy: "Économie",
-  production: "Production",
-  army: "Armée",
-  raids: "Raids",
-  counters: "Contres",
-  objectives: "Objectifs",
-};
+const LABELS: Record<AxisKey, string> = lz(() => ({
+  economy: tl("Économie", "Economy"),
+  production: tl("Production", "Production"),
+  army: tl("Armée", "Army"),
+  raids: tl("Raids", "Raids"),
+  counters: tl("Contres", "Counters"),
+  objectives: tl("Objectifs", "Objectives"),
+}));
 
 const clamp = (x: number) => Math.round(Math.max(0, Math.min(100, x)));
 /** 50 at the lobby average, 100 at 1.5 times it or more, 0 at half or less. */

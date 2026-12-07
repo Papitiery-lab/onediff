@@ -1,17 +1,20 @@
+import { pageTitle } from "@/i18n/page-title";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { getPatchChanges, getPatches, type ChampionChanges } from "@/games/lol/data/patch";
 import type { ValueChange } from "@/games/lol/data/patch-diff";
 import { FilterLinks } from "@/components/common/filter-links";
 import { cn } from "@/lib/utils";
+import { getLocale, getTranslations } from "next-intl/server";
+import { useTranslations } from "next-intl";
 
-export const metadata = { title: "Changements de patch League of Legends" };
+export const generateMetadata = pageTitle("lolPatches");
 
-const EFFECT: Record<ChampionChanges["effect"], { label: string; cls: string }> = {
-  up: { label: "Renforcé", cls: "bg-success text-background" },
-  down: { label: "Affaibli", cls: "bg-danger text-background" },
-  mixed: { label: "Ajusté", cls: "border border-border text-muted-foreground" },
-  neutral: { label: "Modifié", cls: "border border-border text-muted-foreground" },
+const EFFECT: Record<ChampionChanges["effect"], { cls: string }> = {
+  up: { cls: "bg-success text-background" },
+  down: { cls: "bg-danger text-background" },
+  mixed: { cls: "border border-border text-muted-foreground" },
+  neutral: { cls: "border border-border text-muted-foreground" },
 };
 
 function Line({ c }: { c: ValueChange }) {
@@ -27,14 +30,16 @@ function Line({ c }: { c: ValueChange }) {
 }
 
 async function Changes({ searchParams }: { searchParams: Promise<{ patch?: string }> }) {
+  const tx = await getTranslations("LolPatchesPage");
+  const lang = (await getLocale()) === "en" ? "en" : "fr";
   const [{ patch }, patches] = await Promise.all([searchParams, getPatches(10)]);
   const current = patches.find((p) => p.name === patch)?.name ?? patches[0]?.name;
-  const data = current ? await getPatchChanges(current) : null;
+  const data = current ? await getPatchChanges(current, lang) : null;
 
   return (
     <>
       <FilterLinks
-        label="Patch"
+        label={tx("patch")}
         current={current ?? ""}
         items={patches.slice(0, 10).map((p, i) => ({
           value: p.name,
@@ -43,11 +48,11 @@ async function Changes({ searchParams }: { searchParams: Promise<{ patch?: strin
         }))}
       />
       {!data ? (
-        <p className="text-muted-foreground">Données indisponibles pour ce patch.</p>
+        <p className="text-muted-foreground">{tx("dataNotAvailableForThis")}</p>
       ) : (
         <>
           <p className="text-sm text-muted-foreground">
-            {data.champions.length} champions et {data.items.length} objets modifiés depuis le {data.previous}.
+            {data.champions.length} {tx("championsAnd")}{" "}{data.items.length} {tx("itemsChangedSince")}{" "}{data.previous}.
           </p>
           <ul className="space-y-4">
             {data.champions.map((ch) => (
@@ -61,7 +66,7 @@ async function Changes({ searchParams }: { searchParams: Promise<{ patch?: strin
                     {ch.name}
                   </Link>
                   <span className={cn("px-2 py-0.5 text-xs", ch.isNew ? EFFECT.up.cls : EFFECT[ch.effect].cls)}>
-                    {ch.isNew ? "Nouveau" : EFFECT[ch.effect].label}
+                    {ch.isNew ? tx("isNew") : tx(ch.effect)}
                   </span>
                 </div>
                 {ch.stats.length > 0 && (
@@ -93,7 +98,7 @@ async function Changes({ searchParams }: { searchParams: Promise<{ patch?: strin
           </ul>
           {data.items.length > 0 && (
             <section className="space-y-3">
-              <h2>Objets</h2>
+              <h2>{tx("items")}</h2>
               <ul className="space-y-3">
                 {data.items.map((it) => (
                   <li key={it.id} className="rounded-xl border border-border bg-card p-4 text-sm">
@@ -104,8 +109,7 @@ async function Changes({ searchParams }: { searchParams: Promise<{ patch?: strin
                     </Link>
                     {it.price && (
                       <p className="mt-2 tabular-nums">
-                        <span className="text-muted-foreground">Prix</span> {it.price[0]} → {it.price[1]} po
-                      </p>
+                        <span className="text-muted-foreground">{tx("price")}</span> {it.price[0]} → {it.price[1]} {tx("g")}</p>
                     )}
                     {it.removed.map((l) => (
                       <p key={`-${l}`} className="mt-1 text-muted-foreground line-through">
@@ -129,10 +133,11 @@ async function Changes({ searchParams }: { searchParams: Promise<{ patch?: strin
 }
 
 export default function PatchPage({ searchParams }: PageProps<"/[locale]/lol/patchs">) {
+  const t = useTranslations("LolPatchesPage");
   return (
     <section className="space-y-5">
-      <h1 className="text-4xl font-semibold tracking-tight">Patchs</h1>
-      <Suspense fallback={<p className="animate-pulse text-muted-foreground">Comparaison des fichiers du jeu…</p>}>
+      <h1 className="text-4xl font-semibold tracking-tight">{t("patches")}</h1>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("comparingTheGameFiles")}</p>}>
         <Changes searchParams={searchParams as Promise<{ patch?: string }>} />
       </Suspense>
     </section>

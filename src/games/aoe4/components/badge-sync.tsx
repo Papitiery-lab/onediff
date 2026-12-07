@@ -1,3 +1,5 @@
+import { getLocale } from "next-intl/server";
+import { pick } from "@/i18n/format";
 import { io } from "next/cache";
 import { currentUser } from "@/core/account/current";
 import { syncBadges } from "@/core/gamification/store";
@@ -19,19 +21,20 @@ import { Celebration, type CelebrationItem } from "./celebration";
  * same cached calls as the sections of the page.
  */
 /** One line on what a badge rewards, under its name in the celebration. */
-function changeDetail(badge: string): string {
-  if (badge === "week:progress") return "Badge de la semaine : 2 objectifs de la semaine tenus, ou des points de classement gagnés sur au moins 3 parties.";
-  if (badge === "season:pillar") return "Badge de saison : la même ligue tenue plusieurs saisons de suite.";
-  if (badge.startsWith("mastery:")) return "Maîtrise de civilisation : un palier de parties jouées avec elle.";
-  if (badge.startsWith("tier:") || badge.startsWith("style:")) return "Badge de style de jeu, d'après tes dernières parties.";
-  if (badge.startsWith("rhythm:")) return "Badge de rythme, d'après les heures et les jours où tu joues.";
-  if (badge.startsWith("meta:")) return "Badge méta, d'après les civilisations que tu joues et affrontes.";
-  return "Nouveau badge de ta vitrine.";
+function changeDetail(badge: string, lang: string): string {
+  if (badge === "week:progress") return pick(lang, "Badge de la semaine : 2 objectifs de la semaine tenus, ou des points de classement gagnés sur au moins 3 parties.", "Badge of the week: 2 weekly goals met, or rating points gained over at least 3 games.");
+  if (badge === "season:pillar") return pick(lang, "Badge de saison : la même ligue tenue plusieurs saisons de suite.", "Season badge: the same league held several seasons in a row.");
+  if (badge.startsWith("mastery:")) return pick(lang, "Maîtrise de civilisation : un palier de parties jouées avec elle.", "Civilization mastery: a milestone of games played with it.");
+  if (badge.startsWith("tier:") || badge.startsWith("style:")) return pick(lang, "Badge de style de jeu, d'après tes dernières parties.", "Play style badge, from your latest games.");
+  if (badge.startsWith("rhythm:")) return pick(lang, "Badge de rythme, d'après les heures et les jours où tu joues.", "Rhythm badge, from the hours and days you play.");
+  if (badge.startsWith("meta:")) return pick(lang, "Badge méta, d'après les civilisations que tu joues et affrontes.", "Meta badge, from the civilizations you play and face.");
+  return pick(lang, "Nouveau badge de ta vitrine.", "New badge in your showcase.");
 }
 
 export async function BadgeSync({ profileIds, week, weekId }: { profileIds: number[]; week: WeekProgress; weekId: string }) {
   const me = await currentUser();
   if (!me || profileIds.length === 0) return null;
+  const locale = await getLocale();
   const [mastered, style, rhythm, players, metaLoad, habitLoad] = await Promise.all([
     loadMasteries(profileIds),
     loadStyleProgress(profileIds, true),
@@ -66,7 +69,7 @@ export async function BadgeSync({ profileIds, week, weekId }: { profileIds: numb
   const items: CelebrationItem[] = result.first
     ? []
     : [
-        ...result.gained.map((c) => ({ kind: "gained" as const, label: changeLabel(c), tier: masteryTier(c), glyph: changeGlyph(c), detail: changeDetail(c.badge) })),
+        ...result.gained.map((c) => ({ kind: "gained" as const, label: changeLabel(c), tier: masteryTier(c), glyph: changeGlyph(c), detail: changeDetail(c.badge, locale) })),
         ...result.lost.map((c) => ({ kind: "lost" as const, label: changeLabel(c), tier: null, glyph: changeGlyph(c) })),
       ];
   const held = [...snapshot.values()].filter((v) => v !== null).length;

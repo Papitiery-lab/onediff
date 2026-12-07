@@ -156,6 +156,7 @@ async function ChannelVideos({ searchParams }: { searchParams: Promise<{ langue?
 }
 
 async function BuildVideos() {
+  const lang = (await getLocale()) as Lang;
   const t = await getTranslations("Aoe4Videos");
   const builds = (await listBuildsWide().catch(() => [])).flatMap((b) => {
     const id = youtubeId(b.video);
@@ -166,7 +167,7 @@ async function BuildVideos() {
     <Section title={t("builds")} hint={t("buildsHint")}>
       <div className={GRID}>
         {builds.slice(0, 12).map(({ b, video }) => (
-          <VideoCard key={b.id} video={video} page={`/aoe4/builds/${b.id}`} meta={[civCodeLabel(b.civ), video.channel].filter(Boolean).join(" · ")} />
+          <VideoCard key={b.id} video={video} page={`/aoe4/builds/${b.id}`} meta={[civCodeLabel(b.civ, lang), video.channel].filter(Boolean).join(" · ")} />
         ))}
       </div>
       <Link href="/aoe4/builds" className="inline-block text-sm font-medium text-brand-text hover:underline">

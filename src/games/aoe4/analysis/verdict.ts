@@ -1,3 +1,4 @@
+import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { computeFacts } from "./aoe4";
 import type { Opportunity } from "./game";
@@ -26,11 +27,11 @@ export type GameVerdict = {
   exploit: string[];
 };
 
-const AGES = [
-  { age: "Féodal", key: "feudalAt" },
-  { age: "Château", key: "castleAt" },
-  { age: "Impérial", key: "imperialAt" },
-] as const;
+const AGES = lz(() => [
+  { age: tl("Féodal", "Feudal"), key: "feudalAt" },
+  { age: tl("Château", "Castle"), key: "castleAt" },
+  { age: tl("Impérial", "Imperial"), key: "imperialAt" },
+] as const);
 
 /** Share of the average team score under which a swing counts as even. */
 export const EVEN_SHARE = 0.08;
@@ -61,7 +62,7 @@ export function gameVerdict(summary: GameSummary, profileId: number, opportuniti
   if (theirs.length === 0) return null;
   const won = me.result === "win";
   const solo = mine.length === 1;
-  const us = solo ? "Toi" : "Ton équipe";
+  const us = solo ? tl("Toi", "You") : tl("Ton équipe", "Your team");
   const facts = new Map(summary.players.map((p) => [p, computeFacts(p)]));
   const sum = (ps: SummaryPlayer[], v: (p: SummaryPlayer) => number) => ps.reduce((s, p) => s + v(p), 0);
   const gap = (t: number) => Math.round(sum(mine, (p) => scoreAt(p, t)) - sum(theirs, (p) => scoreAt(p, t)));
@@ -87,20 +88,20 @@ export function gameVerdict(summary: GameSummary, profileId: number, opportuniti
     const first = arrivals[0];
     const last = arrivals.at(-1)!;
     if (arrivals.length === summary.players.length && last.at - first.at <= 60)
-      parts.push(`Tout le monde arrive en ${age} entre ${clock(first.at)} et ${clock(last.at)}. ${first.p.name} ouvre le plus vite.`);
+      parts.push(tl(`Tout le monde arrive en ${age} entre ${clock(first.at)} et ${clock(last.at)}. ${first.p.name} ouvre le plus vite.`, `Everyone reaches ${age} between ${clock(first.at)} and ${clock(last.at)}. ${first.p.name} gets there fastest.`));
     else {
-      parts.push(`${first.p.name} y arrive le premier à ${clock(first.at)}.`);
-      const ours = ourAt === null ? "jamais" : clock(ourAt);
-      const others = theirAt === null ? "jamais" : clock(theirAt);
-      parts.push(`${us} : ${ours}, en face : ${others}.`);
+      parts.push(tl(`${first.p.name} y arrive le premier à ${clock(first.at)}.`, `${first.p.name} gets there first at ${clock(first.at)}.`));
+      const ours = ourAt === null ? tl("jamais", "never") : clock(ourAt);
+      const others = theirAt === null ? tl("jamais", "never") : clock(theirAt);
+      parts.push(tl(`${us} : ${ours}, en face : ${others}.`, `${us}: ${ours}, opposing: ${others}.`));
     }
     const lostUs = sum(mine, (p) => unitsLost(p, from, to));
     const lostThem = sum(theirs, (p) => unitsLost(p, from, to));
     if (lostUs + lostThem > 0)
-      parts.push(`Pertes jusqu'à ${clock(to)} : ${lostUs} unité${lostUs > 1 ? "s" : ""} ${solo ? "de ton côté" : "de votre côté"} contre ${lostThem} en face.`);
+      parts.push(tl(`Pertes jusqu'à ${clock(to)} : ${lostUs} unité${lostUs > 1 ? "s" : ""} ${solo ? tl("de ton côté", "on your side") : tl("de votre côté", "on your side")} contre ${lostThem} en face.`, `Losses up to ${clock(to)}: ${lostUs} unit${lostUs > 1 ? "s" : ""} ${solo ? tl("de ton côté", "on your side") : tl("de votre côté", "on your side")} against ${lostThem} on the other side.`));
     const g0 = gap(from);
     const g1 = gap(to);
-    parts.push(`Écart de score : de ${signed(g0)} à ${signed(g1)}.`);
+    parts.push(tl(`Écart de score : de ${signed(g0)} à ${signed(g1)}.`, `Score gap: from ${signed(g0)} to ${signed(g1)}.`));
 
     const scale = Math.max(1, (sum(mine, (p) => scoreAt(p, to)) + sum(theirs, (p) => scoreAt(p, to))) / 2);
     const lead: FirstIn =
@@ -123,18 +124,18 @@ export function gameVerdict(summary: GameSummary, profileId: number, opportuniti
   const ages: AgeVerdict[] = raw.map((x) => {
     let tone: Tone = Math.abs(x.swing) <= EVEN_SHARE ? "even" : x.swing > 0 ? "ahead" : "behind";
     if (x === decisive && tone !== "even") tone = won && tone === "ahead" ? "won" : !won && tone === "behind" ? "lost" : tone;
-    const verdict = { even: "Égalité", lost: "Le tournant", won: "Le tournant", behind: "À accélérer", ahead: "Avance prise" }[tone];
+    const verdict = { even: tl("Égalité", "Even"), lost: tl("Le tournant", "The turning point"), won: tl("Le tournant", "The turning point"), behind: tl("À accélérer", "To speed up"), ahead: tl("Avance prise", "Lead taken") }[tone];
     return { age: x.age, tone, verdict, detail: x.detail, swing: Math.round(x.swing * 100) / 100, first: x.lead };
   });
 
   const exploit = opportunities.slice(0, 4).map((o) => `${o.opponent} : ${o.title.charAt(0).toLowerCase()}${o.title.slice(1)}`);
   const key = ages.find((a) => a.tone === "lost" || a.tone === "won");
   const headline = key
-    ? `Tout s'est joué en ${key.age}.`
+    ? tl(`Tout s'est joué en ${key.age}.`, `Everything was decided in ${key.age}.`)
     : ages.every((a) => a.tone === "even")
-      ? "Partie serrée du début à la fin."
+      ? tl("Partie serrée du début à la fin.", "A close game from start to finish.")
       : won
-        ? "Une victoire construite petit à petit."
-        : "L'écart s'est creusé petit à petit.";
+        ? tl("Une victoire construite petit à petit.", "A win built up bit by bit.")
+        : tl("L'écart s'est creusé petit à petit.", "The gap grew bit by bit.");
   return { won, solo, ages, headline, exploit };
 }

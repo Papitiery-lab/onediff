@@ -1,14 +1,18 @@
 import { Link } from "@/i18n/navigation";
 import { localRedirect } from "@/i18n/local-redirect";
 import { Suspense } from "react";
+import { getLocale, getTranslations } from "next-intl/server";
+import type { Lang } from "@/i18n/format";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
-import { CIV_GUIDE } from "@/games/aoe4/data/civ-guide";
+import { CIV_GUIDE, civGuide } from "@/games/aoe4/data/civ-guide";
 import { fuzzyRank, matchScore } from "@/lib/fuzzy";
 import { fold, getCatalog, getTechnologies, type CatalogItem } from "@/games/aoe4/data/encyclopedia";
 import { EncyclopediaSearch } from "@/games/aoe4/components/encyclopedia-search";
 import { CivMarks } from "@/games/aoe4/components/civ-marks";
 
-export const metadata = { title: "Recherche · Encyclopédie AoE IV" };
+export async function generateMetadata() {
+  return { title: (await getTranslations("Aoe4Enc"))("searchMeta") };
+}
 
 const ROOT = "/aoe4/encyclopedie";
 const LIMIT = 24;
@@ -21,21 +25,22 @@ function rank(items: CatalogItem[], q: string): CatalogItem[] {
 }
 
 async function Results({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  const [t, lang] = await Promise.all([getTranslations("Aoe4Enc"), getLocale() as Promise<Lang>]);
   const raw = (await searchParams).q?.trim() ?? "";
-  if (raw.length < 2) return <p className="text-muted-foreground">Tape au moins 2 lettres.</p>;
+  if (raw.length < 2) return <p className="text-muted-foreground">{t("min2")}</p>;
   const q = fold(raw);
   const [units, buildings, techs] = await Promise.all([getCatalog("unites"), getCatalog("batiments"), getTechnologies()]);
 
-  const civs: Hit[] = Object.entries(CIV_GUIDE)
-    .filter(([slug, g]) => matchScore(q, [civLabel(slug), slug.replace(/_/g, " "), ...g.keywords]) !== null)
-    .map(([slug, g]) => ({ href: `${ROOT}/civilisations/${slug}`, label: civLabel(slug), sub: g.keywords.join(", ") }));
+  const civs: Hit[] = Object.keys(CIV_GUIDE).map((slug) => [slug, civGuide(slug, lang)] as const)
+    .filter(([slug, g]) => matchScore(q, [civLabel(slug, lang), slug.replace(/_/g, " "), ...g.keywords]) !== null)
+    .map(([slug, g]) => ({ href: `${ROOT}/civilisations/${slug}`, label: civLabel(slug, lang), sub: g.keywords.join(", ") }));
   const toHits = (kind: string, list: CatalogItem[]): Hit[] =>
-    list.map((i) => ({ href: `${ROOT}/${kind}/${i.id}`, label: i.fr, icon: i.icon, civs: i.civs, sub: i.fr !== i.en ? i.en : undefined }));
+    list.map((i) => ({ href: `${ROOT}/${kind}/${i.id}`, label: lang === "en" ? i.en : i.fr, icon: i.icon, civs: i.civs, sub: i.fr !== i.en ? (lang === "en" ? i.fr : i.en) : undefined }));
   const groups = [
-    { label: "Civilisations", hits: civs },
-    { label: "Unités", hits: toHits("unites", rank(units, q)) },
-    { label: "Bâtiments", hits: toHits("batiments", rank(buildings, q)) },
-    { label: "Technologies", hits: toHits("technologies", rank(techs.items, q)) },
+    { label: t("civsTitle"), hits: civs },
+    { label: t("kindunites"), hits: toHits("unites", rank(units, q)) },
+    { label: t("kindbatiments"), hits: toHits("batiments", rank(buildings, q)) },
+    { label: t("kindtechnologies"), hits: toHits("technologies", rank(techs.items, q)) },
   ].filter((g) => g.hits.length);
   const total = groups.reduce((s, g) => s + g.hits.length, 0);
   if (total === 1) await localRedirect(groups[0].hits[0].href);
@@ -43,7 +48,7 @@ async function Results({ searchParams }: { searchParams: Promise<{ q?: string }>
   return (
     <>
       {total === 0 ? (
-        <p className="text-muted-foreground">Rien dans l&apos;encyclopédie pour « {raw} ».</p>
+        <p className="text-muted-foreground">{t("nothing", { q: raw })}</p>
       ) : (
         groups.map((g) => (
           <section key={g.label} className="space-y-3">
@@ -68,14 +73,14 @@ async function Results({ searchParams }: { searchParams: Promise<{ q?: string }>
                 </li>
               ))}
             </ul>
-            {g.hits.length > LIMIT && <p className="text-sm text-muted-foreground">Et {g.hits.length - LIMIT} autres : précise ta recherche.</p>}
+            {g.hits.length > LIMIT && <p className="text-sm text-muted-foreground">{t("andMore", { n: g.hits.length - LIMIT })}</p>}
           </section>
         ))
       )}
       <p className="text-sm text-muted-foreground">
-        Tu cherches un joueur ?{" "}
+        {t("lookPlayer")}{" "}
         <Link href={`/aoe4/recherche?q=${encodeURIComponent(raw)}`} className="text-brand-text hover:underline">
-          Chercher « {raw} » parmi les joueurs
+          {t("searchPlayers", { q: raw })}
         </Link>
         .
       </p>
@@ -87,20 +92,21 @@ async function Field({ searchParams }: { searchParams: Promise<{ q?: string }> }
   return <EncyclopediaSearch defaultValue={(await searchParams).q} />;
 }
 
-export default function EncyclopediaSearchPage({ searchParams }: PageProps<"/[locale]/aoe4/encyclopedie/recherche">) {
+export default async function EncyclopediaSearchPage({ searchParams }: PageProps<"/[locale]/aoe4/encyclopedie/recherche">) {
+  const t = await getTranslations("Aoe4Enc");
   const sp = searchParams as Promise<{ q?: string }>;
   return (
     <section className="space-y-6">
       <header className="space-y-3">
         <Link href={ROOT} className="text-sm text-muted-foreground hover:text-foreground">
-          ← Encyclopédie
+          {t("back")}
         </Link>
-        <h1 className="h1-sm">Recherche</h1>
+        <h1 className="h1-sm">{t("searchTitle")}</h1>
         <Suspense fallback={<EncyclopediaSearch />}>
           <Field searchParams={sp} />
         </Suspense>
       </header>
-      <Suspense fallback={<p className="animate-pulse text-muted-foreground">Recherche…</p>}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("searching")}</p>}>
         <Results searchParams={sp} />
       </Suspense>
     </section>

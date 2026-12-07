@@ -4,8 +4,10 @@ import { speciesById } from "../dex";
  * A short name for a team, from what it does: its weather, its speed control, or its plan, plus its key Pokémon
  * ("Pluie · Archaludon", "Distorsion · Kingambit"). Enough to tell forty reference teams apart at a glance.
  */
-export type Archetype = "rain" | "sun" | "sand" | "snow" | "trickroom" | "tailwind" | "offense" | "balance";
-export const ARCHETYPES: Archetype[] = ["rain", "sun", "sand", "snow", "trickroom", "tailwind", "offense", "balance"];
+export type Archetype = "rain" | "sun" | "sand" | "snow" | "trickroom" | "perishtrap" | "tailwind" | "offense" | "balance";
+export const ARCHETYPES: Archetype[] = ["rain", "sun", "sand", "snow", "trickroom", "perishtrap", "tailwind", "offense", "balance"];
+const TRAPS = ["Shadow Tag", "Arena Trap"];
+const TRAP_MOVES = ["meanlook", "block", "spiderweb", "anchorshot", "spiritshackle", "jawlock"];
 
 type SetLike = { species: string; ability: string; moves: string[]; item?: string };
 
@@ -19,13 +21,15 @@ const SETTERS: Record<string, Archetype> = {
 
 /** The team's plan, read from its abilities, its weather setters and its speed control. */
 export function archetypeOf(sets: SetLike[]): Archetype {
+  const moves = new Set(sets.flatMap((s) => s.moves));
+  // Perish Song with a way to keep the foes in: the most particular plan, so it is read first.
+  if (moves.has("perishsong") && sets.some((s) => TRAPS.includes(s.ability) || speciesById(s.species)?.abilities.some((a) => TRAPS.includes(a)) || s.moves.some((m) => TRAP_MOVES.includes(m)))) return "perishtrap";
   for (const s of sets) {
     const sp = speciesById(s.species);
     // The usual weather setters count as such whatever ability the set lists (sets without statistics get the first one).
     const a = WEATHER[s.ability] ?? (sp && sp.abilities.length === 1 ? WEATHER[sp.abilities[0]] : undefined) ?? SETTERS[s.species];
     if (a) return a;
   }
-  const moves = new Set(sets.flatMap((s) => s.moves));
   if (moves.has("trickroom")) return "trickroom";
   if (moves.has("tailwind")) return "tailwind";
   // Many strong attackers and few support moves: offense.

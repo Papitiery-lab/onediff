@@ -28,14 +28,10 @@ export default async function Page() {
           <p className="font-semibold">{t("pveLoot")}</p>
           <p className="mt-1 text-sm text-muted-foreground">{t("pveLootText")}</p>
         </Link>
-        {(["pveBuilds"] as const).map((k) => (
-          <section key={k} className="rounded-xl border border-dashed border-border bg-card/40 p-4">
-            <p className="flex items-center gap-2 font-semibold">
-              {t(k)} <span className="rounded-md bg-info/15 px-2 py-0.5 text-xs font-medium text-info-text">{t("soonBadge")}</span>
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">{t(`${k}Text`)}</p>
-          </section>
-        ))}
+        <Link href="/wow/guides/builds" className="rounded-xl border border-border bg-card p-4 transition-colors hover:border-brand/60">
+          <p className="font-semibold">{t("pveBuilds")}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{t("buildsIntro")}</p>
+        </Link>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         {SITES.map((s) => (

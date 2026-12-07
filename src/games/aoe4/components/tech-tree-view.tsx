@@ -6,9 +6,11 @@ import { Search, X } from "lucide-react";
 import type { TechTree, TreeItem } from "@/games/aoe4/tools/tech-tree";
 import { cn } from "@/lib/utils";
 import { LocalCombobox, type ComboOption } from "@/components/common/local-combobox";
+import { useLocale, useTranslations } from "next-intl";
+import { ageName } from "@/games/aoe4/data/ages";
+import type { Lang } from "@/i18n/format";
 
 const AGES = ["I", "II", "III", "IV"];
-const AGE_NAMES = ["Âge sombre", "Âge féodal", "Âge des châteaux", "Âge impérial"];
 const RES = [
   { key: "food", label: "nourriture", cls: "text-res-food" },
   { key: "wood", label: "bois", cls: "text-res-wood" },
@@ -43,7 +45,9 @@ function Tile({ item, state, delay, onShow }: { item: TreeItem; state: "normal" 
 }
 
 function Details({ item }: { item: TreeItem | null }) {
-  if (!item) return <p className="text-sm text-muted-foreground">Survole une icône pour voir son coût.</p>;
+  const tx = useTranslations("Aoe4TechTree");
+  const lang = useLocale() as Lang;
+  if (!item) return <p className="text-sm text-muted-foreground">{tx("hoverAnIconToSee")}</p>;
   const c = item.costs;
   return (
     <div className="flex min-w-0 items-center gap-3">
@@ -51,9 +55,9 @@ function Details({ item }: { item: TreeItem | null }) {
       <img src={item.icon} alt="" width={40} height={40} className={cn("size-10 shrink-0 border border-border object-contain", item.kind === "technology" && "rounded-full")} />
       <div className="min-w-0">
         <p className="flex flex-wrap items-baseline gap-x-2">
-          <span className="font-semibold">{item.name}</span>
-          {item.nameEn !== item.name && <span className="text-xs text-muted-foreground">{item.nameEn}</span>}
-          {item.unique && <span className="text-xs font-medium text-brand-text">Propre à la civ</span>}
+          <span className="font-semibold">{lang === "en" ? item.nameEn : item.name}</span>
+          {lang !== "en" && item.nameEn !== item.name && <span className="text-xs text-muted-foreground">{item.nameEn}</span>}
+          {item.unique && <span className="text-xs font-medium text-brand-text">{tx("civSpecific")}</span>}
         </p>
         <p className="flex flex-wrap gap-x-3 text-sm tabular-nums">
           {c ? (
@@ -66,9 +70,9 @@ function Details({ item }: { item: TreeItem | null }) {
               {c.time > 0 && <span className="text-muted-foreground">{c.time} s</span>}
             </>
           ) : (
-            <span className="text-muted-foreground">Gratuit</span>
+            <span className="text-muted-foreground">{tx("free")}</span>
           )}
-          <span className="text-muted-foreground">{AGE_NAMES[item.age - 1]}</span>
+          <span className="text-muted-foreground">{ageName(item.age, lang)}</span>
         </p>
       </div>
     </div>
@@ -76,6 +80,8 @@ function Details({ item }: { item: TreeItem | null }) {
 }
 
 export function TechTreeView({ tree }: { tree: TechTree }) {
+  const t = useTranslations("Aoe4TechTree");
+  const lang = useLocale() as Lang;
   const [query, setQuery] = useState("");
   const [onlyUnique, setOnlyUnique] = useState(false);
   const [shown, setShown] = useState<TreeItem | null>(null);
@@ -103,7 +109,7 @@ export function TechTreeView({ tree }: { tree: TechTree }) {
   const delay = () => Math.min(400, n++ * 4);
 
   const columns = [
-    { key: "build", head: null as TreeItem | null, title: "À construire", byAge: tree.buildings, landmark: false },
+    { key: "build", head: null as TreeItem | null, title: lang === "en" ? "To build" : "À construire", byAge: tree.buildings, landmark: false },
     ...tree.columns.map((c) => ({ key: c.building.id, head: c.building, title: c.building.name, byAge: c.byAge, landmark: c.landmark })),
   ];
 
@@ -125,12 +131,12 @@ export function TechTreeView({ tree }: { tree: TechTree }) {
               setQuery(o.label);
               scroller.current?.querySelector(`[data-id="${o.value}"]`)?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
             }}
-            placeholder="Unité, techno, bâtiment…"
-            label="Chercher dans l'arbre"
+            placeholder={t("unitTechBuilding")}
+            label={t("searchTheTree")}
             inputClassName="h-10 rounded-md border border-border bg-card pr-9 pl-9 text-base sm:text-sm"
           />
           {query && (
-            <button type="button" onClick={() => setQuery("")} aria-label="Effacer" className="absolute top-1/2 right-2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground">
+            <button type="button" onClick={() => setQuery("")} aria-label={t("clear")} className="absolute top-1/2 right-2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground">
               <X className="size-4" />
             </button>
           )}
@@ -145,10 +151,9 @@ export function TechTreeView({ tree }: { tree: TechTree }) {
           )}
         >
           <span className="size-3 border-2 border-brand ring-2 ring-brand/40" aria-hidden />
-          Propre à la civ
-        </button>
+          {t("civSpecific")}</button>
         <span className="text-sm text-muted-foreground tabular-nums" aria-live="polite">
-          {count} élément{count > 1 ? "s" : ""}
+          {count} {t("item")}{count > 1 ? "s" : ""}
         </span>
       </div>
 
@@ -181,7 +186,7 @@ export function TechTreeView({ tree }: { tree: TechTree }) {
               <tr key={roman} className="group/age">
                 <th scope="row" className="sticky left-0 z-20 border-b border-border bg-background pr-3 text-left align-top">
                   <span className="block pt-3 text-2xl font-semibold tabular-nums">{roman}</span>
-                  <span className="block w-14 text-[10px] leading-tight font-normal text-muted-foreground">{AGE_NAMES[a]}</span>
+                  <span className="block w-14 text-[10px] leading-tight font-normal text-muted-foreground">{ageName(a + 1, lang)}</span>
                 </th>
                 {columns.map((c) => (
                   <td key={c.key} className={cn("border-b border-border px-2 py-3 align-top", a % 2 === 1 && "bg-muted/25")}>

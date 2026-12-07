@@ -1,3 +1,4 @@
+import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
 import { computeFacts } from "./aoe4";
 import { bankSamples, bankWeightAt } from "./bank";
 import { holyReport, missedReadings, townCenterIdle, type HolyReport, type TownCenterIdle } from "./missed";
@@ -17,7 +18,7 @@ import type { Fight, Reading } from "./matchup";
 
 export const RESOURCES = ["food", "wood", "gold", "stone"] as const;
 export type Resource = (typeof RESOURCES)[number];
-export const RESOURCE_LABEL: Record<Resource, string> = { food: "nourriture", wood: "bois", gold: "or", stone: "pierre" };
+export const RESOURCE_LABEL: Record<Resource, string> = lz(() => ({ food: tl("nourriture", "food"), wood: tl("bois", "wood"), gold: tl("or", "gold"), stone: tl("pierre", "stone") }));
 
 /** Cost of one unit (data.aoe4world), or null when unknown. */
 export type CostOf = (key: string, civ: string) => number | null;
@@ -101,12 +102,12 @@ function armyValue(p: SummaryPlayer, until: number, costOf: CostOf): number {
   return total;
 }
 
-const nf = new Intl.NumberFormat("fr-FR");
+const nf = { format: (n: number) => new Intl.NumberFormat(tl("fr-FR", "en-US")).format(n) };
 // French articles: "de la nourriture", "du bois", "de l'or"; "le bois", "l'or"; "ton or", "ta nourriture".
-const OF: Record<Resource, string> = { food: "de nourriture", wood: "de bois", gold: "d'or", stone: "de pierre" };
-const FROM: Record<Resource, string> = { food: "de la nourriture", wood: "du bois", gold: "de l'or", stone: "de la pierre" };
-const THE: Record<Resource, string> = { food: "la nourriture", wood: "le bois", gold: "l'or", stone: "la pierre" };
-const YOUR: Record<Resource, string> = { food: "ta nourriture", wood: "ton bois", gold: "ton or", stone: "ta pierre" };
+const OF: Record<Resource, string> = lz(() => ({ food: tl("de nourriture", "food"), wood: tl("de bois", "wood"), gold: tl("d'or", "gold"), stone: tl("de pierre", "stone") }));
+const FROM: Record<Resource, string> = lz(() => ({ food: tl("de la nourriture", "from food"), wood: tl("du bois", "from wood"), gold: tl("de l'or", "from gold"), stone: tl("de la pierre", "from stone") }));
+const THE: Record<Resource, string> = lz(() => ({ food: tl("la nourriture", "food"), wood: tl("le bois", "wood"), gold: tl("l'or", "gold"), stone: tl("la pierre", "stone") }));
+const YOUR: Record<Resource, string> = lz(() => ({ food: tl("ta nourriture", "your food"), wood: tl("ton bois", "your wood"), gold: tl("ton or", "your gold"), stone: tl("ta pierre", "your stone") }));
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
 
 export function economyReport(summary: GameSummary, profileId: number, fights: Fight[] = [], costOf?: CostOf): EconomyReport | null {
@@ -154,10 +155,10 @@ export function economyReport(summary: GameSummary, profileId: number, fights: F
     const gap = my.income10 - foeIncome;
     readings.push({
       tone: gap >= 0.1 * foeIncome ? "good" : gap <= -0.1 * foeIncome ? "bad" : "info",
-      title: `Revenu à 10:00 : ${nf.format(my.income10)} par minute`,
-      detail: `Contre ${nf.format(foeIncome)} par minute en moyenne en face${
-        gap <= -0.1 * foeIncome ? " : il manque des villageois au travail, ou ils marchent trop loin de leurs dépôts." : "."
-      }`,
+      title: tl(`Revenu à 10:00 : ${nf.format(my.income10)} par minute`, `Income at 10:00: ${nf.format(my.income10)} per minute`),
+      detail: tl(`Contre ${nf.format(foeIncome)} par minute en moyenne en face${
+        gap <= -0.1 * foeIncome ? tl(" : il manque des villageois au travail, ou ils marchent trop loin de leurs dépôts.", " : villagers are missing from work, or they walk too far from their drop-off points.") : "."
+      }`, `Against ${nf.format(foeIncome)} per minute on average on the other side${gap <= -0.1 * foeIncome ? tl(" : il manque des villageois au travail, ou ils marchent trop loin de leurs dépôts.", " : villagers are missing from work, or they walk too far from their drop-off points.") : "."}`),
     });
   }
 
@@ -169,12 +170,14 @@ export function economyReport(summary: GameSummary, profileId: number, fights: F
     const empty = RESOURCES.filter((r) => r !== top && r !== "stone" && my.bank[r] < 150);
     readings.push({
       tone: "bad",
-      title: `Trop ${OF[top]} en réserve`,
-      detail: `En moyenne ${nf.format(my.bank[top])} ${OF[top]} non dépensés après 5:00${
+      title: tl(`Trop ${OF[top]} en réserve`, `Too much ${OF[top]} banked`),
+      detail: tl(`En moyenne ${nf.format(my.bank[top])} ${OF[top]} non dépensés après 5:00${
         empty.length
-          ? `, pendant que ${empty.map((r) => YOUR[r]).join(" et ")} ${empty.length > 1 ? "restaient" : "restait"} presque à zéro : déplace des villageois ${FROM[top]} vers ${empty.map((r) => THE[r]).join(" et ")}, ou ajoute un bâtiment de production qui ${top === "food" || top === "stone" ? "la" : "le"} consomme.`
-          : " : ajoute un bâtiment de production pour les dépenser."
-      }`,
+          ? tl(`, pendant que ${empty.map((r) => YOUR[r]).join(tl(" et ", " and "))} ${empty.length > 1 ? tl("restaient", "were") : tl("restait", "was")} presque à zéro : déplace des villageois ${FROM[top]} vers ${empty.map((r) => THE[r]).join(tl(" et ", " and "))}, ou ajoute un bâtiment de production qui ${top === "food" || top === "stone" ? "la" : "le"} consomme.`, `, while ${empty.map((r) => YOUR[r]).join(tl(" et ", " and "))} ${empty.length > 1 ? tl("restaient", "were") : tl("restait", "was")} almost at zero: move villagers ${FROM[top]} to ${empty.map((r) => THE[r]).join(tl(" et ", " and "))}, or add a production building that uses it.`)
+          : tl(" : ajoute un bâtiment de production pour les dépenser.", " : add a production building to spend it.")
+      }`, `On average ${nf.format(my.bank[top])} ${OF[top]} unspent after 5:00${empty.length
+          ? tl(`, pendant que ${empty.map((r) => YOUR[r]).join(tl(" et ", " and "))} ${empty.length > 1 ? tl("restaient", "were") : tl("restait", "was")} presque à zéro : déplace des villageois ${FROM[top]} vers ${empty.map((r) => THE[r]).join(tl(" et ", " and "))}, ou ajoute un bâtiment de production qui ${top === "food" || top === "stone" ? "la" : "le"} consomme.`, `, while ${empty.map((r) => YOUR[r]).join(tl(" et ", " and "))} ${empty.length > 1 ? tl("restaient", "were") : tl("restait", "was")} almost at zero: move villagers ${FROM[top]} to ${empty.map((r) => THE[r]).join(tl(" et ", " and "))}, or add a production building that uses it.`)
+          : tl(" : ajoute un bâtiment de production pour les dépenser.", " : add a production building to spend it.")}`),
     });
   }
 
@@ -191,8 +194,8 @@ export function economyReport(summary: GameSummary, profileId: number, fights: F
   if (worst && worst.weighted >= 800)
     readings.push({
       tone: "risky",
-      title: `${nf.format(worst.bank)} ressources dormaient à ${clock(worst.f.from)}`,
-      detail: `Au début du ${worst.f.kind === "raided" ? "raid subi" : "combat"} de ${clock(worst.f.from)}, ${mine.length > 1 ? "ton équipe avait" : "tu avais"} ${nf.format(worst.bank)} ressources non dépensées : de quoi produire environ ${Math.round(worst.bank / 120)} unités de plus avant l'arrivée de son armée.`,
+      title: tl(`${nf.format(worst.bank)} ressources dormaient à ${clock(worst.f.from)}`, `${nf.format(worst.bank)} resources sitting idle at ${clock(worst.f.from)}`),
+      detail: tl(`Au début du ${worst.f.kind === "raided" ? tl("raid subi", "raid") : tl("combat", "fight")} de ${clock(worst.f.from)}, ${mine.length > 1 ? tl("ton équipe avait", "your team had") : tl("tu avais", "you had")} ${nf.format(worst.bank)} ressources non dépensées : de quoi produire environ ${Math.round(worst.bank / 120)} unités de plus avant l'arrivée de son armée.`, `At the start of the ${worst.f.kind === "raided" ? tl("raid subi", "raid") : tl("combat", "fight")} at ${clock(worst.f.from)}, ${mine.length > 1 ? tl("ton équipe avait", "your team had") : tl("tu avais", "you had")} ${nf.format(worst.bank)} unspent resources: enough to make about ${Math.round(worst.bank / 120)} more units before their army arrived.`),
     });
 
   // 4. Resources lost in units, each side.
@@ -201,8 +204,8 @@ export function economyReport(summary: GameSummary, profileId: number, fights: F
   if (costOf && lostMine + lostTheirs > 0)
     readings.push({
       tone: lostMine > 1.25 * lostTheirs ? "bad" : lostTheirs > 1.25 * lostMine ? "good" : "info",
-      title: "Pertes en ressources",
-      detail: `${nf.format(lostMine)} ressources perdues en unités et villageois de ton côté, contre ${nf.format(lostTheirs)} en face. Compter en ressources plutôt qu'en nombre d'unités montre qui a gagné les échanges.`,
+      title: tl("Pertes en ressources", "Resource losses"),
+      detail: tl(`${nf.format(lostMine)} ressources perdues en unités et villageois de ton côté, contre ${nf.format(lostTheirs)} en face. Compter en ressources plutôt qu'en nombre d'unités montre qui a gagné les échanges.`, `${nf.format(lostMine)} resources lost in units and villagers on your side, against ${nf.format(lostTheirs)} on the other. Counting in resources rather than unit numbers shows who won the trades.`),
     });
 
   // 5. Where the resources went: army bought before 12:00, each side.
@@ -216,14 +219,14 @@ export function economyReport(summary: GameSummary, profileId: number, fights: F
     if (b > 1.3 * a && incMine >= 0.95 * incTheirs)
       readings.push({
         tone: "bad",
-        title: "Plus d'économie, moins d'armée",
-        detail: `Avant ${clock(until)}, ${mine.length > 1 ? "ton équipe a" : "tu as"} mis ${nf.format(a)} ressources dans l'armée contre ${nf.format(b)} en face, avec un revenu aussi bon (${nf.format(Math.round(incMine))} par minute et par joueur contre ${nf.format(Math.round(incTheirs))}). Le reste est parti dans les âges, les technologies et les bâtiments : face à une équipe qui attaque, il faut garder une part de production militaire.`,
+        title: tl("Plus d'économie, moins d'armée", "More economy, less army"),
+        detail: tl(`Avant ${clock(until)}, ${mine.length > 1 ? tl("ton équipe a", "your team") : tl("tu as", "you")} mis ${nf.format(a)} ressources dans l'armée contre ${nf.format(b)} en face, avec un revenu aussi bon (${nf.format(Math.round(incMine))} par minute et par joueur contre ${nf.format(Math.round(incTheirs))}). Le reste est parti dans les âges, les technologies et les bâtiments : face à une équipe qui attaque, il faut garder une part de production militaire.`, `Before ${clock(until)}, ${mine.length > 1 ? tl("ton équipe a", "your team") : tl("tu as", "you")} put ${nf.format(a)} resources into army against ${nf.format(b)} on the other side, with just as good an income (${nf.format(Math.round(incMine))} per minute per player against ${nf.format(Math.round(incTheirs))}). The rest went into ages, technologies and buildings: against a team that attacks, keep a share of military production.`),
       });
     else if (a > 1.3 * b)
       readings.push({
         tone: "info",
-        title: "Plus d'armée que l'adversaire",
-        detail: `Avant ${clock(until)} : ${nf.format(a)} ressources dans l'armée de ton côté contre ${nf.format(b)} en face. Cette avance doit se transformer en dégâts (villageois, bâtiments), sinon elle coûte de l'économie pour rien.`,
+        title: tl("Plus d'armée que l'adversaire", "More army than the opponent"),
+        detail: tl(`Avant ${clock(until)} : ${nf.format(a)} ressources dans l'armée de ton côté contre ${nf.format(b)} en face. Cette avance doit se transformer en dégâts (villageois, bâtiments), sinon elle coûte de l'économie pour rien.`, `Before ${clock(until)}: ${nf.format(a)} resources in army on your side against ${nf.format(b)} on the other. This lead has to turn into damage (villagers, buildings), otherwise it costs economy for nothing.`),
       });
   }
 

@@ -1,3 +1,5 @@
+import { useLocale } from "next-intl";
+import { pick } from "@/i18n/format";
 import { useId } from "react";
 import { rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
 
@@ -78,6 +80,7 @@ export function parseRank(level?: string | null): { league: string; division: nu
  * colour and a lift on hover. Decorative when `label` is false: the rank is then written next to it.
  */
 export function RankBadge({ level, size = 64, label = true }: { level?: string | null; size?: number; label?: boolean }) {
+  const lang = useLocale();
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const { league, division } = parseRank(level);
   const [hi, mid, dk] = TONES[league];
@@ -87,7 +90,7 @@ export function RankBadge({ level, size = 64, label = true }: { level?: string |
   const tiers = league === "unranked" ? 0 : Math.min(3, Math.max(1, division));
   const W = 14 * P;
   const H = (14 + top + 2 + 3) * P;
-  const name = rankLevelLabel(level) ?? "Non classé";
+  const name = rankLevelLabel(level, lang) ?? pick(lang, "Non classé", "Unranked");
   const g = `rk${uid}`;
   // Highlight: the first pixel inside the left edge of each row.
   const shine = shape

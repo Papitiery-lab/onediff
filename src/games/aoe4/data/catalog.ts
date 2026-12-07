@@ -152,13 +152,15 @@ export function toEntry(r: Raw): Entry {
   };
 }
 
-export async function getEntry(kind: Kind, id: string): Promise<Entry | null> {
+export async function getEntry(kind: Kind, id: string, lang: "fr" | "en" = "fr"): Promise<Entry | null> {
   "use cache: remote";
   cacheLife("days");
   const r = (await raw(kind)).find((x) => x.id === id);
   if (!r) return null;
+  if (lang === "en") return toEntry(r);
   const fr = await getFrench().catch(() => null);
   return fr ? frenchize(kind, toEntry(r), fr) : toEntry(r);
 }
 
 export const AGE_NAMES = ["", "Âge sombre", "Âge féodal", "Âge des châteaux", "Âge impérial"];
+export { ageName } from "./ages";

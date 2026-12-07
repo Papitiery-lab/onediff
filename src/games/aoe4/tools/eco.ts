@@ -20,19 +20,19 @@ import { applyPatchFixes } from "@/games/aoe4/data/patch-fixes";
  */
 
 export type FoodSource = "farm" | "sheep" | "berry" | "hunt" | "boar";
-export const FOOD_SOURCES: { id: FoodSource; label: string }[] = [
-  { id: "farm", label: "Fermes" },
-  { id: "sheep", label: "Moutons" },
-  { id: "berry", label: "Baies" },
-  { id: "hunt", label: "Chasse (cerfs)" },
+export const FOOD_SOURCES: { id: FoodSource; label: string; labelEn: string }[] = [
+  { id: "farm", label: "Fermes", labelEn: "Farms" },
+  { id: "sheep", label: "Moutons", labelEn: "Sheep" },
+  { id: "berry", label: "Baies", labelEn: "Berries" },
+  { id: "hunt", label: "Chasse (cerfs)", labelEn: "Hunt (deer)" },
   // Boars gather like any hunt (same rate and upgrades); each one holds more food.
-  { id: "boar", label: "Sangliers" },
+  { id: "boar", label: "Sangliers", labelEn: "Boars" },
 ];
 
 export const DISTANCES = [
-  { id: "pres", label: "Juste à côté (2 cases)", tiles: 2 },
-  { id: "moyen", label: "Un peu loin (5 cases)", tiles: 5 },
-  { id: "loin", label: "Loin (8 cases)", tiles: 8 },
+  { id: "pres", label: "Juste à côté (2 cases)", labelEn: "Right next to it (2 tiles)", tiles: 2 },
+  { id: "moyen", label: "Un peu loin (5 cases)", labelEn: "A bit far (5 tiles)", tiles: 5 },
+  { id: "loin", label: "Loin (8 cases)", labelEn: "Far (8 tiles)", tiles: 8 },
 ] as const;
 export type DistanceId = (typeof DISTANCES)[number]["id"];
 

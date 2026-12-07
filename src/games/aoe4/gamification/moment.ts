@@ -1,3 +1,4 @@
+import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
 import type { ModeStats } from "@/games/aoe4/aoe4world/types";
 import { rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
 
@@ -25,14 +26,14 @@ export function progressBadge(w: WeekProgress): MomentBadge {
   const byGoals = w.goalsDone >= 2;
   const byRating = w.games >= 3 && (w.ratingGain ?? 0) > 0;
   // Only good news in the detail: rank points appear when they went up.
-  const goals = `${w.goalsDone} objectif${w.goalsDone > 1 ? "s" : ""} tenu${w.goalsDone > 1 ? "s" : ""} sur ${w.goalsTotal}`;
-  const points = w.ratingGain !== null && w.ratingGain > 0 ? `, +${w.ratingGain} points de classement` : "";
+  const goals = tl(`${w.goalsDone} objectif${w.goalsDone > 1 ? "s" : ""} tenu${w.goalsDone > 1 ? "s" : ""} sur ${w.goalsTotal}`, `${w.goalsDone} goal${w.goalsDone > 1 ? "s" : ""} met out of ${w.goalsTotal}`);
+  const points = w.ratingGain !== null && w.ratingGain > 0 ? tl(`, +${w.ratingGain} points de classement`, `, +${w.ratingGain} rating points`) : "";
   return {
     key: "progress",
-    name: "Progrès",
-    rule: "Tiens 2 objectifs de la semaine, ou gagne des points de classement sur au moins 3 parties. Remis en jeu chaque lundi.",
+    name: tl("Progrès", "Progress"),
+    rule: tl("Tiens 2 objectifs de la semaine, ou gagne des points de classement sur au moins 3 parties. Remis en jeu chaque lundi.", "Hit 2 goals of the week, or gain rating points in at least 3 games. Back in play every Monday."),
     earned: byGoals || byRating,
-    detail: `Cette semaine : ${goals}${points}`,
+    detail: tl(`Cette semaine : ${goals}${points}`, `This week: ${goals}${points}`),
     progress: Math.min(1, Math.max(w.goalsDone / 2, byRating ? 1 : 0)),
   };
 }
@@ -78,10 +79,10 @@ export function pillarBadge(ladders: (ModeStats | undefined)[]): MomentBadge {
   const leagueName = best ? (rankLevelLabel(best.league) ?? best.league) : null;
   return {
     key: "pillar",
-    name: leagueName ? `Pilier ${/^[AEIOU]/.test(leagueName) ? `de l'${leagueName}` : `du ${leagueName}`}` : "Pilier",
-    rule: `La même ligue ${PILLAR_SEASONS} saisons de suite (au moins ${PILLAR_MIN_GAMES} parties classées par saison)`,
+    name: leagueName ? tl(`Pilier ${/^[AEIOU]/.test(leagueName) ? `de l'${leagueName}` : `du ${leagueName}`}`, `Pillar ${/^[AEIOU]/.test(leagueName) ? `de l'${leagueName}` : `du ${leagueName}`}`) : "Pilier",
+    rule: tl(`La même ligue ${PILLAR_SEASONS} saisons de suite (au moins ${PILLAR_MIN_GAMES} parties classées par saison)`, `The same league ${PILLAR_SEASONS} seasons in a row (at least ${PILLAR_MIN_GAMES} ranked games per season)`),
     earned: !!best && best.seasons >= PILLAR_SEASONS,
-    detail: best ? `${plural(best.seasons, "saison")} de suite en ${leagueName}` : "Pas encore de saison classée complète",
+    detail: best ? tl(`${plural(best.seasons, "saison")} de suite en ${leagueName}`, `${plural(best.seasons, "saison")} in a row in ${leagueName}`) : tl("Pas encore de saison classée complète", "No full ranked season yet"),
     progress: best ? Math.min(1, best.seasons / PILLAR_SEASONS) : 0,
   };
 }

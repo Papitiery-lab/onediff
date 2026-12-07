@@ -6,8 +6,9 @@ import { ExternalLink } from "lucide-react";
 import { EmptyState } from "@/components/common/empty-state";
 import { num, shortDate, type Lang } from "@/i18n/format";
 import { getCharacter } from "@/games/wow/raiderio";
-import { getBlizzardCharacter } from "@/games/wow/blizzard";
+import { getArmory, getBlizzardCharacter } from "@/games/wow/blizzard";
 import { goalProgress, isRegion, readGoal } from "@/games/wow/model";
+import { ArmorySection } from "@/games/wow/components/armory";
 import { GoalBar, WowSources } from "@/games/wow/components/wow-parts";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/wow/personnage/[region]/[realm]/[name]">) {
@@ -21,10 +22,18 @@ async function Fiche({ params, searchParams }: { params: Promise<{ region: strin
   const realm = decodeURIComponent(rawRealm);
   const name = decodeURIComponent(rawName);
   const [t, lang] = await Promise.all([getTranslations("Wow"), getLocale() as Promise<Lang>]);
-  const [rio, bliz] = await Promise.all([getCharacter(region, realm, name, lang), getBlizzardCharacter(region, realm, name, lang === "fr" ? "fr_FR" : "en_GB")]);
+  const loc = lang === "fr" ? "fr_FR" : "en_GB";
+  const [rio, bliz, armory] = await Promise.all([getCharacter(region, realm, name, lang), getBlizzardCharacter(region, realm, name, loc), getArmory(region, realm, name, loc)]);
   if (rio === null && !bliz) return <EmptyState>{t("rioDown")}</EmptyState>;
   if (rio === "missing" || rio === null) {
-    return <EmptyState>{bliz ? t("noMythic", { name: bliz.name, level: bliz.level, cls: bliz.cls }) : t("notFound", { name, realm })}</EmptyState>;
+    if (!bliz) return <EmptyState>{t("notFound", { name, realm })}</EmptyState>;
+    return (
+      <div className="space-y-6">
+        <h1 className="text-4xl font-semibold tracking-tight">{bliz.name}</h1>
+        {armory && <ArmorySection armory={armory} name={bliz.name} subtitle={[bliz.spec && `${bliz.spec} ${bliz.cls}`, bliz.race, bliz.ilvl && t("ilvl", { n: bliz.ilvl })].filter(Boolean).join(" · ")} />}
+        <EmptyState>{t("noMythic", { name: bliz.name, level: bliz.level, cls: bliz.cls })}</EmptyState>
+      </div>
+    );
   }
   const goal = goalProgress(rio.score.all, readGoal(sp.objectif));
   const weakest = [...rio.best].sort((a, b) => a.score - b.score).slice(0, 3).map((r) => r.short);
@@ -40,6 +49,8 @@ async function Fiche({ params, searchParams }: { params: Promise<{ region: strin
           </p>
         </div>
       </header>
+
+      {armory && <ArmorySection armory={armory} name={rio.name} />}
 
       <section className="rounded-xl border border-border bg-card p-5">
         <div className="mb-4 flex flex-wrap items-baseline gap-x-6 gap-y-1">

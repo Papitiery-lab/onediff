@@ -1,3 +1,4 @@
+import { setAnalysisLang } from "@/i18n/analysis-lang";
 import type { GameSummary } from "@/games/aoe4/aoe4world/types";
 import { label } from "@/games/aoe4/data/names";
 import { computeFacts } from "./aoe4";
@@ -34,6 +35,7 @@ export const MIN_CONFIDENCE = 50;
 const ECO = /^(mounted_)?villager$|^scout$|fishing_boat|trade_ship|^trader$|transport|^monk|^prelate|^imam|^shaman|^scholar/;
 
 export function digestGame(summary: GameSummary, profileId: number, units?: DataUnit[] | null): GameDigest | null {
+  setAnalysisLang("fr"); // stored and keyed texts stay French; the pages translate them
   const p = summary.players.find((x) => Number(x.profileId) === profileId);
   if (!p) return null;
   const f = computeFacts(p);

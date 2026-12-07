@@ -17,7 +17,9 @@ type MenuRow = { key: string; game: string; name: string; href?: string; aoe4Id?
 
 /** Solo rank and rating of an AoE IV account: loaded after the menu is there, never in its way. */
 async function MenuRank({ id }: { id: number }) {
-  const m = await getPlayer(id).then((p) => p.modes.rm_solo).catch(() => undefined);
+  const modes = await getPlayer(id).then((p) => p.modes).catch(() => undefined);
+  // Solo first, then team, then whatever ladder the player has a rating in.
+  const m = modes?.rm_solo?.rating ? modes.rm_solo : modes?.rm_team?.rating ? modes.rm_team : Object.values(modes ?? {}).find((x) => x?.rating);
   if (!m?.rating) return <span className="text-xs text-muted-foreground">—</span>;
   return (
     <span className="text-xs whitespace-nowrap text-muted-foreground">
@@ -43,9 +45,7 @@ async function MenuAccounts({ rows }: { rows: MenuRow[] }) {
               <Suspense fallback={<span className="text-xs text-muted-foreground">…</span>}>
                 <MenuRank id={r.aoe4Id} />
               </Suspense>
-            ) : (
-              <span className="text-xs text-muted-foreground">{t("soonLevel")}</span>
-            )}
+            ) : null}
           </Link>
         </li>
       ))}
@@ -129,11 +129,6 @@ export async function AccountIndicator() {
           {rows.length === 0 && <span className="block truncate">{accounts.map((x) => x.name).join(" · ") || first.name}</span>}
         </p>
         {rows.length > 0 && <MenuAccounts rows={rows} />}
-        {rows.length > 0 && (
-          <Link href="/aoe4/progression#niveaux" className="block rounded-lg px-3 py-2 hover:bg-muted">
-            {t("levels")}
-          </Link>
-        )}
         <Link href="/compte" className="block rounded-lg px-3 py-2 hover:bg-muted">
           {t("myAccounts")}
         </Link>

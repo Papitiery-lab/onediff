@@ -1,8 +1,13 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { NextIntlClientProvider } from "next-intl";
 import { RankBadge } from "./rank-badge";
 
-const glyph = (level: string) => renderToStaticMarkup(<RankBadge level={level} />).match(/<path d="([^"]+)" fill="#fff" opacity="0.95"/)?.[1];
+const glyph = (level: string) => renderToStaticMarkup(
+    <NextIntlClientProvider locale="fr" messages={{}}>
+      <RankBadge level={level} />
+    </NextIntlClientProvider>,
+  ).match(/<path d="([^"]+)" fill="#fff" opacity="0.95"/)?.[1];
 
 describe("RankBadge", () => {
   it("shows the division in the middle, so Conqueror III reads 3 and not 1", () => {

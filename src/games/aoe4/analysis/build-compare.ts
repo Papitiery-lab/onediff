@@ -1,3 +1,4 @@
+import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
 import type { BuildOrder, BuildStepDetail } from "@/games/aoe4/aoe4guides/types";
 import type { SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { computeFacts } from "./aoe4";
@@ -139,7 +140,7 @@ function villagersAt(player: SummaryPlayer, t: number): number {
 }
 
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
-const AGE_LABEL = { 2: "Féodal", 3: "Château", 4: "Impérial" } as const;
+const AGE_LABEL = lz(() => ({ 2: tl("Féodal", "Feudal"), 3: tl("Château", "Castle"), 4: tl("Impérial", "Imperial") }) as const);
 
 export function compareToBuild(player: SummaryPlayer, build: BuildOrder, duration: number): BuildComparison | null {
   const points = referenceCheckpoints(build);
@@ -172,14 +173,14 @@ export function compareToBuild(player: SummaryPlayer, build: BuildOrder, duratio
   if (firstAge && firstAge.diff !== null) {
     parts.push(
       Math.abs(firstAge.diff) < 10
-        ? `${firstAge.label} dans le temps du build`
-        : `${firstAge.label} ${mmss(Math.abs(firstAge.diff))} ${firstAge.diff > 0 ? "plus tard" : "plus tôt"} que le build`,
+        ? tl(`${firstAge.label} dans le temps du build`, `${firstAge.label} on build time`)
+        : tl(`${firstAge.label} ${mmss(Math.abs(firstAge.diff))} ${firstAge.diff > 0 ? tl("plus tard", "later") : tl("plus tôt", "earlier")} que le build`, `${firstAge.label} ${mmss(Math.abs(firstAge.diff))} ${firstAge.diff > 0 ? tl("plus tard", "later") : tl("plus tôt", "earlier")} than the build`),
     );
   }
   parts.push(
     worst
-      ? `le plus gros retard en villageois arrive à ${worst.minute} min (${-worst.diff} de moins)`
-      : "villageois au niveau du build ou mieux",
+      ? tl(`le plus gros retard en villageois arrive à ${worst.minute} min (${-worst.diff} de moins)`, `your biggest villager gap comes at ${worst.minute} min (${-worst.diff} fewer)`)
+      : tl("villageois au niveau du build ou mieux", "villagers on par with the build or better"),
   );
   const verdict = parts.join(", ");
   return { minutes, ages, worst, verdict: verdict.charAt(0).toUpperCase() + verdict.slice(1) + "." };

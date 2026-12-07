@@ -1,17 +1,17 @@
 "use client";
 
-import { ArrowLeftRight, FastForward, RotateCcw, Save, Shield, Sparkles, Swords } from "lucide-react";
+import { ArrowLeftRight, FastForward, Flag, Link as LinkIcon, RotateCcw, Save, Shield, Sparkles, Swords, Users } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { toast } from "@/components/common/toaster";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import type { Lang } from "@/i18n/format";
 import { cn } from "@/lib/utils";
 import { effectiveness, ITEMS, MOVES, moveName, speciesById, speciesByName, speciesName, TYPE_COLOR, type PType, abilityName, itemName } from "../dex";
 import type { SetData } from "../showdown";
 import { LogReader, type LogEntry } from "../arena/log";
 import { reviewBattle } from "../arena/review";
-import type { ArenaRequest, FromEngine, MonView, Snapshot, ToEngine } from "../arena/types";
+import { ARENA_VERSION, type ArenaRequest, type FromEngine, type MonView, type Snapshot, type ToEngine } from "../arena/types";
 import { fetchPreset } from "./hooks";
 import { ItemIcon, MonSprite, TypeBadgeView } from "./marks";
 import { MODE_PICKS, newId, useBattles, useTeams, type Mode } from "./my-data";
@@ -24,7 +24,7 @@ const SITE_NAME = "1DIFF";
 const btn = "inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50";
 
 /** Attacks, item, nature and points for the Pokémon saved without them (reference teams): the ladder's usual set. */
-async function complete(sets: SetData[]): Promise<SetData[]> {
+export async function complete(sets: SetData[]): Promise<SetData[]> {
   return Promise.all(
     sets.map(async (s) => {
       if (s.moves.filter(Boolean).length) return s;
@@ -63,12 +63,13 @@ function hpOf(cond = ""): [number, number] {
 function sideView(snap: Snapshot, n: 0 | 1, over: Over): Snapshot["sides"][number] {
   const side = `p${n + 1}`;
   const base = snap.sides[n];
-  const slots = new Map<number, string>();
-  for (const m of base.mons) if (m.active >= 0) slots.set(m.active, m.name);
-  for (const [k, name] of Object.entries(over.active)) if (k.startsWith(`${side}:`)) slots.set(Number(k.split(":")[1]), name);
+  // Places taken during the replay: the Pokémon sent there takes it, the one that was there goes back to the bench.
+  const sent = new Map<string, number>();
+  for (const [k, name] of Object.entries(over.active)) if (k.startsWith(`${side}:`) && name) sent.set(name, Number(k.split(":")[1]));
+  const taken = new Set(sent.values());
   const mons = base.mons.map((m) => {
     const k = `${side}:${m.name}`;
-    const place = [...slots.entries()].find(([, name]) => name === m.name)?.[0] ?? -1;
+    const place = m.name && sent.has(m.name) ? sent.get(m.name)! : m.active >= 0 && taken.has(m.active) ? -1 : m.active;
     const hp = over.hp[k];
     return {
       ...m,
@@ -85,38 +86,41 @@ function sideView(snap: Snapshot, n: 0 | 1, over: Over): Snapshot["sides"][numbe
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-export function TeamBattle({ references }: { references: ArenaTeam[] }) {
+/** How the battle screen talks to an engine: the Web Worker against 1DIFF, or the server for a battle between players. */
+export type Transport = { send: (m: ToEngine) => void; close: () => void };
+/** What the end of a battle needs to be saved in "Mes résultats". */
+export type BattleRecord = { snap: Snapshot; lines: string[]; log: LogEntry[]; lead: string[]; oppLead: string[] };
+
+/** A page kept by the browser from an older version of the site talks to the engine in an older way: reload once. */
+function staleEngine() {
+  try {
+    if (sessionStorage.getItem("1diff:arena-reload")) return;
+    sessionStorage.setItem("1diff:arena-reload", "1");
+  } catch {}
+  const clear = typeof caches !== "undefined" ? caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith("1diff-")).map((k) => caches.delete(k)))) : Promise.resolve();
+  void clear.finally(() => location.reload());
+}
+
+/**
+ * The battle itself: the field, the player's choices and the log. Each update from the engine is replayed line by
+ * line (attack, damage, K.O.) at a readable pace. `connect` opens the engine; `local` battles stop for good when the
+ * page is left (nothing keeps running in the background), the others pick up where they were.
+ */
+export function BattleStage(p: {
+  connect: (onMsg: (m: FromEngine) => void, seen: number) => Transport;
+  foeName: string;
+  meName: string;
+  local: boolean;
+  waitText: string;
+  facing?: string;
+  extra?: ReactNode;
+  end: (r: BattleRecord) => ReactNode;
+  stopped: ReactNode;
+  onFail: (message: string) => void;
+}) {
   const t = useTranslations("PokemonArena");
   const tLog = useTranslations("PokemonArena.log");
   const lang = useLocale() as Lang;
-  const [teams, , teamsReady] = useTeams();
-  const [builder, setBuilder] = useState<SetData[]>([]);
-  useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(BUILDER_KEY) ?? "null") as { team?: SetData[] } | null;
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (saved?.team?.length) setBuilder(saved.team.filter((s) => speciesById(s.species)));
-    } catch {}
-  }, []);
-
-  const raw = useMemo<ArenaTeam[]>(
-    () => [
-      ...(builder.length ? [{ id: "builder", label: t("builderTeam"), sets: builder }] : []),
-      ...teams.filter((x) => x.sets.length >= 3).map((x) => ({ id: `saved:${x.id}`, label: x.name, sets: x.sets })),
-      ...references.map((r) => ({ ...r, id: `ref:${r.id}` })),
-    ],
-    [builder, teams, references, t],
-  );
-  const isMine = useMemo(() => (x: ArenaTeam) => !x.id.startsWith("ref:"), []);
-  const mine = useNamedTeams(raw, isMine);
-  const refsNamed = useMemo(() => mine.filter((x) => x.id.startsWith("ref:")).map((x) => ({ ...x, id: x.id.slice(4), mine: false })), [mine]);
-
-  const [mode, setMode] = useState<Mode>("double");
-  const [myId, setMyId] = useState("");
-  const [oppId, setOppId] = useState("random");
-  const my = mine.find((x) => x.id === myId) ?? mine[0];
-
-  const [phase, setPhase] = useState<Phase>("setup");
   const [snap, setSnap] = useState<Snapshot | null>(null);
   const snapRef = useRef<Snapshot | null>(null);
   const [over, setOver] = useState<Over>(NO_OVER);
@@ -124,20 +128,17 @@ export function TeamBattle({ references }: { references: ArenaTeam[] }) {
   const [request, setRequest] = useState<ArenaRequest | null>(null);
   const [playing, setPlaying] = useState(false);
   const [log, setLog] = useState<LogEntry[]>([]);
-  const [failed, setFailed] = useState("");
-  const [opp, setOpp] = useState<NamedTeam | null>(null);
-  const [saved, setSaved] = useState(false);
-  const worker = useRef<Worker | null>(null);
+  const [stopped, setStopped] = useState(false);
+  const [quit, setQuit] = useState(false);
+  const [record, setRecord] = useState<Omit<BattleRecord, "snap" | "log"> | null>(null);
+  const transport = useRef<Transport | null>(null);
   const reader = useRef<LogReader | null>(null);
   const lines = useRef<string[]>([]);
   const queue = useRef<FromEngine[]>([]);
   const busy = useRef(false);
   const skip = useRef(false);
   const first = useRef<{ lead: string[]; oppLead: string[] }>({ lead: [], oppLead: [] });
-  const last = useRef<{ my: NamedTeam; opp: NamedTeam; mode: Mode } | null>(null);
-  const [, updateBattles] = useBattles();
-
-  useEffect(() => () => worker.current?.terminate(), []);
+  const { connect, local, onFail } = p;
 
   /** Replays each update line by line: the attack shows, then the damage, then the K.O., at a readable pace. */
   async function drain() {
@@ -148,15 +149,17 @@ export function TeamBattle({ references }: { references: ArenaTeam[] }) {
     while (queue.current.length) {
       const msg = queue.current.shift()!;
       if (msg.t === "fail") {
-        setFailed(msg.message);
-        setPhase("setup");
+        onFail(msg.message);
         continue;
       }
-      setPhase("battle");
+      if (msg.v !== ARENA_VERSION) {
+        staleEngine();
+        continue;
+      }
       if (msg.error) toast(t("invalid"));
       lines.current.push(...msg.lines);
       // The very first picture (team preview) has nothing to replay.
-      const animate = msg.snap.turn > 0 && msg.lines.length > 0;
+      const animate = msg.snap.turn > 0 && msg.lines.length > 0 && snapRef.current !== null;
       if (animate) {
         setPlaying(true);
         setRequest(null);
@@ -218,45 +221,149 @@ export function TeamBattle({ references }: { references: ArenaTeam[] }) {
         const act = (n: 0 | 1) => msg.snap.sides[n].mons.filter((m) => m.active >= 0).sort((a, b) => a.active - b.active).map((m) => m.species);
         first.current = { lead: act(0), oppLead: act(1) };
       }
+      if (msg.snap.ended) setRecord({ lines: [...lines.current], ...first.current });
     }
     setPlaying(false);
     skip.current = false;
     busy.current = false;
   }
 
-  const send = (m: ToEngine) => worker.current?.postMessage(m);
+  useEffect(() => {
+    // Opened again after the page was hidden: a battle against 1DIFF has stopped for good (its engine was closed);
+    // before any message (a second mount in development) it simply starts.
+    if (local && lines.current.length > 0) {
+      setStopped(true);
+      return;
+    }
+    reader.current ??= new LogReader((k, v) => tLog(k as Parameters<typeof tLog>[0], v), lang, p.foeName, p.meName);
+    const tr = connect((m) => {
+      queue.current.push(m);
+      void drain();
+    }, lines.current.length);
+    transport.current = tr;
+    return () => {
+      tr.close();
+      transport.current = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [connect, local]);
+
+  const send = (m: ToEngine) => transport.current?.send(m);
+
+  if (stopped) return <>{p.stopped}</>;
+  if (!snap) {
+    return <div className="animate-pulse rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">{t("loading")}</div>;
+  }
+
+  const foe = sideView(snap, 1, over);
+  const me = sideView(snap, 0, over);
+  const ended = snap.ended && !playing && !!record;
+  return (
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="space-y-4">
+        <Field snap={snap} lang={lang} foeName={p.foeName} />
+        <SideRow side={foe} foe foeName={p.foeName} lang={lang} preview={!!request?.teamPreview} fx={fx} />
+        <MoveBanner fx={fx} lang={lang} />
+        <SideRow side={me} foeName={p.foeName} lang={lang} preview={!!request?.teamPreview} fx={fx} />
+        {ended ? (
+          p.end({ snap, log, ...record })
+        ) : request && !playing ? (
+          <Actions key={`${snap.turn}-${request.teamPreview ? "p" : request.forceSwitch ? "s" : "m"}-${log.length}`} request={request} snap={snap} lang={lang} onChoose={(choice) => send({ t: "choose", choice })} />
+        ) : (
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">
+            <span className={cn(playing && "animate-pulse")}>{playing ? t("playing") : p.waitText}</span>
+            {playing && (
+              <button type="button" onClick={() => (skip.current = true)} className={cn(btn, "border border-border px-3 py-1.5 hover:bg-muted")}>
+                <FastForward className="size-4" aria-hidden /> {t("skip")}
+              </button>
+            )}
+          </div>
+        )}
+        {!ended && p.extra}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          {p.facing ? <p className="text-xs text-muted-foreground">{p.facing}</p> : <span />}
+          {!snap.ended && (
+            quit ? (
+              <span className="flex items-center gap-2 text-sm">
+                {t("forfeitAsk")}
+                <button type="button" onClick={() => { setQuit(false); send({ t: "forfeit" }); }} className={cn(btn, "bg-danger px-3 py-1.5 text-white hover:opacity-90")}>{t("forfeitYes")}</button>
+                <button type="button" onClick={() => setQuit(false)} className={cn(btn, "border border-border px-3 py-1.5 hover:bg-muted")}>{t("forfeitNo")}</button>
+              </span>
+            ) : (
+              <button type="button" onClick={() => setQuit(true)} className={cn(btn, "px-3 py-1.5 text-muted-foreground hover:text-danger")}>
+                <Flag className="size-4" aria-hidden /> {t("forfeit")}
+              </button>
+            )
+          )}
+        </div>
+      </div>
+      <Log entries={log} />
+    </div>
+  );
+}
+
+/** The teams the player can pick: the builder's, their saved ones, then the reference teams, all named. */
+export function useArenaTeams(references: ArenaTeam[]) {
+  const t = useTranslations("PokemonArena");
+  const [teams, updateTeams, ready] = useTeams();
+  const [builder, setBuilder] = useState<SetData[]>([]);
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(BUILDER_KEY) ?? "null") as { team?: SetData[] } | null;
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (saved?.team?.length) setBuilder(saved.team.filter((s) => speciesById(s.species)));
+    } catch {}
+  }, []);
+
+  const raw = useMemo<ArenaTeam[]>(
+    () => [
+      ...(builder.length ? [{ id: "builder", label: t("builderTeam"), sets: builder }] : []),
+      ...teams.filter((x) => x.sets.length >= 3).map((x) => ({ id: `saved:${x.id}`, label: x.name, sets: x.sets })),
+      ...references.map((r) => ({ ...r, id: `ref:${r.id}` })),
+    ],
+    [builder, teams, references, t],
+  );
+  const isMine = useMemo(() => (x: ArenaTeam) => !x.id.startsWith("ref:"), []);
+  const all = useNamedTeams(raw, isMine);
+  const refs = useMemo(() => all.filter((x) => x.id.startsWith("ref:")).map((x) => ({ ...x, id: x.id.slice(4), mine: false })), [all]);
+
+  /** Deletes one of the player's teams (the builder's or a saved one); reference teams stay. */
+  const remove = (id: string) => {
+    if (id === "builder") {
+      try {
+        localStorage.removeItem(BUILDER_KEY);
+      } catch {}
+      setBuilder([]);
+    } else if (id.startsWith("saved:")) updateTeams((cur) => cur.filter((x) => x.id !== id.slice(6)));
+    toast(t("teamDeleted"));
+  };
+  return { all, refs, remove, ready };
+}
+
+export function TeamBattle({ references, signedIn }: { references: ArenaTeam[]; signedIn: boolean }) {
+  const t = useTranslations("PokemonArena");
+  const { all: mine, refs: refsNamed, remove: removeTeam, ready: teamsReady } = useArenaTeams(references);
+
+  const [mode, setMode] = useState<Mode>("double");
+  const [myId, setMyId] = useState("");
+  const [oppId, setOppId] = useState("random");
+  const my = mine.find((x) => x.id === myId) ?? mine[0];
+
+  const [phase, setPhase] = useState<Phase>("setup");
+  const [failed, setFailed] = useState("");
+  const [run, setRun] = useState<{ n: number; my: NamedTeam; opp: NamedTeam; mode: Mode; p1: SetData[]; p2: SetData[] } | null>(null);
+  const [saved, setSaved] = useState(false);
+  const [, updateBattles] = useBattles();
 
   const start = async (again?: boolean) => {
-    const ctx = again && last.current ? last.current : my ? { my, opp: pickOpp(), mode } : null;
+    const ctx = again && run ? { my: run.my, opp: run.opp, mode: run.mode } : my ? { my, opp: pickOpp(), mode } : null;
     if (!ctx) return;
     setFailed("");
     setPhase("loading");
-    setLog([]);
-    setSnap(null);
-    snapRef.current = null;
-    setOver(NO_OVER);
-    setFx(NO_FX);
-    setRequest(null);
     setSaved(false);
-    lines.current = [];
-    queue.current = [];
-    first.current = { lead: [], oppLead: [] };
-    reader.current = new LogReader((k, v) => tLog(k as Parameters<typeof tLog>[0], v), lang, SITE_NAME);
     const [p1, p2] = await Promise.all([complete(ctx.my.sets), complete(ctx.opp.sets)]);
-    last.current = { ...ctx, my: { ...ctx.my, sets: p1 } };
-    setOpp(ctx.opp);
-    worker.current?.terminate();
-    const w = new Worker(new URL("../arena/battle.worker.ts", import.meta.url), { type: "module" });
-    w.onmessage = (e: MessageEvent<FromEngine>) => {
-      queue.current.push(e.data);
-      void drain();
-    };
-    w.onerror = () => {
-      setFailed(t("loadError"));
-      setPhase("setup");
-    };
-    worker.current = w;
-    send({ t: "start", start: { mode: ctx.mode, p1: { name: t("you"), sets: p1 }, p2: { name: SITE_NAME, sets: p2 } } });
+    setRun((cur) => ({ ...ctx, p1, p2, n: (cur?.n ?? 0) + 1 }));
+    setPhase("battle");
   };
 
   function pickOpp(): NamedTeam {
@@ -265,29 +372,35 @@ export function TeamBattle({ references }: { references: ArenaTeam[] }) {
     return chosen ?? pool[Math.floor(Math.random() * pool.length)] ?? refsNamed[0];
   }
 
-  const saveResult = () => {
-    if (!snap || !last.current) return;
-    const ctx = last.current;
-    const review = reviewBattle(lines.current, {
-      brought: snap.sides[0].mons.length,
-      hadMegaStone: ctx.my.sets.some((s) => !!ITEMS[s.item]?.mega),
-    });
+  const connect = useMemo(() => {
+    if (!run) return null;
+    return (onMsg: (m: FromEngine) => void): Transport => {
+      const w = new Worker(new URL("../arena/battle.worker.ts", import.meta.url), { type: "module" });
+      w.onmessage = (e: MessageEvent<FromEngine>) => onMsg(e.data);
+      w.onerror = () => onMsg({ t: "fail", message: t("loadError") });
+      w.postMessage({ t: "start", start: { mode: run.mode, p1: { name: t("you"), sets: run.p1 }, p2: { name: SITE_NAME, sets: run.p2 } } } satisfies ToEngine);
+      return { send: (m) => w.postMessage(m), close: () => w.terminate() };
+    };
+  }, [run, t]);
+
+  const saveResult = (r: BattleRecord) => {
+    if (!run) return;
     updateBattles((cur) => [
       {
         id: newId(),
         at: new Date().toISOString(),
-        mode: ctx.mode,
-        win: snap.winner === "p1",
-        teamId: ctx.my.id.startsWith("saved:") ? ctx.my.id.slice(6) : "",
-        picks: snap.sides[0].mons.map((m) => baseId(m.species)),
-        lead: first.current.lead.map(baseId),
-        opp: ctx.opp.sets.map((s) => s.species),
-        oppLead: first.current.oppLead.map(baseId),
-        oppName: `${SITE_NAME} · ${ctx.opp.title}`.slice(0, 60),
-        timeline: [...log.filter((e) => e.kind === "ko" || e.kind === "end").map((e) => e.text), t("turns", { n: snap.turn })].slice(0, 60),
+        mode: run.mode,
+        win: r.snap.winner === "p1",
+        teamId: run.my.id.startsWith("saved:") ? run.my.id.slice(6) : "",
+        picks: r.snap.sides[0].mons.map((m) => baseId(m.species)),
+        lead: r.lead.map(baseId),
+        opp: run.opp.sets.map((s) => s.species),
+        oppLead: r.oppLead.map(baseId),
+        oppName: `${SITE_NAME} · ${run.opp.title}`.slice(0, 60),
+        timeline: [...r.log.filter((e) => e.kind === "ko" || e.kind === "end").map((e) => e.text), t("turns", { n: r.snap.turn })].slice(0, 60),
         lesson: "",
         training: true,
-        review,
+        review: reviewBattle(r.lines, { brought: r.snap.sides[0].mons.length, hadMegaStone: run.p1.some((s) => !!ITEMS[s.item]?.mega) }),
       },
       ...cur,
     ]);
@@ -295,63 +408,73 @@ export function TeamBattle({ references }: { references: ArenaTeam[] }) {
     toast(t("savedResult"));
   };
 
-  if (phase !== "battle" || !snap) {
+  if (phase !== "battle" || !run || !connect) {
     return (
       <Setup
-        {...{ mode, setMode, mine, my, setMyId, oppId, setOppId, references: refsNamed, ready: teamsReady, loading: phase === "loading", failed }}
+        {...{ mode, setMode, mine, my, setMyId, oppId, setOppId, references: refsNamed, ready: teamsReady, loading: phase === "loading", failed, signedIn }}
         onStart={() => start()}
+        onRemove={removeTeam}
       />
     );
   }
 
-  const foe = sideView(snap, 1, over);
-  const me = sideView(snap, 0, over);
-  const ended = snap.ended && !playing;
-  return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
-      <div className="space-y-4">
-        <Field snap={snap} lang={lang} />
-        <SideRow side={foe} foe lang={lang} preview={!!request?.teamPreview} fx={fx} />
-        <MoveBanner fx={fx} lang={lang} />
-        <SideRow side={me} lang={lang} preview={!!request?.teamPreview} fx={fx} />
-        {ended ? (
-          <section className={cn("space-y-3 rounded-xl border p-5", snap.winner === "p1" ? "border-success/50 bg-success/10" : "border-border bg-card")}>
-            <p className="text-2xl font-bold">{snap.winner === "p1" ? t("won") : snap.winner === "p2" ? t("lost") : t("draw")}</p>
-            <p className="text-sm text-muted-foreground">{snap.winner === "p1" ? t("wonHint") : t("lostHint")}</p>
-            <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={saveResult} disabled={saved} className={cn(btn, "bg-brand text-on-brand hover:opacity-90")}>
-                <Save className="size-4" aria-hidden /> {saved ? t("saved") : t("saveResult")}
-              </button>
-              <button type="button" onClick={() => start(true)} className={cn(btn, "border border-border hover:bg-muted")}>
-                <RotateCcw className="size-4" aria-hidden /> {t("rematch")}
-              </button>
-              <button type="button" onClick={() => setPhase("setup")} className={cn(btn, "border border-border hover:bg-muted")}>
-                {t("changeTeams")}
-              </button>
-              {saved && <Link href="/pokemon-champions/joueur" className={cn(btn, "text-brand-text hover:underline")}>{t("seeResults")}</Link>}
-            </div>
-          </section>
-        ) : request && !playing ? (
-          <Actions key={`${snap.turn}-${request.teamPreview ? "p" : request.forceSwitch ? "s" : "m"}-${log.length}`} request={request} snap={snap} lang={lang} onChoose={(choice) => send({ t: "choose", choice })} />
-        ) : (
-          <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">
-            <span className="animate-pulse">{playing ? t("playing") : t("waiting")}</span>
-            {playing && (
-              <button type="button" onClick={() => (skip.current = true)} className={cn(btn, "border border-border px-3 py-1.5 hover:bg-muted")}>
-                <FastForward className="size-4" aria-hidden /> {t("skip")}
-              </button>
-            )}
-          </div>
-        )}
-        {opp && <p className="text-xs text-muted-foreground">{t("facing", { team: opp.title })}</p>}
-      </div>
-      <Log entries={log} />
+  const again = (
+    <div className="flex flex-wrap gap-2">
+      <button type="button" onClick={() => start(true)} className={cn(btn, "border border-border hover:bg-muted")}>
+        <RotateCcw className="size-4" aria-hidden /> {t("rematch")}
+      </button>
+      <button type="button" onClick={() => setPhase("setup")} className={cn(btn, "border border-border hover:bg-muted")}>
+        {t("changeTeams")}
+      </button>
     </div>
+  );
+  return (
+    <BattleStage
+      key={run.n}
+      connect={connect}
+      local
+      foeName={SITE_NAME}
+      meName={t("you")}
+      waitText={t("waiting")}
+      facing={t("facing", { team: run.opp.title })}
+      onFail={(m) => {
+        setFailed(m);
+        setPhase("setup");
+      }}
+      stopped={
+        <section className="space-y-3 rounded-xl border border-border bg-card p-5">
+          <p className="text-lg font-bold">{t("stoppedTitle")}</p>
+          <p className="text-sm text-muted-foreground">{t("stoppedHint")}</p>
+          {again}
+        </section>
+      }
+      end={(r) => (
+        <EndPanel snap={r.snap} winHint={t("wonHint")} lostHint={t("lostHint")}>
+          <button type="button" onClick={() => saveResult(r)} disabled={saved} className={cn(btn, "bg-brand text-on-brand hover:opacity-90")}>
+            <Save className="size-4" aria-hidden /> {saved ? t("saved") : t("saveResult")}
+          </button>
+          {again}
+          {saved && <Link href="/pokemon-champions/joueur" className={cn(btn, "text-brand-text hover:underline")}>{t("seeResults")}</Link>}
+        </EndPanel>
+      )}
+    />
+  );
+}
+
+/** Won, lost or draw, with what to do next. */
+export function EndPanel({ snap, winHint, lostHint, children }: { snap: Snapshot; winHint: string; lostHint: string; children: ReactNode }) {
+  const t = useTranslations("PokemonArena");
+  return (
+    <section className={cn("space-y-3 rounded-xl border p-5", snap.winner === "p1" ? "border-success/50 bg-success/10" : "border-border bg-card")}>
+      <p className="text-2xl font-bold">{snap.winner === "p1" ? t("won") : snap.winner === "p2" ? t("lost") : t("draw")}</p>
+      <p className="text-sm text-muted-foreground">{snap.winner === "p1" ? winHint : lostHint}</p>
+      <div className="flex flex-wrap gap-2">{children}</div>
+    </section>
   );
 }
 
 /** Méga forms back to the Pokémon brought ("charizardmegay" → "charizard"), as the player saved their team. */
-const baseId = (id: string) => {
+export const baseId = (id: string) => {
   const sp = speciesById(id);
   return sp?.mega ? (speciesById(sp.base.toLowerCase().replace(/[^a-z0-9]/g, ""))?.id ?? id) : id;
 };
@@ -368,9 +491,27 @@ function Setup(p: {
   ready: boolean;
   loading: boolean;
   failed: string;
+  signedIn: boolean;
   onStart: () => void;
+  onRemove: (id: string) => void;
 }) {
   const t = useTranslations("PokemonArena");
+  const router = useRouter();
+  const [inviting, setInviting] = useState(false);
+  const invite = async () => {
+    if (!p.my) return;
+    setInviting(true);
+    try {
+      const team = await complete(p.my.sets);
+      const res = await fetch("/api/pokemon/duel", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: p.mode, team, title: p.my.title }) });
+      const data = (await res.json()) as { id?: string };
+      if (!res.ok || !data.id) throw new Error();
+      router.push(`/pokemon-champions/combat/duel/${data.id}`);
+    } catch {
+      toast(t("duel.error"));
+      setInviting(false);
+    }
+  };
   return (
     <section className="space-y-6 rounded-xl border border-border bg-card p-5">
       <div className="flex flex-wrap items-center gap-3">
@@ -391,7 +532,7 @@ function Setup(p: {
             {t("noOwnTeam")} <Link href="/pokemon-champions/constructeur" className="font-medium text-brand-text hover:underline">{t("buildTeam")}</Link>
           </p>
         )}
-        <TeamPicker teams={p.mine} value={p.my?.id ?? ""} onChange={p.setMyId} />
+        <TeamPicker teams={p.mine} value={p.my?.id ?? ""} onChange={p.setMyId} onRemove={p.onRemove} />
       </div>
 
       <div className="space-y-2">
@@ -407,6 +548,20 @@ function Setup(p: {
         <p className="w-full max-w-2xl text-xs text-muted-foreground">{t("startHint")}</p>
       </div>
       {p.failed && <p className="text-sm text-danger">{p.failed}</p>}
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-info/40 bg-info/5 p-4">
+        <Users className="size-6 shrink-0 text-info" aria-hidden />
+        <div className="min-w-48 flex-1">
+          <p className="font-semibold">{t("duel.inviteTitle")}</p>
+          <p className="text-xs text-muted-foreground">{t("duel.inviteHint")}</p>
+        </div>
+        {p.signedIn ? (
+          <button type="button" onClick={invite} disabled={!p.my || inviting} className={cn(btn, "border border-info/60 hover:bg-info/10")}>
+            <LinkIcon className="size-4" aria-hidden /> {inviting ? t("loading") : t("duel.invite")}
+          </button>
+        ) : (
+          <Link href="/compte" className={cn(btn, "border border-info/60 hover:bg-info/10")}>{t("duel.signIn")}</Link>
+        )}
+      </div>
     </section>
   );
 }
@@ -415,14 +570,14 @@ const FIELD_KEYS: Record<string, "rain" | "sun" | "sand" | "snow"> = {
   raindance: "rain", sunnyday: "sun", sandstorm: "sand", snowscape: "snow", hail: "snow", primordialsea: "rain", desolateland: "sun",
 };
 
-function Field({ snap, lang }: { snap: Snapshot; lang: Lang }) {
+function Field({ snap, lang, foeName }: { snap: Snapshot; lang: Lang; foeName: string }) {
   const t = useTranslations("PokemonArena");
   const chips = [
     snap.weather && FIELD_KEYS[snap.weather] ? t(`log.weatherName.${FIELD_KEYS[snap.weather]}`) : "",
     snap.terrain ? moveName(snap.terrain, lang) : "",
     ...snap.pseudo.map((id) => moveName(id, lang)),
     ...snap.sides[0].conditions.map((id) => `${moveName(id, lang)} (${t("you")})`),
-    ...snap.sides[1].conditions.map((id) => `${moveName(id, lang)} (${SITE_NAME})`),
+    ...snap.sides[1].conditions.map((id) => `${moveName(id, lang)} (${foeName})`),
   ].filter(Boolean);
   return (
     <div className="flex flex-wrap items-center gap-2 text-sm">
@@ -522,28 +677,45 @@ function MonCard({ mon, foe, lang, fx, side }: { mon: MonView; foe?: boolean; la
   );
 }
 
-function SideRow({ side, foe, lang, preview, fx }: { side: Snapshot["sides"][number]; foe?: boolean; lang: Lang; preview: boolean; fx: Fx }) {
+/** One side: the Pokémon on the field as big cards, the ones waiting in reserve apart, small and dimmed. */
+function SideRow({ side, foe, foeName, lang, preview, fx }: { side: Snapshot["sides"][number]; foe?: boolean; foeName: string; lang: Lang; preview: boolean; fx: Fx }) {
   const t = useTranslations("PokemonArena");
   const active = side.mons.filter((m) => m.active >= 0).sort((a, b) => a.active - b.active);
   const bench = side.mons.filter((m) => m.active < 0);
   const id = foe ? "p2" : "p1";
+  const reserve = bench.length > 0 && (
+    <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-dashed border-border bg-muted/30 px-2 py-1.5">
+      <span className="mr-1 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">{preview ? t("team") : t("reserve")}</span>
+      {bench.map((m) => {
+        const sp = speciesById(m.species);
+        const hidden = foe && !preview && !m.seen;
+        if (hidden || !sp) {
+          return <span key={m.slot} title={t("unknown")} className="grid size-8 place-items-center rounded-full bg-muted text-xs font-bold text-muted-foreground">?</span>;
+        }
+        const share = m.maxhp ? m.hp / m.maxhp : 0;
+        return (
+          <span key={m.slot} title={speciesName(sp, lang)} className={cn("flex items-center gap-1.5 rounded-md bg-card/70 py-0.5 pr-2 pl-0.5 text-xs", m.fainted ? "opacity-30 grayscale" : "opacity-75")}>
+            <MonSprite species={sp} size={preview ? 44 : 28} />
+            <span className="hidden max-w-24 truncate sm:inline">{speciesName(sp, lang)}</span>
+            {!preview && !m.fainted && (
+              <span className="h-1 w-8 overflow-hidden rounded-full bg-muted" aria-hidden>
+                <span className={cn("block h-full", share > 0.5 ? "bg-success" : share > 0.2 ? "bg-warning" : "bg-danger")} style={{ width: `${share * 100}%` }} />
+              </span>
+            )}
+          </span>
+        );
+      })}
+    </div>
+  );
   return (
-    <section className="space-y-2" aria-label={foe ? SITE_NAME : t("you")}>
-      <div className="flex items-center justify-between gap-2">
-        <p className={cn("text-xs font-semibold tracking-wide uppercase", foe ? "text-danger" : "text-info")}>{foe ? SITE_NAME : t("you")}</p>
-        <span className="flex items-center gap-0.5">
-          {bench.map((m) => {
-            const sp = speciesById(m.species);
-            const hidden = foe && !preview && !m.seen;
-            return hidden || !sp ? (
-              <span key={m.slot} title={t("unknown")} className="grid size-8 place-items-center rounded-full bg-muted text-xs font-bold text-muted-foreground">?</span>
-            ) : (
-              <span key={m.slot} title={speciesName(sp, lang)} className={cn(m.fainted && "opacity-30 grayscale")}><MonSprite species={sp} size={preview ? 52 : 32} /></span>
-            );
-          })}
-        </span>
-      </div>
-      {active.length > 0 && <div className={cn("grid gap-2", active.length > 1 && "grid-cols-2")}>{active.map((m) => <MonCard key={m.name} mon={m} foe={foe} lang={lang} fx={fx} side={id} />)}</div>}
+    <section className="space-y-2" aria-label={foe ? foeName : t("you")}>
+      <p className={cn("text-xs font-semibold tracking-wide uppercase", foe ? "text-danger" : "text-info")}>
+        {foe ? foeName : t("you")}
+        {active.length > 0 && <span className="ml-2 font-normal text-muted-foreground normal-case">· {t("onField")}</span>}
+      </p>
+      {foe && reserve}
+      {active.length > 0 && <div className={cn("grid gap-2", active.length > 1 && "grid-cols-2")}>{active.map((m) => <MonCard key={m.name || m.slot} mon={m} foe={foe} lang={lang} fx={fx} side={id} />)}</div>}
+      {!foe && reserve}
     </section>
   );
 }

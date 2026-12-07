@@ -1,3 +1,4 @@
+import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
 import type { BadgeChange, BadgeSnapshot } from "@/core/gamification/store";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
@@ -50,7 +51,7 @@ export function aoe4Snapshot(input: {
   return s;
 }
 
-const NAMES: Record<string, string> = {
+const NAMES: Record<string, string> = lz(() => ({
   "style:boomer": "2 TC Boomer",
   "style:fast_castle": "Fast Castle Enjoyer",
   "style:rusher": "Rush Enjoyer",
@@ -59,23 +60,23 @@ const NAMES: Record<string, string> = {
   "rhythm:no_life": "No Life",
   "rhythm:casual": "Casual",
   "rhythm:daddy": "Daddy Player",
-  "rhythm:night_owl": "Couche-tard",
+  "rhythm:night_owl": tl("Couche-tard", "Night owl"),
   "rhythm:weekend_warrior": "Weekend Warrior",
-  "week:progress": "Progrès",
+  "week:progress": tl("Progrès", "Progress"),
   "meta:killer": "Metaslave Killer",
   "meta:slave": "Metaslave",
-  "meta:exotic": "Exotique",
+  "meta:exotic": tl("Exotique", "Exotic"),
   "meta:out_meta": "Out Meta",
-};
+}));
 
-const LADDER_NAMES: Record<string, string> = { rm_solo: "en classé solo", rm_team: "en classé équipe" };
-const HABIT_NAMES: Record<string, string> = {
-  "habit:production": "Production sans trous",
-  "habit:pace": "Villageois à l'heure",
-  "habit:safe": "Villageois protégés",
-  "habit:pressure": "Pression en début de partie",
-  "habit:start": "Départ rapide",
-};
+const LADDER_NAMES: Record<string, string> = lz(() => ({ rm_solo: tl("en classé solo", "in ranked solo"), rm_team: tl("en classé équipe", "in ranked team") }));
+const HABIT_NAMES: Record<string, string> = lz(() => ({
+  "habit:production": tl("Production sans trous", "Gapless production"),
+  "habit:pace": tl("Villageois à l'heure", "Villagers on time"),
+  "habit:safe": tl("Villageois protégés", "Villagers protected"),
+  "habit:pressure": tl("Pression en début de partie", "Early pressure"),
+  "habit:start": tl("Départ rapide", "Fast start"),
+}));
 
 /** Short name of a badge at a step: "Or en Dynastie Jin", "Cav Enjoyer Or", "Pilier du Platine". */
 export function changeLabel(c: Pick<BadgeChange, "badge" | "step">): string {
@@ -95,10 +96,10 @@ export function changeLabel(c: Pick<BadgeChange, "badge" | "step">): string {
     const [key, level] = c.step.split("-");
     return `${stepLabel(MASTERY_LADDER, key, Number(level) || 1)} en ${civLabel(c.badge.slice("mastery:".length))}`;
   }
-  if (c.badge === "style:one_trick") return `One Trick ${c.step === "on" ? "" : civLabel(c.step)}`.trim();
+  if (c.badge === "style:one_trick") return tl(`One Trick ${c.step === "on" ? "" : civLabel(c.step)}`, `One Trick ${c.step === "on" ? "" : civLabel(c.step)}`).trim();
   if (c.badge === "season:pillar") {
     const league = rankLevelLabel(c.step) ?? c.step;
-    return `Pilier ${/^[AEIOU]/.test(league) ? `de l'${league}` : `du ${league}`}`;
+    return tl(`Pilier ${/^[AEIOU]/.test(league) ? `de l'${league}` : `du ${league}`}`, `Pillar ${/^[AEIOU]/.test(league) ? `de l'${league}` : `du ${league}`}`);
   }
   return NAMES[c.badge] ?? c.badge;
 }

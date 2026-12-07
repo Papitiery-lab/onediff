@@ -64,27 +64,27 @@ export type ValueChange = {
 const WORSE_WHEN_HIGHER = /cooldown|cost|mana|energy|delay|casttime|windup|selfdamage/i;
 const BETTER_WHEN_HIGHER = /damage|ratio|heal|shield|bonus|duration|range|speed|armor|resist|health|hp|slow|stun|percent|amp|mod/i;
 
-const LABELS: Record<string, string> = {
-  Cooldown: "Délai de récupération",
-  Cost: "Coût",
-  Range: "Portée",
-  BaseDamage: "Dégâts de base",
-  Damage: "Dégâts",
-  APRatio: "Ratio de puissance",
-  ADRatio: "Ratio de dégâts d'attaque",
-  AttackDamageRatio: "Ratio de dégâts d'attaque",
-  BonusADRatio: "Ratio de dégâts d'attaque bonus",
-  BaseShield: "Bouclier de base",
-  ShieldAmount: "Bouclier",
-  BaseHeal: "Soin de base",
-  HealAmount: "Soin",
-  Duration: "Durée",
-  SlowAmount: "Ralentissement",
-  SlowDuration: "Durée du ralentissement",
-  StunDuration: "Durée de l'étourdissement",
-  MoveSpeed: "Vitesse de déplacement",
-  AttackSpeed: "Vitesse d'attaque",
-  ManaRefund: "Mana rendu",
+const LABELS: Record<string, [string, string]> = {
+  Cooldown: ["Délai de récupération", "Cooldown"],
+  Cost: ["Coût", "Cost"],
+  Range: ["Portée", "Range"],
+  BaseDamage: ["Dégâts de base", "Base damage"],
+  Damage: ["Dégâts", "Damage"],
+  APRatio: ["Ratio de puissance", "AP ratio"],
+  ADRatio: ["Ratio de dégâts d'attaque", "AD ratio"],
+  AttackDamageRatio: ["Ratio de dégâts d'attaque", "AD ratio"],
+  BonusADRatio: ["Ratio de dégâts d'attaque bonus", "Bonus AD ratio"],
+  BaseShield: ["Bouclier de base", "Base shield"],
+  ShieldAmount: ["Bouclier", "Shield"],
+  BaseHeal: ["Soin de base", "Base heal"],
+  HealAmount: ["Soin", "Heal"],
+  Duration: ["Durée", "Duration"],
+  SlowAmount: ["Ralentissement", "Slow"],
+  SlowDuration: ["Durée du ralentissement", "Slow duration"],
+  StunDuration: ["Durée de l'étourdissement", "Stun duration"],
+  MoveSpeed: ["Vitesse de déplacement", "Move speed"],
+  AttackSpeed: ["Vitesse d'attaque", "Attack speed"],
+  ManaRefund: ["Mana rendu", "Mana refunded"],
 };
 
 /** "TibbersAttackDamage" → "Tibbers attack damage": the game's own name when there is no French one. */
@@ -100,34 +100,37 @@ export function humanize(name: string): string {
 }
 
 // Most game names end with what the value is: "AuraDamage", "PassiveShield"…
-const SUFFIXES: [RegExp, string][] = [
-  [/APRatio$/i, "Ratio de puissance"],
-  [/(AD|AttackDamage)Ratio$/i, "Ratio de dégâts d'attaque"],
-  [/Damage$/, "Dégâts"],
-  [/Shield$/, "Bouclier"],
-  [/Heal(ing)?$/, "Soin"],
-  [/Duration$/, "Durée"],
-  [/Cooldown$/, "Délai"],
-  [/Ratio$/, "Ratio"],
+const SUFFIXES: [RegExp, [string, string]][] = [
+  [/APRatio$/i, ["Ratio de puissance", "AP ratio"]],
+  [/(AD|AttackDamage)Ratio$/i, ["Ratio de dégâts d'attaque", "AD ratio"]],
+  [/Damage$/, ["Dégâts", "Damage"]],
+  [/Shield$/, ["Bouclier", "Shield"]],
+  [/Heal(ing)?$/, ["Soin", "Heal"]],
+  [/Duration$/, ["Durée", "Duration"]],
+  [/Cooldown$/, ["Délai", "Delay"]],
+  [/Ratio$/, ["Ratio", "Ratio"]],
 ];
 
-export function labelFor(name: string): string {
-  if (name.startsWith("ratio:")) return `Ratio, ${labelFor(name.slice(6)).toLowerCase()}`;
-  if (LABELS[name]) return LABELS[name];
-  for (const [re, fr] of SUFFIXES) {
+export function labelFor(name: string, lang: "fr" | "en" = "fr"): string {
+  const i = lang === "en" ? 1 : 0;
+  if (name.startsWith("ratio:")) return `Ratio, ${labelFor(name.slice(6), lang).toLowerCase()}`;
+  if (LABELS[name]) return LABELS[name][i];
+  for (const [re, words] of SUFFIXES) {
     const m = name.match(re);
     if (!m) continue;
     const rest = name.slice(0, m.index);
-    return rest ? `${fr} (${humanize(rest).toLowerCase()})` : fr;
+    return rest ? `${words[i]} (${humanize(rest).toLowerCase()})` : words[i];
   }
   return humanize(name);
 }
 
-const num = (n: number) => n.toLocaleString("fr-FR", { maximumFractionDigits: 2 });
-const pct = (n: number) => `${num(round(n * 100))} %`;
+const numIn = (lang: "fr" | "en") => (n: number) => n.toLocaleString(lang === "en" ? "en-US" : "fr-FR", { maximumFractionDigits: 2 });
+const pctIn = (lang: "fr" | "en") => (n: number) => `${numIn(lang)(round(n * 100))}${lang === "en" ? "%" : " %"}`;
 
 /** Values by rank as a player reads them: "55/90/125/160/195", or one value when all ranks are equal. */
-export function formatRanks(values: number[], ranks: number, asPercent = false): string {
+export function formatRanks(values: number[], ranks: number, asPercent = false, lang: "fr" | "en" = "fr"): string {
+  const num = numIn(lang);
+  const pct = pctIn(lang);
   // Index 0 is the "rank 0" slot of the game files.
   const shown = values.slice(1, ranks + 1).map(asPercent ? pct : num);
   return new Set(shown).size === 1 ? shown[0] : shown.join("/");
@@ -143,7 +146,8 @@ function direction(name: string, before: number[], after: number[]): Direction {
 }
 
 /** Changes of one champion. `ranks(spellKey)` gives how many ranks a spell has (5, or 3 for an ultimate). */
-export function diffChampion(before: SpellValues, after: SpellValues, ranks: (spellKey: string) => number): ValueChange[] {
+export function diffChampion(before: SpellValues, after: SpellValues, ranks: (spellKey: string) => number, lang: "fr" | "en" = "fr"): ValueChange[] {
+  const pct = pctIn(lang);
   const out: ValueChange[] = [];
   const seen = new Set<string>();
   for (const [k, a] of Object.entries(after)) {
@@ -152,7 +156,7 @@ export function diffChampion(before: SpellValues, after: SpellValues, ranks: (sp
     const [spellKey, name] = k.split("|");
     const n = ranks(spellKey);
     const fmt = (v: number[]) =>
-      name.startsWith("ratio:") ? v.map(pct).join(" + ") : formatRanks(v, n, /ratio/i.test(name));
+      name.startsWith("ratio:") ? v.map(pct).join(" + ") : formatRanks(v, n, /ratio/i.test(name), lang);
     const beforeText = fmt(b);
     const afterText = fmt(a);
     if (beforeText === afterText) continue;
@@ -160,7 +164,7 @@ export function diffChampion(before: SpellValues, after: SpellValues, ranks: (sp
     const dedupe = `${name}|${beforeText}|${afterText}`;
     if (seen.has(dedupe)) continue;
     seen.add(dedupe);
-    out.push({ spellKey, name, label: labelFor(name), before: beforeText, after: afterText, effect: direction(name, b, a) });
+    out.push({ spellKey, name, label: labelFor(name, lang), before: beforeText, after: afterText, effect: direction(name, b, a) });
   }
   return out;
 }

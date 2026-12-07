@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { archetypeOf, keyMon } from "./teams";
+import { CURATED_TEAMS } from "./curated";
+import { championsDex, toSets } from "./engine";
 
 const s = (species: string, ability = "", moves: string[] = []) => ({ species, ability, moves });
 
@@ -17,5 +19,24 @@ describe("team names", () => {
   it("names the team after its Méga, else its strongest attacker", () => {
     expect(keyMon([s("incineroar"), s("charizardmegay"), s("garchomp")])).toBe("charizardmegay");
     expect(keyMon([s("pelipper"), s("garchomp")])).toBe("garchomp");
+  });
+
+  it("reads Perish Trap before the weather", () => {
+    expect(archetypeOf([s("gengarmega", "Shadow Tag", ["perishsong", "protect"]), s("politoed", "Drizzle", ["perishsong"])])).toBe("perishtrap");
+    expect(archetypeOf([s("politoed", "Drizzle", ["perishsong"])])).toBe("rain");
+  });
+  it("hand-written Trick Room and Perish Trap teams are legal and read as such", () => {
+    const dex = championsDex();
+    for (const team of CURATED_TEAMS) {
+      expect(archetypeOf(team.sets)).toBe(team.id);
+      const sets = toSets(team.sets);
+      expect(sets).toHaveLength(6);
+      for (const [i, set] of sets.entries()) {
+        expect(set.moves, team.sets[i].species).toHaveLength(4);
+        const pool = dex.species.getMovePool(dex.species.get(set.species).id);
+        for (const m of set.moves) expect(pool.has(dex.moves.get(m).id), `${set.species} ${m}`).toBe(true);
+        if (team.sets[i].item) expect(dex.items.get(team.sets[i].item).exists, team.sets[i].item).toBe(true);
+      }
+    }
   });
 });
