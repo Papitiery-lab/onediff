@@ -36,8 +36,9 @@ function Section({ title, hint, children }: { title: string; hint?: string; chil
   );
 }
 
-async function ChannelVideos({ searchParams }: { searchParams: Promise<{ langue?: string; civ?: string; tier?: string }> }) {
-  const { langue, civ: civParam, tier: tierParam } = await searchParams;
+async function ChannelVideos({ searchParams }: { searchParams: Promise<{ langue?: string; civ?: string; tier?: string; tri?: string }> }) {
+  const { langue, civ: civParam, tier: tierParam, tri } = await searchParams;
+  const order = tri === "ancien" ? "ancien" : "recent";
   const tier = tierParam === "1";
   const civ = civParam && CIV_IDS.includes(civParam) ? civParam : undefined;
   const only = isVideoLang(langue) ? langue : undefined;
@@ -52,12 +53,13 @@ async function ChannelVideos({ searchParams }: { searchParams: Promise<{ langue?
     if (l) q.set("langue", l);
     if (c) q.set("civ", c);
     if (tl) q.set("tier", "1");
+    if (order === "ancien") q.set("tri", "ancien");
     return q.size ? `/aoe4/videos?${q}` : "/aoe4/videos";
   };
   const meta = (v: Video) =>
     [v.channel, v.published && shortDate(v.published, lang), v.views != null && t("views", { n: compact(v.views, lang) })].filter(Boolean).join(" · ");
 
-  const recent = latest(videos, 12);
+  const recent = order === "ancien" ? [...latest(videos, 1000)].reverse().slice(0, 12) : latest(videos, 12);
   // The window ends at the newest upload, so the list follows the hourly feeds without reading the clock.
   const newest = latest(all, 1)[0]?.published;
   const popular = newest ? mostViewed(videos, 8, Date.parse(newest)) : [];
@@ -90,6 +92,31 @@ async function ChannelVideos({ searchParams }: { searchParams: Promise<{ langue?
         >
           {t("tierListOnly")}
         </Link>
+      </nav>
+
+      <nav aria-label={t("sort")} className="flex flex-wrap items-center gap-2 text-sm">
+        <span className="text-muted-foreground">{t("sort")}</span>
+        {(["recent", "ancien"] as const).map((o) => {
+          const q = new URLSearchParams();
+          if (only) q.set("langue", only);
+          if (civ) q.set("civ", civ);
+          if (tier) q.set("tier", "1");
+          if (o === "ancien") q.set("tri", "ancien");
+          return (
+            <Link
+              key={o}
+              href={q.size ? `/aoe4/videos?${q}` : "/aoe4/videos"}
+              scroll={false}
+              aria-current={o === order ? "page" : undefined}
+              className={cn(
+                "rounded-lg border px-3 py-1.5 transition-colors",
+                o === order ? "border-info bg-info-surface font-semibold text-info-text" : "border-border text-muted-foreground hover:border-info/60 hover:text-foreground",
+              )}
+            >
+              {t(o === "recent" ? "sortRecent" : "sortOldest")}
+            </Link>
+          );
+        })}
       </nav>
 
       <CivPicker
@@ -161,7 +188,7 @@ export default async function VideosPage({ searchParams }: PageProps<"/[locale]/
         </PageSources>
       </header>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
-        <ChannelVideos searchParams={searchParams as Promise<{ langue?: string; civ?: string; tier?: string }>} />
+        <ChannelVideos searchParams={searchParams as Promise<{ langue?: string; civ?: string; tier?: string; tri?: string }>} />
       </Suspense>
       <Suspense fallback={null}>
         <BuildVideos />

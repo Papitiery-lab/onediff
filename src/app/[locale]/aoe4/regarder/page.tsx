@@ -14,6 +14,7 @@ import { watchGames, type WatchGame } from "@/games/aoe4/watch/watch";
 import { twitchEnabled } from "@/games/aoe4/watch/twitch";
 import { shortDate, type Lang } from "@/i18n/format";
 import { cn } from "@/lib/utils";
+import { TwitchLogo, YouTubeLogo } from "@/components/common/platform-icons";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Aoe4Watch");
@@ -21,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const PATH = "/aoe4/regarder";
-type Search = { civ?: string; rang?: string };
+type Search = { civ?: string; rang?: string; tri?: string };
 
 function Row({ g, lang, t }: { g: WatchGame; lang: Lang; t: Awaited<ReturnType<typeof getTranslations<"Aoe4Watch">>> }) {
   const flag = (civ: string, i?: number) => (
@@ -38,8 +39,8 @@ function Row({ g, lang, t }: { g: WatchGame; lang: Lang; t: Awaited<ReturnType<t
               {g.result === "win" ? t("win") : t("loss")}
             </span>
           )}
-          <span className="font-semibold">{g.creator}</span>
-          {g.league && <RankBadge level={`${g.league}_1`} size={20} label={false} />}
+          <Link href={`/aoe4/joueurs/${g.profileId}`} className="font-semibold hover:text-info-text hover:underline">{g.creator}</Link>
+          {g.level && <RankBadge level={g.level} size={20} label={false} />}
           {g.rating != null && <span className="font-mono text-xs text-muted-foreground tabular-nums">{g.rating}</span>}
           <span className="text-xs text-muted-foreground">
             {modeLabel(g.kind, lang)} · {g.map} · {shortDate(g.startedAt, lang)}
@@ -50,24 +51,43 @@ function Row({ g, lang, t }: { g: WatchGame; lang: Lang; t: Awaited<ReturnType<t
           <span className="font-medium">{civLabel(g.civ, lang)}</span>
           <span className="text-xs text-muted-foreground">{t("vs")}</span>
           <span className="flex gap-1">{g.against.map(flag)}</span>
-          <span className="text-muted-foreground">{g.opponents.join(", ")}</span>
+          <span className="text-muted-foreground">
+            {g.opponents.map((name, i) => (
+              <span key={i}>
+                {i > 0 && ", "}
+                {g.opponentIds[i] > 0 ? (
+                  <Link href={`/aoe4/joueurs/${g.opponentIds[i]}`} className="hover:text-info-text hover:underline">{name}</Link>
+                ) : (
+                  name
+                )}
+              </span>
+            ))}
+          </span>
         </p>
       </div>
       <div className="flex flex-wrap gap-2">
         {g.replay ? (
-          <a href={g.replay.url} className={cn(btn, "bg-brand text-on-brand btn-press")}>
-            {g.replay.platform === "twitch" ? t("watchTwitch") : t("watchYoutube")}
+          <a
+            href={g.replay.url}
+            aria-label={g.replay.platform === "twitch" ? t("watchTwitch") : t("watchYoutube")}
+            title={g.replay.platform === "twitch" ? t("watchTwitch") : t("watchYoutube")}
+            className={cn(btn, "gap-2 border border-border bg-card hover:border-brand")}
+          >
+            {g.replay.platform === "twitch" ? <TwitchLogo className="size-5" /> : <YouTubeLogo className="size-5" />}
+            {t("replay")}
           </a>
         ) : (
           <>
             {g.channels.twitch && (
-              <a href={`https://www.twitch.tv/${g.channels.twitch}/videos`} className={cn(btn, "border border-border hover:border-brand")}>
-                {t("channelTwitch")}
+              <a href={`https://www.twitch.tv/${g.channels.twitch}/videos`} aria-label={t("channelTwitch")} title={t("channelTwitch")} className={cn(btn, "gap-2 border border-border hover:border-brand")}>
+                <TwitchLogo className="size-5" />
+                <span className="text-muted-foreground">{t("channel")}</span>
               </a>
             )}
             {g.channels.youtube && (
-              <a href={`https://www.youtube.com/${g.channels.youtube}/streams`} className={cn(btn, "border border-border hover:border-brand")}>
-                {t("channelYoutube")}
+              <a href={`https://www.youtube.com/${g.channels.youtube}/streams`} aria-label={t("channelYoutube")} title={t("channelYoutube")} className={cn(btn, "gap-2 border border-border hover:border-brand")}>
+                <YouTubeLogo className="size-5" />
+                <span className="text-muted-foreground">{t("channel")}</span>
               </a>
             )}
           </>
@@ -85,21 +105,38 @@ async function Games({ searchParams }: { searchParams: Promise<Search> }) {
   const [lang, t, all] = await Promise.all([getLocale() as Promise<Lang>, getTranslations("Aoe4Watch"), watchGames()]);
   const civ = CIV_IDS.includes(sp.civ ?? "") ? sp.civ : undefined;
   const league = (RANKS as readonly string[]).includes(sp.rang ?? "") ? sp.rang : undefined;
+  const oldest = sp.tri === "ancien";
   const games = all.filter((g) => (!civ || g.civ === civ) && (!league || g.league === league));
+  if (oldest) games.reverse();
+  const keep = { civ, rang: league, tri: oldest ? "ancien" : undefined };
   const civs = [...new Set(all.map((g) => g.civ))].sort((a, b) => civLabel(a, lang).localeCompare(civLabel(b, lang), lang));
   return (
     <div className="space-y-4">
       <CivPicker
         label={t("civ")}
-        all={{ label: t("allCivs"), href: withParams(PATH, { rang: league }, {}), active: !civ }}
-        choices={civs.map((c) => ({ key: c, slug: c, label: civLabel(c, lang), href: withParams(PATH, { rang: league }, { civ: c }), active: c === civ }))}
+        all={{ label: t("allCivs"), href: withParams(PATH, { rang: league, tri: keep.tri }, {}), active: !civ }}
+        choices={civs.map((c) => ({ key: c, slug: c, label: civLabel(c, lang), href: withParams(PATH, { rang: league, tri: keep.tri }, { civ: c }), active: c === civ }))}
       />
       <FilterLinks
         label={t("level")}
         current={league ?? "all"}
         items={[
-          { value: "all", label: t("allLevels"), href: withParams(PATH, { civ }, {}) },
-          ...RANKS.map((r) => ({ value: r, label: rankLevelLabel(`${r}_1`, lang)?.replace(/ I+$/, "") ?? r, href: withParams(PATH, { civ }, { rang: r }) })),
+          { value: "all", label: t("allLevels"), href: withParams(PATH, { civ, tri: keep.tri }, {}) },
+          ...RANKS.map((r) => ({
+            value: r,
+            label: rankLevelLabel(`${r}_1`, lang)?.replace(/ I+$/, "") ?? r,
+            icon: <RankBadge level={`${r}_1`} size={28} label={false} />,
+            iconOnly: true,
+            href: withParams(PATH, { civ, tri: keep.tri }, { rang: r }),
+          })),
+        ]}
+      />
+      <FilterLinks
+        label={t("sort")}
+        current={oldest ? "ancien" : "recent"}
+        items={[
+          { value: "recent", label: t("sortRecent"), href: withParams(PATH, { civ, rang: league }, {}) },
+          { value: "ancien", label: t("sortOldest"), href: withParams(PATH, { civ, rang: league }, { tri: "ancien" }) },
         ]}
       />
       {games.length === 0 ? (

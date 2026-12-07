@@ -75,6 +75,7 @@ export const sc2MatchKey = (m: { at: number | null; a: { name: string }; b: { na
 export async function ongoingTournaments(game: PredGame): Promise<string[]> {
   if (isPandaGame(game)) return pandaEnabled() ? [CALENDAR_ID] : [];
   if (game === "aoe4") {
+    // Running tournaments, then the ones about to start: every tournament found, not only the live ones.
     const d = await aoe4Tournaments();
     // Running tournaments first, then the ones coming up: their matches open as soon as the two sides are known.
     return [...(d?.ongoing ?? []).slice(0, 4), ...(d?.upcoming ?? []).slice(0, 4)].flatMap((x) => wikiPage(x.url) ?? []);

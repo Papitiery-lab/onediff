@@ -81,6 +81,13 @@ export const NOTES: ReleaseNote[] = [
           b("Classement et Elo actuels, en solo et en équipe, de chaque joueur : en haut de l'analyse, dans le tableau final et dans l'historique.", "Current rank and Elo, solo and team, for every player: at the top of the analysis, in the end table and in the history."),
           b("Tier list des pros basée sur le dernier grand tournoi, avec les cartes hybrides (eau et terre) mieux reconnues. Joueurs pros avec drapeaux et ligne entière cliquable.", "Pro tier list based on the latest big tournament, with hybrid maps (water and land) better recognized. Pro players with flags and a fully clickable row."),
           b("Les builds des meilleurs joueurs sont maintenant juste sous « Comparer à un build ».", "The top players' builds now sit right under “Compare to a build”."),
+          b("Regarder: logos YouTube et Twitch sur les boutons de replay, vérification que la partie tombe bien dans la vidéo, médailles de rang (avec la division réelle) à la place du texte, joueurs et adversaires cliquables, et tri par date.", "Watch: YouTube and Twitch logos on the replay buttons, a check that the game really falls inside the video, rank medals (with the real division) instead of text, clickable players and opponents, and a sort by date."),
+          b("Vidéos AoE IV: tri par date, plus récentes ou plus anciennes.", "AoE IV videos: sort by date, newest or oldest."),
+          b("Builds: filtre par auteur pour retrouver ceux de tes créateurs préférés.", "Builds: an author filter to find your favorite creators' builds."),
+          b("Cartes: toutes les cartes ont maintenant la même présentation, avec ou sans illustration.", "Maps: every map now has the same look, with or without an illustration."),
+          b("Pronostics AoE IV et SC2 sur tous les tournois trouvés, en cours ou sur le point de commencer.", "AoE IV and SC2 predictions on every tournament found, running or about to start."),
+          b("Menu de ton profil en haut à droite: la liste de tes comptes avec leur classement.", "Your profile menu at the top right: the list of your accounts with their rank."),
+          b("Joueurs pros: la ligne entière mène au profil du joueur.", "Pro players: the whole row opens the player's profile."),
         ],
       },
       {
