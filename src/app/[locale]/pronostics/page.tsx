@@ -91,17 +91,22 @@ async function Open({ now, games }: { now: number; games: PredGame[] }) {
     <section className="space-y-2">
       <h2 className="text-lg font-semibold">{t("toPredict")}</h2>
       {open.length === 0 ? (
-        <p className="text-sm text-muted-foreground">{t("noneOpen")}</p>
+        <p className="text-sm text-muted-foreground">{followed.length === 0 ? t("sourcesDown") : t("noneOpen")}</p>
       ) : (
-        <ul className="grid gap-2 sm:grid-cols-2">
+        <ul className="grid gap-3 sm:grid-cols-2">
           {open.slice(0, 12).map(({ game, id, name, m }) => (
-            <li key={`${game}:${id}:${m.key}`}>
-              <Link href={matchHref(game, id, m.key)} className="block rounded-lg border border-border p-3 text-sm hover:border-info">
-                <span className="block text-xs text-muted-foreground">{[GAME_NAME[game], name, matchDate(m.date)].filter(Boolean).join(" · ")}</span>
+            <li key={`${game}:${id}:${m.key}`} className="overflow-hidden rounded-xl border border-border bg-card">
+              <Link href={matchHref(game, id, m.key)} className="block p-3 text-sm hover:bg-muted/50">
+                <span className="mb-1 flex items-center gap-2 text-xs text-muted-foreground">
+                  <GameTile game={game} className="size-5 shrink-0 rounded-md" />
+                  <span className="truncate">{[GAME_NAME[game], name, matchDate(m.date)].filter(Boolean).join(" · ")}</span>
+                </span>
                 <span className="font-medium">
                   {m.opponents[0]} <span className="text-muted-foreground">vs</span> {m.opponents[1]}
                 </span>
               </Link>
+              {/* Vote and bet right here: no need to open the match first. */}
+              <VoteSlot game={game} tournament={id} match={m} now={now} />
             </li>
           ))}
         </ul>

@@ -40,14 +40,18 @@ const https = (u?: string | null) => (u ? (u.startsWith("http://") ? `https://${
 const day = (iso?: string | null) => (iso ? iso.slice(0, 10) : "");
 const shift = (offset: number) => new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
 
-async function get<T>(path: string, query: Record<string, string>): Promise<T[]> {
-  const url = new URL(`https://api.pandascore.co/lol/${path}`);
+/**
+ * `tournaments/{id}` has no LoL-only form: the lists (running, upcoming, past) live under /lol/, a single tournament
+ * and its matches under the generic /tournaments/ (a /lol/tournaments/{id} call answers 404, which broke LoL votes).
+ */
+async function get<T>(path: string, query: Record<string, string>, generic = false): Promise<T[]> {
+  const url = new URL(`https://api.pandascore.co/${generic ? "" : "lol/"}${path}`);
   for (const [k, v] of Object.entries(query)) url.searchParams.set(k, v);
   const res = await fetch(url, {
     headers: { Authorization: `Bearer ${process.env.PANDASCORE_TOKEN}`, Accept: "application/json" },
     signal: AbortSignal.timeout(8000),
   });
-  if (!res.ok) throw new Error(`PandaScore lol/${path} ${res.status}`);
+  if (!res.ok) throw new Error(`PandaScore ${generic ? "" : "lol/"}${path} ${res.status}`);
   const j: unknown = await res.json();
   return Array.isArray(j) ? (j as T[]) : [j as T];
 }
@@ -164,8 +168,8 @@ export async function pandaTournament(id: string) {
   if (!pandaEnabled()) return null;
   try {
     const [[raw], rows] = await Promise.all([
-      get<RawTournament>(`tournaments/${id}`, {}),
-      get<RawMatch>(`tournaments/${id}/matches`, { "page[size]": "100", sort: "scheduled_at" }),
+      get<RawTournament>(`tournaments/${id}`, {}, true),
+      get<RawMatch>(`tournaments/${id}/matches`, { "page[size]": "100", sort: "scheduled_at" }, true),
     ]);
     const p = parsePandaTournament(raw);
     if (!p) {
