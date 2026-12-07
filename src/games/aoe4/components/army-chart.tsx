@@ -30,8 +30,8 @@ export function ArmyChart({
   ages,
   villagerDeaths,
   names,
-  label = "Unités militaires en vie",
-  note = "Traits pointillés : tes passages d'âge. Sous l'axe : villageois perdus.",
+  label: labelIn,
+  note: noteIn,
 }: {
   points: ArmyPoint[];
   ages: AgeMark[];
@@ -42,6 +42,8 @@ export function ArmyChart({
   note?: string;
 }) {
   const lang = useLocale() as Lang;
+  const label = labelIn ?? (lang === "en" ? "Military units alive" : "Unités militaires en vie");
+  const note = noteIn ?? (lang === "en" ? "Dashed lines: your age-ups. Below the axis: villagers lost." : "Traits pointillés : tes passages d'âge. Sous l'axe : villageois perdus.");
   const [hover, setHover] = useState<number | null>(null);
   if (points.length < 2) return null;
   const end = points.at(-1)!.at;

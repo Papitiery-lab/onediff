@@ -109,7 +109,7 @@ export function TechTreeView({ tree }: { tree: TechTree }) {
   const delay = () => Math.min(400, n++ * 4);
 
   const columns = [
-    { key: "build", head: null as TreeItem | null, title: "À construire", byAge: tree.buildings, landmark: false },
+    { key: "build", head: null as TreeItem | null, title: lang === "en" ? "To build" : "À construire", byAge: tree.buildings, landmark: false },
     ...tree.columns.map((c) => ({ key: c.building.id, head: c.building, title: c.building.name, byAge: c.byAge, landmark: c.landmark })),
   ];
 

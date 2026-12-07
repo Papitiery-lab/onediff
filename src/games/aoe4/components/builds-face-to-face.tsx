@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { pick } from "@/i18n/format";
 
 /** img: picture URL from data.aoe4world, when one is known. */
 /** count: units of that kind made together (the side-by-side view groups them). */
@@ -9,21 +10,22 @@ export type FaceStep = { at: number; type: string; label: string; img?: string; 
 export type FacePlayer = { name: string; civ: string; team: number; steps: FaceStep[]; ages: { feudal: number | null; castle: number | null } };
 
 const FILTERS = [
-  { id: "all", label: "Tout", test: () => true },
-  { id: "Unit", label: "Unités", test: (s: FaceStep) => s.type === "Unit" },
-  { id: "Building", label: "Bâtiments", test: (s: FaceStep) => s.type === "Building" },
-  { id: "Upgrade", label: "Améliorations", test: (s: FaceStep) => s.type === "Upgrade" },
-  { id: "Age", label: "Âges", test: (s: FaceStep) => s.type === "Age" },
+  { id: "all", fr: "Tout", en: "All", test: () => true },
+  { id: "Unit", fr: "Unités", en: "Units", test: (s: FaceStep) => s.type === "Unit" },
+  { id: "Building", fr: "Bâtiments", en: "Buildings", test: (s: FaceStep) => s.type === "Building" },
+  { id: "Upgrade", fr: "Améliorations", en: "Upgrades", test: (s: FaceStep) => s.type === "Upgrade" },
+  { id: "Age", fr: "Âges", en: "Ages", test: (s: FaceStep) => s.type === "Age" },
 ] as const;
 
 const BUCKET = 30;
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
 
-const ROMAN: Record<string, string> = { "Âge féodal": "II", "Âge des châteaux": "III", "Âge impérial": "IV" };
-const KIND: Record<string, string> = { Unit: "Unité", Building: "Bâtiment", Upgrade: "Technologie", Age: "Âge" };
+const ROMAN: Record<string, string> = { "Âge féodal": "II", "Âge des châteaux": "III", "Âge impérial": "IV", "Feudal Age": "II", "Castle Age": "III", "Imperial Age": "IV" };
+const KIND = (lang: string): Record<string, string> => ({ Unit: pick(lang, "Unité", "Unit"), Building: pick(lang, "Bâtiment", "Building"), Upgrade: pick(lang, "Technologie", "Technology"), Age: pick(lang, "Âge", "Age") });
 
 /** One step as a picture; the name and time show on hover and for screen readers. */
 export function StepTile({ step }: { step: FaceStep }) {
+  const lang = useLocale();
   if (step.count && step.count > 1)
     return (
       <span className="relative inline-flex">
@@ -33,11 +35,11 @@ export function StepTile({ step }: { step: FaceStep }) {
         </span>
       </span>
     );
-  const title = `${step.label} · ${KIND[step.type] ?? step.type} · ${clock(step.at)}`;
+  const title = `${step.label} · ${KIND(lang)[step.type] ?? step.type} · ${clock(step.at)}`;
   if (step.type === "Age")
     return (
       <span title={title} className="rounded-lg inline-flex h-9 items-center gap-1 border border-brand bg-brand px-2 font-pixel text-xs text-on-brand">
-        {ROMAN[step.label] ?? "Âge"} <span className="sr-only">{title}</span>
+        {ROMAN[step.label] ?? pick(lang, "Âge", "Age")} <span className="sr-only">{title}</span>
       </span>
     );
   // Game icons are drawn for a dark backdrop; the border tells the kind apart.
@@ -55,6 +57,7 @@ export function StepTile({ step }: { step: FaceStep }) {
 /** Every player's build side by side, by 30-second slices, with filters and jumps to key moments. */
 export function BuildsFaceToFace({ players }: { players: FacePlayer[] }) {
   const tx = useTranslations("Aoe4BuildsFace");
+  const lang = useLocale();
   const [filter, setFilter] = useState<(typeof FILTERS)[number]["id"]>("all");
   const box = useRef<HTMLDivElement>(null);
   const test = FILTERS.find((f) => f.id === filter)!.test;
@@ -69,8 +72,8 @@ export function BuildsFaceToFace({ players }: { players: FacePlayer[] }) {
     return ts.length ? Math.min(...ts) : null;
   };
   const jumps = [
-    { label: "Féodal", at: firstOf("feudal") },
-    { label: "Château", at: firstOf("castle") },
+    { label: pick(lang, "Féodal", "Feudal"), at: firstOf("feudal") },
+    { label: pick(lang, "Château", "Castle"), at: firstOf("castle") },
     { label: "5:00", at: 300 },
     { label: "10:00", at: 600 },
   ].filter((j): j is { label: string; at: number } => j.at !== null);
@@ -89,7 +92,7 @@ export function BuildsFaceToFace({ players }: { players: FacePlayer[] }) {
       <div className="flex flex-wrap items-center gap-2">
         {FILTERS.map((f) => (
           <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)} className={chip(filter === f.id)}>
-            {f.label}
+            {pick(lang, f.fr, f.en)}
           </button>
         ))}
         <span className="ml-auto flex flex-wrap items-center gap-2 text-sm">

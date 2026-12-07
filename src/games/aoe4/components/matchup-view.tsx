@@ -1,7 +1,8 @@
 import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react";
 import type { Fight, MatchupReport, Reading } from "@/games/aoe4/analysis/matchup";
 import { ArmyChart } from "./army-chart";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { pick } from "@/i18n/format";
 
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
 
@@ -12,9 +13,9 @@ const TONE: Record<Reading["tone"], { icon: typeof Info; color: string; ring: st
   info: { icon: Info, color: "text-muted-foreground", ring: "border-border" },
 };
 
-const FIGHT: Record<Fight["kind"], string> = { raided: "Raid subi", raiding: "Raid mené", battle: "Combat" };
-const losses = (x: Fight["mine"]) =>
-  [x.villagers && `${x.villagers} vill.`, x.units && `${x.units} unités`, x.buildings && `${x.buildings} bât.`].filter(Boolean).join(", ") || "rien";
+const FIGHT = (lang: string): Record<Fight["kind"], string> => ({ raided: pick(lang, "Raid subi", "Raid suffered"), raiding: pick(lang, "Raid mené", "Raid led"), battle: pick(lang, "Combat", "Battle") });
+const losses = (x: Fight["mine"], lang: string) =>
+  [x.villagers && `${x.villagers} ${pick(lang, "vill.", "vill.")}`, x.units && `${x.units} ${pick(lang, "unités", "units")}`, x.buildings && `${x.buildings} ${pick(lang, "bât.", "bldg.")}`].filter(Boolean).join(", ") || pick(lang, "rien", "none");
 
 /** Readings, one card each, coloured by how good the choice was. */
 export function ReadingList({ readings }: { readings: Reading[] }) {
@@ -40,11 +41,12 @@ export function ReadingList({ readings }: { readings: Reading[] }) {
 /** Your opening against theirs, the reading of the match-up, armies over time and every fight. */
 export function MatchupView({ report, solo }: { report: MatchupReport; solo: boolean }) {
   const tx = useTranslations("Aoe4MatchupView");
+  const lang = useLocale();
   const f = report.me.facts;
   const ages = [
-    f.feudalAt !== null && { at: f.feudalAt, label: "Féodal" },
-    f.castleAt !== null && { at: f.castleAt, label: "Château" },
-    f.imperialAt !== null && { at: f.imperialAt, label: "Impérial" },
+    f.feudalAt !== null && { at: f.feudalAt, label: pick(lang, "Féodal", "Feudal") },
+    f.castleAt !== null && { at: f.castleAt, label: pick(lang, "Château", "Castle") },
+    f.imperialAt !== null && { at: f.imperialAt, label: pick(lang, "Impérial", "Imperial") },
   ].filter((a): a is { at: number; label: string } => Boolean(a));
 
   return (
@@ -79,7 +81,7 @@ export function MatchupView({ report, solo }: { report: MatchupReport; solo: boo
           points={report.armies}
           ages={ages}
           villagerDeaths={report.villagerDeaths}
-          names={{ mine: solo ? "Toi" : "Ton équipe", theirs: "En face" }}
+          names={{ mine: solo ? pick(lang, "Toi", "You") : pick(lang, "Ton équipe", "Your team"), theirs: pick(lang, "En face", "Opponents") }}
         />
       </div>
 
@@ -99,16 +101,16 @@ export function MatchupView({ report, solo }: { report: MatchupReport; solo: boo
               {report.fights.map((x) => (
                 <tr key={x.from} className="border-t border-border/60">
                   <td className="px-3 py-2 tabular-nums">
-                    {clock(x.from)} à {clock(x.to)}
+                    {clock(x.from)} {pick(lang, "à", "to")} {clock(x.to)}
                   </td>
                   <td className={`px-3 py-2 ${x.kind === "raided" ? "text-danger" : x.kind === "raiding" ? "text-success" : ""}`}>
-                    {FIGHT[x.kind]}
+                    {FIGHT(lang)[x.kind]}
                   </td>
                   <td className="px-3 py-2 tabular-nums">
                     {x.armies.mine} {tx("vs")}{" "}{x.armies.theirs}
                   </td>
-                  <td className="px-3 py-2">{losses(x.mine)}</td>
-                  <td className="px-3 py-2">{losses(x.theirs)}</td>
+                  <td className="px-3 py-2">{losses(x.mine, lang)}</td>
+                  <td className="px-3 py-2">{losses(x.theirs, lang)}</td>
                 </tr>
               ))}
             </tbody>

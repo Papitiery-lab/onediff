@@ -1,3 +1,4 @@
+import { pick } from "@/i18n/format";
 import { setAnalysisLang } from "@/i18n/analysis-lang";
 import { io } from "next/cache";
 import { loadStartTimes } from "@/games/aoe4/gamification/load";
@@ -19,7 +20,7 @@ export async function RhythmBadges({ profileIds }: { profileIds: number[] }) {
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
-        {earned > 0 ? `${earned} badge${earned > 1 ? "s" : ""} de rythme en ce moment. ` : ""}
+        {earned > 0 ? pick(locale, `${earned} badge${earned > 1 ? "s" : ""} de rythme en ce moment. `, `${earned} rhythm badge${earned > 1 ? "s" : ""} right now. `) : ""}
         {t("theyFollowWhenAndHow")}</p>
       <BadgeGrid badges={badges} />
     </div>
