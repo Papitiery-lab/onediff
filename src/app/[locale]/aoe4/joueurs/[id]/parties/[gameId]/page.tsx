@@ -29,6 +29,8 @@ import { ProReference, RankBenchmark, type RankBenchmarkData } from "@/games/aoe
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { civLabel, formatTime, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { CivSlugFlag } from "@/games/aoe4/components/civ-flag";
+import { LadderLine } from "@/games/aoe4/components/ladder-line";
+import { playerLadders } from "@/games/aoe4/ladder";
 import { analyzeGame, type Finding } from "@/games/aoe4/analysis/aoe4";
 import { analyzeWholeGame, buildSteps, playedBuild } from "@/games/aoe4/analysis/game";
 import { ageRace, detectOpening, missingVillagers, playerTitles, scoreLeaders, teamDuel } from "@/games/aoe4/analysis/insights";
@@ -232,6 +234,7 @@ async function Analysis({
     timeline: villagerTimeline(r.player, summary.duration),
   }));
   const ratings = oneDiffRatings(summary, phases);
+  const ladders = await playerLadders(summary.players.map((x) => Number(x.profileId)));
   const matchup = matchupReport(summary, id);
   const economy = economyReport(summary, id, matchup?.fights ?? [], units ? unitCosts(units) : undefined);
   const myAges = [
@@ -356,6 +359,7 @@ async function Analysis({
                           <CivSlugFlag civ={p.civilization} lang={lang} className="mr-1.5 align-middle" />
                           <span className={p.result === "win" ? "text-success" : "text-danger"}>{p.result === "win" ? t("board.win") : t("board.loss")}</span>
                         </span>
+                        <LadderLine ladder={ladders.get(r.profileId)} solo={t("ladderSolo")} team={t("ladderTeam")} className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px]" />
                       </span>
                     </Link>
                   );
@@ -393,7 +397,7 @@ async function Analysis({
       </section>
       <section className="space-y-3">
         <H2 id="tableau">{t("board.title")}</H2>
-        <ScoreboardView rows={scoreboard(summary)} statuses={endStatuses(summary)} viewer={id} />
+        <ScoreboardView rows={scoreboard(summary)} statuses={endStatuses(summary)} viewer={id} ladders={ladders} />
       </section>
 
       {check && <PlanCheckView check={check} solo={solo} lang={lang} />}
@@ -491,13 +495,6 @@ async function Analysis({
             <FindingList title={t("improve")} items={findings.filter((f) => f.kind === "weakness")} />
           </div>
           <ProInsights tips={proInsightsFor({ civ: player.civilization, opponents: opponentCivs, map: summary.mapName, focus: weakFocus }, lang, 4)} lang={lang} focused={weakFocus.length > 0} />
-          <ProBenchmarksView
-            mine={playerMarks(player, summary.duration)}
-            civ={player.civilization}
-            opponent={summary.players.length === 2 ? (summary.players.find((p) => Number(p.team) !== myTeam)?.civilization ?? null) : null}
-            won={player.result === "win"}
-            lang={lang}
-          />
           {bench && <RankBenchmark data={bench} lang={lang} />}
           <div id="build-ref" className="scroll-mt-32">
             <BuildComparisonSection
@@ -511,6 +508,13 @@ async function Analysis({
               hrefFor={(pid, b) => `${href("builds", `&joueur=${pid}${b ? `&build=${encodeURIComponent(b)}` : ""}`)}#build-ref`}
             />
           </div>
+          <ProBenchmarksView
+            mine={playerMarks(player, summary.duration)}
+            civ={player.civilization}
+            opponent={summary.players.length === 2 ? (summary.players.find((p) => Number(p.team) !== myTeam)?.civilization ?? null) : null}
+            won={player.result === "win"}
+            lang={lang}
+          />
           <Suspense fallback={null}>
             <ProReferenceSection viewerId={id} player={player} duration={summary.duration} opponentCivs={opponentCivs} lang={lang} />
           </Suspense>

@@ -5,8 +5,29 @@ import type { TournamentPage } from "./liquipedia/tournament";
 import { MAPS, type MapKind } from "@/games/aoe4/maps/maps";
 import { mapKey, proMeta, type ProMeta } from "./pro-meta";
 
-/** How many recent S- and A-tier tournaments feed the pro tier list. */
-export const PRO_TOURNAMENTS = 3;
+/** Tournament maps the sheets in maps.ts do not cover yet (keys as mapKey spells them). */
+const EXTRA_KINDS: Record<string, MapKind> = {
+  boulderbay: "hybrid", fourlakes: "hybrid", lakeside: "hybrid", rockyriver: "hybrid", wetlands: "hybrid", mediterranean: "hybrid",
+  forestponds: "hybrid", bayofbiscay: "hybrid", shore: "hybrid",
+  migration: "water", islands: "water", volcanicisland: "water", landnomad: "water",
+  blackforest: "land", hideout: "land", mongolianheights: "land", ancientspires: "land", forts: "land", fortress: "land",
+  highview: "land", nagari: "land", prairie: "land", hedgemaze: "land", wasteland: "land", oasis: "land", arabia: "land",
+};
+
+/** Map name, tolerant to "The", brackets and spelling: its kind from the sheets, the extra list, then the words in its name. */
+export function mapKindOf(name: string | null): MapKind {
+  const clean = (name ?? "").replace(/\(.*?\)/g, "").replace(/^the\s+/i, "");
+  const key = mapKey(clean);
+  const sheet = MAPS.find((m) => mapKey(m.name) === key);
+  if (sheet) return sheet.kind;
+  if (EXTRA_KINDS[key]) return EXTRA_KINDS[key];
+  if (/archipelago|island|migration|sea|ocean/i.test(clean)) return "water";
+  if (/river|lake|bay|canal|baltic|shore|coast|continental|water|pond|bridge|ford|delta/i.test(clean)) return "hybrid";
+  return "land";
+}
+
+/** How many recent S- or A-tier tournaments feed (Martin, 07/12: only the latest, the closest to the last patch) the pro tier list. */
+export const PRO_TOURNAMENTS = 1;
 
 export type ProMetaData = ProMeta & {
   /** The same list for the games played on land, hybrid and water maps (games only, no drafts). */
@@ -43,7 +64,7 @@ export async function proMetaData(): Promise<ProMetaData | null> {
   const ids = pages.flatMap((p) => p.stages.flatMap((s) => s.groups.flatMap((g) => g.matches.filter((m) => m.winner).flatMap((m) => m.civDrafts))));
   const { drafts } = await civDrafts(ids, 400);
   const byKind = Object.fromEntries(
-    (["land", "hybrid", "water"] as const).map((k) => [k, proMeta(pages, drafts, new Set(MAPS.filter((m) => m.kind === k).map((m) => mapKey(m.name))))]),
+    (["land", "hybrid", "water"] as const).map((k) => [k, proMeta(pages, drafts, (name) => mapKindOf(name) === k)]),
   ) as Record<MapKind, ProMeta>;
   return { ...proMeta(pages, drafts), byKind, tournaments: pages.map((p) => ({ page: p.page, name: p.name, tier: p.tier, end: p.end })) };
 }

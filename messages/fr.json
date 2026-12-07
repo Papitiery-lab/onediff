@@ -611,8 +611,8 @@
     "maps": "Cartes",
     "titles": "Titres",
     "avgPlace": "Place moyenne dans l’équipe : {place} sur {size}",
-    "sources": "Statistiques : les {count} dernières parties {filter} sur aoe4world (au plus {max} par compte).",
-    "sourcesSeason": "Statistiques : les {count} dernières parties {filter} de la saison {season} sur aoe4world (au plus {max} par compte).",
+    "sources": "Statistiques : les {count} parties {filter} sur aoe4world, toutes saisons confondues (jusqu'à {max} par compte).",
+    "sourcesSeason": "Statistiques : les {count} parties {filter} de la saison {season} sur aoe4world.",
     "loading": "Calcul des statistiques…",
     "winsCount": "{count, plural, one {# victoire} other {# victoires}}",
     "matchups": "Matchups",
@@ -1162,7 +1162,9 @@
     "pov": {
       "of": "Vue de {name}",
       "back": "Revenir à la vue de {name}"
-    }
+    },
+    "ladderSolo": "Solo",
+    "ladderTeam": "Équipe"
   },
   "HeaderSearch": {
     "aoe4Label": "Chercher un joueur, une civ, une unité, un bâtiment ou une techno",
@@ -1864,7 +1866,9 @@
       "army": "Valeur d'armée"
     },
     "apmTitle": "Actions par minute",
-    "apmNote": "Moyenne de la partie."
+    "apmNote": "Moyenne de la partie.",
+    "ladderSolo": "Solo",
+    "ladderTeam": "Équipe"
   },
   "LolTierList": {
     "title": "Tier list",

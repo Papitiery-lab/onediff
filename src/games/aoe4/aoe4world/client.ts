@@ -107,6 +107,30 @@ export async function getPlayerGames(
   return getJson(`/api/v0/players/${profileId}/games?${q}`);
 }
 
+/** One page of 50 games, kept for hours: reading a whole history is many requests, so each is cached long. */
+async function getGamesPageLong(profileId: number, page: number, leaderboard?: string): Promise<GamesPage> {
+  "use cache: remote";
+  cacheLife("hours");
+  const q = new URLSearchParams({ limit: "50", page: String(page) });
+  const lb = gamesLeaderboard(leaderboard);
+  if (lb) q.set("leaderboard", lb);
+  return getJson(`/api/v0/players/${profileId}/games?${q}`);
+}
+
+/** Every game of a player in one ladder, all seasons (up to maxPages of 50), three requests at a time. */
+export async function getAllPlayerGames(profileId: number, leaderboard?: string, maxPages = 24): Promise<Game[]> {
+  const first = await getGamesPageLong(profileId, 1, leaderboard).catch(() => ({ games: [] as Game[], total_count: 0 }));
+  const pages = Math.min(maxPages, Math.ceil((first.total_count ?? first.games.length) / 50));
+  const games = [...first.games];
+  for (let from = 2; from <= pages; from += 3) {
+    const batch = await Promise.all(
+      [from, from + 1, from + 2].filter((n) => n <= pages).map((n) => getGamesPageLong(profileId, n, leaderboard).catch(() => ({ games: [] as Game[] }))),
+    );
+    for (const b of batch) games.push(...b.games);
+  }
+  return games;
+}
+
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**

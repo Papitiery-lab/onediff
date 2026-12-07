@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import { Card, CardContent } from "@/components/ui/card";
+import { CountryFlag } from "@/components/common/country-flag";
 import { PageSources } from "@/components/common/page-sources";
 import { playerHref } from "@/esport/components/format";
 import { proLeaderboard } from "@/esport/pros";
@@ -13,10 +14,6 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("ProTier");
   return { title: t("playersMeta") };
 }
-
-/** "fr" → 🇫🇷 (regional indicator letters). */
-const flag = (cc: string | null) =>
-  cc && /^[a-z]{2}$/i.test(cc) ? String.fromCodePoint(...[...cc.toUpperCase()].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65)) : "";
 
 async function Ranking({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const sp = await searchParams;
@@ -44,12 +41,12 @@ async function Ranking({ searchParams }: { searchParams: Promise<{ page?: string
             </thead>
             <tbody className="divide-y divide-border">
               {data.rows.map((r) => (
-                <tr key={`${r.rank}-${r.name}`} className={cn(!r.active && "text-muted-foreground")}>
+                <tr key={`${r.rank}-${r.name}`} className={cn("relative transition-colors hover:bg-info/10", !r.active && "text-muted-foreground")}>
                   <td className="py-2 font-pixel text-xs tabular-nums">{r.rank}</td>
                   <td className="py-2">
                     <span className="flex min-w-0 items-center gap-2">
-                      <span aria-hidden>{flag(r.country)}</span>
-                      <Link href={playerHref(r.liquipediaName ?? r.name)} className="truncate font-medium hover:text-brand-text hover:underline">
+                      <CountryFlag code={r.country} />
+                      <Link href={playerHref(r.liquipediaName ?? r.name)} className="truncate font-medium after:absolute after:inset-0 after:content-[''] hover:text-brand-text hover:underline">
                         {r.liquipediaName ?? r.name}
                       </Link>
                       {!r.active && <span className="text-xs">({t("inactive")})</span>}
@@ -60,7 +57,7 @@ async function Ranking({ searchParams }: { searchParams: Promise<{ page?: string
                   <td className="py-2 text-right tabular-nums">{r.winRate === null ? "–" : pct(r.winRate, lang)}</td>
                   <td className="py-2 text-right">
                     {r.profileId && (
-                      <Link href={`/aoe4/joueurs/${r.profileId}`} className="text-xs text-brand-text hover:underline">
+                      <Link href={`/aoe4/joueurs/${r.profileId}`} className="relative z-10 text-xs text-brand-text hover:underline">
                         {t("ladderGames")} →
                       </Link>
                     )}

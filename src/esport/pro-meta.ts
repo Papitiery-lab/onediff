@@ -38,7 +38,7 @@ export const mapKey = (name: string | null) => (name ?? "").toLowerCase().replac
  * `maps` keeps only the games played on those maps (land, hybrid or water maps). Drafts do not say which map
  * they were for, so with `maps` the list rests on games alone.
  */
-export function proMeta(tournaments: TournamentPage[], drafts: Draft[], maps?: Set<string>): ProMeta {
+export function proMeta(tournaments: TournamentPage[], drafts: Draft[], maps?: (name: string | null) => boolean): ProMeta {
   if (maps) drafts = [];
   const rows = new Map<string, { played: number; wins: number; banned: number; picked: number }>();
   const row = (civ: string) => {
@@ -53,7 +53,7 @@ export function proMeta(tournaments: TournamentPage[], drafts: Draft[], maps?: S
         for (const m of g.matches)
           for (const game of m.games) {
             if (!game.winner) continue;
-            if (maps && !maps.has(mapKey(game.map))) continue;
+            if (maps && !maps(game.map)) continue;
             games++;
             game.civs.forEach((code, i) => {
               const civ = code ? LP_CIVS[code] : undefined;
