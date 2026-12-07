@@ -39,6 +39,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
 
 const allMatches = (t: TournamentPage) => t.stages.flatMap((s) => s.groups.flatMap((g) => g.matches));
 
+/** The most recent played matches, newest first (Martin, 07/12: the latest result at the very top). */
+const lastPlayed = (t: TournamentPage, n: number) =>
+  allMatches(t)
+    .filter((m) => m.winner && m.opponents[0] && m.opponents[1])
+    .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))
+    .slice(0, n);
+
 const TYPES: Record<string, string> = { Online: "En ligne", Offline: "Sur place (LAN)", Hybrid: "Hybride" };
 const LOCATIONS: Record<string, string> = { World: "Monde", Europe: "Europe", "North America": "Amérique du Nord", Asia: "Asie", China: "Chine" };
 
@@ -73,6 +80,17 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
       <div className="min-w-0 space-y-8">
+        {lastPlayed(t, 3).length > 0 && (
+          <Section title="Derniers matchs joués">
+            <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {lastPlayed(t, 3).map((m) => (
+                <li key={m.key}>
+                  <MatchCard m={m} now={now} label={roundLabel(m.label)} href={matchHrefOf(t)(m)} />
+                </li>
+              ))}
+            </ul>
+          </Section>
+        )}
         {upcoming.length > 0 && (
           <Section title="Prochains matchs">
             <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -186,7 +204,19 @@ function Matches({ t, now }: { t: TournamentPage; now: number }) {
   if (!t.stages.length) return <p className="text-muted-foreground">Les matchs ne sont pas encore annoncés.</p>;
   return (
     <div className="space-y-10">
-      {t.stages.map((s) => {
+      {lastPlayed(t, 4).length > 0 && (
+        <Section title="Derniers matchs joués">
+          <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {lastPlayed(t, 4).map((m) => (
+              <li key={m.key}>
+                <MatchCard m={m} now={now} label={roundLabel(m.label)} href={href(m)} />
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+      {/* Finals first, the group stage last (Martin, 07/12). */}
+      {[...t.stages].reverse().map((s) => {
         const small = s.groups.length > 1 && s.groups.every((g) => g.matches.length <= 8);
         return (
           <Section key={s.title} title={stageLabel(s.title)}>

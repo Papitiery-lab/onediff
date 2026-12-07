@@ -8,6 +8,7 @@ import {
   currentSeason,
   leagueOf,
   matchupRecord,
+  matchupTable,
   mainRace,
   raceFromLegacyId,
   raceShare,
@@ -85,5 +86,13 @@ describe("SC2 Pulse helpers", () => {
       { race: "terran", wins: 0, losses: 1, rate: 0 },
       { race: "zerg", wins: 2, losses: 1, rate: (2 / 3) * 100 },
     ]);
+  });
+
+  it("builds the race against race table, counting each game once", () => {
+    const g = (id: number, race: "terran" | "zerg" | "protoss", opponentRace: "terran" | "zerg" | "protoss", result: "win" | "loss") => ({ id, race, opponentRace, result });
+    const t = matchupTable([g(1, "terran", "zerg", "win"), g(1, "zerg", "terran", "loss"), g(2, "zerg", "terran", "win"), g(3, "terran", "terran", "win")]);
+    expect(t["terran-zerg"]).toMatchObject({ wins: 1, losses: 1, rate: 50 });
+    expect(t["zerg-terran"]).toMatchObject({ wins: 1, losses: 1, rate: 50 });
+    expect(t["terran-terran"]).toBeUndefined();
   });
 });

@@ -2,8 +2,8 @@ import { PGlite } from "@electric-sql/pglite";
 import { beforeEach, describe, expect, it } from "vitest";
 import { migrate, type Db } from "@/core/db";
 import { signInWith } from "@/core/account/store";
-import { leaderboard, pendingTournaments, picksIn, placePrediction, settleTournament, standingOf, wallet } from "./store";
-import { outcome, payouts, predictionBadge, votingState } from "./scoring";
+import { claimBadgeCoins, claimWeekly, leaderboard, pendingTournaments, picksIn, placePrediction, settleTournament, standingOf, wallet } from "./store";
+import { badgeGrants, outcome, payouts, predictionBadge, votingState, weekKey } from "./scoring";
 
 let db: Db;
 beforeEach(async () => {
@@ -100,5 +100,28 @@ describe("scoring", () => {
     expect(predictionBadge(0).name).toBeNull();
     expect(predictionBadge(10).name).toBe("Bronze");
     expect(predictionBadge(300, "en").name).toBe("Gold");
+  });
+});
+
+describe("other 1Coins sources", () => {
+  it("pays the weekly bonus once per week, and badge tiers once each", async () => {
+    const a = await user("a");
+    const day = new Date("2026-12-07T10:00:00Z");
+    expect(await claimWeekly(db, a, day)).toBe(200);
+    expect(await claimWeekly(db, a, new Date("2026-12-12T10:00:00Z"))).toBeNull();
+    expect(await claimWeekly(db, a, new Date("2026-12-14T10:00:00Z"))).toBe(200);
+    expect((await wallet(db, a)).balance).toBe(1400);
+    await db.query(`INSERT INTO user_badges (user_id, game, badge, step) VALUES ($1, 'aoe4', 'mastery:jin', 'silver-1'), ($1, 'aoe4', 'style:cav', 'on')`, [a]);
+    expect(await claimBadgeCoins(db, a)).toBe(60);
+    expect(await claimBadgeCoins(db, a)).toBe(0);
+    expect((await wallet(db, a)).balance).toBe(1460);
+  });
+  it("numbers weeks from Monday", () => {
+    expect(weekKey(new Date("2026-12-07T00:00:00Z"))).toBe(weekKey(new Date("2026-12-13T23:00:00Z")));
+    expect(weekKey(new Date("2026-12-13T23:00:00Z"))).not.toBe(weekKey(new Date("2026-12-14T00:00:00Z")));
+  });
+  it("pays each Conqueror level beyond the first", () => {
+    expect(badgeGrants("aoe4", "m", "conqueror-3").reduce((n, g) => n + g.amount, 0)).toBe(20 + 40 + 80 + 150 + 250 + 400 + 200);
+    expect(badgeGrants("aoe4", "m", "on")).toEqual([]);
   });
 });

@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { seoPage } from "@/core/site/seo";
 import { compact, shortDate, type Lang } from "@/i18n/format";
 import { tftTournaments } from "@/esport/liquipedia/client";
-import { TournamentList } from "@/games/sc2/components/tournaments";
+import { TftTournamentList } from "@/games/tft/components/tournaments";
 import { VideoCard } from "@/games/aoe4/components/video-card";
 import { latest } from "@/games/aoe4/youtube/feed";
 import { getTft } from "@/games/tft/data/ddragon";
@@ -60,7 +60,7 @@ async function TournamentsPreview() {
   const data = await tftTournaments();
   if (!data) return <p className="text-sm text-muted-foreground">{t("liquipediaDown")}</p>;
   const list = [...data.ongoing, ...data.upcoming].slice(0, 4);
-  return list.length ? <TournamentList list={list} empty={t("noUpcoming")} /> : <TournamentList list={data.finished.slice(0, 4)} result empty={t("noFinished")} />;
+  return list.length ? <TftTournamentList list={list} empty={t("noUpcoming")} /> : <TftTournamentList list={data.finished.slice(0, 4)} empty={t("noFinished")} />;
 }
 
 async function VideosPreview() {

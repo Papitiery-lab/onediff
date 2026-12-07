@@ -271,3 +271,24 @@ export function matchupRecord(lines: MatchLine[]): { race: Race; wins: number; l
   }
   return RACES.filter((r) => by.has(r)).map((race) => ({ race, ...by.get(race)!, rate: winRate(by.get(race)!.wins, by.get(race)!.losses) }));
 }
+
+export type MatchupCell = { wins: number; losses: number; rate: number | null };
+
+/**
+ * Race against race from many players' games: for each pair, how often the first race beat the second.
+ * A game seen from both players' side counts once (by match id); mirror matchups and games without both races are left out.
+ */
+export function matchupTable(games: { id: number; race: Race | null; opponentRace: Race | null; result: MatchLine["result"] }[]): Record<string, MatchupCell> {
+  const seen = new Set<number>();
+  const cells: Record<string, MatchupCell> = {};
+  const cell = (a: Race, b: Race) => (cells[`${a}-${b}`] ??= { wins: 0, losses: 0, rate: null });
+  for (const g of games) {
+    if (!g.race || !g.opponentRace || g.race === g.opponentRace || g.result === "other" || seen.has(g.id)) continue;
+    seen.add(g.id);
+    const [winner, loser] = g.result === "win" ? [g.race, g.opponentRace] : [g.opponentRace, g.race];
+    cell(winner, loser).wins++;
+    cell(loser, winner).losses++;
+  }
+  for (const c of Object.values(cells)) c.rate = winRate(c.wins, c.losses);
+  return cells;
+}

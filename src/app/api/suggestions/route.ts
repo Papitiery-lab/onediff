@@ -91,12 +91,12 @@ async function suggest(source: Source, q: string): Promise<Suggestion[]> {
       const d = await getTft();
       if (!d) return [];
       const all = [
-        ...d.champions.map((x) => ({ ...x, href: "/tft/champions", group: "Champion" })),
-        ...d.traits.map((x) => ({ ...x, href: "/tft/traits", group: "Trait" })),
-        ...d.items.map((x) => ({ ...x, href: "/tft/objets", group: "Objet" })),
-        ...d.augments.map((x) => ({ ...x, href: "/tft/augments", group: "Augment" })),
+        ...d.champions.map((x) => ({ ...x, href: `/tft/champions/${x.id}`, group: "Champion", direct: true })),
+        ...d.traits.map((x) => ({ ...x, href: "/tft/traits", group: "Trait", direct: false })),
+        ...d.items.map((x) => ({ ...x, href: `/tft/objets/${x.id}`, group: "Objet", direct: true })),
+        ...d.augments.map((x) => ({ ...x, href: "/tft/augments", group: "Augment", direct: false })),
       ];
-      return fuzzyRank(q, all, (x) => [x.name], (x) => x.name).map((x) => ({ label: x.name, href: `${x.href}?q=${encodeURIComponent(x.name)}`, icon: x.icon, group: x.group }));
+      return fuzzyRank(q, all, (x) => [x.name], (x) => x.name).map((x) => ({ label: x.name, href: x.direct ? x.href : `${x.href}?q=${encodeURIComponent(x.name)}`, icon: x.icon, group: x.group }));
     }
     case "champions":
       return fuzzyRank(q, await getChampions(), (c) => [c.name, c.id, c.title], (c) => c.name).map((c) => ({

@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- Data Dragon icons, already sized by Riot */
 import { getTranslations } from "next-intl/server";
 import { Autocomplete } from "@/components/common/autocomplete";
+import { Link } from "@/i18n/navigation";
 import { PageSources } from "@/components/common/page-sources";
 import type { TftData } from "@/games/tft/data/ddragon";
 
@@ -40,13 +41,26 @@ export const matches = (q: string | undefined, ...fields: string[]) => {
   return !needle || fields.join(" ").toLowerCase().includes(needle);
 };
 
-export function IconGrid({ items }: { items: { id: string; name: string; icon: string }[] }) {
+/** Icons with their names; with `href`, each one opens its page. */
+export function IconGrid({ items, href }: { items: { id: string; name: string; icon: string }[]; href?: string }) {
+  const inner = (c: { name: string; icon: string }) => (
+    <>
+      <img src={c.icon} alt="" width={64} height={64} loading="lazy" className="size-16 rounded-lg" />
+      <span className="w-full text-sm leading-tight font-medium">{c.name}</span>
+    </>
+  );
+  const box = "flex flex-col items-center gap-1.5 rounded-xl border border-transparent p-2 text-center";
   return (
     <ul className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-8">
       {items.map((c) => (
-        <li key={c.id} className="flex flex-col items-center gap-1.5 rounded-xl border border-transparent p-2 text-center">
-          <img src={c.icon} alt="" width={64} height={64} loading="lazy" className="size-16 rounded-lg" />
-          <span className="w-full text-sm leading-tight font-medium">{c.name}</span>
+        <li key={c.id}>
+          {href ? (
+            <Link href={`${href}/${c.id}`} className={`${box} transition-colors hover:border-brand/60`}>
+              {inner(c)}
+            </Link>
+          ) : (
+            <div className={box}>{inner(c)}</div>
+          )}
         </li>
       ))}
     </ul>

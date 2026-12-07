@@ -4,6 +4,7 @@ import { backOff, readSnapshot, saveSnapshot, takeSlot } from "@/core/db/gate";
 import { parsePlayer, type Player } from "./player";
 import { parseTournamentPage, type TournamentPage } from "./tournament";
 import { parseTournaments, splitTournaments } from "./tournaments";
+import { parseSc2Tournament, type Sc2TournamentPage } from "./sc2-tournament";
 import { parseSidebarTournaments, type SidebarTournaments } from "./sidebar";
 
 // Liquipedia API terms: a User-Agent naming the site, gzip, at most one parse request every 30 s, cached results.
@@ -120,6 +121,28 @@ export async function aoe4Tournament(page: string): Promise<TournamentPage | "mi
   }
 }
 
+/** A tournament page of any wiki, parsed from its wikitext. "missing" when the page does not exist. */
+export async function wikiTournament(wiki: string, page: string): Promise<TournamentPage | "missing" | null> {
+  "use cache: remote";
+  try {
+    const raw = await wikitext(wiki, page.replace(/_/g, " "));
+    if (!raw) {
+      cacheLife("hours");
+      return "missing";
+    }
+    const t = parseTournamentPage(raw.title.replace(/ /g, "_"), raw.text);
+    const end = t.end ? Date.parse(t.end) : NaN;
+    const live = !Number.isFinite(end) || end + RECENT_MS > Date.now();
+    if (live) cacheLife({ stale: 300, revalidate: 900, expire: 86400 });
+    else cacheLife("days");
+    return t;
+  } catch (e) {
+    report(e);
+    cacheLife("minutes");
+    return null;
+  }
+}
+
 /** A player page (rendered HTML: the results and matches tables are computed by Liquipedia). Refreshed every few hours. */
 export async function aoe4Player(page: string): Promise<Player | "missing" | null> {
   "use cache: remote";
@@ -176,4 +199,28 @@ export async function sc2Tournaments(): Promise<Sc2Tournaments | null> {
 export async function tftTournaments(): Promise<TftTournaments | null> {
   "use cache: remote";
   return sidebarTournaments("tft", "liquipedia:tft-sidebar");
+}
+
+/**
+ * One StarCraft II tournament page (rendered HTML: infobox and brackets). "missing" when Liquipedia has no such page,
+ * null when it can't be reached. Running tournaments refresh every quarter of an hour, finished ones daily.
+ */
+export async function sc2Tournament(page: string): Promise<Sc2TournamentPage | "missing" | null> {
+  "use cache: remote";
+  try {
+    const html = await parsePage("starcraft2", page.replace(/_/g, " "));
+    const t = parseSc2Tournament(html);
+    const end = t.info.end ? Date.parse(t.info.end) : NaN;
+    if (!Number.isFinite(end) || end + RECENT_MS > Date.now()) cacheLife({ stale: 300, revalidate: 900, expire: 86400 });
+    else cacheLife("days");
+    return t;
+  } catch (e) {
+    if (e instanceof Error && e.message.startsWith("Liquipedia: no page")) {
+      cacheLife("hours");
+      return "missing";
+    }
+    report(e);
+    cacheLife("minutes");
+    return null;
+  }
 }

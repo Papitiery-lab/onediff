@@ -5,7 +5,7 @@ import { seoMetadata } from "@/core/site/seo";
 import { num, pct, type Lang } from "@/i18n/format";
 import { RaceMark, RACE_TEXT } from "@/games/sc2/components/marks";
 import { Sc2Sources } from "@/games/sc2/components/sources";
-import { getLadder } from "@/games/sc2/pulse/client";
+import { getLadder, getMatchups } from "@/games/sc2/pulse/client";
 import { raceShare, REGIONS, type LadderRow, type Race } from "@/games/sc2/pulse/model";
 
 export async function generateMetadata() {
@@ -32,6 +32,58 @@ function Shares({ rows, t, lang }: { rows: LadderRow[]; t: Awaited<ReturnType<ty
         </li>
       ))}
     </ul>
+  );
+}
+
+const PAIRS: [Race, Race][] = [
+  ["terran", "zerg"],
+  ["terran", "protoss"],
+  ["protoss", "zerg"],
+];
+
+/** Who beats whom: one bar per pair of races, from the top players' recent games. */
+async function Matchups() {
+  const [t, lang] = await Promise.all([getTranslations("Sc2"), getLocale() as Promise<Lang>]);
+  const m = await getMatchups();
+  if (!m) return <p className="text-sm text-muted-foreground">{t("unavailable")}</p>;
+  return (
+    <section className="space-y-3">
+      <div>
+        <h2 className="text-2xl font-bold tracking-tight">{t("matchups")}</h2>
+        <p className="text-sm text-muted-foreground">{t("matchupsHint", { games: num(m.games, lang), players: m.players })}</p>
+      </div>
+      <ul className="grid gap-3 sm:grid-cols-3">
+        {PAIRS.map(([a, b]) => {
+          const c = m.cells[`${a}-${b}`];
+          const rate = c?.rate ?? 50;
+          const n = (c?.wins ?? 0) + (c?.losses ?? 0);
+          return (
+            <li key={`${a}-${b}`} className="rounded-xl border border-border bg-card p-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className={`inline-flex items-center gap-1.5 font-semibold ${RACE_TEXT[a]}`}>
+                  <RaceMark race={a} label="" className="size-6" /> {t(`races.${a}`)}
+                </span>
+                <span className="text-xs text-muted-foreground">{t("versus")}</span>
+                <span className={`inline-flex items-center gap-1.5 font-semibold ${RACE_TEXT[b]}`}>
+                  {t(`races.${b}`)} <RaceMark race={b} label="" className="size-6" />
+                </span>
+              </div>
+              <div className="mt-3 flex h-3 overflow-hidden rounded-full bg-muted">
+                <div className={BAR[a]} style={{ width: `${rate}%` }} />
+                <div className={BAR[b]} style={{ width: `${100 - rate}%` }} />
+              </div>
+              <div className="mt-1.5 flex justify-between font-mono text-sm font-bold tabular-nums">
+                <span>{pct(rate, lang, 0)}</span>
+                <span>{pct(100 - rate, lang, 0)}</span>
+              </div>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {n === 0 ? t("noGames") : rate === 50 ? t("evenMatchup", { n }) : t("matchupLead", { race: t(`races.${rate > 50 ? a : b}`), n })}
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 
@@ -96,6 +148,9 @@ export default async function Sc2Meta() {
       </div>
       <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-muted/60" />}>
         <Body />
+      </Suspense>
+      <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-muted/60" />}>
+        <Matchups />
       </Suspense>
       <Sc2Sources pulse />
     </div>
