@@ -1,6 +1,7 @@
+"use client";
+
 import { useLocale } from "next-intl";
 import { pick } from "@/i18n/format";
-"use client";
 
 import { Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
