@@ -137,8 +137,8 @@ async function Result({ searchParams }: { searchParams: Promise<Sp> }) {
   );
 }
 
-export default async function Page(props: PageProps<"/[locale]/wow/talents">) {
-  const [t, sp] = await Promise.all([getTranslations("Wow"), props.searchParams]);
+async function Body({ searchParams }: { searchParams: Promise<Sp> }) {
+  const [t, sp] = await Promise.all([getTranslations("Wow"), searchParams]);
   return (
     <div className="space-y-6">
       <header className="space-y-1">
@@ -155,9 +155,17 @@ export default async function Page(props: PageProps<"/[locale]/wow/talents">) {
         </button>
       </form>
       <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
-        <Result searchParams={props.searchParams} />
+        <Result searchParams={searchParams} />
       </Suspense>
       <WowSources />
     </div>
+  );
+}
+
+export default function Page(props: PageProps<"/[locale]/wow/talents">) {
+  return (
+    <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-muted/60" />}>
+      <Body searchParams={props.searchParams} />
+    </Suspense>
   );
 }
