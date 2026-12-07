@@ -4,7 +4,7 @@ import type { PlatformId } from "./platforms";
 
 export type Provider = "discord" | "steam" | "email";
 export type Kind = "mine" | "favorite";
-export type User = { id: string; name: string };
+export type User = { id: string; name: string; username: string | null };
 export type Identity = { provider: Provider; subject: string; label: string };
 export type GameAccount = {
   game: string;
@@ -73,7 +73,7 @@ export async function createSession(db: Db, userId: string): Promise<string> {
 export async function userForSession(db: Db, token: string | undefined): Promise<User | null> {
   if (!token) return null;
   const [u] = await db.query<User>(
-    `SELECT u.id, u.name FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = $1 AND s.expires_at > now()`,
+    `SELECT u.id, u.name, u.username FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = $1 AND s.expires_at > now()`,
     [hashToken(token)],
   );
   return u ?? null;
@@ -196,7 +196,7 @@ export async function createEmailToken(db: Db, email: string, linkTo: string | n
 
 export async function consumeEmailToken(db: Db, token: string): Promise<{ email: string; linkTo: string | null } | null> {
   const [row] = await db.query<{ email: string; link_to: string | null }>(
-    `UPDATE email_tokens SET used_at = now() WHERE token_hash = $1 AND used_at IS NULL AND expires_at > now()
+    `UPDATE email_tokens SET used_at = now() WHERE token_hash = $1 AND kind = 'login' AND used_at IS NULL AND expires_at > now()
      RETURNING email, link_to`,
     [hashToken(token)],
   );
