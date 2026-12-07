@@ -1,7 +1,7 @@
 import { cacheLife } from "next/cache";
 import { twitchApi } from "@/games/aoe4/watch/twitch";
 
-export type Sc2Stream = { login: string; name: string; title: string; viewers: number; lang: string; thumbnail: string; startedAt: string };
+export type Sc2Stream = { login: string; name: string; title: string; viewers: number; lang: string; tags: string[]; thumbnail: string; startedAt: string };
 
 type Helix<T> = { data?: T[] };
 
@@ -15,7 +15,7 @@ export async function sc2LiveStreams(): Promise<Sc2Stream[] | null> {
   const langs = ["en", "fr"];
   const lists = await Promise.all(
     langs.map((l) =>
-      twitchApi<Helix<{ user_login: string; user_name: string; title: string; viewer_count: number; language: string; thumbnail_url: string; started_at: string }>>(
+      twitchApi<Helix<{ user_login: string; user_name: string; title: string; viewer_count: number; language: string; tags?: string[]; thumbnail_url: string; started_at: string }>>(
         `/helix/streams?game_id=${id}&first=20&language=${l}`,
       ),
     ),
@@ -29,6 +29,7 @@ export async function sc2LiveStreams(): Promise<Sc2Stream[] | null> {
       title: s.title,
       viewers: s.viewer_count,
       lang: s.language,
+      tags: s.tags ?? [],
       thumbnail: s.thumbnail_url.replace("{width}", "440").replace("{height}", "248"),
       startedAt: s.started_at,
     }))
