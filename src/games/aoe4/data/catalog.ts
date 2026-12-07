@@ -162,3 +162,6 @@ export async function getEntry(kind: Kind, id: string): Promise<Entry | null> {
 }
 
 export const AGE_NAMES = ["", "Âge sombre", "Âge féodal", "Âge des châteaux", "Âge impérial"];
+const AGE_NAMES_EN = ["", "Dark Age", "Feudal Age", "Castle Age", "Imperial Age"];
+/** "Âge féodal" / "Feudal Age", from the age number (1 to 4). */
+export const ageName = (age: number, lang: "fr" | "en" = "fr") => (lang === "en" ? AGE_NAMES_EN : AGE_NAMES)[age] ?? "";
