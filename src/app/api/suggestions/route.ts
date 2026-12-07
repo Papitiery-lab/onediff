@@ -1,5 +1,6 @@
 import { searchPlayers } from "@/games/aoe4/aoe4world/client";
 import { forgivingPlayerSearch } from "@/games/aoe4/aoe4world/forgiving-search";
+import type { Lang } from "@/i18n/format";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { CIV_GUIDE } from "@/games/aoe4/data/civ-guide";
 import { getCatalog, getTechnologies, type CatalogItem } from "@/games/aoe4/data/encyclopedia";
@@ -7,7 +8,7 @@ import { getChampions, getItems } from "@/games/lol/data/ddragon";
 import { foldText, fuzzyRank } from "@/lib/fuzzy";
 import { getTft } from "@/games/tft/data/ddragon";
 import { searchPlayers as searchSc2Players } from "@/games/sc2/pulse/client";
-import { ITEMS, MOVES, SPECIES } from "@/games/pokemon/dex";
+import { ITEMS, itemName, MOVES, moveName, SPECIES, speciesName, typeName } from "@/games/pokemon/dex";
 
 /** One suggestion under a search field. */
 /** `value` is what a form receives when the pick fills the field (a profile id for players). */
@@ -19,23 +20,23 @@ const isSource = (s: string | null): s is Source => SOURCES.includes(s as Source
 
 const ENC = "/aoe4/encyclopedie";
 
-async function catalog(kind: "unites" | "batiments" | "technologies", q: string, limit: number): Promise<Suggestion[]> {
+async function catalog(kind: "unites" | "batiments" | "technologies", q: string, limit: number, lang: Lang): Promise<Suggestion[]> {
   const items: CatalogItem[] = kind === "technologies" ? (await getTechnologies()).items : await getCatalog(kind);
   const group = { unites: "Unité", batiments: "Bâtiment", technologies: "Technologie" }[kind];
   // Variants of one unit share its name (e.g. a civ's own version): suggest the name once.
   const seen = new Set<string>();
   const unique = items.filter((i) => !seen.has(i.fr) && seen.add(i.fr));
   return fuzzyRank(q, unique, (i) => [i.fr, i.en], (i) => i.fr, limit).map((i) => ({
-    label: i.fr,
+    label: lang === "en" ? i.en : i.fr,
     href: `${ENC}/${kind}/${i.id}`,
-    detail: i.fr !== i.en ? i.en : undefined,
+    detail: i.fr !== i.en ? (lang === "en" ? i.fr : i.en) : undefined,
     icon: i.icon,
     group,
   }));
 }
 
-function civs(q: string, limit: number): Suggestion[] {
-  const list = Object.entries(CIV_GUIDE).map(([slug, g]) => ({ slug, label: civLabel(slug), keywords: g.keywords }));
+function civs(q: string, limit: number, lang: Lang): Suggestion[] {
+  const list = Object.entries(CIV_GUIDE).map(([slug, g]) => ({ slug, label: civLabel(slug, lang), keywords: g.keywords }));
   return fuzzyRank(q, list, (c) => [c.label, c.slug.replace(/_/g, " "), ...c.keywords], (c) => c.label, limit).map((c) => ({
     label: c.label,
     href: `${ENC}/civilisations/${c.slug}`,
@@ -43,13 +44,13 @@ function civs(q: string, limit: number): Suggestion[] {
   }));
 }
 
-async function suggest(source: Source, q: string): Promise<Suggestion[]> {
+async function suggest(source: Source, q: string, lang: Lang): Promise<Suggestion[]> {
   switch (source) {
     case "aoe4": {
       // The header search: players first (a name of 3 letters or more), then the encyclopedia.
       const [players, wiki] = await Promise.all([
-        q.length >= 3 ? suggest("joueurs-aoe4", q).catch(() => []) : Promise.resolve([]),
-        suggest("encyclopedie", q),
+        q.length >= 3 ? suggest("joueurs-aoe4", q, lang).catch(() => []) : Promise.resolve([]),
+        suggest("encyclopedie", q, lang),
       ]);
       const who = players.slice(0, 4).map((p) => ({ ...p, group: "Joueur" }));
       // "chevalier" is a unit before it is a pseudo: the encyclopedia leads when its best hit starts with the query.
@@ -57,13 +58,13 @@ async function suggest(source: Source, q: string): Promise<Suggestion[]> {
       return (wikiFirst ? [...wiki.slice(0, 6), ...who, ...wiki.slice(6)] : [...who, ...wiki]).slice(0, 12);
     }
     case "encyclopedie": {
-      const [c, u, b, t] = await Promise.all([civs(q, 3), catalog("unites", q, 4), catalog("batiments", q, 3), catalog("technologies", q, 3)]);
+      const [c, u, b, t] = await Promise.all([civs(q, 3, lang), catalog("unites", q, 4, lang), catalog("batiments", q, 3, lang), catalog("technologies", q, 3, lang)]);
       return [...c, ...u, ...b, ...t].slice(0, 10);
     }
     case "unites":
     case "batiments":
     case "technologies":
-      return catalog(source, q, 8);
+      return catalog(source, q, 8, lang);
     case "joueurs-aoe4": {
       const players = await forgivingPlayerSearch(q, searchPlayers);
       const lower = q.toLowerCase();
@@ -82,9 +83,9 @@ async function suggest(source: Source, q: string): Promise<Suggestion[]> {
       }));
     case "pokemon": {
       // Pokémon Champions: Pokémon first, then attacks and items (names in both languages).
-      const mons = fuzzyRank(q, SPECIES, (s) => [s.name, s.fr], (s) => s.name, 6).map((s) => ({ label: s.fr, href: `/pokemon-champions/pokemon/${s.id}`, detail: s.fr !== s.name ? s.name : undefined, group: "Pokémon" }));
-      const moves = fuzzyRank(q, Object.entries(MOVES), ([, m]) => [m.name, m.fr], ([, m]) => m.name, 3).map(([id, m]) => ({ label: m.fr, href: `/pokemon-champions/attaques?q=${encodeURIComponent(m.name)}`, detail: m.type, group: "Attaque", value: id }));
-      const items = fuzzyRank(q, Object.entries(ITEMS), ([, i]) => [i.name, i.fr], ([, i]) => i.name, 3).map(([id, i]) => ({ label: i.fr, href: `/pokemon-champions/objets?q=${encodeURIComponent(i.name)}`, group: "Objet", value: id }));
+      const mons = fuzzyRank(q, SPECIES, (s) => [s.name, s.fr], (s) => s.name, 6).map((s) => ({ label: speciesName(s, lang), href: `/pokemon-champions/pokemon/${s.id}`, detail: s.fr !== s.name ? (lang === "en" ? s.fr : s.name) : undefined, group: "Pokémon" }));
+      const moves = fuzzyRank(q, Object.entries(MOVES), ([, m]) => [m.name, m.fr], ([, m]) => m.name, 3).map(([id, m]) => ({ label: moveName(id, lang), href: `/pokemon-champions/attaques?q=${encodeURIComponent(m.name)}`, detail: typeName(m.type, lang), group: "Attaque", value: id }));
+      const items = fuzzyRank(q, Object.entries(ITEMS), ([, i]) => [i.name, i.fr], ([, i]) => i.name, 3).map(([id, i]) => ({ label: itemName(id, lang), href: `/pokemon-champions/objets?q=${encodeURIComponent(i.name)}`, group: "Objet", value: id }));
       return [...mons, ...moves, ...items];
     }
     case "tft": {
@@ -115,6 +116,11 @@ async function suggest(source: Source, q: string): Promise<Suggestion[]> {
   }
 }
 
+const GROUP_EN: Record<string, string> = {
+  Unité: "Unit", Bâtiment: "Building", Technologie: "Technology", Civilisation: "Civilization", Joueur: "Player",
+  Attaque: "Move", Objet: "Item", Champion: "Champion", Trait: "Trait", Augment: "Augment",
+};
+
 /** Suggestions for a search field, forgiving typos: `?source=encyclopedie&q=chevlier`. */
 export async function GET(req: Request) {
   const sp = new URL(req.url).searchParams;
@@ -123,7 +129,10 @@ export async function GET(req: Request) {
   // Players come from aoe4world, which needs 3 letters; the local lists answer from 2.
   if (!isSource(source) || q.length < (source === "joueurs-aoe4" || source === "joueurs-sc2" ? 3 : 2)) return Response.json({ hits: [] });
   try {
-    return Response.json({ hits: await suggest(source, q) });
+    const lang: Lang = sp.get("lang") === "en" ? "en" : "fr";
+    const hits = await suggest(source, q, lang);
+    // Group names are written in French in the code: translate them for the English site.
+    return Response.json({ hits: lang === "en" ? hits.map((h) => ({ ...h, group: h.group && GROUP_EN[h.group] ? GROUP_EN[h.group] : h.group })) : hits });
   } catch (e) {
     console.error(e);
     return Response.json({ hits: [] });

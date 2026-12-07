@@ -1,5 +1,5 @@
 import { Link } from "@/i18n/navigation";
-import { redirect } from "next/navigation";
+import { localRedirect } from "@/i18n/local-redirect";
 import { Suspense } from "react";
 import { searchPlayers } from "@/games/aoe4/aoe4world/client";
 import { forgivingPlayerSearch } from "@/games/aoe4/aoe4world/forgiving-search";
@@ -18,11 +18,11 @@ export async function generateMetadata(): Promise<Metadata> {
 async function Results({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const q = (await searchParams).q?.trim() ?? "";
   const t = await getTranslations("Aoe4Search");
-  if (/^\d+$/.test(q)) redirect(`/aoe4/joueurs/${q}`);
+  if (/^\d+$/.test(q)) await localRedirect(`/aoe4/joueurs/${q}`);
   if (q.length < 3) return <p className="text-muted-foreground">{t("min")}</p>;
 
   const players = await forgivingPlayerSearch(q, searchPlayers);
-  if (players.length === 1) redirect(`/aoe4/joueurs/${players[0].profile_id}`);
+  if (players.length === 1) await localRedirect(`/aoe4/joueurs/${players[0].profile_id}`);
   if (players.length === 0) return <EmptyState>{t("none", { q })}</EmptyState>;
 
   return (

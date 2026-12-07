@@ -1,7 +1,7 @@
 "use client";
 
 import { Loader2 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { Source, Suggestion } from "@/app/api/suggestions/route";
@@ -63,6 +63,7 @@ export function Autocomplete({
 }) {
   const router = useRouter();
   const t = useTranslations("Autocomplete");
+  const locale = useLocale();
   const id = useId();
   const [q, setQ] = useState(defaultValue ?? "");
   const [hits, setHits] = useState<Suggestion[]>([]);
@@ -103,7 +104,7 @@ export function Autocomplete({
     const ctrl = new AbortController();
     const t = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/suggestions?source=${source}&q=${encodeURIComponent(query)}`, { signal: ctrl.signal });
+        const res = await fetch(`/api/suggestions?source=${source}&q=${encodeURIComponent(query)}&lang=${locale}`, { signal: ctrl.signal });
         setHits(((await res.json()) as { hits: Suggestion[] }).hits);
         setLoadedFor(query);
         setActive(-1);
@@ -115,7 +116,7 @@ export function Autocomplete({
       clearTimeout(t);
       ctrl.abort();
     };
-  }, [query, source, min]);
+  }, [query, source, min, locale]);
 
   useEffect(() => {
     const close = (e: PointerEvent) => {
@@ -191,7 +192,7 @@ export function Autocomplete({
         >
           {loading && list.length === 0 ? (
             <li className="flex items-center gap-2 px-3 py-2.5 text-muted-foreground">
-              <Loader2 className="size-4 animate-spin" aria-hidden /> Recherche…
+              <Loader2 className="size-4 animate-spin" aria-hidden /> {t("searching")}
             </li>
           ) : !loading && list.length === 0 ? (
             <li className="px-3 py-2.5 text-muted-foreground">{t("empty", { query })}</li>

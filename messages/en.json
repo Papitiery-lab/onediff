@@ -1,4 +1,21 @@
 {
+  "Aoe4EsportHome": {
+    "title": "Esports",
+    "predict": "Predictions: vote for the winner and climb the leaderboard",
+    "loading": "Loading tournaments…",
+    "down": "Liquipedia isn't answering right now. Try again in a few minutes, or open <link>their tournaments page</link>.",
+    "ongoing": "Ongoing",
+    "noOngoing": "No tournament in progress.",
+    "upcoming": "Upcoming",
+    "noUpcoming": "No tournament announced.",
+    "winners": "Latest winners",
+    "noResults": "No recent result.",
+    "updated": "Updated {date}.",
+    "beats": "beats",
+    "players": "{n} players",
+    "tierLabel": "Tier {tier}",
+    "sources": "Tournaments: Liquipedia, “Age of Empires IV/Tournaments” page, refreshed every few hours."
+  },
   "Metadata": {
     "description": "Player profiles, game analysis, patch notes, tier lists and esports. No ads."
   },
@@ -450,7 +467,8 @@
     "empty": "Nothing found for “{query}”.",
     "mine": "My account",
     "favorite": "Favorite",
-    "goTo": "Go to"
+    "goTo": "Go to",
+    "searching": "Searching…"
   },
   "Aoe4Home": {
     "lastGames": "Your last 4 games",

@@ -1,6 +1,6 @@
-import { permanentRedirect } from "next/navigation";
+import { localRedirect } from "@/i18n/local-redirect";
 
 /** E-sport now lives in each game. */
-export default function EsportPage() {
-  permanentRedirect("/aoe4/esport");
+export default async function EsportPage() {
+  await localRedirect("/aoe4/esport");
 }

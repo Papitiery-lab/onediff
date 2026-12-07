@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { seoPage } from "@/core/site/seo";
-import { redirect } from "next/navigation";
+import { localRedirect } from "@/i18n/local-redirect";
 import { Suspense } from "react";
 import { getCatalog, getTechnologies, UNIT_ROLES } from "@/games/aoe4/data/encyclopedia";
 import { isKind } from "@/games/aoe4/data/catalog";
@@ -127,7 +127,7 @@ async function LegacyRedirect({ searchParams }: { searchParams: Promise<Record<s
     if (sp.civ) q.set("civ", sp.civ);
     if (sp.q) q.set("q", sp.q);
     const s = q.toString();
-    redirect(`${PATH}/${isKind(sp.type) ? sp.type : "unites"}${s ? `?${s}` : ""}`);
+    await localRedirect(`${PATH}/${isKind(sp.type) ? sp.type : "unites"}${s ? `?${s}` : ""}`);
   }
   return null;
 }

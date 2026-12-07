@@ -158,6 +158,19 @@ export const NOTES: ReleaseNote[] = [
           b("Mes résultats : chaque combat d'entraînement a son analyse, avec ce qui a été bien joué et ce qu'il faut travailler.", "My results: every practice battle gets its own review, with what went well and what to work on."),
         ],
       },
+      {
+        title: b("Pokémon Champions", "Pokémon Champions"),
+        items: [
+          b("Les descriptions des attaques, objets et talents sont maintenant en français (textes officiels des jeux), et les natures et types du constructeur et du simulateur aussi.", "Move, item and ability descriptions are now in French (the games' official texts), and so are the natures and types in the builder and the simulator."),
+        ],
+      },
+      {
+        title: b("Tout le site", "Whole site"),
+        items: [
+          b("Traductions : la recherche du menu répond dans la langue du site (noms d'unités, de civilisations, de Pokémon, d'attaques et d'objets, et titres des groupes), et les liens e-sport, encyclopédie et Moi gardent ta langue.", "Translations: the header search answers in the site's language (unit, civilization, Pokémon, move and item names, and group titles), and the esports, encyclopedia and Me links keep your language."),
+          b("L'image de partage des liens (Discord, X…) existe en anglais.", "The link preview picture (Discord, X…) now exists in English."),
+        ],
+      },
     ],
   },
   {
