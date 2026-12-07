@@ -7,9 +7,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { currentUser } from "@/core/account/current";
 import { hasDatabase, type Db } from "@/core/db";
 import { COIN, predictionBadge, START_COINS, votingState, WEEKLY_COINS } from "@/core/predictions/scoring";
-import { claimBadgeCoins, leaderboard, pendingTournaments, settleTournament, standingOf, userPredictions, wallet, weeklyClaimed, type Ranking } from "@/core/predictions/store";
+import { pandaEnabled, pandaPastByIds, pandaUpcoming, type PandaGame } from "@/esport/pandascore/client";
+import { VoteSlot } from "@/esport/components/vote-slot";
+import { claimBadgeCoins, leaderboard, pendingKeys, pendingTournaments, settleTournament, standingOf, userPredictions, wallet, weeklyClaimed, type Ranking } from "@/core/predictions/store";
 import { matchDate, requestTime, tournamentHref } from "@/esport/components/format";
-import { isPredGame, loadTournament, ongoingTournaments, PRED_GAMES, type PredGame, type PredMatch } from "@/core/predictions/games";
+import { CALENDAR_ID, isCalendarGame, isPredGame, loadTournament, ongoingTournaments, PRED_GAMES, type PredGame, type PredMatch } from "@/core/predictions/games";
 import { WeeklyClaim } from "@/esport/components/weekly-claim";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -36,7 +38,13 @@ function Badge({ points, locale }: { points: number; locale: "fr" | "en" }) {
 
 /** Reads the results of the tournaments that have waiting votes and settles them. Light: a few cached pages at most. */
 async function settleAll(db: Db) {
-  for (const game of PRED_GAMES)
+  for (const game of PRED_GAMES.filter(isCalendarGame)) {
+    if (!pandaEnabled()) break;
+    const keys = await pendingKeys(db, game);
+    const played = keys.length ? await pandaPastByIds(game as PandaGame, keys) : [];
+    if (played?.length) await settleTournament(db, game, CALENDAR_ID, played.map((m) => ({ key: m.key, winner: m.winner, sides: m.opponents })));
+  }
+  for (const game of PRED_GAMES.filter((g) => !isCalendarGame(g)))
     for (const id of await pendingTournaments(db, game)) {
       const t = await loadTournament(game, id);
       if (!t) continue;
@@ -44,11 +52,12 @@ async function settleAll(db: Db) {
     }
 }
 
-const GAME_NAME: Record<PredGame, string> = { aoe4: "Age of Empires IV", sc2: "StarCraft II", lol: "League of Legends" };
-const SOON = ["TFT", "WoW", "CS2", "Valorant", "Pokémon Champions", "Heroes of the Storm"];
+const GAME_NAME: Record<PredGame, string> = { aoe4: "Age of Empires IV", sc2: "StarCraft II", lol: "League of Legends", cs2: "Counter-Strike 2", valorant: "Valorant", rl: "Rocket League" };
+const SOON = ["TFT", "WoW", "Pokémon Champions", "Heroes of the Storm"];
 
 /** Where a match is shown on the site, where its vote buttons are. */
 function matchHref(game: PredGame, tournament: string, key: string) {
+  if (isCalendarGame(game)) return `/pronostics?jeu=${game}`;
   if (game === "aoe4") return `${tournamentHref(tournament)}?match=${encodeURIComponent(key)}`;
   return `/${game}/esport/tournois/${tournament}`;
 }
@@ -58,6 +67,7 @@ async function Open({ now, games }: { now: number; games: PredGame[] }) {
   const open: { game: PredGame; id: string; name: string; m: PredMatch }[] = [];
   await Promise.all(
     games.map(async (game) => {
+      if (isCalendarGame(game)) return;
       const ids = await ongoingTournaments(game).catch(() => []);
       const loaded = await Promise.all(ids.map((id) => loadTournament(game, id).catch(() => null)));
       for (const tp of loaded) if (tp) for (const m of tp.matches) if (votingState(m, now) === "open") open.push({ game, id: tp.id, name: tp.name, m });
@@ -79,6 +89,40 @@ async function Open({ now, games }: { now: number; games: PredGame[] }) {
                   {m.opponents[0]} <span className="text-muted-foreground">vs</span> {m.opponents[1]}
                 </span>
               </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+/** Matches of a PandaScore game: they have no tournament page on the site, so each one carries its vote buttons here. */
+async function Calendar({ game, now }: { game: PredGame; now: number }) {
+  if (!pandaEnabled()) return null;
+  const t = await getTranslations("Predictions");
+  const all = await pandaUpcoming(game as PandaGame);
+  if (!all) return <p className="text-sm text-muted-foreground">{t("calendarDown", { game: GAME_NAME[game] })}</p>;
+  const major = all.filter((m) => votingState(m, now) === "open");
+  // Top tiers first when the calendar is long; the rest only fill in.
+  const list = [...major.filter((m) => m.tier && "sab".includes(m.tier.toLowerCase())), ...major.filter((m) => !(m.tier && "sab".includes(m.tier.toLowerCase())))].slice(0, 10);
+  list.sort((a, b) => (a.date ?? "").localeCompare(b.date ?? ""));
+  return (
+    <section className="space-y-2">
+      <h2 className="text-lg font-semibold">{GAME_NAME[game]}</h2>
+      {list.length === 0 ? (
+        <p className="text-sm text-muted-foreground">{t("noneOpen")}</p>
+      ) : (
+        <ul className="grid gap-3 md:grid-cols-2">
+          {list.map((m) => (
+            <li key={m.key} className="overflow-hidden rounded-xl border border-border bg-card">
+              <div className="space-y-0.5 px-4 py-3 text-sm">
+                <p className="truncate text-xs text-muted-foreground">{[m.label, matchDate(m.date)].filter(Boolean).join(" · ")}</p>
+                <p className="font-medium">
+                  {m.opponents[0]} <span className="text-muted-foreground">vs</span> {m.opponents[1]}
+                </p>
+              </div>
+              <VoteSlot game={game} tournament={CALENDAR_ID} match={m} now={now} />
             </li>
           ))}
         </ul>
@@ -111,7 +155,7 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
             aria-current={game === g ? "true" : undefined}
             className={cn("rounded-md border px-2.5 py-1", game === g ? "border-info bg-info/15" : "border-border text-muted-foreground hover:text-foreground")}
           >
-            {g ? GAME_NAME[g] : t("allGames")}
+            {g ? GAME_NAME[g] : t("allGames")}{g && isCalendarGame(g) && !pandaEnabled() ? ` · ${t("soon")}` : ""}
           </Link>
         ))}
         {SOON.map((n) => (
@@ -139,6 +183,11 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
         <Suspense fallback={null}>
           <Open now={now} games={games} />
         </Suspense>
+        {games.filter(isCalendarGame).map((g) => (
+          <Suspense key={g} fallback={null}>
+            <Calendar game={g} now={now} />
+          </Suspense>
+        ))}
       </>
     );
 
@@ -189,6 +238,11 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
       <Suspense fallback={<p className="text-sm text-muted-foreground">{t("loading")}</p>}>
         <Open now={now} games={games} />
       </Suspense>
+      {games.filter(isCalendarGame).map((g) => (
+        <Suspense key={g} fallback={null}>
+          <Calendar game={g} now={now} />
+        </Suspense>
+      ))}
 
       <div className="grid gap-8 lg:grid-cols-2">
         <section className="space-y-2">
@@ -258,7 +312,11 @@ export default async function PredictionsPage({ searchParams }: { searchParams: 
       <Suspense fallback={<p className="text-sm text-muted-foreground">{t("loading")}</p>}>
         <Content search={searchParams} />
       </Suspense>
-      <PageSources summary={<a className="underline underline-offset-2" href="https://liquipedia.net">Liquipedia</a>}>{t("source")}</PageSources>
+      <PageSources summary={
+          <>
+            <a className="underline underline-offset-2" href="https://liquipedia.net">Liquipedia</a>, <a className="underline underline-offset-2" href="https://pandascore.co">PandaScore</a>
+          </>
+        }>{t("source")}</PageSources>
     </div>
   );
 }

@@ -1922,7 +1922,7 @@
     "history": "Tes derniers pronostics",
     "loading": "Chargement…",
     "unavailable": "Les pronostics arrivent bientôt.",
-    "source": "Matchs et résultats : Liquipedia, mis à jour toutes les quelques minutes pendant les tournois.",
+    "source": "Matchs et résultats : Liquipedia (AoE IV, StarCraft II), Leaguepedia (LoL) et PandaScore (CS2, Valorant, Rocket League), mis à jour toutes les quelques minutes pendant les tournois.",
     "savedBet": "Pronostic enregistré : {name}, {stake} 1Coins misés",
     "notEnough": "Pas assez de 1Coins pour cette mise.",
     "stakeLabel": "Mise en 1Coins",
@@ -1947,7 +1947,8 @@
     "soon": "bientôt",
     "guide": "Comment ça marche",
     "coinsBalance": "Ton solde",
-    "coinsBreakdown": "{start} de départ, {bets} de paris, {grants} de primes et de badges"
+    "coinsBreakdown": "{start} de départ, {bets} de paris, {grants} de primes et de badges",
+    "calendarDown": "Le calendrier {game} ne répond pas pour l'instant, réessaie dans quelques minutes."
   },
   "Pokemon": {
     "homeTitle": "Pokémon Champions",

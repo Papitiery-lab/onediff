@@ -1922,7 +1922,7 @@
     "history": "Your latest predictions",
     "loading": "Loading…",
     "unavailable": "Predictions are coming soon.",
-    "source": "Matches and results: Liquipedia, refreshed every few minutes during tournaments.",
+    "source": "Matches and results: Liquipedia (AoE IV, StarCraft II), Leaguepedia (LoL) and PandaScore (CS2, Valorant, Rocket League), refreshed every few minutes during tournaments.",
     "savedBet": "Prediction saved: {name}, {stake} 1Coins staked",
     "notEnough": "Not enough 1Coins for that stake.",
     "stakeLabel": "1Coins stake",
@@ -1947,7 +1947,8 @@
     "soon": "soon",
     "guide": "How it works",
     "coinsBalance": "Your balance",
-    "coinsBreakdown": "{start} to start, {bets} from bets, {grants} from bonuses and badges"
+    "coinsBreakdown": "{start} to start, {bets} from bets, {grants} from bonuses and badges",
+    "calendarDown": "The {game} calendar is not responding right now, try again in a few minutes."
   },
   "Pokemon": {
     "homeTitle": "Pokémon Champions",
