@@ -12,6 +12,10 @@ import { TournamentList } from "@/games/sc2/components/tournaments";
 import { Sc2Sources } from "@/games/sc2/components/sources";
 import { getLadder } from "@/games/sc2/pulse/client";
 import { raceShare, REGIONS, type LadderRow } from "@/games/sc2/pulse/model";
+import { VideoCard } from "@/games/aoe4/components/video-card";
+import { latest, mostViewed, type Video } from "@/games/aoe4/youtube/feed";
+import { compact, shortDate } from "@/i18n/format";
+import { sc2Videos } from "@/games/sc2/youtube/client";
 import { SC2_ENTRIES } from "@/games/sc2/data/units";
 
 export const generateMetadata = () => seoPage("sc2", "/sc2");
@@ -86,6 +90,27 @@ async function LadderPreview() {
   );
 }
 
+/** Featured videos on the game's home (Martin, 07/12): the newest, then the most watched. */
+async function VideosPreview() {
+  const [t, lang, all] = await Promise.all([getTranslations("Sc2"), getLocale() as Promise<Lang>, sc2Videos()]);
+  if (all.length === 0) return null;
+  const meta = (v: Video) => [v.channel, v.published && shortDate(v.published, lang), v.views != null && t("views", { n: compact(v.views, lang) })].filter(Boolean).join(" · ");
+  const newest = latest(all, 1)[0]?.published;
+  const fresh = latest(all, 4);
+  const ids = new Set(fresh.map((v) => v.id));
+  const popular = newest ? mostViewed(all, 8, Date.parse(newest)).filter((v) => !ids.has(v.id)).slice(0, 4) : [];
+  return (
+    <section>
+      <Head title={t("videosTitle")} href="/sc2/videos" more={t("seeVideos")} />
+      <div className="grid grid-cols-2 gap-x-2 gap-y-4 sm:gap-x-3 sm:gap-y-5 lg:grid-cols-4">
+        {[...fresh, ...popular].map((v, i) => (
+          <VideoCard key={v.id} video={v} meta={meta(v)} badge={i >= fresh.length ? t("popularVideos") : undefined} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 async function TournamentsPreview() {
   const t = await getTranslations("Sc2");
   const data = await sc2Tournaments();
@@ -135,6 +160,9 @@ export default async function Sc2Home() {
           </p>
         </Link>
       </section>
+      <Suspense fallback={null}>
+        <VideosPreview />
+      </Suspense>
       <Sc2Sources pulse techtree liquipedia />
     </div>
   );

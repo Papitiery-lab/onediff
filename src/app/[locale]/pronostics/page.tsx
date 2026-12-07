@@ -14,6 +14,7 @@ import { matchDate, requestTime, tournamentHref } from "@/esport/components/form
 import { CALENDAR_ID, isCalendarGame, isPredGame, loadTournament, ongoingTournaments, PRED_GAMES, type PredGame, type PredMatch } from "@/core/predictions/games";
 import { WeeklyClaim } from "@/esport/components/weekly-claim";
 import { Link } from "@/i18n/navigation";
+import { GameTile } from "@/components/common/game-tile";
 import { cn } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -52,8 +53,15 @@ async function settleAll(db: Db) {
     }
 }
 
-const GAME_NAME: Record<PredGame, string> = { aoe4: "Age of Empires IV", sc2: "StarCraft II", lol: "League of Legends", cs2: "Counter-Strike 2", valorant: "Valorant", rl: "Rocket League" };
-const SOON = ["TFT", "WoW", "Pokémon Champions", "Heroes of the Storm"];
+const GAME_NAME: Record<PredGame, string> = { aoe4: "Age of Empires IV", sc2: "StarCraft II", lol: "League of Legends", cs2: "Counter-Strike 2", valorant: "Valorant" };
+/** Games with no predictions yet (CS2 waits for its calendar). Shown by their logo, never selectable. */
+const SOON: { id: string; name: string }[] = [
+  { id: "cs2", name: "Counter-Strike 2" },
+  { id: "tft", name: "TFT" },
+  { id: "wow", name: "WoW" },
+  { id: "pokemon-champions", name: "Pokémon Champions" },
+  { id: "hots", name: "Heroes of the Storm" },
+];
 
 /** Where a match is shown on the site, where its vote buttons are. */
 function matchHref(game: PredGame, tournament: string, key: string) {
@@ -147,8 +155,8 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
   const [t, locale] = await Promise.all([getTranslations("Predictions"), getLocale()]);
   const sp = await search;
   const by: Ranking = sp.tri === "coins" ? "coins" : "points";
-  const game = isPredGame(sp.jeu) ? sp.jeu : null;
-  const games = game ? [game] : PRED_GAMES;
+  const game = isPredGame(sp.jeu) && sp.jeu !== "cs2" ? sp.jeu : null;
+  const games = game ? [game] : PRED_GAMES.filter((g) => g !== "cs2");
   const top = (
     <>
       <ol className="grid gap-2 text-sm sm:grid-cols-3">
@@ -160,19 +168,30 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
         ))}
       </ol>
       <nav aria-label={t("games")} className="flex flex-wrap gap-1.5 text-xs">
-        {[null, ...PRED_GAMES].map((g) => (
+        {[null, ...PRED_GAMES.filter((g) => g !== "cs2")].map((g) => (
           <Link
             key={g ?? "all"}
             href={g ? `/pronostics?jeu=${g}` : "/pronostics"}
             aria-current={game === g ? "true" : undefined}
-            className={cn("rounded-md border px-2.5 py-1", game === g ? "border-info bg-info/15" : "border-border text-muted-foreground hover:text-foreground")}
+            title={g ? GAME_NAME[g] : undefined}
+            className={cn("inline-flex items-center gap-1.5 rounded-md border px-2 py-1", game === g ? "border-info bg-info/15" : "border-border text-muted-foreground hover:text-foreground")}
           >
-            {g ? GAME_NAME[g] : t("allGames")}{g && isCalendarGame(g) && !pandaEnabled() ? ` · ${t("soon")}` : ""}
+            {g ? (
+              <>
+                <GameTile game={g} className="size-6 rounded-md" />
+                <span className="sr-only">{GAME_NAME[g]}</span>
+                {isCalendarGame(g) && !pandaEnabled() && <span>{t("soon")}</span>}
+              </>
+            ) : (
+              t("allGames")
+            )}
           </Link>
         ))}
         {SOON.map((n) => (
-          <span key={n} className="rounded-md border border-dashed border-border px-2.5 py-1 text-muted-foreground/70">
-            {n} · {t("soon")}
+          <span key={n.id} title={`${n.name} · ${t("soon")}`} className="inline-flex items-center gap-1.5 rounded-md border border-dashed border-border px-2 py-1 text-muted-foreground/70">
+            <GameTile game={n.id} soon className="size-6 rounded-md" />
+            <span className="sr-only">{n.name}</span>
+            {t("soon")}
           </span>
         ))}
       </nav>

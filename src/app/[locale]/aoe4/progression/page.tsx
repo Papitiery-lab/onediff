@@ -221,7 +221,7 @@ async function Progress({ searchParams }: { searchParams: Promise<Search> }) {
   return (
     <>
       <Suspense fallback={null}>
-        <AccountsSummary />
+        <AccountsSummary games={["aoe4"]} />
       </Suspense>
 
       <Suspense fallback={null}>
