@@ -3,13 +3,13 @@ import { ArrowRight, BadgeCheck, Check, CircleHelp, LogOut, Plus, Star } from "l
 import { RemoveButton } from "@/components/common/remove-button";
 import { Autocomplete } from "@/components/common/autocomplete";
 import { currentAccount } from "@/core/account/current";
-import type { GameAccount, Identity, Provider } from "@/core/account/store";
+import type { GameAccount, Identity, PlatformAccount, Provider } from "@/core/account/store";
 import { platform, PLATFORMS } from "@/core/account/platforms";
 import { discordConfigured } from "@/core/auth/discord";
 import { emailConfigured } from "@/core/auth/email";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { addManualAccount, removeLinkedAccount, removeSignInMethod, sendEmailLink, signOut } from "./actions";
+import { addManualAccount, removeLinkedAccount, removeSignInMethod, sendEmailLink, signOut, unlinkBattlenet } from "./actions";
 
 
 function SignInButtons({ linking }: { linking: boolean }) {
@@ -107,7 +107,7 @@ function AddProfile({ type, placeholder }: { type: "mien" | "favori"; placeholde
  * Every platform a player can link, in one row: Steam signs in and verifies, Xbox is added
  * by hand (aoe4world profile), the others say "Bientôt" until their game or key is ready.
  */
-function Platforms({ identities, mine }: { identities: Identity[]; mine: GameAccount[] }) {
+function Platforms({ identities, mine, linked: accounts }: { identities: Identity[]; mine: GameAccount[]; linked: PlatformAccount[] }) {
   const t = useTranslations("Account");
   const pill = "inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors";
   return (
@@ -115,7 +115,22 @@ function Platforms({ identities, mine }: { identities: Identity[]; mine: GameAcc
       {PLATFORMS.map((p) => {
         const dot = <span aria-hidden className="size-2.5 rounded-full" style={{ background: p.color }} />;
         const linked =
-          p.id === "steam" ? identities.some((i) => i.provider === "steam") : mine.some((g) => g.platform === p.id);
+          p.id === "steam" ? identities.some((i) => i.provider === "steam") : mine.some((g) => g.platform === p.id) || accounts.some((x) => x.platform === p.id);
+        const bnet = p.id === "battlenet" ? accounts.find((x) => x.platform === "battlenet") : undefined;
+        if (bnet) {
+          return (
+            <li key={p.id} className={`${pill} border-info/40 bg-info-surface`}>
+              {dot} {bnet.label}
+              <span className="inline-flex items-center gap-1 text-xs text-success">
+                <Check className="size-3.5" /> {t("platformLinked")}
+              </span>
+              <form action={unlinkBattlenet}>
+                <input type="hidden" name="externalId" value={bnet.externalId} />
+                <button className="text-xs text-muted-foreground underline underline-offset-2 hover:text-danger">{t("unlink")}</button>
+              </form>
+            </li>
+          );
+        }
         if (p.status === "soon") {
           return (
             <li key={p.id} className={`${pill} border-border text-muted-foreground`}>
@@ -123,7 +138,7 @@ function Platforms({ identities, mine }: { identities: Identity[]; mine: GameAcc
             </li>
           );
         }
-        const href = p.id === "steam" ? "/connexion/steam" : "#ajout-profil";
+        const href = p.id === "steam" ? "/connexion/steam" : p.id === "battlenet" ? "/connexion/battlenet" : "#ajout-profil";
         const action = linked ? (
           <span className="inline-flex items-center gap-1 text-xs text-success">
             <Check className="size-3.5" /> {t("platformLinked")}
@@ -167,7 +182,7 @@ export async function AccountWithDb() {
 
       <section className="space-y-3">
         <h2 className="text-2xl font-bold">{t("myAccounts")}</h2>
-        <Platforms identities={a.identities} mine={a.mine} />
+        <Platforms identities={a.identities} mine={a.mine} linked={a.platforms} />
         {a.mine.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("noAccounts")}</p>
         ) : (

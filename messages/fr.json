@@ -114,6 +114,9 @@
       "ajout:discord": "Discord ajouté : il ouvre maintenant ce compte.",
       "ajout:email": "E-mail ajouté : il ouvre maintenant ce compte.",
       "ajout:favori": "Joueur ajouté à tes favoris.",
+      "ajout:battlenet": "Battle.net relié : ton BattleTag est maintenant vérifié.",
+      "erreur:battlenet": "Battle.net n'a pas confirmé la connexion. Réessaie.",
+      "erreur:connexion-requise": "Connecte-toi d'abord à ton compte 1DIFF, puis relie Battle.net.",
       "ajout:email-envoye": "Lien envoyé. Ouvre l'e-mail sur cet appareil : le lien marche 15 minutes, une seule fois.",
       "erreur:deja-relie": "Ce compte est déjà relié à un autre compte 1DIFF. Déconnecte-toi puis connecte-toi avec lui.",
       "erreur:derniere-methode": "Garde au moins une façon de te connecter.",
@@ -130,6 +133,7 @@
     "platforms": "Plateformes",
     "platformSoon": "Bientôt",
     "platformLinked": "Relié",
+    "unlink": "Délier",
     "platformLink": "Relier",
     "platformManual": "Ajouter mon profil"
   },
