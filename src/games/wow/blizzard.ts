@@ -351,3 +351,46 @@ export async function getTalentTree(specId: number, locale = "fr_FR", region = "
     return null;
   }
 }
+
+export type ClassIcons = { classes: Record<string, string>; specs: Record<string, string> };
+
+/**
+ * Icons of the classes and specializations from the game data (media), keyed by English name ("Death Knight", "Death Knight|Blood"):
+ * the names Raider.io and Warcraft Logs use. Cached for days. Null without key.
+ */
+export async function getClassIcons(): Promise<ClassIcons | null> {
+  "use cache: remote";
+  try {
+    const [cIdx, sIdx] = await Promise.all([
+      staticGet<{ classes?: Ref[] }>("playable-class/index", "en_US"),
+      staticGet<{ character_specializations?: Ref[] }>("playable-specialization/index", "en_US"),
+    ]);
+    if (!cIdx?.classes?.length) throw new Error("Blizzard classes unreadable");
+    const icon = async (kind: string, id: number) => (await staticGet<{ assets?: { key?: string; value?: string }[] }>(`media/${kind}/${id}`, "en_US"))?.assets?.find((a) => a.key === "icon")?.value ?? null;
+    const classes: Record<string, string> = {};
+    const specs: Record<string, string> = {};
+    const owner = new Map<number, string>();
+    await Promise.all(
+      cIdx.classes.map(async (c) => {
+        if (!c.id || !c.name) return;
+        const [url, detail] = await Promise.all([icon("playable-class", c.id), staticGet<{ specializations?: Ref[] }>(`playable-class/${c.id}`, "en_US")]);
+        if (url) classes[c.name] = url;
+        for (const sp of detail?.specializations ?? []) if (sp.id) owner.set(sp.id, c.name);
+      }),
+    );
+    await Promise.all(
+      (sIdx?.character_specializations ?? []).map(async (sp) => {
+        const cls = sp.id ? owner.get(sp.id) : null;
+        if (!sp.id || !sp.name || !cls) return;
+        const url = await icon("playable-specialization", sp.id);
+        if (url) specs[`${cls}|${sp.name}`] = url;
+      }),
+    );
+    cacheLife("days");
+    return { classes, specs };
+  } catch (e) {
+    console.error(e);
+    cacheLife("minutes");
+    return null;
+  }
+}

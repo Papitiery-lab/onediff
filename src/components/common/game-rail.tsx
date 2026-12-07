@@ -14,7 +14,11 @@ export const RAIL = [
   { id: "pokemon-champions", href: "/pokemon-champions", short: "PKM", name: "Pokémon Champions", color: "bg-game-pkm text-white" },
   { id: "tft", href: "/tft", short: "TFT", name: "Teamfight Tactics", color: "bg-game-tft text-white" },
   { id: "wow", href: "/wow", short: "WoW", name: "World of Warcraft", color: "bg-game-wow text-white" },
+  { id: "wow-forever", href: "/wow/forever", short: "WoW∞", name: "WoW Forever", color: "bg-game-wow text-white" },
 ];
+
+/** WoW and WoW Forever share a path prefix: /wow/forever belongs to Forever only. */
+export const inGame = (path: string, href: string) => (href === "/wow" ? (path === "/wow" || path.startsWith("/wow/")) && !path.startsWith("/wow/forever") : path === href || path.startsWith(`${href}/`));
 
 /** The games, in a rail on the left of wide screens: you enter 1DIFF through a game. */
 export function GameRail() {
@@ -25,7 +29,7 @@ export function GameRail() {
   return (
     <nav aria-label={t("games")} className="fixed top-24 left-4 z-20 hidden flex-col items-center gap-3 xl:flex">
       {RAIL.map((g) => {
-        const active = path === g.href || path.startsWith(`${g.href}/`);
+        const active = inGame(path, g.href);
         return (
           <Link
             key={g.href}

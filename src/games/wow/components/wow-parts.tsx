@@ -9,15 +9,19 @@ import { WOW_REGIONS } from "@/games/wow/model";
 const INPUT = "h-14 w-full rounded-[14px] border border-info bg-info-surface px-5 text-lg placeholder:text-muted-foreground focus:outline-none sm:h-[72px] sm:px-6 sm:text-xl";
 
 /** Character search: "name-realm" (or an armory address) and a region. Goes to /wow/personnage, which sends to the sheet. */
-export async function CharacterSearch() {
+export async function CharacterSearch({ forever = false }: { forever?: boolean } = {}) {
   const t = await getTranslations("Wow");
   return (
     <form action="/wow/personnage" role="search" className="mx-auto flex max-w-[1040px] flex-col items-stretch gap-2.5 sm:flex-row sm:flex-wrap sm:items-center lg:flex-nowrap">
-      <input name="q" type="text" required autoComplete="off" aria-label={t("searchLabel")} placeholder={t("searchPlaceholder")} className={`${INPUT} min-w-0 flex-1`} />
-      <select name="version" aria-label={t("version")} defaultValue="retail" className="h-12 rounded-[14px] border border-border bg-card px-4 text-sm sm:h-[52px]">
-        <option value="retail">Retail</option>
-        <option value="forever">Forever</option>
-      </select>
+      <input name="q" type="text" required autoComplete="off" aria-label={t("searchLabel")} placeholder={forever ? t("foreverPlaceholder") : t("searchPlaceholder")} className={`${INPUT} min-w-0 flex-1`} />
+      {forever ? (
+        <input type="hidden" name="version" value="forever" />
+      ) : (
+        <select name="version" aria-label={t("version")} defaultValue="retail" className="h-12 rounded-[14px] border border-border bg-card px-4 text-sm sm:h-[52px]">
+          <option value="retail">Retail</option>
+          <option value="forever">Forever</option>
+        </select>
+      )}
       <select name="region" aria-label={t("region")} defaultValue="eu" className="h-12 rounded-[14px] border border-border bg-card px-4 text-sm sm:h-[52px]">
         {WOW_REGIONS.map((r) => (
           <option key={r} value={r}>
