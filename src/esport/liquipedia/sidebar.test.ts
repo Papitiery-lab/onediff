@@ -41,3 +41,21 @@ describe("Liquipedia sidebar tournaments, TFT wiki", () => {
     expect(t.upcoming[0]).toMatchObject({ name: "TFT Vegas Open 2026", start: "2026-12-11", end: "2026-12-13", url: "https://liquipedia.net/tft/TFT_Open_Series/TFT_Vegas_Open_2026" });
   });
 });
+
+describe("Liquipedia sidebar tournaments, World of Warcraft wiki", () => {
+  it("reads finished events, one without an end date (page read 07/12 on /worldofwarcraft)", () => {
+    const wow = [
+      "*Upcoming",
+      "",
+      "*Ongoing",
+      "",
+      "*Completed",
+      "** Arena_World_Championship/2026/MN/S1 | AWC 2026 - Season 1: Global Finals | icon=arena world championship | iconfile=File:A.png | icondarkfile=File:A.png | startdate=Sep 13",
+      "** Mythic_Dungeon_International/Midnight/Season_1/Global_Finals | MDI MN - S1: Global Finals | icon=none | iconfile=File:M.png | icondarkfile=File:M.png | startdate=Sep 12 | enddate=Sep 13",
+    ].join("\n");
+    const t = parseSidebarTournaments("worldofwarcraft", wow, new Date("2026-12-07T12:00:00Z"));
+    expect(t.upcoming).toEqual([]);
+    expect(t.finished.map((x) => x.name)).toEqual(["AWC 2026 - Season 1: Global Finals", "MDI MN - S1: Global Finals"]);
+    expect(t.finished[0].url).toBe("https://liquipedia.net/worldofwarcraft/Arena_World_Championship/2026/MN/S1");
+  });
+});
