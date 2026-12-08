@@ -67,7 +67,9 @@ export const WOW_FOREVER_NAV: GameNav = {
       href: "/wow/forever/guides",
       icon: "guides",
       links: [
-        { href: "/wow/forever/guides", label: "wowPve", desc: "wowForeverSoonDesc" },
+        { href: "/wow/forever/guides", label: "wowPve", desc: "wowForeverGuidesDesc" },
+        { href: "/wow/forever/guides/quetes", label: "wowForeverQuests", desc: "wowForeverQuestsDesc" },
+        { href: "/wow/forever/guides/metiers", label: "wowForeverProfs", desc: "wowForeverProfsDesc" },
         { href: "/wow/forever/guides/pvp", label: "wowPvp", desc: "wowForeverSoonDesc" },
       ],
     },

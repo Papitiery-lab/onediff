@@ -94,6 +94,7 @@ export const NOTES: ReleaseNote[] = [
           b("WoW : fiche personnage et pages refaites pour le téléphone, et favoris désormais rattachés à ton compte 1DIFF quand tu es connecté.", "WoW: character sheet and pages reworked for phones, and favorites now tied to your 1DIFF account when signed in."),
           b("WoW : l'arbre de talents affiche enfin les icônes des sorts, les liens entre les nœuds et, au toucher, le nom et le texte de chaque talent.", "WoW: the talent tree finally shows spell icons, the links between nodes and, on tap, each talent's name and text."),
           b("WoW : tier list PvP (spés les plus jouées par les meilleurs de chaque format d'arène) et guide PvP avec les meilleurs joueurs de chaque spé. Les pages Guides et E-sport renvoient vers nos propres pages au lieu de sites externes.", "WoW: PvP tier list (specs most played by the best of each arena bracket) and a PvP guide with the best players of each spec. The Guides and Esports pages now point to our own pages instead of external sites."),
+          b("WoW Forever : vraie page Guides avec les quêtes de chaque zone (niveau, XP, argent, récompenses) et les métiers avec leurs recettes et composants, lus directement dans les données de Blizzard.", "WoW Forever: a real Guides page with each zone's quests (level, XP, money, rewards) and the professions with their recipes and reagents, read straight from Blizzard's data."),
         ],
       },
       {
