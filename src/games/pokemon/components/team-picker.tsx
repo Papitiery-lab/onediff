@@ -97,7 +97,7 @@ export function TeamPicker({ teams, value, onChange, random, onRemove }: { teams
           {q && <span className="text-xs text-muted-foreground">{mon ? t("monTeams", { n: list.length, mon: speciesName(mon, lang) }) : t("noMon")}</span>}
         </div>
       )}
-      <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
         {random && (
           <button type="button" aria-pressed={value === "random"} onClick={() => onChange("random")} className={cn("flex items-center gap-3 rounded-xl border p-3 text-left transition-colors", value === "random" ? "border-brand bg-brand/10" : "border-border hover:border-brand/50")}>
             <Shuffle className="size-8 shrink-0 text-brand-text" aria-hidden />
@@ -111,11 +111,11 @@ export function TeamPicker({ teams, value, onChange, random, onRemove }: { teams
           const on = tm.id === value;
           const removable = !!onRemove && tm.mine;
           return (
-            <div key={tm.id} className={cn("relative rounded-xl border transition-colors", on ? "border-brand bg-brand/10" : "border-border hover:border-brand/50")}>
+            <div key={tm.id} className={cn("relative min-w-0 rounded-xl border transition-colors", on ? "border-brand bg-brand/10" : "border-border hover:border-brand/50")}>
               <button type="button" aria-pressed={on} onClick={() => onChange(tm.id)} className="block w-full space-y-1.5 rounded-xl p-3 text-left">
                 {on && <Check className="absolute top-2 right-2 size-4 text-brand-text" aria-hidden />}
                 <span className={cn("block truncate font-semibold", removable ? "pr-12" : "pr-5")}>{tm.title}</span>
-                <span className="flex">
+                <span className="flex flex-wrap">
                   {tm.sets.map((s, i) => {
                     const sp = speciesById(s.species);
                     return sp ? <span key={i} title={speciesName(sp, lang)}><MonSprite species={sp} size={36} /></span> : null;

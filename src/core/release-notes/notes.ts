@@ -52,6 +52,10 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("Plus aucun texte en dessous de 12 px.", "No text smaller than 12 px anymore."),
           b("Filtres, puces de héros et liens des classements plus grands à toucher.", "Filters, hero chips and ranking links are bigger to tap."),
+        title: b("Mobile : plus rien ne dépasse de l'écran", "Mobile: nothing sticks out of the screen anymore"),
+        items: [
+          b("Sur téléphone, les cartes d'équipes de Pokémon Champions (constructeur et combat) tiennent dans l'écran, tout comme les cartes de rang de ton profil AoE IV et plusieurs listes d'autres jeux.", "On a phone, the Pokémon Champions team cards (builder and battle) now fit the screen, as do the rank cards on your AoE IV profile and several lists in other games."),
+          b("Chaque page de chaque jeu a été vérifiée en 360, 390 et 412 pixels, en français et en anglais.", "Every page of every game was checked at 360, 390 and 412 pixels, in French and English."),
         ],
       },
       {
