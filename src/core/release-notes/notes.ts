@@ -19,6 +19,31 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-08",
+    title: b("Toutes tes chaînes YouTube, classées par type", "All your YouTube channels, sorted by type"),
+    summary: b(
+      "Les vidéos de ta liste de créateurs arrivent pour AoE IV, StarCraft II, Heroes of the Storm, LoL et WoW, avec un tri par type de vidéo.",
+      "Videos from your list of creators arrive for AoE IV, StarCraft II, Heroes of the Storm, LoL and WoW, with a filter by type of video.",
+    ),
+    groups: [
+      {
+        title: b("Toutes les vidéos", "Every video page"),
+        items: [
+          b("Nouveau filtre « Type de vidéo » : compétition, replay, analyse, guide, méta, actualité. Les shorts et les réactions sont écartés.", "New \"Video type\" filter: competition, replay, analysis, guide, meta, news. Shorts and reaction videos are left out."),
+          b("Une page « Chaînes YouTube suivies » montre, jeu par jeu, quelles chaînes sont retrouvées et actives.", "A \"Followed YouTube channels\" page shows, game by game, which channels were found and are active."),
+        ],
+      },
+      {
+        title: b("Par jeu", "By game"),
+        items: [
+          b("AoE IV, StarCraft II, LoL : les créateurs de ta liste (en français et en anglais) s'ajoutent aux chaînes déjà suivies.", "AoE IV, StarCraft II, LoL: the creators on your list (French and English) join the channels already followed."),
+          b("Heroes of the Storm : une page Vidéos avec Khaldor, HeroesHearth, FanHOTS et les autres.", "Heroes of the Storm: a Videos page with Khaldor, HeroesHearth, FanHOTS and the others."),
+          b("WoW : Retail et WoW Forever restent séparés, avec un filtre PvP, PvE, Mythique+ et Raids.", "WoW: Retail and WoW Forever stay separate, with a PvP, PvE, Mythic+ and Raids filter."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-07",
     title: b("Pronostics, comptes, et six jeux qui s'étoffent", "Predictions, accounts, and six games growing"),
     summary: b(

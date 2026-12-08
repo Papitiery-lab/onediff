@@ -12,6 +12,8 @@ import { isTierListVideo, videoMentionsCiv } from "@/games/aoe4/youtube/civ-matc
 import { CivPicker } from "@/games/aoe4/components/civ-picker";
 import { CIV_IDS, civLabel } from "@/games/aoe4/aoe4world/labels";
 import { VideoCard } from "@/games/aoe4/components/video-card";
+import { CategoryFilter } from "@/components/common/category-filter";
+import { isCategory } from "@/core/youtube/categories";
 import { PageSources } from "@/components/common/page-sources";
 import { cn } from "@/lib/utils";
 import { compact, shortDate, type Lang } from "@/i18n/format";
@@ -36,8 +38,9 @@ function Section({ title, hint, children }: { title: string; hint?: string; chil
   );
 }
 
-async function ChannelVideos({ searchParams }: { searchParams: Promise<{ langue?: string; civ?: string; tier?: string; tri?: string }> }) {
-  const { langue, civ: civParam, tier: tierParam, tri } = await searchParams;
+async function ChannelVideos({ searchParams }: { searchParams: Promise<{ langue?: string; civ?: string; tier?: string; tri?: string; categorie?: string }> }) {
+  const { langue, civ: civParam, tier: tierParam, tri, categorie } = await searchParams;
+  const category = isCategory(categorie) ? categorie : undefined;
   const order = tri === "ancien" ? "ancien" : "recent";
   const tier = tierParam === "1";
   const civ = civParam && CIV_IDS.includes(civParam) ? civParam : undefined;
@@ -47,12 +50,14 @@ async function ChannelVideos({ searchParams }: { searchParams: Promise<{ langue?
   const all = await aoe4Videos();
   const byLang = only ? all.filter((v) => v.lang === only) : all;
   const byCiv = civ ? byLang.filter((v) => videoMentionsCiv(v, civ)) : byLang;
-  const videos = tier ? byCiv.filter(isTierListVideo) : byCiv;
+  const byTier = tier ? byCiv.filter(isTierListVideo) : byCiv;
+  const videos = category ? byTier.filter((v) => v.category === category) : byTier;
   const href = (l?: string, c?: string, tl = tier) => {
     const q = new URLSearchParams();
     if (l) q.set("langue", l);
     if (c) q.set("civ", c);
     if (tl) q.set("tier", "1");
+    if (category) q.set("categorie", category);
     if (order === "ancien") q.set("tri", "ancien");
     return q.size ? `/aoe4/videos?${q}` : "/aoe4/videos";
   };
@@ -94,6 +99,8 @@ async function ChannelVideos({ searchParams }: { searchParams: Promise<{ langue?
         </Link>
       </nav>
 
+      <CategoryFilter path="/aoe4/videos" keep={{ langue: only, civ, tier: tier ? "1" : undefined, tri: order === "ancien" ? "ancien" : undefined }} current={category} />
+
       <nav aria-label={t("sort")} className="flex flex-wrap items-center gap-2 text-sm">
         <span className="text-muted-foreground">{t("sort")}</span>
         {(["recent", "ancien"] as const).map((o) => {
@@ -101,6 +108,7 @@ async function ChannelVideos({ searchParams }: { searchParams: Promise<{ langue?
           if (only) q.set("langue", only);
           if (civ) q.set("civ", civ);
           if (tier) q.set("tier", "1");
+          if (category) q.set("categorie", category);
           if (o === "ancien") q.set("tri", "ancien");
           return (
             <Link
@@ -189,7 +197,7 @@ export default async function VideosPage({ searchParams }: PageProps<"/[locale]/
         </PageSources>
       </header>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
-        <ChannelVideos searchParams={searchParams as Promise<{ langue?: string; civ?: string; tier?: string; tri?: string }>} />
+        <ChannelVideos searchParams={searchParams as Promise<{ langue?: string; civ?: string; tier?: string; tri?: string; categorie?: string }>} />
       </Suspense>
       <Suspense fallback={null}>
         <BuildVideos />
