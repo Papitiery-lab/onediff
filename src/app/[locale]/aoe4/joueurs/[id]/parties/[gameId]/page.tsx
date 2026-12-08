@@ -344,7 +344,7 @@ async function Analysis({
 
       {(() => {
         setAnalysisLang(analysisLocale);
-        const { top, strength } = topPriorities({
+        const { top, strengths } = topPriorities({
           summary,
           me: player,
           facts,
@@ -352,11 +352,13 @@ async function Analysis({
           ages: bench?.ages ?? [],
           timings: bench?.timings ?? [],
           income10: economy?.players.find((p) => p.profileId === id)?.income10 ?? null,
+          phases,
+          cost: units ? unitCosts(units) : undefined,
         });
         return (
           <TopPriorities
             top={top}
-            strength={strength}
+            strengths={strengths}
             href={href}
             lang={lang}
             title={pick(lang, "Ton Top 3 pour progresser", "Your Top 3 to improve")}
