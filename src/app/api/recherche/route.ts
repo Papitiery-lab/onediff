@@ -1,3 +1,4 @@
+import { limitByIp } from "@/core/account/rate-limit";
 import { searchPlayers } from "@/games/aoe4/aoe4world/client";
 import { forgivingPlayerSearch } from "@/games/aoe4/aoe4world/forgiving-search";
 
@@ -7,6 +8,8 @@ export type SearchHit = { game: "aoe4" | "lol"; name: string; href: string; deta
 export async function GET(req: Request) {
   const q = new URL(req.url).searchParams.get("q")?.trim() ?? "";
   if (q.length < 3) return Response.json({ hits: [] });
+  const limited = await limitByIp(req, "api:recherche", 30, 1, { hits: [] });
+  if (limited) return limited;
   const hits: SearchHit[] = [];
   try {
     const players = await forgivingPlayerSearch(q, searchPlayers);

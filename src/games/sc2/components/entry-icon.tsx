@@ -114,7 +114,7 @@ export function EntryIcon({ entry, name, className }: { entry: Sc2Entry; name: s
       <svg viewBox="0 0 24 24" className="size-[62%] -translate-y-[8%]">
         <Glyph shape={shapeOf(entry)} />
       </svg>
-      <span className="absolute inset-x-0 bottom-0.5 text-center font-mono text-[0.55em] leading-none font-bold tracking-wide">{initials(name)}</span>
+      <span className="absolute inset-x-0 bottom-0.5 text-center font-mono text-[max(0.55em,11px)] leading-none font-bold tracking-wide">{initials(name)}</span>
     </span>
   );
 }

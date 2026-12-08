@@ -3,7 +3,7 @@ import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
 
 export async function generateMetadata() {
-  return { title: (await getTranslations("Wow"))("foreverSoonPve") };
+  return { title: (await getTranslations("ComingSoon"))("pages.wowForeverGuides") };
 }
 
 export default async function Page() {

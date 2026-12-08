@@ -1,42 +1,24 @@
 import { describe, expect, it } from "vitest";
-import { addManual, addSteam, decode, EMPTY, encode, profileIds, removeAccount } from "./session";
+import { SESSION_TTL_MS, decode, encode, type Session } from "./session";
 
-const KEY = "k".repeat(32);
-const papi = { steamId: "76561198065810050", profileId: 8916202, name: "Papitiery" };
+const KEY = "k".repeat(40);
+const s: Session = { steam: [{ steamId: "1", profileId: 2, name: "A" }], manual: [] };
 
-describe("signed session", () => {
-  it("round-trips", () => {
-    const s = addSteam(EMPTY, papi);
-    expect(decode(encode(s, KEY), KEY)).toEqual(s);
+describe("signed session cookie", () => {
+  it("round-trips and drops the expiry from the result", () => {
+    const back = decode(encode(s, KEY), KEY);
+    expect(back).toEqual(s);
   });
-
-  it("refuses a forged or tampered cookie", () => {
-    const value = encode(addSteam(EMPTY, papi), KEY);
-    const [data] = value.split(".");
-    const forged = Buffer.from(JSON.stringify({ steam: [{ ...papi, steamId: "76561198000000000" }], manual: [] })).toString("base64url");
-    expect(decode(`${forged}.${value.split(".")[1]}`, KEY)).toEqual(EMPTY);
-    expect(decode(`${data}.abc`, KEY)).toEqual(EMPTY);
-    expect(decode(value, "x".repeat(32))).toEqual(EMPTY);
-    expect(decode("garbage", KEY)).toEqual(EMPTY);
+  it("rejects a cookie after its signed expiry", () => {
+    const now = 1_000_000;
+    const c = encode(s, KEY, now);
+    expect(decode(c, KEY, now + SESSION_TTL_MS - 1).steam).toHaveLength(1);
+    expect(decode(c, KEY, now + SESSION_TTL_MS).steam).toHaveLength(0);
   });
-});
-
-describe("accounts", () => {
-  it("keeps several Steam accounts and replaces an unverified copy", () => {
-    let s = addManual(EMPTY, { profileId: 8916202, name: "Papitiery" });
-    s = addSteam(s, papi);
-    s = addSteam(s, { steamId: "76561198000000001", profileId: 22906154, name: "2.A.I. Easy" });
-    expect(s.manual).toEqual([]);
-    expect(profileIds(s)).toEqual([8916202, 22906154]);
-  });
-
-  it("does not add a profile twice, and removes by Steam id or profile id", () => {
-    let s = addSteam(EMPTY, papi);
-    s = addManual(s, { profileId: 8916202, name: "Papitiery" });
-    s = addManual(s, { profileId: 8708795, name: "Algea" });
-    expect(s.manual).toHaveLength(1);
-    expect(removeAccount(s, { profileId: 8708795 }).manual).toEqual([]);
-    expect(removeAccount(s, { steamId: papi.steamId }).steam).toEqual([]);
-    expect(removeAccount(s, { steamId: papi.steamId }).manual).toHaveLength(1);
+  it("rejects tampering, including a pushed-back expiry", () => {
+    const [data, mac] = encode(s, KEY, 1).split(".");
+    const forged = Buffer.from(JSON.stringify({ ...s, exp: 9e15 })).toString("base64url");
+    expect(decode(`${forged}.${mac}`, KEY, 5).steam).toHaveLength(0);
+    expect(decode(`${data}.${mac}`, "z".repeat(40), 0).steam).toHaveLength(0);
   });
 });

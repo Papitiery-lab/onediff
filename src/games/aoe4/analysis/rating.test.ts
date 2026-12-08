@@ -17,6 +17,13 @@ describe("1DIFF rating", () => {
     }
   });
 
+  it("flags games under 6 minutes as too short to be rated", () => {
+    expect(all.every((r) => !r.short)).toBe(true);
+    const quick = { ...s, duration: 5 * 60 + 59 } as GameSummary;
+    expect(oneDiffRatings(quick).every((r) => r.short)).toBe(true);
+    expect(oneDiffRatings({ ...s, duration: 6 * 60 } as GameSummary).every((r) => !r.short)).toBe(true);
+  });
+
   it("leaves the counters axis out without compositions", () => {
     const me = oneDiffRating(s, 8916202)!;
     expect(me.axes.find((a) => a.key === "counters")!.value).toBeNull();

@@ -17,7 +17,10 @@ import { villagerTimeline } from "./villagers";
 
 export type AxisKey = "economy" | "production" | "army" | "raids" | "counters" | "objectives";
 export type Axis = { key: AxisKey; label: string; value: number | null };
-export type Rating = { profileId: number; name: string; score: number; axes: Axis[] };
+export type Rating = { profileId: number; name: string; score: number; axes: Axis[]; short: boolean };
+
+/** Under 6 minutes nobody has had time to build an economy or an army: the game is not rated. */
+export const SHORT_GAME_SECONDS = 6 * 60;
 
 const LABELS: Record<AxisKey, string> = lz(() => ({
   economy: tl("Économie", "Economy"),
@@ -100,6 +103,7 @@ export function oneDiffRatings(summary: GameSummary, counters: Phase[] = []): Ra
       name: p.name,
       score: known.length ? clamp(known.reduce((a, b) => a + b, 0) / known.length) : 0,
       axes,
+      short: summary.duration < SHORT_GAME_SECONDS,
     };
   });
 }
