@@ -27,15 +27,57 @@ export interface CreatorChannel {
 }
 
 const FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=";
+const HEADERS = { "User-Agent": "Mozilla/5.0 (compatible; 1DIFF/1.0; +https://onediff.app)", "Accept-Language": "en" };
 
-/** A handle's channel id, read from its public page (cached for days, an id never changes). Empty when the page can't be read. */
+// YouTube answers 429 when a page asks about a hundred channels at once: at most 4 requests in flight,
+// and one retry after a short pause when it still says "slow down" (429) or fails on its side (5xx).
+const MAX_IN_FLIGHT = 4;
+let inFlight = 0;
+const waiting: (() => void)[] = [];
+async function slot<T>(run: () => Promise<T>): Promise<T> {
+  if (inFlight >= MAX_IN_FLIGHT) await new Promise<void>((go) => waiting.push(go));
+  inFlight++;
+  try {
+    return await run();
+  } finally {
+    inFlight--;
+    waiting.shift()?.();
+  }
+}
+
+/** A GET that never floods YouTube. Resolves with the response (any status) or throws on a network error. */
+async function politeFetch(url: string, accept?: string): Promise<Response> {
+  return slot(async () => {
+    const go = () => fetch(url, { headers: accept ? { ...HEADERS, Accept: accept } : HEADERS });
+    const res = await go();
+    if (res.status !== 429 && res.status < 500) return res;
+    await new Promise((r) => setTimeout(r, 800));
+    return go();
+  });
+}
+
+/**
+ * A handle's channel id, read from its public page (cached for days, an id never changes).
+ * "" when the handle does not exist (404); throws when YouTube itself is the problem, so nothing wrong is cached.
+ */
 async function handleId(handle: string): Promise<string> {
   "use cache: remote";
   cacheLife("days");
-  const res = await fetch(`https://www.youtube.com/@${encodeURIComponent(handle)}`, { headers: { "Accept-Language": "en" } });
+  const res = await politeFetch(`https://www.youtube.com/@${encodeURIComponent(handle)}`);
+  if (res.status === 404) return "";
   if (!res.ok) throw new Error(`YouTube page ${res.status} for @${handle}`);
   const html = await res.text();
   return /"(?:externalId|channelId)":"(UC[\w-]{22})"/.exec(html)?.[1] ?? /channel\/(UC[\w-]{22})/.exec(html)?.[1] ?? "";
+}
+
+/** A channel's feed text: shared by the video lists and the "followed channels" page, so each channel is asked once per cache period. null = no such channel (404). Throws when YouTube is busy or down. */
+async function feedXml(id: string): Promise<string | null> {
+  "use cache: remote";
+  cacheLife("hours");
+  const res = await politeFetch(FEED + id, "application/atom+xml");
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`YouTube feed ${res.status} for ${id}`);
+  return res.text();
 }
 
 const flat = (s: string) => s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
@@ -59,9 +101,9 @@ async function channelVideos(channel: CreatorChannel): Promise<Video[]> {
   cacheLife("hours");
   const id = await resolveId(channel);
   if (!id) throw new Error(`No channel id for ${channel.name}`);
-  const res = await fetch(FEED + id, { headers: { Accept: "application/atom+xml" } });
-  if (!res.ok) throw new Error(`YouTube feed ${res.status} for ${channel.name}`);
-  const videos = parseFeed(await res.text());
+  const xml = await feedXml(id);
+  if (xml == null) throw new Error(`No feed for ${channel.name}`);
+  const videos = parseFeed(xml);
   // An id given by hand is trusted; one found from a handle must carry the expected name.
   if (!channel.id && videos[0] && !sameChannelName(videos[0].channel, channel.expect ?? channel.name)) {
     throw new Error(`@${channel.handle} is "${videos[0].channel}", not ${channel.name}`);
@@ -100,7 +142,7 @@ export async function creatorVideos(channels: CreatorChannel[]): Promise<Video[]
   return [...byId.values()];
 }
 
-export type ChannelState = "ok" | "no-id" | "unreachable" | "wrong-name" | "silent";
+export type ChannelState = "ok" | "no-id" | "wrong-name" | "silent";
 export interface ChannelStatus {
   state: ChannelState;
   id?: string;
@@ -111,26 +153,19 @@ export interface ChannelStatus {
   lastUpload?: string;
 }
 
-/** Whether a channel is found and alive: used by the "followed channels" page, never by the video lists. */
+/**
+ * Whether a channel is found and alive: used by the "followed channels" page, never by the video lists.
+ * "no-id" = YouTube says the handle or the channel does not exist. When YouTube itself is busy or down this THROWS
+ * (so the answer is never cached) and the page shows "YouTube ne répond pas", a different thing from "pas retrouvée".
+ */
 export async function inspectChannel(channel: CreatorChannel): Promise<ChannelStatus> {
-  "use cache: remote";
-  cacheLife("hours");
-  let id: string | undefined;
-  try {
-    id = await resolveId(channel);
-  } catch {
-    return { state: "unreachable", total: 0, kept: 0 };
-  }
+  const id = await resolveId(channel);
   if (!id) return { state: "no-id", total: 0, kept: 0 };
-  try {
-    const res = await fetch(FEED + id, { headers: { Accept: "application/atom+xml" } });
-    if (!res.ok) return { state: "unreachable", id, total: 0, kept: 0 };
-    const all = parseFeed(await res.text());
-    if (!channel.id && all[0] && !sameChannelName(all[0].channel, channel.expect ?? channel.name)) return { state: "wrong-name", id, total: all.length, kept: 0 };
-    const kept = (await channelVideos(channel).catch(() => [] as Video[])).length;
-    const lastUpload = all.map((v) => v.published ?? "").sort().at(-1) || undefined;
-    return { state: all.length ? "ok" : "silent", id, total: all.length, kept, lastUpload };
-  } catch {
-    return { state: "unreachable", id, total: 0, kept: 0 };
-  }
+  const xml = await feedXml(id);
+  if (xml == null) return { state: "no-id", id, total: 0, kept: 0 };
+  const all = parseFeed(xml);
+  if (!channel.id && all[0] && !sameChannelName(all[0].channel, channel.expect ?? channel.name)) return { state: "wrong-name", id, total: all.length, kept: 0 };
+  const kept = (await channelVideos(channel).catch(() => [] as Video[])).length;
+  const lastUpload = all.map((v) => v.published ?? "").sort().at(-1) || undefined;
+  return { state: all.length ? "ok" : "silent", id, total: all.length, kept, lastUpload };
 }

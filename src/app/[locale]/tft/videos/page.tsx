@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
+import { CategoryFilter } from "@/components/common/category-filter";
+import { isCategory } from "@/core/youtube/categories";
 import { Link } from "@/i18n/navigation";
 import { PageSources } from "@/components/common/page-sources";
 import { VideoCard } from "@/games/aoe4/components/video-card";
@@ -20,13 +22,14 @@ const GRID = "grid grid-cols-2 gap-x-2 gap-y-4 sm:gap-x-3 sm:gap-y-5 lg:grid-col
 /** Titles of tier lists, comps of the moment and meta reports. */
 const TIER = /tier ?list|compos?\b|comps?\b|meta|méta|s\+/i;
 
-async function Videos({ searchParams }: { searchParams: Promise<{ langue?: string; type?: string }> }) {
-  const { langue, type } = await searchParams;
+async function Videos({ searchParams }: { searchParams: Promise<{ langue?: string; type?: string; categorie?: string }> }) {
+  const { langue, type, categorie } = await searchParams;
+  const category = isCategory(categorie) ? categorie : undefined;
   const tier = type === "tier";
   const only = LANGS.find((l) => l === langue);
   const [t, lang] = await Promise.all([getTranslations("Tft"), getLocale() as Promise<Lang>]);
   const all = await tftVideos();
-  const videos = all.filter((v) => (!only || v.lang === only) && (!tier || TIER.test(v.title)));
+  const videos = all.filter((v) => (!only || v.lang === only) && (!tier || TIER.test(v.title)) && (!category || v.category === category));
   const meta = (v: Video) => [v.channel, v.published && shortDate(v.published, lang), v.views != null && t("views", { n: compact(v.views, lang) })].filter(Boolean).join(" · ");
   const newest = latest(all, 1)[0]?.published;
   const popular = newest ? mostViewed(videos, 8, Date.parse(newest)) : [];
@@ -36,7 +39,7 @@ async function Videos({ searchParams }: { searchParams: Promise<{ langue?: strin
         {[false, true].map((tl) => (
           <Link
             key={String(tl)}
-            href={`/tft/videos?${new URLSearchParams({ ...(only ? { langue: only } : {}), ...(tl ? { type: "tier" } : {}) })}`}
+            href={`/tft/videos?${new URLSearchParams({ ...(only ? { langue: only } : {}), ...(tl ? { type: "tier" } : {}), ...(category ? { categorie: category } : {}) })}`}
             scroll={false}
             aria-current={tl === tier ? "page" : undefined}
             className={cn(
@@ -52,7 +55,7 @@ async function Videos({ searchParams }: { searchParams: Promise<{ langue?: strin
         {[undefined, ...LANGS].map((l) => (
           <Link
             key={l ?? "all"}
-            href={`/tft/videos?${new URLSearchParams({ ...(l ? { langue: l } : {}), ...(tier ? { type: "tier" } : {}) })}`}
+            href={`/tft/videos?${new URLSearchParams({ ...(l ? { langue: l } : {}), ...(tier ? { type: "tier" } : {}), ...(category ? { categorie: category } : {}) })}`}
             scroll={false}
             aria-current={l === only ? "page" : undefined}
             className={cn(
@@ -64,6 +67,7 @@ async function Videos({ searchParams }: { searchParams: Promise<{ langue?: strin
           </Link>
         ))}
       </nav>
+      <CategoryFilter path="/tft/videos" keep={{ langue: only, type: tier ? "tier" : undefined }} current={category} />
       {all.length === 0 ? (
         <EmptyState>{t("youtubeDown")}</EmptyState>
       ) : (
@@ -103,7 +107,7 @@ export default async function TftVideos({ searchParams }: PageProps<"/[locale]/t
         <PageSources>{t("sourceYoutube", { channels: TFT_CHANNELS.map((c) => c.name).join(", ") })}</PageSources>
       </header>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
-        <Videos searchParams={searchParams as Promise<{ langue?: string; type?: string }>} />
+        <Videos searchParams={searchParams as Promise<{ langue?: string; type?: string; categorie?: string }>} />
       </Suspense>
     </div>
   );

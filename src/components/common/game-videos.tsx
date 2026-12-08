@@ -5,12 +5,13 @@ import { VideoCard } from "@/games/aoe4/components/video-card";
 import { latest, mostViewed, type Video } from "@/games/aoe4/youtube/feed";
 import { CategoryFilter } from "@/components/common/category-filter";
 import { isCategory } from "@/core/youtube/categories";
+import { FORMATS, formatOf, isFormat } from "@/games/pokemon/youtube/format";
 import { isRole, ROLES, rolesOf } from "@/games/lol/youtube/topics";
 import { compact, shortDate, type Lang } from "@/i18n/format";
 
 const LANGS = ["fr", "en"] as const;
 const GRID = "grid grid-cols-2 gap-x-2 gap-y-4 sm:gap-x-3 sm:gap-y-5 lg:grid-cols-4";
-export type VideoSearch = { langue?: string; categorie?: string; role?: string; version?: string; contenu?: string };
+export type VideoSearch = { langue?: string; categorie?: string; role?: string; version?: string; contenu?: string; format?: string };
 const VERSIONS = ["retail", "forever"] as const;
 // WoW sections: Retail has pvp, mplus, raid; Forever has pvp, pve. "pve" on Retail means mplus or raid.
 const MODES = { retail: ["pvp", "pve", "mplus", "raid"], forever: ["pvp", "pve"] } as const;
@@ -26,6 +27,7 @@ export async function GameVideos({
   ns = "GameVideos",
   roles = false,
   versions = false,
+  formats = false,
 }: {
   path: string;
   videos: () => Promise<Video[]>;
@@ -34,12 +36,15 @@ export async function GameVideos({
   roles?: boolean;
   /** Games with several versions (WoW: Retail / Forever) get a version row and a PvP / PvE row. */
   versions?: boolean;
+  /** Pokémon: a Duo / Solo / VGC row, read from the titles. */
+  formats?: boolean;
 }) {
   const sp = await searchParams;
   const only = LANGS.find((l) => l === sp.langue);
   const category = isCategory(sp.categorie) ? sp.categorie : undefined;
   const version = versions ? VERSIONS.find((v) => v === sp.version) : undefined;
   const modeList: readonly string[] = MODES[version ?? "retail"];
+  const format = formats && isFormat(sp.format) ? sp.format : undefined;
   const mode = versions && modeList.includes(sp.contenu ?? "") ? sp.contenu : undefined;
   const role = roles && isRole(sp.role) ? sp.role : undefined;
   const [t, tc, lang] = await Promise.all([getTranslations(ns as "GameVideos"), getTranslations("VideoCategories"), getLocale() as Promise<Lang>]);
@@ -49,6 +54,7 @@ export async function GameVideos({
       (!only || v.lang === only) &&
       (!category || v.category === category) &&
       (!role || rolesOf(v.title).includes(role)) &&
+      (!format || formatOf(v.title) === format) &&
       (!version || v.version === version) &&
       (!mode || v.groups?.includes(mode) || (mode === "pve" && !!v.groups?.some((g) => g === "mplus" || g === "raid"))),
   );
@@ -56,7 +62,7 @@ export async function GameVideos({
     [v.channel, v.published && shortDate(v.published, lang), v.views != null && t("views", { n: compact(v.views, lang) })].filter(Boolean).join(" · ");
   const newest = latest(all, 1)[0]?.published;
   const popular = newest ? mostViewed(videos, 8, Date.parse(newest)) : [];
-  const keep = { langue: only, categorie: category, role, version, contenu: mode };
+  const keep = { langue: only, categorie: category, role, version, contenu: mode, format };
 
   return (
     <>
@@ -88,6 +94,16 @@ export async function GameVideos({
               ]}
             />
           </>
+        )}
+        {formats && (
+          <FilterLinks
+            label={tc("formatFilter")}
+            current={format ?? "all"}
+            items={[
+              { value: "all", label: tc("format.all"), href: withParams(path, keep, { format: undefined }) },
+              ...FORMATS.map((f) => ({ value: f, label: tc(`format.${f}`), href: withParams(path, keep, { format: f }) })),
+            ]}
+          />
         )}
         <CategoryFilter path={path} keep={keep} current={category} />
         {roles && (
