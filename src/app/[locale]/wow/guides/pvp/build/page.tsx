@@ -47,15 +47,23 @@ async function Build({ searchParams }: { searchParams: Promise<Record<string, st
   );
 }
 
-export default async function Page(props: PageProps<"/[locale]/wow/guides/pvp/build">) {
-  const sp = await props.searchParams;
+async function Shell({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const sp = await searchParams;
   return (
     <div className="space-y-6">
       <BracketTabs base="/wow/guides/pvp" bracket={parseBracket(sp.mode)} />
       <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
-        <Build searchParams={props.searchParams} />
+        <Build searchParams={searchParams} />
       </Suspense>
       <WowSources />
     </div>
+  );
+}
+
+export default function Page(props: PageProps<"/[locale]/wow/guides/pvp/build">) {
+  return (
+    <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-muted/60" />}>
+      <Shell searchParams={props.searchParams} />
+    </Suspense>
   );
 }
