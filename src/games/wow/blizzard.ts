@@ -436,6 +436,16 @@ export type Profession = { name: string; skill: number; max: number; primary: bo
 /** kind: the bracket family; spec only for Shuffle and Blitz, which are rated per specialization ("Fire Mage"). */
 export type PvpBracket = { label: string; kind: "2v2" | "3v3" | "rbg" | "shuffle" | "blitz"; spec: string | null; rating: number; played: number; won: number };
 
+/** "demonhunter-havoc" or "demon-hunter-havoc" -> { cls: "Demon Hunter", spec: "Havoc" } (English names, the ones icons use). Null when the class is unknown. Pure. */
+export function specFromSlug(rest: string): { cls: string; spec: string } | null {
+  for (const c of CLASS_SLUGS) {
+    for (const form of [c, c.replace(/-/g, "")]) {
+      if (rest.startsWith(`${form}-`)) return { cls: cap(c), spec: cap(rest.slice(form.length + 1)) };
+    }
+  }
+  return null;
+}
+
 const CLASS_SLUGS = ["death-knight", "demon-hunter", "druid", "evoker", "hunter", "mage", "monk", "paladin", "priest", "rogue", "shaman", "warlock", "warrior"];
 const cap = (s: string) => s.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 
@@ -445,9 +455,8 @@ export function parseBracket(slug: string): { kind: PvpBracket["kind"]; spec: st
   if (s === "2v2" || s === "3v3" || s === "rbg") return { kind: s, spec: null };
   const m = s.match(/^(shuffle|blitz)-(.+)$/);
   if (!m) return null;
-  const cls = CLASS_SLUGS.find((c) => m[2].startsWith(`${c}-`));
-  const spec = cls ? m[2].slice(cls.length + 1) : null;
-  return { kind: m[1] as "shuffle" | "blitz", spec: cls && spec ? `${cap(spec)} ${cap(cls)}` : cap(m[2]) };
+  const found = specFromSlug(m[2]);
+  return { kind: m[1] as "shuffle" | "blitz", spec: found ? `${found.spec} ${found.cls}` : cap(m[2]) };
 }
 export type Extras = {
   professions: Profession[];
@@ -565,12 +574,24 @@ export async function getGuild(region: string, realm: string, name: string, loca
   }
 }
 
-export type PvpEntry = { rank: number; name: string; realmSlug: string; faction: string; rating: number; played: number; won: number };
-export const PVP_BRACKETS = ["2v2", "3v3", "rbg"] as const;
+export type PvpEntry = { rank: number; name: string; realmSlug: string; faction: string; rating: number; played: number; won: number; cls?: string; spec?: string };
+export const PVP_BRACKETS = ["2v2", "3v3", "shuffle", "blitz", "rbg"] as const;
 export type PvpBracketId = (typeof PVP_BRACKETS)[number];
+/** Solo Shuffle and Blitz have one ladder per specialization (class and spec come with the entry); the others are one ladder. */
+export const isSpecBracket = (b: PvpBracketId) => b === "shuffle" || b === "blitz";
 
-/** Top of the current PvP season for a bracket (dynamic game data). Class is not in this feed. Null when unreachable. */
-export async function getPvpLeaderboard(bracket: PvpBracketId, region = "eu", locale = "fr_FR"): Promise<{ season: number; entries: PvpEntry[] } | null> {
+type RawBoard = { entries?: { character?: { name?: string; realm?: { slug?: string } }; faction?: { type?: string }; rank?: number; rating?: number; season_match_statistics?: { played?: number; won?: number } }[] };
+const toEntries = (lb: RawBoard, spec?: { cls: string; spec: string }): PvpEntry[] =>
+  (lb.entries ?? []).flatMap((e) =>
+    e.character?.name && e.character.realm?.slug ? [{ rank: e.rank ?? 0, name: e.character.name, realmSlug: e.character.realm.slug, faction: e.faction?.type ?? "", rating: e.rating ?? 0, played: e.season_match_statistics?.played ?? 0, won: e.season_match_statistics?.won ?? 0, ...spec }] : [],
+  );
+
+/**
+ * Top of the current PvP season for a bracket (dynamic game data), best first, at most `limit` entries (the sample the tier lists read).
+ * 2v2, 3v3 and rated battlegrounds: one ladder, class not in the feed. Shuffle and Blitz: the ladders of every spec merged by rating,
+ * with class and spec. Null when unreachable.
+ */
+export async function getPvpLeaderboard(bracket: PvpBracketId, region = "eu", locale = "fr_FR", limit = 100): Promise<{ season: number; entries: PvpEntry[] } | null> {
   "use cache: remote";
   const t = await token();
   if (!t) return null;
@@ -582,15 +603,24 @@ export async function getPvpLeaderboard(bracket: PvpBracketId, region = "eu", lo
     const idx = await get<{ current_season?: { id?: number } }>("pvp-season/index");
     const id = idx?.current_season?.id;
     if (!id) throw new Error("Blizzard PvP season unreadable");
-    const lb = await get<{ entries?: { character?: { name?: string; realm?: { slug?: string } }; faction?: { type?: string }; rank?: number; rating?: number; season_match_statistics?: { played?: number; won?: number } }[] }>(`pvp-season/${id}/pvp-leaderboard/${bracket}`);
-    if (!lb) throw new Error("Blizzard PvP leaderboard unreadable");
+    let entries: PvpEntry[];
+    if (isSpecBracket(bracket)) {
+      const list = await get<{ leaderboards?: { key?: { href?: string } }[] }>(`pvp-season/${id}/pvp-leaderboard/index`);
+      const slugs = (list?.leaderboards ?? []).flatMap((l) => {
+        const slug = l.key?.href?.split("/pvp-leaderboard/")[1]?.split("?")[0] ?? "";
+        const spec = slug.startsWith(`${bracket}-`) ? specFromSlug(slug.slice(bracket.length + 1)) : null;
+        return spec ? [{ slug, spec }] : [];
+      });
+      if (slugs.length === 0) throw new Error(`Blizzard has no ${bracket} ladder`);
+      const boards = await Promise.all(slugs.map(async ({ slug, spec }) => toEntries((await get<RawBoard>(`pvp-season/${id}/pvp-leaderboard/${slug}`)) ?? {}, spec).slice(0, 150)));
+      entries = boards.flat().sort((a, b) => b.rating - a.rating).map((e, i) => ({ ...e, rank: i + 1 }));
+    } else {
+      const lb = await get<RawBoard>(`pvp-season/${id}/pvp-leaderboard/${bracket}`);
+      if (!lb) throw new Error("Blizzard PvP leaderboard unreadable");
+      entries = toEntries(lb);
+    }
     cacheLife("hours");
-    return {
-      season: id,
-      entries: (lb.entries ?? []).flatMap((e) =>
-        e.character?.name && e.character.realm?.slug ? [{ rank: e.rank ?? 0, name: e.character.name, realmSlug: e.character.realm.slug, faction: e.faction?.type ?? "", rating: e.rating ?? 0, played: e.season_match_statistics?.played ?? 0, won: e.season_match_statistics?.won ?? 0 }] : [],
-      ).slice(0, 100),
-    };
+    return { season: id, entries: entries.slice(0, limit) };
   } catch (e) {
     console.error(e);
     cacheLife("minutes");

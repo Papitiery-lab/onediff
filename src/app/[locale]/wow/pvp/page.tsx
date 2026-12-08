@@ -36,7 +36,7 @@ async function Board({ searchParams }: { searchParams: Promise<Record<string, st
               <Link href={`/wow/personnage/eu/${e.realmSlug}/${encodeURIComponent(e.name)}`} className="flex items-center gap-3 py-2.5 text-sm hover:text-brand-text">
                 <span className="score w-10 shrink-0 text-muted-foreground">#{e.rank}</span>
                 <span className="min-w-0 flex-1 truncate font-medium">
-                  {e.name} <span className="text-xs text-muted-foreground">{e.realmSlug}</span>
+                  {e.name} <span className="text-xs text-muted-foreground">{e.spec && e.cls ? `${e.spec} ${e.cls} · ` : ""}{e.realmSlug}</span>
                 </span>
                 <span className="hidden shrink-0 text-xs text-muted-foreground sm:inline">{e.played > 0 ? t("record", { won: e.won, played: e.played }) : ""}</span>
                 <span className="score w-14 shrink-0 text-right text-lg font-bold">{e.rating}</span>

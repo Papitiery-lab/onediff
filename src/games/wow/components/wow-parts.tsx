@@ -4,7 +4,9 @@ import { Link } from "@/i18n/navigation";
 import { PageSources } from "@/components/common/page-sources";
 import type { Tournament } from "@/esport/liquipedia/tournaments";
 import { intlLocale, type Lang } from "@/i18n/format";
-import { WOW_REGIONS } from "@/games/wow/model";
+import { Autocomplete } from "@/components/common/autocomplete";
+import { characterPath, WOW_REGIONS, type WowRegion } from "@/games/wow/model";
+import { searchCharacters } from "@/games/wow/raiderio";
 
 const INPUT = "h-14 w-full rounded-[14px] border border-info bg-info-surface px-5 text-lg placeholder:text-muted-foreground focus:outline-none sm:h-[72px] sm:px-6 sm:text-xl";
 
@@ -13,8 +15,19 @@ export async function CharacterSearch({ forever = false }: { forever?: boolean }
   const t = await getTranslations("Wow");
   return (
     <form action="/wow/personnage" role="search" className="mx-auto flex max-w-[1040px] flex-col items-stretch gap-2.5 sm:flex-row sm:flex-wrap sm:items-center lg:flex-nowrap">
-      <input name="q" type="text" required autoComplete="off" aria-label={t("searchLabel")} placeholder={forever ? t("foreverPlaceholder") : t("searchPlaceholder")} className={`${INPUT} min-w-0 flex-1`} />
-      <input type="hidden" name="version" value={forever ? "forever" : "retail"} />
+      {forever ? (
+        <input name="q" type="text" required autoComplete="off" aria-label={t("searchLabel")} placeholder={t("foreverPlaceholder")} className={`${INPUT} min-w-0 flex-1`} />
+      ) : (
+        <Autocomplete source="wow" type="text" label={t("searchLabel")} placeholder={t("searchPlaceholder")} className="min-w-0 flex-1" inputClassName={INPUT} />
+      )}
+      {forever ? (
+        <input type="hidden" name="version" value="forever" />
+      ) : (
+        <select name="version" aria-label={t("version")} defaultValue="retail" className="h-12 rounded-[14px] border border-border bg-card px-4 text-sm sm:h-[52px]">
+          <option value="retail">Retail</option>
+          <option value="forever">Forever</option>
+        </select>
+      )}
       <select name="region" aria-label={t("region")} defaultValue="eu" className="h-12 rounded-[14px] border border-border bg-card px-4 text-sm sm:h-[52px]">
         {WOW_REGIONS.map((r) => (
           <option key={r} value={r}>
@@ -29,6 +42,47 @@ export async function CharacterSearch({ forever = false }: { forever?: boolean }
         </Link>
       )}
     </form>
+  );
+}
+
+/**
+ * When a character is not found: what was looked for, where it may have gone wrong, and the characters
+ * of a similar name that Raider.io does know (any region), so that nobody ends on a bare "nothing".
+ */
+export async function NotFoundHelp({ message, name }: { message: string; name: string }) {
+  const [t, similar] = await Promise.all([getTranslations("Wow"), searchCharacters(name).catch(() => null)]);
+  const hits = (similar ?? []).slice(0, 6);
+  return (
+    <div className="space-y-5 rounded-xl border border-dashed border-border bg-card/40 p-5 sm:p-6">
+      <p className="font-medium">{message}</p>
+      <div className="space-y-2">
+        <h2 className="text-sm font-semibold text-muted-foreground">{t("helpTitle")}</h2>
+        <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+          <li>{t("helpRegion")}</li>
+          <li>{t("helpRealm")}</li>
+          <li>{t("helpSpelling")}</li>
+          <li>{t("helpPaste")}</li>
+          <li>{t("helpLogin")}</li>
+        </ul>
+      </div>
+      {hits.length > 0 && (
+        <div className="space-y-2">
+          <h2 className="text-sm font-semibold text-muted-foreground">{t("similarTitle")}</h2>
+          <ul className="flex flex-wrap gap-2">
+            {hits.map((h) => (
+              <li key={`${h.region}-${h.realmSlug}-${h.name}`}>
+                <Link href={characterPath({ region: h.region as WowRegion, realm: h.realmSlug, name: h.name })} className="inline-flex min-h-11 items-center rounded-lg border border-border bg-card px-3 text-sm transition-colors hover:border-brand/60">
+                  <span className="font-medium">{h.name}</span>
+                  <span className="ml-2 text-muted-foreground">
+                    {h.realm} · {h.region.toUpperCase()}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
   );
 }
 

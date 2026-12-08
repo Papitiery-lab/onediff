@@ -17,13 +17,15 @@ export type CharacterRef = { region: WowRegion; realm: string; name: string };
 export function parseCharacter(raw: string, region: WowRegion = "eu"): CharacterRef | null {
   let s = raw.trim();
   if (!s) return null;
-  const url = s.match(/(?:armory\/)?character\/(?:([a-z]{2})\/)?([^/?#\s]+)(?:\/([^/?#\s]+))?/i);
-  if (/^https?:\/\//i.test(s) && url) {
-    const p = url[1]?.toLowerCase();
-    if (p && isRegion(p) && url[3]) return clean({ region: p, realm: url[2], name: url[3] });
-    const euUs = s.match(/\/armory\/character\/([a-z]{2})\/([^/?#]+)\/([^/?#]+)/i);
-    if (euUs && isRegion(euUs[1].toLowerCase())) return clean({ region: euUs[1].toLowerCase() as WowRegion, realm: euUs[2], name: euUs[3] });
-    s = url[2];
+  if (/^(https?:\/\/|www\.|murlok\.io|raider\.io|raiderio\.com|worldofwarcraft\.)/i.test(s)) {
+    // murlok.io/character/eu/blackrock/smitedk/pvp, raider.io/characters/eu/blackrock/smitedk,
+    // blizzard.com/…/character/eu/hyjal/algea or …/armory/character/algea-vivelune.
+    const path = s.replace(/^[a-z]+:\/\//i, "").replace(/[?#].*$/, "");
+    const full = path.match(/\/characters?\/([a-z]{2})\/([^/]+)\/([^/]+)/i);
+    if (full && isRegion(full[1].toLowerCase())) return clean({ region: full[1].toLowerCase() as WowRegion, realm: full[2], name: full[3] });
+    const one = path.match(/\/characters?\/([^/]+)/i);
+    if (!one) return null;
+    s = one[1];
   }
   const paren = s.match(/^(\S+)\s*\(([^)]+)\)$/);
   if (paren) return clean({ region, realm: paren[2], name: paren[1] });
@@ -33,9 +35,22 @@ export function parseCharacter(raw: string, region: WowRegion = "eu"): Character
   return clean({ region, name: parts[0], realm: parts.slice(1).join("-") });
 }
 
+const decode = (v: string) => {
+  try {
+    return decodeURIComponent(v);
+  } catch {
+    return v;
+  }
+};
+
+/** A realm's Blizzard slug: no accents, no apostrophes, hyphens for spaces ("Chants éternels" gives "chants-eternels"). */
+export function realmSlug(realm: string): string {
+  return decode(realm).normalize("NFD").replace(/\p{M}/gu, "").trim().toLowerCase().replace(/['’]/g, "").replace(/\s+/g, "-");
+}
+
 function clean(c: CharacterRef): CharacterRef | null {
-  const name = decodeURIComponent(c.name).trim();
-  const realm = decodeURIComponent(c.realm).trim().toLowerCase().replace(/['’]/g, "").replace(/\s+/g, "-");
+  const name = decode(c.name).trim();
+  const realm = realmSlug(c.realm);
   if (name.length < 2 || name.length > 24 || realm.length < 2) return null;
   return { region: c.region, realm, name };
 }

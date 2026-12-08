@@ -9,13 +9,15 @@ import { foldText, fuzzyRank } from "@/lib/fuzzy";
 import { HEROES, fold, heroPortrait } from "@/games/hots/model";
 import { getTft } from "@/games/tft/data/ddragon";
 import { searchPlayers as searchSc2Players } from "@/games/sc2/pulse/client";
+import { searchCharacters } from "@/games/wow/raiderio";
+import { characterPath, parseCharacter, realmSlug } from "@/games/wow/model";
 import { ITEMS, itemName, MOVES, moveName, SPECIES, speciesName, typeName } from "@/games/pokemon/dex";
 
 /** One suggestion under a search field. */
 /** `value` is what a form receives when the pick fills the field (a profile id for players). */
 export type Suggestion = { label: string; href: string; detail?: string; icon?: string; group?: string; value?: string };
 
-export const SOURCES = ["aoe4", "encyclopedie", "unites", "batiments", "technologies", "joueurs-aoe4", "champions", "objets", "joueurs-sc2", "pokemon", "tft", "hots"] as const;
+export const SOURCES = ["aoe4", "encyclopedie", "unites", "batiments", "technologies", "joueurs-aoe4", "champions", "objets", "joueurs-sc2", "pokemon", "tft", "hots", "wow"] as const;
 export type Source = (typeof SOURCES)[number];
 const isSource = (s: string | null): s is Source => SOURCES.includes(s as Source);
 
@@ -91,6 +93,24 @@ async function suggest(source: Source, q: string, lang: Lang): Promise<Suggestio
     }
     case "hots":
       return fuzzyRank(q, HEROES, (h) => [h.name, fold(h.name)], (h) => h.name).map((h) => ({ label: h.name, href: `/hots/heros/${h.slug}`, icon: heroPortrait(h.slug), group: "Héros" }));
+    case "wow": {
+      // A pasted address or "name realm" goes straight to its sheet; a name lists the characters Raider.io knows (any alphabet, accents too).
+      const direct = parseCharacter(q);
+      const first = direct ? direct.name : q.split(/[\s-]+/)[0];
+      const realmPart = direct ? direct.realm : realmSlug(q.split(/[\s-]+/).slice(1).join(" "));
+      const found = (await searchCharacters(first)) ?? [];
+      const wanted = realmPart ? found.filter((h) => h.realmSlug.startsWith(realmPart) || realmSlug(h.realm).startsWith(realmPart)) : found;
+      const mine = (wanted.length > 0 ? wanted : found).slice(0, 8).map((h) => ({
+        label: h.name,
+        href: characterPath({ region: h.region as "eu", realm: h.realmSlug, name: h.name }),
+        detail: [h.realm, h.region.toUpperCase(), h.cls].filter(Boolean).join(" · "),
+        icon: h.thumbnail ?? undefined,
+      }));
+      if (direct && !mine.some((m) => m.href === characterPath(direct))) {
+        mine.unshift({ label: direct.name, href: characterPath(direct), detail: `${direct.realm} · ${direct.region.toUpperCase()}`, icon: undefined });
+      }
+      return mine;
+    }
     case "tft": {
       const d = await getTft();
       if (!d) return [];
