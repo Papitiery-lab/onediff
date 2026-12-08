@@ -35,6 +35,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("WoW : tier list Mythique+ par donjon et compos qui gagnent", "WoW: Mythic+ tier list per dungeon and winning compositions"),
         items: [
+          b("La cote Mythique+ des joueurs s'affiche toujours, même quand la saison en cours n'a pas encore de score : on montre alors la dernière saison notée.", "A player's Mythic+ rating always shows, even when the current season has no score yet: the latest scored season is shown instead."),
           b("La tier list Mythique+ se filtre par donjon : choisis le tien et vois les spés les plus jouées dans ses meilleures clés.", "The Mythic+ tier list can be filtered by dungeon: pick yours and see the most played specs in its best keys."),
           b("Nouveau : les compos de groupe les plus jouées (tank, soigneur et trois DPS), avec les icônes de spé.", "New: the most played group compositions (tank, healer and three DPS), shown with spec icons."),
           b("La page Mythique+ est plus légère : les explications se déplient à la demande.", "The Mythic+ page is lighter: explanations unfold on demand."),
