@@ -675,6 +675,7 @@
     "description": "Player profiles, game analysis, patch notes, tier lists and esports. No ads."
   },
   "Layout": {
+    "skipToContent": "Skip to content",
     "home": "1DIFF, home",
     "searchLabel": "Search for a civ, a unit, a building or a tech",
     "searchPlaceholder": "Civ, unit, building, tech…",

@@ -1,3 +1,4 @@
+import { limitByIp } from "@/core/account/rate-limit";
 import { searchPlayers } from "@/games/aoe4/aoe4world/client";
 import { forgivingPlayerSearch } from "@/games/aoe4/aoe4world/forgiving-search";
 import type { Lang } from "@/i18n/format";
@@ -151,6 +152,8 @@ export async function GET(req: Request) {
   const q = sp.get("q")?.trim() ?? "";
   // Players come from aoe4world, which needs 3 letters; the local lists answer from 2.
   if (!isSource(source) || q.length < (source === "joueurs-aoe4" || source === "joueurs-sc2" ? 3 : 2)) return Response.json({ hits: [] });
+  const limited = await limitByIp(req, "api:suggestions", 120, 1, { hits: [] });
+  if (limited) return limited;
   try {
     const lang: Lang = sp.get("lang") === "en" ? "en" : "fr";
     const hits = await suggest(source, q, lang);

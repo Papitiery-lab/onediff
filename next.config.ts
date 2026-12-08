@@ -4,7 +4,23 @@ import createNextIntlPlugin from "next-intl/plugin";
 // Reads src/i18n/request.ts (language of each page and its texts in messages/).
 const withNextIntl = createNextIntlPlugin();
 
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com",
+  "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.twitch.tv https://keystone.guru",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+].join("; ");
+
 const nextConfig: NextConfig = {
+  // No "X-Powered-By: Next.js" on every answer.
+  poweredByHeader: false,
   /* config options here */
   cacheComponents: true,
   // Unknown addresses get app/global-not-found.tsx (the root layout sits under [locale]).
@@ -34,6 +50,18 @@ const nextConfig: NextConfig = {
   // The service worker must never be cached, or the installed apps would miss updates.
   async headers() {
     return [
+      {
+        // Basic hardening on every page. The CSP is Report-Only on purpose: it blocks nothing, the browser console
+        // lists what a strict policy would block. The theme script and JSON-LD are inline, so scripts keep 'unsafe-inline' for now.
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Content-Security-Policy-Report-Only", value: CSP },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+        ],
+      },
       {
         source: "/sw.js",
         headers: [

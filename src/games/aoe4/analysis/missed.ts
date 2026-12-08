@@ -1,4 +1,4 @@
-import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
+import { tl } from "@/i18n/analysis-lang";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { computeFacts } from "./aoe4";
 import type { Reading } from "./matchup";
@@ -163,7 +163,6 @@ export function missedReadings(summary: GameSummary, profileId: number): Reading
 
   const holy = holyReport(summary, Number(me.team));
   const team = summary.players.filter((p) => Number(p.team) === Number(me.team)).length > 1;
-  const we = team ? tl("ton équipe", "your team") : tl("toi", "you");
   const after = holy.castleAt === null ? 0 : summary.duration - holy.castleAt;
   const mineAny = holy.mine.sites.length + holy.mine.relics.length > 0;
   const theirsAny = holy.theirs.sites.length + holy.theirs.relics.length > 0;

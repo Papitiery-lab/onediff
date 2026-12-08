@@ -27,6 +27,17 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Tout le site", "Whole site"),
+        items: [
+          b("Protection de base ajoutée sur chaque page (pas d'affichage dans un cadre externe, liens plus respectueux de ta vie privée).", "Basic protection added to every page (no display inside external frames, links that respect your privacy)."),
+          b("Un lien « Aller au contenu » apparaît quand tu navigues au clavier (touche Tab).", "A \"Skip to content\" link appears when you browse with the keyboard (Tab key)."),
+          b("La recherche, les suggestions, les pronostics et les défis Pokémon limitent maintenant le nombre de demandes par minute, pour éviter les abus sans gêner un usage normal.", "Search, suggestions, predictions and Pokémon challenges now cap the number of requests per minute, to prevent abuse without getting in the way of normal use."),
+          b("Les pages Classement des pros AoE IV, Regarder et l'encyclopédie StarCraft II ne débordent plus sur téléphone, et les petites initiales des icônes StarCraft II restent lisibles.", "The AoE IV pro ranking, Watch and StarCraft II encyclopedia pages no longer overflow on phones, and the small initials on StarCraft II icons stay readable."),
+          b("WoW Forever : les pages Méta et Guides ont chacune leur titre d'onglet.", "WoW Forever: the Meta and Guides pages each have their own tab title."),
+          b("Ta connexion par compte lié expire maintenant au bout d'un an, de façon signée (plus sûr si un cookie fuite).", "Your linked-account sign-in now expires after a year, with a signed expiry (safer if a cookie ever leaks)."),
+        ],
+      },
+      {
         title: b("Pronostics et 1Coins", "Predictions and 1Coins"),
         items: [
           b("Le solde est visible sur toutes les pages, sur ordinateur comme sur téléphone, en jour comme en nuit. Un appui ouvre les pronostics.", "The balance shows on every page, on desktop and phone, in day and night mode. Tap it to open predictions."),
@@ -36,6 +47,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("AoE IV : ton Top 3 pour progresser", "AoE IV: your Top 3 to improve"),
         items: [
+          b("Une partie de moins de 6 minutes n'est plus notée : on affiche « Partie trop courte pour être notée » au lieu d'une note trompeuse.", "A game under 6 minutes is no longer scored: we show \"Game too short to be scored\" instead of a misleading mark."),
           b("Le Top 3 s'enrichit : il repère aussi les unités qui perdent l'échange contre l'armée en face (avec quoi les remplacer) et, en 1v1, ton nombre de villageois à 10:00 comparé aux joueurs Conquérant.", "The Top 3 grows: it also spots units that lose the trade against the army in front (and what to swap them for) and, in 1v1, your villager count at 10:00 against Conqueror players."),
           b("Jusqu'à 3 points forts s'affichent désormais sous les priorités : combats rentables, bons choix d'unités, villageois bien protégés, objectif de villageois atteint, réserve bien dépensée, Féodal en avance ou villageois au niveau des meilleurs.", "Up to 3 strengths now show under the priorities: profitable fights, good unit choices, well-protected villagers, villager goal reached, well-spent bank, early Feudal or villagers on par with the best."),
           b("En tête de chaque analyse de partie, jusqu'à 3 priorités classées par impact estimé (réserve non dépensée, centres-villes à l'arrêt, villageois perdus, combats, Féodal comparé à ton rang), chacune avec comment s'améliorer. Aucune si la partie est bien jouée.", "At the top of every game analysis, up to 3 priorities ranked by estimated impact (unspent resources, idle Town Centers, villagers lost, fights, Feudal against your rank), each with how to improve. None when the game was well played."),

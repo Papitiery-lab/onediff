@@ -31,8 +31,8 @@ function Row({ g, lang, t }: { g: WatchGame; lang: Lang; t: Awaited<ReturnType<t
   );
   const btn = "inline-flex h-9 items-center rounded-md px-3 text-sm font-medium";
   return (
-    <li className={cn("grid gap-3 rounded-xl border bg-card p-3 sm:grid-cols-[1fr_auto] sm:items-center", g.result === "win" ? "border-l-4 border-l-success" : g.result === "loss" ? "border-l-4 border-l-danger" : "border-border")}>
-      <div className="min-w-0 space-y-1.5">
+    <li className={cn("grid grid-cols-[minmax(0,1fr)] gap-3 rounded-xl border bg-card p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center", g.result === "win" ? "border-l-4 border-l-success" : g.result === "loss" ? "border-l-4 border-l-danger" : "border-border")}>
+      <div className="min-w-0 space-y-1.5 [overflow-wrap:anywhere]">
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
           {g.result && (
             <span className={cn("rounded px-2 py-0.5 text-xs font-bold uppercase", g.result === "win" ? "bg-success text-white" : "bg-danger text-white")}>

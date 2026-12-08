@@ -1,3 +1,4 @@
+import { throttled, tooMany } from "@/core/account/rate-limit";
 import { currentUser } from "@/core/account/current";
 import { placePrediction, removePrediction, wallet } from "@/core/predictions/store";
 import { startTime, votingState } from "@/core/predictions/scoring";
@@ -17,6 +18,7 @@ async function read(req: Request): Promise<{ game: PredGame; tournament: string;
 export async function POST(req: Request) {
   const c = await currentUser();
   if (!c) return bad("signin", 401);
+  if (await throttled(c.db, `api:pronostics:${c.user.id}`, 40, 1)) return tooMany();
   const b = await read(req);
   if (!b || !b.pick) return bad("invalid");
   const t = await loadTournament(b.game, b.tournament);
@@ -43,6 +45,7 @@ export async function POST(req: Request) {
 export async function DELETE(req: Request) {
   const c = await currentUser();
   if (!c) return bad("signin", 401);
+  if (await throttled(c.db, `api:pronostics:${c.user.id}`, 40, 1)) return tooMany();
   const b = await read(req);
   if (!b) return bad("invalid");
   await removePrediction(c.db, c.user.id, b.game, b.tournament, b.matchKey);

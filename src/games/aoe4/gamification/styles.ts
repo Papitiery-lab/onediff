@@ -1,4 +1,4 @@
-import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
+import { tl, lz } from "@/i18n/analysis-lang";
 import type { OpeningKey } from "@/games/aoe4/analysis/insights";
 import { tierFor, type TierProgress } from "@/core/gamification/tiers";
 import { MASTERY_LADDER } from "./mastery";
