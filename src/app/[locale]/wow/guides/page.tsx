@@ -1,18 +1,18 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { ExtLink, WowSources } from "@/games/wow/components/wow-parts";
+import { WowSources } from "@/games/wow/components/wow-parts";
 
 export async function generateMetadata() {
   return { title: (await getTranslations("Wow"))("guidesTitle") };
 }
 
-const SITES = [
-  { k: "iv", href: "https://www.icy-veins.com/wow/" },
-  { k: "wowhead", href: "https://www.wowhead.com/fr" },
-  { k: "judge", href: "https://www.judgehype.com/" },
-  { k: "mamytwink", href: "https://www.mamytwink.com/" },
-  { k: "raiderio", href: "https://raider.io" },
-  { k: "wcl", href: "https://www.warcraftlogs.com" },
+const CARDS = [
+  { href: "/wow/guides/butin", k: "pveLoot", text: "pveLootText" },
+  { href: "/wow/guides/builds", k: "pveBuilds", text: "buildsIntro" },
+  { href: "/wow/talents", k: "wowTalents", text: "talentsPageIntro" },
+  { href: "/wow/mythique-plus/tier-list", k: "tierTitle", text: "tierIntro" },
+  { href: "/wow/routes", k: "routesTitle", text: "routesIntro" },
+  { href: "/wow/guides/pvp", k: "pvpTitle", text: "pvpIntro" },
 ] as const;
 
 export default async function Page() {
@@ -23,21 +23,16 @@ export default async function Page() {
         <h1 className="text-4xl font-semibold tracking-tight">{t("pveTitle")}</h1>
         <p className="max-w-prose text-muted-foreground">{t("pveIntro")}</p>
       </header>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Link href="/wow/guides/butin" className="rounded-xl border border-border bg-card p-4 transition-colors hover:border-brand/60">
-          <p className="font-semibold">{t("pveLoot")}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{t("pveLootText")}</p>
-        </Link>
-        <Link href="/wow/guides/builds" className="rounded-xl border border-border bg-card p-4 transition-colors hover:border-brand/60">
-          <p className="font-semibold">{t("pveBuilds")}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{t("buildsIntro")}</p>
-        </Link>
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2">
-        {SITES.map((s) => (
-          <ExtLink key={s.k} href={s.href} title={t(`site_${s.k}`)} hint={t(`site_${s.k}_hint`)} />
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {CARDS.map((c) => (
+          <li key={c.href}>
+            <Link href={c.href} className="block h-full rounded-xl border border-border bg-card p-4 transition-colors hover:border-brand/60">
+              <p className="font-semibold">{c.k === "wowTalents" ? t("talentsPageTitle") : t(c.k)}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{t(c.text)}</p>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
       <WowSources />
     </div>
   );

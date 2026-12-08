@@ -14,14 +14,7 @@ export async function CharacterSearch({ forever = false }: { forever?: boolean }
   return (
     <form action="/wow/personnage" role="search" className="mx-auto flex max-w-[1040px] flex-col items-stretch gap-2.5 sm:flex-row sm:flex-wrap sm:items-center lg:flex-nowrap">
       <input name="q" type="text" required autoComplete="off" aria-label={t("searchLabel")} placeholder={forever ? t("foreverPlaceholder") : t("searchPlaceholder")} className={`${INPUT} min-w-0 flex-1`} />
-      {forever ? (
-        <input type="hidden" name="version" value="forever" />
-      ) : (
-        <select name="version" aria-label={t("version")} defaultValue="retail" className="h-12 rounded-[14px] border border-border bg-card px-4 text-sm sm:h-[52px]">
-          <option value="retail">Retail</option>
-          <option value="forever">Forever</option>
-        </select>
-      )}
+      <input type="hidden" name="version" value={forever ? "forever" : "retail"} />
       <select name="region" aria-label={t("region")} defaultValue="eu" className="h-12 rounded-[14px] border border-border bg-card px-4 text-sm sm:h-[52px]">
         {WOW_REGIONS.map((r) => (
           <option key={r} value={r}>

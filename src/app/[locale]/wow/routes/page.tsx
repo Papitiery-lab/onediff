@@ -5,7 +5,7 @@ import { ExternalLink } from "lucide-react";
 import { EmptyState } from "@/components/common/empty-state";
 import { getSeason } from "@/games/wow/raiderio";
 import { WowSources } from "@/games/wow/components/wow-parts";
-import { routesFor } from "@/games/wow/routes";
+import { RouteEmbeds } from "@/games/wow/components/route-embeds";
 
 export async function generateMetadata() {
   return { title: (await getTranslations("Wow"))("routesTitle") };
@@ -23,10 +23,11 @@ async function List() {
             <h2 className="min-w-0 flex-1 truncate text-lg font-semibold">{d.name}</h2>
             <span className="score text-sm text-muted-foreground">{d.timerMs ? `${Math.round(d.timerMs / 60000)} min` : ""}</span>
           </div>
-          {routesFor(d.name).map((key) => (
-            <iframe key={key} src={`https://keystone.guru/route/${key}/embed`} title={d.name} loading="lazy" className="mt-3 h-[420px] w-full rounded-lg border border-border" />
-          ))}
-          {routesFor(d.name).length === 0 && <p className="mt-3 text-sm text-muted-foreground">{t("routesSoon")}</p>}
+          <div className="mt-3">
+            <Suspense fallback={<div className="h-12 animate-pulse rounded-lg bg-muted/60" />}>
+              <RouteEmbeds dungeon={d.name} />
+            </Suspense>
+          </div>
         </li>
       ))}
     </ul>

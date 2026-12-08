@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Award, Hammer, Swords } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { num, shortDate, type Lang } from "@/i18n/format";
-import type { Extras } from "@/games/wow/blizzard";
+import type { Extras, PvpBracket } from "@/games/wow/blizzard";
 import type { CharacterLogs } from "@/games/wow/wcl";
 import type { Character } from "@/games/wow/raiderio";
 
@@ -27,21 +27,55 @@ export async function SeasonsBlock({ seasons, names }: { seasons: Character["sea
   );
 }
 
+const KINDS = ["2v2", "3v3", "shuffle", "blitz", "rbg"] as const;
+
+/** The best rating of a bracket family (for Shuffle and Blitz, the best of the specializations played). */
+function best(extras: Extras | null, kind: (typeof KINDS)[number]) {
+  return [...(extras?.pvp ?? [])].filter((b) => b.kind === kind).sort((a, b) => b.rating - a.rating)[0] ?? null;
+}
+
+/** The ratings strip at the top of a sheet: Mythic+ score and every PvP rating (2v2, 3v3, Solo Shuffle, Blitz, rated battlegrounds). A missing one shows a dash. */
+export async function RatingsStrip({ mplus, season, extras }: { mplus: number | null; season?: string; extras: Extras | null }) {
+  const t = await getTranslations("Wow");
+  const tile = "min-w-0 rounded-xl border border-border bg-card px-3 py-2.5";
+  return (
+    <section aria-label={t("ratingsTitle")} className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+      <div className={`${tile} border-brand/50`}>
+        <p className="truncate text-xs text-muted-foreground">{t("ratingMplus")}</p>
+        <p className="score text-2xl font-extrabold">{mplus != null && mplus > 0 ? Math.round(mplus) : "–"}</p>
+        {season && <p className="truncate text-xs text-muted-foreground">{season}</p>}
+      </div>
+      {KINDS.map((k) => {
+        const b = best(extras, k);
+        return (
+          <div key={k} className={tile}>
+            <p className="truncate text-xs text-muted-foreground">{t(`bracket_${k}` as "bracket_2v2")}</p>
+            <p className="score text-2xl font-extrabold">{b ? b.rating : "–"}</p>
+            <p className="truncate text-xs text-muted-foreground">{b ? [b.spec, b.played > 0 && t("record", { won: b.won, played: b.played })].filter(Boolean).join(" · ") : " "}</p>
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
 export async function PvpBlock({ extras }: { extras: Extras }) {
   const t = await getTranslations("Wow");
+  const order = (k: PvpBracket["kind"]) => KINDS.indexOf(k);
+  const list = [...extras.pvp].sort((a, b) => order(a.kind) - order(b.kind) || b.rating - a.rating);
   return (
     <section className={CARD}>
       <h2 className="mb-3 flex items-center gap-2 text-lg font-semibold">
         <Swords className="size-5 text-brand-text" aria-hidden /> {t("pvpTitle")}
       </h2>
       <p className="mb-3 text-sm text-muted-foreground">{[extras.honorLevel != null && t("honorLevel", { n: extras.honorLevel }), extras.honorableKills != null && t("honorKills", { n: extras.honorableKills.toLocaleString("fr-FR") })].filter(Boolean).join(" · ")}</p>
-      {extras.pvp.length === 0 ? (
+      {list.length === 0 ? (
         <p className="text-sm text-muted-foreground">{t("pvpNone")}</p>
       ) : (
         <ul className="grid gap-2 sm:grid-cols-3">
-          {extras.pvp.map((b) => (
+          {list.map((b) => (
             <li key={b.label} className="rounded-lg border border-border bg-background/50 px-3 py-2">
-              <p className="text-xs text-muted-foreground">{t(`bracket_${b.label}` as "bracket_2v2")}</p>
+              <p className="text-xs text-muted-foreground">{[t(`bracket_${b.kind}` as "bracket_2v2"), b.spec].filter(Boolean).join(" · ")}</p>
               <p className="score text-2xl font-bold">{b.rating}</p>
               {b.played > 0 && <p className="text-xs text-muted-foreground">{t("record", { won: b.won, played: b.played })}</p>}
             </li>
@@ -118,9 +152,12 @@ export async function LogsBlock({ logs, url }: { logs: CharacterLogs; url: strin
           </li>
         ))}
       </ul>
-      <a href={url} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-medium text-brand-text hover:underline">
-        {t("openLogs")}
-      </a>
+      <p className="mt-3 text-xs text-muted-foreground">
+        {t("creditLogs")}{" "}
+        <a href={url} target="_blank" rel="noopener" className="underline">
+          Warcraft Logs
+        </a>
+      </p>
     </section>
   );
 }

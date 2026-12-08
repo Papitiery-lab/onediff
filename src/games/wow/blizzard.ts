@@ -338,16 +338,20 @@ async function loadArmory(region: string, path: string, namespace: string, local
 }
 
 
-export type TalentNode = { id: number; row: number; col: number; choice: boolean; names: string[]; talentIds: number[]; max: number };
+export type TalentChoice = { id: number; name: string; desc: string; spellId: number | null; icon: string | null };
+export type TalentNode = { id: number; row: number; col: number; choice: boolean; names: string[]; talentIds: number[]; max: number; unlocks: number[]; icon: string | null; talents: TalentChoice[] };
 export type TalentTree = { classNodes: TalentNode[]; specNodes: TalentNode[] };
 
-type RawNode = { id?: number; display_row?: number; display_col?: number; node_type?: { type?: string }; ranks?: { rank?: number; tooltip?: { talent?: { id?: number; name?: string }; spell_tooltip?: { spell?: { name?: string } } } }[] };
+type RawTip = { talent?: { id?: number; name?: string }; spell_tooltip?: { spell?: { id?: number; name?: string }; description?: string } };
+type RawNode = { id?: number; display_row?: number; display_col?: number; node_type?: { type?: string }; unlocks?: number[]; ranks?: { rank?: number; tooltip?: RawTip }[] };
 const toNodes = (v: RawNode[] | undefined): TalentNode[] =>
   (v ?? []).flatMap((n) => {
     if (!n.id || n.display_row == null || n.display_col == null) return [];
-    const talents = (n.ranks ?? []).flatMap((r) => (r.tooltip?.talent?.id ? [{ id: r.tooltip.talent.id, name: r.tooltip.talent.name ?? r.tooltip.spell_tooltip?.spell?.name ?? "" }] : []));
+    const talents: TalentChoice[] = (n.ranks ?? []).flatMap((r) =>
+      r.tooltip?.talent?.id ? [{ id: r.tooltip.talent.id, name: r.tooltip.talent.name ?? r.tooltip.spell_tooltip?.spell?.name ?? "", desc: r.tooltip.spell_tooltip?.description ?? "", spellId: r.tooltip.spell_tooltip?.spell?.id ?? null, icon: null }] : [],
+    );
     const uniq = talents.filter((x, i) => talents.findIndex((y) => y.id === x.id) === i);
-    return [{ id: n.id, row: n.display_row, col: n.display_col, choice: n.node_type?.type === "CHOICE" || uniq.length > 1, names: uniq.map((x) => x.name), talentIds: uniq.map((x) => x.id), max: Math.max(1, ...(n.ranks ?? []).map((r) => r.rank ?? 1)) }];
+    return [{ id: n.id, row: n.display_row, col: n.display_col, choice: n.node_type?.type === "CHOICE" || uniq.length > 1, names: uniq.map((x) => x.name), talentIds: uniq.map((x) => x.id), max: Math.max(1, ...(n.ranks ?? []).map((r) => r.rank ?? 1)), unlocks: n.unlocks ?? [], icon: null, talents: uniq }];
   });
 
 /** The talent tree of one specialization (class tree and spec tree with node positions), from the game data. Cached for days. */
@@ -360,8 +364,24 @@ export async function getTalentTree(specId: number, locale = "fr_FR", region = "
     if (!m) throw new Error(`Blizzard talent tree: spec ${specId} not found`);
     const tree = await staticGet<{ class_talent_nodes?: RawNode[]; spec_talent_nodes?: RawNode[] }>(`talent-tree/${m[1]}/playable-specialization/${m[2]}`, locale, region);
     if (!tree) throw new Error("Blizzard talent tree unreadable");
+    const classNodes = toNodes(tree.class_talent_nodes);
+    const specNodes = toNodes(tree.spec_talent_nodes);
+    // One icon per node: the spell media of its first talent (cached with the tree for days; a missing icon leaves the node without one).
+    const spells = [...new Set([...classNodes, ...specNodes].flatMap((n) => n.talents.flatMap((x) => (x.spellId ? [x.spellId] : []))))];
+    const icons = new Map<number, string>();
+    await Promise.all(
+      spells.map(async (id) => {
+        const m = await staticGet<{ assets?: { key?: string; value?: string }[] }>(`media/spell/${id}`, locale, region).catch(() => null);
+        const url = m?.assets?.find((a) => a.key === "icon")?.value;
+        if (url) icons.set(id, url);
+      }),
+    );
+    for (const n of [...classNodes, ...specNodes]) {
+      for (const x of n.talents) x.icon = (x.spellId && icons.get(x.spellId)) || null;
+      n.icon = n.talents.find((x) => x.icon)?.icon ?? null;
+    }
     cacheLife("days");
-    return { classNodes: toNodes(tree.class_talent_nodes), specNodes: toNodes(tree.spec_talent_nodes) };
+    return { classNodes, specNodes };
   } catch (e) {
     console.error(e);
     cacheLife("minutes");
@@ -413,7 +433,22 @@ export async function getClassIcons(): Promise<ClassIcons | null> {
 }
 
 export type Profession = { name: string; skill: number; max: number; primary: boolean };
-export type PvpBracket = { label: string; rating: number; played: number; won: number };
+/** kind: the bracket family; spec only for Shuffle and Blitz, which are rated per specialization ("Fire Mage"). */
+export type PvpBracket = { label: string; kind: "2v2" | "3v3" | "rbg" | "shuffle" | "blitz"; spec: string | null; rating: number; played: number; won: number };
+
+const CLASS_SLUGS = ["death-knight", "demon-hunter", "druid", "evoker", "hunter", "mage", "monk", "paladin", "priest", "rogue", "shaman", "warlock", "warrior"];
+const cap = (s: string) => s.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+
+/** "shuffle-mage-fire" -> { kind: "shuffle", spec: "Fire Mage" }; "2v2", "3v3", "rbg" as they are. Null for anything else. Pure. */
+export function parseBracket(slug: string): { kind: PvpBracket["kind"]; spec: string | null } | null {
+  const s = slug.toLowerCase();
+  if (s === "2v2" || s === "3v3" || s === "rbg") return { kind: s, spec: null };
+  const m = s.match(/^(shuffle|blitz)-(.+)$/);
+  if (!m) return null;
+  const cls = CLASS_SLUGS.find((c) => m[2].startsWith(`${c}-`));
+  const spec = cls ? m[2].slice(cls.length + 1) : null;
+  return { kind: m[1] as "shuffle" | "blitz", spec: cls && spec ? `${cap(spec)} ${cap(cls)}` : cap(m[2]) };
+}
 export type Extras = {
   professions: Profession[];
   achievementPoints: number | null;
@@ -455,14 +490,18 @@ async function loadExtras(region: string, path: string, namespace: string, local
   type Named = { name?: string };
   type Tier = { skill_points?: number; max_skill_points?: number };
   type Prof = { profession?: Named; tiers?: Tier[] };
-  const BRACKETS = [["2v2", "ARENA_2v2"], ["3v3", "ARENA_3v3"], ["rbg", "BATTLEGROUND"]] as const;
-  const [profs, ach, pvp, summary, ...brackets] = await Promise.all([
+  const [profs, ach, pvp, summary] = await Promise.all([
     get<{ primaries?: Prof[]; secondaries?: Prof[] }>("professions"),
     get<{ total_points?: number; recent_events?: { achievement?: Named; timestamp?: number }[] }>("achievements"),
-    get<{ honor_level?: number; honorable_kills?: number }>("pvp-summary"),
+    get<{ honor_level?: number; honorable_kills?: number; brackets?: { href?: string }[] }>("pvp-summary"),
     get<{ guild?: { name?: string; realm?: { slug?: string } } }>(""),
-    ...BRACKETS.map(([b]) => get<{ rating?: number; season_match_statistics?: { played?: number; won?: number } }>(`pvp-bracket/${b}`)),
   ]);
+  // The summary lists every bracket the character played this season (2v2, 3v3, rbg and one per spec for Shuffle and Blitz).
+  const slugs = (pvp?.brackets ?? []).flatMap((b) => {
+    const slug = b.href?.split("/pvp-bracket/")[1]?.split("?")[0];
+    return slug && parseBracket(slug) ? [slug] : [];
+  }).slice(0, 24);
+  const brackets = await Promise.all(slugs.map((slug) => get<{ rating?: number; season_match_statistics?: { played?: number; won?: number } }>(`pvp-bracket/${slug}`)));
   if (!profs && !ach && !pvp && !summary) {
     cacheLife("minutes");
     return null;
@@ -481,7 +520,10 @@ async function loadExtras(region: string, path: string, namespace: string, local
     recentAchievements: (ach?.recent_events ?? []).flatMap((e) => (e.achievement?.name ? [{ name: e.achievement.name, at: e.timestamp ?? 0 }] : [])).slice(0, 6),
     honorLevel: pvp?.honor_level ?? null,
     honorableKills: pvp?.honorable_kills ?? null,
-    pvp: brackets.flatMap((b, i) => (b?.rating ? [{ label: BRACKETS[i][0], rating: b.rating, played: b.season_match_statistics?.played ?? 0, won: b.season_match_statistics?.won ?? 0 }] : [])),
+    pvp: brackets.flatMap((b, i): PvpBracket[] => {
+      const k = parseBracket(slugs[i]);
+      return b?.rating && k ? [{ label: slugs[i], kind: k.kind, spec: k.spec, rating: b.rating, played: b.season_match_statistics?.played ?? 0, won: b.season_match_statistics?.won ?? 0 }] : [];
+    }),
     guild: summary?.guild?.name && summary.guild.realm?.slug ? { name: summary.guild.name, realmSlug: summary.guild.realm.slug } : null,
   };
 }
@@ -554,4 +596,43 @@ export async function getPvpLeaderboard(bracket: PvpBracketId, region = "eu", lo
     cacheLife("minutes");
     return null;
   }
+}
+
+export type Loadout = { slot: string; enchant: string | null; gems: string[] }[];
+export type PlayerLoadout = { gear: Loadout; talents: { id: number; name: string }[] };
+
+/**
+ * What a player wears and plays right now: enchant and gems of each equipped item (names) and the talents of the active loadout.
+ * Two calls (equipment, specializations). Retail. Null when the character is unreadable. Cached for hours.
+ */
+export async function getPlayerLoadout(region: string, realmSlug: string, name: string, locale = "fr_FR"): Promise<PlayerLoadout | null> {
+  "use cache: remote";
+  const t = await token();
+  if (!t) return null;
+  const base = `https://${region}.api.blizzard.com/profile/wow/character/${encodeURIComponent(realmSlug)}/${encodeURIComponent(name.toLowerCase())}`;
+  const get = async <T>(sub: string): Promise<T | null> => {
+    try {
+      const r = await fetch(`${base}/${sub}?namespace=profile-${region}&locale=${locale}`, { headers: { Authorization: `Bearer ${t}` } });
+      return r.ok ? ((await r.json()) as T) : null;
+    } catch {
+      return null;
+    }
+  };
+  type Named = { name?: string; type?: string };
+  const [eq, sp] = await Promise.all([
+    get<{ equipped_items?: { slot?: Named; enchantments?: { display_string?: string }[]; sockets?: { item?: Named }[] }[] }>("equipment"),
+    get<{ specializations?: { loadouts?: { is_active?: boolean; selected_class_talents?: RawTalent[]; selected_spec_talents?: RawTalent[] }[] }[]; active_specialization?: Named }>("specializations"),
+  ]);
+  if (!eq?.equipped_items) {
+    cacheLife("minutes");
+    return null;
+  }
+  type RawTalent = { tooltip?: { talent?: { id?: number; name?: string } } };
+  const active = sp?.specializations?.find((s) => (s as { specialization?: Named }).specialization?.name === sp.active_specialization?.name) ?? sp?.specializations?.[0];
+  const l = active?.loadouts?.find((x) => x.is_active) ?? active?.loadouts?.[0];
+  cacheLife("hours");
+  return {
+    gear: eq.equipped_items.map((i) => ({ slot: i.slot?.type ?? "", enchant: i.enchantments?.[0]?.display_string ?? null, gems: (i.sockets ?? []).flatMap((s) => (s.item?.name ? [s.item.name] : [])) })),
+    talents: [...(l?.selected_class_talents ?? []), ...(l?.selected_spec_talents ?? [])].flatMap((x) => (x.tooltip?.talent?.id && x.tooltip.talent.name ? [{ id: x.tooltip.talent.id, name: x.tooltip.talent.name }] : [])),
+  };
 }

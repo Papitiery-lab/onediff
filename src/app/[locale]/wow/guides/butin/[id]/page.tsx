@@ -7,7 +7,7 @@ import { EmptyState } from "@/components/common/empty-state";
 import type { Lang } from "@/i18n/format";
 import { QUALITY_COLOR, getInstanceLoot, getItem, hasBlizzardKey, type LootItem } from "@/games/wow/blizzard";
 import { WowSources } from "@/games/wow/components/wow-parts";
-import { routesFor } from "@/games/wow/routes";
+import { RouteEmbeds } from "@/games/wow/components/route-embeds";
 import { ExternalLink } from "lucide-react";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/wow/guides/butin/[id]">) {
@@ -41,6 +41,12 @@ async function Items({ items, lang }: { items: LootItem[]; lang: Lang }) {
       })}
     </ul>
   );
+}
+
+/** Keystone.guru knows dungeons by their English name: read it from the English journal, whatever the language of the page. */
+async function DungeonRoutes({ id }: { id: number }) {
+  const en = await getInstanceLoot(id, "en_GB");
+  return en ? <RouteEmbeds dungeon={en.name} /> : null;
 }
 
 async function Loot({ params }: { params: Promise<{ id: string }> }) {
@@ -90,10 +96,9 @@ async function Loot({ params }: { params: Promise<{ id: string }> }) {
       ))}
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">{t("dungeonRoutes")}</h2>
-        {routesFor(x.name).map((key) => (
-          <iframe key={key} src={`https://keystone.guru/route/${key}/embed`} title={x.name} loading="lazy" className="h-[420px] w-full rounded-lg border border-border" />
-        ))}
-        {routesFor(x.name).length === 0 && <p className="text-sm text-muted-foreground">{t("routesSoon")}</p>}
+        <Suspense fallback={<div className="h-12 animate-pulse rounded-lg bg-muted/60" />}>
+          <DungeonRoutes id={x.id} />
+        </Suspense>
         <a href="https://keystone.guru" target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-brand-text hover:underline">
           {t("routesCredit")} <ExternalLink className="size-3.5" aria-hidden />
         </a>

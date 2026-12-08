@@ -16,6 +16,7 @@ export const WOW_NAV: GameNav = {
         { href: "/wow/mythique-plus", label: "wowMetaPve", desc: "wowMetaPveDesc" },
         { href: "/wow/mythique-plus/tier-list", label: "wowTier", desc: "wowTierDesc" },
         { href: "/wow/pvp", label: "wowMetaPvp", desc: "wowMetaPvpDesc" },
+        { href: "/wow/pvp/tier-list", label: "wowPvpTier", desc: "wowPvpTierDesc" },
         { href: "/wow/routes", label: "wowRoutes", desc: "wowRoutesDesc" },
       ],
     },

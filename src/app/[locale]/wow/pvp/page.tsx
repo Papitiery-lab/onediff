@@ -45,6 +45,9 @@ async function Board({ searchParams }: { searchParams: Promise<Record<string, st
           ))}
         </ol>
       )}
+      <Link href={`/wow/pvp/tier-list?mode=${bracket}`} className="inline-flex min-h-11 items-center text-sm font-medium text-brand-text hover:underline">
+        {t("pvpTierLink")}
+      </Link>
     </div>
   );
 }
@@ -60,7 +63,6 @@ export default async function Page(props: PageProps<"/[locale]/wow/pvp">) {
       <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
         <Board searchParams={props.searchParams} />
       </Suspense>
-      <p className="text-sm text-muted-foreground">{t("tierPvp")}</p>
       <WowSources />
     </div>
   );
