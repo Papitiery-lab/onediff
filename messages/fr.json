@@ -3695,7 +3695,21 @@
     "ratingsTitle": "Cotes",
     "ratingMplus": "Cote Mythique+",
     "bracket_shuffle": "Solo Shuffle",
-    "bracket_blitz": "Blitz"
+    "bracket_blitz": "Blitz",
+    "loadoutBasis": "Base : {n} des meilleurs joueurs, lus sur leur profil public.",
+    "loadoutTalents": "Talents les plus joués",
+    "loadoutEnchants": "Enchantements les plus utilisés",
+    "loadoutGems": "Gemmes les plus utilisées",
+    "slot_rings": "Anneaux",
+    "pvpSeeBuild": "Voir le build : talents, enchantements, gemmes",
+    "pvpBuildTitle": "Build PvP",
+    "pvpBuildNone": "Cette spécialisation n'apparaît pas dans ce classement pour le moment.",
+    "pvpBackGuide": "Guide PvP",
+    "pvpClimbTitle": "Pour monter les rangs",
+    "pvpClimb1": "Choisis une spécialisation et un format, puis joue-les beaucoup : la cote se construit sur la régularité, pas sur la variété.",
+    "pvpClimb2": "Reprends le build ci-dessus comme base, puis ajuste un seul talent à la fois pour savoir ce qui change vraiment.",
+    "pvpClimb3": "Enchante et gemme tout ton équipement avant de lancer des parties cotées : c'est le gain de puissance le plus simple.",
+    "pvpClimb4": "Regarde la fiche des joueurs en tête de ta spécialisation et compare leurs talents aux tiens avec le comparateur."
   },
   "PokemonArena": {
     "builderTeam": "Mon équipe du constructeur",

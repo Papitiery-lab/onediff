@@ -94,6 +94,8 @@ export const NOTES: ReleaseNote[] = [
           b("WoW : fiche personnage et pages refaites pour le téléphone, et favoris désormais rattachés à ton compte 1DIFF quand tu es connecté.", "WoW: character sheet and pages reworked for phones, and favorites now tied to your 1DIFF account when signed in."),
           b("WoW : l'arbre de talents affiche enfin les icônes des sorts, les liens entre les nœuds et, au toucher, le nom et le texte de chaque talent.", "WoW: the talent tree finally shows spell icons, the links between nodes and, on tap, each talent's name and text."),
           b("WoW : tier list PvP (spés les plus jouées par les meilleurs de chaque format d'arène) et guide PvP avec les meilleurs joueurs de chaque spé. Les pages Guides et E-sport renvoient vers nos propres pages au lieu de sites externes.", "WoW: PvP tier list (specs most played by the best of each arena bracket) and a PvP guide with the best players of each spec. The Guides and Esports pages now point to our own pages instead of external sites."),
+          b("WoW : en haut de chaque fiche, ta cote Mythique+ et tes cotes PvP : 2c2, 3c3, Solo Shuffle, Blitz et champs de bataille cotés.", "WoW: at the top of every sheet, your Mythic+ rating and your PvP ratings: 2v2, 3v3, Solo Shuffle, Blitz and rated battlegrounds."),
+          b("WoW : les builds montrent aussi les enchantements, les gemmes et les talents des meilleurs joueurs, et chaque spé du guide PvP a sa page de build avec des conseils pour monter les rangs.", "WoW: builds now also show the enchants, gems and talents of the best players, and each spec of the PvP guide has its build page with tips to climb."),
         ],
       },
       {

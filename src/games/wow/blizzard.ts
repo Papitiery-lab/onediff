@@ -597,3 +597,42 @@ export async function getPvpLeaderboard(bracket: PvpBracketId, region = "eu", lo
     return null;
   }
 }
+
+export type Loadout = { slot: string; enchant: string | null; gems: string[] }[];
+export type PlayerLoadout = { gear: Loadout; talents: { id: number; name: string }[] };
+
+/**
+ * What a player wears and plays right now: enchant and gems of each equipped item (names) and the talents of the active loadout.
+ * Two calls (equipment, specializations). Retail. Null when the character is unreadable. Cached for hours.
+ */
+export async function getPlayerLoadout(region: string, realmSlug: string, name: string, locale = "fr_FR"): Promise<PlayerLoadout | null> {
+  "use cache: remote";
+  const t = await token();
+  if (!t) return null;
+  const base = `https://${region}.api.blizzard.com/profile/wow/character/${encodeURIComponent(realmSlug)}/${encodeURIComponent(name.toLowerCase())}`;
+  const get = async <T>(sub: string): Promise<T | null> => {
+    try {
+      const r = await fetch(`${base}/${sub}?namespace=profile-${region}&locale=${locale}`, { headers: { Authorization: `Bearer ${t}` } });
+      return r.ok ? ((await r.json()) as T) : null;
+    } catch {
+      return null;
+    }
+  };
+  type Named = { name?: string; type?: string };
+  const [eq, sp] = await Promise.all([
+    get<{ equipped_items?: { slot?: Named; enchantments?: { display_string?: string }[]; sockets?: { item?: Named }[] }[] }>("equipment"),
+    get<{ specializations?: { loadouts?: { is_active?: boolean; selected_class_talents?: RawTalent[]; selected_spec_talents?: RawTalent[] }[] }[]; active_specialization?: Named }>("specializations"),
+  ]);
+  if (!eq?.equipped_items) {
+    cacheLife("minutes");
+    return null;
+  }
+  type RawTalent = { tooltip?: { talent?: { id?: number; name?: string } } };
+  const active = sp?.specializations?.find((s) => (s as { specialization?: Named }).specialization?.name === sp.active_specialization?.name) ?? sp?.specializations?.[0];
+  const l = active?.loadouts?.find((x) => x.is_active) ?? active?.loadouts?.[0];
+  cacheLife("hours");
+  return {
+    gear: eq.equipped_items.map((i) => ({ slot: i.slot?.type ?? "", enchant: i.enchantments?.[0]?.display_string ?? null, gems: (i.sockets ?? []).flatMap((s) => (s.item?.name ? [s.item.name] : [])) })),
+    talents: [...(l?.selected_class_talents ?? []), ...(l?.selected_spec_talents ?? [])].flatMap((x) => (x.tooltip?.talent?.id && x.tooltip.talent.name ? [{ id: x.tooltip.talent.id, name: x.tooltip.talent.name }] : [])),
+  };
+}

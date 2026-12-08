@@ -3695,7 +3695,21 @@
     "ratingsTitle": "Ratings",
     "ratingMplus": "Mythic+ rating",
     "bracket_shuffle": "Solo Shuffle",
-    "bracket_blitz": "Blitz"
+    "bracket_blitz": "Blitz",
+    "loadoutBasis": "Based on {n} of the best players, read from their public profile.",
+    "loadoutTalents": "Most played talents",
+    "loadoutEnchants": "Most used enchants",
+    "loadoutGems": "Most used gems",
+    "slot_rings": "Rings",
+    "pvpSeeBuild": "See the build: talents, enchants, gems",
+    "pvpBuildTitle": "PvP build",
+    "pvpBuildNone": "This specialization is not in this ladder right now.",
+    "pvpBackGuide": "PvP guide",
+    "pvpClimbTitle": "How to climb",
+    "pvpClimb1": "Pick a specialization and a bracket, then play them a lot: rating comes from consistency, not variety.",
+    "pvpClimb2": "Take the build above as a base, then change a single talent at a time to learn what really matters.",
+    "pvpClimb3": "Enchant and gem all your gear before queueing rated games: it is the simplest power gain.",
+    "pvpClimb4": "Open the sheets of the top players of your specialization and compare their talents to yours with the comparator."
   },
   "PokemonArena": {
     "builderTeam": "My team from the builder",

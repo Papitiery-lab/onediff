@@ -6,6 +6,8 @@ import { PageSources } from "@/components/common/page-sources";
 import { num } from "@/i18n/format";
 import { getLocale } from "next-intl/server";
 import { popularGear, popularTalents, type RankedPlayer } from "@/games/wow/builds";
+import { LoadoutSection, realmSlug } from "@/games/wow/components/loadout-section";
+import { blizzardLocale } from "@/games/wow/blizzard-locale";
 import { WCL, getClasses, getEncounterTop, getZones, hasWclKey, type WclClass, type WclZone } from "@/games/wow/wcl";
 
 export async function generateMetadata() {
@@ -17,6 +19,10 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) 
 const CARD = "rounded-xl border border-border bg-card";
 const HEALER_SPECS = new Set(["holy", "restoration", "mistweaver", "preservation", "discipline"]);
 const chip = (on: boolean) => `rounded-lg border px-3 py-1.5 text-sm ${on ? "border-info bg-info/15 font-semibold" : "border-border hover:border-info/60"}`;
+
+async function Loadout({ who }: { who: { region: string; realmSlug: string; name: string }[] }) {
+  return <LoadoutSection who={who.filter((w) => w.realmSlug)} locale={await blizzardLocale()} />;
+}
 
 async function Results({ cls, spec, zone }: { cls: WclClass; spec: WclClass["specs"][number]; zone: WclZone }) {
   const [t, lang] = await Promise.all([getTranslations("Wow"), getLocale() as Promise<"fr" | "en">]);
@@ -49,6 +55,9 @@ async function Results({ cls, spec, zone }: { cls: WclClass; spec: WclClass["spe
           </ul>
         </section>
       )}
+      <Suspense fallback={null}>
+        <Loadout who={best.map((p) => ({ region: p.region.toLowerCase() || "eu", realmSlug: realmSlug(p.server), name: p.name }))} />
+      </Suspense>
       {gear.length > 0 && (
         <section className="space-y-2">
           <h2 className="text-lg font-semibold">{t("buildsGear")}</h2>

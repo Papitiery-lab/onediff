@@ -95,6 +95,9 @@ export async function PvpGuide({ bracket }: { bracket: PvpBracketId }) {
                 </li>
               ))}
             </ul>
+            <Link href={`/wow/guides/pvp/build?${new URLSearchParams({ mode: bracket, classe: s.cls, spec: s.spec })}`} className="inline-flex min-h-11 items-center text-sm font-medium text-brand-text hover:underline">
+              {t("pvpSeeBuild")}
+            </Link>
             {compare && (
               <Link href={compare} className="inline-flex min-h-11 items-center text-sm font-medium text-brand-text hover:underline">
                 {t("pvpCompareTop")}
