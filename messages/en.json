@@ -916,6 +916,10 @@
     "sortOldest": "Oldest"
   },
   "Nav": {
+    "hotsHeroes": "Heroes",
+    "hotsHeroesDesc": "Talents and abilities of all 90 heroes",
+    "hotsMaps": "Maps",
+    "hotsMapsDesc": "The 14 battlegrounds and their objectives",
     "sc2WatchDesc": "Live streams",
     "sc2Meta": "Races at the top",
     "sc2MetaDesc": "Who plays what in Grandmaster",
@@ -1884,6 +1888,8 @@
     "ladderTeam": "Team"
   },
   "HeaderSearch": {
+    "hotsLabel": "Search for a hero",
+    "hotsPlaceholder": "Hero…",
     "aoe4Label": "Search for a player, civ, unit, building or technology",
     "aoe4Placeholder": "Player, civ, unit, tech…",
     "lolLabel": "Search a champion",
@@ -2207,6 +2213,10 @@
     "sc2": {
       "title": "StarCraft II: ladder, pro players, esports and units",
       "description": "Find your StarCraft II profile, follow the top Grandmasters by region, the big tournaments and every unit of the three races."
+    },
+    "hots": {
+      "title": "Heroes of the Storm: heroes, talents, maps and esports",
+      "description": "All 90 heroes with their talents by level and abilities, the 14 maps and Heroes of the Storm tournaments. Tier list and player profile coming."
     },
     "tft": {
       "title": "Teamfight Tactics: champions, traits, items, augments and esports",
@@ -4059,5 +4069,63 @@
     "saved": "Favorited",
     "added": "{name} added to favorites",
     "removed": "{name} removed from favorites"
+  },
+  "Hots": {
+    "title": "Heroes of the Storm",
+    "searchLabel": "Search for a hero",
+    "searchPlaceholder": "Hero…",
+    "search": "Search",
+    "heroesTitle": "{n} heroes",
+    "seeHeroes": "All heroes",
+    "heroesPageTitle": "Heroes",
+    "heroesHint": "Talents and abilities of every hero, grouped by draft role.",
+    "roleFilter": "Role",
+    "allRoles": "All",
+    "noHero": "No hero has that name. Try another start of the name.",
+    "subs": {
+      "tank": "Tank",
+      "bruiser": "Bruiser",
+      "healer": "Healer",
+      "support": "Support",
+      "rangedAssassin": "Ranged assassin",
+      "meleeAssassin": "Melee assassin"
+    },
+    "melee": "Melee",
+    "ranged": "Ranged",
+    "released": "Released {date}",
+    "heroSeoTitle": "{name}: talents and abilities (Heroes of the Storm)",
+    "heroSeoText": "Every talent by level and every ability of {name} in Heroes of the Storm.",
+    "talentsTitle": "Talents",
+    "talentsHint": "One talent per level (1, 4, 7, 10, 13, 16 and 20). Game text.",
+    "level": "Level {n}",
+    "abilitiesTitle": "Abilities",
+    "kind": {
+      "basic": "Ability",
+      "heroic": "Heroic",
+      "trait": "Trait",
+      "activable": "Activable trait",
+      "mount": "Mount",
+      "subunit": "Linked ability"
+    },
+    "cooldown": "{n} s cooldown",
+    "mana": "{n} mana",
+    "mapsTitle": "Maps",
+    "mapsHint": "The 14 ranked battlegrounds and what to aim for on each.",
+    "seeMaps": "All maps",
+    "lanes": "{n, plural, one {# lane} other {# lanes}}",
+    "tournaments": "Tournaments",
+    "seeTournaments": "All esports",
+    "esportTitle": "Heroes of the Storm esports",
+    "esportHint": "Community tournaments, upcoming, ongoing and finished. Each row opens Liquipedia.",
+    "ongoing": "Ongoing",
+    "upcoming": "Upcoming",
+    "winners": "Latest tournaments",
+    "noOngoing": "No tournament running.",
+    "noUpcoming": "No tournament announced yet.",
+    "noWinners": "No finished tournament to show.",
+    "liquipediaDown": "Liquipedia isn't answering right now. Try again in a few minutes.",
+    "comingTitle": "The tier list is coming",
+    "comingText": "A reliable meta needs match statistics from large volumes of replays. We're looking for an open source: as soon as it's here, you'll find the tier list, the best talents per hero and your player profile on this page.",
+    "source": "Heroes of the Storm: heroes and talents from heroes-talents (MIT licence, November 2023 data, without the latest balance changes), maps and esports from Liquipedia."
   }
 }

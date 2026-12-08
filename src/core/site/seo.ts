@@ -69,6 +69,7 @@ type SeoKey =
   | "pokemonVideos"
   | "sc2"
   | "tft"
+  | "hots"
   | "wow"
   | "patches";
 

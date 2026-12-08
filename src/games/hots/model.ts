@@ -1,0 +1,56 @@
+import heroesData from "./data/heroes.json";
+
+/** Heroes of the Storm heroes, read from heroes-talents (MIT), built by scripts/hots-data.mjs. Text is the game's English. */
+export type Ability = { name: string; text: string; key: string | null; cd: number | null; mana: number | null; kind: string };
+export type Talent = { name: string; text: string; key: string; cd: number | null };
+export type Hero = {
+  slug: string;
+  name: string;
+  /** Blizzard's class: Warrior, Assassin, Support, Specialist, Multiclass. */
+  role: string;
+  /** The competitive role: Tank, Bruiser, Ranged Assassin, Melee Assassin, Healer, Support. */
+  sub: string;
+  melee: boolean;
+  released: string;
+  abilities: Ability[];
+  talents: { level: number; list: Talent[] }[];
+};
+
+export const HEROES = heroesData as Hero[];
+
+/** The six roles players draft by, in the order of a draft: tanks first. Keys of Hots.subs. */
+export const SUBS = ["Tank", "Bruiser", "Healer", "Support", "Ranged Assassin", "Melee Assassin"] as const;
+export type Sub = (typeof SUBS)[number];
+export const SUB_KEY: Record<Sub, string> = {
+  Tank: "tank",
+  Bruiser: "bruiser",
+  Healer: "healer",
+  Support: "support",
+  "Ranged Assassin": "rangedAssassin",
+  "Melee Assassin": "meleeAssassin",
+};
+export const SUB_TEXT: Record<Sub, string> = {
+  Tank: "text-info-text",
+  Bruiser: "text-mustard",
+  Healer: "text-success",
+  Support: "text-teal",
+  "Ranged Assassin": "text-danger",
+  "Melee Assassin": "text-pink",
+};
+
+export const isSub = (s: string | undefined): s is Sub => SUBS.includes(s as Sub);
+export const heroBySlug = (slug: string) => HEROES.find((h) => h.slug === slug);
+export const heroesOf = (sub?: Sub) => (sub ? HEROES.filter((h) => h.sub === sub) : HEROES);
+export const heroPortrait = (slug: string) => `/hots/heroes/${slug}.png`;
+
+/** Lower-case letters and digits only, so "Kel'Thuzad", "kelthuzad" and "kel thuzad" all match. */
+export const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+/** Heroes whose name contains what was typed. */
+export function searchHeroes(q: string, sub?: Sub): Hero[] {
+  const f = fold(q);
+  return heroesOf(sub).filter((h) => !f || fold(h.name).includes(f));
+}
+
+/** The heroes' tags in the data are a game's text: "Active" and "Passive" become short key labels. */
+export const keyLabel = (k: string | null) => (k === "Passive" ? "·" : k === "Active" ? "⚡" : k === "Heroic" ? "R" : k === "Trait" ? "D" : k);

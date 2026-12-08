@@ -201,6 +201,12 @@ export async function tftTournaments(): Promise<TftTournaments | null> {
   return sidebarTournaments("tft", "liquipedia:tft-sidebar");
 }
 
+/** Heroes of the Storm tournaments (HGC is over: community events, Heroes Lounge, Nexus Cup…). Page "Liquipedia:Tournaments" of the "heroes" wiki. Wiki slug from liquipedia.net/heroes; the page itself could not be read from the cloud. */
+export async function hotsTournaments(): Promise<TftTournaments | null> {
+  "use cache: remote";
+  return sidebarTournaments("heroes", "liquipedia:hots-sidebar");
+}
+
 /** World of Warcraft tournaments (Arena World Championship, Mythic Dungeon International…). Page "Liquipedia:Tournaments" of the "worldofwarcraft" wiki (slug confirmed: liquipedia.net/worldofwarcraft; "wow" is a 404). */
 export async function wowTournaments(): Promise<TftTournaments | null> {
   "use cache: remote";
