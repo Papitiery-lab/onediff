@@ -1,3 +1,4 @@
+import { OPEN } from "@/core/site/features";
 import { seoPage } from "@/core/site/seo";
 import { HeroBackdrop } from "@/components/common/hero-backdrop";
 import { Suspense } from "react";
@@ -20,7 +21,7 @@ export default function LolHome() {
           <PatchNote />
         </Suspense>
       </header>
-      <PlayerSearch />
+      {OPEN.riot && <PlayerSearch />}
       <Suspense fallback={<Loading h="h-72" />}>
         <EsportBlock />
       </Suspense>

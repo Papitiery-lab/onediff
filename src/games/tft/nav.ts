@@ -1,3 +1,4 @@
+import { OPEN } from "@/core/site/features";
 import type { GameNav } from "@/components/common/game-tabs";
 
 /** TFT tabs. Labels and descriptions are keys of the "Nav" messages. Méta and Mon profil wait for the Riot key. */
@@ -7,8 +8,8 @@ export const TFT_NAV: GameNav = {
   colorClass: "text-game-tft-text",
   tabs: [
     { label: "home", href: "/tft", exact: true, icon: "home" },
-    { label: "myProfile", href: "/tft/joueurs", icon: "me" },
-    { label: "meta", href: "/tft/meta", icon: "meta" },
+    { label: "myProfile", href: "/tft/joueurs", icon: "me", soon: !OPEN.riot },
+    { label: "meta", href: "/tft/meta", icon: "meta", soon: !OPEN.riot },
     {
       label: "learn",
       href: "/tft/champions",

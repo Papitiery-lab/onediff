@@ -1986,6 +1986,38 @@
       "rm_4v4": "4v4"
     }
   },
+  "NavSoon": {
+    "soon": "Bientôt"
+  },
+  "ComingSoon": {
+    "badge": "Bientôt",
+    "note": "On y travaille : cette page s'ouvrira dès que les données sont prêtes. Le reste du jeu est déjà disponible.",
+    "back": "Retour à {game}",
+    "pages": {
+      "lolPlayers": "Joueurs et profils LoL",
+      "tftMeta": "Méta TFT",
+      "tftPlayers": "Joueurs TFT",
+      "wowBuilds": "Builds des meilleurs joueurs",
+      "wowLoot": "Butin des donjons et raids",
+      "wowPvp": "Méta PvP",
+      "wowPvpTier": "Tier list PvP",
+      "wowPvpGuides": "Guides PvP",
+      "wowForeverMeta": "Méta WoW Forever",
+      "wowForeverGuides": "Guides WoW Forever"
+    },
+    "texts": {
+      "lolPlayers": "Cherche un joueur, vois son rang, ses parties et ses conseils pour grimper.",
+      "tftMeta": "Les compos qui montent, les meilleurs augments et les objets à prendre, patch après patch.",
+      "tftPlayers": "Ton profil, tes dernières parties et des conseils pour grimper dans le classement.",
+      "wowBuilds": "Les talents et l'équipement les plus joués par les meilleurs joueurs de chaque spécialisation.",
+      "wowLoot": "Quel boss lâche quel objet, pour t'équiper plus vite.",
+      "wowPvp": "Le haut du classement JcJ, par mode et par spécialisation.",
+      "wowPvpTier": "Les spécialisations les plus jouées dans les meilleures équipes, par format d'arène.",
+      "wowPvpGuides": "Les meilleurs builds JcJ, mode par mode.",
+      "wowForeverMeta": "Les classements et tier lists de WoW Forever.",
+      "wowForeverGuides": "Les guides compétitifs de WoW Forever."
+    }
+  },
   "SoonGame": {
     "badge": "Bientôt",
     "soon": "Bientôt",
@@ -2849,6 +2881,10 @@
     "simulate": "Simuler un combat",
     "metaTitle": "Méta du moment",
     "metaIntro": "Les Pokémon les plus joués en classé, avec leur talent, objet et attaques les plus courants.",
+    "combatHeroTitle": "Combat d'équipe",
+    "combatHeroText": "Joue ton équipe de 6 contre une équipe de référence, tour par tour, avec les vraies règles de Pokémon Champions. Ou défie un ami.",
+    "combatHeroCta": "Lancer un combat",
+    "combatHeroVs": "contre",
     "arenaTitle": "Combat d'équipe",
     "arenaIntro": "Joue ton équipe contre une équipe de référence, tour par tour, avec les vraies règles de Pokémon Champions. Idéal pour tester une équipe ou t'entraîner avant un tournoi.",
     "tierTitle": "Tier list du moment",

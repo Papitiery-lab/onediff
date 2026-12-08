@@ -1,3 +1,4 @@
+import { OPEN } from "@/core/site/features";
 import { useTranslations } from "next-intl";
 import { GameTabs, type GameNav } from "@/components/common/game-tabs";
 import { localizeNav } from "@/components/common/game-nav";
@@ -10,7 +11,7 @@ export const LOL_NAV: GameNav = {
   colorClass: "text-game-lol-text",
   tabs: [
     { label: "home", href: "/lol", exact: true, icon: "home" },
-    { label: "myProfile", href: "/lol/joueurs", icon: "me" },
+    { label: "myProfile", href: "/lol/joueurs", icon: "me", soon: !OPEN.riot },
     {
       label: "meta",
       href: "/lol/tier-list",

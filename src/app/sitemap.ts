@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/core/site/url";
+import { OPEN } from "@/core/site/features";
 import { CIV_GUIDE } from "@/games/aoe4/data/civ-guide";
 import { HEROES } from "@/games/hots/model";
 import { KINDS } from "@/games/aoe4/data/catalog";
@@ -103,9 +104,21 @@ export const ENCYCLOPEDIA_PATHS = [
   ...HEROES.map((h) => `/hots/heros/${h.slug}`),
 ];
 
+/** Pages showing "Bientôt" (see src/core/site/features.ts) stay out of the sitemap until their switch is on. */
+const WAITING: [string, boolean][] = [
+  ["/tft/meta", OPEN.riot],
+  ["/tft/joueurs", OPEN.riot],
+  ["/wow/guides/builds", OPEN.warcraftlogs],
+  ["/wow/guides/butin", OPEN.blizzard],
+  ["/wow/guides/pvp", OPEN.blizzard],
+  ["/wow/pvp", OPEN.blizzard],
+  ["/wow/pvp/tier-list", OPEN.blizzard],
+];
+const isOpen = (path: string) => WAITING.every(([p, open]) => p !== path || open);
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl();
-  return [...SITEMAP_PATHS, ...ENCYCLOPEDIA_PATHS].map((path) => ({
+  return [...SITEMAP_PATHS, ...ENCYCLOPEDIA_PATHS].filter(isOpen).map((path) => ({
     url: `${base}${path || "/"}`,
     alternates: { languages: { fr: `${base}${path || "/"}`, en: `${base}/en${path}` } },
   }));

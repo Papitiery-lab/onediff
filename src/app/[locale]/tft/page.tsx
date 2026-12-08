@@ -1,3 +1,4 @@
+import { OPEN } from "@/core/site/features";
 import { Suspense } from "react";
 import { ArrowRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -119,12 +120,22 @@ export default async function TftHome() {
           <h2 className="text-[26px] font-bold tracking-tight">{t("comingTitle")}</h2>
           <p className="text-sm text-muted-foreground">{t("comingText")}</p>
           <div className="flex flex-wrap gap-2">
-            <Link href="/tft/meta" className="rounded-lg border border-border px-3 py-1.5 text-sm hover:border-info/60">
-              {t("metaTitle")}
-            </Link>
-            <Link href="/tft/joueurs" className="rounded-lg border border-border px-3 py-1.5 text-sm hover:border-info/60">
-              {t("playersTitle")}
-            </Link>
+            {(
+              [
+                ["/tft/meta", t("metaTitle")],
+                ["/tft/joueurs", t("playersTitle")],
+              ] as const
+            ).map(([href, label]) =>
+              OPEN.riot ? (
+                <Link key={href} href={href} className="rounded-lg border border-border px-3 py-1.5 text-sm hover:border-info/60">
+                  {label}
+                </Link>
+              ) : (
+                <span key={href} className="rounded-lg border border-dashed border-border px-3 py-1.5 text-sm text-muted-foreground">
+                  {label}
+                </span>
+              ),
+            )}
           </div>
         </div>
       </section>
