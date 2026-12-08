@@ -27,7 +27,7 @@ async function Grid({ title, list }: { title: string; list: Sc2Entry[] }) {
               className="flex h-full items-center gap-3 rounded-xl border border-border bg-card px-3 py-2.5 transition-colors hover:border-info/60"
             >
               <EntryIcon entry={e} name={entryName(e, lang)} className="size-12 text-xs" />
-              <span className="min-w-0">
+              <span className="min-w-0 [overflow-wrap:anywhere]">
               <span className="block font-semibold">{entryName(e, lang)}</span>
               <span className="block font-mono text-xs text-muted-foreground tabular-nums">
                 {e.minerals}/{e.gas}

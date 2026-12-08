@@ -75,6 +75,13 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("Mobile : plus rien ne dépasse de l'écran", "Mobile: nothing sticks out of the screen anymore"),
+        items: [
+          b("Sur téléphone, les cartes d'équipes de Pokémon Champions (constructeur et combat) tiennent dans l'écran, tout comme les cartes de rang de ton profil AoE IV et plusieurs listes d'autres jeux.", "On a phone, the Pokémon Champions team cards (builder and battle) now fit the screen, as do the rank cards on your AoE IV profile and several lists in other games."),
+          b("Chaque page de chaque jeu a été vérifiée en 360, 390 et 412 pixels, en français et en anglais.", "Every page of every game was checked at 360, 390 and 412 pixels, in French and English."),
+        ],
+      },
+      {
         title: b("Pokémon Champions : le combat d'équipe en vitrine", "Pokémon Champions: team battle up front"),
         items: [
           b("Le combat d'équipe contre équipe a son grand bloc en tête de l'accueil, avec un aperçu des deux équipes face à face.", "The team-versus-team battle now has a big block at the top of the home page, with a preview of the two teams facing each other."),
