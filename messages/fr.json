@@ -675,6 +675,7 @@
     "description": "Profils, analyse de parties, patch notes, tier lists et e-sport. Sans pub."
   },
   "Layout": {
+    "skipToContent": "Aller au contenu",
     "home": "1DIFF, accueil",
     "searchLabel": "Chercher une civ, une unité, un bâtiment ou une techno",
     "searchPlaceholder": "Civ, unité, bâtiment, techno…",

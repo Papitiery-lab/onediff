@@ -1,4 +1,4 @@
-import { tl, analysisLang } from "@/i18n/analysis-lang";
+import { tl } from "@/i18n/analysis-lang";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { BANK_PHASE_LABEL, bankSamples, bankSummary, type BankSummary } from "./bank";
 

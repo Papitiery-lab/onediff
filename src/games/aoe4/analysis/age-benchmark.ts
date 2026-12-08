@@ -1,4 +1,4 @@
-import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
+import { tl, lz } from "@/i18n/analysis-lang";
 // Compares a player's game to the players of their civilization at their rank, in the same mode,
 // from aoe4world's age-up statistics (undocumented routes behind aoe4world.com/stats/analytics/ageups,
 // open to us "within reason": aoe4world on Discord, Dec 2026).

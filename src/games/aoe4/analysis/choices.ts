@@ -1,4 +1,4 @@
-import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
+import { tl, lz } from "@/i18n/analysis-lang";
 import type { Phase } from "./compositions";
 import type { Reading } from "./matchup";
 

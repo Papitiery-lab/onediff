@@ -1,4 +1,4 @@
-import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
+import { tl, lz } from "@/i18n/analysis-lang";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { computeFacts } from "./aoe4";
 import { itemKey } from "./game";

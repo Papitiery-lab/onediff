@@ -1,4 +1,4 @@
-import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
+import { tl, lz } from "@/i18n/analysis-lang";
 import { computeFacts } from "./aoe4";
 import { bankSamples, bankWeightAt } from "./bank";
 import { holyReport, missedReadings, townCenterIdle, type HolyReport, type TownCenterIdle } from "./missed";

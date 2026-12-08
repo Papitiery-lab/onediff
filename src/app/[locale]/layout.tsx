@@ -87,6 +87,12 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
       </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <NextIntlClientProvider messages={pickClientMessages(messages)}>
+        <a
+          href="#contenu"
+          className="sr-only z-50 rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-foreground shadow-lg focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:outline-2 focus:outline-info"
+        >
+          {t("skipToContent")}
+        </a>
         <div aria-hidden className="site-halo fixed inset-0 -z-10" />
         <div aria-hidden className="site-dots pixel-dots pointer-events-none fixed inset-x-0 top-0 -z-10 h-[75vh]" />
         <header className="site-header stripes-below sticky top-0 z-30 bg-background/75 backdrop-blur-md">
@@ -128,7 +134,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
         <Suspense fallback={null}>
           <GameRail />
         </Suspense>
-        <main className="relative isolate mx-auto w-full max-w-5xl min-h-svh flex-1 px-4 py-10">
+        <main id="contenu" tabIndex={-1} className="relative isolate focus:outline-none mx-auto w-full max-w-5xl min-h-svh flex-1 px-4 py-10">
           {/* min-h-svh: the footer starts below the screen, so pages that stream in never push it (layout shift, Speed Insights). */}
           <PageBackdrop />
           {children}

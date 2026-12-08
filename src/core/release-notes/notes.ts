@@ -27,6 +27,13 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Tout le site", "Whole site"),
+        items: [
+          b("Protection de base ajoutée sur chaque page (pas d'affichage dans un cadre externe, liens plus respectueux de ta vie privée).", "Basic protection added to every page (no display inside external frames, links that respect your privacy)."),
+          b("Un lien « Aller au contenu » apparaît quand tu navigues au clavier (touche Tab).", "A \"Skip to content\" link appears when you browse with the keyboard (Tab key)."),
+        ],
+      },
+      {
         title: b("AoE IV : ton Top 3 pour progresser", "AoE IV: your Top 3 to improve"),
         items: [
           b("En tête de chaque analyse de partie, jusqu'à 3 priorités classées par impact estimé (réserve non dépensée, centres-villes à l'arrêt, villageois perdus, combats, Féodal comparé à ton rang), chacune avec comment s'améliorer. Aucune si la partie est bien jouée.", "At the top of every game analysis, up to 3 priorities ranked by estimated impact (unspent resources, idle Town Centers, villagers lost, fights, Feudal against your rank), each with how to improve. None when the game was well played."),

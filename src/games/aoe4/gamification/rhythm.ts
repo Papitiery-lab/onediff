@@ -1,4 +1,4 @@
-import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
+import { tl } from "@/i18n/analysis-lang";
 /**
  * Rhythm badges for AoE IV (validated by Martin, 05/12/2026): when and how much a player plays,
  * read from the start times of recent games. They follow the player's habits, so they come and go.

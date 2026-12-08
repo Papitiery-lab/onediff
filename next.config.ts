@@ -5,6 +5,8 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin();
 
 const nextConfig: NextConfig = {
+  // No "X-Powered-By: Next.js" on every answer.
+  poweredByHeader: false,
   /* config options here */
   cacheComponents: true,
   // Unknown addresses get app/global-not-found.tsx (the root layout sits under [locale]).
@@ -34,6 +36,16 @@ const nextConfig: NextConfig = {
   // The service worker must never be cached, or the installed apps would miss updates.
   async headers() {
     return [
+      {
+        // Basic hardening on every page. No full CSP yet: the theme script and JSON-LD are inline (see the audit of 08/12).
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+        ],
+      },
       {
         source: "/sw.js",
         headers: [
