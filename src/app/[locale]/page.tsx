@@ -50,7 +50,7 @@ function Tile({ g, seed }: { g: Game; seed: number }) {
     >
       <HomeScene scene={g.scene} seed={seed} />
       <span aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent from-40% to-[#0a080e]/90" />
-      <span className="absolute top-3 left-3 flex items-center gap-1 rounded-full bg-brand px-2 py-0.5 text-[10px] font-extrabold text-on-brand sm:top-4 sm:left-4 sm:px-2.5 sm:py-1 sm:text-[11px]">
+      <span className="absolute top-3 left-3 flex items-center gap-1 rounded-full bg-brand px-2 py-0.5 text-xs font-extrabold text-on-brand sm:top-4 sm:left-4 sm:px-2.5 sm:py-1 sm:text-xs">
         <MiniOne className="h-2.5 w-auto sm:h-3" />
         {g.preview ? t("preview") : t("open")}
       </span>

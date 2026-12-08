@@ -56,7 +56,7 @@ async function LadderPreview() {
                 <li key={r.id}>
                   <Link href={`/sc2/joueurs/${r.id}`} className="flex items-center gap-2 rounded-lg px-1.5 py-1 text-sm hover:bg-muted">
                     <span className="w-4 font-mono text-xs text-muted-foreground">{r.rank}</span>
-                    <RaceMark race={r.race} label={r.race ? t(`races.${r.race}`) : ""} className="size-5 text-[10px]" />
+                    <RaceMark race={r.race} label={r.race ? t(`races.${r.race}`) : ""} className="size-5 text-xs" />
                     <span className="min-w-0 flex-1 truncate font-medium">{r.pro?.nickname ?? r.name}</span>
                     <span className="font-mono text-xs tabular-nums">{num(r.rating, lang)}</span>
                   </Link>

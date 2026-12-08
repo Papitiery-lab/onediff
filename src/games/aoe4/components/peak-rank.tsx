@@ -45,7 +45,7 @@ export function PeakRank({
         >
           <RankBadge level={level} size={40} label={false} />
           <span className="leading-tight">
-            <span className="block text-[11px] text-muted-foreground">{title}</span>
+            <span className="block text-xs text-muted-foreground">{title}</span>
             <span className="block text-sm font-semibold">{rankLabel}</span>
             <span className="block font-mono tabular-nums text-muted-foreground">{rating}</span>
           </span>

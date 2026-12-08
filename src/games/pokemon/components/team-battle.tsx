@@ -731,14 +731,14 @@ function MonCard({ mon, foe, lang, fx, side }: { mon: MonView; foe?: boolean; la
       <div className="min-w-0 flex-1 space-y-1">
         <p className="flex items-center gap-2">
           <span className="truncate text-sm font-bold sm:text-base">{speciesName(sp, lang)}</span>
-          {mon.status && <span className="rounded px-1.5 py-0.5 text-[10px] font-bold text-white uppercase" style={{ backgroundColor: STATUS_COLOR[mon.status] ?? "#777" }}>{t(`log.st.${mon.status as "brn"}`)}</span>}
+          {mon.status && <span className="rounded px-1.5 py-0.5 text-xs font-bold text-white uppercase" style={{ backgroundColor: STATUS_COLOR[mon.status] ?? "#777" }}>{t(`log.st.${mon.status as "brn"}`)}</span>}
         </p>
         <HpBar hp={mon.hp} maxhp={mon.maxhp} />
         <p className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
           <span className="font-mono tabular-nums">{foe ? `${mon.hp} %` : `${mon.hp} / ${mon.maxhp}`}</span>
-          <span className="hidden gap-1 sm:flex">{mon.types.map((x) => <TypeBadgeView key={x} type={x} lang={lang} className="px-1.5 text-[9px]" />)}</span>
+          <span className="hidden gap-1 sm:flex">{mon.types.map((x) => <TypeBadgeView key={x} type={x} lang={lang} className="px-1.5 text-xs" />)}</span>
         </p>
-        <p className="flex flex-wrap items-center gap-x-2 text-[11px] text-muted-foreground">
+        <p className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
           {!foe && mon.item && <span className="hidden items-center gap-1 sm:inline-flex"><ItemIcon name={itemName(mon.item, "en")} size={16} />{itemName(mon.item, lang)}</span>}
           {mon.ability && <span className="hidden sm:inline">{abilityName(mon.ability, lang)}</span>}
           {boosts.map(([k, v]) => <span key={k} className={cn("font-mono font-semibold", v > 0 ? "text-success" : "text-danger")}>{t(`log.stat.${k as "atk"}`)} {v > 0 ? `+${v}` : v}</span>)}
@@ -756,7 +756,7 @@ function SideRow({ side, foe, foeName, lang, preview, fx }: { side: Snapshot["si
   const id = foe ? "p2" : "p1";
   const reserve = bench.length > 0 && (
     <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-dashed border-border bg-muted/30 px-2 py-1.5">
-      <span className="mr-1 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">{preview ? t("team") : t("reserve")}</span>
+      <span className="mr-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{preview ? t("team") : t("reserve")}</span>
       {bench.map((m) => {
         const sp = speciesById(m.species);
         const hidden = foe && !preview && !m.seen;
@@ -826,7 +826,7 @@ function Actions({ request, snap, lang, onChoose }: { request: ArenaRequest; sna
             const at = order.indexOf(m.slot);
             return sp ? (
               <button key={m.slot} type="button" aria-pressed={at >= 0} onClick={() => setOrder((o) => (o.includes(m.slot) ? o.filter((x) => x !== m.slot) : o.length < size ? [...o, m.slot] : o))} className={cn("relative flex flex-col items-center rounded-lg border p-2 text-xs transition-colors", at >= 0 ? "border-info bg-info/15" : "border-border hover:border-info/50")}>
-                {at >= 0 && <span className="absolute top-1 left-1 rounded bg-info px-1.5 font-mono text-[10px] font-bold text-white">{at < leads ? t("leadShort") : at + 1}</span>}
+                {at >= 0 && <span className="absolute top-1 left-1 rounded bg-info px-1.5 font-mono text-xs font-bold text-white">{at < leads ? t("leadShort") : at + 1}</span>}
                 <MonSprite species={sp} size={56} />
                 <span className="truncate">{speciesName(sp, lang)}</span>
               </button>
@@ -942,7 +942,7 @@ function Actions({ request, snap, lang, onChoose }: { request: ArenaRequest; sna
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-semibold">{moveName(m.id, lang)}</span>
                     <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
-                      {mv && <TypeBadgeView type={mv.type} lang={lang} className="px-1.5 text-[9px]" />}
+                      {mv && <TypeBadgeView type={mv.type} lang={lang} className="px-1.5 text-xs" />}
                       {mv?.bp ? <span>{t("power", { n: mv.bp })}</span> : mv ? <span>{t("statusMove")}</span> : null}
                       {m.maxpp ? <span className="font-mono tabular-nums">{m.pp}/{m.maxpp} PP</span> : null}
                     </span>
@@ -1002,7 +1002,7 @@ function SwitchList({ mons, foes, lang, onPick }: { mons: MonView[]; foes: MonVi
             <MonSprite species={sp} size={36} />
             <span className="text-left">
               <span className="block">{speciesName(sp, lang)}</span>
-              <span className="block font-mono text-[11px] text-muted-foreground tabular-nums">{Math.round((100 * m.hp) / m.maxhp)} %{threat >= 2 && <Shield className="ml-1 inline size-3 text-danger" aria-label={t("weakTo")} />}</span>
+              <span className="block font-mono text-xs text-muted-foreground tabular-nums">{Math.round((100 * m.hp) / m.maxhp)} %{threat >= 2 && <Shield className="ml-1 inline size-3 text-danger" aria-label={t("weakTo")} />}</span>
             </span>
           </button>
         );

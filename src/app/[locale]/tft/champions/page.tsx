@@ -62,7 +62,7 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
                 className={cn("flex w-16 shrink-0 flex-col items-center gap-0.5 rounded-md border px-1 py-1.5 text-center", trait === x.name ? "border-info/60 bg-info/15" : "border-transparent hover:border-brand/60")}
               >
                 <img src={x.icon} alt="" width={28} height={28} loading="lazy" className="size-7" />
-                <span className="w-full truncate text-[10px] leading-tight opacity-70">{x.name}</span>
+                <span className="w-full truncate text-xs leading-tight opacity-70">{x.name}</span>
               </Link>
             ))}
         </nav>

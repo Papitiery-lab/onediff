@@ -34,7 +34,7 @@ const BADGE_TONE: Record<string, string> = {
 function Badge({ points, locale }: { points: number; locale: "fr" | "en" }) {
   const b = predictionBadge(points, locale);
   if (!b.name || !b.tier) return null;
-  return <span className={cn("rounded-md border px-1.5 py-0.5 font-pixel text-[11px] leading-none", BADGE_TONE[b.tier.key])}>{b.name}</span>;
+  return <span className={cn("rounded-md border px-1.5 py-0.5 font-pixel text-xs leading-none", BADGE_TONE[b.tier.key])}>{b.name}</span>;
 }
 
 /** Reads the results of the tournaments that have waiting votes and settles them. Light: a few cached pages at most. */

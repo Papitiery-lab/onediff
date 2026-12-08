@@ -14,7 +14,7 @@ export function CivMark({ code, className }: { code: string; className?: string 
     <abbr
       title={name}
       className={cn(
-        "inline-flex h-4 min-w-6 items-center justify-center border border-border bg-muted px-0.5 font-pixel text-[9px] leading-none text-muted-foreground no-underline",
+        "inline-flex h-4 min-w-6 items-center justify-center border border-border bg-muted px-0.5 font-pixel text-xs leading-none text-muted-foreground no-underline",
         className,
       )}
     >

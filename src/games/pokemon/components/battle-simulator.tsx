@@ -173,7 +173,7 @@ function Row({ id, att, def, field, bp, side }: { id: string; att: Combatant; de
         <span className="font-semibold">{moveName(id, lang)}</span>
         <TypeBadgeView type={mv.type} lang={lang} />
         <span className="text-xs text-muted-foreground">{t(`cat.${mv.cat}`)} · {mv.fixed ?? bp ?? mv.bp}{hitsLabel}</span>
-        {normal.mult !== 1 && !zero && <span className={cn("ml-auto rounded-full px-2 py-0.5 text-[11px] font-bold", normal.mult > 1 ? "bg-danger/15 text-danger" : "bg-success/15 text-success")}>×{normal.mult}</span>}
+        {normal.mult !== 1 && !zero && <span className={cn("ml-auto rounded-full px-2 py-0.5 text-xs font-bold", normal.mult > 1 ? "bg-danger/15 text-danger" : "bg-success/15 text-success")}>×{normal.mult}</span>}
       </div>
       {zero ? (
         <p className="text-sm text-muted-foreground">{t("immune")}</p>

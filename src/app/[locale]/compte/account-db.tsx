@@ -272,7 +272,7 @@ export async function AccountWithDb() {
         <ul className="divide-y divide-border border-y border-border text-sm">
           {a.identities.map((i) => (
             <li key={`${i.provider}:${i.subject}`} data-removable className="flex items-center gap-3 py-2.5">
-              <span className="w-20 font-pixel text-[11px] uppercase text-muted-foreground">{providers[i.provider]}</span>
+              <span className="w-20 font-pixel text-xs uppercase text-muted-foreground">{providers[i.provider]}</span>
               <span className="flex-1 truncate">{i.label}</span>
               {a.identities.length > 1 && (
                 <form action={removeSignInMethod}>

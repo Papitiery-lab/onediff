@@ -32,12 +32,12 @@ async function Streams({ searchParams }: { searchParams: Promise<WatchFilter> })
             <span className="relative block aspect-video bg-muted">
               {/* eslint-disable-next-line @next/next/no-img-element -- Twitch preview */}
               <img src={s.thumbnail} alt="" loading="lazy" className="size-full object-cover" />
-              <span className="absolute top-2 left-2 rounded bg-danger px-1.5 py-0.5 text-[11px] font-bold text-white">{t("live")}</span>
+              <span className="absolute top-2 left-2 rounded bg-danger px-1.5 py-0.5 text-xs font-bold text-white">{t("live")}</span>
               <span className="absolute right-2 bottom-2 rounded bg-black/70 px-1.5 py-0.5 font-mono text-xs text-white">{t("viewers", { n: num(s.viewers, lang) })}</span>
             </span>
             <span className="block space-y-0.5 px-3.5 py-3">
               <span className="flex items-center gap-1.5 font-semibold">
-                {s.name} <span className="rounded bg-muted px-1.5 text-[10px] font-bold text-muted-foreground uppercase">{s.lang}</span>
+                {s.name} <span className="rounded bg-muted px-1.5 text-xs font-bold text-muted-foreground uppercase">{s.lang}</span>
                 <ArrowUpRight className="ml-auto size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
               </span>
               <span className="line-clamp-2 text-sm text-muted-foreground">{s.title}</span>

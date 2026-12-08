@@ -51,7 +51,7 @@ export function TitleTag({ label, good, id, help }: { label: string; good: boole
   const tone = id === "mvp" || label === "MVP" ? "bg-mustard" : good ? "bg-teal" : "bg-danger";
   return (
     <span className="group/title relative inline-flex">
-      <span className={cn("inline-flex h-[22px] items-center rounded-md px-2 text-[11px] font-bold whitespace-nowrap text-[#2b160c]", tone, help && "cursor-help")}>{label}</span>
+      <span className={cn("inline-flex h-[22px] items-center rounded-md px-2 text-xs font-bold whitespace-nowrap text-[#2b160c]", tone, help && "cursor-help")}>{label}</span>
       {help && (
         <span
           role="tooltip"

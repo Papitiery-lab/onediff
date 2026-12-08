@@ -65,7 +65,7 @@ async function Body({ searchParams }: { searchParams: PageProps<"/[locale]/sc2/e
           value: r,
           label: t(`races.${r}`),
           href: r === "terran" ? "/sc2/encyclopedie" : `/sc2/encyclopedie?race=${r}`,
-          icon: <RaceMark race={r} label="" className="size-5 text-[10px]" />,
+          icon: <RaceMark race={r} label="" className="size-5 text-xs" />,
         }))}
       />
       <p className="text-xs text-muted-foreground">{t("baseValues")}</p>

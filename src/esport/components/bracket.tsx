@@ -47,7 +47,7 @@ export function Bracket({ group, now, matchHref }: { group: MatchGroup; now: num
             <ol className="flex min-w-max gap-4">
               {s.columns.map((c, i) => (
                 <li key={i} className="flex w-52 flex-col">
-                  <p className="mb-2 truncate font-pixel text-[10px] text-muted-foreground uppercase">{c.label}</p>
+                  <p className="mb-2 truncate font-pixel text-xs text-muted-foreground uppercase">{c.label}</p>
                   <ul className="flex flex-1 flex-col justify-around gap-3">
                     {c.matches.map((m) => (
                       <li key={m.key}>

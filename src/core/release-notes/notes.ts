@@ -48,6 +48,13 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("Confort sur téléphone", "Comfort on your phone"),
+        items: [
+          b("Plus aucun texte en dessous de 12 px.", "No text smaller than 12 px anymore."),
+          b("Filtres, puces de héros et liens des classements plus grands à toucher.", "Filters, hero chips and ranking links are bigger to tap."),
+        ],
+      },
+      {
         title: b("Pokémon Champions : le combat d'équipe en vitrine", "Pokémon Champions: team battle up front"),
         items: [
           b("Le combat d'équipe contre équipe a son grand bloc en tête de l'accueil, avec un aperçu des deux équipes face à face.", "The team-versus-team battle now has a big block at the top of the home page, with a preview of the two teams facing each other."),

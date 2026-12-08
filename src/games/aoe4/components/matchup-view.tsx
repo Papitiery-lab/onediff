@@ -53,14 +53,14 @@ export function MatchupView({ report, solo }: { report: MatchupReport; solo: boo
     <div className="space-y-5">
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="rounded-xl border border-border bg-card p-4">
-          <p className="font-pixel text-[11px] uppercase text-muted-foreground">{tx("you")}</p>
+          <p className="font-pixel text-xs uppercase text-muted-foreground">{tx("you")}</p>
           <p className="mt-1 font-medium">
             {report.me.opening.label} <span className="tabular-nums text-muted-foreground">{report.me.opening.confidence} %</span>
           </p>
           <p className="text-xs text-muted-foreground">{report.me.opening.reason}</p>
         </div>
         <div className="rounded-xl border border-border bg-card p-4">
-          <p className="font-pixel text-[11px] uppercase text-muted-foreground">{tx("opponent")}</p>
+          <p className="font-pixel text-xs uppercase text-muted-foreground">{tx("opponent")}</p>
           <ul className="mt-1 space-y-1">
             {report.opponents.map((o) => (
               <li key={o.name}>
@@ -89,7 +89,7 @@ export function MatchupView({ report, solo }: { report: MatchupReport; solo: boo
         <div className="overflow-x-auto rounded-xl border border-border bg-card">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-border text-left font-pixel text-[11px] uppercase text-muted-foreground">
+              <tr className="border-b border-border text-left font-pixel text-xs uppercase text-muted-foreground">
                 <th className="px-3 py-2 font-normal">{tx("moment")}</th>
                 <th className="px-3 py-2 font-normal">{tx("type")}</th>
                 <th className="px-3 py-2 font-normal">{tx("startingArmies")}</th>
