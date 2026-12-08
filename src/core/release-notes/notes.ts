@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Age of Empires IV : patch notes", "Age of Empires IV: patch notes"),
+        items: [
+          b("Sur téléphone, la page des patchs ne déborde plus : chaque civilisation tient dans l'écran.", "On a phone, the patch notes page no longer overflows: every civilization fits the screen."),
+        ],
+      },
+      {
         title: b("Age of Empires IV : profils des joueurs", "Age of Empires IV: player profiles"),
         items: [
           b("Quatre onglets en haut de page : Profil, Parties (tout l'historique avec ses filtres), Statistiques et Progression (badges, objectifs et évolution du joueur).", "Four tabs at the top: Profile, Games (the whole history with its filters), Statistics and Progress (the player's badges, goals and growth)."),
