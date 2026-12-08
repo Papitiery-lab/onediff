@@ -4,7 +4,9 @@ import type { AgeComparison, TimingReading } from "./age-benchmark";
 import { BANK_PHASE_LABEL } from "./bank";
 import { THRESHOLDS } from "./aoe4";
 import type { EconomyReport } from "./economy";
-import { townCenterIdle } from "./missed";
+import { townCenterIdle, VILLAGER_RATE } from "./missed";
+import { forcedStops } from "./pressure";
+import { VILLAGER_SECONDS } from "./villagers";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 
 /**
@@ -69,14 +71,21 @@ export function topPriorities(input: {
   // Jin (mounted villagers) and Order of the Dragon (gilded ones) get more out of each villager and
   // can stop well before 100 on purpose (Martin, 08/12): no idle priority for them until a per-civ cap exists.
   const lowCap = me.civilization === "jin_dynasty" || me.civilization === "order_of_the_dragon";
-  const idle = lowCap ? null : townCenterIdle(me, summary.duration);
+  const rawIdle = lowCap ? null : townCenterIdle(me, summary.duration);
+  // Villagers that did not come out because of an attack are not an idle town center (Martin, 08/12).
+  const denied = forcedStops(summary).filter((f) => f.victim === Number(me.profileId)).reduce((n, f) => n + f.denied, 0);
+  const idle = rawIdle && {
+    ...rawIdle,
+    idle: Math.max(0, rawIdle.idle - denied * VILLAGER_SECONDS),
+    missedResources: Math.max(0, Math.round((rawIdle.missedResources - denied * VILLAGER_SECONDS * VILLAGER_RATE) / 50) * 50),
+  };
   if (idle && idle.missedResources >= 500) {
     out.push({
       id: "idle",
       title: idle.townCenters > 1 ? tl("Garde tes centres-villes en production", "Keep your Town Centers producing") : tl("Garde ton centre-ville en production", "Keep your Town Center producing"),
       why: tl(
-        `Sur les ${Math.round(idle.window / 60)} premières minutes, environ ${clock(idle.idle)} sans villageois en production : ~${nf(idle.missedResources)} ressources non récoltées (estimation : 1 villageois / 20 s, 40 ressources par minute chacun).`,
-        `Over the first ${Math.round(idle.window / 60)} minutes, about ${clock(idle.idle)} with no villager in production: ~${nf(idle.missedResources)} resources not gathered (estimate: 1 villager / 20 s, 40 resources a minute each).`,
+        `Sur les ${Math.round(idle.window / 60)} premières minutes, environ ${clock(idle.idle)} sans villageois en production : ~${nf(idle.missedResources)} ressources non récoltées (estimation : 1 villageois / 20 s, 40 ressources par minute chacun, hors raids subis).`,
+        `Over the first ${Math.round(idle.window / 60)} minutes, about ${clock(idle.idle)} with no villager in production: ~${nf(idle.missedResources)} resources not gathered (estimate: 1 villager / 20 s, 40 resources a minute each, raids suffered excluded).`,
       ),
       fix: tl("Mets 2 ou 3 villageois en file d'attente d'avance : tu ne perds plus de temps entre deux.", "Queue 2 or 3 villagers ahead: no more dead time between them."),
       impact: idle.missedResources,
