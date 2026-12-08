@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("AoE IV : ton Top 3 pour progresser", "AoE IV: your Top 3 to improve"),
+        items: [
+          b("En tête de chaque analyse de partie, jusqu'à 3 priorités classées par impact estimé (réserve non dépensée, centres-villes à l'arrêt, villageois perdus, combats, Féodal comparé à ton rang), chacune avec comment s'améliorer. Aucune si la partie est bien jouée.", "At the top of every game analysis, up to 3 priorities ranked by estimated impact (unspent resources, idle Town Centers, villagers lost, fights, Feudal against your rank), each with how to improve. None when the game was well played."),
+        ],
+      },
+      {
         title: b("Pokémon Champions : le combat d'équipe en vitrine", "Pokémon Champions: team battle up front"),
         items: [
           b("Le combat d'équipe contre équipe a son grand bloc en tête de l'accueil, avec un aperçu des deux équipes face à face.", "The team-versus-team battle now has a big block at the top of the home page, with a preview of the two teams facing each other."),

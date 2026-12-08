@@ -65,9 +65,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Reveal } from "@/components/motion/reveal";
 import { MapInGame } from "@/games/aoe4/maps/map-in-game";
 import { ProInsights } from "@/games/aoe4/components/pro-insights";
-import { KeyFigures, Takeaways } from "@/games/aoe4/components/game-synthesis";
+import { KeyFigures } from "@/games/aoe4/components/game-synthesis";
 import { keyFigures } from "@/games/aoe4/analysis/synthesis";
 import { mvp } from "@/games/aoe4/analysis/mvp";
+import { topPriorities } from "@/games/aoe4/analysis/priorities";
+import { TopPriorities } from "@/games/aoe4/components/top-priorities";
 import { proInsightsFor } from "@/games/aoe4/analysis/pro-insights";
 import { planCheck } from "@/games/aoe4/analysis/plan-check";
 import { ProBenchmarksView } from "@/games/aoe4/components/pro-benchmarks-view";
@@ -340,6 +342,31 @@ async function Analysis({
         </h2>
       )}
 
+      {(() => {
+        setAnalysisLang(analysisLocale);
+        const { top, strength } = topPriorities({
+          summary,
+          me: player,
+          facts,
+          economy,
+          ages: bench?.ages ?? [],
+          timings: bench?.timings ?? [],
+          income10: economy?.players.find((p) => p.profileId === id)?.income10 ?? null,
+        });
+        return (
+          <TopPriorities
+            top={top}
+            strength={strength}
+            href={href}
+            lang={lang}
+            title={pick(lang, "Ton Top 3 pour progresser", "Your Top 3 to improve")}
+            sub={pick(lang, "Les choses qui t'ont le plus coûté dans cette partie, par ordre d'impact estimé. Tu veux progresser ? On te dit comment.", "What cost you the most in this game, by estimated impact. Want to improve? Here's how.")}
+            more={pick(lang, "Voir le détail →", "See the detail →")}
+            none={pick(lang, "Rien de gros à corriger sur cette partie : beau travail.", "Nothing major to fix in this game: nice work.")}
+          />
+        );
+      })()}
+
       <KeyFigures figures={figures} lang={lang} solo={solo} />
 
       <section data-reveal className="space-y-2">
@@ -384,12 +411,6 @@ async function Analysis({
         </nav>
         <p className="text-xs text-muted-foreground">{t("synthesis.playersHint")}</p>
       </section>
-
-      <Takeaways
-        worked={findings.find((f) => f.kind === "strength")}
-        improve={findings.find((f) => f.kind === "weakness")}
-        practiseHref={`${href("builds")}#build-ref`}
-      />
 
       {/* The game in curves and in one table, on the page (Martin, 06/12): army value is a figure the game never shows. */}
       <section className="space-y-3">
