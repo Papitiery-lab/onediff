@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("League of Legends", "League of Legends"),
+        items: [
+          b("Les matchs LoL que tu peux pronostiquer depuis le menu e-sport apparaissent aussi dans la page Pronostics, même quand les dates officielles du tournoi sont imprécises.", "LoL matches you can vote on from the e-sport menu now also show in the Predictions page, even when the tournament's official dates are fuzzy."),
+        ],
+      },
+      {
         title: b("Tout le site", "Whole site"),
         items: [
           b("Protection de base ajoutée sur chaque page (pas d'affichage dans un cadre externe, liens plus respectueux de ta vie privée).", "Basic protection added to every page (no display inside external frames, links that respect your privacy)."),
