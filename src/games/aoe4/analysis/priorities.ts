@@ -68,10 +68,11 @@ export function topPriorities(input: {
   }
 
   // 2. Town center idle over the first minutes.
-  // Jin (mounted villagers) and Order of the Dragon (gilded ones) get more out of each villager and
-  // can stop well before 100 on purpose (Martin, 08/12): no idle priority for them until a per-civ cap exists.
-  const lowCap = me.civilization === "jin_dynasty" || me.civilization === "order_of_the_dragon";
-  const rawIdle = lowCap ? null : townCenterIdle(me, summary.duration);
+  // Villager goal (Martin, 08/12): 100 for every civilization, 95 for the Jin (about 23 mounted villagers
+  // are almost sure by mid game). Order of the Dragon (gilded villagers) is left out until there is data.
+  const lowCap = me.civilization === "order_of_the_dragon";
+  const target = me.civilization === "jin_dynasty" ? 95 : 100;
+  const rawIdle = lowCap ? null : townCenterIdle(me, summary.duration, target);
   // Villagers that did not come out because of an attack are not an idle town center (Martin, 08/12).
   const denied = forcedStops(summary).filter((f) => f.victim === Number(me.profileId)).reduce((n, f) => n + f.denied, 0);
   const idle = rawIdle && {

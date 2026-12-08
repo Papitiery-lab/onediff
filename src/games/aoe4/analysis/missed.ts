@@ -38,17 +38,17 @@ export type TownCenterIdle = {
   secondAt: number | null;
 };
 
-export function townCenterIdle(p: SummaryPlayer, duration: number): TownCenterIdle | null {
+export function townCenterIdle(p: SummaryPlayer, duration: number, target = VILLAGER_TARGET): TownCenterIdle | null {
   const times = villagerTimes(p);
   if (times.length < 5) return null;
-  const window = Math.min(duration, IDLE_WINDOW, times[Math.min(times.length, VILLAGER_TARGET) - 1]);
+  const window = Math.min(duration, IDLE_WINDOW, times[Math.min(times.length, target) - 1]);
   if (window < 300) return null;
   const events = townCenterEvents(p);
   // Town-center work, in standard villagers (a Jin mounted villager counts 35 s).
   const slots = villagerSlots(p);
   const trained = (t: number) => villagerWork(p, t, slots);
   // Town-center time without a villager in production, all town centers together.
-  const expected = (t: number) => Math.min(VILLAGER_TARGET, expectedVillagers(p, t, events));
+  const expected = (t: number) => Math.min(target, expectedVillagers(p, t, events));
   const idle = Math.max(0, (expected(window) - trained(window)) * VILLAGER_SECONDS);
   // Shortfall against town centers that never stop, step by step.
   let missed = 0;
