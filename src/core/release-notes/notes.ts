@@ -29,6 +29,8 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("AoE IV : ton Top 3 pour progresser", "AoE IV: your Top 3 to improve"),
         items: [
+          b("Le Top 3 s'enrichit : il repère aussi les unités qui perdent l'échange contre l'armée en face (avec quoi les remplacer) et, en 1v1, ton nombre de villageois à 10:00 comparé aux joueurs Conquérant.", "The Top 3 grows: it also spots units that lose the trade against the army in front (and what to swap them for) and, in 1v1, your villager count at 10:00 against Conqueror players."),
+          b("Jusqu'à 3 points forts s'affichent désormais sous les priorités : combats rentables, bons choix d'unités, villageois bien protégés, objectif de villageois atteint, réserve bien dépensée, Féodal en avance ou villageois au niveau des meilleurs.", "Up to 3 strengths now show under the priorities: profitable fights, good unit choices, well-protected villagers, villager goal reached, well-spent bank, early Feudal or villagers on par with the best."),
           b("En tête de chaque analyse de partie, jusqu'à 3 priorités classées par impact estimé (réserve non dépensée, centres-villes à l'arrêt, villageois perdus, combats, Féodal comparé à ton rang), chacune avec comment s'améliorer. Aucune si la partie est bien jouée.", "At the top of every game analysis, up to 3 priorities ranked by estimated impact (unspent resources, idle Town Centers, villagers lost, fights, Feudal against your rank), each with how to improve. None when the game was well played."),
         ],
       },

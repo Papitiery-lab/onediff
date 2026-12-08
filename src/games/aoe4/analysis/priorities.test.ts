@@ -30,4 +30,26 @@ describe("topPriorities", () => {
       expect(top.find((p) => p.id === "idle")).toBeUndefined();
     }
   });
+  it("lists at most 3 strengths and never invents one on a game without data", () => {
+    const { strengths } = run();
+    expect(strengths.length).toBeLessThanOrEqual(3);
+    const bare = { ...game, players: game.players.map((p) => ({ ...p, buildOrder: [] })) } as GameSummary;
+    const empty = topPriorities({ summary: bare, me: { ...r.player, buildOrder: [] }, facts: { ...r.facts, kills: 0, losses: 0, averageBank: null, bank: null, longestVillagerGap: null, villagersBuilt: 0 }, economy: null, ages: [], timings: [], income10: 700 });
+    expect(empty.strengths).toEqual([]);
+  });
+  it("praises a Feudal Age well ahead of the rank average, and a bank under the site's mark", () => {
+    const { strengths } = topPriorities({ summary: game, me: r.player, facts: { ...r.facts, averageBank: 100 }, economy: null, ages: [{ age: "feudal", mine: 270, average: 300, diff: -30 }], timings: [], income10: 700 });
+    expect(strengths.join(" ")).toMatch(/Féodal 30 s/);
+  });
+  it("flags units that lose their trades against the enemy army, costed, and not a handful of spears against cavalry", () => {
+    const phase = (enemy: string, mine: string) => ({
+      age: 3 as const, label: "", from: 0, to: 1,
+      sides: [{ team: Number(r.player.team), players: [{ name: r.player.name, civilization: r.player.civilization, score: 0.4, best: [{ key: "knight", label: "Chevalier", score: 2 }], produced: [{ key: mine, label: mine, count: 30, score: 0.4 }] }], enemy: [{ key: "e", label: enemy, count: 40 }] }],
+    });
+    const base = { summary: game, me: r.player, facts: { ...r.facts, averageBank: 0 }, economy: null, ages: [], timings: [], income10: 700, cost: () => 100 };
+    const bad = topPriorities({ ...base, phases: [phase("Arbalétrier", "Archer")] }).top.find((p) => p.id === "choices");
+    expect(bad?.impact).toBe(1800);
+    const spears = topPriorities({ ...base, phases: [{ ...phase("Chevalier", "Lancier"), sides: [{ ...phase("Chevalier", "Lancier").sides[0], players: [{ ...phase("Chevalier", "Lancier").sides[0].players[0], produced: [{ key: "s", label: "Lancier", count: 20, score: 0.4 }] }] }] }] }).top.find((p) => p.id === "choices");
+    expect(spears).toBeUndefined();
+  });
 });

@@ -4,7 +4,11 @@ import type { AgeComparison, TimingReading } from "./age-benchmark";
 import { BANK_PHASE_LABEL } from "./bank";
 import { THRESHOLDS } from "./aoe4";
 import type { EconomyReport } from "./economy";
+import { BAD_CHOICE, GOOD_CHOICE, isDefensiveChoice, realChoices } from "./choices";
+import type { Phase } from "./compositions";
+import type { CostOf } from "./economy";
 import { townCenterIdle, VILLAGER_RATE } from "./missed";
+import { placeInRange, playerMarks, proBenchmarkFor } from "./pro-benchmarks";
 import { forcedStops } from "./pressure";
 import { VILLAGER_SECONDS } from "./villagers";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
@@ -19,7 +23,7 @@ import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 export const MIN_IMPACT = 1000;
 
 export type Priority = {
-  id: "bank" | "idle" | "raids" | "fights" | "feudal";
+  id: "bank" | "idle" | "raids" | "fights" | "feudal" | "choices" | "pros";
   title: string;
   /** What the data says, one or two sentences. */
   why: string;
@@ -46,7 +50,10 @@ export function topPriorities(input: {
   ages: AgeComparison[];
   timings: TimingReading[];
   income10: number | null;
-}): { top: Priority[]; strength: string | null } {
+  /** Unit trades by age (compositions.ts) and the unit costs: both needed for the unit-choice rule. */
+  phases?: Phase[];
+  cost?: CostOf;
+}): { top: Priority[]; strengths: string[] } {
   const { summary, me, facts, economy, ages } = input;
   const out: Priority[] = [];
 
@@ -142,10 +149,83 @@ export function topPriorities(input: {
     });
   }
 
+  // 6. Unit choices against the army in front (compositions.ts scores, same BAD_CHOICE mark as the summary):
+  // the resources put into units that lose their trades, a defensive handful against cavalry excepted.
+  const goodAges: string[] = [];
+  let choiceCost = 0;
+  let choiceWhy = "";
+  let choiceFix = "";
+  let worstScore = 1;
+  for (const ph of input.phases ?? []) {
+    const side = ph.sides.find((s) => s.players.some((p) => p.name === me.name));
+    const mine = side?.players.find((p) => p.name === me.name);
+    if (!side || !mine || mine.score === null) continue;
+    const real = realChoices(mine.produced);
+    if (!real.length) continue;
+    const enemy = side.enemy.slice(0, 2).map((e) => `${e.label} (${e.count})`).join(tl(" et ", " and "));
+    const ageName = ph.age === 2 ? tl("en Féodal", "in Feudal Age") : ph.age === 3 ? tl("en Château", "in Castle Age") : tl("en Impérial", "in Imperial Age");
+    if (mine.score >= GOOD_CHOICE) goodAges.push(ageName);
+    else if (mine.score <= BAD_CHOICE && !isDefensiveChoice(side.enemy, real.slice(0, 2)) && input.cost) {
+      const lost = real.filter((u) => u.score! < 1).reduce((n, u) => n + u.count * (input.cost!(u.key, me.civilization) ?? 0) * (1 - u.score!), 0);
+      choiceCost += lost;
+      if (mine.score < worstScore) {
+        worstScore = mine.score;
+        const bad = real.filter((u) => u.score! < 1).slice(0, 2).map((u) => `${u.label} (${u.count})`).join(tl(" et ", " and "));
+        const better = mine.best.filter((b) => b.score > Math.max(1, mine.score! * 1.5)).slice(0, 2).map((b) => b.label).join(tl(" ou ", " or "));
+        choiceWhy = tl(`${ageName[0].toUpperCase()}${ageName.slice(1)}, ${bad} perdent leurs échanges contre ${enemy} (score moyen ×${mine.score.toFixed(1)}, au-dessus de ×1 une unité gagne l'échange).`, `${ageName[0].toUpperCase()}${ageName.slice(1)}, ${bad} lose their trades against ${enemy} (average score ×${mine.score.toFixed(1)}; above ×1 a unit wins the trade).`);
+        choiceFix = better
+          ? tl(`Face à cette armée, passe sur ${better} : ils gagnent leur échange.`, `Against this army, switch to ${better}: they win their trade.`)
+          : tl("Regarde la composition adverse avant de lancer ta production et choisis l'unité qui la contre.", "Check the enemy composition before you queue units and pick the one that counters it.");
+      }
+    }
+  }
+  if (choiceCost > 0 && worstScore < 1)
+    out.push({
+      id: "choices",
+      title: tl("Adapte tes unités à l'armée en face", "Match your units to the enemy army"),
+      why: `${choiceWhy} ${tl(`Environ ${nf(choiceCost)} de ressources en unités qui perdent l'échange (estimation : coût × écart au score ×1).`, `About ${nf(choiceCost)} resources in units that lose the trade (estimate: cost × gap to a ×1 score).`)}`,
+      fix: choiceFix,
+      impact: Math.round(choiceCost / 50) * 50,
+      metric: { label: tl("Score des échanges", "Trade score"), value: `×${worstScore.toFixed(1)}`, ref: tl(`repère : au moins ×${BAD_CHOICE}`, `mark: at least ×${BAD_CHOICE}`), ratio: Math.min(1, worstScore) },
+      view: "combats",
+    });
+
+  // 7. Against strong players (1v1 only: the marks come from ranked 1v1, civ by civ and by matchup):
+  // villagers at 10:00 under the lower quartile of Conqueror games.
+  let proStrength: string | null = null;
+  if (summary.players.length === 2 && summary.duration >= 600) {
+    const foe = summary.players.find((p) => Number(p.team) !== Number(me.team));
+    const bench = proBenchmarkFor(me.civilization, foe?.civilization ?? null);
+    const range = bench?.benchmark.villagers10;
+    const mine10 = playerMarks(me, summary.duration).villagers10;
+    if (range && range.n >= 5 && mine10 !== undefined) {
+      const place = placeInRange(mine10, range);
+      const scope = bench.scope === "matchup" ? tl("même match-up", "same matchup") : tl("même civilisation", "same civilization");
+      if (place === "below")
+        out.push({
+          id: "pros",
+          title: tl("Rattrape les meilleurs sur les villageois", "Catch up with the best on villagers"),
+          why: tl(`${mine10} villageois à 10:00 ; les joueurs Conquérant (${scope}, ${range.n} parties) en ont entre ${range.p25} et ${range.p75}, médiane ${range.med}.`, `${mine10} villagers at 10:00; Conqueror players (${scope}, ${range.n} games) have between ${range.p25} and ${range.p75}, median ${range.med}.`),
+          fix: tl("Enchaîne les villageois sans pause jusqu'à 10:00 : c'est le point commun de tous les plans des meilleurs.", "Chain villagers without a break up to 10:00: every top plan has that in common."),
+          impact: Math.round(((range.p25 - mine10) * VILLAGER_RATE * (Math.min(summary.duration, 1200) - 600)) / 50) * 50,
+          metric: { label: tl("Villageois à 10:00", "Villagers at 10:00"), value: String(mine10), ref: tl(`Conquérant : ${range.p25}–${range.p75}`, `Conqueror: ${range.p25}–${range.p75}`), ratio: Math.min(1, mine10 / range.med) },
+          view: "builds",
+        });
+      else proStrength = tl(`${mine10} villageois à 10:00, au niveau des joueurs Conquérant (${range.p25}–${range.p75}, ${scope}).`, `${mine10} villagers at 10:00, on par with Conqueror players (${range.p25}–${range.p75}, ${scope}).`);
+    }
+  }
+
   const kept = out.filter((p) => p.impact >= MIN_IMPACT).sort((a, b) => b.impact - a.impact);
-  const strength =
-    facts.kills > 0 && facts.losses > 0 && facts.kills / facts.losses >= THRESHOLDS.tradeGood
-      ? tl(`${facts.kills} unités détruites pour ${facts.losses} perdues : tes combats rapportent.`, `${facts.kills} units destroyed for ${facts.losses} lost: your fights pay off.`)
-      : null;
-  return { top: kept.slice(0, 3), strength };
+
+  // Strengths: the mirror of each rule above, with the same marks (nothing new is invented), most telling first.
+  const strengths: string[] = [];
+  if (goodAges.length) strengths.push(tl(`Tes unités gagnent leurs échanges ${goodAges.join(" et ")} : bon choix face à l'armée en face.`, `Your units win their trades ${goodAges.join(" and ")}: a good pick against the army in front.`));
+  if (facts.kills > 0 && facts.losses > 0 && facts.kills / facts.losses >= THRESHOLDS.tradeGood) strengths.push(tl(`${facts.kills} unités détruites pour ${facts.losses} perdues : tes combats rapportent.`, `${facts.kills} units destroyed for ${facts.losses} lost: your fights pay off.`));
+  if (lostFoes >= 8 && lostMine * 1.5 <= lostFoes) strengths.push(tl(`Seulement ${lostMine} villageois perdus contre ${Math.round(lostFoes)} en face : tes raids passent, les leurs non.`, `Only ${lostMine} villagers lost against ${Math.round(lostFoes)} on the other side: your raids land, theirs don't.`));
+  if (proStrength) strengths.push(proStrength);
+  if (!lowCap && facts.villagersBuilt >= target) strengths.push(tl(`${facts.villagersBuilt} villageois produits : objectif de ${target} atteint.`, `${facts.villagersBuilt} villagers produced: the ${target} goal is reached.`));
+  else if (facts.longestVillagerGap && facts.longestVillagerGap.to - facts.longestVillagerGap.from <= THRESHOLDS.villagerGap) strengths.push(tl("Production de villageois continue : jamais plus de 45 s d'arrêt avant le Château.", "Villager production kept going: never more than 45 s stopped before Castle Age."));
+  if (facts.averageBank !== null && facts.bank && facts.averageBank < THRESHOLDS.bankLow) strengths.push(tl(`Ressources bien dépensées : réserve moyenne ${nf(facts.averageBank)}.`, `Resources well spent: average bank ${nf(facts.averageBank)}.`));
+  if (feudal && feudal.diff <= -20) strengths.push(tl(`Féodal ${-feudal.diff} s plus tôt que la moyenne de ta civilisation à ton rang.`, `Feudal ${-feudal.diff} s sooner than the average for your civilization at your rank.`));
+  return { top: kept.slice(0, 3), strengths: strengths.slice(0, 3) };
 }
