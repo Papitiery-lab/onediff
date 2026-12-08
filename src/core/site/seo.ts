@@ -64,6 +64,8 @@ type SeoKey =
   | "lolEsport"
   | "lolVideos"
   | "wowVideos"
+  | "hotsVideos"
+  | "followedChannels"
   | "pokemonVideos"
   | "sc2"
   | "tft"

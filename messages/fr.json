@@ -2234,6 +2234,14 @@
       "title": "Vidéos World of Warcraft",
       "description": "Les dernières vidéos de WoW : guides, tier lists, patchs et PvP, en français et en anglais."
     },
+    "hotsVideos": {
+      "title": "Vidéos Heroes of the Storm",
+      "description": "Les dernières vidéos HotS : drafts, builds de héros, méta et compétitions communautaires."
+    },
+    "followedChannels": {
+      "title": "Chaînes YouTube suivies",
+      "description": "Les créateurs dont 1DIFF affiche les vidéos, jeu par jeu, et leur état."
+    },
     "pokemonVideos": {
       "title": "Vidéos Pokémon Champions",
       "description": "Les dernières vidéos de VGC et Pokémon Champions : équipes, guides, tournois, en français et en anglais."
@@ -3343,6 +3351,39 @@
     "sources": "Matchs et tournois : PandaScore et Leaguepedia, mis à jour toutes les quelques minutes.",
     "seeAll": "Tout l’e-sport",
     "tournamentSeo": "Résultats, classement et équipes du tournoi."
+  },
+  "VideoCategories": {
+    "categoryFilter": "Type de vidéo",
+    "category": {
+      "all": "Toutes",
+      "competition": "Compétition",
+      "replay": "Replay",
+      "analysis": "Analyse",
+      "guide": "Guide",
+      "meta": "Méta",
+      "news": "Actualité"
+    },
+    "versionFilter": "Version du jeu",
+    "version": { "all": "Toutes", "retail": "Retail", "forever": "WoW Forever" },
+    "modeFilter": "Contenu",
+    "mode": { "all": "Tout", "pvp": "PvP", "pve": "PvE", "mplus": "Mythique+", "raid": "Raids" }
+  },
+  "FollowedChannels": {
+    "metaTitle": "Chaînes YouTube suivies",
+    "title": "Chaînes YouTube suivies",
+    "intro": "Les créateurs dont 1DIFF affiche les vidéos, jeu par jeu. Chaque ligne dit si la chaîne a été retrouvée et si elle publie encore.",
+    "loading": "Vérification des chaînes…",
+    "found": "Retrouvée et active",
+    "silent": "Retrouvée, flux vide",
+    "noId": "Pas retrouvée",
+    "wrongName": "Mauvaise chaîne, écartée",
+    "unreachable": "YouTube ne répond pas",
+    "lastUpload": "Dernière vidéo : {date}",
+    "kept": "{kept} sur {total} vidéos gardées",
+    "summary": "{found} chaînes actives sur {total}.",
+    "lang": "{l, select, fr {Français} es {Espagnol} other {Anglais}}",
+    "seeVideos": "Voir les vidéos",
+    "note": "Les vidéos sont triées automatiquement (compétition, replay, analyse, guide, méta, actualité) d’après leur titre. Les shorts et les réactions sont écartés."
   },
   "GameVideos": {
     "title": "Vidéos",

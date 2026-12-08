@@ -1,14 +1,17 @@
 import { getTranslations } from "next-intl/server";
+import { isCategory } from "@/core/youtube/categories";
+import { CategoryFilter } from "@/components/common/category-filter";
 import { Link } from "@/i18n/navigation";
 import { RaceMark } from "@/games/sc2/components/marks";
 import { isSc2Race, SC2_RACES, type Sc2Race } from "@/games/sc2/data/units";
 import { cn } from "@/lib/utils";
 
-export type WatchFilter = { race?: string; langue?: string; tier?: string };
+export type WatchFilter = { race?: string; langue?: string; tier?: string; categorie?: string };
 export const parseWatchFilter = (sp: WatchFilter) => ({
   race: isSc2Race(sp.race) ? (sp.race as Sc2Race) : undefined,
   lang: sp.langue === "fr" || sp.langue === "en" ? sp.langue : undefined,
   tier: sp.tier === "1",
+  category: isCategory(sp.categorie) ? sp.categorie : undefined,
 });
 
 const chip = (on: boolean) =>
@@ -37,6 +40,7 @@ export async function WatchFilters({ path, filter, withTier = false }: { path: s
     if (v.race) q.set("race", v.race);
     if (v.lang) q.set("langue", v.lang);
     if (v.tier) q.set("tier", "1");
+    if (withTier && filter.category) q.set("categorie", filter.category);
     return q.size ? `${path}?${q}` : path;
   };
   return (
@@ -61,6 +65,11 @@ export async function WatchFilters({ path, filter, withTier = false }: { path: s
           </Link>
         )}
       </nav>
+      {withTier && (
+        <div className="w-full">
+          <CategoryFilter path={path} keep={{ race: filter.race, langue: filter.lang, tier: filter.tier ? "1" : undefined }} current={filter.category} />
+        </div>
+      )}
     </div>
   );
 }

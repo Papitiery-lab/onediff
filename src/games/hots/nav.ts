@@ -14,6 +14,7 @@ export const HOTS_NAV: GameNav = {
       links: [
         { href: "/hots/heros", label: "hotsHeroes", desc: "hotsHeroesDesc" },
         { href: "/hots/cartes", label: "hotsMaps", desc: "hotsMapsDesc" },
+        { href: "/hots/videos", label: "videos", desc: "videosDesc" },
       ],
     },
     { label: "competition", href: "/hots/esport", icon: "competition" },

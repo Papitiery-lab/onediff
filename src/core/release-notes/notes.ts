@@ -20,19 +20,33 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-08",
-    title: b("Heroes of the Storm ouvre", "Heroes of the Storm is open"),
+    title: b("Toutes tes chaînes YouTube, classées par type", "All your YouTube channels, sorted by type"),
     summary: b(
-      "Heroes of the Storm quitte la liste « Bientôt » : les 90 héros avec leurs talents, les cartes et les tournois sont en ligne.",
-      "Heroes of the Storm leaves the \"Coming soon\" list: all 90 heroes with their talents, the maps and the tournaments are live.",
+      "Les vidéos de ta liste de créateurs arrivent pour AoE IV, StarCraft II, Heroes of the Storm, LoL et WoW, avec un tri par type de vidéo.",
+      "Videos from your list of creators arrive for AoE IV, StarCraft II, Heroes of the Storm, LoL and WoW, with a filter by type of video.",
     ),
     groups: [
       {
-        title: b("Heroes of the Storm", "Heroes of the Storm"),
+        title: b("Toutes les vidéos", "Every video page"),
+        items: [
+          b("Nouveau filtre « Type de vidéo » : compétition, replay, analyse, guide, méta, actualité. Les shorts et les réactions sont écartés.", "New \"Video type\" filter: competition, replay, analysis, guide, meta, news. Shorts and reaction videos are left out."),
+          b("Une page « Chaînes YouTube suivies » montre, jeu par jeu, quelles chaînes sont retrouvées et actives.", "A \"Followed YouTube channels\" page shows, game by game, which channels were found and are active."),
+        ],
+      },
+      {
+        title: b("Heroes of the Storm ouvre", "Heroes of the Storm is open"),
         items: [
           b("Les 90 héros, classés par rôle de draft (tank, bruiser, soigneur, support, assassin à distance ou au corps à corps), avec une recherche qui pardonne les fautes.", "All 90 heroes, grouped by draft role (tank, bruiser, healer, support, ranged or melee assassin), with a typo-friendly search."),
           b("Chaque héros a sa page : tous les talents par niveau et toutes les capacités, lisibles aussi sur téléphone.", "Each hero has a page: every talent by level and every ability, easy to read on a phone too."),
-          b("Les 14 cartes et leur objectif en quelques mots.", "The 14 maps and their objective in a few words."),
-          b("Les tournois à venir, en cours et terminés. La tier list arrive dès qu'on a des statistiques fiables.", "Upcoming, ongoing and finished tournaments. The tier list arrives as soon as we have reliable stats."),
+          b("Les 14 cartes et leur objectif en quelques mots, et les tournois à venir, en cours et terminés. La tier list arrive dès qu'on a des statistiques fiables.", "The 14 maps and their objective in a few words, plus upcoming, ongoing and finished tournaments. The tier list arrives as soon as we have reliable stats."),
+        ],
+      },
+      {
+        title: b("Par jeu", "By game"),
+        items: [
+          b("AoE IV, StarCraft II, LoL : les créateurs de ta liste (en français et en anglais) s'ajoutent aux chaînes déjà suivies.", "AoE IV, StarCraft II, LoL: the creators on your list (French and English) join the channels already followed."),
+          b("Heroes of the Storm : une page Vidéos avec Khaldor, HeroesHearth, FanHOTS et les autres.", "Heroes of the Storm: a Videos page with Khaldor, HeroesHearth, FanHOTS and the others."),
+          b("WoW : Retail et WoW Forever restent séparés, avec un filtre PvP, PvE, Mythique+ et Raids.", "WoW: Retail and WoW Forever stay separate, with a PvP, PvE, Mythic+ and Raids filter."),
         ],
       },
     ],

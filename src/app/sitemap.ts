@@ -89,6 +89,8 @@ export const SITEMAP_PATHS = [
   "/hots/heros",
   "/hots/cartes",
   "/hots/esport",
+  "/hots/videos",
+  "/chaines-youtube",
 ];
 
 /**
