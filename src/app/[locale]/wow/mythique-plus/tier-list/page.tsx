@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
-import { getSeason, getSpecUsage, type SpecUse } from "@/games/wow/raiderio";
+import { Link } from "@/i18n/navigation";
+import { getSeason, getSpecUsage, type Comp, type SpecUse } from "@/games/wow/raiderio";
 import { ClassIcon } from "@/games/wow/components/class-icon";
 import { WowSources } from "@/games/wow/components/wow-parts";
 
@@ -14,13 +15,54 @@ const CLASS_COLOR: Record<string, string> = {
   "Death Knight": "#C41E3A", "Demon Hunter": "#A330C9", Druid: "#FF7C0A", Evoker: "#33937F", Hunter: "#AAD372", Mage: "#3FC7EB", Monk: "#00FF98", Paladin: "#F48CBA", Priest: "#FFFFFF", Rogue: "#FFF468", Shaman: "#0070DD", Warlock: "#8788EE", Warrior: "#C69B6D",
 };
 
-async function Tiers() {
-  const [t, season] = await Promise.all([getTranslations("Wow"), getSeason()]);
-  const data = season ? await getSpecUsage(season.slug) : null;
+type SP = Promise<Record<string, string | string[] | undefined>>;
+
+async function Comps({ comps }: { comps: Comp[] }) {
+  const t = await getTranslations("Wow");
+  if (comps.length === 0) return null;
+  return (
+    <section className="space-y-3">
+      <h2 className="text-lg font-semibold">{t("compsTitle")}</h2>
+      <p className="text-sm text-muted-foreground">{t("compsIntro")}</p>
+      <ol className="grid gap-2 sm:grid-cols-2">
+        {comps.map((c, i) => (
+          <li key={i} className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card p-3">
+            <span className="flex items-center gap-1.5">
+              <span className="score w-5 text-sm font-bold text-muted-foreground">{i + 1}</span>
+              {c.members.map((m, j) => (
+                <span key={j} title={`${m.spec} ${m.cls}`}>
+                  <Suspense fallback={null}><ClassIcon cls={m.cls} spec={m.spec} size={30} /></Suspense>
+                </span>
+              ))}
+            </span>
+            <span className="score shrink-0 text-xs text-muted-foreground">{t("compsRuns", { n: c.runs, pct: Math.round(c.share * 100) })}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+async function Tiers({ searchParams }: { searchParams: SP }) {
+  const [t, season, sp] = await Promise.all([getTranslations("Wow"), getSeason(), searchParams]);
+  const raw = sp.donjon;
+  const wanted = (Array.isArray(raw) ? raw[0] : raw) ?? "";
+  const dungeon = season?.dungeons.find((d) => d.slug === wanted);
+  const data = season ? await getSpecUsage(season.slug, "world", dungeon?.slug ?? "") : null;
+  const chip = (on: boolean) => `rounded-lg border px-3 py-1.5 text-sm ${on ? "border-info bg-info/15 font-semibold" : "border-border hover:border-info/60"}`;
   if (!data) return <EmptyState>{t("tierDown")}</EmptyState>;
   return (
     <div className="space-y-8">
-      <p className="text-sm text-muted-foreground">{t("tierBasis", { n: data.runs })}</p>
+      {season && (
+        <div className="flex flex-wrap gap-2">
+          <Link href="/wow/mythique-plus/tier-list" className={chip(!dungeon)}>{t("allDungeons")}</Link>
+          {season.dungeons.map((d) => (
+            <Link key={d.slug} href={`/wow/mythique-plus/tier-list?donjon=${d.slug}`} className={chip(d.slug === dungeon?.slug)}>{d.short}</Link>
+          ))}
+        </div>
+      )}
+      <p className="text-sm text-muted-foreground">{dungeon ? t("tierBasisDungeon", { n: data.runs, dungeon: dungeon.name }) : t("tierBasis", { n: data.runs })}</p>
+      <Comps comps={data.comps} />
       {(["tank", "healer", "dps"] as const).map((role) => {
         const list = data.specs.filter((s) => s.role === role);
         return (
@@ -55,7 +97,7 @@ async function Tiers() {
   );
 }
 
-export default async function Page() {
+export default async function Page({ searchParams }: PageProps<"/[locale]/wow/mythique-plus/tier-list">) {
   const t = await getTranslations("Wow");
   return (
     <div className="space-y-6">
@@ -64,7 +106,7 @@ export default async function Page() {
         <p className="text-muted-foreground">{t("tierIntro")}</p>
       </header>
       <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
-        <Tiers />
+        <Tiers searchParams={searchParams} />
       </Suspense>
       <p className="text-sm text-muted-foreground">{t("tierPvp")}</p>
       <WowSources />

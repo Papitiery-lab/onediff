@@ -27,6 +27,14 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("WoW : tier list Mythique+ par donjon et compos qui gagnent", "WoW: Mythic+ tier list per dungeon and winning compositions"),
+        items: [
+          b("La tier list Mythique+ se filtre par donjon : choisis le tien et vois les spés les plus jouées dans ses meilleures clés.", "The Mythic+ tier list can be filtered by dungeon: pick yours and see the most played specs in its best keys."),
+          b("Nouveau : les compos de groupe les plus jouées (tank, soigneur et trois DPS), avec les icônes de spé.", "New: the most played group compositions (tank, healer and three DPS), shown with spec icons."),
+          b("La page Mythique+ est plus légère : les explications se déplient à la demande.", "The Mythic+ page is lighter: explanations unfold on demand."),
+        ],
+      },
+      {
         title: b("Pokémon Champions : le combat d'équipe en vitrine", "Pokémon Champions: team battle up front"),
         items: [
           b("Le combat d'équipe contre équipe a son grand bloc en tête de l'accueil, avec un aperçu des deux équipes face à face.", "The team-versus-team battle now has a big block at the top of the home page, with a preview of the two teams facing each other."),

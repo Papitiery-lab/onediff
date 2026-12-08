@@ -314,15 +314,43 @@ export function specUsage(runs: Pick<TopRun, "roster">[]): SpecUse[] {
   return out;
 }
 
-/** How many pages of 20 runs make the tier list sample: 500 runs, read 5 pages at a time to stay polite with Raider.io. */
-const USAGE_PAGES = 25;
+export type Comp = { members: { cls: string; spec: string; role: "tank" | "healer" | "dps" }[]; runs: number; share: number };
 
-/** Spec usage in the best runs of the season (25 pages of 20, all dungeons, in a region or "world"). Null when unreachable. */
-export async function getSpecUsage(season: string, region = "world"): Promise<{ runs: number; specs: SpecUse[] } | null> {
+/** The most played group compositions (same five specs, any order) in a list of top runs. Only full five-player groups count. Pure. */
+export function compositions(runs: Pick<TopRun, "roster">[], limit = 8): Comp[] {
+  const count = new Map<string, { members: Comp["members"]; n: number }>();
+  let total = 0;
+  const order = { tank: 0, healer: 1, dps: 2 } as const;
+  for (const r of runs) {
+    const members = r.roster.flatMap((m): Comp["members"] => {
+      const role = m.role === "tank" || m.role === "healer" || m.role === "dps" ? m.role : null;
+      return role && m.cls && m.spec ? [{ cls: m.cls, spec: m.spec, role }] : [];
+    });
+    if (members.length !== 5) continue;
+    members.sort((a, b) => order[a.role] - order[b.role] || `${a.cls}${a.spec}`.localeCompare(`${b.cls}${b.spec}`));
+    const key = members.map((m) => `${m.cls}|${m.spec}`).join("/");
+    const cur = count.get(key) ?? { members, n: 0 };
+    cur.n += 1;
+    count.set(key, cur);
+    total += 1;
+  }
+  return [...count.values()]
+    .sort((a, b) => b.n - a.n)
+    .slice(0, limit)
+    .map((x) => ({ members: x.members, runs: x.n, share: total ? x.n / total : 0 }));
+}
+
+/** How many pages of 20 runs make the tier list sample: 500 runs overall, 100 for one dungeon, read 5 pages at a time to stay polite with Raider.io. */
+const USAGE_PAGES = 25;
+const DUNGEON_PAGES = 5;
+
+/** Spec usage and group compositions in the best runs of the season (all dungeons, or one dungeon slug; a region or "world"). Null when unreachable. */
+export async function getSpecUsage(season: string, region = "world", dungeon = ""): Promise<{ runs: number; specs: SpecUse[]; comps: Comp[] } | null> {
   "use cache: remote";
   const runs: TopRun[] = [];
-  for (let from = 0; from < USAGE_PAGES; from += 5) {
-    const pages = await Promise.all([0, 1, 2, 3, 4].map((i) => getTopRuns(season, region, "", from + i)));
+  const max = dungeon ? DUNGEON_PAGES : USAGE_PAGES;
+  for (let from = 0; from < max; from += 5) {
+    const pages = await Promise.all([0, 1, 2, 3, 4].map((i) => getTopRuns(season, region, dungeon, from + i)));
     const got = pages.flatMap((p) => p ?? []);
     runs.push(...got);
     if (got.length < 100) break;
@@ -332,5 +360,5 @@ export async function getSpecUsage(season: string, region = "world"): Promise<{ 
     return null;
   }
   cacheLife("hours");
-  return { runs: runs.length, specs: specUsage(runs) };
+  return { runs: runs.length, specs: specUsage(runs), comps: compositions(runs) };
 }
