@@ -20,6 +20,23 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-08",
+    title: b("Tes 1Coins toujours sous les yeux", "Your 1Coins always in sight"),
+    summary: b(
+      "Ton solde de 1Coins s'affiche dans la barre du haut, à côté de ton icône de compte.",
+      "Your 1Coins balance now sits in the top bar, next to your account icon.",
+    ),
+    groups: [
+      {
+        title: b("Pronostics et 1Coins", "Predictions and 1Coins"),
+        items: [
+          b("Le solde est visible sur toutes les pages, sur ordinateur comme sur téléphone, en jour comme en nuit. Un appui ouvre les pronostics.", "The balance shows on every page, on desktop and phone, in day and night mode. Tap it to open predictions."),
+          b("Il se met à jour tout seul quand tu mises, retires un pari ou récupères ta prime de la semaine.", "It updates by itself when you bet, withdraw a bet or claim your weekly bonus."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-08",
     title: b("Toutes tes chaînes YouTube, classées par type", "All your YouTube channels, sorted by type"),
     summary: b(
       "Les vidéos de ta liste de créateurs arrivent pour AoE IV, StarCraft II, Heroes of the Storm, LoL et WoW, avec un tri par type de vidéo.",

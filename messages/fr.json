@@ -721,6 +721,10 @@
   "GameMenu": {
     "games": "Jeux"
   },
+  "CoinBalance": {
+    "locale": "fr-FR",
+    "label": "{n} 1Coins, dont {pending} en jeu sur tes pronostics. Voir les pronostics"
+  },
   "AccountMenu": {
     "signIn": "Se connecter",
     "me": "Moi",
