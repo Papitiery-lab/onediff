@@ -39,7 +39,7 @@ async function Line({ l }: { l: PatchLine }) {
       <span lang={tr.translated ? lang : "en"} className="min-w-0">
         {tr.text}
         {l.before && l.after && (
-          <span lang="fr" className="ml-2 inline-block rounded bg-muted px-1.5 font-mono text-xs whitespace-nowrap tabular-nums">
+          <span lang="fr" className="ml-2 inline-block rounded bg-muted px-1.5 font-mono text-xs tabular-nums">
             {l.before} → <span className={cn("font-bold", MARK[l.effect])}>{l.after}</span>
           </span>
         )}
@@ -114,12 +114,12 @@ async function Notes({ searchParams }: { searchParams: Promise<{ patch?: string 
         </section>
       )}
 
-      <ul className="grid gap-4 lg:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {civs.map((c) => {
           const id = civId(c.civs[0]);
           const name = c.civs.map((n) => civLabel(civId(n), lang)).join(" / ");
           return (
-            <li key={c.civs.join("/")} id={id} className="scroll-mt-32 rounded-xl border border-border bg-card p-4">
+            <li key={c.civs.join("/")} id={id} className="min-w-0 scroll-mt-32 break-words rounded-xl border border-border bg-card p-4">
               <div className="flex items-center gap-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={flagSrc(id)} alt="" width={52} height={28} className="h-6 w-auto" />

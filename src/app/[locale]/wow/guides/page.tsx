@@ -1,3 +1,4 @@
+import { OPEN } from "@/core/site/features";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { WowSources } from "@/games/wow/components/wow-parts";
@@ -7,12 +8,12 @@ export async function generateMetadata() {
 }
 
 const CARDS = [
-  { href: "/wow/guides/butin", k: "pveLoot", text: "pveLootText" },
-  { href: "/wow/guides/builds", k: "pveBuilds", text: "buildsIntro" },
-  { href: "/wow/talents", k: "wowTalents", text: "talentsPageIntro" },
-  { href: "/wow/mythique-plus/tier-list", k: "tierTitle", text: "tierIntro" },
-  { href: "/wow/routes", k: "routesTitle", text: "routesIntro" },
-  { href: "/wow/guides/pvp", k: "pvpTitle", text: "pvpIntro" },
+  { href: "/wow/guides/butin", k: "pveLoot", text: "pveLootText", open: OPEN.blizzard },
+  { href: "/wow/guides/builds", k: "pveBuilds", text: "buildsIntro", open: OPEN.warcraftlogs },
+  { href: "/wow/talents", k: "wowTalents", text: "talentsPageIntro", open: true },
+  { href: "/wow/mythique-plus/tier-list", k: "tierTitle", text: "tierIntro", open: true },
+  { href: "/wow/routes", k: "routesTitle", text: "routesIntro", open: true },
+  { href: "/wow/guides/pvp", k: "pvpTitle", text: "pvpIntro", open: OPEN.blizzard },
 ] as const;
 
 export default async function Page() {
@@ -24,7 +25,7 @@ export default async function Page() {
         <p className="max-w-prose text-muted-foreground">{t("pveIntro")}</p>
       </header>
       <ul className="grid gap-3 sm:grid-cols-2">
-        {CARDS.map((c) => (
+        {CARDS.filter((c) => c.open).map((c) => (
           <li key={c.href}>
             <Link href={c.href} className="block h-full rounded-xl border border-border bg-card p-4 transition-colors hover:border-brand/60">
               <p className="font-semibold">{c.k === "wowTalents" ? t("talentsPageTitle") : t(c.k)}</p>

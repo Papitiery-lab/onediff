@@ -4,6 +4,7 @@ import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { BookOpen, ChartColumn, GraduationCap, House, Trophy, UserRound, Wrench, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 import { ScrollRow } from "./scroll-row";
 import { useQuickAccounts } from "./use-quick-accounts";
 import { activeLink, activeTab, profileIn } from "./nav-match";
@@ -15,6 +16,8 @@ export type GameLink = {
   desc?: string;
   /** Other path prefixes that belong to this page. */
   match?: string[];
+  /** Waiting for a key or for data: greyed out, not a link (the page itself says "Bientôt"). */
+  soon?: boolean;
 };
 
 export type GameTab = {
@@ -30,6 +33,8 @@ export type GameTab = {
   also?: string[];
   /** A prefix followed by a profile id (/aoe4/joueurs/): opens this tab only on the player's own accounts. */
   mine?: string;
+  /** Waiting for a key or for data: greyed out, not a link (the page itself says "Bientôt"). */
+  soon?: boolean;
 };
 
 export type GameNav = {
@@ -56,6 +61,7 @@ const ICONS: Record<string, LucideIcon> = {
  * `left`: where the tab starts in the row, the row itself scrolls so the list cannot live inside it.
  */
 function TabMenu({ tab, link, left, onPick }: { tab: GameTab; link?: GameLink; left: number; onPick: () => void }) {
+  const soon = useTranslations("NavSoon")("soon");
   return (
     <div className="absolute top-full z-40 hidden pt-1 md:block" style={{ left }}>
       <ul
@@ -64,6 +70,13 @@ function TabMenu({ tab, link, left, onPick }: { tab: GameTab; link?: GameLink; l
       >
         {tab.links!.map((l) => (
           <li key={l.href}>
+            {l.soon ? (
+              <span aria-disabled="true" className="block rounded-lg px-2.5 py-1.5 text-muted-foreground/75">
+                <span className="block text-sm font-medium">
+                  {l.label} <span className="ml-1 rounded-full bg-muted px-1.5 py-0.5 text-[11px] font-semibold">{soon}</span>
+                </span>
+              </span>
+            ) : (
             <Link
               href={l.href}
               onClick={onPick}
@@ -73,6 +86,7 @@ function TabMenu({ tab, link, left, onPick }: { tab: GameTab; link?: GameLink; l
               <span className={cn("block text-sm font-medium", l === link && "text-info-text")}>{l.label}</span>
               {l.desc && <span className="block truncate text-xs text-muted-foreground">{l.desc}</span>}
             </Link>
+            )}
           </li>
         ))}
       </ul>
@@ -82,6 +96,7 @@ function TabMenu({ tab, link, left, onPick }: { tab: GameTab; link?: GameLink; l
 
 /** Phones: the tabs live in a bar fixed at the bottom, within reach of the thumb. */
 function BottomBar({ nav, tab }: { nav: GameNav; tab?: GameTab }) {
+  const soon = useTranslations("NavSoon")("soon");
   return (
     <nav
       aria-label={nav.game}
@@ -98,6 +113,16 @@ function BottomBar({ nav, tab }: { nav: GameNav; tab?: GameTab }) {
           const on = t === tab;
           return (
             <li key={t.href}>
+              {t.soon ? (
+                <span
+                  aria-disabled="true"
+                  aria-label={`${t.label} (${soon})`}
+                  className="flex flex-col items-center gap-0.5 px-0.5 pt-2 pb-1.5 text-[10px] leading-tight text-muted-foreground/55"
+                >
+                  <span className="grid h-7 w-11 place-items-center rounded-full">{Icon && <Icon className="size-5" aria-hidden />}</span>
+                  <span className="w-full truncate text-center max-[359px]:hidden">{t.label}</span>
+                </span>
+              ) : (
               <Link
                 href={t.href}
                 aria-current={on ? "page" : undefined}
@@ -113,6 +138,7 @@ function BottomBar({ nav, tab }: { nav: GameNav; tab?: GameTab }) {
                 {/* Very narrow phones: icons only, the name stays in aria-label. */}
                 <span className="w-full truncate text-center max-[359px]:hidden">{t.label}</span>
               </Link>
+              )}
             </li>
           );
         })}
@@ -127,6 +153,7 @@ function BottomBar({ nav, tab }: { nav: GameNav; tab?: GameTab }) {
  * Phones: a bar at the bottom. Everywhere: the pages of the open tab as chips under it.
  */
 function Tabs({ nav, path }: { nav: GameNav; path: string }) {
+  const soonLabel = useTranslations("NavSoon")("soon");
   // Someone else's profile is not "Me": only ask for the player's accounts on a profile page.
   const onProfile = nav.tabs.some((t) => profileIn(path, t.mine));
   const accounts = useQuickAccounts(onProfile);
@@ -162,7 +189,7 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
   const warm = () => {
     if (warmed.current) return;
     warmed.current = true;
-    for (const t of nav.tabs) for (const l of t.links ?? []) router.prefetch(l.href);
+    for (const t of nav.tabs) for (const l of t.links ?? []) if (!t.soon && !l.soon) router.prefetch(l.href);
   };
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -185,7 +212,11 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
           className="mx-auto flex max-w-5xl items-center gap-1 overflow-x-auto px-4 text-sm whitespace-nowrap [scrollbar-width:none]"
         >
           <span className={cn("mr-3 shrink-0 py-3 font-semibold", nav.colorClass)}>{nav.short}</span>
-          {nav.tabs.map((t) => (
+          {nav.tabs.map((t) => t.soon ? (
+            <span key={t.href} aria-disabled="true" title={soonLabel} className="-mb-px shrink-0 border-b-2 border-transparent px-3.5 py-3 text-muted-foreground/60">
+              {t.label}
+            </span>
+          ) : (
             <Link
               key={t.href}
               href={t.href}
@@ -219,7 +250,11 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
           aria-label={tab.label}
           className="mx-auto flex max-w-5xl gap-1.5 overflow-x-auto px-4 py-2 whitespace-nowrap [scrollbar-width:none] md:pt-0 md:pb-3"
         >
-          {tab.links.map((l) => (
+          {tab.links.map((l) => l.soon ? (
+            <span key={l.href} aria-disabled="true" title={soonLabel} className="shrink-0 rounded-lg px-3 py-1.5 text-sm text-muted-foreground/60">
+              {l.label}
+            </span>
+          ) : (
             <Link
               key={l.href}
               href={l.href}

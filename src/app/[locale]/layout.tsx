@@ -55,7 +55,7 @@ export const viewport: Viewport = {
  * full catalogues on the server, so pages don't ship every translation in their HTML.
  * Add a namespace here when a client component starts calling useTranslations.
  */
-const CLIENT_NAMESPACES = ["LanguageSwitcher", "Error", "HomeSearch", "Nav", "Autocomplete", "Aoe4Chart", "MyAccounts", "InstallApp", "HeaderSearch", "Aoe4Preview", "PokemonBuilder", "PokemonPlayer", "PokemonSim", "Predictions", "Aoe4BuildsFace", "Aoe4Celebration", "Aoe4FightReplay", "Aoe4TechTree", "WowFavorites"] as const;
+const CLIENT_NAMESPACES = ["LanguageSwitcher", "Error", "HomeSearch", "Nav", "Autocomplete", "Aoe4Chart", "MyAccounts", "InstallApp", "HeaderSearch", "Aoe4Preview", "PokemonBuilder", "PokemonPlayer", "PokemonSim", "Predictions", "Aoe4BuildsFace", "Aoe4Celebration", "Aoe4FightReplay", "Aoe4TechTree", "WowFavorites", "NavSoon"] as const;
 function pickClientMessages(messages: Messages) {
   return Object.fromEntries(CLIENT_NAMESPACES.map((ns) => [ns, messages[ns]]));
 }

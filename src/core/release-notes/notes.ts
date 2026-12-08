@@ -27,6 +27,25 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Pokémon Champions : le combat d'équipe en vitrine", "Pokémon Champions: team battle up front"),
+        items: [
+          b("Le combat d'équipe contre équipe a son grand bloc en tête de l'accueil, avec un aperçu des deux équipes face à face.", "The team-versus-team battle now has a big block at the top of the home page, with a preview of the two teams facing each other."),
+        ],
+      },
+      {
+        title: b("Pages en préparation : LoL, TFT et WoW", "Pages on the way: LoL, TFT and WoW"),
+        items: [
+          b("Ce qui attend encore des données passe en « Bientôt » et apparaît grisé dans les menus : recherche et profils LoL, méta et joueurs TFT, builds, butin et PvP de WoW, méta et guides de WoW Forever.", "What still waits for data now says \"Coming soon\" and is greyed out in the menus: LoL search and profiles, TFT meta and players, WoW builds, loot and PvP, WoW Forever meta and guides."),
+          b("Tout le reste reste ouvert : encyclopédies, e-sport, talents, fiche de personnage.", "Everything else stays open: encyclopedias, esports, talents, character sheet."),
+        ],
+      },
+      {
+        title: b("Age of Empires IV : patch notes", "Age of Empires IV: patch notes"),
+        items: [
+          b("Sur téléphone, la page des patchs ne déborde plus : chaque civilisation tient dans l'écran.", "On a phone, the patch notes page no longer overflows: every civilization fits the screen."),
+        ],
+      },
+      {
         title: b("Age of Empires IV : profils des joueurs", "Age of Empires IV: player profiles"),
         items: [
           b("Quatre onglets en haut de page : Profil, Parties (tout l'historique avec ses filtres), Statistiques et Progression (badges, objectifs et évolution du joueur).", "Four tabs at the top: Profile, Games (the whole history with its filters), Statistics and Progress (the player's badges, goals and growth)."),

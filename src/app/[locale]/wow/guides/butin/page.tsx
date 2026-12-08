@@ -1,3 +1,5 @@
+import { SoonPage } from "@/components/common/soon-page";
+import { OPEN } from "@/core/site/features";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -45,6 +47,7 @@ async function List() {
 }
 
 export default async function Page() {
+  if (!OPEN.blizzard) return <SoonPage page="wowLoot" home="/wow/guides" homeLabel="WoW" />;
   const t = await getTranslations("Wow");
   return (
     <div className="space-y-8">

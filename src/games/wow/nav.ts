@@ -1,3 +1,4 @@
+import { OPEN } from "@/core/site/features";
 import type { GameNav } from "@/components/common/game-tabs";
 
 /** WoW (Retail) tabs. Labels are keys of the "Nav" messages. Home, Meta (PvE and PvP), Guides (PvE and PvP), Esport, Me. */
@@ -15,8 +16,8 @@ export const WOW_NAV: GameNav = {
       links: [
         { href: "/wow/mythique-plus", label: "wowMetaPve", desc: "wowMetaPveDesc" },
         { href: "/wow/mythique-plus/tier-list", label: "wowTier", desc: "wowTierDesc" },
-        { href: "/wow/pvp", label: "wowMetaPvp", desc: "wowMetaPvpDesc" },
-        { href: "/wow/pvp/tier-list", label: "wowPvpTier", desc: "wowPvpTierDesc" },
+        { href: "/wow/pvp", label: "wowMetaPvp", desc: "wowMetaPvpDesc", soon: !OPEN.blizzard },
+        { href: "/wow/pvp/tier-list", label: "wowPvpTier", desc: "wowPvpTierDesc", soon: !OPEN.blizzard },
         { href: "/wow/routes", label: "wowRoutes", desc: "wowRoutesDesc" },
       ],
     },
@@ -26,10 +27,10 @@ export const WOW_NAV: GameNav = {
       icon: "guides",
       links: [
         { href: "/wow/guides", label: "wowPve", desc: "wowPveDesc" },
-        { href: "/wow/guides/builds", label: "wowBuilds", desc: "wowBuildsDesc" },
-        { href: "/wow/guides/butin", label: "wowLoot", desc: "wowLootDesc" },
+        { href: "/wow/guides/builds", label: "wowBuilds", desc: "wowBuildsDesc", soon: !OPEN.warcraftlogs },
+        { href: "/wow/guides/butin", label: "wowLoot", desc: "wowLootDesc", soon: !OPEN.blizzard },
         { href: "/wow/talents", label: "wowTalents", desc: "wowTalentsDesc" },
-        { href: "/wow/guides/pvp", label: "wowPvp", desc: "wowPvpDesc" },
+        { href: "/wow/guides/pvp", label: "wowPvp", desc: "wowPvpDesc", soon: !OPEN.blizzard },
       ],
     },
     { label: "esport", href: "/wow/esport", icon: "esport" },
@@ -57,18 +58,20 @@ export const WOW_FOREVER_NAV: GameNav = {
       label: "meta",
       href: "/wow/forever/meta",
       icon: "meta",
+      soon: !OPEN.wowForever,
       links: [
-        { href: "/wow/forever/meta", label: "wowMetaPve", desc: "wowForeverSoonDesc" },
-        { href: "/wow/forever/meta/pvp", label: "wowMetaPvp", desc: "wowForeverSoonDesc" },
+        { href: "/wow/forever/meta", label: "wowMetaPve", desc: "wowForeverSoonDesc", soon: !OPEN.wowForever },
+        { href: "/wow/forever/meta/pvp", label: "wowMetaPvp", desc: "wowForeverSoonDesc", soon: !OPEN.wowForever },
       ],
     },
     {
       label: "guides",
       href: "/wow/forever/guides",
       icon: "guides",
+      soon: !OPEN.wowForever,
       links: [
-        { href: "/wow/forever/guides", label: "wowPve", desc: "wowForeverSoonDesc" },
-        { href: "/wow/forever/guides/pvp", label: "wowPvp", desc: "wowForeverSoonDesc" },
+        { href: "/wow/forever/guides", label: "wowPve", desc: "wowForeverSoonDesc", soon: !OPEN.wowForever },
+        { href: "/wow/forever/guides/pvp", label: "wowPvp", desc: "wowForeverSoonDesc", soon: !OPEN.wowForever },
       ],
     },
     { label: "me", href: "/wow/forever/personnage", icon: "me", also: ["/wow/forever/eu", "/wow/forever/us", "/wow/forever/kr", "/wow/forever/tw"] },

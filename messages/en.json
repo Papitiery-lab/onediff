@@ -1986,6 +1986,38 @@
       "rm_4v4": "4v4"
     }
   },
+  "NavSoon": {
+    "soon": "Coming soon"
+  },
+  "ComingSoon": {
+    "badge": "Coming soon",
+    "note": "We're on it: this page opens as soon as the data is ready. The rest of the game is already available.",
+    "back": "Back to {game}",
+    "pages": {
+      "lolPlayers": "LoL players and profiles",
+      "tftMeta": "TFT meta",
+      "tftPlayers": "TFT players",
+      "wowBuilds": "Top player builds",
+      "wowLoot": "Dungeon and raid loot",
+      "wowPvp": "PvP meta",
+      "wowPvpTier": "PvP tier list",
+      "wowPvpGuides": "PvP guides",
+      "wowForeverMeta": "WoW Forever meta",
+      "wowForeverGuides": "WoW Forever guides"
+    },
+    "texts": {
+      "lolPlayers": "Look up a player, see their rank, their games and tips to climb.",
+      "tftMeta": "The rising comps, the best augments and the items to take, patch after patch.",
+      "tftPlayers": "Your profile, your latest games and tips to climb the ladder.",
+      "wowBuilds": "The talents and gear most played by the best players of each specialization.",
+      "wowLoot": "Which boss drops which item, to gear up faster.",
+      "wowPvp": "The top of the PvP ladder, by mode and specialization.",
+      "wowPvpTier": "The most played specializations in the best teams, by arena format.",
+      "wowPvpGuides": "The best PvP builds, mode by mode.",
+      "wowForeverMeta": "The rankings and tier lists of WoW Forever.",
+      "wowForeverGuides": "The competitive guides of WoW Forever."
+    }
+  },
   "SoonGame": {
     "badge": "Coming soon",
     "soon": "Soon",
@@ -2849,6 +2881,10 @@
     "simulate": "Simulate a battle",
     "metaTitle": "Current meta",
     "metaIntro": "The most played Pokémon in ranked, with their most common ability, item and moves.",
+    "combatHeroTitle": "Team battle",
+    "combatHeroText": "Play your team of 6 against a reference team, turn by turn, with the real Pokémon Champions rules. Or challenge a friend.",
+    "combatHeroCta": "Start a battle",
+    "combatHeroVs": "versus",
     "arenaTitle": "Team battle",
     "arenaIntro": "Play your team against a reference team, turn by turn, with Pokémon Champions' real rules. Great to test a team or practise before a tournament.",
     "tierTitle": "Current tier list",

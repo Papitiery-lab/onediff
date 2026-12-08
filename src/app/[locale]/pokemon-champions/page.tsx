@@ -1,11 +1,11 @@
 import { Suspense } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Swords } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { HeroBackdrop } from "@/components/common/hero-backdrop";
 import { Link } from "@/i18n/navigation";
 import { seoMetadata } from "@/core/site/seo";
 import { compact, gameDay, num, pct, shortDate, type Lang } from "@/i18n/format";
-import { speciesByName, speciesName, SPECIES, MOVES, ITEMS } from "@/games/pokemon/dex";
+import { speciesById, speciesByName, speciesName, SPECIES, MOVES, ITEMS } from "@/games/pokemon/dex";
 import { MonSprite, TypeBadgeView } from "@/games/pokemon/components/marks";
 import { PokemonSources } from "@/games/pokemon/components/sources";
 import { getTournaments } from "@/games/pokemon/limitless/client";
@@ -103,6 +103,62 @@ async function VideosPreview() {
   );
 }
 
+/** The team battle, the site's rarity: a big entrance first, with a preview of two teams facing each other. */
+async function CombatHero() {
+  const [t, lang, meta] = await Promise.all([getTranslations("Pokemon"), getLocale() as Promise<Lang>, getMeta()]);
+  const picks = (meta?.mons ?? [])
+    .map((m) => speciesByName(m.name))
+    .filter((sp): sp is NonNullable<typeof sp> => !!sp && !sp.mega)
+    .slice(0, 6);
+  // Without the ladder data (Smogon down), well-known Pokémon keep the preview alive.
+  if (picks.length < 6) {
+    picks.length = 0;
+    for (const id of ["garchomp", "incineroar", "pikachu", "charizard", "gengar", "dragonite", "lucario", "greninja"]) {
+      const sp = speciesById(id);
+      if (sp && !sp.mega && picks.length < 6) picks.push(sp);
+    }
+  }
+  const sides = [picks.slice(0, 3), picks.slice(3, 6)];
+  return (
+    <Link
+      href="/pokemon-champions/combat"
+      className="group relative isolate block overflow-hidden rounded-2xl border border-brand/40 bg-gradient-to-br from-brand/20 via-card to-info/15 p-5 transition-colors hover:border-brand sm:p-8"
+    >
+      <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-[1fr_1.1fr]">
+        <div className="min-w-0 space-y-3">
+          <Swords className="size-6 text-brand-text" aria-hidden />
+          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t("combatHeroTitle")}</h2>
+          <p className="max-w-md text-muted-foreground">{t("combatHeroText")}</p>
+          <span className="btn-press mt-1 inline-flex h-12 items-center gap-2 rounded-xl bg-brand px-5 font-semibold text-on-brand">
+            {t("combatHeroCta")} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+          </span>
+        </div>
+        {picks.length === 6 && (
+          <div className="flex items-center justify-center gap-2 sm:gap-4" aria-hidden>
+            {sides.map((side, i) => (
+              <div key={i} className="contents">
+                {i === 1 && (
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full border border-border bg-background/80 text-xs font-bold uppercase text-muted-foreground sm:size-12">
+                    VS
+                  </span>
+                )}
+                <div className={`flex min-w-0 flex-col items-center gap-1 ${i === 1 ? "md:flex-col-reverse" : ""}`}>
+                  <div className="flex -space-x-4">
+                    {side.map((sp) => (
+                      <MonSprite key={sp.id} species={sp} size={52} />
+                    ))}
+                  </div>
+                  <span className="text-xs text-muted-foreground">{speciesName(side[0], lang)} +2</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </Link>
+  );
+}
+
 export default async function PokemonHome() {
   const t = await getTranslations("Pokemon");
   const tiles = [
@@ -122,6 +178,10 @@ export default async function PokemonHome() {
         </form>
         <p className="mt-3 text-xs text-muted-foreground">{t("homeCount", { pokemon: SPECIES.length, moves: Object.keys(MOVES).length, items: Object.keys(ITEMS).length })}</p>
       </section>
+
+      <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-muted/60" />}>
+        <CombatHero />
+      </Suspense>
 
       <section className={CARD}>
         <div className="px-5 pt-5">
