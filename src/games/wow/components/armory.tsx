@@ -2,6 +2,7 @@
 import { getTranslations } from "next-intl/server";
 import { Activity, Crosshair, Gauge, Heart, Layers, Sparkles, Sword, type LucideIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { TalentGrid, type Tone } from "@/games/wow/components/talent-grid";
 import { QUALITY_COLOR, type Armory, type ArmoryItem, type TalentNode, type TalentTree } from "@/games/wow/blizzard";
 
 const LEFT = ["HEAD", "NECK", "SHOULDER", "BACK", "CHEST", "WRIST"];
@@ -119,46 +120,13 @@ export async function ArmorySection({ armory, name, subtitle, ilvl }: { armory: 
   );
 }
 
-function indexOf(values: number[]) {
-  const sorted = [...new Set(values)].sort((a, b) => a - b);
-  return new Map(sorted.map((v, i) => [v, i]));
-}
+export type { Tone };
 
-export type Tone = "off" | "on" | "a" | "b";
-const TONE: Record<Tone, string> = {
-  off: "border-border bg-muted/40 text-transparent",
-  on: "border-brand bg-brand/80 text-black shadow-[0_0_8px] shadow-brand/60",
-  a: "border-info bg-info/80 text-black shadow-[0_0_8px] shadow-info/60",
-  b: "border-danger bg-danger/80 text-black shadow-[0_0_8px] shadow-danger/60",
-};
-
-export function Tree({ title, nodes, selected, tone }: { title: string; nodes: TalentNode[]; selected: Set<number>; tone?: (n: TalentNode) => Tone }) {
+/** One tree of a spec: node tones computed here (chosen talents lit), drawn by the client grid (icons, links, tap for details). */
+export function Tree({ title, nodes, selected, tone, hint }: { title: string; nodes: TalentNode[]; selected: Set<number>; tone?: (n: TalentNode) => Tone; hint?: string }) {
   if (nodes.length === 0) return null;
-  const rows = indexOf(nodes.map((n) => n.row));
-  const cols = indexOf(nodes.map((n) => n.col));
-  const w = 100 / cols.size;
-  return (
-    <div className="min-w-0">
-      <h3 className="mb-2 text-sm font-semibold text-muted-foreground">{title}</h3>
-      {/* Square cells: the tree scales to the width, from a phone to a desktop. */}
-      <div className="relative mx-auto w-full max-w-[560px]" style={{ aspectRatio: `${cols.size} / ${rows.size}` }}>
-        {nodes.map((n) => {
-          const on = n.talentIds.some((id) => selected.has(id));
-          const tn: Tone = tone ? tone(n) : on ? "on" : "off";
-          return (
-            <span
-              key={n.id}
-              title={n.names.join(" / ")}
-              className={`absolute flex items-center justify-center border text-[10px] font-bold ${n.choice ? "rotate-45 rounded-md" : "rounded-full"} ${TONE[tn]}`}
-              style={{ left: `${cols.get(n.col)! * w + w * 0.1}%`, top: `${(rows.get(n.row)! / rows.size) * 100 + (w * cols.size) / rows.size * 0.1}%`, width: `${w * 0.8}%`, aspectRatio: "1 / 1" }}
-            >
-              <span className={n.choice ? "-rotate-45" : ""}>{tn !== "off" && n.max > 1 ? n.max : ""}</span>
-            </span>
-          );
-        })}
-      </div>
-    </div>
-  );
+  const tones = Object.fromEntries(nodes.map((n) => [n.id, tone ? tone(n) : n.talentIds.some((id) => selected.has(id)) ? "on" : "off"])) as Record<number, Tone>;
+  return <TalentGrid title={title} nodes={nodes} tones={tones} hint={hint} />;
 }
 
 /** A real talent tree: every node of the class and spec trees at its place, the chosen ones lit. */

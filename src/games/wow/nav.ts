@@ -16,6 +16,7 @@ export const WOW_NAV: GameNav = {
         { href: "/wow/mythique-plus", label: "wowMetaPve", desc: "wowMetaPveDesc" },
         { href: "/wow/mythique-plus/tier-list", label: "wowTier", desc: "wowTierDesc" },
         { href: "/wow/pvp", label: "wowMetaPvp", desc: "wowMetaPvpDesc" },
+        { href: "/wow/pvp/tier-list", label: "wowPvpTier", desc: "wowPvpTierDesc" },
         { href: "/wow/routes", label: "wowRoutes", desc: "wowRoutesDesc" },
       ],
     },
@@ -66,7 +67,9 @@ export const WOW_FOREVER_NAV: GameNav = {
       href: "/wow/forever/guides",
       icon: "guides",
       links: [
-        { href: "/wow/forever/guides", label: "wowPve", desc: "wowForeverSoonDesc" },
+        { href: "/wow/forever/guides", label: "wowPve", desc: "wowForeverGuidesDesc" },
+        { href: "/wow/forever/guides/quetes", label: "wowForeverQuests", desc: "wowForeverQuestsDesc" },
+        { href: "/wow/forever/guides/metiers", label: "wowForeverProfs", desc: "wowForeverProfsDesc" },
         { href: "/wow/forever/guides/pvp", label: "wowPvp", desc: "wowForeverSoonDesc" },
       ],
     },

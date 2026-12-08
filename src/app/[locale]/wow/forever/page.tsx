@@ -18,10 +18,10 @@ export default async function Page() {
       </header>
       <CharacterSearch forever />
       <section className="grid gap-3 sm:grid-cols-2">
-        {[["foreverSoonPve", "/wow/forever/guides"], ["foreverSoonPvp", "/wow/forever/guides/pvp"]].map(([k, href]) => (
+        {[["fgTitle", "/wow/forever/guides", "fgIntro"], ["foreverSoonPvp", "/wow/forever/guides/pvp", "foreverSoonTitle"]].map(([k, href, sub]) => (
           <Link key={k} href={href} className="rounded-xl border border-border bg-card p-4 transition hover:border-brand">
-            <p className="font-semibold">{t(k as "foreverSoonPve")}</p>
-            <p className="text-sm text-muted-foreground">{t("foreverSoonTitle")}</p>
+            <p className="font-semibold">{t(k as "fgTitle")}</p>
+            <p className="text-sm text-muted-foreground">{t(sub as "foreverSoonTitle")}</p>
           </Link>
         ))}
       </section>

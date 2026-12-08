@@ -1,0 +1,26 @@
+import { Suspense } from "react";
+import { getTranslations } from "next-intl/server";
+import { BracketTabs, parseBracket, PvpTiers } from "@/games/wow/components/pvp-tiers";
+import { WowSources } from "@/games/wow/components/wow-parts";
+
+export async function generateMetadata() {
+  return { title: (await getTranslations("Wow"))("pvpTierTitle") };
+}
+
+export default async function Page(props: PageProps<"/[locale]/wow/pvp/tier-list">) {
+  const [t, sp] = await Promise.all([getTranslations("Wow"), props.searchParams]);
+  const bracket = parseBracket(sp.mode);
+  return (
+    <div className="space-y-6">
+      <header className="space-y-1">
+        <h1 className="text-3xl font-semibold tracking-tight">{t("pvpTierTitle")}</h1>
+        <p className="max-w-prose text-muted-foreground">{t("pvpTierIntro")}</p>
+      </header>
+      <BracketTabs base="/wow/pvp/tier-list" bracket={bracket} />
+      <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
+        <PvpTiers bracket={bracket} />
+      </Suspense>
+      <WowSources />
+    </div>
+  );
+}
