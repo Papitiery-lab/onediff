@@ -8,6 +8,7 @@ import { seoPage } from "@/core/site/seo";
 import type { Lang } from "@/i18n/format";
 import { hotsTournaments } from "@/esport/liquipedia/client";
 import { HotsTournamentList } from "@/games/hots/components/tournaments";
+import { HeroesProfileLinks } from "@/games/hots/components/heroes-profile";
 import { HotsSources } from "@/games/hots/components/sources";
 import { HEROES, SUBS, SUB_KEY, SUB_TEXT, heroesOf } from "@/games/hots/model";
 import { MAPS } from "@/games/hots/maps";
@@ -93,6 +94,8 @@ export default async function HotsHome() {
           </ul>
         </div>
       </section>
+
+      <HeroesProfileLinks />
 
       <section className={`${CARD} p-5`}>
         <h2 className="text-[26px] font-bold tracking-tight">{t("comingTitle")}</h2>
