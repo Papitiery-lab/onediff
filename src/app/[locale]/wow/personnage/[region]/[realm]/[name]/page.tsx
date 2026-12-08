@@ -10,7 +10,7 @@ import { getArmory, getBlizzardCharacter, getCharacterExtras, getTalentTree } fr
 import { getCharacterLogs, WCL } from "@/games/wow/wcl";
 import { goalProgress, isRegion, readGoal } from "@/games/wow/model";
 import { ArmorySection, TalentTreeSection } from "@/games/wow/components/armory";
-import { AchievementsBlock, GuildLink, LogsBlock, ProfessionsBlock, PvpBlock, SeasonsBlock } from "@/games/wow/components/sheet-parts";
+import { AchievementsBlock, GuildLink, LogsBlock, ProfessionsBlock, PvpBlock, RatingsStrip, SeasonsBlock } from "@/games/wow/components/sheet-parts";
 import { ClassIcon } from "@/games/wow/components/class-icon";
 import { FavoriteButton } from "@/games/wow/components/favorites";
 import { GoalBar, WowSources } from "@/games/wow/components/wow-parts";
@@ -91,6 +91,8 @@ async function Fiche({ params, searchParams }: { params: Promise<{ region: strin
           </div>
         </div>
       </header>
+
+      <RatingsStrip mplus={rio?.score.all ?? null} season={rio ? (seasonNames[rio.season ?? ""] ?? rio.season ?? undefined) : undefined} extras={extras} />
 
       {armory && <ArmorySection armory={armory} name={title} ilvl={ilvl} subtitle={meta} />}
       {armory && tree && activeSpec && <TalentTreeSection tree={tree} selected={activeSpec.talents.map((x) => x.id)} spec={activeSpec.spec} />}

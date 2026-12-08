@@ -3691,7 +3691,11 @@
     "esportFollowTierHint": "The specializations most played at the top of keys",
     "creditRaiderio": "Scores and keys:",
     "creditLogs": "Parses:",
-    "pvpTierShare": "{pct}% of players"
+    "pvpTierShare": "{pct}% of players",
+    "ratingsTitle": "Ratings",
+    "ratingMplus": "Mythic+ rating",
+    "bracket_shuffle": "Solo Shuffle",
+    "bracket_blitz": "Blitz"
   },
   "PokemonArena": {
     "builderTeam": "My team from the builder",

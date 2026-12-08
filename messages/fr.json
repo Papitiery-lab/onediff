@@ -3691,7 +3691,11 @@
     "esportFollowTierHint": "Les spécialisations les plus jouées en haut des clés",
     "creditRaiderio": "Scores et clés :",
     "creditLogs": "Parses :",
-    "pvpTierShare": "{pct} % des joueurs"
+    "pvpTierShare": "{pct} % des joueurs",
+    "ratingsTitle": "Cotes",
+    "ratingMplus": "Cote Mythique+",
+    "bracket_shuffle": "Solo Shuffle",
+    "bracket_blitz": "Blitz"
   },
   "PokemonArena": {
     "builderTeam": "Mon équipe du constructeur",

@@ -433,7 +433,22 @@ export async function getClassIcons(): Promise<ClassIcons | null> {
 }
 
 export type Profession = { name: string; skill: number; max: number; primary: boolean };
-export type PvpBracket = { label: string; rating: number; played: number; won: number };
+/** kind: the bracket family; spec only for Shuffle and Blitz, which are rated per specialization ("Fire Mage"). */
+export type PvpBracket = { label: string; kind: "2v2" | "3v3" | "rbg" | "shuffle" | "blitz"; spec: string | null; rating: number; played: number; won: number };
+
+const CLASS_SLUGS = ["death-knight", "demon-hunter", "druid", "evoker", "hunter", "mage", "monk", "paladin", "priest", "rogue", "shaman", "warlock", "warrior"];
+const cap = (s: string) => s.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+
+/** "shuffle-mage-fire" -> { kind: "shuffle", spec: "Fire Mage" }; "2v2", "3v3", "rbg" as they are. Null for anything else. Pure. */
+export function parseBracket(slug: string): { kind: PvpBracket["kind"]; spec: string | null } | null {
+  const s = slug.toLowerCase();
+  if (s === "2v2" || s === "3v3" || s === "rbg") return { kind: s, spec: null };
+  const m = s.match(/^(shuffle|blitz)-(.+)$/);
+  if (!m) return null;
+  const cls = CLASS_SLUGS.find((c) => m[2].startsWith(`${c}-`));
+  const spec = cls ? m[2].slice(cls.length + 1) : null;
+  return { kind: m[1] as "shuffle" | "blitz", spec: cls && spec ? `${cap(spec)} ${cap(cls)}` : cap(m[2]) };
+}
 export type Extras = {
   professions: Profession[];
   achievementPoints: number | null;
@@ -475,14 +490,18 @@ async function loadExtras(region: string, path: string, namespace: string, local
   type Named = { name?: string };
   type Tier = { skill_points?: number; max_skill_points?: number };
   type Prof = { profession?: Named; tiers?: Tier[] };
-  const BRACKETS = [["2v2", "ARENA_2v2"], ["3v3", "ARENA_3v3"], ["rbg", "BATTLEGROUND"]] as const;
-  const [profs, ach, pvp, summary, ...brackets] = await Promise.all([
+  const [profs, ach, pvp, summary] = await Promise.all([
     get<{ primaries?: Prof[]; secondaries?: Prof[] }>("professions"),
     get<{ total_points?: number; recent_events?: { achievement?: Named; timestamp?: number }[] }>("achievements"),
-    get<{ honor_level?: number; honorable_kills?: number }>("pvp-summary"),
+    get<{ honor_level?: number; honorable_kills?: number; brackets?: { href?: string }[] }>("pvp-summary"),
     get<{ guild?: { name?: string; realm?: { slug?: string } } }>(""),
-    ...BRACKETS.map(([b]) => get<{ rating?: number; season_match_statistics?: { played?: number; won?: number } }>(`pvp-bracket/${b}`)),
   ]);
+  // The summary lists every bracket the character played this season (2v2, 3v3, rbg and one per spec for Shuffle and Blitz).
+  const slugs = (pvp?.brackets ?? []).flatMap((b) => {
+    const slug = b.href?.split("/pvp-bracket/")[1]?.split("?")[0];
+    return slug && parseBracket(slug) ? [slug] : [];
+  }).slice(0, 24);
+  const brackets = await Promise.all(slugs.map((slug) => get<{ rating?: number; season_match_statistics?: { played?: number; won?: number } }>(`pvp-bracket/${slug}`)));
   if (!profs && !ach && !pvp && !summary) {
     cacheLife("minutes");
     return null;
@@ -501,7 +520,10 @@ async function loadExtras(region: string, path: string, namespace: string, local
     recentAchievements: (ach?.recent_events ?? []).flatMap((e) => (e.achievement?.name ? [{ name: e.achievement.name, at: e.timestamp ?? 0 }] : [])).slice(0, 6),
     honorLevel: pvp?.honor_level ?? null,
     honorableKills: pvp?.honorable_kills ?? null,
-    pvp: brackets.flatMap((b, i) => (b?.rating ? [{ label: BRACKETS[i][0], rating: b.rating, played: b.season_match_statistics?.played ?? 0, won: b.season_match_statistics?.won ?? 0 }] : [])),
+    pvp: brackets.flatMap((b, i): PvpBracket[] => {
+      const k = parseBracket(slugs[i]);
+      return b?.rating && k ? [{ label: slugs[i], kind: k.kind, spec: k.spec, rating: b.rating, played: b.season_match_statistics?.played ?? 0, won: b.season_match_statistics?.won ?? 0 }] : [];
+    }),
     guild: summary?.guild?.name && summary.guild.realm?.slug ? { name: summary.guild.name, realmSlug: summary.guild.realm.slug } : null,
   };
 }
