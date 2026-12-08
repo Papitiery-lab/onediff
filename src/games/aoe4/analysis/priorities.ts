@@ -62,7 +62,7 @@ export function topPriorities(input: {
   const out: Priority[] = [];
 
   // The other side of the game: the marks below are held against them as well as against the site's mark
-  // (08/12 audit, 1 147 games: absolute marks alone fired as often on winners as on losers).
+  // (08/12 audit, 1 832 games: absolute marks alone fired as often on winners as on losers).
   const foes = summary.players.filter((p) => Number(p.team) !== Number(me.team));
   const foeBanks = foes.map((p) => computeFacts(p).averageBank).filter((v): v is number => v !== null);
   const foeBank = foeBanks.length ? foeBanks.reduce((a, b) => a + b, 0) / foeBanks.length : null;
@@ -94,7 +94,7 @@ export function topPriorities(input: {
   const denied = forcedStops(summary).filter((f) => f.victim === Number(me.profileId)).reduce((n, f) => n + f.denied, 0);
   // Only what goes beyond the Conqueror winners of the same mode counts (08/12 audit): they too leave a
   // median of about 1 000 resources to this estimate (age-ups, deliberate stops), and the rule fired on
-  // 6 winners in 10 without this baseline.
+  // 6 winners in 10 without it.
   const kind = ageupKind(summary.leaderboard, summary.players.filter((p) => Number(p.team) === Number(me.team)).length);
   const baseline = idleBaseline(kind);
   const idle = rawIdle && {
@@ -103,7 +103,7 @@ export function topPriorities(input: {
     missedResources: Math.max(0, Math.round((rawIdle.missedResources - denied * VILLAGER_SECONDS * VILLAGER_RATE) / 50) * 50),
   };
   // And only when the viewer's town centers really produced less than the other side's by 15:00 (standard
-  // villagers, a Jin mounted villager weighs its 35 s): fired on 21 % of winners instead of 43 %.
+  // villagers, a Jin mounted villager weighs its 35 s): fired on 23 % of winners instead of 64 %.
   const at = Math.min(900, summary.duration);
   const myWork = villagerWork(me, at);
   const foeWork = foes.length ? foes.reduce((n, p) => n + villagerWork(p, at), 0) / foes.length : null;
@@ -204,7 +204,7 @@ export function topPriorities(input: {
     }
   }
   // Unit choices are blamed only when the viewer lost more units than they killed (08/12 audit): the counter
-  // scores alone fired as often on winners as on losers (25 % against 23 %); with this check, 6 % against 19 %.
+  // scores alone fired as often on winners as on losers (25 % against 23 %); with this check, 8 % against 20 %.
   if (choiceCost > 0 && worstScore < 1 && ownTradesLost)
     out.push({
       id: "choices",

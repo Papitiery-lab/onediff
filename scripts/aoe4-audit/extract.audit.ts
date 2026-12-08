@@ -110,7 +110,8 @@ test("extract", { timeout: 3_600_000 }, async () => {
             denied,
             tcMax: townCenterSummary(me).max, secondTc: marks.secondTc ?? null, firstArmy: marks.firstArmy ?? null, army7: marks.army7 ?? null, army10: marks.army10 ?? null,
             choice, mil,
-            top: top.map((p) => ({ id: p.id, impact: p.impact })), strengths: strengths.length,
+            top: top.map((p) => ({ id: p.id, impact: p.impact, ...(process.env.AUDIT_TEXT ? { title: p.title, why: p.why, fix: p.fix } : {}) })), strengths: strengths.length,
+            ...(process.env.AUDIT_TEXT ? { strengthsText: strengths, name: me.name } : {}),
             scores: me.scores, gathered: me.totalResourcesGathered, spent: me.totalResourcesSpent,
           }),
         );

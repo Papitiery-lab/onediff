@@ -31,3 +31,15 @@ describe("rank marks (08/12 audit)", () => {
     expect(rankRows("rm_4v4", "conqueror", { apm: 150 })!.next).toBeNull();
   });
 });
+
+describe("myMarks", () => {
+  const player = (civilization: string) =>
+    ({ civilization, apm: 120, buildOrder: [{ type: "Unit", icon: "icons/races/common/units/villager", finished: [20, 40, 60], constructed: [], destroyed: [] }] }) as never;
+  const summary = { duration: 1300 } as never;
+  it("counts villagers by 15:00, except for civilizations with slower villagers", async () => {
+    const { myMarks } = await import("./rank-marks");
+    expect(myMarks(player("english"), summary, 1000, 500).v15).toBe(3);
+    expect(myMarks(player("jin_dynasty"), summary, 1000, 500).v15).toBeUndefined();
+    expect(myMarks(player("order_of_the_dragon"), summary, 1000, 500).v15).toBeUndefined();
+  });
+});

@@ -7,7 +7,7 @@ import { itemKey } from "./game";
 
 /**
  * Marks of the WINNERS of each rank and mode, from the 08/12 large-scale audit (scripts/aoe4-audit,
- * about 1 150 ranked games of patch 17.1, from Bronze to Conqueror, 1v1 to 4v4). They answer
+ * 1 832 ranked games of patch 17.1, from Bronze to Conqueror, 1v1 to 4v4). They answer
  * "what do the players who win at my rank do, and the rank above?", in the site's "on te dit comment" voice.
  * Only measures that separate winners from losers in the audit are kept (see docs/aoe4-audit-0812.md).
  */
@@ -46,13 +46,16 @@ export function idleBaseline(kind: AgeupKind): number {
   return winnersRange(kind, "conquerant", "idleMissed")?.med ?? 0;
 }
 
+const SLOW_VILLAGERS = new Set(["jin_dynasty", "order_of_the_dragon"]);
 const by = (L: number[], t: number) => L.filter((x) => x > 0 && x <= t).length;
 
 /** The viewer's own measures, computed the way the audit computed them (extract.audit.ts). */
 export function myMarks(p: SummaryPlayer, summary: GameSummary, income10: number | null, averageBank: number | null): Partial<Record<MarkKey, number>> {
   const out: Partial<Record<MarkKey, number>> = {};
   const d = summary.duration;
-  if (d >= 900) out.v15 = by(villagerTimes(p), 900);
+  // Jin mounted villagers (35 s) and Order of the Dragon gilded villagers come slower: their counts
+  // (16-17 at 10:00 for the Jin) can't be held against the winners of every civilization.
+  if (d >= 900 && !SLOW_VILLAGERS.has(p.civilization)) out.v15 = by(villagerTimes(p), 900);
   if (d >= 600 && income10 !== null) out.income10 = income10;
   if (averageBank !== null) out.bank = Math.round(averageBank);
   if (d >= 1200)

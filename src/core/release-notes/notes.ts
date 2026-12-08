@@ -20,10 +20,10 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-09",
-    title: b("AoE IV : une analyse calibrée sur 1 147 vraies parties", "AoE IV: an analysis tuned on 1,147 real games"),
+    title: b("AoE IV : une analyse calibrée sur 1 832 vraies parties", "AoE IV: an analysis tuned on 1,832 real games"),
     summary: b(
-      "On a passé 1 147 parties classées du patch 17.1, de Bronze à Conquérant et du 1v1 au 4v4, dans l'analyse de 1DIFF : les conseils visent mieux et tu vois ce que font ceux qui gagnent à ton rang.",
-      "We ran 1,147 ranked games of patch 17.1, from Bronze to Conqueror and 1v1 to 4v4, through the 1DIFF analysis: the advice hits closer and you see what winners do at your rank.",
+      "On a passé 1 832 parties classées du patch 17.1, de Bronze à Conquérant et du 1v1 au 4v4, dans l'analyse de 1DIFF : les conseils visent mieux et tu vois ce que font ceux qui gagnent à ton rang.",
+      "We ran 1,832 ranked games of patch 17.1, from Bronze to Conqueror and 1v1 to 4v4, through the 1DIFF analysis: the advice hits closer and you see what winners do at your rank.",
     ),
     groups: [
       {
