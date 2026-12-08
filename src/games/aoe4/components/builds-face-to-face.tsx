@@ -30,7 +30,7 @@ export function StepTile({ step }: { step: FaceStep }) {
     return (
       <span className="relative inline-flex">
         <StepTile step={{ ...step, count: 1, label: `${step.label} ×${step.count}` }} />
-        <span aria-hidden className="absolute -right-1 -bottom-1 rounded bg-card px-1 font-mono text-[10px] leading-4 tabular-nums text-foreground ring-1 ring-border">
+        <span aria-hidden className="absolute -right-1 -bottom-1 rounded bg-card px-1 font-mono text-xs leading-4 tabular-nums text-foreground ring-1 ring-border">
           ×{step.count}
         </span>
       </span>
@@ -48,7 +48,7 @@ export function StepTile({ step }: { step: FaceStep }) {
     // eslint-disable-next-line @next/next/no-img-element -- small remote icons, no optimisation needed
     <img src={step.img} alt={title} title={title} width={36} height={36} loading="lazy" className={`size-9 border-2 ${frame}`} />
   ) : (
-    <span title={title} className={`inline-flex h-9 max-w-28 items-center border-2 px-1.5 text-[11px] leading-tight ${frame}`}>
+    <span title={title} className={`inline-flex h-9 max-w-28 items-center border-2 px-1.5 text-xs leading-tight ${frame}`}>
       {step.label}
     </span>
   );

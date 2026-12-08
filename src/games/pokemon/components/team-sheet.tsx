@@ -42,7 +42,7 @@ function MonSheet({ set, lang, live }: { set: SetData; lang: Lang; live?: SheetL
         <div className="min-w-0 flex-1 space-y-1">
           <p className="flex flex-wrap items-center gap-2">
             <span className="truncate font-bold">{speciesName(sp, lang)}</span>
-            {sp.types.map((x) => <TypeBadgeView key={x} type={x} lang={lang} className="px-1.5 text-[10px]" />)}
+            {sp.types.map((x) => <TypeBadgeView key={x} type={x} lang={lang} className="px-1.5 text-xs" />)}
           </p>
           {live && <p className="font-mono text-xs text-muted-foreground tabular-nums">{live.fainted ? t("sheet.ko") : `${t("sheet.hp")} ${live.hp} / ${live.maxhp}`}</p>}
           <p className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs">
@@ -63,10 +63,10 @@ function MonSheet({ set, lang, live }: { set: SetData; lang: Lang; live?: SheetL
           return (
             <li key={id} className="rounded-lg bg-muted/40 px-2 py-1.5 text-xs">
               <span className="flex flex-wrap items-center gap-2">
-                {mv && <TypeBadgeView type={mv.type} lang={lang} className="px-1.5 text-[9px]" />}
+                {mv && <TypeBadgeView type={mv.type} lang={lang} className="px-1.5 text-xs" />}
                 <span className="font-semibold">{moveName(id, lang)}</span>
                 {mv && (
-                  <span className="ml-auto font-mono text-[11px] text-muted-foreground tabular-nums">
+                  <span className="ml-auto font-mono text-xs text-muted-foreground tabular-nums">
                     {t(`cat.${mv.cat}`)} · {t("tipPower")} {mv.bp || "–"} · {t("tipAcc")} {mv.acc ? `${mv.acc} %` : "–"}
                     {mv.prio !== 0 && ` · ${t("tipPrio")} ${mv.prio > 0 ? `+${mv.prio}` : mv.prio}`}
                   </span>
@@ -81,14 +81,14 @@ function MonSheet({ set, lang, live }: { set: SetData; lang: Lang; live?: SheetL
       <div className="grid grid-cols-6 gap-1 text-center" aria-label={t("sheet.stats")}>
         {values.map((x) => (
           <div key={x.k} title={`${t("sheet.base")} ${x.base}${x.pts ? ` · +${x.pts} ${t("sheet.points")}` : ""}`} className="space-y-0.5">
-            <span className={cn("block text-[10px] font-semibold uppercase", x.mod > 0 ? "text-success" : x.mod < 0 ? "text-danger" : "text-muted-foreground")}>
+            <span className={cn("block text-xs font-semibold uppercase", x.mod > 0 ? "text-success" : x.mod < 0 ? "text-danger" : "text-muted-foreground")}>
               {STAT_SHORT[x.k][lang]}{x.mod > 0 ? "+" : x.mod < 0 ? "−" : ""}
             </span>
             <span className="block font-mono text-sm font-bold tabular-nums">{x.v}</span>
             <span className="block h-1 overflow-hidden rounded-full bg-muted" aria-hidden>
               <span className="block h-full bg-brand" style={{ width: `${(x.v / max) * 100}%` }} />
             </span>
-            {x.pts > 0 && <span className="block font-mono text-[10px] text-brand-text">+{x.pts}</span>}
+            {x.pts > 0 && <span className="block font-mono text-xs text-brand-text">+{x.pts}</span>}
           </div>
         ))}
       </div>

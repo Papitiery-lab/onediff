@@ -97,7 +97,7 @@ function GoalCurve({ curve }: { curve: NonNullable<Goal["curve"]> }) {
           <circle key={i} cx={x(i)} cy={y(v)} r={2.2} className={ok(v) ? "fill-success" : "fill-danger"} vectorEffect="non-scaling-stroke" />
         ))}
       </svg>
-      <figcaption className="flex justify-between text-[11px] text-muted-foreground">
+      <figcaption className="flex justify-between text-xs text-muted-foreground">
         <span>{values.length} {t("lastGames")}</span>
         <span>
           {t("line")}{" "}{fmt(limit, unit)} {t("latest")}{" "}{fmt(values[values.length - 1], unit)}
@@ -128,7 +128,7 @@ function GoalCard({ g, tip }: { g: Goal; tip?: MatchedInsight }) {
               <span>{t("noAnalyzedGameYet")}</span>
             ) : (
               g.results.map((r, i) => (
-                <span key={i} title={r ? t("ok") : t("missed")} className={`grid size-4 place-items-center rounded-sm text-[10px] font-bold text-white ${r ? "bg-success" : "bg-danger/80"}`}>
+                <span key={i} title={r ? t("ok") : t("missed")} className={`grid size-4 place-items-center rounded-sm text-xs font-bold text-white ${r ? "bg-success" : "bg-danger/80"}`}>
                   {r ? "✓" : "✗"}
                 </span>
               ))

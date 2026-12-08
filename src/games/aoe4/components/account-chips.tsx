@@ -31,7 +31,7 @@ export async function AccountChips({
         icon: p?.avatars?.small ? (
           <img src={p.avatars.small} alt="" width={20} height={20} className="size-5 rounded-full" />
         ) : (
-          <span aria-hidden className="grid size-5 place-items-center rounded-full bg-brand text-[10px] font-extrabold text-on-brand">
+          <span aria-hidden className="grid size-5 place-items-center rounded-full bg-brand text-xs font-extrabold text-on-brand">
             {name.slice(0, 1).toUpperCase()}
           </span>
         ),

@@ -42,7 +42,7 @@ export function TeamLogo({ name, teams, size = 24, className }: { name: string |
   return (
     <span
       aria-hidden
-      className={cn("inline-flex shrink-0 items-center justify-center rounded-full bg-muted font-pixel text-[9px] text-muted-foreground", className)}
+      className={cn("inline-flex shrink-0 items-center justify-center rounded-full bg-muted font-pixel text-xs text-muted-foreground", className)}
       style={{ width: size, height: size }}
     >
       {(team?.short ?? name ?? "?").slice(0, 3).toUpperCase()}
@@ -61,7 +61,7 @@ export function TeamName({ name, teams, t, className }: { name: string | null; t
 
 export function LiveBadge({ t }: { t: T }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-md border border-danger/60 bg-danger/10 px-1.5 py-0.5 text-[10px] leading-none font-bold text-danger uppercase">
+    <span className="inline-flex items-center gap-1 rounded-md border border-danger/60 bg-danger/10 px-1.5 py-0.5 text-xs leading-none font-bold text-danger uppercase">
       <Radio className="size-3 animate-pulse" aria-hidden />
       {t("live")}
     </span>
@@ -89,7 +89,7 @@ export function MatchRow({
   const when = matchDate(m.hasTime ? m.date : m.date.slice(0, 10), lang);
   return (
     <div className={cn("overflow-hidden rounded-xl border bg-card text-sm", live ? "border-danger/60" : "border-border")}>
-      <div className="flex items-center gap-2 border-b border-border px-3 py-1.5 text-[11px] text-muted-foreground">
+      <div className="flex items-center gap-2 border-b border-border px-3 py-1.5 text-xs text-muted-foreground">
         {live ? <LiveBadge t={t} /> : <span className="truncate">{[stageLabel(m.stage, t), when].filter(Boolean).join(" · ")}</span>}
         {live && <span className="truncate">{stageLabel(m.stage, t)}</span>}
         <span className="ml-auto shrink-0 tabular-nums">{m.bestOf ? t("bo", { n: m.bestOf }) : ""}</span>
@@ -108,7 +108,7 @@ export function MatchRow({
         );
       })}
       {(tournament || m.replay || (m.stream && m.winner === 0)) && (
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border px-3 py-1.5 text-[11px]">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border px-3 py-1.5 text-xs">
           {tournament && (
             <Link href={tournament.href} className="min-w-0 flex-1 truncate text-muted-foreground hover:text-foreground hover:underline">
               {tournament.name}

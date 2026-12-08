@@ -62,7 +62,7 @@ export function TalentGrid({ title, nodes, tones, onToggle, hint }: { title: str
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- Blizzard CDN spell icon */}
               {n.icon ? <img src={n.icon} alt="" className="size-full object-cover" loading="lazy" draggable={false} /> : null}
-              {tone !== "off" && n.max > 1 && <span className="absolute right-0 bottom-0 rounded-tl bg-black/75 px-0.5 text-[9px] leading-tight font-bold text-white">{n.max}</span>}
+              {tone !== "off" && n.max > 1 && <span className="absolute right-0 bottom-0 rounded-tl bg-black/75 px-0.5 text-xs leading-tight font-bold text-white">{n.max}</span>}
             </button>
           );
         })}

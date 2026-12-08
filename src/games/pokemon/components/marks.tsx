@@ -9,7 +9,7 @@ import { MonSprite } from "./mon-sprite";
 export function TypeBadgeView({ type, lang, className }: { type: string; lang: Lang; className?: string }) {
   return (
     <span
-      className={cn("inline-flex items-center rounded-full px-2 py-0.5 text-[11px] leading-4 font-bold tracking-wide text-white uppercase", className)}
+      className={cn("inline-flex items-center rounded-full px-2 py-0.5 text-xs leading-4 font-bold tracking-wide text-white uppercase", className)}
       style={{ backgroundColor: TYPE_COLOR[type as PType] ?? "#777", textShadow: "0 1px 1px rgb(0 0 0 / .35)" }}
     >
       {typeName(type, lang)}

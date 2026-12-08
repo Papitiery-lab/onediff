@@ -98,20 +98,20 @@ export function ScoreChart({
           {[0, yMax / 2, yMax].map((v) => (
             <g key={v}>
               <line x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} className="stroke-border" strokeWidth={1} />
-              <text x={PAD.l - 6} y={y(v) + 3} textAnchor="end" className="fill-muted-foreground text-[10px]">
+              <text x={PAD.l - 6} y={y(v) + 3} textAnchor="end" className="fill-muted-foreground text-xs">
                 {fmt(v)}
               </text>
             </g>
           ))}
           {ticksX.map((t) => (
-            <text key={t} x={x(t)} y={base + 16} textAnchor="middle" className="fill-muted-foreground text-[10px]">
+            <text key={t} x={x(t)} y={base + 16} textAnchor="middle" className="fill-muted-foreground text-xs">
               {clock(t)}
             </text>
           ))}
           {ages.map((a) => (
             <g key={a.label}>
               <line x1={x(a.at)} x2={x(a.at)} y1={PAD.t} y2={base} className="stroke-foreground/40" strokeDasharray="3 3" />
-              <text x={x(a.at) + 3} y={PAD.t + 9} className="fill-muted-foreground text-[10px]">
+              <text x={x(a.at) + 3} y={PAD.t + 9} className="fill-muted-foreground text-xs">
                 {a.label}
               </text>
             </g>

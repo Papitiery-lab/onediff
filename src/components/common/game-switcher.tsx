@@ -114,7 +114,7 @@ function Switcher({ path }: { path: string }) {
                   <Link href={`/${g.id}`} className={cn(row(active), "text-muted-foreground")} aria-current={active ? "page" : undefined}>
                     <GameTile game={g.id} soon className="size-9 rounded-lg" />
                     <span className="min-w-0 flex-1 truncate">{g.name}</span>
-                    <span className="text-[10px] font-semibold uppercase">{t("soonBadge")}</span>
+                    <span className="text-xs font-semibold uppercase">{t("soonBadge")}</span>
                   </Link>
                 </li>
               );

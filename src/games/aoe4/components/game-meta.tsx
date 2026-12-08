@@ -66,13 +66,13 @@ export function GameLegend({ className }: { className?: string }) {
   return (
     <p className={cn("flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-muted-foreground", className)}>
       <span className="inline-flex items-center gap-2">
-        <span aria-hidden className="grid size-5 place-items-center border-2 border-mustard font-mono text-[10px] font-bold text-foreground">
+        <span aria-hidden className="grid size-5 place-items-center border-2 border-mustard font-mono text-xs font-bold text-foreground">
           72
         </span>
         {t("legendScore")}
       </span>
       <span className="inline-flex items-center gap-2">
-        <span aria-hidden className="rounded-full bg-success/15 px-2 font-mono text-[10px] font-bold text-success">
+        <span aria-hidden className="rounded-full bg-success/15 px-2 font-mono text-xs font-bold text-success">
           ▲ +16 {t("eloUnit")}
         </span>
         {t("legendElo")}

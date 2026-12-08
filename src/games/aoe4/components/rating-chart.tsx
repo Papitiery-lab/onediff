@@ -114,14 +114,14 @@ export function RatingChart({ series }: { series: ChartSeries[] }) {
         {niceTicks(v0, v1).map((v) => (
           <g key={v}>
             <line x1={PAD.left} x2={width - right} y1={y(v)} y2={y(v)} stroke="var(--border)" strokeWidth={1} />
-            <text x={PAD.left - 6} y={y(v)} dy="0.32em" textAnchor="end" className="fill-muted-foreground text-[11px] tabular-nums">
+            <text x={PAD.left - 6} y={y(v)} dy="0.32em" textAnchor="end" className="fill-muted-foreground text-xs tabular-nums">
               {v}
             </text>
           </g>
         ))}
         {months.map((m, i) =>
           i % monthStep ? null : (
-            <text key={m} x={x(m)} y={HEIGHT - 8} textAnchor="middle" className="fill-muted-foreground text-[11px]">
+            <text key={m} x={x(m)} y={HEIGHT - 8} textAnchor="middle" className="fill-muted-foreground text-xs">
               {monthFmt.format(m)}
             </text>
           ),

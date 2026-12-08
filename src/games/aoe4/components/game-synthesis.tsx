@@ -30,8 +30,8 @@ export async function AgeTracks({ tracks, duration, solo }: { tracks: AgeTrack[]
                 className={cn("absolute top-1/2 flex -translate-y-1/2 items-center gap-1", a.at / end > 0.8 ? "-translate-x-full flex-row-reverse" : "-translate-x-3")}
                 style={{ left: `${Math.min(100, Math.max(0, (100 * a.at) / end))}%` }}
               >
-                <span className={cn("grid h-6 min-w-6 place-items-center rounded-md px-1 text-[11px] font-semibold text-white", SIDE[tr.side])}>{a.age}</span>
-                <span className="text-[11px] tabular-nums text-muted-foreground">{clock(a.at)}</span>
+                <span className={cn("grid h-6 min-w-6 place-items-center rounded-md px-1 text-xs font-semibold text-white", SIDE[tr.side])}>{a.age}</span>
+                <span className="text-xs tabular-nums text-muted-foreground">{clock(a.at)}</span>
               </span>
             ))}
           </div>

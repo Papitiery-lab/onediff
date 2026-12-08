@@ -114,7 +114,7 @@ async function Tools() {
               <div className="rounded-xl h-full border border-dashed border-border p-3 text-muted-foreground">
                 <span className="flex items-baseline justify-between gap-2">
                   <span className="font-medium">{t(`tool.${tool.key}.label`)}</span>
-                  <span className="font-pixel text-[10px] uppercase">{t("soon")}</span>
+                  <span className="font-pixel text-xs uppercase">{t("soon")}</span>
                 </span>
                 <span className="block text-sm">{t(`tool.${tool.key}.text`)}</span>
               </div>

@@ -99,7 +99,7 @@ export async function BadgeShowcase({ profileIds, own = false, href = "#badges" 
                 <MasteryBadge tier={b.tier} level={b.level} size={44} title={`${b.name} ${b.step ?? ""}`} />
               )}
               <span className="line-clamp-2 text-xs leading-tight font-medium">{b.name}</span>
-              {b.step && <span className="text-[11px] text-muted-foreground">{b.step}</span>}
+              {b.step && <span className="text-xs text-muted-foreground">{b.step}</span>}
             </li>
           ))}
         </ul>

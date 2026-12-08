@@ -96,7 +96,7 @@ async function Stats({ searchParams }: { searchParams: Promise<Search> }) {
                 <span className={cn("flex size-10 items-center justify-center rounded-md text-lg font-bold", TIER_STYLE[tier])}>
                   {tier}
                 </span>
-                <span className="text-center text-[10px] leading-tight text-muted-foreground">{t(TIER_TEXT[tier])}</span>
+                <span className="text-center text-xs leading-tight text-muted-foreground">{t(TIER_TEXT[tier])}</span>
               </div>
               {civs.length === 0 ? (
                 <p className="self-center text-sm text-muted-foreground">{t("noCiv")}</p>

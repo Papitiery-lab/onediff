@@ -26,7 +26,7 @@ const PATH = "/aoe4/historique";
 function Tile({ label, value, detail }: { label: string; value: string; detail?: string }) {
   return (
     <div className="rounded-xl border border-border bg-card p-4">
-      <p className="font-pixel text-[10px] uppercase text-muted-foreground">{label}</p>
+      <p className="font-pixel text-xs uppercase text-muted-foreground">{label}</p>
       <p className="mt-1 font-pixel text-2xl tabular-nums">{value}</p>
       {detail && <p className="text-xs text-muted-foreground">{detail}</p>}
     </div>

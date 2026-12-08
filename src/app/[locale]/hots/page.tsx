@@ -63,7 +63,7 @@ export default async function HotsHome() {
               <p className={`mb-2 text-xs font-semibold tracking-wide uppercase ${SUB_TEXT[s]}`}>{t(`subs.${SUB_KEY[s]}` as "subs.tank")}</p>
               <div className="flex flex-wrap gap-1.5">
                 {heroesOf(s).map((h) => (
-                  <Link key={h.slug} href={`/hots/heros/${h.slug}`} title={h.name} className="rounded-lg border border-border bg-card/60 px-2 py-1 text-xs hover:border-info/60 sm:text-sm">
+                  <Link key={h.slug} href={`/hots/heros/${h.slug}`} title={h.name} className="rounded-lg border border-border bg-card/60 px-2.5 py-2.5 text-xs hover:border-info/60 sm:py-1 sm:text-sm">
                     {h.name}
                   </Link>
                 ))}
@@ -85,7 +85,7 @@ export default async function HotsHome() {
           <ul className="flex flex-wrap gap-1.5">
             {MAPS.map((m) => (
               <li key={m.id}>
-                <Link href={`/hots/cartes#${m.id}`} className="inline-block rounded-lg border border-border px-2.5 py-1 text-sm hover:border-info/60">
+                <Link href={`/hots/cartes#${m.id}`} className="inline-block rounded-lg border border-border px-3 py-2.5 text-sm hover:border-info/60 sm:py-1">
                   {lang === "en" ? m.en : m.fr}
                 </Link>
               </li>

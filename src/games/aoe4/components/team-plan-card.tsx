@@ -32,7 +32,7 @@ function Units({ units, duty }: { units: PlayerView["armies"][number]["units"]; 
           <span className="min-w-0">
             <span className="flex flex-wrap items-center gap-1.5 font-medium">
               {u.name}
-              {u.duty && <span className="rounded bg-info/15 px-1.5 text-[10px] font-medium text-info-text">{duty}</span>}
+              {u.duty && <span className="rounded bg-info/15 px-1.5 text-xs font-medium text-info-text">{duty}</span>}
             </span>
             {u.why && <span className="block text-muted-foreground">{u.why}</span>}
           </span>
@@ -203,7 +203,7 @@ export function TeamPlanCard({ view, me, compact = false }: { view: PlanView; me
           <p className="text-right">
             <span className={cn("score block font-mono text-4xl font-bold tabular-nums", view.chance >= 0.5 ? "text-teal" : "text-danger")}>{view.chanceText}</span>
             <span className="text-xs text-muted-foreground">{labels.chance}</span>
-            <span className="block max-w-56 text-[11px] leading-snug text-muted-foreground">{labels.chanceHow}</span>
+            <span className="block max-w-56 text-xs leading-snug text-muted-foreground">{labels.chanceHow}</span>
           </p>
           {compact && (
             <Link href={view.href} className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand px-4 text-sm font-medium text-on-brand btn-press">

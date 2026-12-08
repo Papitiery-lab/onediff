@@ -40,7 +40,7 @@ export function PlayerName({ name, className }: { name: string | null; className
 export function LiveBadge() {
   const t = useTranslations("EsportMatch");
   return (
-    <span className="inline-flex items-center gap-1 border border-destructive/60 bg-destructive/10 px-1.5 py-0.5 font-pixel text-[10px] leading-none text-destructive uppercase">
+    <span className="inline-flex items-center gap-1 border border-destructive/60 bg-destructive/10 px-1.5 py-0.5 font-pixel text-xs leading-none text-destructive uppercase">
       <span className="size-1.5 animate-pulse rounded-full bg-destructive" aria-hidden />
       {t("live")}</span>
   );
@@ -51,7 +51,7 @@ export function WatchLinks({ m, query }: { m: Match; query?: string }) {
   const tx = useTranslations("EsportMatch");
   const youtube = m.streams.find((x) => x.platform === "youtube");
   const search = `https://www.youtube.com/results?search_query=${encodeURIComponent(query ?? `${m.opponents.filter(Boolean).join(" vs ")} Age of Empires IV`)}`;
-  const link = "inline-flex h-7 items-center rounded-md border border-border px-2 text-[11px] font-medium text-brand-text hover:border-brand hover:underline";
+  const link = "inline-flex h-7 items-center rounded-md border border-border px-2 text-xs font-medium text-brand-text hover:border-brand hover:underline";
   return (
     <div className="flex flex-wrap gap-1.5 border-t border-foreground/10 px-2 py-1.5">
       {m.streams
@@ -96,7 +96,7 @@ function CivPreview({ m }: { m: Match }) {
                 <LpCivFlag code={g.civs[1]} className={ring(2)} />
                 <span className="min-w-0 flex-1 truncate">{b ?? "?"}</span>
               </div>
-              {g.map && <p className="truncate pl-5 text-[11px] text-muted-foreground">{g.map}</p>}
+              {g.map && <p className="truncate pl-5 text-xs text-muted-foreground">{g.map}</p>}
             </li>
           );
         })}
@@ -135,7 +135,7 @@ export function MatchCard({
   return (
     <div className={cn("group/match relative w-full min-w-0 text-sm", className)} tabIndex={hasGames ? 0 : undefined}>
       <div className={cn("overflow-hidden rounded-lg border bg-card", live ? "border-destructive/60" : featured ? "border-brand/60 shadow-stack" : "border-foreground/20")}>
-        <div className="flex items-center gap-2 border-b border-foreground/10 px-2 py-1 text-[11px] text-muted-foreground">
+        <div className="flex items-center gap-2 border-b border-foreground/10 px-2 py-1 text-xs text-muted-foreground">
           {live ? <LiveBadge /> : <span className="truncate">{[label, matchDate(m.date, lang)].filter(Boolean).join(" · ")}</span>}
           <span className="ml-auto shrink-0 tabular-nums">{m.bestOf ? `BO${m.bestOf}` : ""}</span>
         </div>
@@ -152,7 +152,7 @@ export function MatchCard({
         {(live || (featured && !m.winner)) && <WatchLinks m={m} />}
         {vote}
         {!vote && votable && !detailed && (
-          <Link href={href!} className="flex items-center gap-1 border-t border-foreground/10 px-2 py-1 text-[11px] font-medium text-mustard hover:underline">
+          <Link href={href!} className="flex items-center gap-1 border-t border-foreground/10 px-2 py-1 text-xs font-medium text-mustard hover:underline">
             <span className="truncate">{tx("voteOnThisMatch1coins")}</span>
             <span className="ml-auto" aria-hidden>
               →
@@ -163,7 +163,7 @@ export function MatchCard({
           <Link
             href={href!}
             className={cn(
-              "flex items-center gap-1 border-t border-foreground/10 px-2 py-1 text-[11px] text-brand-text hover:underline",
+              "flex items-center gap-1 border-t border-foreground/10 px-2 py-1 text-xs text-brand-text hover:underline",
               featured && "py-1.5 text-xs font-medium",
             )}
           >

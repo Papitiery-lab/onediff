@@ -46,8 +46,8 @@ async function Table({ filters }: { filters: Filters }) {
                   <tr key={r.id} className="hover:bg-muted/50">
                     <td className="px-4 py-2 font-mono text-muted-foreground tabular-nums">{r.rank}</td>
                     <td className="px-2 py-2">
-                      <Link href={`/sc2/joueurs/${r.id}`} className="flex items-center gap-2 font-medium hover:text-info-text">
-                        <RaceMark race={r.race} label={r.race ? t(`races.${r.race}`) : ""} className="size-5 text-[10px]" />
+                      <Link href={`/sc2/joueurs/${r.id}`} className="hit flex items-center gap-2 font-medium hover:text-info-text">
+                        <RaceMark race={r.race} label={r.race ? t(`races.${r.race}`) : ""} className="size-5 text-xs" />
                         <span className="truncate">{r.pro?.nickname ?? r.name}</span>
                         {r.pro?.team && <span className="hidden text-xs font-normal text-muted-foreground md:inline">{r.pro.team}</span>}
                       </Link>
@@ -102,7 +102,7 @@ async function Body({ searchParams }: { searchParams: PageProps<"/[locale]/sc2/c
               value: r,
               label: t(`races.${r}`),
               href: withParams("/sc2/classements", base, { race: r }),
-              icon: <RaceMark race={r} label="" className="size-4 text-[9px]" />,
+              icon: <RaceMark race={r} label="" className="size-4 text-xs" />,
             })),
           ]}
         />

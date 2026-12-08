@@ -30,7 +30,7 @@ async function ProLink({ id }: { id: number }) {
   const t = await getTranslations("EsportPro");
   return (
     <Link href={playerHref(name)} className="inline-flex items-center gap-1.5 text-sm hover:underline">
-      <span className="border border-mustard bg-mustard/15 px-1.5 py-0.5 font-pixel text-[10px] leading-none uppercase">{t("proBadge")}</span>
+      <span className="border border-mustard bg-mustard/15 px-1.5 py-0.5 font-pixel text-xs leading-none uppercase">{t("proBadge")}</span>
       <span className="text-brand-text">{t("proSheet")}</span>
     </Link>
   );

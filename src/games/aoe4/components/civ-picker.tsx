@@ -25,8 +25,8 @@ function Face({ c }: { c: CivChoice }) {
       {/* Flags are small static files (104×56). */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={flagSrc(c.slug)} alt="" width={104} height={56} loading="lazy" className="h-7 w-auto rounded-[3px] shadow-sm transition-transform duration-150 group-hover:scale-110 motion-reduce:group-hover:scale-100" />
-      <span className="w-full truncate text-[11px] leading-tight">{c.label}</span>
-      {c.note && <span className="-mt-1 text-[9px] text-muted-foreground uppercase">{c.note}</span>}
+      <span className="w-full truncate text-xs leading-tight">{c.label}</span>
+      {c.note && <span className="-mt-1 text-xs text-muted-foreground uppercase">{c.note}</span>}
     </>
   );
 }

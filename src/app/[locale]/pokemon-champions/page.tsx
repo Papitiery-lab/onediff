@@ -51,7 +51,7 @@ async function MetaPreview() {
                   <span className="block truncate text-sm font-semibold">{speciesName(sp, lang)}</span>
                   <span className="flex gap-1">
                     {sp.types.map((x) => (
-                      <TypeBadgeView key={x} type={x} lang={lang} className="px-1.5 py-0 text-[9px]" />
+                      <TypeBadgeView key={x} type={x} lang={lang} className="px-1.5 py-0 text-xs" />
                     ))}
                   </span>
                 </span>

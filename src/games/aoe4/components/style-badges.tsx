@@ -24,7 +24,7 @@ function TieredCard({ b }: { b: TieredStyle }) {
       <div className="min-w-0 flex-1 space-y-1.5">
         <p className="flex items-center justify-between gap-2">
           <span className={`truncate font-medium ${b.tier ? "" : "text-muted-foreground"}`}>{b.name}</span>
-          {b.active && <span className="shrink-0 rounded-md bg-info/15 px-1.5 py-0.5 text-[11px] text-info-text">{t("rightNow")}</span>}
+          {b.active && <span className="shrink-0 rounded-md bg-info/15 px-1.5 py-0.5 text-xs text-info-text">{t("rightNow")}</span>}
         </p>
         <p className="flex justify-between gap-2 text-sm">
           <span className={step ? "font-medium" : "text-muted-foreground"}>{step ?? pick(lang, "En route", "On the way")}</span>

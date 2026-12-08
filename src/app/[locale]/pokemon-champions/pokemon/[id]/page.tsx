@@ -78,7 +78,7 @@ async function Body({ params }: { params: PageProps<"/[locale]/pokemon-champions
             {s.types.map((x) => (
               <TypeBadgeView key={x} type={x} lang={lang} />
             ))}
-            {s.mega && <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-bold uppercase">{t("formeMega")}</span>}
+            {s.mega && <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-bold uppercase">{t("formeMega")}</span>}
           </div>
           <div className="flex flex-wrap gap-3 text-sm">
             <Link href={`/pokemon-champions/constructeur?add=${s.id}`} className="font-medium text-brand-text hover:underline">{t("addToBuilder")}</Link>
