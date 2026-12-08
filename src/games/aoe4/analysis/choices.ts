@@ -22,6 +22,15 @@ const MOUNTED = /chevalier|cavalier|cavalerie|knight|horse|camel|chameau|éléph
 /** Up to this many, defensive units are a reasonable precaution rather than a bad pick. */
 const DEFENCE_MAX = 25;
 
+/** Against cavalry, a few spear-type units are a sound defence rather than a bad pick. */
+export function isDefensiveChoice(enemy: { label: string }[], worst: { label: string; count: number }[]): boolean {
+  return enemy.slice(0, 3).some((e) => MOUNTED.test(e.label)) && worst.every((u) => DEFENSIVE.test(u.label) && u.count <= DEFENCE_MAX);
+}
+
+/** The units a player trained often enough to be a real choice, most produced first. */
+export const realChoices = <T extends { count: number; score: number | null }>(produced: T[]): T[] =>
+  produced.filter((u) => u.count >= REAL && u.score !== null).sort((a, b) => b.count - a.count);
+
 export function unitChoiceReadings(phases: Phase[], viewerName: string): Reading[] {
   const good: string[] = [];
   const out: Reading[] = [];
@@ -48,8 +57,7 @@ export function unitChoiceReadings(phases: Phase[], viewerName: string): Reading
         });
     } else if (me.score <= BAD_CHOICE) {
       const worst = [...real].sort((a, b) => b.count - a.count).slice(0, 2);
-      const vsMounted = side.enemy.slice(0, 3).some((e) => MOUNTED.test(e.label));
-      if (vsMounted && worst.every((u) => DEFENSIVE.test(u.label) && u.count <= DEFENCE_MAX)) {
+      if (isDefensiveChoice(side.enemy, worst)) {
         out.push({
           tone: "info",
           title: tl(`Défense contre la cavalerie ${AGE[ph.age]}`, `Defense against cavalry ${AGE[ph.age]}`),

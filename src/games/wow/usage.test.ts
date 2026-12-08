@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compositions, specUsage } from "./raiderio";
+import { compositions, specUsage, toCharacter } from "./raiderio";
 
 const m = (cls: string, spec: string, role: string) => ({ name: "x", realmSlug: "r", region: "eu", cls, spec, role });
 
@@ -36,5 +36,21 @@ describe("compositions", () => {
   });
   it("skips groups that are not five players", () => {
     expect(compositions([{ roster: [m("Mage", "Fire", "dps")] }])).toEqual([]);
+  });
+});
+
+describe("toCharacter score", () => {
+  const raw = (seasons: unknown[]) => ({ name: "Zorthar", realm: "Frostmourne", region: "us", mythic_plus_scores_by_season: seasons });
+  const sc = (season: string, all: number) => ({ season, scores: { all, dps: all, healer: 0, tank: 0 }, segments: { all: { color: "#f90" } } });
+  it("takes the current season wherever it is in the list", () => {
+    expect(toCharacter(raw([sc("old", 3000), sc("cur", 4200)]), "cur")?.score.all).toBe(4200);
+  });
+  it("falls back to the latest season with a score when the current one is empty", () => {
+    const c = toCharacter(raw([sc("cur", 0), sc("old", 4200)]), "cur");
+    expect(c?.score.all).toBe(4200);
+    expect(c?.season).toBe("old");
+  });
+  it("still returns the character with a zero score when nothing is scored", () => {
+    expect(toCharacter(raw([sc("cur", 0)]), "cur")?.score.all).toBe(0);
   });
 });
