@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("WoW : icônes de spé toujours visibles", "WoW: spec icons always visible"),
+        items: [
+          b("Les icônes de spécialisation s'affichent partout (compos, tier list, classements) : plus de cases vides sur téléphone, et si une icône manque, ses initiales s'affichent avec le nom au toucher.", "Specialization icons now show everywhere (compositions, tier list, rankings): no more empty squares on a phone, and if an icon is missing its initials show up with the name on touch."),
+        ],
+      },
+      {
         title: b("Tout le site", "Whole site"),
         items: [
           b("Protection de base ajoutée sur chaque page (pas d'affichage dans un cadre externe, liens plus respectueux de ta vie privée).", "Basic protection added to every page (no display inside external frames, links that respect your privacy)."),
