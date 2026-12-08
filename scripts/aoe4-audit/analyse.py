@@ -139,4 +139,19 @@ for c in civs:
     out["civ"][c] = {"n": len(rs), "win": round(sum(r["result"] == "win" for r in rs) / len(rs), 3), "v10hi": summ([METRICS["v10"](r) for r in hi]), "feudalHi": summ([r["feudal"] for r in hi]), "v10all": summ([METRICS["v10"](r) for r in rs])}
 
 json.dump(out, open(f"{D}/reperes.json", "w"), indent=1)
+
+# 6. The site's file: winners' marks by mode and rank (src/games/aoe4/data/rank-marks.json).
+SITE_KEYS = ["v10", "v15", "income10", "bank", "vLost20", "apm", "idleMissed"]
+site = {"generatedAt": "2026-12-08", "patch": "17.1", "games": out["games"], "modes": {}}
+for m in MODES:
+    site["modes"][m] = {}
+    for b in BR:
+        W = [r for r in rows if r["mode"] == m and r["bracket"] == b and r["result"] == "win"]
+        marks = {}
+        for k in SITE_KEYS:
+            xs = [x for x in (METRICS[k](r) for r in W) if x is not None]
+            if xs:
+                marks[k] = {"n": len(xs), "p25": round(q(xs, .25)), "med": round(q(xs, .5)), "p75": round(q(xs, .75))}
+        site["modes"][m][b] = {"games": len({r["gameId"] for r in rows if r["mode"] == m and r["bracket"] == b}), "winners": marks}
+json.dump(site, open(f"{D}/rank-marks.json", "w"), separators=(",", ":"))
 print(json.dumps({"players": out["players"], "games": out["games"]}))

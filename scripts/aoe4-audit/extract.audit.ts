@@ -50,6 +50,7 @@ test("extract", { timeout: 3_600_000 }, async () => {
     const m = meta.get(gameId);
     if (!m) continue;
     const s: GameSummary = JSON.parse(gunzipSync(readFileSync(join(dir, "summaries", f))).toString());
+    if (!Array.isArray(s.players) || s.players.length < 2) continue;
     const ratingOf = new Map(m.teams.flat().map((t) => [t.player.profile_id, t.player.rating ?? t.player.mmr]));
     const stops = forcedStops(s);
     for (const me of s.players) {

@@ -19,6 +19,24 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-09",
+    title: b("AoE IV : une analyse calibrée sur 1 147 vraies parties", "AoE IV: an analysis tuned on 1,147 real games"),
+    summary: b(
+      "On a passé 1 147 parties classées du patch 17.1, de Bronze à Conquérant et du 1v1 au 4v4, dans l'analyse de 1DIFF : les conseils visent mieux et tu vois ce que font ceux qui gagnent à ton rang.",
+      "We ran 1,147 ranked games of patch 17.1, from Bronze to Conqueror and 1v1 to 4v4, through the 1DIFF analysis: the advice hits closer and you see what winners do at your rank.",
+    ),
+    groups: [
+      {
+        title: b("AoE IV : analyse de partie", "AoE IV: game analysis"),
+        items: [
+          b("Nouveau dans « Progresser » : tes chiffres face aux gagnants de ton rang et du rang au-dessus (villageois à 15:00, revenu à 10:00, réserve, villageois perdus, actions par minute), dans ton mode de jeu.", "New in \"Improve\": your numbers against the winners of your rank and the rank above (villagers by 15:00, income at 10:00, bank, villagers lost, actions per minute), in your game mode."),
+          b("Le Top 3 compare désormais aussi à l'équipe d'en face : réserve et centres-villes ne ressortent que si tu fais moins bien qu'elle, et tes choix d'unités ou tes combats seulement si tu as perdu tes échanges. Résultat : 2 fois moins de reproches dans les parties gagnées.", "The Top 3 now also compares you to the other side: bank and Town Centers only come up when you do worse than them, and unit choices or fights only when you lost your trades. Result: half as many remarks on games you won."),
+          b("Ordre du Dragon : les villageois dorés comptent enfin comme des villageois (ils étaient pris pour de l'armée).", "Order of the Dragon: gilded villagers finally count as villagers (they were taken for army)."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-08",
     title: b("Toutes tes chaînes YouTube, classées par type", "All your YouTube channels, sorted by type"),
     summary: b(

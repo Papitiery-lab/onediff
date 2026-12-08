@@ -69,6 +69,8 @@ import { KeyFigures } from "@/games/aoe4/components/game-synthesis";
 import { keyFigures } from "@/games/aoe4/analysis/synthesis";
 import { mvp } from "@/games/aoe4/analysis/mvp";
 import { topPriorities } from "@/games/aoe4/analysis/priorities";
+import { myMarks, rankRows } from "@/games/aoe4/analysis/rank-marks";
+import { RankMarksView } from "@/games/aoe4/components/rank-marks-view";
 import { TopPriorities } from "@/games/aoe4/components/top-priorities";
 import { proInsightsFor } from "@/games/aoe4/analysis/pro-insights";
 import { planCheck } from "@/games/aoe4/analysis/plan-check";
@@ -529,6 +531,11 @@ async function Analysis({
           </div>
           <ProInsights tips={proInsightsFor({ civ: player.civilization, opponents: opponentCivs, map: summary.mapName, focus: weakFocus }, lang, 4)} lang={lang} focused={weakFocus.length > 0} />
           {bench && <RankBenchmark data={bench} lang={lang} />}
+          {(() => {
+            // Against the winners of the viewer's rank and the rank above (08/12 audit).
+            const marks = bench ? rankRows(bench.kind, bench.rank, myMarks(player, summary, economy?.players.find((p) => p.profileId === id)?.income10 ?? null, facts.averageBank)) : null;
+            return bench && marks ? <RankMarksView kind={bench.kind} bracket={marks.bracket} next={marks.next} rows={marks.rows} lang={lang} /> : null;
+          })()}
           <p className="text-sm text-muted-foreground">
             {lang === "en" ? "Compare your game to a build, then to how the best players of your civilization open: " : "Compare ta partie à un build, puis à la façon dont les meilleurs joueurs de ta civilisation ouvrent : "}
             <a href="#meilleurs" className="font-medium text-brand-text hover:underline">

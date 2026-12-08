@@ -1,5 +1,5 @@
 import { tl } from "@/i18n/analysis-lang";
-import type { GameFacts } from "./aoe4";
+import { computeFacts, type GameFacts } from "./aoe4";
 import type { AgeComparison, TimingReading } from "./age-benchmark";
 import { BANK_PHASE_LABEL } from "./bank";
 import { THRESHOLDS } from "./aoe4";
@@ -10,7 +10,9 @@ import type { CostOf } from "./economy";
 import { townCenterIdle, VILLAGER_RATE } from "./missed";
 import { placeInRange, playerMarks, proBenchmarkFor } from "./pro-benchmarks";
 import { forcedStops } from "./pressure";
-import { VILLAGER_SECONDS } from "./villagers";
+import { ageupKind } from "./age-benchmark";
+import { idleBaseline } from "./rank-marks";
+import { VILLAGER_SECONDS, villagerWork } from "./villagers";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 
 /**
@@ -21,6 +23,8 @@ import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
  */
 /** Under this estimated impact (resources), a point is not worth a priority: a well-played game shows none. */
 export const MIN_IMPACT = 1000;
+/** A bank is only a priority when it is this much above the other side's (08/12 audit). */
+export const BANK_GAP = 300;
 
 export type Priority = {
   id: "bank" | "idle" | "raids" | "fights" | "feudal" | "choices" | "pros";
@@ -57,15 +61,21 @@ export function topPriorities(input: {
   const { summary, me, facts, economy, ages } = input;
   const out: Priority[] = [];
 
-  // 1. Resources left unspent (weighted by the phase of the game, bank.ts).
-  if (facts.averageBank !== null && facts.bank && facts.averageBank > THRESHOLDS.bankHigh) {
+  // The other side of the game: the marks below are held against them as well as against the site's mark
+  // (08/12 audit, 1 147 games: absolute marks alone fired as often on winners as on losers).
+  const foes = summary.players.filter((p) => Number(p.team) !== Number(me.team));
+  const foeBanks = foes.map((p) => computeFacts(p).averageBank).filter((v): v is number => v !== null);
+  const foeBank = foeBanks.length ? foeBanks.reduce((a, b) => a + b, 0) / foeBanks.length : null;
+
+  // 1. Resources left unspent (weighted by the phase of the game, bank.ts), and clearly more than the other side.
+  if (facts.averageBank !== null && facts.bank && facts.averageBank > THRESHOLDS.bankHigh && (foeBank === null || facts.averageBank > foeBank + BANK_GAP)) {
     const b = facts.bank;
     out.push({
       id: "bank",
       title: tl("Dépense ce qui dort", "Spend what's sitting idle"),
       why: tl(
-        `Surtout ${BANK_PHASE_LABEL[b.worstPhase]} : jusqu'à ${nf(b.peak.amount)} de ressources non dépensées à ${clock(b.peak.at)}. Réserve moyenne jugée par la partie : ${nf(facts.averageBank)} (la réserve compte moins en Impérial).`,
-        `Mostly ${BANK_PHASE_LABEL[b.worstPhase]}: up to ${nf(b.peak.amount)} unspent resources at ${clock(b.peak.at)}. Average bank as judged: ${nf(facts.averageBank)} (a bank counts less in Imperial Age).`,
+        `Surtout ${BANK_PHASE_LABEL[b.worstPhase]} : jusqu'à ${nf(b.peak.amount)} de ressources non dépensées à ${clock(b.peak.at)}. Réserve moyenne jugée par la partie : ${nf(facts.averageBank)} (la réserve compte moins en Impérial)${foeBank !== null ? `, contre ${nf(foeBank)} en face` : ""}.`,
+        `Mostly ${BANK_PHASE_LABEL[b.worstPhase]}: up to ${nf(b.peak.amount)} unspent resources at ${clock(b.peak.at)}. Average bank as judged: ${nf(facts.averageBank)} (a bank counts less in Imperial Age)${foeBank !== null ? `, against ${nf(foeBank)} on the other side` : ""}.`,
       ),
       fix: tl("Dès que tu dépasses 1 000 de réserve, pose un bâtiment de production en plus ou lance une amélioration.", "As soon as you pass 1,000 banked, add a production building or start an upgrade."),
       impact: Math.round(facts.averageBank),
@@ -82,28 +92,39 @@ export function topPriorities(input: {
   const rawIdle = lowCap ? null : townCenterIdle(me, summary.duration, target);
   // Villagers that did not come out because of an attack are not an idle town center (Martin, 08/12).
   const denied = forcedStops(summary).filter((f) => f.victim === Number(me.profileId)).reduce((n, f) => n + f.denied, 0);
+  // Only what goes beyond the Conqueror winners of the same mode counts (08/12 audit): they too leave a
+  // median of about 1 000 resources to this estimate (age-ups, deliberate stops), and the rule fired on
+  // 6 winners in 10 without this baseline.
+  const kind = ageupKind(summary.leaderboard, summary.players.filter((p) => Number(p.team) === Number(me.team)).length);
+  const baseline = idleBaseline(kind);
   const idle = rawIdle && {
     ...rawIdle,
     idle: Math.max(0, rawIdle.idle - denied * VILLAGER_SECONDS),
     missedResources: Math.max(0, Math.round((rawIdle.missedResources - denied * VILLAGER_SECONDS * VILLAGER_RATE) / 50) * 50),
   };
-  if (idle && idle.missedResources >= 500) {
+  // And only when the viewer's town centers really produced less than the other side's by 15:00 (standard
+  // villagers, a Jin mounted villager weighs its 35 s): fired on 21 % of winners instead of 43 %.
+  const at = Math.min(900, summary.duration);
+  const myWork = villagerWork(me, at);
+  const foeWork = foes.length ? foes.reduce((n, p) => n + villagerWork(p, at), 0) / foes.length : null;
+  const behind = foeWork === null || myWork < foeWork;
+  const idleImpact = idle && behind ? Math.max(0, idle.missedResources - baseline) : 0;
+  if (idle && idleImpact >= 500) {
     out.push({
       id: "idle",
       title: idle.townCenters > 1 ? tl("Garde tes centres-villes en production", "Keep your Town Centers producing") : tl("Garde ton centre-ville en production", "Keep your Town Center producing"),
       why: tl(
-        `Sur les ${Math.round(idle.window / 60)} premières minutes, environ ${clock(idle.idle)} sans villageois en production : ~${nf(idle.missedResources)} ressources non récoltées (estimation : 1 villageois / 20 s, 40 ressources par minute chacun, hors raids subis).`,
-        `Over the first ${Math.round(idle.window / 60)} minutes, about ${clock(idle.idle)} with no villager in production: ~${nf(idle.missedResources)} resources not gathered (estimate: 1 villager / 20 s, 40 resources a minute each, raids suffered excluded).`,
+        `Sur les ${Math.round(idle.window / 60)} premières minutes, environ ${clock(idle.idle)} sans villageois en production : ~${nf(idle.missedResources)} ressources non récoltées (estimation : 1 villageois / 20 s, 40 ressources par minute chacun, hors raids subis).${baseline ? ` Les gagnants Conquérant en laissent aussi ~${nf(baseline)} à cette estimation : seul l'écart compte.` : ""}${foeWork !== null ? ` À ${clock(at)}, ${Math.round(myWork)} villageois produits contre ${Math.round(foeWork)} en moyenne en face.` : ""}`,
+        `Over the first ${Math.round(idle.window / 60)} minutes, about ${clock(idle.idle)} with no villager in production: ~${nf(idle.missedResources)} resources not gathered (estimate: 1 villager / 20 s, 40 resources a minute each, raids suffered excluded).${baseline ? ` The winning Conqueror players leave ~${nf(baseline)} to this estimate too: only the gap counts.` : ""}${foeWork !== null ? ` At ${clock(at)}, ${Math.round(myWork)} villagers trained against ${Math.round(foeWork)} on average on the other side.` : ""}`,
       ),
       fix: tl("Mets 2 ou 3 villageois en file d'attente d'avance : tu ne perds plus de temps entre deux.", "Queue 2 or 3 villagers ahead: no more dead time between them."),
-      impact: idle.missedResources,
+      impact: idleImpact,
       metric: { label: tl("Temps à l'arrêt", "Idle time"), value: clock(idle.idle), ref: tl("repère : 0:00", "mark: 0:00"), ratio: Math.min(1, idle.idle / (idle.window * 0.3)) },
       view: "economie",
     });
   }
 
   // 3. Villagers lost, against the opponents' average.
-  const foes = summary.players.filter((p) => Number(p.team) !== Number(me.team));
   const lostMine = villagersLostBy(me);
   const lostFoes = foes.length ? foes.reduce((n, p) => n + villagersLostBy(p), 0) / foes.length : 0;
   if (lostMine >= 8 && lostMine >= 1.5 * lostFoes) {
@@ -119,10 +140,13 @@ export function topPriorities(input: {
   }
 
   // 4. Fights that cost more than they brought (value lost against value destroyed).
+  const ownTradesLost = facts.losses > facts.kills;
   if (economy) {
     const mine = economy.players.filter((p) => Number(p.team) === Number(me.team)).reduce((s, p) => s + p.lostValue, 0);
     const theirs = economy.players.filter((p) => Number(p.team) !== Number(me.team)).reduce((s, p) => s + p.lostValue, 0);
-    if (mine > 0 && theirs > 0 && theirs / mine <= THRESHOLDS.tradeBad) {
+    // Only when the viewer's own fights went wrong too (08/12 audit, 1 200 games): in team games the team's
+    // trades alone blamed players who had traded well, and fired on 1 winner in 12.
+    if (mine > 0 && theirs > 0 && theirs / mine <= THRESHOLDS.tradeBad && ownTradesLost) {
       out.push({
         id: "fights",
         title: tl("Choisis mieux tes combats", "Pick your fights better"),
@@ -179,7 +203,9 @@ export function topPriorities(input: {
       }
     }
   }
-  if (choiceCost > 0 && worstScore < 1)
+  // Unit choices are blamed only when the viewer lost more units than they killed (08/12 audit): the counter
+  // scores alone fired as often on winners as on losers (25 % against 23 %); with this check, 6 % against 19 %.
+  if (choiceCost > 0 && worstScore < 1 && ownTradesLost)
     out.push({
       id: "choices",
       title: tl("Adapte tes unités à l'armée en face", "Match your units to the enemy army"),
