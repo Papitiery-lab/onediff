@@ -85,6 +85,8 @@ export const SITEMAP_PATHS = [
   "/pokemon-champions/videos",
   "/pokemon-champions/joueur",
   "/hots",
+  "/hots/videos",
+  "/chaines-youtube",
 ];
 
 /**

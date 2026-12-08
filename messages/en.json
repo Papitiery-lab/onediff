@@ -2224,6 +2224,14 @@
       "title": "World of Warcraft videos",
       "description": "The latest WoW videos: guides, tier lists, patches and PvP, in French and English."
     },
+    "hotsVideos": {
+      "title": "Heroes of the Storm videos",
+      "description": "The latest HotS videos: drafts, hero builds, meta and community tournaments."
+    },
+    "followedChannels": {
+      "title": "Followed YouTube channels",
+      "description": "The creators whose videos 1DIFF shows, game by game, and their status."
+    },
     "pokemonVideos": {
       "title": "Pokémon Champions videos",
       "description": "The latest VGC and Pokémon Champions videos: teams, guides and tournaments, in French and English."
@@ -3333,6 +3341,39 @@
     "sources": "Matches and tournaments: PandaScore and Leaguepedia, refreshed every few minutes.",
     "seeAll": "All esports",
     "tournamentSeo": "Results, standings and teams of the tournament."
+  },
+  "VideoCategories": {
+    "categoryFilter": "Video type",
+    "category": {
+      "all": "All",
+      "competition": "Competition",
+      "replay": "Replay",
+      "analysis": "Analysis",
+      "guide": "Guide",
+      "meta": "Meta",
+      "news": "News"
+    },
+    "versionFilter": "Game version",
+    "version": { "all": "All", "retail": "Retail", "forever": "WoW Forever" },
+    "modeFilter": "Content",
+    "mode": { "all": "All", "pvp": "PvP", "pve": "PvE", "mplus": "Mythic+", "raid": "Raids" }
+  },
+  "FollowedChannels": {
+    "metaTitle": "Followed YouTube channels",
+    "title": "Followed YouTube channels",
+    "intro": "The creators whose videos 1DIFF shows, game by game. Each line says whether the channel was found and whether it still posts.",
+    "loading": "Checking the channels…",
+    "found": "Found and active",
+    "silent": "Found, empty feed",
+    "noId": "Not found",
+    "wrongName": "Wrong channel, left out",
+    "unreachable": "YouTube is not answering",
+    "lastUpload": "Last video: {date}",
+    "kept": "{kept} of {total} videos kept",
+    "summary": "{found} active channels out of {total}.",
+    "lang": "{l, select, fr {French} es {Spanish} other {English}}",
+    "seeVideos": "See the videos",
+    "note": "Videos are sorted automatically (competition, replay, analysis, guide, meta, news) from their title. Shorts and reaction videos are left out."
   },
   "GameVideos": {
     "title": "Videos",

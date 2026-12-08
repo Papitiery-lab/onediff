@@ -12,6 +12,12 @@ export interface Video {
   description?: string;
   /** Spoken language, when the channel is known. */
   lang?: "fr" | "en" | "es";
+  /** Kind of video (competition, replay, analysis, guide, meta, news), judged from the title or the channel. */
+  category?: "competition" | "replay" | "analysis" | "guide" | "meta" | "news";
+  /** The sections of a game the channel covers (WoW: pvp, mplus, raid, pve). */
+  groups?: string[];
+  /** The game version the channel is about, when a game has several (WoW: retail, forever). */
+  version?: string;
 }
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };

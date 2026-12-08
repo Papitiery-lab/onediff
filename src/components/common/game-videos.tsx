@@ -3,12 +3,17 @@ import { EmptyState } from "@/components/common/empty-state";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { VideoCard } from "@/games/aoe4/components/video-card";
 import { latest, mostViewed, type Video } from "@/games/aoe4/youtube/feed";
-import { isRole, isTopic, ROLES, rolesOf, TOPICS, topicsOf } from "@/games/lol/youtube/topics";
+import { CategoryFilter } from "@/components/common/category-filter";
+import { isCategory } from "@/core/youtube/categories";
+import { isRole, ROLES, rolesOf } from "@/games/lol/youtube/topics";
 import { compact, shortDate, type Lang } from "@/i18n/format";
 
 const LANGS = ["fr", "en"] as const;
 const GRID = "grid grid-cols-2 gap-x-2 gap-y-4 sm:gap-x-3 sm:gap-y-5 lg:grid-cols-4";
-export type VideoSearch = { langue?: string; theme?: string; role?: string };
+export type VideoSearch = { langue?: string; categorie?: string; role?: string; version?: string; contenu?: string };
+const VERSIONS = ["retail", "forever"] as const;
+// WoW sections: Retail has pvp, mplus, raid; Forever has pvp, pve. "pve" on Retail means mplus or raid.
+const MODES = { retail: ["pvp", "pve", "mplus", "raid"], forever: ["pvp", "pve"] } as const;
 
 /**
  * The body of a game's video page: language and topic filters (and the role, for games that have roles),
@@ -20,27 +25,38 @@ export async function GameVideos({
   searchParams,
   ns = "GameVideos",
   roles = false,
+  versions = false,
 }: {
   path: string;
   videos: () => Promise<Video[]>;
   searchParams: Promise<VideoSearch>;
   ns?: "GameVideos" | "LolVideos";
   roles?: boolean;
+  /** Games with several versions (WoW: Retail / Forever) get a version row and a PvP / PvE row. */
+  versions?: boolean;
 }) {
   const sp = await searchParams;
   const only = LANGS.find((l) => l === sp.langue);
-  const topic = isTopic(sp.theme) ? sp.theme : undefined;
+  const category = isCategory(sp.categorie) ? sp.categorie : undefined;
+  const version = versions ? VERSIONS.find((v) => v === sp.version) : undefined;
+  const modeList: readonly string[] = MODES[version ?? "retail"];
+  const mode = versions && modeList.includes(sp.contenu ?? "") ? sp.contenu : undefined;
   const role = roles && isRole(sp.role) ? sp.role : undefined;
-  const [t, lang] = await Promise.all([getTranslations(ns as "GameVideos"), getLocale() as Promise<Lang>]);
+  const [t, tc, lang] = await Promise.all([getTranslations(ns as "GameVideos"), getTranslations("VideoCategories"), getLocale() as Promise<Lang>]);
   const all = await load();
   const videos = all.filter(
-    (v) => (!only || v.lang === only) && (!topic || topicsOf(v.title).includes(topic)) && (!role || rolesOf(v.title).includes(role)),
+    (v) =>
+      (!only || v.lang === only) &&
+      (!category || v.category === category) &&
+      (!role || rolesOf(v.title).includes(role)) &&
+      (!version || v.version === version) &&
+      (!mode || v.groups?.includes(mode) || (mode === "pve" && !!v.groups?.some((g) => g === "mplus" || g === "raid"))),
   );
   const meta = (v: Video) =>
     [v.channel, v.published && shortDate(v.published, lang), v.views != null && t("views", { n: compact(v.views, lang) })].filter(Boolean).join(" · ");
   const newest = latest(all, 1)[0]?.published;
   const popular = newest ? mostViewed(videos, 8, Date.parse(newest)) : [];
-  const keep = { langue: only, theme: topic, role };
+  const keep = { langue: only, categorie: category, role, version, contenu: mode };
 
   return (
     <>
@@ -53,14 +69,27 @@ export async function GameVideos({
             ...LANGS.map((l) => ({ value: l, label: t("lang", { l }), href: withParams(path, keep, { langue: l }) })),
           ]}
         />
-        <FilterLinks
-          label={t("topicFilter")}
-          current={topic ?? "all"}
-          items={[
-            { value: "all", label: t("topic.all"), href: withParams(path, keep, { theme: undefined }) },
-            ...TOPICS.map((x) => ({ value: x, label: t(`topic.${x}`), href: withParams(path, keep, { theme: x }) })),
-          ]}
-        />
+        {versions && (
+          <>
+            <FilterLinks
+              label={tc("versionFilter")}
+              current={version ?? "all"}
+              items={[
+                { value: "all", label: tc("version.all"), href: withParams(path, keep, { version: undefined, contenu: undefined }) },
+                ...VERSIONS.map((v) => ({ value: v, label: tc(`version.${v}`), href: withParams(path, keep, { version: v, contenu: undefined }) })),
+              ]}
+            />
+            <FilterLinks
+              label={tc("modeFilter")}
+              current={mode ?? "all"}
+              items={[
+                { value: "all", label: tc("mode.all"), href: withParams(path, keep, { contenu: undefined }) },
+                ...modeList.map((m) => ({ value: m, label: tc(`mode.${m as "pvp"}`), href: withParams(path, keep, { contenu: m }) })),
+              ]}
+            />
+          </>
+        )}
+        <CategoryFilter path={path} keep={keep} current={category} />
         {roles && (
           <FilterLinks
             label={t("roleFilter")}

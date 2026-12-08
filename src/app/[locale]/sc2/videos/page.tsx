@@ -23,7 +23,8 @@ async function List({ searchParams }: { searchParams: Promise<WatchFilter> }) {
   const videos = all
     .filter((v) => !filter.lang || v.lang === filter.lang)
     .filter((v) => !filter.race || mentionsRace(`${v.title} ${v.description ?? ""}`, filter.race))
-    .filter((v) => !filter.tier || isTierListVideo(v));
+    .filter((v) => !filter.tier || isTierListVideo(v))
+    .filter((v) => !filter.category || v.category === filter.category);
   const meta = (v: Video) => [v.channel, v.published && shortDate(v.published, lang), v.views != null && t("views", { n: compact(v.views, lang) })].filter(Boolean).join(" · ");
   const newest = latest(all, 1)[0]?.published;
   const popular = newest ? mostViewed(videos, 8, Date.parse(newest)) : [];
