@@ -4179,6 +4179,12 @@
     "noUpcoming": "No tournament announced yet.",
     "noWinners": "No finished tournament to show.",
     "liquipediaDown": "Liquipedia isn't answering right now. Try again in a few minutes.",
+    "hpTitle": "Tier list and talents",
+    "hpText": "For the tier list and the best-performing talents, Heroes Profile is the reference: its stats come from games uploaded by players. We take you straight there.",
+    "hpHome": "Heroes Profile",
+    "hpTalents": "Best-performing talents",
+    "hpHeroes": "Hero tier list",
+    "hpOut": "Opens another site, in English.",
     "comingTitle": "The tier list is coming",
     "comingText": "A reliable meta needs match statistics from large volumes of replays. We're looking for an open source: as soon as it's here, you'll find the tier list, the best talents per hero and your player profile on this page.",
     "source": "Heroes of the Storm: heroes and talents from heroes-talents (MIT licence, November 2023 data, without the latest balance changes), maps and esports from Liquipedia."
