@@ -4,6 +4,7 @@ import { computeFacts } from "./aoe4";
 import { itemKey } from "./game";
 import type { Phase } from "./compositions";
 import { villagerTimeline } from "./villagers";
+import { isVillagerKey } from "./unit-kinds";
 
 /**
  * The 1DIFF rating: one mark out of 100 for each player of a game, from six axes
@@ -36,7 +37,7 @@ const under = (x: number, good: number, bad: number) => clamp((100 * (bad - x)) 
 /** Share of a duel won: 100 * a / (a + b), 50 when nothing happened. */
 const share = (a: number, b: number) => (a + b > 0 ? clamp((100 * a) / (a + b)) : 50);
 
-const isVillager = (icon: string) => /^(mounted_)?villager$/.test(itemKey(icon));
+const isVillager = (icon: string) => isVillagerKey(itemKey(icon));
 const villagersLost = (p: SummaryPlayer) =>
   p.buildOrder.filter((b) => b.type === "Unit" && isVillager(b.icon)).reduce((n, b) => n + b.destroyed.length, 0);
 

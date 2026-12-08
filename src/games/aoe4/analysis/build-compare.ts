@@ -130,7 +130,7 @@ function referenceAt(points: Checkpoint[], t: number): number {
 /** When each villager came out (the starting ones at 0), sorted. Deaths are not in the summary. */
 export function villagerTimes(player: SummaryPlayer): number[] {
   return player.buildOrder
-    .filter((b) => b.type === "Unit" && /\/units\/(mounted_)?villager$/.test(b.icon))
+    .filter((b) => b.type === "Unit" && /\/units\/(mounted_|gilded_)?villager$/.test(b.icon))
     .flatMap((b) => b.finished)
     .sort((a, b) => a - b);
 }

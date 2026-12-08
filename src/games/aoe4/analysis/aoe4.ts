@@ -61,7 +61,7 @@ function ageAt(player: SummaryPlayer, age: "feudalAge" | "castleAge" | "imperial
 
 function villagerTimes(player: SummaryPlayer): number[] {
   return player.buildOrder
-    .filter((b) => b.type === "Unit" && /\/units\/(mounted_)?villager$/.test(b.icon))
+    .filter((b) => b.type === "Unit" && /\/units\/(mounted_|gilded_)?villager$/.test(b.icon))
     .flatMap((b) => b.finished)
     .sort((a, b) => a - b);
 }

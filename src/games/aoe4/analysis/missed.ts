@@ -98,7 +98,7 @@ const describe = (s: HolySide) =>
 
 /** Villagers a player lost during the game (any kind, mounted ones included). */
 const villagersLostBy = (p: SummaryPlayer) =>
-  p.buildOrder.filter((it) => it.type === "Unit" && /(^|\/)(mounted_)?villager$/.test(it.icon.replace(/\.png$/, ""))).reduce((n, it) => n + it.destroyed.length, 0);
+  p.buildOrder.filter((it) => it.type === "Unit" && /(^|\/)(mounted_|gilded_)?villager$/.test(it.icon.replace(/\.png$/, ""))).reduce((n, it) => n + it.destroyed.length, 0);
 
 /** Readings on idle town center and on sacred sites and relics. */
 export function missedReadings(summary: GameSummary, profileId: number): Reading[] {

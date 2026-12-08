@@ -3,6 +3,7 @@ import { BANK_PHASE_LABEL } from "./bank";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { label, resolve } from "@/games/aoe4/data/names";
 import { computeFacts, findings, THRESHOLDS, type Finding, type GameFacts } from "./aoe4";
+import { isVillagerKey } from "./unit-kinds";
 
 /**
  * Whole-game analysis: every player (self, teammates, opponents), from 1v1 to 4v4.
@@ -60,7 +61,7 @@ export function itemLabel(key: string): string {
 
 const AGES: Record<number, string> = lz(() => ({ 2: tl("Âge féodal", "Feudal Age"), 3: tl("Âge des châteaux", "Castle Age"), 4: tl("Âge impérial", "Imperial Age") }));
 
-const isVillager = (key: string) => /^(mounted_)?villager$/.test(key);
+const isVillager = isVillagerKey;
 
 /** Units produced and lost by type, most produced first. Villagers last. */
 export function unitLines(player: SummaryPlayer): UnitLine[] {

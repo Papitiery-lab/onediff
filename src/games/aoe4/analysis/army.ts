@@ -4,7 +4,7 @@ import { itemKey } from "./game";
 /** Military units over time, from the training and death times of the aoe4world summary. */
 
 /** Units that are not army: villagers, scouts, traders, fishing and transport boats, religious units. */
-export const ECO_UNITS = /^(mounted_)?villager$|^scout$|fishing_boat|trade_ship|^trader$|transport|imperial_official|^monk|^prelate|^imam|^shaman|^scholar|^khan$/;
+export const ECO_UNITS = /^(mounted_|gilded_)?villager$|^scout$|fishing_boat|trade_ship|^trader$|transport|imperial_official|^monk|^prelate|^imam|^shaman|^scholar|^khan$/;
 
 export const isMilitary = (key: string) => !ECO_UNITS.test(key);
 

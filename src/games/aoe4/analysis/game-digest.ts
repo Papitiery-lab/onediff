@@ -32,7 +32,7 @@ export type GameDigest = {
 };
 
 export const MIN_CONFIDENCE = 50;
-const ECO = /^(mounted_)?villager$|^scout$|fishing_boat|trade_ship|^trader$|transport|^monk|^prelate|^imam|^shaman|^scholar/;
+const ECO = /^(mounted_|gilded_)?villager$|^scout$|fishing_boat|trade_ship|^trader$|transport|^monk|^prelate|^imam|^shaman|^scholar/;
 
 export function digestGame(summary: GameSummary, profileId: number, units?: DataUnit[] | null): GameDigest | null {
   setAnalysisLang("fr"); // stored and keyed texts stay French; the pages translate them

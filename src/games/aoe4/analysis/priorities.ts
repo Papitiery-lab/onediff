@@ -40,7 +40,7 @@ export type Priority = {
 const nf = (n: number) => new Intl.NumberFormat(tl("fr-FR", "en-US")).format(Math.round(n));
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
 const villagersLostBy = (p: SummaryPlayer) =>
-  p.buildOrder.filter((it) => it.type === "Unit" && /(^|\/)(mounted_)?villager$/.test(it.icon.replace(/\.png$/, ""))).reduce((n, it) => n + it.destroyed.length, 0);
+  p.buildOrder.filter((it) => it.type === "Unit" && /(^|\/)(mounted_|gilded_)?villager$/.test(it.icon.replace(/\.png$/, ""))).reduce((n, it) => n + it.destroyed.length, 0);
 
 export function topPriorities(input: {
   summary: GameSummary;

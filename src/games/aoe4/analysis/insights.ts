@@ -124,7 +124,7 @@ export function playerTitles(summary: GameSummary): Map<number, Title[]> {
       f: computeFacts(p),
       team: Number(p.team),
       gathered: p.totalResourcesGathered?.total ?? 0,
-      villagersLost: list.filter((t) => t.type === "Unit" && /^(mounted_)?villager$/.test(t.key)).reduce((n, t) => n + t.lost, 0),
+      villagersLost: list.filter((t) => t.type === "Unit" && /^(mounted_|gilded_)?villager$/.test(t.key)).reduce((n, t) => n + t.lost, 0),
       buildingsLost: list.filter((t) => t.type === "Building").reduce((n, t) => n + t.lost, 0),
     };
   });

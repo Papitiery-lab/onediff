@@ -28,7 +28,7 @@ export type Side = { team: number; players: PlayerComposition[]; enemy: UnitCoun
 export type Phase = { age: 2 | 3 | 4; label: string; from: number; to: number; sides: Side[] };
 
 const PHASE_LABEL = lz(() => ({ 2: tl("Âge féodal", "Feudal Age"), 3: tl("Âge des châteaux", "Castle Age"), 4: tl("Âge impérial", "Imperial Age") }) as const);
-const NOT_ARMY = /^(mounted_)?villager$|^scout$|^trade_cart$/;
+const NOT_ARMY = /^(mounted_|gilded_)?villager$|^scout$|^trade_cart$/;
 
 function produced(player: SummaryPlayer, from: number, to: number): UnitCount[] {
   const byKey = new Map<string, UnitCount>();
