@@ -27,6 +27,13 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Pages plus rapides dès la première visite", "Faster pages from the very first visit"),
+        items: [
+          b("Ces pages se rechargent en arrière-plan toutes les dix minutes : plus d'attente de plusieurs secondes après une mise à jour du site.", "These pages refresh in the background every ten minutes: no more waiting several seconds after a site update."),
+          b("La tier list LoL pro recharge moins de données à la fois, donc elle se met à jour plus vite.", "The pro LoL tier list reloads less data at a time, so it updates faster."),
+        ],
+      },
+      {
         title: b("Pokémon Champions : le combat d'équipe en vitrine", "Pokémon Champions: team battle up front"),
         items: [
           b("Le combat d'équipe contre équipe a son grand bloc en tête de l'accueil, avec un aperçu des deux équipes face à face.", "The team-versus-team battle now has a big block at the top of the home page, with a preview of the two teams facing each other."),
