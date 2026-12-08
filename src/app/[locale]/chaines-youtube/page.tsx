@@ -15,18 +15,26 @@ const TONE: Record<ChannelState, string> = {
   silent: "border-warning/50 bg-warning/10 text-foreground",
   "no-id": "border-border text-muted-foreground",
   "wrong-name": "border-border text-muted-foreground",
-  unreachable: "border-border text-muted-foreground",
 };
-const LABEL: Record<ChannelState, "found" | "silent" | "noId" | "wrongName" | "unreachable"> = {
+const LABEL: Record<ChannelState, "found" | "silent" | "noId" | "wrongName"> = {
   ok: "found",
   silent: "silent",
   "no-id": "noId",
   "wrong-name": "wrongName",
-  unreachable: "unreachable",
 };
 
 async function Row({ channel }: { channel: CreatorChannel }) {
-  const [t, lang, st] = await Promise.all([getTranslations("FollowedChannels"), getLocale() as Promise<Lang>, inspectChannel(channel)]);
+  const [t, lang] = await Promise.all([getTranslations("FollowedChannels"), getLocale() as Promise<Lang>]);
+  // A failure here is YouTube being busy (not cached, so a refresh asks again), not a missing channel.
+  const st = await inspectChannel(channel).catch(() => null);
+  if (!st) {
+    return (
+      <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg border border-border px-3 py-2 text-sm">
+        <span className="font-semibold">{channel.name}</span>
+        <span className="rounded-md border border-border px-2 py-0.5 text-xs text-muted-foreground">{t("unreachable")}</span>
+      </li>
+    );
+  }
   return (
     <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg border border-border px-3 py-2 text-sm">
       <span className="min-w-0">

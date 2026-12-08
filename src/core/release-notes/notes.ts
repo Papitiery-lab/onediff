@@ -31,6 +31,7 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("Nouveau filtre « Type de vidéo » : compétition, replay, analyse, guide, méta, actualité. Les shorts et les réactions sont écartés.", "New \"Video type\" filter: competition, replay, analysis, guide, meta, news. Shorts and reaction videos are left out."),
           b("Une page « Chaînes YouTube suivies » montre, jeu par jeu, quelles chaînes sont retrouvées et actives.", "A \"Followed YouTube channels\" page shows, game by game, which channels were found and are active."),
+          b("La page des chaînes distingue maintenant « pas retrouvée » de « YouTube ne répond pas », et demande les chaînes une par une pour ne plus saturer YouTube.", "The channels page now tells \"not found\" apart from \"YouTube is not answering\", and asks for channels a few at a time so YouTube is no longer flooded."),
         ],
       },
       {
