@@ -17,7 +17,7 @@ export default async function Videos({ searchParams }: PageProps<"/[locale]/poke
         <PageSources>{t("source", { channels: POKEMON_CHANNELS.map((c) => c.name).join(", ") })}</PageSources>
       </header>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
-        <GameVideos path="/pokemon-champions/videos" videos={pokemonVideos} searchParams={searchParams as Promise<VideoSearch>} />
+        <GameVideos path="/pokemon-champions/videos" videos={pokemonVideos} searchParams={searchParams as Promise<VideoSearch>} formats />
       </Suspense>
     </div>
   );

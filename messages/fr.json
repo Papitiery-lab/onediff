@@ -3365,6 +3365,8 @@
     },
     "versionFilter": "Version du jeu",
     "version": { "all": "Toutes", "retail": "Retail", "forever": "WoW Forever" },
+    "formatFilter": "Format",
+    "format": { "all": "Tous", "duo": "Champions Duo", "solo": "Champions Solo", "vgc": "VGC" },
     "modeFilter": "Contenu",
     "mode": { "all": "Tout", "pvp": "PvP", "pve": "PvE", "mplus": "Mythique+", "raid": "Raids" }
   },

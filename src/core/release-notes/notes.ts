@@ -46,6 +46,8 @@ export const NOTES: ReleaseNote[] = [
         title: b("Par jeu", "By game"),
         items: [
           b("AoE IV, StarCraft II, LoL : les créateurs de ta liste (en français et en anglais) s'ajoutent aux chaînes déjà suivies.", "AoE IV, StarCraft II, LoL: the creators on your list (French and English) join the channels already followed."),
+          b("TFT : Frodan, Mortdog, Dishsoap, Soju, TFT Academy et les créateurs français de ta liste rejoignent la page Vidéos.", "TFT: Frodan, Mortdog, Dishsoap, Soju, TFT Academy and the French creators on your list join the Videos page."),
+          b("Pokémon Champions : toutes tes chaînes VGC et Champions, avec un filtre de format Duo / Solo / VGC (le Duo en premier, le VGC jamais confondu avec Champions).", "Pokémon Champions: all your VGC and Champions channels, with a Duo / Solo / VGC format filter (Duo first, VGC never mixed up with Champions)."),
           b("Heroes of the Storm : une page Vidéos avec Khaldor, HeroesHearth, FanHOTS et les autres.", "Heroes of the Storm: a Videos page with Khaldor, HeroesHearth, FanHOTS and the others."),
           b("WoW : Retail et WoW Forever restent séparés, avec un filtre PvP, PvE, Mythique+ et Raids.", "WoW: Retail and WoW Forever stay separate, with a PvP, PvE, Mythic+ and Raids filter."),
         ],
