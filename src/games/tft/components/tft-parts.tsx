@@ -47,7 +47,7 @@ export function IconGrid({ items, href }: { items: { id: string; name: string; i
     <>
       <img src={c.icon} alt="" width={64} height={64} loading="lazy" className="size-16 rounded-lg" />
       <span className="w-full text-sm leading-tight font-medium">{c.name}</span>
-      {c.sub && c.sub.length > 0 && <span className="w-full text-[11px] leading-tight text-muted-foreground">{c.sub.join(" · ")}</span>}
+      {c.sub && c.sub.length > 0 && <span className="w-full text-xs leading-tight text-muted-foreground">{c.sub.join(" · ")}</span>}
     </>
   );
   const box = "flex flex-col items-center gap-1.5 rounded-xl border border-transparent p-2 text-center";

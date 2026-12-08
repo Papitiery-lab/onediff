@@ -125,11 +125,11 @@ export function SeasonPanel({ player }: { player: Player }) {
         </div>
         {seasons.length > 0 && (
           <div className="space-y-2 rounded-xl border border-border bg-card p-3">
-            <p className="font-pixel text-[11px] uppercase text-muted-foreground">{t("pastSeasons")}</p>
+            <p className="font-pixel text-xs uppercase text-muted-foreground">{t("pastSeasons")}</p>
             <ul className="divide-y divide-border">
               {seasons.map(([n, s]) => (
                 <li key={n} className="grid grid-cols-[4.5rem_1fr_1fr] items-center gap-2 py-1.5 text-xs">
-                  <span className="font-pixel text-[10px] uppercase text-muted-foreground">{t("seasonN", { n })}</span>
+                  <span className="font-pixel text-xs uppercase text-muted-foreground">{t("seasonN", { n })}</span>
                   {LADDERS.map((l) => {
                     const x = s[l.key];
                     return (
@@ -137,7 +137,7 @@ export function SeasonPanel({ player }: { player: Player }) {
                         <RankBadge level={x?.rank_level ?? "unranked"} size={22} label={false} />
                         <span className="min-w-0 leading-tight">
                           <span className="block truncate">{x ? (rankLevelLabel(x.rank_level, lang) ?? "–") : "–"}</span>
-                          {x && <span className="block font-mono text-[11px] text-muted-foreground tabular-nums">{x.rating ?? "–"}</span>}
+                          {x && <span className="block font-mono text-xs text-muted-foreground tabular-nums">{x.rating ?? "–"}</span>}
                         </span>
                       </span>
                     );

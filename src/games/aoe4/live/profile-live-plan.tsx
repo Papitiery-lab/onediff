@@ -38,7 +38,7 @@ export function ProfileLivePlan({ id, lang }: { id: number; lang: "fr" | "en" })
   return (
     <section className="space-y-3 rounded-2xl border border-info/40 bg-info/5 p-4 sm:p-5">
       <header className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span className="inline-flex items-center gap-1.5 rounded bg-danger px-2 py-0.5 text-[11px] font-semibold uppercase text-white">
+        <span className="inline-flex items-center gap-1.5 rounded bg-danger px-2 py-0.5 text-xs font-semibold uppercase text-white">
           <span className="size-2 animate-pulse rounded-full bg-white" aria-hidden />
           {t.live}
         </span>

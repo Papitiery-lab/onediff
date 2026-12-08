@@ -1,0 +1,50 @@
+import { Link } from "@/i18n/navigation";
+import { Target } from "lucide-react";
+import type { Priority } from "@/games/aoe4/analysis/priorities";
+
+/** The Top 3 of a game, right under the verdict: what to work on, by estimated impact. */
+export function TopPriorities({ top, strength, href, lang, title, sub, more, none }: { top: Priority[]; strength: string | null; href: (v: string) => string; lang: "fr" | "en"; title: string; sub: string; more: string; none: string }) {
+  return (
+    <section data-reveal aria-labelledby="top3" className="shadow-stack rounded-2xl border border-brand bg-card p-4 sm:p-5">
+      <h2 id="top3" className="flex items-center gap-2 text-xl font-bold">
+        <Target className="size-5 text-brand-text" aria-hidden /> {title}
+      </h2>
+      <p className="mt-1 text-sm text-muted-foreground">{sub}</p>
+      {top.length === 0 ? (
+        <p className="mt-4 text-sm font-medium text-teal">{none}</p>
+      ) : (
+        <ol className="mt-3 divide-y divide-border">
+          {top.map((p, i) => (
+            <li key={p.id} className="grid grid-cols-[2.25rem_1fr] gap-3 py-4 sm:grid-cols-[2.5rem_1fr_13rem] sm:items-center">
+              <span className="grid size-9 place-items-center rounded-lg bg-brand text-lg font-extrabold text-[#2B160C] sm:size-10">{i + 1}</span>
+              <div className="min-w-0">
+                <h3 className="font-semibold leading-snug">{p.title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{p.why}</p>
+                <p className="mt-2 text-sm font-medium text-teal">{p.fix}</p>
+                <Link href={`${href(p.view)}#bloc-${p.view === "builds" ? "builds" : p.view}`} className="mt-1 inline-block text-xs font-medium text-brand-text underline-offset-4 hover:underline">
+                  {more}
+                </Link>
+              </div>
+              <div className="col-start-2 sm:col-start-3">
+                <div className="flex items-baseline justify-between gap-2 text-xs text-muted-foreground">
+                  <span>{p.metric.label}</span>
+                  <span className="font-semibold tabular-nums text-foreground">{p.metric.value}</span>
+                </div>
+                <div className="my-1.5 h-2 overflow-hidden rounded-full bg-muted" role="presentation">
+                  <div className="h-full rounded-full bg-pink" style={{ width: `${Math.max(6, Math.round(p.metric.ratio * 100))}%` }} />
+                </div>
+                <p className="text-xs text-muted-foreground">{p.metric.ref}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+      {strength && (
+        <p className="border-t border-border pt-3 text-sm">
+          <span className="font-semibold text-teal">{lang === "en" ? "Your strength: " : "Ton point fort : "}</span>
+          {strength}
+        </p>
+      )}
+    </section>
+  );
+}

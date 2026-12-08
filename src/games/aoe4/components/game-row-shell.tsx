@@ -148,7 +148,7 @@ function Preview({ data, viewer, href }: { data: GamePreview; viewer: number; hr
                         <span className="max-w-[7.5rem] truncate sm:max-w-none">{r.name}</span>
                       )}
                     </span>
-                    <LadderLine ladder={data.ladders?.[r.profileId]} solo={t("ladderSolo")} team={t("ladderTeam")} className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 pl-3 text-[11px] font-normal" />
+                    <LadderLine ladder={data.ladders?.[r.profileId]} solo={t("ladderSolo")} team={t("ladderTeam")} className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 pl-3 text-xs font-normal" />
                   </td>
                   {cols.map((c) => {
                     const v = c.k === "kills" ? null : r[c.k];

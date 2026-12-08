@@ -24,7 +24,7 @@ const center = (row: number, col: number) => ({ left: `${(col + 0.5 + (row & 1 ?
 type Teams = Record<Side, PlacedUnit[]>;
 
 function Label({ name }: { name: string }) {
-  return <span className="block w-full truncate text-center text-[10px] leading-tight opacity-70">{name}</span>;
+  return <span className="block w-full truncate text-center text-xs leading-tight opacity-70">{name}</span>;
 }
 
 function Palette({ champions, traits, target, counts, onTarget, onAdd }: { champions: BuilderChampion[]; traits: BuilderTrait[]; target: Side; counts: Record<Side, number>; onTarget: (s: Side) => void; onAdd: (id: string) => void }) {
@@ -60,7 +60,7 @@ function Palette({ champions, traits, target, counts, onTarget, onAdd }: { champ
           <li key={x.id} className="shrink-0">
             <button type="button" aria-pressed={trait === x.name} onClick={() => setTrait(trait === x.name ? null : x.name)} title={x.name} className={cn("flex w-14 flex-col items-center gap-0.5 rounded-md border p-1", trait === x.name ? "border-info/60 bg-info/15" : "border-transparent hover:border-border")}>
               {x.icon && <img src={x.icon} alt="" width={20} height={20} className="size-5" />}
-              <span className="block w-full truncate text-center text-[9px] leading-tight opacity-70">{x.name}</span>
+              <span className="block w-full truncate text-center text-xs leading-tight opacity-70">{x.name}</span>
             </button>
           </li>
         ))}
@@ -364,7 +364,7 @@ export function Simulator({
                       </span>
                     )}
                   </span>
-                  <span className="mt-1 block w-full truncate text-center text-[8px] leading-none text-foreground opacity-70 sm:text-[10px]">{ch.name}</span>
+                  <span className="mt-1 block w-full truncate text-center text-xs leading-none text-foreground opacity-70 sm:text-xs">{ch.name}</span>
                   {running && (
                     <span className="mt-0.5 block h-1 w-[78%] overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} aria-label={ch.name}>
                       <span className="relative block h-full w-full">

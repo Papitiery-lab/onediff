@@ -570,3 +570,9 @@ main h1.text-center:not(.no-bar)::after {
     opacity: 0;
   }
 }
+
+/* Zones tactiles : agrandit la zone cliquable d'un lien serré à ~44 px sur écran tactile, sans bouger la mise en page. */
+@media (pointer: coarse) {
+  .hit { position: relative; }
+  .hit::after { content: ""; position: absolute; inset: -0.8rem -0.25rem; }
+}

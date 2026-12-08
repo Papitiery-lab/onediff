@@ -91,14 +91,14 @@ export async function ScoreboardView({ rows, statuses, viewer, ladders }: { rows
                           {/* eslint-disable-next-line @next/next/no-img-element -- tiny static flag */}
                           <img src={flagSrc(r.civ)} alt={civLabel(r.civ, lang)} title={civLabel(r.civ, lang)} width={30} height={16} loading="lazy" className="h-4 w-auto shrink-0 rounded-[2px]" />
                           {r.profileId > 0 ? (
-                            <Link href={`/aoe4/joueurs/${r.profileId}`} className="min-w-0 truncate hover:text-info-text hover:underline focus-visible:underline">
+                            <Link href={`/aoe4/joueurs/${r.profileId}`} className="-my-2 min-w-0 truncate py-2 hover:text-info-text hover:underline focus-visible:underline">
                               {r.name}
                             </Link>
                           ) : (
                             <span className="min-w-0 truncate">{r.name}</span>
                           )}
                         </p>
-                        <LadderLine ladder={ladders?.get(r.profileId)} solo={tg("ladderSolo")} team={tg("ladderTeam")} className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px]" />
+                        <LadderLine ladder={ladders?.get(r.profileId)} solo={tg("ladderSolo")} team={tg("ladderTeam")} className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs" />
                         {s && s.length > 0 && (
                           <ul aria-label={ts("listLabel", { name: r.name })} className="-ml-1.5 mt-1 flex flex-wrap items-center">
                             {s.map((x) => (
@@ -121,7 +121,7 @@ export async function ScoreboardView({ rows, statuses, viewer, ladders }: { rows
                             />
                           ))}
                         </div>
-                        <p className="mt-1 text-[11px] text-muted-foreground tabular-nums">
+                        <p className="mt-1 text-xs text-muted-foreground tabular-nums">
                           {SCORE_PARTS.map((p) => n(r.scores[p])).join(" · ")}
                         </p>
                       </td>

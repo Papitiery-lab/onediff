@@ -21,7 +21,7 @@ function CompactSlot({ item }: { item: ArmoryItem }) {
         <span className="line-clamp-2 text-xs leading-tight font-medium break-words" style={{ color }}>
           {item.name}
         </span>
-        <span className="block truncate text-[11px] text-muted-foreground">{[item.level, item.enchant && "✦", item.gems > 0 && "◆"].filter(Boolean).join(" ")}</span>
+        <span className="block truncate text-xs text-muted-foreground">{[item.level, item.enchant && "✦", item.gems > 0 && "◆"].filter(Boolean).join(" ")}</span>
       </span>
     </Link>
   );

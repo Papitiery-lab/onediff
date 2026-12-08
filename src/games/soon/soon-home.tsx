@@ -93,7 +93,7 @@ export async function SoonHome({ id }: { id: SoonGame["id"] }) {
                   <span aria-hidden className={cn("mb-3 grid size-10 place-items-center rounded-lg", INK)} style={{ ...ink(game), background: `${game.glow}26` }}>
                     <Icon className="size-5" />
                   </span>
-                  <span className="absolute top-4 right-4 rounded-full border border-border px-2 py-0.5 text-[10px] font-bold text-muted-foreground">
+                  <span className="absolute top-4 right-4 rounded-full border border-border px-2 py-0.5 text-xs font-bold text-muted-foreground">
                     {t("soon")}
                   </span>
                   <h3 className="font-semibold">{t(`sections.${sec}.title`)}</h3>

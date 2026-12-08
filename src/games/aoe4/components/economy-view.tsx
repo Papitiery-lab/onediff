@@ -24,7 +24,7 @@ function HolyTable({ report, solo }: { report: EconomyReport; solo: boolean }) {
     <div className="overflow-x-auto border border-border bg-card">
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b border-border text-left font-pixel text-[11px] uppercase text-muted-foreground">
+          <tr className="border-b border-border text-left font-pixel text-xs uppercase text-muted-foreground">
             <th className="px-3 py-2 font-normal">{tx("sacredSitesAndRelics")}</th>
             <th className="px-3 py-2 text-right font-normal">{tx("sitesCaptured")}</th>
             <th className="px-3 py-2 text-right font-normal">{tx("relicsDeposited")}</th>
@@ -73,7 +73,7 @@ export function EconomyView({ report, viewer, myTeam, ages, solo }: { report: Ec
       <div className="overflow-x-auto border border-border bg-card">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-border text-left font-pixel text-[11px] uppercase text-muted-foreground">
+            <tr className="border-b border-border text-left font-pixel text-xs uppercase text-muted-foreground">
               <th className="px-3 py-2 font-normal">{tx("player")}</th>
               {RESOURCES.map((r) => (
                 <th key={r} className="px-3 py-2 text-right font-normal">

@@ -138,7 +138,7 @@ async function Content() {
                       <span className="truncate">{x.winner}</span>
                     </span>
                     <span className="block truncate text-xs text-muted-foreground">{x.name}</span>
-                    <span className="block truncate text-[11px] tabular-nums text-muted-foreground">
+                    <span className="block truncate text-xs tabular-nums text-muted-foreground">
                       {x.runnerUp && x.finalScore ? `${t("beats", { team: x.runnerUp })} · ${x.finalScore.join("–")} · ` : ""}
                       {dateRange(x.start, x.end, lang)}
                     </span>

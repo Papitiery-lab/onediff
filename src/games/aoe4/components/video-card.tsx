@@ -52,7 +52,7 @@ export function VideoCard({
           </span>
         </span>
         {badge && (
-          <span className="absolute top-2 left-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-white uppercase">{badge}</span>
+          <span className="absolute top-2 left-2 rounded-md bg-black/70 px-1.5 py-0.5 text-xs font-bold text-white uppercase">{badge}</span>
         )}
       </span>
       <span className="line-clamp-2 px-1 text-sm leading-snug font-semibold group-hover:text-brand-text">{video.title}</span>

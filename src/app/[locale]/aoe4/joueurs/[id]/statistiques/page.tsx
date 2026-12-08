@@ -96,14 +96,14 @@ async function StrategiesBlock({ read, games }: { read: Read; games: AccountGame
           <StatBlock title={t("strategies")} hint={t("strategiesHint", { count: strategySamples.length })}>
             <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
               <div className="flex flex-col gap-3">
-                <p className="font-pixel text-[11px] uppercase text-success">{t("myWinning")}</p>
+                <p className="font-pixel text-xs uppercase text-success">{t("myWinning")}</p>
                 {myOpenings.good.length === 0 && <p className="text-[13px] text-muted-foreground">{t("notEnough")}</p>}
                 {myOpenings.good.map((o) => (
                   <WinRow key={o.key} name={digestLabel(o.key, lang)} rate={o.winRate} games={o.games} wins={o.wins} />
                 ))}
               </div>
               <div className="flex flex-col gap-3">
-                <p className="font-pixel text-[11px] uppercase text-danger">{t("theirWinning")}</p>
+                <p className="font-pixel text-xs uppercase text-danger">{t("theirWinning")}</p>
                 {theirs.bad.length === 0 && <p className="text-[13px] text-muted-foreground">{t("notEnough")}</p>}
                 {theirs.bad.map((o) => (
                   <WinRow key={o.key} name={digestLabel(o.key, lang)} rate={o.winRate} games={o.games} wins={o.wins} />
@@ -348,14 +348,14 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
         <StatBlock title={t("civsTitle")} hint={t("civsHint")}>
           <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
             <div className="flex flex-col gap-3">
-              <p className="font-pixel text-[11px] uppercase text-success">{t("myCivs")}</p>
+              <p className="font-pixel text-xs uppercase text-success">{t("myCivs")}</p>
               {civs.map((c) => (
                 <WinRow
                   key={c.key}
                   name={
                     <span className="flex items-center gap-2">
                       <CivName civ={c.key} lang={lang} />
-                      <span className="font-mono text-[11px] font-normal text-muted-foreground tabular-nums">{Math.round((100 * c.games) / civTotal)} %</span>
+                      <span className="font-mono text-xs font-normal text-muted-foreground tabular-nums">{Math.round((100 * c.games) / civTotal)} %</span>
                     </span>
                   }
                   rate={c.winRate}
@@ -365,7 +365,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
               ))}
             </div>
             <div className="flex flex-col gap-3">
-              <p className="font-pixel text-[11px] uppercase text-danger">{t("enemyCivs")}</p>
+              <p className="font-pixel text-xs uppercase text-danger">{t("enemyCivs")}</p>
               {enemyCivs.length === 0 && <p className="text-[13px] text-muted-foreground">{t("notEnough")}</p>}
               {enemyCivs.map((c) => (
                 <WinRow key={c.key} name={<CivName civ={c.key} lang={lang} />} rate={c.winRate} games={c.games} wins={c.wins} />
@@ -382,7 +382,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
               <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
                 {(["good", "bad"] as const).map((side) => (
                   <div key={side} className="flex flex-col gap-3">
-                    <p className={`font-pixel text-[11px] uppercase ${side === "good" ? "text-success" : "text-danger"}`}>{t(side === "good" ? "favourable" : "unfavourable")}</p>
+                    <p className={`font-pixel text-xs uppercase ${side === "good" ? "text-success" : "text-danger"}`}>{t(side === "good" ? "favourable" : "unfavourable")}</p>
                     {m.list[side].length === 0 && <p className="text-[13px] text-muted-foreground">{t("notEnough")}</p>}
                     {m.list[side].map((x) => (
                       <WinRow key={x.key} name={matchupName(x.key)} rate={x.winRate} games={x.games} wins={x.wins} />
@@ -418,7 +418,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
                     >
                       <span className="font-pixel text-base">{f.result === "win" ? t("winShort") : f.result === "loss" ? t("lossShort") : "–"}</span>
                       {f.diff !== null && (
-                        <span className="text-[11px] font-semibold tabular-nums">
+                        <span className="text-xs font-semibold tabular-nums">
                           {f.diff > 0 ? "+" : f.diff < 0 ? "−" : ""}
                           {Math.abs(f.diff)}
                         </span>

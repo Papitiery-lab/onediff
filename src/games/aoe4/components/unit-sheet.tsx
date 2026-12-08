@@ -197,7 +197,7 @@ function Upgrades({ techs, civ, unitCivs, buildingNames }: { techs: TechInfo[]; 
                     <span className="min-w-0 flex-1">
                       <span className="flex flex-wrap items-baseline gap-x-2">
                         <span className="font-medium">{tech.fr}</span>
-                        <span className="font-pixel text-[10px] text-muted-foreground">{t("age")}{" "}{ROMAN[age]}</span>
+                        <span className="font-pixel text-xs text-muted-foreground">{t("age")}{" "}{ROMAN[age]}</span>
                       </span>
                       {(lang === "en" ? tech.description : tech.descriptionFr) && <span className="line-clamp-2 block text-xs text-muted-foreground">{lang === "en" ? tech.description : tech.descriptionFr}</span>}
                       <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">

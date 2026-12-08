@@ -26,7 +26,7 @@ export function FilterLinks({
             aria-current={active ? "page" : undefined}
             title={i.iconOnly ? i.label : undefined}
             className={cn(
-              "flex shrink-0 items-center gap-1.5 rounded-md border px-3 py-2 text-sm whitespace-nowrap transition-colors",
+              "flex min-h-11 shrink-0 items-center gap-1.5 rounded-md border px-3 py-2 text-sm whitespace-nowrap sm:min-h-0 transition-colors",
               active
                 ? "border-info/60 bg-info/15 text-foreground"
                 : "border-transparent text-muted-foreground hover:text-foreground",

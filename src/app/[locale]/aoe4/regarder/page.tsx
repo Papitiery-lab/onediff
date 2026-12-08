@@ -39,7 +39,7 @@ function Row({ g, lang, t }: { g: WatchGame; lang: Lang; t: Awaited<ReturnType<t
               {g.result === "win" ? t("win") : t("loss")}
             </span>
           )}
-          <Link href={`/aoe4/joueurs/${g.profileId}`} className="font-semibold hover:text-info-text hover:underline">{g.creator}</Link>
+          <Link href={`/aoe4/joueurs/${g.profileId}`} className="hit font-semibold hover:text-info-text hover:underline">{g.creator}</Link>
           {g.level && <RankBadge level={g.level} size={20} label={false} />}
           {g.rating != null && <span className="font-mono text-xs text-muted-foreground tabular-nums">{g.rating}</span>}
           <span className="text-xs text-muted-foreground">
@@ -56,7 +56,7 @@ function Row({ g, lang, t }: { g: WatchGame; lang: Lang; t: Awaited<ReturnType<t
               <span key={i}>
                 {i > 0 && ", "}
                 {g.opponentIds[i] > 0 ? (
-                  <Link href={`/aoe4/joueurs/${g.opponentIds[i]}`} className="hover:text-info-text hover:underline">{name}</Link>
+                  <Link href={`/aoe4/joueurs/${g.opponentIds[i]}`} className="hit hover:text-info-text hover:underline">{name}</Link>
                 ) : (
                   name
                 )}

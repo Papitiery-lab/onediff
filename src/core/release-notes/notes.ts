@@ -27,6 +27,34 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("AoE IV : ton Top 3 pour progresser", "AoE IV: your Top 3 to improve"),
+        items: [
+          b("En tête de chaque analyse de partie, jusqu'à 3 priorités classées par impact estimé (réserve non dépensée, centres-villes à l'arrêt, villageois perdus, combats, Féodal comparé à ton rang), chacune avec comment s'améliorer. Aucune si la partie est bien jouée.", "At the top of every game analysis, up to 3 priorities ranked by estimated impact (unspent resources, idle Town Centers, villagers lost, fights, Feudal against your rank), each with how to improve. None when the game was well played."),
+        ],
+      },
+      {
+        title: b("WoW : tier list Mythique+ par donjon et compos qui gagnent", "WoW: Mythic+ tier list per dungeon and winning compositions"),
+        items: [
+          b("La tier list Mythique+ se filtre par donjon : choisis le tien et vois les spés les plus jouées dans ses meilleures clés.", "The Mythic+ tier list can be filtered by dungeon: pick yours and see the most played specs in its best keys."),
+          b("Nouveau : les compos de groupe les plus jouées (tank, soigneur et trois DPS), avec les icônes de spé.", "New: the most played group compositions (tank, healer and three DPS), shown with spec icons."),
+          b("La page Mythique+ est plus légère : les explications se déplient à la demande.", "The Mythic+ page is lighter: explanations unfold on demand."),
+        ],
+      },
+      {
+        title: b("Pages plus rapides dès la première visite", "Faster pages from the very first visit"),
+        items: [
+          b("Ces pages se rechargent en arrière-plan toutes les dix minutes : plus d'attente de plusieurs secondes après une mise à jour du site.", "These pages refresh in the background every ten minutes: no more waiting several seconds after a site update."),
+          b("La tier list LoL pro recharge moins de données à la fois, donc elle se met à jour plus vite.", "The pro LoL tier list reloads less data at a time, so it updates faster."),
+        ],
+      },
+      {
+        title: b("Confort sur téléphone", "Comfort on your phone"),
+        items: [
+          b("Plus aucun texte en dessous de 12 px.", "No text smaller than 12 px anymore."),
+          b("Filtres, puces de héros et liens des classements plus grands à toucher.", "Filters, hero chips and ranking links are bigger to tap."),
+        ],
+      },
+      {
         title: b("Pokémon Champions : le combat d'équipe en vitrine", "Pokémon Champions: team battle up front"),
         items: [
           b("Le combat d'équipe contre équipe a son grand bloc en tête de l'accueil, avec un aperçu des deux équipes face à face.", "The team-versus-team battle now has a big block at the top of the home page, with a preview of the two teams facing each other."),

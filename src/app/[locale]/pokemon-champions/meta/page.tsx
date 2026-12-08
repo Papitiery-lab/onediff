@@ -49,7 +49,7 @@ async function Body() {
                     <MonSprite species={sp} size={48} />
                     <span className="min-w-36 flex-1">
                       <span className="block font-semibold">{speciesName(sp, lang)}</span>
-                      <span className="flex gap-1">{sp.types.map((x) => <TypeBadgeView key={x} type={x} lang={lang} className="px-1.5 py-0 text-[9px]" />)}</span>
+                      <span className="flex gap-1">{sp.types.map((x) => <TypeBadgeView key={x} type={x} lang={lang} className="px-1.5 py-0 text-xs" />)}</span>
                     </span>
                     <span className="hidden min-w-40 text-sm md:block">
                       {m.abilities[0] && <span className="block text-muted-foreground">{abilityName(m.abilities[0][0], lang)}</span>}

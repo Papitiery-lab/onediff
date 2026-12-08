@@ -186,7 +186,7 @@ export function TechTreeView({ tree }: { tree: TechTree }) {
               <tr key={roman} className="group/age">
                 <th scope="row" className="sticky left-0 z-20 border-b border-border bg-background pr-3 text-left align-top">
                   <span className="block pt-3 text-2xl font-semibold tabular-nums">{roman}</span>
-                  <span className="block w-14 text-[10px] leading-tight font-normal text-muted-foreground">{ageName(a + 1, lang)}</span>
+                  <span className="block w-14 text-xs leading-tight font-normal text-muted-foreground">{ageName(a + 1, lang)}</span>
                 </th>
                 {columns.map((c) => (
                   <td key={c.key} className={cn("border-b border-border px-2 py-3 align-top", a % 2 === 1 && "bg-muted/25")}>

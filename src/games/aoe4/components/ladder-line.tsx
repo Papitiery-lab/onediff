@@ -17,7 +17,7 @@ function One({ label, e }: { label: string; e: LadderEntry | null }) {
 export function LadderLine({ ladder, solo, team, className }: { ladder: PlayerLadder | undefined; solo: string; team: string; className?: string }) {
   if (!ladder || (!ladder.solo && !ladder.team)) return null;
   return (
-    <span className={className ?? "flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px]"}>
+    <span className={className ?? "flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs"}>
       <One label={solo} e={ladder.solo} />
       <One label={team} e={ladder.team} />
     </span>

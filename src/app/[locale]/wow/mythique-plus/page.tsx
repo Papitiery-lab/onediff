@@ -193,16 +193,16 @@ export default async function Page({ searchParams }: PageProps<"/[locale]/wow/my
       <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
         <Runs searchParams={searchParams} />
       </Suspense>
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">{t("howTitle")}</h2>
-        <ul className="grid gap-3 sm:grid-cols-3">
+      <details className="group rounded-xl border border-border bg-card p-4">
+        <summary className="cursor-pointer text-lg font-semibold">{t("howTitle")}</summary>
+        <ul className="mt-3 grid gap-3 sm:grid-cols-3">
           {(["how1", "how2", "how3"] as const).map((k) => (
-            <li key={k} className={`${CARD} p-4 text-sm`}>
+            <li key={k} className="rounded-lg border border-border p-3 text-sm">
               {t(k)}
             </li>
           ))}
         </ul>
-      </section>
+      </details>
       <WowSources />
     </div>
   );

@@ -58,7 +58,7 @@ export function PlayersOverview({ report, insights, viewer }: { report: GameRepo
     <div className="space-y-4">
       {report.teams.map((team, i) => (
         <div key={i} className="space-y-2">
-          <p className="font-pixel text-[11px] uppercase text-muted-foreground">
+          <p className="font-pixel text-xs uppercase text-muted-foreground">
             {i === 0 && report.me ? pick(lang, "Ton équipe", "Your team") : `${pick(lang, "Équipe", "Team")} ${i + 1}`} · {team[0]?.player.result === "win" ? pick(lang, "victoire", "victory") : pick(lang, "défaite", "defeat")}
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -75,7 +75,7 @@ export function PlayersOverview({ report, insights, viewer }: { report: GameRepo
                   {ins && (
                     <>
                       <p className="mt-2 text-sm">
-                        <span className="font-pixel text-[11px] uppercase text-muted-foreground">{tx("opening")}{" "}</span>
+                        <span className="font-pixel text-xs uppercase text-muted-foreground">{tx("opening")}{" "}</span>
                         <span className="font-medium">{ins.opening.label}</span>{" "}
                         <span className="tabular-nums text-muted-foreground" title={tx("howSureWeAreThat")}>
                           {tx("sureAt")}{" "}{ins.opening.confidence} %)
@@ -88,7 +88,7 @@ export function PlayersOverview({ report, insights, viewer }: { report: GameRepo
                             <li
                               key={t.id}
                               title={t.detail}
-                              className={`rounded-lg border px-2 py-0.5 font-pixel text-[10px] uppercase ${t.good ? "border-success/60 text-success" : "border-danger/60 text-danger"}`}
+                              className={`rounded-lg border px-2 py-0.5 font-pixel text-xs uppercase ${t.good ? "border-success/60 text-success" : "border-danger/60 text-danger"}`}
                             >
                               {t.label}
                             </li>
@@ -134,7 +134,7 @@ export function AgeRaceView({ race, teamIndex }: { race: AgeRace; teamIndex: (te
             <div className="relative h-8 border-b-2 border-border">
               {ticks.map((t) => (
                 <span key={t} className="absolute bottom-0 h-2 w-px bg-border" style={{ left: pos(t) }}>
-                  <span className="absolute top-2 -translate-x-1/2 text-[10px] text-muted-foreground">{clock(t)}</span>
+                  <span className="absolute top-2 -translate-x-1/2 text-xs text-muted-foreground">{clock(t)}</span>
                 </span>
               ))}
               {a.entries.map((e, i) => (

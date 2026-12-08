@@ -59,7 +59,7 @@ function StepsTable({ steps, pills }: { steps: BuildStepDetail[]; pills: (typeof
     <div className="overflow-x-auto">
       <table className="w-full border-collapse text-sm">
         <thead>
-          <tr className="border-b border-border text-left font-pixel text-[11px] uppercase text-muted-foreground">
+          <tr className="border-b border-border text-left font-pixel text-xs uppercase text-muted-foreground">
             <th scope="col" className="w-16 py-2 pr-3 font-normal">
               {t("time")}</th>
             {pills.map(([k, labelFr, color]) => {

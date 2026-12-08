@@ -99,7 +99,7 @@ function Games({ games, t, lang }: { games: MatchLine[]; t: Awaited<ReturnType<t
                 {g.opponent && (
                   <>
                     <span className="text-xs text-muted-foreground">{t("vs")}</span>
-                    <RaceMark race={g.opponent.race} label={g.opponent.race ? t(`races.${g.opponent.race}`) : ""} className="size-5 text-[10px]" />
+                    <RaceMark race={g.opponent.race} label={g.opponent.race ? t(`races.${g.opponent.race}`) : ""} className="size-5 text-xs" />
                     <Link href={`/sc2/joueurs/${g.opponent.id}`} className="truncate font-medium hover:text-info-text">
                       {g.opponent.pro?.nickname ?? g.opponent.name}
                     </Link>
@@ -201,7 +201,7 @@ async function Profile({ id }: { id: number }) {
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {past.slice(0, 12).map((s) => (
               <li key={`${s.season}-${s.race}`} className="flex items-center gap-2.5 rounded-lg border border-border bg-card px-3 py-2 text-sm">
-                <RaceMark race={s.race} label={s.race ? t(`races.${s.race}`) : ""} className="size-5 text-[10px]" />
+                <RaceMark race={s.race} label={s.race ? t(`races.${s.race}`) : ""} className="size-5 text-xs" />
                 <span className="text-muted-foreground">{t("seasonN", { n: s.season })}</span>
                 <span className="ml-auto font-mono tabular-nums">{num(s.rating, lang)}</span>
                 <LeagueBadge league={s.league} label={s.league ? t(`leagues.${s.league}`) : ""} className="size-7" />

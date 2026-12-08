@@ -40,7 +40,7 @@ function GameRow({ g, top }: { g: TopGame; top: Set<number> }) {
             href={`https://aoe4world.com/players/${anchor.profile_id}/games/${g.game_id}`}
             target="_blank"
             rel="noreferrer"
-            className="relative z-10 hover:text-foreground hover:underline"
+            className="hit relative z-10 hover:text-foreground hover:underline"
           >
             aoe4world
           </a>
@@ -60,7 +60,7 @@ function GameRow({ g, top }: { g: TopGame; top: Set<number> }) {
               loading="lazy"
               className="h-4 w-[24px] shrink-0 rounded-[2px] object-cover"
             />
-            <Link href={`/aoe4/joueurs/${p.profile_id}`} className="relative z-10 truncate font-medium hover:text-brand-text">
+            <Link href={`/aoe4/joueurs/${p.profile_id}`} className="relative z-10 -my-2.5 truncate py-2.5 font-medium hover:text-brand-text">
               {p.name}
             </Link>
             {p.rating ? <span className="shrink-0 text-muted-foreground tabular-nums">{p.rating}</span> : null}

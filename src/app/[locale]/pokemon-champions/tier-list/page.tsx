@@ -56,7 +56,7 @@ async function Body() {
                 <section key={tier.id} className="flex overflow-hidden rounded-xl border border-border bg-card">
                   <h2 className={cn("flex w-14 shrink-0 flex-col items-center justify-center text-3xl font-black sm:w-20", tier.color)}>
                     {tier.id}
-                    <span className="text-[10px] font-semibold">{`≥ ${tier.min} %`}</span>
+                    <span className="text-xs font-semibold">{`≥ ${tier.min} %`}</span>
                   </h2>
                   <ul className="flex flex-1 flex-wrap gap-1.5 p-2">
                     {mons.map((m) => {
@@ -66,8 +66,8 @@ async function Body() {
                         <li key={m.name}>
                           <Link href={`/pokemon-champions/pokemon/${sp.id}`} title={`${speciesName(sp, lang)} · ${pct(m.usage, lang, 1)}`} className="flex w-16 flex-col items-center rounded-lg px-1 py-1 text-center transition-colors hover:bg-muted sm:w-20">
                             <MonSprite species={sp} size={48} />
-                            <span className="w-full truncate text-[11px] leading-tight font-medium">{speciesName(sp, lang)}</span>
-                            <span className="font-mono text-[10px] text-muted-foreground tabular-nums">{pct(m.usage, lang, 0)}</span>
+                            <span className="w-full truncate text-xs leading-tight font-medium">{speciesName(sp, lang)}</span>
+                            <span className="font-mono text-xs text-muted-foreground tabular-nums">{pct(m.usage, lang, 0)}</span>
                           </Link>
                         </li>
                       );

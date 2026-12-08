@@ -76,7 +76,7 @@ export function GameRow({
       <span className="w-40 min-w-0">
         <span className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
           {mode.size && (
-            <span className={cn("shrink-0 rounded px-1.5 py-px font-mono text-[11px] font-bold", mode.ranked ? "bg-info/20 text-info-text" : "bg-muted text-foreground")}>
+            <span className={cn("shrink-0 rounded px-1.5 py-px font-mono text-xs font-bold", mode.ranked ? "bg-info/20 text-info-text" : "bg-muted text-foreground")}>
               {mode.size}
             </span>
           )}
@@ -94,14 +94,14 @@ export function GameRow({
       {enemies.length > 0 && (
         <span className="grid grid-cols-[auto_1fr] items-center gap-x-2 gap-y-1" aria-label={tm("teamsAria", { allies: [me, ...allies].filter((p): p is GamePlayer => !!p).map((p) => civLabel(p.civilization, lang)).join(", ") || "—", enemies: enemies.map((p) => civLabel(p.civilization, lang)).join(", ") })}>
           {/* Two labelled rows, my own civilization first and ringed, so the teams are never mixed up. */}
-          <span aria-hidden className="text-[10px] font-semibold text-success uppercase">{tm("myTeam")}</span>
+          <span aria-hidden className="text-xs font-semibold text-success uppercase">{tm("myTeam")}</span>
           <span className="flex items-center gap-1">
             {me && (
               <img src={flagSrc(me.civilization)} alt="" width={30} height={16} loading="lazy" className="h-4 w-auto rounded-[2px] ring-2 ring-success ring-offset-1 ring-offset-card" />
             )}
             {allies.map(flag)}
           </span>
-          <span aria-hidden className="text-[10px] font-semibold text-danger uppercase">{tm("opponents")}</span>
+          <span aria-hidden className="text-xs font-semibold text-danger uppercase">{tm("opponents")}</span>
           <span className="flex items-center gap-1">{enemies.map(flag)}</span>
         </span>
       )}
@@ -111,8 +111,8 @@ export function GameRow({
           return (
             <span key={u.key} title={`${u.count} × ${u.label}`} className="relative flex h-11 min-w-11 items-center justify-center border-2 border-border bg-muted">
               {/* Without an icon, the full official name: never cut it. */}
-              {src ? <img src={src} alt="" width={40} height={40} className="size-10" loading="lazy" /> : <span className="max-w-24 px-1 pb-2 text-center text-[10px] leading-tight">{u.label}</span>}
-              <span className="absolute right-0 bottom-0 bg-background/90 px-0.5 text-[10px] leading-none font-semibold tabular-nums">{u.count}</span>
+              {src ? <img src={src} alt="" width={40} height={40} className="size-10" loading="lazy" /> : <span className="max-w-24 px-1 pb-2 text-center text-xs leading-tight">{u.label}</span>}
+              <span className="absolute right-0 bottom-0 bg-background/90 px-0.5 text-xs leading-none font-semibold tabular-nums">{u.count}</span>
             </span>
           );
         })}

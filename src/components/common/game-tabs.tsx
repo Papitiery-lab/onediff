@@ -73,7 +73,7 @@ function TabMenu({ tab, link, left, onPick }: { tab: GameTab; link?: GameLink; l
             {l.soon ? (
               <span aria-disabled="true" className="block rounded-lg px-2.5 py-1.5 text-muted-foreground/75">
                 <span className="block text-sm font-medium">
-                  {l.label} <span className="ml-1 rounded-full bg-muted px-1.5 py-0.5 text-[11px] font-semibold">{soon}</span>
+                  {l.label} <span className="ml-1 rounded-full bg-muted px-1.5 py-0.5 text-xs font-semibold">{soon}</span>
                 </span>
               </span>
             ) : (
@@ -117,7 +117,7 @@ function BottomBar({ nav, tab }: { nav: GameNav; tab?: GameTab }) {
                 <span
                   aria-disabled="true"
                   aria-label={`${t.label} (${soon})`}
-                  className="flex flex-col items-center gap-0.5 px-0.5 pt-2 pb-1.5 text-[10px] leading-tight text-muted-foreground/55"
+                  className="flex flex-col items-center gap-0.5 px-0.5 pt-2 pb-1.5 text-xs leading-tight text-muted-foreground/55"
                 >
                   <span className="grid h-7 w-11 place-items-center rounded-full">{Icon && <Icon className="size-5" aria-hidden />}</span>
                   <span className="w-full truncate text-center max-[359px]:hidden">{t.label}</span>
@@ -128,7 +128,7 @@ function BottomBar({ nav, tab }: { nav: GameNav; tab?: GameTab }) {
                 aria-current={on ? "page" : undefined}
                 aria-label={t.label}
                 className={cn(
-                  "flex flex-col items-center gap-0.5 px-0.5 pt-2 pb-1.5 text-[10px] leading-tight",
+                  "flex flex-col items-center gap-0.5 px-0.5 pt-2 pb-1.5 text-xs leading-tight",
                   on ? "text-info-text" : "text-muted-foreground",
                 )}
               >
