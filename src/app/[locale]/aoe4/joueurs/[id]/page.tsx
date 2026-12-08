@@ -1,26 +1,20 @@
 import { playerPageMetadata } from "@/games/aoe4/seo";
-import { Link } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
 import { FollowButtons } from "@/games/aoe4/components/follow-buttons";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ProfileLivePlan } from "@/games/aoe4/live/profile-live-plan";
 import { ChevronRight, ExternalLink } from "lucide-react";
 import { Aoe4WorldError, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
-import { digestOrNull } from "@/games/aoe4/aoe4world/digest-cache";
-import type { Game, GamePlayer } from "@/games/aoe4/aoe4world/types";
-import type { GameDigest } from "@/games/aoe4/analysis/game-digest";
-import { unitIconMap } from "@/games/aoe4/data/unit-icons";
-import { GameRow } from "@/games/aoe4/components/game-row";
-import { GameLegend } from "@/games/aoe4/components/game-meta";
+import { DigestedRows, GameRows } from "@/games/aoe4/components/player-game-rows";
 import { MmrSteps } from "@/games/aoe4/components/mmr-steps";
 import { pointsFromGames } from "@/games/aoe4/aoe4world/rating-history";
-import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { isListedMode, modeLabel, modeOrder } from "@/games/aoe4/aoe4world/labels";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { CountUp } from "@/components/motion/count-up";
 import { Reveal } from "@/components/motion/reveal";
-import { SeasonPanel } from "@/games/aoe4/components/season-panel";
+import { Peak, SeasonPanel } from "@/games/aoe4/components/season-panel";
 import { PlayerTabs } from "@/games/aoe4/components/player-tabs";
 import { getLocale, getTranslations } from "next-intl/server";
 import { pct, type Lang } from "@/i18n/format";
@@ -62,25 +56,6 @@ async function OwnAccounts({ id, mine }: { id: number; mine: number[] }) {
 }
 
 type Search = { mode?: string; page?: string };
-type Recent = { g: Game; me: GamePlayer | undefined }[];
-
-function GameRows({ id, recent, digests, icons = new Map() }: { id: number; recent: Recent; digests?: (GameDigest | null)[]; icons?: Map<string, string> }) {
-  return (
-    <div className="flex flex-col gap-1.5">
-      {recent.length > 0 && <GameLegend className="mb-1" />}
-      {recent.map(({ g, me }, i) => (
-        <GameRow key={g.game_id} href={`/aoe4/joueurs/${id}/parties/${g.game_id}`} game={g} me={me} digest={digests?.[i] ?? null} icons={icons} account={id} />
-      ))}
-    </div>
-  );
-}
-
-/** Each row's units, title and opening: small digests cached for days once read. */
-async function DigestedRows({ id, recent }: { id: number; recent: Recent }) {
-  const [icons, digests] = await Promise.all([unitIconMap(), Promise.all(recent.map(({ g }) => digestOrNull(id, g.game_id)))]);
-  return <GameRows id={id} recent={recent} digests={digests} icons={icons} />;
-}
-
 /** MMR staircase of the ladder played most this season, on its latest 50 games. */
 async function MmrSection({ id, ladder, label }: { id: number; ladder: { key: "rm_team" | "rm_solo"; games: number }; label: string }) {
   const ladderGames = ladder.games > 0 ? (await getPlayerGames(id, { limit: 50, leaderboard: ladder.key }).catch(() => ({ games: [] }))).games : [];
@@ -98,14 +73,14 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
   const sp = await searchParams;
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("Aoe4Player");
-  const filter = sp.mode && /^(rm|qm)_\w+$/.test(sp.mode) ? sp.mode : undefined;
-  const page = Math.min(Math.max(Number(sp.page) || 1, 1), 50);
+  // The full history now lives on the Games tab: old links with a mode or a page go there.
+  if (sp.mode || sp.page) redirect({ href: `/aoe4/joueurs/${id}/parties?${new URLSearchParams(Object.entries(sp).filter(([, v]) => v) as [string, string][])}`, locale: lang });
 
   let player, games, mine;
   try {
     // The signed-in player's accounts are read with the profile (a cookie or one database read), so the
     // blocks that depend on them are in the first display instead of pushing the page down later.
-    [player, games, mine] = await Promise.all([getPlayer(id), getPlayerGames(id, { limit: 20, page, leaderboard: filter }), myProfiles()]);
+    [player, games, mine] = await Promise.all([getPlayer(id), getPlayerGames(id, { limit: 20 }), myProfiles()]);
   } catch (e) {
     if (e instanceof Aoe4WorldError && e.status === 404) notFound();
     throw e;
@@ -122,7 +97,6 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
     .sort((a, b) => b.games - a.games)[0];
 
   const recent = games.games.map((g) => ({ g, me: g.teams.flat().find((t) => t.player.profile_id === id)?.player }));
-  const path = `/aoe4/joueurs/${id}`;
   const wins = recent.filter((r) => r.me?.result === "win").length;
 
   return (
@@ -156,7 +130,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
 
       {mine.includes(id) && <OwnAccounts id={id} mine={mine} />}
 
-      <PlayerTabs id={id} current="parties" />
+      <PlayerTabs id={id} current="profil" />
 
       <div data-reveal>
         <SeasonPanel player={player} />
@@ -233,7 +207,9 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
                 <TableRow key={key}>
                   <TableCell>{modeLabel(key, lang)}</TableCell>
                   <TableCell className="text-right tabular-nums">{m.rating}</TableCell>
-                  <TableCell className="text-right tabular-nums text-muted-foreground">{m.max_rating}</TableCell>
+                  <TableCell className="text-right tabular-nums text-muted-foreground">
+                    <Peak m={m} align="end">{m.max_rating}</Peak>
+                  </TableCell>
                   <TableCell className="text-right tabular-nums">{m.games_count}</TableCell>
                   <TableCell className="text-right tabular-nums">{m.win_rate === undefined ? "–" : pct(m.win_rate, lang)}</TableCell>
                 </TableRow>
@@ -245,39 +221,17 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
 
       <Card data-reveal>
         <CardHeader>
-          <CardTitle>{t("history")}</CardTitle>
+          <CardTitle>{t("recentGames")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
-          <FilterLinks
-            label={t("gameMode")}
-            current={filter ?? "all"}
-            items={[
-              { value: "all", label: t("allModes"), href: path },
-              ...modes.map(([key]) => ({ value: key, label: modeLabel(key, lang), href: withParams(path, {}, { mode: key }) })),
-            ]}
-          />
           {recent.length === 0 && <p className="py-4 text-sm text-muted-foreground">{t("noGames")}</p>}
           {/* The rows show at once; units, titles and ratings fill in as the game digests arrive. */}
-          <Suspense fallback={<GameRows id={id} recent={recent} />}>
-            <DigestedRows id={id} recent={recent} />
+          <Suspense fallback={<GameRows id={id} recent={recent.slice(0, 5)} />}>
+            <DigestedRows id={id} recent={recent.slice(0, 5)} />
           </Suspense>
-          <nav aria-label={t("pages")} className="flex items-center justify-between pt-2 text-sm">
-            {page > 1 ? (
-              <Link className="text-brand-text hover:underline" href={withParams(path, { mode: filter }, { page: String(page - 1) })}>
-                {t("newer")}
-              </Link>
-            ) : (
-              <span />
-            )}
-            <span className="text-muted-foreground">{t("page", { n: page })}</span>
-            {recent.length === 20 ? (
-              <Link className="text-brand-text hover:underline" href={withParams(path, { mode: filter }, { page: String(page + 1) })}>
-                {t("older")}
-              </Link>
-            ) : (
-              <span />
-            )}
-          </nav>
+          <Link className="inline-block pt-1 text-sm text-brand-text hover:underline" href={`/aoe4/joueurs/${id}/parties`}>
+            {t("allGames")}
+          </Link>
         </CardContent>
       </Card>
     </Reveal>

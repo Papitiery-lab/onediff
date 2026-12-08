@@ -433,6 +433,7 @@
     "by": "par {author}"
   },
   "Aoe4Progress": {
+    "playerProgress": "Progression de {name}",
     "lastGames": "dernières parties",
     "line": "Ligne :",
     "latest": "· dernière :",
@@ -1205,6 +1206,11 @@
     "tabsLabel": "Sections du profil",
     "tabGames": "Parties",
     "tabStats": "Statistiques",
+    "tabProfile": "Profil",
+    "tabProgress": "Progression",
+    "peakRank": "Rang le plus haut atteint",
+    "allGames": "Toutes les parties →",
+    "recentGames": "Dernières parties",
     "tabCompare": "Comparer",
     "inMyAccounts": "Dans mes comptes",
     "inFavorites": "Dans mes favoris",

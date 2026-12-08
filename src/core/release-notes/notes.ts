@@ -19,6 +19,24 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-08",
+    title: b("Le profil d'un joueur AoE IV en quatre onglets", "An AoE IV player profile in four tabs"),
+    summary: b(
+      "Sur le profil de n'importe quel joueur, tu passes d'un coup d'oeil de Profil à Parties, Statistiques et Progression, et tu vois son meilleur rang au survol.",
+      "On any player's profile you jump between Profile, Games, Statistics and Progress, and see their best rank on hover.",
+    ),
+    groups: [
+      {
+        title: b("Age of Empires IV : profils des joueurs", "Age of Empires IV: player profiles"),
+        items: [
+          b("Quatre onglets en haut de page : Profil, Parties (tout l'historique avec ses filtres), Statistiques et Progression (badges, objectifs et évolution du joueur).", "Four tabs at the top: Profile, Games (the whole history with its filters), Statistics and Progress (the player's badges, goals and growth)."),
+          b("Le profil garde un aperçu des dernières parties et un lien vers toutes les parties.", "The profile keeps a preview of the latest games and a link to all games."),
+          b("Au survol (ou au toucher sur téléphone) d'un classement, tu vois le rang le plus haut atteint, comme sur aoe4world.", "Hover (or tap on a phone) a rating to see the highest rank reached, as on aoe4world."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-07",
     title: b("Pronostics, comptes, et six jeux qui s'étoffent", "Predictions, accounts, and six games growing"),
     summary: b(
