@@ -27,14 +27,24 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Pronostics et 1Coins", "Predictions and 1Coins"),
+        items: [
+          b("Le solde est visible sur toutes les pages, sur ordinateur comme sur téléphone, en jour comme en nuit. Un appui ouvre les pronostics.", "The balance shows on every page, on desktop and phone, in day and night mode. Tap it to open predictions."),
+          b("Il se met à jour tout seul quand tu mises, retires un pari ou récupères ta prime de la semaine.", "It updates by itself when you bet, withdraw a bet or claim your weekly bonus."),
+        ],
+      },
+      {
         title: b("AoE IV : ton Top 3 pour progresser", "AoE IV: your Top 3 to improve"),
         items: [
+          b("Le Top 3 s'enrichit : il repère aussi les unités qui perdent l'échange contre l'armée en face (avec quoi les remplacer) et, en 1v1, ton nombre de villageois à 10:00 comparé aux joueurs Conquérant.", "The Top 3 grows: it also spots units that lose the trade against the army in front (and what to swap them for) and, in 1v1, your villager count at 10:00 against Conqueror players."),
+          b("Jusqu'à 3 points forts s'affichent désormais sous les priorités : combats rentables, bons choix d'unités, villageois bien protégés, objectif de villageois atteint, réserve bien dépensée, Féodal en avance ou villageois au niveau des meilleurs.", "Up to 3 strengths now show under the priorities: profitable fights, good unit choices, well-protected villagers, villager goal reached, well-spent bank, early Feudal or villagers on par with the best."),
           b("En tête de chaque analyse de partie, jusqu'à 3 priorités classées par impact estimé (réserve non dépensée, centres-villes à l'arrêt, villageois perdus, combats, Féodal comparé à ton rang), chacune avec comment s'améliorer. Aucune si la partie est bien jouée.", "At the top of every game analysis, up to 3 priorities ranked by estimated impact (unspent resources, idle Town Centers, villagers lost, fights, Feudal against your rank), each with how to improve. None when the game was well played."),
         ],
       },
       {
         title: b("WoW : tier list Mythique+ par donjon et compos qui gagnent", "WoW: Mythic+ tier list per dungeon and winning compositions"),
         items: [
+          b("La cote Mythique+ des joueurs s'affiche toujours, même quand la saison en cours n'a pas encore de score : on montre alors la dernière saison notée.", "A player's Mythic+ rating always shows, even when the current season has no score yet: the latest scored season is shown instead."),
           b("La tier list Mythique+ se filtre par donjon : choisis le tien et vois les spés les plus jouées dans ses meilleures clés.", "The Mythic+ tier list can be filtered by dungeon: pick yours and see the most played specs in its best keys."),
           b("Nouveau : les compos de groupe les plus jouées (tank, soigneur et trois DPS), avec les icônes de spé.", "New: the most played group compositions (tank, healer and three DPS), shown with spec icons."),
           b("La page Mythique+ est plus légère : les explications se déplient à la demande.", "The Mythic+ page is lighter: explanations unfold on demand."),
@@ -52,6 +62,13 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("Plus aucun texte en dessous de 12 px.", "No text smaller than 12 px anymore."),
           b("Filtres, puces de héros et liens des classements plus grands à toucher.", "Filters, hero chips and ranking links are bigger to tap."),
+        ],
+      },
+      {
+        title: b("Mobile : plus rien ne dépasse de l'écran", "Mobile: nothing sticks out of the screen anymore"),
+        items: [
+          b("Sur téléphone, les cartes d'équipes de Pokémon Champions (constructeur et combat) tiennent dans l'écran, tout comme les cartes de rang de ton profil AoE IV et plusieurs listes d'autres jeux.", "On a phone, the Pokémon Champions team cards (builder and battle) now fit the screen, as do the rank cards on your AoE IV profile and several lists in other games."),
+          b("Chaque page de chaque jeu a été vérifiée en 360, 390 et 412 pixels, en français et en anglais.", "Every page of every game was checked at 360, 390 and 412 pixels, in French and English."),
         ],
       },
       {
@@ -103,6 +120,7 @@ export const NOTES: ReleaseNote[] = [
           b("AoE IV, StarCraft II, LoL : les créateurs de ta liste (en français et en anglais) s'ajoutent aux chaînes déjà suivies.", "AoE IV, StarCraft II, LoL: the creators on your list (French and English) join the channels already followed."),
           b("TFT : Frodan, Mortdog, Dishsoap, Soju, TFT Academy et les créateurs français de ta liste rejoignent la page Vidéos.", "TFT: Frodan, Mortdog, Dishsoap, Soju, TFT Academy and the French creators on your list join the Videos page."),
           b("Pokémon Champions : toutes tes chaînes VGC et Champions, avec un filtre de format Duo / Solo / VGC (le Duo en premier, le VGC jamais confondu avec Champions).", "Pokémon Champions: all your VGC and Champions channels, with a Duo / Solo / VGC format filter (Duo first, VGC never mixed up with Champions)."),
+          b("Heroes of the Storm : un bloc « Tier list et talents » sur l'accueil renvoie vers Heroes Profile, la référence des statistiques de héros.", "Heroes of the Storm: a \"Tier list and talents\" block on the home page links to Heroes Profile, the reference for hero stats."),
           b("Heroes of the Storm : une page Vidéos avec Khaldor, HeroesHearth, FanHOTS et les autres.", "Heroes of the Storm: a Videos page with Khaldor, HeroesHearth, FanHOTS and the others."),
           b("WoW : Retail et WoW Forever restent séparés, avec un filtre PvP, PvE, Mythique+ et Raids.", "WoW: Retail and WoW Forever stay separate, with a PvP, PvE, Mythic+ and Raids filter."),
         ],

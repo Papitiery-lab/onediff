@@ -721,6 +721,10 @@
   "GameMenu": {
     "games": "Jeux"
   },
+  "CoinBalance": {
+    "locale": "fr-FR",
+    "label": "{n} 1Coins, dont {pending} en jeu sur tes pronostics. Voir les pronostics"
+  },
   "AccountMenu": {
     "signIn": "Se connecter",
     "me": "Moi",
@@ -4179,6 +4183,12 @@
     "noUpcoming": "Aucun tournoi annoncé pour l'instant.",
     "noWinners": "Aucun tournoi terminé à afficher.",
     "liquipediaDown": "Liquipedia ne répond pas pour le moment. Réessaie dans quelques minutes.",
+    "hpTitle": "Tier list et talents",
+    "hpText": "Pour la tier list et les talents les plus gagnants, Heroes Profile est la référence : leurs statistiques viennent des parties envoyées par les joueurs. On t'y emmène directement.",
+    "hpHome": "Heroes Profile",
+    "hpTalents": "Talents les plus gagnants",
+    "hpHeroes": "Tier list des héros",
+    "hpOut": "Ouvre un autre site, en anglais.",
     "comingTitle": "La tier list arrive",
     "comingText": "Pour une méta fiable, il nous faut des statistiques de parties sur de gros volumes de replays. On cherche une source ouverte : dès qu'elle est là, tu retrouves ici la tier list, les meilleurs talents par héros et ton profil de joueur.",
     "source": "Heroes of the Storm : héros et talents de heroes-talents (licence MIT, données de novembre 2023, sans les derniers équilibrages), cartes et e-sport de Liquipedia."

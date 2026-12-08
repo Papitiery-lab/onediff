@@ -3,7 +3,7 @@ import { Target } from "lucide-react";
 import type { Priority } from "@/games/aoe4/analysis/priorities";
 
 /** The Top 3 of a game, right under the verdict: what to work on, by estimated impact. */
-export function TopPriorities({ top, strength, href, lang, title, sub, more, none }: { top: Priority[]; strength: string | null; href: (v: string) => string; lang: "fr" | "en"; title: string; sub: string; more: string; none: string }) {
+export function TopPriorities({ top, strengths, href, lang, title, sub, more, none }: { top: Priority[]; strengths: string[]; href: (v: string) => string; lang: "fr" | "en"; title: string; sub: string; more: string; none: string }) {
   return (
     <section data-reveal aria-labelledby="top3" className="shadow-stack rounded-2xl border border-brand bg-card p-4 sm:p-5">
       <h2 id="top3" className="flex items-center gap-2 text-xl font-bold">
@@ -39,11 +39,15 @@ export function TopPriorities({ top, strength, href, lang, title, sub, more, non
           ))}
         </ol>
       )}
-      {strength && (
-        <p className="border-t border-border pt-3 text-sm">
-          <span className="font-semibold text-teal">{lang === "en" ? "Your strength: " : "Ton point fort : "}</span>
-          {strength}
-        </p>
+      {strengths.length > 0 && (
+        <div className="border-t border-border pt-3 text-sm">
+          <p className="font-semibold text-teal">{strengths.length > 1 ? (lang === "en" ? "Your strengths" : "Tes points forts") : lang === "en" ? "Your strength" : "Ton point fort"}</p>
+          <ul className="mt-1 list-disc space-y-1 pl-5">
+            {strengths.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </div>
       )}
     </section>
   );
