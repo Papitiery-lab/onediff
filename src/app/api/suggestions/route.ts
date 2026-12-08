@@ -6,6 +6,7 @@ import { CIV_GUIDE, civGuide } from "@/games/aoe4/data/civ-guide";
 import { getCatalog, getTechnologies, type CatalogItem } from "@/games/aoe4/data/encyclopedia";
 import { getChampions, getItems } from "@/games/lol/data/ddragon";
 import { foldText, fuzzyRank } from "@/lib/fuzzy";
+import { HEROES, fold, heroPortrait } from "@/games/hots/model";
 import { getTft } from "@/games/tft/data/ddragon";
 import { searchPlayers as searchSc2Players } from "@/games/sc2/pulse/client";
 import { ITEMS, itemName, MOVES, moveName, SPECIES, speciesName, typeName } from "@/games/pokemon/dex";
@@ -14,7 +15,7 @@ import { ITEMS, itemName, MOVES, moveName, SPECIES, speciesName, typeName } from
 /** `value` is what a form receives when the pick fills the field (a profile id for players). */
 export type Suggestion = { label: string; href: string; detail?: string; icon?: string; group?: string; value?: string };
 
-export const SOURCES = ["aoe4", "encyclopedie", "unites", "batiments", "technologies", "joueurs-aoe4", "champions", "objets", "joueurs-sc2", "pokemon", "tft"] as const;
+export const SOURCES = ["aoe4", "encyclopedie", "unites", "batiments", "technologies", "joueurs-aoe4", "champions", "objets", "joueurs-sc2", "pokemon", "tft", "hots"] as const;
 export type Source = (typeof SOURCES)[number];
 const isSource = (s: string | null): s is Source => SOURCES.includes(s as Source);
 
@@ -88,6 +89,8 @@ async function suggest(source: Source, q: string, lang: Lang): Promise<Suggestio
       const items = fuzzyRank(q, Object.entries(ITEMS), ([, i]) => [i.name, i.fr], ([, i]) => i.name, 3).map(([id, i]) => ({ label: itemName(id, lang), href: `/pokemon-champions/objets?q=${encodeURIComponent(i.name)}`, group: "Objet", value: id }));
       return [...mons, ...moves, ...items];
     }
+    case "hots":
+      return fuzzyRank(q, HEROES, (h) => [h.name, fold(h.name)], (h) => h.name).map((h) => ({ label: h.name, href: `/hots/heros/${h.slug}`, icon: heroPortrait(h.slug), group: "Héros" }));
     case "tft": {
       const d = await getTft();
       if (!d) return [];

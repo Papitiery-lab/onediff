@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/core/site/url";
 import { CIV_GUIDE } from "@/games/aoe4/data/civ-guide";
+import { HEROES } from "@/games/hots/model";
 import { KINDS } from "@/games/aoe4/data/catalog";
 
 /**
@@ -85,6 +86,9 @@ export const SITEMAP_PATHS = [
   "/pokemon-champions/videos",
   "/pokemon-champions/joueur",
   "/hots",
+  "/hots/heros",
+  "/hots/cartes",
+  "/hots/esport",
 ];
 
 /**
@@ -94,6 +98,7 @@ export const SITEMAP_PATHS = [
 export const ENCYCLOPEDIA_PATHS = [
   ...Object.keys(KINDS).map((kind) => `/aoe4/encyclopedie/${kind}`),
   ...Object.keys(CIV_GUIDE).map((civ) => `/aoe4/encyclopedie/civilisations/${civ}`),
+  ...HEROES.map((h) => `/hots/heros/${h.slug}`),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

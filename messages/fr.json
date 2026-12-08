@@ -916,6 +916,10 @@
     "sortOldest": "Plus anciennes"
   },
   "Nav": {
+    "hotsHeroes": "Héros",
+    "hotsHeroesDesc": "Talents et capacités des 90 héros",
+    "hotsMaps": "Cartes",
+    "hotsMapsDesc": "Les 14 champs de bataille et leurs objectifs",
     "sc2WatchDesc": "Les streams en direct",
     "sc2Meta": "Races au sommet",
     "sc2MetaDesc": "Qui joue quoi en Grand Maître",
@@ -1884,6 +1888,8 @@
     "ladderTeam": "Équipe"
   },
   "HeaderSearch": {
+    "hotsLabel": "Chercher un héros",
+    "hotsPlaceholder": "Héros…",
     "aoe4Label": "Chercher un joueur, une civ, une unité, un bâtiment ou une techno",
     "aoe4Placeholder": "Joueur, civ, unité, techno…",
     "lolLabel": "Chercher un champion",
@@ -2207,6 +2213,10 @@
     "sc2": {
       "title": "StarCraft II : ladder, joueurs pro, e-sport et unités",
       "description": "Cherche ton profil StarCraft II, suis le top Grand Maître par région, les grands tournois et toutes les unités des trois races."
+    },
+    "hots": {
+      "title": "Heroes of the Storm : héros, talents, cartes et e-sport",
+      "description": "Les 90 héros avec leurs talents par niveau et leurs capacités, les 14 cartes et les tournois de Heroes of the Storm. Tier list et profil de joueur à venir."
     },
     "tft": {
       "title": "Teamfight Tactics : champions, traits, objets, augments et e-sport",
@@ -4018,5 +4028,63 @@
     "saved": "Favori ajouté",
     "added": "{name} ajouté aux favoris",
     "removed": "{name} retiré des favoris"
+  },
+  "Hots": {
+    "title": "Heroes of the Storm",
+    "searchLabel": "Chercher un héros",
+    "searchPlaceholder": "Héros…",
+    "search": "Chercher",
+    "heroesTitle": "{n} héros",
+    "seeHeroes": "Tous les héros",
+    "heroesPageTitle": "Héros",
+    "heroesHint": "Talents et capacités des héros, classés par rôle de draft.",
+    "roleFilter": "Rôle",
+    "allRoles": "Tous",
+    "noHero": "Aucun héros ne porte ce nom. Essaie un autre début de nom.",
+    "subs": {
+      "tank": "Tank",
+      "bruiser": "Bruiser",
+      "healer": "Soigneur",
+      "support": "Support",
+      "rangedAssassin": "Assassin à distance",
+      "meleeAssassin": "Assassin au corps à corps"
+    },
+    "melee": "Corps à corps",
+    "ranged": "À distance",
+    "released": "Sortie le {date}",
+    "heroSeoTitle": "{name} : talents et capacités (Heroes of the Storm)",
+    "heroSeoText": "Tous les talents par niveau et toutes les capacités de {name} dans Heroes of the Storm.",
+    "talentsTitle": "Talents",
+    "talentsHint": "Un talent par niveau (1, 4, 7, 10, 13, 16 et 20). Textes du jeu en anglais.",
+    "level": "Niveau {n}",
+    "abilitiesTitle": "Capacités",
+    "kind": {
+      "basic": "Capacité",
+      "heroic": "Héroïque",
+      "trait": "Trait",
+      "activable": "Trait activable",
+      "mount": "Monture",
+      "subunit": "Capacité liée"
+    },
+    "cooldown": "Recharge {n} s",
+    "mana": "{n} de mana",
+    "mapsTitle": "Cartes",
+    "mapsHint": "Les 14 champs de bataille du classé et ce qu'il faut viser sur chacun.",
+    "seeMaps": "Toutes les cartes",
+    "lanes": "{n, plural, one {# ligne} other {# lignes}}",
+    "tournaments": "Tournois",
+    "seeTournaments": "Tout l'e-sport",
+    "esportTitle": "E-sport Heroes of the Storm",
+    "esportHint": "Les tournois communautaires, à venir, en cours et terminés. Chaque ligne ouvre Liquipedia.",
+    "ongoing": "En cours",
+    "upcoming": "À venir",
+    "winners": "Derniers tournois",
+    "noOngoing": "Aucun tournoi en cours.",
+    "noUpcoming": "Aucun tournoi annoncé pour l'instant.",
+    "noWinners": "Aucun tournoi terminé à afficher.",
+    "liquipediaDown": "Liquipedia ne répond pas pour le moment. Réessaie dans quelques minutes.",
+    "comingTitle": "La tier list arrive",
+    "comingText": "Pour une méta fiable, il nous faut des statistiques de parties sur de gros volumes de replays. On cherche une source ouverte : dès qu'elle est là, tu retrouves ici la tier list, les meilleurs talents par héros et ton profil de joueur.",
+    "source": "Heroes of the Storm : héros et talents de heroes-talents (licence MIT, données de novembre 2023, sans les derniers équilibrages), cartes et e-sport de Liquipedia."
   }
 }

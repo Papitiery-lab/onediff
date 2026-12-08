@@ -19,6 +19,25 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-08",
+    title: b("Heroes of the Storm ouvre", "Heroes of the Storm is open"),
+    summary: b(
+      "Heroes of the Storm quitte la liste « Bientôt » : les 90 héros avec leurs talents, les cartes et les tournois sont en ligne.",
+      "Heroes of the Storm leaves the \"Coming soon\" list: all 90 heroes with their talents, the maps and the tournaments are live.",
+    ),
+    groups: [
+      {
+        title: b("Heroes of the Storm", "Heroes of the Storm"),
+        items: [
+          b("Les 90 héros, classés par rôle de draft (tank, bruiser, soigneur, support, assassin à distance ou au corps à corps), avec une recherche qui pardonne les fautes.", "All 90 heroes, grouped by draft role (tank, bruiser, healer, support, ranged or melee assassin), with a typo-friendly search."),
+          b("Chaque héros a sa page : tous les talents par niveau et toutes les capacités, lisibles aussi sur téléphone.", "Each hero has a page: every talent by level and every ability, easy to read on a phone too."),
+          b("Les 14 cartes et leur objectif en quelques mots.", "The 14 maps and their objective in a few words."),
+          b("Les tournois à venir, en cours et terminés. La tier list arrive dès qu'on a des statistiques fiables.", "Upcoming, ongoing and finished tournaments. The tier list arrives as soon as we have reliable stats."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-07",
     title: b("Pronostics, comptes, et six jeux qui s'étoffent", "Predictions, accounts, and six games growing"),
     summary: b(

@@ -33,6 +33,8 @@
   --color-game-sc2-text: var(--game-sc2-text);
   --color-game-pkm: var(--game-pkm);
   --color-game-pkm-text: var(--game-pkm-text);
+  --color-game-hots: var(--game-hots);
+  --color-game-hots-text: var(--game-hots-text);
   --color-game-tft: var(--game-tft);
   --color-game-tft-text: var(--game-tft-text);
   --color-game-wow: var(--game-wow);
@@ -128,6 +130,8 @@
   --game-sc2-text: #3a5166;
   --game-pkm: #c2447f;
   --game-pkm-text: #a8326b;
+  --game-hots: #1f7f8a;
+  --game-hots-text: #17707a;
   --game-tft: #7b52d6;
   --game-tft-text: #5b35b0;
   --game-wow: #2f63c9;
@@ -184,6 +188,7 @@
   --game-lol-text: #7fb3f5;
   --game-sc2-text: #9cc3e6;
   --game-pkm-text: #ff8cc4;
+  --game-hots-text: #5fdbe8;
   --game-tft-text: #c4a8ff;
   --game-wow-text: #8fb3ff;
   --res-food: #ff6a55;
