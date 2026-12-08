@@ -17,7 +17,7 @@ export default async function Videos({ searchParams }: PageProps<"/[locale]/wow/
         <PageSources>{t("source", { channels: WOW_CHANNELS.map((c) => c.name).join(", ") })}</PageSources>
       </header>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
-        <GameVideos path="/wow/videos" videos={wowVideos} searchParams={searchParams as Promise<VideoSearch>} />
+        <GameVideos path="/wow/videos" videos={wowVideos} searchParams={searchParams as Promise<VideoSearch>} versions />
       </Suspense>
     </div>
   );

@@ -25,6 +25,7 @@ const GAMES: Game[] = [
   { name: "StarCraft II", href: "/sc2", scene: { game: "sc2", top: "#8fb8ff", mid: "#2b3f9e" } },
   { name: "Pokémon Champions", href: "/pokemon-champions", scene: { game: "pokemon-champions", top: "#ffcb05", mid: "#3b5ba7" } },
   { name: "Teamfight Tactics", href: "/tft", preview: true, scene: { game: "tft", top: "#e8c46a", mid: "#0f4a5a" } },
+  { name: "Heroes of the Storm", href: "/hots", scene: { game: "hots", top: "#6fe3ef", mid: "#1b5f86" } },
   { name: "World of Warcraft", href: "/wow", scene: { game: "wow", top: "#7fb0ff", mid: "#1f3f8f" } },
   { name: "WoW Forever", href: "/wow/forever", preview: true, scene: { game: "wow-forever", top: "#7fe0b8", mid: "#1f6f55" } },
 ];

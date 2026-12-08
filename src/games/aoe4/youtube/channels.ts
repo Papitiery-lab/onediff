@@ -1,3 +1,5 @@
+import type { Category } from "@/core/youtube/categories";
+
 /**
  * AoE IV creators whose latest videos 1DIFF shows. Their public RSS feeds need no key.
  * Ids checked on 2026-12-05 from the channels' own pages.
@@ -8,13 +10,21 @@
  * - "aoe4": only titles naming AoE IV (channels covering the whole series).
  */
 export interface Channel {
-  id: string;
+  id?: string;
+  /** The @handle, when the channel id has not been read yet: it is looked up once from the channel page and checked against `name`. */
+  handle?: string;
   name: string;
   /** Spoken language of the videos. */
   lang: "fr" | "en" | "es";
   keep: "all" | "notOther" | "aoe4";
+  /** Category of videos whose title says nothing (an esports channel: competition). */
+  category?: Category;
 }
 
+/**
+ * Channels from Martin's watch list of 08/12 whose id was NOT read yet (cloud blocked from YouTube):
+ * they carry a guessed @handle. The page "chaînes suivies" shows which ones were found in production.
+ */
 export const CHANNELS: Channel[] = [
   { id: "UCyzgM7IMV8AXN8suRSyNhiQ", name: "Valdy", lang: "en", keep: "notOther" },
   { id: "UCo4EukJcKyZL6oXoLfsWxfA", name: "Beastyqt", lang: "en", keep: "notOther" },
@@ -22,7 +32,6 @@ export const CHANNELS: Channel[] = [
   { id: "UC0IMY7nkVsUimZDMAWWcDsg", name: "Aussie Drongo", lang: "en", keep: "notOther" },
   { id: "UCmvCrsrR153rGjyYr3tnwVQ", name: "Jeando Tutos", lang: "fr", keep: "notOther" },
   { id: "UCYk9AH19xF7dtzM9OY7obmA", name: "VortiX", lang: "es", keep: "notOther" },
-  // Added 07/12 from Martin's YouTube subscriptions.
   { id: "UCHheEmSTX_NaAHSq2uwmlMg", name: "Marinelord", lang: "fr", keep: "notOther" },
   { id: "UCBzfveDzrpCUcowXcqFhT-g", name: "Valdemar", lang: "en", keep: "notOther" },
   { id: "UC5t4uiC5T6sLI_nYMSH_6IQ", name: "Elyona", lang: "fr", keep: "notOther" },
@@ -31,6 +40,14 @@ export const CHANNELS: Channel[] = [
   { id: "UC08uPtQCLfw-BmH5BF4yXGA", name: "Corvinus", lang: "en", keep: "aoe4" },
   { id: "UCz3evO094jn96uz8aGAw53Q", name: "Jeando Gaming", lang: "fr", keep: "aoe4" },
   { id: "UCidjrp1fZd8TehYD2eYYPvg", name: "Age of Empires", lang: "en", keep: "aoe4" },
+  // 08/12: the rest of Martin's list. Handles are guesses, checked against the channel name at runtime.
+  { handle: "EGCTV", name: "EGCTV", lang: "en", keep: "notOther", category: "competition" },
+  { handle: "AgeofNoob", name: "Age of Noob", lang: "en", keep: "notOther" },
+  { handle: "FarmManOfficial", name: "Farm Man Official", lang: "en", keep: "notOther" },
+  { handle: "MisterF", name: "MisterF", lang: "fr", keep: "notOther" },
+  { handle: "Anotand", name: "Anotand", lang: "fr", keep: "notOther" },
+  { handle: "Wam01", name: "Wam01", lang: "fr", keep: "notOther" },
+  { handle: "AgeofEmpiresFR", name: "Age of Empires France", lang: "fr", keep: "aoe4" },
 ];
 
 const AOE4 = /\b(aoe ?(4|iv)|age of empires (4|iv))\b/i;

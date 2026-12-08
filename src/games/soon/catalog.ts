@@ -14,7 +14,7 @@ export type SoonSection =
 
 export type SoonGame = {
   /** Key of the "SoonGame" messages and path of its home page (/tft…). */
-  id: "cs2" | "valorant" | "sc2" | "hots";
+  id: "cs2" | "valorant" | "sc2";
   name: string;
   short: string;
   rail: string;
@@ -49,18 +49,6 @@ export const SOON_GAMES: SoonGame[] = [
     art: {
       src: "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/9167b57d3c081d04e75abe28387d87a27bb83953-3440x1020.jpg",
       position: "62% 30%",
-    },
-  },
-  {
-    id: "hots",
-    name: "Heroes of the Storm",
-    short: "HotS",
-    rail: "#1f7f8a",
-    glow: "#35d0e0",
-    sections: ["tierList", "guides", "players", "esport", "videos"],
-    art: {
-      src: "https://blz-contentstack-images.akamaized.net/v3/assets/blt9c12f249ac15c7ec/bltdaf8d0eab94a22e1/69653d79872f3dadf5c611d5/heroes_background_2600.webp",
-      position: "72% 25%",
     },
   },
 ];
