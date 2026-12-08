@@ -20,10 +20,10 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-08",
-    title: b("Le profil d'un joueur AoE IV en quatre onglets", "An AoE IV player profile in four tabs"),
+    title: b("Toutes tes chaînes YouTube, classées par type", "All your YouTube channels, sorted by type"),
     summary: b(
-      "Sur le profil de n'importe quel joueur, tu passes d'un coup d'oeil de Profil à Parties, Statistiques et Progression, et tu vois son meilleur rang au survol.",
-      "On any player's profile you jump between Profile, Games, Statistics and Progress, and see their best rank on hover.",
+      "Les vidéos de ta liste de créateurs arrivent pour AoE IV, StarCraft II, Heroes of the Storm, LoL et WoW, avec un tri par type de vidéo.",
+      "Videos from your list of creators arrive for AoE IV, StarCraft II, Heroes of the Storm, LoL and WoW, with a filter by type of video.",
     ),
     groups: [
       {
@@ -34,16 +34,6 @@ export const NOTES: ReleaseNote[] = [
           b("Au survol (ou au toucher sur téléphone) d'un classement, tu vois le rang le plus haut atteint, comme sur aoe4world.", "Hover (or tap on a phone) a rating to see the highest rank reached, as on aoe4world."),
         ],
       },
-    ],
-  },
-  {
-    date: "2026-12-08",
-    title: b("Toutes tes chaînes YouTube, classées par type", "All your YouTube channels, sorted by type"),
-    summary: b(
-      "Les vidéos de ta liste de créateurs arrivent pour AoE IV, StarCraft II, Heroes of the Storm, LoL et WoW, avec un tri par type de vidéo.",
-      "Videos from your list of creators arrive for AoE IV, StarCraft II, Heroes of the Storm, LoL and WoW, with a filter by type of video.",
-    ),
-    groups: [
       {
         title: b("Toutes les vidéos", "Every video page"),
         items: [
