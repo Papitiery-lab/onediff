@@ -3709,7 +3709,11 @@
     "pvpClimb1": "Pick a specialization and a bracket, then play them a lot: rating comes from consistency, not variety.",
     "pvpClimb2": "Take the build above as a base, then change a single talent at a time to learn what really matters.",
     "pvpClimb3": "Enchant and gem all your gear before queueing rated games: it is the simplest power gain.",
-    "pvpClimb4": "Open the sheets of the top players of your specialization and compare their talents to yours with the comparator."
+    "pvpClimb4": "Open the sheets of the top players of your specialization and compare their talents to yours with the comparator.",
+    "routesUnavailable": "Routes cannot be reached right now. They come from",
+    "routePulls": "{n} pulls",
+    "routeForces": "{n}% forces",
+    "routeOpen": "Open on Keystone.guru"
   },
   "PokemonArena": {
     "builderTeam": "My team from the builder",

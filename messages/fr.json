@@ -3709,7 +3709,11 @@
     "pvpClimb1": "Choisis une spécialisation et un format, puis joue-les beaucoup : la cote se construit sur la régularité, pas sur la variété.",
     "pvpClimb2": "Reprends le build ci-dessus comme base, puis ajuste un seul talent à la fois pour savoir ce qui change vraiment.",
     "pvpClimb3": "Enchante et gemme tout ton équipement avant de lancer des parties cotées : c'est le gain de puissance le plus simple.",
-    "pvpClimb4": "Regarde la fiche des joueurs en tête de ta spécialisation et compare leurs talents aux tiens avec le comparateur."
+    "pvpClimb4": "Regarde la fiche des joueurs en tête de ta spécialisation et compare leurs talents aux tiens avec le comparateur.",
+    "routesUnavailable": "Les routes ne sont pas joignables pour le moment. Elles viennent de",
+    "routePulls": "{n} packs",
+    "routeForces": "{n} % des forces",
+    "routeOpen": "Ouvrir sur Keystone.guru"
   },
   "PokemonArena": {
     "builderTeam": "Mon équipe du constructeur",
