@@ -20,14 +20,7 @@ export async function CharacterSearch({ forever = false }: { forever?: boolean }
       ) : (
         <Autocomplete source="wow" type="text" label={t("searchLabel")} placeholder={t("searchPlaceholder")} className="min-w-0 flex-1" inputClassName={INPUT} />
       )}
-      {forever ? (
-        <input type="hidden" name="version" value="forever" />
-      ) : (
-        <select name="version" aria-label={t("version")} defaultValue="retail" className="h-12 rounded-[14px] border border-border bg-card px-4 text-sm sm:h-[52px]">
-          <option value="retail">Retail</option>
-          <option value="forever">Forever</option>
-        </select>
-      )}
+      <input type="hidden" name="version" value={forever ? "forever" : "retail"} />
       <select name="region" aria-label={t("region")} defaultValue="eu" className="h-12 rounded-[14px] border border-border bg-card px-4 text-sm sm:h-[52px]">
         {WOW_REGIONS.map((r) => (
           <option key={r} value={r}>
