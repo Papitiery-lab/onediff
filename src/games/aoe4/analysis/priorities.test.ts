@@ -24,4 +24,10 @@ describe("topPriorities", () => {
     const { top } = topPriorities({ summary: game, me: { ...r.player, buildOrder: [] }, facts: { ...r.facts, averageBank: 0 }, economy: null, ages: [{ age: "feudal", mine: 300, average: 285, diff: 15 }], timings: [], income10: 700 });
     expect(top.find((p) => p.id === "feudal")).toBeUndefined();
   });
+  it("never blames the town centers of Jin or Order of the Dragon, who stop villagers early on purpose", () => {
+    for (const civilization of ["jin_dynasty", "order_of_the_dragon"]) {
+      const { top } = topPriorities({ summary: game, me: { ...r.player, civilization }, facts: { ...r.facts, averageBank: 0 }, economy: null, ages: [], timings: [], income10: 700 });
+      expect(top.find((p) => p.id === "idle")).toBeUndefined();
+    }
+  });
 });
