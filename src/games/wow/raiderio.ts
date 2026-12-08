@@ -52,12 +52,16 @@ function runs(v: unknown): Run[] {
 }
 
 /** Raider.io's character profile, cleaned. Exported for tests. */
-export function toCharacter(raw: Obj): Character | null {
+export function toCharacter(raw: Obj, currentSeason: string | null = null): Character | null {
   const name = str(raw.name);
   const realm = str(raw.realm);
   if (!name || !realm) return null;
   const seasons = Array.isArray(raw.mythic_plus_scores_by_season) ? (raw.mythic_plus_scores_by_season as Obj[]) : [];
-  const cur = seasons[0] ?? {};
+  const total = (x: Obj) => num((x.scores as Obj | undefined)?.all) ?? 0;
+  // The current season, wherever Raider.io lists it. When the player has no score in it yet, the latest season that has one,
+  // so a fresh season or a different list order never shows a blank where the player has a rating.
+  const named = currentSeason ? seasons.find((x) => str(x.season) === currentSeason) : undefined;
+  const cur = (named && total(named) > 0 ? named : seasons.find((x) => total(x) > 0) ?? named ?? seasons[0]) ?? {};
   const scores = (cur.scores as Obj) ?? {};
   const segAll = ((cur.segments as Obj)?.all as Obj) ?? {};
   const ranks = (raw.mythic_plus_ranks as Obj)?.overall as Obj | undefined;
@@ -94,7 +98,9 @@ export async function getCharacter(region: string, realm: string, name: string, 
   "use cache: remote";
   const base = { region, realm, name, locale };
   const fields = (seasons: string) => `gear,guild,mythic_plus_scores_by_season:${seasons},mythic_plus_ranks,mythic_plus_best_runs,mythic_plus_recent_runs,raid_progression`;
-  const slugs = (await getSeason())?.all.map((x) => x.slug).join(":") ?? "";
+  const season = await getSeason();
+  const slugs = season?.all.map((x) => x.slug).join(":") ?? "";
+  const currentSlug = season?.slug ?? null;
   try {
     const call = (seasons: string) => fetch(`${RAIDERIO}/api/v1/characters/profile?${new URLSearchParams({ ...base, fields: fields(seasons) })}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
     // All seasons of the expansion; a rejected season list falls back to the current one.
@@ -105,7 +111,7 @@ export async function getCharacter(region: string, realm: string, name: string, 
       return "missing";
     }
     if (!res.ok) throw new Error(`Raider.io ${res.status}`);
-    const c = toCharacter((await res.json()) as Obj);
+    const c = toCharacter((await res.json()) as Obj, currentSlug);
     cacheLife("minutes");
     return c ?? "missing";
   } catch (e) {
