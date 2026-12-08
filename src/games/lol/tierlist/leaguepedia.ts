@@ -72,6 +72,27 @@ export function buildProData(
   return { games, draftGames, days, tournaments, rows: proTierList(picks, bans, games, roleHint, names, draftGames) };
 }
 
+/**
+ * Which role each champion plays in pro games over a year: the biggest query, and the slowest to change.
+ * Cached for days on its own, so the 30-day list that refreshes every few hours stays at four small queries.
+ */
+async function getProHistory(): Promise<Row[]> {
+  "use cache: remote";
+  cacheLife({ stale: 86400, revalidate: 3 * 86400, expire: 14 * 86400 });
+  try {
+    return await cargo({
+      ...SPSG,
+      fields: "SP.Champion, SP.Role, COUNT(*)=N",
+      where: `SG.DateTime_UTC > "${new Date(Date.now() - 365 * 86400_000).toISOString().slice(0, 10)}"`,
+      group_by: "SP.Champion, SP.Role",
+    });
+  } catch (e) {
+    console.error(e);
+    cacheLife("minutes");
+    return [];
+  }
+}
+
 /** Pro tier list of the last PRO_DAYS days, or null when Leaguepedia can't be read. */
 export async function getProTierList(): Promise<ProData | null> {
   "use cache: remote";
@@ -94,12 +115,7 @@ export async function getProTierList(): Promise<ProData | null> {
       fields: [1, 2].flatMap((s) => [1, 2, 3, 4, 5].map((i) => `PB.Team${s}Ban${i}`)).join(", "),
       where: since,
     });
-    const history = await cargo({
-      ...SPSG,
-      fields: "SP.Champion, SP.Role, COUNT(*)=N",
-      where: `SG.DateTime_UTC > "${day(365)}"`,
-      group_by: "SP.Champion, SP.Role",
-    });
+    const history = await getProHistory();
     const data = buildProData({ games, picks, wins, bans, history });
     return data.games > 0 ? data : null;
   } catch (e) {

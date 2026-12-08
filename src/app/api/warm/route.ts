@@ -3,7 +3,7 @@
 // the cache starts empty, and without this the first visitor waited 3 to 6 s on a profile.
 // Light on aoe4world: each page reads what it reads for any visitor, and most of it is cached for
 // minutes to days, so a run costs a handful of requests at most.
-export const maxDuration = 120;
+export const maxDuration = 300;
 
 /** French pages (the default locale), then a few English ones. Martin's two accounts are the most visited profiles. */
 const PAGES = [
@@ -21,6 +21,14 @@ const PAGES = [
   "/aoe4/joueurs/22906154/statistiques",
   "/en",
   "/en/aoe4",
+  // Pages that read slow, rate-limited sources (Leaguepedia, Liquipedia, YouTube, SC2 Pulse) when cold.
+  "/lol/tier-list",
+  "/lol/tier-list?source=pro",
+  "/pronostics",
+  "/aoe4/esport/tier-list",
+  "/sc2/classements",
+  "/tft/videos",
+  "/chaines-youtube",
 ];
 
 /** Three pages at a time, so the warm-up never looks like a burst of visitors to aoe4world. */
@@ -39,7 +47,7 @@ export async function GET(req: Request) {
       // The whole streamed page is read: the blocks that arrive last fill the cache too.
       const res = await fetch(`https://${host}${path}`, {
         headers: { "User-Agent": "1DIFF warm-up (Vercel Cron)", "Accept-Language": path.startsWith("/en") ? "en" : "fr" },
-        signal: AbortSignal.timeout(30_000),
+        signal: AbortSignal.timeout(40_000),
         cache: "no-store",
       });
       await res.text();
