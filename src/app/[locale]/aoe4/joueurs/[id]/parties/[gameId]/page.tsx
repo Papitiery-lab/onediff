@@ -71,6 +71,7 @@ import { KeyFigures } from "@/games/aoe4/components/game-synthesis";
 import { keyFigures } from "@/games/aoe4/analysis/synthesis";
 import { mvp } from "@/games/aoe4/analysis/mvp";
 import { topPriorities } from "@/games/aoe4/analysis/priorities";
+import { ROLE_LABEL } from "@/games/aoe4/analysis/team";
 import { myMarks, rankRows } from "@/games/aoe4/analysis/rank-marks";
 import { RankMarksView } from "@/games/aoe4/components/rank-marks-view";
 import { TopPriorities } from "@/games/aoe4/components/top-priorities";
@@ -350,7 +351,7 @@ async function Analysis({
 
       {(() => {
         setAnalysisLang(analysisLocale);
-        const { top, strengths } = topPriorities({
+        const { top, strengths, team } = topPriorities({
           summary,
           me: player,
           facts,
@@ -361,9 +362,12 @@ async function Analysis({
           phases,
           cost: units ? unitCosts(units) : undefined,
         });
+        // Worded here, in the same synchronous stretch as setAnalysisLang.
+        const teamChips = team?.members.slice().sort((a, b) => Number(b.me) - Number(a.me)).map((m) => ({ name: m.name, role: ROLE_LABEL(m.role), me: m.me }));
         return (
           <TopPriorities
             top={top}
+            team={teamChips}
             strengths={strengths}
             href={href}
             lang={lang}

@@ -4,7 +4,7 @@ import type { PlayerLadder, LadderEntry } from "@/games/aoe4/ladder";
 function One({ label, e }: { label: string; e: LadderEntry | null }) {
   if (!e) return null;
   return (
-    <span className="inline-flex items-center gap-1 whitespace-nowrap" title={`${label} ${e.rank ? `#${e.rank} · ` : ""}${e.rating}`}>
+    <span className="inline-flex min-w-0 flex-wrap items-center gap-x-1" title={`${label} ${e.rank ? `#${e.rank} · ` : ""}${e.rating}`}>
       <RankBadge level={e.level} size={16} label={false} />
       <span className="text-muted-foreground">{label}</span>
       <span className="font-mono font-semibold tabular-nums text-foreground">{e.rating}</span>
