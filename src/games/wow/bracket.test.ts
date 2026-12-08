@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseBracket } from "./blizzard";
+import { parseBracket, specFromSlug } from "./blizzard";
 
 describe("parseBracket", () => {
   it("reads the fixed brackets", () => {
@@ -10,6 +10,11 @@ describe("parseBracket", () => {
     expect(parseBracket("shuffle-mage-fire")).toEqual({ kind: "shuffle", spec: "Fire Mage" });
     expect(parseBracket("blitz-death-knight-blood")).toEqual({ kind: "blitz", spec: "Blood Death Knight" });
     expect(parseBracket("shuffle-demon-hunter-havoc")).toEqual({ kind: "shuffle", spec: "Havoc Demon Hunter" });
+  });
+  it("reads a class written without a hyphen", () => {
+    expect(specFromSlug("demonhunter-havoc")).toEqual({ cls: "Demon Hunter", spec: "Havoc" });
+    expect(specFromSlug("hunter-beast-mastery")).toEqual({ cls: "Hunter", spec: "Beast Mastery" });
+    expect(specFromSlug("nonsense-x")).toBeNull();
   });
   it("refuses anything else", () => expect(parseBracket("tournament")).toBeNull());
 });

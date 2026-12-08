@@ -13,7 +13,7 @@ import { ArmorySection, TalentTreeSection } from "@/games/wow/components/armory"
 import { AchievementsBlock, GuildLink, LogsBlock, ProfessionsBlock, PvpBlock, RatingsStrip, SeasonsBlock } from "@/games/wow/components/sheet-parts";
 import { ClassIcon } from "@/games/wow/components/class-icon";
 import { FavoriteButton } from "@/games/wow/components/favorites";
-import { GoalBar, WowSources } from "@/games/wow/components/wow-parts";
+import { GoalBar, NotFoundHelp, WowSources } from "@/games/wow/components/wow-parts";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/wow/personnage/[region]/[realm]/[name]">) {
   const { name, realm } = await params;
@@ -36,7 +36,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ region: strin
     getCharacterLogs(region, realm, name),
   ]);
   const rio = rioRaw && rioRaw !== "missing" ? rioRaw : null;
-  if (!rio && !bliz) return <EmptyState>{rioRaw === null ? t("rioDown") : t("notFound", { name, realm })}</EmptyState>;
+  if (!rio && !bliz) return rioRaw === null ? <EmptyState>{t("rioDown")}</EmptyState> : <NotFoundHelp message={t("notFound", { name, realm, region: region.toUpperCase() })} name={name} />;
 
   const activeSpec = armory?.specs.find((x) => x.active) ?? armory?.specs.find((x) => x.talents.length > 0);
   const tree = activeSpec?.specId ? await getTalentTree(activeSpec.specId, loc, region) : null;

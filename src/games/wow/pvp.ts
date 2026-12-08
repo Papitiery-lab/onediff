@@ -1,5 +1,5 @@
 import { cacheLife } from "next/cache";
-import { getBlizzardCharacter, getPvpLeaderboard, type PvpBracketId, type PvpEntry } from "@/games/wow/blizzard";
+import { getBlizzardCharacter, getPvpLeaderboard, isSpecBracket, type PvpBracketId, type PvpEntry } from "@/games/wow/blizzard";
 
 export type PvpPlayer = { name: string; realmSlug: string; rating: number; rank: number };
 export type PvpSpec = { cls: string; spec: string; n: number; share: number; tier: "S" | "A" | "B" | "C"; players: PvpPlayer[] };
@@ -21,24 +21,38 @@ export function pvpUsage(list: Known[]): PvpSpec[] {
   });
 }
 
+/** How many of the best players a tier list reads: the whole top of the ladder, not only the first few. */
+export const PVP_SAMPLE = 300;
+/** Shuffle and Blitz come with their spec, so a larger sample costs no extra call. */
+export const PVP_SAMPLE_SPEC = 500;
+
 /**
- * Class and spec of the best players of a ladder: the leaderboard has no class, so each of the top 50 gets its public
- * summary read (cached for hours). English names, the ones the icons are keyed by. Null when the ladder is unreachable.
+ * Class and spec of the best players of a ladder. Shuffle and Blitz ladders are per spec, so class and spec come with
+ * each entry (top 500 by rating). The others have no class: each of the top 300 gets its public summary read, 20 at a
+ * time (cached for hours). English names, the ones the icons are keyed by. Null when the ladder is unreachable.
  */
-export async function getPvpSpecUsage(bracket: PvpBracketId, region = "eu"): Promise<{ players: number; specs: PvpSpec[] } | null> {
+export async function getPvpSpecUsage(bracket: PvpBracketId, region = "eu"): Promise<{ players: number; minRating: number; specs: PvpSpec[] } | null> {
   "use cache: remote";
-  const lb = await getPvpLeaderboard(bracket, region, "en_GB");
+  const lb = await getPvpLeaderboard(bracket, region, "en_GB", isSpecBracket(bracket) ? PVP_SAMPLE_SPEC : PVP_SAMPLE);
   if (!lb || lb.entries.length === 0) {
     cacheLife("minutes");
     return null;
   }
-  const top = lb.entries.slice(0, 50);
-  const read = await Promise.all(top.map(async (e) => ({ e, c: await getBlizzardCharacter(region, e.realmSlug, e.name, "en_GB") })));
-  const known: Known[] = read.flatMap(({ e, c }) => (c?.cls && c.spec ? [{ ...e, cls: c.cls, spec: c.spec }] : []));
+  let known: Known[];
+  if (isSpecBracket(bracket)) {
+    known = lb.entries.flatMap((e) => (e.cls && e.spec ? [{ ...e, cls: e.cls, spec: e.spec }] : []));
+  } else {
+    known = [];
+    for (let i = 0; i < lb.entries.length; i += 20) {
+      const chunk = lb.entries.slice(i, i + 20);
+      const read = await Promise.all(chunk.map(async (e) => ({ e, c: await getBlizzardCharacter(region, e.realmSlug, e.name, "en_GB") })));
+      known.push(...read.flatMap(({ e, c }) => (c?.cls && c.spec ? [{ ...e, cls: c.cls, spec: c.spec }] : [])));
+    }
+  }
   if (known.length < 5) {
     cacheLife("minutes");
     return null;
   }
   cacheLife("hours");
-  return { players: known.length, specs: pvpUsage(known) };
+  return { players: known.length, minRating: Math.min(...known.map((k) => k.rating)), specs: pvpUsage(known) };
 }
