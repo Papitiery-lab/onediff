@@ -212,3 +212,17 @@ export function rankProgress(rating: number): RankProgress {
     progress: Math.min(1, Math.max(0, (rating - cur.min) / (next.min - cur.min))),
   };
 }
+
+/** Division ("gold_2") reached at a rating, from the ladder thresholds. */
+export function levelAtRating(rating: number | null | undefined): string | null {
+  if (rating == null) return null;
+  const tier = [...RANK_TIERS].reverse().find((t) => rating >= t.min);
+  return tier ? tier.level : null;
+}
+
+/** Highest rating a ladder shows for a player: the best of its recorded maximum, its rating and its past seasons. */
+export function peakRating(m?: { rating?: number; max_rating?: number; previous_seasons?: { rating?: number }[] }): number | null {
+  if (!m) return null;
+  const all = [m.max_rating, m.rating, ...(m.previous_seasons ?? []).map((s) => s.rating)].filter((n): n is number => typeof n === "number" && n > 0);
+  return all.length ? Math.max(...all) : null;
+}

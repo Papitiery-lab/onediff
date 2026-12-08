@@ -1,5 +1,6 @@
 import type { ModeStats, Player, SeasonStats } from "@/games/aoe4/aoe4world/types";
-import { rankLevelLabel, rankProgress } from "@/games/aoe4/aoe4world/stats";
+import { levelAtRating, peakRating, rankLevelLabel, rankProgress } from "@/games/aoe4/aoe4world/stats";
+import { PeakRank } from "./peak-rank";
 import { RankBadge } from "./rank-badge";
 import { useLocale, useTranslations } from "next-intl";
 import { intlLocale, pct as fmtPct, type Lang } from "@/i18n/format";
@@ -40,6 +41,20 @@ function NextRank({ rating }: { rating: number }) {
   );
 }
 
+/** The rating, with the highest rank reached shown on hover, focus or tap. */
+export function Peak({ m, className, align, children }: { m?: ModeStats; className?: string; align?: "start" | "end"; children: React.ReactNode }) {
+  const t = useTranslations("Aoe4Player");
+  const lang = useLocale() as Lang;
+  const peak = peakRating(m);
+  const level = levelAtRating(peak);
+  if (!peak || !level) return <span className={className}>{children}</span>;
+  return (
+    <PeakRank level={level} rankLabel={rankLevelLabel(level, lang) ?? ""} rating={peak} title={t("peakRank")} align={align}>
+      <span className={className}>{children}</span>
+    </PeakRank>
+  );
+}
+
 function LadderCard({ label, m, season }: { label: string; m?: ModeStats; season: number | undefined }) {
   const t = useTranslations("Aoe4Player");
   const lang = useLocale() as Lang;
@@ -59,7 +74,7 @@ function LadderCard({ label, m, season }: { label: string; m?: ModeStats; season
         {ranked ? (
           <>
             <p className="tabular-nums">
-              <span className="font-mono text-3xl font-semibold">{m!.rating}</span>
+              <Peak m={m} className="font-mono text-3xl font-semibold">{m!.rating}</Peak>
               <span className="text-sm text-muted-foreground"> {t("points")} · {t("worldRank", { rank: nf.format(m!.rank ?? 0) })}</span>
             </p>
             <p className="text-sm text-muted-foreground tabular-nums">

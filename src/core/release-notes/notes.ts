@@ -27,6 +27,14 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Age of Empires IV : profils des joueurs", "Age of Empires IV: player profiles"),
+        items: [
+          b("Quatre onglets en haut de page : Profil, Parties (tout l'historique avec ses filtres), Statistiques et Progression (badges, objectifs et évolution du joueur).", "Four tabs at the top: Profile, Games (the whole history with its filters), Statistics and Progress (the player's badges, goals and growth)."),
+          b("Le profil garde un aperçu des dernières parties et un lien vers toutes les parties.", "The profile keeps a preview of the latest games and a link to all games."),
+          b("Au survol (ou au toucher sur téléphone) d'un classement, tu vois le rang le plus haut atteint, comme sur aoe4world.", "Hover (or tap on a phone) a rating to see the highest rank reached, as on aoe4world."),
+        ],
+      },
+      {
         title: b("Toutes les vidéos", "Every video page"),
         items: [
           b("Nouveau filtre « Type de vidéo » : compétition, replay, analyse, guide, méta, actualité. Les shorts et les réactions sont écartés.", "New \"Video type\" filter: competition, replay, analysis, guide, meta, news. Shorts and reaction videos are left out."),
@@ -130,6 +138,8 @@ export const NOTES: ReleaseNote[] = [
           b("WoW : en haut de chaque fiche, ta cote Mythique+ et tes cotes PvP : 2c2, 3c3, Solo Shuffle, Blitz et champs de bataille cotés.", "WoW: at the top of every sheet, your Mythic+ rating and your PvP ratings: 2v2, 3v3, Solo Shuffle, Blitz and rated battlegrounds."),
           b("WoW : les routes Mythique+ les plus populaires de chaque donjon, lues sur Keystone.guru et affichées dans son lecteur officiel, sur la page Routes et sur chaque page de donjon.", "WoW: the most popular Mythic+ routes of each dungeon, read from Keystone.guru and shown in its official viewer, on the Routes page and on each dungeon page."),
           b("WoW : les builds montrent aussi les enchantements, les gemmes et les talents des meilleurs joueurs, et chaque spé du guide PvP a sa page de build avec des conseils pour monter les rangs.", "WoW: builds now also show the enchants, gems and talents of the best players, and each spec of the PvP guide has its build page with tips to climb."),
+          b("WoW : la recherche de personnage propose des suggestions pendant la frappe (accents et alphabet cyrillique acceptés), comprend les adresses murlok.io, raider.io et Blizzard collées, et quand rien n'est trouvé, explique pourquoi et propose les pseudos proches.", "WoW: character search suggests names as you type (accents and Cyrillic accepted), understands pasted murlok.io, raider.io and Blizzard addresses, and when nothing is found, explains why and offers similar names."),
+          b("WoW PvP : la tier list et le guide ont maintenant Solo Shuffle et Blitz, et l'échantillon passe de 50 à 300 joueurs (500 pour Shuffle et Blitz) ; les tier lists Mythique+ lisent 500 clés au lieu de 100. La taille de l'échantillon et la cote minimale sont écrites sur la page.", "WoW PvP: the tier list and guide now cover Solo Shuffle and Blitz, and the sample grows from 50 to 300 players (500 for Shuffle and Blitz); the Mythic+ tier lists read 500 keys instead of 100. The sample size and minimum rating are shown on the page."),
         ],
       },
       {

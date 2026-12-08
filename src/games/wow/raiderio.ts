@@ -314,11 +314,19 @@ export function specUsage(runs: Pick<TopRun, "roster">[]): SpecUse[] {
   return out;
 }
 
-/** Spec usage in the best runs of the season (5 pages of 20, all dungeons, in a region or "world"). Null when unreachable. */
+/** How many pages of 20 runs make the tier list sample: 500 runs, read 5 pages at a time to stay polite with Raider.io. */
+const USAGE_PAGES = 25;
+
+/** Spec usage in the best runs of the season (25 pages of 20, all dungeons, in a region or "world"). Null when unreachable. */
 export async function getSpecUsage(season: string, region = "world"): Promise<{ runs: number; specs: SpecUse[] } | null> {
   "use cache: remote";
-  const pages = await Promise.all([0, 1, 2, 3, 4].map((p) => getTopRuns(season, region, "", p)));
-  const runs = pages.flatMap((p) => p ?? []);
+  const runs: TopRun[] = [];
+  for (let from = 0; from < USAGE_PAGES; from += 5) {
+    const pages = await Promise.all([0, 1, 2, 3, 4].map((i) => getTopRuns(season, region, "", from + i)));
+    const got = pages.flatMap((p) => p ?? []);
+    runs.push(...got);
+    if (got.length < 100) break;
+  }
   if (runs.length === 0) {
     cacheLife("minutes");
     return null;

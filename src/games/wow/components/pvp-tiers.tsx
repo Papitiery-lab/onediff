@@ -29,13 +29,13 @@ export async function BracketTabs({ base, bracket }: { base: string; bracket: Pv
   );
 }
 
-/** The spec tier list of a ladder: S to C, with class and spec icons and the share of the top 50 playing each. */
+/** The spec tier list of a ladder: S to C, with class and spec icons and the share of the sample playing each. */
 export async function PvpTiers({ bracket }: { bracket: PvpBracketId }) {
   const [t, data] = await Promise.all([getTranslations("Wow"), getPvpSpecUsage(bracket)]);
   if (!data) return <EmptyState>{t("pvpDown")}</EmptyState>;
   return (
     <div className="space-y-3">
-      <p className="text-sm text-muted-foreground">{t("pvpTierBasis", { n: data.players })}</p>
+      <p className="text-sm text-muted-foreground">{t("pvpTierBasis", { n: data.players, min: data.minRating })}</p>
       {(["S", "A", "B", "C"] as const).map((tier) => {
         const row = data.specs.filter((s) => s.tier === tier);
         if (row.length === 0) return null;

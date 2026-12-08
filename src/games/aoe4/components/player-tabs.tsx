@@ -4,13 +4,15 @@ import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 
 const VIEWS = [
-  { key: "parties", label: "tabGames", path: "" },
+  { key: "profil", label: "tabProfile", path: "" },
+  { key: "parties", label: "tabGames", path: "/parties" },
   { key: "statistiques", label: "tabStats", path: "/statistiques" },
+  { key: "progression", label: "tabProgress", path: "/progression" },
 ] as const;
 
 /**
- * Page controls of a player profile, not a second navigation (mockup 05/12): a switch between
- * games and statistics, then "Comparer" and "Partie en cours" as buttons.
+ * Page controls of a player profile (Martin, 08/12): Profile, Games, Statistics and Progress at the top of
+ * every page of someone's profile, then "Comparer" and "Partie en cours" as buttons.
  * `query` keeps the extra accounts (avec=…) from view to view.
  */
 export function PlayerTabs({
@@ -33,7 +35,7 @@ export function PlayerTabs({
       {!own && (
         <nav
           aria-label={tr("tabsLabel")}
-          className="inline-flex rounded-lg border border-border bg-card p-0.5"
+          className="flex max-w-full overflow-x-auto rounded-lg border border-border bg-card p-0.5"
         >
           {VIEWS.map((v) => {
             const active = v.key === current;
@@ -43,7 +45,7 @@ export function PlayerTabs({
                 href={`/aoe4/joueurs/${id}${v.path}${query}`}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "inline-flex h-8 items-center rounded-md px-3 text-sm transition-colors",
+                  "inline-flex h-9 shrink-0 items-center rounded-md px-3 text-sm transition-colors sm:h-8",
                   active
                     ? "bg-info/15 font-medium text-foreground shadow-[inset_0_-2px_0_var(--info)]"
                     : "text-muted-foreground hover:text-foreground",
