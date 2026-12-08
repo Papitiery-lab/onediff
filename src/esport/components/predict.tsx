@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "@/components/common/toaster";
+import { notifyCoinsChanged } from "@/components/common/coin-balance";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -61,6 +62,7 @@ export function PredictButtons({
       const d = (await r.json()) as { available?: number };
       if (nextPick && typeof d.available === "number") setAvailable(d.available);
       else if (!nextPick) setAvailable(available + before.stake);
+      notifyCoinsChanged();
       toast(nextPick ? (nextStake > 0 ? t("savedBet", { name: sides[nextPick - 1], stake: nextStake }) : t("saved", { name: sides[nextPick - 1] })) : t("withdrawn"));
     } catch (e) {
       setPick(before.pick);

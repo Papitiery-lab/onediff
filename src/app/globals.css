@@ -209,6 +209,15 @@
 }
 
 @layer base {
+  /* A grid with no explicit columns gets one auto-sized column that grows with its content (long names, sprite rows)
+     and pushes the page sideways on a phone. One column that can shrink fixes it everywhere; any grid-cols-* utility still wins. */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .grid > * {
+    min-width: 0;
+  }
+
   * {
     @apply border-border outline-ring/50;
   }

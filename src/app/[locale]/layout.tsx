@@ -55,7 +55,7 @@ export const viewport: Viewport = {
  * full catalogues on the server, so pages don't ship every translation in their HTML.
  * Add a namespace here when a client component starts calling useTranslations.
  */
-const CLIENT_NAMESPACES = ["LanguageSwitcher", "Error", "HomeSearch", "Nav", "Autocomplete", "Aoe4Chart", "MyAccounts", "InstallApp", "HeaderSearch", "Aoe4Preview", "PokemonBuilder", "PokemonPlayer", "PokemonSim", "Predictions", "Aoe4BuildsFace", "Aoe4Celebration", "Aoe4FightReplay", "Aoe4TechTree", "WowFavorites", "NavSoon"] as const;
+const CLIENT_NAMESPACES = ["LanguageSwitcher", "Error", "HomeSearch", "Nav", "Autocomplete", "Aoe4Chart", "MyAccounts", "InstallApp", "HeaderSearch", "Aoe4Preview", "PokemonBuilder", "PokemonPlayer", "PokemonSim", "Predictions", "Aoe4BuildsFace", "Aoe4Celebration", "Aoe4FightReplay", "Aoe4TechTree", "WowFavorites", "NavSoon", "CoinBalance"] as const;
 function pickClientMessages(messages: Messages) {
   return Object.fromEntries(CLIENT_NAMESPACES.map((ns) => [ns, messages[ns]]));
 }
@@ -90,7 +90,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
         <div aria-hidden className="site-halo fixed inset-0 -z-10" />
         <div aria-hidden className="site-dots pixel-dots pointer-events-none fixed inset-x-0 top-0 -z-10 h-[75vh]" />
         <header className="site-header stripes-below sticky top-0 z-30 bg-background/75 backdrop-blur-md">
-          <nav className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2 sm:gap-6">
+          <nav className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2 max-[340px]:gap-2 sm:gap-6">
             {/* The games button, at the top left of every page. */}
             <GameSwitcher />
             <Link href="/" aria-label={t("home")} className="shrink-0">

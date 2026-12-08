@@ -43,7 +43,7 @@ export function ScrollRow({ className, style, children, ...props }: ComponentPro
     <nav
       ref={ref}
       {...props}
-      className={cn("overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", className)}
+      className={cn("relative overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", className)}
       style={{ ...style, maskImage: FADE[fade], WebkitMaskImage: FADE[fade] }}
     >
       {children}
