@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { useState } from "react";
 import { toast } from "@/components/common/toaster";
+import { notifyCoinsChanged } from "@/components/common/coin-balance";
 
 /** The weekly 1Coins bonus button. */
 export function WeeklyClaim({ amount }: { amount: number }) {
@@ -17,6 +18,7 @@ export function WeeklyClaim({ amount }: { amount: number }) {
       const r = await fetch("/api/pronostics/prime", { method: "POST" });
       if (!r.ok) throw new Error();
       toast(t("weeklyDone", { n: amount }));
+      notifyCoinsChanged();
       router.refresh();
     } catch {
       toast(t("error"));

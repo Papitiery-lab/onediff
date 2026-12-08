@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import { readSession } from "@/core/auth/cookies";
 import { currentAccount } from "@/core/account/current";
-import { hasDatabase } from "@/core/db";
+import { getDb, hasDatabase } from "@/core/db";
 import { signOut } from "@/app/[locale]/compte/actions";
 import { Suspense } from "react";
 import { getPlayer } from "@/games/aoe4/aoe4world/client";
@@ -12,6 +12,8 @@ import { rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
 import { platform, type PlatformId } from "@/core/account/platforms";
 import { DismissibleDetails } from "./dismissible-details";
 import { GameTile } from "./game-tile";
+import { CoinBalance } from "./coin-balance";
+import { wallet } from "@/core/predictions/store";
 
 type MenuRow = { key: string; game: string; name: string; href?: string; aoe4Id?: number; platform?: PlatformId | null };
 
@@ -88,12 +90,15 @@ export async function AccountIndicator() {
   let via: string | null = null;
   let display: string | null = null;
   const rows: MenuRow[] = [];
+  let coins: { balance: number; pending: number } | null = null;
   if (hasDatabase()) {
     const a = await currentAccount();
     if (!a) return <SignInLink />;
     accounts = a.mine.map((g) => ({ name: g.name, avatar: g.avatar ?? undefined }));
     via = { discord: "Discord", steam: "Steam", email: t("email") }[a.identities[0]?.provider ?? "steam"];
     display = a.user.name;
+    const db = await getDb();
+    coins = db ? await wallet(db, a.user.id).catch(() => null) : null;
     for (const g of a.mine) rows.push({ key: `${g.game}-${g.profileId}`, game: g.game, name: g.name, href: `/${g.game}/joueurs/${g.profileId}`, aoe4Id: g.game === "aoe4" ? g.profileId : undefined, platform: g.platform ?? "steam" });
     for (const p of a.platforms) for (const game of p.platform === "battlenet" ? ["sc2", "wow"] : p.platform === "riot" ? ["lol", "tft"] : []) rows.push({ key: `${p.platform}-${game}-${p.externalId}`, game, name: p.label, platform: p.platform });
   } else {
@@ -104,7 +109,7 @@ export async function AccountIndicator() {
   const first = accounts[0] ?? { name: display ?? t("me") };
   const others = Math.max(0, accounts.length - 1);
 
-  return (
+  const menu = (
     <DismissibleDetails className="group relative ml-auto">
       <summary
         className="relative flex cursor-pointer list-none rounded-full transition-transform hover:scale-105 [&::-webkit-details-marker]:hidden"
@@ -144,5 +149,12 @@ export async function AccountIndicator() {
         </form>
       </div>
     </DismissibleDetails>
+  );
+  if (!coins) return menu;
+  return (
+    <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+      <CoinBalance key={`${coins.balance}-${coins.pending}`} initial={coins.balance} pending={coins.pending} />
+      {menu}
+    </div>
   );
 }
