@@ -37,7 +37,7 @@ async function esports(query: string): Promise<EsportsPlayer[]> {
 
 /** The other way round: the Liquipedia name of a game account, when it belongs to a pro. Cached for a week. */
 export async function proOfProfile(profileId: number): Promise<string | null> {
-  "use cache: remote";
+  "use cache";
   try {
     const hit = (await esports(`profile_ids=${profileId}`)).find((p) => p.profile_id === profileId);
     cacheLife("weeks");

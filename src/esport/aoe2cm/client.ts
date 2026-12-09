@@ -8,7 +8,7 @@ const USER_AGENT = "1DIFF/0.1 (https://onediff.app; github.com/Papitiery-lab/one
  * null when aoe2cm can't be reached (retried a few minutes later).
  */
 export async function civDraft(id: string): Promise<Draft | "gone" | null> {
-  "use cache: remote";
+  "use cache";
   try {
     const res = await fetch(`${AOE2CM}/api/draft/${encodeURIComponent(id)}`, {
       headers: { "User-Agent": USER_AGENT, Accept: "application/json" },

@@ -27,6 +27,31 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("AoE IV : Regarder", "AoE IV: Watch"),
+        items: [
+          b("Beastyqt, Chuckfrancis, Elyona et Papercut rejoignent la liste.", "Beastyqt, Chuckfrancis, Elyona and Papercut join the list."),
+          b("Les pros actifs du classement e-sport d'aoe4world qui ont une chaîne Twitch sont ajoutés automatiquement.", "Active pros from aoe4world's e-sport ranking who have a Twitch channel are added automatically."),
+        ],
+      },
+      {
+        title: b("WoW : méta PvE, top par spé et méta PvP refaits", "WoW: PvE meta, top by spec and PvP meta redone"),
+        items: [
+          b("Méta PvE : les meilleures clés de la saison s'affichent tout de suite, filtrables par donjon (illustration et acronyme). Les affixes de la semaine passent en petit avec leur icône.", "PvE meta: the season's best keys show right away, filterable by dungeon (picture and acronym). This week's affixes are smaller, with their icon."),
+          b("Top par spé : une grille de classes avec leurs spécialisations, puis les 10 meilleurs joueurs de la spé, puis le build des meilleurs en dessous. Fini les builds vides sur les spés rares (Évocateur Préservation).", "Top by spec: a class grid with its specializations, then the spec's 10 best players, then the best players' build below. No more empty builds on rare specs (Preservation Evoker)."),
+          b("Talents lisibles : arbres de classe, de spé et de héros séparés ; survole ou touche un talent pour voir sa description et la part des meilleurs qui le prennent.", "Readable talents: class, spec and hero trees apart; hover or tap a talent to see its description and the share of the best players taking it."),
+          b("Équipement en cartes avec l'image de chaque objet, l'enchantement nommé et tout traduit en français.", "Gear as cards with each item's picture, the enchant by name, all translated."),
+          b("Méta PvP : la spé de chaque joueur en icône, filtre par classe puis spé, et le build de la spé choisie juste dessous, toujours affiché (la spé la mieux placée par défaut).", "PvP meta: each player's spec as an icon, class then spec filter, and the chosen spec's build right below, always shown (the best-placed spec by default)."),
+          b("Recherche de personnage WoW : tes favoris s'affichent dans la liste de suggestions.", "WoW character search: your favorites show in the suggestion list."),
+        ],
+      },
+      {
+        title: b("Site : plus léger et indépendant", "Site: lighter and independent"),
+        items: [
+          b("Les robots d'IA qui parcouraient des milliers de pages de joueurs chaque jour sont refusés : le site reste gratuit à faire tourner et rapide pour toi.", "AI crawlers that walked thousands of player pages a day are now turned away: the site stays free to run and fast for you."),
+          b("Les pages de joueurs et de parties restent ouvertes à tous les visiteurs, elles ne sont simplement plus aspirées par les moteurs.", "Player and game pages stay open to every visitor; search engines just no longer crawl them."),
+        ],
+      },
+      {
         title: b("WoW : builds JcJ, objets et consommables", "WoW: PvP builds, items and consumables"),
         items: [
           b("Nouvelle page « Builds PvP par spé » : pour Solo Shuffle, 2v2, 3v3, Blitz et champs de bataille cotés, l'arbre de talents, les talents JcJ, l'équipement, les enchantements et les gemmes des 30 meilleurs joueurs de ta spé, en pourcentages. Mis à jour une fois par jour.", "New \"PvP builds by spec\" page: for Solo Shuffle, 2v2, 3v3, Blitz and rated battlegrounds, the talent tree, PvP talents, gear, enchants and gems of the spec's 30 best players, in percentages. Updated once a day."),

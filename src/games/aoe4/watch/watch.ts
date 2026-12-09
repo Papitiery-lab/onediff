@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
 import { getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import { AOE4WORLD_HEADERS } from "@/games/aoe4/aoe4world/user-agent";
 import { RANK_TIERS } from "@/games/aoe4/aoe4world/stats";
 import { aoe4Videos } from "@/games/aoe4/youtube/client";
 import { CREATORS, type Creator } from "./creators";
@@ -47,7 +48,7 @@ export const levelOf = (rating: number | null | undefined): string | null => {
 
 /** Length of a YouTube video in seconds (read once from its page, kept for days); null when unknown. */
 async function youtubeLength(id: string): Promise<number | null> {
-  "use cache: remote";
+  "use cache";
   cacheLife("days");
   try {
     const res = await fetch(`https://www.youtube.com/watch?v=${id}`, { headers: { "Accept-Language": "en" }, signal: AbortSignal.timeout(6000) });
@@ -59,13 +60,30 @@ async function youtubeLength(id: string): Promise<number | null> {
   }
 }
 
+/** Pros of aoe4world's e-sport ranking who have a Twitch channel: the most recently active ones (at most 8), one request. */
+async function activePros(skip: number[]): Promise<Creator[]> {
+  try {
+    const res = await fetch("https://aoe4world.com/api/v0/esports/leaderboards/1?limit=50", { headers: AOE4WORLD_HEADERS, signal: AbortSignal.timeout(8000) });
+    if (!res.ok) return [];
+    const { players } = (await res.json()) as { players: { name: string; profile_id: number; country?: string; social?: { twitch?: string } | null; is_active?: boolean; last_game_at?: string | null }[] };
+    return players
+      .filter((p) => p.profile_id && p.is_active && p.social?.twitch && !skip.includes(p.profile_id))
+      .sort((a, b) => (b.last_game_at ?? "").localeCompare(a.last_game_at ?? ""))
+      .slice(0, 8)
+      .map((p): Creator => ({ name: p.name, profileId: p.profile_id, twitch: p.social!.twitch!.split("/").filter(Boolean).pop(), lang: p.country === "fr" ? "fr" : "en" }));
+  } catch {
+    return [];
+  }
+}
+
 /** The recent games of every followed creator, with a replay link at the right second where one exists. */
 export async function watchGames(): Promise<WatchGame[]> {
-  "use cache: remote";
-  cacheLife({ stale: 60, revalidate: 120, expire: 900 }); // live games: keep it fresh
+  "use cache"; // in memory, free: keyed by nothing, shared by every visitor of the instance
+  cacheLife({ stale: 60, revalidate: 300, expire: 900 }); // live games: keep it fresh
   const youtube = await aoe4Videos().catch(() => []);
+  const creators = [...CREATORS, ...(await activePros(CREATORS.map((c) => c.profileId)))];
   const rows = await Promise.all(
-    CREATORS.map(async (c): Promise<WatchGame[]> => {
+    creators.map(async (c): Promise<WatchGame[]> => {
       try {
         const [{ games }, vods] = await Promise.all([getPlayerGames(c.profileId, { limit: 20 }), c.twitch ? twitchVods(c.twitch) : Promise.resolve([])]);
         const ytVideos = c.youtubeChannelId ? youtube.filter((v) => v.channelId === c.youtubeChannelId) : [];

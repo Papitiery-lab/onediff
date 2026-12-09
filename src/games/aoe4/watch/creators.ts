@@ -20,4 +20,8 @@ export const CREATORS: Creator[] = [
   { name: "VortiX", profileId: 60328, twitch: "vortix93", youtube: "@VortiX93", youtubeChannelId: "UCYk9AH19xF7dtzM9OY7obmA", lang: "es" },
   { name: "DeMu", profileId: 6943917, twitch: "demu", youtube: "@DemuYoutube", lang: "en" },
   { name: "Swaggy Professor", profileId: 387963, twitch: "swaggy_professor", youtube: "@SwaggyProfessor", youtubeChannelId: "UCwDsz-RDLgt-O5Pw2FucZHA", lang: "en" },
+  { name: "Beastyqt", profileId: 1270139, twitch: "beastyqt", youtube: "@Beastyqt", lang: "en" },
+  { name: "Chuckfrancis", profileId: 520130, twitch: "chuckfrancis_", youtube: "@Chuckfrancis-aoe", lang: "fr" },
+  { name: "Elyona", profileId: 15218890, twitch: "elyona_sc2", youtube: "@Elyona_aoe", lang: "fr" },
+  { name: "Papercut", profileId: 8779715, twitch: "rts_papercut", youtube: "@RTS_Papercut-bo7qt", lang: "en" },
 ];

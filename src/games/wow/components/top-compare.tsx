@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getBuildProfile, getSeason, getTopBuilds } from "@/games/wow/raiderio";
 import { compareToTop } from "@/games/wow/topbuilds";
@@ -8,9 +8,9 @@ export async function TopCompare({ region, realm, name, cls, spec }: { region: s
   if (!cls || !spec) return null;
   const season = await getSeason();
   if (!season) return null;
-  const [t, mine, top] = await Promise.all([getTranslations("Wow"), getBuildProfile(region, realm, name), getTopBuilds(season.slug, cls, spec)]);
+  const [t, lang, mine, top] = await Promise.all([getTranslations("Wow"), getLocale(), getBuildProfile(region, realm, name), getTopBuilds(season.slug, cls, spec)]);
   if (!mine || !top) return null;
-  const gaps = compareToTop(mine, top.stats);
+  const gaps = compareToTop(mine, top.stats[lang === "fr" ? "fr" : "en"]);
   const slot = (s: string) => t(`bslot_${s}` as "bslot_head");
   return (
     <section className="space-y-3 rounded-xl border border-border bg-card p-4">

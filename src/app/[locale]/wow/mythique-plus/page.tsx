@@ -7,7 +7,7 @@ import { clock, shortDate, type Lang } from "@/i18n/format";
 import { getAffixes, getLevels, getSeason, getTopRuns } from "@/games/wow/raiderio";
 import { DEFAULT_GOAL, characterPath, isRegion, type WowRegion } from "@/games/wow/model";
 import { ClassIcon } from "@/games/wow/components/class-icon";
-import { CharacterSearch, WowSources } from "@/games/wow/components/wow-parts";
+import { WowSources } from "@/games/wow/components/wow-parts";
 
 export async function generateMetadata() {
   return { title: (await getTranslations("Wow"))("mythicTitle") };
@@ -22,11 +22,16 @@ async function Affixes() {
   const data = await getAffixes("eu", lang);
   if (!data || data.affixes.length === 0) return <p className="text-sm text-muted-foreground">{t("affixesDown")}</p>;
   return (
-    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <ul className="flex flex-wrap gap-2" aria-label={t("affixesTitle")}>
       {data.affixes.map((a) => (
-        <li key={a.id} className={`${CARD} p-4`}>
-          <p className="font-semibold">{a.name}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{a.description}</p>
+        <li key={a.id}>
+          <details className="group rounded-lg border border-border bg-card">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-2.5 py-1.5 text-sm font-medium">
+              {a.icon && <img src={`https://render.worldofwarcraft.com/us/icons/56/${a.icon}.jpg`} alt="" width={28} height={28} className="size-7 rounded-md" />}
+              {a.name}
+            </summary>
+            <p className="max-w-xs px-3 pb-2.5 text-xs text-muted-foreground">{a.description}</p>
+          </details>
         </li>
       ))}
     </ul>
@@ -60,26 +65,29 @@ async function Levels({ region }: { region: WowRegion }) {
   );
 }
 
-async function Dungeons() {
-  const [t, season] = await Promise.all([getTranslations("Wow"), getSeason()]);
+async function DungeonFilter({ searchParams }: { searchParams: SP }) {
+  const [t, season, sp] = await Promise.all([getTranslations("Wow"), getSeason(), searchParams]);
   if (!season || season.dungeons.length === 0) return null;
+  const on = one(sp.donjon);
+  const href = (slug: string) => `/wow/mythique-plus${slug ? `?donjon=${slug}` : ""}`;
+  const tile = "relative flex h-16 min-w-24 items-end justify-center overflow-hidden rounded-lg border-2 bg-muted text-sm font-extrabold tracking-wide text-white [text-shadow:0_1px_4px_#000] transition";
   return (
-    <section className="space-y-3">
-      <h2 className="text-lg font-semibold">{t("dungeonsSeason", { season: season.name })}</h2>
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {season.dungeons.map((d) => (
-          <li key={d.slug}>
-            <Link href={`/wow/mythique-plus?donjon=${d.slug}`} className={`${CARD} flex items-center gap-3 p-3 transition-colors hover:border-brand/60`}>
-              {d.icon && <img src={d.icon} alt="" width={40} height={40} className="size-10 rounded-lg" />}
-              <span className="min-w-0">
-                <span className="block truncate font-medium">{d.name}</span>
-                <span className="block text-xs text-muted-foreground">{t("timer", { time: clock(d.timerMs / 1000) })}</span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <ul className="flex gap-2 overflow-x-auto pb-1" aria-label={t("dungeonsSeason", { season: season.name })}>
+      <li className="shrink-0">
+        <Link href={href("")} className={`${tile} ${!on ? "border-info" : "border-border opacity-80 hover:opacity-100"}`}>
+          <span className="mb-1.5">{t("allDungeons")}</span>
+        </Link>
+      </li>
+      {season.dungeons.map((d) => (
+        <li key={d.slug} className="shrink-0">
+          <Link href={href(d.slug)} title={d.name} aria-label={d.name} className={`${tile} ${on === d.slug ? "border-info" : "border-border opacity-80 hover:opacity-100"}`}>
+            {(d.image ?? d.icon) && <img src={(d.image ?? d.icon)!} alt="" className="absolute inset-0 size-full object-cover" loading="lazy" />}
+            <span className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" aria-hidden />
+            <span className="relative mb-1.5">{d.short}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -99,26 +107,10 @@ async function Runs({ searchParams }: { searchParams: SP }) {
   if (!season) return <EmptyState>{t("rioDown")}</EmptyState>;
   const runs = await getTopRuns(season.slug, region, dungeon, page);
   const q = (o: Record<string, string>) => `/wow/mythique-plus?${new URLSearchParams({ region, ...(dungeon ? { donjon: dungeon } : {}), ...o })}`;
-  const chip = (on: boolean) => `rounded-lg border px-3 py-1.5 text-sm ${on ? "border-info bg-info/15 font-semibold" : "border-border hover:border-info/60"}`;
+  const chip = (on: boolean) => `inline-flex min-h-11 items-center rounded-lg border px-3 py-1.5 text-sm ${on ? "border-info bg-info/15 font-semibold" : "border-border hover:border-info/60"}`;
   return (
     <section className="space-y-3">
       <h2 className="text-lg font-semibold">{t("topRuns")}</h2>
-      <div className="flex flex-wrap gap-2">
-        {(["eu", "us", "kr", "tw"] as const).map((x) => (
-          <Link key={x} href={`/wow/mythique-plus?${new URLSearchParams({ region: x, ...(dungeon ? { donjon: dungeon } : {}) })}`} className={chip(x === region)}>
-            {x.toUpperCase()}
-          </Link>
-        ))}
-        <span className="mx-1 hidden h-8 w-px bg-border sm:block" />
-        <Link href={q({ donjon: "" }).replace("&donjon=", "")} className={chip(!dungeon)}>
-          {t("allDungeons")}
-        </Link>
-        {season.dungeons.map((d) => (
-          <Link key={d.slug} href={q({ donjon: d.slug })} className={chip(d.slug === dungeon)}>
-            {d.short}
-          </Link>
-        ))}
-      </div>
       {!runs ? (
         <EmptyState>{t("rioDown")}</EmptyState>
       ) : runs.length === 0 ? (
@@ -169,15 +161,19 @@ async function Runs({ searchParams }: { searchParams: SP }) {
 export default async function Page({ searchParams }: PageProps<"/[locale]/wow/mythique-plus">) {
   const t = await getTranslations("Wow");
   return (
-    <div className="space-y-10">
+    <div className="space-y-6">
       <header className="space-y-1">
-        <h1 className="text-4xl font-semibold tracking-tight">{t("mythicTitle")}</h1>
-        <p className="max-w-prose text-muted-foreground">{t("mythicIntro", { goal: DEFAULT_GOAL })}</p>
+        <h1 className="text-3xl font-semibold tracking-tight">{t("mythicTitle")}</h1>
       </header>
-      <CharacterSearch />
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">{t("affixesTitle")}</h2>
-        <Suspense fallback={<div className="h-24 animate-pulse rounded-xl bg-muted/60" />}>
+      <Suspense fallback={<div className="h-16 animate-pulse rounded-xl bg-muted/60" />}>
+        <DungeonFilter searchParams={searchParams} />
+      </Suspense>
+      <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
+        <Runs searchParams={searchParams} />
+      </Suspense>
+      <section className="space-y-2">
+        <h2 className="text-sm font-semibold text-muted-foreground">{t("affixesTitle")}</h2>
+        <Suspense fallback={<div className="h-12 animate-pulse rounded-xl bg-muted/60" />}>
           <Affixes />
         </Suspense>
       </section>
@@ -187,22 +183,6 @@ export default async function Page({ searchParams }: PageProps<"/[locale]/wow/my
           <LevelsFor searchParams={searchParams} />
         </Suspense>
       </section>
-      <Suspense fallback={null}>
-        <Dungeons />
-      </Suspense>
-      <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
-        <Runs searchParams={searchParams} />
-      </Suspense>
-      <details className="group rounded-xl border border-border bg-card p-4">
-        <summary className="cursor-pointer text-lg font-semibold">{t("howTitle")}</summary>
-        <ul className="mt-3 grid gap-3 sm:grid-cols-3">
-          {(["how1", "how2", "how3"] as const).map((k) => (
-            <li key={k} className="rounded-lg border border-border p-3 text-sm">
-              {t(k)}
-            </li>
-          ))}
-        </ul>
-      </details>
       <WowSources />
     </div>
   );
