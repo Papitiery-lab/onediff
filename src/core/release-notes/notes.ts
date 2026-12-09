@@ -36,6 +36,18 @@ export const NOTES: ReleaseNote[] = [
           b("Des conseils réécrits : plus courts, le chiffre d'abord, une action concrète, et plusieurs tournures pour ne pas relire la même phrase à chaque partie.", "Rewritten tips: shorter, the number first, one concrete action, and several wordings so you don't read the same sentence every game."),
         ],
       },
+      {
+        title: b("League of Legends", "League of Legends"),
+        items: [
+          b("Les matchs LoL que tu peux pronostiquer depuis le menu e-sport apparaissent aussi dans la page Pronostics, même quand les dates officielles du tournoi sont imprécises.", "LoL matches you can vote on from the e-sport menu now also show in the Predictions page, even when the tournament's official dates are fuzzy."),
+        ],
+      },
+      {
+        title: b("WoW : icônes de spé toujours visibles", "WoW: spec icons always visible"),
+        items: [
+          b("Les icônes de spécialisation s'affichent partout (compos, tier list, classements) : plus de cases vides sur téléphone, et si une icône manque, ses initiales s'affichent avec le nom au toucher.", "Specialization icons now show everywhere (compositions, tier list, rankings): no more empty squares on a phone, and if an icon is missing its initials show up with the name on touch."),
+        ],
+      },
     ],
   },
   {
@@ -46,12 +58,6 @@ export const NOTES: ReleaseNote[] = [
       "Videos from your list of creators arrive for AoE IV, StarCraft II, Heroes of the Storm, LoL and WoW, with a filter by type of video.",
     ),
     groups: [
-      {
-        title: b("League of Legends", "League of Legends"),
-        items: [
-          b("Les matchs LoL que tu peux pronostiquer depuis le menu e-sport apparaissent aussi dans la page Pronostics, même quand les dates officielles du tournoi sont imprécises.", "LoL matches you can vote on from the e-sport menu now also show in the Predictions page, even when the tournament's official dates are fuzzy."),
-        ],
-      },
       {
         title: b("Tout le site", "Whole site"),
         items: [

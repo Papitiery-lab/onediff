@@ -407,22 +407,27 @@ export async function getClassIcons(): Promise<ClassIcons | null> {
     const classes: Record<string, string> = {};
     const specs: Record<string, string> = {};
     const owner = new Map<number, string>();
-    await Promise.all(
-      cIdx.classes.map(async (c) => {
-        if (!c.id || !c.name) return;
-        const [url, detail] = await Promise.all([icon("playable-class", c.id), staticGet<{ specializations?: Ref[] }>(`playable-class/${c.id}`, "en_US")]);
-        if (url) classes[c.name] = url;
-        for (const sp of detail?.specializations ?? []) if (sp.id) owner.set(sp.id, c.name);
-      }),
-    );
-    await Promise.all(
-      (sIdx?.character_specializations ?? []).map(async (sp) => {
-        const cls = sp.id ? owner.get(sp.id) : null;
-        if (!sp.id || !sp.name || !cls) return;
-        const url = await icon("playable-specialization", sp.id);
-        if (url) specs[`${cls}|${sp.name}`] = url;
-      }),
-    );
+    // Few requests at a time: ~55 at once made Blizzard refuse most of them, which left most icons empty for a whole day.
+    const inBatches = async <T,>(items: T[], run: (x: T) => Promise<void>) => {
+      for (let i = 0; i < items.length; i += 6) await Promise.all(items.slice(i, i + 6).map(run));
+    };
+    await inBatches(cIdx.classes, async (c) => {
+      if (!c.id || !c.name) return;
+      const [url, detail] = await Promise.all([icon("playable-class", c.id), staticGet<{ specializations?: Ref[] }>(`playable-class/${c.id}`, "en_US")]);
+      if (url) classes[c.name] = url;
+      for (const sp of detail?.specializations ?? []) if (sp.id) owner.set(sp.id, c.name);
+    });
+    await inBatches(sIdx?.character_specializations ?? [], async (sp) => {
+      const cls = sp.id ? owner.get(sp.id) : null;
+      if (!sp.id || !sp.name || !cls) return;
+      const url = await icon("playable-specialization", sp.id);
+      if (url) specs[`${cls}|${sp.name}`] = url;
+    });
+    // An incomplete answer is not kept for a day: the next visit tries again.
+    if (Object.keys(specs).length < 36 || Object.keys(classes).length < 13) {
+      cacheLife("minutes");
+      return { classes, specs };
+    }
     cacheLife("days");
     return { classes, specs };
   } catch (e) {
