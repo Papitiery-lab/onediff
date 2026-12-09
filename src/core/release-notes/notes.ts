@@ -33,6 +33,7 @@ export const NOTES: ReleaseNote[] = [
           b("Sur la fiche d'un personnage : « Les meilleurs prennent plutôt ça » compare ton équipement à celui des meilleurs de ta spé.", "On a character sheet: \"The best players go for this instead\" compares your gear to the best players of your spec."),
           b("On montre l'usage, pas un taux de victoire par build.", "We show usage, not a win rate per build."),
           b("L'accueil WoW montre les 13 classes avec leurs spécialisations en icônes, et chaque classe a sa page. Les icônes d'objets et les races les plus jouées s'ajoutent à « Top par spé ».", "The WoW home shows the 13 classes with their specializations as icons, and each class has its own page. Item icons and the most played races join \"Top by spec\"."),
+          b("Recherche de personnage WoW : plus de choix de serveur en Retail (les suggestions couvrent tous les serveurs), barre plus haute comme sur les autres jeux. En Forever, les personnages déjà consultés sur ton appareil sont proposés en suggestion.", "WoW character search: no more realm picker in Retail (suggestions cover every realm), taller bar like the other games. In Forever, characters you already looked up on your device are suggested."),
           b("Le butin et le JcJ de WoW sont ouverts.", "WoW loot and PvP are now open."),
         ],
       },

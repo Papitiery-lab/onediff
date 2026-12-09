@@ -28,7 +28,7 @@ async function Search({ searchParams }: { searchParams: Promise<Record<string, s
   // A pseudo alone: every character of that name, from Raider.io.
   const hits = await searchCharacters(q);
   if (hits === null) return <EmptyState>{t("rioDown")}</EmptyState>;
-  const mine = hits.filter((h) => h.region === region);
+  const mine = typeof sp.region === "string" ? hits.filter((h) => h.region === region) : hits;
   const list = mine.length > 0 ? mine : hits;
   if (list.length === 1) redirect({ href: characterPath({ region: list[0].region as typeof region, realm: list[0].realmSlug, name: list[0].name }), locale });
   if (list.length === 0) return <NotFoundHelp message={t("noHit", { q })} name={q} />;
