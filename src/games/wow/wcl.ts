@@ -96,7 +96,7 @@ export type CharacterLogs = { best: number | null; median: number | null; bosses
 
 /** Warcraft Logs ranking of one character (best and median percentile, per boss) in the latest raid zone. Null when unknown or unreachable. */
 export async function getCharacterLogs(region: string, realmSlug: string, name: string): Promise<CharacterLogs | null> {
-  "use cache: remote";
+  "use cache";
   if (!hasWclKey()) return null;
   try {
     const esc = (v: string) => v.replace(/["\\]/g, "");

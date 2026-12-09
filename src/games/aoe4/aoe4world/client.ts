@@ -49,20 +49,20 @@ async function getJson<T>(path: string, timeoutMs = TIMEOUT_MS): Promise<T> {
 }
 
 export async function searchPlayers(query: string): Promise<PlayerSearchResult> {
-  "use cache: remote";
+  "use cache";
   cacheLife("minutes");
   return getJson(`/api/v0/players/search?query=${encodeURIComponent(query)}`);
 }
 
 export async function getPlayer(profileId: number): Promise<Player> {
-  "use cache: remote";
+  "use cache";
   cacheLife("minutes");
   return getJson(`/api/v0/players/${profileId}`);
 }
 
 /** The aoe4world profile of a Steam account (SteamID64), or null when it has none. */
 export async function getPlayerBySteamId(steamId: string): Promise<Player | null> {
-  "use cache: remote";
+  "use cache";
   cacheLife("hours");
   if (!/^\d{17}$/.test(steamId)) return null;
   try {
@@ -98,7 +98,7 @@ export async function getPlayerGames(
     withPlayer,
   }: { limit?: number; page?: number; leaderboard?: string; /** Only games where this player also played, on either side. */ withPlayer?: number } = {},
 ): Promise<GamesPage> {
-  "use cache: remote";
+  "use cache";
   cacheLife("minutes");
   const q = new URLSearchParams({ limit: String(limit), page: String(page) });
   const lb = gamesLeaderboard(leaderboard);
@@ -109,7 +109,7 @@ export async function getPlayerGames(
 
 /** One page of 50 games, kept for hours: reading a whole history is many requests, so each is cached long. */
 async function getGamesPageLong(profileId: number, page: number, leaderboard?: string): Promise<GamesPage> {
-  "use cache: remote";
+  "use cache";
   cacheLife("hours");
   const q = new URLSearchParams({ limit: "50", page: String(page) });
   const lb = gamesLeaderboard(leaderboard);
@@ -140,7 +140,7 @@ const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
  * Throws when a civ still fails, so a partial count is never cached.
  */
 export async function getCivGameCounts(profileId: number, civilizations: string[]): Promise<{ asOf: string; counts: [string, number][] }> {
-  "use cache: remote";
+  "use cache";
   cacheLife("days");
   const asOf = new Date().toISOString();
   const one = async (civilization: string): Promise<number> => {
@@ -165,7 +165,7 @@ export async function getLeaderboard(
   leaderboard: string,
   { page = 1, query, country }: { page?: number; query?: string; country?: string } = {},
 ): Promise<LeaderboardPage> {
-  "use cache: remote";
+  "use cache";
   cacheLife("minutes");
   const q = new URLSearchParams({ page: String(page) });
   if (query) q.set("query", query);
@@ -204,7 +204,7 @@ export async function getMapCivStats(leaderboard: string, mapId: number, f: Stat
 }
 
 export async function getGame(profileId: number, gameId: number): Promise<Game> {
-  "use cache: remote";
+  "use cache";
   cacheLife("days");
   return getJson(`/api/v0/players/${profileId}/games/${gameId}`);
 }
@@ -232,7 +232,7 @@ const summaryPath = (profileId: number, gameId: number) => `/players/${profileId
  * this every visit asked aoe4world again for the same missing summaries (139 times in 10 minutes).
  */
 export async function summaryOrMissing(profileId: number, gameId: number): Promise<GameSummary | null> {
-  "use cache: remote";
+  "use cache";
   let summary: GameSummary | { error?: string };
   try {
     summary = await getJson<GameSummary | { error?: string }>(summaryPath(profileId, gameId), SUMMARY_TIMEOUT_MS);

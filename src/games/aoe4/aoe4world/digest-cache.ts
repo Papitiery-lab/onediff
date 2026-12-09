@@ -12,7 +12,7 @@ import { digestGame, type GameDigest } from "@/games/aoe4/analysis/game-digest";
  * when the summary or the unit data can't be read.
  */
 export async function getGameDigest(profileId: number, gameId: number): Promise<GameDigest | null> {
-  "use cache: remote";
+  "use cache";
   cacheLife("days");
   const [summary, units] = await Promise.all([summaryOrMissing(profileId, gameId), getUnits()]);
   // No summary on aoe4world: an empty row, kept for hours like the missing summary itself.

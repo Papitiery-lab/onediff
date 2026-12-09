@@ -47,7 +47,7 @@ export const levelOf = (rating: number | null | undefined): string | null => {
 
 /** Length of a YouTube video in seconds (read once from its page, kept for days); null when unknown. */
 async function youtubeLength(id: string): Promise<number | null> {
-  "use cache: remote";
+  "use cache";
   cacheLife("days");
   try {
     const res = await fetch(`https://www.youtube.com/watch?v=${id}`, { headers: { "Accept-Language": "en" }, signal: AbortSignal.timeout(6000) });

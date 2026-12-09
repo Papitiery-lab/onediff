@@ -42,7 +42,7 @@ async function pulse<T>(path: string, params: Record<string, string | number>): 
 
 /** Characters whose name, BattleTag or pro nickname matches. Null when SC2 Pulse can't be reached. */
 export async function searchPlayers(query: string): Promise<SearchHit[] | null> {
-  "use cache: remote";
+  "use cache";
   const q = query.trim();
   if (q.length < 2) return [];
   try {
@@ -86,7 +86,7 @@ const PRO_LINKS = ["LIQUIPEDIA", "TWITCH", "YOUTUBE", "ALIGULAC", "TWITTER"];
 
 /** A player's page: the character, its 1v1 seasons and its last 1v1 games. "missing" for an unknown id, null when SC2 Pulse is down. */
 export async function getPlayer(id: number): Promise<PlayerProfile | "missing" | null> {
-  "use cache: remote";
+  "use cache";
   try {
     const [entities, teams, matches] = await Promise.all([
       pulse<RawEntities>("entities", { characterId: id }),

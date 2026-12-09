@@ -98,7 +98,7 @@ export function toCharacter(raw: Obj, currentSeason: string | null = null): Char
 
 /** "missing" when Raider.io has never seen the character; null when it can't be reached. */
 export async function getCharacter(region: string, realm: string, name: string, locale = "fr"): Promise<Character | "missing" | null> {
-  "use cache: remote";
+  "use cache";
   const base = { region, realm, name, locale };
   const fields = (seasons: string) => `gear,guild,mythic_plus_scores_by_season:${seasons},mythic_plus_ranks,mythic_plus_best_runs,mythic_plus_recent_runs,raid_progression`;
   const season = await getSeason();
@@ -152,7 +152,7 @@ export type Hit = { name: string; realm: string; realmSlug: string; region: stri
 
 /** Characters of that name on every realm (Raider.io's own search, the one behind its search bar). Null when unreachable. */
 export async function searchCharacters(term: string): Promise<Hit[] | null> {
-  "use cache: remote";
+  "use cache";
   const q = term.trim();
   if (q.length < 2) return [];
   try {
@@ -257,7 +257,7 @@ export type TopRun = {
 
 /** The best runs of the season in a region (20 a page), optionally for one dungeon slug. Null when unreachable. */
 export async function getTopRuns(season: string, region: string, dungeon: string, page: number): Promise<TopRun[] | null> {
-  "use cache: remote";
+  "use cache";
   const runs = await fetchTopRuns(season, region, dungeon, page);
   if (runs) cacheLife("minutes");
   else cacheLife("seconds");
