@@ -7,7 +7,7 @@ import type { EconomyReport } from "./economy";
 import { BAD_CHOICE, GOOD_CHOICE, isDefensiveChoice, realChoices } from "./choices";
 import type { Phase } from "./compositions";
 import type { CostOf } from "./economy";
-import { idleCheck, VILLAGER_RATE } from "./missed";
+import { idleCheck, villagerGoal, VILLAGER_RATE } from "./missed";
 import { placeInRange, playerMarks, proBenchmarkFor } from "./pro-benchmarks";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import type { Reading } from "./matchup";
@@ -329,10 +329,11 @@ export function topPriorities(input: {
     else if (r.key === "superiority") strengths.push(tl(`${r.title}, et bien exploitée : des villageois adverses tués.`, `${r.title}, and well used: enemy villagers killed.`));
     else if (r.key === "defenses-paid") strengths.push(tl("Tes défenses ont payé : moins de villageois perdus une fois posées.", "Your defenses paid off: fewer villagers lost once they were up."));
   }
-  // Villagers produced and the longest stop are landmarks now, not strengths (Martin, 09/12: they hit
-  // losers almost as often as winners). The bank strength is the exact mirror of the bank weakness.
-  if (facts.averageBank !== null && foeBank !== null && facts.averageBank <= THRESHOLDS.bankHigh && facts.averageBank + BANK_GAP <= foeBank)
-    strengths.push(tl(`Ressources bien dépensées : ${nf(facts.averageBank)} de réserve moyenne, contre ${nf(foeBank)} en face.`, `Resources well spent: ${nf(facts.averageBank)} average bank, against ${nf(foeBank)} on the other side.`));
+  // Villagers: kept as strengths (Martin, 09/12). No bank strength (Martin, 09/12): only the weakness stays.
+  const target = villagerGoal(me.civilization);
+  if (facts.villagersBuilt >= target) strengths.push(tl(`${facts.villagersBuilt} villageois produits : objectif de ${target} atteint.`, `${facts.villagersBuilt} villagers produced: the ${target} goal is reached.`));
+  // Not for the Vikings (Martin, 09/12).
+  else if (me.civilization !== "vikings" && facts.longestVillagerGap && facts.longestVillagerGap.to - facts.longestVillagerGap.from <= THRESHOLDS.villagerGap) strengths.push(tl("Production de villageois continue : jamais plus de 45 s d'arrêt avant le Château.", "Villager production kept going: never more than 45 s stopped before Castle Age."));
   if (feudal && feudal.diff <= -20) strengths.push(tl(`Féodal ${-feudal.diff} s plus tôt que la moyenne de ta civilisation à ton rang.`, `Feudal ${-feudal.diff} s sooner than the average for your civilization at your rank.`));
   // Team games: the role the viewer held for the team, when it paid off (team.ts).
   if (team && team.mine.role === "pressure" && facts.kills >= facts.losses && team.members.every((m) => m.army10 <= team.mine.army10))

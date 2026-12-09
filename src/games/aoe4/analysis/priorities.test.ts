@@ -30,10 +30,16 @@ describe("topPriorities", () => {
     expect(villagerGoal("jin_dynasty")).toBe(95);
     expect(villagerGoal("english")).toBe(100);
   });
-  it("praises a bank well under the other side's, never an absolute low bank alone (09/12)", () => {
+  it("has no bank strength any more, and keeps the villager strength (Martin, 09/12)", () => {
     const strong = topPriorities({ summary: game, me: r.player, facts: { ...r.facts, averageBank: 0 }, economy: null, ages: [], timings: [], income10: 700 }).strengths.join(" ");
-    expect(strong).toMatch(/Ressources bien dépensées : 0 de réserve moyenne, contre/);
-    expect(strong).not.toMatch(/villageois produits : objectif/);
+    expect(strong).not.toMatch(/Ressources bien dépensées/);
+    expect(strong).toMatch(/villageois produits : objectif de 95 atteint|Production de villageois continue/);
+  });
+  it("never praises a continuous villager production for the Vikings (Martin, 09/12)", () => {
+    const facts = { ...r.facts, villagersBuilt: 10, longestVillagerGap: { from: 100, to: 120 } };
+    const run = (civilization: string) => topPriorities({ summary: game, me: { ...r.player, civilization }, facts, economy: null, ages: [], timings: [], income10: 700 }).strengths.join(" ");
+    expect(run("english")).toMatch(/Production de villageois continue/);
+    expect(run("vikings")).not.toMatch(/Production de villageois continue/);
   });
   it("turns the good verdicts of the Fights tab into strengths, and only the good ones", () => {
     const readings = [

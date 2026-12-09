@@ -115,14 +115,6 @@ export function findings(f: GameFacts): Finding[] {
   const out: Finding[] = [];
   if (f.losses > 0 || f.kills > 0)
     out.push({ kind: "info", title: tl("Combats", "Fights"), detail: tl(`${f.kills} unités tuées pour ${f.losses} perdues.`, `${f.kills} units killed for ${f.losses} lost.`) });
-  // Villagers: landmarks, not strengths (Martin, 09/12: they hit losers almost as often as winners).
-  const gap = f.longestVillagerGap ? f.longestVillagerGap.to - f.longestVillagerGap.from : null;
-  if (f.villagersBuilt > 0)
-    out.push({
-      kind: "info",
-      title: tl("Villageois", "Villagers"),
-      detail: tl(`${f.villagersBuilt} produits${gap !== null ? `, plus longue pause de ${gap} s avant le Château` : ""}.`, `${f.villagersBuilt} produced${gap !== null ? `, longest stop ${gap} s before Castle Age` : ""}.`),
-    });
   if (f.feudalAt !== null) out.push({ kind: "info", title: tl("Féodal", "Feudal Age"), detail: tl(`Féodal à ${mmss(f.feudalAt)}.`, `Feudal Age at ${mmss(f.feudalAt)}.`) });
   if (f.castleAt !== null) out.push({ kind: "info", title: tl("Château", "Castle Age"), detail: tl(`Château à ${mmss(f.castleAt)}.`, `Castle Age at ${mmss(f.castleAt)}.`) });
   out.push({ kind: "info", title: tl("Rythme", "Pace"), detail: tl(`${f.apm} actions par minute.`, `${f.apm} actions per minute.`) });
