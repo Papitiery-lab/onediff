@@ -87,6 +87,7 @@ export function defenseReadings(summary: GameSummary, profileId: number, fights:
       const fmt = (n: number) => (Math.round(n * 10) / 10).toLocaleString(tl("fr-FR", "en-US"));
       if (rateBefore > 0 && rateAfter <= 0.6 * rateBefore)
         out.push({
+          key: "defenses-paid",
           tone: "good",
           title: tl("Les défenses ont payé", "Defenses paid off"),
           detail: tl(`Après le raid de ${clock(t0)}, ${team ? tl("ton équipe a", "your team") : tl("tu as", "you")} construit des défenses dès ${clock(tDef)}. Les pertes de villageois sont passées de ${fmt(rateBefore)} à ${fmt(rateAfter)} par minute dans les ${Math.round(span / 60)} minutes qui ont suivi.`, `After the ${clock(t0)} raid, ${team ? tl("ton équipe a", "your team") : tl("tu as", "you")} built defenses by ${clock(tDef)}. Villager losses dropped from ${fmt(rateBefore)} to ${fmt(rateAfter)} per minute over the next ${Math.round(span / 60)} minutes.`),

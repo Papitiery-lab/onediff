@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { ChevronDown, Crosshair } from "lucide-react";
-import type { GameReport, PlayerReport } from "@/games/aoe4/analysis/game";
+import type { GameReport, Opportunity, PlayerReport } from "@/games/aoe4/analysis/game";
 import type { Phase } from "@/games/aoe4/analysis/compositions";
 import { civLabel, formatTime } from "@/games/aoe4/aoe4world/labels";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -14,11 +14,14 @@ const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60))
 const pct = (x: number) => `${Math.round(x * 100)} %`;
 
 /** The opponents' mistakes, one short card per opponent (Martin, 06/12: "à résumer"). */
-export function Opportunities({ report }: { report: GameReport }) {
+/** One player's Top 3 and strengths (verdicts.ts), as plain data for the page. */
+export type VerdictLines = { top: { title: string; why: string }[]; strengths: string[] };
+
+export function Opportunities({ report, opportunities }: { report: GameReport; opportunities: Opportunity[] }) {
   const t = useTranslations("Aoe4GameReport");
   if (!report.me) return null;
-  const byOpponent = new Map<string, GameReport["opportunities"]>();
-  for (const o of report.opportunities) byOpponent.set(o.opponent, [...(byOpponent.get(o.opponent) ?? []), o]);
+  const byOpponent = new Map<string, Opportunity[]>();
+  for (const o of opportunities) byOpponent.set(o.opponent, [...(byOpponent.get(o.opponent) ?? []), o]);
   return (
     <section className="space-y-3">
       <h2 data-reveal className="text-lg font-semibold">
@@ -116,7 +119,7 @@ export function TeamView({ report, viewer }: { report: GameReport; viewer: numbe
 
 const KIND_COLOR = { strength: "text-success", weakness: "text-danger", info: "text-muted-foreground" } as const;
 
-function PlayerDetails({ p, open }: { p: PlayerReport; open: boolean }) {
+function PlayerDetails({ p, open, verdict }: { p: PlayerReport; open: boolean; verdict?: VerdictLines }) {
   const lang = useLocale() as Lang;
   const tx = useTranslations("Aoe4GameReport");
   return (
@@ -134,6 +137,17 @@ function PlayerDetails({ p, open }: { p: PlayerReport; open: boolean }) {
         <div className="min-w-0 space-y-2">
           <h3 className="text-sm font-medium text-muted-foreground">{tx("strengthsAndWeaknesses")}</h3>
           <ul className="space-y-2 text-sm">
+            {verdict?.strengths.map((s) => (
+              <li key={s} className="text-success">
+                {s}
+              </li>
+            ))}
+            {verdict?.top.map((w) => (
+              <li key={w.title}>
+                <span className="text-danger">{w.title}</span>
+                <span className="block text-muted-foreground">{w.why}</span>
+              </li>
+            ))}
             {p.findings.map((f) => (
               <li key={f.title}>
                 <span className={KIND_COLOR[f.kind]}>{f.title}</span>
@@ -174,14 +188,14 @@ function PlayerDetails({ p, open }: { p: PlayerReport; open: boolean }) {
   );
 }
 
-export function EveryPlayer({ report, openId }: { report: GameReport; openId?: number }) {
+export function EveryPlayer({ report, openId, verdicts }: { report: GameReport; openId?: number; verdicts?: Record<number, VerdictLines> }) {
   const t = useTranslations("Aoe4GameReport");
   return (
     <section className="space-y-3">
       <h2 data-reveal className="text-lg font-semibold">
         {t("eachPlayerInDetail")}</h2>
       {report.teams.flat().map((p) => (
-        <PlayerDetails key={p.profileId} p={p} open={openId ? p.profileId === openId : p === report.me} />
+        <PlayerDetails key={p.profileId} p={p} open={openId ? p.profileId === openId : p === report.me} verdict={verdicts?.[p.profileId]} />
       ))}
     </section>
   );

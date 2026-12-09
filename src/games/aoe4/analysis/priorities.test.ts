@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { GameSummary } from "@/games/aoe4/aoe4world/types";
 import summary from "./__fixtures__/game-263845103-summary.json";
 import { analyzeGame } from "./aoe4";
+import { villagerGoal } from "./missed";
 import { MIN_IMPACT, topPriorities } from "./priorities";
 
 const game = summary as unknown as GameSummary;
@@ -24,11 +25,30 @@ describe("topPriorities", () => {
     const { top } = topPriorities({ summary: game, me: { ...r.player, buildOrder: [] }, facts: { ...r.facts, averageBank: 0 }, economy: null, ages: [{ age: "feudal", mine: 300, average: 285, diff: 15 }], timings: [], income10: 700 });
     expect(top.find((p) => p.id === "feudal")).toBeUndefined();
   });
-  it("never blames the town centers of Order of the Dragon (no villager goal known yet)", () => {
-    for (const civilization of ["order_of_the_dragon"]) {
-      const { top } = topPriorities({ summary: game, me: { ...r.player, civilization }, facts: { ...r.facts, averageBank: 0 }, economy: null, ages: [], timings: [], income10: 700 });
-      expect(top.find((p) => p.id === "idle")).toBeUndefined();
-    }
+  it("holds the Jin to 95 villagers, every other civ to 100, the Order of the Dragon included (Martin, 09/12)", () => {
+    expect(villagerGoal("order_of_the_dragon")).toBe(100);
+    expect(villagerGoal("jin_dynasty")).toBe(95);
+    expect(villagerGoal("english")).toBe(100);
+  });
+  it("has no bank strength any more, and keeps the villager strength (Martin, 09/12)", () => {
+    const strong = topPriorities({ summary: game, me: r.player, facts: { ...r.facts, averageBank: 0 }, economy: null, ages: [], timings: [], income10: 700 }).strengths.join(" ");
+    expect(strong).not.toMatch(/Ressources bien dépensées/);
+    expect(strong).toMatch(/villageois produits : objectif de 95 atteint|Production de villageois continue/);
+  });
+  it("never praises a continuous villager production for the Vikings (Martin, 09/12)", () => {
+    const facts = { ...r.facts, villagersBuilt: 10, longestVillagerGap: { from: 100, to: 120 } };
+    const run = (civilization: string) => topPriorities({ summary: game, me: { ...r.player, civilization }, facts, economy: null, ages: [], timings: [], income10: 700 }).strengths.join(" ");
+    expect(run("english")).toMatch(/Production de villageois continue/);
+    expect(run("vikings")).not.toMatch(/Production de villageois continue/);
+  });
+  it("turns the good verdicts of the Fights tab into strengths, and only the good ones", () => {
+    const readings = [
+      { key: "raid-reaction" as const, tone: "good" as const, title: "Réaction aux raids : 3 sur 3", detail: "" },
+      { key: "superiority" as const, tone: "risky" as const, title: "Supériorité de 10:00 à 12:00", detail: "" },
+    ];
+    const { strengths } = topPriorities({ summary: game, me: { ...r.player, buildOrder: [] }, facts: { ...r.facts, kills: 0, losses: 0, averageBank: null }, economy: null, ages: [], timings: [], income10: 700, readings });
+    expect(strengths.join(" ")).toMatch(/Réaction aux raids : 3 sur 3 : des unités produites/);
+    expect(strengths.join(" ")).not.toMatch(/Supériorité/);
   });
   it("lists at most 3 strengths and never invents one on a game without data", () => {
     const { strengths } = run();

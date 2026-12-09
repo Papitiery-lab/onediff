@@ -7,13 +7,11 @@ import type { EconomyReport } from "./economy";
 import { BAD_CHOICE, GOOD_CHOICE, isDefensiveChoice, realChoices } from "./choices";
 import type { Phase } from "./compositions";
 import type { CostOf } from "./economy";
-import { townCenterIdle, VILLAGER_RATE } from "./missed";
+import { idleCheck, villagerGoal, VILLAGER_RATE } from "./missed";
 import { placeInRange, playerMarks, proBenchmarkFor } from "./pro-benchmarks";
-import { forcedStops } from "./pressure";
-import { ageupKind } from "./age-benchmark";
-import { idleBaseline } from "./rank-marks";
-import { VILLAGER_SECONDS, villagerWork } from "./villagers";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
+import type { Reading } from "./matchup";
+import type { ReflexReading } from "./reflexes";
 import { listing, sentence, variant } from "./phrasing";
 import { teamContext, type TeamContext } from "./team";
 
@@ -29,7 +27,7 @@ export const MIN_IMPACT = 1000;
 export const BANK_GAP = 300;
 
 export type Priority = {
-  id: "bank" | "idle" | "raids" | "fights" | "feudal" | "choices" | "pros" | "cover";
+  id: "bank" | "idle" | "raids" | "fights" | "feudal" | "choices" | "pros" | "cover" | "reflex";
   title: string;
   /** What the data says, one or two sentences. */
   why: string;
@@ -44,6 +42,8 @@ export type Priority = {
 };
 
 const nf = (n: number) => new Intl.NumberFormat(tl("fr-FR", "en-US")).format(Math.round(n));
+/** A trade score, two decimals at most, with the decimal mark of the language (×0,76). */
+const score = (n: number) => `×${new Intl.NumberFormat(tl("fr-FR", "en-US"), { maximumFractionDigits: 2 }).format(n)}`;
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
 const villagersLostBy = (p: SummaryPlayer) =>
   p.buildOrder.filter((it) => it.type === "Unit" && /(^|\/)(mounted_|gilded_)?villager$/.test(it.icon.replace(/\.png$/, ""))).reduce((n, it) => n + it.destroyed.length, 0);
@@ -59,6 +59,8 @@ export function topPriorities(input: {
   /** Unit trades by age (compositions.ts) and the unit costs: both needed for the unit-choice rule. */
   phases?: Phase[];
   cost?: CostOf;
+  /** Fights and defense readings (matchup.ts, defense.ts): their good verdicts become strengths here. */
+  readings?: Reading[];
 }): { top: Priority[]; strengths: string[]; team: TeamContext | null } {
   const { summary, me, facts, economy, ages } = input;
   const out: Priority[] = [];
@@ -100,31 +102,12 @@ export function topPriorities(input: {
   }
 
   // 2. Town center idle over the first minutes.
-  // Villager goal (Martin, 08/12): 100 for every civilization, 95 for the Jin (about 23 mounted villagers
-  // are almost sure by mid game). Order of the Dragon (gilded villagers) is left out until there is data.
-  const lowCap = me.civilization === "order_of_the_dragon";
-  const target = me.civilization === "jin_dynasty" ? 95 : 100;
-  const rawIdle = lowCap ? null : townCenterIdle(me, summary.duration, target);
-  // Villagers that did not come out because of an attack are not an idle town center (Martin, 08/12).
-  const denied = forcedStops(summary).filter((f) => f.victim === Number(me.profileId)).reduce((n, f) => n + f.denied, 0);
-  // Only what goes beyond the Conqueror winners of the same mode counts (08/12 audit): they too leave a
-  // median of about 1 000 resources to this estimate (age-ups, deliberate stops), and the rule fired on
-  // 6 winners in 10 without it.
-  const kind = ageupKind(summary.leaderboard, summary.players.filter((p) => Number(p.team) === Number(me.team)).length);
-  const baseline = idleBaseline(kind);
-  const idle = rawIdle && {
-    ...rawIdle,
-    idle: Math.max(0, rawIdle.idle - denied * VILLAGER_SECONDS),
-    missedResources: Math.max(0, Math.round((rawIdle.missedResources - denied * VILLAGER_SECONDS * VILLAGER_RATE) / 50) * 50),
-  };
-  // And only when the viewer's town centers really produced less than the other side's by 15:00 (standard
-  // villagers, a Jin mounted villager weighs its 35 s): fired on 23 % of winners instead of 64 %.
-  const at = Math.min(900, summary.duration);
-  const myWork = villagerWork(me, at);
-  const foeWork = foes.length ? foes.reduce((n, p) => n + villagerWork(p, at), 0) / foes.length : null;
-  const behind = foeWork === null || myWork < foeWork;
+  // One rule, shared with the Economy tab (missed.ts idleCheck, Martin 09/12: never two verdicts).
+  const check = idleCheck(summary, me);
+  const idle = check?.idle ?? null;
+  const { baseline = 0, at = Math.min(900, summary.duration), myWork = 0, foeWork = null } = check ?? {};
   const allyWork = allies.length ? allies.reduce((n, m) => n + m.villagers15, 0) / allies.length : null;
-  const idleImpact = idle && behind ? Math.max(0, idle.missedResources - baseline) : 0;
+  const idleImpact = check?.impact ?? 0;
   if (idle && idleImpact >= 500) {
     out.push({
       id: "idle",
@@ -252,7 +235,7 @@ export function topPriorities(input: {
         worstScore = mine.score;
         const bad = real.filter((u) => u.score! < 1).slice(0, 2).map((u) => `${u.label} (${u.count})`).join(tl(" et ", " and "));
         const better = mine.best.filter((b) => b.score > Math.max(1, mine.score! * 1.5)).slice(0, 2).map((b) => b.label).join(tl(" ou ", " or "));
-        choiceWhy = tl(`${sentence(ageName)}, tes ${bad} perdent leurs échanges contre ${enemy} (×${mine.score.toFixed(1)} ; au-dessus de ×1, une unité gagne).`, `${sentence(ageName)}, your ${bad} lose their trades against ${enemy} (×${mine.score.toFixed(1)}; above ×1 a unit wins).`);
+        choiceWhy = tl(`${sentence(ageName)}, tes ${bad} perdent leurs échanges contre ${enemy} (${score(mine.score)} ; au-dessus de ×1, une unité gagne).`, `${sentence(ageName)}, your ${bad} lose their trades against ${enemy} (${score(mine.score)}; above ×1 a unit wins).`);
         choiceFix = better
           ? say("choices-f", [
               [`Face à cette armée, passe sur ${better} : ils gagnent l'échange.`, `Against this army, switch to ${better}: they win the trade.`],
@@ -274,7 +257,7 @@ export function topPriorities(input: {
       why: `${choiceWhy} ${tl(`Environ ${nf(choiceCost)} ressources mal placées.`, `About ${nf(choiceCost)} resources misplaced.`)}`,
       fix: choiceFix,
       impact: Math.round(choiceCost / 50) * 50,
-      metric: { label: tl("Score des échanges", "Trade score"), value: `×${worstScore.toFixed(1)}`, ref: tl(`repère : au moins ×${BAD_CHOICE}`, `mark: at least ×${BAD_CHOICE}`), ratio: Math.min(1, worstScore) },
+      metric: { label: tl("Score des échanges", "Trade score"), value: score(worstScore), ref: tl(`repère : au-dessus de ${score(BAD_CHOICE)}`, `mark: above ${score(BAD_CHOICE)}`), ratio: Math.min(1, worstScore) },
       view: "combats",
     });
 
@@ -331,6 +314,34 @@ export function topPriorities(input: {
     });
   }
 
+  // 9. Reflexes against heavy cavalry in Feudal Age and against a tower rush (reflexes.ts, Martin 09/12).
+  const badReflex = (input.readings ?? [])
+    .filter((r): r is ReflexReading => (r.key === "cav-answer" || r.key === "tower-rush") && r.tone === "bad")
+    .map((r) => ({ r, lost: r.villagersLost }))
+    .sort((a, b) => b.lost - a.lost)[0];
+  if (badReflex) {
+    const rush = badReflex.r.key === "tower-rush";
+    out.push({
+      id: "reflex",
+      title: rush
+        ? say("reflex-t", [["Réponds au tower rush sans tour", "Answer a tower rush without towers"], ["Casse le tower rush", "Break the tower rush"]])
+        : say("reflex-t", [["Des lanciers contre la cavalerie lourde", "Spearmen against heavy cavalry"], ["Arrête la cavalerie lourde dès la Féodale", "Stop heavy cavalry in Feudal Age"]]),
+      why: badReflex.r.detail,
+      fix: rush
+        ? say("reflex-f", [
+            ["Déplace l'or vers un autre filon tout de suite, et mets le bois dans des archers puis des béliers : la tour tombe, tes villageois restent en vie.", "Move gold to another deposit right away, and put wood into archers then rams: the tower falls, your villagers live."],
+            ["Ne pose pas de tour en face de sa tour : un camp de mineurs ailleurs, des archers, puis des béliers.", "Don't build a tower against their tower: a mining camp elsewhere, archers, then rams."],
+          ])
+        : say("reflex-f", [
+            ["Dès les premiers cavaliers lourds, lance des lanciers en continu et pose une tour sur ta ligne d'or.", "At the first heavy riders, train spearmen nonstop and put a tower on your gold line."],
+            ["Garde une caserne prête : 5 lanciers dans la minute qui suit les premiers chevaliers.", "Keep a barracks ready: 5 spearmen within a minute of the first knights."],
+          ]),
+      impact: badReflex.lost * 150,
+      metric: { label: tl("Villageois perdus ensuite", "Villagers lost after"), value: String(badReflex.lost), ref: tl("repère : réponse en moins de 2 minutes", "mark: an answer within 2 minutes"), ratio: Math.min(1, badReflex.lost / 15) },
+      view: "combats",
+    });
+  }
+
   const kept = out.filter((p) => p.impact >= MIN_IMPACT).sort((a, b) => b.impact - a.impact);
 
   // Strengths: the mirror of each rule above, with the same marks (nothing new is invented), most telling first.
@@ -339,9 +350,21 @@ export function topPriorities(input: {
   if (facts.kills > 0 && facts.losses > 0 && facts.kills / facts.losses >= THRESHOLDS.tradeGood) strengths.push(tl(`${facts.kills} unités détruites pour ${facts.losses} perdues : tes combats rapportent.`, `${facts.kills} units destroyed for ${facts.losses} lost: your fights pay off.`));
   if (lostFoes >= 8 && lostMine * 1.5 <= lostFoes) strengths.push(tl(`Seulement ${lostMine} villageois perdus contre ${Math.round(lostFoes)} en face : tes raids passent, les leurs non.`, `Only ${lostMine} villagers lost against ${Math.round(lostFoes)} on the other side: your raids land, theirs don't.`));
   if (proStrength) strengths.push(proStrength);
-  if (!lowCap && facts.villagersBuilt >= target) strengths.push(tl(`${facts.villagersBuilt} villageois produits : objectif de ${target} atteint.`, `${facts.villagersBuilt} villagers produced: the ${target} goal is reached.`));
-  else if (facts.longestVillagerGap && facts.longestVillagerGap.to - facts.longestVillagerGap.from <= THRESHOLDS.villagerGap) strengths.push(tl("Production de villageois continue : jamais plus de 45 s d'arrêt avant le Château.", "Villager production kept going: never more than 45 s stopped before Castle Age."));
-  if (facts.averageBank !== null && facts.bank && facts.averageBank < THRESHOLDS.bankLow) strengths.push(tl(`Ressources bien dépensées : réserve moyenne ${nf(facts.averageBank)}.`, `Resources well spent: average bank ${nf(facts.averageBank)}.`));
+  // Good verdicts the Fights tab already gives (Martin, 09/12): one rule, shown in both places.
+  for (const r of input.readings ?? []) {
+    if (r.tone !== "good") continue;
+    if (r.key === "raid-reaction")
+      strengths.push(tl(`${r.title} : des unités produites dans la minute pour répondre.`, `${r.title}: units trained within the minute to answer.`));
+    else if (r.key === "superiority") strengths.push(tl(`${r.title}, et bien exploitée : des villageois adverses tués.`, `${r.title}, and well used: enemy villagers killed.`));
+    // No strength for a good answer to heavy cavalry: 09/12 audit, it hit winners (44 %) no more than the rest.
+    else if (r.key === "tower-rush") strengths.push(tl("Tower rush bien géré : or déplacé, archers et engins de siège, sans tour en réponse.", "Tower rush well handled: gold moved, archers and siege, no tower in answer."));
+    else if (r.key === "defenses-paid") strengths.push(tl("Tes défenses ont payé : moins de villageois perdus une fois posées.", "Your defenses paid off: fewer villagers lost once they were up."));
+  }
+  // Villagers: kept as strengths (Martin, 09/12). No bank strength (Martin, 09/12): only the weakness stays.
+  const target = villagerGoal(me.civilization);
+  if (facts.villagersBuilt >= target) strengths.push(tl(`${facts.villagersBuilt} villageois produits : objectif de ${target} atteint.`, `${facts.villagersBuilt} villagers produced: the ${target} goal is reached.`));
+  // Not for the Vikings (Martin, 09/12).
+  else if (me.civilization !== "vikings" && facts.longestVillagerGap && facts.longestVillagerGap.to - facts.longestVillagerGap.from <= THRESHOLDS.villagerGap) strengths.push(tl("Production de villageois continue : jamais plus de 45 s d'arrêt avant le Château.", "Villager production kept going: never more than 45 s stopped before Castle Age."));
   if (feudal && feudal.diff <= -20) strengths.push(tl(`Féodal ${-feudal.diff} s plus tôt que la moyenne de ta civilisation à ton rang.`, `Feudal ${-feudal.diff} s sooner than the average for your civilization at your rank.`));
   // Team games: the role the viewer held for the team, when it paid off (team.ts).
   if (team && team.mine.role === "pressure" && facts.kills >= facts.losses && team.members.every((m) => m.army10 <= team.mine.army10))

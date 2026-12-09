@@ -165,6 +165,9 @@ export type SummaryPlayer = {
     stone: number[];
     wood: number[];
     oliveoil?: number[];
+    /** Gathering rates per minute, same samples. */
+    goldPerMin?: number[];
+    woodPerMin?: number[];
   };
   buildOrder: BuildOrderItem[];
   analysis?: { landmarks?: { gameTime: number; newAge: number | null; name: string }[] };
