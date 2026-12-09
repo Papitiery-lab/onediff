@@ -12,6 +12,7 @@ import { goalProgress, isRegion, readGoal } from "@/games/wow/model";
 import { ArmorySection, TalentTreeSection } from "@/games/wow/components/armory";
 import { AchievementsBlock, GuildLink, LogsBlock, ProfessionsBlock, PvpBlock, RatingsStrip, SeasonsBlock } from "@/games/wow/components/sheet-parts";
 import { ClassIcon } from "@/games/wow/components/class-icon";
+import { TopCompare } from "@/games/wow/components/top-compare";
 import { FavoriteButton } from "@/games/wow/components/favorites";
 import { GoalBar, NotFoundHelp, WowSources } from "@/games/wow/components/wow-parts";
 
@@ -124,6 +125,11 @@ async function Fiche({ params, searchParams }: { params: Promise<{ region: strin
       </section>
 
       {rio && <SeasonsBlock seasons={rio.seasons} names={seasonNames} />}
+      {rio && rio.spec && (
+        <Suspense fallback={null}>
+          <TopCompare region={region} realm={realm} name={name} cls={rio.cls} spec={rio.spec} />
+        </Suspense>
+      )}
 
       {rows.length > 0 && (
         <section className="space-y-2">

@@ -1,0 +1,151 @@
+/**
+ * "What the best players of a spec wear and pick", read from Raider.io character profiles (public, no key).
+ * Everything here is pure (no network) so it is tested on simulated profiles: the live shape of Raider.io's
+ * `gear` and `talents` fields could not be checked from the cloud, so the reader is tolerant and skips what it does not know.
+ */
+
+type Obj = Record<string, unknown>;
+const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
+const str = (v: unknown): string | null => (typeof v === "string" && v ? v : null);
+const obj = (v: unknown): Obj | null => (v && typeof v === "object" && !Array.isArray(v) ? (v as Obj) : null);
+
+export type BuildItem = { id: number; name: string; ilvl: number; enchant: number | null; gems: number[] };
+export type TopBuild = {
+  name: string;
+  realm: string;
+  region: string;
+  cls: string;
+  spec: string;
+  ilvl: number | null;
+  /** Talent import string (what the game's "import loadout" takes). */
+  code: string | null;
+  /** Talent names when Raider.io gives them. */
+  talents: string[];
+  /** Equipment by slot key ("head", "finger1", "trinket2"…). */
+  items: Record<string, BuildItem>;
+};
+
+/** Raider.io's slot keys, in display order. Rings and trinkets are counted together (see SLOT_GROUP). */
+export const BUILD_SLOTS = ["head", "neck", "shoulder", "back", "chest", "wrist", "hands", "waist", "legs", "feet", "finger1", "finger2", "trinket1", "trinket2", "mainhand", "offhand"] as const;
+export const SLOT_GROUP: Record<string, string> = { finger1: "finger", finger2: "finger", trinket1: "trinket", trinket2: "trinket" };
+const group = (slot: string) => SLOT_GROUP[slot] ?? slot;
+
+/** One Raider.io profile (fields gear and talents) as a build. Null when it has no name or no gear at all. */
+export function toTopBuild(raw: unknown): TopBuild | null {
+  const r = obj(raw);
+  const name = r && str(r.name);
+  if (!r || !name) return null;
+  const gear = obj(r.gear);
+  const rawItems = obj(gear?.items) ?? {};
+  const items: Record<string, BuildItem> = {};
+  for (const [slot, v] of Object.entries(rawItems)) {
+    const it = obj(v);
+    const id = it && num(it.item_id);
+    if (!it || !id) continue;
+    const gems = Array.isArray(it.gems) ? it.gems.flatMap((g) => (typeof g === "number" ? [g] : [])) : [];
+    items[slot.toLowerCase()] = { id, name: str(it.name) ?? `#${id}`, ilvl: num(it.item_level) ?? 0, enchant: num(it.enchant), gems };
+  }
+  if (Object.keys(items).length === 0) return null;
+  const tl = obj(r.talentLoadout) ?? obj(r.talents_loadout) ?? obj(r.talents);
+  const code = str(tl?.loadout_text) ?? str(r.talents_string);
+  const nodes = Array.isArray(tl?.loadout) ? (tl!.loadout as unknown[]) : [];
+  const talents = nodes.flatMap((n) => {
+    const o = obj(n);
+    const entry = obj(o?.entry);
+    const spell = obj(entry?.spell) ?? obj(obj(obj(o?.node)?.entries)?.[0]);
+    const label = str(spell?.name) ?? str(entry?.name);
+    return label ? [label] : [];
+  });
+  return { name, realm: str(r.realm) ?? "", region: str(r.region) ?? "", cls: str(r.class) ?? "", spec: str(r.active_spec_name) ?? "", ilvl: num(gear?.item_level_equipped), code, talents, items };
+}
+
+export type Share<T> = T & { count: number; share: number };
+export type BuildStats = {
+  players: number;
+  avgIlvl: number | null;
+  /** The most played talent import strings. */
+  codes: Share<{ code: string }>[];
+  talents: Share<{ name: string }>[];
+  /** Per slot group: the most worn items. */
+  items: { slot: string; items: Share<{ id: number; name: string; ilvl: number }>[] }[];
+  /** Per slot group: the most used enchant ids. */
+  enchants: { slot: string; best: Share<{ id: number }>[] }[];
+  gems: Share<{ id: number }>[];
+};
+
+const rank = <T extends { count: number }>(m: Map<string, T>, n: number, limit: number) =>
+  [...m.values()].sort((a, b) => b.count - a.count).slice(0, limit).map((x) => ({ ...x, share: n ? x.count / n : 0 }));
+
+/** What the players have in common. A player counts once per item, enchant, gem or talent. Shares are among the players read. */
+export function buildStats(players: TopBuild[], limits = { codes: 3, talents: 30, items: 3, gems: 5 }): BuildStats {
+  const n = players.length;
+  const codes = new Map<string, { code: string; count: number }>();
+  const talents = new Map<string, { name: string; count: number }>();
+  const items = new Map<string, Map<string, { id: number; name: string; ilvl: number; count: number }>>();
+  const enchants = new Map<string, Map<string, { id: number; count: number }>>();
+  const gems = new Map<string, { id: number; count: number }>();
+  for (const p of players) {
+    if (p.code) codes.set(p.code, { code: p.code, count: (codes.get(p.code)?.count ?? 0) + 1 });
+    for (const t of new Set(p.talents)) talents.set(t, { name: t, count: (talents.get(t)?.count ?? 0) + 1 });
+    const seenItem = new Set<string>();
+    const seenEnchant = new Set<string>();
+    const seenGem = new Set<number>();
+    for (const [slot, it] of Object.entries(p.items)) {
+      const g = group(slot);
+      if (!seenItem.has(`${g}:${it.id}`)) {
+        seenItem.add(`${g}:${it.id}`);
+        const m = items.get(g) ?? new Map();
+        const cur = m.get(String(it.id)) ?? { id: it.id, name: it.name, ilvl: 0, count: 0 };
+        cur.count += 1;
+        cur.ilvl = Math.max(cur.ilvl, it.ilvl);
+        m.set(String(it.id), cur);
+        items.set(g, m);
+      }
+      if (it.enchant && !seenEnchant.has(`${g}:${it.enchant}`)) {
+        seenEnchant.add(`${g}:${it.enchant}`);
+        const m = enchants.get(g) ?? new Map();
+        m.set(String(it.enchant), { id: it.enchant, count: (m.get(String(it.enchant))?.count ?? 0) + 1 });
+        enchants.set(g, m);
+      }
+      for (const gem of it.gems)
+        if (!seenGem.has(gem)) {
+          seenGem.add(gem);
+          gems.set(String(gem), { id: gem, count: (gems.get(String(gem))?.count ?? 0) + 1 });
+        }
+    }
+  }
+  const order = (s: string) => {
+    const i = (BUILD_SLOTS as readonly string[]).findIndex((x) => group(x) === s);
+    return i < 0 ? 99 : i;
+  };
+  const ilvls = players.flatMap((p) => (p.ilvl ? [p.ilvl] : []));
+  return {
+    players: n,
+    avgIlvl: ilvls.length ? Math.round((ilvls.reduce((a, b) => a + b, 0) / ilvls.length) * 10) / 10 : null,
+    codes: rank(codes, n, limits.codes),
+    talents: rank(talents, n, limits.talents),
+    items: [...items.entries()].sort((a, b) => order(a[0]) - order(b[0])).map(([slot, m]) => ({ slot, items: rank(m, n, limits.items) })),
+    enchants: [...enchants.entries()].sort((a, b) => order(a[0]) - order(b[0])).map(([slot, m]) => ({ slot, best: rank(m, n, 2) })),
+    gems: rank(gems, n, limits.gems),
+  };
+}
+
+export type Gap = { slot: string; kind: "item" | "enchant"; mine: string | null; best: string; share: number };
+
+/** Where a player differs from what most of the best players do (only when a majority-ish 40 % does the same thing). Pure. */
+export function compareToTop(mine: TopBuild, stats: BuildStats, minShare = 0.4): Gap[] {
+  const out: Gap[] = [];
+  for (const { slot, items } of stats.items) {
+    const top = items[0];
+    if (!top || top.share < minShare) continue;
+    const worn = Object.entries(mine.items).filter(([s]) => group(s) === slot).map(([, it]) => it);
+    if (worn.length > 0 && !worn.some((w) => w.id === top.id)) out.push({ slot, kind: "item", mine: worn[0].name, best: top.name, share: top.share });
+  }
+  for (const { slot, best } of stats.enchants) {
+    const top = best[0];
+    if (!top || top.share < minShare) continue;
+    const worn = Object.entries(mine.items).filter(([s]) => group(s) === slot).map(([, it]) => it);
+    if (worn.length > 0 && !worn.some((w) => w.enchant === top.id)) out.push({ slot, kind: "enchant", mine: worn[0].enchant ? `#${worn[0].enchant}` : null, best: `#${top.id}`, share: top.share });
+  }
+  return out;
+}

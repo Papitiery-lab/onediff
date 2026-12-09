@@ -25,8 +25,9 @@ describe("analyzeGame", () => {
     expect(result.facts.losses).toBe(13);
   });
 
-  it("keeps a fast Feudal as a landmark, not a strength", () => {
-    expect(result.findings.find((f) => f.title === "Passage en Féodal rapide")?.kind).toBe("info");
+  it("keeps only neutral landmarks: every verdict comes from the Top 3 (09/12)", () => {
+    expect(result.findings.length).toBeGreaterThan(0);
+    expect(result.findings.every((f) => f.kind === "info")).toBe(true);
   });
 
   it("returns null for a player not in the game", () => {

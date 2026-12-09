@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import summary from "./__fixtures__/game-263845103-summary.json";
 import type { GameSummary } from "@/games/aoe4/aoe4world/types";
 import { BANK_WEIGHT, bankPhase, bankSamples, bankSummary, type BankSample } from "./bank";
-import { computeFacts, findings } from "./aoe4";
+import { computeFacts } from "./aoe4";
 
 const game = summary as unknown as GameSummary;
 
@@ -44,9 +44,6 @@ describe("weighted bank on a real game", () => {
       const samples = bankSamples(p, f);
       expect(samples.every((x) => x.at >= 300)).toBe(true);
     }
-    const papi = computeFacts(game.players.find((p) => p.name === "Papitiery")!);
-    const text = findings(papi).find((x) => x.title.includes("ressources"));
-    if (text) expect(text.detail).toMatch(/Réserve moyenne/);
   });
 });
 

@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { buildStats, toTopBuild, type BuildStats, type TopBuild } from "./topbuilds";
 
 // Raider.io public API (https://raider.io/api): no key, about 300 requests a minute per IP, credit Raider.io with a link.
 // Retail only. Every call is cached so a page view rarely reaches Raider.io.
@@ -367,4 +368,50 @@ export async function getSpecUsage(season: string, region = "world", dungeon = "
   }
   cacheLife("hours");
   return { runs: runs.length, specs: specUsage(runs), comps: compositions(runs) };
+}
+
+/** One character as a build (gear with enchants and gems, talent string). Raider.io's `talents` field is tried first; a refusal falls back to gear alone. Null when unknown or unreachable. */
+export async function getBuildProfile(region: string, realm: string, name: string): Promise<TopBuild | null> {
+  "use cache: remote";
+  try {
+    const call = (fields: string) => fetch(`${RAIDERIO}/api/v1/characters/profile?${new URLSearchParams({ region, realm, name, fields })}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
+    let res = await call("gear,talents");
+    if (res.status === 400) res = await call("gear");
+    if (!res.ok) throw new Error(`Raider.io ${res.status}`);
+    cacheLife("hours");
+    return toTopBuild(await res.json());
+  } catch (e) {
+    console.error(e);
+    cacheLife("minutes");
+    return null;
+  }
+}
+
+/** How many of the best players of a spec are read (one profile request each, cached for hours). */
+const TOP_PLAYERS = 20;
+
+/** What the best Mythic+ players of a spec wear and pick: reads the best runs of the season, takes the first distinct players of that spec, reads their profiles. Null when nothing could be read. */
+export async function getTopBuilds(season: string, cls: string, spec: string): Promise<{ stats: BuildStats; players: TopBuild[] } | null> {
+  "use cache: remote";
+  const pages = await Promise.all([0, 1, 2, 3, 4].map((i) => getTopRuns(season, "world", "", i)));
+  const seen = new Set<string>();
+  const who: { region: string; realm: string; name: string }[] = [];
+  for (const run of pages.flatMap((p) => p ?? []))
+    for (const m of run.roster) {
+      const key = `${m.region}/${m.realmSlug}/${m.name}`;
+      if (m.cls !== cls || m.spec !== spec || !m.realmSlug || seen.has(key)) continue;
+      seen.add(key);
+      who.push({ region: m.region, realm: m.realmSlug, name: m.name });
+    }
+  const picked = who.slice(0, TOP_PLAYERS);
+  const read: (TopBuild | null)[] = [];
+  // Five at a time: politeness towards Raider.io.
+  for (let i = 0; i < picked.length; i += 5) read.push(...(await Promise.all(picked.slice(i, i + 5).map((w) => getBuildProfile(w.region, w.realm, w.name)))));
+  const players = read.flatMap((x) => (x && x.items ? [{ ...x, cls: x.cls || cls, spec: x.spec || spec }] : []));
+  if (players.length < 3) {
+    cacheLife("minutes");
+    return null;
+  }
+  cacheLife("hours");
+  return { stats: buildStats(players), players };
 }

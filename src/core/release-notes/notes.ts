@@ -27,6 +27,14 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("WoW : le build des meilleurs, spé par spé", "WoW: the best players' build, spec by spec"),
+        items: [
+          b("Nouvelle page « Top par spé » (Méta PvE) : pour chaque spécialisation, les talents à copier en un clic, l'équipement le plus porté par emplacement, les enchantements et les gemmes des meilleurs joueurs de la saison, avec le pourcentage d'usage.", "New \"Top by spec\" page (PvE Meta): for each specialization, talents to copy in one click, the most worn gear per slot, and the enchants and gems of the season's best players, with usage percentages."),
+          b("Sur la fiche d'un personnage : « Les meilleurs prennent plutôt ça » compare ton équipement à celui des meilleurs de ta spé.", "On a character sheet: \"The best players go for this instead\" compares your gear to the best players of your spec."),
+          b("On montre l'usage, pas un taux de victoire par build.", "We show usage, not a win rate per build."),
+        ],
+      },
+      {
         title: b("AoE IV : analyse de partie", "AoE IV: game analysis"),
         items: [
           b("Nouveau dans « Progresser » : tes chiffres face aux gagnants de ton rang et du rang au-dessus (villageois à 15:00, revenu à 10:00, réserve, villageois perdus, actions par minute), dans ton mode de jeu.", "New in \"Improve\": your numbers against the winners of your rank and the rank above (villagers by 15:00, income at 10:00, bank, villagers lost, actions per minute), in your game mode."),
@@ -34,6 +42,10 @@ export const NOTES: ReleaseNote[] = [
           b("Ordre du Dragon : les villageois dorés comptent enfin comme des villageois (ils étaient pris pour de l'armée).", "Order of the Dragon: gilded villagers finally count as villagers (they were taken for army)."),
           b("En 2v2, 3v3 et 4v4, le Top 3 tient compte de tes coéquipiers : le rôle de chacun (pression, économie, défense), un conseil quand ton allié se fait raider alors que tu as la plus grosse armée, et un mot quand l'équipe adverse te prend pour cible.", "In 2v2, 3v3 and 4v4, the Top 3 takes your teammates into account: everyone's role (pressure, economy, defense), a tip when your ally gets raided while you hold the biggest army, and a note when the other team targets you."),
           b("Des conseils réécrits : plus courts, le chiffre d'abord, une action concrète, et plusieurs tournures pour ne pas relire la même phrase à chaque partie.", "Rewritten tips: shorter, the number first, one concrete action, and several wordings so you don't read the same sentence every game."),
+          b("Une seule règle par point : la page de partie ne peut plus se contredire. Les anciens encarts « Ce qui a marché / À travailler » et le reproche « Château tardif » disparaissent ; les fiches de chaque joueur et « Leurs erreurs à exploiter » reprennent le même Top 3.", "One rule per point: the game page can no longer contradict itself. The old \"What worked / To work on\" boxes and the \"late Castle Age\" remark are gone; each player's card and \"Their mistakes to exploit\" use the same Top 3."),
+          b("Nouveaux points forts : bonne réaction aux raids, supériorité bien exploitée, défenses qui ont payé. La réserve n'est plus qu'un point à travailler.", "New strengths: a good answer to raids, an edge well used, defenses that paid off. The bank is now only a point to work on."),
+          b("Deux réflexes lus dans la partie : lanciers ou tour face à la cavalerie lourde en Féodal (reproché seulement si des villageois tombent), et en 1v1 la bonne réponse à un tower rush : de l'or ailleurs, archers et engins de siège, pas de tour contre une tour.", "Two reflexes read from the game: spearmen or a tower against heavy cavalry in Feudal Age (only flagged when villagers die), and in 1v1 the right answer to a tower rush: gold elsewhere, archers and siege, no tower against a tower."),
+          b("Ordre du Dragon : le centre-ville est de nouveau jugé, avec le même objectif de 100 villageois que les autres civilisations (seuls les Jin restent à 95).", "Order of the Dragon: the Town Center is judged again, with the same 100-villager goal as the other civilizations (only the Jin stay at 95)."),
         ],
       },
       {

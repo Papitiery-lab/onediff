@@ -17,6 +17,8 @@ import { itemKey } from "@/games/aoe4/analysis/game";
 import { matchupReport } from "@/games/aoe4/analysis/matchup";
 import { townCenterIdle } from "@/games/aoe4/analysis/missed";
 import { forcedStops } from "@/games/aoe4/analysis/pressure";
+import { defenseReadings } from "@/games/aoe4/analysis/defense";
+import { guardedDefenseReadings, reflexReadings } from "@/games/aoe4/analysis/reflexes";
 import { topPriorities } from "@/games/aoe4/analysis/priorities";
 import { playerMarks } from "@/games/aoe4/analysis/pro-benchmarks";
 import { townCenterSummary, villagerTimes } from "@/games/aoe4/analysis/villagers";
@@ -61,7 +63,9 @@ test("extract", { timeout: 3_600_000 }, async () => {
         const mu = matchupReport(s, id);
         const eco = economyReport(s, id, mu?.fights ?? [], cost);
         const myEco = eco?.players.find((p) => p.profileId === id);
-        const { top, strengths } = topPriorities({ summary: s, me, facts, economy: eco, ages: [], timings: [], income10: myEco?.income10 ?? null, phases, cost });
+        const reflexes = reflexReadings(s, id);
+        const readings = [...(mu?.readings ?? []), ...guardedDefenseReadings(defenseReadings(s, id, mu?.fights ?? [], mu?.villagerDeaths.mine ?? []), reflexes)];
+        const { top, strengths } = topPriorities({ summary: s, me, facts, economy: eco, ages: [], timings: [], income10: myEco?.income10 ?? null, phases, cost, readings });
         const vil = villagerTimes(me);
         const vdead = villagerDeaths(me);
         const alive = (t: number) => by(vil, t) + vil.filter((x) => x === 0).length - vdead.filter((x) => x <= t).length;
@@ -109,8 +113,8 @@ test("extract", { timeout: 3_600_000 }, async () => {
             idle: idle100 && { window: idle100.window, idle: idle100.idle, missed: idle100.missedResources, tcs: idle100.townCenters },
             denied,
             tcMax: townCenterSummary(me).max, secondTc: marks.secondTc ?? null, firstArmy: marks.firstArmy ?? null, army7: marks.army7 ?? null, army10: marks.army10 ?? null,
-            choice, mil,
-            top: top.map((p) => ({ id: p.id, impact: p.impact, ...(process.env.AUDIT_TEXT ? { title: p.title, why: p.why, fix: p.fix } : {}) })), strengths: strengths.length,
+            choice, mil, reflexes: reflexes.map((r) => ({ key: r.key, good: r.good, lost: r.villagersLost })),
+            top: top.map((p) => ({ id: p.id, impact: p.impact, ...(process.env.AUDIT_TEXT ? { title: p.title, why: p.why, fix: p.fix } : {}) })), strengths: strengths.length, strengthsAll: strengths,
             ...(process.env.AUDIT_TEXT ? { strengthsText: strengths, name: me.name } : {}),
             scores: me.scores, gathered: me.totalResourcesGathered, spent: me.totalResourcesSpent,
           }),

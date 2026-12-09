@@ -1,8 +1,7 @@
 import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
-import { BANK_PHASE_LABEL } from "./bank";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { label, resolve } from "@/games/aoe4/data/names";
-import { computeFacts, findings, THRESHOLDS, type Finding, type GameFacts } from "./aoe4";
+import { computeFacts, findings, type Finding, type GameFacts } from "./aoe4";
 import { isVillagerKey } from "./unit-kinds";
 
 /**
@@ -35,11 +34,8 @@ export type Opportunity = { opponent: string; title: string; detail: string };
 export type GameReport = {
   me: PlayerReport | null;
   teams: PlayerReport[][];
-  /** Mistakes of the opposing team that could be punished, from the viewer's side. */
-  opportunities: Opportunity[];
 };
 
-const mmss = (s: number) => tl(`${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, "0")}`, `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, "0")}`);
 
 // Civilization suffixes used by data.aoe4world icons, e.g. "kirkman_sco".
 const CIV_SUFFIX = /_(ab|ay|by|ch|de|en|fr|gol|hl|hr|ja|je|jin|kt|ma|mac|mo|od|ot|ru|sco|sen|tug|vik|zx)$/;
@@ -158,56 +154,6 @@ export function playedBuild(player: SummaryPlayer, until: number, slice = 30): P
 
 const total = (r: Record<string, number>) => r.total ?? Object.values(r).reduce((s, v) => s + (v || 0), 0);
 
-export function opportunities(mine: PlayerReport[], theirs: PlayerReport[]): Opportunity[] {
-  const out: Opportunity[] = [];
-  const myFeudal = mine.map((p) => p.facts.feudalAt).filter((t): t is number => t !== null);
-  const myCastle = mine.map((p) => p.facts.castleAt).filter((t): t is number => t !== null);
-  const fastest = (ts: number[]) => (ts.length ? Math.min(...ts) : null);
-
-  for (const o of theirs) {
-    const name = o.player.name;
-    const f = o.facts;
-    const gap = f.longestVillagerGap;
-    if (gap && gap.to - gap.from > THRESHOLDS.villagerGap)
-      out.push({
-        opponent: name,
-        title: tl("Villageois arrêtés", "Villagers stopped"),
-        detail: tl(`Aucun villageois de ${mmss(gap.from)} à ${mmss(gap.to)} : son économie a stagné.`, `No villager from ${mmss(gap.from)} to ${mmss(gap.to)}: their economy stalled.`),
-      });
-    const myF = fastest(myFeudal);
-    if (f.feudalAt !== null && myF !== null && f.feudalAt - myF >= 60)
-      out.push({
-        opponent: name,
-        title: tl("Féodal tardif", "Late Feudal Age"),
-        detail: tl(`Féodal à ${mmss(f.feudalAt)}, ${mmss(f.feudalAt - myF)} après vous : une fenêtre pour attaquer.`, `Feudal Age at ${mmss(f.feudalAt)}, ${mmss(f.feudalAt - myF)} after you: a window to attack.`),
-      });
-    const myC = fastest(myCastle);
-    if (myC !== null && (f.castleAt === null ? true : f.castleAt - myC >= 90) && (f.castleAt ?? Infinity) > myC)
-      out.push({
-        opponent: name,
-        title: tl("Château tardif", "Late Castle Age"),
-        detail:
-          f.castleAt === null
-            ? tl(`Jamais passé en Château, vous y étiez à ${mmss(myC)}.`, `Never reached Castle Age, you were there at ${mmss(myC)}.`)
-            : tl(`Château à ${mmss(f.castleAt)}, ${mmss(f.castleAt - myC)} après vous.`, `Castle Age at ${mmss(f.castleAt)}, ${mmss(f.castleAt - myC)} after you.`),
-      });
-    if (f.averageBank !== null && f.averageBank > THRESHOLDS.bankHigh)
-      out.push({
-        opponent: name,
-        title: tl("Ressources qui dorment", "Idle resources"),
-        detail: tl(`${f.bank ? tl(`Jusqu'à ${f.bank.peak.amount} ressources en réserve ${BANK_PHASE_LABEL[f.bank.peak.phase]} (à ${mmss(f.bank.peak.at)})`, `Up to ${f.bank.peak.amount} resources banked ${BANK_PHASE_LABEL[f.bank.peak.phase]} (at ${mmss(f.bank.peak.at)})`) : tl(`${f.averageBank} ressources en réserve en moyenne`, `${f.averageBank} resources banked on average`)} : son armée était plus petite que son économie.`, `${f.bank ? tl(`Jusqu'à ${f.bank.peak.amount} ressources en réserve ${BANK_PHASE_LABEL[f.bank.peak.phase]} (à ${mmss(f.bank.peak.at)})`, `Up to ${f.bank.peak.amount} resources banked ${BANK_PHASE_LABEL[f.bank.peak.phase]} (at ${mmss(f.bank.peak.at)})`) : tl(`${f.averageBank} ressources en réserve en moyenne`, `${f.averageBank} resources banked on average`)}: their army was smaller than their economy.`),
-      });
-    const worst = o.units.filter((u) => !isVillager(u.key) && u.lost >= 3).sort((a, b) => b.lost - a.lost)[0];
-    if (worst && worst.lost >= worst.produced / 2)
-      out.push({
-        opponent: name,
-        title: tl(`${worst.label} : mauvais choix`, `${worst.label}: poor choice`),
-        detail: tl(`${worst.lost} perdus sur ${worst.produced} produits : cette unité ne passait pas contre vous.`, `${worst.lost} lost out of ${worst.produced} produced: this unit couldn't stand up to you.`),
-      });
-  }
-  return out;
-}
-
 export function analyzeWholeGame(summary: GameSummary, profileId: number): GameReport {
   const reports = summary.players.map((player) => {
     const facts = computeFacts(player);
@@ -240,7 +186,5 @@ export function analyzeWholeGame(summary: GameSummary, profileId: number): GameR
     }
   }
 
-  const mine = me ? teams.find((t) => t[0]?.team === me.team) ?? [] : [];
-  const theirs = me ? reports.filter((r) => r.team !== me.team) : [];
-  return { me, teams, opportunities: me ? opportunities(mine, theirs) : [] };
+  return { me, teams };
 }
