@@ -11,11 +11,11 @@ const icon = (f?: string | null) => (f ? `https://render.worldofwarcraft.com/us/
 const wowhead = (kind: "item" | "spell", id: number) => `https://www.wowhead.com/${kind === "item" ? "item" : "spell"}=${id}`;
 
 /** What the best players of a spec play: import strings, talents, gear per slot, enchants and gems, each with its share. */
-export async function TopBuildView({ stats }: { stats: BuildStats }) {
+export async function TopBuildView({ stats, localized = false }: { stats: BuildStats; localized?: boolean }) {
   const [t, lang] = await Promise.all([getTranslations("Wow"), getLocale()]);
   // Item names in the visitor's language (Blizzard game data, cached for days); the English name from Raider.io stays when it cannot be read.
   const ids = [...new Set([...stats.items.flatMap((g) => g.items.map((i) => i.id)), ...stats.gems.map((g) => g.id)])].sort((x, y) => x - y);
-  const names = new Map<number, string>(lang === "fr" ? Object.entries(await getItemNames(ids, "fr_FR")).map(([k, v]) => [Number(k), v]) : []);
+  const names = new Map<number, string>(lang === "fr" && !localized ? Object.entries(await getItemNames(ids, "fr_FR")).map(([k, v]) => [Number(k), v]) : []);
   const nm = (id: number, fallback: string) => names.get(id) ?? fallback;
   const card = "rounded-xl border border-border bg-card";
   return (
@@ -66,6 +66,9 @@ export async function TopBuildView({ stats }: { stats: BuildStats }) {
                         <Link key={i.id} href={`/wow/guides/butin/objet/${i.id}`} className={`inline-flex items-center gap-1.5 hover:underline ${k === 0 ? "font-semibold" : "text-muted-foreground"}`}>
                           <IconImg src={icon(i.icon)} label={nm(i.id, i.name)} short={i.name.slice(0, 2)} size={28} />
                           {nm(i.id, i.name)} <span className="score text-xs">{pct(i.share)}{i.ilvl ? ` · ${i.ilvl}` : ""}</span>
+                          {i.set && <span className="rounded bg-purple-500/20 px-1.5 text-[10px] font-semibold uppercase" title={i.set}>{t("badgeSet")}</span>}
+                          {i.craft && <span className="rounded bg-brand/20 px-1.5 text-[10px] font-semibold uppercase">{t("badgeCraft")}</span>}
+                          {i.embellished && <span className="rounded bg-info/20 px-1.5 text-[10px] font-semibold uppercase">{t("badgeEmbellished")}</span>}
                         </Link>
                       ))}
                     </span>
@@ -78,6 +81,24 @@ export async function TopBuildView({ stats }: { stats: BuildStats }) {
                 </li>
               );
             })}
+          </ul>
+        </section>
+      )}
+      {stats.pvp && stats.pvp.length > 0 && (
+        <section className="space-y-2">
+          <h2 className="text-lg font-semibold">{t("pvpTalentsTitle")}</h2>
+          <ul className="grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
+            {stats.pvp.map((x) => (
+              <li key={x.id} className="space-y-0.5">
+                <div className="flex items-center justify-between gap-2 text-sm">
+                  <span className="flex min-w-0 items-center gap-2 font-medium"><IconImg src={icon(x.icon)} label={x.name} short="PvP" size={24} /><span className="truncate">{x.name}</span></span>
+                  <span className="score text-muted-foreground">{pct(x.share)}</span>
+                </div>
+                <div className="h-1.5 overflow-hidden rounded-full bg-muted">
+                  <div className="h-full rounded-full bg-brand" style={{ width: `${Math.max(3, x.share * 100)}%` }} />
+                </div>
+              </li>
+            ))}
           </ul>
         </section>
       )}

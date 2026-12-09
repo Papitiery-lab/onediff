@@ -27,6 +27,14 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("WoW : builds JcJ, objets et consommables", "WoW: PvP builds, items and consumables"),
+        items: [
+          b("Nouvelle page « Builds PvP par spé » : pour Solo Shuffle, 2v2, 3v3, Blitz et champs de bataille cotés, l'arbre de talents, les talents JcJ, l'équipement, les enchantements et les gemmes des 30 meilleurs joueurs de ta spé, en pourcentages. Mis à jour une fois par jour.", "New \"PvP builds by spec\" page: for Solo Shuffle, 2v2, 3v3, Blitz and rated battlegrounds, the talent tree, PvP talents, gear, enchants and gems of the spec's 30 best players, in percentages. Updated once a day."),
+          b("Chaque objet porte ses étiquettes Set, Craft et Embelli, et sa fiche indique l'ensemble complet, le boss et le donjon ou raid où il tombe, et si c'est un objet fabriqué.", "Every item carries its Set, Crafted and Embellished tags, and its page shows the full set, the boss and dungeon or raid it drops in, and whether it is crafted."),
+          b("Builds des meilleurs (Warcraft Logs) : flacon, nourriture, rune et huile les plus utilisés par spé.", "Best players' builds (Warcraft Logs): the most used flask, food, rune and oil per spec."),
+        ],
+      },
+      {
         title: b("Vidéos : tes chaînes YouTube retrouvées", "Videos: your YouTube channels found"),
         items: [
           b("Une quarantaine de chaînes de ta liste (StarCraft II, HotS, LoL, TFT, WoW, Pokémon) sont reliées à leur vraie chaîne YouTube.", "About forty channels from your list (StarCraft II, HotS, LoL, TFT, WoW, Pokémon) are now linked to their real YouTube channel."),
