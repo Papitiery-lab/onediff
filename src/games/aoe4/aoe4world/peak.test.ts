@@ -15,3 +15,16 @@ describe("peak rank", () => {
     expect(levelAtRating(null)).toBeNull();
   });
 });
+
+import { bestPastSeason } from "./stats";
+describe("bestPastSeason", () => {
+  it("picks the past season with the highest final rating among ranked seasons", () => {
+    const s = [
+      { season: 12, rating: 1251, rank_level: "diamond_1", games_count: 10 },
+      { season: 13, rating: 1331, rank_level: "diamond_2", games_count: 20 },
+      { season: 14, rating: 1500, rank_level: "unranked", games_count: 0 },
+    ];
+    expect(bestPastSeason(s)?.season).toBe(13);
+    expect(bestPastSeason(undefined)).toBeUndefined();
+  });
+});

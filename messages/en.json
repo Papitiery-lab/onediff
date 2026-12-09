@@ -1219,6 +1219,8 @@
     "tabStats": "Statistics",
     "tabProfile": "Profile",
     "tabProgress": "Progress",
+    "lastGame": "Last game: {date}",
+    "bestSeasonNote": "Your best rank across all seasons",
     "peakRank": "Highest rank reached",
     "allGames": "All games →",
     "recentGames": "Latest games",

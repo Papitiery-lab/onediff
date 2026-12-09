@@ -1,9 +1,9 @@
 import type { ModeStats, Player, SeasonStats } from "@/games/aoe4/aoe4world/types";
-import { levelAtRating, peakRating, rankLevelLabel, rankProgress } from "@/games/aoe4/aoe4world/stats";
+import { bestPastSeason, levelAtRating, peakRating, rankLevelLabel, rankProgress } from "@/games/aoe4/aoe4world/stats";
 import { PeakRank } from "./peak-rank";
 import { RankBadge } from "./rank-badge";
 import { useLocale, useTranslations } from "next-intl";
-import { intlLocale, pct as fmtPct, type Lang } from "@/i18n/format";
+import { intlLocale, pct as fmtPct, shortDate, type Lang } from "@/i18n/format";
 
 const LADDERS = [
   { key: "rm_solo", label: "solo" },
@@ -13,7 +13,26 @@ const LADDERS = [
 
 /** Best past season of a ladder, by points. */
 function bestPast(m?: ModeStats): SeasonStats | undefined {
-  return (m?.previous_seasons ?? []).filter((s) => s.games_count && s.rank_level && s.rank_level !== "unranked").sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))[0];
+  return bestPastSeason(m?.previous_seasons);
+}
+
+/** Rank card of one season (past or current): rank, points, world rank, record and last game, on hover, focus or tap. */
+function SeasonTip({ x, mode, best, align, children }: { x?: SeasonStats; mode: string; best: boolean; align: "start" | "end"; children: React.ReactNode }) {
+  const t = useTranslations("Aoe4Player");
+  const lang = useLocale() as Lang;
+  const nf = new Intl.NumberFormat(intlLocale(lang));
+  const level = x?.rank_level && x.rank_level !== "unranked" ? x.rank_level : null;
+  if (!x || !level || !x.rating) return <span className="min-w-0">{children}</span>;
+  const lines = [
+    x.rank ? t("worldRank", { rank: nf.format(x.rank) }) : "",
+    t("record", { games: x.games_count, wins: x.wins_count ?? 0, losses: x.losses_count ?? 0, rate: x.win_rate === undefined ? "–" : fmtPct(x.win_rate, lang) }),
+    x.last_game_at ? t("lastGame", { date: shortDate(x.last_game_at, lang) }) : "",
+  ].filter(Boolean);
+  return (
+    <PeakRank level={level} rankLabel={rankLevelLabel(level, lang) ?? ""} rating={x.rating} title={`${t("seasonN", { n: x.season })} · ${mode}`} lines={lines} note={best ? t("bestSeasonNote") : undefined} align={align}>
+      {children}
+    </PeakRank>
+  );
 }
 
 /** "90 points avant Or III", with how much of the current division is done. */
@@ -89,7 +108,9 @@ function LadderCard({ label, m, season }: { label: string; m?: ModeStats; season
         )}
         {!ranked && best && (
           <p className="text-sm text-muted-foreground">
-            {t("bestPast", { rank: rankLevelLabel(best.rank_level, lang) ?? "", rating: best.rating ?? 0, season: best.season })}
+            <SeasonTip x={best} mode={label} best align="start">
+              <span>{t("bestPast", { rank: rankLevelLabel(best.rank_level, lang) ?? "", rating: best.rating ?? 0, season: best.season })}</span>
+            </SeasonTip>
           </p>
         )}
       </div>
@@ -130,15 +151,20 @@ export function SeasonPanel({ player }: { player: Player }) {
               {seasons.map(([n, s]) => (
                 <li key={n} className="grid grid-cols-[4.5rem_1fr_1fr] items-center gap-2 py-1.5 text-xs">
                   <span className="font-pixel text-xs uppercase text-muted-foreground">{t("seasonN", { n })}</span>
-                  {LADDERS.map((l) => {
+                  {LADDERS.map((l, i) => {
                     const x = s[l.key];
+                    const mode = l.label === "solo" ? t("solo") : t("teamShort");
                     return (
-                      <span key={l.key} className="flex min-w-0 items-center gap-1.5" title={l.label === "solo" ? t("solo") : t("teamShort")}>
-                        <RankBadge level={x?.rank_level ?? "unranked"} size={22} label={false} />
-                        <span className="min-w-0 leading-tight">
-                          <span className="block truncate">{x ? (rankLevelLabel(x.rank_level, lang) ?? "–") : "–"}</span>
-                          {x && <span className="block font-mono text-xs text-muted-foreground tabular-nums">{x.rating ?? "–"}</span>}
-                        </span>
+                      <span key={l.key} className="flex min-w-0 items-center gap-1.5">
+                        <SeasonTip x={x} mode={mode} best={!!x && x === bestPastSeason(player.modes[l.key]?.previous_seasons)} align={i === 0 ? "start" : "end"}>
+                          <span className="flex min-w-0 items-center gap-1.5">
+                            <RankBadge level={x?.rank_level ?? "unranked"} size={22} label={false} />
+                            <span className="min-w-0 leading-tight">
+                              <span className="block truncate">{x ? (rankLevelLabel(x.rank_level, lang) ?? "–") : "–"}</span>
+                              {x && <span className="block font-mono text-xs text-muted-foreground tabular-nums">{x.rating ?? "–"}</span>}
+                            </span>
+                          </span>
+                        </SeasonTip>
                       </span>
                     );
                   })}
