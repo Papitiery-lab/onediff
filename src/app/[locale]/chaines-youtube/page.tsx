@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageSources } from "@/components/common/page-sources";
@@ -24,6 +25,8 @@ const LABEL: Record<ChannelState, "found" | "silent" | "noId" | "wrongName"> = {
 };
 
 async function Row({ channel }: { channel: CreatorChannel }) {
+  // Asked at request time only: a build must never wait on 190 YouTube channels.
+  await connection();
   const [t, lang] = await Promise.all([getTranslations("FollowedChannels"), getLocale() as Promise<Lang>]);
   // A failure here is YouTube being busy (not cached, so a refresh asks again), not a missing channel.
   const st = await inspectChannel(channel).catch(() => null);
