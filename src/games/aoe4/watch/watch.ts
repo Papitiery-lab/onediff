@@ -62,7 +62,7 @@ async function youtubeLength(id: string): Promise<number | null> {
 /** The recent games of every followed creator, with a replay link at the right second where one exists. */
 export async function watchGames(): Promise<WatchGame[]> {
   "use cache: remote";
-  cacheLife("minutes");
+  cacheLife({ stale: 60, revalidate: 120, expire: 900 }); // live games: keep it fresh
   const youtube = await aoe4Videos().catch(() => []);
   const rows = await Promise.all(
     CREATORS.map(async (c): Promise<WatchGame[]> => {
