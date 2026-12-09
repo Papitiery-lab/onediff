@@ -49,10 +49,12 @@ async function slot<T>(run: () => Promise<T>): Promise<T> {
 async function politeFetch(url: string, accept?: string): Promise<Response> {
   return slot(async () => {
     const go = () => fetch(url, { headers: accept ? { ...HEADERS, Accept: accept } : HEADERS });
-    const res = await go();
+    // A network failure is answered like a 503: the callers store it briefly instead of throwing.
+    const safe = () => go().catch(() => new Response(null, { status: 503 }));
+    const res = await safe();
     if (res.status !== 429 && res.status < 500) return res;
     await new Promise((r) => setTimeout(r, 800));
-    return go();
+    return safe();
   });
 }
 
@@ -80,7 +82,7 @@ async function handleId(handle: string): Promise<string | null> {
   }
   const html = await res.text();
   const id = /"(?:externalId|channelId)":"(UC[\w-]{22})"/.exec(html)?.[1] ?? /channel\/(UC[\w-]{22})/.exec(html)?.[1] ?? "";
-  cacheLife(id ? "weeks" : GONE);
+  cacheLife(id ? { stale: 86400, revalidate: 14 * 86400, expire: 30 * 86400 } : GONE);
   return id;
 }
 
