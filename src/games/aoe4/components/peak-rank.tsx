@@ -4,7 +4,7 @@ import { useId, useState, type ReactNode } from "react";
 import { RankBadge } from "./rank-badge";
 
 /**
- * Highest rank reached, shown when the rating is hovered, focused or tapped (as on aoe4world). A button, so
+ * Rank card (highest rank reached, or the recorded rank of a past season), shown when the rating is hovered, focused or tapped (as on aoe4world). A button, so
  * it works on a phone where there is no hover; a tap elsewhere or Escape closes it.
  */
 export function PeakRank({
@@ -13,6 +13,8 @@ export function PeakRank({
   rating,
   title,
   align = "start",
+  lines,
+  note,
   children,
 }: {
   level: string;
@@ -20,6 +22,10 @@ export function PeakRank({
   rating: number;
   title: string;
   align?: "start" | "end";
+  /** Extra lines under the points (world rank, record, date of the last game…). */
+  lines?: string[];
+  /** Small footnote (for example "your best rank across all seasons"). */
+  note?: string;
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -48,6 +54,10 @@ export function PeakRank({
             <span className="block text-xs text-muted-foreground">{title}</span>
             <span className="block text-sm font-semibold">{rankLabel}</span>
             <span className="block font-mono tabular-nums text-muted-foreground">{rating}</span>
+            {lines?.map((l) => (
+              <span key={l} className="block text-xs text-muted-foreground">{l}</span>
+            ))}
+            {note && <span className="mt-1 block text-xs font-medium text-brand">{note}</span>}
           </span>
         </span>
       )}

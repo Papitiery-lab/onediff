@@ -1,6 +1,7 @@
 import { cacheLife } from "next/cache";
 import { gamesLeaderboard } from "./labels";
 import { AOE4WORLD_HEADERS } from "./user-agent";
+import { parseSeasonPeaks, type SeasonPeaks } from "./season-peaks";
 import type { AgeupKind, AgeupStats, CivAgeups, CivMatchup, RankGroup, TimingBucket } from "../analysis/age-benchmark";
 import type {
   CivStats,
@@ -58,6 +59,22 @@ export async function getPlayer(profileId: number): Promise<Player> {
   "use cache: remote";
   cacheLife("minutes");
   return getJson(`/api/v0/players/${profileId}`);
+}
+
+/**
+ * Highest rating of each past season (aoe4world player page). Cached for hours, one request per player;
+ * an empty answer on any failure, so the page falls back to the final rating of the season.
+ */
+export async function getSeasonPeaks(profileId: number): Promise<SeasonPeaks> {
+  "use cache: remote";
+  cacheLife("hours");
+  try {
+    const res = await fetch(`${BASE}/players/${profileId}`, { headers: { ...AOE4WORLD_HEADERS, Accept: "text/html" }, signal: AbortSignal.timeout(5000) });
+    if (!res.ok) return {};
+    return parseSeasonPeaks(await res.text());
+  } catch {
+    return {};
+  }
 }
 
 /** The aoe4world profile of a Steam account (SteamID64), or null when it has none. */

@@ -10,7 +10,7 @@ import { myProfiles } from "@/games/aoe4/my-profiles";
 import { AccountsSummary } from "@/components/common/accounts-summary";
 import { MyProfileHeader } from "@/games/aoe4/components/my-profile-header";
 import { mergeGames, parseProfileIds, type AccountGame } from "@/games/aoe4/aoe4world/accounts";
-import { summaryOrNull, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import { summaryOrNull, getPlayer, getPlayerGames, getSeasonPeaks } from "@/games/aoe4/aoe4world/client";
 import { byModeOrder, civLabel, isListedMode, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { computeFacts, type GameFacts } from "@/games/aoe4/analysis/aoe4";
 import {
@@ -151,8 +151,8 @@ function GoalCard({ g, tip }: { g: Goal; tip?: MatchedInsight }) {
 
 /** Current season (solo and team) and past seasons of the main account, straight in the overview (Martin, 06/12). */
 async function Seasons({ id }: { id: number }) {
-  const player = await getPlayer(id).catch(() => null);
-  return player ? <SeasonPanel player={player} /> : null;
+  const [player, peaks] = await Promise.all([getPlayer(id).catch(() => null), getSeasonPeaks(id)]);
+  return player ? <SeasonPanel player={player} peaks={peaks} /> : null;
 }
 
 /** `embedded`: on someone's profile tab, where the profile head already says whose it is. `path` is the page the filters link back to. */

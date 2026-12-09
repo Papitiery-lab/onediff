@@ -226,3 +226,10 @@ export function peakRating(m?: { rating?: number; max_rating?: number; previous_
   const all = [m.max_rating, m.rating, ...(m.previous_seasons ?? []).map((s) => s.rating)].filter((n): n is number => typeof n === "number" && n > 0);
   return all.length ? Math.max(...all) : null;
 }
+
+/** Season of a ladder with the best final rating, among seasons with ranked games. */
+export function bestPastSeason<T extends { rating?: number; rank_level?: string | null; games_count?: number }>(seasons?: T[]): T | undefined {
+  return (seasons ?? [])
+    .filter((x) => x.games_count && x.rank_level && x.rank_level !== "unranked")
+    .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))[0];
+}

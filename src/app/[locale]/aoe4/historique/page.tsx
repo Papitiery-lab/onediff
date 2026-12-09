@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { readSession } from "@/core/auth/cookies";
 import { profileIds } from "@/core/auth/session";
 import { parseProfileIds } from "@/games/aoe4/aoe4world/accounts";
-import { getPlayer } from "@/games/aoe4/aoe4world/client";
+import { getPlayer, getSeasonPeaks } from "@/games/aoe4/aoe4world/client";
 import { getRatingHistory, playedModes, type RatingPoint } from "@/games/aoe4/aoe4world/rating-history";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
@@ -60,6 +60,7 @@ async function History({ searchParams }: { searchParams: Promise<Search> }) {
 
   const base = { ids: sp.ids };
   const account = players.find((p) => String(p.profile_id) === sp.compte) ?? players[0];
+  const peaks = await getSeasonPeaks(account.profile_id);
   const modes = playedModes(players);
   const mode = modes.find((m) => m.mode === sp.mode) ?? modes[0];
 
@@ -93,7 +94,7 @@ async function History({ searchParams }: { searchParams: Promise<Search> }) {
             }))}
           />
         )}
-        <SeasonPanel player={account} />
+        <SeasonPanel player={account} peaks={peaks} />
       </div>
 
       <section className="space-y-5">

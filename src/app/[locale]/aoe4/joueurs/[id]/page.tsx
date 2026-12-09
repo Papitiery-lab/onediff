@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ProfileLivePlan } from "@/games/aoe4/live/profile-live-plan";
 import { ChevronRight, ExternalLink } from "lucide-react";
-import { Aoe4WorldError, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import { Aoe4WorldError, getPlayer, getPlayerGames, getSeasonPeaks } from "@/games/aoe4/aoe4world/client";
 import { DigestedRows, GameRows } from "@/games/aoe4/components/player-game-rows";
 import { MmrSteps } from "@/games/aoe4/components/mmr-steps";
 import { pointsFromGames } from "@/games/aoe4/aoe4world/rating-history";
@@ -76,11 +76,11 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
   // The full history now lives on the Games tab: old links with a mode or a page go there.
   if (sp.mode || sp.page) redirect({ href: `/aoe4/joueurs/${id}/parties?${new URLSearchParams(Object.entries(sp).filter(([, v]) => v) as [string, string][])}`, locale: lang });
 
-  let player, games, mine;
+  let player, games, mine, peaks;
   try {
     // The signed-in player's accounts are read with the profile (a cookie or one database read), so the
     // blocks that depend on them are in the first display instead of pushing the page down later.
-    [player, games, mine] = await Promise.all([getPlayer(id), getPlayerGames(id, { limit: 20 }), myProfiles()]);
+    [player, games, mine, peaks] = await Promise.all([getPlayer(id), getPlayerGames(id, { limit: 20 }), myProfiles(), getSeasonPeaks(id)]);
   } catch (e) {
     if (e instanceof Aoe4WorldError && e.status === 404) notFound();
     throw e;
@@ -133,7 +133,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
       <PlayerTabs id={id} current="profil" />
 
       <div data-reveal>
-        <SeasonPanel player={player} />
+        <SeasonPanel player={player} peaks={peaks} />
       </div>
 
       {/* Streams in after the profile: one more cached request for the ladder's latest games. */}
