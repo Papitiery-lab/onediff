@@ -11,7 +11,8 @@ const obj = (v: unknown): Obj | null => (v && typeof v === "object" && !Array.is
 
 export type BuildItem = { id: number; name: string; ilvl: number; enchant: number | null; gems: number[]; icon?: string | null; gemInfo?: Info[]; enchantInfo?: Info | null; set?: string | null; craft?: boolean; embellished?: boolean };
 export type Info = { id: number; name: string; icon: string | null };
-export type TalentPick = { id: number; x: number; y: number; sub: number; entry: number; entries: { name: string; icon: string | null }[] };
+export type TalentEntry = { name: string; icon: string | null; spellId?: number | null; desc?: string | null };
+export type TalentPick = { id: number; x: number; y: number; sub: number; kind?: "class" | "spec" | "hero"; entry: number; entries: TalentEntry[] };
 export type TopBuild = {
   name: string;
   realm: string;
@@ -84,7 +85,7 @@ export function toTopBuild(raw: unknown): TopBuild | null {
   return { name, realm: str(r.realm) ?? "", region: str(r.region) ?? "", cls: str(r.class) ?? "", spec: str(r.active_spec_name) ?? "", ilvl: num(gear?.item_level_equipped), race: str(r.race), code, talents, nodes: picks, items };
 }
 
-export type TreeNode = { id: number; x: number; y: number; sub: number; entries: { name: string; icon: string | null; count: number; share: number }[]; count: number; share: number };
+export type TreeNode = { id: number; x: number; y: number; sub: number; kind?: "class" | "spec" | "hero"; entries: (TalentEntry & { count: number; share: number })[]; count: number; share: number };
 export type Share<T> = T & { count: number; share: number };
 export type BuildStats = {
   players: number;
@@ -118,10 +119,10 @@ export function buildStats(players: TopBuild[], limits = { codes: 3, talents: 30
   const enchants = new Map<string, Map<string, { id: number; name: string | null; icon: string | null; count: number }>>();
   const gems = new Map<string, { id: number; name: string | null; icon: string | null; count: number }>();
   const races = new Map<string, { name: string; count: number }>();
-  const tree = new Map<number, { id: number; x: number; y: number; sub: number; entries: { name: string; icon: string | null; count: number }[]; count: number }>();
+  const tree = new Map<number, { id: number; x: number; y: number; sub: number; kind?: "class" | "spec" | "hero"; entries: (TalentEntry & { count: number })[]; count: number }>();
   for (const p of players) {
     for (const pk of p.nodes ?? []) {
-      const cur = tree.get(pk.id) ?? { id: pk.id, x: pk.x, y: pk.y, sub: pk.sub, entries: pk.entries.map((e) => ({ ...e, count: 0 })), count: 0 };
+      const cur = tree.get(pk.id) ?? { id: pk.id, x: pk.x, y: pk.y, sub: pk.sub, kind: pk.kind, entries: pk.entries.map((e) => ({ ...e, count: 0 })), count: 0 };
       cur.count += 1;
       if (cur.entries[pk.entry]) cur.entries[pk.entry].count += 1;
       tree.set(pk.id, cur);

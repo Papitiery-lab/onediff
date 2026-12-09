@@ -9,6 +9,7 @@ import { fuzzyRank } from "@/lib/fuzzy";
 import { cn } from "@/lib/utils";
 import { useQuickAccounts } from "./use-quick-accounts";
 import { AOE4_NAV } from "@/games/aoe4/nav";
+import { useFavs } from "@/games/wow/components/favorites";
 
 /** Every page of the game's menu, in the visitor's language, for "Go to" in the header search. */
 function useSitePages(enabled: boolean): (Suggestion & { tab: string })[] {
@@ -76,6 +77,8 @@ export function Autocomplete({
   const query = q.trim();
   const players = source === "joueurs-aoe4" || source === "aoe4";
   const accounts = useQuickAccounts(players && quick);
+  // WoW character search: the visitor's favorite characters and guilds (kept in this browser and account), all of them before typing, then those that match.
+  const wowFavs = useFavs(source === "wow");
   // The header search also finds the site's pages: "simu" leads to the simulator.
   const sitePages = useSitePages(source === "aoe4");
   const pages = useMemo<Suggestion[]>(() => {
@@ -89,6 +92,10 @@ export function Autocomplete({
   }, [query, sitePages, t]);
   // Own and favorite accounts: all of them before typing, then those that match, always on top.
   const pinned = useMemo<Suggestion[]>(() => {
+    if (source === "wow") {
+      const favs = wowFavs.map((f) => ({ label: f.label, href: f.href, detail: f.sub, group: t("favorite") }));
+      return query ? fuzzyRank(query, favs, (x) => [x.label, x.detail ?? ""], (x) => x.label, 6) : favs.slice(0, 8);
+    }
     const list = accounts.map((a) => ({
       label: a.name,
       href: `/aoe4/joueurs/${a.profileId}`,
@@ -97,7 +104,7 @@ export function Autocomplete({
       group: t(a.kind === "mine" ? "mine" : "favorite"),
     }));
     return query ? fuzzyRank(query, list, (x) => [x.label], (x) => x.label, 4) : list.slice(0, 8);
-  }, [accounts, query, t]);
+  }, [accounts, wowFavs, source, query, t]);
 
   useEffect(() => {
     if (query.length < min) return;

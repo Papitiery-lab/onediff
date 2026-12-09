@@ -60,7 +60,9 @@ describe("toLoadout and toPvpBuild", () => {
     const b = toPvpBuild({ name: "A", realm: "r", cls: "Mage", spec: "Fire", race: "Human", equipment, loadout: l, entries }, "fr", layout, new Map([[1001, "123"], [55, "9"]]))!;
     expect(b.nodes).toHaveLength(2);
     expect(b.nodes![0]).toMatchObject({ id: 100, entry: 0, sub: 0 });
-    expect(b.nodes![0].entries[0]).toEqual({ name: "Transfert", icon: "123" });
+    expect(b.nodes![0].entries[0]).toMatchObject({ name: "Transfert", icon: "123", spellId: 1001 });
+    expect(b.nodes![0].kind).toBe("class");
+    expect(b.nodes![1].kind).toBe("hero");
     expect(b.nodes![1].sub).toBe(37);
     expect(b.pvp).toEqual([{ id: 5, name: "Anneau", icon: "9" }]);
     const st = buildStats([b, b]);

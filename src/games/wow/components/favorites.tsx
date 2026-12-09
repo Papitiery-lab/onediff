@@ -60,10 +60,10 @@ async function syncAccount() {
 }
 
 const snapshot = () => localStorage.getItem(KEY) ?? "[]";
-function useFavs(): Fav[] {
+export function useFavs(sync = true): Fav[] {
   useEffect(() => {
-    void syncAccount();
-  }, []);
+    if (sync) void syncAccount();
+  }, [sync]);
   const raw = useSyncExternalStore(subscribe, snapshot, () => "[]");
   return (() => {
     try {

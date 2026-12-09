@@ -48,6 +48,9 @@ const nextConfig: NextConfig = {
   // Sign-in callbacks and the API stay reachable there for logins already under way.
   async redirects() {
     return [
+      // The PvP builds moved under the PvP meta page (query kept).
+      { source: "/wow/pvp/builds", destination: "/wow/pvp", permanent: true },
+      { source: "/en/wow/pvp/builds", destination: "/en/wow/pvp", permanent: true },
       {
         source: "/:path((?!api/|connexion/).*)",
         has: [{ type: "host", value: "replay-lab-phi.vercel.app" }],

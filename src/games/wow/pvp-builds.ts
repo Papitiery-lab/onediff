@@ -71,7 +71,7 @@ export function toItems(equipment: unknown, lang: Lang): Record<string, BuildIte
   return out;
 }
 
-type Sel = { node: number; talentId: number | null; spellId: number | null; name: Record<Lang, string> | null };
+type Sel = { node: number; talentId: number | null; spellId: number | null; name: Record<Lang, string> | null; desc: Record<Lang, string> | null };
 export type Loadout = { specId: number | null; specName: string | null; heroTree: number | null; code: string | null; class: Sel[]; spec: Sel[]; hero: Sel[]; pvp: { id: number; spellId: number | null; name: Record<Lang, string> }[] };
 
 const names = (v: unknown): Record<Lang, string> | null => {
@@ -85,7 +85,7 @@ const sels = (v: unknown): Sel[] =>
     if (!o || !node) return [];
     const tip = obj(o.tooltip);
     const talent = obj(tip?.talent);
-    return [{ node, talentId: num(talent?.id), spellId: num(obj(obj(tip?.spell_tooltip)?.spell)?.id), name: names(talent?.name) }];
+    return [{ node, talentId: num(talent?.id), spellId: num(obj(obj(tip?.spell_tooltip)?.spell)?.id), name: names(talent?.name), desc: names(obj(tip?.spell_tooltip)?.description) }];
   });
 
 /** The active loadout of the character's active spec (Blizzard "specializations" JSON, no locale). Null when there is none. Pure. */
@@ -123,14 +123,22 @@ export function toPvpBuild(p: { name: string; realm: string; cls: string; spec: 
   const items = toItems(p.equipment, lang);
   if (Object.keys(items).length === 0) return null;
   const nodes: TalentPick[] = [];
-  const all: { s: Sel; sub: number }[] = [...p.loadout.class.map((s) => ({ s, sub: 0 })), ...p.loadout.spec.map((s) => ({ s, sub: 0 })), ...p.loadout.hero.map((s) => ({ s, sub: p.loadout.heroTree ?? 1 }))];
-  for (const { s, sub } of all) {
+  const all: { s: Sel; sub: number; kind: "class" | "spec" | "hero" }[] = [...p.loadout.class.map((s) => ({ s, sub: 0, kind: "class" as const })), ...p.loadout.spec.map((s) => ({ s, sub: 0, kind: "spec" as const })), ...p.loadout.hero.map((s) => ({ s, sub: p.loadout.heroTree ?? 1, kind: "hero" as const }))];
+  for (const { s, sub, kind } of all) {
     const pos = layout.get(s.node);
     if (!pos) continue;
     const key = s.talentId ?? 0;
     const list = p.entries.get(s.node) ?? [];
     const idx = Math.max(0, list.indexOf(String(key)));
-    nodes.push({ id: s.node, x: pos.x, y: pos.y, sub: pos.sub || sub, entry: idx, entries: list.map((k) => ({ name: nameOf.get(`${s.node}|${k}|${lang}`) ?? "—", icon: icons.get(spellOf.get(`${s.node}|${k}`) ?? 0) ?? null })) });
+    nodes.push({
+      id: s.node,
+      x: pos.x,
+      y: pos.y,
+      sub: pos.sub || sub,
+      kind,
+      entry: idx,
+      entries: list.map((k) => ({ name: nameOf.get(`${s.node}|${k}|${lang}`) ?? "—", icon: icons.get(spellOf.get(`${s.node}|${k}`) ?? 0) ?? null, spellId: spellOf.get(`${s.node}|${k}`) ?? null, desc: descOf.get(`${s.node}|${k}|${lang}`) ?? null })),
+    });
   }
   const ilvls = Object.values(items).map((i) => i.ilvl).filter((x) => x > 0);
   return {
@@ -152,6 +160,7 @@ export function toPvpBuild(p: { name: string; realm: string; cls: string; spec: 
 // Lookup tables filled while reading players, keyed by node|talent(|lang) (module level, rebuilt by every cached read).
 const nameOf = new Map<string, string>();
 const spellOf = new Map<string, number>();
+const descOf = new Map<string, string>();
 
 /** Registers the talents a set of players took on each node, in a stable order (by talent id), so entry indexes agree across players. Pure besides the lookup tables. */
 export function buildEntries(loadouts: Loadout[]): Map<number, string[]> {
@@ -168,7 +177,10 @@ export function buildEntries(loadouts: Loadout[]): Map<number, string[]> {
     out.set(node, keys.map(String));
     for (const k of keys) {
       const s = m.get(k)!;
-      for (const lang of ["fr", "en"] as const) nameOf.set(`${node}|${k}|${lang}`, s.name?.[lang] ?? "—");
+      for (const lang of ["fr", "en"] as const) {
+        nameOf.set(`${node}|${k}|${lang}`, s.name?.[lang] ?? "—");
+        if (s.desc?.[lang]) descOf.set(`${node}|${k}|${lang}`, s.desc[lang].replace(/\r?\n+/g, " ").slice(0, 400));
+      }
       if (s.spellId) spellOf.set(`${node}|${k}`, s.spellId);
     }
   }
@@ -251,9 +263,25 @@ export async function getPvpSpecBuild(bracket: PvpBracketId, cls: string, spec: 
       who = (usage?.specs.find((s) => s.cls === cls && s.spec === spec)?.players ?? []).slice(0, PVP_BUILD_SAMPLE + 10);
     }
     if (who.length < 3) throw new Error(`no ${bracket} players for ${spec} ${cls}`);
+    const { players, stats } = await readSpecBuild(t, who, cls, spec);
+    cacheLife({ stale: 3600, revalidate: 24 * 3600, expire: 48 * 3600 });
+    return { players, season, stats };
+  } catch (e) {
+    console.error(e);
+    cacheLife("minutes");
+    return null;
+  }
+}
+
+/**
+ * Reads the profiles of a list of players of one spec (equipment, talents, race) from Blizzard and aggregates them, in both languages,
+ * with the icons of what is shown. Not cached by itself: the caller keeps ONE cache entry for the result. Throws when too few can be read.
+ */
+export async function readSpecBuild(t: string, who: { name: string; realmSlug: string }[], cls: string, spec: string, region = "eu"): Promise<{ players: number; stats: Record<Lang, BuildStats> }> {
+    if (who.length < 3) throw new Error(`no players for ${spec} ${cls}`);
     const read = await pool(who, 10, async (w) => {
-      const base = `https://eu.api.blizzard.com/profile/wow/character/${encodeURIComponent(w.realmSlug)}/${encodeURIComponent(w.name.toLowerCase())}`;
-      const [equipment, specs, summary] = await Promise.all([bget<unknown>(`${base}/equipment?namespace=profile-eu`, t), bget<unknown>(`${base}/specializations?namespace=profile-eu`, t), bget<Obj>(`${base}?namespace=profile-eu&locale=en_GB`, t)]);
+      const base = `https://${region}.api.blizzard.com/profile/wow/character/${encodeURIComponent(w.realmSlug)}/${encodeURIComponent(w.name.toLowerCase())}`;
+      const [equipment, specs, summary] = await Promise.all([bget<unknown>(`${base}/equipment?namespace=profile-${region}`, t), bget<unknown>(`${base}/specializations?namespace=profile-${region}`, t), bget<Obj>(`${base}?namespace=profile-${region}&locale=en_GB`, t)]);
       const loadout = toLoadout(specs);
       const same = loadout?.specName?.toLowerCase() === spec.toLowerCase() && String(obj(summary?.character_class)?.name ?? cls).toLowerCase() === cls.toLowerCase();
       return equipment && loadout && same ? { w, equipment, loadout, race: loc(obj(summary?.race)?.name, "en") } : null;
@@ -266,10 +294,10 @@ export async function getPvpSpecBuild(bracket: PvpBracketId, cls: string, spec: 
     const layout: Layout = new Map(layoutRaw);
     const entries = buildEntries(ok.map((x) => x.loadout));
     // Icons of the talents (spells) that were picked, in one pass, 10 at a time.
-    const spells = [...new Set([...spellOf.values(), ...ok.flatMap((x) => x.loadout.pvp.map((p) => p.spellId ?? 0))])].filter(Boolean);
+    const spells = [...new Set(ok.flatMap((x) => [...x.loadout.class, ...x.loadout.spec, ...x.loadout.hero].map((q) => q.spellId ?? 0).concat(x.loadout.pvp.map((q) => q.spellId ?? 0))))].filter(Boolean);
     const icons = new Map<number, string>();
     await pool(spells, 10, async (id) => {
-      const m = await bget<{ assets?: { key?: string; file_data_id?: number }[] }>(`https://eu.api.blizzard.com/data/wow/media/spell/${id}?namespace=static-eu`, t);
+      const m = await bget<{ assets?: { key?: string; file_data_id?: number }[] }>(`https://${region}.api.blizzard.com/data/wow/media/spell/${id}?namespace=static-${region}`, t);
       const f = m?.assets?.find((a) => a.key === "icon")?.file_data_id;
       if (f) icons.set(id, String(f));
     });
@@ -285,7 +313,7 @@ export async function getPvpSpecBuild(bracket: PvpBracketId, cls: string, spec: 
     const ids = [...new Set([...stats.en.items.flatMap((g) => g.items.map((i) => i.id)), ...stats.en.gems.map((g) => g.id)])];
     const itemIcon = new Map<number, string>();
     await pool(ids, 10, async (id) => {
-      const m = await bget<{ assets?: { key?: string; file_data_id?: number }[] }>(`https://eu.api.blizzard.com/data/wow/media/item/${id}?namespace=static-eu`, t);
+      const m = await bget<{ assets?: { key?: string; file_data_id?: number }[] }>(`https://${region}.api.blizzard.com/data/wow/media/item/${id}?namespace=static-${region}`, t);
       const f = m?.assets?.find((a) => a.key === "icon")?.file_data_id;
       if (f) itemIcon.set(id, String(f));
     });
@@ -293,12 +321,6 @@ export async function getPvpSpecBuild(bracket: PvpBracketId, cls: string, spec: 
       for (const g of stats[lang].items) for (const i of g.items) i.icon = itemIcon.get(i.id) ?? null;
       for (const g of stats[lang].gems) g.icon = itemIcon.get(g.id) ?? null;
     }
-    cacheLife({ stale: 3600, revalidate: 24 * 3600, expire: 48 * 3600 });
-    return { players: ok.length, season, stats };
-  } catch (e) {
-    console.error(e);
-    cacheLife("minutes");
-    return null;
-  }
+    return { players: ok.length, stats };
 }
 export type { Info };

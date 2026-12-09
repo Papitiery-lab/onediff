@@ -1,5 +1,7 @@
 import { cacheLife } from "next/cache";
-import { buildStats, toTopBuild, type BuildStats, type TopBuild } from "./topbuilds";
+import { toTopBuild, type BuildStats, type TopBuild } from "./topbuilds";
+import { readSpecBuild } from "./pvp-builds";
+import { token } from "./blizzard";
 
 // Raider.io public API (https://raider.io/api): no key, about 300 requests a minute per IP, credit Raider.io with a link.
 // Retail only. Every call is cached so a page view rarely reaches Raider.io.
@@ -184,7 +186,7 @@ export async function searchCharacters(term: string): Promise<Hit[] | null> {
   }
 }
 
-export type Dungeon = { slug: string; name: string; short: string; timerMs: number; icon: string | null };
+export type Dungeon = { slug: string; name: string; short: string; timerMs: number; icon: string | null; image: string | null };
 export type Season = { slug: string; name: string; dungeons: Dungeon[]; all: { slug: string; name: string }[] };
 
 /** The current Mythic+ season and its dungeons: the newest expansion that has one. */
@@ -202,7 +204,7 @@ export async function getSeason(): Promise<Season | null> {
         slug: str(s.slug) ?? "",
         name: str(s.name) ?? "",
         all: (j.seasons ?? []).flatMap((x) => (str(x.slug) ? [{ slug: str(x.slug)!, name: str(x.name) ?? "" }] : [])),
-        dungeons: ((s.dungeons as Obj[]) ?? []).map((d) => ({ slug: str(d.slug) ?? "", name: str(d.name) ?? "", short: str(d.short_name) ?? "", timerMs: (num(d.keystone_timer_seconds) ?? 0) * 1000, icon: str(d.icon_url) })).filter((d) => d.slug),
+        dungeons: ((s.dungeons as Obj[]) ?? []).map((d) => ({ slug: str(d.slug) ?? "", name: str(d.name) ?? "", short: str(d.short_name) ?? "", timerMs: (num(d.keystone_timer_seconds) ?? 0) * 1000, icon: str(d.icon_url), image: str(d.background_image_url) })).filter((d) => d.slug),
       };
     }
     throw new Error("Raider.io: no current season");
@@ -390,43 +392,70 @@ export async function getBuildProfile(region: string, realm: string, name: strin
   }
 }
 
-/** How many of the best players of a spec are read (one profile request each, cached for hours). */
+/** How many of the best players of a spec are read (one Blizzard profile each, inside ONE cache entry per spec). */
 const TOP_PLAYERS = 30;
 
-/** What the best Mythic+ players of a spec wear and pick: reads the best runs of the season, takes the first distinct players of that spec, reads their profiles. Null when nothing could be read. */
-export async function getTopBuilds(season: string, cls: string, spec: string): Promise<{ stats: BuildStats } | null> {
+export type TopPlayer = { name: string; realmSlug: string; region: string; rank: number; score: number; level: number; dungeon: string; short: string; timed: boolean };
+export type TopSpec = { players: number; stats: Record<"fr" | "en", BuildStats>; top: TopPlayer[] };
+
+/**
+ * What the best Mythic+ players of a spec wear and pick, and who they are. The players come from the best runs of the season in Europe
+ * (Raider.io rosters, only the run lists are read there); their equipment and talents come from Blizzard (icons, names in both languages,
+ * talent descriptions). ONE cache entry per spec, kept a day, stats only. Null when too few could be read.
+ */
+export async function getTopBuilds(season: string, cls: string, spec: string): Promise<TopSpec | null> {
   "use cache: remote";
-  // The best runs of the season overall, then of each dungeon: a spec that is rare in the overall top still shows up in the dungeon lists.
+  const t = await token();
+  if (!t) return null;
   const seen = new Set<string>();
-  const who: { region: string; realm: string; name: string }[] = [];
+  const who: { name: string; realmSlug: string }[] = [];
+  const top: TopPlayer[] = [];
+  // First choice: Raider.io's own ranking of the spec (what its site shows, undocumented): the best players of exactly this spec, with their scores.
+  try {
+    const slug = (x: string) => x.toLowerCase().replace(/\s+/g, "-");
+    const res = await fetch(`${RAIDERIO}/api/mythic-plus/rankings/specs?${new URLSearchParams({ region: "eu", season, class: slug(cls), spec: slug(spec), page: "0" })}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
+    if (res.ok) {
+      const j = (await res.json()) as { rankings?: { rankedCharacters?: { rank?: number; score?: number; runs?: { mythicLevel?: number }[]; character?: Obj }[] } };
+      for (const r of j.rankings?.rankedCharacters ?? []) {
+        const c = r.character;
+        const name = str(c?.name);
+        const realmSlug = str((c?.realm as Obj | undefined)?.slug);
+        if (!name || !realmSlug || str((c?.region as Obj | undefined)?.slug) !== "eu") continue;
+        if (seen.has(`${realmSlug}/${name}`)) continue;
+        seen.add(`${realmSlug}/${name}`);
+        who.push({ name, realmSlug });
+        top.push({ name, realmSlug, region: "eu", rank: r.rank ?? top.length + 1, score: r.score ?? 0, level: Math.max(0, ...(r.runs ?? []).map((x) => x.mythicLevel ?? 0)), dungeon: "", short: "", timed: true });
+      }
+    }
+  } catch (e) {
+    console.error(e);
+  }
   const take = (runs: TopRun[]) => {
     for (const run of runs)
       for (const m of run.roster) {
-        const key = `${m.region}/${m.realmSlug}/${m.name}`;
+        const key = `${m.realmSlug}/${m.name}`;
         if (m.cls !== cls || m.spec !== spec || !m.realmSlug || seen.has(key)) continue;
         seen.add(key);
-        who.push({ region: m.region, realm: m.realmSlug, name: m.name });
+        who.push({ name: m.name, realmSlug: m.realmSlug });
+        top.push({ name: m.name, realmSlug: m.realmSlug, region: m.region || "eu", rank: run.rank, score: run.score, level: run.level, dungeon: run.dungeon, short: run.short, timed: run.clearMs > 0 && run.clearMs <= run.timerMs });
       }
   };
-  for (let from = 0; from < 25 && who.length < TOP_PLAYERS; from += 5) take((await Promise.all([0, 1, 2, 3, 4].map((i) => fetchTopRuns(season, "world", "", from + i)))).flatMap((p) => p ?? []));
-  if (who.length < 15) {
-    const dungeons = (await getSeason())?.dungeons ?? [];
-    for (const d of dungeons) {
-      if (who.length >= TOP_PLAYERS) break;
-      take((await Promise.all([0, 1, 2, 3, 4].map((i) => fetchTopRuns(season, "world", d.slug, i)))).flatMap((p) => p ?? []));
+  try {
+    // Fallback (a spec that ranking does not know): the best runs of the season, the first distinct players of that spec.
+    for (let from = 0; who.length < 15 && from < 25; from += 5) take((await Promise.all([0, 1, 2, 3, 4].map((i) => fetchTopRuns(season, "eu", "", from + i)))).flatMap((p) => p ?? []));
+    if (who.length < 15) {
+      for (const d of (await getSeason())?.dungeons ?? []) {
+        if (who.length >= TOP_PLAYERS) break;
+        take((await Promise.all([0, 1, 2, 3, 4].map((i) => fetchTopRuns(season, "eu", d.slug, i)))).flatMap((p) => p ?? []));
+      }
     }
-  }
-  const picked = who.slice(0, TOP_PLAYERS);
-  const read: (TopBuild | null)[] = [];
-  // Five at a time: politeness towards Raider.io.
-  for (let i = 0; i < picked.length; i += 5) read.push(...(await Promise.all(picked.slice(i, i + 5).map((w) => getBuildProfile(w.region, w.realm, w.name)))));
-  const players = read.flatMap((x) => (x && x.items ? [{ ...x, cls: x.cls || cls, spec: x.spec || spec }] : []));
-  if (players.length < 3) {
+    const { players, stats } = await readSpecBuild(t, who.slice(0, TOP_PLAYERS + 10), cls, spec);
+    cacheLife({ stale: 3600, revalidate: 86400, expire: 172800 });
+    return { players, stats, top: top.slice(0, 10) };
+  } catch (e) {
+    console.error(e);
     // A failed or thin read is remembered for half an hour: no retry storm from every visit.
     cacheLife({ stale: 600, revalidate: 1800, expire: 3600 });
     return null;
   }
-  // One entry per spec, kept a day (the best players change slowly), stats only (no raw profiles).
-  cacheLife({ stale: 3600, revalidate: 86400, expire: 172800 });
-  return { stats: buildStats(players, { codes: 3, talents: 0, items: 3, gems: 5 }) };
 }

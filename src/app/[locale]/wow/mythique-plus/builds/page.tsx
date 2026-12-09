@@ -1,12 +1,16 @@
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
+import { ChevronLeft } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { EmptyState } from "@/components/common/empty-state";
-import { getSeason, getSpecUsage, getTopBuilds } from "@/games/wow/raiderio";
+import { getSeason, getTopBuilds } from "@/games/wow/raiderio";
 import { CLASSES, CLASS_SPECS } from "@/games/wow/classes";
+import { characterPath, isRegion } from "@/games/wow/model";
+import { ClassGrid } from "@/games/wow/components/class-grid";
 import { ClassIcon } from "@/games/wow/components/class-icon";
 import { TopBuildView } from "@/games/wow/components/top-build-view";
 import { WowSources } from "@/games/wow/components/wow-parts";
+import { getLocale } from "next-intl/server";
 
 export async function generateMetadata() {
   return { title: (await getTranslations("Wow"))("topTitle") };
@@ -14,56 +18,60 @@ export async function generateMetadata() {
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
-const chip = (on: boolean) => `flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-sm ${on ? "border-info bg-info/15 font-semibold" : "border-border hover:border-info/60"}`;
+const chip = (on: boolean) => `flex min-h-11 items-center gap-2 rounded-lg border px-2.5 py-1.5 text-sm ${on ? "border-info bg-info/15 font-semibold" : "border-border hover:border-info/60"}`;
 
 async function Top({ searchParams }: { searchParams: SP }) {
-  const [t, season, sp] = await Promise.all([getTranslations("Wow"), getSeason(), searchParams]);
-  const usage = season ? await getSpecUsage(season.slug) : null;
-  if (!season || !usage) return <EmptyState>{t("tierDown")}</EmptyState>;
-  const specs = [...usage.specs].sort((a, b) => a.cls.localeCompare(b.cls) || a.spec.localeCompare(b.spec));
+  const [t, lang, season, sp] = await Promise.all([getTranslations("Wow"), getLocale(), getSeason(), searchParams]);
   const cls = CLASSES.find((c) => c === one(sp.classe)) ?? null;
-  const wanted = one(sp.spec);
-  const picked = specs.find((s) => s.cls === cls && s.spec === wanted) ?? (cls && CLASS_SPECS[cls]?.includes(wanted) ? { cls, spec: wanted, role: "dps" as const, runs: 0, share: 0, tier: "C" as const } : null);
-  const data = picked ? await getTopBuilds(season.slug, picked.cls, picked.spec) : null;
+  const spec = cls && CLASS_SPECS[cls]?.includes(one(sp.spec)) ? one(sp.spec) : null;
+  // Nothing picked: the class grid is the page.
+  if (!cls || !spec) return <ClassGrid href={(c, s) => `/wow/mythique-plus/builds?${new URLSearchParams({ classe: c, spec: s })}`} intro={t("topGridIntro")} />;
+  if (!season) return <EmptyState>{t("tierDown")}</EmptyState>;
+  const data = await getTopBuilds(season.slug, cls, spec);
   return (
     <div className="space-y-6">
-      <ul className="flex flex-wrap gap-2" aria-label={t("classesTitle")}>
-        {CLASSES.map((c) => (
-          <li key={c}>
-            <Link href={`/wow/mythique-plus/builds?${new URLSearchParams({ classe: c })}`} className={chip(cls === c)}>
-              <Suspense fallback={null}><ClassIcon cls={c} size={24} /></Suspense>
-              <span>{c}</span>
+      <Link href="/wow/mythique-plus/builds" className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-brand-text hover:underline">
+        <ChevronLeft className="size-4" aria-hidden /> {t("topBack")}
+      </Link>
+      <div className="flex items-center gap-3">
+        <Suspense fallback={null}><ClassIcon cls={cls} spec={spec} size={48} /></Suspense>
+        <h2 className="text-2xl font-semibold">{spec} {cls}</h2>
+      </div>
+      <ul className="flex flex-wrap gap-2" aria-label={t("topPick")}>
+        {(CLASS_SPECS[cls] ?? []).map((s) => (
+          <li key={s}>
+            <Link href={`/wow/mythique-plus/builds?${new URLSearchParams({ classe: cls, spec: s })}`} className={chip(s === spec)} aria-label={s}>
+              <Suspense fallback={null}><ClassIcon cls={cls} spec={s} size={28} /></Suspense>
+              <span>{s}</span>
             </Link>
           </li>
         ))}
       </ul>
-      {cls && (
-        <ul className="flex flex-wrap gap-2" aria-label={t("topPick")}>
-          {(CLASS_SPECS[cls] ?? []).map((spec) => (
-            <li key={spec}>
-              <Link href={`/wow/mythique-plus/builds?${new URLSearchParams({ classe: cls, spec })}`} className={chip(picked?.spec === spec)}>
-                <Suspense fallback={null}><ClassIcon cls={cls} spec={spec} size={24} /></Suspense>
-                <span>{spec}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-      {!picked ? (
-        <EmptyState>{t("topPickHint")}</EmptyState>
-      ) : !data ? (
+      {!data ? (
         <EmptyState>{t("topDown")}</EmptyState>
       ) : (
-        <div className="space-y-6">
-          <div className="flex items-center gap-3">
-            <Suspense fallback={null}><ClassIcon cls={picked.cls} spec={picked.spec} size={44} /></Suspense>
-            <div>
-              <h2 className="text-2xl font-semibold">{picked.spec} {picked.cls}</h2>
-              <p className="text-sm text-muted-foreground">{picked.runs === 0 ? "" : t("topUsage", { pct: Math.round(picked.share * 100), role: t(`tierRole_${picked.role}` as "tierRole_tank") })}</p>
-            </div>
-          </div>
-          <TopBuildView stats={data.stats} />
-        </div>
+        <>
+          <section className="space-y-2">
+            <h2 className="text-lg font-semibold">{t("topPlayersTitle")}</h2>
+            <ol className="divide-y divide-border rounded-xl border border-border bg-card px-3 sm:px-4">
+              {data.top.map((p, i) => (
+                <li key={`${p.realmSlug}-${p.name}`}>
+                  <Link href={characterPath({ region: isRegion(p.region) ? p.region : "eu", realm: p.realmSlug, name: p.name })} className="flex min-h-12 items-center gap-3 py-2 text-sm hover:text-brand-text">
+                    <span className="score w-6 shrink-0 text-muted-foreground">{i + 1}</span>
+                    <Suspense fallback={null}><ClassIcon cls={cls} spec={spec} size={28} /></Suspense>
+                    <span className="min-w-0 flex-1 truncate font-medium">
+                      {p.name} <span className="text-xs font-normal text-muted-foreground">{p.realmSlug}</span>
+                    </span>
+                    <span className="hidden shrink-0 text-xs text-muted-foreground sm:inline">{t("topRunLine", { level: p.level, dungeon: p.short || p.dungeon })}</span>
+                    <span className="score w-14 shrink-0 text-right text-lg font-bold">{Math.round(p.score)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </section>
+          <h2 className="pt-2 text-xl font-semibold">{t("topBuildsBelow")}</h2>
+          <TopBuildView stats={data.stats[lang === "fr" ? "fr" : "en"]} />
+        </>
       )}
     </div>
   );
