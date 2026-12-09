@@ -11,6 +11,7 @@ const obj = (v: unknown): Obj | null => (v && typeof v === "object" && !Array.is
 
 export type BuildItem = { id: number; name: string; ilvl: number; enchant: number | null; gems: number[]; icon?: string | null; gemInfo?: Info[]; enchantInfo?: Info | null };
 export type Info = { id: number; name: string; icon: string | null };
+export type TalentPick = { id: number; x: number; y: number; sub: number; entry: number; entries: { name: string; icon: string | null }[] };
 export type TopBuild = {
   name: string;
   realm: string;
@@ -23,6 +24,8 @@ export type TopBuild = {
   code: string | null;
   /** Talent names when Raider.io gives them. */
   talents: string[];
+  /** The picked talent nodes with their place in the tree (Raider.io loadout). */
+  nodes?: TalentPick[];
   /** Equipment by slot key ("head", "finger1", "trinket2"…). */
   items: Record<string, BuildItem>;
 };
@@ -53,6 +56,19 @@ export function toTopBuild(raw: unknown): TopBuild | null {
   const tl = obj(r.talentLoadout) ?? obj(r.talents_loadout) ?? obj(r.talents);
   const code = str(tl?.loadout_text) ?? str(r.talents_string);
   const nodes = Array.isArray(tl?.loadout) ? (tl!.loadout as unknown[]) : [];
+  const picks: TalentPick[] = nodes.flatMap((n) => {
+    const o = obj(n);
+    const node = obj(o?.node);
+    const id = node && num(node.id);
+    const x = node && num(node.posX);
+    const y = node && num(node.posY);
+    if (!node || !id || x == null || y == null || !Array.isArray(node.entries)) return [];
+    const entries = (node.entries as unknown[]).map((e) => {
+      const sp = obj(obj(e)?.spell);
+      return { name: str(sp?.name) ?? "?", icon: str(sp?.icon) };
+    });
+    return [{ id, x, y, sub: num(node.subTreeId) ?? 0, entry: num(o?.entryIndex) ?? 0, entries }];
+  });
   const talents = nodes.flatMap((n) => {
     const o = obj(n);
     const entry = obj(o?.entry);
@@ -63,9 +79,10 @@ export function toTopBuild(raw: unknown): TopBuild | null {
     const label = str(spell?.name) ?? str(entry?.name);
     return label ? [label] : [];
   });
-  return { name, realm: str(r.realm) ?? "", region: str(r.region) ?? "", cls: str(r.class) ?? "", spec: str(r.active_spec_name) ?? "", ilvl: num(gear?.item_level_equipped), race: str(r.race), code, talents, items };
+  return { name, realm: str(r.realm) ?? "", region: str(r.region) ?? "", cls: str(r.class) ?? "", spec: str(r.active_spec_name) ?? "", ilvl: num(gear?.item_level_equipped), race: str(r.race), code, talents, nodes: picks, items };
 }
 
+export type TreeNode = { id: number; x: number; y: number; sub: number; entries: { name: string; icon: string | null; count: number; share: number }[]; count: number; share: number };
 export type Share<T> = T & { count: number; share: number };
 export type BuildStats = {
   players: number;
@@ -77,6 +94,8 @@ export type BuildStats = {
   items: { slot: string; items: Share<{ id: number; name: string; ilvl: number; icon: string | null }>[] }[];
   /** The most played races. */
   races: Share<{ name: string }>[];
+  /** Every talent node picked by at least one player, with how many took each choice. */
+  tree: TreeNode[];
   /** Per slot group: the most used enchant ids. */
   enchants: { slot: string; best: Share<{ id: number; name: string | null; icon: string | null }>[] }[];
   gems: Share<{ id: number; name: string | null; icon: string | null }>[];
@@ -94,7 +113,14 @@ export function buildStats(players: TopBuild[], limits = { codes: 3, talents: 30
   const enchants = new Map<string, Map<string, { id: number; name: string | null; icon: string | null; count: number }>>();
   const gems = new Map<string, { id: number; name: string | null; icon: string | null; count: number }>();
   const races = new Map<string, { name: string; count: number }>();
+  const tree = new Map<number, { id: number; x: number; y: number; sub: number; entries: { name: string; icon: string | null; count: number }[]; count: number }>();
   for (const p of players) {
+    for (const pk of p.nodes ?? []) {
+      const cur = tree.get(pk.id) ?? { id: pk.id, x: pk.x, y: pk.y, sub: pk.sub, entries: pk.entries.map((e) => ({ ...e, count: 0 })), count: 0 };
+      cur.count += 1;
+      if (cur.entries[pk.entry]) cur.entries[pk.entry].count += 1;
+      tree.set(pk.id, cur);
+    }
     if (p.race) races.set(p.race, { name: p.race, count: (races.get(p.race)?.count ?? 0) + 1 });
     if (p.code) codes.set(p.code, { code: p.code, count: (codes.get(p.code)?.count ?? 0) + 1 });
     for (const t of new Set(p.talents)) talents.set(t, { name: t, count: (talents.get(t)?.count ?? 0) + 1 });
@@ -140,6 +166,7 @@ export function buildStats(players: TopBuild[], limits = { codes: 3, talents: 30
     enchants: [...enchants.entries()].sort((a, b) => order(a[0]) - order(b[0])).map(([slot, m]) => ({ slot, best: rank(m, n, 2) })),
     gems: rank(gems, n, limits.gems),
     races: rank(races, n, 5),
+    tree: [...tree.values()].map((t) => ({ ...t, share: n ? t.count / n : 0, entries: t.entries.map((e) => ({ ...e, share: n ? e.count / n : 0 })) })),
   };
 }
 

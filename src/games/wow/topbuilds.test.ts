@@ -71,3 +71,17 @@ describe("real Raider.io shape (checked live 09/12)", () => {
     expect(b.items.head.enchantInfo?.name).toBe("Enchant Helm - Rune");
   });
 });
+
+describe("talent tree stats", () => {
+  const mk = (entry: number) => toTopBuild({
+    name: "P", gear: { items: { head: { item_id: 1, item_level: 600 } } },
+    talentLoadout: { loadout: [{ node: { id: 7, posX: 600, posY: 1200, subTreeId: 0, entries: [{ spell: { name: "A", icon: "a" } }, { spell: { name: "B", icon: "b" } }] }, entryIndex: entry }, { node: { id: 8, posX: 1200, posY: 1200, subTreeId: 5, entries: [{ spell: { name: "H" } }] }, entryIndex: 0 }] },
+  })!;
+  it("counts how many took each choice", () => {
+    const s = buildStats([mk(0), mk(1), mk(1)]);
+    const n = s.tree.find((t) => t.id === 7)!;
+    expect(n.share).toBe(1);
+    expect(n.entries.map((e) => e.count)).toEqual([1, 2]);
+    expect(s.tree.find((t) => t.id === 8)!.sub).toBe(5);
+  });
+});

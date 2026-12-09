@@ -1,7 +1,7 @@
 /** The 13 classes and their specializations, in English like Raider.io and Blizzard name them. Pure data used by the class cards and pages. */
 export const CLASS_SPECS: Record<string, string[]> = {
   "Death Knight": ["Blood", "Frost", "Unholy"],
-  "Demon Hunter": ["Havoc", "Vengeance"],
+  "Demon Hunter": ["Havoc", "Vengeance", "Devourer"],
   Druid: ["Balance", "Feral", "Guardian", "Restoration"],
   Evoker: ["Devastation", "Preservation", "Augmentation"],
   Hunter: ["Beast Mastery", "Marksmanship", "Survival"],

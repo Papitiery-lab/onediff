@@ -1,6 +1,9 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { getItem, hasBlizzardKey } from "@/games/wow/blizzard";
 import type { BuildStats } from "@/games/wow/topbuilds";
 import { IconImg } from "@/games/wow/components/icon-img";
+import { TalentTree } from "@/games/wow/components/talent-tree";
 import { CopyField } from "@/games/wow/components/copy-field";
 
 const pct = (x: number) => `${Math.round(x * 100)} %`;
@@ -9,7 +12,13 @@ const wowhead = (kind: "item" | "spell", id: number) => `https://www.wowhead.com
 
 /** What the best players of a spec play: import strings, talents, gear per slot, enchants and gems, each with its share. */
 export async function TopBuildView({ stats }: { stats: BuildStats }) {
-  const t = await getTranslations("Wow");
+  const [t, lang] = await Promise.all([getTranslations("Wow"), getLocale()]);
+  // Item names in the visitor's language (Blizzard game data, cached for days); the English name from Raider.io stays when it cannot be read.
+  const ids = [...new Set([...stats.items.flatMap((g) => g.items.map((i) => i.id)), ...stats.gems.map((g) => g.id)])];
+  const names = new Map<number, string>();
+  if (lang === "fr" && hasBlizzardKey())
+    for (let i = 0; i < ids.length; i += 8) (await Promise.all(ids.slice(i, i + 8).map((id) => getItem(id, "fr_FR")))).forEach((x, k) => x && names.set(ids[i + k], x.name));
+  const nm = (id: number, fallback: string) => names.get(id) ?? fallback;
   const card = "rounded-xl border border-border bg-card";
   return (
     <div className="space-y-8">
@@ -30,24 +39,20 @@ export async function TopBuildView({ stats }: { stats: BuildStats }) {
           </ul>
         </section>
       )}
-      {stats.talents.length > 0 && (
-        <section className="space-y-2">
-          <h2 className="text-lg font-semibold">{t("buildsTalents")}</h2>
-          <ul className="grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
-            {stats.talents.map((x) => (
-              <li key={x.name} className="space-y-0.5">
-                <div className="flex justify-between gap-2 text-sm">
-                  <span className="truncate font-medium">{x.name}</span>
-                  <span className="score text-muted-foreground">{pct(x.share)}</span>
-                </div>
-                <div className="h-1.5 overflow-hidden rounded-full bg-muted">
-                  <div className="h-full rounded-full bg-brand" style={{ width: `${Math.max(3, x.share * 100)}%` }} />
-                </div>
-              </li>
+      {stats.tree.length > 0 && (() => {
+        const main = stats.tree.filter((n) => n.sub === 0);
+        const heroes = [...new Set(stats.tree.filter((n) => n.sub > 0).map((n) => n.sub))];
+        return (
+          <section className="space-y-3">
+            <h2 className="text-lg font-semibold">{t("buildsTalents")}</h2>
+            <p className="text-xs text-muted-foreground">{t("topTreeHelp")}</p>
+            <TalentTree nodes={main} title={t("topTreeMain")} pct={pct} />
+            {heroes.map((h, i) => (
+              <TalentTree key={h} nodes={stats.tree.filter((n) => n.sub === h)} title={t("topTreeHero", { n: i + 1 })} pct={pct} />
             ))}
-          </ul>
-        </section>
-      )}
+          </section>
+        );
+      })()}
       {stats.items.length > 0 && (
         <section className="space-y-2">
           <h2 className="text-lg font-semibold">{t("buildsGear")}</h2>
@@ -56,14 +61,14 @@ export async function TopBuildView({ stats }: { stats: BuildStats }) {
               const ench = stats.enchants.find((e) => e.slot === g.slot)?.best[0];
               return (
                 <li key={g.slot} className="grid gap-x-4 gap-y-0.5 py-2.5 text-sm sm:grid-cols-[9rem_1fr]">
-                  <span className="text-muted-foreground">{t(`bslot_${g.slot}` as "bslot_head")}</span>
+                  <span className="flex items-center gap-2 text-muted-foreground"><IconImg src={icon(g.items[0]?.icon)} label={t(`bslot_${g.slot}` as "bslot_head")} short="" size={20} />{t(`bslot_${g.slot}` as "bslot_head")}</span>
                   <span className="space-y-0.5">
                     <span className="flex flex-wrap gap-x-4 gap-y-0.5">
                       {g.items.map((i, k) => (
-                        <a key={i.id} href={wowhead("item", i.id)} target="_blank" rel="noopener" className={`inline-flex items-center gap-1.5 hover:underline ${k === 0 ? "font-semibold" : "text-muted-foreground"}`}>
-                          <IconImg src={icon(i.icon)} label={i.name} short={i.name.slice(0, 2)} size={22} />
-                          {i.name} <span className="score text-xs">{pct(i.share)}{i.ilvl ? ` · ${i.ilvl}` : ""}</span>
-                        </a>
+                        <Link key={i.id} href={`/wow/guides/butin/objet/${i.id}`} className={`inline-flex items-center gap-1.5 hover:underline ${k === 0 ? "font-semibold" : "text-muted-foreground"}`}>
+                          <IconImg src={icon(i.icon)} label={nm(i.id, i.name)} short={i.name.slice(0, 2)} size={28} />
+                          {nm(i.id, i.name)} <span className="score text-xs">{pct(i.share)}{i.ilvl ? ` · ${i.ilvl}` : ""}</span>
+                        </Link>
                       ))}
                     </span>
                     {ench && (
@@ -102,9 +107,9 @@ export async function TopBuildView({ stats }: { stats: BuildStats }) {
           <ul className="flex flex-wrap gap-2">
             {stats.gems.map((g) => (
               <li key={g.id}>
-                <a href={wowhead("item", g.id)} target="_blank" rel="noopener" className={`${card} block px-2.5 py-1.5 text-sm hover:border-brand/60`}>
-                  <span className="inline-flex items-center gap-1.5"><IconImg src={icon(g.icon)} label={g.name ?? `#${g.id}`} short="G" size={20} />{g.name ?? `#${g.id}`}</span> <span className="score text-muted-foreground">{pct(g.share)}</span>
-                </a>
+                <Link href={`/wow/guides/butin/objet/${g.id}`} className={`${card} block px-2.5 py-1.5 text-sm hover:border-brand/60`}>
+                  <span className="inline-flex items-center gap-1.5"><IconImg src={icon(g.icon)} label={g.name ?? `#${g.id}`} short="G" size={20} />{nm(g.id, g.name ?? `#${g.id}`)}</span> <span className="score text-muted-foreground">{pct(g.share)}</span>
+                </Link>
               </li>
             ))}
           </ul>

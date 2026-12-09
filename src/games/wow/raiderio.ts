@@ -388,21 +388,31 @@ export async function getBuildProfile(region: string, realm: string, name: strin
 }
 
 /** How many of the best players of a spec are read (one profile request each, cached for hours). */
-const TOP_PLAYERS = 20;
+const TOP_PLAYERS = 40;
 
 /** What the best Mythic+ players of a spec wear and pick: reads the best runs of the season, takes the first distinct players of that spec, reads their profiles. Null when nothing could be read. */
 export async function getTopBuilds(season: string, cls: string, spec: string): Promise<{ stats: BuildStats; players: TopBuild[] } | null> {
   "use cache: remote";
-  const pages = await Promise.all([0, 1, 2, 3, 4].map((i) => getTopRuns(season, "world", "", i)));
+  // The best runs of the season overall, then of each dungeon: a spec that is rare in the overall top still shows up in the dungeon lists.
   const seen = new Set<string>();
   const who: { region: string; realm: string; name: string }[] = [];
-  for (const run of pages.flatMap((p) => p ?? []))
-    for (const m of run.roster) {
-      const key = `${m.region}/${m.realmSlug}/${m.name}`;
-      if (m.cls !== cls || m.spec !== spec || !m.realmSlug || seen.has(key)) continue;
-      seen.add(key);
-      who.push({ region: m.region, realm: m.realmSlug, name: m.name });
+  const take = (runs: TopRun[]) => {
+    for (const run of runs)
+      for (const m of run.roster) {
+        const key = `${m.region}/${m.realmSlug}/${m.name}`;
+        if (m.cls !== cls || m.spec !== spec || !m.realmSlug || seen.has(key)) continue;
+        seen.add(key);
+        who.push({ region: m.region, realm: m.realmSlug, name: m.name });
+      }
+  };
+  for (let from = 0; from < 25 && who.length < TOP_PLAYERS; from += 5) take((await Promise.all([0, 1, 2, 3, 4].map((i) => getTopRuns(season, "world", "", from + i)))).flatMap((p) => p ?? []));
+  if (who.length < TOP_PLAYERS) {
+    const dungeons = (await getSeason())?.dungeons ?? [];
+    for (const d of dungeons) {
+      if (who.length >= TOP_PLAYERS) break;
+      take((await Promise.all([0, 1, 2, 3, 4].map((i) => getTopRuns(season, "world", d.slug, i)))).flatMap((p) => p ?? []));
     }
+  }
   const picked = who.slice(0, TOP_PLAYERS);
   const read: (TopBuild | null)[] = [];
   // Five at a time: politeness towards Raider.io.
