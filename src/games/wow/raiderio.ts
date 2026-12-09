@@ -363,7 +363,7 @@ export async function getSpecUsage(season: string, region = "world", dungeon = "
   const runs: TopRun[] = [];
   const max = dungeon ? DUNGEON_PAGES : USAGE_PAGES;
   for (let from = 0; from < max; from += 5) {
-    const pages = await Promise.all([0, 1, 2, 3, 4].map((i) => getTopRuns(season, region, dungeon, from + i)));
+    const pages = await Promise.all([0, 1, 2, 3, 4].map((i) => fetchTopRuns(season, region, dungeon, from + i)));
     const got = pages.flatMap((p) => p ?? []);
     runs.push(...got);
     if (got.length < 100) break;
@@ -372,7 +372,7 @@ export async function getSpecUsage(season: string, region = "world", dungeon = "
     cacheLife("minutes");
     return null;
   }
-  cacheLife("hours");
+  cacheLife({ stale: 3600, revalidate: 43200, expire: 86400 });
   return { runs: runs.length, specs: specUsage(runs), comps: compositions(runs) };
 }
 
