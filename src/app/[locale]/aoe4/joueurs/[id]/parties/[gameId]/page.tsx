@@ -70,7 +70,7 @@ import { ProInsights } from "@/games/aoe4/components/pro-insights";
 import { KeyFigures } from "@/games/aoe4/components/game-synthesis";
 import { keyFigures } from "@/games/aoe4/analysis/synthesis";
 import { mvp } from "@/games/aoe4/analysis/mvp";
-import { topPriorities } from "@/games/aoe4/analysis/priorities";
+import { opportunitiesFrom, playerVerdicts } from "@/games/aoe4/analysis/verdicts";
 import { ROLE_LABEL } from "@/games/aoe4/analysis/team";
 import { myMarks, rankRows } from "@/games/aoe4/analysis/rank-marks";
 import { RankMarksView } from "@/games/aoe4/components/rank-marks-view";
@@ -173,7 +173,7 @@ async function Analysis({
   const id = summary.players.some((p) => Number(p.profileId) === povId) ? povId : routeId;
   const result = analyzeGame(summary, id);
   if (!result) notFound();
-  const { player, facts, findings } = result;
+  const { player, facts, findings } = result; // findings: neutral landmarks only (09/12)
   const report = analyzeWholeGame(summary, id);
   // The comparison is a bonus: the analysis still shows if data.aoe4world is unreachable.
   const [units, icons] = await Promise.all([unitsP, iconsP]);
@@ -246,7 +246,6 @@ async function Analysis({
         end: sideEnd,
       }
     : null;
-  const verdict = gameVerdict(summary, id, report.opportunities);
   const villagerRows = report.teams.flat().map((r) => ({
     profileId: r.profileId,
     name: r.player.name,
@@ -258,6 +257,12 @@ async function Analysis({
   setAnalysisLang(analysisLocale);
   const matchup = matchupReport(summary, id);
   const economy = economyReport(summary, id, matchup?.fights ?? [], units ? unitCosts(units) : undefined);
+  // Every strength and weakness of the page, for each player, from the one calibrated rule set (verdicts.ts).
+  const verdicts = playerVerdicts(summary, { units, cost: units ? unitCosts(units) : undefined, viewer: { profileId: id, economy, phases, ages: bench?.ages ?? [], timings: bench?.timings ?? [] } });
+  const mine = verdicts.get(id)!;
+  const opportunities = opportunitiesFrom(verdicts, Number(player.team));
+  const verdict = gameVerdict(summary, id, opportunities);
+  const verdictsByPlayer = Object.fromEntries([...verdicts].map(([pid, v]) => [pid, { top: v.top.map((p) => ({ title: p.title, why: p.why })), strengths: v.strengths }]));
   const myAges = [
     facts.feudalAt !== null && { at: facts.feudalAt, label: pick(analysisLocale, "Féodal", "Feudal") },
     facts.castleAt !== null && { at: facts.castleAt, label: pick(analysisLocale, "Château", "Castle") },
@@ -280,12 +285,12 @@ async function Analysis({
   const mvpId = mvp(summary)?.profileId ?? null;
   const figures = keyFigures(myTeam, economy, curves, matchup);
   // The weak points the analysis found, to bring the pro advice that speaks to them first.
+  const weakIds = new Set(mine.top.map((p) => p.id));
   const weakFocus = [
-    findings.some((f) => f.kind === "weakness" && /villageois/i.test(f.title)) && "villagers",
-    findings.some((f) => f.kind === "weakness" && /non dépensées/i.test(f.title)) && "bank",
-    findings.some((f) => f.kind === "weakness" && /Combats perdus/.test(f.title)) && "trade",
-    findings.some((f) => f.kind === "weakness" && /Château tardif/.test(f.title)) && "castle",
-    findings.some((f) => f.kind === "weakness" && /Féodal tardif/.test(f.title)) && "feudal",
+    (weakIds.has("idle") || weakIds.has("pros")) && "villagers",
+    weakIds.has("bank") && "bank",
+    (weakIds.has("fights") || weakIds.has("choices")) && "trade",
+    weakIds.has("feudal") && "feudal",
   ].filter((x): x is string => Boolean(x));
   const check = await teamPlanCheck(summary, id, phases);
   setAnalysisLang(analysisLocale);
@@ -351,17 +356,7 @@ async function Analysis({
 
       {(() => {
         setAnalysisLang(analysisLocale);
-        const { top, strengths, team } = topPriorities({
-          summary,
-          me: player,
-          facts,
-          economy,
-          ages: bench?.ages ?? [],
-          timings: bench?.timings ?? [],
-          income10: economy?.players.find((p) => p.profileId === id)?.income10 ?? null,
-          phases,
-          cost: units ? unitCosts(units) : undefined,
-        });
+        const { top, strengths, teamContext: team } = mine;
         // Worded here, in the same synchronous stretch as setAnalysisLang.
         const teamChips = team?.members.slice().sort((a, b) => Number(b.me) - Number(a.me)).map((m) => ({ name: m.name, role: ROLE_LABEL(m.role), me: m.me }));
         return (
@@ -463,7 +458,7 @@ async function Analysis({
             </details>
           </section>
           <div id="detail" className="scroll-mt-32" />
-          <EveryPlayer report={report} openId={focusId} />
+          <EveryPlayer report={report} openId={focusId} verdicts={verdictsByPlayer} />
           <section className="space-y-3">
             <H2 id="ressources">{t("split.title")}</H2>
             <PlayerSplitView
@@ -477,7 +472,7 @@ async function Analysis({
             />
           </section>
           <div id="erreurs" className="scroll-mt-32" />
-          <Opportunities report={report} />
+          <Opportunities report={report} opportunities={opportunities} />
           <section className="space-y-3">
             <H2 id="joueurs-apercu">{lang === "en" ? "Openings, titles, villagers" : "Ouvertures, titres, villageois"}</H2>
             <PlayersOverview report={report} insights={insights} viewer={id} />
@@ -533,10 +528,6 @@ async function Analysis({
         </Block>
 
         <Block id="builds" title={t("blocks.progresser")} hint={t("blocks.progresserHint")} open={view === "builds"}>
-          <div className="grid gap-8 lg:grid-cols-2">
-            <FindingList title={t("worked")} items={findings.filter((f) => f.kind === "strength")} />
-            <FindingList title={t("improve")} items={findings.filter((f) => f.kind === "weakness")} />
-          </div>
           <ProInsights tips={proInsightsFor({ civ: player.civilization, opponents: opponentCivs, map: summary.mapName, focus: weakFocus }, lang, 4)} lang={lang} focused={weakFocus.length > 0} />
           {bench && <RankBenchmark data={bench} lang={lang} />}
           {(() => {

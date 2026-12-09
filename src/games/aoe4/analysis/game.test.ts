@@ -55,19 +55,10 @@ describe("analyzeWholeGame", () => {
     expect(mine.find((p) => p.player.name === "Papitiery")!.killShare).toBeCloseTo(16 / 37);
   });
 
-  it("finds opponents' mistakes only", () => {
-    const names = new Set(report.opportunities.map((o) => o.opponent));
-    expect([...names].every((n) => n === "FEDA" || n === "meftunroket")).toBe(true);
-    expect(report.opportunities.filter((o) => o.title === "Château tardif")).toHaveLength(2);
-    expect(report.opportunities.find((o) => o.opponent === "meftunroket" && o.title.includes("Limitanei"))?.detail).toBe(
-      "15 perdus sur 18 produits : cette unité ne passait pas contre vous.",
-    );
-  });
-
   it("works for a viewer not in the game", () => {
     const r = analyzeWholeGame(game, 1);
     expect(r.me).toBeNull();
-    expect(r.opportunities).toEqual([]);
+    expect(r.teams.flat()).toHaveLength(4);
   });
 });
 

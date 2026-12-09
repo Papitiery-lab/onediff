@@ -2,7 +2,9 @@ import { tl } from "@/i18n/analysis-lang";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { computeFacts } from "./aoe4";
 import type { Reading } from "./matchup";
+import { ageupKind } from "./age-benchmark";
 import { forcedStops, type ForcedStop } from "./pressure";
+import { idleBaseline } from "./rank-marks";
 import { expectedVillagers, townCenterEvents, townCenterSummary, VILLAGER_SECONDS, VILLAGER_TARGET, villagerSlots, villagerTimes, villagerWork } from "./villagers";
 
 /**
@@ -101,15 +103,61 @@ const villagersLostBy = (p: SummaryPlayer) =>
   p.buildOrder.filter((it) => it.type === "Unit" && /(^|\/)(mounted_|gilded_)?villager$/.test(it.icon.replace(/\.png$/, ""))).reduce((n, it) => n + it.destroyed.length, 0);
 
 /** Readings on idle town center and on sacred sites and relics. */
+/**
+ * Villager goal (Martin, 08/12): 100 for every civilization, 95 for the Jin (about 23 mounted villagers
+ * are almost sure by mid game) and for the Order of the Dragon (09/12 audit: like the Jin, median 109
+ * villagers and 64 % reach 100 in long Diamond+ games, 14 games).
+ */
+export const villagerGoal = (civilization: string): number => (civilization === "jin_dynasty" || civilization === "order_of_the_dragon" ? 95 : 100);
+
+export type IdleCheck = {
+  idle: TownCenterIdle;
+  /** Resources over what the Conqueror winners of the mode leave (0 when the player trained more than the other side). */
+  impact: number;
+  baseline: number;
+  at: number;
+  myWork: number;
+  foeWork: number | null;
+};
+
+/**
+ * The one town-center rule of the site (Top 3 and Economy tab, 08/12 audit):
+ * - villagers that did not come out because of an attack are not an idle town center (Martin, 08/12);
+ * - only what goes beyond the Conqueror winners of the same mode counts (they too leave a median of
+ *   about 1 000 resources to this estimate: age-ups, deliberate stops);
+ * - and only when the player trained fewer villagers than the other side by 15:00 (standard villagers,
+ *   a Jin mounted villager weighs its 35 s): it fired on 23 % of winners instead of 64 %.
+ */
+export function idleCheck(summary: GameSummary, me: SummaryPlayer): IdleCheck | null {
+  const raw = townCenterIdle(me, summary.duration, villagerGoal(me.civilization));
+  if (!raw) return null;
+  const denied = forcedStops(summary).filter((f) => f.victim === Number(me.profileId)).reduce((n, f) => n + f.denied, 0);
+  const mates = summary.players.filter((p) => Number(p.team) === Number(me.team)).length;
+  const baseline = idleBaseline(ageupKind(summary.leaderboard, mates));
+  const idle = {
+    ...raw,
+    idle: Math.max(0, raw.idle - denied * VILLAGER_SECONDS),
+    missedResources: Math.max(0, round(raw.missedResources - denied * VILLAGER_SECONDS * VILLAGER_RATE, 50)),
+  };
+  const at = Math.min(900, summary.duration);
+  const foes = summary.players.filter((p) => Number(p.team) !== Number(me.team));
+  const myWork = villagerWork(me, at);
+  const foeWork = foes.length ? foes.reduce((n, p) => n + villagerWork(p, at), 0) / foes.length : null;
+  const behind = foeWork === null || myWork < foeWork;
+  return { idle, impact: behind ? Math.max(0, idle.missedResources - baseline) : 0, baseline, at, myWork, foeWork };
+}
+
 export function missedReadings(summary: GameSummary, profileId: number): Reading[] {
   const me = summary.players.find((p) => Number(p.profileId) === profileId);
   if (!me) return [];
   const out: Reading[] = [];
 
-  const idle = townCenterIdle(me, summary.duration);
-  if (idle && idle.missedResources >= 500) {
+  // Same rule and same marks as the Top 3 (idleCheck): 500 to show it, 1 000 (MIN_IMPACT) for red.
+  const check = idleCheck(summary, me);
+  const idle = check && check.impact >= 500 ? check.idle : null;
+  if (idle) {
     out.push({
-      tone: idle.missedResources >= 2000 ? "bad" : "risky",
+      tone: check!.impact >= 1000 ? "bad" : "risky",
       title: idle.townCenters > 1 ? tl("Centres-villes à l'arrêt", "Town Centers idle") : tl("Centre-ville à l'arrêt", "Town Center idle"),
       detail: tl(`Sur les ${Math.round(idle.window / 60)} premières minutes, ${idle.townCenters > 1 ? tl(`tes ${idle.townCenters} centres-villes (le deuxième dès ${clock(idle.secondAt ?? 0)}) sont restés en tout`, `your ${idle.townCenters} Town Centers (the second one from ${clock(idle.secondAt ?? 0)}) stayed idle for a total of`) : tl("ton centre-ville est resté", "your Town Center stayed idle for")} environ ${clock(idle.idle)} sans villageois en production. Les villageois manquants auraient récolté environ ${nf.format(idle.missedResources)} ressources. Estimation : un villageois toutes les 20 s par centre-ville, ajusté selon la civilisation (Français, dynastie Song, villageois montés Jin, Vikings, Horde d'or), 40 ressources par minute chacun ; le temps passé sur une technologie du centre-ville compte ici comme un arrêt.`, `Over the first ${Math.round(idle.window / 60)} minutes, ${idle.townCenters > 1 ? tl(`tes ${idle.townCenters} centres-villes (le deuxième dès ${clock(idle.secondAt ?? 0)}) sont restés en tout`, `your ${idle.townCenters} Town Centers (the second one from ${clock(idle.secondAt ?? 0)}) stayed idle for a total of`) : tl("ton centre-ville est resté", "your Town Center stayed idle for")} about ${clock(idle.idle)} with no villager in production. The missing villagers would have gathered about ${nf.format(idle.missedResources)} resources. Estimate: one villager every 20 s per Town Center, adjusted for the civilization (French, Song Dynasty, Jin mounted villagers, Vikings, Golden Horde), 40 resources per minute each; time spent on a Town Center technology counts here as a stop.`),
     });
@@ -153,7 +201,7 @@ export function missedReadings(summary: GameSummary, profileId: number): Reading
       title: tl("Villageois perdus", "Villagers lost"),
       detail: tl(`${count(lostMine, tl("villageois perdu", "villager lost"), tl("villageois perdus", "villagers lost"))}, contre ${Math.round(lostFoes)} en moyenne pour les adversaires. Chaque villageois perdu vaut environ 50 ressources de production en moins et un temps de remplacement : surveille les zones de récolte isolées, garde des unités près des lignes de villageois et rentre-les au centre-ville quand un raid arrive.`, `${count(lostMine, tl("villageois perdu", "villager lost"), tl("villageois perdus", "villagers lost"))}, against ${Math.round(lostFoes)} on average for the opponents. Each lost villager is worth about 50 resources of lost production and replacement time: watch isolated gathering spots, keep units near villager lines and pull them back to the Town Center when a raid comes.`),
     });
-  } else if (lostFoes >= 8 && lostMine <= lostFoes / 2) {
+  } else if (lostFoes >= 8 && lostMine * 1.5 <= lostFoes) {
     out.push({
       tone: "good",
       title: tl("Raids maîtrisés", "Raids under control"),

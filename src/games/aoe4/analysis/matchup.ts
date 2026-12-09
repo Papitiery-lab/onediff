@@ -78,7 +78,8 @@ export type Fight = {
   /** Military units alive on each side when the fight started. */
   armies: { mine: number; theirs: number };
 };
-export type Reading = { tone: "good" | "risky" | "bad" | "info"; title: string; detail: string };
+/** key: a stable name for readings that other parts of the analysis reuse (priorities.ts strengths). */
+export type Reading = { tone: "good" | "risky" | "bad" | "info"; title: string; detail: string; key?: "raid-reaction" | "superiority" | "defenses-paid" };
 export type MatchupReport = {
   me: { name: string; opening: Opening; facts: GameFacts };
   opponents: { name: string; opening: Opening; facts: GameFacts }[];
@@ -200,7 +201,6 @@ function readings(
   // Losses are counted up to 3 minutes after Castle: the attack often lands as the landmark finishes.
   const after = Math.min(to + 180, summary.duration);
   const myVillsLost = lostIn(villagerDeaths.mine, from, after);
-  const theirVillsLost = lostIn(villagerDeaths.theirs, from, after);
   const raids = fights.filter((x) => x.kind === "raided" && x.from >= from && x.from <= after);
   const under = p.theirs >= 10 && p.theirs >= 1.6 * Math.max(1, p.mine);
 
@@ -272,6 +272,7 @@ function readings(
   if (reactions.length === 1) {
     const { r: first, answer, enough } = reactions[0];
     out.push({
+      key: "raid-reaction",
       tone: enough ? "good" : "risky",
       title: tl(`Premier raid subi à ${clock(first.from)}`, `First raid suffered at ${clock(first.from)}`),
       detail: tl(`${plural(first.mine.villagers, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} perdu${first.mine.villagers > 1 ? "s" : ""}, ${plural(first.armies.theirs, tl("unité", "unit"))} adverse${first.armies.theirs > 1 ? "s" : ""} en vie contre ${first.armies.mine} chez toi. Ton équipe a produit ${plural(answer, tl("unité", "unit"))} militaire${answer > 1 ? "s" : ""} dans la minute qui suit${enough ? tl(" : bonne réaction.", " : good reaction.") : tl(" : trop peu face à l'écart, garde une production militaire en continu dès que tu vois son armée.", " : too little for the gap, keep military production going as soon as you see their army.")}`, `${plural(first.mine.villagers, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} lost, ${plural(first.armies.theirs, tl("unité", "unit"))} opposing alive against ${first.armies.mine} on yours. Your team produced ${plural(answer, tl("unité", "unit"))} military in the next minute${enough ? tl(" : bonne réaction.", " : good reaction.") : tl(" : trop peu face à l'écart, garde une production militaire en continu dès que tu vois son armée.", " : too little for the gap, keep military production going as soon as you see their army.")}`),
@@ -282,6 +283,7 @@ function readings(
       .map((x) => tl(`${clock(x.r.from)} : ${plural(x.r.mine.villagers, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} perdu${x.r.mine.villagers > 1 ? "s" : ""}, ${plural(x.answer, tl("unité", "unit"))} produite${x.answer > 1 ? "s" : ""} dans la minute${x.enough ? "" : tl(" (trop peu)", " (too little)")}`, `${clock(x.r.from)}: ${plural(x.r.mine.villagers, tl("villageois", "villager"), tl("villageois_pl", "villagers"))} lost, ${plural(x.answer, tl("unité", "unit"))} produced within the minute${x.enough ? "" : tl(" (trop peu)", " (too little)")}`))
       .join(" ; ");
     out.push({
+      key: "raid-reaction",
       tone: good === reactions.length ? "good" : good * 2 >= reactions.length ? "risky" : "bad",
       title: tl(`Réaction aux raids : ${good} sur ${reactions.length}`, `Reaction to raids: ${good} out of ${reactions.length}`),
       detail: tl(`${list}. Une bonne réaction, c'est au moins 4 unités militaires produites dans la minute, et assez pour combler un tiers de l'écart entre les armées.${good < reactions.length ? tl(" Garde une production militaire en continu dès que tu vois son armée, et des unités rapides près des ressources exposées.", " Keep military production going as soon as you see their army, and fast units near exposed resources.") : ""}`, `${list}. A good reaction is at least 4 military units produced within the minute, and enough to close a third of the gap between armies.${good < reactions.length ? tl(" Garde une production militaire en continu dès que tu vois son armée, et des unités rapides près des ressources exposées.", " Keep military production going as soon as you see their army, and fast units near exposed resources.") : ""}`),
@@ -312,6 +314,7 @@ function readings(
   if (mbest && mbest.to - mbest.from >= 60) {
     const hit = lostIn(villagerDeaths.theirs, mbest.from, mbest.to + 60);
     out.push({
+      key: "superiority",
       tone: hit >= 5 ? "good" : "risky",
       title: tl(`Supériorité de ${clock(mbest.from)} à ${clock(mbest.to)}`, `Superiority from ${clock(mbest.from)} to ${clock(mbest.to)}`),
       detail: tl(`Jusqu'à ${mbest.peak.mine} unités militaires chez toi contre ${mbest.peak.theirs} en face (${clock(mbest.peak.at)}). ${
@@ -324,15 +327,7 @@ function readings(
     });
   }
 
-  // 6. Villager losses compared, whole game.
-  const vm = villagerDeaths.mine.length;
-  const vt = villagerDeaths.theirs.length;
-  if (vm + vt >= 6)
-    out.push({
-      tone: vm > vt * 1.5 ? "bad" : vt > vm * 1.5 ? "good" : "info",
-      title: tl("Villageois perdus sur la partie", "Villagers lost over the game"),
-      detail: tl(`${vm} de ton côté contre ${vt} en face${theirVillsLost + myVillsLost ? tl(`, dont ${myVillsLost} contre ${theirVillsLost} entre ${clock(from)} et ${clock(after)}`, `, including ${myVillsLost} against ${theirVillsLost} between ${clock(from)} and ${clock(after)}`) : ""}.`, `${vm} on your side against ${vt} on the other${theirVillsLost + myVillsLost ? tl(`, dont ${myVillsLost} contre ${theirVillsLost} entre ${clock(from)} et ${clock(after)}`, `, including ${myVillsLost} against ${theirVillsLost} between ${clock(from)} and ${clock(after)}`) : ""}.`),
-    });
+  // (Villager losses are judged once, in missed.ts with the Top 3 marks: Martin, 09/12, no duplicate.)
 
   return out;
 }
