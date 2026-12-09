@@ -23,6 +23,15 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   /* config options here */
   cacheComponents: true,
+  // Vercel bills every write to the shared cache ("Runtime Cache Writes": $25 in 4 days on 08/12), and the built-in
+  // profiles rewrote each entry every minute (minutes) or hour (hours). Same names, calmer rhythm: a value
+  // is rewritten at most every 10 min / 6 h / 3 days. Anything that must stay live sets its own cacheLife({...}).
+  cacheLife: {
+    seconds: { stale: 30, revalidate: 60, expire: 300 },
+    minutes: { stale: 300, revalidate: 600, expire: 6 * 3600 },
+    hours: { stale: 600, revalidate: 6 * 3600, expire: 3 * 86400 },
+    days: { stale: 3600, revalidate: 3 * 86400, expire: 14 * 86400 },
+  },
   // Unknown addresses get app/global-not-found.tsx (the root layout sits under [locale]).
   experimental: { globalNotFound: true },
   partialPrefetching: true,

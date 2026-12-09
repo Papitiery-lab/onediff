@@ -56,28 +56,51 @@ async function politeFetch(url: string, accept?: string): Promise<Response> {
   });
 }
 
+// Why nothing here throws inside a cache function: a thrown error is never stored, so while YouTube was down
+// (or a handle was wrong) EVERY page view asked again, a hundred channels at a time. Failures are now answers like
+// any other: stored for a short while (YouTube busy) or for a long while (the channel does not exist).
+const DOWN = { stale: 60, revalidate: 1800, expire: 3600 } as const;
+const GONE = { stale: 3600, revalidate: 86400, expire: 7 * 86400 } as const;
+const FEED_LIFE = { stale: 600, revalidate: 6 * 3600, expire: 2 * 86400 } as const;
+
 /**
- * A handle's channel id, read from its public page (cached for days, an id never changes).
- * "" when the handle does not exist (404); throws when YouTube itself is the problem, so nothing wrong is cached.
+ * A handle's channel id, read from its public page (an id never changes).
+ * "" when the handle does not exist (404); null when YouTube itself is the problem (kept 30 minutes only).
  */
-async function handleId(handle: string): Promise<string> {
+async function handleId(handle: string): Promise<string | null> {
   "use cache: remote";
-  cacheLife("days");
   const res = await politeFetch(`https://www.youtube.com/@${encodeURIComponent(handle)}`);
-  if (res.status === 404) return "";
-  if (!res.ok) throw new Error(`YouTube page ${res.status} for @${handle}`);
+  if (res.status === 404) {
+    cacheLife(GONE);
+    return "";
+  }
+  if (!res.ok) {
+    cacheLife(DOWN);
+    return null;
+  }
   const html = await res.text();
-  return /"(?:externalId|channelId)":"(UC[\w-]{22})"/.exec(html)?.[1] ?? /channel\/(UC[\w-]{22})/.exec(html)?.[1] ?? "";
+  const id = /"(?:externalId|channelId)":"(UC[\w-]{22})"/.exec(html)?.[1] ?? /channel\/(UC[\w-]{22})/.exec(html)?.[1] ?? "";
+  cacheLife(id ? "weeks" : GONE);
+  return id;
 }
 
-/** A channel's feed text: shared by the video lists and the "followed channels" page, so each channel is asked once per cache period. null = no such channel (404). Throws when YouTube is busy or down. */
-async function feedXml(id: string): Promise<string | null> {
+type Feed = { xml: string | null } | { down: number };
+
+/** A channel's feed text: shared by the video lists and the "followed channels" page, so each channel is asked once per cache period. xml null = no such channel (404); down = YouTube busy or failing (kept 30 minutes). */
+async function feedXml(id: string): Promise<Feed> {
   "use cache: remote";
-  cacheLife("hours");
   const res = await politeFetch(FEED + id, "application/atom+xml");
-  if (res.status === 404) return null;
-  if (!res.ok) throw new Error(`YouTube feed ${res.status} for ${id}`);
-  return res.text();
+  if (res.status === 404) {
+    cacheLife(GONE);
+    return { xml: null };
+  }
+  if (!res.ok) {
+    cacheLife(DOWN);
+    return { down: res.status };
+  }
+  const xml = await res.text();
+  cacheLife(FEED_LIFE);
+  return { xml };
 }
 
 const flat = (s: string) => s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
@@ -91,22 +114,33 @@ export const sameChannelName = (author: string, expected: string) => {
 };
 
 /** The channel's feed address id: the given one, or the one read from its handle. */
-async function resolveId(channel: CreatorChannel): Promise<string> {
+async function resolveId(channel: CreatorChannel): Promise<string | null> {
   return channel.id ?? (channel.handle ? await handleId(channel.handle) : "");
 }
 
-/** One channel's latest uploads (shorts, reactions and off-topic titles left out), sorted into categories. Cached for hours: a handful of requests per hour in all. */
+/** One channel's latest uploads (shorts, reactions and off-topic titles left out), sorted into categories. Cached for hours; [] (not an error) when the channel cannot be read, so a failure is cached too. */
 async function channelVideos(channel: CreatorChannel): Promise<Video[]> {
   "use cache: remote";
-  cacheLife("hours");
+  cacheLife(FEED_LIFE);
   const id = await resolveId(channel);
-  if (!id) throw new Error(`No channel id for ${channel.name}`);
-  const xml = await feedXml(id);
-  if (xml == null) throw new Error(`No feed for ${channel.name}`);
-  const videos = parseFeed(xml);
+  if (id === null) {
+    cacheLife(DOWN);
+    return [];
+  }
+  if (!id) {
+    cacheLife(GONE);
+    return [];
+  }
+  const feed = await feedXml(id);
+  if (!("xml" in feed) || feed.xml == null) {
+    cacheLife("down" in feed ? DOWN : GONE);
+    return [];
+  }
+  const videos = parseFeed(feed.xml);
   // An id given by hand is trusted; one found from a handle must carry the expected name.
   if (!channel.id && videos[0] && !sameChannelName(videos[0].channel, channel.expect ?? channel.name)) {
-    throw new Error(`@${channel.handle} is "${videos[0].channel}", not ${channel.name}`);
+    cacheLife(GONE);
+    return [];
   }
   const only = channel.only ? new RegExp(channel.only, "i") : null;
   const skip = channel.skip ? new RegExp(channel.skip, "i") : null;
@@ -131,7 +165,7 @@ async function channelVideos(channel: CreatorChannel): Promise<Video[]> {
 
 /** Latest uploads of every channel of a list, one copy of each video. A channel whose feed fails is left out. */
 export async function creatorVideos(channels: CreatorChannel[]): Promise<Video[]> {
-  const lists = await Promise.all(channels.map((c) => channelVideos(c).catch(() => [] as Video[])));
+  const lists = await Promise.all(channels.map((c) => channelVideos(c)));
   const byId = new Map<string, Video>();
   for (const v of lists.flat()) {
     const seen = byId.get(v.id);
@@ -160,12 +194,14 @@ export interface ChannelStatus {
  */
 export async function inspectChannel(channel: CreatorChannel): Promise<ChannelStatus> {
   const id = await resolveId(channel);
+  if (id === null) throw new Error(`YouTube page down for @${channel.handle}`);
   if (!id) return { state: "no-id", total: 0, kept: 0 };
-  const xml = await feedXml(id);
-  if (xml == null) return { state: "no-id", id, total: 0, kept: 0 };
-  const all = parseFeed(xml);
+  const feed = await feedXml(id);
+  if ("down" in feed) throw new Error(`YouTube feed ${feed.down} for ${id}`);
+  if (feed.xml == null) return { state: "no-id", id, total: 0, kept: 0 };
+  const all = parseFeed(feed.xml);
   if (!channel.id && all[0] && !sameChannelName(all[0].channel, channel.expect ?? channel.name)) return { state: "wrong-name", id, total: all.length, kept: 0 };
-  const kept = (await channelVideos(channel).catch(() => [] as Video[])).length;
+  const kept = (await channelVideos(channel)).length;
   const lastUpload = all.map((v) => v.published ?? "").sort().at(-1) || undefined;
   return { state: all.length ? "ok" : "silent", id, total: all.length, kept, lastUpload };
 }
