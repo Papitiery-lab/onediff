@@ -20,6 +20,23 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-09",
+    title: b("AoE IV : « Regarder » s'ouvre à plus de créateurs", "AoE IV: \"Watch\" opens up to more creators"),
+    summary: b(
+      "La page Regarder n'affichait que 6 créateurs, dont plusieurs jouent peu en ce moment. Elle en suit maintenant plus, pour avoir des parties récentes à regarder.",
+      "The Watch page only showed 6 creators, several of whom are playing little right now. It now follows more of them, so there are recent games to watch.",
+    ),
+    groups: [
+      {
+        title: b("AoE IV : Regarder", "AoE IV: Watch"),
+        items: [
+          b("Beastyqt, Chuckfrancis, Elyona et Papercut rejoignent la liste.", "Beastyqt, Chuckfrancis, Elyona and Papercut join the list."),
+          b("Les pros actifs du classement e-sport d'aoe4world qui ont une chaîne Twitch sont ajoutés automatiquement.", "Active pros from aoe4world's e-sport ranking who have a Twitch channel are added automatically."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-09",
     title: b("AoE IV : une analyse calibrée sur 1 832 vraies parties", "AoE IV: an analysis tuned on 1,832 real games"),
     summary: b(
       "On a passé 1 832 parties classées du patch 17.1, de Bronze à Conquérant et du 1v1 au 4v4, dans l'analyse de 1DIFF : les conseils visent mieux et tu vois ce que font ceux qui gagnent à ton rang.",
