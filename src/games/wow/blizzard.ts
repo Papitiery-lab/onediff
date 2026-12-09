@@ -32,7 +32,7 @@ export type BlizzardCharacter = { name: string; level: number; cls: string; race
 
 /** Public Retail character summary. Null if the key is missing, the character private or never logged in, or Blizzard is down. */
 export async function getBlizzardCharacter(region: string, realm: string, name: string, locale = "fr_FR"): Promise<BlizzardCharacter | null> {
-  "use cache: remote";
+  "use cache";
   const t = await token();
   if (!t) return null;
   try {
@@ -71,7 +71,7 @@ export type ForeverCharacter = { name: string; surname: string; level: number; c
  * Undocumented by Blizzard and liable to change; characters show from level 10 and only after logging out. Null when missing or unreachable.
  */
 export async function getForeverCharacter(region: string, name: string, surname: string, locale = "fr_FR"): Promise<ForeverCharacter | null> {
-  "use cache: remote";
+  "use cache";
   const t = await token();
   if (!t) return null;
   const base = `https://${region}.api.blizzard.com/profile/wow/character/${encodeURIComponent(name.toLowerCase())}-${encodeURIComponent(surname.toLowerCase())}`;
@@ -198,7 +198,7 @@ export const QUALITY_COLOR: Record<string, string> = { POOR: "#9d9d9d", COMMON: 
  * Retail. Cached for days. Null without key, for an unknown item, or when Blizzard is down.
  */
 export async function getItem(id: number, locale = "fr_FR"): Promise<ItemInfo | null> {
-  "use cache: remote";
+  "use cache";
   try {
     type Named = { name?: string; type?: string };
     type Spell = { description?: string };
@@ -261,13 +261,13 @@ export type Armory = { render: string | null; avatar: string | null; items: Armo
  * Retail, one call per block, all optional: a block that fails is simply left out. Null without key.
  */
 export async function getArmory(region: string, realm: string, name: string, locale = "fr_FR"): Promise<Armory | null> {
-  "use cache: remote";
+  "use cache";
   return loadArmory(region, `${encodeURIComponent(realm)}/${encodeURIComponent(name.toLowerCase())}`, `profile-${region}`, locale);
 }
 
 /** Same armory block for a WoW Forever character (namespace profile-forever, "name-surname" path). Fewer blocks may exist. */
 export async function getForeverArmory(region: string, name: string, surname: string, locale = "fr_FR"): Promise<Armory | null> {
-  "use cache: remote";
+  "use cache";
   return loadArmory(region, `${encodeURIComponent(name.toLowerCase())}-${encodeURIComponent(surname.toLowerCase())}`, `profile-forever-${region}`, locale);
 }
 
@@ -493,13 +493,13 @@ export type Extras = {
  * by Blizzard's profile API, so only the current season shows. Null without key.
  */
 export async function getCharacterExtras(region: string, realm: string, name: string, locale = "fr_FR"): Promise<Extras | null> {
-  "use cache: remote";
+  "use cache";
   return loadExtras(region, `${encodeURIComponent(realm)}/${encodeURIComponent(name.toLowerCase())}`, `profile-${region}`, locale);
 }
 
 /** The same extras for a WoW Forever character (undocumented namespace: any block may be missing). */
 export async function getForeverExtras(region: string, name: string, surname: string, locale = "fr_FR"): Promise<Extras | null> {
-  "use cache: remote";
+  "use cache";
   return loadExtras(region, `${encodeURIComponent(name.toLowerCase())}-${encodeURIComponent(surname.toLowerCase())}`, `profile-forever-${region}`, locale);
 }
 
@@ -562,7 +562,7 @@ export type Guild = { name: string; realm: string; faction: string; members: num
 
 /** A guild and its roster (retail, public). Null when unknown or unreachable. */
 export async function getGuild(region: string, realm: string, name: string, locale = "fr_FR"): Promise<Guild | null> {
-  "use cache: remote";
+  "use cache";
   const t = await token();
   if (!t) return null;
   const slug = name.toLowerCase().trim().replace(/['’]/g, "").replace(/\s+/g, "-");
@@ -656,7 +656,7 @@ export type PlayerLoadout = { gear: Loadout; talents: { id: number; name: string
  * Two calls (equipment, specializations). Retail. Null when the character is unreadable. Cached for hours.
  */
 export async function getPlayerLoadout(region: string, realmSlug: string, name: string, locale = "fr_FR"): Promise<PlayerLoadout | null> {
-  "use cache: remote";
+  "use cache";
   const t = await token();
   if (!t) return null;
   const base = `https://${region}.api.blizzard.com/profile/wow/character/${encodeURIComponent(realmSlug)}/${encodeURIComponent(name.toLowerCase())}`;
@@ -692,7 +692,7 @@ export async function getPlayerLoadout(region: string, realmSlug: string, name: 
  * Ids that cannot be read are simply missing from the answer. Empty without a key.
  */
 export async function getItemNames(ids: number[], locale = "fr_FR"): Promise<Record<number, string>> {
-  "use cache: remote";
+  "use cache";
   const out: Record<number, string> = {};
   if (!hasBlizzardKey()) {
     cacheLife("minutes");

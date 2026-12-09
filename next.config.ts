@@ -6,11 +6,11 @@ const withNextIntl = createNextIntlPlugin();
 
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
+  "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com",
+  "connect-src 'self'",
   "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.twitch.tv https://keystone.guru",
   "object-src 'none'",
   "base-uri 'self'",

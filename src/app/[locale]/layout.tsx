@@ -18,8 +18,6 @@ import { HeaderSearch } from "@/components/common/header-search";
 import { NextIntlClientProvider, type Messages } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -179,8 +177,6 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
           <MotionLayer />
         </NextIntlClientProvider>
         {/* Visits and page speed, counted by Vercel without cookies (no consent banner needed). */}
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   );

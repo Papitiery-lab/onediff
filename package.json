@@ -15,8 +15,6 @@
     "@neondatabase/serverless": "^1.2.2",
     "@pkmn/mods": "^0.11.2",
     "@pkmn/sim": "^0.11.2",
-    "@vercel/analytics": "^2.0.1",
-    "@vercel/speed-insights": "^2.1.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "geist": "^1.9.2",

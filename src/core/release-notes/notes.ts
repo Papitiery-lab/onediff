@@ -27,6 +27,13 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Site : plus léger et indépendant", "Site: lighter and independent"),
+        items: [
+          b("Les robots d'IA qui parcouraient des milliers de pages de joueurs chaque jour sont refusés : le site reste gratuit à faire tourner et rapide pour toi.", "AI crawlers that walked thousands of player pages a day are now turned away: the site stays free to run and fast for you."),
+          b("Les pages de joueurs et de parties restent ouvertes à tous les visiteurs, elles ne sont simplement plus aspirées par les moteurs.", "Player and game pages stay open to every visitor; search engines just no longer crawl them."),
+        ],
+      },
+      {
         title: b("WoW : builds JcJ, objets et consommables", "WoW: PvP builds, items and consumables"),
         items: [
           b("Nouvelle page « Builds PvP par spé » : pour Solo Shuffle, 2v2, 3v3, Blitz et champs de bataille cotés, l'arbre de talents, les talents JcJ, l'équipement, les enchantements et les gemmes des 30 meilleurs joueurs de ta spé, en pourcentages. Mis à jour une fois par jour.", "New \"PvP builds by spec\" page: for Solo Shuffle, 2v2, 3v3, Blitz and rated battlegrounds, the talent tree, PvP talents, gear, enchants and gems of the spec's 30 best players, in percentages. Updated once a day."),
