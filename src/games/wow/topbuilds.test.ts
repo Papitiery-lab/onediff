@@ -1,0 +1,57 @@
+import { describe, expect, it } from "vitest";
+import { buildStats, compareToTop, toTopBuild, type TopBuild } from "./topbuilds";
+
+const profile = (name: string, head: number, enchant: number | null, code: string | null, ilvl = 640) => ({
+  name, realm: "Hyjal", region: "eu", class: "Mage", active_spec_name: "Fire",
+  gear: { item_level_equipped: ilvl, items: { head: { item_id: head, name: `Head ${head}`, item_level: 639, enchant, gems: [111, 222] }, finger1: { item_id: 5, name: "Ring A", item_level: 630, enchant: 9 }, finger2: { item_id: 6, name: "Ring B", item_level: 630, enchant: 9 } } },
+  talentLoadout: code ? { loadout_text: code, loadout: [{ entry: { spell: { name: "Pyroblast" } } }] } : undefined,
+});
+const players = (...ps: unknown[]) => ps.map((p) => toTopBuild(p)!).filter(Boolean) as TopBuild[];
+
+describe("toTopBuild", () => {
+  it("reads gear, enchants, gems and talents", () => {
+    const b = toTopBuild(profile("Aa", 1, 7, "CODE1"))!;
+    expect(b.items.head).toEqual({ id: 1, name: "Head 1", ilvl: 639, enchant: 7, gems: [111, 222] });
+    expect(b.code).toBe("CODE1");
+    expect(b.talents).toEqual(["Pyroblast"]);
+    expect(b.ilvl).toBe(640);
+  });
+  it("is tolerant: no name, no gear, odd shapes", () => {
+    expect(toTopBuild(null)).toBeNull();
+    expect(toTopBuild({ name: "x" })).toBeNull();
+    expect(toTopBuild({ name: "x", gear: { items: { head: { item_id: 3 } } }, talentLoadout: "nope" })?.items.head.name).toBe("#3");
+  });
+});
+
+describe("buildStats", () => {
+  const ps = players(profile("a", 1, 7, "C1"), profile("b", 1, 7, "C1"), profile("c", 2, 8, "C2"), profile("d", 1, 7, null));
+  const s = buildStats(ps);
+  it("counts players once and ranks", () => {
+    expect(s.players).toBe(4);
+    expect(s.codes[0]).toMatchObject({ code: "C1", count: 2, share: 0.5 });
+    expect(s.items[0].slot).toBe("head");
+    expect(s.items[0].items[0]).toMatchObject({ id: 1, share: 0.75 });
+    expect(s.gems[0].share).toBe(1);
+    expect(s.talents[0]).toMatchObject({ name: "Pyroblast", count: 3 });
+  });
+  it("groups both rings as one slot, a player counting once", () => {
+    const ring = s.items.find((x) => x.slot === "finger")!;
+    expect(ring.items.find((i) => i.id === 5)!.count).toBe(4);
+    expect(s.avgIlvl).toBe(640);
+  });
+  it("handles an empty list", () => {
+    expect(buildStats([])).toMatchObject({ players: 0, avgIlvl: null, codes: [], items: [] });
+  });
+});
+
+describe("compareToTop", () => {
+  const s = buildStats(players(profile("a", 1, 7, "C1"), profile("b", 1, 7, "C1"), profile("c", 1, 7, "C1")));
+  it("lists the slots where a player differs from the majority", () => {
+    const gaps = compareToTop(toTopBuild(profile("me", 2, 8, "C9"))!, s);
+    expect(gaps.map((g) => `${g.slot}:${g.kind}`).sort()).toEqual(["head:enchant", "head:item"]);
+    expect(gaps.find((g) => g.kind === "item")).toMatchObject({ mine: "Head 2", best: "Head 1", share: 1 });
+  });
+  it("says nothing when the player already matches", () => {
+    expect(compareToTop(toTopBuild(profile("me", 1, 7, "C1"))!, s)).toEqual([]);
+  });
+});
