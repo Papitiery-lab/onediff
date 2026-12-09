@@ -56,7 +56,7 @@ export function digestGame(summary: GameSummary, profileId: number, units?: Data
     imperialAt: f.imperialAt,
     ...(() => {
       const r = oneDiffRating(summary, profileId, units ? compositionsByPhase(summary, units, profileId) : []);
-      return { rating: r?.score ?? null, ratingAxes: r?.axes ?? null };
+      return r && !r.short ? { rating: r.score, ratingAxes: r.axes } : { rating: null, ratingAxes: null };
     })(),
     enemyOpenings: [
       ...new Map(

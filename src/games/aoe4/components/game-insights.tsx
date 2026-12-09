@@ -53,7 +53,6 @@ export type PlayerInsight = { opening: Opening; titles: Title[]; missing: { coun
 export function PlayersOverview({ report, insights, viewer }: { report: GameReport; insights: Map<number, PlayerInsight>; viewer: number }) {
   const tx = useTranslations("Aoe4GameInsights");
   const lang = useLocale();
-  const nf = nfIn(lang);
   return (
     <div className="space-y-4">
       {report.teams.map((team, i) => (
@@ -119,8 +118,6 @@ export function PlayersOverview({ report, insights, viewer }: { report: GameRepo
 /** Age race: each age on a time track, every player placed at their time, first one marked. */
 export function AgeRaceView({ race, teamIndex }: { race: AgeRace; teamIndex: (team: number) => number }) {
   const tx = useTranslations("Aoe4GameInsights");
-  const lang = useLocale();
-  const nf = nfIn(lang);
   // One time axis for every age, from 0:00 to a bit after the last age-up.
   const span = Math.max(...race.flatMap((a) => a.entries.map((e) => e.at))) * 1.05;
   const ticks = Array.from({ length: Math.floor(span / 300) + 1 }, (_, i) => i * 300);

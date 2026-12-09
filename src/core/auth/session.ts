@@ -28,12 +28,16 @@ export function secret(): string | null {
 
 const sign = (data: string, key: string) => createHmac("sha256", key).update(data).digest("base64url");
 
-export function encode(session: Session, key: string): string {
-  const data = Buffer.from(JSON.stringify(session)).toString("base64url");
+/** Lifetime of the signed cookie, also written inside it: the signature then covers the expiry, not just the browser's maxAge. */
+export const SESSION_TTL_MS = 365 * 24 * 60 * 60 * 1000;
+
+export function encode(session: Session, key: string, now = Date.now()): string {
+  const data = Buffer.from(JSON.stringify({ ...session, exp: now + SESSION_TTL_MS })).toString("base64url");
   return `${data}.${sign(data, key)}`;
 }
 
-export function decode(value: string | undefined, key: string): Session {
+/** Cookies written before the expiry existed carry none and stay valid until their next rewrite. */
+export function decode(value: string | undefined, key: string, now = Date.now()): Session {
   if (!value) return EMPTY;
   const [data, mac] = value.split(".");
   if (!data || !mac) return EMPTY;
@@ -41,7 +45,8 @@ export function decode(value: string | undefined, key: string): Session {
   const given = Buffer.from(mac);
   if (expected.length !== given.length || !timingSafeEqual(expected, given)) return EMPTY;
   try {
-    const raw = JSON.parse(Buffer.from(data, "base64url").toString()) as Partial<Session>;
+    const raw = JSON.parse(Buffer.from(data, "base64url").toString()) as Partial<Session> & { exp?: unknown };
+    if (typeof raw.exp === "number" && raw.exp <= now) return EMPTY;
     return {
       steam: Array.isArray(raw.steam) ? raw.steam.slice(0, MAX_ACCOUNTS) : [],
       manual: Array.isArray(raw.manual) ? raw.manual.slice(0, MAX_ACCOUNTS) : [],
@@ -81,5 +86,5 @@ export const cookieOptions = {
   secure: process.env.NODE_ENV === "production",
   sameSite: "lax" as const,
   path: "/",
-  maxAge: 60 * 60 * 24 * 365,
+  maxAge: SESSION_TTL_MS / 1000,
 };

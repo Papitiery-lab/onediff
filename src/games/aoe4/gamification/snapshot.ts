@@ -1,4 +1,4 @@
-import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
+import { tl, lz } from "@/i18n/analysis-lang";
 import type { BadgeChange, BadgeSnapshot } from "@/core/gamification/store";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { rankLevelLabel } from "@/games/aoe4/aoe4world/stats";

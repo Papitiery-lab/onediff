@@ -1,4 +1,4 @@
-import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
+import { tl, lz } from "@/i18n/analysis-lang";
 import type { AccountGame } from "@/games/aoe4/aoe4world/accounts";
 import { THRESHOLDS, type GameFacts } from "@/games/aoe4/analysis/aoe4";
 

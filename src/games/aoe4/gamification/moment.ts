@@ -1,4 +1,4 @@
-import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
+import { tl } from "@/i18n/analysis-lang";
 import type { ModeStats } from "@/games/aoe4/aoe4world/types";
 import { rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
 

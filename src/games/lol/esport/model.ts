@@ -201,3 +201,25 @@ export function matchLists(matches: EsMatch[], now: number) {
   const results = matches.filter((m) => m.winner !== 0).sort((a, b) => b.date.localeCompare(a.date));
   return { live, upcoming, results };
 }
+
+/**
+ * Tournaments to list on the predictions page: the ones the LoL e-sport page itself shows matches for (live or
+ * still to come), soonest first, then tournaments whose dates cover today. Matches decide, not tournament dates:
+ * PandaScore often has no end date (or a wrong one), which hid tournaments that had matches open for votes.
+ */
+export function predictionTournaments(
+  o: { tournaments: Pick<EsTournament, "page" | "start" | "end">[]; matches: EsMatch[] },
+  now: number,
+  max = 8,
+): string[] {
+  const out: string[] = [];
+  const add = (page: string) => {
+    if (page && !out.includes(page)) out.push(page);
+  };
+  const { live, upcoming } = matchLists(o.matches, now);
+  for (const m of [...live, ...upcoming].sort((a, b) => a.date.localeCompare(b.date))) add(m.tournament);
+  const today = new Date(now).toISOString().slice(0, 10);
+  const soon = new Date(now + 14 * 86400000).toISOString().slice(0, 10);
+  for (const t of o.tournaments) if (t.start <= soon && t.end >= today) add(t.page);
+  return out.slice(0, max);
+}

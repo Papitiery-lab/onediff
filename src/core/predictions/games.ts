@@ -2,6 +2,7 @@ import { aoe4Tournament, aoe4Tournaments, sc2Tournament, sc2Tournaments } from "
 import { wikiPage } from "@/esport/liquipedia/player";
 import { sc2TournamentSlug } from "@/games/sc2/components/tournaments";
 import { getOverview, getTournament } from "@/games/lol/esport/data";
+import { predictionTournaments } from "@/games/lol/esport/model";
 import { isPandaGame, pandaEnabled, pandaUpcoming } from "@/esport/pandascore/client";
 
 /**
@@ -85,7 +86,5 @@ export async function ongoingTournaments(game: PredGame): Promise<string[]> {
     return [...(d?.ongoing ?? []).slice(0, 4), ...(d?.upcoming ?? []).slice(0, 4)].map((x) => sc2TournamentSlug(x.url));
   }
   const o = await getOverview();
-  const today = new Date().toISOString().slice(0, 10);
-  const soon = new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
-  return (o?.tournaments ?? []).filter((t) => t.start <= soon && t.end >= today).slice(0, 5).map((t) => tournamentId(t.page));
+  return o ? predictionTournaments(o, Date.now()).map(tournamentId) : [];
 }

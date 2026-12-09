@@ -1,4 +1,5 @@
 import { currentUser } from "@/core/account/current";
+import { throttled, tooMany } from "@/core/account/rate-limit";
 import { cleanTeam } from "@/games/pokemon/arena/duel";
 import { createDuel, myDuels, newDuelId } from "@/games/pokemon/arena/duel-store";
 import { newSeed } from "@/games/pokemon/arena/engine";
@@ -30,6 +31,7 @@ export async function GET() {
 export async function POST(req: Request) {
   const c = await currentUser();
   if (!c) return bad("signin", 401);
+  if (await throttled(c.db, `api:duel:${c.user.id}`, 20, 10)) return tooMany();
   const b = (await req.json().catch(() => null)) as { mode?: unknown; team?: unknown; title?: unknown } | null;
   const mode = b?.mode === "solo" ? "solo" : b?.mode === "double" ? "double" : null;
   const team = cleanTeam(b?.team);

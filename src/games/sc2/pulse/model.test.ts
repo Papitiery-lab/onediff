@@ -17,6 +17,7 @@ import {
   toMatchLines,
   toSearchHits,
   toSeasonTeams,
+  winRate,
   type MatchLine,
   type RawDistinctCharacter,
   type RawMatch,
@@ -94,5 +95,34 @@ describe("SC2 Pulse helpers", () => {
     expect(t["terran-zerg"]).toMatchObject({ wins: 1, losses: 1, rate: 50 });
     expect(t["zerg-terran"]).toMatchObject({ wins: 1, losses: 1, rate: 50 });
     expect(t["terran-terran"]).toBeUndefined();
+  });
+});
+
+describe("SC2 Pulse small helpers", () => {
+  it("computes a win rate, null without games", () => {
+    expect(winRate(3, 1)).toBe(75);
+    expect(winRate(0, 0)).toBeNull();
+  });
+  it("shares races in percent, leaving random out", () => {
+    const share = raceShare([{ race: "zerg" }, { race: "zerg" }, { race: "terran" }, { race: "random" }, { race: null }]);
+    expect(share.find((s) => s.race === "zerg")).toMatchObject({ count: 2 });
+    expect(share.find((s) => s.race === "zerg")!.pct).toBeCloseTo(66.67, 1);
+    expect(raceShare([]).every((s) => s.pct === 0)).toBe(true);
+  });
+  it("reads the main race and the legacy id race", () => {
+    expect(mainRace({ ZERG: 5, TERRAN: 20 })).toBe("terran");
+    expect(mainRace(null)).toBeNull();
+    expect(raceFromLegacyId("1.8318104.3")).toBe("zerg");
+    expect(raceFromLegacyId(undefined)).toBeNull();
+  });
+  it("counts a game seen from both sides once in the matchup table and ignores mirrors", () => {
+    const t = matchupTable([
+      { id: 1, race: "zerg", opponentRace: "terran", result: "win" },
+      { id: 1, race: "terran", opponentRace: "zerg", result: "loss" },
+      { id: 2, race: "zerg", opponentRace: "zerg", result: "win" },
+    ]);
+    expect(t["zerg-terran"]).toMatchObject({ wins: 1, losses: 0, rate: 100 });
+    expect(t["terran-zerg"]).toMatchObject({ wins: 0, losses: 1, rate: 0 });
+    expect(Object.keys(t)).toHaveLength(2);
   });
 });

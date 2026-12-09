@@ -12,9 +12,17 @@ import { pick } from "@/i18n/format";
 const TONE = { good: "#14c4b4", mid: "#f6b52a", low: "#ff6a55" } as const;
 export const toneColor = (v: number) => TONE[ratingTone(v)];
 
-export function RatingBadge({ score, size = "sm", className }: { score: number; size?: "sm" | "lg"; className?: string }) {
+export function RatingBadge({ score, size = "sm", className, short = false }: { score: number; size?: "sm" | "lg"; className?: string; short?: boolean }) {
   const t = useTranslations("Aoe4RatingBadge");
   const lang = useLocale();
+  if (short) {
+    const label = pick(lang, "Partie trop courte pour être notée", "Game too short to be scored");
+    return (
+      <span className={cn("inline-block max-w-40 text-center text-xs leading-tight text-muted-foreground", className)} title={label}>
+        {label}
+      </span>
+    );
+  }
   const color = toneColor(score);
   const lg = size === "lg";
   // Mockup 05/12: the figure alone, in Geist Mono and in its colour (no box, no pixel label).
@@ -53,7 +61,7 @@ export function RatingPanel({ ratings, viewer }: { ratings: Rating[]; viewer: nu
     <div className="flex flex-wrap gap-4">
       <div className="logo-stack mr-3 mb-3 flex flex-[2_1_30rem] flex-wrap items-center gap-6 rounded-xl border border-border bg-card p-5">
         <div className="flex flex-col items-center gap-2">
-          <RatingBadge score={me.score} size="lg" />
+          <RatingBadge score={me.score} size="lg" short={me.short} />
           <span className="text-sm text-muted-foreground">{me.name}</span>
         </div>
         <ul className="flex min-w-64 flex-1 flex-col gap-2.5">
@@ -74,7 +82,7 @@ export function RatingPanel({ ratings, viewer }: { ratings: Rating[]; viewer: nu
               <li key={r.profileId} className="flex items-center gap-3 border-t border-border py-2">
                 <span className="flex-1 truncate">{r.name}</span>
                 <RatingWhy axes={r.axes}>
-                  <RatingBadge score={r.score} />
+                  <RatingBadge score={r.score} short={r.short} />
                 </RatingWhy>
               </li>
             ))}

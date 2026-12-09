@@ -334,7 +334,7 @@ async function Analysis({
             <RatingWhy axes={myRating.axes}>
               <Link href={`${href("joueurs", `&focus=${id}`)}#score`} className="shadow-stack mr-2 mb-2 grid size-24 place-items-center rounded-xl border border-border bg-card">
                 <span className="grid justify-items-center">
-                  <RatingBadge score={myRating.score} size="lg" />
+                  <RatingBadge score={myRating.score} size="lg" short={myRating.short} />
                   <span className="text-xs text-muted-foreground">1DIFF</span>
                 </span>
               </Link>
@@ -401,7 +401,7 @@ async function Analysis({
                       className={`flex items-center gap-3 rounded-xl border border-l-4 bg-card px-3 py-2.5 transition-colors hover:border-foreground ${mine ? "border-brand" : "border-border"} ${mineSide ? "border-l-brand" : "border-l-info"}`}
                     >
                       <RatingWhy axes={r.axes} align="left">
-                        <RatingBadge score={r.score} />
+                        <RatingBadge score={r.score} short={r.short} />
                       </RatingWhy>
                       <span className="min-w-0">
                         <span className={`flex items-center gap-1.5 text-sm font-medium ${mine ? "text-brand-text" : ""}`}>

@@ -26,7 +26,7 @@ async function Ranking({ searchParams }: { searchParams: Promise<{ page?: string
   return (
     <>
       <Card size="sm">
-        <CardContent className="overflow-x-auto">
+        <CardContent className="relative overflow-x-auto">
           <table className="w-full min-w-[36rem] text-sm">
             <thead className="text-left text-xs text-muted-foreground">
               <tr>

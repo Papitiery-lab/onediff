@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addManual, addSteam, decode, EMPTY, encode, profileIds, removeAccount } from "./session";
+import { addManual, addSteam, decode, EMPTY, encode, profileIds, removeAccount, SESSION_TTL_MS } from "./session";
 
 const KEY = "k".repeat(32);
 const papi = { steamId: "76561198065810050", profileId: 8916202, name: "Papitiery" };
@@ -38,5 +38,20 @@ describe("accounts", () => {
     expect(removeAccount(s, { profileId: 8708795 }).manual).toEqual([]);
     expect(removeAccount(s, { steamId: papi.steamId }).steam).toEqual([]);
     expect(removeAccount(s, { steamId: papi.steamId }).manual).toHaveLength(1);
+  });
+});
+
+describe("signed expiry", () => {
+  it("rejects a cookie after its signed expiry", () => {
+    const s = addSteam(EMPTY, papi);
+    const c = encode(s, KEY, 1_000_000);
+    expect(decode(c, KEY, 1_000_000 + SESSION_TTL_MS - 1)).toEqual(s);
+    expect(decode(c, KEY, 1_000_000 + SESSION_TTL_MS)).toEqual(EMPTY);
+  });
+
+  it("rejects a pushed-back expiry (the signature covers it)", () => {
+    const [, mac] = encode(addSteam(EMPTY, papi), KEY, 1).split(".");
+    const forged = Buffer.from(JSON.stringify({ ...addSteam(EMPTY, papi), exp: 9e15 })).toString("base64url");
+    expect(decode(`${forged}.${mac}`, KEY, 5)).toEqual(EMPTY);
   });
 });
