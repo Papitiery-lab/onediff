@@ -11,6 +11,7 @@ import { idleCheck, villagerGoal, VILLAGER_RATE } from "./missed";
 import { placeInRange, playerMarks, proBenchmarkFor } from "./pro-benchmarks";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import type { Reading } from "./matchup";
+import type { ReflexReading } from "./reflexes";
 import { listing, sentence, variant } from "./phrasing";
 import { teamContext, type TeamContext } from "./team";
 
@@ -26,7 +27,7 @@ export const MIN_IMPACT = 1000;
 export const BANK_GAP = 300;
 
 export type Priority = {
-  id: "bank" | "idle" | "raids" | "fights" | "feudal" | "choices" | "pros" | "cover";
+  id: "bank" | "idle" | "raids" | "fights" | "feudal" | "choices" | "pros" | "cover" | "reflex";
   title: string;
   /** What the data says, one or two sentences. */
   why: string;
@@ -313,6 +314,34 @@ export function topPriorities(input: {
     });
   }
 
+  // 9. Reflexes against heavy cavalry in Feudal Age and against a tower rush (reflexes.ts, Martin 09/12).
+  const badReflex = (input.readings ?? [])
+    .filter((r): r is ReflexReading => (r.key === "cav-answer" || r.key === "tower-rush") && r.tone === "bad")
+    .map((r) => ({ r, lost: r.villagersLost }))
+    .sort((a, b) => b.lost - a.lost)[0];
+  if (badReflex) {
+    const rush = badReflex.r.key === "tower-rush";
+    out.push({
+      id: "reflex",
+      title: rush
+        ? say("reflex-t", [["Réponds au tower rush sans tour", "Answer a tower rush without towers"], ["Casse le tower rush", "Break the tower rush"]])
+        : say("reflex-t", [["Des lanciers contre la cavalerie lourde", "Spearmen against heavy cavalry"], ["Arrête la cavalerie lourde dès la Féodale", "Stop heavy cavalry in Feudal Age"]]),
+      why: badReflex.r.detail,
+      fix: rush
+        ? say("reflex-f", [
+            ["Déplace l'or vers un autre filon tout de suite, et mets le bois dans des archers puis des béliers : la tour tombe, tes villageois restent en vie.", "Move gold to another deposit right away, and put wood into archers then rams: the tower falls, your villagers live."],
+            ["Ne pose pas de tour en face de sa tour : un camp de mineurs ailleurs, des archers, puis des béliers.", "Don't build a tower against their tower: a mining camp elsewhere, archers, then rams."],
+          ])
+        : say("reflex-f", [
+            ["Dès les premiers cavaliers lourds, lance des lanciers en continu et pose une tour sur ta ligne d'or.", "At the first heavy riders, train spearmen nonstop and put a tower on your gold line."],
+            ["Garde une caserne prête : 5 lanciers dans la minute qui suit les premiers chevaliers.", "Keep a barracks ready: 5 spearmen within a minute of the first knights."],
+          ]),
+      impact: badReflex.lost * 150,
+      metric: { label: tl("Villageois perdus ensuite", "Villagers lost after"), value: String(badReflex.lost), ref: tl("repère : réponse en moins de 2 minutes", "mark: an answer within 2 minutes"), ratio: Math.min(1, badReflex.lost / 15) },
+      view: "combats",
+    });
+  }
+
   const kept = out.filter((p) => p.impact >= MIN_IMPACT).sort((a, b) => b.impact - a.impact);
 
   // Strengths: the mirror of each rule above, with the same marks (nothing new is invented), most telling first.
@@ -327,6 +356,8 @@ export function topPriorities(input: {
     if (r.key === "raid-reaction")
       strengths.push(tl(`${r.title} : des unités produites dans la minute pour répondre.`, `${r.title}: units trained within the minute to answer.`));
     else if (r.key === "superiority") strengths.push(tl(`${r.title}, et bien exploitée : des villageois adverses tués.`, `${r.title}, and well used: enemy villagers killed.`));
+    // No strength for a good answer to heavy cavalry: 09/12 audit, it hit winners (44 %) no more than the rest.
+    else if (r.key === "tower-rush") strengths.push(tl("Tower rush bien géré : or déplacé, archers et engins de siège, sans tour en réponse.", "Tower rush well handled: gold moved, archers and siege, no tower in answer."));
     else if (r.key === "defenses-paid") strengths.push(tl("Tes défenses ont payé : moins de villageois perdus une fois posées.", "Your defenses paid off: fewer villagers lost once they were up."));
   }
   // Villagers: kept as strengths (Martin, 09/12). No bank strength (Martin, 09/12): only the weakness stays.

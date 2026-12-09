@@ -79,7 +79,7 @@ export type Fight = {
   armies: { mine: number; theirs: number };
 };
 /** key: a stable name for readings that other parts of the analysis reuse (priorities.ts strengths). */
-export type Reading = { tone: "good" | "risky" | "bad" | "info"; title: string; detail: string; key?: "raid-reaction" | "superiority" | "defenses-paid" };
+export type Reading = { tone: "good" | "risky" | "bad" | "info"; title: string; detail: string; key?: "raid-reaction" | "superiority" | "defenses-paid" | "cav-answer" | "tower-rush" };
 export type MatchupReport = {
   me: { name: string; opening: Opening; facts: GameFacts };
   opponents: { name: string; opening: Opening; facts: GameFacts }[];

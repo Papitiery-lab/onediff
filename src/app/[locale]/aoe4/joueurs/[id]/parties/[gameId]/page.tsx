@@ -71,6 +71,7 @@ import { KeyFigures } from "@/games/aoe4/components/game-synthesis";
 import { keyFigures } from "@/games/aoe4/analysis/synthesis";
 import { mvp } from "@/games/aoe4/analysis/mvp";
 import { opportunitiesFrom, playerVerdicts } from "@/games/aoe4/analysis/verdicts";
+import { guardedDefenseReadings, reflexReadings } from "@/games/aoe4/analysis/reflexes";
 import { ROLE_LABEL } from "@/games/aoe4/analysis/team";
 import { myMarks, rankRows } from "@/games/aoe4/analysis/rank-marks";
 import { RankMarksView } from "@/games/aoe4/components/rank-marks-view";
@@ -272,7 +273,7 @@ async function Analysis({
   const tc = await getTranslations("GameAnalysis.chart");
   setAnalysisLang(analysisLocale);
   const curves = scoreCurves(summary, units ? unitCosts(units) : undefined);
-  const keyChoices = [...unitChoiceReadings(phases, player.name), ...defenseReadings(summary, id, matchup?.fights ?? [], matchup?.villagerDeaths.mine ?? [])];
+  const keyChoices = [...unitChoiceReadings(phases, player.name), ...guardedDefenseReadings(defenseReadings(summary, id, matchup?.fights ?? [], matchup?.villagerDeaths.mine ?? []), reflexReadings(summary, id))];
   const romanAges = myAges.map((a, i) => ({ at: a.at, label: ["II", "III", "IV"][i] }));
   const game = await gameP;
   setAnalysisLang(analysisLocale);

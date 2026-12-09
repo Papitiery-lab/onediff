@@ -8,6 +8,7 @@ import { economyReport, type CostOf, type EconomyReport } from "./economy";
 import type { Opportunity } from "./game";
 import { defenseReadings } from "./defense";
 import { matchupReport } from "./matchup";
+import { guardedDefenseReadings, reflexReadings } from "./reflexes";
 import { topPriorities, type Priority } from "./priorities";
 import type { TeamContext } from "./team";
 
@@ -33,7 +34,7 @@ export function playerVerdicts(
     const own = opts.viewer?.profileId === pid ? opts.viewer : null;
     const mu = matchupReport(summary, pid);
     const economy = own ? own.economy : economyReport(summary, pid, mu?.fights ?? [], opts.cost);
-    const readings = mu ? [...mu.readings, ...defenseReadings(summary, pid, mu.fights, mu.villagerDeaths.mine)] : [];
+    const readings = mu ? [...mu.readings, ...guardedDefenseReadings(defenseReadings(summary, pid, mu.fights, mu.villagerDeaths.mine), reflexReadings(summary, pid))] : reflexReadings(summary, pid);
     const phases = own ? own.phases : opts.units ? compositionsByPhase(summary, opts.units, pid) : [];
     const { top, strengths, team } = topPriorities({
       summary,
@@ -62,6 +63,7 @@ const THEIR_TITLE: Record<Priority["id"], () => string> = {
   choices: () => tl("Unités qui perdent l'échange", "Units losing the trade"),
   pros: () => tl("Peu de villageois à 10:00", "Few villagers at 10:00"),
   cover: () => tl("Allié laissé sans couverture", "Ally left uncovered"),
+  reflex: () => tl("Mauvais réflexe face à une menace", "Wrong reflex against a threat"),
 };
 
 export function opportunitiesFrom(verdicts: Map<number, PlayerVerdict>, viewerTeam: number): Opportunity[] {
