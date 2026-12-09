@@ -68,7 +68,7 @@ export async function TopBuildView({ stats }: { stats: BuildStats }) {
                     </span>
                     {ench && (
                       <a href={wowhead("spell", ench.id)} target="_blank" rel="noopener" className="block text-xs text-muted-foreground hover:underline">
-                        {t("topEnchant")} #{ench.id} <span className="score">{pct(ench.share)}</span>
+                        <IconImg src={icon(ench.icon)} label={ench.name ?? `#${ench.id}`} short="E" size={16} className="mr-1 inline-block align-middle" />{ench.name ?? `${t("topEnchant")} #${ench.id}`} <span className="score">{pct(ench.share)}</span>
                       </a>
                     )}
                   </span>
@@ -103,7 +103,7 @@ export async function TopBuildView({ stats }: { stats: BuildStats }) {
             {stats.gems.map((g) => (
               <li key={g.id}>
                 <a href={wowhead("item", g.id)} target="_blank" rel="noopener" className={`${card} block px-2.5 py-1.5 text-sm hover:border-brand/60`}>
-                  #{g.id} <span className="score text-muted-foreground">{pct(g.share)}</span>
+                  <span className="inline-flex items-center gap-1.5"><IconImg src={icon(g.icon)} label={g.name ?? `#${g.id}`} short="G" size={20} />{g.name ?? `#${g.id}`}</span> <span className="score text-muted-foreground">{pct(g.share)}</span>
                 </a>
               </li>
             ))}

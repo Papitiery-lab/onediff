@@ -11,7 +11,7 @@ const players = (...ps: unknown[]) => ps.map((p) => toTopBuild(p)!).filter(Boole
 describe("toTopBuild", () => {
   it("reads gear, enchants, gems and talents", () => {
     const b = toTopBuild(profile("Aa", 1, 7, "CODE1"))!;
-    expect(b.items.head).toEqual({ id: 1, name: "Head 1", ilvl: 639, enchant: 7, gems: [111, 222], icon: null });
+    expect(b.items.head).toEqual({ id: 1, name: "Head 1", ilvl: 639, enchant: 7, gems: [111, 222], icon: null, gemInfo: [], enchantInfo: null });
     expect(b.code).toBe("CODE1");
     expect(b.talents).toEqual(["Pyroblast"]);
     expect(b.ilvl).toBe(640);
@@ -53,5 +53,21 @@ describe("compareToTop", () => {
   });
   it("says nothing when the player already matches", () => {
     expect(compareToTop(toTopBuild(profile("me", 1, 7, "C1"))!, s)).toEqual([]);
+  });
+});
+
+describe("real Raider.io shape (checked live 09/12)", () => {
+  const raw = {
+    name: "Fnrsham", race: "Dwarf", class: "Shaman", active_spec_name: "Enhancement",
+    gear: { item_level_equipped: 339, items: { head: { item_id: 271483, item_level: 334, enchant: 8017, icon: "inv_helm_x", name: "Serpent Crown", gems: [240906], gems_detail: [{ id: 240906, name: "16 Crit & 7 Haste", icon: "gem_x" }], enchants_detail: [{ id: 244007, name: "Enchant Helm - Rune", icon: "ench_x" }] } } },
+    talentLoadout: { loadout_text: "CcQ", loadout: [{ node: { entries: [{ spell: { name: "Raging Maelstrom" } }, { spell: { name: "Other" } }] }, entryIndex: 1, rank: 1 }] },
+  };
+  it("reads talents, race, icons, gem and enchant names", () => {
+    const b = toTopBuild(raw)!;
+    expect(b.talents).toEqual(["Other"]);
+    expect(b.race).toBe("Dwarf");
+    expect(b.items.head.icon).toBe("inv_helm_x");
+    expect(b.items.head.gemInfo?.[0].name).toBe("16 Crit & 7 Haste");
+    expect(b.items.head.enchantInfo?.name).toBe("Enchant Helm - Rune");
   });
 });
