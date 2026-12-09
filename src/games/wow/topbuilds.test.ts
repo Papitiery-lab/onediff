@@ -11,7 +11,7 @@ const players = (...ps: unknown[]) => ps.map((p) => toTopBuild(p)!).filter(Boole
 describe("toTopBuild", () => {
   it("reads gear, enchants, gems and talents", () => {
     const b = toTopBuild(profile("Aa", 1, 7, "CODE1"))!;
-    expect(b.items.head).toEqual({ id: 1, name: "Head 1", ilvl: 639, enchant: 7, gems: [111, 222] });
+    expect(b.items.head).toEqual({ id: 1, name: "Head 1", ilvl: 639, enchant: 7, gems: [111, 222], icon: null });
     expect(b.code).toBe("CODE1");
     expect(b.talents).toEqual(["Pyroblast"]);
     expect(b.ilvl).toBe(640);

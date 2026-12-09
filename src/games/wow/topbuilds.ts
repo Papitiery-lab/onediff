@@ -9,7 +9,7 @@ const num = (v: unknown): number | null => (typeof v === "number" && Number.isFi
 const str = (v: unknown): string | null => (typeof v === "string" && v ? v : null);
 const obj = (v: unknown): Obj | null => (v && typeof v === "object" && !Array.isArray(v) ? (v as Obj) : null);
 
-export type BuildItem = { id: number; name: string; ilvl: number; enchant: number | null; gems: number[] };
+export type BuildItem = { id: number; name: string; ilvl: number; enchant: number | null; gems: number[]; icon?: string | null };
 export type TopBuild = {
   name: string;
   realm: string;
@@ -17,6 +17,7 @@ export type TopBuild = {
   cls: string;
   spec: string;
   ilvl: number | null;
+  race?: string | null;
   /** Talent import string (what the game's "import loadout" takes). */
   code: string | null;
   /** Talent names when Raider.io gives them. */
@@ -43,7 +44,7 @@ export function toTopBuild(raw: unknown): TopBuild | null {
     const id = it && num(it.item_id);
     if (!it || !id) continue;
     const gems = Array.isArray(it.gems) ? it.gems.flatMap((g) => (typeof g === "number" ? [g] : [])) : [];
-    items[slot.toLowerCase()] = { id, name: str(it.name) ?? `#${id}`, ilvl: num(it.item_level) ?? 0, enchant: num(it.enchant), gems };
+    items[slot.toLowerCase()] = { id, name: str(it.name) ?? `#${id}`, ilvl: num(it.item_level) ?? 0, enchant: num(it.enchant), gems, icon: str(it.icon) };
   }
   if (Object.keys(items).length === 0) return null;
   const tl = obj(r.talentLoadout) ?? obj(r.talents_loadout) ?? obj(r.talents);
@@ -56,7 +57,7 @@ export function toTopBuild(raw: unknown): TopBuild | null {
     const label = str(spell?.name) ?? str(entry?.name);
     return label ? [label] : [];
   });
-  return { name, realm: str(r.realm) ?? "", region: str(r.region) ?? "", cls: str(r.class) ?? "", spec: str(r.active_spec_name) ?? "", ilvl: num(gear?.item_level_equipped), code, talents, items };
+  return { name, realm: str(r.realm) ?? "", region: str(r.region) ?? "", cls: str(r.class) ?? "", spec: str(r.active_spec_name) ?? "", ilvl: num(gear?.item_level_equipped), race: str(r.race), code, talents, items };
 }
 
 export type Share<T> = T & { count: number; share: number };
@@ -67,7 +68,9 @@ export type BuildStats = {
   codes: Share<{ code: string }>[];
   talents: Share<{ name: string }>[];
   /** Per slot group: the most worn items. */
-  items: { slot: string; items: Share<{ id: number; name: string; ilvl: number }>[] }[];
+  items: { slot: string; items: Share<{ id: number; name: string; ilvl: number; icon: string | null }>[] }[];
+  /** The most played races. */
+  races: Share<{ name: string }>[];
   /** Per slot group: the most used enchant ids. */
   enchants: { slot: string; best: Share<{ id: number }>[] }[];
   gems: Share<{ id: number }>[];
@@ -81,10 +84,12 @@ export function buildStats(players: TopBuild[], limits = { codes: 3, talents: 30
   const n = players.length;
   const codes = new Map<string, { code: string; count: number }>();
   const talents = new Map<string, { name: string; count: number }>();
-  const items = new Map<string, Map<string, { id: number; name: string; ilvl: number; count: number }>>();
+  const items = new Map<string, Map<string, { id: number; name: string; ilvl: number; icon: string | null; count: number }>>();
   const enchants = new Map<string, Map<string, { id: number; count: number }>>();
   const gems = new Map<string, { id: number; count: number }>();
+  const races = new Map<string, { name: string; count: number }>();
   for (const p of players) {
+    if (p.race) races.set(p.race, { name: p.race, count: (races.get(p.race)?.count ?? 0) + 1 });
     if (p.code) codes.set(p.code, { code: p.code, count: (codes.get(p.code)?.count ?? 0) + 1 });
     for (const t of new Set(p.talents)) talents.set(t, { name: t, count: (talents.get(t)?.count ?? 0) + 1 });
     const seenItem = new Set<string>();
@@ -95,7 +100,7 @@ export function buildStats(players: TopBuild[], limits = { codes: 3, talents: 30
       if (!seenItem.has(`${g}:${it.id}`)) {
         seenItem.add(`${g}:${it.id}`);
         const m = items.get(g) ?? new Map();
-        const cur = m.get(String(it.id)) ?? { id: it.id, name: it.name, ilvl: 0, count: 0 };
+        const cur = m.get(String(it.id)) ?? { id: it.id, name: it.name, ilvl: 0, icon: it.icon ?? null, count: 0 };
         cur.count += 1;
         cur.ilvl = Math.max(cur.ilvl, it.ilvl);
         m.set(String(it.id), cur);
@@ -127,6 +132,7 @@ export function buildStats(players: TopBuild[], limits = { codes: 3, talents: 30
     items: [...items.entries()].sort((a, b) => order(a[0]) - order(b[0])).map(([slot, m]) => ({ slot, items: rank(m, n, limits.items) })),
     enchants: [...enchants.entries()].sort((a, b) => order(a[0]) - order(b[0])).map(([slot, m]) => ({ slot, best: rank(m, n, 2) })),
     gems: rank(gems, n, limits.gems),
+    races: rank(races, n, 5),
   };
 }
 
