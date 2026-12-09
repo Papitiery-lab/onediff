@@ -25,8 +25,8 @@ describe("topPriorities", () => {
     const { top } = topPriorities({ summary: game, me: { ...r.player, buildOrder: [] }, facts: { ...r.facts, averageBank: 0 }, economy: null, ages: [{ age: "feudal", mine: 300, average: 285, diff: 15 }], timings: [], income10: 700 });
     expect(top.find((p) => p.id === "feudal")).toBeUndefined();
   });
-  it("holds the Order of the Dragon to the Jin's villager goal (95), the others to 100", () => {
-    expect(villagerGoal("order_of_the_dragon")).toBe(95);
+  it("holds the Jin to 95 villagers, every other civ to 100, the Order of the Dragon included (Martin, 09/12)", () => {
+    expect(villagerGoal("order_of_the_dragon")).toBe(100);
     expect(villagerGoal("jin_dynasty")).toBe(95);
     expect(villagerGoal("english")).toBe(100);
   });

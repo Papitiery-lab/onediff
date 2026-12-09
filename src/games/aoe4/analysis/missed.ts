@@ -105,10 +105,10 @@ const villagersLostBy = (p: SummaryPlayer) =>
 /** Readings on idle town center and on sacred sites and relics. */
 /**
  * Villager goal (Martin, 08/12): 100 for every civilization, 95 for the Jin (about 23 mounted villagers
- * are almost sure by mid game) and for the Order of the Dragon (09/12 audit: like the Jin, median 109
- * villagers and 64 % reach 100 in long Diamond+ games, 14 games).
+ * are almost sure by mid game). The Order of the Dragon keeps 100 (Martin, 09/12): Diamond+ players reach
+ * it around 24:00 in long games, before the Jin, even though their villager boost only comes in Imperial.
  */
-export const villagerGoal = (civilization: string): number => (civilization === "jin_dynasty" || civilization === "order_of_the_dragon" ? 95 : 100);
+export const villagerGoal = (civilization: string): number => (civilization === "jin_dynasty" ? 95 : 100);
 
 export type IdleCheck = {
   idle: TownCenterIdle;
