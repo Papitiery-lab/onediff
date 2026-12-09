@@ -27,6 +27,14 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("WoW : le build des meilleurs, spé par spé", "WoW: the best players' build, spec by spec"),
+        items: [
+          b("Nouvelle page « Top par spé » (Méta PvE) : pour chaque spécialisation, les talents à copier en un clic, l'équipement le plus porté par emplacement, les enchantements et les gemmes des meilleurs joueurs de la saison, avec le pourcentage d'usage.", "New \"Top by spec\" page (PvE Meta): for each specialization, talents to copy in one click, the most worn gear per slot, and the enchants and gems of the season's best players, with usage percentages."),
+          b("Sur la fiche d'un personnage : « Les meilleurs prennent plutôt ça » compare ton équipement à celui des meilleurs de ta spé.", "On a character sheet: \"The best players go for this instead\" compares your gear to the best players of your spec."),
+          b("On montre l'usage, pas un taux de victoire par build.", "We show usage, not a win rate per build."),
+        ],
+      },
+      {
         title: b("AoE IV : analyse de partie", "AoE IV: game analysis"),
         items: [
           b("Nouveau dans « Progresser » : tes chiffres face aux gagnants de ton rang et du rang au-dessus (villageois à 15:00, revenu à 10:00, réserve, villageois perdus, actions par minute), dans ton mode de jeu.", "New in \"Improve\": your numbers against the winners of your rank and the rank above (villagers by 15:00, income at 10:00, bank, villagers lost, actions per minute), in your game mode."),

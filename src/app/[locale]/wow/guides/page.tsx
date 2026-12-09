@@ -10,6 +10,7 @@ export async function generateMetadata() {
 const CARDS = [
   { href: "/wow/guides/butin", k: "pveLoot", text: "pveLootText", open: OPEN.blizzard },
   { href: "/wow/guides/builds", k: "pveBuilds", text: "buildsIntro", open: OPEN.warcraftlogs },
+  { href: "/wow/mythique-plus/builds", k: "topTitle", text: "topIntro", open: true },
   { href: "/wow/talents", k: "wowTalents", text: "talentsPageIntro", open: true },
   { href: "/wow/mythique-plus/tier-list", k: "tierTitle", text: "tierIntro", open: true },
   { href: "/wow/routes", k: "routesTitle", text: "routesIntro", open: true },
