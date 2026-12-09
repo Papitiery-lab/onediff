@@ -1,8 +1,10 @@
 import { getTranslations } from "next-intl/server";
 import type { BuildStats } from "@/games/wow/topbuilds";
+import { IconImg } from "@/games/wow/components/icon-img";
 import { CopyField } from "@/games/wow/components/copy-field";
 
 const pct = (x: number) => `${Math.round(x * 100)} %`;
+const icon = (f?: string | null) => (f ? `https://render.worldofwarcraft.com/us/icons/56/${f}.jpg` : null);
 const wowhead = (kind: "item" | "spell", id: number) => `https://www.wowhead.com/${kind === "item" ? "item" : "spell"}=${id}`;
 
 /** What the best players of a spec play: import strings, talents, gear per slot, enchants and gems, each with its share. */
@@ -58,7 +60,8 @@ export async function TopBuildView({ stats }: { stats: BuildStats }) {
                   <span className="space-y-0.5">
                     <span className="flex flex-wrap gap-x-4 gap-y-0.5">
                       {g.items.map((i, k) => (
-                        <a key={i.id} href={wowhead("item", i.id)} target="_blank" rel="noopener" className={`hover:underline ${k === 0 ? "font-semibold" : "text-muted-foreground"}`}>
+                        <a key={i.id} href={wowhead("item", i.id)} target="_blank" rel="noopener" className={`inline-flex items-center gap-1.5 hover:underline ${k === 0 ? "font-semibold" : "text-muted-foreground"}`}>
+                          <IconImg src={icon(i.icon)} label={i.name} short={i.name.slice(0, 2)} size={22} />
                           {i.name} <span className="score text-xs">{pct(i.share)}{i.ilvl ? ` · ${i.ilvl}` : ""}</span>
                         </a>
                       ))}
@@ -72,6 +75,24 @@ export async function TopBuildView({ stats }: { stats: BuildStats }) {
                 </li>
               );
             })}
+          </ul>
+        </section>
+      )}
+      {stats.races.length > 0 && (
+        <section className="space-y-2">
+          <h2 className="text-lg font-semibold">{t("topRaces")}</h2>
+          <ul className="grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
+            {stats.races.map((r) => (
+              <li key={r.name} className="space-y-0.5">
+                <div className="flex justify-between gap-2 text-sm">
+                  <span className="font-medium">{r.name}</span>
+                  <span className="score text-muted-foreground">{t("topItemsUsed", { n: r.count })}</span>
+                </div>
+                <div className="h-1.5 overflow-hidden rounded-full bg-muted">
+                  <div className="h-full rounded-full bg-brand" style={{ width: `${Math.max(3, r.share * 100)}%` }} />
+                </div>
+              </li>
+            ))}
           </ul>
         </section>
       )}

@@ -32,6 +32,8 @@ export const NOTES: ReleaseNote[] = [
           b("Nouvelle page « Top par spé » (Méta PvE) : pour chaque spécialisation, les talents à copier en un clic, l'équipement le plus porté par emplacement, les enchantements et les gemmes des meilleurs joueurs de la saison, avec le pourcentage d'usage.", "New \"Top by spec\" page (PvE Meta): for each specialization, talents to copy in one click, the most worn gear per slot, and the enchants and gems of the season's best players, with usage percentages."),
           b("Sur la fiche d'un personnage : « Les meilleurs prennent plutôt ça » compare ton équipement à celui des meilleurs de ta spé.", "On a character sheet: \"The best players go for this instead\" compares your gear to the best players of your spec."),
           b("On montre l'usage, pas un taux de victoire par build.", "We show usage, not a win rate per build."),
+          b("L'accueil WoW montre les 13 classes avec leurs spécialisations en icônes, et chaque classe a sa page. Les icônes d'objets et les races les plus jouées s'ajoutent à « Top par spé ».", "The WoW home shows the 13 classes with their specializations as icons, and each class has its own page. Item icons and the most played races join \"Top by spec\"."),
+          b("Le butin et le JcJ de WoW sont ouverts.", "WoW loot and PvP are now open."),
         ],
       },
       {

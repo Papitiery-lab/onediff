@@ -11,6 +11,7 @@ import { wowVideos } from "@/games/wow/youtube/client";
 import { wowTournaments } from "@/esport/liquipedia/client";
 import { getAffixes } from "@/games/wow/raiderio";
 import { DEFAULT_GOAL } from "@/games/wow/model";
+import { ClassCards } from "@/games/wow/components/class-cards";
 import { CharacterSearch, WowSources, WowTournamentList } from "@/games/wow/components/wow-parts";
 
 export const generateMetadata = () => seoPage("wow", "/wow");
@@ -77,6 +78,12 @@ export default async function WowHome() {
         <HeroBackdrop game="/wow" />
         <h1 className="hero-title mb-6 text-4xl font-extrabold tracking-tight sm:text-[52px]">{t("title")}</h1>
         <CharacterSearch />
+      </section>
+
+      <section>
+        <h2 className="mb-1 text-[26px] font-bold tracking-tight">{t("classesTitle")}</h2>
+        <p className="mb-4 text-sm text-muted-foreground">{t("classesIntro")}</p>
+        <ClassCards />
       </section>
 
       <section className="grid gap-4 lg:grid-cols-[1.35fr_1fr]">
