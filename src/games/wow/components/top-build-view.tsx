@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { getItem, hasBlizzardKey } from "@/games/wow/blizzard";
+import { getItemNames } from "@/games/wow/blizzard";
 import type { BuildStats } from "@/games/wow/topbuilds";
 import { IconImg } from "@/games/wow/components/icon-img";
 import { TalentTree } from "@/games/wow/components/talent-tree";
@@ -14,10 +14,8 @@ const wowhead = (kind: "item" | "spell", id: number) => `https://www.wowhead.com
 export async function TopBuildView({ stats }: { stats: BuildStats }) {
   const [t, lang] = await Promise.all([getTranslations("Wow"), getLocale()]);
   // Item names in the visitor's language (Blizzard game data, cached for days); the English name from Raider.io stays when it cannot be read.
-  const ids = [...new Set([...stats.items.flatMap((g) => g.items.map((i) => i.id)), ...stats.gems.map((g) => g.id)])];
-  const names = new Map<number, string>();
-  if (lang === "fr" && hasBlizzardKey())
-    for (let i = 0; i < ids.length; i += 8) (await Promise.all(ids.slice(i, i + 8).map((id) => getItem(id, "fr_FR")))).forEach((x, k) => x && names.set(ids[i + k], x.name));
+  const ids = [...new Set([...stats.items.flatMap((g) => g.items.map((i) => i.id)), ...stats.gems.map((g) => g.id)])].sort((x, y) => x - y);
+  const names = new Map<number, string>(lang === "fr" ? Object.entries(await getItemNames(ids, "fr_FR")).map(([k, v]) => [Number(k), v]) : []);
   const nm = (id: number, fallback: string) => names.get(id) ?? fallback;
   const card = "rounded-xl border border-border bg-card";
   return (
