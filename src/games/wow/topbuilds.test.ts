@@ -11,7 +11,7 @@ const players = (...ps: unknown[]) => ps.map((p) => toTopBuild(p)!).filter(Boole
 describe("toTopBuild", () => {
   it("reads gear, enchants, gems and talents", () => {
     const b = toTopBuild(profile("Aa", 1, 7, "CODE1"))!;
-    expect(b.items.head).toEqual({ id: 1, name: "Head 1", ilvl: 639, enchant: 7, gems: [111, 222] });
+    expect(b.items.head).toEqual({ id: 1, name: "Head 1", ilvl: 639, enchant: 7, gems: [111, 222], icon: null, gemInfo: [], enchantInfo: null });
     expect(b.code).toBe("CODE1");
     expect(b.talents).toEqual(["Pyroblast"]);
     expect(b.ilvl).toBe(640);
@@ -53,5 +53,35 @@ describe("compareToTop", () => {
   });
   it("says nothing when the player already matches", () => {
     expect(compareToTop(toTopBuild(profile("me", 1, 7, "C1"))!, s)).toEqual([]);
+  });
+});
+
+describe("real Raider.io shape (checked live 09/12)", () => {
+  const raw = {
+    name: "Fnrsham", race: "Dwarf", class: "Shaman", active_spec_name: "Enhancement",
+    gear: { item_level_equipped: 339, items: { head: { item_id: 271483, item_level: 334, enchant: 8017, icon: "inv_helm_x", name: "Serpent Crown", gems: [240906], gems_detail: [{ id: 240906, name: "16 Crit & 7 Haste", icon: "gem_x" }], enchants_detail: [{ id: 244007, name: "Enchant Helm - Rune", icon: "ench_x" }] } } },
+    talentLoadout: { loadout_text: "CcQ", loadout: [{ node: { entries: [{ spell: { name: "Raging Maelstrom" } }, { spell: { name: "Other" } }] }, entryIndex: 1, rank: 1 }] },
+  };
+  it("reads talents, race, icons, gem and enchant names", () => {
+    const b = toTopBuild(raw)!;
+    expect(b.talents).toEqual(["Other"]);
+    expect(b.race).toBe("Dwarf");
+    expect(b.items.head.icon).toBe("inv_helm_x");
+    expect(b.items.head.gemInfo?.[0].name).toBe("16 Crit & 7 Haste");
+    expect(b.items.head.enchantInfo?.name).toBe("Enchant Helm - Rune");
+  });
+});
+
+describe("talent tree stats", () => {
+  const mk = (entry: number) => toTopBuild({
+    name: "P", gear: { items: { head: { item_id: 1, item_level: 600 } } },
+    talentLoadout: { loadout: [{ node: { id: 7, posX: 600, posY: 1200, subTreeId: 0, entries: [{ spell: { name: "A", icon: "a" } }, { spell: { name: "B", icon: "b" } }] }, entryIndex: entry }, { node: { id: 8, posX: 1200, posY: 1200, subTreeId: 5, entries: [{ spell: { name: "H" } }] }, entryIndex: 0 }] },
+  })!;
+  it("counts how many took each choice", () => {
+    const s = buildStats([mk(0), mk(1), mk(1)]);
+    const n = s.tree.find((t) => t.id === 7)!;
+    expect(n.share).toBe(1);
+    expect(n.entries.map((e) => e.count)).toEqual([1, 2]);
+    expect(s.tree.find((t) => t.id === 8)!.sub).toBe(5);
   });
 });

@@ -9,7 +9,7 @@ export const OPEN = {
   /** Warcraft Logs key: WoW builds of the best players. */
   warcraftlogs: false,
   /** Blizzard key: WoW loot and PvP (ladder, PvP tier list, PvP guides). */
-  blizzard: false,
+  blizzard: true,
   /** Data readable for WoW Forever (Blizzard does not publish it yet): Forever meta and guides. */
   wowForever: false,
 } as const;

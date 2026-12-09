@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { EmptyState } from "@/components/common/empty-state";
 import { getSeason, getSpecUsage, getTopBuilds } from "@/games/wow/raiderio";
+import { CLASSES, CLASS_SPECS } from "@/games/wow/classes";
 import { ClassIcon } from "@/games/wow/components/class-icon";
 import { TopBuildView } from "@/games/wow/components/top-build-view";
 import { WowSources } from "@/games/wow/components/wow-parts";
@@ -20,20 +21,34 @@ async function Top({ searchParams }: { searchParams: SP }) {
   const usage = season ? await getSpecUsage(season.slug) : null;
   if (!season || !usage) return <EmptyState>{t("tierDown")}</EmptyState>;
   const specs = [...usage.specs].sort((a, b) => a.cls.localeCompare(b.cls) || a.spec.localeCompare(b.spec));
-  const picked = specs.find((s) => `${s.cls}|${s.spec}` === `${one(sp.classe)}|${one(sp.spec)}`) ?? null;
+  const cls = CLASSES.find((c) => c === one(sp.classe)) ?? null;
+  const wanted = one(sp.spec);
+  const picked = specs.find((s) => s.cls === cls && s.spec === wanted) ?? (cls && CLASS_SPECS[cls]?.includes(wanted) ? { cls, spec: wanted, role: "dps" as const, runs: 0, share: 0, tier: "C" as const } : null);
   const data = picked ? await getTopBuilds(season.slug, picked.cls, picked.spec) : null;
   return (
     <div className="space-y-6">
-      <ul className="flex flex-wrap gap-2" aria-label={t("topPick")}>
-        {specs.map((s) => (
-          <li key={`${s.cls}|${s.spec}`}>
-            <Link href={`/wow/mythique-plus/builds?${new URLSearchParams({ classe: s.cls, spec: s.spec })}`} className={chip(picked?.cls === s.cls && picked.spec === s.spec)}>
-              <Suspense fallback={null}><ClassIcon cls={s.cls} spec={s.spec} size={24} /></Suspense>
-              <span>{s.spec} <span className="text-muted-foreground">{s.cls}</span></span>
+      <ul className="flex flex-wrap gap-2" aria-label={t("classesTitle")}>
+        {CLASSES.map((c) => (
+          <li key={c}>
+            <Link href={`/wow/mythique-plus/builds?${new URLSearchParams({ classe: c })}`} className={chip(cls === c)}>
+              <Suspense fallback={null}><ClassIcon cls={c} size={24} /></Suspense>
+              <span>{c}</span>
             </Link>
           </li>
         ))}
       </ul>
+      {cls && (
+        <ul className="flex flex-wrap gap-2" aria-label={t("topPick")}>
+          {(CLASS_SPECS[cls] ?? []).map((spec) => (
+            <li key={spec}>
+              <Link href={`/wow/mythique-plus/builds?${new URLSearchParams({ classe: cls, spec })}`} className={chip(picked?.spec === spec)}>
+                <Suspense fallback={null}><ClassIcon cls={cls} spec={spec} size={24} /></Suspense>
+                <span>{spec}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
       {!picked ? (
         <EmptyState>{t("topPickHint")}</EmptyState>
       ) : !data ? (
@@ -44,7 +59,7 @@ async function Top({ searchParams }: { searchParams: SP }) {
             <Suspense fallback={null}><ClassIcon cls={picked.cls} spec={picked.spec} size={44} /></Suspense>
             <div>
               <h2 className="text-2xl font-semibold">{picked.spec} {picked.cls}</h2>
-              <p className="text-sm text-muted-foreground">{t("topUsage", { pct: Math.round(picked.share * 100), role: t(`tierRole_${picked.role}` as "tierRole_tank") })}</p>
+              <p className="text-sm text-muted-foreground">{picked.runs === 0 ? "" : t("topUsage", { pct: Math.round(picked.share * 100), role: t(`tierRole_${picked.role}` as "tierRole_tank") })}</p>
             </div>
           </div>
           <TopBuildView stats={data.stats} />

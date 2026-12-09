@@ -256,12 +256,19 @@ export type TopRun = {
 /** The best runs of the season in a region (20 a page), optionally for one dungeon slug. Null when unreachable. */
 export async function getTopRuns(season: string, region: string, dungeon: string, page: number): Promise<TopRun[] | null> {
   "use cache: remote";
+  const runs = await fetchTopRuns(season, region, dungeon, page);
+  if (runs) cacheLife("minutes");
+  else cacheLife("seconds");
+  return runs;
+}
+
+/** The same read without a cache entry of its own, for callers that keep one long-lived entry for many pages. */
+async function fetchTopRuns(season: string, region: string, dungeon: string, page: number): Promise<TopRun[] | null> {
   try {
     const q = new URLSearchParams({ season, region, dungeon: dungeon || "all", page: String(Math.max(0, page)) });
     const res = await fetch(`${RAIDERIO}/api/v1/mythic-plus/runs?${q}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
     if (!res.ok) throw new Error(`Raider.io ${res.status}`);
     const j = (await res.json()) as { rankings?: { rank?: number; score?: number; run?: Obj }[] };
-    cacheLife("minutes");
     return (j.rankings ?? []).flatMap((r): TopRun[] => {
       const run = r.run;
       const d = run?.dungeon as Obj | undefined;
@@ -289,7 +296,6 @@ export async function getTopRuns(season: string, region: string, dungeon: string
     });
   } catch (e) {
     console.error(e);
-    cacheLife("seconds");
     return null;
   }
 }
@@ -357,7 +363,7 @@ export async function getSpecUsage(season: string, region = "world", dungeon = "
   const runs: TopRun[] = [];
   const max = dungeon ? DUNGEON_PAGES : USAGE_PAGES;
   for (let from = 0; from < max; from += 5) {
-    const pages = await Promise.all([0, 1, 2, 3, 4].map((i) => getTopRuns(season, region, dungeon, from + i)));
+    const pages = await Promise.all([0, 1, 2, 3, 4].map((i) => fetchTopRuns(season, region, dungeon, from + i)));
     const got = pages.flatMap((p) => p ?? []);
     runs.push(...got);
     if (got.length < 100) break;
@@ -366,52 +372,61 @@ export async function getSpecUsage(season: string, region = "world", dungeon = "
     cacheLife("minutes");
     return null;
   }
-  cacheLife("hours");
+  cacheLife({ stale: 3600, revalidate: 43200, expire: 86400 });
   return { runs: runs.length, specs: specUsage(runs), comps: compositions(runs) };
 }
 
-/** One character as a build (gear with enchants and gems, talent string). Raider.io's `talents` field is tried first; a refusal falls back to gear alone. Null when unknown or unreachable. */
+/** One character as a build (gear with enchants and gems, talent string). Raider.io's `talents` field is tried first; a refusal falls back to gear alone. Null when unknown or unreachable. No cache entry: a character is read at most once per visit to its own sheet. */
 export async function getBuildProfile(region: string, realm: string, name: string): Promise<TopBuild | null> {
-  "use cache: remote";
   try {
     const call = (fields: string) => fetch(`${RAIDERIO}/api/v1/characters/profile?${new URLSearchParams({ region, realm, name, fields })}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
     let res = await call("gear,talents");
     if (res.status === 400) res = await call("gear");
     if (!res.ok) throw new Error(`Raider.io ${res.status}`);
-    cacheLife("hours");
     return toTopBuild(await res.json());
   } catch (e) {
     console.error(e);
-    cacheLife("minutes");
     return null;
   }
 }
 
 /** How many of the best players of a spec are read (one profile request each, cached for hours). */
-const TOP_PLAYERS = 20;
+const TOP_PLAYERS = 30;
 
 /** What the best Mythic+ players of a spec wear and pick: reads the best runs of the season, takes the first distinct players of that spec, reads their profiles. Null when nothing could be read. */
-export async function getTopBuilds(season: string, cls: string, spec: string): Promise<{ stats: BuildStats; players: TopBuild[] } | null> {
+export async function getTopBuilds(season: string, cls: string, spec: string): Promise<{ stats: BuildStats } | null> {
   "use cache: remote";
-  const pages = await Promise.all([0, 1, 2, 3, 4].map((i) => getTopRuns(season, "world", "", i)));
+  // The best runs of the season overall, then of each dungeon: a spec that is rare in the overall top still shows up in the dungeon lists.
   const seen = new Set<string>();
   const who: { region: string; realm: string; name: string }[] = [];
-  for (const run of pages.flatMap((p) => p ?? []))
-    for (const m of run.roster) {
-      const key = `${m.region}/${m.realmSlug}/${m.name}`;
-      if (m.cls !== cls || m.spec !== spec || !m.realmSlug || seen.has(key)) continue;
-      seen.add(key);
-      who.push({ region: m.region, realm: m.realmSlug, name: m.name });
+  const take = (runs: TopRun[]) => {
+    for (const run of runs)
+      for (const m of run.roster) {
+        const key = `${m.region}/${m.realmSlug}/${m.name}`;
+        if (m.cls !== cls || m.spec !== spec || !m.realmSlug || seen.has(key)) continue;
+        seen.add(key);
+        who.push({ region: m.region, realm: m.realmSlug, name: m.name });
+      }
+  };
+  for (let from = 0; from < 25 && who.length < TOP_PLAYERS; from += 5) take((await Promise.all([0, 1, 2, 3, 4].map((i) => fetchTopRuns(season, "world", "", from + i)))).flatMap((p) => p ?? []));
+  if (who.length < 15) {
+    const dungeons = (await getSeason())?.dungeons ?? [];
+    for (const d of dungeons) {
+      if (who.length >= TOP_PLAYERS) break;
+      take((await Promise.all([0, 1, 2, 3, 4].map((i) => fetchTopRuns(season, "world", d.slug, i)))).flatMap((p) => p ?? []));
     }
+  }
   const picked = who.slice(0, TOP_PLAYERS);
   const read: (TopBuild | null)[] = [];
   // Five at a time: politeness towards Raider.io.
   for (let i = 0; i < picked.length; i += 5) read.push(...(await Promise.all(picked.slice(i, i + 5).map((w) => getBuildProfile(w.region, w.realm, w.name)))));
   const players = read.flatMap((x) => (x && x.items ? [{ ...x, cls: x.cls || cls, spec: x.spec || spec }] : []));
   if (players.length < 3) {
-    cacheLife("minutes");
+    // A failed or thin read is remembered for half an hour: no retry storm from every visit.
+    cacheLife({ stale: 600, revalidate: 1800, expire: 3600 });
     return null;
   }
-  cacheLife("hours");
-  return { stats: buildStats(players), players };
+  // One entry per spec, kept a day (the best players change slowly), stats only (no raw profiles).
+  cacheLife({ stale: 3600, revalidate: 86400, expire: 172800 });
+  return { stats: buildStats(players, { codes: 3, talents: 0, items: 3, gems: 5 }) };
 }

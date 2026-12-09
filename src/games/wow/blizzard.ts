@@ -671,3 +671,29 @@ export async function getPlayerLoadout(region: string, realmSlug: string, name: 
     talents: [...(l?.selected_class_talents ?? []), ...(l?.selected_spec_talents ?? [])].flatMap((x) => (x.tooltip?.talent?.id && x.tooltip.talent.name ? [{ id: x.tooltip.talent.id, name: x.tooltip.talent.name }] : [])),
   };
 }
+
+/**
+ * The names of a set of items in one language, kept as ONE cache entry for the whole set (a spec's build) instead of one per item.
+ * Ids that cannot be read are simply missing from the answer. Empty without a key.
+ */
+export async function getItemNames(ids: number[], locale = "fr_FR"): Promise<Record<number, string>> {
+  "use cache: remote";
+  const out: Record<number, string> = {};
+  if (!hasBlizzardKey()) {
+    cacheLife("minutes");
+    return out;
+  }
+  for (let i = 0; i < ids.length; i += 8)
+    await Promise.all(
+      ids.slice(i, i + 8).map(async (id) => {
+        try {
+          const it = await staticGet<{ name?: string }>(`item/${id}`, locale);
+          if (it?.name) out[id] = it.name;
+        } catch (e) {
+          console.error(e);
+        }
+      }),
+    );
+  cacheLife({ stale: 3600, revalidate: 259200, expire: 604800 });
+  return out;
+}
