@@ -3,13 +3,26 @@ import { Target } from "lucide-react";
 import type { Priority } from "@/games/aoe4/analysis/priorities";
 
 /** The Top 3 of a game, right under the verdict: what to work on, by estimated impact. */
-export function TopPriorities({ top, strengths, href, lang, title, sub, more, none }: { top: Priority[]; strengths: string[]; href: (v: string) => string; lang: "fr" | "en"; title: string; sub: string; more: string; none: string }) {
+/** One teammate and the role they held (team.ts), already worded in the page's language. */
+export type TeamChip = { name: string; role: string; me: boolean };
+
+export function TopPriorities({ top, strengths, href, lang, title, sub, more, none, team }: { top: Priority[]; strengths: string[]; href: (v: string) => string; lang: "fr" | "en"; title: string; sub: string; more: string; none: string; team?: TeamChip[] }) {
   return (
     <section data-reveal aria-labelledby="top3" className="shadow-stack rounded-2xl border border-brand bg-card p-4 sm:p-5">
       <h2 id="top3" className="flex items-center gap-2 text-xl font-bold">
         <Target className="size-5 text-brand-text" aria-hidden /> {title}
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">{sub}</p>
+      {team && team.length > 1 && (
+        <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
+          <span className="font-semibold text-muted-foreground">{lang === "en" ? "Roles in your team:" : "Rôles dans ton équipe :"}</span>
+          {team.map((m) => (
+            <span key={m.name} className={`max-w-full truncate rounded-full border px-2 py-0.5 ${m.me ? "border-brand text-foreground" : "border-border text-muted-foreground"}`}>
+              {m.me ? (lang === "en" ? "You" : "Toi") : m.name} · <span className="font-medium text-foreground">{m.role}</span>
+            </span>
+          ))}
+        </div>
+      )}
       {top.length === 0 ? (
         <p className="mt-4 text-sm font-medium text-teal">{none}</p>
       ) : (

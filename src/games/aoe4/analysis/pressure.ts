@@ -2,6 +2,7 @@ import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { aliveAt, militaryLives } from "./army";
 import { itemKey } from "./game";
 import { VILLAGER_SECONDS, villagerTimeline, villagerTimes as villagerTimesOf } from "./villagers";
+import { isVillagerKey } from "./unit-kinds";
 
 const START_VILLAGERS = 6;
 
@@ -40,7 +41,7 @@ export type ForcedStop = {
   attackers: { profileId: number; name: string; share: number }[];
 };
 
-const isVillager = (key: string) => /^(mounted_)?villager$/.test(key);
+const isVillager = isVillagerKey;
 
 function deaths(p: SummaryPlayer) {
   const v: number[] = [];

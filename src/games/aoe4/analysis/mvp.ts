@@ -4,6 +4,7 @@ import { aliveAt, militaryLives } from "./army";
 import { computeFacts } from "./aoe4";
 import { itemKey } from "./game";
 import { deniedBy, forcedStops } from "./pressure";
+import { isVillagerKey } from "./unit-kinds";
 
 /**
  * Impact points: who weighed most on the game, for the MVP title.
@@ -53,7 +54,7 @@ export type Impact = {
   villagersLost: number;
 };
 
-const isVillager = (key: string) => /^(mounted_)?villager$/.test(key);
+const isVillager = isVillagerKey;
 
 function losses(p: SummaryPlayer) {
   const v: number[] = [];

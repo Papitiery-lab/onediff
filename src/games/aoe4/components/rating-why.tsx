@@ -20,8 +20,9 @@ export function RatingWhy({ axes, children, align = "right" }: { axes: Axis[] | 
         id={id}
         role="tooltip"
         className={cn(
-          "pointer-events-none invisible absolute top-full z-40 mt-2 w-64 rounded-lg border border-border bg-popover p-3 text-left text-xs leading-relaxed font-normal text-popover-foreground normal-case opacity-0 shadow-lg transition-opacity",
-          "group-hover/why:visible group-hover/why:opacity-100 group-focus/why:visible group-focus/why:opacity-100",
+          "pointer-events-none absolute top-full z-40 mt-2 hidden w-64 max-w-[calc(100vw-2rem)] rounded-lg border border-border bg-popover p-3 text-left text-xs leading-relaxed font-normal text-popover-foreground normal-case opacity-0 shadow-lg transition-opacity",
+          // Hidden rather than invisible: an invisible card still widened the page on a phone (08/12 audit).
+          "group-hover/why:block group-hover/why:opacity-100 group-focus/why:block group-focus/why:opacity-100",
           align === "right" ? "right-0" : "left-0",
         )}
       >

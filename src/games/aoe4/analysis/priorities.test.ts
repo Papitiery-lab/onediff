@@ -46,10 +46,28 @@ describe("topPriorities", () => {
       age: 3 as const, label: "", from: 0, to: 1,
       sides: [{ team: Number(r.player.team), players: [{ name: r.player.name, civilization: r.player.civilization, score: 0.4, best: [{ key: "knight", label: "Chevalier", score: 2 }], produced: [{ key: mine, label: mine, count: 30, score: 0.4 }] }], enemy: [{ key: "e", label: enemy, count: 40 }] }],
     });
-    const base = { summary: game, me: r.player, facts: { ...r.facts, averageBank: 0 }, economy: null, ages: [], timings: [], income10: 700, cost: () => 100 };
+    const base = { summary: game, me: r.player, facts: { ...r.facts, averageBank: 0, kills: 10, losses: 40 }, economy: null, ages: [], timings: [], income10: 700, cost: () => 100 };
     const bad = topPriorities({ ...base, phases: [phase("Arbalétrier", "Archer")] }).top.find((p) => p.id === "choices");
     expect(bad?.impact).toBe(1800);
     const spears = topPriorities({ ...base, phases: [{ ...phase("Chevalier", "Lancier"), sides: [{ ...phase("Chevalier", "Lancier").sides[0], players: [{ ...phase("Chevalier", "Lancier").sides[0].players[0], produced: [{ key: "s", label: "Lancier", count: 20, score: 0.4 }] }] }] }] }).top.find((p) => p.id === "choices");
     expect(spears).toBeUndefined();
+    // 08/12 audit: a player who won their trades overall is not blamed for unit choices.
+    const traded = topPriorities({ ...base, facts: { ...base.facts, kills: 40, losses: 10 }, phases: [phase("Arbalétrier", "Archer")] }).top.find((p) => p.id === "choices");
+    expect(traded).toBeUndefined();
+  });
+});
+
+describe("topPriorities against the other side (08/12 audit)", () => {
+  const foes = game.players.filter((p) => Number(p.team) !== Number(r.player.team));
+  const foeBank = foes.map((p) => analyzeGame(game, Number(p.profileId))!.facts.averageBank ?? 0).reduce((a, b) => a + b, 0) / foes.length;
+  const withBank = (averageBank: number) =>
+    topPriorities({ summary: game, me: { ...r.player, buildOrder: [] }, facts: { ...r.facts, averageBank }, economy: null, ages: [], timings: [], income10: 700 }).top.find((p) => p.id === "bank");
+  it("does not flag a bank the other side floats too", () => {
+    expect(withBank(Math.max(1100, foeBank + 100))).toBeUndefined();
+  });
+  it("flags a bank well above the site's mark and the other side's", () => {
+    const bank = withBank(Math.max(1500, foeBank + 1000));
+    expect(bank).toBeDefined();
+    expect(bank!.why).toMatch(/en face/);
   });
 });

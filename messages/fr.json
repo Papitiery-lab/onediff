@@ -1746,6 +1746,29 @@
       "none": "Aucun mur, aucune tour, aucun donjon dans cette partie.",
       "note": "Nombre de pièces construites (un segment de mur compte pour un) et heure de la première. Tours : postes avancés et tours ; donjons : donjons et forteresses."
     },
+    "rankMarks": {
+      "title": "Ce que font ceux qui gagnent à ton rang",
+      "intro": "Tes chiffres face aux gagnants {rank} en {mode}, et la marche suivante : les gagnants {next}.",
+      "introTop": "Tes chiffres face aux gagnants Conquérant en {mode} : le plus haut niveau.",
+      "colMine": "Toi",
+      "colHere": "Gagnants {rank}",
+      "colNext": "Gagnants {next}",
+      "metric": {
+        "v15": "Villageois produits à 15:00",
+        "income10": "Revenu à 10:00 (par min)",
+        "bank": "Réserve moyenne",
+        "vLost20": "Villageois perdus avant 20:00",
+        "apm": "Actions par minute"
+      },
+      "verdict": {
+        "ahead": "devant",
+        "par": "dans le lot",
+        "behind": "à travailler"
+      },
+      "range": "{p25} – {p75}",
+      "lowerBetter": "moins = mieux",
+      "source": "Gagnants de {games, number} parties classées du patch {patch} (fourchette : la moitié centrale des gagnants). Données : aoe4world.com, analyse 1DIFF."
+    },
     "bench": {
       "title": "Tes repères à ton rang",
       "who": "{hasRank, select, yes {Joueurs {civ} en {rank}} other {Joueurs {civ}, tous rangs}}",

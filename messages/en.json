@@ -1746,6 +1746,29 @@
       "none": "No walls, towers or keeps in this game.",
       "note": "Pieces built (one wall segment counts as one) and time of the first. Towers: outposts and towers; keeps: keeps and fortresses."
     },
+    "rankMarks": {
+      "title": "What winners do at your rank",
+      "intro": "Your numbers against {rank} winners in {mode}, and the next step: {next} winners.",
+      "introTop": "Your numbers against Conqueror winners in {mode}: the highest level.",
+      "colMine": "You",
+      "colHere": "{rank} winners",
+      "colNext": "{next} winners",
+      "metric": {
+        "v15": "Villagers trained by 15:00",
+        "income10": "Income at 10:00 (per min)",
+        "bank": "Average bank",
+        "vLost20": "Villagers lost before 20:00",
+        "apm": "Actions per minute"
+      },
+      "verdict": {
+        "ahead": "ahead",
+        "par": "with them",
+        "behind": "to work on"
+      },
+      "range": "{p25} – {p75}",
+      "lowerBetter": "lower = better",
+      "source": "Winners of {games, number} ranked games on patch {patch} (range: the middle half of winners). Data: aoe4world.com, 1DIFF analysis."
+    },
     "bench": {
       "title": "Your benchmarks at your rank",
       "who": "{hasRank, select, yes {{civ} players in {rank}} other {{civ} players, all ranks}}",

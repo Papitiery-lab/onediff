@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import matchRows from "./__fixtures__/matches.json";
 import tournamentRows from "./__fixtures__/tournaments.json";
-import { finalOf, isLive, matchLists, parseMatch, parseMatches, parseTournament, stageKey, stages, standings, statusOn, teamsOf, withWinner } from "./model";
+import { finalOf, isLive, matchLists, parseMatch, parseMatches, parseTournament, predictionTournaments, stageKey, stages, standings, statusOn, teamsOf, withWinner } from "./model";
 
 const WORLDS = "2026 Season World Championship/Main Event";
 const all = parseMatches(matchRows as never);
@@ -96,5 +96,27 @@ describe("live and upcoming", () => {
     expect(l.live.map((m) => m.id)).toEqual(["m"]);
     expect(l.upcoming.map((m) => m.id)).toEqual(["later"]);
     expect(l.results.map((m) => m.id)).toEqual(["done"]);
+  });
+});
+
+describe("predictionTournaments", () => {
+  const m = (id: string, tournament: string, date: string) =>
+    ({ id, tournament, stage: "", n: 0, date, hasTime: true, teams: ["A", "B"], score: [null, null], winner: 0, bestOf: 3, stream: null, replay: null }) as never;
+  const now = Date.parse("2026-12-08T12:00:00Z");
+
+  it("lists the tournaments of upcoming matches even when their dates say they are over", () => {
+    const o = {
+      // PandaScore with no end date: the tournament looks like a one-day event that ended long ago.
+      tournaments: [{ page: "111", start: "2026-11-01", end: "2026-11-01" }],
+      matches: [m("1", "111", "2026-12-09T15:00:00Z"), m("2", "222", "2026-12-08T18:00:00Z"), m("3", "111", "2026-12-10T15:00:00Z")],
+    };
+    expect(predictionTournaments(o, now)).toEqual(["222", "111"]);
+  });
+
+  it("keeps ongoing tournaments by date and caps the list", () => {
+    const o = { tournaments: [{ page: "9", start: "2026-12-01", end: "2026-12-20" }], matches: [] };
+    expect(predictionTournaments(o, now)).toEqual(["9"]);
+    const many = Array.from({ length: 12 }, (_, i) => m(String(i), `t${i}`, "2026-12-09T15:00:00Z"));
+    expect(predictionTournaments({ tournaments: [], matches: many }, now)).toHaveLength(8);
   });
 });

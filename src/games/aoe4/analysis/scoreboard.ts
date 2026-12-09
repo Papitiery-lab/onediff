@@ -6,6 +6,7 @@ import { itemKey } from "./game";
 import { impactPoints, mvp } from "./mvp";
 import { playerDefenses } from "./defense";
 import { villagerTimeline } from "./villagers";
+import { isVillagerKey } from "./unit-kinds";
 
 /**
  * The end-of-game table (as on aoe4world, made easier to read), the curves behind it
@@ -34,7 +35,7 @@ export type ScoreRow = {
   apm: number;
 };
 
-const isVillager = (key: string) => /^(mounted_)?villager$/.test(key);
+const isVillager = isVillagerKey;
 
 function villagersLost(p: SummaryPlayer): number {
   return p.buildOrder.filter((b) => b.type === "Unit" && isVillager(itemKey(b.icon))).reduce((n, b) => n + b.destroyed.length, 0);

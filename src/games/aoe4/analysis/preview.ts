@@ -27,7 +27,7 @@ export type GamePreview = { curves: ScoreCurves; rows: PreviewRow[]; /** Current
 export function peakVillagers(p: SummaryPlayer): number {
   const events: [number, number][] = [];
   for (const b of p.buildOrder) {
-    if (b.type !== "Unit" || !/^(mounted_)?villager$/.test(itemKey(b.icon))) continue;
+    if (b.type !== "Unit" || !/^(mounted_|gilded_)?villager$/.test(itemKey(b.icon))) continue;
     for (const t of b.finished) events.push([Math.max(0, t), 1]);
     for (const t of b.destroyed) events.push([t, -1]);
   }

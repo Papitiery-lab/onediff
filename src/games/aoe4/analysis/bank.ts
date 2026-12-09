@@ -50,7 +50,7 @@ export function ageUpAllowance(t: number, ages: AgeTimes): number {
 
 export type BankSample = { at: number; amount: number; phase: BankPhase; weight: number };
 
-const VILLAGER = /\/units\/(mounted_)?villager$|^(mounted_)?villager$/;
+const VILLAGER = /\/units\/(mounted_|gilded_)?villager$|^(mounted_|gilded_)?villager$/;
 const isVillager = (icon: string) => VILLAGER.test(icon) || VILLAGER.test(icon.split("/").pop() ?? "");
 /** Units that take no population slot or are not army. */
 const NOT_POP = /\/(scout|fishing_boat|trade_ship|trader|transport|imperial_official|monk|prelate|imam|shaman|scholar)[^/]*$/;

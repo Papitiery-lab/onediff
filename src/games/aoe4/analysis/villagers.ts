@@ -1,5 +1,6 @@
 import type { SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { itemKey } from "./game";
+import { isVillagerKey } from "./unit-kinds";
 
 /**
  * Villager production over time, for the villager strip of the game analysis.
@@ -134,7 +135,7 @@ function civMarks(p: SummaryPlayer) {
 export function villagerSlots(p: SummaryPlayer): { at: number; weight: number }[] {
   const marks = civMarks(p);
   return p.buildOrder
-    .filter((b) => b.type === "Unit" && /^(mounted_|gilded_)?villager$/.test(itemKey(b.icon)))
+    .filter((b) => b.type === "Unit" && isVillagerKey(itemKey(b.icon)))
     .flatMap((b) => b.finished.filter((t) => t > 0).map((at) => ({ at, weight: villagerTrainSeconds(p, itemKey(b.icon), at, marks) / VILLAGER_SECONDS })))
     .sort((a, b) => a.at - b.at);
 }

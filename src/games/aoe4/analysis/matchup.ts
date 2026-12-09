@@ -5,6 +5,7 @@ import { computeFacts, type GameFacts } from "./aoe4";
 import { itemKey } from "./game";
 import { aliveAt, isMilitary, militaryLives, type Life } from "./army";
 import { detectOpening, OPENING_STYLE, type Opening } from "./insights";
+import { isVillagerKey } from "./unit-kinds";
 
 /**
  * Your strategy against theirs, from the viewer's side.
@@ -21,7 +22,7 @@ export const STEP = 20;
 /** Two deaths more than this apart belong to two different fights. */
 export const FIGHT_GAP = 45;
 
-const isVillager = (key: string) => /^(mounted_)?villager$/.test(key);
+const isVillager = isVillagerKey;
 const ol = (o: { label: string }) => digestLabel(o.label, analysisLang());
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n > 1 ? many : one}`;

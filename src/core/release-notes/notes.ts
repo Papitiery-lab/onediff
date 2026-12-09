@@ -19,6 +19,38 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-09",
+    title: b("AoE IV : une analyse calibrée sur 1 832 vraies parties", "AoE IV: an analysis tuned on 1,832 real games"),
+    summary: b(
+      "On a passé 1 832 parties classées du patch 17.1, de Bronze à Conquérant et du 1v1 au 4v4, dans l'analyse de 1DIFF : les conseils visent mieux et tu vois ce que font ceux qui gagnent à ton rang.",
+      "We ran 1,832 ranked games of patch 17.1, from Bronze to Conqueror and 1v1 to 4v4, through the 1DIFF analysis: the advice hits closer and you see what winners do at your rank.",
+    ),
+    groups: [
+      {
+        title: b("AoE IV : analyse de partie", "AoE IV: game analysis"),
+        items: [
+          b("Nouveau dans « Progresser » : tes chiffres face aux gagnants de ton rang et du rang au-dessus (villageois à 15:00, revenu à 10:00, réserve, villageois perdus, actions par minute), dans ton mode de jeu.", "New in \"Improve\": your numbers against the winners of your rank and the rank above (villagers by 15:00, income at 10:00, bank, villagers lost, actions per minute), in your game mode."),
+          b("Le Top 3 compare désormais aussi à l'équipe d'en face : réserve et centres-villes ne ressortent que si tu fais moins bien qu'elle, et tes choix d'unités ou tes combats seulement si tu as perdu tes échanges. Résultat : 2 fois moins de reproches dans les parties gagnées.", "The Top 3 now also compares you to the other side: bank and Town Centers only come up when you do worse than them, and unit choices or fights only when you lost your trades. Result: half as many remarks on games you won."),
+          b("Ordre du Dragon : les villageois dorés comptent enfin comme des villageois (ils étaient pris pour de l'armée).", "Order of the Dragon: gilded villagers finally count as villagers (they were taken for army)."),
+          b("En 2v2, 3v3 et 4v4, le Top 3 tient compte de tes coéquipiers : le rôle de chacun (pression, économie, défense), un conseil quand ton allié se fait raider alors que tu as la plus grosse armée, et un mot quand l'équipe adverse te prend pour cible.", "In 2v2, 3v3 and 4v4, the Top 3 takes your teammates into account: everyone's role (pressure, economy, defense), a tip when your ally gets raided while you hold the biggest army, and a note when the other team targets you."),
+          b("Des conseils réécrits : plus courts, le chiffre d'abord, une action concrète, et plusieurs tournures pour ne pas relire la même phrase à chaque partie.", "Rewritten tips: shorter, the number first, one concrete action, and several wordings so you don't read the same sentence every game."),
+        ],
+      },
+      {
+        title: b("League of Legends", "League of Legends"),
+        items: [
+          b("Les matchs LoL que tu peux pronostiquer depuis le menu e-sport apparaissent aussi dans la page Pronostics, même quand les dates officielles du tournoi sont imprécises.", "LoL matches you can vote on from the e-sport menu now also show in the Predictions page, even when the tournament's official dates are fuzzy."),
+        ],
+      },
+      {
+        title: b("WoW : icônes de spé toujours visibles", "WoW: spec icons always visible"),
+        items: [
+          b("Les icônes de spécialisation s'affichent partout (compos, tier list, classements) : plus de cases vides sur téléphone, et si une icône manque, ses initiales s'affichent avec le nom au toucher.", "Specialization icons now show everywhere (compositions, tier list, rankings): no more empty squares on a phone, and if an icon is missing its initials show up with the name on touch."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-08",
     title: b("Toutes tes chaînes YouTube, classées par type", "All your YouTube channels, sorted by type"),
     summary: b(

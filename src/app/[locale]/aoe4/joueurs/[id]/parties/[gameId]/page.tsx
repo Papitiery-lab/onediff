@@ -22,6 +22,8 @@ import {
   rankGroup,
   referenceRow,
   timingReading,
+  type AgeupKind,
+  type RankGroup,
   type TimingReading,
 } from "@/games/aoe4/analysis/age-benchmark";
 import { compareToPro, pickProGame } from "@/games/aoe4/analysis/pro-reference";
@@ -69,6 +71,9 @@ import { KeyFigures } from "@/games/aoe4/components/game-synthesis";
 import { keyFigures } from "@/games/aoe4/analysis/synthesis";
 import { mvp } from "@/games/aoe4/analysis/mvp";
 import { topPriorities } from "@/games/aoe4/analysis/priorities";
+import { ROLE_LABEL } from "@/games/aoe4/analysis/team";
+import { myMarks, rankRows } from "@/games/aoe4/analysis/rank-marks";
+import { RankMarksView } from "@/games/aoe4/components/rank-marks-view";
 import { TopPriorities } from "@/games/aoe4/components/top-priorities";
 import { proInsightsFor } from "@/games/aoe4/analysis/pro-insights";
 import { planCheck } from "@/games/aoe4/analysis/plan-check";
@@ -213,6 +218,8 @@ async function Analysis({
   const myTeam = Number(player.team);
   const opponentCivs = summary.players.filter((p) => Number(p.team) !== myTeam).map((p) => p.civilization);
   const bench = await benchP;
+  // The viewer's mode and rank, for the winners' marks: from the rank benchmark, else from the game itself.
+  const level = bench?.rank ? { kind: bench.kind, rank: bench.rank } : await gameLevel(routeId, gameId, summary, player);
   const pbgids = await pbgidsP;
   setAnalysisLang(analysisLocale);
   const face = report.teams.flat().map((r) => ({
@@ -344,7 +351,7 @@ async function Analysis({
 
       {(() => {
         setAnalysisLang(analysisLocale);
-        const { top, strengths } = topPriorities({
+        const { top, strengths, team } = topPriorities({
           summary,
           me: player,
           facts,
@@ -355,9 +362,12 @@ async function Analysis({
           phases,
           cost: units ? unitCosts(units) : undefined,
         });
+        // Worded here, in the same synchronous stretch as setAnalysisLang.
+        const teamChips = team?.members.slice().sort((a, b) => Number(b.me) - Number(a.me)).map((m) => ({ name: m.name, role: ROLE_LABEL(m.role), me: m.me }));
         return (
           <TopPriorities
             top={top}
+            team={teamChips}
             strengths={strengths}
             href={href}
             lang={lang}
@@ -529,6 +539,11 @@ async function Analysis({
           </div>
           <ProInsights tips={proInsightsFor({ civ: player.civilization, opponents: opponentCivs, map: summary.mapName, focus: weakFocus }, lang, 4)} lang={lang} focused={weakFocus.length > 0} />
           {bench && <RankBenchmark data={bench} lang={lang} />}
+          {(() => {
+            // Against the winners of the viewer's rank and the rank above (08/12 audit).
+            const marks = level ? rankRows(level.kind, level.rank, myMarks(player, summary, economy?.players.find((p) => p.profileId === id)?.income10 ?? null, facts.averageBank)) : null;
+            return level && marks ? <RankMarksView kind={level.kind} bracket={marks.bracket} next={marks.next} rows={marks.rows} lang={lang} /> : null;
+          })()}
           <p className="text-sm text-muted-foreground">
             {lang === "en" ? "Compare your game to a build, then to how the best players of your civilization open: " : "Compare ta partie à un build, puis à la façon dont les meilleurs joueurs de ta civilisation ouvrent : "}
             <a href="#meilleurs" className="font-medium text-brand-text hover:underline">
@@ -592,6 +607,15 @@ async function teamPlanCheck(summary: GameSummary, viewer: number, phases: Phase
   const sheet = mapSheet(summary.mapName);
   const plan = teamPlan(model, ours, theirs, undefined, sheet ? { favours: sheet.favours, hinders: sheet.hinders } : undefined);
   return planCheck(summary, viewer, plan.players.map((p) => p.role), phases);
+}
+
+/** The mode and rank group of the viewer for this game (rating shown for the game, else MMR). */
+async function gameLevel(id: number, gameId: number, summary: GameSummary, player: SummaryPlayer): Promise<{ kind: AgeupKind; rank: RankGroup } | null> {
+  const kind = ageupKind(summary.leaderboard, summary.players.filter((p) => Number(p.team) === Number(player.team)).length);
+  const game = await getGame(id, gameId).catch(() => null);
+  const me = game?.teams.flat().map((t) => ("player" in t ? t.player : (t as unknown as GamePlayer))).find((p) => p.profile_id === Number(player.profileId));
+  const rank = rankGroup(me?.rating ?? me?.mmr);
+  return rank ? { kind, rank } : null;
 }
 
 /**
