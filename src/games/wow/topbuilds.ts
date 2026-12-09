@@ -9,7 +9,7 @@ const num = (v: unknown): number | null => (typeof v === "number" && Number.isFi
 const str = (v: unknown): string | null => (typeof v === "string" && v ? v : null);
 const obj = (v: unknown): Obj | null => (v && typeof v === "object" && !Array.isArray(v) ? (v as Obj) : null);
 
-export type BuildItem = { id: number; name: string; ilvl: number; enchant: number | null; gems: number[]; icon?: string | null; gemInfo?: Info[]; enchantInfo?: Info | null };
+export type BuildItem = { id: number; name: string; ilvl: number; enchant: number | null; gems: number[]; icon?: string | null; gemInfo?: Info[]; enchantInfo?: Info | null; set?: string | null; craft?: boolean; embellished?: boolean };
 export type Info = { id: number; name: string; icon: string | null };
 export type TalentPick = { id: number; x: number; y: number; sub: number; entry: number; entries: { name: string; icon: string | null }[] };
 export type TopBuild = {
@@ -28,6 +28,8 @@ export type TopBuild = {
   nodes?: TalentPick[];
   /** Equipment by slot key ("head", "finger1", "trinket2"…). */
   items: Record<string, BuildItem>;
+  /** PvP talents of the active loadout (Blizzard only). */
+  pvp?: Info[];
 };
 
 /** Raider.io's slot keys, in display order. Rings and trinkets are counted together (see SLOT_GROUP). */
@@ -91,7 +93,9 @@ export type BuildStats = {
   codes: Share<{ code: string }>[];
   talents: Share<{ name: string }>[];
   /** Per slot group: the most worn items. */
-  items: { slot: string; items: Share<{ id: number; name: string; ilvl: number; icon: string | null }>[] }[];
+  items: { slot: string; items: Share<{ id: number; name: string; ilvl: number; icon: string | null; set?: string | null; craft?: boolean; embellished?: boolean }>[] }[];
+  /** The most picked PvP talents (Blizzard sources only). */
+  pvp?: Share<{ id: number; name: string; icon: string | null }>[];
   /** The most played races. */
   races: Share<{ name: string }>[];
   /** Every talent node picked by at least one player, with how many took each choice. */
@@ -109,7 +113,8 @@ export function buildStats(players: TopBuild[], limits = { codes: 3, talents: 30
   const n = players.length;
   const codes = new Map<string, { code: string; count: number }>();
   const talents = new Map<string, { name: string; count: number }>();
-  const items = new Map<string, Map<string, { id: number; name: string; ilvl: number; icon: string | null; count: number }>>();
+  const items = new Map<string, Map<string, { id: number; name: string; ilvl: number; icon: string | null; set?: string | null; craft?: boolean; embellished?: boolean; count: number }>>();
+  const pvp = new Map<string, { id: number; name: string; icon: string | null; count: number }>();
   const enchants = new Map<string, Map<string, { id: number; name: string | null; icon: string | null; count: number }>>();
   const gems = new Map<string, { id: number; name: string | null; icon: string | null; count: number }>();
   const races = new Map<string, { name: string; count: number }>();
@@ -121,6 +126,7 @@ export function buildStats(players: TopBuild[], limits = { codes: 3, talents: 30
       if (cur.entries[pk.entry]) cur.entries[pk.entry].count += 1;
       tree.set(pk.id, cur);
     }
+    for (const x of p.pvp ?? []) pvp.set(String(x.id), { id: x.id, name: x.name, icon: x.icon, count: (pvp.get(String(x.id))?.count ?? 0) + 1 });
     if (p.race) races.set(p.race, { name: p.race, count: (races.get(p.race)?.count ?? 0) + 1 });
     if (p.code) codes.set(p.code, { code: p.code, count: (codes.get(p.code)?.count ?? 0) + 1 });
     for (const t of new Set(p.talents)) talents.set(t, { name: t, count: (talents.get(t)?.count ?? 0) + 1 });
@@ -132,7 +138,7 @@ export function buildStats(players: TopBuild[], limits = { codes: 3, talents: 30
       if (!seenItem.has(`${g}:${it.id}`)) {
         seenItem.add(`${g}:${it.id}`);
         const m = items.get(g) ?? new Map();
-        const cur = m.get(String(it.id)) ?? { id: it.id, name: it.name, ilvl: 0, icon: it.icon ?? null, count: 0 };
+        const cur = m.get(String(it.id)) ?? { id: it.id, name: it.name, ilvl: 0, icon: it.icon ?? null, set: it.set ?? null, craft: !!it.craft, embellished: !!it.embellished, count: 0 };
         cur.count += 1;
         cur.ilvl = Math.max(cur.ilvl, it.ilvl);
         m.set(String(it.id), cur);
@@ -166,6 +172,7 @@ export function buildStats(players: TopBuild[], limits = { codes: 3, talents: 30
     enchants: [...enchants.entries()].sort((a, b) => order(a[0]) - order(b[0])).map(([slot, m]) => ({ slot, best: rank(m, n, 2) })),
     gems: rank(gems, n, limits.gems),
     races: rank(races, n, 5),
+    ...(pvp.size ? { pvp: rank(pvp, n, 12) } : {}),
     tree: [...tree.values()].map((t) => ({ ...t, share: n ? t.count / n : 0, entries: t.entries.map((e) => ({ ...e, share: n ? e.count / n : 0 })) })),
   };
 }

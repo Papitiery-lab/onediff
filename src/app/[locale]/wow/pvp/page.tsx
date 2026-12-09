@@ -45,6 +45,9 @@ async function Board({ searchParams }: { searchParams: Promise<Record<string, st
           ))}
         </ol>
       )}
+      <Link href={`/wow/pvp/builds?mode=${bracket}`} className="mr-4 inline-flex min-h-11 items-center text-sm font-medium text-brand-text hover:underline">
+        {t("wowPvpBuildsLink")}
+      </Link>
       <Link href={`/wow/pvp/tier-list?mode=${bracket}`} className="inline-flex min-h-11 items-center text-sm font-medium text-brand-text hover:underline">
         {t("pvpTierLink")}
       </Link>

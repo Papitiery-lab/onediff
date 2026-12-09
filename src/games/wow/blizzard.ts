@@ -4,7 +4,7 @@ import { cacheLife } from "next/cache";
 // (BLIZZARD_CLIENT_ID / BLIZZARD_CLIENT_SECRET). WoW Forever has no namespace yet (checked 07/12): nothing to read there.
 export const hasBlizzardKey = () => Boolean(process.env.BLIZZARD_CLIENT_ID && process.env.BLIZZARD_CLIENT_SECRET);
 
-async function token(): Promise<string | null> {
+export async function token(): Promise<string | null> {
   "use cache: remote";
   const id = process.env.BLIZZARD_CLIENT_ID;
   const secret = process.env.BLIZZARD_CLIENT_SECRET;
@@ -184,6 +184,10 @@ export type ItemInfo = {
   icon: string | null;
   stats: string[];
   effects: string[];
+  /** The set this item belongs to, with its pieces and bonuses. */
+  set: { id: number; name: string; pieces: { id: number; name: string }[]; bonuses: string[] } | null;
+  /** True for crafted gear (the crafter picks its stats). */
+  crafted: boolean;
 };
 
 /** Quality colours of the game (rare blue, epic purple…), readable on both themes. */
@@ -208,11 +212,20 @@ export async function getItem(id: number, locale = "fr_FR"): Promise<ItemInfo | 
         inventory_type?: Named;
         item_subclass?: Named;
         item_class?: Named;
-        preview_item?: { binding?: Named; stats?: { display?: { display_string?: string } }[]; spells?: Spell[]; armor?: { display?: { display_string?: string } } };
+        preview_item?: {
+          binding?: Named;
+          stats?: { display?: { display_string?: string } }[];
+          spells?: Spell[];
+          armor?: { display?: { display_string?: string } };
+          modified_crafting_stat?: unknown[];
+          set?: { item_set?: { id?: number; name?: string }; items?: { item?: { id?: number; name?: string } }[]; effects?: { display_string?: string; required_count?: number }[] };
+        };
       }>(`item/${id}`, locale),
       staticGet<{ assets?: { key?: string; value?: string }[] }>(`media/item/${id}`, locale),
     ]);
     if (!it?.name) throw new Error(`Blizzard item ${id} unreadable`);
+    const setId = it.preview_item?.set?.item_set?.id;
+    const setFull = setId ? await staticGet<{ effects?: { display_string?: string; required_count?: number }[] }>(`item-set/${setId}`, locale).catch(() => null) : null;
     cacheLife("days");
     const p = it.preview_item;
     return {
@@ -227,6 +240,8 @@ export async function getItem(id: number, locale = "fr_FR"): Promise<ItemInfo | 
       icon: media?.assets?.find((a) => a.key === "icon")?.value ?? null,
       stats: [p?.armor?.display?.display_string, ...(p?.stats ?? []).map((s) => s.display?.display_string)].filter((x): x is string => !!x),
       effects: (p?.spells ?? []).map((s) => s.description).filter((x): x is string => !!x),
+      set: p?.set?.item_set?.id && p.set.item_set.name ? { id: p.set.item_set.id, name: p.set.item_set.name, pieces: (p.set.items ?? []).flatMap((x) => (x.item?.id && x.item.name ? [{ id: x.item.id, name: x.item.name }] : [])), bonuses: (setFull?.effects ?? []).flatMap((x) => (x.display_string ? [x.required_count ? `(${x.required_count}) ${x.display_string}` : x.display_string] : [])) } : null,
+      crafted: Array.isArray(p?.modified_crafting_stat) && p.modified_crafting_stat.length > 0,
     };
   } catch (e) {
     console.error(e);
@@ -696,4 +711,22 @@ export async function getItemNames(ids: number[], locale = "fr_FR"): Promise<Rec
     );
   cacheLife({ stale: 3600, revalidate: 259200, expire: 604800 });
   return out;
+}
+
+export type ItemOrigin = { kind: "dungeon" | "raid"; instanceId: number; instance: string; boss: string };
+
+/**
+ * Where an item of the current expansion drops: the boss and the dungeon or raid, read from the journal entries the loot pages already cache
+ * (one read per instance, nothing new is written for this). Null when the item is not in the current journal (PvP, crafted, older content).
+ */
+export async function getItemOrigin(id: number, locale = "fr_FR"): Promise<ItemOrigin | null> {
+  const exp = await getCurrentExpansion(locale);
+  if (!exp) return null;
+  const all = [...exp.dungeons.map((i) => ({ ...i, kind: "dungeon" as const })), ...exp.raids.map((i) => ({ ...i, kind: "raid" as const }))];
+  const loot = await Promise.all(all.map((i) => getInstanceLoot(i.id, locale)));
+  for (let k = 0; k < all.length; k++) {
+    const boss = loot[k]?.bosses.find((b) => b.items.some((x) => x.id === id));
+    if (boss) return { kind: all[k].kind, instanceId: all[k].id, instance: loot[k]!.name || all[k].name, boss: boss.name };
+  }
+  return null;
 }

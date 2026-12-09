@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
 import { toPlayers, type RankedPlayer } from "./builds";
+import { aggregateConsumables, toPlayerAuras, type Consumables, type PlayerAuras } from "./consumables";
 
 // Warcraft Logs API v2 (GraphQL, https://www.warcraftlogs.com/api/docs). Client credentials with the 1DIFF client
 // (WCL_CLIENT_ID / WCL_CLIENT_SECRET). Terms: credit Warcraft Logs with a visible link, no permanent copy of the data
@@ -113,6 +114,36 @@ export async function getCharacterLogs(region: string, realmSlug: string, name: 
       median: typeof z.medianPerformanceAverage === "number" ? Math.round(z.medianPerformanceAverage) : null,
       bosses: (z.rankings ?? []).flatMap((r) => (r.encounter?.name && typeof r.rankPercent === "number" ? [{ name: r.encounter.name, percent: Math.round(r.rankPercent), kills: r.totalKills ?? 0, spec: r.spec ?? "" }] : [])),
     };
+  } catch (e) {
+    console.error(e);
+    cacheLife("minutes");
+    return null;
+  }
+}
+
+/**
+ * Flask, food, rune and oil of the best players of a spec on one encounter (Warcraft Logs). ONE cache entry per encounter and spec (24 h):
+ * 1 rankings query, then 1 query per report for the 12 best players (name list plus combatant info of their fight). Null when unreachable.
+ */
+export async function getSpecConsumables(encounter: number, className: string, specName: string, metric: "dps" | "hps"): Promise<Consumables | null> {
+  "use cache: remote";
+  const safe = (s: string) => s.replace(/[^A-Za-z0-9_-]/g, "");
+  try {
+    const d = await gql<{ worldData: { encounter: { characterRankings: { rankings?: { name?: string; report?: { code?: string; fightID?: number } }[] } } } }>(
+      `{ worldData { encounter(id: ${Math.trunc(encounter)}) { characterRankings(className: "${safe(className)}", specName: "${safe(specName)}", metric: ${metric}) } } }`,
+    );
+    const refs = (d.worldData.encounter.characterRankings.rankings ?? []).flatMap((r) => (r.name && r.report?.code && typeof r.report.fightID === "number" ? [{ name: r.name, code: safe(r.report.code), fight: Math.trunc(r.report.fightID) }] : [])).slice(0, 12);
+    const players: PlayerAuras[] = [];
+    for (const ref of refs) {
+      const r = await gql<{ reportData: { report: unknown } }>(
+        `{ reportData { report(code: "${ref.code}") { masterData { actors(type: "Player") { id name } } events(dataType: CombatantInfo, fightIDs: [${ref.fight}], limit: 60) { data } } } }`,
+      ).catch(() => null);
+      const mine = toPlayerAuras(r?.reportData.report).find((p) => p.name === ref.name);
+      if (mine) players.push(mine);
+    }
+    if (players.length < 3) throw new Error("Warcraft Logs: too few readable fights");
+    cacheLife({ stale: 600, revalidate: 24 * 3600, expire: 48 * 3600 });
+    return aggregateConsumables(players);
   } catch (e) {
     console.error(e);
     cacheLife("minutes");

@@ -27,6 +27,14 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("WoW : builds JcJ, objets et consommables", "WoW: PvP builds, items and consumables"),
+        items: [
+          b("Nouvelle page « Builds PvP par spé » : pour Solo Shuffle, 2v2, 3v3, Blitz et champs de bataille cotés, l'arbre de talents, les talents JcJ, l'équipement, les enchantements et les gemmes des 30 meilleurs joueurs de ta spé, en pourcentages. Mis à jour une fois par jour.", "New \"PvP builds by spec\" page: for Solo Shuffle, 2v2, 3v3, Blitz and rated battlegrounds, the talent tree, PvP talents, gear, enchants and gems of the spec's 30 best players, in percentages. Updated once a day."),
+          b("Chaque objet porte ses étiquettes Set, Craft et Embelli, et sa fiche indique l'ensemble complet, le boss et le donjon ou raid où il tombe, et si c'est un objet fabriqué.", "Every item carries its Set, Crafted and Embellished tags, and its page shows the full set, the boss and dungeon or raid it drops in, and whether it is crafted."),
+          b("Builds des meilleurs (Warcraft Logs) : flacon, nourriture, rune et huile les plus utilisés par spé.", "Best players' builds (Warcraft Logs): the most used flask, food, rune and oil per spec."),
+        ],
+      },
+      {
         title: b("WoW : le build des meilleurs, spé par spé", "WoW: the best players' build, spec by spec"),
         items: [
           b("Nouvelle page « Top par spé » (Méta PvE) : pour chaque spécialisation, les talents à copier en un clic, l'équipement le plus porté par emplacement, les enchantements et les gemmes des meilleurs joueurs de la saison, avec le pourcentage d'usage.", "New \"Top by spec\" page (PvE Meta): for each specialization, talents to copy in one click, the most worn gear per slot, and the enchants and gems of the season's best players, with usage percentages."),

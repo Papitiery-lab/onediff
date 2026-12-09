@@ -7,8 +7,9 @@ import { num } from "@/i18n/format";
 import { getLocale } from "next-intl/server";
 import { popularGear, popularTalents, type RankedPlayer } from "@/games/wow/builds";
 import { LoadoutSection, realmSlug } from "@/games/wow/components/loadout-section";
+import { IconImg } from "@/games/wow/components/icon-img";
 import { blizzardLocale } from "@/games/wow/blizzard-locale";
-import { WCL, getClasses, getEncounterTop, getZones, hasWclKey, type WclClass, type WclZone } from "@/games/wow/wcl";
+import { WCL, getClasses, getEncounterTop, getSpecConsumables, getZones, hasWclKey, type WclClass, type WclZone } from "@/games/wow/wcl";
 
 export async function generateMetadata() {
   return { title: (await getTranslations("Wow"))("buildsTitle") };
@@ -22,6 +23,36 @@ const chip = (on: boolean) => `rounded-lg border px-3 py-1.5 text-sm ${on ? "bor
 
 async function Loadout({ who }: { who: { region: string; realmSlug: string; name: string }[] }) {
   return <LoadoutSection who={who.filter((w) => w.realmSlug)} locale={await blizzardLocale()} />;
+}
+
+async function ConsumablesBlock({ cls, spec, zone, metric }: { cls: WclClass; spec: WclClass["specs"][number]; zone: WclZone; metric: "dps" | "hps" }) {
+  const t = await getTranslations("Wow");
+  const c = await getSpecConsumables(zone.encounters[0].id, cls.slug, spec.slug, metric);
+  if (!c || c.kinds.length === 0) return null;
+  return (
+    <section className="space-y-2">
+      <h2 className="text-lg font-semibold">{t("consumablesTitle")}</h2>
+      <p className="text-xs text-muted-foreground">{t("consumablesNote", { n: c.players })}</p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {c.kinds.map((k) => (
+          <div key={k.kind} className={`${CARD} space-y-1.5 p-3`}>
+            <h3 className="text-sm font-semibold">{t(`consumable_${k.kind}` as "consumable_flask")}</h3>
+            <ul className="space-y-1 text-sm">
+              {k.items.map((x, i) => (
+                <li key={x.id} className="flex items-center justify-between gap-2">
+                  <a href={`https://www.wowhead.com/spell=${x.id}`} target="_blank" rel="noopener" className={`flex min-w-0 items-center gap-2 hover:underline ${i === 0 ? "font-semibold" : "text-muted-foreground"}`}>
+                    <IconImg src={x.icon ? `https://render.worldofwarcraft.com/us/icons/56/${x.icon}.jpg` : null} label={x.name} short="" size={24} />
+                    <span className="truncate">{x.name}</span>
+                  </a>
+                  <span className="score shrink-0">{Math.round(x.share * 100)} %</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
 }
 
 async function Results({ cls, spec, zone }: { cls: WclClass; spec: WclClass["specs"][number]; zone: WclZone }) {
@@ -77,6 +108,9 @@ async function Results({ cls, spec, zone }: { cls: WclClass; spec: WclClass["spe
           </ul>
         </section>
       )}
+      <Suspense fallback={null}>
+        <ConsumablesBlock cls={cls} spec={spec} zone={zone} metric={metric} />
+      </Suspense>
       <section className="space-y-2">
         <h2 className="text-lg font-semibold">{t("buildsBest")}</h2>
         <ol className={`${CARD} divide-y divide-border px-3 sm:px-4`}>
