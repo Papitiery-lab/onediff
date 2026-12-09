@@ -30,7 +30,7 @@ const FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=";
 const HEADERS = { "User-Agent": "Mozilla/5.0 (compatible; 1DIFF/1.0; +https://onediff.app)", "Accept-Language": "en" };
 
 // YouTube answers 429 when a page asks about a hundred channels at once: at most 4 requests in flight,
-// and one retry after a short pause when it still says "slow down" (429) or fails on its side (5xx).
+// and two retries with a pause when it says "slow down" (429) or fails on its side (5xx).
 const MAX_IN_FLIGHT = 4;
 let inFlight = 0;
 const waiting: (() => void)[] = [];
@@ -49,10 +49,14 @@ async function slot<T>(run: () => Promise<T>): Promise<T> {
 async function politeFetch(url: string, accept?: string): Promise<Response> {
   return slot(async () => {
     const go = () => fetch(url, { headers: accept ? { ...HEADERS, Accept: accept } : HEADERS });
-    const res = await go();
-    if (res.status !== 429 && res.status < 500) return res;
-    await new Promise((r) => setTimeout(r, 800));
-    return go();
+    // YouTube's feeds answer 503 now and then (seen from a plain browser too): three tries, a longer pause each time.
+    let res = await go();
+    for (const pause of [800, 2000]) {
+      if (res.status !== 429 && res.status < 500) break;
+      await new Promise((r) => setTimeout(r, pause));
+      res = await go();
+    }
+    return res;
   });
 }
 
@@ -67,7 +71,9 @@ async function handleId(handle: string): Promise<string> {
   if (res.status === 404) return "";
   if (!res.ok) throw new Error(`YouTube page ${res.status} for @${handle}`);
   const html = await res.text();
-  return /"(?:externalId|channelId)":"(UC[\w-]{22})"/.exec(html)?.[1] ?? /channel\/(UC[\w-]{22})/.exec(html)?.[1] ?? "";
+  // The channel's own id is "externalId" (or the canonical link). The first "channelId" on the page can belong to another channel
+  // (a featured or related one): reading it made good handles look like "wrong channel".
+  return /"externalId":"(UC[\w-]{22})"/.exec(html)?.[1] ?? /rel="canonical" href="https:\/\/www\.youtube\.com\/channel\/(UC[\w-]{22})"/.exec(html)?.[1] ?? "";
 }
 
 /** A channel's feed text: shared by the video lists and the "followed channels" page, so each channel is asked once per cache period. null = no such channel (404). Throws when YouTube is busy or down. */

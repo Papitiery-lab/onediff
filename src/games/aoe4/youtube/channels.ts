@@ -43,7 +43,7 @@ export const CHANNELS: Channel[] = [
   // 08/12: the rest of Martin's list. Handles are guesses, checked against the channel name at runtime.
   { handle: "EGCTV", name: "EGCTV", lang: "en", keep: "notOther", category: "competition" },
   { handle: "AgeofNoob", name: "Age of Noob", lang: "en", keep: "notOther" },
-  { handle: "FarmManOfficial", name: "Farm Man Official", lang: "en", keep: "notOther" },
+  { id: "UCK-Nza0xGWLcU3ryXrpk5_A", name: "Farm Man Official", lang: "en", keep: "notOther" },
   { handle: "MisterF", name: "MisterF", lang: "fr", keep: "notOther" },
   { handle: "Anotand", name: "Anotand", lang: "fr", keep: "notOther" },
   { handle: "Wam01", name: "Wam01", lang: "fr", keep: "notOther" },

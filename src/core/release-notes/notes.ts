@@ -27,6 +27,14 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Vidéos : tes chaînes YouTube retrouvées", "Videos: your YouTube channels found"),
+        items: [
+          b("Une quarantaine de chaînes de ta liste (StarCraft II, HotS, LoL, TFT, WoW, Pokémon) sont reliées à leur vraie chaîne YouTube.", "About forty channels from your list (StarCraft II, HotS, LoL, TFT, WoW, Pokémon) are now linked to their real YouTube channel."),
+          b("Les chaînes données par leur nom d'utilisateur sont lues correctement : plusieurs étaient écartées à tort comme « mauvaise chaîne ».", "Channels given by user name are now read correctly: several were wrongly left out as \"wrong channel\"."),
+          b("Quand YouTube répond « occupé », 1DIFF réessaie avec une courte pause avant de renoncer.", "When YouTube answers \"busy\", 1DIFF retries after a short pause before giving up."),
+        ],
+      },
+      {
         title: b("WoW : le build des meilleurs, spé par spé", "WoW: the best players' build, spec by spec"),
         items: [
           b("Nouvelle page « Top par spé » (Méta PvE) : pour chaque spécialisation, les talents à copier en un clic, l'équipement le plus porté par emplacement, les enchantements et les gemmes des meilleurs joueurs de la saison, avec le pourcentage d'usage.", "New \"Top by spec\" page (PvE Meta): for each specialization, talents to copy in one click, the most worn gear per slot, and the enchants and gems of the season's best players, with usage percentages."),
