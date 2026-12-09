@@ -1221,6 +1221,7 @@
     "tabProgress": "Progression",
     "lastGame": "Dernière partie : {date}",
     "bestSeasonNote": "Meilleur rang de toutes tes saisons",
+    "seasonEnd": "Fin de saison : {rank} ({rating} points)",
     "peakRank": "Rang le plus haut atteint",
     "allGames": "Toutes les parties →",
     "recentGames": "Dernières parties",

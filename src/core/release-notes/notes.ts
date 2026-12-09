@@ -29,7 +29,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("AoE IV : rang de chaque saison au survol", "AoE IV: each season's rank on hover"),
         items: [
-          b("Sur un profil, survole (ou touche, sur mobile) une saison passée : rang, points, classement mondial, parties et date de la dernière partie. Ta meilleure saison est signalée, même quand tu es non classé cette saison.", "On a profile, hover (or tap, on mobile) a past season: rank, points, world rank, games and date of the last game. Your best season is flagged, even when you are unranked this season."),
+          b("Sur un profil, survole (ou touche, sur mobile) une saison passée : rang le plus haut atteint dans la saison, classement mondial, parties et date de la dernière partie. Ta meilleure saison est signalée, même quand tu es non classé cette saison.", "On a profile, hover (or tap, on mobile) a past season: highest rank reached that season, world rank, games and date of the last game. Your best season is flagged, even when you are unranked this season."),
         ],
       },
       {

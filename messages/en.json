@@ -1221,6 +1221,7 @@
     "tabProgress": "Progress",
     "lastGame": "Last game: {date}",
     "bestSeasonNote": "Your best rank across all seasons",
+    "seasonEnd": "End of season: {rank} ({rating} points)",
     "peakRank": "Highest rank reached",
     "allGames": "All games →",
     "recentGames": "Latest games",
