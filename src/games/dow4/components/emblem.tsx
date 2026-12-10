@@ -1,7 +1,8 @@
 import type { FactionId } from "@/games/dow4/data";
 
 /**
- * The emblem of each faction, redrawn as a plain one-colour shape in the 1DIFF style (not the official artwork).
+ * An original emblem for each faction (bastion shield, crude jaw with tusks, obelisk, cog), drawn by 1DIFF to evoke its spirit.
+ * They are not the official symbols of the game or of its licence holder.
  * The colour comes from `currentColor`.
  */
 export function Emblem({ faction, className }: { faction: FactionId; className?: string }) {
@@ -9,31 +10,19 @@ export function Emblem({ faction, className }: { faction: FactionId; className?:
   switch (faction) {
     case "sm":
       return (
-        <svg {...common} fill="currentColor" fillRule="evenodd">
-          <path d="M32 5C20 5 14 13 14 25l-3 11 7 16 8 5h12l8-5 7-16-3-11C50 13 44 5 32 5zM18 26l12 4 2-1 2 1 12-4-2 8H36l-4-1-4 1H20zM24 41h5v4h-5zm11 0h5v4h-5zM24 47h5v3h-5zm11 0h5v3h-5z" />
-        </svg>
+        <svg {...common} fill="currentColor" fillRule="evenodd"><path d="M32 4l22 9v21c0 12-9 22-22 26C19 56 10 46 10 34V13zM32 14L19 20v13c0 8 5 14 13 18 8-4 13-10 13-18V20zM32 24l5 6-5 10-5-10z" /></svg>
       );
     case "ork":
       return (
-        <svg {...common} fill="currentColor" fillRule="evenodd">
-          <path d="M12 8l38-3 5 24-6 8 1 22-12-3-10 2-11 1 1-22-7-8zM17 19l12 5-2 6-11-3zM47 19l-12 5 2 6 11-3zM32 31l4 8h-8zM17 43l6-4 3 6 4-6 4 6 3-6 6 4v3l-5 3-3-5-5 5-5-5-3 5-5-3z" />
-        </svg>
+        <svg {...common} fill="currentColor" fillRule="evenodd"><path d="M8 30l10-8 6 8 8-6 8 6 6-8 10 8-4 16-10 8H22L12 46zM14 29L8 8l16 14zM50 29l6-21-16 14zM20 44l4-6 4 6 4-6 4 6 4-6 4 6v3H20z" /></svg>
       );
     case "nec":
       return (
-        <svg {...common} fill="none" stroke="currentColor" strokeWidth={3} strokeLinejoin="round">
-          <path d="M24 3h16l11 15-8 42H21L13 18z" />
-          <circle cx="32" cy="29" r="6" />
-          <path d="M32 35v20M20 29h6M38 29h6M26 14a6 6 0 0 0 12 0M32 8v8M23 20l4 4M41 20l-4 4M24 40l5-6M40 40l-5-6" />
-        </svg>
+        <svg {...common} fill="none" stroke="currentColor" strokeWidth={3} strokeLinejoin="round"><path d="M23 59l4-53h10l4 53z" /><path d="M32 14v22M26 44h12M27 50h10M18 59h28" /><path d="M32 22a3 3 0 1 0 .01 0z" /></svg>
       );
     default:
       return (
-        <svg {...common} fill="currentColor" fillRule="evenodd">
-          <circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" strokeWidth={6} strokeDasharray="7 7.07" />
-          <circle cx="32" cy="32" r="21" fill="none" stroke="currentColor" strokeWidth={3} />
-          <path d="M32 13c-9 0-13 7-12 15 0 4 2 6 3 8v7h18v-7c1-2 3-4 3-8 1-8-3-15-12-15zM24 26a4 4 0 1 0 .01 0zM40 26a4 4 0 1 0 .01 0zM30 34h4l-2 5z" />
-        </svg>
+        <svg {...common} fill="currentColor" fillRule="evenodd"><path d="M28 2h8v11h-8z" transform="rotate(0 32 32)"/><path d="M28 2h8v11h-8z" transform="rotate(60 32 32)"/><path d="M28 2h8v11h-8z" transform="rotate(120 32 32)"/><path d="M28 2h8v11h-8z" transform="rotate(180 32 32)"/><path d="M28 2h8v11h-8z" transform="rotate(240 32 32)"/><path d="M28 2h8v11h-8z" transform="rotate(300 32 32)"/><circle cx="32" cy="32" r="17" fill="none" stroke="currentColor" strokeWidth="4" /><circle cx="32" cy="32" r="7" /><path d="M32 18v6M32 40v6M18 32h6M40 32h6" stroke="currentColor" strokeWidth="2.5" /></svg>
       );
   }
 }
