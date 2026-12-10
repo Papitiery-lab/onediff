@@ -6,6 +6,9 @@ import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { CIV_GUIDE, civGuide } from "@/games/aoe4/data/civ-guide";
 import { getCatalog, getTechnologies, type CatalogItem } from "@/games/aoe4/data/encyclopedia";
 import { getChampions, getItems } from "@/games/lol/data/ddragon";
+import { getDb } from "@/core/db";
+import { searchKnown } from "@/games/lol/players/store";
+import { parseRiotId as parseLolId, PLATFORMS as LOL_PLATFORMS, riotIdSlug } from "@/games/lol/riot/regions";
 import { foldText, fuzzyRank } from "@/lib/fuzzy";
 import { HEROES, fold, heroPortrait } from "@/games/hots/model";
 import { getTft } from "@/games/tft/data/ddragon";
@@ -18,7 +21,7 @@ import { ITEMS, itemName, MOVES, moveName, SPECIES, speciesName, typeName } from
 /** `value` is what a form receives when the pick fills the field (a profile id for players). */
 export type Suggestion = { label: string; href: string; detail?: string; icon?: string; group?: string; value?: string; game?: string };
 
-export const SOURCES = ["aoe4", "encyclopedie", "unites", "batiments", "technologies", "joueurs-aoe4", "champions", "objets", "joueurs-sc2", "pokemon", "tft", "hots", "wow", "tout"] as const;
+export const SOURCES = ["aoe4", "encyclopedie", "unites", "batiments", "technologies", "joueurs-aoe4", "champions", "objets", "joueurs-sc2", "joueurs-lol", "lol", "pokemon", "tft", "hots", "wow", "tout"] as const;
 export type Source = (typeof SOURCES)[number];
 const isSource = (s: string | null): s is Source => SOURCES.includes(s as Source);
 
@@ -65,6 +68,7 @@ async function suggestAll(q: string, lang: Lang): Promise<Suggestion[]> {
   const lists = await Promise.all([
     safe(suggest("encyclopedie", q, lang)),
     safe(suggest("champions", q, lang)),
+    players ? safe(lolPlayers(q)) : Promise.resolve([]),
     safe(suggest("tft", q, lang)),
     safe(suggest("hots", q, lang)),
     safe(suggest("pokemon", q, lang)),
@@ -72,7 +76,7 @@ async function suggestAll(q: string, lang: Lang): Promise<Suggestion[]> {
     players ? safe(suggest("joueurs-sc2", q, lang)) : Promise.resolve([]),
     players ? safe(suggest("wow", q, lang)) : Promise.resolve([]),
   ]);
-  const players_ = new Set([5, 6, 7]);
+  const players_ = new Set([2, 6, 7, 8]);
   const tagged = lists.map((list, i) =>
     list.slice(0, players_.has(i) ? 3 : 3).map((h) => ({ ...h, game: gameOf(h.href), group: players_.has(i) ? "Joueur" : h.group })),
   );
@@ -82,8 +86,33 @@ async function suggestAll(q: string, lang: Lang): Promise<Suggestion[]> {
   return out;
 }
 
+/**
+ * Riot has no search by name: a full "Name#TAG" opens the profile (EUW unless a server is picked on the page), and the
+ * players that 1DIFF players looked up before are suggested while typing, each with its tag.
+ */
+async function lolPlayers(q: string): Promise<Suggestion[]> {
+  const out: Suggestion[] = [];
+  const typed = q.includes("#") ? parseLolId(q) : null;
+  if (typed) out.push({ label: `${typed.gameName}#${typed.tagLine}`, href: `/lol/joueurs/euw1/${riotIdSlug(typed.gameName, typed.tagLine)}`, detail: "EUW", group: "Joueur" });
+  const db = await getDb().catch(() => null);
+  if (db) {
+    const known = await searchKnown(db, q).catch(() => []);
+    for (const k of known) {
+      const href = `/lol/joueurs/${k.platform}/${riotIdSlug(k.gameName, k.tagLine)}`;
+      if (!out.some((o) => o.href === href)) out.push({ label: `${k.gameName}#${k.tagLine}`, href, detail: LOL_PLATFORMS[k.platform].label, group: "Joueur" });
+    }
+  }
+  return out;
+}
+
 async function suggest(source: Source, q: string, lang: Lang): Promise<Suggestion[]> {
   switch (source) {
+    case "joueurs-lol":
+      return lolPlayers(q);
+    case "lol": {
+      const [players, champs, items] = await Promise.all([lolPlayers(q), suggest("champions", q, lang), suggest("objets", q, lang)]);
+      return [...players.slice(0, 6), ...champs.slice(0, 5), ...items.slice(0, 3)];
+    }
     case "tout":
       return suggestAll(q, lang);
     case "aoe4": {

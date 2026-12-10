@@ -1,19 +1,24 @@
-import { Search } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Autocomplete } from "@/components/common/autocomplete";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { DEFAULT_PLATFORM, PLATFORMS, type Platform } from "@/games/lol/riot/regions";
 
+/**
+ * Riot ID search with suggestions: the player's own and favorite accounts first, then the players 1DIFF players looked
+ * up before (with their tags), and a full "Name#TAG" opens its profile. The server is picked next to the field.
+ */
 export function PlayerSearch({
   defaultId,
   defaultPlatform = DEFAULT_PLATFORM,
+  action = "/lol/joueurs",
 }: {
   defaultId?: string;
   defaultPlatform?: Platform;
+  action?: string;
 }) {
   const t = useTranslations("Lol");
   return (
-    <form action="/lol/joueurs" className="flex flex-wrap gap-2" role="search">
+    <form action={action} className="flex flex-wrap gap-2" role="search">
       <select
         name="serveur"
         aria-label={t("server")}
@@ -26,18 +31,16 @@ export function PlayerSearch({
           </option>
         ))}
       </select>
-      <div className="relative min-w-56 flex-1">
-        <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-        <Input
-          name="id"
-          defaultValue={defaultId}
-          placeholder="Riot ID"
-          aria-label="Riot ID"
-          className="h-10 pl-9"
-          required
-          minLength={5}
-        />
-      </div>
+      <Autocomplete
+        source="joueurs-lol"
+        name="id"
+        type="text"
+        defaultValue={defaultId}
+        label="Riot ID"
+        placeholder={t("riotIdPlaceholder")}
+        className="min-w-56 flex-1"
+        inputClassName="h-10 rounded-md border border-border bg-card px-3 text-base sm:text-sm"
+      />
       <Button type="submit" size="lg" className="h-10 rounded-lg bg-brand text-on-brand btn-press max-sm:w-full">
         {t("search")}
       </Button>

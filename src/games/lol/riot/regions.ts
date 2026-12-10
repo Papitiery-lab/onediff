@@ -31,3 +31,20 @@ export function parseRiotId(raw: string): { gameName: string; tagLine: string } 
 
 /** URL slug of a Riot ID: "Pseudo#EUW" → "Pseudo-EUW". */
 export const riotIdSlug = (gameName: string, tagLine: string) => encodeURIComponent(`${gameName}-${tagLine}`);
+
+/**
+ * The game modes of the profile filter, in the order shown (Martin, 10/12): all, solo/duo, flex, normal draft,
+ * normal blind, ARAM, Arena. `queue` is Riot's queue id (null = every game).
+ */
+export const MODES = [
+  { id: "all", queue: null },
+  { id: "solo", queue: 420 },
+  { id: "flex", queue: 440 },
+  { id: "draft", queue: 400 },
+  { id: "blind", queue: 430 },
+  { id: "aram", queue: 450 },
+  { id: "arena", queue: 1700 },
+] as const;
+export type ModeId = (typeof MODES)[number]["id"];
+export const isModeId = (v: unknown): v is ModeId => MODES.some((m) => m.id === v);
+export const modeQueue = (id: ModeId): number | null => MODES.find((m) => m.id === id)?.queue ?? null;

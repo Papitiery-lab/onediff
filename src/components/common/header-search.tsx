@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
  */
 type Mode = "aoe4" | "lol" | "sc2" | "pokemon" | "tft" | "hots";
 const ACTION: Record<Mode, string> = { aoe4: "/aoe4/recherche", lol: "/lol/champions", sc2: "/sc2/joueurs", pokemon: "/pokemon-champions/pokemon", tft: "/tft/champions", hots: "/hots/heros" };
-const SOURCE = { aoe4: "aoe4", lol: "champions", sc2: "joueurs-sc2", pokemon: "pokemon", tft: "tft", hots: "hots" } as const;
+const SOURCE = { aoe4: "aoe4", lol: "lol", sc2: "joueurs-sc2", pokemon: "pokemon", tft: "tft", hots: "hots" } as const;
 
 function Search_({ mode }: { mode: Mode }) {
   const t = useTranslations("HeaderSearch");
@@ -66,6 +66,7 @@ function Search_({ mode }: { mode: Mode }) {
             label={t(`${mode}Label`)}
             placeholder={t(`${mode}Placeholder`)}
             autoFocus
+            firstOnEnter={mode === "lol"}
             listClassName="static mt-2 max-h-[60vh] border-0 bg-transparent p-0 shadow-none"
             inputClassName="h-12 rounded-xl border border-border bg-card px-4 text-base"
           />

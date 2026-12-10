@@ -63,11 +63,12 @@ export async function getRanks(platform: Platform, puuid: string): Promise<RankE
   return (await riot<RankEntry[]>(platform, `/lol/league/v4/entries/by-puuid/${puuid}`)) ?? [];
 }
 
-export async function getMatchIds(platform: Platform, puuid: string, count = 10): Promise<string[]> {
+export async function getMatchIds(platform: Platform, puuid: string, count = 10, queue: number | null = null, start = 0): Promise<string[]> {
   "use cache";
   cacheLife("minutes");
   const region = PLATFORMS[platform].region;
-  return (await riot<string[]>(region, `/lol/match/v5/matches/by-puuid/${puuid}/ids?start=0&count=${count}`)) ?? [];
+  const q = queue ? `&queue=${queue}` : "";
+  return (await riot<string[]>(region, `/lol/match/v5/matches/by-puuid/${puuid}/ids?start=${start}&count=${count}${q}`)) ?? [];
 }
 
 /** A finished game never changes: it is kept as long as the cache allows. */
@@ -83,6 +84,11 @@ const KEEP = [
   "puuid", "riotIdGameName", "riotIdTagline", "championId", "championName", "champLevel", "teamId", "teamPosition", "win",
   "kills", "deaths", "assists", "totalMinionsKilled", "neutralMinionsKilled", "goldEarned", "totalDamageDealtToChampions",
   "visionScore", "item0", "item1", "item2", "item3", "item4", "item5", "item6", "summoner1Id", "summoner2Id", "perks",
+  // Added 10/12 for the full game analysis (a game cached before has none of them: every one is optional).
+  "totalDamageTaken", "damageSelfMitigated", "totalHealsOnTeammates", "timeCCingOthers", "damageDealtToObjectives",
+  "damageDealtToTurrets", "turretTakedowns", "dragonKills", "baronKills", "wardsPlaced", "wardsKilled", "visionWardsBoughtInGame",
+  "firstBloodKill", "largestMultiKill", "pentaKills", "quadraKills", "doubleKills", "tripleKills", "totalTimeSpentDead",
+  "placement", "subteamPlacement", "playerSubteamId",
 ] as const;
 
 /** Only what 1DIFF shows: a raw game is large (timelines of challenges, pings…). */
@@ -96,6 +102,7 @@ export function trimMatch(m: RawMatch): RawMatch {
       gameEndTimestamp,
       queueId,
       gameVersion,
+      teams: m.info.teams?.map((t) => ({ teamId: t.teamId, win: t.win, bans: t.bans, objectives: t.objectives })),
       participants: m.info.participants.map(
         (p) => Object.fromEntries(KEEP.map((k) => [k, p[k]])) as unknown as RawMatch["info"]["participants"][number],
       ),

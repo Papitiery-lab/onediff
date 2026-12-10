@@ -27,6 +27,16 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("League of Legends", "League of Legends"),
+        items: [
+          b("Recherche avec suggestions de Riot ID, tes comptes et favoris en tête (aussi dans la recherche générale).", "Search with Riot ID suggestions, your accounts and favourites first (also in the general search)."),
+          b("Profil : rangs avec leurs emblèmes, filtres solo/duo, flex, normale, aveugle, ARAM et Arena, parties pliables avec les stats clés.", "Profile: ranks with emblems, filters for solo/duo, flex, draft, blind, ARAM and Arena, collapsible games with key stats."),
+          b("Analyse complète de chaque partie : note 1DIFF, axes, conseils, comparaison des équipes, MVP et ACE.", "Full analysis of every game: 1DIFF score, axes, tips, team comparison, MVP and ACE."),
+          b("Statistiques cumulées de tous tes comptes LoL, et accueil avec tes 4 dernières parties.", "Combined stats of all your LoL accounts, and a home with your 4 latest games."),
+          b("Mon compte : AoE IV, LoL et TFT ont chacun leur bloc, cliquable vers le bon profil.", "My account: AoE IV, LoL and TFT each get their own block, linking to the right profile."),
+        ],
+      },
+      {
         title: b("Profil", "Profile"),
         items: [
           b("Un séparateur par jeu dans « Mes niveaux ».", "A divider per game in “My levels”."),
