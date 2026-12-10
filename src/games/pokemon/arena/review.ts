@@ -1,3 +1,5 @@
+import { coachBattle, type CoachSet, type CoachTip } from "./coach";
+
 /**
  * What went well and what to work on in a team battle, read from the whole battle log (the player is p1).
  * Only counts are kept: the sentences are written on the "Mes résultats" page, in the visitor's language.
@@ -30,6 +32,8 @@ export type Review = {
   mega: boolean;
   /** The team held a Mega Stone but never Mega Evolved. */
   megaMissed: boolean;
+  /** Concrete advice (attack into a resistance, switch to anticipate, the foe's plan), see coach.ts. */
+  tips?: CoachTip[];
 };
 
 const side = (ident = "") => (ident.startsWith("p1") ? "p1" : ident.startsWith("p2") ? "p2" : "");
@@ -40,7 +44,7 @@ const pct = (cond = "") => {
   return b ? (100 * a) / b : 0;
 };
 
-export function reviewBattle(lines: string[], opts: { brought: number; hadMegaStone: boolean }): Review {
+export function reviewBattle(lines: string[], opts: { brought: number; hadMegaStone: boolean; mySets?: CoachSet[] }): Review {
   const r: Review = { turns: 0, brought: opts.brought, ko: 0, lost: 0, firstKo: 0, firstLost: 0, se: 0, resisted: 0, immune: 0, missed: 0, seTaken: 0, dealt: 0, taken: 0, blocked: 0, speed: 0, statusDone: 0, statusTaken: 0, mega: false, megaMissed: false };
   const hp = new Map<string, number>();
   let mover = "";
@@ -108,6 +112,7 @@ export function reviewBattle(lines: string[], opts: { brought: number; hadMegaSt
   r.dealt = Math.round(r.dealt);
   r.taken = Math.round(r.taken);
   r.megaMissed = opts.hadMegaStone && !r.mega;
+  r.tips = coachBattle(lines, opts.mySets);
   return r;
 }
 
