@@ -99,15 +99,31 @@ async function PlayerSheet({ params }: { params: Promise<Params> }) {
   const page = decodeURIComponent((await params).name);
   const p = await aoe4Player(page);
   if (p === "missing") notFound();
-  if (!p)
+  if (!p) {
+    // Liquipedia is busy: still show what 1DIFF knows by itself (ranked games, civs in tournaments).
+    const name = page.replace(/_/g, " ");
     return (
-      <p className="text-muted-foreground">
-        {t("liquipediaIsnTAnsweringRight")}{" "}
-        <a className="underline underline-offset-2" href={`https://liquipedia.net/ageofempires/${page}`}>
-          {t("theirPageOnLiquipedia")}</a>
-        .
-      </p>
+      <article className="space-y-6">
+        <header className="space-y-2">
+          <Link href="/aoe4/esport" className="text-sm text-muted-foreground hover:text-foreground">
+            {t("esports")}</Link>
+          <h1 className="font-pixel text-3xl">{name}</h1>
+          <p className="text-sm text-muted-foreground">
+            {t("liquipediaIsnTAnsweringRight")}{" "}
+            <a className="underline underline-offset-2" href={`https://liquipedia.net/ageofempires/${page}`}>
+              {t("theirPageOnLiquipedia")}</a>
+            .
+          </p>
+        </header>
+        <Suspense fallback={null}>
+          <ProGames name={name} links={[]} />
+        </Suspense>
+        <Suspense fallback={null}>
+          <ProCivs name={name} />
+        </Suspense>
+      </article>
     );
+  }
   const facts = (
     [
       ["Nom", p.realName],
