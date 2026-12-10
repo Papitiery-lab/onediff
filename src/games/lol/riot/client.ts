@@ -8,7 +8,15 @@ import type { RawMatch } from "./match";
 // stays off until Riot grants a production key.
 // https://developer.riotgames.com/apis
 
-export const hasRiotKey = () => !!process.env.RIOT_API_KEY;
+/**
+ * The key as pasted in Vercel: a paste can carry spaces, quotes or the key several times on several lines
+ * (10/12: five copies broke every call with "invalid header value"). Only the first RGAPI token counts.
+ */
+export const riotKey = (): string | null => {
+  const raw = process.env.RIOT_API_KEY ?? "";
+  return raw.match(/RGAPI-[A-Za-z0-9-]+/)?.[0] ?? (raw.trim().split(/\s+/)[0]?.replace(/^["']|["']$/g, "") || null);
+};
+export const hasRiotKey = () => !!riotKey();
 
 export class RiotError extends Error {
   constructor(
@@ -20,7 +28,7 @@ export class RiotError extends Error {
 }
 
 async function riot<T>(host: string, path: string): Promise<T | null> {
-  const key = process.env.RIOT_API_KEY;
+  const key = riotKey();
   if (!key) throw new RiotError(0, "Pas de clé Riot");
   const res = await fetch(`https://${host}.api.riotgames.com${path}`, {
     cache: "no-store",

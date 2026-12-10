@@ -703,7 +703,7 @@
   },
   "Error": {
     "heading": "Something broke.",
-    "body": "Most of the time, aoe4world or aoe4guides took too long to answer. Try again in a moment.",
+    "body": "Most of the time, a data source (aoe4world, aoe4guides, Riot…) took too long to answer. Try again in a moment.",
     "retry": "Try again"
   },
   "Home": {
