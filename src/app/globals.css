@@ -35,6 +35,8 @@
   --color-game-pkm-text: var(--game-pkm-text);
   --color-game-hots: var(--game-hots);
   --color-game-hots-text: var(--game-hots-text);
+  --color-game-dow4: var(--game-dow4);
+  --color-game-dow4-text: var(--game-dow4-text);
   --color-game-tft: var(--game-tft);
   --color-game-tft-text: var(--game-tft-text);
   --color-game-wow: var(--game-wow);
@@ -132,6 +134,8 @@
   --game-pkm-text: #a8326b;
   --game-hots: #1f7f8a;
   --game-hots-text: #17707a;
+  --game-dow4: #b5461f;
+  --game-dow4-text: #a8441c;
   --game-tft: #7b52d6;
   --game-tft-text: #5b35b0;
   --game-wow: #2f63c9;
@@ -189,6 +193,7 @@
   --game-sc2-text: #9cc3e6;
   --game-pkm-text: #ff8cc4;
   --game-hots-text: #5fdbe8;
+  --game-dow4-text: #ff8a5c;
   --game-tft-text: #c4a8ff;
   --game-wow-text: #8fb3ff;
   --res-food: #ff6a55;
@@ -634,4 +639,32 @@ main h1.text-center:not(.no-bar)::after {
   --brand-text: #8fb6ff;
   --accent: #14233d;
   --accent-foreground: #d8e6ff;
+}
+
+/* Dawn of War IV: industrial panels with cut corners, a bar in the faction colour (--c) and a rivet. */
+.dow-panel {
+  --cut: 14px;
+  position: relative;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  background: linear-gradient(180deg, var(--muted), var(--card) 45%);
+  box-shadow: inset 0 0 0 1px var(--border), inset 0 3px 0 var(--c, var(--info));
+}
+.dow-panel::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--foreground) 55%, transparent), color-mix(in srgb, var(--foreground) 12%, transparent));
+  pointer-events: none;
+}
+.dow-hazard {
+  height: 6px;
+  background: repeating-linear-gradient(-45deg, var(--brand) 0 10px, transparent 10px 20px);
+  opacity: 0.85;
+}
+.dow-glow:hover {
+  filter: drop-shadow(0 0 22px var(--g, transparent));
 }

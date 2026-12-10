@@ -1075,7 +1075,10 @@
     "wowTalents": "Talents",
     "wowTalentsDesc": "Compare two profiles and simulate a tree",
     "wowPvpTier": "PvP tier list",
-    "wowPvpTierDesc": "The most played specs in arena"
+    "wowPvpTierDesc": "The most played specs in arena",
+    "dow4TierListDesc": "The strongest units of each faction",
+    "dow4EncyclopediaDesc": "Every unit, what it does and when to build it",
+    "dow4GuidesDesc": "Step-by-step builds and openers"
   },
   "Lol": {
     "hubSignIn": "Sign in to see your profile and games.",
@@ -1961,7 +1964,9 @@
     "pokemonLabel": "Search a Pokémon, a move or an item",
     "pokemonPlaceholder": "Pokémon, move, item…",
     "tftLabel": "Search a champion, trait, item or augment",
-    "tftPlaceholder": "Champion, trait, item…"
+    "tftPlaceholder": "Champion, trait, item…",
+    "dow4Label": "Search a Dawn of War IV unit",
+    "dow4Placeholder": "Unit…"
   },
   "Aoe4Builds": {
     "searchLabel": "Search a build or an author",
@@ -2347,6 +2352,26 @@
     "wow": {
       "title": "World of Warcraft: characters, Mythic+ and esports",
       "description": "Look up a WoW Retail character, track your Mythic+ score towards your goal, this week's affixes, tournaments and the best guides."
+    },
+    "dow4": {
+      "title": "Dawn of War IV: units, tier lists and builds per faction",
+      "description": "Space Marines, Orks, Necrons and Adeptus Mechanicus: Dawn of War IV units, creator tier lists, builds and videos, dated and sourced."
+    },
+    "dow4Encyclopedia": {
+      "title": "Dawn of War IV encyclopedia: every faction’s units",
+      "description": "Role, building, strengths and weaknesses of every unit of the four Dawn of War IV factions, with the source of each opinion."
+    },
+    "dow4TierLists": {
+      "title": "Dawn of War IV tier lists per faction",
+      "description": "Creator tier lists for the units of each Dawn of War IV faction, with their date and source."
+    },
+    "dow4Guides": {
+      "title": "Dawn of War IV builds: openers per faction",
+      "description": "Creator builds and openers for Space Marines, Orks, Necrons and Adeptus Mechanicus, step by step."
+    },
+    "dow4Videos": {
+      "title": "Dawn of War IV videos",
+      "description": "The latest Dawn of War IV videos: tier lists, builds, matchups and analysis, in French and English."
     }
   },
   "Aoe4Maps": {
@@ -3322,7 +3347,6 @@
     "simItemsTab_component": "Components",
     "simItemsTab_all": "All",
     "simItemsSuggestedHint": "Sorted by the champion's profile (spell damage, attack damage or tank): a hint, not a meta pick.",
-
     "simRemoveUnit": "Remove from the board",
     "simMoveHint": "Click a free hex to move it; drag it onto another unit to swap.",
     "simSelectHint": "Click a champion on the board to change its stars and items.",
@@ -3511,11 +3535,26 @@
       "news": "News"
     },
     "versionFilter": "Game version",
-    "version": { "all": "All", "retail": "Retail", "forever": "WoW Forever" },
+    "version": {
+      "all": "All",
+      "retail": "Retail",
+      "forever": "WoW Forever"
+    },
     "formatFilter": "Format",
-    "format": { "all": "All", "duo": "Champions Duo", "solo": "Champions Solo", "vgc": "VGC" },
+    "format": {
+      "all": "All",
+      "duo": "Champions Duo",
+      "solo": "Champions Solo",
+      "vgc": "VGC"
+    },
     "modeFilter": "Content",
-    "mode": { "all": "All", "pvp": "PvP", "pve": "PvE", "mplus": "Mythic+", "raid": "Raids" }
+    "mode": {
+      "all": "All",
+      "pvp": "PvP",
+      "pve": "PvE",
+      "mplus": "Mythic+",
+      "raid": "Raids"
+    }
   },
   "FollowedChannels": {
     "metaTitle": "Followed YouTube channels",
@@ -4628,5 +4667,39 @@
     "goldLeft": "Gold left: {n}",
     "round": "Out at round {n}",
     "eliminated": "Players eliminated: {n}"
+  },
+  "Dow4": {
+    "title": "Dawn of War IV",
+    "kick": "Beta page, data from the beta and patch 1.0.5",
+    "h1a": "Pick your faction.",
+    "h1b": "Master it.",
+    "sub": "Dawn of War IV units, builds, tier lists and videos, dated and sourced. Want to improve? We show you how.",
+    "explore": "Explore the encyclopedia",
+    "seeTiers": "See the tier lists",
+    "factionsTitle": "The 4 factions",
+    "factionsSmall": "A fifth arrives with Aftermath",
+    "seeFaction": "See the faction",
+    "stateTitle": "Where the game stands",
+    "s1k": "Current patch",
+    "s1v": "1.0.5 on Dec 4: Techno-Archaeologist, Marshal and Chronomancer tuned, Space Marine reserve costs lowered",
+    "s2k": "Next",
+    "s2v": "A first balance patch is expected",
+    "s3k": "Watched exploit",
+    "s3v": "Necron teleport onto the enemy HQ, a fix is expected",
+    "s4k": "Reliability",
+    "s4v": "Numbers mostly from the beta, recheck after every patch",
+    "topTitle": "Top of the tier lists",
+    "startTitle": "Where to start",
+    "encTitle": "Encyclopedia",
+    "encSmall": "Notes from creators’ tier lists and guides, with the source of each opinion",
+    "tierTitle": "Tier lists",
+    "tierWarn": "Beta or first-week rankings: updated after every patch.",
+    "guidesTitle": "Builds",
+    "guidesWarn": "Beta and first-week builds, adapt them to the map and the opponent.",
+    "factionLabel": "Faction",
+    "sourceLabel": "Source:",
+    "buildingLabel": "Building:",
+    "videosTitle": "Videos",
+    "footer": "Community data, sources cited. Not affiliated with the game’s publishers. Emblems are redrawn by 1DIFF."
   }
 }

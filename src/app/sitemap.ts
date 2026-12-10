@@ -92,6 +92,11 @@ export const SITEMAP_PATHS = [
   "/hots/cartes",
   "/hots/esport",
   "/hots/videos",
+  "/dow4",
+  "/dow4/encyclopedie",
+  "/dow4/tier-lists",
+  "/dow4/guides",
+  "/dow4/videos",
   "/chaines-youtube",
 ];
 

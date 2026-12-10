@@ -1075,7 +1075,10 @@
     "wowTalents": "Talents",
     "wowTalentsDesc": "Comparer deux profils et simuler un arbre",
     "wowPvpTier": "Tier list PvP",
-    "wowPvpTierDesc": "Les spés les plus jouées en arène"
+    "wowPvpTierDesc": "Les spés les plus jouées en arène",
+    "dow4TierListDesc": "Les unités les plus fortes de chaque faction",
+    "dow4EncyclopediaDesc": "Chaque unité, ce qu’elle fait et quand la sortir",
+    "dow4GuidesDesc": "Builds et ouvertures pas à pas"
   },
   "Lol": {
     "hubSignIn": "Connecte-toi pour retrouver ton profil et tes parties.",
@@ -1961,7 +1964,9 @@
     "pokemonLabel": "Chercher un Pokémon, une attaque ou un objet",
     "pokemonPlaceholder": "Pokémon, attaque, objet…",
     "tftLabel": "Chercher un champion, un trait, un objet ou un augment",
-    "tftPlaceholder": "Champion, trait, objet…"
+    "tftPlaceholder": "Champion, trait, objet…",
+    "dow4Label": "Chercher une unité de Dawn of War IV",
+    "dow4Placeholder": "Unité…"
   },
   "Aoe4Builds": {
     "searchLabel": "Chercher un build ou un auteur",
@@ -2347,6 +2352,26 @@
     "wow": {
       "title": "World of Warcraft : personnages, Mythic+ et e-sport",
       "description": "Cherche un personnage WoW Retail, suis ton score Mythic+ vers ton objectif, les affixes de la semaine, les tournois et les meilleurs guides."
+    },
+    "dow4": {
+      "title": "Dawn of War IV : unités, tier lists et builds par faction",
+      "description": "Space Marines, Orks, Necrons et Adeptus Mechanicus : les unités, les tier lists des créateurs, les builds et les vidéos de Dawn of War IV, datés et sourcés."
+    },
+    "dow4Encyclopedia": {
+      "title": "Encyclopédie Dawn of War IV : les unités de chaque faction",
+      "description": "Rôle, bâtiment, forces et faiblesses de chaque unité des quatre factions de Dawn of War IV, avec la source de chaque avis."
+    },
+    "dow4TierLists": {
+      "title": "Tier lists Dawn of War IV par faction",
+      "description": "Les tier lists des créateurs pour les unités de chaque faction de Dawn of War IV, avec leur date et leur source."
+    },
+    "dow4Guides": {
+      "title": "Builds Dawn of War IV : ouvertures par faction",
+      "description": "Les builds et ouvertures des créateurs pour les Space Marines, les Orks, les Necrons et l’Adeptus Mechanicus, pas à pas."
+    },
+    "dow4Videos": {
+      "title": "Vidéos Dawn of War IV",
+      "description": "Les dernières vidéos Dawn of War IV : tier lists, builds, matchups et analyses, en français et en anglais."
     }
   },
   "Aoe4Maps": {
@@ -3322,7 +3347,6 @@
     "simItemsTab_component": "Composants",
     "simItemsTab_all": "Tous",
     "simItemsSuggestedHint": "Classés selon le profil du champion (dégâts de sorts, d'attaque ou tank) : une aide, pas un choix de méta.",
-
     "simRemoveUnit": "Retirer du plateau",
     "simMoveHint": "Clique une case libre pour la déplacer ; glisse-la sur une autre unité pour les intervertir.",
     "simSelectHint": "Clique un champion posé sur le plateau pour changer ses étoiles et ses objets.",
@@ -3511,11 +3535,26 @@
       "news": "Actualité"
     },
     "versionFilter": "Version du jeu",
-    "version": { "all": "Toutes", "retail": "Retail", "forever": "WoW Forever" },
+    "version": {
+      "all": "Toutes",
+      "retail": "Retail",
+      "forever": "WoW Forever"
+    },
     "formatFilter": "Format",
-    "format": { "all": "Tous", "duo": "Champions Duo", "solo": "Champions Solo", "vgc": "VGC" },
+    "format": {
+      "all": "Tous",
+      "duo": "Champions Duo",
+      "solo": "Champions Solo",
+      "vgc": "VGC"
+    },
     "modeFilter": "Contenu",
-    "mode": { "all": "Tout", "pvp": "PvP", "pve": "PvE", "mplus": "Mythique+", "raid": "Raids" }
+    "mode": {
+      "all": "Tout",
+      "pvp": "PvP",
+      "pve": "PvE",
+      "mplus": "Mythique+",
+      "raid": "Raids"
+    }
   },
   "FollowedChannels": {
     "metaTitle": "Chaînes YouTube suivies",
@@ -4628,5 +4667,39 @@
     "goldLeft": "Or restant : {n}",
     "round": "Éliminé au tour {n}",
     "eliminated": "Joueurs éliminés : {n}"
+  },
+  "Dow4": {
+    "title": "Dawn of War IV",
+    "kick": "Page bêta, données de la bêta et du patch 1.0.5",
+    "h1a": "Choisis ta faction.",
+    "h1b": "Maîtrise-la.",
+    "sub": "Unités, builds, tier lists et vidéos de Dawn of War IV, datés et sourcés. Tu veux progresser ? On te montre comment.",
+    "explore": "Explorer l’encyclopédie",
+    "seeTiers": "Voir les tier lists",
+    "factionsTitle": "Les 4 factions",
+    "factionsSmall": "Une cinquième arrive avec Aftermath",
+    "seeFaction": "Voir la faction",
+    "stateTitle": "Où en est le jeu",
+    "s1k": "Patch actuel",
+    "s1v": "1.0.5 du 04/12 : Technoarchéologue, Marshal et Chronomancer ajustés, coûts de réserve des Space Marines baissés",
+    "s2k": "À venir",
+    "s2v": "Un premier patch d’équilibrage est attendu",
+    "s3k": "Exploit surveillé",
+    "s3v": "La téléportation Necron sur le QG ennemi, correctif attendu",
+    "s4k": "Fiabilité",
+    "s4v": "Chiffres surtout issus de la bêta, à revérifier après chaque patch",
+    "topTitle": "En tête des tier lists",
+    "startTitle": "Par où commencer",
+    "encTitle": "Encyclopédie",
+    "encSmall": "Notes issues des tier lists et guides des créateurs, avec la source de chaque avis",
+    "tierTitle": "Tier lists",
+    "tierWarn": "Classements de la bêta ou de la première semaine : ils sont mis à jour après chaque patch.",
+    "guidesTitle": "Builds",
+    "guidesWarn": "Builds de la bêta et de la première semaine, à adapter à la carte et à l’adversaire.",
+    "factionLabel": "Faction",
+    "sourceLabel": "Source :",
+    "buildingLabel": "Bâtiment :",
+    "videosTitle": "Vidéos",
+    "footer": "Données de la communauté, sources citées. Non affilié aux éditeurs du jeu. Les emblèmes sont redessinés par 1DIFF."
   }
 }

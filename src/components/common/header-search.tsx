@@ -12,9 +12,9 @@ import { cn } from "@/lib/utils";
  * It opens a search that follows the game: players (own and favorite accounts first) and the
  * encyclopedia on AoE IV, champions on LoL. Shortcuts: "/" or Ctrl+K.
  */
-type Mode = "aoe4" | "lol" | "sc2" | "pokemon" | "tft" | "hots";
-const ACTION: Record<Mode, string> = { aoe4: "/aoe4/recherche", lol: "/lol/champions", sc2: "/sc2/joueurs", pokemon: "/pokemon-champions/pokemon", tft: "/tft/champions", hots: "/hots/heros" };
-const SOURCE = { aoe4: "aoe4", lol: "lol", sc2: "joueurs-sc2", pokemon: "pokemon", tft: "tft", hots: "hots" } as const;
+type Mode = "aoe4" | "lol" | "sc2" | "pokemon" | "tft" | "hots" | "dow4";
+const ACTION: Record<Mode, string> = { aoe4: "/aoe4/recherche", lol: "/lol/champions", sc2: "/sc2/joueurs", pokemon: "/pokemon-champions/pokemon", tft: "/tft/champions", hots: "/hots/heros", dow4: "/dow4/encyclopedie" };
+const SOURCE = { aoe4: "aoe4", lol: "lol", sc2: "joueurs-sc2", pokemon: "pokemon", tft: "tft", hots: "hots", dow4: "dow4" } as const;
 
 function Search_({ mode }: { mode: Mode }) {
   const t = useTranslations("HeaderSearch");
@@ -80,7 +80,7 @@ function Search_({ mode }: { mode: Mode }) {
 function ForPath() {
   const pathname = usePathname();
   // A new page closes the search (the key remounts it).
-  return <Search_ key={pathname} mode={pathname.startsWith("/lol") ? "lol" : pathname.startsWith("/sc2") ? "sc2" : pathname.startsWith("/pokemon-champions") ? "pokemon" : pathname.startsWith("/tft") ? "tft" : pathname.startsWith("/hots") ? "hots" : "aoe4"} />;
+  return <Search_ key={pathname} mode={pathname.startsWith("/lol") ? "lol" : pathname.startsWith("/sc2") ? "sc2" : pathname.startsWith("/pokemon-champions") ? "pokemon" : pathname.startsWith("/tft") ? "tft" : pathname.startsWith("/hots") ? "hots" : pathname.startsWith("/dow4") ? "dow4" : "aoe4"} />;
 }
 
 export function HeaderSearch() {
