@@ -2954,6 +2954,8 @@
     "duplicate": "This Pokémon is already in the team.",
     "removed": "Removed",
     "remove": "Remove",
+    "usualSet": "Apply the most used set",
+    "usualApplied": "Most used set applied: moves, item, ability, nature and points.",
     "slotsHint": "Click a slot (1 to 6) to put a Pokémon in it, or drag one from the most played list.",
     "slotArmed": "Slot {n} selected: click a Pokémon below or search for one.",
     "replace": "Replace this Pokémon",

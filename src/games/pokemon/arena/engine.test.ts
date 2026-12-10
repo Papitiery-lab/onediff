@@ -40,6 +40,19 @@ describe("team battle engine", () => {
     expect(sets[0].evs.atk).toBe(32);
   });
 
+  it("keeps Mega Floette in the battle, shown as our Floette", () => {
+    const sets = toSets([set("floettemega", "", "Fairy Aura", "Modest", ["moonblast", "protect"], { spa: 32 })]);
+    expect(sets).toHaveLength(1);
+    expect(sets[0]).toMatchObject({ species: "Floette-Eternal", item: "Floettite" });
+    const updates: FromEngine[] = [];
+    const arena = new Arena((m) => updates.push(m), () => 0.5);
+    arena.start({ mode: "double", p1: { name: "A", sets: [...TEAM.slice(0, 5), set("floettemega", "", "Fairy Aura", "Modest", ["moonblast", "protect"])] }, p2: { name: "B", sets: TEAM } });
+    const last = updates.at(-1)!;
+    if (last.t !== "update") throw new Error("fail");
+    expect(last.snap.sides[0].mons).toHaveLength(6);
+    expect(last.snap.sides[0].mons.map((m) => m.species)).toContain("floette");
+  });
+
   it("plays a whole double battle with four Pokémon each, Champions rules", () => {
     const updates = play("double");
     const last = updates.at(-1)!;

@@ -1,8 +1,9 @@
 "use client";
 
-import { Check, Search, Shuffle, Trash2, X } from "lucide-react";
+import { Check, Shuffle, Trash2, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useId, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { LocalCombobox, type ComboOption } from "@/components/common/local-combobox";
 import type { Lang } from "@/i18n/format";
 import { cn } from "@/lib/utils";
 import { speciesById, speciesName, toId } from "../dex";
@@ -62,7 +63,7 @@ export function TeamPicker({ teams, value, onChange, random, onRemove }: { teams
   }, [teams]);
   const q = query.trim().toLowerCase();
   const mon = q ? mons.find((s) => speciesName(s, lang).toLowerCase() === q || s.name.toLowerCase() === q) ?? mons.find((s) => speciesName(s, lang).toLowerCase().startsWith(q)) : undefined;
-  const listId = `mons-${useId()}`;
+  const monOptions = useMemo<ComboOption[]>(() => mons.map((s) => ({ value: s.id, label: speciesName(s, lang), aliases: [s.name, s.fr] })), [mons, lang]);
   const list = teams.filter((x) => (arch === "all" ? true : arch === "mine" ? x.mine : x.arch === arch) && (!q || (!!mon && x.sets.some((s) => baseOf(s.species) === mon.id))));
   // The picked team stays visible even when it is past the first six.
   const shown = open ? list : [...list.slice(0, PAGE), ...list.slice(PAGE).filter((x) => x.id === value)];
@@ -79,17 +80,23 @@ export function TeamPicker({ teams, value, onChange, random, onRemove }: { teams
       </div>
       {mons.length > 1 && (
         <div className="flex flex-wrap items-center gap-2">
-          <label className="relative flex items-center">
-            <Search className="pointer-events-none absolute left-2.5 size-4 text-muted-foreground" aria-hidden />
-            <span className="sr-only">{t("withMon")}</span>
-            <input value={query} onChange={(e) => setQuery(e.target.value)} list={listId} placeholder={t("withMon")} className="h-9 w-56 rounded-lg border border-border bg-background pr-8 pl-8 text-sm" />
+          <div className="relative flex items-center">
+            <LocalCombobox
+              options={monOptions}
+              label={t("withMon")}
+              placeholder={t("withMon")}
+              query={query}
+              onQuery={setQuery}
+              onPick={(o) => setQuery(o.label)}
+              className="w-64"
+              inputClassName="h-9 rounded-lg border border-border bg-background pr-8 pl-3 text-sm"
+            />
             {query && (
-              <button type="button" onClick={() => setQuery("")} aria-label={t("clearMon")} className="absolute right-1.5 grid size-6 place-items-center rounded text-muted-foreground hover:text-foreground">
+              <button type="button" onClick={() => setQuery("")} aria-label={t("clearMon")} className="absolute top-1/2 right-1.5 grid size-6 -translate-y-1/2 place-items-center rounded text-muted-foreground hover:text-foreground">
                 <X className="size-3.5" aria-hidden />
               </button>
             )}
-          </label>
-          <datalist id={listId}>{mons.map((s) => <option key={s.id} value={speciesName(s, lang)} />)}</datalist>
+          </div>
           {!q && mons.slice(0, 8).map((s) => (
             <button key={s.id} type="button" title={speciesName(s, lang)} aria-label={`${t("withMon")} : ${speciesName(s, lang)}`} onClick={() => setQuery(speciesName(s, lang))} className="rounded-lg p-0.5 hover:bg-muted">
               <MonSprite species={s} size={30} />
@@ -116,10 +123,10 @@ export function TeamPicker({ teams, value, onChange, random, onRemove }: { teams
               <button type="button" aria-pressed={on} onClick={() => onChange(tm.id)} className="block w-full space-y-1.5 rounded-xl p-3 text-left">
                 {on && <Check className="absolute top-2 right-2 size-4 text-brand-text" aria-hidden />}
                 <span className={cn("block truncate font-semibold", removable ? "pr-12" : "pr-5")}>{tm.title}</span>
-                <span className="flex flex-wrap">
+                <span className="grid w-fit grid-cols-3 gap-0.5">
                   {tm.sets.map((s, i) => {
                     const sp = speciesById(s.species);
-                    return sp ? <span key={i} title={speciesName(sp, lang)}><MonSprite species={sp} size={36} /></span> : null;
+                    return sp ? <span key={i} title={speciesName(sp, lang)} className="flex size-10 items-center justify-center"><MonSprite species={sp} size={36} /></span> : null;
                   })}
                 </span>
                 <span className="block truncate text-xs text-muted-foreground">{tm.mine ? (tm.label ? t(`arch.${tm.arch}`) : t("mineOnly")) : [tm.date, tm.detail || t("referenceTeam")].filter(Boolean).join(" · ")}</span>

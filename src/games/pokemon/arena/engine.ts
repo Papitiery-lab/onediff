@@ -33,7 +33,9 @@ export function toSets(sets: ArenaSet[]): PokemonSet[] {
     let item = s.item ? dex.items.get(s.item).name : "";
     if (species.isMega || species.forme.startsWith("Mega")) {
       const stone = species.requiredItem ?? species.requiredItems?.[0] ?? "";
-      species = dex.species.get(species.baseSpecies);
+      // Floette-Mega comes from Floette-Eternal (its `battleOnly` form), not from the plain Floette that cannot Mega Evolve.
+      const from = Array.isArray(species.battleOnly) ? species.battleOnly[0] : species.battleOnly;
+      species = dex.species.get(from || species.baseSpecies);
       if (stone && !dex.items.get(item).megaStone) item = stone;
     }
     const ability = species.abilities && Object.values(species.abilities).find((a) => toID(a) === toID(s.ability)) ? s.ability : species.abilities[0];
@@ -74,7 +76,8 @@ function fallbackMoves(id: string): string[] {
   return picked.slice(0, 4);
 }
 
-const speciesId = (name: string) => toID(name);
+/** Our species id for a battle name; Floette-Eternal (the Pokémon Mega Floette comes from) is our plain "floette". */
+const speciesId = (name: string) => toID(name.replace(/-Eternal$/, ""));
 
 /** A side gives up: a "|forfeit|p1" line (read by log.ts), then the other side wins. */
 export function forfeit(battle: Battle, side: "p1" | "p2") {

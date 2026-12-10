@@ -2954,6 +2954,8 @@
     "duplicate": "Ce Pokémon est déjà dans l'équipe.",
     "removed": "Retiré",
     "remove": "Retirer",
+    "usualSet": "Mettre le set le plus joué",
+    "usualApplied": "Set le plus joué appliqué : attaques, objet, talent, nature et points.",
     "slotsHint": "Clique sur un emplacement (1 à 6) pour y mettre un Pokémon, ou glisse-en un depuis la liste des plus joués.",
     "slotArmed": "Emplacement {n} choisi : clique sur un Pokémon ci-dessous ou cherche-le dans la liste.",
     "replace": "Remplacer ce Pokémon",
