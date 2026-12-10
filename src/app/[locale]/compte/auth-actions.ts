@@ -35,7 +35,9 @@ async function context() {
   const h = await headers();
   const ip = (h.get("x-forwarded-for")?.split(",")[0] ?? h.get("x-real-ip") ?? "unknown").trim();
   const origin = `${h.get("x-forwarded-proto") ?? "https"}://${h.get("host")}`;
-  const lang = (await getLocale()) === "en" ? "en" : "fr";
+  // The page the form was sent from tells the language (an action has no [locale] segment).
+  const referer = h.get("referer") ?? "";
+  const lang = /^https?:\/\/[^/]+\/en(\/|$|\?)/.test(referer) ? "en" : (await getLocale()) === "en" ? "en" : "fr";
   return { ip, origin, lang } as const;
 }
 

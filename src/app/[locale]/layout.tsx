@@ -110,6 +110,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/1diff-un-nuit.svg" alt="1DIFF" width={30} height={38} className="h-[38px] w-auto sm:hidden" />
             </Link>
+            {/* The site is a closed beta: the tag shows on every page, the app and phones included. */}
+            <span className="-ml-1 shrink-0 rounded border border-brand/60 bg-brand/15 px-1.5 py-0.5 font-pixel text-[10px] leading-none tracking-wider text-brand-text sm:-ml-3">BETA</span>
             {/* Search and profile side by side, pushed to the right. */}
             <div className="ml-auto flex items-center gap-2 sm:gap-3">
               <HeaderSearch />

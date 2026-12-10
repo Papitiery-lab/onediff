@@ -27,6 +27,13 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Site", "Site"),
+        items: [
+          b("1DIFF affiche un badge BETA à côté du logo, sur ordinateur, téléphone et appli.", "1DIFF shows a BETA badge next to the logo, on computer, phone and app."),
+          b("Création de compte et connexion réparées sur la page de la bêta fermée.", "Account creation and sign-in fixed on the closed beta page."),
+        ],
+      },
+      {
         title: b("League of Legends et TFT", "League of Legends and TFT"),
         items: [
           b("Tier list solo LoL par rang : choisis Bronze+, Or+, Diamant+… jusqu'à Challenger+.", "LoL solo tier list by rank: pick Bronze+, Gold+, Diamond+… up to Challenger+."),

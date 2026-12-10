@@ -6,7 +6,13 @@ import { routing } from "./routing";
 export default getRequestConfig(async ({ requestLocale }) => {
   // Pages and layouts read the locale from the [locale] segment. Route handlers and server
   // actions have no root params: they pass the locale explicitly, or fall back to French.
-  const fromParams = await rootParams.locale().catch(() => undefined);
+  // In a server action, locale() throws at once (not a rejected promise): a try/catch is needed, a .catch is not enough.
+  let fromParams: string | undefined;
+  try {
+    fromParams = await rootParams.locale();
+  } catch {
+    fromParams = undefined;
+  }
   const requested = fromParams ?? (await requestLocale);
   const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
   return {
