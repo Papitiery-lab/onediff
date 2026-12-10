@@ -4,6 +4,7 @@ import type { RatedPlayer } from "../analysis/rating";
 import type { RawMatch, RawParticipant } from "../riot/match";
 import type { Platform } from "../riot/regions";
 import type { T } from "./game-card";
+import { RankTag } from "./rank-tag";
 import { ChampIcon, cs, Items, kdaText, PlayerLink, Score, type Dd } from "./game-parts";
 
 /** All the numbers of one side, one line per player, scrolling sideways on a phone. */
@@ -20,7 +21,9 @@ export function Scoreboard({
   dd,
   t,
   lang,
+  queueId,
 }: {
+  queueId: number;
   title: string;
   win: boolean;
   players: RatedPlayer[];
@@ -63,6 +66,7 @@ export function Scoreboard({
                       <ChampIcon dd={dd} p={p} size={32} />
                       <div className="min-w-0">
                         <PlayerLink p={p} platform={platform} className="block max-w-36 text-sm" />
+                        {queueId !== 1700 && <RankTag platform={platform} puuid={p.puuid} flex={queueId === 440} />}
                         <p className="text-xs text-muted-foreground">
                           {p.puuid === mvp && <span className="mr-1 font-bold text-mustard">MVP</span>}
                           {p.puuid === ace && <span className="mr-1 font-bold text-mustard">ACE</span>}

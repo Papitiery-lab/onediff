@@ -29,6 +29,7 @@ export const LOL_NAV: GameNav = {
         { href: "/lol/champions", label: "champions" },
         { href: "/lol/objets", label: "items" },
         { href: "/lol/runes", label: "runes" },
+        { href: "/lol/regarder", label: "watch" },
         { href: "/lol/videos", label: "videos" },
       ],
     },

@@ -6,6 +6,7 @@ import { gameDay, type Lang } from "@/i18n/format";
 import { SPECIES, speciesById, speciesLoose, speciesName, toId, type Species } from "@/games/pokemon/dex";
 import { X } from "lucide-react";
 import { MonSprite } from "@/games/pokemon/components/marks";
+import { SpeciesSearch } from "@/games/pokemon/components/species-search";
 import { PokemonSources } from "@/games/pokemon/components/sources";
 import { getRefTeams } from "@/games/pokemon/teams/client";
 import { archetypeOf } from "@/games/pokemon/arena/teams";
@@ -76,11 +77,8 @@ async function List({ searchParams }: { searchParams: PageProps<"/[locale]/pokem
       <section className="space-y-3 rounded-xl border border-border bg-card p-4">
         <form action={PATH} className="flex flex-wrap items-center gap-2">
           {picked.length > 0 && <input type="hidden" name="pkm" value={picked.join(",")} />}
-          <label className="font-semibold" htmlFor="pkm-q">{t("buildAround")}</label>
-          <input id="pkm-q" name="q" list="pkm-names" placeholder={t("buildAroundPlaceholder")} className="h-10 min-w-48 flex-1 rounded-lg border border-border bg-background px-3 text-sm" />
-          <datalist id="pkm-names">
-            {SPECIES.map((s) => <option key={s.id} value={speciesName(s, lang)} />)}
-          </datalist>
+          <span className="font-semibold">{t("buildAround")}</span>
+          <SpeciesSearch name="q" label={t("buildAround")} placeholder={t("buildAroundPlaceholder")} />
           <button className="btn-press h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand">{t("search")}</button>
         </form>
         {picked.length > 0 && (

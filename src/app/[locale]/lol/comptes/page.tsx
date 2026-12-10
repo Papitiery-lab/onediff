@@ -9,6 +9,10 @@ import { RankEmblem } from "@/games/lol/components/rank-emblem";
 import { loadProfile } from "@/games/lol/players/load";
 import { riotAccounts, riotHref } from "@/games/lol/players/mine";
 import { hasRiotKey } from "@/games/lol/riot/client";
+import { getDb } from "@/core/db";
+import { GameCard, type T } from "@/games/lol/components/game-card";
+import { RankHistory } from "@/games/lol/components/rank-history";
+import { rankHistory, rankScore, recordRanks, type RankSnapshot } from "@/games/lol/players/history";
 
 export async function generateMetadata() {
   const t = await getTranslations("LolAccounts");
@@ -35,6 +39,27 @@ async function Cumul() {
   const first = loaded.find((d) => "version" in d);
   const dd = first && "version" in first && first.version && first.champions && first.runes ? makeDd(first.version, first.champions, first.runes) : null;
   const n = rows.length;
+  // Combined history: the best rank of the day among my accounts, and my games of all accounts mixed, newest first.
+  const db = await getDb().catch(() => null);
+  const merged = new Map<string, RankSnapshot>();
+  if (db) {
+    for (const d of loaded) {
+      if (!("account" in d) || !d.account || !("ranks" in d)) continue;
+      const puuid = d.account.puuid;
+      const hist = await recordRanks(db, "lol", puuid, d.ranks ?? []).then(() => rankHistory(db, "lol", puuid)).catch(() => []);
+      for (const h of hist) {
+        const k = `${h.queue}|${h.day}`;
+        const cur = merged.get(k);
+        if (!cur || rankScore(h) > rankScore(cur)) merged.set(k, h);
+      }
+    }
+  }
+  const history = [...merged.values()].sort((a, b) => b.day.localeCompare(a.day));
+  const tg = await getTranslations("LolGame");
+  const games = rows
+    .map((r) => ({ ...r, when: r.m.info.gameEndTimestamp ?? r.m.info.gameCreation }))
+    .sort((a, b) => b.when - a.when)
+    .slice(0, 20);
   const sum = (f: (r: (typeof rows)[number]) => number) => rows.reduce((s, r) => s + f(r), 0);
   const wins = rows.filter((r) => r.me.p.win).length;
   const champs = new Map<number, number>();
@@ -86,6 +111,25 @@ async function Cumul() {
             </div>
           </div>
         </section>
+      )}
+      {dd && (
+        <>
+          <RankHistory rows={history} queues={[{ id: "RANKED_SOLO_5x5", label: tp("rankedSolo") }, { id: "RANKED_FLEX_SR", label: tp("rankedFlex") }]} />
+          {games.length > 0 && (
+            <section className="space-y-2">
+              <h2 className="text-lg font-semibold">{t("allGames")}</h2>
+              <div className="space-y-2">
+                {games.map(({ m, me, account }) => {
+                  const a = mine[account];
+                  const puuid = me.p.puuid;
+                  return (
+                    <GameCard key={`${account}-${m.metadata.matchId}`} m={m} rated={rateGame(m)} me={me} puuid={puuid} platform={a.platform} dd={dd} t={tg as T} lang={lang} hrefBase={riotHref("lol", a)} />
+                  );
+                })}
+              </div>
+            </section>
+          )}
+        </>
       )}
     </div>
   );

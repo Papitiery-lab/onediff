@@ -899,6 +899,7 @@
     "shortcut": "Press / to search"
   },
   "Aoe4Watch": {
+    "more": "Show more games ({count})",
     "title": "Watch creators",
     "intro": "The latest games of content creators. Pick your civilization and a level to see how the best play it, then open the replay right where the game starts.",
     "loading": "Looking for games…",
@@ -1077,6 +1078,10 @@
     "wowPvpTierDesc": "The most played specs in arena"
   },
   "Lol": {
+    "hubSignIn": "Sign in to see your profile and games.",
+    "hubSignInLink": "Sign in",
+    "hubAddTitle": "Add your Riot ID",
+    "hubAddText": "Enter your Riot ID (Name#TAG) once: your rank, latest games and history will show here, for LoL and TFT.",
     "cumulLink": "All my accounts combined",
     "riotIdPlaceholder": "Riot ID, e.g. Name#EUW",
     "myAccounts": "My LoL accounts",
@@ -2283,6 +2288,10 @@
       "title": "{name} · LoL item",
       "description": "{name} in League of Legends: price, effects and stats."
     },
+    "tftPlayer": {
+      "title": "{name} · TFT profile",
+      "description": "Teamfight Tactics profile of {name}."
+    },
     "lolPlayer": {
       "title": "{name} · LoL profile",
       "description": "League of Legends profile of {name}."
@@ -2694,6 +2703,19 @@
     "ladderTeam": "Team"
   },
   "LolTierList": {
+    "rankLabel": "Rank",
+    "ranks": {
+      "IRON": "Iron",
+      "GRANDMASTER": "Grandmaster",
+      "BRONZE": "Bronze+",
+      "SILVER": "Silver+",
+      "GOLD": "Gold+",
+      "PLATINUM": "Platinum+",
+      "EMERALD": "Emerald+",
+      "DIAMOND": "Diamond+",
+      "MASTER": "Master+",
+      "CHALLENGER": "Challenger+"
+    },
     "title": "Tier list",
     "sourceLabel": "Source",
     "soloQueue": "Solo queue",
@@ -2709,7 +2731,7 @@
     "loading": "Loading…",
     "soloEmpty": "The solo queue tier list shows up as soon as the first ranked games are analysed.",
     "proEmpty": "Pro games are unavailable right now.",
-    "soloSummary": "Patch {patch} · {count} Emerald+ ranked games",
+    "soloSummary": "Patch {patch} · {count} ranked games {rank}",
     "proSummary": "{count} pro games over {days} days",
     "champion": "Champion",
     "tier": "Tier",
@@ -2963,6 +2985,8 @@
     "duplicate": "This Pokémon is already in the team.",
     "removed": "Removed",
     "remove": "Remove",
+    "usualSet": "Apply the most used set",
+    "usualApplied": "Most used set applied: moves, item, ability, nature and points.",
     "slotsHint": "Click a slot (1 to 6) to put a Pokémon in it, or drag one from the most played list.",
     "slotArmed": "Slot {n} selected: click a Pokémon below or search for one.",
     "replace": "Replace this Pokémon",
@@ -3109,6 +3133,8 @@
     }
   },
   "Tft": {
+    "myGames": "My latest games",
+    "allGames": "My full history",
     "title": "Teamfight Tactics",
     "searchLabel": "Search a champion, trait, item or augment",
     "searchPlaceholder": "Champion, trait, item, augment…",
@@ -3263,6 +3289,7 @@
     "simFxShield": "shield {n}",
     "simFxHeal": "heal {n}",
     "simFxStun": "stuns {s}s",
+    "simStatsLive": "Live damage",
     "simStatsTitle": "Fight summary",
     "simStatUnit": "Champion",
     "simStatDamage": "Damage",
@@ -3282,7 +3309,7 @@
     "simFromBuilder": "Team taken from the builder",
     "simPlay": "Playback",
     "simClear": "Clear",
-    "simBoardHint": "Tap or drag a champion from below onto a hex of the board (it also lands by itself on a tap). On the board, drag a unit to a hex to move it, or onto another unit to swap them. On touch: tap a unit, then another to swap. Then tap it to change its stars and items.",
+    "simBoardHint": "Tap or drag a champion from below onto a hex of the board (it also lands by itself on a tap). On the board, drag a unit to a hex to move it, or onto another unit to swap them. Then tap a unit to change its stars and items.",
     "simAddTo": "Add to",
     "simFilterTrait": "Filter by trait",
     "simArmed": "Placing: {name}",
@@ -3297,7 +3324,7 @@
     "simItemsSuggestedHint": "Sorted by the champion's profile (spell damage, attack damage or tank): a hint, not a meta pick.",
 
     "simRemoveUnit": "Remove from the board",
-    "simMoveHint": "Click a free hex to move it, or another unit to swap.",
+    "simMoveHint": "Click a free hex to move it; drag it onto another unit to swap.",
     "simSelectHint": "Click a champion on the board to change its stars and items.",
     "simSaveName": "Team name",
     "simSaveA": "Save my team",
@@ -4486,6 +4513,10 @@
     "queueOther": "Other mode"
   },
   "LolProfile": {
+    "history": "Rank history",
+    "historyEmpty": "No history yet: your rank is saved each time this profile is opened, so it builds up over the days.",
+    "peak": "Best rank:",
+    "historyNote": "Riot does not provide past seasons: 1DIFF saves your rank at each visit to build your history.",
     "unranked": "Unranked this season.",
     "lp": "{n} LP",
     "wl": "{w}W · {l}L",
@@ -4530,10 +4561,72 @@
     "limitHint": "Riot limits how many games are read at once: more load with “Show more”."
   },
   "LolAccounts": {
+    "allGames": "All my games, all accounts mixed",
     "title": "My LoL accounts, combined",
     "signIn": "Sign in to see your accounts.",
     "none": "No Riot ID linked yet. Add it in",
     "loading": "Loading your accounts…",
     "together": "Over your last {n} games, all {accounts} accounts together"
+  },
+  "LolWatch": {
+    "title": "Watch",
+    "intro": "The best players of the server and their latest ranked game: open the analysis to see what they do better and learn from it.",
+    "server": "Server",
+    "empty": "The ladder is not available right now.",
+    "noKey": "This page turns on as soon as the Riot key is active.",
+    "lp": "{n} LP",
+    "wl": "{w} W / {l} L",
+    "analyze": "Analyze this game",
+    "noGame": "No recent game"
+  },
+  "TftProfile": {
+    "tierIRON": "Iron",
+    "tierBRONZE": "Bronze",
+    "tierSILVER": "Silver",
+    "tierGOLD": "Gold",
+    "tierPLATINUM": "Platinum",
+    "tierEMERALD": "Emerald",
+    "tierDIAMOND": "Diamond",
+    "tierMASTER": "Master",
+    "tierGRANDMASTER": "Grandmaster",
+    "tierCHALLENGER": "Challenger",
+    "unranked": "Unranked this season.",
+    "lp": "{n} LP",
+    "games": "{n} games",
+    "gamesLabel": "Games",
+    "level": "Level {n}",
+    "mine": "My account",
+    "favorite": "Add to favorites",
+    "unfavorite": "Remove from favorites",
+    "seeLol": "See LoL profile",
+    "ranked": "Ranked",
+    "turbo": "Hyper Roll",
+    "double": "Double Up",
+    "modes": "Game mode",
+    "modeall": "All",
+    "moderanked": "Ranked",
+    "modeturbo": "Hyper Roll",
+    "modedouble": "Double Up",
+    "modenormal": "Normal",
+    "avgPlace": "Average place",
+    "top4": "Top 4",
+    "firsts": "Wins (1st place)",
+    "gamesTitle": "Games",
+    "noGame": "No game in this mode.",
+    "more": "Show more games",
+    "noPlayer": "No player {id} on {server}. Check the tag and server.",
+    "noKey": "Available as soon as the Riot key is active.",
+    "loading": "Loading games…",
+    "limitHint": "Riot limits how many games are read at once: load the next ones with “Show more”.",
+    "queue1100": "Ranked",
+    "queue1090": "Normal",
+    "queue1130": "Hyper Roll",
+    "queue1160": "Double Up",
+    "queueOther": "Other mode",
+    "minutes": "{n} min",
+    "damage": "Damage: {n}",
+    "goldLeft": "Gold left: {n}",
+    "round": "Out at round {n}",
+    "eliminated": "Players eliminated: {n}"
   }
 }

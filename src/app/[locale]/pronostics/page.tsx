@@ -31,6 +31,24 @@ const BADGE_TONE: Record<string, string> = {
   conqueror: "border-brand/70 text-brand-text",
 };
 
+/** "Team A vs Team B", each with its logo when the source gives one. */
+function Versus({ m }: { m: PredMatch }) {
+  const side = (i: 0 | 1) => (
+    <span className="inline-flex items-center gap-1.5">
+      {m.logos?.[i] && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={m.logos[i]!} alt="" width={22} height={22} loading="lazy" className="size-[22px] shrink-0 object-contain" />
+      )}
+      {m.opponents[i]}
+    </span>
+  );
+  return (
+    <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
+      {side(0)} <span className="text-muted-foreground">vs</span> {side(1)}
+    </span>
+  );
+}
+
 function Badge({ points, locale }: { points: number; locale: "fr" | "en" }) {
   const b = predictionBadge(points, locale);
   if (!b.name || !b.tier) return null;
@@ -94,9 +112,7 @@ async function Open({ now, games }: { now: number; games: PredGame[] }) {
                   <GameTile game={game} className="size-5 shrink-0 rounded-md" />
                   <span className="truncate">{[GAME_NAME[game], name, matchDate(m.date)].filter(Boolean).join(" · ")}</span>
                 </span>
-                <span className="font-medium">
-                  {m.opponents[0]} <span className="text-muted-foreground">vs</span> {m.opponents[1]}
-                </span>
+                <Versus m={m} />
               </Link>
               {/* Vote and bet right here: no need to open the match first. */}
               <VoteSlot game={game} tournament={id} match={m} now={now} />
@@ -140,9 +156,7 @@ async function Calendar({ game, now }: { game: PredGame; now: number }) {
             <li key={m.key} className="overflow-hidden rounded-xl border border-border bg-card">
               <div className="space-y-0.5 px-4 py-3 text-sm">
                 <p className="truncate text-xs text-muted-foreground">{[m.label, matchDate(m.date)].filter(Boolean).join(" · ")}</p>
-                <p className="font-medium">
-                  {m.opponents[0]} <span className="text-muted-foreground">vs</span> {m.opponents[1]}
-                </p>
+                <Versus m={m} />
               </div>
               <VoteSlot game={game} tournament={CALENDAR_ID} match={m} now={now} />
             </li>

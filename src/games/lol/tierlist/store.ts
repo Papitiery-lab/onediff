@@ -1,5 +1,5 @@
 import type { Db } from "@/core/db";
-import { countMatches, isRole, type PickCount, type TierMatch } from "./stats";
+import { countMatches, isRank, isRole, ranksFrom, type PickCount, type Rank, type TierMatch } from "./stats";
 
 // Tier list counts, in the 1DIFF database (Neon). Only sums are kept, never players.
 
@@ -10,19 +10,21 @@ export const TIERLIST_SCHEMA = [
     added_at timestamptz NOT NULL DEFAULT now()
   )`,
   `CREATE INDEX IF NOT EXISTS lol_tier_matches_patch ON lol_tier_matches(patch)`,
-  `CREATE TABLE IF NOT EXISTS lol_tier_picks (
+  `CREATE TABLE IF NOT EXISTS lol_tier_picks2 (
     patch text NOT NULL,
+    tier text NOT NULL,
     champion_id integer NOT NULL,
     role text NOT NULL,
     games integer NOT NULL,
     wins integer NOT NULL,
-    PRIMARY KEY (patch, champion_id, role)
+    PRIMARY KEY (patch, tier, champion_id, role)
   )`,
-  `CREATE TABLE IF NOT EXISTS lol_tier_bans (
+  `CREATE TABLE IF NOT EXISTS lol_tier_bans2 (
     patch text NOT NULL,
+    tier text NOT NULL,
     champion_id integer NOT NULL,
     bans integer NOT NULL,
-    PRIMARY KEY (patch, champion_id)
+    PRIMARY KEY (patch, tier, champion_id)
   )`,
 ];
 
@@ -59,38 +61,47 @@ export async function addMatches(db: Db, matches: TierMatch[], patch: string): P
     );
     if (rows.length) fresh.push(m);
   }
-  const counts = countMatches(fresh, patch);
-  for (const p of counts.picks) {
-    await db.query(
-      `INSERT INTO lol_tier_picks (patch, champion_id, role, games, wins) VALUES ($1, $2, $3, $4, $5)
-       ON CONFLICT (patch, champion_id, role) DO UPDATE
-       SET games = lol_tier_picks.games + EXCLUDED.games, wins = lol_tier_picks.wins + EXCLUDED.wins`,
-      [patch, p.championId, p.role, p.games, p.wins],
-    );
-  }
-  for (const [id, n] of counts.bans) {
-    await db.query(
-      `INSERT INTO lol_tier_bans (patch, champion_id, bans) VALUES ($1, $2, $3)
-       ON CONFLICT (patch, champion_id) DO UPDATE SET bans = lol_tier_bans.bans + EXCLUDED.bans`,
-      [patch, id, n],
-    );
+  let added = 0;
+  const tiers = new Set(fresh.map((m) => (isRank(m.tier) ? m.tier : "EMERALD")));
+  for (const tier of tiers) {
+    const counts = countMatches(fresh.filter((m) => (isRank(m.tier) ? m.tier : "EMERALD") === tier), patch);
+    added += counts.matches;
+    for (const p of counts.picks) {
+      await db.query(
+        `INSERT INTO lol_tier_picks2 (patch, tier, champion_id, role, games, wins) VALUES ($1, $2, $3, $4, $5, $6)
+         ON CONFLICT (patch, tier, champion_id, role) DO UPDATE
+         SET games = lol_tier_picks2.games + EXCLUDED.games, wins = lol_tier_picks2.wins + EXCLUDED.wins`,
+        [patch, tier, p.championId, p.role, p.games, p.wins],
+      );
+    }
+    for (const [id, n] of counts.bans) {
+      await db.query(
+        `INSERT INTO lol_tier_bans2 (patch, tier, champion_id, bans) VALUES ($1, $2, $3, $4)
+         ON CONFLICT (patch, tier, champion_id) DO UPDATE SET bans = lol_tier_bans2.bans + EXCLUDED.bans`,
+        [patch, tier, id, n],
+      );
+    }
   }
   // Seen games of another patch or queue stay recorded so they are not fetched again,
   // but only countable ones make the total.
-  return counts.matches;
+  return added;
 }
 
 export type PatchCounts = { patch: string; matches: number; picks: PickCount[]; bans: Map<number, number> };
 
-/** Countable games of a patch: each has exactly 10 picks, so the total is picks / 10. */
-export async function loadCounts(db: Db, patch: string): Promise<PatchCounts> {
+/** Countable games of a patch from this rank up ("Gold+"): each has exactly 10 picks, so the total is picks / 10. */
+export async function loadCounts(db: Db, patch: string, min: Rank = "IRON"): Promise<PatchCounts> {
   await ensureTierSchema(db);
+  const tiers = ranksFrom(min);
   const [picks, bans] = await Promise.all([
     db.query<{ champion_id: number; role: string; games: number; wins: number }>(
-      `SELECT champion_id, role, games, wins FROM lol_tier_picks WHERE patch = $1`,
-      [patch],
+      `SELECT champion_id, role, SUM(games)::int AS games, SUM(wins)::int AS wins FROM lol_tier_picks2 WHERE patch = $1 AND tier = ANY($2) GROUP BY champion_id, role`,
+      [patch, tiers],
     ),
-    db.query<{ champion_id: number; bans: number }>(`SELECT champion_id, bans FROM lol_tier_bans WHERE patch = $1`, [patch]),
+    db.query<{ champion_id: number; bans: number }>(
+      `SELECT champion_id, SUM(bans)::int AS bans FROM lol_tier_bans2 WHERE patch = $1 AND tier = ANY($2) GROUP BY champion_id`,
+      [patch, tiers],
+    ),
   ]);
   const rows: PickCount[] = picks
     .filter((r) => isRole(r.role))
@@ -103,7 +114,7 @@ export async function loadCounts(db: Db, patch: string): Promise<PatchCounts> {
 export async function countedPatches(db: Db): Promise<{ patch: string; matches: number }[]> {
   await ensureTierSchema(db);
   const rows = await db.query<{ patch: string; games: number }>(
-    `SELECT patch, SUM(games)::int AS games FROM lol_tier_picks GROUP BY patch`,
+    `SELECT patch, SUM(games)::int AS games FROM lol_tier_picks2 GROUP BY patch`,
   );
   return rows
     .map((r) => ({ patch: r.patch, matches: Math.round(Number(r.games) / 10) }))

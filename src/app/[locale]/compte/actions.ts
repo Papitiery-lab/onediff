@@ -121,5 +121,7 @@ export async function addRiotId(form: FormData) {
   if (!mine.some((x) => x.externalId === key) && mine.length >= MAX_PER_PLATFORM) redirect("/compte?erreur=trop-de-comptes");
   // externalId is lower-cased so "Papi#EUW" and "papi#euw" are the same account; the label keeps the typing.
   await savePlatformAccount(c.db, c.user.id, { platform: "riot", externalId: key, label: riot.id, verified: false });
-  redirect("/compte?ajout=riot");
+  // "Mon profil" of LoL and TFT lets a player add the Riot ID right there and come back.
+  const next = String(form.get("next") ?? "");
+  redirect(/^\/(lol|tft)\/joueurs$/.test(next) ? `${next}?ajout=riot` : "/compte?ajout=riot");
 }

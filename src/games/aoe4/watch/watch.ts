@@ -78,8 +78,11 @@ async function activePros(skip: number[]): Promise<Creator[]> {
 
 /** The recent games of every followed creator, with a replay link at the right second where one exists. */
 export async function watchGames(): Promise<WatchGame[]> {
-  "use cache"; // in memory, free: keyed by nothing, shared by every visitor of the instance
-  cacheLife({ stale: 60, revalidate: 300, expire: 900 }); // live games: keep it fresh
+  // Shared between instances (remote cache) and kept for a day: a visit after a quiet hour used to wait for ~45
+  // creators' histories, videos and replays to be read again (Martin, 10/12: "Regarder" is slow). Now the
+  // last list is shown at once and refreshed in the background every 10 minutes.
+  "use cache: remote";
+  cacheLife({ stale: 300, revalidate: 600, expire: 86400 });
   const youtube = await aoe4Videos().catch(() => []);
   const creators = [...CREATORS, ...(await activePros(CREATORS.map((c) => c.profileId)))];
   const rows = await Promise.all(

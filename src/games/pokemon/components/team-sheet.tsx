@@ -72,7 +72,7 @@ function MonSheet({ set, lang, live }: { set: SetData; lang: Lang; live?: SheetL
                   </span>
                 )}
               </span>
-              {mv?.desc && <span className="mt-0.5 block leading-snug text-muted-foreground">{mv.desc}</span>}
+              {mv && descText(mv, lang) && <span className="mt-0.5 block leading-snug text-muted-foreground">{descText(mv, lang)}</span>}
             </li>
           );
         })}

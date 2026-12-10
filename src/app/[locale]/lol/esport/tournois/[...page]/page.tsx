@@ -7,6 +7,7 @@ import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
 import { seoMetadata } from "@/core/site/seo";
 import { dateRange, requestTime } from "@/esport/components/format";
+import { regionOf } from "@/games/lol/esport/region";
 import { getTournament } from "@/games/lol/esport/data";
 import { isLive, parisDay, stages, standings, statusOn, teamsOf } from "@/games/lol/esport/model";
 import { MatchRow, stageLabel, TeamLogo, TeamName } from "@/games/lol/esport/components";
@@ -41,7 +42,7 @@ async function Body({ params }: { params: Promise<{ page: string[] }> }) {
   const live = matches.some((m) => isLive(m, now));
   const table = standings(matches);
   const groups = stages(matches);
-  const meta = [x.region, x.country, dateRange(x.start, x.end, lang), x.prize].filter(Boolean).join(" · ");
+  const meta = [regionOf(x.name, lang) ?? x.region, x.country, dateRange(x.start, x.end, lang), x.prize].filter(Boolean).join(" · ");
 
   return (
     <article className="space-y-8">

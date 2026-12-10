@@ -22,6 +22,8 @@ export type PredMatch = {
   /** ISO date-time (or a date alone) of the start, null when unknown. */
   date: string | null;
   opponents: [string | null, string | null];
+  /** Team logos, when the source has them (LoL and calendar games). */
+  logos?: [string | null, string | null];
   winner: 0 | 1 | 2;
   /** Games already played in the match: any result closes the vote. */
   games: { winner: 0 | 1 | 2 }[];
@@ -67,7 +69,7 @@ export async function loadTournament(game: PredGame, id: string): Promise<PredTo
   return {
     id,
     name: t.tournament.name,
-    matches: t.matches.map((m) => ({ key: m.id, date: m.hasTime ? m.date : m.date.slice(0, 10), opponents: m.teams, winner: m.winner, games: [] })),
+    matches: t.matches.map((m) => ({ key: m.id, date: m.hasTime ? m.date : m.date.slice(0, 10), opponents: m.teams, logos: [t.teams[m.teams[0] ?? ""]?.logo ?? null, t.teams[m.teams[1] ?? ""]?.logo ?? null], winner: m.winner, games: [] })),
   };
 }
 

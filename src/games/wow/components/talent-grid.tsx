@@ -3,20 +3,24 @@
 import { useMemo, useState } from "react";
 import type { TalentNode } from "@/games/wow/blizzard";
 
-export type Tone = "off" | "on" | "a" | "b";
+export type Tone = "off" | "on" | "mid" | "a" | "b";
+/** How many of the best players took a node (and each of its choices), keyed by node id. */
+export type Usage = Record<number, { share: number; entries: { name: string; share: number }[] }>;
+const pct = (x: number) => `${Math.round(x * 100)} %`;
 const RING: Record<Tone, string> = {
   off: "border-border opacity-45 grayscale",
   on: "border-brand shadow-[0_0_8px] shadow-brand/60",
+  mid: "border-purple-500 shadow-[0_0_8px] shadow-purple-500/50",
   a: "border-info shadow-[0_0_8px] shadow-info/60",
   b: "border-danger shadow-[0_0_8px] shadow-danger/60",
 };
-const LINE: Record<Tone, string> = { off: "var(--border)", on: "var(--brand)", a: "var(--info)", b: "var(--danger)" };
+const LINE: Record<Tone, string> = { off: "var(--border)", on: "var(--brand)", mid: "#a855f7", a: "var(--info)", b: "var(--danger)" };
 
 /**
  * One talent tree: every node at its place with the spell icon, the links between nodes, the chosen ones lit.
  * Tap or hover a node to read its name and text below the tree (a phone has no hover). With `onToggle` a tap also lights or clears the node.
  */
-export function TalentGrid({ title, nodes, tones, onToggle, hint }: { title: string; nodes: TalentNode[]; tones: Record<number, Tone>; onToggle?: (n: TalentNode) => void; hint?: string }) {
+export function TalentGrid({ title, nodes, tones, onToggle, hint, usage }: { title: string; nodes: TalentNode[]; tones: Record<number, Tone>; onToggle?: (n: TalentNode) => void; hint?: string; usage?: Usage }) {
   const [sel, setSel] = useState<number | null>(null);
   const g = useMemo(() => {
     const idx = (vs: number[]) => new Map([...new Set(vs)].sort((a, b) => a - b).map((v, i) => [v, i]));
@@ -62,6 +66,11 @@ export function TalentGrid({ title, nodes, tones, onToggle, hint }: { title: str
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- Blizzard CDN spell icon */}
               {n.icon ? <img src={n.icon} alt="" className="size-full object-cover" loading="lazy" draggable={false} /> : null}
+              {usage?.[n.id] && usage[n.id].share > 0 && (
+                <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 bg-black/70 text-center text-[clamp(7px,1.7vw,10px)] leading-tight font-bold text-white">
+                  {Math.round(usage[n.id].share * 100)}%
+                </span>
+              )}
               {tone !== "off" && n.max > 1 && <span className="absolute right-0 bottom-0 rounded-tl bg-black/75 px-0.5 text-xs leading-tight font-bold text-white">{n.max}</span>}
             </button>
           );
@@ -74,7 +83,15 @@ export function TalentGrid({ title, nodes, tones, onToggle, hint }: { title: str
               {/* eslint-disable-next-line @next/next/no-img-element -- Blizzard CDN spell icon */}
               {x.icon ? <img src={x.icon} alt="" width={36} height={36} className="size-9 shrink-0 rounded-md border border-border" /> : null}
               <div className="min-w-0">
-                <p className="font-semibold">{x.name}</p>
+                <p className="font-semibold">
+                  {x.name}
+                  {(() => {
+                    const u = usage?.[picked.id];
+                    const e = u?.entries.find((y) => y.name.toLowerCase() === x.name.toLowerCase());
+                    const share = e?.share ?? (u && picked.talents.length === 1 ? u.share : null);
+                    return share != null ? <span className="score ml-2 font-normal text-muted-foreground">{pct(share)}</span> : null;
+                  })()}
+                </p>
                 {x.desc && <p className="text-xs text-muted-foreground">{x.desc}</p>}
               </div>
             </div>

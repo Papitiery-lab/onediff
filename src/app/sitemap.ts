@@ -108,7 +108,7 @@ export const ENCYCLOPEDIA_PATHS = [
 /** Pages showing "Bientôt" (see src/core/site/features.ts) stay out of the sitemap until their switch is on. */
 const WAITING: [string, boolean][] = [
   ["/tft/meta", OPEN.tft],
-  ["/tft/joueurs", OPEN.tft],
+  ["/tft/joueurs", OPEN.tftPlayers],
   ["/wow/guides/builds", OPEN.warcraftlogs],
   ["/wow/guides/butin", OPEN.blizzard],
   ["/wow/guides/pvp", OPEN.blizzard],

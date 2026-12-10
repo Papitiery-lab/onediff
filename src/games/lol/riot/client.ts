@@ -27,7 +27,7 @@ export class RiotError extends Error {
   }
 }
 
-async function riot<T>(host: string, path: string): Promise<T | null> {
+export async function riot<T>(host: string, path: string): Promise<T | null> {
   const key = riotKey();
   if (!key) throw new RiotError(0, "Pas de clé Riot");
   const res = await fetch(`https://${host}.api.riotgames.com${path}`, {
@@ -57,6 +57,22 @@ export async function getAccount(platform: Platform, gameName: string, tagLine: 
   cacheLife("hours");
   const region = PLATFORMS[platform].region;
   return riot<Account>(region, `/riot/account/v1/accounts/by-riot-id/${encodeURIComponent(gameName)}/${encodeURIComponent(tagLine)}`);
+}
+
+export type LadderEntry = { puuid: string; leaguePoints: number; wins: number; losses: number };
+
+/** The best solo/duo players of a server (Challenger), highest points first. */
+export async function getChallengers(platform: Platform): Promise<LadderEntry[]> {
+  "use cache";
+  cacheLife("hours");
+  const l = await riot<{ entries?: LadderEntry[] }>(platform, `/lol/league/v4/challengerleagues/by-queue/RANKED_SOLO_5x5`);
+  return (l?.entries ?? []).sort((a, b) => b.leaguePoints - a.leaguePoints);
+}
+
+export async function getAccountByPuuid(platform: Platform, puuid: string): Promise<Account | null> {
+  "use cache";
+  cacheLife("days");
+  return riot<Account>(PLATFORMS[platform].region, `/riot/account/v1/accounts/by-puuid/${puuid}`);
 }
 
 export async function getSummoner(platform: Platform, puuid: string): Promise<Summoner | null> {

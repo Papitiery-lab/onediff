@@ -70,7 +70,7 @@ async function Top({ searchParams }: { searchParams: SP }) {
             </ol>
           </section>
           <h2 className="pt-2 text-xl font-semibold">{t("topBuildsBelow")}</h2>
-          <TopBuildView stats={data.stats[lang === "fr" ? "fr" : "en"]} />
+          <TopBuildView stats={data.stats[lang === "fr" ? "fr" : "en"]} cls={cls} spec={spec} />
         </>
       )}
     </div>

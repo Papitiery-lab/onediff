@@ -21,7 +21,7 @@ import { ITEMS, itemName, MOVES, moveName, SPECIES, speciesName, typeName } from
 /** `value` is what a form receives when the pick fills the field (a profile id for players). */
 export type Suggestion = { label: string; href: string; detail?: string; icon?: string; group?: string; value?: string; game?: string };
 
-export const SOURCES = ["aoe4", "encyclopedie", "unites", "batiments", "technologies", "joueurs-aoe4", "champions", "objets", "joueurs-sc2", "joueurs-lol", "lol", "pokemon", "tft", "hots", "wow", "tout"] as const;
+export const SOURCES = ["aoe4", "encyclopedie", "unites", "batiments", "technologies", "joueurs-aoe4", "champions", "objets", "joueurs-sc2", "joueurs-lol", "lol", "joueurs-tft", "pokemon", "tft", "hots", "wow", "tout"] as const;
 export type Source = (typeof SOURCES)[number];
 const isSource = (s: string | null): s is Source => SOURCES.includes(s as Source);
 
@@ -90,15 +90,15 @@ async function suggestAll(q: string, lang: Lang): Promise<Suggestion[]> {
  * Riot has no search by name: a full "Name#TAG" opens the profile (EUW unless a server is picked on the page), and the
  * players that 1DIFF players looked up before are suggested while typing, each with its tag.
  */
-async function lolPlayers(q: string): Promise<Suggestion[]> {
+async function lolPlayers(q: string, game: "lol" | "tft" = "lol"): Promise<Suggestion[]> {
   const out: Suggestion[] = [];
   const typed = q.includes("#") ? parseLolId(q) : null;
-  if (typed) out.push({ label: `${typed.gameName}#${typed.tagLine}`, href: `/lol/joueurs/euw1/${riotIdSlug(typed.gameName, typed.tagLine)}`, detail: "EUW", group: "Joueur" });
+  if (typed) out.push({ label: `${typed.gameName}#${typed.tagLine}`, href: `/${game}/joueurs/euw1/${riotIdSlug(typed.gameName, typed.tagLine)}`, detail: "EUW", group: "Joueur" });
   const db = await getDb().catch(() => null);
   if (db) {
     const known = await searchKnown(db, q).catch(() => []);
     for (const k of known) {
-      const href = `/lol/joueurs/${k.platform}/${riotIdSlug(k.gameName, k.tagLine)}`;
+      const href = `/${game}/joueurs/${k.platform}/${riotIdSlug(k.gameName, k.tagLine)}`;
       if (!out.some((o) => o.href === href)) out.push({ label: `${k.gameName}#${k.tagLine}`, href, detail: LOL_PLATFORMS[k.platform].label, group: "Joueur" });
     }
   }
@@ -109,6 +109,8 @@ async function suggest(source: Source, q: string, lang: Lang): Promise<Suggestio
   switch (source) {
     case "joueurs-lol":
       return lolPlayers(q);
+    case "joueurs-tft":
+      return lolPlayers(q, "tft");
     case "lol": {
       const [players, champs, items] = await Promise.all([lolPlayers(q), suggest("champions", q, lang), suggest("objets", q, lang)]);
       return [...players.slice(0, 6), ...champs.slice(0, 5), ...items.slice(0, 3)];
@@ -178,15 +180,16 @@ async function suggest(source: Source, q: string, lang: Lang): Promise<Suggestio
       return mine;
     }
     case "tft": {
-      const d = await getTft();
-      if (!d) return [];
+      const [d, players] = await Promise.all([getTft(), lolPlayers(q, "tft")]);
+      if (!d) return players;
       const all = [
         ...d.champions.map((x) => ({ ...x, href: `/tft/champions/${x.id}`, group: "Champion", direct: true })),
         ...d.traits.map((x) => ({ ...x, href: "/tft/traits", group: "Trait", direct: false })),
         ...d.items.map((x) => ({ ...x, href: `/tft/objets/${x.id}`, group: "Objet", direct: true })),
         ...d.augments.map((x) => ({ ...x, href: "/tft/augments", group: "Augment", direct: false })),
       ];
-      return fuzzyRank(q, all, (x) => [x.name], (x) => x.name).map((x) => ({ label: x.name, href: x.direct ? x.href : `${x.href}?q=${encodeURIComponent(x.name)}`, icon: x.icon, group: x.group }));
+      const found = fuzzyRank(q, all, (x) => [x.name], (x) => x.name).map((x) => ({ label: x.name, href: x.direct ? x.href : `${x.href}?q=${encodeURIComponent(x.name)}`, icon: x.icon, group: x.group }));
+      return [...players.slice(0, 5), ...found];
     }
     case "champions":
       return fuzzyRank(q, await getChampions(), (c) => [c.name, c.id, c.title], (c) => c.name).map((c) => ({

@@ -13,6 +13,7 @@ import { VideoCard } from "@/games/aoe4/components/video-card";
 import { latest } from "@/games/aoe4/youtube/feed";
 import { getTft } from "@/games/tft/data/ddragon";
 import { tftVideos } from "@/games/tft/youtube/client";
+import { MyTftGames } from "@/games/tft/components/my-games";
 import { TftSources } from "@/games/tft/components/tft-parts";
 
 export const generateMetadata = () => seoPage("tft", "/tft");
@@ -93,7 +94,6 @@ export default async function TftHome() {
         <form action="/tft/champions" role="search" className="mx-auto flex max-w-[1040px] flex-col items-stretch gap-2.5 sm:flex-row sm:items-center">
           <Autocomplete
             source="tft"
-            quick={false}
             label={t("searchLabel")}
             placeholder={t("searchPlaceholder")}
             className="flex-1"
@@ -102,6 +102,12 @@ export default async function TftHome() {
           <button className="btn-press h-12 shrink-0 bg-brand px-6 font-bold text-on-brand sm:h-[52px]">{t("search")}</button>
         </form>
       </section>
+
+      {OPEN.tftPlayers && (
+        <Suspense fallback={<div className="h-48 animate-pulse rounded-xl bg-muted/60" />}>
+          <MyTftGames />
+        </Suspense>
+      )}
 
       <section className="space-y-3">
         <Suspense fallback={<div className="h-20 animate-pulse rounded-xl bg-muted/60" />}>
@@ -126,7 +132,7 @@ export default async function TftHome() {
                 ["/tft/joueurs", t("playersTitle")],
               ] as const
             ).map(([href, label]) =>
-              OPEN.tft ? (
+              (href === "/tft/joueurs" ? OPEN.tftPlayers : OPEN.tft) ? (
                 <Link key={href} href={href} className="rounded-lg border border-border px-3 py-1.5 text-sm hover:border-info/60">
                   {label}
                 </Link>

@@ -5,6 +5,8 @@ import { Link } from "@/i18n/navigation";
 import { clock, gameDay, gameHour, num, type Lang } from "@/i18n/format";
 import { cn } from "@/lib/utils";
 import { insightsFor } from "../analysis/insights";
+import { titlesFor } from "../analysis/titles";
+import { RankTag } from "./rank-tag";
 import { mvpAndAce, type RatedPlayer } from "../analysis/rating";
 import type { RawMatch, RawParticipant } from "../riot/match";
 import { riotIdSlug, type Platform } from "../riot/regions";
@@ -58,6 +60,8 @@ export function GameCard({
   const keystone = ks ? dd.keystones.get(ks) : undefined;
   const when = m.info.gameEndTimestamp ?? m.info.gameCreation;
   const tips = insightsFor(m, p, lang);
+  const titles = titlesFor(m, p, lang);
+  const flex = m.info.queueId === 440;
   const analysis = `${hrefBase}/parties/${encodeURIComponent(m.metadata.matchId)}`;
   const sides = arena
     ? [...new Set(rated.map((r) => r.p.subteamPlacement ?? 0))].sort((a, b) => a - b).map((pl) => ({ key: `a${pl}`, title: t("place", { n: pl }), players: side(rated, (x) => (x.subteamPlacement ?? 0) === pl) }))
@@ -83,6 +87,15 @@ export function GameCard({
               <span className="truncate">{queueName(t, m.info.queueId)}</span>
               {tag && <span className="rounded bg-mustard/20 px-1.5 text-xs font-bold text-mustard">{tag}</span>}
             </p>
+            {titles.length > 0 && (
+              <p className="mt-0.5 flex flex-wrap gap-1">
+                {titles.slice(0, 2).map((x) => (
+                  <span key={x.id} title={x.hint} className="rounded-full border border-border px-2 text-[11px] text-muted-foreground">
+                    {x.label}
+                  </span>
+                ))}
+              </p>
+            )}
             <p className="text-xs text-muted-foreground">
               {clock(m.info.gameDuration)} · {gameDay(when, lang)} {gameHour(when, lang)}
             </p>
@@ -101,6 +114,9 @@ export function GameCard({
         </div>
         <div className="ml-auto flex items-center gap-2">
           {!remake && <Score rating={me.rating} lang={lang} />}
+          <Link href={analysis} aria-label={t("fullAnalysis")} title={t("fullAnalysis")} className="grid size-9 place-items-center rounded-lg border border-border hover:border-brand hover:text-brand-text">
+            <ArrowRight className="size-4" aria-hidden />
+          </Link>
           <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden />
         </div>
       </summary>
@@ -115,6 +131,7 @@ export function GameCard({
                   <li key={r.p.puuid} className={cn("flex items-center gap-2 rounded-md px-1.5 py-1 text-xs", r.p.puuid === puuid && "bg-brand/10 ring-1 ring-brand/40")}>
                     <ChampIcon dd={dd} p={r.p} size={26} />
                     <PlayerLink p={r.p} platform={platform} className="min-w-0 flex-1" />
+                    {!arena && <RankTag platform={platform} puuid={r.p.puuid} flex={flex} />}
                     <span className="score w-16 shrink-0 text-right">{kdaText(r.p)}</span>
                     <span className="hidden w-20 shrink-0 sm:block" title={t("damage")}>
                       <span className="block h-1.5 rounded-full bg-muted">

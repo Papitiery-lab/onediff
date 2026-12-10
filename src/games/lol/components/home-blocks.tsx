@@ -7,6 +7,7 @@ import { VideoCard } from "@/games/aoe4/components/video-card";
 import { latest } from "@/games/aoe4/youtube/feed";
 import { getChampions, getItems, getRunes, type Lang } from "@/games/lol/data/ddragon";
 import { getPatchChanges, getPatches } from "@/games/lol/data/patch";
+import { regionOf } from "@/games/lol/esport/region";
 import { MatchRow, TeamLogo, tournamentHref } from "@/games/lol/esport/components";
 import { getOverview } from "@/games/lol/esport/data";
 import { matchLists } from "@/games/lol/esport/model";
@@ -81,6 +82,7 @@ export async function EsportBlock() {
                   <span className="min-w-0">
                     <span className="block truncate font-semibold">{x.winner}</span>
                     <span className="block truncate text-xs text-muted-foreground">{x.name}</span>
+                    {regionOf(x.name, lang) && <span className="block truncate text-xs text-muted-foreground">{regionOf(x.name, lang)}</span>}
                   </span>
                 </Link>
               </li>

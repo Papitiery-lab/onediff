@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildStats, compareToTop, toTopBuild, type TopBuild } from "./topbuilds";
+import { buildStats, compareToTop, splitTrees, toTopBuild, treeUsage, type TopBuild, type TreeNode } from "./topbuilds";
 
 const profile = (name: string, head: number, enchant: number | null, code: string | null, ilvl = 640) => ({
   name, realm: "Hyjal", region: "eu", class: "Mage", active_spec_name: "Fire",
@@ -83,5 +83,32 @@ describe("talent tree stats", () => {
     expect(n.share).toBe(1);
     expect(n.entries.map((e) => e.count)).toEqual([1, 2]);
     expect(s.tree.find((t) => t.id === 8)!.sub).toBe(5);
+  });
+});
+
+describe("splitTrees", () => {
+  const node = (id: number, x: number, y: number, sub = 0): TreeNode => ({ id, x, y, sub, entries: [], count: 1, share: 1 });
+  it("cuts the class tree from the spec tree at the widest empty stretch", () => {
+    const t = [node(1, 600, 0), node(2, 1200, 600), node(3, 2400, 0), node(4, 9000, 0), node(5, 9600, 600), node(6, 3000, 0, 7)];
+    const r = splitTrees(t);
+    expect(r.classNodes.map((n) => n.id)).toEqual([1, 2, 3]);
+    expect(r.specNodes.map((n) => n.id)).toEqual([4, 5]);
+    expect(r.heroes).toEqual([7]);
+  });
+  it("keeps one tree when there is no wide gap", () => {
+    const r = splitTrees([node(1, 0, 0), node(2, 600, 0), node(3, 1800, 0)]);
+    expect(r.classNodes).toHaveLength(3);
+    expect(r.specNodes).toHaveLength(0);
+  });
+});
+
+describe("treeUsage", () => {
+  const pick = (id: number, share: number, name: string): TreeNode => ({ id, x: 0, y: 0, sub: 0, entries: [{ name, icon: null, share, count: 1 } as TreeNode["entries"][number]], count: 1, share });
+  it("rings the game nodes by how many of the best took them, by id then by name", () => {
+    const game = [{ id: 1, names: ["A"] }, { id: 2, names: ["B"] }, { id: 3, names: ["Chaos"] }, { id: 4, names: ["Z"] }];
+    const r = treeUsage(game, [pick(1, 1, "A"), pick(2, 0.4, "B"), pick(99, 0.1, "chaos")]);
+    expect(r.tones).toEqual({ 1: "on", 2: "mid", 3: "off", 4: "off" });
+    expect(r.usage[3].share).toBe(0.1);
+    expect(r.usage[4]).toBeUndefined();
   });
 });

@@ -7,7 +7,7 @@ import { toast } from "@/components/common/toaster";
 import { Link, useRouter } from "@/i18n/navigation";
 import type { Lang } from "@/i18n/format";
 import { cn } from "@/lib/utils";
-import { effectiveness, ITEMS, MOVES, moveName, speciesById, speciesByName, speciesName, TYPE_COLOR, type PType, abilityName, itemName } from "../dex";
+import { effectiveness, ITEMS, MOVES, moveName, speciesById, speciesByName, speciesName, TYPE_COLOR, type PType, abilityName, itemName, descText } from "../dex";
 import type { SetData } from "../showdown";
 import { LogReader, type LogEntry } from "../arena/log";
 import { reviewBattle } from "../arena/review";
@@ -1026,7 +1026,7 @@ function MoveTip({ id, lang }: { id: string; lang: Lang }) {
         <span>{t("tipAcc")} <b>{mv.acc ? `${mv.acc} %` : "–"}</b></span>
         <span>{t("tipPrio")} <b>{mv.prio > 0 ? `+${mv.prio}` : mv.prio}</b></span>
       </span>
-      {mv.desc && <span className="block leading-snug text-muted-foreground">{mv.desc}</span>}
+      {descText(mv, lang) && <span className="block leading-snug text-muted-foreground">{descText(mv, lang)}</span>}
     </span>
   );
 }

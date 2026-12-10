@@ -72,6 +72,18 @@ describe("storage", () => {
   });
 });
 
+describe("rank brackets", () => {
+  it("sums games from the chosen rank up", async () => {
+    const pg = new PGlite();
+    const db: Db = { query: async (text, params) => (await pg.query(text, params)).rows as never };
+    await addMatches(db, [{ ...game("g1"), tier: "GOLD" }, { ...game("d1"), tier: "DIAMOND" }, { ...game("d2"), tier: "DIAMOND" }], "16.23");
+    expect((await loadCounts(db, "16.23", "BRONZE")).matches).toBe(3);
+    expect((await loadCounts(db, "16.23", "GOLD")).matches).toBe(3);
+    expect((await loadCounts(db, "16.23", "EMERALD")).matches).toBe(2);
+    expect((await loadCounts(db, "16.23", "CHALLENGER")).matches).toBe(0);
+  });
+});
+
 describe("collecting", () => {
   it("reads league players, then their unseen games", async () => {
     const calls: string[] = [];
@@ -96,6 +108,6 @@ describe("collecting", () => {
     expect(r.matches.map((m) => m.metadata.matchId)).toEqual(["EUW1_2"]);
     expect(r.skipped).toBe(1);
     expect(calls.filter((c) => c.startsWith("europe/lol/match/v5/matches/EUW1"))).toHaveLength(1);
-    expect(calls.some((c) => c.startsWith("euw1/lol/league/v4/entries/RANKED_SOLO_5x5/EMERALD/I?page=1"))).toBe(true);
+    expect(calls.some((c) => c.startsWith("euw1/lol/league/v4/entries/RANKED_SOLO_5x5/IRON/I?page=1"))).toBe(true);
   });
 });

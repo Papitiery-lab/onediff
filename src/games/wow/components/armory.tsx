@@ -2,7 +2,7 @@
 import { getTranslations } from "next-intl/server";
 import { Activity, Crosshair, Gauge, Heart, Layers, Sparkles, Sword, type LucideIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { TalentGrid, type Tone } from "@/games/wow/components/talent-grid";
+import { TalentGrid, type Tone, type Usage } from "@/games/wow/components/talent-grid";
 import { QUALITY_COLOR, type Armory, type ArmoryItem, type TalentNode, type TalentTree } from "@/games/wow/blizzard";
 
 const LEFT = ["HEAD", "NECK", "SHOULDER", "BACK", "CHEST", "WRIST"];
@@ -123,10 +123,10 @@ export async function ArmorySection({ armory, name, subtitle, ilvl }: { armory: 
 export type { Tone };
 
 /** One tree of a spec: node tones computed here (chosen talents lit), drawn by the client grid (icons, links, tap for details). */
-export function Tree({ title, nodes, selected, tone, hint }: { title: string; nodes: TalentNode[]; selected: Set<number>; tone?: (n: TalentNode) => Tone; hint?: string }) {
+export function Tree({ title, nodes, selected, tone, hint, usage }: { title: string; nodes: TalentNode[]; selected: Set<number>; tone?: (n: TalentNode) => Tone; hint?: string; usage?: Usage }) {
   if (nodes.length === 0) return null;
   const tones = Object.fromEntries(nodes.map((n) => [n.id, tone ? tone(n) : n.talentIds.some((id) => selected.has(id)) ? "on" : "off"])) as Record<number, Tone>;
-  return <TalentGrid title={title} nodes={nodes} tones={tones} hint={hint} />;
+  return <TalentGrid title={title} nodes={nodes} tones={tones} hint={hint} usage={usage} />;
 }
 
 /** A real talent tree: every node of the class and spec trees at its place, the chosen ones lit. */

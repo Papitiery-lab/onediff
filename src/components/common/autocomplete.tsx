@@ -78,7 +78,8 @@ export function Autocomplete({
   const players = source === "joueurs-aoe4" || source === "aoe4";
   const accounts = useQuickAccounts(players && quick);
   // LoL search: the player's own and favorite Riot IDs, all before typing; on the home search only those that match.
-  const riotOnly = source === "lol" || source === "joueurs-lol";
+  const riotGame = source === "tft" || source === "joueurs-tft" ? "tft" : "lol";
+  const riotOnly = source === "lol" || source === "joueurs-lol" || riotGame === "tft";
   const riot = useQuickRiot((riotOnly || source === "tout") && quick);
   // WoW character search: the visitor's favorite characters and guilds (kept in this browser and account), all of them before typing, then those that match.
   const wowFavs = useFavs(source === "wow");
@@ -100,7 +101,7 @@ export function Autocomplete({
       return query ? fuzzyRank(query, favs, (x) => [x.label, x.detail ?? ""], (x) => x.label, 6) : favs.slice(0, 8);
     }
     if (riotOnly || source === "tout") {
-      const mine = riot.map((r) => ({ label: r.name, href: r.lol, group: t(r.kind === "mine" ? "mine" : "favorite"), game: "lol" }));
+      const mine = riot.map((r) => ({ label: r.name, href: r[riotGame], group: t(r.kind === "mine" ? "mine" : "favorite"), game: riotGame }));
       if (riotOnly) return query ? fuzzyRank(query, mine, (x) => [x.label], (x) => x.label, 4) : mine.slice(0, 8);
       if (query) return fuzzyRank(query, mine, (x) => [x.label], (x) => x.label, 3);
     }
@@ -112,7 +113,7 @@ export function Autocomplete({
       group: t(a.kind === "mine" ? "mine" : "favorite"),
     }));
     return query ? fuzzyRank(query, list, (x) => [x.label], (x) => x.label, 4) : list.slice(0, 8);
-  }, [accounts, riot, riotOnly, wowFavs, source, query, t]);
+  }, [accounts, riot, riotOnly, riotGame, wowFavs, source, query, t]);
 
   useEffect(() => {
     if (query.length < min) return;

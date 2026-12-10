@@ -21,7 +21,7 @@ type Raw = {
   begin_at?: string | null;
   status?: string;
   winner_id?: number | null;
-  opponents?: { opponent?: { id?: number; name?: string } }[];
+  opponents?: { opponent?: { id?: number; name?: string; image_url?: string | null } }[];
   league?: { name?: string } | null;
   serie?: { full_name?: string; name?: string } | null;
   tournament?: { tier?: string | null } | null;
@@ -38,6 +38,7 @@ export function parsePandaMatch(r: Raw): PandaMatch | null {
     key: String(r.id),
     date: r.scheduled_at ?? r.begin_at ?? null,
     opponents: [names[0] ?? null, names[1] ?? null],
+    logos: [r.opponents?.[0]?.opponent?.image_url ?? null, r.opponents?.[1]?.opponent?.image_url ?? null],
     winner: winnerSide === 0 ? 1 : winnerSide === 1 ? 2 : 0,
     games: [],
     label,

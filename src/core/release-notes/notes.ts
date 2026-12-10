@@ -27,6 +27,19 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("League of Legends et TFT", "League of Legends and TFT"),
+        items: [
+          b("Tier list solo LoL par rang : choisis Bronze+, Or+, Diamant+… jusqu'à Challenger+.", "LoL solo tier list by rank: pick Bronze+, Gold+, Diamond+… up to Challenger+."),
+          b("Historique des rangs : ton rang est gardé à chaque visite, avec ton meilleur rang atteint.", "Rank history: your rank is saved at each visit, with the best rank you reached."),
+          b("Nouvel onglet Regarder (LoL) : les meilleurs joueurs du serveur et leur dernière partie, à analyser.", "New Watch tab (LoL): the server's best players and their latest game, ready to analyze."),
+          b("TFT : recherche de joueurs, rangs, parties dépliables avec compo, traits, augments et conseils.", "TFT: player search, ranks, collapsible games with comp, traits, augments and tips."),
+          b("Chaque partie LoL a maintenant une flèche qui ouvre directement l'analyse, des titres (le boucher, le savant, l'insaisissable…) et le rang des 10 joueurs.", "Every LoL game now has an arrow that opens the analysis directly, titles (the butcher, the scholar, the untouchable…) and the rank of all 10 players."),
+          b("Mes comptes LoL cumulés : historique des rangs et parties de tous tes comptes mélangés.", "My combined LoL accounts: rank history and games of all your accounts mixed."),
+          b("E-sport LoL : la région ou le pays de chaque tournoi, et les logos d'équipes sur la page Pronostics.", "LoL esports: the region or country of each tournament, and team logos on the Predictions page."),
+          b("Mon profil LoL et TFT : tes comptes, ton rang et tes dernières parties au même endroit ; accueil TFT avec tes dernières parties.", "My LoL and TFT profile: your accounts, rank and latest games in one place; TFT home with your latest games."),
+        ],
+      },
+      {
         title: b("League of Legends", "League of Legends"),
         items: [
           b("Recherche avec suggestions de Riot ID, tes comptes et favoris en tête (aussi dans la recherche générale).", "Search with Riot ID suggestions, your accounts and favourites first (also in the general search)."),
@@ -34,6 +47,22 @@ export const NOTES: ReleaseNote[] = [
           b("Analyse complète de chaque partie : note 1DIFF, axes, conseils, comparaison des équipes, MVP et ACE.", "Full analysis of every game: 1DIFF score, axes, tips, team comparison, MVP and ACE."),
           b("Statistiques cumulées de tous tes comptes LoL, et accueil avec tes 4 dernières parties.", "Combined stats of all your LoL accounts, and a home with your 4 latest games."),
           b("Mon compte : AoE IV, LoL et TFT ont chacun leur bloc, cliquable vers le bon profil.", "My account: AoE IV, LoL and TFT each get their own block, linking to the right profile."),
+        ],
+      },
+      {
+        title: b("WoW", "WoW"),
+        items: [
+          b("L'arbre « Talents les plus joués » sépare maintenant l'arbre de classe et l'arbre de spécialisation : plus de trous, plus de défilement à n'en plus finir.", "The “Most played talents” tree now splits the class tree from the spec tree: no more gaps or endless sideways scrolling."),
+          b("« Talents les plus joués » prend le même dessin que ta fiche perso : arbre du jeu avec liens entre talents, talents rarement pris en grisé, et le pourcentage des meilleurs joueurs sur chaque talent.", "“Most played talents” now uses the same drawing as your character sheet: the game's tree with links between talents, rarely taken talents greyed out, and the share of the best players on each talent."),
+          b("Les fiches de personnage WoW s'affichent par morceaux : l'en-tête et le Mythique+ arrivent d'abord, l'équipement, les talents, le JcJ et Warcraft Logs suivent sans bloquer la page.", "WoW character sheets now load in pieces: the header and Mythic+ come first, gear, talents, PvP and Warcraft Logs follow without blocking the page."),
+          b("Quand tu ouvres la fiche d'un autre joueur, l'onglet « Moi » ne s'allume plus : tu restes là où tu étais.", "When you open another player's sheet, the “Me” tab no longer lights up: you stay where you were."),
+        ],
+      },
+      {
+        title: b("Age of Empires IV : accueil et Regarder", "Age of Empires IV: home and Watch"),
+        items: [
+          b("Sur l'accueil, la note 1DIFF d'une partie affiche de nouveau son explication au survol : elle était cachée par le cadre de la carte.", "On the home page, a game's 1DIFF rating shows its explanation on hover again: the tile's frame was hiding it."),
+          b("« Regarder » s'ouvre plus vite : la dernière liste s'affiche tout de suite et se met à jour en arrière-plan, et les parties arrivent par paquets avec un bouton « Voir plus ».", "\"Watch\" opens faster: the last list shows at once and refreshes in the background, and games come in batches with a \"Show more\" button."),
         ],
       },
       {
@@ -64,6 +93,13 @@ export const NOTES: ReleaseNote[] = [
         title: b("AoE IV", "AoE IV"),
         items: [
           b("Fiche d'un joueur pro : si Liquipedia est lent ou indisponible, on garde la dernière fiche connue, ou au moins ses parties classées et ses civilisations en tournoi.", "Pro player page: when Liquipedia is slow or down, we keep the last known sheet, or at least their ranked games and tournament civilizations."),
+        ],
+      },
+      {
+        title: b("TFT", "TFT"),
+        items: [
+          b("Simulateur de combat : un tableau des dégâts par champion s'affiche pendant le combat, se met à jour en direct (dégâts, subis, soins, boucliers, sorts) et reste après le combat.", "Combat simulator: a per-champion damage table shows during the fight, updates live (damage, taken, healing, shields, casts) and stays after the fight."),
+          b("Simulateur de combat : un clic sur une unité la sélectionne pour régler ses étoiles et ses objets, sans plus d'échange accidentel. Pour intervertir deux unités, glisse-en une sur l'autre.", "Combat simulator: a click on a unit selects it to set its stars and items, with no more accidental swaps. To swap two units, drag one onto the other."),
         ],
       },
       {

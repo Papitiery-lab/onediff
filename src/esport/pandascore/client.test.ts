@@ -20,6 +20,7 @@ describe("PandaScore matches", () => {
       opponents: ["Vitality", "NAVI"],
       winner: 2,
       games: [],
+      logos: [null, null],
       label: "IEM · Katowice 2026",
       tier: "s",
     });

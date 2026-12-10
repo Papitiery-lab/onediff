@@ -126,7 +126,7 @@ async function LastGames() {
                   ))}
               </span>
               <span className="flex items-center justify-between gap-2 border-t border-border pt-3">
-                {d?.rating != null ? <ScoreBox score={d.rating} axes={d.ratingAxes} /> : <span />}
+                {d?.rating != null ? <ScoreBox score={d.rating} axes={d.ratingAxes} tip={{ align: "left", placement: "top", compact: true }} /> : <span />}
                 {diff !== null && <EloPill diff={diff} />}
               </span>
             </Link>

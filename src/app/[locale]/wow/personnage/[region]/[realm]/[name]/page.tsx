@@ -21,36 +21,72 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/wow/pers
   return { title: `${decodeURIComponent(name)} (${decodeURIComponent(realm)})` };
 }
 
-async function Fiche({ params, searchParams }: { params: Promise<{ region: string; realm: string; name: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const [{ region, realm: rawRealm, name: rawName }, sp] = await Promise.all([params, searchParams]);
-  if (!isRegion(region)) notFound();
-  const realm = decodeURIComponent(rawRealm);
-  const name = decodeURIComponent(rawName);
-  const [t, lang] = await Promise.all([getTranslations("Wow"), getLocale() as Promise<Lang>]);
-  const loc = lang === "fr" ? "fr_FR" : "en_GB";
-  const [rioRaw, bliz, armory, extras, season, logs] = await Promise.all([
-    getCharacter(region, realm, name, lang),
-    getBlizzardCharacter(region, realm, name, loc),
-    getArmory(region, realm, name, loc),
-    getCharacterExtras(region, realm, name, loc),
-    getSeason(),
-    getCharacterLogs(region, realm, name),
-  ]);
-  const rio = rioRaw && rioRaw !== "missing" ? rioRaw : null;
-  if (!rio && !bliz) return rioRaw === null ? <EmptyState>{t("rioDown")}</EmptyState> : <NotFoundHelp message={t("notFound", { name, realm, region: region.toUpperCase() })} name={name} />;
+type CharKey = { region: string; realm: string; name: string; loc: string };
 
-  const activeSpec = armory?.specs.find((x) => x.active) ?? armory?.specs.find((x) => x.talents.length > 0);
-  const tree = activeSpec?.specId ? await getTalentTree(activeSpec.specId, loc, region) : null;
-
-  const title = rio?.name ?? bliz!.name;
-  const cls = rio?.cls ?? bliz?.cls ?? "";
-  const specName = rio?.spec ?? bliz?.spec ?? activeSpec?.spec ?? null;
-  const ilvl = rio?.ilvl ?? bliz?.ilvl ?? null;
+/** The guild line: waits for the armory profile (cached), the page shows the Raider.io guild name meanwhile. */
+async function GuildAsync({ region, realm, name, loc, guildName, label }: CharKey & { guildName: string | null; label: string }) {
+  const extras = await getCharacterExtras(region, realm, name, loc);
   const guild = extras?.guild ?? null;
-  const guildName = rio?.guild ?? bliz?.guild ?? null;
-  const meta = [bliz?.level ? t("sheetLevel", { n: bliz.level }) : null, specName && `${specName} ${cls}`.trim(), rio?.race ?? bliz?.race, ilvl && t("ilvl", { n: Math.round(ilvl) })].filter(Boolean).join(" · ");
+  if (!guild && !guildName) return null;
+  return <GuildText label={label} guild={guild} name={guildName} region={region} />;
+}
+
+function GuildText({ label, guild, name, region }: { label: string; guild: { realmSlug: string; name: string } | null; name: string | null; region: string }) {
+  return (
+    <p className="min-w-0 text-sm break-words">
+      <span className="text-muted-foreground">{label} </span>
+      {guild ? <GuildLink region={region} realmSlug={guild.realmSlug} name={guild.name} label={`<${guild.name}>`} /> : <span className="font-medium">{`<${name}>`}</span>}
+    </p>
+  );
+}
+
+/** Raider.io's picture comes with the page; without it the armory has the portrait. */
+async function AvatarAsync({ region, realm, name, loc }: CharKey) {
+  const armory = await getArmory(region, realm, name, loc);
+  return armory?.avatar ? <img src={armory.avatar} alt="" width={72} height={72} className="size-14 shrink-0 rounded-xl border border-border sm:size-[72px]" /> : null;
+}
+
+async function RatingsAsync({ region, realm, name, loc, mplus, season }: CharKey & { mplus: number | null; season?: string }) {
+  const [extras, seasons] = await Promise.all([getCharacterExtras(region, realm, name, loc), getSeason()]);
+  const names = Object.fromEntries((seasons?.all ?? []).map((x) => [x.slug, x.name]));
+  return <RatingsStrip mplus={mplus} season={season ? (names[season] ?? season) : undefined} extras={extras} />;
+}
+
+/** Equipment and talent tree: the tree needs the active spec from the armory, so it comes after it, inside its own block. */
+async function ArmoryAsync({ region, realm, name, loc, title, ilvl, meta }: CharKey & { title: string; ilvl: number | null; meta: string }) {
+  const armory = await getArmory(region, realm, name, loc);
+  if (!armory) return null;
+  const activeSpec = armory.specs.find((x) => x.active) ?? armory.specs.find((x) => x.talents.length > 0);
+  const tree = activeSpec?.specId ? await getTalentTree(activeSpec.specId, loc, region) : null;
+  return (
+    <>
+      <ArmorySection armory={armory} name={title} ilvl={ilvl} subtitle={meta} />
+      {tree && activeSpec && <TalentTreeSection tree={tree} selected={activeSpec.talents.map((x) => x.id)} spec={activeSpec.spec} />}
+    </>
+  );
+}
+
+/** Warcraft Logs, PvP, professions, achievements: the slow tail of the sheet, streamed after the rest. */
+async function TailAsync({ region, realm, name, loc, lang }: CharKey & { lang: Lang }) {
+  const [extras, logs] = await Promise.all([getCharacterExtras(region, realm, name, loc), getCharacterLogs(region, realm, name)]);
+  return (
+    <>
+      {logs && logs.bosses.length > 0 && <LogsBlock logs={logs} url={`${WCL}/character/${region}/${realm}/${encodeURIComponent(name)}`} />}
+      {extras && <PvpBlock extras={extras} />}
+      <div className="grid gap-4 lg:grid-cols-2">
+        {extras && <ProfessionsBlock extras={extras} />}
+        {extras && <AchievementsBlock extras={extras} lang={lang} />}
+      </div>
+
+    </>
+  );
+}
+
+/** Mythic+ score, seasons, best runs, recent runs and raids: the Raider.io part, which also waits for the season list. */
+async function MplusAsync({ rio, objective, region, realm, name, lang }: { rio: Exclude<Awaited<ReturnType<typeof getCharacter>>, "missing" | null> | null; objective: ReturnType<typeof readGoal>; region: string; realm: string; name: string; lang: Lang }) {
+  const [t, season] = await Promise.all([getTranslations("Wow"), getSeason()]);
   const seasonNames = Object.fromEntries((season?.all ?? []).map((s) => [s.slug, s.name]));
-  const goal = rio ? goalProgress(rio.score.all, readGoal(sp.objectif)) : null;
+  const goal = rio ? goalProgress(rio.score.all, objective) : null;
   const weakest = rio ? [...rio.best].sort((a, b) => a.score - b.score).slice(0, 3).map((r) => r.short) : [];
   const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
   const dungeons = season?.dungeons ?? [];
@@ -63,41 +99,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ region: strin
   for (const r of extra) rows.push({ d: { name: r.dungeon, short: r.short, icon: null }, r });
 
   return (
-    <div className="space-y-6">
-      <header className="space-y-3">
-        <div className="flex items-start gap-3 sm:gap-4">
-          {(rio?.thumbnail ?? armory?.avatar) && <img src={(rio?.thumbnail ?? armory?.avatar)!} alt="" width={72} height={72} className="size-14 shrink-0 rounded-xl border border-border sm:size-[72px]" />}
-          <div className="min-w-0 flex-1">
-            <h1 className="flex items-center gap-2 text-2xl leading-tight font-semibold tracking-tight break-words sm:text-4xl">
-              {cls && <Suspense fallback={null}><ClassIcon cls={cls} spec={specName} size={32} /></Suspense>}
-              <span className="min-w-0">{title}</span>
-            </h1>
-            <p className="text-sm text-muted-foreground sm:text-base">
-              {(rio?.realm ?? bliz?.realm ?? realm)} · {region.toUpperCase()} · {meta}
-            </p>
-          </div>
-          <div className="hidden shrink-0 sm:block">
-            <FavoriteButton fav={{ href: `/wow/personnage/${region}/${realm}/${encodeURIComponent(name)}`, label: title, sub: `${realm} · ${region.toUpperCase()}` }} />
-          </div>
-        </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          {(guild || guildName) && (
-            <p className="min-w-0 text-sm break-words">
-              <span className="text-muted-foreground">{t("guildOf")} </span>
-              {guild ? <GuildLink region={region} realmSlug={guild.realmSlug} name={guild.name} label={`<${guild.name}>`} /> : <span className="font-medium">{`<${guildName}>`}</span>}
-            </p>
-          )}
-          <div className="sm:hidden">
-            <FavoriteButton fav={{ href: `/wow/personnage/${region}/${realm}/${encodeURIComponent(name)}`, label: title, sub: `${realm} · ${region.toUpperCase()}` }} />
-          </div>
-        </div>
-      </header>
-
-      <RatingsStrip mplus={rio?.score.all ?? null} season={rio ? (seasonNames[rio.season ?? ""] ?? rio.season ?? undefined) : undefined} extras={extras} />
-
-      {armory && <ArmorySection armory={armory} name={title} ilvl={ilvl} subtitle={meta} />}
-      {armory && tree && activeSpec && <TalentTreeSection tree={tree} selected={activeSpec.talents.map((x) => x.id)} spec={activeSpec.spec} />}
-
+    <>
       <section className="rounded-xl border border-border bg-card p-4 sm:p-5">
         {rio && goal ? (
           <>
@@ -179,12 +181,79 @@ async function Fiche({ params, searchParams }: { params: Promise<{ region: strin
         </section>
       )}
 
-      {logs && logs.bosses.length > 0 && <LogsBlock logs={logs} url={`${WCL}/character/${region}/${realm}/${encodeURIComponent(name)}`} />}
-      {extras && <PvpBlock extras={extras} />}
-      <div className="grid gap-4 lg:grid-cols-2">
-        {extras && <ProfessionsBlock extras={extras} />}
-        {extras && <AchievementsBlock extras={extras} lang={lang} />}
-      </div>
+    </>
+  );
+}
+
+async function Fiche({ params, searchParams }: { params: Promise<{ region: string; realm: string; name: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const [{ region, realm: rawRealm, name: rawName }, sp] = await Promise.all([params, searchParams]);
+  if (!isRegion(region)) notFound();
+  const realm = decodeURIComponent(rawRealm);
+  const name = decodeURIComponent(rawName);
+  const [t, lang] = await Promise.all([getTranslations("Wow"), getLocale() as Promise<Lang>]);
+  const loc = lang === "fr" ? "fr_FR" : "en_GB";
+  const [rioRaw, bliz] = await Promise.all([getCharacter(region, realm, name, lang), getBlizzardCharacter(region, realm, name, loc)]);
+  const rio = rioRaw && rioRaw !== "missing" ? rioRaw : null;
+  if (!rio && !bliz) return rioRaw === null ? <EmptyState>{t("rioDown")}</EmptyState> : <NotFoundHelp message={t("notFound", { name, realm, region: region.toUpperCase() })} name={name} />;
+
+  const title = rio?.name ?? bliz!.name;
+  const cls = rio?.cls ?? bliz?.cls ?? "";
+  const specName = rio?.spec ?? bliz?.spec ?? null;
+  const ilvl = rio?.ilvl ?? bliz?.ilvl ?? null;
+  const guildName = rio?.guild ?? bliz?.guild ?? null;
+  const meta = [bliz?.level ? t("sheetLevel", { n: bliz.level }) : null, specName && `${specName} ${cls}`.trim(), rio?.race ?? bliz?.race, ilvl && t("ilvl", { n: Math.round(ilvl) })].filter(Boolean).join(" · ");
+  const objective = readGoal(sp.objectif);
+  const skeleton = <div className="h-40 animate-pulse rounded-xl bg-muted/60" />;
+
+  return (
+    <div className="space-y-6">
+      <header className="space-y-3">
+        <div className="flex items-start gap-3 sm:gap-4">
+          {rio?.thumbnail ? (
+            <img src={rio.thumbnail} alt="" width={72} height={72} className="size-14 shrink-0 rounded-xl border border-border sm:size-[72px]" />
+          ) : (
+            <Suspense fallback={null}>
+              <AvatarAsync region={region} realm={realm} name={name} loc={loc} />
+            </Suspense>
+          )}
+          <div className="min-w-0 flex-1">
+            <h1 className="flex items-center gap-2 text-2xl leading-tight font-semibold tracking-tight break-words sm:text-4xl">
+              {cls && <Suspense fallback={null}><ClassIcon cls={cls} spec={specName} size={32} /></Suspense>}
+              <span className="min-w-0">{title}</span>
+            </h1>
+            <p className="text-sm text-muted-foreground sm:text-base">
+              {(rio?.realm ?? bliz?.realm ?? realm)} · {region.toUpperCase()} · {meta}
+            </p>
+          </div>
+          <div className="hidden shrink-0 sm:block">
+            <FavoriteButton fav={{ href: `/wow/personnage/${region}/${realm}/${encodeURIComponent(name)}`, label: title, sub: `${realm} · ${region.toUpperCase()}` }} />
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Suspense fallback={guildName ? <GuildText label={t("guildOf")} guild={null} name={guildName} region={region} /> : null}>
+            <GuildAsync region={region} realm={realm} name={name} loc={loc} guildName={guildName} label={t("guildOf")} />
+          </Suspense>
+          <div className="sm:hidden">
+            <FavoriteButton fav={{ href: `/wow/personnage/${region}/${realm}/${encodeURIComponent(name)}`, label: title, sub: `${realm} · ${region.toUpperCase()}` }} />
+          </div>
+        </div>
+      </header>
+
+      <Suspense fallback={<div className="h-24 animate-pulse rounded-xl bg-muted/60" />}>
+        <RatingsAsync region={region} realm={realm} name={name} loc={loc} mplus={rio?.score.all ?? null} season={rio?.season ?? undefined} />
+      </Suspense>
+
+      <Suspense fallback={skeleton}>
+        <ArmoryAsync region={region} realm={realm} name={name} loc={loc} title={title} ilvl={ilvl} meta={meta} />
+      </Suspense>
+
+      <Suspense fallback={skeleton}>
+        <MplusAsync rio={rio} objective={objective} region={region} realm={realm} name={name} lang={lang} />
+      </Suspense>
+
+      <Suspense fallback={skeleton}>
+        <TailAsync region={region} realm={realm} name={name} loc={loc} lang={lang} />
+      </Suspense>
 
       {rio && (
         <p className="text-xs text-muted-foreground">

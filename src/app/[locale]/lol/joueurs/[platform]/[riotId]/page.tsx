@@ -17,6 +17,8 @@ import { toggleRiotFavorite } from "@/games/lol/players/actions";
 import { loadProfile, type RankEntry } from "@/games/lol/players/load";
 import { riotAccounts } from "@/games/lol/players/mine";
 import { recordPlayer } from "@/games/lol/players/store";
+import { rankHistory, recordRanks } from "@/games/lol/players/history";
+import { RankHistory } from "@/games/lol/components/rank-history";
 import { hasRiotKey } from "@/games/lol/riot/client";
 import { isModeId, isPlatform, MODES, parseRiotId, PLATFORMS, riotIdSlug, type ModeId, type Platform } from "@/games/lol/riot/regions";
 
@@ -75,6 +77,11 @@ async function Profile({ params, searchParams }: { params: Promise<{ platform: s
   // What the visitor looked up feeds the suggestions of the search; own accounts and favorites say who is who.
   const db = await getDb().catch(() => null);
   if (db) await recordPlayer(db, { platform, gameName: account.gameName, tagLine: account.tagLine }).catch(() => undefined);
+  const history = db
+    ? await recordRanks(db, "lol", account.puuid, ranks)
+        .then(() => rankHistory(db, "lol", account.puuid))
+        .catch(() => [])
+    : [];
   const mine = await riotAccounts("lol").catch(() => []);
   const same = (a: { gameName: string; tagLine: string }) => a.gameName.toLowerCase() === account.gameName.toLowerCase() && a.tagLine.toLowerCase() === account.tagLine.toLowerCase();
   const isMine = mine.some((a) => a.kind === "mine" && same(a));
@@ -144,6 +151,8 @@ async function Profile({ params, searchParams }: { params: Promise<{ platform: s
         <RankCard label={t("rankedSolo")} e={ranks.find((e) => e.queueType === "RANKED_SOLO_5x5")} t={t} />
         <RankCard label={t("rankedFlex")} e={ranks.find((e) => e.queueType === "RANKED_FLEX_SR")} t={t} />
       </section>
+
+      <RankHistory rows={history} queues={[{ id: "RANKED_SOLO_5x5", label: t("rankedSolo") }, { id: "RANKED_FLEX_SR", label: t("rankedFlex") }]} />
 
       <nav aria-label={t("modes")} className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
         {MODES.map((m) => (
