@@ -3535,6 +3535,12 @@
     "patchTitle": "Patch {patch}",
     "patchCount": "{champions, plural, one {# champion modifié} other {# champions modifiés}} · {items, plural, one {# objet modifié} other {# objets modifiés}}"
   },
+  "Thanks": {
+    "title": "Merci !",
+    "lead": "Ton don nous touche vraiment.",
+    "body": "Grâce à toi, 1DIFF reste gratuit et sans pub, et on continue de construire le meilleur site de suivi de données de jeux vidéo et d'e-sport. On partage la même passion.",
+    "home": "Retour à 1DIFF"
+  },
   "Support": {
     "contact": "Une question, une idée, un bug ? Écris-nous :",
     "donate": "Soutenir 1DIFF sur Ko-fi",

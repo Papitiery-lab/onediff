@@ -54,6 +54,7 @@ export const NOTES: ReleaseNote[] = [
           b("Changer de langue (FR/EN) garde maintenant le mode jour ou nuit choisi.", "Switching language (FR/EN) now keeps the day or night mode you chose."),
           b("Pronostics : plus de jeux « bientôt » dans la liste.", "Predictions: no more “soon” games in the list."),
           b("Adresse de contact dans le pied de page et sur la page d'accueil fermée.", "Contact address in the footer and on the closed page."),
+          b("Une page de remerciement pour les donateurs.", "A thank-you page for donors."),
           b("Lien « Soutenir 1DIFF » : un don libre, sans contrepartie, qui aide à couvrir les frais.", "A “Support 1DIFF” link: a free donation, nothing in return, that helps cover the costs."),
         ],
       },

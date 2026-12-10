@@ -14,7 +14,7 @@ import { donateUrl } from "@/core/donate";
  */
 export const INVITE_COOKIE = "1diff_sid";
 
-const OPEN_PREFIXES = ["/compte", "/en/compte", "/confidentialite", "/en/confidentialite", "/connexion"];
+const OPEN_PREFIXES = ["/compte", "/en/compte", "/confidentialite", "/en/confidentialite", "/merci", "/en/merci", "/connexion"];
 
 export function isInviteOnly(env: string | undefined = process.env.SITE_ACCESS): boolean {
   return env?.trim().toLowerCase() === "invite";
