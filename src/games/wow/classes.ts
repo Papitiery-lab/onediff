@@ -23,3 +23,21 @@ export const specFromSlug = (cls: string, slug: string): string | null => CLASS_
 /** The page between a spec and its two worlds: Mythic+ (PvE) or PvP. Nothing is fetched there. */
 export const specHref = (cls: string, spec: string) => `/wow/classe/${classSlug(cls)}/${specSlug(spec)}`;
 export const pvpHref = (cls: string, spec: string, mode = "shuffle") => `/wow/pvp?${new URLSearchParams({ mode, classe: cls, spec })}`;
+
+/** Blizzard's id of each specialization (stable game constants), keyed "Class|Spec" in English: to read a spec's talent tree without an index lookup. */
+const SPEC_IDS: Record<string, number> = {
+  "Death Knight|Blood": 250, "Death Knight|Frost": 251, "Death Knight|Unholy": 252,
+  "Demon Hunter|Havoc": 577, "Demon Hunter|Vengeance": 581, "Demon Hunter|Devourer": 1480,
+  "Druid|Balance": 102, "Druid|Feral": 103, "Druid|Guardian": 104, "Druid|Restoration": 105,
+  "Evoker|Devastation": 1467, "Evoker|Preservation": 1468, "Evoker|Augmentation": 1473,
+  "Hunter|Beast Mastery": 253, "Hunter|Marksmanship": 254, "Hunter|Survival": 255,
+  "Mage|Arcane": 62, "Mage|Fire": 63, "Mage|Frost": 64,
+  "Monk|Brewmaster": 268, "Monk|Windwalker": 269, "Monk|Mistweaver": 270,
+  "Paladin|Holy": 65, "Paladin|Protection": 66, "Paladin|Retribution": 70,
+  "Priest|Discipline": 256, "Priest|Holy": 257, "Priest|Shadow": 258,
+  "Rogue|Assassination": 259, "Rogue|Outlaw": 260, "Rogue|Subtlety": 261,
+  "Shaman|Elemental": 262, "Shaman|Enhancement": 263, "Shaman|Restoration": 264,
+  "Warlock|Affliction": 265, "Warlock|Demonology": 266, "Warlock|Destruction": 267,
+  "Warrior|Arms": 71, "Warrior|Fury": 72, "Warrior|Protection": 73,
+};
+export const specIdOf = (cls: string, spec: string): number | null => SPEC_IDS[`${cls}|${spec}`] ?? null;

@@ -1,6 +1,9 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { splitTrees, type BuildStats } from "@/games/wow/topbuilds";
+import { splitTrees, treeUsage, type BuildStats } from "@/games/wow/topbuilds";
+import { getTalentTree } from "@/games/wow/blizzard";
+import { specIdOf } from "@/games/wow/classes";
+import { Tree } from "@/games/wow/components/armory";
 import { IconImg } from "@/games/wow/components/icon-img";
 import { TalentTree } from "@/games/wow/components/talent-tree";
 import { CopyField } from "@/games/wow/components/copy-field";
@@ -19,11 +22,16 @@ const Bar = ({ share }: { share: number }) => (
  * What the best players of a spec play: import strings, talent trees (class, spec, hero) with a readable tooltip, PvP talents, gear per slot
  * as cards (item picture, name, share, enchant by name), gems and races. Names, descriptions and icons come already in the visitor's language.
  */
-export async function TopBuildView({ stats }: { stats: BuildStats }) {
+export async function TopBuildView({ stats, cls, spec }: { stats: BuildStats; cls?: string; spec?: string }) {
   const [t, lang] = await Promise.all([getTranslations("Wow"), getLocale()]);
   const l = lang === "fr" ? "fr" : "en";
   const card = "rounded-xl border border-border bg-card";
   const { classNodes, specNodes, heroes } = splitTrees(stats.tree);
+  // The game's own tree (positions and links) when the spec is known and Blizzard answers: same drawing as the character sheet. Otherwise the plain layout.
+  const specId = cls && spec ? specIdOf(cls, spec) : null;
+  const game = specId ? await getTalentTree(specId, lang === "fr" ? "fr_FR" : "en_GB", "eu") : null;
+  const gameClass = game ? treeUsage(game.classNodes, stats.tree.filter((n) => n.sub === 0)) : null;
+  const gameSpec = game ? treeUsage(game.specNodes, stats.tree.filter((n) => n.sub === 0)) : null;
   return (
     <div className="space-y-8">
       <p className="text-sm text-muted-foreground">
@@ -47,8 +55,17 @@ export async function TopBuildView({ stats }: { stats: BuildStats }) {
         <section className="space-y-3">
           <h2 className="text-lg font-semibold">{t("buildsTalents")}</h2>
           <p className="text-xs text-muted-foreground">{t("topTreeHelp")}</p>
-          <TalentTree nodes={classNodes} title={t("topTreeClass")} lang={l} hint={t("topTreePick")} />
-          <TalentTree nodes={specNodes} title={t("topTreeSpec")} lang={l} hint={t("topTreePick")} />
+          {game && gameClass && gameSpec ? (
+            <div className="grid gap-6 rounded-xl border border-border bg-card p-4 lg:grid-cols-2">
+              <Tree title={t("topTreeClass")} nodes={game.classNodes} selected={new Set()} tone={(n) => gameClass.tones[n.id] ?? "off"} usage={gameClass.usage} hint={t("topTreePick")} />
+              <Tree title={t("topTreeSpec")} nodes={game.specNodes} selected={new Set()} tone={(n) => gameSpec.tones[n.id] ?? "off"} usage={gameSpec.usage} hint={t("topTreePick")} />
+            </div>
+          ) : (
+            <>
+              <TalentTree nodes={classNodes} title={t("topTreeClass")} lang={l} hint={t("topTreePick")} />
+              <TalentTree nodes={specNodes} title={t("topTreeSpec")} lang={l} hint={t("topTreePick")} />
+            </>
+          )}
           {heroes.map((h, i) => (
             <TalentTree key={h} nodes={stats.tree.filter((n) => n.sub === h)} title={t("topTreeHero", { n: i + 1 })} lang={l} hint={t("topTreePick")} />
           ))}

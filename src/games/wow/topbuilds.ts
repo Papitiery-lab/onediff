@@ -220,3 +220,27 @@ export function compareToTop(mine: TopBuild, stats: BuildStats, minShare = 0.4):
   }
   return out;
 }
+
+/**
+ * Lays the best players' picks over a game talent tree: which nodes they took (by node id, else by talent name), how many of them,
+ * and the ring of each node (orange: 70 % or more, purple: 30 % or more, grey: fewer or none). Pure.
+ */
+export function treeUsage(
+  game: { id: number; names: string[] }[],
+  picks: TreeNode[],
+): { tones: Record<number, "on" | "mid" | "off">; usage: Record<number, { share: number; entries: { name: string; share: number }[] }> } {
+  const byId = new Map(picks.map((p) => [p.id, p]));
+  const lower = (x: string) => x.toLowerCase();
+  const tones: Record<number, "on" | "mid" | "off"> = {};
+  const usage: Record<number, { share: number; entries: { name: string; share: number }[] }> = {};
+  for (const n of game) {
+    const hit = byId.get(n.id) ?? picks.find((p) => p.entries.some((e) => n.names.some((x) => lower(x) === lower(e.name))));
+    if (!hit) {
+      tones[n.id] = "off";
+      continue;
+    }
+    usage[n.id] = { share: hit.share, entries: hit.entries.map((e) => ({ name: e.name, share: e.share })) };
+    tones[n.id] = hit.share >= 0.7 ? "on" : hit.share >= 0.3 ? "mid" : "off";
+  }
+  return { tones, usage };
+}

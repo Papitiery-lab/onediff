@@ -156,7 +156,7 @@ async function Build({ bracket, cls, spec, lang }: { bracket: PvpBracketId; cls:
   return (
     <>
       <p className="text-sm text-muted-foreground">{t("pvpBuildsBasis", { n: build.players })}</p>
-      <TopBuildView stats={build.stats[lang === "fr" ? "fr" : "en"]} />
+      <TopBuildView stats={build.stats[lang === "fr" ? "fr" : "en"]} cls={cls} spec={spec} />
     </>
   );
 }
