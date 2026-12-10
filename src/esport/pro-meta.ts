@@ -69,15 +69,17 @@ export function proMeta(tournaments: TournamentPage[], drafts: Draft[], maps?: (
   }
 
   const maxPlayed = Math.max(1, ...[...rows.values()].map((r) => r.played));
-  const maxBanned = Math.max(1, ...[...rows.values()].map((r) => r.banned));
+  // Presence in the draft: a civ sniped after being picked is picked AND banned (never played), so it is
+  // the draft that shows how much pros want it. Picks and bans both count, over the best civ's total.
+  const maxPresence = Math.max(1, ...[...rows.values()].map((r) => r.picked + r.banned));
   const hasDrafts = drafts.length > 0;
   const scored = [...rows].map(([civ, r]) => {
     const adjustedWinRate = (r.wins + 5) / (r.played + 10);
     // 40 % → 0, 60 % → 1: pro win rates rarely leave that band.
     const win = clamp((adjustedWinRate - 0.4) / 0.2);
     const play = r.played / maxPlayed;
-    const ban = r.banned / maxBanned;
-    const score = hasDrafts ? 0.35 * play + 0.3 * ban + 0.35 * win : 0.5 * play + 0.5 * win;
+    const presence = (r.picked + r.banned) / maxPresence;
+    const score = hasDrafts ? 0.2 * play + 0.45 * presence + 0.35 * win : 0.5 * play + 0.5 * win;
     return { civ, ...r, adjustedWinRate, score };
   });
   scored.sort((a, b) => b.score - a.score || b.played - a.played);

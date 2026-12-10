@@ -2732,7 +2732,7 @@
     "banned": "{count, plural, one {# ban} other {# bans}}",
     "picked": "{count, plural, one {# choix} other {# choix}}",
     "winRateHelp": "Taux de victoire dans ces tournois",
-    "method": "Comment on classe : 35 % pour la présence (parties jouées), 30 % pour les bans et snipes des drafts, 35 % pour le taux de victoire, ramené vers 50 % quand une civilisation a peu de parties. Puis les 12 % les mieux notées sont S, les 20 % suivantes A, 30 % B, 23 % C et le reste D.",
+    "method": "Comment on classe : 20 % pour les parties jouées, 45 % pour l’intérêt dans les drafts (choix, bans et snipes), 35 % pour le taux de victoire, ramené vers 50 % quand une civilisation a peu de parties. Une civilisation choisie puis bannie ou snipée n’est jamais jouée : c’est pour ça qu’une civ très visée peut avoir peu de parties jouées. Puis les 12 % les mieux notées sont S, les 20 % suivantes A, 30 % B, 23 % C et le reste D.",
     "methodNoDrafts": "Comment on classe : moitié présence (parties jouées), moitié taux de victoire, ramené vers 50 % quand une civilisation a peu de parties. Ces tournois ne publient pas leurs drafts : pas de bans.",
     "sources": "Parties : pages Liquipedia des tournois S et A les plus récents. Bans et choix : drafts publics d'aoe2cm.net. Mise à jour toutes les quelques heures.",
     "playersTitle": "Joueurs pro",

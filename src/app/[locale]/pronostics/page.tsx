@@ -54,15 +54,6 @@ async function settleAll(db: Db) {
 }
 
 const GAME_NAME: Record<PredGame, string> = { aoe4: "Age of Empires IV", sc2: "StarCraft II", lol: "League of Legends", cs2: "Counter-Strike 2", valorant: "Valorant" };
-/** Games with no predictions yet (CS2 waits for its calendar). Shown by their logo, never selectable. */
-const SOON: { id: string; name: string }[] = [
-  { id: "cs2", name: "Counter-Strike 2" },
-  { id: "tft", name: "TFT" },
-  { id: "wow", name: "WoW" },
-  { id: "pokemon-champions", name: "Pokémon Champions" },
-  { id: "hots", name: "Heroes of the Storm" },
-];
-
 /** Where a match is shown on the site, where its vote buttons are. */
 function matchHref(game: PredGame, tournament: string, key: string) {
   if (isCalendarGame(game)) return `/pronostics?jeu=${game}`;
@@ -165,7 +156,7 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
   const sp = await search;
   const by: Ranking = sp.tri === "coins" ? "coins" : "points";
   const game = isPredGame(sp.jeu) && sp.jeu !== "cs2" ? sp.jeu : null;
-  const games = game ? [game] : PRED_GAMES.filter((g) => g !== "cs2");
+  const games = game ? [game] : PRED_GAMES.filter((g) => g !== "cs2" && g !== "valorant");
   const top = (
     <>
       <ol className="grid gap-2 text-sm sm:grid-cols-3">
@@ -177,7 +168,7 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
         ))}
       </ol>
       <nav aria-label={t("games")} className="flex flex-wrap gap-1.5 text-xs">
-        {[null, ...PRED_GAMES.filter((g) => g !== "cs2")].map((g) => (
+        {[null, ...PRED_GAMES.filter((g) => g !== "cs2" && g !== "valorant")].map((g) => (
           <Link
             key={g ?? "all"}
             href={g ? `/pronostics?jeu=${g}` : "/pronostics"}
@@ -195,13 +186,6 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
               t("allGames")
             )}
           </Link>
-        ))}
-        {SOON.map((n) => (
-          <span key={n.id} title={`${n.name} · ${t("soon")}`} className="inline-flex items-center gap-1.5 rounded-md border border-dashed border-border px-2 py-1 text-muted-foreground/70">
-            <GameTile game={n.id} soon className="size-6 rounded-md" />
-            <span className="sr-only">{n.name}</span>
-            {t("soon")}
-          </span>
         ))}
       </nav>
     </>

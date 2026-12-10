@@ -6,9 +6,12 @@ export type Category = (typeof CATEGORIES)[number];
 export const isCategory = (v: unknown): v is Category => typeof v === "string" && (CATEGORIES as readonly string[]).includes(v);
 
 const RULES: [Category, RegExp][] = [
+  // A tier list or a "meta" video stays meta even when it names a patch ("Tier list du patch 12.3").
+  ["meta", /\b(?:tier[\s-]?lists?|s-?tier|m[ée]ta)\b/i],
   [
     "news",
-    /\b(?:announce(?:s|d|ment)?|annonce[sr]?|trailer|bande[- ]annonce|roadmap|feuille de route|release date|date de sortie|state of the game|dev(?:eloper)? (?:update|talk|q&a)|hotfix|season \d+ (?:start|launch|begins)|nouvelle saison|actualit[ée]s?|news|breaking|cinematic|cin[ée]matique)\b/i,
+    // News is what changed in the game: announcements, and patch notes or their analysis (Martin, 10/12).
+    /\b(?:patch(?:es| ?notes?| ?analy[sz]e[sd]?| ?review)?|notes? de patch|changelog|mise [àa] jour|what changed|qu'est-ce qui change|announce(?:s|d|ment)?|annonce[sr]?|trailer|bande[- ]annonce|roadmap|feuille de route|release date|date de sortie|state of the game|dev(?:eloper)? (?:update|talk|q&a)|hotfix|season \d+ (?:start|launch|begins)|nouvelle saison|actualit[ée]s?|news|breaking|cinematic|cin[ée]matique)\b/i,
   ],
   [
     "competition",

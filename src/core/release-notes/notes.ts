@@ -27,12 +27,20 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Age of Empires IV", "Age of Empires IV"),
+        items: [
+          b("Tier list des pros : une civ très choisie, bannie ou snipée mais peu jouée (les Vikings) n'est plus sous-estimée : l'intérêt dans les drafts pèse 45 % du classement.", "Pro tier list: a civ that is picked, banned or sniped a lot but rarely played (the Vikings) is no longer underrated: draft interest weighs 45% of the ranking."),
+          b("Historique des parties : plus d'icônes d'unités affichées (variantes d'âge, nouvelles civs).", "Game history: more unit icons shown (age variants, new civs)."),
+        ],
+      },
+      {
         title: b("Tout le site", "Whole site"),
         items: [
-
           b("Recherche d'accueil : joueurs AoE IV, StarCraft II et WoW, unités AoE IV, champions LoL, TFT, héros HotS et Pokémon.", "Home search: AoE IV, StarCraft II and WoW players, AoE IV units, LoL champions, TFT, HotS heroes and Pokémon."),
           b("Les jeux pas encore ouverts ne sont plus listés. Battle.net est proposé avec Steam pour relier tes comptes.", "Games that are not open yet are no longer listed. Battle.net now sits next to Steam to link your accounts."),
           b("Pied de page rangé : « Soutenir 1DIFF » en évidence (Ko-fi), liens vers confidentialité, notes de version, sources et mentions.", "Tidier footer: “Support 1DIFF” stands out (Ko-fi), with links to privacy, release notes, sources and notices."),
+          b("Vidéos : le filtre par civilisation ne garde que les vidéos vraiment consacrées à cette civ, le filtre « tier list » reconnaît plus de titres, et les patch notes et analyses de patch passent dans « Actualité ».", "Videos: the civilization filter keeps only videos really about that civ, the “tier list” filter recognises more titles, and patch notes and patch analyses now sit under “News”."),
+          b("Pronostics : plus de jeux « bientôt » dans la liste.", "Predictions: no more “soon” games in the list."),
           b("Adresse de contact dans le pied de page et sur la page d'accueil fermée.", "Contact address in the footer and on the closed page."),
           b("Lien « Soutenir 1DIFF » : un don libre, sans contrepartie, qui aide à couvrir les frais.", "A “Support 1DIFF” link: a free donation, nothing in return, that helps cover the costs."),
         ],

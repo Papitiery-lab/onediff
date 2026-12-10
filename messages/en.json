@@ -2732,7 +2732,7 @@
     "banned": "{count, plural, one {# ban} other {# bans}}",
     "picked": "{count, plural, one {# pick} other {# picks}}",
     "winRateHelp": "Win rate in these tournaments",
-    "method": "How we rank: 35% presence (games played), 30% bans and snipes in drafts, 35% win rate, pulled towards 50% when a civilization has few games. Then the top 12% are S, the next 20% A, 30% B, 23% C and the rest D.",
+    "method": "How we rank: 20% games played, 45% interest in drafts (picks, bans and snipes), 35% win rate, pulled towards 50% when a civilization has few games. A civ picked then banned or sniped is never played, which is why a heavily targeted civ can have few games played. Then the top 12% are S, the next 20% A, 30% B, 23% C and the rest D.",
     "methodNoDrafts": "How we rank: half presence (games played), half win rate, pulled towards 50% when a civilization has few games. These tournaments don't publish their drafts: no bans.",
     "sources": "Games: Liquipedia pages of the latest S and A tier tournaments. Bans and picks: public aoe2cm.net drafts. Refreshed every few hours.",
     "playersTitle": "Pro players",
