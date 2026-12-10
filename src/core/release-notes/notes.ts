@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Age of Empires IV : Regarder", "Age of Empires IV: Watch"),
+        items: [
+          b("Plus de parties de créateurs ouvrent directement la vidéo au bon moment (chaînes YouTube de Jeando, MarineLorD, DeMu, Beastyqt, Elyona et Corvinus ajoutées), et les liens s'ouvrent dans un nouvel onglet.", "More creator games open the video at the right moment (YouTube channels of Jeando, MarineLorD, DeMu, Beastyqt, Elyona and Corvinus added), and links open in a new tab."),
+        ],
+      },
+      {
         title: b("League of Legends et TFT", "League of Legends and TFT"),
         items: [
           b("Tier list solo LoL par rang : choisis Bronze+, Or+, Diamant+… jusqu'à Challenger+.", "LoL solo tier list by rank: pick Bronze+, Gold+, Diamond+… up to Challenger+."),
