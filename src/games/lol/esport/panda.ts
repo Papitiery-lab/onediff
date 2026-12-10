@@ -36,6 +36,8 @@ type RawTournament = {
 };
 
 const TIERS = ["s", "a"];
+// Leagues Martin wants whatever PandaScore's tier says (the French LFL, for one, is not tier S or A).
+const LEAGUES = /\b(LEC|LCK|LPL|LCS|LTA|CBLOL|LCP|LFL|LJL|VCS|PCS|LLA|MSI|Worlds|First Stand|EMEA Masters|Prime League|Superliga|LVP|NLC|Arabian League|TCL)\b/i;
 const https = (u?: string | null) => (u ? (u.startsWith("http://") ? `https://${u.slice(7)}` : u) : null);
 const day = (iso?: string | null) => (iso ? iso.slice(0, 10) : "");
 const shift = (offset: number) => new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
@@ -110,7 +112,18 @@ export function parsePandaMatch(r: RawMatch): { m: EsMatch; teams: EsTeam[] } | 
   };
 }
 
-const keep = (tier?: string | null) => tier == null || TIERS.includes(tier.toLowerCase());
+const keep = (tier?: string | null, league?: string | null) => tier == null || TIERS.includes(tier.toLowerCase()) || LEAGUES.test(league ?? "");
+
+/** Several pages: with every tier mixed in a date-sorted list, one page of 50 held mostly small leagues and cut the big ones. */
+async function pages<T>(path: string, query: Record<string, string>, count = 4): Promise<T[]> {
+  const out: T[] = [];
+  for (let page = 1; page <= count; page++) {
+    const rows = await get<T>(path, { ...query, "page[size]": "100", "page[number]": String(page) });
+    out.push(...rows);
+    if (rows.length < 100) break;
+  }
+  return out;
+}
 
 function teamMap(list: EsTeam[]): Record<string, EsTeam> {
   const out: Record<string, EsTeam> = {};
@@ -122,19 +135,19 @@ export async function pandaOverview() {
   "use cache: remote";
   if (!pandaEnabled()) return null;
   try {
-    const q = { "page[size]": "50" };
+    const q = {};
     const [running, upcoming, past, mRun, mUp, mPast] = await Promise.all([
-      get<RawTournament>("tournaments/running", q),
-      get<RawTournament>("tournaments/upcoming", { ...q, sort: "begin_at" }),
-      get<RawTournament>("tournaments/past", { ...q, sort: "-end_at" }),
-      get<RawMatch>("matches/running", q),
-      get<RawMatch>("matches/upcoming", { ...q, sort: "scheduled_at" }),
-      get<RawMatch>("matches/past", { ...q, sort: "-scheduled_at" }),
+      pages<RawTournament>("tournaments/running", q, 2),
+      pages<RawTournament>("tournaments/upcoming", { ...q, sort: "begin_at" }, 3),
+      pages<RawTournament>("tournaments/past", { ...q, sort: "-end_at" }, 2),
+      pages<RawMatch>("matches/running", q, 2),
+      pages<RawMatch>("matches/upcoming", { ...q, sort: "scheduled_at" }, 4),
+      pages<RawMatch>("matches/past", { ...q, sort: "-scheduled_at" }, 3),
     ]);
     const since = shift(-120);
     const until = shift(60);
     const parsed = [...running, ...upcoming, ...past]
-      .filter((r) => keep(r.tier))
+      .filter((r) => keep(r.tier, r.league?.name))
       .map(parsePandaTournament)
       .filter((x): x is NonNullable<typeof x> => x !== null)
       .filter((x) => x.t.end >= since && x.t.start <= until);
@@ -144,7 +157,7 @@ export async function pandaOverview() {
       .map((x) => x.t)
       .sort((a, b) => b.start.localeCompare(a.start));
     const matches: { m: EsMatch; teams: EsTeam[] }[] = [...mRun, ...mUp, ...mPast]
-      .filter((r) => keep(r.tournament?.tier))
+      .filter((r) => keep(r.tournament?.tier, r.league?.name))
       .map(parsePandaMatch)
       .filter((x): x is NonNullable<typeof x> => x !== null);
     const ids = new Set<string>();

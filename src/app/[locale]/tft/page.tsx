@@ -126,7 +126,7 @@ export default async function TftHome() {
                 ["/tft/joueurs", t("playersTitle")],
               ] as const
             ).map(([href, label]) =>
-              OPEN.riot ? (
+              OPEN.tft ? (
                 <Link key={href} href={href} className="rounded-lg border border-border px-3 py-1.5 text-sm hover:border-info/60">
                   {label}
                 </Link>

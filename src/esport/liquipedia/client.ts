@@ -146,10 +146,15 @@ export async function wikiTournament(wiki: string, page: string): Promise<Tourna
 /** A player page (rendered HTML: the results and matches tables are computed by Liquipedia). Refreshed every few hours. */
 export async function aoe4Player(page: string): Promise<Player | "missing" | null> {
   "use cache: remote";
+  const db = await getDb().catch(() => null);
+  const snap = `liquipedia:aoe4-player:${page.replace(/_/g, " ").toLowerCase().slice(0, 80)}`;
   try {
     const html = await parsePage("ageofempires", page.replace(/_/g, " "));
     cacheLife("hours");
-    return parsePlayer(page, html);
+    const player = parsePlayer(page, html);
+    // The last good sheet, for the times Liquipedia is busy or down.
+    if (db) await saveSnapshot(db, snap, player).catch(report);
+    return player;
   } catch (e) {
     if (e instanceof Error && e.message.startsWith("Liquipedia: no page")) {
       cacheLife("hours");
@@ -157,7 +162,7 @@ export async function aoe4Player(page: string): Promise<Player | "missing" | nul
     }
     report(e);
     cacheLife("minutes");
-    return null;
+    return db ? await readSnapshot<Player>(db, snap).catch(() => null) : null;
   }
 }
 
