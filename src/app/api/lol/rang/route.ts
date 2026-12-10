@@ -1,4 +1,4 @@
-import { getRanks, hasRiotKey, RiotError } from "@/games/lol/riot/client";
+import { getRanks, hasRiotKey } from "@/games/lol/riot/client";
 import { isPlatform } from "@/games/lol/riot/regions";
 
 /** Rank of one player in solo/duo or flex, for the little rank tags of a game (loaded when the game is opened). */
@@ -12,7 +12,7 @@ export async function GET(req: Request) {
     const e = (await getRanks(platform, puuid)).find((r) => r.queueType === (flex ? "RANKED_FLEX_SR" : "RANKED_SOLO_5x5"));
     return Response.json({ rank: e ? { tier: e.tier, division: e.rank, lp: e.leaguePoints } : null }, { headers: { "Cache-Control": "private, max-age=300" } });
   } catch (e) {
-    if (e instanceof RiotError) return Response.json({ rank: null });
-    throw e;
+    console.error(e);
+    return Response.json({ rank: null });
   }
 }

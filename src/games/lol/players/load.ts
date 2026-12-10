@@ -1,5 +1,5 @@
 import { getChampions, getRunes, getVersion } from "../data/ddragon";
-import { getAccount, getMatch, getMatchIds, getRanks, getSummoner, RiotError, type RankEntry } from "../riot/client";
+import { getAccount, getMatch, getMatchIds, getRanks, getSummoner, type RankEntry } from "../riot/client";
 import type { RawMatch } from "../riot/match";
 import { modeQueue, type ModeId, type Platform } from "../riot/regions";
 
@@ -19,8 +19,8 @@ export async function loadProfile(platform: Platform, gameName: string, tagLine:
     const matches = (await Promise.all(ids.map((m) => getMatch(platform, m)))).filter((m): m is RawMatch => !!m);
     return { account, summoner, ranks, matches, ids, version, champions, runes } as const;
   } catch (e) {
-    if (e instanceof RiotError) return { error: e.message } as const;
-    throw e;
+    console.error(e);
+    return { error: e instanceof Error && e.message ? e.message : "Riot ne répond pas, réessaie dans une minute." } as const;
   }
 }
 
