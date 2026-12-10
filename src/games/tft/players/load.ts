@@ -1,4 +1,4 @@
-import { getAccount, getSummoner, RiotError } from "@/games/lol/riot/client";
+import { getAccount, getSummoner } from "@/games/lol/riot/client";
 import type { Platform } from "@/games/lol/riot/regions";
 import { getTftMatch, getTftMatchIds, getTftRanks, type TftMatch } from "../riot/client";
 
@@ -11,7 +11,9 @@ export async function loadTftProfile(platform: Platform, gameName: string, tagLi
     const matches = (await Promise.all(ids.map((m) => getTftMatch(platform, m)))).filter((m): m is TftMatch => !!m);
     return { account, summoner, ranks, matches, ids } as const;
   } catch (e) {
-    if (e instanceof RiotError) return { error: e.message } as const;
-    throw e;
+    // Errors that cross a cached function lose their class: catch them all instead of crashing the page.
+    console.error(e);
+    const m = e instanceof Error ? e.message : "";
+    return { error: m.includes("refusée") ? "TFT n'est pas encore ouvert pour la clé Riot de 1DIFF (accès TFT en attente chez Riot)." : m || "Riot ne répond pas, réessaie dans une minute." } as const;
   }
 }

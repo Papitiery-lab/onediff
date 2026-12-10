@@ -13,7 +13,7 @@ import { mvpAndAce, rateGame } from "@/games/lol/analysis/rating";
 import { queueName, side, type T } from "@/games/lol/components/game-card";
 import { ChampIcon, makeDd, Score } from "@/games/lol/components/game-parts";
 import { Scoreboard, TeamCompare } from "@/games/lol/components/scoreboard";
-import { getAccount, getMatch, hasRiotKey, RiotError } from "@/games/lol/riot/client";
+import { getAccount, getMatch, hasRiotKey } from "@/games/lol/riot/client";
 import { isPlatform, parseRiotId, riotIdSlug, type Platform } from "@/games/lol/riot/regions";
 
 async function Analysis({ params }: { params: Promise<{ platform: string; riotId: string; matchId: string }> }) {
@@ -35,8 +35,8 @@ async function Analysis({ params }: { params: Promise<{ platform: string; riotId
     ]);
     data = { account, m, version, champions, runes };
   } catch (e) {
-    if (e instanceof RiotError) return <p className="text-danger">{e.message}</p>;
-    throw e;
+    console.error(e);
+    return <p className="text-danger">{e instanceof Error && e.message ? e.message : "Riot ne répond pas, réessaie dans une minute."}</p>;
   }
   const { account, m, version, champions, runes } = data;
   if (!account || !m) return <p className="text-muted-foreground">{t("notFound")}</p>;
