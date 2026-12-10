@@ -97,9 +97,9 @@ export function FavoriteButton({ fav }: { fav: Fav }) {
 }
 
 /** The visitor's favourite characters and guilds. */
-export function FavoriteList() {
+export function FavoriteList({ only }: { only?: string } = {}) {
   const t = useTranslations("WowFavorites");
-  const favs = useFavs();
+  const favs = useFavs().filter((f) => !only || f.href.startsWith(only));
   const ready = useSyncExternalStore(() => () => {}, () => true, () => false);
   if (!ready) return null;
   return (

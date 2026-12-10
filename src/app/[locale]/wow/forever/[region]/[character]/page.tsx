@@ -7,6 +7,7 @@ import { getForeverArmory, getForeverCharacter, getForeverExtras, hasBlizzardKey
 import { isRegion } from "@/games/wow/model";
 import { ArmorySection } from "@/games/wow/components/armory";
 import { AchievementsBlock, ProfessionsBlock, PvpBlock } from "@/games/wow/components/sheet-parts";
+import { ForeverVisit } from "@/games/wow/components/forever-input";
 import { FavoriteButton } from "@/games/wow/components/favorites";
 import { WowSources } from "@/games/wow/components/wow-parts";
 
@@ -38,6 +39,7 @@ async function Fiche({ params }: { params: Promise<{ region: string; character: 
           {region.toUpperCase()} · Forever · {meta}
         </p>
       </header>
+      <ForeverVisit label={`${c.name} ${c.surname}`} href={`/wow/forever/${region}/${encodeURIComponent(slug)}`} />
       <FavoriteButton fav={{ href: `/wow/forever/${region}/${encodeURIComponent(slug)}`, label: `${c.name} ${c.surname}`, sub: `Forever · ${region.toUpperCase()}` }} />
       {armory ? (
         <ArmorySection armory={armory} name={c.name} ilvl={c.ilvl} subtitle={meta} />

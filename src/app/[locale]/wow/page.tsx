@@ -109,10 +109,6 @@ export default async function WowHome() {
         <VideosPreview />
       </Suspense>
 
-      <section className={`${CARD} p-5`}>
-        <h2 className="text-xl font-bold tracking-tight">{t("forever")}</h2>
-        <p className="mt-1 max-w-prose text-sm text-muted-foreground">{t("foreverText")}</p>
-      </section>
       <WowSources />
     </div>
   );

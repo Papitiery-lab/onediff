@@ -17,7 +17,7 @@ export async function CharacterSearch({ forever = false }: { forever?: boolean }
   return (
     <form action="/wow/personnage" role="search" className="mx-auto flex max-w-[1040px] flex-col items-stretch gap-2.5 sm:flex-row sm:flex-wrap sm:items-center lg:flex-nowrap">
       {forever ? (
-        <ForeverInput label={t("searchLabel")} placeholder={t("foreverPlaceholder")} recentLabel={t("foreverRecent")} className="min-w-0 flex-1" inputClassName={INPUT} />
+        <ForeverInput label={t("searchLabel")} placeholder={t("foreverPlaceholder")} recentLabel={t("foreverRecent")} favLabel={t("foreverFavs")} className="min-w-0 flex-1" inputClassName={INPUT} />
       ) : (
         <Autocomplete source="wow" type="text" label={t("searchLabel")} placeholder={t("searchPlaceholder")} className="min-w-0 flex-1" inputClassName={INPUT} />
       )}
