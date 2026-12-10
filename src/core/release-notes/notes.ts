@@ -30,6 +30,7 @@ export const NOTES: ReleaseNote[] = [
         title: b("Tout le site", "Whole site"),
         items: [
           b("Adresse de contact dans le pied de page et sur la page d'accueil fermée.", "Contact address in the footer and on the closed page."),
+          b("Une page de remerciement pour les donateurs.", "A thank-you page for donors."),
           b("Lien « Soutenir 1DIFF » : un don libre, sans contrepartie, qui aide à couvrir les frais.", "A “Support 1DIFF” link: a free donation, nothing in return, that helps cover the costs."),
         ],
       },

@@ -3528,6 +3528,12 @@
     "patchTitle": "Patch {patch}",
     "patchCount": "{champions, plural, one {# champion changed} other {# champions changed}} · {items, plural, one {# item changed} other {# items changed}}"
   },
+  "Thanks": {
+    "title": "Thank you!",
+    "lead": "Your donation truly means a lot.",
+    "body": "Thanks to you, 1DIFF stays free and ad-free, and we keep building the best video game and esports data site. We share the same passion.",
+    "home": "Back to 1DIFF"
+  },
   "Support": {
     "contact": "A question, an idea, a bug? Write to us:",
     "donate": "Support 1DIFF (free donation, nothing in return)",

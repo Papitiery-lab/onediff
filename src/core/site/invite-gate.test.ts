@@ -11,6 +11,8 @@ describe("invite gate", () => {
     expect(isOpenPath("/compte")).toBe(true);
     expect(isOpenPath("/en/compte")).toBe(true);
     expect(isOpenPath("/connexion/discord/retour")).toBe(true);
+    expect(isOpenPath("/merci")).toBe(true);
+    expect(isOpenPath("/en/merci")).toBe(true);
     expect(isOpenPath("/aoe4")).toBe(false);
     expect(isOpenPath("/compte-faux")).toBe(false);
   });
