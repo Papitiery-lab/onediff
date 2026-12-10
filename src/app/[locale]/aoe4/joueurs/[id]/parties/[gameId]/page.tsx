@@ -443,6 +443,19 @@ async function Analysis({
         <ScoreboardView rows={scoreboard(summary)} statuses={endStatuses(summary)} viewer={id} ladders={ladders} />
       </section>
 
+      <section className="space-y-3">
+        <H2 id="ressources">{t("split.title")}</H2>
+        <PlayerSplitView
+          rows={playerSplits(summary, units ? unitCosts(units) : () => null)}
+          viewer={id}
+          labels={{
+            army: t("split.army"), eco: t("split.eco"), other: t("split.other"), unspent: t("split.unspent"),
+            kills: t("split.kills"), deaths: t("split.deaths"), killed: t("split.killed"), lost: t("split.lost"),
+            efficiency: t("split.efficiency"), note: t("split.note"), you: t("split.you"),
+          }}
+        />
+      </section>
+
       {check && <PlanCheckView check={check} solo={solo} lang={lang} />}
 
       <div className="space-y-3">
@@ -460,18 +473,6 @@ async function Analysis({
           </section>
           <div id="detail" className="scroll-mt-32" />
           <EveryPlayer report={report} openId={focusId} verdicts={verdictsByPlayer} />
-          <section className="space-y-3">
-            <H2 id="ressources">{t("split.title")}</H2>
-            <PlayerSplitView
-              rows={playerSplits(summary, units ? unitCosts(units) : () => null)}
-              viewer={id}
-              labels={{
-                army: t("split.army"), eco: t("split.eco"), other: t("split.other"), unspent: t("split.unspent"),
-                kills: t("split.kills"), deaths: t("split.deaths"), killed: t("split.killed"), lost: t("split.lost"),
-                efficiency: t("split.efficiency"), note: t("split.note"), you: t("split.you"),
-              }}
-            />
-          </section>
           <div id="erreurs" className="scroll-mt-32" />
           <Opportunities report={report} opportunities={opportunities} />
           <section className="space-y-3">
