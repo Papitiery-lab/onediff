@@ -37,6 +37,7 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("Le résumé d'une partie dépliée tient sur un écran de téléphone : un bloc par joueur avec son nom en entier, ses rangs et ses chiffres sans coupure. L'explication de la note 1DIFF reste toujours dans l'écran.", "The expanded game summary fits a phone screen: one block per player with the full name, ranks and figures never cut off. The 1DIFF rating explanation always stays on screen."),
           b("Analyse de partie : le graphique de répartition des ressources (armée, économie, non dépensé) est de nouveau visible sous le tableau de fin de partie, sans ouvrir les stats avancées.", "Game analysis: the resource split chart (army, economy, unspent) is visible again under the end-of-game table, without opening the advanced stats."),
+          b("Répartition des ressources : toutes les unités (villageois, moines, machines de siège, bateaux) sont maintenant comptées avec leur coût, et le « non dépensé » est ce qui restait vraiment en réserve. La part « bâtiments, technos » n'est plus gonflée.", "Resource split: every unit (villagers, monks, siege, boats) is now counted with its cost, and “unspent” is what was really left in the bank. The “buildings, techs” share is no longer inflated."),
         ],
       },
       {

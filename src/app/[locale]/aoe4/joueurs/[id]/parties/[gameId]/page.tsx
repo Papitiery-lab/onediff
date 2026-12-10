@@ -53,7 +53,7 @@ import { RatingWhy } from "@/games/aoe4/components/rating-why";
 import { ArmyChart } from "@/games/aoe4/components/army-chart";
 import { BuildsFaceToFace } from "@/games/aoe4/components/builds-face-to-face";
 import { compositionsByPhase } from "@/games/aoe4/analysis/compositions";
-import { getUnits } from "@/games/aoe4/data/counters";
+import { getUnitCosts, getUnits } from "@/games/aoe4/data/counters";
 import { listBuildsWide } from "@/games/aoe4/aoe4guides/client";
 import { proBuildRank } from "@/games/aoe4/aoe4guides/pro-builds";
 import { civCodeFromSlug } from "@/games/aoe4/aoe4guides/civs";
@@ -156,6 +156,7 @@ async function Analysis({
 
   // Started together with the summary rather than after it: each is one cached read.
   const unitsP = getUnits().catch(() => null);
+  const splitCostsP = getUnitCosts().catch(() => null);
   const gameP = getGame(routeId, gameId).catch(() => null);
   const iconsP = itemIconMap();
   iconsP.catch(() => {});
@@ -177,7 +178,7 @@ async function Analysis({
   const { player, facts, findings } = result; // findings: neutral landmarks only (09/12)
   const report = analyzeWholeGame(summary, id);
   // The comparison is a bonus: the analysis still shows if data.aoe4world is unreachable.
-  const [units, icons] = await Promise.all([unitsP, iconsP]);
+  const [units, icons, splitCosts] = await Promise.all([unitsP, iconsP, splitCostsP]);
   setAnalysisLang(analysisLocale);
   const phases = units ? compositionsByPhase(summary, units, id) : [];
   // One cached aoe4guides request per civilization: the list already holds every step.
@@ -446,7 +447,7 @@ async function Analysis({
       <section className="space-y-3">
         <H2 id="ressources">{t("split.title")}</H2>
         <PlayerSplitView
-          rows={playerSplits(summary, units ? unitCosts(units) : () => null)}
+          rows={playerSplits(summary, splitCosts ? unitCosts(splitCosts) : () => null)}
           viewer={id}
           labels={{
             army: t("split.army"), eco: t("split.eco"), other: t("split.other"), unspent: t("split.unspent"),
