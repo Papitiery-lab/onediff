@@ -1,7 +1,10 @@
-import { OPEN } from "@/core/site/features";
+import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { HeroBackdrop } from "@/components/common/hero-backdrop";
 import { Link } from "@/i18n/navigation";
+import { FavoriteList } from "@/games/wow/components/favorites";
+import { ForeverHistory } from "@/games/wow/components/forever-input";
+import { ForeverVideos } from "@/games/wow/components/forever-videos";
 import { CharacterSearch, WowSources } from "@/games/wow/components/wow-parts";
 
 export async function generateMetadata() {
@@ -18,24 +21,16 @@ export default async function Page() {
         <p className="mx-auto max-w-2xl text-muted-foreground">{t("foreverHomeIntro")}</p>
       </header>
       <CharacterSearch forever />
-      <section className="grid gap-3 sm:grid-cols-2">
-        {[["foreverSoonPve", "/wow/forever/guides"], ["foreverSoonPvp", "/wow/forever/guides/pvp"]].map(([k, href]) => {
-          const body = (
-            <>
-              <p className="font-semibold">{t(k as "foreverSoonPve")}</p>
-              <p className="text-sm text-muted-foreground">{t("foreverSoonTitle")}</p>
-            </>
-          );
-          return OPEN.wowForever ? (
-            <Link key={k} href={href} className="rounded-xl border border-border bg-card p-4 transition hover:border-brand">
-              {body}
-            </Link>
-          ) : (
-            <div key={k} className="rounded-xl border border-dashed border-border bg-card/40 p-4 text-muted-foreground">
-              {body}
-            </div>
-          );
-        })}
+      <FavoriteList only="/wow/forever/" />
+      <ForeverHistory title={t("foreverRecent")} empty={t("foreverHistoryEmpty")} />
+      <section className="space-y-3">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="text-xl font-semibold">{t("foreverVideosTitle")}</h2>
+          <Link href="/wow/forever/guides" className="text-sm font-medium text-brand-text hover:underline">{t("foreverVideosAll")}</Link>
+        </div>
+        <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-muted/60" />}>
+          <ForeverVideos topics={["dungeons", "raids", "pvp"]} limit={4} />
+        </Suspense>
       </section>
       <p className="text-sm text-muted-foreground">{t("foreverWarn")}</p>
       <WowSources />

@@ -12,7 +12,7 @@ export default async function Page() {
     <div className="space-y-6">
       <h1 className="text-3xl font-semibold tracking-tight">{t("foreverGoSheet")}</h1>
       <CharacterSearch forever />
-      <FavoriteList />
+      <FavoriteList only="/wow/forever/" />
       <WowSources />
     </div>
   );

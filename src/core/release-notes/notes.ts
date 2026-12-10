@@ -20,6 +20,34 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-10",
+    title: b("WoW : choisis ta spé, puis Mythique+ ou PvP", "WoW: pick your spec, then Mythic+ or PvP"),
+    summary: b(
+      "Tu choisis ta classe et ta spé, puis tu décides : Mythique+ ou PvP. Les menus séparent clairement PvE et PvP, la page PvP affiche toujours des joueurs, et chaque talent montre son pourcentage d'usage.",
+      "You pick your class and spec, then decide: Mythic+ or PvP. Menus now split PvE and PvP clearly, the PvP page always shows players, and every talent shows its usage percentage.",
+    ),
+    groups: [
+      {
+        title: b("WoW", "WoW"),
+        items: [
+          b("Une page entre la spé et les tops : Mythique+ d'un côté, PvP de l'autre (Solo, 2v2, 3v3, Blitz, RBG).", "A page between the spec and the tops: Mythic+ on one side, PvP on the other (Solo, 2v2, 3v3, Blitz, RBG)."),
+          b("Menu Méta séparé en PvE (Méta, Top par spé, Tier list M+, Routes) et PvP (Méta, Top par spé, Tier list).", "Meta menu split into PvE (Meta, Top by spec, M+ tier list, Routes) and PvP (Meta, Top by spec, Tier list)."),
+          b("PvP : plus de spé qui change toute seule, des joueurs toujours affichés (repli sur le Solo Shuffle avec une note) et un chargement plus rapide : la liste arrive d'abord, le build ensuite.", "PvP: no more spec switching by itself, players always shown (falls back to Solo Shuffle with a note) and faster loading: the list comes first, the build after."),
+          b("Talents : le pourcentage d'usage est écrit sur chaque talent (PvE et PvP) et l'image du survol n'est plus étirée.", "Talents: the usage percentage is written on each talent (PvE and PvP) and the hover image is no longer stretched."),
+          b("L'accueil WoW ne parle plus de WoW Forever.", "The WoW home no longer mentions WoW Forever."),
+        ],
+      },
+      {
+        title: b("WoW Forever", "WoW Forever"),
+        items: [
+          b("Accueil : tes favoris, les personnages déjà consultés et des vidéos de guides (donjons, raids, PvP).", "Home: your favorites, characters already looked up and guide videos (dungeons, raids, PvP)."),
+          b("La recherche propose d'abord tes favoris, puis ton historique.", "Search suggests your favorites first, then your history."),
+          b("Guides : vidéos Forever triées par donjons, raids et PvP, depuis les chaînes déjà suivies.", "Guides: Forever videos sorted by dungeons, raids and PvP, from the channels already followed."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-10",
     title: b("Un contact et la possibilité de nous soutenir", "A contact address and a way to support us"),
     summary: b(
       "Tu peux désormais nous écrire à contact@onediff.app depuis le bas de chaque page, et soutenir 1DIFF par un don libre quand le lien sera ouvert. Le site reste gratuit et sans pub.",

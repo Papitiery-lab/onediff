@@ -1,7 +1,7 @@
 "use client";
 
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Fragment, Suspense, useEffect, useRef, useState } from "react";
 import { BookOpen, ChartColumn, GraduationCap, House, Trophy, UserRound, Wrench, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
@@ -14,6 +14,8 @@ export type GameLink = {
   label: string;
   /** A grey line of a few words under the label, in the menu. */
   desc?: string;
+  /** A heading shared by the consecutive pages that carry it (PvE / PvP): shown in the list and in the row of chips. */
+  group?: string;
   /** Other path prefixes that belong to this page. */
   match?: string[];
   /** Waiting for a key or for data: greyed out, not a link (the page itself says "Bientôt"). */
@@ -68,8 +70,11 @@ function TabMenu({ tab, link, left, onPick }: { tab: GameTab; link?: GameLink; l
         id={`menu-${tab.icon ?? tab.href}`}
         className="w-64 space-y-0.5 rounded-2xl border border-info/25 bg-popover p-2 shadow-[0_18px_40px_rgb(0_0_0/0.25)] animate-in fade-in slide-in-from-top-1 duration-150"
       >
-        {tab.links!.map((l) => (
+        {tab.links!.map((l, i) => (
           <li key={l.href}>
+            {l.group && l.group !== tab.links![i - 1]?.group && (
+              <p className={cn("px-2.5 pb-1 text-xs font-semibold tracking-wide text-info-text uppercase", i > 0 && "mt-2 border-t border-border/60 pt-2")}>{l.group}</p>
+            )}
             {l.soon ? (
               <span aria-disabled="true" className="block rounded-lg px-2.5 py-1.5 text-muted-foreground/75">
                 <span className="block text-sm font-medium">
@@ -250,13 +255,17 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
           aria-label={tab.label}
           className="mx-auto flex max-w-5xl gap-1.5 overflow-x-auto px-4 py-2 whitespace-nowrap [scrollbar-width:none] md:pt-0 md:pb-3"
         >
-          {tab.links.map((l) => l.soon ? (
-            <span key={l.href} aria-disabled="true" title={soonLabel} className="shrink-0 rounded-lg px-3 py-1.5 text-sm text-muted-foreground/60">
+          {tab.links.map((l, i) => (
+            <Fragment key={l.href}>
+              {l.group && l.group !== tab.links![i - 1]?.group && (
+                <span className={cn("shrink-0 self-center py-1.5 text-xs font-semibold tracking-wide text-info-text uppercase", i > 0 && "ml-2 border-l border-border pl-3")}>{l.group}</span>
+              )}
+              {l.soon ? (
+            <span aria-disabled="true" title={soonLabel} className="shrink-0 rounded-lg px-3 py-1.5 text-sm text-muted-foreground/60">
               {l.label}
             </span>
           ) : (
             <Link
-              key={l.href}
               href={l.href}
               aria-current={l === link ? "page" : undefined}
               className={cn(
@@ -266,6 +275,8 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
             >
               {l.label}
             </Link>
+          )}
+            </Fragment>
           ))}
         </ScrollRow>
       )}
