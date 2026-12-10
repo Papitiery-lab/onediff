@@ -75,8 +75,8 @@ async function Ladder({ platform }: { platform: Platform }) {
   );
 }
 
-export default async function WatchPage({ searchParams }: PageProps<"/[locale]/lol/regarder">) {
-  const sp = (await searchParams) as { serveur?: string };
+async function WatchContent({ searchParams }: { searchParams: Promise<{ serveur?: string }> }) {
+  const sp = await searchParams;
   const platform: Platform = isPlatform(sp.serveur) && SERVERS.some((s) => s.id === sp.serveur) ? sp.serveur : "euw1";
   const t = await getTranslations("LolWatch");
   return (
@@ -98,5 +98,13 @@ export default async function WatchPage({ searchParams }: PageProps<"/[locale]/l
         <EmptyState>{t("noKey")}</EmptyState>
       )}
     </section>
+  );
+}
+
+export default function WatchPage({ searchParams }: PageProps<"/[locale]/lol/regarder">) {
+  return (
+    <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-muted/60" />}>
+      <WatchContent searchParams={searchParams as Promise<{ serveur?: string }>} />
+    </Suspense>
   );
 }
