@@ -27,6 +27,13 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("League of Legends", "League of Legends"),
+        items: [
+          b("Recherche de joueur et profil LoL disponibles : retrouve ton rang et tes dernières parties.", "LoL player search and profiles are live: find your rank and latest games."),
+          b("Pronostics LoL : plus de matchs et plus de ligues (LCK, LPL, LCS, CBLOL, LFL…).", "LoL predictions: more matches and more leagues (LCK, LPL, LCS, CBLOL, LFL…)."),
+        ],
+      },
+      {
         title: b("AoE IV", "AoE IV"),
         items: [
           b("Fiche d'un joueur pro : si Liquipedia est lent ou indisponible, on garde la dernière fiche connue, ou au moins ses parties classées et ses civilisations en tournoi.", "Pro player page: when Liquipedia is slow or down, we keep the last known sheet, or at least their ranked games and tournament civilizations."),
