@@ -899,6 +899,7 @@
     "shortcut": "Press / to search"
   },
   "Aoe4Watch": {
+    "more": "Show more games ({count})",
     "title": "Watch creators",
     "intro": "The latest games of content creators. Pick your civilization and a level to see how the best play it, then open the replay right where the game starts.",
     "loading": "Looking for games…",
