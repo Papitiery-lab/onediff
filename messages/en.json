@@ -3273,7 +3273,7 @@
     "simFromBuilder": "Team taken from the builder",
     "simPlay": "Playback",
     "simClear": "Clear",
-    "simBoardHint": "Tap or drag a champion from below onto a hex of the board (it also lands by itself on a tap). On the board, drag a unit to a hex to move it, or onto another unit to swap them. On touch: tap a unit, then another to swap. Then tap it to change its stars and items.",
+    "simBoardHint": "Tap or drag a champion from below onto a hex of the board (it also lands by itself on a tap). On the board, drag a unit to a hex to move it, or onto another unit to swap them. Then tap a unit to change its stars and items.",
     "simAddTo": "Add to",
     "simFilterTrait": "Filter by trait",
     "simArmed": "Placing: {name}",
@@ -3288,7 +3288,7 @@
     "simItemsSuggestedHint": "Sorted by the champion's profile (spell damage, attack damage or tank): a hint, not a meta pick.",
 
     "simRemoveUnit": "Remove from the board",
-    "simMoveHint": "Click a free hex to move it, or another unit to swap.",
+    "simMoveHint": "Click a free hex to move it; drag it onto another unit to swap.",
     "simSelectHint": "Click a champion on the board to change its stars and items.",
     "simSaveName": "Team name",
     "simSaveA": "Save my team",

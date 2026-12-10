@@ -303,8 +303,7 @@ export function Simulator({
     const { side, r, c } = toLocal(row, col);
     const at = teams[side].findIndex((u) => u.r === r && u.c === c);
     if (at >= 0) {
-      // Tap a unit, then another one: they swap places. Tap the selected one again to let it go.
-      if (selected && !(selected.side === side && selected.index === at)) return moveUnit(selected, row, col);
+      // Tap a unit to select it (to set stars and items); tap it again to let it go. Swapping is by drag only.
       if (selected && selected.side === side && selected.index === at) {
         setSelected(null);
         setItemSlot(false);

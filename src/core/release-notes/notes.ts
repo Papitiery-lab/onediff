@@ -57,6 +57,12 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("TFT", "TFT"),
+        items: [
+          b("Simulateur de combat : un clic sur une unité la sélectionne pour régler ses étoiles et ses objets, sans plus d'échange accidentel. Pour intervertir deux unités, glisse-en une sur l'autre.", "Combat simulator: a click on a unit selects it to set its stars and items, with no more accidental swaps. To swap two units, drag one onto the other."),
+        ],
+      },
+      {
         title: b("WoW", "WoW"),
         items: [
           b("Une page entre la spé et les tops : Mythique+ d'un côté, PvP de l'autre (Solo, 2v2, 3v3, Blitz, RBG).", "A page between the spec and the tops: Mythic+ on one side, PvP on the other (Solo, 2v2, 3v3, Blitz, RBG)."),
