@@ -147,13 +147,10 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
               <p>{t("footerAbout")}</p>
               <InstallApp />
               <p>
-                {tSupport.rich("contact", {
-                  email: () => (
-                    <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-2 hover:text-foreground">
-                      {CONTACT_EMAIL}
-                    </a>
-                  ),
-                })}
+                {tSupport("contact")}{" "}
+                <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-2 hover:text-foreground">
+                  {CONTACT_EMAIL}
+                </a>
               </p>
               {donate ? (
                 <p>
