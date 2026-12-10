@@ -617,3 +617,21 @@ main h1.text-center:not(.no-bar)::after {
   .hit { position: relative; }
   .hit::after { content: ""; position: absolute; inset: -0.8rem -0.25rem; }
 }
+
+/* LoL: the whole game section takes a modern blue instead of the brand orange (Martin, 10/12). */
+.accent-lol {
+  --brand: #1d63c8;
+  --primary: #1d63c8;
+  --primary-foreground: #ffffff;
+  --on-brand: #ffffff;
+  --brand-text: #1559ad;
+}
+.dark .accent-lol {
+  --brand: #3d8bff;
+  --primary: #3d8bff;
+  --primary-foreground: #06142b;
+  --on-brand: #06142b;
+  --brand-text: #8fb6ff;
+  --accent: #14233d;
+  --accent-foreground: #d8e6ff;
+}

@@ -5,6 +5,8 @@ import { Autocomplete } from "@/components/common/autocomplete";
 import { currentAccount } from "@/core/account/current";
 import type { GameAccount, Identity, PlatformAccount, Provider } from "@/core/account/store";
 import { platform, PLATFORMS } from "@/core/account/platforms";
+import { OPEN } from "@/core/site/features";
+import { parseRiotId, riotIdSlug } from "@/games/lol/riot/regions";
 import { getDb } from "@/core/db";
 import { discordConfigured } from "@/core/auth/discord";
 import { emailConfigured } from "@/core/auth/email";
@@ -110,14 +112,21 @@ function AddProfile({ type, placeholder }: { type: "mien" | "favori"; placeholde
 }
 
 /** Accounts that are not an aoe4world profile (BattleTags, Riot IDs), in the same rows as the game accounts. */
-function PlatformRow({ x }: { x: PlatformAccount }) {
+function PlatformRow({ x, href, soon }: { x: PlatformAccount; href?: string; soon?: boolean }) {
   const t = useTranslations("Account");
   const p = platform(x.platform);
   return (
     <div data-removable className="flex items-center gap-3 py-2.5">
       <span className="grid size-8 place-items-center rounded-lg bg-brand/15 text-sm font-semibold text-brand-text">{x.label.slice(0, 1).toUpperCase()}</span>
       <div className="min-w-0 flex-1">
-        <span className="font-medium">{x.label}</span>
+        {href ? (
+          <Link href={href} className="font-medium hover:text-brand-text hover:underline">
+            {x.label}
+          </Link>
+        ) : (
+          <span className="font-medium">{x.label}</span>
+        )}
+        {soon && <span className="ml-2 rounded bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">{t("soon")}</span>}
         <span className={`flex items-center gap-1 text-xs ${x.verified ? "text-success" : "text-muted-foreground"}`}>
           {x.verified ? <BadgeCheck className="size-3.5" /> : <CircleHelp className="size-3.5" />}
           {x.verified ? t("verifiedBy", { platform: p?.name ?? x.platform }) : t("unverifiedOn", { platform: p?.name ?? x.platform })}
@@ -130,6 +139,21 @@ function PlatformRow({ x }: { x: PlatformAccount }) {
       </form>
     </div>
   );
+}
+
+function GameGroup({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="space-y-1.5">
+      <h3 className="text-sm font-semibold text-muted-foreground">{title}</h3>
+      <div className="divide-y divide-border rounded-xl border border-border bg-card px-4">{children}</div>
+    </div>
+  );
+}
+
+/** Profile of a typed Riot ID (EUW unless looked up elsewhere), for LoL or TFT. */
+function riotLink(game: "lol" | "tft", x: PlatformAccount) {
+  const id = parseRiotId(x.label);
+  return id ? `/${game}/joueurs/euw1/${riotIdSlug(id.gameName, id.tagLine)}` : undefined;
 }
 
 function AddRiotId() {
@@ -213,6 +237,8 @@ export async function AccountWithDb() {
     );
   }
   const ids = a.mine.map((g) => g.profileId);
+  const riotIds = a.platforms.filter((x) => x.platform === "riot");
+  const otherPlatforms = a.platforms.filter((x) => x.platform !== "riot");
   const db = await getDb();
   const pw = db ? await hasPassword(db, a.user.id) : false;
   return (
@@ -227,21 +253,46 @@ export async function AccountWithDb() {
         {a.mine.length === 0 && a.platforms.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("noAccounts")}</p>
         ) : (
-          // Own accounts: the highlighted block of the page (the logo's stacked shadow).
-          <div className="divide-y divide-border rounded-xl border border-border bg-card px-4">
-            {a.mine.map((g) => <AccountRow key={`${g.game}-${g.profileId}`} a={g} />)}
-            {a.platforms.map((x) => <PlatformRow key={`${x.platform}-${x.externalId}`} x={x} />)}
+          // One block per game: cumulative stats only under AoE IV; LoL and TFT each open their own profile.
+          <div className="space-y-5">
+            {a.mine.length > 0 && (
+              <div className="space-y-1.5">
+                <GameGroup title="Age of Empires IV">
+                  {a.mine.map((g) => <AccountRow key={`${g.game}-${g.profileId}`} a={g} />)}
+                </GameGroup>
+                <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                  <Link href={`/aoe4/comptes?ids=${ids.join(",")}`} className="inline-flex items-center gap-1 text-brand-text hover:underline">
+                    {t("stats")} <ArrowRight className="size-4" />
+                  </Link>
+                  <Link href="/aoe4/historique" className="inline-flex items-center gap-1 text-brand-text hover:underline">
+                    {t("rankHistory")} <ArrowRight className="size-4" />
+                  </Link>
+                </p>
+              </div>
+            )}
+            {riotIds.length > 0 && (
+              <div className="space-y-1.5">
+                <GameGroup title="League of Legends">
+                  {riotIds.map((x) => <PlatformRow key={`lol-${x.externalId}`} x={x} href={riotLink("lol", x)} />)}
+                </GameGroup>
+                <p className="text-sm">
+                  <Link href="/lol/comptes" className="inline-flex items-center gap-1 text-brand-text hover:underline">
+                    {t("lolStats")} <ArrowRight className="size-4" />
+                  </Link>
+                </p>
+              </div>
+            )}
+            {riotIds.length > 0 && (
+              <GameGroup title="Teamfight Tactics">
+                {riotIds.map((x) => <PlatformRow key={`tft-${x.externalId}`} x={x} soon={!OPEN.tft} href={OPEN.tft ? riotLink("tft", x) : undefined} />)}
+              </GameGroup>
+            )}
+            {otherPlatforms.length > 0 && (
+              <GameGroup title={t("otherAccounts")}>
+                {otherPlatforms.map((x) => <PlatformRow key={`${x.platform}-${x.externalId}`} x={x} />)}
+              </GameGroup>
+            )}
           </div>
-        )}
-        {ids.length > 0 && (
-          <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
-            <Link href={`/aoe4/comptes?ids=${ids.join(",")}`} className="inline-flex items-center gap-1 text-brand-text hover:underline">
-              {t("stats")} <ArrowRight className="size-4" />
-            </Link>
-            <Link href="/aoe4/historique" className="inline-flex items-center gap-1 text-brand-text hover:underline">
-              {t("rankHistory")} <ArrowRight className="size-4" />
-            </Link>
-          </p>
         )}
         <AddProfile type="mien" placeholder={t("manualPlaceholder")} />
         <AddRiotId />

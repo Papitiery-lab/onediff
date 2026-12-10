@@ -48,6 +48,29 @@ export type RawParticipant = {
   item6: number;
   summoner1Id: number;
   summoner2Id: number;
+  totalDamageTaken?: number;
+  damageSelfMitigated?: number;
+  totalHealsOnTeammates?: number;
+  timeCCingOthers?: number;
+  damageDealtToObjectives?: number;
+  damageDealtToTurrets?: number;
+  turretTakedowns?: number;
+  dragonKills?: number;
+  baronKills?: number;
+  wardsPlaced?: number;
+  wardsKilled?: number;
+  visionWardsBoughtInGame?: number;
+  firstBloodKill?: boolean;
+  largestMultiKill?: number;
+  pentaKills?: number;
+  quadraKills?: number;
+  doubleKills?: number;
+  tripleKills?: number;
+  totalTimeSpentDead?: number;
+  /** Arena: final place of the duo (1 to 8). */
+  placement?: number;
+  subteamPlacement?: number;
+  playerSubteamId?: number;
   perks?: { styles?: { style: number; selections?: { perk: number }[] }[] };
 };
 
@@ -60,7 +83,15 @@ export type RawMatch = {
     queueId: number;
     gameVersion: string;
     participants: RawParticipant[];
+    teams?: RawTeam[];
   };
+};
+
+export type RawTeam = {
+  teamId: number;
+  win: boolean;
+  bans?: { championId: number; pickTurn: number }[];
+  objectives?: Record<string, { first?: boolean; kills: number }>;
 };
 
 type Mate = { championId: number; champion: string; name: string };

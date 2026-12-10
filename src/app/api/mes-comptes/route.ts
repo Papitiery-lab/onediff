@@ -1,9 +1,12 @@
 import { readSession } from "@/core/auth/cookies";
 import { currentAccount } from "@/core/account/current";
 import { hasDatabase } from "@/core/db";
+import { riotAccounts, riotHref } from "@/games/lol/players/mine";
 
 /** One AoE IV account to offer before typing in a player search: the player's own, then their favorites. */
 export type QuickAccount = { profileId: number; name: string; kind: "mine" | "favorite"; avatar?: string };
+/** A Riot ID (LoL and TFT) to offer in the same way, with the address of its LoL and TFT profiles. */
+export type QuickRiot = { name: string; kind: "mine" | "favorite"; lol: string; tft: string };
 
 /** The signed-in player's own and favorite AoE IV accounts, for the player searches. Empty when signed out. */
 export async function GET() {
@@ -23,5 +26,11 @@ export async function GET() {
   }
   const seen = new Set<number>();
   accounts = accounts.filter((x) => !seen.has(x.profileId) && seen.add(x.profileId));
-  return Response.json({ accounts }, { headers: { "Cache-Control": "private, no-store" } });
+  const riot: QuickRiot[] = (await riotAccounts().catch(() => [])).map((a) => ({
+    name: `${a.gameName}#${a.tagLine}`,
+    kind: a.kind,
+    lol: riotHref("lol", a),
+    tft: riotHref("tft", a),
+  }));
+  return Response.json({ accounts, riot }, { headers: { "Cache-Control": "private, no-store" } });
 }
