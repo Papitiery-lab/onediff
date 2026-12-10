@@ -258,9 +258,9 @@ async function Analysis({
   const ladders = await playerLadders(summary.players.map((x) => Number(x.profileId)));
   setAnalysisLang(analysisLocale);
   const matchup = matchupReport(summary, id);
-  const economy = economyReport(summary, id, matchup?.fights ?? [], units ? unitCosts(units) : undefined);
+  const economy = economyReport(summary, id, matchup?.fights ?? [], splitCosts ? unitCosts(splitCosts) : undefined);
   // Every strength and weakness of the page, for each player, from the one calibrated rule set (verdicts.ts).
-  const verdicts = playerVerdicts(summary, { units, cost: units ? unitCosts(units) : undefined, viewer: { profileId: id, economy, phases, ages: bench?.ages ?? [], timings: bench?.timings ?? [] } });
+  const verdicts = playerVerdicts(summary, { units, cost: splitCosts ? unitCosts(splitCosts) : undefined, viewer: { profileId: id, economy, phases, ages: bench?.ages ?? [], timings: bench?.timings ?? [] } });
   const mine = verdicts.get(id)!;
   const opportunities = opportunitiesFrom(verdicts, Number(player.team));
   const verdict = gameVerdict(summary, id, opportunities);
@@ -273,7 +273,7 @@ async function Analysis({
   const solo = summary.players.filter((p) => Number(p.team) === Number(player.team)).length === 1;
   const tc = await getTranslations("GameAnalysis.chart");
   setAnalysisLang(analysisLocale);
-  const curves = scoreCurves(summary, units ? unitCosts(units) : undefined);
+  const curves = scoreCurves(summary, splitCosts ? unitCosts(splitCosts) : undefined);
   const keyChoices = [...unitChoiceReadings(phases, player.name), ...guardedDefenseReadings(defenseReadings(summary, id, matchup?.fights ?? [], matchup?.villagerDeaths.mine ?? []), reflexReadings(summary, id))];
   const romanAges = myAges.map((a, i) => ({ at: a.at, label: ["II", "III", "IV"][i] }));
   const game = await gameP;
