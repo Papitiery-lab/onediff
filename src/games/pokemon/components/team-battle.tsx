@@ -384,13 +384,13 @@ export function useArenaTeams(references: ArenaTeam[]) {
   return { all, refs, remove, ready };
 }
 
-export function TeamBattle({ references, signedIn }: { references: ArenaTeam[]; signedIn: boolean }) {
+export function TeamBattle({ references, signedIn, initialOpp }: { references: ArenaTeam[]; signedIn: boolean; initialOpp?: string }) {
   const t = useTranslations("PokemonArena");
   const { all: mine, refs: refsNamed, remove: removeTeam, ready: teamsReady } = useArenaTeams(references);
 
   const [mode, setMode] = useState<Mode>("double");
   const [myId, setMyId] = useState("");
-  const [oppId, setOppId] = useState("random");
+  const [oppId, setOppId] = useState(initialOpp ?? "random");
   const my = mine.find((x) => x.id === myId) ?? mine[0];
 
   const [phase, setPhase] = useState<Phase>("setup");
@@ -578,7 +578,7 @@ function Setup(p: {
           </p>
         )}
         <TeamPicker teams={p.mine} value={p.my?.id ?? ""} onChange={p.setMyId} onRemove={p.onRemove} />
-        {p.my && <TeamDetail key={p.my.id} team={p.my} />}
+        {p.my && !p.my.href && <TeamDetail key={p.my.id} team={p.my} />}
       </div>
 
       <div className="space-y-2">

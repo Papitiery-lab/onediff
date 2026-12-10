@@ -8,10 +8,11 @@ import { cn } from "@/lib/utils";
 import { speciesById, speciesName, toId } from "../dex";
 import type { SetData } from "../showdown";
 import { ARCHETYPES, archetypeOf, keyMon, type Archetype } from "../arena/teams";
+import { Link } from "@/i18n/navigation";
 import { MonSprite } from "./marks";
 
 /** A team the player can pick (theirs, the builder's, or a proven one) or face. `label` = its own name, if any. */
-export type ArenaTeam = { id: string; label: string; detail?: string; sets: SetData[] };
+export type ArenaTeam = { id: string; label: string; detail?: string; /** Page of the team sheet, for reference teams. */ href?: string; /** ISO day of the tournament. */ date?: string; sets: SetData[] };
 export type NamedTeam = ArenaTeam & { arch: Archetype; title: string; mine: boolean };
 
 /** "Pluie · Archaludon": the plan, then the Pokémon the team is built around. Own teams keep their name. */
@@ -121,8 +122,12 @@ export function TeamPicker({ teams, value, onChange, random, onRemove }: { teams
                     return sp ? <span key={i} title={speciesName(sp, lang)}><MonSprite species={sp} size={36} /></span> : null;
                   })}
                 </span>
-                <span className="block truncate text-xs text-muted-foreground">{tm.mine ? (tm.label ? t(`arch.${tm.arch}`) : t("mineOnly")) : tm.detail || t("referenceTeam")}</span>
+                <span className="block truncate text-xs text-muted-foreground">{tm.mine ? (tm.label ? t(`arch.${tm.arch}`) : t("mineOnly")) : [tm.date, tm.detail || t("referenceTeam")].filter(Boolean).join(" · ")}</span>
+                {tm.href && <span className="block h-5" aria-hidden />}
               </button>
+              {tm.href && (
+                <Link href={tm.href} className="absolute right-3 bottom-2 text-xs font-semibold text-brand-text hover:underline">{t("teamPage")}</Link>
+              )}
               {removable && asking !== tm.id && (
                 <button type="button" onClick={() => setAsking(tm.id)} title={t("deleteTeam")} aria-label={`${t("deleteTeam")} : ${tm.title}`} className="absolute top-1.5 right-7 grid size-7 place-items-center rounded-md text-muted-foreground hover:bg-danger/10 hover:text-danger">
                   <Trash2 className="size-4" aria-hidden />
