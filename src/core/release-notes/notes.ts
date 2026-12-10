@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("AoE IV", "AoE IV"),
+        items: [
+          b("Fiche d'un joueur pro : si Liquipedia est lent ou indisponible, on garde la dernière fiche connue, ou au moins ses parties classées et ses civilisations en tournoi.", "Pro player page: when Liquipedia is slow or down, we keep the last known sheet, or at least their ranked games and tournament civilizations."),
+        ],
+      },
+      {
         title: b("WoW", "WoW"),
         items: [
           b("Une page entre la spé et les tops : Mythique+ d'un côté, PvP de l'autre (Solo, 2v2, 3v3, Blitz, RBG).", "A page between the spec and the tops: Mythic+ on one side, PvP on the other (Solo, 2v2, 3v3, Blitz, RBG)."),
