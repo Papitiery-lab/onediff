@@ -7,7 +7,7 @@ import { getChampions, type ChampionSummary, type Lang } from "@/games/lol/data/
 import { getTierList } from "@/games/lol/tierlist/data";
 import { getProTierList } from "@/games/lol/tierlist/leaguepedia";
 import { champKey } from "@/games/lol/tierlist/pro";
-import { isRole, ROLES, type Role, type Tier } from "@/games/lol/tierlist/stats";
+import { BRACKETS, isRank, isRole, ROLES, type Rank, type Role, type Tier } from "@/games/lol/tierlist/stats";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { PageSources } from "@/components/common/page-sources";
 import { num, pct } from "@/i18n/format";
@@ -25,7 +25,7 @@ const TIER_CLS: Record<Tier, string> = {
   D: "border border-danger/60 text-danger",
 };
 
-type Search = { role?: string; patch?: string; source?: string };
+type Search = { role?: string; patch?: string; source?: string; rang?: string };
 type Line = {
   key: string;
   champion: ChampionSummary | undefined;
@@ -94,13 +94,14 @@ async function Table({ lines, pro }: { lines: Line[]; pro: boolean }) {
 async function Content({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
   const role: Role = isRole(sp.role) ? sp.role : "TOP";
+  const rank: Rank = isRank(sp.rang) && BRACKETS.includes(sp.rang) ? sp.rang : "EMERALD";
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("LolTierList");
-  const [solo, champions] = await Promise.all([getTierList(sp.patch), getChampions(lang)]);
+  const [solo, champions] = await Promise.all([getTierList(sp.patch, rank), getChampions(lang)]);
   // Solo queue first once it has data; until the Riot key, pro play is what there is.
   const pro = sp.source === "pro" || (sp.source !== "solo" && !solo);
   const source = pro ? "pro" : "solo";
-  const keep = { source: sp.source, patch: pro ? undefined : sp.patch };
+  const keep = { source: sp.source, patch: pro ? undefined : sp.patch, rang: sp.rang };
 
   const sourceTabs = (
     <FilterLinks
@@ -110,6 +111,13 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
         { value: "solo", label: t("soloQueue"), href: withParams(PATH, { role: sp.role }, { source: "solo" }) },
         { value: "pro", label: t("pro"), href: withParams(PATH, { role: sp.role }, { source: "pro" }) },
       ]}
+    />
+  );
+  const rankTabs = (
+    <FilterLinks
+      label={t("rankLabel")}
+      current={rank}
+      items={BRACKETS.map((r) => ({ value: r, label: t(`ranks.${r}`), href: withParams(PATH, { source: sp.source, patch: sp.patch, role: sp.role }, { rang: r === "EMERALD" ? undefined : r }) }))}
     />
   );
   const roleTabs = (
@@ -129,8 +137,9 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
     return (
       <>
         {sourceTabs}
+        {rankTabs}
         {roleTabs}
-        <p className="text-sm text-muted-foreground">{t("soloSummary", { patch: solo.patch, count: num(solo.matches, lang) })}</p>
+        <p className="text-sm text-muted-foreground">{t("soloSummary", { patch: solo.patch, count: num(solo.matches, lang), rank: t(`ranks.${rank}`) })}</p>
         <Table lines={lines} pro={false} />
         <PageSources>{t("soloSources")}</PageSources>
       </>

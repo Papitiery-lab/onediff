@@ -5,8 +5,18 @@ export const ROLES = ["TOP", "JUNGLE", "MIDDLE", "BOTTOM", "UTILITY"] as const;
 export type Role = (typeof ROLES)[number];
 export const isRole = (v: unknown): v is Role => typeof v === "string" && (ROLES as readonly string[]).includes(v);
 
+/** Rank brackets, lowest first. A game is filed under the rank of the player it was found through. */
+export const RANKS = ["IRON", "BRONZE", "SILVER", "GOLD", "PLATINUM", "EMERALD", "DIAMOND", "MASTER", "GRANDMASTER", "CHALLENGER"] as const;
+export type Rank = (typeof RANKS)[number];
+export const isRank = (v: unknown): v is Rank => typeof v === "string" && (RANKS as readonly string[]).includes(v);
+/** Brackets offered on the page ("Gold+" = Gold and above). */
+export const BRACKETS: Rank[] = ["BRONZE", "SILVER", "GOLD", "PLATINUM", "EMERALD", "DIAMOND", "MASTER", "CHALLENGER"];
+export const ranksFrom = (min: Rank): Rank[] => RANKS.slice(RANKS.indexOf(min));
+
 /** The part of a match-v5 game the tier list reads. */
 export type TierMatch = {
+  /** Rank of the sampled player (defaults to EMERALD for games collected before brackets existed). */
+  tier?: string;
   metadata: { matchId: string };
   info: {
     queueId: number;

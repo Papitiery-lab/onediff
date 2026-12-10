@@ -8,6 +8,8 @@ export const OPEN = {
   riot: true,
   /** TFT meta and players: the key works, but the TFT data code is not written yet. */
   tft: false,
+  /** TFT player profiles and game analysis (tft-league-v1, tft-match-v1): written 11/12. */
+  tftPlayers: true,
   /** Warcraft Logs key: WoW builds of the best players. */
   warcraftlogs: false,
   /** Blizzard key: WoW loot and PvP (ladder, PvP tier list, PvP guides). */

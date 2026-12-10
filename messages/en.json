@@ -2283,6 +2283,10 @@
       "title": "{name} · LoL item",
       "description": "{name} in League of Legends: price, effects and stats."
     },
+    "tftPlayer": {
+      "title": "{name} · TFT profile",
+      "description": "Teamfight Tactics profile of {name}."
+    },
     "lolPlayer": {
       "title": "{name} · LoL profile",
       "description": "League of Legends profile of {name}."
@@ -2694,6 +2698,19 @@
     "ladderTeam": "Team"
   },
   "LolTierList": {
+    "rankLabel": "Rank",
+    "ranks": {
+      "IRON": "Iron",
+      "GRANDMASTER": "Grandmaster",
+      "BRONZE": "Bronze+",
+      "SILVER": "Silver+",
+      "GOLD": "Gold+",
+      "PLATINUM": "Platinum+",
+      "EMERALD": "Emerald+",
+      "DIAMOND": "Diamond+",
+      "MASTER": "Master+",
+      "CHALLENGER": "Challenger+"
+    },
     "title": "Tier list",
     "sourceLabel": "Source",
     "soloQueue": "Solo queue",
@@ -2709,7 +2726,7 @@
     "loading": "Loading…",
     "soloEmpty": "The solo queue tier list shows up as soon as the first ranked games are analysed.",
     "proEmpty": "Pro games are unavailable right now.",
-    "soloSummary": "Patch {patch} · {count} Emerald+ ranked games",
+    "soloSummary": "Patch {patch} · {count} ranked games {rank}",
     "proSummary": "{count} pro games over {days} days",
     "champion": "Champion",
     "tier": "Tier",
@@ -4486,6 +4503,10 @@
     "queueOther": "Other mode"
   },
   "LolProfile": {
+    "history": "Rank history",
+    "historyEmpty": "No history yet: your rank is saved each time this profile is opened, so it builds up over the days.",
+    "peak": "Best rank:",
+    "historyNote": "Riot does not provide past seasons: 1DIFF saves your rank at each visit to build your history.",
     "unranked": "Unranked this season.",
     "lp": "{n} LP",
     "wl": "{w}W · {l}L",
@@ -4535,5 +4556,66 @@
     "none": "No Riot ID linked yet. Add it in",
     "loading": "Loading your accounts…",
     "together": "Over your last {n} games, all {accounts} accounts together"
+  },
+  "LolWatch": {
+    "title": "Watch",
+    "intro": "The best players of the server and their latest ranked game: open the analysis to see what they do better and learn from it.",
+    "server": "Server",
+    "empty": "The ladder is not available right now.",
+    "noKey": "This page turns on as soon as the Riot key is active.",
+    "lp": "{n} LP",
+    "wl": "{w} W / {l} L",
+    "analyze": "Analyze this game",
+    "noGame": "No recent game"
+  },
+  "TftProfile": {
+    "tierIRON": "Iron",
+    "tierBRONZE": "Bronze",
+    "tierSILVER": "Silver",
+    "tierGOLD": "Gold",
+    "tierPLATINUM": "Platinum",
+    "tierEMERALD": "Emerald",
+    "tierDIAMOND": "Diamond",
+    "tierMASTER": "Master",
+    "tierGRANDMASTER": "Grandmaster",
+    "tierCHALLENGER": "Challenger",
+    "unranked": "Unranked this season.",
+    "lp": "{n} LP",
+    "games": "{n} games",
+    "gamesLabel": "Games",
+    "level": "Level {n}",
+    "mine": "My account",
+    "favorite": "Add to favorites",
+    "unfavorite": "Remove from favorites",
+    "seeLol": "See LoL profile",
+    "ranked": "Ranked",
+    "turbo": "Hyper Roll",
+    "double": "Double Up",
+    "modes": "Game mode",
+    "modeall": "All",
+    "moderanked": "Ranked",
+    "modeturbo": "Hyper Roll",
+    "modedouble": "Double Up",
+    "modenormal": "Normal",
+    "avgPlace": "Average place",
+    "top4": "Top 4",
+    "firsts": "Wins (1st place)",
+    "gamesTitle": "Games",
+    "noGame": "No game in this mode.",
+    "more": "Show more games",
+    "noPlayer": "No player {id} on {server}. Check the tag and server.",
+    "noKey": "Available as soon as the Riot key is active.",
+    "loading": "Loading games…",
+    "limitHint": "Riot limits how many games are read at once: load the next ones with “Show more”.",
+    "queue1100": "Ranked",
+    "queue1090": "Normal",
+    "queue1130": "Hyper Roll",
+    "queue1160": "Double Up",
+    "queueOther": "Other mode",
+    "minutes": "{n} min",
+    "damage": "Damage: {n}",
+    "goldLeft": "Gold left: {n}",
+    "round": "Out at round {n}",
+    "eliminated": "Players eliminated: {n}"
   }
 }

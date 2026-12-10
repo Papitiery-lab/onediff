@@ -284,7 +284,7 @@ export async function AccountWithDb() {
             )}
             {riotIds.length > 0 && (
               <GameGroup title="Teamfight Tactics">
-                {riotIds.map((x) => <PlatformRow key={`tft-${x.externalId}`} x={x} soon={!OPEN.tft} href={OPEN.tft ? riotLink("tft", x) : undefined} />)}
+                {riotIds.map((x) => <PlatformRow key={`tft-${x.externalId}`} x={x} soon={!OPEN.tftPlayers} href={OPEN.tftPlayers ? riotLink("tft", x) : undefined} />)}
               </GameGroup>
             )}
             {otherPlatforms.length > 0 && (

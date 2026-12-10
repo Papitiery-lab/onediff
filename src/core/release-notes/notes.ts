@@ -27,6 +27,15 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("League of Legends et TFT", "League of Legends and TFT"),
+        items: [
+          b("Tier list solo LoL par rang : choisis Bronze+, Or+, Diamant+… jusqu'à Challenger+.", "LoL solo tier list by rank: pick Bronze+, Gold+, Diamond+… up to Challenger+."),
+          b("Historique des rangs : ton rang est gardé à chaque visite, avec ton meilleur rang atteint.", "Rank history: your rank is saved at each visit, with the best rank you reached."),
+          b("Nouvel onglet Regarder (LoL) : les meilleurs joueurs du serveur et leur dernière partie, à analyser.", "New Watch tab (LoL): the server's best players and their latest game, ready to analyze."),
+          b("TFT : recherche de joueurs, rangs, parties dépliables avec compo, traits, augments et conseils.", "TFT: player search, ranks, collapsible games with comp, traits, augments and tips."),
+        ],
+      },
+      {
         title: b("League of Legends", "League of Legends"),
         items: [
           b("Recherche avec suggestions de Riot ID, tes comptes et favoris en tête (aussi dans la recherche générale).", "Search with Riot ID suggestions, your accounts and favourites first (also in the general search)."),

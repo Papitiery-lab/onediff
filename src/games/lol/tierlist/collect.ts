@@ -12,15 +12,13 @@ type LeagueEntry = { puuid?: string };
 type ApexLeague = { entries?: LeagueEntry[] };
 
 const QUEUE = "RANKED_SOLO_5x5";
-const DIVISIONS = [
-  ["EMERALD", "I"],
-  ["EMERALD", "II"],
-  ["DIAMOND", "I"],
-  ["DIAMOND", "II"],
-  ["DIAMOND", "III"],
-  ["DIAMOND", "IV"],
+const LOW = ["IRON", "BRONZE", "SILVER", "GOLD", "PLATINUM", "EMERALD", "DIAMOND"] as const;
+const DIVISIONS = ["I", "II", "III", "IV"] as const;
+const APEX = [
+  ["challengerleagues", "CHALLENGER"],
+  ["grandmasterleagues", "GRANDMASTER"],
+  ["masterleagues", "MASTER"],
 ] as const;
-const APEX = ["challengerleagues", "grandmasterleagues", "masterleagues"] as const;
 
 export type CollectOptions = {
   platform: Platform;
@@ -36,6 +34,7 @@ export type CollectOptions = {
   random?: () => number;
 };
 
+export type Sampled = { puuid: string; tier: string };
 export type CollectResult = { platform: Platform; players: number; matches: TierMatch[]; skipped: number };
 
 const shuffle = <T,>(xs: T[], random: () => number) => {
@@ -47,18 +46,23 @@ const shuffle = <T,>(xs: T[], random: () => number) => {
   return a;
 };
 
-/** Ranked players of the platform, mixed across Emerald, Diamond and apex leagues. */
-export async function samplePlayers(o: CollectOptions): Promise<string[]> {
+/** Ranked players of the platform: one random division (Iron to Diamond) and one apex league, each tagged with its rank. */
+export async function samplePlayers(o: CollectOptions): Promise<Sampled[]> {
   const random = o.random ?? Math.random;
-  const [tier, division] = DIVISIONS[Math.floor(random() * DIVISIONS.length)];
+  const tier = LOW[Math.floor(random() * LOW.length)];
+  const division = DIVISIONS[Math.floor(random() * DIVISIONS.length)];
   const page = 1 + Math.floor(random() * 5);
-  const apex = APEX[Math.floor(random() * APEX.length)];
+  const [apex, apexTier] = APEX[Math.floor(random() * APEX.length)];
   const [entries, league] = await Promise.all([
     o.get<LeagueEntry[]>(o.platform, `/lol/league/v4/entries/${QUEUE}/${tier}/${division}?page=${page}`),
     o.get<ApexLeague>(o.platform, `/lol/league/v4/${apex}/by-queue/${QUEUE}`),
   ]);
-  const puuids = [...(entries ?? []), ...(league?.entries ?? [])].map((e) => e.puuid).filter((p): p is string => !!p);
-  return shuffle([...new Set(puuids)], random).slice(0, o.players ?? 40);
+  const seen = new Set<string>();
+  const out: Sampled[] = [];
+  for (const [list, t] of [[entries ?? [], tier], [league?.entries ?? [], apexTier]] as const) {
+    for (const e of list) if (e.puuid && !seen.has(e.puuid)) (seen.add(e.puuid), out.push({ puuid: e.puuid, tier: t }));
+  }
+  return shuffle(out, random).slice(0, o.players ?? 40);
 }
 
 /** Runs tasks with at most `limit` at once. */
@@ -81,10 +85,14 @@ export async function collect(o: CollectOptions): Promise<CollectResult> {
   const players = await samplePlayers(o);
   // Two weeks back is enough for one patch.
   const since = Math.floor(o.now / 1000) - 14 * 24 * 3600;
-  const idLists = await pool(players, 5, (puuid) =>
+  const tierOf = new Map<string, string>();
+  const idLists = await pool(players, 5, (pl) =>
     Date.now() > o.deadline
       ? Promise.resolve([] as string[])
-      : o.get<string[]>(region, `/lol/match/v5/matches/by-puuid/${puuid}/ids?queue=420&type=ranked&startTime=${since}&count=20`).then((x) => x ?? []),
+      : o.get<string[]>(region, `/lol/match/v5/matches/by-puuid/${pl.puuid}/ids?queue=420&type=ranked&startTime=${since}&count=20`).then((x) => {
+          for (const id of x ?? []) if (!tierOf.has(id)) tierOf.set(id, pl.tier);
+          return x ?? [];
+        }),
   );
   const ids = [...new Set(idLists.flat())];
   const known = await o.known(ids);
@@ -96,7 +104,7 @@ export async function collect(o: CollectOptions): Promise<CollectResult> {
     const m = await o.get<TierMatch>(region, `/lol/match/v5/matches/${encodeURIComponent(id)}`);
     if (!m) return;
     if (patchOf(m.info.gameVersion) !== o.patch) skipped++;
-    matches.push(m);
+    matches.push({ ...m, tier: tierOf.get(id) });
   });
   return { platform: o.platform, players: players.length, matches, skipped };
 }

@@ -2283,6 +2283,10 @@
       "title": "{name} · Objet LoL",
       "description": "{name} dans League of Legends : prix, effets et statistiques."
     },
+    "tftPlayer": {
+      "title": "{name} · Profil TFT",
+      "description": "Profil Teamfight Tactics de {name}."
+    },
     "lolPlayer": {
       "title": "{name} · Profil LoL",
       "description": "Profil League of Legends de {name}."
@@ -2694,6 +2698,19 @@
     "ladderTeam": "Équipe"
   },
   "LolTierList": {
+    "rankLabel": "Rang",
+    "ranks": {
+      "IRON": "Fer",
+      "GRANDMASTER": "Grand Maître",
+      "BRONZE": "Bronze+",
+      "SILVER": "Argent+",
+      "GOLD": "Or+",
+      "PLATINUM": "Platine+",
+      "EMERALD": "Émeraude+",
+      "DIAMOND": "Diamant+",
+      "MASTER": "Maître+",
+      "CHALLENGER": "Challenger+"
+    },
     "title": "Tier list",
     "sourceLabel": "Source",
     "soloQueue": "Solo queue",
@@ -2709,7 +2726,7 @@
     "loading": "Chargement…",
     "soloEmpty": "La tier list solo queue s’affiche dès les premières parties classées analysées.",
     "proEmpty": "Les matchs pros sont indisponibles pour le moment.",
-    "soloSummary": "Patch {patch} · {count} parties classées Émeraude+",
+    "soloSummary": "Patch {patch} · {count} parties classées {rank}",
     "proSummary": "{count} parties pros sur {days} jours",
     "champion": "Champion",
     "tier": "Tier",
@@ -4486,6 +4503,10 @@
     "queueOther": "Autre mode"
   },
   "LolProfile": {
+    "history": "Historique des rangs",
+    "historyEmpty": "Pas encore d'historique : ton rang est enregistré à chaque visite de ce profil, il se construira au fil des jours.",
+    "peak": "Meilleur rang :",
+    "historyNote": "Riot ne fournit pas les saisons passées : 1DIFF garde ton rang à chaque visite pour construire ton historique.",
     "unranked": "Pas classé cette saison.",
     "lp": "{n} LP",
     "wl": "{w} V · {l} D",
@@ -4535,5 +4556,66 @@
     "none": "Aucun Riot ID relié. Ajoute-le dans",
     "loading": "Chargement de tes comptes…",
     "together": "Sur tes {n} dernières parties, tous tes {accounts} comptes ensemble"
+  },
+  "LolWatch": {
+    "title": "Regarder",
+    "intro": "Les meilleurs joueurs du serveur et leur dernière partie classée : ouvre l'analyse pour voir ce qu'ils font mieux et t'en inspirer.",
+    "server": "Serveur",
+    "empty": "Le classement n'est pas disponible pour le moment.",
+    "noKey": "Cette page s'allume dès que la clé Riot est active.",
+    "lp": "{n} LP",
+    "wl": "{w} V / {l} D",
+    "analyze": "Analyser sa partie",
+    "noGame": "Aucune partie récente"
+  },
+  "TftProfile": {
+    "tierIRON": "Fer",
+    "tierBRONZE": "Bronze",
+    "tierSILVER": "Argent",
+    "tierGOLD": "Or",
+    "tierPLATINUM": "Platine",
+    "tierEMERALD": "Émeraude",
+    "tierDIAMOND": "Diamant",
+    "tierMASTER": "Maître",
+    "tierGRANDMASTER": "Grand maître",
+    "tierCHALLENGER": "Challenger",
+    "unranked": "Pas classé cette saison.",
+    "lp": "{n} LP",
+    "games": "{n} parties",
+    "gamesLabel": "Parties",
+    "level": "Niveau {n}",
+    "mine": "Mon compte",
+    "favorite": "Ajouter aux favoris",
+    "unfavorite": "Retirer des favoris",
+    "seeLol": "Voir son profil LoL",
+    "ranked": "Classé",
+    "turbo": "Hyper Roll",
+    "double": "Double Up",
+    "modes": "Mode de jeu",
+    "modeall": "Tous",
+    "moderanked": "Classé",
+    "modeturbo": "Hyper Roll",
+    "modedouble": "Double Up",
+    "modenormal": "Normale",
+    "avgPlace": "Place moyenne",
+    "top4": "Top 4",
+    "firsts": "Victoires (1re place)",
+    "gamesTitle": "Parties",
+    "noGame": "Aucune partie dans ce mode.",
+    "more": "Voir plus de parties",
+    "noPlayer": "Aucun joueur {id} sur {server}. Vérifie le tag et le serveur.",
+    "noKey": "Disponible dès que la clé Riot est active.",
+    "loading": "Chargement des parties…",
+    "limitHint": "Riot limite le nombre de parties lues d'un coup : les suivantes se chargent avec « Voir plus ».",
+    "queue1100": "Classée",
+    "queue1090": "Normale",
+    "queue1130": "Hyper Roll",
+    "queue1160": "Double Up",
+    "queueOther": "Autre mode",
+    "minutes": "{n} min",
+    "damage": "Dégâts : {n}",
+    "goldLeft": "Or restant : {n}",
+    "round": "Éliminé au tour {n}",
+    "eliminated": "Joueurs éliminés : {n}"
   }
 }

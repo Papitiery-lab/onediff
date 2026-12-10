@@ -10,8 +10,10 @@ import { DEFAULT_PLATFORM, PLATFORMS, type Platform } from "@/games/lol/riot/reg
 export function PlayerSearch({
   defaultId,
   defaultPlatform = DEFAULT_PLATFORM,
-  action = "/lol/joueurs",
+  game = "lol",
+  action = `/${game}/joueurs`,
 }: {
+  game?: "lol" | "tft";
   defaultId?: string;
   defaultPlatform?: Platform;
   action?: string;
@@ -32,7 +34,7 @@ export function PlayerSearch({
         ))}
       </select>
       <Autocomplete
-        source="joueurs-lol"
+        source={game === "tft" ? "joueurs-tft" : "joueurs-lol"}
         name="id"
         type="text"
         defaultValue={defaultId}
