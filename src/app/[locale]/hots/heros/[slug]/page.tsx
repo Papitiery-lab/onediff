@@ -4,7 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { seoMetadata } from "@/core/site/seo";
 import { intlLocale, type Lang } from "@/i18n/format";
 import { HotsSources } from "@/games/hots/components/sources";
-import { HEROES, heroBySlug, heroPortrait, keyLabel, SUB_KEY, SUB_TEXT, type Ability, type Sub } from "@/games/hots/model";
+import { HEROES, heroBySlug, heroPortrait, iconUrl, keyLabel, SUB_KEY, SUB_TEXT, type Ability, type Sub } from "@/games/hots/model";
 
 export const generateStaticParams = () => HEROES.map((h) => ({ slug: h.slug }));
 
@@ -61,6 +61,10 @@ export default async function HeroPage({ params }: PageProps<"/[locale]/hots/her
                 {tier.list.map((x) => (
                   <li key={x.name} className="min-w-0 rounded-lg bg-muted/40 p-3">
                     <p className="flex items-center gap-2 font-semibold">
+                      {x.icon && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={iconUrl(x.icon)} alt="" width={40} height={40} loading="lazy" className="size-10 shrink-0 rounded-md bg-muted" />
+                      )}
                       <span className="grid min-w-6 shrink-0 place-items-center rounded bg-brand/15 px-1 font-mono text-xs text-brand-text" title={x.key}>
                         {keyLabel(x.key)}
                       </span>
@@ -80,7 +84,11 @@ export default async function HeroPage({ params }: PageProps<"/[locale]/hots/her
         <ul className="grid gap-3 md:grid-cols-2">
           {abilities.map((a) => (
             <li key={`${a.kind}-${a.name}`} className="min-w-0 rounded-xl border border-border bg-card p-4">
-              <p className="flex flex-wrap items-baseline gap-x-2 font-semibold">
+              <p className="flex flex-wrap items-center gap-x-2 font-semibold">
+                {a.icon && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={iconUrl(a.icon)} alt="" width={40} height={40} loading="lazy" className="size-10 shrink-0 rounded-md bg-muted" />
+                )}
                 {a.key && <span className="rounded bg-brand/15 px-1.5 font-mono text-xs text-brand-text">{a.key}</span>}
                 <span className="break-words">{a.name}</span>
                 <span className="text-xs font-normal text-muted-foreground">{t(`kind.${a.kind}` as "kind.basic")}</span>

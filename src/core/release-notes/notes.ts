@@ -44,6 +44,14 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("Heroes of the Storm", "Heroes of the Storm"),
+        items: [
+          b("Accueil : chaque héros a son portrait à côté de son nom, pour choisir d'un coup d'œil.", "Home: every hero has a portrait next to the name, to pick at a glance."),
+          b("Fiche héros : chaque talent et chaque sort affiche l'icône du sort qu'il améliore.", "Hero page: every talent and ability shows the icon of the ability it improves."),
+          b("Cartes : chaque champ de bataille a sa vignette colorée et son pictogramme.", "Maps: every battleground has its own coloured card and pictogram."),
+        ],
+      },
+      {
         title: b("Tout le site", "Whole site"),
         items: [
           b("Recherche d'accueil : joueurs AoE IV, StarCraft II et WoW, unités AoE IV, champions LoL, TFT, héros HotS et Pokémon.", "Home search: AoE IV, StarCraft II and WoW players, AoE IV units, LoL champions, TFT, HotS heroes and Pokémon."),
