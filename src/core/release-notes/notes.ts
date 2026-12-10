@@ -19,6 +19,23 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-11",
+    title: b("Tes personnages WoW sur ton profil", "Your WoW characters on your profile"),
+    summary: b(
+      "Dans « Mes niveaux », chaque jeu a maintenant son bloc. Pour WoW, tu retrouves tous tes personnages Battle.net avec classe, spé, niveau, cote Mythique+ et cote PvP.",
+      "In “My levels”, each game now has its own block. For WoW, you see all your Battle.net characters with class, spec, level, Mythic+ score and PvP rating.",
+    ),
+    groups: [
+      {
+        title: b("Profil", "Profile"),
+        items: [
+          b("Un séparateur par jeu dans « Mes niveaux ».", "A divider per game in “My levels”."),
+          b("WoW : liste de tous tes personnages, avec spé, niveau d'objet, cote M+ et meilleure cote PvP pour tes personnages principaux.", "WoW: a list of all your characters, with spec, item level, M+ score and best PvP rating for your main characters."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-10",
     title: b("WoW : choisis ta spé, puis Mythique+ ou PvP", "WoW: pick your spec, then Mythic+ or PvP"),
     summary: b(
