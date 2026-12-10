@@ -10,7 +10,7 @@ import { hotsTournaments } from "@/esport/liquipedia/client";
 import { HotsTournamentList } from "@/games/hots/components/tournaments";
 import { HeroesProfileLinks } from "@/games/hots/components/heroes-profile";
 import { HotsSources } from "@/games/hots/components/sources";
-import { HEROES, SUBS, SUB_KEY, SUB_TEXT, heroesOf } from "@/games/hots/model";
+import { HEROES, SUBS, SUB_KEY, SUB_TEXT, heroesOf, heroPortrait } from "@/games/hots/model";
 import { MAPS } from "@/games/hots/maps";
 
 export const generateMetadata = () => seoPage("hots", "/hots");
@@ -64,7 +64,9 @@ export default async function HotsHome() {
               <p className={`mb-2 text-xs font-semibold tracking-wide uppercase ${SUB_TEXT[s]}`}>{t(`subs.${SUB_KEY[s]}` as "subs.tank")}</p>
               <div className="flex flex-wrap gap-1.5">
                 {heroesOf(s).map((h) => (
-                  <Link key={h.slug} href={`/hots/heros/${h.slug}`} title={h.name} className="rounded-lg border border-border bg-card/60 px-2.5 py-2.5 text-xs hover:border-info/60 sm:py-1 sm:text-sm">
+                  <Link key={h.slug} href={`/hots/heros/${h.slug}`} title={h.name} className="flex items-center gap-2 rounded-lg border border-border bg-card/60 py-1.5 pr-2.5 pl-1.5 text-xs hover:border-info/60 sm:text-sm">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={heroPortrait(h.slug)} alt="" width={28} height={28} loading="lazy" className="size-7 shrink-0 rounded-md bg-muted object-cover" />
                     {h.name}
                   </Link>
                 ))}
