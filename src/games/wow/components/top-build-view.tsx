@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import type { BuildStats } from "@/games/wow/topbuilds";
+import { splitTrees, type BuildStats } from "@/games/wow/topbuilds";
 import { IconImg } from "@/games/wow/components/icon-img";
 import { TalentTree } from "@/games/wow/components/talent-tree";
 import { CopyField } from "@/games/wow/components/copy-field";
@@ -23,9 +23,7 @@ export async function TopBuildView({ stats }: { stats: BuildStats }) {
   const [t, lang] = await Promise.all([getTranslations("Wow"), getLocale()]);
   const l = lang === "fr" ? "fr" : "en";
   const card = "rounded-xl border border-border bg-card";
-  const classNodes = stats.tree.filter((n) => n.kind === "class" || (!n.kind && n.sub === 0));
-  const specNodes = stats.tree.filter((n) => n.kind === "spec");
-  const heroes = [...new Set(stats.tree.filter((n) => n.sub > 0).map((n) => n.sub))];
+  const { classNodes, specNodes, heroes } = splitTrees(stats.tree);
   return (
     <div className="space-y-8">
       <p className="text-sm text-muted-foreground">

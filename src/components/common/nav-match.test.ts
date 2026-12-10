@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { AOE4_NAV } from "@/games/aoe4/nav";
+import { WOW_NAV } from "@/games/wow/nav";
 import { activeLink, activeTab } from "./nav-match";
 
 const none = new Set<string>();
@@ -34,5 +35,14 @@ describe("AoE IV navigation by intention", () => {
 
   it("gives every page a description", () => {
     for (const t of AOE4_NAV.tabs) for (const l of t.links ?? []) expect(l.desc).toBeTruthy();
+  });
+});
+
+describe("WoW navigation", () => {
+  const wow = (path: string) => activeTab(WOW_NAV, path, none)?.label;
+  it("lights Me on the own pages, not on someone else's sheet", () => {
+    expect(wow("/wow/personnage")).toBe("me");
+    expect(wow("/wow/guilde")).toBe("me");
+    expect(wow("/wow/personnage/eu/hellfire/skivesnulle")).toBeUndefined();
   });
 });

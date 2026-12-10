@@ -9,6 +9,7 @@ export const profileIn = (path: string, prefix?: string) => (prefix && path.star
 export function activeTab(nav: GameNav, path: string, mine: Set<string>): GameTab | undefined {
   return nav.tabs.find((t) => {
     if (t.exact) return path === t.href;
+    if (t.except?.some((h) => path.startsWith(`${h}/`))) return false;
     const id = profileIn(path, t.mine);
     if (id && mine.has(id)) return true;
     return [t.href, ...(t.also ?? []), ...(t.links ?? []).flatMap((l) => [bare(l.href), ...(l.match ?? [])])].some((h) => inPath(path, h));

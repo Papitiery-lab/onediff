@@ -33,6 +33,8 @@ export type GameTab = {
   links?: GameLink[];
   /** Other path prefixes that open this tab. */
   also?: string[];
+  /** Path prefixes (followed by a slash) that never open this tab, even when `href` or `links` would match: someone else's sheet is not "Me". */
+  except?: string[];
   /** A prefix followed by a profile id (/aoe4/joueurs/): opens this tab only on the player's own accounts. */
   mine?: string;
   /** Waiting for a key or for data: greyed out, not a link (the page itself says "Bientôt"). */

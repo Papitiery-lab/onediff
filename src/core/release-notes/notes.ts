@@ -27,6 +27,13 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("WoW", "WoW"),
+        items: [
+          b("L'arbre « Talents les plus joués » sépare maintenant l'arbre de classe et l'arbre de spécialisation : plus de trous, plus de défilement à n'en plus finir.", "The “Most played talents” tree now splits the class tree from the spec tree: no more gaps or endless sideways scrolling."),
+          b("Quand tu ouvres la fiche d'un autre joueur, l'onglet « Moi » ne s'allume plus : tu restes là où tu étais.", "When you open another player's sheet, the “Me” tab no longer lights up: you stay where you were."),
+        ],
+      },
+      {
         title: b("Profil", "Profile"),
         items: [
           b("Un séparateur par jeu dans « Mes niveaux ».", "A divider per game in “My levels”."),

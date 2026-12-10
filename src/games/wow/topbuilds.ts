@@ -87,6 +87,29 @@ export function toTopBuild(raw: unknown): TopBuild | null {
 
 export type TreeNode = { id: number; x: number; y: number; sub: number; kind?: "class" | "spec" | "hero"; entries: (TalentEntry & { count: number; share: number })[]; count: number; share: number };
 export type Share<T> = T & { count: number; share: number };
+/**
+ * Splits the picked nodes into the class tree, the spec tree and the hero trees. Raider.io does not say which tree a node is in, only where it sits,
+ * and the spec tree sits well to the right of the class tree: cut at the widest empty stretch of columns (two or more empty columns, a gap of three steps).
+ * Without that cut both trees were drawn as one, far wider than the screen and full of holes. Nodes that carry their kind keep it. Pure.
+ */
+export function splitTrees(tree: TreeNode[], step = 600): { classNodes: TreeNode[]; specNodes: TreeNode[]; heroes: number[] } {
+  const heroes = [...new Set(tree.filter((n) => n.sub > 0).map((n) => n.sub))];
+  const base = tree.filter((n) => n.sub === 0 || n.kind === "class" || n.kind === "spec");
+  if (base.some((n) => n.kind)) return { classNodes: base.filter((n) => n.kind === "class" || !n.kind), specNodes: base.filter((n) => n.kind === "spec"), heroes };
+  const xs = [...new Set(base.map((n) => n.x))].sort((a, b) => a - b);
+  let cut: number | null = null;
+  let widest = step * 3 - 1;
+  for (let i = 1; i < xs.length; i++) {
+    const gap = xs[i] - xs[i - 1];
+    if (gap > widest) {
+      widest = gap;
+      cut = xs[i];
+    }
+  }
+  if (cut == null) return { classNodes: base, specNodes: [], heroes };
+  return { classNodes: base.filter((n) => n.x < cut!), specNodes: base.filter((n) => n.x >= cut!), heroes };
+}
+
 export type BuildStats = {
   players: number;
   avgIlvl: number | null;
