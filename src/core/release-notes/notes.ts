@@ -71,6 +71,7 @@ export const NOTES: ReleaseNote[] = [
         title: b("AoE IV : Regarder", "AoE IV: Watch"),
         items: [
           b("Beastyqt, Chuckfrancis, Elyona et Papercut rejoignent la liste.", "Beastyqt, Chuckfrancis, Elyona and Papercut join the list."),
+          b("24 streamers de plus avec des replays Twitch : Engines Of Creation, MrEggoWaffles, Starflark, Bitcousin, VES Anotand, Sirius123, Muhodo, bakmogoon, tobradex, VES Msn.bodog, yak_aoe, Cateran, Kurovsky, Bexder, Realt1ger, 3D!Scatter, VES Myriad, faye-chan, LaSh, FünfmalViereck, Scapolocaldo667, GiveUAnxiety, warlord the GREAT et Bucephale.", "24 more streamers with Twitch replays: Engines Of Creation, MrEggoWaffles, Starflark, Bitcousin, VES Anotand, Sirius123, Muhodo, bakmogoon, tobradex, VES Msn.bodog, yak_aoe, Cateran, Kurovsky, Bexder, Realt1ger, 3D!Scatter, VES Myriad, faye-chan, LaSh, FünfmalViereck, Scapolocaldo667, GiveUAnxiety, warlord the GREAT and Bucephale."),
           b("Les pros actifs du classement e-sport d'aoe4world qui ont une chaîne Twitch sont ajoutés automatiquement.", "Active pros from aoe4world's e-sport ranking who have a Twitch channel are added automatically."),
         ],
       },
