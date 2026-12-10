@@ -16,7 +16,7 @@ import { Toaster } from "@/components/common/toaster";
 import { MotionLayer } from "@/components/common/motion-layer-lazy";
 import { Coffee } from "lucide-react";
 import { PageBackdrop } from "@/components/common/page-backdrop";
-import { HeaderSearch } from "@/components/common/header-search";
+import { HeaderSearch, SearchFab } from "@/components/common/header-search";
 import { NextIntlClientProvider, type Messages } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
@@ -136,6 +136,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
         <Suspense fallback={null}>
           <GameRail />
         </Suspense>
+        <SearchFab />
         <main id="contenu" tabIndex={-1} className="relative isolate focus:outline-none mx-auto w-full max-w-5xl min-h-svh flex-1 px-4 py-10">
           {/* min-h-svh: the footer starts below the screen, so pages that stream in never push it (layout shift, Speed Insights). */}
           <PageBackdrop />

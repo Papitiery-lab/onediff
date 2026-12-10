@@ -42,28 +42,28 @@ export const AOE4_NAV: GameNav = {
     },
     {
       label: "learn",
-      href: "/aoe4/builds",
+      // Patch notes first (Martin, 10/12): the tab opens on them.
+      href: "/aoe4/patchs",
       icon: "learn",
       links: [
+        { href: "/aoe4/patchs", label: "patches", desc: "patchesDesc" },
+        { href: "/aoe4/videos", label: "videos", desc: "videosDesc" },
+        { href: "/aoe4/outils/arbre", label: "techTree", desc: "techTreeDesc" },
         { href: "/aoe4/builds", label: "builds", desc: "buildsDesc" },
         { href: "/aoe4/encyclopedie", label: "encyclopedia", desc: "encyclopediaDesc" },
-        { href: "/aoe4/outils/arbre", label: "techTree", desc: "techTreeDesc" },
         { href: "/aoe4/outils/meilleures-parties", label: "bestGames", desc: "bestGamesDesc" },
         { href: "/aoe4/regarder", label: "watch", desc: "watchDesc" },
-        { href: "/aoe4/videos", label: "videos", desc: "videosDesc" },
-        { href: "/aoe4/patchs", label: "patches", desc: "patchesDesc" },
       ],
     },
     {
       label: "tools",
-      href: "/aoe4/outils/simulateur",
+      // The tab opens the page that lists every tool (Martin, 10/12), on the web and on phones.
+      href: "/aoe4/outils",
       icon: "tools",
-      // The tools page lists every tool.
-      also: ["/aoe4/outils"],
       links: [
+        { href: "/aoe4/outils", label: "allTools", desc: "allToolsDesc" },
         { href: "/aoe4/outils/simulateur", label: "simulator", desc: "simulatorDesc" },
         { href: "/aoe4/outils/production", label: "production", desc: "productionDesc" },
-        { href: "/aoe4/outils", label: "allTools", desc: "allToolsDesc" },
       ],
     },
     {
