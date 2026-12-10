@@ -3,6 +3,7 @@ import { getVersion, patchName } from "@/games/lol/data/ddragon";
 import { collect, riotGet } from "@/games/lol/tierlist/collect";
 import { addMatches, knownMatches } from "@/games/lol/tierlist/store";
 import type { Platform } from "@/games/lol/riot/regions";
+import { riotKey } from "@/games/lol/riot/client";
 
 // Vercel Cron calls this route (vercel.json) with "Authorization: Bearer $CRON_SECRET".
 // Each run adds a few thousand ranked games to the tier list counts.
@@ -15,7 +16,7 @@ const BUDGET_MS = 240_000;
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret || req.headers.get("authorization") !== `Bearer ${secret}`) return new Response("Non autorisé", { status: 401 });
-  const key = process.env.RIOT_API_KEY;
+  const key = riotKey();
   if (!key) return Response.json({ skipped: "Pas de clé Riot" });
   const db = await getDb();
   if (!db) return Response.json({ skipped: "Pas de base de données" });

@@ -703,7 +703,7 @@
   },
   "Error": {
     "heading": "Quelque chose a planté.",
-    "body": "Souvent, aoe4world ou aoe4guides a mis trop de temps à répondre. Réessaie dans un instant.",
+    "body": "Souvent, une source de données (aoe4world, aoe4guides, Riot…) a mis trop de temps à répondre. Réessaie dans un instant.",
     "retry": "Réessayer"
   },
   "Home": {
