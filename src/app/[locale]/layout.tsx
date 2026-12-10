@@ -14,7 +14,7 @@ import { GameRail } from "@/components/common/game-rail";
 import { LanguageSwitcher } from "@/components/common/language-switcher";
 import { Toaster } from "@/components/common/toaster";
 import { MotionLayer } from "@/components/common/motion-layer-lazy";
-import { InstallApp } from "@/components/common/install-app";
+import { Coffee } from "lucide-react";
 import { PageBackdrop } from "@/components/common/page-backdrop";
 import { HeaderSearch } from "@/components/common/header-search";
 import { NextIntlClientProvider, type Messages } from "next-intl";
@@ -141,55 +141,62 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
           <PageBackdrop />
           {children}
         </main>
-        <footer className="stripes-above mt-3 px-4 py-6 text-xs text-muted-foreground">
-          <div className="mx-auto flex max-w-5xl flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-            <div className="max-w-xl space-y-3">
+        <footer className="stripes-above mt-3 px-4 py-8 text-xs text-muted-foreground">
+          <div className="mx-auto flex max-w-5xl flex-col gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
+            <div className="max-w-md space-y-3">
               <p>{t("footerAbout")}</p>
-              <InstallApp />
+              <nav aria-label={t("footerLinks")} className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                <Link href="/confidentialite" className="underline underline-offset-2 hover:text-foreground">
+                  {tPrivacy("link")}
+                </Link>
+                <Link href="/notes-de-version" className="underline underline-offset-2 hover:text-foreground">
+                  {tNotes("link")}
+                </Link>
+              </nav>
+            </div>
+            <div className="flex flex-col gap-3 sm:items-end sm:text-right">
+              {donate ? (
+                <a
+                  href={donate}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-press inline-flex items-center gap-2.5 self-start rounded-xl border border-brand bg-brand px-4 py-2.5 text-sm font-bold text-on-brand shadow-[0_3px_0_rgb(0_0_0/0.25)] transition-transform hover:-translate-y-0.5 sm:self-end"
+                >
+                  <Coffee className="size-5" aria-hidden />
+                  {tSupport("donate")}
+                </a>
+              ) : null}
+              {donate ? <p className="max-w-xs">{tSupport("donateNote")}</p> : null}
               <p>
                 {tSupport("contact")}{" "}
                 <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-2 hover:text-foreground">
                   {CONTACT_EMAIL}
                 </a>
               </p>
-              {donate ? (
-                <p>
-                  <a href={donate} target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline underline-offset-2">
-                    {tSupport("donate")}
-                  </a>
-                  <span className="block">{tSupport("donateNote")}</span>
-                </p>
-              ) : null}
-              <Link href="/confidentialite" className="block underline underline-offset-2 hover:text-foreground">
-                {tPrivacy("link")}
-              </Link>
-              <Link href="/notes-de-version" className="block underline underline-offset-2 hover:text-foreground">
-                {tNotes("link")}
-              </Link>
             </div>
-            <details className="group shrink-0 sm:max-w-sm sm:text-right">
-              <summary className="cursor-pointer list-none select-none hover:text-foreground [&::-webkit-details-marker]:hidden">
-                <span className="underline underline-offset-2">{t("sources")}</span>
-                <span id="page-sources-summary" />
-              </summary>
-              <ul id="page-sources" className="mt-2 space-y-1.5 text-left empty:hidden" />
-              <ul className="mt-1.5 space-y-1.5 text-left">
-                <li>{t.rich("sourceAoe4world", { link: sourceLink("https://aoe4world.com") })}</li>
-                <li>{t.rich("sourceAoe4guides", { link: sourceLink("https://aoe4guides.com") })}</li>
-                <li>{t.rich("sourceDataDragon", { link: sourceLink("https://developer.riotgames.com/docs/lol#data-dragon") })}</li>
-                <li>
-                  {t.rich("sourceLiquipedia", {
-                    link: sourceLink("https://liquipedia.net/ageofempires"),
-                    license: sourceLink("https://creativecommons.org/licenses/by-sa/3.0/"),
-                  })}
-                </li>
-                <li>{t("sourceVisuals")}</li>
-                <li>{t("footerMicrosoft")}</li>
-                <li>{t("footerRiot")}</li>
-                <li>{t("footerBlizzard")}</li>
-              </ul>
-            </details>
           </div>
+          <details className="group mx-auto mt-5 max-w-5xl border-t border-border pt-4">
+            <summary className="cursor-pointer list-none select-none hover:text-foreground [&::-webkit-details-marker]:hidden">
+              <span className="underline underline-offset-2">{t("sources")}</span>
+              <span id="page-sources-summary" />
+            </summary>
+            <ul id="page-sources" className="mt-2 space-y-1.5 empty:hidden" />
+            <ul className="mt-1.5 space-y-1.5">
+              <li>{t.rich("sourceAoe4world", { link: sourceLink("https://aoe4world.com") })}</li>
+              <li>{t.rich("sourceAoe4guides", { link: sourceLink("https://aoe4guides.com") })}</li>
+              <li>{t.rich("sourceDataDragon", { link: sourceLink("https://developer.riotgames.com/docs/lol#data-dragon") })}</li>
+              <li>
+                {t.rich("sourceLiquipedia", {
+                  link: sourceLink("https://liquipedia.net/ageofempires"),
+                  license: sourceLink("https://creativecommons.org/licenses/by-sa/3.0/"),
+                })}
+              </li>
+              <li>{t("sourceVisuals")}</li>
+              <li>{t("footerMicrosoft")}</li>
+              <li>{t("footerRiot")}</li>
+              <li>{t("footerBlizzard")}</li>
+            </ul>
+          </details>
         </footer>
           <Toaster />
           <MotionLayer />

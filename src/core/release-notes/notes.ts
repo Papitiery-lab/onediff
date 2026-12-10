@@ -20,6 +20,24 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-10",
+    title: b("Une recherche pour tous les jeux et un accueil plus net", "One search for every game and a cleaner home page"),
+    summary: b(
+      "La barre de l'accueil trouve maintenant joueurs, unités, champions et héros dans tous les jeux ouverts, même avec une faute de frappe. L'accueil et le pied de page sont épurés.",
+      "The home search now finds players, units, champions and heroes across every open game, typos included. The home page and the footer are tidier.",
+    ),
+    groups: [
+      {
+        title: b("Tout le site", "Whole site"),
+        items: [
+          b("Recherche d'accueil : joueurs AoE IV, StarCraft II et WoW, unités AoE IV, champions LoL, TFT, héros HotS et Pokémon.", "Home search: AoE IV, StarCraft II and WoW players, AoE IV units, LoL champions, TFT, HotS heroes and Pokémon."),
+          b("Les jeux pas encore ouverts ne sont plus listés. Battle.net est proposé avec Steam pour relier tes comptes.", "Games that are not open yet are no longer listed. Battle.net now sits next to Steam to link your accounts."),
+          b("Pied de page rangé : « Soutenir 1DIFF » en évidence (Ko-fi), liens vers confidentialité, notes de version, sources et mentions.", "Tidier footer: “Support 1DIFF” stands out (Ko-fi), with links to privacy, release notes, sources and notices."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-10",
     title: b("Un contact et la possibilité de nous soutenir", "A contact address and a way to support us"),
     summary: b(
       "Tu peux désormais nous écrire à contact@onediff.app depuis le bas de chaque page, et soutenir 1DIFF par un don libre quand le lien sera ouvert. Le site reste gratuit et sans pub.",
