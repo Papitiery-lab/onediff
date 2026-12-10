@@ -3,14 +3,15 @@ import { wikiPage } from "@/esport/liquipedia/player";
 import { sc2TournamentSlug } from "@/games/sc2/components/tournaments";
 import { getOverview, getTournament } from "@/games/lol/esport/data";
 import { predictionTournaments } from "@/games/lol/esport/model";
+import { pokemonOngoing, pokemonPredTournament } from "@/games/pokemon/predictions";
 import { isPandaGame, pandaEnabled, pandaUpcoming } from "@/esport/pandascore/client";
 
 /**
  * The games with predictions. Each reads its matches from its own e-sport source, and every match is brought
  * to the same shape so that votes, 1Coins and settlement work the same way everywhere.
  */
-export type PredGame = "aoe4" | "sc2" | "lol" | "cs2" | "valorant";
-export const PRED_GAMES: PredGame[] = ["aoe4", "sc2", "lol", "cs2", "valorant"];
+export type PredGame = "aoe4" | "sc2" | "lol" | "cs2" | "valorant" | "pokemon-champions";
+export const PRED_GAMES: PredGame[] = ["aoe4", "sc2", "lol", "cs2", "valorant", "pokemon-champions"];
 /** Games whose matches come from PandaScore as one rolling calendar (no tournament pages on the site). */
 export const isCalendarGame = (g: PredGame) => isPandaGame(g);
 export const CALENDAR_ID = "calendrier";
@@ -36,6 +37,7 @@ export async function loadTournament(game: PredGame, id: string): Promise<PredTo
     const m = await pandaUpcoming(game);
     return m ? { id: CALENDAR_ID, name: CALENDAR_ID, matches: m } : null;
   }
+  if (game === "pokemon-champions") return pokemonPredTournament(id);
   if (game === "aoe4") {
     const t = await aoe4Tournament(id);
     if (!t || t === "missing") return null;
@@ -75,6 +77,7 @@ export const sc2MatchKey = (m: { at: number | null; a: { name: string }; b: { na
 /** Tournaments running now for a game, to list the matches that are open for votes. Few, to stay light. */
 export async function ongoingTournaments(game: PredGame): Promise<string[]> {
   if (isPandaGame(game)) return pandaEnabled() ? [CALENDAR_ID] : [];
+  if (game === "pokemon-champions") return pokemonOngoing();
   if (game === "aoe4") {
     // Running tournaments, then the ones about to start: every tournament found, not only the live ones.
     const d = await aoe4Tournaments();

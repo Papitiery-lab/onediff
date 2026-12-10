@@ -12,12 +12,12 @@ export async function generateMetadata() {
   return seoMetadata({ path: "/pokemon-champions/combat", locale, title: t("arenaTitle"), description: t("arenaIntro") });
 }
 
-export default function TeamBattlePage() {
+export default function TeamBattlePage({ searchParams }: PageProps<"/[locale]/pokemon-champions/combat">) {
   return (
     <div className="space-y-6">
       <Header />
       <Suspense fallback={<div className="h-72 animate-pulse rounded-xl bg-muted/60" />}>
-        <Body />
+        <Body searchParams={searchParams} />
       </Suspense>
       <PokemonSources smogon replica />
     </div>
@@ -35,12 +35,13 @@ async function Header() {
 }
 
 /** The reference teams, the page's texts and whether the visitor is signed in (battles between players need it). */
-async function Body() {
-  const [references, messages, user] = await Promise.all([arenaReferences(), getMessages(), currentUser().catch(() => null)]);
+async function Body({ searchParams }: { searchParams: PageProps<"/[locale]/pokemon-champions/combat">["searchParams"] }) {
+  const [references, messages, user, sp] = await Promise.all([arenaReferences(), getMessages(), currentUser().catch(() => null), searchParams]);
+  const opp = typeof sp.opp === "string" && references.some((r) => r.id === `r-${sp.opp}`) ? `r-${sp.opp}` : undefined;
   // The battle screen's texts go to this page only, not to every page of the site.
   return (
     <NextIntlClientProvider messages={{ PokemonArena: messages.PokemonArena }}>
-      <TeamBattle references={references} signedIn={!!user} />
+      <TeamBattle references={references} signedIn={!!user} initialOpp={opp} />
     </NextIntlClientProvider>
   );
 }

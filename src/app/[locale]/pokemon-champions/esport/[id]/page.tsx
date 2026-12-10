@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { io } from "next/cache";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -10,6 +11,10 @@ import { exportLimitlessTeam } from "@/games/pokemon/showdown";
 import { CopyButton } from "@/games/pokemon/components/copy-button";
 import { MonSprite } from "@/games/pokemon/components/marks";
 import { PokemonSources } from "@/games/pokemon/components/sources";
+import { pokemonPredTournament } from "@/games/pokemon/predictions";
+import { requestTime } from "@/esport/components/format";
+import { VoteSlot } from "@/esport/components/vote-slot";
+import { votingState } from "@/core/predictions/scoring";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/pokemon-champions/esport/[id]">) {
   const { id } = await params;
@@ -28,8 +33,12 @@ export default function Tournament({ params }: PageProps<"/[locale]/pokemon-cham
 
 async function Body({ params }: { params: PageProps<"/[locale]/pokemon-champions/esport/[id]">["params"] }) {
   const { id } = await params;
-  const [t, lang, tour] = await Promise.all([getTranslations("Pokemon"), getLocale() as Promise<Lang>, getTournament(id)]);
+  const [t, tp, lang, tour] = await Promise.all([getTranslations("Pokemon"), getTranslations("Predictions"), getLocale() as Promise<Lang>, getTournament(id)]);
   if (!tour) notFound();
+  await io();
+  const now = requestTime();
+  const pred = await pokemonPredTournament(id).catch(() => null);
+  const matches = (pred?.matches ?? []).filter((m) => votingState(m, now) === "open" || m.winner);
   return (
     <div className="space-y-6">
       <header className="space-y-2">
@@ -41,6 +50,22 @@ async function Body({ params }: { params: PageProps<"/[locale]/pokemon-champions
           <a className="underline underline-offset-2" href={`${LIMITLESS}/tournament/${tour.id}`}>Limitless</a>
         </p>
       </header>
+      {matches.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="text-2xl font-bold tracking-tight">{tp("title")}</h2>
+          <p className="text-sm text-muted-foreground">{tp("pokemonHint")}</p>
+          <ul className="grid gap-3 md:grid-cols-2">
+            {matches.map((m) => (
+              <li key={m.key} className="overflow-hidden rounded-xl border border-border bg-card">
+                <p className="px-4 py-3 font-medium">
+                  <span className={m.winner === 1 ? "text-success" : ""}>{m.opponents[0]}</span> <span className="text-muted-foreground">vs</span> <span className={m.winner === 2 ? "text-success" : ""}>{m.opponents[1]}</span>
+                </p>
+                <VoteSlot game="pokemon-champions" tournament={id} match={m} now={now} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <ol className="space-y-2">
         {tour.standings.map((r) => (
           <li key={`${r.player}-${r.placing}`} className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-border bg-card px-4 py-3">

@@ -1,8 +1,8 @@
 "use client";
 
-import { ArrowLeftRight, ChevronDown, ClipboardList, FastForward, Flag, Link as LinkIcon, RotateCcw, Save, Shield, Sparkles, Swords, Users } from "lucide-react";
+import { ArrowLeftRight, ChevronDown, ClipboardList, Crosshair, FastForward, Flag, Link as LinkIcon, RotateCcw, Save, Shield, Sparkles, Swords } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from "react";
 import { toast } from "@/components/common/toaster";
 import { Link, useRouter } from "@/i18n/navigation";
 import type { Lang } from "@/i18n/format";
@@ -166,6 +166,10 @@ export function BattleStage(p: {
   const [log, setLog] = useState<LogEntry[]>([]);
   const [stopped, setStopped] = useState(false);
   const [quit, setQuit] = useState(false);
+  /** Key ("p1:Name") of the Pokémon whose turn it is to choose, lit up on the field. */
+  const [acting, setActing] = useState<string | null>(null);
+  /** While an attack waits for its target: the Pokémon that can be clicked on the field, each with what it does. */
+  const [targeting, setTargeting] = useState<Record<string, () => void> | null>(null);
   const [record, setRecord] = useState<Omit<BattleRecord, "snap" | "log"> | null>(null);
   const stage = useRef<HTMLDivElement>(null);
   const shown = !!snap;
@@ -305,13 +309,15 @@ export function BattleStage(p: {
     <div ref={stage} className="grid scroll-mt-20 gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <div className="space-y-2.5 sm:space-y-4">
         <Field snap={snap} lang={lang} foeName={p.foeName} />
-        <SideRow side={foe} foe foeName={p.foeName} lang={lang} preview={!!request?.teamPreview} fx={fx} />
-        <MoveBanner fx={fx} lang={lang} />
-        <SideRow side={me} foeName={p.foeName} lang={lang} preview={!!request?.teamPreview} fx={fx} />
+        <div className={cn("pkm-arena relative space-y-2 overflow-hidden rounded-2xl border border-border p-2.5 sm:space-y-3 sm:p-4", snap.weather && FIELD_KEYS[snap.weather] && `pkm-arena-${FIELD_KEYS[snap.weather]}`)}>
+          <SideRow side={foe} foe foeName={p.foeName} lang={lang} preview={!!request?.teamPreview} fx={fx} acting={acting} targeting={targeting} />
+          <MoveBanner fx={fx} lang={lang} />
+          <SideRow side={me} foeName={p.foeName} lang={lang} preview={!!request?.teamPreview} fx={fx} acting={ended ? null : acting} targeting={targeting} />
+        </div>
         {ended ? (
           p.end({ snap, log, ...record })
         ) : request && !playing ? (
-          <Actions key={`${snap.turn}-${request.teamPreview ? "p" : request.forceSwitch ? "s" : "m"}-${log.length}`} request={request} snap={snap} lang={lang} onChoose={(choice) => send({ t: "choose", choice })} />
+          <Actions key={`${snap.turn}-${request.teamPreview ? "p" : request.forceSwitch ? "s" : "m"}-${log.length}`} request={request} snap={snap} lang={lang} onChoose={(choice) => send({ t: "choose", choice })} onActing={setActing} onTarget={setTargeting} />
         ) : (
           <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">
             <span className={cn(playing && "animate-pulse")}>{playing ? t("playing") : p.waitText}</span>
@@ -384,13 +390,13 @@ export function useArenaTeams(references: ArenaTeam[]) {
   return { all, refs, remove, ready };
 }
 
-export function TeamBattle({ references, signedIn }: { references: ArenaTeam[]; signedIn: boolean }) {
+export function TeamBattle({ references, signedIn, initialOpp }: { references: ArenaTeam[]; signedIn: boolean; initialOpp?: string }) {
   const t = useTranslations("PokemonArena");
   const { all: mine, refs: refsNamed, remove: removeTeam, ready: teamsReady } = useArenaTeams(references);
 
   const [mode, setMode] = useState<Mode>("double");
   const [myId, setMyId] = useState("");
-  const [oppId, setOppId] = useState("random");
+  const [oppId, setOppId] = useState(initialOpp ?? "random");
   const my = mine.find((x) => x.id === myId) ?? mine[0];
 
   const [phase, setPhase] = useState<Phase>("setup");
@@ -444,7 +450,7 @@ export function TeamBattle({ references, signedIn }: { references: ArenaTeam[]; 
         timeline: [...r.log.filter((e) => e.kind === "ko" || e.kind === "end").map((e) => e.text), t("turns", { n: r.snap.turn })].slice(0, 60),
         lesson: "",
         training: true,
-        review: reviewBattle(r.lines, { brought: r.snap.sides[0].mons.length, hadMegaStone: run.p1.some((s) => !!ITEMS[s.item]?.mega) }),
+        review: reviewBattle(r.lines, { brought: r.snap.sides[0].mons.length, hadMegaStone: run.p1.some((s) => !!ITEMS[s.item]?.mega), mySets: run.p1 }),
       },
       ...cur,
     ]);
@@ -558,10 +564,12 @@ function Setup(p: {
     }
   };
   return (
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-start">
     <section className="space-y-6 rounded-xl border border-border bg-card p-5">
       <div className="flex flex-wrap items-center gap-3">
+        {/* 10/12: VGC doubles only (Martin). The solo engine stays for old saved battles. */}
         <div role="group" aria-label={t("mode")} className="flex rounded-lg border border-border p-0.5">
-          {(["double", "solo"] as const).map((m) => (
+          {(["double"] as const).map((m) => (
             <button key={m} type="button" aria-pressed={p.mode === m} onClick={() => p.setMode(m)} className={cn("rounded-md px-4 py-1.5 text-sm font-semibold transition-colors", p.mode === m ? "bg-brand text-on-brand" : "text-muted-foreground hover:text-foreground")}>
               {t(m)}
             </button>
@@ -578,7 +586,7 @@ function Setup(p: {
           </p>
         )}
         <TeamPicker teams={p.mine} value={p.my?.id ?? ""} onChange={p.setMyId} onRemove={p.onRemove} />
-        {p.my && <TeamDetail key={p.my.id} team={p.my} />}
+        {p.my && !p.my.href && <TeamDetail key={p.my.id} team={p.my} />}
       </div>
 
       <div className="space-y-2">
@@ -586,29 +594,26 @@ function Setup(p: {
         <TeamPicker teams={p.references} value={p.oppId} onChange={p.setOppId} random />
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 border-t border-border pt-4">
-        <button type="button" onClick={p.onStart} disabled={!p.my || p.loading || !p.references.length} className={cn(btn, "bg-brand px-6 py-2.5 text-base text-on-brand hover:opacity-90")}>
+    </section>
+    {/* Always in view: beside the choices on a big screen, stuck to the bottom of the screen on a phone. */}
+    <aside className="sticky bottom-[4.5rem] z-20 space-y-2 rounded-xl border border-brand/50 bg-card/95 p-3 shadow-lg backdrop-blur lg:top-24 lg:bottom-auto lg:space-y-3 lg:p-4">
+      {p.my && <p className="hidden text-sm font-medium lg:block">{t("youPlay", { team: p.my.title })}</p>}
+      <div className="flex flex-wrap gap-2 lg:flex-col">
+        <button type="button" onClick={p.onStart} disabled={!p.my || p.loading || !p.references.length} className={cn(btn, "min-w-0 flex-1 justify-center bg-brand px-3 py-2 text-sm text-on-brand hover:opacity-90 lg:px-5 lg:py-2.5 lg:text-base")}>
           <Swords className="size-5" aria-hidden /> {p.loading ? t("loading") : t("start")}
         </button>
-        {p.my && <p className="text-sm font-medium">{t("youPlay", { team: p.my.title })}</p>}
-        <p className="w-full max-w-2xl text-xs text-muted-foreground">{t("startHint")}</p>
-      </div>
-      {p.failed && <p className="text-sm text-danger">{p.failed}</p>}
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-info/40 bg-info/5 p-4">
-        <Users className="size-6 shrink-0 text-info" aria-hidden />
-        <div className="min-w-48 flex-1">
-          <p className="font-semibold">{t("duel.inviteTitle")}</p>
-          <p className="text-xs text-muted-foreground">{t("duel.inviteHint")}</p>
-        </div>
         {p.signedIn ? (
-          <button type="button" onClick={invite} disabled={!p.my || inviting} className={cn(btn, "border border-info/60 hover:bg-info/10")}>
+          <button type="button" onClick={invite} disabled={!p.my || inviting} className={cn(btn, "min-w-0 flex-1 justify-center border border-info/60 px-3 text-sm leading-tight hover:bg-info/10")}>
             <LinkIcon className="size-4" aria-hidden /> {inviting ? t("loading") : t("duel.invite")}
           </button>
         ) : (
-          <Link href="/compte" className={cn(btn, "border border-info/60 hover:bg-info/10")}>{t("duel.signIn")}</Link>
+          <Link href="/compte" className={cn(btn, "min-w-0 flex-1 justify-center border border-info/60 px-3 text-sm leading-tight hover:bg-info/10")}>{t("duel.signIn")}</Link>
         )}
       </div>
-    </section>
+      <p className="hidden text-xs text-muted-foreground lg:block">{t("duel.inviteHint")}</p>
+      {p.failed && <p className="text-sm text-danger">{p.failed}</p>}
+    </aside>
+    </div>
   );
 }
 
@@ -693,7 +698,7 @@ function HpBar({ hp, maxhp }: { hp: number; maxhp: number }) {
   );
 }
 
-function MonCard({ mon, foe, lang, fx, side }: { mon: MonView; foe?: boolean; lang: Lang; fx: Fx; side: string }) {
+function MonCard({ mon, foe, lang, fx, side, lit, onAim }: { mon: MonView; foe?: boolean; lang: Lang; fx: Fx; side: string; lit?: boolean; onAim?: () => void }) {
   const t = useTranslations("PokemonArena");
   const card = useRef<HTMLDivElement>(null);
   const key = `${side}:${mon.name}`;
@@ -717,11 +722,23 @@ function MonCard({ mon, foe, lang, fx, side }: { mon: MonView; foe?: boolean; la
   if (!sp) return null;
   const boosts = Object.entries(mon.boosts);
   const pop = fx.pops[key];
+  const Tag = onAim ? "button" : "div";
   return (
-    <div
-      ref={card}
-      className={cn("relative flex min-w-0 flex-1 items-center gap-2 rounded-xl border bg-card p-2 transition-opacity sm:gap-3 sm:p-3", foe ? "border-danger/30" : "border-info/40", mon.fainted && "opacity-40 grayscale")}
+    <Tag
+      ref={card as never}
+      type={onAim ? "button" : undefined}
+      onClick={onAim}
+      aria-label={onAim ? t("aimAt", { mon: speciesName(sp, lang) }) : undefined}
+      className={cn(
+        "relative flex min-w-0 flex-1 items-center gap-2 rounded-xl border bg-card/90 p-2 text-left backdrop-blur-sm transition-[opacity,box-shadow,transform] sm:gap-3 sm:p-3",
+        foe ? "border-danger/30" : "border-info/40",
+        mon.fainted && "opacity-40 grayscale",
+        lit && "pkm-lit border-brand ring-2 ring-brand",
+        onAim && "pkm-aim cursor-crosshair border-danger ring-2 ring-danger hover:scale-[1.02]",
+      )}
     >
+      {lit && <span className="absolute -top-2.5 left-3 rounded-full bg-brand px-2 text-[10px] font-bold tracking-wide text-on-brand uppercase">{t("yourTurn")}</span>}
+      {onAim && <Crosshair className="absolute top-1.5 right-1.5 size-4 text-danger" aria-hidden />}
       {pop && (
         <span key={pop.n} className={cn("pkm-float pointer-events-none absolute top-1 left-1/2 z-10 -translate-x-1/2 rounded-md bg-card/95 px-2 font-mono text-sm font-bold whitespace-nowrap shadow", pop.tone === "bad" ? "text-danger" : pop.tone === "good" ? "text-success" : "text-muted-foreground")}>
           {pop.text}
@@ -744,12 +761,12 @@ function MonCard({ mon, foe, lang, fx, side }: { mon: MonView; foe?: boolean; la
           {boosts.map(([k, v]) => <span key={k} className={cn("font-mono font-semibold", v > 0 ? "text-success" : "text-danger")}>{t(`log.stat.${k as "atk"}`)} {v > 0 ? `+${v}` : v}</span>)}
         </p>
       </div>
-    </div>
+    </Tag>
   );
 }
 
 /** One side: the Pokémon on the field as big cards, the ones waiting in reserve apart, small and dimmed. */
-function SideRow({ side, foe, foeName, lang, preview, fx }: { side: Snapshot["sides"][number]; foe?: boolean; foeName: string; lang: Lang; preview: boolean; fx: Fx }) {
+function SideRow({ side, foe, foeName, lang, preview, fx, acting, targeting }: { side: Snapshot["sides"][number]; foe?: boolean; foeName: string; lang: Lang; preview: boolean; fx: Fx; acting: string | null; targeting: Record<string, () => void> | null }) {
   const t = useTranslations("PokemonArena");
   const active = side.mons.filter((m) => m.active >= 0).sort((a, b) => a.active - b.active);
   const bench = side.mons.filter((m) => m.active < 0);
@@ -785,7 +802,7 @@ function SideRow({ side, foe, foeName, lang, preview, fx }: { side: Snapshot["si
         {active.length > 0 && <span className="ml-2 font-normal text-muted-foreground normal-case">· {t("onField")}</span>}
       </p>
       {foe && reserve}
-      {active.length > 0 && <div className={cn("grid gap-2", active.length > 1 && "grid-cols-2")}>{active.map((m) => <MonCard key={m.name || m.slot} mon={m} foe={foe} lang={lang} fx={fx} side={id} />)}</div>}
+      {active.length > 0 && <div className={cn("grid gap-2 sm:gap-3", active.length > 1 && "grid-cols-2", foe ? "sm:ml-auto sm:w-[92%]" : "sm:w-[92%]")}>{active.map((m) => <MonCard key={m.name || m.slot} mon={m} foe={foe} lang={lang} fx={fx} side={id} lit={acting === `${id}:${m.name}`} onAim={targeting?.[`${id}:${m.name}`]} />)}</div>}
       {!foe && reserve}
     </section>
   );
@@ -798,7 +815,7 @@ function effLabel(mult: number) {
 const FOE_TARGETS = new Set(["normal", "any", "adjacentFoe"]);
 
 /** The player's turn: team preview, replacements, or an attack (and its target) for each Pokémon on the field. */
-function Actions({ request, snap, lang, onChoose }: { request: ArenaRequest; snap: Snapshot; lang: Lang; onChoose: (c: string) => void }) {
+function Actions({ request, snap, lang, onChoose, onActing, onTarget }: { request: ArenaRequest; snap: Snapshot; lang: Lang; onChoose: (c: string) => void; onActing: (key: string | null) => void; onTarget: (t: Record<string, () => void> | null) => void }) {
   const t = useTranslations("PokemonArena");
   const me = snap.sides[0].mons;
   const foes = snap.sides[1].mons.filter((m) => m.active >= 0 && !m.fainted).sort((a, b) => a.active - b.active);
@@ -879,6 +896,9 @@ function Actions({ request, snap, lang, onChoose }: { request: ArenaRequest; sna
   const megaUsed = parts.some((p) => p.endsWith(" mega"));
   const sp = speciesById(user.species);
   const megaSuffix = mega && data.canMegaEvo && !megaUsed ? " mega" : "";
+  const aimNow = (target: number) => {
+    if (pendingMove !== null) push(`move ${pendingMove + 1} ${target}${megaSuffix}`);
+  };
   const aim = (i: number, target: string | undefined) => {
     if (!doubles) return push(`move ${i + 1}${megaSuffix}`);
     const allyAlive = me.some((m) => m.active >= 0 && m.active !== slot && !m.fainted);
@@ -888,8 +908,17 @@ function Actions({ request, snap, lang, onChoose }: { request: ArenaRequest; sna
     setPendingMove(i);
   };
 
+  // While an attack waits for its target, the Pokémon on the field can be clicked: foes, and the ally for support moves.
+  const targets: Record<string, () => void> | null =
+    pendingMove === null
+      ? null
+      : {
+          ...Object.fromEntries(foes.map((f) => [`p2:${f.name}`, () => aimNow(f.active + 1)])),
+          ...Object.fromEntries(me.filter((m) => m.active >= 0 && m.active !== slot && !m.fainted).map((a) => [`p1:${a.name}`, () => aimNow(-(a.active + 1))])),
+        };
   return (
     <section className="space-y-2.5 rounded-xl border border-border bg-card p-3 sm:space-y-3 sm:p-4">
+      <Bridge acting={`p1:${user.name}`} targets={targets} onActing={onActing} onTarget={onTarget} />
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="font-semibold">{t("whatDo", { mon: sp ? speciesName(sp, lang) : "" })}</p>
         <div className="flex items-center gap-2">
@@ -906,7 +935,7 @@ function Actions({ request, snap, lang, onChoose }: { request: ArenaRequest; sna
 
       {pendingMove !== null ? (
         <div className="space-y-2">
-          <p className="text-sm">{t("pickTarget", { move: moveName(data.moves[pendingMove].id, lang) })}</p>
+          <p className="text-sm">{t("pickTarget", { move: moveName(data.moves[pendingMove].id, lang) })} <span className="text-muted-foreground">{t("pickTargetHint")}</span></p>
           <div className="flex flex-wrap gap-2">
             {foes.map((f) => {
               const fsp = speciesById(f.species);
@@ -953,17 +982,31 @@ function Actions({ request, snap, lang, onChoose }: { request: ArenaRequest; sna
             })}
           </div>
           {!data.trapped && bench.filter((m) => !taken.includes(m.slot)).length > 0 && (
-            <details className="text-sm">
-              <summary className="flex cursor-pointer items-center gap-2 font-semibold text-muted-foreground hover:text-foreground"><ArrowLeftRight className="size-4" aria-hidden /> {t("switchOut")}</summary>
-              <div className="pt-2">
-                <SwitchList mons={bench.filter((m) => !taken.includes(m.slot))} lang={lang} foes={foes} onPick={(n) => push(`switch ${n}`)} />
-              </div>
-            </details>
+            <div className="space-y-1.5 border-t border-border pt-2 text-sm">
+              <p className="flex items-center gap-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase"><ArrowLeftRight className="size-4" aria-hidden /> {t("switchOut")}</p>
+              <SwitchList mons={bench.filter((m) => !taken.includes(m.slot))} lang={lang} foes={foes} onPick={(n) => push(`switch ${n}`)} />
+            </div>
           )}
         </>
       )}
     </section>
   );
+}
+
+/** Tells the battle screen whose turn it is and which Pokémon can be clicked as a target (renders nothing). */
+function Bridge({ acting, targets, onActing, onTarget }: { acting: string; targets: Record<string, () => void> | null; onActing: (k: string | null) => void; onTarget: (t: Record<string, () => void> | null) => void }) {
+  const keys = targets ? Object.keys(targets).join("|") : "";
+  const call = useEffectEvent((k: string) => targets?.[k]?.());
+  useEffect(() => {
+    onActing(acting);
+    return () => onActing(null);
+  }, [acting, onActing]);
+  useEffect(() => {
+    if (!keys) return onTarget(null);
+    onTarget(Object.fromEntries(keys.split("|").map((k) => [k, () => call(k)])));
+    return () => onTarget(null);
+  }, [keys, onTarget]);
+  return null;
 }
 
 /** The attack's details, shown when the button is hovered or focused: category, power, accuracy, priority, effect. */

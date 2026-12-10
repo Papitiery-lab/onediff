@@ -1,7 +1,8 @@
-import { speciesById, speciesLoose, toId } from "../dex";
+import { speciesById, toId } from "../dex";
 import { presetFromMeta } from "../presets";
 import type { SetData } from "../showdown";
-import { getReplicaTeams } from "../replica/client";
+import { getRefTeams } from "../teams/client";
+import type { RefTeam } from "../teams/refs";
 import { getMeta } from "../stats/client";
 import type { Meta } from "../stats/smogon";
 import type { ArenaTeam } from "../components/team-picker";
@@ -17,7 +18,7 @@ const FALLBACK: string[][] = [
 
 const WEATHER_ABILITIES = ["Drizzle", "Drought", "Sand Stream", "Snow Warning"];
 
-const setsOf = (ids: string[], meta: Meta | null): SetData[] =>
+export const setsOf = (ids: string[], meta: Meta | null): SetData[] =>
   ids.flatMap((id) => {
     const sp = speciesById(id);
     if (!sp) return [];
@@ -28,30 +29,36 @@ const setsOf = (ids: string[], meta: Meta | null): SetData[] =>
     return [{ species: id, item: p.item, ability, nature: p.nature, moves: p.moves, points: p.points }];
   });
 
-/** The reference teams (Victory Road's replica list) with each Pokémon's usual set from the ranked statistics. */
+/** The sets of a reference team: its real ones when the source gave them (points from the ladder), else the usual ones. */
+export function setsForRef(team: RefTeam, meta: Meta | null): SetData[] {
+  const usual = setsOf(team.mons, meta);
+  const sets = team.sets
+    ? team.sets.map((s) => {
+        const u = usual.find((x) => x.species === s.species);
+        return { ...s, nature: s.nature || u?.nature || "Adamant", points: u?.points ?? s.points };
+      })
+    : usual;
+  // Item Clause: a repeated item is dropped on the later Pokémon.
+  const seen = new Set<string>();
+  return sets.map((s) => {
+    const item = s.item && seen.has(s.item) ? "" : s.item;
+    if (item) seen.add(item);
+    return { ...s, item };
+  });
+}
+
+/** The reference teams, newest first, each with its usual sets, to pick as an opponent or to play. */
 export async function arenaReferences(): Promise<ArenaTeam[]> {
-  const [replica, meta] = await Promise.all([getReplicaTeams(), getMeta()]);
-  const refs: ArenaTeam[] = (replica?.sections ?? [])
-    .flatMap((s) => s.teams)
-    .slice(0, 40)
-    .map((tm, i) => ({
-      id: `vr${i}`,
-      label: "",
-      detail: `${tm.player} · ${tm.result} · ${tm.event}`.slice(0, 90),
-      sets: setsOf(tm.mons.map((n) => speciesLoose(n)?.id).filter((x): x is string => !!x), meta),
-    }))
-    // A team is six Pokémon: one whose names could not all be read is left out rather than shown short.
-    .filter((x) => x.sets.length === 6);
-  // Avoid duplicate items inside one team (Item Clause): a repeated item is dropped on the later Pokémon.
-  for (const r of refs) {
-    const seen = new Set<string>();
-    for (const s of r.sets) {
-      if (s.item && seen.has(s.item)) s.item = "";
-      if (s.item) seen.add(s.item);
-    }
-  }
+  const [teams, meta] = await Promise.all([getRefTeams(), getMeta()]);
+  const refs: ArenaTeam[] = teams.slice(0, 80).map((tm) => ({
+    id: `r-${tm.id}`,
+    label: "",
+    detail: `${tm.player} · ${tm.result} · ${tm.event}`.slice(0, 90),
+    href: `/pokemon-champions/equipes/${tm.id}`,
+    date: tm.date,
+    sets: setsForRef(tm, meta),
+  })).filter((x) => x.sets.length === 6);
   const live = refs.length ? refs : FALLBACK.map((mons, i) => ({ id: `fb${i}`, label: "", detail: "", sets: setsOf(mons, meta) })).filter((x) => x.sets.length >= 4);
   // Trick Room and Perish Trap, written by hand, are always there to try or to face.
-  const references = [...CURATED_TEAMS.map((c) => ({ id: `cur-${c.id}`, label: "", detail: "", sets: c.sets.map((x) => ({ ...x, points: { ...x.points } })) })), ...live];
-  return references;
+  return [...CURATED_TEAMS.map((c) => ({ id: `cur-${c.id}`, label: "", detail: "", sets: c.sets.map((x) => ({ ...x, points: { ...x.points } })) })), ...live];
 }

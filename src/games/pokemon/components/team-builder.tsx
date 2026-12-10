@@ -1,6 +1,6 @@
 "use client";
 
-import { Trash2 } from "lucide-react";
+import { GripVertical, RefreshCw, Trash2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { LocalCombobox, type ComboOption } from "@/components/common/local-combobox";
@@ -8,7 +8,7 @@ import { toast } from "@/components/common/toaster";
 import { cn } from "@/lib/utils";
 import type { Lang } from "@/i18n/format";
 import {
-  ITEMS, MOVES, NATURES, natureName, descText, typeName, natureMod, SPECIES, speciesById, speciesName, statValue, STATS, TYPES, effectiveness, itemName, moveName, abilityName, type Stat,
+  ITEMS, MOVES, NATURES, natureName, descText, typeName, natureMod, SPECIES, speciesById, speciesName, statValue, STATS, TYPES, effectiveness, itemIconUrl, itemName, moveName, abilityName, type Stat,
 } from "../dex";
 import { emptyPoints, exportTeam, importTeam, MAX_PER_STAT, MAX_POINTS, spentPoints, type SetData } from "../showdown";
 import { CopyButton } from "./copy-button";
@@ -26,7 +26,10 @@ const blank = (species: string): SetData => {
   return { species, item: "", ability: sp?.abilities[0] ?? "", nature: "", moves: [], points: emptyPoints() };
 };
 
-export function TeamBuilder({ initialAdd, partners }: { initialAdd?: string; partners?: Partners }) {
+/** The Pokémon most played on the ladder, with their usage (percent of teams), and the month of the statistics. */
+export type Popular = { list: { id: string; usage: number }[]; month: string };
+
+export function TeamBuilder({ initialAdd, partners, popular }: { initialAdd?: string; partners?: Partners; popular?: Popular }) {
   const t = useTranslations("PokemonBuilder");
   const lang = useLocale() as Lang;
   const [team, setTeam] = useState<SetData[]>([]);
@@ -37,6 +40,9 @@ export function TeamBuilder({ initialAdd, partners }: { initialAdd?: string; par
   const [teams, updateTeams] = useTeams();
   const [name, setName] = useState("");
   const [editId, setEditId] = useState("");
+  /** The slot (0–5) the player clicked to fill or replace: the next Pokémon picked goes there. */
+  const [armed, setArmed] = useState<number | null>(null);
+  const [over, setOver] = useState<number | null>(null);
 
   // The team is kept in the browser (no account needed).
   useEffect(() => {
@@ -72,7 +78,9 @@ export function TeamBuilder({ initialAdd, partners }: { initialAdd?: string; par
     [lang],
   );
   const itemOptions = useMemo<ComboOption[]>(
-    () => Object.entries(ITEMS).map(([id, i]) => ({ value: id, label: itemName(id, lang), aliases: [i.name, i.fr] })),
+    () => Object.entries(ITEMS)
+      .map(([id, i]) => ({ value: id, label: itemName(id, lang), icon: itemIconUrl(i.name), aliases: [i.name, i.fr] }))
+      .sort((a, b) => a.label.localeCompare(b.label, lang)),
     [lang],
   );
   const moveOptions = useMemo<ComboOption[]>(
@@ -86,6 +94,28 @@ export function TeamBuilder({ initialAdd, partners }: { initialAdd?: string; par
     setTeam([...team, blank(id)]);
     setSel(team.length);
   };
+  /** Puts a Pokémon in a slot: an empty one adds it, a filled one replaces it. */
+  const place = (slot: number, id: string) => {
+    setArmed(null);
+    if (slot >= team.length) return add(id);
+    if (team.some((s, i) => s.species === id && i !== slot)) return toast(t("duplicate"));
+    setTeam(team.map((s, i) => (i === slot ? blank(id) : s)));
+    setSel(slot);
+  };
+  /** Swaps two filled slots (drag one onto the other). */
+  const swap = (a: number, b: number) => {
+    if (a === b || a >= team.length || b >= team.length) return;
+    setTeam(team.map((s, i) => (i === a ? team[b] : i === b ? team[a] : s)));
+    setSel(b);
+  };
+  const dropOn = (slot: number, e: React.DragEvent) => {
+    e.preventDefault();
+    setOver(null);
+    const data = e.dataTransfer.getData("text/plain");
+    if (data.startsWith("slot:")) swap(Number(data.slice(5)), slot);
+    else if (data.startsWith("mon:")) place(slot, data.slice(4));
+  };
+  const pickPopular = (id: string) => place(armed ?? team.length, id);
   const remove = (i: number) => {
     setTeam(team.filter((_, j) => j !== i));
     setSel(Math.max(0, Math.min(sel, team.length - 2)));
@@ -108,29 +138,77 @@ export function TeamBuilder({ initialAdd, partners }: { initialAdd?: string; par
   return (
     <div className="space-y-6">
       <section className="space-y-3">
+        <p className="text-sm text-muted-foreground">{armed !== null ? t("slotArmed", { n: armed + 1 }) : t("slotsHint")}</p>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
           {Array.from({ length: 6 }, (_, i) => {
             const s = team[i];
             const spc = s && speciesById(s.species);
+            const on = armed === i || over === i;
             return (
-              <div key={i} className={cn("relative rounded-xl border bg-card p-2 text-center", i === sel && s ? "border-info" : "border-border")}>
+              <div
+                key={i}
+                onDragOver={(e) => { e.preventDefault(); setOver(i); }}
+                onDragLeave={() => setOver((o) => (o === i ? null : o))}
+                onDrop={(e) => dropOn(i, e)}
+                className={cn("relative rounded-xl border bg-card p-2 text-center transition-colors", on ? "border-brand bg-brand/10 ring-2 ring-brand/40" : i === sel && s ? "border-info" : "border-border")}
+              >
+                <span className="absolute top-1 left-1.5 font-mono text-xs font-bold text-muted-foreground tabular-nums">{i + 1}</span>
                 {spc ? (
                   <>
-                    <button type="button" onClick={() => setSel(i)} className="flex w-full flex-col items-center gap-1" aria-label={speciesName(spc, lang)}>
+                    <button type="button" draggable onDragStart={(e) => e.dataTransfer.setData("text/plain", `slot:${i}`)} onClick={() => { setSel(i); setArmed(null); }} className="flex w-full flex-col items-center gap-1" aria-label={`${i + 1}. ${speciesName(spc, lang)}`}>
                       <MonSprite species={spc} size={64} />
                       <span className="w-full truncate text-xs font-semibold">{speciesName(spc, lang)}</span>
                     </button>
                     <button type="button" onClick={() => remove(i)} aria-label={t("remove")} className="absolute top-1 right-1 rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-danger">
                       <Trash2 className="size-3.5" aria-hidden />
                     </button>
+                    <button type="button" onClick={() => setArmed(armed === i ? null : i)} aria-pressed={armed === i} aria-label={t("replace")} title={t("replace")} className="absolute bottom-1 right-1 rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-brand-text">
+                      <RefreshCw className="size-3.5" aria-hidden />
+                    </button>
                   </>
                 ) : (
-                  <div className="grid h-[5.5rem] place-items-center text-xs text-muted-foreground">{i + 1}</div>
+                  <button type="button" onClick={() => setArmed(armed === i ? null : i)} aria-pressed={armed === i} aria-label={t("fillSlot", { n: i + 1 })} className="grid h-[5.5rem] w-full place-items-center text-xs text-muted-foreground">
+                    {armed === i ? t("chooseBelow") : t("emptySlot")}
+                  </button>
                 )}
               </div>
             );
           })}
         </div>
+        {popular && popular.list.length > 0 && (
+          <div className="space-y-2 rounded-xl border border-border bg-card p-3">
+            <p className="flex flex-wrap items-baseline justify-between gap-2">
+              <span className="text-sm font-semibold">{t("popularTitle")}</span>
+              <span className="text-xs text-muted-foreground">{t("popularHint", { month: popular.month })}</span>
+            </p>
+            <ul className="grid grid-cols-4 gap-1.5 sm:grid-cols-6 lg:grid-cols-9">
+              {popular.list.map((x, i) => {
+                const spc = speciesById(x.id);
+                if (!spc) return null;
+                const used = team.some((m) => m.species === x.id);
+                return (
+                  <li key={x.id}>
+                    <button
+                      type="button"
+                      draggable={!used}
+                      disabled={used}
+                      onDragStart={(e) => e.dataTransfer.setData("text/plain", `mon:${x.id}`)}
+                      onClick={() => pickPopular(x.id)}
+                      title={`${speciesName(spc, lang)} · ${x.usage.toFixed(1)} %`}
+                      className={cn("group relative flex w-full flex-col items-center rounded-lg border border-border p-1 text-center text-xs transition-colors", used ? "opacity-40" : "cursor-grab hover:border-brand/60 active:cursor-grabbing")}
+                    >
+                      <span className="absolute top-0.5 left-1 font-mono text-[10px] text-muted-foreground tabular-nums">{i + 1}</span>
+                      <GripVertical className="absolute top-0.5 right-0.5 size-3 text-muted-foreground opacity-0 group-hover:opacity-100" aria-hidden />
+                      <MonSprite species={spc} size={44} />
+                      <span className="w-full truncate font-medium">{speciesName(spc, lang)}</span>
+                      <span className="font-mono text-[10px] text-muted-foreground tabular-nums">{x.usage.toFixed(1)} %</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
         {team.length < 6 && (
           <LocalCombobox inputClassName="h-10 rounded-lg border border-border bg-background px-3 text-sm" key={team.length} options={speciesOptions} label={t("addPokemon")} placeholder={t("addPokemon")} onPick={(o) => add(o.value)} />
         )}
