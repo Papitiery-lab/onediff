@@ -19,3 +19,11 @@ describe("invite gate", () => {
     expect(closedPage("/aoe4")).toContain("créer un compte");
   });
 });
+
+describe("closed page and app stores", () => {
+  it("links the manifest and registers the service worker", () => {
+    const html = closedPage("/");
+    expect(html).toContain('rel="manifest"');
+    expect(html).toContain("/sw.js");
+  });
+});
