@@ -40,7 +40,9 @@ export const WOW_NAV: GameNav = {
       label: "me",
       href: "/wow/personnage",
       icon: "me",
-      also: ["/wow/personnage/", "/wow/guilde"],
+      also: ["/wow/guilde"],
+      // A character found by search, from a top build or from the e-sport is someone else's sheet: it stays under the page it came from, never "Me".
+      except: ["/wow/personnage"],
       links: [
         { href: "/wow/personnage", label: "wowMe", desc: "wowMeDesc" },
         { href: "/wow/guilde", label: "wowGuilds", desc: "wowGuildsDesc" },

@@ -87,6 +87,29 @@ export function toTopBuild(raw: unknown): TopBuild | null {
 
 export type TreeNode = { id: number; x: number; y: number; sub: number; kind?: "class" | "spec" | "hero"; entries: (TalentEntry & { count: number; share: number })[]; count: number; share: number };
 export type Share<T> = T & { count: number; share: number };
+/**
+ * Splits the picked nodes into the class tree, the spec tree and the hero trees. Raider.io does not say which tree a node is in, only where it sits,
+ * and the spec tree sits well to the right of the class tree: cut at the widest empty stretch of columns (two or more empty columns, a gap of three steps).
+ * Without that cut both trees were drawn as one, far wider than the screen and full of holes. Nodes that carry their kind keep it. Pure.
+ */
+export function splitTrees(tree: TreeNode[], step = 600): { classNodes: TreeNode[]; specNodes: TreeNode[]; heroes: number[] } {
+  const heroes = [...new Set(tree.filter((n) => n.sub > 0).map((n) => n.sub))];
+  const base = tree.filter((n) => n.sub === 0 || n.kind === "class" || n.kind === "spec");
+  if (base.some((n) => n.kind)) return { classNodes: base.filter((n) => n.kind === "class" || !n.kind), specNodes: base.filter((n) => n.kind === "spec"), heroes };
+  const xs = [...new Set(base.map((n) => n.x))].sort((a, b) => a - b);
+  let cut: number | null = null;
+  let widest = step * 3 - 1;
+  for (let i = 1; i < xs.length; i++) {
+    const gap = xs[i] - xs[i - 1];
+    if (gap > widest) {
+      widest = gap;
+      cut = xs[i];
+    }
+  }
+  if (cut == null) return { classNodes: base, specNodes: [], heroes };
+  return { classNodes: base.filter((n) => n.x < cut!), specNodes: base.filter((n) => n.x >= cut!), heroes };
+}
+
 export type BuildStats = {
   players: number;
   avgIlvl: number | null;
@@ -196,4 +219,28 @@ export function compareToTop(mine: TopBuild, stats: BuildStats, minShare = 0.4):
     if (worn.length > 0 && !worn.some((w) => w.enchant === top.id)) out.push({ slot, kind: "enchant", mine: worn[0].enchant ? (worn[0].enchantInfo?.name ?? `#${worn[0].enchant}`) : null, best: top.name ?? `#${top.id}`, share: top.share });
   }
   return out;
+}
+
+/**
+ * Lays the best players' picks over a game talent tree: which nodes they took (by node id, else by talent name), how many of them,
+ * and the ring of each node (orange: 70 % or more, purple: 30 % or more, grey: fewer or none). Pure.
+ */
+export function treeUsage(
+  game: { id: number; names: string[] }[],
+  picks: TreeNode[],
+): { tones: Record<number, "on" | "mid" | "off">; usage: Record<number, { share: number; entries: { name: string; share: number }[] }> } {
+  const byId = new Map(picks.map((p) => [p.id, p]));
+  const lower = (x: string) => x.toLowerCase();
+  const tones: Record<number, "on" | "mid" | "off"> = {};
+  const usage: Record<number, { share: number; entries: { name: string; share: number }[] }> = {};
+  for (const n of game) {
+    const hit = byId.get(n.id) ?? picks.find((p) => p.entries.some((e) => n.names.some((x) => lower(x) === lower(e.name))));
+    if (!hit) {
+      tones[n.id] = "off";
+      continue;
+    }
+    usage[n.id] = { share: hit.share, entries: hit.entries.map((e) => ({ name: e.name, share: e.share })) };
+    tones[n.id] = hit.share >= 0.7 ? "on" : hit.share >= 0.3 ? "mid" : "off";
+  }
+  return { tones, usage };
 }

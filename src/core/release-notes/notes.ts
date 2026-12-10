@@ -50,6 +50,15 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("WoW", "WoW"),
+        items: [
+          b("L'arbre « Talents les plus joués » sépare maintenant l'arbre de classe et l'arbre de spécialisation : plus de trous, plus de défilement à n'en plus finir.", "The “Most played talents” tree now splits the class tree from the spec tree: no more gaps or endless sideways scrolling."),
+          b("« Talents les plus joués » prend le même dessin que ta fiche perso : arbre du jeu avec liens entre talents, talents rarement pris en grisé, et le pourcentage des meilleurs joueurs sur chaque talent.", "“Most played talents” now uses the same drawing as your character sheet: the game's tree with links between talents, rarely taken talents greyed out, and the share of the best players on each talent."),
+          b("Les fiches de personnage WoW s'affichent par morceaux : l'en-tête et le Mythique+ arrivent d'abord, l'équipement, les talents, le JcJ et Warcraft Logs suivent sans bloquer la page.", "WoW character sheets now load in pieces: the header and Mythic+ come first, gear, talents, PvP and Warcraft Logs follow without blocking the page."),
+          b("Quand tu ouvres la fiche d'un autre joueur, l'onglet « Moi » ne s'allume plus : tu restes là où tu étais.", "When you open another player's sheet, the “Me” tab no longer lights up: you stay where you were."),
+        ],
+      },
+      {
         title: b("Profil", "Profile"),
         items: [
           b("Un séparateur par jeu dans « Mes niveaux ».", "A divider per game in “My levels”."),
