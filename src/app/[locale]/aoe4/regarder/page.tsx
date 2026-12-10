@@ -71,6 +71,8 @@ function Row({ g, lang, t }: { g: WatchGame; lang: Lang; t: Awaited<ReturnType<t
         {g.replay ? (
           <a
             href={g.replay.url}
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label={g.replay.platform === "twitch" ? t("watchTwitch") : t("watchYoutube")}
             title={g.replay.platform === "twitch" ? t("watchTwitch") : t("watchYoutube")}
             className={cn(btn, "gap-2 border border-border bg-card hover:border-brand")}
@@ -81,13 +83,13 @@ function Row({ g, lang, t }: { g: WatchGame; lang: Lang; t: Awaited<ReturnType<t
         ) : (
           <>
             {g.channels.twitch && (
-              <a href={`https://www.twitch.tv/${g.channels.twitch}/videos`} aria-label={t("channelTwitch")} title={t("channelTwitch")} className={cn(btn, "gap-2 border border-border hover:border-brand")}>
+              <a href={`https://www.twitch.tv/${g.channels.twitch}/videos`} target="_blank" rel="noopener noreferrer" aria-label={t("channelTwitch")} title={t("channelTwitch")} className={cn(btn, "gap-2 border border-border hover:border-brand")}>
                 <TwitchLogo className="size-5" />
                 <span className="text-muted-foreground">{t("channel")}</span>
               </a>
             )}
             {g.channels.youtube && (
-              <a href={`https://www.youtube.com/${g.channels.youtube}/streams`} aria-label={t("channelYoutube")} title={t("channelYoutube")} className={cn(btn, "gap-2 border border-border hover:border-brand")}>
+              <a href={`https://www.youtube.com/${g.channels.youtube}/streams`} target="_blank" rel="noopener noreferrer" aria-label={t("channelYoutube")} title={t("channelYoutube")} className={cn(btn, "gap-2 border border-border hover:border-brand")}>
                 <YouTubeLogo className="size-5" />
                 <span className="text-muted-foreground">{t("channel")}</span>
               </a>

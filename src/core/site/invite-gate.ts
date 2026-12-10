@@ -28,9 +28,9 @@ export function isOpenPath(pathname: string): boolean {
 const TEXT = {
   fr: {
     lang: "fr",
-    title: "1DIFF : site fermé au public pour le moment",
-    h1: "1DIFF est fermé au public pour le moment",
-    p1: "Pour accéder à 1DIFF, connecte-toi ou crée un compte gratuit : tu profites alors de toutes les fonctionnalités du site.",
+    title: "1DIFF : bêta fermée",
+    h1: "1DIFF est en bêta fermée",
+    p1: "1DIFF est en bêta fermée : connecte-toi ou crée un compte gratuit pour tester, tes retours nous aident à ouvrir à tout le monde.",
     p2: "Une fois connecté, n'hésite pas à soutenir le projet : chaque coup de pouce nous aide à rouvrir le site à tout le monde et à le garder gratuit et sans publicité.",
     cta: "Se connecter ou créer un compte",
     contact: "Une question ? Écris-nous :",
@@ -38,9 +38,9 @@ const TEXT = {
   },
   en: {
     lang: "en",
-    title: "1DIFF: closed to the public for now",
-    h1: "1DIFF is closed to the public for now",
-    p1: "To get into 1DIFF, sign in or create a free account: you then get every feature of the site.",
+    title: "1DIFF: closed beta",
+    h1: "1DIFF is in closed beta",
+    p1: "1DIFF is in closed beta: sign in or create a free account to test it, your feedback helps us open to everyone.",
     p2: "Once you are in, feel free to support the project: every bit of help lets us reopen the site to everyone and keep it free and ad-free.",
     cta: "Sign in or create an account",
     contact: "A question? Write to us:",
@@ -58,9 +58,9 @@ export function closedPage(pathname: string): string {
     "main{max-width:34rem;text-align:center}img{width:min(15rem,70vw);height:auto;margin:0 auto 1.5rem;display:block}" +
     "h1{font-size:clamp(1.5rem,5vw,2rem);line-height:1.2;margin:0 0 1rem}p{margin:0 0 .9rem;color:#e9d8b4}" +
     ".b{display:inline-block;margin:.6rem 0 1.4rem;padding:.85rem 1.5rem;border-radius:.75rem;background:#ff8f1f;color:#1b0f08;font-weight:700;text-decoration:none;box-shadow:0 0 28px rgba(255,143,31,.35)}.b:hover,.b:focus-visible{background:#f6b52a}" +
-    ".s{font-size:.9rem;color:#a8937a}.l{color:#f6b52a;text-decoration:underline}";
+    ".beta{display:inline-block;vertical-align:middle;padding:.15rem .5rem;border:1px solid #ff8f1f;border-radius:.4rem;background:rgba(255,143,31,.15);color:#f6b52a;font-size:.65rem;letter-spacing:.1em}.s{font-size:.9rem;color:#a8937a}.l{color:#f6b52a;text-decoration:underline}";
   const extra = `${t.contact} <a class="l" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>${donate ? ` · <a class="l" href="${donate}" target="_blank" rel="noopener noreferrer">${t.donate}</a>` : ""}`;
-  return `<!doctype html><html lang="${t.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#120904"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/app-icons/icon-192.png"><title>${t.title}</title><style>${css}</style></head><body><main><img src="/brand/1diff-logo-nuit.svg" alt="1DIFF" width="240" height="135"><h1>${t.h1}</h1><p>${t.p1}</p><p>${t.p2}</p><a class="b" href="${href}">${t.cta}</a><p class="s">${extra}</p></main><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js",{scope:"/",updateViaCache:"none"}).catch(function(){})</script></body></html>`;
+  return `<!doctype html><html lang="${t.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#120904"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/app-icons/icon-192.png"><title>${t.title}</title><style>${css}</style></head><body><main><img src="/brand/1diff-logo-nuit.svg" alt="1DIFF" width="240" height="135"><h1>${t.h1} <span class="beta">BETA</span></h1><p>${t.p1}</p><p>${t.p2}</p><a class="b" href="${href}">${t.cta}</a><p class="s">${extra}</p></main><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js",{scope:"/",updateViaCache:"none"}).catch(function(){})</script></body></html>`;
 }
 
 /** The answer to give instead of the page, or null when the request may go on. */

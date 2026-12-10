@@ -1,5 +1,5 @@
 import { summaryOrMissing } from "@/games/aoe4/aoe4world/client";
-import { getUnits } from "@/games/aoe4/data/counters";
+import { getUnitCosts } from "@/games/aoe4/data/counters";
 import { unitCosts } from "@/games/aoe4/analysis/economy";
 import { playerLadders } from "@/games/aoe4/ladder";
 import { previewOf } from "@/games/aoe4/analysis/preview";
@@ -13,7 +13,7 @@ export async function GET(req: Request) {
   const p = Number(sp.get("p"));
   const g = Number(sp.get("g"));
   if (!Number.isInteger(p) || !Number.isInteger(g) || p <= 0 || g <= 0) return Response.json({ error: "params" }, { status: 400 });
-  const [summary, units] = await Promise.all([summaryOrMissing(p, g).catch(() => null), getUnits().catch(() => null)]);
+  const [summary, units] = await Promise.all([summaryOrMissing(p, g).catch(() => null), getUnitCosts().catch(() => null)]);
   if (!summary) return Response.json({ error: "missing" }, { status: 404 });
   const preview = previewOf(summary, units ? unitCosts(units) : undefined);
   const ladders = Object.fromEntries(await playerLadders(preview.rows.map((r) => r.profileId)));

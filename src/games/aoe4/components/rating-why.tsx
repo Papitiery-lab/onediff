@@ -39,7 +39,9 @@ export function RatingWhy({
           "group-hover/why:block group-hover/why:opacity-100 group-focus/why:block group-focus/why:opacity-100",
           compact ? "w-56" : "w-64",
           placement === "top" ? "bottom-full mb-2" : "top-full mt-2",
-          align === "right" ? "right-0" : "left-0",
+          // Phone: always grow rightwards from the trigger (score boxes sit at the left of a row; a right-anchored card left the screen, Martin 10/12).
+          "max-sm:right-auto max-sm:left-0 max-sm:w-[min(16rem,calc(100vw-2rem))]",
+          align === "right" ? "sm:right-0" : "sm:left-0",
         )}
       >
         <span className="mb-1 block font-semibold">{t("title")}</span>

@@ -27,6 +27,28 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Site", "Site"),
+        items: [
+          b("1DIFF affiche un badge BETA à côté du logo, sur ordinateur, téléphone et appli.", "1DIFF shows a BETA badge next to the logo, on computer, phone and app."),
+          b("Création de compte et connexion réparées sur la page de la bêta fermée.", "Account creation and sign-in fixed on the closed beta page."),
+        ],
+      },
+      {
+        title: b("Age of Empires IV : Regarder", "Age of Empires IV: Watch"),
+        items: [
+          b("Plus de parties de créateurs ouvrent directement la vidéo au bon moment (chaînes YouTube de Jeando, MarineLorD, DeMu, Beastyqt, Elyona et Corvinus ajoutées), et les liens s'ouvrent dans un nouvel onglet.", "More creator games open the video at the right moment (YouTube channels of Jeando, MarineLorD, DeMu, Beastyqt, Elyona and Corvinus added), and links open in a new tab."),
+        ],
+      },
+      {
+        title: b("Age of Empires IV : téléphone", "Age of Empires IV: phone"),
+        items: [
+          b("Le résumé d'une partie dépliée tient sur un écran de téléphone : un bloc par joueur avec son nom en entier, ses rangs et ses chiffres sans coupure. L'explication de la note 1DIFF reste toujours dans l'écran.", "The expanded game summary fits a phone screen: one block per player with the full name, ranks and figures never cut off. The 1DIFF rating explanation always stays on screen."),
+          b("Analyse de partie : le graphique de répartition des ressources (armée, économie, non dépensé) est de nouveau visible sous le tableau de fin de partie, sans ouvrir les stats avancées.", "Game analysis: the resource split chart (army, economy, unspent) is visible again under the end-of-game table, without opening the advanced stats."),
+          b("Répartition des ressources : toutes les unités (villageois, moines, machines de siège, bateaux) sont maintenant comptées avec leur coût, et le « non dépensé » est ce qui restait vraiment en réserve. La part « bâtiments, technos » n'est plus gonflée.", "Resource split: every unit (villagers, monks, siege, boats) is now counted with its cost, and “unspent” is what was really left in the bank. The “buildings, techs” share is no longer inflated."),
+          b("Les valeurs perdues, courbes et aperçus de partie utilisent les mêmes coûts complets : les chiffres restent cohérents d'un écran à l'autre.", "Lost values, curves and game previews use the same full costs, so figures stay consistent from one screen to the next."),
+        ],
+      },
+      {
         title: b("League of Legends et TFT", "League of Legends and TFT"),
         items: [
           b("Tier list solo LoL par rang : choisis Bronze+, Or+, Diamant+… jusqu'à Challenger+.", "LoL solo tier list by rank: pick Bronze+, Gold+, Diamond+… up to Challenger+."),
