@@ -19,6 +19,23 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-10",
+    title: b("Un contact et la possibilité de nous soutenir", "A contact address and a way to support us"),
+    summary: b(
+      "Tu peux désormais nous écrire à contact@onediff.app depuis le bas de chaque page, et soutenir 1DIFF par un don libre quand le lien sera ouvert. Le site reste gratuit et sans pub.",
+      "You can now write to us at contact@onediff.app from the bottom of every page, and support 1DIFF with a free donation once the link opens. The site stays free and ad-free.",
+    ),
+    groups: [
+      {
+        title: b("Tout le site", "Whole site"),
+        items: [
+          b("Adresse de contact dans le pied de page et sur la page d'accueil fermée.", "Contact address in the footer and on the closed page."),
+          b("Lien « Soutenir 1DIFF » : un don libre, sans contrepartie, qui aide à couvrir les frais.", "A “Support 1DIFF” link: a free donation, nothing in return, that helps cover the costs."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-09",
     title: b("AoE IV : une analyse calibrée sur 1 832 vraies parties", "AoE IV: an analysis tuned on 1,832 real games"),
     summary: b(

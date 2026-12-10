@@ -1,3 +1,5 @@
+import { CONTACT_EMAIL } from "@/core/contact";
+import { donateUrl } from "@/core/donate";
 import { siteUrl } from "@/core/site/url";
 import type { Metadata, Viewport } from "next";
 import { Link } from "@/i18n/navigation";
@@ -73,6 +75,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
   const t = await getTranslations("Layout");
   const tPrivacy = await getTranslations("Privacy");
   const tNotes = await getTranslations("ReleaseNotes");
+  const tSupport = await getTranslations("Support");
+  const donate = donateUrl();
   const messages = await getMessages();
   return (
     <html
@@ -142,6 +146,23 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
             <div className="max-w-xl space-y-3">
               <p>{t("footerAbout")}</p>
               <InstallApp />
+              <p>
+                {tSupport.rich("contact", {
+                  email: () => (
+                    <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-2 hover:text-foreground">
+                      {CONTACT_EMAIL}
+                    </a>
+                  ),
+                })}
+              </p>
+              {donate ? (
+                <p>
+                  <a href={donate} target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline underline-offset-2">
+                    {tSupport("donate")}
+                  </a>
+                  <span className="block">{tSupport("donateNote")}</span>
+                </p>
+              ) : null}
               <Link href="/confidentialite" className="block underline underline-offset-2 hover:text-foreground">
                 {tPrivacy("link")}
               </Link>
