@@ -22,7 +22,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const PATH = "/aoe4/regarder";
-type Search = { civ?: string; rang?: string; tri?: string };
+type Search = { civ?: string; rang?: string; tri?: string; n?: string };
+/** Games shown at first, and added by each "show more": hundreds of rows at once made the page heavy (10/12). */
+const STEP = 40;
 
 function Row({ g, lang, t }: { g: WatchGame; lang: Lang; t: Awaited<ReturnType<typeof getTranslations<"Aoe4Watch">>> }) {
   const flag = (civ: string, i?: number) => (
@@ -109,6 +111,7 @@ async function Games({ searchParams }: { searchParams: Promise<Search> }) {
   const games = all.filter((g) => (!civ || g.civ === civ) && (!league || g.league === league));
   if (oldest) games.reverse();
   const keep = { civ, rang: league, tri: oldest ? "ancien" : undefined };
+  const shown = Math.min(Math.max(Number(sp.n) || STEP, STEP), 400);
   const civs = [...new Set(all.map((g) => g.civ))].sort((a, b) => civLabel(a, lang).localeCompare(civLabel(b, lang), lang));
   return (
     <div className="space-y-4">
@@ -143,10 +146,19 @@ async function Games({ searchParams }: { searchParams: Promise<Search> }) {
         <EmptyState>{t("none")}</EmptyState>
       ) : (
         <ul className="space-y-2.5">
-          {games.map((g) => (
+          {games.slice(0, shown).map((g) => (
             <Row key={`${g.profileId}-${g.gameId}`} g={g} lang={lang} t={t} />
           ))}
         </ul>
+      )}
+      {games.length > shown && (
+        <Link
+          href={withParams(PATH, keep, { n: String(shown + STEP) })}
+          scroll={false}
+          className="inline-flex h-11 items-center rounded-lg border border-border px-4 text-sm font-medium hover:border-info"
+        >
+          {t("more", { count: games.length - shown })}
+        </Link>
       )}
     </div>
   );

@@ -897,6 +897,7 @@
     "shortcut": "Appuie sur / pour chercher"
   },
   "Aoe4Watch": {
+    "more": "Voir plus de parties ({count})",
     "title": "Regarder des créateurs",
     "intro": "Les dernières parties des créateurs de contenu. Choisis ta civilisation et le niveau de jeu pour voir comment les meilleurs la jouent, puis ouvre le replay au moment où la partie commence.",
     "loading": "Recherche des parties…",

@@ -27,6 +27,13 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Age of Empires IV : accueil et Regarder", "Age of Empires IV: home and Watch"),
+        items: [
+          b("Sur l'accueil, la note 1DIFF d'une partie affiche de nouveau son explication au survol : elle était cachée par le cadre de la carte.", "On the home page, a game's 1DIFF rating shows its explanation on hover again: the tile's frame was hiding it."),
+          b("« Regarder » s'ouvre plus vite : la dernière liste s'affiche tout de suite et se met à jour en arrière-plan, et les parties arrivent par paquets avec un bouton « Voir plus ».", "\"Watch\" opens faster: the last list shows at once and refreshes in the background, and games come in batches with a \"Show more\" button."),
+        ],
+      },
+      {
         title: b("Profil", "Profile"),
         items: [
           b("Un séparateur par jeu dans « Mes niveaux ».", "A divider per game in “My levels”."),

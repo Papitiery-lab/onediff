@@ -24,7 +24,7 @@ export function GameWhen({ iso, duration, className }: { iso: string; duration: 
 }
 
 /** The 1DIFF rating: a square with a mustard border, the number in mono, no sign. */
-export function ScoreBox({ score, axes, className }: { score: number; axes?: Axis[] | null; className?: string }) {
+export function ScoreBox({ score, axes, className, tip }: { score: number; axes?: Axis[] | null; className?: string; tip?: { align?: "left" | "right"; placement?: "bottom" | "top"; compact?: boolean } }) {
   const t = useTranslations("Aoe4GameMeta");
   // With its axes, the box explains itself on hover or tap (RatingWhy) instead of a bare title.
   const box = (
@@ -36,7 +36,13 @@ export function ScoreBox({ score, axes, className }: { score: number; axes?: Axi
       {score}
     </span>
   );
-  return axes?.length ? <RatingWhy axes={axes}>{box}</RatingWhy> : box;
+  return axes?.length ? (
+    <RatingWhy axes={axes} {...tip}>
+      {box}
+    </RatingWhy>
+  ) : (
+    box
+  );
 }
 
 /** The Elo change: a rounded pill, always with its arrow and the word Elo. */
