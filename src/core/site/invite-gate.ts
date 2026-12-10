@@ -60,7 +60,7 @@ export function closedPage(pathname: string): string {
     ".b{display:inline-block;margin:.6rem 0 1.4rem;padding:.85rem 1.5rem;border-radius:.75rem;background:#ff8f1f;color:#1b0f08;font-weight:700;text-decoration:none;box-shadow:0 0 28px rgba(255,143,31,.35)}.b:hover,.b:focus-visible{background:#f6b52a}" +
     ".s{font-size:.9rem;color:#a8937a}.l{color:#f6b52a;text-decoration:underline}";
   const extra = `${t.contact} <a class="l" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>${donate ? ` · <a class="l" href="${donate}" target="_blank" rel="noopener noreferrer">${t.donate}</a>` : ""}`;
-  return `<!doctype html><html lang="${t.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${t.title}</title><style>${css}</style></head><body><main><img src="/brand/1diff-logo-nuit.svg" alt="1DIFF" width="240" height="135"><h1>${t.h1}</h1><p>${t.p1}</p><p>${t.p2}</p><a class="b" href="${href}">${t.cta}</a><p class="s">${extra}</p></main></body></html>`;
+  return `<!doctype html><html lang="${t.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#120904"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/app-icons/icon-192.png"><title>${t.title}</title><style>${css}</style></head><body><main><img src="/brand/1diff-logo-nuit.svg" alt="1DIFF" width="240" height="135"><h1>${t.h1}</h1><p>${t.p1}</p><p>${t.p2}</p><a class="b" href="${href}">${t.cta}</a><p class="s">${extra}</p></main><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js",{scope:"/",updateViaCache:"none"}).catch(function(){})</script></body></html>`;
 }
 
 /** The answer to give instead of the page, or null when the request may go on. */
@@ -73,8 +73,11 @@ export function inviteGate(request: NextRequest): NextResponse | null {
   if (request.cookies.get(INVITE_COOKIE)?.value) return null;
   const isApi = pathname === "/api" || pathname.startsWith("/api/");
   if (isApi) return new NextResponse(JSON.stringify({ error: "invite_only" }), { status: 401, headers: { "content-type": "application/json" } });
+  // The home page answers 200 (still noindex): PWABuilder and the Microsoft Store checks read the manifest and the service
+  // worker from it, and a 503 there makes them see "no manifest". Every other page keeps the 503.
+  const isHome = pathname === "/" || pathname === "/en";
   return new NextResponse(closedPage(pathname), {
-    status: 503,
+    status: isHome ? 200 : 503,
     headers: { "content-type": "text/html; charset=utf-8", "retry-after": "86400", "cache-control": "public, max-age=300, s-maxage=3600" },
   });
 }
