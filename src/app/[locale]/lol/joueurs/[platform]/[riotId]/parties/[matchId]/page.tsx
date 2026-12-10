@@ -8,6 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { getChampions, getRunes, getVersion } from "@/games/lol/data/ddragon";
 import { insightsFor } from "@/games/lol/analysis/insights";
+import { titlesFor } from "@/games/lol/analysis/titles";
 import { mvpAndAce, rateGame } from "@/games/lol/analysis/rating";
 import { queueName, side, type T } from "@/games/lol/components/game-card";
 import { ChampIcon, makeDd, Score } from "@/games/lol/components/game-parts";
@@ -48,6 +49,7 @@ async function Analysis({ params }: { params: Promise<{ platform: string; riotId
   const arena = m.info.queueId === 1700;
   const when = m.info.gameEndTimestamp ?? m.info.gameCreation;
   const tips = insightsFor(m, me.p, lang);
+  const titles = titlesFor(m, me.p, lang);
   const patch = m.info.gameVersion.split(".").slice(0, 2).join(".");
   const sides = arena
     ? [...new Set(rated.map((r) => r.p.subteamPlacement ?? 0))].sort((a, b) => a - b).map((pl) => ({ key: `a${pl}`, title: t("place", { n: pl }), win: pl <= 4, players: side(rated, (x) => (x.subteamPlacement ?? 0) === pl) }))
@@ -73,6 +75,16 @@ async function Analysis({ params }: { params: Promise<{ platform: string; riotId
           <p className="text-sm text-muted-foreground">
             {account.gameName}#{account.tagLine} · {clock(m.info.gameDuration)} · {gameDay(when, lang)} {gameHour(when, lang)} · {t("patch", { v: patch })}
           </p>
+          {titles.length > 0 && (
+            <ul className="mt-2 flex flex-wrap gap-1.5">
+              {titles.map((x) => (
+                <li key={x.id} title={x.hint} className="rounded-full border border-mustard/50 bg-mustard/10 px-2.5 py-0.5 text-xs font-medium">
+                  {x.label}
+                  <span className="ml-1 text-muted-foreground max-sm:hidden">· {x.hint}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
         <Score rating={me.rating} lang={lang} className="size-14 text-2xl" />
       </header>
@@ -117,7 +129,7 @@ async function Analysis({ params }: { params: Promise<{ platform: string; riotId
       <div className="space-y-3">
         <h2 className="text-lg font-semibold">{t("scoreboard")}</h2>
         {sides.map((s) => (
-          <Scoreboard key={s.key} title={s.title} win={s.win} players={s.players} all={rated} minutes={minutes} puuid={account.puuid} mvp={mvp} ace={ace} platform={platform} dd={dd} t={t as T} lang={lang} />
+          <Scoreboard key={s.key} title={s.title} win={s.win} players={s.players} all={rated} minutes={minutes} puuid={account.puuid} mvp={mvp} ace={ace} platform={platform} dd={dd} t={t as T} lang={lang} queueId={m.info.queueId} />
         ))}
         <p className="text-xs text-muted-foreground">{t("mvpNote")}</p>
       </div>

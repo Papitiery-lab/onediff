@@ -1077,6 +1077,10 @@
     "wowPvpTierDesc": "Les spés les plus jouées en arène"
   },
   "Lol": {
+    "hubSignIn": "Connecte-toi pour retrouver ton profil et tes parties.",
+    "hubSignInLink": "Me connecter",
+    "hubAddTitle": "Ajoute ton Riot ID",
+    "hubAddText": "Entre ton Riot ID (Nom#TAG) une fois : ton rang, tes dernières parties et ton historique s'afficheront ici, pour LoL comme pour TFT.",
     "cumulLink": "Tous mes comptes cumulés",
     "riotIdPlaceholder": "Riot ID, ex. Pseudo#EUW",
     "myAccounts": "Mes comptes LoL",
@@ -3126,6 +3130,8 @@
     }
   },
   "Tft": {
+    "myGames": "Mes dernières parties",
+    "allGames": "Tout mon historique",
     "title": "Teamfight Tactics",
     "searchLabel": "Chercher un champion, un trait, un objet ou un augment",
     "searchPlaceholder": "Champion, trait, objet, augment…",
@@ -4551,6 +4557,7 @@
     "limitHint": "Riot limite le nombre de parties lues d'un coup : les suivantes se chargent avec « Voir plus »."
   },
   "LolAccounts": {
+    "allGames": "Toutes mes parties, tous comptes mélangés",
     "title": "Mes comptes LoL, cumulés",
     "signIn": "Connecte-toi pour voir tes comptes.",
     "none": "Aucun Riot ID relié. Ajoute-le dans",

@@ -1,6 +1,8 @@
 import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
+import { after } from "next/server";
+import { kickCollection } from "@/games/lol/tierlist/run";
 import { getLocale, getTranslations } from "next-intl/server";
 import { seoPage } from "@/core/site/seo";
 import { getChampions, type ChampionSummary, type Lang } from "@/games/lol/data/ddragon";
@@ -129,7 +131,11 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
   );
 
   if (!pro) {
-    if (!solo) return <>{sourceTabs}<EmptyState>{t("soloEmpty")}</EmptyState></>;
+    if (!solo) {
+      // First visit before the daily collection ran: start a short one in the background.
+      kickCollection(after);
+      return <>{sourceTabs}<EmptyState>{t("soloEmpty")}</EmptyState></>;
+    }
     const byKey = new Map(champions.map((c) => [Number(c.key), c]));
     const lines: Line[] = solo.rows
       .filter((r) => r.role === role)

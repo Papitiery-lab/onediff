@@ -33,6 +33,10 @@ export const NOTES: ReleaseNote[] = [
           b("Historique des rangs : ton rang est gardé à chaque visite, avec ton meilleur rang atteint.", "Rank history: your rank is saved at each visit, with the best rank you reached."),
           b("Nouvel onglet Regarder (LoL) : les meilleurs joueurs du serveur et leur dernière partie, à analyser.", "New Watch tab (LoL): the server's best players and their latest game, ready to analyze."),
           b("TFT : recherche de joueurs, rangs, parties dépliables avec compo, traits, augments et conseils.", "TFT: player search, ranks, collapsible games with comp, traits, augments and tips."),
+          b("Chaque partie LoL a maintenant une flèche qui ouvre directement l'analyse, des titres (le boucher, le savant, l'insaisissable…) et le rang des 10 joueurs.", "Every LoL game now has an arrow that opens the analysis directly, titles (the butcher, the scholar, the untouchable…) and the rank of all 10 players."),
+          b("Mes comptes LoL cumulés : historique des rangs et parties de tous tes comptes mélangés.", "My combined LoL accounts: rank history and games of all your accounts mixed."),
+          b("E-sport LoL : la région ou le pays de chaque tournoi, et les logos d'équipes sur la page Pronostics.", "LoL esports: the region or country of each tournament, and team logos on the Predictions page."),
+          b("Mon profil LoL et TFT : tes comptes, ton rang et tes dernières parties au même endroit ; accueil TFT avec tes dernières parties.", "My LoL and TFT profile: your accounts, rank and latest games in one place; TFT home with your latest games."),
         ],
       },
       {

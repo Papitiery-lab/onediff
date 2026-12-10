@@ -1077,6 +1077,10 @@
     "wowPvpTierDesc": "The most played specs in arena"
   },
   "Lol": {
+    "hubSignIn": "Sign in to see your profile and games.",
+    "hubSignInLink": "Sign in",
+    "hubAddTitle": "Add your Riot ID",
+    "hubAddText": "Enter your Riot ID (Name#TAG) once: your rank, latest games and history will show here, for LoL and TFT.",
     "cumulLink": "All my accounts combined",
     "riotIdPlaceholder": "Riot ID, e.g. Name#EUW",
     "myAccounts": "My LoL accounts",
@@ -3126,6 +3130,8 @@
     }
   },
   "Tft": {
+    "myGames": "My latest games",
+    "allGames": "My full history",
     "title": "Teamfight Tactics",
     "searchLabel": "Search a champion, trait, item or augment",
     "searchPlaceholder": "Champion, trait, item, augment…",
@@ -4551,6 +4557,7 @@
     "limitHint": "Riot limits how many games are read at once: more load with “Show more”."
   },
   "LolAccounts": {
+    "allGames": "All my games, all accounts mixed",
     "title": "My LoL accounts, combined",
     "signIn": "Sign in to see your accounts.",
     "none": "No Riot ID linked yet. Add it in",

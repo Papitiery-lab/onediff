@@ -11,7 +11,7 @@ export function RankEmblem({ tier, size = 64, className }: { tier: string; size?
   if (!isTier(tier)) return null;
   return (
     <img
-      src={`${CREST}/${tier.toLowerCase()}.png`}
+      src={`${CREST}/${tier.toLowerCase()}.svg`}
       alt=""
       width={size}
       height={size}

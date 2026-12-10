@@ -11,6 +11,7 @@ import { dateRange, requestTime } from "@/esport/components/format";
 import { getOverview } from "@/games/lol/esport/data";
 import { matchLists, parisDay, statusOn, type EsTournamentCard } from "@/games/lol/esport/model";
 import { MatchRow, TeamLogo, tournamentHref, type T, type Teams } from "@/games/lol/esport/components";
+import { regionOf } from "@/games/lol/esport/region";
 import type { Lang } from "@/i18n/format";
 
 export const generateMetadata = () => seoPage("lolEsport", "/lol/esport");
@@ -28,7 +29,7 @@ function Row({ x, teams, t, lang, finished }: { x: EsTournamentCard; teams: Team
                 <span className="text-foreground">{x.winner}</span> {t("beats", { team: x.runnerUp })} · {x.finalScore.join("–")}
               </>
             ) : (
-              [x.region, x.country].filter(Boolean).join(" · ")
+              [regionOf(x.name, lang) ?? x.region, x.country].filter(Boolean).join(" · ")
             )}
           </span>
         </span>
@@ -138,6 +139,7 @@ async function Content() {
                       <span className="truncate">{x.winner}</span>
                     </span>
                     <span className="block truncate text-xs text-muted-foreground">{x.name}</span>
+                    {(regionOf(x.name, lang) ?? x.region) && <span className="block truncate text-xs text-muted-foreground">{regionOf(x.name, lang) ?? x.region}</span>}
                     <span className="block truncate text-xs tabular-nums text-muted-foreground">
                       {x.runnerUp && x.finalScore ? `${t("beats", { team: x.runnerUp })} · ${x.finalScore.join("–")} · ` : ""}
                       {dateRange(x.start, x.end, lang)}
