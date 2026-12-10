@@ -33,6 +33,12 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("Age of Empires IV : téléphone", "Age of Empires IV: phone"),
+        items: [
+          b("Le résumé d'une partie dépliée tient sur un écran de téléphone : un bloc par joueur avec son nom en entier, ses rangs et ses chiffres sans coupure. L'explication de la note 1DIFF reste toujours dans l'écran.", "The expanded game summary fits a phone screen: one block per player with the full name, ranks and figures never cut off. The 1DIFF rating explanation always stays on screen."),
+        ],
+      },
+      {
         title: b("League of Legends et TFT", "League of Legends and TFT"),
         items: [
           b("Tier list solo LoL par rang : choisis Bronze+, Or+, Diamant+… jusqu'à Challenger+.", "LoL solo tier list by rank: pick Bronze+, Gold+, Diamond+… up to Challenger+."),
