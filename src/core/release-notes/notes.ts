@@ -35,6 +35,14 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("Teamfight Tactics", "Teamfight Tactics"),
+        items: [
+          b("Simulateur : glisse un champion de la liste vers une case, déplace les unités par glisser-déposer, ou glisse une unité sur une autre pour les intervertir (au toucher : une unité puis une autre).", "Simulator: drag a champion from the list onto a hex, move units by drag and drop, or drop a unit on another to swap them (on touch: tap one unit, then another)."),
+          b("Objets : les composants se portent seuls, et les objets adaptés au champion (sorts, attaque ou tank) apparaissent en premier.", "Items: components can be worn alone, and the items that suit the champion (spells, attacks or tank) come first."),
+          b("Les traits de chaque champion s'affichent en petites icônes, dans la liste et sur le plateau.", "Each champion's traits show as small icons, in the list and on the board."),
+        ],
+      },
+      {
         title: b("Tout le site", "Whole site"),
         items: [
           b("Recherche d'accueil : joueurs AoE IV, StarCraft II et WoW, unités AoE IV, champions LoL, TFT, héros HotS et Pokémon.", "Home search: AoE IV, StarCraft II and WoW players, AoE IV units, LoL champions, TFT, HotS heroes and Pokémon."),

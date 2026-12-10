@@ -3,7 +3,7 @@
 
 import { Pause, Play, RotateCcw, Star, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "@/components/common/toaster";
 import { cn } from "@/lib/utils";
 import type { BuilderItem } from "../builder-data";
@@ -11,6 +11,7 @@ import { autoPlace, COLS, decodeTeam, encodeTeam, MAX_ITEMS, ROWS, toGlobal, toL
 import { useSavedTeams } from "../saved";
 import { FRAME, simulate, sumBonus, toSimUnit, type SimResult, type SimUnit } from "../sim";
 import { applyTraits, type AppliedTrait } from "../rules";
+import { championProfile, itemFit } from "../item-advice";
 import { suggestTeams, type BuilderChampion, type BuilderTrait } from "../team";
 
 const MAX_SIDE = 10;
@@ -23,11 +24,24 @@ const center = (row: number, col: number) => ({ left: `${(col + 0.5 + (row & 1 ?
 
 type Teams = Record<Side, PlacedUnit[]>;
 
+/** The traits of a champion as tiny icons (its name on hover). */
+function TraitIcons({ names, traits, className }: { names: string[]; traits: BuilderTrait[]; className?: string }) {
+  const icons = names.map((n) => traits.find((x) => x.name === n)).filter((x): x is BuilderTrait => !!x?.icon);
+  if (icons.length === 0) return null;
+  return (
+    <span className={cn("flex items-center justify-center gap-0.5", className)}>
+      {icons.map((x) => (
+        <img key={x.id} src={x.icon} alt="" title={x.name} width={14} height={14} loading="lazy" className="size-3.5 rounded-sm" />
+      ))}
+    </span>
+  );
+}
+
 function Label({ name }: { name: string }) {
   return <span className="block w-full truncate text-center text-xs leading-tight opacity-70">{name}</span>;
 }
 
-function Palette({ champions, traits, target, counts, onTarget, onAdd }: { champions: BuilderChampion[]; traits: BuilderTrait[]; target: Side; counts: Record<Side, number>; onTarget: (s: Side) => void; onAdd: (id: string) => void }) {
+function Palette({ champions, traits, target, counts, onTarget, onAdd, onDragChamp }: { champions: BuilderChampion[]; traits: BuilderTrait[]; target: Side; counts: Record<Side, number>; onTarget: (s: Side) => void; onAdd: (id: string) => void; onDragChamp: (id: string | null) => void }) {
   const t = useTranslations("Tft");
   const [q, setQ] = useState("");
   const [cost, setCost] = useState<number | null>(null);
@@ -68,9 +82,22 @@ function Palette({ champions, traits, target, counts, onTarget, onAdd }: { champ
       <ul className="grid grid-cols-5 gap-1.5 sm:grid-cols-8 lg:grid-cols-10">
         {list.map((c) => (
           <li key={c.id}>
-            <button type="button" onClick={() => onAdd(c.id)} title={c.name} className="w-full rounded-lg border border-transparent p-1 transition-colors hover:border-brand/60 active:scale-95">
-              <img src={c.icon} alt="" width={48} height={48} loading="lazy" className="aspect-square w-full rounded-md" />
+            <button
+              type="button"
+              draggable
+              onDragStart={(e) => {
+                e.dataTransfer.setData("text/plain", `champ:${c.id}`);
+                e.dataTransfer.effectAllowed = "copy";
+                onDragChamp(c.id);
+              }}
+              onDragEnd={() => onDragChamp(null)}
+              onClick={() => onAdd(c.id)}
+              title={c.name}
+              className="w-full rounded-lg border border-transparent p-1 transition-colors hover:border-brand/60 active:scale-95"
+            >
+              <img src={c.icon} alt="" width={48} height={48} loading="lazy" draggable={false} className="aspect-square w-full rounded-md" />
               <Label name={c.name} />
+              <TraitIcons names={c.traits} traits={traits} className="mt-0.5" />
             </button>
           </li>
         ))}
@@ -79,12 +106,36 @@ function Palette({ champions, traits, target, counts, onTarget, onAdd }: { champ
   );
 }
 
-function ItemPicker({ items, onPick }: { items: BuilderItem[]; onPick: (id: string) => void }) {
+type ItemTab = "suggested" | "complete" | "component" | "all";
+
+/** Items to wear: the ones that suit the champion first, then complete items, components alone, or everything. */
+function ItemPicker({ items, champion, onPick }: { items: BuilderItem[]; champion?: BuilderChampion; onPick: (id: string) => void }) {
   const t = useTranslations("Tft");
   const [q, setQ] = useState("");
-  const list = items.filter((i) => !q.trim() || i.name.toLowerCase().includes(q.trim().toLowerCase()));
+  const [tab, setTab] = useState<ItemTab>(champion ? "suggested" : "complete");
+  const profile = useMemo(() => (champion ? championProfile(champion) : null), [champion]);
+  const fit = (i: BuilderItem) => (profile ? itemFit(profile, i.bonus) : 0);
+  const list = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    const byName = items.filter((i) => !needle || i.name.toLowerCase().includes(needle));
+    const sorted = (xs: BuilderItem[]) => [...xs].sort((a, b) => fit(b) - fit(a));
+    if (needle) return sorted(byName);
+    if (tab === "suggested") return sorted(items.filter((i) => i.kind === "complete" && fit(i) > 0)).slice(0, 12);
+    if (tab === "complete") return sorted(items.filter((i) => i.kind === "complete"));
+    if (tab === "component") return sorted(items.filter((i) => i.kind === "component"));
+    return sorted(byName);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fit follows profile
+  }, [items, q, tab, profile]);
+  const tabs: ItemTab[] = champion ? ["suggested", "complete", "component", "all"] : ["complete", "component", "all"];
   return (
     <div className="space-y-2">
+      <div className="flex flex-wrap gap-1" role="group" aria-label={t("simItems")}>
+        {tabs.map((k) => (
+          <button key={k} type="button" aria-pressed={tab === k && !q.trim()} onClick={() => setTab(k)} className={cn("rounded-md border px-2 py-1 text-xs", tab === k && !q.trim() ? "border-info/60 bg-info/15" : "border-border text-muted-foreground hover:text-foreground")}>
+            {t(`simItemsTab_${k}`)}
+          </button>
+        ))}
+      </div>
       <input value={q} onChange={(e) => setQ(e.target.value)} aria-label={t("simPickItem")} placeholder={t("simPickItem")} className="h-9 w-full rounded-md border border-border bg-background px-3 text-base sm:text-sm" />
       <ul className="grid max-h-48 grid-cols-5 gap-1 overflow-y-auto sm:grid-cols-6">
         {list.map((i) => (
@@ -96,6 +147,7 @@ function ItemPicker({ items, onPick }: { items: BuilderItem[]; onPick: (id: stri
           </li>
         ))}
       </ul>
+      {tab === "suggested" && !q.trim() && <p className="text-xs text-muted-foreground">{t("simItemsSuggestedHint")}</p>}
     </div>
   );
 }
@@ -183,26 +235,86 @@ export function Simulator({
   const running = !!result;
   const done = !!result && step >= result.frames.length - 1;
 
+  // What is being dragged: a unit of the board or a champion of the list.
+  const drag = useRef<{ unit: { side: Side; index: number } } | { champ: string } | null>(null);
+  const dragUnit = (side: Side, index: number, e: React.DragEvent) => {
+    if (running) return e.preventDefault();
+    e.dataTransfer.setData("text/plain", `unit:${side}:${index}`);
+    e.dataTransfer.effectAllowed = "move";
+    drag.current = { unit: { side, index } };
+  };
+
+  /** Move a unit to a hex; on an occupied hex the two units swap places (even across the two sides). */
+  const moveUnit = (from: { side: Side; index: number }, row: number, col: number) => {
+    const moving = teams[from.side][from.index];
+    if (!moving) return;
+    const dest = toLocal(row, col);
+    const at = teams[dest.side].findIndex((u) => u.r === dest.r && u.c === dest.c);
+    if (at >= 0) {
+      if (dest.side === from.side && at === from.index) return;
+      const other = teams[dest.side][at];
+      edit((cur) => {
+        if (dest.side === from.side) {
+          const list = cur[dest.side].map((u, i) => (i === from.index ? { ...moving, r: dest.r, c: dest.c } : i === at ? { ...other, r: moving.r, c: moving.c } : u));
+          return { ...cur, [dest.side]: list };
+        }
+        return {
+          ...cur,
+          [from.side]: cur[from.side].map((u, i) => (i === from.index ? { ...other, r: moving.r, c: moving.c } : u)),
+          [dest.side]: cur[dest.side].map((u, i) => (i === at ? { ...moving, r: dest.r, c: dest.c } : u)),
+        };
+      });
+      setSelected(dest.side === from.side ? from : { side: dest.side, index: at });
+      return;
+    }
+    if (dest.side !== from.side && teams[dest.side].length >= MAX_SIDE) return toast(t("simFull", { max: MAX_SIDE }));
+    edit((cur) => {
+      const rest = cur[from.side].filter((_, i) => i !== from.index);
+      if (dest.side === from.side) return { ...cur, [dest.side]: [...rest, { ...moving, r: dest.r, c: dest.c }] };
+      return { ...cur, [from.side]: rest, [dest.side]: [...cur[dest.side], { ...moving, r: dest.r, c: dest.c }] };
+    });
+    setSelected({ side: dest.side, index: dest.side === from.side ? teams[dest.side].length - 1 : teams[dest.side].length });
+  };
+
+  /** A champion of the list dropped on a free hex: it lands there, on that hex's side. */
+  const dropChampion = (id: string, row: number, col: number) => {
+    const dest = toLocal(row, col);
+    if (teams[dest.side].some((u) => u.r === dest.r && u.c === dest.c)) return;
+    if (teams[dest.side].length >= MAX_SIDE) return toast(t("simFull", { max: MAX_SIDE }));
+    setSelected({ side: dest.side, index: teams[dest.side].length });
+    setItemSlot(false);
+    edit((cur) => ({ ...cur, [dest.side]: [...cur[dest.side], { champ: id, r: dest.r, c: dest.c, star: 1, items: [] }] }));
+  };
+
+  const onDrop = (row: number, col: number, e: React.DragEvent) => {
+    e.preventDefault();
+    const d = drag.current;
+    drag.current = null;
+    if (running || !d) return;
+    if ("unit" in d) moveUnit(d.unit, row, col);
+    else dropChampion(d.champ, row, col);
+  };
+  const allowDrop = (e: React.DragEvent) => {
+    if (!running && drag.current) e.preventDefault();
+  };
+
   const onCell = (row: number, col: number) => {
     if (running) return;
     const { side, r, c } = toLocal(row, col);
     const at = teams[side].findIndex((u) => u.r === r && u.c === c);
     if (at >= 0) {
+      // Tap a unit, then another one: they swap places. Tap the selected one again to let it go.
+      if (selected && !(selected.side === side && selected.index === at)) return moveUnit(selected, row, col);
+      if (selected && selected.side === side && selected.index === at) {
+        setSelected(null);
+        setItemSlot(false);
+        return;
+      }
       setSelected({ side, index: at });
       setItemSlot(false);
       return;
     }
-    if (selected) {
-      const moving = teams[selected.side][selected.index];
-      if (!moving) return;
-      if (side !== selected.side && teams[side].length >= MAX_SIDE) return toast(t("simFull", { max: MAX_SIDE }));
-      edit((cur) => {
-        const from = cur[selected.side].filter((_, i) => i !== selected.index);
-        if (side === selected.side) return { ...cur, [side]: [...from, { ...moving, r, c }] };
-        return { ...cur, [selected.side]: from, [side]: [...cur[side], { ...moving, r, c }] };
-      });
-      setSelected(side === selected.side ? { side, index: teams[side].length - 1 } : { side, index: teams[side].length });
-    }
+    if (selected) moveUnit(selected, row, col);
   };
 
   const sel = selected ? teams[selected.side][selected.index] : undefined;
@@ -289,6 +401,7 @@ export function Simulator({
         {itemSlot && sel.items.length < MAX_ITEMS && (
           <ItemPicker
             items={items}
+            champion={selChamp}
             onPick={(id) => {
               patchSel((u) => ({ ...u, items: [...u.items, id] }));
               setItemSlot(false);
@@ -325,6 +438,8 @@ export function Simulator({
                     type="button"
                     disabled={running}
                     onClick={() => onCell(row, col)}
+                    onDragOver={allowDrop}
+                    onDrop={(e) => onDrop(row, col, e)}
                     aria-label={`${side === "a" ? t("simTeamA") : t("simTeamB")} ${r + 1}-${c + 1}`}
                     className={cn("absolute -translate-x-1/2 -translate-y-1/2 transition-colors", side === "a" ? "bg-success/10 hover:bg-success/30" : "bg-danger/10 hover:bg-danger/30", occupied && "pointer-events-none")}
                     style={{ ...center(row, col), width: `${W * 100 - 0.6}%`, height: `${(HEX_H * 100) / TOTAL_H - 0.6}%`, clipPath: HEX }}
@@ -346,13 +461,24 @@ export function Simulator({
                   key={`${side}-${index}-${unit.champ}`}
                   type="button"
                   disabled={running}
+                  draggable={!running}
+                  onDragStart={(e) => dragUnit(side, index, e)}
+                  onDragEnd={() => (drag.current = null)}
+                  onDragOver={allowDrop}
+                  onDrop={(e) => onDrop(toGlobal(side, unit.r, unit.c).row, toGlobal(side, unit.r, unit.c).col, e)}
                   onClick={() => onCell(toGlobal(side, unit.r, unit.c).row, toGlobal(side, unit.r, unit.c).col)}
                   aria-label={ch.name}
                   className={cn("absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center transition-[left,top,opacity] duration-200 ease-linear", dead && "opacity-0", running && "pointer-events-none")}
                   style={{ ...center(g.row, g.col), width: `${W * 100 * 0.92}%` }}
                 >
                   <span className="relative block w-[78%]">
-                    <img src={ch.icon} alt="" className={cn("aspect-square w-full rounded-lg border-2", side === "a" ? "border-success" : "border-danger", isSel && "ring-2 ring-info")} />
+                    <img src={ch.icon} alt="" draggable={false} className={cn("aspect-square w-full rounded-lg border-2", side === "a" ? "border-success" : "border-danger", isSel && "ring-2 ring-info")} />
+                    <span className="pointer-events-none absolute top-0 left-0 hidden -translate-x-1/3 flex-col gap-px sm:flex">
+                      {ch.traits.slice(0, 3).map((n) => {
+                        const tr = traits.find((x) => x.name === n);
+                        return tr?.icon ? <img key={n} src={tr.icon} alt="" title={n} className="size-3 rounded-sm bg-background/70" /> : null;
+                      })}
+                    </span>
                     {unit.star > 1 && (
                       <span className="absolute -top-1 left-1/2 flex -translate-x-1/2 text-mustard" aria-label={`${unit.star}`}>
                         {Array.from({ length: unit.star }, (_, k) => <Star key={k} className="size-2.5 fill-current sm:size-3" aria-hidden />)}
@@ -476,7 +602,7 @@ export function Simulator({
             </div>
           )}
           <div className="lg:hidden">{editor}</div>
-          {!running && <Palette champions={champions} traits={traits} target={target} counts={{ a: teams.a.length, b: teams.b.length }} onTarget={setTarget} onAdd={addUnit} />}
+          {!running && <Palette champions={champions} traits={traits} target={target} counts={{ a: teams.a.length, b: teams.b.length }} onTarget={setTarget} onAdd={addUnit} onDragChamp={(id) => (drag.current = id ? { champ: id } : null)} />}
         </div>
 
         <aside className="min-w-0 space-y-4">
