@@ -51,7 +51,7 @@ export type SimEvent = {
   stun?: number;
 };
 export type UnitStats = { damage: number; taken: number; healed: number; shielded: number; casts: number; kills: number };
-export type SimFrame = { t: number; hp: number[]; mana: number[]; shield: number[]; pos: Cell[] };
+export type SimFrame = { t: number; hp: number[]; mana: number[]; shield: number[]; pos: Cell[]; /** Running totals at this moment, for the live damage table. */ stats: UnitStats[] };
 export type SimResult = { frames: SimFrame[]; events: SimEvent[]; winner: Side | "draw"; survivors: number; seconds: number; stats: UnitStats[] };
 
 export const FRAME = 0.2;
@@ -84,7 +84,7 @@ export function simulate(units: SimUnit[]): SimResult {
   const nextMove = units.map(() => 0);
   const events: SimEvent[] = [];
   const stats: UnitStats[] = units.map(() => ({ damage: 0, taken: 0, healed: 0, shielded: 0, casts: 0, kills: 0 }));
-  const snapshot = (t: number): SimFrame => ({ t, hp: hp.map((x) => Math.round(x)), mana: [...mana], shield: shield.map((x) => Math.round(x)), pos: pos.map((p) => ({ ...p })) });
+  const snapshot = (t: number): SimFrame => ({ t, hp: hp.map((x) => Math.round(x)), mana: [...mana], shield: shield.map((x) => Math.round(x)), pos: pos.map((p) => ({ ...p })), stats: stats.map((x) => ({ ...x })) });
   const frames: SimFrame[] = [snapshot(0)];
   const alive = (i: number) => hp[i] > 0;
   const living = (side: Side) => units.filter((u, i) => u.side === side && alive(i)).length;
