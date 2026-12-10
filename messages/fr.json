@@ -889,10 +889,10 @@
     }
   },
   "HomeSearch": {
-    "placeholder": "Un pseudo, dans tous les jeux",
-    "label": "Chercher un joueur",
+    "placeholder": "Un joueur, une unité, un champion… dans tous les jeux",
+    "label": "Chercher dans tous les jeux",
     "loading": "Recherche…",
-    "empty": "Aucun profil trouvé.",
+    "empty": "Aucun résultat.",
     "shortcut": "Appuie sur / pour chercher"
   },
   "Aoe4Watch": {

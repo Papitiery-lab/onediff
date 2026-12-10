@@ -889,10 +889,10 @@
     }
   },
   "HomeSearch": {
-    "placeholder": "A player name, in every game",
-    "label": "Search for a player",
+    "placeholder": "A player, a unit, a champion… in every game",
+    "label": "Search every game",
     "loading": "Searching…",
-    "empty": "No profile found.",
+    "empty": "Nothing found.",
     "shortcut": "Press / to search"
   },
   "Aoe4Watch": {

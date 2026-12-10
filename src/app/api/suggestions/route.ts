@@ -16,9 +16,9 @@ import { ITEMS, itemName, MOVES, moveName, SPECIES, speciesName, typeName } from
 
 /** One suggestion under a search field. */
 /** `value` is what a form receives when the pick fills the field (a profile id for players). */
-export type Suggestion = { label: string; href: string; detail?: string; icon?: string; group?: string; value?: string };
+export type Suggestion = { label: string; href: string; detail?: string; icon?: string; group?: string; value?: string; game?: string };
 
-export const SOURCES = ["aoe4", "encyclopedie", "unites", "batiments", "technologies", "joueurs-aoe4", "champions", "objets", "joueurs-sc2", "pokemon", "tft", "hots", "wow"] as const;
+export const SOURCES = ["aoe4", "encyclopedie", "unites", "batiments", "technologies", "joueurs-aoe4", "champions", "objets", "joueurs-sc2", "pokemon", "tft", "hots", "wow", "tout"] as const;
 export type Source = (typeof SOURCES)[number];
 const isSource = (s: string | null): s is Source => SOURCES.includes(s as Source);
 
@@ -48,8 +48,44 @@ function civs(q: string, limit: number, lang: Lang): Suggestion[] {
   }));
 }
 
+/** The game a page belongs to, from its address (for the game tile of the home search). */
+function gameOf(href: string): string {
+  const seg = href.split("/")[1];
+  return seg === "pokemon-champions" ? "pokemon-champions" : seg;
+}
+
+/**
+ * The home search: one field for every game. Players (AoE IV, SC2, WoW) and the games' own lists
+ * (encyclopedia, champions, heroes, Pokémon...) answered together; each game gets its turn in the list.
+ * Local lists are free; the three player searches are short remote calls (waiting, not computing).
+ */
+async function suggestAll(q: string, lang: Lang): Promise<Suggestion[]> {
+  const safe = (p: Promise<Suggestion[]>) => p.catch(() => [] as Suggestion[]);
+  const players = q.length >= 3;
+  const lists = await Promise.all([
+    safe(suggest("encyclopedie", q, lang)),
+    safe(suggest("champions", q, lang)),
+    safe(suggest("tft", q, lang)),
+    safe(suggest("hots", q, lang)),
+    safe(suggest("pokemon", q, lang)),
+    players ? safe(suggest("joueurs-aoe4", q, lang)) : Promise.resolve([]),
+    players ? safe(suggest("joueurs-sc2", q, lang)) : Promise.resolve([]),
+    players ? safe(suggest("wow", q, lang)) : Promise.resolve([]),
+  ]);
+  const players_ = new Set([5, 6, 7]);
+  const tagged = lists.map((list, i) =>
+    list.slice(0, players_.has(i) ? 3 : 3).map((h) => ({ ...h, game: gameOf(h.href), group: players_.has(i) ? "Joueur" : h.group })),
+  );
+  // Round-robin, so a common name does not fill the list with one game.
+  const out: Suggestion[] = [];
+  for (let n = 0; out.length < 12 && n < 3; n++) for (const l of tagged) if (l[n] && out.length < 12) out.push(l[n]);
+  return out;
+}
+
 async function suggest(source: Source, q: string, lang: Lang): Promise<Suggestion[]> {
   switch (source) {
+    case "tout":
+      return suggestAll(q, lang);
     case "aoe4": {
       // The header search: players first (a name of 3 letters or more), then the encyclopedia.
       const [players, wiki] = await Promise.all([
