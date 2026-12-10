@@ -44,16 +44,6 @@ export const NOTES: ReleaseNote[] = [
           b("Guides : vidéos Forever triées par donjons, raids et PvP, depuis les chaînes déjà suivies.", "Guides: Forever videos sorted by dungeons, raids and PvP, from the channels already followed."),
         ],
       },
-    ],
-  },
-  {
-    date: "2026-12-10",
-    title: b("Un contact et la possibilité de nous soutenir", "A contact address and a way to support us"),
-    summary: b(
-      "Tu peux désormais nous écrire à contact@onediff.app depuis le bas de chaque page, et soutenir 1DIFF par un don libre quand le lien sera ouvert. Le site reste gratuit et sans pub.",
-      "You can now write to us at contact@onediff.app from the bottom of every page, and support 1DIFF with a free donation once the link opens. The site stays free and ad-free.",
-    ),
-    groups: [
       {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
