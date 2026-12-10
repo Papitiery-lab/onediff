@@ -31,6 +31,12 @@ export type PlayerSplit = {
 
 const sum = (o: Record<string, number> | undefined) => (o?.total ?? 0) || ["food", "wood", "gold", "stone"].reduce((n, k) => n + (o?.[k] ?? 0), 0);
 
+function finalBank(p: SummaryPlayer): number | null {
+  const r = p.resources as unknown as Record<string, number[] | undefined>;
+  const last = ["food", "wood", "gold", "stone"].map((k) => r?.[k]?.at(-1));
+  return last.every((v) => typeof v === "number") ? (last as number[]).reduce((a, b) => a + b, 0) : null;
+}
+
 function unitValue(p: SummaryPlayer, costOf: CostOf, pick: (key: string) => boolean): number {
   let total = 0;
   for (const b of p.buildOrder) {
@@ -68,7 +74,8 @@ export function playerSplits(summary: GameSummary, costOf: CostOf): PlayerSplit[
     const army = unitValue(p, costOf, isMilitary);
     const eco = unitValue(p, costOf, (k) => !isMilitary(k));
     const other = Math.max(0, spent - army - eco);
-    const unspent = Math.max(0, gathered - spent);
+    // What was really left in the bank at the end; gathered − spent only when the samples are missing.
+    const unspent = finalBank(p) ?? Math.max(0, gathered - spent);
     const enemies = summary.players.filter((o) => Number(o.team) !== Number(p.team));
     const enemyDeaths = enemies.reduce((n, o) => n + (o._stats.edeaths ?? 0), 0);
     const enemyLoss = enemies.reduce((n, o) => n + (lost.get(o) ?? 0), 0);

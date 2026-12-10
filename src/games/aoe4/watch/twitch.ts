@@ -35,7 +35,11 @@ export async function twitchVods(login: string): Promise<TwitchVod[]> {
     const headers = { "Client-Id": ID!, Authorization: `Bearer ${await token()}` };
     const user = (await (await fetch(`https://api.twitch.tv/helix/users?login=${encodeURIComponent(login)}`, { headers })).json()) as { data?: { id: string }[] };
     const uid = user.data?.[0]?.id;
-    if (!uid) throw new Error("Twitch user not found");
+    if (!uid) {
+      // A login Twitch does not know (renamed, banned, mistyped): nothing to list, no error to report. Checked again in a day.
+      cacheLife("days");
+      return [];
+    }
     const vids = (await (await fetch(`https://api.twitch.tv/helix/videos?user_id=${uid}&type=archive&first=20`, { headers })).json()) as {
       data?: { id: string; created_at: string; duration: string }[];
     };

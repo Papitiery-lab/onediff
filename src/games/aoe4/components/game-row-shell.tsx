@@ -119,7 +119,46 @@ function Preview({ data, viewer, href }: { data: GamePreview; viewer: number; hr
           aria: t("chartAria"),
         }}
       />
-      <table className="w-full text-sm">
+      {/* Phone: one card per player (the table lost its names and cut its figures at 390 px, Martin 10/12). */}
+      <div className="space-y-2.5 sm:hidden">
+        {teams.map((team) => (
+          <ul key={team} className="divide-y divide-border/50 rounded-lg border border-border/60">
+            {data.rows
+              .filter((r) => r.team === team)
+              .map((r) => (
+                <li key={r.profileId} className={cn("space-y-1.5 p-2.5", r.profileId === viewer && "bg-muted/30 font-semibold")}>
+                  <span className="flex min-w-0 items-center gap-2">
+                    <span aria-hidden className={cn("h-5 w-1 shrink-0 rounded-full", r.won ? "bg-success" : "bg-danger")} />
+                    <img src={`/aoe4/flags/${r.civ}.png`} alt="" width={36} height={20} className="h-4 w-auto shrink-0" />
+                    {r.profileId > 0 ? (
+                      <Link href={`/aoe4/joueurs/${r.profileId}`} className="min-w-0 break-words hover:text-info-text hover:underline">
+                        {r.name}
+                      </Link>
+                    ) : (
+                      <span className="min-w-0 break-words">{r.name}</span>
+                    )}
+                  </span>
+                  <LadderLine ladder={data.ladders?.[r.profileId]} solo={t("ladderSolo")} team={t("ladderTeam")} className="flex flex-wrap items-center gap-x-3 gap-y-1 pl-3 text-xs font-normal" />
+                  <dl className="grid grid-cols-3 gap-2 pl-3 text-xs font-normal">
+                    {(
+                      [
+                        { k: "score", label: t("score"), v: fmt(r.score), top: r.score === best("score") },
+                        { k: "workers", label: t("workers"), v: fmt(r.workers), top: r.workers === best("workers") },
+                        { k: "kills", label: t("kd"), v: `${fmt(r.kills)} / ${fmt(r.deaths)}`, top: r.kills === best("kills") },
+                      ] as const
+                    ).map((c) => (
+                      <div key={c.k} className="min-w-0">
+                        <dt className="truncate text-muted-foreground">{c.label}</dt>
+                        <dd className={cn("font-mono text-sm font-semibold tabular-nums", c.top && "text-mustard")}>{c.v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </li>
+              ))}
+          </ul>
+        ))}
+      </div>
+      <table className="hidden w-full text-sm sm:table">
         <thead>
           <tr className="text-left text-xs text-muted-foreground">
             <th scope="col" className="py-1.5 font-medium">{t("player")}</th>

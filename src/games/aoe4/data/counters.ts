@@ -237,3 +237,24 @@ export async function getUnits(): Promise<Trimmed> {
     }))
     .filter((u) => u.variations.length > 0);
 }
+
+/**
+ * Costs of EVERY unit (villagers, monks, siege, boats, scouts…), not only the land fighters getUnits() keeps.
+ * The resource split needs them: with the trimmed list, any unit missing here counted as "buildings, techs" (Martin, 10/12).
+ */
+export async function getUnitCosts(): Promise<DataUnit[]> {
+  "use cache: remote";
+  cacheLife("days");
+  const res = await fetch("https://data.aoe4world.com/units/all-unified.json", { cache: "no-store", headers: AOE4WORLD_HEADERS });
+  if (!res.ok) throw new Error(`data.aoe4world ${res.status}`);
+  const data = applyPatchFixes(((await res.json()) as { data: DataUnit[] }).data);
+  return data
+    .map((u) => ({
+      id: u.id,
+      name: u.name,
+      variations: u.variations
+        .filter((v) => (v.costs?.total ?? 0) > 0)
+        .map((v) => ({ id: v.id, baseId: v.baseId, name: v.name, age: v.age, civs: v.civs, classes: v.classes, costs: { total: v.costs!.total } })),
+    }))
+    .filter((u) => u.variations.length > 0);
+}
