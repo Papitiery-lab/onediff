@@ -53,13 +53,12 @@ async function settleAll(db: Db) {
     }
 }
 
-const GAME_NAME: Record<PredGame, string> = { aoe4: "Age of Empires IV", sc2: "StarCraft II", lol: "League of Legends", cs2: "Counter-Strike 2", valorant: "Valorant" };
+const GAME_NAME: Record<PredGame, string> = { aoe4: "Age of Empires IV", sc2: "StarCraft II", lol: "League of Legends", cs2: "Counter-Strike 2", valorant: "Valorant", "pokemon-champions": "Pokémon Champions (VGC)" };
 /** Games with no predictions yet (CS2 waits for its calendar). Shown by their logo, never selectable. */
 const SOON: { id: string; name: string }[] = [
   { id: "cs2", name: "Counter-Strike 2" },
   { id: "tft", name: "TFT" },
   { id: "wow", name: "WoW" },
-  { id: "pokemon-champions", name: "Pokémon Champions" },
   { id: "hots", name: "Heroes of the Storm" },
 ];
 
@@ -67,6 +66,7 @@ const SOON: { id: string; name: string }[] = [
 function matchHref(game: PredGame, tournament: string, key: string) {
   if (isCalendarGame(game)) return `/pronostics?jeu=${game}`;
   if (game === "aoe4") return `${tournamentHref(tournament)}?match=${encodeURIComponent(key)}`;
+  if (game === "pokemon-champions") return `/pokemon-champions/esport/${tournament}`;
   return `/${game}/esport/tournois/${tournament}`;
 }
 
@@ -116,7 +116,7 @@ async function Open({ now, games }: { now: number; games: PredGame[] }) {
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
           <span>{t("followed")}</span>
           {followed.map((f) => (
-            <Link key={`${f.game}:${f.id}`} href={f.game === "aoe4" ? tournamentHref(f.id) : `/${f.game}/esport/tournois/${f.id}`} className="rounded-md border border-border px-2 py-0.5 hover:border-info">
+            <Link key={`${f.game}:${f.id}`} href={f.game === "aoe4" ? tournamentHref(f.id) : f.game === "pokemon-champions" ? `/pokemon-champions/esport/${f.id}` : `/${f.game}/esport/tournois/${f.id}`} className="rounded-md border border-border px-2 py-0.5 hover:border-info">
               {f.name}
             </Link>
           ))}

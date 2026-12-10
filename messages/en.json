@@ -2749,6 +2749,7 @@
     "playersSource": "aoe4world's tournament Elo ranking, refreshed every few hours."
   },
   "Predictions": {
+    "pokemonHint": "Predict the top-cut matches before they start. As soon as one match of a round has a result, votes for that round close.",
     "metaTitle": "Esports predictions",
     "title": "Predictions",
     "rules": "Pick the winner of a match before it starts. Every right pick earns 10 points and a badge from Bronze to Conqueror. You can also stake 1Coins, 1DIFF's fictional currency: everyone starts with 1,000, and right pickers share the match's stakes. No real money, ever.",
