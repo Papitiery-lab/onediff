@@ -1,4 +1,4 @@
-import { getAccountByPuuid, getChallengers, getMatch, getMatchIds, RiotError } from "../riot/client";
+import { getAccountByPuuid, getChallengers, getMatch, getMatchIds } from "../riot/client";
 import type { RawMatch, RawParticipant } from "../riot/match";
 import type { Platform } from "../riot/regions";
 
@@ -28,7 +28,7 @@ export async function ladderGames(platform: Platform, count = 8): Promise<Ladder
       }),
     ).then((xs) => xs.filter((x): x is LadderPlayer => x !== null));
   } catch (e) {
-    if (e instanceof RiotError) return { error: e.message };
-    throw e;
+    console.error(e);
+    return { error: e instanceof Error && e.message ? e.message : "Riot ne répond pas, réessaie dans une minute." };
   }
 }
