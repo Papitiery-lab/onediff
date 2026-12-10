@@ -3254,6 +3254,7 @@
     "simFxShield": "shield {n}",
     "simFxHeal": "heal {n}",
     "simFxStun": "stuns {s}s",
+    "simStatsLive": "Live damage",
     "simStatsTitle": "Fight summary",
     "simStatUnit": "Champion",
     "simStatDamage": "Damage",

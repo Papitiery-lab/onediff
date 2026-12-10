@@ -536,9 +536,9 @@ export function Simulator({
               {result.winner !== "draw" && <span className="ml-2 text-sm font-normal text-muted-foreground">{t("simSurvivors", { n: result.survivors })} · {t("simTime", { s: result.seconds })}</span>}
             </p>
           )}
-          {done && result && (
+          {result && frame && (
             <section className="space-y-1 overflow-x-auto">
-              <h3 className="text-sm font-semibold">{t("simStatsTitle")}</h3>
+              <h3 className="text-sm font-semibold">{done ? t("simStatsTitle") : t("simStatsLive")}</h3>
               <table className="w-full min-w-[26rem] text-sm">
                 <thead>
                   <tr className="text-left text-xs text-muted-foreground">
@@ -551,16 +551,25 @@ export function Simulator({
                   </tr>
                 </thead>
                 <tbody>
-                  {simUnits.map((u, i) => (
-                    <tr key={i} className="border-t border-border/60">
-                      <td className={cn("py-1", u.side === "a" ? "text-success" : "text-danger")}>{u.name}</td>
-                      <td className="font-mono">{Math.round(result.stats[i].damage)}</td>
-                      <td className="font-mono">{Math.round(result.stats[i].taken)}</td>
-                      <td className="font-mono">{Math.round(result.stats[i].healed)}</td>
-                      <td className="font-mono">{Math.round(result.stats[i].shielded)}</td>
-                      <td className="font-mono">{result.stats[i].casts}</td>
-                    </tr>
-                  ))}
+                  {(() => {
+                    const rows = simUnits.map((u, i) => ({ u, i, s: frame.stats[i] })).sort((x, y) => y.s.damage - x.s.damage);
+                    const max = Math.max(1, ...rows.map((r) => r.s.damage));
+                    return rows.map(({ u, i, s }) => (
+                      <tr key={i} className={cn("border-t border-border/60", frame.hp[i] <= 0 && "opacity-60")}>
+                        <td className={cn("py-1", u.side === "a" ? "text-success" : "text-danger")}>{u.name}</td>
+                        <td className="min-w-24">
+                          <span className="relative block h-5 overflow-hidden rounded bg-muted/40">
+                            <span className={cn("absolute inset-y-0 left-0 transition-[width] duration-200 ease-linear", u.side === "a" ? "bg-success/40" : "bg-danger/40")} style={{ width: `${(s.damage / max) * 100}%` }} />
+                            <span className="relative px-1.5 font-mono text-xs leading-5">{Math.round(s.damage)}</span>
+                          </span>
+                        </td>
+                        <td className="font-mono">{Math.round(s.taken)}</td>
+                        <td className="font-mono">{Math.round(s.healed)}</td>
+                        <td className="font-mono">{Math.round(s.shielded)}</td>
+                        <td className="font-mono">{s.casts}</td>
+                      </tr>
+                    ));
+                  })()}
                 </tbody>
               </table>
             </section>

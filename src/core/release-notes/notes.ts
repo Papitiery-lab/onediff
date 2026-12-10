@@ -59,6 +59,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("TFT", "TFT"),
         items: [
+          b("Simulateur de combat : un tableau des dégâts par champion s'affiche pendant le combat, se met à jour en direct (dégâts, subis, soins, boucliers, sorts) et reste après le combat.", "Combat simulator: a per-champion damage table shows during the fight, updates live (damage, taken, healing, shields, casts) and stays after the fight."),
           b("Simulateur de combat : un clic sur une unité la sélectionne pour régler ses étoiles et ses objets, sans plus d'échange accidentel. Pour intervertir deux unités, glisse-en une sur l'autre.", "Combat simulator: a click on a unit selects it to set its stars and items, with no more accidental swaps. To swap two units, drag one onto the other."),
         ],
       },

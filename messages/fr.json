@@ -3254,6 +3254,7 @@
     "simFxShield": "bouclier {n}",
     "simFxHeal": "soin {n}",
     "simFxStun": "étourdit {s} s",
+    "simStatsLive": "Dégâts en direct",
     "simStatsTitle": "Bilan du combat",
     "simStatUnit": "Champion",
     "simStatDamage": "Dégâts",
