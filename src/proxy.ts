@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
+import { inviteGate } from "./core/site/invite-gate";
 
 const intl = createMiddleware(routing);
 
@@ -15,10 +16,15 @@ export default function proxy(request: NextRequest) {
   if (BLOCKED_BOTS.test(request.headers.get("user-agent") ?? "")) {
     return new NextResponse(null, { status: 403 });
   }
+  const { pathname } = request.nextUrl;
+  const closed = inviteGate(request);
+  if (closed) return closed;
+  // The API has no language prefix: it only goes through the gate above.
+  if (pathname === "/api" || pathname.startsWith("/api/")) return NextResponse.next();
   return intl(request);
 }
 
 export const config = {
-  // Every page, but not the sign-in callbacks, Next internals or files with an extension.
-  matcher: ["/((?!api|connexion|_next|_vercel|.*\\..*).*)"],
+  // Every page and the API (the invitation gate covers both), but not the sign-in callbacks, Next internals or files with an extension.
+  matcher: ["/((?!connexion|_next|_vercel|.*\\..*).*)"],
 };
