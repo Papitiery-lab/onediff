@@ -3529,7 +3529,7 @@
     "patchCount": "{champions, plural, one {# champion changed} other {# champions changed}} · {items, plural, one {# item changed} other {# items changed}}"
   },
   "Support": {
-    "contact": "A question, an idea, a bug? Write to us: {email}",
+    "contact": "A question, an idea, a bug? Write to us:",
     "donate": "Support 1DIFF (free donation, nothing in return)",
     "donateNote": "1DIFF stays free and ad-free: a donation only helps cover the costs."
   },
