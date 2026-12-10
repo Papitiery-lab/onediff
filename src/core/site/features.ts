@@ -4,8 +4,10 @@
  * The code of those pages is kept: set the switch to `true` when the key arrives, nothing else to change.
  */
 export const OPEN = {
-  /** Riot API key in production: LoL player search and profiles, TFT meta and players. */
-  riot: false,
+  /** Riot API key (personal key, 10/12): LoL player search and profiles. */
+  riot: true,
+  /** TFT meta and players: the key works, but the TFT data code is not written yet. */
+  tft: false,
   /** Warcraft Logs key: WoW builds of the best players. */
   warcraftlogs: false,
   /** Blizzard key: WoW loot and PvP (ladder, PvP tier list, PvP guides). */

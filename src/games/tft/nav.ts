@@ -8,8 +8,8 @@ export const TFT_NAV: GameNav = {
   colorClass: "text-game-tft-text",
   tabs: [
     { label: "home", href: "/tft", exact: true, icon: "home" },
-    { label: "myProfile", href: "/tft/joueurs", icon: "me", soon: !OPEN.riot },
-    { label: "meta", href: "/tft/meta", icon: "meta", soon: !OPEN.riot },
+    { label: "myProfile", href: "/tft/joueurs", icon: "me", soon: !OPEN.tft },
+    { label: "meta", href: "/tft/meta", icon: "meta", soon: !OPEN.tft },
     {
       label: "learn",
       href: "/tft/champions",
