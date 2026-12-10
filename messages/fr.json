@@ -3528,6 +3528,11 @@
     "patchTitle": "Patch {patch}",
     "patchCount": "{champions, plural, one {# champion modifié} other {# champions modifiés}} · {items, plural, one {# objet modifié} other {# objets modifiés}}"
   },
+  "Support": {
+    "contact": "Une question, une idée, un bug ? Écris-nous : {email}",
+    "donate": "Soutenir 1DIFF (don libre, sans contrepartie)",
+    "donateNote": "1DIFF reste gratuit et sans pub : un don aide à couvrir les frais, rien de plus."
+  },
   "ReleaseNotes": {
     "title": "Notes de version",
     "intro": "Toutes les nouveautés de 1DIFF, lot après lot : nouvelles fonctionnalités et améliorations, jeu par jeu.",
