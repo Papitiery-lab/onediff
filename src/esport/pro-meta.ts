@@ -69,19 +69,47 @@ export function proMeta(tournaments: TournamentPage[], drafts: Draft[], maps?: (
   }
 
   const maxPlayed = Math.max(1, ...[...rows.values()].map((r) => r.played));
-  const maxBanned = Math.max(1, ...[...rows.values()].map((r) => r.banned));
+  // Presence in the draft: a civ sniped after being picked is picked AND banned (never played), so it is
+  // the draft that shows how much pros want it. Picks and bans both count, over the best civ's total.
+  const maxPresence = Math.max(1, ...[...rows.values()].map((r) => r.picked + r.banned));
   const hasDrafts = drafts.length > 0;
   const scored = [...rows].map(([civ, r]) => {
     const adjustedWinRate = (r.wins + 5) / (r.played + 10);
     // 40 % → 0, 60 % → 1: pro win rates rarely leave that band.
     const win = clamp((adjustedWinRate - 0.4) / 0.2);
     const play = r.played / maxPlayed;
-    const ban = r.banned / maxBanned;
-    const score = hasDrafts ? 0.35 * play + 0.3 * ban + 0.35 * win : 0.5 * play + 0.5 * win;
+    const presence = (r.picked + r.banned) / maxPresence;
+    const score = hasDrafts ? 0.2 * play + 0.45 * presence + 0.35 * win : 0.5 * play + 0.5 * win;
     return { civ, ...r, adjustedWinRate, score };
   });
   scored.sort((a, b) => b.score - a.score || b.played - a.played);
   const n = scored.length;
   const out: ProCivRow[] = scored.map((r, i) => ({ ...r, tier: TIER_CUTS.find(([, cut]) => (i + 1) / n <= cut + 1e-9)![0] }));
   return { rows: out, games, drafts: drafts.length };
+}
+
+export type PlayerCivRow = { civ: string; games: number; wins: number };
+
+/** What one pro played in these tournaments: per civilization, games and wins (names compared without case or spaces). */
+export function playerCivStats(tournaments: TournamentPage[], name: string): PlayerCivRow[] {
+  const key = mapKey(name);
+  const rows = new Map<string, PlayerCivRow>();
+  for (const t of tournaments)
+    for (const s of t.stages)
+      for (const g of s.groups)
+        for (const m of g.matches)
+          for (const game of m.games) {
+            if (!game.winner) continue;
+            for (const side of [0, 1] as const) {
+              if (mapKey(m.opponents[side]) !== key) continue;
+              const code = game.civs[side];
+              const civ = code ? LP_CIVS[code] : undefined;
+              if (!civ) continue;
+              const r = rows.get(civ) ?? { civ, games: 0, wins: 0 };
+              r.games++;
+              if (game.winner === side + 1) r.wins++;
+              rows.set(civ, r);
+            }
+          }
+  return [...rows.values()].sort((a, b) => b.games - a.games || b.wins - a.wins);
 }

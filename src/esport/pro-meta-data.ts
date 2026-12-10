@@ -3,7 +3,7 @@ import { civDrafts } from "./aoe2cm/client";
 import { aoe4Tournament, aoe4Tournaments } from "./liquipedia/client";
 import type { TournamentPage } from "./liquipedia/tournament";
 import { MAPS, type MapKind } from "@/games/aoe4/maps/maps";
-import { mapKey, proMeta, type ProMeta } from "./pro-meta";
+import { mapKey, playerCivStats, proMeta, type PlayerCivRow, type ProMeta } from "./pro-meta";
 
 /** Tournament maps the sheets in maps.ts do not cover yet (keys as mapKey spells them). */
 const EXTRA_KINDS: Record<string, MapKind> = {
@@ -44,10 +44,10 @@ export type ProMetaData = ProMeta & {
   tournaments: { page: string; name: string; tier: string | null; end: string | null }[] };
 
 /**
- * Pro tier list from the latest big tournaments (ongoing or finished, S and A tiers).
- * Each tournament page and each draft is already cached on its own: this adds no request once warm.
+ * The latest big tournaments (ongoing or finished, S and A tiers), read page by page.
+ * Each tournament page is already cached on its own: this adds no request once warm.
  */
-export async function proMetaData(): Promise<ProMetaData | null> {
+export async function recentPages(): Promise<{ pages: TournamentPage[]; complete: boolean } | null> {
   "use cache: remote";
   const list = await aoe4Tournaments();
   if (!list) return null;
@@ -56,25 +56,39 @@ export async function proMetaData(): Promise<ProMetaData | null> {
     .sort((a, b) => (b.end ?? "").localeCompare(a.end ?? ""))
     .slice(0, KIND_TOURNAMENTS);
   const pages: TournamentPage[] = [];
-  const mainPages: TournamentPage[] = [];
   // One after the other, 2 s apart: the site-wide Liquipedia pace allows one query every 2 s.
   for (const [i, t] of picked.entries()) {
     const page = decodeURIComponent(t.url.split("/ageofempires/")[1] ?? "");
     if (!page) continue;
     if (i > 0) await new Promise((r) => setTimeout(r, 2100));
     const p = await aoe4Tournament(page);
-    if (p && p !== "missing") {
-      pages.push(p);
-      if (i < PRO_TOURNAMENTS) mainPages.push(p);
-    }
+    if (p && p !== "missing") pages.push(p);
   }
-  if (!mainPages.length) {
+  // A tournament held back by the pace: try again soon rather than keep a partial list for hours.
+  const complete = pages.length >= picked.length;
+  if (complete && pages.length) cacheLife("hours");
+  else cacheLife("minutes");
+  return { pages, complete };
+}
+
+/** What a pro played in the latest big tournaments, per civilization. Empty when nothing is available. */
+export async function proPlayerCivs(name: string): Promise<PlayerCivRow[]> {
+  const r = await recentPages();
+  return r ? playerCivStats(r.pages, name) : [];
+}
+
+/** Pro tier list from the latest big tournaments. */
+export async function proMetaData(): Promise<ProMetaData | null> {
+  "use cache: remote";
+  const r = await recentPages();
+  if (!r || !r.pages.length) {
     cacheLife("minutes");
     return null;
   }
-  // A tournament held back by the pace: try again soon rather than keep a partial list for hours.
-  if (pages.length < picked.length) cacheLife("minutes");
-  else cacheLife("hours");
+  if (r.complete) cacheLife("hours");
+  else cacheLife("minutes");
+  const pages = r.pages;
+  const mainPages = pages.slice(0, PRO_TOURNAMENTS);
   const ids = mainPages.flatMap((p) => p.stages.flatMap((s) => s.groups.flatMap((g) => g.matches.filter((m) => m.winner).flatMap((m) => m.civDrafts))));
   const { drafts } = await civDrafts(ids, 400);
   const byKind = Object.fromEntries(

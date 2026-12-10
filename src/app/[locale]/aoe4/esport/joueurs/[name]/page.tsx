@@ -8,8 +8,42 @@ import { Card, CardContent } from "@/components/ui/card";
 import { matchDate, tournamentHref } from "@/esport/components/format";
 import { PlayerName } from "@/esport/components/match";
 import { aoe4Player } from "@/esport/liquipedia/client";
+import { proPlayerCivs } from "@/esport/pro-meta-data";
+import { civLabel } from "@/games/aoe4/aoe4world/labels";
+import { flagSrc } from "@/games/aoe4/components/civ-flag";
+import { pct } from "@/i18n/format";
 import { profileFromLinks, proProfileId } from "@/esport/pros";
 import { getTranslations, getLocale } from "next-intl/server";
+
+/** The civilizations this pro played in the latest big tournaments, with their win rate. */
+async function ProCivs({ name }: { name: string }) {
+  const lang = (await getLocale()) as Lang;
+  const rows = (await proPlayerCivs(name).catch(() => [])).slice(0, 8);
+  if (rows.length === 0) return null;
+  return (
+    <section className="space-y-2">
+      <h2 className="text-lg font-semibold">{pick(lang, "Civilisations jouées en tournoi", "Civilizations played in tournaments")}</h2>
+      <p className="text-sm text-muted-foreground">
+        {pick(lang, "Dans les derniers grands tournois (S et A). Peu de parties : à lire comme une tendance.", "In the latest big tournaments (S and A tiers). Few games: read it as a trend.")}
+      </p>
+      <Card size="sm">
+        <CardContent className="divide-y divide-border">
+          {rows.map((r) => (
+            <div key={r.civ} className="flex items-center gap-3 py-2 text-sm">
+              {/* eslint-disable-next-line @next/next/no-img-element -- tiny static flag */}
+              <img src={flagSrc(r.civ)} alt="" width={30} height={20} loading="lazy" className="h-5 w-[30px] shrink-0 rounded-[2px] object-cover" />
+              <span className="min-w-0 flex-1 truncate font-medium">{civLabel(r.civ, lang)}</span>
+              <span className="tabular-nums text-muted-foreground">
+                {r.wins}/{r.games}
+              </span>
+              <span className="w-14 text-right font-semibold tabular-nums">{pct((r.wins / r.games) * 100, lang)}</span>
+            </div>
+          ))}
+        </CardContent>
+      </Card>
+    </section>
+  );
+}
 
 /** The pro's ranked games, which 1DIFF analyses: tournament games themselves are private lobbies. */
 async function ProGames({ name, links }: { name: string; links: { url: string }[] }) {
@@ -117,6 +151,10 @@ async function PlayerSheet({ params }: { params: Promise<Params> }) {
 
       <Suspense fallback={null}>
         <ProGames name={p.name} links={p.links} />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <ProCivs name={p.name} />
       </Suspense>
 
       <div className="grid gap-8 lg:grid-cols-2">

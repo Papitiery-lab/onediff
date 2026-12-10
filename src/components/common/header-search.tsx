@@ -89,3 +89,24 @@ export function HeaderSearch() {
     </Suspense>
   );
 }
+
+/**
+ * Phones: a round search button that stays in reach of the thumb, above the bottom bar (Martin, 10/12: "I lose the search
+ * bar when I enter a game"). It opens the very same search as the magnifier of the header, wherever the page is scrolled.
+ */
+export function SearchFab() {
+  const t = useTranslations("HeaderSearch");
+  const pathname = usePathname();
+  // The home page has its own big search field.
+  if (pathname === "/") return null;
+  return (
+    <button
+      type="button"
+      aria-label={t("open")}
+      onClick={() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true }))}
+      className="fixed right-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-40 grid size-12 place-items-center rounded-full border border-info/50 bg-popover text-info-text shadow-[0_8px_24px_rgb(0_0_0/0.35)] transition-transform active:scale-95 md:hidden"
+    >
+      <Search className="size-5" aria-hidden />
+    </button>
+  );
+}

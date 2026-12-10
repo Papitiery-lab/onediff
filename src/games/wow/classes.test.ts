@@ -17,3 +17,12 @@ describe("classes", () => {
     expect(buildHref("Hunter", "Beast Mastery")).toBe("/wow/mythique-plus/builds?classe=Hunter&spec=Beast+Mastery");
   });
 });
+
+import { specHref, specFromSlug, pvpHref } from "./classes";
+describe("spec hub links", () => {
+  it("builds and resolves spec paths", () => {
+    expect(specHref("Hunter", "Beast Mastery")).toBe("/wow/classe/hunter/beast-mastery");
+    expect(specFromSlug("Hunter", "beast-mastery")).toBe("Beast Mastery");
+    expect(pvpHref("Shaman", "Restoration")).toBe("/wow/pvp?mode=shuffle&classe=Shaman&spec=Restoration");
+  });
+});

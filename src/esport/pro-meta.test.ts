@@ -31,3 +31,14 @@ describe("proMeta", () => {
     expect(m.rows.length).toBeGreaterThan(10);
   });
 });
+
+describe("playerCivStats", () => {
+  it("counts a pro's games and wins per civ, whichever side they sit on", async () => {
+    const { playerCivStats } = await import("./pro-meta");
+    const game = (civs: [string, string], winner: 1 | 2) => ({ map: null, winner, civs, vod: null });
+    const match = { key: "a", id: "a", round: 1, label: null, bestOf: 3, date: null, opponents: ["Viper", "TheViper"] as [string, string], score: [null, null] as [null, null], winner: 1 as const, games: [game(["Vikings", "Rus"], 1), game(["Rus", "Vikings"], 2)], civDrafts: [] };
+    const t = { stages: [{ title: "", groups: [{ title: null, kind: "list", matches: [match] }] }] } as never;
+    expect(playerCivStats([t], "viper")).toEqual(playerCivStats([t], "VIPER"));
+    expect(playerCivStats([t], "Nobody")).toEqual([]);
+  });
+});

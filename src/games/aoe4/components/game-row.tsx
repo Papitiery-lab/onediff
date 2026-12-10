@@ -107,7 +107,7 @@ export function GameRow({
       )}
       <span className="flex gap-1.5" aria-label={digest?.topUnits.length ? t("topUnits", { units: digest.topUnits.map((u) => `${u.count} ${u.label}`).join(", ") }) : undefined}>
         {digest?.topUnits.map((u) => {
-          const src = unitIcon(icons, u.key, me?.civilization);
+          const src = unitIcon(icons, u.key, me?.civilization, u.pbgid);
           return (
             <span key={u.key} title={`${u.count} × ${u.label}`} className="relative flex h-11 min-w-11 items-center justify-center border-2 border-border bg-muted">
               {/* Without an icon, the full official name: never cut it. */}

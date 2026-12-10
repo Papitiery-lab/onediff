@@ -1,5 +1,5 @@
 import { cacheLife } from "next/cache";
-import { getBlizzardCharacter, getPvpLeaderboard, isSpecBracket, type PvpBracketId, type PvpEntry } from "@/games/wow/blizzard";
+import { getBlizzardCharacter, getPvpLeaderboard, isSpecBracket, token, type PvpBracketId, type PvpEntry } from "@/games/wow/blizzard";
 
 export type PvpPlayer = { name: string; realmSlug: string; rating: number; rank: number };
 export type PvpSpec = { cls: string; spec: string; n: number; share: number; tier: "S" | "A" | "B" | "C"; players: PvpPlayer[] };
@@ -55,4 +55,35 @@ export async function getPvpSpecUsage(bracket: PvpBracketId, region = "eu"): Pro
   }
   cacheLife("hours");
   return { players: known.length, minRating: Math.min(...known.map((k) => k.rating)), specs: pvpUsage(known) };
+}
+
+export type SpecLadderEntry = { name: string; realmSlug: string; rating: number; rank: number };
+
+/**
+ * The ladder of ONE spec in Solo Shuffle or Blitz (those ladders exist per spec, so a spec always has its players), best 50.
+ * Two reads (season, ladder), one small cache entry per spec kept for hours. Null when unreachable or when the spec has no ladder.
+ */
+export async function getPvpSpecLadder(bracket: "shuffle" | "blitz", cls: string, spec: string): Promise<SpecLadderEntry[] | null> {
+  "use cache: remote";
+  const t = await token();
+  if (!t) return null;
+  const slug = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
+  try {
+    const get = async <T>(path: string): Promise<T | null> => {
+      const r = await fetch(`https://eu.api.blizzard.com/data/wow/${path}?namespace=dynamic-eu`, { headers: { Authorization: `Bearer ${t}` } });
+      return r.ok ? ((await r.json()) as T) : null;
+    };
+    const idx = await get<{ current_season?: { id?: number } }>("pvp-season/index");
+    const id = idx?.current_season?.id;
+    if (!id) throw new Error("Blizzard PvP season unreadable");
+    const lb = await get<{ entries?: { character?: { name?: string; realm?: { slug?: string } }; rank?: number; rating?: number }[] }>(`pvp-season/${id}/pvp-leaderboard/${bracket}-${slug(cls)}-${slug(spec)}`);
+    const out = (lb?.entries ?? []).flatMap((e, i) => (e.character?.name && e.character.realm?.slug ? [{ name: e.character.name, realmSlug: e.character.realm.slug, rating: e.rating ?? 0, rank: e.rank ?? i + 1 }] : [])).slice(0, 50);
+    if (out.length === 0) throw new Error(`Blizzard has no ${bracket} ladder for ${spec} ${cls}`);
+    cacheLife("hours");
+    return out;
+  } catch (e) {
+    console.error(e);
+    cacheLife("minutes");
+    return null;
+  }
 }

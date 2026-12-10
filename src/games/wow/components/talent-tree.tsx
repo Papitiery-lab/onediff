@@ -48,6 +48,9 @@ export function TalentTree({ nodes, title, lang, hint }: { nodes: TreeNode[]; ti
                 style={{ left: `calc(var(--cell) * ${(n.x - minX) / STEP} + var(--cell) * 0.04)`, top: `calc(var(--cell) * ${(n.y - minY) / STEP} + var(--cell) * 0.04)`, width: "calc(var(--cell) * 0.92)", height: "calc(var(--cell) * 0.92)" }}
               >
                 <IconImg src={icon(top?.icon)} label={top?.name ?? ""} short="" size={64} className="!size-full !rounded-full" />
+                <span aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-1 text-center text-[clamp(8px,1.9vw,11px)] leading-none font-extrabold text-white [text-shadow:0_0_3px_#000,0_0_3px_#000]">
+                  {Math.round((top?.share ?? n.share) * 100)}%
+                </span>
                 {n.entries.length > 1 && <span aria-hidden className="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full border border-background bg-info" />}
               </button>
             );
@@ -59,7 +62,7 @@ export function TalentTree({ nodes, title, lang, hint }: { nodes: TreeNode[]; ti
           <ul className="space-y-2.5">
             {[...picked.entries].sort((a, b) => b.count - a.count).map((e) => (
               <li key={e.name} className="flex gap-3">
-                <IconImg src={icon(e.icon)} label={e.name} short="" size={40} />
+                <IconImg src={icon(e.icon)} label={e.name} short="" size={40} className="!size-10 self-start object-cover" />
                 <div className="min-w-0 space-y-0.5">
                   <p className="font-semibold">
                     {e.name} <span className="score font-normal text-muted-foreground">{pct(e.share)}</span>

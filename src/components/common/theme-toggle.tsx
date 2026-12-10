@@ -4,7 +4,7 @@ import { useLocale } from "next-intl";
 import { pick } from "@/i18n/format";
 
 import { Moon, Sun } from "lucide-react";
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 /** Night (default, the 1DIFF look) / day switch. The choice is kept in this browser. */
 const KEY = "theme";
@@ -19,6 +19,20 @@ const isDark = () => document.documentElement.classList.contains("dark");
 export function ThemeToggle() {
   const lang = useLocale();
   const dark = useSyncExternalStore(subscribe, isDark, () => null);
+  // Changing language re-renders <html> with its server class list, which has no "dark": put the saved theme back (Martin, 10/12).
+  useEffect(() => {
+    const root = document.documentElement;
+    const keep = () => {
+      try {
+        if (localStorage.getItem(KEY) !== "light" && !root.classList.contains("dark")) root.classList.add("dark");
+      } catch {
+        /* storage blocked: nothing to keep */
+      }
+    };
+    const obs = new MutationObserver(keep);
+    obs.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => obs.disconnect();
+  }, []);
   if (dark === null) return <span className="size-9" />;
   return (
     <button

@@ -5,7 +5,6 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { SOON_GAMES } from "@/games/soon/catalog";
 import { RAIL, inGame } from "./game-rail";
 import { GameTile } from "./game-tile";
 
@@ -102,19 +101,6 @@ function Switcher({ path }: { path: string }) {
                   <Link href={g.href} className={row(active)} aria-current={active ? "page" : undefined}>
                     <GameTile game={g.id} active={active} className="size-9 rounded-lg" />
                     {g.name}
-                  </Link>
-                </li>
-              );
-            })}
-            <li aria-hidden className="mx-2 my-1 h-px bg-border" />
-            {SOON_GAMES.map((g) => {
-              const active = path === `/${g.id}` || path.startsWith(`/${g.id}/`);
-              return (
-                <li key={g.id}>
-                  <Link href={`/${g.id}`} className={cn(row(active), "text-muted-foreground")} aria-current={active ? "page" : undefined}>
-                    <GameTile game={g.id} soon className="size-9 rounded-lg" />
-                    <span className="min-w-0 flex-1 truncate">{g.name}</span>
-                    <span className="text-xs font-semibold uppercase">{t("soonBadge")}</span>
                   </Link>
                 </li>
               );

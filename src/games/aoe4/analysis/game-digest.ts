@@ -17,7 +17,7 @@ export type GameDigest = {
   opening: Opening | null;
   titles: Title[];
   /** The three most produced army units (villagers left out). */
-  topUnits: { key: string; label: string; count: number }[];
+  topUnits: { key: string; label: string; count: number; pbgid?: number }[];
   /** Rank by total score inside the player's team (1 = best), with the team size. */
   teamPlace: { place: number; size: number } | null;
   feudalAt: number | null;
@@ -49,7 +49,7 @@ export function digestGame(summary: GameSummary, profileId: number, units?: Data
       .filter((u) => !ECO.test(u.key) && u.produced > 0)
       .sort((a, b) => b.produced - a.produced)
       .slice(0, 3)
-      .map((u) => ({ key: u.key, label: label(u.key, "fr", { civ: p.civilization, type: "Unit" }), count: u.produced })),
+      .map((u) => ({ key: u.key, label: label(u.key, "fr", { civ: p.civilization, type: "Unit" }), count: u.produced, pbgid: u.pbgid })),
     teamPlace: team.length > 1 ? { place, size: team.length } : null,
     feudalAt: f.feudalAt,
     castleAt: f.castleAt,

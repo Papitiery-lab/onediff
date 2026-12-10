@@ -6,6 +6,8 @@ describe("categoryOf", () => {
     ["Red Bull Wololo Grand Final: Beasty vs Valdy", "competition"],
     ["T1 vs Gen.G | LCK Finals Game 3", "competition"],
     ["Tier list du patch 12.3 : les meilleures civs", "meta"],
+    ["AoE IV Patch 14.1 notes : tout ce qui change", "news"],
+    ["Analyse du patch 13 : les Vikings nerfés", "news"],
     ["AoE4 Build order guide for beginners", "guide"],
     ["Pourquoi cette partie a basculé : analyse du match", "analysis"],
     ["Challenger Jungle Gameplay Naafiri", "replay"],

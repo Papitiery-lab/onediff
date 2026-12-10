@@ -6,7 +6,6 @@ import { siteUrl } from "@/core/site/url";
 import { Link } from "@/i18n/navigation";
 import { HomeSearch } from "./home-search";
 import { cn } from "@/lib/utils";
-import { SOON_GAMES } from "@/games/soon/catalog";
 import { getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
 
@@ -33,8 +32,7 @@ const GAMES: Game[] = [
 
 const ACCOUNTS = [
   { name: "Steam", color: "#66c0f4", href: "/connexion/steam" },
-  { name: "Riot ID", color: "#ff4655" },
-  { name: "Battle.net", color: "#3d8bff" },
+  { name: "Battle.net", color: "#3d8bff", href: "/connexion/battlenet" },
 ];
 
 function Tile({ g, seed }: { g: Game; seed: number }) {
@@ -128,22 +126,7 @@ export default async function Home() {
         ))}
       </section>
 
-      <nav aria-label={t("soonRow")} className="relative left-1/2 mt-5 flex w-[min(1180px,94vw)] -translate-x-1/2 flex-wrap items-center gap-2">
-        <span className="mr-2 text-sm font-semibold text-muted-foreground">{t("soonRow")}</span>
-        {SOON_GAMES.map((g) => (
-          <Link
-            key={g.id}
-            href={`/${g.id}`}
-            className="flex items-center gap-2 rounded-full border border-border px-3 py-1 text-sm text-muted-foreground transition-colors hover:border-info hover:text-foreground"
-          >
-            <i aria-hidden className="size-2.5 rounded-[2px]" style={{ background: g.glow }} />
-            {g.name}
-          </Link>
-        ))}
-        <span className="basis-full pt-1 text-xs text-muted-foreground">{t("soonHint")}</span>
-      </nav>
-
-      <div className="relative left-1/2 mt-7 flex w-[min(1180px,94vw)] -translate-x-1/2 flex-wrap items-center gap-3.5 rounded-2xl border border-info/25 bg-info-surface px-[22px] py-[18px]">
+      <div className="relative left-1/2 mt-5 flex w-[min(1180px,94vw)] -translate-x-1/2 flex-wrap items-center gap-3.5 rounded-2xl border border-info/25 bg-info-surface px-[22px] py-[18px]">
         <p className="mr-auto flex items-center gap-3 text-[17px] font-bold">
           <OneSticker className="size-9 shrink-0 -rotate-6" />
           {t("accounts")}
@@ -153,7 +136,6 @@ export default async function Home() {
             <>
               <i aria-hidden className="size-3 rounded-[3px]" style={{ background: a.color }} />
               {a.name}
-              {!a.href && <span className="text-xs font-medium text-muted-foreground">{t("soon")}</span>}
             </>
           );
           const cls = "flex items-center gap-2.5 rounded-[10px] border border-border px-3.5 py-2.5 text-sm font-semibold";

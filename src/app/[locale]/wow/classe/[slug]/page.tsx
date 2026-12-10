@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { CLASS_SPECS, CLASSES, buildHref, classFromSlug, classSlug } from "@/games/wow/classes";
+import { CLASS_SPECS, CLASSES, classFromSlug, classSlug, specHref } from "@/games/wow/classes";
 import { ClassIcon } from "@/games/wow/components/class-icon";
 
 export const generateStaticParams = () => CLASSES.map((c) => ({ slug: classSlug(c) }));
@@ -28,7 +28,7 @@ export default async function ClassPage({ params }: PageProps<"/[locale]/wow/cla
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {CLASS_SPECS[cls].map((spec) => (
           <li key={spec}>
-            <Link href={buildHref(cls, spec)} className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 hover:border-info/60">
+            <Link href={specHref(cls, spec)} className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 hover:border-info/60">
               <Suspense fallback={null}><ClassIcon cls={cls} spec={spec} size={44} /></Suspense>
               <span className="text-lg font-semibold">{spec}</span>
             </Link>

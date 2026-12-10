@@ -2,14 +2,14 @@ import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { seoMetadata } from "@/core/site/seo";
 import { Link } from "@/i18n/navigation";
-import type { Lang } from "@/i18n/format";
+import { gameDay, type Lang } from "@/i18n/format";
 import { SPECIES, speciesById, speciesLoose, speciesName, toId, type Species } from "@/games/pokemon/dex";
 import { X } from "lucide-react";
-import { CopyButton } from "@/games/pokemon/components/copy-button";
-import { SaveReferenceTeam } from "@/games/pokemon/components/save-reference-team";
 import { MonSprite } from "@/games/pokemon/components/marks";
 import { PokemonSources } from "@/games/pokemon/components/sources";
-import { getReplicaTeams } from "@/games/pokemon/replica/client";
+import { getRefTeams } from "@/games/pokemon/teams/client";
+import { archetypeOf } from "@/games/pokemon/arena/teams";
+import { setsOf } from "@/games/pokemon/arena/references";
 import { VICTORY_ROAD_REPLICA } from "@/games/pokemon/replica/victoryroad";
 
 export async function generateMetadata() {
@@ -53,28 +53,26 @@ function findSpecies(q: string, lang: Lang): Species | undefined {
 }
 
 async function List({ searchParams }: { searchParams: PageProps<"/[locale]/pokemon-champions/equipes">["searchParams"] }) {
-  const [t, lang, page, sp] = await Promise.all([getTranslations("Pokemon"), getLocale() as Promise<Lang>, getReplicaTeams(), searchParams]);
-  if (!page) return <p className="text-muted-foreground">{t("replicaDown")}</p>;
+  const [t, ta, tt, lang, teams, sp] = await Promise.all([getTranslations("Pokemon"), getTranslations("PokemonArena"), getTranslations("PokemonTeams"), getLocale() as Promise<Lang>, getRefTeams(), searchParams]);
+  if (!teams.length) return <p className="text-muted-foreground">{t("replicaDown")}</p>;
   // Pokémon to build around: ?pkm=garchomp,incineroar, plus the one typed in the box (?q=).
   const picked = [...new Set([
     ...(typeof sp.pkm === "string" ? sp.pkm.split(",") : []).map((id) => speciesById(id)).filter((x): x is Species => !!x).map((x) => x.id),
     ...(typeof sp.q === "string" ? [findSpecies(sp.q, lang)?.id ?? ""] : []),
   ].filter(Boolean))].slice(0, 4);
   const want = picked.map((id) => baseKey(speciesById(id)!));
-  const keysOf = (mons: string[]) => mons.map((n) => speciesLoose(n)).filter((x): x is Species => !!x).map(baseKey);
-  const sections = page.sections
-    .map((sec) => ({ ...sec, teams: sec.teams.filter((tm) => want.every((w) => keysOf(tm.mons).includes(w))) }))
-    .filter((sec) => sec.teams.length);
+  const keysOf = (mons: string[]) => mons.map((n) => speciesById(n)).filter((x): x is Species => !!x).map(baseKey);
+  const shown = teams.filter((tm) => want.every((w) => keysOf(tm.mons).includes(w)));
   // The Pokémon most seen in the teams shown, to narrow the list in one click.
   const counts = new Map<string, number>();
-  for (const sec of sections) for (const tm of sec.teams) for (const n of tm.mons) {
-    const s = speciesLoose(n);
+  for (const tm of shown) for (const id of tm.mons) {
+    const s = speciesById(id);
     if (s && !want.includes(baseKey(s))) counts.set(s.id, (counts.get(s.id) ?? 0) + 1);
   }
   const popular = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 14);
-  const total = sections.reduce((n, s) => n + s.teams.length, 0);
+  const total = shown.length;
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <section className="space-y-3 rounded-xl border border-border bg-card p-4">
         <form action={PATH} className="flex flex-wrap items-center gap-2">
           {picked.length > 0 && <input type="hidden" name="pkm" value={picked.join(",")} />}
@@ -114,46 +112,29 @@ async function List({ searchParams }: { searchParams: PageProps<"/[locale]/pokem
         )}
       </section>
       {total === 0 && <p className="text-muted-foreground">{t("noTeamWith")}</p>}
-      {sections.map((sec) => (
-        <section key={sec.title} className="space-y-3">
-          <h2 className="text-2xl font-bold tracking-tight">{sec.title}</h2>
-          <ul className="space-y-2">
-            {sec.teams.slice(0, 24).map((tm) => (
-              <li key={`${tm.code}-${tm.player}-${tm.event}`} className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-border bg-card px-4 py-3">
-                <span className="min-w-0 basis-56 flex-1">
-                  <span className="block truncate font-semibold">{tm.player}</span>
-                  <span className="block truncate text-xs text-muted-foreground">
-                    {tm.eventUrl ? <a className="underline underline-offset-2" href={tm.eventUrl}>{tm.event}</a> : tm.event} · {tm.result} · {tm.date}
-                  </span>
+      <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+        {shown.slice(0, 60).map((tm) => {
+          const arch = archetypeOf(setsOf(tm.mons, null));
+          return (
+            <li key={tm.id}>
+              <Link href={`${PATH}/${tm.id}`} className="block h-full space-y-2 rounded-xl border border-border bg-card p-4 transition-colors hover:border-brand/60">
+                <span className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                  <span className="rounded-full bg-muted px-2 py-0.5 font-semibold text-foreground">{ta(`arch.${arch}`)}</span>
+                  {tm.date && <time dateTime={tm.date}>{gameDay(tm.date, lang)}</time>}
                 </span>
-                <span className="flex items-center">
-                  {tm.mons.map((n, i) => {
-                    const sp = speciesLoose(n);
-                    return sp ? (
-                      <Link key={i} href={`/pokemon-champions/pokemon/${sp.id}`} title={speciesName(sp, lang)}>
-                        <MonSprite species={sp} size={40} />
-                      </Link>
-                    ) : (
-                      <span key={i} className="px-1 text-xs">{n}</span>
-                    );
-                  })}
+                <span className="grid grid-cols-3 justify-items-center gap-1 sm:grid-cols-6" aria-label={tm.mons.map((id) => speciesName(speciesById(id)!, lang)).join(", ")}>
+                  {tm.mons.map((id) => <MonSprite key={id} species={speciesById(id)!} size={52} />)}
                 </span>
-                <span className="flex items-center gap-2">
-                  <code className="rounded-md bg-muted px-2 py-1 font-mono text-sm tracking-wider">{tm.code}</code>
-                  <CopyButton text={tm.code} label={t("copyCode")} done={t("codeCopied")} />
-                  <SaveReferenceTeam name={`${tm.player} · ${tm.event}`} code={tm.code} species={tm.mons.map((n) => speciesLoose(n)?.id).filter((x): x is string => !!x)} />
-                  {tm.paste && (
-                    <a className="text-xs font-medium text-brand-text hover:underline" href={tm.paste}>{t("showdownPaste")}</a>
-                  )}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+                <span className="block truncate font-semibold">{tm.player}</span>
+                <span className="block truncate text-xs text-muted-foreground">{[tm.result, tm.event].filter(Boolean).join(" · ")}</span>
+                <span className="block text-xs font-semibold text-brand-text">{tt("sheet")} →</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
       <p className="text-xs text-muted-foreground">
-        {t("replicaCredit")}{" "}
-        <a className="underline underline-offset-2" href={VICTORY_ROAD_REPLICA}>Victory Road</a>
+        {t("replicaCredit")} <a className="underline underline-offset-2" href={VICTORY_ROAD_REPLICA}>Victory Road</a> · Limitless
       </p>
     </div>
   );

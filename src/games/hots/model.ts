@@ -1,8 +1,8 @@
 import heroesData from "./data/heroes.json";
 
 /** Heroes of the Storm heroes, read from heroes-talents (MIT), built by scripts/hots-data.mjs. Text is the game's English. */
-export type Ability = { name: string; text: string; key: string | null; cd: number | null; mana: number | null; kind: string };
-export type Talent = { name: string; text: string; key: string; cd: number | null };
+export type Ability = { name: string; text: string; key: string | null; cd: number | null; mana: number | null; kind: string; icon?: string | null };
+export type Talent = { name: string; text: string; key: string; cd: number | null; icon?: string | null };
 export type Hero = {
   slug: string;
   name: string;
@@ -41,6 +41,8 @@ export const SUB_TEXT: Record<Sub, string> = {
 export const isSub = (s: string | undefined): s is Sub => SUBS.includes(s as Sub);
 export const heroBySlug = (slug: string) => HEROES.find((h) => h.slug === slug);
 export const heroesOf = (sub?: Sub) => (sub ? HEROES.filter((h) => h.sub === sub) : HEROES);
+/** 48 px WebP of an ability or talent icon (built by scripts/hots-data.mjs). */
+export const iconUrl = (icon: string) => `/hots/icons/${icon.replace(/\.png$/, "")}.webp`;
 export const heroPortrait = (slug: string) => `/hots/heroes/${slug}.png`;
 
 /** Lower-case letters and digits only, so "Kel'Thuzad", "kelthuzad" and "kel thuzad" all match. */

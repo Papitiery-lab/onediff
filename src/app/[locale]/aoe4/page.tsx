@@ -110,7 +110,7 @@ async function LastGames() {
               <span className="block text-[13px] text-muted-foreground">{modeLabel(game.kind, lang)}</span>
               <span className="my-3.5 flex h-[34px] gap-1.5">
                 {d?.topUnits.map((u) => {
-                  const src = unitIcon(icons, u.key, me?.civilization);
+                  const src = unitIcon(icons, u.key, me?.civilization, u.pbgid);
                   return src ? (
                     <img key={u.key} src={src} alt={u.label} title={`${u.count} × ${u.label}`} width={34} height={34} className="size-[34px] rounded-md border border-border" />
                   ) : null;

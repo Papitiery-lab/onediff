@@ -36,13 +36,22 @@ const PATTERNS: Record<string, RegExp> = Object.fromEntries(
   Object.entries(WORDS).map(([id, words]) => [id, new RegExp(`(?<![\\p{L}\\p{N}])(?:${words.join("|")})(?![\\p{L}\\p{N}])`, "iu")]),
 );
 
-/** Does the video's title or description name this civilization? */
+const mentioned = (text: string | undefined) => (text ? Object.keys(PATTERNS).filter((id) => PATTERNS[id].test(text)) : []);
+
+/**
+ * Is this video about this civilization? Only when we are sure (Martin, 10/12): the title names it, and
+ * names at most two civilizations (a tier list or a "all civs" video is about none in particular).
+ * The description only counts for a title that names no civ at all, and when it names one or two.
+ */
 export function videoMentionsCiv(video: Pick<Video, "title" | "description">, civ: string): boolean {
-  const re = PATTERNS[civ];
-  if (!re) return false;
-  return re.test(video.title) || (video.description != null && re.test(video.description));
+  if (!PATTERNS[civ]) return false;
+  const inTitle = mentioned(video.title);
+  if (inTitle.length > 0) return inTitle.length <= 2 && inTitle.includes(civ);
+  const inDescription = mentioned(video.description);
+  return inDescription.length > 0 && inDescription.length <= 2 && inDescription.includes(civ);
 }
 
-const TIER_LIST = /(?<![\p{L}\p{N}])tier[\s-]?lists?(?![\p{L}\p{N}])/iu;
-/** Is this video a tier list (in its title or the start of its description)? */
-export const isTierListVideo = (video: Pick<Video, "title" | "description">): boolean => TIER_LIST.test(video.title) || (video.description != null && TIER_LIST.test(video.description));
+const TIER_LIST = /(?<![\p{L}\p{N}])(?:tier[\s-]?lists?|s[\s-]?tier|classement des civ(?:ilisation)?s|civ(?:ilization)?s? ranking|ranking (?:of )?(?:all )?civs)(?![\p{L}\p{N}])/iu;
+/** Is this video a tier list? The title says so, or its description does in its first lines. */
+export const isTierListVideo = (video: Pick<Video, "title" | "description">): boolean =>
+  TIER_LIST.test(video.title) || (video.description != null && TIER_LIST.test(video.description.slice(0, 160)));

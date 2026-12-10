@@ -1,36 +1,31 @@
 "use client";
 
-import { useRouter } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { Search } from "lucide-react";
-import { useTranslations } from "next-intl";
-import type { SearchHit } from "@/app/api/recherche/route";
+import { useLocale, useTranslations } from "next-intl";
+import type { Suggestion } from "@/app/api/suggestions/route";
 import { cn } from "@/lib/utils";
 import { GameTile } from "@/components/common/game-tile";
 
-const GAME_MARK: Record<
-  SearchHit["game"],
-  { short: string; name: string; color: string }
-> = {
-  aoe4: {
-    short: "IV",
-    name: "Age of Empires IV",
-    color: "bg-game-aoe4 text-[#120904]",
-  },
-  lol: {
-    short: "LoL",
-    name: "League of Legends",
-    color: "bg-game-lol text-white",
-  },
+const GAME_NAME: Record<string, string> = {
+  aoe4: "Age of Empires IV",
+  lol: "League of Legends",
+  sc2: "StarCraft II",
+  tft: "Teamfight Tactics",
+  hots: "Heroes of the Storm",
+  wow: "World of Warcraft",
+  "pokemon-champions": "Pokémon Champions",
 };
 
 /** One search for every game: type a name, pick the profile and its game. */
 export function HomeSearch() {
   const t = useTranslations("HomeSearch");
+  const locale = useLocale();
   const router = useRouter();
   const id = useId();
   const [q, setQ] = useState("");
-  const [hits, setHits] = useState<SearchHit[]>([]);
+  const [hits, setHits] = useState<Suggestion[]>([]);
   const [loadedFor, setLoadedFor] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -61,15 +56,15 @@ export function HomeSearch() {
 
   useEffect(() => {
     const query = q.trim();
-    if (query.length < 3) return;
+    if (query.length < 2) return;
     const ctrl = new AbortController();
     const t = setTimeout(async () => {
       try {
         const res = await fetch(
-          `/api/recherche?q=${encodeURIComponent(query)}`,
+          `/api/suggestions?source=tout&lang=${locale}&q=${encodeURIComponent(query)}`,
           { signal: ctrl.signal },
         );
-        const json = (await res.json()) as { hits: SearchHit[] };
+        const json = (await res.json()) as { hits: Suggestion[] };
         setHits(json.hits);
         setLoadedFor(query);
         setActive(-1);
@@ -82,7 +77,7 @@ export function HomeSearch() {
       clearTimeout(t);
       ctrl.abort();
     };
-  }, [q]);
+  }, [q, locale]);
 
   useEffect(() => {
     const close = (e: PointerEvent) => {
@@ -92,7 +87,7 @@ export function HomeSearch() {
     return () => document.removeEventListener("pointerdown", close);
   }, []);
 
-  const shown = q.trim().length >= 3 && open;
+  const shown = q.trim().length >= 2 && open;
   return (
     <form
       ref={box}
@@ -168,7 +163,7 @@ export function HomeSearch() {
             </li>
           ) : (
             hits.map((h, i) => {
-              const g = GAME_MARK[h.game];
+              const game = h.game ?? "aoe4";
               return (
                 <li
                   key={h.href}
@@ -176,7 +171,7 @@ export function HomeSearch() {
                   role="option"
                   aria-selected={i === active}
                 >
-                  <a
+                  <Link
                     href={h.href}
                     onMouseEnter={() => setActive(i)}
                     className={cn(
@@ -185,11 +180,11 @@ export function HomeSearch() {
                         "bg-info/15 shadow-[inset_3px_0_0_var(--info)]",
                     )}
                   >
-                    <span title={g.name} className="shrink-0">
-                      <GameTile game={h.game} className="size-9 rounded-[9px]" />
+                    <span title={GAME_NAME[game]} className="shrink-0">
+                      <GameTile game={game} className="size-9 rounded-[9px]" />
                     </span>
                     <span className="min-w-0 flex-1 truncate">
-                      {h.name}
+                      {h.label}
                       {h.detail && (
                         <small className="ml-1.5 text-[13px] text-muted-foreground">
                           {h.detail}
@@ -197,9 +192,10 @@ export function HomeSearch() {
                       )}
                     </span>
                     <span className="hidden text-[13px] text-info-text sm:inline">
-                      {g.name}
+                      {h.group ? `${h.group} · ` : ""}
+                      {GAME_NAME[game]}
                     </span>
-                  </a>
+                  </Link>
                 </li>
               );
             })

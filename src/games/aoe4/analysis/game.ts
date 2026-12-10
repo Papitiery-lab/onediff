@@ -9,7 +9,7 @@ import { isVillagerKey } from "./unit-kinds";
  * Built on the same measured facts as the single-player analysis.
  */
 
-export type UnitLine = { key: string; label: string; produced: number; lost: number };
+export type UnitLine = { key: string; label: string; produced: number; lost: number; /** The game id of one of its variations, for the picture when the name is not in the dictionary yet. */ pbgid?: number };
 /** A build step; icon is the summary's icon path, for looking up the picture. */
 /** named: false when no dictionary knew the item and label is only its humanized icon name. */
 export type Step = { at: number; type: string; label: string; key?: string; icon?: string; pbgid?: number; named?: boolean };
@@ -70,6 +70,7 @@ export function unitLines(player: SummaryPlayer): UnitLine[] {
       label: label(key, analysisLang(), { civ: player.civilization, type: "Unit", icon: b.icon }),
       produced: 0,
       lost: 0,
+      pbgid: b.pbgid,
     };
     // Starting units (t=0) are not production.
     line.produced += b.finished.filter((t) => t > 0).length;

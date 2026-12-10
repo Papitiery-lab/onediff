@@ -8,7 +8,7 @@ import { toast } from "@/components/common/toaster";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { pct, shortDate, type Lang } from "@/i18n/format";
-import { speciesById, SPECIES, speciesName } from "../dex";
+import { moveName, speciesById, SPECIES, speciesName } from "../dex";
 import { MonSprite } from "./marks";
 import { reviewPoints, type Review } from "../arena/review";
 import { MODE_PICKS, newId, useBattles, useTeams, type Battle, type Mode } from "./my-data";
@@ -318,6 +318,7 @@ export function PlayerLog({ refTeams = [] }: { refTeams?: { name: string; specie
 /** What went well and what to work on in a training battle, read from its log. */
 function BattleReview({ review }: { review: Review }) {
   const t = useTranslations("PokemonPlayer");
+  const lang = useLocale() as Lang;
   const { good, work } = reviewPoints(review);
   const say = (k: string, v?: Record<string, number>) => t(`review.${k}` as "review.kos", v as { n: number; of: number });
   return (
@@ -330,6 +331,19 @@ function BattleReview({ review }: { review: Review }) {
         <p className="text-xs font-semibold text-warning uppercase">{t("review.workTitle")}</p>
         <ul className="list-disc space-y-0.5 pl-4">{work.map((p) => <li key={p.key}>{say(p.key, p.values)}</li>)}</ul>
       </div>
+      {review.tips && review.tips.length > 0 && (
+        <div className="space-y-1 rounded-md border border-info/40 bg-info/10 px-3 py-2 sm:col-span-2">
+          <p className="text-xs font-semibold text-info uppercase">{t("review.tipsTitle")}</p>
+          <ul className="list-disc space-y-1 pl-4">
+            {review.tips.map((tip, i) => {
+              const sp = (id?: string) => { const x = id ? speciesById(id) : undefined; return x ? speciesName(x, lang) : (id ?? ""); };
+              const values = { turn: tip.turn, mon: sp(tip.mon), foe: sp(tip.foe), move: tip.move ? moveName(tip.move, lang) : "", better: tip.better ? moveName(tip.better, lang) : "" };
+              const key = `review.tip.${tip.kind}${(tip.kind === "immune" || tip.kind === "resisted" || tip.kind === "anticipate") && tip.better ? "Better" : ""}`;
+              return <li key={i}>{(t as unknown as (k: string, v: Record<string, string | number>) => string)(key, values)}</li>;
+            })}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

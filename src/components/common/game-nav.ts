@@ -11,7 +11,7 @@ export function localizeNav(nav: GameNav, t: (key: NavKey) => string): GameNav {
     tabs: nav.tabs.map((tab) => ({
       ...tab,
       label: tr(tab.label),
-      links: tab.links?.map((l) => ({ ...l, label: tr(l.label), desc: l.desc && tr(l.desc) })),
+      links: tab.links?.map((l) => ({ ...l, label: tr(l.label), desc: l.desc && tr(l.desc), group: l.group && tr(l.group) })),
     })),
   };
 }

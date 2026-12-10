@@ -68,3 +68,30 @@ export async function getTournament(id: string): Promise<TournamentPage | null> 
     return null;
   }
 }
+
+/** A pairing of a round, as the public API lists it. `winner` names the winner's id; anything else is a draw or no result yet. */
+export type Pairing = { phase: number; round: number; table: number; player1: string; player2: string; winner: string | null };
+
+const idOf = (x: unknown): string => (typeof x === "string" || typeof x === "number" ? String(x) : x && typeof x === "object" ? String((x as { id?: unknown; player?: unknown }).id ?? (x as { player?: unknown }).player ?? "") : "");
+
+/** The pairings of a tournament (only the rounds already paired). Null when Limitless is down; [] when it has none. */
+export async function getPairings(id: string): Promise<Pairing[] | null> {
+  "use cache: remote";
+  if (!/^[a-f0-9]{24}$/.test(id)) return null;
+  try {
+    const raw = await api<Record<string, unknown>[]>(`/tournaments/${id}/pairings`);
+    cacheLife("minutes");
+    return raw
+      .map((r) => {
+        const p1 = idOf(r.player1);
+        const p2 = idOf(r.player2);
+        const w = idOf(r.winner);
+        return { phase: Number(r.phase) || 1, round: Number(r.round) || 0, table: Number(r.table) || 0, player1: p1, player2: p2, winner: w && (w === p1 || w === p2) ? w : null };
+      })
+      .filter((x) => x.player1 && x.player2);
+  } catch (e) {
+    console.error(e);
+    cacheLife("minutes");
+    return null;
+  }
+}
