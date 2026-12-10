@@ -87,3 +87,29 @@ export function proMeta(tournaments: TournamentPage[], drafts: Draft[], maps?: (
   const out: ProCivRow[] = scored.map((r, i) => ({ ...r, tier: TIER_CUTS.find(([, cut]) => (i + 1) / n <= cut + 1e-9)![0] }));
   return { rows: out, games, drafts: drafts.length };
 }
+
+export type PlayerCivRow = { civ: string; games: number; wins: number };
+
+/** What one pro played in these tournaments: per civilization, games and wins (names compared without case or spaces). */
+export function playerCivStats(tournaments: TournamentPage[], name: string): PlayerCivRow[] {
+  const key = mapKey(name);
+  const rows = new Map<string, PlayerCivRow>();
+  for (const t of tournaments)
+    for (const s of t.stages)
+      for (const g of s.groups)
+        for (const m of g.matches)
+          for (const game of m.games) {
+            if (!game.winner) continue;
+            for (const side of [0, 1] as const) {
+              if (mapKey(m.opponents[side]) !== key) continue;
+              const code = game.civs[side];
+              const civ = code ? LP_CIVS[code] : undefined;
+              if (!civ) continue;
+              const r = rows.get(civ) ?? { civ, games: 0, wins: 0 };
+              r.games++;
+              if (game.winner === side + 1) r.wins++;
+              rows.set(civ, r);
+            }
+          }
+  return [...rows.values()].sort((a, b) => b.games - a.games || b.wins - a.wins);
+}
