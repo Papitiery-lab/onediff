@@ -69,7 +69,7 @@ export const toId = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 const BY_ID = new Map(SPECIES.map((s) => [s.id, s]));
 export const speciesById = (id: string) => BY_ID.get(id);
 /** A species from its Showdown name ("Charizard-Mega-Y"), as used by the Smogon statistics and Limitless. */
-export const speciesByName = (name: string) => BY_ID.get(toId(name));
+export const speciesByName = (name: string) => BY_ID.get(toId(name)) ?? BY_ID.get(toId(name.replace(/-Eternal$/i, "")));
 
 const REGION: Record<string, string> = { alolan: "alola", galarian: "galar", hisuian: "hisui", paldean: "paldea" };
 /**

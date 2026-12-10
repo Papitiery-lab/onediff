@@ -13,7 +13,7 @@ import {
 import { emptyPoints, exportTeam, importTeam, MAX_PER_STAT, MAX_POINTS, spentPoints, type SetData } from "../showdown";
 import { CopyButton } from "./copy-button";
 import { suggestFor, type Partners } from "../partners";
-import { useLearnset } from "./hooks";
+import { fetchPreset, useLearnset } from "./hooks";
 import { newId, useTeams } from "./my-data";
 import { ItemIcon } from "./item-icon";
 import { MonSprite, TypeBadgeView } from "./marks";
@@ -88,11 +88,26 @@ export function TeamBuilder({ initialAdd, partners, popular }: { initialAdd?: st
     [learn, lang],
   );
 
+  /** Fills a Pokémon with its usual set (item, ability, nature, attacks, stat points) from the ladder statistics. Without `force`, only a blank one. */
+  const fillUsual = async (id: string, force = false) => {
+    const p = await fetchPreset(id, true);
+    if (!p) return;
+    setTeam((cur) =>
+      cur.map((s) => {
+        const blankSet = !s.item && !s.nature && !s.moves.length && spentPoints(s.points) === 0;
+        if (s.species !== id || !(force || blankSet)) return s;
+        // Item Clause: an item another member already holds is left empty.
+        const taken = cur.some((o) => o !== s && o.item === p.item);
+        return { ...s, item: taken ? "" : p.item, ability: p.ability, nature: p.nature, moves: p.moves.filter((m) => MOVES[m]).slice(0, 4), points: p.points };
+      }),
+    );
+  };
   const add = (id: string) => {
     if (team.length >= 6) return toast(t("full"));
     if (team.some((s) => s.species === id)) return toast(t("duplicate"));
     setTeam([...team, blank(id)]);
     setSel(team.length);
+    void fillUsual(id);
   };
   /** Puts a Pokémon in a slot: an empty one adds it, a filled one replaces it. */
   const place = (slot: number, id: string) => {
@@ -101,6 +116,7 @@ export function TeamBuilder({ initialAdd, partners, popular }: { initialAdd?: st
     if (team.some((s, i) => s.species === id && i !== slot)) return toast(t("duplicate"));
     setTeam(team.map((s, i) => (i === slot ? blank(id) : s)));
     setSel(slot);
+    void fillUsual(id);
   };
   /** Swaps two filled slots (drag one onto the other). */
   const swap = (a: number, b: number) => {
@@ -242,6 +258,7 @@ export function TeamBuilder({ initialAdd, partners, popular }: { initialAdd?: st
             {sp.types.map((x) => (
               <TypeBadgeView key={x} type={x} lang={lang} />
             ))}
+            <button type="button" onClick={() => { void fillUsual(cur.species, true); toast(t("usualApplied")); }} className="ml-auto rounded-lg border border-border px-3 py-1.5 text-sm font-medium hover:border-brand/60 hover:bg-muted">{t("usualSet")}</button>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             <label className="space-y-1.5 text-sm">

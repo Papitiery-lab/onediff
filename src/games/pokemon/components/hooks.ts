@@ -33,14 +33,15 @@ export function useLearnset(species: string | undefined) {
 
 const presetCache = new Map<string, Preset>();
 /** The usual set of a Pokémon (ranked ladder statistics): item, ability, nature, points and attacks. Null when it can't be fetched. */
-export async function fetchPreset(id: string): Promise<Preset | null> {
-  const hit = presetCache.get(id);
+export async function fetchPreset(id: string, full = false): Promise<Preset | null> {
+  const cacheKey = full ? `${id}:full` : id;
+  const hit = presetCache.get(cacheKey);
   if (hit) return hit;
   try {
-    const r = await fetch(`/api/pokemon/preset/${id}`);
+    const r = await fetch(`/api/pokemon/preset/${id}${full ? "?full=1" : ""}`);
     if (!r.ok) return null;
     const { preset } = (await r.json()) as { preset: Preset | null };
-    if (preset) presetCache.set(id, preset);
+    if (preset) presetCache.set(cacheKey, preset);
     return preset;
   } catch {
     return null;
