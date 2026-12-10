@@ -15,7 +15,7 @@ describe("invite gate", () => {
     expect(isOpenPath("/compte-faux")).toBe(false);
   });
   it("answers in the visitor's language", () => {
-    expect(closedPage("/en/aoe4")).toContain("invitation only");
-    expect(closedPage("/aoe4")).toContain("accès sur invitation");
+    expect(closedPage("/en/aoe4")).toContain("closed to the public");
+    expect(closedPage("/aoe4")).toContain("créer un compte");
   });
 });
