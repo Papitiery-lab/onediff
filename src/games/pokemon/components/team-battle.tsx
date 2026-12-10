@@ -560,8 +560,9 @@ function Setup(p: {
   return (
     <section className="space-y-6 rounded-xl border border-border bg-card p-5">
       <div className="flex flex-wrap items-center gap-3">
+        {/* 10/12: VGC doubles only (Martin). The solo engine stays for old saved battles. */}
         <div role="group" aria-label={t("mode")} className="flex rounded-lg border border-border p-0.5">
-          {(["double", "solo"] as const).map((m) => (
+          {(["double"] as const).map((m) => (
             <button key={m} type="button" aria-pressed={p.mode === m} onClick={() => p.setMode(m)} className={cn("rounded-md px-4 py-1.5 text-sm font-semibold transition-colors", p.mode === m ? "bg-brand text-on-brand" : "text-muted-foreground hover:text-foreground")}>
               {t(m)}
             </button>

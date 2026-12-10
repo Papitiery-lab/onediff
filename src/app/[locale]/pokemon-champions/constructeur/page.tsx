@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { seoMetadata } from "@/core/site/seo";
-import { speciesById } from "@/games/pokemon/dex";
+import { speciesById, speciesByName } from "@/games/pokemon/dex";
 import { PokemonSources } from "@/games/pokemon/components/sources";
 import { TeamBuilder } from "@/games/pokemon/components/team-builder";
 import { buildPartners } from "@/games/pokemon/partners";
@@ -40,5 +40,9 @@ async function Body({ searchParams }: { searchParams: PageProps<"/[locale]/pokem
   const add = typeof sp.add === "string" && speciesById(sp.add) ? sp.add : undefined;
   // Who goes well with whom: the ladder's teammates, else the reference teams.
   const partners = buildPartners(meta, (replica?.sections ?? []).flatMap((s) => s.teams.map((t) => t.mons)));
-  return <TeamBuilder initialAdd={add} partners={partners} />;
+  // The most played Pokémon of the month, else the ones most seen in the reference teams.
+  const popular = meta?.mons.length
+    ? { month: meta.month, list: meta.mons.flatMap((m) => { const id = speciesByName(m.name)?.id; return id ? [{ id, usage: m.usage }] : []; }).slice(0, 36) }
+    : undefined;
+  return <TeamBuilder initialAdd={add} partners={partners} popular={popular} />;
 }
