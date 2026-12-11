@@ -19,6 +19,24 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-11",
+    title: b("StarCraft II : ton profil, tes favoris, les pros", "StarCraft II: your profile, your favorites, the pros"),
+    summary: b(
+      "Connecté via Battle.net, « Mon profil » ouvre directement ton personnage StarCraft II. Les favoris s'ajoutent instantanément et apparaissent en tête de la recherche.",
+      "Signed in with Battle.net, \"My profile\" opens your StarCraft II character straight away. Favorites are added instantly and show first in the search.",
+    ),
+    groups: [
+      {
+        title: b("StarCraft II", "StarCraft II"),
+        items: [
+          b("Tes personnages sont retrouvés grâce à ton BattleTag.", "Your characters are found through your BattleTag."),
+          b("Étoile de favori instantanée, favoris proposés dans la recherche.", "Instant favorite star, favorites offered in the search."),
+          b("Le classement peut se limiter aux joueurs pros.", "The ladder can be limited to pro players."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-10",
     title: b("Un contact et la possibilité de nous soutenir", "A contact address and a way to support us"),
     summary: b(
