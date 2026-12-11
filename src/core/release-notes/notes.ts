@@ -21,43 +21,11 @@ export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-11",
     title: b("Dawn of War IV arrive en bêta", "Dawn of War IV arrives in beta"),
-        ],
-      },
-      {
-    title: b("StarCraft II : ton profil, tes favoris, les pros", "StarCraft II: your profile, your favorites, the pros"),
-    summary: b(
-      "Connecté via Battle.net, « Mon profil » ouvre directement ton personnage StarCraft II. Les favoris s'ajoutent instantanément et apparaissent en tête de la recherche.",
-      "Signed in with Battle.net, \"My profile\" opens your StarCraft II character straight away. Favorites are added instantly and show first in the search.",
-    ),
-    groups: [
-      {
-        title: b("StarCraft II", "StarCraft II"),
-        items: [
-          b("Tes personnages sont retrouvés grâce à ton BattleTag.", "Your characters are found through your BattleTag."),
-          b("Étoile de favori instantanée, favoris proposés dans la recherche.", "Instant favorite star, favorites offered in the search."),
-          b("Le classement peut se limiter aux joueurs pros.", "The ladder can be limited to pro players."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-10",
-    title: b("Un contact et la possibilité de nous soutenir", "A contact address and a way to support us"),
     summary: b(
       "Choisis ta faction et progresse : les unités des Space Marines, des Orks, des Necrons et de l'Adeptus Mechanicus, les tier lists, les builds et les vidéos des créateurs.",
       "Pick your faction and improve: the units of the Space Marines, Orks, Necrons and Adeptus Mechanicus, tier lists, builds and creators' videos.",
     ),
     groups: [
-      {
-        title: b("League of Legends", "League of Legends"),
-        items: [
-          b("Le MVP est maintenant celui qui a le plus pesé sur la partie (combats, objectifs, soutien), pas forcément la meilleure note : un support peut le devenir.", "The MVP is now the player who weighed most on the game (fights, objectives, support), not always the best score: a support can win it."),
-          b("Deux nouveaux titres : le chasseur d'objectifs et le chef d'orchestre.", "Two new titles: the objective hunter and the conductor."),
-          b("Ton rang solo affiche une estimation de ta place parmi les joueurs classés (≈ Top 11,5 %).", "Your solo rank shows an estimate of your place among ranked players (≈ Top 11.5%)."),
-          b("Ton historique de rang se remplit chaque nuit pour les comptes suivis, même sans visite.", "Your rank history now fills every night for followed accounts, even without a visit."),
-          b("Les parties déjà vues sont gardées : les profils se chargent plus vite et le site ménage la limite de Riot.", "Games you already saw are kept: profiles load faster and the site respects Riot's limit."),
-        ],
-      },
       {
         title: b("Dawn of War IV", "Dawn of War IV"),
         items: [
@@ -67,15 +35,8 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
-        title: b("League of Legends · conseils", "League of Legends · advice"),
-        items: [
-          b("Sur l'analyse d'une partie, des conseils de coachs choisis selon ta partie : points de rupture, règle du .5 sur les objets, garder ses options. Ils citent leur source et n'entrent pas dans ta note.", "On a game analysis, coaches' advice picked for your game: breakpoints, the .5 item rule, keeping your options open. They cite their source and do not enter your score."),
-        ],
-      },
-      {
         title: b("WoW", "WoW"),
         items: [
-          b("Les pages Méta JcJ et Builds sont bien plus légères : les textes des talents ne se chargent qu'au toucher d'un talent, la page arrive plus vite, surtout sur téléphone.", "The PvP Meta and Builds pages are much lighter: talent texts only load when you tap a talent, so the page arrives faster, especially on phones."),
           b("Les pages WoW se chargent de façon plus fiable : quand beaucoup de pages sont ouvertes en même temps, les appels à Blizzard, Raider.io et Warcraft Logs sont étalés et repris en cas de refus, au lieu de laisser des objets ou des blocs vides.", "WoW pages load more reliably: when many pages are opened at once, calls to Blizzard, Raider.io and Warcraft Logs are spread out and retried when refused, instead of leaving items or blocks empty."),
         ],
       },
@@ -91,27 +52,6 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("1DIFF affiche un badge BETA à côté du logo, sur ordinateur, téléphone et appli.", "1DIFF shows a BETA badge next to the logo, on computer, phone and app."),
           b("Création de compte et connexion réparées sur la page de la bêta fermée.", "Account creation and sign-in fixed on the closed beta page."),
-        ],
-      },
-      {
-        title: b("Age of Empires IV : simulateur de combat", "Age of Empires IV: combat simulator"),
-        items: [
-          b("Le simulateur est refait : plusieurs types d'unités par armée, âge, forge et posture (attaque, harcèlement, charge) pour chacune.", "The simulator is rebuilt: several unit types per army, with age, blacksmith and stance (attack, kite, charge) for each."),
-          b("Tu choisis la distance de départ, puis tu regardes le combat sur un champ de bataille : tirs, pertes en direct, vitesse 1×, 2× ou 4× et rejeu.", "You pick the starting distance, then watch the fight on a battlefield: shots, live losses, 1×, 2× or 4× speed and replay."),
-        ],
-      },
-      {
-        title: b("Age of Empires IV : en jeu", "Age of Empires IV: in game"),
-        items: [
-          b("Les pages de build ont un minuteur : lance le chrono avec la partie, chaque étape s'affiche (et se lit à voix haute) au bon moment, avec vitesse de jeu 1×, 1,5× ou 2×.", "Build pages have a timer: start the clock with the game and each step shows (and is read aloud) at the right moment, at 1×, 1.5× or 2× game speed."),
-          b("Une petite fenêtre flottante reste au-dessus du jeu (Chrome ou Edge, AoE IV en plein écran fenêtré) : pour le build, avec le chrono, et pour la partie en cours, avec ton plan par âge et tes adversaires.", "A small floating window stays above the game (Chrome or Edge, AoE IV in borderless windowed mode): for a build, with the clock, and for the live game, with your plan by age and your opponents."),
-        ],
-      },
-      {
-        title: b("Age of Empires IV : statistiques", "Age of Empires IV: statistics"),
-        items: [
-          b("Nouveau bilan de tes dernières parties : ta note 1DIFF moyenne, sa tendance, tes axes du plus à travailler au plus solide, et un défi pour ta prochaine partie.", "New recap of your latest games: your average 1DIFF rating, its trend, your axes from the one to work on to the strongest, and a challenge for your next game."),
-          b("Tes rivaux : les adversaires croisés plusieurs fois, avec ton bilan contre eux et un lien pour te comparer.", "Your rivals: opponents you have faced more than once, with your record against them and a link to compare yourselves."),
         ],
       },
       {
@@ -176,9 +116,66 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("StarCraft II", "StarCraft II"),
+        items: [
+          b("Tes personnages sont retrouvés grâce à ton BattleTag.", "Your characters are found through your BattleTag."),
+          b("Étoile de favori instantanée, favoris proposés dans la recherche.", "Instant favorite star, favorites offered in the search."),
+          b("Le classement peut se limiter aux joueurs pros.", "The ladder can be limited to pro players."),
+        ],
+      },
+      {
+        title: b("League of Legends", "League of Legends"),
+        items: [
+          b("Le MVP est maintenant celui qui a le plus pesé sur la partie (combats, objectifs, soutien), pas forcément la meilleure note : un support peut le devenir.", "The MVP is now the player who weighed most on the game (fights, objectives, support), not always the best score: a support can win it."),
+          b("Deux nouveaux titres : le chasseur d'objectifs et le chef d'orchestre.", "Two new titles: the objective hunter and the conductor."),
+          b("Ton rang solo affiche une estimation de ta place parmi les joueurs classés (≈ Top 11,5 %).", "Your solo rank shows an estimate of your place among ranked players (≈ Top 11.5%)."),
+          b("Ton historique de rang se remplit chaque nuit pour les comptes suivis, même sans visite.", "Your rank history now fills every night for followed accounts, even without a visit."),
+          b("Les parties déjà vues sont gardées : les profils se chargent plus vite et le site ménage la limite de Riot.", "Games you already saw are kept: profiles load faster and the site respects Riot's limit."),
+        ],
+      },
+      {
         title: b("League of Legends · en direct", "League of Legends · live"),
         items: [
           b("Partie en direct : depuis un profil, vois la partie d'un joueur en cours avec les 10 champions, les équipes, les bans et le rang de chacun.", "Live game: from a profile, see a player's game in progress with the 10 champions, the teams, the bans and everyone's rank."),
+        ],
+      },
+      {
+        title: b("Age of Empires IV : simulateur de combat", "Age of Empires IV: combat simulator"),
+        items: [
+          b("Le simulateur est refait : plusieurs types d'unités par armée, âge, forge et posture (attaque, harcèlement, charge) pour chacune.", "The simulator is rebuilt: several unit types per army, with age, blacksmith and stance (attack, kite, charge) for each."),
+          b("Tu choisis la distance de départ, puis tu regardes le combat sur un champ de bataille : tirs, pertes en direct, vitesse 1×, 2× ou 4× et rejeu.", "You pick the starting distance, then watch the fight on a battlefield: shots, live losses, 1×, 2× or 4× speed and replay."),
+        ],
+      },
+      {
+        title: b("Age of Empires IV : en jeu", "Age of Empires IV: in game"),
+        items: [
+          b("Les pages de build ont un minuteur : lance le chrono avec la partie, chaque étape s'affiche (et se lit à voix haute) au bon moment, avec vitesse de jeu 1×, 1,5× ou 2×.", "Build pages have a timer: start the clock with the game and each step shows (and is read aloud) at the right moment, at 1×, 1.5× or 2× game speed."),
+          b("Une petite fenêtre flottante reste au-dessus du jeu (Chrome ou Edge, AoE IV en plein écran fenêtré) : pour le build, avec le chrono, et pour la partie en cours, avec ton plan par âge et tes adversaires.", "A small floating window stays above the game (Chrome or Edge, AoE IV in borderless windowed mode): for a build, with the clock, and for the live game, with your plan by age and your opponents."),
+        ],
+      },
+      {
+        title: b("Age of Empires IV : statistiques", "Age of Empires IV: statistics"),
+        items: [
+          b("Nouveau bilan de tes dernières parties : ta note 1DIFF moyenne, sa tendance, tes axes du plus à travailler au plus solide, et un défi pour ta prochaine partie.", "New recap of your latest games: your average 1DIFF rating, its trend, your axes from the one to work on to the strongest, and a challenge for your next game."),
+          b("Tes rivaux : les adversaires croisés plusieurs fois, avec ton bilan contre eux et un lien pour te comparer.", "Your rivals: opponents you have faced more than once, with your record against them and a link to compare yourselves."),
+        ],
+      },
+      {
+        title: b("League of Legends · conseils", "League of Legends · advice"),
+        items: [
+          b("Sur l'analyse d'une partie, des conseils de coachs choisis selon ta partie : points de rupture, règle du .5 sur les objets, garder ses options. Ils citent leur source et n'entrent pas dans ta note.", "On a game analysis, coaches' advice picked for your game: breakpoints, the .5 item rule, keeping your options open. They cite their source and do not enter your score."),
+        ],
+      },
+      {
+        title: b("TFT", "TFT"),
+        items: [
+          b("TFT n'affiche plus « patch 16.23 », le numéro de League of Legends, qui ne correspond pas au patch de TFT : seul le set (19) est indiqué.", "TFT no longer shows “patch 16.23”, the League of Legends number, which is not TFT's patch: only the set (19) is shown."),
+        ],
+      },
+      {
+        title: b("WoW", "WoW"),
+        items: [
+          b("Les pages Méta JcJ et Builds sont bien plus légères : les textes des talents ne se chargent qu'au toucher d'un talent, la page arrive plus vite, surtout sur téléphone.", "The PvP Meta and Builds pages are much lighter: talent texts only load when you tap a talent, so the page arrives faster, especially on phones."),
         ],
       },
     ],
@@ -617,7 +614,6 @@ export const NOTES: ReleaseNote[] = [
           b("Simulateur de combat : deux équipes face à face, barres de vie animées et déroulé du combat (estimation sans bonus de traits ni d'objets).", "Combat simulator: two teams head to head, animated health bars and a fight log (an estimate, without trait or item bonuses)."),
           b("Le simulateur de combat passe sur un vrai plateau hexagonal : place tes champions et ceux d'en face, donne-leur des étoiles et jusqu'à 3 objets, et regarde-les avancer, attaquer et lancer leurs sorts. Pause et reprise à tout moment.", "The combat simulator moves to a real hexagonal board: place your champions and the enemy's, give them stars and up to 3 items, and watch them move, attack and cast. Pause and resume at any time."),
           b("Le simulateur joue maintenant les bonus de traits (18 traits dont Arcanist, Bodyguard, Slayer, Juggernaut, Renegade, Pentakill), les sorts lus dans leur description (dégâts, zones, boucliers, soins, étourdissements, bonus temporaires), les critiques, les boucliers qui encaissent, le bilan de chaque champion et les traits qu'il ne sait pas encore jouer, signalés comme tels.", "The simulator now plays trait bonuses (18 traits including Arcanist, Bodyguard, Slayer, Juggernaut, Renegade, Pentakill), spells read from their description (damage, areas, shields, heals, stuns, temporary buffs), critical strikes, shields that absorb, a per-champion summary, and flags the traits it cannot play yet."),
-          b("TFT n'affiche plus « patch 16.23 », le numéro de League of Legends, qui ne correspond pas au patch de TFT : seul le set (19) est indiqué.", "TFT no longer shows “patch 16.23”, the League of Legends number, which is not TFT's patch: only the set (19) is shown."),
           b("TFT sur téléphone : le simulateur tient dans l'écran (plateau figé en haut pendant le combat, éditeur du champion juste sous le plateau, choix des champions dessous), les filtres par trait défilent sur une ligne et le texte d'aide est à jour.", "TFT on phones: the simulator fits the screen (board pinned at the top during the fight, champion editor right under the board, champion picker below), trait filters scroll on one line and the help text is up to date."),
           b("Simulateur plus simple : un toucher sur un champion le place tout seul dans le camp choisi (mêlée devant, distance derrière), et le choix du champion se filtre aussi par trait, avec les logos.", "Simpler simulator: one tap on a champion places it by itself on the chosen side (melee in front, ranged behind), and the champion picker can also be filtered by trait, with logos."),
           b("Enregistre tes équipes avec le nom de ton choix, retrouve-les dans le constructeur et le simulateur, et pars d'idées de compos calculées à partir des traits du set.", "Save your teams under a name of your choice, find them again in the builder and the simulator, and start from team ideas worked out from the set's traits."),
