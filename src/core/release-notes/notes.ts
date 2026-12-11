@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Vidéos", "Videos"),
+        items: [
+          b("Trois nouvelles chaînes suivies : SplashPlate (Pokémon Champions), Chuckfrancis (AoE IV, en français) et RTS Papercut (AoE IV et Dawn of War IV).", "Three more channels followed: SplashPlate (Pokémon Champions), Chuckfrancis (AoE IV, in French) and RTS Papercut (AoE IV and Dawn of War IV)."),
+        ],
+      },
+      {
         title: b("Compte", "Account"),
         items: [
           b("Une fois connecté, ton profil s'affiche tout de suite dans l'en-tête, sans avoir à recharger la page.", "Once signed in, your profile shows in the header right away, no page reload needed."),

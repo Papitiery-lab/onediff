@@ -48,6 +48,9 @@ export const CHANNELS: Channel[] = [
   { handle: "Anotand", name: "Anotand", lang: "fr", keep: "notOther" },
   { handle: "Wam01", name: "Wam01", lang: "fr", keep: "notOther" },
   { handle: "AgeofEmpiresFR", name: "Age of Empires France", lang: "fr", keep: "aoe4" },
+  // 11/12: handles given by Martin, checked against the channel name once looked up.
+  { handle: "Chuckfrancis-aoe", name: "Chuckfrancis", lang: "fr", keep: "notOther" },
+  { handle: "RTS_Papercut", name: "RTS Papercut", lang: "en", keep: "aoe4" },
 ];
 
 const AOE4 = /\b(aoe ?(4|iv)|age of empires (4|iv))\b/i;

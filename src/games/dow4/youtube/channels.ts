@@ -28,6 +28,7 @@ export const DOW4_CHANNELS: CreatorChannel[] = [
   { id: "UC1LCVjLNgDkT6lFeVW3ph9g", name: "singletrack", lang: "en", only: DOW },
   { id: "UCdOnAU7RhWpjiQmy-HNkCvg", name: "RektbyProtoss", lang: "en", only: DOW },
   { id: "UC2ABNWaztd7qNQ7Rh0BwMrg", name: "Frenzy Herald", lang: "en", only: DOW },
+  { handle: "RTS_Papercut", name: "RTS Papercut", expect: "papercut", lang: "en", only: DOW },
   // Spanish
   { id: "UCuFAQV53-7gowUauWCWQmNA", name: "VortiX DOW4", lang: "es" },
 ];
