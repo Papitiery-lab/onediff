@@ -27,6 +27,14 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Pokémon Champions", "Pokémon Champions"),
+        items: [
+          b("La page Méta et la tier list s'appuient aussi sur les équipes des derniers tournois Limitless, avec le taux de victoire de chaque Pokémon.", "The Meta page and the tier list also use the teams of the latest Limitless tournaments, with each Pokémon's win rate."),
+          b("Importer un combat : colle un replay ou un log Pokémon Showdown dans Mes résultats pour obtenir le même bilan et les mêmes conseils qu'après un combat sur 1DIFF, et vois les conseils qui reviennent dans tes derniers combats.", "Import a battle: paste a Pokémon Showdown replay or log in My results to get the same review and tips as after a battle on 1DIFF, and see the tips that keep coming back in your latest battles."),
+          b("Le constructeur vérifie ton équipe (espèces, objets, attaques, talents, points), compare la vitesse de chaque Pokémon aux plus joués et crée un lien à envoyer à un ami.", "The builder checks your team (species, items, attacks, abilities, points), compares each Pokémon's Speed with the most played ones and creates a link to send to a friend."),
+        ],
+      },
+      {
         title: b("Dawn of War IV", "Dawn of War IV"),
         items: [
           b("Une encyclopédie par faction : rôle, bâtiment, forces et faiblesses de chaque unité, avec la source de chaque avis.", "An encyclopedia per faction: role, building, strengths and weaknesses of each unit, with the source of each opinion."),

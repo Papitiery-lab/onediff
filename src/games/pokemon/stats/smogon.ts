@@ -14,8 +14,20 @@ export type MonMeta = {
   spreads: Share[];
   moves: Share[];
   teammates: Share[];
+  /** Win rate in percent of the tournament players who brought it (set when tournament data is known). */
+  win?: number;
 };
-export type Meta = { month: string; format: string; cutoff: number; battles: number; mons: MonMeta[] };
+export type Meta = {
+  month: string;
+  format: string;
+  cutoff: number;
+  battles: number;
+  mons: MonMeta[];
+  /** Where the numbers come from: the monthly ranked statistics or the team lists of recent tournaments. */
+  source?: "smogon" | "limitless";
+  /** Tournament sample (source "limitless"): teams read and tournaments they come from. */
+  sample?: { teams: number; tournaments: number };
+};
 
 const num = (s: string) => Number(s.replace("%", ""));
 

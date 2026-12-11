@@ -1,5 +1,7 @@
 import { cacheLife } from "next/cache";
+import { getTournament, getTournaments } from "../limitless/client";
 import { buildMeta, pickFormat, type Meta } from "./smogon";
+import { buildTournamentMeta } from "./tournament-meta";
 
 const BASE = "https://www.smogon.com/stats";
 const USER_AGENT = "1DIFF/0.1 (https://onediff.app)";
@@ -11,8 +13,38 @@ const text = async (url: string) => {
   return res.text();
 };
 
-/** The latest month that has the current Champions VGC regulation (the newest month may still be empty). */
+/** Recent tournaments that published team lists: a few requests, cached for hours (Limitless asks for calm). */
+const TOURNAMENTS = 14;
+
+/** The metagame read from the team lists of the latest Limitless tournaments (no Smogon needed). Null when none. */
+export async function getTournamentMeta(): Promise<Meta | null> {
+  "use cache: remote";
+  cacheLife("hours");
+  try {
+    const list = (await getTournaments(60)) ?? [];
+    const recent = list.filter((t) => t.players >= 16).sort((a, b) => b.date.localeCompare(a.date)).slice(0, TOURNAMENTS);
+    const pages = await Promise.all(recent.map((t) => getTournament(t.id).catch(() => null)));
+    return buildTournamentMeta(pages.flatMap((p) => (p?.hasTeams ? [{ tour: p, standings: p.standings }] : [])));
+  } catch (e) {
+    console.error(e);
+    return null;
+  }
+}
+
+/**
+ * The metagame: the monthly ranked statistics of Smogon when they are reachable (with tournament win rates added),
+ * else the tournament sample alone, so the site never loses its statistics when Smogon is down.
+ */
 export async function getMeta(): Promise<Meta | null> {
+  const [ladder, tour] = await Promise.all([getLadderMeta(), getTournamentMeta().catch(() => null)]);
+  if (!ladder) return tour;
+  if (!tour) return ladder;
+  const win = new Map(tour.mons.map((m) => [m.name, m.win]));
+  return { ...ladder, mons: ladder.mons.map((m) => ({ ...m, win: win.get(m.name) })) };
+}
+
+/** The latest month that has the current Champions VGC regulation (the newest month may still be empty). */
+async function getLadderMeta(): Promise<Meta | null> {
   "use cache: remote";
   try {
     const index = await text(`${BASE}/`);
@@ -24,7 +56,7 @@ export async function getMeta(): Promise<Meta | null> {
         text(`${BASE}/${month}/${format}-${CUTOFF}.txt`),
         text(`${BASE}/${month}/moveset/${format}-${CUTOFF}.txt`),
       ]);
-      const meta = buildMeta(month, format, CUTOFF, usage, moveset);
+      const meta = { ...buildMeta(month, format, CUTOFF, usage, moveset), source: "smogon" as const };
       if (meta.mons.length === 0) continue;
       cacheLife("days");
       return meta;

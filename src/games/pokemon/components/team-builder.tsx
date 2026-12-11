@@ -13,7 +13,8 @@ import {
 import { emptyPoints, exportTeam, importTeam, MAX_PER_STAT, MAX_POINTS, spentPoints, type SetData } from "../showdown";
 import { CopyButton } from "./copy-button";
 import { suggestFor, type Partners } from "../partners";
-import { fetchPreset, useLearnset } from "./hooks";
+import { fetchPreset, useLearnset, useLearnsets } from "./hooks";
+import { checkTeam, encodeTeam, speedBoard } from "../team-check";
 import { newId, useTeams } from "./my-data";
 import { ItemIcon } from "./item-icon";
 import { MonSprite, TypeBadgeView } from "./marks";
@@ -29,7 +30,7 @@ const blank = (species: string): SetData => {
 /** The Pokémon most played on the ladder, with their usage (percent of teams), and the month of the statistics. */
 export type Popular = { list: { id: string; usage: number }[]; month: string };
 
-export function TeamBuilder({ initialAdd, partners, popular }: { initialAdd?: string; partners?: Partners; popular?: Popular }) {
+export function TeamBuilder({ initialAdd, initialTeam, partners, popular }: { initialAdd?: string; initialTeam?: SetData[]; partners?: Partners; popular?: Popular }) {
   const t = useTranslations("PokemonBuilder");
   const lang = useLocale() as Lang;
   const [team, setTeam] = useState<SetData[]>([]);
@@ -50,7 +51,8 @@ export function TeamBuilder({ initialAdd, partners, popular }: { initialAdd?: st
     try {
       saved = JSON.parse(localStorage.getItem(KEY) ?? "null");
     } catch {}
-    let next = saved?.team?.filter((s) => speciesById(s.species)) ?? [];
+    // A shared link (?team=…) replaces the saved team: it is what the visitor came for.
+    let next = initialTeam?.length ? initialTeam.filter((s) => speciesById(s.species)).slice(0, 6) : (saved?.team?.filter((s) => speciesById(s.species)) ?? []);
     if (initialAdd && speciesById(initialAdd) && next.length < 6 && !next.some((s) => s.species === initialAdd)) next = [...next, blank(initialAdd)];
     /* eslint-disable react-hooks/set-state-in-effect */
     setTeam(next);
@@ -58,6 +60,8 @@ export function TeamBuilder({ initialAdd, partners, popular }: { initialAdd?: st
     setSel(initialAdd ? Math.max(0, next.findIndex((s) => s.species === initialAdd)) : 0);
     setReady(true);
     /* eslint-enable react-hooks/set-state-in-effect */
+    // `initialTeam` comes from the address and never changes while the page is open.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialAdd]);
   useEffect(() => {
     if (ready) localStorage.setItem(KEY, JSON.stringify({ team, code } satisfies Saved));
@@ -148,8 +152,12 @@ export function TeamBuilder({ initialAdd, partners, popular }: { initialAdd?: st
     [team],
   );
   const ideas = useMemo(() => (partners && team.length < 6 ? suggestFor(team.map((s) => s.species), partners) : []), [partners, team]);
-  const itemsDup = team.map((s) => s.item).filter((x, i, a) => x && a.indexOf(x) !== i);
   const text = exportTeam(team);
+  const learnsets = useLearnsets(team.map((s) => s.species));
+  const issues = useMemo(() => checkTeam(team, learnsets), [team, learnsets]);
+  const speed = useMemo(() => (cur && popular ? speedBoard(cur, popular.list.slice(0, 24)) : null), [cur, popular]);
+  const shareUrl = typeof window === "undefined" || team.length === 0 ? "" : `${window.location.origin}${window.location.pathname}?team=${encodeTeam(text)}`;
+  const monName = (id?: string) => { const x = id ? speciesById(id) : undefined; return x ? speciesName(x, lang) : (id ?? ""); };
 
   return (
     <div className="space-y-6">
@@ -331,7 +339,37 @@ export function TeamBuilder({ initialAdd, partners, popular }: { initialAdd?: st
             ))}
           </div>
           <p className="text-xs text-muted-foreground">{t("balanceHint")}</p>
-          {itemsDup.length > 0 && <p className="text-sm text-danger">{t("itemClause")}</p>}
+        </section>
+      )}
+
+      {team.length > 0 && (
+        <section className="space-y-3 rounded-xl border border-border bg-card p-5">
+          <h2 className="text-xl font-bold">{t("check")}</h2>
+          {issues.length === 0 ? (
+            <p className="text-sm text-success">{t("checkOk")}</p>
+          ) : (
+            <ul className="space-y-1 text-sm">
+              {issues.map((i, k) => (
+                <li key={k} className={i.severity === "error" ? "text-danger" : "text-warning"}>
+                  {i.severity === "error" ? "✕ " : "! "}
+                  {(t as unknown as (k: string, v: Record<string, string | number>) => string)(`issue.${i.kind}`, { mon: monName(i.mon), move: i.move ? moveName(i.move, lang) : "", n: i.n ?? 0 })}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+
+      {cur && sp && speed && (
+        <section className="space-y-3 rounded-xl border border-border bg-card p-5">
+          <h2 className="text-xl font-bold">{t("speedTitle", { mon: speciesName(sp, lang), speed: speed.speed })}</h2>
+          <p className="text-xs text-muted-foreground">{t("speedHint")}</p>
+          {([["faster", speed.faster], ["grey", speed.grey], ["slower", speed.slower]] as const).map(([k, list]) => (
+            <div key={k} className="space-y-1">
+              <p className={cn("text-xs font-semibold uppercase", k === "faster" ? "text-success" : k === "slower" ? "text-danger" : "text-warning")}>{t(`speed.${k}`, { n: list.length })}</p>
+              <div className="flex flex-wrap">{list.map((x) => <span key={x.id} title={speciesName(x, lang)}><MonSprite species={x} size={32} /></span>)}</div>
+            </div>
+          ))}
         </section>
       )}
 
@@ -339,7 +377,10 @@ export function TeamBuilder({ initialAdd, partners, popular }: { initialAdd?: st
         <div className="space-y-2 rounded-xl border border-border bg-card p-5">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-xl font-bold">{t("export")}</h2>
-            <CopyButton text={text} label={t("copyShowdown")} done={t("copied")} />
+            <span className="flex flex-wrap gap-1.5">
+              {shareUrl && <CopyButton text={shareUrl} label={t("copyLink")} done={t("linkCopied")} />}
+              <CopyButton text={text} label={t("copyShowdown")} done={t("copied")} />
+            </span>
           </div>
           <textarea readOnly value={text} rows={8} aria-label={t("export")} className="w-full rounded-lg border border-border bg-background p-2 font-mono text-xs" />
           <label className="block space-y-1 text-sm">
