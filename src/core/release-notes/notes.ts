@@ -37,6 +37,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("WoW", "WoW"),
         items: [
+          b("Builds des meilleurs joueurs : jusqu'à 3 enchantements par emplacement avec leur barre d'usage, 8 gemmes les plus portées, et la fiche personnage charge elle aussi les textes de talents au toucher.", "Top players' builds: up to 3 enchants per slot with usage bars, the 8 most worn gems, and the character sheet also loads talent texts on tap."),
           b("Les pages Méta JcJ et Builds sont bien plus légères : les textes des talents ne se chargent qu'au toucher d'un talent, la page arrive plus vite, surtout sur téléphone.", "The PvP Meta and Builds pages are much lighter: talent texts only load when you tap a talent, so the page arrives faster, especially on phones."),
           b("Les pages WoW se chargent de façon plus fiable : quand beaucoup de pages sont ouvertes en même temps, les appels à Blizzard, Raider.io et Warcraft Logs sont étalés et repris en cas de refus, au lieu de laisser des objets ou des blocs vides.", "WoW pages load more reliably: when many pages are opened at once, calls to Blizzard, Raider.io and Warcraft Logs are spread out and retried when refused, instead of leaving items or blocks empty."),
         ],
