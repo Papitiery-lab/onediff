@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("WoW", "WoW"),
+        items: [
+          b("Les pages WoW se chargent de façon plus fiable : quand beaucoup de pages sont ouvertes en même temps, les appels à Blizzard, Raider.io et Warcraft Logs sont étalés et repris en cas de refus, au lieu de laisser des objets ou des blocs vides.", "WoW pages load more reliably: when many pages are opened at once, calls to Blizzard, Raider.io and Warcraft Logs are spread out and retried when refused, instead of leaving items or blocks empty."),
+        ],
+      },
+      {
         title: b("Site", "Site"),
         items: [
           b("1DIFF affiche un badge BETA à côté du logo, sur ordinateur, téléphone et appli.", "1DIFF shows a BETA badge next to the logo, on computer, phone and app."),
