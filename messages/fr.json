@@ -4206,6 +4206,8 @@
     "wowPvpBuildsLink": "Voir les builds PvP par spé",
     "allClasses": "Toutes",
     "pvpNoPlayers": "Aucun joueur de cette sélection dans le haut du classement.",
+    "pvpShowAll": "Voir les {n} premiers",
+    "pvpShowLess": "Voir moins",
     "pvpFallback": "Pas assez de joueurs {spec} en {ladder} : voici leurs joueurs et leur build en Solo Shuffle.",
     "pvpCompareTop": "Comparer les talents des deux meilleurs",
     "esportFollowRankings": "Classements Mythique+",

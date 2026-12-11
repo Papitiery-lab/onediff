@@ -67,7 +67,7 @@ async function Shell({ searchParams }: { searchParams: Promise<Record<string, st
         )}
       </div>
       <Suspense fallback={<div className="h-72 animate-pulse rounded-xl bg-muted/60" />}>
-        <Results bracket={bracket} cls={cls} spec={spec} />
+        <Results bracket={bracket} cls={cls} spec={spec} all={one(sp.tout) === "1"} />
       </Suspense>
       <Link href={`/wow/pvp/tier-list?mode=${bracket}`} className="inline-flex min-h-11 items-center text-sm font-medium text-brand-text hover:underline">
         {t("pvpTierLink")}
@@ -76,7 +76,10 @@ async function Shell({ searchParams }: { searchParams: Promise<Record<string, st
   );
 }
 
-async function Results({ bracket, cls, spec }: { bracket: PvpBracketId; cls: string | null; spec: string | null }) {
+/** The ladder shows its first 20 players, the 50 on request: 50 rows of icons and links were a quarter of the page's weight. */
+const SHOWN = 20;
+
+async function Results({ bracket, cls, spec, all }: { bracket: PvpBracketId; cls: string | null; spec: string | null; all: boolean }) {
   const [t, lang, usage] = await Promise.all([getTranslations("Wow"), getLocale() as Promise<Lang>, getPvpSpecUsage(bracket)]);
   if (!usage) return <EmptyState>{t("pvpDown")}</EmptyState>;
   const present = (c: string, s: string) => usage.specs.find((x) => x.cls === c && x.spec === s);
@@ -114,6 +117,9 @@ async function Results({ bracket, cls, spec }: { bracket: PvpBracketId; cls: str
     }
   }
   rows = rows.sort((a, c) => a.rank - c.rank).slice(0, 50);
+  const total = rows.length;
+  if (!all) rows = rows.slice(0, SHOWN);
+  const more = new URLSearchParams({ mode: bracket, ...(cls ? { classe: cls } : {}), ...(spec ? { spec } : {}), ...(all ? {} : { tout: "1" }) });
 
   return (
     <div className="space-y-6">
@@ -135,6 +141,11 @@ async function Results({ bracket, cls, spec }: { bracket: PvpBracketId; cls: str
             </li>
           ))}
         </ol>
+      )}
+      {total > SHOWN && (
+        <Link href={`/wow/pvp?${more}`} scroll={false} className="inline-flex min-h-11 items-center text-sm font-medium text-brand-text hover:underline">
+          {all ? t("pvpShowLess") : t("pvpShowAll", { n: total })}
+        </Link>
       )}
       <section className="space-y-4">
         <div className="flex items-center gap-3">

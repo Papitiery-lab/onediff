@@ -69,6 +69,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("WoW", "WoW"),
         items: [
+          b("Méta JcJ : le classement affiche les 20 premiers joueurs avec un lien pour voir les 50, et la page se charge plus vite.", "PvP Meta: the ladder shows the top 20 players with a link to see all 50, and the page loads faster."),
           b("Builds des meilleurs joueurs : jusqu'à 3 enchantements par emplacement avec leur barre d'usage, 8 gemmes les plus portées, et la fiche personnage charge elle aussi les textes de talents au toucher.", "Top players' builds: up to 3 enchants per slot with usage bars, the 8 most worn gems, and the character sheet also loads talent texts on tap."),
           b("Les pages WoW se chargent de façon plus fiable : quand beaucoup de pages sont ouvertes en même temps, les appels à Blizzard, Raider.io et Warcraft Logs sont étalés et repris en cas de refus, au lieu de laisser des objets ou des blocs vides.", "WoW pages load more reliably: when many pages are opened at once, calls to Blizzard, Raider.io and Warcraft Logs are spread out and retried when refused, instead of leaving items or blocks empty."),
         ],

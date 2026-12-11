@@ -4206,6 +4206,8 @@
     "wowPvpBuildsLink": "See PvP builds by spec",
     "allClasses": "All",
     "pvpNoPlayers": "No player of this selection near the top of the ladder.",
+    "pvpShowAll": "Show the top {n}",
+    "pvpShowLess": "Show less",
     "pvpFallback": "Not enough {spec} players on {ladder}: here are their Solo Shuffle players and build.",
     "pvpCompareTop": "Compare the top two players' talents",
     "esportFollowRankings": "Mythic+ rankings",
