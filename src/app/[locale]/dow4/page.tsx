@@ -4,8 +4,12 @@ import { HeroBackdrop } from "@/components/common/hero-backdrop";
 import { Link } from "@/i18n/navigation";
 import { seoPage } from "@/core/site/seo";
 import type { Lang } from "@/i18n/format";
-import { FACTIONS, UNITS, tx } from "@/games/dow4/data";
+import { FACTIONS, tx } from "@/games/dow4/data";
+import { entryById, entryHref, type Entry, type FactionId } from "@/games/dow4/codex";
 import { Emblem } from "@/games/dow4/components/emblem";
+
+/** The unit each faction opens its "top of the tier lists" line with. */
+const FEATURED: Record<FactionId, string> = { sm: "chaplain", ork: "squig-hog-riders", nec: "canoptek-spyder", adm: "kastelan-robots" };
 
 export const generateMetadata = () => seoPage("dow4", "/dow4");
 
@@ -83,18 +87,18 @@ export default async function Dow4Home() {
           <h2 className="mb-3 text-lg font-bold">{t("topTitle")}</h2>
           <ul className="space-y-2">
             {FACTIONS.map((f) => {
-              const u = UNITS[f.id][0];
+              const u = entryById(FEATURED[f.id])!;
               return (
                 <li key={f.id}>
                   <Link
-                    href={`/dow4/encyclopedie?faction=${f.id}&unit=${encodeURIComponent(u.name)}`}
+                    href={entryHref(u)}
                     style={{ "--c": f.color } as React.CSSProperties}
                     className="flex items-center gap-3 border border-border bg-muted/40 px-3 py-2.5 hover:border-(--c) [clip-path:polygon(8px_0,100%_0,100%_calc(100%-8px),calc(100%-8px)_100%,0_100%,0_8px)]"
                   >
                     <span className="h-8 w-1 bg-(--c)" aria-hidden />
                     <b className="flex-1 font-semibold">{u.name}</b>
                     <span className="text-xs text-muted-foreground">{f.name}</span>
-                    <span className="inline-flex h-6 min-w-7 items-center justify-center bg-brand px-2 font-mono text-sm font-extrabold text-on-brand">{u.tier}</span>
+                    <span className="inline-flex h-6 min-w-7 items-center justify-center bg-brand px-2 font-mono text-sm font-extrabold text-on-brand">{(u as Entry).tier}</span>
                   </Link>
                 </li>
               );
