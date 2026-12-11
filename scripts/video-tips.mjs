@@ -65,6 +65,7 @@ async function latest(channel) {
     id: m[1],
     title: m[2].replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"'),
     channel: channel.name,
+    lang: channel.lang || "en",
   }));
 }
 
@@ -75,7 +76,7 @@ const worth = (v) => include.test(v.title) && !exclude.test(v.title);
 
 const cookies = typeof arg("cookies", false) === "string" ? arg("cookies") : null; // --cookies chrome: use the browser's YouTube session
 let lastError = "";
-function transcript(id) {
+function transcript(id, lang = "en") {
   const dir = join(tmpdir(), `video-tips-${id}`);
   mkdirSync(dir, { recursive: true });
   lastError = "";
@@ -83,8 +84,8 @@ function transcript(id) {
     execFileSync(
       "yt-dlp",
       [
-        "--skip-download", "--write-auto-subs", "--write-subs", "--sub-langs", "en.*,fr.*", "--sub-format", "vtt",
-        "--sleep-subtitles", "2", "--js-runtimes", "node", ...(cookies ? ["--cookies-from-browser", cookies] : []),
+        "--skip-download", "--write-auto-subs", "--write-subs", "--sub-langs", `${lang}.*`, "--sub-format", "vtt",
+        "--sleep-subtitles", "5", "--js-runtimes", "node", ...(cookies ? ["--cookies-from-browser", cookies] : []),
         "-o", join(dir, "%(id)s"), `https://www.youtube.com/watch?v=${id}`,
       ],
       { stdio: ["ignore", "ignore", "pipe"] },
@@ -143,8 +144,16 @@ else if (subsOnly) {
   mkdirSync(subsDir, { recursive: true });
   const safe = (x) => x.replace(/[^a-z0-9]+/gi, "-").slice(0, 40);
   const fresh = [];
+  let refused = 0;
   for (const v of todo) {
-    const text = transcript(v.id);
+    const text = transcript(v.id, v.lang);
+    if (/429|Too Many Requests/i.test(lastError)) {
+      // YouTube asks for a pause: two refusals in a row stop the run cleanly (the videos not read are retried next time).
+      if (++refused >= 2) {
+        console.log("YouTube demande une pause (trop de demandes). Arrêt propre : relance la même commande dans une heure.");
+        break;
+      }
+    } else refused = 0;
     if (!text || text.length < 2000) {
       // Only a video that really has no subtitles is marked: a refusal of YouTube (an error) is retried next time.
       if (!lastError) state.subs[v.id] = "no-transcript";
@@ -155,6 +164,7 @@ else if (subsOnly) {
     writeFileSync(join(subsDir, `${safe(v.channel || "video")}__${v.id}.txt`), body);
     fresh.push(body);
     state.subs[v.id] = "ok";
+    await new Promise((r) => setTimeout(r, 8000)); // a calm pace: YouTube refuses fast series
     console.log(`✓ ${v.id} ${Math.round(text.length / 1000)} k caractères · ${v.title}`);
     mkdirSync(dirname(statePath), { recursive: true });
     writeFileSync(statePath, JSON.stringify(state, null, 1));
