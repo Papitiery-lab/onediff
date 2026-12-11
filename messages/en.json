@@ -2632,7 +2632,7 @@
     "linkBattlenet": "Link Battle.net",
     "noCharacter": "No StarCraft II character found for {tag}. Search it by name below.",
     "prosOnly": "Pros only",
-    "prosHint": "The pro players of the top Grandmaster ladder, with their team.",
+    "prosHint": "The highest-rated pros in Grandmaster this season, all regions.",
     "versusRaces": "By opposing race",
     "metaTitle": "StarCraft II meta",
     "metaHint": "Who plays what at the top: the Grandmaster races, region by region.",
@@ -2732,7 +2732,6 @@
     "liquipediaDown": "Liquipedia isn't answering right now.",
     "seeOnLiquipedia": "See on Liquipedia",
     "prosOnLadder": "Pros on the ladder",
-    "prosHint": "The highest-rated pros in Grandmaster this season, all regions.",
     "encyclopediaTitle": "StarCraft II encyclopedia",
     "units": "Units",
     "buildings": "Buildings",
@@ -4969,5 +4968,12 @@
     "matchups": "Lane matchups (win rate)",
     "games": "{n} games",
     "note": "Numbers get sharper every night with new games."
+  },
+  "VideoPlayer": {
+    "title": "Video player",
+    "description": "Watch the video on 1DIFF.",
+    "views": "{n} views",
+    "onYoutube": "Open on YouTube",
+    "related": "Watch next"
   }
 }
