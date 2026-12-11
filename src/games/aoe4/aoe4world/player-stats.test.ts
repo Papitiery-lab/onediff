@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { mergeGames } from "./accounts";
+import { mergeGames, type AccountGame } from "./accounts";
 import type { Game } from "./types";
-import { ageAdvice, ageTimes, bestAndWorst, durationTally, enemyOpeningTally, frequentTeammates, headToHead, mapTally, matchupTally, median, recentForm, seasonsOf } from "./player-stats";
+import { ageAdvice, ageTimes, bestAndWorst, durationTally, enemyOpeningTally, frequentRivals, frequentTeammates, headToHead, mapTally, matchupTally, median, recentForm, seasonsOf } from "./player-stats";
 import { rankProgress } from "./stats";
 
 const pl = (profile_id: number, result: "win" | "loss", rating_diff = 10) => ({
@@ -131,5 +131,21 @@ describe("enemyCivTally", () => {
     const t = enemyCivTally([game(true, ["english", "english"]), game(false, ["english", "rus"])] as never);
     expect(t.find((x) => x.key === "english")).toMatchObject({ games: 2, wins: 1, winRate: 50 });
     expect(byWinRate(t).map((x) => x.key)).toEqual(["english", "rus"]);
+  });
+});
+
+describe("frequentRivals", () => {
+  const g = (id: number, me: "win" | "loss", foes: [number, string, string][], mates: number[] = []): AccountGame =>
+    ({
+      game: { teams: [[{ player: { profile_id: 1, name: "Me", civilization: "english" } }, ...mates.map((m) => ({ player: { profile_id: m, name: `M${m}`, civilization: "french" } }))], foes.map(([i, n, c]) => ({ player: { profile_id: i, name: n, civilization: c } }))] },
+      account: 1,
+      me: { profile_id: 1, result: me },
+    }) as unknown as AccountGame;
+  it("counts the opponents met several times, with the record and their civs", () => {
+    const list = [g(1, "win", [[2, "Rex", "french"]]), g(2, "loss", [[2, "Rex", "french"]]), g(3, "win", [[2, "Rex", "mongols"], [3, "Zed", "rus"]]), g(4, "win", [[3, "Zed", "rus"]], [9])];
+    const r = frequentRivals(list, [1]);
+    expect(r.map((x) => x.name)).toEqual(["Rex", "Zed"]);
+    expect(r[0]).toMatchObject({ games: 3, wins: 2, losses: 1, civs: ["french", "mongols"] });
+    expect(r.some((x) => x.profileId === 9)).toBe(false);
   });
 });
