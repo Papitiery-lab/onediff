@@ -2038,7 +2038,9 @@
     "tftLabel": "Search a champion, trait, item or augment",
     "tftPlaceholder": "Champion, trait, item…",
     "dow4Label": "Search a Dawn of War IV unit",
-    "dow4Placeholder": "Unit…"
+    "dow4Placeholder": "Unit…",
+    "label": "Search every game",
+    "placeholder": "A player, a unit, a champion… in every game"
   },
   "Aoe4Builds": {
     "searchLabel": "Search a build or an author",

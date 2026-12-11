@@ -9,6 +9,8 @@ import { fuzzyRank } from "@/lib/fuzzy";
 import { cn } from "@/lib/utils";
 import { useQuickAccounts, useQuickRiot } from "./use-quick-accounts";
 import { AOE4_NAV } from "@/games/aoe4/nav";
+import { GameTile } from "@/components/common/game-tile";
+import { GAME_NAME } from "@/components/common/game-names";
 import { useFavs } from "@/games/wow/components/favorites";
 
 /** Every page of the game's menu, in the visitor's language, for "Go to" in the header search. */
@@ -77,13 +79,15 @@ export function Autocomplete({
   const query = q.trim();
   const players = source === "joueurs-aoe4" || source === "aoe4";
   const sc2 = source === "joueurs-sc2";
-  const accounts = useQuickAccounts((players || sc2) && quick, sc2 ? "sc2" : "aoe4");
+  const all = source === "tout";
+  const accounts = useQuickAccounts((players || sc2 || all) && quick, sc2 ? "sc2" : "aoe4");
+  const sc2Accounts = useQuickAccounts(all && quick, "sc2");
   // LoL search: the player's own and favorite Riot IDs, all before typing; on the home search only those that match.
   const riotGame = source === "tft" || source === "joueurs-tft" ? "tft" : "lol";
   const riotOnly = source === "lol" || source === "joueurs-lol" || riotGame === "tft";
   const riot = useQuickRiot((riotOnly || source === "tout") && quick);
   // WoW character search: the visitor's favorite characters and guilds (kept in this browser and account), all of them before typing, then those that match.
-  const wowFavs = useFavs(source === "wow");
+  const wowFavs = useFavs(source === "wow" || all);
   // The header search also finds the site's pages: "simu" leads to the simulator.
   const sitePages = useSitePages(source === "aoe4");
   const pages = useMemo<Suggestion[]>(() => {
@@ -101,10 +105,20 @@ export function Autocomplete({
       const favs = wowFavs.map((f) => ({ label: f.label, href: f.href, detail: f.sub, group: t("favorite") }));
       return query ? fuzzyRank(query, favs, (x) => [x.label, x.detail ?? ""], (x) => x.label, 6) : favs.slice(0, 8);
     }
-    if (riotOnly || source === "tout") {
+    if (all) {
+      // The one search of the site (home and header): own accounts first, then favorites, from every game.
+      const rank = (g: string) => (g === t("mine") ? 0 : 1);
+      const everyone: Suggestion[] = [
+        ...accounts.map((a) => ({ label: a.name, href: `/aoe4/joueurs/${a.profileId}`, value: String(a.profileId), icon: a.avatar, group: t(a.kind === "mine" ? "mine" : "favorite"), game: "aoe4" })),
+        ...sc2Accounts.map((a) => ({ label: a.name, href: `/sc2/joueurs/${a.profileId}`, value: String(a.profileId), icon: a.avatar, group: t(a.kind === "mine" ? "mine" : "favorite"), game: "sc2" })),
+        ...riot.map((r) => ({ label: r.name, href: r.lol, group: t(r.kind === "mine" ? "mine" : "favorite"), game: "lol" })),
+        ...wowFavs.map((f) => ({ label: f.label, href: f.href, detail: f.sub, group: t("favorite"), game: "wow" })),
+      ].sort((a, b) => rank(a.group ?? "") - rank(b.group ?? ""));
+      return query ? fuzzyRank(query, everyone, (x) => [x.label, x.detail ?? ""], (x) => x.label, 5) : everyone.slice(0, 8);
+    }
+    if (riotOnly) {
       const mine = riot.map((r) => ({ label: r.name, href: r[riotGame], group: t(r.kind === "mine" ? "mine" : "favorite"), game: riotGame }));
-      if (riotOnly) return query ? fuzzyRank(query, mine, (x) => [x.label], (x) => x.label, 4) : mine.slice(0, 8);
-      if (query) return fuzzyRank(query, mine, (x) => [x.label], (x) => x.label, 3);
+      return query ? fuzzyRank(query, mine, (x) => [x.label], (x) => x.label, 4) : mine.slice(0, 8);
     }
     const list = accounts.map((a) => ({
       label: a.name,
@@ -114,7 +128,7 @@ export function Autocomplete({
       group: t(a.kind === "mine" ? "mine" : "favorite"),
     }));
     return query ? fuzzyRank(query, list, (x) => [x.label], (x) => x.label, 4) : list.slice(0, 8);
-  }, [accounts, riot, riotOnly, riotGame, wowFavs, source, sc2, query, t]);
+  }, [accounts, sc2Accounts, all, riot, riotOnly, riotGame, wowFavs, source, sc2, query, t]);
 
   useEffect(() => {
     if (query.length < min) return;
@@ -232,6 +246,7 @@ export function Autocomplete({
                     loading && i >= top.length && "opacity-60",
                   )}
                 >
+                  {all && h.game && !h.icon && <GameTile game={h.game} className="size-7 shrink-0 rounded-md" />}
                   {h.icon && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={h.icon} alt="" width={28} height={28} className="size-7 shrink-0 rounded-md" />
@@ -240,7 +255,12 @@ export function Autocomplete({
                     <span className="font-medium">{h.label}</span>
                     {h.detail && <span className="ml-2 text-xs text-muted-foreground">{h.detail}</span>}
                   </span>
-                  {h.group && <span className="shrink-0 text-xs text-info-text">{h.group}</span>}
+                  {h.group && (
+                    <span className="shrink-0 text-xs text-info-text">
+                      {h.group}
+                      {all && h.game && GAME_NAME[h.game] ? ` · ${GAME_NAME[h.game]}` : ""}
+                    </span>
+                  )}
                 </a>
               </li>
             ))
