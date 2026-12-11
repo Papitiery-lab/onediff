@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Compte", "Account"),
+        items: [
+          b("Une fois connecté, ton profil s'affiche tout de suite dans l'en-tête, sans avoir à recharger la page.", "Once signed in, your profile shows in the header right away, no page reload needed."),
+        ],
+      },
+      {
         title: b("League of Legends · vitesse", "League of Legends · speed"),
         items: [
           b("Les profils LoL et l'onglet Regarder se chargent plus vite : les parties déjà vues sont lues en une fois et le classement des meilleurs est gardé dix minutes.", "LoL profiles and the Watch tab load faster: games already seen are read in one go and the top ladder is kept for ten minutes."),
