@@ -8,7 +8,8 @@ import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { RankBadge } from "@/games/aoe4/components/rank-badge";
 import { cn } from "@/lib/utils";
 import { teamPlanHref, type LivePlayer, type LiveView } from "./live";
-import { LivePlan } from "./live-plan";
+import { LiveOverlay } from "./live-overlay";
+import { LivePlan, usePlan } from "./live-plan";
 import { LIVE_TEXTS, type LiveLang, type LiveTexts } from "./texts";
 
 const EVERY_MS = 15_000;
@@ -199,6 +200,7 @@ export function LivePanel({ ids, lang = "fr" }: { ids: number[]; lang?: LiveLang
     return () => clearInterval(id);
   }, []);
 
+  const plan = usePlan(view, lang);
   const game = view?.game;
   const ongoing = view?.status === "ongoing";
   const elapsed = game ? (ongoing ? (now - Date.parse(game.startedAt)) / 1000 : (game.duration ?? 0)) : 0;
@@ -257,8 +259,10 @@ export function LivePanel({ ids, lang = "fr" }: { ids: number[]; lang?: LiveLang
             </div>
           ))}
 
+          {ongoing && <LiveOverlay view={view} plan={plan} elapsed={Math.max(0, elapsed)} t={t} />}
+
           {/* Who is in front first, then the plan against them. */}
-          <LivePlan view={view} lang={lang} />
+          <LivePlan view={view} lang={lang} plan={plan} />
 
           {view.allies.length > 0 && (
             <div className="max-w-md space-y-2">
