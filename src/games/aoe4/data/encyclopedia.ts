@@ -179,6 +179,9 @@ function frName(kind: Kind, id: string, en: string, fr: FrLocale | null): string
   return fr?.[KINDS[kind].file][id]?.name ?? resolve(id.replace(/-/g, "_"), { type: KINDS[kind].names })?.fr ?? en;
 }
 
+/** The game's data sometimes holds a placeholder, "(translation not found) (undefined)": never show it. */
+const real = (s?: string) => (s && !/translation not found/i.test(s) ? s : undefined);
+
 const firstOf = <T,>(xs: T[], f: (x: T) => string | undefined) => {
   for (const x of xs) {
     const v = f(x);
@@ -197,8 +200,8 @@ function baseItem(kind: Kind, r: RawElement, fr: FrLocale | null): Omit<CatalogI
     civs: r.civs,
     unique: !!r.unique,
     minAge: r.minAge,
-    category: t?.displayClasses?.[0] ?? firstOf(vs, (v) => v.displayClasses?.[0]),
-    categoryEn: firstOf(vs, (v) => v.displayClasses?.[0]),
+    category: real(t?.displayClasses?.[0]) ?? firstOf(vs, (v) => real(v.displayClasses?.[0])),
+    categoryEn: firstOf(vs, (v) => real(v.displayClasses?.[0])),
   };
 }
 
