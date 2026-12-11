@@ -1,3 +1,4 @@
+import { wfetch } from "@/games/wow/http";
 import { cacheLife } from "next/cache";
 
 // Blizzard Game Data / Profile API, Retail only: namespace profile-{region}. Client credentials flow with the 1DIFF client
@@ -10,7 +11,7 @@ export async function token(): Promise<string | null> {
   const secret = process.env.BLIZZARD_CLIENT_SECRET;
   if (!id || !secret) return null;
   try {
-    const res = await fetch("https://oauth.battle.net/token", {
+    const res = await wfetch("https://oauth.battle.net/token", {
       method: "POST",
       headers: { Authorization: `Basic ${Buffer.from(`${id}:${secret}`).toString("base64")}`, "Content-Type": "application/x-www-form-urlencoded" },
       body: "grant_type=client_credentials",
@@ -37,7 +38,7 @@ export async function getBlizzardCharacter(region: string, realm: string, name: 
   if (!t) return null;
   try {
     const path = `profile/wow/character/${encodeURIComponent(realm)}/${encodeURIComponent(name.toLowerCase())}`;
-    const res = await fetch(`https://${region}.api.blizzard.com/${path}?namespace=profile-${region}&locale=${locale}`, { headers: { Authorization: `Bearer ${t}` } });
+    const res = await wfetch(`https://${region}.api.blizzard.com/${path}?namespace=profile-${region}&locale=${locale}`, { headers: { Authorization: `Bearer ${t}` } });
     if (!res.ok) {
       cacheLife("minutes");
       return null;
@@ -79,13 +80,13 @@ export async function getForeverCharacter(region: string, name: string, surname:
   const headers = { Authorization: `Bearer ${t}` };
   try {
     type Named = { name?: string };
-    const res = await fetch(`${base}?${q}`, { headers });
+    const res = await wfetch(`${base}?${q}`, { headers });
     if (!res.ok) {
       cacheLife("minutes");
       return null;
     }
     const j = (await res.json()) as { name?: string; surname?: string; level?: number; character_class?: Named; race?: Named; faction?: Named; ruleset?: Named | string; guild?: Named; equipped_item_level?: number };
-    const eq = await fetch(`${base}/equipment?${q}`, { headers })
+    const eq = await wfetch(`${base}/equipment?${q}`, { headers })
       .then((r) => (r.ok ? (r.json() as Promise<{ equipped_items?: { slot?: Named; name?: string }[] }>) : null))
       .catch(() => null);
     cacheLife("hours");
@@ -113,7 +114,7 @@ type Ref = { id?: number; name?: string };
 async function staticGet<T>(path: string, locale: string, region = "eu"): Promise<T | null> {
   const t = await token();
   if (!t) return null;
-  const res = await fetch(`https://${region}.api.blizzard.com/data/wow/${path}${path.includes("?") ? "&" : "?"}namespace=static-${region}&locale=${locale}`, { headers: { Authorization: `Bearer ${t}` } });
+  const res = await wfetch(`https://${region}.api.blizzard.com/data/wow/${path}${path.includes("?") ? "&" : "?"}namespace=static-${region}&locale=${locale}`, { headers: { Authorization: `Bearer ${t}` } });
   return res.ok ? ((await res.json()) as T) : null;
 }
 
@@ -278,7 +279,7 @@ async function loadArmory(region: string, path: string, namespace: string, local
   const q = `namespace=${namespace}&locale=${locale}`;
   const get = async <T>(sub: string): Promise<T | null> => {
     try {
-      const r = await fetch(`${base}/${sub}?${q}`, { headers: { Authorization: `Bearer ${t}` } });
+      const r = await wfetch(`${base}/${sub}?${q}`, { headers: { Authorization: `Bearer ${t}` } });
       return r.ok ? ((await r.json()) as T) : null;
     } catch {
       return null;
@@ -510,7 +511,7 @@ async function loadExtras(region: string, path: string, namespace: string, local
   const q = `namespace=${namespace}&locale=${locale}`;
   const get = async <T>(sub: string): Promise<T | null> => {
     try {
-      const r = await fetch(`${base}${sub ? `/${sub}` : ""}?${q}`, { headers: { Authorization: `Bearer ${t}` } });
+      const r = await wfetch(`${base}${sub ? `/${sub}` : ""}?${q}`, { headers: { Authorization: `Bearer ${t}` } });
       return r.ok ? ((await r.json()) as T) : null;
     } catch {
       return null;
@@ -571,8 +572,8 @@ export async function getGuild(region: string, realm: string, name: string, loca
   try {
     type Named = { name?: string };
     const [g, r] = await Promise.all([
-      fetch(`${base}?${q}`, { headers: { Authorization: `Bearer ${t}` } }).then((x) => (x.ok ? (x.json() as Promise<{ name?: string; realm?: Named; faction?: Named; member_count?: number; achievement_points?: number }>) : null)),
-      fetch(`${base}/roster?${q}`, { headers: { Authorization: `Bearer ${t}` } }).then((x) => (x.ok ? (x.json() as Promise<{ members?: { character?: { name?: string; level?: number; realm?: { slug?: string } }; rank?: number }[] }>) : null)),
+      wfetch(`${base}?${q}`, { headers: { Authorization: `Bearer ${t}` } }).then((x) => (x.ok ? (x.json() as Promise<{ name?: string; realm?: Named; faction?: Named; member_count?: number; achievement_points?: number }>) : null)),
+      wfetch(`${base}/roster?${q}`, { headers: { Authorization: `Bearer ${t}` } }).then((x) => (x.ok ? (x.json() as Promise<{ members?: { character?: { name?: string; level?: number; realm?: { slug?: string } }; rank?: number }[] }>) : null)),
     ]);
     if (!g?.name) {
       cacheLife("minutes");
@@ -616,7 +617,7 @@ export async function getPvpLeaderboard(bracket: PvpBracketId, region = "eu", lo
   const t = await token();
   if (!t) return null;
   const get = async <T>(path: string): Promise<T | null> => {
-    const r = await fetch(`https://${region}.api.blizzard.com/data/wow/${path}?namespace=dynamic-${region}&locale=${locale}`, { headers: { Authorization: `Bearer ${t}` } });
+    const r = await wfetch(`https://${region}.api.blizzard.com/data/wow/${path}?namespace=dynamic-${region}&locale=${locale}`, { headers: { Authorization: `Bearer ${t}` } });
     return r.ok ? ((await r.json()) as T) : null;
   };
   try {
@@ -662,7 +663,7 @@ export async function getPlayerLoadout(region: string, realmSlug: string, name: 
   const base = `https://${region}.api.blizzard.com/profile/wow/character/${encodeURIComponent(realmSlug)}/${encodeURIComponent(name.toLowerCase())}`;
   const get = async <T>(sub: string): Promise<T | null> => {
     try {
-      const r = await fetch(`${base}/${sub}?namespace=profile-${region}&locale=${locale}`, { headers: { Authorization: `Bearer ${t}` } });
+      const r = await wfetch(`${base}/${sub}?namespace=profile-${region}&locale=${locale}`, { headers: { Authorization: `Bearer ${t}` } });
       return r.ok ? ((await r.json()) as T) : null;
     } catch {
       return null;

@@ -1,3 +1,4 @@
+import { wfetch } from "@/games/wow/http";
 import { cacheLife } from "next/cache";
 import { toPlayers, type RankedPlayer } from "./builds";
 import { aggregateConsumables, toPlayerAuras, type Consumables, type PlayerAuras } from "./consumables";
@@ -14,7 +15,7 @@ async function token(): Promise<string | null> {
   const secret = process.env.WCL_CLIENT_SECRET;
   if (!id || !secret) return null;
   try {
-    const res = await fetch(`${WCL}/oauth/token`, {
+    const res = await wfetch(`${WCL}/oauth/token`, {
       method: "POST",
       headers: { Authorization: `Basic ${Buffer.from(`${id}:${secret}`).toString("base64")}`, "Content-Type": "application/x-www-form-urlencoded" },
       body: "grant_type=client_credentials",
@@ -34,7 +35,7 @@ async function token(): Promise<string | null> {
 async function gql<T>(query: string): Promise<T> {
   const t = await token();
   if (!t) throw new Error("Warcraft Logs: no token");
-  const res = await fetch(`${WCL}/api/v2/client`, { method: "POST", headers: { Authorization: `Bearer ${t}`, "Content-Type": "application/json" }, body: JSON.stringify({ query }) });
+  const res = await wfetch(`${WCL}/api/v2/client`, { method: "POST", headers: { Authorization: `Bearer ${t}`, "Content-Type": "application/json" }, body: JSON.stringify({ query }) });
   if (!res.ok) throw new Error(`Warcraft Logs ${res.status}`);
   const j = (await res.json()) as { data?: T; errors?: { message: string }[] };
   if (!j.data) throw new Error(`Warcraft Logs: ${j.errors?.[0]?.message ?? "no data"}`);
