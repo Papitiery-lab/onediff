@@ -132,6 +132,7 @@ export function scoreCurves(summary: GameSummary, costOf?: CostOf): ScoreCurves 
  */
 export const STATUSES = [
   "mvp",
+  "hero",
   "general",
   "raider",
   "aggressor",
@@ -157,7 +158,7 @@ const LONG_ENOUGH = 12 * 60;
 /** Under this much early pressure, nobody is called the aggressor. */
 const MIN_PRESSURE = 8;
 
-type Measured = Exclude<StatusId, "mvp" | "support">;
+type Measured = Exclude<StatusId, "mvp" | "hero" | "support">;
 
 export function endStatuses(summary: GameSummary): Map<number, EndStatus[]> {
   const rows = scoreboard(summary);
@@ -170,6 +171,16 @@ export function endStatuses(summary: GameSummary): Map<number, EndStatus[]> {
 
   const best = mvp(summary);
   if (best) out.get(best.profileId)?.push({ id: "mvp", value: best.points, best: true });
+
+  // Hero in defeat (Martin, 11/12): the best impact of a losing player when it beats every player of the winning side.
+  const won = new Set(summary.players.filter((p) => p.result === "win").map((p) => Number(p.profileId)));
+  const lost = new Set(summary.players.filter((p) => p.result === "loss").map((p) => Number(p.profileId)));
+  if (won.size && lost.size) {
+    const all = impactPoints(summary);
+    const topWon = Math.max(...all.filter((x) => won.has(x.profileId)).map((x) => x.points));
+    const topLost = all.filter((x) => lost.has(x.profileId)).sort((a, b) => b.points - a.points)[0];
+    if (topLost && topLost.points > topWon) out.get(topLost.profileId)?.push({ id: "hero", value: topLost.points, best: true });
+  }
 
   // What each title measures, higher is better; null when the player is not in the running.
   // Measures where lower is better are negated, and the shown value is given back by `shown`.

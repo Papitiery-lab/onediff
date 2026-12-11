@@ -51,3 +51,22 @@ describe("end-of-game statuses", () => {
     });
   }
 });
+
+describe("hero in defeat", () => {
+  const flip = (s: GameSummary): GameSummary => ({
+    ...s,
+    players: s.players.map((p) => ({ ...p, result: p.result === "win" ? "loss" : p.result === "loss" ? "win" : p.result })),
+  }) as GameSummary;
+  for (const [name, s] of [["short", a], ["short, sides swapped", flip(a)], ["long", b], ["long, sides swapped", flip(b)]] as const) {
+    it(`only goes to a losing player who beats the MVP (${name})`, () => {
+      const st = endStatuses(s);
+      const mine = mvp(s)!;
+      for (const [id, list] of st) {
+        const hero = list.find((x) => x.id === "hero");
+        if (!hero) continue;
+        expect(s.players.find((p) => Number(p.profileId) === id)!.result).toBe("loss");
+        expect(hero.value).toBeGreaterThan(mine.points);
+      }
+    });
+  }
+});
