@@ -612,8 +612,12 @@ const toEntries = (lb: RawBoard, spec?: { cls: string; spec: string }): PvpEntry
  * 2v2, 3v3 and rated battlegrounds: one ladder, class not in the feed. Shuffle and Blitz: the ladders of every spec merged by rating,
  * with class and spec. Null when unreachable.
  */
+/** The last ladder read for each bracket: served when a later read fails, so one bad minute never empties the PvP pages. Per server process. */
+const lastLadder = new Map<string, { season: number; entries: PvpEntry[] }>();
+
 export async function getPvpLeaderboard(bracket: PvpBracketId, region = "eu", locale = "fr_FR", limit = 100): Promise<{ season: number; entries: PvpEntry[] } | null> {
   "use cache: remote";
+  const memo = `${bracket}|${region}`;
   const t = await token();
   if (!t) return null;
   const get = async <T>(path: string): Promise<T | null> => {
@@ -640,12 +644,16 @@ export async function getPvpLeaderboard(bracket: PvpBracketId, region = "eu", lo
       if (!lb) throw new Error("Blizzard PvP leaderboard unreadable");
       entries = toEntries(lb);
     }
+    if (entries.length === 0) throw new Error(`Blizzard ${bracket} ladder is empty`);
+    const done = { season: id, entries: entries.slice(0, limit) };
+    lastLadder.set(`${memo}|${limit}`, done);
     cacheLife("hours");
-    return { season: id, entries: entries.slice(0, limit) };
+    return done;
   } catch (e) {
     console.error(e);
-    cacheLife("minutes");
-    return null;
+    // A failure is kept for seconds only, and the last good ladder (if this process has one) stands in.
+    cacheLife({ stale: 0, revalidate: 20, expire: 60 });
+    return lastLadder.get(`${memo}|${limit}`) ?? null;
   }
 }
 
