@@ -573,7 +573,8 @@ export async function getRaceNames(locale = "fr_FR"): Promise<Record<number, str
     const idx = await staticGet<{ races?: Ref[] }>("playable-race/index", locale);
     const out: Record<number, string> = {};
     for (const r of idx?.races ?? []) if (r.id && r.name) out[r.id] = r.name;
-    cacheLife(Object.keys(out).length > 20 ? "days" : "seconds");
+    if (Object.keys(out).length > 20) cacheLife("days");
+    else cacheLife("seconds");
     return out;
   } catch {
     cacheLife("seconds");
