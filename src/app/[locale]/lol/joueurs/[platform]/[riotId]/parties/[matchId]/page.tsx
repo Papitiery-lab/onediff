@@ -8,6 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { getChampions, getRunes, getVersion } from "@/games/lol/data/ddragon";
 import { insightsFor } from "@/games/lol/analysis/insights";
+import { coachFor } from "@/games/lol/analysis/coach";
 import { titlesFor } from "@/games/lol/analysis/titles";
 import { mvpAndAce, rateGame } from "@/games/lol/analysis/rating";
 import { queueName, side, type T } from "@/games/lol/components/game-card";
@@ -50,6 +51,7 @@ async function Analysis({ params }: { params: Promise<{ platform: string; riotId
   const when = m.info.gameEndTimestamp ?? m.info.gameCreation;
   const tips = insightsFor(m, me.p, lang);
   const titles = titlesFor(m, me.p, lang);
+  const coach = coachFor(me.p, me.rating, minutes, lang);
   const patch = m.info.gameVersion.split(".").slice(0, 2).join(".");
   const sides = arena
     ? [...new Set(rated.map((r) => r.p.subteamPlacement ?? 0))].sort((a, b) => a - b).map((pl) => ({ key: `a${pl}`, title: t("place", { n: pl }), win: pl <= 4, players: side(rated, (x) => (x.subteamPlacement ?? 0) === pl) }))
@@ -123,6 +125,21 @@ async function Analysis({ params }: { params: Promise<{ platform: string; riotId
           )}
         </div>
       </section>
+
+      {coach.length > 0 && (
+        <section className="space-y-3 rounded-xl border border-border bg-card p-4">
+          <h2 className="text-lg font-semibold">{t("coachTitle")}</h2>
+          <ul className="space-y-3 text-sm">
+            {coach.map((c) => (
+              <li key={c.source + c.text.slice(0, 20)} className="space-y-1">
+                <p>{c.text}</p>
+                <p className="text-xs text-muted-foreground">{c.source}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="text-xs text-muted-foreground">{t("coachNote")}</p>
+        </section>
+      )}
 
       {!arena && <TeamCompare m={m} rated={rated} myTeam={me.p.teamId} t={t as T} lang={lang} />}
 

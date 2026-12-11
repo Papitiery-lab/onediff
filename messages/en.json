@@ -4578,6 +4578,8 @@
     "tips": "Tip: bring the Pokémon that start the team's plan, and keep one that can turn the game around late."
   },
   "LolGame": {
+    "coachTitle": "What coaches say",
+    "coachNote": "Coaches' advice picked for your game: not a measure, it does not enter your score.",
     "player": "Player",
     "gold": "Gold",
     "vision": "Vision",
