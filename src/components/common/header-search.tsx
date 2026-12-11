@@ -9,14 +9,9 @@ import { cn } from "@/lib/utils";
 
 /**
  * The magnifier of the menu bar, next to the profile, on every page.
- * It opens a search that follows the game: players (own and favorite accounts first) and the
- * encyclopedia on AoE IV, champions on LoL. Shortcuts: "/" or Ctrl+K.
+ * It opens the same search as the home page (all games, own and favorite accounts first). Shortcuts: "/" or Ctrl+K.
  */
-type Mode = "aoe4" | "lol" | "sc2" | "pokemon" | "tft" | "hots" | "dow4";
-const ACTION: Record<Mode, string> = { aoe4: "/aoe4/recherche", lol: "/lol/champions", sc2: "/sc2/joueurs", pokemon: "/pokemon-champions/pokemon", tft: "/tft/champions", hots: "/hots/heros", dow4: "/dow4/encyclopedie" };
-const SOURCE = { aoe4: "aoe4", lol: "lol", sc2: "joueurs-sc2", pokemon: "pokemon", tft: "tft", hots: "hots", dow4: "dow4" } as const;
-
-function Search_({ mode }: { mode: Mode }) {
+function Search_() {
   const t = useTranslations("HeaderSearch");
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -57,20 +52,19 @@ function Search_({ mode }: { mode: Mode }) {
       </button>
       {open && (
         <form
-          action={ACTION[mode]}
+          action="/aoe4/recherche"
           role="search"
           className="fixed inset-x-3 top-16 z-50 animate-in rounded-2xl border border-info/30 bg-popover p-2 shadow-[0_24px_60px_rgb(0_0_0/0.35)] fade-in slide-in-from-top-1 duration-150 sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-2 sm:w-[30rem]"
         >
           <Autocomplete
-            source={SOURCE[mode]}
-            label={t(`${mode}Label`)}
-            placeholder={t(`${mode}Placeholder`)}
+            source="tout"
+            label={t("label")}
+            placeholder={t("placeholder")}
             autoFocus
-            firstOnEnter={mode === "lol"}
+            firstOnEnter
             listClassName="static mt-2 max-h-[60vh] border-0 bg-transparent p-0 shadow-none"
             inputClassName="h-12 rounded-xl border border-border bg-card px-4 text-base"
           />
-          {mode === "aoe4" && <p className="px-2 pt-2 text-xs text-muted-foreground">{t("hint")}</p>}
         </form>
       )}
     </div>
@@ -80,12 +74,12 @@ function Search_({ mode }: { mode: Mode }) {
 function ForPath() {
   const pathname = usePathname();
   // A new page closes the search (the key remounts it).
-  return <Search_ key={pathname} mode={pathname.startsWith("/lol") ? "lol" : pathname.startsWith("/sc2") ? "sc2" : pathname.startsWith("/pokemon-champions") ? "pokemon" : pathname.startsWith("/tft") ? "tft" : pathname.startsWith("/hots") ? "hots" : pathname.startsWith("/dow4") ? "dow4" : "aoe4"} />;
+  return <Search_ key={pathname} />;
 }
 
 export function HeaderSearch() {
   return (
-    <Suspense fallback={<Search_ mode="aoe4" />}>
+    <Suspense fallback={<Search_ />}>
       <ForPath />
     </Suspense>
   );

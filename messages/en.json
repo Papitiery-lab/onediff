@@ -2038,7 +2038,9 @@
     "tftLabel": "Search a champion, trait, item or augment",
     "tftPlaceholder": "Champion, trait, item…",
     "dow4Label": "Search a Dawn of War IV unit",
-    "dow4Placeholder": "Unit…"
+    "dow4Placeholder": "Unit…",
+    "label": "Search every game",
+    "placeholder": "A player, a unit, a champion… in every game"
   },
   "Aoe4Builds": {
     "searchLabel": "Search a build or an author",
@@ -2632,7 +2634,7 @@
     "linkBattlenet": "Link Battle.net",
     "noCharacter": "No StarCraft II character found for {tag}. Search it by name below.",
     "prosOnly": "Pros only",
-    "prosHint": "The pro players of the top Grandmaster ladder, with their team.",
+    "prosHint": "The highest-rated pros in Grandmaster this season, all regions.",
     "versusRaces": "By opposing race",
     "metaTitle": "StarCraft II meta",
     "metaHint": "Who plays what at the top: the Grandmaster races, region by region.",
@@ -2732,7 +2734,6 @@
     "liquipediaDown": "Liquipedia isn't answering right now.",
     "seeOnLiquipedia": "See on Liquipedia",
     "prosOnLadder": "Pros on the ladder",
-    "prosHint": "The highest-rated pros in Grandmaster this season, all regions.",
     "encyclopediaTitle": "StarCraft II encyclopedia",
     "units": "Units",
     "buildings": "Buildings",

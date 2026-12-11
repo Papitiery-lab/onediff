@@ -2038,7 +2038,9 @@
     "tftLabel": "Chercher un champion, un trait, un objet ou un augment",
     "tftPlaceholder": "Champion, trait, objet…",
     "dow4Label": "Chercher une unité de Dawn of War IV",
-    "dow4Placeholder": "Unité…"
+    "dow4Placeholder": "Unité…",
+    "label": "Chercher dans tous les jeux",
+    "placeholder": "Un joueur, une unité, un champion… dans tous les jeux"
   },
   "Aoe4Builds": {
     "searchLabel": "Chercher un build ou un auteur",
@@ -2632,7 +2634,7 @@
     "linkBattlenet": "Relier Battle.net",
     "noCharacter": "Aucun personnage StarCraft II trouvé pour {tag}. Cherche-le par son nom ci-dessous.",
     "prosOnly": "Pros uniquement",
-    "prosHint": "Les joueurs pros du top Grand Maître, avec leur équipe.",
+    "prosHint": "Les pros les mieux classés en Grand Maître cette saison, toutes régions.",
     "versusRaces": "Par race adverse",
     "metaTitle": "Méta StarCraft II",
     "metaHint": "Qui joue quoi au sommet : les races du top Grand Maître, région par région.",
@@ -2731,7 +2733,6 @@
     "liquipediaDown": "Liquipedia ne répond pas pour le moment.",
     "seeOnLiquipedia": "Voir sur Liquipedia",
     "prosOnLadder": "Les pros sur le ladder",
-    "prosHint": "Les pros les mieux classés en Grand Maître cette saison, toutes régions.",
     "encyclopediaTitle": "Encyclopédie StarCraft II",
     "units": "Unités",
     "buildings": "Bâtiments",
