@@ -7,7 +7,8 @@ import { hasDatabase } from "@/core/db";
 export async function myProfiles(): Promise<number[]> {
   if (hasDatabase()) {
     const a = await currentAccount();
-    return a ? a.mine.map((g) => g.profileId) : [];
+    // Only the AoE IV accounts: the 1DIFF account also holds the player's accounts of other games.
+    return a ? a.mine.filter((g) => g.game === "aoe4").map((g) => g.profileId) : [];
   }
   return profileIds(await readSession());
 }

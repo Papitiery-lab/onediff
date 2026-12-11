@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Age of Empires IV", "Age of Empires IV"),
+        items: [
+          b("« Mes parties » t'amène maintenant directement à la liste de tes parties, et non plus sur ton profil ou ton compte.", "\"My games\" now takes you straight to your list of games, no longer to your profile or account."),
+        ],
+      },
+      {
         title: b("Vidéos", "Videos"),
         items: [
           b("Trois nouvelles chaînes suivies : SplashPlate (Pokémon Champions), Chuckfrancis (AoE IV, en français) et RTS Papercut (AoE IV et Dawn of War IV).", "Three more channels followed: SplashPlate (Pokémon Champions), Chuckfrancis (AoE IV, in French) and RTS Papercut (AoE IV and Dawn of War IV)."),
