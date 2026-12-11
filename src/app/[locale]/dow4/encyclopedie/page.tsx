@@ -1,68 +1,129 @@
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
-import { seoPage } from "@/core/site/seo";
+import { FilterLinks, withParams } from "@/components/common/filter-links";
+import { Link, redirect } from "@/i18n/navigation";
+import { seoMetadata } from "@/core/site/seo";
 import type { Lang } from "@/i18n/format";
-import { UNITS, factionOf, tx } from "@/games/dow4/data";
+import { factionOf, tx } from "@/games/dow4/data";
+import { BUILDING_KINDS, COST_BRACKETS, ROLES, buildingsOf, commandersOf, costBracket, entryByName, entryHref, unitsOf, type BuildingKind, type CostBracket, type Entry, type RoleId } from "@/games/dow4/codex";
 import { FactionTabs } from "@/games/dow4/components/faction-tabs";
 import { Emblem } from "@/games/dow4/components/emblem";
+import { TierBadge, Unsure, VersionBadge, costParts, hpShort, isUncertain } from "@/games/dow4/components/entry-ui";
 
-export const generateMetadata = () => seoPage("dow4Encyclopedia", "/dow4/encyclopedie");
+export async function generateMetadata() {
+  const [t, locale] = await Promise.all([getTranslations("Dow4"), getLocale()]);
+  return seoMetadata({ path: "/dow4/encyclopedie", locale, title: t("encMetaTitle"), description: t("encMetaText") });
+}
+
+const PATH = "/dow4/encyclopedie";
+type Kind = "unit" | "commander" | "building";
+const KINDS: Kind[] = ["unit", "commander", "building"];
+const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const ROLE_KEY: Record<RoleId, "roleLine" | "roleMelee" | "roleRanged" | "roleHarass" | "roleArmor" | "roleSupport" | "roleUltimate"> = { line: "roleLine", melee: "roleMelee", ranged: "roleRanged", harass: "roleHarass", armor: "roleArmor", support: "roleSupport", ultimate: "roleUltimate" };
+const BK_KEY: Record<BuildingKind, "bkHq" | "bkProduction" | "bkEconomy" | "bkDefense" | "bkTech"> = { hq: "bkHq", production: "bkProduction", economy: "bkEconomy", defense: "bkDefense", tech: "bkTech" };
+const COST_KEY: Record<CostBracket, "costLow" | "costMid" | "costHigh" | "costUnknown"> = { low: "costLow", mid: "costMid", high: "costHigh", unknown: "costUnknown" };
 
 async function Dow4EncyclopediaContent({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
   const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
   const [t, lang] = await Promise.all([getTranslations("Dow4"), getLocale() as Promise<Lang>]);
   const f = factionOf(one(sp.faction));
-  const units = UNITS[f.id];
-  const sel = units.find((u) => u.name === one(sp.unit)) ?? units[0];
+  // Old links (?unit=Name) lead to the unit's own page.
+  const legacy = one(sp.unit);
+  if (legacy) {
+    const e = entryByName(legacy, f.id);
+    if (e) redirect({ href: entryHref(e), locale: lang });
+  }
+  const kind: Kind = KINDS.includes(one(sp.kind) as Kind) ? (one(sp.kind) as Kind) : "unit";
+  const role = ROLES.find((r) => r === one(sp.role));
+  const bk = BUILDING_KINDS.find((r) => r === one(sp.bk));
+  const cost = COST_BRACKETS.find((r) => r === one(sp.cost));
+  const q = (one(sp.q) ?? "").trim().slice(0, 40);
+  const producers = buildingsOf(f.id).filter((b) => b.produces.some((id) => unitsOf(f.id).some((u) => u.id === id)));
+  const building = producers.find((b) => b.id === one(sp.building));
+
+  const base = { faction: f.id, kind: kind === "unit" ? undefined : kind, role, building: building?.id, cost, bk, q: q || undefined };
+  const href = (change: Record<string, string | undefined>) => withParams(PATH, base, change);
+
+  const entries: Entry[] =
+    kind === "unit"
+      ? unitsOf(f.id).filter((u) => (!role || u.role === role) && (!building || building.produces.includes(u.id)) && (!cost || costBracket(u) === cost))
+      : kind === "commander"
+        ? commandersOf(f.id)
+        : buildingsOf(f.id).filter((b) => !bk || b.bk === bk);
+  const shown = q ? entries.filter((e) => fold(e.name).includes(fold(q)) || e.aka?.some((a) => fold(a).includes(fold(q)))) : entries;
   const style = { "--c": f.color, "--g": f.glow } as React.CSSProperties;
+  const count = { unit: t("countUnit", { n: shown.length }), commander: t("countCommander", { n: shown.length }), building: t("countBuilding", { n: shown.length }) }[kind];
+  const kindLabel: Record<Kind, string> = { unit: t("kindUnit"), commander: t("kindCommander"), building: t("kindBuilding") };
+
   return (
     <div className="space-y-6" style={style}>
-      <div className="flex items-baseline justify-between gap-4">
-        <h1 className="border-l-[6px] border-brand pl-3 text-4xl font-extrabold tracking-tight uppercase">
-          {t("encTitle")} <span className="text-(--c)">{f.name}</span>
-        </h1>
-      </div>
+      <h1 className="border-l-[6px] border-brand pl-3 text-4xl font-extrabold tracking-tight uppercase">
+        {t("encTitle")} <span className="text-(--c)">{f.name}</span>
+      </h1>
       <p className="text-sm text-muted-foreground">{t("encSmall")}</p>
-      <FactionTabs path="/dow4/encyclopedie" current={f.id} />
-      <div className="grid items-start gap-4 lg:grid-cols-[1fr_1.4fr]">
-        <ul className="space-y-2">
-          {units.map((u) => (
-            <li key={u.name}>
-              <Link
-                href={`/dow4/encyclopedie?faction=${f.id}&unit=${encodeURIComponent(u.name)}`}
-                aria-current={u.name === sel.name ? "true" : undefined}
-                className="flex min-h-12 items-center gap-3 border border-border bg-card px-3.5 py-2.5 transition-transform hover:translate-x-0.5 aria-[current=true]:border-(--c) aria-[current=true]:bg-muted [clip-path:polygon(8px_0,100%_0,100%_calc(100%-8px),calc(100%-8px)_100%,0_100%,0_8px)]"
-              >
-                <span className="inline-flex h-6 min-w-7 items-center justify-center bg-brand px-2 font-mono text-sm font-extrabold text-on-brand">{u.tier}</span>
-                <span className="flex-1 font-semibold">{u.name}</span>
-                <span className="text-xs text-muted-foreground">{tx(u.role, lang)}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <article className="dow-panel relative overflow-hidden p-6">
-          <Emblem faction={f.id} className="pointer-events-none absolute -top-4 -right-4 size-44 text-(--c) opacity-15" />
-          <span className="inline-flex h-6 min-w-7 items-center justify-center bg-brand px-2 font-mono text-sm font-extrabold text-on-brand">{sel.tier}</span>
-          <h2 className="mt-2 text-5xl leading-none font-extrabold tracking-tight uppercase">{sel.name}</h2>
-          <div className="mt-3 flex flex-wrap gap-1.5 text-xs text-muted-foreground">
-            <span className="rounded-full border border-border px-2.5 py-0.5">{tx(sel.role, lang)}</span>
-            <span className="rounded-full border border-border px-2.5 py-0.5">{t("buildingLabel")} {tx(sel.building, lang)}</span>
-          </div>
-          <ul className="mt-4 space-y-2.5">
-            {sel.facts.map((x) => (
-              <li key={x.fr} className="flex gap-2.5">
-                <span aria-hidden className="mt-2 size-2 shrink-0 bg-(--c)" />
-                {tx(x, lang)}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-5 border-t border-border pt-3 text-xs text-muted-foreground">
-            {t("sourceLabel")} {tx(sel.source, lang)}
-          </p>
-        </article>
+      <FactionTabs path={PATH} current={f.id} />
+      <FilterLinks label={t("encKindLabel")} current={kind} wrap items={KINDS.map((k) => ({ value: k, label: kindLabel[k], href: withParams(PATH, { faction: f.id }, { kind: k === "unit" ? undefined : k }) }))} />
+
+      <div className="space-y-1">
+        {kind === "unit" && (
+          <>
+            <FilterLinks label={t("filterRole")} current={role ?? ""} wrap items={[{ value: "", label: `${t("filterRole")} : ${t("filterAll")}`, href: href({ role: undefined }) }, ...ROLES.map((r) => ({ value: r, label: t(ROLE_KEY[r]), href: href({ role: r }) }))]} />
+            <FilterLinks label={t("filterBuilding")} current={building?.id ?? ""} wrap items={[{ value: "", label: `${t("filterBuilding")} : ${t("filterAll")}`, href: href({ building: undefined }) }, ...producers.map((b) => ({ value: b.id, label: b.name, href: href({ building: b.id }) }))]} />
+            <FilterLinks label={t("filterCost")} current={cost ?? ""} wrap items={[{ value: "", label: `${t("filterCost")} : ${t("filterAll")}`, href: href({ cost: undefined }) }, ...COST_BRACKETS.map((c) => ({ value: c, label: t(COST_KEY[c]), href: href({ cost: c }) }))]} />
+            <p className="px-1 text-xs text-muted-foreground">{t("costHint")}</p>
+          </>
+        )}
+        {kind === "building" && (
+          <FilterLinks label={t("filterKindBuilding")} current={bk ?? ""} wrap items={[{ value: "", label: `${t("filterKindBuilding")} : ${t("filterAll")}`, href: href({ bk: undefined }) }, ...BUILDING_KINDS.map((k) => ({ value: k, label: t(BK_KEY[k]), href: href({ bk: k }) }))]} />
+        )}
       </div>
+
+      <form action={PATH} className="flex flex-wrap items-center gap-2" role="search">
+        <input type="hidden" name="faction" value={f.id} />
+        {kind !== "unit" && <input type="hidden" name="kind" value={kind} />}
+        {role && <input type="hidden" name="role" value={role} />}
+        {building && <input type="hidden" name="building" value={building.id} />}
+        {cost && <input type="hidden" name="cost" value={cost} />}
+        {bk && <input type="hidden" name="bk" value={bk} />}
+        <input name="q" defaultValue={q} maxLength={40} aria-label={t("searchLabel")} placeholder={t("searchPlaceholder")} className="h-11 min-w-0 flex-1 border border-border bg-card px-3 text-sm sm:max-w-xs" />
+        <p className="text-sm text-muted-foreground">{count}</p>
+      </form>
+
+      {shown.length === 0 ? (
+        <p className="border border-border bg-card p-4 text-sm text-muted-foreground">{t("noResult")}</p>
+      ) : (
+        <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+          {await Promise.all(
+            shown.map(async (e) => {
+              const parts = costParts(e.cost, t);
+              return (
+                <li key={e.id}>
+                  <Link
+                    href={entryHref(e)}
+                    className="relative flex h-full min-h-20 flex-col gap-1.5 overflow-hidden border border-border bg-card px-3.5 py-3 transition-transform hover:translate-x-0.5 hover:border-(--c) [clip-path:polygon(8px_0,100%_0,100%_calc(100%-8px),calc(100%-8px)_100%,0_100%,0_8px)]"
+                  >
+                    <Emblem faction={f.id} className="pointer-events-none absolute -right-3 -bottom-3 size-16 text-(--c) opacity-10" />
+                    <span className="flex items-center gap-2">
+                      {e.tier && <TierBadge tier={e.tier} />}
+                      <b className="min-w-0 flex-1 font-semibold">{e.name}</b>
+                      <VersionBadge ver={e.ver} />
+                    </span>
+                    <span className="text-xs text-muted-foreground">{tx(e.label, lang)}</span>
+                    {(e.hp || parts.length > 0) && (
+                      <span className="mt-auto flex flex-wrap gap-x-3 gap-y-0.5 font-mono text-xs">
+                        {e.hp && <span>{t("statHp")} {hpShort(e.hp)}{isUncertain(e, "hp") && <Unsure />}</span>}
+                        {parts.length > 0 && <span>{parts.join(" · ")}{isUncertain(e, "cost") && <Unsure />}</span>}
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              );
+            }),
+          )}
+        </ul>
+      )}
+      <p className="text-xs text-muted-foreground">{t("gap")}</p>
     </div>
   );
 }

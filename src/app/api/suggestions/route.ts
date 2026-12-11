@@ -11,7 +11,8 @@ import { searchKnown } from "@/games/lol/players/store";
 import { parseRiotId as parseLolId, PLATFORMS as LOL_PLATFORMS, riotIdSlug } from "@/games/lol/riot/regions";
 import { foldText, fuzzyRank } from "@/lib/fuzzy";
 import { HEROES, fold, heroPortrait } from "@/games/hots/model";
-import { FACTIONS, UNITS } from "@/games/dow4/data";
+import { FACTIONS } from "@/games/dow4/data";
+import { ALL_ENTRIES, entryHref } from "@/games/dow4/codex";
 import { getTft } from "@/games/tft/data/ddragon";
 import { searchPlayers as searchSc2Players } from "@/games/sc2/pulse/client";
 import { searchCharacters } from "@/games/wow/raiderio";
@@ -161,8 +162,10 @@ async function suggest(source: Source, q: string, lang: Lang): Promise<Suggestio
       return [...mons, ...moves, ...items];
     }
     case "dow4": {
-      const all = FACTIONS.flatMap((f) => UNITS[f.id].map((u) => ({ ...u, faction: f })));
-      return fuzzyRank(q, all, (u) => [u.name, foldText(u.name)], (u) => u.name).map((u) => ({ label: u.name, href: `/dow4/encyclopedie?faction=${u.faction.id}&unit=${encodeURIComponent(u.name)}`, detail: u.faction.name, group: "Dawn of War IV" }));
+      // Units, commanders and buildings of the four factions, found by name or by any other name the sources use.
+      const kind = lang === "en" ? ({ unit: "Unit", commander: "Commander", building: "Building" } as const) : ({ unit: "Unité", commander: "Commandant", building: "Bâtiment" } as const);
+      const all = ALL_ENTRIES.map((e) => ({ e, faction: FACTIONS.find((f) => f.id === e.faction)! }));
+      return fuzzyRank(q, all, ({ e }) => [e.name, foldText(e.name), ...(e.aka ?? [])], ({ e }) => e.name).map(({ e, faction }) => ({ label: e.name, href: entryHref(e), detail: `${faction.name} · ${kind[e.kind]}`, group: "Dawn of War IV" }));
     }
     case "hots":
       return fuzzyRank(q, HEROES, (h) => [h.name, fold(h.name)], (h) => h.name).map((h) => ({ label: h.name, href: `/hots/heros/${h.slug}`, icon: heroPortrait(h.slug), group: "Héros" }));

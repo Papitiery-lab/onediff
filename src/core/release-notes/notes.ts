@@ -29,7 +29,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Dawn of War IV", "Dawn of War IV"),
         items: [
-          b("Une encyclopédie par faction : rôle, bâtiment, forces et faiblesses de chaque unité, avec la source de chaque avis.", "An encyclopedia per faction: role, building, strengths and weaknesses of each unit, with the source of each opinion."),
+          b("Une vraie encyclopédie : 52 unités, 11 commandants et 40 bâtiments des 4 factions, avec PV, armure, coût, armes, forces, faiblesses et l’avis sourcé des créateurs. Filtre par rôle, bâtiment ou coût, et chaque fiche indique la version du jeu : les chiffres de la bêta sont marqués pour que tu saches quoi vérifier.", "A real encyclopedia: 52 units, 11 commanders and 40 buildings across the 4 factions, with HP, armor, cost, weapons, strengths, weaknesses and the sourced opinion of creators. Filter by role, building or cost, and each page shows the game version: beta numbers are flagged so you know what to double-check."),
           b("Les tier lists des créateurs et des builds pas à pas pour chaque faction.", "Creator tier lists and step-by-step builds for each faction."),
           b("Une page Vidéos en français et en anglais, et la recherche du site qui connaît les unités.", "A Videos page in French and English, and a site search that knows the units."),
         ],
