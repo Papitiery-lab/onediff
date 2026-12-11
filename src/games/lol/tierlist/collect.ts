@@ -20,6 +20,13 @@ const APEX = [
   ["masterleagues", "MASTER"],
 ] as const;
 
+/** Riot answered 429 and the wait is too long for this run: stop cleanly, the next run continues. */
+export class RiotLimited extends Error {
+  constructor(public retryAfter: number) {
+    super(`Riot limit (retry after ${retryAfter}s)`);
+  }
+}
+
 export type CollectOptions = {
   platform: Platform;
   /** Current patch, like "16.23": older games are skipped. */
@@ -31,11 +38,13 @@ export type CollectOptions = {
   deadline: number;
   now: number;
   players?: number;
+  /** Most games read in one round: small rounds are saved one by one, so a limit hit never loses the work done. */
+  maxMatches?: number;
   random?: () => number;
 };
 
 export type Sampled = { puuid: string; tier: string };
-export type CollectResult = { platform: Platform; players: number; matches: TierMatch[]; skipped: number };
+export type CollectResult = { platform: Platform; players: number; matches: TierMatch[]; skipped: number; limited?: boolean };
 
 const shuffle = <T,>(xs: T[], random: () => number) => {
   const a = [...xs];
@@ -62,7 +71,7 @@ export async function samplePlayers(o: CollectOptions): Promise<Sampled[]> {
   for (const [list, t] of [[entries ?? [], tier], [league?.entries ?? [], apexTier]] as const) {
     for (const e of list) if (e.puuid && !seen.has(e.puuid)) (seen.add(e.puuid), out.push({ puuid: e.puuid, tier: t }));
   }
-  return shuffle(out, random).slice(0, o.players ?? 40);
+  return shuffle(out, random).slice(0, o.players ?? 8);
 }
 
 /** Runs tasks with at most `limit` at once. */
@@ -82,45 +91,78 @@ async function pool<T, R>(items: T[], limit: number, fn: (x: T) => Promise<R>): 
 
 export async function collect(o: CollectOptions): Promise<CollectResult> {
   const region = PLATFORMS[o.platform].region;
-  const players = await samplePlayers(o);
+  let limited = false;
+  const safe = async <T,>(f: () => Promise<T>, fallback: T): Promise<T> => {
+    try {
+      return await f();
+    } catch (e) {
+      if (e instanceof RiotLimited) {
+        limited = true;
+        return fallback;
+      }
+      throw e;
+    }
+  };
+  const players = await safe(() => samplePlayers(o), [] as Sampled[]);
   // Two weeks back is enough for one patch.
   const since = Math.floor(o.now / 1000) - 14 * 24 * 3600;
   const tierOf = new Map<string, string>();
-  const idLists = await pool(players, 5, (pl) =>
-    Date.now() > o.deadline
+  const idLists = await pool(players, 3, (pl) =>
+    Date.now() > o.deadline || limited
       ? Promise.resolve([] as string[])
-      : o.get<string[]>(region, `/lol/match/v5/matches/by-puuid/${pl.puuid}/ids?queue=420&type=ranked&startTime=${since}&count=20`).then((x) => {
-          for (const id of x ?? []) if (!tierOf.has(id)) tierOf.set(id, pl.tier);
-          return x ?? [];
-        }),
+      : safe(
+          () =>
+            o.get<string[]>(region, `/lol/match/v5/matches/by-puuid/${pl.puuid}/ids?queue=420&type=ranked&startTime=${since}&count=10`).then((x) => {
+              for (const id of x ?? []) if (!tierOf.has(id)) tierOf.set(id, pl.tier);
+              return x ?? [];
+            }),
+          [] as string[],
+        ),
   );
   const ids = [...new Set(idLists.flat())];
-  const known = await o.known(ids);
-  const todo = ids.filter((id) => !known.has(id));
+  const known = limited ? new Set<string>() : await o.known(ids);
+  const todo = ids.filter((id) => !known.has(id)).slice(0, o.maxMatches ?? 40);
   let skipped = 0;
   const matches: TierMatch[] = [];
-  await pool(todo, 8, async (id) => {
-    if (Date.now() > o.deadline) return;
-    const m = await o.get<TierMatch>(region, `/lol/match/v5/matches/${encodeURIComponent(id)}`);
+  await pool(todo, 3, async (id) => {
+    if (Date.now() > o.deadline || limited) return;
+    const m = await safe(() => o.get<TierMatch>(region, `/lol/match/v5/matches/${encodeURIComponent(id)}`), null);
     if (!m) return;
     if (patchOf(m.info.gameVersion) !== o.patch) skipped++;
     matches.push({ ...m, tier: tierOf.get(id) });
   });
-  return { platform: o.platform, players: players.length, matches, skipped };
+  return { platform: o.platform, players: players.length, matches, skipped, limited };
 }
 
-/** Riot GET with the production key; waits and retries once on 429. */
-export function riotGet(key: string): RiotGet {
-  return async function get<T>(host: string, path: string, retry = true): Promise<T | null> {
+/**
+ * Riot GET made for a PERSONAL key (100 requests per 2 minutes per region, 20 per second): calls to one host are spaced
+ * (default 1.3 s), a 429 waits for Retry-After and tries again, and a wait that is too long (past `maxWaitMs`) throws
+ * RiotLimited so the run stops cleanly and the next one resumes (known games are never read twice).
+ */
+export function riotGet(key: string, opts: { spacingMs?: number; maxWaitMs?: number; sleep?: (ms: number) => Promise<void> } = {}): RiotGet {
+  const spacing = opts.spacingMs ?? 1300;
+  const maxWait = opts.maxWaitMs ?? 30_000;
+  const sleep = opts.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
+  const nextFree = new Map<string, number>();
+  /** Reserves the next slot of a host: concurrent callers queue one behind the other. */
+  const slot = async (host: string) => {
+    const at = Math.max(Date.now(), nextFree.get(host) ?? 0);
+    nextFree.set(host, at + spacing);
+    if (at > Date.now()) await sleep(at - Date.now());
+  };
+  return async function get<T>(host: string, path: string, attempt = 0): Promise<T | null> {
+    await slot(host);
     const res = await fetch(`https://${host}.api.riotgames.com${path}`, {
       cache: "no-store",
       headers: { "X-Riot-Token": key, "User-Agent": "1DIFF (site non commercial)" },
     });
     if (res.status === 404) return null;
-    if (res.status === 429 && retry) {
-      const wait = Math.min(Number(res.headers.get("Retry-After") ?? "5"), 20);
-      await new Promise((r) => setTimeout(r, wait * 1000));
-      return (get as (h: string, p: string, r: boolean) => Promise<T | null>)(host, path, false);
+    if (res.status === 429) {
+      const retryAfter = Number(res.headers.get("Retry-After") ?? "5") || 5;
+      if (attempt >= 2 || retryAfter * 1000 > maxWait) throw new RiotLimited(retryAfter);
+      // The whole host waits, not only this call.
+      nextFree.set(host, Math.max(nextFree.get(host) ?? 0, Date.now() + retryAfter * 1000));
+      return (get as (h: string, p: string, a: number) => Promise<T | null>)(host, path, attempt + 1);
     }
     if (!res.ok) throw new Error(`Riot ${res.status} sur ${path.split("?")[0]}`);
     return (await res.json()) as T;
