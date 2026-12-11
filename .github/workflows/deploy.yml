@@ -53,3 +53,7 @@ jobs:
           printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new "$VPS_USER@$VPS_HOST" \
             "cd /opt/1diff && docker compose pull app && docker compose up -d && docker image prune -f"
+          # Keep the web server's rules (deploy/Caddyfile) in step with the repo; if they do not validate, the old ones stay.
+          ssh -i ~/.ssh/deploy_key "$VPS_USER@$VPS_HOST" "cat > /opt/1diff/Caddyfile.new" < deploy/Caddyfile
+          ssh -i ~/.ssh/deploy_key "$VPS_USER@$VPS_HOST" \
+            "cd /opt/1diff && docker compose exec -T caddy caddy validate --config /dev/stdin --adapter caddyfile < Caddyfile.new && cat Caddyfile.new > Caddyfile && docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile; rm -f Caddyfile.new"
