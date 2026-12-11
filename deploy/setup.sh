@@ -21,8 +21,9 @@ fi
 usermod -aG docker ubuntu
 mkdir -p /opt/1diff && chown ubuntu:ubuntu /opt/1diff && cd /opt/1diff
 # Daily job (was the Vercel cron): rebuilds the LoL tier list at 04:17.
+# (The secret is read with grep, never by sourcing .env: values there may contain spaces or ";".)
 cat > /etc/cron.d/1diff <<'C'
-17 4 * * * root . /opt/1diff/.env 2>/dev/null; curl -fsS -m 600 -H "Authorization: Bearer ${CRON_SECRET}" http://127.0.0.1:3000/api/lol/tier-list >> /var/log/1diff-cron.log 2>&1
+17 4 * * * root curl -fsS -m 600 -H "Authorization: Bearer $(grep '^CRON_SECRET=' /opt/1diff/.env | cut -d= -f2-)" http://127.0.0.1:3000/api/lol/tier-list >> /var/log/1diff-cron.log 2>&1
 C
 chmod 644 /etc/cron.d/1diff
 echo "Done. Next: copy docker-compose.yml, Caddyfile and .env into /opt/1diff, then: docker compose up -d"
