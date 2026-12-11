@@ -1,5 +1,6 @@
 import type { CreatorChannel } from "./channel-feed";
 import { CHANNELS } from "@/games/aoe4/youtube/channels";
+import { DOW4_CHANNELS } from "@/games/dow4/youtube/channels";
 import { HOTS_CHANNELS } from "@/games/hots/youtube/channels";
 import { LOL_CHANNELS } from "@/games/lol/youtube/channels";
 import { SC2_CHANNELS } from "@/games/sc2/youtube/channels";
@@ -12,6 +13,7 @@ export const FOLLOWED: { game: string; label: string; href: string; channels: Cr
   { game: "aoe4", label: "Age of Empires IV", href: "/aoe4/videos", channels: CHANNELS.map((c) => ({ ...c, keep: c.keep === "all" ? undefined : c.keep })) },
   { game: "sc2", label: "StarCraft II", href: "/sc2/videos", channels: SC2_CHANNELS },
   { game: "hots", label: "Heroes of the Storm", href: "/hots/videos", channels: HOTS_CHANNELS },
+  { game: "dow4", label: "Dawn of War IV", href: "/dow4/videos", channels: DOW4_CHANNELS },
   { game: "lol", label: "League of Legends", href: "/lol/videos", channels: LOL_CHANNELS },
   { game: "tft", label: "Teamfight Tactics", href: "/tft/videos", channels: TFT_CHANNELS },
   { game: "wow", label: "World of Warcraft", href: "/wow/videos", channels: WOW_CHANNELS },

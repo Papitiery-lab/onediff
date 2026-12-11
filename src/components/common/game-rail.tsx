@@ -13,6 +13,7 @@ export const RAIL = [
   { id: "pokemon-champions", href: "/pokemon-champions", short: "PKM", name: "Pokémon Champions", color: "bg-game-pkm text-white" },
   { id: "tft", href: "/tft", short: "TFT", name: "Teamfight Tactics", color: "bg-game-tft text-white" },
   { id: "hots", href: "/hots", short: "HotS", name: "Heroes of the Storm", color: "bg-game-hots text-white" },
+  { id: "dow4", href: "/dow4", short: "DoW", name: "Dawn of War IV", color: "bg-game-dow4 text-white" },
   { id: "wow", href: "/wow", short: "WoW", name: "World of Warcraft", color: "bg-game-wow text-white" },
   { id: "wow-forever", href: "/wow/forever", short: "WoW∞", name: "WoW Forever", color: "bg-game-wow text-white" },
 ];

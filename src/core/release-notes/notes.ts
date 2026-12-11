@@ -20,6 +20,24 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-11",
+    title: b("Dawn of War IV arrive en bêta", "Dawn of War IV arrives in beta"),
+    summary: b(
+      "Choisis ta faction et progresse : les unités des Space Marines, des Orks, des Necrons et de l'Adeptus Mechanicus, les tier lists, les builds et les vidéos des créateurs.",
+      "Pick your faction and improve: the units of the Space Marines, Orks, Necrons and Adeptus Mechanicus, tier lists, builds and creators' videos.",
+    ),
+    groups: [
+      {
+        title: b("Dawn of War IV", "Dawn of War IV"),
+        items: [
+          b("Une encyclopédie par faction : rôle, bâtiment, forces et faiblesses de chaque unité, avec la source de chaque avis.", "An encyclopedia per faction: role, building, strengths and weaknesses of each unit, with the source of each opinion."),
+          b("Les tier lists des créateurs et des builds pas à pas pour chaque faction.", "Creator tier lists and step-by-step builds for each faction."),
+          b("Une page Vidéos en français et en anglais, et la recherche du site qui connaît les unités.", "A Videos page in French and English, and a site search that knows the units."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-11",
     title: b("Tes personnages WoW sur ton profil", "Your WoW characters on your profile"),
     summary: b(
       "Dans « Mes niveaux », chaque jeu a maintenant son bloc. Pour WoW, tu retrouves tous tes personnages Battle.net avec classe, spé, niveau, cote Mythique+ et cote PvP.",

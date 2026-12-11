@@ -70,6 +70,11 @@ type SeoKey =
   | "sc2"
   | "tft"
   | "hots"
+  | "dow4"
+  | "dow4Encyclopedia"
+  | "dow4TierLists"
+  | "dow4Guides"
+  | "dow4Videos"
   | "wow"
   | "patches";
 
