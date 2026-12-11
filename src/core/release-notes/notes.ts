@@ -39,6 +39,13 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("Dawn of War IV, visuels et vidéos", "Dawn of War IV, artwork and videos"),
+        items: [
+          b("Un visuel dessiné par 1DIFF sur chaque carte et chaque fiche de l'encyclopédie.", "Artwork drawn by 1DIFF on every encyclopedia card and page."),
+          b("Les vidéos de Marinelord, AlphaCast, VortiX, Bidal, zuka, Turin et d'autres, avec uniquement leurs vidéos Dawn of War IV.", "Videos from Marinelord, AlphaCast, VortiX, Bidal, zuka, Turin and more, with only their Dawn of War IV videos."),
+        ],
+      },
+      {
         title: b("League of Legends · vitesse", "League of Legends · speed"),
         items: [
           b("Les profils LoL et l'onglet Regarder se chargent plus vite : les parties déjà vues sont lues en une fois et le classement des meilleurs est gardé dix minutes.", "LoL profiles and the Watch tab load faster: games already seen are read in one go and the top ladder is kept for ten minutes."),

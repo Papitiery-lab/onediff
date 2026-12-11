@@ -7,7 +7,7 @@ import type { Lang } from "@/i18n/format";
 import { factionOf, tx } from "@/games/dow4/data";
 import { BUILDING_KINDS, COST_BRACKETS, ROLES, buildingsOf, commandersOf, costBracket, entryByName, entryHref, unitsOf, type BuildingKind, type CostBracket, type Entry, type RoleId } from "@/games/dow4/codex";
 import { FactionTabs } from "@/games/dow4/components/faction-tabs";
-import { Emblem } from "@/games/dow4/components/emblem";
+import { EntryArt } from "@/games/dow4/components/entry-art";
 import { TierBadge, Unsure, VersionBadge, costParts, hpShort, isUncertain } from "@/games/dow4/components/entry-ui";
 
 export async function generateMetadata() {
@@ -103,7 +103,7 @@ async function Dow4EncyclopediaContent({ searchParams }: { searchParams: Promise
                     href={entryHref(e)}
                     className="relative flex h-full min-h-20 flex-col gap-1.5 overflow-hidden border border-border bg-card px-3.5 py-3 transition-transform hover:translate-x-0.5 hover:border-(--c) [clip-path:polygon(8px_0,100%_0,100%_calc(100%-8px),calc(100%-8px)_100%,0_100%,0_8px)]"
                   >
-                    <Emblem faction={f.id} className="pointer-events-none absolute -right-3 -bottom-3 size-16 text-(--c) opacity-10" />
+                    <EntryArt entry={e} className="-mx-3.5 -mt-3 mb-1 w-[calc(100%+1.75rem)] border-0 border-b" />
                     <span className="flex items-center gap-2">
                       {e.tier && <TierBadge tier={e.tier} />}
                       <b className="min-w-0 flex-1 font-semibold">{e.name}</b>

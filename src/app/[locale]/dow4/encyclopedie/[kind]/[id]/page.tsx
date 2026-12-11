@@ -5,7 +5,7 @@ import { seoMetadata } from "@/core/site/seo";
 import { intlLocale, type Lang } from "@/i18n/format";
 import { factionOf, tx } from "@/games/dow4/data";
 import { ALL_ENTRIES, KIND_SLUG, SLUG_KIND, entryById, entryHref, madeIn, producedBy, sourceLabel, type Entry, type Ref } from "@/games/dow4/codex";
-import { Emblem } from "@/games/dow4/components/emblem";
+import { EntryArt } from "@/games/dow4/components/entry-art";
 import { TierBadge, Unsure, VersionBadge, costParts, isUncertain } from "@/games/dow4/components/entry-ui";
 
 export const generateStaticParams = () => ALL_ENTRIES.map((e) => ({ kind: KIND_SLUG[e.kind], id: e.id }));
@@ -73,7 +73,7 @@ export default async function Dow4EntryPage({ params }: PageProps<"/[locale]/dow
       </p>
 
       <article className="dow-panel relative overflow-hidden p-5 sm:p-6">
-        <Emblem faction={f.id} className="pointer-events-none absolute -top-4 -right-4 size-44 text-(--c) opacity-15" />
+        <EntryArt entry={e} size="hero" className="-mx-5 -mt-5 mb-4 w-[calc(100%+2.5rem)] border-0 border-b sm:-mx-6 sm:-mt-6 sm:w-[calc(100%+3rem)]" />
         <div className="flex flex-wrap items-center gap-2">
           {e.tier && <TierBadge tier={e.tier} />}
           <VersionBadge ver={e.ver} />
