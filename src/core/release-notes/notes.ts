@@ -34,16 +34,6 @@ export const NOTES: ReleaseNote[] = [
           b("Une page Vidéos en français et en anglais, et la recherche du site qui connaît les unités.", "A Videos page in French and English, and a site search that knows the units."),
         ],
       },
-    ],
-  },
-  {
-    date: "2026-12-11",
-    title: b("Tes personnages WoW sur ton profil", "Your WoW characters on your profile"),
-    summary: b(
-      "Dans « Mes niveaux », chaque jeu a maintenant son bloc. Pour WoW, tu retrouves tous tes personnages Battle.net avec classe, spé, niveau, cote Mythique+ et cote PvP.",
-      "In “My levels”, each game now has its own block. For WoW, you see all your Battle.net characters with class, spec, level, Mythic+ score and PvP rating.",
-    ),
-    groups: [
       {
         title: b("WoW", "WoW"),
         items: [
