@@ -147,6 +147,12 @@ export const NOTES: ReleaseNote[] = [
           b("WoW : liste de tous tes personnages, avec spé, niveau d'objet, cote M+ et meilleure cote PvP pour tes personnages principaux.", "WoW: a list of all your characters, with spec, item level, M+ score and best PvP rating for your main characters."),
         ],
       },
+      {
+        title: b("League of Legends · en direct", "League of Legends · live"),
+        items: [
+          b("Partie en direct : depuis un profil, vois la partie d'un joueur en cours avec les 10 champions, les équipes, les bans et le rang de chacun.", "Live game: from a profile, see a player's game in progress with the 10 champions, the teams, the bans and everyone's rank."),
+        ],
+      },
     ],
   },
   {

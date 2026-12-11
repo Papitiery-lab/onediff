@@ -4566,6 +4566,7 @@
   "LolProfile": {
     "topPercent": "≈ Top {n} % des joueurs classés",
     "decimal": ",",
+    "live": "Partie en direct",
     "history": "Historique des rangs",
     "historyEmpty": "Pas encore d'historique : ton rang est enregistré à chaque visite de ce profil, il se construira au fil des jours.",
     "peak": "Meilleur rang :",
@@ -4715,5 +4716,18 @@
     "buildingLabel": "Bâtiment :",
     "videosTitle": "Vidéos",
     "footer": "Données de la communauté, sources citées. Non affilié aux éditeurs du jeu. Les emblèmes sont redessinés par 1DIFF."
+  },
+  "LolLive": {
+    "back": "Retour au profil",
+    "unknown": "Ce joueur est introuvable.",
+    "notPlaying": "Pas de partie en cours pour l'instant. Reviens quand il lance une partie.",
+    "live": "EN DIRECT",
+    "minutes": "{n} min de jeu",
+    "myTeam": "Son équipe",
+    "enemyTeam": "Équipe adverse",
+    "unranked": "–",
+    "bans": "Bans",
+    "refresh": "Recharge la page pour suivre la partie.",
+    "button": "Partie en direct"
   }
 }

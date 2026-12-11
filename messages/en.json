@@ -4566,6 +4566,7 @@
   "LolProfile": {
     "topPercent": "≈ Top {n}% of ranked players",
     "decimal": ".",
+    "live": "Live game",
     "history": "Rank history",
     "historyEmpty": "No history yet: your rank is saved each time this profile is opened, so it builds up over the days.",
     "peak": "Best rank:",
@@ -4715,5 +4716,18 @@
     "buildingLabel": "Building:",
     "videosTitle": "Videos",
     "footer": "Community data, sources cited. Not affiliated with the game’s publishers. Emblems are redrawn by 1DIFF."
+  },
+  "LolLive": {
+    "back": "Back to profile",
+    "unknown": "This player could not be found.",
+    "notPlaying": "No game in progress right now. Come back when a game starts.",
+    "live": "LIVE",
+    "minutes": "{n} min played",
+    "myTeam": "Their team",
+    "enemyTeam": "Opposing team",
+    "unranked": "–",
+    "bans": "Bans",
+    "refresh": "Reload the page to follow the game.",
+    "button": "Live game"
   }
 }
