@@ -5,6 +5,22 @@
 
 onediff.app {
 	encode zstd gzip
+
+	# Pages are part static, part per player (the header knows who is signed in), but Next gives them the static part's ETag.
+	# The browser then asked "has it changed?", got "304 not modified" and kept the signed-out page after a sign-in until Ctrl+F5.
+	# So pages carry no ETag and are never answered 304; build files, images and brand files keep their normal caching.
+	@pages {
+		not path /_next/static/* /_next/image /brand/* /app-icons/*
+		not path_regexp \.[A-Za-z0-9]+$
+	}
+	request_header @pages -If-None-Match
+	request_header @pages -If-Modified-Since
+	header @pages {
+		-ETag
+		Cache-Control "private, no-cache"
+		defer
+	}
+
 	reverse_proxy app:3000
 }
 
