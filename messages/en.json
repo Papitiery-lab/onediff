@@ -4852,5 +4852,20 @@
     "bans": "Bans",
     "refresh": "Reload the page to follow the game.",
     "button": "Live game"
+  },
+  "LolChampStats": {
+    "title": "1DIFF stats",
+    "scope": "Counted by 1DIFF over {n} ranked games, Emerald and above, patch {patch}.",
+    "roles": "Role",
+    "roleTOP": "Top",
+    "roleJUNGLE": "Jungle",
+    "roleMIDDLE": "Mid",
+    "roleBOTTOM": "ADC",
+    "roleUTILITY": "Support",
+    "runes": "Runes (pick · win)",
+    "items": "Finished items (pick · win)",
+    "matchups": "Lane matchups (win rate)",
+    "games": "{n} games",
+    "note": "Numbers get sharper every night with new games."
   }
 }
