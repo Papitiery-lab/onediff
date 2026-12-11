@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Menus", "Menus"),
+        items: [
+          b("Tous les jeux ont maintenant les mêmes onglets et sous-menus qu'Age of Empires IV (Mon profil, Méta, Apprendre, Outils, Compétition). Ce qui n'existe pas encore pour un jeu est grisé avec « Bientôt ».", "Every game now has the same tabs and sub-menus as Age of Empires IV (My profile, Meta, Learn, Tools, Competition). What a game does not have yet is greyed out with \"Soon\"."),
+        ],
+      },
+      {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
           b("« Mes parties » t'amène maintenant directement à la liste de tes parties, et non plus sur ton profil ou ton compte.", "\"My games\" now takes you straight to your list of games, no longer to your profile or account."),

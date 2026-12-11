@@ -18,6 +18,8 @@ export type GameLink = {
   group?: string;
   /** Other path prefixes that belong to this page. */
   match?: string[];
+  /** The label of the AoE IV menu line this page fills, when its own label differs (see completeNav). */
+  as?: string;
   /** Waiting for a key or for data: greyed out, not a link (the page itself says "Bientôt"). */
   soon?: boolean;
 };

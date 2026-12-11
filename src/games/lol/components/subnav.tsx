@@ -1,7 +1,7 @@
 import { OPEN } from "@/core/site/features";
 import { useTranslations } from "next-intl";
 import { GameTabs, type GameNav } from "@/components/common/game-tabs";
-import { localizeNav } from "@/components/common/game-nav";
+import { completeNav, localizeNav } from "@/components/common/game-nav";
 
 /** LoL: the same six words as every game (Accueil, Mon profil, Méta, Apprendre, Outils, Compétition), for the tabs that have pages so far. */
 /** Labels are keys of the "Nav" messages. */
@@ -18,7 +18,6 @@ export const LOL_NAV: GameNav = {
       icon: "meta",
       links: [
         { href: "/lol/tier-list", label: "tierList" },
-        { href: "/lol/patchs", label: "patches" },
       ],
     },
     {
@@ -26,7 +25,8 @@ export const LOL_NAV: GameNav = {
       href: "/lol/champions",
       icon: "learn",
       links: [
-        { href: "/lol/champions", label: "champions" },
+        { href: "/lol/patchs", label: "patches" },
+        { href: "/lol/champions", label: "champions", as: "encyclopedia" },
         { href: "/lol/objets", label: "items" },
         { href: "/lol/runes", label: "runes" },
         { href: "/lol/regarder", label: "watch" },
@@ -47,5 +47,5 @@ export const LOL_NAV: GameNav = {
 
 export function LolSubnav() {
   const t = useTranslations("Nav");
-  return <GameTabs nav={localizeNav(LOL_NAV, t)} />;
+  return <GameTabs nav={localizeNav(completeNav(LOL_NAV), t)} />;
 }

@@ -12,7 +12,7 @@ export const SC2_NAV: GameNav = {
       label: "meta",
       href: "/sc2/meta",
       icon: "meta",
-      links: [{ href: "/sc2/meta", label: "sc2Meta", desc: "sc2MetaDesc" }],
+      links: [{ href: "/sc2/meta", label: "sc2Meta", as: "tierList", desc: "sc2MetaDesc" }],
     },
     {
       label: "learn",
