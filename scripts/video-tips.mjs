@@ -6,6 +6,11 @@
 //   node scripts/video-tips.mjs --game lol                 # channels of scripts/video-tips/<game>.json, newest videos
 //   node scripts/video-tips.mjs --game lol --ids a,b,c     # chosen video ids (for example the whole back catalog from yt-dlp)
 //   node scripts/video-tips.mjs --game aoe4 --limit 10 --dry   # only list what would be read
+//   node scripts/video-tips.mjs --game lol --subs-only --limit 10   # FREE mode: only saves the cleaned subtitles (no API key)
+//
+// Free mode (--subs-only): no Anthropic key, no summary. The subtitles of each video are saved as text files in
+// transcripts/<game>/ (one file per video, plus "lot-*.txt" files that group about a dozen videos to hand over in one go),
+// and the tips are extracted afterwards in a Claude conversation.
 //
 // Needs on the machine that runs it: yt-dlp (transcripts), ANTHROPIC_API_KEY (the summary). YouTube blocks cloud servers:
 // run it on a normal computer. Cost: one small-model call per video, never repeated (state in scripts/video-tips/state).
@@ -27,6 +32,8 @@ if (!game || game === true) {
 }
 const limit = Number(arg("limit", 20));
 const dry = arg("dry", false) === true;
+const subsOnly = arg("subs-only", false) === true;
+const subsDir = typeof arg("out", false) === "string" ? arg("out") : join(root, "transcripts", game);
 const MODEL = process.env.TIPS_MODEL || "claude-haiku-5-5";
 
 const configPath = join(root, "scripts/video-tips", `${game}.json`);
@@ -39,6 +46,7 @@ const config = JSON.parse(readFileSync(configPath, "utf8"));
 const statePath = join(root, "scripts/video-tips/state", `${game}.json`);
 const outPath = join(root, "src/core/tips", `${game}.json`);
 const state = existsSync(statePath) ? JSON.parse(readFileSync(statePath, "utf8")) : { done: {} };
+state.subs ??= {};
 const tips = existsSync(outPath) ? JSON.parse(readFileSync(outPath, "utf8")) : [];
 const save = () => {
   mkdirSync(dirname(statePath), { recursive: true });
@@ -119,10 +127,40 @@ const ids = arg("ids", null);
 if (typeof ids === "string") videos = ids.split(",").map((id) => ({ id: id.trim(), title: id.trim(), channel: "" }));
 else videos = (await Promise.all(config.channels.map((c) => latest(c).catch((e) => (console.error(e.message), []))))).flat();
 
-const todo = videos.filter((v) => !state.done[v.id] && (typeof ids === "string" || worth(v))).slice(0, limit);
+const todo = videos.filter((v) => !(subsOnly ? state.subs[v.id] : state.done[v.id]) && (typeof ids === "string" || worth(v))).slice(0, limit);
 console.log(`${videos.length} vidéos, ${todo.length} à lire (déjà lues ou écartées par le titre : ${videos.length - todo.length}).`);
 if (dry) for (const v of todo) console.log(`- ${v.id} ${v.channel} · ${v.title}`);
-else
+else if (subsOnly) {
+  mkdirSync(subsDir, { recursive: true });
+  const safe = (x) => x.replace(/[^a-z0-9]+/gi, "-").slice(0, 40);
+  const fresh = [];
+  for (const v of todo) {
+    const text = transcript(v.id);
+    if (!text || text.length < 2000) {
+      state.subs[v.id] = "no-transcript";
+      console.log(`× ${v.id} pas de sous-titres`);
+      continue;
+    }
+    const body = `# ${v.title}\n# ${v.channel}\n# https://www.youtube.com/watch?v=${v.id}\n\n${text}\n`;
+    writeFileSync(join(subsDir, `${safe(v.channel || "video")}__${v.id}.txt`), body);
+    fresh.push(body);
+    state.subs[v.id] = "ok";
+    console.log(`✓ ${v.id} ${Math.round(text.length / 1000)} k caractères · ${v.title}`);
+    mkdirSync(dirname(statePath), { recursive: true });
+    writeFileSync(statePath, JSON.stringify(state, null, 1));
+  }
+  // Groups of about 300 000 characters (~12 videos): one file to hand over at a time.
+  const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
+  let part = 1;
+  let acc = "";
+  const flush = () => acc && (writeFileSync(join(subsDir, `lot-${stamp}-${part++}.txt`), acc), (acc = ""));
+  for (const b of fresh) {
+    if (acc.length + b.length > 300_000) flush();
+    acc += `\n\n=====\n${b}`;
+  }
+  flush();
+  console.log(`${fresh.length} sous-titres enregistrés dans ${subsDir}`);
+} else
   for (const v of todo) {
     const text = transcript(v.id);
     if (!text || text.length < 2000) {
