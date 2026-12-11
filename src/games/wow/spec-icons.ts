@@ -1,3 +1,5 @@
+import { CLASS_ICON_IDS, SPEC_ICON_IDS } from "@/games/wow/icon-ids";
+
 /**
  * Fallback icons for the 40 specializations: the public Blizzard icon CDN, used when the Blizzard media API did not answer
  * (it is key-bound and rate-limited, and a partial answer used to leave empty squares).
@@ -45,10 +47,18 @@ export const SPEC_ICON_FILES: Record<string, string> = {
   "Warrior|Protection": "ability_warrior_defensivestance",
 };
 
-/** The 40th specialization (Demon Hunter Devourer) has no known file name yet: it falls back to the Blizzard API icon, then to initials. */
+const CDN = "https://render.worldofwarcraft.com/us/icons/56";
+/** The icon of a spec on the public CDN: its known file name, else its file id read from Blizzard once (icon-ids.ts), so no spec is ever without one. */
 export const specIconUrl = (cls: string, spec: string): string | null => {
   const f = SPEC_ICON_FILES[`${cls}|${spec}`];
-  return f ? `https://render.worldofwarcraft.com/us/icons/56/${f}.jpg` : null;
+  if (f) return `${CDN}/${f}.jpg`;
+  const id = SPEC_ICON_IDS[`${cls}|${spec}`];
+  return id ? `${CDN}/${id}.jpg` : null;
+};
+/** The icon of a class on the public CDN, from its file id (icon-ids.ts). */
+export const classIconUrl = (cls: string): string | null => {
+  const id = CLASS_ICON_IDS[cls];
+  return id ? `${CDN}/${id}.jpg` : null;
 };
 
 /** Two-letter label for the fallback badge: "Fire" -> "Fi", "Beast Mastery" -> "BM". Pure. */

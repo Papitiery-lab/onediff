@@ -25,8 +25,8 @@ describe("spec icons", () => {
       expect(specIconUrl(c, s) !== null || initials(s, c).length === 2, `${c} ${s}`).toBe(true);
     }
   });
-  it("has an icon for every spec but the newest, each file distinct", () => {
-    expect(all.filter(([c, s]) => !specIconUrl(c, s))).toEqual([["Demon Hunter", "Devourer"]]);
+  it("has an icon for every spec, each file distinct", () => {
+    expect(all.filter(([c, s]) => !specIconUrl(c, s))).toEqual([]);
     expect(new Set(Object.values(SPEC_ICON_FILES)).size).toBe(Object.keys(SPEC_ICON_FILES).length);
   });
   it("makes two-letter initials", () => {

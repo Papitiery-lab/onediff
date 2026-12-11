@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { wfetch } from "./http";
 import { token, isSpecBracket, type PvpBracketId } from "@/games/wow/blizzard";
 import { getPvpSpecUsage } from "@/games/wow/pvp";
 import { buildStats, type BuildItem, type BuildStats, type Info, type TalentPick, type TopBuild } from "@/games/wow/topbuilds";
@@ -191,7 +192,7 @@ export type PvpBuild = { players: number; season: number; stats: Record<Lang, Bu
 
 async function bget<T>(url: string, t: string): Promise<T | null> {
   try {
-    const r = await fetch(url, { headers: { Authorization: `Bearer ${t}` } });
+    const r = await wfetch(url, { headers: { Authorization: `Bearer ${t}` } });
     return r.ok ? ((await r.json()) as T) : null;
   } catch {
     return null;
@@ -263,8 +264,10 @@ export async function getPvpSpecBuild(bracket: PvpBracketId, cls: string, spec: 
       who = (usage?.specs.find((s) => s.cls === cls && s.spec === spec)?.players ?? []).slice(0, PVP_BUILD_SAMPLE + 10);
     }
     if (who.length < 3) throw new Error(`no ${bracket} players for ${spec} ${cls}`);
-    const { players, stats } = await readSpecBuild(t, who, cls, spec);
-    cacheLife({ stale: 3600, revalidate: 24 * 3600, expire: 48 * 3600 });
+    const { players, stats, complete } = await readSpecBuild(t, who, cls, spec);
+    // Icons missing: tried again soon, not kept for a day.
+    if (complete) cacheLife({ stale: 3600, revalidate: 24 * 3600, expire: 48 * 3600 });
+    else cacheLife({ stale: 0, revalidate: 120, expire: 600 });
     return { players, season, stats };
   } catch (e) {
     console.error(e);
@@ -277,7 +280,7 @@ export async function getPvpSpecBuild(bracket: PvpBracketId, cls: string, spec: 
  * Reads the profiles of a list of players of one spec (equipment, talents, race) from Blizzard and aggregates them, in both languages,
  * with the icons of what is shown. Not cached by itself: the caller keeps ONE cache entry for the result. Throws when too few can be read.
  */
-export async function readSpecBuild(t: string, who: { name: string; realmSlug: string }[], cls: string, spec: string, region = "eu"): Promise<{ players: number; stats: Record<Lang, BuildStats> }> {
+export async function readSpecBuild(t: string, who: { name: string; realmSlug: string }[], cls: string, spec: string, region = "eu"): Promise<{ players: number; stats: Record<Lang, BuildStats>; complete: boolean }> {
     if (who.length < 3) throw new Error(`no players for ${spec} ${cls}`);
     const read = await pool(who, 10, async (w) => {
       const base = `https://${region}.api.blizzard.com/profile/wow/character/${encodeURIComponent(w.realmSlug)}/${encodeURIComponent(w.name.toLowerCase())}`;
@@ -296,11 +299,20 @@ export async function readSpecBuild(t: string, who: { name: string; realmSlug: s
     // Icons of the talents (spells) that were picked, in one pass, 10 at a time.
     const spells = [...new Set(ok.flatMap((x) => [...x.loadout.class, ...x.loadout.spec, ...x.loadout.hero].map((q) => q.spellId ?? 0).concat(x.loadout.pvp.map((q) => q.spellId ?? 0))))].filter(Boolean);
     const icons = new Map<number, string>();
-    await pool(spells, 10, async (id) => {
-      const m = await bget<{ assets?: { key?: string; file_data_id?: number }[] }>(`https://${region}.api.blizzard.com/data/wow/media/spell/${id}?namespace=static-${region}`, t);
-      const f = m?.assets?.find((a) => a.key === "icon")?.file_data_id;
-      if (f) icons.set(id, String(f));
-    });
+    const readIcons = async (kind: "spell" | "item", ids: number[], into: Map<number, string>) => {
+      // A pass, then two more for the ones Blizzard did not answer (a refused call used to leave an empty square for a whole day).
+      let todo = ids.filter((id) => !into.has(id));
+      for (let pass = 0; pass < 3 && todo.length > 0; pass++) {
+        await pool(todo, pass === 0 ? 10 : 4, async (id) => {
+          const m = await bget<{ assets?: { key?: string; file_data_id?: number }[] }>(`https://${region}.api.blizzard.com/data/wow/media/${kind}/${id}?namespace=static-${region}`, t);
+          const f = m?.assets?.find((a) => a.key === "icon")?.file_data_id;
+          if (f) into.set(id, String(f));
+        });
+        todo = ids.filter((id) => !into.has(id));
+      }
+      return todo.length;
+    };
+    const spellMissing = await readIcons("spell", spells, icons);
     const stats = {} as Record<Lang, BuildStats>;
     for (const lang of ["en", "fr"] as const) {
       const builds = ok.flatMap((x) => {
@@ -312,15 +324,11 @@ export async function readSpecBuild(t: string, who: { name: string; realmSlug: s
     // Icons of the items and gems shown (top of each slot only).
     const ids = [...new Set([...stats.en.items.flatMap((g) => g.items.map((i) => i.id)), ...stats.en.gems.map((g) => g.id)])];
     const itemIcon = new Map<number, string>();
-    await pool(ids, 10, async (id) => {
-      const m = await bget<{ assets?: { key?: string; file_data_id?: number }[] }>(`https://${region}.api.blizzard.com/data/wow/media/item/${id}?namespace=static-${region}`, t);
-      const f = m?.assets?.find((a) => a.key === "icon")?.file_data_id;
-      if (f) itemIcon.set(id, String(f));
-    });
+    const itemMissing = await readIcons("item", ids, itemIcon);
     for (const lang of ["en", "fr"] as const) {
       for (const g of stats[lang].items) for (const i of g.items) i.icon = itemIcon.get(i.id) ?? null;
       for (const g of stats[lang].gems) g.icon = itemIcon.get(g.id) ?? null;
     }
-    return { players: ok.length, stats };
+    return { players: ok.length, stats, complete: spellMissing + itemMissing === 0 };
 }
 export type { Info };

@@ -371,17 +371,21 @@ const toNodes = (v: RawNode[] | undefined): TalentNode[] =>
   });
 
 /** The talent tree of one specialization (class tree and spec tree with node positions), from the game data. Cached for days. */
-export async function getTalentTree(specId: number, locale = "fr_FR", region = "eu"): Promise<TalentTree | null> {
+/** `_v`: cache version, bumped when the shape of the result changes (2: hero nodes out of the spec tree). */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export async function getTalentTree(specId: number, locale = "fr_FR", region = "eu", _v = 2): Promise<TalentTree | null> {
   "use cache: remote";
   try {
     const index = await staticGet<{ spec_talent_trees?: { key?: { href?: string } }[] }>("talent-tree/index", locale, region);
     const href = index?.spec_talent_trees?.map((x) => x.key?.href ?? "").find((h) => new RegExp(`/playable-specialization/${specId}(?:\\?|$)`).test(h));
     const m = href?.match(/talent-tree\/(\d+)\/playable-specialization\/(\d+)/);
     if (!m) throw new Error(`Blizzard talent tree: spec ${specId} not found`);
-    const tree = await staticGet<{ class_talent_nodes?: RawNode[]; spec_talent_nodes?: RawNode[] }>(`talent-tree/${m[1]}/playable-specialization/${m[2]}`, locale, region);
+    const tree = await staticGet<{ class_talent_nodes?: RawNode[]; spec_talent_nodes?: RawNode[]; hero_talent_trees?: { hero_talent_nodes?: { id?: number }[] }[] }>(`talent-tree/${m[1]}/playable-specialization/${m[2]}`, locale, region);
     if (!tree) throw new Error("Blizzard talent tree unreadable");
     const classNodes = toNodes(tree.class_talent_nodes);
-    const specNodes = toNodes(tree.spec_talent_nodes);
+    // Blizzard lists the hero trees' nodes inside the spec nodes too (28 extra nodes on a Shaman, in two odd clusters): they are drawn elsewhere, so out here.
+    const hero = new Set((tree.hero_talent_trees ?? []).flatMap((h) => (h.hero_talent_nodes ?? []).map((n) => n.id)));
+    const specNodes = toNodes((tree.spec_talent_nodes ?? []).filter((n) => !hero.has(n.id)));
     // One icon per node: the spell media of its first talent (cached with the tree for days; a missing icon leaves the node without one).
     const spells = [...new Set([...classNodes, ...specNodes].flatMap((n) => n.talents.flatMap((x) => (x.spellId ? [x.spellId] : []))))];
     const icons = new Map<number, string>();
