@@ -2903,6 +2903,8 @@
     "speedTie": "tie",
     "speedSlower": "you are slower",
     "metaHintTournaments": "Most played in the teams of {tournaments} recent tournaments, over {battles} teams (online tournament sample), with their players' win rate.",
+    "leadsTitle": "Most played leads",
+    "leadsHint": "Read from {games} recent public Showdown replays of Reg M-D: the two Pokémon sent first, their share of openings and win rate.",
     "metaWin": "wins",
     "metaHint": "Most used in ranked battles in {month}, over {battles} battles.",
     "seeAllPokemon": "All Pokémon",

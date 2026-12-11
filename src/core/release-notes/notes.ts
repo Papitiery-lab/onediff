@@ -36,6 +36,7 @@ export const NOTES: ReleaseNote[] = [
           b("Le simulateur donne la chance exacte de mettre KO en 2 coups.", "The simulator gives the exact chance of a 2-hit KO."),
           b("Mes résultats : tape ton pseudo Limitless pour retrouver tes tournois, tes scores et tes équipes.", "My results: type your Limitless username to find your tournaments, scores and teams."),
           b("Chaque tournoi montre ses Pokémon les plus joués et sa phase finale, et chaque équipe s'ouvre dans le constructeur.", "Each tournament shows its most played Pokémon and its top cut, and each team opens in the builder."),
+          b("La page Méta montre les ouvertures (leads) les plus jouées et leur taux de victoire, lues dans les replays publics Showdown du règlement actuel.", "The Meta page shows the most played leads and their win rate, read from public Showdown replays of the current regulation."),
           b("Le combat d'équipe démarre plus vite : le moteur se charge pendant que tu choisis les équipes.", "The team battle starts faster: the engine loads while you pick the teams."),
         ],
       },

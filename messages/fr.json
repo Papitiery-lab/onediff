@@ -2903,6 +2903,8 @@
     "speedTie": "égalité",
     "speedSlower": "tu es plus lent",
     "metaHintTournaments": "Les plus joués dans les équipes de {tournaments} tournois récents, sur {battles} équipes (échantillon de tournois en ligne), avec le taux de victoire de leurs joueurs.",
+    "leadsTitle": "Les ouvertures (leads) les plus jouées",
+    "leadsHint": "Lues dans {games} replays publics Showdown récents du règlement M-D : les deux Pokémon envoyés en premier, la part des ouvertures et le taux de victoire.",
     "metaWin": "victoires",
     "metaHint": "Les plus utilisés en combat classé en {month}, sur {battles} combats.",
     "seeAllPokemon": "Tous les Pokémon",
