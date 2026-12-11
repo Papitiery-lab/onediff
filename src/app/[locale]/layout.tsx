@@ -13,6 +13,7 @@ import { GameSwitcher } from "@/components/common/game-switcher";
 import { GameRail } from "@/components/common/game-rail";
 import { LanguageSwitcher } from "@/components/common/language-switcher";
 import { Toaster } from "@/components/common/toaster";
+import { ExternalLinks } from "@/components/common/external-links";
 import { MotionLayer } from "@/components/common/motion-layer-lazy";
 import { Coffee } from "lucide-react";
 import { PageBackdrop } from "@/components/common/page-backdrop";
@@ -204,6 +205,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
           </details>
         </footer>
           <Toaster />
+          <ExternalLinks />
           <MotionLayer />
         </NextIntlClientProvider>
         {/* Visits and page speed, counted by Vercel without cookies (no consent banner needed). */}
