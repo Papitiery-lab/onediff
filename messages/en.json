@@ -4504,6 +4504,8 @@
     "tips": "Tip: bring the Pokémon that start the team's plan, and keep one that can turn the game around late."
   },
   "LolGame": {
+    "coachTitle": "What coaches say",
+    "coachNote": "Coaches' advice picked for your game: not a measure, it does not enter your score.",
     "player": "Player",
     "gold": "Gold",
     "vision": "Vision",
@@ -4534,7 +4536,7 @@
     "bans": "Bans",
     "patch": "Patch {v}",
     "notFound": "This game is no longer available at Riot.",
-    "mvpNote": "MVP: best score on the winning team. ACE: best score on the losing team.",
+    "mvpNote": "MVP: the player who weighed most on the game on the winning side (fights, objectives, support). ACE: the same on the losing side. It is not the best score: the score says how well you played your role.",
     "win": "Victory",
     "loss": "Defeat",
     "remake": "Remake",
@@ -4556,6 +4558,9 @@
     "queueOther": "Other mode"
   },
   "LolProfile": {
+    "live": "Live game",
+    "topPercent": "≈ Top {n}% of ranked players",
+    "decimal": ".",
     "history": "Rank history",
     "historyEmpty": "No history yet: your rank is saved each time this profile is opened, so it builds up over the days.",
     "peak": "Best rank:",
@@ -4776,5 +4781,33 @@
     "entrySeoText": "{name} ({faction}) in Dawn of War IV: role, cost, strengths, weaknesses and creators’ opinions, with the game version.",
     "encMetaTitle": "Dawn of War IV encyclopedia: units, commanders, buildings",
     "encMetaText": "Every unit, commander and building of the 4 Dawn of War IV factions, with dated numbers and sourced creator opinions."
+  },
+  "LolChampStats": {
+    "title": "1DIFF stats",
+    "scope": "Counted by 1DIFF over {n} ranked games, Emerald and above, patch {patch}.",
+    "roles": "Role",
+    "roleTOP": "Top",
+    "roleJUNGLE": "Jungle",
+    "roleMIDDLE": "Mid",
+    "roleBOTTOM": "ADC",
+    "roleUTILITY": "Support",
+    "runes": "Runes (pick · win)",
+    "items": "Finished items (pick · win)",
+    "matchups": "Lane matchups (win rate)",
+    "games": "{n} games",
+    "note": "Numbers get sharper every night with new games."
+  },
+  "LolLive": {
+    "back": "Back to profile",
+    "unknown": "This player could not be found.",
+    "notPlaying": "No game in progress right now. Come back when a game starts.",
+    "live": "LIVE",
+    "minutes": "{n} min played",
+    "myTeam": "Their team",
+    "enemyTeam": "Opposing team",
+    "unranked": "–",
+    "bans": "Bans",
+    "refresh": "Reload the page to follow the game.",
+    "button": "Live game"
   }
 }

@@ -27,11 +27,33 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("League of Legends", "League of Legends"),
+        items: [
+          b("Le MVP est maintenant celui qui a le plus pesé sur la partie (combats, objectifs, soutien), pas forcément la meilleure note : un support peut le devenir.", "The MVP is now the player who weighed most on the game (fights, objectives, support), not always the best score: a support can win it."),
+          b("Deux nouveaux titres : le chasseur d'objectifs et le chef d'orchestre.", "Two new titles: the objective hunter and the conductor."),
+          b("Ton rang solo affiche une estimation de ta place parmi les joueurs classés (≈ Top 11,5 %).", "Your solo rank shows an estimate of your place among ranked players (≈ Top 11.5%)."),
+          b("Ton historique de rang se remplit chaque nuit pour les comptes suivis, même sans visite.", "Your rank history now fills every night for followed accounts, even without a visit."),
+          b("Les parties déjà vues sont gardées : les profils se chargent plus vite et le site ménage la limite de Riot.", "Games you already saw are kept: profiles load faster and the site respects Riot's limit."),
+        ],
+      },
+      {
         title: b("Dawn of War IV", "Dawn of War IV"),
         items: [
           b("Une vraie encyclopédie : 52 unités, 11 commandants et 40 bâtiments des 4 factions, avec PV, armure, coût, armes, forces, faiblesses et l’avis sourcé des créateurs. Filtre par rôle, bâtiment ou coût, et chaque fiche indique la version du jeu : les chiffres de la bêta sont marqués pour que tu saches quoi vérifier.", "A real encyclopedia: 52 units, 11 commanders and 40 buildings across the 4 factions, with HP, armor, cost, weapons, strengths, weaknesses and the sourced opinion of creators. Filter by role, building or cost, and each page shows the game version: beta numbers are flagged so you know what to double-check."),
           b("Les tier lists des créateurs et des builds pas à pas pour chaque faction.", "Creator tier lists and step-by-step builds for each faction."),
           b("Une page Vidéos en français et en anglais, et la recherche du site qui connaît les unités.", "A Videos page in French and English, and a site search that knows the units."),
+        ],
+      },
+      {
+        title: b("League of Legends · stats des champions", "League of Legends · champion stats"),
+        items: [
+          b("Chaque fiche champion affiche les runes, les objets finis et les face-à-face de la lane les plus joués, avec leur taux de victoire, calculés par 1DIFF sur les parties classées (Émeraude et plus). Les chiffres s'affinent chaque nuit.", "Every champion page shows the most played runes, finished items and lane matchups with their win rate, counted by 1DIFF from ranked games (Emerald and above). Numbers get sharper every night."),
+        ],
+      },
+      {
+        title: b("League of Legends · conseils", "League of Legends · advice"),
+        items: [
+          b("Sur l'analyse d'une partie, des conseils de coachs choisis selon ta partie : points de rupture, règle du .5 sur les objets, garder ses options. Ils citent leur source et n'entrent pas dans ta note.", "On a game analysis, coaches' advice picked for your game: breakpoints, the .5 item rule, keeping your options open. They cite their source and do not enter your score."),
         ],
       },
       {
@@ -113,6 +135,12 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("Un séparateur par jeu dans « Mes niveaux ».", "A divider per game in “My levels”."),
           b("WoW : liste de tous tes personnages, avec spé, niveau d'objet, cote M+ et meilleure cote PvP pour tes personnages principaux.", "WoW: a list of all your characters, with spec, item level, M+ score and best PvP rating for your main characters."),
+        ],
+      },
+      {
+        title: b("League of Legends · en direct", "League of Legends · live"),
+        items: [
+          b("Partie en direct : depuis un profil, vois la partie d'un joueur en cours avec les 10 champions, les équipes, les bans et le rang de chacun.", "Live game: from a profile, see a player's game in progress with the 10 champions, the teams, the bans and everyone's rank."),
         ],
       },
     ],

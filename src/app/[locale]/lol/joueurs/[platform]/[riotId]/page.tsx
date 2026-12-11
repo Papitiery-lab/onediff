@@ -18,6 +18,7 @@ import { loadProfile, type RankEntry } from "@/games/lol/players/load";
 import { riotAccounts } from "@/games/lol/players/mine";
 import { recordPlayer } from "@/games/lol/players/store";
 import { rankHistory, recordRanks } from "@/games/lol/players/history";
+import { topPercent } from "@/games/lol/players/rank-percent";
 import { RankHistory } from "@/games/lol/components/rank-history";
 import { hasRiotKey } from "@/games/lol/riot/client";
 import { isModeId, isPlatform, MODES, parseRiotId, PLATFORMS, riotIdSlug, type ModeId, type Platform } from "@/games/lol/riot/regions";
@@ -41,6 +42,9 @@ function RankCard({ label, e, t }: { label: string; e?: RankEntry; t: TP }) {
               {t(`tier${e.tier}` as "tierGOLD")}
               {APEX.has(e.tier) ? "" : ` ${e.rank}`}
             </p>
+            {e.queueType === "RANKED_SOLO_5x5" && topPercent(e.tier, e.rank) != null ? (
+              <p className="text-xs text-primary">{t("topPercent", { n: String(topPercent(e.tier, e.rank)).replace(".", t("decimal")) })}</p>
+            ) : null}
             <p className="text-sm text-muted-foreground">
               {t("lp", { n: e.leaguePoints })} · {t("wl", { w: e.wins, l: e.losses })} ({Math.round((e.wins / Math.max(1, e.wins + e.losses)) * 100)} %)
             </p>
@@ -140,6 +144,13 @@ async function Profile({ params, searchParams }: { params: Promise<{ platform: s
             </button>
           </form>
         )}
+        <Link
+          href={`/lol/joueurs/${platform}/${riotIdSlug(account.gameName, account.tagLine)}/en-direct`}
+          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-sm hover:border-danger"
+        >
+          <span className="size-2 rounded-full bg-danger" aria-hidden />
+          {t("live")}
+        </Link>
         {cumul && (
           <Link href="/lol/comptes" className="text-sm text-brand-text hover:underline">
             {t("cumul")} →

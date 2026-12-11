@@ -19,10 +19,12 @@ const T: Record<string, { fr: [string, string]; en: [string, string] }> = {
   angel: { fr: ["L'ange gardien", "Le plus de soins et boucliers à ses alliés."], en: ["The guardian angel", "Most healing and shields to allies."] },
   lightning: { fr: ["L'éclair", "Victoire en moins de 20 minutes."], en: ["The lightning", "Won in under 20 minutes."] },
   marathon: { fr: ["Marathonien", "Plus de 40 minutes de jeu."], en: ["Marathoner", "Over 40 minutes of play."] },
+  objectives: { fr: ["Le chasseur d'objectifs", "Le plus de dégâts aux objectifs, dragons, Baron et tours."], en: ["The objective hunter", "Most damage to objectives: dragons, Baron and turrets."] },
+  conductor: { fr: ["Le chef d'orchestre", "15 assistances ou plus : il lance chaque combat."], en: ["The conductor", "15 or more assists: he starts every fight."] },
   bold: { fr: ["Le téméraire", "Toujours au cœur de l'action."], en: ["The bold", "Always in the middle of the action."] },
 };
 
-/** Up to 4 titles for the player `p`, the most striking first. */
+/** Up to 5 titles for the player `p`, the most striking first. */
 export function titlesFor(m: RawMatch, p: RawParticipant, lang: Lang): Title[] {
   const all = m.info.participants;
   if (m.info.gameDuration < 240) return [];
@@ -42,9 +44,11 @@ export function titlesFor(m: RawMatch, p: RawParticipant, lang: Lang): Title[] {
   if (p.teamPosition !== "UTILITY" && (p.totalMinionsKilled + p.neutralMinionsKilled) / minutes >= 8.5) ids.push("farmer");
   if ((p.totalDamageTaken ?? 0) > 0 && top((x) => x.totalDamageTaken ?? 0).puuid === p.puuid && p.deaths <= 5 && all.length > 4) ids.push("wall");
   if ((p.totalHealsOnTeammates ?? 0) >= 6000 && top((x) => x.totalHealsOnTeammates ?? 0).puuid === p.puuid) ids.push("angel");
+  if ((p.damageDealtToObjectives ?? 0) >= 8000 && top((x) => x.damageDealtToObjectives ?? 0).puuid === p.puuid && all.length > 4) ids.push("objectives");
+  if (p.assists >= 15 && top((x) => x.assists, mates).puuid === p.puuid) ids.push("conductor");
   if (p.firstBloodKill) ids.push("blood");
   if (p.win && minutes < 20) ids.push("lightning");
   if (minutes > 40) ids.push("marathon");
   if (p.kills + p.assists >= 25 && p.deaths >= 8) ids.push("bold");
-  return ids.slice(0, 4).map((id) => ({ id, label: T[id][lang][0], hint: T[id][lang][1] }));
+  return ids.slice(0, 5).map((id) => ({ id, label: T[id][lang][0], hint: T[id][lang][1] }));
 }
