@@ -156,3 +156,30 @@ describe("spells in the fight", () => {
     expect(amped).toBeGreaterThan(plain * 1.3);
   });
 });
+
+describe("projectile counts and emblems", () => {
+  it("reads the count of a spell from another sentence or a base value", async () => {
+    const { parseAbility } = await import("./ability");
+    const ahri = parseAbility("Start combat with 6 fox-fires and gain 2 after casting. Launch all fox-fires at the target, each dealing 28/42/400% AP magic damage.", 1);
+    expect(ahri.hits[0].count).toBe(6);
+    const jinx = parseAbility("Rapidly fire (16 + 1 per 35% bonus AS) missiles at nearby enemies, each dealing (43/65/350% AD + 6/9/30% AP) physical damage.", 1);
+    expect(jinx.hits[0].count).toBe(16);
+  });
+  it("counts an emblem as one more member of its trait", async () => {
+    const at = activeTraits;
+    const traits: BuilderTrait[] = [{ id: "T_A", name: "A", icon: "i", tiers: [2, 4], kind: "" }];
+    const champs: BuilderChampion[] = [{ id: "c1", name: "C1", cost: 1, icon: "", traits: ["A"], stats: null, ability: null }];
+    expect(at(champs, traits)[0].tier).toBe(0);
+    expect(at(champs, traits, ["T_A"])[0]).toMatchObject({ count: 2, tier: 2 });
+    expect(at([], traits, ["T_A", "T_A"])[0].count).toBe(2);
+  });
+});
+
+describe("saved teams merge", () => {
+  it("keeps the most recent copy of each team and the newest first", async () => {
+    const { mergeTeams } = await import("./saved");
+    const t = (id: string, name: string, at: string) => ({ id, name, units: [], at });
+    const out = mergeTeams([t("a", "old", "2026-01-01"), t("b", "b", "2026-03-01")], [t("a", "new", "2026-02-01")]);
+    expect(out.map((x) => `${x.id}:${x.name}`)).toEqual(["b:b", "a:new"]);
+  });
+});

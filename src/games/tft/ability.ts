@@ -64,6 +64,20 @@ export function parseAmount(text: string, star: number): Amount {
 
 const sentences = (text: string) => text.split(/(?<=[.!?])\s+(?=[A-Z(])/);
 
+const PROJECTILE = String.raw`(?:missiles?|bullets?|fox-fires?|bolts?|daggers?|arrows?|shots?|projectiles?|orbs?|blades?|stars?|knives)`;
+
+/** Number of projectiles of a spell whose damage is "each", when the count is not in the same sentence ("Start combat with 6 fox-fires",
+ *  "fire (16 + 1 per 35% bonus AS) missiles": the base count, bonuses from stats are left out). 1 when none is found. */
+function projectileCount(text: string, sentence: string): number {
+  for (const src of [sentence, text]) {
+    const base = src.match(new RegExp(String.raw`\((\d+)\s*\+[^)]*\)\s+${PROJECTILE}`, "i"));
+    if (base) return Math.min(40, Number(base[1]));
+    const plain = src.match(new RegExp(String.raw`(?:with|fire|launch|throw|shoot|release|summon)s?\s+(?:up to\s+)?(\d+)\s+${PROJECTILE}`, "i"));
+    if (plain) return Math.min(40, Number(plain[1]));
+  }
+  return 1;
+}
+
 /** Effects of an ability at a star level. `fx.hits` is empty when no damage could be read. */
 export function parseAbility(text: string | null | undefined, star: number): AbilityFx {
   const fx: AbilityFx = { hits: [], shield: null, heal: null, stun: 0, buff: null };
@@ -82,7 +96,8 @@ export function parseAbility(text: string | null | undefined, star: number): Abi
       const each = /each/i.test(s);
       const countM = each ? s.match(new RegExp(String.raw`(?:^|[\s(])(${GROUP})(?:-part)?\s+(?:bonus\s+)?([a-z-]+s)\b`, "i")) : null;
       const noun = countM?.[2]?.toLowerCase() ?? "";
-      const count = countM && !/^(hexes|seconds|enemies|allies|attacks|casts|stacks|times)$/.test(noun) ? Math.min(40, Math.max(1, Math.round(starValue(countM[1], star)))) : 1;
+      const read = countM && !/^(hexes|seconds|enemies|allies|attacks|casts|stacks|times)$/.test(noun) ? Math.min(40, Math.max(1, Math.round(starValue(countM[1], star)))) : 0;
+      const count = read || (each ? projectileCount(text, s) : 1);
       const within = s.match(/within (\d+) hex/i) ?? s.match(/in an? (\d+) hex (?:area|radius|circle|zone)/i) ?? s.match(/in a (\d+) hex/i);
       const near = s.match(/(\d+) (?:nearest|closest|nearby)(?: \w+)? enem/i) ?? s.match(/up to (\d+) (?:nearby|nearest)? ?enem/i);
       fx.hits.push({

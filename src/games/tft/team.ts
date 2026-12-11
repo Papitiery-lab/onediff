@@ -2,6 +2,8 @@
 
 /** Champions on a team (the board holds 10 at level 10). */
 export const MAX_TEAM = 10;
+/** Emblems a team can hold (a player rarely gets more than a few). */
+export const MAX_EMBLEMS = 4;
 
 export type BuilderChampion = {
   id: string;
@@ -26,9 +28,14 @@ export type ActiveTrait = {
 };
 
 /** Traits of a team, active ones first. A trait without tiers (unique) is active at one champion. */
-export function activeTraits(team: BuilderChampion[], traits: BuilderTrait[]): ActiveTrait[] {
+export function activeTraits(team: BuilderChampion[], traits: BuilderTrait[], emblems: string[] = []): ActiveTrait[] {
   const counts = new Map<string, number>();
   for (const c of team) for (const n of new Set(c.traits)) counts.set(n, (counts.get(n) ?? 0) + 1);
+  // An emblem (given by its trait id) counts as one more member of its trait, held by a champion that has not got it.
+  for (const id of emblems) {
+    const name = traits.find((t) => t.id === id)?.name;
+    if (name) counts.set(name, (counts.get(name) ?? 0) + 1);
+  }
   return [...counts.entries()]
     .map(([name, count]) => {
       const trait = traits.find((t) => t.name === name) ?? { id: name, name, icon: "", tiers: [], kind: "" };
@@ -38,6 +45,12 @@ export function activeTraits(team: BuilderChampion[], traits: BuilderTrait[]): A
       return { trait, count, tier, next };
     })
     .sort((a, b) => Number(b.tier > 0) - Number(a.tier > 0) || b.count - a.count || a.trait.name.localeCompare(b.trait.name));
+}
+
+/** Emblems in a link ("a,b"): trait ids that exist and can reach a tier, at most `max`. */
+export function parseEmblems(raw: string | undefined, traits: BuilderTrait[], max: number): string[] {
+  const ok = new Set(traits.filter((t) => t.tiers.length >= 2).map((t) => t.id));
+  return (raw ?? "").split(",").filter((id) => ok.has(id)).slice(0, max);
 }
 
 /** Ids of a team in a link ("a,b,c"), only the ones that exist, at most `max`. */
