@@ -20,6 +20,24 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-11",
+    title: b("Pokémon Champions : méta des tournois, combats importés et constructeur vérifié", "Pokémon Champions: tournament meta, imported battles and a checked builder"),
+    summary: b(
+      "La méta se lit aussi dans les équipes des tournois, tu peux importer un combat Showdown pour avoir un bilan, et le constructeur vérifie ton équipe.",
+      "The meta is now also read from tournament teams, you can import a Showdown battle to get a review, and the builder checks your team.",
+    ),
+    groups: [
+      {
+        title: b("Pokémon Champions", "Pokémon Champions"),
+        items: [
+          b("La page Méta et la tier list s'appuient aussi sur les équipes des derniers tournois Limitless, avec le taux de victoire de chaque Pokémon.", "The Meta page and the tier list also use the teams of the latest Limitless tournaments, with each Pokémon's win rate."),
+          b("Importer un combat : colle un replay ou un log Pokémon Showdown dans Mes résultats pour obtenir le même bilan et les mêmes conseils qu'après un combat sur 1DIFF, et vois les conseils qui reviennent dans tes derniers combats.", "Import a battle: paste a Pokémon Showdown replay or log in My results to get the same review and tips as after a battle on 1DIFF, and see the tips that keep coming back in your latest battles."),
+          b("Le constructeur vérifie ton équipe (espèces, objets, attaques, talents, points), compare la vitesse de chaque Pokémon aux plus joués et crée un lien à envoyer à un ami.", "The builder checks your team (species, items, attacks, abilities, points), compares each Pokémon's Speed with the most played ones and creates a link to send to a friend."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-11",
     title: b("Dawn of War IV arrive en bêta", "Dawn of War IV arrives in beta"),
     summary: b(
       "Choisis ta faction et progresse : les unités des Space Marines, des Orks, des Necrons et de l'Adeptus Mechanicus, les tier lists, les builds et les vidéos des créateurs.",

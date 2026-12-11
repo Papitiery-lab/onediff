@@ -19,7 +19,7 @@ export default function PokemonMeta() {
       <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-muted/60" />}>
         <Body />
       </Suspense>
-      <PokemonSources smogon />
+      <PokemonSources smogon limitless />
     </div>
   );
 }
@@ -36,7 +36,11 @@ async function Body() {
         <p className="text-muted-foreground">{t("smogonDown")}</p>
       ) : (
         <>
-          <p className="text-sm text-muted-foreground">{t("metaHint", { month: meta.month, battles: num(meta.battles, lang) })}</p>
+          <p className="text-sm text-muted-foreground">
+            {meta.source === "limitless"
+              ? t("metaHintTournaments", { tournaments: meta.sample?.tournaments ?? 0, battles: num(meta.battles, lang) })
+              : t("metaHint", { month: meta.month, battles: num(meta.battles, lang) })}
+          </p>
           <ol className="space-y-1.5">
             {meta.mons.slice(0, 60).map((m) => {
               const sp = speciesByName(m.name);
@@ -65,7 +69,14 @@ async function Body() {
                         <span key={mv} className="rounded-full bg-muted px-2 py-0.5 text-xs">{moveName(toId(mv), lang) === toId(mv) ? mv : moveName(toId(mv), lang)}</span>
                       ))}
                     </span>
-                    <span className="font-mono text-lg font-bold tabular-nums">{pct(m.usage, lang, 1)}</span>
+                    <span className="text-right">
+                      <span className="block font-mono text-lg font-bold tabular-nums">{pct(m.usage, lang, 1)}</span>
+                      {m.win !== undefined && (
+                        <span className="block text-xs text-muted-foreground tabular-nums">
+                          {pct(m.win, lang, 1)} {t("metaWin")}
+                        </span>
+                      )}
+                    </span>
                   </Link>
                 </li>
               );

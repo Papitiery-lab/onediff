@@ -7,6 +7,8 @@ import { TeamBuilder } from "@/games/pokemon/components/team-builder";
 import { buildPartners } from "@/games/pokemon/partners";
 import { getReplicaTeams } from "@/games/pokemon/replica/client";
 import { getMeta } from "@/games/pokemon/stats/client";
+import { importTeam } from "@/games/pokemon/showdown";
+import { decodeTeam } from "@/games/pokemon/team-check";
 
 export async function generateMetadata() {
   const [t, locale] = await Promise.all([getTranslations("Pokemon"), getLocale()]);
@@ -44,5 +46,8 @@ async function Body({ searchParams }: { searchParams: PageProps<"/[locale]/pokem
   const popular = meta?.mons.length
     ? { month: meta.month, list: meta.mons.flatMap((m) => { const id = speciesByName(m.name)?.id; return id ? [{ id, usage: m.usage }] : []; }).slice(0, 36) }
     : undefined;
-  return <TeamBuilder initialAdd={add} partners={partners} popular={popular} />;
+  // A shared team: the link carries the Showdown export, read here with the same parser as the import box.
+  const shared = typeof sp.team === "string" && sp.team.length < 6000 ? decodeTeam(sp.team) : null;
+  const initialTeam = shared ? importTeam(shared).slice(0, 6) : undefined;
+  return <TeamBuilder initialAdd={add} initialTeam={initialTeam} partners={partners} popular={popular} />;
 }
