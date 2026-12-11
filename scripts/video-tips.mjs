@@ -84,7 +84,7 @@ function transcript(id) {
       "yt-dlp",
       [
         "--skip-download", "--write-auto-subs", "--write-subs", "--sub-langs", "en.*,fr.*", "--sub-format", "vtt",
-        "--sleep-subtitles", "2", ...(cookies ? ["--cookies-from-browser", cookies] : []),
+        "--sleep-subtitles", "2", "--js-runtimes", "node", ...(cookies ? ["--cookies-from-browser", cookies] : []),
         "-o", join(dir, "%(id)s"), `https://www.youtube.com/watch?v=${id}`,
       ],
       { stdio: ["ignore", "ignore", "pipe"] },
