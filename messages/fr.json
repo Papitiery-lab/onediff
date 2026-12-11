@@ -4534,7 +4534,7 @@
     "bans": "Bannissements",
     "patch": "Patch {v}",
     "notFound": "Cette partie n'est plus disponible chez Riot.",
-    "mvpNote": "MVP : meilleure note de l'équipe gagnante. ACE : meilleure note de l'équipe perdante.",
+    "mvpNote": "MVP : celui qui a le plus pesé sur la partie côté vainqueur (combats, objectifs, soutien). ACE : même chose côté perdant. Ce n'est pas la meilleure note : la note dit à quel point tu as bien joué ton rôle.",
     "win": "Victoire",
     "loss": "Défaite",
     "remake": "Remake",
@@ -4557,6 +4557,8 @@
   },
   "LolProfile": {
     "live": "Partie en direct",
+    "topPercent": "≈ Top {n} % des joueurs classés",
+    "decimal": ",",
     "history": "Historique des rangs",
     "historyEmpty": "Pas encore d'historique : ton rang est enregistré à chaque visite de ce profil, il se construira au fil des jours.",
     "peak": "Meilleur rang :",

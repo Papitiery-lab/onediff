@@ -27,6 +27,16 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("League of Legends", "League of Legends"),
+        items: [
+          b("Le MVP est maintenant celui qui a le plus pesé sur la partie (combats, objectifs, soutien), pas forcément la meilleure note : un support peut le devenir.", "The MVP is now the player who weighed most on the game (fights, objectives, support), not always the best score: a support can win it."),
+          b("Deux nouveaux titres : le chasseur d'objectifs et le chef d'orchestre.", "Two new titles: the objective hunter and the conductor."),
+          b("Ton rang solo affiche une estimation de ta place parmi les joueurs classés (≈ Top 11,5 %).", "Your solo rank shows an estimate of your place among ranked players (≈ Top 11.5%)."),
+          b("Ton historique de rang se remplit chaque nuit pour les comptes suivis, même sans visite.", "Your rank history now fills every night for followed accounts, even without a visit."),
+          b("Les parties déjà vues sont gardées : les profils se chargent plus vite et le site ménage la limite de Riot.", "Games you already saw are kept: profiles load faster and the site respects Riot's limit."),
+        ],
+      },
+      {
         title: b("Dawn of War IV", "Dawn of War IV"),
         items: [
           b("Une encyclopédie par faction : rôle, bâtiment, forces et faiblesses de chaque unité, avec la source de chaque avis.", "An encyclopedia per faction: role, building, strengths and weaknesses of each unit, with the source of each opinion."),

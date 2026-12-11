@@ -1,4 +1,5 @@
 import type { RawMatch, RawParticipant } from "../riot/match";
+import { mvpAndAceByImpact } from "./mvp";
 
 // The 1DIFF score of a League of Legends game, 0 to 100, for one player.
 // It compares the player to what a good game looks like for their role (not to the other nine players), so a support is
@@ -75,8 +76,7 @@ export function rateGame(m: RawMatch): RatedPlayer[] {
   });
 }
 
-/** MVP: the best rating of the winning side; ACE: the best of the losing side (the one who carried a lost game). */
+/** MVP and ACE come from impact points (mvp.ts), not from the score: the best score is not always the MVP. */
 export function mvpAndAce(rated: RatedPlayer[]): { mvp?: string; ace?: string } {
-  const best = (win: boolean) => rated.filter((r) => r.p.win === win).sort((a, b) => b.rating.score - a.rating.score)[0]?.p.puuid;
-  return { mvp: best(true), ace: best(false) };
+  return mvpAndAceByImpact(rated.map((r) => r.p));
 }

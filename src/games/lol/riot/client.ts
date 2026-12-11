@@ -1,6 +1,8 @@
 import { cacheLife } from "next/cache";
 import { PLATFORMS, type Platform } from "./regions";
 import type { RawMatch } from "./match";
+import { getDb } from "@/core/db";
+import { loadStoredMatch, saveMatch } from "./match-store";
 
 // Riot Games API (account-v1, summoner-v4, league-v4, match-v5).
 // The key lives only in Vercel (RIOT_API_KEY), never in the code or the chat.
@@ -27,7 +29,13 @@ export class RiotError extends Error {
   }
 }
 
-export async function riot<T>(host: string, path: string): Promise<T | null> {
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * One Riot call. On a 429 (limit of the personal key: 100 per 2 minutes, 20 per second) Riot says how long to wait
+ * in Retry-After: a short wait (up to 4 s) is honoured once, a longer one is reported to the visitor.
+ */
+export async function riot<T>(host: string, path: string, retried = false): Promise<T | null> {
   const key = riotKey();
   if (!key) throw new RiotError(0, "Pas de clé Riot");
   const res = await fetch(`https://${host}.api.riotgames.com${path}`, {
@@ -35,7 +43,14 @@ export async function riot<T>(host: string, path: string): Promise<T | null> {
     headers: { "X-Riot-Token": key, "User-Agent": "1DIFF (site non commercial)" },
   });
   if (res.status === 404) return null;
-  if (res.status === 429) throw new RiotError(429, "Trop de demandes à Riot, réessaie dans une minute.");
+  if (res.status === 429) {
+    const wait = Number(res.headers.get("retry-after") ?? "");
+    if (!retried && wait > 0 && wait <= 4) {
+      await sleep(wait * 1000 + 100);
+      return riot<T>(host, path, true);
+    }
+    throw new RiotError(429, "Trop de demandes à Riot, réessaie dans une minute.");
+  }
   if (res.status === 401 || res.status === 403) throw new RiotError(res.status, "La clé Riot est refusée (expirée ou invalide).");
   if (!res.ok) throw new RiotError(res.status, `Riot a répondu ${res.status}.`);
   return (await res.json()) as T;
@@ -99,9 +114,14 @@ export async function getMatchIds(platform: Platform, puuid: string, count = 10,
 export async function getMatch(platform: Platform, matchId: string): Promise<RawMatch | null> {
   "use cache";
   cacheLife("max");
+  const db = await getDb().catch(() => null);
+  const stored = db ? await loadStoredMatch(db, matchId).catch(() => null) : null;
+  if (stored) return stored;
   const region = PLATFORMS[platform].region;
   const m = await riot<RawMatch>(region, `/lol/match/v5/matches/${encodeURIComponent(matchId)}`);
-  return m && trimMatch(m);
+  const trimmed = m && trimMatch(m);
+  if (db && trimmed) await saveMatch(db, matchId, trimmed).catch(() => undefined);
+  return trimmed;
 }
 
 const KEEP = [

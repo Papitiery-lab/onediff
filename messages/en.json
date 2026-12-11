@@ -4534,7 +4534,7 @@
     "bans": "Bans",
     "patch": "Patch {v}",
     "notFound": "This game is no longer available at Riot.",
-    "mvpNote": "MVP: best score on the winning team. ACE: best score on the losing team.",
+    "mvpNote": "MVP: the player who weighed most on the game on the winning side (fights, objectives, support). ACE: the same on the losing side. It is not the best score: the score says how well you played your role.",
     "win": "Victory",
     "loss": "Defeat",
     "remake": "Remake",
@@ -4557,6 +4557,8 @@
   },
   "LolProfile": {
     "live": "Live game",
+    "topPercent": "≈ Top {n}% of ranked players",
+    "decimal": ".",
     "history": "Rank history",
     "historyEmpty": "No history yet: your rank is saved each time this profile is opened, so it builds up over the days.",
     "peak": "Best rank:",

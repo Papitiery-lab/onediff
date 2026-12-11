@@ -1,3 +1,4 @@
+import { requestOrigin } from "@/core/site/origin";
 import { NextResponse, type NextRequest } from "next/server";
 import { getPlayerBySteamId } from "@/games/aoe4/aoe4world/client";
 import { addSteam, cookieOptions, decode, encode, secret, SESSION_COOKIE, STATE_COOKIE } from "@/core/auth/session";
@@ -7,7 +8,7 @@ import { hasDatabase } from "@/core/db";
 
 /** Steam sends the player back here: check the answer with Steam, then link the account. */
 export async function GET(request: NextRequest) {
-  const origin = request.nextUrl.origin;
+  const origin = requestOrigin(request);
   const back = (q: string) => {
     const res = NextResponse.redirect(`${origin}/compte?${q}`);
     res.cookies.delete(STATE_COOKIE);
