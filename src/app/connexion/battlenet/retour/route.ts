@@ -1,3 +1,4 @@
+import { requestOrigin } from "@/core/site/origin";
 import { NextResponse, type NextRequest } from "next/server";
 import { currentUser, LINK_STATE_COOKIE } from "@/core/account/current";
 import { platformAccounts, savePlatformAccount, saveWowCharacters } from "@/core/account/store";
@@ -6,7 +7,7 @@ import { battlenetCharacters, battlenetUser } from "@/core/auth/battlenet";
 
 /** Battle.net sends the player back here with a one-time code; the BattleTag is stored as a verified account. */
 export async function GET(request: NextRequest) {
-  const origin = request.nextUrl.origin;
+  const origin = requestOrigin(request);
   const p = request.nextUrl.searchParams;
   const done = (q: string) => {
     const res = NextResponse.redirect(`${origin}/compte?${q}`);

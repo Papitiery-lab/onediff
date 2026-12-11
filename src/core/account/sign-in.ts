@@ -1,3 +1,4 @@
+import { requestOrigin } from "@/core/site/origin";
 import { NextResponse, type NextRequest } from "next/server";
 import { getDb } from "@/core/db";
 import { createSession, IdentityTaken, saveGameAccount, signInWith, userForSession, type Identity } from "./store";
@@ -14,7 +15,7 @@ export async function finishSignIn(
   identity: Identity & { name: string },
   game?: SteamGame,
 ): Promise<NextResponse> {
-  const origin = request.nextUrl.origin;
+  const origin = requestOrigin(request);
   const db = await getDb();
   if (!db) return NextResponse.redirect(`${origin}/compte?erreur=config`);
   const token = request.cookies.get(USER_COOKIE)?.value;
