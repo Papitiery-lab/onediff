@@ -2632,7 +2632,7 @@
     "linkBattlenet": "Relier Battle.net",
     "noCharacter": "Aucun personnage StarCraft II trouvé pour {tag}. Cherche-le par son nom ci-dessous.",
     "prosOnly": "Pros uniquement",
-    "prosHint": "Les joueurs pros du top Grand Maître, avec leur équipe.",
+    "prosHint": "Les pros les mieux classés en Grand Maître cette saison, toutes régions.",
     "versusRaces": "Par race adverse",
     "metaTitle": "Méta StarCraft II",
     "metaHint": "Qui joue quoi au sommet : les races du top Grand Maître, région par région.",
@@ -2731,7 +2731,6 @@
     "liquipediaDown": "Liquipedia ne répond pas pour le moment.",
     "seeOnLiquipedia": "Voir sur Liquipedia",
     "prosOnLadder": "Les pros sur le ladder",
-    "prosHint": "Les pros les mieux classés en Grand Maître cette saison, toutes régions.",
     "encyclopediaTitle": "Encyclopédie StarCraft II",
     "units": "Unités",
     "buildings": "Bâtiments",
@@ -4971,5 +4970,12 @@
     "matchups": "Face à face dans la lane (victoires)",
     "games": "{n} parties",
     "note": "Les chiffres s'affinent chaque nuit avec de nouvelles parties."
+  },
+  "VideoPlayer": {
+    "title": "Lecteur vidéo",
+    "description": "Regarde la vidéo sur 1DIFF.",
+    "views": "{n} vues",
+    "onYoutube": "Ouvrir sur YouTube",
+    "related": "À voir aussi"
   }
 }
