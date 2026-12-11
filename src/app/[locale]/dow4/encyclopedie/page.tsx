@@ -7,6 +7,7 @@ import type { Lang } from "@/i18n/format";
 import { factionOf, tx } from "@/games/dow4/data";
 import { BUILDING_KINDS, COST_BRACKETS, ROLES, buildingsOf, commandersOf, costBracket, entryByName, entryHref, unitsOf, type BuildingKind, type CostBracket, type Entry, type RoleId } from "@/games/dow4/codex";
 import { FactionTabs } from "@/games/dow4/components/faction-tabs";
+import { FilterIcon } from "@/games/dow4/components/filter-icons";
 import { EntryArt } from "@/games/dow4/components/entry-art";
 import { TierBadge, Unsure, VersionBadge, costParts, hpShort, isUncertain } from "@/games/dow4/components/entry-ui";
 
@@ -68,14 +69,14 @@ async function Dow4EncyclopediaContent({ searchParams }: { searchParams: Promise
       <div className="space-y-1">
         {kind === "unit" && (
           <>
-            <FilterLinks label={t("filterRole")} current={role ?? ""} wrap items={[{ value: "", label: `${t("filterRole")} : ${t("filterAll")}`, href: href({ role: undefined }) }, ...ROLES.map((r) => ({ value: r, label: t(ROLE_KEY[r]), href: href({ role: r }) }))]} />
-            <FilterLinks label={t("filterBuilding")} current={building?.id ?? ""} wrap items={[{ value: "", label: `${t("filterBuilding")} : ${t("filterAll")}`, href: href({ building: undefined }) }, ...producers.map((b) => ({ value: b.id, label: b.name, href: href({ building: b.id }) }))]} />
-            <FilterLinks label={t("filterCost")} current={cost ?? ""} wrap items={[{ value: "", label: `${t("filterCost")} : ${t("filterAll")}`, href: href({ cost: undefined }) }, ...COST_BRACKETS.map((c) => ({ value: c, label: t(COST_KEY[c]), href: href({ cost: c }) }))]} />
+            <FilterLinks label={t("filterRole")} current={role ?? ""} wrap items={[{ value: "", label: `${t("filterRole")} : ${t("filterAll")}`, href: href({ role: undefined }), icon: <FilterIcon id="all" /> }, ...ROLES.map((r) => ({ value: r, label: t(ROLE_KEY[r]), href: href({ role: r }), icon: <FilterIcon id={r} /> }))]} />
+            <FilterLinks label={t("filterBuilding")} current={building?.id ?? ""} wrap items={[{ value: "", label: `${t("filterBuilding")} : ${t("filterAll")}`, href: href({ building: undefined }), icon: <FilterIcon id="all" /> }, ...producers.map((b) => ({ value: b.id, label: b.name, href: href({ building: b.id }), icon: <FilterIcon id={b.bk} /> }))]} />
+            <FilterLinks label={t("filterCost")} current={cost ?? ""} wrap items={[{ value: "", label: `${t("filterCost")} : ${t("filterAll")}`, href: href({ cost: undefined }), icon: <FilterIcon id="all" /> }, ...COST_BRACKETS.map((c) => ({ value: c, label: t(COST_KEY[c]), href: href({ cost: c }), icon: <FilterIcon id={c} /> }))]} />
             <p className="px-1 text-xs text-muted-foreground">{t("costHint")}</p>
           </>
         )}
         {kind === "building" && (
-          <FilterLinks label={t("filterKindBuilding")} current={bk ?? ""} wrap items={[{ value: "", label: `${t("filterKindBuilding")} : ${t("filterAll")}`, href: href({ bk: undefined }) }, ...BUILDING_KINDS.map((k) => ({ value: k, label: t(BK_KEY[k]), href: href({ bk: k }) }))]} />
+          <FilterLinks label={t("filterKindBuilding")} current={bk ?? ""} wrap items={[{ value: "", label: `${t("filterKindBuilding")} : ${t("filterAll")}`, href: href({ bk: undefined }), icon: <FilterIcon id="all" /> }, ...BUILDING_KINDS.map((k) => ({ value: k, label: t(BK_KEY[k]), href: href({ bk: k }), icon: <FilterIcon id={k} /> }))]} />
         )}
       </div>
 
