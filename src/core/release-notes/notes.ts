@@ -35,6 +35,12 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("League of Legends · stats des champions", "League of Legends · champion stats"),
+        items: [
+          b("Chaque fiche champion affiche les runes, les objets finis et les face-à-face de la lane les plus joués, avec leur taux de victoire, calculés par 1DIFF sur les parties classées (Émeraude et plus). Les chiffres s'affinent chaque nuit.", "Every champion page shows the most played runes, finished items and lane matchups with their win rate, counted by 1DIFF from ranked games (Emerald and above). Numbers get sharper every night."),
+        ],
+      },
+      {
         title: b("League of Legends · conseils", "League of Legends · advice"),
         items: [
           b("Sur l'analyse d'une partie, des conseils de coachs choisis selon ta partie : points de rupture, règle du .5 sur les objets, garder ses options. Ils citent leur source et n'entrent pas dans ta note.", "On a game analysis, coaches' advice picked for your game: breakpoints, the .5 item rule, keeping your options open. They cite their source and do not enter your score."),

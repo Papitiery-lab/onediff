@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import type { Messages } from "next-intl";
 import { useTranslations } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
+import { ChampionStats } from "@/games/lol/components/champion-stats";
 import { getChampion, type Lang, type Spell } from "@/games/lol/data/ddragon";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
@@ -58,8 +59,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/lol/cham
   return seoMetadata({ path, locale, title: t("champion.title", values), description: t("champion.description", values) });
 }
 
-async function Fiche({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+async function Fiche({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ role?: string }> }) {
+  const [{ id }, { role }] = await Promise.all([params, searchParams]);
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("Lol");
   const c = await getChampion(id, lang);
@@ -96,6 +97,10 @@ async function Fiche({ params }: { params: Promise<{ id: string }> }) {
           <p className="score">{c.info.difficulty}/10</p>
         </div>
       </section>
+
+      <Suspense fallback={null}>
+        <ChampionStats championId={Number(c.key)} role={role} />
+      </Suspense>
 
       <section className="space-y-2">
         <h2>{t("abilities")}</h2>
@@ -170,11 +175,11 @@ async function Fiche({ params }: { params: Promise<{ id: string }> }) {
   );
 }
 
-export default async function ChampionPage({ params }: PageProps<"/[locale]/lol/champions/[id]">) {
+export default async function ChampionPage({ params, searchParams }: PageProps<"/[locale]/lol/champions/[id]">) {
   const t = await getTranslations("Lol");
   return (
     <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
-      <Fiche params={params} />
+      <Fiche params={params} searchParams={searchParams} />
     </Suspense>
   );
 }

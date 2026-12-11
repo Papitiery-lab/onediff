@@ -4707,5 +4707,20 @@
     "buildingLabel": "Bâtiment :",
     "videosTitle": "Vidéos",
     "footer": "Données de la communauté, sources citées. Non affilié aux éditeurs du jeu. Les emblèmes sont redessinés par 1DIFF."
+  },
+  "LolChampStats": {
+    "title": "Stats 1DIFF",
+    "scope": "Calculées par 1DIFF sur {n} parties classées Émeraude et plus, patch {patch}.",
+    "roles": "Rôle",
+    "roleTOP": "Top",
+    "roleJUNGLE": "Jungle",
+    "roleMIDDLE": "Mid",
+    "roleBOTTOM": "ADC",
+    "roleUTILITY": "Support",
+    "runes": "Runes (choix · victoires)",
+    "items": "Objets finis (choix · victoires)",
+    "matchups": "Face à face dans la lane (victoires)",
+    "games": "{n} parties",
+    "note": "Les chiffres s'affinent chaque nuit avec de nouvelles parties."
   }
 }
