@@ -10,6 +10,7 @@ import { Sc2Sources } from "@/games/sc2/components/sources";
 import { Sc2FavoriteButton, sc2Favorites } from "@/games/sc2/components/favorite-button";
 import { searchPlayers } from "@/games/sc2/pulse/client";
 import { currentAccount } from "@/core/account/current";
+import { mySc2Characters } from "@/games/sc2/my-characters";
 import { seoMetadata } from "@/core/site/seo";
 
 export async function generateMetadata() {
@@ -27,10 +28,42 @@ async function Results({ searchParams }: { searchParams: Promise<{ q?: string }>
   const [t, lang] = await Promise.all([getTranslations("Sc2"), getLocale() as Promise<Lang>]);
   const fav = await sc2Favorites();
   if (q.length < 2) {
-    const mine = await favoriteList();
+    const [mine, me] = await Promise.all([favoriteList(), mySc2Characters()]);
     return (
       <div className="space-y-6">
         <p className="text-sm text-muted-foreground">{t("searchHint")}</p>
+        {me.signedIn && (
+          <section className="space-y-3">
+            <h2 className="text-lg font-semibold">{t("myCharacters")}</h2>
+            {me.tags.length === 0 ? (
+              <p className="text-sm text-muted-foreground">
+                {t("notLinked")}{" "}
+                <Link href="/compte" className="font-semibold text-info-text underline">
+                  {t("linkBattlenet")}
+                </Link>
+              </p>
+            ) : me.characters.length === 0 ? (
+              <p className="text-sm text-muted-foreground">{t("noCharacter", { tag: me.tags.join(", ") })}</p>
+            ) : (
+              <ul className="grid gap-2 sm:grid-cols-2">
+                {me.characters.map((h) => (
+                  <li key={h.id}>
+                    <Link href={`/sc2/joueurs/${h.id}`} className="flex items-center gap-3 rounded-xl border border-info/40 bg-card py-3 pr-4 pl-4 transition-colors hover:border-info">
+                      <RaceMark race={h.race} label={h.race ? t(`races.${h.race}`) : ""} />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate font-semibold">{h.name}</span>
+                        <span className="block text-xs text-muted-foreground">
+                          {t(`regions.${h.region as "EU" | "US" | "KR" | "CN"}`)} · {t("totalGames", { n: num(h.games, lang) })}
+                        </span>
+                      </span>
+                      <LeagueBadge league={h.league} label={h.league ? t(`leagues.${h.league}`) : ""} className="size-9" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
         {mine.length > 0 && (
           <section className="space-y-3">
             <h2 className="text-lg font-semibold">{t("myFavorites")}</h2>

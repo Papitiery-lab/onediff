@@ -7,14 +7,14 @@ import { getTft } from "@/games/tft/data/ddragon";
 import { TftHeader, TftSources, WikiNote } from "@/games/tft/components/tft-parts";
 import { TeamBuilder } from "@/games/tft/components/team-builder";
 import { builderData } from "@/games/tft/builder-data";
-import { MAX_TEAM, parseTeam } from "@/games/tft/team";
+import { MAX_EMBLEMS, MAX_TEAM, parseEmblems, parseTeam } from "@/games/tft/team";
 
 export async function generateMetadata() {
   return { title: (await getTranslations("Tft"))("teamBuilderTitle") };
 }
 
-async function Content({ searchParams }: { searchParams: Promise<{ e?: string }> }) {
-  const { e } = await searchParams;
+async function Content({ searchParams }: { searchParams: Promise<{ e?: string; em?: string }> }) {
+  const { e, em } = await searchParams;
   const [t, lang, messages] = await Promise.all([getTranslations("Tft"), getLocale() as Promise<Lang>, getMessages()]);
   const data = await getTft(lang);
   if (!data) return <EmptyState>{t("unavailable")}</EmptyState>;
@@ -25,7 +25,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ e?: string }>
       <TftHeader title={t("teamBuilder")} data={data} />
       <p className="max-w-prose text-sm text-muted-foreground">{t("teamBuilderHint", { n: MAX_TEAM })}</p>
       <NextIntlClientProvider messages={{ Tft: messages.Tft }}>
-        <TeamBuilder champions={champions} traits={traits} initial={parseTeam(e, champions, MAX_TEAM).map((c) => c.id)} />
+        <TeamBuilder champions={champions} traits={traits} initial={parseTeam(e, champions, MAX_TEAM).map((c) => c.id)} initialEmblems={parseEmblems(em, traits, MAX_EMBLEMS)} />
       </NextIntlClientProvider>
       {data.detailsSource === "wiki" && lang !== "en" && <WikiNote />}
       <TftSources wiki={data.detailsSource === "wiki"} />
@@ -38,7 +38,7 @@ export default async function Page({ searchParams }: PageProps<"/[locale]/tft/eq
   return (
     <section className="space-y-5">
       <Suspense fallback={<p className="text-4xl font-semibold tracking-tight">{t("teamBuilder")}</p>}>
-        <Content searchParams={searchParams as Promise<{ e?: string }>} />
+        <Content searchParams={searchParams as Promise<{ e?: string; em?: string }>} />
       </Suspense>
     </section>
   );

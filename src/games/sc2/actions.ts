@@ -32,3 +32,18 @@ export async function toggleSc2Favorite(form: FormData) {
   }
   redirect(here);
 }
+
+/** Same as toggleSc2Favorite, without a redirect: the star updates at once on screen and this saves in the background. */
+export async function setSc2Favorite(id: number, on: boolean): Promise<boolean> {
+  if (!Number.isInteger(id) || id <= 0) return false;
+  const c = await currentUser();
+  if (!c) return false;
+  if (!on) {
+    await removeGameAccount(c.db, c.user.id, "sc2", id);
+    return true;
+  }
+  const p = await getPlayer(id);
+  if (!p || p === "missing") return false;
+  await saveGameAccount(c.db, c.user.id, { game: "sc2", profileId: id, kind: "favorite", name: p.pro?.nickname ?? p.name, steamId: null, avatar: null, platform: null });
+  return true;
+}

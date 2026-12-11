@@ -8,6 +8,8 @@ import { AccountSwitch } from "@/games/aoe4/components/account-switch";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { mergeGames, parseProfileIds, type AccountGame } from "@/games/aoe4/aoe4world/accounts";
 import { Aoe4WorldError, getAllPlayerGames, getPlayer } from "@/games/aoe4/aoe4world/client";
+import { recap } from "@/games/aoe4/analysis/recap";
+import { RecapBlock } from "@/games/aoe4/components/recap-block";
 import { digestOrNull } from "@/games/aoe4/aoe4world/digest-cache";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import {
@@ -15,6 +17,7 @@ import {
   ageTimes,
   civTally,
   durationTally,
+  frequentRivals,
   frequentTeammates,
   mapTally,
   averagePlace,
@@ -41,7 +44,7 @@ import { digestLabel, titleHelp } from "@/games/aoe4/analysis/digest-labels";
 type Search = { mode?: string; saison?: string; avec?: string; seul?: string };
 
 /** Game summaries read for the age times (cached for days once read). */
-const SUMMARIES = 20;
+const SUMMARIES = 25;
 /** Summaries read for the strategies, across seasons (most overlap with the ones above). */
 const STRATEGY_SUMMARIES = 30;
 
@@ -84,6 +87,13 @@ function BlockSkeleton({ title, h }: { title: string; h: string }) {
       <div className={`${h} animate-pulse rounded-md bg-muted/40`} aria-hidden />
     </StatBlock>
   );
+}
+
+/** The recap of the latest games, from the ratings the summaries gave (a game with no rating is left out). */
+async function RecapSection({ read, games }: { read: Read; games: AccountGame[] }) {
+  const samples = pick(await read, games).map((d) => ({ rating: d.rating, axes: d.ratingAxes, result: d.result === "win" ? ("win" as const) : d.result === "loss" ? ("loss" as const) : null }));
+  const r = recap(samples);
+  return r ? <RecapBlock recap={r} count={games.length} /> : null;
 }
 
 async function StrategiesBlock({ read, games }: { read: Read; games: AccountGame[] }) {
@@ -287,6 +297,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
   // Not awaited: the blocks read from the summaries stream in, the rest of the page shows at once.
   const read: Read = digests(wanted).then((list) => new Map(list.map((d) => [d.gameId, d])));
   const mates = frequentTeammates(games, ids);
+  const rivals = frequentRivals(games, ids);
   const civs = civTally(games).sort((a, b) => b.games - a.games || b.winRate - a.winRate).slice(0, 10);
   const civTotal = Math.max(1, civTally(games).reduce((n, c) => n + c.games, 0));
   const enemyCivs = byWinRate(enemyCivTally(games), 2).reverse().slice(0, 10);
@@ -343,6 +354,12 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
           {t("record", { games: s.games, wins: s.wins, losses: s.losses, rate: s.winRate })}
         </p>
       </div>
+
+      {s.games > 0 && (
+        <Suspense fallback={<BlockSkeleton title={t("recapSoon")} h="h-64" />}>
+          <RecapSection read={read} games={games.slice(0, SUMMARIES)} />
+        </Suspense>
+      )}
 
       {s.games > 0 && (
         <StatBlock title={t("civsTitle")} hint={t("civsHint")}>
@@ -432,6 +449,30 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
             <Suspense fallback={<BlockSkeleton title={t("ages")} h="h-64" />}>
               <AgesBlock read={read} games={games.slice(0, SUMMARIES)} season={season} lang={lang} />
             </Suspense>
+
+            {rivals.length > 0 && (
+              <StatBlock title={t("rivals")} hint={t("rivalsHint")}>
+                {rivals.map((r) => (
+                  <WinRow
+                    key={r.profileId}
+                    name={
+                      <span className="flex flex-wrap items-baseline gap-x-2">
+                        <Link className="hover:underline" href={`/aoe4/joueurs/${r.profileId}`}>
+                          {r.name}
+                        </Link>
+                        <span className="text-xs font-normal text-muted-foreground">{r.civs.map((c) => civLabel(c, lang)).join(", ")}</span>
+                        <Link className="text-xs font-normal text-brand-text hover:underline" href={`/aoe4/joueurs/${id}/comparer?b=${r.profileId}`}>
+                          {t("compareWith")}
+                        </Link>
+                      </span>
+                    }
+                    rate={r.winRate}
+                    games={r.games}
+                    wins={r.wins}
+                  />
+                ))}
+              </StatBlock>
+            )}
 
             {isTeam && (
               <StatBlock title={t("mates")} hint={mates.length ? undefined : t("noMates")}>

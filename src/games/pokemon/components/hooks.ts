@@ -47,3 +47,31 @@ export async function fetchPreset(id: string, full = false): Promise<Preset | nu
     return null;
   }
 }
+
+/** The attacks of several Pokémon (a team), fetched once each: a Pokémon not loaded yet is simply missing. */
+export function useLearnsets(species: string[]) {
+  const [data, setData] = useState<Record<string, string[]>>({});
+  const key = species.join(",");
+  useEffect(() => {
+    let live = true;
+    for (const id of key ? key.split(",") : []) {
+      const hit = learnCache.get(id);
+      if (hit) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setData((d) => (d[id] === hit ? d : { ...d, [id]: hit }));
+        continue;
+      }
+      fetch(`/api/pokemon/learnset/${id}`)
+        .then((r) => (r.ok ? r.json() : { moves: [] }))
+        .then((j: { moves: string[] }) => {
+          learnCache.set(id, j.moves);
+          if (live) setData((d) => ({ ...d, [id]: j.moves }));
+        })
+        .catch(() => {});
+    }
+    return () => {
+      live = false;
+    };
+  }, [key]);
+  return data;
+}

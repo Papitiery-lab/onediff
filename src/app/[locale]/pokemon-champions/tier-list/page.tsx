@@ -29,7 +29,7 @@ export default function TierList() {
       <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-muted/60" />}>
         <Body />
       </Suspense>
-      <PokemonSources smogon />
+      <PokemonSources smogon limitless />
     </div>
   );
 }

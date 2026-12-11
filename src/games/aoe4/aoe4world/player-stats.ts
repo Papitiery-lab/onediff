@@ -112,6 +112,34 @@ export function frequentTeammates(games: AccountGame[], ownIds: number[], min = 
     .slice(0, max);
 }
 
+export type Rival = { profileId: number; name: string; games: number; wins: number; losses: number; winRate: number; civs: string[] };
+
+/** Opponents faced more than once, most often first, with the player's record against them and the civs they play. */
+export function frequentRivals(games: AccountGame[], ownIds: number[], min = 2, max = 6): Rival[] {
+  const own = new Set(ownIds);
+  const by = new Map<number, Rival & { civCount: Map<string, number> }>();
+  for (const { game, me } of games) {
+    if (!me || me.result === null) continue;
+    for (const team of game.teams) {
+      if (team.some((x) => x.player.profile_id === me.profile_id)) continue;
+      for (const { player } of team) {
+        if (own.has(player.profile_id)) continue;
+        const r = by.get(player.profile_id) ?? { profileId: player.profile_id, name: player.name, games: 0, wins: 0, losses: 0, winRate: 0, civs: [], civCount: new Map() };
+        r.games += 1;
+        if (me.result === "win") r.wins += 1;
+        else r.losses += 1;
+        if (player.civilization) r.civCount.set(player.civilization, (r.civCount.get(player.civilization) ?? 0) + 1);
+        by.set(player.profile_id, r);
+      }
+    }
+  }
+  return [...by.values()]
+    .filter((r) => r.games >= min)
+    .map(({ civCount, ...r }) => ({ ...r, winRate: rate(r.wins, r.games), civs: [...civCount].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([c]) => c) }))
+    .sort((a, b) => b.games - a.games || b.wins - a.wins)
+    .slice(0, max);
+}
+
 /** Seasons present in the games, newest first. */
 export const seasonsOf = (games: Game[]) =>
   [...new Set(games.map((g) => g.season).filter((s): s is number => typeof s === "number"))].sort((a, b) => b - a);

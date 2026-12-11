@@ -27,13 +27,11 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
-        title: b("League of Legends", "League of Legends"),
+        title: b("Pokémon Champions", "Pokémon Champions"),
         items: [
-          b("Le MVP est maintenant celui qui a le plus pesé sur la partie (combats, objectifs, soutien), pas forcément la meilleure note : un support peut le devenir.", "The MVP is now the player who weighed most on the game (fights, objectives, support), not always the best score: a support can win it."),
-          b("Deux nouveaux titres : le chasseur d'objectifs et le chef d'orchestre.", "Two new titles: the objective hunter and the conductor."),
-          b("Ton rang solo affiche une estimation de ta place parmi les joueurs classés (≈ Top 11,5 %).", "Your solo rank shows an estimate of your place among ranked players (≈ Top 11.5%)."),
-          b("Ton historique de rang se remplit chaque nuit pour les comptes suivis, même sans visite.", "Your rank history now fills every night for followed accounts, even without a visit."),
-          b("Les parties déjà vues sont gardées : les profils se chargent plus vite et le site ménage la limite de Riot.", "Games you already saw are kept: profiles load faster and the site respects Riot's limit."),
+          b("La page Méta et la tier list s'appuient aussi sur les équipes des derniers tournois Limitless, avec le taux de victoire de chaque Pokémon.", "The Meta page and the tier list also use the teams of the latest Limitless tournaments, with each Pokémon's win rate."),
+          b("Importer un combat : colle un replay ou un log Pokémon Showdown dans Mes résultats pour obtenir le même bilan et les mêmes conseils qu'après un combat sur 1DIFF, et vois les conseils qui reviennent dans tes derniers combats.", "Import a battle: paste a Pokémon Showdown replay or log in My results to get the same review and tips as after a battle on 1DIFF, and see the tips that keep coming back in your latest battles."),
+          b("Le constructeur vérifie ton équipe (espèces, objets, attaques, talents, points), compare la vitesse de chaque Pokémon aux plus joués et crée un lien à envoyer à un ami.", "The builder checks your team (species, items, attacks, abilities, points), compares each Pokémon's Speed with the most played ones and creates a link to send to a friend."),
         ],
       },
       {
@@ -138,9 +136,66 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("StarCraft II", "StarCraft II"),
+        items: [
+          b("Tes personnages sont retrouvés grâce à ton BattleTag.", "Your characters are found through your BattleTag."),
+          b("Étoile de favori instantanée, favoris proposés dans la recherche.", "Instant favorite star, favorites offered in the search."),
+          b("Le classement peut se limiter aux joueurs pros.", "The ladder can be limited to pro players."),
+        ],
+      },
+      {
+        title: b("League of Legends", "League of Legends"),
+        items: [
+          b("Le MVP est maintenant celui qui a le plus pesé sur la partie (combats, objectifs, soutien), pas forcément la meilleure note : un support peut le devenir.", "The MVP is now the player who weighed most on the game (fights, objectives, support), not always the best score: a support can win it."),
+          b("Deux nouveaux titres : le chasseur d'objectifs et le chef d'orchestre.", "Two new titles: the objective hunter and the conductor."),
+          b("Ton rang solo affiche une estimation de ta place parmi les joueurs classés (≈ Top 11,5 %).", "Your solo rank shows an estimate of your place among ranked players (≈ Top 11.5%)."),
+          b("Ton historique de rang se remplit chaque nuit pour les comptes suivis, même sans visite.", "Your rank history now fills every night for followed accounts, even without a visit."),
+          b("Les parties déjà vues sont gardées : les profils se chargent plus vite et le site ménage la limite de Riot.", "Games you already saw are kept: profiles load faster and the site respects Riot's limit."),
+        ],
+      },
+      {
         title: b("League of Legends · en direct", "League of Legends · live"),
         items: [
           b("Partie en direct : depuis un profil, vois la partie d'un joueur en cours avec les 10 champions, les équipes, les bans et le rang de chacun.", "Live game: from a profile, see a player's game in progress with the 10 champions, the teams, the bans and everyone's rank."),
+        ],
+      },
+      {
+        title: b("Age of Empires IV : simulateur de combat", "Age of Empires IV: combat simulator"),
+        items: [
+          b("Le simulateur est refait : plusieurs types d'unités par armée, âge, forge et posture (attaque, harcèlement, charge) pour chacune.", "The simulator is rebuilt: several unit types per army, with age, blacksmith and stance (attack, kite, charge) for each."),
+          b("Tu choisis la distance de départ, puis tu regardes le combat sur un champ de bataille : tirs, pertes en direct, vitesse 1×, 2× ou 4× et rejeu.", "You pick the starting distance, then watch the fight on a battlefield: shots, live losses, 1×, 2× or 4× speed and replay."),
+        ],
+      },
+      {
+        title: b("Age of Empires IV : en jeu", "Age of Empires IV: in game"),
+        items: [
+          b("Les pages de build ont un minuteur : lance le chrono avec la partie, chaque étape s'affiche (et se lit à voix haute) au bon moment, avec vitesse de jeu 1×, 1,5× ou 2×.", "Build pages have a timer: start the clock with the game and each step shows (and is read aloud) at the right moment, at 1×, 1.5× or 2× game speed."),
+          b("Une petite fenêtre flottante reste au-dessus du jeu (Chrome ou Edge, AoE IV en plein écran fenêtré) : pour le build, avec le chrono, et pour la partie en cours, avec ton plan par âge et tes adversaires.", "A small floating window stays above the game (Chrome or Edge, AoE IV in borderless windowed mode): for a build, with the clock, and for the live game, with your plan by age and your opponents."),
+        ],
+      },
+      {
+        title: b("Age of Empires IV : statistiques", "Age of Empires IV: statistics"),
+        items: [
+          b("Nouveau bilan de tes dernières parties : ta note 1DIFF moyenne, sa tendance, tes axes du plus à travailler au plus solide, et un défi pour ta prochaine partie.", "New recap of your latest games: your average 1DIFF rating, its trend, your axes from the one to work on to the strongest, and a challenge for your next game."),
+          b("Tes rivaux : les adversaires croisés plusieurs fois, avec ton bilan contre eux et un lien pour te comparer.", "Your rivals: opponents you have faced more than once, with your record against them and a link to compare yourselves."),
+        ],
+      },
+      {
+        title: b("League of Legends · conseils", "League of Legends · advice"),
+        items: [
+          b("Sur l'analyse d'une partie, des conseils de coachs choisis selon ta partie : points de rupture, règle du .5 sur les objets, garder ses options. Ils citent leur source et n'entrent pas dans ta note.", "On a game analysis, coaches' advice picked for your game: breakpoints, the .5 item rule, keeping your options open. They cite their source and do not enter your score."),
+        ],
+      },
+      {
+        title: b("TFT", "TFT"),
+        items: [
+          b("TFT n'affiche plus « patch 16.23 », le numéro de League of Legends, qui ne correspond pas au patch de TFT : seul le set (19) est indiqué.", "TFT no longer shows “patch 16.23”, the League of Legends number, which is not TFT's patch: only the set (19) is shown."),
+        ],
+      },
+      {
+        title: b("WoW", "WoW"),
+        items: [
+          b("Les pages Méta JcJ et Builds sont bien plus légères : les textes des talents ne se chargent qu'au toucher d'un talent, la page arrive plus vite, surtout sur téléphone.", "The PvP Meta and Builds pages are much lighter: talent texts only load when you tap a talent, so the page arrives faster, especially on phones."),
         ],
       },
     ],
@@ -169,6 +224,10 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("TFT", "TFT"),
         items: [
+          b("Tes équipes TFT suivent ton compte 1DIFF : retrouve-les sur tous tes appareils, celles déjà gardées dans ton navigateur sont reprises toutes seules.", "Your TFT teams follow your 1DIFF account: find them on every device, and the ones already kept in your browser are picked up automatically."),
+          b("Constructeur d'équipe : ajoute des emblèmes (jusqu'à 4) pour voir les paliers de traits qu'ils débloquent ; ils sont aussi dans le lien partagé.", "Team builder: add emblems (up to 4) to see the trait tiers they unlock; they are in the shared link too."),
+          b("Simulateur : les sorts à projectiles multiples (Ahri, Jinx) lancent le bon nombre de projectiles.", "Simulator: spells with several projectiles (Ahri, Jinx) now fire the right number."),
+          b("Pages du set plus rapides : les données du set sont gardées en mémoire plusieurs jours au lieu de quelques heures.", "Faster set pages: the set data is kept in memory for days instead of a few hours."),
           b("Simulateur de combat : un tableau des dégâts par champion s'affiche pendant le combat, se met à jour en direct (dégâts, subis, soins, boucliers, sorts) et reste après le combat.", "Combat simulator: a per-champion damage table shows during the fight, updates live (damage, taken, healing, shields, casts) and stays after the fight."),
           b("Simulateur de combat : un clic sur une unité la sélectionne pour régler ses étoiles et ses objets, sans plus d'échange accidentel. Pour intervertir deux unités, glisse-en une sur l'autre.", "Combat simulator: a click on a unit selects it to set its stars and items, with no more accidental swaps. To swap two units, drag one onto the other."),
         ],

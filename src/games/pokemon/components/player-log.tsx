@@ -11,6 +11,8 @@ import { pct, shortDate, type Lang } from "@/i18n/format";
 import { moveName, speciesById, SPECIES, speciesName } from "../dex";
 import { MonSprite } from "./marks";
 import { reviewPoints, type Review } from "../arena/review";
+import { recurringTips } from "../arena/import-log";
+import { ImportBattle } from "./import-battle";
 import { MODE_PICKS, newId, useBattles, useTeams, type Battle, type Mode } from "./my-data";
 
 const winRate = (list: Battle[]) => (list.length ? (list.filter((e) => e.win).length / list.length) * 100 : 0);
@@ -85,6 +87,7 @@ export function PlayerLog({ refTeams = [] }: { refTeams?: { name: string; specie
   const hasTraining = battles.some((b) => b.training);
   const shown = withTraining ? battles : battles.filter((b) => !b.training);
   const last10 = shown.slice(0, 10);
+  const recurring = recurringTips(shown.slice(0, 10));
   const vsOpp = groupBy(shown, (b) => b.opp).filter((x) => x.n >= 2).sort((a, b) => a.rate - b.rate || b.n - a.n);
   const myLeads = groupBy(shown, (b) => b.lead).filter((x) => x.n >= 2).sort((a, b) => b.rate - a.rate || b.n - a.n);
   const oppLeads = groupBy(shown, (b) => b.oppLead).filter((x) => x.n >= 2).sort((a, b) => a.rate - b.rate || b.n - a.n);
@@ -120,6 +123,21 @@ export function PlayerLog({ refTeams = [] }: { refTeams?: { name: string; specie
           </label>
         )}
       </div>
+
+      <ImportBattle onAdd={(b) => updateBattles((cur) => [b, ...cur])} />
+
+      {recurring.length > 0 && (
+        <section className="space-y-2 rounded-xl border border-info/40 bg-info/10 p-5">
+          <h2 className="text-xl font-bold">{t("recurringTitle")}</h2>
+          <p className="text-sm text-muted-foreground">{t("recurringHint")}</p>
+          <ul className="list-disc space-y-1 pl-5 text-sm">
+            {recurring.map((r) => {
+              const sp = (id?: string) => { const x = id ? speciesById(id) : undefined; return x ? speciesName(x, lang) : (id ?? ""); };
+              return <li key={`${r.kind}:${r.mon}:${r.foe}`}>{(t as unknown as (k: string, v: Record<string, string | number>) => string)(`recurring.${r.kind}`, { n: r.count, mon: sp(r.mon), foe: sp(r.foe) })}</li>;
+            })}
+          </ul>
+        </section>
+      )}
 
       <section className="space-y-5 rounded-xl border border-border bg-card p-5">
         <h2 className="text-xl font-bold">{t("addGame")}</h2>

@@ -638,6 +638,7 @@ export function Simulator({
                 </button>
               ))}
             </div>
+            {saved.synced && <p className="mb-2 text-xs text-teal">{t("simSyncOn")}</p>}
             {saved.teams.length === 0 ? (
               <p className="text-sm text-muted-foreground">{t("simNoTeams")}</p>
             ) : (

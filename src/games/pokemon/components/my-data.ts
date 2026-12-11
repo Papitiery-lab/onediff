@@ -40,6 +40,8 @@ export type Battle = {
   training?: boolean;
   /** For a training battle: what the log says went well and what to work on (counts, written out on the page). */
   review?: Review;
+  /** Read from a pasted log or replay (Pokémon Showdown) instead of being played here or typed by hand. */
+  imported?: boolean;
 };
 
 export const TEAMS_KEY = "1diff:pokemon:teams";

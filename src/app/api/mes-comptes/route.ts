@@ -9,15 +9,16 @@ export type QuickAccount = { profileId: number; name: string; kind: "mine" | "fa
 export type QuickRiot = { name: string; kind: "mine" | "favorite"; lol: string; tft: string };
 
 /** The signed-in player's own and favorite AoE IV accounts, for the player searches. Empty when signed out. */
-export async function GET() {
+export async function GET(req: Request) {
+  const game = new URL(req.url).searchParams.get("game") === "sc2" ? "sc2" : "aoe4";
   let accounts: QuickAccount[] = [];
   if (hasDatabase()) {
     const a = await currentAccount();
     if (a)
       accounts = [...a.mine, ...a.favorites]
-        .filter((g) => g.game === "aoe4")
+        .filter((g) => g.game === game)
         .map((g) => ({ profileId: g.profileId, name: g.name, kind: g.kind, avatar: g.avatar ?? undefined }));
-  } else {
+  } else if (game === "aoe4") {
     const s = await readSession();
     accounts = [
       ...s.steam.flatMap((x) => (x.profileId ? [{ profileId: x.profileId, name: x.name, kind: "mine" as const, avatar: x.avatar }] : [])),

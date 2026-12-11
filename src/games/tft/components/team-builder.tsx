@@ -9,18 +9,20 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { autoPlace } from "../board";
 import { useSavedTeams } from "../saved";
-import { activeTraits, MAX_TEAM, suggestTeams, type BuilderChampion, type BuilderTrait } from "../team";
+import { activeTraits, MAX_EMBLEMS, MAX_TEAM, suggestTeams, type BuilderChampion, type BuilderTrait } from "../team";
 
-export function TeamBuilder({ champions, traits, initial }: { champions: BuilderChampion[]; traits: BuilderTrait[]; initial: string[] }) {
+export function TeamBuilder({ champions, traits, initial, initialEmblems = [] }: { champions: BuilderChampion[]; traits: BuilderTrait[]; initial: string[]; initialEmblems?: string[] }) {
   const t = useTranslations("Tft");
   const [ids, setIds] = useState<string[]>(initial);
+  const [emblems, setEmblems] = useState<string[]>(initialEmblems);
   const [cost, setCost] = useState<number | null>(null);
   const [q, setQ] = useState("");
   const [label, setLabel] = useState("");
   const saved = useSavedTeams();
   const suggestions = useMemo(() => suggestTeams(champions, traits, MAX_TEAM, 4), [champions, traits]);
   const team = useMemo(() => ids.map((id) => champions.find((c) => c.id === id)).filter((c): c is BuilderChampion => !!c), [ids, champions]);
-  const active = useMemo(() => activeTraits(team, traits), [team, traits]);
+  const active = useMemo(() => activeTraits(team, traits, emblems), [team, traits, emblems]);
+  const tiered = useMemo(() => traits.filter((x) => x.tiers.length >= 2 && x.icon), [traits]);
   const costs = useMemo(() => [...new Set(champions.map((c) => c.cost))].sort((a, b) => a - b), [champions]);
   const shown = champions.filter((c) => (cost === null || c.cost === cost) && (!q.trim() || `${c.name} ${c.traits.join(" ")}`.toLowerCase().includes(q.trim().toLowerCase())));
 
@@ -29,8 +31,10 @@ export function TeamBuilder({ champions, traits, initial }: { champions: Builder
     const url = new URL(window.location.href);
     if (ids.length) url.searchParams.set("e", ids.join(","));
     else url.searchParams.delete("e");
+    if (emblems.length) url.searchParams.set("em", emblems.join(","));
+    else url.searchParams.delete("em");
     window.history.replaceState(null, "", url);
-  }, [ids]);
+  }, [ids, emblems]);
 
   const toggle = (id: string) => {
     if (!ids.includes(id) && ids.length >= MAX_TEAM) return toast(t("teamFull", { max: MAX_TEAM }));
@@ -106,6 +110,41 @@ export function TeamBuilder({ champions, traits, initial }: { champions: Builder
               {t("teamSimulate")}
             </Link>
           )}
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-xl font-bold tracking-tight">{t("emblems")}</h2>
+          <p className="text-sm text-muted-foreground">{t("emblemsHint", { max: MAX_EMBLEMS })}</p>
+          {emblems.length > 0 && (
+            <ul className="flex flex-wrap gap-1.5">
+              {emblems.map((id, k) => {
+                const tr = traits.find((x) => x.id === id);
+                return (
+                  <li key={`${id}-${k}`}>
+                    <button type="button" onClick={() => setEmblems((cur) => cur.filter((_, j) => j !== k))} aria-label={t("emblemRemove", { name: tr?.name ?? id })} className="flex items-center gap-1.5 rounded-full border border-info/50 bg-info/15 py-1 pr-2 pl-1.5 text-xs">
+                      {tr?.icon && <img src={tr.icon} alt="" width={20} height={20} className="size-5" />}
+                      {tr?.name}
+                      <X className="size-3" aria-hidden />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          <div className="flex gap-1 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible" role="group" aria-label={t("emblems")}>
+            {tiered.map((tr) => (
+              <button
+                key={tr.id}
+                type="button"
+                title={tr.name}
+                aria-label={t("emblemAdd", { name: tr.name })}
+                onClick={() => (emblems.length >= MAX_EMBLEMS ? toast(t("emblemsFull", { max: MAX_EMBLEMS })) : setEmblems((cur) => [...cur, tr.id]))}
+                className="shrink-0 rounded-md border border-transparent p-1.5 hover:border-brand/60"
+              >
+                <img src={tr.icon} alt="" width={28} height={28} loading="lazy" className="size-7" />
+              </button>
+            ))}
+          </div>
         </section>
 
         <section className="space-y-3">
@@ -188,6 +227,7 @@ export function TeamBuilder({ champions, traits, initial }: { champions: Builder
         )}
         <section className="space-y-2 pt-4">
           <h2 className="text-xl font-bold tracking-tight">{t("simMyTeams")}</h2>
+          {saved.synced && <p className="text-xs text-teal">{t("simSyncOn")}</p>}
           {saved.teams.length === 0 ? (
             <p className="text-sm text-muted-foreground">{t("simNoTeams")}</p>
           ) : (

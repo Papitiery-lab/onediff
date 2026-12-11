@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { TalentNode } from "@/games/wow/blizzard";
 
 export type Tone = "off" | "on" | "mid" | "a" | "b";
@@ -20,8 +20,21 @@ const LINE: Record<Tone, string> = { off: "var(--border)", on: "var(--brand)", m
  * One talent tree: every node at its place with the spell icon, the links between nodes, the chosen ones lit.
  * Tap or hover a node to read its name and text below the tree (a phone has no hover). With `onToggle` a tap also lights or clears the node.
  */
-export function TalentGrid({ title, nodes, tones, onToggle, hint, usage }: { title: string; nodes: TalentNode[]; tones: Record<number, Tone>; onToggle?: (n: TalentNode) => void; hint?: string; usage?: Usage }) {
+export function TalentGrid({ title, nodes, tones, onToggle, hint, usage, descUrl }: { title: string; nodes: TalentNode[]; tones: Record<number, Tone>; onToggle?: (n: TalentNode) => void; hint?: string; usage?: Usage; descUrl?: string }) {
   const [sel, setSel] = useState<number | null>(null);
+  // Texts left out of the page: fetched once, the first time a node is opened.
+  const [descs, setDescs] = useState<Record<number, string>>({});
+  useEffect(() => {
+    if (sel == null || !descUrl || Object.keys(descs).length > 0) return;
+    let off = false;
+    fetch(descUrl)
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((d: Record<number, string>) => !off && setDescs(d))
+      .catch(() => {});
+    return () => {
+      off = true;
+    };
+  }, [sel, descUrl, descs]);
   const g = useMemo(() => {
     const idx = (vs: number[]) => new Map([...new Set(vs)].sort((a, b) => a - b).map((v, i) => [v, i]));
     const rows = idx(nodes.map((n) => n.row));
@@ -92,7 +105,7 @@ export function TalentGrid({ title, nodes, tones, onToggle, hint, usage }: { tit
                     return share != null ? <span className="score ml-2 font-normal text-muted-foreground">{pct(share)}</span> : null;
                   })()}
                 </p>
-                {x.desc && <p className="text-xs text-muted-foreground">{x.desc}</p>}
+                {(x.desc || descs[x.id]) && <p className="text-xs text-muted-foreground">{x.desc || descs[x.id]}</p>}
               </div>
             </div>
           ))}

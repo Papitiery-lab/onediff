@@ -159,3 +159,9 @@ export function teamPlanHref(view: Pick<LiveView, "game" | "allies" | "opponents
 export function meHref(games: (LastGame | null)[]): "/aoe4/partie-en-cours" | "/aoe4/progression" {
   return statusOf(pickGame(games)) === "ongoing" ? "/aoe4/partie-en-cours" : "/aoe4/progression";
 }
+
+/** Age shown by default for a game clock: Feudal from the start (the plan's first age), Castle then Imperial. */
+export function ageAt(seconds: number, ages: number): number {
+  const i = seconds < 600 ? 0 : seconds < 1080 ? 1 : 2;
+  return Math.min(i, Math.max(0, ages - 1));
+}
