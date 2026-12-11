@@ -134,10 +134,11 @@ export function parseTft(
   };
 }
 
-/** Everything of the current set, in one cached read (a day: the set changes with the patch). Null when Data Dragon is unreachable. */
+/** Everything of the current set, in one cached read (days: the set changes with the patch). Null when Data Dragon is unreachable. */
 export async function getTft(lang: Lang = "fr"): Promise<TftData | null> {
   "use cache: remote";
-  cacheLife("hours");
+  // The set only changes with a patch: keep it for days, refresh in the background.
+  cacheLife("days");
   const version = await getVersion();
   const [champions, traits, items, augments, enChampions, enTraits] = await Promise.all([
     file<RawChampion>(version, lang, "tft-champion"),

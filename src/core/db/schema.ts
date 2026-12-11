@@ -182,4 +182,13 @@ export const SCHEMA = [
   )`,
   `CREATE INDEX IF NOT EXISTS pkm_duels_host ON pkm_duels(host_id, updated_at)`,
   `CREATE INDEX IF NOT EXISTS pkm_duels_guest ON pkm_duels(guest_id, updated_at)`,
+  // TFT teams kept by a player (board units as JSON), shared between their devices.
+  `CREATE TABLE IF NOT EXISTS tft_teams (
+    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    id text NOT NULL,
+    name text NOT NULL,
+    units jsonb NOT NULL,
+    saved_at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (user_id, id)
+  )`,
 ];

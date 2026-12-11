@@ -212,6 +212,10 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("TFT", "TFT"),
         items: [
+          b("Tes équipes TFT suivent ton compte 1DIFF : retrouve-les sur tous tes appareils, celles déjà gardées dans ton navigateur sont reprises toutes seules.", "Your TFT teams follow your 1DIFF account: find them on every device, and the ones already kept in your browser are picked up automatically."),
+          b("Constructeur d'équipe : ajoute des emblèmes (jusqu'à 4) pour voir les paliers de traits qu'ils débloquent ; ils sont aussi dans le lien partagé.", "Team builder: add emblems (up to 4) to see the trait tiers they unlock; they are in the shared link too."),
+          b("Simulateur : les sorts à projectiles multiples (Ahri, Jinx) lancent le bon nombre de projectiles.", "Simulator: spells with several projectiles (Ahri, Jinx) now fire the right number."),
+          b("Pages du set plus rapides : les données du set sont gardées en mémoire plusieurs jours au lieu de quelques heures.", "Faster set pages: the set data is kept in memory for days instead of a few hours."),
           b("Simulateur de combat : un tableau des dégâts par champion s'affiche pendant le combat, se met à jour en direct (dégâts, subis, soins, boucliers, sorts) et reste après le combat.", "Combat simulator: a per-champion damage table shows during the fight, updates live (damage, taken, healing, shields, casts) and stays after the fight."),
           b("Simulateur de combat : un clic sur une unité la sélectionne pour régler ses étoiles et ses objets, sans plus d'échange accidentel. Pour intervertir deux unités, glisse-en une sur l'autre.", "Combat simulator: a click on a unit selects it to set its stars and items, with no more accidental swaps. To swap two units, drag one onto the other."),
         ],
