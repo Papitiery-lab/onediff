@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("League of Legends · vitesse", "League of Legends · speed"),
+        items: [
+          b("Les profils LoL et l'onglet Regarder se chargent plus vite : les parties déjà vues sont lues en une fois et le classement des meilleurs est gardé dix minutes.", "LoL profiles and the Watch tab load faster: games already seen are read in one go and the top ladder is kept for ten minutes."),
+        ],
+      },
+      {
         title: b("Pokémon Champions", "Pokémon Champions"),
         items: [
           b("La page Méta et la tier list s'appuient aussi sur les équipes des derniers tournois Limitless, avec le taux de victoire de chaque Pokémon.", "The Meta page and the tier list also use the teams of the latest Limitless tournaments, with each Pokémon's win rate."),

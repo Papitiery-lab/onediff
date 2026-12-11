@@ -1,6 +1,5 @@
 import { getChampions, getRunes, getVersion } from "../data/ddragon";
-import { getAccount, getMatch, getMatchIds, getRanks, getSummoner, type RankEntry } from "../riot/client";
-import type { RawMatch } from "../riot/match";
+import { getAccount, getMatches, getMatchIds, getRanks, getSummoner, type RankEntry } from "../riot/client";
 import { modeQueue, type ModeId, type Platform } from "../riot/regions";
 
 /** Everything a LoL profile needs from Riot, or the message to show when Riot refuses. */
@@ -16,7 +15,7 @@ export async function loadProfile(platform: Platform, gameName: string, tagLine:
       getChampions(),
       getRunes(),
     ]);
-    const matches = (await Promise.all(ids.map((m) => getMatch(platform, m)))).filter((m): m is RawMatch => !!m);
+    const matches = await getMatches(platform, ids);
     return { account, summoner, ranks, matches, ids, version, champions, runes } as const;
   } catch (e) {
     console.error(e);
