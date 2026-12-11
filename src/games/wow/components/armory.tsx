@@ -129,16 +129,19 @@ export function Tree({ title, nodes, selected, tone, hint, usage, descUrl }: { t
   return <TalentGrid title={title} nodes={nodes} tones={tones} hint={hint} usage={usage} descUrl={descUrl} />;
 }
 
+/** The same nodes without the talent texts (read on the first tap instead, see /api/wow/talents). */
+const light = (ns: TalentNode[]): TalentNode[] => ns.map((n) => ({ ...n, talents: n.talents.map((x) => ({ ...x, desc: "" })) }));
+
 /** A real talent tree: every node of the class and spec trees at its place, the chosen ones lit. */
-export async function TalentTreeSection({ tree, selected, spec }: { tree: TalentTree; selected: number[]; spec: string }) {
+export async function TalentTreeSection({ tree, selected, spec, descUrl }: { tree: TalentTree; selected: number[]; spec: string; descUrl?: string }) {
   const t = await getTranslations("Wow");
   const set = new Set(selected);
   return (
     <section className="space-y-3 rounded-xl border border-border bg-card p-4">
       <h2 className="text-lg font-semibold">{t("talentsTitle", { spec })}</h2>
       <div className="grid gap-6 lg:grid-cols-2">
-        <Tree title={t("classTree")} nodes={tree.classNodes} selected={set} />
-        <Tree title={t("specTree")} nodes={tree.specNodes} selected={set} />
+        <Tree title={t("classTree")} nodes={descUrl ? light(tree.classNodes) : tree.classNodes} selected={set} descUrl={descUrl} />
+        <Tree title={t("specTree")} nodes={descUrl ? light(tree.specNodes) : tree.specNodes} selected={set} descUrl={descUrl} />
       </div>
     </section>
   );

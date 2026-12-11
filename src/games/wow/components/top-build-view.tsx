@@ -95,7 +95,7 @@ export async function TopBuildView({ stats, cls, spec }: { stats: BuildStats; cl
           <h2 className="text-lg font-semibold">{t("buildsGear")}</h2>
           <ul className="grid gap-3 sm:grid-cols-2">
             {stats.items.map((g) => {
-              const ench = stats.enchants.find((e) => e.slot === g.slot)?.best[0];
+              const enchs = stats.enchants.find((e) => e.slot === g.slot)?.best ?? [];
               const [main, ...alts] = g.items;
               if (!main) return null;
               const slot = t(`bslot_${g.slot}` as "bslot_head");
@@ -115,14 +115,21 @@ export async function TopBuildView({ stats, cls, spec }: { stats: BuildStats; cl
                       </span>
                     </span>
                   </Link>
-                  {ench && (
-                    <a href={ench.name ? undefined : wowhead(lang, "spell", ench.id)} className="flex items-center justify-between gap-2 rounded-lg bg-muted/50 px-2.5 py-1.5 text-sm">
-                      <span className="min-w-0 truncate">
-                        <span className="mr-1.5 text-info-text" aria-hidden>✦</span>
-                        {ench.name ?? `${t("topEnchant")} ${ench.id}`}
-                      </span>
-                      <span className="score shrink-0 text-xs text-muted-foreground">{pct(ench.share)}</span>
-                    </a>
+                  {enchs.length > 0 && (
+                    <ul className="space-y-1.5">
+                      {enchs.map((e) => (
+                        <li key={e.id} className="space-y-0.5 rounded-lg bg-muted/50 px-2.5 py-1.5 text-sm">
+                          <a href={e.name ? undefined : wowhead(lang, "spell", e.id)} className="flex items-center justify-between gap-2">
+                            <span className="min-w-0 truncate">
+                              <span className="mr-1.5 text-info-text" aria-hidden>✦</span>
+                              {e.name ?? `${t("topEnchant")} ${e.id}`}
+                            </span>
+                            <span className="score shrink-0 text-xs text-muted-foreground">{pct(e.share)}</span>
+                          </a>
+                          <Bar share={e.share} />
+                        </li>
+                      ))}
+                    </ul>
                   )}
                   {alts.length > 0 && (
                     <ul className="space-y-1 border-t border-border pt-2">

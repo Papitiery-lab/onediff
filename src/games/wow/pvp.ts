@@ -31,12 +31,16 @@ export const PVP_SAMPLE_SPEC = 500;
  * each entry (top 500 by rating). The others have no class: each of the top 300 gets its public summary read, 20 at a
  * time (cached for hours). English names, the ones the icons are keyed by. Null when the ladder is unreachable.
  */
-export async function getPvpSpecUsage(bracket: PvpBracketId, region = "eu"): Promise<{ players: number; minRating: number; specs: PvpSpec[] } | null> {
+type Usage = { players: number; minRating: number; specs: PvpSpec[] };
+/** Last good result per ladder, served when a later read fails. Per server process. */
+const lastUsage = new Map<string, Usage>();
+
+export async function getPvpSpecUsage(bracket: PvpBracketId, region = "eu"): Promise<Usage | null> {
   "use cache: remote";
   const lb = await getPvpLeaderboard(bracket, region, "en_GB", isSpecBracket(bracket) ? PVP_SAMPLE_SPEC : PVP_SAMPLE);
   if (!lb || lb.entries.length === 0) {
-    cacheLife("minutes");
-    return null;
+    cacheLife({ stale: 0, revalidate: 20, expire: 60 });
+    return lastUsage.get(`${bracket}|${region}`) ?? null;
   }
   let known: Known[];
   if (isSpecBracket(bracket)) {
@@ -50,11 +54,13 @@ export async function getPvpSpecUsage(bracket: PvpBracketId, region = "eu"): Pro
     }
   }
   if (known.length < 5) {
-    cacheLife("minutes");
-    return null;
+    cacheLife({ stale: 0, revalidate: 20, expire: 60 });
+    return lastUsage.get(`${bracket}|${region}`) ?? null;
   }
   cacheLife("hours");
-  return { players: known.length, minRating: Math.min(...known.map((k) => k.rating)), specs: pvpUsage(known) };
+  const done = { players: known.length, minRating: Math.min(...known.map((k) => k.rating)), specs: pvpUsage(known) };
+  lastUsage.set(`${bracket}|${region}`, done);
+  return done;
 }
 
 export type SpecLadderEntry = { name: string; realmSlug: string; rating: number; rank: number };
