@@ -46,6 +46,12 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("League of Legends · conseils de coachs", "League of Legends · coaching tips"),
+        items: [
+          b("L'analyse de partie ajoute un conseil tiré de vidéos de coachs, adapté à ta partie (victoire, défaite, morts, farm), reformulé en français et en anglais.", "The game analysis adds a tip learned from coaching videos, matched to your game (win, loss, deaths, farm), reworded in French and English."),
+        ],
+      },
+      {
         title: b("League of Legends · vitesse", "League of Legends · speed"),
         items: [
           b("Les profils LoL et l'onglet Regarder se chargent plus vite : les parties déjà vues sont lues en une fois et le classement des meilleurs est gardé dix minutes.", "LoL profiles and the Watch tab load faster: games already seen are read in one go and the top ladder is kept for ten minutes."),

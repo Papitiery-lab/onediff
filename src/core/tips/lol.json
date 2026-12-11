@@ -1,1 +1,1538 @@
-[]
+[
+  {
+    "id": "Av7IwPkEjjs-1",
+    "game": "lol",
+    "video": "Av7IwPkEjjs",
+    "channel": "Coach Kirei",
+    "fr": "Quand tes lanes perdent, tu gagnes par le nombre : ne prends un combat que si vous êtes plus nombreux, jamais à égalité ni en infériorité. Va avec ton support pour faire un pick à 5 contre 4 plutôt que de forcer un combat perdu d'avance.",
+    "en": "When your lanes are losing, win through numbers: only take a fight when you outnumber them, never at even numbers or outnumbered. Move with your support to make a pick at 5v4 instead of forcing a fight you cannot win.",
+    "tags": [
+      "macro",
+      "teamfight"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "Av7IwPkEjjs-2",
+    "game": "lol",
+    "video": "Av7IwPkEjjs",
+    "channel": "Coach Kirei",
+    "fr": "Tu peux céder un objectif que tu ne peux pas disputer, même le troisième dragon, pour jouer ailleurs : va chercher un ennemi isolé, des tours ou de l'or de l'autre côté de la carte. Un combat perdu pour un objectif coûte plus cher que l'objectif.",
+    "en": "You can give up an objective you cannot contest, even the third dragon, to play somewhere else: go for an isolated enemy, towers or gold on the other side of the map. A lost fight over an objective costs more than the objective.",
+    "tags": [
+      "objectives",
+      "macro"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "Av7IwPkEjjs-3",
+    "game": "lol",
+    "video": "Av7IwPkEjjs",
+    "channel": "Coach Kirei",
+    "fr": "Joue à l'opposé de ce que fait l'ennemi (cross map) : pousse une lane latérale pour forcer un adversaire à se montrer, puis prends le combat de l'autre côté avec l'avantage du nombre.",
+    "en": "Play the opposite of what the enemy does (cross map): push a side lane to force an opponent to show up, then take the fight on the other side with the numbers advantage.",
+    "tags": [
+      "macro"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "Av7IwPkEjjs-4",
+    "game": "lol",
+    "video": "Av7IwPkEjjs",
+    "channel": "Coach Kirei",
+    "fr": "Si l'équipe adverse joue bien, reste sous ta tour, farme et attends l'apparition de l'objectif en cherchant des picks. Les ennemis impatients finissent souvent par plonger trop loin et te donnent une avance gratuite.",
+    "en": "If the enemy team plays well, stay under your tower, farm and wait for the objective to spawn while looking for picks. Impatient opponents often dive too deep and hand you a free lead.",
+    "tags": [
+      "macro",
+      "objectives",
+      "mindset"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "Av7IwPkEjjs-5",
+    "game": "lol",
+    "video": "Av7IwPkEjjs",
+    "channel": "Coach Kirei",
+    "fr": "Garde ton Flash pour les gros combats (dragon, Baron) plutôt que de le brûler sur une situation mineure. Avant le combat, nettoie la vision, prends un buisson sûr et touche la première ligne : un ennemi qui perd son ultime ou des PV avant l'engagement change l'issue.",
+    "en": "Keep your Flash for the big fights (dragon, Baron) rather than burning it on a minor situation. Before the fight, clear vision, hold a safe bush and chunk the front line: an enemy who loses their ultimate or health before the engage changes the outcome.",
+    "tags": [
+      "teamfight",
+      "vision",
+      "mechanics"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "Av7IwPkEjjs-6",
+    "game": "lol",
+    "video": "Av7IwPkEjjs",
+    "channel": "Coach Kirei",
+    "fr": "Mené en or, ne panique pas : plus la partie dure, moins l'écart pèse, surtout passé trois objets complets. Vise un bon combat, pas un combat désespéré. Même 20 à 25 % de ces parties se gagnent.",
+    "en": "Behind in gold, do not panic: the longer the game goes, the less the gap matters, especially beyond three completed items. Aim for one good fight, not a desperate one. Even 20 to 25% of these games can be won.",
+    "tags": [
+      "mindset",
+      "macro"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "2JuLwuA6e74-1",
+    "game": "lol",
+    "video": "2JuLwuA6e74",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "Choisir une option moins attendue, comme un champion ou une stratégie que l'adversaire connaît mal, vous ouvre bien plus de fenêtres pour peser sur la partie, car il aura du mal à s'adapter.",
+    "en": "Picking a less expected champion or strategy that opponents know poorly opens far more windows to influence the game, since they struggle to adapt.",
+    "tags": [
+      "macro",
+      "champion-pool"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "2JuLwuA6e74-2",
+    "game": "lol",
+    "video": "2JuLwuA6e74",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "Repérez le niveau ou le moment où votre champion devient vraiment fort, puis construisez votre début de partie pour l'atteindre avec un avantage et prendre l'initiative tôt.",
+    "en": "Identify the level or moment when your champion truly spikes, then shape your early game to reach it with an advantage and take the initiative early.",
+    "tags": [
+      "laning",
+      "champion-pool"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "2JuLwuA6e74-3",
+    "game": "lol",
+    "video": "2JuLwuA6e74",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "En jungle, un ganque bien minuté à votre pic de puissance fonctionne au mieux quand l'ennemi de la voie ne s'attend pas à vous voir arriver.",
+    "en": "As a jungler, a well-timed gank at your power spike works best when the laner you target does not expect you to arrive.",
+    "tags": [
+      "jungle"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "2JuLwuA6e74-4",
+    "game": "lol",
+    "video": "2JuLwuA6e74",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "Quand vous tournez vers le milieu après avoir pris une tour, placez d'abord une balise de contrôle pour voir un côté de la carte, et ne poussez pas sans vision pour éviter d'être surpris.",
+    "en": "When you rotate to mid after taking a tower, place a control ward first to see one side of the map, and avoid pushing without vision so you are not caught off guard.",
+    "tags": [
+      "vision",
+      "macro"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "2JuLwuA6e74-5",
+    "game": "lol",
+    "video": "2JuLwuA6e74",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "En soutien, cherchez un roam quand la voie adverse pousse vers vous et que vos propres coéquipiers tiennent leur vague ; si ce sont vos alliés qui poussent, restez près de votre voie.",
+    "en": "As a support, look to roam when the enemy lane is pushing toward you and your own laners are holding their wave; if your allies are the ones pushing, stay near your lane.",
+    "tags": [
+      "support",
+      "macro"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "1Ynm3RqYECA-1",
+    "game": "lol",
+    "video": "1Ynm3RqYECA",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "Évitez les morts inutiles en vous retirant à temps d'un échange défavorable plutôt que de rester dans la vague ; un rappel bien choisi conserve bien plus d'or et d'expérience qu'une mort.",
+    "en": "Avoid pointless deaths by backing off a losing trade early instead of staying in the wave; a well-timed recall keeps far more gold and experience than a death would.",
+    "tags": [
+      "laning",
+      "mindset"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "1Ynm3RqYECA-2",
+    "game": "lol",
+    "video": "1Ynm3RqYECA",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "Ne quittez pas votre voie quand votre vague rencontre celle de l'ennemi : restez pour la récupérer, et partez seulement si vous êtes trop bas en vie ou si vous venez de tuer votre adversaire.",
+    "en": "Do not leave lane once your wave meets the enemy's: stay to collect it, and only leave if you are too low on health or have just gotten a kill.",
+    "tags": [
+      "wave-control",
+      "laning"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "1Ynm3RqYECA-3",
+    "game": "lol",
+    "video": "1Ynm3RqYECA",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "Remplissez la voie que personne ne farme, en priorisant la vague qui va bientôt toucher votre tour, car les ressources de l'équipe sont limitées et doivent être récupérées au mieux.",
+    "en": "Fill the lane nobody is farming, prioritizing the wave about to reach your tower, because the team's resources are limited and should be collected as efficiently as possible.",
+    "tags": [
+      "macro",
+      "wave-control"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "1Ynm3RqYECA-4",
+    "game": "lol",
+    "video": "1Ynm3RqYECA",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "Après avoir poussé votre vague, placez-vous vers une zone où un combat se joue : vous gardez le choix entre rejoindre la bagarre ou revenir farmer.",
+    "en": "After shoving your wave, move toward an area where a fight is happening: this keeps your options open between joining in or returning to farm.",
+    "tags": [
+      "macro",
+      "teamfight"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "1Ynm3RqYECA-5",
+    "game": "lol",
+    "video": "1Ynm3RqYECA",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "En jungle, commencez et terminez votre parcours sur les camps de buff et finissez les camps normaux avant eux, afin de limiter les temps morts entre les réapparitions.",
+    "en": "As a jungler, start and end your route on the buff camps and clear the regular camps first, so you avoid dead time between respawns.",
+    "tags": [
+      "jungle"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "1Ynm3RqYECA-6",
+    "game": "lol",
+    "video": "1Ynm3RqYECA",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "Engagez les combats quand vous avez deux ou trois objets et un avantage de niveau ; sinon, continuez à farmer et prenez les ressources non disputées ailleurs sur la carte.",
+    "en": "Commit to fights once you have two or three items and a level advantage; otherwise keep farming and take uncontested resources elsewhere on the map.",
+    "tags": [
+      "macro",
+      "items"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "DA55-95ZnT8-1",
+    "game": "lol",
+    "video": "DA55-95ZnT8",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "Choisissez des champions dont le plan de victoire est clair et centré sur leur ultime : soyez agressif quand il est disponible, et plus prudent quand il est en recharge.",
+    "en": "Choose champions with a clear win condition built around their ultimate: be aggressive while it is ready and more cautious while it recharges.",
+    "tags": [
+      "teamfight",
+      "mindset"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "DA55-95ZnT8-2",
+    "game": "lol",
+    "video": "DA55-95ZnT8",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "En combat collectif, gardez en tête qui est le plus fort dans chaque camp et concentrez votre ultime sur la cible qui compte, plutôt que de le gaspiller sur un adversaire déjà sans ressources.",
+    "en": "In team fights, track who is strongest on each side and aim your ultimate at the target that matters, rather than wasting it on a player who has no resources left.",
+    "tags": [
+      "teamfight"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "DA55-95ZnT8-3",
+    "game": "lol",
+    "video": "DA55-95ZnT8",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "Adaptez vos objets défensifs au type de dégâts adverse : une résistance qui répond à la menace fait toute la différence dans les échanges.",
+    "en": "Match your defensive items to the enemy's damage type: a resistance that answers the actual threat makes a real difference in trades.",
+    "tags": [
+      "items"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "DA55-95ZnT8-4",
+    "game": "lol",
+    "video": "DA55-95ZnT8",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "Dans les rangs modestes, les parties durent plus longtemps : un champion qui gagne en puissance en farmant récompense votre patience et votre régularité.",
+    "en": "In lower ranks games tend to last longer, so a champion that grows stronger by farming rewards your patience and consistency.",
+    "tags": [
+      "mindset",
+      "laning"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "DA55-95ZnT8-5",
+    "game": "lol",
+    "video": "DA55-95ZnT8",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "Au niveau 6, si vos voies ont la priorité, passez à l'action sur un objectif ou un adversaire pendant que le jungler ennemi est encore en retard d'expérience.",
+    "en": "At level 6, if your lanes have priority, press an objective or an enemy while the enemy jungler is still behind in experience.",
+    "tags": [
+      "jungle",
+      "objectives"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "xrdqQvXUXis-1",
+    "game": "lol",
+    "video": "xrdqQvXUXis",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "Pensez à utiliser vos potions pendant les échanges : perdre de la vie sans la récupérer est une fuite de ressources facile à éviter.",
+    "en": "Use your potions during trades: losing health you could have restored is an easy resource leak to fix.",
+    "tags": [
+      "laning",
+      "mechanics"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "xrdqQvXUXis-2",
+    "game": "lol",
+    "video": "xrdqQvXUXis",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "Achevez vos sbires le plus tard possible : vous gardez ainsi un meilleur contrôle de la vague, et en manquer un ou deux n'a rien de grave.",
+    "en": "Last hit minions as late as possible: it gives you better control of the wave, and missing one or two is nothing to worry about.",
+    "tags": [
+      "wave-control"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "xrdqQvXUXis-3",
+    "game": "lol",
+    "video": "xrdqQvXUXis",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "Avant d'acheter, demandez-vous si un objet immédiat vaut mieux qu'un pic plus fort quelques vagues plus tard ; un peu de patience peut vous donner un vrai avantage dans la voie.",
+    "en": "Before buying, ask whether an immediate item beats a stronger spike a few waves later; a little patience can give you a real edge in lane.",
+    "tags": [
+      "items",
+      "laning"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "xrdqQvXUXis-4",
+    "game": "lol",
+    "video": "xrdqQvXUXis",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "Au lieu de suivre votre équipe partout, continuez à pousser vos vagues sur la carte : l'or et l'expérience accumulés vous rendront utile au bon moment.",
+    "en": "Instead of following your team everywhere, keep pushing your waves across the map: the gold and experience you bank will make you useful when it counts.",
+    "tags": [
+      "macro",
+      "mindset"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "xrdqQvXUXis-5",
+    "game": "lol",
+    "video": "xrdqQvXUXis",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "Si l'ennemi lance un objectif sans surveiller votre position, restez patient et attendez son erreur : c'est souvent le moment où vous pouvez renverser le combat.",
+    "en": "When the enemy starts an objective without watching your position, stay patient and wait for their mistake: that is often when you can flip the fight.",
+    "tags": [
+      "teamfight",
+      "objectives"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "TII5TlyRgT4-1",
+    "game": "lol",
+    "video": "TII5TlyRgT4",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "Repérez les capacités sans temps d'incantation : vous pouvez les lancer en vous déplaçant, ce qui vous laisse une marge pour esquiver pendant l'échange.",
+    "en": "Notice which abilities have no cast time: you can cast them while moving, which gives you extra room to dodge during a trade.",
+    "tags": [
+      "mechanics"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "TII5TlyRgT4-2",
+    "game": "lol",
+    "video": "TII5TlyRgT4",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "Visez vos compétences quand l'adversaire est occupé à farmer : il est alors bloqué dans son animation et sa position devient prévisible.",
+    "en": "Aim your skill shots while the enemy is last hitting: they are locked into an attack animation and their position becomes predictable.",
+    "tags": [
+      "laning",
+      "mechanics"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "TII5TlyRgT4-3",
+    "game": "lol",
+    "video": "TII5TlyRgT4",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "Quand une compétence rate, utilisez la suivante sur la vague pour la réduire et revenir à un état neutre avant de chercher une nouvelle occasion.",
+    "en": "When a skill misses, use your next cast on the wave to thin it and return to a neutral state before looking for another opening.",
+    "tags": [
+      "wave-control",
+      "laning"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "TII5TlyRgT4-4",
+    "game": "lol",
+    "video": "TII5TlyRgT4",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "Ne lancez une compétence que si elle a de bonnes chances de toucher : un sort raté gaspille la ressource dont vous aurez besoin pour vos combinaisons décisives.",
+    "en": "Only commit an ability when it has a good chance to hit: a missed cast wastes the resource you will need for decisive combos.",
+    "tags": [
+      "laning"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "TII5TlyRgT4-5",
+    "game": "lol",
+    "video": "TII5TlyRgT4",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "Pour les champions qui montent fortement en puissance, jouez patiemment en début de partie et engagez les combats une fois votre pic atteint.",
+    "en": "For champions who scale hard, play patiently early and only take fights once you reach your power spike.",
+    "tags": [
+      "mindset",
+      "laning"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "TII5TlyRgT4-6",
+    "game": "lol",
+    "video": "TII5TlyRgT4",
+    "channel": "Skill Capped Challenger LoL Guides",
+    "fr": "En combat collectif, restez en retrait et contrôlez depuis l'arrière, en n'engageant que lorsque c'est sûr pour votre équipe.",
+    "en": "In team fights, stay back and control from behind, engaging only when it is safe for your team.",
+    "tags": [
+      "teamfight"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "KHioKQPZxIg-1",
+    "game": "lol",
+    "video": "KHioKQPZxIg",
+    "channel": "Coach Curtis",
+    "fr": "Votre efficacité dépend de la précision de vos compétences : lancez-les quand l'ennemi est occupé, par exemple pendant ses derniers coups, et enchaînez le ralentissement avant le tir principal.",
+    "en": "Your effectiveness depends on skill shot accuracy: land abilities while the enemy is busy, such as during their last hits, and chain the slow before your main damage.",
+    "tags": [
+      "mechanics",
+      "laning"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "KHioKQPZxIg-2",
+    "game": "lol",
+    "video": "KHioKQPZxIg",
+    "channel": "Coach Curtis",
+    "fr": "Soyez patient avec vos cooldowns : gardez votre ultime pour les moments à forte probabilité de toucher ou de tuer, car une utilisation faible coûte cher.",
+    "en": "Be patient with long cooldowns: save your ultimate for high-percentage moments with a real kill chance, since a weak use is costly.",
+    "tags": [
+      "teamfight",
+      "mindset"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "KHioKQPZxIg-3",
+    "game": "lol",
+    "video": "KHioKQPZxIg",
+    "channel": "Coach Curtis",
+    "fr": "Prenez les vagues proches de votre tour et restez au milieu quand elles sont trop avancées ; cette discipline vous garde en vie et vous rend présent à chaque objectif.",
+    "en": "Catch waves that stay close to your tower and hover mid when they are too deep; this discipline keeps you alive and present for every objective.",
+    "tags": [
+      "wave-control",
+      "macro"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "KHioKQPZxIg-4",
+    "game": "lol",
+    "video": "KHioKQPZxIg",
+    "channel": "Coach Curtis",
+    "fr": "Préparez votre ultime avant le prochain objectif neutre : anticipez le positionnement de l'équipe et utilisez-le seulement si cela se traduit par un avantage réel.",
+    "en": "Plan your ultimate before the next neutral objective: anticipate team positioning and use it only if it turns into a real advantage.",
+    "tags": [
+      "objectives",
+      "teamfight"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "KHioKQPZxIg-5",
+    "game": "lol",
+    "video": "KHioKQPZxIg",
+    "channel": "Coach Curtis",
+    "fr": "Quand vos ressources sont basses et que votre voie est risquée, rappelez pour vous reconstruire plutôt que de vous battre à découvert.",
+    "en": "When your resources are low and your lane is risky, recall to recover instead of fighting exposed.",
+    "tags": [
+      "laning",
+      "mindset"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "raqdIQEJrUQ-1",
+    "game": "lol",
+    "video": "raqdIQEJrUQ",
+    "channel": "Coach Curtis",
+    "fr": "Traitez votre progression comme un loisir structuré : des sessions courtes et ciblées, suivies d'une revue et de notes, valent mieux qu'un long marathon sans recul.",
+    "en": "Treat your improvement as a structured hobby: short, focused sessions followed by a review and notes beat long unbroken marathons with no reflection.",
+    "tags": [
+      "mindset",
+      "review"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "raqdIQEJrUQ-2",
+    "game": "lol",
+    "video": "raqdIQEJrUQ",
+    "channel": "Coach Curtis",
+    "fr": "Après une partie, choisissez deux ou trois moments clés, demandez-vous ce que vous n'aviez pas compris, puis revoyez-les du point de vue de votre adversaire.",
+    "en": "After a game, pick two or three key moments, ask what you did not understand, then rewatch them from your opponent's point of view.",
+    "tags": [
+      "review"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "raqdIQEJrUQ-3",
+    "game": "lol",
+    "video": "raqdIQEJrUQ",
+    "channel": "Coach Curtis",
+    "fr": "Pour transformer la théorie en progrès, testez une seule idée à la fois dans vos parties suivantes : la répétition construit le réflexe que la simple connaissance ne donne pas.",
+    "en": "To turn theory into progress, test one idea at a time in your next games: repetition builds the reflex that knowledge alone does not give you.",
+    "tags": [
+      "review",
+      "mindset"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "raqdIQEJrUQ-4",
+    "game": "lol",
+    "video": "raqdIQEJrUQ",
+    "channel": "Coach Curtis",
+    "fr": "Mesurez vos progrès par rapport à vos propres parties passées plutôt qu'à des exemples exceptionnels ; un effort régulier et de la persévérance mènent loin.",
+    "en": "Measure progress against your own past games rather than exceptional examples; steady effort and persistence go a long way.",
+    "tags": [
+      "mindset"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "7NE_Mg74dCI-1",
+    "game": "lol",
+    "video": "7NE_Mg74dCI",
+    "channel": "Coach Curtis",
+    "fr": "En découvrant une nouvelle voie, rassemblez d'abord des informations sur la carte, puis cherchez un avantage clair (nombre, vision, tempo) avant de vous engager.",
+    "en": "When learning a new lane, gather information about the map first, then look for a clear advantage (numbers, vision, tempo) before committing.",
+    "tags": [
+      "macro",
+      "mindset"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "7NE_Mg74dCI-2",
+    "game": "lol",
+    "video": "7NE_Mg74dCI",
+    "channel": "Coach Curtis",
+    "fr": "Définissez les repères de votre champion, c'est-à-dire quand échanger, quand reset et quand reculer, et revenez à son identité à chaque décision.",
+    "en": "Define your champion's reference points, meaning when to trade, when to reset and when to back off, and return to the champion's identity with each decision.",
+    "tags": [
+      "champion-pool",
+      "laning"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "7NE_Mg74dCI-3",
+    "game": "lol",
+    "video": "7NE_Mg74dCI",
+    "channel": "Coach Curtis",
+    "fr": "Gardez toujours en tête où se trouve votre jungler et synchronisez votre pression avec la sienne ; éviter les désynchronisations fait gagner beaucoup de tempo.",
+    "en": "Always keep track of your jungler and sync your pressure with theirs; avoiding desyncs gains a lot of tempo.",
+    "tags": [
+      "jungle",
+      "macro"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "7NE_Mg74dCI-4",
+    "game": "lol",
+    "video": "7NE_Mg74dCI",
+    "channel": "Coach Curtis",
+    "fr": "Si vous mourez souvent en voie, remontez quelques secondes avant chaque mort pour repérer le moment où vous auriez dû poser une balise ou reculer, puis ajustez votre position.",
+    "en": "If you keep dying in lane, rewind a few seconds before each death to find when you should have placed a ward or backed off, then adjust your positioning.",
+    "tags": [
+      "vision",
+      "review"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "7NE_Mg74dCI-5",
+    "game": "lol",
+    "video": "7NE_Mg74dCI",
+    "channel": "Coach Curtis",
+    "fr": "Pour analyser une mort, identifiez s'il s'agit d'un manque d'information, d'une mauvaise lecture ou d'une erreur d'exécution : la plupart viennent du premier cas, et c'est le plus facile à corriger.",
+    "en": "When reviewing a death, identify whether it came from missing information, a misread, or a mechanical error; most come from missing information, which is the easiest to fix.",
+    "tags": [
+      "review",
+      "mindset"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "7NE_Mg74dCI-6",
+    "game": "lol",
+    "video": "7NE_Mg74dCI",
+    "channel": "Coach Curtis",
+    "fr": "Connaissez toujours le prochain objectif neutre et décidez à l'avance si vous allez le disputer ou le laisser ; une décision claire, même imparfaite, résout la plupart des problèmes de milieu de partie.",
+    "en": "Always know the next neutral objective and decide in advance whether you will contest it or give it up; a clear decision, even an imperfect one, solves most mid-game problems.",
+    "tags": [
+      "objectives",
+      "macro"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "J5NoeTTzBOk-1",
+    "game": "lol",
+    "video": "J5NoeTTzBOk",
+    "channel": "Coach Curtis",
+    "fr": "Choisis tes champions selon la clarté de leur identité et ce qu'ils t'apprennent, pas seulement selon leur puissance. Aux rangs bas, un champion lisible et simple à exécuter te fait progresser plus vite et plus régulièrement.",
+    "en": "Pick champions for how clear their identity is and what they teach you, not just their raw strength. At lower ranks, a readable champion that is manageable to execute helps you progress faster and more consistently.",
+    "tags": [
+      "champion-pool",
+      "mindset"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "J5NoeTTzBOk-2",
+    "game": "lol",
+    "video": "J5NoeTTzBOk",
+    "channel": "Coach Curtis",
+    "fr": "Évalue la difficulté d'un champion sur deux axes : le nombre d'options qu'il offre et la clarté de son rôle, d'un côté, et la précision mécanique qu'il demande, de l'autre. Ce regard t'aide à éviter les champions dont la complexité dépasse ton niveau actuel.",
+    "en": "Judge how hard a champion is on two axes: how many options it gives you and how clear its role is, versus how precise its mechanics need to be. This helps you avoid picks whose complexity is beyond your current level.",
+    "tags": [
+      "champion-pool"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "J5NoeTTzBOk-3",
+    "game": "lol",
+    "video": "J5NoeTTzBOk",
+    "channel": "Coach Curtis",
+    "fr": "Le plaisir de jeu compte énormément : un champion que tu aimes jouer et dont tu veux comprendre les détails te fera souvent mieux progresser qu'un choix théoriquement plus fort que tu n'apprécies pas.",
+    "en": "Enjoyment is a powerful engine: a champion you like and want to master will often make you improve faster than a theoretically stronger pick you don't enjoy.",
+    "tags": [
+      "mindset"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "J5NoeTTzBOk-4",
+    "game": "lol",
+    "video": "J5NoeTTzBOk",
+    "channel": "Coach Curtis",
+    "fr": "Fais tourner ton pool de champions de façon réfléchie plutôt que de rester toute ta vie sur un seul. Chaque champion t'apporte des principes différents, à condition de travailler les fondamentaux pendant chaque cycle.",
+    "en": "Rotate your champion pool deliberately instead of sticking to one pick forever. Each champion teaches different principles, as long as you focus on fundamentals during each cycle.",
+    "tags": [
+      "champion-pool"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "J5NoeTTzBOk-5",
+    "game": "lol",
+    "video": "J5NoeTTzBOk",
+    "channel": "Coach Curtis",
+    "fr": "Choisis un champion qui te force à appliquer les bases : placement des wards, timing des resets, connaissance des matchups. Il devient alors un outil d'entraînement, pas seulement une façon de jouer.",
+    "en": "Pick a champion that forces you to apply the basics, such as ward placement, reset timing and matchup knowledge. It then becomes a training tool, not only a way to play.",
+    "tags": [
+      "laning",
+      "vision"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "QSlOM4ntIZQ-1",
+    "game": "lol",
+    "video": "QSlOM4ntIZQ",
+    "channel": "Coach Curtis",
+    "fr": "Le rôle de mid évolue vers le macro : tempo, qualité des resets, lecture de la carte et conditions de victoire. Investis dans ces compétences, car elles deviennent ton principal levier.",
+    "en": "The mid lane role is moving toward macro play: tempo, reset quality, map reading and win conditions. Invest in these skills, as they are becoming your main lever.",
+    "tags": [
+      "macro"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "QSlOM4ntIZQ-2",
+    "game": "lol",
+    "video": "QSlOM4ntIZQ",
+    "channel": "Coach Curtis",
+    "fr": "Si ton champion est surtout un carry peu utilitaire, un retard se paie cher. Vise alors une pression maximale sur ta lane pour soulager tes lanes annexes, plutôt que de compter uniquement sur ta croissance.",
+    "en": "If your champion is a low-utility carry, falling behind hurts a lot. Aim for maximum pressure in your lane to relieve your side lanes, rather than relying only on your own growth.",
+    "tags": [
+      "laning",
+      "mindset"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "QSlOM4ntIZQ-3",
+    "game": "lol",
+    "video": "QSlOM4ntIZQ",
+    "channel": "Coach Curtis",
+    "fr": "Les fondamentaux des premières minutes sont décisifs : rester rentable (wards, timing des resets, synchronisation avec le jungler) te donne une vraie marge de manœuvre pour la suite.",
+    "en": "Early-lane fundamentals are decisive: staying profitable in the first minutes (wards, reset timing, syncing with your jungler) gives you real room to maneuver later.",
+    "tags": [
+      "laning",
+      "vision"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "QSlOM4ntIZQ-4",
+    "game": "lol",
+    "video": "QSlOM4ntIZQ",
+    "channel": "Coach Curtis",
+    "fr": "Choisis tes sorts d'invocateur selon ce dont ton champion a réellement besoin, et non par habitude. Un sort orienté combat peut être le bon choix pour certains profils.",
+    "en": "Choose your summoner spells based on what your champion actually needs rather than habit. A combat-oriented spell can be the right pick for some profiles.",
+    "tags": [
+      "macro"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "QSlOM4ntIZQ-5",
+    "game": "lol",
+    "video": "QSlOM4ntIZQ",
+    "channel": "Coach Curtis",
+    "fr": "Ne te bats pas simplement parce qu'un objectif est disponible : demande-toi comment il s'inscrit dans le plan de la partie et quel est ton rôle dans le combat (protéger, plonger ou soutenir).",
+    "en": "Do not fight just because an objective is up. Ask how it fits the game plan and what your role is in the fight: protecting, diving or supporting.",
+    "tags": [
+      "objectives",
+      "teamfight"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "QSlOM4ntIZQ-6",
+    "game": "lol",
+    "video": "QSlOM4ntIZQ",
+    "channel": "Coach Curtis",
+    "fr": "Analyse tes morts avec exigence et honnêteté. À ce niveau, chaque erreur coûte plus cher, et c'est justement ce qui fait de tes erreurs la meilleure source de progrès.",
+    "en": "Review your deaths with honesty and rigor. At this level every mistake costs more, and that is exactly what makes your errors the best source of progress.",
+    "tags": [
+      "review",
+      "mindset"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "Um13KjmL4TI-1",
+    "game": "lol",
+    "video": "Um13KjmL4TI",
+    "channel": "Coach Curtis",
+    "fr": "Élève ton plancher de jeu autant que ton plafond : la régularité sur les fondamentaux (suivi du jungler, wards, objectifs) fait souvent plus la différence que l'apprentissage de nouvelles techniques.",
+    "en": "Raise your floor as well as your ceiling: consistency on fundamentals such as tracking the jungler, warding and objectives often matters more than learning new techniques.",
+    "tags": [
+      "mindset",
+      "review"
+    ],
+    "level": "high"
+  },
+  {
+    "id": "Um13KjmL4TI-2",
+    "game": "lol",
+    "video": "Um13KjmL4TI",
+    "channel": "Coach Curtis",
+    "fr": "Reste concentré pendant toute la partie. L'euphorie qui suit un bon coup mène souvent à une décision précipitée qui fait perdre l'avance ; garde la même attention après une bonne phase.",
+    "en": "Stay focused through the whole game. The euphoria after a good play often leads to a rushed decision that throws away the lead, so keep the same attention after a good phase.",
+    "tags": [
+      "mindset",
+      "tilt"
+    ],
+    "level": "high"
+  },
+  {
+    "id": "Um13KjmL4TI-3",
+    "game": "lol",
+    "video": "Um13KjmL4TI",
+    "channel": "Coach Curtis",
+    "fr": "Juge tes morts sur leur qualité plutôt que sur leur nombre : une mort qui coûte peu à ton équipe et beaucoup à l'adversaire n'a rien à voir avec une mort gratuite.",
+    "en": "Judge your deaths by their quality rather than their count: a death that costs your team little and the enemy a lot is very different from a free death.",
+    "tags": [
+      "teamfight",
+      "mindset"
+    ],
+    "level": "high"
+  },
+  {
+    "id": "Um13KjmL4TI-4",
+    "game": "lol",
+    "video": "Um13KjmL4TI",
+    "channel": "Coach Curtis",
+    "fr": "Les secondes qui suivent un combat décident de la suite : prévois immédiatement ton retour, tes attributions de lane et le prochain objectif pour garder le tempo.",
+    "en": "The seconds after a fight decide what comes next: plan your recall, lane assignments and next objective straight away to keep your tempo.",
+    "tags": [
+      "macro",
+      "objectives"
+    ],
+    "level": "high"
+  },
+  {
+    "id": "Um13KjmL4TI-5",
+    "game": "lol",
+    "video": "Um13KjmL4TI",
+    "channel": "Coach Curtis",
+    "fr": "Communique tes intentions avec des pings et des annonces, même si ton idée n'est pas parfaite. Ton silence laisse les autres décider à ta place.",
+    "en": "Communicate your intent with pings and calls, even if the idea is imperfect. Silence lets others make the decisions for you.",
+    "tags": [
+      "macro"
+    ],
+    "level": "high"
+  },
+  {
+    "id": "Um13KjmL4TI-6",
+    "game": "lol",
+    "video": "Um13KjmL4TI",
+    "channel": "Coach Curtis",
+    "fr": "Laisse le passé de côté : ne reporte pas la frustration d'une partie sur la suivante, et accepte que les variations de LP fassent partie du chemin.",
+    "en": "Let go of past games: do not carry frustration from one game into the next, and accept that LP fluctuations are a normal part of the climb.",
+    "tags": [
+      "tilt",
+      "mindset"
+    ],
+    "level": "high"
+  },
+  {
+    "id": "Dn2l7Kg8bb4-1",
+    "game": "lol",
+    "video": "Dn2l7Kg8bb4",
+    "channel": "Coach Curtis",
+    "fr": "Un plateau n'est pas une punition mais un signal : ton niveau actuel correspond à ton rang, et c'est précisément la zone où tu apprends le plus.",
+    "en": "A plateau is a signal, not a punishment: your current level matches your rank, and it is exactly the zone where you learn the most.",
+    "tags": [
+      "mindset"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "Dn2l7Kg8bb4-2",
+    "game": "lol",
+    "video": "Dn2l7Kg8bb4",
+    "channel": "Coach Curtis",
+    "fr": "Comprendre ne suffit pas, il faut aussi exécuter. Travaille ta mécanique et ta capacité à appliquer ce que tu sais sous pression, car la théorie seule ne te fera pas monter.",
+    "en": "Understanding is not enough, you also need to execute. Train your mechanics and your ability to apply what you know under pressure, because theory alone will not lift you up.",
+    "tags": [
+      "mechanics"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "Dn2l7Kg8bb4-3",
+    "game": "lol",
+    "video": "Dn2l7Kg8bb4",
+    "channel": "Coach Curtis",
+    "fr": "Aux rangs intermédiaires, concentre-toi sur les bases : utilisation de tes sorts selon le matchup, wards, resets et jungle tracking. Ce sont souvent elles qui se dégradent en premier.",
+    "en": "In the middle ranks, focus on the basics: using abilities according to the matchup, wards, resets and jungle tracking. These are usually the first things to slip.",
+    "tags": [
+      "laning",
+      "vision"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "Dn2l7Kg8bb4-4",
+    "game": "lol",
+    "video": "Dn2l7Kg8bb4",
+    "channel": "Coach Curtis",
+    "fr": "Sache dire non à un coup peu rentable et communique ton intention plutôt que de compenser les erreurs de tes coéquipiers. Une bonne décision ne se mesure pas à son côté spectaculaire.",
+    "en": "Be willing to say no to a low-value play, and communicate your intent instead of compensating for teammates' mistakes. A good decision is not measured by how spectacular it looks.",
+    "tags": [
+      "teamfight",
+      "macro"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "Dn2l7Kg8bb4-5",
+    "game": "lol",
+    "video": "Dn2l7Kg8bb4",
+    "channel": "Coach Curtis",
+    "fr": "Après chaque grand combat, étudie la fenêtre qui suit : placement, attributions de lane, utilisation du téléport. Une bonne part des défaites se cache dans ces transitions.",
+    "en": "After every big fight, study the window that follows: positioning, lane assignments, teleport usage. Many losses hide in those transitions.",
+    "tags": [
+      "review",
+      "macro"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "Dn2l7Kg8bb4-6",
+    "game": "lol",
+    "video": "Dn2l7Kg8bb4",
+    "channel": "Coach Curtis",
+    "fr": "Ne te précipite pas pour étiqueter ta situation. Si tu stagnes depuis longtemps, c'est le moment de corriger ta méthode plutôt que de simplement jouer davantage.",
+    "en": "Do not rush to label where you are. If you stay stuck for a long time, it is time to correct your method rather than simply playing more games.",
+    "tags": [
+      "mindset",
+      "review"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "0T1w2i5EB9E-1",
+    "game": "lol",
+    "video": "0T1w2i5EB9E",
+    "channel": "Coach Curtis",
+    "fr": "Quand ton côté de la carte est faible, ne te précipite pas vers une autre lane par réflexe. Déduis où se trouvent le jungler et le support ennemis avant de choisir ton déploiement.",
+    "en": "When your side of the map is weak, do not rush to another lane out of reflex. Work out where the enemy jungler and support are before choosing where to deploy.",
+    "tags": [
+      "macro",
+      "laning"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "0T1w2i5EB9E-2",
+    "game": "lol",
+    "video": "0T1w2i5EB9E",
+    "channel": "Coach Curtis",
+    "fr": "Gagne du tempo en poussant une vague latérale puis en rappelant : l'adversaire doit réagir pendant que tu récupères de l'or et que tu te repositionnes.",
+    "en": "Gain tempo by shoving a side wave and then recalling: the opponent has to respond while you collect gold and reposition.",
+    "tags": [
+      "wave-control",
+      "macro"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "0T1w2i5EB9E-3",
+    "game": "lol",
+    "video": "0T1w2i5EB9E",
+    "channel": "Coach Curtis",
+    "fr": "Apprends à dire non : si un combat te met en danger ou te fait perdre des ressources sans bénéfice, retire-toi même si tes coéquipiers insistent. Ta vie et tes ressources sont des atouts.",
+    "en": "Learn to say no: if a fight puts you at risk or drains your resources for no gain, disengage even when teammates push. Your life and resources are assets.",
+    "tags": [
+      "teamfight",
+      "mindset"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "0T1w2i5EB9E-4",
+    "game": "lol",
+    "video": "0T1w2i5EB9E",
+    "channel": "Coach Curtis",
+    "fr": "Pour mieux apprendre, mets en pause une vidéo de haut niveau à un moment clé, décide ce que tu ferais, puis compare avec ce qui s'est réellement passé. C'est une méthode très efficace.",
+    "en": "To learn faster, pause a high-level VOD at a key moment, decide what you would do, then compare with what actually happened. It is a very effective method.",
+    "tags": [
+      "review"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "0T1w2i5EB9E-5",
+    "game": "lol",
+    "video": "0T1w2i5EB9E",
+    "channel": "Coach Curtis",
+    "fr": "Transforme l'intensité émotionnelle en lucidité : demande-toi quelle est ta part de responsabilité dans chaque situation, au lieu de la rejeter sur les autres.",
+    "en": "Turn emotional intensity into clear thinking: ask what your own share of responsibility is in each situation instead of blaming others.",
+    "tags": [
+      "tilt",
+      "mindset"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "teScXoFdUNg-1",
+    "game": "lol",
+    "video": "teScXoFdUNg",
+    "channel": "Coach Curtis",
+    "fr": "Un taux de victoire proche de 50 % indique que tu joues au niveau de ton rang : c'est un signal pour évoluer, pas un échec. Reste patient et prends des notes.",
+    "en": "A win rate close to 50 percent means you are playing at your rank's level: it is a sign to evolve, not a failure. Stay patient and take notes.",
+    "tags": [
+      "mindset"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "teScXoFdUNg-2",
+    "game": "lol",
+    "video": "teScXoFdUNg",
+    "channel": "Coach Curtis",
+    "fr": "La meilleure décision n'est pas forcément celle qui semble juste sur le papier, mais celle qui fonctionne dans la situation réelle. Lis ce qui se passe à l'écran et adapte-toi.",
+    "en": "The best decision is not always the one that looks right on paper, but the one that works in the real situation on your screen. Read what is happening and adapt.",
+    "tags": [
+      "macro",
+      "mindset"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "teScXoFdUNg-3",
+    "game": "lol",
+    "video": "teScXoFdUNg",
+    "channel": "Coach Curtis",
+    "fr": "Beaucoup de résultats dépendent de facteurs extérieurs à ta mécanique : jouer fatigué, alt-tab, tilt après un retournement, second rôle mal maîtrisé. Corrige ces points et tes LP suivront.",
+    "en": "Many results depend on factors beyond raw skill: playing tired, alt-tabbing, tilting after a reversal, or a weak secondary role. Fix these and your LP will follow.",
+    "tags": [
+      "tilt",
+      "mindset"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "teScXoFdUNg-4",
+    "game": "lol",
+    "video": "teScXoFdUNg",
+    "channel": "Coach Curtis",
+    "fr": "Savoir quoi faire ne suffit pas : entraîne ton exécution jusqu'à ce qu'elle devienne automatique, car une bonne compréhension ne sert à rien si ta réaction arrive trop tard.",
+    "en": "Knowing what to do is not enough: train your execution until it becomes automatic, since good understanding is useless if your reaction arrives too late.",
+    "tags": [
+      "mechanics",
+      "review"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "teScXoFdUNg-5",
+    "game": "lol",
+    "video": "teScXoFdUNg",
+    "channel": "Coach Curtis",
+    "fr": "Ce qui paraît aléatoire a presque toujours une cause, même si tu ne la vois pas sur le moment. Choisis la curiosité plutôt que le sentiment d'être une victime du système.",
+    "en": "What looks random almost always has a cause, even if you cannot see it at the time. Choose curiosity over feeling like a victim of the system.",
+    "tags": [
+      "mindset",
+      "tilt"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "teScXoFdUNg-6",
+    "game": "lol",
+    "video": "teScXoFdUNg",
+    "channel": "Coach Curtis",
+    "fr": "Progresse un rang à la fois : ce qui t'a fait monter hier ne suffira pas forcément demain. Sois prêt à ajuster ta façon de jouer.",
+    "en": "Climb one rank at a time: what got you up yesterday may not be enough tomorrow. Be ready to adjust how you play.",
+    "tags": [
+      "mindset"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "nlEQa0hZdts-1",
+    "game": "lol",
+    "video": "nlEQa0hZdts",
+    "channel": "Coach Kirei",
+    "fr": "Avant de ganker, regarde où l'adversaire a posé ses wards et où se trouve son jungler : un passage non surveillé est le moment idéal pour frapper. Attends aussi que la vague soit bien placée avant de t'engager, plutôt que de pinger trop tôt.",
+    "en": "Before ganking, check where the enemy has placed their wards and track their jungler: an unwarded path is your best window. Also wait until the wave is well positioned before committing, rather than pinging too early.",
+    "tags": [
+      "vision",
+      "jungle"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "nlEQa0hZdts-2",
+    "game": "lol",
+    "video": "nlEQa0hZdts",
+    "channel": "Coach Kirei",
+    "fr": "Une fois que tu as pris l'avantage, concentre-toi sur sa conservation : continue à farmer tes camps et à suivre le jungler adverse plutôt que de tout lâcher pour une action isolée. Garde ton calme et protège ton tempo.",
+    "en": "Once you have an advantage, focus on keeping it: keep farming your camps and tracking the enemy jungler instead of dropping everything for an isolated play. Stay calm and protect your tempo.",
+    "tags": [
+      "jungle",
+      "macro"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "nlEQa0hZdts-3",
+    "game": "lol",
+    "video": "nlEQa0hZdts",
+    "channel": "Coach Kirei",
+    "fr": "Environ 25 secondes avant que tes camps réapparaissent, rentre en base pour dépenser ton or et revenir pile au bon moment. C'est une habitude simple que les meilleurs joueurs appliquent à chaque partie, et elle augmente nettement ton or et ton XP.",
+    "en": "About 25 seconds before your camps respawn, go back to base to spend your gold and return right on time. It is a simple habit the best players apply every game, and it noticeably boosts your gold and XP.",
+    "tags": [
+      "jungle",
+      "macro"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "nlEQa0hZdts-4",
+    "game": "lol",
+    "video": "nlEQa0hZdts",
+    "channel": "Coach Kirei",
+    "fr": "Communique de façon précise : au lieu d'un simple point d'interrogation, pingue directement l'endroit où ton allié doit aller ou l'objectif que tu veux prendre. Un message clair fait bouger tes coéquipiers bien plus souvent.",
+    "en": "Communicate precisely: instead of a generic question-mark ping, ping the exact spot where your ally should go or the objective you want to take. A clear message gets your teammates to move far more often.",
+    "tags": [
+      "macro"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "nlEQa0hZdts-5",
+    "game": "lol",
+    "video": "nlEQa0hZdts",
+    "channel": "Coach Kirei",
+    "fr": "Avant chaque combat, compte les joueurs disponibles et regarde sur la minimap qui peut bouger en premier. N'engage que lorsque tu as la supériorité numérique, et attire l'ennemi vers tes alliés plutôt que de foncer seul.",
+    "en": "Before each fight, count the available players and check on the minimap who can move first. Commit only when you have the numbers, and draw enemies toward your allies rather than charging in alone.",
+    "tags": [
+      "teamfight",
+      "macro"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "nlEQa0hZdts-6",
+    "game": "lol",
+    "video": "nlEQa0hZdts",
+    "channel": "Coach Kirei",
+    "fr": "Après un combat gagné, élimine d'abord les adversaires encore présents, puis prends l'objectif ; si ce n'est plus possible, rentre en base et replace ta vision. Le tempo se construit en enchaînant les bonnes décisions dans le bon ordre.",
+    "en": "After winning a fight, eliminate the enemies still present first, then take the objective; if that is no longer possible, go back to base and re-establish vision. Tempo is built by chaining the right decisions in the right order.",
+    "tags": [
+      "objectives",
+      "macro"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "RYRFfbtAKK0-1",
+    "game": "lol",
+    "video": "RYRFfbtAKK0",
+    "channel": "Coach Kirei",
+    "fr": "Apprends à repérer les wards adverses : une fois que tu sais où elles se trouvent, tu peux arriver par derrière sans être vu. Chaque ward découverte est une ouverture pour un gank.",
+    "en": "Learn to spot enemy wards: once you know where they are, you can arrive from behind without being seen. Every ward you locate opens the door to a gank.",
+    "tags": [
+      "vision",
+      "jungle"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "RYRFfbtAKK0-2",
+    "game": "lol",
+    "video": "RYRFfbtAKK0",
+    "channel": "Coach Kirei",
+    "fr": "Quand un allié pousse sa vague vers toi, il s'engage souvent sans protection : c'est une occasion en or de le punir. Observe les vagues de près pour anticiper où se trouveront tes adversaires.",
+    "en": "When an enemy laner pushes a wave toward you, they are often committed and unprotected: that is a golden chance to punish them. Watch the waves closely to anticipate where your opponents will be.",
+    "tags": [
+      "laning",
+      "jungle"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "RYRFfbtAKK0-3",
+    "game": "lol",
+    "video": "RYRFfbtAKK0",
+    "channel": "Coach Kirei",
+    "fr": "Quand l'autre jungler a l'avantage de tempo, ne compte pas sur tes coéquipiers pour survivre : pingue-les pour qu'ils jouent prudemment, et concentre-toi sur les camps que tu peux prendre sans risque.",
+    "en": "When the enemy jungler holds the tempo advantage, don't count on your teammates to survive: ping them to play safely and focus on the camps you can take without risk.",
+    "tags": [
+      "macro",
+      "jungle"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "RYRFfbtAKK0-4",
+    "game": "lol",
+    "video": "RYRFfbtAKK0",
+    "channel": "Coach Kirei",
+    "fr": "Ouvre le tableau des scores (Tab) pour vérifier les objets de tes coéquipiers et de tes adversaires. Savoir qui a déjà un pic de puissance t'aide à décider qui peut s'imposer dans un combat.",
+    "en": "Open the scoreboard (Tab) to check your teammates' and enemies' items. Knowing who has already hit a power spike helps you decide who can win a fight and when to commit.",
+    "tags": [
+      "items",
+      "teamfight"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "RYRFfbtAKK0-5",
+    "game": "lol",
+    "video": "RYRFfbtAKK0",
+    "channel": "Coach Kirei",
+    "fr": "Une capacité prête à être lancée peut peser autant que son utilisation réelle, car l'adversaire recule par prudence. Sers-toi de cette menace pour créer de l'espace et repousser les ennemis sans gaspiller tes ressources.",
+    "en": "A threatening ability held ready can be as powerful as actually using it, because opponents back off out of caution. Use that threat to create space and push enemies back without wasting your resources.",
+    "tags": [
+      "mechanics",
+      "teamfight"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "RYRFfbtAKK0-6",
+    "game": "lol",
+    "video": "RYRFfbtAKK0",
+    "channel": "Coach Kirei",
+    "fr": "Quand tu es en avance, ne poursuis pas les ennemis jusque sous leur tour ou dans leur base : laisse-les venir à toi et prends la structure qui est à ta portée. La patience et la discipline battent souvent une poursuite risquée.",
+    "en": "When you are ahead, don't chase enemies under their tower or into their base: let them come to you and take the structure within reach. Patience and discipline often beat a risky chase.",
+    "tags": [
+      "objectives",
+      "macro"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "jf-Y_JJFYos-1",
+    "game": "lol",
+    "video": "jf-Y_JJFYos",
+    "channel": "Coach Kirei",
+    "fr": "Progresse étape par étape : d'abord prendre l'avantage, ensuite le conserver, et seulement après le transformer en victoire. Maintenir une avance compte souvent davantage que chercher à la creuser.",
+    "en": "Progress step by step: first gain an advantage, then keep it, and only then convert it into a win. Maintaining a lead often matters more than trying to extend it.",
+    "tags": [
+      "macro"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "jf-Y_JJFYos-2",
+    "game": "lol",
+    "video": "jf-Y_JJFYos",
+    "channel": "Coach Kirei",
+    "fr": "Avant d'entrer dans la rivière ou de prendre un dragon, vérifie quelles voies ont la priorité. Ce contrôle évite bien des situations où l'on se fait prendre à revers et où l'on meurt.",
+    "en": "Before entering the river or taking a dragon, check which lanes have priority. Skipping this check is a common way to get caught out and die.",
+    "tags": [
+      "macro",
+      "objectives"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "jf-Y_JJFYos-3",
+    "game": "lol",
+    "video": "jf-Y_JJFYos",
+    "channel": "Coach Kirei",
+    "fr": "Si tes laners gagnent leur voie, profite-en pour envahir le jungle adverse : nettoie d'abord ton côté faible, puis ton côté fort, et frappe les camps ennemis pendant que leur jungler est occupé ailleurs.",
+    "en": "If your laners are winning their lanes, use it to invade the enemy jungle: clear your weak side first, then your strong side, and hit enemy camps while their jungler is busy elsewhere.",
+    "tags": [
+      "jungle",
+      "objectives"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "jf-Y_JJFYos-4",
+    "game": "lol",
+    "video": "jf-Y_JJFYos",
+    "channel": "Coach Kirei",
+    "fr": "Quand tes coéquipiers mettent la pression, l'ennemi tourne son attention vers eux et tu peux récupérer de l'or plus tranquillement. Garde un œil sur ton or et sur les camps libres pour rester productif.",
+    "en": "When your laners apply pressure, enemies turn their attention toward them and you can gather gold more calmly. Keep an eye on your gold and on free camps so you stay productive.",
+    "tags": [
+      "jungle",
+      "macro"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "jf-Y_JJFYos-5",
+    "game": "lol",
+    "video": "jf-Y_JJFYos",
+    "channel": "Coach Kirei",
+    "fr": "Lorsque tu as l'avantage, joue un peu plus prudemment pendant un instant : replie-toi vers ta tour, laisse l'ennemi venir et ne te précipite pas. Une fois qu'il a perdu son tempo, tu peux repartir à l'attaque.",
+    "en": "When you have the advantage, play a little more cautiously for a moment: fall back toward your tower, let the enemy come to you and don't rush in. Once they lose their tempo, you can go back on the attack.",
+    "tags": [
+      "macro",
+      "teamfight"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "jf-Y_JJFYos-6",
+    "game": "lol",
+    "video": "jf-Y_JJFYos",
+    "channel": "Coach Kirei",
+    "fr": "Relis tes parties en identifiant l'étape où tu bloques : générer, maintenir ou exploiter l'avantage. Travailler une seule étape à la fois rend la progression beaucoup plus concrète.",
+    "en": "Review your games by identifying the stage where you get stuck: generating, maintaining or converting an advantage. Working on one stage at a time makes your progress far more concrete.",
+    "tags": [
+      "review",
+      "macro"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "wl_L1bBNHvA-1",
+    "game": "lol",
+    "video": "wl_L1bBNHvA",
+    "channel": "Coach Kirei",
+    "fr": "Raisonnez en termes de tempo : le camp qui peut agir en premier sur la carte a l'initiative. Avant chaque décision, demandez-vous qui a cette avance et ce que l'adversaire peut vraiment faire avec (gank, objectif ou invasion).",
+    "en": "Think in terms of tempo: whoever can act first on the map has the initiative. Before each decision, ask who holds that head start and what the enemy can realistically do with it, such as a gank, an objective or an invade.",
+    "tags": [
+      "macro",
+      "jungle"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "wl_L1bBNHvA-2",
+    "game": "lol",
+    "video": "wl_L1bBNHvA",
+    "channel": "Coach Kirei",
+    "fr": "Revenez sur vos camps environ 25 secondes avant leur réapparition pour ne pas perdre de farm ni de tempo. Ne faites une exception que si le coup est garanti.",
+    "en": "Be back at your camps roughly 25 seconds before they respawn so you never lose farm or tempo. Only skip this when a play is guaranteed.",
+    "tags": [
+      "jungle",
+      "macro"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "wl_L1bBNHvA-3",
+    "game": "lol",
+    "video": "wl_L1bBNHvA",
+    "channel": "Coach Kirei",
+    "fr": "Quand le jungler adverse se dirige vers vous, prévenez tôt vos laners pour qu'ils jouent prudemment. Ne comptez pas sur eux pour lire la carte seuls.",
+    "en": "When the enemy jungler is heading your way, warn your laners early so they can play safe. Don't count on them to read the map on their own.",
+    "tags": [
+      "laning",
+      "macro"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "wl_L1bBNHvA-4",
+    "game": "lol",
+    "video": "wl_L1bBNHvA",
+    "channel": "Coach Kirei",
+    "fr": "Posez de la vision avant de vous engager sur un objectif ou un combat, et tenez le buisson ou le goulot d'où vous voyez arriver l'ennemi. Un combat joué sous votre vision est bien plus facile à gagner.",
+    "en": "Place vision before you commit to an objective or a fight, and hold the bush or choke point where you can see the enemy coming. A fight played under your vision is much easier to win.",
+    "tags": [
+      "vision",
+      "objectives"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "BHO8DM4HWQs-1",
+    "game": "lol",
+    "video": "BHO8DM4HWQs",
+    "channel": "Coach Kirei",
+    "fr": "Vérifiez les wards de la bot adverse juste après la deuxième vague, moment où les laners en posent généralement. Cette information vous indique où le jungler ennemi peut se permettre d'aller.",
+    "en": "Check the enemy bot lane for wards right after the second wave, since laners usually place them then. That information tells you where the enemy jungler can afford to go.",
+    "tags": [
+      "vision",
+      "jungle"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "BHO8DM4HWQs-2",
+    "game": "lol",
+    "video": "BHO8DM4HWQs",
+    "channel": "Coach Kirei",
+    "fr": "Commencez par le côté de la jungle opposé à l'objectif ou au laner que vous voulez aider, et terminez du côté où votre lane est forte. Vous évitez ainsi le contre-jungle et pouvez écourter un camp pour saisir une opportunité.",
+    "en": "Start with the side of the jungle away from the objective or the laner you want to help, and finish on the side where your lane is strong. This keeps you from being counter-jungled and lets you cut a camp short for a play.",
+    "tags": [
+      "jungle",
+      "macro"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "BHO8DM4HWQs-3",
+    "game": "lol",
+    "video": "BHO8DM4HWQs",
+    "channel": "Coach Kirei",
+    "fr": "Avant un combat, comptez les joueurs de chaque camp et engagez-vous seulement si vous avez le nombre et une sortie claire. Sinon, farmez et attendez une meilleure fenêtre.",
+    "en": "Before a fight, count the players on each side and commit only when you have the numbers and a clear exit. Otherwise, farm and wait for a better window.",
+    "tags": [
+      "teamfight",
+      "macro"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "BHO8DM4HWQs-4",
+    "game": "lol",
+    "video": "BHO8DM4HWQs",
+    "channel": "Coach Kirei",
+    "fr": "Perdre un duel ou un échange fait partie du jeu, même quand vous avez bien prévenu vos laners. Restez calme, gardez vos timers et saisissez la prochaine opportunité plutôt que de tilter.",
+    "en": "Losing a duel or a trade is part of the game, even when you warned your laners well. Stay calm, keep your timers and take the next opportunity instead of tilting.",
+    "tags": [
+      "mindset"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "GnyS4rS29PI-1",
+    "game": "lol",
+    "video": "GnyS4rS29PI",
+    "channel": "Coach Kirei",
+    "fr": "Avant un gank, vérifiez l'état de la vague, les wards ennemis et les sorts d'invocateur de la cible. Si la vague pousse vers eux, si la lane est warded ou si leur fuite est disponible, attendez un meilleur moment.",
+    "en": "Before ganking, check the state of the wave, the enemy wards and the target's summoner spells. If the wave is pushing toward them, the lane is warded or their escape is up, wait for a better moment.",
+    "tags": [
+      "laning",
+      "jungle"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "GnyS4rS29PI-2",
+    "game": "lol",
+    "video": "GnyS4rS29PI",
+    "channel": "Coach Kirei",
+    "fr": "Repérez les capacités ennemies qui représentent une vraie menace dans un combat et préparez votre réponse à l'avance, par exemple en vous écartant avant qu'un knock-up ne touche. Réagir tôt à la seule capacité qui compte peut vous sauver.",
+    "en": "Identify the enemy abilities that are a real threat in a fight and prepare your answer in advance, such as moving out of a knock-up before it lands. Reacting early to the one spell that matters can save you.",
+    "tags": [
+      "mechanics",
+      "teamfight"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "GnyS4rS29PI-3",
+    "game": "lol",
+    "video": "GnyS4rS29PI",
+    "channel": "Coach Kirei",
+    "fr": "Avant d'exploiter un avantage, assurez-vous de pouvoir le garder : suivez le jungler adverse, respectez vos timers et restez près de la lane qui est en avance. C'est en protégeant votre avance que vous pouvez ensuite accélérer.",
+    "en": "Before pressing a lead, make sure you can keep it: track the enemy jungler, respect your timers and stay near the lane that is ahead. Protecting your lead is what lets you snowball afterward.",
+    "tags": [
+      "macro",
+      "jungle"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "GnyS4rS29PI-4",
+    "game": "lol",
+    "video": "GnyS4rS29PI",
+    "channel": "Coach Kirei",
+    "fr": "Après chaque partie, repassez vos morts une à une et demandez-vous ce que vous auriez pu faire autrement. Choisissez une seule fondamentale à travailler dans la partie suivante, et vous progresserez régulièrement.",
+    "en": "After each game, go through your deaths one by one and ask what you could have done differently. Pick one fundamental to work on in your next game and you will improve steadily.",
+    "tags": [
+      "review",
+      "mindset"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "_LJ3-Rb1I7g-1",
+    "game": "lol",
+    "video": "_LJ3-Rb1I7g",
+    "channel": "Coach Kirei",
+    "fr": "Quand vos lanes sont en retard, ne les considérez pas comme perdues. Les laners en avance jouent souvent de façon agressive : prévoyez ces excès et punissez-les depuis la jungle.",
+    "en": "When your lanes are behind, don't treat them as lost. Laners who are ahead tend to play aggressively, so anticipate those overextensions and punish them from the jungle.",
+    "tags": [
+      "jungle",
+      "macro"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "_LJ3-Rb1I7g-2",
+    "game": "lol",
+    "video": "_LJ3-Rb1I7g",
+    "channel": "Coach Kirei",
+    "fr": "Quand vos laners sont sous pression, retirez les wards ennemis pour leur donner de la marge. Placez aussi vos propres wards là d'où l'ennemi va arriver.",
+    "en": "When your laners are under pressure, clear the enemy wards to give them room. Also place your own wards where the enemy is going to come from.",
+    "tags": [
+      "vision"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "_LJ3-Rb1I7g-3",
+    "game": "lol",
+    "video": "_LJ3-Rb1I7g",
+    "channel": "Coach Kirei",
+    "fr": "Le lane qui a l'avantage de vague au milieu décide qui peut roamer librement. Si c'est le vôtre, utilisez la vague pour gêner les roams ennemis ; si c'est celui de l'adversaire, jouez avec la vision plutôt que de traverser la carte.",
+    "en": "The lane that holds the mid wave advantage decides who can roam freely. If it's yours, use the wave to disrupt enemy roams; if it's theirs, play with vision instead of crossing the map.",
+    "tags": [
+      "wave-control",
+      "jungle"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "_LJ3-Rb1I7g-4",
+    "game": "lol",
+    "video": "_LJ3-Rb1I7g",
+    "channel": "Coach Kirei",
+    "fr": "Pour préparer un objectif, passez par la lane qui a l'avantage de vague, car elle peut pousser et vous suivre. Cette lane prépare le coup et vous donne du poids sur l'objectif.",
+    "en": "When planning an objective, route through the lane that has the wave advantage, since it can push and move with you. That lane sets up the play and gives you weight on the objective.",
+    "tags": [
+      "objectives",
+      "wave-control"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "WvRzXM1JYe0-1",
+    "game": "lol",
+    "video": "WvRzXM1JYe0",
+    "channel": "Coach Kirei",
+    "fr": "Lors d'un gank, laissez le contrôle passer en premier, retardez votre ping jusqu'à ce que l'ennemi soit proche ou trop avancé, et coupez sa fuite. Un ping tardif évite que vos laners n'arrivent trop tôt.",
+    "en": "When you gank, let the crowd control go first, hold your ping until the enemy is close or overextended, and cut off their escape. A late ping keeps your laners from arriving too early.",
+    "tags": [
+      "jungle",
+      "laning"
+    ],
+    "level": "low"
+  },
+  {
+    "id": "WvRzXM1JYe0-2",
+    "game": "lol",
+    "video": "WvRzXM1JYe0",
+    "channel": "Coach Kirei",
+    "fr": "Pendant un combat, suivez quels sorts clés de l'ennemi ont déjà été utilisés. Une fois son contrôle ou son engagement principal consommé, vous pouvez vous engager avec beaucoup moins de risque.",
+    "en": "During a fight, track which of the enemy's key spells are already used. Once their main crowd control or engage is gone, you can commit with much less risk.",
+    "tags": [
+      "teamfight",
+      "mechanics"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "WvRzXM1JYe0-3",
+    "game": "lol",
+    "video": "WvRzXM1JYe0",
+    "channel": "Coach Kirei",
+    "fr": "Quand vous êtes en retard, ne disputez pas un objectif que vous ne pouvez pas gagner. Laissez-le et cherchez une action sur une autre partie de la carte, souvent plus rentable qu'un combat perdu.",
+    "en": "When you're behind, don't contest an objective you can't win. Give it up and look for a cross-map play or a pick elsewhere, which is often worth more than a losing fight.",
+    "tags": [
+      "objectives",
+      "macro"
+    ],
+    "level": "mid"
+  },
+  {
+    "id": "WvRzXM1JYe0-4",
+    "game": "lol",
+    "video": "WvRzXM1JYe0",
+    "channel": "Coach Kirei",
+    "fr": "Quand vous avez de l'avance, restez avec votre laner le plus fort et aidez-le à la transformer, plutôt que de farmer seul. Jouer avec le laner qui gagne transforme votre avantage en kills et en objectifs.",
+    "en": "When you have a lead, stay with your strongest laner and help them convert it, rather than farming alone. Playing with the laner who is winning turns your advantage into kills and objectives.",
+    "tags": [
+      "macro",
+      "jungle"
+    ],
+    "level": "mid"
+  }
+]
