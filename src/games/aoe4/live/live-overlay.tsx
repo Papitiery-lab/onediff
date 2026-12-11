@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { PictureInPicture2 } from "lucide-react";
 import { usePip } from "@/games/aoe4/components/use-pip";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import type { PlanView } from "@/games/aoe4/tools/plan-view";
+import { stepAt, type TimerStep } from "@/games/aoe4/aoe4guides/timer-core";
 import { cn } from "@/lib/utils";
 import { meIndex } from "./live-plan";
 import { AGE_STARTS, ageAt, type LiveView } from "./live";
@@ -14,10 +15,32 @@ import type { LiveTexts } from "./texts";
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
+type BuildChoice = { id: string; title: string; steps: TimerStep[] };
+
+/** The best builds of the viewer's civilization, loaded when the overlay opens. */
+function useBuilds(civ: string | undefined, active: boolean): BuildChoice[] {
+  const [loaded, setLoaded] = useState<{ civ: string; builds: BuildChoice[] } | null>(null);
+  useEffect(() => {
+    if (!active || !civ) return;
+    let stop = false;
+    fetch(`/api/aoe4/builds?civ=${encodeURIComponent(civ)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => !stop && j && setLoaded({ civ, builds: j.builds ?? [] }))
+      .catch(() => {});
+    return () => {
+      stop = true;
+    };
+  }, [civ, active]);
+  return loaded && loaded.civ === civ ? loaded.builds : [];
+}
+
 const COMPACT = { width: 300, height: 190 };
 const FULL = { width: 360, height: 560 };
 
-function OverlayView({ view, plan, elapsed, t, onClose, onResize }: { view: LiveView | null; plan: PlanView | null; elapsed: number; t: LiveTexts; onClose: () => void; onResize: (full: boolean) => void }) {
+function OverlayView({ view, plan, elapsed, t, onClose, onResize, builds }: { view: LiveView | null; plan: PlanView | null; elapsed: number; t: LiveTexts; onClose: () => void; onResize: (full: boolean) => void; builds: BuildChoice[] }) {
+  const [buildId, setBuildId] = useState("");
+  const build = builds.find((b) => b.id === buildId);
+  const bi = build ? stepAt(build.steps, elapsed, 0) : 0;
   const [pinned, setPinned] = useState<number | null>(null);
   const [compact, setCompact] = useState(true);
   const game = view?.game;
@@ -46,7 +69,28 @@ function OverlayView({ view, plan, elapsed, t, onClose, onResize }: { view: Live
             <button type="button" onClick={onClose} className="rounded border border-border px-2 py-1 text-xs hover:bg-muted" aria-label={t.closeOverlay}>✕</button>
           </span>
         </header>
-        {cell ? (
+        {builds.length > 0 && (
+          <select value={buildId} onChange={(e) => setBuildId(e.target.value)} aria-label={t.byAge} className="h-7 w-full rounded border border-border bg-card px-1 text-xs">
+            <option value="">{t.byAge}</option>
+            {builds.map((b) => (
+              <option key={b.id} value={b.id}>{b.title}</option>
+            ))}
+          </select>
+        )}
+        {build ? (
+          <>
+            <p className="line-clamp-3 text-sm">
+              <b className="font-pixel text-xs uppercase text-info-text">{t.nowDo} · {t.stepOf} {bi + 1}/{build.steps.length} </b>
+              {build.steps[bi].text}
+            </p>
+            {build.steps[bi + 1] && (
+              <p className="line-clamp-2 border-t border-border pt-1.5 text-xs text-muted-foreground">
+                <b className="font-pixel uppercase">{t.nextUp}{build.steps[bi + 1].at !== null ? ` · ${t.nextIn} ${clock(Math.max(0, build.steps[bi + 1].at! - elapsed))}` : ""} </b>
+                {build.steps[bi + 1].text}
+              </p>
+            )}
+          </>
+        ) : cell ? (
           <p className="line-clamp-3 text-sm">
             <b className="font-pixel text-xs uppercase text-info-text">{age?.label} · {t.nowDo} </b>
             {cell.text}
@@ -54,7 +98,7 @@ function OverlayView({ view, plan, elapsed, t, onClose, onResize }: { view: Live
         ) : (
           <p className="text-xs text-muted-foreground">{game ? t.noPlan : t.waitingShort}</p>
         )}
-        {nextAge && nextCell && (
+        {!build && nextAge && nextCell && (
           <p className="line-clamp-2 border-t border-border pt-1.5 text-xs text-muted-foreground">
             <b className="font-pixel uppercase">{nextAge.label} · {t.nextIn} {ongoing ? clock(left) : ""} </b>
             {nextCell.text}
@@ -144,6 +188,8 @@ function OverlayView({ view, plan, elapsed, t, onClose, onResize }: { view: Live
  */
 export function LiveOverlay({ view, plan, elapsed, t }: { view: LiveView | null; plan: PlanView | null; elapsed: number; t: LiveTexts }) {
   const { win, open, close, unsupported } = usePip(COMPACT);
+  const mine = view?.allies.find((p) => p.profileId === view.viewer) ?? view?.allies[0];
+  const builds = useBuilds(mine?.civilization, !!win);
   return (
     <div className="space-y-1">
       <button
@@ -155,7 +201,7 @@ export function LiveOverlay({ view, plan, elapsed, t }: { view: LiveView | null;
         {win ? t.closeOverlay : t.openOverlay}
       </button>
       <p className="max-w-md text-xs text-muted-foreground">{unsupported ? t.overlayUnsupported : t.overlayHelp}</p>
-      {win && createPortal(<OverlayView view={view} plan={plan} elapsed={elapsed} t={t} onClose={close} onResize={(full) => win.resizeTo(full ? FULL.width : COMPACT.width, full ? FULL.height : COMPACT.height)} />, win.document.body)}
+      {win && createPortal(<OverlayView view={view} plan={plan} elapsed={elapsed} t={t} onClose={close} builds={builds} onResize={(full) => win.resizeTo(full ? FULL.width : COMPACT.width, full ? FULL.height : COMPACT.height)} />, win.document.body)}
     </div>
   );
 }
