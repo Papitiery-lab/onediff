@@ -4136,6 +4136,8 @@
     "guildRealm": "Realm",
     "guildNotFound": "Guild not found. Check the name and realm.",
     "guildMembers": "{n} members",
+    "foreverGuildTitle": "WoW Forever guilds",
+    "foreverGuildIntro": "Find a Forever guild by name: members, classes, races and ranks. Guilds have no realm on Forever.",
     "guildMaster": "Guild master",
     "guildGrade": "Rank {n}",
     "guildRoster": "Members",
