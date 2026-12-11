@@ -3168,7 +3168,7 @@
     "searchLabel": "Search a champion, trait, item or augment",
     "searchPlaceholder": "Champion, trait, item, augment…",
     "search": "Search",
-    "setPatch": "Set {set}, patch {patch}",
+    "setPatch": "Set {set}",
     "patchOnly": "Patch {patch}",
     "champions": "Champions",
     "traits": "Traits",
