@@ -17,7 +17,9 @@ if ! swapon --show | grep -q /swapfile; then
   echo '/swapfile none swap sw 0 0' >> /etc/fstab
 fi
 
-mkdir -p /opt/1diff && cd /opt/1diff
+# The deploy user (ubuntu) can run docker and owns /opt/1diff.
+usermod -aG docker ubuntu
+mkdir -p /opt/1diff && chown ubuntu:ubuntu /opt/1diff && cd /opt/1diff
 # Daily job (was the Vercel cron): rebuilds the LoL tier list at 04:17.
 cat > /etc/cron.d/1diff <<'C'
 17 4 * * * root . /opt/1diff/.env 2>/dev/null; curl -fsS -m 600 -H "Authorization: Bearer ${CRON_SECRET}" http://127.0.0.1:3000/api/lol/tier-list >> /var/log/1diff-cron.log 2>&1
