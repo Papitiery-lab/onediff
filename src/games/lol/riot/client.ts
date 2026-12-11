@@ -2,7 +2,7 @@ import { cacheLife } from "next/cache";
 import { PLATFORMS, type Platform } from "./regions";
 import type { RawMatch } from "./match";
 import { getDb } from "@/core/db";
-import { loadStoredMatch, saveMatch } from "./match-store";
+import { loadStoredMatch, loadStoredMatches, saveMatch } from "./match-store";
 
 // Riot Games API (account-v1, summoner-v4, league-v4, match-v5).
 // The key lives only in Vercel (RIOT_API_KEY), never in the code or the chat.
@@ -122,6 +122,27 @@ export async function getMatch(platform: Platform, matchId: string): Promise<Raw
   const trimmed = m && trimMatch(m);
   if (db && trimmed) await saveMatch(db, matchId, trimmed).catch(() => undefined);
   return trimmed;
+}
+
+/**
+ * Several games at once: one database query for the ones already stored, Riot (in parallel) only for the missing ones.
+ * Order follows `ids`; a game Riot does not have is left out.
+ */
+export async function getMatches(platform: Platform, ids: string[]): Promise<RawMatch[]> {
+  const db = await getDb().catch(() => null);
+  const stored = db ? await loadStoredMatches(db, ids).catch(() => new Map<string, RawMatch>()) : new Map<string, RawMatch>();
+  const region = PLATFORMS[platform].region;
+  const out = await Promise.all(
+    ids.map(async (id) => {
+      const hit = stored.get(id);
+      if (hit) return hit;
+      const m = await riot<RawMatch>(region, `/lol/match/v5/matches/${encodeURIComponent(id)}`);
+      const trimmed = m && trimMatch(m);
+      if (db && trimmed) await saveMatch(db, id, trimmed).catch(() => undefined);
+      return trimmed;
+    }),
+  );
+  return out.filter((m): m is RawMatch => !!m);
 }
 
 const KEEP = [

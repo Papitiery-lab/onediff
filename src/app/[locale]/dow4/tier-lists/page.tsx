@@ -3,7 +3,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { seoPage } from "@/core/site/seo";
 import type { Lang } from "@/i18n/format";
-import { TIERS, UNITS, factionOf, tx, type Tier } from "@/games/dow4/data";
+import { TIERS, factionOf, tx, type Tier } from "@/games/dow4/data";
+import { entryByName, entryHref } from "@/games/dow4/codex";
 import { FactionTabs } from "@/games/dow4/components/faction-tabs";
 
 export const generateMetadata = () => seoPage("dow4TierLists", "/dow4/tier-lists");
@@ -17,7 +18,6 @@ async function Dow4TierListsContent({ searchParams }: { searchParams: Promise<Re
   const [t, lang] = await Promise.all([getTranslations("Dow4"), getLocale() as Promise<Lang>]);
   const f = factionOf(v);
   const list = TIERS[f.id];
-  const known = new Set(UNITS[f.id].map((u) => u.name));
   return (
     <div className="space-y-6" style={{ "--c": f.color } as React.CSSProperties}>
       <h1 className="border-l-[6px] border-brand pl-3 text-4xl font-extrabold tracking-tight uppercase">
@@ -33,15 +33,16 @@ async function Dow4TierListsContent({ searchParams }: { searchParams: Promise<Re
           <div key={l} className="grid grid-cols-[48px_1fr] overflow-hidden border border-border bg-card sm:grid-cols-[64px_1fr]">
             <div className={`flex items-center justify-center text-3xl font-extrabold sm:text-4xl ${BG[l]}`}>{l}</div>
             <div className="flex flex-wrap gap-2 p-3">
-              {list.rows[l].map((name) =>
-                known.has(name) ? (
-                  <Link key={name} href={`/dow4/encyclopedie?faction=${f.id}&unit=${encodeURIComponent(name)}`} className="min-h-9 border border-border bg-muted px-3 py-1.5 text-sm font-semibold hover:border-(--c)">
+              {list.rows[l].map((name) => {
+                const e = entryByName(name, f.id);
+                return e ? (
+                  <Link key={name} href={entryHref(e)} className="min-h-9 border border-border bg-muted px-3 py-1.5 text-sm font-semibold hover:border-(--c)">
                     {name}
                   </Link>
                 ) : (
                   <span key={name} className="min-h-9 border border-border bg-muted px-3 py-1.5 text-sm font-semibold">{name}</span>
-                ),
-              )}
+                );
+              })}
             </div>
           </div>
         ))}

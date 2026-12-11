@@ -6,6 +6,7 @@ import { ExternalLink } from "lucide-react";
 import { EmptyState } from "@/components/common/empty-state";
 import { num, shortDate, type Lang } from "@/i18n/format";
 import { getCharacter, getSeason } from "@/games/wow/raiderio";
+import { SPEC_ID_LIST } from "@/games/wow/classes";
 import { getArmory, getBlizzardCharacter, getCharacterExtras, getTalentTree } from "@/games/wow/blizzard";
 import { getCharacterLogs, WCL } from "@/games/wow/wcl";
 import { goalProgress, isRegion, readGoal } from "@/games/wow/model";
@@ -61,7 +62,7 @@ async function ArmoryAsync({ region, realm, name, loc, title, ilvl, meta }: Char
   return (
     <>
       <ArmorySection armory={armory} name={title} ilvl={ilvl} subtitle={meta} />
-      {tree && activeSpec && <TalentTreeSection tree={tree} selected={activeSpec.talents.map((x) => x.id)} spec={activeSpec.spec} />}
+      {tree && activeSpec && <TalentTreeSection tree={tree} selected={activeSpec.talents.map((x) => x.id)} spec={activeSpec.spec} descUrl={SPEC_ID_LIST.includes(activeSpec.specId!) ? `/api/wow/talents/${activeSpec.specId}?lang=${loc.startsWith("fr") ? "fr" : "en"}` : undefined} />}
     </>
   );
 }

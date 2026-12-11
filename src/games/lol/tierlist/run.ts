@@ -25,6 +25,8 @@ export async function runCollection(budgetMs: number, platforms: Platform[] = TI
         const r = await collect({ platform, patch, get, known: (ids) => knownMatches(db, ids), deadline: start + budgetMs, now: Date.now() });
         games += r.matches.length;
         added += await addMatches(db, r.matches, patch);
+        // Saved round by round: a limit hit loses nothing, and the next run resumes (known games are skipped).
+        if (r.limited) return { platform, games, added, limited: true };
         if (r.matches.length === 0) break;
       }
       return { platform, games, added };

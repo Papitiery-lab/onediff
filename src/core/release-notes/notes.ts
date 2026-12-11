@@ -27,17 +27,29 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("League of Legends · vitesse", "League of Legends · speed"),
+        items: [
+          b("Les profils LoL et l'onglet Regarder se chargent plus vite : les parties déjà vues sont lues en une fois et le classement des meilleurs est gardé dix minutes.", "LoL profiles and the Watch tab load faster: games already seen are read in one go and the top ladder is kept for ten minutes."),
+        ],
+      },
+      {
         title: b("Pokémon Champions", "Pokémon Champions"),
         items: [
           b("La page Méta et la tier list s'appuient aussi sur les équipes des derniers tournois Limitless, avec le taux de victoire de chaque Pokémon.", "The Meta page and the tier list also use the teams of the latest Limitless tournaments, with each Pokémon's win rate."),
           b("Importer un combat : colle un replay ou un log Pokémon Showdown dans Mes résultats pour obtenir le même bilan et les mêmes conseils qu'après un combat sur 1DIFF, et vois les conseils qui reviennent dans tes derniers combats.", "Import a battle: paste a Pokémon Showdown replay or log in My results to get the same review and tips as after a battle on 1DIFF, and see the tips that keep coming back in your latest battles."),
           b("Le constructeur vérifie ton équipe (espèces, objets, attaques, talents, points), compare la vitesse de chaque Pokémon aux plus joués et crée un lien à envoyer à un ami.", "The builder checks your team (species, items, attacks, abilities, points), compares each Pokémon's Speed with the most played ones and creates a link to send to a friend."),
+          b("Une page Vitesses : la vitesse des Pokémon les plus joués avec 0 point, 32 points, une nature de vitesse ou un Mouchoir Choix, avec Vent Arrière et ta propre vitesse pour voir qui tu dépasses.", "A Speed page: the Speed of the most played Pokémon with 0 points, 32 points, a Speed nature or a Choice Scarf, with Tailwind and your own Speed to see who you outrun."),
+          b("Le simulateur donne la chance exacte de mettre KO en 2 coups.", "The simulator gives the exact chance of a 2-hit KO."),
+          b("Mes résultats : tape ton pseudo Limitless pour retrouver tes tournois, tes scores et tes équipes.", "My results: type your Limitless username to find your tournaments, scores and teams."),
+          b("Chaque tournoi montre ses Pokémon les plus joués et sa phase finale, et chaque équipe s'ouvre dans le constructeur.", "Each tournament shows its most played Pokémon and its top cut, and each team opens in the builder."),
+          b("La page Méta montre les ouvertures (leads) les plus jouées et leur taux de victoire, lues dans les replays publics Showdown du règlement actuel.", "The Meta page shows the most played leads and their win rate, read from public Showdown replays of the current regulation."),
+          b("Le combat d'équipe démarre plus vite : le moteur se charge pendant que tu choisis les équipes.", "The team battle starts faster: the engine loads while you pick the teams."),
         ],
       },
       {
         title: b("Dawn of War IV", "Dawn of War IV"),
         items: [
-          b("Une encyclopédie par faction : rôle, bâtiment, forces et faiblesses de chaque unité, avec la source de chaque avis.", "An encyclopedia per faction: role, building, strengths and weaknesses of each unit, with the source of each opinion."),
+          b("Une vraie encyclopédie : 52 unités, 11 commandants et 40 bâtiments des 4 factions, avec PV, armure, coût, armes, forces, faiblesses et l’avis sourcé des créateurs. Filtre par rôle, bâtiment ou coût, et chaque fiche indique la version du jeu : les chiffres de la bêta sont marqués pour que tu saches quoi vérifier.", "A real encyclopedia: 52 units, 11 commanders and 40 buildings across the 4 factions, with HP, armor, cost, weapons, strengths, weaknesses and the sourced opinion of creators. Filter by role, building or cost, and each page shows the game version: beta numbers are flagged so you know what to double-check."),
           b("Les tier lists des créateurs et des builds pas à pas pour chaque faction.", "Creator tier lists and step-by-step builds for each faction."),
           b("Une page Vidéos en français et en anglais, et la recherche du site qui connaît les unités.", "A Videos page in French and English, and a site search that knows the units."),
         ],
@@ -57,6 +69,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("WoW", "WoW"),
         items: [
+          b("Builds des meilleurs joueurs : jusqu'à 3 enchantements par emplacement avec leur barre d'usage, 8 gemmes les plus portées, et la fiche personnage charge elle aussi les textes de talents au toucher.", "Top players' builds: up to 3 enchants per slot with usage bars, the 8 most worn gems, and the character sheet also loads talent texts on tap."),
           b("Les pages WoW se chargent de façon plus fiable : quand beaucoup de pages sont ouvertes en même temps, les appels à Blizzard, Raider.io et Warcraft Logs sont étalés et repris en cas de refus, au lieu de laisser des objets ou des blocs vides.", "WoW pages load more reliably: when many pages are opened at once, calls to Blizzard, Raider.io and Warcraft Logs are spread out and retried when refused, instead of leaving items or blocks empty."),
         ],
       },

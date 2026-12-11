@@ -133,7 +133,7 @@ const rank = <T extends { count: number }>(m: Map<string, T>, n: number, limit: 
   [...m.values()].sort((a, b) => b.count - a.count).slice(0, limit).map((x) => ({ ...x, share: n ? x.count / n : 0 }));
 
 /** What the players have in common. A player counts once per item, enchant, gem or talent. Shares are among the players read. */
-export function buildStats(players: TopBuild[], limits = { codes: 3, talents: 30, items: 3, gems: 5 }): BuildStats {
+export function buildStats(players: TopBuild[], limits = { codes: 3, talents: 30, items: 3, gems: 8 }): BuildStats {
   const n = players.length;
   const codes = new Map<string, { code: string; count: number }>();
   const talents = new Map<string, { name: string; count: number }>();
@@ -193,7 +193,7 @@ export function buildStats(players: TopBuild[], limits = { codes: 3, talents: 30
     codes: rank(codes, n, limits.codes),
     talents: rank(talents, n, limits.talents),
     items: [...items.entries()].sort((a, b) => order(a[0]) - order(b[0])).map(([slot, m]) => ({ slot, items: rank(m, n, limits.items) })),
-    enchants: [...enchants.entries()].sort((a, b) => order(a[0]) - order(b[0])).map(([slot, m]) => ({ slot, best: rank(m, n, 2) })),
+    enchants: [...enchants.entries()].sort((a, b) => order(a[0]) - order(b[0])).map(([slot, m]) => ({ slot, best: rank(m, n, 3) })),
     gems: rank(gems, n, limits.gems),
     races: rank(races, n, 5),
     ...(pvp.size ? { pvp: rank(pvp, n, 12) } : {}),
