@@ -55,6 +55,13 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("Age of Empires IV : simulateur de combat", "Age of Empires IV: combat simulator"),
+        items: [
+          b("Le simulateur est refait : plusieurs types d'unités par armée, âge, forge et posture (attaque, harcèlement, charge) pour chacune.", "The simulator is rebuilt: several unit types per army, with age, blacksmith and stance (attack, kite, charge) for each."),
+          b("Tu choisis la distance de départ, puis tu regardes le combat sur un champ de bataille : tirs, pertes en direct, vitesse 1×, 2× ou 4× et rejeu.", "You pick the starting distance, then watch the fight on a battlefield: shots, live losses, 1×, 2× or 4× speed and replay."),
+        ],
+      },
+      {
         title: b("Age of Empires IV : Regarder", "Age of Empires IV: Watch"),
         items: [
           b("Plus de parties de créateurs ouvrent directement la vidéo au bon moment (chaînes YouTube de Jeando, MarineLorD, DeMu, Beastyqt, Elyona et Corvinus ajoutées), et les liens s'ouvrent dans un nouvel onglet.", "More creator games open the video at the right moment (YouTube channels of Jeando, MarineLorD, DeMu, Beastyqt, Elyona and Corvinus added), and links open in a new tab."),
