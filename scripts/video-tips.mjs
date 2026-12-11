@@ -146,7 +146,8 @@ else if (subsOnly) {
   for (const v of todo) {
     const text = transcript(v.id);
     if (!text || text.length < 2000) {
-      state.subs[v.id] = "no-transcript";
+      // Only a video that really has no subtitles is marked: a refusal of YouTube (an error) is retried next time.
+      if (!lastError) state.subs[v.id] = "no-transcript";
       console.log(`× ${v.id} pas de sous-titres${lastError ? ` (${lastError})` : ""}`);
       continue;
     }
@@ -173,7 +174,7 @@ else if (subsOnly) {
   for (const v of todo) {
     const text = transcript(v.id);
     if (!text || text.length < 2000) {
-      state.done[v.id] = "no-transcript";
+      if (!lastError) state.done[v.id] = "no-transcript";
       save();
       console.log(`× ${v.id} pas de transcription${lastError ? ` (${lastError})` : ""}`);
       continue;
