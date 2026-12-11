@@ -1,6 +1,39 @@
 {
   "context": "League of Legends (solo queue climbing, laning, macro, mindset)",
-  "channels": [],
+  "channels": [
+    {
+      "id": "UCFl1mGlf5j0Qno1Kxnyv6FA",
+      "name": "Skill Capped Challenger LoL Guides"
+    },
+    {
+      "id": "UCcoZq8yFAAX7TtdRaHhJlZg",
+      "name": "Coach Curtis"
+    },
+    {
+      "id": "UCLrwY-46wPor7pjCaDz2NgA",
+      "name": "Coach Kirei"
+    },
+    {
+      "id": "UCi_CgJh7KQTg0wsa5oKrFKw",
+      "name": "Coach K"
+    },
+    {
+      "id": "UC8dFL-V-R34S-Appj1o7vWA",
+      "name": "Tolkin"
+    },
+    {
+      "id": "UCgMQOWfdZaiZdgOiKlBH0Nw",
+      "name": "Sawyer Jungle"
+    },
+    {
+      "id": "UCRE9cpOPYEBMx4V6vTzfOWQ",
+      "name": "Sixen"
+    },
+    {
+      "id": "UCfl5hER45ci1_WtLs1NeBnQ",
+      "name": "OTP"
+    }
+  ],
   "include": "(guide|how to|tips?|mistakes?|climb|learn|wish|master|fundamentals|macro|laning|wave|jungle|support|adc|mid|top|why you|stop|never|always|secret|improve|coach|elo)",
   "exclude": "(tier list|patch|reaction|highlights?|montage|worlds|lec|lck|lcs|msi|vs\\b|stream|shorts?|giveaway|#shorts)",
   "tags": [
@@ -18,6 +51,5 @@
     "objectives",
     "tilt",
     "review"
-  ],
-  "_note": "Add { id: 'UC...', name } for each channel (the id comes from the channel page; list in src/games/lol/youtube/channels.ts). Or pass --ids."
+  ]
 }
