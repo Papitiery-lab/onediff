@@ -4504,6 +4504,8 @@
     "tips": "Conseil : amène les Pokémon qui lancent le plan de l'équipe, et garde un Pokémon qui peut renverser la partie en fin de combat."
   },
   "LolGame": {
+    "coachTitle": "Ce que disent les coachs",
+    "coachNote": "Avis de coachs choisis selon ta partie : ce n'est pas une mesure, ils n'entrent pas dans ta note.",
     "player": "Joueur",
     "gold": "Or",
     "vision": "Vision",

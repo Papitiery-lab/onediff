@@ -35,6 +35,12 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("League of Legends · conseils", "League of Legends · advice"),
+        items: [
+          b("Sur l'analyse d'une partie, des conseils de coachs choisis selon ta partie : points de rupture, règle du .5 sur les objets, garder ses options. Ils citent leur source et n'entrent pas dans ta note.", "On a game analysis, coaches' advice picked for your game: breakpoints, the .5 item rule, keeping your options open. They cite their source and do not enter your score."),
+        ],
+      },
+      {
         title: b("WoW", "WoW"),
         items: [
           b("Les pages WoW se chargent de façon plus fiable : quand beaucoup de pages sont ouvertes en même temps, les appels à Blizzard, Raider.io et Warcraft Logs sont étalés et repris en cas de refus, au lieu de laisser des objets ou des blocs vides.", "WoW pages load more reliably: when many pages are opened at once, calls to Blizzard, Raider.io and Warcraft Logs are spread out and retried when refused, instead of leaving items or blocks empty."),
