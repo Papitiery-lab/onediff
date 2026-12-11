@@ -33,6 +33,13 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("Age of Empires IV : MVP et titres", "Age of Empires IV: MVP and titles"),
+        items: [
+          b("Le MVP lisse les villageois tués : 4 points pour chacun des 10 premiers, puis 2 points. Un seul gros raid ne suffit plus à décider seul.", "The MVP smooths villagers killed: 4 points for each of the first 10, then 2. One huge raid can no longer decide it alone."),
+          b("Nouveau titre « L'agresseur » : pour la meilleure pression avant 14:00 (raids, bâtiments détruits, unités tuées, villageois empêchés de sortir). Il met en avant l'agression féodale sans toucher au MVP.", "New title “The Aggressor”: for the most pressure before 14:00 (raids, buildings destroyed, units killed, villagers kept from coming out). It shines a light on Feudal aggression without changing the MVP."),
+        ],
+      },
+      {
         title: b("Site", "Site"),
         items: [
           b("1DIFF affiche un badge BETA à côté du logo, sur ordinateur, téléphone et appli.", "1DIFF shows a BETA badge next to the logo, on computer, phone and app."),

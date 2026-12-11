@@ -1681,6 +1681,10 @@
         "label": "The Raider",
         "detail": "{value} enemy villagers killed"
       },
+      "aggressor": {
+        "label": "The Aggressor",
+        "detail": "{value} pressure points before 14:00: raids, buildings destroyed, units killed"
+      },
       "butcher": {
         "label": "The Butcher",
         "detail": "{value} units killed"

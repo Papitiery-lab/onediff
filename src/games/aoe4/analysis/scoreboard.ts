@@ -134,6 +134,7 @@ export const STATUSES = [
   "mvp",
   "general",
   "raider",
+  "aggressor",
   "butcher",
   "steward",
   "scholar",
@@ -153,6 +154,8 @@ export type EndStatus = { id: StatusId; value: number; best: boolean };
 
 /** Under this length, a game says too little for the titles about steadiness and survival. */
 const LONG_ENOUGH = 12 * 60;
+/** Under this much early pressure, nobody is called the aggressor. */
+const MIN_PRESSURE = 8;
 
 type Measured = Exclude<StatusId, "mvp" | "support">;
 
@@ -174,6 +177,11 @@ export function endStatuses(summary: GameSummary): Map<number, EndStatus[]> {
   const measure: Record<Measured, (r: ScoreRow) => number | null> = {
     general: (r) => r.scores.military || null,
     raider: (r) => impact.get(r.profileId)?.villagersKilled || null,
+    // Feudal-age pressure (Martin, 11/12): raids, buildings and army killed before 14:00, villagers kept from coming out.
+    aggressor: (r) => {
+      const v = impact.get(r.profileId)?.pressure ?? 0;
+      return v >= MIN_PRESSURE ? v : null;
+    },
     butcher: (r) => r.kills || null,
     steward: (r) => r.gathered || null,
     scholar: (r) => r.scores.technology || null,
