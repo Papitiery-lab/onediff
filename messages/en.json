@@ -1745,7 +1745,7 @@
         "detail": "{value} impact points"
       },
       "hero": {
-        "label": "The hero in defeat",
+        "label": "Secret MVP",
         "detail": "{value} impact points: more than every player on the winning team"
       },
       "general": {
