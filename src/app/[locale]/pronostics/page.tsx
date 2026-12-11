@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { io } from "next/cache";
+import { after } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { PageSources } from "@/components/common/page-sources";
@@ -9,7 +10,7 @@ import { hasDatabase, type Db } from "@/core/db";
 import { COIN, predictionBadge, START_COINS, votingState, WEEKLY_COINS } from "@/core/predictions/scoring";
 import { pandaEnabled, pandaPastByIds, pandaUpcoming, type PandaGame } from "@/esport/pandascore/client";
 import { VoteSlot } from "@/esport/components/vote-slot";
-import { claimBadgeCoins, leaderboard, pendingKeys, pendingTournaments, settleTournament, standingOf, userPredictions, wallet, weeklyClaimed, type Ranking } from "@/core/predictions/store";
+import { claimBadgeCoins, leaderboard, pendingKeys, pendingTournaments, settleTournament, standingIn, userPredictions, wallet, weeklyClaimed, type Ranking } from "@/core/predictions/store";
 import { matchDate, requestTime, tournamentHref } from "@/esport/components/format";
 import { CALENDAR_ID, isCalendarGame, isPredGame, loadTournament, ongoingTournaments, PRED_GAMES, type PredGame, type PredMatch } from "@/core/predictions/games";
 import { WeeklyClaim } from "@/esport/components/weekly-claim";
@@ -231,16 +232,20 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
       </>
     );
 
-  await settleAll(c.db);
+  // Settling reads results from outside and used to hold the whole page back: it now runs once the page is sent (the next visit shows it).
+  const db = c.db;
+  after(() => settleAll(db).catch(() => undefined));
   // Coins of the badge tiers earned in any game, paid once each.
   const badgeCoins = await claimBadgeCoins(c.db, c.user.id);
   const claimed = await weeklyClaimed(c.db, c.user.id);
-  const [board, me, mine, w] = await Promise.all([
-    leaderboard(c.db, game, 30, by),
-    standingOf(c.db, c.user.id, game, by),
+  // One ranking query for the table and for "my place" (it used to run twice, the second time for every player).
+  const [ranking, mine, w] = await Promise.all([
+    leaderboard(c.db, game, 10000, by),
     userPredictions(c.db, c.user.id, game, 20),
     wallet(c.db, c.user.id),
   ]);
+  const board = ranking.slice(0, 30);
+  const me = standingIn(ranking, c.user.id);
   return (
     <>
       {top}

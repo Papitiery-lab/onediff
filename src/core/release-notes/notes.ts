@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Pronostics", "Predictions"),
+        items: [
+          b("Le classement 1DIFF s'affiche beaucoup plus vite : la page n'attend plus la mise à jour des résultats avant de s'ouvrir.", "The 1DIFF ranking opens much faster: the page no longer waits for results to refresh before showing."),
+        ],
+      },
+      {
         title: b("League of Legends · vitesse", "League of Legends · speed"),
         items: [
           b("Les profils LoL et l'onglet Regarder se chargent plus vite : les parties déjà vues sont lues en une fois et le classement des meilleurs est gardé dix minutes.", "LoL profiles and the Watch tab load faster: games already seen are read in one go and the top ladder is kept for ten minutes."),
