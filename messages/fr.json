@@ -1745,7 +1745,7 @@
         "detail": "{value} points d'impact"
       },
       "hero": {
-        "label": "Le héros malgré la défaite",
+        "label": "Secret MVP",
         "detail": "{value} points d'impact : plus que tous les joueurs de l'équipe adverse"
       },
       "general": {
