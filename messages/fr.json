@@ -1681,6 +1681,10 @@
         "label": "Le pillard",
         "detail": "{value} villageois adverses tués"
       },
+      "aggressor": {
+        "label": "L'agresseur",
+        "detail": "{value} points de pression avant 14:00 : raids, bâtiments détruits, unités tuées"
+      },
       "butcher": {
         "label": "Le boucher",
         "detail": "{value} unités tuées"

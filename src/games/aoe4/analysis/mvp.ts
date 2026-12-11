@@ -33,6 +33,14 @@ export const VILLAGER_FADE_FROM = 20 * 60;
 const VILLAGER_FADE_FOR = 20 * 60;
 const VILLAGER_FLOOR = 0.25;
 const P = { villager: 4, building: 2, unit: 1, denied: 2, resources: 200, villagerLost: 2 };
+/**
+ * Diminishing returns on villagers killed (Martin, 11/12): the first VILLAGER_FULL (weighted) villagers are
+ * worth 4 points each, the following ones 2, so one huge raid cannot decide the MVP alone.
+ */
+export const VILLAGER_FULL = 10;
+const VILLAGER_AFTER = 2;
+/** Before this time a game is still in its Feudal fight: what the "aggressor" title measures. */
+export const PRESSURE_UNTIL = 14 * 60;
 
 /** Weight of a villager killed or lost at time t: 1 until 20:00, then smoothly down to 0.25 at 40:00. */
 export function villagerWeight(t: number): number {
@@ -52,6 +60,8 @@ export type Impact = {
   villagersDenied: number;
   gathered: number;
   villagersLost: number;
+  /** Early pressure before 14:00: villagers and buildings destroyed ×2, army units killed ×1, villagers kept from coming out ×2. */
+  pressure: number;
 };
 
 const isVillager = isVillagerKey;
@@ -69,7 +79,7 @@ function losses(p: SummaryPlayer) {
 
 export function impactPoints(summary: GameSummary): Impact[] {
   const ps = summary.players.map((p) => ({ p, team: Number(p.team), lives: militaryLives(p), lost: losses(p), f: computeFacts(p) }));
-  const credit = new Map(ps.map((x) => [x.p, { v: 0, b: 0, vEarly: 0, bEarly: 0, vFaded: 0 }]));
+  const credit = new Map(ps.map((x) => [x.p, { v: 0, b: 0, vEarly: 0, bEarly: 0, vFaded: 0, p: 0 }]));
 
   for (const victim of ps) {
     const foes = ps.filter((x) => x.team !== victim.team);
@@ -83,10 +93,18 @@ export function impactPoints(summary: GameSummary): Impact[] {
         c[kind] += part;
         if (kind === "v") c.vFaded += part * villagerWeight(t);
         if (t < EARLY) c[kind === "v" ? "vEarly" : "bEarly"] += part;
+        if (t < PRESSURE_UNTIL) c.p += 2 * part;
       });
     };
     victim.lost.villagers.forEach((t) => share(t, "v"));
     victim.lost.buildings.forEach((t) => share(t, "b"));
+    // Army units lost early also count as pressure, shared like the rest.
+    for (const l of victim.lives) {
+      if (l.died === null || l.died >= PRESSURE_UNTIL) continue;
+      const armies = foes.map((x) => aliveAt(x.lives, l.died!));
+      const total = armies.reduce((a, b) => a + b, 0);
+      foes.forEach((x, i) => (credit.get(x.p)!.p += total ? armies[i] / total : 1 / foes.length));
+    }
   }
 
   const denied = deniedBy(forcedStops(summary));
@@ -94,8 +112,9 @@ export function impactPoints(summary: GameSummary): Impact[] {
     const c = credit.get(p)!;
     const d = denied.get(Number(p.profileId)) ?? 0;
     const gathered = p.totalResourcesGathered?.total ?? 0;
+    const vWeighted = c.vFaded + c.vEarly;
     const points =
-      P.villager * (c.vFaded + c.vEarly) +
+      P.villager * Math.min(vWeighted, VILLAGER_FULL) + VILLAGER_AFTER * Math.max(0, vWeighted - VILLAGER_FULL) +
       P.building * (c.b + c.bEarly) +
       P.unit * f.kills +
       P.denied * d +
@@ -112,6 +131,7 @@ export function impactPoints(summary: GameSummary): Impact[] {
       villagersDenied: Math.round(d),
       gathered,
       villagersLost: lost.villagers.length,
+      pressure: Math.round(c.p + 2 * d),
     };
   });
 }

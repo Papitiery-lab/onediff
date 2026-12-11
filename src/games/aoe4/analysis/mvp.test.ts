@@ -40,8 +40,21 @@ describe("impact points", () => {
   it("credits enemy villager deaths to the player whose army was there, double before 10:00", () => {
     const raider = impactPoints(game).find((x) => x.name === "raider")!;
     expect(raider.villagersKilled).toBe(10);
-    // 10 villagers × 8 + 5 kills + 8000 / 200
-    expect(raider.points).toBe(80 + 5 + 40);
+    // 10 villagers: 4 points each for the first 10 weighted (10 early ones count 20, so 10 × 4 + 10 × 2), + 5 kills + 8000 / 200
+    expect(raider.points).toBe(40 + 20 + 5 + 40);
+  });
+
+  it("smooths villagers killed: 4 points up to 10, 2 after", () => {
+    const g = { ...game, players: game.players.map((p) => (p.profileId === 3 ? player({ ...p, buildOrder: [unit("icons/races/common/units/villager", Array(40).fill(30), Array(30).fill(1200))] }) : p)) } as unknown as GameSummary;
+    const r = impactPoints(g).find((x) => x.name === "raider")!;
+    expect(r.villagersKilled).toBe(30);
+    // 30 weighted villagers (late, weight 1): 10 × 4 + 20 × 2 = 80, not 120
+    expect(r.points).toBe(80 + 5 + 40);
+  });
+
+  it("counts early pressure (before 14:00) for the aggressor title", () => {
+    const r = impactPoints(game).find((x) => x.name === "raider")!;
+    expect(r.pressure).toBe(20);
   });
 
   it("makes the early raider MVP over a boomer with far more resources", () => {
