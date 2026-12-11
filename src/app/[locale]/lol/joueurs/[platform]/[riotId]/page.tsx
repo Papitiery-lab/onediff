@@ -79,18 +79,22 @@ async function Profile({ params, searchParams }: { params: Promise<{ platform: s
   const { account, summoner, ranks, matches, ids, version, champions, runes } = data;
 
   // What the visitor looked up feeds the suggestions of the search; own accounts and favorites say who is who.
+  // The database is far from the server: its round trips run side by side, not one after the other.
   const db = await getDb().catch(() => null);
-  if (db) await recordPlayer(db, { platform, gameName: account.gameName, tagLine: account.tagLine }).catch(() => undefined);
-  const history = db
-    ? await recordRanks(db, "lol", account.puuid, ranks)
-        .then(() => rankHistory(db, "lol", account.puuid))
-        .catch(() => [])
-    : [];
-  const mine = await riotAccounts("lol").catch(() => []);
+  const [history, mine, user] = await Promise.all([
+    db
+      ? recordRanks(db, "lol", account.puuid, ranks)
+          .then(() => rankHistory(db, "lol", account.puuid))
+          .catch(() => [])
+      : Promise.resolve([]),
+    riotAccounts("lol").catch(() => []),
+    import("@/core/account/current").then((m) => m.currentUser()).catch(() => null),
+    db ? recordPlayer(db, { platform, gameName: account.gameName, tagLine: account.tagLine }).catch(() => undefined) : Promise.resolve(),
+  ]);
   const same = (a: { gameName: string; tagLine: string }) => a.gameName.toLowerCase() === account.gameName.toLowerCase() && a.tagLine.toLowerCase() === account.tagLine.toLowerCase();
   const isMine = mine.some((a) => a.kind === "mine" && same(a));
   const isFav = mine.some((a) => a.kind === "favorite" && same(a));
-  const signedIn = (await import("@/core/account/current").then((m) => m.currentUser()).catch(() => null)) !== null;
+  const signedIn = user !== null;
 
   const dd = makeDd(version, champions, runes);
   const hrefBase = `/lol/joueurs/${platform}/${riotIdSlug(account.gameName, account.tagLine)}`;
