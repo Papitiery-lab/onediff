@@ -176,7 +176,11 @@ export async function leaderboard(db: Db, game: string | null, limit = 50, by: R
 
 /** One user's totals and rank, for the "my place" block. */
 export async function standingOf(db: Db, userId: string, game: string | null, by: Ranking = "points"): Promise<(Standing & { rank: number }) | null> {
-  const all = await leaderboard(db, game, 10000, by);
+  return standingIn(await leaderboard(db, game, 10000, by), userId);
+}
+
+/** The same place, read from a ranking already loaded (the page loads it once for the table and for "my place"). */
+export function standingIn(all: Standing[], userId: string): (Standing & { rank: number }) | null {
   const i = all.findIndex((s) => s.userId === userId);
   return i < 0 ? null : { ...all[i], rank: i + 1 };
 }
