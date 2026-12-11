@@ -562,7 +562,24 @@ async function loadExtras(region: string, path: string, namespace: string, local
   };
 }
 
-export type GuildMember = { name: string; level: number; rank: number; realmSlug: string };
+export type GuildMember = { name: string; level: number; rank: number; realmSlug: string; cls: string | null; raceId: number | null };
+/** Blizzard class ids, as English names (the ones the class icons are keyed by). */
+const CLASS_BY_ID: Record<number, string> = { 1: "Warrior", 2: "Paladin", 3: "Hunter", 4: "Rogue", 5: "Priest", 6: "Death Knight", 7: "Shaman", 8: "Mage", 9: "Warlock", 10: "Monk", 11: "Druid", 12: "Demon Hunter", 13: "Evoker" };
+
+/** Race names by id in a language (static game data, cached for days). Empty when Blizzard does not answer. */
+export async function getRaceNames(locale = "fr_FR"): Promise<Record<number, string>> {
+  "use cache";
+  try {
+    const idx = await staticGet<{ races?: Ref[] }>("playable-race/index", locale);
+    const out: Record<number, string> = {};
+    for (const r of idx?.races ?? []) if (r.id && r.name) out[r.id] = r.name;
+    cacheLife(Object.keys(out).length > 20 ? "days" : "seconds");
+    return out;
+  } catch {
+    cacheLife("seconds");
+    return {};
+  }
+}
 export type Guild = { name: string; realm: string; faction: string; members: number; achievementPoints: number | null; roster: GuildMember[] };
 
 /** A guild and its roster (retail, public). Null when unknown or unreachable. */
@@ -577,7 +594,7 @@ export async function getGuild(region: string, realm: string, name: string, loca
     type Named = { name?: string };
     const [g, r] = await Promise.all([
       wfetch(`${base}?${q}`, { headers: { Authorization: `Bearer ${t}` } }).then((x) => (x.ok ? (x.json() as Promise<{ name?: string; realm?: Named; faction?: Named; member_count?: number; achievement_points?: number }>) : null)),
-      wfetch(`${base}/roster?${q}`, { headers: { Authorization: `Bearer ${t}` } }).then((x) => (x.ok ? (x.json() as Promise<{ members?: { character?: { name?: string; level?: number; realm?: { slug?: string } }; rank?: number }[] }>) : null)),
+      wfetch(`${base}/roster?${q}`, { headers: { Authorization: `Bearer ${t}` } }).then((x) => (x.ok ? (x.json() as Promise<{ members?: { character?: { name?: string; level?: number; realm?: { slug?: string }; playable_class?: { id?: number }; playable_race?: { id?: number } }; rank?: number }[] }>) : null)),
     ]);
     if (!g?.name) {
       cacheLife("minutes");
@@ -590,7 +607,7 @@ export async function getGuild(region: string, realm: string, name: string, loca
       faction: g.faction?.name ?? "",
       members: g.member_count ?? r?.members?.length ?? 0,
       achievementPoints: g.achievement_points ?? null,
-      roster: (r?.members ?? []).flatMap((m) => (m.character?.name ? [{ name: m.character.name, level: m.character.level ?? 0, rank: m.rank ?? 99, realmSlug: m.character.realm?.slug ?? realm }] : [])).sort((a, b) => a.rank - b.rank || b.level - a.level),
+      roster: (r?.members ?? []).flatMap((m) => (m.character?.name ? [{ name: m.character.name, level: m.character.level ?? 0, rank: m.rank ?? 99, realmSlug: m.character.realm?.slug ?? realm, cls: CLASS_BY_ID[m.character.playable_class?.id ?? 0] ?? null, raceId: m.character.playable_race?.id ?? null }] : [])).sort((a, b) => a.rank - b.rank || b.level - a.level),
     };
   } catch (e) {
     console.error(e);
