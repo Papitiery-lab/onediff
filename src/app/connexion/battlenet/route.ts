@@ -1,3 +1,4 @@
+import { requestOrigin } from "@/core/site/origin";
 import { randomBytes } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { currentUser, LINK_STATE_COOKIE, userCookieOptions } from "@/core/account/current";
@@ -6,7 +7,7 @@ import { hasDatabase } from "@/core/db";
 
 /** Sends a signed-in player to Battle.net to link their BattleTag to their 1DIFF account. */
 export async function GET(request: NextRequest) {
-  const origin = request.nextUrl.origin;
+  const origin = requestOrigin(request);
   if (!hasDatabase() || !battlenetConfigured()) return NextResponse.redirect(`${origin}/compte?erreur=config`);
   if (!(await currentUser())) return NextResponse.redirect(`${origin}/compte?erreur=connexion-requise`);
   const state = randomBytes(16).toString("hex");
