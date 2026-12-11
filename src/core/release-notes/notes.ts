@@ -20,10 +20,10 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-11",
-    title: b("Pokémon Champions : méta des tournois, combats importés et constructeur vérifié", "Pokémon Champions: tournament meta, imported battles and a checked builder"),
+    title: b("Dawn of War IV arrive en bêta", "Dawn of War IV arrives in beta"),
     summary: b(
-      "La méta se lit aussi dans les équipes des tournois, tu peux importer un combat Showdown pour avoir un bilan, et le constructeur vérifie ton équipe.",
-      "The meta is now also read from tournament teams, you can import a Showdown battle to get a review, and the builder checks your team.",
+      "Choisis ta faction et progresse : les unités des Space Marines, des Orks, des Necrons et de l'Adeptus Mechanicus, les tier lists, les builds et les vidéos des créateurs.",
+      "Pick your faction and improve: the units of the Space Marines, Orks, Necrons and Adeptus Mechanicus, tier lists, builds and creators' videos.",
     ),
     groups: [
       {
@@ -34,16 +34,6 @@ export const NOTES: ReleaseNote[] = [
           b("Le constructeur vérifie ton équipe (espèces, objets, attaques, talents, points), compare la vitesse de chaque Pokémon aux plus joués et crée un lien à envoyer à un ami.", "The builder checks your team (species, items, attacks, abilities, points), compares each Pokémon's Speed with the most played ones and creates a link to send to a friend."),
         ],
       },
-    ],
-  },
-  {
-    date: "2026-12-11",
-    title: b("Dawn of War IV arrive en bêta", "Dawn of War IV arrives in beta"),
-    summary: b(
-      "Choisis ta faction et progresse : les unités des Space Marines, des Orks, des Necrons et de l'Adeptus Mechanicus, les tier lists, les builds et les vidéos des créateurs.",
-      "Pick your faction and improve: the units of the Space Marines, Orks, Necrons and Adeptus Mechanicus, tier lists, builds and creators' videos.",
-    ),
-    groups: [
       {
         title: b("Dawn of War IV", "Dawn of War IV"),
         items: [
