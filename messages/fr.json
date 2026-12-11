@@ -4504,6 +4504,8 @@
     "tips": "Conseil : amène les Pokémon qui lancent le plan de l'équipe, et garde un Pokémon qui peut renverser la partie en fin de combat."
   },
   "LolGame": {
+    "coachTitle": "Ce que disent les coachs",
+    "coachNote": "Avis de coachs choisis selon ta partie : ce n'est pas une mesure, ils n'entrent pas dans ta note.",
     "player": "Joueur",
     "gold": "Or",
     "vision": "Vision",
@@ -4708,6 +4710,21 @@
     "buildingLabel": "Bâtiment :",
     "videosTitle": "Vidéos",
     "footer": "Données de la communauté, sources citées. Non affilié aux éditeurs du jeu. Les emblèmes sont redessinés par 1DIFF."
+  },
+  "LolChampStats": {
+    "title": "Stats 1DIFF",
+    "scope": "Calculées par 1DIFF sur {n} parties classées Émeraude et plus, patch {patch}.",
+    "roles": "Rôle",
+    "roleTOP": "Top",
+    "roleJUNGLE": "Jungle",
+    "roleMIDDLE": "Mid",
+    "roleBOTTOM": "ADC",
+    "roleUTILITY": "Support",
+    "runes": "Runes (choix · victoires)",
+    "items": "Objets finis (choix · victoires)",
+    "matchups": "Face à face dans la lane (victoires)",
+    "games": "{n} parties",
+    "note": "Les chiffres s'affinent chaque nuit avec de nouvelles parties."
   },
   "LolLive": {
     "back": "Retour au profil",

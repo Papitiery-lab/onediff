@@ -1,4 +1,5 @@
 import type { Db } from "@/core/db";
+import { countBuilds, type BuildKind, type BuildRow } from "./builds";
 import { countMatches, isRank, isRole, ranksFrom, type PickCount, type Rank, type TierMatch } from "./stats";
 
 // Tier list counts, in the 1DIFF database (Neon). Only sums are kept, never players.
@@ -18,6 +19,17 @@ export const TIERLIST_SCHEMA = [
     games integer NOT NULL,
     wins integer NOT NULL,
     PRIMARY KEY (patch, tier, champion_id, role)
+  )`,
+  `CREATE TABLE IF NOT EXISTS lol_champ_builds (
+    patch text NOT NULL,
+    tier text NOT NULL,
+    champion_id integer NOT NULL,
+    role text NOT NULL,
+    kind text NOT NULL,
+    key text NOT NULL,
+    games integer NOT NULL,
+    wins integer NOT NULL,
+    PRIMARY KEY (patch, tier, champion_id, role, kind, key)
   )`,
   `CREATE TABLE IF NOT EXISTS lol_tier_bans2 (
     patch text NOT NULL,
@@ -82,6 +94,8 @@ export async function addMatches(db: Db, matches: TierMatch[], patch: string): P
       );
     }
   }
+  const builds = countBuilds(fresh, patch);
+  for (let i = 0; i < builds.length; i += 200) await upsertBuilds(db, patch, builds.slice(i, i + 200));
   // Seen games of another patch or queue stay recorded so they are not fetched again,
   // but only countable ones make the total.
   return added;
@@ -119,4 +133,41 @@ export async function countedPatches(db: Db): Promise<{ patch: string; matches: 
   return rows
     .map((r) => ({ patch: r.patch, matches: Math.round(Number(r.games) / 10) }))
     .sort((a, b) => b.patch.localeCompare(a.patch, undefined, { numeric: true }));
+}
+
+async function upsertBuilds(db: Db, patch: string, rows: BuildRow[]): Promise<void> {
+  if (rows.length === 0) return;
+  const params: unknown[] = [patch];
+  const values = rows.map((r) => {
+    const n = params.length;
+    params.push(r.tier, r.championId, r.role, r.kind, r.key, r.games, r.wins);
+    return `($1, $${n + 1}, $${n + 2}, $${n + 3}, $${n + 4}, $${n + 5}, $${n + 6}, $${n + 7})`;
+  });
+  await db.query(
+    `INSERT INTO lol_champ_builds (patch, tier, champion_id, role, kind, key, games, wins) VALUES ${values.join(", ")}
+     ON CONFLICT (patch, tier, champion_id, role, kind, key) DO UPDATE
+     SET games = lol_champ_builds.games + EXCLUDED.games, wins = lol_champ_builds.wins + EXCLUDED.wins`,
+    params,
+  );
+}
+
+export type BuildChoice = { key: string; games: number; wins: number };
+export type ChampionBuilds = Record<BuildKind, BuildChoice[]> & { games: number };
+
+/** Choices of a champion in a role on a patch, from this rank up, most played first (top `limit` of each kind). */
+export async function loadBuilds(db: Db, patch: string, championId: number, role: string, min: Rank = "IRON", limit = 12): Promise<ChampionBuilds> {
+  await ensureTierSchema(db);
+  const rows = await db.query<{ kind: BuildKind; key: string; games: number; wins: number }>(
+    `SELECT kind, key, SUM(games)::int AS games, SUM(wins)::int AS wins FROM lol_champ_builds
+     WHERE patch = $1 AND champion_id = $2 AND role = $3 AND tier = ANY($4) GROUP BY kind, key`,
+    [patch, championId, role, ranksFrom(min)],
+  );
+  const out: ChampionBuilds = { keystone: [], secondary: [], item: [], spells: [], vs: [], games: 0 };
+  for (const r of rows) out[r.kind]?.push({ key: r.key, games: Number(r.games), wins: Number(r.wins) });
+  for (const k of ["keystone", "secondary", "item", "spells", "vs"] as BuildKind[]) {
+    out[k].sort((a, b) => b.games - a.games);
+    out[k] = out[k].slice(0, limit);
+  }
+  out.games = out.keystone.reduce((s, c) => s + c.games, 0);
+  return out;
 }

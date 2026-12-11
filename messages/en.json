@@ -4504,6 +4504,8 @@
     "tips": "Tip: bring the Pokémon that start the team's plan, and keep one that can turn the game around late."
   },
   "LolGame": {
+    "coachTitle": "What coaches say",
+    "coachNote": "Coaches' advice picked for your game: not a measure, it does not enter your score.",
     "player": "Player",
     "gold": "Gold",
     "vision": "Vision",
@@ -4708,6 +4710,21 @@
     "buildingLabel": "Building:",
     "videosTitle": "Videos",
     "footer": "Community data, sources cited. Not affiliated with the game’s publishers. Emblems are redrawn by 1DIFF."
+  },
+  "LolChampStats": {
+    "title": "1DIFF stats",
+    "scope": "Counted by 1DIFF over {n} ranked games, Emerald and above, patch {patch}.",
+    "roles": "Role",
+    "roleTOP": "Top",
+    "roleJUNGLE": "Jungle",
+    "roleMIDDLE": "Mid",
+    "roleBOTTOM": "ADC",
+    "roleUTILITY": "Support",
+    "runes": "Runes (pick · win)",
+    "items": "Finished items (pick · win)",
+    "matchups": "Lane matchups (win rate)",
+    "games": "{n} games",
+    "note": "Numbers get sharper every night with new games."
   },
   "LolLive": {
     "back": "Back to profile",
