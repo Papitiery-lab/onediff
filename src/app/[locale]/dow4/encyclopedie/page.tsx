@@ -7,7 +7,8 @@ import type { Lang } from "@/i18n/format";
 import { factionOf, tx } from "@/games/dow4/data";
 import { BUILDING_KINDS, COST_BRACKETS, ROLES, buildingsOf, commandersOf, costBracket, entryByName, entryHref, unitsOf, type BuildingKind, type CostBracket, type Entry, type RoleId } from "@/games/dow4/codex";
 import { FactionTabs } from "@/games/dow4/components/faction-tabs";
-import { Emblem } from "@/games/dow4/components/emblem";
+import { FilterIcon } from "@/games/dow4/components/filter-icons";
+import { EntryArt } from "@/games/dow4/components/entry-art";
 import { TierBadge, Unsure, VersionBadge, costParts, hpShort, isUncertain } from "@/games/dow4/components/entry-ui";
 
 export async function generateMetadata() {
@@ -68,14 +69,14 @@ async function Dow4EncyclopediaContent({ searchParams }: { searchParams: Promise
       <div className="space-y-1">
         {kind === "unit" && (
           <>
-            <FilterLinks label={t("filterRole")} current={role ?? ""} wrap items={[{ value: "", label: `${t("filterRole")} : ${t("filterAll")}`, href: href({ role: undefined }) }, ...ROLES.map((r) => ({ value: r, label: t(ROLE_KEY[r]), href: href({ role: r }) }))]} />
-            <FilterLinks label={t("filterBuilding")} current={building?.id ?? ""} wrap items={[{ value: "", label: `${t("filterBuilding")} : ${t("filterAll")}`, href: href({ building: undefined }) }, ...producers.map((b) => ({ value: b.id, label: b.name, href: href({ building: b.id }) }))]} />
-            <FilterLinks label={t("filterCost")} current={cost ?? ""} wrap items={[{ value: "", label: `${t("filterCost")} : ${t("filterAll")}`, href: href({ cost: undefined }) }, ...COST_BRACKETS.map((c) => ({ value: c, label: t(COST_KEY[c]), href: href({ cost: c }) }))]} />
+            <FilterLinks label={t("filterRole")} current={role ?? ""} wrap items={[{ value: "", label: `${t("filterRole")} : ${t("filterAll")}`, href: href({ role: undefined }), icon: <FilterIcon id="all" /> }, ...ROLES.map((r) => ({ value: r, label: t(ROLE_KEY[r]), href: href({ role: r }), icon: <FilterIcon id={r} /> }))]} />
+            <FilterLinks label={t("filterBuilding")} current={building?.id ?? ""} wrap items={[{ value: "", label: `${t("filterBuilding")} : ${t("filterAll")}`, href: href({ building: undefined }), icon: <FilterIcon id="all" /> }, ...producers.map((b) => ({ value: b.id, label: b.name, href: href({ building: b.id }), icon: <FilterIcon id={b.bk} /> }))]} />
+            <FilterLinks label={t("filterCost")} current={cost ?? ""} wrap items={[{ value: "", label: `${t("filterCost")} : ${t("filterAll")}`, href: href({ cost: undefined }), icon: <FilterIcon id="all" /> }, ...COST_BRACKETS.map((c) => ({ value: c, label: t(COST_KEY[c]), href: href({ cost: c }), icon: <FilterIcon id={c} /> }))]} />
             <p className="px-1 text-xs text-muted-foreground">{t("costHint")}</p>
           </>
         )}
         {kind === "building" && (
-          <FilterLinks label={t("filterKindBuilding")} current={bk ?? ""} wrap items={[{ value: "", label: `${t("filterKindBuilding")} : ${t("filterAll")}`, href: href({ bk: undefined }) }, ...BUILDING_KINDS.map((k) => ({ value: k, label: t(BK_KEY[k]), href: href({ bk: k }) }))]} />
+          <FilterLinks label={t("filterKindBuilding")} current={bk ?? ""} wrap items={[{ value: "", label: `${t("filterKindBuilding")} : ${t("filterAll")}`, href: href({ bk: undefined }), icon: <FilterIcon id="all" /> }, ...BUILDING_KINDS.map((k) => ({ value: k, label: t(BK_KEY[k]), href: href({ bk: k }), icon: <FilterIcon id={k} /> }))]} />
         )}
       </div>
 
@@ -103,7 +104,7 @@ async function Dow4EncyclopediaContent({ searchParams }: { searchParams: Promise
                     href={entryHref(e)}
                     className="relative flex h-full min-h-20 flex-col gap-1.5 overflow-hidden border border-border bg-card px-3.5 py-3 transition-transform hover:translate-x-0.5 hover:border-(--c) [clip-path:polygon(8px_0,100%_0,100%_calc(100%-8px),calc(100%-8px)_100%,0_100%,0_8px)]"
                   >
-                    <Emblem faction={f.id} className="pointer-events-none absolute -right-3 -bottom-3 size-16 text-(--c) opacity-10" />
+                    <EntryArt entry={e} className="-mx-3.5 -mt-3 mb-1 w-[calc(100%+1.75rem)] border-0 border-b" />
                     <span className="flex items-center gap-2">
                       {e.tier && <TierBadge tier={e.tier} />}
                       <b className="min-w-0 flex-1 font-semibold">{e.name}</b>

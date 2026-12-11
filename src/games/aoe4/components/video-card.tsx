@@ -2,17 +2,18 @@
 import { Play } from "lucide-react";
 import { OneMark } from "@/components/common/one-mark";
 import { Link } from "@/i18n/navigation";
-import { thumbUrl, watchUrl, type Video } from "@/games/aoe4/youtube/feed";
+import { thumbUrl, type Video } from "@/games/aoe4/youtube/feed";
 import { cn } from "@/lib/utils";
 
 /**
  * One video: thumbnail, title, then a line of details (channel, date, views…).
- * Opens on YouTube (or `page`); the thumbnail lifts and shows a play button on hover.
+ * Opens the 1DIFF player in a new tab (or `page`); the thumbnail lifts and shows a play button on hover.
  */
 export function VideoCard({
   video,
   meta,
   page,
+  sameTab,
   badge,
   className,
 }: {
@@ -20,13 +21,17 @@ export function VideoCard({
   meta: string;
   /** A 1DIFF page to open instead of YouTube (e.g. the build the video presents). */
   page?: string;
+  /** Open `page` in this tab (the player's own list of related videos). */
+  sameTab?: boolean;
   badge?: string;
   className?: string;
 }) {
-  const Tag = page ? Link : "a";
+  const href = page ?? `/lecteur/${video.id}`;
+  const newTab = !sameTab && !page;
   return (
-    <Tag
-      href={page ?? watchUrl(video.id)}
+    <Link
+      href={href}
+      {...(newTab ? { target: "_blank" } : {})}
       className={cn(
         "group flex flex-col gap-2.5 rounded-xl p-1.5 outline-offset-2 transition-[transform,background-color] duration-150 hover:-translate-y-1 hover:bg-muted/60 focus-visible:outline-2 focus-visible:outline-info motion-reduce:hover:translate-y-0",
         className,
@@ -57,6 +62,6 @@ export function VideoCard({
       </span>
       <span className="line-clamp-2 px-1 text-sm leading-snug font-semibold group-hover:text-brand-text">{video.title}</span>
       <span className="-mt-1.5 truncate px-1 text-xs text-muted-foreground">{meta}</span>
-    </Tag>
+    </Link>
   );
 }

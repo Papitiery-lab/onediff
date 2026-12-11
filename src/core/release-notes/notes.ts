@@ -27,6 +27,31 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Compte", "Account"),
+        items: [
+          b("Une fois connecté, ton profil s'affiche tout de suite dans l'en-tête, sans avoir à recharger la page.", "Once signed in, your profile shows in the header right away, no page reload needed."),
+        ],
+      },
+      {
+        title: b("Pronostics", "Predictions"),
+        items: [
+          b("Le classement 1DIFF s'affiche beaucoup plus vite : la page n'attend plus la mise à jour des résultats avant de s'ouvrir.", "The 1DIFF ranking opens much faster: the page no longer waits for results to refresh before showing."),
+        ],
+      },
+      {
+        title: b("Dawn of War IV, visuels et vidéos", "Dawn of War IV, artwork and videos"),
+        items: [
+          b("Un visuel dessiné par 1DIFF sur chaque carte et chaque fiche de l'encyclopédie.", "Artwork drawn by 1DIFF on every encyclopedia card and page."),
+          b("Les vidéos de Marinelord, AlphaCast, VortiX, Bidal, zuka, Turin et d'autres, avec uniquement leurs vidéos Dawn of War IV.", "Videos from Marinelord, AlphaCast, VortiX, Bidal, zuka, Turin and more, with only their Dawn of War IV videos."),
+        ],
+      },
+      {
+        title: b("League of Legends · conseils de coachs", "League of Legends · coaching tips"),
+        items: [
+          b("L'analyse de partie ajoute un conseil tiré de vidéos de coachs, adapté à ta partie (victoire, défaite, morts, farm), reformulé en français et en anglais.", "The game analysis adds a tip learned from coaching videos, matched to your game (win, loss, deaths, farm), reworded in French and English."),
+        ],
+      },
+      {
         title: b("League of Legends · vitesse", "League of Legends · speed"),
         items: [
           b("Les profils LoL et l'onglet Regarder se chargent plus vite : les parties déjà vues sont lues en une fois et le classement des meilleurs est gardé dix minutes.", "LoL profiles and the Watch tab load faster: games already seen are read in one go and the top ladder is kept for ten minutes."),
@@ -69,6 +94,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("WoW", "WoW"),
         items: [
+          b("Méta JcJ : le classement affiche les 10 premiers joueurs avec un lien pour voir les 50, et la page se charge plus vite.", "PvP Meta: the ladder shows the top 10 players with a link to see all 50, and the page loads faster."),
           b("Builds des meilleurs joueurs : jusqu'à 3 enchantements par emplacement avec leur barre d'usage, 8 gemmes les plus portées, et la fiche personnage charge elle aussi les textes de talents au toucher.", "Top players' builds: up to 3 enchants per slot with usage bars, the 8 most worn gems, and the character sheet also loads talent texts on tap."),
           b("Les pages WoW se chargent de façon plus fiable : quand beaucoup de pages sont ouvertes en même temps, les appels à Blizzard, Raider.io et Warcraft Logs sont étalés et repris en cas de refus, au lieu de laisser des objets ou des blocs vides.", "WoW pages load more reliably: when many pages are opened at once, calls to Blizzard, Raider.io and Warcraft Logs are spread out and retried when refused, instead of leaving items or blocks empty."),
         ],
@@ -183,6 +209,7 @@ export const NOTES: ReleaseNote[] = [
         title: b("Age of Empires IV : en jeu", "Age of Empires IV: in game"),
         items: [
           b("Les pages de build ont un minuteur : lance le chrono avec la partie, chaque étape s'affiche (et se lit à voix haute) au bon moment, avec vitesse de jeu 1×, 1,5× ou 2×.", "Build pages have a timer: start the clock with the game and each step shows (and is read aloud) at the right moment, at 1×, 1.5× or 2× game speed."),
+          b("L'overlay de la partie en cours s'ouvre maintenant en mode compact : le chrono, ce que tu fais maintenant et l'objectif suivant avec le temps qu'il reste. Tu peux aussi choisir un build de ta civilisation : l'overlay suit alors son étape actuelle et la suivante. Un bouton l'agrandit pour retrouver le plan complet et les adversaires, et le bouton Overlay est visible même sans partie.", "The live-game overlay now opens in a compact mode: the clock, what you do now and the next goal with the time left. You can also pick a build for your civilization: the overlay then follows its current and next step. A button expands it for the full plan and opponents, and the Overlay button shows even without a game."),
           b("Une petite fenêtre flottante reste au-dessus du jeu (Chrome ou Edge, AoE IV en plein écran fenêtré) : pour le build, avec le chrono, et pour la partie en cours, avec ton plan par âge et tes adversaires.", "A small floating window stays above the game (Chrome or Edge, AoE IV in borderless windowed mode): for a build, with the clock, and for the live game, with your plan by age and your opponents."),
         ],
       },

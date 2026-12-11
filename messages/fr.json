@@ -2038,7 +2038,9 @@
     "tftLabel": "Chercher un champion, un trait, un objet ou un augment",
     "tftPlaceholder": "Champion, trait, objet…",
     "dow4Label": "Chercher une unité de Dawn of War IV",
-    "dow4Placeholder": "Unité…"
+    "dow4Placeholder": "Unité…",
+    "label": "Chercher dans tous les jeux",
+    "placeholder": "Un joueur, une unité, un champion… dans tous les jeux"
   },
   "Aoe4Builds": {
     "searchLabel": "Chercher un build ou un auteur",
@@ -2632,7 +2634,7 @@
     "linkBattlenet": "Relier Battle.net",
     "noCharacter": "Aucun personnage StarCraft II trouvé pour {tag}. Cherche-le par son nom ci-dessous.",
     "prosOnly": "Pros uniquement",
-    "prosHint": "Les joueurs pros du top Grand Maître, avec leur équipe.",
+    "prosHint": "Les pros les mieux classés en Grand Maître cette saison, toutes régions.",
     "versusRaces": "Par race adverse",
     "metaTitle": "Méta StarCraft II",
     "metaHint": "Qui joue quoi au sommet : les races du top Grand Maître, région par région.",
@@ -2731,7 +2733,6 @@
     "liquipediaDown": "Liquipedia ne répond pas pour le moment.",
     "seeOnLiquipedia": "Voir sur Liquipedia",
     "prosOnLadder": "Les pros sur le ladder",
-    "prosHint": "Les pros les mieux classés en Grand Maître cette saison, toutes régions.",
     "encyclopediaTitle": "Encyclopédie StarCraft II",
     "units": "Unités",
     "buildings": "Bâtiments",
@@ -4040,8 +4041,9 @@
     "topBasis": "Base : {n} des meilleurs joueurs de la spé cette saison.",
     "topAvgIlvl": "Niveau d'objet moyen : {n}.",
     "topCodes": "Talents à importer",
-    "topCodeShare": "Choisi par {pct} % des joueurs ({n})",
+    "topCodeShare": "Build le plus joué : {pct} % des joueurs",
     "topCopy": "Copier",
+    "topCopyBuild": "Copier les talents",
     "topCopied": "Copié !",
     "topEnchant": "Enchantement",
     "topGems": "Gemmes les plus utilisées",
@@ -4134,6 +4136,8 @@
     "guildRealm": "Royaume",
     "guildNotFound": "Guilde introuvable. Vérifie le nom et le royaume.",
     "guildMembers": "{n} membres",
+    "guildMaster": "Maître de guilde",
+    "guildGrade": "Grade {n}",
     "guildRoster": "Membres",
     "guildIntro": "Retrouve une guilde et ses membres, comme dans l'armurerie.",
     "pvpMetaTitle": "Méta PvP",
@@ -4206,6 +4210,14 @@
     "wowPvpBuildsLink": "Voir les builds PvP par spé",
     "allClasses": "Toutes",
     "pvpNoPlayers": "Aucun joueur de cette sélection dans le haut du classement.",
+    "pvpTier_0": "Combattant",
+    "pvpTier_1": "Challenger",
+    "pvpTier_2": "Rival",
+    "pvpTier_3": "Duelliste",
+    "pvpTier_4": "Élite",
+    "pvpTier_5": "Élite 2400+",
+    "pvpShowAll": "Voir les {n} premiers",
+    "pvpShowLess": "Voir moins",
     "pvpFallback": "Pas assez de joueurs {spec} en {ladder} : voici leurs joueurs et leur build en Solo Shuffle.",
     "pvpCompareTop": "Comparer les talents des deux meilleurs",
     "esportFollowRankings": "Classements Mythique+",
@@ -4969,5 +4981,12 @@
     "matchups": "Face à face dans la lane (victoires)",
     "games": "{n} parties",
     "note": "Les chiffres s'affinent chaque nuit avec de nouvelles parties."
+  },
+  "VideoPlayer": {
+    "title": "Lecteur vidéo",
+    "description": "Regarde la vidéo sur 1DIFF.",
+    "views": "{n} vues",
+    "onYoutube": "Ouvrir sur YouTube",
+    "related": "À voir aussi"
   }
 }

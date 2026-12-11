@@ -220,6 +220,16 @@ export function LivePanel({ ids, lang = "fr" }: { ids: number[]; lang?: LiveLang
         </div>
       )}
 
+      <div className="rounded-xl space-y-2 border border-border bg-card p-4">
+        <h2 className="font-bold">{t.overlay}</h2>
+        <ol className="list-decimal space-y-0.5 pl-5 text-sm text-muted-foreground">
+          {t.overlaySteps.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ol>
+        <LiveOverlay view={view} plan={plan} elapsed={ongoing ? Math.max(0, elapsed) : 0} t={t} />
+      </div>
+
       {game && view && (
         <section className="space-y-5">
           <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -258,8 +268,6 @@ export function LivePanel({ ids, lang = "fr" }: { ids: number[]; lang?: LiveLang
               </ul>
             </div>
           ))}
-
-          {ongoing && <LiveOverlay view={view} plan={plan} elapsed={Math.max(0, elapsed)} t={t} />}
 
           {/* Who is in front first, then the plan against them. */}
           <LivePlan view={view} lang={lang} plan={plan} />

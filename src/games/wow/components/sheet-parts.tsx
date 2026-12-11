@@ -4,6 +4,8 @@ import { Link } from "@/i18n/navigation";
 import { num, shortDate, type Lang } from "@/i18n/format";
 import type { Extras, PvpBracket } from "@/games/wow/blizzard";
 import type { CharacterLogs } from "@/games/wow/wcl";
+import { PvpTierBadge } from "@/games/wow/components/pvp-tier-badge";
+import { pvpTier } from "@/games/wow/pvp-tier";
 import type { Character } from "@/games/wow/raiderio";
 
 const CARD = "rounded-xl border border-border bg-card p-4";
@@ -50,8 +52,11 @@ export async function RatingsStrip({ mplus, season, extras }: { mplus: number | 
         return (
           <div key={k} className={tile}>
             <p className="truncate text-xs text-muted-foreground">{t(`bracket_${k}` as "bracket_2v2")}</p>
-            <p className="score text-2xl font-extrabold">{b ? b.rating : "–"}</p>
-            <p className="truncate text-xs text-muted-foreground">{b ? [b.spec, b.played > 0 && t("record", { won: b.won, played: b.played })].filter(Boolean).join(" · ") : " "}</p>
+            <p className="score flex items-center gap-1.5 text-2xl font-extrabold">
+              {b && <PvpTierBadge rating={b.rating} label={t(`pvpTier_${pvpTier(b.rating)}` as "pvpTier_0")} />}
+              {b ? b.rating : "–"}
+            </p>
+            <p className="truncate text-xs text-muted-foreground">{b ? [t(`pvpTier_${pvpTier(b.rating)}` as "pvpTier_0"), b.spec, b.played > 0 && t("record", { won: b.won, played: b.played })].filter(Boolean).join(" · ") : " "}</p>
           </div>
         );
       })}

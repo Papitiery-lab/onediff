@@ -133,7 +133,7 @@ async function Analysis({ params }: { params: Promise<{ platform: string; riotId
             {coach.map((c) => (
               <li key={c.source + c.text.slice(0, 20)} className="space-y-1">
                 <p>{c.text}</p>
-                <p className="text-xs text-muted-foreground">{c.source}</p>
+                {c.source && <p className="text-xs text-muted-foreground">{c.source}</p>}
               </li>
             ))}
           </ul>

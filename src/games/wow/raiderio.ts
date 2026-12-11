@@ -450,8 +450,10 @@ export async function getTopBuilds(season: string, cls: string, spec: string): P
         take((await Promise.all([0, 1, 2, 3, 4].map((i) => fetchTopRuns(season, "eu", d.slug, i)))).flatMap((p) => p ?? []));
       }
     }
-    const { players, stats } = await readSpecBuild(t, who.slice(0, TOP_PLAYERS + 10), cls, spec);
-    cacheLife({ stale: 3600, revalidate: 86400, expire: 172800 });
+    const { players, stats, complete } = await readSpecBuild(t, who.slice(0, TOP_PLAYERS + 10), cls, spec);
+    // Icons missing: tried again soon, not kept for a day.
+    if (complete) cacheLife({ stale: 3600, revalidate: 86400, expire: 172800 });
+    else cacheLife({ stale: 0, revalidate: 120, expire: 600 });
     return { players, stats, top: top.slice(0, 10) };
   } catch (e) {
     console.error(e);

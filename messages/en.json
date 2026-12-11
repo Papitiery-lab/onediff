@@ -2038,7 +2038,9 @@
     "tftLabel": "Search a champion, trait, item or augment",
     "tftPlaceholder": "Champion, trait, item…",
     "dow4Label": "Search a Dawn of War IV unit",
-    "dow4Placeholder": "Unit…"
+    "dow4Placeholder": "Unit…",
+    "label": "Search every game",
+    "placeholder": "A player, a unit, a champion… in every game"
   },
   "Aoe4Builds": {
     "searchLabel": "Search a build or an author",
@@ -2632,7 +2634,7 @@
     "linkBattlenet": "Link Battle.net",
     "noCharacter": "No StarCraft II character found for {tag}. Search it by name below.",
     "prosOnly": "Pros only",
-    "prosHint": "The pro players of the top Grandmaster ladder, with their team.",
+    "prosHint": "The highest-rated pros in Grandmaster this season, all regions.",
     "versusRaces": "By opposing race",
     "metaTitle": "StarCraft II meta",
     "metaHint": "Who plays what at the top: the Grandmaster races, region by region.",
@@ -2732,7 +2734,6 @@
     "liquipediaDown": "Liquipedia isn't answering right now.",
     "seeOnLiquipedia": "See on Liquipedia",
     "prosOnLadder": "Pros on the ladder",
-    "prosHint": "The highest-rated pros in Grandmaster this season, all regions.",
     "encyclopediaTitle": "StarCraft II encyclopedia",
     "units": "Units",
     "buildings": "Buildings",
@@ -4040,8 +4041,9 @@
     "topBasis": "Based on {n} of the spec's best players this season.",
     "topAvgIlvl": "Average item level: {n}.",
     "topCodes": "Talents to import",
-    "topCodeShare": "Picked by {pct}% of players ({n})",
+    "topCodeShare": "Most played build: {pct}% of players",
     "topCopy": "Copy",
+    "topCopyBuild": "Copy talents",
     "topCopied": "Copied!",
     "topEnchant": "Enchant",
     "topGems": "Most used gems",
@@ -4134,6 +4136,8 @@
     "guildRealm": "Realm",
     "guildNotFound": "Guild not found. Check the name and realm.",
     "guildMembers": "{n} members",
+    "guildMaster": "Guild master",
+    "guildGrade": "Rank {n}",
     "guildRoster": "Members",
     "guildIntro": "Find a guild and its members, like in the armory.",
     "pvpMetaTitle": "PvP meta",
@@ -4206,6 +4210,14 @@
     "wowPvpBuildsLink": "See PvP builds by spec",
     "allClasses": "All",
     "pvpNoPlayers": "No player of this selection near the top of the ladder.",
+    "pvpTier_0": "Combatant",
+    "pvpTier_1": "Challenger",
+    "pvpTier_2": "Rival",
+    "pvpTier_3": "Duelist",
+    "pvpTier_4": "Elite",
+    "pvpTier_5": "Elite 2400+",
+    "pvpShowAll": "Show the top {n}",
+    "pvpShowLess": "Show less",
     "pvpFallback": "Not enough {spec} players on {ladder}: here are their Solo Shuffle players and build.",
     "pvpCompareTop": "Compare the top two players' talents",
     "esportFollowRankings": "Mythic+ rankings",
@@ -4969,5 +4981,12 @@
     "matchups": "Lane matchups (win rate)",
     "games": "{n} games",
     "note": "Numbers get sharper every night with new games."
+  },
+  "VideoPlayer": {
+    "title": "Video player",
+    "description": "Watch the video on 1DIFF.",
+    "views": "{n} views",
+    "onYoutube": "Open on YouTube",
+    "related": "Watch next"
   }
 }

@@ -1,5 +1,7 @@
 import type { RawParticipant } from "../riot/match";
 import type { Rating } from "./rating";
+import videoTips from "@/core/tips/lol.json";
+import type { Tip } from "@/core/tips/types";
 
 // Advice from LoL coaches, shown on the analysis of a game as an opinion (never a measure, never in the score).
 // Each tip is a short paraphrase of a lesson with its source, chosen from what the game shows about the player.
@@ -37,7 +39,13 @@ export const COACH_TIPS: Record<string, CoachTip> = {
   },
 };
 
-/** 1 or 2 tips that fit the game: weak farm → breakpoints, many deaths → options and the .5 rule, otherwise mindset. */
+const FROM_VIDEOS = videoTips as Tip[];
+
+/**
+ * 1 or 2 tips that fit the game: weak farm → breakpoints, many deaths → options and the .5 rule, otherwise mindset;
+ * then one tip learned from coaching videos (src/core/tips/lol.json, written by scripts/video-tips.mjs), chosen by tag.
+ * Tips from videos are reworded and carry no source line.
+ */
 export function coachFor(p: RawParticipant, rating: Rating, minutes: number, lang: Lang): { text: string; source: string }[] {
   if (minutes < 8) return [];
   const ids: string[] = [];
@@ -46,5 +54,13 @@ export function coachFor(p: RawParticipant, rating: Rating, minutes: number, lan
   if (p.deaths >= 6 || p.deaths / minutes > 0.25) ids.push("options");
   if (p.deaths >= 5 && ids.length < 2) ids.push("halfItem");
   if (ids.length === 0) ids.push(p.win ? "halfItem" : "fearless");
-  return ids.slice(0, 2).map((id) => ({ text: COACH_TIPS[id][lang], source: COACH_TIPS[id].source }));
+  const own = ids.slice(0, 1).map((id) => ({ text: COACH_TIPS[id][lang], source: COACH_TIPS[id].source }));
+  // What the game suggests: a lost game → macro and objectives, many deaths → fights, weak farm → laning.
+  const want = new Set<string>(p.win ? ["macro"] : ["macro", "objectives", "mindset"]);
+  if (p.deaths >= 6) ["teamfight", "mindset"].forEach((t) => want.add(t));
+  if (farm !== undefined && farm < 60) ["laning", "wave-control"].forEach((t) => want.add(t));
+  const pool = FROM_VIDEOS.filter((t) => t.tags.some((x) => want.has(x)));
+  // Varies from one game to the next without randomness: the same game always shows the same tip.
+  const pick = pool.length ? pool[(p.kills * 7 + p.deaths * 3 + p.assists + Math.round(minutes)) % pool.length] : null;
+  return [...own, ...(pick ? [{ text: pick[lang], source: "" }] : [])];
 }
