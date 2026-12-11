@@ -78,6 +78,9 @@ const REGION: Record<string, string> = { alolan: "alola", galarian: "galar", his
  * and finally the base species when only a cosmetic form is written.
  */
 export function speciesLoose(name: string) {
+  // Limitless writes "Indeedee ♀" and "Eternal Flower Floette" (its Mega is the only form of Floette in Champions).
+  name = name.replace(/♀/g, " F").replace(/♂/g, "").trim();
+  if (/^eternal flower floette$/i.test(name)) return BY_ID.get("floettemega");
   const exact = speciesByName(name);
   if (exact) return exact;
   let words = name.replace(/[()]/g, " ").trim().split(/[\s-]+/).filter(Boolean);

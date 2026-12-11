@@ -22,7 +22,10 @@ export async function getTournamentMeta(): Promise<Meta | null> {
   cacheLife("hours");
   try {
     const list = (await getTournaments(60)) ?? [];
-    const recent = list.filter((t) => t.players >= 16).sort((a, b) => b.date.localeCompare(a.date)).slice(0, TOURNAMENTS);
+    // Limitless's "format" field is unreliable ("M-C" or "CUSTOM" for Reg M-D events): the regulation is in the name.
+    const sized = list.filter((t) => t.players >= 16).sort((a, b) => b.date.localeCompare(a.date));
+    const current = sized.filter((t) => /\bM-?D\b/i.test(t.name));
+    const recent = (current.length >= 5 ? current : sized).slice(0, TOURNAMENTS);
     const pages = await Promise.all(recent.map((t) => getTournament(t.id).catch(() => null)));
     return buildTournamentMeta(pages.flatMap((p) => (p?.hasTeams ? [{ tour: p, standings: p.standings }] : [])));
   } catch (e) {
