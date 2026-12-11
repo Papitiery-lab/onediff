@@ -75,6 +75,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("WoW", "WoW"),
         items: [
+          b("Les pages Méta JcJ et Builds sont bien plus légères : les textes des talents ne se chargent qu'au toucher d'un talent, la page arrive plus vite, surtout sur téléphone.", "The PvP Meta and Builds pages are much lighter: talent texts only load when you tap a talent, so the page arrives faster, especially on phones."),
           b("Les pages WoW se chargent de façon plus fiable : quand beaucoup de pages sont ouvertes en même temps, les appels à Blizzard, Raider.io et Warcraft Logs sont étalés et repris en cas de refus, au lieu de laisser des objets ou des blocs vides.", "WoW pages load more reliably: when many pages are opened at once, calls to Blizzard, Raider.io and Warcraft Logs are spread out and retried when refused, instead of leaving items or blocks empty."),
         ],
       },

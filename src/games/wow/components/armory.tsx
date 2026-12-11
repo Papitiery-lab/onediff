@@ -123,10 +123,10 @@ export async function ArmorySection({ armory, name, subtitle, ilvl }: { armory: 
 export type { Tone };
 
 /** One tree of a spec: node tones computed here (chosen talents lit), drawn by the client grid (icons, links, tap for details). */
-export function Tree({ title, nodes, selected, tone, hint, usage }: { title: string; nodes: TalentNode[]; selected: Set<number>; tone?: (n: TalentNode) => Tone; hint?: string; usage?: Usage }) {
+export function Tree({ title, nodes, selected, tone, hint, usage, descUrl }: { title: string; nodes: TalentNode[]; selected: Set<number>; tone?: (n: TalentNode) => Tone; hint?: string; usage?: Usage; descUrl?: string }) {
   if (nodes.length === 0) return null;
   const tones = Object.fromEntries(nodes.map((n) => [n.id, tone ? tone(n) : n.talentIds.some((id) => selected.has(id)) ? "on" : "off"])) as Record<number, Tone>;
-  return <TalentGrid title={title} nodes={nodes} tones={tones} hint={hint} usage={usage} />;
+  return <TalentGrid title={title} nodes={nodes} tones={tones} hint={hint} usage={usage} descUrl={descUrl} />;
 }
 
 /** A real talent tree: every node of the class and spec trees at its place, the chosen ones lit. */

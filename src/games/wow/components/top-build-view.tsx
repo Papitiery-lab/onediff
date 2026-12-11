@@ -1,7 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { splitTrees, treeUsage, type BuildStats } from "@/games/wow/topbuilds";
-import { getTalentTree } from "@/games/wow/blizzard";
+import { getTalentTree, type TalentNode } from "@/games/wow/blizzard";
 import { specIdOf } from "@/games/wow/classes";
 import { Tree } from "@/games/wow/components/armory";
 import { IconImg } from "@/games/wow/components/icon-img";
@@ -30,6 +30,9 @@ export async function TopBuildView({ stats, cls, spec }: { stats: BuildStats; cl
   // The game's own tree (positions and links) when the spec is known and Blizzard answers: same drawing as the character sheet. Otherwise the plain layout.
   const specId = cls && spec ? specIdOf(cls, spec) : null;
   const game = specId ? await getTalentTree(specId, lang === "fr" ? "fr_FR" : "en_GB", "eu") : null;
+  // The talent texts stay out of the page (they are read on the first tap, from /api/wow/talents): the trees weigh a third of it otherwise.
+  const descUrl = specId && game ? `/api/wow/talents/${specId}?lang=${l}` : undefined;
+  const light = (ns: TalentNode[]) => ns.map((n) => ({ ...n, talents: n.talents.map((x) => ({ ...x, desc: "" })) }));
   const gameClass = game ? treeUsage(game.classNodes, stats.tree.filter((n) => n.sub === 0)) : null;
   const gameSpec = game ? treeUsage(game.specNodes, stats.tree.filter((n) => n.sub === 0)) : null;
   return (
@@ -57,8 +60,8 @@ export async function TopBuildView({ stats, cls, spec }: { stats: BuildStats; cl
           <p className="text-xs text-muted-foreground">{t("topTreeHelp")}</p>
           {game && gameClass && gameSpec ? (
             <div className="grid gap-6 rounded-xl border border-border bg-card p-4 lg:grid-cols-2">
-              <Tree title={t("topTreeClass")} nodes={game.classNodes} selected={new Set()} tone={(n) => gameClass.tones[n.id] ?? "off"} usage={gameClass.usage} hint={t("topTreePick")} />
-              <Tree title={t("topTreeSpec")} nodes={game.specNodes} selected={new Set()} tone={(n) => gameSpec.tones[n.id] ?? "off"} usage={gameSpec.usage} hint={t("topTreePick")} />
+              <Tree title={t("topTreeClass")} nodes={light(game.classNodes)} descUrl={descUrl} selected={new Set()} tone={(n) => gameClass.tones[n.id] ?? "off"} usage={gameClass.usage} hint={t("topTreePick")} />
+              <Tree title={t("topTreeSpec")} nodes={light(game.specNodes)} descUrl={descUrl} selected={new Set()} tone={(n) => gameSpec.tones[n.id] ?? "off"} usage={gameSpec.usage} hint={t("topTreePick")} />
             </div>
           ) : (
             <>

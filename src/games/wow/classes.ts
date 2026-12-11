@@ -40,4 +40,6 @@ const SPEC_IDS: Record<string, number> = {
   "Warlock|Affliction": 265, "Warlock|Demonology": 266, "Warlock|Destruction": 267,
   "Warrior|Arms": 71, "Warrior|Fury": 72, "Warrior|Protection": 73,
 };
+/** Every spec id the site knows. */
+export const SPEC_ID_LIST: number[] = Object.values(SPEC_IDS);
 export const specIdOf = (cls: string, spec: string): number | null => SPEC_IDS[`${cls}|${spec}`] ?? null;
