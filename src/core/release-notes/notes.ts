@@ -32,6 +32,12 @@ export const NOTES: ReleaseNote[] = [
           b("La page Méta et la tier list s'appuient aussi sur les équipes des derniers tournois Limitless, avec le taux de victoire de chaque Pokémon.", "The Meta page and the tier list also use the teams of the latest Limitless tournaments, with each Pokémon's win rate."),
           b("Importer un combat : colle un replay ou un log Pokémon Showdown dans Mes résultats pour obtenir le même bilan et les mêmes conseils qu'après un combat sur 1DIFF, et vois les conseils qui reviennent dans tes derniers combats.", "Import a battle: paste a Pokémon Showdown replay or log in My results to get the same review and tips as after a battle on 1DIFF, and see the tips that keep coming back in your latest battles."),
           b("Le constructeur vérifie ton équipe (espèces, objets, attaques, talents, points), compare la vitesse de chaque Pokémon aux plus joués et crée un lien à envoyer à un ami.", "The builder checks your team (species, items, attacks, abilities, points), compares each Pokémon's Speed with the most played ones and creates a link to send to a friend."),
+          b("Une page Vitesses : la vitesse des Pokémon les plus joués avec 0 point, 32 points, une nature de vitesse ou un Mouchoir Choix, avec Vent Arrière et ta propre vitesse pour voir qui tu dépasses.", "A Speed page: the Speed of the most played Pokémon with 0 points, 32 points, a Speed nature or a Choice Scarf, with Tailwind and your own Speed to see who you outrun."),
+          b("Le simulateur donne la chance exacte de mettre KO en 2 coups.", "The simulator gives the exact chance of a 2-hit KO."),
+          b("Mes résultats : tape ton pseudo Limitless pour retrouver tes tournois, tes scores et tes équipes.", "My results: type your Limitless username to find your tournaments, scores and teams."),
+          b("Chaque tournoi montre ses Pokémon les plus joués et sa phase finale, et chaque équipe s'ouvre dans le constructeur.", "Each tournament shows its most played Pokémon and its top cut, and each team opens in the builder."),
+          b("La page Méta montre les ouvertures (leads) les plus jouées et leur taux de victoire, lues dans les replays publics Showdown du règlement actuel.", "The Meta page shows the most played leads and their win rate, read from public Showdown replays of the current regulation."),
+          b("Le combat d'équipe démarre plus vite : le moteur se charge pendant que tu choisis les équipes.", "The team battle starts faster: the engine loads while you pick the teams."),
         ],
       },
       {

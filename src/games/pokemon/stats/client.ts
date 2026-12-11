@@ -2,6 +2,7 @@ import { cacheLife } from "next/cache";
 import { getTournament, getTournaments } from "../limitless/client";
 import { buildMeta, pickFormat, type Meta } from "./smogon";
 import { buildTournamentMeta } from "./tournament-meta";
+import { buildLeads, searchIds, type Leads } from "./leads";
 
 const BASE = "https://www.smogon.com/stats";
 const USER_AGENT = "1DIFF/0.1 (https://onediff.app)";
@@ -69,6 +70,34 @@ async function getLadderMeta(): Promise<Meta | null> {
   } catch (e) {
     console.error(e);
     cacheLife("minutes");
+    return null;
+  }
+}
+
+const REPLAYS = "https://replay.pokemonshowdown.com";
+/** Showdown format of the current regulation (Reg M-D): to change with the regulation, like the engine formats. */
+const REPLAY_FORMAT = "gen9championsvgc2026regmd";
+const REPLAY_COUNT = 40;
+
+/** The leads of the latest public replays of the current regulation: two small requests per replay at most, cached. */
+export async function getLeads(): Promise<Leads | null> {
+  "use cache: remote";
+  cacheLife("hours");
+  try {
+    const res = await fetch(`${REPLAYS}/search.json?format=${REPLAY_FORMAT}`, { headers: { "User-Agent": USER_AGENT } });
+    if (!res.ok) return null;
+    const ids = searchIds((await res.json()) as { id?: unknown; uploadtime?: unknown }[], REPLAY_COUNT);
+    const logs = await Promise.all(
+      ids.map((id) =>
+        fetch(`${REPLAYS}/${id}.log`, { headers: { "User-Agent": USER_AGENT } })
+          .then((r) => (r.ok ? r.text() : ""))
+          .catch(() => ""),
+      ),
+    );
+    const leads = buildLeads(logs.filter(Boolean));
+    return leads.games >= 5 ? leads : null;
+  } catch (e) {
+    console.error(e);
     return null;
   }
 }
