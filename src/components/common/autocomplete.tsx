@@ -76,7 +76,8 @@ export function Autocomplete({
   const min = source === "joueurs-aoe4" || source === "joueurs-sc2" ? 3 : 2;
   const query = q.trim();
   const players = source === "joueurs-aoe4" || source === "aoe4";
-  const accounts = useQuickAccounts(players && quick);
+  const sc2 = source === "joueurs-sc2";
+  const accounts = useQuickAccounts((players || sc2) && quick, sc2 ? "sc2" : "aoe4");
   // WoW character search: the visitor's favorite characters and guilds (kept in this browser and account), all of them before typing, then those that match.
   const wowFavs = useFavs(source === "wow");
   // The header search also finds the site's pages: "simu" leads to the simulator.
@@ -98,13 +99,13 @@ export function Autocomplete({
     }
     const list = accounts.map((a) => ({
       label: a.name,
-      href: `/aoe4/joueurs/${a.profileId}`,
+      href: `/${sc2 ? "sc2" : "aoe4"}/joueurs/${a.profileId}`,
       value: String(a.profileId),
       icon: a.avatar,
       group: t(a.kind === "mine" ? "mine" : "favorite"),
     }));
     return query ? fuzzyRank(query, list, (x) => [x.label], (x) => x.label, 4) : list.slice(0, 8);
-  }, [accounts, wowFavs, source, query, t]);
+  }, [accounts, wowFavs, source, sc2, query, t]);
 
   useEffect(() => {
     if (query.length < min) return;

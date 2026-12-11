@@ -7,7 +7,7 @@ export const SC2_NAV: GameNav = {
   colorClass: "text-game-sc2-text",
   tabs: [
     { label: "home", href: "/sc2", exact: true, icon: "home" },
-    { label: "myProfile", href: "/sc2/joueurs", icon: "me" },
+    { label: "myProfile", href: "/sc2/moi", icon: "me" },
     {
       label: "meta",
       href: "/sc2/meta",

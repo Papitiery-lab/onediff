@@ -13,7 +13,7 @@ export async function Sc2PlayerSearch({ defaultValue, big = false }: { defaultVa
     >
       <Autocomplete
         source="joueurs-sc2"
-        quick={false}
+        
         defaultValue={defaultValue}
         label={t("searchLabel")}
         placeholder={t("searchLabel")}
