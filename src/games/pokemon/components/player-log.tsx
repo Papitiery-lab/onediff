@@ -13,6 +13,7 @@ import { MonSprite } from "./marks";
 import { reviewPoints, type Review } from "../arena/review";
 import { recurringTips } from "../arena/import-log";
 import { ImportBattle } from "./import-battle";
+import { LimitlessResults } from "./limitless-results";
 import { MODE_PICKS, newId, useBattles, useTeams, type Battle, type Mode } from "./my-data";
 
 const winRate = (list: Battle[]) => (list.length ? (list.filter((e) => e.win).length / list.length) * 100 : 0);
@@ -123,6 +124,8 @@ export function PlayerLog({ refTeams = [] }: { refTeams?: { name: string; specie
           </label>
         )}
       </div>
+
+      <LimitlessResults />
 
       <ImportBattle onAdd={(b) => updateBattles((cur) => [b, ...cur])} />
 

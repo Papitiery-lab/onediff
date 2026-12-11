@@ -230,3 +230,25 @@ function finish(rolls: number[], hp: number, hits: [number, number], mult: numbe
   const one = rolls.filter((r) => r * hits[1] >= cur).length / 16;
   return { rolls, min, max, minPct: (min / hp) * 100, maxPct: (max / hp) * 100, hp, hits, mult, ko: { guaranteed, possible, chance: one }, note: "none" };
 }
+
+/**
+ * Chance (0 to 1) that `n` hits of the same attack KO, each hit drawing one of the 16 damage rolls at random.
+ * Exact (the sum of every combination of rolls), for up to 4 hits. `hpPct` is the target's current HP in percent.
+ */
+export function koChance(r: Result, hpPct: number, n: number): number {
+  if (r.note !== "none" || n < 1) return 0;
+  const cur = Math.max(1, Math.round((r.hp * hpPct) / 100));
+  let sums = new Map<number, number>([[0, 1]]);
+  for (let i = 0; i < Math.min(4, n); i++) {
+    const next = new Map<number, number>();
+    for (const [total, ways] of sums) for (const roll of r.rolls) next.set(total + roll * r.hits[1], (next.get(total + roll * r.hits[1]) ?? 0) + ways);
+    sums = next;
+  }
+  let ko = 0;
+  let all = 0;
+  for (const [total, ways] of sums) {
+    all += ways;
+    if (total >= cur) ko += ways;
+  }
+  return all ? ko / all : 0;
+}

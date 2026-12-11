@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } fro
 import { LocalCombobox, type ComboOption } from "@/components/common/local-combobox";
 import { cn } from "@/lib/utils";
 import { num, pct, type Lang } from "@/i18n/format";
-import { calcDamage, maxHp, noBoosts, NO_FIELD, statOf, type Boosts, type Combatant, type Field, type Result, type Terrain, type Weather } from "../calc";
+import { calcDamage, koChance, maxHp, noBoosts, NO_FIELD, statOf, type Boosts, type Combatant, type Field, type Result, type Terrain, type Weather } from "../calc";
 import { ITEMS, MOVES, moveName, NATURES, SPECIES, speciesById, speciesName, STATS, abilityName, itemName, ABILITIES, descText, typeName, natureName } from "../dex";
 import { emptyPoints, MAX_PER_STAT, MAX_POINTS, spentPoints } from "../showdown";
 import type { Preset } from "../presets";
@@ -191,6 +191,9 @@ function Row({ id, att, def, field, bp, side }: { id: string; att: Combatant; de
             {t("critical")} : {pct(crit.minPct, lang, 1)} – {pct(crit.maxPct, lang, 1)}
           </p>
           <p className={cn("text-xs font-semibold", normal.ko.guaranteed === 1 ? "text-danger" : "text-foreground")}>{t(...koKey(normal))}</p>
+          {normal.ko.guaranteed !== 1 && normal.ko.guaranteed !== 2 && normal.ko.possible !== null && normal.ko.possible <= 2 && (
+            <p className="text-xs text-muted-foreground tabular-nums">{t("koTwo", { pct: Math.round(koChance(normal, def.hpPct, 2) * 1000) / 10 })}</p>
+          )}
         </>
       )}
     </li>

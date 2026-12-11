@@ -82,6 +82,7 @@ export const SITEMAP_PATHS = [
   "/pokemon-champions/tier-list",
   "/pokemon-champions/constructeur",
   "/pokemon-champions/simulateur",
+  "/pokemon-champions/vitesses",
   "/pokemon-champions/esport",
   "/pokemon-champions/videos",
   "/pokemon-champions/joueur",

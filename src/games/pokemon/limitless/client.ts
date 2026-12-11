@@ -70,7 +70,18 @@ export async function getTournament(id: string): Promise<TournamentPage | null> 
 }
 
 /** A pairing of a round, as the public API lists it. `winner` names the winner's id; anything else is a draw or no result yet. */
-export type Pairing = { phase: number; round: number; table: number; player1: string; player2: string; winner: string | null };
+export type Pairing = {
+  phase: number;
+  round: number;
+  table: number;
+  player1: string;
+  player2: string;
+  winner: string | null;
+  /** Top cut label the API gives ("T16-2": round of 16, match 2); "" in the Swiss rounds. */
+  match: string;
+  /** Games won by each player (best of three): [0, 0] when the API gives none. */
+  score: [number, number];
+};
 
 const idOf = (x: unknown): string => (typeof x === "string" || typeof x === "number" ? String(x) : x && typeof x === "object" ? String((x as { id?: unknown; player?: unknown }).id ?? (x as { player?: unknown }).player ?? "") : "");
 
@@ -86,9 +97,29 @@ export async function getPairings(id: string): Promise<Pairing[] | null> {
         const p1 = idOf(r.player1);
         const p2 = idOf(r.player2);
         const w = idOf(r.winner);
-        return { phase: Number(r.phase) || 1, round: Number(r.round) || 0, table: Number(r.table) || 0, player1: p1, player2: p2, winner: w && (w === p1 || w === p2) ? w : null };
+        const games = Object.values((r.games ?? {}) as Record<string, { winner?: unknown }>).map((g) => idOf(g?.winner));
+        const score: [number, number] = [games.filter((g) => g === p1).length, games.filter((g) => g === p2).length];
+        return { phase: Number(r.phase) || 1, round: Number(r.round) || 0, table: Number(r.table) || 0, player1: p1, player2: p2, winner: w && (w === p1 || w === p2) ? w : null, match: typeof r.match === "string" ? r.match : "", score };
       })
       .filter((x) => x.player1 && x.player2);
+  } catch (e) {
+    console.error(e);
+    cacheLife("minutes");
+    return null;
+  }
+}
+
+/** One line of a tournament's standings, without the sets: small enough to keep many tournaments in the cache. */
+export type LiteLine = { player: string; name: string; placing: number | null; wins: number; losses: number; ties: number; mons: string[] };
+
+/** Every player of a tournament (not only the top 32), for finding one player's results. Null when Limitless is down. */
+export async function getStandingLines(id: string): Promise<LiteLine[] | null> {
+  "use cache: remote";
+  if (!/^[a-f0-9]{24}$/.test(id)) return null;
+  try {
+    const s = await api<Standing[]>(`/tournaments/${id}/standings`);
+    cacheLife("hours");
+    return s.map((r) => ({ player: String(r.player ?? ""), name: String(r.name ?? ""), placing: r.placing ?? null, wins: r.record?.wins ?? 0, losses: r.record?.losses ?? 0, ties: r.record?.ties ?? 0, mons: (r.decklist ?? []).map((m) => m.name) }));
   } catch (e) {
     console.error(e);
     cacheLife("minutes");

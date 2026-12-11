@@ -6,7 +6,7 @@ import { num, pct, type Lang } from "@/i18n/format";
 import { abilityName, itemName, moveName, speciesByName, speciesName, toId } from "@/games/pokemon/dex";
 import { ItemIcon, MonSprite, TypeBadgeView } from "@/games/pokemon/components/marks";
 import { PokemonSources } from "@/games/pokemon/components/sources";
-import { getMeta } from "@/games/pokemon/stats/client";
+import { getLeads, getMeta } from "@/games/pokemon/stats/client";
 
 export async function generateMetadata() {
   const [t, locale] = await Promise.all([getTranslations("Pokemon"), getLocale()]);
@@ -25,7 +25,7 @@ export default function PokemonMeta() {
 }
 
 async function Body() {
-  const [t, lang, meta] = await Promise.all([getTranslations("Pokemon"), getLocale() as Promise<Lang>, getMeta()]);
+  const [t, lang, meta, leads] = await Promise.all([getTranslations("Pokemon"), getLocale() as Promise<Lang>, getMeta(), getLeads().catch(() => null)]);
   return (
     <>
       <header className="space-y-2">
@@ -41,6 +41,31 @@ async function Body() {
               ? t("metaHintTournaments", { tournaments: meta.sample?.tournaments ?? 0, battles: num(meta.battles, lang) })
               : t("metaHint", { month: meta.month, battles: num(meta.battles, lang) })}
           </p>
+          {leads && (
+            <section className="space-y-2">
+              <h2 className="text-xl font-semibold">{t("leadsTitle")}</h2>
+              <p className="text-sm text-muted-foreground">{t("leadsHint", { games: leads.games })}</p>
+              <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                {leads.leads.slice(0, 9).map((l) => (
+                  <li key={l.mons.join("|")} className="flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2">
+                    <span className="flex">
+                      {l.mons.map((n) => {
+                        const sp = speciesByName(n);
+                        return sp ? <MonSprite key={n} species={sp} size={40} /> : null;
+                      })}
+                    </span>
+                    <span className="min-w-0 flex-1 text-sm font-semibold">
+                      {l.mons.map((n) => { const sp = speciesByName(n); return sp ? speciesName(sp, lang) : n; }).join(" + ")}
+                    </span>
+                    <span className="text-right text-xs text-muted-foreground tabular-nums">
+                      <span className="block font-mono text-base font-bold text-foreground">{pct(l.share, lang, 1)}</span>
+                      {pct(Math.round((l.wins / l.count) * 1000) / 10, lang, 0)} {t("metaWin")}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <ol className="space-y-1.5">
             {meta.mons.slice(0, 60).map((m) => {
               const sp = speciesByName(m.name);

@@ -390,6 +390,10 @@ export function useArenaTeams(references: ArenaTeam[]) {
   return { all, refs, remove, ready };
 }
 
+/** An engine already loaded and waiting for the next battle (module level: it is not part of what the page draws). */
+let warmEngine: Worker | null = null;
+const spawnEngine = () => new Worker(new URL("../arena/battle.worker.ts", import.meta.url), { type: "module" });
+
 export function TeamBattle({ references, signedIn, initialOpp }: { references: ArenaTeam[]; signedIn: boolean; initialOpp?: string }) {
   const t = useTranslations("PokemonArena");
   const { all: mine, refs: refsNamed, remove: removeTeam, ready: teamsReady } = useArenaTeams(references);
@@ -422,10 +426,27 @@ export function TeamBattle({ references, signedIn, initialOpp }: { references: A
     return chosen ?? pool[Math.floor(Math.random() * pool.length)] ?? refsNamed[0];
   }
 
+  // The engine weighs about 1 MB compressed: it is fetched and read while the visitor picks the teams, so the battle
+  // starts at once. Skipped when the browser asks to save data.
+  useEffect(() => {
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (conn?.saveData) return;
+    const make = () => {
+      warmEngine ??= spawnEngine();
+    };
+    const timer = window.setTimeout(make, 1200);
+    return () => {
+      window.clearTimeout(timer);
+      warmEngine?.terminate();
+      warmEngine = null;
+    };
+  }, []);
+
   const connect = useMemo(() => {
     if (!run) return null;
     return (onMsg: (m: FromEngine) => void): Transport => {
-      const w = new Worker(new URL("../arena/battle.worker.ts", import.meta.url), { type: "module" });
+      const w = warmEngine ?? spawnEngine();
+      warmEngine = null;
       w.onmessage = (e: MessageEvent<FromEngine>) => onMsg(e.data);
       w.onerror = () => onMsg({ t: "fail", message: t("loadError") });
       w.postMessage({ t: "start", start: { mode: run.mode, p1: { name: t("you"), sets: run.p1 }, p2: { name: SITE_NAME, sets: run.p2 } } } satisfies ToEngine);

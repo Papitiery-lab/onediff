@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { votingState } from "@/core/predictions/scoring";
 import { buildPredMatches } from "./predictions";
 
-const P = (round: number, table: number, winner: string | null, phase = 2) => ({ phase, round, table, player1: `a${table}`, player2: `b${table}`, winner });
+const P = (round: number, table: number, winner: string | null, phase = 2) => ({ phase, round, table, player1: `a${table}`, player2: `b${table}`, winner, match: "", score: [0, 0] as [number, number] });
 describe("Pokémon predictions", () => {
   const names = new Map([["a1", "Ana"], ["b1", "Ben"]]);
   const now = Date.parse("2026-12-06T12:00:00Z");

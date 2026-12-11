@@ -59,3 +59,14 @@ describe("damage calculator", () => {
     expect(calcDamage(mon("machamp"), mon("snorlax"), "protect", NO_FIELD, { crit: false }).note).toBe("status");
   });
 });
+
+import { koChance as _koChance } from "./calc";
+describe("koChance", () => {
+  const r = { rolls: Array.from({ length: 16 }, (_, i) => 50 + i), min: 50, max: 65, minPct: 0, maxPct: 0, hp: 120, hits: [1, 1] as [number, number], mult: 1, ko: { guaranteed: null, possible: null, chance: 0 }, note: "none" as const };
+  it("is exact over the 16 rolls", () => {
+    expect(_koChance(r, 100, 1)).toBe(0);
+    expect(_koChance(r, 100, 2)).toBeCloseTo(66 / 256, 5);
+    expect(_koChance(r, 100, 3)).toBe(1);
+    expect(_koChance({ ...r, note: "immune" as const }, 100, 2)).toBe(0);
+  });
+});
