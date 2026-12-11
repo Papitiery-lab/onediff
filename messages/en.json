@@ -338,6 +338,33 @@
     "matchups": "Matchups",
     "loadingMatchups": "Loading matchups…"
   },
+  "Aoe4Recap": {
+    "title": "Recap of your last {count} games",
+    "hint": "Average 1DIFF rating over {games} analyzed games.",
+    "average": "Average rating",
+    "up": "+{n} over your most recent games",
+    "down": "{n} lower over your most recent games",
+    "winsLosses": "{wins} in wins · {losses} in losses",
+    "axes": "Average per axis, from the one to work on to the strongest",
+    "challenge": "Challenge for your next game: {axis}",
+    "balanced": "Your axes are well balanced, with {axis} as your strength. Keep it up!",
+    "axis": {
+      "economy": "Economy",
+      "production": "Production",
+      "army": "Army",
+      "raids": "Raids",
+      "counters": "Counters",
+      "objectives": "Objectives"
+    },
+    "tip": {
+      "economy": "Keep your Town Center producing without a pause and aim for one more villager at 15:00 than usual.",
+      "production": "As soon as your resources go over 600, add a production building or start an upgrade.",
+      "army": "Check your army every two minutes: it should grow steadily, not in bursts.",
+      "raids": "Pull your villagers to safety as soon as an attack lands, and keep a tower or two spearmen near your wood and gold lines.",
+      "counters": "Before each production, glance at the enemy army: spearmen against cavalry, light cavalry or crossbowmen against archers.",
+      "objectives": "Take a map objective (relic, sacred site or trade) before 12:00 to widen the gap."
+    }
+  },
   "Aoe4BuildTimer": {
     "title": "Follow this build in game",
     "help": "Start the clock together with the game: each step shows (and is read aloud) at the right moment.",
@@ -1416,6 +1443,10 @@
     "versus": "{mine} vs {theirs}",
     "against": "Against {civ}",
     "notEnough": "Not enough games yet",
+    "recapSoon": "Recap of your latest games",
+    "rivals": "Your rivals",
+    "rivalsHint": "Opponents you have faced more than once, with your record against them.",
+    "compareWith": "Compare",
     "strategies": "Strategies",
     "strategiesHint": "Openings detected over your last {count} games, all seasons (at least 2 games)",
     "myWinning": "Your strategies that win",

@@ -338,6 +338,33 @@
     "matchups": "Matchups",
     "loadingMatchups": "Chargement des matchups…"
   },
+  "Aoe4Recap": {
+    "title": "Bilan de tes {count} dernières parties",
+    "hint": "Moyenne de la note 1DIFF sur {games} parties analysées.",
+    "average": "Note moyenne",
+    "up": "+{n} sur les parties les plus récentes",
+    "down": "{n} de moins sur les parties les plus récentes",
+    "winsLosses": "{wins} en victoire · {losses} en défaite",
+    "axes": "Moyenne par axe, du plus à travailler au plus solide",
+    "challenge": "Défi pour ta prochaine partie : {axis}",
+    "balanced": "Tes axes sont bien équilibrés, avec {axis} comme point fort. Garde le rythme !",
+    "axis": {
+      "economy": "Économie",
+      "production": "Production",
+      "army": "Armée",
+      "raids": "Raids",
+      "counters": "Contres",
+      "objectives": "Objectifs"
+    },
+    "tip": {
+      "economy": "Garde ton centre-ville en production sans pause et vise un villageois de plus à 15:00 que d'habitude.",
+      "production": "Dès que tes ressources dépassent 600, pose un bâtiment de production de plus ou lance une amélioration.",
+      "army": "Regarde ton armée toutes les deux minutes : elle doit grossir en continu, pas par à-coups.",
+      "raids": "Mets tes villageois à l'abri dès qu'une attaque arrive, et garde une tour ou deux lances près de tes lignes de bois et d'or.",
+      "counters": "Avant chaque production, jette un œil à l'armée d'en face : des lanciers contre la cavalerie, de la cavalerie légère ou des arbalétriers contre les archers.",
+      "objectives": "Prends un objectif de la carte (relique, site sacré ou commerce) avant 12:00 pour creuser l'écart."
+    }
+  },
   "Aoe4BuildTimer": {
     "title": "Suivre ce build en jeu",
     "help": "Lance le chrono en même temps que la partie : chaque étape s'affiche (et se lit à voix haute) au bon moment.",
@@ -1416,6 +1443,10 @@
     "versus": "{mine} contre {theirs}",
     "against": "Contre {civ}",
     "notEnough": "Pas encore assez de parties",
+    "recapSoon": "Bilan de tes dernières parties",
+    "rivals": "Tes rivaux",
+    "rivalsHint": "Les adversaires que tu as croisés plusieurs fois, avec ton bilan contre eux.",
+    "compareWith": "Comparer",
     "strategies": "Stratégies",
     "strategiesHint": "Ouvertures reconnues sur tes {count} dernières parties, toutes saisons (au moins 2 parties)",
     "myWinning": "Tes stratégies qui gagnent",

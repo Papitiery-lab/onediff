@@ -62,6 +62,20 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("Age of Empires IV : en jeu", "Age of Empires IV: in game"),
+        items: [
+          b("Les pages de build ont un minuteur : lance le chrono avec la partie, chaque étape s'affiche (et se lit à voix haute) au bon moment, avec vitesse de jeu 1×, 1,5× ou 2×.", "Build pages have a timer: start the clock with the game and each step shows (and is read aloud) at the right moment, at 1×, 1.5× or 2× game speed."),
+          b("Une petite fenêtre flottante reste au-dessus du jeu (Chrome ou Edge, AoE IV en plein écran fenêtré) : pour le build, avec le chrono, et pour la partie en cours, avec ton plan par âge et tes adversaires.", "A small floating window stays above the game (Chrome or Edge, AoE IV in borderless windowed mode): for a build, with the clock, and for the live game, with your plan by age and your opponents."),
+        ],
+      },
+      {
+        title: b("Age of Empires IV : statistiques", "Age of Empires IV: statistics"),
+        items: [
+          b("Nouveau bilan de tes dernières parties : ta note 1DIFF moyenne, sa tendance, tes axes du plus à travailler au plus solide, et un défi pour ta prochaine partie.", "New recap of your latest games: your average 1DIFF rating, its trend, your axes from the one to work on to the strongest, and a challenge for your next game."),
+          b("Tes rivaux : les adversaires croisés plusieurs fois, avec ton bilan contre eux et un lien pour te comparer.", "Your rivals: opponents you have faced more than once, with your record against them and a link to compare yourselves."),
+        ],
+      },
+      {
         title: b("Age of Empires IV : Regarder", "Age of Empires IV: Watch"),
         items: [
           b("Plus de parties de créateurs ouvrent directement la vidéo au bon moment (chaînes YouTube de Jeando, MarineLorD, DeMu, Beastyqt, Elyona et Corvinus ajoutées), et les liens s'ouvrent dans un nouvel onglet.", "More creator games open the video at the right moment (YouTube channels of Jeando, MarineLorD, DeMu, Beastyqt, Elyona and Corvinus added), and links open in a new tab."),
