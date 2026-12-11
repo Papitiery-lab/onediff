@@ -13,6 +13,8 @@ import { buildStyle, styleLabel, styleOf } from "@/games/aoe4/aoe4guides/styles"
 import { CivFlag } from "@/games/aoe4/components/civ-flag";
 import { formatSeconds } from "@/games/aoe4/aoe4guides/rich-text";
 import type { BuildSection, BuildStepDetail } from "@/games/aoe4/aoe4guides/types";
+import { timerSteps } from "@/games/aoe4/aoe4guides/build-timer";
+import { BuildTimer } from "@/games/aoe4/components/build-timer";
 import { RichText, SourceCredit } from "@/games/aoe4/components/rich-text";
 import { Card, CardContent } from "@/components/ui/card";
 import { YouTubeEmbed } from "@/games/aoe4/components/youtube-embed";
@@ -177,6 +179,8 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
           ))}
         </dl>
       )}
+
+      <BuildTimer steps={timerSteps(b)} />
 
       <p className="max-w-2xl text-sm text-muted-foreground">
         {tr("theStepsAreWrittenBy")}</p>

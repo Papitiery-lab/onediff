@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useState } from "react";
 import { createPortal } from "react-dom";
 import { PictureInPicture2 } from "lucide-react";
+import { usePip } from "@/games/aoe4/components/use-pip";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import type { PlanView } from "@/games/aoe4/tools/plan-view";
@@ -11,31 +12,7 @@ import { meIndex } from "./live-plan";
 import { ageAt, type LiveView } from "./live";
 import type { LiveTexts } from "./texts";
 
-type PipWindow = Window & typeof globalThis;
-type PipApi = { requestWindow: (o?: { width?: number; height?: number }) => Promise<PipWindow> };
-
-const pipApi = (): PipApi | undefined => (window as unknown as { documentPictureInPicture?: PipApi }).documentPictureInPicture;
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-
-/** Copies the page's styles (and its theme classes) into the small window, which starts empty. */
-function copyStyles(from: Document, to: Document) {
-  to.documentElement.className = from.documentElement.className;
-  for (const a of Array.from(from.documentElement.attributes)) if (a.name.startsWith("data-") || a.name === "style") to.documentElement.setAttribute(a.name, a.value);
-  for (const sheet of Array.from(from.styleSheets)) {
-    try {
-      const style = to.createElement("style");
-      style.textContent = Array.from(sheet.cssRules).map((r) => r.cssText).join("\n");
-      to.head.appendChild(style);
-    } catch {
-      if (sheet.href) {
-        const link = to.createElement("link");
-        link.rel = "stylesheet";
-        link.href = sheet.href;
-        to.head.appendChild(link);
-      }
-    }
-  }
-}
 
 function OverlayView({ view, plan, elapsed, t, onClose }: { view: LiveView | null; plan: PlanView | null; elapsed: number; t: LiveTexts; onClose: () => void }) {
   const [pinned, setPinned] = useState<number | null>(null);
@@ -125,40 +102,7 @@ function OverlayView({ view, plan, elapsed, t, onClose }: { view: LiveView | nul
  * game: the clock comes from the game's start time in aoe4world.
  */
 export function LiveOverlay({ view, plan, elapsed, t }: { view: LiveView | null; plan: PlanView | null; elapsed: number; t: LiveTexts }) {
-  const [win, setWin] = useState<PipWindow | null>(null);
-  const [unsupported, setUnsupported] = useState(false);
-  const closing = useRef(false);
-
-  const open = async () => {
-    const api = pipApi();
-    if (!api) {
-      setUnsupported(true);
-      return;
-    }
-    try {
-      const w = await api.requestWindow({ width: 360, height: 560 });
-      copyStyles(document, w.document);
-      w.document.body.style.margin = "0";
-      w.addEventListener("pagehide", () => {
-        if (!closing.current) setWin(null);
-      });
-      setWin(w);
-    } catch {
-      setUnsupported(true);
-    }
-  };
-  const close = () => {
-    closing.current = true;
-    win?.close();
-    setWin(null);
-    closing.current = false;
-  };
-  useEffect(() => () => win?.close(), [win]);
-
-  const portal = useMemo(() => (win ? createPortal(<OverlayView view={view} plan={plan} elapsed={elapsed} t={t} onClose={close} />, win.document.body) : null),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [win, view, plan, elapsed, t]);
-
+  const { win, open, close, unsupported } = usePip();
   return (
     <div className="space-y-1">
       <button
@@ -170,7 +114,7 @@ export function LiveOverlay({ view, plan, elapsed, t }: { view: LiveView | null;
         {win ? t.closeOverlay : t.openOverlay}
       </button>
       <p className="max-w-md text-xs text-muted-foreground">{unsupported ? t.overlayUnsupported : t.overlayHelp}</p>
-      {portal}
+      {win && createPortal(<OverlayView view={view} plan={plan} elapsed={elapsed} t={t} onClose={close} />, win.document.body)}
     </div>
   );
 }
