@@ -140,6 +140,13 @@ async function Profile({ params, searchParams }: { params: Promise<{ platform: s
             </button>
           </form>
         )}
+        <Link
+          href={`/lol/joueurs/${platform}/${riotIdSlug(account.gameName, account.tagLine)}/en-direct`}
+          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-sm hover:border-danger"
+        >
+          <span className="size-2 rounded-full bg-danger" aria-hidden />
+          {t("live")}
+        </Link>
         {cumul && (
           <Link href="/lol/comptes" className="text-sm text-brand-text hover:underline">
             {t("cumul")} →

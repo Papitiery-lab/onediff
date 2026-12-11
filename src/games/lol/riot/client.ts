@@ -133,3 +133,21 @@ export function trimMatch(m: RawMatch): RawMatch {
     },
   };
 }
+
+export type LiveParticipant = { puuid: string; teamId: number; championId: number; riotId?: string; spell1Id: number; spell2Id: number };
+export type LiveGame = {
+  gameId: number;
+  gameStartTime: number;
+  gameLength: number;
+  gameQueueConfigId: number;
+  gameMode: string;
+  participants: LiveParticipant[];
+  bannedChampions?: { championId: number; teamId: number; pickTurn: number }[];
+};
+
+/** The game a player is playing right now (spectator-v5), or null when they are not in a game. A few seconds of cache: it changes fast. */
+export async function getLiveGame(platform: Platform, puuid: string): Promise<LiveGame | null> {
+  "use cache";
+  cacheLife("seconds");
+  return riot<LiveGame>(platform, `/lol/spectator/v5/active-games/by-summoner/${puuid}`);
+}
