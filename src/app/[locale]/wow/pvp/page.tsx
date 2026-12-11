@@ -76,8 +76,8 @@ async function Shell({ searchParams }: { searchParams: Promise<Record<string, st
   );
 }
 
-/** The ladder shows its first 20 players, the 50 on request: 50 rows of icons and links were a quarter of the page's weight. */
-const SHOWN = 20;
+/** The ladder shows its first 10 players, the 50 on request: 50 rows of icons and links were a quarter of the page's weight. */
+const SHOWN = 10;
 
 async function Results({ bracket, cls, spec, all }: { bracket: PvpBracketId; cls: string | null; spec: string | null; all: boolean }) {
   const [t, lang, usage] = await Promise.all([getTranslations("Wow"), getLocale() as Promise<Lang>, getPvpSpecUsage(bracket)]);

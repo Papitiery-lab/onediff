@@ -371,17 +371,21 @@ const toNodes = (v: RawNode[] | undefined): TalentNode[] =>
   });
 
 /** The talent tree of one specialization (class tree and spec tree with node positions), from the game data. Cached for days. */
-export async function getTalentTree(specId: number, locale = "fr_FR", region = "eu"): Promise<TalentTree | null> {
+/** `_v`: cache version, bumped when the shape of the result changes (2: hero nodes out of the spec tree). */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export async function getTalentTree(specId: number, locale = "fr_FR", region = "eu", _v = 2): Promise<TalentTree | null> {
   "use cache: remote";
   try {
     const index = await staticGet<{ spec_talent_trees?: { key?: { href?: string } }[] }>("talent-tree/index", locale, region);
     const href = index?.spec_talent_trees?.map((x) => x.key?.href ?? "").find((h) => new RegExp(`/playable-specialization/${specId}(?:\\?|$)`).test(h));
     const m = href?.match(/talent-tree\/(\d+)\/playable-specialization\/(\d+)/);
     if (!m) throw new Error(`Blizzard talent tree: spec ${specId} not found`);
-    const tree = await staticGet<{ class_talent_nodes?: RawNode[]; spec_talent_nodes?: RawNode[] }>(`talent-tree/${m[1]}/playable-specialization/${m[2]}`, locale, region);
+    const tree = await staticGet<{ class_talent_nodes?: RawNode[]; spec_talent_nodes?: RawNode[]; hero_talent_trees?: { hero_talent_nodes?: { id?: number }[] }[] }>(`talent-tree/${m[1]}/playable-specialization/${m[2]}`, locale, region);
     if (!tree) throw new Error("Blizzard talent tree unreadable");
     const classNodes = toNodes(tree.class_talent_nodes);
-    const specNodes = toNodes(tree.spec_talent_nodes);
+    // Blizzard lists the hero trees' nodes inside the spec nodes too (28 extra nodes on a Shaman, in two odd clusters): they are drawn elsewhere, so out here.
+    const hero = new Set((tree.hero_talent_trees ?? []).flatMap((h) => (h.hero_talent_nodes ?? []).map((n) => n.id)));
+    const specNodes = toNodes((tree.spec_talent_nodes ?? []).filter((n) => !hero.has(n.id)));
     // One icon per node: the spell media of its first talent (cached with the tree for days; a missing icon leaves the node without one).
     const spells = [...new Set([...classNodes, ...specNodes].flatMap((n) => n.talents.flatMap((x) => (x.spellId ? [x.spellId] : []))))];
     const icons = new Map<number, string>();
@@ -558,7 +562,24 @@ async function loadExtras(region: string, path: string, namespace: string, local
   };
 }
 
-export type GuildMember = { name: string; level: number; rank: number; realmSlug: string };
+export type GuildMember = { name: string; level: number; rank: number; realmSlug: string; cls: string | null; raceId: number | null };
+/** Blizzard class ids, as English names (the ones the class icons are keyed by). */
+const CLASS_BY_ID: Record<number, string> = { 1: "Warrior", 2: "Paladin", 3: "Hunter", 4: "Rogue", 5: "Priest", 6: "Death Knight", 7: "Shaman", 8: "Mage", 9: "Warlock", 10: "Monk", 11: "Druid", 12: "Demon Hunter", 13: "Evoker" };
+
+/** Race names by id in a language (static game data, cached for days). Empty when Blizzard does not answer. */
+export async function getRaceNames(locale = "fr_FR"): Promise<Record<number, string>> {
+  "use cache";
+  try {
+    const idx = await staticGet<{ races?: Ref[] }>("playable-race/index", locale);
+    const out: Record<number, string> = {};
+    for (const r of idx?.races ?? []) if (r.id && r.name) out[r.id] = r.name;
+    cacheLife(Object.keys(out).length > 20 ? "days" : "seconds");
+    return out;
+  } catch {
+    cacheLife("seconds");
+    return {};
+  }
+}
 export type Guild = { name: string; realm: string; faction: string; members: number; achievementPoints: number | null; roster: GuildMember[] };
 
 /** A guild and its roster (retail, public). Null when unknown or unreachable. */
@@ -573,7 +594,7 @@ export async function getGuild(region: string, realm: string, name: string, loca
     type Named = { name?: string };
     const [g, r] = await Promise.all([
       wfetch(`${base}?${q}`, { headers: { Authorization: `Bearer ${t}` } }).then((x) => (x.ok ? (x.json() as Promise<{ name?: string; realm?: Named; faction?: Named; member_count?: number; achievement_points?: number }>) : null)),
-      wfetch(`${base}/roster?${q}`, { headers: { Authorization: `Bearer ${t}` } }).then((x) => (x.ok ? (x.json() as Promise<{ members?: { character?: { name?: string; level?: number; realm?: { slug?: string } }; rank?: number }[] }>) : null)),
+      wfetch(`${base}/roster?${q}`, { headers: { Authorization: `Bearer ${t}` } }).then((x) => (x.ok ? (x.json() as Promise<{ members?: { character?: { name?: string; level?: number; realm?: { slug?: string }; playable_class?: { id?: number }; playable_race?: { id?: number } }; rank?: number }[] }>) : null)),
     ]);
     if (!g?.name) {
       cacheLife("minutes");
@@ -586,7 +607,7 @@ export async function getGuild(region: string, realm: string, name: string, loca
       faction: g.faction?.name ?? "",
       members: g.member_count ?? r?.members?.length ?? 0,
       achievementPoints: g.achievement_points ?? null,
-      roster: (r?.members ?? []).flatMap((m) => (m.character?.name ? [{ name: m.character.name, level: m.character.level ?? 0, rank: m.rank ?? 99, realmSlug: m.character.realm?.slug ?? realm }] : [])).sort((a, b) => a.rank - b.rank || b.level - a.level),
+      roster: (r?.members ?? []).flatMap((m) => (m.character?.name ? [{ name: m.character.name, level: m.character.level ?? 0, rank: m.rank ?? 99, realmSlug: m.character.realm?.slug ?? realm, cls: CLASS_BY_ID[m.character.playable_class?.id ?? 0] ?? null, raceId: m.character.playable_race?.id ?? null }] : [])).sort((a, b) => a.rank - b.rank || b.level - a.level),
     };
   } catch (e) {
     console.error(e);

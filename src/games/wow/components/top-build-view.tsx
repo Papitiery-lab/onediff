@@ -44,14 +44,11 @@ export async function TopBuildView({ stats, cls, spec }: { stats: BuildStats; cl
       {stats.codes.length > 0 && (
         <section className="space-y-2">
           <h2 className="text-lg font-semibold">{t("topCodes")}</h2>
-          <ul className="space-y-2">
-            {stats.codes.map((c) => (
-              <li key={c.code} className={`${card} space-y-2 p-3`}>
-                <p className="text-sm font-semibold">{t("topCodeShare", { pct: Math.round(c.share * 100), n: c.count })}</p>
-                <CopyField value={c.code} copy={t("topCopy")} copied={t("topCopied")} label={t("topCodes")} />
-              </li>
-            ))}
-          </ul>
+          {/* Only the most played build, as a button: the long string and the second line (one player each) told nothing. */}
+          <div className={`${card} flex flex-wrap items-center justify-between gap-3 p-3`}>
+            <p className="text-sm font-semibold">{t("topCodeShare", { pct: Math.round(stats.codes[0].share * 100) })}</p>
+            <CopyField compact value={stats.codes[0].code} copy={t("topCopyBuild")} copied={t("topCopied")} label={t("topCodes")} />
+          </div>
         </section>
       )}
       {stats.tree.length > 0 && (
