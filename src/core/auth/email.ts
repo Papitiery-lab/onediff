@@ -35,8 +35,12 @@ export async function sendMail(to: string, kind: MailKind, link: string, lang: L
     }),
     cache: "no-store",
   });
-  // Never log the link or the key: only the status.
-  if (!res.ok) throw new Error(`resend ${res.status}`);
+  // Never log the link or the key: only the status and the reason Resend gives (e.g. "domain is not verified").
+  if (!res.ok) {
+    const reason = await res.json().then((j: { name?: string; message?: string }) => `${j.name ?? ""} ${j.message ?? ""}`.trim(), () => "");
+    console.error(`Resend refused a ${kind} e-mail: ${res.status} ${reason}`);
+    throw new Error(`resend ${res.status}`);
+  }
 }
 
 /** Kept for the existing sign-in link flow. */
