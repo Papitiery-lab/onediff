@@ -76,7 +76,8 @@ export function Autocomplete({
   const min = source === "joueurs-aoe4" || source === "joueurs-sc2" ? 3 : 2;
   const query = q.trim();
   const players = source === "joueurs-aoe4" || source === "aoe4";
-  const accounts = useQuickAccounts(players && quick);
+  const sc2 = source === "joueurs-sc2";
+  const accounts = useQuickAccounts((players || sc2) && quick, sc2 ? "sc2" : "aoe4");
   // LoL search: the player's own and favorite Riot IDs, all before typing; on the home search only those that match.
   const riotGame = source === "tft" || source === "joueurs-tft" ? "tft" : "lol";
   const riotOnly = source === "lol" || source === "joueurs-lol" || riotGame === "tft";
@@ -107,13 +108,13 @@ export function Autocomplete({
     }
     const list = accounts.map((a) => ({
       label: a.name,
-      href: `/aoe4/joueurs/${a.profileId}`,
+      href: `/${sc2 ? "sc2" : "aoe4"}/joueurs/${a.profileId}`,
       value: String(a.profileId),
       icon: a.avatar,
       group: t(a.kind === "mine" ? "mine" : "favorite"),
     }));
     return query ? fuzzyRank(query, list, (x) => [x.label], (x) => x.label, 4) : list.slice(0, 8);
-  }, [accounts, riot, riotOnly, riotGame, wowFavs, source, query, t]);
+  }, [accounts, riot, riotOnly, riotGame, wowFavs, source, sc2, query, t]);
 
   useEffect(() => {
     if (query.length < min) return;

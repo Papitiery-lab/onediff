@@ -15,16 +15,16 @@ export async function generateMetadata() {
   return seoMetadata({ path: "/sc2/classements", locale, title: `${t("ladderTitle")} · StarCraft II`, description: t("raceShareHint") });
 }
 
-type Filters = { region: Region; race: Race | null };
+type Filters = { region: Region; race: Race | null; pros: boolean };
 
 async function Table({ filters }: { filters: Filters }) {
   const [t, lang] = await Promise.all([getTranslations("Sc2"), getLocale() as Promise<Lang>]);
   const ladder = await getLadder(filters.region);
   if (!ladder) return <EmptyState>{t("unavailable")}</EmptyState>;
-  const rows = filters.race ? ladder.rows.filter((r) => r.race === filters.race) : ladder.rows;
+  const rows = ladder.rows.filter((r) => (!filters.race || r.race === filters.race) && (!filters.pros || r.pro));
   return (
     <section className="space-y-3">
-      <p className="text-sm text-muted-foreground">{t("ladderIntro", { season: ladder.season })}</p>
+      <p className="text-sm text-muted-foreground">{filters.pros ? t("prosHint") : t("ladderIntro", { season: ladder.season })}</p>
       {rows.length === 0 ? (
         <EmptyState>{t("noLadderRows")}</EmptyState>
       ) : (
@@ -82,8 +82,9 @@ async function Body({ searchParams }: { searchParams: PageProps<"/[locale]/sc2/c
   const filters: Filters = {
     region: isRegion(sp.region) ? sp.region : "EU",
     race: isRace(sp.race) && sp.race !== "random" ? sp.race : null,
+    pros: sp.pros === "1",
   };
-  const base = { region: filters.region === "EU" ? undefined : filters.region, race: filters.race ?? undefined };
+  const base = { region: filters.region === "EU" ? undefined : filters.region, race: filters.race ?? undefined, pros: filters.pros ? "1" : undefined };
   return (
     <div className="space-y-6">
       <h1 className="text-4xl font-semibold tracking-tight">{t("ladderTitle")}</h1>
@@ -92,6 +93,14 @@ async function Body({ searchParams }: { searchParams: PageProps<"/[locale]/sc2/c
           label={t("region")}
           current={filters.region}
           items={REGIONS.map((r) => ({ value: r, label: t(`regions.${r}`), href: withParams("/sc2/classements", base, { region: r === "EU" ? undefined : r }) }))}
+        />
+        <FilterLinks
+          label={t("playerType")}
+          current={filters.pros ? "pros" : "all"}
+          items={[
+            { value: "all", label: t("all"), href: withParams("/sc2/classements", base, { pros: undefined }) },
+            { value: "pros", label: t("prosOnly"), href: withParams("/sc2/classements", base, { pros: "1" }) },
+          ]}
         />
         <FilterLinks
           label={t("race")}
@@ -107,7 +116,7 @@ async function Body({ searchParams }: { searchParams: PageProps<"/[locale]/sc2/c
           ]}
         />
       </div>
-      <Suspense key={`${filters.region}-${filters.race}`} fallback={<div className="h-96 animate-pulse rounded-xl bg-muted/60" />}>
+      <Suspense key={`${filters.region}-${filters.race}-${filters.pros}`} fallback={<div className="h-96 animate-pulse rounded-xl bg-muted/60" />}>
         <Table filters={filters} />
       </Suspense>
       <Sc2Sources pulse />
