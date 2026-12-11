@@ -1,0 +1,23 @@
+{
+  "context": "League of Legends (solo queue climbing, laning, macro, mindset)",
+  "channels": [],
+  "include": "(guide|how to|tips?|mistakes?|climb|learn|wish|master|fundamentals|macro|laning|wave|jungle|support|adc|mid|top|why you|stop|never|always|secret|improve|coach|elo)",
+  "exclude": "(tier list|patch|reaction|highlights?|montage|worlds|lec|lck|lcs|msi|vs\\b|stream|shorts?|giveaway|#shorts)",
+  "tags": [
+    "mindset",
+    "laning",
+    "wave-control",
+    "items",
+    "macro",
+    "teamfight",
+    "vision",
+    "jungle",
+    "support",
+    "mechanics",
+    "champion-pool",
+    "objectives",
+    "tilt",
+    "review"
+  ],
+  "_note": "Add { id: 'UC...', name } for each channel (the id comes from the channel page; list in src/games/lol/youtube/channels.ts). Or pass --ids."
+}
