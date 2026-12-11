@@ -1,0 +1,32 @@
+# Runs on the VPS in /opt/1diff. `docker compose pull && docker compose up -d` updates the site.
+services:
+  app:
+    image: ghcr.io/papitiery-lab/onediff:latest
+    restart: unless-stopped
+    env_file: .env # secrets live ONLY on the server (see .env.example), never in git
+    environment:
+      - TZ=Europe/Paris
+    volumes:
+      - next-cache:/app/.next/cache
+    mem_limit: 2500m
+    ports:
+      - "127.0.0.1:3000:3000" # only the server itself (the daily cron job) can reach the app directly
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [app]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+volumes:
+  next-cache:
+  caddy-data:
+  caddy-config:
