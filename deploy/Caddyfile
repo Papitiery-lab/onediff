@@ -1,0 +1,13 @@
+# Caddy gets and renews the HTTPS certificate by itself (Let's Encrypt).
+{
+	email contact@onediff.app
+}
+
+onediff.app {
+	encode zstd gzip
+	reverse_proxy app:3000
+}
+
+www.onediff.app {
+	redir https://onediff.app{uri} permanent
+}

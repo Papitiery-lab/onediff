@@ -21,6 +21,8 @@ const CSP = [
 const nextConfig: NextConfig = {
   // No "X-Powered-By: Next.js" on every answer.
   poweredByHeader: false,
+  // Self-hosting (Docker on a VPS): `next build` writes a self-contained server to .next/standalone (also fine on Vercel).
+  output: "standalone",
   /* config options here */
   cacheComponents: true,
   // Vercel bills every write to the shared cache ("Runtime Cache Writes": $25 in 4 days on 08/12), and the built-in
