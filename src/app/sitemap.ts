@@ -17,7 +17,6 @@ export const SITEMAP_PATHS = [
   "/aoe4/builds",
   "/aoe4/patchs",
   "/aoe4/encyclopedie",
-  "/aoe4/encyclopedie/civilisations",
   "/aoe4/outils",
   "/aoe4/outils/arbre",
   "/aoe4/outils/cartes",
@@ -30,7 +29,6 @@ export const SITEMAP_PATHS = [
   "/pronostics",
   "/aoe4/videos",
   "/aoe4/regarder",
-  "/esport",
   "/notes-de-version",
   "/lol",
   "/lol/champions",
@@ -92,7 +90,11 @@ export const SITEMAP_PATHS = [
   "/hots/cartes",
   "/hots/esport",
   "/hots/videos",
-  "/chaines-youtube",
+  "/dow4",
+  "/dow4/encyclopedie",
+  "/dow4/tier-lists",
+  "/dow4/guides",
+  "/dow4/videos",
 ];
 
 /**

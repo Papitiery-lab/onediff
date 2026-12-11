@@ -37,7 +37,7 @@ export default async function Page({ searchParams }: PageProps<"/[locale]/tft/eq
   const t = await getTranslations("Tft");
   return (
     <section className="space-y-5">
-      <Suspense fallback={<h1 className="text-4xl font-semibold tracking-tight">{t("teamBuilder")}</h1>}>
+      <Suspense fallback={<p className="text-4xl font-semibold tracking-tight">{t("teamBuilder")}</p>}>
         <Content searchParams={searchParams as Promise<{ e?: string }>} />
       </Suspense>
     </section>

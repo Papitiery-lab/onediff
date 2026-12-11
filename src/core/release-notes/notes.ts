@@ -20,12 +20,33 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-11",
-    title: b("Tes personnages WoW sur ton profil", "Your WoW characters on your profile"),
+    title: b("Dawn of War IV arrive en bêta", "Dawn of War IV arrives in beta"),
     summary: b(
-      "Dans « Mes niveaux », chaque jeu a maintenant son bloc. Pour WoW, tu retrouves tous tes personnages Battle.net avec classe, spé, niveau, cote Mythique+ et cote PvP.",
-      "In “My levels”, each game now has its own block. For WoW, you see all your Battle.net characters with class, spec, level, Mythic+ score and PvP rating.",
+      "Choisis ta faction et progresse : les unités des Space Marines, des Orks, des Necrons et de l'Adeptus Mechanicus, les tier lists, les builds et les vidéos des créateurs.",
+      "Pick your faction and improve: the units of the Space Marines, Orks, Necrons and Adeptus Mechanicus, tier lists, builds and creators' videos.",
     ),
     groups: [
+      {
+        title: b("Dawn of War IV", "Dawn of War IV"),
+        items: [
+          b("Une encyclopédie par faction : rôle, bâtiment, forces et faiblesses de chaque unité, avec la source de chaque avis.", "An encyclopedia per faction: role, building, strengths and weaknesses of each unit, with the source of each opinion."),
+          b("Les tier lists des créateurs et des builds pas à pas pour chaque faction.", "Creator tier lists and step-by-step builds for each faction."),
+          b("Une page Vidéos en français et en anglais, et la recherche du site qui connaît les unités.", "A Videos page in French and English, and a site search that knows the units."),
+        ],
+      },
+      {
+        title: b("WoW", "WoW"),
+        items: [
+          b("Les pages WoW se chargent de façon plus fiable : quand beaucoup de pages sont ouvertes en même temps, les appels à Blizzard, Raider.io et Warcraft Logs sont étalés et repris en cas de refus, au lieu de laisser des objets ou des blocs vides.", "WoW pages load more reliably: when many pages are opened at once, calls to Blizzard, Raider.io and Warcraft Logs are spread out and retried when refused, instead of leaving items or blocks empty."),
+        ],
+      },
+      {
+        title: b("Age of Empires IV : MVP et titres", "Age of Empires IV: MVP and titles"),
+        items: [
+          b("Le MVP lisse les villageois tués : 4 points pour chacun des 10 premiers, puis 2 points. Un seul gros raid ne suffit plus à décider seul.", "The MVP smooths villagers killed: 4 points for each of the first 10, then 2. One huge raid can no longer decide it alone."),
+          b("Nouveau titre « L'agresseur » : pour la meilleure pression avant 14:00 (raids, bâtiments détruits, unités tuées, villageois empêchés de sortir). Il met en avant l'agression féodale sans toucher au MVP.", "New title “The Aggressor”: for the most pressure before 14:00 (raids, buildings destroyed, units killed, villagers kept from coming out). It shines a light on Feudal aggression without changing the MVP."),
+        ],
+      },
       {
         title: b("Site", "Site"),
         items: [

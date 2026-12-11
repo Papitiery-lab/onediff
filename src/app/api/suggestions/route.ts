@@ -11,6 +11,7 @@ import { searchKnown } from "@/games/lol/players/store";
 import { parseRiotId as parseLolId, PLATFORMS as LOL_PLATFORMS, riotIdSlug } from "@/games/lol/riot/regions";
 import { foldText, fuzzyRank } from "@/lib/fuzzy";
 import { HEROES, fold, heroPortrait } from "@/games/hots/model";
+import { FACTIONS, UNITS } from "@/games/dow4/data";
 import { getTft } from "@/games/tft/data/ddragon";
 import { searchPlayers as searchSc2Players } from "@/games/sc2/pulse/client";
 import { searchCharacters } from "@/games/wow/raiderio";
@@ -21,7 +22,7 @@ import { ITEMS, itemName, MOVES, moveName, SPECIES, speciesName, typeName } from
 /** `value` is what a form receives when the pick fills the field (a profile id for players). */
 export type Suggestion = { label: string; href: string; detail?: string; icon?: string; group?: string; value?: string; game?: string };
 
-export const SOURCES = ["aoe4", "encyclopedie", "unites", "batiments", "technologies", "joueurs-aoe4", "champions", "objets", "joueurs-sc2", "joueurs-lol", "lol", "joueurs-tft", "pokemon", "tft", "hots", "wow", "tout"] as const;
+export const SOURCES = ["aoe4", "encyclopedie", "unites", "batiments", "technologies", "joueurs-aoe4", "champions", "objets", "joueurs-sc2", "joueurs-lol", "lol", "joueurs-tft", "pokemon", "tft", "hots", "dow4", "wow", "tout"] as const;
 export type Source = (typeof SOURCES)[number];
 const isSource = (s: string | null): s is Source => SOURCES.includes(s as Source);
 
@@ -158,6 +159,10 @@ async function suggest(source: Source, q: string, lang: Lang): Promise<Suggestio
       const moves = fuzzyRank(q, Object.entries(MOVES), ([, m]) => [m.name, m.fr], ([, m]) => m.name, 3).map(([id, m]) => ({ label: moveName(id, lang), href: `/pokemon-champions/attaques?q=${encodeURIComponent(m.name)}`, detail: typeName(m.type, lang), group: "Attaque", value: id }));
       const items = fuzzyRank(q, Object.entries(ITEMS), ([, i]) => [i.name, i.fr], ([, i]) => i.name, 3).map(([id, i]) => ({ label: itemName(id, lang), href: `/pokemon-champions/objets?q=${encodeURIComponent(i.name)}`, group: "Objet", value: id }));
       return [...mons, ...moves, ...items];
+    }
+    case "dow4": {
+      const all = FACTIONS.flatMap((f) => UNITS[f.id].map((u) => ({ ...u, faction: f })));
+      return fuzzyRank(q, all, (u) => [u.name, foldText(u.name)], (u) => u.name).map((u) => ({ label: u.name, href: `/dow4/encyclopedie?faction=${u.faction.id}&unit=${encodeURIComponent(u.name)}`, detail: u.faction.name, group: "Dawn of War IV" }));
     }
     case "hots":
       return fuzzyRank(q, HEROES, (h) => [h.name, fold(h.name)], (h) => h.name).map((h) => ({ label: h.name, href: `/hots/heros/${h.slug}`, icon: heroPortrait(h.slug), group: "Héros" }));

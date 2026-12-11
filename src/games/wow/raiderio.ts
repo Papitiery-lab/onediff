@@ -1,3 +1,4 @@
+import { wfetch } from "@/games/wow/http";
 import { cacheLife } from "next/cache";
 import { toTopBuild, type BuildStats, type TopBuild } from "./topbuilds";
 import { readSpecBuild } from "./pvp-builds";
@@ -105,7 +106,7 @@ export async function getCharacter(region: string, realm: string, name: string, 
   const slugs = season?.all.map((x) => x.slug).join(":") ?? "";
   const currentSlug = season?.slug ?? null;
   try {
-    const call = (seasons: string) => fetch(`${RAIDERIO}/api/v1/characters/profile?${new URLSearchParams({ ...base, fields: fields(seasons) })}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
+    const call = (seasons: string) => wfetch(`${RAIDERIO}/api/v1/characters/profile?${new URLSearchParams({ ...base, fields: fields(seasons) })}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
     // All seasons of the expansion; a rejected season list falls back to the current one.
     let res = await call(slugs ? `current:${slugs}` : "current");
     if (res.status === 400 && slugs) res = await call("current");
@@ -130,7 +131,7 @@ export type Affix = { id: number; name: string; description: string; icon: strin
 export async function getAffixes(region = "eu", locale = "fr"): Promise<{ title: string; affixes: Affix[] } | null> {
   "use cache: remote";
   try {
-    const res = await fetch(`${RAIDERIO}/api/v1/mythic-plus/affixes?region=${region}&locale=${locale}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
+    const res = await wfetch(`${RAIDERIO}/api/v1/mythic-plus/affixes?region=${region}&locale=${locale}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
     if (!res.ok) throw new Error(`Raider.io ${res.status}`);
     const j = (await res.json()) as Obj;
     const list = Array.isArray(j.affix_details) ? (j.affix_details as Obj[]) : [];
@@ -156,7 +157,7 @@ export async function searchCharacters(term: string): Promise<Hit[] | null> {
   const q = term.trim();
   if (q.length < 2) return [];
   try {
-    const res = await fetch(`${RAIDERIO}/api/search?${new URLSearchParams({ term: q, type: "character" })}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
+    const res = await wfetch(`${RAIDERIO}/api/search?${new URLSearchParams({ term: q, type: "character" })}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
     if (!res.ok) throw new Error(`Raider.io search ${res.status}`);
     const j = (await res.json()) as { matches?: { type?: string; name?: string; data?: Obj }[] };
     cacheLife("minutes");
@@ -194,7 +195,7 @@ export async function getSeason(): Promise<Season | null> {
   "use cache: remote";
   try {
     for (const expansion of [12, 11]) {
-      const res = await fetch(`${RAIDERIO}/api/v1/mythic-plus/static-data?expansion_id=${expansion}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
+      const res = await wfetch(`${RAIDERIO}/api/v1/mythic-plus/static-data?expansion_id=${expansion}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
       if (!res.ok) continue;
       const j = (await res.json()) as { seasons?: Obj[] };
       const s = (j.seasons ?? []).find((x) => x.is_main_season) ?? (j.seasons ?? [])[0];
@@ -224,7 +225,7 @@ const TOP_KEYS = ["p600", "p750", "p900", "p990", "p999"] as const;
 export async function getLevels(season: string, region = "eu"): Promise<Levels | null> {
   "use cache: remote";
   try {
-    const res = await fetch(`${RAIDERIO}/api/v1/mythic-plus/season-cutoffs?${new URLSearchParams({ season, region })}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
+    const res = await wfetch(`${RAIDERIO}/api/v1/mythic-plus/season-cutoffs?${new URLSearchParams({ season, region })}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
     if (!res.ok) throw new Error(`Raider.io ${res.status}`);
     const c = ((await res.json()) as { cutoffs?: Record<string, Obj> }).cutoffs ?? {};
     const value = (k: string) => {
@@ -268,7 +269,7 @@ export async function getTopRuns(season: string, region: string, dungeon: string
 async function fetchTopRuns(season: string, region: string, dungeon: string, page: number): Promise<TopRun[] | null> {
   try {
     const q = new URLSearchParams({ season, region, dungeon: dungeon || "all", page: String(Math.max(0, page)) });
-    const res = await fetch(`${RAIDERIO}/api/v1/mythic-plus/runs?${q}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
+    const res = await wfetch(`${RAIDERIO}/api/v1/mythic-plus/runs?${q}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
     if (!res.ok) throw new Error(`Raider.io ${res.status}`);
     const j = (await res.json()) as { rankings?: { rank?: number; score?: number; run?: Obj }[] };
     return (j.rankings ?? []).flatMap((r): TopRun[] => {
@@ -381,7 +382,7 @@ export async function getSpecUsage(season: string, region = "world", dungeon = "
 /** One character as a build (gear with enchants and gems, talent string). Raider.io's `talents` field is tried first; a refusal falls back to gear alone. Null when unknown or unreachable. No cache entry: a character is read at most once per visit to its own sheet. */
 export async function getBuildProfile(region: string, realm: string, name: string): Promise<TopBuild | null> {
   try {
-    const call = (fields: string) => fetch(`${RAIDERIO}/api/v1/characters/profile?${new URLSearchParams({ region, realm, name, fields })}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
+    const call = (fields: string) => wfetch(`${RAIDERIO}/api/v1/characters/profile?${new URLSearchParams({ region, realm, name, fields })}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
     let res = await call("gear,talents");
     if (res.status === 400) res = await call("gear");
     if (!res.ok) throw new Error(`Raider.io ${res.status}`);
@@ -413,7 +414,7 @@ export async function getTopBuilds(season: string, cls: string, spec: string): P
   // First choice: Raider.io's own ranking of the spec (what its site shows, undocumented): the best players of exactly this spec, with their scores.
   try {
     const slug = (x: string) => x.toLowerCase().replace(/\s+/g, "-");
-    const res = await fetch(`${RAIDERIO}/api/mythic-plus/rankings/specs?${new URLSearchParams({ region: "eu", season, class: slug(cls), spec: slug(spec), page: "0" })}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
+    const res = await wfetch(`${RAIDERIO}/api/mythic-plus/rankings/specs?${new URLSearchParams({ region: "eu", season, class: slug(cls), spec: slug(spec), page: "0" })}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
     if (res.ok) {
       const j = (await res.json()) as { rankings?: { rankedCharacters?: { rank?: number; score?: number; runs?: { mythicLevel?: number }[]; character?: Obj }[] } };
       for (const r of j.rankings?.rankedCharacters ?? []) {
