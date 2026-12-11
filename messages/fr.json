@@ -4136,6 +4136,8 @@
     "guildRealm": "Royaume",
     "guildNotFound": "Guilde introuvable. Vérifie le nom et le royaume.",
     "guildMembers": "{n} membres",
+    "foreverGuildTitle": "Guildes WoW Forever",
+    "foreverGuildIntro": "Retrouve une guilde Forever par son nom : membres, classes, races et grades. Les guildes n'ont pas de royaume sur Forever.",
     "guildMaster": "Maître de guilde",
     "guildGrade": "Grade {n}",
     "guildRoster": "Membres",

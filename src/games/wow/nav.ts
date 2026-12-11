@@ -77,6 +77,17 @@ export const WOW_FOREVER_NAV: GameNav = {
         { href: "/wow/forever/guides/pvp", label: "wowPvp", desc: "wowForeverGuidesDesc" },
       ],
     },
-    { label: "me", href: "/wow/forever/personnage", icon: "me", also: ["/wow/forever/eu", "/wow/forever/us", "/wow/forever/kr", "/wow/forever/tw"] },
+    {
+      label: "me",
+      href: "/wow/forever/personnage",
+      icon: "me",
+      also: ["/wow/forever/eu", "/wow/forever/us", "/wow/forever/kr", "/wow/forever/tw", "/wow/forever/guilde"],
+      // Another player's sheet or guild stays where it was found, never "Me".
+      except: ["/wow/forever/eu", "/wow/forever/us", "/wow/forever/kr", "/wow/forever/tw"],
+      links: [
+        { href: "/wow/forever/personnage", label: "wowMe", desc: "wowMeDesc" },
+        { href: "/wow/forever/guilde", label: "wowGuilds", desc: "wowGuildsDesc" },
+      ],
+    },
   ],
 };

@@ -617,6 +617,48 @@ export async function getGuild(region: string, realm: string, name: string, loca
   }
 }
 
+export type ForeverGuildMember = { name: string; slug: string; level: number; rank: number; cls: string | null; raceId: number | null; faction: string };
+export type ForeverGuild = { name: string; faction: string; members: number; achievementPoints: number | null; roster: ForeverGuildMember[] };
+
+/**
+ * A WoW Forever guild and its roster (public, namespace profile-forever). Guilds have no realm there: the slug is the name. Each member comes with
+ * class, race, faction and rank, and a slug that opens the character's sheet. Null when unknown or unreachable.
+ */
+export async function getForeverGuild(region: string, name: string, locale = "fr_FR"): Promise<ForeverGuild | null> {
+  "use cache";
+  const t = await token();
+  if (!t) return null;
+  const slug = name.toLowerCase().trim().replace(/['’]/g, "").replace(/\s+/g, "-");
+  const base = `https://${region}.api.blizzard.com/data/wow/guild/${encodeURIComponent(slug)}`;
+  const q = `namespace=profile-forever-${region}&locale=${locale}`;
+  try {
+    type Raw = { name?: string; faction?: { name?: string }; member_count?: number; achievement_points?: number };
+    type Roster = { members?: { character?: { name?: string; slug?: string; level?: number; playable_class?: { id?: number }; playable_race?: { id?: number }; faction?: { type?: string } }; rank?: number }[] };
+    const [g, r] = await Promise.all([
+      wfetch(`${base}?${q}`, { headers: { Authorization: `Bearer ${t}` } }).then((x) => (x.ok ? (x.json() as Promise<Raw>) : null)),
+      wfetch(`${base}/roster?${q}`, { headers: { Authorization: `Bearer ${t}` } }).then((x) => (x.ok ? (x.json() as Promise<Roster>) : null)),
+    ]);
+    if (!g?.name) {
+      cacheLife("minutes");
+      return null;
+    }
+    cacheLife("hours");
+    return {
+      name: g.name,
+      faction: g.faction?.name ?? "",
+      members: g.member_count ?? r?.members?.length ?? 0,
+      achievementPoints: g.achievement_points ?? null,
+      roster: (r?.members ?? [])
+        .flatMap((m) => (m.character?.name && m.character.slug ? [{ name: m.character.name, slug: m.character.slug, level: m.character.level ?? 0, rank: m.rank ?? 99, cls: CLASS_BY_ID[m.character.playable_class?.id ?? 0] ?? null, raceId: m.character.playable_race?.id ?? null, faction: m.character.faction?.type ?? "" }] : []))
+        .sort((a, b) => a.rank - b.rank || b.level - a.level),
+    };
+  } catch (e) {
+    console.error(e);
+    cacheLife("seconds");
+    return null;
+  }
+}
+
 export type PvpEntry = { rank: number; name: string; realmSlug: string; faction: string; rating: number; played: number; won: number; cls?: string; spec?: string };
 export const PVP_BRACKETS = ["2v2", "3v3", "shuffle", "blitz", "rbg"] as const;
 export type PvpBracketId = (typeof PVP_BRACKETS)[number];
