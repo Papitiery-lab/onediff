@@ -6,6 +6,7 @@
 //   node scripts/video-tips.mjs --game lol                 # channels of scripts/video-tips/<game>.json, newest videos
 //   node scripts/video-tips.mjs --game lol --ids a,b,c     # chosen video ids (for example the whole back catalog from yt-dlp)
 //   node scripts/video-tips.mjs --game aoe4 --limit 10 --dry   # only list what would be read
+//   node scripts/video-tips.mjs --game lol --subs-only --cookies chrome   # if YouTube refuses: use the Chrome session
 //   node scripts/video-tips.mjs --game lol --subs-only --limit 10   # FREE mode: only saves the cleaned subtitles (no API key)
 //
 // Free mode (--subs-only): no Anthropic key, no summary. The subtitles of each video are saved as text files in
@@ -72,17 +73,25 @@ const include = new RegExp(config.include || ".", "i");
 const exclude = new RegExp(config.exclude || "^$", "i");
 const worth = (v) => include.test(v.title) && !exclude.test(v.title);
 
+const cookies = typeof arg("cookies", false) === "string" ? arg("cookies") : null; // --cookies chrome: use the browser's YouTube session
+let lastError = "";
 function transcript(id) {
   const dir = join(tmpdir(), `video-tips-${id}`);
   mkdirSync(dir, { recursive: true });
+  lastError = "";
   try {
     execFileSync(
       "yt-dlp",
-      ["--skip-download", "--write-auto-subs", "--write-subs", "--sub-langs", "en.*,fr.*", "--sub-format", "vtt", "-o", join(dir, "%(id)s"), `https://www.youtube.com/watch?v=${id}`],
-      { stdio: "ignore" },
+      [
+        "--skip-download", "--write-auto-subs", "--write-subs", "--sub-langs", "en.*,fr.*", "--sub-format", "vtt",
+        "--sleep-subtitles", "2", ...(cookies ? ["--cookies-from-browser", cookies] : []),
+        "-o", join(dir, "%(id)s"), `https://www.youtube.com/watch?v=${id}`,
+      ],
+      { stdio: ["ignore", "ignore", "pipe"] },
     );
-  } catch {
-    return null;
+  } catch (e) {
+    // yt-dlp also fails when only ONE of the languages is refused: a file may be there anyway.
+    lastError = String(e.stderr ?? e.message ?? "").trim().split("\n").slice(-2).join(" | ").slice(0, 300);
   }
   const file = readdirSync(dir).find((f) => f.endsWith(".vtt"));
   if (!file) return null;
@@ -138,7 +147,7 @@ else if (subsOnly) {
     const text = transcript(v.id);
     if (!text || text.length < 2000) {
       state.subs[v.id] = "no-transcript";
-      console.log(`× ${v.id} pas de sous-titres`);
+      console.log(`× ${v.id} pas de sous-titres${lastError ? ` (${lastError})` : ""}`);
       continue;
     }
     const body = `# ${v.title}\n# ${v.channel}\n# https://www.youtube.com/watch?v=${v.id}\n\n${text}\n`;
@@ -166,7 +175,7 @@ else if (subsOnly) {
     if (!text || text.length < 2000) {
       state.done[v.id] = "no-transcript";
       save();
-      console.log(`× ${v.id} pas de transcription`);
+      console.log(`× ${v.id} pas de transcription${lastError ? ` (${lastError})` : ""}`);
       continue;
     }
     try {
