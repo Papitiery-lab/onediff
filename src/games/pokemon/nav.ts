@@ -32,6 +32,7 @@ export const POKEMON_NAV: GameNav = {
         { href: "/pokemon-champions/equipes", label: "replicaTeams", desc: "replicaTeamsDesc" },
         { href: "/pokemon-champions/constructeur", label: "teamBuilder", desc: "teamBuilderDesc" },
         { href: "/pokemon-champions/simulateur", label: "pkmSimulator", desc: "pkmSimulatorDesc" },
+        { href: "/pokemon-champions/vitesses", label: "pkmSpeed", desc: "pkmSpeedDesc" },
         { href: "/pokemon-champions/combat", label: "pkmArena", desc: "pkmArenaDesc" },
       ],
     },
