@@ -170,24 +170,23 @@ async function Body({ params }: { params: PageProps<"/[locale]/pokemon-champions
 
       <section className="space-y-3">
         <h2 className="text-xl font-bold">{t("learnset", { n: moves.length })}</h2>
-        <div className="overflow-x-auto rounded-xl border border-border">
-          <table className="w-full min-w-[36rem] text-sm">
-            <tbody>
-              {moves.map((mid) => {
-                const mv = MOVES[mid];
-                return (
-                  <tr key={mid} className="border-t border-border first:border-t-0">
-                    <td className="px-3 py-1.5 font-medium whitespace-nowrap">{moveName(mid, lang)}</td>
-                    <td className="px-3 py-1.5"><TypeBadgeView type={mv.type} lang={lang} /></td>
-                    <td className="px-3 py-1.5 whitespace-nowrap text-muted-foreground">{t(`cat.${mv.cat}`)}</td>
-                    <td className="px-3 py-1.5 text-right font-mono tabular-nums">{mv.bp || "–"}</td>
-                    <td className="px-3 py-1.5 text-muted-foreground">{descText(mv, lang)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        {/* One compact block per attack: nothing is cut on a phone, the effect goes under the line. */}
+        <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border text-sm">
+          {moves.map((mid) => {
+            const mv = MOVES[mid];
+            return (
+              <li key={mid} className="px-3 py-2">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="min-w-0 font-medium">{moveName(mid, lang)}</span>
+                  <TypeBadgeView type={mv.type} lang={lang} />
+                  <span className="text-muted-foreground">{t(`cat.${mv.cat}`)}</span>
+                  <span className="ml-auto font-mono tabular-nums" title={String(mv.bp || "")}>{mv.bp || "–"}</span>
+                </div>
+                {descText(mv, lang) && <p className="mt-0.5 text-xs leading-snug text-muted-foreground">{descText(mv, lang)}</p>}
+              </li>
+            );
+          })}
+        </ul>
       </section>
       <PokemonSources smogon />
     </div>

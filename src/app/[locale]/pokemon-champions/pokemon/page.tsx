@@ -8,6 +8,7 @@ import { foldText } from "@/lib/fuzzy";
 import { isType, SPECIES, speciesName } from "@/games/pokemon/dex";
 import { MonSprite, TypeBadgeView } from "@/games/pokemon/components/marks";
 import { TypeFilter } from "@/games/pokemon/components/type-filter";
+import { PokedexSearch } from "@/games/pokemon/components/species-search";
 import { PokemonSources } from "@/games/pokemon/components/sources";
 import { getMeta } from "@/games/pokemon/stats/client";
 import { toId } from "@/games/pokemon/dex";
@@ -53,7 +54,7 @@ async function Body({ searchParams }: { searchParams: Params }) {
         {types.length > 0 && <input type="hidden" name="type" value={types.join(",")} />}
         {sort === "az" && <input type="hidden" name="tri" value="az" />}
         {forme && <input type="hidden" name="forme" value={forme} />}
-        <input name="q" defaultValue={typeof sp.q === "string" ? sp.q : ""} placeholder={t("searchPokemon")} aria-label={t("searchPokemon")} className="h-10 min-w-0 flex-1 rounded-lg border border-border bg-card px-3 text-sm outline-none focus:border-info sm:max-w-sm" />
+        <PokedexSearch defaultValue={typeof sp.q === "string" ? sp.q : ""} label={t("searchPokemon")} placeholder={t("searchPokemon")} />
         <button className="btn-press h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand">{t("search")}</button>
       </form>
       <TypeFilter label={t("type")} current={types} max={2} lang={lang} allLabel={t("allTypes")} href={(x) => href({ type: x.join(",") || undefined })} />
