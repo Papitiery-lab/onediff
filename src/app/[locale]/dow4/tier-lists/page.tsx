@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { seoPage } from "@/core/site/seo";
@@ -10,7 +11,7 @@ export const generateMetadata = () => seoPage("dow4TierLists", "/dow4/tier-lists
 const LETTERS: Tier[] = ["S", "A", "B", "C", "D"];
 const BG: Record<Tier, string> = { S: "bg-brand text-on-brand", A: "bg-success text-on-brand", B: "bg-info text-on-brand", C: "bg-muted-foreground text-background", D: "bg-danger text-on-brand" };
 
-export default async function Dow4TierLists({ searchParams }: PageProps<"/[locale]/dow4/tier-lists">) {
+async function Dow4TierListsContent({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
   const v = Array.isArray(sp.faction) ? sp.faction[0] : sp.faction;
   const [t, lang] = await Promise.all([getTranslations("Dow4"), getLocale() as Promise<Lang>]);
@@ -47,5 +48,13 @@ export default async function Dow4TierLists({ searchParams }: PageProps<"/[local
       </div>
       <p className="text-xs text-muted-foreground">{t("tierWarn")}</p>
     </div>
+  );
+}
+
+export default function Dow4TierLists({ searchParams }: PageProps<"/[locale]/dow4/tier-lists">) {
+  return (
+    <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-muted/60" />}>
+      <Dow4TierListsContent searchParams={searchParams} />
+    </Suspense>
   );
 }

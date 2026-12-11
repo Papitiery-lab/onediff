@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { seoPage } from "@/core/site/seo";
 import type { Lang } from "@/i18n/format";
@@ -6,7 +7,7 @@ import { FactionTabs } from "@/games/dow4/components/faction-tabs";
 
 export const generateMetadata = () => seoPage("dow4Guides", "/dow4/guides");
 
-export default async function Dow4Guides({ searchParams }: PageProps<"/[locale]/dow4/guides">) {
+async function Dow4GuidesContent({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
   const v = Array.isArray(sp.faction) ? sp.faction[0] : sp.faction;
   const [t, lang] = await Promise.all([getTranslations("Dow4"), getLocale() as Promise<Lang>]);
@@ -38,5 +39,13 @@ export default async function Dow4Guides({ searchParams }: PageProps<"/[locale]/
       </div>
       <p className="text-xs text-muted-foreground">{t("guidesWarn")}</p>
     </div>
+  );
+}
+
+export default function Dow4Guides({ searchParams }: PageProps<"/[locale]/dow4/guides">) {
+  return (
+    <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-muted/60" />}>
+      <Dow4GuidesContent searchParams={searchParams} />
+    </Suspense>
   );
 }

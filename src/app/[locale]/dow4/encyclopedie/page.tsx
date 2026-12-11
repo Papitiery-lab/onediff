@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { seoPage } from "@/core/site/seo";
@@ -8,7 +9,7 @@ import { Emblem } from "@/games/dow4/components/emblem";
 
 export const generateMetadata = () => seoPage("dow4Encyclopedia", "/dow4/encyclopedie");
 
-export default async function Dow4Encyclopedia({ searchParams }: PageProps<"/[locale]/dow4/encyclopedie">) {
+async function Dow4EncyclopediaContent({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
   const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
   const [t, lang] = await Promise.all([getTranslations("Dow4"), getLocale() as Promise<Lang>]);
@@ -63,5 +64,13 @@ export default async function Dow4Encyclopedia({ searchParams }: PageProps<"/[lo
         </article>
       </div>
     </div>
+  );
+}
+
+export default function Dow4Encyclopedia({ searchParams }: PageProps<"/[locale]/dow4/encyclopedie">) {
+  return (
+    <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-muted/60" />}>
+      <Dow4EncyclopediaContent searchParams={searchParams} />
+    </Suspense>
   );
 }
