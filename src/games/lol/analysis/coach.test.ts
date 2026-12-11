@@ -14,4 +14,9 @@ describe("coachFor", () => {
   it("says nothing on a very short game", () => {
     expect(coachFor(p({}), { score: 50, axes: {} }, 5, "fr")).toEqual([]);
   });
+  it("adds one tip learned from videos, without a source line", () => {
+    const tips = coachFor(p({ win: false, deaths: 8 }), { score: 40, axes: { farm: 80 } }, 25, "en");
+    expect(tips.length).toBe(2);
+    expect(tips[1].source).toBe("");
+  });
 });
