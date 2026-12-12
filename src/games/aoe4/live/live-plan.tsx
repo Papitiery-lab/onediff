@@ -11,19 +11,20 @@ import { teamPlanHref, type LiveView } from "./live";
  */
 export function usePlan(view: LiveView | null, lang: "fr" | "en"): PlanView | null {
   const href = view ? teamPlanHref(view) : null;
+  const mine = view ? meIndex(view) : undefined;
   const [plan, setPlan] = useState<{ href: string; view: PlanView } | null>(null);
 
   useEffect(() => {
     if (!href) return;
     let stop = false;
-    fetch(`/api/aoe4/plan?${href.split("?")[1]}&lang=${lang}`)
+    fetch(`/api/aoe4/plan?${href.split("?")[1]}&lang=${lang}${mine !== undefined ? `&me=${mine}` : ""}`)
       .then((r) => (r.ok ? (r.json() as Promise<PlanView>) : null))
       .then((v) => !stop && v && setPlan({ href, view: v }))
       .catch(() => {});
     return () => {
       stop = true;
     };
-  }, [href, lang]);
+  }, [href, lang, mine]);
 
   return href && plan?.href === href ? plan.view : null;
 }
