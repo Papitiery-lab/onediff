@@ -3,6 +3,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { seoMetadata } from "@/core/site/seo";
 import type { Lang } from "@/i18n/format";
 import { HotsSources } from "@/games/hots/components/sources";
+import { SavoirList } from "@/games/hots/components/savoir";
+import { SAVOIR } from "@/games/hots/model";
 import { MAPS } from "@/games/hots/maps";
 
 /** Our own map art: a colour and a pictogram per battleground (no Blizzard artwork, so no licence to worry about). */
@@ -56,6 +58,12 @@ export default async function Maps() {
               <h2 className="text-lg font-bold">{lang === "en" ? m.en : m.fr}</h2>
               <p className="text-xs text-muted-foreground">{lang === "en" ? m.fr : m.en} · {t("lanes", { n: m.lanes })}</p>
               <p className="mt-2 text-sm text-muted-foreground">{lang === "en" ? m.objectiveEn : m.objectiveFr}</p>
+              {SAVOIR.maps[m.id] && (
+                <details className="mt-3 border-t border-border pt-3">
+                  <summary className="min-h-11 cursor-pointer py-2 text-base font-semibold">{t("mapTipsTitle")}</summary>
+                  <SavoirList lines={SAVOIR.maps[m.id].lines} />
+                </details>
+              )}
             </div>
           </li>
         ))}
