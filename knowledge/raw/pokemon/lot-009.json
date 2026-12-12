@@ -1,0 +1,522 @@
+[
+  {
+    "video": "pdwC2VpLklI",
+    "channel": "SplashPlate",
+    "kind": "build",
+    "title": "Équipe simples : Typhlosion Endeavor et Méga-Mélodelfe",
+    "context": "Pokémon Champions, ladder en SIMPLES (autre format que le double) ; équipe jouée jusqu'au rang Champion la saison précédente ; partielle (sets incomplets)",
+    "steps": [
+      "Méga-Mélodelfe très défensif (PV au maximum, un point en Déf. Spé.) avec Pouvoir Lunaire, Plénitude et Rayon Lune ; Inconscient en forme de base",
+      "Typhlosion Ceinture Force avec Flamme Ultime, Effort et Tomberoche",
+      "Farfurex Mouchoir Choix au lieu de la vitesse par Délestage",
+      "Clamiral de Hisui avec Vagues à Lames (Picots) et une attaque prioritaire",
+      "Glaivodo Rigide, attaque au maximum, avec Crocs Éclair et Éclats Glace",
+      "Corvaillus avec Tête de Fer, Atterrissage et Demi-Tour"
+    ],
+    "fr": "Équipe de simples qui mêle des sets inattendus : Typhlosion Effort avec Ceinture Force, Farfurex Mouchoir Choix et Glaivodo avec Crocs Éclair.",
+    "en": "Singles team built on surprise sets: Focus Sash Endeavor Typhlosion, Choice Scarf Sneasler and Thunder Fang Baxcalibur.",
+    "tags": [
+      "simples",
+      "équipe",
+      "Typhlosion",
+      "Méga-Mélodelfe",
+      "Glaivodo"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "pdwC2VpLklI",
+    "channel": "SplashPlate",
+    "kind": "counter",
+    "title": "Sortir Méga-Floette avec Typhlosion Effort",
+    "context": "Pokémon Champions, ladder en SIMPLES (autre format que le double) ; matchup contre Méga-Floette en Plénitude",
+    "steps": [
+      "Envoyer Typhlosion Ceinture Force sur Floette",
+      "Utiliser Flamme Ultime pour perdre le type Feu si cela sert la suite",
+      "Placer Tomberoche pour baisser sa vitesse et agir avant elle au tour suivant",
+      "Une fois tombé sur la Ceinture Force, frapper avec Effort pour ramener ses PV très bas",
+      "Terminer avec une attaque prioritaire d'un partenaire"
+    ],
+    "fr": "Typhlosion Tomberoche puis Effort permet de battre une Floette qui a accumulé des boosts, avec une priorité pour l'achever.",
+    "en": "Rock Tomb then Endeavor from Focus Sash Typhlosion beats a boosted Floette, with a priority move to finish it.",
+    "tags": [
+      "Floette",
+      "Typhlosion",
+      "Effort",
+      "Ceinture Force"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "pdwC2VpLklI",
+    "channel": "SplashPlate",
+    "kind": "reflex",
+    "title": "Face à un poseur d'Exuviation, garder Mélodelfe sans méga",
+    "context": "Pokémon Champions, ladder en SIMPLES (autre format que le double) ; adversaire capable de se booster",
+    "steps": [],
+    "fr": "Quand l'adversaire peut se booster fortement (Exuviation), ne pas méga-évoluer Mélodelfe : sa forme de base avec Inconscient ignore ces boosts.",
+    "en": "When the foe can boost hard with Shell Smash, do not Mega Evolve Clefable: its base form's Unaware ignores the boosts.",
+    "tags": [
+      "Mélodelfe",
+      "Inconscient",
+      "méga",
+      "Exuviation"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "pdwC2VpLklI",
+    "channel": "SplashPlate",
+    "kind": "tip",
+    "title": "Poser les Picots dès que possible avec Vagues à Lames",
+    "context": "Pokémon Champions, ladder en SIMPLES (autre format que le double) ; Clamiral de Hisui",
+    "steps": [],
+    "fr": "Même risqué, un tour pris pour poser des Picots avec Vagues à Lames peut mettre toute la fin de partie à portée de KO.",
+    "en": "Even at some risk, taking a turn to lay Spikes with Ceaseless Edge can put the whole endgame into KO range.",
+    "tags": [
+      "Clamiral",
+      "Picots",
+      "hazards"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "pdwC2VpLklI",
+    "channel": "SplashPlate",
+    "kind": "counter",
+    "title": "Crocs Éclair de Glaivodo contre Oratoria défensive",
+    "context": "Pokémon Champions, ladder en SIMPLES (autre format que le double) ; Oratoria avec défense au maximum et Restes",
+    "steps": [
+      "Amener Glaivodo sur Oratoria",
+      "Frapper avec Crocs Éclair, que l'adversaire n'attend pas",
+      "Poser des Picots au préalable pour faciliter le KO en deux coups"
+    ],
+    "fr": "Crocs Éclair sur un Glaivodo attaque maximale inflige de lourds dégâts même à une Oratoria investie en défense.",
+    "en": "Thunder Fang on max-Attack Baxcalibur heavily damages even a max-Defense Primarina.",
+    "tags": [
+      "Oratoria",
+      "Glaivodo",
+      "Crocs Éclair",
+      "tech"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "pdwC2VpLklI",
+    "channel": "SplashPlate",
+    "kind": "reflex",
+    "title": "Attention à Encore sur les Oratoria défensives",
+    "context": "Pokémon Champions, ladder en SIMPLES (autre format que le double) ; Corvaillus face à une Oratoria qui a Encore",
+    "steps": [],
+    "fr": "Quand une Oratoria défensive est en face, anticiper Encore avant de cliquer Atterrissage : se retrouver bloqué dessus offre des tours gratuits.",
+    "en": "Against a defensive Primarina, expect Encore before clicking Roost: getting locked into it gives away free turns.",
+    "tags": [
+      "Encore",
+      "Oratoria",
+      "Corvaillus"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "VOUtJeZfe0Y",
+    "channel": "SplashPlate",
+    "kind": "build",
+    "title": "Équipe hors méta : Méga-Drattak, Gengar Ceinture Force, Muplodocus",
+    "context": "Pokémon Champions, ladder en SIMPLES (autre format que le double) ; équipe hors méta en test ; partielle, le joueur la juge encore incohérente",
+    "steps": [
+      "Méga-Drattak avec Damoclès, Séisme, Draco-Météore et Lance-Flammes (utilisable aussi sans méga)",
+      "Muplodocus avec Tonnerre, Lance-Flammes, Luminocanon et Baie Jouca",
+      "Ectoplasma Ceinture Force avec Lien du Destin, Vent Glace, Ball'Ombre et Cradovague",
+      "Méga-Momartik pour Carchacrok, Hippodocus et Drattak",
+      "Clamiral de Hisui pour les Picots",
+      "Forgelina Ballon à la place de Sorcilence (jamais sélectionnée) pour Piège de Roc et Encore"
+    ],
+    "fr": "Équipe de simples en essai ; Forgelina remplace Sorcilence pour ajouter Piège de Roc contre les Ceintures Force.",
+    "en": "Experimental singles team; Tinkaton replaces the never-picked Hatterene to add Stealth Rock against Focus Sashes.",
+    "tags": [
+      "simples",
+      "équipe",
+      "Drattak",
+      "Ectoplasma",
+      "Muplodocus"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "VOUtJeZfe0Y",
+    "channel": "SplashPlate",
+    "kind": "tip",
+    "title": "Éviter d'emmener deux méga dans la même partie",
+    "context": "Pokémon Champions, ladder en SIMPLES (autre format que le double) ; équipe hors méta en test",
+    "steps": [],
+    "fr": "Ne sélectionner deux méga que si l'un des deux reste très bon sous sa forme de base, comme Drattak, et choisir en cours de partie lequel méga-évoluer.",
+    "en": "Only bring two Mega candidates if one is still strong unevolved, like Salamence, and decide in game which one to Mega Evolve.",
+    "tags": [
+      "méga",
+      "sélection",
+      "Drattak"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "VOUtJeZfe0Y",
+    "channel": "SplashPlate",
+    "kind": "tip",
+    "title": "Construire une équipe cohérente, pas une liste de bons Pokémon",
+    "context": "Pokémon Champions, ladder en SIMPLES (autre format que le double) ; équipe hors méta en test ; conseil de construction",
+    "steps": [],
+    "fr": "Des Pokémon forts pris séparément ne font pas une équipe : il faut une structure de jeu et des poses de pièges pour casser les Ceintures Force.",
+    "en": "Individually good Pokémon do not make a team: you need a cohesive structure and hazard support to break Focus Sashes.",
+    "tags": [
+      "construction",
+      "équipe",
+      "Piège de Roc"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "VOUtJeZfe0Y",
+    "channel": "SplashPlate",
+    "kind": "reflex",
+    "title": "Gengar bas en PV : menacer Lien du Destin",
+    "context": "Pokémon Champions, ladder en SIMPLES (autre format que le double) ; équipe hors méta en test ; Ectoplasma Ceinture Force face à un Sarmuraï déjà entamé",
+    "steps": [],
+    "fr": "Quand Ectoplasma ne tient plus que par sa Ceinture Force face à un Pokémon qui attaque, cliquer Lien du Destin pour échanger un contre un, surtout si l'adversaire risque de ne pas le respecter.",
+    "en": "When Gengar is down to its Sash facing an attacker, click Destiny Bond to trade one for one, especially if the foe may not respect it.",
+    "tags": [
+      "Ectoplasma",
+      "Lien du Destin"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "VOUtJeZfe0Y",
+    "channel": "SplashPlate",
+    "kind": "reflex",
+    "title": "Draco-Météore répété : passer à Damoclès",
+    "context": "Pokémon Champions, ladder en SIMPLES (autre format que le double) ; équipe hors méta en test ; Méga-Drattak contre Méga-Carchacrok Z derrière un Clonage",
+    "steps": [],
+    "fr": "Quand le malus d'Attaque Spéciale de Draco-Météore rend Damoclès plus fort, changer d'attaque après avoir comparé les dégâts, en comptant le recul.",
+    "en": "Once Draco Meteor's Special Attack drop makes Double-Edge stronger, switch moves after comparing damage, keeping recoil in mind.",
+    "tags": [
+      "Drattak",
+      "calcul de dégâts",
+      "Carchacrok"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "VOUtJeZfe0Y",
+    "channel": "SplashPlate",
+    "kind": "counter",
+    "title": "Forgelina Ballon contre Méga-Tyranocif",
+    "context": "Pokémon Champions, ladder en SIMPLES (autre format que le double) ; équipe hors méta en test ; Méga-Tyranocif sous tempête de sable avec Crocs ou Poing Glace",
+    "steps": [
+      "Entrer avec Forgelina protégée des attaques Sol par le Ballon",
+      "Si Tyranocif utilise Danse Draco ou une attaque qu'on encaisse, la bloquer avec Encore",
+      "Sinon frapper avec Marteau Mastoc pour le mettre à portée de Séisme de Drattak",
+      "Garder Muplodocus pour encaisser et riposter au Luminocanon une fois le sable tombé"
+    ],
+    "fr": "Forgelina bloque Tyranocif avec Encore ou l'affaiblit, puis Drattak ou Muplodocus conclut.",
+    "en": "Tinkaton traps Tyranitar with Encore or chips it, then Salamence or Goodra finishes.",
+    "tags": [
+      "Tyranocif",
+      "Forgelina",
+      "Encore"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "yr-vGs80bGQ",
+    "channel": "SplashPlate",
+    "kind": "build",
+    "title": "Équipe cycle : Roigada, Méga-Ectoplasma, Méga-Lockpin",
+    "context": "Pokémon Champions, ladder en SIMPLES (autre format que le double) ; équipe de The Baker, 55e mondial du ladder ; partielle",
+    "steps": [
+      "Roigada avec Ébullition, Paresse et Chilly Reception (Régé-Force, Baie Sitrus)",
+      "Corvaillus avec Demi-Tour, Big Splash, Atterrissage et Mur de Fer",
+      "Wimessir Mouchoir Choix avec Tour de Magie, Encore, Vaste Pouvoir et Feu Ensorcelé",
+      "Tyranocif résistant mais offensif avec Piège de Roc, Sabotage et Poing Glace",
+      "Méga-Ectoplasma avec Ball'Ombre, Cradovague, Vent Glace et Abri",
+      "Méga-Lockpin avec Bluff, Close Combat, Poing Glace et Encore"
+    ],
+    "fr": "Équipe de pivots : Roigada et Corvaillus font tourner, Méga-Ectoplasma piège les Pokémon lents et défensifs.",
+    "en": "Pivot team: Slowking and Corviknight cycle while Mega Gengar traps bulky Pokémon.",
+    "tags": [
+      "simples",
+      "équipe",
+      "cycle",
+      "Roigada",
+      "Ectoplasma"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "yr-vGs80bGQ",
+    "channel": "SplashPlate",
+    "kind": "plan",
+    "title": "Jouer le cycle avec Chilly Reception et Régé-Force",
+    "context": "Pokémon Champions, ladder en SIMPLES (autre format que le double) ; Roigada dans une équipe à pivots",
+    "steps": [
+      "Utiliser Chilly Reception pour sortir en sécurité et remplacer la météo adverse",
+      "Profiter de Régé-Force pour récupérer à chaque sortie",
+      "Poser Piège de Roc et le sable avec Tyranocif pour user l'adversaire",
+      "Revenir avec Roigada encaisser Toxik ou les attaques spéciales"
+    ],
+    "fr": "Roigada sert de pivot qui encaisse, change la météo et se soigne en sortant, pendant que sable et pièges usent l'adversaire.",
+    "en": "Slowking pivots, resets weather and heals on the way out while sand and rocks chip the foe.",
+    "tags": [
+      "Roigada",
+      "pivot",
+      "Chilly Reception",
+      "sable"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "yr-vGs80bGQ",
+    "channel": "SplashPlate",
+    "kind": "counter",
+    "title": "Corvaillus Demi-Tour contre Clamiral de Hisui en tête",
+    "context": "Pokémon Champions, ladder en SIMPLES (autre format que le double) ; lead Clamiral de Hisui avec Picots",
+    "steps": [
+      "Mener avec Corvaillus, qui encaisse Clamiral",
+      "Sortir avec Demi-Tour pour garder l'initiative",
+      "Ne pas laisser Clamiral poser gratuitement ses Picots, qui gênent ensuite les changements"
+    ],
+    "fr": "Corvaillus est la réponse à Clamiral de Hisui, idéalement en tête avec Demi-Tour.",
+    "en": "Corviknight is the answer to Hisuian Samurott, ideally led with U-turn.",
+    "tags": [
+      "Clamiral",
+      "Corvaillus",
+      "lead"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "yr-vGs80bGQ",
+    "channel": "SplashPlate",
+    "kind": "reflex",
+    "title": "Métamorph verrouillé et affaibli : se soigner d'abord",
+    "context": "Pokémon Champions, ladder en SIMPLES (autre format que le double) ; Métamorph Mouchoir Choix bloqué sur Close Combat avec Attaque baissée",
+    "steps": [],
+    "fr": "Quand le Métamorph adverse est bloqué sur une attaque physique à Attaque très baissée, utiliser Paresse avant d'attaquer : il ne pourra plus mettre KO et on le bat ensuite.",
+    "en": "When a Choice-locked Ditto has its Attack heavily lowered, use Slack Off before attacking: it can no longer KO you.",
+    "tags": [
+      "Métamorph",
+      "Roigada",
+      "Mouchoir Choix"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "yr-vGs80bGQ",
+    "channel": "SplashPlate",
+    "kind": "tip",
+    "title": "Ne pas compter sur Big Splash seul pour conclure",
+    "context": "Pokémon Champions, ladder en SIMPLES (autre format que le double) ; Corvaillus défensif",
+    "steps": [],
+    "fr": "Un Corvaillus qui n'a que Big Splash pour faire des dégâts devient passif si Encore le bloque ou si l'adversaire se soigne : garder un autre moyen de gagner.",
+    "en": "A Corviknight relying only on Body Press turns passive if Encored or out-healed, so keep another win condition.",
+    "tags": [
+      "Corvaillus",
+      "Big Splash",
+      "Encore"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "-wtF-bJ7CEY",
+    "channel": "WolfeyVGC",
+    "kind": "tip",
+    "title": "Juger un défenseur aussi sur ce qu'il rend",
+    "context": "Rétrospective VGC (doubles) sur d'anciennes générations, pas Pokémon Champions ; principe transposable (exemple : Macronium en 2013)",
+    "steps": [],
+    "fr": "Encaisser les attaques phares de la méta ne suffit pas : le Pokémon doit aussi menacer ou faire avancer la partie, sinon l'adversaire le contourne.",
+    "en": "Taking the metagame's key hits is not enough: the Pokémon must also threaten back or advance the game.",
+    "tags": [
+      "construction",
+      "défense"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "-wtF-bJ7CEY",
+    "channel": "WolfeyVGC",
+    "kind": "tip",
+    "title": "Limiter les tours de mise en place",
+    "context": "Rétrospective VGC (doubles) sur d'anciennes générations, pas Pokémon Champions ; principe transposable (exemple : Cresselia soutenue par deux partenaires)",
+    "steps": [],
+    "fr": "Si deux Pokémon et plusieurs tours servent à en préparer un troisième, celui-ci doit ensuite frapper très fort, sinon la stratégie ne vaut pas le coût.",
+    "en": "If two Pokémon and several turns go into setting up a third, it must then hit very hard, or the strategy is not worth it.",
+    "tags": [
+      "construction",
+      "setup"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "-wtF-bJ7CEY",
+    "channel": "WolfeyVGC",
+    "kind": "tip",
+    "title": "Tester son piège contre un simple changement",
+    "context": "Rétrospective VGC (doubles) sur d'anciennes générations, pas Pokémon Champions ; principe transposable (exemple : Kecleon et Échange en génération 5)",
+    "steps": [],
+    "fr": "Avant d'adopter un combo, vérifier ce qu'il reste si l'adversaire change simplement de Pokémon ; un combo annulé par un switch n'est pas fiable.",
+    "en": "Before adopting a combo, check what happens if the foe simply switches out; a combo undone by one switch is unreliable.",
+    "tags": [
+      "construction",
+      "combo",
+      "switch"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "3zyF3PDioXI",
+    "channel": "WolfeyVGC",
+    "kind": "counter",
+    "title": "Bloquer Force Ajoutée avec un type Ténèbres",
+    "context": "Classement des pires types Psy, toutes générations (pas propre à Champions) ; contre un setup Force Ajoutée (Plénitude, Simple)",
+    "steps": [
+      "Garder un Pokémon Ténèbres comme Félinferno ou Scalpereur",
+      "L'envoyer devant le porteur de Force Ajoutée, qui ne peut pas le toucher avec cette attaque",
+      "Mettre la pression avant que les boosts ne s'accumulent sur le reste de l'équipe"
+    ],
+    "fr": "Force Ajoutée est de type Psy : les types Ténèbres y sont immunisés, quel que soit le nombre de boosts.",
+    "en": "Stored Power is Psychic type, so Dark types are immune no matter how many boosts it has.",
+    "tags": [
+      "Force Ajoutée",
+      "Ténèbres",
+      "setup"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "3zyF3PDioXI",
+    "channel": "WolfeyVGC",
+    "kind": "tip",
+    "title": "Dans une équipe Requiem, le piégeur doit pouvoir se protéger",
+    "context": "Classement des pires types Psy, toutes générations (pas propre à Champions) ; stratégie Requiem avec talent piégeant (Marque Ombre)",
+    "steps": [],
+    "fr": "Pour jouer Requiem avec blocage des changements, Abri est essentiel sur le piégeur ; un Pokémon qui ne l'apprend pas fonctionne mal.",
+    "en": "In Perish Trap, Protect is essential on the trapper; a Pokémon that cannot learn it works poorly.",
+    "tags": [
+      "Requiem",
+      "Marque Ombre",
+      "Abri"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "luNHAhqraCI",
+    "channel": "WolfeyVGC",
+    "kind": "tip",
+    "title": "Empiler les multiplicateurs pour passer une résistance",
+    "context": "Pokémon Champions et doubles VGC (certains exemples viennent d’Écarlate/Violet, signalés)",
+    "steps": [],
+    "fr": "STAB, talent, météo, objet et Coup d'Main se multiplient entre eux : plusieurs bonus de 1,5 réunis suffisent souvent à mettre KO malgré une résistance.",
+    "en": "STAB, ability, weather, item and Helping Hand multiply together: a few 1.5x boosts often KO through a resistance.",
+    "tags": [
+      "dégâts",
+      "Coup d’Main",
+      "météo"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "luNHAhqraCI",
+    "channel": "WolfeyVGC",
+    "kind": "plan",
+    "title": "Méga-Némélios : Surchauffe au soleil avec Coup d'Main",
+    "context": "Pokémon Champions, doubles ; Méga-Némélios (talent Fire Mane) sous soleil avec un partenaire Coup d'Main",
+    "steps": [
+      "Installer le soleil",
+      "Faire Coup d'Main avec le partenaire",
+      "Lancer Surchauffe avec Méga-Némélios : STAB, talent, soleil et Coup d'Main se cumulent",
+      "Cibler les menaces importantes : la vidéo donne un KO garanti sur un Carchacrok sans investissement en Déf. Spé."
+    ],
+    "fr": "Quatre bonus cumulés font de Surchauffe de Méga-Némélios une attaque capable de mettre KO presque n'importe quoi.",
+    "en": "Four stacked boosts turn Mega Pyroar's Overheat into a move that KOs almost anything.",
+    "tags": [
+      "Méga-Némélios",
+      "soleil",
+      "Coup d’Main"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "luNHAhqraCI",
+    "channel": "WolfeyVGC",
+    "kind": "counter",
+    "title": "Battre une équipe à trois Pokémon Feu",
+    "context": "Pokémon Champions et doubles VGC (certains exemples viennent d’Écarlate/Violet, signalés) ; équipe qui empile un même type",
+    "steps": [
+      "Prendre le contrôle de la vitesse (Vent Arrière, Mouchoir Choix)",
+      "Frapper avant eux avec des attaques à couverture commune, par exemple Séisme contre le Feu",
+      "Exploiter leur difficulté à changer sans prendre de dégâts super efficaces",
+      "Une base pluie avec Tarpaud et Hyporoi, surtout en Requiem, les met très mal"
+    ],
+    "fr": "Une équipe monotype frappe fort mais se repositionne mal : lui voler la vitesse et toucher sa faiblesse commune.",
+    "en": "A stacked-type team hits hard but repositions poorly: take speed control and hit the shared weakness.",
+    "tags": [
+      "Feu",
+      "vitesse",
+      "pluie",
+      "matchup"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "luNHAhqraCI",
+    "channel": "WolfeyVGC",
+    "kind": "plan",
+    "title": "Gagner avec trois attaquants du même type",
+    "context": "Pokémon Champions et doubles VGC (certains exemples viennent d’Écarlate/Violet, signalés) ; équipe triple Feu avec Aligatueur et Félinferno (tournoi en ligne gagné, format Écarlate/Violet avec Torkoal et Typhlosion)",
+    "steps": [
+      "S'attendre à ce que l'adversaire mène avec ses résistances au Feu",
+      "User ces résistances avec Aligatueur et Félinferno",
+      "Préserver le gros attaquant (Typhlosion) pour la fin",
+      "Balayer avec Éruption au soleil quand les résistances sont affaiblies ou tombées"
+    ],
+    "fr": "Avec un type répété, l'explosion offensive vient en fin de partie : d'abord user les résistances adverses.",
+    "en": "With a repeated type, the big damage comes last: wear down the foe's resists first, then sweep.",
+    "tags": [
+      "positionnement",
+      "Typhlosion",
+      "fin de partie"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "ncFaAgHjWBU",
+    "channel": "WolfeyVGC",
+    "kind": "reflex",
+    "title": "Contact sur Tutétékri : votre talent change de camp",
+    "context": "Classement des pires types Sol, toutes générations (pas propre à Champions) ; le joueur note que Tutétékri est dans Champions",
+    "steps": [],
+    "fr": "Face à Tutétékri, ne pas utiliser une attaque de contact avec un Pokémon au talent clé : son talent Wandering Spirit échange les deux talents.",
+    "en": "Against Runerigus, avoid contact moves from a Pokémon with a key ability: Wandering Spirit swaps the two abilities.",
+    "tags": [
+      "Tutétékri",
+      "Wandering Spirit",
+      "contact"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "ncFaAgHjWBU",
+    "channel": "WolfeyVGC",
+    "kind": "tip",
+    "title": "Expul'Sable relance la tempête à chaque coup reçu",
+    "context": "Classement des pires types Sol, toutes générations (pas propre à Champions) ; Dunaconda, surtout résultats d'Épée/Bouclier",
+    "steps": [],
+    "fr": "Dunaconda remet la tempête de sable dès qu'il est touché, même par son propre allié, mais son entrée en jeu seule ne change pas la météo.",
+    "en": "Sandaconda resets sand whenever it is hit, even by its ally, but merely switching in does not change the weather.",
+    "tags": [
+      "Dunaconda",
+      "sable",
+      "météo"
+    ],
+    "level": "mid"
+  }
+]

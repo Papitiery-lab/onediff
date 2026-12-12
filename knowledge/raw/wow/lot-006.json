@@ -1,0 +1,785 @@
+[
+ {
+  "video": "c82NazjzRRQ",
+  "channel": "Bajheera",
+  "kind": "plan",
+  "title": "Budget or pour les montures",
+  "context": "WoW Forever (infos tirées de la bêta, montures non testables avant le niveau 40)",
+  "steps": [
+   "Prévoir 100 po (avant réductions) pour la monte d'apprenti (60 %) au niveau 40 ; la première monture raciale est offerte.",
+   "Prévoir 1000 po (avant réductions) pour la monte de compagnon (100 %) au niveau 60.",
+   "Compter environ 200 po de plus pour une monture épique chez le marchand.",
+   "Paladins et démonistes n'ont pas à payer la formation : elle vient avec leur quête de monture."
+  ],
+  "fr": "Dans WoW Forever, le coût principal est l'apprentissage, pas la monture : il faut mettre de l'or de côté avant les niveaux 40 et 60.",
+  "en": "In WoW Forever the training, not the mount, is the main cost: save gold ahead of levels 40 and 60.",
+  "tags": [
+   "monture",
+   "or",
+   "leveling"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "c82NazjzRRQ",
+  "channel": "Bajheera",
+  "kind": "tip",
+  "title": "Monter les montures d'une autre race",
+  "context": "WoW Forever (infos tirées de la bêta, montures non testables avant le niveau 40)",
+  "steps": [],
+  "fr": "Pour chevaucher la monture d'une autre race, il faut être exalté avec sa faction puis payer 100 po pour la compétence de monte correspondante.",
+  "en": "To ride another race's mount you need Exalted with its faction, then pay 100 gold for that riding skill.",
+  "tags": [
+   "monture",
+   "réputation"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "5B0cZzPxGAs",
+  "channel": "Kusa",
+  "kind": "tip",
+  "title": "Le déclassement de rang des sorts ne paie plus",
+  "context": "WoW Forever (patch bêta), soigneurs et lanceurs de sorts",
+  "steps": [],
+  "fr": "La pratique classique de lancer des rangs inférieurs pour économiser le mana a été fortement affaiblie : ne pas bâtir sa façon de soigner dessus.",
+  "en": "Downranking to save mana has been heavily weakened: do not build your healing style around it.",
+  "tags": [
+   "soigneur",
+   "mana",
+   "sorts"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "5B0cZzPxGAs",
+  "channel": "Kusa",
+  "kind": "reflex",
+  "title": "Piège de givre : rendements décroissants",
+  "context": "WoW Forever (patch bêta), JcJ contre chasseur",
+  "steps": [],
+  "fr": "Les immobilisations du piège de givre sont désormais soumises aux rendements décroissants : après des immobilisations répétées, on finit immunisé, le chasseur ne peut plus enchaîner indéfiniment.",
+  "en": "Frost Trap roots now have diminishing returns: repeated roots end in immunity, so a Hunter can no longer chain them forever.",
+  "tags": [
+   "pvp",
+   "chasseur",
+   "contrôle"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "TzSiVKp_7Vo",
+  "channel": "Kusa",
+  "kind": "tip",
+  "title": "Débloquer les nouveaux points des Omnium Folios",
+  "context": "retail, patch 12.1.7, Midnight saison 2",
+  "steps": [],
+  "fr": "Le patch ajoute des points aux Omnium Folios, débloqués par de courtes quêtes valables pour tout le compte : les faire avant la saison 3 pour gagner de la puissance.",
+  "en": "The patch adds points to the Omnium Folios, unlocked by short account-wide quests: do them before Season 3 for extra power.",
+  "tags": [
+   "progression",
+   "patch 12.1.7"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "3Ra1jbFb_8Y",
+  "channel": "LuuxiA",
+  "kind": "tip",
+  "title": "Parchemins pour protéger un buff de la purge",
+  "context": "WoW Forever (patch bêta, équilibrage susceptible de changer), JcJ",
+  "steps": [],
+  "fr": "Les buffs de parchemins sont magiques : en les empilant via une macro, on a plus de chances qu'une purge adverse les retire à la place du buff qu'on veut garder.",
+  "en": "Scroll buffs are magic effects: stacking them with a macro makes enemy purges more likely to eat them instead of the buff you want to keep.",
+  "tags": [
+   "pvp",
+   "purge",
+   "consommables"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "3Ra1jbFb_8Y",
+  "channel": "LuuxiA",
+  "kind": "tip",
+  "title": "Buffs de druide à l'échelle du raid",
+  "context": "WoW Forever (patch bêta, équilibrage susceptible de changer), composition de raid",
+  "steps": [],
+  "fr": "Les auras des druides Équilibre et farouche passent à tout le raid : un seul de chaque suffit, plus besoin d'en placer un par groupe.",
+  "en": "Balance and Feral druid auras are now raid-wide: one of each is enough, no need for one per group.",
+  "tags": [
+   "raid",
+   "composition",
+   "druide"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "3Ra1jbFb_8Y",
+  "channel": "LuuxiA",
+  "kind": "tip",
+  "title": "Ne pas choisir sa classe sur des clips de duels",
+  "context": "WoW Forever (patch bêta, équilibrage susceptible de changer)",
+  "steps": [],
+  "fr": "Des clips de duels où un joueur se fait abattre d'un coup ne reflètent pas le jeu réel : regarder plutôt ce que font les meilleurs joueurs.",
+  "en": "Duel one-shot clips do not reflect real play: look at what top players actually do.",
+  "tags": [
+   "choix de classe"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "dQIL2QyMIh4",
+  "channel": "LuuxiA",
+  "kind": "tip",
+  "title": "Choix de race côté Alliance",
+  "context": "WoW Forever (avis du joueur sur les raciaux de la bêta), Alliance",
+  "steps": [],
+  "fr": "Guerrier : Skyborn pour le JcE (hâte), gnome pour le JcJ. Chasseur : nain (toucher). Voleur et mage : gnome. Paladin : nain pour Forme de pierre.",
+  "en": "Warrior: Skyborn for PvE (haste), Gnome for PvP. Hunter: Dwarf (hit). Rogue and Mage: Gnome. Paladin: Dwarf for Stoneform.",
+  "tags": [
+   "race",
+   "raciaux",
+   "alliance"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "dQIL2QyMIh4",
+  "channel": "LuuxiA",
+  "kind": "tip",
+  "title": "Choix de race côté Horde",
+  "context": "WoW Forever (avis du joueur sur les raciaux de la bêta), Horde",
+  "steps": [],
+  "fr": "Guerrier : troll (hâte, régénération en combat). Chaman : orc, pour la résistance aux étourdissements en JcJ. Druide : tauren pour le Choc martial, ou Skyborn pour un JcE orienté dégâts.",
+  "en": "Warrior: Troll (haste, in-combat regen). Shaman: Orc for stun resistance in PvP. Druid: Tauren for War Stomp, or Skyborn for damage-focused PvE.",
+  "tags": [
+   "race",
+   "raciaux",
+   "horde"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "8DST2L5Xsyc",
+  "channel": "Dalaran Gaming",
+  "kind": "build",
+  "title": "Talents voleur Combat : trois variantes",
+  "context": "WoW Forever, voleur Combat JcE niveau max (pré-raid), talents (partiel)",
+  "steps": [
+   "Attaque pernicieuse : épée, hache ou masse en main droite, avec Cold Blood pris en Assassinat.",
+   "Attaque sournoise : dague, avec Puncturing Wounds (critique et point de combo en plus) et Hack and Slash.",
+   "Shank et poison (expérimental) : Flashing Steel pour renforcer Shank, puis Venom pour augmenter les dégâts de poison sur la cible."
+  ],
+  "fr": "Trois orientations : Attaque pernicieuse avec une arme lourde, Attaque sournoise avec dague, ou une version expérimentale autour de Shank et du poison.",
+  "en": "Three options: Sinister Strike with a heavy weapon, Backstab with a dagger, or an experimental Shank and poison build.",
+  "tags": [
+   "voleur",
+   "talents",
+   "combat"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "8DST2L5Xsyc",
+  "channel": "Dalaran Gaming",
+  "kind": "plan",
+  "title": "Rotation voleur Combat",
+  "context": "WoW Forever, voleur Combat JcE niveau max (pré-raid)",
+  "steps": [
+   "Maintenir Slice and Dice en permanence, lancé avec le moins de points de combo possible.",
+   "Générer avec Sinister Strike ou Backstab selon le build.",
+   "Eviscerate à 5 points (build Sinister Strike) ou à 4 et plus (build Backstab).",
+   "Lancer Shank dès qu'il est prêt, après avoir dépensé un peu d'énergie pour ne pas déborder.",
+   "Utiliser Adrenaline Rush souvent ; garder Blade Flurry pour une deuxième cible s'il y en a une prévue.",
+   "Macrer Cold Blood avec Eviscerate.",
+   "Boire un Thistle Tea de préférence quand Adrenaline Rush n'est pas actif."
+  ],
+  "fr": "Maintenir Débiter en priorité avec peu de points, puis vider les autres points avec Éviscération tout en évitant de gaspiller de l'énergie.",
+  "en": "Keep Slice and Dice up first, using few points, then spend the rest on Eviscerate without wasting energy.",
+  "tags": [
+   "voleur",
+   "rotation"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "8DST2L5Xsyc",
+  "channel": "Dalaran Gaming",
+  "kind": "build",
+  "title": "Ouverture voleur Combat",
+  "context": "WoW Forever, voleur Combat JcE niveau max (pré-raid), ouverture",
+  "steps": [
+   "Enduire les armes de poison et se camoufler.",
+   "Ambush (build dague) ou Garrote (autres builds), potion à ce moment-là.",
+   "Sinister Strike ou Backstab, puis Shank pour l'énergie.",
+   "Slice and Dice aussitôt.",
+   "Adrenaline Rush et Blade Flurry.",
+   "Monter à 4 ou 5 points puis Cold Blood + Eviscerate."
+  ],
+  "fr": "Partir en camouflage avec les armes empoisonnées, poser Débiter tôt, puis les cooldowns et Éviscération avec Cold Blood.",
+  "en": "Open from stealth with poisoned weapons, get Slice and Dice rolling early, then cooldowns and Cold Blood Eviscerate.",
+  "tags": [
+   "voleur",
+   "ouverture"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "8DST2L5Xsyc",
+  "channel": "Dalaran Gaming",
+  "kind": "tip",
+  "title": "Choisir ses poisons de voleur",
+  "context": "WoW Forever, voleur Combat JcE niveau max (pré-raid), poisons",
+  "steps": [],
+  "fr": "Poison instantané avec le build Attaque pernicieuse, poison mortel avec les dagues ; garder poisons affaiblissant, de distraction mentale et douloureux pour ralentir, gêner les incantateurs ou réduire les soins.",
+  "en": "Instant Poison for the Sinister Strike build, Deadly Poison for daggers; keep Crippling, Mind-numbing and Wound Poison for slows, casters and healing reduction.",
+  "tags": [
+   "voleur",
+   "poisons"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "8DST2L5Xsyc",
+  "channel": "Dalaran Gaming",
+  "kind": "tip",
+  "title": "Priorité de statistiques voleur Combat",
+  "context": "WoW Forever, voleur Combat JcE niveau max (pré-raid), équipement",
+  "steps": [],
+  "fr": "Viser environ 8 % de toucher, 6,5 % d'expertise et 308 de compétence d'arme, puis agilité, critique et hâte ; 17 % de toucher des sorts n'est utile que pour un build poison très équipé.",
+  "en": "Aim for about 8% hit, 6.5% expertise and 308 weapon skill, then agility, crit and haste; 17% spell hit only matters for a well-geared poison build.",
+  "tags": [
+   "voleur",
+   "statistiques"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "8DST2L5Xsyc",
+  "channel": "Dalaran Gaming",
+  "kind": "reflex",
+  "title": "Pas de Fracasser armure : poser Exposer l'armure",
+  "context": "WoW Forever, voleur Combat JcE niveau max (pré-raid), raid ou groupe",
+  "steps": [],
+  "fr": "Si aucun guerrier n'applique Sunder Armor (ou s'il est bogué), le voleur peut devoir poser Expose Armor, après accord avec le groupe.",
+  "en": "If no warrior is applying Sunder Armor (or it is bugged), the rogue may need to apply Expose Armor after agreeing with the group.",
+  "tags": [
+   "voleur",
+   "raid",
+   "armure"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "oK4-5hISXEc",
+  "channel": "Dalaran Gaming",
+  "kind": "build",
+  "title": "Débloquer les poisons",
+  "context": "WoW Forever, voleur, utilitaires et leveling, quête des poisons niveau 20",
+  "steps": [
+   "Attendre le niveau 20 (côté Horde, 22 est recommandé).",
+   "Se munir d'outils de voleur et monter le crochetage vers 70-80.",
+   "Emporter une dague, même de marchand, pour Ambush.",
+   "Alliance : prendre la quête auprès de Mathias Shaw à Hurlevent, puis aller à la tour de Klaven en Marche de l'Ouest.",
+   "Horde : prendre la quête à Orgrimmar, puis aller à la tour de la KapitalRisk.",
+   "Retirer ensuite le débuff Touch of Zanzil : quête, druide ou anti-venin."
+  ],
+  "fr": "La quête des poisons s'ouvre au niveau 20 ; la préparer avec des outils de voleur, du crochetage monté et une dague.",
+  "en": "The poison quest opens at level 20; prepare thieves' tools, some lockpicking and a dagger first.",
+  "tags": [
+   "voleur",
+   "poisons",
+   "quête"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "oK4-5hISXEc",
+  "channel": "Dalaran Gaming",
+  "kind": "build",
+  "title": "Route de montée du crochetage",
+  "context": "WoW Forever, voleur, utilitaires et leveling, crochetage de 1 à 250 et plus",
+  "steps": [
+   "1-100 : Alther's Mill (Alliance) ou bateau pirate de la côte marchande au sud de Cabestan (Horde).",
+   "Vers 100-125 ou 150 : Zoram Strand en Orneval ; ou Bluegill Marsh aux Paluns (Alliance), Windshear Crag aux Serres-Rocheuses (Horde).",
+   "Ensuite : forteresse d'Angor dans les Terres ingrates, coffres du haut puis ceux du bas.",
+   "200-250 : Slag Pit aux Gorges des Vents brûlants, la carrière puis les baraquements.",
+   "Au-delà : porte de Shadowforge dans les Profondeurs de Rochenoire ou coffres de Tyr's Hand aux Maleterres de l'Est."
+  ],
+  "fr": "Enchaîner les zones à coffres selon le niveau de compétence, jusqu'aux Terres ingrates puis aux Gorges des Vents brûlants.",
+  "en": "Move between lockbox spots as your skill rises, ending in Badlands and Searing Gorge.",
+  "tags": [
+   "voleur",
+   "crochetage"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "oK4-5hISXEc",
+  "channel": "Dalaran Gaming",
+  "kind": "tip",
+  "title": "Faire les poches pour l'or et les consommables",
+  "context": "WoW Forever, voleur, utilitaires et leveling",
+  "steps": [],
+  "fr": "Voler à la tire les humanoïdes donne nourriture, potions, coffrets et argent ; le Monastère écarlate et les Profondeurs de Rochenoire sont de bons endroits. Garder Disparition au cas où le vol est résisté.",
+  "en": "Pickpocket humanoids for food, potions, junk boxes and coin; Scarlet Monastery and Blackrock Depths are good spots. Keep Vanish ready in case it is resisted.",
+  "tags": [
+   "voleur",
+   "or",
+   "pickpocket"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "oK4-5hISXEc",
+  "channel": "Dalaran Gaming",
+  "kind": "tip",
+  "title": "Ne pas tomber à court de composants",
+  "context": "WoW Forever, voleur, utilitaires et leveling, sac",
+  "steps": [],
+  "fr": "Disparition demande de la poudre éclipsante et Cécité de la poudre aveuglante (faite avec de la pâlerette) : en garder en sac.",
+  "en": "Vanish needs Flash Powder and Blind needs Blinding Powder (made from Fadeleaf): keep some in your bags.",
+  "tags": [
+   "voleur",
+   "composants"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "oK4-5hISXEc",
+  "channel": "Dalaran Gaming",
+  "kind": "reflex",
+  "title": "Plus d'énergie : Thé de chardon",
+  "context": "WoW Forever, voleur, utilitaires et leveling",
+  "steps": [],
+  "fr": "Quand l'énergie est vide face à une cible dangereuse, un Thistle Tea rend 100 points d'énergie d'un coup.",
+  "en": "When out of energy on a dangerous target, Thistle Tea instantly restores 100 energy.",
+  "tags": [
+   "voleur",
+   "consommables"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "oK4-5hISXEc",
+  "channel": "Dalaran Gaming",
+  "kind": "reflex",
+  "title": "Humanoïde qui va fuir : poison affaiblissant",
+  "context": "WoW Forever, voleur, utilitaires et leveling, leveling et JcJ",
+  "steps": [],
+  "fr": "Contre des humanoïdes qui fuient à basse vie, ou en JcJ, Crippling Poison les ralentit fortement et les empêche de s'échapper.",
+  "en": "Against humanoids that flee at low health, or in PvP, Crippling Poison slows them heavily and stops the escape.",
+  "tags": [
+   "voleur",
+   "poisons",
+   "contrôle"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "u5OVwu1PJ7Q",
+  "channel": "Dalaran Gaming",
+  "kind": "build",
+  "title": "Talents voleur Finesse : deux variantes",
+  "context": "WoW Forever, voleur Finesse JcE, talents (partiel)",
+  "steps": [
+   "Profonde : Premeditation, Ghostly Strike, Hemorrhage, Preparation, Boot Knife (Shank donne plus de points) et Deathmark.",
+   "Compléter avec Precision en Combat et le talent d'Assassinat qui prolonge les saignements.",
+   "Variante Seal Fate : descendre en Finesse jusqu'à Hemorrhage seulement, puis Assassinat (critiques, poisons, Venom) ; à réserver à un équipement avec assez de critique."
+  ],
+  "fr": "Version profonde axée saignements et Deathmark, ou version Seal Fate qui s'arrête à Hémorragie et investit en Assassinat.",
+  "en": "A deep bleed build around Deathmark, or a Seal Fate build that stops at Hemorrhage and invests in Assassination.",
+  "tags": [
+   "voleur",
+   "talents",
+   "finesse"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "u5OVwu1PJ7Q",
+  "channel": "Dalaran Gaming",
+  "kind": "plan",
+  "title": "Rotation voleur Finesse",
+  "context": "WoW Forever, voleur Finesse JcE",
+  "steps": [
+   "Maintenir Garrote, réappliqué via Ghostly Strike (ou Vanish s'il rate).",
+   "Maintenir Slice and Dice, de préférence avec peu de points.",
+   "Maintenir Rupture avec au moins 3 points.",
+   "Hemorrhage seulement pour son débuff de saignement ou pour ne pas déborder d'énergie.",
+   "Shank dès que possible, sans gaspiller de points de combo.",
+   "À 4 points et plus : Deathmark ou Eviscerate selon le build."
+  ],
+  "fr": "Jeu lent : maintenir Garrot, Débiter et Rupture, mettre de l'énergie de côté, et dépenser les points dans Deathmark ou Éviscération.",
+  "en": "Slow pacing: keep Garrote, Slice and Dice and Rupture up, pool energy, and spend points on Deathmark or Eviscerate.",
+  "tags": [
+   "voleur",
+   "rotation",
+   "saignement"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "u5OVwu1PJ7Q",
+  "channel": "Dalaran Gaming",
+  "kind": "build",
+  "title": "Ouverture voleur Finesse (Deathmark)",
+  "context": "WoW Forever, voleur Finesse JcE, ouverture boss",
+  "steps": [
+   "Camouflage, poisons prêts : Premeditation puis Garrote.",
+   "Rupture, Hemorrhage, Slice and Dice.",
+   "Shank, Ghostly Strike, Ambush pour remplir les points.",
+   "Deathmark dès que l'énergie le permet.",
+   "Vanish puis Ambush.",
+   "Preparation pour réinitialiser les temps de recharge.",
+   "Hemorrhage, Premeditation, second Deathmark, Shank, puis rotation normale."
+  ],
+  "fr": "Poser tous les saignements depuis le camouflage, puis Deathmark, Disparition, réinitialisation et second Deathmark.",
+  "en": "Apply all bleeds from stealth, then Deathmark, Vanish, reset cooldowns and a second Deathmark.",
+  "tags": [
+   "voleur",
+   "ouverture",
+   "burst"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "u5OVwu1PJ7Q",
+  "channel": "Dalaran Gaming",
+  "kind": "reflex",
+  "title": "Cible qui meurt vite : pas de saignements",
+  "context": "WoW Forever, voleur Finesse JcE, donjon, packs et boss courts",
+  "steps": [],
+  "fr": "Si les ennemis meurent avant la fin des saignements, jouer simplement Embuscade et Éviscération.",
+  "en": "If enemies die before bleeds tick out, just use Ambush and Eviscerate.",
+  "tags": [
+   "voleur",
+   "donjon"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "u5OVwu1PJ7Q",
+  "channel": "Dalaran Gaming",
+  "kind": "tip",
+  "title": "Poisons du voleur Finesse",
+  "context": "WoW Forever, voleur Finesse JcE, poisons",
+  "steps": [],
+  "fr": "Poison instantané en main droite et poison mortel en main gauche ; remplacer celui de gauche par un utilitaire seulement si personne d'autre ne fournit l'effet.",
+  "en": "Instant Poison main hand, Deadly Poison off hand; swap the off hand for a utility poison only when nobody else covers it.",
+  "tags": [
+   "voleur",
+   "poisons"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "l6bJ-pcX-h4",
+  "channel": "izen",
+  "kind": "reflex",
+  "title": "Ralentissement à dégâts : le retirer soi-même",
+  "context": "retail, Mythique+ Midnight saison 2",
+  "steps": [],
+  "fr": "Quand tu reçois un effet de ralentissement qui inflige des dégâts, retire-le avec ta propre capacité (Désengagement, Appel du tigre, Bénédiction de liberté, téléportation du Cercle démoniaque avec Combustion de l'âme) sans attendre la dissipation du soigneur.",
+  "en": "When a damaging snare hits you, clear it yourself (Disengage, Tiger's Lust, Blessing of Freedom, Soulburn Demonic Circle teleport) instead of waiting for a dispel.",
+  "tags": [
+   "mythique+",
+   "dissipation",
+   "survie"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "l6bJ-pcX-h4",
+  "channel": "izen",
+  "kind": "counter",
+  "title": "Malédiction du démoniste dans Murder Row",
+  "context": "retail, Mythique+ Midnight saison 2, Murder Row",
+  "steps": [
+   "Druide ou mage : dissiper la malédiction.",
+   "Si elle reste, le joueur maudit se regroupe avec les autres pour partager les dégâts.",
+   "Ne pas mourir avec la malédiction : un garde funeste apparaît et ralentit."
+  ],
+  "fr": "Faire dissiper la malédiction par un druide ou un mage ; sinon se regrouper pour partager les dégâts, car mourir maudit fait apparaître un garde funeste.",
+  "en": "Have a druid or mage remove the curse; otherwise stack to split damage, since dying cursed spawns a Doomguard.",
+  "tags": [
+   "mythique+",
+   "malédiction",
+   "murder row"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "l6bJ-pcX-h4",
+  "channel": "izen",
+  "kind": "tip",
+  "title": "Saignements : peu de dissipations",
+  "context": "retail, Mythique+ Midnight saison 2",
+  "steps": [],
+  "fr": "Les saignements sont très présents et peu de capacités les retirent (Bénédiction de protection, Flamme cautérisante), avec un long temps de recharge : prévoir défensifs et soins plutôt que compter dessus.",
+  "en": "Bleeds are everywhere and few tools remove them (Blessing of Protection, Cauterizing Flame), all on long cooldowns: plan defensives and healing instead.",
+  "tags": [
+   "mythique+",
+   "saignement"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "nN28Rxe40_Y",
+  "channel": "izen",
+  "kind": "tip",
+  "title": "Garder ses défensifs pour les superpositions",
+  "context": "retail, Mythique+ Midnight saison 2, survie des DPS",
+  "steps": [],
+  "fr": "Le danger vient surtout de plusieurs mécaniques sur la même personne (zone + sort ciblé ou saignement) ; un seul effet isolé ne demande souvent ni défensif ni potion.",
+  "en": "The real danger is overlapping mechanics on one player (AoE plus targeted hit or bleed); a lone effect often needs no defensive or potion.",
+  "tags": [
+   "mythique+",
+   "défensifs",
+   "survie"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "nN28Rxe40_Y",
+  "channel": "izen",
+  "kind": "reflex",
+  "title": "Zone qui pulse et tu es ciblé : défensif avant",
+  "context": "retail, Mythique+ Midnight saison 2, survie des DPS, packs",
+  "steps": [],
+  "fr": "Quand une grosse zone pulse ou va commencer et qu'un rayon, un saignement ou un sort te vise aussi, lance défensif ou potion avant que la vie ne chute.",
+  "en": "When a heavy AoE is ticking or about to start and you also get a beam, bleed or bolt, press a defensive or potion before your health drops.",
+  "tags": [
+   "mythique+",
+   "défensifs"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "nN28Rxe40_Y",
+  "channel": "izen",
+  "kind": "reflex",
+  "title": "Dégâts finis : ne pas gaspiller la potion",
+  "context": "retail, Mythique+ Midnight saison 2, survie des DPS",
+  "steps": [],
+  "fr": "Si tu as survécu et que plus aucun dégât n'arrive, ne bois pas la potion de soins : garde-la pour le prochain moment mortel.",
+  "en": "If you survived and no more damage is coming, do not drink the health potion: save it for the next lethal moment.",
+  "tags": [
+   "mythique+",
+   "potion"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "nN28Rxe40_Y",
+  "channel": "izen",
+  "kind": "reflex",
+  "title": "Cri de ralliement : avant le pic, pas après",
+  "context": "retail, Mythique+ Midnight saison 2, survie des DPS, guerrier et temps de recharge de groupe",
+  "steps": [],
+  "fr": "Un temps de recharge de groupe se lance une à deux secondes avant le pic de dégâts prévu, pas quand on est soi-même tombé bas et que tout est fini.",
+  "en": "Use group cooldowns a second or two before the expected spike, not after you yourself drop low and the danger has passed.",
+  "tags": [
+   "mythique+",
+   "raid cooldown",
+   "guerrier"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "nN28Rxe40_Y",
+  "channel": "izen",
+  "kind": "tip",
+  "title": "Premier pack : défensifs plus libres",
+  "context": "retail, Mythique+ Midnight saison 2, survie des DPS, premier pull et gros packs",
+  "steps": [],
+  "fr": "Sur le premier pull ou un très gros pack avec dégâts permanents, difficile de tout chronométrer : lancer un défensif est acceptable ; ensuite, être précis.",
+  "en": "On the first pull or a huge pack with constant damage, using a defensive freely is fine; afterwards be precise.",
+  "tags": [
+   "mythique+",
+   "défensifs"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "nN28Rxe40_Y",
+  "channel": "izen",
+  "kind": "tip",
+  "title": "Couper avant de lancer ses cooldowns de dégâts",
+  "context": "retail, Mythique+ Midnight saison 2, survie des DPS, début de pack",
+  "steps": [],
+  "fr": "Surveiller les incantations au début du pack : laisser passer un sort pendant qu'on lance ses cooldowns peut réduire les dégâts et mettre en danger.",
+  "en": "Watch casts at the pull: letting one through while pressing damage cooldowns can cut your damage and put you at risk.",
+  "tags": [
+   "mythique+",
+   "interruption"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "gNtDE2Klx0o",
+  "channel": "Oonolive",
+  "kind": "plan",
+  "title": "Voidscar Arena : prendre le côté gauche",
+  "context": "retail, Midnight saison 2, donjon Voidscar Arena (l'arène de la Cicatrice du Vide), route",
+  "steps": [
+   "Partir à gauche et interrompre les mobs qui réduisent les dégâts du groupe.",
+   "Tuer les deux mini-boss pour obtenir le bonus de polyvalence jusqu'à la fin.",
+   "Dans l'arène, ajuster la taille des pulls à ses interruptions et à ses temps de recharge."
+  ],
+  "fr": "Le côté gauche est pour l'instant préféré : il donne un bonus de polyvalence, alors que le côté droit, même avec sa maîtrise, fait subir beaucoup de dégâts au tank.",
+  "en": "The left side is currently preferred: it grants a Versatility buff, while the right side grants Mastery but hits the tank much harder.",
+  "tags": [
+   "mythique+",
+   "route",
+   "tank"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "gNtDE2Klx0o",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Packs d'entrée : cri, chaman et totem",
+  "context": "retail, Midnight saison 2, donjon Voidscar Arena (l'arène de la Cicatrice du Vide), trash",
+  "steps": [
+   "Interrompre chaque cri démoralisant.",
+   "Interrompre la vague de flammes du chaman.",
+   "Cibler le totem de magma dès qu'il apparaît."
+  ],
+  "fr": "Interrompre le cri qui réduit les dégâts de 25 % (cumulable) et la vague de flammes du chaman, puis détruire vite son totem de magma.",
+  "en": "Interrupt the stacking 25% damage-reduction shout and the shaman's flame wave, then kill the magma totem fast.",
+  "tags": [
+   "mythique+",
+   "interruption",
+   "trash"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "gNtDE2Klx0o",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Premier mini-boss de gauche : briser le bouclier",
+  "context": "retail, Midnight saison 2, donjon Voidscar Arena (l'arène de la Cicatrice du Vide), mini-boss surveillant",
+  "steps": [
+   "Interrompre avant les cris qui réduisent les dégâts.",
+   "Dès le bouclier, tout le monde le frappe.",
+   "Le tank prévoit un défensif pour le gros coup."
+  ],
+  "fr": "Tant que son bouclier tient, ses dégâts de groupe augmentent chaque seconde : le détruire au plus vite.",
+  "en": "While its shield holds, its group damage ramps every second: break it as fast as possible.",
+  "tags": [
+   "mythique+",
+   "bouclier",
+   "mini-boss"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "gNtDE2Klx0o",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Mini-boss tortue et Brutok",
+  "context": "retail, Midnight saison 2, donjon Voidscar Arena (l'arène de la Cicatrice du Vide), arène",
+  "steps": [
+   "Ne pas traîner le pack avec la tortue : ses alliés proches subissent 75 % de dégâts en moins.",
+   "La frapper pendant sa fenêtre de vulnérabilité.",
+   "Tanker Brutok près d'un mur : plus sa charge est longue, plus elle fait mal."
+  ],
+  "fr": "La tortue réduit fortement les dégâts subis par le pack avant sa fenêtre de vulnérabilité ; le mini-boss chargeur se tanke dos à un mur.",
+  "en": "The turtle heavily reduces damage for the pack until its vulnerability window; tank the charging mini-boss against a wall.",
+  "tags": [
+   "mythique+",
+   "tank",
+   "arène"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "gNtDE2Klx0o",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Boss aux images et aux orbes",
+  "context": "retail, Midnight saison 2, donjon Voidscar Arena (l'arène de la Cicatrice du Vide), boss de l'arène",
+  "steps": [
+   "Chaque joueur pose son image à l'écart : ne pas se trouver entre plusieurs traits.",
+   "Le tank déplace le boss loin des images après chaque pose.",
+   "Éviter tous les orbes, mortels sur les hautes clés.",
+   "Les images suivantes partent du dernier emplacement posé : se replacer assez proches sans se superposer."
+  ],
+  "fr": "Se placer pour ne recevoir qu'un seul trait à la fois, puis s'éloigner quand le boss fait exploser les images et éviter les orbes.",
+  "en": "Position so each player takes only one line, then move away when the boss detonates the images and dodge the orbs.",
+  "tags": [
+   "mythique+",
+   "boss",
+   "placement"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "gNtDE2Klx0o",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Boss à poison et add rampant",
+  "context": "retail, Midnight saison 2, donjon Voidscar Arena (l'arène de la Cicatrice du Vide), boss près du puits",
+  "steps": [
+   "Amener le boss près d'un puits.",
+   "Dissiper le poison et sortir des flaques et du frontal.",
+   "Défensif tank sur le gros coup qui laisse un saignement.",
+   "Quand l'add apparaît, le tank éloigne le boss et tout le monde le tue vite.",
+   "Le tank ne colle pas l'add : son débuff augmente de 50 % les dégâts de nature subis."
+  ],
+  "fr": "Dissiper le poison, sortir des flaques et du frontal, et tuer l'add en priorité pendant que le tank en éloigne le boss.",
+  "en": "Dispel the poison, dodge puddles and the frontal, and kill the add first while the tank keeps the boss away from it.",
+  "tags": [
+   "mythique+",
+   "boss",
+   "poison"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "gNtDE2Klx0o",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Dernières salles : peur et dévoration",
+  "context": "retail, Midnight saison 2, donjon Voidscar Arena (l'arène de la Cicatrice du Vide), trash et brutalisateurs avant Charonus",
+  "steps": [
+   "Un seul mortivore hurleur par pull, interrompre sa peur.",
+   "Tuer le totem du chaman.",
+   "Gros défensif tank pendant la brutalisation (7 secondes).",
+   "Focaliser le mob ciblé par la dévoration, sinon le mini-boss se soigne et gagne 20 % de dégâts."
+  ],
+  "fr": "Ne pas prendre plusieurs mobs à peur à la fois, interrompre leur peur, et tuer le mob que le brutalisateur essaie de dévorer.",
+  "en": "Do not pull several fear casters at once, interrupt the fear, and kill the mob the brute tries to devour.",
+  "tags": [
+   "mythique+",
+   "interruption",
+   "peur"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "gNtDE2Klx0o",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Boss final Charonus",
+  "context": "retail, Midnight saison 2, donjon Voidscar Arena (l'arène de la Cicatrice du Vide), Charonus",
+  "steps": [
+   "Se placer au milieu pour bouger peu.",
+   "Les joueurs avec un orbe traversent les failles aussitôt pour les fermer.",
+   "Gros défensif tank sur le cône ; personne d'autre devant.",
+   "La personne visée par la cascade du vide s'écarte et court sans s'arrêter."
+  ],
+  "fr": "Se regrouper au milieu, faire disparaître les failles avec ses orbes sans les garder, et courir pendant la cascade du vide.",
+  "en": "Stay mid, use your orbs to close the rifts without holding them, and keep running during the void cascade.",
+  "tags": [
+   "mythique+",
+   "boss",
+   "charonus"
+  ],
+  "level": "mid"
+ }
+]

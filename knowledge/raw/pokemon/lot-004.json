@@ -1,0 +1,828 @@
+[
+ {
+  "video": "aLD2KBlmN4Q",
+  "channel": "CybertronVGC",
+  "kind": "plan",
+  "title": "Débuter en Règlement MC",
+  "context": "Pokémon Champions, VGC doubles, Règlement MC (présentation avant la sortie, méta annoncée et non encore observée)",
+  "steps": [
+   "Reprendre une équipe MA ou MB à succès",
+   "Y ajuster les nouveautés (Gorythmic, Wimessir, Pomarmotte, graines de terrain)",
+   "Sinon, partir d'un des nouveaux duos comme base"
+  ],
+  "fr": "Pour commencer le Règlement MC, partir d'une équipe MA ou MB qui a fait ses preuves et l'adapter, ou construire autour d'un des nouveaux duos.",
+  "en": "To start Regulation MC, take a proven MA or MB team and adapt it, or build around one of the new pairs.",
+  "tags": [
+   "regulation-mc",
+   "teambuilding"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "aLD2KBlmN4Q",
+  "channel": "CybertronVGC",
+  "kind": "tip",
+  "title": "Duo Gorythmic + Félinferno autour d'un méga à installer",
+  "context": "Pokémon Champions, VGC doubles, Règlement MC (présentation avant la sortie, méta annoncée et non encore observée)",
+  "steps": [],
+  "fr": "Gorythmic avec Félinferno donne deux Bluff et la récupération du Champ Herbu pour soutenir un Pokémon à boosts ; Méga-Floette est un troisième naturel.",
+  "en": "Rillaboom plus Incineroar gives double Fake Out and Grassy Terrain recovery to back a setup Pokémon; Mega Floette is a natural third.",
+  "tags": [
+   "rillaboom",
+   "incineroar",
+   "floette",
+   "fake-out"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "aLD2KBlmN4Q",
+  "channel": "CybertronVGC",
+  "kind": "plan",
+  "title": "Wimessir Bouton Fuite pour installer Distorsion",
+  "context": "Pokémon Champions, VGC doubles, Règlement MC (présentation avant la sortie, méta annoncée et non encore observée)",
+  "steps": [
+   "Ouvrir avec Wimessir (Bouton Fuite) + Sorcilence",
+   "Utiliser Par Ici tout en posant Distorsion",
+   "Quand Wimessir est visé, profiter de la sortie pour faire entrer le méga"
+  ],
+  "fr": "Wimessir tenant le Bouton Fuite, à côté d'un Sorcilence, pose le terrain, redirige pendant la Distorsion puis offre une entrée gratuite à un méga en réserve.",
+  "en": "Eject Button Indeedee next to Hatterene sets terrain, redirects while Trick Room goes up, then hands a free switch-in to a benched Mega.",
+  "tags": [
+   "indeedee",
+   "hatterene",
+   "eject-button",
+   "trick-room"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "aLD2KBlmN4Q",
+  "channel": "CybertronVGC",
+  "kind": "tip",
+  "title": "Attendre Sneasler avec graine et Délestage",
+  "context": "Pokémon Champions, VGC doubles, Règlement MC (présentation avant la sortie, méta annoncée et non encore observée)",
+  "steps": [],
+  "fr": "Farfurex peut désormais combiner Délestage avec une Graine Herbe (Gorythmic) ou une Graine Psychique (Wimessir), et jouer plus facilement Danse-Lames ou Acrobatie.",
+  "en": "Sneasler can now pair Unburden with a Grassy Seed (Rillaboom) or Psychic Seed (Indeedee), and can more easily run Swords Dance or Acrobatics.",
+  "tags": [
+   "sneasler",
+   "unburden",
+   "seeds"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "aLD2KBlmN4Q",
+  "channel": "CybertronVGC",
+  "kind": "tip",
+  "title": "Bouton Fuite dans les équipes Requiem",
+  "context": "Pokémon Champions, VGC doubles, Règlement MC (présentation avant la sortie, méta annoncée et non encore observée)",
+  "steps": [],
+  "fr": "Face à Méga-Ectoplasma Requiem, s'attendre au Bouton Fuite sur des alliés comme Félinferno ou Théffroyable, qui facilite ses sorties et retours.",
+  "en": "Against Perish Song Mega Gengar, expect Eject Button on partners such as Incineroar or Sinistcha, which helps it pivot out and back in.",
+  "tags": [
+   "gengar",
+   "perish-song",
+   "eject-button"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "aLD2KBlmN4Q",
+  "channel": "CybertronVGC",
+  "kind": "tip",
+  "title": "Méga-Drattak : couvrir la faiblesse Fée",
+  "context": "Pokémon Champions, VGC doubles, Règlement MC (présentation avant la sortie, méta annoncée et non encore observée)",
+  "steps": [],
+  "fr": "Méga-Drattak se marie bien avec Bluff ou le sable et demande des partenaires Acier ou Poison contre les types Fée.",
+  "en": "Mega Salamence pairs well with Fake Out or sand and wants Steel or Poison partners to cover Fairy types.",
+  "tags": [
+   "salamence",
+   "teambuilding",
+   "fairy"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "aLD2KBlmN4Q",
+  "channel": "CybertronVGC",
+  "kind": "tip",
+  "title": "Ne pas suivre aveuglément l'indicateur d'avantage",
+  "context": "Pokémon Champions, aperçu d'équipe",
+  "steps": [],
+  "fr": "L'indicateur d'avantage à l'aperçu d'équipe ne regarde qu'une partie du matchup : Scalpereur, par exemple, profite de Félinferno grâce à Acharné.",
+  "en": "The team preview advantage overlay only tells part of the story: Kingambit, for instance, welcomes Incineroar thanks to Defiant.",
+  "tags": [
+   "team-preview",
+   "kingambit",
+   "incineroar"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "fp42NJ4io7o",
+  "channel": "CybertronVGC",
+  "kind": "build",
+  "title": "Méga-Étouraptor : set courant",
+  "context": "Pokémon Champions, VGC doubles, Règlement MB ; set partiel en répartition (PV et Vitesse au maximum)",
+  "steps": [
+   "Close Combat",
+   "Rapace (ou Double Volée pour percer les Ceinture Force)",
+   "Abri",
+   "Vent Arrière ou Atterrissage",
+   "Répartition : PV au maximum et Vitesse au maximum"
+  ],
+  "fr": "Étouraptor apporte Intimidation avant la méga puis Contestation après, avec Vitesse au maximum pour ne pas perdre le miroir.",
+  "en": "Staraptor brings Intimidate before Mega Evolving and Contrary after, with max Speed so it does not lose the mirror.",
+  "tags": [
+   "staraptor",
+   "set",
+   "mega"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "fp42NJ4io7o",
+  "channel": "CybertronVGC",
+  "kind": "plan",
+  "title": "Garder Méga-Étouraptor comme méga flexible",
+  "context": "Pokémon Champions, VGC doubles, Règlement MB",
+  "steps": [
+   "Prévoir un second méga dans l'équipe",
+   "Selon le matchup, méga-évoluer l'un ou l'autre",
+   "Ne pas systématiquement ouvrir avec Étouraptor plus un booster",
+   "Accumuler les boosts de Défense avec Close Combat en fin de partie"
+  ],
+  "fr": "Étouraptor fonctionne mieux à côté d'un second méga : on peut l'amener seulement pour Intimidation et Vent Arrière, ou le garder pour le milieu et la fin de partie.",
+  "en": "Staraptor works best next to a second Mega: bring it just for Intimidate and Tailwind, or hold it for the mid to late game.",
+  "tags": [
+   "staraptor",
+   "game-plan"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "fp42NJ4io7o",
+  "channel": "CybertronVGC",
+  "kind": "counter",
+  "title": "Contrer Méga-Étouraptor avec Corvaillus Armure Miroir",
+  "context": "Pokémon Champions, VGC doubles, Règlement MB",
+  "steps": [
+   "Amener Corvaillus (Armure Miroir, Restes)",
+   "Renvoyer l'Intimidation d'Étouraptor en début de partie",
+   "Frapper avec Rapace",
+   "Poser Vent Arrière pour que les alliés le dépassent"
+  ],
+  "fr": "Corvaillus Armure Miroir aux Restes renvoie Intimidation, et son Rapace fait plus de la moitié des PV d'un Étouraptor même à +1 en Défense.",
+  "en": "Mirror Armor Leftovers Corviknight bounces Intimidate, and its Brave Bird does over half to a Staraptor even at +1 Defense.",
+  "tags": [
+   "staraptor",
+   "corviknight",
+   "counter"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "fp42NJ4io7o",
+  "channel": "CybertronVGC",
+  "kind": "build",
+  "title": "Carchacrok spécial dans le sable",
+  "context": "Pokémon Champions, VGC doubles, Règlement MB ; avec Tyranocif Mouchoir Choix",
+  "steps": [
+   "Telluriforce",
+   "Rayon Gemme",
+   "Draco-Météore",
+   "Abri",
+   "Vitesse : dépasser les base 85 à vitesse neutre maximale (Ékaïser, Pondralugon)",
+   "Un peu de PV pour survivre à une Draco-Griffe Orbe Vie, le reste en Attaque Spéciale",
+   "Associer à Tyranocif Mouchoir Choix pour le sable"
+  ],
+  "fr": "Méga-Carchacrok spécial ignore Intimidation et, sous le sable, met KO d'un coup Pondralugon, Scalpereur, Gromago et Dracaufeu.",
+  "en": "Special Mega Garchomp ignores Intimidate and, in sand, one-shots Archaludon, Kingambit, Gholdengo and Charizard.",
+  "tags": [
+   "garchomp",
+   "sand",
+   "set"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "fp42NJ4io7o",
+  "channel": "CybertronVGC",
+  "kind": "build",
+  "title": "Farfaduvet très résistant avec Charme et Mur Lumière",
+  "context": "Pokémon Champions, VGC doubles, Règlement MB",
+  "steps": [
+   "Baie Chocco",
+   "Charme et Mur Lumière à la place de deux attaques classiques (dont Abri)",
+   "Forte Défense et PV pour toujours survivre à une Tête de Fer de Scalpereur",
+   "Charme sur Méga-Étouraptor allié pour le booster via Contestation, ou sur un adversaire pour baisser son Attaque"
+  ],
+  "fr": "Ce Farfaduvet sans Abri, avec Baie Chocco, survit à Bluff plus une attaque et, sous Mur Lumière, à une Ball'Météo de Dracaufeu.",
+  "en": "This Protect-less Occa Berry Whimsicott survives Fake Out plus an attack and, behind Light Screen, a Charizard Weather Ball.",
+  "tags": [
+   "whimsicott",
+   "set",
+   "support"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "fp42NJ4io7o",
+  "channel": "CybertronVGC",
+  "kind": "reflex",
+  "title": "Voir une Ceinture Force ailleurs change Farfaduvet",
+  "context": "Pokémon Champions, VGC doubles, Règlement MB",
+  "steps": [],
+  "fr": "Si l'équipe adverse a un autre porteur probable de Ceinture Force (Floréclat par exemple) ou un Baie Chocco affiché, attends-toi à un Farfaduvet très résistant ; l'inverse existe aussi, avec la Ceinture sur Farfaduvet et une méga-gemme sur Floréclat.",
+  "en": "If another likely Focus Sash holder is on the team (Glimmora for example), expect a bulky Whimsicott; the reverse also happens, with Sash on Whimsicott and a Mega Stone on Glimmora.",
+  "tags": [
+   "whimsicott",
+   "glimmora",
+   "items"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "fp42NJ4io7o",
+  "channel": "CybertronVGC",
+  "kind": "build",
+  "title": "Ékaïser Orbe Vie",
+  "context": "Pokémon Champions, VGC doubles, Règlement MB ; partiel (répartition non précisée)",
+  "steps": [
+   "Objet : Orbe Vie (Restes pour une version à boosts)",
+   "Envelocape (Anti-Bruit possible)",
+   "Dracacophonie",
+   "Aurasphère",
+   "Onde Vide en priorité",
+   "Partenaires : Farfaduvet, Angoliath, Feunard d'Alola"
+  ],
+  "fr": "Ékaïser Orbe Vie frappe très fort et perce les Acier avec ses attaques Combat ; il lui faut des alliés qui chassent les Fées.",
+  "en": "Life Orb Kommo-o hits very hard and breaks Steel types with its Fighting moves; it needs partners that handle Fairies.",
+  "tags": [
+   "kommo-o",
+   "set"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "fp42NJ4io7o",
+  "channel": "CybertronVGC",
+  "kind": "plan",
+  "title": "Duo Méga-Goupelin + Méga-Étouraptor",
+  "context": "Pokémon Champions, VGC doubles, Règlement MB ; composition gagnante d'un tournoi en ligne de plus de 200 joueurs",
+  "steps": [
+   "Équipe : Farfaduvet, Carchacrok, Scorvol, Scalpereur, Goupelin, Étouraptor",
+   "Face aux Ténèbres, choisir Étouraptor (avec Carchacrok)",
+   "Face aux Fées, choisir Goupelin",
+   "Vent Arrière de Farfaduvet pour la vitesse",
+   "Un Charme sur Étouraptor peut suffire à prendre le contrôle de la partie"
+  ],
+  "fr": "Les deux méga se couvrent : Étouraptor et Carchacrok gèrent Félinferno et Tyranocif, Goupelin résiste aux Fées.",
+  "en": "The two Megas cover each other: Staraptor and Garchomp handle Incineroar and Tyranitar, Delphox resists Fairies.",
+  "tags": [
+   "delphox",
+   "staraptor",
+   "whimsicott",
+   "team"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "nl7J2IYG2Ic",
+  "channel": "CybertronVGC",
+  "kind": "plan",
+  "title": "Méga-Floette avec Théffroyable et Félinferno",
+  "context": "Pokémon Champions, VGC doubles, Règlement MB, équipes du top 100 du classement (fin de la 2e saison) ; équipe n°1, version recréée",
+  "steps": [
+   "Protéger Floette avec Par Ici (Théffroyable) et Bluff (Félinferno, Farfurex)",
+   "Monter Plénitude ; Coaching de Farfurex pour renforcer la Défense",
+   "Ajouter Coup d'Main de Félinferno (Restes) pour les KO",
+   "Méga-évoluer Carchacrok seulement si c'est le meilleur choix"
+  ],
+  "fr": "Floette s'installe avec Plénitude derrière Par Ici et deux Bluff, puis Coup d'Main rend Vampibaiser capable de mettre KO en se soignant ; Carchacrok peut méga-évoluer ou non.",
+  "en": "Floette sets up Calm Mind behind redirection and double Fake Out, then Helping Hand lets Draining Kiss KO while healing; Garchomp can Mega or not.",
+  "tags": [
+   "floette",
+   "incineroar",
+   "sinistcha",
+   "sneasler",
+   "garchomp"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "nl7J2IYG2Ic",
+  "channel": "CybertronVGC",
+  "kind": "counter",
+  "title": "Ruse de Farfurex contre les ouvertures Farfaduvet",
+  "context": "Pokémon Champions, VGC doubles, Règlement MB, équipes du top 100 du classement (fin de la 2e saison) ; surtout en Bo1 ; équipe Momartik + Dracolosse",
+  "steps": [
+   "Ouvrir Farfurex + Dracolosse",
+   "Farfurex utilise Ruse sur Farfaduvet",
+   "Dracolosse utilise Canicule pour le KO",
+   "Jouer la partie à 4 contre 3 sans Vent Arrière adverse"
+  ],
+  "fr": "Farfaduvet se protège souvent devant Farfurex par peur de Bluff : Ruse brise l'Abri et la Canicule de Dracolosse l'achève avant Vent Arrière.",
+  "en": "Whimsicott often Protects in front of Sneasler fearing Fake Out: Feint breaks it and Dragonite's Heat Wave finishes it before Tailwind.",
+  "tags": [
+   "sneasler",
+   "feint",
+   "whimsicott",
+   "dragonite"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "nl7J2IYG2Ic",
+  "channel": "CybertronVGC",
+  "kind": "plan",
+  "title": "Double méga Momartik / Dracolosse",
+  "context": "Pokémon Champions, VGC doubles, Règlement MB, équipes du top 100 du classement (fin de la 2e saison) ; top 5 deux saisons de suite",
+  "steps": [
+   "Attaquants : Farfurex (Ceinture Force), Paragruel, Carchacrok (Baie Selro), Scalpereur (Baie Pomroz)",
+   "Dracolosse : Dracochoc et Canicule",
+   "Contre la pluie, choisir Momartik pour sa météo",
+   "Scalpereur a un peu de Vitesse pour dépasser les autres Scalpereur"
+  ],
+  "fr": "Méga-Dracolosse, très résistant avec Multiécaille, et Méga-Momartik offensive se couvrent ; on choisit le méga selon le matchup, Momartik pour reprendre la météo contre la pluie.",
+  "en": "Bulky Multiscale Mega Dragonite and offensive Mega Froslass cover each other; pick by matchup, Froslass to seize weather against rain.",
+  "tags": [
+   "froslass",
+   "dragonite",
+   "team"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "nl7J2IYG2Ic",
+  "channel": "CybertronVGC",
+  "kind": "reflex",
+  "title": "Se méfier d'un Scalpereur en Défense Spéciale",
+  "context": "Pokémon Champions, VGC doubles, Règlement MB, équipes du top 100 du classement (fin de la 2e saison)",
+  "steps": [],
+  "fr": "Face à une équipe Méga-Floette / Dracaufeu, ne compte pas mettre Scalpereur KO avec une seule attaque spéciale : certains sont en PV et Défense Spéciale presque maximum et ripostent avec Tête de Fer.",
+  "en": "Against Mega Floette / Charizard teams, do not count on one special hit to KO Kingambit: some run near max HP and Special Defense and retaliate with Iron Head.",
+  "tags": [
+   "kingambit",
+   "spread",
+   "damage-calc"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "nl7J2IYG2Ic",
+  "channel": "CybertronVGC",
+  "kind": "reflex",
+  "title": "Scalpereur à Danse-Lames : ne pas lui offrir de tour",
+  "context": "Pokémon Champions, VGC doubles, Règlement MB, équipes du top 100 du classement (fin de la 2e saison) ; équipe Méga-Raichu + Méga-Jungko",
+  "steps": [],
+  "fr": "Contre Scalpereur Orbe Vie à Danse-Lames, évite le tour passif : à +2, son Coup Bas peut balayer l'équipe.",
+  "en": "Against Life Orb Swords Dance Kingambit, avoid a passive turn: at +2 its Sucker Punch can sweep.",
+  "tags": [
+   "kingambit",
+   "swords-dance",
+   "sucker-punch"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "nl7J2IYG2Ic",
+  "channel": "CybertronVGC",
+  "kind": "build",
+  "title": "Méga-Tortank tout offensif avec Famignol",
+  "context": "Pokémon Champions, VGC doubles, Règlement MB, équipes du top 100 du classement (fin de la 2e saison)",
+  "steps": [
+   "Tortank : Giclédo, Vibrobscur, Aurasphère, Abri",
+   "Famignol (Garde-Amie) : Croc Fatal et Par Ici",
+   "Flambusard : Vent Arrière",
+   "Vitesse et attaque au maximum sur presque toute l'équipe",
+   "Entamer avec Croc Fatal puis finir avec Tortank"
+  ],
+  "fr": "Sans Exuviation ni Bluff, Tortank frappe immédiatement, soutenu par Famignol (Garde-Amie, Croc Fatal) et le Vent Arrière de Flambusard.",
+  "en": "With no Shell Smash or Fake Out, Blastoise attacks at once, backed by Friend Guard Super Fang Maushold and Talonflame's Tailwind.",
+  "tags": [
+   "blastoise",
+   "maushold",
+   "set"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "nl7J2IYG2Ic",
+  "channel": "CybertronVGC",
+  "kind": "tip",
+  "title": "Méga-Mysdibule jouable sous Vent Arrière",
+  "context": "Pokémon Champions, VGC doubles, Règlement MB, équipes du top 100 du classement (fin de la 2e saison) ; duo Méga-Tortank + Méga-Mysdibule",
+  "steps": [],
+  "fr": "Avec 85 de Vitesse, Méga-Mysdibule atteint 170 sous Vent Arrière et dépasse d'un point un Carchacrok Jovial maximum : elle n'est pas réservée à Distorsion.",
+  "en": "At 85 Speed, Mega Mawile reaches 170 in Tailwind, one above max Jolly Garchomp: it is not only a Trick Room Pokémon.",
+  "tags": [
+   "mawile",
+   "speed",
+   "tailwind"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "nl7J2IYG2Ic",
+  "channel": "CybertronVGC",
+  "kind": "plan",
+  "title": "Distorsion avec Kangourex, et Dracaufeu hors Distorsion",
+  "context": "Pokémon Champions, VGC doubles, Règlement MB, équipes du top 100 du classement (fin de la 2e saison) ; équipe de Johnny",
+  "steps": [
+   "Ouverture Distorsion : Kangourex ou Félinferno (Bluff) + Farigiraf ou Sorcilence",
+   "Ouverture offensive : Dracaufeu + Félinferno, Farigiraf ou Sorcilence",
+   "Surchauffe de Dracaufeu pour un KO immédiat, puis le retirer une fois Distorsion posée",
+   "Telluriforce sur Chartor pour toucher les Feu"
+  ],
+  "fr": "Kangourex ou Félinferno installe Distorsion avec Farigiraf ou Sorcilence, tandis que Dracaufeu offre un mode rapide et Chartor dispute la météo.",
+  "en": "Kangaskhan or Incineroar sets Trick Room with Farigiraf or Hatterene, while Charizard gives a fast mode and Torkoal contests weather.",
+  "tags": [
+   "kangaskhan",
+   "charizard",
+   "torkoal",
+   "trick-room"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "nl7J2IYG2Ic",
+  "channel": "CybertronVGC",
+  "kind": "plan",
+  "title": "Sable et poison avec Méga-Étouraptor en fin de partie",
+  "context": "Pokémon Champions, VGC doubles, Règlement MB, équipes du top 100 du classement (fin de la 2e saison) ; composition atypique, difficile à piloter (un nom de poseur de poison est mal transcrit)",
+  "steps": [
+   "Poser poison et sable d'entrée",
+   "Gromago : Clonage (bloque Coup Bas) et Exploforce pour Scalpereur et Félinferno",
+   "Hippodocus à Vitesse minimale : utile même sous Distorsion adverse",
+   "Faire entrer Étouraptor tard et enchaîner les boosts avec Close Combat"
+  ],
+  "fr": "On cumule poison et sable avec un Pokémon à Débris Toxiques, Hippodocus et Gromago à Clonage, puis Étouraptor entre quand l'adversaire est à 50-60 % de PV.",
+  "en": "Stack poison and sand with a Toxic Debris user, Hippowdon and Substitute Gromago, then bring Staraptor once foes are around half HP.",
+  "tags": [
+   "sand",
+   "poison",
+   "staraptor",
+   "hippowdon",
+   "gholdengo"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "nl7J2IYG2Ic",
+  "channel": "CybertronVGC",
+  "kind": "plan",
+  "title": "Méga-Ptéra + Cizayox Orbe Vie",
+  "context": "Pokémon Champions, VGC doubles, Règlement MB, équipes du top 100 du classement (fin de la 2e saison) ; duo peu courant, avec Méga-Goupelin",
+  "steps": [
+   "Ouvrir Ptéra + Cizayox pour maximiser les dégâts",
+   "Cizayox : Close Combat contre Scalpereur et Félinferno, Sabotage contre Paragruel et Gromago",
+   "Contre Distorsion : Félinferno Provoc + Goupelin Machination"
+  ],
+  "fr": "Cizayox Orbe Vie (Close Combat, Sabotage) abat les Acier qui bloquent Ptéra ; le duo marche contre Farfaduvet, Dracaufeu, Floette et Paragruel.",
+  "en": "Life Orb Scizor (Close Combat, Knock Off) takes down the Steels that wall Aerodactyl; the pair does well into Whimsicott, Charizard, Floette, Basculegion.",
+  "tags": [
+   "aerodactyl",
+   "scizor",
+   "delphox"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "xejp0LfrKHo",
+  "channel": "CybertronVGC",
+  "kind": "reflex",
+  "title": "Contre Raichu inconnu : envisager Encore",
+  "context": "AUTRE FORMAT : Draft League (Wolf Draft League), Pokémon Champions, Règlement MA ; pas la méta VGC standard",
+  "steps": [],
+  "fr": "Contre un Raichu dont tu ne connais pas les attaques, suppose Bluff, Ruse, Exploforce, Encore, une attaque Électrik et Psyko tant que tu n'as pas vu le contraire, surtout avant de te protéger.",
+  "en": "Against an unknown Raichu, assume Fake Out, Feint, Focus Blast, Encore, an Electric move and Psychic until proven otherwise, especially before using Protect.",
+  "tags": [
+   "raichu",
+   "encore",
+   "protect"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "xejp0LfrKHo",
+  "channel": "CybertronVGC",
+  "kind": "reflex",
+  "title": "Vérifier le calcul avant un Coup Bas décisif",
+  "context": "AUTRE FORMAT : Draft League (Wolf Draft League), Pokémon Champions, Règlement MA ; pas la méta VGC standard",
+  "steps": [],
+  "fr": "Avant de miser le tour sur un KO avec un Pokémon peu puissant, vérifie le calcul : ici Coatox avec Coup d'Main et Coup Bas ne mettait pas Paragruel KO, il fallait viser l'autre cible.",
+  "en": "Before betting a turn on a KO with a weak attacker, check the calc: here Helping Hand Sucker Punch from Toxicroak did not KO Basculegion, the other target was right.",
+  "tags": [
+   "damage-calc",
+   "toxicroak",
+   "targeting"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "xejp0LfrKHo",
+  "channel": "CybertronVGC",
+  "kind": "reflex",
+  "title": "Baie anti-type insuffisante contre un STAB",
+  "context": "AUTRE FORMAT : Draft League (Wolf Draft League), Pokémon Champions, Règlement MA ; pas la méta VGC standard",
+  "steps": [],
+  "fr": "Ne compte pas sur une Baie Yapap pour sauver un Pokémon frêle : contre un vrai Psy comme Carmadura, l'attaque avec STAB passe quand même.",
+  "en": "Do not rely on a Payapa Berry to save a frail Pokémon: a STAB Psychic from a real Psychic type like Armarouge still gets through.",
+  "tags": [
+   "berry",
+   "bulk",
+   "armarouge"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "xejp0LfrKHo",
+  "channel": "CybertronVGC",
+  "kind": "tip",
+  "title": "En ligue, ne pas tout révéler avant les playoffs",
+  "context": "AUTRE FORMAT : Draft League (Wolf Draft League), Pokémon Champions, Règlement MA ; pas la méta VGC standard",
+  "steps": [],
+  "fr": "Quand un match n'a pas d'enjeu et qu'une revanche est probable, garde tes meilleures stratégies : la surprise compte beaucoup en Draft.",
+  "en": "When a match has no stakes and a rematch is likely, hold back your best strategies: surprise matters a lot in draft.",
+  "tags": [
+   "draft",
+   "preparation"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "xejp0LfrKHo",
+  "channel": "CybertronVGC",
+  "kind": "plan",
+  "title": "Garder Braségali en réserve pour balayer",
+  "context": "AUTRE CONTEXTE : second combat montré en fin de vidéo, format non précisé ; adversaire Farfaduvet, Nymphali, Scalpereur, Dracaufeu, Paragruel, Carchacrok",
+  "steps": [
+   "Ouvrir Dracolosse (Ceinture Force) + Nymphali, Braségali et Miascarade derrière",
+   "Éliminer Farfaduvet en priorité (Encore gêne Braségali)",
+   "Vitesse Extrême passe avant Encore",
+   "Faire entrer Braségali avec Abri pour gagner un boost",
+   "Achever Dracaufeu à Vitesse Extrême s'il n'a pas méga-évolué et que Boutefeu ne suffit pas"
+  ],
+  "fr": "Braségali n'ouvre pas : Dracolosse Ceinture Force et Nymphali encaissent le Vent Arrière, puis Braségali entre protégé par Vitesse Extrême pour accumuler Turbo.",
+  "en": "Do not lead Blaziken: Focus Sash Dragonite and Sylveon weather the Tailwind, then Blaziken comes in covered by Extreme Speed to stack Speed Boost.",
+  "tags": [
+   "blaziken",
+   "dragonite",
+   "extreme-speed",
+   "speed-boost"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "-Pp2Hyv1xa4",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Équipe Méga-Oniglali Explosion",
+  "context": "Pokémon Champions, classement doubles, équipe Méga-Oniglali (règlement non précisé) ; partiel (certaines attaques et répartitions non dites)",
+  "steps": [
+   "Méga-Oniglali : Explosion, Plaquage, Chute de Neige ; Vitesse max (152 après méga)",
+   "Pomarmotte (Ballon) : Bluff, Close Combat, Double Décharge, Second Souffle ; Vitesse max",
+   "Wimessir Timide (Champ Psychique) : Possessif, Distorsion, Vaste Pouvoir, Mégaphone",
+   "Carchacrok Orbe Vie : Séisme, Trépignement, Éboulement, sans Draco-Griffe",
+   "Flambusard Ceinture Pro : Vent Arrière, Rapace, Boutefeu",
+   "Paragruel Eau Mystique (Adaptabilité) : Aquatacle, Hommage Posthume"
+  ],
+  "fr": "Oniglali devient Peau Gelée : son Explosion passe en Glace avec bonus, entouré de Vent Arrière et d'un Wimessir anti-Distorsion et anti-attaques de zone.",
+  "en": "Glalie gains Refrigerate on Mega Evolving, turning Explosion into boosted Ice damage, backed by Tailwind and an Imprison Indeedee.",
+  "tags": [
+   "glalie",
+   "explosion",
+   "team"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "-Pp2Hyv1xa4",
+  "channel": "HARI",
+  "kind": "plan",
+  "title": "Ouvrir pour entamer, finir avec Explosion",
+  "context": "Pokémon Champions, classement doubles, équipe Méga-Oniglali (règlement non précisé)",
+  "steps": [
+   "Ouvrir Flambusard + Carchacrok pour faire des dégâts et forcer les entrées",
+   "Garder Oniglali tant que Félinferno ou un Acier rapide peut le bloquer",
+   "Retirer d'abord Félinferno, qui résiste à la Glace",
+   "Contre les équipes lentes, Wimessir bloque Distorsion avec Possessif",
+   "Sous Vent Arrière ou avec l'avantage, finir avec Explosion"
+  ],
+  "fr": "Flambusard et Carchacrok créent l'avance, Oniglali entre quand il a des cibles (Gorythmic, Carchacrok, Dracaufeu) et termine avec Explosion.",
+  "en": "Talonflame and Garchomp build the lead, Glalie enters when it has targets (Rillaboom, Garchomp, Charizard) and closes with Explosion.",
+  "tags": [
+   "glalie",
+   "tailwind",
+   "game-plan"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "-Pp2Hyv1xa4",
+  "channel": "HARI",
+  "kind": "counter",
+  "title": "Wimessir Possessif contre Distorsion, Gardevoir et Nymphali",
+  "context": "Pokémon Champions, classement doubles, équipe Méga-Oniglali (règlement non précisé)",
+  "steps": [
+   "Jouer Wimessir avec une Vitesse maximale (Timide)",
+   "Utiliser Possessif avant que Gardevoir ou Nymphali n'attaque",
+   "Distorsion, Vaste Pouvoir et Mégaphone adverses deviennent inutilisables"
+  ],
+  "fr": "Possessif sur un Wimessir qui connaît Distorsion, Vaste Pouvoir et Mégaphone empêche l'adversaire d'utiliser ces mêmes attaques.",
+  "en": "Imprison on an Indeedee that knows Trick Room, Expanding Force and Hyper Voice stops the opponent from using those moves.",
+  "tags": [
+   "indeedee",
+   "imprison",
+   "trick-room",
+   "gardevoir",
+   "sylveon"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "-Pp2Hyv1xa4",
+  "channel": "HARI",
+  "kind": "reflex",
+  "title": "Explosion en dernier KO fait perdre",
+  "context": "Pokémon Champions, toutes parties avec Explosion",
+  "steps": [],
+  "fr": "Si ton Explosion met KO les derniers Pokémon adverses et te laisse sans Pokémon, c'est toi qui perds : garde un allié en vie avant de finir avec.",
+  "en": "If your Explosion KOs the last foes and leaves you with no Pokémon, you lose: keep an ally alive before closing with it.",
+  "tags": [
+   "explosion",
+   "rules"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "-Pp2Hyv1xa4",
+  "channel": "HARI",
+  "kind": "reflex",
+  "title": "Oniglali : retarder la méga contre la peur",
+  "context": "Pokémon Champions, classement doubles, équipe Méga-Oniglali (règlement non précisé)",
+  "steps": [],
+  "fr": "Quand on risque de te faire flancher (Éboulement), ne méga-évolue pas tout de suite : Attention protège Oniglali du flinch et de l'Intimidation avant la méga.",
+  "en": "When flinching is a risk (Rock Slide), delay Mega Evolution: Inner Focus protects Glalie from flinch and Intimidate before it Megas.",
+  "tags": [
+   "glalie",
+   "inner-focus",
+   "flinch"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "-Pp2Hyv1xa4",
+  "channel": "HARI",
+  "kind": "tip",
+  "title": "Second Souffle relance un méga",
+  "context": "Pokémon Champions, classement doubles, équipe Méga-Oniglali (règlement non précisé)",
+  "steps": [],
+  "fr": "Pomarmotte peut ranimer avec Second Souffle un méga tombé, qui revient sous sa forme méga ; il ne peut pas se ranimer lui-même.",
+  "en": "Pawmot's Revival Blessing can bring back a fainted Mega, which returns still Mega Evolved; Pawmot cannot revive itself.",
+  "tags": [
+   "pawmot",
+   "revival-blessing",
+   "mega"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "fMDXOsKfZMQ",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Équipe pluie Bekipan + Paragruel femelle",
+  "context": "Pokémon Champions, Règlement MC (d'après le commentaire), équipe pluie recréée de celle de Marcus Dion ; partiel (version recréée, répartitions incomplètes)",
+  "steps": [
+   "Bekipan (Roche Humide ou Baie Sitrus, Crachin) : Coup d'Main, Garde Large ; PV et défense",
+   "Paragruel femelle Modeste (Glissade, Ceinture Force) : Laser Glace, Ball'Ombre, Ocroupi",
+   "Pondralugon (nature Défense, Défense Spéciale presque max, Restes) : Fulgurayon, Dracochoc, Aurasphère, Abri",
+   "Méga-Sarmuraï : Vampirisme, Coup Bas, Abri ; nature Attaque",
+   "Farfurex (Herbe Blanche, Délestage, Vitesse max) : Close Combat, Éboulement",
+   "Méga-Floette offensive, Vitesse max : Pouvoir Lunaire, Lumière du Néant"
+  ],
+  "fr": "Bekipan Roche Humide pose une longue pluie pour Paragruel femelle à Glissade et Pondralugon, avec Méga-Sarmuraï, Farfurex et Méga-Floette.",
+  "en": "Damp Rock Pelipper sets long rain for Swift Swim female Basculegion and Archaludon, with Mega Golisopod, Sneasler and Mega Floette.",
+  "tags": [
+   "rain",
+   "pelipper",
+   "basculegion",
+   "archaludon",
+   "golisopod",
+   "team"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "fMDXOsKfZMQ",
+  "channel": "HARI",
+  "kind": "tip",
+  "title": "Roche Humide : une exception qui marche ici",
+  "context": "Pokémon Champions, Règlement MC (d'après le commentaire), équipe pluie recréée de celle de Marcus Dion",
+  "steps": [],
+  "fr": "La Roche Humide fait durer la pluie 8 tours au lieu de 5, ce qui la rend dure à temporiser si la météo n'est pas contestée ; ailleurs, les objets roches sont rarement rentables.",
+  "en": "Damp Rock makes rain last 8 turns instead of 5, hard to stall out if weather is not contested; elsewhere weather rocks are rarely worth it.",
+  "tags": [
+   "rain",
+   "damp-rock",
+   "items"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "fMDXOsKfZMQ",
+  "channel": "HARI",
+  "kind": "tip",
+  "title": "Paragruel mâle ou femelle",
+  "context": "Pokémon Champions",
+  "steps": [],
+  "fr": "La femelle tape sur le spécial, ignore donc Intimidation et profite de Laser Glace ; le mâle tape plus fort sur le physique, surtout avec Adaptabilité.",
+  "en": "The female attacks specially, so it ignores Intimidate and can use Ice Beam; the male hits harder physically, especially with Adaptability.",
+  "tags": [
+   "basculegion",
+   "set"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "fMDXOsKfZMQ",
+  "channel": "HARI",
+  "kind": "plan",
+  "title": "Miroir pluie : gagner par la tenue de Pondralugon",
+  "context": "Pokémon Champions, Règlement MC (d'après le commentaire), équipe pluie recréée de celle de Marcus Dion ; miroir contre une version avec Laggron",
+  "steps": [
+   "Ouvrir Pondralugon + Paragruel",
+   "Garder Sarmuraï (Coup Bas) derrière",
+   "Abri sur Pondralugon quand il est visé par Ball'Ombre",
+   "Ne pas sortir Bekipan s'il est victime des Pokémon adverses",
+   "Flinch d'Éboulement et Vampirisme pour punir Laggron"
+  ],
+  "fr": "Protéger ton Pondralugon des coups inutiles, accumuler les boosts d'Endurance avec les Restes, puis entrer Sarmuraï et garder l'avance de PV.",
+  "en": "Spare your Archaludon needless damage, stack Stamina boosts with Leftovers, then bring Golisopod and keep the HP lead.",
+  "tags": [
+   "rain",
+   "mirror",
+   "archaludon",
+   "stamina"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "fMDXOsKfZMQ",
+  "channel": "HARI",
+  "kind": "plan",
+  "title": "Contre Ékaïser + Gromago",
+  "context": "Pokémon Champions, Règlement MC (d'après le commentaire), équipe pluie recréée de celle de Marcus Dion ; adversaire Ékaïser, Gromago, Gorythmic, Méga-Drattak, Arcanin, Farfurex",
+  "steps": [
+   "Ouvrir Bekipan + Paragruel femelle : Coup d'Main puis Laser Glace sur Ékaïser",
+   "Bekipan résiste assez au Martobois de Gorythmic pour rester",
+   "Pondralugon entre sur Gorythmic ou le Mégaphone de Drattak et monte ses boosts",
+   "Garder Sarmuraï : son Coup Bas menace Gromago"
+  ],
+  "fr": "Maintenir la pression sur Ékaïser pour qu'il ne puisse pas utiliser Dracacophonie, et faire entrer Pondralugon sur les attaques qu'il encaisse.",
+  "en": "Keep pressure on Kommo-o so it cannot afford Clanging Scales, and switch Archaludon into the hits it tanks.",
+  "tags": [
+   "kommo-o",
+   "gholdengo",
+   "archaludon"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "fMDXOsKfZMQ",
+  "channel": "HARI",
+  "kind": "reflex",
+  "title": "Laser Glace de Paragruel contre Drattak et Carchacrok",
+  "context": "Pokémon Champions, Règlement MC (d'après le commentaire), équipe pluie recréée de celle de Marcus Dion",
+  "steps": [],
+  "fr": "Quand Drattak ou Carchacrok est en face sous la pluie, Paragruel femelle les dépasse grâce à Glissade : Laser Glace, qui les dissuade même d'entrer.",
+  "en": "When Salamence or Garchomp is out in rain, Swift Swim female Basculegion outspeeds: click Ice Beam, which even deters them from coming.",
+  "tags": [
+   "basculegion",
+   "salamence",
+   "garchomp",
+   "ice-beam"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "fMDXOsKfZMQ",
+  "channel": "HARI",
+  "kind": "reflex",
+  "title": "Farfurex Herbe Blanche contre Intimidation",
+  "context": "Pokémon Champions, Règlement MC (d'après le commentaire), équipe pluie recréée de celle de Marcus Dion ; adversaire avec Drattak",
+  "steps": [],
+  "fr": "Si l'adversaire a une Intimidation comme Drattak, garde Farfurex Herbe Blanche en fin de partie : il annule la baisse, dépasse avec Délestage et frappe à Éboulement.",
+  "en": "Against an Intimidator like Salamence, keep White Herb Sneasler for the endgame: it erases the drop, outspeeds via Unburden and fires Rock Slide.",
+  "tags": [
+   "sneasler",
+   "white-herb",
+   "unburden",
+   "intimidate"
+  ],
+  "level": "high"
+ }
+]

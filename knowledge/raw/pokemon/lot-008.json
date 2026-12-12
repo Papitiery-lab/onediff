@@ -1,0 +1,540 @@
+[
+ {
+  "video": "_mZ4GBL-6lk",
+  "channel": "RashidVGC",
+  "kind": "build",
+  "title": "Équipe stall Lilliput + Boost à talent Farceur",
+  "context": "Pokémon Champions, format double (autre format que le simple 3v3) ; équipe partielle (EV, natures et la plupart des objets non donnés ; forme de Qwilfish non précisée)",
+  "steps": [
+   "Qwilfish (Intimidation) : Lilliput, Stockage, Repos, Baie Sitrus ; c'est le Pokémon qui accumule les boosts",
+   "Mistigrix (Farceur) : Échange de talent, Zénith, Bâillement",
+   "Trousselin (Farceur) : Boost pour copier les hausses de l'allié, Clonage, Plénitude, Multitoxik",
+   "Méga-Ténéfix : Boost puis attaques qui soignent (Vampibaiser, Giga-Sangsue), principal finisseur"
+  ],
+  "fr": "Une équipe défensive qui empile esquive et défenses sur Qwilfish, puis les copie avec Boost sur Trousselin et Ténéfix.",
+  "en": "A stall team that stacks evasion and defenses on Qwilfish, then copies them with Psych Up onto Klefki and Sableye.",
+  "tags": [
+   "Qwilfish",
+   "Mistigrix",
+   "Trousselin",
+   "Ténéfix",
+   "stall",
+   "Lilliput",
+   "Farceur"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "_mZ4GBL-6lk",
+  "channel": "RashidVGC",
+  "kind": "plan",
+  "title": "Plan du stall : voler le talent Farceur puis copier les boosts",
+  "context": "Pokémon Champions, format double (autre format que le simple 3v3)",
+  "steps": [
+   "Au début, utiliser Échange avec Mistigrix : Qwilfish gagne Farceur et Intimidation se redéclenche sur les adversaires",
+   "Endormir les menaces avec Bâillement pendant que Qwilfish enchaîne Lilliput",
+   "Placer les trois Stockage (Repos en secours)",
+   "Faire entrer Trousselin ou Ténéfix et utiliser Boost pour copier toutes les hausses",
+   "Poser Clonage, monter avec Plénitude, puis attaquer en se soignant"
+  ],
+  "fr": "Qwilfish prépare les boosts à l'abri de la priorité de Farceur, puis un allié les recopie et termine la partie.",
+  "en": "Qwilfish sets up behind Prankster priority, then a partner copies the boosts and closes the game.",
+  "tags": [
+   "stall",
+   "Boost",
+   "Lilliput",
+   "Bâillement"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "_mZ4GBL-6lk",
+  "channel": "RashidVGC",
+  "kind": "reflex",
+  "title": "Ne pas méga-évoluer Ténéfix trop tôt",
+  "context": "Pokémon Champions, format double (autre format que le simple 3v3)",
+  "steps": [],
+  "fr": "Tant que la priorité de Farceur est utile pour se booster, ne pas méga-évoluer Ténéfix, car la méga-évolution fait perdre ce talent.",
+  "en": "As long as you need Prankster priority to boost, do not Mega Evolve Sableye, since Mega Evolution removes that ability.",
+  "tags": [
+   "Ténéfix",
+   "Farceur",
+   "méga-évolution"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "-CamAZH1fmM",
+  "channel": "Redemption",
+  "kind": "build",
+  "title": "Équipe Salarsen avec pivots",
+  "context": "Pokémon Champions, simple 3v3 classé ; règlement MC ; partiel (EV, natures et plusieurs attaques non donnés)",
+  "steps": [
+   "Salarsen (Punk Rock, Orbe Vie) : Overdrive, Bang Sonique, Changement Vitesse, Change Éclair",
+   "Méga-Carchacrok : lead possible, Piège de Roc, Téléforce ou attaques Sol",
+   "Braségali avec Ceinture Force",
+   "Oratoria avec Baie Sitrus",
+   "Miascarade au Mouchoir Choix : Demi-Tour, Sabotage, Triple Axel",
+   "Méga-Sarmuraï : Escarmouche et Demi-Tour lent pour faire entrer Salarsen sans risque"
+  ],
+  "fr": "Équipe offensive à pivots construite pour faire entrer Salarsen et lui offrir un Changement Vitesse.",
+  "en": "Offensive pivot team built to bring Toxtricity in safely and give it a free Shift Gear.",
+  "tags": [
+   "Salarsen",
+   "Carchacrok",
+   "Braségali",
+   "Oratoria",
+   "Miascarade",
+   "Sarmuraï",
+   "pivot"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "-CamAZH1fmM",
+  "channel": "Redemption",
+  "kind": "counter",
+  "title": "Contrer Oratoria avec Salarsen",
+  "context": "Pokémon Champions, simple 3v3 classé",
+  "steps": [
+   "Faire entrer Salarsen sur une attaque d'Oratoria : Punk Rock réduit les attaques sonores comme Aria de l'Écume",
+   "Profiter de l'entrée gratuite pour utiliser Changement Vitesse",
+   "Frapper avec Overdrive",
+   "Se méfier des Oratoria qui jouent Surf, qui n'est pas réduit par Punk Rock"
+  ],
+  "fr": "Salarsen entre sur les attaques d'Oratoria, se booste et le met KO avec Overdrive.",
+  "en": "Toxtricity switches into Primarina's attacks, boosts and knocks it out with Overdrive.",
+  "tags": [
+   "Oratoria",
+   "Salarsen",
+   "Punk Rock"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "-CamAZH1fmM",
+  "channel": "Redemption",
+  "kind": "tip",
+  "title": "Bang Sonique ou Overdrive selon la cible",
+  "context": "Pokémon Champions, simple 3v3 classé ; Salarsen Punk Rock",
+  "steps": [],
+  "fr": "Sur une cible neutre, Bang Sonique fait un peu plus de dégâts qu'Overdrive chez Salarsen.",
+  "en": "Against a neutral target, Toxtricity's Boomburst hits a little harder than Overdrive.",
+  "tags": [
+   "Salarsen",
+   "Bang Sonique",
+   "Overdrive"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "-CamAZH1fmM",
+  "channel": "Redemption",
+  "kind": "reflex",
+  "title": "Face à un Demi-Tour lent possible, pivoter en chaîne pour faire entrer le sweeper",
+  "context": "Pokémon Champions, simple 3v3 classé ; équipe Salarsen",
+  "steps": [],
+  "fr": "Quand l'adversaire ne veut pas perdre le tempo, enchaîner les Demi-Tour (Sarmuraï, Miascarade) pour user son équipe et faire entrer Salarsen gratuitement.",
+  "en": "When the opponent cannot afford to lose tempo, chain U-turns (Golisopod, Meowscarada) to chip their team and bring Toxtricity in for free.",
+  "tags": [
+   "pivot",
+   "Demi-Tour",
+   "Salarsen"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "ausDjy4XiOk",
+  "channel": "Redemption",
+  "kind": "build",
+  "title": "Équipe Méga-Altaria Danse Draco",
+  "context": "Pokémon Champions, simple 3v3 classé ; partiel (répartition exacte et objets en grande partie non donnés) ; le vidéaste juge Méga-Drattak généralement meilleur",
+  "steps": [
+   "Méga-Altaria (nature qui baisse la Défense Spéciale) : Danse Draco, Damoclès, Déflagration, Atterrissage ; vitesse réglée pour dépasser Paragruel à +1",
+   "Floréclat en lead : Piège de Roc, Pics Toxiques",
+   "Oratoria plutôt résistant et offensif",
+   "Scalpereur pour finir : Danse Lames et Coup Bas",
+   "Minotaupe au Mouchoir Choix avec Brise-Moule, contre Mimiqui",
+   "Méga-Dracaufeu, pour dissuader l'adversaire de ne sortir que ses types Acier"
+  ],
+  "fr": "Poser des pièges avec Floréclat, user les réponses à Altaria, puis le faire monter avec Danse Draco.",
+  "en": "Set hazards with Glimmora, wear down the Altaria answers, then set up with Dragon Dance.",
+  "tags": [
+   "Altaria",
+   "Floréclat",
+   "Oratoria",
+   "Scalpereur",
+   "Minotaupe",
+   "Dracaufeu"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "ausDjy4XiOk",
+  "channel": "Redemption",
+  "kind": "plan",
+  "title": "Gagner avec Méga-Altaria",
+  "context": "Pokémon Champions, simple 3v3 classé",
+  "steps": [
+   "Poser Piège de Roc (et Pics Toxiques) avec Floréclat en lead",
+   "Éliminer d'abord ce qui empêche le setup, surtout Oratoria, quitte à y laisser des Pokémon",
+   "Entrer sur une cible qui menace peu Altaria et utiliser Danse Draco",
+   "Ajouter une deuxième Danse Draco pour dépasser même un Mouchoir Choix adverse, en se soignant avec Atterrissage si besoin",
+   "Finir avec Damoclès, ou Déflagration sur les types Acier"
+  ],
+  "fr": "Les dégâts d'Altaria sont moyens : il faut les pièges, des adversaires affaiblis et le boost.",
+  "en": "Altaria's damage is only average, so it needs hazards, chipped opponents and a boost.",
+  "tags": [
+   "Altaria",
+   "Danse Draco",
+   "Piège de Roc"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "ausDjy4XiOk",
+  "channel": "Redemption",
+  "kind": "tip",
+  "title": "En simple 3v3, ne pas être gourmand",
+  "context": "Pokémon Champions, simple 3v3 classé",
+  "steps": [],
+  "fr": "Quand un KO est disponible, le prendre au lieu d'ajouter un boost de plus, même si le Pokémon semble pouvoir encaisser.",
+  "en": "When a KO is available, take it instead of adding another boost, even if your Pokémon looks able to tank.",
+  "tags": [
+   "setup",
+   "3v3"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "ausDjy4XiOk",
+  "channel": "Redemption",
+  "kind": "reflex",
+  "title": "Garder en vie la réponse au sweeper adverse",
+  "context": "Pokémon Champions, simple 3v3 classé",
+  "steps": [],
+  "fr": "Quand un de tes Pokémon est le seul à bloquer le setup adverse (ex. Oratoria contre Altaria), ne pas le laisser mourir face à une menace secondaire.",
+  "en": "When one of your Pokémon is the only thing stopping the enemy setup (e.g. Primarina versus Altaria), do not lose it to a secondary threat.",
+  "tags": [
+   "placement",
+   "préservation"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "DhnmQ-M33bc",
+  "channel": "Redemption",
+  "kind": "build",
+  "title": "Équipe Méga-Branette Farceur + Second Souffle",
+  "context": "Pokémon Champions, simple 3v3 classé ; partiel (objets et EV en grande partie non donnés)",
+  "steps": [
+   "Méga-Branette (Farceur, très investi en PV) : Esprit Frappeur, Ombre Portée, Lien du Destin, Encore",
+   "Étouraptor au Mouchoir Choix avec Tout ou Rien, pour gêner en lead",
+   "Pomarmotte avec Second Souffle pour ressusciter Branette ou un allié ; Ceinture Force",
+   "Carchacrok défensif",
+   "Nymphali offensif, très investi en Défense, avec Vive-Attaque",
+   "Méga-Goupelin pour les matchs difficiles pour Branette"
+  ],
+  "fr": "Branette frappe fort, contrôle avec la priorité de Farceur et Pomarmotte peut la ramener.",
+  "en": "Mega Banette hits hard and controls with Prankster priority, and Pawmot can revive it.",
+  "tags": [
+   "Branette",
+   "Étouraptor",
+   "Pomarmotte",
+   "Carchacrok",
+   "Nymphali",
+   "Goupelin"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "DhnmQ-M33bc",
+  "channel": "Redemption",
+  "kind": "reflex",
+  "title": "Lien du Destin puis Encore avec Méga-Branette",
+  "context": "Pokémon Champions, simple 3v3 classé",
+  "steps": [],
+  "fr": "Quand Méga-Branette est en danger, utiliser Lien du Destin ; si l'adversaire joue une attaque de statut pour l'éviter, le bloquer dessus avec Encore.",
+  "en": "When Mega Banette is in danger, use Destiny Bond; if the opponent uses a status move to play around it, lock them into it with Encore.",
+  "tags": [
+   "Branette",
+   "Lien du Destin",
+   "Encore"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "DhnmQ-M33bc",
+  "channel": "Redemption",
+  "kind": "plan",
+  "title": "Ressusciter Branette puis bloquer avec Encore",
+  "context": "Pokémon Champions, simple 3v3 classé ; fin de partie avec Pomarmotte",
+  "steps": [
+   "Utiliser Second Souffle avec Pomarmotte quand il survit sûrement au tour",
+   "Ressusciter Méga-Branette",
+   "Si la dernière attaque adverse est sans effet sur un Spectre (ex. Aurasphère), faire entrer Branette et utiliser Encore pour l'enfermer dessus"
+  ],
+  "fr": "Faire revenir Branette et enfermer l'adversaire dans une attaque qui ne peut pas la toucher.",
+  "en": "Revive Banette and Encore the opponent into a move that cannot hit a Ghost.",
+  "tags": [
+   "Second Souffle",
+   "Encore",
+   "Pomarmotte",
+   "Branette"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "DhnmQ-M33bc",
+  "channel": "Redemption",
+  "kind": "counter",
+  "title": "Contrer Méga-Branette",
+  "context": "Pokémon Champions, simple 3v3 classé",
+  "steps": [
+   "Sortir un Pokémon de type Normal, immunisé aux attaques Spectre",
+   "Utiliser Mimiqui, très gênant pour Branette",
+   "Ou Méga-Léviator, fort contre Branette",
+   "Ne pas attaquer directement quand Lien du Destin est probable"
+  ],
+  "fr": "Les types Normal, Mimiqui et Méga-Léviator gênent beaucoup Méga-Branette.",
+  "en": "Normal types, Mimikyu and Mega Gyarados give Mega Banette a lot of trouble.",
+  "tags": [
+   "Branette",
+   "Mimiqui",
+   "Léviator"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "DhnmQ-M33bc",
+  "channel": "Redemption",
+  "kind": "tip",
+  "title": "Esprit Frappeur n'est pas une attaque de contact",
+  "context": "Pokémon Champions, simple 3v3 classé ; face à Méga-Lucario Z",
+  "steps": [],
+  "fr": "Esprit Frappeur ne fait pas contact, donc il ne déclenche pas le talent de Méga-Lucario.",
+  "en": "Poltergeist does not make contact, so it does not trigger Mega Lucario's ability.",
+  "tags": [
+   "Esprit Frappeur",
+   "Lucario",
+   "Branette"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "-qo3nfyIUss",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Équipe off-meta Zoroark de Hisui / Méga-Méganium",
+  "context": "Pokémon Champions, simple 3v3, Master Ball ; source en anglais ; partiel (répartitions et plusieurs objets non donnés) ; équipe d'un joueur ayant atteint le rang Champion, testée par le vidéaste avec des résultats mitigés",
+  "steps": [
+   "Zoroark de Hisui (modeste) : Ball'Ombre, déguisé par Illusion",
+   "Muplodocus de Hisui offensif : Tonnerre, Lance-Flammes",
+   "Mackogneur : Lame de Roc, Pisto-Poing, Poing-Glace",
+   "Paragruel",
+   "Farfurex avec Joyau Normal et Délestage : Bluff, Dire Claw, Exécu-Son",
+   "Méga-Méganium (bien investi en PV) : Ball'Météo, Lance-Soleil"
+  ],
+  "fr": "Une équipe hors méta qui mise sur la surprise de l'Illusion et la vitesse de Farfurex après Bluff.",
+  "en": "An off-meta team relying on Illusion surprise and Sneasler's speed after Fake Out.",
+  "tags": [
+   "Zoroark",
+   "Muplodocus",
+   "Mackogneur",
+   "Paragruel",
+   "Farfurex",
+   "Méganium"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "-qo3nfyIUss",
+  "channel": "SplashPlate",
+  "kind": "plan",
+  "title": "Lead Zoroark déguisé pour attirer la mauvaise attaque",
+  "context": "Pokémon Champions, simple 3v3, Master Ball ; source en anglais",
+  "steps": [
+   "Choisir le dernier Pokémon de la sélection pour l'apparence de Zoroark, selon l'attaque que l'on veut provoquer (ex. Muplodocus pour attirer des attaques Roche ou Exploforce)",
+   "Attaquer avec Ball'Ombre quand l'équipe adverse n'a personne pour l'encaisser",
+   "Garder une réponse aux entrants attendus (ex. Mackogneur avec Lame de Roc sur Dracaufeu)"
+  ],
+  "fr": "Le déguisement fait gaspiller un tour à l'adversaire et Ball'Ombre fait le trou dans son équipe.",
+  "en": "The disguise makes the opponent waste a turn while Shadow Ball punches a hole in their team.",
+  "tags": [
+   "Zoroark",
+   "Illusion",
+   "lead"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "-qo3nfyIUss",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Farfurex : Bluff pour activer Délestage",
+  "context": "Pokémon Champions, simple 3v3, Master Ball ; source en anglais ; Farfurex au Joyau Normal",
+  "steps": [],
+  "fr": "Face à un Pokémon plus rapide ou à égalité (ex. Staross, Lucario), ouvrir avec Bluff : le Joyau Normal est consommé, Délestage double la vitesse et l'attaque suivante passe en premier.",
+  "en": "Against a faster or speed-tied foe (e.g. Starmie, Lucario), open with Fake Out: the Normal Gem is consumed, Unburden doubles speed and your next move goes first.",
+  "tags": [
+   "Farfurex",
+   "Bluff",
+   "Délestage"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "-qo3nfyIUss",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Tonnerre sur Muplodocus contre un Staross qui pivote",
+  "context": "Pokémon Champions, simple 3v3, Master Ball ; source en anglais ; face à Staross / Corvaillus",
+  "steps": [],
+  "fr": "Si Staross risque d'entrer sur un Demi-Tour, préférer Tonnerre à Lance-Flammes avec Muplodocus de Hisui : le coup le surprend.",
+  "en": "If Starmie is likely to come in off a U-turn, pick Thunderbolt over Flamethrower with Hisuian Goodra to catch it.",
+  "tags": [
+   "Muplodocus",
+   "Staross",
+   "Tonnerre"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "-qo3nfyIUss",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Faiblesses de l'équipe : Dracaufeu et Lucario Z",
+  "context": "Pokémon Champions, simple 3v3, Master Ball ; source en anglais ; équipe Zoroark de Hisui / Méganium",
+  "steps": [
+   "Contre elle, sortir Dracaufeu (X ou Y) : l'équipe n'a presque pas de réponse",
+   "Lucario Z la bat souvent aussi : rien ne le dépasse et l'équipe n'a pas de contrôle de vitesse",
+   "Si tu joues cette équipe, prévoir Mackogneur ou Paragruel contre Dracaufeu, sans garantie"
+  ],
+  "fr": "Dracaufeu et Lucario Z sont les grandes menaces contre cette composition.",
+  "en": "Charizard and Lucario Z are the main threats against this team.",
+  "tags": [
+   "Dracaufeu",
+   "Lucario",
+   "matchup"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "-qo3nfyIUss",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Contre l'équipe Gorythmic / Roigada de Galar / Lucario / Oratoria",
+  "context": "Pokémon Champions, simple 3v3, Master Ball ; source en anglais ; équipe décrite comme numéro un du ladder, avec aussi Carchacrok (Gorythmic à l'Orbe Vie, Roigada de Galar Baie Jouca)",
+  "steps": [
+   "Ball'Ombre de Zoroark de Hisui : l'équipe n'a aucun bon entrant dessus",
+   "Contre Gorythmic, utiliser Farfurex (Bluff puis attaques)",
+   "Attention à Roigada de Galar résistant avec Régé-Force, qui bloque Farfurex",
+   "Ne pas sacrifier Zoroark trop tôt : il est utile contre Roigada",
+   "Garder une réponse à Lucario et à Carchacrok pour la fin"
+  ],
+  "fr": "Ball'Ombre ouvre l'équipe, mais il faut garder Zoroark pour Roigada de Galar.",
+  "en": "Shadow Ball opens this team up, but keep Zoroark alive for Galarian Slowking.",
+  "tags": [
+   "Gorythmic",
+   "Roigada",
+   "Lucario",
+   "Zoroark"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "4s3h0NimVNc",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Équipe neige Roserade / Sorbouboul",
+  "context": "Pokémon Champions, simple 3v3, Master Ball ; source en anglais ; rang proche de Master Ball ; partiel (répartitions non données)",
+  "steps": [
+   "Roserade au Mouchoir Choix (Médic Nature) : Tempête Verte, Ball'Météo (Glace puissance 100 sous la neige), Bombe Beurk, Ball'Ombre",
+   "Sorbouboul : pose la neige, Blizzard, Lyophilisation",
+   "Sarmuraï avec Danse Lames",
+   "Mimiqui : Distorsion, Malédiction, Câlinerie, Ombre Portée",
+   "Carchacrok avec Ceinture Force : Rafale Écailles, Danse Lames, Séisme",
+   "Méga-Dracaufeu X : Danse Lames, Nitrocharge, Boutefeu"
+  ],
+  "fr": "Roserade profite de la neige de Sorbouboul, avec Mimiqui, Carchacrok et Dracaufeu X en soutien et finisseurs.",
+  "en": "Roserade uses Vanilluxe's snow, backed by Mimikyu, Garchomp and Charizard X.",
+  "tags": [
+   "Roserade",
+   "Sorbouboul",
+   "Mimiqui",
+   "Carchacrok",
+   "Dracaufeu",
+   "Sarmuraï"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "4s3h0NimVNc",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Roserade contre Floréclat et les endormeurs",
+  "context": "Pokémon Champions, simple 3v3, Master Ball ; source en anglais",
+  "steps": [
+   "Si l'adversaire va sûrement mettre Floréclat en lead, lead Roserade et utiliser Tempête Verte",
+   "Faire entrer Roserade (type Poison) sur les Pics Toxiques pour les retirer",
+   "Contre Hippodocus et Bâillement : attaquer avec Tempête Verte puis sortir, Médic Nature retire le sommeil"
+  ],
+  "fr": "Roserade punit Floréclat, absorbe les Pics Toxiques et gère Hippodocus grâce à Médic Nature.",
+  "en": "Roserade punishes Glimmora, absorbs Toxic Spikes and checks Hippowdon thanks to Natural Cure.",
+  "tags": [
+   "Roserade",
+   "Floréclat",
+   "Hippodocus",
+   "Pics Toxiques"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "4s3h0NimVNc",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Malédiction avec Mimiqui contre ce qu'il ne peut pas battre",
+  "context": "Pokémon Champions, simple 3v3, Master Ball ; source en anglais",
+  "steps": [],
+  "fr": "Face à une cible qu'on ne peut pas tuer directement (Lucario Z, Scovilain), lancer Malédiction tant que le Déguisement protège, puis pivoter ou achever avec Ombre Portée.",
+  "en": "Against a target you cannot kill outright (Lucario Z, Scovillain), use Curse while Disguise protects you, then pivot out or finish with Shadow Sneak.",
+  "tags": [
+   "Mimiqui",
+   "Malédiction",
+   "Scovilain",
+   "Lucario"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "4s3h0NimVNc",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Placer Danse Lames sur un Abri prévisible",
+  "context": "Pokémon Champions, simple 3v3, Master Ball ; source en anglais ; face à Scovilain",
+  "steps": [],
+  "fr": "Quand l'adversaire va forcément utiliser Abri (pour gagner du Vampigraine ou des boosts), en profiter pour Danse Lames.",
+  "en": "When the opponent is bound to use Protect (to gain Leech Seed or boost time), use that turn for Swords Dance.",
+  "tags": [
+   "Abri",
+   "Danse Lames"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "4s3h0NimVNc",
+  "channel": "SplashPlate",
+  "kind": "tip",
+  "title": "Ne pas sacrifier le seul contre de Lucario",
+  "context": "Pokémon Champions, simple 3v3, Master Ball ; source en anglais ; Carchacrok contre Lucario Z",
+  "steps": [],
+  "fr": "Avant de sacrifier un Pokémon, vérifier s'il est le seul à battre une menace probable ; le vidéaste a perdu en lâchant Carchacrok trop tôt face à Lucario Z.",
+  "en": "Before sacking a Pokémon, check whether it is your only answer to a likely threat; the player lost by giving up Garchomp early against Lucario Z.",
+  "tags": [
+   "placement",
+   "Lucario",
+   "Carchacrok"
+  ],
+  "level": "low"
+ }
+]

@@ -1,0 +1,786 @@
+[
+ {
+  "video": "CnE4LsUoAZA",
+  "channel": "Bajheera",
+  "kind": "build",
+  "title": "Talents Armes orienté PvP",
+  "context": "WoW Forever, guerrier Armes, PvP (arbres de talents annoncés, partiel)",
+  "steps": [
+   "Prendre le socle Armes avec au moins un point dans Improved Slam et Spearing Strike",
+   "Mettre au moins un point dans Improved Hamstring pour pouvoir immobiliser la cible",
+   "Prendre Booming Voice puis Piercing Howl côté Fureur",
+   "Ajuster les points libres entre Enrage, Iron Will (surtout en orc) et Blood Craze"
+  ],
+  "fr": "Le socle Armes PvP prend Mortal Strike, Slam et Spearing Strike, puis on ajuste entre contrôle (Improved Hamstring, Piercing Howl, Iron Will) et dégâts (Enrage).",
+  "en": "The PvP Arms core takes Mortal Strike, Slam and Spearing Strike, then you flex between control (Improved Hamstring, Piercing Howl, Iron Will) and damage (Enrage).",
+  "tags": [
+   "guerrier",
+   "armes",
+   "talents",
+   "pvp"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "CnE4LsUoAZA",
+  "channel": "Bajheera",
+  "kind": "build",
+  "title": "Talents Armes pour monter en niveau",
+  "context": "WoW Forever, guerrier Armes, leveling et PvE (partiel)",
+  "steps": [
+   "Commencer par Improved Rend, Deflection et Improved Overpower",
+   "Prendre Anger Management, Deep Wounds et les talents Slam",
+   "Aller ensuite en Fureur pour Booming Voice, Unbridled Wrath, Enrage ou Blood Craze",
+   "Dépenser les derniers points dans Execute ou Improved Bloodrage",
+   "En PvE, déplacer les points de Deflection vers Improved Heroic Strike"
+  ],
+  "fr": "Pour monter en Armes : Rend, Deflection et Improved Overpower d'abord, puis Anger Management, Deep Wounds et Slam. En PvE, les points de Deflection passent dans Improved Heroic Strike.",
+  "en": "To level as Arms: Rend, Deflection and Improved Overpower first, then Anger Management, Deep Wounds and Slam. For PvE, move the Deflection points into Improved Heroic Strike.",
+  "tags": [
+   "guerrier",
+   "armes",
+   "talents",
+   "leveling"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "CnE4LsUoAZA",
+  "channel": "Bajheera",
+  "kind": "reflex",
+  "title": "Cible bloquée : placer un Slam",
+  "context": "WoW Forever, guerrier Armes, PvP",
+  "steps": [],
+  "fr": "Quand l'adversaire est étourdi par Intercept ou immobilisé par Improved Hamstring, lancer Slam et enchaîner avec l'attaque auto puis Mortal Strike pour un gros burst.",
+  "en": "When the enemy is stunned by Intercept or rooted by Improved Hamstring, cast Slam and follow with the auto attack and Mortal Strike for heavy burst.",
+  "tags": [
+   "guerrier",
+   "armes",
+   "pvp",
+   "burst"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "DfejDtsfFsk",
+  "channel": "Bajheera",
+  "kind": "build",
+  "title": "Fureur à deux mains pour monter en niveau",
+  "context": "WoW Forever, guerrier Fureur, arme à deux mains, leveling",
+  "steps": [
+   "Prendre Unbridled Wrath ou les talents de cris",
+   "Mettre cinq points dans Enrage, puis Blood Craze ou des points dans Execute",
+   "Prendre Death Wish, Flurry, un ou deux points en Improved Whirlwind puis Bloodthirst",
+   "Passer en Armes pour aller chercher Impale, avec Deflection en solo",
+   "Terminer avec Two-Handed Weapon Specialization"
+  ],
+  "fr": "Une montée à deux mains sans besoin de toucher : Unbridled Wrath ou cris, Enrage, Death Wish, Flurry, Bloodthirst, puis Impale côté Armes.",
+  "en": "A two-hander leveling path that needs no hit gear: Unbridled Wrath or shouts, Enrage, Death Wish, Flurry, Bloodthirst, then Impale in Arms.",
+  "tags": [
+   "guerrier",
+   "fureur",
+   "talents",
+   "leveling"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "DfejDtsfFsk",
+  "channel": "Bajheera",
+  "kind": "build",
+  "title": "Fureur en ambidextrie pour monter en niveau",
+  "context": "WoW Forever, guerrier Fureur, deux armes à une main, leveling (ordre flexible)",
+  "steps": [
+   "Prioriser les talents de main gauche et de soins avant de compléter Enrage",
+   "Aller chercher Death Wish, Flurry et Bloodthirst dès que possible",
+   "Placer au moins 31 à 34 points en Fureur avant d'aller en Armes",
+   "Ajouter Impale seulement quand le taux de critique le justifie"
+  ],
+  "fr": "En ambidextrie, tout investir d'abord en Fureur (main gauche, soins, Enrage), viser Bloodthirst au plus tôt et ne toucher aux Armes qu'ensuite.",
+  "en": "When dual wielding, spend everything in Fury first (off-hand, healing, Enrage), reach Bloodthirst early and only then go into Arms.",
+  "tags": [
+   "guerrier",
+   "fureur",
+   "ambidextrie",
+   "leveling"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "DfejDtsfFsk",
+  "channel": "Bajheera",
+  "kind": "build",
+  "title": "Fureur à deux mains en PvP",
+  "context": "WoW Forever, guerrier Fureur, arme à deux mains, PvP (partiel)",
+  "steps": [
+   "Partir de l'arbre Fureur avec Bloodthirst",
+   "Prendre Improved Berserker Rage et Improved Intercept",
+   "En Armes, prendre Anger Management, Improved Overpower et Impale",
+   "Placer éventuellement un point dans Execute"
+  ],
+  "fr": "La version PvP à deux mains ajoute Improved Berserker Rage, Improved Intercept, Impale, Improved Overpower et Anger Management.",
+  "en": "The two-hander PvP version adds Improved Berserker Rage, Improved Intercept, Impale, Improved Overpower and Anger Management.",
+  "tags": [
+   "guerrier",
+   "fureur",
+   "pvp",
+   "talents"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "DfejDtsfFsk",
+  "channel": "Bajheera",
+  "kind": "tip",
+  "title": "Improved Overpower avec une grosse arme",
+  "context": "WoW Forever, guerrier Fureur, arme à deux mains",
+  "steps": [],
+  "fr": "Avec une arme à deux mains, Improved Overpower vaut le détour : les gros Overpower critiques entretiennent Deep Wounds et Flurry.",
+  "en": "With a two-hander, Improved Overpower is worth it: big critical Overpowers keep Deep Wounds and Flurry going.",
+  "tags": [
+   "guerrier",
+   "fureur",
+   "overpower"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "VdPGFPboww0",
+  "channel": "Bajheera",
+  "kind": "build",
+  "title": "Protection en montée : parade et Anticipation",
+  "context": "WoW Forever, guerrier Protection, leveling sans Piercing Howl",
+  "steps": [
+   "Remplacer Booming Voice et Piercing Howl par Unbridled Wrath",
+   "Mettre quatre à cinq points dans Enrage",
+   "Aller chercher cinq points de parade (Deflection)",
+   "Transférer des points d'Improved Sunder Armor, voire d'Improved Bloodrage, vers Anticipation",
+   "Finir Improved Thunder Clap"
+  ],
+  "fr": "Variante solide pour monter en Protection : Unbridled Wrath à la place des cris, Enrage, parade au maximum et Anticipation pour moins subir de critiques.",
+  "en": "A sturdy Protection leveling variant: Unbridled Wrath instead of shouts, Enrage, full parry and Anticipation to take fewer crits.",
+  "tags": [
+   "guerrier",
+   "protection",
+   "talents",
+   "leveling"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "VdPGFPboww0",
+  "channel": "Bajheera",
+  "kind": "build",
+  "title": "Protection orientée PvP",
+  "context": "WoW Forever, guerrier Protection, PvP et champs de bataille (partiel)",
+  "steps": [
+   "Prendre Booming Voice et Piercing Howl",
+   "Déplacer les points libres vers Improved Shield Bash (deux points)",
+   "Prendre Blood Craze, plus utile face aux critiques des joueurs",
+   "Garder deux points dans Improved Shield Wall"
+  ],
+  "fr": "En PvP, garder Piercing Howl, prendre deux points d'Improved Shield Bash pour réduire au silence, Blood Craze et l'amélioration de Shield Wall.",
+  "en": "For PvP keep Piercing Howl, take two points of Improved Shield Bash to silence, plus Blood Craze and the Shield Wall upgrade.",
+  "tags": [
+   "guerrier",
+   "protection",
+   "pvp",
+   "talents"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "VdPGFPboww0",
+  "channel": "Bajheera",
+  "kind": "reflex",
+  "title": "Mage adverse : coup de bouclier silencieux",
+  "context": "WoW Forever, guerrier Protection, PvP, contre les mages et lanceurs de sorts",
+  "steps": [],
+  "fr": "Face à un mage, utiliser Improved Shield Bash pour le réduire au silence et l'empêcher d'utiliser Blink.",
+  "en": "Against a mage, use Improved Shield Bash to silence them so they cannot Blink.",
+  "tags": [
+   "guerrier",
+   "pvp",
+   "mage",
+   "silence"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "VdPGFPboww0",
+  "channel": "Bajheera",
+  "kind": "tip",
+  "title": "Menace en donjon : Sunder ou Defiance",
+  "context": "WoW Forever, guerrier Protection, donjons",
+  "steps": [],
+  "fr": "Si la menace globale manque, prendre Defiance ; pour récupérer vite une cible prise par un allié, préférer Improved Sunder Armor. En solo, ces points servent mieux à la survie.",
+  "en": "If overall threat is lacking take Defiance; to snap a target back from an ally prefer Improved Sunder Armor. When solo, spend those points on survival.",
+  "tags": [
+   "guerrier",
+   "protection",
+   "menace",
+   "donjon"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "VdPGFPboww0",
+  "channel": "Bajheera",
+  "kind": "tip",
+  "title": "Impale seulement avec assez de critique",
+  "context": "WoW Forever, guerrier Protection, fin de montée",
+  "steps": [],
+  "fr": "Impale en Protection ne rentabilise ses points qu'avec environ 18 à 20 % de critique ; avant cela, préférer l'utilitaire.",
+  "en": "Impale in Protection only pays off with roughly 18 to 20% crit; before that, take utility instead.",
+  "tags": [
+   "guerrier",
+   "impale",
+   "critique"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "yTF3PA0EyMg",
+  "channel": "Bajheera",
+  "kind": "build",
+  "title": "Ordre des talents Protection pour monter",
+  "context": "WoW Forever, guerrier Protection, leveling",
+  "steps": [
+   "Cinq points dans Shield Specialization",
+   "Improved Revenge, puis Improved Thunder Clap",
+   "Master of Defense, Last Stand ou Improved Bloodrage, puis Vanguard (Charge en posture défensive)",
+   "Improved Sunder Armor, Focused Rage et Shield Wall",
+   "Bastion puis Shield Slam",
+   "En Fureur : Cruelty, Booming Voice, Piercing Howl, Blood Craze",
+   "Un point pour réduire le coût de Cleave, le reste dans Enrage"
+  ],
+  "fr": "Commencer par le bouclier, monter vers Shield Slam, puis aller en Fureur pour Cruelty, Piercing Howl et Enrage.",
+  "en": "Start with shield talents, work up to Shield Slam, then go into Fury for Cruelty, Piercing Howl and Enrage.",
+  "tags": [
+   "guerrier",
+   "protection",
+   "talents",
+   "leveling"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "yTF3PA0EyMg",
+  "channel": "Bajheera",
+  "kind": "tip",
+  "title": "Macro Shield Block et Revenge",
+  "context": "WoW Forever, guerrier Protection",
+  "steps": [],
+  "fr": "Une macro qui lance Shield Block puis Revenge suffit pour l'essentiel du jeu en Protection pendant la montée.",
+  "en": "A macro casting Shield Block then Revenge covers most of Protection leveling.",
+  "tags": [
+   "guerrier",
+   "macro",
+   "protection"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "yTF3PA0EyMg",
+  "channel": "Bajheera",
+  "kind": "tip",
+  "title": "Booming Voice rend Piercing Howl peu coûteux",
+  "context": "WoW Forever, guerrier Protection, PvE et PvP",
+  "steps": [],
+  "fr": "Booming Voice élargit les cris et réduit leur coût, Piercing Howl compris : on obtient un grand ralentissement de zone sans quitter la posture défensive.",
+  "en": "Booming Voice widens shouts and cuts their cost, Piercing Howl included: a large AoE slow without leaving Defensive Stance.",
+  "tags": [
+   "guerrier",
+   "piercing howl",
+   "contrôle"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "cOr82Q8Leq0",
+  "channel": "Dalaran Gaming",
+  "kind": "tip",
+  "title": "Silence contre un chevalier de la mort",
+  "context": "Duels (Retail), prêtre contre chevalier de la mort",
+  "steps": [],
+  "fr": "Un silence bloque une bonne partie des sorts du chevalier de la mort ; le placer pendant sa pression donne le temps de se soigner.",
+  "en": "A silence locks out many Death Knight abilities; using it during their pressure buys time to heal.",
+  "tags": [
+   "prêtre",
+   "chevalier de la mort",
+   "duel",
+   "silence"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "cOr82Q8Leq0",
+  "channel": "Dalaran Gaming",
+  "kind": "reflex",
+  "title": "Chasseur de démons : Blur avant l'étourdissement",
+  "context": "Duels (Retail), chasseur de démons contre paladin",
+  "steps": [],
+  "fr": "Quand le chasseur de démons est au contact du paladin adverse, activer Blur en avance et garder son salto arrière pour éviter l'étourdissement.",
+  "en": "When a Demon Hunter is next to the enemy Paladin, pre-cast Blur and save the backflip to dodge the stun.",
+  "tags": [
+   "chasseur de démons",
+   "paladin",
+   "défensif",
+   "duel"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "j9vmj1WH0Is",
+  "channel": "Dalaran Gaming",
+  "kind": "plan",
+  "title": "Devourer : métamorphoses courtes",
+  "context": "PTR 12.2 (Midnight saison 3), bonus de set susceptibles de changer ; chasseur de démons Devourer",
+  "steps": [
+   "Entrer en Void Metamorphosis",
+   "Lancer au moins trois Collapsing Star pour accumuler les Star Remnant",
+   "Sortir de métamorphose dès que possible",
+   "Lancer Consume sur la cible pour appeler les étoiles stockées",
+   "Retourner en métamorphose"
+  ],
+  "fr": "Avec le set annoncé, viser environ trois Collapsing Star en Void Metamorphosis, sortir vite, puis utiliser Consume pour faire tomber les restes d'étoiles et recommencer.",
+  "en": "With the previewed set, aim for about three Collapsing Stars in Void Metamorphosis, leave quickly, then Consume to drop the star remnants and repeat.",
+  "tags": [
+   "chasseur de démons",
+   "devourer",
+   "ptr",
+   "set"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "j9vmj1WH0Is",
+  "channel": "Dalaran Gaming",
+  "kind": "plan",
+  "title": "Mage Feu : charger puis relâcher au Meteor",
+  "context": "PTR 12.2 (Midnight saison 3), bonus de set susceptibles de changer ; mage Feu",
+  "steps": [
+   "Entretenir Ignite sur les cibles pour accumuler la corrosion",
+   "Lancer Meteor pour faire éclater les dégâts stockés",
+   "Profiter de la maîtrise gagnée lors de la consommation"
+  ],
+  "fr": "Le set prévu stocke une partie des dégâts d'Ignite, que Meteor fait exploser d'un coup : entretenir Ignite avant de lancer Meteor.",
+  "en": "The previewed set stores part of Ignite damage that Meteor detonates at once: keep Ignite rolling before casting Meteor.",
+  "tags": [
+   "mage",
+   "feu",
+   "ptr",
+   "meteor"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "j9vmj1WH0Is",
+  "channel": "Dalaran Gaming",
+  "kind": "tip",
+  "title": "Guerrier Fureur : orienter le cône",
+  "context": "PTR 12.2 (Midnight saison 3), bonus de set susceptibles de changer ; guerrier Fureur",
+  "steps": [],
+  "fr": "Le Void Blast du set part en cône devant le guerrier : garder Improved Whirlwind actif et se placer pour toucher les groupes.",
+  "en": "The set's Void Blast is a frontal cone: keep Improved Whirlwind up and position to hit the packs.",
+  "tags": [
+   "guerrier",
+   "fureur",
+   "ptr",
+   "aoe"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "j9vmj1WH0Is",
+  "channel": "Dalaran Gaming",
+  "kind": "tip",
+  "title": "DK Impie : superposer Soul Reaper",
+  "context": "PTR 12.2 (Midnight saison 3), bonus de set susceptibles de changer ; chevalier de la mort Impie",
+  "steps": [],
+  "fr": "Le bonus prévu récompense la durée de Soul Reaper : le prolonger avec Scourge Strike et en superposer plusieurs augmente les dégâts, surtout en phase d'exécution.",
+  "en": "The previewed bonus rewards Soul Reaper uptime: extending it with Scourge Strike and overlapping several raises damage, especially in execute range.",
+  "tags": [
+   "chevalier de la mort",
+   "impie",
+   "ptr"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "j9vmj1WH0Is",
+  "channel": "Dalaran Gaming",
+  "kind": "tip",
+  "title": "Voleur Finesse : Technique secrète en deux temps",
+  "context": "PTR 12.2 (Midnight saison 3), bonus de set susceptibles de changer ; voleur Finesse (Subtlety)",
+  "steps": [],
+  "fr": "Avec le set, Secret Technique se relance une seconde fois à dégâts réduits et crée un clone du Vide : la placer dans la fenêtre de burst préparée.",
+  "en": "With the set, Secret Technique can be recast at reduced damage and creates a void clone: place it inside a prepared burst window.",
+  "tags": [
+   "voleur",
+   "finesse",
+   "ptr",
+   "burst"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "LaX_pfeF_YQ",
+  "channel": "Dalaran Gaming",
+  "kind": "build",
+  "title": "Talents Assassinat",
+  "context": "WoW Forever, voleur Assassinat (partiel)",
+  "steps": [
+   "Prendre les talents de critique en Assassinat et Seal Fate",
+   "Ajouter un point de Vigor, Cold Blood et Envenom",
+   "Mettre cinq points dans Improved Poisons (option : en déplacer vers Vile Poisons)",
+   "En Combat, prendre Puncturing Wounds, Precision et Aggression"
+  ],
+  "fr": "Assassinat à fond sur le critique : talents de coups critiques, Vigor, Cold Blood, poisons et Envenom, puis des talents Combat en appui.",
+  "en": "Assassination built around crit: critical strike talents, Vigor, Cold Blood, poisons and Envenom, then Combat talents as support.",
+  "tags": [
+   "voleur",
+   "assassinat",
+   "talents"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "LaX_pfeF_YQ",
+  "channel": "Dalaran Gaming",
+  "kind": "plan",
+  "title": "Ouverture et rotation Assassinat",
+  "context": "WoW Forever, voleur Assassinat, donjons et raids",
+  "steps": [
+   "Poser les poisons et ouvrir en camouflage avec Garrote si le combat le permet",
+   "Lancer Slice and Dice (un à trois points de combo suffisent) puis Shank",
+   "Construire avec Mutilate",
+   "À quatre ou cinq points, Cold Blood avec Eviscerate",
+   "Garder Shank en rechargement permanent et Slice and Dice actif",
+   "Se servir de Vanish plus tard pour replacer Garrote"
+  ],
+  "fr": "Ouvrir avec Garrote, garder Slice and Dice actif, construire avec Mutilate, dépenser à quatre points ou plus avec Eviscerate et utiliser Shank dès qu'il est prêt.",
+  "en": "Open with Garrote, keep Slice and Dice up, build with Mutilate, spend at four or more points with Eviscerate and use Shank on cooldown.",
+  "tags": [
+   "voleur",
+   "assassinat",
+   "rotation"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "LaX_pfeF_YQ",
+  "channel": "Dalaran Gaming",
+  "kind": "reflex",
+  "title": "Quatre points de combo : dépenser",
+  "context": "WoW Forever, voleur Assassinat",
+  "steps": [],
+  "fr": "Dès quatre points de combo, lancer Eviscerate sans attendre le maximum, car un Mutilate critique en donne trop d'un coup.",
+  "en": "At four or more combo points, cast Eviscerate without waiting for max, since a critting Mutilate overcaps quickly.",
+  "tags": [
+   "voleur",
+   "points de combo"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "LaX_pfeF_YQ",
+  "channel": "Dalaran Gaming",
+  "kind": "tip",
+  "title": "Priorité de statistiques du voleur",
+  "context": "WoW Forever, voleur Assassinat (début de raid)",
+  "steps": [],
+  "fr": "Atteindre d'abord environ 8 % de toucher et 6,5 % d'expertise, puis la compétence dagues jusqu'à 308, l'agilité et le critique ; la hâte aide les poisons.",
+  "en": "Reach about 8% hit and 6.5% expertise first, then dagger weapon skill to 308, agility and crit; haste helps poisons.",
+  "tags": [
+   "voleur",
+   "statistiques",
+   "équipement"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "LaX_pfeF_YQ",
+  "channel": "Dalaran Gaming",
+  "kind": "tip",
+  "title": "Poisons de dégâts par défaut",
+  "context": "WoW Forever, voleur Assassinat",
+  "steps": [],
+  "fr": "Instant Poison en main droite et Deadly Poison en main gauche. Les poisons utilitaires (Crippling, Mind-numbing, Wound) seulement si le combat l'exige et que personne d'autre ne peut.",
+  "en": "Instant Poison main hand and Deadly Poison off hand. Use utility poisons (Crippling, Mind-numbing, Wound) only if the fight needs it and nobody else can.",
+  "tags": [
+   "voleur",
+   "poisons",
+   "raid"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "vZcg0z00X30",
+  "channel": "Devorta",
+  "kind": "plan",
+  "title": "Boss final, première phase : ordre des priorités",
+  "context": "Raid Retail, boss final du palier avec Liadrin (nom incertain dans les sous-titres), surtout Héroïque, phase 1",
+  "steps": [
+   "Le tank garde le gros add dos au raid et l'amène vers les lanceurs de sorts",
+   "Tuer les deux lanceurs en priorité",
+   "Faire éclater les adds verts un par un, après remontée du raid et fin du dot",
+   "Ramasser un orbe de lumière à la mort du premier lanceur",
+   "En Héroïque, détruire les œufs avant leur éclosion",
+   "Dissiper les affaiblissements un par un"
+  ],
+  "fr": "Gérer les adds verts un par un, tuer les lanceurs de sorts avec le gros add amené près d'eux, puis se mettre dans la lumière avant l'explosion.",
+  "en": "Handle green adds one at a time, kill the casters with the big add brought to them, then get the light before the explosion.",
+  "tags": [
+   "raid",
+   "boss",
+   "adds"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "vZcg0z00X30",
+  "channel": "Devorta",
+  "kind": "reflex",
+  "title": "Adds verts explosifs : un seul à la fois",
+  "context": "Raid Retail, boss final du palier avec Liadrin (nom incertain dans les sous-titres), surtout Héroïque, phase 1",
+  "steps": [],
+  "fr": "Quand les adds verts apparaissent, un seul joueur en touche un, puis on attend que le raid soit soigné et le dot expiré avant le suivant.",
+  "en": "When green adds spawn, one player touches one, then wait for the raid to be healed and the DoT to fade before the next.",
+  "tags": [
+   "raid",
+   "adds",
+   "survie"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "vZcg0z00X30",
+  "channel": "Devorta",
+  "kind": "tip",
+  "title": "Placement et échange des tanks",
+  "context": "Raid Retail, boss final du palier avec Liadrin (nom incertain dans les sous-titres), surtout Héroïque, tanks",
+  "steps": [],
+  "fr": "Ne jamais tanker le boss sur les adds (son aura les protège), grouper les zones laissées par le gros coup de tank et ne pas échanger tant que le gros add au cône vert est vivant.",
+  "en": "Never tank the boss on top of adds (his aura protects them), stack the tank-hit puddles and do not swap while the green-cone add is alive.",
+  "tags": [
+   "raid",
+   "tank"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "vZcg0z00X30",
+  "channel": "Devorta",
+  "kind": "plan",
+  "title": "Intermède dans le noir",
+  "context": "Raid Retail, boss final du palier avec Liadrin (nom incertain dans les sous-titres), surtout Héroïque, phase d'intermède",
+  "steps": [
+   "Se tenir près de Liadrin dans la lumière",
+   "Résister à l'attraction et soigner les absorptions, sinon le joueur meurt",
+   "Intercepter les orbes venant des zones de tank posées en phase 1",
+   "De préférence, le tank sans affaiblissement d'ombre prend les zones groupées",
+   "Continuer d'éviter les tentacules"
+  ],
+  "fr": "Rester dans le cercle de lumière, soigner vite les boucliers d'absorption des joueurs aspirés et intercepter les orbes d'ombre avant Liadrin.",
+  "en": "Stay in the circle of light, quickly heal the absorb shields on pulled players and intercept shadow orbs before they reach Liadrin.",
+  "tags": [
+   "raid",
+   "soins",
+   "orbes"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "vZcg0z00X30",
+  "channel": "Devorta",
+  "kind": "plan",
+  "title": "Phase finale : portails et orbes",
+  "context": "Raid Retail, boss final du palier avec Liadrin (nom incertain dans les sous-titres), surtout Héroïque, phase finale sous 25 %",
+  "steps": [
+   "Poser les portails du Vide au bord de la salle",
+   "Esquiver les orbes violets (six touches en Normal, cinq en Héroïque sont mortelles)",
+   "Le tank affaibli a dix secondes pour entrer dans un portail pendant que l'autre reprend le boss",
+   "Garder Bloodlust pour la fin si les dégâts manquent, sinon l'utiliser en phase 1"
+  ],
+  "fr": "Environ une minute pour finir : poser les portails au bord, esquiver les orbes violets, et le tank marqué va dans un portail pour enlever son affaiblissement.",
+  "en": "About a minute to finish: drop portals at the edge, dodge purple orbs, and the debuffed tank steps into a portal to clear it.",
+  "tags": [
+   "raid",
+   "boss",
+   "bloodlust"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "45LBv6YijrQ",
+  "channel": "izen",
+  "kind": "tip",
+  "title": "Écart d'équipement raid / mythique+ limité",
+  "context": "Midnight saison 2, mythique+ sans raid mythique",
+  "steps": [],
+  "fr": "L'écart maximal avec un raideur mythique est d'environ 3,5 niveaux d'objet, soit à peu près 3 % de dégâts : ce n'est pas ce qui bloque les clés moyennes.",
+  "en": "The maximum gap to a mythic raider is about 3.5 item levels, roughly 3% damage: it is not what blocks mid-level keys.",
+  "tags": [
+   "mythique+",
+   "équipement"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "mYt-nBOsKus",
+  "channel": "izen",
+  "kind": "tip",
+  "title": "Discipline : retenter Voidweaver en clés",
+  "context": "Midnight saison 2, équilibrage avant 12.1.5, prêtre Discipline, mythique+",
+  "steps": [],
+  "fr": "Après la hausse de 40 % des soins d'Atonement en mythique+, Voidweaver redevient une option face à Oracle ; effet encore à confirmer.",
+  "en": "After the 40% Atonement healing buff in M+, Voidweaver becomes an option again over Oracle; still to be confirmed.",
+  "tags": [
+   "prêtre",
+   "discipline",
+   "mythique+"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "NARw20LSu00",
+  "channel": "izen",
+  "kind": "tip",
+  "title": "Spécialisations fortes à la sortie de 12.1.5",
+  "context": "Midnight saison 2, patch 12.1.5, mythique+ et raid mythique",
+  "steps": [],
+  "fr": "Armes, mage Arcanes, DK Sang et paladin Sacré sont forts en clés comme en raid ; Augmentation et Dévastation brillent en raid mais peu en mythique+.",
+  "en": "Arms, Arcane Mage, Blood DK and Holy Paladin are strong in both keys and raid; Augmentation and Devastation shine in raid but not in M+.",
+  "tags": [
+   "méta",
+   "composition",
+   "mythique+",
+   "raid"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "peDmFfrUZeg",
+  "channel": "izen",
+  "kind": "build",
+  "title": "DK Impie : version Blightfall",
+  "context": "Midnight saison 2, après correctif de Blightfall, DK Impie, mythique+ (partiel)",
+  "steps": [
+   "Aller chercher Blightfall sur le côté gauche de l'arbre",
+   "Garder Dread Plague sur la cible prioritaire et Virulent Plague sur le groupe",
+   "Laisser les dégâts sur la durée monter",
+   "Utiliser la transformation puis consommer les maladies avec Blightfall"
+  ],
+  "fr": "Depuis le correctif, prendre la branche gauche avec Blightfall : la transformation, disponible toutes les 45 secondes, permet de consommer les dots pour de gros dégâts.",
+  "en": "Since the fix, take the left side with Blightfall: the transformation every 45 seconds lets you consume DoTs for big damage.",
+  "tags": [
+   "chevalier de la mort",
+   "impie",
+   "talents",
+   "mythique+"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "peDmFfrUZeg",
+  "channel": "izen",
+  "kind": "tip",
+  "title": "Dread Plague sur la cible dangereuse",
+  "context": "Midnight saison 2, après correctif de Blightfall, DK Impie, mythique+",
+  "steps": [],
+  "fr": "Dread Plague ne tient que sur une cible : la mettre sur l'ennemi à abattre en premier (bouclier ou dots gênants), avec ses attaques auto.",
+  "en": "Dread Plague only sits on one target: put it on the enemy to kill first (shields or nasty DoTs), along with your auto attacks.",
+  "tags": [
+   "chevalier de la mort",
+   "priorité",
+   "mythique+"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "peDmFfrUZeg",
+  "channel": "izen",
+  "kind": "tip",
+  "title": "Impie : faible sur les fenêtres courtes",
+  "context": "Midnight saison 2, après correctif de Blightfall, DK Impie, mythique+, composition",
+  "steps": [],
+  "fr": "Cette version a peu de burst : sur un boss ou des adds qui meurent très vite, des spécialisations comme Arcanes ou Équilibre font mieux ; sa force est le multi-cible long, le mono-cible et la solidité.",
+  "en": "This version has weak burst: on bosses or adds that die very fast, specs like Arcane or Balance do better; its strengths are sustained AoE, single target and durability.",
+  "tags": [
+   "chevalier de la mort",
+   "composition",
+   "burst"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "0fhrcnCfW-A",
+  "channel": "Kusa",
+  "kind": "plan",
+  "title": "Préparer le début de la saison 2",
+  "context": "Retail 12.1, semaine de transition avant la saison 2",
+  "steps": [
+   "Terminer au moins le premier chapitre de la campagne et la suite de l'héritage amani",
+   "Faire les cinq suites de quêtes qui débloquent des points de talent bonus (1 à 2 heures)",
+   "La semaine de transition, faire les huit donjons Mythique 0 avec le même groupe et le même type d'armure",
+   "Ne pas s'acharner sur les écus avant la saison"
+  ],
+  "fr": "Finir les campagnes en attente, débloquer les points bonus, puis faire les huit donjons Mythique 0 avec le même groupe de même type d'armure.",
+  "en": "Finish pending campaigns, unlock the bonus points, then run the eight Mythic 0 dungeons with the same group sharing an armor type.",
+  "tags": [
+   "préparation",
+   "saison 2",
+   "équipement"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "0fhrcnCfW-A",
+  "channel": "Kusa",
+  "kind": "tip",
+  "title": "Grand coffre : souvent prendre le jeton",
+  "context": "Retail saison 2, Grand coffre, à partir de la deuxième semaine",
+  "steps": [],
+  "fr": "Pour la plupart des joueurs, le jet bonus vaut mieux que l'objet du coffre, sauf pour un objet très fort ou un bijou précis de donjon. En raid mythique, deux boss tués dès la première semaine peuvent justifier l'objet.",
+  "en": "For most players the bonus roll beats the vault item, except for a very strong item or a specific dungeon trinket. Mythic raiders killing two bosses in week one may prefer the item.",
+  "tags": [
+   "grand coffre",
+   "équipement",
+   "jet bonus"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "0fhrcnCfW-A",
+  "channel": "Kusa",
+  "kind": "tip",
+  "title": "Jet bonus sur les derniers boss",
+  "context": "Retail saison 2, raid",
+  "steps": [],
+  "fr": "Utiliser le jet bonus sur les derniers boss, même en Héroïque, permet de viser une version Mythique des meilleurs bijoux et armes ; le bijou clé des soigneurs est sur le premier boss.",
+  "en": "Using the bonus roll on the last bosses, even on Heroic, can yield a Mythic version of the best trinkets and weapons; the key healer trinket is on the first boss.",
+  "tags": [
+   "raid",
+   "jet bonus",
+   "bijoux"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2p8ovIPPcMg",
+  "channel": "Kusa",
+  "kind": "tip",
+  "title": "Sauvegarder Interface et WTF avant un patch",
+  "context": "Retail, à chaque patch",
+  "steps": [],
+  "fr": "Avant chaque patch, même mineur, copier les dossiers Interface et WTF pour pouvoir restaurer son interface.",
+  "en": "Before every patch, even a minor one, back up the Interface and WTF folders so you can restore your UI.",
+  "tags": [
+   "interface",
+   "addons",
+   "sauvegarde"
+  ],
+  "level": "low"
+ }
+]

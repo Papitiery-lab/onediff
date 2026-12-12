@@ -1,0 +1,680 @@
+[
+ {
+  "video": "qDiv7gud7KA",
+  "channel": "PokeGrinding",
+  "kind": "build",
+  "title": "Équipe Distorsion Regirock + Méga-Camérupt",
+  "context": "Pokémon Champions, combats doubles classés, équipe Distorsion autour de Regirock (partiel : EV et objets incomplets)",
+  "steps": [
+   "Regirock : Graine Herbe, Malédiction, Big Splash, Éboulement, investi en Attaque et Défense (252/252)",
+   "Bétochef : Orbe Flamme, Coaching, Garde Large, Façade, Vampipoing",
+   "Gorythmic : Orbe Vie, Bluff, Marteau-Bois, Gliss'Herbe, Cavalerie Lourde",
+   "Farigiraf : Distorsion, Psyko, Zénith",
+   "Méga-Camérupt : Canicule, Telluriforce",
+   "Nymphali : Plume Enchantée, Mégaphone"
+  ],
+  "fr": "Une équipe Distorsion où Gorythmic soigne et active la Graine Herbe de Regirock, qui se renforce avec Malédiction et Coaching. Méga-Camérupt et Nymphali apportent les dégâts spéciaux.",
+  "en": "A Trick Room team where Rillaboom heals and triggers Regirock's Grassy Seed, then Regirock boosts with Curse and Coaching. Mega Camerupt and Sylveon provide the special damage.",
+  "tags": [
+   "Regirock",
+   "Camerupt",
+   "Trick Room",
+   "team"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "qDiv7gud7KA",
+  "channel": "PokeGrinding",
+  "kind": "plan",
+  "title": "Ouverture Bluff + Distorsion",
+  "context": "Pokémon Champions, combats doubles classés, équipe Distorsion autour de Regirock, duo Gorythmic + Farigiraf",
+  "steps": [
+   "Ouvrir Gorythmic et Farigiraf",
+   "Utiliser Bluff sur la menace qui peut gêner la pose",
+   "Poser Distorsion avec Farigiraf, protégé aussi des attaques prioritaires par son talent",
+   "Ensuite taper sans attendre avec les Pokémon présents, puis amener Méga-Camérupt ou Regirock quand un emplacement se libère"
+  ],
+  "fr": "Bluff de Gorythmic couvre la Distorsion de Farigiraf. Contre Dracaufeu ou Heatran, on garde Méga-Camérupt dans les quatre.",
+  "en": "Rillaboom's Fake Out covers Farigiraf's Trick Room. Against Charizard or Heatran, keep Mega Camerupt among your four.",
+  "tags": [
+   "Trick Room",
+   "Fake Out",
+   "lead"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "qDiv7gud7KA",
+  "channel": "PokeGrinding",
+  "kind": "tip",
+  "title": "Sous Distorsion, frapper plutôt que forcer l'entrée du sweeper",
+  "context": "Équipe Distorsion en position dominante",
+  "steps": [],
+  "fr": "Si tes Pokémon en jeu font déjà des dégâts réguliers, continue à taper au lieu de prendre des risques pour faire entrer ton sweeper. Les dégâts accumulés mettent l'équipe adverse à portée d'une attaque prioritaire après la Distorsion.",
+  "en": "If the Pokémon already on the field deal steady damage, keep attacking instead of taking risks to bring in your sweeper. The chip puts the foe in priority KO range after Trick Room ends.",
+  "tags": [
+   "Trick Room",
+   "tempo"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "qDiv7gud7KA",
+  "channel": "PokeGrinding",
+  "kind": "reflex",
+  "title": "Équipe pluie en face : garder Zénith",
+  "context": "Pokémon Champions, combats doubles classés, équipe Distorsion autour de Regirock, Farigiraf porte Zénith",
+  "steps": [],
+  "fr": "Quand l'équipe adverse mise sur la pluie, attends le tour où Vent Violent est probable et lance Zénith avec Farigiraf pour lui faire perdre sa précision.",
+  "en": "When the opponent relies on rain, wait for the turn a Hurricane is likely and use Sunny Day with Farigiraf to wreck its accuracy.",
+  "tags": [
+   "weather",
+   "rain",
+   "Sunny Day"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "qDiv7gud7KA",
+  "channel": "PokeGrinding",
+  "kind": "counter",
+  "title": "Contrer Draco-Énergie de Regidrago avec Garde Large et des dégâts précoces",
+  "context": "Pokémon Champions, combats doubles classés, équipe Distorsion autour de Regirock, face à Regidrago, souvent accompagné de Farfaduvet",
+  "steps": [
+   "Mener avec Bétochef et un poseur de Distorsion",
+   "Utiliser Garde Large au tour où Draco-Énergie est attendu",
+   "Laisser l'Orbe Flamme activer Cran, puis frapper avec Façade",
+   "Entamer Regidrago : Draco-Énergie faiblit quand ses PV baissent"
+  ],
+  "fr": "Garde Large bloque complètement Draco-Énergie, et chaque dégât sur Regidrago réduit la puissance de l'attaque.",
+  "en": "Wide Guard fully blocks Dragon Energy, and every bit of damage on Regidrago lowers the move's power.",
+  "tags": [
+   "Regidrago",
+   "Wide Guard",
+   "Conkeldurr"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "qDiv7gud7KA",
+  "channel": "PokeGrinding",
+  "kind": "reflex",
+  "title": "Deux Abri probables : Malédiction + Garde Large",
+  "context": "Regirock + Bétochef face à deux adversaires qui devraient se protéger",
+  "steps": [],
+  "fr": "Quand l'adversaire a de bonnes raisons de doubler Abri, profite du tour pour te renforcer (Malédiction, Coaching) au lieu d'attaquer dans le vide, et couvre-toi avec Garde Large si une attaque de zone menace.",
+  "en": "When the foe is likely to double Protect, spend the turn boosting (Curse, Coaching) instead of attacking into it, and cover with Wide Guard if a spread move threatens.",
+  "tags": [
+   "Protect",
+   "setup"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "qDiv7gud7KA",
+  "channel": "PokeGrinding",
+  "kind": "reflex",
+  "title": "Gromago qui enchaîne Ruée d'Or devient inoffensif",
+  "context": "Face à Gromago (Gholdengo)",
+  "steps": [],
+  "fr": "Chaque Ruée d'Or baisse son Attaque Spéciale : après deux ou trois, ignore-le, encaisse et concentre tes attaques sur les autres menaces.",
+  "en": "Each Make It Rain lowers its Special Attack: after two or three, ignore it, tank it and focus the other threats.",
+  "tags": [
+   "Gholdengo",
+   "Make It Rain"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "7HnB-uV9K14",
+  "channel": "RashidVGC",
+  "kind": "build",
+  "title": "Équipe Explosion / Destruction + Hommage Posthume",
+  "context": "Pokémon Champions, doubles classés, équipe « kamikaze » Explosion (partiel : EV non dictés ; Dracaufeu et Florizarre servent de leurres)",
+  "steps": [
+   "Méga-Métalosse avec Explosion, investi aussi en Vitesse",
+   "Ronflex avec Destruction et Mouchoir Soie (bonus aux attaques Normal)",
+   "Ténéfix : Coup d'Main, Bluff ; son type Spectre l'immunise aux explosions",
+   "Paragruel Adaptabilité avec Hommage Posthume et Mouchoir Choix",
+   "Compléter avec Dracaufeu et Florizarre"
+  ],
+  "fr": "Ténéfix, immunisé, booste une explosion qui touche tout le terrain, puis Paragruel nettoie avec un Hommage Posthume renforcé par les alliés K.O.",
+  "en": "Sableye, immune, boosts an explosion that hits the whole field, then Basculegion cleans up with a Last Respects powered by fainted allies.",
+  "tags": [
+   "Explosion",
+   "Metagross",
+   "Snorlax",
+   "Sableye",
+   "Basculegion",
+   "team"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "7HnB-uV9K14",
+  "channel": "RashidVGC",
+  "kind": "plan",
+  "title": "Exploser à côté d'un Spectre puis nettoyer",
+  "context": "Pokémon Champions, doubles classés, équipe « kamikaze » Explosion",
+  "steps": [
+   "Ouvrir Ténéfix avec Ronflex ou Méga-Métalosse",
+   "Coup d'Main puis Destruction ou Explosion sur les deux adversaires",
+   "Envoyer le second exploseur si nécessaire",
+   "Finir avec Paragruel : après deux alliés K.O., Hommage Posthume monte à 150 de puissance"
+  ],
+  "fr": "L'explosion boostée met souvent les deux adversaires K.O. à côté d'un allié Spectre qui survit. Les finisseurs gardés derrière concluent.",
+  "en": "The boosted explosion often KOs both foes while the Ghost partner survives. The finishers held in the back close the game.",
+  "tags": [
+   "Explosion",
+   "Helping Hand",
+   "Last Respects"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "7HnB-uV9K14",
+  "channel": "RashidVGC",
+  "kind": "counter",
+  "title": "Contrer une équipe Explosion",
+  "context": "Face à Méga-Métalosse Explosion ou Ronflex Destruction avec un partenaire Spectre",
+  "steps": [
+   "Jouer Abri au tour où le partenaire utilise Coup d'Main",
+   "Amener des types Spectre, immunisés à ces attaques Normal",
+   "Profiter de la résistance du type Acier",
+   "Une Ceinture Force permet de survivre à l'explosion"
+  ],
+  "fr": "Abri, les Spectres, les résistances et la Ceinture Force sont les réponses évoquées face à ces explosions.",
+  "en": "Protect, Ghost types, resistances and Focus Sash are the answers mentioned against these explosions.",
+  "tags": [
+   "Explosion",
+   "Protect",
+   "Ghost"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "7HnB-uV9K14",
+  "channel": "RashidVGC",
+  "kind": "tip",
+  "title": "Ne pas exploser si le K.O. est possible autrement",
+  "context": "Pokémon Champions, doubles classés, équipe « kamikaze » Explosion",
+  "steps": [],
+  "fr": "Si Bluff plus Poing Glace ou Pisto-Poing suffit à prendre le K.O., garde l'explosion : l'adversaire ne la voit pas venir plus tard.",
+  "en": "If Fake Out plus Ice Punch or Bullet Punch already gets the KO, save the explosion: the foe will not expect it later.",
+  "tags": [
+   "Metagross",
+   "resource"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "BZZZkform48",
+  "channel": "RashidVGC",
+  "kind": "build",
+  "title": "Équipe pluie Surf qui soigne ses alliés",
+  "context": "Pokémon Champions, doubles classés, équipe pluie + Surf (partiel : EV non dictés, noms issus d'une transcription traduite)",
+  "steps": [
+   "Tarpaud : Crachin, Orbe Vie, Surf",
+   "Iguolta : Peau Sèche, Surf, Fatal-Foudre",
+   "Coatox : Peau Sèche, Vampipoing",
+   "Aquali : Absorb Eau, Restes, Surf",
+   "Dracolosse : Surf, Vent Violent",
+   "Compléter avec Scovilain contre les attaquants physiques"
+  ],
+  "fr": "Surf touche aussi les alliés : ceux qui ont Peau Sèche ou Absorb Eau se soignent au lieu de subir des dégâts, et Peau Sèche soigne aussi sous la pluie.",
+  "en": "Surf also hits allies: partners with Dry Skin or Water Absorb heal instead of taking damage, and Dry Skin also heals in rain.",
+  "tags": [
+   "rain",
+   "Surf",
+   "Politoed",
+   "Heliolisk",
+   "Vaporeon",
+   "team"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "BZZZkform48",
+  "channel": "RashidVGC",
+  "kind": "plan",
+  "title": "Surf à côté d'un allié immunisé à l'Eau",
+  "context": "Pokémon Champions, doubles classés, équipe pluie + Surf",
+  "steps": [
+   "Installer la pluie avec Tarpaud",
+   "Placer à côté un allié avec Peau Sèche ou Absorb Eau",
+   "Lancer Surf : dégâts sur les deux adversaires et soin pour l'allié",
+   "Sous la pluie, exploiter Fatal-Foudre et Vent Violent, qui ne ratent plus"
+  ],
+  "fr": "Le même Surf attaque et soigne. La pluie rend Fatal-Foudre et Vent Violent fiables.",
+  "en": "The same Surf attacks and heals. Rain makes Thunder and Hurricane reliable.",
+  "tags": [
+   "rain",
+   "spread",
+   "synergy"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "BZZZkform48",
+  "channel": "RashidVGC",
+  "kind": "reflex",
+  "title": "Soleil adverse : sortir les Peau Sèche",
+  "context": "Équipe pluie face à Chartor, Dracaufeu ou autre soleil",
+  "steps": [],
+  "fr": "Quand le soleil s'installe, évite de laisser un Pokémon Peau Sèche en jeu et fais revenir Tarpaud pour reprendre la météo.",
+  "en": "When the sun comes up, avoid leaving a Dry Skin Pokémon in and bring Politoed back to retake the weather.",
+  "tags": [
+   "weather",
+   "Dry Skin",
+   "sun"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "BZZZkform48",
+  "channel": "RashidVGC",
+  "kind": "reflex",
+  "title": "Distorsion adverse : Abri et temporiser",
+  "context": "Équipe pluie face à une équipe Distorsion",
+  "steps": [],
+  "fr": "Quand la Distorsion adverse arrive à son dernier tour, joue Bluff et Abri pour le laisser passer, puis relance Vent Arrière et Surf.",
+  "en": "On the last turn of the opposing Trick Room, use Fake Out and Protect to burn it, then set Tailwind and Surf.",
+  "tags": [
+   "Trick Room",
+   "stall"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "ka7EJiE9UD0",
+  "channel": "Redemption",
+  "kind": "build",
+  "title": "Équipe Méga-Camérupt Distorsion",
+  "context": "Pokémon Champions, doubles, équipe Distorsion Méga-Camérupt (partiel : sixième membre et EV non précisés)",
+  "steps": [
+   "Méga-Camérupt : Éruption, Canicule, Telluriforce (les deux dernières profitent de Sans Limite)",
+   "Gouroutan : Distorsion, Sommation",
+   "Étouraptor : Mouchoir Choix, Tout ou Rien, Double Volée",
+   "Wimessir : second mode Distorsion et Champ Psychique",
+   "Chartor : Sécheresse pour renforcer Camérupt et contrer la pluie",
+   "Nymphali : seconde menace sous Distorsion"
+  ],
+  "fr": "Gouroutan pose la Distorsion et fait rejouer Camérupt avec Sommation. Étouraptor se sacrifie pour offrir une entrée gratuite au sweeper.",
+  "en": "Oranguru sets Trick Room and lets Camerupt attack again with Instruct. Staraptor sacrifices itself to give the sweeper a free switch-in.",
+  "tags": [
+   "Camerupt",
+   "Oranguru",
+   "Trick Room",
+   "team"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "ka7EJiE9UD0",
+  "channel": "Redemption",
+  "kind": "plan",
+  "title": "Double Éruption avec Sommation",
+  "context": "Pokémon Champions, doubles, équipe Distorsion Méga-Camérupt",
+  "steps": [
+   "Poser la Distorsion avec Gouroutan, insensible à Bluff grâce à Attention",
+   "Faire entrer Méga-Camérupt",
+   "Lancer Éruption tant que ses PV sont hauts",
+   "Utiliser Sommation sur Camérupt pour qu'il la rejoue dans le même tour"
+  ],
+  "fr": "Deux Éruptions dans le même tour sous Distorsion écrasent les deux adversaires. Cela peut aussi briser une Ceinture Force.",
+  "en": "Two Eruptions in one Trick Room turn crush both foes. It can also break a Focus Sash.",
+  "tags": [
+   "Instruct",
+   "Eruption",
+   "Trick Room"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "ka7EJiE9UD0",
+  "channel": "Redemption",
+  "kind": "plan",
+  "title": "Tout ou Rien pour sécuriser la Distorsion",
+  "context": "Pokémon Champions, doubles, équipe Distorsion Méga-Camérupt, Étouraptor Mouchoir Choix",
+  "steps": [
+   "Ouvrir Étouraptor avec le poseur de Distorsion",
+   "Utiliser Tout ou Rien sur une cible qui a moins de PV qu'Étouraptor",
+   "Poser la Distorsion pendant que la menace tombe",
+   "Profiter de l'entrée gratuite pour envoyer Méga-Camérupt"
+  ],
+  "fr": "Le sacrifice retire une menace et fait entrer le sweeper sans qu'il prenne de coup, avec tous les tours de Distorsion utiles.",
+  "en": "The sacrifice removes a threat and brings in the sweeper without it taking a hit, making the most of Trick Room.",
+  "tags": [
+   "Final Gambit",
+   "Staraptor",
+   "free switch"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "ka7EJiE9UD0",
+  "channel": "Redemption",
+  "kind": "counter",
+  "title": "Contrer Ceinture Force de Prismillon ou Florizarre",
+  "context": "Face à un duo Ectoplasma + Prismillon, ou Florizarre à Ceinture Force",
+  "steps": [
+   "Frapper Prismillon avec Double Volée d'Étouraptor : le premier coup entame la Ceinture Force, le second met K.O.",
+   "Frapper Ectoplasma avec Telluriforce de Méga-Camérupt au même tour",
+   "Empêcher ainsi la Poudre Dodo sur Camérupt"
+  ],
+  "fr": "Une attaque à plusieurs coups passe la Ceinture Force et prend de vitesse le plan sommeil.",
+  "en": "A multi-hit move gets through Focus Sash and shuts down the sleep plan.",
+  "tags": [
+   "Vivillon",
+   "Gengar",
+   "Dual Wingbeat",
+   "Focus Sash"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "ka7EJiE9UD0",
+  "channel": "Redemption",
+  "kind": "reflex",
+  "title": "Méga-Raichu X : attention à Délestage de Farfurex",
+  "context": "Face à Méga-Raichu X + Farfurex",
+  "steps": [],
+  "fr": "Le Champ Électrifié de Méga-Raichu X peut consommer la graine de Farfurex et activer Délestage, qui le fait passer devant ton Étouraptor. Bascule vers Camérupt et la Distorsion.",
+  "en": "Mega Raichu X's Electric Terrain can trigger Sneasler's seed and Unburden, letting it outspeed your Staraptor. Switch to Camerupt and Trick Room.",
+  "tags": [
+   "Raichu",
+   "Sneasler",
+   "Unburden"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "ka7EJiE9UD0",
+  "channel": "Redemption",
+  "kind": "counter",
+  "title": "Contrer Bluff avec Wimessir",
+  "context": "Face à Félinferno + Ectoplasma ou tout lead avec Bluff",
+  "steps": [
+   "Faire entrer Wimessir pour installer le Champ Psychique",
+   "Le Bluff adverse échoue sur les Pokémon au sol",
+   "Attaquer Ectoplasma avec Telluriforce au même tour"
+  ],
+  "fr": "Changer vers Wimessir au tour du Bluff annule la priorité adverse et laisse frapper gratuitement.",
+  "en": "Switching in Indeedee on the Fake Out turn cancels the priority and gives a free hit.",
+  "tags": [
+   "Fake Out",
+   "Psychic Terrain",
+   "Indeedee"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "jI-cLjRhGOY",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Équipe Méga-Florizarre d'un spectateur",
+  "context": "Pokémon Champions, équipe autour de Méga-Florizarre (partiel : répartitions affichées à l'écran seulement)",
+  "steps": [
+   "Méga-Florizarre : Bombe Beurk, Giga-Sangsue, Telluriforce, Synthèse",
+   "Pyrobut : Rigide, Ceinture Force",
+   "Mélodelfe : Inconscient, Restes, Force Cosmik, Pouvoir Lunaire, Lance-Flammes, Rayon Lune",
+   "Trioxhydre : Mouchoir Choix",
+   "Carchacrok : version défensive avec Draco-Queue et Séisme",
+   "Compléter avec Méga-Staross"
+  ],
+  "fr": "Florizarre répond à Primarina et aux Pokémon gênants, Mélodelfe peut gagner seul en se renforçant, Pyrobut ferme avec ses priorités.",
+  "en": "Venusaur answers Primarina and annoying Pokémon, Clefable can win alone by boosting, Cinderace closes with priority.",
+  "tags": [
+   "Venusaur",
+   "Clefable",
+   "Cinderace",
+   "team"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "jI-cLjRhGOY",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Exploiter Exagide sans attaque Acier avec Mélodelfe",
+  "context": "Mélodelfe Inconscient défensif face à Exagide",
+  "steps": [
+   "Jouer Rayon Lune pour découvrir ses attaques",
+   "Vérifier qu'il n'a pas d'attaque Acier et que ses dégâts spéciaux sont faibles",
+   "Cumuler Force Cosmik en se soignant avec Restes et Rayon Lune",
+   "Passer à Lance-Flammes une fois à +2"
+  ],
+  "fr": "Une fois le set d'Exagide connu, il devient un tremplin : Mélodelfe monte ses défenses, avec le coup critique pour seul vrai risque.",
+  "en": "Once Aegislash's set is known it becomes setup fodder: Clefable stacks defenses, with crits the only real risk.",
+  "tags": [
+   "Aegislash",
+   "Clefable",
+   "scouting"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "jI-cLjRhGOY",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Gérer Mammochon Ceinture Force Effort",
+  "context": "Face à Mammochon avec Effort et Éclats Glace",
+  "steps": [
+   "Briser la Ceinture Force avec Pouvoir Lunaire",
+   "Vérifier son talent avant de compter sur le Feu : avec Isograisse, rester sur Pouvoir Lunaire",
+   "Tenir compte de la Vitesse : un Mammochon plus rapide que toi profite mal du combo Effort puis Éclats Glace",
+   "Ne pas le laisser à très peu de PV sans pouvoir l'achever"
+  ],
+  "fr": "On casse d'abord la Ceinture, puis on achève avec l'attaque la plus sûre.",
+  "en": "Break the Sash first, then finish with the safest move.",
+  "tags": [
+   "Mamoswine",
+   "Endeavor",
+   "Focus Sash"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "jI-cLjRhGOY",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Chasser Steelix avec Draco-Queue",
+  "context": "Carchacrok face à Méga-Steelix probable ou Steelix en Malédiction",
+  "steps": [
+   "Si Steelix se renforce avec Malédiction, utiliser Draco-Queue pour le renvoyer",
+   "Accumuler des dégâts avec Peau Dure sur ses attaques de contact",
+   "Le finir avec Méga-Staross"
+  ],
+  "fr": "Draco-Queue efface ses renforcements et le met peu à peu à portée de Staross. Attention, l'attaque peut rater.",
+  "en": "Dragon Tail wipes its boosts and slowly puts it in Starmie range. Note it can miss.",
+  "tags": [
+   "Steelix",
+   "Dragon Tail",
+   "phazing"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "jI-cLjRhGOY",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Escarmouche passe avant Coup Bas",
+  "context": "Pyrobut face à Sarmuraï (Golisopod)",
+  "steps": [],
+  "fr": "Face à Escarmouche, ne compte pas sur Coup Bas pour frapper en premier : encaisse avec une résistance et contre-attaque au Ballon Brûlant.",
+  "en": "Against First Impression, do not count on Sucker Punch to go first: take it on a resist and hit back with Pyro Ball.",
+  "tags": [
+   "Golisopod",
+   "priority",
+   "Cinderace"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "jI-cLjRhGOY",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Roigada en lead face à Carchacrok : penser Baie Jouca",
+  "context": "Aperçu avec Roigada et une équipe faible au Sol",
+  "steps": [],
+  "fr": "Roigada peut porter la Baie Jouca pour surprendre Carchacrok. Ouvre plutôt Méga-Staross et utilise Eau Revoir quand un switch est probable.",
+  "en": "Slowking may hold a Shuca Berry to bait Garchomp. Lead Mega Starmie instead and use Flip Turn when a switch is likely.",
+  "tags": [
+   "Slowking",
+   "Shuca Berry",
+   "lead"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "jI-cLjRhGOY",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Drattak peut être Mouchoir Choix spécial",
+  "context": "Face à Drattak non méga-évolué au premier tour",
+  "steps": [],
+  "fr": "Un Drattak qui lance Draco-Météore avant de méga-évoluer peut être Mouchoir Choix spécial : ne suppose pas un set physique.",
+  "en": "A Salamence firing Draco Meteor before mega evolving may be a special Choice Scarf set: do not assume it is physical.",
+  "tags": [
+   "Salamence",
+   "scouting"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "621lrISdNi8",
+  "channel": "WolfeyVGC",
+  "kind": "counter",
+  "title": "Contrer le spam d'Éboulement",
+  "context": "Doubles, deux utilisateurs rapides d'Éboulement (30 % d'apeurement, 90 % de précision)",
+  "steps": [
+   "Utiliser Garde Large, qui bloque entièrement l'attaque",
+   "Prendre le contrôle de la vitesse : Vent Arrière, Distorsion ou priorité",
+   "Ne pas compter sur Garde Large seule : l'adversaire peut changer d'attaque"
+  ],
+  "fr": "Garde Large et le contrôle de la vitesse réduisent le risque d'apeurement.",
+  "en": "Wide Guard and speed control cut the flinch risk.",
+  "tags": [
+   "Rock Slide",
+   "Wide Guard",
+   "flinch"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "621lrISdNi8",
+  "channel": "WolfeyVGC",
+  "kind": "counter",
+  "title": "Contrer le piège Encore + Entrave",
+  "context": "Doubles, avec Marque Ombre (Méga-Ectoplasma, Sidérella) ou un Encore Farceur",
+  "steps": [
+   "Protéger le Pokémon visé par les deux attaques",
+   "Aligner deux menaces pour qu'un seul puisse être bloqué",
+   "Utiliser un Spectre, qui peut sortir malgré Marque Ombre",
+   "Exploiter les durées différentes : Encore peut finir avant Entrave"
+  ],
+  "fr": "Sans coup autorisé, un Pokémon est forcé d'utiliser Lutte. Abri, double menace et types Spectre évitent le piège.",
+  "en": "With no legal move a Pokémon must Struggle. Protect, double threats and Ghosts avoid the trap.",
+  "tags": [
+   "Encore",
+   "Disable",
+   "Shadow Tag"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "621lrISdNi8",
+  "channel": "WolfeyVGC",
+  "kind": "counter",
+  "title": "Contrer Lilliput + Relais",
+  "context": "Face à un Pokémon qui monte son esquive (ex. Grodrive) pour la transmettre",
+  "steps": [
+   "Utiliser Buée Noire pour effacer les bonus, sans se soucier de l'esquive",
+   "Ou le chasser avec Hurlement",
+   "Sinon compter sur les coups critiques, qui ignorent les bonus défensifs"
+  ],
+  "fr": "Il faut une réponse dédiée dans l'équipe : Buée Noire ou Hurlement.",
+  "en": "Your team needs a dedicated answer: Haze or Roar.",
+  "tags": [
+   "evasion",
+   "Haze",
+   "Roar",
+   "Baton Pass"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "621lrISdNi8",
+  "channel": "WolfeyVGC",
+  "kind": "counter",
+  "title": "Contrer Ten-danse + Absentéisme",
+  "context": "Fermite donne Absentéisme avec Ten-danse, appuyé par Marque Ombre",
+  "steps": [
+   "Jouer Abri au tour de Ten-danse : Fermite perd alors son action suivante",
+   "Si le piège a réussi, attaquer son propre partenaire pendant les tours perdus",
+   "Faire entrer des Pokémon frais et mettre K.O. avant la fin des renforcements"
+  ],
+  "fr": "Abri au bon moment ou le K.O. volontaire de son propre allié permettent de sortir du piège.",
+  "en": "A well-timed Protect or KOing your own ally gets you out of the trap.",
+  "tags": [
+   "Entrainment",
+   "Truant",
+   "trap"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "621lrISdNi8",
+  "channel": "WolfeyVGC",
+  "kind": "build",
+  "title": "Combo K.O. en un coup avec Méga-Brutalibré",
+  "context": "Doubles (partiel), Annule Garde + Ten-danse",
+  "steps": [
+   "Méga-Brutalibré possède Annule Garde et Ten-danse",
+   "Choisir un partenaire très résistant avec une attaque K.O. en un coup (Ronflex dans la vidéo), bien soutenu",
+   "Brutalibré utilise Ten-danse sur ce partenaire",
+   "Dans le même tour, le partenaire lance Abîme, Glaciation ou une autre attaque K.O., qui ne peut plus rater"
+  ],
+  "fr": "Depuis Méga-Brutalibré, le combo tient en un seul tour. Wolfey le juge solide et prévoit qu'il pourrait percer.",
+  "en": "With Mega Hawlucha the combo takes a single turn. Wolfey considers it quite strong and likely to show up.",
+  "tags": [
+   "Hawlucha",
+   "Snorlax",
+   "No Guard",
+   "OHKO"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "9AuuJSGrXzk",
+  "channel": "WolfeyVGC",
+  "kind": "tip",
+  "title": "Un redirecteur fragile peut vouloir tomber vite",
+  "context": "Principe tiré du format Épée/Bouclier 2020 (analyse de Papilusion), pas propre à Champions",
+  "steps": [],
+  "fr": "Un soutien peu résistant qui redirige peut tomber au tour où la Distorsion est posée : le sweeper entre alors gratuitement avec presque tous les tours disponibles.",
+  "en": "A frail redirector that faints on the turn Trick Room goes up lets the sweeper enter for free with almost all turns left.",
+  "tags": [
+   "redirection",
+   "Trick Room",
+   "positioning"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "9AuuJSGrXzk",
+  "channel": "WolfeyVGC",
+  "kind": "tip",
+  "title": "Choisir son redirecteur selon l'adversaire",
+  "context": "Principe tiré du format Épée/Bouclier 2020 (analyse de Papilusion), pas propre à Champions",
+  "steps": [],
+  "fr": "Deux redirecteurs peuvent se compléter : amène celui qui couvre le matchup, par exemple Wimessir contre Bluff et Farceur, et un endormeur contre les équipes défensives.",
+  "en": "Two redirectors can complement each other: bring the one that fits the matchup, e.g. Indeedee against Fake Out and Prankster, a sleep user against defensive teams.",
+  "tags": [
+   "redirection",
+   "team building"
+  ],
+  "level": "high"
+ }
+]

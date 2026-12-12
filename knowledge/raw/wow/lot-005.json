@@ -1,0 +1,483 @@
+[
+ {
+  "video": "qyQ4UilUC30",
+  "channel": "Sorgol97",
+  "kind": "build",
+  "title": "Équipement visé en raid (Amélioration)",
+  "context": "Retail (saison en cours), Chaman Amélioration, raid et Mythique+ (partiel)",
+  "steps": [
+   "Fabriquer deux pièces Arcanoweave (poignets, puis bottes ou ceinture), surtout si tu joues aussi Élémentaire ou Restauration ; sinon une Arcanoweave et une arme The Hunt",
+   "Viser les deux bijoux du raid Venomous Abyss, sur les deux derniers boss",
+   "Garder les jets bonus pour ces deux derniers boss, en héroïque ou plus, pas en normal",
+   "Privilégier les pièces hâte et maîtrise, avec quelques pièces à gros critique (cou, torse)"
+  ],
+  "fr": "Deux pièces Arcanoweave et les bijoux des deux derniers boss du raid sont la priorité. Les jets bonus se dépensent sur ces boss en héroïque ou mythique.",
+  "en": "Two Arcanoweave crafts and the trinkets from the last two raid bosses come first. Spend bonus rolls on those bosses on heroic or mythic.",
+  "tags": [
+   "chaman",
+   "amélioration",
+   "équipement",
+   "raid"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "qyQ4UilUC30",
+  "channel": "Sorgol97",
+  "kind": "build",
+  "title": "Équipement visé sans raid (Mythique+)",
+  "context": "Retail (saison en cours), Chaman Amélioration, raid et Mythique+",
+  "steps": [
+   "Farmer Voidscar Arena en priorité, en clé +10 ou plus pour avoir le palier mythe",
+   "Puis The Blinding Vale",
+   "Prendre un bijou à activer (recharge 2 min, à aligner avec Ascendance) : celui de Voidscar donne hâte et critique",
+   "L'associer à un bijou passif plutôt qu'à un second bijou à activer, de préférence celui de The Blinding Vale",
+   "Jeter les jets bonus dans ces deux donjons seulement"
+  ],
+  "fr": "Sans raid, concentre-toi sur Voidscar Arena et The Blinding Vale, avec un bijou à activer et un bijou passif.",
+  "en": "Without raid access, focus Voidscar Arena and The Blinding Vale, pairing one on-use trinket with one passive trinket.",
+  "tags": [
+   "chaman",
+   "amélioration",
+   "mythique+",
+   "bijoux"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "qyQ4UilUC30",
+  "channel": "Sorgol97",
+  "kind": "tip",
+  "title": "Enchantements et gemmes d'Amélioration",
+  "context": "Retail (saison en cours), Chaman Amélioration, raid et Mythique+",
+  "steps": [],
+  "fr": "Enchante les armes avec Acuity of the Ren'dorei et Eyes of the Eagle. Le choix des gemmes (critique, hâte, maîtrise) dépend de ta simulation.",
+  "en": "Use Acuity of the Ren'dorei and Eyes of the Eagle enchants. Pick crit, haste or mastery gems based on your sims.",
+  "tags": [
+   "chaman",
+   "amélioration",
+   "enchantements"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "zbzkZr_QJng",
+  "channel": "Sorgol97",
+  "kind": "tip",
+  "title": "Obtenir vite le bonus 2 pièces en PvP",
+  "context": "Retail, début de saison PvP, Chaman Amélioration",
+  "steps": [],
+  "fr": "Atteindre 1800 de cote dans n'importe quel mode PvP donne une charge de catalyseur en plus, de quoi compléter le bonus 2 pièces.",
+  "en": "Reaching 1800 rating in any PvP bracket grants an extra catalyst charge, which helps complete your 2-set.",
+  "tags": [
+   "pvp",
+   "set",
+   "catalyseur"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "zbzkZr_QJng",
+  "channel": "Sorgol97",
+  "kind": "plan",
+  "title": "Jouer plus à distance avec le set",
+  "context": "Retail, début de saison PvP, Chaman Amélioration ; effets du set entendus, non testés par l'auteur ; 4 pièces non vérifié sur PTR (cumul inconnu)",
+  "steps": [
+   "Appliquer et entretenir la pression à distance avec Voltaic Blaze",
+   "Laisser Fire Nova (bonus 2 pièces) répartir les dégâts sur plusieurs cibles",
+   "Quand la mêlée adverse te cible, te comporter davantage comme une cible à distance",
+   "Avec le 4 pièces, Fire Nova réduit la recharge de Crash Lightning"
+  ],
+  "fr": "Le set permet à l'Amélioration de mettre de la pression à distance au lieu de rester au corps à corps, où elle se fait facilement focaliser.",
+  "en": "The tier set lets Enhancement pressure from range instead of staying in melee, where it gets trained easily.",
+  "tags": [
+   "pvp",
+   "chaman",
+   "voltaic blaze",
+   "fire nova"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "O9ewGQehlbk",
+  "channel": "The Comeback Kids",
+  "kind": "plan",
+  "title": "Monter en niveau avec les quêtes de donjon",
+  "context": "WoW Forever (annonces avant lancement, susceptibles de changer)",
+  "steps": [
+   "Prendre toutes les quêtes du donjon avant d'y entrer",
+   "Faire le donjon en groupe pour le gros gain d'expérience des quêtes",
+   "Ressortir et continuer à quêter plutôt que de répéter le même donjon",
+   "Ne refaire un donjon que pour une pièce précise"
+  ],
+  "fr": "L'expérience des monstres de donjon baisse et celle des quêtes de donjon augmente fortement. Le boost en boucle devient moins efficace.",
+  "en": "Dungeon mob XP goes down while dungeon quest XP goes up a lot. Repeat farming and boosting become less effective.",
+  "tags": [
+   "forever",
+   "leveling",
+   "donjon"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "O9ewGQehlbk",
+  "channel": "The Comeback Kids",
+  "kind": "tip",
+  "title": "Choisir ses métiers pour leurs bonus",
+  "context": "WoW Forever (annonces avant lancement, susceptibles de changer)",
+  "steps": [],
+  "fr": "Les métiers donnent des bonus : minage 5 % de vie (tanks), dépeçage 5 % de dégâts contre bêtes et draconides, forge réparation totale sur recharge, couture plus de tissu sur les humanoïdes.",
+  "en": "Professions grant perks: mining 5% health (tanks), skinning 5% damage to beasts and dragonkin, blacksmithing a repair-all cooldown, tailoring more cloth from humanoids.",
+  "tags": [
+   "forever",
+   "métiers"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "5QFReRKcQb4",
+  "channel": "The Comeback Kids",
+  "kind": "tip",
+  "title": "Composer un raid avec les buffs raid entier",
+  "context": "WoW Forever, après la bêta",
+  "steps": [],
+  "fr": "Moonkin Aura, Leader of the Pack, Trueshot Aura ou Windfury couvrent tout le raid : un seul porteur suffit, inutile de les placer par groupe ou d'en doubler un juste pour le buff.",
+  "en": "Moonkin Aura, Leader of the Pack, Trueshot Aura and Windfury are raid-wide, so one source is enough. No need to group around them or double up just for the buff.",
+  "tags": [
+   "forever",
+   "raid",
+   "composition"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "ol4GLfQNw-g",
+  "channel": "The Comeback Kids",
+  "kind": "plan",
+  "title": "Paladin Protection : tenir l'aggro et le mana",
+  "context": "WoW Forever (guide des classes avant lancement), Paladin Protection",
+  "steps": [
+   "Bloquer pour regagner du mana grâce à la spécialisation bouclier",
+   "Utiliser Seal of Fury : boucliers d'absorption, mana rendu quand ils sont consommés, provocation au jugement",
+   "Utiliser Swift Judgment pour réinitialiser le jugement et provoquer deux fois de suite",
+   "Garder Templar's Bulwark (absorption égale à 100 % de la vie max, 8 s) pour les pulls dangereux"
+  ],
+  "fr": "Le Paladin tank récupère du mana en encaissant et dispose d'une vraie grosse défense.",
+  "en": "The Protection Paladin regains mana by taking hits and now has a real major defensive.",
+  "tags": [
+   "forever",
+   "paladin",
+   "tank",
+   "talents"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "ol4GLfQNw-g",
+  "channel": "The Comeback Kids",
+  "kind": "tip",
+  "title": "Paladin Vindicte : enchaîner les sceaux avec Twist of Light",
+  "context": "WoW Forever (guide des classes avant lancement), Paladin Vindicte",
+  "steps": [],
+  "fr": "Remplacer un sceau compatible laisse un écho de l'ancien, appliqué à la prochaine attaque en mêlée. Alterne par exemple Seal of Command et Seal of Righteousness.",
+  "en": "Replacing an eligible seal leaves an echo of the old one that applies on your next melee hit. Twist Seal of Command and Seal of Righteousness, for instance.",
+  "tags": [
+   "forever",
+   "paladin",
+   "vindicte",
+   "talents"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "ol4GLfQNw-g",
+  "channel": "The Comeback Kids",
+  "kind": "plan",
+  "title": "Druide Équilibre : préparer Starfire avec Wrath",
+  "context": "WoW Forever (guide des classes avant lancement), Druide Équilibre",
+  "steps": [
+   "Lancer des Wrath pour cumuler la réduction du temps d'incantation de Starfire (Eclipse)",
+   "Passer sur Starfire, devenu bien plus rapide",
+   "Entretenir les dégâts sur la durée, dont Insect Swarm",
+   "Retenir les ennemis qui approchent avec les racines"
+  ],
+  "fr": "Construis l'effet avec Wrath puis dépense-le en Starfire rapides, en gardant les DoT actifs.",
+  "en": "Build the effect with Wrath, then spend it on fast Starfires while keeping DoTs up.",
+  "tags": [
+   "forever",
+   "druide",
+   "équilibre",
+   "rotation"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "ol4GLfQNw-g",
+  "channel": "The Comeback Kids",
+  "kind": "tip",
+  "title": "Chasseur : la zone morte existe toujours",
+  "context": "WoW Forever (guide des classes avant lancement), Chasseur à distance",
+  "steps": [],
+  "fr": "Surveille ta distance et réagis vite dès qu'un ennemi se rapproche. Envoie le familier au contact en premier et utilise Feindre la mort pour perdre l'aggro.",
+  "en": "The dead zone remains: watch your range and react quickly when enemies close. Send the pet in first and use Feign Death to drop aggro.",
+  "tags": [
+   "forever",
+   "chasseur",
+   "distance"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "ol4GLfQNw-g",
+  "channel": "The Comeback Kids",
+  "kind": "reflex",
+  "title": "Voleur : changer de cible pour kick sans perdre ses points",
+  "context": "WoW Forever (guide des classes avant lancement), Voleur",
+  "steps": [],
+  "fr": "Quand une autre cible lance un sort dangereux, va l'interrompre ou la contrôler : les points de combo restent sur ta cible d'origine et t'attendent au retour.",
+  "en": "When another target casts something dangerous, swap to kick or control it. Combo points stay on your original target for when you return.",
+  "tags": [
+   "forever",
+   "voleur",
+   "interruption",
+   "points de combo"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "ol4GLfQNw-g",
+  "channel": "The Comeback Kids",
+  "kind": "plan",
+  "title": "Mage Arcane : monter les charges d'Arcane Blast",
+  "context": "WoW Forever (guide des classes avant lancement), Mage Arcane",
+  "steps": [
+   "Lancer Arcane Blast pour cumuler l'effet qui renforce les autres sorts",
+   "Surveiller le coût en mana d'Arcane Blast, qui augmente avec l'effet",
+   "Sur un déclenchement de Missile Barrage, canaliser Arcane Missiles gratuit et deux fois plus vite"
+  ],
+  "fr": "L'Arcane a désormais une vraie rotation : Arcane Blast, puis Arcane Missiles quand Missile Barrage se déclenche.",
+  "en": "Arcane now has a real rotation: Arcane Blast, then Arcane Missiles on Missile Barrage procs.",
+  "tags": [
+   "forever",
+   "mage",
+   "arcane",
+   "rotation"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "ol4GLfQNw-g",
+  "channel": "The Comeback Kids",
+  "kind": "build",
+  "title": "Démoniste Démonologie : sacrifice et second démon",
+  "context": "WoW Forever (guide des classes avant lancement), Démoniste Démonologie (partiel)",
+  "steps": [
+   "Prendre le talent ultime Demonic Pact",
+   "Sacrifier un démon pour son bonus passif, par exemple la succube",
+   "Invoquer un autre démon à ses côtés, par exemple le marcheur du Vide, en gardant le bonus",
+   "Avec Demonic Brand, utiliser Searing Pain : moins de menace et les deux prochains coups du familier renforcés"
+  ],
+  "fr": "La Démonologie cumule le bonus d'un démon sacrifié et la présence d'un autre démon.",
+  "en": "Demonology keeps a sacrificed demon's passive while fielding another demon.",
+  "tags": [
+   "forever",
+   "démoniste",
+   "démonologie",
+   "talents"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "ol4GLfQNw-g",
+  "channel": "The Comeback Kids",
+  "kind": "counter",
+  "title": "Guerrier Armes : désarçonner un ennemi monté",
+  "context": "WoW Forever (guide des classes avant lancement), Guerrier Armes, PvP, cible montée",
+  "steps": [
+   "Prendre Spearing Strike dans l'arbre Armes",
+   "Le lancer sur l'ennemi monté pour le faire tomber de sa monture",
+   "L'utiliser aussi pour les dégâts accrus contre géants et draconides"
+  ],
+  "fr": "Spearing Strike fait descendre de monture et frappe plus fort les géants, draconides et cibles montées.",
+  "en": "Spearing Strike dismounts mounted enemies and deals extra damage to giants, dragonkin and mounted targets.",
+  "tags": [
+   "forever",
+   "guerrier",
+   "pvp",
+   "monture"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "ol4GLfQNw-g",
+  "channel": "The Comeback Kids",
+  "kind": "plan",
+  "title": "Guerrier Protection : générer la rage en défendant",
+  "context": "WoW Forever (guide des classes avant lancement), Guerrier Protection",
+  "steps": [
+   "Avec Vanguard, charger en posture défensive",
+   "Bloquer (spécialisation bouclier : 5 de rage), esquiver et parer (Master of Defense : 5 de rage)",
+   "Dépenser la rage, moins coûteuse avec Focus Rage, pour garder le contrôle du combat"
+  ],
+  "fr": "Le tank guerrier charge sans quitter sa posture et transforme blocages et esquives en rage.",
+  "en": "The Protection Warrior can charge in Defensive Stance and turns blocks and avoids into rage.",
+  "tags": [
+   "forever",
+   "guerrier",
+   "tank",
+   "talents"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "ol4GLfQNw-g",
+  "channel": "The Comeback Kids",
+  "kind": "plan",
+  "title": "Chaman Amélioration : deux mains et Maelstrom Weapon",
+  "context": "WoW Forever (guide des classes avant lancement), Chaman Amélioration",
+  "steps": [
+   "Jouer à deux mains, sans talent requis",
+   "Frapper avec Storm Strike, qui n'a plus 60 s de recharge",
+   "Cumuler Maelstrom Weapon jusqu'à rendre Lightning Bolt instantané",
+   "Déclencher Rage of the Farseer (30 % de vitesse d'attaque, 25 s, recharge 3 min) pour le burst"
+  ],
+  "fr": "Alterne frappes en mêlée et éclairs instantanés, avec un nouveau cooldown offensif.",
+  "en": "Mix weapon strikes with instant lightning, plus a new offensive cooldown.",
+  "tags": [
+   "forever",
+   "chaman",
+   "amélioration",
+   "talents"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "6lztfauSJgc",
+  "channel": "Venruki",
+  "kind": "tip",
+  "title": "Mage : empiler les bonus pour un gros coup",
+  "context": "WoW Forever (déduit, non dit dans le sous-titre), Mage Arcane, PvP en monde ouvert",
+  "steps": [],
+  "fr": "Cumule Arcane Power (30 % de dégâts en plus), Eureka et l'intelligence avant de frapper : un critique dans cette fenêtre fait très mal.",
+  "en": "Stack Arcane Power (30% more damage), Eureka and intellect before striking: a crit in that window hits very hard.",
+  "tags": [
+   "mage",
+   "burst",
+   "pvp"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "cfB7uh1Jc7o",
+  "channel": "Venruki",
+  "kind": "plan",
+  "title": "Financer sa monture épique",
+  "context": "WoW Classic (probablement Forever, non précisé), montée en niveau",
+  "steps": [
+   "Faire des donjons et revendre aux marchands les objets verts et bleus inutiles",
+   "Miner et pêcher entre les donjons",
+   "Vendre les matériaux recherchés par les artisans, comme les essences",
+   "Éviter les dépenses superflues : enchantements, réinitialisations de talents",
+   "Prévoir 900 po pour l'entraînement et la monture épique"
+  ],
+  "fr": "Pas de secret : jouer, vendre tout ce qui ne sert pas, farmer ce que les autres demandent et dépenser peu.",
+  "en": "No secret: play, sell what you don't need, farm what others want and stay frugal.",
+  "tags": [
+   "or",
+   "monture",
+   "économie"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "CU_nJrTm85o",
+  "channel": "Venruki",
+  "kind": "tip",
+  "title": "Choisir la récompense de quête qui se vend le plus",
+  "context": "WoW Classic (probablement Forever, non précisé), montée au niveau 40",
+  "steps": [],
+  "fr": "Quand aucune récompense ne t'est utile, compare les prix de vente avant de choisir : l'écart peut être de 50 pa à 2 po.",
+  "en": "When no quest reward is useful, compare vendor prices before picking: the gap can be 50s versus 2g.",
+  "tags": [
+   "or",
+   "quêtes"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "CU_nJrTm85o",
+  "channel": "Venruki",
+  "kind": "tip",
+  "title": "Économiser pour la monture au niveau 40",
+  "context": "WoW Classic (probablement Forever, non précisé), montée au niveau 40",
+  "steps": [],
+  "fr": "N'achète que les sorts vraiment utiles et revends tissu et objets verts. L'or rentre beaucoup plus vite vers les niveaux 37 à 40.",
+  "en": "Only train the skills you really need and sell cloth and greens. Gold income ramps up sharply around levels 37 to 40.",
+  "tags": [
+   "or",
+   "monture",
+   "leveling"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "hQqGnMic3zI",
+  "channel": "Venruki",
+  "kind": "build",
+  "title": "Mage Arcane/Feu PvP (canon de verre)",
+  "context": "WoW Forever (déduit des talents, non dit dans le sous-titre), Mage Arcane/Feu, PvP (partiel)",
+  "steps": [
+   "Base Arcane : Arcane Blast, Missile Barrage, Presence of Mind avec Arcane Power, Improved Counterspell",
+   "Côté Feu : Incineration (critique de Fire Blast), Flame Throwing (portée), Ignite",
+   "Improved Fire Blast : recharge réduite et portée accrue, jusqu'à 41 m",
+   "1 point dans Impact, puis en ajouter en retirant des points de Precision à mesure que le toucher monte"
+  ],
+  "fr": "Le Feu apporte à l'Arcane des dégâts instantanés à distance et une seconde école. Très puissant mais sans Ice Block ni Ice Barrier.",
+  "en": "The Fire splash gives Arcane long-range instant damage and a second spell school. Very strong but no Ice Block or Ice Barrier.",
+  "tags": [
+   "mage",
+   "arcane",
+   "feu",
+   "talents",
+   "pvp"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "hQqGnMic3zI",
+  "channel": "Venruki",
+  "kind": "plan",
+  "title": "Jouer le mage canon de verre en champ de bataille",
+  "context": "WoW Forever (déduit des talents, non dit dans le sous-titre), Mage Arcane/Feu, champs de bataille",
+  "steps": [
+   "Rester à distance, avec ou derrière le groupe",
+   "Harceler avec Fire Blast à chaque recharge, ce qui accélère aussi Pyroblast",
+   "Lancer le Pyroblast accéléré dès qu'il est prêt",
+   "Si on te fonce dessus, reculer et kiter pour recréer de l'espace avant d'incanter"
+  ],
+  "fr": "Ne va pas en première ligne : harcèle de loin, crée de l'espace et profite des fenêtres d'incantation.",
+  "en": "Stay out of the front line: poke from range, create space and use your casting windows.",
+  "tags": [
+   "mage",
+   "pvp",
+   "positionnement"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "hQqGnMic3zI",
+  "channel": "Venruki",
+  "kind": "reflex",
+  "title": "Interrompu sur une école : passer à l'autre",
+  "context": "WoW Forever (déduit des talents, non dit dans le sous-titre), Mage Arcane/Feu",
+  "steps": [],
+  "fr": "Quand on coupe ton Pyroblast (Feu), continue avec tes sorts d'Arcane (Arcane Blast, Arcane Missiles), qui ne sont pas verrouillés.",
+  "en": "If your Pyroblast (Fire) gets kicked, keep going with Arcane spells (Arcane Blast, Arcane Missiles), which aren't locked out.",
+  "tags": [
+   "mage",
+   "interruption",
+   "pvp"
+  ],
+  "level": "mid"
+ }
+]

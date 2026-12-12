@@ -1,0 +1,1224 @@
+[
+ {
+  "video": "DywQSccR3K8",
+  "channel": "Kusa",
+  "kind": "tip",
+  "title": "Cumuler flacon et élixirs",
+  "context": "WoW Forever, lancement des raids, consommables",
+  "steps": [],
+  "fr": "Pour les raids de WoW Forever, un flacon se cumule avec des élixirs, et les élixirs ne sont pas répartis en combat et gardien. Un seul buff de nourriture à la fois.",
+  "en": "For WoW Forever raids, a flask stacks with elixirs, and elixirs are not split into battle and guardian types. Only one food buff at a time.",
+  "tags": [
+   "consommables",
+   "raid",
+   "forever"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "DywQSccR3K8",
+  "channel": "Kusa",
+  "kind": "tip",
+  "title": "Vérifier les doublons avec les buffs de classe",
+  "context": "WoW Forever, lancement des raids, consommables",
+  "steps": [],
+  "fr": "Avant d'acheter un élixir, vérifier qu'il ne fait pas doublon avec un buff de classe présent (par exemple l'intelligence avec le buff du mage). Un élixir de mana par 5 secondes reste utile sans paladin dans le groupe.",
+  "en": "Before buying an elixir, check it does not overlap a class buff in your group (for example Intellect with the mage buff). A mana-per-5 elixir is still useful when you have no paladin.",
+  "tags": [
+   "consommables",
+   "soigneur",
+   "forever"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "DywQSccR3K8",
+  "channel": "Kusa",
+  "kind": "tip",
+  "title": "Runes et potions ont des recharges distinctes",
+  "context": "WoW Forever, lancement des raids, consommables, soigneurs",
+  "steps": [],
+  "fr": "En soigneur, la Rune démoniaque et la Rune noire partagent leur recharge entre elles, mais pas avec la potion de mana ni avec la potion de vie : on peut enchaîner les deux sources.",
+  "en": "As a healer, Demonic Rune and Dark Rune share a cooldown with each other but not with mana or health potions, so you can use both sources.",
+  "tags": [
+   "mana",
+   "soigneur",
+   "consommables",
+   "forever"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "DywQSccR3K8",
+  "channel": "Kusa",
+  "kind": "tip",
+  "title": "Sauvegarder l'interface avant chaque patch",
+  "context": "WoW moderne (Retail), patch 12.1.7",
+  "steps": [],
+  "fr": "Avant chaque patch, copier les dossiers WTF et Interface : des bugs peuvent écraser raccourcis, macros et réglages du mode édition.",
+  "en": "Before every patch, back up your WTF and Interface folders: bugs can overwrite keybindings, macros and edit mode settings.",
+  "tags": [
+   "interface",
+   "macros",
+   "retail"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "1DnzFpJjlDk",
+  "channel": "LuuxiA",
+  "kind": "tip",
+  "title": "Races les plus fortes selon le camp",
+  "context": "WoW Forever, choix de race (avis du streamer, valeurs susceptibles de changer)",
+  "steps": [],
+  "fr": "Pour le JcJ, le streamer place très haut le gnome et le nain côté Alliance, le tauren et l'orc côté Horde, et juge le mort-vivant nettement affaibli.",
+  "en": "For PvP the streamer rates gnome and dwarf very highly on Alliance, tauren and orc on Horde, and considers undead clearly weakened.",
+  "tags": [
+   "races",
+   "jcj",
+   "forever"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "1DnzFpJjlDk",
+  "channel": "LuuxiA",
+  "kind": "reflex",
+  "title": "Forme de pierre contre saignements et poisons",
+  "context": "WoW Forever, choix de race (avis du streamer, valeurs susceptibles de changer), nain",
+  "steps": [],
+  "fr": "Quand un saignement, un poison ou une maladie vous ronge, ou qu'un gros assaut physique arrive, lancer Forme de pierre : elle les retire et réduit les dégâts physiques de 10 % (recharge de 3 minutes).",
+  "en": "When a bleed, poison or disease is on you, or a heavy physical burst is coming, use Stoneform: it removes them and cuts physical damage by 10% (3-minute cooldown).",
+  "tags": [
+   "nain",
+   "défensif",
+   "jcj",
+   "forever"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "1DnzFpJjlDk",
+  "channel": "LuuxiA",
+  "kind": "reflex",
+  "title": "Maître de l'évasion contre les entraves",
+  "context": "WoW Forever, choix de race (avis du streamer, valeurs susceptibles de changer), gnome",
+  "steps": [],
+  "fr": "Quand vous êtes ralenti ou immobilisé, utiliser Maître de l'évasion : sans incantation, il retire ralentissements et immobilisations et en protège pendant 3 secondes (recharge de 2 minutes).",
+  "en": "When slowed or rooted, use Escape Artist: with no cast time it removes slows and roots and makes you immune to them for 3 seconds (2-minute cooldown).",
+  "tags": [
+   "gnome",
+   "mobilité",
+   "jcj",
+   "forever"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "1DnzFpJjlDk",
+  "channel": "LuuxiA",
+  "kind": "reflex",
+  "title": "Camouflage dans l'ombre pendant l'incantation adverse",
+  "context": "WoW Forever, choix de race (avis du streamer, valeurs susceptibles de changer), elfe de la nuit",
+  "steps": [],
+  "fr": "Quand un ennemi incante un sort sur vous, utilisez Camouflage dans l'ombre avant la fin pour l'annuler. Une fois le projectile parti, il vous touchera quand même. En combat, la recharge est de 2 minutes.",
+  "en": "When an enemy is casting on you, use Shadowmeld before the cast ends to cancel it. Once the projectile is in the air it will still hit you. In combat the cooldown is 2 minutes.",
+  "tags": [
+   "elfe de la nuit",
+   "défensif",
+   "jcj",
+   "forever"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "1DnzFpJjlDk",
+  "channel": "LuuxiA",
+  "kind": "tip",
+  "title": "Tauren : Choc martial et vie en plus",
+  "context": "WoW Forever, choix de race (avis du streamer, valeurs susceptibles de changer), tauren, surtout druide",
+  "steps": [],
+  "fr": "Le Choc martial étourdit les ennemis proches 2 secondes (recharge d'1 min 30, courte incantation) et reste utilisable sous toutes les formes. Avec 5 % de vie totale en plus, le tauren est très adapté au druide.",
+  "en": "War Stomp stuns nearby enemies for 2 seconds (1.5-minute cooldown, short cast) and works in every form. With 5% more total health, tauren suits druids very well.",
+  "tags": [
+   "tauren",
+   "druide",
+   "contrôle",
+   "forever"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "1DnzFpJjlDk",
+  "channel": "LuuxiA",
+  "kind": "tip",
+  "title": "Orc contre les compositions à étourdissements",
+  "context": "WoW Forever, choix de race (avis du streamer, valeurs susceptibles de changer), orc",
+  "steps": [],
+  "fr": "La durée des étourdissements réduite de 20 % rend l'orc précieux quand l'adversaire compte dessus pour caser une incantation ou un enchaînement.",
+  "en": "Stuns lasting 20% less make orc valuable when opponents rely on them to land a cast or a combo.",
+  "tags": [
+   "orc",
+   "jcj",
+   "forever"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "1DnzFpJjlDk",
+  "channel": "LuuxiA",
+  "kind": "tip",
+  "title": "Humain : le bris d'étourdissement passe par le temps de recharge global",
+  "context": "WoW Forever, choix de race (avis du streamer, valeurs susceptibles de changer), humain",
+  "steps": [],
+  "fr": "Volonté de survie retire un étourdissement (recharge de 3 minutes) mais déclenche le temps de recharge global : on ne peut pas relancer un sort aussitôt après.",
+  "en": "Will to Survive removes a stun (3-minute cooldown) but triggers the global cooldown, so you cannot cast right after it.",
+  "tags": [
+   "humain",
+   "jcj",
+   "forever"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "1DnzFpJjlDk",
+  "channel": "LuuxiA",
+  "kind": "tip",
+  "title": "Mort-vivant : ce que brise Volonté des Réprouvés",
+  "context": "WoW Forever, choix de race (avis du streamer, valeurs susceptibles de changer), mort-vivant",
+  "steps": [],
+  "fr": "Gardez Volonté des Réprouvés pour une peur, un charme ou un sommeil (recharge de 2 minutes) : elle brise l'effet mais ne donne plus d'immunité ensuite.",
+  "en": "Save Will of the Forsaken for a fear, charm or sleep (2-minute cooldown): it breaks the effect but no longer grants immunity afterwards.",
+  "tags": [
+   "mort-vivant",
+   "jcj",
+   "forever"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "7_WZZj8Wsk4",
+  "channel": "LuuxiA",
+  "kind": "tip",
+  "title": "Ne plus spammer le rang 1 pour chercher des procs",
+  "context": "WoW Forever, bêta, patch de la semaine 2, lanceurs de sorts",
+  "steps": [],
+  "fr": "Les sorts de rang 1 lancés en rafale ne déclenchent plus les effets aléatoires (Morsure de givre avec l'Éclair de givre, par exemple). Le ralentissement reste, mais la pêche aux procs ne sert plus.",
+  "en": "Spamming rank 1 spells no longer triggers random effects (Frostbite from Frostbolt, for example). The slow still applies, but proc fishing is gone.",
+  "tags": [
+   "mage",
+   "druide",
+   "prêtre",
+   "rang 1",
+   "forever"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "7_WZZj8Wsk4",
+  "channel": "LuuxiA",
+  "kind": "tip",
+  "title": "Frappe héroïque : fini l'annulation de la file d'attente",
+  "context": "WoW Forever, bêta, patch de la semaine 2, guerrier",
+  "steps": [],
+  "fr": "Mettre Frappe héroïque en attente n'aide plus la main gauche à toucher : inutile de la mettre en file puis de l'annuler juste avant le coup de la main droite.",
+  "en": "Queuing Heroic Strike no longer helps your off-hand hit, so there is no point queuing it and cancelling just before the main-hand swing.",
+  "tags": [
+   "guerrier",
+   "rotation",
+   "forever"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "7_WZZj8Wsk4",
+  "channel": "LuuxiA",
+  "kind": "tip",
+  "title": "Nourrir son familier de chasseur",
+  "context": "WoW Forever, bêta, patch de la semaine 2, chasseur",
+  "steps": [],
+  "fr": "La satisfaction du familier baisse désormais comme dans le jeu d'origine : penser à le nourrir.",
+  "en": "Pet happiness now drops as in the original game, so remember to feed your pet.",
+  "tags": [
+   "chasseur",
+   "familier",
+   "forever"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "kaRBHCBYNNw",
+  "channel": "LuuxiA",
+  "kind": "plan",
+  "title": "Rentabiliser les donjons pendant le leveling",
+  "context": "WoW Forever, première semaine après la sortie, montée en niveau",
+  "steps": [
+   "Ramasser toutes les quêtes et prérequis du donjon avant d'y aller.",
+   "Faire le donjon une fois : butin bleu sur les boss puis expérience à la remise des quêtes.",
+   "Préférer ensuite le donjon suivant ou les quêtes de zone plutôt que de répéter le même."
+  ],
+  "fr": "Faire chaque nouveau donjon une fois avec toutes les quêtes prises à l'avance. Y retourner sans quêtes rapporte beaucoup moins.",
+  "en": "Run each new dungeon once with every quest picked up beforehand. Going back without quests is far less rewarding.",
+  "tags": [
+   "leveling",
+   "donjons",
+   "quêtes",
+   "forever"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "kaRBHCBYNNw",
+  "channel": "LuuxiA",
+  "kind": "plan",
+  "title": "La nouvelle zone autour des niveaux 30 à 45",
+  "context": "WoW Forever, première semaine après la sortie, montée en niveau",
+  "steps": [
+   "Passer par Tanaris et prendre le bateau au port le plus à l'est.",
+   "Commencer entre les niveaux 30 et 40 environ.",
+   "Terminer les quêtes de la zone pour débloquer son arène avec des boss."
+  ],
+  "fr": "La nouvelle zone se rejoint en bateau depuis le port le plus à l'est de Tanaris, sans prérequis connu. Elle s'adresse environ aux niveaux 30 à 45 et ses quêtes s'enchaînent bien.",
+  "en": "The new zone is reached by boat from the easternmost port in Tanaris, with no known prerequisite. It covers roughly levels 30 to 45 and its quests chain well.",
+  "tags": [
+   "leveling",
+   "zone",
+   "forever"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "4Fzjj8svGO8",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Golems d'entrée : frontal et enrage",
+  "context": "Retail, Midnight saison 2, donjon Le Repos des rois (Mythique+)",
+  "steps": [
+   "Sortir du frontal.",
+   "Prévoir des soins de groupe à chaque coup sur le tank.",
+   "Sous 50 %, garder des recharges de soin : l'enrage accélère les attaques."
+  ],
+  "fr": "Les quatre golems ont un frontal et leurs coups en mêlée blessent tout le groupe. Sous 50 %, leur enrage impossible à dissiper demande plus de soins.",
+  "en": "The four golems have a frontal and their melee hits damage the whole group. Below 50% their undispellable enrage requires more healing.",
+  "tags": [
+   "m+",
+   "golems",
+   "soigneur"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "4Fzjj8svGO8",
+  "channel": "Oonolive",
+  "kind": "reflex",
+  "title": "Adds qui fixent : ne pas se laisser toucher",
+  "context": "Retail, Midnight saison 2, donjon Le Repos des rois (Mythique+), trashs",
+  "steps": [],
+  "fr": "Quand un add vous fixe, reculez et ralentissez-le, ou dissipez-le avec une Dissipation de masse : s'il vous touche, vous êtes apeuré.",
+  "en": "When an add fixates you, back away and slow it, or remove it with Mass Dispel: if it touches you, you are feared.",
+  "tags": [
+   "m+",
+   "peur",
+   "contrôle"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "4Fzjj8svGO8",
+  "channel": "Oonolive",
+  "kind": "reflex",
+  "title": "Raptors : un pas en avant quand ils bondissent",
+  "context": "Retail, Midnight saison 2, donjon Le Repos des rois (Mythique+), trashs de raptors",
+  "steps": [],
+  "fr": "Quand un raptor bondit sur vous, avancez d'un pas au lieu d'esquiver sur le côté : ses griffures partent dans votre dos sans vous toucher.",
+  "en": "When a raptor leaps at you, take one step forward instead of dodging sideways: its claw swipes go behind you and miss.",
+  "tags": [
+   "m+",
+   "raptors",
+   "placement"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "4Fzjj8svGO8",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Premier boss : flaques groupées et blobs",
+  "context": "Retail, Midnight saison 2, donjon Le Repos des rois (Mythique+), premier boss",
+  "steps": [
+   "Les joueurs ciblés posent leurs flaques côte à côte au point prévu et sortent à expiration.",
+   "Ne pas se faire projeter dans l'or par la bourrasque.",
+   "Utiliser un défensif si vous portez le debuff.",
+   "Ralentir, repousser et tuer les blobs en priorité, en profitant du cleave sur le boss."
+  ],
+  "fr": "Déposer les crachats serrés à un endroit convenu, puis tuer les blobs qui en sortent avant qu'ils n'atteignent le boss, sinon le groupe risque le wipe en grosse clé.",
+  "en": "Drop the spit puddles tightly at an agreed spot, then kill the blobs before they reach the boss, or a high key will wipe.",
+  "tags": [
+   "m+",
+   "boss",
+   "placement"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "4Fzjj8svGO8",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Salle des rois et reine : kicks et désenrage",
+  "context": "Retail, Midnight saison 2, donjon Le Repos des rois (Mythique+), événement des souverains (ordre aléatoire)",
+  "steps": [
+   "Interrompre le sort Guérison du mob soigneur.",
+   "En mêlée, s'éloigner pendant la surcharge.",
+   "Organiser une rotation d'interruptions sur le commando (trait et contrôle mental).",
+   "S'écarter du saut et de la tempête du roi.",
+   "Ne pas rester dans la salve de la reine et dissiper son enrage."
+  ],
+  "fr": "Interrompre le soin et le commando lanceur de sorts, quitter la mêlée pendant la surcharge et dissiper l'enrage de la reine et de son raptor.",
+  "en": "Interrupt the heal and the caster commando, leave melee during the overload and dispel the enrage on the queen and her raptor.",
+  "tags": [
+   "m+",
+   "kick",
+   "enrage"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "4Fzjj8svGO8",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Boss aux tombeaux : momies, drain et libération",
+  "context": "Retail, Midnight saison 2, donjon Le Repos des rois (Mythique+), boss des sarcophages",
+  "steps": [
+   "Interrompre systématiquement les momies.",
+   "Soigner à fond la cible du drain, puis remplir complètement le joueur sous absorption de soins (sinon dégâts et vitesse réduits de moitié).",
+   "Poser la brûlure sur les bords, loin des tombeaux.",
+   "Se répartir et ouvrir uniquement le tombeau qui bouge : une erreur libère une momie."
+  ],
+  "fr": "Toute incantation de momie qui passe peut tuer, et le joueur enfermé doit être libéré vite en repérant le tombeau qui bouge.",
+  "en": "Any mummy cast that gets through can kill, and the entombed player must be freed quickly by spotting the shaking tomb.",
+  "tags": [
+   "m+",
+   "kick",
+   "boss",
+   "soigneur"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "4Fzjj8svGO8",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Trois boss : danse des lames et totems",
+  "context": "Retail, Midnight saison 2, donjon Le Repos des rois (Mythique+), conseil à trois boss",
+  "steps": [
+   "Pour la lame : sortir, attendre un passage, rentrer et ne plus s'en soucier.",
+   "Courir pour ne pas subir le coup du boss brise-tank, ralenti après son renforcement.",
+   "Retarder l'interruption du poison pour gagner des dégâts et éviter une phase de totems de plus.",
+   "Détruire d'abord le totem d'explosion, puis celui qui empêche d'interrompre, puis celui des flaques."
+  ],
+  "fr": "Chaque boss tué continue d'utiliser sa technique. Attendre un passage de lame avant de rentrer, ne pas interrompre le poison trop tôt et détruire les totems dans l'ordre.",
+  "en": "Each boss you kill keeps using its ability. Wait one blade pass before moving back in, do not kick the poison early and destroy totems in order.",
+  "tags": [
+   "m+",
+   "totems",
+   "kick",
+   "boss"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "4Fzjj8svGO8",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Ombre de Zul : écarter les zones et absorber les orbes",
+  "context": "Retail, Midnight saison 2, donjon Le Repos des rois (Mythique+), mini-boss avant le dernier boss",
+  "steps": [
+   "S'éloigner des autres quand vous avez le debuff d'explosion.",
+   "Prévoir qui absorbe chaque orbe.",
+   "Ralentir, étourdir ou dissiper le petit esprit avant d'aller absorber."
+  ],
+  "fr": "Les joueurs ciblés s'écartent du groupe, et les deux orbes doivent être absorbés sans se faire toucher par l'esprit qui apeure.",
+  "en": "Targeted players move away from the group, and both orbs must be soaked without being touched by the fearing spirit.",
+  "tags": [
+   "m+",
+   "mini-boss",
+   "placement"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "4Fzjj8svGO8",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Roi Dazar : zone sûre et cleave partagé",
+  "context": "Retail, Midnight saison 2, donjon Le Repos des rois (Mythique+), dernier boss (difficulté susceptible d'être réduite)",
+  "steps": [
+   "Aller dans la zone sûre à chaque fois.",
+   "Toujours tourner les adds et le boss dos au groupe ; interrompre les adds.",
+   "Se disperser un minimum pendant les bonds.",
+   "Tank : un défensif sur chaque enchaînement d'attaques.",
+   "Concentrer le roi en priorité."
+  ],
+  "fr": "Combat de survie : repérer la zone sûre parmi trois, orienter le frontal hors du groupe et protéger le tank sur l'enchaînement. Le cleave sur une cible touche aussi l'autre, le roi étant la priorité.",
+  "en": "A survival fight: spot the safe zone among three, point the frontal away from the group and cover the tank on the combo. Cleave on one target carries to the other, with the king as priority.",
+  "tags": [
+   "m+",
+   "boss",
+   "tank",
+   "placement"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "vW1zTKFZbWs",
+  "channel": "Oonolive",
+  "kind": "reflex",
+  "title": "Oiseau et effigie : couper avant la fin",
+  "context": "Retail, Midnight saison 2, donjon L'antre de Nalorakk (Mythique+), début du donjon",
+  "steps": [],
+  "fr": "Quand l'oiseau lance son pillage, interrompez-le, sinon l'offrande est perdue. Quand une effigie apparaît, détruisez-la avant la fin de l'incantation pour éviter une baisse de 15 % des points de vie.",
+  "en": "When the bird casts its pillage, kick it or the offering is lost. When an effigy appears, destroy it before the cast ends to avoid losing 15% health.",
+  "tags": [
+   "m+",
+   "kick",
+   "trash"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "vW1zTKFZbWs",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Ours qui s'enragent : limiter les gros packs",
+  "context": "Retail, Midnight saison 2, donjon L'antre de Nalorakk (Mythique+), trashs d'ours",
+  "steps": [
+   "Éviter de tirer beaucoup d'ours à la fois.",
+   "Retirer l'enrage, de préférence sur plusieurs cibles.",
+   "Ne pas compter sur les ralentissements ni sur la course quand les cumuls montent.",
+   "Tank : surveiller aussi la réduction d'armure."
+  ],
+  "fr": "L'enrage des ours se cumule et augmente leur vitesse : en gros pack on ne peut plus les kiter. Tirer petit et désenrager.",
+  "en": "Bear enrage stacks and speeds them up, so large packs cannot be kited. Pull small and remove the enrage.",
+  "tags": [
+   "m+",
+   "enrage",
+   "tank"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "vW1zTKFZbWs",
+  "channel": "Oonolive",
+  "kind": "reflex",
+  "title": "Totems : les cibler tout de suite",
+  "context": "Retail, Midnight saison 2, donjon L'antre de Nalorakk (Mythique+), trashs et mini-boss",
+  "steps": [],
+  "fr": "Dès qu'un totem sort (drain de vie ou magma), ciblez-le directement au lieu d'attendre que les dégâts de zone le tuent : il frappe tant qu'il vit.",
+  "en": "As soon as a totem appears (life drain or magma), target it directly instead of relying on AoE: it keeps dealing damage while alive.",
+  "tags": [
+   "m+",
+   "totems",
+   "priorité"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "vW1zTKFZbWs",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Premier boss : absorber les champignons à temps",
+  "context": "Retail, Midnight saison 2, donjon L'antre de Nalorakk (Mythique+), premier boss",
+  "steps": [
+   "Soigner le saignement de groupe.",
+   "Esquiver le frontal, qui laisse ensuite des pics permanents.",
+   "Ramasser chaque champignon en vol ou au sol avant l'explosion.",
+   "Faire prendre les champignons des zones dangereuses par les tanks."
+  ],
+  "fr": "Les champignons doivent tous être ramassés avant d'exploser, au prix d'un poison cumulable ; un joueur immunisé peut aussi les prendre.",
+  "en": "All mushrooms must be soaked before they explode, at the cost of a stacking poison; a player with an immunity can take them too.",
+  "tags": [
+   "m+",
+   "boss",
+   "soak"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "vW1zTKFZbWs",
+  "channel": "Oonolive",
+  "kind": "reflex",
+  "title": "Blizzard : s'abriter et couper les marteleurs",
+  "context": "Retail, Midnight saison 2, donjon L'antre de Nalorakk (Mythique+), passage sous la tempête",
+  "steps": [],
+  "fr": "Sous le blizzard, filez vers les abris, et interrompez les ours marteleurs dont l'incantation réduit fortement la hâte. Ne tuez pas les revenants au milieu du passage, ils laissent une grosse flaque.",
+  "en": "In the blizzard, run to the sheltered spots and interrupt the pounder bears whose cast heavily cuts haste. Do not kill revenants in the middle of the path, as they leave a large pool.",
+  "tags": [
+   "m+",
+   "kick",
+   "placement"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "vW1zTKFZbWs",
+  "channel": "Oonolive",
+  "kind": "plan",
+  "title": "Boss de la patinoire",
+  "context": "Retail, Midnight saison 2, donjon L'antre de Nalorakk (Mythique+), deuxième boss",
+  "steps": [
+   "Les porteurs du debuff se rassemblent au même endroit avant d'être dissipés.",
+   "Interrompre et tuer vite les deux adds, ramenés près du groupe.",
+   "Absorber la flaque laissée par chaque add, sinon énormes dégâts de groupe.",
+   "À 100 d'énergie, aller dans le cercle en évitant le surplus de dégâts de la zone blanche."
+  ],
+  "fr": "Grouper les dissipations pour concentrer les tornades, absorber la flaque de chaque add tué et rejoindre le cercle lors de la tempête à 100 d'énergie.",
+  "en": "Group the dispels to cluster the tornadoes, soak the pool from every killed add and move into the circle for the 100-energy storm.",
+  "tags": [
+   "m+",
+   "boss",
+   "soak",
+   "dissipation"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "vW1zTKFZbWs",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Mini-boss aux chaînes d'éclairs",
+  "context": "Retail, Midnight saison 2, donjon L'antre de Nalorakk (Mythique+), dernier mini-boss",
+  "steps": [
+   "Alterner les interruptions sur les chaînes d'éclairs.",
+   "Les joueurs visés par un séisme vont au bord.",
+   "Détruire immédiatement les totems."
+  ],
+  "fr": "Rotation d'interruptions, séismes posés à l'extérieur et totems détruits dès leur apparition.",
+  "en": "Kick rotation, earthquakes dropped outward and totems destroyed as soon as they appear.",
+  "tags": [
+   "m+",
+   "kick",
+   "totems"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "vW1zTKFZbWs",
+  "channel": "Oonolive",
+  "kind": "plan",
+  "title": "Dernier boss : bouclier de Zul'jarra et transitions",
+  "context": "Retail, Midnight saison 2, donjon L'antre de Nalorakk (Mythique+), dernier boss",
+  "steps": [
+   "Poser les esprits d'ours toujours dans le même coin.",
+   "Se grouper derrière le bouclier (dégâts réduits de 80 %) pour les premiers impacts.",
+   "Le groupe sort pour le dernier coup, que le tank prend avec un gros défensif.",
+   "Pendant la transition, intercepter les ours qui deviennent rouges, avec une rotation d'immunités pour aider le tank."
+  ],
+  "fr": "Se placer derrière le bouclier de Zul'jarra contre les gros coups, puis empêcher les esprits d'ours rouges de l'atteindre pendant les transitions. Poser tous les ours du même côté simplifie tout.",
+  "en": "Stand behind Zul'jarra's shield for the big hits, then stop the red bear spirits from reaching Zul'jarra during transitions. Dropping all bears on the same side makes it much easier.",
+  "tags": [
+   "m+",
+   "boss",
+   "tank",
+   "placement"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "ZZ5_GGoFEGk",
+  "channel": "Oonolive",
+  "kind": "tip",
+  "title": "Apprendre un boss avec Mythic Trap",
+  "context": "Retail, Midnight saison 2, raid, préparation",
+  "steps": [],
+  "fr": "Sur le site Mythic Trap, commencer par le mode normal puis ajouter héroïque et mythique, et lire les mécaniques de tous les rôles avant de filtrer sur le sien.",
+  "en": "On Mythic Trap, start with Normal, then add Heroic and Mythic, and read every role's mechanics before filtering to your own.",
+  "tags": [
+   "raid",
+   "préparation",
+   "stratégie"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "ZZ5_GGoFEGk",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Premier boss : squelettes, ligne tank et deux échos",
+  "context": "Retail, Midnight saison 2, raid, premier boss, normal et héroïque",
+  "steps": [
+   "Ralentir, agripper et repousser les squelettes pour qu'ils n'atteignent pas le centre.",
+   "Se faire dissiper loin du milieu.",
+   "Le tank marqué d'un trait s'éloigne au maximum ; le raid reste hors de la ligne, derrière.",
+   "Alterner les tanks sur le debuff de mêlée.",
+   "À 50 %, tuer les deux adds, absorber le lien et ne pas rester dans la ligne.",
+   "En héroïque, brûler les cadavres des squelettes avec le faisceau pour qu'ils ne se relèvent pas.",
+   "Lancer l'héroïsme en phase 2."
+  ],
+  "fr": "Aucun squelette ne doit atteindre le centre. La course finale commence à 50 %, après les adds, avec une énergie du boss qui monte en continu.",
+  "en": "No skeleton may reach the centre. The final race starts at 50%, after the adds, with the boss's energy rising constantly.",
+  "tags": [
+   "raid",
+   "boss",
+   "placement",
+   "héroïsme"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "EZ30DgyUAHs",
+  "channel": "Petko",
+  "kind": "reflex",
+  "title": "Oiseaux à saignement : les tuer en premier",
+  "context": "Retail, Midnight saison 2, clé +24 chronométrée (donjon non nommé)",
+  "steps": [],
+  "fr": "Quand des oiseaux sont dans le pack, concentrez-les : leur saignement sur des joueurs au hasard est très dangereux sans nain. L'ours qui frappe le tank vient ensuite, et un voleur peut lui retirer l'enrage.",
+  "en": "When birds are in the pack, focus them: their bleed on random players is very dangerous without a dwarf. The bear hitting the tank comes next, and a rogue can remove its enrage.",
+  "tags": [
+   "m+",
+   "priorité",
+   "saignement",
+   "voleur"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "EZ30DgyUAHs",
+  "channel": "Petko",
+  "kind": "reflex",
+  "title": "Totems qui maudissent : dissiper le tank d'abord",
+  "context": "Retail, Midnight saison 2, clé +24 chronométrée (donjon non nommé)",
+  "steps": [],
+  "fr": "Si des esprits atteignent les totems, tout le groupe est maudit (15 % de vie en moins) : dissipez la malédiction ou utilisez le racial nain, le tank avant tout.",
+  "en": "If spirits get through to the totems, the group is cursed (15% less health): remove the curse or use the dwarf racial, starting with the tank.",
+  "tags": [
+   "m+",
+   "malédiction",
+   "tank",
+   "dissipation"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "EZ30DgyUAHs",
+  "channel": "Petko",
+  "kind": "tip",
+  "title": "Contrôler les ours en trop avant un gros pack",
+  "context": "Retail, Midnight saison 2, clé +24 chronométrée (donjon non nommé)",
+  "steps": [],
+  "fr": "Contrôler (assommer, maléfice) ou écarter avec une poigne les ours surnuméraires évite de se retrouver avec deux gros ours à gérer en même temps ou pendant un boss.",
+  "en": "Crowd-controlling (sap, hex) or gripping away extra bears avoids handling two big ones at once or during a boss.",
+  "tags": [
+   "m+",
+   "contrôle",
+   "route"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "EZ30DgyUAHs",
+  "channel": "Petko",
+  "kind": "tip",
+  "title": "Réserver l'héroïsme au pack dangereux",
+  "context": "Retail, Midnight saison 2, clé +24 chronométrée (donjon non nommé)",
+  "steps": [],
+  "fr": "Planifier l'héroïsme pour qu'il soit disponible sur le pack à deux ours avant le dernier boss, plutôt que de le dépenser sur une cible isolée.",
+  "en": "Plan Bloodlust so it is up for the two-bear pack before the last boss instead of spending it on a lone target.",
+  "tags": [
+   "m+",
+   "héroïsme",
+   "route"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "EZ30DgyUAHs",
+  "channel": "Petko",
+  "kind": "reflex",
+  "title": "Dernier boss : défensif à la deuxième vague",
+  "context": "Retail, Midnight saison 2, clé +24 chronométrée (donjon non nommé), dernier boss",
+  "steps": [],
+  "fr": "Gardez vos défensifs pour la deuxième vague de zone, quand les totems sont sortis, puis détruisez les totems sans attendre.",
+  "en": "Save defensives for the second AoE, when the totems are out, then kill the totems right away.",
+  "tags": [
+   "m+",
+   "défensif",
+   "totems",
+   "boss"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "w1T3QBKrX48",
+  "channel": "Petko",
+  "kind": "tip",
+  "title": "Composition à plusieurs voleurs Finesse",
+  "context": "Retail, Midnight saison 2, Mythique+ hautes clés (avant tout nerf)",
+  "steps": [],
+  "fr": "Le voleur Finesse domine grâce à sa rafale sur une cible ; une équipe en a aligné trois sur une clé +22. Avec ce type de groupe, un guerrier Protection et un chaman Restauration (Furie-des-vents) sont conseillés.",
+  "en": "Subtlety rogue dominates thanks to single-target burst; one team ran three in a +22. For such a group, a Protection warrior and a Restoration shaman (Windfury) are suggested.",
+  "tags": [
+   "m+",
+   "composition",
+   "voleur",
+   "méta"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "Zb9_H-18Ry8",
+  "channel": "Petko",
+  "kind": "tip",
+  "title": "Chaman Amélioration : Fouet de lave revient dans la rotation",
+  "context": "PTR 12.2, première version (changements susceptibles d'évoluer), chaman Amélioration",
+  "steps": [],
+  "fr": "Sur le PTR, avec le talent de décharge retravaillé, Tempête réinitialise Fouet de lave et le renforce : il faudrait le rejouer au lieu de le garder en dernier recours.",
+  "en": "On the PTR, the reworked discharge talent makes Tempest reset and empower Lava Lash, so it should return to the rotation instead of being a last resort.",
+  "tags": [
+   "ptr",
+   "chaman",
+   "talents",
+   "rotation"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "Zb9_H-18Ry8",
+  "channel": "Petko",
+  "kind": "tip",
+  "title": "Voleur Hors-la-loi : Déluge de lames sans plafond de cibles",
+  "context": "PTR 12.2, première version (changements susceptibles d'évoluer), voleur Hors-la-loi",
+  "steps": [],
+  "fr": "Sur le PTR, Déluge de lames frappe un nombre illimité de cibles (dégâts réduits au-delà de cinq) et un talent compense sur peu de cibles. Les augmentations de dégâts subis ne comptent que sur la cible principale.",
+  "en": "On the PTR, Blade Flurry hits any number of targets (reduced beyond five) and a talent compensates on few targets. Damage-taken increases only count on the main target.",
+  "tags": [
+   "ptr",
+   "voleur",
+   "aoe",
+   "talents"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "Zb9_H-18Ry8",
+  "channel": "Petko",
+  "kind": "tip",
+  "title": "Prêtre Ombre : Halo intégré à Forme du Vide",
+  "context": "PTR 12.2, première version (changements susceptibles d'évoluer), prêtre Ombre",
+  "steps": [],
+  "fr": "Sur le PTR, Halo part avec Forme du Vide et un talent raccourcit sa recharge de 30 secondes : aligner les bijoux sur une recharge d'environ 1 min 30.",
+  "en": "On the PTR, Halo fires with Voidform and a talent cuts its cooldown by 30 seconds, so line trinkets up with a roughly 90-second cycle.",
+  "tags": [
+   "ptr",
+   "prêtre",
+   "talents",
+   "recharges"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "Zb9_H-18Ry8",
+  "channel": "Petko",
+  "kind": "tip",
+  "title": "Druide Farouche : meilleur sur deux ou trois cibles",
+  "context": "PTR 12.2, première version (changements susceptibles d'évoluer), druide Farouche",
+  "steps": [],
+  "fr": "Sur le PTR, Balayage et Fureur primordiale frappent en plus jusqu'à deux ennemis proches avec un talent retravaillé, pensé pour les petits groupes.",
+  "en": "On the PTR, a reworked talent makes Swipe and Primal Wrath also strike up to two nearby enemies, aimed at small pulls.",
+  "tags": [
+   "ptr",
+   "druide",
+   "talents"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "Zb9_H-18Ry8",
+  "channel": "Petko",
+  "kind": "tip",
+  "title": "Guerrier : Dur au mal hors temps de recharge global",
+  "context": "PTR 12.2, première version (changements susceptibles d'évoluer), guerrier Armes",
+  "steps": [],
+  "fr": "Sur le PTR, Dur au mal ne déclenche plus le temps de recharge global mais dure 5 secondes au lieu de 12 : à utiliser juste au moment des dégâts.",
+  "en": "On the PTR, Ignore Pain is off the global cooldown but lasts 5 seconds instead of 12, so time it to incoming damage.",
+  "tags": [
+   "ptr",
+   "guerrier",
+   "défensif"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "8OIXg6TMrQc",
+  "channel": "Sektor",
+  "kind": "build",
+  "title": "Obtenir l'arme de chaman par la chaîne « Appel de l'air »",
+  "context": "WoW Forever (bêta), chaman, chaîne de quêtes de l'arme (partiel)",
+  "steps": [
+   "Au niveau 30, prendre la quête Appel de l'air chez le formateur à Forgeforge ou Orgrimmar.",
+   "Rendre la quête puis suivre la chaîne (Hautes-terres d'Arathi côté Alliance, Mille pointes côté Horde).",
+   "Vaincre Charlga Trancheflanc à Kraal de Tranchebauge.",
+   "Au niveau 40, réunir les composants de totem, dont certains dans les Terres ingrates, à Désolace et dans les Mille pointes.",
+   "Dans les Mille pointes, tenir les vagues d'élémentaires en groupe.",
+   "Terminer aux Montagnes d'Alterac et choisir l'arme."
+  ],
+  "fr": "La chaîne démarre au niveau 30 et mène à une arme au choix selon la spécialisation. La partie des totems est longue : mieux vaut la faire à plusieurs et un peu plus haut niveau.",
+  "en": "The chain starts at level 30 and ends with a weapon matching your spec. The totem part is long, so do it in a group and ideally a few levels higher.",
+  "tags": [
+   "chaman",
+   "quêtes",
+   "arme",
+   "forever"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "8OIXg6TMrQc",
+  "channel": "Sektor",
+  "kind": "tip",
+  "title": "Quelle arme choisir à la fin de la chaîne",
+  "context": "WoW Forever (bêta), chaman, chaîne de quêtes de l'arme",
+  "steps": [],
+  "fr": "En Amélioration, prendre l'arme Rage of the Storm, qui augmente les dégâts de Frappe-tempête de 10 % ; des variantes existent pour les spécialisations Élémentaire et Restauration.",
+  "en": "As Enhancement, take the storm weapon that raises Stormstrike damage by 10%; there are variants for Elemental and Restoration.",
+  "tags": [
+   "chaman",
+   "arme",
+   "forever"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "aeDiVswQKDI",
+  "channel": "Sektor",
+  "kind": "reflex",
+  "title": "Forcer le Bloc de glace avant Ascendance",
+  "context": "Retail, Midnight saison 2, mêlée en solo (arène), chaman Amélioration, contre un mage",
+  "steps": [],
+  "fr": "Face à un mage, usez d'abord ses Blocs de glace par la pression, puis lancez Ascendance.",
+  "en": "Against a mage, force out Ice Block with pressure first, then use Ascendance.",
+  "tags": [
+   "arène",
+   "chaman",
+   "mage",
+   "burst"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "aeDiVswQKDI",
+  "channel": "Sektor",
+  "kind": "tip",
+  "title": "Ne pas finir la manche avec Ascendance en réserve",
+  "context": "Retail, Midnight saison 2, mêlée en solo (arène), chaman Amélioration",
+  "steps": [],
+  "fr": "Lancer Ascendance assez tôt : la garder trop longtemps peut faire finir la manche sans l'avoir utilisée, et plus tôt elle part, plus tôt elle revient.",
+  "en": "Use Ascendance early: holding it can end the round with it unused, and the sooner you press it the sooner it comes back.",
+  "tags": [
+   "arène",
+   "chaman",
+   "recharges"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "8Nm3amuah0g",
+  "channel": "Solitary Pop",
+  "kind": "build",
+  "title": "Démoniste : éclair du chaos maximal (Maîtrise)",
+  "context": "Retail Midnight, JcJ en champs de bataille, démoniste Destruction (bonus 2 pièces de saison 1), build expérimental, Hellcaller (partiel)",
+  "steps": [
+   "Prendre le bonus 2 pièces par la poitrine et les épaules, qui ont de la Maîtrise.",
+   "Fabriquer le reste de l'équipement en Maîtrise ; l'Ingénierie permet une seule statistique sur tête, poignets et bottes.",
+   "Choisir l'arbre héroïque Hellcaller.",
+   "Dans l'arbre Destruction, prendre les talents qui renforcent le Trait du chaos, dont Ruine et Trait du chaos amélioré.",
+   "Ajouter Chaos Incarnate pour garantir au moins 70 % du bonus aléatoire de Maîtrise."
+  ],
+  "fr": "Tout miser sur la Maîtrise a donné des Traits du chaos plus forts que le critique lors d'un test sur 20 lancers de chaque. C'est un build de démonstration, pas la méta.",
+  "en": "Stacking Mastery gave harder Chaos Bolts than crit in a test of 20 casts each. It is a showcase build, not the meta.",
+  "tags": [
+   "démoniste",
+   "talents",
+   "maîtrise",
+   "jcj"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "8Nm3amuah0g",
+  "channel": "Solitary Pop",
+  "kind": "plan",
+  "title": "Enchaînement de rafale Destruction",
+  "context": "Retail Midnight, JcJ en champs de bataille, démoniste Destruction (bonus 2 pièces de saison 1), build expérimental",
+  "steps": [
+   "Accumuler des fragments d'âme et se placer avec le Portail démoniaque et le Cercle démoniaque.",
+   "Appliquer Flétrissure.",
+   "Utiliser Conflagration pour raccourcir l'incantation.",
+   "Invoquer l'Infernal et activer Malveillance.",
+   "Lancer deux Traits du chaos à la suite."
+  ],
+  "fr": "Préparer les fragments d'âme puis enchaîner quand l'adversaire vous laisse incanter. Deux Traits du chaos tuent là où un seul ne suffit pas.",
+  "en": "Bank soul shards, then go when the enemy lets you cast. Two Chaos Bolts can kill where one cannot.",
+  "tags": [
+   "démoniste",
+   "rotation",
+   "burst",
+   "jcj"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "8Nm3amuah0g",
+  "channel": "Solitary Pop",
+  "kind": "tip",
+  "title": "Objets fabriqués en JcJ : moins de polyvalence, plus de dégâts",
+  "context": "Retail Midnight, JcJ en champs de bataille, démoniste Destruction (bonus 2 pièces de saison 1), build expérimental",
+  "steps": [],
+  "fr": "Les pièces JcJ fabriquées permettent de choisir les statistiques et de les répartir à parts égales avec la polyvalence ; une commande publique suffit, leur niveau JcJ étant automatique.",
+  "en": "Crafted PvP pieces let you pick stats and split them evenly with Versatility; a public order is enough since they scale to PvP item level automatically.",
+  "tags": [
+   "équipement",
+   "artisanat",
+   "jcj"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "keQideUdUXE",
+  "channel": "Solitary Pop",
+  "kind": "build",
+  "title": "Mage Feu : météore Givrefeu en critique",
+  "context": "Retail Midnight, JcJ, mage Feu, build critique expérimental (partiel)",
+  "steps": [
+   "Orienter l'équipement fabriqué vers le critique en gardant au moins 15 % de polyvalence.",
+   "Prendre l'arbre héroïque Givrefeu plutôt que Sunfury.",
+   "Prendre les talents qui convertissent le critique en dégâts pendant Combustion et ceux qui renforcent le Météore.",
+   "Raccourcir l'incantation de l'Éclair de givrefeu avec le talent prévu pour compenser la perte de hâte.",
+   "Ajouter le talent JcJ Glass Cannon pour les grosses frappes."
+  ],
+  "fr": "Avec l'arbre Givrefeu, un build critique fait frapper le Météore nettement plus fort (environ 360 000 contre 310 000 en version hâte dans ce test), au prix d'incantations plus lentes.",
+  "en": "With Frostfire, a crit build makes Meteor hit much harder (about 360k vs 310k with haste in this test), at the cost of slower casts.",
+  "tags": [
+   "mage",
+   "talents",
+   "critique",
+   "jcj"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "keQideUdUXE",
+  "channel": "Solitary Pop",
+  "kind": "plan",
+  "title": "Faire toucher le Météore",
+  "context": "Retail Midnight, JcJ, mage Feu, build critique expérimental, champs de bataille",
+  "steps": [
+   "S'approcher avec Invisibilité supérieure.",
+   "Bloquer la cible avec le Souffle du dragon et l'Anneau de givre (ou Nova de givre, Métamorphose).",
+   "Poser le Météore sur la cible immobilisée.",
+   "Contre un porteur de drapeau, le poser en avance sur sa route de retour."
+  ],
+  "fr": "Le Météore met environ 3 secondes à tomber : il faut anticiper le trajet ou contrôler la cible pendant ce temps.",
+  "en": "Meteor takes about 3 seconds to land: predict the path or keep the target controlled for that long.",
+  "tags": [
+   "mage",
+   "contrôle",
+   "burst",
+   "jcj"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "keQideUdUXE",
+  "channel": "Solitary Pop",
+  "kind": "reflex",
+  "title": "Sous 30 % de vie : Éclair de givrefeu",
+  "context": "Retail Midnight, JcJ, mage Feu, build critique expérimental, Givrefeu",
+  "steps": [],
+  "fr": "Quand la cible passe sous 30 % de vie, l'Éclair de givrefeu peut rapporter plus qu'une Explosion pyrotechnique ou un Trait de feu.",
+  "en": "When the target drops below 30% health, Frostfire Bolt can beat Pyroblast or Fire Blast in raw damage.",
+  "tags": [
+   "mage",
+   "rotation",
+   "jcj"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "keQideUdUXE",
+  "channel": "Solitary Pop",
+  "kind": "tip",
+  "title": "Garder au moins 15 % de polyvalence en JcJ",
+  "context": "Retail Midnight, JcJ, mage",
+  "steps": [],
+  "fr": "Même pour un build offensif sur une classe mobile, descendre sous environ 15 % de polyvalence rend beaucoup trop fragile.",
+  "en": "Even for an offensive build on a mobile class, going below roughly 15% Versatility makes you far too easy to kill.",
+  "tags": [
+   "polyvalence",
+   "équipement",
+   "jcj"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "kQCF3tPgB-E",
+  "channel": "Solitary Pop",
+  "kind": "build",
+  "title": "Mage Arcanes : Arcanosphere maximale",
+  "context": "Retail Midnight (patch 12.1), JcJ, mage Arcanes, build expérimental Arcanosphere (partiel)",
+  "steps": [
+   "Mettre la Maîtrise sur les pièces fabriquées, gemmes et enchantements d'anneaux ; l'Ingénierie aide.",
+   "Prendre le talent qui renforce l'Orbe des Arcanes, qui profite aussi à l'Arcanosphere.",
+   "Choisir Spellslinger pour son bonus supplémentaire.",
+   "Prendre Enlightened : plus le mana est haut, plus les dégâts Arcanes montent (jusqu'à 6 %).",
+   "Ne pas chercher à monter les 4 charges des Arcanes : elles ne la renforcent pas."
+  ],
+  "fr": "Maîtrise maximale et talents de soutien pour un seul très gros sort, long à charger. Ce n'est pas un build pour les arènes sérieuses.",
+  "en": "Maximum Mastery and supporting talents for one huge, slow-charging spell. Not a build for serious small-scale PvP.",
+  "tags": [
+   "mage",
+   "talents",
+   "maîtrise",
+   "jcj"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "kQCF3tPgB-E",
+  "channel": "Solitary Pop",
+  "kind": "plan",
+  "title": "Lancer l'Arcanosphere à plein mana",
+  "context": "Retail Midnight (patch 12.1), JcJ, mage Arcanes, build expérimental Arcanosphere, champs de bataille",
+  "steps": [
+   "Se cacher derrière un mur, ou créer un écran avec Mur de glace.",
+   "Lancer Éveil des arcanes.",
+   "Canaliser brièvement Évocation pour remonter le mana puis l'annuler.",
+   "Charger et relâcher l'Arcanosphere, idéalement sur terrain plat car elle file tout droit."
+  ],
+  "fr": "Profiter d'Éveil des arcanes en récupérant vite le mana, puis charger hors de vue : la sphère traverse les obstacles.",
+  "en": "Use Arcane Surge while recovering mana quickly, then charge out of sight: the sphere passes through obstacles.",
+  "tags": [
+   "mage",
+   "burst",
+   "rotation",
+   "jcj"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "kQCF3tPgB-E",
+  "channel": "Solitary Pop",
+  "kind": "counter",
+  "title": "Contrer une Arcanosphere",
+  "context": "Retail Midnight (patch 12.1), JcJ, mage Arcanes, build expérimental Arcanosphere",
+  "steps": [
+   "Repérer le mage qui charge, surtout après Éveil des arcanes.",
+   "L'interrompre ou le contrôler pendant la charge.",
+   "Sinon, quitter la trajectoire ou changer de hauteur."
+  ],
+  "fr": "Le sort demande jusqu'à 4 secondes de charge, voyage lentement et va tout droit : on peut l'interrompre ou l'esquiver.",
+  "en": "The spell needs up to 4 seconds to charge, travels slowly and flies straight, so it can be interrupted or dodged.",
+  "tags": [
+   "mage",
+   "interruption",
+   "jcj"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "JtlSV0Yz40s",
+  "channel": "Sorgol97",
+  "kind": "build",
+  "title": "Priorité des statistiques en Amélioration",
+  "context": "Retail, Midnight saison 2, PvE, chaman Amélioration Stormbringer",
+  "steps": [
+   "Atteindre 800 à 900 de hâte.",
+   "Répartir ensuite entre critique et Maîtrise.",
+   "Éviter la polyvalence.",
+   "Ajuster avec les pièces fabriquées et simuler."
+  ],
+  "fr": "D'abord environ 800 à 900 de score de hâte, puis critique et Maîtrise à peu près à égalité (vers 1000), en évitant la polyvalence. À vérifier avec une simulation.",
+  "en": "First about 800 to 900 haste rating, then Critical Strike and Mastery roughly even (around 1000), avoiding Versatility. Check with a sim.",
+  "tags": [
+   "chaman",
+   "statistiques",
+   "équipement"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "JtlSV0Yz40s",
+  "channel": "Sorgol97",
+  "kind": "plan",
+  "title": "Ouverture et mono-cible Stormbringer",
+  "context": "Retail, Midnight saison 2, PvE, chaman Amélioration Stormbringer, monocible",
+  "steps": [
+   "Flacon de critique et potion juste avant le combat.",
+   "Lancer Crash Lightning vers 2 secondes avant le combat en approchant, puis Voltaic Blaze.",
+   "Une Frappe-tempête, puis Ascendance.",
+   "Utiliser Crash Lightning dès que disponible, et Voltaic Blaze quand Crash Lightning est en recharge.",
+   "Dépenser exactement 10 cumuls d'Arme du maelström en Éclair, puis Frappe-tempête.",
+   "Fouet de lave seulement si rien d'autre n'est prêt."
+  ],
+  "fr": "Crash Lightning et Voltaic Blaze passent avant tout ; Fouet de lave n'est qu'un dernier recours.",
+  "en": "Crash Lightning and Voltaic Blaze come before everything; Lava Lash is only a last resort.",
+  "tags": [
+   "chaman",
+   "rotation",
+   "ouverture"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "JtlSV0Yz40s",
+  "channel": "Sorgol97",
+  "kind": "plan",
+  "title": "Rotation de zone en Mythique+",
+  "context": "Retail, Midnight saison 2, PvE, chaman Amélioration Stormbringer, zone",
+  "steps": [
+   "Pendant que le tank rassemble, se limiter à Crash Lightning pour ne pas prendre l'aggro.",
+   "Pack regroupé : Voltaic Blaze puis Ascendance.",
+   "Priorité à Crash Lightning et Voltaic Blaze.",
+   "Dépenser 10 cumuls de maelström en Chaîne d'éclairs."
+  ],
+  "fr": "Même priorité qu'en monocible, en remplaçant Éclair par Chaîne d'éclairs, et sans exploser avant que le tank tienne les ennemis.",
+  "en": "Same priority as single target, swapping Lightning Bolt for Chain Lightning, and without bursting before the tank has the pack.",
+  "tags": [
+   "chaman",
+   "aoe",
+   "m+"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "JtlSV0Yz40s",
+  "channel": "Sorgol97",
+  "kind": "tip",
+  "title": "Toujours dépenser 10 cumuls de maelström d'un coup",
+  "context": "Retail, Midnight saison 2, PvE, chaman Amélioration Stormbringer",
+  "steps": [],
+  "fr": "Le talent qui renforce la prochaine Frappe-tempête ou le prochain Fouet de lave (+25 %) exige 10 cumuls consommés en une seule fois ; deux dépenses de 5 ne comptent pas.",
+  "en": "The talent that boosts your next Stormstrike or Lava Lash by 25% requires 10 stacks consumed at once; two spends of 5 do not count.",
+  "tags": [
+   "chaman",
+   "maelström",
+   "talents"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "JtlSV0Yz40s",
+  "channel": "Sorgol97",
+  "kind": "tip",
+  "title": "Décharge d'arc : ne pas la gérer",
+  "context": "Retail, Midnight saison 2, PvE, chaman Amélioration Stormbringer",
+  "steps": [],
+  "fr": "Après Tempête, la Chaîne d'éclairs renforcée s'allume mais se consomme toute seule avec Frappe-tempête ou Fouet de lave : jouer comme si de rien n'était.",
+  "en": "After Tempest, the empowered Chain Lightning lights up but is consumed automatically by Stormstrike or Lava Lash, so just ignore it.",
+  "tags": [
+   "chaman",
+   "talents",
+   "rotation"
+  ],
+  "level": "mid"
+ }
+]

@@ -1,0 +1,752 @@
+[
+ {
+  "video": "NLXNaIkXATk",
+  "channel": "Oonolive",
+  "kind": "reflex",
+  "title": "Krolusk insoumis : un assaillant camouflé est là",
+  "context": "Midnight saison 2, Mythique+, Temple de Sephraliss (tournage en Mythique 0, référence au PTR)",
+  "steps": [],
+  "fr": "Quand tu vois un Krolusk insoumis, attends-toi à un mob camouflé qui lance un coup bas empoisonné sur le tank : garde un étourdissement ou une peur pour lui.",
+  "en": "When you see the untamed krolusk, expect a hidden mob that stuns the tank with a poisoned cheap shot: keep a stun or fear ready for it.",
+  "tags": [
+   "donjon",
+   "trash",
+   "contrôle"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "NLXNaIkXATk",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Battre Vipéris et Aspix",
+  "context": "Midnight saison 2, Mythique+, Temple de Sephraliss (tournage en Mythique 0, référence au PTR), premier boss",
+  "steps": [
+   "Commencer par taper Vipéris, Aspix étant protégé par le bouclier",
+   "Se disperser lors des lignes puis revenir vite au corps à corps pour partager les dégâts",
+   "Les deux joueurs ciblés posent leurs zones sur un côté",
+   "Quand le bouclier passe sur Vipéris, basculer sur Aspix",
+   "Le tank utilise un défensif quand le boss actif a ses dégâts augmentés",
+   "Équilibrer les points de vie pour les tuer sur le même timing, sinon enrage"
+  ],
+  "fr": "Frappe toujours celui qui n'a pas le bouclier, disperse-toi sur les lignes puis reviens partager les dégâts. Les deux doivent mourir à peu près en même temps.",
+  "en": "Always attack the one without the shield, spread for the lines, then come back to share damage. Both should die at about the same time.",
+  "tags": [
+   "boss",
+   "donjon",
+   "placement"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "NLXNaIkXATk",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Gérer le boss serpent et sa transition",
+  "context": "Midnight saison 2, Mythique+, Temple de Sephraliss (tournage en Mythique 0, référence au PTR), deuxième boss",
+  "steps": [
+   "Défensif pour le tank sur le gros coup de foudre",
+   "Libérer les joueurs étourdis en tapant ou avec un anti-contrôle (Bénédiction de liberté, Carapace anti-magie, Robustesse glaciale)",
+   "Les joueurs marqués d'une flèche se déplacent pour écarter les rebonds et flaques",
+   "En transition, le tank récupère le gros œuf",
+   "Interrompre les crachats de poison des adds",
+   "Lire la ligne indiquant la charge du boss et s'en écarter"
+  ],
+  "fr": "Libère vite les joueurs étourdis, sors des flaques de crachat et pendant la transition ne reste pas sur la trajectoire du boss.",
+  "en": "Free stunned players fast, move out of the spit pools, and during the intermission stay out of the boss's path.",
+  "tags": [
+   "boss",
+   "donjon",
+   "serpent"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "NLXNaIkXATk",
+  "channel": "Oonolive",
+  "kind": "reflex",
+  "title": "Nimbus agité : retirer ses charges",
+  "context": "Midnight saison 2, Mythique+, Temple de Sephraliss (tournage en Mythique 0, référence au PTR)",
+  "steps": [],
+  "fr": "Quand le Nimbus agité accumule des charges, purge ou dissipe-les vite (purge chaman, dissipation prêtre, torrent arcanique) : à trois, il les libère et fait très mal.",
+  "en": "When the agitated nimbus builds charges, purge or dispel them quickly (shaman purge, priest dispel, arcane torrent): at three it releases them for heavy damage.",
+  "tags": [
+   "trash",
+   "purge",
+   "donjon"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "NLXNaIkXATk",
+  "channel": "Oonolive",
+  "kind": "reflex",
+  "title": "Anomalies statiques : ne pas se coller",
+  "context": "Midnight saison 2, Mythique+, Temple de Sephraliss (tournage en Mythique 0, référence au PTR)",
+  "steps": [],
+  "fr": "Quand des anomalies statiques sont engagées, reste écarté, même au corps à corps : elles foncent sur des joueurs et un groupe serré peut prendre deux affaiblissements.",
+  "en": "When static anomalies are pulled, stay spread even in melee: they dash at players and a tight group can take double debuffs.",
+  "tags": [
+   "trash",
+   "placement"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "NLXNaIkXATk",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Galvazt : absorber les rayons sans le tank",
+  "context": "Midnight saison 2, Mythique+, Temple de Sephraliss (tournage en Mythique 0, référence au PTR), troisième boss",
+  "steps": [
+   "Attribuer un joueur à chacun des rayons (le tank n'absorbe pas : dégâts physiques subis fortement augmentés)",
+   "Soigner fort les trois joueurs qui absorbent",
+   "Après Induction, sortir de la zone et déplacer le boss",
+   "Reprendre les rayons sans prendre de retard",
+   "Ne pas essayer de faire absorber les trois pylônes par un seul joueur"
+  ],
+  "fr": "Chaque pylône doit avoir son joueur pour absorber le rayon, jamais le tank. Le boss ne doit pas atteindre 100 d'énergie.",
+  "en": "Every pylon beam needs its own soaker, never the tank. The boss must not reach 100 energy.",
+  "tags": [
+   "boss",
+   "soak",
+   "donjon"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "NLXNaIkXATk",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Battre le dernier boss du Temple de Sephraliss",
+  "context": "Midnight saison 2, Mythique+, Temple de Sephraliss (tournage en Mythique 0, référence au PTR), dernier boss (Avatar de Sephraliss)",
+  "steps": [
+   "Le tank récupère le gardien et gère son affaiblissement magique",
+   "Interrompre impérativement le choc de flammes du maléficieur",
+   "Focaliser la souilleuse tout en ramassant les orbes au sol",
+   "Une fois la souilleuse morte, soigner le boss",
+   "Le healer ciblé se déplace ; les DPS ralentissent et tuent ses poursuivants",
+   "Ne pas laisser le gardien exploser près de la souilleuse (grande flaque violette)",
+   "Répéter les phases jusqu'à 100 % de vie du boss"
+  ],
+  "fr": "Interromps le maléficieur, tue la souilleuse pour pouvoir soigner le boss, et tue les adds qui poursuivent le healer : leurs orbes le soignent.",
+  "en": "Interrupt the hex caster, kill the defiler so the boss can be healed, and kill the adds chasing the healer: their orbs heal the boss.",
+  "tags": [
+   "boss",
+   "heal",
+   "interruption"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "8oo2DV7_K5U",
+  "channel": "Petko",
+  "kind": "plan",
+  "title": "Composition physique pour pousser les clés",
+  "context": "Midnight saison 2, Mythique+ très hautes clés (top 1 % et moins), tier list du 25 septembre, avant le mi-patch",
+  "steps": [
+   "Prendre le Maître brasseur en tank",
+   "Prendre le Chaman Restauration en healer",
+   "Prendre un Guerrier Armes",
+   "Compléter avec Marche-vent, Farouche, Hors-la-loi ou Vindicte"
+  ],
+  "fr": "Le noyau de la composition physique est Guerrier Armes, Moine Maître brasseur et Chaman Restauration, avec des DPS interchangeables.",
+  "en": "The physical comp core is Arms Warrior, Brewmaster Monk and Restoration Shaman, with flexible DPS slots.",
+  "tags": [
+   "composition",
+   "méta",
+   "mythique+"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "8oo2DV7_K5U",
+  "channel": "Petko",
+  "kind": "tip",
+  "title": "DK Impie : la survie avant les dégâts bruts",
+  "context": "Midnight saison 2, Mythique+ très hautes clés (top 1 % et moins), tier list du 25 septembre, avant le mi-patch",
+  "steps": [],
+  "fr": "Après les corrections de bugs, le DK Impie redevient un choix fort : bons dégâts prioritaires et grande résistance. Le Démoniste Démonologie fait plus de dégâts mais meurt davantage et n'apporte pas de buff de raid.",
+  "en": "After the bug fixes Unholy DK is strong again: good priority damage and very tanky. Demonology does more damage but dies more and brings no raid buff.",
+  "tags": [
+   "méta",
+   "dk",
+   "survie"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "8oo2DV7_K5U",
+  "channel": "Petko",
+  "kind": "tip",
+  "title": "Druide Restauration en concurrent du Paladin Sacré",
+  "context": "Midnight saison 2, Mythique+ très hautes clés (top 1 % et moins), tier list du 25 septembre, avant le mi-patch",
+  "steps": [],
+  "fr": "Après plusieurs buffs, le Druide Restauration devient viable en haute clé grâce à sa boîte à outils et à la Marque du fauve ; le Paladin Sacré garde l'avantage pour sa réduction de dégâts de groupe.",
+  "en": "After several buffs Restoration Druid is viable in high keys thanks to its toolkit and Mark of the Wild; Holy Paladin still leads on group damage reduction.",
+  "tags": [
+   "healer",
+   "méta"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "8oo2DV7_K5U",
+  "channel": "Petko",
+  "kind": "tip",
+  "title": "Prêtre : Sacré en clés basses, Discipline en très hautes",
+  "context": "Midnight saison 2, Mythique+ très hautes clés (top 1 % et moins), tier list du 25 septembre, avant le mi-patch",
+  "steps": [],
+  "fr": "Sacré est un très bon choix en clés basses à moyennes ; en très haute clé, Discipline a la meilleure boîte à outils, mais il faut quelqu'un d'autre pour dissiper les poisons.",
+  "en": "Holy is very strong in low to mid keys; in very high keys Discipline has the better toolkit, but someone else must cover poison dispels.",
+  "tags": [
+   "healer",
+   "prêtre"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "JbqP-XJ-2Qc",
+  "channel": "Petko",
+  "kind": "tip",
+  "title": "Prendre le bonus de Polyvalence pendant le pull",
+  "context": "Midnight saison 2, analyse du premier +23 mondial (équipe chinoise), donjon non nommé",
+  "steps": [],
+  "fr": "Un joueur reste en arrière et ramasse le bonus une fois le tank en combat, pour donner 5 % de Polyvalence au groupe sur tout le pull.",
+  "en": "One player stays back and grabs the buff once the tank is in combat, giving the group 5% versatility for the whole pull.",
+  "tags": [
+   "route",
+   "buff"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "JbqP-XJ-2Qc",
+  "channel": "Petko",
+  "kind": "counter",
+  "title": "Ours et petits : contrôler les petits avant les gros",
+  "context": "Midnight saison 2, analyse du premier +23 mondial (équipe chinoise), donjon non nommé",
+  "steps": [
+   "Contrôler les petits (Maléfice du chaman, Assommer) avant de tirer les gros ours",
+   "Amener les ours, y compris sur un boss",
+   "Éviter de tuer les petits près d'un ours, ce qui le fait enrager",
+   "Garder l'apaisement du voleur pour un ours enragé"
+  ],
+  "fr": "Contrôle les petits pour que les grands ours ne s'enragent pas : ils donnent alors du pourcentage sans danger. Un voleur peut apaiser celui qui s'enrage.",
+  "en": "Crowd control the cubs so the big bears do not enrage, making them free count. A rogue can soothe one that does.",
+  "tags": [
+   "trash",
+   "contrôle",
+   "route"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "JbqP-XJ-2Qc",
+  "channel": "Petko",
+  "kind": "plan",
+  "title": "Premier boss : ajouter du trash et ne faire que du funnel",
+  "context": "Midnight saison 2, analyse du premier +23 mondial (équipe chinoise), donjon non nommé, premier boss",
+  "steps": [
+   "Tirer un pack supplémentaire sur le boss",
+   "Ne pas faire de dégâts de zone, seulement du funnel",
+   "Enchaîner les défensifs",
+   "Utiliser le totem contre le poison quand c'est utile"
+  ],
+  "fr": "L'équipe tire un pack sur le premier boss et le chaman ne fait que des dégâts en chaîne pour concentrer les dégâts sur le boss, avec rotation des défensifs.",
+  "en": "The team pulls a pack onto the first boss and the shaman only funnels with chain damage into the boss while cycling defensives.",
+  "tags": [
+   "route",
+   "funnel",
+   "boss"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "zCmM6P12vrQ",
+  "channel": "Petko",
+  "kind": "tip",
+  "title": "Gardien et Marche-vent montent dans la méta",
+  "context": "Midnight saison 2, équilibrage avant le patch d'octobre, Mythique+ hautes clés",
+  "steps": [],
+  "fr": "Avec les buffs du Marche-vent et le nerf du DK Sang, attends-toi à voir plus de Marche-vent en composition physique et plus de Druides Gardiens en tank.",
+  "en": "With Windwalker buffs and the Blood DK nerf, expect more Windwalkers in physical comps and more Guardian Druid tanks.",
+  "tags": [
+   "méta",
+   "tank"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "zCmM6P12vrQ",
+  "channel": "Petko",
+  "kind": "tip",
+  "title": "Paladin Vindicte : talents héroïques Héraut",
+  "context": "Midnight saison 2, équilibrage avant le patch d'octobre, Mythique+ hautes clés, Paladin Vindicte",
+  "steps": [],
+  "fr": "Petko recommande l'arbre héroïque Héraut plutôt que Templier en Vindicte, même après les buffs de Templier.",
+  "en": "Petko recommends the Herald hero tree over Templar for Retribution, even after the Templar buffs.",
+  "tags": [
+   "paladin",
+   "talents"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "zCmM6P12vrQ",
+  "channel": "Petko",
+  "kind": "tip",
+  "title": "Mage Feu et Évocateur Augmentation restent à éviter en haute clé",
+  "context": "Midnight saison 2, équilibrage avant le patch d'octobre, Mythique+ hautes clés",
+  "steps": [],
+  "fr": "Les petits buffs ne suffisent pas : le Feu manque de dégâts hors Combustion et l'Augmentation reste trop faible pour les hautes clés.",
+  "en": "The small buffs are not enough: Fire lacks damage outside Combustion and Augmentation is still too weak for high keys.",
+  "tags": [
+   "méta",
+   "mage",
+   "évocateur"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "MFFFxXpkdwM",
+  "channel": "Solitary Pop",
+  "kind": "build",
+  "title": "Voleur Assassinat : build tout poison",
+  "context": "Midnight, Voleur Assassinat, JcJ champs de bataille (Blitz coté), build poisons",
+  "steps": [
+   "Stats visées : 20 % de critique, 64 % de maîtrise, 17 % de polyvalence (quelques pièces artisanales à la place du conquête)",
+   "Arbre héroïque : Fatebound (Deathstalker reste viable)",
+   "Arbre Voleur : Virulent Poisons et Master Poisoner",
+   "Arbre Assassinat : Improved Poisons, Fatal Concoction, Dashing Scoundrel",
+   "Prendre Implacable pour synergie avec Kingsbane et Zoldyck Recipe contre les cibles sous 35 %",
+   "Avec Dragon-Tempered Blades, appliquer Deadly Poison et Amplifying Poison au lieu de Wound Poison"
+  ],
+  "fr": "Build JcJ qui maximise les dégâts des poisons avec deux poisons mortels, pour une grosse fenêtre d'exécution sous 35 % de vie.",
+  "en": "PvP build maximizing poison damage with two lethal poisons for a strong execute window below 35% health.",
+  "tags": [
+   "voleur",
+   "talents",
+   "poison"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "MFFFxXpkdwM",
+  "channel": "Solitary Pop",
+  "kind": "plan",
+  "title": "Enchaînement de burst poison",
+  "context": "Midnight, Voleur Assassinat, JcJ champs de bataille (Blitz coté), build poisons",
+  "steps": [
+   "Ouvrir depuis le camouflage avec Garrot puis Rupture",
+   "Utiliser quelques Envenom pour mettre la pression",
+   "Lancer Deathmark pour forcer les défensifs",
+   "Continuer la pression jusqu'à 35 % de vie",
+   "Déclencher Kingsbane pour achever"
+  ],
+  "fr": "Ouvre en camouflage, use les défensifs avec Deathmark puis garde Kingsbane pour la cible sous 35 % de vie.",
+  "en": "Open from stealth, draw defensives with Deathmark, then save Kingsbane for a target below 35% health.",
+  "tags": [
+   "voleur",
+   "burst",
+   "rotation"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "MFFFxXpkdwM",
+  "channel": "Solitary Pop",
+  "kind": "reflex",
+  "title": "Chariot perdu d'avance : partir sur un autre",
+  "context": "Midnight, Voleur Assassinat, JcJ champs de bataille (Blitz coté), build poisons, Silvershard Mines",
+  "steps": [],
+  "fr": "Quand le combat pour un chariot ne peut plus être gagné, ne meurs pas avec l'équipe : tourne vers un autre chariot pour sécuriser des points.",
+  "en": "When a cart fight cannot be won, do not die with the team: rotate to another cart and secure points.",
+  "tags": [
+   "battleground",
+   "rotation de carte"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "Nkcjs-wgxPc",
+  "channel": "Solitary Pop",
+  "kind": "build",
+  "title": "Druide Équilibre : build de zone en JcJ",
+  "context": "Midnight, Druide Équilibre, JcJ champs de bataille (Blitz), build zone",
+  "steps": [
+   "Stats : miser sur la hâte et la maîtrise (exemple : 15 % de hâte, 27 % de maîtrise, 16 % de polyvalence)",
+   "Porter le bonus 4 pièces de l'ensemble",
+   "Arbre héroïque : Keeper of the Grove, avec Expansiveness",
+   "Prendre Astral Communion pour monter la puissance astrale maximale à 140",
+   "Prendre le talent qui accélère les dégâts de Starfall",
+   "Prendre Cosmic Rapidity et Celestial Fire pour renforcer les dégâts sur la durée"
+  ],
+  "fr": "Build à distance basé sur les dégâts sur la durée, la hâte et la maîtrise, avec beaucoup de temps sous Éclipse.",
+  "en": "Ranged build centred on damage over time, haste and mastery, with high Eclipse uptime.",
+  "tags": [
+   "druide",
+   "talents",
+   "zone"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "Nkcjs-wgxPc",
+  "channel": "Solitary Pop",
+  "kind": "plan",
+  "title": "Jouer artillerie et s'adapter",
+  "context": "Midnight, Druide Équilibre, JcJ champs de bataille (Blitz), build zone",
+  "steps": [
+   "Maintenir Moonfire et Sunfire sur un maximum de cibles",
+   "Dépenser la puissance astrale en Starfall et Starsurge",
+   "Enchaîner les deux charges d'Eclipse et Incarnation",
+   "Se camoufler et utiliser la mobilité pour changer de zone",
+   "Passer en forme d'ours quand on est focalisé"
+  ],
+  "fr": "Garde les dégâts sur la durée sur un maximum d'ennemis, dépense la puissance astrale, et passe en mode survie ou repositionnement selon le besoin.",
+  "en": "Keep your damage over time on as many enemies as possible, spend astral power, and switch to survival or repositioning when needed.",
+  "tags": [
+   "druide",
+   "rotation",
+   "battleground"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "Nkcjs-wgxPc",
+  "channel": "Solitary Pop",
+  "kind": "counter",
+  "title": "Arrêter un Évocateur Préservation porteur de drapeau",
+  "context": "Midnight, Druide Équilibre, JcJ champs de bataille (Blitz), build zone, carte à drapeau",
+  "steps": [
+   "Ne pas le poursuivre seul : protéger d'abord ton porteur si tu ne peux pas le rattraper",
+   "Coordonner un focus quand il est à portée",
+   "Enchaîner Solar Beam, Spear of Bastion et les autres temps de recharge",
+   "Quand le porteur adverse tombe, ramener le drapeau sans rater le retour"
+  ],
+  "fr": "Très mobile et résistant, il se tue par un focus collectif avec Solar Beam et Spear of Bastion, pas seul.",
+  "en": "Very mobile and tanky, it dies to a team focus with Solar Beam and Spear of Bastion, not to a solo chaser.",
+  "tags": [
+   "évocateur",
+   "drapeau",
+   "focus"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "qPlg8o5soFo",
+  "channel": "Sorgol97",
+  "kind": "tip",
+  "title": "Stormbringer en haute clé, Totemic en basse clé",
+  "context": "Midnight saison 1, Chaman Amélioration, Mythique+",
+  "steps": [],
+  "fr": "Totemic brille par ses bursts courts en clé basse ; quand les combats durent, Stormbringer tient mieux et permet de viser une cible prioritaire.",
+  "en": "Totemic shines with short bursts in low keys; when fights drag on, Stormbringer holds up better and offers priority damage.",
+  "tags": [
+   "chaman",
+   "talents héroïques"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "wsw7WdioLbI",
+  "channel": "Sorgol97",
+  "kind": "tip",
+  "title": "Nouveau bonus : Voltaic Blaze aussi en monocible",
+  "context": "PTR, Chaman Amélioration, nouveau bonus d'ensemble (peut encore changer)",
+  "steps": [],
+  "fr": "Avec le bonus d'ensemble du PTR, Voltaic Blaze fait éclater des Fire Nova sur la cible principale avec dégâts accrus : il entre aussi dans la rotation sur une seule cible.",
+  "en": "With the PTR tier set, Voltaic Blaze triggers boosted Fire Novas on the primary target, so it joins the single-target rotation too.",
+  "tags": [
+   "chaman",
+   "rotation",
+   "PTR"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "wsw7WdioLbI",
+  "channel": "Sorgol97",
+  "kind": "reflex",
+  "title": "Crash Lightning en recharge avant Voltaic Blaze",
+  "context": "PTR, Chaman Amélioration, nouveau bonus d'ensemble (peut encore changer)",
+  "steps": [],
+  "fr": "Quand tu vas lancer Voltaic Blaze, vérifie que Crash Lightning est déjà en recharge pour ne pas perdre la réduction de temps de recharge.",
+  "en": "Before casting Voltaic Blaze, make sure Crash Lightning is already on cooldown so you do not waste the cooldown reduction.",
+  "tags": [
+   "chaman",
+   "rotation",
+   "PTR"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "wsw7WdioLbI",
+  "channel": "Sorgol97",
+  "kind": "tip",
+  "title": "Totemic monocible : lâcher Converging Storms pour Fire Nova",
+  "context": "PTR, Chaman Amélioration, nouveau bonus d'ensemble (peut encore changer), Totemic",
+  "steps": [],
+  "fr": "Pour prendre Fire Nova en Totemic, Sorgol97 retire Converging Storms plutôt que Stormflurry, qui apporte beaucoup de Maelstrom.",
+  "en": "To fit Fire Nova in Totemic, Sorgol97 drops Converging Storms rather than Stormflurry, which gives a lot of Maelstrom.",
+  "tags": [
+   "chaman",
+   "talents",
+   "PTR"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "-ZSeUYGWF8c",
+  "channel": "The Comeback Kids",
+  "kind": "plan",
+  "title": "Monter ses écus de façon égale",
+  "context": "Midnight saison 2, équipement en solo",
+  "steps": [
+   "Ne pas tout investir dans une ou deux pièces",
+   "Niveau 282 partout : écus aventurier convertibles en vétéran",
+   "Niveau 295 partout : vétéran convertible en champion",
+   "Niveau 308 partout : champion convertible en héros",
+   "Convertir le stock d'écus accumulé après chaque palier"
+  ],
+  "fr": "Améliore tous les emplacements au même rythme pour franchir les paliers qui permettent de convertir les écus inférieurs en écus supérieurs.",
+  "en": "Upgrade all slots evenly to reach the thresholds that let you trade lower crests up into higher ones.",
+  "tags": [
+   "équipement",
+   "écus"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "-ZSeUYGWF8c",
+  "channel": "The Comeback Kids",
+  "kind": "reflex",
+  "title": "Clés et carte au trésor : palier 8 minimum",
+  "context": "Midnight saison 2, équipement en solo, Gouffres",
+  "steps": [],
+  "fr": "Si le Gouffre généreux est sous le palier 8, n'y utilise ni clé ni Trovehunter's Bounty : attends le palier 8 ou plus.",
+  "en": "If the bountiful delve is below tier 8, use neither a key nor the Trovehunter's Bounty: wait for tier 8 or higher.",
+  "tags": [
+   "gouffres",
+   "équipement"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "-ZSeUYGWF8c",
+  "channel": "The Comeback Kids",
+  "kind": "tip",
+  "title": "Regrouper Traque et quêtes dans la même zone",
+  "context": "Midnight saison 2, équipement en solo",
+  "steps": [],
+  "fr": "Choisis ta cible de Traque, puis fais dans sa zone les quêtes mondiales et l'événement hebdomadaire : tout avance en une boucle.",
+  "en": "Pick your Prey target, then do that zone's world quests and weekly event so everything progresses in one loop.",
+  "tags": [
+   "traque",
+   "efficacité"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "-ZSeUYGWF8c",
+  "channel": "The Comeback Kids",
+  "kind": "tip",
+  "title": "Garder les pièces héros transformables en ensemble",
+  "context": "Midnight saison 2, équipement en solo, Grande chambre-forte et Catalyseur",
+  "steps": [],
+  "fr": "Dans la chambre-forte, privilégie une pièce de piste héros en tête, épaules, torse, jambes ou gants à convertir en pièce d'ensemble au Catalyseur.",
+  "en": "From the vault, favour a hero-track head, shoulder, chest, leg or glove piece to convert into a tier piece at the Catalyst.",
+  "tags": [
+   "équipement",
+   "ensemble"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "dRGjviQEu2g",
+  "channel": "The Comeback Kids",
+  "kind": "plan",
+  "title": "Ordre de la semaine pour s'équiper vite",
+  "context": "Midnight saison 2, première semaine d'équipement",
+  "steps": [
+   "Ouvrir la Grande chambre-forte et prendre le meilleur gain",
+   "Prendre les quêtes hebdomadaires à Lune-d'Argent",
+   "Faire la quête hebdomadaire de barre de progression du caveau (Trovehunter's Bounty)",
+   "Faire le raid en Outil Raids pour tenter une pièce d'ensemble",
+   "Débloquer et faire la Traque Cauchemar",
+   "Faire les Gouffres généreux de palier 8 et y utiliser la carte",
+   "Dépenser les étincelles en artisanat, arme en priorité"
+  ],
+  "fr": "Récupère d'abord les gains hebdomadaires faciles, puis Traque Cauchemar, Gouffres de palier 8, artisanat et enfin contenu de groupe.",
+  "en": "Collect the easy weekly rewards first, then Nightmare Prey, tier 8 delves, crafting and finally group content.",
+  "tags": [
+   "équipement",
+   "hebdomadaire"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "dRGjviQEu2g",
+  "channel": "The Comeback Kids",
+  "kind": "plan",
+  "title": "Paliers Mythique+ pour l'équipement",
+  "context": "Midnight saison 2, première semaine d'équipement",
+  "steps": [
+   "Très sous-équipé : faire les Mythique 0 (réinitialisés chaque jour, butin 292)",
+   "Ensuite enchaîner les +6 (butin 305, piste héros)",
+   "Viser au moins un +10 pour un choix mythique dans la chambre-forte"
+  ],
+  "fr": "Les Mythique 0 comblent les trous, les +6 donnent de l'équipement héros à répétition et les +10 ouvrent les gains mythiques de la chambre-forte.",
+  "en": "Mythic 0 fills weak slots, +6 keys give repeatable hero gear and +10 keys open myth-track vault rewards.",
+  "tags": [
+   "mythique+",
+   "équipement"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "dRGjviQEu2g",
+  "channel": "The Comeback Kids",
+  "kind": "tip",
+  "title": "Chambre-forte ou cœur du Vide pour un tirage bonus",
+  "context": "Midnight saison 2, première semaine d'équipement, raid",
+  "steps": [],
+  "fr": "Le choix de la chambre-forte est sûr ; le cœur du Vide permet un tirage sur un boss précis et peut donner une meilleure piste si tu vises un objet de raid héroïque.",
+  "en": "The vault pick is safe; a voidcore gives a bonus roll on a chosen boss and can yield a higher track if you target a heroic raid item.",
+  "tags": [
+   "raid",
+   "chambre-forte"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "rvnpMOoTMWI",
+  "channel": "Venruki",
+  "kind": "build",
+  "title": "Talents Arcanes pour monter de niveau (partiel)",
+  "context": "WoW Forever (probable, non nommé dans le sous-titre), Mage Arcanes, montée de niveau, partiel, état au niveau 21",
+  "steps": [
+   "5 points dans Improved Channeling",
+   "2 points dans Missile Barrage",
+   "3 points dans Arcane Concentration",
+   "Arcane Blast",
+   "1 point dans Arcane Subtlety, puis le second",
+   "Terminer Arcane Concentration",
+   "Ensuite portée ou Improved Counterspell, Arcane Meditation, puis Présence spirituelle"
+  ],
+  "fr": "Ordre de talents orienté procs et économie de mana pour la montée de niveau en Arcanes.",
+  "en": "Talent order built around procs and mana efficiency for Arcane leveling.",
+  "tags": [
+   "mage",
+   "talents",
+   "leveling"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "rvnpMOoTMWI",
+  "channel": "Venruki",
+  "kind": "plan",
+  "title": "Rotation Arcanes économe en mana",
+  "context": "WoW Forever (probable, non nommé dans le sous-titre), Mage Arcanes, montée de niveau",
+  "steps": [
+   "Lancer Déflagration des arcanes",
+   "Sur un proc Missile Barrage, lancer Projectiles des arcanes",
+   "Sinon, relancer une Déflagration sans dépasser deux charges",
+   "Enchaîner les Projectiles jusqu'à la chute des charges",
+   "Finir à la baguette si la cible est presque morte"
+  ],
+  "fr": "Monte à deux charges de Déflagration des arcanes au maximum, puis vide avec Projectiles des arcanes jusqu'à la chute des charges.",
+  "en": "Build at most two Arcane Blast stacks, then spend with Arcane Missiles until the stacks drop.",
+  "tags": [
+   "mage",
+   "rotation",
+   "leveling"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "rvnpMOoTMWI",
+  "channel": "Venruki",
+  "kind": "reflex",
+  "title": "Proc Missile Barrage : le dépenser tout de suite",
+  "context": "WoW Forever (probable, non nommé dans le sous-titre), Mage Arcanes, montée de niveau",
+  "steps": [],
+  "fr": "Quand Missile Barrage se déclenche, lance Projectiles des arcanes immédiatement : une autre Déflagration risque de gâcher le proc.",
+  "en": "When Missile Barrage procs, cast Arcane Missiles right away: another Blast may waste the proc.",
+  "tags": [
+   "mage",
+   "proc"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "rvnpMOoTMWI",
+  "channel": "Venruki",
+  "kind": "counter",
+  "title": "Venir à bout d'un monstre dangereux en Arcanes",
+  "context": "WoW Forever (probable, non nommé dans le sous-titre), Mage Arcanes, montée de niveau",
+  "steps": [
+   "Ouvrir avec Éclair de givre",
+   "Lancer Déflagration des arcanes",
+   "Dépenser le proc Missile Barrage",
+   "Relancer une Déflagration",
+   "Nova de givre et prendre de la distance",
+   "Lancer Projectiles des arcanes jusqu'à la chute des charges"
+  ],
+  "fr": "Contre un monstre plus fort, ouvre à l'Éclair de givre, puis fige-le avec la Nova de givre et finis à distance.",
+  "en": "Against a tougher mob, open with Frostbolt, then freeze it with Frost Nova and finish from range.",
+  "tags": [
+   "mage",
+   "kiting"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "yNa_7B3bQko",
+  "channel": "Venruki",
+  "kind": "tip",
+  "title": "Prendre Dépeçage tôt pour financer ses sorts",
+  "context": "WoW Forever (probable, non nommé dans le sous-titre), lancement, début de montée de niveau",
+  "steps": [],
+  "fr": "Apprends le Dépeçage dès le départ et vends tout au marchand pour un revenu passif ; l'Ingénierie coûte trop cher en début de partie.",
+  "en": "Learn Skinning right away and vendor everything for passive gold; Engineering costs too much early on.",
+  "tags": [
+   "or",
+   "métiers",
+   "leveling"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "yNa_7B3bQko",
+  "channel": "Venruki",
+  "kind": "tip",
+  "title": "Pêcher des coffres à la Baie-du-Butin",
+  "context": "WoW Forever (probable, non nommé dans le sous-titre), lancement, début de montée de niveau, astuce rapportée, non vérifiée",
+  "steps": [],
+  "fr": "Monte la pêche à 150, prends le bateau de Cabestan vers Strangleronce et pêche les coffres à la Baie-du-Butin, puis vends leur contenu.",
+  "en": "Level fishing to 150, take the boat from Ratchet to Stranglethorn, fish trunks at Booty Bay and sell the contents.",
+  "tags": [
+   "or",
+   "pêche"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "yNa_7B3bQko",
+  "channel": "Venruki",
+  "kind": "tip",
+  "title": "Garder les minerais pour plus tard",
+  "context": "WoW Forever (probable, non nommé dans le sous-titre), lancement, début de montée de niveau",
+  "steps": [],
+  "fr": "Si tu n'as pas un besoin urgent d'or, garde les matériaux bruts en banque : la demande devrait monter quand les joueurs feront leurs métiers.",
+  "en": "Unless you urgently need gold, bank raw materials: demand should rise as players level their professions.",
+  "tags": [
+   "or",
+   "économie"
+  ],
+  "level": "low"
+ }
+]

@@ -1,0 +1,664 @@
+[
+  {
+    "video": "gos6wG3cxg8",
+    "channel": "HARI",
+    "kind": "build",
+    "title": "Équipe Méga-Carchacrok Z : sable et champ psychique",
+    "context": "Pokémon Champions, règlement M-C, équipe sable autour de Méga-Carchacrok Z (sets partiels)",
+    "steps": [
+      "Méga-Carchacrok Z : Draco-Choc, Rayon Gemme, Lance-Flamme (4e attaque non précisée), nature sans bonus de vitesse ; talent Voile Sable ou Peau Dure",
+      "Tyranocif : Sable Volant, Baie Pomroz, Éboulement",
+      "Minotaupe : Baigne Sable, nature Rigide, Tête de Fer, Cavalerie Lourde, Séisme, Abri",
+      "Wimessir : Mouchoir Choix, nature Timide, Vaste Pouvoir, Mégaphone, Tour de Magie, Éco-Sphère",
+      "Farfurex : Graine Psychique (Délestage), Close Combat, Griffe Funeste, Exécu-Son, Abri",
+      "Milobellus : Restes, nature Modeste, Ébullition, Laser Glace, Soin, Abri"
+    ],
+    "fr": "Deux modes dans la même équipe : Tyranocif + Minotaupe sous tempête de sable, ou Wimessir + Farfurex pour l'agression au début, avec Milobellus contre Félinferno.",
+    "en": "Two modes in one team: Tyranitar + Excadrill in sand, or Indeedee + Sneasler for early aggression, with Milotic to answer Incineroar.",
+    "tags": [
+      "carchacrok",
+      "équipe",
+      "sable",
+      "champ psychique"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "gos6wG3cxg8",
+    "channel": "HARI",
+    "kind": "plan",
+    "title": "Ouverture Wimessir + Farfurex",
+    "context": "Pokémon Champions, règlement M-C, équipe sable autour de Méga-Carchacrok Z",
+    "steps": [
+      "Envoyer Wimessir (Mouchoir Choix) avec Farfurex pour que le champ psychique active la Graine",
+      "Cibler à deux la menace qui peut se booster ou le Wimessir adverse",
+      "Utiliser Tour de Magie pour bloquer un Farigiraf qui veut poser la Distorsion ou un Pokémon qui veut se booster",
+      "Contre une équipe lente, Minotaupe peut jouer sans avoir besoin de la tempête de sable"
+    ],
+    "fr": "Le duo met une forte pression dès le premier tour : Vaste Pouvoir et Close Combat, avec un Farfurex doublé en vitesse par la Graine Psychique.",
+    "en": "The pair applies heavy turn-one pressure: Expanding Force plus Close Combat, with Sneasler speed-doubled by the Psychic Seed.",
+    "tags": [
+      "lead",
+      "wimessir",
+      "farfurex"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "gos6wG3cxg8",
+    "channel": "HARI",
+    "kind": "tip",
+    "title": "Délestage se perd en sortant du terrain",
+    "context": "Pokémon Champions, règlement M-C, équipe sable autour de Méga-Carchacrok Z",
+    "steps": [],
+    "fr": "La Graine consommée active Délestage même si le champ est remplacé aussitôt, mais le bonus de vitesse disparaît si le Pokémon est retiré.",
+    "en": "A consumed Seed triggers Unburden even if the terrain is immediately replaced, but the speed boost is lost once the Pokémon switches out.",
+    "tags": [
+      "délestage",
+      "farfurex",
+      "graine"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "gos6wG3cxg8",
+    "channel": "HARI",
+    "kind": "reflex",
+    "title": "Compter les dégâts de sable avant la récupération",
+    "context": "Pokémon Champions, règlement M-C, équipe sable autour de Méga-Carchacrok Z ; face à un Champ Herbu",
+    "steps": [],
+    "fr": "Quand le sable est actif, vérifie que tes PV dépassent les dégâts de météo : ils tombent avant le soin du Champ Herbu (un Farfurex à 159 PV perd 9 PV par tour).",
+    "en": "When sand is up, check your HP exceeds the weather chip: it hits before Grassy Terrain healing (a 159 HP Sneasler loses 9 per turn).",
+    "tags": [
+      "sable",
+      "champ herbu",
+      "timing"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "gos6wG3cxg8",
+    "channel": "HARI",
+    "kind": "counter",
+    "title": "Contrer Félinferno avec Milobellus",
+    "context": "Pokémon Champions, règlement M-C, équipe sable autour de Méga-Carchacrok Z",
+    "steps": [
+      "Prendre Milobellus quand Félinferno est dans l'équipe adverse",
+      "Modeste avec 6 points d'investissement en attaque spéciale, il met KO en un coup un Félinferno 32 PV / 20 Déf. Spé",
+      "Ne pas compter sur le KO si Félinferno a une nature qui monte la Défense Spéciale"
+    ],
+    "fr": "Milobellus sert à dissuader Félinferno de venir, et à le punir s'il vient quand même.",
+    "en": "Milotic deters Incineroar from coming in and punishes it if it does.",
+    "tags": [
+      "félinferno",
+      "milobellus"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "_LN5aHaM0mw",
+    "channel": "HARI",
+    "kind": "counter",
+    "title": "Double météo : Tonnerre sur Méga-Gardevoir",
+    "context": "Pokémon Champions, Mondiaux 2026 (San Francisco), format des Mondiaux, pas forcément la régulation actuelle ; contre Dracaufeu + Bekipan",
+    "steps": [
+      "Jouer Tonnerre sur Méga-Gardevoir pour toucher Bekipan",
+      "Déplacer Onde Vide sur Ékaïser (Orbe Vie)",
+      "Combiner Tonnerre avec Double Volée de Flambusard sur Dracaufeu ou Paragruel",
+      "Combiner Tonnerre avec les Vibrécailles d'Ékaïser ou Aqua-Jet quand il faut éviter un Coup Bas"
+    ],
+    "fr": "Tonnerre sur Méga-Gardevoir et Orbe Vie sur Ékaïser ont nettement amélioré le matchup contre les équipes à deux météos.",
+    "en": "Thunderbolt on Mega Gardevoir and Life Orb on Kommo-o made the double-weather matchup clearly better.",
+    "tags": [
+      "gardevoir",
+      "ékaïser",
+      "bekipan",
+      "météo"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "_LN5aHaM0mw",
+    "channel": "HARI",
+    "kind": "reflex",
+    "title": "Contre Dernier Mot, penser à Anti-Bruit",
+    "context": "Pokémon Champions, Mondiaux 2026 (San Francisco), format des Mondiaux, pas forcément la régulation actuelle",
+    "steps": [],
+    "fr": "Quand l'adversaire compte sur Dernier Mot, envoie un Pokémon avec Anti-Bruit comme Ékaïser : l'attaque ne passe pas.",
+    "en": "When the opponent relies on Parting Shot, send a Soundproof Pokémon such as Kommo-o: the move fails.",
+    "tags": [
+      "dernier mot",
+      "anti-bruit",
+      "ékaïser"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "_LN5aHaM0mw",
+    "channel": "HARI",
+    "kind": "tip",
+    "title": "Choisir un coup et l'assumer",
+    "context": "Pokémon Champions, Mondiaux 2026 (San Francisco), format des Mondiaux, pas forcément la régulation actuelle",
+    "steps": [],
+    "fr": "Si un KO n'est pas sûr avec une attaque, double la cible et accepte le risque d'un Abri : le coup à moitié décidé est ce qui lui a coûté la partie.",
+    "en": "If one attack is not a sure KO, double the target and accept the Protect risk: the half-committed move is what cost him the game.",
+    "tags": [
+      "prise de décision",
+      "abri",
+      "bo3"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "_LN5aHaM0mw",
+    "channel": "HARI",
+    "kind": "tip",
+    "title": "Ne pas sur-lire l'adversaire qui mène",
+    "context": "Pokémon Champions, Mondiaux 2026 (San Francisco), format des Mondiaux, pas forcément la régulation actuelle ; BO3",
+    "steps": [],
+    "fr": "Après avoir perdu la première manche, n'engage pas un pari en supposant connaître son coup : c'est celui qui mène qui peut se permettre ces lectures.",
+    "en": "After losing game one, don't gamble on knowing their move: the player who is ahead is the one who can afford such reads.",
+    "tags": [
+      "mental",
+      "bo3"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "_LN5aHaM0mw",
+    "channel": "HARI",
+    "kind": "reflex",
+    "title": "Une attaque multi-coups perce la Ceinture Force",
+    "context": "Pokémon Champions, Mondiaux 2026 (San Francisco), format des Mondiaux, pas forcément la régulation actuelle ; Flambusard Bec Pointu contre Farfurex",
+    "steps": [],
+    "fr": "Face à un Farfurex avec Ceinture Force, frappe avec Double Volée : le double coup le met KO, et il doit utiliser Bluff pour l'empêcher.",
+    "en": "Against a Focus Sash Sneasler, use Dual Wingbeat: the two hits KO it, forcing it to use Fake Out to stop you.",
+    "tags": [
+      "ceinture force",
+      "double volée",
+      "farfurex"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "_LN5aHaM0mw",
+    "channel": "HARI",
+    "kind": "tip",
+    "title": "Isoler Scalpereur au lieu de le viser",
+    "context": "Pokémon Champions, Mondiaux 2026 (San Francisco), format des Mondiaux, pas forcément la régulation actuelle",
+    "steps": [],
+    "fr": "Quand Scalpereur ne menace pas encore, élimine son partenaire et surveille le Pokémon entrant qui est la vraie menace.",
+    "en": "When Kingambit isn't a threat yet, remove its partner and watch for the switch-in that really threatens you.",
+    "tags": [
+      "scalpereur",
+      "fin de partie"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "-J2HDtS1CW0",
+    "channel": "MichaelderBeste",
+    "kind": "build",
+    "title": "Équipe Méga-Nigirigon (core Feu, Eau, Plante)",
+    "context": "Pokémon Champions, ladder, équipe Méga-Nigirigon sans Oyacata (sets partiels)",
+    "steps": [
+      "Nigirigon : Lavabo avant Méga, Ocroupi, Draco-Météore, Provoc, Abri ; bulk pour tenir un Martobois de Gorythmic",
+      "Pyrax : Survinsecte, Surchauffe, Poudre Fureur ; bulk pour tenir un Tomberoche de Farfurex",
+      "Scalpereur : Orbe Vie, Tête de Fer, sans Danse-Lames, 71 de vitesse",
+      "Farfurex : Détricanon et Acrobatie avec Graine Herbe",
+      "Gorythmic : nature Rigide, 119 de vitesse (au-dessus des 116 visés par beaucoup)",
+      "Nymphali : Mégaphone, Bâillement, Coup d'Main"
+    ],
+    "fr": "Méga-Nigirigon protégé par Pyrax, avec Scalpereur, Farfurex, Gorythmic et Nymphali.",
+    "en": "Mega Tatsugiri protected by Volcarona, with Kingambit, Sneasler, Rillaboom and Sylveon.",
+    "tags": [
+      "nigirigon",
+      "équipe"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "-J2HDtS1CW0",
+    "channel": "MichaelderBeste",
+    "kind": "plan",
+    "title": "Mener avec Pyrax + Nigirigon",
+    "context": "Pokémon Champions, ladder, équipe Méga-Nigirigon sans Oyacata",
+    "steps": [
+      "Ouvrir avec Pyrax + Nigirigon : Survinsecte plus Ocroupi convient contre beaucoup de duos",
+      "Garder Farfurex derrière et le prendre avec Gorythmic",
+      "Contre les équipes à Regidrago, prendre Nymphali (par exemple Pyrax + Nymphali devant, Scalpereur + Nigirigon derrière)",
+      "Contre la Distorsion, compter sur Provoc, Bâillement et Scalpereur"
+    ],
+    "fr": "Pyrax et Nigirigon en tête, Farfurex derrière ; Farfurex et Gorythmic vont ensemble.",
+    "en": "Lead Volcarona and Tatsugiri with Sneasler in the back; Sneasler and Rillaboom come as a pair.",
+    "tags": [
+      "lead",
+      "nigirigon",
+      "pyrax"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "-J2HDtS1CW0",
+    "channel": "MichaelderBeste",
+    "kind": "counter",
+    "title": "Contrer Hommage Posthume avec Mouchoir Choix",
+    "context": "Pokémon Champions, ladder, équipe Méga-Nigirigon sans Oyacata",
+    "steps": [
+      "Associer Scalpereur à Nigirigon",
+      "Garder Scalpereur pour répondre au porteur d'Hommage Posthume",
+      "Utiliser Tête de Fer pour éliminer les types Fée"
+    ],
+    "fr": "Un Scalpereur Orbe Vie est une bonne réponse au porteur d'Hommage Posthume au Mouchoir Choix.",
+    "en": "A Life Orb Kingambit is a good answer to the Choice Scarf Last Respects user.",
+    "tags": [
+      "scalpereur",
+      "hommage posthume",
+      "paragruel"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "-J2HDtS1CW0",
+    "channel": "MichaelderBeste",
+    "kind": "tip",
+    "title": "Détricanon plutôt que Griffe Funeste sur Farfurex",
+    "context": "Pokémon Champions, ladder, équipe Méga-Nigirigon sans Oyacata",
+    "steps": [],
+    "fr": "Il préfère Détricanon pour obtenir des KO sur Floette, Nymphali, Gorythmic ou Oratoria, au prix de la précision.",
+    "en": "He prefers Gunk Shot to get KOs on Floette, Sylveon, Rillaboom or Primarina, at the cost of accuracy.",
+    "tags": [
+      "farfurex",
+      "détricanon"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "-J2HDtS1CW0",
+    "channel": "MichaelderBeste",
+    "kind": "reflex",
+    "title": "Cible à portée de Glissherbe : attaque au lieu de Bluff",
+    "context": "Pokémon Champions, ladder, équipe Méga-Nigirigon sans Oyacata ; sous Champ Herbu",
+    "steps": [],
+    "fr": "Quand un adversaire est déjà à portée de Glissherbe, attaque avec plutôt que d'utiliser Bluff, qui pourrait le laisser en vie.",
+    "en": "When a foe is already in Grassy Glide range, use it instead of Fake Out, which would leave it alive.",
+    "tags": [
+      "gorythmic",
+      "bluff",
+      "glissherbe"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "o-qhU5AindQ",
+    "channel": "MichaelderBeste",
+    "kind": "tip",
+    "title": "Points de championnat : limites des meilleurs résultats",
+    "context": "Compétition officielle Pokémon, saison 2027 (hors combat)",
+    "steps": [],
+    "fr": "Seuls les meilleurs résultats comptent : 4 League Cups, 4 League Challenges, 4 Global/Grand Challenges et 5 régionaux, spéciaux ou internationaux.",
+    "en": "Only your best finishes count: 4 League Cups, 4 League Challenges, 4 Global/Grand Challenges and 5 regional, special or international events.",
+    "tags": [
+      "mondiaux",
+      "championship points"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "o-qhU5AindQ",
+    "channel": "MichaelderBeste",
+    "kind": "plan",
+    "title": "S'inscrire à un tournoi officiel",
+    "context": "Compétition officielle Pokémon, saison 2027 (hors combat)",
+    "steps": [
+      "Créer un compte Club Dresseurs Pokémon et le relier à Play! Pokémon",
+      "Jouer sur Nintendo Switch ou Switch 2 pour les régionaux et internationaux",
+      "Sur RK9, renseigner l'identifiant de joueur et l'ID d'assistance à 16 chiffres de Pokémon Champions",
+      "S'inscrire 6 à 8 semaines à l'avance ; frais d'environ 80 pour un régional"
+    ],
+    "fr": "Il faut un compte Pokémon (Play! Pokémon) lié, et pour les grands tournois une inscription à l'avance sur RK9 ; les téléphones ne sont pas admis aux régionaux et internationaux.",
+    "en": "You need a linked Play! Pokémon account and advance RK9 sign-up for big events; phones are not allowed at regionals and internationals.",
+    "tags": [
+      "inscription",
+      "rk9"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "o-qhU5AindQ",
+    "channel": "MichaelderBeste",
+    "kind": "tip",
+    "title": "Global Challenge : verrouiller l'équipe avec soin",
+    "context": "Compétition officielle Pokémon, saison 2027 (hors combat)",
+    "steps": [],
+    "fr": "Les Challenges en ligne se jouent en BO1 à fiche d'équipe fermée, 45 combats maximum sur le week-end, et l'équipe ne change plus après le premier combat.",
+    "en": "Online Challenges are closed team sheet best-of-one, up to 45 battles over a weekend, and the team can't change after your first battle.",
+    "tags": [
+      "global challenge",
+      "en ligne"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "SR7hWM49wy4",
+    "channel": "MichaelderBeste",
+    "kind": "build",
+    "title": "Équipe des Mondiaux Méga-Laggron / Méga-Ectoplasma",
+    "context": "Pokémon Champions, Mondiaux 2026, équipe Méga-Laggron + Méga-Ectoplasma (sets partiels)",
+    "steps": [
+      "Feunard d'Alola : Mouchoir Choix, Timide vitesse max (265, devant Florizarre Modeste sous soleil), Vent Glace, Blizzard, Lyophilisation, Encore",
+      "Félinferno : bulk pour tenir souvent Canicule puis Telluriforce de Florizarre Orbe Vie",
+      "Dracolosse : attaque max, 109 de vitesse (devant Méga-Kangourex à vitesse minimale), Surpuissance, Vitesse Extrême, Draco-Griffe",
+      "Farfurex : Rigide, Délestage, Close Combat, Griffe Funeste, Éboulement, Abri (pas de Bluff)",
+      "Ectoplasma : Clonage, Ball'Ombre, Bomb-Beurk, Abri ; PV max et un peu de Défense",
+      "Laggron : nature Relax, Bâillement, Eau Revoir, Cavalerie Lourde ; un peu d'attaque pour le KO sur Raichu"
+    ],
+    "fr": "Six Pokémon : Feunard d'Alola, Félinferno, Dracolosse, Farfurex, Ectoplasma et Laggron, avec des répartitions calculées pour des survies précises.",
+    "en": "Alolan Ninetales, Incineroar, Dragonite, Sneasler, Gengar and Swampert, with spreads built around specific survival benchmarks.",
+    "tags": [
+      "équipe",
+      "laggron",
+      "ectoplasma"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "SR7hWM49wy4",
+    "channel": "MichaelderBeste",
+    "kind": "tip",
+    "title": "Clonage sur Méga-Ectoplasma",
+    "context": "Pokémon Champions, Mondiaux 2026, équipe Méga-Laggron + Méga-Ectoplasma",
+    "steps": [],
+    "fr": "Pose Clonage devant un Pokémon passif ou bloqué : si l'adversaire cible l'autre, Ectoplasma reste derrière son clone, et sinon le partenaire agit librement.",
+    "en": "Set Substitute in front of passive Pokémon: if they target your partner, Gengar sits behind its sub, otherwise the partner gets a free move.",
+    "tags": [
+      "ectoplasma",
+      "clonage"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "SR7hWM49wy4",
+    "channel": "MichaelderBeste",
+    "kind": "counter",
+    "title": "Contrer Scalpereur + Farfurex en tête",
+    "context": "Pokémon Champions, Mondiaux 2026, équipe Méga-Laggron + Méga-Ectoplasma",
+    "steps": [
+      "Tour 1 : Abri sur Farfurex, Clonage avec Ectoplasma",
+      "Tour 2 : Ball'Ombre et changement vers Feunard d'Alola",
+      "Ensuite : Encore avec Feunard et Ball'Ombre avec Ectoplasma"
+    ],
+    "fr": "Protéger son Farfurex pour garder la Ceinture Force, poser un clone, puis basculer sur Feunard et bloquer avec Encore.",
+    "en": "Protect your Sneasler to keep its Sash, set a Substitute, then pivot to Ninetales and lock them with Encore.",
+    "tags": [
+      "scalpereur",
+      "farfurex"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "SR7hWM49wy4",
+    "channel": "MichaelderBeste",
+    "kind": "counter",
+    "title": "Contrer pluie et soleil (météos adverses)",
+    "context": "Pokémon Champions, Mondiaux 2026, équipe Méga-Laggron + Méga-Ectoplasma",
+    "steps": [
+      "Ouvrir Ectoplasma + Félinferno",
+      "Utiliser Farfurex pour les dégâts sur Pondralugon, Feunard contre Laggron et Bekipan",
+      "Piéger avec Ectoplasma pour que sa propre météo reste en dernier",
+      "Variante avec Laggron sans Farfurex : endormir Pondralugon avec Bâillement"
+    ],
+    "fr": "Ectoplasma et Félinferno devant, Feunard et Farfurex derrière ; le piégeage d'Ectoplasma sert à reprendre l'avantage météo.",
+    "en": "Lead Gengar and Incineroar with Ninetales and Sneasler behind; use Gengar trapping to win the weather war.",
+    "tags": [
+      "pluie",
+      "soleil",
+      "pondralugon"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "SR7hWM49wy4",
+    "channel": "MichaelderBeste",
+    "kind": "counter",
+    "title": "Contrer le sable (Tyranocif + Minotaupe)",
+    "context": "Pokémon Champions, Mondiaux 2026, équipe Méga-Laggron + Méga-Ectoplasma ; matchup jugé difficile",
+    "steps": [
+      "Si Tyranocif + Minotaupe ouvrent, faire entrer Félinferno à la place d'Ectoplasma pour les intimider",
+      "Endormir Milobellus avec Bâillement",
+      "Garder Dracolosse en dernier : Surpuissance sur Tyranocif, Draco-Griffe sur Milobellus",
+      "Attention : en ouvrant Farfurex, le sable casse sa Ceinture Force"
+    ],
+    "fr": "Laggron et Dracolosse sont les clés ; Félinferno intimide le duo quand il ouvre.",
+    "en": "Swampert and Dragonite are key; Incineroar Intimidates the pair when they lead it.",
+    "tags": [
+      "sable",
+      "tyranocif",
+      "minotaupe"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "SR7hWM49wy4",
+    "channel": "MichaelderBeste",
+    "kind": "plan",
+    "title": "Jouer la montre contre Milobellus + soutien",
+    "context": "Pokémon Champions, Mondiaux 2026, équipe Méga-Laggron + Méga-Ectoplasma ; contre une équipe défensive Milobellus / Théffroyable avec Restes",
+    "steps": [
+      "Ouvrir avec Ectoplasma et viser le Pokémon qui n'est pas Milobellus",
+      "Ralentir la partie avec Laggron (Bâillement) et Encore de Feunard",
+      "Gagner au chronomètre si l'avance est faite"
+    ],
+    "fr": "Comme Milobellus ne se perce pas, éliminer l'autre slot, ralentir avec Bâillement et gagner au temps.",
+    "en": "Since Milotic can't be broken, KO the other slot, stall with Yawn and win on timer.",
+    "tags": [
+      "timer",
+      "milobellus"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "SR7hWM49wy4",
+    "channel": "MichaelderBeste",
+    "kind": "reflex",
+    "title": "Surpuissance plutôt que Balayage sur Méga-Kangourex",
+    "context": "Pokémon Champions, Mondiaux 2026, équipe Méga-Laggron + Méga-Ectoplasma",
+    "steps": [],
+    "fr": "Face à Méga-Kangourex, utilise Surpuissance : Balayage ne le met jamais KO, mais surveille ensuite la Distorsion et les entrées libres.",
+    "en": "Against Mega Kangaskhan use Superpower: Low Kick never KOs it, but then watch for Trick Room and free switch-ins.",
+    "tags": [
+      "kangourex",
+      "dracolosse",
+      "distorsion"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "SR7hWM49wy4",
+    "channel": "MichaelderBeste",
+    "kind": "counter",
+    "title": "Limiter la casse contre le « Big Six » (Dracaufeu + Farfaduvet)",
+    "context": "Pokémon Champions, Mondiaux 2026, équipe Méga-Laggron + Méga-Ectoplasma ; matchup jugé très défavorable",
+    "steps": [
+      "Ouvrir Ectoplasma + Félinferno",
+      "Tour 1 : Bluff sur Dracaufeu et Clonage avec Ectoplasma",
+      "Ensuite Abri selon les menaces (Floette, Farfaduvet) et attaquer avec Ectoplasma",
+      "Sur Encore adverse : Abri, puis Dernier Mot pour faire entrer Dracolosse",
+      "Achever Farfaduvet avec Vitesse Extrême et garder Feunard derrière pour Paragruel"
+    ],
+    "fr": "Une ligne de secours avec Ectoplasma sous clone et Félinferno, sans garantie : l'auteur juge ce matchup presque ingagnable si l'adversaire joue bien.",
+    "en": "A fallback line with a Substitute Gengar and Incineroar, with no guarantee: the author calls the matchup nearly unwinnable against correct play.",
+    "tags": [
+      "big six",
+      "dracaufeu",
+      "farfaduvet",
+      "ectoplasma"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "_wSEBk_RByM",
+    "channel": "MichaelderBeste",
+    "kind": "reflex",
+    "title": "Faire entrer Farfurex pour la menace de Bluff",
+    "context": "Pokémon Champions, analyse de la finale des Mondiaux 2026 (Onishi contre Yamazaki)",
+    "steps": [],
+    "fr": "Quand ton attaque de zone menace un double KO, fais entrer Farfurex : la menace de Bluff empêche l'adversaire de trouver un bon changement.",
+    "en": "When your spread move threatens a double KO, bring in Sneasler: the Fake Out threat leaves the opponent without a good switch.",
+    "tags": [
+      "bluff",
+      "farfurex",
+      "floette"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "_wSEBk_RByM",
+    "channel": "MichaelderBeste",
+    "kind": "tip",
+    "title": "Ne pas gaspiller un Abri sur un Pokémon inutilisable",
+    "context": "Pokémon Champions, analyse de la finale des Mondiaux 2026 (Onishi contre Yamazaki)",
+    "steps": [],
+    "fr": "Avant de protéger un Pokémon, demande-toi s'il pourra vraiment jouer : menacé par plus rapide et par Aqua-Jet, mieux vaut préserver celui qui servira.",
+    "en": "Before protecting a Pokémon, ask whether it will ever get to act: if faster threats and priority cover it, preserve the useful one instead.",
+    "tags": [
+      "abri",
+      "ressources"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "_wSEBk_RByM",
+    "channel": "MichaelderBeste",
+    "kind": "tip",
+    "title": "Vent Arrière via Farceur change aussitôt les priorités",
+    "context": "Pokémon Champions, analyse de la finale des Mondiaux 2026 (Onishi contre Yamazaki)",
+    "steps": [],
+    "fr": "La vitesse est recalculée pendant le tour : après un Vent Arrière posé grâce à Farceur, un Coup Bas peut partir avant l'Aqua-Jet adverse.",
+    "en": "Speed updates mid-turn: after a Prankster Tailwind, your Sucker Punch can move before the opposing Aqua Jet.",
+    "tags": [
+      "vent arrière",
+      "farceur",
+      "vitesse"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "_wSEBk_RByM",
+    "channel": "MichaelderBeste",
+    "kind": "counter",
+    "title": "Empêcher le plan Vent Arrière + Méga-Floette",
+    "context": "Pokémon Champions, analyse de la finale des Mondiaux 2026 (Onishi contre Yamazaki)",
+    "steps": [
+      "Vérifier qui entre après un KO avant de prendre un double KO",
+      "Se servir de Multiécaille de Dracolosse pour encaisser et changer de cible",
+      "Lister les combinaisons Abri, Vent Arrière, Éclat Magique, Pouvoir Lunaire et choisir le coup qui en couvre le plus",
+      "Ruse bat le double Abri ; Bluff plus Tête de Fer sur la même cible bat plusieurs autres lignes"
+    ],
+    "fr": "Quand l'adversaire veut poser Vent Arrière avec Farfaduvet pour finir avec Floette, il faut absolument l'en empêcher sans se jeter sur un double KO piégé.",
+    "en": "When the opponent wants Whimsicott Tailwind into a Floette sweep, deny it without grabbing a trap double KO.",
+    "tags": [
+      "floette",
+      "farfaduvet",
+      "fin de partie"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "_wSEBk_RByM",
+    "channel": "MichaelderBeste",
+    "kind": "reflex",
+    "title": "Double Abri pour user le soleil",
+    "context": "Pokémon Champions, analyse de la finale des Mondiaux 2026 (Onishi contre Yamazaki) ; contre Dracaufeu",
+    "steps": [],
+    "fr": "Quand le soleil touche à sa fin, protège les deux Pokémon un tour : tu brûles un tour de météo et tu observes qui l'adversaire protège.",
+    "en": "When sun is running out, double Protect: you burn a weather turn and scout which foe they protect.",
+    "tags": [
+      "abri",
+      "soleil",
+      "dracaufeu"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "_wSEBk_RByM",
+    "channel": "MichaelderBeste",
+    "kind": "tip",
+    "title": "Ruse n'est pas une attaque de contact",
+    "context": "Pokémon Champions, analyse de la finale des Mondiaux 2026 (Onishi contre Yamazaki)",
+    "steps": [],
+    "fr": "Ruse perce les Abris mais ne fait pas contact, donc elle ne peut pas déclencher Toxitouche.",
+    "en": "Feint breaks Protect but is non-contact, so it can't trigger Poison Touch.",
+    "tags": [
+      "ruse",
+      "toxitouche",
+      "farfurex"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "4XNABl95euk",
+    "channel": "Play Pokemon",
+    "kind": "tip",
+    "title": "Le jeu sûr à chaque tour ne gagne pas un tournoi",
+    "context": "AUTRE JEU : Écarlate/Violet (Téracristal), portrait d'un champion de régional",
+    "steps": [],
+    "fr": "Il faut rester concentré et lire l'adversaire, y compris avec un coup défensif inattendu comme la Téracristallisation qui permet de survivre.",
+    "en": "Stay present and make reads, including unexpected defensive plays such as a Terastallization that lets you survive.",
+    "tags": [
+      "mental",
+      "lecture",
+      "téracristal"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "BMkS1VX4aZU",
+    "channel": "Play Pokemon",
+    "kind": "tip",
+    "title": "Préserver un Pokémon rapide pour la fin",
+    "context": "AUTRE JEU/FORMAT : pas Pokémon Champions (Ultra-Lune, Capacités Z, Primo-Groudon), finale internationale Amérique latine 2020",
+    "steps": [],
+    "fr": "Le vainqueur a gardé son Méga-Drattak à très peu de PV et son porteur de Mouchoir Choix pour frapper en premier une fois le Vent Arrière adverse terminé.",
+    "en": "The winner kept a low-HP Mega Salamence and a Choice Scarf attacker to move first once the opposing Tailwind ran out.",
+    "tags": [
+      "fin de partie",
+      "vent arrière"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "BMkS1VX4aZU",
+    "channel": "Play Pokemon",
+    "kind": "plan",
+    "title": "Laisser filer le Vent Arrière adverse",
+    "context": "AUTRE JEU/FORMAT : pas Pokémon Champions (Ultra-Lune, Capacités Z, Primo-Groudon), finale internationale Amérique latine 2020",
+    "steps": [
+      "Compter les tours de Vent Arrière restants",
+      "Protéger et permuter les Pokémon fragiles pendant ce temps",
+      "Attaquer quand les vitesses naturelles reviennent en ta faveur"
+    ],
+    "fr": "Quand l'adversaire a la vitesse, ralentir avec Abri et changements jusqu'à la fin du Vent Arrière, puis reprendre l'initiative.",
+    "en": "When the opponent owns speed, stall with Protect and switches until Tailwind ends, then retake the initiative.",
+    "tags": [
+      "vent arrière",
+      "abri"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "BMkS1VX4aZU",
+    "channel": "Play Pokemon",
+    "kind": "reflex",
+    "title": "Attaquer sans Abri quand il est attendu",
+    "context": "AUTRE JEU/FORMAT : pas Pokémon Champions (Ultra-Lune, Capacités Z, Primo-Groudon), finale internationale Amérique latine 2020",
+    "steps": [],
+    "fr": "Quand l'adversaire s'attend à ce que tu protèges un Pokémon menacé, laisse-le à découvert et attaque avec les deux s'il est probable qu'il vise l'autre.",
+    "en": "When the foe expects you to Protect a threatened Pokémon, leave it exposed and attack with both if they are likely to target the other.",
+    "tags": [
+      "abri",
+      "lecture"
+    ],
+    "level": "mid"
+  }
+]

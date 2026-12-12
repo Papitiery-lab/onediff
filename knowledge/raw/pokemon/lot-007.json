@@ -1,0 +1,797 @@
+[
+ {
+  "video": "h17sXFumLzo",
+  "channel": "PokeGrinding",
+  "kind": "build",
+  "title": "Équipe Distorsion à deux Méga (Gardevoir / Floréclat)",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; équipe Distorsion, sets partiels",
+  "steps": [
+   "Lead : Étouraptor Mouchoir Choix avec Tout ou Rien, à côté de Wimessir (Créa-Psy, Distorsion, Par Ici, Champlification)",
+   "Méga-Gardevoir lourde (252 PV, vitesse baissée) avec Vaste Pouvoir, Mégaphone et Psyko pour passer Garde Large",
+   "Méga-Floréclat lourde avec Cradovague à la place de Bomb-Beurk, et Telluriforce",
+   "Chartor tenant Charbon avec Éruption",
+   "Scalpereur (Acharné) avec Balayage plutôt que Coup Bas, inutile sous Champ Psychique",
+   "Choisir une seule des deux Méga selon l'équipe adverse"
+  ],
+  "fr": "Tout ou Rien d'Étouraptor élimine une cible pendant que Wimessir installe la Distorsion, puis les attaquants lents et très solides nettoient. Le Champ Psychique protège la pose contre les attaques prioritaires.",
+  "en": "Staraptor's Final Gambit removes a target while Indeedee sets Trick Room, then slow bulky attackers clean up. Psychic Terrain shields the setup from priority moves.",
+  "tags": [
+   "trick room",
+   "équipe",
+   "Indeedee",
+   "Staraptor",
+   "Mega Gardevoir",
+   "Mega Glimmora",
+   "Torkoal",
+   "Kingambit"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "h17sXFumLzo",
+  "channel": "PokeGrinding",
+  "kind": "plan",
+  "title": "Tour 1 : Tout ou Rien + Distorsion",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; lead Étouraptor Mouchoir Choix + Wimessir",
+  "steps": [
+   "Tour 1 : Tout ou Rien sur la Méga ou la menace principale, Distorsion avec Wimessir",
+   "Si l'adversaire utilise Bluff sur Étouraptor (type Vol, donc non protégé par le terrain), la Distorsion passe librement",
+   "Après le KO, faire entrer les attaquants lents (Gardevoir, Floréclat, Chartor, Scalpereur)",
+   "Tant que la Distorsion est active, frapper avec Éruption, Mégaphone et Vaste Pouvoir"
+  ],
+  "fr": "Échanger Étouraptor contre une menace adverse donne une entrée gratuite à un gros attaquant sous Distorsion.",
+  "en": "Trading Staraptor for a key threat gives a free entry to a big attacker under Trick Room.",
+  "tags": [
+   "lead",
+   "Final Gambit",
+   "trick room"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "h17sXFumLzo",
+  "channel": "PokeGrinding",
+  "kind": "tip",
+  "title": "Cradovague avec Scalpereur en partenaire",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; Méga-Floréclat + Scalpereur ou Chartor",
+  "steps": [],
+  "fr": "Cradovague touche largement sans affecter Scalpereur (Acier). Avec Chartor à côté, le faire utiliser Abri pendant Cradovague.",
+  "en": "Sludge Wave is a strong spread move that cannot hurt a Steel-type Kingambit partner. With Torkoal next to it, have Torkoal Protect.",
+  "tags": [
+   "Glimmora",
+   "Sludge Wave",
+   "synergie"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "h17sXFumLzo",
+  "channel": "PokeGrinding",
+  "kind": "tip",
+  "title": "Jouer le Champ Psychique avec Balayage plutôt que Coup Bas",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; Scalpereur dans une équipe Wimessir",
+  "steps": [],
+  "fr": "Sous Champ Psychique, Coup Bas ne touche pas les cibles au sol : Scalpereur prend Balayage à la place.",
+  "en": "Under Psychic Terrain, Sucker Punch fails on grounded targets, so Kingambit runs Low Kick instead.",
+  "tags": [
+   "Kingambit",
+   "moveset",
+   "Psychic Terrain"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "h17sXFumLzo",
+  "channel": "PokeGrinding",
+  "kind": "build",
+  "title": "Lead Typhlosion de Hisui Mouchoir Choix + Wimessir",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; variante de lead, partiel",
+  "steps": [
+   "Typhlosion de Hisui (Fouille) avec Mouchoir Choix, à côté de Wimessir ; Gardevoir et Chartor derrière",
+   "Lire les objets adverses révélés par Fouille (équipes fermées)",
+   "Wimessir pose la Distorsion",
+   "Choisir Éruption (ou Ball'Ombre selon la cible)"
+  ],
+  "fr": "Le type Spectre évite Bluff et le terrain de Wimessir bloque Coup Bas, ce qui sécurise un lead offensif qui révèle aussi les objets adverses.",
+  "en": "The Ghost typing avoids Fake Out and Indeedee's terrain blocks Sucker Punch, giving a safe offensive lead that also reveals enemy items.",
+  "tags": [
+   "lead",
+   "Hisuian Typhlosion",
+   "Indeedee",
+   "Frisk"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "jl4pQ-nm_uE",
+  "channel": "PokeGrinding",
+  "kind": "build",
+  "title": "Équipe Distorsion Kangourex / Farigiraf / Méga-Camérupt / Oratoria",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; équipe Distorsion, sets partiels",
+  "steps": [
+   "Deux leads possibles : Étouraptor Mouchoir Choix (Tout ou Rien) + Farigiraf, ou Kangourex (Querelleur) + Farigiraf contre les Spectres",
+   "Farigiraf : Armure Caudale, Distorsion, Psyko, Mur Lumière et Protection",
+   "Kangourex : Bluff puis Dernier Recours",
+   "Méga-Camérupt (Sans Limite) : Éruption, Telluriforce, Canicule",
+   "Oratoria tenant Orbe Vie : Mégaphone et Éclat Magique (Pouvoir Lunaire si Garde Large inquiète)",
+   "Scalpereur contre les types Fée et Spectre"
+  ],
+  "fr": "Farigiraf bloque les attaques prioritaires, pose Distorsion et écrans, puis Camérupt et Oratoria frappent très fort sans dépendre de la météo.",
+  "en": "Farigiraf blocks priority, sets Trick Room and screens, then Camerupt and Primarina hit very hard without relying on weather.",
+  "tags": [
+   "trick room",
+   "équipe",
+   "Farigiraf",
+   "Kangaskhan",
+   "Mega Camerupt",
+   "Primarina"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "jl4pQ-nm_uE",
+  "channel": "PokeGrinding",
+  "kind": "counter",
+  "title": "Contre les leads à plusieurs types Spectre",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; adversaire avec 2 ou 3 Spectres contre le lead Tout ou Rien",
+  "steps": [
+   "Ne pas lead Étouraptor : Tout ou Rien n'affecte pas les Spectres",
+   "Lead Kangourex Querelleur + Farigiraf",
+   "Utiliser Bluff (Querelleur touche les Spectres) et poser la Distorsion",
+   "Faire entrer ensuite Méga-Camérupt ou Oratoria"
+  ],
+  "fr": "Kangourex Querelleur peut utiliser Bluff sur les Spectres et garantit la pose de Distorsion.",
+  "en": "Scrappy Kangaskhan can Fake Out Ghosts and secures Trick Room.",
+  "tags": [
+   "ghost",
+   "Kangaskhan",
+   "Scrappy",
+   "lead"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "jl4pQ-nm_uE",
+  "channel": "PokeGrinding",
+  "kind": "counter",
+  "title": "Contre le duo Étouraptor + Farfaduvet",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; adversaire Méga-Étouraptor / Farfaduvet",
+  "steps": [
+   "Bluff avec Kangourex et Distorsion avec Farigiraf",
+   "Ignorer Farfaduvet et concentrer les attaques sur Étouraptor",
+   "Frapper avec Psyko (super efficace) et Dernier Recours",
+   "Sous Distorsion, Étouraptor n'a plus l'avantage de vitesse"
+  ],
+  "fr": "Une fois la Distorsion posée, Farfaduvet ne peut presque rien faire et Étouraptor tombe sous les coups.",
+  "en": "Once Trick Room is up, Whimsicott can do very little and Staraptor goes down to focus fire.",
+  "tags": [
+   "Staraptor",
+   "Whimsicott",
+   "trick room"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "jl4pQ-nm_uE",
+  "channel": "PokeGrinding",
+  "kind": "tip",
+  "title": "Écrans de Farigiraf pour protéger les sweepers",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; Farigiraf + Méga-Camérupt",
+  "steps": [],
+  "fr": "Poser Mur Lumière ou Protection après la Distorsion permet à Camérupt d'encaisser des attaques super efficaces et de continuer à frapper.",
+  "en": "Setting Light Screen or Reflect after Trick Room lets Camerupt survive super effective hits and keep attacking.",
+  "tags": [
+   "screens",
+   "Farigiraf",
+   "Camerupt"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "jl4pQ-nm_uE",
+  "channel": "PokeGrinding",
+  "kind": "reflex",
+  "title": "Adversaire qui pose Distorsion en retour : garder Étouraptor derrière",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; Étouraptor Mouchoir Choix en lead",
+  "steps": [],
+  "fr": "Si l'adversaire protège sa cible et laisse la Distorsion se poser, retirer Étouraptor pour le garder comme Tout ou Rien rapide à la fin de la Distorsion.",
+  "en": "If the opponent protects and lets Trick Room go up, switch Staraptor out and keep it as a fast Final Gambit for when Trick Room ends.",
+  "tags": [
+   "Final Gambit",
+   "timing"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "jl4pQ-nm_uE",
+  "channel": "PokeGrinding",
+  "kind": "tip",
+  "title": "Ce que Tout ou Rien tue ou non",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; Étouraptor Mouchoir Choix, PV standards du créateur",
+  "steps": [],
+  "fr": "D'après le créateur, Tout ou Rien met KO Méga-Sepiatroce, Méga-Raichu et même Milobellus, mais pas Farigiraf ni, en une fois, Nymphali.",
+  "en": "Per the creator, Final Gambit KOs Mega Malamar, Mega Raichu and even Milotic, but not Farigiraf, and Sylveon survived it.",
+  "tags": [
+   "Final Gambit",
+   "seuils"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "jl4pQ-nm_uE",
+  "channel": "PokeGrinding",
+  "kind": "counter",
+  "title": "Contre une équipe pluie avec Garde Large (Bekipan, Pondralugon)",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; adversaire Bekipan / Pondralugon / Carchacrok",
+  "steps": [
+   "Remplacer la pluie par le soleil avec Zénith pour gêner Electro Shot et Vent Violent",
+   "Lancer des attaques mono-cible (Psyko, Telluriforce) au lieu des attaques de zone quand Garde Large est probable",
+   "Poser Protection et viser Carchacrok avec Telluriforce"
+  ],
+  "fr": "Changer la météo casse les attaques qui dépendent de la pluie, et les attaques ciblées contournent Garde Large.",
+  "en": "Overriding the weather breaks rain-dependent moves, and single-target attacks get around Wide Guard.",
+  "tags": [
+   "rain",
+   "Wide Guard",
+   "Sunny Day",
+   "Pelipper",
+   "Archaludon"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "LBYIO1Yl4ks",
+  "channel": "PokeGrinding",
+  "kind": "build",
+  "title": "Équipe Distorsion Gardevoir / Chartor avec mode Tortank",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; équipe Distorsion, sets partiels",
+  "steps": [
+   "Lead : Étouraptor Mouchoir Choix (Intimidation, Tout ou Rien) + Wimessir (Créa-Psy, Distorsion, Par Ici, Coup d'Main, Champlification, baie anti-Ténèbres)",
+   "Attaquants : Méga-Gardevoir (Vaste Pouvoir, Mégaphone, Psyko) et Chartor",
+   "Mode alternatif : Méga-Tortank avec Dracochoc à la place de Bluff",
+   "Gorythmic à 252 en Attaque avec Orbe Vie ; remplaçable par un autre utilisateur de Bluff",
+   "Donner à chaque sweeper une attaque mono-cible contre Garde Large"
+  ],
+  "fr": "Le duo Gardevoir / Chartor se couvre : Chartor gère les Acier, Gardevoir gère les Dragons comme Drattak.",
+  "en": "Gardevoir and Torkoal cover each other: Torkoal handles Steels, Gardevoir handles Dragons like Salamence.",
+  "tags": [
+   "trick room",
+   "équipe",
+   "Mega Gardevoir",
+   "Torkoal",
+   "Mega Blastoise",
+   "Rillaboom"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "LBYIO1Yl4ks",
+  "channel": "PokeGrinding",
+  "kind": "plan",
+  "title": "Laisser tomber Wimessir pour réunir Chartor et Gardevoir",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; après la pose de Distorsion",
+  "steps": [
+   "Retirer Étouraptor et faire entrer Chartor ou Gardevoir",
+   "Utiliser Par Ici pour protéger l'entrée",
+   "Laisser Wimessir tomber pour faire entrer le second attaquant sans coût",
+   "Enchaîner Éruption et Vaste Pouvoir / Mégaphone sous Champ Psychique"
+  ],
+  "fr": "Wimessir sert d'appât : une fois le terrain et la Distorsion posés, sa chute offre la place au second sweeper.",
+  "en": "Indeedee is expendable: once terrain and Trick Room are up, its faint opens the slot for the second sweeper.",
+  "tags": [
+   "Indeedee",
+   "sacrifice",
+   "trick room"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "LBYIO1Yl4ks",
+  "channel": "PokeGrinding",
+  "kind": "counter",
+  "title": "Contre Carmadura (Torche) qui menace Chartor",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; adversaire Wimessir + Carmadura Torche",
+  "steps": [
+   "Lead Étouraptor Mouchoir Choix + Wimessir",
+   "Tout ou Rien sur Carmadura dès le tour 1",
+   "Poser la Distorsion",
+   "Faire entrer Chartor et enchaîner Éruption avec Coup d'Main"
+  ],
+  "fr": "Supprimer Carmadura au premier tour enlève la seule réponse à Chartor.",
+  "en": "Removing Armarouge on turn one takes away the only answer to Torkoal.",
+  "tags": [
+   "Armarouge",
+   "Final Gambit",
+   "Torkoal"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "LBYIO1Yl4ks",
+  "channel": "PokeGrinding",
+  "kind": "reflex",
+  "title": "Menace à boosts (Minimisation / Stockage) : la tuer tout de suite",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; partie perdue contre un Qwilpik à boosts",
+  "steps": [],
+  "fr": "Face à un setup Minimisation et Stockage, concentrer les attaques dès le premier tour sur ce Pokémon avant que les boosts ne le rendent intouchable.",
+  "en": "Against a Minimize/Stockpile setup, focus that Pokémon from turn one before the boosts make it untouchable.",
+  "tags": [
+   "Overqwil",
+   "setup"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "LBYIO1Yl4ks",
+  "channel": "PokeGrinding",
+  "kind": "reflex",
+  "title": "Lead à deux Spectres : Demi-Tour et Distorsion",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; adversaire Gromago + Absol contre Étouraptor + Wimessir",
+  "steps": [],
+  "fr": "Si Tout ou Rien n'a pas de bonne cible à cause de Spectres, utiliser Demi-Tour (après l'Intimidation) pour faire entrer un attaquant pendant que Wimessir pose la Distorsion.",
+  "en": "If Ghosts block Final Gambit, U-turn after Intimidate to bring an attacker in while Indeedee sets Trick Room.",
+  "tags": [
+   "U-turn",
+   "ghost",
+   "lead"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "LBYIO1Yl4ks",
+  "channel": "PokeGrinding",
+  "kind": "counter",
+  "title": "Contre soleil Dracaufeu + Florizarre",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; adversaire Dracaufeu + Florizarre avec Poudre Dodo",
+  "steps": [
+   "Lead Étouraptor + Wimessir",
+   "Par Ici pour détourner Poudre Dodo d'Étouraptor",
+   "Tout ou Rien sur Dracaufeu (plus sûr que de tenter la Distorsion d'abord, selon le créateur après coup)",
+   "Ensuite Éruption et Vaste Pouvoir pour finir"
+  ],
+  "fr": "Protéger Étouraptor avec Par Ici permet d'éliminer Dracaufeu avant que Florizarre ne l'endorme.",
+  "en": "Redirecting with Follow Me lets Staraptor remove Charizard before Venusaur can put it to sleep.",
+  "tags": [
+   "Charizard",
+   "Venusaur",
+   "sleep",
+   "Follow Me"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "LBYIO1Yl4ks",
+  "channel": "PokeGrinding",
+  "kind": "tip",
+  "title": "Tout ou Rien dépend des PV restants",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; Étouraptor + Wimessir",
+  "steps": [],
+  "fr": "Les dégâts de Tout ou Rien égalent les PV actuels : le Champ Psychique bloque les attaques prioritaires sur les Pokémon au sol (dont le partenaire), mais Étouraptor, de type Vol, reste exposé à Bluff.",
+  "en": "Final Gambit deals your current HP. Psychic Terrain blocks priority on grounded partners, but a Flying Staraptor can still be hit by Fake Out.",
+  "tags": [
+   "Final Gambit",
+   "mécanique"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "LBYIO1Yl4ks",
+  "channel": "PokeGrinding",
+  "kind": "tip",
+  "title": "Torterra peut utiliser Garde Large",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; duo Éruption + Giclédo",
+  "steps": [],
+  "fr": "Torterra apprend Garde Large : contre lui, prévoir une attaque mono-cible comme Ball'Météo plutôt que deux attaques de zone.",
+  "en": "Torterra learns Wide Guard: keep a single-target move such as Weather Ball instead of double spread attacks.",
+  "tags": [
+   "Torterra",
+   "Wide Guard"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "NxI1l4KpVUk",
+  "channel": "PokeGrinding",
+  "kind": "build",
+  "title": "Équipe Distorsion Tortank / Farigiraf avec mode soleil",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; équipe Distorsion + mode rapide, sets partiels",
+  "steps": [
+   "Lead principal : Méga-Tortank (Méga Blaster : Aurasphère, Vibrobscur, Giclédo) + Farigiraf (Distorsion, Possessif, Abri, Psyko)",
+   "Arrière lent : Nymphali (Plume Enchantée), Scalpereur (Lunettes Noires), Chartor (Charbon)",
+   "Mode rapide : Chartor + Rafflesia (Chlorophylle) avec Poudre Dodo et Après Vous sur Éruption",
+   "Choisir 4 parmi ces 6 selon l'équipe adverse"
+  ],
+  "fr": "Une équipe qui peut jouer lentement sous Distorsion ou vite sous le soleil, avec Armure Caudale pour bloquer les attaques prioritaires.",
+  "en": "A team that can play slow under Trick Room or fast in sun, with Armor Tail blocking priority moves.",
+  "tags": [
+   "trick room",
+   "sun",
+   "Blastoise",
+   "Farigiraf",
+   "Sylveon",
+   "Kingambit",
+   "Torkoal",
+   "Vileplume"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "NxI1l4KpVUk",
+  "channel": "PokeGrinding",
+  "kind": "plan",
+  "title": "Distorsion puis Possessif pour empêcher les Abris",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; Farigiraf avec Abri et Possessif",
+  "steps": [
+   "Tour 1 : poser la Distorsion (Bluff d'un allié ou pression de Tortank)",
+   "Tour 2 : Possessif avec Farigiraf, qui connaît Abri",
+   "Les adversaires ne peuvent plus utiliser Abri tant que Farigiraf est sur le terrain",
+   "Focaliser les cibles clés pendant que les tours de Distorsion restent"
+  ],
+  "fr": "Possessif bloque les Abris adverses, donc l'adversaire ne peut plus faire traîner la Distorsion.",
+  "en": "Imprison shuts off enemy Protect so they cannot stall out Trick Room turns.",
+  "tags": [
+   "Imprison",
+   "Farigiraf",
+   "Protect"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "NxI1l4KpVUk",
+  "channel": "PokeGrinding",
+  "kind": "counter",
+  "title": "Contre double météo (Bekipan, Pondralugon, Dracaufeu, Florizarre)",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; équipe pluie + soleil",
+  "steps": [
+   "Lead Tortank + Farigiraf, Nymphali derrière",
+   "Bluff sur la menace probable et Distorsion",
+   "Utiliser Possessif, puis faire entrer Chartor pour reprendre le soleil",
+   "Attirer Pondralugon dans la charge d'Electro Shot puis changer la météo : il reste bloqué",
+   "Contrôler la météo (éliminer Bekipan) avant de spammer les grosses attaques"
+  ],
+  "fr": "Reprendre le soleil au bon moment casse Electro Shot, et Possessif empêche l'adversaire de se protéger.",
+  "en": "Stealing the weather at the right time breaks Electro Shot, and Imprison prevents protecting.",
+  "tags": [
+   "rain",
+   "sun",
+   "Archaludon",
+   "weather war"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "NxI1l4KpVUk",
+  "channel": "PokeGrinding",
+  "kind": "counter",
+  "title": "Contre une équipe pluie avec Scalpereur et Paragruel",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; adversaire Bekipan / Laggron / Scalpereur / Paragruel",
+  "steps": [
+   "Lead Tortank + Farigiraf, Chartor et Nymphali derrière",
+   "Bluff sur Scalpereur et poser la Distorsion",
+   "Éliminer Scalpereur avec Aurasphère (sa principale menace lente)",
+   "Faire entrer Chartor pour retirer la pluie : Vent Violent peut rater et Laggron devient faible",
+   "Ne pas utiliser Giclédo sous le soleil"
+  ],
+  "fr": "Sans pluie et sans Scalpereur, l'équipe pluie n'a plus de réponse sous Distorsion.",
+  "en": "With the rain and Kingambit gone, the rain team has no answer under Trick Room.",
+  "tags": [
+   "rain",
+   "Kingambit",
+   "Aura Sphere"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "NxI1l4KpVUk",
+  "channel": "PokeGrinding",
+  "kind": "reflex",
+  "title": "Aurasphère sur Scalpereur : attention à la baie anti-Combat",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; Méga-Tortank face à Scalpereur",
+  "steps": [],
+  "fr": "Scalpereur porte souvent une baie anti-Combat (Chople) et survit alors à Aurasphère : le plus sûr est Bluff sur lui et Distorsion.",
+  "en": "Kingambit often holds a Chople Berry and survives Aura Sphere, so the safe line is Fake Out on it plus Trick Room.",
+  "tags": [
+   "Kingambit",
+   "Chople Berry"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "NxI1l4KpVUk",
+  "channel": "PokeGrinding",
+  "kind": "counter",
+  "title": "Contre une équipe attaquants spéciaux : Angoliath à écrans et Choc Émotionnel",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; Angoliath adverse face à Tortank / Farigiraf / Nymphali",
+  "steps": [
+   "Angoliath pose Mur Lumière puis spamme Choc Émotionnel pour baisser l'Attaque Spéciale",
+   "Retirer ou faire reculer le Pokémon baissé pour effacer les malus",
+   "Une attaque physique (Scalpereur) entrant sur Choc Émotionnel punit ce jeu, selon le créateur"
+  ],
+  "fr": "Angoliath affaiblit fortement une équipe toute spéciale ; prévoir un attaquant physique comme réponse.",
+  "en": "Grimmsnarl badly weakens an all-special team, so keep a physical attacker as the answer.",
+  "tags": [
+   "Grimmsnarl",
+   "screens",
+   "Spirit Break"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "NxI1l4KpVUk",
+  "channel": "PokeGrinding",
+  "kind": "reflex",
+  "title": "Ne pas faire entrer Chartor quand on lance Giclédo",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; Méga-Tortank + Chartor",
+  "steps": [],
+  "fr": "Le soleil posé par Chartor affaiblit Giclédo le même tour : faire entrer Chartor avec une autre attaque ou plus tard.",
+  "en": "Torkoal's sun weakens Water Spout on the same turn, so pair the switch with another move.",
+  "tags": [
+   "weather",
+   "Water Spout"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "OrX0-PJJOwU",
+  "channel": "PokeGrinding",
+  "kind": "build",
+  "title": "Size spam Distorsion avec mode Méga-Sepiatroce",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; équipe à 5 types Psy, sets partiels",
+  "steps": [
+   "Wimessir (Créa-Psy) avec Par Ici, Coup d'Main, Distorsion et Champ Psychique en attaque",
+   "Méga-Gardevoir : Vaste Pouvoir, Mégaphone / Éclat Magique, Distorsion",
+   "Carmadura tenant Ceinture Force (Garde Large possible à la place de Plénitude)",
+   "Sorcilence tenant Orbe Vie",
+   "Méga-Sepiatroce (Contestation) : Surpuissance, Tranche-Nuit, Distorsion",
+   "Chartor"
+  ],
+  "fr": "Quatre poseurs de Distorsion rendent le lead imprévisible ; le mode Gardevoir écrase en zone, le mode Sepiatroce punit les types Ténèbres et Acier.",
+  "en": "Four Trick Room setters make leads unpredictable; the Gardevoir mode spreads damage, the Malamar mode punishes Dark and Steel answers.",
+  "tags": [
+   "size spam",
+   "trick room",
+   "Indeedee",
+   "Mega Malamar",
+   "Armarouge",
+   "Hatterene"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "OrX0-PJJOwU",
+  "channel": "PokeGrinding",
+  "kind": "tip",
+  "title": "Champ Psychique en plus de Créa-Psy contre Gorythmic",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; size spam face à Gorythmic",
+  "steps": [],
+  "fr": "Mettre l'attaque Champ Psychique sur Wimessir permet de reprendre le terrain à Gorythmic sans devoir sortir puis rentrer, et bloque Gliss'Herbe.",
+  "en": "Giving Indeedee the Psychic Terrain move retakes the field from Rillaboom without switching out and back, and stops Grassy Glide.",
+  "tags": [
+   "Indeedee",
+   "Rillaboom",
+   "terrain"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "OrX0-PJJOwU",
+  "channel": "PokeGrinding",
+  "kind": "plan",
+  "title": "Mode Méga-Sepiatroce : Par Ici + Surpuissance",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; adversaire avec Scalpereur, Félinferno ou Sarmuraï",
+  "steps": [
+   "Lead Wimessir + Sepiatroce",
+   "Tour 1 le plus sûr : Par Ici et Distorsion",
+   "Avec Contestation, Surpuissance monte Attaque et Défense : l'enchaîner sous Par Ici ou Coup d'Main",
+   "Laisser Wimessir tomber pour faire entrer Chartor",
+   "Intimidation adverse : elle augmente l'Attaque de Sepiatroce"
+  ],
+  "fr": "Sepiatroce transforme Surpuissance et Intimidation en bonus et devient très difficile à retirer.",
+  "en": "Contrary turns Superpower drops and Intimidate into boosts, making Malamar very hard to remove.",
+  "tags": [
+   "Mega Malamar",
+   "Contrary",
+   "Superpower"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "OrX0-PJJOwU",
+  "channel": "PokeGrinding",
+  "kind": "counter",
+  "title": "Contre Scalpereur face au size spam",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; Wimessir sur le terrain",
+  "steps": [
+   "Garder le Champ Psychique actif : Coup Bas ne touche pas",
+   "Frapper avec Chartor (Ball'Météo / Éruption) ou Surpuissance de Sepiatroce",
+   "Utiliser Par Ici pour protéger l'attaquant pendant qu'il frappe"
+  ],
+  "fr": "Sous Champ Psychique, Scalpereur perd Coup Bas et se fait punir par le Feu et le Combat.",
+  "en": "Under Psychic Terrain, Kingambit loses Sucker Punch and gets punished by Fire and Fighting.",
+  "tags": [
+   "Kingambit",
+   "Sucker Punch"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "OrX0-PJJOwU",
+  "channel": "PokeGrinding",
+  "kind": "counter",
+  "title": "Contre Méga-Sarmuraï (Golisopod)",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; size spam face à Sarmuraï, avec ou sans pluie",
+  "steps": [
+   "Poser la Distorsion avec Par Ici pour offrir Wimessir à Sarmuraï",
+   "Faire entrer Chartor ou Carmadura gratuitement",
+   "Frapper avec Canon Armure (KO même sous la pluie selon le créateur), Éruption ou Ball'Météo",
+   "Gagner la guerre météo contre Bekipan"
+  ],
+  "fr": "Sarmuraï ne frappe qu'une cible et craint beaucoup le Feu : sous Distorsion, les attaquants Feu le mettent en lose-lose.",
+  "en": "Golisopod hits one target and is very weak to Fire; under Trick Room the Fire attackers trap it.",
+  "tags": [
+   "Golisopod",
+   "Armarouge",
+   "Torkoal"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "OrX0-PJJOwU",
+  "channel": "PokeGrinding",
+  "kind": "tip",
+  "title": "Garde Large sur Carmadura contre les attaques de zone",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; miroir size spam ou double Dracaufeu",
+  "steps": [],
+  "fr": "Remplacer Plénitude par Garde Large sur Carmadura ouvre un lead solide contre les équipes spéciales à attaques de zone.",
+  "en": "Swapping Calm Mind for Wide Guard on Armarouge gives a strong lead into special spread attackers.",
+  "tags": [
+   "Armarouge",
+   "Wide Guard"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "OrX0-PJJOwU",
+  "channel": "PokeGrinding",
+  "kind": "reflex",
+  "title": "Lead adverse qui ne peut pas bloquer la Distorsion : choisir quand prendre le boost",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; Wimessir + Sepiatroce",
+  "steps": [],
+  "fr": "Si aucun des deux adversaires ne peut mettre un partenaire KO, attaquer directement avec Surpuissance ; sinon Par Ici + Distorsion.",
+  "en": "If neither foe can KO a partner, attack with Superpower right away; otherwise Follow Me plus Trick Room.",
+  "tags": [
+   "lead",
+   "Malamar"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "hWVFySyhwRo",
+  "channel": "RashidVGC",
+  "kind": "build",
+  "title": "Minotaupe aux attaques KO en un coup avec Méga-Brutalibré",
+  "context": "Pokémon Champions, duo classé (Master Ball), équipe gadget ; vidéo en français ; sets partiels",
+  "steps": [
+   "Farfaduvet (Farceur) sans objet : Vent Arrière, puis on le laisse tomber pour une entrée gratuite",
+   "Minotaupe : Empal'Korne, Abîme, Abri",
+   "Méga-Brutalibré (Annule Garde) : Ten-danse, Ruse, Abri, Coup-Croix",
+   "Ten-danse sur Minotaupe pour lui donner Annule Garde : ses attaques KO ne ratent plus",
+   "Abîme sur tout ce qui est au sol, Empal'Korne sur les types Vol",
+   "Ruse pour casser les Abris"
+  ],
+  "fr": "Ten-danse donne Annule Garde à Minotaupe, qui lance alors Abîme ou Empal'Korne sans jamais rater, idéalement sous Vent Arrière.",
+  "en": "Entrainment passes No Guard to Excadrill, so Fissure and Horn Drill never miss, ideally under Tailwind.",
+  "tags": [
+   "Excadrill",
+   "Mega Hawlucha",
+   "OHKO",
+   "Entrainment",
+   "No Guard"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "hWVFySyhwRo",
+  "channel": "RashidVGC",
+  "kind": "counter",
+  "title": "Contre la combo Ten-danse + attaques KO",
+  "context": "Pokémon Champions, duo classé (Master Ball), équipe gadget ; vidéo en français ; face à Minotaupe Annule Garde",
+  "steps": [
+   "Amener un Pokémon Spectre (immunisé à Empal'Korne) qui a aussi Lévitation (immunisé à Abîme)",
+   "Utiliser Poudre Fureur pour rediriger",
+   "La Distorsion gêne cette équipe, qui compte sur le Vent Arrière"
+  ],
+  "fr": "Un Spectre avec Lévitation ignore les deux attaques KO et bloque toute la stratégie.",
+  "en": "A Ghost with Levitate is immune to both one-hit KO moves and shuts the strategy down.",
+  "tags": [
+   "counter",
+   "OHKO",
+   "ghost",
+   "Levitate"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "JxLuF6cPgBA",
+  "channel": "RashidVGC",
+  "kind": "plan",
+  "title": "Pomdrapi Agitation sous Gravité et Champ Herbu",
+  "context": "Pokémon Champions, duo classé (Master Ball), équipe gadget ; vidéo sous-titres traduits, noms peu fiables ; régulation C, partiel",
+  "steps": [
+   "Pomdrapi avec Agitation (Attaque x1,5, précision -20 %)",
+   "Poser Gravité pour compenser la précision et booster Force G de 50 %",
+   "Champ Herbu (Gorythmic) : attaques Plante +30 %",
+   "Gorythmic : Gliss'Herbe prioritaire pour achever",
+   "Force G baisse la Défense de la cible"
+  ],
+  "fr": "Gravité et Champ Herbu cumulent leurs bonus sur Force G et annulent la perte de précision d'Agitation. Le créateur juge l'équipe difficile à jouer.",
+  "en": "Gravity and Grassy Terrain stack on Grav Apple and offset Hustle's accuracy loss. The creator calls the team hard to pilot.",
+  "tags": [
+   "Flapple",
+   "Gravity",
+   "Rillaboom",
+   "gimmick"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "JxLuF6cPgBA",
+  "channel": "RashidVGC",
+  "kind": "reflex",
+  "title": "Possible Ceinture Force adverse : la casser d'abord",
+  "context": "Pokémon Champions, duo classé (Master Ball), équipe gadget ; vidéo sous-titres traduits ; face à un Ptéra non méga",
+  "steps": [],
+  "fr": "Si une Méga possible reste non méga-évoluée, supposer une Ceinture Force et la casser avec une petite attaque (Demi-Tour) avant de viser le KO.",
+  "en": "If a potential Mega is not Mega Evolving, assume a Focus Sash and chip it with U-turn before going for the KO.",
+  "tags": [
+   "Focus Sash",
+   "Aerodactyl"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "MwA06CFIqMw",
+  "channel": "RashidVGC",
+  "kind": "build",
+  "title": "Famignol Roche Royale + Gravité (apeurement)",
+  "context": "Pokémon Champions, duo classé (Master Ball), équipe gadget ; vidéo en français ; sets partiels, nom Famignol déduit de Prolifération et Garde-Ami",
+  "steps": [
+   "Famignol : Prolifération (jusqu'à 10 coups), Roche Royale (10 % d'apeurer par coup), Garde-Ami",
+   "Allié avec Gravité, Pouvoir Lunaire et Abri pour fiabiliser Prolifération",
+   "Redirection et Bluff pour protéger Famignol (Félinferno)",
+   "Théffroyable : Poudre Fureur et soins",
+   "Éboulement en appoint pour apeurer"
+  ],
+  "fr": "Les nombreux coups de Prolifération multiplient les chances d'apeurer ; le créateur estime environ 65 % avec la Roche Royale.",
+  "en": "Population Bomb's many hits multiply flinch chances; the creator estimates about 65% with King's Rock.",
+  "tags": [
+   "Maushold",
+   "King's Rock",
+   "flinch",
+   "Gravity",
+   "gimmick"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "MwA06CFIqMw",
+  "channel": "RashidVGC",
+  "kind": "counter",
+  "title": "Contre Famignol à apeurement",
+  "context": "Pokémon Champions, duo classé (Master Ball), équipe gadget ; vidéo en français ; face à Prolifération",
+  "steps": [
+   "Utiliser un Spectre : Prolifération (Normal) ne l'affecte pas",
+   "Opposer Peau Dure (Carchacrok) : chaque coup blesse Famignol",
+   "Frapper Famignol, très fragile, avec une attaque de zone comme Séisme"
+  ],
+  "fr": "Les Spectres et les talents qui blessent au contact neutralisent la stratégie.",
+  "en": "Ghost types and contact-punishing abilities like Rough Skin neutralize the strategy.",
+  "tags": [
+   "Maushold",
+   "ghost",
+   "Rough Skin",
+   "counter"
+  ],
+  "level": "mid"
+ }
+]
