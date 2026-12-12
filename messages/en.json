@@ -1936,11 +1936,12 @@
       "kind": {
         "observation": "Seen in a tournament",
         "avis": "Caster's take",
-        "pro": "Pro player"
+        "pro": "Pro player",
+        "creator": "Content creator's take"
       },
       "matchup": "{civs} vs {vs}",
       "watch": "Watch the moment",
-      "source": "Source: {titles}. Tournament played on the patch before 17.1: some balance has changed since.",
+      "source": "Sources: {titles}. Opinions from casts and videos, some from before patch 17.1: some balance changes have happened since.",
       "introFocused": "Picked first for what you have to work on in this game, then for your civilization. These are opinions from casts and pros, many from before patch 17.1."
     },
     "synthesis": {

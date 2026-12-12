@@ -17,6 +17,7 @@ import { label } from "@/games/aoe4/data/names";
 import { getMatchupStats } from "@/games/aoe4/tools/matchups";
 import { MAPS, mapSheet } from "@/games/aoe4/maps/maps";
 import { mapSheetHref } from "@/games/aoe4/maps/map-in-game";
+import { proInsightsFor } from "@/games/aoe4/analysis/pro-insights";
 import { planAdvice } from "@/games/aoe4/tools/plan-advice";
 import { briefing, type BriefLine } from "@/games/aoe4/tools/briefing";
 import sampleData from "@/games/aoe4/tools/data/team-sample.json";
@@ -129,6 +130,8 @@ export type PlanView = {
   threats: string[];
   /** What 1DIFF recommends for the viewer from the played and won statistics, strongest first. */
   advice: string[];
+  /** Tips from pros, casters and creators for this match-up, with the link to the video (shown as reminders in the overlay). */
+  pros: { text: string; who: string; link: string; kind: string }[];
   /** On the map: who takes control, sacred sites, relics, trade. */
   actions: string[];
   /** The map, when it has a sheet: its traits. */
@@ -199,6 +202,10 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
   });
   const mine = ours[me] ?? ours[0];
   const advice = mine ? await planAdvice(mine, theirs, lang).catch(() => []) : [];
+  const clip = (x: string) => (x.length > 230 ? `${x.slice(0, 227).trimEnd()}…` : x);
+  const pros = mine
+    ? proInsightsFor({ civ: mine, opponents: theirs, map: map ?? "" }, lang, 4).map((i) => ({ text: clip((lang === "en" ? i.en : i.fr) ?? i.fr), who: i.who, link: i.link, kind: i.kind }))
+    : [];
   return {
     mode,
     href: planHref(mode, ours, theirs, sheet?.slug, rank),
@@ -213,6 +220,7 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
     })),
     threats: b.threats.map(brief),
     advice,
+    pros,
     actions: b.actions.map(brief),
     map: sheet
       ? {

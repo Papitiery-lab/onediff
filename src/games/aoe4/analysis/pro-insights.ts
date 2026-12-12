@@ -1,5 +1,6 @@
 
 import DATA from "@/games/aoe4/data/pro-insights.json";
+import VIDEO_DATA from "@/games/aoe4/data/video-insights.json";
 import { CIV_GUIDE } from "@/games/aoe4/data/civ-guide";
 
 /**
@@ -13,22 +14,24 @@ export type ProInsight = {
   video: string;
   link: string;
   who: string;
-  kind: "observation" | "avis" | "pro";
+  kind: "observation" | "avis" | "pro" | "creator";
   topics: string[];
   civs: string[];
   vs: string[];
   map: string | null;
   fr: string;
   en?: string;
+  /** Content creators' tips (video-insights.json): channel name in `who`, no moment in the video. */
+  level?: string | null;
 };
-export type ProVideo = { id: string; url: string; title: string; streamed: string; patch?: string };
+export type ProVideo = { id: string; url: string; title: string; streamed: string; patch?: string; channel?: string };
 
-const INSIGHTS = (DATA as unknown as { insights: ProInsight[] }).insights;
-const VIDEOS = (DATA as unknown as { videos: ProVideo[] }).videos;
+const INSIGHTS = [...(DATA as unknown as { insights: ProInsight[] }).insights, ...(VIDEO_DATA as unknown as { insights: ProInsight[] }).insights];
+const VIDEOS = [...(DATA as unknown as { videos: ProVideo[] }).videos, ...(VIDEO_DATA as unknown as { videos: ProVideo[] }).videos];
 
 /** Topics that speak about the tournament more than about a game to review. */
 const LESS_USEFUL = new Set(["draft", "balance", "meta", "mindset", "patch", "tierlist"]);
-const KIND_ORDER = { pro: 0, observation: 1, avis: 2 } as const;
+const KIND_ORDER = { pro: 0, observation: 1, creator: 2, avis: 3 } as const;
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 const parent = (civ: string) => CIV_GUIDE[civ]?.variantOf ?? null;
@@ -87,6 +90,8 @@ export function proInsightsFor(
     } else if (onMap > 0 && !i.civs.length) score = onMap + 1;
     if (score < 3) continue;
     if (i.topics.some((t) => LESS_USEFUL.has(t))) score -= 1.5;
+    // Creators' tips are about doing something (counter, build, reflex): they come before tournament talk of the same fit.
+    if (i.kind === "creator") score += 1;
     if (i.topics.some((t) => focus.has(t))) score += FOCUS_BONUS;
     scored.push({ ...i, score, reverse, source: VIDEOS.find((v) => v.id === i.video) });
   }

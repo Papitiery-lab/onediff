@@ -32,3 +32,17 @@ describe("pro insights for a game", () => {
     for (const t of proInsightsFor({ civ: "chinese", opponents: ["japanese"], map: "Dry Arabia" }, "en")) expect(t.en).toBeTruthy();
   });
 });
+
+describe("creator video tips", () => {
+  it("brings tips about the opponent's civilization, with a link to the video", async () => {
+    const { proInsightsFor } = await import("./pro-insights");
+    const tips = proInsightsFor({ civ: "english", opponents: ["rus"], map: "" }, "fr", 6);
+    expect(tips.some((x) => x.kind === "creator" && x.link.startsWith("https://www.youtube.com/watch?v="))).toBe(true);
+  });
+
+  it("offers a general tip when the analysis found a weak point it speaks to", async () => {
+    const { proInsightsFor } = await import("./pro-insights");
+    const tips = proInsightsFor({ civ: "english", opponents: ["rus"], map: "", focus: ["bank"] }, "fr", 6);
+    expect(tips.length).toBeGreaterThan(0);
+  });
+});

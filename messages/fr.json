@@ -1936,11 +1936,12 @@
       "kind": {
         "observation": "Vu en tournoi",
         "avis": "Avis de commentateur",
-        "pro": "Joueur pro"
+        "pro": "Joueur pro",
+        "creator": "Avis d'un créateur"
       },
       "matchup": "{civs} contre {vs}",
       "watch": "Voir le passage en vidéo",
-      "source": "Source : {titles}. Tournoi joué sur le patch d'avant le 17.1 : certains équilibrages ont changé depuis.",
+      "source": "Sources : {titles}. Avis de casts et de vidéos, parfois d'avant le patch 17.1 : certains équilibrages ont changé depuis.",
       "introFocused": "Choisis en priorité pour ce que tu dois travailler dans cette partie, puis pour ta civilisation. Ce sont des avis de casts et de pros, d'avant le patch 17.1 pour beaucoup."
     },
     "synthesis": {
