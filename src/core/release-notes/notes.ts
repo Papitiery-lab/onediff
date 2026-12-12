@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("TFT", "TFT"),
+        items: [
+          b("Nouvelle page Regarder : les streams Teamfight Tactics en direct sur Twitch, en français et en anglais.", "New Watch page: Teamfight Tactics streams live on Twitch, in French and English."),
+        ],
+      },
+      {
         title: b("Accès et compte", "Access and account"),
         items: [
           b("1DIFF est ouvert à tous : plus besoin d'invitation. Seuls League of Legends et TFT demandent de se connecter (compte gratuit).", "1DIFF is open to everyone: no invitation needed. Only League of Legends and TFT ask you to sign in (free account)."),
