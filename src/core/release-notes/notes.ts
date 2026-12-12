@@ -46,6 +46,15 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("League of Legends · Mon profil, Regarder et compétition", "League of Legends · My profile, Watch and competition"),
+        items: [
+          b("Le menu Mon profil ouvre enfin tes pages : Mes parties, Partie en cours, Statistiques et Progression, avec ton premier compte Riot.", "The My profile menu now opens your pages: My games, Live game, Statistics and Progress, with your first Riot account."),
+          b("Le menu LoL ne garde que l'utile : plus de match-ups, cartes, compositions ni arbre technologique, et une ligne Builds par champion.", "The LoL menu keeps what matters: no more match-ups, maps, compositions or tech tree, and a Builds line per champion."),
+          b("Regarder : des pros qui streament, avec leur dernière partie analysée et le replay Twitch au bon moment quand il existe.", "Watch: streaming pros, with their latest game analysed and the Twitch replay at the right moment when there is one."),
+          b("Compétition : la liste des joueurs pro les plus actifs et un accès direct à la tier list pro.", "Competition: the list of the most active pro players and a direct link to the pro tier list."),
+        ],
+      },
+      {
         title: b("Accès et compte", "Access and account"),
         items: [
           b("1DIFF est ouvert à tous : plus besoin d'invitation. Seuls League of Legends et TFT demandent de se connecter (compte gratuit).", "1DIFF is open to everyone: no invitation needed. Only League of Legends and TFT ask you to sign in (free account)."),

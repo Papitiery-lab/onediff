@@ -4815,6 +4815,10 @@
     "together": "Sur tes {n} dernières parties, tous tes {accounts} comptes ensemble"
   },
   "LolWatch": {
+    "proTitle": "Pros et streamers",
+    "proIntro": "Des pros qui streament : leur dernière partie classée analysée, avec le replay Twitch au bon moment quand il existe.",
+    "replay": "Replay Twitch",
+    "channel": "Chaîne Twitch",
     "title": "Regarder",
     "intro": "Les meilleurs joueurs du serveur et leur dernière partie classée : ouvre l'analyse pour voir ce qu'ils font mieux et t'en inspirer.",
     "server": "Serveur",
@@ -5022,5 +5026,17 @@
     "views": "{n} vues",
     "onYoutube": "Ouvrir sur YouTube",
     "related": "À voir aussi"
+  },
+  "LolProPlayers": {
+    "title": "Joueurs pro LoL",
+    "intro": "Les pros les plus actifs sur les {days} derniers jours : équipe, rôle, parties jouées et taux de victoire.",
+    "source": "Données : Leaguepedia (CC BY-SA 3.0), hors événements amicaux.",
+    "unavailable": "Leaguepedia ne répond pas pour l'instant. Réessaie dans quelques minutes.",
+    "loading": "Chargement des joueurs…",
+    "player": "Joueur",
+    "team": "Équipe",
+    "role": "Rôle",
+    "games": "Parties",
+    "winRate": "Victoires"
   }
 }
