@@ -1,0 +1,460 @@
+[
+  {
+    "video": "AQGVGdW7-m8", "channel": "Mao_Mao", "kind": "counter",
+    "title": "Ottomans : briser un Tughlaq qui s'enferme derrière ses forteresses",
+    "context": "Ottomans contre dynastie Tughlaq, partie 1v1 haut niveau, Tughlaq très défensif (forteresses, éléphants)",
+    "steps": [
+      "En âge féodal, envoyer quelques lanciers gêner les villageois qui minent la pierre de la forteresse",
+      "Si l'adversaire pose sa forteresse, ne pas forcer : poser soi-même un deuxième centre-ville",
+      "Fermer toute sa base avec des murs, l'adversaire n'ayant que des unités lentes à repasser",
+      "Multiplier les écoles militaires et masser hommes d'armes, janissaires et lanciers",
+      "Ajouter des donjons pour tenir la carte en attendant l'âge impérial",
+      "En impérial, sortir la grande bombarde pour raser les forteresses, protégée par la masse de janissaires",
+      "Faire réparer la grande bombarde par les janissaires pendant le combat"
+    ],
+    "fr": "Contre un Tughlaq qui joue tout en défense, l'Ottoman peut lui aussi se développer en sécurité, masser hommes d'armes et janissaires, puis casser les forteresses avec la grande bombarde à l'âge impérial.",
+    "en": "Against a fully defensive Tughlaq, the Ottoman player can boom safely too, mass men-at-arms and Janissaries, then crack the fortresses with the Great Bombard in Imperial.",
+    "tags": ["ottomans", "tughlaq", "great bombard", "janissary", "turtle"], "level": "high"
+  },
+  {
+    "video": "AQGVGdW7-m8", "channel": "Mao_Mao", "kind": "reflex",
+    "title": "Ottomans : forteresse adverse posée tôt, réponds par un 2e centre-ville",
+    "context": "Ottomans contre une civ qui pose une forteresse défensive en féodal (ici Tughlaq)",
+    "steps": [],
+    "fr": "Quand l'adversaire pose une forteresse et que tu ne peux plus pousser, ne gaspille pas d'unités : prends un deuxième centre-ville près d'un tas de cerfs et d'un or pour égaliser l'économie.",
+    "en": "When the opponent lands an early fortress and you can no longer push, do not throw units at it: add a second Town Center near deer and gold to match his economy.",
+    "tags": ["ottomans", "2tc", "fortress"], "level": "mid"
+  },
+  {
+    "video": "AQGVGdW7-m8", "channel": "Mao_Mao", "kind": "tip",
+    "title": "Tughlaq : déplacer l'éléphant de travail avec les ressources",
+    "context": "Dynastie Tughlaq, économie",
+    "steps": [],
+    "fr": "L'éléphant de travail sert de point de dépôt mobile : on le déplace avec les villageois quand on pousse les cerfs ou qu'on change de ressource, ce qui évite de reconstruire des camps.",
+    "en": "The worker elephant is a mobile drop-off: move it along with your villagers when pushing deer or switching resources instead of building new camps.",
+    "tags": ["tughlaq", "worker elephant", "economy"], "level": "mid"
+  },
+  {
+    "video": "AQGVGdW7-m8", "channel": "Mao_Mao", "kind": "tip",
+    "title": "Ottomans : les janissaires réparent la grande bombarde",
+    "context": "Ottomans, âge impérial, siège",
+    "steps": [],
+    "fr": "Garde des janissaires autour de ta grande bombarde : ils peuvent la réparer en plein combat, ce qui la rend très difficile à abattre pour les unités qui plongent dessus.",
+    "en": "Keep Janissaries around your Great Bombard: they can repair it mid-fight, making it very hard for diving units to kill.",
+    "tags": ["ottomans", "janissary", "great bombard", "repair"], "level": "mid"
+  },
+  {
+    "video": "EJ0KjL3eSCw", "channel": "Mao_Mao", "kind": "build",
+    "title": "Chevaliers templiers : pèlerin avant le 2e centre-ville",
+    "context": "Chevaliers templiers, ouverture 2 centres-villes, contre une civ défensive ; build partiel",
+    "steps": [
+      "Mettre davantage de villageois au bois et moins à la pierre que dans le build 2 centres-villes classique",
+      "Réunir assez de bois pour sortir le premier pèlerin en priorité",
+      "Poser ensuite le deuxième centre-ville, un peu plus tard que d'habitude"
+    ],
+    "fr": "Variante templière qui retarde légèrement le deuxième centre-ville pour sortir le premier pèlerin plus tôt, efficace contre un adversaire qui joue défensif.",
+    "en": "Templar variant that slightly delays the second Town Center to get the first pilgrim out earlier, good against a defensive opponent.",
+    "tags": ["knights templar", "pilgrim", "2tc", "build order"], "level": "mid"
+  },
+  {
+    "video": "EJ0KjL3eSCw", "channel": "Mao_Mao", "kind": "counter",
+    "title": "Lancastre : punir les Templiers en 2 centres-villes",
+    "context": "Maison de Lancastre contre Chevaliers templiers, les deux en 2 centres-villes",
+    "steps": [
+      "Utiliser les demi-lanciers gratuits du château de Lancastre pour prendre la carte et forcer l'adversaire à produire",
+      "Repérer et attaquer le deuxième centre-ville templier s'il est posé loin en avant",
+      "Poser une tour blanche en avant pendant que les demi-lanciers tiennent la zone",
+      "Passer vite à l'âge des châteaux pour ramasser le maximum de reliques",
+      "Tenir les sites sacrés pour empêcher les pèlerins templiers d'y gagner de l'or",
+      "Jouer hommes d'armes et arbalétriers, puis ajouter des hobelars pour abattre les trébuchets"
+    ],
+    "fr": "Contre des Templiers en 2 centres-villes, le Lancastre met la pression tôt avec ses demi-lanciers, prend les reliques et coupe les pèlerins en tenant les sites sacrés.",
+    "en": "Against 2TC Templars, Lancaster pressures early with its demilancers, grabs the relics and cuts off the pilgrims by holding the sacred sites.",
+    "tags": ["lancaster", "knights templar", "demilancer", "relics", "sacred sites"], "level": "high"
+  },
+  {
+    "video": "EJ0KjL3eSCw", "channel": "Mao_Mao", "kind": "tip",
+    "title": "Templiers : un 2e centre-ville trop avancé oblige à se battre trop tôt",
+    "context": "Chevaliers templiers, placement du 2e centre-ville",
+    "steps": [],
+    "fr": "Poser le deuxième centre-ville loin, sur sanglier, cerfs et or, est très rentable mais l'expose : les renforts arrivent tard et tu dois défendre avec trop peu d'unités au lieu d'attendre une armée plus grosse.",
+    "en": "Placing the second Town Center far forward on boar, deer and gold pays off but exposes it: reinforcements arrive late and you must defend with too few units instead of waiting for a bigger army.",
+    "tags": ["knights templar", "2tc", "placement"], "level": "mid"
+  },
+  {
+    "video": "EJ0KjL3eSCw", "channel": "Mao_Mao", "kind": "tip",
+    "title": "Miroir 2 centres-villes : la course aux reliques fait la différence",
+    "context": "Toutes civs, 2 centres-villes contre 2 centres-villes (exemple Lancastre contre Templiers)",
+    "steps": [],
+    "fr": "Quand les deux joueurs font 2 centres-villes, le premier au château qui prend les reliques gagne un gros avantage d'or sur la durée. Range le monastère au fond de la base pour qu'on ne te les vole pas.",
+    "en": "When both players go 2TC, whoever reaches Castle first and takes the relics gains a big long-term gold edge. Keep the monastery deep in your base so they cannot be stolen.",
+    "tags": ["2tc", "relics", "castle age"], "level": "mid"
+  },
+  {
+    "video": "EJ0KjL3eSCw", "channel": "Mao_Mao", "kind": "reflex",
+    "title": "Lancastre : trébuchets sur ta tour, envoie les hobelars",
+    "context": "Maison de Lancastre contre Chevaliers templiers, âge des châteaux",
+    "steps": [],
+    "fr": "Quand des trébuchets commencent à frapper ta tour blanche, envoie des cavaliers rapides comme les hobelars pour les abattre pendant que ton infanterie tient la ligne.",
+    "en": "When trebuchets start hitting your White Tower, send fast cavalry such as hobelars to snipe them while your infantry holds the line.",
+    "tags": ["lancaster", "hobelar", "trebuchet", "snipe"], "level": "mid"
+  },
+  {
+    "video": "xjXnHW_07eM", "channel": "Mao_Mao", "kind": "plan",
+    "title": "Japonais : moines bouddhistes et Temple de l'Égalité",
+    "context": "Japonais contre dynastie macédonienne, âge des ténèbres puis châteaux",
+    "steps": [
+      "Ouvrir sur une caserne à l'âge des ténèbres et harceler avec lanciers et samouraïs",
+      "Passer au château avec le Temple de l'Égalité",
+      "Construire plusieurs monastères et ramasser toutes les reliques avec les moines rapides",
+      "Rechercher l'amélioration qui fait produire de l'or aux moines bouddhistes",
+      "Produire uniquement des unités à or : samouraïs, onna-musha, moines",
+      "Lancer la sutra des moines pour réduire de moitié les dégâts ennemis et soigner l'armée en combat",
+      "Ajouter Odachi pour les samouraïs, puis des béliers une fois la population pleine"
+    ],
+    "fr": "Le Japonais passe château avec le Temple de l'Égalité, masse moines bouddhistes, samouraïs et onna-musha, et vit de l'or des reliques et des moines sans miner d'or.",
+    "en": "Japanese goes Castle with the Temple of Equality, masses Buddhist monks, samurai and onna-musha, and lives off relic and monk gold without mining.",
+    "tags": ["japanese", "buddhist monk", "temple of equality", "relics", "onna-musha"], "level": "high"
+  },
+  {
+    "video": "xjXnHW_07eM", "channel": "Mao_Mao", "kind": "counter",
+    "title": "Contrer le Japonais moines bouddhistes",
+    "context": "Toute civ contre Japonais Temple de l'Égalité ; pistes de l'auteur, pas toutes testées",
+    "steps": [
+      "Ne pas le laisser atteindre le château : faire un all-in en féodal (méthode qui a réussi à l'auteur)",
+      "S'il est déjà au château, viser les moines en priorité, par exemple avec des espringales",
+      "Ne pas compter sur des unités à gros dégâts de base, ce sont elles que la sutra affaiblit le plus"
+    ],
+    "fr": "Contre les moines bouddhistes, le plus sûr est de frapper fort en féodal avant le château ; ensuite il faut tuer les moines, car la réduction de dégâts rend les grosses unités inutiles.",
+    "en": "Against Buddhist monks, the safest answer is a Feudal all-in before Castle; afterwards you must kill the monks, as the damage reduction neuters high-damage units.",
+    "tags": ["japanese", "buddhist monk", "counter", "feudal all-in"], "level": "high"
+  },
+  {
+    "video": "xjXnHW_07eM", "channel": "Mao_Mao", "kind": "tip",
+    "title": "Japonais : agression à l'âge des ténèbres bon marché",
+    "context": "Japonais, âge des ténèbres",
+    "steps": [],
+    "fr": "La caserne japonaise ne coûte que 75 de bois : une agression à l'âge des ténèbres retarde l'adversaire bien plus qu'elle ne te retarde.",
+    "en": "The Japanese barracks costs only 75 wood: Dark Age aggression delays your opponent far more than it delays you.",
+    "tags": ["japanese", "dark age", "rush"], "level": "low"
+  },
+  {
+    "video": "xjXnHW_07eM", "channel": "Mao_Mao", "kind": "tip",
+    "title": "Toutes civs : supprimer le camp minier contre les Mongols",
+    "context": "Toutes civs contre Mongols, âge des ténèbres",
+    "steps": [],
+    "fr": "Contre les Mongols, supprimer un camp minier sur le point d'être détruit leur retire le bonus de butin (nourriture et bois) qu'ils gagnent en le rasant.",
+    "en": "Against Mongols, deleting a mining camp about to be destroyed denies them the food and wood bounty they get for razing it.",
+    "tags": ["mongols", "bounty", "mining camp"], "level": "mid"
+  },
+  {
+    "video": "xjXnHW_07eM", "channel": "Mao_Mao", "kind": "tip",
+    "title": "Archers contre lanciers : attendre la masse",
+    "context": "Toutes civs, féodal",
+    "steps": [],
+    "fr": "Ne sors pas avec trois archers : regroupe-les jusqu'à environ dix, puis tue les lanciers un par un ; avant ça, le samouraï ou les hommes d'armes adverses les rattrapent.",
+    "en": "Do not move out with three archers: group them up to about ten, then pick spearmen one by one; before that, enemy samurai or men-at-arms catch them.",
+    "tags": ["archer", "spearman", "feudal"], "level": "low"
+  },
+  {
+    "video": "xjXnHW_07eM", "channel": "Mao_Mao", "kind": "counter",
+    "title": "Dynastie macédonienne : garde varangienne contre samouraïs",
+    "context": "Dynastie macédonienne contre Japonais infanterie",
+    "steps": [
+      "Rester en féodal où la civ est forte et forcer l'adversaire à y combattre",
+      "Contre une masse de samouraïs, produire des gardes varangiens",
+      "Prendre les améliorations d'attaque et d'armure de mêlée ; éviter les tireurs, contre lesquels ils sont fragiles"
+    ],
+    "fr": "La garde varangienne, une fois améliorée, est la meilleure réponse macédonienne à une armée de samouraïs, mais elle craint les tirs.",
+    "en": "Upgraded Varangian Guards are the Macedonian answer to a samurai army, but they are weak to ranged fire.",
+    "tags": ["macedonian", "varangian guard", "japanese", "samurai"], "level": "mid"
+  },
+  {
+    "video": "xjXnHW_07eM", "channel": "Mao_Mao", "kind": "tip",
+    "title": "Japonais : ne rien construire entre les fermes",
+    "context": "Japonais, économie à l'âge des châteaux",
+    "steps": [],
+    "fr": "Dispose les fermes japonaises autour du centre-ville sans aucun bâtiment qui les bloque, pour un rendement de nourriture maximal.",
+    "en": "Lay Japanese farms around the Town Center with no building in the way for maximum food income.",
+    "tags": ["japanese", "farms", "economy"], "level": "low"
+  },
+  {
+    "video": "YSoEeTNfnHY", "channel": "Mao_Mao", "kind": "build",
+    "title": "Ottomans : ouverture écoles militaires",
+    "context": "Ottomans contre Sultanat de Delhi ; build partiel",
+    "steps": [
+      "Premiers villageois : 1 à l'or, 1 à la pierre, 3 au bois",
+      "Construire la première école militaire, puis une deuxième",
+      "Placer une écurie avant la forge ; une palissade bon marché protège contre les cavaliers adverses",
+      "Construire deux champs de tir près de la forge et passer aux archers",
+      "Au château, prendre le bonus janissaires si on a déjà plusieurs écoles militaires (4 ici)"
+    ],
+    "fr": "Ouverture ottomane classique qui envoie un villageois à l'or et un à la pierre pour enchaîner les écoles militaires, puis archers et janissaires au château.",
+    "en": "Classic Ottoman opening sending one villager to gold and one to stone to chain Military Schools, then archers and Janissaries in Castle.",
+    "tags": ["ottomans", "military school", "build order", "janissary"], "level": "mid"
+  },
+  {
+    "video": "YSoEeTNfnHY", "channel": "Mao_Mao", "kind": "counter",
+    "title": "Delhi contre Ottomans",
+    "context": "Sultanat de Delhi contre Ottomans, du féodal à l'âge des châteaux",
+    "steps": [
+      "Ouvrir sur une écurie et des ghazi raiders pour prendre la carte et les sites sacrés",
+      "Capturer les sites sacrés encore et encore toute la partie pour l'or gratuit",
+      "Construire la forge tôt : ses technologies sont gratuites pour Delhi",
+      "Éviter la cavalerie lourde et les éléphants face aux Ottomans",
+      "Au château, hommes d'armes avec marche forcée et mangonneaux contre la masse d'arbalétriers et de janissaires",
+      "Soigner l'armée avec les érudits et finir avec des ghazi raiders contre les tireurs"
+    ],
+    "fr": "Delhi bat l'Ottoman en tenant les sites sacrés en permanence, en jouant hommes d'armes et mangonneaux contre ses tireurs et en évitant cavalerie lourde et éléphants.",
+    "en": "Delhi beats the Ottomans by holding sacred sites all game, using men-at-arms and mangonels against their ranged units and avoiding heavy cavalry and elephants.",
+    "tags": ["delhi", "ottomans", "sacred sites", "mangonel", "men-at-arms"], "level": "high"
+  },
+  {
+    "video": "YSoEeTNfnHY", "channel": "Mao_Mao", "kind": "reflex",
+    "title": "Ottomans : pas de ligne de front face aux mangonneaux, recule",
+    "context": "Ottomans masse d'arbalétriers contre Delhi, âge des châteaux",
+    "steps": [],
+    "fr": "Quand l'adversaire sort des mangonneaux et que ta masse de tireurs n'a plus de ligne de front, recule ou envoie des sipahis tuer le siège par l'arrière avant de reprendre le combat.",
+    "en": "When the opponent brings mangonels and your ranged mass has no frontline, pull back or send Sipahi around the back to kill the siege before re-engaging.",
+    "tags": ["ottomans", "sipahi", "mangonel", "crossbow"], "level": "mid"
+  },
+  {
+    "video": "YSoEeTNfnHY", "channel": "Mao_Mao", "kind": "tip",
+    "title": "Ottomans : ne pas s'éterniser à l'âge des châteaux",
+    "context": "Ottomans, transition vers l'âge impérial",
+    "steps": [],
+    "fr": "L'âge impérial est un des meilleurs de l'Ottoman (vraie grande bombarde, unités d'élite, production plus rapide) : rester trop longtemps au château laisse un adversaire en avance prendre le dessus.",
+    "en": "Imperial is one of the Ottomans' best ages (real Great Bombard, elite units, faster production): staying too long in Castle lets an opponent with a lead take over.",
+    "tags": ["ottomans", "imperial age", "timing"], "level": "mid"
+  },
+  {
+    "video": "ooUcS0xvlUs", "channel": "Mucca", "kind": "build",
+    "title": "Saint-Empire romain : château rapide hommes d'armes avec le palais du burgrave",
+    "context": "Saint-Empire romain germanique, 1v1, niveau intermédiaire",
+    "steps": [
+      "Placer le prélat de départ près de l'or et des moutons pour inspirer les deux",
+      "Un villageois construit une maison puis le camp minier ; 3 à 4 villageois à l'or, le reste aux moutons",
+      "Ramener les moutons sous l'influence du prélat",
+      "Vers 280 d'or, mettre quelques villageois au bois pour les maisons et fermes",
+      "Passer en féodal avec le palais de Meinwerk (forge moins chère) avec 4 villageois",
+      "Rechercher Blast Furnace, Fitted Leatherwork et Iron Mail ; pas d'amélioration de tir",
+      "Construire un moulin près des baies et prendre sa technologie",
+      "Passer au château avec le palais du burgrave en y mettant 8 villageois",
+      "Rechercher d'abord Armes à deux mains (+2 dégâts contre tout), puis Masses lourdes",
+      "Produire des hommes d'armes sans arrêt, ajouter des fermes, des maisons et un monastère pour les reliques",
+      "Attaquer en continu avec un ralliement vers la base adverse"
+    ],
+    "fr": "Ouverture SER simple : économie or et nourriture sous le prélat, Meinwerk en féodal, palais du burgrave au château et vague continue d'hommes d'armes.",
+    "en": "Simple HRE opening: gold and food under the prelate, Meinwerk Palace in Feudal, Burgrave Palace in Castle and a nonstop wave of men-at-arms.",
+    "tags": ["hre", "holy roman empire", "men-at-arms", "burgrave palace", "fast castle", "build order"], "level": "low"
+  },
+  {
+    "video": "ooUcS0xvlUs", "channel": "Mucca", "kind": "tip",
+    "title": "Saint-Empire romain : Armes à deux mains avant Masses lourdes",
+    "context": "Saint-Empire romain germanique, âge des châteaux",
+    "steps": [],
+    "fr": "Pour les hommes d'armes, Armes à deux mains passe avant Masses lourdes : elle augmente les dégâts contre toutes les cibles, alors que Masses lourdes ne sert que contre les unités lourdes.",
+    "en": "For men-at-arms, Two-Handed Weapons comes before Heavy Maces: it adds damage against every target, while Heavy Maces only helps against heavy units.",
+    "tags": ["hre", "men-at-arms", "upgrades"], "level": "low"
+  },
+  {
+    "video": "ooUcS0xvlUs", "channel": "Mucca", "kind": "tip",
+    "title": "Saint-Empire romain : réparation d'urgence sous le centre-ville",
+    "context": "Saint-Empire romain germanique, défense",
+    "steps": [],
+    "fr": "Les bâtiments construits dans la zone d'influence du centre-ville peuvent lancer une réparation d'urgence : active-la quand ta base est assiégée.",
+    "en": "Buildings placed within the Town Center's influence can trigger Emergency Repairs: use it when your base is under siege.",
+    "tags": ["hre", "emergency repairs", "defense"], "level": "low"
+  },
+  {
+    "video": "ooUcS0xvlUs", "channel": "Mucca", "kind": "tip",
+    "title": "Saint-Empire romain : reliques dans les tours et donjons",
+    "context": "Saint-Empire romain germanique, âge des châteaux et après",
+    "steps": [],
+    "fr": "Le SER peut placer des reliques dans les avant-postes, tours et donjons pour leur donner armure, dégâts, portée et vision : dépêche-toi de les ramasser avant l'adversaire.",
+    "en": "HRE can place relics in outposts, towers and keeps to boost their armor, damage, range and sight: hurry to collect them before the opponent.",
+    "tags": ["hre", "relics", "defense"], "level": "low"
+  },
+  {
+    "video": "ooUcS0xvlUs", "channel": "Mucca", "kind": "plan",
+    "title": "Saint-Empire romain : choisir son landmark de château selon le plan",
+    "context": "Saint-Empire romain germanique, passage à l'âge des châteaux",
+    "steps": [
+      "Pour attaquer dès l'arrivée au château : palais du burgrave, caserne qui produit l'infanterie bien plus vite",
+      "Pour jouer l'économie : cathédrale de Regnitz, qui double l'or des reliques qu'on y place",
+      "Dans ce cas, envoyer des prélats chercher les reliques dès que possible"
+    ],
+    "fr": "Le landmark de château décide de la partie SER : burgrave pour une vague d'infanterie immédiate, Regnitz pour un plan reliques et or.",
+    "en": "The Castle landmark decides the HRE game: Burgrave for an immediate infantry wave, Regnitz for a relic and gold plan.",
+    "tags": ["hre", "landmark", "burgrave palace", "regnitz cathedral"], "level": "mid"
+  },
+  {
+    "video": "sP9XpQT-hMQ", "channel": "Palissade_de_Ruon", "kind": "tip",
+    "title": "Lancastre : cacher les villageois dans le château pendant un fast castle",
+    "context": "Maison de Lancastre, patch (version non précisée)",
+    "steps": [],
+    "fr": "Depuis ce patch, le château de Lancastre peut abriter des villageois : construis-le sur ton or pour protéger tes mineurs pendant un passage rapide à l'âge des châteaux.",
+    "en": "Since this patch, the Lancaster Castle can garrison villagers: build it on your gold to protect miners during a fast Castle.",
+    "tags": ["lancaster", "patch", "fast castle", "garrison"], "level": "mid"
+  },
+  {
+    "video": "sP9XpQT-hMQ", "channel": "Palissade_de_Ruon", "kind": "tip",
+    "title": "Ayyoubides : un tower rush n'empêche plus de passer les âges",
+    "context": "Ayyoubides, patch (version non précisée)",
+    "steps": [],
+    "fr": "Avec ce patch, les Ayyoubides n'ont plus besoin de miner d'or pour passer à l'âge suivant : bloquer leur or par un tower rush ne les retarde plus, et ils peuvent viser un âge impérial très rapide.",
+    "en": "With this patch, Ayyubids no longer need mined gold to age up: denying their gold with a tower rush no longer delays them, and they can aim for a very fast Imperial.",
+    "tags": ["ayyubids", "patch", "tower rush", "fast imperial"], "level": "mid"
+  },
+  {
+    "video": "sP9XpQT-hMQ", "channel": "Palissade_de_Ruon", "kind": "tip",
+    "title": "Rus : jouer sans pro scouts grâce au fort de bois",
+    "context": "Rus, patch (version non précisée)",
+    "steps": [],
+    "fr": "Les Rus se jouent très bien sans pro scouts : place le fort de bois sur les sangliers, mets environ huit villageois aux baies et lance l'agression féodale avec les chevaliers.",
+    "en": "Rus works fine without Pro Scouts: put the Wooden Fortress on the boars, about eight villagers on berries, and go for Feudal knight aggression.",
+    "tags": ["rus", "wooden fortress", "pro scouts", "knight"], "level": "mid"
+  },
+  {
+    "video": "sP9XpQT-hMQ", "channel": "Palissade_de_Ruon", "kind": "tip",
+    "title": "Chevaliers templiers : acheter la pierre pour enchaîner les forteresses",
+    "context": "Chevaliers templiers, parties en équipe 4v4",
+    "steps": [],
+    "fr": "En partie longue, les Templiers gagnent tellement d'or qu'ils peuvent acheter la pierre au marché plutôt que de la miner, et continuer à poser des forteresses partout.",
+    "en": "In long games Templars earn so much gold they can buy stone at the market instead of mining it and keep dropping fortresses everywhere.",
+    "tags": ["knights templar", "market", "fortress", "team game"], "level": "low"
+  },
+  {
+    "video": "RYyEbPHaf1g", "channel": "TEAMTRIANGLE", "kind": "build",
+    "title": "Dynastie Jin : build cavalerie féodale pour débutants",
+    "context": "Dynastie Jin, 1v1, build pour nouveaux joueurs",
+    "steps": [
+      "Les trois villageois montés de départ partent : deux à l'or, l'un mine directement pendant que l'autre construit le camp minier",
+      "Ne produire que des villageois montés jusqu'au maximum de population ; rallier à la nourriture jusqu'à 4",
+      "Le villageois suivant construit une maison et un camp de bûcheron ; 3 villageois au bois au total",
+      "Rallier ensuite à la nourriture jusqu'à 7, puis de nouveau au bois ; garder 2 villageois à l'or",
+      "Pendant le passage féodal, deux villageois de la nourriture construisent le landmark de production de cavalerie",
+      "Sortir d'abord un cavalier léger (moins cher et plus rapide que la Pagode de fer) et le lancer sur l'or ou les ressources exposées adverses",
+      "Le suivre d'un archer monté pour gérer les lanciers, puis construire une deuxième écurie",
+      "Produire sans arrêt cavaliers, archers montés et Pagodes de fer ; ajouter 1 ou 2 villageois à l'or si on fait des Pagodes"
+    ],
+    "fr": "Build Jin simple : uniquement des villageois montés, deux bâtiments de cavalerie en féodal et une production continue pour encercler la base adverse et lui refuser ses ressources.",
+    "en": "Simple Jin build: only mounted villagers, two cavalry buildings in Feudal and nonstop production to circle the enemy base and deny resources.",
+    "tags": ["jin dynasty", "build order", "feudal", "cavalry", "iron pagoda"], "level": "low"
+  },
+  {
+    "video": "RYyEbPHaf1g", "channel": "TEAMTRIANGLE", "kind": "plan",
+    "title": "Dynastie Jin : après le contrôle de la carte en féodal",
+    "context": "Dynastie Jin, féodal puis château",
+    "steps": [
+      "Encercler la base adverse sans chercher de grand combat, chasser les villageois isolés",
+      "Envoyer les villageois montés sur les cerfs de la carte une fois la carte tenue (tour facultative)",
+      "Option 1 : amener un villageois monté poser l'atelier de machines en avant et produire des béliers pour un all-in (peu recommandé)",
+      "Option 2 : remettre des villageois à la nourriture et à l'or, passer au château et sécuriser le deuxième or",
+      "Au château, améliorer les unités à moindre coût et repartir à l'attaque"
+    ],
+    "fr": "Après la phase de harcèlement féodal, le Jin choisit entre un all-in aux béliers depuis un atelier avancé et une transition château plus sûre.",
+    "en": "After Feudal harassment, Jin picks between a ram all-in from a forward machine workshop and a safer Castle transition.",
+    "tags": ["jin dynasty", "ram", "castle age", "map control"], "level": "mid"
+  },
+  {
+    "video": "RYyEbPHaf1g", "channel": "TEAMTRIANGLE", "kind": "tip",
+    "title": "Dynastie Jin : micro obligatoire des archers montés",
+    "context": "Dynastie Jin, féodal",
+    "steps": [],
+    "fr": "Les archers montés Jin sont très fragiles : même un lancier de l'âge des ténèbres les fait fondre. Garde-les en mouvement et ne plonge pas sous un centre-ville avec eux.",
+    "en": "Jin horse archers are very fragile: even a Dark Age spearman shreds them. Keep them moving and never dive a Town Center with them.",
+    "tags": ["jin dynasty", "horse archer", "micro"], "level": "mid"
+  },
+  {
+    "video": "RYyEbPHaf1g", "channel": "TEAMTRIANGLE", "kind": "tip",
+    "title": "Dynastie Jin : Pagode de fer pour raider",
+    "context": "Dynastie Jin, féodal",
+    "steps": [],
+    "fr": "La Pagode de fer encaisse mieux qu'un chevalier normal mais tape un peu moins fort ; elle coûte 125 d'or, elle est surtout bonne pour entrer dans les lignes de villageois.",
+    "en": "The Iron Pagoda is tankier than a regular knight but hits a bit less; it costs 125 gold and shines at raiding villager lines.",
+    "tags": ["jin dynasty", "iron pagoda", "raid"], "level": "low"
+  },
+  {
+    "video": "_Amh1gGrQC4", "channel": "Lords_OF_The_Games", "kind": "build",
+    "title": "Horde d'or : 2 centres-villes et château rapide avec raids",
+    "context": "Horde d'or, 1v1 ; noms de quelques bâtiments incertains dans le sous-titre",
+    "steps": [
+      "Tous les villageois aux moutons ; un villageois construit l'ovoo et la tente dorée, puis va à l'or",
+      "Avec 8 à la nourriture, envoyer les 2 suivants à l'or (3 à l'or), puis rallier à la nourriture jusqu'au passage féodal",
+      "Les villageois coûtent 100 de nourriture : en retirer deux de la nourriture et en laisser un seul en production pour lancer l'âge",
+      "À 200 d'or, renvoyer les 3 villageois de l'or au bois",
+      "Garder 7 villageois à la nourriture pour sortir les premières unités de raid (Torguud) dès le féodal",
+      "Monter à 16 villageois au bois et poser le deuxième ovoo au passage féodal",
+      "À 750 de bois, 10 villageois vont construire le 2e centre-ville sur les cerfs (vers 6 min), 6 restent au bois, ralliement à l'or",
+      "Raider pendant ce temps et poser des avant-postes fortifiés près des ressources",
+      "Passer au château vers 10 min avec environ 13 villageois à l'or, puis ralliement au bois pour les enclos à bétail et la production"
+    ],
+    "fr": "Build Horde d'or qui combine raids dès le féodal, deuxième centre-ville vers 6 min et passage château vers 10 min ; l'auteur le juge le meilleur plan actuel de la civ.",
+    "en": "Golden Horde build mixing Feudal raids, a second Town Center around 6 min and Castle around 10 min; the author calls it the civ's best current plan.",
+    "tags": ["golden horde", "2tc", "fast castle", "build order", "torguud"], "level": "mid"
+  },
+  {
+    "video": "_Amh1gGrQC4", "channel": "Lords_OF_The_Games", "kind": "plan",
+    "title": "Horde d'or : boom et attaque à l'âge des châteaux",
+    "context": "Horde d'or contre Chinois (dynastie Song), âge des châteaux",
+    "steps": [
+      "Au château, construire des casernes et sortir des hommes d'armes pour casser l'armée adverse de lanciers et cavaliers",
+      "Rallier les deux centres-villes au bois et poser un enclos à bétail dès qu'on en a les moyens",
+      "Donner le bonus de renfort aux écuries ou aux champs de tir plutôt qu'aux casernes",
+      "Ajouter des arbalétriers en masse avec les hommes d'armes contre une armée de tireurs",
+      "Ramasser les reliques et atteindre 200 de population très vite, puis passer à l'âge impérial avec les ressources accumulées"
+    ],
+    "fr": "La Horde d'or attaque avec hommes d'armes pendant qu'elle boome via les enclos à bétail, puis remplit sa population avant l'âge impérial.",
+    "en": "Golden Horde attacks with men-at-arms while booming through stockyards, then maxes population before Imperial.",
+    "tags": ["golden horde", "men-at-arms", "stockyard", "boom"], "level": "mid"
+  },
+  {
+    "video": "_Amh1gGrQC4", "channel": "Lords_OF_The_Games", "kind": "counter",
+    "title": "Horde d'or contre un rush japonais à l'âge des ténèbres",
+    "context": "Horde d'or contre Japonais en âge des ténèbres, cartes ouvertes",
+    "steps": [
+      "Ne pas dépenser en avant-postes ni avant-postes fortifiés pour défendre",
+      "Mettre le bois sur une caserne et sortir 2 lanciers pour chasser les unités adverses",
+      "Faire réparer et passer en féodal vers 5 min",
+      "Raider ensuite avec la cavalerie légère pendant que l'adversaire passe au château",
+      "Murer les flancs pour limiter les angles d'attaque des samouraïs montés et garder des lanciers groupés"
+    ],
+    "fr": "Contre un rush japonais, une simple caserne avec deux lanciers vaut mieux que des avant-postes fortifiés ; il faut ensuite murer et garder les lanciers ensemble contre les samouraïs montés.",
+    "en": "Against a Japanese Dark Age rush, a single barracks with two spearmen beats fortified outposts; then wall off and keep spearmen grouped against mounted samurai.",
+    "tags": ["golden horde", "japanese", "dark age rush", "spearman"], "level": "mid"
+  },
+  {
+    "video": "_Amh1gGrQC4", "channel": "Lords_OF_The_Games", "kind": "tip",
+    "title": "Horde d'or : éviter les cartes fermées contre les rushs précoces",
+    "context": "Horde d'or, choix de carte (ex. Cliffside)",
+    "steps": [],
+    "fr": "Sur une carte où les ressources sont proches de l'adversaire, la Horde d'or souffre face aux civs qui rushent tôt (Japonais, Mongols) car ses ovoos sont exposés : bannis ces cartes ou prends une autre civ.",
+    "en": "On maps where resources sit close to the opponent, Golden Horde suffers against early rush civs (Japanese, Mongols) because its ovoos are exposed: ban those maps or pick another civ.",
+    "tags": ["golden horde", "map", "ovoo"], "level": "low"
+  },
+  {
+    "video": "_Amh1gGrQC4", "channel": "Lords_OF_The_Games", "kind": "counter",
+    "title": "Horde d'or contre Chevaliers templiers en château rapide",
+    "context": "Horde d'or contre Chevaliers templiers, carte terrestre",
+    "steps": [
+      "Si l'éclaireur voit environ 6 villageois à l'or, l'adversaire prépare un château rapide",
+      "Raider tôt avec la cavalerie pour le forcer à construire caserne et écurie",
+      "Contre les arbalétriers génois, passer aux archers devant et aux lanciers",
+      "Ramasser les reliques et contrôler les sites sacrés avec des avant-postes fortifiés pour bloquer les pèlerins",
+      "Passer vite à l'âge impérial et rester à 200 de population pendant qu'il économise pour son propre âge"
+    ],
+    "fr": "La Horde d'or force le Templier à produire tôt par des raids, tient les sites sacrés pour couper ses pèlerins et le dépasse en population et en âge.",
+    "en": "Golden Horde forces the Templar to build army early with raids, holds sacred sites to cut off pilgrims and outpaces him in population and age.",
+    "tags": ["golden horde", "knights templar", "sacred sites", "genoese crossbowman"], "level": "mid"
+  },
+  {
+    "video": "_Amh1gGrQC4", "channel": "Lords_OF_The_Games", "kind": "reflex",
+    "title": "Horde d'or : l'adversaire fait des pro scouts, raide ses cerfs",
+    "context": "Horde d'or contre Chinois en pro scouts, féodal",
+    "steps": [],
+    "fr": "Quand tu vois un adversaire avec des pro scouts et rien sur les baies, envoie tes premières unités de raid tuer ses éclaireurs et ses cerfs : son investissement devient inutile.",
+    "en": "When you spot an opponent on Pro Scouts with nothing on berries, send your first raiders to kill his scouts and deer: his investment goes to waste.",
+    "tags": ["golden horde", "pro scouts", "raid"], "level": "mid"
+  }
+]

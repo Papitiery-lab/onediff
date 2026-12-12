@@ -1,0 +1,588 @@
+[
+  {
+    "video": "6E40bpV_VuM", "channel": "HunterHaydut", "kind": "build",
+    "title": "Sultanat de Delhi : ouverture classique 8 nourriture / 2 or",
+    "context": "Sultanat de Delhi, 1v1, âge 1 vers âge 2, montée avec la Coupole de la foi",
+    "steps": [
+      "Au départ, 5 villageois vont au bois pour récolter 50 de bois ; un villageois construit le moulin",
+      "Le villageois suivant construit une maison pour ne pas être bloqué en population",
+      "Construire la mosquée tôt, près du moulin, sans couper les arbres proches",
+      "Rechercher la brouette dès que possible, puis l'amélioration qui accélère la recherche avec l'érudit placé dans un bâtiment",
+      "Monter à 8 villageois sur les moutons, puis 2 à l'or (3 si le coût de la montée a augmenté ou si le plan est de passer vite à l'âge 3)",
+      "Envoyer ensuite tous les nouveaux villageois au bois jusqu'à la montée",
+      "Monter avec la Coupole de la foi (érudits moins chers), en construisant le monument avec environ 4 villageois",
+      "Garder l'éclaireur en mouvement pour repérer la carte"
+    ],
+    "fr": "Ouverture standard de Delhi : moulin, maison et mosquée rapidement, 8 sur la nourriture, 2 ou 3 à l'or, puis bois jusqu'à l'âge 2 avec la Coupole de la foi. Le nombre à l'or s'adapte à la carte, aux sites sacrés et à l'adversaire.",
+    "en": "Standard Delhi opening: mill, house and mosque early, 8 on food, 2 or 3 on gold, then wood until Feudal with the Dome of the Faith. Gold count adapts to map, sacred sites and opponent.",
+    "tags": ["delhi", "build order", "ouverture", "age 2", "erudit"], "level": "mid"
+  },
+  {
+    "video": "6E40bpV_VuM", "channel": "HunterHaydut", "kind": "build",
+    "title": "Sultanat de Delhi : suite à l'âge 2 avec Ghazi Raiders et érudits",
+    "context": "Sultanat de Delhi, âge 2, partiel",
+    "steps": [
+      "Dès l'âge 2, construire une écurie avec 2 ou 3 villageois",
+      "Placer un érudit dans l'écurie pour réduire fortement le temps de production",
+      "Produire des Ghazi Raiders et les envoyer harceler l'adversaire pour qu'il ne vienne pas chez vous",
+      "Rechercher en priorité l'amélioration qui permet de chasser plus efficacement, puis la vitesse de récolte",
+      "Faire rapatrier les cerfs éloignés pendant que le raid occupe l'adversaire",
+      "Rechercher la technologie de sainteté pour que les érudits prennent les sites sacrés dès l'âge 2 ; envoyer un érudit sur chaque site en même temps",
+      "Construire ensuite une forge, puis compléter avec champ de tir et caserne"
+    ],
+    "fr": "À l'âge 2, Delhi pose vite une écurie boostée par un érudit et harcèle avec des Ghazi Raiders, pendant qu'il récupère les cerfs et envoie ses érudits sur tous les sites sacrés grâce à la technologie de sainteté.",
+    "en": "In Feudal, Delhi builds a scholar-boosted stable fast and harasses with Ghazi Raiders while pulling deer and sending scholars to every sacred site thanks to the sanctity tech.",
+    "tags": ["delhi", "ghazi raider", "sites sacres", "age 2", "erudit"], "level": "mid"
+  },
+  {
+    "video": "6E40bpV_VuM", "channel": "HunterHaydut", "kind": "reflex",
+    "title": "Delhi : tour sur l'or contre une civilisation de cavalerie",
+    "context": "Sultanat de Delhi contre Français, Rus, Mongols ou autre civ à cavalerie",
+    "steps": [],
+    "fr": "Si l'adversaire est une civilisation de cavalerie (Français, Rus, Mongols), construire une tour sur l'or dès l'arrivée à l'âge 2. Contre une menace précoce sur l'or (Japonais, Mongols), on peut même mettre 4 ou 5 villageois à l'or pour se replier vite.",
+    "en": "Against a cavalry civ (French, Rus, Mongols), put a tower on your gold as soon as you hit Feudal. If gold is threatened early, you can put 4 or 5 villagers there to get the age-up gold fast.",
+    "tags": ["delhi", "tour", "or", "defense"], "level": "low"
+  },
+  {
+    "video": "6E40bpV_VuM", "channel": "HunterHaydut", "kind": "tip",
+    "title": "Delhi : ne jamais être pris sans armée",
+    "context": "Sultanat de Delhi, âge 2 et 3",
+    "steps": [],
+    "fr": "La grande faiblesse de Delhi est d'être attaqué sans armée chez soi : c'est souvent la défaite. Garder de la production continue et mettre les unités en file dès la construction des bâtiments.",
+    "en": "Delhi's main weakness is being caught at home without an army, which usually loses the game. Keep constant production and queue units as soon as buildings finish.",
+    "tags": ["delhi", "production", "defense"], "level": "low"
+  },
+  {
+    "video": "6E40bpV_VuM", "channel": "HunterHaydut", "kind": "tip",
+    "title": "Delhi : la cavalerie légère doit tourner, pas se battre",
+    "context": "Sultanat de Delhi, cavalerie légère et Ghazi Raiders",
+    "steps": [],
+    "fr": "Faire tourner en permanence la cavalerie légère autour de la base adverse et viser les villageois ; ne pas l'engager dans de vrais combats contre les piquiers. Pendant ce temps, défendre chez soi avec archers et piquiers.",
+    "en": "Keep light cavalry constantly circling the enemy base, hitting villagers; don't commit it to real fights against spearmen. Defend at home with archers and spearmen.",
+    "tags": ["delhi", "raid", "cavalerie legere"], "level": "mid"
+  },
+  {
+    "video": "6E40bpV_VuM", "channel": "HunterHaydut", "kind": "tip",
+    "title": "Delhi : beaucoup de bois et un marché",
+    "context": "Sultanat de Delhi, milieu de partie",
+    "steps": [],
+    "fr": "Garder 10 à 11 villageois au bois, car Delhi a besoin de bois pour bâtiments et palissades autour des sites sacrés. Avoir un marché pour vendre l'or en trop qui arrive des reliques. À l'âge 3, doubler la forge pour enchaîner les améliorations.",
+    "en": "Keep 10 to 11 villagers on wood, as Delhi needs wood for buildings and palisades around sacred sites. Have a market to sell surplus relic gold. In Castle, build a second blacksmith to chain upgrades.",
+    "tags": ["delhi", "economie", "marche", "forge"], "level": "mid"
+  },
+  {
+    "video": "6E40bpV_VuM", "channel": "HunterHaydut", "kind": "plan",
+    "title": "Delhi contre Ordre du Dragon : ne pas rester à l'âge 2",
+    "context": "Sultanat de Delhi contre Ordre du Dragon, carte à 3 sites sacrés",
+    "steps": [
+      "Ne pas surproduire de Ghazi Raiders : les villageois de l'Ordre du Dragon ont beaucoup de points de vie",
+      "Envoyer les érudits sur les 3 sites sacrés en même temps",
+      "Constituer une petite armée puis passer à l'âge 3 rapidement",
+      "Ramasser les reliques proches de chaque site sacré avant l'adversaire",
+      "Contre une armée de piquiers, ajouter des archers plutôt que de la cavalerie"
+    ],
+    "fr": "Défaite analysée : trop de Ghazi Raiders et un passage à l'âge 3 trop tardif ont laissé l'Ordre du Dragon prendre les reliques. Il faut une petite armée, monter vite à l'âge 3 et récupérer les reliques autour des sites sacrés.",
+    "en": "Lost game review: too many Ghazi Raiders and a late Castle age let Order of the Dragon take the relics. Build a small army, age up fast and grab the relics near the sacred sites.",
+    "tags": ["delhi", "ordre du dragon", "reliques", "age 3"], "level": "mid"
+  },
+  {
+    "video": "IZv3RE-eMUo", "channel": "Jeando_Gaming", "kind": "tip",
+    "title": "Jeanne d'Arc : placer le bonus de production sur l'écurie ou la caserne",
+    "context": "Jeanne d'Arc, âge 2",
+    "steps": [],
+    "fr": "Le pouvoir de Jeanne qui rend la production moins chère est plus rentable sur une caserne ou une écurie que sur le forum. Contre des archers, mettre Jeanne en version corps à corps : elle résiste mieux aux flèches.",
+    "en": "Jeanne's ability that makes production cheaper is more profitable on a barracks or stable than on the town center. Against archers, pick melee Jeanne: she has more arrow resistance.",
+    "tags": ["jeanne d'arc", "production", "heros"], "level": "mid"
+  },
+  {
+    "video": "IZv3RE-eMUo", "channel": "Jeando_Gaming", "kind": "tip",
+    "title": "Jeanne d'Arc : les archers encaissent pour les chevaliers",
+    "context": "Jeanne d'Arc contre Anglais, chevaliers + archers contre piquiers",
+    "steps": [],
+    "fr": "En combat, envoyer les archers au contact des piquiers pour qu'ils prennent les coups : les chevaliers ne subissent pas les dégâts des piquiers et tuent le reste. Perdre des archers n'est pas grave tant que les chevaliers survivent.",
+    "en": "In fights, push archers into melee with the spearmen so they soak the hits; knights avoid spearman damage and kill everything else. Losing archers is fine as long as knights survive.",
+    "tags": ["jeanne d'arc", "micro", "chevalier", "archer"], "level": "high"
+  },
+  {
+    "video": "IZv3RE-eMUo", "channel": "Jeando_Gaming", "kind": "plan",
+    "title": "Jeanne d'Arc contre Anglais : survivre jusqu'à la fin de partie",
+    "context": "Jeanne d'Arc contre Anglais, l'Anglais produit beaucoup à l'âge 2",
+    "steps": [
+      "Ne pas laisser les villageois s'exposer à un rush de piquiers en début de partie",
+      "Prendre la forge tôt pour la résistance aux flèches et les dégâts des flèches",
+      "Construire des avant-postes sur les zones de ressources exposées",
+      "Si les raids ne passent pas, jouer plus lentement : forums supplémentaires, murs, donjon",
+      "En fin de partie, passer au commerce pour l'or puis produire cavalerie lourde et piquiers sans compter"
+    ],
+    "fr": "L'Anglais produit très fort à l'âge 2 et défend bien avec la Tour blanche. Avec Jeanne, mieux vaut sécuriser l'économie et viser la fin de partie, où Jeanne de haut niveau et le commerce rendent l'armée très forte.",
+    "en": "English produces heavily in Feudal and defends well with the White Tower. With Jeanne, secure the economy and aim for the late game, where high-level Jeanne and trade make the army very strong.",
+    "tags": ["jeanne d'arc", "anglais", "fin de partie", "commerce"], "level": "mid"
+  },
+  {
+    "video": "k4C9Y-LO0JE", "channel": "Jeando_Tutos", "kind": "build",
+    "title": "Ordre du Dragon : rush piquier dès l'âge 1",
+    "context": "Ordre du Dragon, 1v1, carte terrestre ou aquatique",
+    "steps": [
+      "3 villageois sur la nourriture, 1 construit la caserne seul, 1 va au bois ; point de ralliement du forum au bois",
+      "Le villageois suivant va aussi au bois",
+      "Dès 2 villageois au bois, remettre le point de ralliement sur la nourriture",
+      "Faire déposer les ressources aux villageois de nourriture (force drop) pour ne pas laisser le forum inactif",
+      "Dès que le bois le permet, construire une maison avec 2 villageois pour ne pas être bloqué en population",
+      "Produire le piquier dès que la caserne est finie",
+      "Pour un seul piquier : passer les 2 villageois du bois à l'or, construire le camp de mineurs et ajouter 1 villageois de nourriture (3 à l'or)",
+      "Pour continuer les piquiers : laisser 2 au bois, en ajouter un 3e, et au moment de monter prendre 3 ou 4 villageois de nourriture pour l'or"
+    ],
+    "fr": "Build agressif de l'Ordre du Dragon : caserne immédiate et piquier très tôt pour brûler le camp de mineurs adverse et le retarder. Faire au plus deux piquiers, sauf si l'adversaire fait aussi des piquiers ou un port.",
+    "en": "Aggressive Order of the Dragon build: instant barracks and a very early torch spearman to burn the enemy mining camp and delay him. Make at most two unless the opponent also makes spearmen or a dock.",
+    "tags": ["ordre du dragon", "rush piquier", "build order", "age 1"], "level": "high"
+  },
+  {
+    "video": "k4C9Y-LO0JE", "channel": "Jeando_Tutos", "kind": "tip",
+    "title": "Rush piquier : trouver l'or adverse avec éclaireur et piquier",
+    "context": "Ordre du Dragon, rush piquier",
+    "steps": [],
+    "fr": "Envoyer l'éclaireur d'un côté de la base adverse et le piquier de l'autre : si l'éclaireur ne trouve pas l'or, il est forcément du côté du piquier. Ne pas faire changer de côté l'éclaireur en cours de route.",
+    "en": "Send the scout to one side of the enemy base and the spearman to the other: if the scout finds no gold, it must be on the spearman's side. Don't switch the scout's side midway.",
+    "tags": ["ordre du dragon", "scout", "rush piquier"], "level": "mid"
+  },
+  {
+    "video": "k4C9Y-LO0JE", "channel": "Jeando_Tutos", "kind": "tip",
+    "title": "Micro du piquier : ne jamais passer sous le forum",
+    "context": "Rush piquier, toute civilisation",
+    "steps": [],
+    "fr": "Mettre piquier, éclaireur et forum sur des groupes de contrôle et alterner. Rester sur le piquier : frapper, reculer, frapper, pour éviter les tirs du forum. Perdre le piquier rend le rush inutile.",
+    "en": "Bind spearman, scout and town center to control groups and switch constantly. Stay on the spearman: hit, step back, hit, to avoid town center arrows. Losing the spearman wastes the rush.",
+    "tags": ["micro", "rush piquier", "multitache"], "level": "mid"
+  },
+  {
+    "video": "k4C9Y-LO0JE", "channel": "Jeando_Tutos", "kind": "plan",
+    "title": "Ordre du Dragon : suite après le rush piquier",
+    "context": "Ordre du Dragon, âge 2 vers âge 3",
+    "steps": [
+      "Monter à l'âge 2 avec le palais de Meinwerk plutôt que la chapelle d'Aix-la-Chapelle",
+      "Si l'adversaire répond avec des archers et n'est pas une civ de cavalerie lourde, poser une écurie et continuer la pression avec de la cavalerie légère",
+      "Sinon, rentrer le piquier, sécuriser la base, faire quelques piquiers et des fermes si la nourriture manque",
+      "Construire un avant-poste et monter vite à l'âge 3 avec le Burgrave pour des unités moins chères",
+      "Variante contre cavalerie lourde : piquiers, un peu de cavalerie légère et avant-postes fortifiés (moins chers pour l'Ordre du Dragon)"
+    ],
+    "fr": "Après le rush, l'Ordre du Dragon prend le palais de Meinwerk, puis soit continue la pression à la cavalerie légère contre des archers, soit sécurise et monte vite à l'âge 3 avec le Burgrave.",
+    "en": "After the rush, Order of the Dragon goes Meinwerk Palace, then either keeps pressure with horsemen against archers or secures and goes quickly to Castle with the Burgrave Palace.",
+    "tags": ["ordre du dragon", "meinwerk", "burgrave", "age 3"], "level": "mid"
+  },
+  {
+    "video": "k4C9Y-LO0JE", "channel": "Jeando_Tutos", "kind": "tip",
+    "title": "Placer la chapelle d'Aix-la-Chapelle sur trois ressources",
+    "context": "Saint-Empire et Ordre du Dragon, âge 2",
+    "steps": [],
+    "fr": "Si l'on construit la chapelle, la placer là où elle couvre bois, or et nourriture en même temps, de préférence derrière la base pour faire les fermes autour plus tard. Elle se combine mal avec un rush piquier.",
+    "en": "If you build the chapel, place it where it covers wood, gold and food at once, ideally behind your base so farms can go around it later. It pairs poorly with a spearman rush.",
+    "tags": ["ordre du dragon", "monument", "economie"], "level": "mid"
+  },
+  {
+    "video": "vYYHopMP6tc", "channel": "Jeando_Tutos", "kind": "build",
+    "title": "Rus : build agressif à l'âge 2 avec la Porte dorée",
+    "context": "Rus, 1v1, contre civilisation économique comme les Maliens",
+    "steps": [
+      "6 villageois sur la nourriture, qui posent 2 cabanes de chasse ; point de ralliement sur la nourriture jusqu'à la montée",
+      "Placer les cabanes sous le forum contre une civ qui peut rusher au piquier (Japonais) ; contre Maliens ou Français, les placer dans les arbres pour plus d'or",
+      "Envoyer un éclaireur dans une cabane de chasse une fois finie",
+      "Monter à l'âge 2 avec la Porte dorée",
+      "Pendant la montée, laisser 4 villageois sur la nourriture et envoyer tout le reste au bois",
+      "À l'âge 2, viser 8 villageois sur la nourriture et 13 au bois",
+      "Échanger du bois contre de l'or à la Porte dorée pour la double hache et un chevalier ; jamais la nourriture",
+      "Repérer l'adversaire puis commencer par une écurie pour attaquer, ou une caserne pour défendre",
+      "Produire en continu sur écurie et caserne, puis ajouter un ou deux champs de tir"
+    ],
+    "fr": "Build Rus qui met la pression à l'âge 2 sans sacrifier l'économie : chasse et cabanes de chasse, Porte dorée pour transformer le bois en or, puis écurie et caserne en continu.",
+    "en": "Rus build that pressures in Feudal without hurting the economy: hunting and hunting cabins, Golden Gate to turn wood into gold, then constant stable and barracks production.",
+    "tags": ["rus", "build order", "porte doree", "age 2"], "level": "mid"
+  },
+  {
+    "video": "vYYHopMP6tc", "channel": "Jeando_Tutos", "kind": "counter",
+    "title": "Rus contre Maliens : étouffer le boom économique",
+    "context": "Rus contre Maliens (ou toute civ qui fait un boom)",
+    "steps": [
+      "Jouer le build agressif Porte dorée et attaquer avec cavalerie lourde, puis ajouter piquiers ou archers selon l'armée adverse",
+      "Si l'adversaire défend, aller chasser les cerfs avec 8 villageois",
+      "Si vous êtes sous pression, construire une forteresse en bois sur le bois et des murs (deux fois plus de PV chez les Rus)",
+      "Retenir qu'un adversaire qui produit de l'armée ne développe pas son économie",
+      "S'il a 2 forums et que la pression ne passe pas, monter à l'âge 3 avec la Haute maison de commerce et prendre les reliques"
+    ],
+    "fr": "Contre une civilisation qui veut faire un boom, les Rus attaquent tôt pour la forcer à produire de l'armée, pendant que la chasse et les cabanes leur gardent une bonne économie.",
+    "en": "Against a booming civ, Rus attacks early to force army production, while hunting and cabins keep Rus' own economy strong.",
+    "tags": ["rus", "maliens", "pression", "anti-boom"], "level": "mid"
+  },
+  {
+    "video": "vYYHopMP6tc", "channel": "Jeando_Tutos", "kind": "tip",
+    "title": "Rus : cabanes de chasse sans chevauchement",
+    "context": "Rus, âge 1",
+    "steps": [],
+    "fr": "Chaque arbre ne compte que pour une seule cabane de chasse : écarter les cabanes pour qu'elles couvrent des arbres différents. Plus il y a d'arbres et plus on chasse, plus elles rapportent d'or.",
+    "en": "Each tree counts for only one hunting cabin: spread cabins so they cover different trees. More trees and more hunting mean more gold.",
+    "tags": ["rus", "cabane de chasse", "economie"], "level": "low"
+  },
+  {
+    "video": "vYYHopMP6tc", "channel": "Jeando_Tutos", "kind": "tip",
+    "title": "Rus : forteresse en bois sur le bois",
+    "context": "Rus, âge 2",
+    "steps": [],
+    "fr": "Ne pas oublier la forteresse en bois sur le camp de bûcherons : les villageois qui déposent à côté rapportent 20 % de bois en plus, en plus d'un bonus défensif. Choisir plutôt la Haute maison de commerce à l'âge 3 après un jeu agressif pour ne pas manquer de nourriture.",
+    "en": "Don't forget a wooden fortress on your lumber camp: dropping wood there gives 20% more, plus defense. After an aggressive Feudal, prefer the High Trade House in Castle to avoid running out of food.",
+    "tags": ["rus", "forteresse en bois", "economie"], "level": "low"
+  },
+  {
+    "video": "wPY96Ap66Lk", "channel": "Jeando_Tutos", "kind": "build",
+    "title": "Ayyoubides : âge 3 rapide avec agression de Ghulams",
+    "context": "Ayyoubides, 1v1, contre civ qui fait plusieurs forums",
+    "steps": [
+      "6 villageois sur la nourriture : 2 construisent le moulin, 4 vont aux baies",
+      "Le premier villageois produit va à l'or, puis un 2e ; point de ralliement sur les moutons",
+      "Les villageois du moulin construisent la Maison de la sagesse",
+      "Monter à l'âge 2 avec l'aile Culture (derviches) pour soigner et ramasser les reliques",
+      "Pendant la montée, envoyer 5 villageois au bois, le reste sur la nourriture",
+      "Après 150 de bois : maison, puis 3 du bois vont à l'or et l'un d'eux pose un avant-poste sur l'or",
+      "À 14 villageois sur la nourriture, mettre le point de ralliement au bois",
+      "Au clic de l'âge 3, ajouter des villageois à l'or (deuxième tour si vous êtes sous pression)",
+      "Choisir l'aile Forge : construire la forge en premier, puis 3 casernes et produire des Ghulams",
+      "Avec le bois en trop : 5 villageois, avant-poste et moulin, à répéter"
+    ],
+    "fr": "Build Ayyoubide qui commence comme un âge 3 rapide puis prend l'aile Forge : les Ghulams sortent avec les améliorations offertes et sont soignés par les derviches. Il sert contre une civ qui boome, ou comme défense si l'adversaire attaque.",
+    "en": "Ayyubid build that starts like a fast Castle and then takes the Blacksmith wing: Ghulams come out with free upgrades and are healed by Dervishes. Use it against booming civs or to defend if attacked.",
+    "tags": ["ayyoubides", "ghulam", "fast castle", "build order"], "level": "high"
+  },
+  {
+    "video": "wPY96Ap66Lk", "channel": "Jeando_Tutos", "kind": "tip",
+    "title": "Ayyoubides : pourquoi l'aile Forge rend les Ghulams si forts",
+    "context": "Ayyoubides, âge 3, Ghulams",
+    "steps": [],
+    "fr": "L'aile Forge donne directement le 2e rang des améliorations de forge. Le Ghulam frappe deux fois, donc chaque point de dégât bonus compte presque double. Contre une attaque, l'aile Industrie est plus utile (casernes rapides, bois en plus) ; il faut alors moins de villageois au bois.",
+    "en": "The Blacksmith wing gives the second rank of blacksmith upgrades instantly. Ghulams strike twice, so each bonus damage point counts almost double. If attacked, the Industry wing is better (fast barracks, extra wood) and needs fewer woodcutters.",
+    "tags": ["ayyoubides", "ghulam", "forge"], "level": "mid"
+  },
+  {
+    "video": "wPY96Ap66Lk", "channel": "Jeando_Tutos", "kind": "reflex",
+    "title": "Ayyoubides : attendre 4 à 6 Ghulams avant de sortir",
+    "context": "Ayyoubides, âge 3, Ghulams",
+    "steps": [],
+    "fr": "Si l'adversaire a une petite armée, ne pas envoyer les Ghulams un par un : attendre d'en avoir 4 à 6. Contre un adversaire en âge 3 rapide sans armée derrière ses 2 forums, on peut les envoyer dès leur sortie.",
+    "en": "If the opponent has a small army, don't trickle Ghulams one by one: wait for 4 to 6. Against a greedy double town center fast Castle with no army, send them as they come out.",
+    "tags": ["ayyoubides", "ghulam", "timing"], "level": "mid"
+  },
+  {
+    "video": "wPY96Ap66Lk", "channel": "Jeando_Tutos", "kind": "counter",
+    "title": "Éviter le build Ghulam contre cavalerie lourde et Maliens",
+    "context": "Ayyoubides contre civs de cavalerie lourde ou Maliens",
+    "steps": [
+      "Ne pas faire ce build contre une civ de cavalerie lourde ou contre les Maliens (Musofadi Warriors)",
+      "Choisir plutôt chameaux et Desert Raiders",
+      "Garder les Ghulams pour les adversaires à piquiers et archers, qu'ils contrent bien"
+    ],
+    "fr": "Les Ghulams sont très résistants contre piquiers et archers, mais se font écraser par la cavalerie lourde et les Musofadi Warriors maliens. Contre ces civilisations, passer par chameaux et Desert Raiders.",
+    "en": "Ghulams are very tough against spearmen and archers but get crushed by heavy cavalry and Malian Musofadi Warriors. Against those civs, go camels and Desert Raiders.",
+    "tags": ["ayyoubides", "ghulam", "maliens", "cavalerie lourde"], "level": "mid"
+  },
+  {
+    "video": "wPY96Ap66Lk", "channel": "Jeando_Tutos", "kind": "reflex",
+    "title": "Ayyoubides : perte de l'or pendant la montée",
+    "context": "Ayyoubides, âge 2 sous pression",
+    "steps": [],
+    "fr": "Si l'adversaire vous prive de votre or, mettre tout le monde au bois, construire un marché et vendre le bois pour acheter de l'or, faire les améliorations et quelques Ghulams, puis reprendre la mine.",
+    "en": "If the opponent denies your gold, put everyone on wood, build a market, sell wood for gold, research upgrades and make a few Ghulams, then retake the mine.",
+    "tags": ["ayyoubides", "marche", "or", "defense"], "level": "mid"
+  },
+  {
+    "video": "wPY96Ap66Lk", "channel": "Jeando_Tutos", "kind": "tip",
+    "title": "Ayyoubides : poser la mosquée avec plusieurs reliques",
+    "context": "Ayyoubides, âge 3, reliques",
+    "steps": [],
+    "fr": "Ramener deux reliques à la base avec les derviches, repartir en chercher d'autres, puis construire la mosquée pour y déposer directement trois reliques : elle se rembourse en moins d'une minute.",
+    "en": "Bring two relics home with Dervishes, go fetch more, then build the mosque to drop three relics at once: it pays for itself in under a minute.",
+    "tags": ["ayyoubides", "reliques", "mosquee"], "level": "mid"
+  },
+  {
+    "video": "Ypo5msKpeck", "channel": "Jeando_Tutos", "kind": "build",
+    "title": "Lancastre : double forum puis âge 3 rapide",
+    "context": "Maison de Lancastre, carte terrestre, 1v1 ou équipe",
+    "steps": [
+      "5 villageois sur la nourriture, 1 va construire le camp de mineurs ; le premier villageois produit le rejoint à l'or",
+      "Ensuite tous les villageois vont sur la nourriture ; une maison construite par un villageois de nourriture, hors de l'emplacement du futur manoir",
+      "Au clic de l'âge 2 (Abbaye royale), les 2 villageois d'or posent le monument ; 5 villageois de nourriture vont à la pierre",
+      "Ne laisser que 3 villageois sur la nourriture (bonus de récolte des moutons) ; le reste au bois, un par arbre",
+      "Arrivé à l'âge 2, construire le second forum sur l'or avec les 5 de la pierre et les 2 de l'or, puis ces 7 vont à l'or",
+      "Avec 50 de bois, construire un camp de bûcherons",
+      "À 175 de bois et 100 de pierre, construire le manoir entre l'or et les moutons avec tous les villageois du bois",
+      "Point de ralliement du forum principal sur la nourriture, du second sur l'or ; amener les moutons sous le manoir et monter à l'âge 3"
+    ],
+    "fr": "Build Lancastre très puissant : second forum sur l'or dès l'âge 2, manoir entre l'or et la nourriture, puis passage rapide à l'âge 3. Le bonus de récolte des moutons et les moutons supplémentaires à chaque forum le rendent possible.",
+    "en": "Very strong Lancaster build: second town center on gold upon Feudal, manor between gold and food, then a fast Castle age. The sheep gather bonus and extra sheep per town center make it work.",
+    "tags": ["lancastre", "double forum", "manoir", "build order"], "level": "mid"
+  },
+  {
+    "video": "Ypo5msKpeck", "channel": "Jeando_Tutos", "kind": "reflex",
+    "title": "Lancastre : attaqué pendant la montée à l'âge 3",
+    "context": "Maison de Lancastre, double forum sous pression",
+    "steps": [],
+    "fr": "Si une armée arrive pendant le double forum, rentrer les villageois dans les deux forums (deux flèches chacun) et attirer l'ennemi entre eux. Si c'est grave, mettre 4 ou 5 villageois de l'or au bois et faire 2 ou 3 piquiers ; prendre la technologie de textile pour les PV des villageois.",
+    "en": "If an army shows up during the double town center, garrison villagers in both town centers (two arrows each) and lure the enemy between them. If it's bad, move 4-5 gold villagers to wood and make 2-3 spearmen; get the textiles tech for villager HP.",
+    "tags": ["lancastre", "defense", "double forum"], "level": "mid"
+  },
+  {
+    "video": "Ypo5msKpeck", "channel": "Jeando_Tutos", "kind": "tip",
+    "title": "Lancastre : tous les villageois sous un manoir",
+    "context": "Maison de Lancastre, âge 3 et plus",
+    "steps": [],
+    "fr": "Le manoir produit du bois et de la nourriture en continu selon les villageois proches ; un manoir bien placé se rembourse en environ deux minutes. Aller chercher de la pierre pour en construire de nouveaux et garder tous les villageois sous un manoir.",
+    "en": "The manor passively produces wood and food based on nearby villagers; a well-placed one pays back in about two minutes. Gather stone to build more and keep every villager under a manor.",
+    "tags": ["lancastre", "manoir", "economie"], "level": "mid"
+  },
+  {
+    "video": "Ypo5msKpeck", "channel": "Jeando_Tutos", "kind": "reflex",
+    "title": "Lancastre : où placer la Tour blanche",
+    "context": "Maison de Lancastre, âge 3",
+    "steps": [],
+    "fr": "Si l'adversaire attaque, placer la Tour blanche près du forum pour que les villageois s'y abritent vite et que la montée ne soit pas bloquée. S'il fait aussi un double forum, la poser où l'on veut pour sécuriser une ressource.",
+    "en": "If the opponent is attacking, place the White Tower near the town center so villagers can garrison fast and the age-up isn't blocked. If he's also on double town center, place it anywhere to secure a resource.",
+    "tags": ["lancastre", "tour blanche", "defense"], "level": "mid"
+  },
+  {
+    "video": "a8zfowHGi04", "channel": "Mao_Mao_Learns_Gaming", "kind": "plan",
+    "title": "Ordre du Dragon contre Macédoniens : âge 3 puis deuxième forum",
+    "context": "Ordre du Dragon contre Macédoniens, fast castle",
+    "steps": [
+      "Contre un adversaire agressif, mettre beaucoup de villageois (jusqu'à 9) sur les cerfs pour les finir vite puis rentrer",
+      "Ne pas produire d'unités avant l'âge 3, juste survivre à l'âge 2",
+      "Une fois à l'âge 3, poser un second forum et jouer défensivement",
+      "Protéger les moines qui ramènent les reliques"
+    ],
+    "fr": "Partie commentée : l'Ordre du Dragon monte vite à l'âge 3 puis passe en double forum défensif. L'auteur estime après coup qu'être agressif contre les Macédoniens aide à contrôler la carte.",
+    "en": "Commented game: Order of the Dragon goes fast Castle then a defensive double town center. The player later thinks being aggressive against Macedonians helps keep map control.",
+    "tags": ["ordre du dragon", "macedoniens", "fast castle"], "level": "mid"
+  },
+  {
+    "video": "HTX6g8AEsqI", "channel": "Mao_Mao_Learns_Gaming", "kind": "counter",
+    "title": "Abbassides contre âge 3 rapide de l'Ordre du Dragon",
+    "context": "Abbassides contre Ordre du Dragon, double forum, partie de joueur pro analysée",
+    "steps": [
+      "Repérer les indices de montée rapide : villageois sur les cerfs, nombreux à l'or, avant-poste, montée lente",
+      "Construire le second forum loin si l'adversaire n'est pas agressif (par exemple sur les cerfs)",
+      "Ne pas copier sa montée à l'âge 3 : rester à l'âge 2 avec une armée",
+      "Commencer par une écurie et quelques cavaliers légers pour tuer les moines qui vont chercher les reliques",
+      "Ajouter casernes et champs de tir : piquiers et chameaux (archers à dos de chameau) pour tenir les chevaliers",
+      "Raider les villageois et priver l'adversaire de nourriture",
+      "Passer à l'âge 3 puis 4 une fois la carte et les reliques contrôlées"
+    ],
+    "fr": "Contre un Ordre du Dragon qui monte vite pour les reliques, l'Abbasside en double forum reste longtemps à l'âge 2 avec piquiers, chameaux et cavaliers légers pour tuer les moines. Il prive aussi l'adversaire de reliques et de nourriture.",
+    "en": "Against an Order of the Dragon fast Castle for relics, the double town center Abbasid stays in Feudal with spearmen, camels and horsemen to snipe monks, denying relics and food.",
+    "tags": ["abbassides", "ordre du dragon", "reliques", "anti fast castle"], "level": "high"
+  },
+  {
+    "video": "HTX6g8AEsqI", "channel": "Mao_Mao_Learns_Gaming", "kind": "tip",
+    "title": "Ne pas imiter un adversaire qui monte vite",
+    "context": "Toutes civilisations",
+    "steps": [],
+    "fr": "Quand l'adversaire part sur un âge 3 rapide, le suivre revient à faire la même chose en moins bien : on arrive sans armée et il a déjà les reliques. Il vaut mieux rester avec une armée et le punir.",
+    "en": "When the opponent goes fast Castle, copying him means doing the same thing worse: you arrive with no army and he already has the relics. Stay with an army and punish him.",
+    "tags": ["strategie", "fast castle", "reliques"], "level": "mid"
+  },
+  {
+    "video": "HTX6g8AEsqI", "channel": "Mao_Mao_Learns_Gaming", "kind": "tip",
+    "title": "Abbassides : ne pas oublier l'amélioration de nourriture",
+    "context": "Abbassides, double forum",
+    "steps": [],
+    "fr": "La raison principale du double forum abbasside est que les villageois coûtent moins de nourriture grâce à la technologie de l'aile économique ; l'oublier gâche ce bonus.",
+    "en": "The main reason for the Abbasid double town center is cheaper villagers from the economic wing tech; forgetting it wastes the bonus.",
+    "tags": ["abbassides", "economie", "double forum"], "level": "low"
+  },
+  {
+    "video": "4Tj1OEiuLAY", "channel": "MrEggoWaffles", "kind": "build",
+    "title": "Dynastie Jin : build standard villageois montés",
+    "context": "Dynastie Jin, 1v1",
+    "steps": [
+      "2 villageois montés à l'or, 1 sur un renne ; tuer le second renne avec l'éclaireur",
+      "Produire en continu des villageois montés ; point de ralliement sur la nourriture",
+      "Penser à remettre les villageois montés sur les moutons une fois le renne fini",
+      "À 4 sur la nourriture, rallier au bois ; le premier au bois construit une maison",
+      "À 2 au bois, mettre un 3e villageois à l'or (4 si l'on ouvre chevalier)",
+      "Monter avec 2 villageois montés au monument du grand pâturage (écurie gratuite)",
+      "Ouvrir chevalier ou archer, prendre la brouette et envoyer 5 villageois sur les cerfs si c'est sûr",
+      "Continuer l'âge 2 ou partir vers l'âge 3 en harcelant"
+    ],
+    "fr": "Build de base de la dynastie Jin : villageois montés à l'or et sur les rennes, montée au grand pâturage, puis chevaliers ou archers pour harceler pendant qu'on prépare l'âge 3.",
+    "en": "Basic Jin Dynasty build: mounted villagers on gold and reindeer, age up to the great pasture landmark, then knights or archers to harass while preparing Castle.",
+    "tags": ["jin", "build order", "villageois montes"], "level": "mid"
+  },
+  {
+    "video": "4Tj1OEiuLAY", "channel": "MrEggoWaffles", "kind": "build",
+    "title": "Dynastie Jin : variante sur les cerfs",
+    "context": "Dynastie Jin, carte avec cerfs proches, pas de rush piquier",
+    "steps": [
+      "2 à l'or, tous les autres vers les cerfs ; l'éclaireur tue les cerfs et le second renne",
+      "Rallier le forum sur les cerfs",
+      "Après le 3e villageois, prendre la technologie de chasse dès qu'on a l'or",
+      "À 3 sur les cerfs, mettre un 3e villageois à l'or puis revenir aux cerfs",
+      "À 4 sur la nourriture, rallier au bois et monter au grand pâturage avec 2 villageois montés",
+      "Monter à 3 au bois puis à 4 ou 5 à l'or pour la brouette et un âge 3"
+    ],
+    "fr": "Variante Jin qui chasse les cerfs avec les villageois montés : montée un peu plus tardive mais grosse économie de nourriture.",
+    "en": "Jin variant hunting deer with mounted villagers: slightly later age-up but large food savings.",
+    "tags": ["jin", "build order", "cerfs"], "level": "mid"
+  },
+  {
+    "video": "4Tj1OEiuLAY", "channel": "MrEggoWaffles", "kind": "build",
+    "title": "Dynastie Jin : montée très rapide et archer monté",
+    "context": "Dynastie Jin, contre rush piquier (Saint-Empire) ou pour surprendre",
+    "steps": [
+      "1 villageois à l'or, le reste sur la nourriture ; produire des villageois normaux",
+      "Tuer le renne avec l'éclaireur et rallier sur les rennes, pas sur les moutons",
+      "Avec l'or de la montée, le villageois d'or construit une maison puis va au bois",
+      "Monter avec 3 villageois montés ; à 6 sur la nourriture, rallier au bois",
+      "Monument fini : 2 villageois à l'or, 1 au bois",
+      "Produire tout de suite l'archer monté du monument et l'envoyer sur l'or adverse ; reprendre les villageois montés",
+      "À 5 au bois, revenir sur la nourriture"
+    ],
+    "fr": "Montée à l'âge 2 vers 3 minutes 15 avec un archer monté qui harcèle tout de suite. Rien ne le contre à l'âge 1 sauf une tour. Très bon contre un rush piquier.",
+    "en": "Feudal around 3:15 with a mounted archer harassing immediately. Nothing counters it in Dark Age except a tower. Very good against a spear rush.",
+    "tags": ["jin", "build order", "rush", "anti rush piquier"], "level": "high"
+  },
+  {
+    "video": "4Tj1OEiuLAY", "channel": "MrEggoWaffles", "kind": "build",
+    "title": "Dynastie Jin : double forum avec villageois montés",
+    "context": "Dynastie Jin, double forum, partiel",
+    "steps": [
+      "2 à l'or, le reste sur la nourriture ; rallier sur la nourriture",
+      "Repérer autour de la base l'emplacement le plus sûr du second forum (près de l'or, du bois)",
+      "Monter avec un seul villageois",
+      "Pendant la montée : 1 de l'or vers la nourriture, 2 à la pierre, rallier au bois",
+      "Continuer les villageois montés avec 1 seul villageois à l'or",
+      "Construire le second forum dès que la pierre est réunie"
+    ],
+    "fr": "Double forum Jin un peu plus lent mais qui garde la production de villageois montés. Ensuite, âge 3 rapide, défense ou agression à l'âge 2 selon l'adversaire.",
+    "en": "Slightly slower Jin double town center that keeps mounted villager production. Then fast Castle, defense or Feudal aggression depending on the opponent.",
+    "tags": ["jin", "double forum", "build order"], "level": "mid"
+  },
+  {
+    "video": "4Tj1OEiuLAY", "channel": "MrEggoWaffles", "kind": "tip",
+    "title": "Dynastie Jin : bien utiliser les tickets des prairies",
+    "context": "Dynastie Jin, grand pâturage et prairies",
+    "steps": [],
+    "fr": "Les prairies donnent régulièrement des tickets qui font apparaître une unité instantanément avec moins de nourriture. Les dépenser pour attaquer au bon moment, ou les garder pour sortir une armée d'un coup quand on est attaqué.",
+    "en": "Grassland posts regularly give tickets that spawn a unit instantly for less food. Spend them for an attack timing, or save them to pop an army instantly when attacked.",
+    "tags": ["jin", "prairie", "production"], "level": "mid"
+  },
+  {
+    "video": "4Tj1OEiuLAY", "channel": "MrEggoWaffles", "kind": "tip",
+    "title": "Dynastie Jin : brouette et améliorations de transport",
+    "context": "Dynastie Jin, économie",
+    "steps": [],
+    "fr": "Les villageois montés récoltent vite mais perdent du temps en trajets : la brouette, puis l'amélioration de transport du bois, sont les meilleures améliorations économiques. Construire monuments et fermes avec les villageois montés, plus efficaces.",
+    "en": "Mounted villagers gather fast but lose time walking: wheelbarrow, then the wood carry upgrade, are the best eco upgrades. Build landmarks and farms with mounted villagers, which are more efficient.",
+    "tags": ["jin", "economie", "brouette"], "level": "mid"
+  },
+  {
+    "video": "4Tj1OEiuLAY", "channel": "MrEggoWaffles", "kind": "counter",
+    "title": "Dynastie Jin contre Saint-Empire et son rush piquier",
+    "context": "Dynastie Jin contre Saint-Empire romain germanique",
+    "steps": [
+      "Jouer la montée très rapide avec archer monté",
+      "Envoyer les archers montés sur l'or adverse, ressource la plus exposée, sans entrer dans la portée de la tour ou du forum",
+      "Surveiller la pierre adverse pour l'empêcher de renforcer ses avant-postes",
+      "Contre ses cavaliers légers, regrouper et sortir des chevaliers avec les tickets de prairie",
+      "Prendre les reliques au Saint-Empire et monter à l'âge 3",
+      "Tanker avec les chevaliers pendant que les archers tirent sur les piquiers"
+    ],
+    "fr": "Contre un Saint-Empire qui va à la caserne, la montée rapide Jin met tout de suite des archers montés sur son or. Il doit annuler ou se défendre, et l'on garde l'avantage en jouant chevaliers devant et archers derrière.",
+    "en": "Against an HRE going barracks, the fast Jin Feudal immediately puts mounted archers on his gold, forcing a cancel or defense, and keeps the lead with knights in front and archers behind.",
+    "tags": ["jin", "saint-empire", "rush piquier", "harcelement"], "level": "high"
+  },
+  {
+    "video": "4Tj1OEiuLAY", "channel": "MrEggoWaffles", "kind": "counter",
+    "title": "Dynastie Jin contre double forum macédonien",
+    "context": "Dynastie Jin contre Macédoniens en double forum",
+    "steps": [
+      "Commencer sur les cerfs, repérer la base pour confirmer le double forum",
+      "Sortir un chevalier puis viser l'âge 3 rapide pour les reliques",
+      "Tuer l'éclaireur adverse avec un cavalier léger",
+      "Harceler le bois, point le plus exposé ; contre ses murs, utiliser l'archer monté",
+      "Ne pas produire uniquement des chevaliers face à ses unités lourdes : passer aux piquiers et unités à distance",
+      "Construire des donjons pour sécuriser or et fermes et jouer la fin de partie avec les trébuchets"
+    ],
+    "fr": "Contre un double forum macédonien, la Jin harcèle le bois pour le forcer à défendre pendant qu'elle monte à l'âge 3. L'erreur de la partie : rester trop longtemps tout en chevaliers contre sa cavalerie lourde au lieu de passer aux piquiers.",
+    "en": "Against a Macedonian double town center, Jin harasses the woodline to force defense while going to Castle. The game's mistake was staying mass knights into his heavy cavalry instead of switching to spearmen.",
+    "tags": ["jin", "macedoniens", "double forum"], "level": "high"
+  },
+  {
+    "video": "DZCCbC4yn5w", "channel": "Palissade_de_Ruon", "kind": "counter",
+    "title": "Saint-Empire contre Jeanne d'Arc : piquiers et cavaliers légers",
+    "context": "Saint-Empire romain germanique contre Jeanne d'Arc, âge 2, palais de Meinwerk",
+    "steps": [
+      "Ne pas tenter d'âge 3 rapide contre une civ de cavalerie lourde",
+      "Monter avec le palais de Meinwerk et rechercher sa technologie qui augmente les dégâts des piquiers et des cavaliers légers",
+      "Commencer par des piquiers : en avoir plus que de chevaliers adverses",
+      "Quand l'adversaire passe aux archers, ajouter des cavaliers légers",
+      "Attaque-déplacer les piquiers et reculer les cavaliers légers quand les chevaliers chargent",
+      "Encercler Jeanne avec les cavaliers légers pendant que les piquiers bloquent les chevaliers",
+      "Raider l'or adverse avec les cavaliers légers pour handicaper son économie"
+    ],
+    "fr": "Le Saint-Empire n'a pas besoin de monter vite : avec Meinwerk, piquiers et cavaliers légers renforcés et rapides contrent bien les chevaliers et archers de Jeanne. La composition est simple à jouer.",
+    "en": "HRE doesn't need to fast Castle: with Meinwerk, buffed and fast spearmen and horsemen counter Jeanne's knights and archers well, with simple micro.",
+    "tags": ["saint-empire", "jeanne d'arc", "meinwerk", "piquier", "cavalier leger"], "level": "mid"
+  },
+  {
+    "video": "DZCCbC4yn5w", "channel": "Palissade_de_Ruon", "kind": "tip",
+    "title": "Contre Jeanne d'Arc : éviter de lui donner de l'expérience",
+    "context": "Contre Jeanne d'Arc",
+    "steps": [],
+    "fr": "Éviter les petits combats quand Jeanne est présente : chaque combat lui donne de l'expérience. Si elle s'isole, l'encercler et la tuer.",
+    "en": "Avoid small fights when Jeanne is present: each fight gives her XP. If she gets isolated, surround and kill her.",
+    "tags": ["jeanne d'arc", "heros", "contre"], "level": "low"
+  },
+  {
+    "video": "DZCCbC4yn5w", "channel": "Palissade_de_Ruon", "kind": "tip",
+    "title": "Le triangle de contres de l'âge 2",
+    "context": "Toutes civilisations, âge 2",
+    "steps": [],
+    "fr": "Contre des chevaliers, faire des piquiers ; contre des archers, des cavaliers légers. Contre des cavaliers légers et des piquiers, il faut répondre avec chevaliers et piquiers, pas chevaliers et archers.",
+    "en": "Against knights, make spearmen; against archers, make horsemen. Against horsemen plus spearmen, answer with knights plus spearmen, not knights plus archers.",
+    "tags": ["contres", "age 2", "composition"], "level": "low"
+  },
+  {
+    "video": "DZCCbC4yn5w", "channel": "Palissade_de_Ruon", "kind": "counter",
+    "title": "Saint-Empire contre Templiers en Sergents",
+    "context": "Saint-Empire contre Templiers (commanderie d'Antioche, Sergents), âge 2",
+    "steps": [
+      "Ne pas répondre avec piquiers et cavaliers légers : la forte armure de mêlée des Sergents les contre",
+      "Produire des archers et garder la distance avec les Sergents",
+      "Prendre l'amélioration d'armure de mêlée plutôt que celle contre les flèches",
+      "Contre ses cavaliers légers, utiliser vos cavaliers légers renforcés par Meinwerk",
+      "Tuer les pèlerins pour lui couper l'or ; un mur peut forcer leur passage d'un seul côté",
+      "Avancer avec un bélier contre un forum mal placé"
+    ],
+    "fr": "Contre des Sergents templiers, il faut des archers qui tirent à distance et l'armure de mêlée. Tuer les pèlerins le prive d'or, et un double forum trop excentré se punit au bélier.",
+    "en": "Against Templar Sergeants, use kiting archers and melee armor upgrades. Killing pilgrims cuts his gold, and an isolated second town center can be punished with a ram.",
+    "tags": ["saint-empire", "templiers", "sergent", "archers"], "level": "high"
+  },
+  {
+    "video": "DZCCbC4yn5w", "channel": "Palissade_de_Ruon", "kind": "counter",
+    "title": "Saint-Empire contre double forum anglais",
+    "context": "Saint-Empire contre Anglais en double forum puis âge 3",
+    "steps": [
+      "Rester à l'âge 2 en Meinwerk et produire beaucoup de cavaliers légers et de piquiers",
+      "Repérer si le second forum est loin du premier : il est alors fragile",
+      "Harceler les villageois aux cerfs, au bois et sur l'or hors de portée du forum",
+      "Bloquer l'or anglais avec les piquiers",
+      "Multiplier les bâtiments militaires et viser directement le forum isolé"
+    ],
+    "fr": "Un Anglais qui enchaîne double forum et âge 3 rapide laisse toute la carte : une armée rapide de piquiers et cavaliers légers du Saint-Empire peut lui couper les ressources extérieures et détruire le forum mal placé.",
+    "en": "An English player chaining double town center into fast Castle concedes the map: a fast HRE army of spearmen and horsemen can cut his outside resources and destroy the poorly placed town center.",
+    "tags": ["saint-empire", "anglais", "double forum", "raid"], "level": "mid"
+  },
+  {
+    "video": "DZCCbC4yn5w", "channel": "Palissade_de_Ruon", "kind": "tip",
+    "title": "Saint-Empire : utiliser les prélats",
+    "context": "Saint-Empire, âge 1 et 2",
+    "steps": [],
+    "fr": "Placer le prélat entre la nourriture et l'or pour inspirer le plus de villageois. Il soigne aussi les villageois blessés, ce qui protège des harcèlements et de la chasse au sanglier. En âge 2 prolongé, produire d'autres prélats quand des groupes de villageois ne sont pas inspirés.",
+    "en": "Place the prelate between food and gold to inspire as many villagers as possible. He also heals wounded villagers, protecting against harass and boar hunting. In a long Feudal, make more prelates when villager groups aren't inspired.",
+    "tags": ["saint-empire", "prelat", "economie"], "level": "low"
+  }
+]

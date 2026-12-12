@@ -1,0 +1,635 @@
+[
+  {
+    "video": "otfb5t3lcJ8", "channel": "RTS_Papercut", "kind": "build",
+    "title": "Saint-Empire : Aix-la-Chapelle puis Palais du Burgrave",
+    "context": "Saint-Empire romain germanique, âge sombre à âge des châteaux, 1 forum",
+    "steps": [
+      "Avec un troupeau de cerfs proche (Hill and Dale, Sunken Lands, Atacama) : envoyer les 6 villageois de départ et le prélat sur les cerfs, sans techniques de survie car le prélat accélère la récolte ; les 4 villageois suivants vont à l'or, puis ralliement nourriture ; un villageois de l'or construit une maison.",
+      "Sans cerfs proches (Dry Arabia, Rocky River) : 3 villageois sur la nourriture, 3 construisent une maison puis vont à l'or ; ralliement nourriture jusqu'au passage d'âge.",
+      "Faire inspirer les villageois de l'or par le prélat au moins une fois (deux si possible), en plaçant les moutons du côté de l'or pour des allers-retours courts.",
+      "Au passage féodal : 2 villageois de la nourriture construisent la Chapelle d'Aix-la-Chapelle près du bois ; déplacer les moutons dans sa zone d'influence ; ralliement bois jusqu'à 200-300 bois (deux maisons et une à deux tours).",
+      "Une seule tour suffit d'habitude, deux si l'or est très exposé ou contre les Anglais ; peu avant la fin du passage, 3 villageois font un aller de pierre pour améliorer la tour avec les meurtrières.",
+      "Avoir 5 villageois à l'or après la tour (6 à 8 si on attend beaucoup de pression) et produire un deuxième prélat à l'arrivée en féodal.",
+      "Pendant tout le féodal, ralliement nourriture ; si les cerfs ne sont pas accessibles, garder 3 villageois au bois pour poser des fermes tôt.",
+      "Passer aux châteaux avec le Palais du Burgrave construit par 6 villageois de la nourriture ; garder 8 sur la nourriture, le reste au bois, ralliement bois ; les constructeurs retournent à la nourriture.",
+      "Contre un fast castle ou deux forums : envoyer les prélats près des reliques avant l'arrivée en château et les ramener dès l'âge atteint.",
+      "Au château : monastère en premier pour les reliques, puis murs près de la base et bâtiments de contre-unités."
+    ],
+    "fr": "Ouverture Saint-Empire qui mise sur le Palais du Burgrave au lieu d'un jeu de tours et de reliques passif. L'Aix-la-Chapelle donne une économie boostée sans micro, et le Burgrave sert ensuite de grosse caserne pour inonder la carte d'infanterie.",
+    "en": "HRE opener built around the Burgrave Palace instead of passive tower and relic play. Aachen Chapel gives a boosted economy without micro, then the Burgrave acts as a huge barracks to flood the map with infantry.",
+    "tags": ["saint-empire", "burgrave", "aix-la-chapelle", "build order", "chateau"], "level": "mid"
+  },
+  {
+    "video": "otfb5t3lcJ8", "channel": "RTS_Papercut", "kind": "plan",
+    "title": "Saint-Empire Burgrave : plan de l'âge des châteaux",
+    "context": "Saint-Empire romain germanique, âge des châteaux après le Palais du Burgrave",
+    "steps": [
+      "Éclaireur sur l'adversaire pendant la construction du Burgrave pour choisir la bonne unité.",
+      "Contre une civ à chevaliers féodaux : lanciers jusqu'à réduire le nombre de chevaliers ; sinon améliorer et masser les hommes d'armes.",
+      "Multiplier les attaques et plongées pour garder l'adversaire bloqué chez lui, sans sacrifier les unités ; l'infanterie a une charge grâce au Burgrave, donc frapper puis reculer.",
+      "Sécuriser les reliques et les sites sacrés : chaque site sacré rapporte 100 or par minute.",
+      "Ajouter des cavaliers légers dès que l'adversaire passe en masse d'arbalétriers, et profiter de sa peur pour prendre les cerfs de la carte avant de passer aux fermes.",
+      "Rechercher au monastère la technologie qui transforme les monastères en petites Aix-la-Chapelle, puis poser des monastères avec prélats sur les ressources."
+    ],
+    "fr": "Avec le Burgrave, le but est de geler l'adversaire dans sa base tout en prenant reliques, sites sacrés et nourriture de la carte. L'avance économique vient ensuite du revenu passif et d'une économie de fermes inspirée.",
+    "en": "With the Burgrave, the goal is to freeze the opponent in their base while taking relics, sacred sites and map food. The economic lead then comes from passive income and an inspired farm economy.",
+    "tags": ["saint-empire", "burgrave", "hommes d'armes", "reliques", "sites sacres"], "level": "mid"
+  },
+  {
+    "video": "otfb5t3lcJ8", "channel": "RTS_Papercut", "kind": "counter",
+    "title": "Saint-Empire Burgrave contre fast castle",
+    "context": "Saint-Empire romain germanique contre adversaire qui fait un fast castle",
+    "steps": [
+      "Constater au scouting que l'adversaire a peu de production.",
+      "Construire la forge avant le monastère pour l'armure à distance, +1 puis +2 si possible, afin de tenir sous le forum.",
+      "Inonder la base adverse d'infanterie depuis le Burgrave et refuser ses ressources."
+    ],
+    "fr": "Un adversaire en fast castle a peu de bâtiments de production, alors que le Burgrave en vaut plusieurs. Une grosse poussée peut finir la partie, sauf contre une civ avec un landmark défensif fort ou une production très rapide.",
+    "en": "A fast-castle opponent has little production while the Burgrave is worth several barracks. One big push can end the game, except against a civ with a strong defensive landmark or very fast production.",
+    "tags": ["saint-empire", "burgrave", "fast castle", "forge"], "level": "mid"
+  },
+  {
+    "video": "otfb5t3lcJ8", "channel": "RTS_Papercut", "kind": "counter",
+    "title": "Saint-Empire Burgrave contre all-in féodal ou deux forums",
+    "context": "Saint-Empire romain germanique contre all-in féodal ou contre deux forums",
+    "steps": [
+      "Contre un all-in féodal : récolter plus d'or pour sortir assez d'unités du Burgrave dès l'âge atteint.",
+      "Repousser l'attaque, puis raider et prendre les reliques sans jeter toute l'armée dans la base adverse.",
+      "Sécuriser la nourriture avant de finir la partie.",
+      "Contre deux forums : harceler les villageois avec l'infanterie pour les chasser des ressources, puis prendre reliques et sites sacrés pour rattraper l'économie."
+    ],
+    "fr": "Contre un all-in, on survit grâce à l'or mis de côté puis on contre-attaque avec prudence. Contre deux forums, la poussée peut gagner, mais un bon joueur survit souvent : on affame alors ses ressources.",
+    "en": "Against an all-in, survive thanks to stockpiled gold, then counterattack carefully. Against two Town Centers the push can win, but good players often survive, so starve their resources instead.",
+    "tags": ["saint-empire", "burgrave", "all-in", "deux forums"], "level": "mid"
+  },
+  {
+    "video": "otfb5t3lcJ8", "channel": "RTS_Papercut", "kind": "tip",
+    "title": "Saint-Empire : hommes d'armes cachés dans la base adverse",
+    "context": "Saint-Empire romain germanique, âge des châteaux, raids d'infanterie",
+    "steps": [],
+    "fr": "Pendant une plongée, laisser un groupe d'hommes d'armes caché dans un coin de la base adverse. Une ou deux minutes après la fin de l'alerte, quand les villageois sont revenus à la nourriture, les lâcher, idéalement pendant une autre attaque.",
+    "en": "During a dive, leave a group of men-at-arms hidden in a corner of the enemy base. One or two minutes after the alert ends, once villagers are back on food, send them in, ideally during another attack.",
+    "tags": ["saint-empire", "hommes d'armes", "raid"], "level": "mid"
+  },
+  {
+    "video": "otfb5t3lcJ8", "channel": "RTS_Papercut", "kind": "tip",
+    "title": "Saint-Empire : composition à contres et Guerriers inspirés",
+    "context": "Saint-Empire romain germanique, milieu et fin d'âge des châteaux",
+    "steps": [],
+    "fr": "Le Saint-Empire n'a pas d'unité de puissance : il gagne avec des contres et de l'infanterie en masse, lanciers et cavaliers légers surtout, et de petits groupes rapides qui raident partout. Ne pas oublier les Guerriers inspirés : le buff du prélat touche aussi les unités proches et donne +10 % de dégâts et +1 d'armure.",
+    "en": "HRE has no power unit: it wins with counters and mass infantry, mainly spearmen and horsemen, plus small fast raiding groups everywhere. Don't forget Inspired Warriors: the prelate buff also hits nearby units and gives +10% damage and +1 armor.",
+    "tags": ["saint-empire", "composition", "prelat", "guerriers inspires"], "level": "mid"
+  },
+  {
+    "video": "xT21uNqskuU", "channel": "Swaggy_Professor", "kind": "build",
+    "title": "Dynastie macédonienne : impérial rapide puis cataphractes",
+    "context": "Dynastie macédonienne (variante byzantine), âge sombre à impérial",
+    "steps": [
+      "6 premiers villageois sur les moutons ; l'éclaireur cherche tout de suite le troupeau de cerfs le plus proche.",
+      "Si les cerfs sont trouvés tôt, y envoyer les 6 villageois et rechercher les techniques de survie.",
+      "Le 7e villageois construit une maison puis va aux moutons ; les 4 suivants vont à l'or ; ensuite tout sur les moutons.",
+      "Passer en féodal avec l'Hippodrome impérial construit par 4 villageois des moutons ; pendant le passage, 3 villageois sur les arbres isolés puis ralliement nourriture.",
+      "En féodal : 2 villageois de plus à l'or (6 au total) et 2 de plus aux moutons ; le bois sert aux maisons-camps de guerre, à la première amélioration de minage et à une tour ou des murs sur l'or si une attaque arrive.",
+      "Utiliser les unités gratuites de l'Hippodrome pour créer du temps mort chez l'adversaire ou défendre.",
+      "Passer aux châteaux avec la Tour de la Corne d'Or construite par 8 villageois près de la pierre ou de l'or (plus de constructeurs si un all-in arrive).",
+      "Ensuite ces 8 villageois vont à l'or (14 au total) ; construire un marché ; acheter de la nourriture avec l'or en trop ; prendre la deuxième amélioration de minage et la première défense de cavalerie.",
+      "Passer à l'impérial avec l'École palatine en utilisant beaucoup de villageois de la nourriture.",
+      "En impérial : tous les villageois sur l'or et la pierre, juste assez sur la nourriture pour les villageois et 2-3 au bois pour les maisons ; acheter au marché le bois et la nourriture manquants ; produire des cataphractes avec l'argent en continu."
+    ],
+    "fr": "Le build vise l'impérial pour transformer l'or et la pierre en argent, qui produit des cataphractes par groupes de trois toutes les 20 secondes. Les arbalétriers gratuits du landmark de château et le marché comblent le reste.",
+    "en": "The build rushes Imperial to turn gold and stone into silver, which produces cataphracts in batches of three every 20 seconds. Free crossbows from the Castle landmark and the market cover the rest.",
+    "tags": ["dynastie macedonienne", "byzantins", "cataphractes", "imperial rapide", "build order"], "level": "high"
+  },
+  {
+    "video": "xT21uNqskuU", "channel": "Swaggy_Professor", "kind": "plan",
+    "title": "Dynastie macédonienne : jouer l'impérial avec les cataphractes",
+    "context": "Dynastie macédonienne, âge impérial",
+    "steps": [
+      "Lancer les cataphractes avec l'argent accumulé dès l'arrivée en impérial et commencer la pierre.",
+      "Passer les arbalétriers en élite et construire des donjons partout sur la carte avec la pierre.",
+      "Prendre les reliques encore libres et les sites sacrés le plus tôt possible avec des moines, surtout si l'adversaire s'enferme.",
+      "Produire beaucoup de moines, prendre l'amélioration de soin et les granges à dîme pour soigner les cataphractes, qui ont près de 500 PV.",
+      "Ne pas hésiter à échanger : ramener les cataphractes blessés et les soigner.",
+      "Si l'adversaire masse les contres, ajouter des arbalétriers améliorés ou des engins de siège : springalds avec l'amélioration de feu (plus simples à gérer) ou mangonneaux.",
+      "Envoyer 2-3 cataphractes raider les villageois à l'arrière pendant que l'armée tient le front."
+    ],
+    "fr": "En impérial, les cataphractes d'élite soignés par des moines battent même lanciers et arbalétriers. On sécurise la carte avec des donjons, des reliques et des sites sacrés pour forcer l'adversaire à sortir.",
+    "en": "In Imperial, elite cataphracts healed by monks beat even spearmen and crossbows. Secure the map with keeps, relics and sacred sites to force the opponent out.",
+    "tags": ["dynastie macedonienne", "cataphractes", "moines", "donjon", "imperial"], "level": "high"
+  },
+  {
+    "video": "xT21uNqskuU", "channel": "Swaggy_Professor", "kind": "counter",
+    "title": "Dynastie macédonienne contre Français chevaliers",
+    "context": "Dynastie macédonienne contre Français, âge féodal",
+    "steps": [
+      "Ne pas tenter le fast castle à nu contre les Français.",
+      "Retarder l'or, récolter beaucoup de bois et construire une caserne en premier.",
+      "Passer aux châteaux protégé par quelques lanciers.",
+      "Garder un œil sur l'horloge : un chevalier met 30 secondes à sortir puis environ 20 secondes à arriver, donc mettre les villageois à l'abri au bon moment.",
+      "Produire quelques cavaliers légers et raider avec les unités de l'Hippodrome pour retenir les chevaliers adverses."
+    ],
+    "fr": "Les Français spamment les chevaliers contre un fast castle et retardent beaucoup le build. Une caserne et quelques lanciers avant le passage aux châteaux évitent de perdre des villageois.",
+    "en": "French spam knights against a fast castle and delay the build a lot. A barracks and a few spearmen before aging to Castle avoid losing villagers.",
+    "tags": ["dynastie macedonienne", "francais", "chevaliers", "lanciers"], "level": "mid"
+  },
+  {
+    "video": "xT21uNqskuU", "channel": "Swaggy_Professor", "kind": "tip",
+    "title": "Dynastie macédonienne : acheter au marché plutôt que récolter",
+    "context": "Dynastie macédonienne, âge des châteaux et impérial",
+    "steps": [],
+    "fr": "Quand l'or s'accumule, l'échanger au marché contre de la nourriture ou du bois pour passer d'âge plus vite. On perd un peu d'or, mais chaque or miné donne aussi de l'argent, donc plus de cataphractes.",
+    "en": "When gold piles up, trade it at the market for food or wood to age up faster. You lose some gold, but every gold mined also gives silver, so more cataphracts.",
+    "tags": ["dynastie macedonienne", "marche", "argent", "economie"], "level": "mid"
+  },
+  {
+    "video": "xT21uNqskuU", "channel": "Swaggy_Professor", "kind": "reflex",
+    "title": "Moulin sur les cerfs : ne pas tuer le cerf sous le plan",
+    "context": "Toutes civilisations, âge sombre",
+    "steps": [],
+    "fr": "Si tu tues le cerf à l'endroit où tu allais poser le moulin, le plan disparaît et les villageois s'arrêtent. Vérifie que le moulin se construit bien.",
+    "en": "If you kill the deer where you planned the mill, the blueprint disappears and villagers stop walking. Check that the mill is actually being built.",
+    "tags": ["moulin", "cerfs", "temps mort"], "level": "low"
+  },
+  {
+    "video": "0pkvLN16f4o", "channel": "Valdy", "kind": "build",
+    "title": "Byzantins : ouverture triple pierre contre la Chine",
+    "context": "Byzantins contre Chine, carte Flankwoods, âge sombre et féodal",
+    "steps": [
+      "Ouvrir avec 3 villageois sur la pierre et 1 sur l'or, le reste sur les moutons.",
+      "Construire l'aqueduc ; prévoir le bâtiment de baies plus tard.",
+      "Un seul villageois à l'or fournit l'or de tout l'âge sombre.",
+      "Passer en féodal avec 4 villageois (2-3 si on fait des lanciers contre Français ou Jeanne d'Arc).",
+      "En féodal : 4 sur la nourriture et 8 au bois en commençant par les arbres isolés ; retirer les villageois de la pierre pour construire la 4e citerne et la relier.",
+      "Garder un villageois à l'or pour l'amélioration des lanciers ; ensuite une 5e citerne connectée.",
+      "Monter vers environ 12 villageois sur la nourriture et sécuriser trois zones de baies, puis passer aux châteaux vers 12 minutes."
+    ],
+    "fr": "Contre la Chine, qui ouvre rarement aux lanciers, on peut ouvrir triple pierre. Le plan reste le même que d'habitude : baies sécurisées, arcs longs, lanciers et cavaliers légers, puis l'âge des châteaux vers 12 minutes.",
+    "en": "Against China, who rarely opens spears, you can open triple stone. The plan is the usual one: secure berries, longbows, spears and horsemen, then Castle Age around 12 minutes.",
+    "tags": ["byzantins", "chine", "citernes", "build order", "feodal"], "level": "mid"
+  },
+  {
+    "video": "0pkvLN16f4o", "channel": "Valdy", "kind": "build",
+    "title": "Byzantins : ouverture moulin contre une menace de lanciers",
+    "context": "Byzantins, âge sombre et féodal, quand l'adversaire peut faire une ruée de lanciers (sipahi, Ottomans)",
+    "steps": [
+      "Construire tout de suite les bâtiments nécessaires et récolter l'or rapidement.",
+      "Si la ruée de lanciers est vue tôt : 3 villageois à l'or ; sinon 2.",
+      "Placer les villageois du côté des baies pour pouvoir s'y réfugier pendant la ruée.",
+      "Revenir aux moutons jusqu'au passage féodal, avec 5 ou 6 villageois.",
+      "Construire l'Hippodrome à deux cases du forum, puis ralliement bois : 8 au bois, 6 sur les baies.",
+      "Vers 3:40, l'huile suffit pour les premiers arcs longs.",
+      "Jouer ensuite arcs longs, lanciers et cavaliers légers."
+    ],
+    "fr": "L'ouverture moulin sert quand une ruée de lanciers est possible. Elle sort les arcs longs très vite (huile prête vers 3:40) et garde les villageois près des baies.",
+    "en": "The mill opener is for when a spear rush is possible. It gets longbows out very fast (oil ready around 3:40) and keeps villagers near the berries.",
+    "tags": ["byzantins", "moulin", "arcs longs", "hippodrome", "build order"], "level": "mid"
+  },
+  {
+    "video": "0pkvLN16f4o", "channel": "Valdy", "kind": "plan",
+    "title": "Byzantins : plan standard féodal puis châteaux",
+    "context": "Byzantins, âge féodal et des châteaux",
+    "steps": [
+      "Composition selon le matchup : arcs longs, lanciers et cavaliers légers, ou lanciers et javelots contre Français et Jeanne d'Arc.",
+      "Garder des lanciers à la maison et harceler le bois adverse avec les arcs longs.",
+      "Sécuriser toutes les baies avec moulins et tours.",
+      "Retarder les améliorations tant que la partie est très féodale.",
+      "Passer aux châteaux vers 12 minutes avec la Tour de la Corne d'Or ; ajouter des écuries pour des cataphractes.",
+      "Profiter de la minute avant les améliorations adverses pour une attaque avec des arcs longs améliorés."
+    ],
+    "fr": "Le plan byzantin ne change presque pas : on sécurise les baies et on laisse l'adversaire venir. Passer aux châteaux vers 12 minutes est important pour ne pas être en difficulté ensuite.",
+    "en": "The Byzantine plan barely changes: secure berries and let the opponent come to you. Reaching Castle Age around 12 minutes matters so you are not in trouble later.",
+    "tags": ["byzantins", "arcs longs", "baies", "corne d'or"], "level": "mid"
+  },
+  {
+    "video": "0pkvLN16f4o", "channel": "Valdy", "kind": "tip",
+    "title": "Ne pas chercher les dégâts à tout prix",
+    "context": "Toutes civilisations, état d'esprit",
+    "steps": [],
+    "fr": "Beaucoup de joueurs pensent devoir faire des dégâts et se ralentissent. Si l'adversaire ne t'attaque pas, développe-toi tranquillement : c'est à lui d'agir.",
+    "en": "Many players think they must deal damage and slow themselves down. If the opponent doesn't attack you, just develop: it is on them to act.",
+    "tags": ["mentalite", "macro"], "level": "low"
+  },
+  {
+    "video": "0pkvLN16f4o", "channel": "Valdy", "kind": "tip",
+    "title": "Utiliser les positions de caméra",
+    "context": "Toutes civilisations, interface",
+    "steps": [],
+    "fr": "Enregistre des positions de caméra sur tes zones importantes. Valdy estime que cela fait gagner des parties en voyant plus vite les attaques.",
+    "en": "Bind camera locations to your key areas. Valdy says it wins games by spotting attacks faster.",
+    "tags": ["interface", "camera", "scouting"], "level": "low"
+  },
+  {
+    "video": "d_vP08tT3NY", "channel": "Valdy", "kind": "build",
+    "title": "Dynastie Jin : agression féodale avec Great Pasture",
+    "context": "Dynastie Jin, âge sombre et féodal, 1 forum",
+    "steps": [
+      "Toujours produire des villageois montés jusqu'au maximum (20, puis 23 et 26 grâce aux émissaires et aux postes tributaires des comptoirs neutres).",
+      "Au départ : 2 villageois tirent les deux rennes près du forum ; 2 villageois montés vont à l'or (un construit le camp de mineurs, l'autre mine) ; ralliement moutons, garder les carcasses de rennes pour plus tard.",
+      "Une seule production en file à la fois ; 7 villageois montés plus un 8e en file ; passer en féodal vers 2:30 avec 2 villageois sur Great Pasture.",
+      "Poser Great Pasture coin contre coin avec le forum pour laisser de la place aux pâturages.",
+      "Pendant le passage : 1 villageois monté de plus à l'or, 1 au bois, le reste passe des moutons aux carcasses de rennes.",
+      "Si on n'est pas attaqué, poser une maison pour bloquer les emplacements de pâturage éloignés, puis choisir le pâturage qui touche Great Pasture.",
+      "Dès 4:00, lancer un cavalier lourd et le pâturage ; viser environ 1 cavalier à 5:00 et 7 à 7:00.",
+      "Répartir environ 55 % nourriture et 45 % or ; prendre la première amélioration de type techniques de survie.",
+      "Construire environ 10 cavaliers lourds avant les archers à cheval ; forge seulement si un combat féodal est nécessaire (vers 8-10 minutes contre Delhi).",
+      "Quand le premier or s'épuise (vers 10 minutes), passer au deuxième or avec un villageois sur la pierre, puis passer aux châteaux vers 12 minutes avec Dragon Pavilion."
+    ],
+    "fr": "Build féodal de la Dynastie Jin : villageois montés au maximum et cavaliers lourds produits à la chaîne grâce aux pâturages de Great Pasture. On harcèle sans s'engager puis on passe aux châteaux vers 12 minutes.",
+    "en": "Jin Dynasty feudal build: max mounted villagers and constant heavy cavalry thanks to Great Pasture grasslands. Harass without committing, then reach Castle around 12 minutes.",
+    "tags": ["dynastie jin", "great pasture", "villageois montes", "build order", "feodal"], "level": "high"
+  },
+  {
+    "video": "d_vP08tT3NY", "channel": "Valdy", "kind": "build",
+    "title": "Dynastie Jin : fast castle avec Dragon Pavilion",
+    "context": "Dynastie Jin, âge sombre à châteaux, contre civs fortes en unités ou deux forums",
+    "steps": [
+      "Même ouverture que le build agressif, avec Great Pasture, mais cette fois on récolte les carcasses de rennes normalement.",
+      "Construire Great Pasture avec un seul villageois monté ; un villageois coupe un arbre isolé entier pour une tour, une maison et un pâturage, puis retourne aux moutons.",
+      "Poser le pâturage qui touche Great Pasture, sauf contre une ruée de lanciers : alors le plus sûr.",
+      "Si les moutons manquent, utiliser la chasse collective (quatre rennes) en envoyant au moins 2 villageois de plus à l'or et 1 au bois.",
+      "Passer aux châteaux vers 6:20 avec 5 villageois montés sur Dragon Pavilion, placé au centre de la base.",
+      "À l'arrivée (vers 7:15) : envoyer l'émissaire gratuit au comptoir neutre, poser un pâturage, construire un monastère, 4 au bois, le reste entre nourriture et or.",
+      "Produire des cavaliers lourds et des moines pour prendre au moins 3 reliques ; prendre l'amélioration de bûcheron qui coûte de la nourriture."
+    ],
+    "fr": "Fast castle Jin pour avoir vite les défenseurs gratuits de Dragon Pavilion. Recommandé contre les civs bien meilleures en unités et surtout contre deux forums, moins contre un adversaire qui prend toute la nourriture de l'avant.",
+    "en": "Jin fast castle to get Dragon Pavilion's free defenders early. Recommended against civs much better at units and especially against two Town Centers, less so against an opponent who takes all forward food.",
+    "tags": ["dynastie jin", "dragon pavilion", "fast castle", "reliques", "build order"], "level": "high"
+  },
+  {
+    "video": "d_vP08tT3NY", "channel": "Valdy", "kind": "build",
+    "title": "Dynastie Jin : deux forums avec Flower Pagoda",
+    "context": "Dynastie Jin, âge sombre à châteaux, 2 forums, par exemple contre les Maliens",
+    "steps": [
+      "Produire des villageois sans arrêt, 2 sur l'or puis ralliement nourriture ; garder les rennes pour le passage d'âge.",
+      "Passer en féodal avec Flower Pagoda construite par un villageois.",
+      "Pendant le passage : 2 villageois vont à la pierre et construisent une maison, un villageois de l'or passe au bois.",
+      "Ralliement sur les arbres isolés (400 bois nécessaires) avec 2 sur la pierre ; le deuxième forum coûte maintenant 300 pierre.",
+      "Construire le deuxième forum vers 4:55 avec 5 villageois, sur l'or et pas dans un coin sûr.",
+      "Ralliement moutons ; mélanger villageois normaux et montés selon l'or disponible.",
+      "Passer aux châteaux vers 7:30 avec Dragon Pavilion (Mountain Hall seulement si l'adversaire fait aussi deux forums, pour les reliques).",
+      "Si on subit une ruée de lanciers, prendre plutôt Great Pasture et quelques archers Mohe."
+    ],
+    "fr": "Le deuxième forum posé sur l'or fait aussi apparaître des défenseurs une fois en château, ce qui rend la base très dure à attaquer. Le point faible : un adversaire qui reste dehors et refuse la nourriture.",
+    "en": "The second Town Center placed on gold also spawns defenders once in Castle, which makes the base very hard to attack. Weak point: an opponent who sits outside and denies food.",
+    "tags": ["dynastie jin", "deux forums", "flower pagoda", "build order"], "level": "high"
+  },
+  {
+    "video": "d_vP08tT3NY", "channel": "Valdy", "kind": "plan",
+    "title": "Dynastie Jin : jouer cavalerie, défense et fin de partie",
+    "context": "Dynastie Jin, toute la partie",
+    "steps": [
+      "Raider beaucoup et jouer la défense avec tours et murs, sans jamais faire d'all-in.",
+      "Laisser l'adversaire venir dans la base et engager seulement là.",
+      "Prendre le comptoir neutre, un monastère et au moins 3 reliques.",
+      "Utiliser la pierre pour des tours et emplacements partout.",
+      "Passer à l'impérial vers 180 de population avec la forêt de pagodes, ou le bastion de la Grande Muraille si un all-in arrive."
+    ],
+    "fr": "La Dynastie Jin est très efficace en population grâce aux villageois montés, aux reliques et aux revenus gratuits. Elle veut donc une longue partie, avec raids et défense plutôt que de grands combats.",
+    "en": "Jin Dynasty is very pop-efficient thanks to mounted villagers, relics and free income. It wants a long game, with raids and defense instead of big fights.",
+    "tags": ["dynastie jin", "plan de jeu", "fin de partie", "reliques"], "level": "mid"
+  },
+  {
+    "video": "d_vP08tT3NY", "channel": "Valdy", "kind": "tip",
+    "title": "Dynastie Jin : le bonus de PV des chevaux de pâturage",
+    "context": "Dynastie Jin, pâturages",
+    "steps": [],
+    "fr": "Chaque cheval dans un pâturage donne des PV en plus à la cavalerie. Produire une unité instantanément avec ces chevaux retire ce bonus, donc ne le fais que quand tu as vraiment besoin d'unités tout de suite.",
+    "en": "Each horse in a grassland gives cavalry extra HP. Producing a unit instantly with those horses removes the bonus, so only do it when you really need units right away.",
+    "tags": ["dynastie jin", "paturage", "cavalerie"], "level": "mid"
+  },
+  {
+    "video": "d_vP08tT3NY", "channel": "Valdy", "kind": "reflex",
+    "title": "Dynastie Jin : adapter la composition à l'adversaire",
+    "context": "Dynastie Jin, âge féodal et des châteaux",
+    "steps": [],
+    "fr": "Contre une masse de chevaliers, ajoute des lanciers aux cavaliers lourds. Contre des archers chevaliers, joue plutôt cavaliers légers et arbalétriers que lanciers. Contre une masse d'archers à dos de chameau, fais moins de lanciers et plus de cavaliers légers.",
+    "en": "Against mass knights, add spearmen to heavy cavalry. Against knight-archer, play horsemen and crossbows instead of spears. Against mass camel archers, make fewer spears and more horsemen.",
+    "tags": ["dynastie jin", "composition", "contre"], "level": "mid"
+  },
+  {
+    "video": "oFfv5cHry68", "channel": "Valdy", "kind": "counter",
+    "title": "Ottomans contre Ordre du Dragon : masse d'archers",
+    "context": "Ottomans contre Ordre du Dragon, Hill and Dale, âge des châteaux",
+    "steps": [
+      "Ouvrir standard avec une école militaire, puis féodal ; pousser les cerfs près du forum avec le lancier.",
+      "Scouter : si l'adversaire ne va pas sur la pierre et prend ses cerfs, il ne fera sans doute pas deux forums.",
+      "Passer aux châteaux avec le Palais impérial d'Istanbul, qui double l'expérience du conseil impérial.",
+      "Disputer les reliques et tuer les moines adverses avec la cavalerie.",
+      "Quand l'adversaire joue arbalétriers et lanciers, tout passer en archers avec leurs améliorations, plus quelques sipahis en première ligne.",
+      "Ajouter des écoles militaires avec la pierre, utiliser le grand bombardier tôt et les janissaires pour la poussée.",
+      "Dans les combats, cibler les unités à distance, pas les villageois.",
+      "Tenir les sites sacrés jusqu'à la victoire."
+    ],
+    "fr": "Contre l'Ordre du Dragon en lanciers et arbalétriers, une masse d'archers avec mehters et un peu de première ligne gagne les combats. Le revenu des écoles militaires permet d'accepter des échanges moyens et de revenir plus fort.",
+    "en": "Against Order of the Dragon on spears and crossbows, mass archers with mehters and a bit of frontline win fights. Military school income lets you take mediocre trades and come back stronger.",
+    "tags": ["ottomans", "ordre du dragon", "archers", "ecole militaire", "contre"], "level": "high"
+  },
+  {
+    "video": "oFfv5cHry68", "channel": "Valdy", "kind": "tip",
+    "title": "Tuer l'armée avant les villageois",
+    "context": "Toutes civilisations, combats",
+    "steps": [],
+    "fr": "Pendant un combat, cible d'abord les unités adverses, par exemple les arbalétriers, plutôt que les villageois. Tuer des villageois laisse l'armée adverse gagner le combat.",
+    "en": "During a fight, target enemy units such as crossbows before villagers. Killing villagers lets the enemy army win the fight.",
+    "tags": ["combat", "ciblage", "micro"], "level": "low"
+  },
+  {
+    "video": "oFfv5cHry68", "channel": "Valdy", "kind": "tip",
+    "title": "Ottomans : craindre les deux forums",
+    "context": "Ottomans, début de partie",
+    "steps": [],
+    "fr": "Les Ottomans ont un long temps de mise en place et sortent peu d'unités avant environ 9 minutes. Les jeux à deux forums (Anglais, Abbassides) leur posent le plus de problèmes : scoute tôt la pierre et les cerfs de l'adversaire.",
+    "en": "Ottomans have a long setup and get few units before about 9 minutes. Two-TC plays (English, Abbasid) are their biggest problem, so scout the opponent's stone and deer early.",
+    "tags": ["ottomans", "deux forums", "scouting"], "level": "mid"
+  },
+  {
+    "video": "WZeczqGf9EA", "channel": "Valdy", "kind": "counter",
+    "title": "Abbassides Aile administrative contre Sultanat de Delhi",
+    "context": "Abbassides contre Sultanat de Delhi (Tour de la Victoire), carte King of the Hill, analyse de tournoi",
+    "steps": [
+      "Ne pas faire deux forums dans ce matchup : la pression de Delhi est trop forte.",
+      "Passer en féodal avec l'Aile administrative, qui ajoute la moitié des bonus d'âge d'or.",
+      "Doubler les écuries pour jouer cavaliers légers et archers à dos de chameau, plus une archerie.",
+      "Bloquer la capture du site sacré avec des cavaliers légers et attaquer les villageois pour attirer l'armée adverse.",
+      "Prendre et murer un côté de la carte pour sa nourriture.",
+      "Passer aux châteaux en créant une diversion, puis jouer chevaliers, ghulams et archers améliorés."
+    ],
+    "fr": "Sur une carte à un seul site sacré, l'Abbasside en Aile administrative peut négliger le site sacré, prendre une grosse avance économique et utiliser sa mobilité pour promener l'armée de Delhi.",
+    "en": "On a single-sacred-site map, an Administration Wing Abbasid can ignore the sacred site, build a big economic lead and use mobility to drag Delhi's army around.",
+    "tags": ["abbassides", "delhi", "aile administrative", "king of the hill", "contre"], "level": "high"
+  },
+  {
+    "video": "WZeczqGf9EA", "channel": "Valdy", "kind": "tip",
+    "title": "Ne pas grouper les éclaireurs avec la cavalerie rapide",
+    "context": "Toutes civilisations, contrôle des unités",
+    "steps": [],
+    "fr": "Dans un même groupe, toutes les unités avancent à la vitesse de la plus lente. Des cavaliers légers groupés avec un éclaireur ralentissent et se font frapper gratuitement par des cavaliers ennemis.",
+    "en": "In one control group all units move at the slowest unit's speed. Horsemen grouped with a scout slow down and get hit for free by enemy horsemen.",
+    "tags": ["micro", "groupes de controle", "cavalerie"], "level": "low"
+  },
+  {
+    "video": "WZeczqGf9EA", "channel": "Valdy", "kind": "tip",
+    "title": "Sultanat de Delhi : Tour de la Victoire et site sacré",
+    "context": "Sultanat de Delhi, âge féodal",
+    "steps": [],
+    "fr": "La Tour de la Victoire donne une forge immédiate : la première amélioration arrive vers 7:30, au même moment que la sanctité pour le premier site sacré. Un site sacré rapporte 125 or par minute à Delhi, à mettre en érudits ou au marché.",
+    "en": "Tower of Victory gives an instant blacksmith: the first upgrade lands around 7:30, together with Sanctity for the first sacred site. A sacred site gives Delhi 125 gold per minute, to spend on scholars or at the market.",
+    "tags": ["delhi", "tour de la victoire", "site sacre", "timing"], "level": "mid"
+  },
+  {
+    "video": "WZeczqGf9EA", "channel": "Valdy", "kind": "tip",
+    "title": "Delhi : murer avec l'infanterie",
+    "context": "Sultanat de Delhi, âge féodal",
+    "steps": [],
+    "fr": "L'infanterie de Delhi peut construire des murs : sécurise la carte sans retirer de villageois, puis joue des archers derrière les murs qui servent de première ligne.",
+    "en": "Delhi infantry can build walls: secure the map without pulling villagers, then play archers behind walls that act as frontline.",
+    "tags": ["delhi", "murs", "infanterie"], "level": "mid"
+  },
+  {
+    "video": "2ZLB4sGsv5g", "channel": "VicentiN", "kind": "build",
+    "title": "Sultanat de Delhi : Dôme de la Foi puis Maison du savoir",
+    "context": "Sultanat de Delhi, âge sombre à châteaux, contre IA difficile pour l'exemple",
+    "steps": [
+      "Construire moulin, mosquée et maison à l'âge sombre ; 5 villageois récoltent 50 bois, puis tout sur la nourriture.",
+      "8 villageois sur la nourriture, puis 3 à l'or avec le camp de mineurs.",
+      "Lancer toutes les recherches dès que les bâtiments sont prêts (elles sont gratuites) ; mettre des érudits dans la mosquée pour les accélérer.",
+      "Passer en féodal avec le Dôme de la Foi et 4 villageois ; ensuite 4 sur la nourriture, le reste au bois, garder 3 à l'or pour les érudits.",
+      "Camp de bûcherons tôt pour ses améliorations ; dès le féodal, interrompre la recherche en cours pour lancer la sanctité (la progression est conservée).",
+      "Construire une écurie et y mettre un érudit, produire des cavaliers légers de Delhi ; archerie en général, caserne si l'adversaire fait de la cavalerie lourde.",
+      "Après environ 5 érudits, retirer les villageois de l'or ; vers 10-11 villageois au bois, le reste peut aller sur la nourriture.",
+      "Envoyer un érudit par site sacré et viser au moins deux sites sacrés.",
+      "Passer aux châteaux avec la Maison du savoir, faire toutes ses recherches, prendre les reliques et passer à éléphants de guerre et archers."
+    ],
+    "fr": "Build Delhi orienté âge des châteaux : le Dôme de la Foi rend les érudits moins chers pour accélérer les recherches gratuites et prendre les sites sacrés. Ensuite, éléphants de guerre et archers forment le cœur de l'armée.",
+    "en": "Castle-oriented Delhi build: Dome of Faith makes scholars cheaper to speed up free research and take sacred sites. Then war elephants and archers form the core of the army.",
+    "tags": ["delhi", "dome de la foi", "erudits", "build order", "elephants"], "level": "mid"
+  },
+  {
+    "video": "2ZLB4sGsv5g", "channel": "VicentiN", "kind": "tip",
+    "title": "Delhi : choisir quand construire la forge",
+    "context": "Sultanat de Delhi, âge féodal",
+    "steps": [],
+    "fr": "Contre une civ qui frappe tôt (Jeanne d'Arc par exemple), ne construis pas la forge tout de suite : ouvre plutôt écurie et caserne. Contre une civ plus lente, une forge tôt fait avancer plus vite les améliorations gratuites.",
+    "en": "Against a civ that hits early (Jeanne d'Arc for example), don't build the blacksmith right away: open stable and barracks instead. Against a slower civ, an early blacksmith gets the free upgrades done sooner.",
+    "tags": ["delhi", "forge", "feodal"], "level": "mid"
+  },
+  {
+    "video": "2ZLB4sGsv5g", "channel": "VicentiN", "kind": "tip",
+    "title": "Delhi : nombre d'érudits par âge",
+    "context": "Sultanat de Delhi, toute la partie",
+    "steps": [],
+    "fr": "Viser au moins 5 érudits à l'âge sombre, 10 en féodal, 15 aux châteaux et 20 en impérial pour accélérer les recherches. Construire une nouvelle mosquée quand les autres sont pleines.",
+    "en": "Aim for at least 5 scholars in Dark Age, 10 in Feudal, 15 in Castle and 20 in Imperial to speed up research. Build a new mosque when the others are full.",
+    "tags": ["delhi", "erudits", "mosquee", "recherches"], "level": "mid"
+  },
+  {
+    "video": "2ZLB4sGsv5g", "channel": "VicentiN", "kind": "tip",
+    "title": "Delhi : plusieurs archeries pour l'amélioration d'unité",
+    "context": "Sultanat de Delhi, âge des châteaux",
+    "steps": [],
+    "fr": "Construis une archerie de plus pour faire l'amélioration des archers pendant que les autres continuent à produire. Même logique avec une écurie en plus si tu améliores les cavaliers.",
+    "en": "Build an extra archery range to research the archer upgrade while the others keep producing. Same logic with an extra stable if you upgrade horsemen.",
+    "tags": ["delhi", "production", "ameliorations"], "level": "mid"
+  },
+  {
+    "video": "2ZLB4sGsv5g", "channel": "VicentiN", "kind": "reflex",
+    "title": "Sortir sur une ressource : poser une tour",
+    "context": "Toutes civilisations, expansion",
+    "steps": [],
+    "fr": "Quand tu envoies des villageois sur des baies ou une ressource éloignée, construis une tour à côté. Ne quitte jamais ta base pour récolter sans défense sur place.",
+    "en": "When you send villagers to berries or a remote resource, build a tower next to it. Never leave your base to gather without defenses there.",
+    "tags": ["tour", "expansion", "defense"], "level": "low"
+  },
+  {
+    "video": "G6DCU_F_gD0", "channel": "VortiX", "kind": "build",
+    "title": "Horde d'or : spam féodal de trois unités",
+    "context": "Horde d'or (variante mongole), âge sombre à féodal",
+    "steps": [
+      "Départ : 4 villageois sur la nourriture, 1 construit l'ovoo sur la pierre la plus proche ; ralliement nourriture.",
+      "Le constructeur de l'ovoo pose ensuite la tente d'or en direction de la base adverse, à portée du forum.",
+      "Quand la tente est à moitié, un villageois de la nourriture construit le camp de mineurs (ger) ; le constructeur de la tente le rejoint : 2 sur l'or ; ralliement toujours nourriture.",
+      "Les 200 or arrivent à peu près en même temps que les 400 nourriture ; VortiX préfère éviter les chariots de construction, viables mais qui laissent moins de bois.",
+      "Pendant le passage : 6 sur la nourriture, 4 au bois, 1 de la nourriture vers l'or (3 à l'or) ; ralliement bois et ne plus jamais le déplacer.",
+      "Vers 10 % de fin de passage, un villageois de la nourriture construit le deuxième ovoo ; prendre la brouette tôt.",
+      "Quand le deuxième ovoo est presque fini, 4 villageois du bois et son constructeur vont sur un seul troupeau de cerfs ; techniques de survie et tour juste à côté.",
+      "Construire tous les bâtiments militaires autour de cette tour (bonus de vitesse de production) : caserne puis archerie ; amélioration du bois.",
+      "Produire en continu lanciers, archers et Torguuds dès que la pierre est là.",
+      "Premier enclos tôt avec 4 villageois du bois, puis forge, puis un enclos à chaque surplus de 275 bois, autour du forum."
+    ],
+    "fr": "La Horde d'or monte lentement aux châteaux, donc elle spamme trois types d'unités en féodal grâce au bonus de production de la tour. Le Torguud, cavalerie lourde sans or, est la pièce centrale.",
+    "en": "Golden Horde ages to Castle slowly, so it spams three unit types in Feudal thanks to the tower's production bonus. The Torguud, gold-free heavy cavalry, is the centerpiece.",
+    "tags": ["horde d'or", "torguud", "ovoo", "build order", "feodal"], "level": "mid"
+  },
+  {
+    "video": "G6DCU_F_gD0", "channel": "VortiX", "kind": "plan",
+    "title": "Horde d'or : finir en féodal ou passer aux châteaux",
+    "context": "Horde d'or, fin de féodal et passage aux châteaux",
+    "steps": [
+      "Ne pas sortir de la base trop tôt : harceler avec les unités mobiles et attendre les deux améliorations de forge.",
+      "Prendre d'abord l'attaque à distance puis l'armure ; armure d'abord si on a peu d'archers.",
+      "Pousser fort et chercher à finir la partie en féodal.",
+      "Si l'adversaire tient, passer aux châteaux avec le Yasak moscovite, qui améliore d'un coup toutes les unités lourdes ; contre une civ qui s'enferme avec deux forums, l'ovoo à reliques peut être meilleur.",
+      "Dès le clic de passage, poser deux écuries autour de la tour et passer à keshiks, archers et arbalétriers."
+    ],
+    "fr": "La Horde d'or cherche à gagner en féodal avec une armée nombreuse et améliorée. Si cela échoue, le passage aux châteaux avec deux écuries prêtes permet de basculer vite sur les keshiks.",
+    "en": "Golden Horde tries to win in Feudal with a large, upgraded army. If that fails, aging to Castle with two stables ready allows a fast switch to keshiks.",
+    "tags": ["horde d'or", "keshik", "plan de jeu", "chateaux"], "level": "mid"
+  },
+  {
+    "video": "G6DCU_F_gD0", "channel": "VortiX", "kind": "reflex",
+    "title": "Horde d'or : ovoo qui va être détruit",
+    "context": "Horde d'or, âge sombre ou féodal",
+    "steps": [],
+    "fr": "Si l'ovoo est à portée du forum, répare-le. Sinon, quand il descend vers 30 % de vie, envoie discrètement un villageois ailleurs pour en reconstruire un dès qu'il tombe, loin de l'éclaireur adverse.",
+    "en": "If the ovoo is in Town Center range, repair it. Otherwise, when it drops to about 30% health, quietly send a villager elsewhere to rebuild one as soon as it falls, away from the enemy scout.",
+    "tags": ["horde d'or", "ovoo", "defense"], "level": "mid"
+  },
+  {
+    "video": "G6DCU_F_gD0", "channel": "VortiX", "kind": "tip",
+    "title": "Laisser le point de ralliement fixe",
+    "context": "Toutes civilisations, macro",
+    "steps": [],
+    "fr": "Plutôt que de déplacer sans cesse le point de ralliement du forum, laisse-le sur le bois et déplace les villageois depuis le bois vers ce qui manque. C'est plus simple et plus efficace.",
+    "en": "Instead of constantly moving the Town Center rally point, keep it on wood and move villagers from wood to whatever is missing. It is simpler and more efficient.",
+    "tags": ["macro", "ralliement", "economie"], "level": "low"
+  },
+  {
+    "video": "G6DCU_F_gD0", "channel": "VortiX", "kind": "counter",
+    "title": "Horde d'or contre Rus qui passe aux châteaux avant",
+    "context": "Horde d'or contre Rus, féodal contre châteaux",
+    "steps": [
+      "Spammer l'armée en féodal et attendre que le Rus veuille passer d'âge.",
+      "Réduire au maximum son nombre d'unités avant qu'il ait ses améliorations.",
+      "Passer d'âge quand son timing d'attaque est passé.",
+      "Profiter de sa transition vers les fermes, pendant laquelle il produit peu, pour engager.",
+      "Passer aux arbalétriers contre ses chevaliers puis spammer les keshiks d'élite."
+    ],
+    "fr": "Contre un Rus qui atteint les châteaux en premier, la Horde d'or réduit son armée pendant qu'il n'a pas d'améliorations. Les enclos posés tôt évitent le creux de nourriture que subit l'adversaire.",
+    "en": "Against a Rus who reaches Castle first, Golden Horde trims their army while they lack upgrades. Early pens avoid the food gap the opponent suffers.",
+    "tags": ["horde d'or", "rus", "contre", "arbaletriers"], "level": "mid"
+  },
+  {
+    "video": "wHXYEzL2hCI", "channel": "VortiX", "kind": "build",
+    "title": "Japonais : Koka, shinobis et cavaliers puis samouraïs montés",
+    "context": "Japonais, âge sombre à châteaux, carte terrestre",
+    "steps": [
+      "Départ : 3 sur la nourriture, 2 au bois, 1 construit la caserne puis une maison près des baies ; ralliement nourriture.",
+      "Cerfs seulement contre une civ passive (Maliens, Abbassides), pas contre une civ agressive.",
+      "Deux lanciers vont harceler l'or adverse (plus seulement contre des Mongols qui font aussi des lanciers).",
+      "À 8 sur la nourriture, un villageois du bois pose le camp de mineurs : 2 puis 3 sur l'or ; prendre la brouette.",
+      "Ralliement moutons ; après la brouette, envoyer 7-8 villageois sur les baies ; maisons toujours à portée du forum.",
+      "Passer en féodal avec Koka et 4 villageois ; 5 sur les baies, au moins 5 au bois ; les 4 qui finissent les baies vont à l'or.",
+      "En féodal : écurie en laissant de la place pour les fermes, 2 shinobis en plus, camp de bûcherons, 3 au bois.",
+      "Faire au total 3 shinobis et 3 cavaliers légers, puis l'armure à distance.",
+      "Améliorer le forum avec la pierre, passer aux châteaux vers 8:00 (vers 7:40 avec les cerfs) avec au moins 12 villageois ; garder le bois pour le monastère.",
+      "Aux châteaux : 12 sur l'or, 13 à 15 sur la nourriture, ralliement bois ; yorishiro dans l'écurie, puis dans l'archerie, puis le forum, puis un bâtiment économique ; produire des samouraïs montés."
+    ],
+    "fr": "Nouvelle façon de jouer Japonais : quelques unités féodales seulement pour contrôler la carte, puis l'âge des châteaux environ une minute plus tard qu'un fast castle classique mais sans être inquiété.",
+    "en": "New way to play Japanese: just a few Feudal units for map control, then Castle Age about a minute later than a classic fast castle but without being threatened.",
+    "tags": ["japonais", "koka", "shinobi", "samourai monte", "build order"], "level": "mid"
+  },
+  {
+    "video": "wHXYEzL2hCI", "channel": "VortiX", "kind": "tip",
+    "title": "Japonais : saboter les bâtiments militaires avec les shinobis",
+    "context": "Japonais, âge féodal",
+    "steps": [],
+    "fr": "Les shinobis tuent très vite les lanciers et peuvent saboter les bâtiments militaires adverses, souvent posés hors de portée du forum. Accepte de prendre un peu de tirs du forum s'il le faut, puis recule avec le saut.",
+    "en": "Shinobi kill spearmen very fast and can sabotage enemy military buildings, often placed outside Town Center range. Accept some Town Center fire if needed, then retreat with the blink.",
+    "tags": ["japonais", "shinobi", "sabotage"], "level": "mid"
+  },
+  {
+    "video": "wHXYEzL2hCI", "channel": "VortiX", "kind": "tip",
+    "title": "Harceler avec les lanciers sans s'acharner",
+    "context": "Toutes civilisations, âge sombre",
+    "steps": [],
+    "fr": "Avec des lanciers de harcèlement, il suffit de refuser une ressource clé comme l'or. Reste sur place plutôt que de partir chercher ailleurs dès que les villageois fuient, sinon ils reviennent tout de suite.",
+    "en": "With harassing spearmen, denying one key resource such as gold is enough. Stay there instead of leaving as soon as villagers run, or they come straight back.",
+    "tags": ["harcelement", "lanciers", "or"], "level": "low"
+  },
+  {
+    "video": "wHXYEzL2hCI", "channel": "VortiX", "kind": "reflex",
+    "title": "Japonais : mauvais début, tours sur l'or",
+    "context": "Japonais, âge féodal",
+    "steps": [],
+    "fr": "Si le début se passe mal et que tu ne contrôles pas la carte, construis des tours sur ton or et passe aux châteaux avec ces tours en place.",
+    "en": "If the start goes badly and you lack map control, build towers on your gold and age up to Castle with them in place.",
+    "tags": ["japonais", "tour", "defense", "passage d'age"], "level": "mid"
+  },
+  {
+    "video": "f-BzxMnvN-Y", "channel": "VortiX", "kind": "build",
+    "title": "Ordre du Dragon : cerfs puis château rapide au Burgrave",
+    "context": "Ordre du Dragon, âge sombre à châteaux ; vidéo en arabe (traduction automatique)",
+    "steps": [
+      "Mettre les villageois sur les moutons pendant que l'éclaireur cherche les cerfs ; contre une civ qui ouvre aux lanciers, récolter un peu de bois pour une tour avant d'aller aux cerfs.",
+      "3 villageois à l'or au lieu de 2, pour payer les techniques de survie ; le premier construit une maison avant le camp de mineurs.",
+      "Moulin sur les cerfs, techniques de survie dès qu'il est fini ; contre une civ passive, pousser les cerfs vers le moulin avec l'éclaireur.",
+      "Ralliement moutons, puis ralliement bois (un arbre puis le camp de bûcherons).",
+      "Landmark féodal : presque toujours Aix-la-Chapelle ; Palais de Meinwerk seulement si cerfs et or sont loin du bois.",
+      "Construire le landmark avec 3 villageois de la nourriture (1 seul contre une civ qui fait un fast castle).",
+      "Ensuite un constructeur retourne aux moutons, un pose une tour sur l'or puis mine, le dernier va à l'or ; 3 au bois pour le camp, les maisons et la tour.",
+      "Vers 4:00, scouter la base adverse ; si une écurie produit, ramener les villageois des cerfs aux moutons.",
+      "Meurtrières sur la tour seulement si nécessaire (3 villageois sur la pierre).",
+      "Passer aux châteaux avec 8 villageois, 7 restant sur la nourriture ; ensuite 12 sur la nourriture, 8 sur l'or, ralliement bois.",
+      "Burgrave dans presque tous les cas ; Regnitz plus écurie seulement contre deux forums.",
+      "Aux châteaux : monastère tout de suite, lanciers (2 puis amélioration), moines, puis arbalétriers, hommes d'armes et Guerriers inspirés."
+    ],
+    "fr": "Build de l'Ordre du Dragon qui vise l'âge des châteaux au plus vite avec le Burgrave, puis inonde la carte d'infanterie dorée. Le Burgrave rend les unités moins chères et plus rapides, ce qui vaut mieux que Regnitz sauf avec au moins quatre reliques.",
+    "en": "Order of the Dragon build that rushes Castle Age with the Burgrave, then floods the map with gilded infantry. The Burgrave makes units cheaper and faster, which beats Regnitz unless you hold at least four relics.",
+    "tags": ["ordre du dragon", "burgrave", "fast castle", "build order", "infanterie"], "level": "mid"
+  },
+  {
+    "video": "f-BzxMnvN-Y", "channel": "VortiX", "kind": "plan",
+    "title": "Ordre du Dragon : composition dorée aux châteaux",
+    "context": "Ordre du Dragon, âge des châteaux ; vidéo en arabe (traduction automatique)",
+    "steps": [
+      "Lanciers dorés si l'adversaire a de la cavalerie, sinon hommes d'armes dorés et arbalétriers dorés.",
+      "Archers dorés plutôt qu'arbalétriers contre une masse d'archers montés, par exemple Rus.",
+      "Ajouter des archeries, trois casernes au maximum suffisent avec le Burgrave.",
+      "Placer les reliques dans les tours si besoin, un seul monastère suffit.",
+      "Prioriser les unités et les moines avant les améliorations économiques ; ajouter l'amélioration de PV des hommes d'armes.",
+      "Avec l'or des reliques, Guerriers inspirés et prélats en continu."
+    ],
+    "fr": "Lanciers, hommes d'armes et arbalétriers dorés avec prélats forment une des meilleures compositions de l'âge des châteaux. On adapte seulement le type de tireur à l'adversaire.",
+    "en": "Gilded spearmen, men-at-arms and crossbows with prelates form one of the best Castle Age compositions. Only adapt the ranged unit to the opponent.",
+    "tags": ["ordre du dragon", "composition", "unites dorees", "prelat"], "level": "mid"
+  },
+  {
+    "video": "UqhH3eRx8kM", "channel": "VortiX", "kind": "build",
+    "title": "Sultanat de Delhi : ouverture Tour de la Victoire",
+    "context": "Sultanat de Delhi, âge sombre et féodal ; vidéo en arabe (traduction automatique)",
+    "steps": [
+      "Départ : 5 villageois au bois, 1 construit la mosquée ; le premier nouveau villageois fait une maison puis va aux moutons.",
+      "Après 50 bois, les 5 du bois vont aux moutons ; 3 construisent le moulin ; les 2 villageois suivants construisent le camp de mineurs.",
+      "Mosquée : lancer les recherches habituelles ; moulin : brouette tout de suite.",
+      "Mettre vite 3 villageois à l'or pour avoir 135 or et produire un deuxième érudit ; ensuite 8 sur les moutons.",
+      "Passer en féodal avec la Tour de la Victoire construite par 4 villageois ; 2 villageois des moutons vont au bois en finissant d'abord l'arbre abattu.",
+      "Lancer le deuxième érudit à 135 or pour qu'il sorte à l'arrivée en féodal ; puis retirer les 3 de l'or (2 au bois, 1 à la nourriture) : 7 au bois.",
+      "En féodal : sanctité d'abord à la mosquée, puis recherches du moulin, du camp de bûcherons et du camp de mineurs ; à la Tour, attaque à distance puis armure.",
+      "Écurie tout de suite avec un érudit dedans jusqu'à 3 cavaliers légers, puis il retourne à la mosquée.",
+      "Caserne si l'adversaire fait de la cavalerie, archerie s'il fait des lanciers ; à terme les trois.",
+      "Aucun villageois à l'or : prendre les sites sacrés un par un avec un seul érudit très protégé.",
+      "Ensuite produire des érudits avec l'or des sites, une nouvelle mosquée à 5 érudits ; vers la fin de l'amélioration des éclaireurs, passer environ 7 villageois du bois à la nourriture (cerfs et baies), avec une tour sur les baies lointaines."
+    ],
+    "fr": "La Tour de la Victoire donne une forge gratuite et plus de vitesse d'attaque à l'infanterie, mais on garde les cavaliers légers pour le contrôle de la carte. Toute l'économie va au bois et à la nourriture, donc perdre l'érudit des sites sacrés peut coûter la partie.",
+    "en": "Tower of Victory gives a free blacksmith and more infantry attack speed, but you keep horsemen for map control. The whole economy goes to wood and food, so losing the sacred-site scholar can lose the game.",
+    "tags": ["delhi", "tour de la victoire", "erudits", "build order", "feodal"], "level": "mid"
+  },
+  {
+    "video": "UqhH3eRx8kM", "channel": "VortiX", "kind": "reflex",
+    "title": "Delhi : soigner les villageois harcelés avec l'érudit",
+    "context": "Sultanat de Delhi, âge sombre, contre ouverture aux lanciers",
+    "steps": [],
+    "fr": "Si un ou deux lanciers attaquent l'or ou les moutons, fais sortir l'érudit de la mosquée et soigne les villageois. Contre trois lanciers ou plus, cela ne suffit plus.",
+    "en": "If one or two spearmen attack gold or sheep, take the scholar out of the mosque and heal villagers. Against three or more spearmen, this is no longer enough.",
+    "tags": ["delhi", "erudit", "soin", "defense"], "level": "mid"
+  },
+  {
+    "video": "UqhH3eRx8kM", "channel": "VortiX", "kind": "tip",
+    "title": "Raid à deux cavaliers plutôt qu'un",
+    "context": "Toutes civilisations, âge féodal, raids",
+    "steps": [],
+    "fr": "Avec un seul cavalier, l'adversaire a le temps de réagir. Avec deux, s'il ne réagit pas tout de suite, il perd un villageois. Crée d'abord une diversion ailleurs puis frappe l'or.",
+    "en": "With a single rider, the opponent has time to react. With two, if they don't react instantly, they lose a villager. Create a diversion elsewhere first, then hit the gold.",
+    "tags": ["raid", "cavalerie", "diversion"], "level": "low"
+  }
+]

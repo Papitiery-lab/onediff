@@ -1,0 +1,504 @@
+[
+  {
+    "video": "T_t8ouW5lho", "channel": "Alfonso_Empires_AOE4", "kind": "counter",
+    "title": "Saint-Empire (miroir) : punir un double TC par une ruée d'hommes d'armes",
+    "context": "Saint-Empire romain germanique contre Saint-Empire qui joue double centre-ville, Feudal ; partiel",
+    "steps": [
+      "Faire monter l'âge féodal avec un seul villageois : le landmark n'a pas besoin d'être vite construit",
+      "Garder le prélat pour inspirer les villageois pendant l'ouverture",
+      "Éclaireur sur la base adverse : repérer s'il reste peu sur l'or ou pose un second TC, et où son or est exposé",
+      "Poser deux maisons d'avance avant la production",
+      "Construire le Palais du Burgrave et produire des hommes d'armes sans arrêt",
+      "Rechercher l'armure contre les flèches",
+      "Plonger sur les villageois aux baies, à l'or et au bois, tuer ce qui sort du TC",
+      "Continuer la production jusqu'à ce que son économie s'effondre"
+    ],
+    "fr": "Contre un Saint-Empire qui prend un second centre-ville, une montée rapide vers le Palais du Burgrave avec des hommes d'armes en continu suffit à le punir. Il faut attaquer tôt et sans relâche les points de récolte hors de portée du TC.",
+    "en": "Against an HRE opponent going a second town center, a quick age-up into the Burgrave Palace with nonstop men-at-arms punishes it. Hit early and keep raiding every resource outside town center range.",
+    "tags": ["saint-empire", "hre", "miroir", "double-tc", "hommes-d-armes", "burgrave"], "level": "low"
+  },
+  {
+    "video": "WJvlarM_VtE", "channel": "Alfonso_Empires_AOE4", "kind": "counter",
+    "title": "Contre Jeanne d'Arc chevaliers : ne pas investir dans des cavaliers",
+    "context": "Contre Jeanne d'Arc qui joue chevaliers et Jeanne en version corps à corps, Feudal ; leçon tirée d'une défaite, partiel",
+    "steps": [
+      "Prévoir des chevaliers dans sa base dès le féodal",
+      "Rechercher tôt l'amélioration de dégâts des lanciers à la forge",
+      "Protéger la récolte de baies avec une tour et fermer l'entrée de la ligne de bois par un mur",
+      "Produire piquiers et arbalétriers, pas des cavaliers légers qui ne servent à rien ici",
+      "S'étendre vers d'autres ressources pour ne pas rester enfermé, et monter à l'âge des châteaux"
+    ],
+    "fr": "Face à Jeanne d'Arc en chevaliers, dépenser dans des écuries et des cavaliers est un gaspillage. Les piquiers et arbalétriers, une tour sur les baies et un mur sur la ligne de bois tiennent mieux.",
+    "en": "Against a knight-based Jeanne d'Arc, spending on stables and horsemen is wasted. Spearmen, crossbowmen, a tower over the berries and a wall on the woodline hold much better.",
+    "tags": ["jeanne-d-arc", "chevaliers", "piquiers", "arbaletriers", "defense"], "level": "low"
+  },
+  {
+    "video": "xNU_odTvqrw", "channel": "Alfonso_Empires_AOE4", "kind": "counter",
+    "title": "Saint-Empire contre Delhi en cavaliers : piquiers puis hommes d'armes",
+    "context": "Saint-Empire romain germanique contre Sultanat de Delhi qui ouvre écurie et cavaliers, Feudal ; partiel",
+    "steps": [
+      "Placer la chapelle près de la pierre pour contrôler le milieu",
+      "Repérer l'écurie adverse avec l'éclaireur",
+      "Monter féodal et produire beaucoup de piquiers",
+      "Laisser ses cavaliers se faire tuer par les piquiers près de la base",
+      "Ajouter des hommes d'armes et aller raser ses bâtiments quand il a quitté son or",
+      "Reculer si des archers arrivent, puis revenir avec plus d'hommes d'armes"
+    ],
+    "fr": "Quand Delhi ouvre en cavaliers, une masse de piquiers les neutralise, puis des hommes d'armes vont raser sa base pendant qu'il est hors de son or.",
+    "en": "When Delhi opens horsemen, a mass of spearmen shuts them down, then men-at-arms can raze his base while he is off gold.",
+    "tags": ["saint-empire", "delhi", "piquiers", "hommes-d-armes", "cavaliers"], "level": "low"
+  },
+  {
+    "video": "_kuyaH52JUA", "channel": "Alfonso_Empires_AOE4", "kind": "plan",
+    "title": "Saint-Empire miroir : encaisser l'attaque puis gagner à la production",
+    "context": "Saint-Empire romain germanique contre Saint-Empire, Arabie sèche sans cerfs, Feudal puis Castle",
+    "steps": [
+      "Repérer son landmark féodal agressif et préparer la défense",
+      "Poser des tours et produire ses propres hommes d'armes, les archers ne font rien aux hommes d'armes",
+      "Soigner l'armée avec le prélat entre deux combats",
+      "Monter avec le Palais du Burgrave pour produire plus vite que lui",
+      "Diviser l'armée : un groupe sur son bâtiment de production, le reste sur ses fermes",
+      "Prendre les améliorations et pousser tant que sa production est détruite"
+    ],
+    "fr": "Dans le miroir Saint-Empire, défendre avec tours et hommes d'armes puis le dépasser en production grâce au Palais du Burgrave. Attaquer ensuite en deux groupes, bâtiment de production et fermes.",
+    "en": "In the HRE mirror, defend with towers and men-at-arms, then out-produce him through the Burgrave Palace. Then attack in two groups, his production building and his farms.",
+    "tags": ["saint-empire", "miroir", "burgrave", "production", "defense"], "level": "low"
+  },
+  {
+    "video": "8YXuqhURuD4", "channel": "Clumsy_Goldfish", "kind": "build",
+    "title": "Templiers : agression féodale Royaume de France (chevaliers templiers et archers)",
+    "context": "Templiers, cartes terrestres, alternative au double TC ; âge féodal avec le Royaume de France",
+    "steps": [
+      "Ramener les moutons au TC puis envoyer l'éclaireur sur la carte",
+      "Les 7 premiers villageois sur les moutons",
+      "Le 8e construit une maison et un camp de mineur à l'or",
+      "Trois villageois au total sur l'or, puis tout le reste au bois",
+      "Pas de pierre, pas de second TC",
+      "Produire 14 villageois avant de cliquer la montée d'âge",
+      "Pendant la montée, déplacer les villageois de l'or puis de la nourriture vers le bois (environ 4 nourriture, 10 bois)",
+      "Monter avec le Royaume de France",
+      "Acheter tout de suite la technologie qui active les pèlerins (beaucoup de bois)",
+      "Écurie puis champ de tir avant 4 minutes",
+      "Produire Chevaliers et archers en continu et attaquer"
+    ],
+    "fr": "Ouverture 7 nourriture, 3 or, reste au bois, 14 villageois puis Royaume de France. On débloque aussitôt les pèlerins pour un revenu d'or gratuit et on pose écurie et champ de tir avant 4 minutes pour une pression Chevalier et archers.",
+    "en": "Open 7 food, 3 gold, rest on wood, 14 villagers then Kingdom of France. Unlock pilgrims right away for free gold income and drop a stable and archery range before 4 minutes for Chevalier-archer pressure.",
+    "tags": ["templiers", "royaume-de-france", "chevalier", "feudal", "pelerins", "build"], "level": "mid"
+  },
+  {
+    "video": "8YXuqhURuD4", "channel": "Clumsy_Goldfish", "kind": "build",
+    "title": "Templiers : agression féodale Antioche (sergents et cavaliers)",
+    "context": "Templiers, âge féodal avec Antioche, contre une civ qui ne joue pas archers",
+    "steps": [
+      "Même ouverture : 7 nourriture, 3 or (le premier fait maison et camp de mineur), puis tout au bois",
+      "14 villageois avant de monter l'âge",
+      "Pendant la montée, tout le monde au bois pour payer la technologie des pèlerins",
+      "Monter avec Antioche (+15 % de dégâts au corps à corps pour toute la partie)",
+      "Caserne puis écurie",
+      "Envoyer les sergents en continu sur la carte, garder l'adversaire dans sa base pour protéger les pèlerins",
+      "Prendre +1 armure à distance puis les dégâts au corps à corps à la forge"
+    ],
+    "fr": "Même ouverture que la version France, mais avec Antioche et une caserne pour les sergents. Les sergents font de gros dégâts aux bâtiments, béliers, piquiers et cavaliers.",
+    "en": "Same opening as the France version, but going Antioch with a barracks for Serjeants. Serjeants deal heavy damage to buildings, rams, spearmen and horsemen.",
+    "tags": ["templiers", "antioche", "sergent", "feudal", "build"], "level": "mid"
+  },
+  {
+    "video": "8YXuqhURuD4", "channel": "Clumsy_Goldfish", "kind": "tip",
+    "title": "Templiers : choisir entre Royaume de France et Antioche",
+    "context": "Templiers, choix de l'âge féodal",
+    "steps": [],
+    "fr": "Contre une civ d'archers (Anglais, Maison de Lancastre, Templiers), prendre le Royaume de France car les sergents n'ont pas d'armure à distance. Si la partie doit finir en féodal ou début château, France ; si elle doit durer, Antioche, dont le bonus au corps à corps grandit avec les unités tardives.",
+    "en": "Against an archer civ (English, House of Lancaster, Templars), pick Kingdom of France since Serjeants have no ranged armor. If the game should end in Feudal or early Castle, France; if it will go long, Antioch, whose melee bonus scales with late units.",
+    "tags": ["templiers", "royaume-de-france", "antioche", "choix-d-age"], "level": "mid"
+  },
+  {
+    "video": "8YXuqhURuD4", "channel": "Clumsy_Goldfish", "kind": "tip",
+    "title": "Chevalier templier : aura de PV et armure à prendre tôt",
+    "context": "Templiers, unité Chevalier (Royaume de France)",
+    "steps": [],
+    "fr": "Chaque Chevalier gagne +1 PV max par cavalier lourd allié à portée, donc la masse les rend très solides. Ils ont une armure de mêlée et à distance de moins qu'un chevalier normal : prendre tôt +1 armure à distance contre les archers. À éviter contre les Français et Jeanne d'Arc, dont les chevaliers royaux les battent.",
+    "en": "Each Chevalier gets +1 max HP per allied heavy cavalry in range, so massing makes them very tanky. They have one less melee and ranged armor than a normal knight: get +1 ranged armor early against archers. Avoid them versus French and Jeanne d'Arc, whose Royal Knights beat them.",
+    "tags": ["templiers", "chevalier", "armure", "aura"], "level": "mid"
+  },
+  {
+    "video": "8YXuqhURuD4", "channel": "Clumsy_Goldfish", "kind": "reflex",
+    "title": "Raids de cavaliers pendant ton attaque : textiles et brouette",
+    "context": "Agression féodale (exemple Templiers contre Japonais)",
+    "steps": [],
+    "fr": "Si l'adversaire répond à ta pression par des raids de cavaliers, prends textiles et brouette et laisse deux ou trois piquiers dispersés dans l'économie. Les villageois survivent et tes unités rentrent finir les cavaliers.",
+    "en": "If the opponent answers your pressure with horsemen raids, get Textiles and Wheelbarrow and leave two or three spearmen spread through your eco. Villagers survive and your units come back to finish the horsemen.",
+    "tags": ["raid", "textiles", "brouette", "defense", "cavaliers"], "level": "mid"
+  },
+  {
+    "video": "8YXuqhURuD4", "channel": "Clumsy_Goldfish", "kind": "reflex",
+    "title": "Adapter la compo chevaliers-archers selon sa réponse",
+    "context": "Templiers en féodal contre Japonais",
+    "steps": [],
+    "fr": "S'il répond piquiers et cavaliers, ajouter des piquiers à soi. S'il passe en archers Yumi et piquiers, couper les piquiers, poser des champs de tir en plus, mettre des villageois au bois et prendre l'armure à distance.",
+    "en": "If he answers with spearmen and horsemen, add your own spearmen. If he switches to Yumi archers and spearmen, stop spearmen, add archery ranges, move villagers to wood and get ranged armor.",
+    "tags": ["templiers", "adaptation", "archers", "piquiers", "japonais"], "level": "mid"
+  },
+  {
+    "video": "8YXuqhURuD4", "channel": "Clumsy_Goldfish", "kind": "tip",
+    "title": "Tour avancée sur l'or adverse et patrouille des mines",
+    "context": "Agression féodale, contrôle de carte",
+    "steps": [],
+    "fr": "Une tour près de l'or adverse lui coupe cette ressource et donne une vue sur sa base ; avec les meurtrières elle couvre toute la mine. Garder un cavalier en patrouille sur les autres mines d'or pour punir les villageois qui s'y aventurent.",
+    "en": "A tower near the enemy gold denies it and gives vision of his base; with arrow slits it covers the whole mine. Keep one cavalry unit patrolling the other gold mines to punish villagers who wander there.",
+    "tags": ["tour", "deni", "or", "vision", "controle-de-carte"], "level": "mid"
+  },
+  {
+    "video": "8YXuqhURuD4", "channel": "Clumsy_Goldfish", "kind": "tip",
+    "title": "Rôles en combat : archers sur les piquiers, cavalerie sur le reste",
+    "context": "Composition chevaliers et archers en féodal",
+    "steps": [],
+    "fr": "Les archers servent à tuer les piquiers, ils n'ont pas besoin de survivre ; la cavalerie lourde doit rester en vie pour tuer cavaliers et archers. Reculer en kitant, feinter une charge, et ne prendre le vrai combat qu'une fois ses piquiers réduits.",
+    "en": "Archers are there to kill spearmen and do not need to survive; heavy cavalry must stay alive to kill horsemen and archers. Kite back, fake a charge, and only take the real fight once his spearmen are thinned out.",
+    "tags": ["micro", "archers", "cavalerie", "piquiers", "kite"], "level": "mid"
+  },
+  {
+    "video": "8YXuqhURuD4", "channel": "Clumsy_Goldfish", "kind": "plan",
+    "title": "Templiers Antioche : piquiers lourds autour d'une forteresse",
+    "context": "Templiers avec Antioche, âge des châteaux puis impérial, contre raiders éléphants et arbalétriers",
+    "steps": [
+      "Passer aux piquiers lourds en château (bonus d'Antioche au corps à corps)",
+      "Poser une forteresse : près d'elle les piquiers lourds gagnent 20 % de PV et de dégâts",
+      "Prendre les dégâts au corps à corps +1 puis +2 à la forge",
+      "Ajouter des sergents et des cavaliers pour une armée tout en mêlée",
+      "Dès qu'il passe aux arbalétriers, ajouter des mangonneaux derrière les piquiers",
+      "Combattre sous la forteresse ; protéger les engins de siège des charges d'éléphants",
+      "En impérial, viser l'Ordre Teutonique (+2 armure mêlée aux unités d'or) et les chevaliers teutoniques"
+    ],
+    "fr": "Avec Antioche, les piquiers lourds autour d'une forteresse et améliorés à la forge font des dégâts énormes. Avec des mangonneaux contre les arbalétriers, la composition devient très dure à battre.",
+    "en": "With Antioch, heavy spearmen around a fortress with blacksmith upgrades hit extremely hard. Add mangonels against crossbows and the composition becomes very hard to beat.",
+    "tags": ["templiers", "antioche", "piquier-lourd", "forteresse", "mangonneau"], "level": "high"
+  },
+  {
+    "video": "8YXuqhURuD4", "channel": "Clumsy_Goldfish", "kind": "tip",
+    "title": "Pression féodale : couper le bois plutôt que faire des béliers",
+    "context": "Agression féodale contre un adversaire qui s'enferme",
+    "steps": [],
+    "fr": "Contre un adversaire enfermé, des béliers trop tôt coûtent une armée pour rien. Mieux vaut garder la vue sur ses lignes de bois, y poser une tour ou des unités pour les couper, et dépenser en unités.",
+    "en": "Against a walled-in opponent, early rams cost an army for nothing. Better keep vision on his woodlines, drop a tower or units there to deny them, and spend on units.",
+    "tags": ["agression", "belier", "deni", "bois", "tour"], "level": "mid"
+  },
+  {
+    "video": "327LV3iyKPI", "channel": "Cryptic_RTS", "kind": "plan",
+    "title": "Ottomans : pression féodale sipahis, imams et béliers sur le second TC",
+    "context": "Ottomans contre Dynastie abbasside qui prend un second TC, Feudal",
+    "steps": [
+      "Récolter vite la pierre pour l'école militaire, qui produit des piquiers gratuits",
+      "Envoyer chaque piquier harceler la pierre et les camps de mineur adverses",
+      "Monter féodal avec le réseau commercial (or des marchands en garnison)",
+      "Utiliser les points de vizir pour des imams afin de soigner l'armée",
+      "Ajouter écuries et champ de tir, prendre +1 armure à distance",
+      "Masser les sipahis et attaquer le second TC avec des béliers",
+      "Soigner avec les imams entre les plongées puis revenir"
+    ],
+    "fr": "Les Ottomans peuvent harceler très tôt avec des piquiers gratuits puis pousser en sipahis, soignés par des imams, avec des béliers sur le second TC. Bien joué, ce coup coûte TC et villageois à l'adversaire.",
+    "en": "Ottomans can harass very early with free spearmen, then push sipahis healed by imams with rams onto the second TC. Done well it costs the opponent a TC and villagers.",
+    "tags": ["ottomans", "sipahi", "imam", "belier", "feudal", "agression"], "level": "mid"
+  },
+  {
+    "video": "327LV3iyKPI", "channel": "Cryptic_RTS", "kind": "reflex",
+    "title": "Un piquier harcèle tes villageois : les faire frapper en va-et-vient",
+    "context": "Début de partie, harcèlement par un fantassin isolé",
+    "steps": [],
+    "fr": "Quand un seul piquier attaque les villageois à la pierre ou à l'or, les faire avancer pour frapper puis reculer, à tour de rôle. On le chasse sans perdre de villageois.",
+    "en": "When a single spearman attacks villagers on stone or gold, have them step in to hit and back off in turns. You chase it away without losing anyone.",
+    "tags": ["micro", "villageois", "harcelement", "defense"], "level": "low"
+  },
+  {
+    "video": "327LV3iyKPI", "channel": "Cryptic_RTS", "kind": "counter",
+    "title": "Abbassides : survivre à la pression ottomane et rester devant à l'économie",
+    "context": "Dynastie abbasside contre Ottomans agressifs, Feudal à Castle",
+    "steps": [
+      "Aile économique à la Maison de la Sagesse et second TC près de la pierre",
+      "Garnisonner les villageois dans le TC contre les plongées de sipahis",
+      "Produire des piquiers contre les sipahis et des archers de chameau",
+      "Si un TC tombe, en reconstruire un, puis un troisième plus en retrait",
+      "Faire sortir les villageois brûler les béliers",
+      "Contre les janissaires, des ghulams en première ligne",
+      "Ajouter des mangonneaux pour viser ses engins de siège et ses archers",
+      "Murer les zones de récolte exposées"
+    ],
+    "fr": "Les Abbassides peuvent perdre un TC face à la pression ottomane et rester devant s'ils reconstruisent des TC. Défendre avec garnison, piquiers, ghulams et mangonneaux.",
+    "en": "Abbasids can lose a TC to Ottoman pressure and still stay ahead by rebuilding town centers. Defend with garrisons, spearmen, ghulams and mangonels.",
+    "tags": ["abbassides", "ottomans", "defense", "tc", "mangonneau", "ghulam"], "level": "mid"
+  },
+  {
+    "video": "327LV3iyKPI", "channel": "Cryptic_RTS", "kind": "reflex",
+    "title": "Béliers sans escorte sur ton TC : villageois dehors",
+    "context": "Défense contre poussée de béliers",
+    "steps": [],
+    "fr": "Si des béliers frappent ton TC sans unités autour, fais sortir les villageois pour les brûler ou envoie tes hommes d'armes dessus ; ils tombent vite.",
+    "en": "If rams hit your TC with no escort, pull villagers out to burn them or send men-at-arms; they go down fast.",
+    "tags": ["belier", "defense", "villageois"], "level": "low"
+  },
+  {
+    "video": "ZG3_KaYf9v4", "channel": "Cryptic_RTS", "kind": "plan",
+    "title": "Japonais : château rapide Porte flottante et samouraïs montés",
+    "context": "Japonais contre Anglais en double TC, carte Snake ; partiel",
+    "steps": [
+      "Entrepôt Kura (fermes offertes autour) et technologie des baies",
+      "Beaucoup sur la nourriture, peu au bois, une caserne pour tenir l'or",
+      "Monter à l'âge des châteaux avec la Porte flottante (vers 7 min 30 dans la partie)",
+      "Placer l'objet du prêtre shinto dans l'écurie pour accélérer la production",
+      "Envoyer les prêtres shinto gratuits ramasser les reliques et poser un sanctuaire",
+      "Raider avec samouraïs montés et porte-étendard, une jonque pour harceler par l'eau",
+      "Ajouter une masse d'archers Yumi contre les arbalétriers",
+      "Prendre l'impérial avant lui et les améliorations élite, tenir les sites sacrés"
+    ],
+    "fr": "Le Japonais monte vite en château avec la Porte flottante, accélère son écurie avec un prêtre shinto et ramasse les reliques avec les prêtres gratuits. Samouraïs montés puis masse de Yumi tuent beaucoup de villageois à un Anglais en double TC.",
+    "en": "Japanese go fast castle with the Floating Gate, speed up the stable with a Shinto priest and grab relics with free priests. Mounted samurai then a Yumi mass kill lots of villagers against a 2TC English player.",
+    "tags": ["japonais", "porte-flottante", "samourai-monte", "yumi", "reliques", "anglais"], "level": "mid"
+  },
+  {
+    "video": "ZG3_KaYf9v4", "channel": "Cryptic_RTS", "kind": "tip",
+    "title": "Anglais : ne pas poser ses fermes loin et sans défense",
+    "context": "Anglais en double TC face à des raids",
+    "steps": [],
+    "fr": "Des fermes loin de la base, sans tour ni donjon, sont une cible gratuite pour les raids. Les poser près du TC, et garder l'armée près des donjons pour profiter de leur bonus de vitesse d'attaque.",
+    "en": "Farms far from base with no tower or keep are free raid targets. Place them near the TC, and keep the army near keeps to get their attack speed bonus.",
+    "tags": ["anglais", "fermes", "defense", "raid"], "level": "low"
+  },
+  {
+    "video": "ZG3_KaYf9v4", "channel": "Cryptic_RTS", "kind": "reflex",
+    "title": "Il tient les trois sites sacrés : y aller tout de suite",
+    "context": "Victoire par sites sacrés",
+    "steps": [],
+    "fr": "Dès que l'adversaire tient tous les sites sacrés et que le compte à rebours démarre, envoyer l'armée reprendre un site ; attendre la dernière minute laisse le temps de le fortifier.",
+    "en": "As soon as the opponent holds every sacred site and the timer starts, send the army to retake one; waiting until the last minute lets him fortify.",
+    "tags": ["sites-sacres", "victoire", "reflexe"], "level": "low"
+  },
+  {
+    "video": "yggn8vYgQlQ", "channel": "Eddu", "kind": "build",
+    "title": "Ordre du Dragon : château rapide puis Palais du Burgrave en hommes d'armes",
+    "context": "Ordre du Dragon, 1v1 bronze à or, déconseillé contre les Français",
+    "steps": [
+      "Départ à 5 villageois ; le premier va aux moutons",
+      "Éclaireur en cercle autour de la base pour trouver le groupe de cerfs (souvent à gauche, devant ou à droite)",
+      "Les 6 villageois de nourriture vont aux cerfs, moulin, puis technique de survie",
+      "Rallier ensuite 3 villageois à l'or, le premier fait une maison",
+      "Rallier aux moutons jusqu'à 8 sur la nourriture, puis un 4e à l'or",
+      "Monter féodal avec un seul villageois",
+      "Rallier 3 au bois sur les arbres autour du TC (sans camp de bûcheron)",
+      "Le bois paie une tour pour protéger l'or et une maison, puis ces 3 retournent à la nourriture",
+      "Rallier un 5e villageois à l'or puis revenir aux moutons",
+      "Vers 6 min 10, monter château avec le Palais du Burgrave, construit par 6 villageois de la nourriture",
+      "Quand le palais est presque fini, remettre 3 villageois au bois pour de bon",
+      "Hommes d'armes sans arrêt, armure contre les flèches deux fois puis l'amélioration de résistance des hommes d'armes",
+      "Les envoyer un par un dans toute la base adverse pour mettre son économie à l'arrêt"
+    ],
+    "fr": "On mange vite les cerfs, on protège l'or avec une tour et on monte château avec le Palais du Burgrave vers 6 minutes. Les hommes d'armes de l'Ordre du Dragon, avec armure contre les flèches, entrent dans la base ennemie et en paralysent l'économie.",
+    "en": "Eat the deer fast, protect gold with a tower and reach Castle with the Burgrave Palace around 6 minutes. Order of the Dragon men-at-arms with arrow armor walk into the enemy base and freeze his economy.",
+    "tags": ["ordre-du-dragon", "burgrave", "hommes-d-armes", "chateau-rapide", "debutant", "build"], "level": "low"
+  },
+  {
+    "video": "yggn8vYgQlQ", "channel": "Eddu", "kind": "tip",
+    "title": "Ordre du Dragon : envahir avec les hommes d'armes au fil de l'eau",
+    "context": "Ordre du Dragon, suite du château rapide",
+    "steps": [],
+    "fr": "Ne pas accumuler les hommes d'armes chez soi : les envoyer dès leur sortie sur l'or, la pierre, le bois et les chantiers adverses. Quand la nourriture déborde, déplacer des villageois au bois pour une seconde caserne, des améliorations et un monastère pour les reliques.",
+    "en": "Do not stack men-at-arms at home: send each one as it spawns onto enemy gold, stone, wood and builders. When food overflows, shift villagers to wood for a second barracks, upgrades and a monastery for relics.",
+    "tags": ["ordre-du-dragon", "hommes-d-armes", "harcelement", "macro"], "level": "low"
+  },
+  {
+    "video": "yggn8vYgQlQ", "channel": "Eddu", "kind": "tip",
+    "title": "Trouver les cerfs dès le début avec l'éclaireur",
+    "context": "Toutes civs, ouverture",
+    "steps": [],
+    "fr": "Le groupe de cerfs apparaît presque toujours près de la base. Faire un tour complet autour avec l'éclaireur pour le trouver et y envoyer les premiers villageois, en gardant les moutons sous le TC pour plus tard.",
+    "en": "The deer pack almost always spawns near your base. Circle the base with the scout to find it and send the first villagers there, keeping sheep under the TC for later.",
+    "tags": ["eclaireur", "cerfs", "ouverture", "nourriture"], "level": "low"
+  },
+  {
+    "video": "Ow0IOn5u5oc", "channel": "ForTheMax", "kind": "build",
+    "title": "Ordre du Dragon : double TC, Cathédrale de Regnitz, cavaliers et arbalétriers",
+    "context": "Ordre du Dragon contre Maison de Lancastre passif",
+    "steps": [
+      "5 villageois sur la nourriture, 2 à l'or, puis rallier à la nourriture jusqu'à la montée",
+      "Le premier villageois d'or fait le camp de mineur ; un villageois des moutons fait une maison",
+      "Mettre 2 villageois de nourriture en groupe de contrôle pour lancer le landmark sans délai",
+      "Monter féodal avec ces 2 villageois",
+      "Passer les villageois d'or sur la pierre et monter à 4 sur la pierre",
+      "Garder 3 sur la nourriture, rallier le reste au bois",
+      "Poser le second TC sur la mine d'or pour la protéger",
+      "Murer la base, puis des tours à l'avant",
+      "Écurie pour un seul cavalier qui va raider et refuser ses ressources",
+      "Envoyer des villageois aux cerfs et au sanglier (retirer ceux qui ont peu de PV)",
+      "Monter château avec la Cathédrale de Regnitz à l'arrière de la base",
+      "Champ de tir pour des arbalétriers, compo cavaliers et arbalétriers",
+      "Prendre toutes les reliques avec des moines",
+      "Impérial avec le Palais de Souabe, tenir les trois sites sacrés"
+    ],
+    "fr": "Double TC sur l'or, base murée, un cavalier pour gêner l'adversaire, puis Cathédrale de Regnitz et un maximum de reliques. Ensuite cavaliers et arbalétriers contrôlent la carte et les sites sacrés.",
+    "en": "Second TC on gold, walled base, one horseman to harass, then Regnitz Cathedral and as many relics as possible. Horsemen and crossbows then control the map and sacred sites.",
+    "tags": ["ordre-du-dragon", "double-tc", "regnitz", "reliques", "arbaletriers", "build"], "level": "mid"
+  },
+  {
+    "video": "Ow0IOn5u5oc", "channel": "ForTheMax", "kind": "tip",
+    "title": "Garder l'adversaire inactif sur son or",
+    "context": "Toutes civs, contrôle de carte",
+    "steps": [],
+    "fr": "Si son or, sa pierre et ses baies sont regroupés à l'avant, une petite troupe sur place lui refuse les trois à la fois. Chaque seconde où ses villageois sont inactifs t'avance ; détruire son camp de mineur pour l'obliger à reconstruire.",
+    "en": "If his gold, stone and berries sit together at the front, a small squad there denies all three at once. Every second his villagers stand idle helps you; destroy his mining camp so he must rebuild.",
+    "tags": ["deni", "controle-de-carte", "raid", "or"], "level": "low"
+  },
+  {
+    "video": "HsN2VMNOwiI", "channel": "Hazelnut", "kind": "tip",
+    "title": "Couper la nourriture pour stopper son armée",
+    "context": "Japonais contre Écossais, niveau débutant",
+    "steps": [],
+    "fr": "Quand tu as l'avantage, envoie tes cavaliers plonger sur ses fermes : sans nourriture il ne peut plus produire d'armée. Continuer à produire des villageois et des améliorations sans arrêt.",
+    "en": "When you are ahead, send your cavalry to dive his farms: without food he cannot build an army. Keep producing villagers and upgrades nonstop.",
+    "tags": ["japonais", "raid", "fermes", "debutant"], "level": "low"
+  },
+  {
+    "video": "lrpUpj_zPhQ", "channel": "Jeando_Gaming", "kind": "counter",
+    "title": "Contre une masse de cavaliers lourds : infanterie et armure à distance",
+    "context": "Japonais contre adversaire en cavaliers lourds dès l'âge des châteaux ; partiel",
+    "steps": [
+      "Entrepôt Kura, passer avec un villageois, 5 à l'or",
+      "Ajouter des casernes (jusqu'à trois) et masser l'infanterie",
+      "Prendre dégâts au corps à corps, armure à distance et textiles",
+      "Laisser ses chevaliers venir mourir sous le TC",
+      "Fermer les trous du mur et ajouter des fermes",
+      "Monastère pour les reliques",
+      "Avancer avec l'armée d'infanterie sur ses fermes une fois sa cavalerie perdue"
+    ],
+    "fr": "Face à un adversaire qui spamme des cavaliers lourds, une masse d'infanterie avec armure à distance et dégâts au corps à corps tient, surtout s'il les envoie sous le TC. Ensuite on avance sur ses fermes.",
+    "en": "Against an opponent spamming heavy cavalry, an infantry mass with ranged armor and melee damage holds, especially if he throws them under your TC. Then push onto his farms.",
+    "tags": ["japonais", "cavalerie-lourde", "infanterie", "defense"], "level": "mid"
+  },
+  {
+    "video": "lrpUpj_zPhQ", "channel": "Jeando_Gaming", "kind": "tip",
+    "title": "Japonais contre Jeanne d'Arc : tout dépend de la carte",
+    "context": "Japonais contre Jeanne d'Arc en cavaliers, 1v1",
+    "steps": [],
+    "fr": "Il n'y a pas de réponse unique : regarder si ton or est sous le TC, devant ou derrière. L'idée est de monter à l'âge des châteaux vite, mais pas trop vite pour ne pas mourir à sa pression.",
+    "en": "There is no single answer: check whether your gold is under the TC, in front or behind. The idea is to reach Castle Age fast, but not so fast that you die to his pressure.",
+    "tags": ["japonais", "jeanne-d-arc", "carte", "chateau"], "level": "mid"
+  },
+  {
+    "video": "Q2lTLjERRVA", "channel": "Jeando_Gaming", "kind": "plan",
+    "title": "Delhi contre Anglais : sites sacrés et technologies avec les érudits",
+    "context": "Sultanat de Delhi contre Anglais qui joue double TC",
+    "steps": [
+      "Mosquée, éclaireur pour savoir s'il prend un second TC",
+      "S'il double TC : partie calme, 4 villageois sur l'or et maximiser l'économie",
+      "Monter avec le Dôme de la Foi pour des érudits moins chers",
+      "Produire des érudits en continu et prendre la forge tôt",
+      "Quelques cavaliers ghazis contre son roi, textiles par sécurité",
+      "Capturer les sites sacrés avec les érudits et garder l'armée près d'eux",
+      "Contre ses piquiers, des hommes d'armes",
+      "Château avec la Maison de la Sagesse, placer des érudits pour ramasser les reliques",
+      "Passer à des fermes quand la nourriture de carte s'épuise",
+      "Récolter la pierre et monter impérial, ne prendre le grand combat qu'une fois les technologies impériales faites"
+    ],
+    "fr": "L'Anglais n'a pas de contrôle de carte tôt : Delhi prend les sites sacrés avec ses érudits et enchaîne les technologies via le Dôme de la Foi. On évite les combats risqués jusqu'aux technologies impériales.",
+    "en": "English lack early map control: Delhi takes the sacred sites with scholars and chains technologies through the Dome of the Faith. Avoid risky fights until the Imperial techs are done.",
+    "tags": ["delhi", "anglais", "sites-sacres", "erudits", "dome-de-la-foi"], "level": "mid"
+  },
+  {
+    "video": "Q2lTLjERRVA", "channel": "Jeando_Gaming", "kind": "tip",
+    "title": "Delhi : Dôme de la Foi ou Tour de la Victoire",
+    "context": "Sultanat de Delhi, choix du landmark féodal",
+    "steps": [],
+    "fr": "Le Dôme de la Foi est le meilleur choix quand tu vas tenir les sites sacrés et chercher toutes les technologies, car il donne plus d'érudits. La Tour de la Victoire sert surtout pour une grosse pression féodale ou en toute fin de partie quand toutes les technologies sont faites.",
+    "en": "The Dome of the Faith is best when you will hold sacred sites and research every tech, since it gives more scholars. The Tower of Victory is mainly for heavy Feudal pressure or very late once all techs are done.",
+    "tags": ["delhi", "landmark", "erudits", "feudal"], "level": "mid"
+  },
+  {
+    "video": "Q2lTLjERRVA", "channel": "Jeando_Gaming", "kind": "reflex",
+    "title": "Il y a une Tour blanche : ne pas forcer le combat",
+    "context": "Contre Anglais",
+    "steps": [],
+    "fr": "Si l'armée anglaise se tient près de la Tour blanche, ne pas l'attaquer là ; aller plutôt prendre reliques, sites sacrés et cerfs ailleurs.",
+    "en": "If the English army sits near the White Tower, do not attack there; go take relics, sacred sites and deer elsewhere instead.",
+    "tags": ["anglais", "tour-blanche", "decision"], "level": "low"
+  },
+  {
+    "video": "ztxGVQbaYxE", "channel": "Jeando_Gaming", "kind": "tip",
+    "title": "Templiers forts sur l'eau",
+    "context": "Templiers, cartes d'eau",
+    "steps": [],
+    "fr": "Le bonus de bois des Templiers paie beaucoup de bateaux de pêche, ce qui compense les trois villageois perdus à chaque montée d'âge. Sur terre cette perte est plus dure à rattraper.",
+    "en": "The Templar wood bonus pays for many fishing boats, which offsets the three villagers lost on each age-up. On land that loss is harder to make up.",
+    "tags": ["templiers", "eau", "peche", "economie"], "level": "mid"
+  },
+  {
+    "video": "ztxGVQbaYxE", "channel": "Jeando_Gaming", "kind": "tip",
+    "title": "Jeanne d'Arc niveau 3 : champions spécialisés",
+    "context": "Jeanne d'Arc, choix au niveau 3 de l'héroïne",
+    "steps": [],
+    "fr": "Au niveau 3, Jeanne choisit des champions : les hommes d'armes sont anti-piquiers, la cavalerie légère anti-arbalétriers. Ils coûtent cher mais près de Jeanne ils gagnent armure et dégâts ; utile si l'adversaire masse des piquiers.",
+    "en": "At level 3 Jeanne picks champions: men-at-arms counter spearmen, light cavalry counters crossbowmen. They are expensive but gain armor and damage near Jeanne; useful when the opponent masses spearmen.",
+    "tags": ["jeanne-d-arc", "champions", "anti-piquier", "anti-arbaletrier"], "level": "mid"
+  },
+  {
+    "video": "ztxGVQbaYxE", "channel": "Jeando_Gaming", "kind": "reflex",
+    "title": "Contre Jeanne d'Arc : il faut combattre, pas seulement développer",
+    "context": "Contre Jeanne d'Arc (exemple Templiers en archers)",
+    "steps": [],
+    "fr": "Jeanne d'Arc a une économie très forte et des unités moins chères ; si tu restes passif, elle te dépasse. Prends des combats tôt pour l'empêcher de profiter de son avance.",
+    "en": "Jeanne d'Arc has a very strong economy and cheaper units; if you stay passive she outscales you. Take fights early so she cannot cash in on her lead.",
+    "tags": ["jeanne-d-arc", "agression", "economie"], "level": "mid"
+  },
+  {
+    "video": "yMMGEzXByag", "channel": "LaSh", "kind": "build",
+    "title": "Maison de Lancastre : manoir tôt, second TC sur l'or, château rapide",
+    "context": "Maison de Lancastre, 1v1 contre toutes civs (exemple contre Français)",
+    "steps": [
+      "6 villageois sur les moutons (récolte plus rapide), puis 3 à l'or, puis rallier à la nourriture",
+      "Monter féodal en construisant le Château de Lancastre sur le premier groupe de cerfs pour le protéger",
+      "Garder 3 à 4 villageois sur les moutons, passer les villageois d'or sur la pierre (4 puis plus)",
+      "Envoyer beaucoup de villageois au bois",
+      "Construire un manoir au bord du bois avec beaucoup de villageois : il remplace une maison",
+      "Réunir 400 pierres avant que ses premières unités arrivent",
+      "Poser le second TC sur l'or, à portée du TC principal pendant la construction (vers 6 min)",
+      "Le second TC donne 4 moutons ; garder 8 villageois à l'or pour pouvoir y garnisonner",
+      "Frapper les premiers chevaliers avec les villageois arcs",
+      "Monter château avec la Tour blanche, placée en défense dans la base",
+      "Récupérer les 3 gardes du comte offerts, puis chevaliers, ou casernes et gardes du comte s'il joue piquiers",
+      "Monastère pour les reliques, plus de bâtiments de production, puis fermes"
+    ],
+    "fr": "Le Château de Lancastre protège les cerfs, le second TC protège l'or et le manoir rapporte nourriture et bois. La Tour blanche arrive avant que l'adversaire puisse vraiment menacer le second TC.",
+    "en": "Lancaster Castle protects the deer, the second TC protects the gold, and the manor generates food and wood. The White Tower lands before the opponent can really threaten the second TC.",
+    "tags": ["lancastre", "maison-de-lancastre", "manoir", "double-tc", "tour-blanche", "build"], "level": "mid"
+  },
+  {
+    "video": "yMMGEzXByag", "channel": "LaSh", "kind": "tip",
+    "title": "Lancastre : bien placer le manoir",
+    "context": "Maison de Lancastre, manoir",
+    "steps": [],
+    "fr": "Le manoir rapporte un revenu de base et plus pour chaque villageois dans sa zone. Le poser pour couvrir bois, moutons et si possible l'or ; bien placé, il rapporte plus que deux reliques dès le début de partie.",
+    "en": "The manor yields a base income plus more for every villager in its area. Place it to cover wood, sheep and ideally gold; well placed it out-earns two relics early on.",
+    "tags": ["lancastre", "manoir", "economie", "placement"], "level": "mid"
+  },
+  {
+    "video": "yMMGEzXByag", "channel": "LaSh", "kind": "counter",
+    "title": "Lancastre contre pression féodale française",
+    "context": "Maison de Lancastre contre Français en chevaliers et archers, Feudal",
+    "steps": [
+      "Ne garder que des ressources protégées : moutons sous le TC, or sous le second TC, cerfs sous le Château de Lancastre",
+      "Quand des chevaliers approchent, garnisonner les 8 villageois de l'or dans le second TC",
+      "Faire tirer les villageois sur un chevalier qui entre à portée du TC",
+      "Monter avec la Tour blanche en défense ; si l'adversaire reste passif, l'autre landmark devient possible",
+      "En château, vos chevaliers battent ses chevaliers féodaux ; prendre le combat avec les gardes du comte",
+      "Ensuite reliques, plus de production, et arbalétriers contre ses chevaliers"
+    ],
+    "fr": "Avec toutes ses ressources sous un TC ou le Château de Lancastre, l'Anglais de Lancastre n'offre aucune cible à la pression française. Il arrive en château plus fort et reprend la main.",
+    "en": "With every resource under a TC or Lancaster Castle, the Lancaster player gives French pressure nothing to hit. He reaches Castle stronger and takes over.",
+    "tags": ["lancastre", "francais", "defense", "double-tc", "garnison"], "level": "mid"
+  },
+  {
+    "video": "yMMGEzXByag", "channel": "LaSh", "kind": "reflex",
+    "title": "Lancastre en château : il suit à l'économie ou à l'armée ?",
+    "context": "Maison de Lancastre, début de l'âge des châteaux",
+    "steps": [],
+    "fr": "Si l'adversaire suit ton économie, il manque d'armée : raider ses villageois et prendre les reliques. S'il suit en armée, son économie est derrière : rester en défense, produire sans arrêt et attaquer quelques minutes plus tard.",
+    "en": "If the opponent matches your economy, he lacks army: raid his villagers and take relics. If he matches your army, his economy is behind: sit back, produce nonstop and attack a few minutes later.",
+    "tags": ["lancastre", "decision", "chateau", "tempo"], "level": "mid"
+  }
+]
