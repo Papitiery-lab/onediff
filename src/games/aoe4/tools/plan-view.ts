@@ -127,7 +127,7 @@ export type PlanView = {
   ages: { label: string; cells: { civ: string; text: string; units: UnitView[] }[]; together: string[] }[];
   /** Against them: when they hit, with what, and who answers with what. */
   threats: string[];
-  /** 1v1 only: what 1DIFF recommends from the played and won statistics, strongest first. */
+  /** What 1DIFF recommends for the viewer from the played and won statistics, strongest first. */
   advice: string[];
   /** On the map: who takes control, sacred sites, relics, trade. */
   actions: string[];
@@ -142,7 +142,7 @@ export type PlanView = {
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 /** The plan of `ours` (against `theirs` when known), with every text in `lang`. */
-export async function planView(mode: TeamMode, ours: string[], theirs: string[], lang: Lang, map?: string | null, rank: Rank | null = null): Promise<PlanView> {
+export async function planView(mode: TeamMode, ours: string[], theirs: string[], lang: Lang, map?: string | null, rank: Rank | null = null, me = 0): Promise<PlanView> {
   const size = teamSize(mode);
   ours = ours.slice(0, size);
   theirs = theirs.slice(0, size);
@@ -197,7 +197,8 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
     timings: p.timings.map((tm) => ({ label: t("timing", { key: tm.key }), range: `${clock(tm.from)}–${clock(tm.to)}` })),
     armies: p.armies.filter((a) => a.age !== 4).map((a) => ({ label: ageLabel(a.age), units: a.units.map((u) => unit(u, p.civ)) })),
   });
-  const advice = size === 1 && ours[0] ? await planAdvice(ours[0], theirs[0], lang).catch(() => []) : [];
+  const mine = ours[me] ?? ours[0];
+  const advice = mine ? await planAdvice(mine, theirs, lang).catch(() => []) : [];
   return {
     mode,
     href: planHref(mode, ours, theirs, sheet?.slug, rank),

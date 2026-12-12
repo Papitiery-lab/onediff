@@ -137,6 +137,12 @@ function OverlayView({ view, plan, elapsed, t, onClose, onResize, builds }: { vi
           </>
         ) : cell ? (
           <>
+            {plan && plan.players.length > 1 && plan.players[me] && (
+              <p className="line-clamp-2 text-xs">
+                <b className="font-pixel uppercase text-info-text">{t.role} · </b>
+                {plan.players[me].roleText}
+              </p>
+            )}
             {plan && plan.advice.length > 0 && (
               <p className="line-clamp-3 rounded border border-info/40 bg-card px-1.5 py-1 text-xs">
                 <b className="font-pixel uppercase text-info-text">{t.advice} · </b>
@@ -221,6 +227,13 @@ function OverlayView({ view, plan, elapsed, t, onClose, onResize, builds }: { vi
           ))}
           <button type="button" aria-pressed={pinned === null} onClick={() => setPinned(null)} className={cn("rounded px-2 py-1.5 text-xs", pinned === null ? "bg-info/20 text-info-text" : "border border-border hover:bg-muted")}>{t.ageAuto}</button>
         </div>
+      )}
+
+      {tab === "plan" && plan && plan.players.length > 1 && plan.players[me] && (
+        <p className="text-sm">
+          <b className="font-pixel text-xs uppercase text-muted-foreground">{t.role} · </b>
+          {plan.players[me].roleText}. {plan.players[me].tip}
+        </p>
       )}
 
       {tab === "plan" && plan && plan.advice.length > 0 && (
