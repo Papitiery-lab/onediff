@@ -1,0 +1,298 @@
+[
+ {
+  "id": "-O-m1dNGMcY-1",
+  "game": "tft",
+  "video": "-O-m1dNGMcY",
+  "channel": "BunnyMuffins",
+  "fr": "Trois exemplaires d'un champion le font passer à 2 étoiles : garde les doublons sur le banc.",
+  "en": "Three copies of a champion upgrade it to 2 stars: keep duplicates on your bench.",
+  "tags": [
+   "comp"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "-O-m1dNGMcY-2",
+  "game": "tft",
+  "video": "-O-m1dNGMcY",
+  "channel": "BunnyMuffins",
+  "fr": "Pense ton équipe en dégâts, résistance et utilité : dix objets de dégâts sans tank, ça ne tient pas.",
+  "en": "Build your team from damage, tankiness and utility: stacking damage items with no tank does not hold.",
+  "tags": [
+   "comp",
+   "item"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "-O-m1dNGMcY-3",
+  "game": "tft",
+  "video": "-O-m1dNGMcY",
+  "channel": "BunnyMuffins",
+  "fr": "Un champion porte au maximum 3 objets : complète un porteur avant de commencer le suivant.",
+  "en": "A champion holds at most 3 items: finish one holder before starting the next.",
+  "tags": [
+   "item"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "-O-m1dNGMcY-4",
+  "game": "tft",
+  "video": "-O-m1dNGMcY",
+  "channel": "BunnyMuffins",
+  "fr": "Choisis des unités qui partagent des traits avec ton carry principal, et de préférence du même coût.",
+  "en": "Pick units that share traits with your main carry, ideally of the same cost.",
+  "tags": [
+   "comp"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "-O-m1dNGMcY-5",
+  "game": "tft",
+  "video": "-O-m1dNGMcY",
+  "channel": "BunnyMuffins",
+  "fr": "Cherche tes unités au bon niveau : coût 2 au niveau 6, coût 3 au niveau 7, coût 4 au niveau 8, coût 5 au niveau 9.",
+  "en": "Roll at the right level: 2-costs at 6, 3-costs at 7, 4-costs at 8, 5-costs at 9.",
+  "tags": [
+   "economy"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "-O-m1dNGMcY-6",
+  "game": "tft",
+  "video": "-O-m1dNGMcY",
+  "channel": "BunnyMuffins",
+  "fr": "Mets tes tanks les plus solides devant, sur les côtés, et tes unités à longue portée derrière.",
+  "en": "Put your sturdiest tanks up front on the sides, and long-range units in the back.",
+  "tags": [
+   "positioning"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "b58kc-L5RJI-1",
+  "game": "tft",
+  "video": "b58kc-L5RJI",
+  "channel": "BunnyMuffins",
+  "fr": "Tu gagnes 1 or d'intérêt par tranche de 10, jusqu'à 5 à 50 or : au-delà, l'or dormant ne rapporte plus.",
+  "en": "You earn 1 interest gold per 10 banked, up to 5 at 50 gold: beyond that, idle gold earns nothing.",
+  "tags": [
+   "economy"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "b58kc-L5RJI-2",
+  "game": "tft",
+  "video": "b58kc-L5RJI",
+  "channel": "BunnyMuffins",
+  "fr": "Au niveau 6 et plus, monte de niveau s'il te reste au moins 30 or après l'achat.",
+  "en": "At level 6 and above, level up if you still have at least 30 gold afterwards.",
+  "tags": [
+   "economy"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "b58kc-L5RJI-3",
+  "game": "tft",
+  "video": "b58kc-L5RJI",
+  "channel": "BunnyMuffins",
+  "fr": "Ne descends pas sous 10 or en relançant, sauf quand il ne te reste que deux défaites de vie.",
+  "en": "Don't roll below 10 gold unless you only have about two losses of health left.",
+  "tags": [
+   "economy"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "b58kc-L5RJI-4",
+  "game": "tft",
+  "video": "b58kc-L5RJI",
+  "channel": "BunnyMuffins",
+  "fr": "En série de défaites, stabilise-toi au niveau 8 vers le tour 4-1 au plus tard, avant que les dégâts ne montent.",
+  "en": "On a loss streak, stabilise at level 8 by round 4-1 at the latest, before damage ramps up.",
+  "tags": [
+   "economy",
+   "mindset"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "b58kc-L5RJI-5",
+  "game": "tft",
+  "video": "b58kc-L5RJI",
+  "channel": "BunnyMuffins",
+  "fr": "En reroll coût 1, n'achète pas d'expérience avant d'avoir tes 3 étoiles : chaque niveau réduit tes chances.",
+  "en": "In a 1-cost reroll, don't buy XP until you hit your 3-stars: each level lowers your odds.",
+  "tags": [
+   "economy"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "b58kc-L5RJI-6",
+  "game": "tft",
+  "video": "b58kc-L5RJI",
+  "channel": "BunnyMuffins",
+  "fr": "Après ton gros roll, remonte à 50 or puis ne dépense que ce qui dépasse 50 à chaque tour.",
+  "en": "After your big roll-down, rebuild to 50 gold, then only spend what is above 50 each turn.",
+  "tags": [
+   "economy"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "b58kc-L5RJI-7",
+  "game": "tft",
+  "video": "b58kc-L5RJI",
+  "channel": "BunnyMuffins",
+  "fr": "Regarde les autres plateaux avant de garder ton or : la force du lobby change d'une partie à l'autre.",
+  "en": "Scout other boards before deciding to econ: lobby strength changes from game to game.",
+  "tags": [
+   "mindset",
+   "economy"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "hB5uzHsGrcU-1",
+  "game": "tft",
+  "video": "hB5uzHsGrcU",
+  "channel": "BunnyMuffins",
+  "fr": "Ne répartis pas les objets de dégâts : mets-les tous sur un seul porteur, de préférence celui à 2 étoiles.",
+  "en": "Don't split damage items: put them all on one holder, preferably your 2-star.",
+  "tags": [
+   "item"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "hB5uzHsGrcU-2",
+  "game": "tft",
+  "video": "hB5uzHsGrcU",
+  "channel": "BunnyMuffins",
+  "fr": "Pour enchaîner les victoires tôt, il faut des unités améliorées ; un augment d'objets est alors très fort.",
+  "en": "To win streak early you need upgraded units; an item augment is then very strong.",
+  "tags": [
+   "augment",
+   "economy"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "hB5uzHsGrcU-3",
+  "game": "tft",
+  "video": "hB5uzHsGrcU",
+  "channel": "BunnyMuffins",
+  "fr": "Ne perds volontairement que si tu n'as ni direction ni améliorations et que tu peux prendre un augment d'économie.",
+  "en": "Only lose streak on purpose with no direction, few upgrades and an economy augment available.",
+  "tags": [
+   "economy",
+   "augment"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "hB5uzHsGrcU-4",
+  "game": "tft",
+  "video": "hB5uzHsGrcU",
+  "channel": "BunnyMuffins",
+  "fr": "Adapte-toi à ce qu'on te donne : avec un mauvais départ, viser la 6e place vaut mieux que finir 8e.",
+  "en": "Play what you are dealt: with a bad start, securing 6th beats finishing 8th.",
+  "tags": [
+   "mindset"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "hB5uzHsGrcU-5",
+  "game": "tft",
+  "video": "hB5uzHsGrcU",
+  "channel": "BunnyMuffins",
+  "fr": "En série de défaites, profite de la priorité au carrousel pour prendre ton objet ou ton coût 4 clé.",
+  "en": "While loss streaking, use your carousel priority to take your key item or 4-cost.",
+  "tags": [
+   "item",
+   "economy"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "1PWkemd94X0-1",
+  "game": "tft",
+  "video": "1PWkemd94X0",
+  "channel": "BunnyMuffins",
+  "fr": "Ne prends un augment de héros que s'il est bon dans la méta, que tu as déjà des copies et de bons objets pour lui.",
+  "en": "Only take a hero augment if it is good in the meta and you already have copies and good items for that unit.",
+  "tags": [
+   "augment"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "1PWkemd94X0-2",
+  "game": "tft",
+  "video": "1PWkemd94X0",
+  "channel": "BunnyMuffins",
+  "fr": "Les augments de héros se jouent en reroll et visent surtout le top 4 : ils sont forts tôt mais plafonnent ensuite.",
+  "en": "Hero augments are reroll comps mainly aimed at top 4: strong early, with a limited late game.",
+  "tags": [
+   "augment",
+   "comp"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "1PWkemd94X0-3",
+  "game": "tft",
+  "video": "1PWkemd94X0",
+  "channel": "BunnyMuffins",
+  "fr": "Quelle que soit la composition, garde une source d'anti-soin et de réduction d'armure ou de résistance magique.",
+  "en": "In any comp, keep a source of anti-heal and of armour or magic resist reduction.",
+  "tags": [
+   "item"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "o2tIJqLHims-1",
+  "game": "tft",
+  "video": "o2tIJqLHims",
+  "channel": "BunnyMuffins",
+  "fr": "Set 19, patch 19.1d : Vayne, le reroll Bodyguard et le reroll Kiana Evelynn sont classés S par BunnyMuffins.",
+  "en": "Set 19, patch 19.1d: BunnyMuffins ranks Vayne, Bodyguard reroll and Kiana Evelynn reroll as S tier.",
+  "tags": [
+   "comp"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "o2tIJqLHims-2",
+  "game": "tft",
+  "video": "o2tIJqLHims",
+  "channel": "BunnyMuffins",
+  "fr": "Set 19 : ne vise Fast 9 qu'avec un début fort et une série de victoires, car il faut des coûts 5 à 2 étoiles.",
+  "en": "Set 19: only go fast 9 with a strong start and a win streak, since you need 2-star 5-costs.",
+  "tags": [
+   "comp",
+   "economy"
+  ],
+  "level": "high"
+ },
+ {
+  "id": "o2tIJqLHims-3",
+  "game": "tft",
+  "video": "o2tIJqLHims",
+  "channel": "BunnyMuffins",
+  "fr": "Une composition très verticale (7 unités d'un trait) a surtout besoin d'un emblème pour remplacer les unités faibles.",
+  "en": "A very vertical comp (7 of one trait) mostly needs an emblem so you can drop the weak units.",
+  "tags": [
+   "comp"
+  ],
+  "level": "high"
+ }
+]
