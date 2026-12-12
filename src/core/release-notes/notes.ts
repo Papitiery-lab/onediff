@@ -27,6 +27,14 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Heroes of the Storm : les conseils des créateurs", "Heroes of the Storm: creator tips"),
+        items: [
+          b("Chaque héros a une section « Conseils des créateurs » (talents, plan de jeu, comment le contrer), tirée de vidéos de HotS_Fox, McIntyre, Eowea, FanHOTS, Khaldor et Malganyr, avec un lien vers chaque vidéo. Ce qui vient d'un patch de test ou reste partiel est marqué « À revérifier ».", "Every hero has a \"Creator tips\" section (talents, game plan, how to counter), taken from videos by HotS_Fox, McIntyre, Eowea, FanHOTS, Khaldor and Malganyr, with a link to each video. Anything from a test patch or still partial is marked \"Re-check\". The tips are in French for now."),
+          b("Cartes : les plans de jeu par carte se déplient sous chaque champ de bataille.", "Maps: game plans per map unfold under each battleground."),
+          b("Accueil : un « Conseil du jour » change chaque jour.", "Home: a \"Tip of the day\" changes every day."),
+        ],
+      },
+      {
         title: b("StarCraft II", "StarCraft II"),
         items: [b("Des dessins plus reconnaissables dans l'encyclopédie.", "More recognizable drawings in the encyclopedia.")],
       },

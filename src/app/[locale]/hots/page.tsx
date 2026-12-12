@@ -9,8 +9,9 @@ import type { Lang } from "@/i18n/format";
 import { hotsTournaments } from "@/esport/liquipedia/client";
 import { HotsTournamentList } from "@/games/hots/components/tournaments";
 import { HeroesProfileLinks } from "@/games/hots/components/heroes-profile";
+import { DayTip } from "@/games/hots/components/day-tip";
 import { HotsSources } from "@/games/hots/components/sources";
-import { HEROES, SUBS, SUB_KEY, SUB_TEXT, heroesOf, heroPortrait } from "@/games/hots/model";
+import { SAVOIR, HEROES, SUBS, SUB_KEY, SUB_TEXT, heroesOf, heroPortrait } from "@/games/hots/model";
 import { MAPS } from "@/games/hots/maps";
 
 export const generateMetadata = () => seoPage("hots", "/hots");
@@ -55,6 +56,8 @@ export default async function HotsHome() {
           <button className="btn-press h-12 shrink-0 bg-brand px-6 font-bold text-on-brand sm:h-[52px]">{t("search")}</button>
         </form>
       </section>
+
+      <DayTip title={t("dayTip")} note={t("savoirFrOnlyShort")} tips={SAVOIR.tips.map((x) => ({ t: x.t, v: x.v.map((id) => ({ id, channel: SAVOIR.videos[id] ?? "YouTube" })) }))} />
 
       <section className={`${CARD} px-5 pt-5 pb-5`}>
         <Head title={t("heroesTitle", { n: HEROES.length })} href="/hots/heros" more={t("seeHeroes")} />
