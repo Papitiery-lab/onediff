@@ -4897,7 +4897,7 @@
     "costMid": "Moyen",
     "costHigh": "Cher",
     "costUnknown": "Coût inconnu",
-    "costHint": "Bon marché jusqu’à 150 R (30 Dominion), cher au-delà de 300 R (60 Dominion). Les Necrons paient en Dominion.",
+    "costHint": "Bon marché jusqu’à 200 R (30 Dominion), cher au-delà de 400 R (60 Dominion). Les Necrons paient en Dominion.",
     "roleLine": "Ligne principale",
     "roleMelee": "Mêlée",
     "roleRanged": "Tir et snipers",
@@ -4952,7 +4952,15 @@
     "entrySeoTitle": "{name} · {faction} · Dawn of War IV",
     "entrySeoText": "{name} ({faction}) dans Dawn of War IV : rôle, coût, forces, faiblesses et avis des créateurs, avec la version du jeu.",
     "encMetaTitle": "Encyclopédie Dawn of War IV : unités, commandants, bâtiments",
-    "encMetaText": "Toutes les unités, commandants et bâtiments des 4 factions de Dawn of War IV, avec les chiffres datés et les avis sourcés des créateurs."
+    "encMetaText": "Toutes les unités, commandants et bâtiments des 4 factions de Dawn of War IV, avec les chiffres datés et les avis sourcés des créateurs.",
+    "curWaaagh": "Waaagh",
+    "statPop": "Population",
+    "statDps": "Dégâts par seconde",
+    "statBuild": "Production",
+    "statDpsRanged": "tir",
+    "statDpsMelee": "mêlée",
+    "statInvulnPct": "Invulnérabilité",
+    "metabotCredit": "Chiffres : metabot.gg"
   },
   "LolLive": {
     "back": "Retour au profil",

@@ -4897,7 +4897,7 @@
     "costMid": "Medium",
     "costHigh": "Costly",
     "costUnknown": "Cost unknown",
-    "costHint": "Cheap up to 150 R (30 Dominion), costly above 300 R (60 Dominion). Necrons pay in Dominion.",
+    "costHint": "Cheap up to 200 R (30 Dominion), costly above 400 R (60 Dominion). Necrons pay in Dominion.",
     "roleLine": "Core line",
     "roleMelee": "Melee",
     "roleRanged": "Ranged and snipers",
@@ -4952,7 +4952,15 @@
     "entrySeoTitle": "{name} · {faction} · Dawn of War IV",
     "entrySeoText": "{name} ({faction}) in Dawn of War IV: role, cost, strengths, weaknesses and creators’ opinions, with the game version.",
     "encMetaTitle": "Dawn of War IV encyclopedia: units, commanders, buildings",
-    "encMetaText": "Every unit, commander and building of the 4 Dawn of War IV factions, with dated numbers and sourced creator opinions."
+    "encMetaText": "Every unit, commander and building of the 4 Dawn of War IV factions, with dated numbers and sourced creator opinions.",
+    "curWaaagh": "Waaagh",
+    "statPop": "Population",
+    "statDps": "Damage per second",
+    "statBuild": "Build time",
+    "statDpsRanged": "ranged",
+    "statDpsMelee": "melee",
+    "statInvulnPct": "Invulnerable save",
+    "metabotCredit": "Figures: metabot.gg"
   },
   "LolLive": {
     "back": "Back to profile",

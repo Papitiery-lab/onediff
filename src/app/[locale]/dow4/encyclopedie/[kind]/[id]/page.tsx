@@ -6,7 +6,7 @@ import { intlLocale, type Lang } from "@/i18n/format";
 import { factionOf, tx } from "@/games/dow4/data";
 import { ALL_ENTRIES, KIND_SLUG, SLUG_KIND, entryById, entryHref, madeIn, producedBy, sourceLabel, type Entry, type Ref } from "@/games/dow4/codex";
 import { EntryArt } from "@/games/dow4/components/entry-art";
-import { TierBadge, Unsure, VersionBadge, costParts, isUncertain } from "@/games/dow4/components/entry-ui";
+import { MetabotCredit, TierBadge, Unsure, VersionBadge, costParts, isUncertain } from "@/games/dow4/components/entry-ui";
 
 export const generateStaticParams = () => ALL_ENTRIES.map((e) => ({ kind: KIND_SLUG[e.kind], id: e.id }));
 
@@ -42,6 +42,10 @@ export default async function Dow4EntryPage({ params }: PageProps<"/[locale]/dow
   if (e.kind === "commander" && e.invuln) stats.push({ k: t("statInvuln"), v: e.invuln });
   if (e.kind === "unit" && e.squad) stats.push({ k: t("statSquad"), v: e.squad });
   if (parts.length > 0 || e.cost?.note) stats.push({ k: t("statCost"), v: <>{parts.join(" · ")}{isUncertain(e, "cost") && <Unsure />}{e.cost?.note && <span className="mt-1 block text-xs font-normal text-muted-foreground">{tx(e.cost.note, lang)}</span>}</> });
+  if (e.cost?.pop) stats.push({ k: t("statPop"), v: e.cost.pop });
+  if (e.mb?.invuln) stats.push({ k: t("statInvulnPct"), v: `${e.mb.invuln} %` });
+  if (e.mb?.dpsRanged != null || e.mb?.dpsMelee != null) stats.push({ k: t("statDps"), v: `${e.mb.dpsRanged ?? 0} ${t("statDpsRanged")} · ${e.mb.dpsMelee ?? 0} ${t("statDpsMelee")}` });
+  if (e.mb?.build) stats.push({ k: t("statBuild"), v: `${e.mb.build} s` });
   if (e.kind === "building" && e.requires) stats.push({ k: t("requires"), v: tx(e.requires, lang) });
 
   const renderRef = (r: Ref, i: number) => {
@@ -97,6 +101,7 @@ export default async function Dow4EntryPage({ params }: PageProps<"/[locale]/dow
             ))}
           </dl>
         )}
+        {e.mb && <MetabotCredit className="mt-3" />}
       </article>
 
       {(e.kind === "unit" || e.kind === "commander") && e.weapons.length > 0 && (
