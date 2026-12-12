@@ -19,6 +19,20 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-12",
+    title: b("StarCraft II : des silhouettes plus parlantes", "StarCraft II: more expressive silhouettes"),
+    summary: b(
+      "Dans l'encyclopédie StarCraft II, chaque famille d'unités et de bâtiments a désormais sa propre silhouette (chars, marcheurs, vaisseaux, insectes, tours…).",
+      "In the StarCraft II encyclopedia, each family of units and buildings now has its own silhouette (tanks, walkers, ships, bugs, towers…).",
+    ),
+    groups: [
+      {
+        title: b("StarCraft II", "StarCraft II"),
+        items: [b("Des dessins plus reconnaissables dans l'encyclopédie.", "More recognizable drawings in the encyclopedia.")],
+      },
+    ],
+  },
+  {
     date: "2026-12-11",
     title: b("Dawn of War IV arrive en bêta", "Dawn of War IV arrives in beta"),
     summary: b(
