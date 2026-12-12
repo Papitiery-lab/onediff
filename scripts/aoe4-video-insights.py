@@ -37,6 +37,7 @@ def civs_in(text):
     return out
 
 def main(src):
+    titles_en = json.load(open("scripts/aoe4-video-titles-en.json"))
     raw = []
     for f in sorted(glob.glob(src + "/*.json")):
         raw += json.load(open(f))
@@ -65,7 +66,7 @@ def main(src):
         n[v] = n.get(v, 0) + 1
         insights.append({
             "id": f"{v}-c{n[v]:02d}", "video": v, "link": f"https://www.youtube.com/watch?v={v}", "who": e["channel"],
-            "kind": "creator", "topics": topics, "civs": civs, "vs": vs, "map": None, "fr": f"{e['title']}. {fr}", "en": en,
+            "kind": "creator", "topics": topics, "civs": civs, "vs": vs, "map": None, "fr": f"{e['title']}. {fr}", "en": f"{titles_en[f'{v}-c{n[v]:02d}']}. {en}" if f"{v}-c{n[v]:02d}" in titles_en else en,
             "level": e.get("level"),
         })
         videos[v] = {"id": v, "url": f"https://www.youtube.com/watch?v={v}", "title": e["channel"], "streamed": "", "channel": e["channel"]}

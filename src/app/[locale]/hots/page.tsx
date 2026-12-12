@@ -57,7 +57,7 @@ export default async function HotsHome() {
         </form>
       </section>
 
-      <DayTip title={t("dayTip")} note={t("savoirFrOnlyShort")} tips={SAVOIR.tips.map((x) => ({ t: x.t, v: x.v.map((id) => ({ id, channel: SAVOIR.videos[id] ?? "YouTube" })) }))} />
+      <DayTip title={t("dayTip")} note={t("savoirFrOnlyShort")} tips={SAVOIR.tips.map((x) => ({ t: lang === "en" && x.en ? x.en : x.t, v: x.v.map((id) => ({ id, channel: SAVOIR.videos[id] ?? "YouTube" })) }))} />
 
       <section className={`${CARD} px-5 pt-5 pb-5`}>
         <Head title={t("heroesTitle", { n: HEROES.length })} href="/hots/heros" more={t("seeHeroes")} />

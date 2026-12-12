@@ -59,7 +59,7 @@ export const keyLabel = (k: string | null) => (k === "Passive" ? "·" : k === "A
 
 /** Tips distilled from creators' videos (built by scripts/hots-savoir.mjs). French text; ids are YouTube video ids. */
 import savoirData from "./data/savoir.json";
-export type SavoirLine = { t: string; v: string[]; sub?: boolean };
+export type SavoirLine = { t: string; v: string[]; sub?: boolean; en?: string };
 export type SavoirHero = { note: string | null; lines: SavoirLine[]; counters: SavoirLine[] };
 export const SAVOIR = savoirData as unknown as { heroes: Record<string, SavoirHero>; maps: Record<string, { lines: SavoirLine[] }>; tips: SavoirLine[]; videos: Record<string, string | null> };
 /** A line to re-check: it comes from a test patch, a dated patch, or a partial / uncertain source. */

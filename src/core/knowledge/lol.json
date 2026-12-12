@@ -14,7 +14,8 @@
    "mid"
   ],
   "level": "mid",
-  "id": "2_1nx2QWy9w-k1"
+  "id": "2_1nx2QWy9w-k1",
+  "titleEn": "In a fight, protect the carry who is ahead"
  },
  {
   "video": "2_1nx2QWy9w",
@@ -31,7 +32,8 @@
    "flash"
   ],
   "level": "mid",
-  "id": "2_1nx2QWy9w-k2"
+  "id": "2_1nx2QWy9w-k2",
+  "titleEn": "Carry out of the fight: don't re-engage"
  },
  {
   "video": "2_1nx2QWy9w",
@@ -47,7 +49,8 @@
    "macro"
   ],
   "level": "low",
-  "id": "2_1nx2QWy9w-k3"
+  "id": "2_1nx2QWy9w-k3",
+  "titleEn": "Ask yourself concrete questions to avoid tilting"
  },
  {
   "video": "IHQomgAg2Q0",
@@ -66,7 +69,8 @@
    "Mordekaiser"
   ],
   "level": "low",
-  "id": "IHQomgAg2Q0-k1"
+  "id": "IHQomgAg2Q0-k1",
+  "titleEn": "Counter Wukong and Volibear with Mordekaiser"
  },
  {
   "video": "IHQomgAg2Q0",
@@ -88,7 +92,8 @@
    "teamfight"
   ],
   "level": "low",
-  "id": "IHQomgAg2Q0-k2"
+  "id": "IHQomgAg2Q0-k2",
+  "titleEn": "Master Yi: enter after the enemy has used their spells"
  },
  {
   "video": "IHQomgAg2Q0",
@@ -108,7 +113,8 @@
    "objectifs"
   ],
   "level": "low",
-  "id": "IHQomgAg2Q0-k3"
+  "id": "IHQomgAg2Q0-k3",
+  "titleEn": "Shyvana: play around the ultimate"
  },
  {
   "video": "IHQomgAg2Q0",
@@ -131,7 +137,8 @@
    "combo"
   ],
   "level": "low",
-  "id": "IHQomgAg2Q0-k4"
+  "id": "IHQomgAg2Q0-k4",
+  "titleEn": "Cho'Gath combo"
  },
  {
   "video": "IHQomgAg2Q0",
@@ -148,7 +155,8 @@
    "duel"
   ],
   "level": "low",
-  "id": "IHQomgAg2Q0-k5"
+  "id": "IHQomgAg2Q0-k5",
+  "titleEn": "Xin Zhao: avoid the duel against some champions"
  },
  {
   "video": "IHQomgAg2Q0",
@@ -166,7 +174,8 @@
    "Dr. Mundo"
   ],
   "level": "low",
-  "id": "IHQomgAg2Q0-k6"
+  "id": "IHQomgAg2Q0-k6",
+  "titleEn": "Zac and Dr. Mundo depending on the enemy comp"
  },
  {
   "video": "yjv_YQnra_k",
@@ -190,7 +199,8 @@
    "lane"
   ],
   "level": "mid",
-  "id": "yjv_YQnra_k-k1"
+  "id": "yjv_YQnra_k-k1",
+  "titleEn": "Control the bot lane bushes"
  },
  {
   "video": "yjv_YQnra_k",
@@ -207,7 +217,8 @@
    "bot"
   ],
   "level": "mid",
-  "id": "yjv_YQnra_k-k2"
+  "id": "yjv_YQnra_k-k2",
+  "titleEn": "Use Heal and Barrier early"
  },
  {
   "video": "yjv_YQnra_k",
@@ -224,7 +235,8 @@
    "freeze"
   ],
   "level": "mid",
-  "id": "yjv_YQnra_k-k3"
+  "id": "yjv_YQnra_k-k3",
+  "titleEn": "ADC absent: hold the wave"
  },
  {
   "video": "yjv_YQnra_k",
@@ -241,7 +253,8 @@
    "all-in"
   ],
   "level": "mid",
-  "id": "yjv_YQnra_k-k4"
+  "id": "yjv_YQnra_k-k4",
+  "titleEn": "Big wave: engage just before the level"
  },
  {
   "video": "yjv_YQnra_k",
@@ -264,7 +277,8 @@
    "Caitlyn"
   ],
   "level": "high",
-  "id": "yjv_YQnra_k-k5"
+  "id": "yjv_YQnra_k-k5",
+  "titleEn": "Counter Caitlyn and Morgana with Jhin and Blitzcrank"
  },
  {
   "video": "yjv_YQnra_k",
@@ -281,7 +295,8 @@
    "matchup"
   ],
   "level": "mid",
-  "id": "yjv_YQnra_k-k6"
+  "id": "yjv_YQnra_k-k6",
+  "titleEn": "Lulu: crush level 1"
  },
  {
   "video": "3dtieJJ6W34",
@@ -306,7 +321,8 @@
    "objets"
   ],
   "level": "mid",
-  "id": "3dtieJJ6W34-k1"
+  "id": "3dtieJJ6W34-k1",
+  "titleEn": "Vi jungle: runes and items"
  },
  {
   "video": "3dtieJJ6W34",
@@ -328,7 +344,8 @@
    "compétences"
   ],
   "level": "low",
-  "id": "3dtieJJ6W34-k2"
+  "id": "3dtieJJ6W34-k2",
+  "titleEn": "Vi jungle: spell order"
  },
  {
   "video": "3dtieJJ6W34",
@@ -345,7 +362,8 @@
    "combo"
   ],
   "level": "low",
-  "id": "3dtieJJ6W34-k3"
+  "id": "3dtieJJ6W34-k3",
+  "titleEn": "Vi: walk onto the target and keep the Q"
  },
  {
   "video": "3dtieJJ6W34",
@@ -362,7 +380,8 @@
    "mécanique"
   ],
   "level": "low",
-  "id": "3dtieJJ6W34-k4"
+  "id": "3dtieJJ6W34-k4",
+  "titleEn": "Vi: auto attack then E"
  },
  {
   "video": "3dtieJJ6W34",
@@ -379,7 +398,8 @@
    "clear"
   ],
   "level": "mid",
-  "id": "3dtieJJ6W34-k5"
+  "id": "3dtieJJ6W34-k5",
+  "titleEn": "Vi: save the E for the shield while clearing"
  },
  {
   "video": "3dtieJJ6W34",
@@ -402,7 +422,8 @@
    "macro"
   ],
   "level": "mid",
-  "id": "3dtieJJ6W34-k6"
+  "id": "3dtieJJ6W34-k6",
+  "titleEn": "Vi: force plays in the mid game"
  },
  {
   "video": "4E0XmdP3X2A",
@@ -424,7 +445,8 @@
    "clear"
   ],
   "level": "low",
-  "id": "4E0XmdP3X2A-k1"
+  "id": "4E0XmdP3X2A-k1",
+  "titleEn": "Sion jungle: farm then gank at level 6"
  },
  {
   "video": "4E0XmdP3X2A",
@@ -444,7 +466,8 @@
    "objets"
   ],
   "level": "mid",
-  "id": "4E0XmdP3X2A-k2"
+  "id": "4E0XmdP3X2A-k2",
+  "titleEn": "Darius top: core items"
  },
  {
   "video": "4E0XmdP3X2A",
@@ -464,7 +487,8 @@
    "objets"
   ],
   "level": "mid",
-  "id": "4E0XmdP3X2A-k3"
+  "id": "4E0XmdP3X2A-k3",
+  "titleEn": "Vayne: Essence Reaver then Stormrazor"
  },
  {
   "video": "4E0XmdP3X2A",
@@ -481,7 +505,8 @@
    "draft"
   ],
   "level": "mid",
-  "id": "4E0XmdP3X2A-k4"
+  "id": "4E0XmdP3X2A-k4",
+  "titleEn": "Illaoi: pick her against melee champions"
  },
  {
   "video": "4E0XmdP3X2A",
@@ -501,7 +526,8 @@
    "compétences"
   ],
   "level": "mid",
-  "id": "4E0XmdP3X2A-k5"
+  "id": "4E0XmdP3X2A-k5",
+  "titleEn": "Galio support: max W first"
  },
  {
   "video": "4E0XmdP3X2A",
@@ -518,7 +544,8 @@
    "synergie"
   ],
   "level": "low",
-  "id": "4E0XmdP3X2A-k6"
+  "id": "4E0XmdP3X2A-k6",
+  "titleEn": "Pick the support according to your ADC"
  },
  {
   "video": "4E0XmdP3X2A",
@@ -540,7 +567,8 @@
    "lane"
   ],
   "level": "mid",
-  "id": "4E0XmdP3X2A-k7"
+  "id": "4E0XmdP3X2A-k7",
+  "titleEn": "Vex or Hwei bot: push then kill at level 6"
  },
  {
   "video": "6eJTeGEvVsQ",
@@ -557,7 +585,8 @@
    "objectifs"
   ],
   "level": "mid",
-  "id": "6eJTeGEvVsQ-k1"
+  "id": "6eJTeGEvVsQ-k1",
+  "titleEn": "When ahead, don't force one play too many"
  },
  {
   "video": "7SZZxXl6kIY",
@@ -573,7 +602,8 @@
    "tours"
   ],
   "level": "low",
-  "id": "7SZZxXl6kIY-k1"
+  "id": "7SZZxXl6kIY-k1",
+  "titleEn": "Don't defend a nearly destroyed tower"
  },
  {
   "video": "eb0fEjE0B4s",
@@ -598,7 +628,8 @@
    "mid game"
   ],
   "level": "mid",
-  "id": "eb0fEjE0B4s-k1"
+  "id": "eb0fEjE0B4s-k1",
+  "titleEn": "ADC mid game: wave, camp, wave"
  },
  {
   "video": "eb0fEjE0B4s",
@@ -615,7 +646,8 @@
    "décision"
   ],
   "level": "mid",
-  "id": "eb0fEjE0B4s-k2"
+  "id": "eb0fEjE0B4s-k2",
+  "titleEn": "Wave arriving during a doubtful fight"
  },
  {
   "video": "eb0fEjE0B4s",
@@ -632,7 +664,8 @@
    "waves"
   ],
   "level": "low",
-  "id": "eb0fEjE0B4s-k3"
+  "id": "eb0fEjE0B4s-k3",
+  "titleEn": "Count the players before engaging"
  },
  {
   "video": "eb0fEjE0B4s",
@@ -648,7 +681,8 @@
    "farm"
   ],
   "level": "low",
-  "id": "eb0fEjE0B4s-k4"
+  "id": "eb0fEjE0B4s-k4",
+  "titleEn": "No long chase after a kill"
  },
  {
   "video": "eb0fEjE0B4s",
@@ -664,7 +698,8 @@
    "itemisation"
   ],
   "level": "mid",
-  "id": "eb0fEjE0B4s-k5"
+  "id": "eb0fEjE0B4s-k5",
+  "titleEn": "Lone carry: damage before Guardian Angel"
  },
  {
   "video": "NQzXTNOUJR8",
@@ -693,7 +728,8 @@
    "runes"
   ],
   "level": "mid",
-  "id": "NQzXTNOUJR8-k1"
+  "id": "NQzXTNOUJR8-k1",
+  "titleEn": "Ezreal: runes, spells and items"
  },
  {
   "video": "NQzXTNOUJR8",
@@ -710,7 +746,8 @@
    "tour"
   ],
   "level": "mid",
-  "id": "NQzXTNOUJR8-k2"
+  "id": "NQzXTNOUJR8-k2",
+  "titleEn": "Ezreal: keep the passive stacked"
  },
  {
   "video": "NQzXTNOUJR8",
@@ -726,7 +763,8 @@
    "combo"
   ],
   "level": "mid",
-  "id": "NQzXTNOUJR8-k3"
+  "id": "NQzXTNOUJR8-k3",
+  "titleEn": "Ezreal: E then Q without moving the mouse"
  },
  {
   "video": "NQzXTNOUJR8",
@@ -743,7 +781,8 @@
    "combo"
   ],
   "level": "high",
-  "id": "NQzXTNOUJR8-k4"
+  "id": "NQzXTNOUJR8-k4",
+  "titleEn": "Ezreal: redirect Q and W with Flash"
  },
  {
   "video": "NQzXTNOUJR8",
@@ -760,7 +799,8 @@
    "combo"
   ],
   "level": "high",
-  "id": "NQzXTNOUJR8-k5"
+  "id": "NQzXTNOUJR8-k5",
+  "titleEn": "Ezreal: charge Sheen while stealing the auto"
  },
  {
   "video": "NQzXTNOUJR8",
@@ -781,7 +821,8 @@
    "matchup"
   ],
   "level": "low",
-  "id": "NQzXTNOUJR8-k6"
+  "id": "NQzXTNOUJR8-k6",
+  "titleEn": "Ezreal: pick the summoner spell according to the threat"
  },
  {
   "video": "OdbU73xvnNo",
@@ -808,7 +849,8 @@
    "runes"
   ],
   "level": "mid",
-  "id": "OdbU73xvnNo-k1"
+  "id": "OdbU73xvnNo-k1",
+  "titleEn": "Kalista: runes, spells and items"
  },
  {
   "video": "OdbU73xvnNo",
@@ -831,7 +873,8 @@
    "trade"
   ],
   "level": "mid",
-  "id": "OdbU73xvnNo-k2"
+  "id": "OdbU73xvnNo-k2",
+  "titleEn": "Kalista: win trades in lane"
  },
  {
   "video": "OdbU73xvnNo",
@@ -848,7 +891,8 @@
    "poppy"
   ],
   "level": "mid",
-  "id": "OdbU73xvnNo-k3"
+  "id": "OdbU73xvnNo-k3",
+  "titleEn": "Kalista slowed: stop hopping"
  },
  {
   "video": "OdbU73xvnNo",
@@ -865,7 +909,8 @@
    "baron"
   ],
   "level": "mid",
-  "id": "OdbU73xvnNo-k4"
+  "id": "OdbU73xvnNo-k4",
+  "titleEn": "Kalista: the sentinel as vision"
  },
  {
   "video": "OdbU73xvnNo",
@@ -887,7 +932,8 @@
    "draven"
   ],
   "level": "mid",
-  "id": "OdbU73xvnNo-k5"
+  "id": "OdbU73xvnNo-k5",
+  "titleEn": "Kalista against long range"
  },
  {
   "video": "b_gIC64001E",
@@ -913,7 +959,8 @@
    "sorts"
   ],
   "level": "mid",
-  "id": "b_gIC64001E-k1"
+  "id": "b_gIC64001E-k1",
+  "titleEn": "Xayah: runes and spell order"
  },
  {
   "video": "b_gIC64001E",
@@ -936,7 +983,8 @@
    "build"
   ],
   "level": "mid",
-  "id": "b_gIC64001E-k2"
+  "id": "b_gIC64001E-k2",
+  "titleEn": "Xayah: items depending on the game"
  },
  {
   "video": "b_gIC64001E",
@@ -952,7 +1000,8 @@
    "combo"
   ],
   "level": "mid",
-  "id": "b_gIC64001E-k3"
+  "id": "b_gIC64001E-k3",
+  "titleEn": "Xayah: Q, auto, E to root right away"
  },
  {
   "video": "b_gIC64001E",
@@ -969,7 +1018,8 @@
    "flash"
   ],
   "level": "mid",
-  "id": "b_gIC64001E-k4"
+  "id": "b_gIC64001E-k4",
+  "titleEn": "Xayah: use R at the right time and E after Flash"
  },
  {
   "video": "b_gIC64001E",
@@ -991,7 +1041,8 @@
    "matchup"
   ],
   "level": "mid",
-  "id": "b_gIC64001E-k5"
+  "id": "b_gIC64001E-k5",
+  "titleEn": "Xayah against Samira and Kai'Sa"
  },
  {
   "video": "b_gIC64001E",
@@ -1013,7 +1064,8 @@
    "matchup"
   ],
   "level": "mid",
-  "id": "b_gIC64001E-k6"
+  "id": "b_gIC64001E-k6",
+  "titleEn": "Xayah against Ezreal and mages"
  },
  {
   "video": "b_gIC64001E",
@@ -1030,7 +1082,8 @@
    "draft"
   ],
   "level": "low",
-  "id": "b_gIC64001E-k7"
+  "id": "b_gIC64001E-k7",
+  "titleEn": "Xayah: good and bad supports"
  },
  {
   "video": "p6uQBSnnK3k",
@@ -1055,7 +1108,8 @@
    "sorts"
   ],
   "level": "mid",
-  "id": "p6uQBSnnK3k-k1"
+  "id": "p6uQBSnnK3k-k1",
+  "titleEn": "Yunara: runes and spell order"
  },
  {
   "video": "p6uQBSnnK3k",
@@ -1079,7 +1133,8 @@
    "build"
   ],
   "level": "mid",
-  "id": "p6uQBSnnK3k-k2"
+  "id": "p6uQBSnnK3k-k2",
+  "titleEn": "Yunara: three item paths"
  },
  {
   "video": "p6uQBSnnK3k",
@@ -1096,7 +1151,8 @@
    "combo"
   ],
   "level": "mid",
-  "id": "p6uQBSnnK3k-k3"
+  "id": "p6uQBSnnK3k-k3",
+  "titleEn": "Yunara: attack then Q or R"
  },
  {
   "video": "p6uQBSnnK3k",
@@ -1113,7 +1169,8 @@
    "engage"
   ],
   "level": "mid",
-  "id": "p6uQBSnnK3k-k4"
+  "id": "p6uQBSnnK3k-k4",
+  "titleEn": "Yunara: W before R to chase"
  },
  {
   "video": "p6uQBSnnK3k",
@@ -1129,7 +1186,8 @@
    "esquive"
   ],
   "level": "mid",
-  "id": "p6uQBSnnK3k-k5"
+  "id": "p6uQBSnnK3k-k5",
+  "titleEn": "Yunara: E as the projectile leaves"
  },
  {
   "video": "p6uQBSnnK3k",
@@ -1152,7 +1210,8 @@
    "matchup"
   ],
   "level": "mid",
-  "id": "p6uQBSnnK3k-k6"
+  "id": "p6uQBSnnK3k-k6",
+  "titleEn": "Yunara against Tristana and Caitlyn"
  },
  {
   "video": "p6uQBSnnK3k",
@@ -1177,7 +1236,8 @@
    "matchup"
   ],
   "level": "mid",
-  "id": "p6uQBSnnK3k-k7"
+  "id": "p6uQBSnnK3k-k7",
+  "titleEn": "Yunara against Sivir, Kai'Sa, Ezreal and Corki"
  },
  {
   "video": "p6uQBSnnK3k",
@@ -1194,7 +1254,8 @@
    "draft"
   ],
   "level": "low",
-  "id": "p6uQBSnnK3k-k8"
+  "id": "p6uQBSnnK3k-k8",
+  "titleEn": "Yunara: the best supports"
  },
  {
   "video": "d10j-k2_IIw",
@@ -1218,7 +1279,8 @@
    "tempo"
   ],
   "level": "mid",
-  "id": "d10j-k2_IIw-k1"
+  "id": "d10j-k2_IIw-k1",
+  "titleEn": "Annie mid: reach level 6 and control the lane with R"
  },
  {
   "video": "d10j-k2_IIw",
@@ -1235,7 +1297,8 @@
    "macro"
   ],
   "level": "mid",
-  "id": "d10j-k2_IIw-k2"
+  "id": "d10j-k2_IIw-k2",
+  "titleEn": "Don't waste Teleport to get back to lane"
  },
  {
   "video": "d10j-k2_IIw",
@@ -1252,7 +1315,8 @@
    "awareness"
   ],
   "level": "mid",
-  "id": "d10j-k2_IIw-k3"
+  "id": "d10j-k2_IIw-k3",
+  "titleEn": "Enemy without ultimate and allied jungler nearby: hold and fight"
  },
  {
   "video": "d10j-k2_IIw",
@@ -1269,7 +1333,8 @@
    "objectifs"
   ],
   "level": "mid",
-  "id": "d10j-k2_IIw-k4"
+  "id": "d10j-k2_IIw-k4",
+  "titleEn": "Without ultimate, avoid fights and forced roams"
  },
  {
   "video": "d10j-k2_IIw",
@@ -1292,7 +1357,8 @@
    "solo-queue"
   ],
   "level": "mid",
-  "id": "d10j-k2_IIw-k5"
+  "id": "d10j-k2_IIw-k5",
+  "titleEn": "Get out of the \"loser's queue\" feeling"
  },
  {
   "video": "Z57tMUTcvos",
@@ -1315,7 +1381,8 @@
    "mid"
   ],
   "level": "mid",
-  "id": "Z57tMUTcvos-k1"
+  "id": "Z57tMUTcvos-k1",
+  "titleEn": "Kayle: minimize and reach the power spikes"
  },
  {
   "video": "Z57tMUTcvos",
@@ -1339,7 +1406,8 @@
    "positionnement"
   ],
   "level": "mid",
-  "id": "Z57tMUTcvos-k2"
+  "id": "Z57tMUTcvos-k2",
+  "titleEn": "Playing against Brand: stay out of the wave"
  },
  {
   "video": "Z57tMUTcvos",
@@ -1362,7 +1430,8 @@
    "kayle"
   ],
   "level": "mid",
-  "id": "Z57tMUTcvos-k3"
+  "id": "Z57tMUTcvos-k3",
+  "titleEn": "Early boots against targeted-spell mages"
  },
  {
   "video": "Z57tMUTcvos",
@@ -1379,7 +1448,8 @@
    "sync"
   ],
   "level": "low",
-  "id": "Z57tMUTcvos-k4"
+  "id": "Z57tMUTcvos-k4",
+  "titleEn": "Alone pushing with dead allies: fall back"
  },
  {
   "video": "Z57tMUTcvos",
@@ -1396,7 +1466,8 @@
    "communication"
   ],
   "level": "mid",
-  "id": "Z57tMUTcvos-k5"
+  "id": "Z57tMUTcvos-k5",
+  "titleEn": "Objective impossible to contest: ping the retreat early"
  },
  {
   "video": "Z57tMUTcvos",
@@ -1413,7 +1484,8 @@
    "mid"
   ],
   "level": "low",
-  "id": "Z57tMUTcvos-k6"
+  "id": "Z57tMUTcvos-k6",
+  "titleEn": "Don't chase a champion who is proxying"
  },
  {
   "video": "5y3JonvBwko",
@@ -1437,7 +1509,8 @@
    "tempo"
   ],
   "level": "mid",
-  "id": "5y3JonvBwko-k1"
+  "id": "5y3JonvBwko-k1",
+  "titleEn": "Win with a single strong lane"
  },
  {
   "video": "5y3JonvBwko",
@@ -1460,7 +1533,8 @@
    "jungle"
   ],
   "level": "mid",
-  "id": "5y3JonvBwko-k2"
+  "id": "5y3JonvBwko-k2",
+  "titleEn": "Spot and farm the enemy's weak player"
  },
  {
   "video": "5y3JonvBwko",
@@ -1477,7 +1551,8 @@
    "lucian"
   ],
   "level": "mid",
-  "id": "5y3JonvBwko-k3"
+  "id": "5y3JonvBwko-k3",
+  "titleEn": "Gank from behind: keep the anti-dash spell"
  },
  {
   "video": "5y3JonvBwko",
@@ -1494,7 +1569,8 @@
    "jungle"
   ],
   "level": "low",
-  "id": "5y3JonvBwko-k4"
+  "id": "5y3JonvBwko-k4",
+  "titleEn": "Cut off the escape route on a gank"
  },
  {
   "video": "5y3JonvBwko",
@@ -1511,7 +1587,8 @@
    "recall"
   ],
   "level": "mid",
-  "id": "5y3JonvBwko-k5"
+  "id": "5y3JonvBwko-k5",
+  "titleEn": "Back to base before taking a dragon too early"
  },
  {
   "video": "5y3JonvBwko",
@@ -1534,7 +1611,8 @@
    "macro"
   ],
   "level": "mid",
-  "id": "5y3JonvBwko-k6"
+  "id": "5y3JonvBwko-k6",
+  "titleEn": "Prepare Baron patiently"
  },
  {
   "video": "c12sm4Et-Sc",
@@ -1557,7 +1635,8 @@
    "balises"
   ],
   "level": "mid",
-  "id": "c12sm4Et-Sc-k1"
+  "id": "c12sm4Et-Sc-k1",
+  "titleEn": "Counter a level 1 invade"
  },
  {
   "video": "c12sm4Et-Sc",
@@ -1580,7 +1659,8 @@
    "kha'zix"
   ],
   "level": "mid",
-  "id": "c12sm4Et-Sc-k2"
+  "id": "c12sm4Et-Sc-k2",
+  "titleEn": "Avoid a level 3 invade"
  },
  {
   "video": "c12sm4Et-Sc",
@@ -1597,7 +1677,8 @@
    "raptors"
   ],
   "level": "low",
-  "id": "c12sm4Et-Sc-k3"
+  "id": "c12sm4Et-Sc-k3",
+  "titleEn": "Stronger invader spotted: leave and take the opposite side"
  },
  {
   "video": "naHjcQfdXqI",
@@ -1622,7 +1703,8 @@
    "invade"
   ],
   "level": "high",
-  "id": "naHjcQfdXqI-k1"
+  "id": "naHjcQfdXqI-k1",
+  "titleEn": "Zyra jungle: double camp opening and invade (Korean player)"
  },
  {
   "video": "naHjcQfdXqI",
@@ -1646,7 +1728,8 @@
    "objectifs"
   ],
   "level": "high",
-  "id": "naHjcQfdXqI-k2"
+  "id": "naHjcQfdXqI-k2",
+  "titleEn": "Zyra jungle: full clear, back and first items"
  },
  {
   "video": "naHjcQfdXqI",
@@ -1662,7 +1745,8 @@
    "cooldown"
   ],
   "level": "mid",
-  "id": "naHjcQfdXqI-k3"
+  "id": "naHjcQfdXqI-k3",
+  "titleEn": "Zyra: always keep a seed"
  },
  {
   "video": "naHjcQfdXqI",
@@ -1685,7 +1769,8 @@
    "dragon"
   ],
   "level": "mid",
-  "id": "naHjcQfdXqI-k4"
+  "id": "naHjcQfdXqI-k4",
+  "titleEn": "Zyra: arrive first at objectives"
  },
  {
   "video": "mpckGezqdtE",
@@ -1701,7 +1786,8 @@
    "balise-de-controle"
   ],
   "level": "low",
-  "id": "mpckGezqdtE-k1"
+  "id": "mpckGezqdtE-k1",
+  "titleEn": "Buy control wards with a specific goal"
  },
  {
   "video": "mpckGezqdtE",
@@ -1723,7 +1809,8 @@
    "objectifs"
   ],
   "level": "mid",
-  "id": "mpckGezqdtE-k2"
+  "id": "mpckGezqdtE-k2",
+  "titleEn": "Prepare the Void Grubs with wards"
  },
  {
   "video": "mpckGezqdtE",
@@ -1746,7 +1833,8 @@
    "bot"
   ],
   "level": "mid",
-  "id": "mpckGezqdtE-k3"
+  "id": "mpckGezqdtE-k3",
+  "titleEn": "Support wards when the bot lane is winning"
  },
  {
   "video": "mpckGezqdtE",
@@ -1763,7 +1851,8 @@
    "vision"
   ],
   "level": "mid",
-  "id": "mpckGezqdtE-k4"
+  "id": "mpckGezqdtE-k4",
+  "titleEn": "Losing lane: place the ward when the jungler is close"
  },
  {
   "video": "Uf1B_FcCy5Q",
@@ -1786,7 +1875,8 @@
    "nautilus"
   ],
   "level": "mid",
-  "id": "Uf1B_FcCy5Q-k1"
+  "id": "Uf1B_FcCy5Q-k1",
+  "titleEn": "Engage support: crush the third wave"
  },
  {
   "video": "Uf1B_FcCy5Q",
@@ -1803,7 +1893,8 @@
    "recall"
   ],
   "level": "mid",
-  "id": "Uf1B_FcCy5Q-k2"
+  "id": "Uf1B_FcCy5Q-k2",
+  "titleEn": "Your ADC recalls: hide and hold the wave"
  },
  {
   "video": "Uf1B_FcCy5Q",
@@ -1820,7 +1911,8 @@
    "auto-reset"
   ],
   "level": "mid",
-  "id": "Uf1B_FcCy5Q-k3"
+  "id": "Uf1B_FcCy5Q-k3",
+  "titleEn": "Nautilus: chain the crowd control"
  },
  {
   "video": "Uf1B_FcCy5Q",
@@ -1837,7 +1929,8 @@
    "farm"
   ],
   "level": "mid",
-  "id": "Uf1B_FcCy5Q-k4"
+  "id": "Uf1B_FcCy5Q-k4",
+  "titleEn": "Read the wave by counting minions"
  },
  {
   "video": "Uf1B_FcCy5Q",
@@ -1854,7 +1947,8 @@
    "vague"
   ],
   "level": "mid",
-  "id": "Uf1B_FcCy5Q-k5"
+  "id": "Uf1B_FcCy5Q-k5",
+  "titleEn": "Wave toward you, no ward, no enemy Flash: call the gank"
  },
  {
   "video": "Uf1B_FcCy5Q",
@@ -1877,7 +1971,8 @@
    "jungle"
   ],
   "level": "mid",
-  "id": "Uf1B_FcCy5Q-k6"
+  "id": "Uf1B_FcCy5Q-k6",
+  "titleEn": "Support on the weak side: defend the camps"
  },
  {
   "video": "Uf1B_FcCy5Q",
@@ -1894,7 +1989,8 @@
    "mid"
   ],
   "level": "mid",
-  "id": "Uf1B_FcCy5Q-k7"
+  "id": "Uf1B_FcCy5Q-k7",
+  "titleEn": "Help mid push before they recall"
  },
  {
   "video": "yJU3a_VnWso",
@@ -1918,7 +2014,8 @@
    "sécurité"
   ],
   "level": "mid",
-  "id": "yJU3a_VnWso-k1"
+  "id": "yJU3a_VnWso-k1",
+  "titleEn": "Ward deep bot without getting caught"
  },
  {
   "video": "yJU3a_VnWso",
@@ -1934,7 +2031,8 @@
    "positionnement"
   ],
   "level": "low",
-  "id": "yJU3a_VnWso-k2"
+  "id": "yJU3a_VnWso-k2",
+  "titleEn": "Always keep an exit when placing vision"
  },
  {
   "video": "yJU3a_VnWso",
@@ -1951,7 +2049,8 @@
    "patience"
   ],
   "level": "low",
-  "id": "yJU3a_VnWso-k3"
+  "id": "yJU3a_VnWso-k3",
+  "titleEn": "Allies dead and enemies invisible: wait"
  },
  {
   "video": "3hOJ_YllBUI",
@@ -1977,7 +2076,8 @@
    "items"
   ],
   "level": "mid",
-  "id": "3hOJ_YllBUI-k1"
+  "id": "3hOJ_YllBUI-k1",
+  "titleEn": "Jhin: runes and item order"
  },
  {
   "video": "3hOJ_YllBUI",
@@ -1994,7 +2094,8 @@
    "matchup"
   ],
   "level": "mid",
-  "id": "3hOJ_YllBUI-k2"
+  "id": "3hOJ_YllBUI-k2",
+  "titleEn": "Jhin: defensive start against an all-in bot lane"
  },
  {
   "video": "3hOJ_YllBUI",
@@ -2011,7 +2112,8 @@
    "spike"
   ],
   "level": "mid",
-  "id": "3hOJ_YllBUI-k3"
+  "id": "3hOJ_YllBUI-k3",
+  "titleEn": "Jhin: Swiftness Boots, big power spike"
  },
  {
   "video": "3hOJ_YllBUI",
@@ -2027,7 +2129,8 @@
    "mechanics"
   ],
   "level": "mid",
-  "id": "3hOJ_YllBUI-k4"
+  "id": "3hOJ_YllBUI-k4",
+  "titleEn": "Jhin: set a trap to keep the 4th bullet"
  },
  {
   "video": "3hOJ_YllBUI",
@@ -2049,7 +2152,8 @@
    "macro"
   ],
   "level": "mid",
-  "id": "3hOJ_YllBUI-k5"
+  "id": "3hOJ_YllBUI-k5",
+  "titleEn": "Jhin: open mid when ahead"
  },
  {
   "video": "bkGKCzM3H3Y",
@@ -2075,7 +2179,8 @@
    "items"
   ],
   "level": "mid",
-  "id": "bkGKCzM3H3Y-k1"
+  "id": "bkGKCzM3H3Y-k1",
+  "titleEn": "Kai'Sa: Kraken Slayer and Lethal Tempo"
  },
  {
   "video": "bkGKCzM3H3Y",
@@ -2098,7 +2203,8 @@
    "adc"
   ],
   "level": "mid",
-  "id": "bkGKCzM3H3Y-k2"
+  "id": "bkGKCzM3H3Y-k2",
+  "titleEn": "Melee support against ranged support: freeze then push"
  },
  {
   "video": "bkGKCzM3H3Y",
@@ -2115,7 +2221,8 @@
    "thresh"
   ],
   "level": "low",
-  "id": "bkGKCzM3H3Y-k3"
+  "id": "bkGKCzM3H3Y-k3",
+  "titleEn": "Zigzag in front of a hook"
  },
  {
   "video": "bkGKCzM3H3Y",
@@ -2137,7 +2244,8 @@
    "positioning"
   ],
   "level": "high",
-  "id": "bkGKCzM3H3Y-k4"
+  "id": "bkGKCzM3H3Y-k4",
+  "titleEn": "Dragon teamfight against a comp that takes the flanks"
  },
  {
   "video": "bkGKCzM3H3Y",
@@ -2153,7 +2261,8 @@
    "objectives"
   ],
   "level": "mid",
-  "id": "bkGKCzM3H3Y-k5"
+  "id": "bkGKCzM3H3Y-k5",
+  "titleEn": "After 15 minutes, play the side opposite the objective"
  },
  {
   "video": "OsLeG37Euh8",
@@ -2177,7 +2286,8 @@
    "items"
   ],
   "level": "mid",
-  "id": "OsLeG37Euh8-k1"
+  "id": "OsLeG37Euh8-k1",
+  "titleEn": "Draven: early penetration and Youmuu"
  },
  {
   "video": "OsLeG37Euh8",
@@ -2200,7 +2310,8 @@
    "matchup"
   ],
   "level": "mid",
-  "id": "OsLeG37Euh8-k2"
+  "id": "OsLeG37Euh8-k2",
+  "titleEn": "Playing Draven against Yasuo in bot"
  },
  {
   "video": "OsLeG37Euh8",
@@ -2222,7 +2333,8 @@
    "tempo"
   ],
   "level": "mid",
-  "id": "OsLeG37Euh8-k3"
+  "id": "OsLeG37Euh8-k3",
+  "titleEn": "Draven: force the fight before 22 minutes"
  },
  {
   "video": "OsLeG37Euh8",
@@ -2238,7 +2350,8 @@
    "mechanics"
   ],
   "level": "mid",
-  "id": "OsLeG37Euh8-k4"
+  "id": "OsLeG37Euh8-k4",
+  "titleEn": "Draven: the S key to stay in control"
  },
  {
   "video": "OsLeG37Euh8",
@@ -2254,7 +2367,8 @@
    "adc"
   ],
   "level": "mid",
-  "id": "OsLeG37Euh8-k5"
+  "id": "OsLeG37Euh8-k5",
+  "titleEn": "Choose Cull or Coup de Grace"
  },
  {
   "video": "sOAVjgX5ezM",
@@ -2280,7 +2394,8 @@
    "items"
   ],
   "level": "mid",
-  "id": "sOAVjgX5ezM-k1"
+  "id": "sOAVjgX5ezM-k1",
+  "titleEn": "Ezreal: Conqueror and a stable build"
  },
  {
   "video": "sOAVjgX5ezM",
@@ -2302,7 +2417,8 @@
    "macro"
   ],
   "level": "mid",
-  "id": "sOAVjgX5ezM-k2"
+  "id": "sOAVjgX5ezM-k2",
+  "titleEn": "Ezreal: play the Dragons before being outscaled"
  },
  {
   "video": "sOAVjgX5ezM",
@@ -2324,7 +2440,8 @@
    "backdoor"
   ],
   "level": "high",
-  "id": "sOAVjgX5ezM-k3"
+  "id": "sOAVjgX5ezM-k3",
+  "titleEn": "Come back when you're outscaled"
  },
  {
   "video": "sOAVjgX5ezM",
@@ -2340,7 +2457,8 @@
    "soloq"
   ],
   "level": "low",
-  "id": "sOAVjgX5ezM-k4"
+  "id": "sOAVjgX5ezM-k4",
+  "titleEn": "Communicate mostly the win condition"
  },
  {
   "video": "2ZQRG0KeXsA",
@@ -2362,7 +2480,8 @@
    "items"
   ],
   "level": "mid",
-  "id": "2ZQRG0KeXsA-k1"
+  "id": "2ZQRG0KeXsA-k1",
+  "titleEn": "Nocturne jungle: Hexplate build"
  },
  {
   "video": "2ZQRG0KeXsA",
@@ -2379,7 +2498,8 @@
    "patch 26.24"
   ],
   "level": "low",
-  "id": "2ZQRG0KeXsA-k2"
+  "id": "2ZQRG0KeXsA-k2",
+  "titleEn": "Simple junglers for climbing at low elo"
  },
  {
   "video": "2ZQRG0KeXsA",
@@ -2396,7 +2516,8 @@
    "spikes"
   ],
   "level": "low",
-  "id": "2ZQRG0KeXsA-k3"
+  "id": "2ZQRG0KeXsA-k3",
+  "titleEn": "Shyvana: play according to your items and ultimate"
  },
  {
   "video": "tovLpyFzc50",
@@ -2419,7 +2540,8 @@
    "items"
   ],
   "level": "mid",
-  "id": "tovLpyFzc50-k1"
+  "id": "tovLpyFzc50-k1",
+  "titleEn": "Shyvana jungle: runes and items"
  },
  {
   "video": "tovLpyFzc50",
@@ -2435,7 +2557,8 @@
    "clear"
   ],
   "level": "mid",
-  "id": "tovLpyFzc50-k2"
+  "id": "tovLpyFzc50-k2",
+  "titleEn": "Shyvana: clear technique"
  },
  {
   "video": "tovLpyFzc50",
@@ -2457,7 +2580,8 @@
    "tempo"
   ],
   "level": "mid",
-  "id": "tovLpyFzc50-k3"
+  "id": "tovLpyFzc50-k3",
+  "titleEn": "Shyvana: jungle priorities and power spikes"
  },
  {
   "video": "tovLpyFzc50",
@@ -2474,7 +2598,8 @@
    "reflex"
   ],
   "level": "high",
-  "id": "tovLpyFzc50-k4"
+  "id": "tovLpyFzc50-k4",
+  "titleEn": "Hwei changed spellbook: flash then ultimate"
  },
  {
   "video": "tovLpyFzc50",
@@ -2490,7 +2615,8 @@
    "dragon"
   ],
   "level": "mid",
-  "id": "tovLpyFzc50-k5"
+  "id": "tovLpyFzc50-k5",
+  "titleEn": "Don't play a useless Dragon after Nashor"
  },
  {
   "video": "Xz883uRW2z8",
@@ -2512,7 +2638,8 @@
    "items"
   ],
   "level": "mid",
-  "id": "Xz883uRW2z8-k1"
+  "id": "Xz883uRW2z8-k1",
+  "titleEn": "Jarvan IV jungle: items depending on the comp"
  },
  {
   "video": "Xz883uRW2z8",
@@ -2528,7 +2655,8 @@
    "clear"
   ],
   "level": "mid",
-  "id": "Xz883uRW2z8-k2"
+  "id": "Xz883uRW2z8-k2",
+  "titleEn": "Jarvan IV: clear without losing time"
  },
  {
   "video": "Xz883uRW2z8",
@@ -2552,7 +2680,8 @@
    "macro"
   ],
   "level": "high",
-  "id": "Xz883uRW2z8-k3"
+  "id": "Xz883uRW2z8-k3",
+  "titleEn": "Jarvan IV: gank or push before invading"
  },
  {
   "video": "Xz883uRW2z8",
@@ -2572,7 +2701,8 @@
    "matchup"
   ],
   "level": "high",
-  "id": "Xz883uRW2z8-k4"
+  "id": "Xz883uRW2z8-k4",
+  "titleEn": "Jarvan IV against Qiyana jungle"
  },
  {
   "video": "Xz883uRW2z8",
@@ -2588,7 +2718,8 @@
    "recall"
   ],
   "level": "low",
-  "id": "Xz883uRW2z8-k5"
+  "id": "Xz883uRW2z8-k5",
+  "titleEn": "Item to buy: go back to base"
  },
  {
   "video": "Cc3pKK4ajco",
@@ -2604,7 +2735,8 @@
    "lane"
   ],
   "level": "low",
-  "id": "Cc3pKK4ajco-k1"
+  "id": "Cc3pKK4ajco-k1",
+  "titleEn": "Read a wave in two seconds"
  },
  {
   "video": "Cc3pKK4ajco",
@@ -2626,7 +2758,8 @@
    "tempo"
   ],
   "level": "mid",
-  "id": "Cc3pKK4ajco-k2"
+  "id": "Cc3pKK4ajco-k2",
+  "titleEn": "Push fast with a single objective"
  },
  {
   "video": "Cc3pKK4ajco",
@@ -2649,7 +2782,8 @@
    "dive"
   ],
   "level": "mid",
-  "id": "Cc3pKK4ajco-k3"
+  "id": "Cc3pKK4ajco-k3",
+  "titleEn": "Slow push over three waves"
  },
  {
   "video": "Cc3pKK4ajco",
@@ -2665,7 +2799,8 @@
    "freeze"
   ],
   "level": "mid",
-  "id": "Cc3pKK4ajco-k4"
+  "id": "Cc3pKK4ajco-k4",
+  "titleEn": "Freeze when you're stronger"
  },
  {
   "video": "Cc3pKK4ajco",
@@ -2682,7 +2817,8 @@
    "survie"
   ],
   "level": "low",
-  "id": "Cc3pKK4ajco-k5"
+  "id": "Cc3pKK4ajco-k5",
+  "titleEn": "When you're frozen out, don't advance alone"
  },
  {
   "video": "Cc3pKK4ajco",
@@ -2699,7 +2835,8 @@
    "roam"
   ],
   "level": "low",
-  "id": "Cc3pKK4ajco-k6"
+  "id": "Cc3pKK4ajco-k6",
+  "titleEn": "Check the wave before leaving"
  },
  {
   "video": "Cc3pKK4ajco",
@@ -2715,7 +2852,8 @@
    "lane"
   ],
   "level": "low",
-  "id": "Cc3pKK4ajco-k7"
+  "id": "Cc3pKK4ajco-k7",
+  "titleEn": "The four reset signals"
  },
  {
   "video": "ogQHKuleGeQ",
@@ -2731,7 +2869,8 @@
    "runes"
   ],
   "level": "mid",
-  "id": "ogQHKuleGeQ-k1"
+  "id": "ogQHKuleGeQ-k1",
+  "titleEn": "Choose the length of a trade by your runes"
  },
  {
   "video": "ogQHKuleGeQ",
@@ -2748,7 +2887,8 @@
    "power spike"
   ],
   "level": "mid",
-  "id": "ogQHKuleGeQ-k2"
+  "id": "ogQHKuleGeQ-k2",
+  "titleEn": "Trade at level 2, 3 or 6"
  },
  {
   "video": "ogQHKuleGeQ",
@@ -2764,7 +2904,8 @@
    "cooldown"
   ],
   "level": "low",
-  "id": "ogQHKuleGeQ-k3"
+  "id": "ogQHKuleGeQ-k3",
+  "titleEn": "Punish an important spell used"
  },
  {
   "video": "ogQHKuleGeQ",
@@ -2780,7 +2921,8 @@
    "vague"
   ],
   "level": "low",
-  "id": "ogQHKuleGeQ-k4"
+  "id": "ogQHKuleGeQ-k4",
+  "titleEn": "The wave decides the trade early on"
  },
  {
   "video": "UNK_o2_hido",
@@ -2796,7 +2938,8 @@
    "climb"
   ],
   "level": "low",
-  "id": "UNK_o2_hido-k1"
+  "id": "UNK_o2_hido-k1",
+  "titleEn": "Remove free deaths"
  },
  {
   "video": "UNK_o2_hido",
@@ -2812,7 +2955,8 @@
    "tempo"
   ],
   "level": "low",
-  "id": "UNK_o2_hido-k2"
+  "id": "UNK_o2_hido-k2",
+  "titleEn": "Be in position a minute before the objective"
  },
  {
   "video": "UNK_o2_hido",
@@ -2828,7 +2972,8 @@
    "macro"
   ],
   "level": "low",
-  "id": "UNK_o2_hido-k3"
+  "id": "UNK_o2_hido-k3",
+  "titleEn": "Convert a lead"
  },
  {
   "video": "7sPm19ibUxw",
@@ -2849,7 +2994,8 @@
    "counter"
   ],
   "level": "mid",
-  "id": "7sPm19ibUxw-k1"
+  "id": "7sPm19ibUxw-k1",
+  "titleEn": "Counter magic damage or dive comps with Galio support"
  },
  {
   "video": "7sPm19ibUxw",
@@ -2868,7 +3014,8 @@
    "support"
   ],
   "level": "mid",
-  "id": "7sPm19ibUxw-k2"
+  "id": "7sPm19ibUxw-k2",
+  "titleEn": "Answer Leona with Janna"
  },
  {
   "video": "gChOsJ69rsw",
@@ -2891,7 +3038,8 @@
    "build"
   ],
   "level": "mid",
-  "id": "gChOsJ69rsw-k1"
+  "id": "gChOsJ69rsw-k1",
+  "titleEn": "Annie: Malignance, Rocketbelt, Rylai's"
  },
  {
   "video": "gChOsJ69rsw",
@@ -2913,7 +3061,8 @@
    "build"
   ],
   "level": "mid",
-  "id": "gChOsJ69rsw-k2"
+  "id": "gChOsJ69rsw-k2",
+  "titleEn": "Crit Corki ADC"
  },
  {
   "video": "gChOsJ69rsw",
@@ -2936,7 +3085,8 @@
    "build"
   ],
   "level": "mid",
-  "id": "gChOsJ69rsw-k3"
+  "id": "gChOsJ69rsw-k3",
+  "titleEn": "Galio support, W first"
  },
  {
   "video": "gChOsJ69rsw",
@@ -2956,7 +3106,8 @@
    "build"
   ],
   "level": "mid",
-  "id": "gChOsJ69rsw-k4"
+  "id": "gChOsJ69rsw-k4",
+  "titleEn": "Vi: Trinity Force then Black Cleaver"
  },
  {
   "video": "gChOsJ69rsw",
@@ -2976,7 +3127,8 @@
    "build"
   ],
   "level": "mid",
-  "id": "gChOsJ69rsw-k5"
+  "id": "gChOsJ69rsw-k5",
+  "titleEn": "Master Yi: second item depending on the comp"
  },
  {
   "video": "gChOsJ69rsw",
@@ -2996,7 +3148,8 @@
    "cooldown"
   ],
   "level": "mid",
-  "id": "gChOsJ69rsw-k6"
+  "id": "gChOsJ69rsw-k6",
+  "titleEn": "Punish Syndra's E"
  },
  {
   "video": "gChOsJ69rsw",
@@ -3017,7 +3170,8 @@
    "draft"
   ],
   "level": "mid",
-  "id": "gChOsJ69rsw-k7"
+  "id": "gChOsJ69rsw-k7",
+  "titleEn": "Galio support: what to ban and what to pick him into"
  },
  {
   "video": "x4611gs-nc0",
@@ -3039,7 +3193,8 @@
    "pool"
   ],
   "level": "low",
-  "id": "x4611gs-nc0-k1"
+  "id": "x4611gs-nc0-k1",
+  "titleEn": "Build a mid champion pool"
  },
  {
   "video": "x4611gs-nc0",
@@ -3056,7 +3211,8 @@
    "mid"
   ],
   "level": "mid",
-  "id": "x4611gs-nc0-k2"
+  "id": "x4611gs-nc0-k2",
+  "titleEn": "Strike when the opponent goes for a last hit"
  },
  {
   "video": "x4611gs-nc0",
@@ -3073,7 +3229,8 @@
    "mid"
   ],
   "level": "mid",
-  "id": "x4611gs-nc0-k3"
+  "id": "x4611gs-nc0-k3",
+  "titleEn": "Ward the enemy raptors then position on the opposite side"
  },
  {
   "video": "x4611gs-nc0",
@@ -3096,7 +3253,8 @@
    "vague"
   ],
   "level": "mid",
-  "id": "x4611gs-nc0-k4"
+  "id": "x4611gs-nc0-k4",
+  "titleEn": "Checklist for a good reset"
  },
  {
   "video": "x4611gs-nc0",
@@ -3117,7 +3275,8 @@
    "mid"
   ],
   "level": "mid",
-  "id": "x4611gs-nc0-k5"
+  "id": "x4611gs-nc0-k5",
+  "titleEn": "Roam without losing waves"
  },
  {
   "video": "x4611gs-nc0",
@@ -3140,7 +3299,8 @@
    "mid game"
   ],
   "level": "mid",
-  "id": "x4611gs-nc0-k6"
+  "id": "x4611gs-nc0-k6",
+  "titleEn": "Side lane after the laning phase"
  },
  {
   "video": "RJMZgqy6Jwo",
@@ -3156,7 +3316,8 @@
    "top"
   ],
   "level": "low",
-  "id": "RJMZgqy6Jwo-k1"
+  "id": "RJMZgqy6Jwo-k1",
+  "titleEn": "Cho'Gath: his windows in lane"
  },
  {
   "video": "RJMZgqy6Jwo",
@@ -3172,7 +3333,8 @@
    "ultime"
   ],
   "level": "low",
-  "id": "RJMZgqy6Jwo-k2"
+  "id": "RJMZgqy6Jwo-k2",
+  "titleEn": "Cho'Gath: keep the R for the trade"
  },
  {
   "video": "7HKD7PLx8WM",
@@ -3193,7 +3355,8 @@
    "build"
   ],
   "level": "mid",
-  "id": "7HKD7PLx8WM-k1"
+  "id": "7HKD7PLx8WM-k1",
+  "titleEn": "Kai'Sa: AP or on-hit, no crit"
  },
  {
   "video": "7HKD7PLx8WM",
@@ -3213,7 +3376,8 @@
    "vague"
   ],
   "level": "mid",
-  "id": "7HKD7PLx8WM-k2"
+  "id": "7HKD7PLx8WM-k2",
+  "titleEn": "Stop Veigar from stacking"
  },
  {
   "video": "7HKD7PLx8WM",
@@ -3230,7 +3394,8 @@
    "engage"
   ],
   "level": "high",
-  "id": "7HKD7PLx8WM-k3"
+  "id": "7HKD7PLx8WM-k3",
+  "titleEn": "Freeze top to open the bush for your support"
  },
  {
   "video": "y2nHDCAk78k",
@@ -3246,7 +3411,8 @@
    "avance"
   ],
   "level": "low",
-  "id": "y2nHDCAk78k-k1"
+  "id": "y2nHDCAk78k-k1",
+  "titleEn": "Lane won but game lost: take the initiative"
  },
  {
   "video": "y2nHDCAk78k",
@@ -3262,7 +3428,8 @@
    "pool"
   ],
   "level": "low",
-  "id": "y2nHDCAk78k-k2"
+  "id": "y2nHDCAk78k-k2",
+  "titleEn": "Play a champion you've mastered, even off-role"
  },
  {
   "video": "bAN5xV9B84U",
@@ -3286,7 +3453,8 @@
    "recall"
   ],
   "level": "high",
-  "id": "bAN5xV9B84U-k1"
+  "id": "bAN5xV9B84U-k1",
+  "titleEn": "Delay the scuttler by recalling first"
  },
  {
   "video": "bAN5xV9B84U",
@@ -3303,7 +3471,8 @@
    "dragon"
   ],
   "level": "high",
-  "id": "bAN5xV9B84U-k2"
+  "id": "bAN5xV9B84U-k2",
+  "titleEn": "After a reset followed by a gank, don't recall right away"
  },
  {
   "video": "Lp9r7ZwxtA8",
@@ -3320,7 +3489,8 @@
    "solo queue"
   ],
   "level": "low",
-  "id": "Lp9r7ZwxtA8-k1"
+  "id": "Lp9r7ZwxtA8-k1",
+  "titleEn": "Limit yourself to three complementary ADC champions"
  },
  {
   "video": "Lp9r7ZwxtA8",
@@ -3338,7 +3508,8 @@
    "objets"
   ],
   "level": "mid",
-  "id": "Lp9r7ZwxtA8-k2"
+  "id": "Lp9r7ZwxtA8-k2",
+  "titleEn": "Check items with statistics, not only pro builds"
  },
  {
   "video": "Lp9r7ZwxtA8",
@@ -3361,7 +3532,8 @@
    "hexoptics"
   ],
   "level": "mid",
-  "id": "Lp9r7ZwxtA8-k3"
+  "id": "Lp9r7ZwxtA8-k3",
+  "titleEn": "Yunara: first item depending on the gold on recall"
  },
  {
   "video": "Lp9r7ZwxtA8",
@@ -3378,7 +3550,8 @@
    "farm"
   ],
   "level": "mid",
-  "id": "Lp9r7ZwxtA8-k4"
+  "id": "Lp9r7ZwxtA8-k4",
+  "titleEn": "Runaan's Hurricane to take more resources"
  },
  {
   "video": "Lp9r7ZwxtA8",
@@ -3398,7 +3571,8 @@
    "objets"
   ],
   "level": "mid",
-  "id": "Lp9r7ZwxtA8-k5"
+  "id": "Lp9r7ZwxtA8-k5",
+  "titleEn": "Against high-HP targets: Dominik's rather than Serylda's"
  },
  {
   "video": "Lp9r7ZwxtA8",
@@ -3421,7 +3595,8 @@
    "xayah"
   ],
   "level": "mid",
-  "id": "Lp9r7ZwxtA8-k6"
+  "id": "Lp9r7ZwxtA8-k6",
+  "titleEn": "Answer Zeri and Kai'Sa"
  },
  {
   "video": "Lp9r7ZwxtA8",
@@ -3445,7 +3620,8 @@
    "solo queue"
   ],
   "level": "low",
-  "id": "Lp9r7ZwxtA8-k7"
+  "id": "Lp9r7ZwxtA8-k7",
+  "titleEn": "ADC: maximize resources and die rarely"
  },
  {
   "video": "KsQmsv4hhek",
@@ -3470,7 +3646,8 @@
    "side lane"
   ],
   "level": "mid",
-  "id": "KsQmsv4hhek-k1"
+  "id": "KsQmsv4hhek-k1",
+  "titleEn": "Come back from a big jungle deficit"
  },
  {
   "video": "KsQmsv4hhek",
@@ -3487,7 +3664,8 @@
    "tempo"
   ],
   "level": "mid",
-  "id": "KsQmsv4hhek-k2"
+  "id": "KsQmsv4hhek-k2",
+  "titleEn": "Low-HP jungler: recall"
  },
  {
   "video": "KsQmsv4hhek",
@@ -3504,7 +3682,8 @@
    "dragon"
   ],
   "level": "low",
-  "id": "KsQmsv4hhek-k3"
+  "id": "KsQmsv4hhek-k3",
+  "titleEn": "Ally dead, enemy jungler alive: don't fight"
  },
  {
   "video": "KsQmsv4hhek",
@@ -3521,7 +3700,8 @@
    "objectifs"
   ],
   "level": "mid",
-  "id": "KsQmsv4hhek-k4"
+  "id": "KsQmsv4hhek-k4",
+  "titleEn": "Opponent pushing alone on a side: punish them"
  },
  {
   "video": "1cP2PEOfzDY",
@@ -3546,7 +3726,8 @@
    "build"
   ],
   "level": "high",
-  "id": "1cP2PEOfzDY-k1"
+  "id": "1cP2PEOfzDY-k1",
+  "titleEn": "Volibear jungle: Sustained Attack and Dusk and Dawn"
  },
  {
   "video": "1cP2PEOfzDY",
@@ -3564,7 +3745,8 @@
    "bait"
   ],
   "level": "mid",
-  "id": "1cP2PEOfzDY-k2"
+  "id": "1cP2PEOfzDY-k2",
+  "titleEn": "Keep smite to bait at the scuttler"
  },
  {
   "video": "1cP2PEOfzDY",
@@ -3581,7 +3763,8 @@
    "engage"
   ],
   "level": "mid",
-  "id": "1cP2PEOfzDY-k3"
+  "id": "1cP2PEOfzDY-k3",
+  "titleEn": "Follow the Flash before engaging"
  },
  {
   "video": "1cP2PEOfzDY",
@@ -3598,7 +3781,8 @@
    "dragon"
   ],
   "level": "high",
-  "id": "1cP2PEOfzDY-k4"
+  "id": "1cP2PEOfzDY-k4",
+  "titleEn": "Keep the ultimate for the dragon fight"
  },
  {
   "video": "1cP2PEOfzDY",
@@ -3619,7 +3803,8 @@
    "varus"
   ],
   "level": "mid",
-  "id": "1cP2PEOfzDY-k5"
+  "id": "1cP2PEOfzDY-k5",
+  "titleEn": "Counter a Volibear"
  },
  {
   "video": "Z6xqaI1M1qM",
@@ -3636,7 +3821,8 @@
    "macro"
   ],
   "level": "low",
-  "id": "Z6xqaI1M1qM-k1"
+  "id": "Z6xqaI1M1qM-k1",
+  "titleEn": "Two or three champions sharing the same plan"
  },
  {
   "video": "Z6xqaI1M1qM",
@@ -3658,7 +3844,8 @@
    "teamfight"
   ],
   "level": "low",
-  "id": "Z6xqaI1M1qM-k2"
+  "id": "Z6xqaI1M1qM-k2",
+  "titleEn": "Deduce your game plan from the champion's strengths"
  },
  {
   "video": "Z6xqaI1M1qM",
@@ -3680,7 +3867,8 @@
    "roam"
   ],
   "level": "mid",
-  "id": "Z6xqaI1M1qM-k3"
+  "id": "Z6xqaI1M1qM-k3",
+  "titleEn": "Mid Ahri or Galio: clear then join"
  },
  {
   "video": "c438EZD5kEE",
@@ -3697,7 +3885,8 @@
    "bot"
   ],
   "level": "mid",
-  "id": "c438EZD5kEE-k1"
+  "id": "c438EZD5kEE-k1",
+  "titleEn": "Support hurt and not enough gold: hold the wave mid"
  },
  {
   "video": "c438EZD5kEE",
@@ -3714,7 +3903,8 @@
    "bot"
   ],
   "level": "low",
-  "id": "c438EZD5kEE-k2"
+  "id": "c438EZD5kEE-k2",
+  "titleEn": "Camping jungler: play safe on their next pass"
  },
  {
   "video": "Q_XjbYd_X3s",
@@ -3734,7 +3924,8 @@
    "26.22"
   ],
   "level": "mid",
-  "id": "Q_XjbYd_X3s-k1"
+  "id": "Q_XjbYd_X3s-k1",
+  "titleEn": "ADC: Doran's Blade or Ring at the start"
  },
  {
   "video": "Q_XjbYd_X3s",
@@ -3755,7 +3946,8 @@
    "26.22"
   ],
   "level": "mid",
-  "id": "Q_XjbYd_X3s-k2"
+  "id": "Q_XjbYd_X3s-k2",
+  "titleEn": "Janna against melee supports"
  },
  {
   "video": "Q_XjbYd_X3s",
@@ -3772,7 +3964,8 @@
    "26.22"
   ],
   "level": "low",
-  "id": "Q_XjbYd_X3s-k3"
+  "id": "Q_XjbYd_X3s-k3",
+  "titleEn": "ADC to favor at low rank"
  },
  {
   "video": "Q_XjbYd_X3s",
@@ -3789,7 +3982,8 @@
    "26.22"
   ],
   "level": "low",
-  "id": "Q_XjbYd_X3s-k4"
+  "id": "Q_XjbYd_X3s-k4",
+  "titleEn": "Best picks for top, jungle, mid and support"
  },
  {
   "video": "Q_XjbYd_X3s",
@@ -3810,7 +4004,8 @@
    "counter"
   ],
   "level": "mid",
-  "id": "Q_XjbYd_X3s-k5"
+  "id": "Q_XjbYd_X3s-k5",
+  "titleEn": "Vex against Yasuo and Yone"
  },
  {
   "video": "ngH5BwpmIRI",
@@ -3833,7 +4028,8 @@
    "objectifs"
   ],
   "level": "mid",
-  "id": "ngH5BwpmIRI-k1"
+  "id": "ngH5BwpmIRI-k1",
+  "titleEn": "Counter a diving composition"
  },
  {
   "video": "ABh6KIYcV3Q",
@@ -3855,6 +4051,7 @@
    "scaling"
   ],
   "level": "mid",
-  "id": "ABh6KIYcV3Q-k1"
+  "id": "ABh6KIYcV3Q-k1",
+  "titleEn": "Senna: gather souls before fighting"
  }
 ]

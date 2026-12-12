@@ -62,6 +62,12 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("Version anglaise", "English version"),
+        items: [
+          b("Les conseils de créateurs AoE IV, LoL et HotS ont maintenant leurs titres et le conseil du jour en anglais (les étapes détaillées restent en français pour l'instant).", "Creator tips for AoE IV, LoL and HotS now have English titles and the tip of the day (detailed steps stay in French for now)."),
+        ],
+      },
+      {
         title: b("Retours", "Feedback"),
         items: [
           b("Un souci, une idée ? Écris-nous à feedbacks@onediff.app (lien en bas de chaque page) : tes retours nous aident à chasser les bugs.", "A problem, an idea? Write to feedbacks@onediff.app (link at the bottom of every page): your feedback helps us hunt down bugs."),

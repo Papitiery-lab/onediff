@@ -14,11 +14,11 @@ async function Entry({ k, lang }: { k: Knowledge; lang: "fr" | "en" }) {
   return (
     <li className="space-y-1 rounded-xl border border-border bg-card p-3">
       <p className="flex flex-wrap items-center gap-2 font-medium">
-        {k.title}
+        {lang === "en" ? k.titleEn : k.title}
         {isUncertain(k) && <span className="rounded-full border border-warning/50 px-2 py-0.5 text-xs font-normal text-warning-text">{t("uncertain")}</span>}
       </p>
       <p className="text-sm text-muted-foreground">{lang === "en" ? k.en : k.fr}</p>
-      {k.steps.length > 0 && (
+      {lang === "fr" && k.steps.length > 0 && (
         <ol className="list-decimal space-y-0.5 pl-5 text-sm">
           {k.steps.map((s) => (
             <li key={s}>{s}</li>
