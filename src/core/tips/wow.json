@@ -297,5 +297,88 @@
    "retail"
   ],
   "level": "low"
+ },
+ {
+  "id": "lbgSM4Gr3Rk-1",
+  "game": "wow",
+  "video": "lbgSM4Gr3Rk",
+  "channel": "Sektor",
+  "fr": "Dans WoW Forever, un sac 16 emplacements gratuit s'obtient par une chaîne de quêtes à partir du niveau 55, qui commence sur la côte de Tanaris.",
+  "en": "In WoW Forever, a free 16-slot bag comes from a level 55+ quest chain that starts on the Tanaris coast.",
+  "tags": [
+   "forever",
+   "gear",
+   "leveling"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "-gUc0z2-95g-1",
+  "game": "wow",
+  "video": "-gUc0z2-95g",
+  "channel": "Devorta",
+  "fr": "Sur un boss de raid à cristaux de protection, désignez à l'avance qui les ramasse et qui pose la barrière : sans ça, le sort de raid tue tout le monde.",
+  "en": "On raid bosses with protective crystals, assign in advance who picks them up and who drops the barrier: otherwise the raid-wide cast wipes you.",
+  "tags": [
+   "retail",
+   "raid"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "jDJvJsy_o4Q-1",
+  "game": "wow",
+  "video": "jDJvJsy_o4Q",
+  "channel": "Solitary Pop",
+  "fr": "Avant d'entrer dans un donjon de WoW Forever, vérifie avec un add-on de journal de donjon les quêtes à prendre et le butin, pour ne rien manquer.",
+  "en": "Before a WoW Forever dungeon, check its quests and loot with a dungeon journal add-on so you do not miss anything.",
+  "tags": [
+   "forever",
+   "addons",
+   "leveling"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "jDJvJsy_o4Q-2",
+  "game": "wow",
+  "video": "jDJvJsy_o4Q",
+  "channel": "Solitary Pop",
+  "fr": "Pour monter en niveau sur Forever, un add-on qui liste les sorts à apprendre évite les allers-retours inutiles chez le maître de classe.",
+  "en": "Levelling in Forever, an add-on listing trainable spells saves you useless trips to your class trainer.",
+  "tags": [
+   "forever",
+   "addons",
+   "leveling"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "SI1PT6SjInM-1",
+  "game": "wow",
+  "video": "SI1PT6SjInM",
+  "channel": "Bajheera",
+  "fr": "Sur Forever, un add-on de métiers qui montre ce qui est rentable à fabriquer permet de monter la compétence tout en gagnant de l'or à l'hôtel des ventes.",
+  "en": "In Forever, a profession add-on showing what is profitable to craft lets you level the skill while making gold on the auction house.",
+  "tags": [
+   "forever",
+   "addons",
+   "gear"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "1qCO62Ys2eg-1",
+  "game": "wow",
+  "video": "1qCO62Ys2eg",
+  "channel": "Kusa",
+  "fr": "Dans WoW Forever, choisis la classe qui t'attire plutôt que la meilleure du moment : les réglages changent et toutes restent jouables.",
+  "en": "In WoW Forever, pick the class you enjoy rather than the current best: tuning shifts and all of them remain playable.",
+  "tags": [
+   "forever",
+   "class",
+   "mindset"
+  ],
+  "level": "low"
  }
 ]

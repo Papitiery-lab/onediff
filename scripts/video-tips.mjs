@@ -83,7 +83,7 @@ function transcript(id, lang = "en") {
   mkdirSync(dir, { recursive: true });
   lastError = "";
   // The original auto captions first ("en-orig"): YouTube often answers 429 for the other variants.
-  for (const sub of [".*-orig", lang]) {
+  for (const sub of [`${lang}-orig`, ".*-orig", lang]) {
     lastError = "";
     try {
       execFileSync(
