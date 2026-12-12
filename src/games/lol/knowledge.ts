@@ -45,3 +45,6 @@ export function tipOfTheDay(day: number): Tip {
   const list = tips as Tip[];
   return list[((day % list.length) + list.length) % list.length];
 }
+
+/** Today's tip (UTC day). */
+export const tipToday = (): Tip => tipOfTheDay(Math.floor(Date.now() / 86_400_000));
