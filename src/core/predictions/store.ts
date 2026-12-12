@@ -158,13 +158,16 @@ export type Ranking = "points" | "coins";
 
 /** Ranking by points or by 1Coins (every game, or one), ties broken by fewer wrong votes then name. */
 export async function leaderboard(db: Db, game: string | null, limit = 50, by: Ranking = "points"): Promise<Standing[]> {
+  // Everyone who has voted appears, even before their first match is settled (0 points, their 1Coins at the start amount).
   const rows = await db.query<{ user_id: string; name: string; points: string; won: string; lost: string; net: string }>(
-    `SELECT p.user_id, u.name, sum(p.points) AS points, coalesce(sum(p.payout - p.stake), 0) + ${grantsOf("p.user_id")} AS net,
+    `SELECT p.user_id, u.name, coalesce(sum(p.points) FILTER (WHERE p.status IN ('won', 'lost')), 0) AS points,
+            coalesce(sum(p.payout - p.stake) FILTER (WHERE p.status IN ('won', 'lost')), 0) + ${grantsOf("p.user_id")} AS net,
             count(*) FILTER (WHERE p.status = 'won') AS won, count(*) FILTER (WHERE p.status = 'lost') AS lost
      FROM predictions p JOIN users u ON u.id = p.user_id
-     WHERE ($1::text IS NULL OR p.game = $1) AND p.status IN ('won', 'lost')
+     WHERE ($1::text IS NULL OR p.game = $1)
      GROUP BY p.user_id, u.name
-     ORDER BY ${by === "coins" ? `coalesce(sum(p.payout - p.stake), 0) + ${grantsOf("p.user_id")}` : "sum(p.points)"} DESC, sum(p.points) DESC, count(*) FILTER (WHERE p.status = 'lost') ASC, u.name ASC
+     ORDER BY ${by === "coins" ? `coalesce(sum(p.payout - p.stake) FILTER (WHERE p.status IN ('won', 'lost')), 0) + ${grantsOf("p.user_id")}` : "coalesce(sum(p.points) FILTER (WHERE p.status IN ('won', 'lost')), 0)"} DESC,
+              coalesce(sum(p.points) FILTER (WHERE p.status IN ('won', 'lost')), 0) DESC, count(*) FILTER (WHERE p.status = 'lost') ASC, u.name ASC
      LIMIT $2`,
     [game, limit],
   );

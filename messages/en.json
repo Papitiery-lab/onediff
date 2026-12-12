@@ -2955,7 +2955,13 @@
     "coinsBalance": "Your balance",
     "coinsBreakdown": "{start} to start, {bets} from bets, {grants} from bonuses and badges",
     "calendarDown": "The {game} calendar is not responding right now, try again in a few minutes.",
-    "followed": "Tournaments we follow, their matches open as soon as the time and both sides are known:"
+    "followed": "Tournaments we follow, their matches open as soon as the time and both sides are known:",
+    "tabMatches": "Matches",
+    "tabBoard": "Ranking",
+    "tabMine": "My predictions",
+    "colPlayer": "Player",
+    "colPoints": "Points",
+    "colRecord": "Won"
   },
   "Pokemon": {
     "homeTitle": "Pokémon Champions",

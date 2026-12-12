@@ -168,10 +168,12 @@ async function Calendar({ game, now }: { game: PredGame; now: number }) {
   );
 }
 
-async function Content({ search }: { search: Promise<{ tri?: string; jeu?: string }> }) {
+async function Content({ search }: { search: Promise<{ tri?: string; jeu?: string; vue?: string }> }) {
   const [t, locale] = await Promise.all([getTranslations("Predictions"), getLocale()]);
   const sp = await search;
-  const by: Ranking = sp.tri === "coins" ? "coins" : "points";
+  // One table with both columns (Martin, 12/12): the ranking is by points, then 1Coins.
+  const by: Ranking = "points";
+  const vue = sp.vue === "classement" || sp.vue === "mes" ? sp.vue : "matchs";
   const game = isPredGame(sp.jeu) && sp.jeu !== "cs2" ? sp.jeu : null;
   const games = game ? [game] : PRED_GAMES.filter((g) => g !== "cs2" && g !== "valorant");
   const top = (
@@ -184,11 +186,23 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
           </li>
         ))}
       </ol>
+      <nav aria-label={t("title")} className="flex flex-wrap gap-1.5 border-b border-border pb-2 text-sm">
+        {(["matchs", "classement", "mes"] as const).map((v) => (
+          <Link
+            key={v}
+            href={`/pronostics?${[v !== "matchs" && `vue=${v}`, game && `jeu=${game}`].filter(Boolean).join("&")}`}
+            aria-current={vue === v ? "page" : undefined}
+            className={cn("rounded-lg px-3 py-1.5", vue === v ? "bg-info/15 font-semibold" : "text-muted-foreground hover:text-foreground")}
+          >
+            {t(v === "matchs" ? "tabMatches" : v === "classement" ? "tabBoard" : "tabMine")}
+          </Link>
+        ))}
+      </nav>
       <nav aria-label={t("games")} className="flex flex-wrap gap-1.5 text-xs">
         {[null, ...PRED_GAMES.filter((g) => g !== "cs2" && g !== "valorant")].map((g) => (
           <Link
             key={g ?? "all"}
-            href={g ? `/pronostics?jeu=${g}` : "/pronostics"}
+            href={`/pronostics?${[vue !== "matchs" && `vue=${vue}`, g && `jeu=${g}`].filter(Boolean).join("&")}`}
             aria-current={game === g ? "true" : undefined}
             title={g ? GAME_NAME[g] : undefined}
             className={cn("inline-flex items-center gap-1.5 rounded-md border px-2 py-1", game === g ? "border-info bg-info/15" : "border-border text-muted-foreground hover:text-foreground")}
@@ -280,49 +294,55 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
         <p className="text-xs text-muted-foreground">{t("earnHelp")}</p>
       </div>
 
-      <Suspense fallback={<p className="text-sm text-muted-foreground">{t("loading")}</p>}>
-        <Open now={now} games={games} />
-      </Suspense>
-      {games.filter(isCalendarGame).map((g) => (
-        <Suspense key={g} fallback={null}>
-          <Calendar game={g} now={now} />
-        </Suspense>
-      ))}
+      {vue === "matchs" && (
+        <>
+          <Suspense fallback={<p className="text-sm text-muted-foreground">{t("loading")}</p>}>
+            <Open now={now} games={games} />
+          </Suspense>
+          {games.filter(isCalendarGame).map((g) => (
+            <Suspense key={g} fallback={null}>
+              <Calendar game={g} now={now} />
+            </Suspense>
+          ))}
+        </>
+      )}
 
-      <div className="grid gap-8 lg:grid-cols-2">
-        <section className="space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-lg font-semibold">{t("leaderboard")}</h2>
-            <nav aria-label={t("leaderboard")} className="flex gap-1.5 text-xs">
-              {(["points", "coins"] as const).map((r) => (
-                <Link
-                  key={r}
-                  href={`/pronostics?${[game && `jeu=${game}`, r === "coins" && "tri=coins"].filter(Boolean).join("&")}`}
-                  scroll={false}
-                  aria-current={by === r ? "true" : undefined}
-                  className={cn("rounded-md border px-2.5 py-1", by === r ? "border-info bg-info/15" : "border-border text-muted-foreground hover:text-foreground")}
-                >
-                  {r === "points" ? t("byPoints") : COIN}
-                </Link>
-              ))}
-            </nav>
-          </div>
+      <div className="grid gap-8">
+        {vue === "classement" && <section className="space-y-2">
+          <h2 className="text-lg font-semibold">{t("leaderboard")}</h2>
           {board.length === 0 ? (
             <p className="text-sm text-muted-foreground">{t("emptyBoard")}</p>
           ) : (
-            <ol className="divide-y divide-foreground/10 text-sm">
-              {board.map((s, i) => (
-                <li key={s.userId} className={cn("flex items-center gap-3 py-2", s.userId === c.user.id && "font-semibold")}>
-                  <span className="w-6 text-muted-foreground tabular-nums">{i + 1}</span>
-                  <span className="min-w-0 flex-1 truncate">{s.name}</span>
-                  <Badge points={s.points} locale={lang} />
-                  <span className="w-16 text-right tabular-nums">{by === "coins" ? s.coins : s.points}</span>
-                </li>
-              ))}
-            </ol>
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border text-left text-xs text-muted-foreground">
+                  <th className="w-8 py-2 font-normal">#</th>
+                  <th className="py-2 font-normal">{t("colPlayer")}</th>
+                  <th className="py-2 text-right font-normal">{t("colPoints")}</th>
+                  <th className="py-2 text-right font-normal">{COIN}</th>
+                  <th className="hidden py-2 text-right font-normal sm:table-cell">{t("colRecord")}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-foreground/10">
+                {board.map((s, i) => (
+                  <tr key={s.userId} className={cn(s.userId === c.user.id && "font-semibold")}>
+                    <td className="py-2 text-muted-foreground tabular-nums">{i + 1}</td>
+                    <td className="py-2">
+                      <span className="flex min-w-0 items-center gap-2">
+                        <span className="truncate">{s.name}</span>
+                        <Badge points={s.points} locale={lang} />
+                      </span>
+                    </td>
+                    <td className="py-2 text-right tabular-nums">{s.points}</td>
+                    <td className="py-2 text-right tabular-nums">{s.coins}</td>
+                    <td className="hidden py-2 text-right text-muted-foreground tabular-nums sm:table-cell">{s.won}/{s.won + s.lost}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           )}
-        </section>
-        <section className="space-y-2">
+        </section>}
+        {vue === "mes" && <section className="space-y-2">
           <h2 className="text-lg font-semibold">{t("history")}</h2>
           {mine.length === 0 ? (
             <p className="text-sm text-muted-foreground">{t("noVotesYet")}</p>
@@ -340,13 +360,13 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
               ))}
             </ul>
           )}
-        </section>
+        </section>}
       </div>
     </>
   );
 }
 
-export default async function PredictionsPage({ searchParams }: { searchParams: Promise<{ tri?: string; jeu?: string }> }) {
+export default async function PredictionsPage({ searchParams }: { searchParams: Promise<{ tri?: string; jeu?: string; vue?: string }> }) {
   const t = await getTranslations("Predictions");
   return (
     <div className="space-y-8">
