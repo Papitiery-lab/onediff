@@ -1,0 +1,1149 @@
+[
+  {
+    "video": "-gUc0z2-95g",
+    "channel": "Devorta",
+    "kind": "plan",
+    "title": "L'ura P1 : notes, glaives et prismes",
+    "context": "Retail, raid saison 1, L'ura (Marche sur Quel'Danas), phase 1",
+    "steps": [
+      "Sur la complainte de la mort, les joueurs marqués placent les notes dans l'ordre annoncé, en sens horaire depuis la direction du boss (le tank), pour que le rayon tournant les touche dans cet ordre",
+      "3 notes en normal, 5 en héroïque ; désigner un joueur qui annonce le placement",
+      "Se mettre dans un espace sans glaive avant le tir, puis surveiller les glaives qui continuent à circuler",
+      "Tourner avec les grandes lignes qui partent du centre",
+      "Sur le prisme de préservation, retirer les charges des sphères avec interruptions, contrôles, purges ou dissipation de masse (un anneau de paix posé à l'avance aide)",
+      "Regrouper les prismes du crépuscule sous le boss et les tuer vite",
+      "Soigner les prismes de l'aube, puis faire ramasser par des joueurs désignés les fragments laissés au sol",
+      "Tanks : quand la lance des cieux part (à 5 charges), changer de tank et reprendre quand le DoT a disparu"
+    ],
+    "fr": "La phase 1 se joue sur l'ordre des notes, la gestion des sphères et des prismes et l'alternance des tanks.",
+    "en": "Phase 1 is about the note order, breaking the orbs, handling the prisms and tank swaps.",
+    "tags": [
+      "raid",
+      "L'ura",
+      "heroic"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "-gUc0z2-95g",
+    "channel": "Devorta",
+    "kind": "tip",
+    "title": "L'ura intermission : poser son fragment avant l'étoile",
+    "context": "Retail, raid saison 1, L'ura (Marche sur Quel'Danas), intermission (vers 50 % de vie)",
+    "steps": [],
+    "fr": "Restez au centre (pas sur les bords), évitez les rayons et soignez l'absorption continue. Si l'étoile en croix vous cible et que vous portez un fragment, posez-le, laissez exploser puis reprenez-le.",
+    "en": "Stay central, dodge the beams and heal through the constant absorb. If the cross-shaped star targets you while carrying a shard, drop it, let the star go off, then pick it back up.",
+    "tags": [
+      "raid",
+      "L'ura",
+      "positioning"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "-gUc0z2-95g",
+    "channel": "Devorta",
+    "kind": "plan",
+    "title": "L'ura réacteur sombre : détruire les sphères avec les rayons",
+    "context": "Retail, raid saison 1, L'ura (Marche sur Quel'Danas), phase du réacteur",
+    "steps": [
+      "Les quatre joueurs ciblés par une ligne la dirigent sur les sphères autour de la salle",
+      "Détruire des sphères éloignées les unes des autres, car une sphère détruite aspire ensuite ; éviter leur trajet de retour vers le boss",
+      "En héroïque, répartir le raid en deux moitiés autour du boss et faire partager chaque rayon par plusieurs joueurs (sinon mort en un coup)",
+      "Les porteurs de fragments restent hors des rayons ou posent leur fragment avant de partager",
+      "Toutes les sphères doivent être traitées avant la fin de la phase, sinon wipe"
+    ],
+    "fr": "En héroïque les rayons doivent être partagés et les fragments tenus hors des rayons.",
+    "en": "On heroic the beams must be soaked together and shard carriers must keep shards out of them.",
+    "tags": [
+      "raid",
+      "L'ura",
+      "heroic"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "-gUc0z2-95g",
+    "channel": "Devorta",
+    "kind": "plan",
+    "title": "L'ura P3 : lumière des cristaux et barrière",
+    "context": "Retail, raid saison 1, L'ura (Marche sur Quel'Danas), phase 3",
+    "steps": [
+      "Ramasser les cristaux d'aube et se regrouper sur le boss : hors de leur lumière, dégâts et ralentissement croissants",
+      "Sur Archange sombre, un seul porteur de cristal active la barrière (99 % de réduction), sinon le raid meurt",
+      "Quitter ensuite le quart de salle qui va être détruit",
+      "Esquiver les constellations et retenir l'ordre des traits",
+      "En héroïque, remplir les grosses sphères avec un défensif avant leur expiration (24 secondes), en alternant",
+      "Disposer les cristaux autour du boss pour éclairer ceux qui vont dans les sphères"
+    ],
+    "fr": "En phase 3, restez dans la lumière, gardez la barrière pour Archange sombre et absorbez les sphères à temps.",
+    "en": "In phase 3 stay in the light, save the barrier for Dark Archangel and soak the spheres in time.",
+    "tags": [
+      "raid",
+      "L'ura",
+      "defensives"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "-gUc0z2-95g",
+    "channel": "Devorta",
+    "kind": "reflex",
+    "title": "Archange sombre : un seul porteur claque la barrière",
+    "context": "Retail, raid saison 1, L'ura (Marche sur Quel'Danas), phase 3",
+    "steps": [],
+    "fr": "Quand le boss lance Archange sombre, un joueur portant un cristal d'aube active la barrière, puis le raid quitte la zone condamnée.",
+    "en": "When the boss casts Dark Archangel, one dawn crystal carrier uses the barrier, then the raid leaves the doomed section.",
+    "tags": [
+      "raid",
+      "L'ura"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "L2GzlwM-cSE",
+    "channel": "Devorta",
+    "kind": "build",
+    "title": "Guerrier Armes : talents du mono-cible au multicible",
+    "context": "Retail, saison 2, Guerrier Armes (arbre héroïque Pourfendeur / Slayer) ; build partiel",
+    "steps": [
+      "Jouer Pourfendeur dans toutes les situations : Colosse perd trop en mono-cible",
+      "Base mono-cible : dégâts mono, Enchaînement, Frappe du colosse, Tempête de lames, Avatar, Blessure mortelle, Avantage tactique et les 4 points de talent apex",
+      "Deux cibles : prendre Cuirassé et Élan puissant, et remplacer Échauffement par Frappe large",
+      "Troisième cible occasionnelle : ajouter Ferveur du combat",
+      "Trois cibles ou plus en permanence (Mythique+) : remplacer Fatalité par Dégâts collatéraux",
+      "Arbre héroïque : Opportuniste si Cuirassé est pris, sinon Séquence féroce"
+    ],
+    "fr": "Un même tronc de talents couvre tout : on ne change que quelques points selon le nombre de cibles.",
+    "en": "One talent core covers everything; only a few points move with target count.",
+    "tags": [
+      "warrior",
+      "arms",
+      "talents"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "L2GzlwM-cSE",
+    "channel": "Devorta",
+    "kind": "tip",
+    "title": "Guerrier : arbre de classe, quoi garder ou échanger",
+    "context": "Retail, saison 2, Guerrier Armes (arbre héroïque Pourfendeur / Slayer), arbre de classe",
+    "steps": [],
+    "fr": "Gardez en général Réflexes affûtés, Intrépide et Lancer fracassant. Sans besoin de contrôle, échangez Onde de choc contre Jeu de jambes rapide ; Second souffle sert contre les gros dégâts suivis d'une accalmie, et la Lance du champion est à éviter.",
+    "en": "Usually keep Honed Reflexes, the fearless talent and the shattering throw. Without a need for CC swap Shockwave for footwork; Second Wind helps against isolated spikes, and skip Champion's Spear.",
+    "tags": [
+      "warrior",
+      "arms",
+      "talents"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "L2GzlwM-cSE",
+    "channel": "Devorta",
+    "kind": "plan",
+    "title": "Guerrier Armes : rotation mono-cible",
+    "context": "Retail, saison 2, Guerrier Armes (arbre héroïque Pourfendeur / Slayer), mono-cible au-dessus de 35 %",
+    "steps": [
+      "Ouverture : un Enchaînement d'abord, et utiliser l'Exécution gratuite de la Frappe du colosse avant la Tempête de lames",
+      "Garder Pourfendre actif grâce à Enchaînement",
+      "Avatar, Frappe du colosse et Tempête de lames dès que possible",
+      "Exécution dès deux charges de Mort subite",
+      "Puis Frappe héroïque, Frappe mortelle, Exécution avec Mort subite",
+      "Heurtoir seulement quand il n'y a rien d'autre"
+    ],
+    "fr": "On maintient Pourfendre, on lance les cooldowns sans attendre et on ne gaspille pas les charges de Mort subite.",
+    "en": "Keep Rend up, use cooldowns on cooldown and do not waste Sudden Death charges.",
+    "tags": [
+      "warrior",
+      "arms",
+      "rotation"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "L2GzlwM-cSE",
+    "channel": "Devorta",
+    "kind": "reflex",
+    "title": "Ne pas retenir Tempête de lames pour la synchro",
+    "context": "Retail, saison 2, Guerrier Armes (arbre héroïque Pourfendeur / Slayer)",
+    "steps": [],
+    "fr": "Avec trois charges de Mort subite, Tempête de lames prête et pas de Frappe du colosse avant 10 secondes, lancez la Tempête seule. De même si la Frappe du colosse est prête et la Tempête à plus de 5 secondes : n'attendez pas.",
+    "en": "With three Sudden Death charges, Bladestorm ready and Colossus Smash more than 10 seconds away, use Bladestorm alone. Likewise do not hold Colossus Smash for a Bladestorm over 5 seconds away.",
+    "tags": [
+      "warrior",
+      "arms",
+      "cooldowns"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "L2GzlwM-cSE",
+    "channel": "Devorta",
+    "kind": "plan",
+    "title": "Guerrier Armes : phase d'exécution sous 35 %",
+    "context": "Retail, saison 2, Guerrier Armes (arbre héroïque Pourfendeur / Slayer), cible sous 35 %",
+    "steps": [
+      "Préparer deux charges de Précision du bourreau avant une Tempête de lames",
+      "Exécution remplace Heurtoir dans la rotation",
+      "N'utiliser Frappe mortelle qu'avec deux charges de Précision du bourreau",
+      "Sous 50 de rage, utiliser la technique qui remonte la rage pour ne pas tomber à sec"
+    ],
+    "fr": "Sous 35 %, on empile Précision du bourreau pour Frappe mortelle et on surveille la rage.",
+    "en": "Below 35% stack Executioner's Precision before Mortal Strike and watch your rage.",
+    "tags": [
+      "warrior",
+      "arms",
+      "execute"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "L2GzlwM-cSE",
+    "channel": "Devorta",
+    "kind": "plan",
+    "title": "Guerrier Armes : adaptation 2 cibles et AoE",
+    "context": "Retail, saison 2, Guerrier Armes (arbre héroïque Pourfendeur / Slayer), multicible",
+    "steps": [
+      "Deux cibles : rotation identique en gardant la Frappe circulaire active le plus possible",
+      "AoE : Enchaînement monte en priorité et devient un des boutons les plus utilisés",
+      "Dépenser les procs de Frappe héroïque avec Enchaînement, jamais avec Frappe héroïque",
+      "Exécution et la technique génératrice de rage passent avant Frappe mortelle",
+      "Heurtoir en dernier recours"
+    ],
+    "fr": "En AoE, Enchaînement remplace Frappe héroïque et la Frappe mortelle descend dans la priorité.",
+    "en": "In AoE Cleave replaces Heroic Strike and Mortal Strike drops in priority.",
+    "tags": [
+      "warrior",
+      "arms",
+      "aoe"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "L2GzlwM-cSE",
+    "channel": "Devorta",
+    "kind": "tip",
+    "title": "Guerrier Armes : stats et consommables critiques",
+    "context": "Retail, saison 2, Guerrier Armes (arbre héroïque Pourfendeur / Slayer)",
+    "steps": [],
+    "fr": "Visez environ 25 % de hâte au minimum, puis critique et maîtrise, avec flacon et potions orientés critique. Vérifiez les pièces d'équipement par simulation (Raidbots).",
+    "en": "Get roughly 25% haste as a floor, then crit and mastery, with crit consumables. Sim gear pieces on Raidbots.",
+    "tags": [
+      "warrior",
+      "arms",
+      "stats"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "UQw46lnKaX4",
+    "channel": "Devorta",
+    "kind": "plan",
+    "title": "Apprendre une nouvelle spé en 5 étapes",
+    "context": "Retail, toutes spécialisations",
+    "steps": [
+      "Expérimenter : jouer sur mannequins et en leveling en lisant sorts et passifs",
+      "Se documenter : guides (Icy Veins, Maxroll, Method), créateurs spécialisés, Discord de classe",
+      "Imiter un très bon joueur (vidéo ou Warcraft Logs) en se demandant pourquoi il fait chaque action : ouverture, timing des cooldowns, défensifs, mobilité",
+      "Intégrer en jeu un seul aspect à la fois",
+      "Se critiquer : Warcraft Recorder, comparaison de logs, WoWAnalyzer, avis d'autres joueurs"
+    ],
+    "fr": "Expérimenter, lire, imiter, intégrer par petites étapes puis analyser ses erreurs.",
+    "en": "Experiment, read up, imitate, integrate in small steps, then review your mistakes.",
+    "tags": [
+      "learning",
+      "logs"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "UQw46lnKaX4",
+    "channel": "Devorta",
+    "kind": "tip",
+    "title": "Surinvestir un seul boss pour apprendre",
+    "context": "Retail, raid",
+    "steps": [],
+    "fr": "Concentrez-vous sur un même combat et ajoutez les dimensions une par une : mécaniques, puis rotation, puis défensifs et mobilité. Un boss simple sert à travailler la rotation, un boss complexe le placement.",
+    "en": "Over-invest in one fight and add layers one at a time: mechanics, then rotation, then defensives and mobility.",
+    "tags": [
+      "learning",
+      "raid"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "UQw46lnKaX4",
+    "channel": "Devorta",
+    "kind": "tip",
+    "title": "Macros et interface pour libérer de l'attention",
+    "context": "Retail, toutes spécialisations",
+    "steps": [],
+    "fr": "Créez des macros ciblées (par exemple Innervation sur le joueur prévu) et une macro de burst, et réglez l'interface pour voir d'un coup d'œil ce qui compte : seuil d'exécution à 35 % sur les barres de vie, cadres de boss pour réappliquer les DoT.",
+    "en": "Use targeted and burst macros and set up your UI so key information is instant, such as the 35% execute line or boss frames for DoT refreshes.",
+    "tags": [
+      "macros",
+      "ui"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "UQw46lnKaX4",
+    "channel": "Devorta",
+    "kind": "tip",
+    "title": "Ne pas se fier aux logs très atypiques",
+    "context": "Retail, imitation via Warcraft Logs",
+    "steps": [],
+    "fr": "Évitez de prendre comme modèle un score exceptionnel obtenu dans des conditions particulières : il ne reflète pas un jeu reproductible.",
+    "en": "Do not model yourself on an outlier parse obtained in unusual conditions.",
+    "tags": [
+      "logs",
+      "learning"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "YMgn4pcvVh8",
+    "channel": "Oonolive",
+    "kind": "build",
+    "title": "Brasseur Pandashan orienté survie",
+    "context": "Retail, Moine Maître brasseur, Pandashan, Mythique+ ; partiel",
+    "steps": [
+      "Choisir Pandashan plutôt que Maître de l'harmonie pour un jeu plus simple avec bonne survie et bon DPS",
+      "Retirer le talent de Paume du tigre et prendre à la place un talent défensif sur le report",
+      "Après une Frappe du voile noir, enchaîner sur Fracasse-tonneau pour réduire les temps de recharge des breuvages"
+    ],
+    "fr": "Une version défensive et simple à jouer, pour monter en clé sans se compliquer la rotation.",
+    "en": "A defensive, simple version that lets you push keys without a fiddly rotation.",
+    "tags": [
+      "monk",
+      "tank",
+      "talents"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "YMgn4pcvVh8",
+    "channel": "Oonolive",
+    "kind": "plan",
+    "title": "Brasseur : boucle de jeu autour de Niuzao",
+    "context": "Retail, Moine Maître brasseur, Pandashan, Mythique+",
+    "steps": [
+      "Lancer Niuzao sur les gros packs et pendant sa durée enchaîner Fracasse-tonneau et Souffle de feu",
+      "Purifier régulièrement le report, surtout quand il est dans le rouge",
+      "Utiliser le reset de breuvages dès que les charges sont parties",
+      "Prendre la potion souvent",
+      "Garder Paume du tigre en dernier recours"
+    ],
+    "fr": "Fracasse-tonneau et Souffle de feu sont la priorité ; plus on encaisse, plus les breuvages reviennent vite.",
+    "en": "Keg Smash and Breath of Fire come first; the more you get hit, the faster brews return.",
+    "tags": [
+      "monk",
+      "rotation",
+      "tank"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "YMgn4pcvVh8",
+    "channel": "Oonolive",
+    "kind": "tip",
+    "title": "Regrouper les mêlées sur les lanceurs de sorts",
+    "context": "Retail, Moine Maître brasseur, Pandashan, Mythique+, placement des packs",
+    "steps": [],
+    "fr": "Amenez les monstres de mêlée, qui vous suivent, sur les lanceurs de sorts immobiles, et non l'inverse. Traînez les gros monstres vers le milieu pour que le groupe puisse continuer à taper.",
+    "en": "Drag melee mobs, which follow you, onto stationary casters, not the reverse. Move big mobs to open space so the group can keep attacking.",
+    "tags": [
+      "tank",
+      "positioning",
+      "mythic plus"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "YMgn4pcvVh8",
+    "channel": "Oonolive",
+    "kind": "reflex",
+    "title": "Reculer dans la Pluie guérisseuse",
+    "context": "Retail, Moine Maître brasseur, Pandashan, Mythique+, avec un chaman soigneur",
+    "steps": [],
+    "fr": "Quand une Pluie guérisseuse est posée, reculez à l'intérieur au lieu de faire de grands déplacements, pour ne pas obliger le soigneur à la replacer.",
+    "en": "When Healing Rain is down, step back inside it instead of making wide moves so the healer need not recast it.",
+    "tags": [
+      "tank",
+      "positioning"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "YMgn4pcvVh8",
+    "channel": "Oonolive",
+    "kind": "reflex",
+    "title": "Frontal : orienter la roulade",
+    "context": "Retail, Moine Maître brasseur, Pandashan, Mythique+, attaques frontales",
+    "steps": [],
+    "fr": "La roulade suit la direction de votre déplacement : au moment du frontal, déplacez-vous de côté ou en arrière puis roulez pour passer hors de la zone.",
+    "en": "Roll goes the way you are moving: on a frontal, strafe or backpedal then roll out.",
+    "tags": [
+      "monk",
+      "mobility"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "YMgn4pcvVh8",
+    "channel": "Oonolive",
+    "kind": "reflex",
+    "title": "Trop de dégâts : anneau de paix puis roulade arrière",
+    "context": "Retail, Moine Maître brasseur, Pandashan, Mythique+, tank en difficulté",
+    "steps": [],
+    "fr": "Si le pack frappe trop fort, posez l'anneau de paix sur les monstres et roulez en arrière pour vous donner le temps de vous soigner et de laisser retomber le report.",
+    "en": "If a pack hits too hard, Ring of Peace it and roll back to buy time to heal and let stagger drain.",
+    "tags": [
+      "monk",
+      "kiting",
+      "tank"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "YMgn4pcvVh8",
+    "channel": "Oonolive",
+    "kind": "reflex",
+    "title": "Attendre pour la Touche de mort",
+    "context": "Retail, Moine Maître brasseur, Pandashan, Mythique+",
+    "steps": [],
+    "fr": "Ne claquez pas la Touche de mort trop tôt : attendre que la cible ait moins de points de vie que vous permet un coup bien plus gros.",
+    "en": "Do not use Touch of Death too early; waiting until the target has less health than you gives a much bigger hit.",
+    "tags": [
+      "monk",
+      "damage"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "YMgn4pcvVh8",
+    "channel": "Oonolive",
+    "kind": "tip",
+    "title": "Interruptions : surveiller celles du boss en pick-up",
+    "context": "Retail, Moine Maître brasseur, Pandashan, Mythique+, Repos des rois",
+    "steps": [],
+    "fr": "En groupe non organisé, prévoyez vous-même les interruptions critiques ou placez le boss pour éviter le problème : une seule interruption manquée a failli coûter la clé.",
+    "en": "In pugs, plan the critical kicks yourself or position to avoid the problem; one missed kick almost cost the key.",
+    "tags": [
+      "interrupts",
+      "mythic plus"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "YMgn4pcvVh8",
+    "channel": "Oonolive",
+    "kind": "reflex",
+    "title": "Dernier boss de Repos des rois : garder deux purifications",
+    "context": "Retail, Moine Maître brasseur, Pandashan, Mythique+, Repos des rois, dernier boss",
+    "steps": [],
+    "fr": "Avant le gros coup écrasant du boss, gardez deux charges de purification et le Breuvage céleste (ou un bijou défensif), et lancez la Furie sanguinaire à l'arrivée du premier add.",
+    "en": "Before the boss smash hold two Purifying Brew charges plus Celestial Brew or a defensive trinket, and use Bloodlust when the first add arrives.",
+    "tags": [
+      "monk",
+      "defensives",
+      "boss"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "L_fiCGSU32E",
+    "channel": "Petko",
+    "kind": "tip",
+    "title": "Guerrier Fureur : Témérité presque permanente en AoE",
+    "context": "Retail, PTR saison 3, Mythique+ (premières impressions, réglages susceptibles de changer) ; Guerrier Fureur",
+    "steps": [],
+    "fr": "En multicible, le set et Tourbillon amélioré réduisent tellement la recharge de Témérité qu'on peut la maintenir presque en continu ; ce n'est pas vrai en mono-cible et une nerf est probable.",
+    "en": "In AoE the tier set and Improved Whirlwind cut Recklessness's cooldown enough for near-permanent uptime; not in single target, and a nerf is likely.",
+    "tags": [
+      "warrior",
+      "fury",
+      "ptr"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "L_fiCGSU32E",
+    "channel": "Petko",
+    "kind": "tip",
+    "title": "Druide farouche : Druide de la Griffe plus simple",
+    "context": "Retail, PTR saison 3, Mythique+ (premières impressions, réglages susceptibles de changer) ; Druide farouche",
+    "steps": [],
+    "fr": "Le Druide de la Griffe est nettement plus facile et plus résistant que le Traqueur sauvage pour des dégâts proches. La spé est très forte en AoE mais faible en mono-cible.",
+    "en": "Druid of the Claw is much easier and tankier than Wildstalker for similar damage. Feral is very strong in AoE but weak on single target.",
+    "tags": [
+      "druid",
+      "feral",
+      "ptr"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "L_fiCGSU32E",
+    "channel": "Petko",
+    "kind": "tip",
+    "title": "DK Impie : jouer Faucheur d'âme et San'layn",
+    "context": "Retail, PTR saison 3, Mythique+ (premières impressions, réglages susceptibles de changer) ; Chevalier de la mort Impie",
+    "steps": [],
+    "fr": "Le nouveau set oblige à jouer activement Faucheur d'âme, en plus de la gestion habituelle des charges vampiriques entre les packs. San'layn faisait mieux que le Cavalier d'après les logs consultés.",
+    "en": "The new tier set forces active Soul Reaper play on top of managing vampiric stacks between packs. San'layn outperformed Rider in the logs seen.",
+    "tags": [
+      "deathknight",
+      "unholy",
+      "ptr"
+    ],
+    "level": "high"
+  },
+  {
+    "video": "L_fiCGSU32E",
+    "channel": "Petko",
+    "kind": "tip",
+    "title": "DK Givre : Porte-mort pour le burst",
+    "context": "Retail, PTR saison 3, Mythique+ (premières impressions, réglages susceptibles de changer) ; Chevalier de la mort Givre",
+    "steps": [],
+    "fr": "Le Givre ressort comme une des spés fortes, avec un très gros burst frontal et une bonne endurance ; la voie Porte-mort avec Marque de la Faucheuse est conseillée.",
+    "en": "Frost looks like a top spec with huge frontal burst and good sustain; Deathbringer with Reaper's Mark is suggested.",
+    "tags": [
+      "deathknight",
+      "frost",
+      "ptr"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "L_fiCGSU32E",
+    "channel": "Petko",
+    "kind": "tip",
+    "title": "Paladin Vindicte : Templier devant le Héraut",
+    "context": "Retail, PTR saison 3, Mythique+ (premières impressions, réglages susceptibles de changer) ; Paladin Vindicte",
+    "steps": [],
+    "fr": "Le Templier a mieux performé que le Héraut du soleil ; avec le bonus 4 pièces, les gros temps de recharge reviennent très vite, surtout avec deux bijoux passifs.",
+    "en": "Templar outperformed Herald; with the four-piece the major cooldowns return very often, especially with two passive trinkets.",
+    "tags": [
+      "paladin",
+      "retribution",
+      "ptr"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "L_fiCGSU32E",
+    "channel": "Petko",
+    "kind": "tip",
+    "title": "Moine Marche-vent : réduire la recharge des frappes du set",
+    "context": "Retail, PTR saison 3, Mythique+ (premières impressions, réglages susceptibles de changer) ; Moine Marche-vent, Pandashan",
+    "steps": [],
+    "fr": "La plupart jouent Pandashan sans Conduit. Pour profiter du 4 pièces, priorisez la réduction de recharge du Coup de pied du soleil levant et des Poings de fureur.",
+    "en": "Most play Shado-Pan over Conduit. To use the four-piece, prioritise cooldown reduction on Rising Sun Kick and Fists of Fury.",
+    "tags": [
+      "monk",
+      "windwalker",
+      "ptr"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "L_fiCGSU32E",
+    "channel": "Petko",
+    "kind": "tip",
+    "title": "Chasseur Survie : retour au build bombes",
+    "context": "Retail, PTR saison 3, Mythique+ (premières impressions, réglages susceptibles de changer) ; Chasseur Survie",
+    "steps": [],
+    "fr": "La version axée sur les bombes remplace les builds Frappe du raptor ; le set renforce le boomstick et Retrait, et les bombes pèsent lourd dans les dégâts.",
+    "en": "The bomb build replaces the Raptor-heavy builds; the tier set boosts boomstick and Takedown, and bombs carry much of the damage.",
+    "tags": [
+      "hunter",
+      "survival",
+      "ptr"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "L_fiCGSU32E",
+    "channel": "Petko",
+    "kind": "tip",
+    "title": "Voleur Finesse : burst sur cibles basses",
+    "context": "Retail, PTR saison 3, Mythique+ (premières impressions, réglages susceptibles de changer) ; Voleur Finesse",
+    "steps": [],
+    "fr": "Le Finesse a un burst très élevé, une grosse part venant de la Technique secrète, et achève très bien les cibles basses ; on continue surtout de jouer Trickster.",
+    "en": "Subtlety has very high burst, much of it from Secret Technique, and excels on low-health targets; Trickster remains the usual pick.",
+    "tags": [
+      "rogue",
+      "subtlety",
+      "ptr"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "k5t1WxEHuMo",
+    "channel": "Sorgol97",
+    "kind": "reflex",
+    "title": "Après Tempest : appuyer sur Lava Lash renforcé",
+    "context": "Retail, PTR saison 3, Chaman Amélioration (sujet à changement), Porte-tempête",
+    "steps": [],
+    "fr": "Après chaque Tempest, Lava Lash devient renforcé et lance aussi Stormstrike : utilisez-le, il génère beaucoup de Maelström.",
+    "en": "After each Tempest, Lava Lash is empowered and also casts a Stormstrike: press it for extra damage and lots of Maelstrom.",
+    "tags": [
+      "shaman",
+      "enhancement",
+      "ptr"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "k5t1WxEHuMo",
+    "channel": "Sorgol97",
+    "kind": "tip",
+    "title": "Totémique : garder le Searing Totem pour Hot Hand",
+    "context": "Retail, PTR saison 3, Chaman Amélioration (sujet à changement), Totémique, bug au moment de la vidéo",
+    "steps": [],
+    "fr": "Sur le PTR, Hot Hand ne se déclenche que via Searing Totem : sans lui on perd beaucoup de Lava Lash. La spé est nettement derrière Porte-tempête.",
+    "en": "On the PTR, Hot Hand only triggers through Searing Totem, so keep it up; Totemic currently trails Stormbringer.",
+    "tags": [
+      "shaman",
+      "enhancement",
+      "ptr",
+      "bug"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "k5t1WxEHuMo",
+    "channel": "Sorgol97",
+    "kind": "tip",
+    "title": "Infusion de puissance sur le chaman en Ascendance",
+    "context": "Retail, Mythique+, Prêtre avec Chaman Amélioration",
+    "steps": [],
+    "fr": "Un prêtre gagne à donner l'Infusion de puissance au chaman Amélioration pendant son Ascendance, sa fenêtre de gros dégâts.",
+    "en": "Priests should consider Power Infusion on an Enhancement Shaman during Ascendance, his big damage window.",
+    "tags": [
+      "priest",
+      "shaman",
+      "cooldowns"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "vkkGWN7mI_0",
+    "channel": "Sorgol97",
+    "kind": "build",
+    "title": "Chaman Amélioration : talents de leveling",
+    "context": "WoW Forever, Chaman Amélioration, leveling",
+    "steps": [
+      "5 points dans Tidal Focus d'abord pour le toucher (+5 %)",
+      "Thundering Strikes, Mental Dexterity, un peu d'intelligence",
+      "Shamanistic Focus, Elemental Weapons, un point d'Anticipation, puis Stormstrike",
+      "Si la mana manque : Mindfulness, Improved Reincarnation et Water Shield",
+      "Improved Ghost Wolf (utile surtout avant la monture à 40)",
+      "Flurry, puis Improved Stormstrike, Spirit Weapons et Mental Quickness",
+      "Ensuite soit Maelstrom et Rage of the Farseer, soit Élémentaire (Concussion, Elemental Devastation, Call of Flame, clairvoyance) avec le reste en Flurry"
+    ],
+    "fr": "Le toucher d'abord, puis Stormstrike, puis la mana et la vitesse d'attaque.",
+    "en": "Hit chance first, then Stormstrike, then mana sustain and attack speed.",
+    "tags": [
+      "shaman",
+      "talents",
+      "leveling"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "vkkGWN7mI_0",
+    "channel": "Sorgol97",
+    "kind": "tip",
+    "title": "Chaman Horde : monter avec des masses à deux mains",
+    "context": "WoW Forever, Chaman Amélioration, leveling, Horde",
+    "steps": [],
+    "fr": "Priorité aux masses à deux mains : une récompense de quête des Cavernes des Lamentations, une autre de la quête de l'excavation des Paluns, puis celle de la quête de chaman vers 36-37 ; une dernière peut tomber à la prison d'Alcaz. Stormstrike marche très bien avec Arme Furie-des-vents.",
+    "en": "Level with two-handed maces: quest rewards from Wailing Caverns and the Wetlands excavation, the shaman quest around 36-37, and a possible drop in Alcaz Prison. Stormstrike pairs well with Windfury Weapon.",
+    "tags": [
+      "shaman",
+      "weapons",
+      "leveling"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "vkkGWN7mI_0",
+    "channel": "Sorgol97",
+    "kind": "build",
+    "title": "Chaman Amélioration : talents PvE niveau 60",
+    "context": "WoW Forever, Chaman Amélioration, PvE niveau 60",
+    "steps": [
+      "Thundering Strikes, Mental Dexterity, intelligence, Shamanistic Focus, Elemental Weapons",
+      "Stormstrike, Flurry, Improved Stormstrike, Mental Quickness : tout l'offensif de la branche",
+      "En Élémentaire : Concussion, Elemental Devastation, Call of Flame, Elemental Focus, Convection",
+      "Trial by Fire : Totem de magma plus long, Nova de feu plus forte et plus fréquente",
+      "Point restant : Mindfulness pour la mana",
+      "Sans assez de toucher sur l'équipement : retirer Trial by Fire et une partie de Call of Flame ou Convection pour prendre Tidal Focus"
+    ],
+    "fr": "Build de dégâts avec chocs et totems de feu ; Tidal Focus tant que le toucher manque.",
+    "en": "Damage build leaning on shocks and fire totems; take Tidal Focus until gear gives enough hit.",
+    "tags": [
+      "shaman",
+      "talents",
+      "pve"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "vkkGWN7mI_0",
+    "channel": "Sorgol97",
+    "kind": "build",
+    "title": "Chaman Amélioration PvP « bagarreur »",
+    "context": "WoW Forever, Chaman Amélioration, PvP niveau 60, contre mêlées",
+    "steps": [
+      "Thundering Strikes puis Guardian Totems (Peau de pierre et recharge du Totem de glèbe réduite)",
+      "Shamanistic Focus, Elemental Weapons, Anticipation, Stormstrike",
+      "Improved Ghost Wolf, Toughness, Flurry",
+      "En Restauration : Tidal Focus, Mindfulness, Improved Reincarnation, Water Shield",
+      "5 points libres : Maelstrom et Rage of the Farseer si les combats durent, sinon intelligence ou Choc de terre"
+    ],
+    "fr": "Un build résistant face aux guerriers, avec esquive qui relance Stormstrike.",
+    "en": "A tanky setup against warriors, with dodges resetting Stormstrike.",
+    "tags": [
+      "shaman",
+      "talents",
+      "pvp"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "vkkGWN7mI_0",
+    "channel": "Sorgol97",
+    "kind": "build",
+    "title": "Chaman PvP kite aux chocs",
+    "context": "WoW Forever, Chaman Amélioration, PvP contre mêlées ; partiel, non testé par l'auteur",
+    "steps": [
+      "Élémentaire : Concussion, Reverberation, Elemental Focus",
+      "Elemental Warding contre les lanceurs de sorts, ou Elemental Devastation pour la mêlée, un point de Call of Flame",
+      "Prendre le talent d'immobilisation du Totem de lien terrestre",
+      "Amélioration : Thundering Strikes, Mental Dexterity, Guardian Totems, Shamanistic Focus, Elemental Weapons",
+      "Earth's Grasp pour élargir le Totem de lien terrestre, puis Stormstrike, Improved Ghost Wolf, Flurry, Mental Quickness"
+    ],
+    "fr": "Un build pour tenir les mêlées à distance et verrouiller les classes à distance, au prix de la défense.",
+    "en": "A build to kite melee and pin ranged players, at a real cost in defence.",
+    "tags": [
+      "shaman",
+      "talents",
+      "pvp",
+      "kiting"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "vkkGWN7mI_0",
+    "channel": "Sorgol97",
+    "kind": "reflex",
+    "title": "Voleur sur vous : Totem de lien terrestre et fuir",
+    "context": "WoW Forever, Chaman Amélioration, PvP contre Voleur, avec le talent d'immobilisation",
+    "steps": [],
+    "fr": "Après Coup bas et Aiguillon perfide, si vous survivez, posez le Totem de lien terrestre, éloignez-vous et soignez-vous ; la fenêtre ne dure qu'environ 5 secondes.",
+    "en": "After Cheap Shot and Kidney Shot, if you live, drop Earthbind Totem, get away and heal; the window is only about 5 seconds.",
+    "tags": [
+      "shaman",
+      "rogue",
+      "pvp"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "cym48aVpt9U",
+    "channel": "LuuxiA",
+    "kind": "tip",
+    "title": "Races PvE : Skyborne, Gnome, Humain et Orc en tête",
+    "context": "WoW Forever, choix de race (avis d'auteur, équilibrage mouvant), PvE",
+    "steps": [],
+    "fr": "Sont jugés très forts en PvE : Skyborne, Humain, Gnome et l'actif de l'Orc. L'Elfe de la nuit brille surtout sur les combats courts.",
+    "en": "Rated very strong in PvE: Skyborne, Human, Gnome and the Orc active. Night Elf shines mainly in short fights.",
+    "tags": [
+      "races",
+      "pve"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "cym48aVpt9U",
+    "channel": "LuuxiA",
+    "kind": "tip",
+    "title": "Races PvP : Humain et Mort-vivant solides, Skyborne faible",
+    "context": "WoW Forever, choix de race (avis d'auteur, équilibrage mouvant), PvP",
+    "steps": [],
+    "fr": "Humain (anti-étourdissement, perception, bijou) et Mort-vivant sont très bien notés en PvP, ainsi que le Gnome. Skyborne est jugé faible et le Troll peu utile hors Prêtre et Mage.",
+    "en": "Human and Undead rate very highly in PvP, as does Gnome. Skyborne is weak and Troll matters little outside Priest and Mage.",
+    "tags": [
+      "races",
+      "pvp"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "cym48aVpt9U",
+    "channel": "LuuxiA",
+    "kind": "tip",
+    "title": "Tauren : surtout pour Druide ou tank",
+    "context": "WoW Forever, choix de race (avis d'auteur, équilibrage mouvant)",
+    "steps": [],
+    "fr": "Le bonus de vie du Tauren vaut surtout pour un tank ou un druide, et le Piétinement aide en PvP. Pour un chaman, préférez Troll ou Orc ; pour un chasseur, Orc.",
+    "en": "Tauren's health bonus mostly suits tanks and druids, and War Stomp helps in PvP. For Shaman prefer Troll or Orc, for Hunter Orc.",
+    "tags": [
+      "races",
+      "tauren"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "klpqxavG7PM",
+    "channel": "LuuxiA",
+    "kind": "tip",
+    "title": "Faire chaque donjon au moins une fois avec ses quêtes",
+    "context": "WoW Forever, lancement, leveling",
+    "steps": [],
+    "fr": "Entrez avec toutes les quêtes du donjon (un addon aide à les trouver) : un seul passage rapporte beaucoup d'expérience et un bon butin. Les quêtes peuvent être partagées à distance.",
+    "en": "Enter each dungeon with all its quests for large XP and good loot in one run. Quests can be shared remotely.",
+    "tags": [
+      "leveling",
+      "dungeons"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "klpqxavG7PM",
+    "channel": "LuuxiA",
+    "kind": "plan",
+    "title": "Bien démarrer un personnage sur Forever",
+    "context": "WoW Forever, lancement, niveaux de départ",
+    "steps": [
+      "Prendre dès la zone de départ une petite quête pour un métier de récolte (au moins un)",
+      "Créer un personnage banque niveau 1, l'amener en capitale et lui envoyer les surplus (le courrier se garde jusqu'à 30 jours)",
+      "Faire tous les donjons au moins une fois",
+      "Ne pas se presser : les premiers raids arrivent environ un mois après la sortie"
+    ],
+    "fr": "Un métier de récolte et un personnage banque dès le début assurent l'or et la place.",
+    "en": "A gathering profession and a bank alt early give you gold and storage.",
+    "tags": [
+      "leveling",
+      "gold",
+      "professions"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "klpqxavG7PM",
+    "channel": "LuuxiA",
+    "kind": "build",
+    "title": "Gagner les points d'héritage (Legacy)",
+    "context": "WoW Forever, lancement, saison 1 ; partiel",
+    "steps": [
+      "Un personnage donne un point au niveau 25, un autre à 45 et un troisième à 60",
+      "Les métiers d'artisanat en donnent à 150, 225 et 300 de compétence",
+      "Chaque palier ne compte qu'une fois par compte ; maximum 16 points en saison 1",
+      "Pour l'économie : bonus de récolte (+100 % de matériaux) ; pour le confort : repos accéléré de 20 % ou récupération de vie et mana après chaque ennemi tué ; pour le PvP : +10 % d'honneur",
+      "Réfléchir avant d'attribuer : réinitialiser coûte 10 pièces d'or"
+    ],
+    "fr": "Les points d'héritage sont des bonus liés au compte, à choisir selon son objectif.",
+    "en": "Legacy points are account-wide perks to pick according to your goal.",
+    "tags": [
+      "legacy",
+      "talents",
+      "professions"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "klpqxavG7PM",
+    "channel": "LuuxiA",
+    "kind": "tip",
+    "title": "Druide : ne pas acheter la monture à 40 %",
+    "context": "WoW Forever, lancement, Druide (surtout Tauren)",
+    "steps": [],
+    "fr": "La forme de voyage donne déjà 40 % et, avec le racial de course du Tauren, on atteint la vitesse d'une monture : économisez l'or pour le niveau 60.",
+    "en": "Travel Form already gives 40%, and with the Tauren running racial you match a mount: save gold until 60.",
+    "tags": [
+      "druid",
+      "gold",
+      "mount"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "klpqxavG7PM",
+    "channel": "LuuxiA",
+    "kind": "tip",
+    "title": "Choisir son serveur : PvP = marquage automatique",
+    "context": "WoW Forever, lancement, création de personnage",
+    "steps": [],
+    "fr": "Sur les règles PvP, vous êtes attaquable d'office en zone contestée ou ennemie et ne pouvez pas avoir les deux factions. Sur les règles normales, /pvp active le marquage à volonté.",
+    "en": "On PvP rules you are flagged automatically in contested or enemy zones and cannot have both factions; on normal rules /pvp flags you by choice.",
+    "tags": [
+      "realm",
+      "pvp"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "1qCO62Ys2eg",
+    "channel": "Kusa",
+    "kind": "tip",
+    "title": "Jour de sortie : jouer tôt le lendemain",
+    "context": "WoW Forever, lancement ou extension",
+    "steps": [],
+    "fr": "Plutôt que de lancer à minuit avec bugs et files d'attente, dormir et se connecter vers 5-6 h du matin évite la cohue et les redémarrages.",
+    "en": "Instead of playing at midnight amid bugs and queues, sleep and log in at 5-6 a.m. to skip the rush and restarts.",
+    "tags": [
+      "launch",
+      "queues"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "lbgSM4Gr3Rk",
+    "channel": "Sektor",
+    "kind": "plan",
+    "title": "Obtenir le sac 16 emplacements par suite de quêtes",
+    "context": "WoW Forever, niveau 55 minimum ; suite à travers le monde",
+    "steps": [
+      "À Tanaris, sur la plage au sud (Lands End), lancer la suite de quêtes",
+      "Nager jusqu'à la plateforme pétrolière en mer (marche sur l'eau utile contre la fatigue) pour la quête Mechanical Romance ; une potion y donne 125 % de vitesse pendant 4 minutes",
+      "Rendre la quête suivante à Long-Guet (Everlook), au Berceau-de-l'Hiver, et prendre Red Bag Blues",
+      "Aller la rendre dans les montagnes des Steppes ardentes, en tuant quelques ennemis de niveau 58",
+      "Récupérer le sac"
+    ],
+    "fr": "Un sac gratuit de 16 places contre un long trajet ; il réduit de 2 le niveau de camouflage, donc à éviter sur Voleur.",
+    "en": "A free 16-slot bag for some travel; it lowers stealth level by 2, so rogues should avoid it.",
+    "tags": [
+      "bags",
+      "quest"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "hTtDhXRuDY8",
+    "channel": "SolitaryPop",
+    "kind": "tip",
+    "title": "S'inscrire en haut de sa tranche de niveau",
+    "context": "WoW Forever, champs de bataille, leveling",
+    "steps": [],
+    "fr": "Sans mise à l'échelle des niveaux ni du matériel, un joueur en bas de tranche face à des joueurs très équipés du haut de tranche sert de points d'honneur gratuits : attendez la fin de la tranche.",
+    "en": "With no level or gear scaling, queuing at the bottom of a bracket makes you free honor; wait until near the top.",
+    "tags": [
+      "battlegrounds",
+      "twink"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "hTtDhXRuDY8",
+    "channel": "SolitaryPop",
+    "kind": "counter",
+    "title": "Contrer un Chasseur en champ de bataille",
+    "context": "WoW Forever, champs de bataille, contre Chasseur (ex. joué Druide)",
+    "steps": [
+      "Ne pas l'engager en terrain découvert",
+      "Le forcer dans un bâtiment ou un espace étroit et casser la ligne de vue",
+      "Coller à lui pour exploiter sa zone morte à distance ; surveiller familier et pièges",
+      "En Druide, utiliser le camouflage pour le contourner et viser le porteur de drapeau"
+    ],
+    "fr": "Le chasseur domine à découvert mais perd beaucoup au contact et à l'intérieur.",
+    "en": "Hunters rule open ground but struggle point blank and indoors.",
+    "tags": [
+      "hunter",
+      "pvp",
+      "counter"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "hTtDhXRuDY8",
+    "channel": "SolitaryPop",
+    "kind": "plan",
+    "title": "Goulet des Chanteguerres sans limite de temps",
+    "context": "WoW Forever, champs de bataille, Goulet des Chanteguerres",
+    "steps": [
+      "Partie sans chrono : il faut 3 drapeaux capturés, et le porteur ne subit aucun malus cumulatif",
+      "Avoir un porteur solide avec ses soigneurs",
+      "Envisager de défendre le porteur près de son propre cimetière, placé à l'étage, d'où les alliés ressuscités reviennent directement",
+      "Pour attaquer, compter aussi avec les vagues de résurrection ennemies"
+    ],
+    "fr": "Sans chrono ni malus, la défense du porteur près du cimetière peut être très forte.",
+    "en": "With no timer or carrier debuff, defending your carrier near your graveyard can be very strong.",
+    "tags": [
+      "warsong",
+      "flag",
+      "strategy"
+    ],
+    "level": "mid"
+  },
+  {
+    "video": "hTtDhXRuDY8",
+    "channel": "SolitaryPop",
+    "kind": "reflex",
+    "title": "Porteur ennemi introuvable : éclairer et annoncer",
+    "context": "WoW Forever, champs de bataille",
+    "steps": [],
+    "fr": "Les cadres ennemis donnent peu d'informations : allez chercher le porteur, annoncez sa position, et repérez les soigneurs en observant ce qu'ils font.",
+    "en": "Enemy frames show little: scout the carrier, call the position and identify healers by watching them.",
+    "tags": [
+      "scouting",
+      "callouts"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "hTtDhXRuDY8",
+    "channel": "SolitaryPop",
+    "kind": "tip",
+    "title": "Jouer groupé : protéger les soigneurs et concentrer",
+    "context": "WoW Forever, champs de bataille",
+    "steps": [],
+    "fr": "Ne chargez pas seul contre un groupe : regroupez-vous à nombre égal, protégez les soigneurs et concentrez la même cible. La mêlée a besoin de soins, les lanceurs de sorts d'un écran.",
+    "en": "Do not charge a group alone: match numbers, protect healers and focus one target.",
+    "tags": [
+      "teamfight",
+      "focus"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "jDJvJsy_o4Q",
+    "channel": "SolitaryPop",
+    "kind": "tip",
+    "title": "Vérifier les quêtes de donjon avant de partir",
+    "context": "WoW Forever, addons : Dungeon Journal",
+    "steps": [],
+    "fr": "Avant de quitter la ville, ouvrez Dungeon Journal pour voir où prendre les quêtes du donjon, leurs récompenses et le butin des boss.",
+    "en": "Before leaving town, check Dungeon Journal for dungeon quest pickups, rewards and boss loot.",
+    "tags": [
+      "addons",
+      "dungeons"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "jDJvJsy_o4Q",
+    "channel": "SolitaryPop",
+    "kind": "tip",
+    "title": "Planifier les visites au maître de classe",
+    "context": "WoW Forever, addons : What's Training",
+    "steps": [],
+    "fr": "What's Training liste dans le grimoire les sorts à apprendre par niveau et leur coût, pour éviter les trajets inutiles.",
+    "en": "What's Training lists upcoming spells and costs so you skip wasted trainer trips.",
+    "tags": [
+      "addons",
+      "gold"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "jDJvJsy_o4Q",
+    "channel": "SolitaryPop",
+    "kind": "tip",
+    "title": "Alertes sur les barres pour buffs et rangs de sorts",
+    "context": "WoW Forever, addons : Glowing Bars",
+    "steps": [],
+    "fr": "Glowing Bars met en évidence les buffs manquants, les temps de recharge prêts et les sorts encore placés à un ancien rang.",
+    "en": "Glowing Bars highlights missing buffs, ready cooldowns and outdated spell ranks.",
+    "tags": [
+      "addons",
+      "ui"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "jDJvJsy_o4Q",
+    "channel": "SolitaryPop",
+    "kind": "tip",
+    "title": "Ne pas suivre un ancien build Classic",
+    "context": "WoW Forever, addons : Talents Forever",
+    "steps": [],
+    "fr": "Beaucoup de talents ont changé sur Forever ; préparez votre arbre dans Talents Forever sans dépenser de points plutôt que de copier un guide Classic.",
+    "en": "Many talents changed in Forever; plan your tree with Talents Forever instead of copying old Classic builds.",
+    "tags": [
+      "addons",
+      "talents"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "SI1PT6SjInM",
+    "channel": "Bajheera",
+    "kind": "tip",
+    "title": "Guerrier : alerte Fulgurance et Vengeance",
+    "context": "WoW Forever, Guerrier, addon Overpower Alert",
+    "steps": [],
+    "fr": "L'addon Overpower Alert signale à l'écran et sur les barres quand Fulgurance ou Vengeance est utilisable, même depuis une autre posture si on le souhaite.",
+    "en": "Overpower Alert flags on screen and on bars when Overpower or Revenge is usable, even from another stance.",
+    "tags": [
+      "warrior",
+      "addons"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "SI1PT6SjInM",
+    "channel": "Bajheera",
+    "kind": "tip",
+    "title": "Champs de bataille : suivre ennemis et objectifs",
+    "context": "WoW Forever, PvP, addons",
+    "steps": [],
+    "fr": "Battleground Enemies Fixed permet de suivre et cibler l'équipe adverse à portée ; Capping affiche les minuteries des drapeaux, bases et tours.",
+    "en": "Battleground Enemies Fixed tracks and targets enemies in range; Capping shows flag, base and tower timers.",
+    "tags": [
+      "addons",
+      "battlegrounds"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "ZCMvNhcHB30",
+    "channel": "Bajheera",
+    "kind": "tip",
+    "title": "Attendre environ 59 pour farmer l'honneur",
+    "context": "WoW Forever, PvP avant le niveau 60",
+    "steps": [],
+    "fr": "Le rang accessible dépend du niveau : il vaut mieux approcher 59 et s'équiper avant de s'investir dans le classement d'honneur.",
+    "en": "Rank is capped by level, so get near 59 and gear up before investing in the honor grind.",
+    "tags": [
+      "pvp",
+      "honor"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "KY99NAl5c-g",
+    "channel": "Venruki",
+    "kind": "tip",
+    "title": "Honneur : Arathi plutôt que Chanteguerres",
+    "context": "WoW Forever, niveau 60, environ 5 semaines après la sortie",
+    "steps": [],
+    "fr": "Le Goulet des Chanteguerres rapporte bien moins : environ 300 d'honneur pour une heure, contre près de 1000 en 15 à 20 minutes au Bassin d'Arathi.",
+    "en": "Warsong pays far less: about 300 honor in an hour versus nearly 1000 in 15-20 minutes in Arathi Basin.",
+    "tags": [
+      "honor",
+      "battlegrounds"
+    ],
+    "level": "low"
+  },
+  {
+    "video": "KY99NAl5c-g",
+    "channel": "Venruki",
+    "kind": "tip",
+    "title": "Réputation : Alterac monte bien plus vite qu'Arathi",
+    "context": "WoW Forever, niveau 60, réputations de champs de bataille",
+    "steps": [],
+    "fr": "La réputation Révéré s'obtient en un jour ou deux de répétition dans la Vallée d'Alterac, alors que le Bassin d'Arathi demande un nombre de parties énorme.",
+    "en": "Revered takes a day or two of Alterac Valley, while Arathi Basin needs a huge number of games.",
+    "tags": [
+      "reputation",
+      "battlegrounds"
+    ],
+    "level": "low"
+  }
+]

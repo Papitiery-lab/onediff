@@ -1,0 +1,787 @@
+[
+ {
+  "video": "-O-m1dNGMcY",
+  "channel": "BunnyMuffins",
+  "kind": "tip",
+  "title": "Intérêt et or de série",
+  "context": "TFT set 19, économie de base",
+  "steps": [],
+  "fr": "Chaque tranche de 10 or conservée rapporte 1 or d'intérêt par manche, avec un plafond de 5 à 50 or. Les séries de victoires comme de défaites donnent aussi de l'or bonus.",
+  "en": "Every 10 gold you keep pays 1 interest gold per round, capped at 5 at 50 gold. Win and loss streaks also pay bonus gold.",
+  "tags": [
+   "economie",
+   "interet",
+   "serie"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "-O-m1dNGMcY",
+  "channel": "BunnyMuffins",
+  "kind": "plan",
+  "title": "Niveau de relance selon le coût visé",
+  "context": "TFT set 19, cotes de boutique",
+  "steps": [
+   "Unités à 1 or : relancer au niveau 5 au plus",
+   "Unités à 2 or : niveau 6",
+   "Unités à 3 or : niveau 7",
+   "Unités à 4 or : niveau 8",
+   "Unités à 5 or : niveau 9"
+  ],
+  "fr": "Relance au niveau qui favorise le coût de tes porteurs, et choisis des porteurs de coût proche pour les trouver ensemble.",
+  "en": "Roll at the level that favours your carries' cost, and pick carries of similar cost so you find them together.",
+  "tags": [
+   "niveaux",
+   "relance",
+   "cotes"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "-O-m1dNGMcY",
+  "channel": "BunnyMuffins",
+  "kind": "build",
+  "title": "Composition reroll Renata (débutant)",
+  "context": "TFT set 19, composition Renata, partiel",
+  "steps": [
+   "Prendre une optimisation qui donne des unités ou des relances",
+   "Jouer Renata avec des unités Classical (Katarina, Nasus, Thresh) et Viego",
+   "Donner à Renata un objet de mana et deux objets de dégâts (dont Archangel's Staff et Hextech Gunblade)",
+   "Relancer au niveau 6 en gardant l'intérêt jusqu'à Renata trois étoiles",
+   "Équiper ensuite un tank à trois objets, puis monter les niveaux et ajouter des Classical"
+  ],
+  "fr": "On monte Renata trois étoiles au niveau 6 avec Nasus comme tank principal et les traits Classical, puis on monte de niveau pour compléter.",
+  "en": "Three-star Renata at level 6 with Nasus as main tank and Classical units, then level up to fill the board.",
+  "tags": [
+   "renata",
+   "nasus",
+   "classical",
+   "reroll"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "-O-m1dNGMcY",
+  "channel": "BunnyMuffins",
+  "kind": "tip",
+  "title": "Trois objets sur une unité avant la suivante",
+  "context": "TFT set 19, distribution des objets",
+  "steps": [],
+  "fr": "Complète une unité à trois objets avant d'en équiper une autre, d'abord le porteur et le tank principaux. Les derniers composants arrivent avant la phase 5.",
+  "en": "Finish three items on one unit before starting another, main carry and main tank first. No more components drop from stage 5 on.",
+  "tags": [
+   "objets",
+   "porteur",
+   "tank"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "-O-m1dNGMcY",
+  "channel": "BunnyMuffins",
+  "kind": "reflex",
+  "title": "Dégâts, tank et utilité à équilibrer",
+  "context": "TFT set 19, construction du plateau",
+  "steps": [],
+  "fr": "Quand ton plateau n'a que des dégâts, ajoute un tank et des effets d'utilité : brûlure anti-soin (Sunfire Cape) ou réduction de résistance magique (Ionic Spark, Void Staff).",
+  "en": "When your board is all damage, add a tank and utility: anti-heal burn (Sunfire Cape) or magic resist shred (Ionic Spark, Void Staff).",
+  "tags": [
+   "utilite",
+   "antisoin",
+   "shred"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "-O-m1dNGMcY",
+  "channel": "BunnyMuffins",
+  "kind": "reflex",
+  "title": "Tanks devant, porteurs derrière",
+  "context": "TFT set 19, placement",
+  "steps": [],
+  "fr": "Place les tanks et les mêlées devant, les unités à longue portée derrière, et les tanks les plus solides sur les côtés ; n'isole jamais un porteur clé en première ligne.",
+  "en": "Put tanks and melee in front, long-range units at the back and your sturdiest tanks on the flanks; never leave a key carry alone up front.",
+  "tags": [
+   "placement"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "-O-m1dNGMcY",
+  "channel": "BunnyMuffins",
+  "kind": "reflex",
+  "title": "Raccourcis pour les tours chargés",
+  "context": "TFT set 19, interface",
+  "steps": [],
+  "fr": "Quand le temps presse : D relance, F achète de l'XP, E vend, W pose ou retire une unité, 1 et 3 font le tour des adversaires, espace revient chez toi. Garde un banc dégagé.",
+  "en": "When time is short: D rerolls, F buys XP, E sells, W fields or benches a unit, 1 and 3 scout, space returns home. Keep your bench clear.",
+  "tags": [
+   "raccourcis",
+   "banc"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "1PWkemd94X0",
+  "channel": "BunnyMuffins",
+  "kind": "reflex",
+  "title": "Quand prendre une optimisation de héros",
+  "context": "TFT set 19 (patch non précisé), optimisations de héros, toutes reroll",
+  "steps": [],
+  "fr": "Ne la prends que si trois conditions sont réunies : elle est bonne dans la méta, tu as déjà des copies (trois de préférence pour un coût 1) et de bons objets pour elle. Ces compositions visent surtout le top 4.",
+  "en": "Take it only if it is good in the meta, you already own copies (ideally three for a 1-cost) and you have good items for it. These comps mainly aim for top 4.",
+  "tags": [
+   "augments",
+   "hero",
+   "reroll"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "1PWkemd94X0",
+  "channel": "BunnyMuffins",
+  "kind": "build",
+  "title": "Reroll Renekton (optimisation de héros)",
+  "context": "TFT set 19 (patch non précisé), composition Renekton + Ashe, Beach Pop",
+  "steps": [
+   "Phase 2 : plateau le plus fort, objets posés sur Renekton",
+   "Activer Beach Pop au plus tôt ; débloquer Ashe avec une unité Beach Pop portant deux objets",
+   "Niveau 6 vers 3-2, relancer pour Renekton et Ashe deux étoiles, refaire l'économie puis relancer doucement",
+   "Renekton : objets AD de mêlée, dont Sterak's Gage ; Ashe : objets de vitesse d'attaque",
+   "Une fois les deux à trois étoiles, niveau 7 et Zac en tank principal"
+  ],
+  "fr": "Renekton devient porteur de mêlée, Ashe porteuse secondaire et Zac le tank final, avec une relance au niveau 6.",
+  "en": "Renekton becomes the melee carry, Ashe the secondary carry and Zac the final tank, rolling at level 6.",
+  "tags": [
+   "renekton",
+   "ashe",
+   "beachpop",
+   "reroll"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "1PWkemd94X0",
+  "channel": "BunnyMuffins",
+  "kind": "build",
+  "title": "Reroll Sett Heartsteel (optimisation de héros)",
+  "context": "TFT set 19 (patch non précisé), composition Sett, 7 Heartsteel",
+  "steps": [
+   "Prendre l'optimisation surtout avec un Sett deux étoiles déjà en main",
+   "Relancer à 3-1 ; sinon refaire l'économie et relancer doucement, puis à fond à 4-1",
+   "Objets : Infinity Edge et Hand of Justice, plus un objet de dégâts",
+   "Placer Sett en bas à droite, sur la case du projecteur, et lui donner le parti pris Heartsteel",
+   "Monter les niveaux en ajoutant des Heartsteel ; Leona en tank",
+   "Couvrir pénétration d'armure et anti-soin (Sunfire Cape, Evenshroud, Morellonomicon, Red Buff, Last Whisper)"
+  ],
+  "fr": "Sett devient un porteur qui exécute ses cibles et concentre toutes les ressources.",
+  "en": "Sett becomes an executing carry and takes every resource.",
+  "tags": [
+   "sett",
+   "heartsteel",
+   "reroll",
+   "1cout"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "1PWkemd94X0",
+  "channel": "BunnyMuffins",
+  "kind": "build",
+  "title": "Reroll Olaf Juggernaut (optimisation de héros)",
+  "context": "TFT set 19 (patch non précisé), composition Olaf, Juggernaut",
+  "steps": [
+   "Ne pas acheter d'XP ; relancer à 3-1 pour Olaf et Taric",
+   "Olaf : Guinsoo's Rageblade, Infinity Edge et Kraken (sinon Giant Slayer ou Hextech Gunblade)",
+   "Taric tank principal avec des objets de tank",
+   "Ajouter une pénétration d'armure (Evenshroud sur Taric ou Annie, Annie placée au centre)",
+   "Préférer les optimisations défensives ou à bonus croissant avec le temps"
+  ],
+  "fr": "Olaf devient un tireur qui se renforce à chaque sort : on l'entoure de tanks pour faire durer le combat.",
+  "en": "Olaf becomes a ranged carry that grows with each cast: surround him with tanks to make fights last.",
+  "tags": [
+   "olaf",
+   "juggernaut",
+   "taric",
+   "reroll"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "1PWkemd94X0",
+  "channel": "BunnyMuffins",
+  "kind": "build",
+  "title": "Reroll Kennen Bodyguard (optimisation de héros)",
+  "context": "TFT set 19 (patch non précisé), composition Kennen + Jax, 6 Bodyguard",
+  "steps": [
+   "Ne pas relancer à 3-1 ; monter niveau 5 à 3-2 et relancer un peu",
+   "Passer ensuite au niveau 6 pour finir les trois étoiles",
+   "Priorité des objets : Kennen, puis Jax, puis utilité, puis Nasus",
+   "Obligatoire : une réduction de résistance magique (Ionic Spark ou Void Staff)",
+   "Ajouter des Bodyguard en montant ; prévoir beaucoup de composants"
+  ],
+  "fr": "Kennen accumule des dégâts bruts à chaque élimination ; Jax, Nasus et Seraphine sont relancés en même temps.",
+  "en": "Kennen stacks true damage on kills while Jax, Nasus and Seraphine are rolled alongside.",
+  "tags": [
+   "kennen",
+   "jax",
+   "nasus",
+   "bodyguard",
+   "reroll"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "1PWkemd94X0",
+  "channel": "BunnyMuffins",
+  "kind": "build",
+  "title": "Reroll Elise Ionic Spark (optimisation de héros)",
+  "context": "TFT set 19 (patch non précisé), composition Elise, Ionic Spark",
+  "steps": [
+   "Monter Elise trois étoiles en reroll à 1 or",
+   "Objets : Jeweled Gauntlet et Hand of Justice, plus Guardbreaker, Edge of Night ou un second Hand of Justice",
+   "Objet sur Annie tôt pour débloquer Tibbers",
+   "Ajouter les Ionic Spark en montant ; au niveau 7, Jinx est offerte si Elise a trois objets",
+   "Finir avec des 4 or (Aurora, Shyvana) et Gwen ; prévoir brûlure et pénétration magique"
+  ],
+  "fr": "Elise devient une assassine qui relance son attaque après élimination, entourée d'un maximum d'Ionic Spark.",
+  "en": "Elise becomes a reset assassin surrounded by as many Ionic Spark units as possible.",
+  "tags": [
+   "elise",
+   "ionicspark",
+   "reroll"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "1PWkemd94X0",
+  "channel": "BunnyMuffins",
+  "kind": "build",
+  "title": "Reroll Annie et Tibbers (optimisation de héros)",
+  "context": "TFT set 19 (patch non précisé), composition Annie, Ionic Spark + Bodyguard",
+  "steps": [
+   "Début : 2 Bodyguard et 3 Ionic Spark",
+   "Niveau 6 à 3-2, relancer pour Annie deux étoiles, puis relancer doucement jusqu'à trois",
+   "Annie : objet de mana, Jeweled Gauntlet et un objet libre ; Tibbers : objets de tank",
+   "Tibbers trois étoiles seulement avec environ six copies après Annie, sinon monter les niveaux",
+   "Prévoir réduction de résistance et anti-soin"
+  ],
+  "fr": "Annie saute sur Tibbers et gagne de la puissance tant qu'il survit : Tibbers doit être très résistant.",
+  "en": "Annie leaps onto Tibbers and gains power while he lives, so make Tibbers very tanky.",
+  "tags": [
+   "annie",
+   "tibbers",
+   "ionicspark",
+   "reroll"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "b58kc-L5RJI",
+  "channel": "BunnyMuffins",
+  "kind": "plan",
+  "title": "Niveaux en série de victoires",
+  "context": "TFT set 19 (patch non précisé), composition standard 4 or, win streak",
+  "steps": [
+   "Niveau 4 à 2-1",
+   "Niveau 5 à 2-5",
+   "Niveau 6 à 3-1",
+   "Niveau 7 à 3-5 en gardant au moins 30 or",
+   "Niveau 8 à 4-1 ou 4-2 et relance pour les compositions de niveau 8",
+   "Niveau 9 au début de la phase 5 en fast 9"
+  ],
+  "fr": "En série de victoires, monte vite pour aligner plus d'unités et garder la série, et lance des relances si tu as beaucoup de paires.",
+  "en": "On a win streak, level fast to field more units and keep it, and roll if you hold many pairs.",
+  "tags": [
+   "niveaux",
+   "winstreak"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "b58kc-L5RJI",
+  "channel": "BunnyMuffins",
+  "kind": "plan",
+  "title": "Série de défaites puis stabilisation",
+  "context": "TFT set 19 (patch non précisé), composition de niveau 8, lose streak",
+  "steps": [
+   "Niveau 4 vers 2-3",
+   "Niveau 5 à 2-7",
+   "Niveau 6 à 3-2",
+   "Niveau 7 à 3-5",
+   "Niveau 8 à 4-1 puis grosse relance",
+   "Niveau 9 vers 5-2"
+  ],
+  "fr": "On vend pour atteindre vite les paliers d'intérêt, puis on stabilise à 4-1 au plus tard, sinon les dégâts de phase 4 éliminent. Éviter les compositions de fin de partie.",
+  "en": "Sell down to reach interest tiers, then stabilise by 4-1 at the latest or stage 4 damage finishes you. Avoid late-game comps.",
+  "tags": [
+   "losestreak",
+   "stabilisation",
+   "niveaux"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "b58kc-L5RJI",
+  "channel": "BunnyMuffins",
+  "kind": "plan",
+  "title": "Reroll 3 or",
+  "context": "TFT set 19 (patch non précisé), composition reroll à 3 or",
+  "steps": [
+   "Série de victoires : 4 à 2-1, 5 à 2-5, 6 à 3-2, 7 à 3-5 (ou 4-1 si fauché)",
+   "À 3-5, relancer jusqu'au tank et au porteur deux étoiles équipés",
+   "Remonter au-dessus de 50 or",
+   "Chaque manche, dépenser l'excédent au-dessus de 50",
+   "Tout dépenser seulement proche de l'élimination ou à une copie d'un trois étoiles"
+  ],
+  "fr": "Niveau 7 à 3-5, on relance pour les porteurs deux étoiles puis on relance doucement au-dessus de 50 or ; souvent on ne dépasse pas le niveau 7.",
+  "en": "Hit level 7 at 3-5, roll for two-star carries, then slow roll above 50 gold; often stay at level 7.",
+  "tags": [
+   "reroll",
+   "3cout",
+   "slowroll"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "b58kc-L5RJI",
+  "channel": "BunnyMuffins",
+  "kind": "plan",
+  "title": "Reroll 2 or",
+  "context": "TFT set 19 (patch non précisé), composition reroll à 2 or",
+  "steps": [
+   "Défaites : niveau 4 à 2-3, 5 à 2-7, 6 à 3-2",
+   "Victoires : niveau 4 à 2-1, 5 à 2-5, 6 à 3-2",
+   "À 3-2, relancer pour le tank et le porteur deux étoiles",
+   "Refaire l'économie puis relancer doucement jusqu'aux trois étoiles"
+  ],
+  "fr": "Même méthode que le reroll 3 or, avancée au niveau 6 à 3-2 ; une fois les deux trois étoiles obtenus, on peut souvent monter au niveau 8.",
+  "en": "Same as 3-cost reroll but moved to level 6 at 3-2; after both three-stars you can often reach level 8.",
+  "tags": [
+   "reroll",
+   "2cout"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "b58kc-L5RJI",
+  "channel": "BunnyMuffins",
+  "kind": "plan",
+  "title": "Reroll 1 or",
+  "context": "TFT set 19 (patch non précisé), composition reroll à 1 or",
+  "steps": [
+   "Ne pas appuyer sur le bouton d'XP",
+   "À 3-1 (niveau 4), relancer jusqu'à 32 or en achetant les copies utiles",
+   "Refaire l'économie jusqu'à 50 or puis relancer doucement",
+   "Si le trois étoiles manque toujours, tout relancer à 4-1 (parfois 3-5)"
+  ],
+  "fr": "On n'achète aucune XP avant le trois étoiles. Ces compositions sont faibles en phase 2, fortes en phase 3 puis déclinent en phase 4.",
+  "en": "Buy no XP before the three-star. These comps are weak in stage 2, strong in stage 3 and fade in stage 4.",
+  "tags": [
+   "reroll",
+   "1cout"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "b58kc-L5RJI",
+  "channel": "BunnyMuffins",
+  "kind": "reflex",
+  "title": "Monter seulement s'il reste 30 or",
+  "context": "TFT set 19 (patch non précisé), niveau 6 et plus",
+  "steps": [],
+  "fr": "Quand tu hésites à monter au niveau 6 ou plus, fais-le s'il te reste au moins 30 or ; sinon attends, sauf déblocage clé ou série à préserver.",
+  "en": "From level 6 on, level up if you keep at least 30 gold; otherwise wait, unless a key unlock or a streak is at stake.",
+  "tags": [
+   "niveaux",
+   "or"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "b58kc-L5RJI",
+  "channel": "BunnyMuffins",
+  "kind": "reflex",
+  "title": "Garder au moins 10 or avant la fin",
+  "context": "TFT set 19 (patch non précisé), gestion de l'or",
+  "steps": [],
+  "fr": "Ne descends pas sous 10 or tant qu'il te reste plus de deux défaites de marge ; dépasser ce seuil bloque l'intérêt toute la partie.",
+  "en": "Do not go below 10 gold until you are down to about two losses of health; it kills your interest.",
+  "tags": [
+   "or",
+   "relance"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "b58kc-L5RJI",
+  "channel": "BunnyMuffins",
+  "kind": "reflex",
+  "title": "Beaucoup de paires : relancer",
+  "context": "TFT set 19 (patch non précisé), toute composition",
+  "steps": [],
+  "fr": "Quand tu as beaucoup de paires, surtout sur des unités équipées, relance même hors du tour prévu : une amélioration peut gagner la manche.",
+  "en": "With many pairs, especially on itemised units, roll even off schedule: one upgrade can win the round.",
+  "tags": [
+   "paires",
+   "relance"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "b58kc-L5RJI",
+  "channel": "BunnyMuffins",
+  "kind": "tip",
+  "title": "Valeur des optimisations d'économie",
+  "context": "TFT set 19 (patch non précisé), choix d'augments",
+  "steps": [],
+  "fr": "Les unités offertes valent moins que l'or en flexibilité. L'XP sert le fast 8 ou 9, les relances le reroll ; en série de défaites prends de l'économie, en série de victoires des objets.",
+  "en": "XP augments suit fast 8 or 9 and reroll augments suit reroll comps. Lose streaking wants econ, win streaking wants items.",
+  "tags": [
+   "augments",
+   "economie"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "b58kc-L5RJI",
+  "channel": "BunnyMuffins",
+  "kind": "reflex",
+  "title": "Déblocages à planifier",
+  "context": "TFT set 19 (patch non précisé), champions à débloquer (Pyke, Vladimir, Seraphine)",
+  "steps": [],
+  "fr": "Si une unité clé a une condition, adapte ton plan : Pyke demande environ 85 or avant de monter, Seraphine quatre relances avant le carrousel de la phase 2. Ne casse pas une grosse série pour Vladimir.",
+  "en": "If a key unit has an unlock condition, adapt: Pyke needs about 85 gold before levelling, Seraphine four rolls before the stage 2 carousel. Do not break a big streak for Vladimir.",
+  "tags": [
+   "deblocage",
+   "pyke",
+   "seraphine"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "hB5uzHsGrcU",
+  "channel": "BunnyMuffins",
+  "kind": "reflex",
+  "title": "Forcer selon les premières unités",
+  "context": "TFT set 19, patch 19.1d, openers reroll et conditionnels",
+  "steps": [],
+  "fr": "Laisse tes premières unités choisir la ligne : Ziggs deux étoiles mène au reroll Hyperpop, plusieurs Neeko et Lillia (environ cinq) au reroll KDA, Qiyana au reroll Qiyana, Viego à Draven Viego, un emblème Bodyguard au reroll Renata.",
+  "en": "Let early units pick the line: two-star Ziggs means Hyperpop reroll, about five Neeko and Lillia means KDA reroll, Qiyana her reroll, Viego the Draven Viego line, a Bodyguard emblem Renata reroll.",
+  "tags": [
+   "opener",
+   "ziggs",
+   "kda",
+   "qiyana"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "hB5uzHsGrcU",
+  "channel": "BunnyMuffins",
+  "kind": "plan",
+  "title": "Démarrer une série de victoires",
+  "context": "TFT set 19, patch 19.1d, phase 2",
+  "steps": [
+   "Avec un porteur et un tank améliorés, prendre une optimisation d'objets",
+   "Poser tôt les objets (Jeweled Gauntlet, Infinity Edge, Guinsoo's Rageblade, Stoneplate sont très sûrs)",
+   "Garder les bons coûts 1 et 2 : Gnar, Olaf, Ziggs, Kayn, Katarina, Qiyana, Jax, Nasus",
+   "Avec 8 victoires ou plus, viser le niveau 9 ; sinon fast 8",
+   "En fast 8, préférer une composition qui intègre des 5 or"
+  ],
+  "fr": "Il faut des unités améliorées et des objets posés tôt ; le choix fast 8 ou fast 9 dépend ensuite de la longueur de la série.",
+  "en": "You need upgrades and early slammed items; the series length then decides fast 8 or fast 9.",
+  "tags": [
+   "winstreak",
+   "opener",
+   "objets"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "hB5uzHsGrcU",
+  "channel": "BunnyMuffins",
+  "kind": "plan",
+  "title": "Ouverture en série de défaites",
+  "context": "TFT set 19, patch 19.1d, aucune direction, économie",
+  "steps": [
+   "Prendre une optimisation d'économie à 2-1",
+   "Utiliser la priorité au carrousel pour les meilleurs objets ou un 4 or clé",
+   "Stabiliser à 3-1 (reroll 1 or), 3-2 (2 or) ou 3-5 (3 or)",
+   "En 4 or, viser une unité débloquée au niveau 7 (Jinx, Alune, Vayne, Kayle)",
+   "Ne pas dépasser huit défaites de suite"
+  ],
+  "fr": "À réserver aux parties sans direction ni améliorations avec une optimisation d'économie ; il faut absolument stabiliser en phase 3.",
+  "en": "Only with no direction, no upgrades and an econ augment; you must stabilise in stage 3.",
+  "tags": [
+   "losestreak",
+   "opener"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "hB5uzHsGrcU",
+  "channel": "BunnyMuffins",
+  "kind": "reflex",
+  "title": "Ne pas répartir les objets de dégâts",
+  "context": "TFT set 19, patch 19.1d, openers",
+  "steps": [],
+  "fr": "Quand tu reçois des objets de dégâts AD et AP mélangés, pose-les tous sur la même unité, la deux étoiles ; les retirer ou vendre plus tard est facile.",
+  "en": "With mixed AD and AP damage items, stack them on one unit, the two-star one; you can remove or sell later.",
+  "tags": [
+   "objets",
+   "porteur"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "hB5uzHsGrcU",
+  "channel": "BunnyMuffins",
+  "kind": "reflex",
+  "title": "Ne pas parier un emblème au hasard",
+  "context": "TFT set 19, patch 19.1d, optimisations à emblème aléatoire",
+  "steps": [],
+  "fr": "Quand tu as déjà une direction forte (par exemple Gnar avec Guinsoo's Rageblade), évite les optimisations à emblème aléatoire ; prends-les seulement sans direction avec des unités améliorées.",
+  "en": "If you already have a strong direction, skip random emblem augments; take them only when directionless with upgraded units.",
+  "tags": [
+   "augments",
+   "emblem"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "hB5uzHsGrcU",
+  "channel": "BunnyMuffins",
+  "kind": "build",
+  "title": "Ouverture Bodyguard avec Jax",
+  "context": "TFT set 19, patch 19.1d, ouverture AP, Jax",
+  "steps": [
+   "Donner Spear of Shojin à Jax",
+   "Activer un maximum de Bodyguard",
+   "Basculer vers Renata, Alune, KDA ou Kayle selon les unités",
+   "Aller sur Renata reroll surtout si Seraphine est là"
+  ],
+  "fr": "Jax avec Spear of Shojin est un porteur très fort en début de partie et ouvre plusieurs lignes AP.",
+  "en": "Jax with Spear of Shojin is a very strong early carry and opens several AP lines.",
+  "tags": [
+   "jax",
+   "bodyguard",
+   "opener"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "hB5uzHsGrcU",
+  "channel": "BunnyMuffins",
+  "kind": "reflex",
+  "title": "Seraphine avec des relances gratuites",
+  "context": "TFT set 19, patch 19.1d, ouverture Seraphine",
+  "steps": [],
+  "fr": "Quand une optimisation te donne des relances tôt, débloque Seraphine (quatre relances avant le carrousel de phase 2) et pars sur un reroll à 1 ou 2 or : elle offre une unité après chaque combat.",
+  "en": "With early free rerolls, unlock Seraphine (four rolls before the stage 2 carousel) and go 1 or 2-cost reroll: she grants a unit after each combat.",
+  "tags": [
+   "seraphine",
+   "reroll",
+   "econ"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "o2tIJqLHims",
+  "channel": "BunnyMuffins",
+  "kind": "tip",
+  "title": "Liste des compositions du patch",
+  "context": "TFT set 19, patch 19.1d, tier list",
+  "steps": [],
+  "fr": "Palier S : Vayne (avec Trickshot), reroll Bodyguard et reroll Qiyana Evelynn. Palier A : Aurora en duo, Alune AP flex, fast 9, Sona, Jazz Classical, Jazz Kayle, KDA, Hyperpop et Beach Pop.",
+  "en": "S tier: Vayne, Bodyguard reroll and Qiyana Evelynn reroll. A tier: Aurora duo, AP Alune flex, fast 9, Sona, Classical Jazz, Jazz Kayle, KDA, Hyperpop and Beach Pop.",
+  "tags": [
+   "tierlist",
+   "meta"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "o2tIJqLHims",
+  "channel": "BunnyMuffins",
+  "kind": "build",
+  "title": "Vayne Trickshot",
+  "context": "TFT set 19, patch 19.1d, composition Vayne, niveau 8",
+  "steps": [
+   "Jouer des Juggernaut, des Trickshot et Rock pour débloquer Zac et Vayne",
+   "Prendre des optimisations d'objets",
+   "Économiser 85 or avant le niveau 8 pour débloquer Pyke",
+   "Relancer au niveau 8 (standard fast 8)",
+   "Variante Graves (surtout avec deux optimisations d'objets) ou Twisted Fate au niveau 9 ; Yorick et Zac en tanks"
+  ],
+  "fr": "Très régulière car tank et porteur sont garantis par déblocage ; elle demande beaucoup d'objets.",
+  "en": "Very consistent since tank and carry are guaranteed by unlocks; it needs many items.",
+  "tags": [
+   "vayne",
+   "trickshot",
+   "pyke",
+   "graves"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "o2tIJqLHims",
+  "channel": "BunnyMuffins",
+  "kind": "build",
+  "title": "Reroll Bodyguard Jax Nasus Seraphine",
+  "context": "TFT set 19, patch 19.1d, composition Bodyguard, reroll 2 or",
+  "steps": [
+   "Prendre une optimisation de relances ou de copies",
+   "Niveau 6 à 3-2 avec Seraphine et 5 Bodyguard, puis relancer",
+   "Après les trois étoiles, niveau 7 et 6 Bodyguard",
+   "Au niveau 8, ajouter un 5 or trouvé",
+   "Un emblème Bodyguard (poêle + Chain Vest) donne 6 Bodyguard dès le niveau 6"
+  ],
+  "fr": "Nasus tanke, Jax porte avec Spear of Shojin, Titan's Resolve et Bloodthirster, Seraphine tient l'utilité.",
+  "en": "Nasus tanks, Jax carries with Shojin, Titan's Resolve and Bloodthirster, Seraphine holds utility.",
+  "tags": [
+   "bodyguard",
+   "jax",
+   "nasus",
+   "seraphine"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "o2tIJqLHims",
+  "channel": "BunnyMuffins",
+  "kind": "build",
+  "title": "Reroll Qiyana puis Evelynn",
+  "context": "TFT set 19, patch 19.1d, composition Renegade, reroll 2 puis 3 or",
+  "steps": [
+   "Poser un objet sur Qiyana dès 2-1 (Edge of Night en priorité)",
+   "Niveau 6, relancer pour Qiyana et Gragas deux étoiles",
+   "Refaire l'économie ; avec huit copies et beaucoup d'or, niveau 7 pour chercher Evelynn",
+   "Qiyana : Edge of Night puis Hand of Justice ou Deathblade",
+   "Gragas à gauche à côté des porteurs, unités secondaires à droite"
+  ],
+  "fr": "Deux porteurs de mêlée très forts tôt, protégés par Gragas placé à côté d'eux.",
+  "en": "Two strong early melee carries, protected by Gragas placed next to them.",
+  "tags": [
+   "qiyana",
+   "evelynn",
+   "gragas",
+   "renegade"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "o2tIJqLHims",
+  "channel": "BunnyMuffins",
+  "kind": "build",
+  "title": "Zeri fast 9",
+  "context": "TFT set 19, patch 19.1d, composition fast 9, Zeri",
+  "steps": [
+   "Activer 9 traits (avec un KDA deux étoiles) pour débloquer Smeech au niveau 9",
+   "Spear of Shojin et Infinity Edge comme objets prioritaires",
+   "Tank : Galio, puis Leona, puis Mundo deux étoiles",
+   "Prévoir anti-soin et pénétration d'armure",
+   "Variante Vladimir : Blue Buff obligatoire sur lui"
+  ],
+  "fr": "À jouer uniquement avec un bon début, une série de victoires et de la vie ; les 5 or doivent passer deux étoiles.",
+  "en": "Only with a strong start, a win streak and healthy HP; the 5-costs need to hit two stars.",
+  "tags": [
+   "zeri",
+   "fast9",
+   "smeech",
+   "mundo"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "o2tIJqLHims",
+  "channel": "BunnyMuffins",
+  "kind": "build",
+  "title": "Jazz Classical avec Jhin et Vladimir",
+  "context": "TFT set 19, patch 19.1d, composition Classical Jazz",
+  "steps": [
+   "Activer Classical dès que possible pour débloquer Thresh",
+   "Jhin : Infinity Edge puis Deathblade ou Last Whisper",
+   "Vladimir : Blue Buff et deux autres objets",
+   "Smeech et Mel prennent les restes",
+   "Prendre au moins une optimisation d'objets et une de tank"
+  ],
+  "fr": "Jouer des Classical très tôt sert à débloquer Thresh, pièce centrale qui peut tanker seul.",
+  "en": "Play Classical units early to unlock Thresh, the key frontliner who can solo tank.",
+  "tags": [
+   "jhin",
+   "vladimir",
+   "thresh",
+   "classical"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "o2tIJqLHims",
+  "channel": "BunnyMuffins",
+  "kind": "build",
+  "title": "Reroll Hyperpop avec Ziggs",
+  "context": "TFT set 19, patch 19.1d, composition Hyperpop",
+  "steps": [
+   "Objet sur Ziggs deux étoiles pour débloquer Kobuko, puis Lulu, Tristana et Teemo",
+   "Débloquer aussi Seraphine pour l'économie",
+   "Ziggs : Guinsoo's Rageblade, Jeweled Gauntlet et un objet de dégâts",
+   "Objets de tank sur Kobuko, utilité sur Seraphine"
+  ],
+  "fr": "À ne jouer qu'avec Ziggs deux étoiles très tôt (dès 2-1, au plus tard 2-2).",
+  "en": "Only with a very early two-star Ziggs (2-1 ideally, 2-2 at the latest).",
+  "tags": [
+   "ziggs",
+   "hyperpop",
+   "kobuko",
+   "teemo"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "o2tIJqLHims",
+  "channel": "BunnyMuffins",
+  "kind": "build",
+  "title": "Reroll KDA",
+  "context": "TFT set 19, patch 19.1d, composition KDA",
+  "steps": [
+   "Niveau 3 (2-1 ou 2-2) : quatre relances pour débloquer Seraphine",
+   "Reroll à 1 or pour Neeko et Lillia trois étoiles",
+   "Niveau 6 ensuite pour Gragas et Seraphine",
+   "Gragas seul tank avec Stoneplate, Crownguard ou Warmog's",
+   "Evelynn trois étoiles seulement si beaucoup de copies"
+  ],
+  "fr": "Bon départ avec trois Neeko et deux Lillia environ ; l'objectif est de monter le palier KDA avec des trois étoiles.",
+  "en": "Good start with about three Neeko and two Lillia; aim to raise the KDA tier with three-stars.",
+  "tags": [
+   "kda",
+   "neeko",
+   "lillia",
+   "evelynn"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "o2tIJqLHims",
+  "channel": "BunnyMuffins",
+  "kind": "build",
+  "title": "Aurora en duo carry",
+  "context": "TFT set 19, patch 19.1d, composition Aurora, fast 8 avec Alistar",
+  "steps": [
+   "Partir avec au moins une larme ou en série de défaites pour en prendre au carrousel",
+   "Alistar : Protector's Vow, ou Warmog's pour atteindre les 500 PV bonus",
+   "Aurora : Spear of Shojin ou Blue Buff et des objets AP",
+   "Débloquer Pyke (au moins 85 or) avant de relancer",
+   "Fast 8 standard"
+  ],
+  "fr": "Duo de porteurs gourmand en mana ; Alistar doit dépasser 500 PV bonus pour activer son trait.",
+  "en": "A duo carry comp hungry for mana; Alistar needs over 500 bonus HP to activate his trait.",
+  "tags": [
+   "aurora",
+   "alistar",
+   "pyke",
+   "fast8"
+  ],
+  "level": "high"
+ }
+]

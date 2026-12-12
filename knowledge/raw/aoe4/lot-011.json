@@ -1,0 +1,473 @@
+[
+  {
+    "video": "u4IZlOyOAOE", "channel": "Mao Mao", "kind": "tip",
+    "title": "Vikings sans bondi : âge féodal très rapide",
+    "context": "Vikings, âge sombre, avis du commentateur",
+    "steps": [],
+    "fr": "Quand le joueur Viking ne fait pas de bondi en âge sombre, il peut passer à l'âge féodal en moins de deux minutes. Ses villageois n'ont presque pas besoin de nourriture, ce qui lui laisse beaucoup de marge.",
+    "en": "When the Viking player skips the Dark Age bondi, they can reach Feudal in under two minutes. Their villagers barely need food, which leaves a lot of room.",
+    "tags": ["vikings", "feudal", "timing"], "level": "mid"
+  },
+  {
+    "video": "u4IZlOyOAOE", "channel": "Mao Mao", "kind": "reflex",
+    "title": "Viking féodal rapide : protéger ses villageois pendant son propre passage d'âge",
+    "context": "Contre Vikings, début de partie, Rus en exemple",
+    "steps": [],
+    "fr": "Si le Viking passe féodal très tôt, ses premières unités arrivent pendant que tu montes encore d'âge. Garde au moins une unité ou une solution de défense pour ne pas devoir rappeler tous tes villageois et perdre beaucoup de temps.",
+    "en": "If the Viking reaches Feudal very early, their first units arrive while you are still aging up. Keep at least one unit or a defensive answer so you don't have to pull every villager and lose lots of time.",
+    "tags": ["vikings", "defense", "idle", "feudal"], "level": "low"
+  },
+  {
+    "video": "u4IZlOyOAOE", "channel": "Mao Mao", "kind": "tip",
+    "title": "Rus : poser les cabanes de chasse sous protection",
+    "context": "Rus, âge féodal",
+    "steps": [],
+    "fr": "Une cabane de chasse hors de portée du forum se fait détruire facilement. Selon le commentateur, chacune rapporte environ 20 d'or par minute : en perdre une revient presque à perdre un villageois.",
+    "en": "A hunting cabin outside Town Center range is easily destroyed. According to the caster each one yields about 20 gold per minute, so losing one is almost like losing a villager.",
+    "tags": ["rus", "cabane de chasse", "economie"], "level": "low"
+  },
+  {
+    "video": "u4IZlOyOAOE", "channel": "Mao Mao", "kind": "counter",
+    "title": "Rus contre masse de berserkers : archers montés",
+    "context": "Rus contre Vikings, âge des châteaux, partiel, d'après la partie commentée",
+    "steps": [
+      "Prendre les reliques tôt avec les moines guerriers pendant que le Viking s'occupe des sites sacrés.",
+      "Produire des archers montés depuis plusieurs champs de tir et tirer en reculant face aux berserkers.",
+      "Rechercher l'armure à distance avant d'aller se battre près des tours adverses.",
+      "Ajouter un second forum puis des chevaliers quand l'économie le permet."
+    ],
+    "fr": "Les archers montés tiennent bien contre une armée de berserkers tant qu'on les garde en vie et qu'on évite les tours. Attention, les berserkers sont rapides et difficiles à distancer.",
+    "en": "Horse archers hold well against a berserker army as long as you keep them alive and avoid towers. Beware: berserkers are fast and hard to outrun.",
+    "tags": ["rus", "vikings", "berserker", "archer monte"], "level": "mid"
+  },
+  {
+    "video": "u4IZlOyOAOE", "channel": "Mao Mao", "kind": "tip",
+    "title": "Repousser les raids d'archers montés",
+    "context": "Défense contre archers montés, âge des châteaux",
+    "steps": [],
+    "fr": "Avec des tours ou avant-postes près des ressources et quelques archers déjà améliorés en attaque, un raid d'archers montés peut perdre toute son armée sans tuer de villageois.",
+    "en": "With towers or outposts near resources and a few archers with attack upgrades, a horse archer raid can lose its whole army without killing villagers.",
+    "tags": ["defense", "archer monte", "raid", "tours"], "level": "low"
+  },
+  {
+    "video": "vDNnP07WuAI", "channel": "Mao Mao", "kind": "tip",
+    "title": "Château de Lancaster avancé sur l'or adverse",
+    "context": "Maison de Lancaster contre Dynastie Jin, âge féodal",
+    "steps": [],
+    "fr": "Le château de Lancaster posé sur la mine d'or adverse chasse l'adversaire de son or. Mais il immobilise beaucoup de villageois au début, ce qui retarde ta propre économie : à réserver aux cartes où il coupe aussi la nourriture adverse.",
+    "en": "A Lancaster castle built on the enemy gold kicks them off it. It ties up many villagers early, delaying your own economy, so save it for maps where it also cuts the enemy food.",
+    "tags": ["lancaster", "jin", "agression", "or"], "level": "mid"
+  },
+  {
+    "video": "vDNnP07WuAI", "channel": "Mao Mao", "kind": "tip",
+    "title": "Jin : avant-postes réparés par les villageois montés",
+    "context": "Dynastie Jin, âge féodal",
+    "steps": [],
+    "fr": "Les villageois montés Jin réparent vite. Un avant-poste amélioré près du bois devient très dur à abattre pour une cavalerie sans armure à distance.",
+    "en": "Jin mounted villagers repair quickly. An upgraded outpost near the wood becomes very hard to take down for cavalry without ranged armor.",
+    "tags": ["jin", "avant-poste", "defense"], "level": "low"
+  },
+  {
+    "video": "vDNnP07WuAI", "channel": "Mao Mao", "kind": "tip",
+    "title": "Jin : placer le Pavillon du dragon sur la nourriture",
+    "context": "Dynastie Jin, passage à l'âge des châteaux",
+    "steps": [],
+    "fr": "Poser le Pavillon du dragon près d'un double troupeau de cerfs et d'un sanglier qu'on attire sous sa portée sécurise la nourriture.",
+    "en": "Building the Dragon Pavilion next to a double deer pack and a boar you lure under its range secures your food.",
+    "tags": ["jin", "pavillon du dragon", "placement"], "level": "mid"
+  },
+  {
+    "video": "vDNnP07WuAI", "channel": "Mao Mao", "kind": "plan",
+    "title": "Jin contre économie gourmande : défendre et raider",
+    "context": "Dynastie Jin contre Maison de Lancaster (deux puis trois forums), partie longue",
+    "steps": [
+      "Raider avec les pagodes de fer pendant que l'adversaire est sur deux forums pour tuer des villageois.",
+      "Protéger chaque source de nourriture avec des avant-postes ou des tours.",
+      "Poser un donjon du côté par où la base est la plus exposée.",
+      "Jouer cavaliers et arbalétriers sans chercher le combat frontal tant que l'armée adverse est plus grosse.",
+      "Cacher un forum supplémentaire loin de l'adversaire.",
+      "En fin de partie, multiplier les bâtiments de production pour renforcer sans arrêt."
+    ],
+    "fr": "Face à une armée plus grosse, le joueur Jin survit grâce aux défenses, aux raids constants et à un donjon bien placé, puis renverse la partie par la production de masse.",
+    "en": "Facing a bigger army, the Jin player survives thanks to defenses, constant raids and a well-placed keep, then turns the game with mass production.",
+    "tags": ["jin", "lancaster", "raid", "defense", "late game"], "level": "high"
+  },
+  {
+    "video": "vDNnP07WuAI", "channel": "Mao Mao", "kind": "reflex",
+    "title": "Masse de couleuvriniers à main : réagir tôt",
+    "context": "Âge impérial, armée de couleuvriniers à main",
+    "steps": [],
+    "fr": "Si l'adversaire accumule des couleuvriniers à main, attaque-les avant qu'ils ne soient une quarantaine, par exemple avec des nids d'abeilles. Au-delà, l'armée devient presque impossible à arrêter.",
+    "en": "If the opponent stacks handcannoneers, hit them before they reach about forty, for example with Nest of Bees. Beyond that the army becomes nearly unstoppable.",
+    "tags": ["couleuvrinier", "imperial", "nid d'abeilles"], "level": "mid"
+  },
+  {
+    "video": "vDNnP07WuAI", "channel": "Mao Mao", "kind": "tip",
+    "title": "Lancaster : or passif des manoirs",
+    "context": "Maison de Lancaster, âge impérial",
+    "steps": [],
+    "fr": "Une amélioration de Lancaster donne 30 d'or par manoir : avec 11 manoirs, cela fait 330 d'or. Plus tu as de manoirs, plus le revenu passif grimpe.",
+    "en": "A Lancaster upgrade gives 30 gold per manor: with 11 manors that is 330 gold. The more manors you have, the higher the passive income.",
+    "tags": ["lancaster", "manoir", "or passif"], "level": "mid"
+  },
+  {
+    "video": "tj3bryZJ2rM", "channel": "Marinelord", "kind": "tip",
+    "title": "Templiers : comprendre les pèlerins",
+    "context": "Templiers, âges des châteaux et impérial",
+    "steps": [],
+    "fr": "Les pèlerins templiers partent vers un site sacré choisi et rapportent de l'or s'ils arrivent. Chaque forteresse ajoute un pèlerin. Le Templier cherche donc à sécuriser la route avec des forteresses, et peut changer de site à chaque envoi pour tromper l'adversaire.",
+    "en": "Templar pilgrims travel to a chosen sacred site and bring back gold if they arrive. Each fortress adds a pilgrim, so the Templar secures the route with fortresses and can switch sites every wave to fool the opponent.",
+    "tags": ["templiers", "pelerins", "or", "forteresse"], "level": "mid"
+  },
+  {
+    "video": "tj3bryZJ2rM", "channel": "Marinelord", "kind": "counter",
+    "title": "Contrer les Templiers : couper les pèlerinages",
+    "context": "Contre Templiers, milieu et fin de partie",
+    "steps": [
+      "Garder l'armée entière entre la base templière et les sites sacrés pour intercepter les pèlerins.",
+      "Tuer les vagues de pèlerins : trois pèlerins représentent plus de 300 d'or.",
+      "Ne pas se battre sous une forteresse ; l'abattre avec des canons de siège.",
+      "Être agressif pour qu'il ne reste aucune route sûre ; une fois les pèlerins coupés, la partie est gagnée."
+    ],
+    "fr": "Sans pèlerinages, le Templier n'a plus de source d'or durable. Le but est de bloquer toutes les routes et de raser les forteresses au siège plutôt que de les combattre de front.",
+    "en": "Without pilgrimages the Templar loses their lasting gold source. Block every route and knock fortresses down with siege instead of fighting under them.",
+    "tags": ["templiers", "pelerins", "siege", "counter"], "level": "mid"
+  },
+  {
+    "video": "tj3bryZJ2rM", "channel": "Marinelord", "kind": "tip",
+    "title": "Cavalerie en écran devant les archers",
+    "context": "Armée archers et cavalerie légère contre lanciers",
+    "steps": [],
+    "fr": "Fais patrouiller ta cavalerie légère juste devant tes archers pour attirer les flèches adverses, et recule-la dès que les lanciers arrivent au contact. Les archers font les dégâts sans que la cavalerie se fasse punir.",
+    "en": "Have your light cavalry patrol just in front of your archers to soak enemy arrows, and pull it back as soon as spearmen make contact. Archers deal the damage while the cavalry avoids punishment.",
+    "tags": ["micro", "archers", "cavalerie", "positionnement"], "level": "mid"
+  },
+  {
+    "video": "tj3bryZJ2rM", "channel": "Marinelord", "kind": "tip",
+    "title": "Le coût de l'armée compte autant que le contre",
+    "context": "Tous matchups, compositions",
+    "steps": [],
+    "fr": "Une unité qui contre ne suffit pas si l'armée adverse vaut beaucoup plus cher. Deux fois plus de lanciers que de chevaliers gagnent, mais à nombre égal les chevaliers, plus chers, font un massacre.",
+    "en": "A counter unit is not enough if the enemy army is worth much more. Twice as many spearmen as knights win, but at equal numbers the pricier knights win big.",
+    "tags": ["composition", "valeur d'armee", "counter"], "level": "low"
+  },
+  {
+    "video": "tj3bryZJ2rM", "channel": "Marinelord", "kind": "tip",
+    "title": "Mangonneaux efficaces sous le haut niveau",
+    "context": "Siège, contre une grosse masse d'unités à distance",
+    "steps": [],
+    "fr": "Contre une grosse masse d'unités à distance, des mangonneaux améliorés font très mal. En dessous du haut niveau, la micro adverse ne suffit souvent pas à les éviter ; face aux très bons joueurs, ils perdent beaucoup de valeur.",
+    "en": "Against a big mass of ranged units, upgraded mangonels hit very hard. Below high level, opponents rarely micro well enough to dodge them; against very strong players they lose a lot of value.",
+    "tags": ["mangonneau", "siege", "archers"], "level": "mid"
+  },
+  {
+    "video": "tj3bryZJ2rM", "channel": "Marinelord", "kind": "tip",
+    "title": "Avec une grosse avance d'armée, aller conclure",
+    "context": "Milieu de partie, avance de valeur d'armée",
+    "steps": [],
+    "fr": "Avec environ 2000 de valeur d'armée d'avance, prends les combats au lieu d'attendre : chaque minute laissée à un adversaire qui pose des châteaux lui permet de revenir.",
+    "en": "With roughly a 2000 army-value lead, take the fights instead of waiting: every minute you give an opponent who builds castles lets them come back.",
+    "tags": ["decision", "valeur d'armee", "agression"], "level": "mid"
+  },
+  {
+    "video": "b5pilhhCuUQ", "channel": "Palissade", "kind": "tip",
+    "title": "Délhi : pas de double forum",
+    "context": "Sultanat de Delhi, surtout contre Français",
+    "steps": [],
+    "fr": "Délhi n'est pas une civilisation économique : sa force est d'inonder la carte d'unités à l'âge féodal grâce aux technologies gratuites. Un double forum contre un Français qui monte vite donne le temps de sortir une marée de chevaliers.",
+    "en": "Delhi is not an economic civ: its strength is flooding the map with units in Feudal thanks to free technologies. A second Town Center against a fast French player gives them time to build a wave of knights.",
+    "tags": ["delhi", "double forum", "francais"], "level": "low"
+  },
+  {
+    "video": "b5pilhhCuUQ", "channel": "Palissade", "kind": "counter",
+    "title": "Délhi contre Français : lanciers et pillards ghazis",
+    "context": "Sultanat de Delhi contre Français (chevaliers et archers), bas et moyen niveau",
+    "steps": [
+      "Rester sur un forum et monter avec le Dôme de la Foi.",
+      "Produire en masse des lanciers et des pillards ghazis, pas d'archers (ils ne font que match nul contre les archers français).",
+      "Viser environ deux pillards pour un chevalier pour gagner les combats frontaux.",
+      "Raider l'or adverse.",
+      "Exploiter les bonnes zones de nourriture (baies, cerfs) au lieu de passer trop tôt aux fermes."
+    ],
+    "fr": "Contre chevaliers et archers français, lanciers et pillards ghazis en masse suffisent. Les pillards font des dégâts bonus aux chevaliers et la pression sur l'or désorganise le Français.",
+    "en": "Against French knights and archers, mass spearmen and ghazi raiders are enough. Raiders deal bonus damage to knights and pressure on gold disrupts the French player.",
+    "tags": ["delhi", "francais", "lanciers", "ghazi", "chevaliers"], "level": "mid"
+  },
+  {
+    "video": "b5pilhhCuUQ", "channel": "Palissade", "kind": "tip",
+    "title": "Chinois : bien placer le moulin",
+    "context": "Chinois, ouverture sur moutons",
+    "steps": [],
+    "fr": "Les Chinois gagnent l'impôt seulement en déposant dans les camps et le moulin, pas au forum. Pose le moulin près des baies, ou décalé d'une case du forum avec les moutons de l'autre côté, pour que les villageois ne déposent pas au forum.",
+    "en": "Chinese only earn tax when dropping off at camps and the mill, not at the Town Center. Build the mill near berries, or one tile away from the TC with sheep on the far side, so villagers don't drop off at the TC.",
+    "tags": ["chinois", "moulin", "impots", "ouverture"], "level": "low"
+  },
+  {
+    "video": "b5pilhhCuUQ", "channel": "Palissade", "kind": "plan",
+    "title": "Chinois simple : Académie impériale et un seul forum",
+    "context": "Chinois, bas et moyen niveau, contre Anglais",
+    "steps": [
+      "Rester sur un seul forum : pas de double forum ni de fast castle.",
+      "Passer féodal avec l'Académie impériale plutôt que la Barbacane du soleil, sauf spot exceptionnel à défendre.",
+      "Utiliser quatre officiers impériaux : un supervise le camp de bûcheron, un le camp de mineur, un le moulin, le dernier ramasse les impôts.",
+      "Entourer l'Académie impériale de bâtiments de production.",
+      "Produire Zhuge Nu et lanciers sans arrêt et aller vers la base adverse, avec des béliers si besoin.",
+      "Face à beaucoup de cavalerie, ajouter des lanciers ; face à cavaliers et archers longs, passer sur la cavalerie."
+    ],
+    "fr": "Les Chinois ont déjà une meilleure économie grâce aux impôts. Inutile d'empiler double forum et fast castle : un forum, l'Académie impériale, les officiers et une armée Zhuge Nu et lanciers suffisent.",
+    "en": "Chinese already have a stronger economy thanks to tax. No need to stack a second TC and fast castle: one TC, the Imperial Academy, officials and a Zhuge Nu plus spearman army are enough.",
+    "tags": ["chinois", "academie imperiale", "officiers", "zhuge nu"], "level": "mid"
+  },
+  {
+    "video": "b5pilhhCuUQ", "channel": "Palissade", "kind": "tip",
+    "title": "Une seule stratégie à la fois",
+    "context": "Tous matchups, bas niveau",
+    "steps": [],
+    "fr": "Vouloir faire en même temps une agression féodale, un fast castle et un double forum ruine l'économie. Choisis un seul plan, de préférence agressif, et tiens-le.",
+    "en": "Trying to do a Feudal attack, a fast castle and a second Town Center at once wrecks your economy. Pick one plan, ideally aggressive, and stick to it.",
+    "tags": ["strategie", "decision", "debutant"], "level": "low"
+  },
+  {
+    "video": "b5pilhhCuUQ", "channel": "Palissade", "kind": "tip",
+    "title": "Double forum : retour sur investissement lent",
+    "context": "Tous matchups, deuxième forum",
+    "steps": [],
+    "fr": "Selon un calcul cité par le vidéaste, un second forum n'est rentable qu'environ 7 minutes après sa pose et ne donne un vrai avantage qu'encore plus tard. Ne le pose que si tu peux tenir jusque-là.",
+    "en": "According to a calculation the creator quotes, a second Town Center only pays back about 7 minutes after placement and gives a real edge even later. Only build it if you can hold until then.",
+    "tags": ["double forum", "economie", "timing"], "level": "mid"
+  },
+  {
+    "video": "b5pilhhCuUQ", "channel": "Palissade", "kind": "tip",
+    "title": "La partie se joue à l'âge féodal",
+    "context": "Tous matchups, plan de partie",
+    "steps": [],
+    "fr": "Compter sur l'âge impérial pour gagner fait perdre la plupart des parties : elles se décident à l'âge féodal. Les civilisations fortes ont des monuments féodaux utiles tout de suite.",
+    "en": "Counting on the Imperial Age to win loses most games: they are decided in Feudal. Strong civs have Feudal landmarks that are useful right away.",
+    "tags": ["plan", "feudal", "strategie"], "level": "low"
+  },
+  {
+    "video": "b5pilhhCuUQ", "channel": "Palissade", "kind": "tip",
+    "title": "Dépenser ses ressources en permanence",
+    "context": "Tous matchups, macro",
+    "steps": [],
+    "fr": "Des ressources mises de côté ne travaillent pas : c'est une perte sur la durée. Dépense tout en continu ; si ça ne suffit pas, c'est le plan de jeu qu'il faut changer.",
+    "en": "Banked resources do no work, which is a loss over time. Spend everything continuously; if that is not enough, change the game plan.",
+    "tags": ["macro", "ressources"], "level": "low"
+  },
+  {
+    "video": "b5pilhhCuUQ", "channel": "Palissade", "kind": "counter",
+    "title": "Archers longs contre Zhuge Nu : rester hors de portée",
+    "context": "Anglais contre Chinois, âge féodal",
+    "steps": [
+      "Garder les archers longs toujours hors de portée des Zhuge Nu : même vitesse, mais portée bien plus grande.",
+      "Reculer un peu à chaque approche puis tirer.",
+      "Surveiller la cavalerie chinoise, seule vraie réponse à ce jeu."
+    ],
+    "fr": "Les archers longs vont aussi vite que les Zhuge Nu avec beaucoup plus de portée. Bien gérés, ils les battent tant que le Chinois n'a pas de cavalerie.",
+    "en": "Longbowmen move as fast as Zhuge Nu with much more range. Well kited, they win as long as the Chinese player has no cavalry.",
+    "tags": ["anglais", "chinois", "archer long", "zhuge nu", "micro"], "level": "mid"
+  },
+  {
+    "video": "b5pilhhCuUQ", "channel": "Palissade", "kind": "reflex",
+    "title": "En défense, combattre sous ses défenses",
+    "context": "Tous matchups, défense de base",
+    "steps": [],
+    "fr": "Quand tu te fais attaquer, recule et prends le combat sous ton forum ou tes tours plutôt qu'en dehors de la base. Jouer une civilisation qui construit beaucoup de tours aide à prendre ce réflexe.",
+    "en": "When you are attacked, fall back and fight under your Town Center or towers rather than outside the base. Playing a civ that builds lots of towers helps build that habit.",
+    "tags": ["defense", "forum", "tours"], "level": "low"
+  },
+  {
+    "video": "b5pilhhCuUQ", "channel": "Palissade", "kind": "tip",
+    "title": "Armée d'infanterie et de siège : bouger d'un bloc",
+    "context": "Composition infanterie à distance et engins de siège",
+    "steps": [],
+    "fr": "Une armée de Zhuge Nu et de nids d'abeilles est trop fragile une fois coupée en deux. Déplace tout le monde ensemble et protège les engins de siège avec des lanciers.",
+    "en": "A Zhuge Nu and Nest of Bees army is too fragile once split. Move everyone together and protect the siege with spearmen.",
+    "tags": ["composition", "siege", "positionnement"], "level": "mid"
+  },
+  {
+    "video": "b5pilhhCuUQ", "channel": "Palissade", "kind": "reflex",
+    "title": "Avant d'assiéger une défense, vérifier ce qu'elle couvre",
+    "context": "Assaut de forteresse, âge des châteaux",
+    "steps": [],
+    "fr": "Avant de dépenser dans des trébuchets contre une défense adverse, regarde ce qu'elle protège vraiment. Si elle ne couvre rien d'utile, ignore-la et frappe l'armée et la base adverses.",
+    "en": "Before spending on trebuchets against an enemy defense, check what it actually protects. If it covers nothing useful, ignore it and hit the enemy army and base.",
+    "tags": ["siege", "decision", "trebuchet"], "level": "mid"
+  },
+  {
+    "video": "Y2FIR57lQoA", "channel": "Palissade", "kind": "tip",
+    "title": "Villageois montés Jin contre un lancier isolé",
+    "context": "Dynastie Jin, âge sombre",
+    "steps": [],
+    "fr": "Les villageois montés Jin font 6 de dégâts et ne comptent pas comme cavalerie : ils ne prennent pas le bonus des lanciers. Quelques-uns peuvent chasser ou tuer un lancier venu harceler l'or.",
+    "en": "Jin mounted villagers deal 6 damage and don't count as cavalry, so spearmen get no bonus against them. A few can chase off or kill a spearman harassing gold.",
+    "tags": ["jin", "villageois", "harcelement"], "level": "low"
+  },
+  {
+    "video": "Y2FIR57lQoA", "channel": "Palissade", "kind": "tip",
+    "title": "Ottomans : forge entourée de bâtiments militaires",
+    "context": "Ottomans, âge féodal",
+    "steps": [],
+    "fr": "Chez les Ottomans, les bâtiments militaires placés autour de la forge produisent plus vite. Regroupe-les autour d'elle.",
+    "en": "For Ottomans, military buildings placed around the blacksmith produce faster. Cluster them around it.",
+    "tags": ["ottomans", "forge", "production"], "level": "low"
+  },
+  {
+    "video": "Y2FIR57lQoA", "channel": "Palissade", "kind": "counter",
+    "title": "Jin contre Ottomans : lanciers et nids d'abeilles",
+    "context": "Dynastie Jin contre Ottomans, partie de haut niveau commentée",
+    "steps": [
+      "Contre les lanciers qui harcèlent l'or, produire des archers montés.",
+      "Poser le Pavillon du dragon près d'une zone riche en nourriture.",
+      "Tenir le premier choc avec des hommes d'armes, en évitant de lancer la cavalerie sur les lanciers.",
+      "Placer tours et emplacements de défenseurs pour verrouiller la base.",
+      "Passer sur une masse de lanciers améliorés qui reculent en harcelant, appuyés par des nids d'abeilles contre les janissaires et le siège."
+    ],
+    "fr": "L'Ottoman produit sans arrêt, mais n'avait aucune réponse aux lanciers Jin protégés par les nids d'abeilles. Cette composition a battu un des meilleurs joueurs français.",
+    "en": "Ottomans produce nonstop, but had no answer to Jin spearmen protected by Nest of Bees. This composition beat one of the top French players.",
+    "tags": ["jin", "ottomans", "lanciers", "nid d'abeilles"], "level": "high"
+  },
+  {
+    "video": "Y2FIR57lQoA", "channel": "Palissade", "kind": "reflex",
+    "title": "Cavalerie face aux lanciers : ne pas engager",
+    "context": "Tous matchups, cavalerie",
+    "steps": [],
+    "fr": "Si ta cavalerie fait face à des lanciers, évite le combat sauf si tu es sûr de gagner : ils ont un gros bonus contre les cavaliers.",
+    "en": "If your cavalry faces spearmen, avoid the fight unless you are sure to win: they have a big bonus against cavalry.",
+    "tags": ["cavalerie", "lanciers", "counter"], "level": "low"
+  },
+  {
+    "video": "Y2FIR57lQoA", "channel": "Palissade", "kind": "reflex",
+    "title": "Hommes d'armes en face : arbalétriers",
+    "context": "Tous matchups, âge des châteaux",
+    "steps": [],
+    "fr": "Quand l'adversaire sort beaucoup d'hommes d'armes, les unités légères ne leur font presque rien. Réponds avec des arbalétriers, qui ont un gros bonus contre les unités lourdes.",
+    "en": "When the opponent fields many men-at-arms, light units barely hurt them. Answer with crossbowmen, who have a big bonus against heavy units.",
+    "tags": ["hommes d'armes", "arbaletriers", "counter"], "level": "low"
+  },
+  {
+    "video": "0LsnVjnOutU", "channel": "Swaggy", "kind": "plan",
+    "title": "Le combo SERG et Ayyoubides en équipe",
+    "context": "Parties en équipe, Saint-Empire romain germanique avec Ayyoubides",
+    "steps": [
+      "Le joueur SERG fait un fast castle classique.",
+      "Le joueur ayyoubide monte avec l'aile des derviches pour soigner les villageois et gêner la cavalerie.",
+      "L'Ayyoubide envoie toutes ses ressources au SERG, qui atteint l'âge des châteaux vers 4 à 6 minutes.",
+      "Le SERG pose le Palais du burgrave et produit des hommes d'armes en masse."
+    ],
+    "fr": "Le SERG reçoit les ressources de son allié pour monter très vite aux châteaux et noyer l'adversaire sous les hommes d'armes. L'allié ayyoubide reste presque sans armée.",
+    "en": "The HRE player receives the ally's resources to reach Castle very fast and flood the enemy with men-at-arms. The Ayyubid ally stays almost without an army.",
+    "tags": ["serg", "ayyoubides", "equipe", "hommes d'armes", "burgrave"], "level": "mid"
+  },
+  {
+    "video": "0LsnVjnOutU", "channel": "Swaggy", "kind": "counter",
+    "title": "Contrer la ruée hommes d'armes SERG et Ayyoubides",
+    "context": "Parties en équipe, contre SERG et Ayyoubides",
+    "steps": [
+      "Un joueur joue agressif dès l'âge féodal (chevaliers, archers sur chameau, keshiks ou cavaliers selon la civilisation) vers 5 minutes.",
+      "Il force des tours et du temps mort chez les deux adversaires, puis frappe surtout l'Ayyoubide qui n'a rien pour se défendre.",
+      "Avec des unités rapides, encercler et tuer les hommes d'armes un par un pour les forcer à rester dans leur base.",
+      "L'autre joueur fait un fast castle et produit des arbalétriers en masse depuis plusieurs champs de tir.",
+      "Quatre à cinq arbalétriers suffisent déjà à bloquer une dizaine d'hommes d'armes ; ensuite se regrouper sur un adversaire."
+    ],
+    "fr": "Un joueur harcèle pour gagner du temps, l'autre monte aux châteaux et sort des arbalétriers, meilleur contre des hommes d'armes. C'est un tout-ou-rien : s'il échoue, l'Ayyoubide n'a plus d'économie et la partie est gagnée.",
+    "en": "One player harasses to buy time, the other goes Castle and masses crossbows, the best answer to men-at-arms. It is an all-in: if it fails, the Ayyubid has no economy and the game is won.",
+    "tags": ["equipe", "serg", "ayyoubides", "arbaletriers", "counter"], "level": "mid"
+  },
+  {
+    "video": "0LsnVjnOutU", "channel": "Swaggy", "kind": "reflex",
+    "title": "Agression trop lente : changer de cible",
+    "context": "Parties en équipe, agression féodale",
+    "steps": [],
+    "fr": "Si tes chevaliers arrivent alors que l'adversaire visé est déjà à l'âge des châteaux ou bien muré, va frapper son allié : baies, tours, villageois à découvert. Il y a toujours des dégâts ou du temps mort à prendre.",
+    "en": "If your knights arrive when the target is already in Castle or well walled, hit their ally instead: berries, towers, exposed villagers. There is always damage or idle time to take.",
+    "tags": ["equipe", "agression", "raid", "decision"], "level": "mid"
+  },
+  {
+    "video": "0LsnVjnOutU", "channel": "Swaggy", "kind": "tip",
+    "title": "Murer son or quand l'adversaire n'a pas d'archers",
+    "context": "Parties en équipe, contre une agression de chevaliers",
+    "steps": [],
+    "fr": "Si tu sais que l'adversaire viendra avec des chevaliers et pas d'archers, entoure ta mine d'or de murs à l'avance. C'est moins cher qu'une tour et tes mineurs restent intouchables.",
+    "en": "If you know the opponent will come with knights and no archers, wall your gold mine in advance. It is cheaper than a tower and keeps your miners untouchable.",
+    "tags": ["murs", "or", "defense", "chevaliers"], "level": "low"
+  },
+  {
+    "video": "0LsnVjnOutU", "channel": "Swaggy", "kind": "tip",
+    "title": "Archers sur chameau : efficaces mais chers",
+    "context": "Abbassides, contre hommes d'armes",
+    "steps": [],
+    "fr": "Les archers sur chameau tiennent bien contre les hommes d'armes et servent à raider, mais coûtent près de 300 ressources pièce : l'économie peut s'essouffler.",
+    "en": "Camel archers handle men-at-arms well and are good for raiding, but cost nearly 300 resources each, so the economy can run out.",
+    "tags": ["abbassides", "archer sur chameau", "cout"], "level": "mid"
+  },
+  {
+    "video": "TtDmif9HJe0", "channel": "Valdy", "kind": "build",
+    "title": "Vikings : deux forums avec ouverture deux lanciers",
+    "context": "Vikings, âges sombre et féodal, second forum avant 5 minutes (4:20 sans les lanciers)",
+    "steps": [
+      "Envoyer les six premiers villageois au bois et construire une maison longue sur les baies.",
+      "Envoyer deux villageois de plus au bois et produire deux lanciers.",
+      "Envoyer deux autres au bois, puis construire un camp de mineur ; quatre villageois sur l'or, qui passeront ensuite à la pierre.",
+      "Passer à l'âge féodal avec deux villageois sur le monument, le reste au bois ; ne pas récolter de nourriture en trop.",
+      "Envoyer les deux lanciers harceler l'or ou les cerfs adverses, avec l'éclaireur si on connaît mal la carte.",
+      "Construire tôt un camp de bûcheron et garder trois ou quatre villageois au bois pour les maisons longues.",
+      "Vers 4:30, prendre neuf villageois du bois et construire le second forum sur un troupeau de cerfs dès que la pierre est réunie.",
+      "Construire tout de suite une maison longue pour éviter un temps mort au forum principal."
+    ],
+    "fr": "Ouverture Viking qui met de la pression avec deux lanciers tout en posant un second forum avant 5 minutes. Les villageois vikings ne coûtent pas de nourriture, ce qui libère beaucoup de ressources.",
+    "en": "Viking opener that pressures with two spearmen while dropping a second Town Center before 5 minutes. Viking villagers cost no food, which frees lots of resources.",
+    "tags": ["vikings", "double forum", "lanciers", "build"], "level": "mid"
+  },
+  {
+    "video": "TtDmif9HJe0", "channel": "Valdy", "kind": "plan",
+    "title": "Vikings : du second forum à l'âge des châteaux",
+    "context": "Vikings, après le second forum, jusqu'à l'âge des châteaux",
+    "steps": [
+      "Si l'adversaire fait des unités, répondre avec hommes d'armes, boucliers vikings (shield maidens) et lanciers ; s'il monte aux châteaux, faire quelques unités pour le harceler puis monter aussi.",
+      "Construire des maisons longues en continu : elles sont longues à bâtir et donnent la population.",
+      "Rechercher tôt les améliorations d'armure et la technologie lente de pâturage.",
+      "Mettre 10 à 12 villageois à l'or pour l'âge des châteaux et poser le monument près du second forum.",
+      "À l'âge des châteaux, beaucoup de bois : deux écuries et trois ou quatre champs de tir pour les arbalétriers et chevaliers danois bon marché.",
+      "Prendre les reliques avec moines et chevaliers, passer aux fermes avec deux villageois par ferme.",
+      "Murer, puis sécuriser une grosse veine d'or avec un donjon et l'armée avant l'âge impérial."
+    ],
+    "fr": "Après le second forum, on se défend avec des unités vikings puis on bascule aux châteaux sur des unités danoises, en multipliant les maisons longues et en verrouillant l'or avec un donjon.",
+    "en": "After the second Town Center, defend with Viking units, then switch in Castle to Danish units, keep adding longhouses and lock down gold with a keep.",
+    "tags": ["vikings", "chateaux", "maison longue", "plan"], "level": "mid"
+  },
+  {
+    "video": "TtDmif9HJe0", "channel": "Valdy", "kind": "tip",
+    "title": "Shield maiden : unité défensive limitée",
+    "context": "Vikings, âge féodal",
+    "steps": [],
+    "fr": "La shield maiden coûte 90 nourriture et 40 d'or, a 100 PV, fait 8 de dégâts et 10 près des bâtiments. On ne peut en avoir qu'une par maison longue : garde-les en défense ou appuie-les sur une tour avancée.",
+    "en": "The shield maiden costs 90 food and 40 gold, has 100 HP and deals 8 damage, 10 near buildings. You can have only one per longhouse, so keep them on defense or back them with a forward tower.",
+    "tags": ["vikings", "shield maiden", "maison longue"], "level": "mid"
+  },
+  {
+    "video": "TtDmif9HJe0", "channel": "Valdy", "kind": "tip",
+    "title": "Vikings : forums ajoutés en cours de partie",
+    "context": "Vikings, milieu de partie",
+    "steps": [],
+    "fr": "Les forums vikings coûtent peu en retard économique, car les villageois ne demandent pas de nourriture. On peut en ajouter au fil de la partie sans trop se pénaliser.",
+    "en": "Viking Town Centers barely set you back economically because villagers need no food. You can add more as the game goes without much penalty.",
+    "tags": ["vikings", "forum", "economie"], "level": "low"
+  },
+  {
+    "video": "TtDmif9HJe0", "channel": "Valdy", "kind": "plan",
+    "title": "Vikings : fin de partie à l'âge impérial",
+    "context": "Vikings, âge impérial",
+    "steps": [
+      "Monter à l'âge impérial avec 12 à 20 villageois sur le monument, et le poser là où il y a beaucoup de maisons longues : environ 20 autour donnent jusqu'à 400 d'or par minute.",
+      "Rechercher toutes les améliorations économiques manquantes.",
+      "Avec plusieurs reliques, construire la grange aux dîmes ; acheter les améliorations de grosse veine d'or.",
+      "Garder la composition actuelle si l'armée est intacte ; si elle tombe, passer en berserkers avec leurs sagas et viser l'économie adverse.",
+      "Prendre la technologie de population supplémentaire et poser des donjons sur chaque source d'or.",
+      "Couvrir la carte de murs pour ralentir l'adversaire."
+    ],
+    "fr": "À l'âge impérial, les Vikings tirent beaucoup d'or passif du monument entouré de maisons longues et des reliques. On sécurise l'or avec des donjons, et on passe en berserkers si l'armée est perdue.",
+    "en": "In Imperial, Vikings get lots of passive gold from the landmark surrounded by longhouses and from relics. Secure gold with keeps and switch to berserkers if the army is lost.",
+    "tags": ["vikings", "imperial", "or passif", "berserker"], "level": "high"
+  }
+]

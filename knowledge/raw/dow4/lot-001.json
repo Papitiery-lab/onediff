@@ -1,0 +1,660 @@
+[
+ {
+  "video": "_xTKtQSIEfw",
+  "channel": "VortiX",
+  "kind": "reflex",
+  "title": "Escouade en danger : retraite (F)",
+  "context": "Dawn of War 4, toutes factions",
+  "steps": [],
+  "fr": "Quand une escouade va mourir, appuie sur F au lieu de reculer à la main : elle fuit plus vite vers un bâtiment de production et encaisse moins de tirs. Une fois l'icône jaune, un clic droit annule la retraite.",
+  "en": "When a squad is about to die, press F instead of walking back: it flees faster to a production building and takes less ranged damage. Once the icon turns yellow, right-click cancels it.",
+  "tags": [
+   "retraite",
+   "micro",
+   "survie"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "_xTKtQSIEfw",
+  "channel": "VortiX",
+  "kind": "tip",
+  "title": "Renfort automatique",
+  "context": "Dawn of War 4, toutes factions",
+  "steps": [],
+  "fr": "Clic droit sur le renfort pour l'automatiser : regarnir une escouade coûte bien moins qu'en former une nouvelle.",
+  "en": "Right-click reinforce to automate it: refilling a squad is far cheaper than fielding a new one.",
+  "tags": [
+   "renfort",
+   "economie"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "_xTKtQSIEfw",
+  "channel": "VortiX",
+  "kind": "tip",
+  "title": "Recherches gratuites en continu",
+  "context": "Dawn of War 4, toutes factions",
+  "steps": [],
+  "fr": "Les recherches ne coûtent que du temps : lance-les dès qu'elles sont disponibles, et répartis-les entre deux bâtiments identiques pour aller plus vite.",
+  "en": "Researches only cost time: start them as soon as available and split them across two identical buildings.",
+  "tags": [
+   "recherches",
+   "ameliorations"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "_xTKtQSIEfw",
+  "channel": "VortiX",
+  "kind": "tip",
+  "title": "Améliorer chaque escouade",
+  "context": "Dawn of War 4, toutes factions",
+  "steps": [],
+  "fr": "Investis sans cesse dans les améliorations d'escouade, surtout les membres supplémentaires, toujours rentables ; les bonus anti-véhicule seulement si l'adversaire en a.",
+  "en": "Keep buying squad upgrades, especially extra members which always pay off; anti-vehicle ones only if the enemy has vehicles.",
+  "tags": [
+   "escouades",
+   "ameliorations"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "_xTKtQSIEfw",
+  "channel": "VortiX",
+  "kind": "reflex",
+  "title": "Tireurs ennemis : les bloquer en mêlée",
+  "context": "Dawn of War 4, combat",
+  "steps": [],
+  "fr": "Quand tu vois une escouade ennemie à distance, envoie au moins une unité de mêlée dessus : engagée, elle ne tire plus et fait beaucoup moins de dégâts.",
+  "en": "When you see an enemy ranged squad, send at least one melee unit onto it: once engaged it cannot shoot and deals far less damage.",
+  "tags": [
+   "melee",
+   "blocage",
+   "micro"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "_xTKtQSIEfw",
+  "channel": "VortiX",
+  "kind": "plan",
+  "title": "Investir dans l'économie au bon moment",
+  "context": "Dawn of War 4, économie et contrôle",
+  "steps": [
+   "Améliorer quand on a plus de contrôle de carte et un avantage militaire",
+   "Monter vite un point de réquisition au niveau 3",
+   "Renforcer de préférence des points à distance moyenne de la base ennemie",
+   "Éviter d'investir dans des nœuds d'énergie lointains : ils se font prendre"
+  ],
+  "fr": "Quand tu domines la carte et le rapport militaire, améliore tes points. Le palier 3 d'un point de réquisition vaut quatre points.",
+  "en": "When you lead map control and military, upgrade your points. A level 3 requisition point counts as four.",
+  "tags": [
+   "economie",
+   "requisition",
+   "energie"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "_xTKtQSIEfw",
+  "channel": "VortiX",
+  "kind": "plan",
+  "title": "Se diviser et attaquer partout",
+  "context": "Dawn of War 4, surtout contre Orks et Nécrons",
+  "steps": [
+   "Répartir les escouades sur plusieurs points",
+   "Utiliser les unités rapides pour prendre la carte",
+   "Contre Orks et Nécrons, exploiter leur lenteur en attaquant ailleurs"
+  ],
+  "fr": "Le jeu récompense la pression multiple plutôt qu'une seule masse, encore plus contre des factions lentes.",
+  "en": "The game rewards multi-point pressure over one blob, even more against slow factions.",
+  "tags": [
+   "multitache",
+   "carte",
+   "mobilite"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "_xTKtQSIEfw",
+  "channel": "VortiX",
+  "kind": "reflex",
+  "title": "Se battre sous ses défenses",
+  "context": "Dawn of War 4, défenses statiques",
+  "steps": [],
+  "fr": "Les tourelles et points de réquisition améliorés sont très forts : évite de combattre sous ceux de l'ennemi et attire les combats sous les tiens.",
+  "en": "Turrets and upgraded requisition points are strong: avoid fighting under enemy ones and pull fights under yours.",
+  "tags": [
+   "defense",
+   "positionnement"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "_xTKtQSIEfw",
+  "channel": "VortiX",
+  "kind": "tip",
+  "title": "Commandant : utile mais pas urgent",
+  "context": "Dawn of War 4, commandants",
+  "steps": [],
+  "fr": "Le commandant coûte environ deux escouades : ne te précipite pas, mais une fois sorti fais-le combattre et protège-le pour sa vétérance.",
+  "en": "A commander costs about two squads: do not rush it, but once out keep it fighting and alive for veterancy.",
+  "tags": [
+   "commandant",
+   "veterance",
+   "tempo"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "x4gCuXbTp3U",
+  "channel": "VortiX",
+  "kind": "build",
+  "title": "Space Marines : ouverture et transition",
+  "context": "Space Marines, 1v1",
+  "steps": [
+   "Capturer les points et sortir vite la caserne",
+   "Une à deux escouades d'Infiltrators, puis une à deux d'Assault Intercessors",
+   "Équiper les Assault Intercessors de réacteurs dorsaux et lance-flammes, renfort automatique",
+   "Sortir le commandant vers trois ou quatre escouades (Captain ou Librarian, Chaplain contre les factions lentes)",
+   "Passer aux Bladeguard Veterans, très forts contre les tireurs",
+   "Eradicators contre les blindés ; Terminators plus tard avec l'annexe ; peu de véhicules"
+  ],
+  "fr": "Peu d'escouades mais très fortes : sortir vite la caserne et passer aux unités de mêlée au lieu d'empiler les Infiltrators.",
+  "en": "Few but very strong squads: get the barracks early and move into melee instead of stacking Infiltrators.",
+  "tags": [
+   "spacemarines",
+   "infiltrators",
+   "assaultintercessors",
+   "bladeguard"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "x4gCuXbTp3U",
+  "channel": "VortiX",
+  "kind": "plan",
+  "title": "Orks : submerger et nourrir le Waaagh!",
+  "context": "Orks, 1v1",
+  "steps": [
+   "Ouvrir Shoota Boyz et Gretchin, puis Slugga Boyz pour la mêlée",
+   "Hutte Beast Snagga rapide et un cavalier sur Squig pour harceler",
+   "Bannières Waaagh! sur les points clés, qui tirent aussi",
+   "Monter le Waaagh! au moins au niveau 4 et lancer le Rokk dès qu'il est prêt",
+   "Ajouter un Nob à toutes les escouades",
+   "Boyz Fort puis Meganobz ; au maximum de Waaagh!, les escouades de base sont gratuites"
+  ],
+  "fr": "Beaucoup d'escouades tôt, pression permanente pour monter le Waaagh! et utiliser le Rokk dès que possible.",
+  "en": "Many squads early and constant fighting to raise the Waaagh! and spam the rokk drop.",
+  "tags": [
+   "orks",
+   "waaagh",
+   "rokk"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "x4gCuXbTp3U",
+  "channel": "VortiX",
+  "kind": "build",
+  "title": "Nécrons : Warriors sur petite carte",
+  "context": "Nécrons, petite carte",
+  "steps": [
+   "Quelques Canoptek Scarabs pour capturer et gêner",
+   "Étendre le réseau avec Convergence of Dominion",
+   "Citadelle niveau 2 puis Necron Warriors avec les 5 membres supplémentaires",
+   "Commandant Skorpekh Lord vers quatre ou cinq escouades",
+   "Ajouter des Canoptek Wraiths pour la mobilité"
+  ],
+  "fr": "Sur petite carte, des Necron Warriors améliorés suffisent presque à eux seuls.",
+  "en": "On small maps, upgraded Necron Warriors almost carry alone.",
+  "tags": [
+   "necrons",
+   "warriors",
+   "scarabs"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "x4gCuXbTp3U",
+  "channel": "VortiX",
+  "kind": "plan",
+  "title": "Nécrons : adapter le cœur à la carte",
+  "context": "Nécrons, grande carte",
+  "steps": [
+   "Remplacer les Warriors par des Immortals",
+   "Continuer d'étendre la matrice énergétique",
+   "Déployer les tourelles en avant puis les ramener avec leur téléportation",
+   "Garder la translocation pour fuir un combat perdu, pas pour renforcer un point",
+   "Destroyers si l'ennemi sort des véhicules"
+  ],
+  "fr": "Sur grande carte les Warriors sont trop lents : on prend des Immortals et on complète la mobilité avec Wraiths et Scarabs.",
+  "en": "On large maps Warriors are too slow: use Immortals and add Wraiths and Scarabs for mobility.",
+  "tags": [
+   "necrons",
+   "immortals",
+   "wraiths"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "x4gCuXbTp3U",
+  "channel": "VortiX",
+  "kind": "build",
+  "title": "Adeptus Mechanicus : réseau et économie",
+  "context": "Adeptus Mechanicus, 1v1",
+  "steps": [
+   "Ajouter une troisième escouade de Skitarii Vanguard, renfort automatique",
+   "Étendre le réseau (lignes bleues) et investir tôt dans deux nœuds d'énergie",
+   "Monter le réseau niveau 3 et prendre les 5 membres supplémentaires",
+   "Sortir des Skitarii Rangers pour cibler les tireurs",
+   "Débloquer les Kataphron Destroyers, bon marché et polyvalents",
+   "Réseau niveau 4 pour les améliorations clés ; un ou deux Electro-priests pour les dégâts de zone"
+  ],
+  "fr": "Économie forte et réseau connecté, avec un cœur de Rangers et de Kataphron Destroyers.",
+  "en": "Strong economy and connected grid, with a Rangers and Kataphron Destroyers core.",
+  "tags": [
+   "admech",
+   "skitarii",
+   "kataphron"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "x4gCuXbTp3U",
+  "channel": "VortiX",
+  "kind": "counter",
+  "title": "Adeptus Mechanicus : répondre à l'armée ennemie",
+  "context": "Adeptus Mechanicus, milieu et fin de partie",
+  "steps": [
+   "Beaucoup d'infanterie en face : réseau niveau 5 et Ironstriders",
+   "Véhicules en face : réseau niveau 5 et l'armurerie de cohorte",
+   "Fin de partie : générateurs de bouclier (Void Shield) et Castellan"
+  ],
+  "fr": "Choisir les unités de haut palier selon la composition adverse, puis s'appuyer sur les générateurs de bouclier en fin de partie.",
+  "en": "Pick late units from the enemy composition, then lean on void shield generators late.",
+  "tags": [
+   "admech",
+   "ironstriders",
+   "anti-vehicule"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "jB9Kfr-SmCs",
+  "channel": "Swaggy",
+  "kind": "tip",
+  "title": "S'entraîner en escarmouche et garder une faction",
+  "context": "débutant",
+  "steps": [],
+  "fr": "Teste ton ordre de construction contre l'IA avant de jouer en ligne, commence par les Space Marines si tu débutes et reste sur une seule faction.",
+  "en": "Practise your build against the AI first, start with Space Marines as a beginner and stick to one faction.",
+  "tags": [
+   "debutant",
+   "entrainement"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "jB9Kfr-SmCs",
+  "channel": "Swaggy",
+  "kind": "tip",
+  "title": "Améliorer les points de réquisition",
+  "context": "économie",
+  "steps": [],
+  "fr": "Un point amélioré rapporte plus et doit être détruit avant d'être repris ; à partir du niveau 2, un point de réquisition tire. Les points d'énergie, eux, restent à garder.",
+  "en": "An upgraded point earns more and must be destroyed before capture; from level 2 a requisition point shoots. Power nodes still need guarding.",
+  "tags": [
+   "requisition",
+   "energie"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "jB9Kfr-SmCs",
+  "channel": "Swaggy",
+  "kind": "reflex",
+  "title": "Camper le point pour bloquer la capture",
+  "context": "capture",
+  "steps": [],
+  "fr": "Quand l'ennemi essaie de prendre un de tes points, place des unités dans la zone pour empêcher la capture.",
+  "en": "When the enemy tries to capture your point, stand units inside it to block the capture.",
+  "tags": [
+   "capture"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "jB9Kfr-SmCs",
+  "channel": "Swaggy",
+  "kind": "plan",
+  "title": "Avancer sur deux côtés puis finir",
+  "context": "partie standard",
+  "steps": [
+   "Envoyer des groupes sur deux côtés",
+   "Améliorer les points protégés par une défense",
+   "Poser un bunker pour n'avoir plus qu'un front à surveiller",
+   "Avec l'avantage, regrouper et frapper le quartier général (en Space Marines, les bunkers font très mal aux bâtiments)"
+  ],
+  "fr": "Pousser à deux endroits, sécuriser avec des défenses et regrouper pour l'assaut final quand l'économie et l'armée sont devant.",
+  "en": "Push two sides, lock ground with defences and regroup for a final push once ahead.",
+  "tags": [
+   "plan",
+   "bunker"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "LqkesHWQ3SU",
+  "channel": "Swaggy",
+  "kind": "build",
+  "title": "Bunker rush Space Marines",
+  "context": "Space Marines, surtout contre Orks (moins efficace contre Space Marines)",
+  "steps": [
+   "Aller d'abord sur le nœud d'énergie le plus proche et former une escouade d'Infiltrators",
+   "Prendre un point de réquisition",
+   "Deux nœuds d'énergie (premier amélioré une fois) ou un seul amélioré deux fois",
+   "Ne plus former d'unités ; préserver les deux escouades et tenir les points",
+   "Vers 450 réquisition et 80 énergie, poser un bunker sur un nœud proche de l'ennemi et l'améliorer au lance-flammes",
+   "Enchaîner les bunkers jusqu'à portée du quartier général"
+  ],
+  "fr": "Tout miser sur l'énergie puis planter des bunkers à lance-flammes jusqu'au quartier général adverse. Très fort si l'adversaire ne s'y attend pas.",
+  "en": "All-in on power, then creep flamer bunkers into the enemy headquarters. Very strong if unexpected.",
+  "tags": [
+   "bunkerrush",
+   "allin",
+   "spacemarines"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "LqkesHWQ3SU",
+  "channel": "Swaggy",
+  "kind": "reflex",
+  "title": "Bunker rush : éviter les tourelles fragiles",
+  "context": "Space Marines, bunker rush",
+  "steps": [],
+  "fr": "Pendant le rush, ne dépense pas tôt dans une tourelle Tarantula, qui retarde le bunker ; ignore les deux tourelles de départ d'une base Space Marines adverse.",
+  "en": "During the rush, do not spend early on a Tarantula turret that delays the bunker; ignore the two starting turrets around an enemy Space Marine base.",
+  "tags": [
+   "bunker",
+   "tarantula"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "LqkesHWQ3SU",
+  "channel": "Swaggy",
+  "kind": "tip",
+  "title": "Quel nœud améliorer avant un rush",
+  "context": "Space Marines, bunker rush",
+  "steps": [],
+  "fr": "Améliore le nœud d'énergie le plus protégé, près de ta base ou couvert par ton bunker, pas celui que l'adversaire reprendra facilement.",
+  "en": "Upgrade the safest power node, near your base or covered by your bunker, not one the enemy easily retakes.",
+  "tags": [
+   "energie"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "LqkesHWQ3SU",
+  "channel": "Swaggy",
+  "kind": "counter",
+  "title": "Nécrons contre le bunker rush",
+  "context": "Nécrons contre Space Marines en bunker rush",
+  "steps": [
+   "Produire des Scarabs tôt",
+   "Les coller sur les escouades adverses pour les retenir",
+   "Reprendre leurs nœuds d'énergie pour les priver de bunkers"
+  ],
+  "fr": "Les Scarabs collent aux escouades qui apportent le rush et les empêchent d'avancer, et les tourelles nécrons abattent vite les tourelles Tarantula.",
+  "en": "Scarabs stick to the rushing squads and stop their advance, and Necron turrets quickly destroy Tarantulas.",
+  "tags": [
+   "necrons",
+   "scarabs",
+   "antirush"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "6jN6yCxjt8c",
+  "channel": "RTS_Papercut",
+  "kind": "build",
+  "title": "Ouverture Orks contre Space Marines",
+  "context": "Orks contre Space Marines",
+  "steps": [
+   "Mettre aussitôt un Gretchin en file ; une unité sur la réquisition, une sur l'énergie",
+   "Poser une bannière Waaagh! sur chaque point pris",
+   "Améliorer le point de réquisition",
+   "Poser la hutte Boyz d'un côté et la hutte Beast Snagga de l'autre, en avant",
+   "Produire Beast Snagga Boyz et Stormboyz, peu de Shoota et Slugga Boyz",
+   "Chef qui offre un Beast Snagga Boy gratuit en stratagème (le second de la liste)"
+  ],
+  "fr": "Gretchin d'abord, énergie et réquisition en même temps, deux bâtiments de production avancés sur deux couloirs, puis Beast Snagga Boyz et Stormboyz.",
+  "en": "Gretchin first, power and requisition together, two forward production buildings on two lanes, then Beast Snagga Boyz and Stormboyz.",
+  "tags": [
+   "orks",
+   "ouverture",
+   "gretchin",
+   "beastsnagga"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "6jN6yCxjt8c",
+  "channel": "RTS_Papercut",
+  "kind": "plan",
+  "title": "Deux fronts contre les Space Marines",
+  "context": "Orks contre Space Marines",
+  "steps": [
+   "Diviser la carte en deux couloirs et les alimenter en continu",
+   "Frapper le côté non défendu",
+   "Quand leur armée se regroupe d'un côté, reculer et pousser de l'autre",
+   "Contre des bâtiments défensifs, ajouter des Flash Gitz",
+   "Char et dernier stratagème pour conclure une fois en avance"
+  ],
+  "fr": "Les Space Marines ne peuvent pas tenir partout : on attaque là où ils ne sont pas et on recule devant leur masse.",
+  "en": "Space Marines cannot be everywhere: hit where they are not and back off from their blob.",
+  "tags": [
+   "orks",
+   "deuxfronts",
+   "pression"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "6jN6yCxjt8c",
+  "channel": "RTS_Papercut",
+  "kind": "reflex",
+  "title": "Décider vite sans regarder le combat",
+  "context": "toutes factions, exemple Orks",
+  "steps": [],
+  "fr": "Quand un combat démarre, choisis tout de suite entre rester et retraiter, active le renfort et retourne produire et capturer.",
+  "en": "When a fight starts, decide at once to fight or retreat, set reinforce and go back to building and capturing.",
+  "tags": [
+   "macro",
+   "retraite"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "6jN6yCxjt8c",
+  "channel": "RTS_Papercut",
+  "kind": "reflex",
+  "title": "Stratagème Beast Snagga pour basculer un combat",
+  "context": "Orks, Beast Boss",
+  "steps": [],
+  "fr": "Quand un combat est équilibré ou que des tireurs sont exposés, fais surgir le Beast Snagga Boy gratuit, idéalement sur les tireurs à l'arrière.",
+  "en": "In an even fight or with exposed shooters, drop the free Beast Snagga Boy, ideally onto the back line.",
+  "tags": [
+   "stratageme",
+   "beastsnagga"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "6jN6yCxjt8c",
+  "channel": "RTS_Papercut",
+  "kind": "tip",
+  "title": "Bond des Stormboyz sur l'arrière",
+  "context": "Orks, Stormboyz",
+  "steps": [],
+  "fr": "Fais bondir des Stormboyz aux effectifs renforcés sur une unité arrière fragile, puis retire-les pour garder leur vétérance.",
+  "en": "Jump reinforced-size Stormboyz onto a weak back-line unit, then pull out to keep their veterancy.",
+  "tags": [
+   "stormboyz",
+   "veterance"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "6jN6yCxjt8c",
+  "channel": "RTS_Papercut",
+  "kind": "tip",
+  "title": "La recherche de perforation des Orks",
+  "context": "Orks, Beast Snagga",
+  "steps": [],
+  "fr": "La recherche qui donne environ +4 en pénétration d'armure aux Squighog Boyz et Beast Snagga Boyz leur permet d'affronter les blindés ; ajoute les Thump gunz.",
+  "en": "The research giving about +4 armour penetration to Squighog and Beast Snagga Boyz lets them fight armour; add thump gunz.",
+  "tags": [
+   "recherches",
+   "anti-armure"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "6jN6yCxjt8c",
+  "channel": "RTS_Papercut",
+  "kind": "reflex",
+  "title": "Deffkoptas seulement contre des véhicules",
+  "context": "Orks",
+  "steps": [],
+  "fr": "Tant que l'ennemi n'a ni véhicules ni défenses, ne dépense pas dans les Deffkoptas : reste sur l'infanterie, et n'oublie pas qu'ils ne capturent pas.",
+  "en": "With no enemy vehicles or defences, skip Deffkoptas and stay on infantry; they cannot capture points.",
+  "tags": [
+   "deffkoptas",
+   "vehicules"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "6jN6yCxjt8c",
+  "channel": "RTS_Papercut",
+  "kind": "tip",
+  "title": "Atelier Mekboy comme défense",
+  "context": "Orks, défense et recherches",
+  "steps": [],
+  "fr": "Pour tenir un point, l'atelier Mekboy vaut mieux que les grosses défenses : moins cher, canon solide et recherches importantes, dégâts de mêlée en premier.",
+  "en": "To hold a spot, the Mekboy Workshop beats pricier defences: cheaper, strong cannon and key researches, melee damage first.",
+  "tags": [
+   "mekboy",
+   "defense"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "yH87EKCjF2s",
+  "channel": "RTS_Papercut",
+  "kind": "build",
+  "title": "Orks : Beast Snagga puis Squighog",
+  "context": "Orks, début à milieu de partie",
+  "steps": [
+   "Ouvrir la hutte Beast Snagga près du premier point de réquisition",
+   "Beast Boss pour son intervention Beast Snagga",
+   "Shoota Boyz ou Gretchin depuis la base",
+   "Rechercher l'armure de l'infanterie, puis Orky Outriders pour les Squighog",
+   "Passer aux Squighog Boyz (250 réquisition, 20 énergie) pour décapturer les points éloignés",
+   "Avec assez de Waaagh!, Monsta Huntas contre les blindés"
+  ],
+  "fr": "Beast Snagga Boyz pour prendre la carte avec quelques Shoota Boyz, puis Squighog Boyz comme première unité puissante.",
+  "en": "Beast Snagga Boyz plus a few Shoota Boyz take the map, then Squighog Boyz are the first power unit.",
+  "tags": [
+   "orks",
+   "beastsnagga",
+   "squighog"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "yH87EKCjF2s",
+  "channel": "RTS_Papercut",
+  "kind": "counter",
+  "title": "Orks contre blindés et véhicules",
+  "context": "Orks contre véhicules ou infanterie lourde",
+  "steps": [
+   "Véhicule précoce : Bomb Squigs",
+   "Groupe de quatre ou cinq Squighog avec Monsta Huntas",
+   "Deffkoptas, mobiles, contre les véhicules",
+   "Flash Gitz contre l'infanterie lourde"
+  ],
+  "fr": "Plusieurs réponses selon le moment : Bomb Squigs tôt, puis Squighog en nombre, Deffkoptas et Flash Gitz.",
+  "en": "Several answers: Bomb Squigs early, then massed Squighog, Deffkoptas and Flash Gitz.",
+  "tags": [
+   "anti-vehicule",
+   "bombsquig",
+   "flashgitz"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "yH87EKCjF2s",
+  "channel": "RTS_Papercut",
+  "kind": "counter",
+  "title": "Orks contre des défenses statiques",
+  "context": "Orks contre tourelles et bunkers",
+  "steps": [
+   "Repérer une zone tenue surtout par des bâtiments",
+   "Poser un Boyz Fort à proximité (environ 150 réquisition)",
+   "Regrouper des Meganobz, chers et lents mais très forts contre les structures",
+   "Ou des Flash Gitz, qui frappent aussi les blindés"
+  ],
+  "fr": "Les défenses arrêtent bien l'infanterie de base : utiliser des Flash Gitz ou des Meganobz et un Boyz Fort posé tout près.",
+  "en": "Static defences stop basic infantry: use Flash Gitz or Meganobz from a Boyz Fort placed close by.",
+  "tags": [
+   "defenses",
+   "meganobz",
+   "flashgitz"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "yH87EKCjF2s",
+  "channel": "RTS_Papercut",
+  "kind": "plan",
+  "title": "Orks : pression partout puis technologie",
+  "context": "Orks, plan de partie",
+  "steps": [
+   "S'étendre sur plusieurs fronts et construire près des points",
+   "Tenir les zones prises avec bâtiments et bannières Waaagh!",
+   "Améliorer les points de réquisition",
+   "Préférer les unités aux défenses, qui coûtent cher",
+   "Ensuite Meganobz, Deff Dread (dégâts) ou Gunwagon (absorption), avec deux ou trois Mekboys pour réparer"
+  ],
+  "fr": "Ne jamais se battre à nombre égal : chercher le point faible, le tenir avec la production, prendre plus de points puis passer aux unités chères.",
+  "en": "Never take even fights: find the weak spot, lock it with production, out-expand, then tech to expensive units.",
+  "tags": [
+   "orks",
+   "macro",
+   "fronts"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "56x20yVZCcE",
+  "channel": "KillerPigeon",
+  "kind": "reflex",
+  "title": "Tourelle larguée et assaut sur la base",
+  "context": "contre un rush Space Marines (tourelle et Assault Marines)",
+  "steps": [],
+  "fr": "Quand une tourelle et une escouade d'assaut tombent près de ton quartier général, traite-le comme une menace de défaite : détruis la tourelle tout de suite et répare.",
+  "en": "When a turret and an assault squad drop by your headquarters, treat it as a game-losing threat: kill the turret at once and repair.",
+  "tags": [
+   "rush",
+   "tourelle",
+   "defense"
+  ],
+  "level": "mid"
+ }
+]

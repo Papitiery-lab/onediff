@@ -1,0 +1,403 @@
+[
+  {
+    "video": "hJ7DyvWPLZE", "channel": "Aussie_Drongo", "kind": "plan",
+    "title": "Écossais : deuxième TC rapide sans vaches des Highlands",
+    "context": "Écossais, Pierre du Destin (Lowlands), début de partie, partie pro classée",
+    "steps": [
+      "Ne pas produire de vaches des Highlands au début, garder les ressources pour monter à l'âge féodal au plus vite.",
+      "Prendre la Pierre du Destin comme monument de l'âge féodal.",
+      "Poser le deuxième TC dans la zone de la Pierre du Destin pour toucher le remboursement en or (environ 210 d'or pour un TC).",
+      "Réinvestir cet or dans l'économie ou le passage d'âge.",
+      "Sortir des Kirkmen pour les viviers et regrouper les villageois autour.",
+      "Ajouter les vaches des Highlands seulement une fois le deuxième TC lancé, puis envisager un troisième TC."
+    ],
+    "fr": "Un TC ne produit qu'un nombre limité de villageois par minute : chaque minute de retard sur le deuxième TC coûte des villageois définitifs, alors que les vaches ne sont pas permanentes. On monte donc vite pour le deuxième TC avant d'investir dans les vaches.",
+    "en": "A TC can only produce a limited number of villagers per minute, so every minute of delay on the second TC costs permanent villagers, while cattle are not permanent. Age up fast for the second TC before investing in cattle.",
+    "tags": ["ecossais", "deuxieme-tc", "pierre-du-destin", "vaches-highlands", "economie"], "level": "high"
+  },
+  {
+    "video": "hJ7DyvWPLZE", "channel": "Aussie_Drongo", "kind": "tip",
+    "title": "Écossais : tout construire sous la Pierre du Destin",
+    "context": "Écossais, Pierre du Destin et hall de rassemblement",
+    "steps": [],
+    "fr": "Le hall de rassemblement a besoin de bâtiments autour de lui, et la Pierre du Destin rembourse de l'or sur les bâtiments construits dans sa zone. Placer le hall et les bâtiments de production ensemble sous la Pierre du Destin permet d'avoir les deux bonus à la fois.",
+    "en": "The Mustering Hall needs buildings around it, and the Stone of Destiny refunds gold for buildings placed in its area. Put the hall and production buildings together under the Stone of Destiny to get both bonuses.",
+    "tags": ["ecossais", "pierre-du-destin", "hall-de-rassemblement", "placement"], "level": "mid"
+  },
+  {
+    "video": "hJ7DyvWPLZE", "channel": "Aussie_Drongo", "kind": "plan",
+    "title": "Maison de Lancastre : contrôle du centre et boom en Earl's Guard",
+    "context": "Maison de Lancastre contre Écossais, partie pro classée, carte terrestre",
+    "steps": [
+      "Poser le château de Lancastre au centre de la carte, près des grosses mines d'or.",
+      "Construire des manoirs tôt et poser le deuxième TC, puis un troisième pour booster l'économie.",
+      "Monter à l'âge des châteaux avec la Tour blanche près de la base.",
+      "Ramasser les reliques avec les prêtres.",
+      "Produire en masse des Earl's Guard avec plusieurs casernes.",
+      "Sécuriser les lieux sacrés avec des murs de pierre et des donjons pour forcer l'adversaire à attaquer."
+    ],
+    "fr": "Le joueur de Lancastre prend le centre dès son premier monument, construit une très grosse économie sur trois TC et des manoirs, puis inonde la carte d'Earl's Guard. Les lieux sacrés fortifiés obligent l'adversaire à attaquer en position faible.",
+    "en": "The Lancaster player takes the middle with his first landmark, builds a huge economy on three TCs and manors, then floods the map with Earl's Guard. Fortified sacred sites force the opponent to attack from a weak position.",
+    "tags": ["lancastre", "boom", "earls-guard", "lieux-sacres", "controle-de-carte"], "level": "high"
+  },
+  {
+    "video": "hJ7DyvWPLZE", "channel": "Aussie_Drongo", "kind": "tip",
+    "title": "Rapprocher les casernes du front",
+    "context": "Général, milieu et fin de partie",
+    "steps": [],
+    "fr": "Quand les bâtiments de production sont loin du combat, les renforts passent plus de temps à marcher qu'à se battre. En fin de partie, construire de nouvelles casernes plus près de la ligne de front.",
+    "en": "When production buildings are far from the fight, reinforcements spend more time walking than fighting. In the late game, build new barracks closer to the front line.",
+    "tags": ["production", "renforts", "placement"], "level": "mid"
+  },
+  {
+    "video": "hJ7DyvWPLZE", "channel": "Aussie_Drongo", "kind": "tip",
+    "title": "Scouter toutes les mines, même quand on domine la carte",
+    "context": "Général, contrôle de carte",
+    "steps": [],
+    "fr": "Un groupe de villageois adverse a exploité une mine d'or éloignée pendant plusieurs minutes sans être vu. Même en contrôlant la carte, il faut vérifier régulièrement toutes les ressources pour ne pas laisser l'adversaire récolter en cachette.",
+    "en": "A group of enemy villagers mined a remote gold deposit for minutes without being seen. Even when controlling the map, check every resource regularly so the opponent cannot gather in secret.",
+    "tags": ["scouting", "controle-de-carte", "or"], "level": "mid"
+  },
+  {
+    "video": "hJ7DyvWPLZE", "channel": "Aussie_Drongo", "kind": "reflex",
+    "title": "Compte à rebours des lieux sacrés : engager tout de suite",
+    "context": "Général, victoire par lieux sacrés",
+    "steps": [],
+    "fr": "Quand l'adversaire tient les lieux sacrés et que le compte à rebours tourne, il faut engager toute l'armée pour reprendre un site sans attendre la dernière minute. Attendre trop longtemps laisse l'adversaire fortifier et la partie se perd au chrono.",
+    "en": "When the opponent holds the sacred sites and the timer is running, commit the whole army to retake one without waiting for the last minute. Waiting too long lets them fortify and the game is lost on the timer.",
+    "tags": ["lieux-sacres", "victoire", "engagement"], "level": "mid"
+  },
+  {
+    "video": "hJ7DyvWPLZE", "channel": "Aussie_Drongo", "kind": "plan",
+    "title": "Écossais : un TC, âge des châteaux rapide et Border Reivers",
+    "context": "Écossais, style préféré du commentateur, plan général",
+    "steps": [
+      "Jouer sur un seul TC et monter vite à l'âge des châteaux.",
+      "Sortir des Border Reivers pour contrôler la carte.",
+      "Récupérer toutes les reliques.",
+      "Ajouter un autre TC ensuite.",
+      "Selon la situation, monter vite à l'âge impérial."
+    ],
+    "fr": "Une alternative au deuxième TC précoce : passer vite à l'âge des châteaux, utiliser les Border Reivers pour tenir la carte et prendre les reliques, puis seulement développer l'économie.",
+    "en": "An alternative to the early second TC: go fast Castle Age, use Border Reivers to hold the map and grab relics, then expand the economy.",
+    "tags": ["ecossais", "fast-castle", "border-reiver", "reliques"], "level": "mid"
+  },
+  {
+    "video": "87JQT1VzHuQ", "channel": "BeastyqtSC2", "kind": "tip",
+    "title": "Joueur compétitif : réduire son pool de civilisations",
+    "context": "Général, progression en classé",
+    "steps": [],
+    "fr": "Avec autant de civilisations, il est conseillé de se concentrer sur un groupe réduit (une quinzaine) et d'en choisir environ quatre pour les cartes hybrides ou aquatiques. Il est plus utile de bien connaître ses propres matchups que de tout jouer.",
+    "en": "With so many civilizations, focus on a smaller pool (around fifteen) and pick about four for hybrid or water maps. Knowing your own matchups well is worth more than playing everything.",
+    "tags": ["progression", "matchups", "pool-de-civs"], "level": "mid"
+  },
+  {
+    "video": "87JQT1VzHuQ", "channel": "BeastyqtSC2", "kind": "tip",
+    "title": "Revoir le replay après une stratégie inconnue",
+    "context": "Général, apprentissage",
+    "steps": [],
+    "fr": "Après une défaite contre une stratégie surprenante, revoir le replay permet de comprendre comment la contrer la prochaine fois. C'est le moyen le plus rapide d'apprendre un matchup qu'on rencontre rarement.",
+    "en": "After losing to a surprising strategy, watching the replay shows how to counter it next time. It is the fastest way to learn a rarely seen matchup.",
+    "tags": ["replay", "apprentissage", "matchups"], "level": "low"
+  },
+  {
+    "video": "87JQT1VzHuQ", "channel": "BeastyqtSC2", "kind": "tip",
+    "title": "Saint-Empire romain : bon choix contre la Horde d'or",
+    "context": "Saint-Empire romain contre Horde d'or",
+    "steps": [],
+    "fr": "Même si la Horde d'or est une civilisation très forte, le Saint-Empire romain s'en sort très bien contre elle : il est difficile pour la Horde d'or de l'arrêter. Une civilisation moyenne peut être excellente dans un matchup précis.",
+    "en": "Even though the Golden Horde is a very strong civilization, the Holy Roman Empire does very well against it: the Golden Horde struggles to stop it. An average civilization can be excellent in a specific matchup.",
+    "tags": ["saint-empire", "horde-d-or", "matchup"], "level": "mid"
+  },
+  {
+    "video": "t-GaWmA-eZU", "channel": "Cabane", "kind": "tip",
+    "title": "Écossais : laisser les baies aux vaches des Highlands",
+    "context": "Écossais, économie de nourriture",
+    "steps": [],
+    "fr": "Ce sont les vaches des Highlands, produites à la maison tour, qui mangent les buissons de baies et produisent de la nourriture (30 par minute chacune). Il ne faut pas mettre de villageois sur les baies : les envoyer plutôt sur les fermes. La capacité de vaches augmente avec chaque monument des Highlands.",
+    "en": "Highland Cattle, trained at the Tower House, graze berry bushes and produce food (30 per minute each). Do not put villagers on berries: send them to farms instead. Cattle capacity grows with each Highland landmark.",
+    "tags": ["ecossais", "vaches-highlands", "baies", "economie"], "level": "low"
+  },
+  {
+    "video": "t-GaWmA-eZU", "channel": "Cabane", "kind": "tip",
+    "title": "Écossais : le Ghillie, éclaireur invisible",
+    "context": "Écossais, éclaireur",
+    "steps": [],
+    "fr": "L'éclaireur écossais, le Ghillie, devient invisible en terrain découvert et voit dans les forêts denses, mais sa vitesse est divisée par deux en mode furtif. On peut le poser à un endroit clé en furtif pour garder une information permanente sur l'adversaire.",
+    "en": "The Scots scout, the Ghillie, becomes invisible in open terrain and sees into dense forests, but moves at half speed while stealthed. Park it stealthed at a key spot to keep permanent information on the opponent.",
+    "tags": ["ecossais", "ghillie", "scouting", "furtivite"], "level": "low"
+  },
+  {
+    "video": "t-GaWmA-eZU", "channel": "Cabane", "kind": "tip",
+    "title": "Écossais : se battre près des maisons tours et dans les forêts denses",
+    "context": "Écossais, infanterie, technologies du hall de rassemblement",
+    "steps": [],
+    "fr": "L'infanterie écossaise n'a pas de malus de vision dans les forêts denses et y gagne vitesse et dégâts grâce à l'embuscade des Highlands. Avec la technologie qui donne une armure aux fantassins près des monuments, donjons, maisons tours et tours de pierre, il vaut mieux défendre près de ces bâtiments ou depuis les forêts.",
+    "en": "Scots infantry has no vision penalty in dense forests and gains speed and damage there from Highland ambush. With the tech giving infantry armor near landmarks, keeps, Tower Houses and stone towers, defend near those buildings or from the forests.",
+    "tags": ["ecossais", "foret-dense", "maison-tour", "infanterie", "defense"], "level": "mid"
+  },
+  {
+    "video": "t-GaWmA-eZU", "channel": "Cabane", "kind": "tip",
+    "title": "Écossais : bien choisir Highlands ou Lowlands",
+    "context": "Écossais, monuments et hall de rassemblement",
+    "steps": [],
+    "fr": "À chaque passage d'âge, on choisit un monument des Highlands ou des Lowlands, et chaque monument d'une région réduit de moitié le prix des technologies de cette région au hall de rassemblement. Il faut donc choisir le monument en fonction de la technologie qu'on veut acheter. Placer le hall là où il touche le plus de bâtiments.",
+    "en": "Each age up you pick a Highland or Lowland landmark, and each landmark of a region halves the cost of that region's techs at the Mustering Hall. Choose the landmark based on the tech you want. Place the hall where it touches the most buildings.",
+    "tags": ["ecossais", "hall-de-rassemblement", "monuments", "technologies"], "level": "mid"
+  },
+  {
+    "video": "t-GaWmA-eZU", "channel": "Cabane", "kind": "tip",
+    "title": "Écossais : cacher les vaches dans les maisons tours",
+    "context": "Écossais, défense contre les raids",
+    "steps": [],
+    "fr": "La maison tour donne 8 de population, produit les vaches et peut les mettre à l'abri. Une amélioration ajoute des places de garnison pour les vaches. En cas de raid, rentrer les vaches dans les maisons tours.",
+    "en": "The Tower House gives 8 population, trains cattle and can shelter them. An upgrade adds garrison slots for cattle. When raided, garrison the cattle in Tower Houses.",
+    "tags": ["ecossais", "maison-tour", "vaches-highlands", "raid"], "level": "low"
+  },
+  {
+    "video": "t-GaWmA-eZU", "channel": "Cabane", "kind": "tip",
+    "title": "Contre les Écossais, éviter la cavalerie",
+    "context": "Contre Écossais",
+    "steps": [],
+    "fr": "Les Galloglass absorbent les charges de cavalerie par défaut, les hommes d'armes le font aussi après les haches de Lochaber, qui leur donnent un bonus contre la cavalerie, et les piquiers ont une portée de pique plus longue que les lanciers. Une armée de cavalerie se fait mal contre eux.",
+    "en": "Galloglass brace against cavalry charges by default, men-at-arms do too after Lochaber Axes, which also give them bonus damage against cavalry, and pikemen have longer reach than spearmen. A cavalry army does poorly against them.",
+    "tags": ["ecossais", "cavalerie", "galloglass", "piquier", "haches-de-lochaber"], "level": "mid"
+  },
+  {
+    "video": "t-GaWmA-eZU", "channel": "Cabane", "kind": "tip",
+    "title": "Écossais : réparer les ruines de donjon",
+    "context": "Écossais, donjons",
+    "steps": [],
+    "fr": "Un donjon écossais détruit devient une ruine qui réduit l'efficacité des ennemis autour. Pendant ce temps, on peut le réparer pour le sauver : la réparation coûte de la pierre jusqu'à 600, puis devient gratuite.",
+    "en": "A destroyed Scots keep turns into a ruin that weakens nearby enemies. Meanwhile it can be repaired to save it: repair costs stone up to 600, then becomes free.",
+    "tags": ["ecossais", "donjon", "reparation"], "level": "mid"
+  },
+  {
+    "video": "t-GaWmA-eZU", "channel": "Cabane", "kind": "tip",
+    "title": "Écossais : les Caterans pour raider",
+    "context": "Écossais, unités de raid",
+    "steps": [],
+    "fr": "Le Cateran est une infanterie légère très rapide avec des dégâts bonus contre les travailleurs et les bâtiments, et il accélère l'infanterie proche. Il sert à raider l'économie et à accompagner l'armée pour la rendre plus mobile.",
+    "en": "The Cateran is very fast light infantry with bonus damage against workers and buildings, and it speeds up nearby infantry. Use it to raid the economy and to make the army more mobile.",
+    "tags": ["ecossais", "cateran", "raid"], "level": "low"
+  },
+  {
+    "video": "tEUxJE-bJI0", "channel": "Corvinus1", "kind": "counter",
+    "title": "Contrer les Caterans avec des archers",
+    "context": "Byzantins contre Écossais, âge féodal, partie de tournoi",
+    "steps": [
+      "Repérer les Caterans dans l'armée écossaise.",
+      "Produire des archers : les Caterans meurent très vite contre eux.",
+      "Rester derrière ses défenses et laisser l'Écossais s'engager sous le TC.",
+      "Punir chaque unité perdue une à une plutôt que d'aller se battre chez lui."
+    ],
+    "fr": "Les Caterans sont rapides et dangereux pour les villageois, mais très faibles contre les archers. Avec des archers et une défense solide, on les détruit quand ils plongent dans la base.",
+    "en": "Caterans are fast and dangerous to villagers but very weak against archers. With archers and a solid defense, you destroy them when they dive into the base.",
+    "tags": ["ecossais", "cateran", "archer", "byzantins"], "level": "high"
+  },
+  {
+    "video": "tEUxJE-bJI0", "channel": "Corvinus1", "kind": "reflex",
+    "title": "Après un bon raid, ne pas plonger sous le TC",
+    "context": "Écossais contre Byzantins, âge féodal",
+    "steps": [],
+    "fr": "Après avoir tué beaucoup de villageois, l'Écossais a envoyé son armée sous le TC adverse et l'a perdue. Quand on a pris l'avantage par un raid, mieux vaut rester chez soi, passer à l'âge des châteaux, prendre les haches de Lochaber et revenir avec une armée mixte.",
+    "en": "After killing many villagers, the Scots player sent his army under the enemy TC and lost it. When a raid gives you the lead, stay home, go Castle Age, get Lochaber Axes and come back with a mixed army.",
+    "tags": ["ecossais", "raid", "tc", "transition"], "level": "high"
+  },
+  {
+    "video": "tEUxJE-bJI0", "channel": "Corvinus1", "kind": "tip",
+    "title": "Écossais : moulin et technologie fermes et pâturages",
+    "context": "Écossais, économie de vaches, âge féodal",
+    "steps": [],
+    "fr": "Un monument des Highlands augmente la capacité de vaches. Construire un moulin permet de prendre la technologie qui accélère de 20 % les fermes et les vaches sur les baies. Avec la technologie de ferme classique en plus, les fermes deviennent très rentables.",
+    "en": "A Highland landmark raises cattle capacity. Building a mill unlocks the tech that makes farms and cattle on berries 20% faster. Combined with the regular farm tech, farms become very efficient.",
+    "tags": ["ecossais", "vaches-highlands", "moulin", "fermes"], "level": "mid"
+  },
+  {
+    "video": "tEUxJE-bJI0", "channel": "Corvinus1", "kind": "tip",
+    "title": "Écossais : soigner l'infanterie dans les forêts denses",
+    "context": "Écossais, technologie des Highlands au hall de rassemblement",
+    "steps": [],
+    "fr": "Une technologie des Highlands donne 15 % de vitesse à l'infanterie et la soigne de 1 PV par seconde dans les forêts denses hors combat. On peut donc soigner son armée en la plaçant dans une forêt au lieu d'utiliser une relique ou des prêtres.",
+    "en": "A Highland tech gives infantry 15% speed and heals it 1 HP per second in dense forests out of combat. You can heal your army by parking it in a forest instead of using a relic or priests.",
+    "tags": ["ecossais", "soin", "foret-dense", "infanterie"], "level": "mid"
+  },
+  {
+    "video": "tEUxJE-bJI0", "channel": "Corvinus1", "kind": "tip",
+    "title": "Écossais : le rassemblement demande des bâtiments de production",
+    "context": "Écossais, hall de rassemblement",
+    "steps": [],
+    "fr": "Les unités rassemblées au hall sont chères et il faut beaucoup de bâtiments de production autour de lui pour que ce soit efficace. Sans assez de bâtiments, le rassemblement coûte cher pour peu d'effet.",
+    "en": "Units mustered at the hall are expensive, and you need many production buildings around it to make it efficient. Without enough buildings, mustering costs a lot for little effect.",
+    "tags": ["ecossais", "hall-de-rassemblement", "production"], "level": "mid"
+  },
+  {
+    "video": "cLkM_LH61Dg", "channel": "Jeando Tutos", "kind": "counter",
+    "title": "Battre les Vikings : aller en fin de partie",
+    "context": "Contre Vikings, carte terrestre, niveau Conquérant 3, sortie du DLC",
+    "steps": [
+      "Ne pas compter sur le harcèlement : leurs villageois sont gratuits et ils reposent des TC.",
+      "Éviter le hit and run : leur infanterie (berserkers notamment) rattrape même la cavalerie grâce à sa charge.",
+      "Garder son armée plutôt que la perdre en raids.",
+      "Viser la toute fin de partie avec une civilisation forte en late game, par exemple les Écossais."
+    ],
+    "fr": "Les Vikings ont une économie presque intuable et une infanterie aussi rapide que la cavalerie. Les raids coûtent plus cher à l'attaquant qu'au Viking ; il faut les emmener en très fin de partie avec une civilisation forte à ce moment-là.",
+    "en": "Vikings have a nearly unkillable economy and infantry as fast as cavalry. Raids cost the attacker more than the Viking; drag them into the very late game with a strong late-game civilization.",
+    "tags": ["vikings", "fin-de-partie", "raid", "berserker"], "level": "high"
+  },
+  {
+    "video": "cLkM_LH61Dg", "channel": "Jeando Tutos", "kind": "counter",
+    "title": "Contre l'Ordre du Dragon : pression dès le début",
+    "context": "Contre Ordre du Dragon, carte terrestre, niveau Conquérant 3",
+    "steps": [
+      "Mettre une pression constante dès le début pour l'empêcher de s'installer.",
+      "Ne pas juger son armée au nombre d'unités : chacune vaut environ deux unités normales.",
+      "En fin de partie, profiter de la population : son armée occupe peu de place, l'encercler avec une armée bien plus nombreuse."
+    ],
+    "fr": "Les joueurs de plus bas niveau laissent l'Ordre du Dragon s'installer et sous-estiment ses unités. Il faut le presser tôt et, en fin de partie, l'écraser par le nombre.",
+    "en": "Lower-level players let the Order of the Dragon set up and underestimate its units. Pressure it early and overwhelm it with numbers in the late game.",
+    "tags": ["ordre-du-dragon", "pression", "population"], "level": "mid"
+  },
+  {
+    "video": "cLkM_LH61Dg", "channel": "Jeando Tutos", "kind": "counter",
+    "title": "Contre les Japonais : agression à l'âge féodal",
+    "context": "Contre Japonais, carte terrestre, niveau Conquérant 3",
+    "steps": [
+      "S'attendre à un passage rapide à l'âge des châteaux, leur plan le plus courant.",
+      "Attaquer fort à l'âge féodal pendant qu'il monte.",
+      "Les civilisations agressives comme Jeanne d'Arc ou les Français en profitent particulièrement."
+    ],
+    "fr": "Les Japonais sur carte terrestre sont prévisibles : ils montent vite à l'âge des châteaux car leur âge féodal est faible. Une agression forte à l'âge féodal les punit.",
+    "en": "Japanese on land maps are predictable: they go fast Castle Age because their Feudal Age is weak. Strong Feudal aggression punishes them.",
+    "tags": ["japonais", "fast-castle", "agression", "age-feodal"], "level": "mid"
+  },
+  {
+    "video": "cLkM_LH61Dg", "channel": "Jeando Tutos", "kind": "plan",
+    "title": "Maison de Lancastre : deux TC et âge des châteaux sûr",
+    "context": "Maison de Lancastre, carte terrestre, niveau Conquérant 3",
+    "steps": [
+      "Poser deux TC pour un boom économique.",
+      "Construire des manoirs, rentabilisés très vite.",
+      "Profiter des moutons : meilleure récolte et moutons offerts à la construction d'un TC.",
+      "Monter rapidement à l'âge des châteaux avec la Tour blanche pour rester en sécurité.",
+      "Frapper fort à l'âge des châteaux, car la toute fin de partie manque de puissance."
+    ],
+    "fr": "La Maison de Lancastre rentabilise très vite TC et manoirs, ce qui permet un double TC puis un âge des châteaux rapide et sûr. Son point fort est l'âge des châteaux, pas l'extrême fin de partie. Sur hybride, un rush de lanciers marche bien aussi.",
+    "en": "House of Lancaster pays back TCs and manors very quickly, allowing a double TC then a fast and safe Castle Age. Its strength is the Castle Age, not the very late game. On hybrid maps a spearman rush also works well.",
+    "tags": ["lancastre", "deux-tc", "manoir", "tour-blanche"], "level": "mid"
+  },
+  {
+    "video": "cLkM_LH61Dg", "channel": "Jeando Tutos", "kind": "plan",
+    "title": "Français : pression permanente en cavalerie lourde",
+    "context": "Français, carte terrestre, niveau Conquérant 3",
+    "steps": [
+      "Mettre la pression sur la carte avec la cavalerie lourde dès l'âge féodal.",
+      "Si l'adversaire contre-attaque, couper ses renforts avec la cavalerie.",
+      "À l'âge des châteaux, moment le plus faible, poser un donjon dans sa base.",
+      "À l'âge impérial, s'appuyer sur le hall des guildes et une armée moins chère grâce à l'influence du château."
+    ],
+    "fr": "Les Français ont peu de moments faibles : pression en cavalerie lourde, économie rapide à lancer, et une forte fin de partie. Le seul passage délicat est l'âge des châteaux, qu'on sécurise avec une défense dans la base.",
+    "en": "The French have few weak moments: heavy cavalry pressure, a fast-starting economy, and a strong late game. The only delicate phase is the Castle Age, secured with a defensive building in the base.",
+    "tags": ["francais", "cavalerie-lourde", "pression"], "level": "mid"
+  },
+  {
+    "video": "cLkM_LH61Dg", "channel": "Jeando Tutos", "kind": "tip",
+    "title": "Quand on est agressé, rendre la pression",
+    "context": "Général, notamment contre Français",
+    "steps": [],
+    "fr": "Face à un adversaire agressif, faire un peu de cavalerie pour lui rendre la pression l'oblige à défendre sa base, par exemple avec des avant-postes. Subir sans répondre favorise les civilisations de pression comme les Français.",
+    "en": "Against an aggressive opponent, making some cavalry to pressure back forces them to defend their base, for example with outposts. Absorbing without answering favors pressure civilizations like the French.",
+    "tags": ["pression", "contre-attaque", "cavalerie"], "level": "mid"
+  },
+  {
+    "video": "cLkM_LH61Dg", "channel": "Jeando Tutos", "kind": "tip",
+    "title": "Anglais : choisir selon la carte",
+    "context": "Anglais, carte terrestre",
+    "steps": [],
+    "fr": "Les Anglais sont faibles sur les grandes cartes ouvertes et très forts sur les cartes fermées avec des goulots d'étranglement, où leur infanterie brille. La carte compte plus que le matchup pour cette civilisation.",
+    "en": "The English are weak on large open maps and very strong on closed maps with chokepoints, where their infantry shines. The map matters more than the matchup for this civilization.",
+    "tags": ["anglais", "carte", "goulot"], "level": "low"
+  },
+  {
+    "video": "cLkM_LH61Dg", "channel": "Jeando Tutos", "kind": "tip",
+    "title": "Templiers : prévoir une deuxième mine de pierre pour le château",
+    "context": "Templiers, après la hausse du prix de la forteresse",
+    "steps": [],
+    "fr": "La forteresse des Templiers coûte désormais 650 de pierre au lieu de 600 : une seule mine de 1200 ne suffit plus comme avant. Il faut prévoir une deuxième mine de pierre pour son château.",
+    "en": "The Templar fortress now costs 650 stone instead of 600, so a single 1200-stone deposit is no longer enough as before. Plan a second stone deposit for your castle.",
+    "tags": ["templiers", "pierre", "forteresse"], "level": "mid"
+  },
+  {
+    "video": "cLkM_LH61Dg", "channel": "Jeando Tutos", "kind": "tip",
+    "title": "Dynastie Jin : ne pas poser le monument de l'âge féodal près du TC",
+    "context": "Dynastie Jin, début de partie",
+    "steps": [],
+    "fr": "Les prairies qui apparaissent autour du monument de l'âge féodal peuvent effacer les trois arbres proches du TC (150 de bois). On doit alors aller couper loin et on perd son timing : éviter de poser ce monument trop près du TC.",
+    "en": "The pastures that spawn around the Feudal landmark can delete the three trees near the TC (150 wood). You then have to chop far away and lose your timing: avoid placing that landmark too close to the TC.",
+    "tags": ["jin", "placement", "bois", "monument"], "level": "mid"
+  },
+  {
+    "video": "cLkM_LH61Dg", "channel": "Jeando Tutos", "kind": "tip",
+    "title": "Sultanat de Delhi : prendre les reliques d'un coup",
+    "context": "Sultanat de Delhi, passage à l'âge des châteaux",
+    "steps": [],
+    "fr": "Placer ses érudits près des reliques au moment où on monte à l'âge des châteaux permet de toutes les prendre d'un coup. Il faut aussi gérer les érudits dans les bâtiments de production et rapatrier les unités blessées pour les soigner.",
+    "en": "Place your scholars near the relics just as you reach Castle Age to grab them all at once. Also manage scholars in production buildings and pull wounded units back to heal them.",
+    "tags": ["delhi", "reliques", "erudits"], "level": "mid"
+  },
+  {
+    "video": "cLkM_LH61Dg", "channel": "Jeando Tutos", "kind": "plan",
+    "title": "Rus : reliques et moines guerriers",
+    "context": "Rus, carte terrestre, niveau Conquérant 3",
+    "steps": [
+      "Utiliser des chevaliers à l'âge féodal pour empêcher l'adversaire de prendre les reliques.",
+      "Construire l'abbaye de la Trinité à l'âge des châteaux.",
+      "Ramasser le plus de reliques possible, au moins trois en général.",
+      "Ajouter les moines guerriers, qui renforcent toute l'armée.",
+      "Basculer sur une fin de partie forte en économie, unités et siège."
+    ],
+    "fr": "Les Rus gagnent en contrôlant les reliques : chevaliers pour en priver l'adversaire, abbaye de la Trinité, moines guerriers pour booster l'armée, puis une fin de partie solide partout.",
+    "en": "Rus win by controlling relics: knights to deny them, Abbey of the Trinity, warrior monks to boost the army, then a solid late game across the board.",
+    "tags": ["rus", "reliques", "moines-guerriers", "chevalier"], "level": "mid"
+  },
+  {
+    "video": "cLkM_LH61Dg", "channel": "Jeando Tutos", "kind": "tip",
+    "title": "Maliens : être gourmand, mais pas trop",
+    "context": "Maliens",
+    "steps": [],
+    "fr": "Les Maliens doivent prendre de l'avance économique, mais trop de gourmandise fait mourir. Il faut scouter pour savoir exactement ce que l'adversaire a et adapter ses investissements.",
+    "en": "Malians must take an economic lead, but too much greed gets you killed. Scout to know exactly what the opponent has and adjust your investment.",
+    "tags": ["maliens", "economie", "scouting"], "level": "mid"
+  },
+  {
+    "video": "cLkM_LH61Dg", "channel": "Jeando Tutos", "kind": "tip",
+    "title": "Écossais : survivre jusqu'à la fin de partie",
+    "context": "Écossais, carte terrestre, niveau Conquérant 3",
+    "steps": [],
+    "fr": "La fin de partie des Écossais est très forte, mais il faut beaucoup de technologies pour être complet et les agressions de l'âge féodal sont dangereuses. Les Border Reivers aident à tenir jusque-là.",
+    "en": "The Scots late game is very strong, but full setup needs many techs and Feudal aggression is dangerous. Border Reivers help hold on until then.",
+    "tags": ["ecossais", "fin-de-partie", "border-reiver"], "level": "mid"
+  },
+  {
+    "video": "cLkM_LH61Dg", "channel": "Jeando Tutos", "kind": "plan",
+    "title": "Byzantins : rush vers l'âge des châteaux autour de l'hippodrome",
+    "context": "Byzantins, carte terrestre, après les nerfs du DLC",
+    "steps": [
+      "Jouer autour de l'hippodrome plutôt que du grand vignoble.",
+      "Monter vite à l'âge des châteaux.",
+      "Construire une armée de cataphractes et d'archers."
+    ],
+    "fr": "Après les nerfs, les Byzantins se jouent plutôt autour de l'hippodrome avec un passage rapide à l'âge des châteaux. La composition cataphractes et archers reste très puissante.",
+    "en": "After the nerfs, Byzantines are better played around the Hippodrome with a fast Castle Age. The cataphract and archer composition remains very strong.",
+    "tags": ["byzantins", "fast-castle", "cataphracte", "hippodrome"], "level": "mid"
+  },
+  {
+    "video": "cLkM_LH61Dg", "channel": "Jeando Tutos", "kind": "tip",
+    "title": "Ne pas laisser l'adversaire s'installer",
+    "context": "Général, joueurs intermédiaires",
+    "steps": [],
+    "fr": "Un défaut courant des joueurs intermédiaires est de laisser la partie se dérouler sans mettre de pression. Certaines civilisations deviennent alors bien trop fortes une fois installées, comme les Templiers ou l'Ordre du Dragon.",
+    "en": "A common flaw of intermediate players is letting the game unfold without pressure. Some civilizations then become far too strong once set up, such as the Templars or the Order of the Dragon.",
+    "tags": ["pression", "progression", "fin-de-partie"], "level": "low"
+  }
+]

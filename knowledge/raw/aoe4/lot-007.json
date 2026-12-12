@@ -1,0 +1,481 @@
+[
+  {
+    "video": "PQjeFCIfMd0", "channel": "Aussie_Drongo", "kind": "tip",
+    "title": "Pousser les béliers groupés et par un seul angle",
+    "context": "Rus miroir, Ocean Gateway, âge féodal, attaque archers + béliers",
+    "steps": [],
+    "fr": "Une poussée aux béliers lancée avec un seul engin se fait détruire pour rien. Attends d'en avoir trois ou quatre, entre par le bord de la base et évite de passer sous plusieurs bâtiments qui tirent en même temps (centre-ville et monument).",
+    "en": "A ram push started with a single ram just dies. Wait for three or four, come in from the edge of the base and avoid going under several shooting buildings at once (town center and landmark).",
+    "tags": ["béliers", "siège", "attaque", "féodal"], "level": "mid"
+  },
+  {
+    "video": "PQjeFCIfMd0", "channel": "Aussie_Drongo", "kind": "tip",
+    "title": "Garder l'armée près des béliers",
+    "context": "Rus, attaque archers + béliers",
+    "steps": [],
+    "fr": "Si ton armée se bat loin de tes béliers, les villageois adverses viennent les frapper sans risque. Garde archers et béliers ensemble pour punir chaque villageois qui sort.",
+    "en": "If your army fights far from your rams, enemy villagers hit them for free. Keep archers and rams together so every villager that comes out gets punished.",
+    "tags": ["béliers", "micro", "escorte"], "level": "low"
+  },
+  {
+    "video": "PQjeFCIfMd0", "channel": "Aussie_Drongo", "kind": "reflex",
+    "title": "Béliers sans escorte : sortir les villageois",
+    "context": "Défense contre une poussée aux béliers, âge féodal",
+    "steps": [],
+    "fr": "Quand des béliers arrivent sous ton centre-ville sans unités au corps à corps pour les protéger, envoie tes villageois les détruire au lieu de les laisser abattre maisons et camps.",
+    "en": "When rams reach your town center without melee units protecting them, send your villagers to kill them instead of letting them knock down houses and camps.",
+    "tags": ["défense", "béliers", "villageois"], "level": "low"
+  },
+  {
+    "video": "PQjeFCIfMd0", "channel": "Aussie_Drongo", "kind": "counter",
+    "title": "Tenir un all-in archers + béliers des Rus",
+    "context": "Rus contre Rus, all-in féodal avec triple champ de tir à l'arc et béliers, très peu d'or dans l'armée adverse",
+    "steps": [
+      "Défendre sous le centre-ville avec lanciers et cavaliers, villageois en garnison si besoin",
+      "Sortir les villageois pour détruire les béliers isolés",
+      "Rechercher l'armure à distance à la forge le plus tôt possible",
+      "Passer à l'âge des châteaux et sortir des chevaliers : avec l'armure à distance, les archers ne leur font presque rien",
+      "Ajouter des hommes d'armes, puis contre-attaquer quand l'avantage militaire bascule"
+    ],
+    "fr": "Un all-in d'archers et de béliers en féodal n'a presque pas d'or : tiens-le sous ton centre-ville, tue les béliers avec les villageois et prends l'armure à distance. Les chevaliers et hommes d'armes de l'âge des châteaux retournent ensuite la partie.",
+    "en": "A Feudal archer and ram all-in has almost no gold: hold under your town center, kill rams with villagers and get ranged armor. Castle Age knights and men-at-arms then flip the game.",
+    "tags": ["rus", "archers", "béliers", "chevaliers", "hommes d'armes"], "level": "mid"
+  },
+  {
+    "video": "PQjeFCIfMd0", "channel": "Aussie_Drongo", "kind": "tip",
+    "title": "Placer le Kremlin pour couvrir bois et or",
+    "context": "Rus, âge féodal, monument Kremlin",
+    "steps": [],
+    "fr": "Pose ton Kremlin là où il protège à la fois ta ligne de bois et une mine d'or, pas seulement l'or exposé. Il sert ensuite de point d'appui pour défendre l'économie.",
+    "en": "Place your Kremlin where it covers both your woodline and a gold mine, not just the exposed gold. It then acts as an anchor to defend the economy.",
+    "tags": ["rus", "kremlin", "placement", "monument"], "level": "mid"
+  },
+  {
+    "video": "PQjeFCIfMd0", "channel": "Aussie_Drongo", "kind": "reflex",
+    "title": "Finir le raid naval sur tous les bateaux de pêche",
+    "context": "Carte hybride, navire d'attaque",
+    "steps": [],
+    "fr": "Quand ton navire d'attaque a nettoyé un coin de pêche, va vérifier les autres zones d'eau au lieu de le laisser à l'arrêt : l'adversaire peut garder des bateaux de pêche ailleurs pendant toute la partie.",
+    "en": "When your attack ship has cleared one fishing spot, check the other water areas instead of leaving it idle: the opponent may keep fishing boats elsewhere for the whole game.",
+    "tags": ["naval", "pêche", "raid"], "level": "low"
+  },
+  {
+    "video": "PQjeFCIfMd0", "channel": "Aussie_Drongo", "kind": "reflex",
+    "title": "Villageois raidés : forteresse en bois et réparation",
+    "context": "Rus, défense contre un raid",
+    "steps": [],
+    "fr": "Quand un raid arrive, mets les villageois dans la forteresse en bois la plus proche, puis ressors-les pour la réparer dès qu'elle est en danger. Cela peut sauver la base même avec peu d'armée.",
+    "en": "When a raid hits, put villagers inside the nearest wooden fortress, then pop them out to repair it as soon as it is in danger. This can save the base even with a small army.",
+    "tags": ["rus", "forteresse en bois", "défense", "raid"], "level": "low"
+  },
+  {
+    "video": "PQjeFCIfMd0", "channel": "Aussie_Drongo", "kind": "tip",
+    "title": "Arbalétriers seulement contre des unités blindées",
+    "context": "Composition d'armée, âge des châteaux",
+    "steps": [],
+    "fr": "Sortir des arbalétriers alors que l'adversaire n'a presque pas d'unités blindées est un mauvais investissement. Garde-les pour répondre aux hommes d'armes et aux chevaliers.",
+    "en": "Making crossbowmen when the opponent has almost no armored units is a poor investment. Save them for answering men-at-arms and knights.",
+    "tags": ["arbalétriers", "composition"], "level": "low"
+  },
+  {
+    "video": "TO9nK0ACxpQ", "channel": "Palissade", "kind": "tip",
+    "title": "Punir les Byzantins dès l'âge sombre",
+    "context": "Contre Byzantins, niveau élevé",
+    "steps": [],
+    "fr": "Si on laisse les Byzantins poser tranquillement leurs citernes puis sortir limitanei et archers longs, ils deviennent très difficiles à battre. Beaucoup de joueurs les attaquent donc dès l'âge sombre pour casser leur plan.",
+    "en": "If Byzantines are left to place their cisterns and then make limitanei and longbowmen, they become very hard to beat. Many players therefore attack them in the Dark Age to break their plan.",
+    "tags": ["byzantins", "rush", "âge sombre"], "level": "mid"
+  },
+  {
+    "video": "TO9nK0ACxpQ", "channel": "Palissade", "kind": "counter",
+    "title": "Ayyoubides contre Byzantins : rush lanciers puis all-in féodal",
+    "context": "Ayyoubides contre Byzantins, partie de Beastyqt, top niveau",
+    "steps": [
+      "Caserne tôt et quatre lanciers à l'âge sombre",
+      "Harceler les villageois sur les baies et l'or et brûler le moulin, en microgérant pour ne perdre aucun lancier",
+      "Passer à l'âge féodal avec l'option de passage d'âge bon marché de la Maison de la Sagesse",
+      "Construire plusieurs champs de tir à l'arc (jusqu'à trois) et produire archers, pilleurs du désert et lanciers",
+      "Les fantassins construisent des béliers sur le terrain sans forge : abattre la Citerne de la Première Colline",
+      "Rechercher Phalange pour les lanciers et viser une armée qui contre la cavalerie lourde",
+      "Passer à l'âge des châteaux en gardant la pression sur les villageois et les sites sacrés"
+    ],
+    "fr": "Les Ayyoubides rushent rarement, mais contre les Byzantins un rush lanciers suivi d'un all-in féodal archers, pilleurs du désert et lanciers casse leur plan. Les archers byzantins classiques sont faibles et les cataphractaires sont contrés par cette armée.",
+    "en": "Ayyubids rarely rush, but against Byzantines a spearman rush followed by a Feudal all-in of archers, desert raiders and spearmen breaks their plan. Regular Byzantine archers are weak and cataphracts are countered by this army.",
+    "tags": ["ayyoubides", "byzantins", "lanciers", "pilleur du désert", "béliers"], "level": "high"
+  },
+  {
+    "video": "TO9nK0ACxpQ", "channel": "Palissade", "kind": "tip",
+    "title": "Béliers ayyoubides et abbassides sans forge",
+    "context": "Ayyoubides, Abbassides, âge féodal",
+    "steps": [],
+    "fr": "Chez les Ayyoubides et les Abbassides, l'infanterie sait construire des béliers sur le terrain sans passer par une forge. C'est ce qui rend leurs rushs féodaux si rapides à transformer en attaque de bâtiments.",
+    "en": "Ayyubid and Abbasid infantry can build rams in the field without a blacksmith. That is what makes their Feudal rushes so quick to turn into building attacks.",
+    "tags": ["ayyoubides", "abbassides", "béliers", "infanterie"], "level": "mid"
+  },
+  {
+    "video": "TO9nK0ACxpQ", "channel": "Palissade", "kind": "counter",
+    "title": "Survivre à un château de Lancastre posé chez soi",
+    "context": "Ayyoubides contre Maison de Lancastre, château de Lancastre avancé sur le bois et l'or",
+    "steps": [
+      "Déplacer les camps de bûcheron hors de portée du château",
+      "Envoyer des villageois miner une mine d'or à l'arrière de la base",
+      "Mettre les villageois en garnison ou les écarter quand les demi-lanciers chargent",
+      "Rechercher Textiles pour que les villageois survivent aux attaques",
+      "Utiliser le derviche pour soigner les villageois blessés",
+      "Passer en féodal et sortir des lanciers sur chameau : les tirs du château et les unités de Lancastre leur font peu de dégâts",
+      "Prendre reliques et sites sacrés pour l'or passif, puis finir avec la Tour du Sultan"
+    ],
+    "fr": "Un château de Lancastre posé sur tes ressources n'est pas une raison d'abandonner : déplace l'économie, garde tes villageois en vie et prends la carte. Les lanciers sur chameau résistent bien au château et battent ses unités au corps à corps.",
+    "en": "A Lancaster castle placed on your resources is no reason to give up: move your economy, keep villagers alive and take the map. Camel lancers resist the castle well and beat its units in melee.",
+    "tags": ["ayyoubides", "lancastre", "tower rush", "lancier sur chameau", "derviche"], "level": "high"
+  },
+  {
+    "video": "TO9nK0ACxpQ", "channel": "Palissade", "kind": "tip",
+    "title": "Les torches font plus mal aux bâtiments en construction",
+    "context": "Toutes civs, éclaireurs ou unités qui brûlent les bâtiments",
+    "steps": [],
+    "fr": "Un bâtiment encore en construction prend plus de dégâts des torches qu'un bâtiment fini. Brûler une tour pendant qu'elle se monte est donc bien plus efficace qu'une fois terminée.",
+    "en": "A building still under construction takes more torch damage than a finished one. Burning a tower while it is being built is much more effective than after it is done.",
+    "tags": ["torches", "tour", "éclaireur"], "level": "low"
+  },
+  {
+    "video": "TO9nK0ACxpQ", "channel": "Palissade", "kind": "reflex",
+    "title": "Brûler un engin de siège avec les villageois en garnison",
+    "context": "Défense contre béliers ou tour de siège, villageois en garnison",
+    "steps": [],
+    "fr": "Quand un engin de siège arrive au contact, fais sortir les villageois en garnison, ordonne-leur de frapper l'engin puis remets-les tout de suite en garnison. Ils lancent leurs torches et reviennent à l'abri avant d'être tués.",
+    "en": "When a siege engine reaches your building, ungarrison the villagers, order them to hit it, then garrison them again right away. They throw their torches and get back to safety before dying.",
+    "tags": ["défense", "garnison", "siège", "micro"], "level": "mid"
+  },
+  {
+    "video": "0FKwsuufuvo", "channel": "VortiX", "kind": "build",
+    "title": "Byzantins standard : cinq citernes et Grand Vignoble",
+    "context": "Byzantins, contre un adversaire qui ne peut pas mettre de pression tôt (pas de lanciers ni de cavalerie lourde rapide)",
+    "steps": [
+      "Départ : 1 aux moutons, 1 à l'or, 3 à la pierre, 1 construit une citerne puis une maison ; point de ralliement aux moutons",
+      "Tracer chaque aqueduc avant la citerne, avec un coût d'au moins 14 pour pouvoir poser la citerne au bout",
+      "Poser quatre citernes avant de passer d'âge, en couvrant or, pierre, bois et baies",
+      "Vers 400 de nourriture, préparer 4 villageois des moutons pour construire le Grand Vignoble",
+      "Après le lancement : 2 à l'or, 4 seulement à la nourriture, le reste au bois sur des arbres près du centre-ville",
+      "Après la quatrième citerne, retirer les villageois de la pierre vers le bois (8 au bois au total) ; la cinquième citerne viendra plus tard grâce à la pierre donnée par les bâtiments",
+      "Ralliement aux baies ; les constructeurs du vignoble et les villageois du centre-ville passent aux baies",
+      "Brouette dès que possible, puis Horticulture : il faut la brouette avant de passer au second buisson",
+      "Caserne en premier, puis Maison des mercenaires placée sous deux citernes, puis forge",
+      "Mercenaires : lanceurs de javelots contre les civs à cavalerie lourde, archers longs contre les autres",
+      "À 13 aux baies, ralliement aux moutons ; poser la cinquième citerne sur les baies secondaires",
+      "Produire lanciers et archers longs sans arrêt et lancer les améliorations de forge dès qu'il y a de l'or"
+    ],
+    "fr": "Le build standard byzantin monte quatre citernes avant de passer à l'âge féodal avec le Grand Vignoble, puis produit lanciers et archers longs mercenaires sans arrêt. À réserver aux parties où l'adversaire ne peut pas te presser tôt.",
+    "en": "The standard Byzantine build sets up four cisterns before aging up with the Grand Winery, then produces spearmen and mercenary longbowmen nonstop. Use it when the opponent cannot pressure you early.",
+    "tags": ["byzantins", "citernes", "grand vignoble", "build order", "mercenaires"], "level": "mid"
+  },
+  {
+    "video": "0FKwsuufuvo", "channel": "VortiX", "kind": "build",
+    "title": "Byzantins Hippodrome contre les ouvertures lanciers",
+    "context": "Byzantins contre les civs qui ouvrent aux lanciers, surtout Saint-Empire et Mongols",
+    "steps": [
+      "Départ : 5 villageois construisent un moulin à portée du centre-ville, 1 pose une citerne puis une maison puis va à l'or",
+      "Les deux premiers villageois produits vont à l'or (3 au total) pour avoir vite l'or du passage d'âge",
+      "Ralliement aux baies et récolter d'abord les buissons hors de portée du centre-ville",
+      "Viser environ 140 d'or (passage d'âge plus amélioration des lanciers) ; 8 aux baies, puis ralliement aux moutons",
+      "Contre Vikings ou Mongols, supprimer le camp de mineur quand on quitte l'or ; les mineurs vont aux moutons",
+      "Quand les lanciers adverses arrivent, se replier sur les baies protégées par le centre-ville",
+      "Passer à l'âge féodal avec l'Hippodrome construit par 4 villageois",
+      "Tous les nouveaux villageois au bois (environ 7) : maison à 50 de bois, puis camp de bûcheron",
+      "Produire des cavaliers dès l'Hippodrome ; Maison des mercenaires en deuxième bâtiment",
+      "Sortir 4 archers longs mercenaires pour défendre pendant que les cavaliers harcèlent",
+      "Caserne seulement si l'adversaire joue lanciers puis ajoute aussi de la cavalerie",
+      "Ensuite envoyer 3 villageois à la pierre et 3 à l'or, puis forge et améliorations"
+    ],
+    "fr": "Contre une ouverture lanciers, les Byzantins sécurisent vite l'or et les baies éloignées, passent d'âge avec l'Hippodrome et harcèlent avec des cavaliers pendant que des archers longs défendent. Ce n'est pas un all-in : l'Hippodrome reste utile en fin de partie grâce à Triomphe.",
+    "en": "Against a spearman opening, Byzantines secure gold and the far berries quickly, age up with the Hippodrome and raid with horsemen while longbowmen defend. It is not an all-in: the Hippodrome stays useful late thanks to Triumph.",
+    "tags": ["byzantins", "hippodrome", "cavaliers", "build order", "saint-empire", "mongols"], "level": "mid"
+  },
+  {
+    "video": "0FKwsuufuvo", "channel": "VortiX", "kind": "build",
+    "title": "Byzantins ouverture lanciers contre Français",
+    "context": "Byzantins contre Français et Jeanne d'Arc (civs à cavalerie lourde)",
+    "steps": [
+      "Départ : 5 villageois au bois, 1 construit une maison puis la caserne dès 50 de bois",
+      "Ralliement aux moutons ; 3 bûcherons qui reviennent passent aux moutons",
+      "Le constructeur de la caserne va à la nourriture puis pose la citerne plus tard",
+      "Sortir deux lanciers d'un coup dès que la caserne est finie",
+      "Envoyer les deux lanciers chasser les villageois de l'or adverse avant qu'il ne pose tour ou murs",
+      "Mettre 2 villageois à l'or et, dès que les bûcherons ont de quoi faire une maison, 1 à la pierre (puis 3 au total)",
+      "Reprendre ensuite le build standard : citernes, Grand Vignoble avec 4 villageois, même répartition"
+    ],
+    "fr": "Contre les civs à cavalerie lourde, deux lanciers byzantins très rapides peuvent chasser l'adversaire de son or, ce qui simplifie toute la partie. Personne ne s'attend à des lanciers byzantins, d'où l'effet de surprise.",
+    "en": "Against heavy cavalry civs, two very fast Byzantine spearmen can push the opponent off their gold, which simplifies the whole game. Nobody expects Byzantine spearmen, hence the surprise.",
+    "tags": ["byzantins", "lanciers", "français", "build order"], "level": "mid"
+  },
+  {
+    "video": "0FKwsuufuvo", "channel": "VortiX", "kind": "build",
+    "title": "Byzantins double centre-ville",
+    "context": "Byzantins contre Maliens, contre des civs très passives ou qui posent vite un deuxième centre-ville (ex. Lancastre)",
+    "steps": [
+      "Même départ que le standard : 1 à l'or, 3 à la pierre, 1 citerne puis maison, 1 à la nourriture",
+      "Ne poser que trois citernes : la pierre sert au deuxième centre-ville",
+      "Lancer le Grand Vignoble avec seulement 3 villageois ; 4 restent aux moutons, tout le reste au bois",
+      "Camp de bûcheron ; monter environ 300 de pierre sans faire entrer et sortir les mineurs",
+      "Repérer la deuxième mine d'or pour y poser le deuxième centre-ville si elle est bien protégée",
+      "À l'âge féodal (400 bois, 300 pierre), 8 bûcherons construisent le deuxième centre-ville ; garder environ 7 au bois",
+      "Récolter jusqu'à environ 170 de pierre pour finir les cinq citernes ; 6 à l'or, 18 à la nourriture",
+      "Horticulture et Brouette, caserne ou écurie, file d'archers longs, unités mercenaires en continu",
+      "Passer à l'âge des châteaux vite avec la Tour de la Corne d'Or (1200 nourriture, 600 or)",
+      "Construire une écurie pendant le passage d'âge : cataphractaires, limitanei et archers longs"
+    ],
+    "fr": "Le double centre-ville byzantin ne marche que contre des adversaires lents ou eux-mêmes en double centre-ville. On sacrifie deux citernes au départ pour poser le deuxième centre-ville, puis on file à l'âge des châteaux.",
+    "en": "The Byzantine double town center only works against slow opponents or ones also going double town center. You give up two early cisterns to place the second town center, then rush to Castle Age.",
+    "tags": ["byzantins", "double centre-ville", "build order", "maliens"], "level": "high"
+  },
+  {
+    "video": "0FKwsuufuvo", "channel": "VortiX", "kind": "tip",
+    "title": "Ne pas couper les arbres autour du centre-ville",
+    "context": "Toutes civs, début de partie",
+    "steps": [],
+    "fr": "Évite d'abattre les arbres isolés autour du centre-ville au début. Si l'adversaire te chasse de ta ligne de bois, ce seront tes seuls arbres récoltables en sécurité.",
+    "en": "Avoid cutting the stray trees around your town center early. If the opponent forces you off your woodline, they will be your only safe trees.",
+    "tags": ["économie", "bois", "défense"], "level": "low"
+  },
+  {
+    "video": "k82hUtAntDM", "channel": "Swaggy", "kind": "plan",
+    "title": "Punir un fast castle de l'Ordre du Dragon",
+    "context": "Dynastie Tughlaq contre Ordre du Dragon qui part en fast castle (cerfs puis moutons), partiel",
+    "steps": [
+      "Ouvrir avec une caserne et des lanciers au lieu du départ habituel baies et or",
+      "Harceler les villageois à l'or en avançant et reculant : les villageois de l'Ordre du Dragon ont plus de PV et un peu plus de dégâts",
+      "Poser un mur pour combattre les villageois un par un plutôt qu'en groupe",
+      "Si l'adversaire n'a ni tour ni unités, ajouter une écurie et un fort avancé qui bloque cerfs, sanglier et baies",
+      "Murer la mine d'or restante pour qu'il ne parte pas miner ailleurs",
+      "Garder l'éclaireur sur sa base pour voir son monument et son passage d'âge, puis attaquer avant qu'il ne se stabilise"
+    ],
+    "fr": "Contre l'Ordre du Dragon en fast castle, une pression lanciers dès l'âge sombre retarde énormément son passage d'âge. Il faut ensuite surveiller sa base et convertir l'avance en attaque avant qu'il ne se renforce.",
+    "en": "Against an Order of the Dragon fast castle, Dark Age spearman pressure delays their age-up a lot. Then keep watching their base and turn the lead into an attack before they stabilize.",
+    "tags": ["ordre du dragon", "tughlaq", "lanciers", "fast castle", "agression"], "level": "mid"
+  },
+  {
+    "video": "k82hUtAntDM", "channel": "Swaggy", "kind": "tip",
+    "title": "Trois règles : plan, éclairage, ressources dépensées",
+    "context": "Toutes civs",
+    "steps": [],
+    "fr": "Aie un plan prêt pour chaque civilisation adverse, éclaire en continu pour l'adapter, et ne laisse jamais des ressources dormir. Bâtiments de production, unités et améliorations de forge doivent tourner en permanence.",
+    "en": "Have a plan ready for every enemy civ, scout constantly to adapt it, and never let resources sit idle. Production buildings, units and blacksmith upgrades should always be running.",
+    "tags": ["fondamentaux", "éclairage", "macro"], "level": "low"
+  },
+  {
+    "video": "k82hUtAntDM", "channel": "Swaggy", "kind": "reflex",
+    "title": "Ne jamais supposer, aller voir",
+    "context": "Toutes civs, phase d'avance après une agression",
+    "steps": [],
+    "fr": "Quand tu crois que l'adversaire produit des unités, envoie l'éclaireur vérifier au lieu de jouer passif. S'il passe en fait à l'âge suivant sans armée, il faut attaquer tout de suite avec tout ce que tu as.",
+    "en": "When you think the opponent is making units, send your scout to check instead of playing passively. If they are actually aging up with no army, attack right away with everything.",
+    "tags": ["éclairage", "décision", "attaque"], "level": "low"
+  },
+  {
+    "video": "k82hUtAntDM", "channel": "Swaggy", "kind": "reflex",
+    "title": "Base imprenable : changer de plan",
+    "context": "Toutes civs, adversaire retranché avec tours et réparations",
+    "steps": [],
+    "fr": "Si tes attaques se brisent encore et encore sur une base, arrête de foncer dedans. Recule, renforce ton économie et vise autre chose, par exemple les sites sacrés pour une victoire sacrée.",
+    "en": "If your attacks keep breaking on a base, stop running into it. Pull back, build your economy and aim at something else, such as the sacred sites for a sacred victory.",
+    "tags": ["sites sacrés", "décision", "siège"], "level": "mid"
+  },
+  {
+    "video": "k82hUtAntDM", "channel": "Swaggy", "kind": "reflex",
+    "title": "Bâtiment réparé automatiquement : changer de cible",
+    "context": "Contre Saint-Empire ou Ordre du Dragon (réparation automatique)",
+    "steps": [],
+    "fr": "Quand un bâtiment du Saint-Empire ou de l'Ordre du Dragon se répare tout seul, tes béliers peuvent ne jamais le tuer. Passe sur une autre cible plutôt que de perdre ton siège dessus.",
+    "en": "When an HRE or Order of the Dragon building repairs itself, your rams may never kill it. Switch to another target instead of losing your siege on it.",
+    "tags": ["saint-empire", "ordre du dragon", "béliers", "ciblage"], "level": "mid"
+  },
+  {
+    "video": "k82hUtAntDM", "channel": "Swaggy", "kind": "reflex",
+    "title": "Plongée ennemie près d'un fort : cibler les unités clés",
+    "context": "Toutes civs, défense sous fort ou donjon",
+    "steps": [],
+    "fr": "Quand l'adversaire plonge près de ton fort ou donjon avec des unités précieuses, sélectionne le bâtiment et fais-lui viser ces unités. Sinon il tire sur des villageois et laisse vivre les unités qui comptent.",
+    "en": "When the opponent dives near your fort or keep with valuable units, select the building and make it target those units. Otherwise it shoots villagers and lets the important units live.",
+    "tags": ["ciblage", "donjon", "défense"], "level": "mid"
+  },
+  {
+    "video": "k82hUtAntDM", "channel": "Swaggy", "kind": "tip",
+    "title": "Trébuchets contre trébuchets",
+    "context": "Fin de partie, duel de siège",
+    "steps": [],
+    "fr": "Quand l'adversaire sort des trébuchets face aux tiens, vise d'abord ses trébuchets avec les tiens avant les bâtiments.",
+    "en": "When the opponent brings trebuchets against yours, target their trebuchets first with yours before buildings.",
+    "tags": ["trébuchets", "siège", "ciblage"], "level": "low"
+  },
+  {
+    "video": "k82hUtAntDM", "channel": "Swaggy", "kind": "counter",
+    "title": "Contrer les canonniers et lanciers dorés de l'Ordre du Dragon",
+    "context": "Contre Ordre du Dragon en fin de partie, armée de canonniers à main dorés et lanciers dorés",
+    "steps": [
+      "Ne pas envoyer d'éléphants de face contre les lanciers dorés et les canonniers",
+      "Produire des archers, qui ont des dégâts bonus contre l'infanterie légère à poudre",
+      "Garder une masse d'archers pour abattre les canonniers à distance",
+      "Utiliser les unités contrées pour raider plutôt que pour combattre l'armée"
+    ],
+    "fr": "Les canonniers et lanciers dorés détruisent les éléphants. Il faut répondre avec des archers, qui ont un bonus contre les canonniers, au lieu de rester sur sa composition favorite.",
+    "en": "Gilded hand cannoneers and spearmen destroy elephants. Answer with archers, who get bonus damage against hand cannoneers, instead of sticking to your favorite composition.",
+    "tags": ["ordre du dragon", "canonniers", "archers", "éléphants", "composition"], "level": "mid"
+  },
+  {
+    "video": "XbywlGr6aG8", "channel": "FitzBro", "kind": "plan",
+    "title": "Vikings : bosquets sacrés et berserkers",
+    "context": "Vikings contre Écossais, aperçu du DLC avant sortie (peut avoir changé), partiel",
+    "steps": [
+      "Passer à l'âge féodal avec le monument caserne pour une pression rapide",
+      "Produire l'unité religieuse viking et la consommer sur les reliques pour poser des bosquets sacrés",
+      "Les bosquets sacrés produisent des berserkers gratuits et donnent de l'armure aux unités proches",
+      "Construire des maisons longues pour continuer les villageois gratuits et y prendre les améliorations de fermes",
+      "Passer à l'âge suivant avec le monument qui accélère les berserkers et transformer aussi les sites sacrés en bosquets",
+      "Attaquer avec la grosse armée d'infanterie et viser les villageois et les mines d'or adverses"
+    ],
+    "fr": "Les Vikings peuvent transformer reliques et sites sacrés en bosquets qui produisent des berserkers gratuits. Avec beaucoup d'infanterie, ils écrasent l'adversaire par le nombre et les raids sur les villageois.",
+    "en": "Vikings can turn relics and sacred sites into groves that spawn free berserkers. With lots of infantry they overwhelm the opponent through numbers and villager raids.",
+    "tags": ["vikings", "berserkers", "bosquet sacré", "reliques"], "level": "mid"
+  },
+  {
+    "video": "XbywlGr6aG8", "channel": "FitzBro", "kind": "tip",
+    "title": "Archers : viser les unités sans armure",
+    "context": "Écossais contre infanterie viking",
+    "steps": [],
+    "fr": "Avec des archers face à une armée d'infanterie, concentre le tir sur les unités sans armure et celles déjà blessées. Évite de les envoyer derrière le centre-ville adverse : ils se font encercler sans possibilité de repli.",
+    "en": "With archers against an infantry army, focus fire on unarmored and already wounded units. Avoid sending them behind the enemy town center: they get surrounded with no way out.",
+    "tags": ["archers", "micro", "ciblage", "positionnement"], "level": "low"
+  },
+  {
+    "video": "5Nwu6n2OVeU", "channel": "VortiX", "kind": "plan",
+    "title": "Ordre du Dragon : fast castle puis infanterie et archers",
+    "context": "Ordre du Dragon, plan général montré contre Vikings et Chinois",
+    "steps": [
+      "Récolter vite cerfs ou sanglier pour un passage rapide à l'âge des châteaux",
+      "Passer à l'âge des châteaux ; le Palais du Burgrave sert surtout de bâtiment économique",
+      "Sortir quelques chevaliers pour le contrôle de la carte",
+      "Basculer sur infanterie et archers dorés et pousser fort",
+      "Plan B : prendre vite le site sacré et viser la victoire sacrée si l'adversaire tient"
+    ],
+    "fr": "L'Ordre du Dragon joue un fast castle rapide sur la chasse, quelques chevaliers pour tenir la carte, puis une poussée infanterie et archers très dure à encaisser si l'adversaire choisit la mauvaise armée.",
+    "en": "Order of the Dragon goes for a quick fast castle off hunt, a few knights for map control, then an infantry and archer push that is very hard to hold if the opponent picks the wrong army.",
+    "tags": ["ordre du dragon", "fast castle", "chevaliers", "sites sacrés"], "level": "mid"
+  },
+  {
+    "video": "5Nwu6n2OVeU", "channel": "VortiX", "kind": "tip",
+    "title": "Ordre du Dragon : ne pas commencer sur les cerfs contre une civ qui rush",
+    "context": "Ordre du Dragon contre Vikings ou Delhi",
+    "steps": [],
+    "fr": "Contre une civ capable d'une pression très tôt, ne démarre pas l'économie sur des cerfs éloignés pour le fast castle. Reste sur les moutons proches et ne pars à la chasse que si l'adversaire ne t'attaque pas.",
+    "en": "Against a civ able to pressure very early, do not start your economy on far deer for the fast castle. Stay on nearby sheep and only go hunting if the opponent does not attack.",
+    "tags": ["ordre du dragon", "vikings", "délhi", "départ", "chasse"], "level": "mid"
+  },
+  {
+    "video": "5Nwu6n2OVeU", "channel": "VortiX", "kind": "reflex",
+    "title": "Lancier adverse en route : archers d'urgence",
+    "context": "Ordre du Dragon, âge sombre",
+    "steps": [],
+    "fr": "Quand tu vois un lancier arriver tôt, passe les villageois de l'or au bois, annule les technologies si besoin et pose vite un champ de tir à l'arc.",
+    "en": "When you see a spearman coming early, move gold villagers to wood, cancel techs if needed and quickly build an archery range.",
+    "tags": ["ordre du dragon", "défense", "archers", "âge sombre"], "level": "mid"
+  },
+  {
+    "video": "5Nwu6n2OVeU", "channel": "VortiX", "kind": "tip",
+    "title": "Manger le sanglier avant l'arrivée de l'éclaireur adverse",
+    "context": "Ordre du Dragon contre Chinois",
+    "steps": [],
+    "fr": "Contre une civ qui peut te chasser de la carte, envoie huit villageois sur le sanglier et finis-le avant que la cavalerie d'éclaireur adverse arrive. L'économie semble déséquilibrée, mais la nourriture est déjà sécurisée quand on te chasse.",
+    "en": "Against a civ that can push you off the map, send eight villagers to the boar and finish it before the enemy scout cavalry arrives. The economy looks unbalanced, but the food is already secured when you get pushed off.",
+    "tags": ["ordre du dragon", "chinois", "sanglier", "économie"], "level": "mid"
+  },
+  {
+    "video": "5Nwu6n2OVeU", "channel": "VortiX", "kind": "tip",
+    "title": "Ordre du Dragon : choix du monument féodal",
+    "context": "Ordre du Dragon, âge féodal",
+    "steps": [],
+    "fr": "La Chapelle d'Aix-la-Chapelle est le meilleur choix dans presque toutes les situations. L'autre monument ne se justifie que pour un all-in hommes d'armes en féodal.",
+    "en": "Aachen Chapel is the best pick in almost every situation. The other landmark is only justified for a Feudal men-at-arms all-in.",
+    "tags": ["ordre du dragon", "monument", "chapelle d'aix-la-chapelle"], "level": "mid"
+  },
+  {
+    "video": "PepPT1CK6Zg", "channel": "Corvinus1", "kind": "tip",
+    "title": "Mettre vite le villageois monté sur les cerfs",
+    "context": "Dynastie Jin (noms d'après les sous-titres), début de partie",
+    "steps": [],
+    "fr": "La civ démarre avec des cerfs très riches en nourriture et rapides à récolter. Envoie le villageois monté et les premiers villageois dessus plutôt que sur les moutons.",
+    "en": "The civ starts with deer that hold a lot of food and gather fast. Send the mounted villager and the first villagers there rather than to sheep.",
+    "tags": ["jin", "cerfs", "économie", "départ"], "level": "low"
+  },
+  {
+    "video": "PepPT1CK6Zg", "channel": "Corvinus1", "kind": "tip",
+    "title": "Garder ou dépenser les chevaux stockés",
+    "context": "Dynastie Jin (noms d'après les sous-titres), cavalerie",
+    "steps": [],
+    "fr": "Les chevaux produits par les bâtiments d'élevage réduisent le coût et suppriment le temps de production de la cavalerie si on les dépense. Si on les garde, la cavalerie gagne des PV : choisis selon que tu as besoin d'unités tout de suite ou d'unités plus solides.",
+    "en": "Horses produced by the breeding buildings lower cavalry cost and remove production time if spent. If kept, cavalry gains HP: choose depending on whether you need units right now or tougher units.",
+    "tags": ["jin", "cavalerie", "économie"], "level": "mid"
+  },
+  {
+    "video": "PepPT1CK6Zg", "channel": "Corvinus1", "kind": "reflex",
+    "title": "Ne pas perdre d'unités sous un donjon",
+    "context": "Toutes civs, donjon adverse au milieu de la carte",
+    "steps": [],
+    "fr": "Quand un donjon adverse est posé au milieu, surveille la mini-carte et contourne sa portée. Envoie un trébuchet pour l'abattre au lieu d'y perdre unité après unité.",
+    "en": "When an enemy keep is placed in the middle, watch the minimap and route around its range. Send a trebuchet to take it down instead of losing unit after unit to it.",
+    "tags": ["donjon", "mini-carte", "trébuchet"], "level": "low"
+  },
+  {
+    "video": "SzrbKc741Uw", "channel": "MalyLibi", "kind": "build",
+    "title": "Anglais simple pour débutant",
+    "context": "Anglais, build basique généré par une IA et testé en partie classée, partiel",
+    "steps": [
+      "Ne jamais arrêter la production de villageois",
+      "Les 6 premiers villageois aux moutons autour du centre-ville",
+      "2 villageois à l'or avec un camp de mineur, puis 4 au bois avec un camp de bûcheron",
+      "Moulin près du centre-ville et passage progressif aux fermes",
+      "Vers 18 villageois, passer à l'âge féodal avec le Conseil, construit par 3 ou 4 villageois",
+      "En féodal, viser environ 14 à la nourriture, 10 au bois et 6 à l'or",
+      "Caserne et 3 ou 4 lanciers contre la cavalerie, quelques archers longs, avant-poste sur l'or",
+      "À l'âge des châteaux, ajouter un deuxième centre-ville"
+    ],
+    "fr": "Un build anglais très simple, tiré d'une IA, a suffi à battre un joueur haut classé surpris par la pression au moment de son passage d'âge. L'IA s'est toutefois trompée sur l'effet du Palais du Roi : vérifie les effets des monuments dans le jeu.",
+    "en": "A very simple English build taken from an AI was enough to beat a high-ranked player caught by pressure during his age-up. The AI was wrong about the King's Palace effect, though: check landmark effects in game.",
+    "tags": ["anglais", "débutant", "build order"], "level": "low"
+  },
+  {
+    "video": "9h2fOssygkM", "channel": "Cabane", "kind": "tip",
+    "title": "Rus pour apprendre à sortir de sa base",
+    "context": "Rus, conseil de civ pour débutant",
+    "steps": [],
+    "fr": "Les Rus poussent à aller chercher la nourriture sur la carte. Leur forteresse en bois est solide et abrite assez de villageois pour chasser un sanglier en sécurité.",
+    "en": "The Rus push you to gather food out on the map. Their wooden fortress is sturdy and holds enough villagers to hunt a boar safely.",
+    "tags": ["rus", "débutant", "chasse", "forteresse en bois"], "level": "low"
+  },
+  {
+    "video": "9h2fOssygkM", "channel": "Cabane", "kind": "tip",
+    "title": "Abbassides pour apprendre le boom",
+    "context": "Abbassides, conseil de civ pour débutant",
+    "steps": [],
+    "fr": "Pour apprendre à jouer l'économie, les Abbassides sont le meilleur choix : villageois, centres-villes, fermes et marchands coûtent moins cher. Il faut connaître leur arbre de technologies et savoir se défendre des joueurs agressifs.",
+    "en": "To learn economic play, Abbasids are the best pick: villagers, town centers, farms and traders are cheaper. You need to know their tech tree and be able to defend against aggressive players.",
+    "tags": ["abbassides", "débutant", "boom"], "level": "low"
+  },
+  {
+    "video": "9h2fOssygkM", "channel": "Cabane", "kind": "tip",
+    "title": "Dynastie macédonienne : l'argent paie les technologies militaires",
+    "context": "Dynastie macédonienne, conseil de civ pour débutant",
+    "steps": [],
+    "fr": "La dynastie macédonienne récupère de l'argent en même temps que l'or et la pierre minés, et cet argent sert aux technologies militaires. Les améliorations arrivent donc presque gratuitement au fil de la partie.",
+    "en": "The Macedonian Dynasty collects silver alongside mined gold and stone, and that silver pays for military technologies. Upgrades therefore come almost for free over the game.",
+    "tags": ["dynastie macédonienne", "débutant", "économie"], "level": "low"
+  },
+  {
+    "video": "9h2fOssygkM", "channel": "Cabane", "kind": "tip",
+    "title": "Templiers : bois sans camp de bûcheron",
+    "context": "Templiers, conseil de civ pour débutant",
+    "steps": [],
+    "fr": "Les villageois templiers récoltent le bois sans camp de bûcheron et sans le rapporter. Dès qu'un villageois n'a rien à faire, fais-lui couper l'arbre le plus proche.",
+    "en": "Templar villagers gather wood without a lumber camp and without carrying it back. Whenever a villager has nothing to do, have it chop the nearest tree.",
+    "tags": ["templiers", "débutant", "bois"], "level": "low"
+  }
+]

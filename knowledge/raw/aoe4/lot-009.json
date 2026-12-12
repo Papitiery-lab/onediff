@@ -1,0 +1,449 @@
+[
+  {
+    "video": "Ig8GPXinopY", "channel": "Aussie_Drongo", "kind": "plan",
+    "title": "Chinois contre Français : jouer pour l'âge des châteaux",
+    "context": "Chinois contre Français, 1v1 classé haut niveau, ouverture partielle",
+    "steps": [
+      "Monter à l'âge féodal avec l'Académie impériale et sortir le fonctionnaire impérial tôt",
+      "Viser la chasse : techniques de survie et éclaireurs professionnels, supervisés par le fonctionnaire",
+      "Produire des lanciers pour protéger ses propres cerfs plutôt que d'aller chasser ceux de l'adversaire",
+      "Sauter la forge féodale et passer vite à l'âge des châteaux par le Palais impérial",
+      "Produire des Lancers en masse, poser un monastère et ramasser les reliques",
+      "Utiliser les Espions impériaux pour repérer les marchés et l'armée adverse, puis raser les villageois avec les Lancers"
+    ],
+    "fr": "Contre le Français, le chevalier rend la pression féodale chinoise peu efficace. Le plan est de tenir son propre territoire de chasse avec des lanciers, de monter vite à l'âge des châteaux et de s'appuyer sur une masse de Lancers, sur les reliques et sur les Espions impériaux.",
+    "en": "Against French, the knight makes Chinese Feudal pressure weak. The plan is to hold your own hunting ground with spearmen, reach Castle Age quickly and lean on mass Lancers, relics and Imperial Spies.",
+    "tags": ["chinois", "francais", "lancer", "fast castle", "reliques"], "level": "high"
+  },
+  {
+    "video": "Ig8GPXinopY", "channel": "Aussie_Drongo", "kind": "tip",
+    "title": "Fonctionnaire impérial sur la chasse",
+    "context": "Chinois, âge féodal, carte riche en cerfs",
+    "steps": [],
+    "fr": "Les éclaireurs professionnels rapportent plus de nourriture par cerf. Supervisé par un fonctionnaire impérial, ce bonus devient encore plus fort, d'où l'intérêt pour les Chinois de rester longtemps sur la chasse.",
+    "en": "Professional Scouts yields more food per deer. When an Imperial Official supervises, the bonus is even bigger, which is why Chinese like to stay on hunt for a long time.",
+    "tags": ["chinois", "fonctionnaire imperial", "chasse", "economie"], "level": "mid"
+  },
+  {
+    "video": "Ig8GPXinopY", "channel": "Aussie_Drongo", "kind": "tip",
+    "title": "Espions impériaux : attendre d'avoir des Lancers",
+    "context": "Chinois, Palais impérial, âge des châteaux",
+    "steps": [],
+    "fr": "Lancer les Espions impériaux dès l'arrivée à l'âge des châteaux sert peu. Mieux vaut attendre d'avoir trois ou quatre Lancers en position pour exploiter tout de suite les cibles révélées.",
+    "en": "Using Imperial Spies right as Castle Age lands is of little value. It is better to wait until three or four Lancers are in position so you can exploit the revealed targets immediately.",
+    "tags": ["chinois", "espions imperiaux", "lancer", "raid"], "level": "mid"
+  },
+  {
+    "video": "Ig8GPXinopY", "channel": "Aussie_Drongo", "kind": "reflex",
+    "title": "Pas de forge à l'âge féodal : montée d'âge en vue",
+    "context": "Lecture de l'adversaire, âge féodal",
+    "steps": [],
+    "fr": "Si tu repères une armée féodale mais aucune forge chez l'adversaire, il ne compte pas rester à l'âge féodal. Prépare-toi à une montée rapide à l'âge des châteaux et à ses unités.",
+    "en": "If you scout a Feudal army but no blacksmith, the opponent does not plan to stay in Feudal. Prepare for a quick Castle Age and the units that come with it.",
+    "tags": ["scouting", "forge", "fast castle", "lecture"], "level": "mid"
+  },
+  {
+    "video": "Ig8GPXinopY", "channel": "Aussie_Drongo", "kind": "tip",
+    "title": "Chambre de commerce : commerce lent au départ",
+    "context": "Français, monument féodal Chambre de commerce",
+    "steps": [],
+    "fr": "La Chambre de commerce offre un marchand à chaque technologie économique, mais ces marchands rapportent très peu au début. On peut d'abord mettre la pression puis poser le second marché plus tard ; la technologie Guildes marchandes ajoute un petit revenu fixe d'or.",
+    "en": "The Chamber of Commerce gives a free trader with each economic technology, but those traders earn very little early. You can pressure first and place the second market later; Merchant Guilds adds a small fixed gold income.",
+    "tags": ["francais", "chambre de commerce", "commerce", "marchand"], "level": "mid"
+  },
+  {
+    "video": "Ig8GPXinopY", "channel": "Aussie_Drongo", "kind": "tip",
+    "title": "Archers : garder un écran et rester au clavier",
+    "context": "Armée d'archers et chevaliers, milieu de partie",
+    "steps": [],
+    "fr": "Une boule d'archers a besoin d'unités de mêlée devant elle pour survivre. Si les chevaliers qui servent d'écran meurent ou si l'on perd l'attention un instant, les archers ne peuvent plus reculer en tirant et l'armée fond.",
+    "en": "An archer ball needs melee units in front to survive. If the screening knights die or you look away for a moment, the archers can no longer kite and the army melts.",
+    "tags": ["archer", "kiting", "micro", "ecran"], "level": "low"
+  },
+  {
+    "video": "Ig8GPXinopY", "channel": "Aussie_Drongo", "kind": "counter",
+    "title": "Contrer la masse de Lancers chinois",
+    "context": "Français contre Chinois, âge des châteaux",
+    "steps": [
+      "Ne pas se contenter d'archers face aux Lancers",
+      "Ajouter des arbalétriers et des lanciers à l'armée",
+      "Garder des chevaliers pour protéger les archers",
+      "Fermer la base par des murs pour limiter les raids de cavalerie"
+    ],
+    "fr": "Une armée chinoise basée sur les Lancers souffre face à un mélange d'arbalétriers et de lanciers. Le Chinois doit alors avoir une seconde unité prête pour répondre.",
+    "en": "A Chinese army built around Lancers struggles against a mix of crossbowmen and spearmen. The Chinese player then needs a second unit ready to answer.",
+    "tags": ["francais", "chinois", "lancer", "arbaletrier", "lancier"], "level": "mid"
+  },
+  {
+    "video": "ZZq_-RXDMZU", "channel": "Aussie_Drongo", "kind": "plan",
+    "title": "Templiers : 2 TC puis forte production féodale",
+    "context": "Ordre du Temple contre Maliens, Dry Arabia, plan partiel",
+    "steps": [
+      "Poser un second centre-ville très tôt",
+      "Monter à l'âge féodal par la commanderie des Hospitaliers",
+      "Envoyer les pèlerins chercher de l'or",
+      "Poser beaucoup de bâtiments de production : lanciers et archers",
+      "Prendre les techniques de survie et la forge pour les améliorations",
+      "Envoyer quelques lanciers harceler les mines pour forcer une réponse",
+      "Ajouter des béliers pour attaquer le second centre-ville adverse"
+    ],
+    "fr": "Avec deux centres-villes, les Templiers ont une économie solide et peuvent soit lancer une grosse attaque féodale, soit faire quelques unités puis monter. Le harcèlement avec quelques lanciers coûte cher à l'adversaire qui doit répondre.",
+    "en": "With two town centers, Knights Templar have a strong economy and can either launch a big Feudal attack or make a few units then age up. Harassing with a few spearmen is costly for the opponent, who has to respond.",
+    "tags": ["templiers", "2tc", "feodal", "pelerin", "belier"], "level": "high"
+  },
+  {
+    "video": "ZZq_-RXDMZU", "channel": "Aussie_Drongo", "kind": "reflex",
+    "title": "Lanciers templiers sur tes mines : répondre tout de suite",
+    "context": "Contre l'Ordre du Temple, âge féodal",
+    "steps": [],
+    "fr": "Quand le Templier envoie même quelques lanciers sur ton or, produis immédiatement des unités. En Malien, ne fais pas que des Donso : complète avec des lanceurs de javelot ou des archers.",
+    "en": "When the Templar sends even a few spearmen to your gold, produce units right away. As Malians, do not make only Donso: add javelin throwers or archers.",
+    "tags": ["templiers", "maliens", "donso", "defense", "harcelement"], "level": "mid"
+  },
+  {
+    "video": "ZZq_-RXDMZU", "channel": "Aussie_Drongo", "kind": "reflex",
+    "title": "2 TC et beaucoup de casernes : pas forcément un all-in",
+    "context": "Scouting d'un adversaire à deux centres-villes",
+    "steps": [],
+    "fr": "Voir quatre bâtiments de production chez un joueur à 2 TC ne garantit pas une grosse attaque féodale ; il peut faire cinq unités puis monter à l'âge des châteaux. Continue d'éclairer avant de tout engager dans la défense.",
+    "en": "Seeing four production buildings from a 2TC player does not guarantee a big Feudal attack; they may make five units and go Castle. Keep scouting before committing everything to defense.",
+    "tags": ["scouting", "2tc", "lecture", "fast castle"], "level": "mid"
+  },
+  {
+    "video": "ZZq_-RXDMZU", "channel": "Aussie_Drongo", "kind": "counter",
+    "title": "Maliens contre lanciers lourds templiers",
+    "context": "Maliens contre Ordre du Temple, âge des châteaux, Garnison de Farima",
+    "steps": [
+      "Monter à l'âge des châteaux par la Garnison de Farima",
+      "Prendre vétéran sur les lanceurs de javelot et ajouter les javeliniers Mansa",
+      "Utiliser la vitesse des lanceurs de javelot pour reculer en tirant face aux lanciers lourds plus lents",
+      "Rechercher les flèches empoisonnées, efficaces contre les unités lourdes",
+      "Ajouter des guerriers Musofadi puis des guerriers affranchis pour pousser"
+    ],
+    "fr": "Les lanciers lourds sont lents : des lanceurs de javelot rapides peuvent les tuer en reculant sans jamais être touchés. Les flèches empoisonnées et les guerriers Musofadi renforcent cette réponse.",
+    "en": "Heavy spearmen are slow: fast javelin throwers can kill them while kiting without being hit. Poisoned arrows and Musofadi Warriors strengthen this answer.",
+    "tags": ["maliens", "templiers", "lanceur de javelot", "kiting", "lancier lourd"], "level": "high"
+  },
+  {
+    "video": "ZZq_-RXDMZU", "channel": "Aussie_Drongo", "kind": "counter",
+    "title": "Guerriers affranchis : les archers ne suffisent pas",
+    "context": "Contre les Maliens, âge des châteaux et impérial",
+    "steps": [
+      "Ne pas compter sur une masse d'archers : l'armure à distance des guerriers affranchis réduit leurs dégâts à presque rien",
+      "Passer à des unités de mêlée comme les lanciers, avec leur amélioration d'élite",
+      "Garder une ligne avant solide (Condottiere en Templier)",
+      "Si l'on garde des archers, prendre les améliorations d'attaque à distance et les flèches incendiaires à l'université"
+    ],
+    "fr": "Les guerriers affranchis ont une très forte armure à distance, si bien que les archers ne font quasiment aucun dégât. Il faut leur opposer de la mêlée et ne pas laisser l'armée tourner en rond en tirant pour rien.",
+    "en": "Freeborn Warriors have very high ranged armor, so archers deal almost no damage. Answer them with melee units instead of letting the army walk around firing to no effect.",
+    "tags": ["maliens", "guerrier affranchi", "armure", "lancier"], "level": "mid"
+  },
+  {
+    "video": "ZZq_-RXDMZU", "channel": "Aussie_Drongo", "kind": "tip",
+    "title": "Ne pas s'acharner sur une forteresse",
+    "context": "Milieu de partie, attaque sur un bâtiment défensif",
+    "steps": [],
+    "fr": "Avoir déjà beaucoup investi dans une attaque n'est pas une raison de continuer. Si la forteresse va se terminer et que l'armée prend des dégâts sans tuer de villageois, il faut reculer et changer de plan.",
+    "en": "Having already invested a lot in an attack is no reason to keep going. If the fortress will finish and the army takes damage without killing villagers, pull back and change plans.",
+    "tags": ["decision", "forteresse", "engagement"], "level": "mid"
+  },
+  {
+    "video": "ZZq_-RXDMZU", "channel": "Aussie_Drongo", "kind": "tip",
+    "title": "Neutraliser les sites sacrés avec de petits groupes",
+    "context": "Victoire par sites sacrés en cours",
+    "steps": [],
+    "fr": "Quand l'adversaire tient des sites sacrés, envoie trois archers vers chacun pour les neutraliser pendant que l'armée principale tient le centre. Il aura du mal à répondre aux deux en même temps.",
+    "en": "When the opponent holds sacred sites, send three archers to each to neutralize them while the main army holds the middle. They will struggle to answer both at once.",
+    "tags": ["site sacre", "split", "victoire"], "level": "low"
+  },
+  {
+    "video": "ZZq_-RXDMZU", "channel": "Aussie_Drongo", "kind": "reflex",
+    "title": "Béliers en approche : réagir tôt",
+    "context": "Défense d'un centre-ville contre des béliers, âge féodal",
+    "steps": [],
+    "fr": "Quand des béliers arrivent, prends les textiles tôt, envoie des unités de mêlée les détruire et lance la réparation avant que le centre-ville soit bas. Concentrer quinze lanceurs de javelot sur un seul archer gaspille des tirs.",
+    "en": "When rams show up, get Textiles early, send melee units to kill them and start repairs before the town center is low. Focusing fifteen javelin throwers on a single archer wastes shots.",
+    "tags": ["belier", "defense", "reparation", "textiles"], "level": "low"
+  },
+  {
+    "video": "GV-0H7HOBg4", "channel": "BeastyqtSC2", "kind": "tip",
+    "title": "Français : le Palais rouge en impérial",
+    "context": "Français et Jeanne d'Arc, monument impérial, patch actuel",
+    "steps": [],
+    "fr": "Le Palais rouge est le meilleur choix impérial : garni, il tue presque tout, siège compris, et il donne aux centres-villes et aux donjons une attaque d'arbalète. Les raids deviennent presque impossibles ; le Collège d'artillerie est plus faible car il perd ce bonus.",
+    "en": "The Red Palace is the best Imperial pick: garrisoned it kills almost anything, siege included, and it gives town centers and keeps an arbalest attack. Raids become almost impossible; the College of Artillery is weaker because it loses that bonus.",
+    "tags": ["francais", "jeanne d'arc", "palais rouge", "imperial", "monument"], "level": "mid"
+  },
+  {
+    "video": "GV-0H7HOBg4", "channel": "BeastyqtSC2", "kind": "tip",
+    "title": "Saint-Empire et Ordre du Dragon : Palais de Souabe ou Elzbach",
+    "context": "Saint-Empire romain germanique et Ordre du Dragon, monument impérial",
+    "steps": [],
+    "fr": "Le Palais de Souabe permet de revenir dans une partie ou d'augmenter son avance, même en perdant des villageois, tant qu'on continue d'en produire. Elzbach avec une relique est presque indestructible et réduit les dégâts sur tous les bâtiments reliés : utile en King of the Hill ou après un jeu à 2 TC.",
+    "en": "The Palace of Swabia lets you come back or extend a lead, even while losing villagers, as long as you keep producing them. Elzbach with a relic inside is almost unkillable and reduces damage on connected buildings: good on King of the Hill or after a 2TC game.",
+    "tags": ["hre", "ordre du dragon", "souabe", "elzbach", "imperial"], "level": "mid"
+  },
+  {
+    "video": "GV-0H7HOBg4", "channel": "BeastyqtSC2", "kind": "tip",
+    "title": "Byzantins : Compagnie d'ingénieurs étrangers",
+    "context": "Byzantins, monument impérial",
+    "steps": [],
+    "fr": "Ce monument produit du siège, dont le canon royal, contre de l'huile d'olive, et donne aussi les améliorations impériales aux mercenaires : tir rapide pour les arcs longs, armure en plus pour l'infanterie avec les chameliers. L'école palatine ne vaut que si l'on a énormément d'or.",
+    "en": "This landmark produces siege, including the royal cannon, for olive oil, and also grants Imperial upgrades to mercenaries: rapid fire for longbows, extra infantry armor from the camel units. The Palatine School is only worth it with huge gold income.",
+    "tags": ["byzantins", "mercenaires", "siege", "imperial"], "level": "high"
+  },
+  {
+    "video": "GV-0H7HOBg4", "channel": "BeastyqtSC2", "kind": "tip",
+    "title": "Anglais : les Wynguard Rangers du Palais Wynguard",
+    "context": "Anglais et Maison de Lancastre, monument impérial",
+    "steps": [],
+    "fr": "Le Palais Wynguard est le meilleur choix anglais : ses Rangers ont plus de portée que les arcs longs et peuvent tuer le siège et les canonniers à main à distance. Pour Lancastre, le groupe de siège est le plus rentable. Berkshire est moins bon face aux unités blindées.",
+    "en": "Wynguard Palace is the best English pick: its Rangers outrange longbows and can snipe siege and handcannoneers. For Lancaster the siege group is the best value. Berkshire is weaker against armored units.",
+    "tags": ["anglais", "lancastre", "wynguard", "imperial"], "level": "mid"
+  },
+  {
+    "video": "GV-0H7HOBg4", "channel": "BeastyqtSC2", "kind": "tip",
+    "title": "Sultanat de Delhi : Hisar Academy plutôt que Palais du Sultan",
+    "context": "Sultanat de Delhi, monument impérial",
+    "steps": [],
+    "fr": "Le Palais du Sultan demande quatre érudits à l'intérieur et cesse de produire ses éléphants quand on est au maximum de population. L'Hisar Academy remplace environ dix à douze villageois sur la nourriture, ce qui libère autant de population pour l'armée.",
+    "en": "The Palace of the Sultan needs four scholars inside and stops producing elephants at max population. Hisar Academy replaces about ten to twelve food villagers, freeing that much population for army.",
+    "tags": ["delhi", "hisar academy", "population", "imperial"], "level": "mid"
+  },
+  {
+    "video": "GV-0H7HOBg4", "channel": "BeastyqtSC2", "kind": "tip",
+    "title": "Mongols : Palais du Khagan tôt",
+    "context": "Mongols, monument impérial",
+    "steps": [],
+    "fr": "Le Palais du Khagan est d'autant plus fort qu'on le prend tôt, d'où les montées impériales rapides vers 13 minutes. Très tard dans la partie, le Stupa blanc et son revenu de pierre peut devenir intéressant.",
+    "en": "The Khaganate Palace is stronger the earlier you get it, hence fast Imperial rushes around 13 minutes. Very late in the game, the White Stupa and its stone income can become worthwhile.",
+    "tags": ["mongols", "khagan", "imperial", "timing"], "level": "mid"
+  },
+  {
+    "video": "GV-0H7HOBg4", "channel": "BeastyqtSC2", "kind": "tip",
+    "title": "Ordre du Temple : choisir la commanderie impériale",
+    "context": "Ordre du Temple, âge impérial",
+    "steps": [],
+    "fr": "Si tu joues la cavalerie, prends la cavalerie Szlachta : elle renforce fortement la charge de toute ta cavalerie. Les Chevaliers teutoniques sont lents mais affaiblissent l'armure ennemie, ce qui aide beaucoup les archers.",
+    "en": "If you play cavalry, take Szlachta Cavalry: it greatly boosts the charge of all your cavalry. Teutonic Knights are slow but lower enemy armor, which helps archers a lot.",
+    "tags": ["templiers", "szlachta", "teutonique", "imperial"], "level": "mid"
+  },
+  {
+    "video": "GV-0H7HOBg4", "channel": "BeastyqtSC2", "kind": "tip",
+    "title": "Ayyoubides : aile de renforts en impérial",
+    "context": "Ayyoubides, âge impérial",
+    "steps": [],
+    "fr": "L'aile militaire de renforts continue d'accumuler des Desert Raiders même quand tu es au maximum de population. Si tu perds cinquante unités, les renforts stockés sortent aussitôt, ce qui en fait un choix très fort.",
+    "en": "The military reinforcement wing keeps accumulating Desert Raiders even at max population. If you lose fifty units, the stored reinforcements come out immediately, which makes it a very strong pick.",
+    "tags": ["ayyoubides", "desert raider", "population", "imperial"], "level": "mid"
+  },
+  {
+    "video": "GV-0H7HOBg4", "channel": "BeastyqtSC2", "kind": "tip",
+    "title": "Rus : Tour Spasskaïa contre la cavalerie",
+    "context": "Rus, monument impérial",
+    "steps": [],
+    "fr": "La Tour Spasskaïa donne aux Rus les murs de pierre, utiles contre les raids de cavalerie de masse, ainsi que les améliorations de springald et de canon. Les monuments impériaux rus sont plus faibles que leurs choix féodaux et des châteaux.",
+    "en": "The Spasskaya Tower gives the Rus stone walls, useful against mass cavalry run-bys, along with the springald and cannon upgrades. Rus Imperial landmarks are weaker than their Feudal and Castle choices.",
+    "tags": ["rus", "spasskaya", "murs", "imperial"], "level": "mid"
+  },
+  {
+    "video": "c_r8I644mO0", "channel": "Bitcousin", "kind": "tip",
+    "title": "Français en bas niveau : un chevalier tôt",
+    "context": "Français, ligues or et platine, cartes terrestres comme Dry Arabia",
+    "steps": [],
+    "fr": "Aux niveaux argent à platine, un build qui sort un chevalier vers la quatrième minute tue souvent trois ou quatre villageois et décide la partie. On peut ensuite continuer avec des chevaliers seulement.",
+    "en": "From silver to platinum, a build that gets a knight out around minute four often kills three or four villagers and decides the game. You can then keep making only knights.",
+    "tags": ["francais", "chevalier", "rush", "bas niveau"], "level": "low"
+  },
+  {
+    "video": "c_r8I644mO0", "channel": "Bitcousin", "kind": "tip",
+    "title": "Chinois : les pièges du bas niveau",
+    "context": "Chinois, joueurs or et platine",
+    "steps": [],
+    "fr": "Les joueurs de bas niveau oublient souvent de passer en dynastie Song, de récolter les impôts, de bien placer les fermes et de protéger les greniers. Un grenier isolé tombe vite et coûte des villageois.",
+    "en": "Low-level players often forget to reach the Song Dynasty, collect taxes, place farms well and protect granaries. An isolated granary falls quickly and costs villagers.",
+    "tags": ["chinois", "grenier", "impots", "dynastie"], "level": "low"
+  },
+  {
+    "video": "c_r8I644mO0", "channel": "Bitcousin", "kind": "tip",
+    "title": "Anglais : plusieurs façons de jouer",
+    "context": "Anglais, cartes terrestres",
+    "steps": [],
+    "fr": "Les Anglais peuvent jouer à deux centres-villes avec défenses, à un centre-ville en montant avec un second, ou aller sur les fermes avec cavaliers puis chevaliers soignés par l'Abbaye des rois. Ce choix rend leur jeu difficile à prévoir.",
+    "en": "English can play 2TC with defenses, one TC then age up with a second TC, or go farms with horsemen into knights healed by the Abbey of Kings. That range makes them hard to predict.",
+    "tags": ["anglais", "strategie", "2tc", "abbaye"], "level": "low"
+  },
+  {
+    "video": "c_r8I644mO0", "channel": "Bitcousin", "kind": "tip",
+    "title": "Macédoniens contre chevaliers féodaux",
+    "context": "Macédoniens contre Français, âge féodal",
+    "steps": [],
+    "fr": "Contre des chevaliers féodaux, les Macédoniens ont du mal à dépenser de l'or en unités féodales. Il faut défendre la mine avec des lanciers et viser l'âge des châteaux, où leur cavalerie lourde prend le dessus.",
+    "en": "Against Feudal knights, Macedonians struggle to spend gold on Feudal units. Defend the gold with spearmen and aim for Castle Age, where their heavy cavalry takes over.",
+    "tags": ["macedoniens", "francais", "chevalier", "lancier"], "level": "mid"
+  },
+  {
+    "video": "qfZjDEdZlOk", "channel": "Corvinus1", "kind": "counter",
+    "title": "Contrer les Border Reivers écossais",
+    "context": "Contre les Écossais, âge féodal et des châteaux",
+    "steps": [
+      "Produire des archers : ils ont un bonus contre la cavalerie légère à poudre",
+      "Ajouter quelques cavaliers pour encaisser devant les archers",
+      "Microgérer les archers et concentrer le tir sur une cible à la fois",
+      "Fermer la base avec des murs de palissade, peu chers et rapides à réparer",
+      "Prendre les améliorations de la forge à distance, que l'Écossais aura rarement à temps",
+      "Ne pas faire de cavalerie à distance, que les Border Reivers contrent"
+    ],
+    "fr": "Les Border Reivers coûtent cher et sont de la cavalerie légère à poudre, donc l'archer reste l'unité la plus rentable contre eux. Avec quelques cavaliers devant et des murs, l'attaque se repousse bien.",
+    "en": "Border Reivers are expensive light gunpowder cavalry, so the archer remains the most cost-effective answer. With a few horsemen in front and some walls, the attack is easy to push back.",
+    "tags": ["ecossais", "border reiver", "archer", "murs"], "level": "mid"
+  },
+  {
+    "video": "qfZjDEdZlOk", "channel": "Corvinus1", "kind": "reflex",
+    "title": "Écossais en rush château : construire un second TC",
+    "context": "Contre les Écossais qui montent vite à l'âge des châteaux",
+    "steps": [],
+    "fr": "Pour sortir ses Border Reivers, l'Écossais paie la montée d'âge puis une grosse somme de nourriture au mustering hall. Profite de ce temps pour poser un second centre-ville ou mettre la pression, puis tiens avec archers et murs.",
+    "en": "To get Border Reivers out, the Scots player pays for the age up and then a large food cost at the mustering hall. Use that time to add a second town center or pressure, then hold with archers and walls.",
+    "tags": ["ecossais", "fast castle", "2tc", "border reiver"], "level": "mid"
+  },
+  {
+    "video": "qfZjDEdZlOk", "channel": "Corvinus1", "kind": "tip",
+    "title": "Tester les contres avec Ultimate Unit Tester",
+    "context": "Entraînement, mode de jeu communautaire",
+    "steps": [],
+    "fr": "Le mode Ultimate Unit Tester permet de faire apparaître des unités et de simuler des combats. Regarde toujours les étiquettes des unités (lourd, léger, cavalerie, poudre) : une unité avec bonus contre cette étiquette est le bon contre.",
+    "en": "The Ultimate Unit Tester mode lets you spawn units and simulate fights. Always check unit tags (heavy, light, cavalry, gunpowder): a unit with a bonus against that tag is the right counter.",
+    "tags": ["entrainement", "contre", "etiquettes", "mod"], "level": "low"
+  },
+  {
+    "video": "qfZjDEdZlOk", "channel": "Corvinus1", "kind": "tip",
+    "title": "Civilisations sans archers contre les Écossais",
+    "context": "Héritage de Zhu Xi et Sultanat de Delhi contre Écossais",
+    "steps": [],
+    "fr": "En Héritage de Zhu Xi, le Zhuge Nu n'a pas de bonus contre les Border Reivers, donc mieux vaut monter vite à l'âge des châteaux. En Delhi, on peut aussi monter vite, prendre les sites sacrés, les fermer par des murs et produire des archers.",
+    "en": "As Zhu Xi's Legacy, the Zhuge Nu has no bonus against Border Reivers, so going to Castle Age quickly is better. As Delhi, you can also age up fast, take the sacred sites, wall them and make archers.",
+    "tags": ["zhu xi", "delhi", "ecossais", "fast castle"], "level": "mid"
+  },
+  {
+    "video": "2SA7No8aMlk", "channel": "FitzBro", "kind": "plan",
+    "title": "Écossais : relique en écurie et armée mixte féodale",
+    "context": "Écossais contre Maliens, King of the Hill, plan partiel",
+    "steps": [
+      "Placer la maison-tour sur l'or avancé et y produire du bétail des Highlands envoyé sur les baies",
+      "Chasser les cerfs de la carte avec les villageois",
+      "Mettre la relique dans l'écurie pour produire vite des cavaliers et harceler",
+      "Soigner les cavaliers blessés à la maison puis repartir",
+      "Déplacer la relique dans la caserne et ajouter une seconde caserne pour une infanterie massive",
+      "Avancer avec une armée mixte : piquiers, cavaliers, Caterans, archers puis hommes d'armes",
+      "Fermer des passages par des murs, brûler les mines et les maisons maliennes pour bloquer la population"
+    ],
+    "fr": "L'Écossais domine la carte en chassant et harcèle avec des cavaliers produits vite grâce à la relique. Il bascule ensuite vers une grosse armée d'infanterie mixte qui étouffe l'économie adverse avant de monter à l'âge des châteaux.",
+    "en": "The Scots player controls the map by hunting and harasses with horsemen produced fast thanks to the relic. He then switches to a big mixed infantry army that chokes the enemy economy before going Castle.",
+    "tags": ["ecossais", "maliens", "relique", "feodal", "harcelement"], "level": "high"
+  },
+  {
+    "video": "2SA7No8aMlk", "channel": "FitzBro", "kind": "tip",
+    "title": "Ne pas monter d'âge avec l'ennemi aux portes",
+    "context": "Maliens contre Écossais, fin d'âge féodal",
+    "steps": [],
+    "fr": "Arrêter la production militaire pour monter d'âge alors que l'armée adverse est bien plus grande est trop risqué. Continue de produire tant que la pression est là, et vends or ou bois au marché si la nourriture manque.",
+    "en": "Stopping military production to age up while the enemy army is much bigger is too risky. Keep producing while the pressure is on, and sell gold or wood at the market if food runs out.",
+    "tags": ["montee d'age", "defense", "marche", "decision"], "level": "mid"
+  },
+  {
+    "video": "2SA7No8aMlk", "channel": "FitzBro", "kind": "tip",
+    "title": "Céder les cerfs coûte de la nourriture",
+    "context": "Maliens, boom vaches et mines à ciel ouvert",
+    "steps": [],
+    "fr": "Rester chez soi sur les moutons et laisser les cerfs de la carte à l'adversaire affaiblit l'économie de nourriture sur la durée. Sous pression, le joueur malien s'est retrouvé sans nourriture pour produire.",
+    "en": "Staying home on sheep and leaving map deer to the opponent weakens food income over time. Under pressure, the Malian player ended up without food to produce.",
+    "tags": ["maliens", "chasse", "economie", "carte"], "level": "low"
+  },
+  {
+    "video": "2SA7No8aMlk", "channel": "FitzBro", "kind": "tip",
+    "title": "Éclairer juste après la montée d'âge",
+    "context": "Toutes civilisations, transition féodale",
+    "steps": [],
+    "fr": "Juste après avoir monté d'âge, envoie l'éclaireur voir la base adverse. Les bâtiments repérés, comme une écurie et une caserne, indiquent quelle défense t'attend.",
+    "en": "Right after aging up, send your scout to the enemy base. The buildings you see, like a stable and a barracks, tell you what defense is waiting.",
+    "tags": ["scouting", "montee d'age", "lecture"], "level": "low"
+  },
+  {
+    "video": "2SA7No8aMlk", "channel": "FitzBro", "kind": "tip",
+    "title": "Ne pas s'avancer sans voie de repli",
+    "context": "Bataille au centre de la carte, King of the Hill",
+    "steps": [],
+    "fr": "Emmener son armée au milieu de la carte d'où elle ne peut rentrer sans traverser l'armée adverse est très risqué. Contre une armée écossaise mixte et plus nombreuse, il vaut mieux défendre près de chez soi.",
+    "en": "Taking your army to the middle of the map where it cannot retreat without crossing the enemy army is very risky. Against a larger mixed Scots army, defend closer to home.",
+    "tags": ["positionnement", "bataille", "repli"], "level": "low"
+  },
+  {
+    "video": "FKCWMV64Jio", "channel": "FitzBro", "kind": "build",
+    "title": "Écossais : château rapide vers Border Reivers",
+    "context": "Écossais contre Dynastie abbasside, King of the Hill, build partiel",
+    "steps": [
+      "Envoyer des villageois chasser les cerfs dès l'âge sombre",
+      "Rechercher les techniques de survie à l'âge sombre",
+      "Produire du bétail des Highlands à la maison-tour et l'envoyer sur les baies",
+      "Monter à l'âge féodal tard avec seulement deux villageois sur le monument",
+      "Cliquer l'âge des châteaux vers 6 min 30 avec huit villageois sur le monument",
+      "Construire tout de suite le mustering hall",
+      "Mettre une vingtaine de villageois sur la nourriture",
+      "Recruter les Border Reivers et sortir les Kirkmen pour ramasser les reliques"
+    ],
+    "fr": "L'Écossais joue un âge sombre très gourmand sur les cerfs et le bétail, monte à l'âge féodal tard puis enchaîne presque aussitôt sur l'âge des châteaux. Le mustering hall et la nourriture accumulée sortent vite une armée de Border Reivers.",
+    "en": "The Scots player plays a very greedy Dark Age on deer and cattle, reaches Feudal late and clicks Castle almost immediately. The mustering hall and stored food quickly produce a Border Reiver army.",
+    "tags": ["ecossais", "fast castle", "border reiver", "build"], "level": "high"
+  },
+  {
+    "video": "FKCWMV64Jio", "channel": "FitzBro", "kind": "reflex",
+    "title": "L'adversaire récolte de la pierre : boom sans crainte",
+    "context": "Scouting en début de partie",
+    "steps": [],
+    "fr": "Si tu vois l'adversaire récolter de la pierre tôt, il prépare un second centre-ville et n'enverra pas de pression. Tu peux alors jouer très économique ou partir vers un château rapide.",
+    "en": "If you see the opponent mining stone early, they are preparing a second town center and will not send pressure. You can then play very greedy or go for a fast Castle.",
+    "tags": ["scouting", "2tc", "boom", "lecture"], "level": "mid"
+  },
+  {
+    "video": "FKCWMV64Jio", "channel": "FitzBro", "kind": "counter",
+    "title": "Pas de chameaux contre les Border Reivers",
+    "context": "Dynastie abbasside contre Écossais, âge des châteaux",
+    "steps": [
+      "Fermer la base par des murs dès que l'âge des châteaux écossais est repéré",
+      "Ne pas produire de cavalerie à distance ni de chameaux : les Border Reivers ont un bonus contre eux",
+      "Ne pas les poursuivre : ils reculent en tirant au pistolet",
+      "Préférer des archers avec quelques cavaliers devant"
+    ],
+    "fr": "Les Border Reivers excellent contre la cavalerie à distance et détruisent les chameaux. Les poursuivre fait perdre des unités une par une ; il vaut mieux se fermer et répondre avec des archers.",
+    "en": "Border Reivers excel against ranged cavalry and shred camels. Chasing them bleeds units one by one; wall up and answer with archers instead.",
+    "tags": ["abbassides", "ecossais", "border reiver", "chameau"], "level": "mid"
+  },
+  {
+    "video": "FKCWMV64Jio", "channel": "FitzBro", "kind": "tip",
+    "title": "Abbassides : aile économique et second TC moins cher",
+    "context": "Dynastie abbasside, âge féodal",
+    "steps": [],
+    "fr": "Monter avec l'aile économique débloque le Croissant fertile, qui réduit le coût des bâtiments économiques et des maisons, centre-ville compris. Les villageois abbassides coûtent aussi moins cher. Récolter juste la pierre nécessaire évite de gaspiller.",
+    "en": "Aging up with the economic wing unlocks Fertile Crescent, which cuts the cost of economic buildings and houses, town center included. Abbasid villagers also cost less. Mining only the stone you need avoids waste.",
+    "tags": ["abbassides", "aile economique", "2tc", "croissant fertile"], "level": "mid"
+  },
+  {
+    "video": "FKCWMV64Jio", "channel": "FitzBro", "kind": "tip",
+    "title": "Punir un âge sombre gourmand",
+    "context": "Contre un adversaire qui chasse loin à l'âge sombre",
+    "steps": [],
+    "fr": "Quand l'adversaire envoie ses villageois chasser loin à l'âge sombre, une attaque de lanciers à cet âge peut le surprendre car personne ne s'y attend. Sans pression, son jeu gourmand rapporte vite.",
+    "en": "When the opponent sends villagers to hunt far away in the Dark Age, a Dark Age spearman rush can surprise them because nobody expects it. Without pressure, their greedy play pays off fast.",
+    "tags": ["age sombre", "rush", "lancier", "pression"], "level": "mid"
+  },
+  {
+    "video": "dpuZS88D_GM", "channel": "Bitcousin", "kind": "reflex",
+    "title": "Lanciers lourds en vue : arbalétriers",
+    "context": "Âge des châteaux, partie classée",
+    "steps": [],
+    "fr": "Quand l'adversaire passe aux lanciers lourds, réponds avec des arbalétriers, éventuellement soutenus par des hommes d'armes.",
+    "en": "When the opponent switches to heavy spearmen, answer with crossbowmen, possibly backed by men-at-arms.",
+    "tags": ["arbaletrier", "lancier lourd", "contre"], "level": "low"
+  }
+]

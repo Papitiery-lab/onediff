@@ -1,0 +1,1442 @@
+[
+ {
+  "video": "y3cyWs7_zM8",
+  "channel": "Palissade",
+  "kind": "counter",
+  "title": "Vikings contre Anglais : casser le réseau de châteaux",
+  "context": "Vikings contre Anglais, âge des châteaux",
+  "steps": [
+   "Si les unités anglaises brillent, reculer.",
+   "Vérifier le nombre d'hommes d'armes et avoir de quoi les percer avant d'engager.",
+   "Abattre avec un ou deux trébuchets la tour qui donne le bonus.",
+   "Engager ensuite avec les Huscarls, hors de l'influence des tours.",
+   "Harceler la base avec la cavalerie pendant ce temps."
+  ],
+  "fr": "Le bonus de vitesse d'attaque du réseau de châteaux rend les combats près des tours anglaises très défavorables. Il faut abattre les tours au trébuchet ou combattre ailleurs.",
+  "en": "The Network of Castles attack speed bonus makes fights near English towers very bad. Take the towers down with trebuchets or fight elsewhere.",
+  "tags": [
+   "vikings",
+   "anglais",
+   "trebuchet",
+   "reseau-de-chateaux"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "y3cyWs7_zM8",
+  "channel": "Palissade",
+  "kind": "reflex",
+  "title": "Ribauldequins : les cibler aux archers",
+  "context": "Contre Anglais, âge des châteaux ou impérial",
+  "steps": [],
+  "fr": "Quand tu entends ou vois un ribauldequin tirer, sélectionne tes archers et détruis-le tout de suite, surtout pas avec la mêlée.",
+  "en": "When a ribauldequin starts firing, select your archers and destroy it at once, never with melee units.",
+  "tags": [
+   "ribauldequin",
+   "archers",
+   "micro"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "y3cyWs7_zM8",
+  "channel": "Palissade",
+  "kind": "reflex",
+  "title": "Raid de chevalier : abriter, produire, reprendre",
+  "context": "Vikings (lanciers produits dans les maisons longues)",
+  "steps": [],
+  "fr": "Quand un chevalier raide ton économie, mets d'abord les villageois à l'abri, puis produis des lanciers sur place avec point de ralliement sur le raid, puis renvoie les villageois au travail. Les villageois seuls ne tuent pas un chevalier.",
+  "en": "When a knight raids your economy, garrison villagers first, then make spearmen on the spot rallied to the raid, then send villagers back to work. Villagers alone cannot kill a knight.",
+  "tags": [
+   "raid",
+   "lanciers",
+   "vikings",
+   "chevalier"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "y3cyWs7_zM8",
+  "channel": "Palissade",
+  "kind": "tip",
+  "title": "Vikings : moins de villageois sur la nourriture",
+  "context": "Vikings, macro",
+  "steps": [],
+  "fr": "Les villageois vikings étant gratuits, inutile de garder les villageois à la nourriture que les autres civs affectent à chaque forum. La répartition doit suivre le coût des unités produites, sinon le bois s'empile.",
+  "en": "Viking villagers are free, so you do not need the food villagers other civs keep per town center. Match villager split to the units you make, or wood piles up.",
+  "tags": [
+   "vikings",
+   "macro",
+   "economie"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "y3cyWs7_zM8",
+  "channel": "Palissade",
+  "kind": "tip",
+  "title": "Ne pas laisser flotter plus de 2000 ressources",
+  "context": "Général, âge des châteaux",
+  "steps": [],
+  "fr": "Si une ressource dépasse 2000 sans projet d'aller en Impérial, c'est un problème : ajouter des bâtiments de production et dépenser.",
+  "en": "If any resource is above 2000 and you are not deliberately saving for Imperial, add production buildings and spend it.",
+  "tags": [
+   "macro",
+   "depense",
+   "production"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "y3cyWs7_zM8",
+  "channel": "Palissade",
+  "kind": "tip",
+  "title": "Atteindre la population max avant l'Impérial",
+  "context": "Vikings, âge des châteaux",
+  "steps": [],
+  "fr": "En position d'attente, produire d'abord l'armée jusqu'à la population maximale, puis passer en Impérial avec le surplus.",
+  "en": "When holding position, fill your population with army first, then use the surplus to age up to Imperial.",
+  "tags": [
+   "imperial",
+   "population",
+   "macro"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "y3cyWs7_zM8",
+  "channel": "Palissade",
+  "kind": "tip",
+  "title": "Deux groupes de contrôle : armée et siège",
+  "context": "Général, micro",
+  "steps": [],
+  "fr": "Garder l'armée sur le groupe 1 et le siège sur le groupe 2 pour éviter que la sélection de toute l'armée détourne les trébuchets de leur cible.",
+  "en": "Keep the army on control group 1 and siege on group 2 so select-all does not pull trebuchets off their target.",
+  "tags": [
+   "groupes-de-controle",
+   "micro",
+   "siege"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "y3cyWs7_zM8",
+  "channel": "Palissade",
+  "kind": "reflex",
+  "title": "Changer de ressource sans perdre la charge",
+  "context": "Général, gestion des villageois",
+  "steps": [],
+  "fr": "Quand tu déplaces beaucoup de villageois chargés vers une autre ressource, fais-leur d'abord déposer ce qu'ils portent avec la commande de dépôt.",
+  "en": "Before moving many loaded villagers to another resource, use the drop-off command so what they carry is not lost.",
+  "tags": [
+   "villageois",
+   "macro",
+   "astuce"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "y3cyWs7_zM8",
+  "channel": "Palissade",
+  "kind": "plan",
+  "title": "Roi de la colline : tenir le centre",
+  "context": "Carte Roi de la colline, Vikings avec monument au centre",
+  "steps": [
+   "Construire le monument fort (château de Valdemar) au centre, avec au moins huit villageois pour aller vite.",
+   "Capturer le lieu sacré dès que la position est consolidée pour lancer le compte à rebours.",
+   "Jouer infanterie lourde, tireurs qui frappent fort et siège plutôt que de la cavalerie.",
+   "Murer les accès et ajouter des donjons.",
+   "Envoyer un éclaireur voir la composition et le boom adverses, puis s'adapter."
+  ],
+  "fr": "Une fois installé en haut, la partie est défensive : fortifier, prendre le lieu sacré au plus tôt et scouter pour s'adapter.",
+  "en": "Once on top of the hill, play defensively: fortify, capture the sacred site early and keep scouting to adapt.",
+  "tags": [
+   "roi-de-la-colline",
+   "defense",
+   "lieu-sacre",
+   "vikings"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "y3cyWs7_zM8",
+  "channel": "Palissade",
+  "kind": "tip",
+  "title": "Carte fermée : boom ; carte ouverte : agression",
+  "context": "Choix de stratégie selon la carte",
+  "steps": [],
+  "fr": "Sur une carte fermée, développer l'économie ; sur une carte ouverte, mettre la pression, notamment avec beaucoup de cavalerie.",
+  "en": "On closed maps boom; on open maps be aggressive, especially with lots of cavalry.",
+  "tags": [
+   "carte",
+   "strategie"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "gWufa6SHXNI",
+  "channel": "Swaggy",
+  "kind": "build",
+  "title": "Tughlaq : éléphant de raid rapide et fort avancé",
+  "context": "Dynastie Tughlaq (partiel : l'ordre détaillé est dans une autre vidéo)",
+  "steps": [
+   "Sortir vite un éléphant de raid et harceler les villageois.",
+   "Si les baies sont bloquées, passer leurs villageois sur les moutons ; miner la pierre sous le forum.",
+   "Envoyer les villageois en avant seulement quand l'adversaire ne regarde pas la zone.",
+   "Poser le fort près de son forum, sur ses sources de nourriture et d'or, en le protégeant avec les éléphants.",
+   "Améliorer le fort au niveau 2 pour passer de 6 à 9 guerriers amirs.",
+   "Construire la forge et des archeries.",
+   "Mettre les archers dans des béliers et détruire le forum et le monument."
+  ],
+  "fr": "Un éléphant de raid précoce gêne l'économie, puis un fort posé en douce près du forum ennemi prive l'adversaire de nourriture et d'or avant le coup de grâce aux béliers.",
+  "en": "An early Raider elephant disrupts the economy, then a sneaky forward fort denies food and gold before rams finish the game.",
+  "tags": [
+   "tughlaq",
+   "fort-rush",
+   "elephant",
+   "agression"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "gWufa6SHXNI",
+  "channel": "Swaggy",
+  "kind": "counter",
+  "title": "Tughlaq contre Dynastie Jin : priver de nourriture",
+  "context": "Tughlaq contre Jin (Pagodes de fer), carte défavorable au fort rush",
+  "steps": [
+   "Cacher l'écurie au fond de sa base et garder l'éléphant de raid pour repousser le harcèlement.",
+   "Contourner la vision adverse pour poser le premier fort.",
+   "Utiliser les éléphants pour interdire le sanglier et les autres sources de nourriture, puis poser un second fort.",
+   "Faire des casernes en plus des archeries pour protéger les villageois des pagodes.",
+   "Monter à l'âge des châteaux, améliorer les lanciers, ajouter des arbalétriers.",
+   "Attaquer en masse en continuant à viser ses villageois à la nourriture."
+  ],
+  "fr": "Même contre les pagodes de fer, des forts posés sur la nourriture puis une armée de lanciers, arbalétriers et guerriers amirs à l'âge des châteaux étouffent le Jin.",
+  "en": "Even against Iron Pagodas, forts on food sources followed by Castle Age spearmen, crossbows and Amir warriors starve Jin out.",
+  "tags": [
+   "tughlaq",
+   "jin",
+   "lanciers",
+   "fort"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "gWufa6SHXNI",
+  "channel": "Swaggy",
+  "kind": "reflex",
+  "title": "Cavalerie en masse : remplacer une archerie par une caserne",
+  "context": "Tughlaq ou civ d'archers contre cavalerie lourde",
+  "steps": [],
+  "fr": "Quand l'adversaire masse de la cavalerie, construis une archerie et une caserne (ou deux casernes) au lieu de deux archeries.",
+  "en": "When the opponent masses cavalry, build one archery range and one barracks (or two barracks) instead of two ranges.",
+  "tags": [
+   "lanciers",
+   "cavalerie",
+   "composition"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "gWufa6SHXNI",
+  "channel": "Swaggy",
+  "kind": "tip",
+  "title": "Décider du fort rush selon la carte",
+  "context": "Tughlaq, choix d'ouverture",
+  "steps": [],
+  "fr": "Le fort rush est bon si la pierre est protégée par ton forum et si la nourriture adverse est excentrée ; il est mauvais si toutes ses ressources sont collées à son forum.",
+  "en": "Fort rushing is good when your stone is covered by your town center and enemy food is spread away; it is bad when his resources sit under his town center.",
+  "tags": [
+   "tughlaq",
+   "carte",
+   "fort-rush"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "gWufa6SHXNI",
+  "channel": "Swaggy",
+  "kind": "tip",
+  "title": "Patrouiller l'éclaireur sur la ressource clé",
+  "context": "Après avoir pris le contrôle d'une zone",
+  "steps": [],
+  "fr": "Laisser l'éclaireur patrouiller sur la nourriture dont l'adversaire a besoin pour voir tout de suite une reprise ou un passage d'âge rapide.",
+  "en": "Keep your scout patrolling the food source the enemy needs to spot a retake or fast age-up immediately.",
+  "tags": [
+   "eclaireur",
+   "vision",
+   "deni"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "gWufa6SHXNI",
+  "channel": "Swaggy",
+  "kind": "tip",
+  "title": "Annuler l'animation avec le piétinement",
+  "context": "Tughlaq, éléphant de raid",
+  "steps": [],
+  "fr": "Enchaîner une attaque, le piétinement puis une autre attaque pour ajouter les dégâts sans ralentir la cadence.",
+  "en": "Chain an auto attack, trample, then another auto attack to add damage without delaying attack speed.",
+  "tags": [
+   "tughlaq",
+   "micro",
+   "elephant"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer les Écossais : agresser tôt et tuer le bétail",
+  "context": "Contre les Écossais",
+  "steps": [
+   "Ruée de lanciers si ta civ le permet, sinon agression féodale avec des cavaliers légers.",
+   "Abattre le bétail et interdire les cerfs.",
+   "Préparer des archers pour l'arrivée des Border Reivers.",
+   "Enchaîner sur les points forts de ta civ."
+  ],
+  "fr": "Leur économie repose sur le bétail Highland et les cerfs, qui mènent aux Border Reivers. Il faut les gêner avant.",
+  "en": "Their economy relies on Highland cattle and deer leading into Border Reivers. Disrupt them before that.",
+  "tags": [
+   "contre-civ",
+   "ecossais"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer les Vikings : frapper avant leur forge",
+  "context": "Contre les Vikings",
+  "steps": [
+   "Passer d'âge à un autre rythme qu'eux.",
+   "Prendre vétéran et +2 d'attaque à la forge.",
+   "Attaquer pendant que leurs améliorations tournent."
+  ],
+  "fr": "Les améliorations de forge vikings mettent environ cinq minutes à arriver, ce qui ouvre une fenêtre après chaque passage d'âge.",
+  "en": "Viking blacksmith upgrades take about five minutes, leaving a window after each age-up.",
+  "tags": [
+   "contre-civ",
+   "vikings",
+   "timing"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer les Abbassides : interdire pierre puis bois",
+  "context": "Contre les Abbassides",
+  "steps": [
+   "Ruée de lanciers si ta civ le permet.",
+   "Les chasser de la pierre pour forcer l'aile militaire et retarder le second forum.",
+   "Sinon, attaquer leurs bûcherons."
+  ],
+  "fr": "Retarder leur second forum ou leur couper le bois bloque à la fois les fermes et l'armée.",
+  "en": "Delay their second town center or deny wood so they can neither farm nor make army.",
+  "tags": [
+   "contre-civ",
+   "abbassides"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer les Ayyoubides : tout sur leur or",
+  "context": "Contre les Ayyoubides",
+  "steps": [
+   "Attaquer leur mine d'or pour bloquer l'âge des châteaux.",
+   "S'ils y arrivent avec beaucoup de nourriture, rester en féodal plus longtemps.",
+   "Quand leur nourriture s'épuise, frapper leur sortie ou passer soi-même à l'âge 3."
+  ],
+  "fr": "Ils aiment monter vite en châteaux ; l'agression précoce sur l'or puis un passage d'âge retardé les gêne.",
+  "en": "They like to fast castle; early aggression on gold then a delayed Castle Age hurts them.",
+  "tags": [
+   "contre-civ",
+   "ayyoubides"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer les Byzantins : leur refuser les baies",
+  "context": "Contre les Byzantins",
+  "steps": [
+   "Jouer lanciers, cavaliers légers et archers, à adapter à leur composition.",
+   "Interdire les deuxième et troisième baies.",
+   "Attaquer au moment où ils passent aux fermes, ou avec un timing d'âge 3.",
+   "Tant qu'ils s'obstinent sur les baies, rester en féodal."
+  ],
+  "fr": "Leur deuxième et troisième emplacement de baies sont difficiles à tenir : c'est là qu'il faut agresser.",
+  "en": "Their second and third berry spots are hard to secure, so attack there.",
+  "tags": [
+   "contre-civ",
+   "byzantins"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer les Macédoniens : les forcer à changer d'unités",
+  "context": "Contre les Macédoniens",
+  "steps": [
+   "Gêner leur récolte d'or.",
+   "S'ils partent sur des hommes d'armes en féodal, monter en châteaux avec arbalétriers ou chevaliers.",
+   "Alterner les menaces pour leur faire repayer des améliorations.",
+   "Éviter un long féodal à base d'archers contre archers."
+  ],
+  "fr": "Ils investissent beaucoup d'argent dans chaque type d'unité, donc changer de composition leur coûte cher.",
+  "en": "They sink a lot of silver into each unit type, so switching compositions is costly.",
+  "tags": [
+   "contre-civ",
+   "macedoniens"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer les Chinois : sanglier et transition fermes",
+  "context": "Contre les Chinois",
+  "steps": [
+   "Leur interdire le sanglier.",
+   "S'ils prennent la dynastie Song tôt, simplement passer d'âge.",
+   "Lancer le all-in quand ils commencent à fermer."
+  ],
+  "fr": "Leur point faible est le passage aux greniers et aux fermes, très cher, vers 18 à 24 minutes.",
+  "en": "Their weak point is the expensive switch to granaries and farms around 18 to 24 minutes.",
+  "tags": [
+   "contre-civ",
+   "chinois"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer la Dynastie Jin : ne pas courir après",
+  "context": "Contre la Dynastie Jin",
+  "steps": [
+   "Éviter trop d'infanterie sauf avec deux forums.",
+   "Préparer un bon âge des châteaux et un boom.",
+   "Les harceler sans subir de pertes face à leurs défenseurs et leurs raids."
+  ],
+  "fr": "Civ de raid et de cavalerie, faible sur carte fermée. Il faut jouer ses propres forces au lieu de la poursuivre.",
+  "en": "A raid and cavalry civ that struggles on closed maps. Play your own strengths instead of chasing it.",
+  "tags": [
+   "contre-civ",
+   "jin"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer Zhu Xi : quitter vite le féodal",
+  "context": "Contre l'Héritage de Zhu Xi",
+  "steps": [
+   "Placer de bons raids puis passer à l'âge des châteaux.",
+   "Contre les poussées de Zhuge Nu, des hommes d'armes avec armure à distance.",
+   "Continuer en châteaux ou Impérial."
+  ],
+  "fr": "Ses unités gratuites rendent le féodal contre féodal très mauvais.",
+  "en": "Their free units make a Feudal versus Feudal fight a losing one.",
+  "tags": [
+   "contre-civ",
+   "zhu-xi"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer Delhi : sites sacrés et or",
+  "context": "Contre le Sultanat de Delhi",
+  "steps": [
+   "Leur contester les sites sacrés.",
+   "Interdire l'or et tuer des villageois avant qu'ils aient une dizaine d'érudits.",
+   "Contre les éléphants de guerre de mêlée, arbalétriers ; contre les éléphants à tourelle, cavaliers légers."
+  ],
+  "fr": "Les sites sacrés et les érudits nourrissent leur économie de technologies ; les bloquer en féodal affaiblit beaucoup la civ.",
+  "en": "Sacred sites and scholars drive their economy; denying them in Feudal weakens the civ a lot.",
+  "tags": [
+   "contre-civ",
+   "delhi"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer Tughlaq : les bloquer à un forum",
+  "context": "Contre la Dynastie Tughlaq",
+  "steps": [
+   "Agresser dès l'âge sombre ou féodal pour la maintenir à un forum.",
+   "Contre les éléphants de raid, faire des chevaliers à l'âge des châteaux.",
+   "Placer un timing en châteaux et ne pas la laisser atteindre l'Impérial."
+  ],
+  "fr": "Très forte en Impérial avec archers et éléphants de raid ; il faut l'agresser tôt.",
+  "en": "Very strong in Imperial with archers plus Raider elephants; pressure it early.",
+  "tags": [
+   "contre-civ",
+   "tughlaq"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer les Anglais : couper les bois et la Tour blanche",
+  "context": "Contre les Anglais",
+  "steps": [
+   "Contre une ruée d'arcs longs et lanciers, quelques cavaliers légers pour forcer des lanciers puis masse d'archers.",
+   "Contre deux forums, agression féodale avec cavaliers légers et archers.",
+   "Interdire les bois avec tours et pression.",
+   "Harceler à la construction de la Tour blanche pour qu'elle ne sécurise pas de bois."
+  ],
+  "fr": "Sans bois, ils ne peuvent ni fermer ni faire d'arcs longs. Attention aux ruées d'arcs longs depuis le hall du conseil.",
+  "en": "Without wood they can neither farm nor mass longbows. Watch for council hall longbow rushes.",
+  "tags": [
+   "contre-civ",
+   "anglais"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer Lancaster : ne pas laisser masser les Earl's Guard",
+  "context": "Contre la Maison de Lancaster",
+  "steps": [
+   "Faire quelques dégâts en féodal.",
+   "Ne pas être le dernier à passer à l'âge 3.",
+   "Option : boom à deux forums puis châteaux rapides.",
+   "Option : all-in à l'âge 3 avec du siège."
+  ],
+  "fr": "Leurs dagues abattent très vite villageois et arbalétriers ; la civ défend bien avec un donjon par âge.",
+  "en": "Their throwing daggers kill villagers and crossbows very fast and the civ defends well with keeps.",
+  "tags": [
+   "contre-civ",
+   "lancaster"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer les Français : raids de cavaliers légers",
+  "context": "Contre les Français",
+  "steps": [
+   "Écurie tôt et raids sur or et cerfs, sans éclaireur dans le même groupe.",
+   "Six cavaliers légers tuent un villageois d'un coup, trois en deux coups.",
+   "Lanciers pour défendre.",
+   "Âge des châteaux assez vite, puis arbalétriers et chevaliers.",
+   "Si c'est impossible, long féodal en contre-composition en raidant derrière son attaque."
+  ],
+  "fr": "Ils font des chevaliers ; il faut les contre-unités et frapper leur or et leurs cerfs avec des cavaliers légers, plus rapides.",
+  "en": "They make knights; use counters and raid their gold and deer with faster horsemen.",
+  "tags": [
+   "contre-civ",
+   "francais",
+   "raid"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer Jeanne d'Arc : défendre serré",
+  "context": "Contre Jeanne d'Arc",
+  "steps": [
+   "Base compacte avec forums, tours, murs et goulots qui gênent les chevaliers.",
+   "Monter vers des arbalétriers (environ 14 pour abattre un chevalier d'une salve).",
+   "Écurie féodale pour harceler son or et ses cerfs sans s'engager."
+  ],
+  "fr": "Il faut refuser les combats qu'elle cherche et la laisser venir sur ta défense.",
+  "en": "Refuse the fights she wants and let her come into your defences.",
+  "tags": [
+   "contre-civ",
+   "jeanne"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer les Templiers : gêner le second forum",
+  "context": "Contre les Templiers",
+  "steps": [
+   "Interdire des ressources à l'âge sombre avec des lanciers.",
+   "Couper le bois ou abattre le second forum aux béliers, surtout avec un bon spawn chez eux.",
+   "Intercepter les pèlerins."
+  ],
+  "fr": "Leur économie s'envole avec forteresses et pèlerins ; il faut agir tôt.",
+  "en": "Fortresses and pilgrims make them explode late, so act early.",
+  "tags": [
+   "contre-civ",
+   "templiers"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer le Saint-Empire : arbalétriers au timing",
+  "context": "Contre le Saint-Empire",
+  "steps": [
+   "Se méfier tôt de leur économie.",
+   "Monter à l'âge des châteaux à peu près en même temps.",
+   "Produire des arbalétriers.",
+   "Leur refuser les reliques."
+  ],
+  "fr": "Contre le Burgrave et ses hommes d'armes d'âge 3, seuls les arbalétriers répondent vraiment.",
+  "en": "Against Burgrave Age III men-at-arms, only crossbows really answer.",
+  "tags": [
+   "contre-civ",
+   "saint-empire",
+   "arbaletriers"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer l'Ordre du Dragon : contres directs uniquement",
+  "context": "Contre l'Ordre du Dragon",
+  "steps": [
+   "Contre lanciers, archers.",
+   "Contre arbalétriers, cavaliers légers ou archers.",
+   "Contre hommes d'armes, arbalétriers.",
+   "Contre chevaliers, beaucoup d'arbalétriers."
+  ],
+  "fr": "Leurs unités très statistiques ne craignent que les vrais contres.",
+  "en": "Their high-stat units only fear hard counters.",
+  "tags": [
+   "contre-civ",
+   "ordre-du-dragon"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer les Japonais : all-in sur l'or",
+  "context": "Contre les Japonais",
+  "steps": [
+   "Attaquer leur or et leurs ressources.",
+   "Combattre tant qu'ils sont en féodal.",
+   "Se méfier des samouraïs à l'âge sombre."
+  ],
+  "fr": "Ils veulent atteindre les châteaux et leurs bons archers arrivent tard.",
+  "en": "They want Castle Age and their good archers come late.",
+  "tags": [
+   "contre-civ",
+   "japonais"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer les Sengoku : chasser les yatai et finir en châteaux",
+  "context": "Contre les Sengoku",
+  "steps": [
+   "Envoyer trois ou quatre cavaliers légers chasser les yatai.",
+   "Monter en châteaux.",
+   "Tout engager à l'âge 3 sans laisser la partie durer."
+  ],
+  "fr": "Civ lente qui devient très forte en Impérial.",
+  "en": "A slow civ that becomes very strong in Imperial.",
+  "tags": [
+   "contre-civ",
+   "sengoku"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer les Maliens : dégâts précoces ou boom",
+  "context": "Contre les Maliens",
+  "steps": [
+   "Civ économique : deux forums sans trop subir, l'avantage vient après 20 à 25 minutes.",
+   "Civ agressive : ruée ou pression féodale puis timing d'âge 3.",
+   "Leur refuser la deuxième mine à ciel ouvert et les vaches.",
+   "Ne pas rester coincé dans un âge ; en long féodal, faire de grosses armées contre leurs javelots."
+  ],
+  "fr": "Économie énorme : soit on les dépasse par le boom, soit on les frappe tôt.",
+  "en": "Huge economy: either out-boom them or hit early.",
+  "tags": [
+   "contre-civ",
+   "maliens"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer les Mongols : bien défendre le début",
+  "context": "Contre les Mongols",
+  "steps": [
+   "Ne pas les laisser prendre l'avance (commerce, agression, rush de tours).",
+   "Défendre puis jouer normalement.",
+   "Chercher un timing en châteaux avant leur Impérial."
+  ],
+  "fr": "Ils n'ont pas beaucoup de bonus économiques mais attaquent fort tôt.",
+  "en": "They have few economic bonuses but strong early attacks.",
+  "tags": [
+   "contre-civ",
+   "mongols"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer la Horde d'Or : pas de fin de partie",
+  "context": "Contre la Horde d'Or",
+  "steps": [
+   "Lui refuser la pierre.",
+   "Frapper ses ovoos et ses cerfs en féodal.",
+   "Terminer avant l'Impérial."
+  ],
+  "fr": "La production par lots de trois la rend écrasante tard.",
+  "en": "Triple batch production makes it overwhelming late.",
+  "tags": [
+   "contre-civ",
+   "horde-d-or"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer les Ottomans : écoles militaires et soigneurs",
+  "context": "Contre les Ottomans",
+  "steps": [
+   "Frapper les écoles militaires.",
+   "Tuer les soigneurs en féodal.",
+   "Soit fast castle sans subir de pertes, soit agression féodale ; éviter la fin de partie."
+  ],
+  "fr": "Leur mise en place par les écoles militaires est très lente.",
+  "en": "Their military school setup is very slow.",
+  "tags": [
+   "contre-civ",
+   "ottomans"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer les Rus : surveiller le pic vers 14 minutes",
+  "context": "Contre les Rus",
+  "steps": [
+   "Identifier la stratégie (chasse professionnelle, deux forums, agression, Impérial rapide).",
+   "Lanciers à l'âge sombre sur les cabanes de chasse et la pierre.",
+   "Cibler les moines guerriers pendant le combat.",
+   "S'ils ont deux forums, gêner le second puis placer un timing d'âge 3."
+  ],
+  "fr": "Civ flexible : il faut scouter. Moines guerriers et milice forment un pic très dangereux vers 14 minutes.",
+  "en": "A flexible civ, so scout. Warrior monks with militia spike hard around 14 minutes.",
+  "tags": [
+   "contre-civ",
+   "rus"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "7E7CSySsmsk",
+  "channel": "Valdy",
+  "kind": "plan",
+  "title": "2v2 ouvert : un joueur infanterie, un joueur chevaliers",
+  "context": "2v2, carte ouverte (exemple Japon + France sur Arabie)",
+  "steps": [
+   "Infanterie : lanciers et archers en féodal, pression pour que les lanciers adverses n'atteignent pas l'allié.",
+   "Chevaliers : en produire un maximum, éviter les grands combats, raider et prendre la carte.",
+   "Rester assez proches pour saisir un bon combat.",
+   "Accumuler les petits échanges gagnants, surtout sur les lanciers.",
+   "Le joueur infanterie passe à l'âge 3 en premier et attaque avec l'avance d'amélioration.",
+   "Le joueur chevaliers passe ensuite, après un combat gagné."
+  ],
+  "fr": "Le joueur infanterie protège son allié aux chevaliers, qui garde son or et ses cerfs, accumule sa cavalerie puis raide.",
+  "en": "The infantry player covers the knight ally, who keeps gold and deer, builds up cavalry and then raids.",
+  "tags": [
+   "2v2",
+   "equipe",
+   "japon",
+   "francais"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "7E7CSySsmsk",
+  "channel": "Valdy",
+  "kind": "reflex",
+  "title": "Ennemi lanciers et arcs longs : ne faire que des archers",
+  "context": "2v2 féodal, archers contre lanciers et arcs longs",
+  "steps": [],
+  "fr": "Quand les adversaires font lanciers et archers longs et que ton allié a la cavalerie, masse des archers et dis-le-lui, sans ajouter de lanciers.",
+  "en": "When enemies make spears and longbows and your ally has cavalry, mass archers, call it out, and do not add spears.",
+  "tags": [
+   "2v2",
+   "archers",
+   "composition",
+   "communication"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "7E7CSySsmsk",
+  "channel": "Valdy",
+  "kind": "reflex",
+  "title": "Impossible de défendre : aller faire des dégâts",
+  "context": "2v2 et 1v1",
+  "steps": [],
+  "fr": "Quand tu subis des dégâts que tu ne peux pas empêcher, va en infliger sur son économie au lieu de t'entêter à défendre.",
+  "en": "If you take damage you cannot stop, go deal damage to their economy instead.",
+  "tags": [
+   "raid",
+   "echange"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "7E7CSySsmsk",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Lire l'or ennemi pour prévoir son passage d'âge",
+  "context": "Âge sombre",
+  "steps": [],
+  "fr": "Cliquer sur la mine adverse montre l'or déjà extrait : avec environ 40 par minute et par villageois, on estime quand il montera d'âge.",
+  "en": "Click the enemy gold vein to see how much was mined; at about 40 per minute per villager you can predict the age-up.",
+  "tags": [
+   "scouting",
+   "timing",
+   "or"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "7E7CSySsmsk",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Archers d'âge 3 contre unités féodales",
+  "context": "Âge des châteaux contre âge féodal (exemple Yumi japonais)",
+  "steps": [
+   "Passer à l'âge des châteaux avant l'adversaire.",
+   "Lancer tout de suite vétéran et l'attaque à distance à la forge.",
+   "Retenir l'armée pendant la recherche.",
+   "Attaquer dès que c'est fini, en visant d'abord les lanciers pour libérer la cavalerie alliée."
+  ],
+  "fr": "Des archers avec vétéran et +2 à la forge contre un adversaire encore féodal offrent un timing très meurtrier, même sur des unités blindées.",
+  "en": "Archers with veteran and +2 attack against a Feudal opponent are a deadly timing, even into armored units.",
+  "tags": [
+   "timing",
+   "archers",
+   "ameliorations"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "7E7CSySsmsk",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Toujours une tour sur les ressources avancées",
+  "context": "Ressources vers l'avant de la carte",
+  "steps": [],
+  "fr": "La tour donne la vision pour placer l'armée ; les murs, eux, font gagner du temps, surtout entre les bords de carte à l'arrière.",
+  "en": "A tower gives vision to position your army; walls buy time, especially between map edges at the back.",
+  "tags": [
+   "tour",
+   "mur",
+   "vision",
+   "defense"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "7E7CSySsmsk",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Choisir le duo selon la carte",
+  "context": "2v2, sélection des civs",
+  "steps": [],
+  "fr": "Carte ouverte : une civ à chevaliers et une à infanterie rapide. Carte fermée : civs de boom ou fast castle avec une civ féodale forte. Carte à couloirs : civs autonomes.",
+  "en": "Open maps: a knight civ plus a fast infantry civ. Closed maps: boom or fast castle civ plus a strong Feudal civ. Lane maps: self-sufficient civs.",
+  "tags": [
+   "2v2",
+   "civ",
+   "carte",
+   "draft"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "7E7CSySsmsk",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Attaquer en continu pour éviter les raids",
+  "context": "Général",
+  "steps": [],
+  "fr": "Multiplier les petits accrochages fait boule de neige, et un adversaire occupé à défendre ne peut pas te raider.",
+  "en": "Frequent small skirmishes snowball, and an opponent busy defending cannot raid you.",
+  "tags": [
+   "pression",
+   "initiative"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "DGW0mPhA4do",
+  "channel": "Valdy",
+  "kind": "build",
+  "title": "Vikings : ouverture à deux forums",
+  "context": "Vikings (partiel, non optimisé selon l'auteur)",
+  "steps": [
+   "Ouvrir avec 6 villageois à la nourriture et 2 à l'or.",
+   "Construire une maison longue pour augmenter la population.",
+   "Une fois la nourriture pour le passage d'âge réunie, basculer la nourriture vers bois et pierre (environ 4 à la pierre).",
+   "Construire le monument féodal qui donne les Shield Maidens.",
+   "Poser le second forum, par exemple sur un troupeau de cerfs.",
+   "Enchaîner les maisons longues pour ne pas être bloqué en population.",
+   "Sécuriser l'or puis passer à l'âge des châteaux (atteint ici vers 8:45)."
+  ],
+  "fr": "Les villageois gratuits permettent de passer tout le monde au bois et à la pierre pour un second forum très tôt.",
+  "en": "Free villagers let you move everyone to wood and stone for a very early second town center.",
+  "tags": [
+   "vikings",
+   "build",
+   "2tc",
+   "boom"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "DGW0mPhA4do",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Vikings : maisons longues en continu",
+  "context": "Vikings, macro",
+  "steps": [],
+  "fr": "Garder trois ou quatre villageois au bois pour enchaîner les maisons longues, sinon la population de villageois se bloque vite à deux forums.",
+  "en": "Keep three or four villagers on wood to chain long houses, or villager population caps quickly on two town centers.",
+  "tags": [
+   "vikings",
+   "macro",
+   "population"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "DGW0mPhA4do",
+  "channel": "Valdy",
+  "kind": "reflex",
+  "title": "Vikings sous ruée de lanciers : un peu de bois",
+  "context": "Vikings, âge sombre",
+  "steps": [],
+  "fr": "Si tu subis une ruée de lanciers, mets quelques villageois au bois pour une maison longue et produis juste assez de lanciers avant de monter d'âge.",
+  "en": "Against a spear rush, put a few villagers on wood for a long house and make just enough spearmen before aging up.",
+  "tags": [
+   "vikings",
+   "defense",
+   "lanciers"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "DGW0mPhA4do",
+  "channel": "Valdy",
+  "kind": "plan",
+  "title": "Vikings : un forum agressif ou deux forums défensifs",
+  "context": "Vikings, choix du monument féodal et style",
+  "steps": [
+   "Agression : monument militaire, raids de Berserkers, mélange Huscarls et Berserkers, bosquets sacrés sur les reliques.",
+   "Boom : second forum, Shield Maidens en renfort d'urgence, reliques prises normalement.",
+   "Âge 3 : château de Valdemar pour des palissades très solides.",
+   "Impérial : monter à 220 de population et ajouter canons à main ou arbalétriers."
+  ],
+  "fr": "Deux styles : agression à un forum avec le monument qui améliore Bondi et Berserkers, ou deux forums avec les Shield Maidens.",
+  "en": "Two styles: one town center aggression with the Bondi and Berserker upgrade landmark, or two town centers with Shield Maidens.",
+  "tags": [
+   "vikings",
+   "landmark",
+   "strategie"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "DGW0mPhA4do",
+  "channel": "Valdy",
+  "kind": "reflex",
+  "title": "Bosquet sacré viking : le brûler",
+  "context": "Contre Vikings",
+  "steps": [],
+  "fr": "Quand tu vois un bosquet sacré sur une relique, torche-le : il n'a guère plus de vie qu'une tour et libère la relique.",
+  "en": "When you see a sacred grove on a relic, torch it: it has about tower-level HP and frees the relic.",
+  "tags": [
+   "vikings",
+   "contre",
+   "relique"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "DGW0mPhA4do",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Vikings : lancer les améliorations tôt",
+  "context": "Vikings, âge féodal",
+  "steps": [],
+  "fr": "Les améliorations de maison longue prennent environ cinq minutes, il faut les lancer en avance ; détruire deux bâtiments économiques les accélère.",
+  "en": "Long house upgrades take about five minutes, so start them early; destroying two economic buildings speeds them up.",
+  "tags": [
+   "vikings",
+   "ameliorations",
+   "saga"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "fjSK2ekeprE",
+  "channel": "Valdy",
+  "kind": "plan",
+  "title": "Boucle de valeur : continuer ou changer",
+  "context": "Décision en cours de partie",
+  "steps": [
+   "Vérifier villageois tués, temps d'inactivité, échanges utiles, réactions forcées, carte gagnée.",
+   "Si la valeur est là, ne pas changer et ne pas monter d'âge trop tôt.",
+   "Sinon ajouter l'unité manquante ou changer de composition.",
+   "Face à un mur, se désengager : améliorations économiques, forum ou passage d'âge."
+  ],
+  "fr": "Se demander régulièrement si la stratégie rapporte encore : si oui continuer, sinon adapter la composition, se désengager ou investir.",
+  "en": "Regularly ask whether your strategy still gets value: keep going if yes, otherwise adapt, disengage or invest.",
+  "tags": [
+   "decision",
+   "valeur",
+   "tempo"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "fjSK2ekeprE",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Ottomans contre Français : lanciers et sipahis",
+  "context": "Ottomans contre Français, féodal",
+  "steps": [
+   "Disperser les cerfs adverses et regrouper les siens.",
+   "Ouvrir école militaire, écurie et caserne, murer quand c'est calme.",
+   "Garder les lanciers à la maison et soigner les unités.",
+   "Dès que son armée sort au milieu, raider avec les sipahis.",
+   "Rester en féodal tant que les raids rapportent."
+  ],
+  "fr": "Des lanciers gardent la base contre les chevaliers pendant que les sipahis, plus rapides, raident et chassent.",
+  "en": "Spearmen guard home against knights while faster Sipahis raid and chase.",
+  "tags": [
+   "ottomans",
+   "francais",
+   "sipahi"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "fjSK2ekeprE",
+  "channel": "Valdy",
+  "kind": "build",
+  "title": "Ruée d'homme d'armes puis abbaye des rois",
+  "context": "Anglais contre Ottomans (partiel)",
+  "steps": [
+   "Faire un seul homme d'armes à l'âge sombre et attaquer ses villageois à l'or.",
+   "Récolter de l'or pour l'amélioration des hommes d'armes.",
+   "Passer au féodal avec l'Abbaye des rois.",
+   "Prendre des cerfs avec le feu de camp des hommes d'armes.",
+   "Produire des hommes d'armes avec deux casernes, quelques lanciers, et des tours à la maison.",
+   "Prendre l'armure à distance à la forge puis attaquer son bois et son forum."
+  ],
+  "fr": "Un seul homme d'armes précoce crée de l'inactivité, puis l'infanterie soignée autour du roi fait le reste.",
+  "en": "A single early man-at-arms creates idle time, then healed infantry around the king finishes.",
+  "tags": [
+   "anglais",
+   "homme-d-armes",
+   "agression"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "fjSK2ekeprE",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Sengoku contre Chinois : archers puis chevaliers",
+  "context": "Sengoku contre Chinois (lanciers et cavaliers légers)",
+  "steps": [
+   "Placer les yatai sur le sanglier et les bois, scouter.",
+   "Si caserne vue, annuler l'écurie et faire lanciers et archers.",
+   "Murer les zones vulnérables et gêner son second troupeau de cerfs.",
+   "Arrêter les archers quand le déni ne rapporte plus, étendre l'économie.",
+   "Envoyer les archers loin dans sa base pendant le passage à l'âge 3.",
+   "Passer aux samouraïs montés et prendre les reliques."
+  ],
+  "fr": "Lanciers et archers contrent l'ouverture, puis une bascule vers les châteaux et les samouraïs montés punit les archers chinois.",
+  "en": "Spears and archers counter the opening, then switching to Castle Age mounted samurai punishes Chinese archers.",
+  "tags": [
+   "sengoku",
+   "chinois",
+   "samourai"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "fjSK2ekeprE",
+  "channel": "Valdy",
+  "kind": "reflex",
+  "title": "Il s'entête sur javelots et lanciers : hommes d'armes",
+  "context": "Contre Maliens ou toute civ surinvestie dans des anti-distance",
+  "steps": [],
+  "fr": "Quand l'adversaire surproduit javelots et lanciers, bascule sur des hommes d'armes ; s'il passe aux guerriers Musofadi, reviens aux archers.",
+  "en": "If the opponent overcommits to javelins and spears, switch to men-at-arms; if he moves to Musofadi warriors, go back to archers.",
+  "tags": [
+   "maliens",
+   "composition",
+   "transition"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "fjSK2ekeprE",
+  "channel": "Valdy",
+  "kind": "reflex",
+  "title": "Nouvelle unité inutile à l'ancienne : sacrifier l'armée",
+  "context": "Transition de composition",
+  "steps": [],
+  "fr": "Quand ta nouvelle composition n'a pas besoin des anciennes unités, envoie-les au fond de sa base pour voler de l'idle et couvrir la transition.",
+  "en": "When your new composition does not need the old units, throw them into his base to create idle time and cover the switch.",
+  "tags": [
+   "transition",
+   "raid",
+   "tempo"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "fjSK2ekeprE",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Chercher l'unité unique qui contre tout",
+  "context": "Choix de composition",
+  "steps": [],
+  "fr": "Contre une composition à deux unités, il existe souvent une seule unité qui bat les deux : la produire au lieu de suivre l'habitude de sa civ.",
+  "en": "Against a two-unit composition there is often one unit that beats both: make it instead of your civ's habit.",
+  "tags": [
+   "composition",
+   "contre"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "fjSK2ekeprE",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Disperser les cerfs adverses",
+  "context": "Début de partie",
+  "steps": [],
+  "fr": "Utiliser une unité libre pour éparpiller les cerfs de l'adversaire l'oblige à plus de moulins et ralentit sa récolte.",
+  "en": "Use a spare unit to scatter enemy deer so he needs more mills and gathers slower.",
+  "tags": [
+   "cerfs",
+   "eclaireur",
+   "deni"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "rrAQPrN1l_A",
+  "channel": "Valdy",
+  "kind": "build",
+  "title": "Écossais : bétail puis agression féodale",
+  "context": "Écossais, un forum agressif (partiel, joué contre l'IA)",
+  "steps": [
+   "Construire tôt une tour-maison sur les baies.",
+   "Envoyer les trois villageois de l'or et produire du bétail (75 nourriture, 25 or).",
+   "Passer au féodal avec l'Abbaye des Îles.",
+   "Mettre environ 12 villageois au bois.",
+   "Construire le Mustering Hall, puis écurie, archerie ou caserne.",
+   "Forge : armure à distance et attaque des archers.",
+   "Âge 3 avec Snowdon Gate, puis hommes d'armes et Border Reivers."
+  ],
+  "fr": "Une tour sur les baies protège le bétail Highland, dont la nourriture finance ensuite archers et hommes d'armes.",
+  "en": "A tower house on the berries protects Highland cattle, whose food then funds archers and men-at-arms.",
+  "tags": [
+   "ecossais",
+   "build",
+   "betail",
+   "agression"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "rrAQPrN1l_A",
+  "channel": "Valdy",
+  "kind": "plan",
+  "title": "Écossais : Highlands pour attaquer, Lowlands pour défendre",
+  "context": "Écossais, choix des monuments et technologies",
+  "steps": [
+   "Agression : maximiser le bétail et prendre les technologies de vitesse et de dégâts.",
+   "Deux forums : limiter le bétail au début, prendre les Lowlands, les étangs à poissons et le clergé.",
+   "Utiliser les levées du Mustering Hall pour un timing ou en cas d'attaque.",
+   "Fin de partie : couleuvrines et taxmen (canons à main)."
+  ],
+  "fr": "Les monuments Highlands augmentent la limite de bétail et servent l'agression ; les Lowlands servent le jeu à deux forums.",
+  "en": "Highlands landmarks raise the cattle cap and suit aggression; Lowlands suit a two town center game.",
+  "tags": [
+   "ecossais",
+   "landmark",
+   "strategie"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "rrAQPrN1l_A",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contre Écossais : lanciers sur l'or et la tour",
+  "context": "Contre Écossais, début de partie",
+  "steps": [
+   "Ruer avec des lanciers sur l'or ou la tour-maison.",
+   "Harceler le bétail avec des cavaliers légers."
+  ],
+  "fr": "Leurs points faibles sont la ruée de lanciers et le bétail fragile.",
+  "en": "Their weak points are spear rushes and fragile cattle.",
+  "tags": [
+   "ecossais",
+   "contre",
+   "lanciers",
+   "betail"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "rrAQPrN1l_A",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Abbaye des Îles : la relique accélère un bâtiment",
+  "context": "Écossais, âge féodal et après",
+  "steps": [],
+  "fr": "La relique placée dans un bâtiment militaire accélère fortement sa production et soigne autour : la déplacer selon l'unité voulue.",
+  "en": "Putting the relic into a military building greatly speeds its production and heals nearby: move it to whatever unit you want.",
+  "tags": [
+   "ecossais",
+   "relique",
+   "production"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "rrAQPrN1l_A",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Archers Highland : contre la mêlée, pas contre les archers",
+  "context": "Écossais, âge féodal",
+  "steps": [],
+  "fr": "Ils font un dégât de plus mais ont 0,5 de portée en moins : bons contre hommes d'armes et cavaliers légers, faibles en duel d'archers.",
+  "en": "They deal one more damage but have 0.5 less range: good against men-at-arms and horsemen, weak in archer duels.",
+  "tags": [
+   "ecossais",
+   "archers"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "fYBFJVz1XYQ",
+  "channel": "VortiX",
+  "kind": "counter",
+  "title": "Vikings contre Border Reivers : +1 de dégâts tôt",
+  "context": "Vikings contre Écossais (ruée de Border Reivers), deux forums",
+  "steps": [
+   "Jouer à deux forums.",
+   "Dès l'âge féodal, poser une maison longue avec la forge d'attaque.",
+   "Avoir des archers à +1 à l'arrivée des Reivers.",
+   "Ajouter des piquiers et prendre l'avantage."
+  ],
+  "fr": "La forge viking étant lente, il faut lancer l'amélioration d'attaque des maisons longues dès le féodal, avant celle d'armure.",
+  "en": "Viking blacksmith upgrades are slow, so research the long house attack upgrade as soon as Feudal starts, before armor.",
+  "tags": [
+   "vikings",
+   "ecossais",
+   "forge",
+   "archers"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "fYBFJVz1XYQ",
+  "channel": "VortiX",
+  "kind": "counter",
+  "title": "Sengoku contre Écossais",
+  "context": "Sengoku contre Écossais (avis de l'auteur)",
+  "steps": [
+   "Daimyo très tôt et harcèlement vers cinq minutes.",
+   "S'ils massent en féodal, ne faire que des archers.",
+   "S'ils préparent les Reivers, monter vite à l'âge 3 en produisant des archers.",
+   "Défendre avec archers vétérans et shinobis, puis faire des chevaliers."
+  ],
+  "fr": "Sortir le daimyo vite et répondre à ce que font les Écossais, qui ne peuvent pas menacer les yatai tôt.",
+  "en": "Rush a daimyo and answer what the Scots do, since they cannot threaten your yatai early.",
+  "tags": [
+   "sengoku",
+   "ecossais",
+   "daimyo"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "fYBFJVz1XYQ",
+  "channel": "VortiX",
+  "kind": "counter",
+  "title": "Byzantins contre Écossais : mercenaires puis âge 3",
+  "context": "Byzantins contre Écossais (haut niveau, selon l'auteur)",
+  "steps": [
+   "Appeler tôt des mercenaires (arcs longs).",
+   "Prendre du contrôle et mettre un peu de pression.",
+   "Se défendre en passant à l'âge 3.",
+   "Enchaîner sur les cataphractes."
+  ],
+  "fr": "Les mercenaires rapides donnent la carte le temps de passer à l'âge 3, sans s'éterniser en féodal ; les arcs longs arrêtent les Reivers.",
+  "en": "Quick mercenaries buy map control while aging to Castle, without lingering in Feudal; longbows stop Reivers.",
+  "tags": [
+   "byzantins",
+   "ecossais",
+   "mercenaires"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "fYBFJVz1XYQ",
+  "channel": "VortiX",
+  "kind": "counter",
+  "title": "Maliens contre Écossais : archers ou javelots",
+  "context": "Maliens contre Écossais",
+  "steps": [
+   "Presser avec quelques guerriers dès le féodal.",
+   "Contre les Reivers, faire des archers (de préférence) ou des javelots.",
+   "Garder des Donsos prêts si les chevaliers suivent."
+  ],
+  "fr": "Il faut remplacer la composition Sofa et Donso habituelle contre les Reivers et presser tôt au passage féodal.",
+  "en": "Replace the usual Sofa and Donso army against Reivers and pressure early at Feudal.",
+  "tags": [
+   "maliens",
+   "ecossais",
+   "composition"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "fYBFJVz1XYQ",
+  "channel": "VortiX",
+  "kind": "counter",
+  "title": "Templiers contre Écossais : second forum et archers",
+  "context": "Templiers contre Écossais",
+  "steps": [
+   "Poser un second forum.",
+   "Mettre beaucoup de villageois au bois.",
+   "Multiplier les archeries et les archers."
+  ],
+  "fr": "Le second forum finance beaucoup d'archeries qui arrêtent les Reivers.",
+  "en": "A second town center funds many archery ranges that stop Reivers.",
+  "tags": [
+   "templiers",
+   "ecossais",
+   "archers"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "fYBFJVz1XYQ",
+  "channel": "VortiX",
+  "kind": "counter",
+  "title": "Chinois contre Écossais : chasse professionnelle",
+  "context": "Chinois ou Zhu Xi contre Écossais",
+  "steps": [
+   "Ouvrir sur la chasse professionnelle.",
+   "Produire une masse d'armée, surtout des archers."
+  ],
+  "fr": "Les éclaireurs chasseurs donnent l'économie pour avoir une grosse armée d'archers avant les Reivers.",
+  "en": "Professional scouts give the economy for a large archer army before Reivers arrive.",
+  "tags": [
+   "chinois",
+   "zhu-xi",
+   "ecossais",
+   "pro-scouts"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "fYBFJVz1XYQ",
+  "channel": "VortiX",
+  "kind": "counter",
+  "title": "Anglais contre Écossais : arcs longs",
+  "context": "Anglais contre Écossais",
+  "steps": [
+   "Produire des archers longs tôt.",
+   "Profiter de leur portée contre les archers écossais.",
+   "Les utiliser contre les Border Reivers."
+  ],
+  "fr": "Les arcs longs surclassent les archers Highland à la portée et contrent la ruée de Reivers.",
+  "en": "Longbows outrange Highland archers and counter the Reiver rush.",
+  "tags": [
+   "anglais",
+   "ecossais",
+   "arcs-longs"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "fYBFJVz1XYQ",
+  "channel": "VortiX",
+  "kind": "plan",
+  "title": "Écossais : ruée de Reivers puis chevaliers",
+  "context": "Écossais contre Japonais, Ottomans, Ordre du Dragon (avis de l'auteur)",
+  "steps": [
+   "Lancer la ruée de Border Reivers.",
+   "Enchaîner sur des chevaliers quand l'adversaire répond avec des archers."
+  ],
+  "fr": "La ruée de Border Reivers suivie de chevaliers est forte contre les civs qui peinent à sortir beaucoup d'archers à temps.",
+  "en": "A Border Reiver rush followed by knights is strong against civs that cannot field enough archers in time.",
+  "tags": [
+   "ecossais",
+   "reivers",
+   "chevaliers"
+  ],
+  "level": "high"
+ }
+]

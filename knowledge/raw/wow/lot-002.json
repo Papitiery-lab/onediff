@@ -1,0 +1,1080 @@
+[
+ {
+  "video": "SI1PT6SjInM",
+  "channel": "Bajheera",
+  "kind": "tip",
+  "title": "Guerrier : une alerte pour Overpower et Revenge",
+  "context": "WoW Forever, Guerrier",
+  "steps": [],
+  "fr": "L'addon Overpower Alert allume les barres et affiche une alerte quand Overpower ou Revenge est disponible, même depuis une autre posture.",
+  "en": "The Overpower Alert addon lights up your bars and pops an alert when Overpower or Revenge is usable, even from another stance.",
+  "tags": [
+   "addon",
+   "warrior",
+   "overpower",
+   "revenge"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "SI1PT6SjInM",
+  "channel": "Bajheera",
+  "kind": "tip",
+  "title": "Fabriquer seulement ce qui rapporte",
+  "context": "WoW Forever, interface et addons, métiers",
+  "steps": [],
+  "fr": "L'addon Master Craft montre les objets rentables à fabriquer : scanner régulièrement l'hôtel des ventes permet de monter un métier tout en gagnant de l'or.",
+  "en": "The Master Craft addon shows which crafts are profitable: scan the auction house regularly to level a profession while still making gold.",
+  "tags": [
+   "addon",
+   "professions",
+   "gold"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "SI1PT6SjInM",
+  "channel": "Bajheera",
+  "kind": "tip",
+  "title": "Suivre son équipement JcJ et les bases",
+  "context": "WoW Forever, interface et addons, champs de bataille",
+  "steps": [],
+  "fr": "Forever PvP Gear liste l'équipement par rang et les points manquants ; Capping affiche le temps avant la capture des bases dans Arathi et Alterac.",
+  "en": "Forever PvP Gear lists gear by rank and the points still needed; Capping shows timers for base captures in Arathi Basin and Alterac Valley.",
+  "tags": [
+   "addon",
+   "pvp",
+   "battlegrounds"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "KY99NAl5c-g",
+  "channel": "Venruki",
+  "kind": "tip",
+  "title": "Farmer l'honneur dans Arathi plutôt que Warsong",
+  "context": "WoW Forever, champs de bataille, constat à environ 5 semaines du lancement (peut changer)",
+  "steps": [],
+  "fr": "Une partie d'Arathi Basin rapporte près de 1000 honneur en 15 à 20 minutes, alors qu'une longue Warsong Gulch peut n'en donner que 300 en une heure. La réputation est bien plus rapide dans Alterac Valley que dans Arathi.",
+  "en": "An Arathi Basin game gives close to 1000 honor in 15 to 20 minutes, while a long Warsong Gulch may give 300 in an hour. Reputation is far faster in Alterac Valley than in Arathi.",
+  "tags": [
+   "honor",
+   "pvp",
+   "arathi-basin",
+   "warsong-gulch"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "1za8-HwORNs",
+  "channel": "Bajheera",
+  "kind": "build",
+  "title": "Talents Prot pour les donjons",
+  "context": "WoW Forever, Guerrier Protection niveau 60, donjons (répartition partielle)",
+  "steps": [
+   "5 points en Shield Specialization, 3 en Improved Revenge, 2 en Improved Thunder Clap, puis accéder à Master Defense",
+   "Prendre Defiance pour la menace (en montée de niveau, préférer Improved Sunder Armor)",
+   "Prendre Vanguard, Last Stand et 2 points en Improved Bloodrage",
+   "Monter Bastion (5 points) et prendre Shield Slam à partir de 4 points",
+   "Dans les autres arbres : Cruelty, Unbridled Wrath, Enrage, 1 point en Piercing Howl et 3 en Deflection"
+  ],
+  "fr": "Spécialisation donjon centrée sur le bouclier et la menace, avec la Force pour les dégâts.",
+  "en": "Dungeon spec built around the shield and threat, with Strength for damage.",
+  "tags": [
+   "warrior",
+   "protection",
+   "talents",
+   "pve"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "1za8-HwORNs",
+  "channel": "Bajheera",
+  "kind": "build",
+  "title": "Talents Prot pour le JcJ",
+  "context": "WoW Forever, Guerrier Protection niveau 60, JcJ (répartition partielle)",
+  "steps": [
+   "Garder l'arbre Protection proche du PvE, avec Anticipation au lieu de Defiance ou Improved Sunder Armor",
+   "Ne pas prendre Vanguard : en JcJ on charge puis on pose Hamstring",
+   "Prendre 2 points en Improved Shield Bash (silence), Improved Shield Wall et Concussion Blow",
+   "Ajouter Tactical Mastery et Anger Management pour changer de posture et garder de la rage",
+   "Côté Armes : Deflection, Improved Rend, Improved Overpower, 1 point en Improved Charge, puis Impale",
+   "Option : déplacer les points d'Improved Thunder Clap vers Iron Will"
+  ],
+  "fr": "Variante « gladiateur » qui change souvent de posture et mise sur Impale avec l'équipement critique.",
+  "en": "A 'gladiator' variant that stance dances often and relies on Impale as crit gear improves.",
+  "tags": [
+   "warrior",
+   "protection",
+   "talents",
+   "pvp"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "1za8-HwORNs",
+  "channel": "Bajheera",
+  "kind": "plan",
+  "title": "Rotation Prot en JcE",
+  "context": "WoW Forever, Guerrier Protection niveau 60, donjons",
+  "steps": [
+   "Charger puis activer Shield Block tout de suite pour pouvoir lancer Revenge dès le premier coup reçu",
+   "Lancer Shield Slam à son retour et Revenge à chaque activation",
+   "Sur plusieurs cibles, ajouter Thunder Clap et Cleave",
+   "Dans les temps morts, poser Sunder Armor et Demoralizing Shout",
+   "Rage en trop : Heroic Strike en monocible, Cleave en zone"
+  ],
+  "fr": "Une boucle de trois boutons : blocage avec Revenge, Shield Slam et Thunder Clap, avec les dépenses de rage en surplus.",
+  "en": "A three-button loop: Shield Block plus Revenge, Shield Slam and Thunder Clap, dumping spare rage.",
+  "tags": [
+   "warrior",
+   "protection",
+   "rotation",
+   "pve"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "1za8-HwORNs",
+  "channel": "Bajheera",
+  "kind": "plan",
+  "title": "Enchaînement Prot en JcJ",
+  "context": "WoW Forever, Guerrier Protection niveau 60, JcJ",
+  "steps": [
+   "Charger et poser Hamstring ; Concussion Blow juste avant Shield Slam fonctionne aussi en ouverture",
+   "Maintenir Hamstring et lancer Shield Slam toutes les 6 secondes",
+   "Si la cible vous frappe : Defensive Stance, Shield Block puis Revenge",
+   "Sinon rester en Battle ou Berserker Stance, poser Rend et Sunder Armor en remplissage",
+   "Utiliser Overpower quand une attaque est esquivée, puis Execute quand la cible est basse"
+  ],
+  "fr": "Charger, ralentir, puis frapper avec Shield Slam dès que possible ; Revenge quand la cible riposte.",
+  "en": "Charge, snare, then Shield Slam on cooldown; use Revenge when the target hits back.",
+  "tags": [
+   "warrior",
+   "protection",
+   "rotation",
+   "pvp"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "1za8-HwORNs",
+  "channel": "Bajheera",
+  "kind": "reflex",
+  "title": "Charger un mage et le réduire au silence",
+  "context": "WoW Forever, Guerrier Protection niveau 60, matchup contre Mage",
+  "steps": [],
+  "fr": "Quand vous chargez un mage, réduisez-le aussitôt au silence avec Shield Bash amélioré, avant même Hamstring : il ne peut pas Blink.",
+  "en": "When you charge a mage, silence him right away with Improved Shield Bash, even before Hamstring: he cannot Blink.",
+  "tags": [
+   "warrior",
+   "mage",
+   "silence",
+   "pvp"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "1za8-HwORNs",
+  "channel": "Bajheera",
+  "kind": "tip",
+  "title": "Macros de changement de posture",
+  "context": "WoW Forever, Guerrier Protection niveau 60",
+  "steps": [],
+  "fr": "Faire des macros qui changent de posture et lancent la technique voulue (Charge + Hamstring + attaque auto en JcJ, Shield Block + Revenge en Defensive Stance). Shield Block étant hors temps de recharge global, la macro peut être martelée.",
+  "en": "Make macros that swap stance and use the ability (Charge plus Hamstring plus start attack in PvP, Shield Block plus Revenge in Defensive Stance). Shield Block is off the global cooldown, so you can spam it.",
+  "tags": [
+   "warrior",
+   "macros"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "1za8-HwORNs",
+  "channel": "Bajheera",
+  "kind": "build",
+  "title": "Équipement Prot JcJ de départ",
+  "context": "WoW Forever, Guerrier Protection niveau 60 (partiel)",
+  "steps": [
+   "Prendre l'ensemble de plaques JcJ (accessible à 55) : Endurance, puissance d'attaque et Intercept rechargé 5 secondes plus vite",
+   "Compléter le toucher avec cou, cape, anneaux et arme à distance",
+   "Bouclier The Immovable Object (Alterac Valley, réputation exaltée) pour la valeur de blocage",
+   "Arme possible : Dragon's Call, sinon Scale Guard Scimitar"
+  ],
+  "fr": "Base : ensemble JcJ, complété par des pièces donnant du toucher, de la valeur de blocage et de la Force.",
+  "en": "Start from the PvP set, then add off-pieces for hit, block value and Strength.",
+  "tags": [
+   "warrior",
+   "gear",
+   "pvp"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "plwFKQ1rBWw",
+  "channel": "Dalaran Gaming",
+  "kind": "plan",
+  "title": "Farmer vite les récompenses du mode",
+  "context": "Retail Midnight, patch 12.1.7, mode Tailbound (nom tel qu'entendu), testé sur PTR",
+  "steps": [
+   "Avant chaque partie, prendre les quêtes quotidienne et hebdomadaire",
+   "Valider au passage les hauts faits de la zone",
+   "Choisir la difficulté qu'on boucle vite (souvent normal au début, puis vétéran ou héroïque)",
+   "Jouer en groupe et se répartir : un nettoie la carte, un autre fait les énigmes",
+   "Pour aller au boss, se séparer sur deux zones puis se rejoindre"
+  ],
+  "fr": "Prendre les quêtes, viser les hauts faits faciles et enchaîner les parties à la difficulté qu'on finit vite.",
+  "en": "Grab the quests, pick up easy achievements and chain runs at the difficulty you can clear quickly.",
+  "tags": [
+   "cosmetics",
+   "farm",
+   "ptr",
+   "12.1.7"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "plwFKQ1rBWw",
+  "channel": "Dalaran Gaming",
+  "kind": "tip",
+  "title": "Choisir sa classe de farm : Witch ou Slayer",
+  "context": "Retail Midnight, patch 12.1.7, mode Tailbound (nom tel qu'entendu), testé sur PTR",
+  "steps": [],
+  "fr": "La Witch nettoie le mieux en zone pour les parties normales mais n'a pas d'immunité ; la Slayer, très mobile et avec des immunités, convient mieux aux difficultés élevées.",
+  "en": "The Witch has the best AoE clear for normal runs but no immunity; the Slayer, very mobile with immunities, suits harder difficulties.",
+  "tags": [
+   "classes",
+   "farm",
+   "ptr",
+   "12.1.7"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "plwFKQ1rBWw",
+  "channel": "Dalaran Gaming",
+  "kind": "reflex",
+  "title": "Slayer : garder une immunité pour l'attaque inesquivable",
+  "context": "Retail Midnight, patch 12.1.7, mode Tailbound (nom tel qu'entendu), testé sur PTR, Slayer",
+  "steps": [],
+  "fr": "Quand une attaque est difficile à esquiver, utilisez Silver Bolt ou Dance Macabre pour l'immunité.",
+  "en": "When an attack is hard to dodge, use Silver Bolt or Dance Macabre for the immunity.",
+  "tags": [
+   "slayer",
+   "immunity",
+   "ptr"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "i_-gE4p9Ngo",
+  "channel": "Devorta",
+  "kind": "tip",
+  "title": "Gérer la rotation d'interruptions avec les pings",
+  "context": "Retail Midnight, raid Venomous Abyss mythique, boss Twin Fang (rotation de 14 interruptions à la sortie)",
+  "steps": [],
+  "fr": "Sa guilde utilisait une macro de ping désignant le joueur suivant dans la rotation d'interruptions, faute de pouvoir l'attribuer par addon.",
+  "en": "Their guild used a ping macro that marked the next player in the interrupt rotation, since addon assignments were not possible.",
+  "tags": [
+   "raid",
+   "interrupts",
+   "macro",
+   "ping"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "C9AQaiKbUEg",
+  "channel": "izen",
+  "kind": "counter",
+  "title": "Twin Fang : limiter les cumuls de poison",
+  "context": "Retail Midnight saison 2, raid Venomous Abyss (certaines pénalités réduites par des nerfs), boss Twin Fangs",
+  "steps": [
+   "Interrompre à temps",
+   "Se répartir à plusieurs les absorptions au sol",
+   "Esquiver les vagues venant de devant, derrière et des côtés",
+   "Tuer les adds avant leur deuxième rayon",
+   "Éviter les morts : elles créent des orbes à absorber en plus"
+  ],
+  "fr": "La défaite vient de l'accumulation des cumuls de poison : chaque petite erreur compte.",
+  "en": "You lose to poison stacks piling up: every small mistake counts.",
+  "tags": [
+   "raid",
+   "twin-fangs",
+   "poison"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "C9AQaiKbUEg",
+  "channel": "izen",
+  "kind": "reflex",
+  "title": "Ne pas entrechoquer les œufs",
+  "context": "Retail Midnight saison 2, raid Venomous Abyss (certaines pénalités réduites par des nerfs)",
+  "steps": [],
+  "fr": "Quand vous portez un œuf, gardez vos distances avec l'autre porteur : le choc fait naître le serpent trop tôt et risque de faire échouer le groupe.",
+  "en": "When carrying an egg, stay away from the other carrier: a collision hatches the serpent early and often wipes the raid.",
+  "tags": [
+   "raid",
+   "positioning"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "C9AQaiKbUEg",
+  "channel": "izen",
+  "kind": "reflex",
+  "title": "Briser le bouclier d'Eternal Nightfall",
+  "context": "Retail Midnight saison 2, raid Venomous Abyss (certaines pénalités réduites par des nerfs), incantation de Malacrass",
+  "steps": [],
+  "fr": "Quand Malacrass incante Eternal Nightfall, détruisez son bouclier d'absorption avec des temps de recharge prévus à l'avance, sinon le raid meurt.",
+  "en": "When Malacrass casts Eternal Nightfall, break the absorb shield with planned cooldowns or the raid dies.",
+  "tags": [
+   "raid",
+   "malacrass",
+   "cooldowns"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "Ixd8HBGOSOI",
+  "channel": "Kusa",
+  "kind": "tip",
+  "title": "Se téléporter vers la nouvelle île",
+  "context": "Retail Midnight, patch 12.1, début de saison 2, Coil Isle",
+  "steps": [],
+  "fr": "Passer par le voisinage (logement) : si le quartier a choisi le bon portail, il mène directement à la nouvelle île. Un autre portail s'ouvre ensuite à Lune-d'Argent, près des chasses.",
+  "en": "Go through your housing neighborhood: if it picked the right portal, it takes you straight to the new isle. Another portal opens later in Silvermoon near the hunts.",
+  "tags": [
+   "travel",
+   "housing",
+   "12.1"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "Ixd8HBGOSOI",
+  "channel": "Kusa",
+  "kind": "tip",
+  "title": "Utiliser la carte hebdomadaire en gouffre de niveau 8",
+  "context": "Retail Midnight, patch 12.1, début de saison 2, semaine avant l'ouverture des clés mythiques",
+  "steps": [],
+  "fr": "Utiliser la carte de quête hebdomadaire dans un gouffre de niveau 8 donne un objet héroïque 1/6 ; c'est un bonus, surtout utile aux joueurs de raid.",
+  "en": "Using the weekly quest map in a tier 8 delve gives a Hero 1/6 item; a bonus mostly useful to raiders.",
+  "tags": [
+   "delves",
+   "gear",
+   "12.1"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "Ixd8HBGOSOI",
+  "channel": "Kusa",
+  "kind": "tip",
+  "title": "Récupérer les objets de renom en meilleure version",
+  "context": "Retail Midnight, patch 12.1, début de saison 2",
+  "steps": [],
+  "fr": "Les objets des quatre réputations Midnight peuvent être repris à un niveau d'objet de saison 2, dont un bijou vétéran 279 améliorable, fort pour le Chaman soigneur.",
+  "en": "Items from the four Midnight renown tracks can be reclaimed at season 2 item level, including an upgradable 279 Veteran trinket that is strong for healing Shaman.",
+  "tags": [
+   "gear",
+   "renown",
+   "trinket",
+   "shaman"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "LmBoZipAj98",
+  "channel": "LuuxiA",
+  "kind": "plan",
+  "title": "Farm en groupe en changeant de layer",
+  "context": "WoW Forever, montée en niveau à 5 (triple Mage, tank Paladin, plus un cinquième joueur), résumé d'une course de Joker et son équipe",
+  "steps": [
+   "Former un groupe de 5 avec de la forte capacité de zone",
+   "Rassembler et tuer les paquets de la zone",
+   "Changer de layer par une invitation de groupe (il faut être dans la zone concernée)",
+   "Recommencer sur les monstres réapparus"
+  ],
+  "fr": "L'équipe nettoie des paquets de démons en plein air puis change de layer pour les retrouver aussitôt, en boucle.",
+  "en": "The team clears outdoor demon packs, then swaps layer to find them respawned, over and over.",
+  "tags": [
+   "leveling",
+   "layer",
+   "group"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "LmBoZipAj98",
+  "channel": "LuuxiA",
+  "kind": "tip",
+  "title": "Monter en niveau à plusieurs va plus vite",
+  "context": "WoW Forever, montée en niveau, première semaine",
+  "steps": [],
+  "fr": "En extérieur comme en quête, l'expérience en groupe est plus rentable qu'en solo : la baisse d'XP par joueur est compensée par la vitesse.",
+  "en": "Both for grinding and questing, grouping gives better XP than solo: faster kills outweigh the XP split.",
+  "tags": [
+   "leveling",
+   "group"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "5ECJKm1PRww",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Monstres renforcés par la graine",
+  "context": "Retail Midnight saison 2, Mythique+, donjon Le Val aveuglant, trash",
+  "steps": [
+   "Repérer le monstre renforcé par la graine dans le paquet",
+   "Tant qu'il l'est, ne pas compter sur les étourdissements ni les interruptions dans son cercle",
+   "Le focaliser et briser vite son bouclier : il récupère 5 % de vie toutes les 2 secondes"
+  ],
+  "fr": "Le monstre renforcé rend son cercle insensible aux contrôles et se soigne : il devient la priorité.",
+  "en": "The empowered mob makes its circle immune to control and heals itself: it becomes the priority.",
+  "tags": [
+   "mythic-plus",
+   "trash",
+   "focus"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "5ECJKm1PRww",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Colibris : interrompre la peur",
+  "context": "Retail Midnight saison 2, Mythique+, donjon Le Val aveuglant, trash",
+  "steps": [
+   "Toujours interrompre le Hurlement : la peur dure longtemps (12 secondes)",
+   "En tirer un attire les trois : longer le bord droit",
+   "Se méfier du projeteur (surveillant) qui peut vous pousser dans un autre paquet ou dans le vide"
+  ],
+  "fr": "La peur des colibris est quasi mortelle, et les trois packs d'oiseaux sont liés.",
+  "en": "The hummingbirds' fear is nearly lethal, and the three bird packs are linked.",
+  "tags": [
+   "mythic-plus",
+   "interrupt",
+   "fear"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "5ECJKm1PRww",
+  "channel": "Oonolive",
+  "kind": "reflex",
+  "title": "Saignement de Gueule épine : remonter le tank à 100 %",
+  "context": "Retail Midnight saison 2, Mythique+, donjon Le Val aveuglant, trash, tank et soigneur",
+  "steps": [],
+  "fr": "Quand Gueule épine pose son entaille sur le tank, soignez-le jusqu'à 100 % de vie pour retirer le saignement.",
+  "en": "When the thornmaw bleeds the tank, heal him to 100% health to remove the bleed.",
+  "tags": [
+   "mythic-plus",
+   "healer",
+   "tank",
+   "bleed"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "5ECJKm1PRww",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Premier boss : se disperser et absorber les faisceaux",
+  "context": "Retail Midnight saison 2, Mythique+, donjon Le Val aveuglant, premier boss",
+  "steps": [
+   "Interrompre la cible qui incante : en haute clé le sort non interrompu tue",
+   "Ne pas se superposer et ne pas rester dans les lignes entre les fleurs",
+   "Sortir de la zone avant l'éventail de couteaux",
+   "Absorber impérativement les faisceaux et les champignons"
+  ],
+  "fr": "Le plus simple des boss, mais en grosse clé les erreurs tuent.",
+  "en": "The easiest boss, but mistakes kill in high keys.",
+  "tags": [
+   "mythic-plus",
+   "boss"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "5ECJKm1PRww",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Deuxième boss : faire absorber les racines",
+  "context": "Retail Midnight saison 2, Mythique+, donjon Le Val aveuglant, deuxième boss (boss de placement)",
+  "steps": [
+   "Avant le piétinement, se rapprocher sans se superposer, sans racine dans le dos",
+   "Détruire vite les zones qui apparaissent : dégâts, étourdissements, repoussements ou dissipation de masse",
+   "La personne visée kite le boss à travers les racines pour qu'il les absorbe, sans se faire rattraper",
+   "Sous 50 %, une aura de dégâts s'ajoute : prévoir les temps de recharge défensifs sur le rugissement"
+  ],
+  "fr": "Un boss de placement : garder les racines hors de sa trajectoire de recul et les faire manger au boss.",
+  "en": "A positioning boss: keep roots out of your knockback path and have the boss absorb them.",
+  "tags": [
+   "mythic-plus",
+   "boss",
+   "positioning"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "5ECJKm1PRww",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Boss à deux phases : orbes et saignements",
+  "context": "Retail Midnight saison 2, Mythique+, donjon Le Val aveuglant, troisième boss (changeur de forme)",
+  "steps": [
+   "Tuer les petits monstres précédents loin du milieu de la salle : leurs flaques restent longtemps",
+   "Interrompre les Courroux et s'écarter largement avec les orbes (dégâts et silence)",
+   "Bouger immédiatement sur les chutes",
+   "Au changement de forme, remonter tout le groupe à 100 % pour retirer le saignement",
+   "À partir de 35 %, tout se combine : enchaîner frontaux, orbes et saignements sans retard, avec un défensif"
+  ],
+  "fr": "Il faut s'écarter avec les orbes et remonter tout le monde à 100 % pour enlever les saignements.",
+  "en": "Spread with the orbs and top everyone to 100% to clear the bleeds.",
+  "tags": [
+   "mythic-plus",
+   "boss",
+   "healing",
+   "bleed"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "5ECJKm1PRww",
+  "channel": "Oonolive",
+  "kind": "counter",
+  "title": "Dernier boss : les orbes ne doivent pas le toucher",
+  "context": "Retail Midnight saison 2, Mythique+, donjon Le Val aveuglant, dernier boss",
+  "steps": [
+   "Se regrouper au corps à corps à l'engagement ; le tank récupère les adds, on les étourdit et on les interrompt",
+   "Ramasser les orbes avant qu'elles touchent le boss : chacune donne 10 % de dégâts et de soins, mais inflige des dégâts continus",
+   "En très haute clé, un DPS à 4 cumuls risque la mort ; le soigneur peut en prendre une partie",
+   "Le tank se place pour que le souffle du boss frappe les adds, puis sort du rayon"
+  ],
+  "fr": "Gérer les adds et les orbes de puissance : une orbe qui touche le boss fait échouer le groupe.",
+  "en": "Handle adds and power orbs: an orb reaching the boss wipes the group.",
+  "tags": [
+   "mythic-plus",
+   "boss",
+   "orbs"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "5ECJKm1PRww",
+  "channel": "Oonolive",
+  "kind": "tip",
+  "title": "Dernier boss : étaler la prise des orbes pendant le burst",
+  "context": "Retail Midnight saison 2, Mythique+, donjon Le Val aveuglant, dernier boss, groupe organisé de très haut niveau",
+  "steps": [],
+  "fr": "Chaque orbe relance la durée de 12 secondes : les prendre une par une, les dernières tard, garde le bonus sur toute la phase de burst.",
+  "en": "Each orb refreshes the 12-second duration: taking them one at a time, the last ones late, keeps the buff up for the whole burst window.",
+  "tags": [
+   "mythic-plus",
+   "boss",
+   "min-max",
+   "cooldowns"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "pMracDoDXtw",
+  "channel": "Petko",
+  "kind": "tip",
+  "title": "Chasseur Survie : talents à prévoir avec l'ensemble",
+  "context": "PTR, patch 12.2 / saison 3, bonus d'ensemble (réglages susceptibles de changer), Chasseur Survie",
+  "steps": [],
+  "fr": "Le bonus 2 pièces pousse à prendre le talent qui ramène Takedown à une minute et des multiplicateurs ou réductions de recharge de Boomstick.",
+  "en": "The 2-piece pushes you to take the talent that makes Takedown a one-minute cooldown, plus Boomstick damage or cooldown talents.",
+  "tags": [
+   "ptr",
+   "tier-set",
+   "hunter",
+   "survival",
+   "talents"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "pMracDoDXtw",
+  "channel": "Petko",
+  "kind": "tip",
+  "title": "Chaman Élémentaire : alterner Lava Burst et Earthquake",
+  "context": "PTR, patch 12.2 / saison 3, bonus d'ensemble (réglages susceptibles de changer), Chaman Élémentaire",
+  "steps": [],
+  "fr": "Avec Master of the Elements, alterner les Lava Burst et Earthquake pour exploiter le 2 pièces ; Petko le juge plus facile en raid qu'en Mythique+.",
+  "en": "With Master of the Elements, alternate Lava Burst and Earthquake to use the 2-piece; Petko finds it easier in raid than in Mythic+.",
+  "tags": [
+   "ptr",
+   "tier-set",
+   "shaman",
+   "elemental",
+   "rotation"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "pMracDoDXtw",
+  "channel": "Petko",
+  "kind": "tip",
+  "title": "Paladin Vindicte : attention aux recharges désynchronisées",
+  "context": "PTR, patch 12.2 / saison 3, bonus d'ensemble (réglages susceptibles de changer), Paladin Vindicte",
+  "steps": [],
+  "fr": "Le 4 pièces accélère les longues recharges : prévoir deux bijoux passifs ou retenir les bijoux à activer.",
+  "en": "The 4-piece speeds up long cooldowns: plan on two passive trinkets or be ready to hold on-use ones.",
+  "tags": [
+   "ptr",
+   "tier-set",
+   "paladin",
+   "retribution",
+   "trinket"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "pMracDoDXtw",
+  "channel": "Petko",
+  "kind": "tip",
+  "title": "Démoniste Affliction : miser sur Dark Harvest",
+  "context": "PTR, patch 12.2 / saison 3, bonus d'ensemble (réglages susceptibles de changer), Démoniste Affliction",
+  "steps": [],
+  "fr": "L'ensemble tourne autour de Dark Harvest, avec sa réduction de recharge ; un build monocible de raid fait aussi de gros dégâts de zone en Mythique+.",
+  "en": "The set revolves around Dark Harvest and its cooldown reduction; a raid single-target build also does huge AoE in Mythic+.",
+  "tags": [
+   "ptr",
+   "tier-set",
+   "warlock",
+   "affliction"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "pMracDoDXtw",
+  "channel": "Petko",
+  "kind": "tip",
+  "title": "Druide Féral : générer plus d'énergie avec l'ensemble",
+  "context": "PTR, patch 12.2 / saison 3, bonus d'ensemble (réglages susceptibles de changer), Druide Féral",
+  "steps": [],
+  "fr": "Tous les 225 points d'énergie dépensés donnent une charge d'une attaque améliorée qui renforce les saignements : les talents d'énergie pourraient monter en valeur (hypothèse de Petko).",
+  "en": "Every 225 energy spent grants an empowered attack charge that boosts bleeds: energy talents may gain value (Petko's guess).",
+  "tags": [
+   "ptr",
+   "tier-set",
+   "druid",
+   "feral"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "pMracDoDXtw",
+  "channel": "Petko",
+  "kind": "tip",
+  "title": "Classement provisoire des ensembles de la saison 3",
+  "context": "PTR, patch 12.2 / saison 3, bonus d'ensemble (réglages susceptibles de changer)",
+  "steps": [],
+  "fr": "Première impression : Chevalier de la mort Sang, Dévoreur et Affliction très prometteurs ; Démonologie, Destruction et Paladin Protection décevants.",
+  "en": "First impression: Blood Death Knight, Devourer and Affliction look very strong; Demonology, Destruction and Protection Paladin look weak.",
+  "tags": [
+   "ptr",
+   "tier-set",
+   "tier-list"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "3v2BRIGkm8g",
+  "channel": "Sektor",
+  "kind": "plan",
+  "title": "Quête de classe Chaman à partir du niveau 50",
+  "context": "Chaman Amélioration, niveau 50+, version classique (probablement WoW Forever, non précisé)",
+  "steps": [
+   "Prendre la quête dans les ruines des montagnes d'Alterac (niveau 50 minimum)",
+   "Acheter à l'hôtel des ventes l'Air, la Terre, le Feu et l'Eau élémentaires au lieu de les farmer (environ 2 pièces d'or)",
+   "Aller dans les Maleterres de l'ouest tuer araignées et ours pour l'œil et la griffe demandés (environ 35 à 40 minutes chez lui)",
+   "Au Temple englouti, après les deux premiers boss, tuer les six mini-boss trolls pour 2 plumes ambre, 2 bleues et 2 vertes",
+   "Retourner rendre la quête dans les montagnes d'Alterac"
+  ],
+  "fr": "Suite de quêtes donnant des mains, un bijou et un bâton, qui se termine au Temple englouti.",
+  "en": "Quest chain rewarding gloves, a trinket and a staff, ending in the Sunken Temple.",
+  "tags": [
+   "shaman",
+   "class-quest",
+   "sunken-temple"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "1ZsZE5QDN9o",
+  "channel": "Solitary Pop",
+  "kind": "tip",
+  "title": "Fel Lance : la Maîtrise d'abord, pas le critique",
+  "context": "Retail Midnight 12.1, JcJ, Chasseur de démons Dévastation, Rain from Above",
+  "steps": [],
+  "fr": "Fel Lance inflige 6 % des PV max de base : ni le critique, ni l'Agilité, ni la Polyvalence ne l'augmentent. La Maîtrise oui, avec assez de Hâte pour caser un tir de plus.",
+  "en": "Fel Lance deals 6% of max health at base: crit, Agility and Versatility do not raise it. Mastery does, with enough Haste to fit one more cast.",
+  "tags": [
+   "demon-hunter",
+   "havoc",
+   "stats",
+   "pvp"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "1ZsZE5QDN9o",
+  "channel": "Solitary Pop",
+  "kind": "build",
+  "title": "Équipement et talents orientés Fel Lance",
+  "context": "Retail Midnight 12.1, JcJ, Chasseur de démons Dévastation, Rain from Above (partiel)",
+  "steps": [
+   "Utiliser de l'équipement fabriqué pour choisir Maîtrise et Hâte",
+   "Atteindre le palier de Hâte qui permet un Fel Lance de plus, puis tout mettre en Maîtrise",
+   "Prendre Demon Hide et Never Say Die (3 % chacun sur Fel Lance)",
+   "Prendre le talent qui augmente les dégâts de feu et de chaos, doublé en forme démoniaque"
+  ],
+  "fr": "Empiler les multiplicateurs de Fel Lance, au prix d'une survie réduite au sol.",
+  "en": "Stack every Fel Lance multiplier, at the cost of being squishier on the ground.",
+  "tags": [
+   "demon-hunter",
+   "havoc",
+   "gear",
+   "talents",
+   "pvp"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "1ZsZE5QDN9o",
+  "channel": "Solitary Pop",
+  "kind": "plan",
+  "title": "Fenêtre de burst avant Rain from Above",
+  "context": "Retail Midnight 12.1, JcJ, Chasseur de démons Dévastation, Rain from Above",
+  "steps": [
+   "Rester au-dessus de 50 % de PV pour garder Never Say Die",
+   "Utiliser Metamorphosis manuellement (20 secondes de forme démoniaque et 20 % de Hâte)",
+   "Canaliser Eye Beam en entier : 18 % de Maîtrise pendant 6 s (Student of Suffering) et 8 % de Hâte pendant 8 s (Furious Gaze)",
+   "Lancer Rain from Above et enchaîner les Fel Lance"
+  ],
+  "fr": "Activer tous les bonus au sol, puis s'envoler et ne lancer que Fel Lance.",
+  "en": "Activate every buff on the ground, then take off and spam Fel Lance.",
+  "tags": [
+   "demon-hunter",
+   "havoc",
+   "burst",
+   "pvp"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "1ZsZE5QDN9o",
+  "channel": "Solitary Pop",
+  "kind": "counter",
+  "title": "Se défendre contre Rain from Above",
+  "context": "Retail Midnight 12.1, JcJ, contre Chasseur de démons Dévastation",
+  "steps": [
+   "Couper la ligne de vue pendant le vol",
+   "Sinon utiliser un défensif",
+   "L'attaquer à l'atterrissage : avec peu de Polyvalence, il est plus fragile"
+  ],
+  "fr": "Pendant le vol, surtout en mêlée, on ne peut presque pas l'atteindre : il faut encaisser puis le punir au sol.",
+  "en": "While airborne, especially for melee, you can barely reach him: survive, then punish him on the ground.",
+  "tags": [
+   "demon-hunter",
+   "pvp",
+   "defensive"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "UsH9BKBxAEc",
+  "channel": "Solitary Pop",
+  "kind": "build",
+  "title": "Équilibre centré sur Starsurge",
+  "context": "Retail Midnight 12.1, JcJ, Druide Équilibre, Elune's Chosen (partiel)",
+  "steps": [
+   "Stats : Maîtrise en priorité puis Hâte, via de l'équipement fabriqué à la place de la Polyvalence",
+   "Prendre le bonus 2 pièces de saison 2",
+   "Prendre Moon Guardian, Atmospheric Exposure, Arcane Affinity",
+   "Prendre Harmony of the Heavens et Starlord, plus le talent JcJ d'aura de sélénien",
+   "Prendre Rattle the Stars, Elune's Guidance, Balance of All Things et Astral Communion"
+  ],
+  "fr": "Tout sert à frapper plus fort et plus souvent avec Starsurge, avec une rotation plus simple que le build Gardien du bosquet.",
+  "en": "Everything goes into bigger and more frequent Starsurges, with a simpler rotation than the Keeper of the Grove build.",
+  "tags": [
+   "druid",
+   "balance",
+   "talents",
+   "pvp"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "UsH9BKBxAEc",
+  "channel": "Solitary Pop",
+  "kind": "plan",
+  "title": "Burst à huit Starsurge",
+  "context": "Retail Midnight 12.1, JcJ, Druide Équilibre, Elune's Chosen",
+  "steps": [
+   "Étaler Moonfire et Sunfire et remplir la puissance astrale au maximum",
+   "Activer Incarnation: Chosen of Elune",
+   "Lancer Fury of Elune sur la cible puis enchaîner les Starsurge (jusqu'à 7)",
+   "Placer le Starfire instantané du talent apex, puis un 8e Starsurge",
+   "Rester en mouvement : presque tout est instantané, l'adversaire peut peu interrompre"
+  ],
+  "fr": "Préparer les dots et la puissance astrale, puis vider la réserve pendant Incarnation.",
+  "en": "Set up dots and pool Astral Power, then dump it during Incarnation.",
+  "tags": [
+   "druid",
+   "balance",
+   "burst",
+   "rotation"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "UsH9BKBxAEc",
+  "channel": "Solitary Pop",
+  "kind": "tip",
+  "title": "Équilibre dans WoW Forever : mana et critique",
+  "context": "WoW Forever, Druide Équilibre, avis basé sur la bêta",
+  "steps": [],
+  "fr": "La mana s'épuise vite : prendre Moonglow et Natural Shapeshifter ; Moonfire et Insect Swarm redeviennent centraux et le critique paraît fort. Moonkin Form arrive tard et la montée en niveau est lente.",
+  "en": "Mana runs out fast: take Moonglow and Natural Shapeshifter; Moonfire and Insect Swarm are central again and crit looks strong. Moonkin Form comes late and leveling is slow.",
+  "tags": [
+   "druid",
+   "balance",
+   "forever",
+   "mana",
+   "talents"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "UsH9BKBxAEc",
+  "channel": "Solitary Pop",
+  "kind": "tip",
+  "title": "Elfe de la nuit pour le JcJ Équilibre",
+  "context": "WoW Forever, Druide Équilibre, JcJ (bêta)",
+  "steps": [],
+  "fr": "Le racial Elune's Light donne 10 % de critique pendant 15 secondes toutes les 3 minutes : un burst en plus.",
+  "en": "The Elune's Light racial grants 10% crit for 15 seconds every 3 minutes: an extra burst cooldown.",
+  "tags": [
+   "druid",
+   "night-elf",
+   "racial",
+   "forever"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "5XWCKEaFMZE",
+  "channel": "Sorgol97",
+  "kind": "reflex",
+  "title": "Purger le Master's Call du chasseur",
+  "context": "Retail Midnight, Chaman Amélioration, Blitz, Silvershard Mines, contre Chasseur",
+  "steps": [],
+  "fr": "Quand le chasseur gagne son effet de liberté (Master's Call), purgez-le.",
+  "en": "When a hunter gains Master's Call freedom, purge it.",
+  "tags": [
+   "shaman",
+   "hunter",
+   "purge",
+   "pvp"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "5XWCKEaFMZE",
+  "channel": "Sorgol97",
+  "kind": "reflex",
+  "title": "Totem d'entrave sur le pont contre un voleur",
+  "context": "Retail Midnight, Chaman Amélioration, Blitz, Silvershard Mines, contre Voleur camouflé",
+  "steps": [],
+  "fr": "Quand un voleur doit passer un pont pour voler un chariot, posez-y un totem d'entrave : il l'attrape même camouflé.",
+  "en": "When a rogue has to cross a bridge to take a cart, drop a root totem on it: it catches him even in stealth.",
+  "tags": [
+   "shaman",
+   "rogue",
+   "stealth",
+   "objective"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "5XWCKEaFMZE",
+  "channel": "Sorgol97",
+  "kind": "reflex",
+  "title": "Quitter un soigneur qu'on ne peut pas tuer",
+  "context": "Retail Midnight, Chaman Amélioration, Blitz, Silvershard Mines, équipe sans effet de réduction des soins",
+  "steps": [],
+  "fr": "Quand la vie du soigneur ne bouge pas et que vous n'avez ni réduction de soins ni contrôle, lâchez-le et allez aider un chariot.",
+  "en": "When a healer's health does not move and you lack healing reduction or CC, leave him and go help a cart.",
+  "tags": [
+   "shaman",
+   "healer",
+   "rotation",
+   "pvp"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "5XWCKEaFMZE",
+  "channel": "Sorgol97",
+  "kind": "plan",
+  "title": "Gagner aux chariots",
+  "context": "Retail Midnight, Blitz, Silvershard Mines",
+  "steps": [
+   "Ne pas s'acharner au centre : suivre les chariots",
+   "Retenir un maximum d'ennemis sur un chariot avec peu de joueurs",
+   "Garder quelqu'un sur le chariot non surveillé, surtout face à un voleur",
+   "Arriver sur le chariot avant la fin de son trajet pour le reprendre"
+  ],
+  "fr": "Les points viennent des chariots contrôlés, pas des combats au centre.",
+  "en": "Points come from controlled carts, not from fighting in the middle.",
+  "tags": [
+   "battleground",
+   "silvershard-mines",
+   "objective"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "l6jOeBSv8z4",
+  "channel": "Sorgol97",
+  "kind": "tip",
+  "title": "Stormbringer : Lava Lash rejoint la rotation",
+  "context": "PTR, Midnight saison 3, Chaman Amélioration, premières notes (non testées, peuvent changer), Stormbringer",
+  "steps": [],
+  "fr": "Avec Arc Discharge modifié, Tempest réinitialise Lava Lash, l'augmente de 75 % et lance Stormstrike à pleine puissance, jusqu'à deux charges.",
+  "en": "With the reworked Arc Discharge, Tempest resets Lava Lash, boosts it by 75% and casts Stormstrike at full effect, up to two charges.",
+  "tags": [
+   "ptr",
+   "shaman",
+   "enhancement",
+   "stormbringer",
+   "talents"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "l6jOeBSv8z4",
+  "channel": "Sorgol97",
+  "kind": "tip",
+  "title": "Plus besoin de dépenser 10 charges de Maelstrom d'un coup",
+  "context": "PTR, Midnight saison 3, Chaman Amélioration, premières notes (non testées, peuvent changer)",
+  "steps": [],
+  "fr": "Le bonus lié à la foudre se cumule désormais sur 10 charges dépensées au total : deux Lightning Bolt à 5 cumuls suffisent.",
+  "en": "The lightning buff now builds from 10 total Maelstrom Weapon stacks spent: two Lightning Bolts at 5 stacks are enough.",
+  "tags": [
+   "ptr",
+   "shaman",
+   "enhancement",
+   "maelstrom"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "l6jOeBSv8z4",
+  "channel": "Sorgol97",
+  "kind": "tip",
+  "title": "Ensemble saison 3 : Lava Lash au centre",
+  "context": "PTR, Midnight saison 3, Chaman Amélioration, premières notes (non testées, peuvent changer)",
+  "steps": [],
+  "fr": "Lava Lash peut déclencher des flammes du vide ; avec 4 pièces, cela réinitialise Stormstrike et Lava Lash et les augmente de 55 % pendant 8 secondes. Totemic pourrait en profiter le plus.",
+  "en": "Lava Lash can erupt void flames; with 4-piece this resets Stormstrike and Lava Lash and boosts them by 55% for 8 seconds. Totemic may benefit most.",
+  "tags": [
+   "ptr",
+   "shaman",
+   "enhancement",
+   "tier-set",
+   "totemic"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "5REUWjSUmU4",
+  "channel": "The Comeback Kids",
+  "kind": "plan",
+  "title": "Choisir son personnage principal",
+  "context": "WoW Forever, avant le lancement, choix de classe",
+  "steps": [
+   "Définir son profil : compétitif ou tranquille, temps disponible, meneur ou soutien",
+   "Choisir le rôle (tank, soin, DPS) et l'utilité voulue ; une classe hybride laisse de la souplesse",
+   "Vérifier que la montée de 1 à 60 avec la classe est plaisante",
+   "Vérifier que le rythme de combat et la gestion des ressources plaisent sur la durée",
+   "Finir par l'ambiance et l'identité de la classe et de la race"
+  ],
+  "fr": "Éliminer les classes qui ne conviennent pas au lieu de chercher la plus forte, qui changera avec les équilibrages.",
+  "en": "Eliminate classes that do not fit you instead of chasing the strongest one, which will change with balance patches.",
+  "tags": [
+   "class-choice",
+   "forever",
+   "beginner"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "F_AIX2o4AIQ",
+  "channel": "Venruki",
+  "kind": "build",
+  "title": "Talents Givre pour le raid",
+  "context": "WoW Forever, Mage Givre, premier raid (partiel, choix non définitif)",
+  "steps": [
+   "Prendre le maximum de toucher",
+   "Prendre les talents de Frostbolt, Ice Shards, Ice Lance, Frost Channeling et Arctic Reach",
+   "Prendre Improved Cone of Cold, Shatter, 1 point en Frost Warding et Ice Barrier",
+   "Compléter côté Arcane pour les procs de Missile Barrage"
+  ],
+  "fr": "Jouer à distance en gardant des défensifs, avec les procs Fingers of Frost et Missile Barrage.",
+  "en": "Play at range with defensives, using Fingers of Frost and Missile Barrage procs.",
+  "tags": [
+   "mage",
+   "frost",
+   "talents",
+   "raid"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "F_AIX2o4AIQ",
+  "channel": "Venruki",
+  "kind": "plan",
+  "title": "Rotation Givre à distance",
+  "context": "WoW Forever, Mage Givre, premier raid",
+  "steps": [
+   "Maintenir Ice Barrier",
+   "Lancer Frostbolt",
+   "Sur Fingers of Frost : Frostbolt puis Ice Lance",
+   "Ensuite dépenser les procs de Missile Barrage"
+  ],
+  "fr": "Frostbolt en boucle, Ice Barrier maintenu et procs dépensés.",
+  "en": "Spam Frostbolt, keep Ice Barrier up and spend procs.",
+  "tags": [
+   "mage",
+   "frost",
+   "rotation",
+   "raid"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "F_AIX2o4AIQ",
+  "channel": "Venruki",
+  "kind": "tip",
+  "title": "Consommables de raid du Mage",
+  "context": "WoW Forever, Mage Givre, premier raid",
+  "steps": [],
+  "fr": "Il prévoit huile de sorcier, Flask of Supreme Power, Elixir of the Mongoose (pour les 2 % de critique), Greater Arcane Elixir, Mageblood Potion, élixir de robustesse et grandes potions de mana.",
+  "en": "He plans wizard oil, Flask of Supreme Power, Elixir of the Mongoose (for the 2% crit), Greater Arcane Elixir, Mageblood Potion, a fortitude elixir and major mana potions.",
+  "tags": [
+   "mage",
+   "consumables",
+   "raid"
+  ],
+  "level": "mid"
+ }
+]

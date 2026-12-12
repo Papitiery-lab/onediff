@@ -1,0 +1,935 @@
+[
+ {
+  "video": "VRGtCo--XDk",
+  "channel": "CybertronVGC",
+  "kind": "counter",
+  "title": "Contrer Dondozo + Tatsugiri",
+  "context": "Pokémon Champions, règlement M-D, doubles",
+  "steps": [
+   "Prévoir Haze pour effacer les boosts (Primarina en a l'accès)",
+   "Ajouter des attaquants rapides ou gênants comme Mega Raichu Y ou Rillaboom",
+   "Utiliser Intimidate pour baisser son attaque",
+   "Frapper avec de grosses attaques, y compris de zone : elles ne sont plus réduites"
+  ],
+  "fr": "Les attaques de zone frappent désormais Dondozo fusionné à 100 % comme une attaque sur une seule cible. Haze, des attaquants rapides ou Intimidate permettent de le gérer.",
+  "en": "Spread moves now hit a combined Dondozo at full single-target damage. Haze, fast attackers or Intimidate handle it.",
+  "tags": [
+   "dondozo",
+   "tatsugiri",
+   "haze"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "VRGtCo--XDk",
+  "channel": "CybertronVGC",
+  "kind": "counter",
+  "title": "Contrer Mega Heatran",
+  "context": "règlement M-D, contre Mega Heatran",
+  "steps": [
+   "Frapper de préférence avec des attaques Sol",
+   "Amener un Pokémon Eau bulky",
+   "Primarina répond à la fois à Mega Heatran et à Dondozo grâce à Haze"
+  ],
+  "fr": "Mega Heatran n'a pas la souplesse défensive des baies de résistance. Le sol, les attaques super efficaces et les Pokémon Eau bulky le mettent en difficulté.",
+  "en": "Mega Heatran lacks the flexibility of resist berries. Ground moves, super effective hits and bulky Waters trouble it.",
+  "tags": [
+   "heatran",
+   "primarina",
+   "sol"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "VRGtCo--XDk",
+  "channel": "CybertronVGC",
+  "kind": "reflex",
+  "title": "Viser Tatsugiri fusionné touche Dondozo",
+  "context": "règlement M-D, Commander",
+  "steps": [],
+  "fr": "Une attaque visant Tatsugiri est redirigée sur Dondozo, au tour du switch comme pendant la fusion. Choisissez vos cibles en conséquence.",
+  "en": "Attacks aimed at Tatsugiri are redirected into Dondozo, both on the switch turn and while combined. Target accordingly.",
+  "tags": [
+   "dondozo",
+   "tatsugiri",
+   "ciblage"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "VRGtCo--XDk",
+  "channel": "CybertronVGC",
+  "kind": "plan",
+  "title": "Booster Mega Heatran avec ses propres attaques Eau",
+  "context": "règlement M-D, Mega Heatran",
+  "steps": [
+   "Associer Mega Heatran à Greninja ou Basculegion",
+   "Viser son propre Heatran avec une attaque Eau pour monter sa Défense",
+   "Option : Basculegion Choice Scarf avec Flip Turn, puis faire entrer Sinistcha pour soigner"
+  ],
+  "fr": "Chaque attaque Eau reçue augmente de deux crans la Défense de Mega Heatran. Un allié peut donc le viser volontairement.",
+  "en": "Each Water hit raises Mega Heatran's Defense by two stages, so a partner can target it on purpose.",
+  "tags": [
+   "heatran",
+   "greninja",
+   "basculegion",
+   "sinistcha"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "VRGtCo--XDk",
+  "channel": "CybertronVGC",
+  "kind": "plan",
+  "title": "Offensive Tailwind avec Regidrago",
+  "context": "règlement M-D, équipe hyper offensive",
+  "steps": [
+   "Choisir un poseur de Tailwind : Whimsicott en priorité, Talonflame en option",
+   "Poser Tailwind",
+   "Enchaîner les attaques de zone de Regidrago"
+  ],
+  "fr": "Poser Tailwind puis enchaîner les attaques de zone puissantes pour obtenir des KO rapides.",
+  "en": "Set Tailwind, then fire strong spread moves for quick knockouts.",
+  "tags": [
+   "regidrago",
+   "tailwind",
+   "whimsicott",
+   "talonflame"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "VRGtCo--XDk",
+  "channel": "CybertronVGC",
+  "kind": "plan",
+  "title": "Beat Up sur Terrakion",
+  "context": "règlement M-D, Whimsicott + Terrakion (Justified)",
+  "steps": [
+   "Lead Whimsicott + Terrakion",
+   "Beat Up sur Terrakion pour déclencher Justified",
+   "En face : mettre Terrakion sous pression tout de suite"
+  ],
+  "fr": "Whimsicott utilise Beat Up sur son allié Terrakion, dont Justified fait monter l'Attaque jusqu'à +4. Laissé tranquille, il gagne très vite ; il faut le punir immédiatement.",
+  "en": "Whimsicott uses Beat Up on Terrakion and Justified raises its Attack up to +4. Left alone it wins fast, so punish it at once.",
+  "tags": [
+   "terrakion",
+   "whimsicott",
+   "beat up"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "VRGtCo--XDk",
+  "channel": "CybertronVGC",
+  "kind": "tip",
+  "title": "Flash Fire reste après la Méga-Évolution",
+  "context": "Houndoom, Chandelure, Heatran",
+  "steps": [],
+  "fr": "Un Flash Fire activé avant de méga-évoluer reste actif après. Le plus dur est de l'activer sans attaque Feu adverse.",
+  "en": "Flash Fire activated before Mega Evolving stays active afterwards. The hard part is triggering it without an enemy Fire move.",
+  "tags": [
+   "flash fire",
+   "méga",
+   "talent"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "VRGtCo--XDk",
+  "channel": "CybertronVGC",
+  "kind": "tip",
+  "title": "Latios et Latias : souvent mieux avec un objet qu'en méga",
+  "context": "règlement M-D",
+  "steps": [],
+  "fr": "Mega Salamence et Mega Garchomp Z sont plus rapides et les menacent de KO. La Méga Gemme doit donc se justifier face à Life Orb, Choice Scarf, Choice Specs ou Leftovers.",
+  "en": "Mega Salamence and Mega Garchomp Z outspeed and threaten them, so the Mega Stone must justify itself over Life Orb, Choice Scarf, Specs or Leftovers.",
+  "tags": [
+   "latios",
+   "latias",
+   "objets"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "VRGtCo--XDk",
+  "channel": "CybertronVGC",
+  "kind": "tip",
+  "title": "Regieleki avec Safeguard",
+  "context": "Regieleki Timid vitesse max, contre Venusaur sous soleil",
+  "steps": [],
+  "fr": "Un Regieleki Timid à vitesse maximale dépasse par exemple un Venusaur Modest boosté par Chlorophyll, et peut alors poser Safeguard avant lui.",
+  "en": "A max Speed Timid Regieleki outpaces even a Modest Chlorophyll Venusaur and can set Safeguard first.",
+  "tags": [
+   "regieleki",
+   "safeguard",
+   "venusaur",
+   "soleil"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "v41F7xeTubI",
+  "channel": "MichaelderBeste",
+  "kind": "build",
+  "title": "Registeel Iron Defense + Body Press",
+  "context": "Registeel, règlement M-D (objet : Leftovers possible)",
+  "steps": [
+   "Iron Defense",
+   "Body Press",
+   "Protect",
+   "Au choix : Heavy Slam, Iron Head ou Sand Tomb"
+  ],
+  "fr": "Registeel monte sa Défense puis frappe avec Body Press. Bon contre Heatran, mauvais contre Charizard.",
+  "en": "Registeel boosts Defense and hits with Body Press. Decent into Heatran, bad into Charizard.",
+  "tags": [
+   "registeel",
+   "body press"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "v41F7xeTubI",
+  "channel": "MichaelderBeste",
+  "kind": "build",
+  "title": "Regice Choice Specs ou Assault Vest",
+  "context": "Regice, règlement M-D",
+  "steps": [
+   "Objet : Choice Specs ou Assault Vest",
+   "Blizzard (ou Ice Beam pour viser une seule cible plus sûrement)",
+   "Thunderbolt contre les types Eau",
+   "Focus Blast contre Heatran",
+   "Variante Assault Vest : Icy Wind ou Mirror Coat"
+  ],
+  "fr": "Attaquant spécial avec Glace et couverture. Mirror Coat seulement sur la version Assault Vest, jamais avec Choice Specs.",
+  "en": "Special attacker with Ice moves and coverage. Run Mirror Coat only with Assault Vest, never with Choice Specs.",
+  "tags": [
+   "regice",
+   "choice specs",
+   "assault vest"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "v41F7xeTubI",
+  "channel": "MichaelderBeste",
+  "kind": "build",
+  "title": "Latios Life Orb",
+  "context": "Latios, règlement M-D",
+  "steps": [
+   "Objet : Life Orb",
+   "Luster Purge",
+   "Draco Meteor",
+   "Protect",
+   "Tailwind ou Icy Wind"
+  ],
+  "fr": "Version offensive préférée à Mega Latios, avec Life Orb et un contrôle de vitesse.",
+  "en": "Preferred over Mega Latios: Life Orb attacker with speed control.",
+  "tags": [
+   "latios",
+   "life orb"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "v41F7xeTubI",
+  "channel": "MichaelderBeste",
+  "kind": "build",
+  "title": "Porygon-Z Choice Specs",
+  "context": "Porygon-Z Adaptability, règlement M-D",
+  "steps": [
+   "Talent Adaptability, objet Choice Specs",
+   "Tri Attack",
+   "Ice Beam pour Garchomp et Salamence",
+   "Volt Switch",
+   "Shadow Ball contre les Spectres (ou Hyper Beam en option)"
+  ],
+  "fr": "Des Tri Attack très puissants avec de la couverture. Fragile, moyennement rapide et limité aux cibles uniques.",
+  "en": "Very strong Tri Attacks with coverage, but frail, average in Speed and single-target only.",
+  "tags": [
+   "porygon-z",
+   "choice specs",
+   "adaptability"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "v41F7xeTubI",
+  "channel": "MichaelderBeste",
+  "kind": "build",
+  "title": "Regidrago Life Orb sous Tailwind",
+  "context": "Regidrago, règlement M-D",
+  "steps": [
+   "Objet : Life Orb",
+   "Dragon Energy",
+   "Draco Meteor",
+   "Earth Power",
+   "Protect",
+   "Jouer avec Tailwind",
+   "Variante Choice Scarf : Breaking Swipe ou Protect en dernière attaque"
+  ],
+  "fr": "Le set le plus standard. Earth Power touche les Acier et le set oblige l'adversaire à amener son type Fée.",
+  "en": "The most standard set. Earth Power hits Steels and forces the opponent to bring their Fairy.",
+  "tags": [
+   "regidrago",
+   "life orb",
+   "tailwind"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "v41F7xeTubI",
+  "channel": "MichaelderBeste",
+  "kind": "build",
+  "title": "Terrakion et ses options",
+  "context": "Terrakion, règlement M-D",
+  "steps": [
+   "Objet : Life Orb, Choice Band ou Choice Scarf",
+   "Close Combat (ou Sacred Sword pour éviter les baisses de stats)",
+   "Head Smash",
+   "Selon l'équipe : Upper Hand, High Horsepower ou Poison Jab (Floette, Primarina)"
+  ],
+  "fr": "Life Orb ou objet Choice. Upper Hand sert à piéger les priorités comme le Grassy Glide de Rillaboom.",
+  "en": "Life Orb or a Choice item. Upper Hand can catch priority such as Rillaboom's Grassy Glide.",
+  "tags": [
+   "terrakion",
+   "upper hand",
+   "head smash"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "v41F7xeTubI",
+  "channel": "MichaelderBeste",
+  "kind": "counter",
+  "title": "Jouer contre Zangoose",
+  "context": "Zangoose Toxic Boost + Toxic Orb, règlement M-D",
+  "steps": [
+   "Profiter du premier tour, avant que Toxic Orb ne s'active",
+   "Faire entrer un Spectre sur Facade",
+   "Exploiter sa fragilité : il tombe vite sous une bonne attaque"
+  ],
+  "fr": "Zangoose tape très fort mais doit perdre un tour pour s'empoisonner, est très fragile et ses attaques Normal se bloquent facilement avec des Spectres.",
+  "en": "Zangoose hits hard but needs a turn to get poisoned, is very frail, and Ghosts easily block its Normal moves.",
+  "tags": [
+   "zangoose",
+   "toxic orb"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "v41F7xeTubI",
+  "channel": "MichaelderBeste",
+  "kind": "counter",
+  "title": "Préparer Regigigas en liste fermée",
+  "context": "contre Regigigas, ladder en close team sheet",
+  "steps": [
+   "À l'aperçu, chercher un porteur de Worry Seed ou Skill Swap (par exemple Mega Starmie)",
+   "Sans ce porteur, penser à un Regigigas de soutien : Wide Guard, Tailwind, Confuse Ray",
+   "Empêcher ou punir le tour où le talent est échangé"
+  ],
+  "fr": "Regigigas se joue surtout avec un allié qui remplace son talent. Cherchez ces attaques dans l'équipe adverse dès l'aperçu.",
+  "en": "Regigigas is mostly run with a partner that overrides its ability. Look for those moves at team preview.",
+  "tags": [
+   "regigigas",
+   "skill swap"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "v41F7xeTubI",
+  "channel": "MichaelderBeste",
+  "kind": "reflex",
+  "title": "Maushold ou Whimsicott près d'une Épée de Justice",
+  "context": "contre Cobalion, Virizion, Terrakion",
+  "steps": [],
+  "fr": "Si vous voyez Maushold ou Whimsicott avec l'un d'eux, attendez-vous à un Beat Up sur l'allié : +4 en Attaque quand toute l'équipe est en vie et sans statut.",
+  "en": "If Maushold or Whimsicott sits next to one of them, expect a self Beat Up: +4 Attack with the whole team healthy.",
+  "tags": [
+   "beat up",
+   "justified",
+   "cobalion",
+   "virizion",
+   "terrakion"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "v41F7xeTubI",
+  "channel": "MichaelderBeste",
+  "kind": "tip",
+  "title": "Couleur de Tatsugiri et boost d'Order Up",
+  "context": "Dondozo + Tatsugiri",
+  "steps": [],
+  "fr": "Orange booste l'Attaque, jaune la Vitesse, rouge la Défense. On peut même choisir une forme pour tromper l'adversaire sans jouer Order Up.",
+  "en": "Orange boosts Attack, yellow Speed, red Defense. You can pick a form to bait the opponent even without Order Up.",
+  "tags": [
+   "tatsugiri",
+   "dondozo",
+   "order up"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "r3N-rH6vPXc",
+  "channel": "HARI",
+  "kind": "tip",
+  "title": "Magma Storm : Zoom Lens plutôt que Wide Lens",
+  "context": "Heatran, règlement M-D",
+  "steps": [],
+  "fr": "Selon Hari, Wide Lens n'apporte pas assez à Magma Storm, alors que Zoom Lens fait passer la précision de 75 à 90 quand elle s'active.",
+  "en": "Hari finds Wide Lens too weak for Magma Storm, while Zoom Lens lifts accuracy from 75 to 90 when it triggers.",
+  "tags": [
+   "heatran",
+   "magma storm",
+   "zoom lens"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "r3N-rH6vPXc",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Regieleki Focus Sash de contrôle",
+  "context": "Regieleki, règlement M-D",
+  "steps": [
+   "Objet : Focus Sash",
+   "Electroweb pour ralentir",
+   "Volt Switch pour pivoter"
+  ],
+  "fr": "Un rôle précis mais très bien rempli : ralentir et pivoter. Impact jugé majeur sur la méta.",
+  "en": "A narrow role done very well: slow and pivot. Rated highly impactful on the meta.",
+  "tags": [
+   "regieleki",
+   "focus sash",
+   "electroweb"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "r3N-rH6vPXc",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Porygon-Z Nasty Plot",
+  "context": "Porygon-Z, règlement M-D (partiel)",
+  "steps": [
+   "Nasty Plot",
+   "Attaque Normal (Tri Attack)",
+   "Ice Beam ou Thunderbolt",
+   "Shadow Ball ou Dark Pulse en couverture"
+  ],
+  "fr": "Grosse couverture et boost d'Attaque Spéciale. L'absence d'Earth Power le gêne beaucoup contre Heatran.",
+  "en": "Wide coverage plus a Special Attack boost. Lacking Earth Power hurts a lot into Heatran.",
+  "tags": [
+   "porygon-z",
+   "nasty plot"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "r3N-rH6vPXc",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Virizion Life Orb",
+  "context": "Virizion, règlement M-D",
+  "steps": [
+   "Objet : Life Orb",
+   "Leaf Blade",
+   "Close Combat ou Sacred Sword",
+   "Stone Edge ou Megahorn"
+  ],
+  "fr": "Couverture Plante, Combat et Roche assez unique. Life Orb apporte les dégâts qui manquent, mais la précision et les mauvais matchups restent un problème.",
+  "en": "Fairly unique Grass, Fighting and Rock coverage. Life Orb adds damage, though accuracy and bad matchups remain.",
+  "tags": [
+   "virizion",
+   "life orb"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "r3N-rH6vPXc",
+  "channel": "HARI",
+  "kind": "tip",
+  "title": "Psyshock sur Latias/Latios",
+  "context": "contre Primarina, Milotic",
+  "steps": [],
+  "fr": "Psyshock tape sur la Défense physique et évite d'être ridicule contre les murs spéciaux comme Primarina ou Milotic. Luster Purge est plus utile que Mist Ball.",
+  "en": "Psyshock hits physical Defense, avoiding being walled by Primarina or Milotic. Luster Purge is more useful than Mist Ball.",
+  "tags": [
+   "latias",
+   "latios",
+   "psyshock",
+   "luster purge"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "r3N-rH6vPXc",
+  "channel": "HARI",
+  "kind": "counter",
+  "title": "Heatran répond aux attaquants populaires",
+  "context": "contre Charizard Y, Floette, Sylveon",
+  "steps": [
+   "Amener Heatran contre Charizard Y, Floette ou Sylveon",
+   "Contre Heatran : attaques Sol (quatre fois efficaces) ou Eau"
+  ],
+  "fr": "Heatran calme ces menaces très jouées. En face, visez sa double faiblesse Sol et sa faiblesse Eau.",
+  "en": "Heatran checks these popular threats. Against it, exploit its double Ground and Water weaknesses.",
+  "tags": [
+   "heatran",
+   "charizard",
+   "floette",
+   "sylveon"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "r3N-rH6vPXc",
+  "channel": "HARI",
+  "kind": "counter",
+  "title": "Ne pas laisser Zangoose libre",
+  "context": "contre Zangoose, règlement M-D",
+  "steps": [
+   "Garder un contrôle de vitesse",
+   "Le frapper avec Close Combat ou toute attaque forte : il meurt sur presque tout"
+  ],
+  "fr": "Zangoose fait peur par ses dégâts mais s'écroule si vous ne le laissez pas agir librement.",
+  "en": "Zangoose's damage is scary, but it folds if you do not give it free turns.",
+  "tags": [
+   "zangoose",
+   "speed control"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "O_G5y70YO6o",
+  "channel": "RashidVGC",
+  "kind": "build",
+  "title": "Slowbro de Galar Quick Draw + Quick Claw",
+  "context": "Slowbro-Galar, simple 3v3",
+  "steps": [
+   "Talent Quick Draw",
+   "Objet Quick Claw",
+   "Shell Side Arm",
+   "Flamethrower",
+   "Ice Beam",
+   "Psychic (ou Brick Break contre les écrans)"
+  ],
+  "fr": "Deux sources de priorité aléatoire pour un Pokémon très lent mais à couverture large. Stratégie de pur hasard.",
+  "en": "Two random move-first effects on a very slow Pokémon with wide coverage. A pure gamble.",
+  "tags": [
+   "slowbro",
+   "quick draw",
+   "quick claw"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "O_G5y70YO6o",
+  "channel": "RashidVGC",
+  "kind": "plan",
+  "title": "Équipe autour de Slowbro de Galar",
+  "context": "simple 3v3, ladder",
+  "steps": [
+   "Mega Ampharos : Cotton Guard, Parabolic Charge et Charge contre les physiques",
+   "Incineroar : Intimidate contre les physiques comme Garchomp",
+   "Quaquaval Moxie : prendre des KO et monter sa Vitesse avec Aqua Step",
+   "Florges : Calm Mind pour encaisser les spéciaux",
+   "Compléter avec Annihilape selon l'adversaire"
+  ],
+  "fr": "Des réponses aux physiques et aux spéciaux autour de Slowbro : Intimidate, montées de stats et boule de neige.",
+  "en": "Physical and special checks around Slowbro: Intimidate, set-up and snowballing.",
+  "tags": [
+   "mega ampharos",
+   "incineroar",
+   "quaquaval",
+   "florges",
+   "annihilape"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "O_G5y70YO6o",
+  "channel": "RashidVGC",
+  "kind": "reflex",
+  "title": "Écrans adverses : sortir Brick Break",
+  "context": "simple 3v3, contre un poseur d'écrans comme Meowstic",
+  "steps": [],
+  "fr": "Face à un poseur d'écrans, envoyez votre porteur de Brick Break pour les briser tout de suite.",
+  "en": "Against a screen setter, bring your Brick Break user and break the screens at once.",
+  "tags": [
+   "brick break",
+   "écrans",
+   "meowstic"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "QgFzzdxT2mM",
+  "channel": "RashidVGC",
+  "kind": "plan",
+  "title": "Psyspam avec Indeedee",
+  "context": "doubles, Psychic Surge",
+  "steps": [
+   "Faire entrer Indeedee pour poser le terrain",
+   "Poser Trick Room seulement si l'adversaire est plus rapide",
+   "Booster l'attaquant avec Helping Hand",
+   "Lancer Expanding Force sur les deux adversaires"
+  ],
+  "fr": "Sur le Psychic Terrain, Expanding Force frappe les deux adversaires, gagne en puissance, et les attaques prioritaires sont bloquées.",
+  "en": "On Psychic Terrain, Expanding Force hits both foes with boosted power and priority moves are blocked.",
+  "tags": [
+   "indeedee",
+   "expanding force",
+   "psychic terrain",
+   "trick room"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "QgFzzdxT2mM",
+  "channel": "RashidVGC",
+  "kind": "build",
+  "title": "Noyau Indeedee femelle + attaquants",
+  "context": "doubles, équipe psyspam (partiel)",
+  "steps": [
+   "Indeedee femelle : Sitrus Berry, Trick Room, Helping Hand, Heal Pulse",
+   "Zangoose : Toxic Orb",
+   "Kingambit : Roseli Berry, Brick Break, Iron Head",
+   "Mega Charizard Y : Heat Wave sous son soleil"
+  ],
+  "fr": "Indeedee femelle soutient Zangoose, Kingambit et Charizard Y.",
+  "en": "Female Indeedee supports Zangoose, Kingambit and Charizard Y.",
+  "tags": [
+   "indeedee",
+   "zangoose",
+   "kingambit",
+   "charizard"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "QgFzzdxT2mM",
+  "channel": "RashidVGC",
+  "kind": "reflex",
+  "title": "Pas de Trick Room si vous êtes déjà plus rapide",
+  "context": "équipe Trick Room",
+  "steps": [],
+  "fr": "Même avec une équipe distorsion, ne la posez pas quand vos Pokémon agissent déjà avant l'adversaire.",
+  "en": "Even on a Trick Room team, do not set it when you already move first.",
+  "tags": [
+   "trick room",
+   "vitesse"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "hQyHSKRdpeQ",
+  "channel": "Redemption",
+  "kind": "plan",
+  "title": "Mega Heatran : activer Flash Fire et la Défense soi-même",
+  "context": "doubles, règlement M-D",
+  "steps": [
+   "Lead Typhlosion + Heatran : Lava Plume touche Heatran et active Flash Fire",
+   "Frapper avec Heat Wave avant de méga-évoluer pour garder la Vitesse",
+   "Méga-évoluer ensuite : le boost Flash Fire est conservé",
+   "Primarina utilise Aqua Jet sur Mega Heatran pour monter sa Défense"
+  ],
+  "fr": "Vos alliés visent votre Heatran pour activer Flash Fire et monter sa Défense avant ou après la méga.",
+  "en": "Your partners target your own Heatran to trigger Flash Fire and raise its Defense.",
+  "tags": [
+   "heatran",
+   "primarina",
+   "typhlosion",
+   "aqua jet",
+   "lava plume"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "hQyHSKRdpeQ",
+  "channel": "Redemption",
+  "kind": "build",
+  "title": "Équipe autour de Mega Heatran",
+  "context": "doubles, règlement M-D",
+  "steps": [
+   "Mega Heatran : Magma Storm ou Heat Wave",
+   "Primarina avec Aqua Jet",
+   "Typhlosion avec Lava Plume",
+   "Rillaboom : le Grassy Terrain réduit Earthquake et soigne",
+   "Aerodactyl : Tailwind",
+   "Seconde option méga : Charizard"
+  ],
+  "fr": "Chaque partenaire comble un défaut de Heatran : activation de talents, protection contre Earthquake, vitesse.",
+  "en": "Each partner covers a Heatran flaw: ability triggers, Earthquake protection, speed.",
+  "tags": [
+   "heatran",
+   "rillaboom",
+   "aerodactyl",
+   "charizard"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "hQyHSKRdpeQ",
+  "channel": "Redemption",
+  "kind": "reflex",
+  "title": "Rester en forme de base tant que la vitesse compte",
+  "context": "Heatran porteur de Méga Gemme",
+  "steps": [],
+  "fr": "Mega Heatran perd de la vitesse. Gardez la forme de base si elle vous fait passer devant Rillaboom ou d'autres.",
+  "en": "Mega Heatran loses Speed. Stay in base form while it lets you move before Rillaboom and others.",
+  "tags": [
+   "heatran",
+   "méga",
+   "vitesse"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "hQyHSKRdpeQ",
+  "channel": "Redemption",
+  "kind": "reflex",
+  "title": "Basculegion en face : se méfier d'un Aqua Jet Choice Band",
+  "context": "règlement M-D",
+  "steps": [],
+  "fr": "Choice Band est de retour : ne supposez pas pouvoir encaisser l'Aqua Jet d'un Basculegion avec un Heatran affaibli.",
+  "en": "Choice Band is back: do not assume a weakened Heatran survives Basculegion's Aqua Jet.",
+  "tags": [
+   "basculegion",
+   "aqua jet",
+   "choice band"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "YJ1phwcRdHc",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Équipe Battle Bond Greninja + Goodra Assault Vest",
+  "context": "simple 3v3, règlement M-D",
+  "steps": [
+   "Greninja Battle Bond (Méga possible)",
+   "Latios Choice Specs",
+   "Goodra Assault Vest : Thunderbolt, Flamethrower, Ice Beam",
+   "Cinderace Focus Sash, quatre attaques",
+   "Mega Venusaur : Earth Power contre Heatran, Sludge Bomb contre Primarina",
+   "Swampert : Yawn, Stealth Rock, Flip Turn"
+  ],
+  "fr": "Goodra encaisse les attaquants spéciaux pendant que Greninja cherche un KO pour s'activer.",
+  "en": "Goodra soaks special attackers while Greninja looks for a KO to power up.",
+  "tags": [
+   "greninja",
+   "goodra",
+   "latios",
+   "cinderace",
+   "venusaur",
+   "swampert"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "YJ1phwcRdHc",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Goodra Assault Vest contre les attaquants spéciaux",
+  "context": "simple, contre Latios",
+  "steps": [
+   "Envoyer Goodra sur Latios",
+   "Répondre avec Ice Beam, Thunderbolt ou Flamethrower selon la cible",
+   "Se méfier de Latias avec Calm Mind"
+  ],
+  "fr": "Goodra avec Assault Vest mure très bien Latios et encaisse la plupart des attaquants spéciaux ; Calm Mind Latias peut le battre.",
+  "en": "Assault Vest Goodra walls Latios and most special attackers; Calm Mind Latias may beat it.",
+  "tags": [
+   "goodra",
+   "latios",
+   "assault vest"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "YJ1phwcRdHc",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Punir Golisopod",
+  "context": "simple, contre Golisopod",
+  "steps": [
+   "Poser Stealth Rock",
+   "Faire entrer un Pokémon bulky avec Flamethrower",
+   "Un Rocky Helmet punit aussi ses attaques au contact"
+  ],
+  "fr": "Une Goodra bulky avec Flamethrower et les Stealth Rock entament vite Golisopod.",
+  "en": "A bulky Flamethrower user plus Stealth Rock wears Golisopod down quickly.",
+  "tags": [
+   "golisopod",
+   "flamethrower",
+   "stealth rock"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "YJ1phwcRdHc",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Lead Basculegion : anticiper le Flip Turn",
+  "context": "simple, début de partie",
+  "steps": [],
+  "fr": "Quand un Basculegion affronte votre attaquant, attendez-vous à un Flip Turn et choisissez l'attaque qui punit le Pokémon susceptible d'entrer.",
+  "en": "When Basculegion faces your attacker, expect Flip Turn and pick the move that punishes the likely switch-in.",
+  "tags": [
+   "basculegion",
+   "flip turn",
+   "prédiction"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "YJ1phwcRdHc",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Libero : cliquer Pyro Ball garde le changement de type",
+  "context": "Cinderace",
+  "steps": [],
+  "fr": "Utiliser Pyro Ball ne consomme pas l'activation de Libero, puisque Cinderace est déjà de type Feu.",
+  "en": "Clicking Pyro Ball does not use up Libero, since Cinderace is already Fire type.",
+  "tags": [
+   "cinderace",
+   "libero",
+   "pyro ball"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "YJ1phwcRdHc",
+  "channel": "SplashPlate",
+  "kind": "tip",
+  "title": "Fin de partie au Sucker Punch",
+  "context": "Cinderace, adversaires entamés",
+  "steps": [],
+  "fr": "Entamez toute l'équipe adverse avec Stealth Rock et de gros coups pour que Sucker Punch puisse achever chacun. Attention aux feintes avec Swords Dance ou Stealth Rock.",
+  "en": "Chip the whole team with rocks and big hits so Sucker Punch finishes each one. Watch for set-up mind games.",
+  "tags": [
+   "cinderace",
+   "sucker punch",
+   "endgame"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "YJ1phwcRdHc",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Latias de soutien à Healing Wish",
+  "context": "simple, set vu en face (partiel)",
+  "steps": [
+   "Sitrus Berry, investissement en Défense Spéciale",
+   "Mist Ball",
+   "Thunder Wave",
+   "Healing Wish",
+   "Faire entrer Latias sur l'Ice Beam qui vise Garchomp, puis renvoyer Garchomp soigné"
+  ],
+  "fr": "Latias encaisse un coup destiné à l'allié puis Healing Wish le remet en forme.",
+  "en": "Latias takes a hit for a partner, then Healing Wish restores it.",
+  "tags": [
+   "latias",
+   "healing wish",
+   "garchomp"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "foBP2dNHMsg",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Équipe Choice Band Rillaboom + Mega Golisopod",
+  "context": "simple 3v3, équipe d'un spectateur",
+  "steps": [
+   "Rillaboom Choice Band : Grassy Glide, Wood Hammer, High Horsepower, U-turn",
+   "Mega Golisopod : First Impression, U-turn, Drill Run, Sucker Punch",
+   "Arcanine de Hisui Focus Sash : Head Smash, Extreme Speed",
+   "Primarina Sitrus Berry : Sparkling Aria, Flip Turn, Moonblast",
+   "Goodra Assault Vest : Thunderbolt, Ice Beam, Flamethrower",
+   "Gliscor Toxic Orb : Earthquake, Protect, Toxic"
+  ],
+  "fr": "Deux pivots et de gros attaquants physiques, avec Gliscor pour l'usure.",
+  "en": "Two pivots and big physical hitters, with Gliscor for stall.",
+  "tags": [
+   "rillaboom",
+   "golisopod",
+   "arcanine",
+   "primarina",
+   "goodra",
+   "gliscor"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "foBP2dNHMsg",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Arcanine de Hisui contre Charizard X",
+  "context": "simple, contre Mega Charizard X",
+  "steps": [
+   "Faire pivoter avec U-turn pour faire entrer Arcanine en sécurité",
+   "Encaisser au besoin grâce à Focus Sash",
+   "Lancer Head Smash"
+  ],
+  "fr": "Head Smash met KO Mega Charizard X, et Focus Sash permet à Arcanine d'encaisser son Earthquake.",
+  "en": "Head Smash takes out Mega Charizard X, and Focus Sash lets Arcanine survive its Earthquake.",
+  "tags": [
+   "arcanine",
+   "charizard",
+   "head smash"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "foBP2dNHMsg",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Golisopod : U-turn avant de méga-évoluer face au Feu",
+  "context": "Mega Golisopod contre Charizard",
+  "steps": [],
+  "fr": "Restez en forme de base et pivotez : la méga lui donnerait une quadruple faiblesse au Feu.",
+  "en": "Stay in base form and pivot out, since the Mega would gain a four times Fire weakness.",
+  "tags": [
+   "golisopod",
+   "u-turn",
+   "méga"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "foBP2dNHMsg",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Gliscor : Protect quand le soin décide la fin",
+  "context": "Gliscor Poison Heal + Toxic Orb, fin de partie",
+  "steps": [],
+  "fr": "En fin de partie, un Protect donne un tour de soin et fait avancer le poison adverse, souvent sans aucun risque.",
+  "en": "In an endgame, Protect buys a Poison Heal tick and more damage on the foe, often at no risk.",
+  "tags": [
+   "gliscor",
+   "protect",
+   "poison heal"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "foBP2dNHMsg",
+  "channel": "SplashPlate",
+  "kind": "tip",
+  "title": "Prévoir une réponse à Dondozo",
+  "context": "simple, Dondozo Curse + Rest (Chesto Berry)",
+  "steps": [],
+  "fr": "Sans Rillaboom ou Primarina amené au match, un Dondozo qui enchaîne Curse et Rest devient impossible à casser, même sans Yawn.",
+  "en": "Without Rillaboom or Primarina in your three, a Curse and Rest Dondozo becomes unbreakable.",
+  "tags": [
+   "dondozo",
+   "curse",
+   "rest",
+   "sélection"
+  ],
+  "level": "mid"
+ }
+]

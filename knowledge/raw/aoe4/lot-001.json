@@ -1,0 +1,739 @@
+[
+ {
+  "video": "EIsr7jlvvdE",
+  "channel": "Cabane",
+  "kind": "tip",
+  "title": "Espacer les cabanes de chasse près des forêts",
+  "context": "Russes",
+  "steps": [],
+  "fr": "Les cabanes de chasse produisent de l'or selon les arbres voisins, même après la coupe. Placez-les près des forêts et espacées, car un arbre ne compte que pour une cabane.",
+  "en": "Hunting cabins generate gold based on nearby trees, even after they are cut. Place them by forests and spread them out, since each tree only counts for one cabin.",
+  "tags": [
+   "russes",
+   "economie",
+   "or"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "EIsr7jlvvdE",
+  "channel": "Cabane",
+  "kind": "tip",
+  "title": "Poser une forteresse en bois sur les zones de coupe",
+  "context": "Russes",
+  "steps": [],
+  "fr": "Placez une forteresse en bois là où vous coupez : le bois déposé dans un camp de bûcheron ou un forum relié à son aire d'influence est augmenté.",
+  "en": "Put a wooden fortress wherever you chop: wood dropped at a lumber camp or town center linked to its influence area is boosted.",
+  "tags": [
+   "russes",
+   "bois",
+   "defense"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "EIsr7jlvvdE",
+  "channel": "Cabane",
+  "kind": "counter",
+  "title": "Contrer les archers montés russes",
+  "context": "Contre les Russes, à partir de l'âge des châteaux",
+  "steps": [
+   "Produire de la cavalerie légère en masse",
+   "Rattraper les archers montés avec elle",
+   "S'attendre à une escorte de chevaliers russes censée la bloquer"
+  ],
+  "fr": "La cavalerie légère inflige des dégâts bonus aux archers montés russes et court plus vite qu'eux.",
+  "en": "Light cavalry deals bonus damage to Rus horse archers and outruns them.",
+  "tags": [
+   "russes",
+   "archers montes",
+   "cavalerie legere"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "EIsr7jlvvdE",
+  "channel": "Cabane",
+  "kind": "counter",
+  "title": "Déloger les streltsy",
+  "context": "Contre les Russes (streltsy)",
+  "steps": [
+   "Éviter de charger au corps à corps des streltsy déployés",
+   "Les attaquer avec des mangonneaux",
+   "Prévoir que l'adversaire peut répondre avec des bombardes contre vos mangonneaux"
+  ],
+  "fr": "Les streltsy immobiles sont redoutables de près, mais leur lenteur et leur faible portée les exposent aux mangonneaux.",
+  "en": "Set-up streltsy are deadly up close, but their low speed and short range make them vulnerable to mangonels.",
+  "tags": [
+   "russes",
+   "streltsy",
+   "mangonneau"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "EIsr7jlvvdE",
+  "channel": "Cabane",
+  "kind": "tip",
+  "title": "Réduire les mineurs d'or quand l'or s'accumule",
+  "context": "Russes",
+  "steps": [],
+  "fr": "Les cabanes, les primes de chasse et les reliques donnent beaucoup d'or : retirez des mineurs quand il s'accumule. Mais une grosse production de chevaliers demande quand même du minage.",
+  "en": "Cabins, hunting bounties and relics give lots of gold, so pull miners when it piles up. Heavy knight production still needs active gold mining.",
+  "tags": [
+   "russes",
+   "economie",
+   "or"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "EIsr7jlvvdE",
+  "channel": "Cabane",
+  "kind": "tip",
+  "title": "Vérifier les points de ralliement et les monastères russes",
+  "context": "Russes",
+  "steps": [],
+  "fr": "Les monastères russes comptent comme bâtiments militaires et se retrouvent souvent dans le point de ralliement de l'armée. Surveillez-le quand vous envoyez des moines chercher des reliques.",
+  "en": "Rus monasteries count as military buildings and are often included in your army rally point. Watch it when sending monks for relics.",
+  "tags": [
+   "russes",
+   "moines",
+   "controle"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "tGr5Rkbg2pQ",
+  "channel": "Cabane",
+  "kind": "build",
+  "title": "Fast castle japonais vers samouraïs montés",
+  "context": "Japonais, fast castle (partiel)",
+  "steps": [
+   "Passer à l'âge féodal avec l'entrepôt Kura pour sécuriser l'économie",
+   "Passer à l'âge des châteaux avec la porte flottante",
+   "Placer le premier yorishiro dans une écurie",
+   "Produire des samouraïs montés et harceler la base adverse",
+   "Récupérer les reliques avec les prêtres shinto pendant ce temps"
+  ],
+  "fr": "Montez vite à l'âge des châteaux avec l'entrepôt Kura puis la porte flottante, mettez un yorishiro dans l'écurie et sortez des samouraïs montés.",
+  "en": "Rush to Castle Age with the Kura storehouse then the Floating Gate, put a yorishiro in the stable and pump mounted samurai.",
+  "tags": [
+   "japonais",
+   "fast castle",
+   "samourai monte"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "tGr5Rkbg2pQ",
+  "channel": "Cabane",
+  "kind": "counter",
+  "title": "Contrer les samouraïs avec Odachi",
+  "context": "Contre les Japonais, âge des châteaux",
+  "steps": [
+   "Vérifier si l'adversaire a recherché Odachi",
+   "Ne pas répondre avec de l'infanterie, passer sur de la cavalerie",
+   "Se rappeler que le premier coup sur chaque samouraï est annulé"
+  ],
+  "fr": "La technologie Odachi rend les samouraïs plus forts contre l'infanterie : répondez plutôt avec de la cavalerie. Leur armure déflectrice annule le premier coup reçu puis se recharge.",
+  "en": "The Odachi upgrade makes samurai stronger against infantry, so answer with cavalry. Their deflective armor blocks the first hit and then recharges.",
+  "tags": [
+   "japonais",
+   "samourai",
+   "cavalerie"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "tGr5Rkbg2pQ",
+  "channel": "Cabane",
+  "kind": "counter",
+  "title": "Contrer les unités montées et légères japonaises",
+  "context": "Contre les Japonais (Onna-Bugeisha, Onna-Musha)",
+  "steps": [
+   "Contre les Onna-Bugeisha, faire des archers",
+   "Contre les Onna-Musha, faire des lanciers et de la cavalerie"
+  ],
+  "fr": "Les Onna-Bugeisha frappent fort mais sont très fragiles, surtout face aux archers. Les Onna-Musha craignent les lanciers et la cavalerie.",
+  "en": "Onna-Bugeisha hit hard but are very fragile, especially against archers. Onna-Musha are weak to spearmen and cavalry.",
+  "tags": [
+   "japonais",
+   "archers",
+   "lanciers"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "tGr5Rkbg2pQ",
+  "channel": "Cabane",
+  "kind": "reflex",
+  "title": "Démasquer les shinobi déguisés en villageois",
+  "context": "Contre les Japonais (commune de Koka)",
+  "steps": [],
+  "fr": "Si les Japonais ont des shinobi, surveillez les villageois suspects : une tour, un forum ou un éclaireur les démasque.",
+  "en": "If the Japanese have shinobi, watch for suspicious villagers: a tower, town center or scout reveals them.",
+  "tags": [
+   "japonais",
+   "shinobi",
+   "detection"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "tGr5Rkbg2pQ",
+  "channel": "Cabane",
+  "kind": "plan",
+  "title": "Gagner les escarmouches avec samouraïs et Onna-Bugeisha",
+  "context": "Japonais, composition d'infanterie",
+  "steps": [
+   "Placer les samouraïs en première ligne",
+   "Placer les Onna-Bugeisha derrière",
+   "Cibler les détachements d'unités légères",
+   "Ajouter un porte-bannière du même type d'unité et le garder en vie"
+  ],
+  "fr": "Les samouraïs encaissent devant pendant que les Onna-Bugeisha frappent derrière avec leur longue portée, ce qui écrase les petits groupes d'unités légères.",
+  "en": "Samurai tank in front while Onna-Bugeisha strike from behind with their long reach, which crushes light detachments.",
+  "tags": [
+   "japonais",
+   "composition",
+   "infanterie"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "tGr5Rkbg2pQ",
+  "channel": "Cabane",
+  "kind": "tip",
+  "title": "Garder de la place pour les fermes autour du forum",
+  "context": "Japonais",
+  "steps": [],
+  "fr": "Laissez un maximum d'espace autour du forum pour les fermes. Vos bâtiments militaires seront plus exposés, sauf si vous fermez les accès.",
+  "en": "Leave as much room as possible around the town center for farms. Your military buildings will be more exposed unless you wall them off.",
+  "tags": [
+   "japonais",
+   "placement",
+   "fermes"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "8BDzHRFR7vI",
+  "channel": "GiveUAnxiety",
+  "kind": "build",
+  "title": "Russes : ouverture deux forums avec le Kremlin",
+  "context": "Russes, deux forums (partiel)",
+  "steps": [
+   "Construire deux cabanes de chasse dès le début, bien espacées",
+   "Mettre les villageois sur la nourriture (moutons)",
+   "Produire un ou deux éclaireurs depuis les cabanes, pas depuis le forum",
+   "Passer à l'âge féodal avec le Kremlin, près de cerfs ou de sangliers et d'une forêt",
+   "Envoyer des villageois au bois (camp de bûcheron sous le bonus) puis à la pierre",
+   "Poser le second forum contre le Kremlin",
+   "Produire des villageois en continu dans les deux forums et rechercher les techniques de survie"
+  ],
+  "fr": "Deux cabanes de chasse au départ, tout le monde sur la nourriture, Kremlin près du gibier, puis second forum collé au Kremlin.",
+  "en": "Two hunting cabins at the start, everyone on food, Kremlin next to the hunt, then a second town center right by the Kremlin.",
+  "tags": [
+   "russes",
+   "deux forums",
+   "kremlin"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "8BDzHRFR7vI",
+  "channel": "GiveUAnxiety",
+  "kind": "plan",
+  "title": "Russes : tenir sous Kremlin puis passer aux archers montés",
+  "context": "Russes, deux forums, âges 2 à 4",
+  "steps": [
+   "Rester défensif autour du Kremlin à l'âge féodal",
+   "Monter à l'âge des châteaux avec l'abbaye de la Trinité et former des moines guerriers pour prendre les reliques",
+   "Ouvrir des camps de tir et produire des archers montés, puis ajouter des écuries",
+   "Harceler l'économie adverse sans prendre les combats défavorables",
+   "Passer en cavaliers légers quand les chevaliers coûtent trop cher",
+   "À l'âge impérial, réaffecter beaucoup de villageois à l'or et prendre les améliorations puis des bombardes"
+  ],
+  "fr": "Avec le Kremlin pour protéger l'économie, on peut presque ne pas faire d'armée à l'âge 2, monter aux châteaux puis harceler aux archers montés.",
+  "en": "With the Kremlin protecting your economy you can skip army almost entirely in Feudal, age up, then harass with horse archers.",
+  "tags": [
+   "russes",
+   "archers montes",
+   "macro"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "8BDzHRFR7vI",
+  "channel": "GiveUAnxiety",
+  "kind": "reflex",
+  "title": "Appeler la milice du Kremlin à l'âge 3",
+  "context": "Russes, Kremlin",
+  "steps": [],
+  "fr": "Attendez de préférence l'âge des châteaux pour appeler la milice : elle inclut alors des escopetiers pour le même prix.",
+  "en": "Preferably wait for Castle Age to call the militia: it then includes handcannoneers for the same price.",
+  "tags": [
+   "russes",
+   "kremlin",
+   "milice"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "8BDzHRFR7vI",
+  "channel": "GiveUAnxiety",
+  "kind": "reflex",
+  "title": "Grosse armée de mêlée qui pousse : temporiser",
+  "context": "Russes, adversaire qui attaque en unités de mêlée",
+  "steps": [],
+  "fr": "Quand une grosse armée de mêlée avance, reculez dans votre base fortifiée, retardez le combat, appelez la milice du Kremlin et ajoutez des défenses.",
+  "en": "When a big melee army pushes, fall back into your fortified base, delay the fight, call the Kremlin militia and add defences.",
+  "tags": [
+   "russes",
+   "defense",
+   "temporiser"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "8BDzHRFR7vI",
+  "channel": "GiveUAnxiety",
+  "kind": "reflex",
+  "title": "Armée adverse d'un côté : prendre l'autre",
+  "context": "Toutes civilisations, sites sacrés et ressources",
+  "steps": [],
+  "fr": "Si vous voyez l'armée adverse à un endroit, profitez-en pour aller sur les sites sacrés, le gibier ou les reliques à l'opposé.",
+  "en": "When you see the enemy army somewhere, use that moment to take sacred sites, hunt or relics on the other side.",
+  "tags": [
+   "carte",
+   "mobilite",
+   "sites sacres"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "8BDzHRFR7vI",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Mettre plusieurs villageois en file quand la macro lâche",
+  "context": "Toutes civilisations, joueurs en difficulté sur la macro",
+  "steps": [],
+  "fr": "Quand les ressources abondent et que vous êtes débordé, mettez 5 à 10 villageois en file dans chaque forum.",
+  "en": "When you have plenty of resources and are struggling to macro, queue 5 to 10 villagers in each town center.",
+  "tags": [
+   "macro",
+   "villageois"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "C8BUhFW6f8I",
+  "channel": "Jeando",
+  "kind": "build",
+  "title": "Écossais : deux forums avec la pierre du destin",
+  "context": "Écossais, deux forums vers le late game, cartes terrestres",
+  "steps": [
+   "Mettre les deux premiers villageois du forum sur l'or, les suivants sur la nourriture",
+   "Avec la nourriture requise, envoyer cinq villageois de la nourriture à la pierre",
+   "Construire la pierre du destin avec les deux villageois de l'or, dans la base",
+   "Laisser quatre villageois sur la nourriture, les autres sur le bois, rallier le forum au bois",
+   "Avec 350 de pierre (300 pour le forum, le reste pour un avant-poste), renvoyer les mineurs au bois",
+   "Abattre les trois arbres proches de la base sans construire de camp de bûcheron",
+   "Poser le second forum dans l'aura de la pierre, sur la nourriture, vers 5 minutes",
+   "Rallier le second forum sur la nourriture et utiliser l'or remboursé pour un Kirkman"
+  ],
+  "fr": "Âge 2 avec la pierre du destin, second forum dans son aura pour récupérer 30 % du coût en or, sur la nourriture et près du bois.",
+  "en": "Age up with the Stone of Destiny and place the second town center in its aura to get 30% of its cost back in gold, on food and near wood.",
+  "tags": [
+   "ecossais",
+   "deux forums",
+   "pierre du destin"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "C8BUhFW6f8I",
+  "channel": "Jeando",
+  "kind": "tip",
+  "title": "Construire tous les bâtiments sous la pierre du destin",
+  "context": "Écossais avec la pierre du destin",
+  "steps": [],
+  "fr": "Maisons, camps de bûcheron, maisons-tours et bâtiments militaires placés dans l'aura remboursent 30 % de leur coût en or, ce qui permet de se passer presque de mineurs au début.",
+  "en": "Houses, lumber camps, tower houses and military buildings placed in the aura refund 30% of their cost in gold, so you barely need gold miners early.",
+  "tags": [
+   "ecossais",
+   "placement",
+   "or"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "C8BUhFW6f8I",
+  "channel": "Jeando",
+  "kind": "plan",
+  "title": "Écossais : défendre après le second forum",
+  "context": "Écossais, deux forums, adversaire agressif ou non",
+  "steps": [
+   "Scouter l'adversaire avant de choisir entre âge 3 rapide et armée",
+   "En cas de pression, construire les bâtiments militaires et jouer surtout les archers, piquiers contre la cavalerie, hommes d'armes sinon",
+   "Rechercher d'abord les dégâts des flèches, puis la résistance aux flèches, puis la territorialité",
+   "Ajouter des maisons-tours sur les nouveaux points de nourriture",
+   "Contre une grosse poussée à l'âge 3, choisir la tour défensive ; sinon la porte de Snowdoun"
+  ],
+  "fr": "Scoutez au moment de poser le forum : montez vite à l'âge 3 si l'adversaire reste calme, produisez des archers et un peu de piquiers s'il attaque.",
+  "en": "Scout as you place the town center: go fast to Castle Age if the opponent stays passive, make archers and a few spearmen if he attacks.",
+  "tags": [
+   "ecossais",
+   "defense",
+   "late game"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "C8BUhFW6f8I",
+  "channel": "Jeando",
+  "kind": "reflex",
+  "title": "Utiliser le rassemblement quand la nourriture déborde",
+  "context": "Écossais, hall de rassemblement",
+  "steps": [],
+  "fr": "Avec trop de nourriture, pour pousser ou se sauver, lancez des rassemblements : les unités coûtent moins cher et encore moins au rang d'influence supérieur.",
+  "en": "With excess food, either to push or to survive, use gatherings: units come out cheaper, and even cheaper at higher influence rank.",
+  "tags": [
+   "ecossais",
+   "rassemblement",
+   "armee"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "C8BUhFW6f8I",
+  "channel": "Jeando",
+  "kind": "tip",
+  "title": "Utiliser les Kirkman pour prendre les reliques",
+  "context": "Écossais, passage à l'âge 3",
+  "steps": [],
+  "fr": "En arrivant à l'âge 3 avec deux Kirkman et un troisième produit pendant le passage, placez-les sur trois reliques pour les prendre aussitôt.",
+  "en": "Reaching Castle Age with two Kirkmen plus one made during the age-up, position them on three relics to grab them at once.",
+  "tags": [
+   "ecossais",
+   "reliques",
+   "kirkman"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "Je3gyIg85NY",
+  "channel": "Jeando",
+  "kind": "build",
+  "title": "Écossais : ouverture bovins et maison-tour",
+  "context": "Écossais, âge 2, adversaire peu agressif au début (partiel)",
+  "steps": [
+   "Mettre quatre villageois en production au forum, rallié à la nourriture",
+   "Départ : trois au bois, deux construisent la maison-tour, un bovin sur les baies ; l'éclaireur explore",
+   "Après 10 de bois rapportés chacun, envoyer les trois du bois sur un mouton déjà abattu",
+   "Construire le camp de mineur",
+   "Dès la maison-tour finie, y lancer des bovins, jusqu'à six",
+   "À neuf villageois sur la nourriture, rallier le forum à l'or jusqu'à quatre sur l'or",
+   "Rallier ensuite sur les moutons",
+   "Passer à l'âge 2 avec quatre villageois : pris à la nourriture pour la pierre du destin, à l'or pour l'abbaye"
+  ],
+  "fr": "Trois villageois au bois, maison-tour et bovins sur les baies, neuf villageois à la nourriture et quatre à l'or, puis passage d'âge avec quatre villageois.",
+  "en": "Three villagers on wood, a tower house and cattle on the berries, nine villagers on food and four on gold, then age up with four villagers.",
+  "tags": [
+   "ecossais",
+   "bovins",
+   "ouverture"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "Je3gyIg85NY",
+  "channel": "Jeando",
+  "kind": "tip",
+  "title": "Choisir entre pierre du destin et abbaye",
+  "context": "Écossais, choix du bâtiment d'âge 2",
+  "steps": [],
+  "fr": "Pierre du destin pour aller vite à l'âge 3 ou développer l'économie avant de pousser. Abbaye s'il faut se battre tout de suite, par exemple contre les Français.",
+  "en": "Stone of Destiny for a fast Castle Age or an economic setup before pressuring. Abbey if you must fight right away, for example against the French.",
+  "tags": [
+   "ecossais",
+   "choix",
+   "matchup"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "Je3gyIg85NY",
+  "channel": "Jeando",
+  "kind": "counter",
+  "title": "Protéger les bovins contre un rush de lanciers",
+  "context": "Écossais avec bovins, face à une pression de lanciers",
+  "steps": [
+   "Ne faire que trois ou quatre bovins en gardant la même répartition de villageois",
+   "Si les baies touchent l'or, faire entrer les mineurs dans la maison-tour pour défendre",
+   "Ne pas envoyer de bovins sur des baies exposées à l'avant",
+   "Sortir un ou deux lanciers si la cavalerie menace les bovins"
+  ],
+  "fr": "Limitez-vous à trois ou quatre bovins et abritez-les sous la maison-tour ou le forum, ou renoncez-y si les baies sont trop en avant.",
+  "en": "Stop at three or four cattle and keep them covered by the tower house or town center, or skip them if the berries are too far forward.",
+  "tags": [
+   "ecossais",
+   "bovins",
+   "rush lanciers"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "Je3gyIg85NY",
+  "channel": "Jeando",
+  "kind": "build",
+  "title": "Écossais : âge 3 rapide après la pierre du destin",
+  "context": "Écossais, pierre du destin, adversaire sans pression (partiel)",
+  "steps": [
+   "Mettre cinq villageois au bois",
+   "Mettre les quatre constructeurs de la pierre du destin à l'or et le reste à la nourriture",
+   "Produire deux Kirkman : un sur l'or, un sur la nourriture",
+   "Avec le bois, ajouter un forum ou un moulin pour sécuriser d'autres baies",
+   "Construire ensuite une caserne ou une écurie pour se défendre ou harceler"
+  ],
+  "fr": "Cinq villageois au bois, les quatre du passage d'âge à l'or, le reste à la nourriture, avec deux Kirkman.",
+  "en": "Five villagers on wood, the four age-up builders on gold, the rest on food, with two Kirkmen.",
+  "tags": [
+   "ecossais",
+   "fast castle",
+   "economie"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "Je3gyIg85NY",
+  "channel": "Jeando",
+  "kind": "tip",
+  "title": "Soigner l'armée écossaise avec des Kirkman",
+  "context": "Écossais, âge 2 avec or en surplus",
+  "steps": [],
+  "fr": "Avec un peu d'or en trop, ajoutez deux ou trois Kirkman à l'armée pour la soigner. Ils serviront aussi pour les reliques à l'âge 3.",
+  "en": "With some spare gold, add two or three Kirkmen to your army for healing. They will also collect relics in Castle Age.",
+  "tags": [
+   "ecossais",
+   "kirkman",
+   "soin"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "W-8Lr6cxaho",
+  "channel": "MalyLibi",
+  "kind": "build",
+  "title": "Anglais : rush aux arcs longs avec le hall du conseil",
+  "context": "Anglais, rush aux arcs longs, patch 17.1",
+  "steps": [
+   "Six villageois de départ et le premier produit sur les moutons ; l'un construit une maison",
+   "Les trois suivants à l'or",
+   "Tous les suivants à la nourriture jusqu'à en avoir 9 ou 10",
+   "Avec 400 nourriture et 200 or, construire le hall du conseil avec quatre villageois de la nourriture",
+   "Passer un villageois de l'or au bois",
+   "Garder quatre villageois sur la nourriture sous le forum, les nouveaux au bois jusqu'à huit",
+   "Au hall fini et avec 150 bois, envoyer quatre constructeurs et un villageois aux cerfs",
+   "Y construire moulin et tour, rechercher les techniques de survie et poser le feu de camp de l'éclaireur",
+   "Produire des arcs longs au hall, avec hommes d'armes devant et lanciers contre la cavalerie"
+  ],
+  "fr": "Beaucoup de nourriture pour un hall du conseil très tôt, puis les cerfs avec moulin, tour et bonus de chasse, et une armée hommes d'armes, lanciers, arcs longs.",
+  "en": "Heavy food for an early Council Hall, then deer with a mill, tower and hunting bonuses, feeding men-at-arms, spearmen and longbows.",
+  "tags": [
+   "anglais",
+   "arcs longs",
+   "hall du conseil"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "W-8Lr6cxaho",
+  "channel": "MalyLibi",
+  "kind": "reflex",
+  "title": "Ne jamais mettre les arcs longs là où ils devraient fuir",
+  "context": "Anglais, rush aux arcs longs, patch 17.1",
+  "steps": [],
+  "fr": "Les arcs longs sont lents et un cavalier les tue vite. Ne bougez que si vous savez où est l'armée adverse, et restez derrière hommes d'armes et lanciers, près de vos renforts.",
+  "en": "Longbows are slow and horsemen kill them quickly. Only move when you know where the enemy army is, and stay behind men-at-arms and spearmen, close to reinforcements.",
+  "tags": [
+   "anglais",
+   "positionnement",
+   "arcs longs"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "W-8Lr6cxaho",
+  "channel": "MalyLibi",
+  "kind": "plan",
+  "title": "Quand jouer (ou éviter) le rush arcs longs",
+  "context": "Anglais, rush aux arcs longs, patch 17.1",
+  "steps": [
+   "Scouter tôt : où est son armée et dans quoi dépense-t-il",
+   "Contre les Français et la cavalerie mobile, choisir un autre plan",
+   "Contre un double forum, jouer ce build : les 700 ressources du forum ne sont pas dans son armée"
+  ],
+  "fr": "À jouer contre un double forum ; à éviter contre les civilisations à cavalerie mobile à l'âge féodal comme les Français.",
+  "en": "Play it against a second town center; avoid it against highly mobile Feudal cavalry civs such as the French.",
+  "tags": [
+   "anglais",
+   "matchup",
+   "francais"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "W-8Lr6cxaho",
+  "channel": "MalyLibi",
+  "kind": "counter",
+  "title": "Punir un second forum avec béliers et arcs longs",
+  "context": "Anglais, rush aux arcs longs, patch 17.1, adversaire sur deux forums",
+  "steps": [
+   "Envoyer un bélier sur le second forum",
+   "Placer les arcs longs juste hors de portée du forum",
+   "Abattre les unités qui sortent attaquer le bélier",
+   "S'il faut plonger sous le forum, y aller avec les hommes d'armes qui encaissent les flèches"
+  ],
+  "fr": "Amenez un bélier sur le second forum et gardez les arcs longs juste hors de sa portée pour abattre ce qui sort.",
+  "en": "Bring a ram to the second town center and keep longbows just outside its range to shoot whatever comes out.",
+  "tags": [
+   "anglais",
+   "belier",
+   "deux forums"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "W-8Lr6cxaho",
+  "channel": "MalyLibi",
+  "kind": "counter",
+  "title": "Arcs longs contre lanciers et archers",
+  "context": "Anglais, rush aux arcs longs, patch 17.1",
+  "steps": [
+   "Contre les lanciers, continuer à tirer",
+   "Contre les archers, rester à portée maximale derrière les hommes d'armes"
+  ],
+  "fr": "Les arcs longs infligent des dégâts bonus aux lanciers et ont plus de portée que les archers normaux (7 contre 5).",
+  "en": "Longbows deal bonus damage to spearmen and outrange regular archers (7 versus 5).",
+  "tags": [
+   "anglais",
+   "lanciers",
+   "archers"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "W-8Lr6cxaho",
+  "channel": "MalyLibi",
+  "kind": "counter",
+  "title": "Protéger les arcs longs contre les cavaliers",
+  "context": "Anglais, rush aux arcs longs, patch 17.1",
+  "steps": [
+   "Garder les lanciers collés aux arcs longs",
+   "Planter des pieux devant les arcs longs"
+  ],
+  "fr": "Les lanciers anglais ont un gros bonus contre les cavaliers et les arcs longs peuvent planter des pieux qui étourdissent la cavalerie.",
+  "en": "English spearmen have a large bonus against horsemen, and longbows can plant palings that stun charging cavalry.",
+  "tags": [
+   "anglais",
+   "cavalerie",
+   "pieux"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "W-8Lr6cxaho",
+  "channel": "MalyLibi",
+  "kind": "counter",
+  "title": "Arcs longs face aux hommes d'armes",
+  "context": "Anglais, rush aux arcs longs, patch 17.1",
+  "steps": [
+   "Placer vos hommes d'armes en première ligne",
+   "Laisser les arcs longs tirer derrière"
+  ],
+  "fr": "Les arcs longs font peu de dégâts aux hommes d'armes : vos hommes d'armes doivent tenir la ligne pendant que les flèches les usent.",
+  "en": "Longbows do little damage to men-at-arms, so your own men-at-arms must hold the line while arrows wear them down.",
+  "tags": [
+   "anglais",
+   "hommes d'armes"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "YXQ3PRsd3Jc",
+  "channel": "MalyLibi",
+  "kind": "build",
+  "title": "Vikings : pression aux lanciers puis double forum",
+  "context": "Vikings contre Écossais, deux forums (partiel)",
+  "steps": [
+   "Commencer avec les villageois sur la nourriture, les nouveaux au bois",
+   "Construire une maison longue et y produire des lanciers",
+   "Trois villageois au bois pour deux lanciers et un camp de mineur, puis les passer à l'or",
+   "Envoyer le premier lancier gêner les baies et les bovins adverses",
+   "Passer à l'âge 2 avec deux villageois pris à l'or",
+   "Pendant le passage, mettre six villageois à la pierre et les nouveaux au bois",
+   "Poser le second forum près d'un groupe de cerfs"
+  ],
+  "fr": "Maison longue tôt pour sortir des lanciers qui gênent l'adversaire, passage d'âge avec deux villageois, puis pierre et second forum sur du gibier.",
+  "en": "Early longhouse to make spearmen that harass, age up with two villagers, then stone and a second town center on a deer pack.",
+  "tags": [
+   "vikings",
+   "deux forums",
+   "lanciers"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "YXQ3PRsd3Jc",
+  "channel": "MalyLibi",
+  "kind": "counter",
+  "title": "Gêner les Écossais sur leur nourriture",
+  "context": "Contre les Écossais, vu avec les Vikings",
+  "steps": [
+   "Envoyer un ou deux lanciers tôt sur les baies pour empêcher les bovins",
+   "Raider ensuite les cerfs et autres sources de nourriture, par exemple avec des berserkers",
+   "Profiter de l'inactivité des villageois provoquée"
+  ],
+  "fr": "Les Écossais ont de gros besoins en nourriture : pressez tôt leurs bovins, puis raidez leurs sources de nourriture.",
+  "en": "Scots need a lot of food: pressure their cattle early, then keep raiding their food sources.",
+  "tags": [
+   "ecossais",
+   "harcelement",
+   "nourriture"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "YXQ3PRsd3Jc",
+  "channel": "MalyLibi",
+  "kind": "tip",
+  "title": "Profiter des villageois vikings gratuits",
+  "context": "Vikings, maisons longues",
+  "steps": [],
+  "fr": "Les villageois vikings ne coûtent pas de nourriture (22 s au lieu de 20), mais il faut des maisons longues : anticipez-les pour ne pas être bloqué en population.",
+  "en": "Viking villagers cost no food (22 s instead of 20), but need longhouses: build them ahead to avoid getting population blocked.",
+  "tags": [
+   "vikings",
+   "economie",
+   "population"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "YXQ3PRsd3Jc",
+  "channel": "MalyLibi",
+  "kind": "tip",
+  "title": "Réparer avec un seul villageois",
+  "context": "Toutes civilisations",
+  "steps": [],
+  "fr": "Réparez de préférence avec un seul villageois : à plusieurs, la réparation est moins efficace.",
+  "en": "Repair with a single villager when you can: using several is less efficient.",
+  "tags": [
+   "reparation",
+   "economie"
+  ],
+  "level": "low"
+ }
+]

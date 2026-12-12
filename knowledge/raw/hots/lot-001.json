@@ -1,0 +1,1209 @@
+[
+ {
+  "video": "B2MnWFqyRO8",
+  "channel": "HotS_Fox",
+  "kind": "plan",
+  "title": "Préparer l'objectif avant son apparition",
+  "context": "toutes les cartes, début de partie",
+  "steps": [
+   "Le premier objectif apparaît à 3 minutes sur la plupart des cartes, avec 30 secondes d'alerte",
+   "Terminer un camp de mercenaires vers 2:35 ; le commencer à 2:35 est trop tard",
+   "Utiliser la fontaine dans la première minute pour la retrouver à l'objectif (recharge 2 minutes)"
+  ],
+  "fr": "Faites le maximum avant l'objectif pour que personne n'ait d'excuse d'être ailleurs.",
+  "en": "Get work done before the objective so nobody has a reason to be elsewhere.",
+  "tags": [
+   "objectif",
+   "timing",
+   "camps"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "B2MnWFqyRO8",
+  "channel": "HotS_Fox",
+  "kind": "plan",
+  "title": "Objectif impossible à disputer : retarder puis encaisser l'XP",
+  "context": "toutes les cartes, allié absent",
+  "steps": [
+   "Harceler et retarder sans mourir",
+   "Céder l'objectif si nécessaire",
+   "Regrouper l'équipe et ramasser des vagues en même temps",
+   "Si vous n'allez pas à l'objectif, prévenir l'équipe"
+  ],
+  "fr": "Harcelez sans mourir ; si ça ne suffit pas, cédez l'objectif et transformez le temps en XP.",
+  "en": "Poke and delay without dying; if that fails, give up the objective and turn the time into XP.",
+  "tags": [
+   "objectif",
+   "soak",
+   "macro"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "B2MnWFqyRO8",
+  "channel": "HotS_Fox",
+  "kind": "reflex",
+  "title": "Aucun ennemi sur la minimap : ils arrivent pour vous",
+  "context": "toutes les cartes",
+  "steps": [],
+  "fr": "Quand personne n'est visible, supposez qu'on vient vous chercher et restez hors de vision pendant vos rotations.",
+  "en": "When no enemy shows, assume they are coming for you and stay out of vision while rotating.",
+  "tags": [
+   "minimap",
+   "vision",
+   "gank"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "B2MnWFqyRO8",
+  "channel": "HotS_Fox",
+  "kind": "tip",
+  "title": "Forcer le 5 contre 5 aux paliers d'avance",
+  "context": "avance de talents",
+  "steps": [],
+  "fr": "Les meilleurs moments sont avec l'avance au niveau 7, 10, 16 ou 20.",
+  "en": "The best times to force 5v5s are with a level 7, 10, 16 or 20 advantage.",
+  "tags": [
+   "talents",
+   "teamfight",
+   "paliers"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "B2MnWFqyRO8",
+  "channel": "HotS_Fox",
+  "kind": "tip",
+  "title": "Les vagues avant les kills jusqu'au niveau 5",
+  "context": "début de partie",
+  "steps": [],
+  "fr": "Avant le niveau 5, une vague rapporte plus qu'un kill. Ramassez les globes d'XP ; pour une vague pressée, touchez-la et repartez.",
+  "en": "Before level 5 a wave is worth more than a kill. Grab XP globes; if rushed, hit the wave once and move on.",
+  "tags": [
+   "xp",
+   "soak",
+   "early"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "B2MnWFqyRO8",
+  "channel": "HotS_Fox",
+  "kind": "reflex",
+  "title": "Quatre niveaux de retard : chercher les héros",
+  "context": "partie en retard",
+  "steps": [],
+  "fr": "Le farm seul ne comblera plus l'écart : visez les joueurs adverses. En avance, au contraire, privez-les de ganks et de camps.",
+  "en": "Soaking alone will not close the gap: target enemy players. When ahead, deny them ganks and camps.",
+  "tags": [
+   "comeback",
+   "avance",
+   "ganks"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "B2MnWFqyRO8",
+  "channel": "HotS_Fox",
+  "kind": "tip",
+  "title": "Stun sur cible déjà étourdie : attendre",
+  "context": "enchaînement de contrôles",
+  "steps": [],
+  "fr": "Laissez le premier stun presque finir avant le vôtre pour immobiliser plus longtemps.",
+  "en": "Let the first stun run out before yours so the target stays locked longer.",
+  "tags": [
+   "stun",
+   "cc",
+   "teamfight"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "B2MnWFqyRO8",
+  "channel": "HotS_Fox",
+  "kind": "tip",
+  "title": "Globes de soin aux héros fragiles",
+  "context": "tanks et héros mobiles",
+  "steps": [],
+  "fr": "Les tanks et héros mobiles ramassent les globes pour leurs fragiles. Prenez aussi ceux dont vous n'avez pas besoin pour en priver l'ennemi.",
+  "en": "Tanks and mobile heroes fetch globes for squishies. Take unneeded ones too to deny the enemy.",
+  "tags": [
+   "globes",
+   "soin",
+   "tank"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "No6gQw4U4_k",
+  "channel": "HotS_Fox",
+  "kind": "plan",
+  "title": "Alterac Pass : camp central et donjons",
+  "context": "Alterac Pass",
+  "steps": [
+   "Prendre le camp central au plus tôt pour le faire deux fois avant le premier objectif",
+   "Pendant que l'ennemi est distrait, se faufiler pour capturer l'autre objectif",
+   "Détruire deux donjons (keeps) avant d'espérer finir sur le noyau"
+  ],
+  "fr": "Le camp central réapparaît le plus vite et le noyau est difficile à tomber.",
+  "en": "The mid camp respawns fastest and the core is hard to kill.",
+  "tags": [
+   "alterac pass",
+   "camps",
+   "keeps"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "No6gQw4U4_k",
+  "channel": "HotS_Fox",
+  "kind": "plan",
+  "title": "Battlefield of Eternity : course ou combat",
+  "context": "Battlefield of Eternity",
+  "steps": [
+   "Évaluer les dégâts monocible de votre équipe",
+   "Choisir : course aux dégâts ou combat",
+   "Prendre le camp de Fallen Shaman en équipe avant l'objectif pour forcer l'ennemi à se séparer, puis combattre",
+   "Après l'Immortel gagné, pousser la voie opposée"
+  ],
+  "fr": "Décidez dès le choix des héros si votre équipe gagne la course aux dégâts sur l'Immortel ou le combat d'équipe.",
+  "en": "Decide from the draft whether you win the Immortal damage race or the team fight.",
+  "tags": [
+   "battlefield of eternity",
+   "immortal"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "No6gQw4U4_k",
+  "channel": "HotS_Fox",
+  "kind": "plan",
+  "title": "Blackheart's Bay : chasser en groupe",
+  "context": "Blackheart's Bay",
+  "steps": [
+   "Ramasser les pièces de la jungle : elles suffisent au premier dépôt",
+   "Se déplacer à 3 ou 4",
+   "Punir les héros isolés",
+   "Les deux voies du haut étant proches, un héros à bon wave clear les encaisse pendant que 4 joueurs poussent en bas avec les camps"
+  ],
+  "fr": "Les joueurs isolés abondent quand tout le monde cherche des pièces.",
+  "en": "Isolated heroes are everywhere while players hunt coins.",
+  "tags": [
+   "blackheart's bay",
+   "picks"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "No6gQw4U4_k",
+  "channel": "HotS_Fox",
+  "kind": "plan",
+  "title": "Braxis Holdout : gagner tôt",
+  "context": "Braxis Holdout",
+  "steps": [
+   "Envoyer votre meilleur duelliste sur la voie isolée",
+   "Une fois le combat d'équipe stabilisé, envoyer un joueur ganker le solo adverse",
+   "Joindre le camp Hellbat à la vague Zerg (réduit l'armure des bâtiments)",
+   "Attendre que les alliés soient là avant de prendre le globe de région"
+  ],
+  "fr": "La carte la plus orientée début de partie.",
+  "en": "The most early-game map.",
+  "tags": [
+   "braxis holdout",
+   "zerg",
+   "gank"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "No6gQw4U4_k",
+  "channel": "HotS_Fox",
+  "kind": "plan",
+  "title": "Cursed Hollow : punir la malédiction",
+  "context": "Cursed Hollow",
+  "steps": [
+   "Capturer les siege giants à 2:35 pour qu'ils suivent la vague et soient protégés",
+   "Pendant la malédiction, pousser les murs, dépasser les tours et chercher des picks",
+   "Prendre les camps juste à la fin de l'objectif",
+   "Avant le niveau 11, accompagner le boss pour qu'il serve à quelque chose",
+   "Ne tenter le boss qu'en sachant où est toute l'équipe ennemie"
+  ],
+  "fr": "Une équipe maudite est sans défense : poussez avec agressivité.",
+  "en": "A cursed team is defenceless: push hard.",
+  "tags": [
+   "cursed hollow",
+   "tribut",
+   "boss"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "No6gQw4U4_k",
+  "channel": "HotS_Fox",
+  "kind": "plan",
+  "title": "Infernal Shrines : XP puis Punisher",
+  "context": "Infernal Shrines",
+  "steps": [
+   "Arriver tôt au sanctuaire",
+   "Au premier, envisager de céder et de pousser les autres voies pour l'XP",
+   "Prendre des camps pendant que l'ennemi se défend",
+   "Avec le Punisher, garder vos contrôles pour l'instant où il saute sur un héros ennemi"
+  ],
+  "fr": "Le premier objectif n'est pas très fort ; les camps restent disponibles pendant qu'il est actif.",
+  "en": "The first objective is modest, and camps stay up while it runs.",
+  "tags": [
+   "infernal shrines",
+   "punisher"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "No6gQw4U4_k",
+  "channel": "HotS_Fox",
+  "kind": "plan",
+  "title": "Tomb of the Spider Queen : retarder le premier dépôt",
+  "context": "Tomb of the Spider Queen",
+  "steps": [
+   "Nettoyer les vagues avant de déposer",
+   "Éviter un dépôt entre les niveaux 6 et 8",
+   "Caler le premier dépôt sur le niveau 10 de l'équipe",
+   "Privilégier la voie du haut pour préparer un boss"
+  ],
+  "fr": "Déposer tôt donne des Web Weavers faibles, qui perdent des PV chaque seconde.",
+  "en": "Early turn-ins give weak Web Weavers that lose health every second.",
+  "tags": [
+   "tomb of the spider queen",
+   "gemmes"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "No6gQw4U4_k",
+  "channel": "HotS_Fox",
+  "kind": "plan",
+  "title": "Towers of Doom : le bas et les tours",
+  "context": "Towers of Doom",
+  "steps": [
+   "Affaiblir plusieurs forts puis les finir d'un coup",
+   "Surveiller la réapparition des tours et défendre la base visée",
+   "Donner la priorité à la voie du bas",
+   "Utiliser les camps de citrouilles pour frapper le noyau"
+  ],
+  "fr": "La carte du retour : un seul point de noyau suffit pour rester en vie et gagner.",
+  "en": "The comeback map: one core health is enough to keep winning chances.",
+  "tags": [
+   "towers of doom",
+   "comeback"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "No6gQw4U4_k",
+  "channel": "HotS_Fox",
+  "kind": "plan",
+  "title": "Volskaya Foundry : profond ou large",
+  "context": "Volskaya Foundry, Protector",
+  "steps": [
+   "Premier Protector : casser les murs du milieu et du haut",
+   "En avance : aller profond sur les donjons (keeps)",
+   "En retard : aller large sur les forts pour récupérer l'XP",
+   "Au niveau 23 ou plus dans le Protector, attaquer directement le noyau"
+  ],
+  "fr": "Le choix dans le Protector dépend de votre avance.",
+  "en": "Inside the Protector, your lead decides the choice.",
+  "tags": [
+   "volskaya foundry",
+   "protector"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "No6gQw4U4_k",
+  "channel": "HotS_Fox",
+  "kind": "plan",
+  "title": "Warhead Junction : égouts et vagues",
+  "context": "Warhead Junction",
+  "steps": [
+   "Utiliser les égouts pour traverser vite",
+   "Tenir les points de vision pour voir les rotations par les égouts",
+   "Finir la vague avant de quitter la voie",
+   "Frapper un fort touché par une nuke pour empêcher la fin des dégâts continus"
+  ],
+  "fr": "La carte est grande : chaque vague abandonnée coûte cher.",
+  "en": "The map is huge, so abandoned waves cost a lot.",
+  "tags": [
+   "warhead junction",
+   "rotation",
+   "xp"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "No6gQw4U4_k",
+  "channel": "HotS_Fox",
+  "kind": "reflex",
+  "title": "Garden of Terror : sonder chaque buisson",
+  "context": "Garden of Terror",
+  "steps": [],
+  "fr": "Quand vous ne savez pas où sont les ennemis, lancez un sort dans le buisson avant d'entrer. Deux joueurs suffisent pour l'objectif : l'un encaisse, l'autre ramasse.",
+  "en": "When enemies are unseen, throw an ability into the bush first. Two players can take the objective: one tanks, one grabs.",
+  "tags": [
+   "garden of terror",
+   "buissons",
+   "vision"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "No6gQw4U4_k",
+  "channel": "HotS_Fox",
+  "kind": "tip",
+  "title": "Sky Temple : frapper le boss du bon côté",
+  "context": "Sky Temple, camp de boss",
+  "steps": [],
+  "fr": "Placez-vous de l'autre côté du boss par rapport à votre noyau : sa tornade tombera là et peut gêner l'ennemi qui conteste.",
+  "en": "Stand on the far side of the boss from your core so its tornado lands there and disrupts contesters.",
+  "tags": [
+   "sky temple",
+   "boss"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "XKvT3nU3nOU",
+  "channel": "HotS_Fox",
+  "kind": "counter",
+  "title": "Contrer Qhira en la privant de stacks",
+  "context": "contre Qhira, surtout en voie solo",
+  "steps": [
+   "Éviter le 1 contre 1",
+   "Détruire les sbires à distance sûre et repartir",
+   "Accepter qu'elle tape un peu les murs",
+   "Garder les contrôles et interruptions pour son Unrelenting Strikes"
+  ],
+  "fr": "Ne la duellez pas : nettoyez les vagues sans vous laisser toucher et l'écart se paiera quelques minutes plus tard.",
+  "en": "Do not duel her: clear waves without getting hit and it pays off minutes later.",
+  "tags": [
+   "qhira",
+   "voie solo",
+   "stacks"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "XKvT3nU3nOU",
+  "channel": "HotS_Fox",
+  "kind": "plan",
+  "title": "Qhira : stacker sur plusieurs héros",
+  "context": "Qhira, quête de saignement",
+  "steps": [
+   "Ne pas rester coincé en voie",
+   "Rester solo seulement si vous écrasez l'adversaire et donnez une avance de niveau",
+   "Sinon, combattre avec l'équipe pour faire monter la quête de saignement"
+  ],
+  "fr": "Elle doit être entourée d'ennemis : on stacke bien plus vite à quatre héros qu'à un.",
+  "en": "She needs company: stacking off four heroes is far faster than off one.",
+  "tags": [
+   "qhira",
+   "quête",
+   "rotation"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "XKvT3nU3nOU",
+  "channel": "HotS_Fox",
+  "kind": "reflex",
+  "title": "Qhira : attendre les contrôles adverses",
+  "context": "Qhira, combat d'équipe",
+  "steps": [],
+  "fr": "Protégez d'abord vos arrières et engagez une fois les contrôles utilisés. Ses temps de recharge longs punissent tout raté.",
+  "en": "Peel first and dive once crowd control is spent. Her long cooldowns punish every whiff.",
+  "tags": [
+   "qhira",
+   "cooldowns",
+   "peel"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "XKvT3nU3nOU",
+  "channel": "HotS_Fox",
+  "kind": "tip",
+  "title": "Revolving Sweep : sortir ou changer de cible avec le grappin",
+  "context": "Qhira",
+  "steps": [],
+  "fr": "Pendant Revolving Sweep, le grappin permet de fuir un mauvais balancement ou de rejoindre la vraie cible. Appuyer de nouveau sur E étourdit et repousse.",
+  "en": "During Revolving Sweep the grappling hook lets you bail or reach the real target. Pressing E again stuns and shoves.",
+  "tags": [
+   "qhira",
+   "combo",
+   "mobilité"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "rrA3EqmcMCo",
+  "channel": "HotS_Fox",
+  "kind": "plan",
+  "title": "Xal'atath : monter la quête tôt",
+  "context": "Xal'atath, quête de Void Volley",
+  "steps": [
+   "5 attaques sur des héros (ou 10 sur d'autres cibles) chargent le trait",
+   "Vérifier que rien ne bloque les orbes",
+   "Toucher vite 20 héros : la quête ne repart plus de zéro à la mort et la portée augmente",
+   "À 60, il faut une attaque de moins ; à 100, les orbes traversent et dégâts d'attaque et de trait gagnent 50 %"
+  ],
+  "fr": "Chargez Void Volley avec les auto-attaques et touchez des héros sans mourir ; la quête transforme le sort.",
+  "en": "Charge Void Volley with auto attacks and hit heroes without dying; the quest transforms the spell.",
+  "tags": [
+   "xal'atath",
+   "quête",
+   "void volley"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "rrA3EqmcMCo",
+  "channel": "HotS_Fox",
+  "kind": "tip",
+  "title": "Commencer le combat avec le trait déjà chargé",
+  "context": "Xal'atath",
+  "steps": [],
+  "fr": "La charge tombe après 6 secondes hors combat : entretenez-la sur les sbires ou les bâtiments pour arriver à moitié pleine.",
+  "en": "Charge drops after 6 seconds out of combat: keep it up on minions or buildings to start fights half full.",
+  "tags": [
+   "xal'atath",
+   "trait",
+   "auto-attaque"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "rrA3EqmcMCo",
+  "channel": "HotS_Fox",
+  "kind": "reflex",
+  "title": "Xal'atath : moindre dégât subi, se préparer à partir",
+  "context": "Xal'atath, héroïne très fragile",
+  "steps": [],
+  "fr": "Dès qu'il manque un peu de vie pendant un combat, soyez prêt à sortir. Elle supporte très mal le harcèlement à longue portée.",
+  "en": "As soon as you lose any health in a fight, be ready to leave. She hates long range poke.",
+  "tags": [
+   "xal'atath",
+   "survie"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "rrA3EqmcMCo",
+  "channel": "HotS_Fox",
+  "kind": "build",
+  "title": "Combo Shadow Mark + Dark Heart Ritual",
+  "context": "Xal'atath, sorts de base",
+  "steps": [
+   "Toucher au centre de Shadow Mark pour marquer la cible 4 secondes",
+   "Faire toucher la marque par le centre de Dark Heart Ritual pour l'explosion",
+   "Déplacer Dark Heart Ritual en visant avec Shadow Mark"
+  ],
+  "fr": "Les sorts se renforcent : la marque révèle, la zone suit la cible et explose.",
+  "en": "The spells feed each other: the mark reveals, the zone follows and detonates.",
+  "tags": [
+   "xal'atath",
+   "combo"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "rrA3EqmcMCo",
+  "channel": "HotS_Fox",
+  "kind": "tip",
+  "title": "Dark Heart Ritual comme vision et nettoyage",
+  "context": "Xal'atath",
+  "steps": [],
+  "fr": "La zone reste 8 secondes et révèle ce qu'elle touche : posez-la dans un buisson contre un flanc, sur la prochaine vague avant de partir, ou pour démonter l'ennemi.",
+  "en": "The zone lasts 8 seconds and reveals what it hits: drop it on a flank bush, on the next wave, or to dismount enemies.",
+  "tags": [
+   "xal'atath",
+   "vision",
+   "vague"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "PdAZH5aX6QY",
+  "channel": "McIntyre",
+  "kind": "build",
+  "title": "Talents de Tychus",
+  "context": "Tychus, héros à auto-attaques (partiel)",
+  "steps": [
+   "Niveau 1 : Quarterback (portée de grenade)",
+   "Niveau 4 : Master Assassin, seul talent de ce palier utile dans Odin",
+   "Niveau 7 : Melting Point pour le wave clear, ou Relentless Soldier contre les contrôles",
+   "Niveau 10 : Odin",
+   "Niveau 13 : amélioration de portée et de ralentissement d'Overkill",
+   "Niveau 16 : Overkill qui monte en dégâts à chaque coup (jusqu'à 60 %)",
+   "Niveau 20 : Big Red Button, ou l'amélioration d'Overkill contre une équipe sans contrôle à clic"
+  ],
+  "fr": "Portée de grenade, Master Assassin puis Odin. Le niveau 7 se choisit entre wave clear et armure contre les contrôles.",
+  "en": "Grenade range, Master Assassin, then Odin. Level 7 is wave clear or armor against crowd control.",
+  "tags": [
+   "tychus",
+   "talents",
+   "odin"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "PdAZH5aX6QY",
+  "channel": "McIntyre",
+  "kind": "plan",
+  "title": "Combo de début de partie de Tychus",
+  "context": "Tychus avec Quarterback, sur une cible étourdie",
+  "steps": [
+   "Sur un stun allié, s'approcher avec le dash (E)",
+   "Activer le Minigun (D)",
+   "Quand la cible recule, la ramener avec la grenade",
+   "Continuer le Minigun",
+   "Finir en la poursuivant avec Overkill"
+  ],
+  "fr": "Collez la cible avec le dash, mitraillez, ramenez-la à la grenade puis finissez.",
+  "en": "Dash in, minigun, grenade the target back, then finish.",
+  "tags": [
+   "tychus",
+   "combo"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "PdAZH5aX6QY",
+  "channel": "McIntyre",
+  "kind": "reflex",
+  "title": "Cible qui se purge ou meurt : changer de cible avec Overkill",
+  "context": "Tychus, combat d'équipe",
+  "steps": [],
+  "fr": "Minigun a une recharge courte : 1,5 seconde de tir, grenade, 1 seconde de plus donnent l'essentiel. Si la cible reçoit une purification, passez à la suivante.",
+  "en": "Minigun has a short cooldown: a burst, grenade, another burst gets most of the value. If the target is cleansed, switch.",
+  "tags": [
+   "tychus",
+   "minigun",
+   "cible"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "PdAZH5aX6QY",
+  "channel": "McIntyre",
+  "kind": "counter",
+  "title": "Tychus contre les attaquants à distance",
+  "context": "contre Valla, Li-Ming",
+  "steps": [
+   "Attendre qu'ils s'avancent",
+   "Répondre avec Overkill, qui touche aussi derrière la cible",
+   "Continuer à bouger en attaquant",
+   "Utiliser Odin pour les repousser avant que Valla ne soit à pleins stacks"
+  ],
+  "fr": "Dès qu'ils avancent pour attaquer ou lancer leur combo, répondez avec Overkill, puis avec la longue portée d'Odin.",
+  "en": "Whenever they step up to attack or combo, answer with Overkill, then with Odin's long range.",
+  "tags": [
+   "tychus",
+   "valla",
+   "li-ming"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "PdAZH5aX6QY",
+  "channel": "McIntyre",
+  "kind": "counter",
+  "title": "Tychus contre Johanna",
+  "context": "contre Johanna",
+  "steps": [
+   "Garder Overkill à chaque recharge",
+   "Prendre l'amélioration d'Overkill au niveau 20",
+   "Si elle avance sur vous, reculer avec le dash"
+  ],
+  "fr": "Overkill inflige des dégâts magiques en zone : Blinding Light de Johanna ne l'empêche pas.",
+  "en": "Overkill deals magic cleave damage, so Johanna's blind does not stop it.",
+  "tags": [
+   "tychus",
+   "johanna",
+   "overkill"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "PdAZH5aX6QY",
+  "channel": "McIntyre",
+  "kind": "tip",
+  "title": "Odin rend inarrêtable",
+  "context": "Tychus",
+  "steps": [],
+  "fr": "Odin donne 25 d'armure et l'inarrêtable, par exemple contre Mighty Gust de Falstad. Cette armure ne s'additionne pas avec celle de Relentless Soldier.",
+  "en": "Odin grants 25 armor and unstoppable, for instance against Falstad's Mighty Gust. That armor does not stack with Relentless Soldier.",
+  "tags": [
+   "tychus",
+   "odin",
+   "armure"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "WAdfq3kbkpc",
+  "channel": "McIntyre",
+  "kind": "plan",
+  "title": "Choisir son soigneur selon l'engage adverse",
+  "context": "Storm League, tanks à engage lourd",
+  "steps": [
+   "Priorité : Anduin, Auriel, Brightwing, Whitemane",
+   "Très bons : Ana, Lucio, Li Li, Uther, Rehgar",
+   "Plus situationnels : Alexstrasza, Deckard Cain, Malfurion, Tyrande"
+  ],
+  "fr": "Dans la méta d'engage actuelle, les soigneurs qui tiennent ou purifient (Anduin, Whitemane, Lucio) valent plus que les soutiens à utilité comme Deckard Cain ou Stukov.",
+  "en": "In the heavy engage meta, healers who hold or cleanse (Anduin, Whitemane, Lucio) beat utility supports like Deckard Cain or Stukov.",
+  "tags": [
+   "soigneur",
+   "draft",
+   "tier list"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "WAdfq3kbkpc",
+  "channel": "McIntyre",
+  "kind": "reflex",
+  "title": "Ana : grenade après l'Ancestral de Rehgar",
+  "context": "Ana contre une équipe avec Rehgar",
+  "steps": [],
+  "fr": "Quand une cible vient de recevoir Ancestral Healing, lancez la grenade pour bloquer le soin et laisser l'équipe la tuer.",
+  "en": "When a target gets Ancestral Healing, grenade it to block the heal and let the team kill it.",
+  "tags": [
+   "ana",
+   "rehgar",
+   "anti-soin"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "WAdfq3kbkpc",
+  "channel": "McIntyre",
+  "kind": "counter",
+  "title": "Contrer Auriel",
+  "context": "contre Auriel",
+  "steps": [
+   "Ne pas lui offrir le combat frontal prolongé",
+   "La harceler de loin",
+   "Utiliser des contrôles comme la toile d'Anub'arak, Void Prison de Zeratul ou Mighty Gust de Falstad"
+  ],
+  "fr": "Auriel excelle en mêlée prolongée mais n'a pas de sortie : harcelez et contrôlez à distance.",
+  "en": "Auriel loves long brawls but has no escape: poke and control her.",
+  "tags": [
+   "auriel",
+   "poke",
+   "cc"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "WAdfq3kbkpc",
+  "channel": "McIntyre",
+  "kind": "tip",
+  "title": "Brightwing : Blink Heal invisible au 20",
+  "context": "Brightwing",
+  "steps": [],
+  "fr": "L'invisibilité empêche d'être ciblé : utile quand un Thrall engage avec Sundering sur votre tank.",
+  "en": "Invisibility stops targeting: handy when Thrall engages your tank after Sundering.",
+  "tags": [
+   "brightwing",
+   "blink heal",
+   "niveau 20"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "WAdfq3kbkpc",
+  "channel": "McIntyre",
+  "kind": "tip",
+  "title": "Li Li : annuler Jug of 1,000 Cups et garder la purification",
+  "context": "Li Li",
+  "steps": [],
+  "fr": "Annuler Jug of 1,000 Cups divise sa recharge par deux. La purification du niveau 7 soigne aussi.",
+  "en": "Cancelling Jug of 1,000 Cups halves its cooldown. The level 7 cleanse also heals.",
+  "tags": [
+   "li li",
+   "cooldown",
+   "cleanse"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "WAdfq3kbkpc",
+  "channel": "McIntyre",
+  "kind": "plan",
+  "title": "Morales : un combat ligne contre ligne",
+  "context": "Morales",
+  "steps": [
+   "La jouer avec un solo et un tank qui se protègent seuls",
+   "Rechercher des combats front contre front et longs",
+   "Gérer son énergie",
+   "Ne pas se faire rattraper"
+  ],
+  "fr": "Très forte sans mana tant qu'elle soigne une cible à la fois ; faible dès qu'on la plonge.",
+  "en": "Very strong without mana while healing one target at a time, weak once dived.",
+  "tags": [
+   "morales",
+   "composition"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "WAdfq3kbkpc",
+  "channel": "McIntyre",
+  "kind": "tip",
+  "title": "Malfurion : poser Regrowth avant le combat",
+  "context": "Malfurion",
+  "steps": [],
+  "fr": "Mettez Regrowth sur plusieurs alliés et sur vous avant l'engage, puis touchez avec Moonfire, sans quoi vous ne soignez pas.",
+  "en": "Spread Regrowth on allies and yourself before the engage, then land Moonfire or you heal nothing.",
+  "tags": [
+   "malfurion",
+   "regrowth",
+   "moonfire"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "WAdfq3kbkpc",
+  "channel": "McIntyre",
+  "kind": "build",
+  "title": "Whitemane : rotation des sorts",
+  "context": "Whitemane",
+  "steps": [
+   "Lancer vos Q",
+   "Utiliser W pour réduire les stacks de Q",
+   "Activer D pour la puissance de sorts",
+   "Placer E quand les Q sont sortis",
+   "Face à Falstad en position, presser R pour esquiver Mighty Gust et tenir"
+  ],
+  "fr": "Préparer la puissance de sorts et faire retomber les stacks du Q avant de soigner fort.",
+  "en": "Set up spell power and manage Q stacks before the big heals.",
+  "tags": [
+   "whitemane",
+   "rotation",
+   "soin"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "WAdfq3kbkpc",
+  "channel": "McIntyre",
+  "kind": "counter",
+  "title": "Engage de Johanna : ce que Tyrande peut faire",
+  "context": "Tyrande contre Johanna",
+  "steps": [
+   "Garder la purification pour l'engage",
+   "Zoner avec Starfall",
+   "Marquer Johanna avec Hunter's Mark et la focaliser",
+   "Donner la vision avec le hibou"
+  ],
+  "fr": "Tyrande peut purifier l'engage, mais elle ne peut pas étourdir Johanna aveuglante et a besoin de protection.",
+  "en": "Tyrande can cleanse the engage, but struggles to hit through Johanna's blind and needs peel.",
+  "tags": [
+   "tyrande",
+   "johanna",
+   "cleanse"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "WAdfq3kbkpc",
+  "channel": "McIntyre",
+  "kind": "counter",
+  "title": "Éviter Kharazim contre les gros tanks",
+  "context": "contre Johanna, Mal'Ganis, Artanis, Tyrael",
+  "steps": [
+   "Ne pas le choisir contre Johanna, Mal'Ganis, Artanis ou Tyrael",
+   "Le considérer contre Diablo"
+  ],
+  "fr": "Ces tanks le malmènent. Il reste envisageable contre Diablo.",
+  "en": "These tanks beat him up. He can still be picked into Diablo.",
+  "tags": [
+   "kharazim",
+   "tank",
+   "draft"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "XfaDHfWPnbo",
+  "channel": "McIntyre",
+  "kind": "plan",
+  "title": "Kerrigan : solo et double soak avec le bouclier",
+  "context": "Kerrigan, voie solo, Storm League",
+  "steps": [
+   "Prendre le talent de niveau 1 de régénération sous bouclier",
+   "Auto-attaquer pour générer le bouclier et ramasser les globes",
+   "Encaisser les voies pour monter les stacks du Q",
+   "Puis chercher les combats"
+  ],
+  "fr": "Le talent de niveau 1 qui rend mana et vie sous bouclier résout ses problèmes de mana ; une fois stackée, elle tue les fragiles.",
+  "en": "The level 1 talent giving mana and health regen while shielded fixes her mana; once stacked she deletes squishies.",
+  "tags": [
+   "kerrigan",
+   "soak",
+   "stacks"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "XfaDHfWPnbo",
+  "channel": "McIntyre",
+  "kind": "build",
+  "title": "Alarak en build E",
+  "context": "Alarak (partiel), 4 à plusieurs, pas de solo",
+  "steps": [
+   "Choisir la branche E (Lightning Surge)",
+   "Counter-Strike comme héroïque",
+   "Stacker Sadism tôt sans mourir",
+   "Niveau 20 : Rewind pour doubler la combo"
+  ],
+  "fr": "Jouer autour de Lightning Surge permet de ne pas dépendre du W. Deadly Charge est jugé trop risqué.",
+  "en": "Playing around Lightning Surge means not relying on W. Deadly Charge is judged too risky.",
+  "tags": [
+   "alarak",
+   "lightning surge",
+   "sadism"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "XfaDHfWPnbo",
+  "channel": "McIntyre",
+  "kind": "counter",
+  "title": "Gérer Samuro",
+  "context": "contre Samuro",
+  "steps": [
+   "Assigner un joueur à sa voie",
+   "Le suivre et contester sans chercher forcément à le tuer",
+   "L'empêcher d'assiéger et de split push",
+   "Forcer des combats groupés avec siège"
+  ],
+  "fr": "S'il est laissé seul il domine ; contesté, il est beaucoup moins fort.",
+  "en": "Left alone he takes over; contested, he fades.",
+  "tags": [
+   "samuro",
+   "split push"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "XfaDHfWPnbo",
+  "channel": "McIntyre",
+  "kind": "plan",
+  "title": "Butcher en mur de première ligne",
+  "context": "Butcher, quête Fresh Meat, Storm League",
+  "steps": [
+   "Niveau 1 : Chop Meat",
+   "Rester devant la ligne arrière au lieu de charger dans un Uther",
+   "Lamb to the Slaughter sur une cible trop avancée ou qui engage",
+   "Une fois la quête finie, split push et boss en solo"
+  ],
+  "fr": "Ne plongez pas en premier : créez de l'espace et marquez avec Lamb to the Slaughter ceux qui s'avancent trop.",
+  "en": "Do not dive first: make space and use Lamb to the Slaughter on whoever oversteps.",
+  "tags": [
+   "butcher",
+   "lamb to the slaughter",
+   "quête"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "XfaDHfWPnbo",
+  "channel": "McIntyre",
+  "kind": "reflex",
+  "title": "Falstad seul en haut : le Butcher le tue avant le Gust",
+  "context": "Butcher contre Falstad",
+  "steps": [],
+  "fr": "La charge est inarrêtable : enchaînez avec l'Agneau avant qu'il puisse lancer Mighty Gust, puis profitez du 4 contre 5.",
+  "en": "The charge is unstoppable: follow with Lamb before he can Gust, then use the 5v4.",
+  "tags": [
+   "butcher",
+   "falstad",
+   "pick"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "XfaDHfWPnbo",
+  "channel": "McIntyre",
+  "kind": "counter",
+  "title": "Contrer Valeera",
+  "context": "contre Valeera furtive",
+  "steps": [
+   "Lancer une zone dans les endroits suspects (Blinding Light de Johanna, Multishot de Valla)",
+   "La préférer encore moins redoutable sur les cartes symétriques comme Dragon Shire ou Cursed Hollow",
+   "Se méfier des rotations sur les cartes à recoins comme Garden of Terror"
+  ],
+  "fr": "Elle dépend de la furtivité : les attaques de zone l'en sortent.",
+  "en": "She depends on stealth, and area abilities knock her out of it.",
+  "tags": [
+   "valeera",
+   "furtivité",
+   "aoe"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "XfaDHfWPnbo",
+  "channel": "McIntyre",
+  "kind": "plan",
+  "title": "Illidan : avec une bonne équipe à quatre",
+  "context": "Illidan, voie isolée et split",
+  "steps": [
+   "Encaisser et split push tant que l'équipe de quatre tient la pression",
+   "The Hunt pour créer un 5 contre 4",
+   "Frapper la ligne arrière en combat d'équipe",
+   "Éviter les plongeons quand l'équipe est dominée"
+  ],
+  "fr": "Il réussit quand les quatre autres mettent la pression ; sinon il se fait cibler à chaque plongeon, surtout dans une méta riche en contrôles.",
+  "en": "He thrives when the other four apply pressure; otherwise every Hunt gets him focused, especially into heavy CC.",
+  "tags": [
+   "illidan",
+   "split",
+   "hunt"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "XfaDHfWPnbo",
+  "channel": "McIntyre",
+  "kind": "plan",
+  "title": "Murky : double soak et échanges de morts",
+  "context": "Murky, grandes cartes comme Towers of Doom",
+  "steps": [
+   "Double soak pendant que l'équipe tient à quatre",
+   "Poser l'œuf pour rejoindre un combat",
+   "Octo-Grab, obtenir un kill même en mourant",
+   "Viser la quête en partie longue"
+  ],
+  "fr": "Il farme deux voies et échange sa mort contre un kill grâce à l'œuf ; faible pour renverser une partie perdue.",
+  "en": "He soaks two lanes and trades deaths for kills thanks to his egg; weak at turning a losing game.",
+  "tags": [
+   "murky",
+   "soak",
+   "oeuf"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "XfaDHfWPnbo",
+  "channel": "McIntyre",
+  "kind": "plan",
+  "title": "Zeratul : build Q et Void Prison",
+  "context": "Zeratul, voie solo",
+  "steps": [
+   "Choisir la branche Q",
+   "Héroïque : Void Prison",
+   "Encaisser la voie",
+   "Créer une occasion décisive avec Void Prison"
+  ],
+  "fr": "Selon McIntyre, le build Q avec Void Prison est plus utile que la version Nerazim à auto-attaques, les parties finissant avant qu'il ne soit fort.",
+  "en": "McIntyre rates a Q build with Void Prison above the auto-attack Nerazim style, as games end before he peaks.",
+  "tags": [
+   "zeratul",
+   "void prison"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "el1EsAElcxE",
+  "channel": "McIntyre",
+  "kind": "plan",
+  "title": "Cursed Hollow : rôle du solo (offlane)",
+  "context": "Cursed Hollow, toute la partie",
+  "steps": [
+   "Pousser d'abord sa vague, puis rejoindre le milieu",
+   "Alterner haut et milieu, camps faciles si libre",
+   "Ne pas mourir : un 5 contre 4 offre le boss à l'ennemi",
+   "En fin de partie, tenir la vision des passages étroits"
+  ],
+  "fr": "Sa mission : nettoyer vite, encaisser le haut et le milieu, ne jamais mourir.",
+  "en": "Job: clear fast, soak top and mid, never die.",
+  "tags": [
+   "cursed hollow",
+   "offlane",
+   "soak"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "el1EsAElcxE",
+  "channel": "McIntyre",
+  "kind": "plan",
+  "title": "Cursed Hollow : rôle du tank",
+  "context": "Cursed Hollow",
+  "steps": [
+   "Début : surveiller les camps difficiles et donner la vision",
+   "Couvrir les vagues en retard",
+   "Milieu : se cacher dans les buissons près du boss et des murs, ne pas se montrer",
+   "Fin : ne pas retourner faire les camps, rester devant pour protéger ceux qui les font"
+  ],
+  "fr": "Vision avant tout, depuis les buissons, pour créer des picks avant les objectifs.",
+  "en": "Vision above all, from bushes, to create picks before objectives.",
+  "tags": [
+   "cursed hollow",
+   "tank",
+   "vision"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "el1EsAElcxE",
+  "channel": "McIntyre",
+  "kind": "plan",
+  "title": "Cursed Hollow : répartition du début de partie",
+  "context": "Cursed Hollow, avant le niveau 10",
+  "steps": [
+   "Nettoyer le milieu en premier pour avoir la priorité sur les camps",
+   "Le soigneur suit le jungler et le tank",
+   "Un distant à bon wave clear reste ancré sur une voie",
+   "Tribut en bas : le distant descend, le solo du haut reste en haut",
+   "À quatre, temporiser même contre cinq pendant que le cinquième pousse"
+  ],
+  "fr": "L'XP prime : n'envoyez au tribut que le joueur bien placé, les autres continuent d'encaisser.",
+  "en": "XP is king: send only the well placed player to a tribute while others keep soaking.",
+  "tags": [
+   "cursed hollow",
+   "rotation",
+   "early"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "el1EsAElcxE",
+  "channel": "McIntyre",
+  "kind": "reflex",
+  "title": "Malédiction obtenue : se répartir sur les voies",
+  "context": "Cursed Hollow",
+  "steps": [],
+  "fr": "Ne poussez pas à cinq au milieu : les globes des vagues adverses se perdent. Le solo part en haut et le distant couvre la voie que l'équipe ne prend pas.",
+  "en": "Do not five-man mid: the globes rot. The solo goes top and the ranged hero covers the lane the team is not on.",
+  "tags": [
+   "cursed hollow",
+   "malédiction",
+   "xp"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "el1EsAElcxE",
+  "channel": "McIntyre",
+  "kind": "plan",
+  "title": "Cursed Hollow : quand faire le boss",
+  "context": "Cursed Hollow, boss",
+  "steps": [
+   "Obtenir un pick ou une malédiction",
+   "Vérifier où sont les ennemis : s'ils défendent des vagues loin, commencer",
+   "Avec l'avance, se regrouper et pousser avec le boss",
+   "Un double boss marche si le donjon est assez entamé pour que le boss atteigne le noyau",
+   "Le boss du bas, après la chute du donjon du bas, ouvre la victoire"
+  ],
+  "fr": "Le boss se fait après un pick, jamais contre cinq ennemis vivants.",
+  "en": "Take the boss after a pick, never with five enemies alive.",
+  "tags": [
+   "cursed hollow",
+   "boss"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "el1EsAElcxE",
+  "channel": "McIntyre",
+  "kind": "reflex",
+  "title": "Malédiction à 20 contre 18 : pousser au lieu de faire le boss",
+  "context": "Cursed Hollow, fin de partie",
+  "steps": [],
+  "fr": "Faire le boss à cinq gaspille la malédiction pendant que l'ennemi encaisse trois voies. Commencez par pousser, surtout en haut.",
+  "en": "Five-manning the boss wastes the curse while the enemy triple soaks. Push first, especially top.",
+  "tags": [
+   "cursed hollow",
+   "malédiction",
+   "boss"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "el1EsAElcxE",
+  "channel": "McIntyre",
+  "kind": "plan",
+  "title": "Cursed Hollow : revenir quand on perd",
+  "context": "Cursed Hollow, en retard",
+  "steps": [
+   "Chercher les combats et échanges avant le 3e tribut adverse",
+   "Punir le solo adverse par un flanc",
+   "Ne pas laisser l'ennemi obtenir le boss du bas"
+  ],
+  "fr": "Combattez avant que le troisième tribut ou le boss du bas n'arrivent : une mort échangée aide à rattraper l'XP.",
+  "en": "Fight before the third tribute or the bottom boss: trading deaths helps catch up.",
+  "tags": [
+   "cursed hollow",
+   "comeback"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "el1EsAElcxE",
+  "channel": "McIntyre",
+  "kind": "reflex",
+  "title": "Assaut final raté : attendre d'être cinq",
+  "context": "Cursed Hollow, niveau 20",
+  "steps": [],
+  "fr": "Ne sortez pas un par un : attendez les réapparitions, défendez, repoussez les vagues, puis reprenez la vision.",
+  "en": "Do not walk out one by one: wait for respawns, defend, clear waves, then retake vision.",
+  "tags": [
+   "cursed hollow",
+   "fin de partie",
+   "mort"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "el1EsAElcxE",
+  "channel": "McIntyre",
+  "kind": "reflex",
+  "title": "Tribut contesté : combattre avant de canaliser",
+  "context": "Cursed Hollow, Towers of Doom",
+  "steps": [],
+  "fr": "Canaliser sous les tirs ne marche pas : repoussez d'abord l'équipe adverse ou entamez fortement son tank.",
+  "en": "Channelling under fire fails: push the enemy back or chunk their tank first.",
+  "tags": [
+   "tribut",
+   "canalisation",
+   "teamfight"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "el1EsAElcxE",
+  "channel": "McIntyre",
+  "kind": "build",
+  "title": "Draft type pour Cursed Hollow",
+  "context": "Cursed Hollow, composition",
+  "steps": [
+   "Un distant à wave clear : Junkrat, Hanzo ou Li-Ming",
+   "Une présence globale : Brightwing, Falstad ou Dehaka",
+   "Un bon preneur de camps comme Greymane",
+   "Tank à contrôles avec soutien à contrôles, par exemple Muradin + Malfurion",
+   "Contre le boss : Tyrael, Falstad ou Chen aident à en chasser l'ennemi",
+   "Un solo qui ne meurt jamais"
+  ],
+  "fr": "Bon wave clear, présence globale, camps rapides et tank à contrôles avec soutien.",
+  "en": "Wave clear, global presence, fast camping and a crowd control tank with support.",
+  "tags": [
+   "cursed hollow",
+   "draft"
+  ],
+  "level": "mid"
+ }
+]

@@ -1,0 +1,423 @@
+[
+  {
+    "video": "G7gK6PFnTjM", "channel": "Jeando", "kind": "tip",
+    "title": "Palais de Meinwerk : technologies moitié prix",
+    "context": "Saint-Empire romain germanique, monument d'âge féodal, tournoi",
+    "steps": [],
+    "fr": "Le palais de Meinwerk fait payer les technologies deux fois moins cher et les recherche deux fois plus vite. Il sert surtout à jouer un âge féodal rapide avec beaucoup d'archers, ou une armée de lanciers et cavalerie légère avec ses technologies de dégâts.",
+    "en": "Meinwerk Palace halves technology cost and research time. It is mainly for a fast Feudal Age with many archers, or a spearman plus horseman army using its damage technologies.",
+    "tags": ["hre", "meinwerk", "feudal", "technologies"], "level": "mid"
+  },
+  {
+    "video": "G7gK6PFnTjM", "channel": "Jeando", "kind": "tip",
+    "title": "Bien placer la chapelle d'Aix",
+    "context": "Saint-Empire romain germanique, carte hybride, âge sombre",
+    "steps": [],
+    "fr": "La chapelle accélère tous les villageois dans sa zone. Si un emplacement couvre à la fois le bois, les moutons et l'or, c'est l'endroit idéal pour la poser.",
+    "en": "The Aachen Chapel boosts every villager in its area. If one spot covers wood, sheep and gold at once, that is the ideal place to drop it.",
+    "tags": ["hre", "aachen", "placement", "economie"], "level": "low"
+  },
+  {
+    "video": "G7gK6PFnTjM", "channel": "Jeando", "kind": "tip",
+    "title": "Armure à distance de rang 2 inutile pour les hommes d'armes",
+    "context": "Saint-Empire romain germanique, hommes d'armes, forge, avis des commentateurs",
+    "steps": [],
+    "fr": "Selon les commentateurs, l'homme d'armes a 4 d'armure à distance ; le rang 1 suffit face aux tirs de garnison du forum, et le rang 2 de l'âge des châteaux n'apporte presque rien pour attaquer un forum. Mieux vaut garder ces ressources pour l'économie.",
+    "en": "According to the casters, men-at-arms have 4 ranged armor; tier 1 is enough against Town Center garrison arrows, and the Castle Age tier 2 adds almost nothing when attacking a Town Center. Better keep those resources for the economy.",
+    "tags": ["hommes d'armes", "forge", "armure", "forum"], "level": "high"
+  },
+  {
+    "video": "G7gK6PFnTjM", "channel": "Jeando", "kind": "reflex",
+    "title": "Éléphant lourd isolé : le coincer avec les lanciers",
+    "context": "contre Tughlaq, âge des châteaux",
+    "steps": [],
+    "fr": "Quand un éléphant lourd adverse s'avance, coince-le avec tes lanciers plutôt qu'avec ta cavalerie lourde, qui se ferait détruire par lui.",
+    "en": "When an enemy heavy elephant moves up, trap it with your spearmen rather than your heavy cavalry, which would get crushed by it.",
+    "tags": ["tughlaq", "elephant", "lanciers", "micro"], "level": "mid"
+  },
+  {
+    "video": "G7gK6PFnTjM", "channel": "Jeando", "kind": "reflex",
+    "title": "Lanciers restés en garde : les pousser au combat",
+    "context": "contre éléphants (Tughlaq), mi-partie",
+    "steps": [],
+    "fr": "Si tes lanciers restent derrière en posture de garde pendant que les éléphants frappent ailleurs, ils ne servent à rien et se font tuer par les archers. Dès que tu le vois, force-les à avancer au contact.",
+    "en": "If your spearmen stay back in brace stance while the elephants hit elsewhere, they are useless and get shot down by archers. As soon as you see it, force them forward into the fight.",
+    "tags": ["lanciers", "elephant", "posture", "micro"], "level": "mid"
+  },
+  {
+    "video": "G7gK6PFnTjM", "channel": "Jeando", "kind": "tip",
+    "title": "Les navires coûtent cher en population",
+    "context": "cartes hybrides et aquatiques, fin de partie",
+    "steps": [],
+    "fr": "Une caraque prend 5 de population et un navire archer 3. Avec une flotte, ton armée terrestre est plus petite qu'il n'y paraît : vérifie la population réellement disponible avant de croire à un avantage à 200 contre 120.",
+    "en": "A carrack takes 5 population and an archer ship 3. With a fleet, your land army is smaller than it seems: check your real land population before trusting a 200 vs 120 lead.",
+    "tags": ["naval", "population", "fin de partie"], "level": "mid"
+  },
+  {
+    "video": "G7gK6PFnTjM", "channel": "Jeando", "kind": "tip",
+    "title": "Pêcher sans épuiser le lac",
+    "context": "cartes hybrides, pêche",
+    "steps": [],
+    "fr": "Limiter le nombre de bateaux de pêche par lac (environ trois) garde une pêche durable. Surexploiter donne beaucoup de nourriture au début, puis tout s'arrête d'un coup alors qu'on n'a pas de fermes.",
+    "en": "Limiting fishing boats per lake (about three) keeps fishing sustainable. Over-fishing gives a lot of food early, then it all stops at once while you have no farms.",
+    "tags": ["peche", "economie", "naval"], "level": "mid"
+  },
+  {
+    "video": "G7gK6PFnTjM", "channel": "Jeando", "kind": "plan",
+    "title": "Saint-Empire contre Tughlaq sur carte hybride",
+    "context": "Saint-Empire romain germanique contre Tughlaq, carte Kawasan, tournoi, partiel",
+    "steps": [
+      "Âge féodal par le palais de Meinwerk, prendre les technologies de dégâts pour lanciers et cavalerie légère",
+      "Harceler tôt le port et la pêche adverses (navire de démolition, lanciers) pour l'empêcher d'être à l'aise",
+      "Âge des châteaux par la cathédrale de Regnitz et y déposer trois reliques pour financer des chevaliers",
+      "Faire les chevaliers avec la technologie d'armure de barde en acier et toutes les technologies de la forge",
+      "Poser un château au milieu pour gêner la pêche adverse et contrôler la carte",
+      "Garder le Tughlaq bloqué à l'âge des châteaux le plus longtemps possible : trébuchets contre ses forts",
+      "Penser aux technologies du monastère (armure, dégâts) avant les gros combats"
+    ],
+    "fr": "Contre Tughlaq, très fort en fin de partie, le Saint-Empire doit le gêner tôt, prendre les reliques sous Regnitz pour financer des chevaliers très blindés, puis détruire ses forts avant qu'il ne s'installe à l'âge impérial.",
+    "en": "Against Tughlaq, very strong late, HRE should bother him early, take relics under Regnitz to fund heavily armored knights, then destroy his forts before he settles into the Imperial Age.",
+    "tags": ["hre", "tughlaq", "reliques", "chevaliers", "hybride"], "level": "high"
+  },
+  {
+    "video": "_UlBnrejwrM", "channel": "KillerPigeon", "kind": "tip",
+    "title": "Carte Snake River : ce qu'il faut savoir",
+    "context": "carte Snake River, 1v1",
+    "steps": [],
+    "fr": "La pêche se limite au centre et compte peu, les cerfs sont en bord de portée du forum et il n'y a qu'une ligne d'arbres. Les bases sont proches, donc les rushs ont de la valeur, et sécuriser vite son coin de carte est important.",
+    "en": "Fishing is limited to the center and matters little, deer sit at the edge of Town Center range and there is a single tree line. Bases are close, so rushes have value, and securing your corner early matters.",
+    "tags": ["carte", "snake river", "rush"], "level": "low"
+  },
+  {
+    "video": "_UlBnrejwrM", "channel": "KillerPigeon", "kind": "counter",
+    "title": "Contre une défense double château gourmande",
+    "context": "contre Tughlaq ou dynastie Jin qui s'enferment à l'âge des châteaux",
+    "steps": [
+      "Ne pas essayer de casser la défense à l'âge féodal",
+      "Passer à l'âge des châteaux à ton tour",
+      "Sortir des trébuchets pour détruire les forts et monuments à distance",
+      "En Tughlaq, la technologie d'entraînement des lanciers permet de les produire beaucoup plus vite avec plus de bonus contre la cavalerie : inonder de lanciers est une bonne façon de déloger un adversaire basé sur la cavalerie"
+    ],
+    "fr": "Ces civilisations misent sur l'économie derrière leurs défenses. On ne les perce pas à l'âge féodal : il faut l'âge des châteaux et des trébuchets.",
+    "en": "These civs bank on economy behind their defenses. You cannot break them in Feudal: you need Castle Age and trebuchets.",
+    "tags": ["tughlaq", "jin", "trebuchet", "siege"], "level": "mid"
+  },
+  {
+    "video": "_UlBnrejwrM", "channel": "KillerPigeon", "kind": "tip",
+    "title": "Jin : villageois montés et postes de commerce tributaires",
+    "context": "dynastie Jin, économie",
+    "steps": [],
+    "fr": "Les villageois montés sont limités à 20 et chacun vaut à peu près deux villageois normaux. L'émissaire peut créer gratuitement des postes de commerce tributaires qui ajoutent 3 villageois montés chacun (jusqu'à 26) et rapportent environ 100 de nourriture par minute une fois améliorés.",
+    "en": "Mounted villagers are capped at 20 and each is worth roughly two normal villagers. The emissary can set up tributary trade posts for free, each adding 3 mounted villagers (up to 26) and giving about 100 food per minute once upgraded.",
+    "tags": ["jin", "economie", "villageois montes", "commerce"], "level": "mid"
+  },
+  {
+    "video": "_UlBnrejwrM", "channel": "KillerPigeon", "kind": "tip",
+    "title": "Jin : garder quelques villageois normaux si on attend une attaque",
+    "context": "dynastie Jin, début de partie",
+    "steps": [],
+    "fr": "Si l'adversaire prépare des chevaliers ou une attaque, ajoute quelques villageois normaux pour amortir les pertes. Si tu es tranquille, ne fais que des villageois montés, plus efficaces.",
+    "en": "If the opponent is preparing knights or an attack, add a few normal villagers to absorb losses. If you are safe, make only mounted villagers, which are more efficient.",
+    "tags": ["jin", "villageois", "defense"], "level": "mid"
+  },
+  {
+    "video": "_UlBnrejwrM", "channel": "KillerPigeon", "kind": "tip",
+    "title": "Jin : les deux usages de la pagode fleurie",
+    "context": "dynastie Jin",
+    "steps": [],
+    "fr": "La pagode fleurie accélère soit la collecte des villageois dans une petite zone, soit la vitesse d'attaque des unités proches. Elle peut donc servir à l'économie puis dans un combat statique.",
+    "en": "The flower pagoda boosts either villager gathering in a small area or the attack speed of nearby units. It works for economy and later in a static fight.",
+    "tags": ["jin", "pagode", "economie"], "level": "low"
+  },
+  {
+    "video": "_UlBnrejwrM", "channel": "KillerPigeon", "kind": "reflex",
+    "title": "Nids d'abeilles : viser les arbalétriers",
+    "context": "Chinois ou dynastie Jin, nids d'abeilles contre arbalétriers et éléphants",
+    "steps": [],
+    "fr": "Quand l'adversaire mélange arbalétriers et éléphants, ordonne à tes nids d'abeilles de tirer sur les arbalétriers. Les laisser tirer sur les éléphants gaspille leurs dégâts.",
+    "en": "When the opponent mixes crossbows and elephants, target-fire your nests of bees on the crossbows. Letting them shoot elephants wastes their damage.",
+    "tags": ["nid d'abeilles", "micro", "arbaletriers"], "level": "mid"
+  },
+  {
+    "video": "_UlBnrejwrM", "channel": "KillerPigeon", "kind": "counter",
+    "title": "Contre éléphants pillards et arbalétriers Tughlaq",
+    "context": "dynastie Jin contre Tughlaq, âge des châteaux",
+    "steps": [
+      "Produire beaucoup de lanciers, améliorés",
+      "Ajouter l'infanterie lourde anti-cavalerie de la civilisation",
+      "Ajouter des nids d'abeilles en tir ciblé sur les arbalétriers",
+      "Laisser l'adversaire attaquer les défenses puis contre-attaquer avec les engins de siège"
+    ],
+    "fr": "Éléphants pillards et arbalétriers perdent contre une masse de lanciers et d'infanterie anti-cavalerie. Le Tughlaq n'a ensuite pas de bonne réponse, ses éléphants à springale étant trop chers et trop lents à produire.",
+    "en": "Raider elephants plus crossbows lose to mass spearmen and anti-cavalry infantry. Tughlaq then lacks a good answer, as springald elephants are too expensive and slow to produce.",
+    "tags": ["tughlaq", "jin", "lanciers", "elephant"], "level": "mid"
+  },
+  {
+    "video": "d7prWnoAbkw", "channel": "KillerPigeon", "kind": "counter",
+    "title": "Saint-Empire contre gardes du palais d'Héritage de Zhu Xi",
+    "context": "Saint-Empire romain germanique contre Héritage de Zhu Xi, carte Mountain Clearing, âge féodal",
+    "steps": [
+      "Ne pas engager avant d'avoir les technologies de dégâts de la forge",
+      "Cavaliers avec la technologie de dégâts du Meinwerk, et des archers en tir ciblé",
+      "Concentrer les cavaliers sur un garde du palais à la fois pour casser la formation",
+      "Combattre près du forum pour profiter de ses tirs",
+      "Profiter des vagues séparées : battre chaque petit groupe avant que le suivant arrive",
+      "Raider les villageois dès que l'armée adverse part, surtout là où il n'y a pas de tour",
+      "À l'âge des châteaux, passer aux chevaliers avec l'armure de barde en acier"
+    ],
+    "fr": "Les gardes du palais sont forts groupés mais fragiles quand ils arrivent en petites vagues. Des cavaliers bien améliorés, aidés des archers et du forum, les abattent un par un, puis les raids ruinent l'économie adverse.",
+    "en": "Palace guards are strong grouped but weak when they come in small waves. Upgraded horsemen, helped by archers and the Town Center, take them down one by one, then raids wreck the enemy economy.",
+    "tags": ["hre", "zhu xi", "gardes du palais", "cavaliers"], "level": "high"
+  },
+  {
+    "video": "d7prWnoAbkw", "channel": "KillerPigeon", "kind": "tip",
+    "title": "Ne pas diviser son armée en petites vagues",
+    "context": "général, combats d'âge féodal",
+    "steps": [],
+    "fr": "Envoyer une partie de l'armée chasser et l'autre attaquer la base permet à l'adversaire de battre chaque groupe séparément. Garde l'armée groupée pour un seul gros coup.",
+    "en": "Sending part of the army to chase and part to hit the base lets the opponent beat each group separately. Keep the army together for one big hit.",
+    "tags": ["armee", "decision", "combat"], "level": "low"
+  },
+  {
+    "video": "d7prWnoAbkw", "channel": "KillerPigeon", "kind": "reflex",
+    "title": "Villageois exposés hors de la base : poser une tour",
+    "context": "général, petite carte",
+    "steps": [],
+    "fr": "Quand tes villageois récoltent loin (cerfs, baies, bois éloigné), construis une tour ou un avant-poste sur place. Sans vision, les raids de cavalerie tuent des groupes entiers à chaque passage.",
+    "en": "When your villagers gather far away (deer, berries, remote wood), build a tower or outpost there. Without vision, cavalry raids kill whole groups every pass.",
+    "tags": ["defense", "tour", "raid", "vision"], "level": "low"
+  },
+  {
+    "video": "d7prWnoAbkw", "channel": "KillerPigeon", "kind": "reflex",
+    "title": "Après un raid, remettre les villageois au travail",
+    "context": "général",
+    "steps": [],
+    "fr": "Une fois le raid repoussé ou fini, vérifie tout de suite tes villageois inactifs. Rester distrait par le combat laisse parfois toute l'économie à l'arrêt.",
+    "en": "Once a raid is repelled or over, immediately check idle villagers. Staying focused on the fight can leave your whole economy idle.",
+    "tags": ["economie", "villageois inactifs", "macro"], "level": "low"
+  },
+  {
+    "video": "d7prWnoAbkw", "channel": "KillerPigeon", "kind": "tip",
+    "title": "Contre le Saint-Empire, prendre les reliques tôt",
+    "context": "contre Saint-Empire romain germanique, carte avec reliques proches",
+    "steps": [],
+    "fr": "Si le Saint-Empire passe l'âge des châteaux avec la cathédrale de Regnitz, il prendra toutes les reliques. Ramasse-les avant, sinon c'est souvent perdu.",
+    "en": "If HRE reaches Castle Age with Regnitz Cathedral, it will take every relic. Pick them up before, or the game is often lost.",
+    "tags": ["hre", "reliques", "regnitz"], "level": "mid"
+  },
+  {
+    "video": "d7prWnoAbkw", "channel": "KillerPigeon", "kind": "tip",
+    "title": "Nids d'abeilles risqués contre les archers du Saint-Empire",
+    "context": "Chinois contre Saint-Empire romain germanique, âge des châteaux",
+    "steps": [],
+    "fr": "Les archers du Saint-Empire bougent assez vite pour esquiver les salves des nids d'abeilles. Contre eux, ne compte pas sur les nids comme réponse sûre.",
+    "en": "HRE archers move fast enough to dodge nest of bees volleys. Against them, do not count on nests as a safe answer.",
+    "tags": ["nid d'abeilles", "hre", "archers"], "level": "mid"
+  },
+  {
+    "video": "m2rgwmCQRcA", "channel": "BeastyqtSC2", "kind": "build",
+    "title": "Écossais : ouverture agressive cavaliers et archers",
+    "context": "Écossais, 1v1, sortie du DLC, contre civilisation sans chevaliers",
+    "steps": [
+      "Mettre la vache de départ sur les baies, tous les villageois à la nourriture, éclaireur en reconnaissance, produire un villageois",
+      "Un villageois construit une maison-tour du côté des baies (protège contre le rush tour et donne de la vision)",
+      "Deux villageois au bois pour 50 de bois, puis camp de mineurs et ces deux villageois à l'or",
+      "Le constructeur de la maison-tour va aussi à l'or (3 à l'or) ; produire des vaches en continu",
+      "Monter jusqu'à 6 vaches sur les baies sans y mettre de villageois",
+      "Passer à l'âge féodal avec la Stone of Destiny, posée un peu à l'écart pour avoir de la place",
+      "Pendant l'âge, 10 villageois au bois ; garder les villageois d'or ; finir à 9 vaches sur les buissons suivants",
+      "Optionnel : une deuxième maison-tour près des baies suivantes pour protéger les vaches",
+      "À l'arrivée : produire le moine (Kirkman), poser une écurie puis un camp de tir dans la zone du monument",
+      "Le moine construit un étang à poissons gratuit près du bois (+10 % de collecte autour)",
+      "Cavaliers pour harceler, archers en masse ; maisons aussi dans la zone du monument",
+      "Moulin pour les améliorations, double hache, brouette ; 16 à 18 villageois au bois puis le reste à la nourriture",
+      "Deuxième moine et deuxième étang sur l'or ; forge dès 150 de bois libre ; +1 armure à distance",
+      "Construire le Mustering Hall chez soi (ou près de l'ennemi pour un tout-ou-rien) entouré de bâtiments de production"
+    ],
+    "fr": "Les vaches sur les baies donnent un revenu gratuit sans population, ce qui permet de produire beaucoup d'unités dès l'âge féodal. Toute construction près de la Stone of Destiny rembourse une partie de son coût en or.",
+    "en": "Cattle on berries give free income without population, allowing many units from Feudal. Any building near the Stone of Destiny refunds part of its cost in gold.",
+    "tags": ["ecossais", "build", "feodal", "cavaliers", "archers"], "level": "mid"
+  },
+  {
+    "video": "m2rgwmCQRcA", "channel": "BeastyqtSC2", "kind": "tip",
+    "title": "Écossais : vaches sur les baies, ne pas cueillir",
+    "context": "Écossais, économie",
+    "steps": [],
+    "fr": "Chaque vache sur des baies rapporte environ 30 de nourriture par minute, à peu près trois quarts de villageois, sans population. Elle se rembourse en un peu plus de 3 minutes. Ne mets pas de villageois sur ces baies, sinon les vaches n'ont plus rien.",
+    "en": "Each cow on berries yields about 30 food per minute, roughly three quarters of a villager, without population. It pays back in a bit over 3 minutes. Do not put villagers on those berries or the cows starve.",
+    "tags": ["ecossais", "vaches", "economie"], "level": "low"
+  },
+  {
+    "video": "m2rgwmCQRcA", "channel": "BeastyqtSC2", "kind": "reflex",
+    "title": "Écossais : rush tour à l'âge sombre",
+    "context": "Écossais, défense âge sombre",
+    "steps": [],
+    "fr": "Si l'adversaire tente un rush tour à l'âge sombre, produis un ou deux éclaireurs depuis la maison-tour et mets-les en garnison : les vaches en garnison ne font pas tirer la tour, seuls les unités et villageois le font.",
+    "en": "If the opponent tries a Dark Age tower rush, make one or two scouts from the tower house and garrison them: garrisoned cows do not make the tower shoot, only units and villagers do.",
+    "tags": ["ecossais", "rush tour", "defense", "garnison"], "level": "mid"
+  },
+  {
+    "video": "m2rgwmCQRcA", "channel": "BeastyqtSC2", "kind": "tip",
+    "title": "Écossais : archers plus forts mais plus courts",
+    "context": "Écossais, archers des Highlands",
+    "steps": [],
+    "fr": "Les archers écossais ont un demi-point de portée en moins mais un point de dégâts en plus, ce qui est un vrai avantage. Ils forment le cœur de l'armée : évite de les perdre.",
+    "en": "Scots archers have half a point less range but one more damage, which is a real advantage. They are the core of the army: avoid losing them.",
+    "tags": ["ecossais", "archers", "statistiques"], "level": "low"
+  },
+  {
+    "video": "m2rgwmCQRcA", "channel": "BeastyqtSC2", "kind": "counter",
+    "title": "Écossais contre civilisation à chevaliers",
+    "context": "Écossais, âge féodal, contre Français ou autre civilisation à chevaliers",
+    "steps": [
+      "Ne pas construire d'écurie en premier",
+      "Caserne, puis lanciers",
+      "Ajouter des archers (ou des cavaliers si on préfère)",
+      "Au Mustering Hall, invoquer huit lanciers d'un coup si l'adversaire passe en masse de cavalerie"
+    ],
+    "fr": "Contre une civilisation à chevaliers, remplace l'ouverture cavaliers par une ouverture lanciers et archers.",
+    "en": "Against a knight civ, replace the horseman opening with a spearman plus archer opening.",
+    "tags": ["ecossais", "chevaliers", "lanciers"], "level": "low"
+  },
+  {
+    "video": "m2rgwmCQRcA", "channel": "BeastyqtSC2", "kind": "tip",
+    "title": "Écossais : Mustering Hall et améliorations",
+    "context": "Écossais, âge féodal et des châteaux",
+    "steps": [],
+    "fr": "Le Mustering Hall invoque huit unités pour 600 de nourriture et débloque des bonus selon le nombre de bâtiments de production autour. Ses améliorations sont moins chères si tu as pris le monument du même côté (Lowlands ou Highlands). Avec un jeu à archers, les Lowlands sont plus intéressants grâce au bonus des étangs.",
+    "en": "The Mustering Hall summons eight units for 600 food and unlocks bonuses based on nearby production buildings. Its upgrades are cheaper if you aged up with a landmark of the same side (Lowlands or Highlands). For an archer style, Lowlands is better thanks to the pond bonus.",
+    "tags": ["ecossais", "mustering hall", "monuments"], "level": "mid"
+  },
+  {
+    "video": "m2rgwmCQRcA", "channel": "BeastyqtSC2", "kind": "plan",
+    "title": "Écossais : suite à l'âge des châteaux",
+    "context": "Écossais, âge des châteaux, partiel",
+    "steps": [
+      "Produire d'autres moines depuis la Stone of Destiny pour prendre les reliques et les sites sacrés dès l'arrivée",
+      "Choisir de préférence le monument qui produit gratuitement de l'infanterie (environ 190 ressources par minute)",
+      "Garder l'autre monument (donjon et bonus en forêt furtive) si tu dois surtout tenir une contre-attaque",
+      "Continuer archers et ajouter des chevaliers",
+      "Invoquer une fois les 12 cavaliers de raid du Mustering Hall pour harceler, très bons contre la cavalerie à distance (Rus)"
+    ],
+    "fr": "À l'âge des châteaux, les Écossais prennent reliques et sites sacrés avec leurs moines, puis jouent archers et chevaliers, avec un monument qui produit de l'infanterie gratuite.",
+    "en": "In Castle Age, Scots grab relics and sacred sites with their monks, then play archers plus knights, with a landmark that produces free infantry.",
+    "tags": ["ecossais", "chateaux", "reliques", "chevaliers"], "level": "mid"
+  },
+  {
+    "video": "-ZcydaLZvWw", "channel": "Cabane", "kind": "tip",
+    "title": "Vikings : construire des maisons longues sans arrêt",
+    "context": "Vikings, découverte à la sortie du DLC",
+    "steps": [],
+    "fr": "Le forum viking produit les villageois tout seul et gratuitement, mais leur nombre maximum n'augmente que de 10 par maison longue. Sans maisons longues, l'économie et l'armée sont bloquées.",
+    "en": "The Viking Town Center makes villagers by itself for free, but their cap only rises by 10 per longhouse. Without longhouses, economy and army are stuck.",
+    "tags": ["vikings", "economie", "maisons longues"], "level": "low"
+  },
+  {
+    "video": "-ZcydaLZvWw", "channel": "Cabane", "kind": "tip",
+    "title": "Vikings : extensions de maison longue au lieu de forge",
+    "context": "Vikings",
+    "steps": [],
+    "fr": "Chaque maison longue reçoit une seule extension, définitive : champs de légumes plus rapides que les fermes, ruches qui donnent de l'or, tissage qui améliore l'armure ou forge qui améliore les dégâts. Il n'y a pas de forge classique : il faut donc prévoir des extensions armure et dégâts.",
+    "en": "Each longhouse takes one permanent addition: vegetable fields faster than farms, beehives giving gold, weaving for armor or a forge for damage. There is no regular blacksmith, so plan armor and damage additions.",
+    "tags": ["vikings", "maisons longues", "ameliorations"], "level": "low"
+  },
+  {
+    "video": "-ZcydaLZvWw", "channel": "Cabane", "kind": "counter",
+    "title": "Contre les berserkers vikings",
+    "context": "contre Vikings, dès l'âge sombre",
+    "steps": [
+      "Concentrer les dégâts sur un berserker à la fois",
+      "Le tuer d'un coup quand il passe sous un quart de vie, sans le laisser se soigner",
+      "Ne pas laisser des unités faibles se battre longtemps contre eux"
+    ],
+    "fr": "Sous 25 % de vie, le berserker se soigne et tape plus fort. Il faut le finir vite avec beaucoup de dégâts concentrés plutôt que l'user lentement.",
+    "en": "Below 25% health the berserker heals and hits harder. Finish it fast with focused burst damage instead of wearing it down slowly.",
+    "tags": ["vikings", "berserker", "focus"], "level": "mid"
+  },
+  {
+    "video": "-ZcydaLZvWw", "channel": "Cabane", "kind": "tip",
+    "title": "Vikings : lanciers groupés et soins sur les baies",
+    "context": "Vikings, infanterie",
+    "steps": [],
+    "fr": "Les lanciers vikings gagnent de la vie quand ils restent proches les uns des autres : garde-les groupés. L'infanterie viking peut se soigner en mangeant sur des baies ou des fermes.",
+    "en": "Viking spearmen gain health when kept close together: keep them grouped. Viking infantry can heal by eating from berries or farms.",
+    "tags": ["vikings", "lanciers", "soin"], "level": "low"
+  },
+  {
+    "video": "-ZcydaLZvWw", "channel": "Cabane", "kind": "tip",
+    "title": "Vikings : les sagas comme bonus économiques",
+    "context": "Vikings, sagas",
+    "steps": [],
+    "fr": "Les bonus viking viennent des sagas, des objectifs à remplir. Par exemple, récolter 250 de nourriture sur sangliers, cerfs et poissons de rivage rend les villageois 10 % plus rapides, et améliorer six maisons longues réduit le temps de production des villageois.",
+    "en": "Viking bonuses come from sagas, objectives to complete. For example, gathering 250 food from boar, deer and shore fish makes villagers 10% faster, and upgrading six longhouses reduces villager production time.",
+    "tags": ["vikings", "sagas", "economie"], "level": "low"
+  },
+  {
+    "video": "-ZcydaLZvWw", "channel": "Cabane", "kind": "plan",
+    "title": "Vikings : plan de jeu agressif",
+    "context": "Vikings, découverte, partiel",
+    "steps": [
+      "Laisser tourner la production automatique de villageois et enchaîner les maisons longues",
+      "Faire des lanciers depuis les maisons longues et attaquer tôt",
+      "Établir des vergers sacrés sur les reliques avec les unités de soutien (sacrifiées) pour produire des berserkers et donner +1 armure aux unités proches",
+      "S'en servir comme bases avancées pour harceler l'adversaire de plusieurs côtés"
+    ],
+    "fr": "Les bonus vikings sont passifs ou automatiques : on peut passer la partie à attaquer. Les vergers sacrés sur les reliques servent de points d'appui pour grignoter la carte.",
+    "en": "Viking bonuses are passive or automatic, so you can spend the game attacking. Sacred groves on relics act as forward bases to take map control.",
+    "tags": ["vikings", "agression", "reliques"], "level": "low"
+  },
+  {
+    "video": "eKmCetN6QyU", "channel": "GiveUAnxiety", "kind": "plan",
+    "title": "Maliens contre Mongols sur Dry Arabia",
+    "context": "Maliens contre Mongols, carte Dry Arabia",
+    "steps": [
+      "Ramener les moutons proches vers le forum",
+      "Mettre les villageois de départ sur les arbres isolés autour du forum, un villageois construit la mine à ciel ouvert et ses maisons",
+      "Les Mongols font souvent un rush lanciers : poser une tour près de la mine d'or, à hauteur de la mine pour couvrir toutes les maisons",
+      "Construire un moulin à côté et garder un villageois prêt à entrer dans la tour",
+      "À l'âge féodal, beaucoup d'unités tout de suite : archers et lanceurs de javelots, en visant les unités blessées",
+      "Doubler les tours et murer peu à peu les zones de récolte",
+      "Rester longtemps à l'âge féodal, puis à l'âge des châteaux poser plusieurs écuries et jouer beaucoup de cavaliers sofa améliorés",
+      "Ajouter un deuxième forum à l'âge des châteaux, sans se presser"
+    ],
+    "fr": "Contre Mongols, le Malien protège sa mine à ciel ouvert avec une tour, sort beaucoup d'unités à l'âge féodal pour suivre la production mongole, puis bascule sur une masse de sofas.",
+    "en": "Against Mongols, Malians protect their pit mine with a tower, mass units in Feudal to match Mongol production, then switch to mass sofas.",
+    "tags": ["maliens", "mongols", "tour", "sofa"], "level": "mid"
+  },
+  {
+    "video": "eKmCetN6QyU", "channel": "GiveUAnxiety", "kind": "reflex",
+    "title": "Mongols qui veulent l'arbre d'argent : mettre la pression",
+    "context": "contre Mongols, âge féodal",
+    "steps": [],
+    "fr": "Éclaire pour savoir si le Mongol monte avec le monument du commerce. S'il le fait, attaque-le : il ne faut pas le laisser commercer tranquillement.",
+    "en": "Scout whether the Mongol ages up with the trade landmark. If so, attack him: do not let him trade freely.",
+    "tags": ["mongols", "reconnaissance", "commerce", "pression"], "level": "mid"
+  },
+  {
+    "video": "eKmCetN6QyU", "channel": "GiveUAnxiety", "kind": "tip",
+    "title": "Déposer les ressources dans un bâtiment neuf",
+    "context": "général",
+    "steps": [],
+    "fr": "Un villageois qui finit un bâtiment économique peut y déposer ce qu'il porte, quelle que soit la ressource. Garde-le donc chargé quand il construit, pour ne pas perdre ce qu'il transporte.",
+    "en": "A villager finishing an economic building can drop off what he carries there, whatever the resource. Keep him loaded while building so nothing is lost.",
+    "tags": ["economie", "astuce", "villageois"], "level": "low"
+  },
+  {
+    "video": "eKmCetN6QyU", "channel": "GiveUAnxiety", "kind": "tip",
+    "title": "Raid : n'attaquer qu'une fois au milieu de l'économie",
+    "context": "général, raid",
+    "steps": [],
+    "fr": "En raid, ne tire pas sur la première cible venue : l'alerte d'attaque préviendrait l'adversaire. Amène l'armée au milieu de ses villageois puis attaque, en bloquant leur fuite si possible.",
+    "en": "When raiding, do not hit the first target: the attack alert warns the opponent. Move the army into the middle of his villagers, then attack, blocking their escape if possible.",
+    "tags": ["raid", "micro", "alerte"], "level": "mid"
+  },
+  {
+    "video": "9kKzSEZZtjU", "channel": "BeastyqtGaming", "kind": "tip",
+    "title": "Ne pas combattre des chevaliers avec des cavaliers",
+    "context": "Chinois contre Français",
+    "steps": [],
+    "fr": "Les cavaliers légers perdent contre des chevaliers. Après un bon début, ne les envoie pas contre eux, et pense à la brouette et à la nourriture pour tenir la suite de la partie.",
+    "en": "Horsemen lose to knights. After a good start, do not send them against knights, and remember wheelbarrow and food to sustain the rest of the game.",
+    "tags": ["cavaliers", "chevaliers", "chinois", "francais"], "level": "low"
+  }
+]
