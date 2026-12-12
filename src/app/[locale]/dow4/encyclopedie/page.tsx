@@ -7,6 +7,8 @@ import type { Lang } from "@/i18n/format";
 import { factionOf, tx } from "@/games/dow4/data";
 import { BUILDING_KINDS, COST_BRACKETS, ROLES, buildingsOf, commandersOf, costBracket, entryByName, entryHref, unitsOf, type BuildingKind, type CostBracket, type Entry, type RoleId } from "@/games/dow4/codex";
 import { FactionTabs } from "@/games/dow4/components/faction-tabs";
+import { YouTubeEmbed } from "@/games/aoe4/components/youtube-embed";
+import { TRAILERS } from "@/games/dow4/trailers";
 import { FilterIcon } from "@/games/dow4/components/filter-icons";
 import { EntryArt } from "@/games/dow4/components/entry-art";
 import { MetabotCredit, TierBadge, Unsure, VersionBadge, costParts, hpShort, isUncertain } from "@/games/dow4/components/entry-ui";
@@ -64,6 +66,10 @@ async function Dow4EncyclopediaContent({ searchParams }: { searchParams: Promise
       </h1>
       <p className="text-sm text-muted-foreground">{t("encSmall")}</p>
       <FactionTabs path={PATH} current={f.id} />
+      <section className="max-w-xl space-y-2" aria-label={t("trailerTitle")}>
+        <h2 className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">{t("trailerTitle", { faction: f.name })}</h2>
+        <YouTubeEmbed id={TRAILERS[f.id].id} title={TRAILERS[f.id].title} playLabel={t("trailerPlay")} />
+      </section>
       <FilterLinks label={t("encKindLabel")} current={kind} wrap items={KINDS.map((k) => ({ value: k, label: kindLabel[k], href: withParams(PATH, { faction: f.id }, { kind: k === "unit" ? undefined : k }) }))} />
 
       <div className="space-y-1">
