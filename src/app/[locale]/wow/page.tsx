@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { GameDayTip, CreatorOpinions } from "@/core/tips/creator-tips";
 import { ArrowRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { HeroBackdrop } from "@/components/common/hero-backdrop";
@@ -104,6 +105,10 @@ export default async function WowHome() {
           </Link>
         </div>
       </section>
+
+      <Suspense fallback={<div className="h-36 animate-pulse rounded-xl bg-muted/60" />}>
+        <GameDayTip game="wow" tags={["retail"]} />
+      </Suspense>
 
       <Suspense fallback={null}>
         <VideosPreview />

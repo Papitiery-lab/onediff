@@ -3358,6 +3358,7 @@
     "comingTitle": "Bientôt : la méta et tes parties",
     "comingText": "Les compos qui montent, les augments à prendre et l'analyse de tes parties arrivent dès que Riot nous donne accès à son API.",
     "metaTitle": "Méta TFT",
+    "metaCreatorsTitle": "Avis des créateurs sur les compos",
     "metaIntro": "Ce qui marche en ce moment : compos, objets et augments, patch après patch.",
     "meta1": "Les compos classées par place moyenne",
     "meta2": "Les meilleurs augments et objets de chaque champion",
@@ -5052,6 +5053,13 @@
     "role": "Rôle",
     "games": "Parties",
     "winRate": "Victoires"
+  },
+  "CreatorTips": {
+    "dayTitle": "Conseil du jour",
+    "dayNote": "Résumé d'une vidéo de créateur :",
+    "opinionsTitle": "Avis des créateurs sur la méta",
+    "opinionsNote": "Des avis lus dans leurs vidéos, pas des mesures de 1DIFF : compare avec les chiffres de la page.",
+    "source": "Vidéo de {channel}"
   },
   "LolKnowledge": {
     "title": "Ce que disent les créateurs",

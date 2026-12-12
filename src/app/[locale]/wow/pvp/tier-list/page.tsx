@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { GameDayTip, CreatorOpinions } from "@/core/tips/creator-tips";
 import { getTranslations } from "next-intl/server";
 import { BracketTabs, parseBracket, PvpTiers } from "@/games/wow/components/pvp-tiers";
 import { WowSources } from "@/games/wow/components/wow-parts";
@@ -20,6 +21,7 @@ async function Body({ searchParams }: { searchParams: Promise<Record<string, str
       <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
         <PvpTiers bracket={bracket} />
       </Suspense>
+      <CreatorOpinions game="wow" tags={["pvp"]} limit={6} />
       <WowSources />
     </div>
   );
