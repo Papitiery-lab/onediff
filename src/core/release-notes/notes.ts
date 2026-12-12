@@ -72,6 +72,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Dawn of War IV, visuels et vidéos", "Dawn of War IV, artwork and videos"),
         items: [
+          b("La bande-annonce officielle de chaque faction, à lire depuis la page de l'encyclopédie.", "The official trailer of each faction, playable from the encyclopedia page."),
           b("Les chiffres des unités, commandants et bâtiments (PV, armure, coût, population, dégâts par seconde, temps de production) viennent maintenant de metabot.gg, lus dans les fichiers du jeu.", "Unit, commander and building figures (hit points, armour, cost, population, damage per second, build time) now come from metabot.gg, read from the game files."),
           b("Un visuel dessiné par 1DIFF sur chaque carte et chaque fiche de l'encyclopédie.", "Artwork drawn by 1DIFF on every encyclopedia card and page."),
           b("Les vidéos de Marinelord, AlphaCast, VortiX, Bidal, zuka, Turin et d'autres, avec uniquement leurs vidéos Dawn of War IV.", "Videos from Marinelord, AlphaCast, VortiX, Bidal, zuka, Turin and more, with only their Dawn of War IV videos."),

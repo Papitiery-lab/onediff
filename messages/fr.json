@@ -4972,7 +4972,9 @@
     "statDpsRanged": "tir",
     "statDpsMelee": "mêlée",
     "statInvulnPct": "Invulnérabilité",
-    "metabotCredit": "Chiffres : metabot.gg"
+    "metabotCredit": "Chiffres : metabot.gg",
+    "trailerTitle": "Bande-annonce officielle, {faction}",
+    "trailerPlay": "Lire la bande-annonce"
   },
   "LolLive": {
     "back": "Retour au profil",
