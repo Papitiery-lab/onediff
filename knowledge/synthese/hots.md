@@ -1,6 +1,6 @@
 # Heroes of the Storm : synthèse des conseils vidéo
 
-Source : `knowledge/raw/hots/lot-001.json` à `lot-007.json` (environ 286 entrées, 65 vidéos, chaînes HotS_Fox, McIntyre, Eowea, FanHOTS, Khaldor, Malganyr).
+Source : `knowledge/raw/hots/lot-001.json` à `lot-008.json` (environ 300 entrées, 67 vidéos, chaînes HotS_Fox, McIntyre, Eowea, FanHOTS, Khaldor, Malganyr, MFPallytime).
 Les ids entre crochets sont ceux des vidéos YouTube. Rien n'est ajouté en dehors de ces sources.
 
 Conventions :
@@ -105,6 +105,9 @@ Conventions :
 - Héros global utile sur Towers of Doom, Battlefield of Eternity, Dragon Shire, Cursed Hollow. [wPaadSRgZDg] [el1EsAElcxE]
 
 ### Diablo
+- Build attaques de base (après le patch du 20 juillet, année non précisée ; exemple sur Braxis ; nom du 16 omis) : 1 Feast on Fear (Devil's Due si le mana manque) ; 4 Life Leech ; 7 Diabolical Momentum ; 10 Apocalypse ; 13 Cruelty ; 16 talent qui donne des charges à Overpower ; 20 Dying Breath. Point faible : le mana. [vdBCs59kOyM]
+- Plan avec ce build : frapper en continu le tank adverse le plus costaud (âmes, soin), le ramener avec Overpower quand il recule, projeter contre les murs, après 16 enchaîner les charges d'Overpower sur la même cible. [vdBCs59kOyM]
+- Seul tank, surtout contre deux tanks : Fire Stomp sans doute meilleur (avis hésitant) ; le build attaques de base va mieux avec un second front. Équipe sans dégâts de zone pour un objectif : Lightning Breath canalisé sur la vague. [vdBCs59kOyM]
 - Avec 100 âmes, revient très vite : échanger sa vie contre un pick est viable ; build W pour tenir le combat. [zVBY3qyDdsQ]
 - Bon autour des murs dans la Mine hantée. [6LcTtaws0yk]
 
@@ -383,6 +386,7 @@ Conventions :
 - Éviter les héros à longue quête sur les cartes où l'objectif revient vite (Mine hantée). [6LcTtaws0yk]
 - Garder un vrai tank principal (Blaze tient mal ce rôle). [d7VmqHsuzbg]
 - Deathwing se prend tard. [7P8ZZDdiyD8]
+- Base souple en classé : tank, soigneur, solo autonome qui nettoie vite (souvent un bruiser), un dégât à distance régulier (éviter d'empiler les mages, dégâts par à-coups), une place libre (mage, second soigneur ou bruiser). [-unpiUOTMzo]
 
 ### Classements (Storm League 2026, McIntyre)
 - Soigneurs, méta d'engage lourd : prioritaires Anduin, Auriel, Brightwing, Whitemane ; très bons Ana, Lucio, Li Li, Uther, Rehgar ; situationnels Alexstrasza, Deckard Cain, Malfurion, Tyrande. Soigneurs qui tiennent ou purifient > soutiens à utilité (Deckard Cain, Stukov). [WAdfq3kbkpc]
@@ -430,7 +434,11 @@ Conventions :
 - Tour de vision capturée puis laissée seule 45 s : redevient neutre. [9UuhCAdO7Ho]
 - Quatre ennemis visibles en bas : faire le boss en haut au lieu d'aller leur offrir un kill. [huc55xAbgN0]
 - Camp adverse qui pousse : ne pas l'ignorer, envoyer un héros l'arrêter (surtout avec le renfort des sbires quand un héros frappe vos structures). [OxNn5QBzySo]
-- Prendre le boss en surnombre, même pour peu, pour le retirer à l'adversaire. [gCjtCmW1DPM] Si les ennemis sont à quatre et coupables, lâcher le boss et foncer. [BkuL21v_fgo]
+- Prendre le boss en surnombre, même pour peu, pour le retirer à l'adversaire. [gCjtCmW1DPM] Si les ennemis sont à quatre et coupables, lâcher le boss et foncer. [BkuL21v_fgo] Jamais le camp d'élite contre cinq ennemis vivants : un ou deux kills d'abord, puis en équipe. [-unpiUOTMzo]
+- Camp à l'opposé de l'objectif (objectif en haut, camp de siège en bas, exemple Cursed Hollow) pour forcer l'ennemi à choisir, sans perdre une vague pour autant. [-unpiUOTMzo]
+- Forts de premier rang détruits : +4 % d'XP passive chacun et une catapulte toutes les trois vagues ; rang suivant : encore +4 % et une catapulte à chaque vague (les catapultes dépassent la portée des défenses). [-unpiUOTMzo]
+- Détruire un fort retire sa fontaine : assiéger le côté du prochain objectif (exemple Volskaya). [-unpiUOTMzo]
+- Équipe adverse au 10 et pas la vôtre : ne pas contester, surtout tôt (le kill et l'XP offerts valent plus que l'objectif) ; au 10 en premier, pousser l'avantage. [-unpiUOTMzo]
 
 ### Alterac Pass
 - Camp central au plus tôt (deux fois avant le premier objectif), se faufiler sur l'autre objectif, deux donjons avant le noyau. [No6gQw4U4_k]
@@ -505,14 +513,17 @@ Conventions :
 ## 5. Bons réflexes
 
 - Personne sur la minicarte : ils viennent pour vous, restez hors vision. [B2MnWFqyRO8]
-- Avant 5, une vague vaut plus qu'un kill ; ramasser les globes d'XP. [B2MnWFqyRO8]
+- Avant 5, une vague vaut plus qu'un kill ; ramasser les globes d'XP. [B2MnWFqyRO8] Être sur la première vague (plus d'XP qu'un premier kill), donner le coup final aux sbires, repousser l'ennemi loin de ses globes d'XP ; chaque niveau vaut environ 4 % de statistiques. [-unpiUOTMzo]
+- Globe de régénération : 9 % de PV et 7 % de mana, neutre (volable) après 3 s ; tous les ramasser gagne les échanges longs. [-unpiUOTMzo]
+- Ne pas utiliser la fontaine (2 min de recharge) juste avant de rentrer ; loin du puits, rentrer par la pierre de foyer (soin immédiat). [-unpiUOTMzo]
+- Alterner attaque-déplacement (A par défaut) et clic de déplacement pour kiter au lieu de seulement fuir. [-unpiUOTMzo]
 - Forcer le 5 contre 5 avec l'avance au 7, 10, 16 ou 20 ; ne pas combattre si l'ennemi a son 20 avant vous. [B2MnWFqyRO8] [ZveP_09W710]
 - En retard : la fenêtre pour forcer est juste après avoir rattrapé un palier, avant que l'ennemi prenne le suivant. [GR7y2N5ylM0]
 - Au 10, choisir l'héroïque immédiatement : une demi-seconde d'avance suffit à lancer les ultimes en premier. [GR7y2N5ylM0]
 - Adversaire trop fort en voie : lui faire manquer l'XP plutôt que le duel. [xjfrKKJ7Xsw]
 - Quatre niveaux de retard : viser les héros ; en avance, priver l'ennemi de ganks et de camps. [B2MnWFqyRO8]
 - Laisser finir un stun allié avant le vôtre. [B2MnWFqyRO8]
-- Les tanks et héros mobiles ramassent les globes pour les fragiles, et ceux en trop pour en priver l'ennemi. [B2MnWFqyRO8] (Depuis, un seul gros globe d'XP selon [9UuhCAdO7Ho] : à revérifier pour les globes d'XP.)
+- Les tanks et héros mobiles ramassent les globes pour les fragiles, et ceux en trop pour en priver l'ennemi. [B2MnWFqyRO8] (Depuis, un seul gros globe d'XP selon [9UuhCAdO7Ho] : à revérifier pour les globes d'XP. [-unpiUOTMzo] parle encore de « globes d'XP » au pluriel, sans date.)
 - Solo : l'XP passe avant le duel, ne pas mourir, pousser puis tourner. [wPaadSRgZDg] [0_EGVSAmm_o] [rG0vNDEfYRU]
 - Fontaine puis contre-engagement quand l'ennemi s'enfonce. [gFGpy5HKnpc]
 - Fin de partie : pas de morts une par une ; après un assaut raté, attendre d'être cinq. [hhptylaIrlE] [el1EsAElcxE] [ZveP_09W710]
@@ -526,9 +537,10 @@ Conventions :
 
 ## Manques
 
+- Lot 008 : seulement deux vidéos (MFPallytime) : un build Diablo et des bases de macro pour débutants ; aucune nouvelle carte détaillée.
 - Héros sans aucune donnée : la majorité du roster (ex. Artanis, Chromie, Gul'dan, Kael'thas, Genji, Greymane, Nova, Raynor, Sylvanas, Zagara, Rehgar, Deckard Cain, Tassadar, Zarya, D.Va, Mephisto, Fenix, Leoric, Malthael, Gazlowe, Orphea, Imperius) : seulement cités ou un conseil isolé, sans ordre de talents ni plan. Maiev : build E recommandé sans talents détaillés ; Ragnaros : build Météore sans talents.
-- Ordres de talents complets seulement pour Deathwing, Thrall et Anduin (trois voies) ; presque complets pour Sergent Marteau (sans le 10) et Lunara (version McIntyre, sans le 13) ; les autres sont partiels ou non nommés (Xal'atath, Valla au 7, Imperius, héros à totem).
+- Ordres de talents complets seulement pour Deathwing, Thrall, Anduin (trois voies) et Diablo (build attaques de base, nom du 16 omis, patch du 20 juillet sans année) ; presque complets pour Sergent Marteau (sans le 10) et Lunara (version McIntyre, sans le 13) ; les autres sont partiels ou non nommés (Xal'atath, Valla au 7, Imperius, héros à totem).
 - Cartes peu ou pas couvertes : Hanamura (rien), Sky Temple (un seul conseil), Blackheart's Bay, Braxis et Dragon Shire (une vidéo de plan chacune).
 - Patchs multiples (mai, juillet, novembre 2026, hotfix 2.57.1, PTR de novembre, nerf de Xal'atath non daté) : l'état actuel du jeu n'est pas établi ; Medivh (portail en corbeau) et Xal'atath (talents 13, 16, 20 et dégâts de la quête) sont à vérifier en jeu.
-- Noms incertains : talents de Thrall au 7, « quête d'éclair » de Thrall, Morales aux 7 et 13, Zeratul aux 1, 4 et 13, Nazeebo au 4, Valla au 7, « Cœur obscur » de Xal'atath, touche du réacteur de Sergent Marteau, Braxis (« Laboratoire »), « Ogives » (Warhead Junction), héros à totem.
+- Noms incertains : talent 16 de Diablo, talents de Thrall au 7, « quête d'éclair » de Thrall, Morales aux 7 et 13, Zeratul aux 1, 4 et 13, Nazeebo au 4, Valla au 7, « Cœur obscur » de Xal'atath, touche du réacteur de Sergent Marteau, Braxis (« Laboratoire »), « Ogives » (Warhead Junction), héros à totem.
 - Aucun conseil sur ARAM en dehors de Lucio, ni sur le mode classé au-delà du bronze.

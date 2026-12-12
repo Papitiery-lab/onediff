@@ -1,0 +1,981 @@
+[
+ {
+  "video": "-XGOlWA4IB0",
+  "channel": "Autre",
+  "kind": "plan",
+  "title": "Construire une équipe sable",
+  "context": "Pokémon Champions, doubles (VGC), équipes sable ; régulation non précisée",
+  "steps": [
+   "Mettre le poseur de sable : Tyranocif, ou Hippodocus, plus utilitaire",
+   "Ajouter un profiteur : Minotaupe ou Tomberro (Baigne Sable), Méga-Carchacrok (Force Sable) ou Carchacrok (Voile Sable)",
+   "Ajouter un Spectre pour encaisser les attaques Combat visant Tyranocif (Gromago convient : Spectre, Acier, spécial)",
+   "Couvrir les types Eau et Plante (Motisma Lavage, Florizarre)",
+   "Punir Intimidation (Milobellus Battant, Scalpereur)",
+   "Éviter d'empiler Sol, Acier et Roche et ajouter des attaquants spéciaux"
+  ],
+  "fr": "Autour de Tyranocif : un profiteur du sable, un Spectre, une réponse à l'Eau et à la Plante, un punisseur d'Intimidation et une place libre, idéalement spéciale.",
+  "en": "Build around Tyranitar with a sand abuser, a Ghost, a Water/Grass answer, an Intimidate punisher and a flex slot, ideally special.",
+  "tags": [
+   "sable",
+   "Tyranocif",
+   "construction"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "-XGOlWA4IB0",
+  "channel": "Autre",
+  "kind": "tip",
+  "title": "PV en 16n-1 contre la tempête de sable",
+  "context": "Pokémon Champions, doubles (VGC), équipes sable ; régulation non précisée",
+  "steps": [],
+  "fr": "Le sable retire 1/16 des PV max arrondi à l'inférieur : pour un Pokémon qui n'est ni Roche, ni Sol, ni Acier, viser 16n-1 PV (207 au lieu de 208).",
+  "en": "Sand chips 1/16 max HP rounded down, so non-Rock/Ground/Steel Pokémon want HP equal to 16n-1 (207 rather than 208).",
+  "tags": [
+   "sable",
+   "points",
+   "PV"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "-XGOlWA4IB0",
+  "channel": "Autre",
+  "kind": "counter",
+  "title": "Battre une équipe sable",
+  "context": "Pokémon Champions, doubles (VGC), équipes sable ; régulation non précisée",
+  "steps": [
+   "Utiliser la pluie, l'Eau étant une faiblesse de Tyranocif",
+   "Poser Vent Arrière pour rattraper les utilisateurs de Baigne Sable",
+   "Amener des Eau robustes qui encaissent et ripostent en super efficace",
+   "Amener des Plante qui résistent au Sol et menacent Sol et Roche"
+  ],
+  "fr": "La pluie est le pire matchup du sable ; Vent Arrière et les Eau ou Plante robustes le gênent aussi.",
+  "en": "Rain is sand's worst matchup; Tailwind and bulky Water or Grass types also trouble it.",
+  "tags": [
+   "sable",
+   "contre",
+   "pluie",
+   "Vent Arrière"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "-XGOlWA4IB0",
+  "channel": "Autre",
+  "kind": "reflex",
+  "title": "Face à Tortank sous sable",
+  "context": "Pokémon Champions, doubles (VGC), équipes sable ; régulation non précisée",
+  "steps": [
+   "Sélectionner Tyranocif et Minotaupe, très menaçants ici",
+   "Prendre Motisma Lavage pour bloquer Tortank",
+   "Si Tortank est le problème, prendre Méga-Florizarre ; si ce sont ses partenaires (dont Félinferno), prendre Étouraptor"
+  ],
+  "fr": "Contre une composition avec Tortank, Motisma Lavage le bloque ; choisir la Méga selon la menace principale.",
+  "en": "Into a Blastoise team, Rotom-Wash walls it; pick your Mega according to the main threat.",
+  "tags": [
+   "sable",
+   "team preview"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "j4VL86uL99U",
+  "channel": "Autre",
+  "kind": "plan",
+  "title": "Préparer son plan à la sélection",
+  "context": "Pokémon Champions, ladder, BO1, doubles ; régulation non précisée",
+  "steps": [
+   "Nommer ce que l'adversaire veut faire (balance, météo, hyper offensive, Vent Arrière, Distorsion, piège Requiem)",
+   "Lister les plus grosses menaces",
+   "Repérer le Pokémon commun à deux modes adverses : il sera presque sûrement amené",
+   "Choisir quatre Pokémon qui répondent à chaque menace"
+  ],
+  "fr": "Identifier l'archétype et les menaces adverses, repérer le Pokémon commun à leurs modes, puis choisir ses quatre.",
+  "en": "Identify the opposing archetype and threats, spot the Pokémon shared by their modes, then pick your four.",
+  "tags": [
+   "team preview",
+   "ladder"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "j4VL86uL99U",
+  "channel": "Autre",
+  "kind": "counter",
+  "title": "Contrer pluie et piège Requiem (Tarpaud, Ectoplasma)",
+  "context": "Pokémon Champions, ladder, BO1, doubles ; régulation non précisée ; équipe sable avec Minotaupe, Florizarre et Étouraptor",
+  "steps": [
+   "Ouvrir très offensif avec Tyranocif et Minotaupe pour menacer Méga-Ectoplasma",
+   "Garder le contrôle météo pour empêcher l'Electro Shot en un tour de Pondralugon",
+   "Utiliser Méga-Étouraptor : attaque Combat sur Pondralugon, Intimidation sur Méga-Laggron, immunité au Sol",
+   "Utiliser Florizarre contre Tarpaud et Laggron"
+  ],
+  "fr": "Le sable coupe la pluie, et Minotaupe avec Tyranocif menacent Méga-Ectoplasma avant la fin du Requiem.",
+  "en": "Sand removes rain, and Excadrill plus Tyranitar threaten Mega Gengar before Perish Song can finish.",
+  "tags": [
+   "contre",
+   "pluie",
+   "Requiem",
+   "Ectoplasma",
+   "sable"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "j4VL86uL99U",
+  "channel": "Autre",
+  "kind": "reflex",
+  "title": "Reprendre la météo quand Electro Shot arrive",
+  "context": "Pokémon Champions, ladder, BO1, doubles ; régulation non précisée",
+  "steps": [
+   "Retirer le Pokémon visé et faire entrer le poseur de météo",
+   "La pluie disparaît, l'adversaire doit charger",
+   "Doubler Pondralugon au tour suivant"
+  ],
+  "fr": "Quand Pondralugon menace Electro Shot sous pluie, faire entrer son poseur de météo : il doit charger un tour, bloqué, et se fait doubler.",
+  "en": "When Archaludon threatens Electro Shot in rain, switch in your weather setter: it must charge a turn, locked, and can be double targeted.",
+  "tags": [
+   "météo",
+   "Pondralugon",
+   "positionnement"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "j4VL86uL99U",
+  "channel": "Autre",
+  "kind": "tip",
+  "title": "Analyser chaque partie et couper quand on tilte",
+  "context": "Pokémon Champions, ladder, BO1, doubles ; régulation non précisée",
+  "steps": [],
+  "fr": "Après chaque partie, chercher la raison du résultat (lead, quatre choisis, positionnement) même en cas de victoire, et faire une pause quand les défaites s'enchaînent.",
+  "en": "After each game, find why you won or lost (lead, four picked, positioning) and take a break when losses pile up.",
+  "tags": [
+   "mental",
+   "progression"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "kTUpw5UqxUE",
+  "channel": "Autre",
+  "kind": "build",
+  "title": "Méga-Tyranocif rapide",
+  "context": "Pokémon Champions, doubles ; équipe sable Tyranocif et Minotaupe (version d'un ancien champion du monde) ; régulation non précisée ; répartition partielle",
+  "steps": [
+   "Objet : Tyranocivite",
+   "Talent : Sable Volant",
+   "Points : Vitesse au maximum, gros investissement en Attaque, un peu de PV",
+   "Attaques : Éboulement, Sabotage, Balayage, Abri"
+  ],
+  "fr": "Vitesse au maximum, beaucoup d'Attaque, un peu de PV.",
+  "en": "Max speed, high Attack, some HP.",
+  "tags": [
+   "Tyranocif",
+   "set",
+   "sable"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "kTUpw5UqxUE",
+  "channel": "Autre",
+  "kind": "build",
+  "title": "Minotaupe Ceinture Force",
+  "context": "Pokémon Champions, doubles ; équipe sable Tyranocif et Minotaupe (version d'un ancien champion du monde) ; régulation non précisée",
+  "steps": [
+   "Objet : Ceinture Force",
+   "Talent : Baigne Sable",
+   "Nature : Rigide",
+   "Points : Vitesse et Attaque au maximum",
+   "Attaques : Cavalerie Lourde, Tête de Fer, Éboulement, Abri"
+  ],
+  "fr": "Attaquant rapide sous sable, avec Cavalerie Lourde à la place de Séisme pour ne pas toucher les alliés.",
+  "en": "Fast sand sweeper using High Horsepower instead of Earthquake to spare allies.",
+  "tags": [
+   "Minotaupe",
+   "set",
+   "sable"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "kTUpw5UqxUE",
+  "channel": "Autre",
+  "kind": "build",
+  "title": "Gromago Orbe Vie",
+  "context": "Pokémon Champions, doubles ; équipe sable Tyranocif et Minotaupe (version d'un ancien champion du monde) ; régulation non précisée ; répartition partielle",
+  "steps": [
+   "Objet : Orbe Vie",
+   "Talent : Corps en Or",
+   "Points : Attaque Spéciale et Vitesse presque au maximum, un peu de PV",
+   "Attaques : Ball'Ombre, Ruée d'Or, Machination, Abri",
+   "Après Machination, préférer souvent Ball'Ombre car Ruée d'Or retire 2 crans d'Attaque Spéciale"
+  ],
+  "fr": "Attaquant spécial principal avec Machination.",
+  "en": "Main special attacker with Nasty Plot.",
+  "tags": [
+   "Gromago",
+   "set"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "kTUpw5UqxUE",
+  "channel": "Autre",
+  "kind": "build",
+  "title": "Milobellus Battant de contrôle",
+  "context": "Pokémon Champions, doubles ; équipe sable Tyranocif et Minotaupe (version d'un ancien champion du monde) ; régulation non précisée ; répartition partielle",
+  "steps": [
+   "Objet : Baie Sitrus",
+   "Talent : Battant",
+   "Nature : Calme",
+   "Points : un peu d'Attaque Spéciale, le reste en Défense",
+   "Attaques : Ébullition, Laser Glace, Vent Glace, Abri (certaines versions jouent Buée Noire au lieu de Laser Glace)"
+  ],
+  "fr": "Eau robuste qui punit Intimidation et répond à Carchacrok.",
+  "en": "Bulky Water that punishes Intimidate and answers Garchomp.",
+  "tags": [
+   "Milobellus",
+   "set"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "kTUpw5UqxUE",
+  "channel": "Autre",
+  "kind": "build",
+  "title": "Théffroyable de soutien",
+  "context": "Pokémon Champions, doubles ; équipe sable Tyranocif et Minotaupe (version d'un ancien champion du monde) ; régulation non précisée ; répartition partielle",
+  "steps": [
+   "Objet : Baie Lampou (Colbur Berry)",
+   "Talent : Hospitalité",
+   "Points : PV presque au maximum, le reste en Défense Spéciale",
+   "Attaques : Matcha Gotcha, Ball'Ombre, Poudre Fureur, Abri"
+  ],
+  "fr": "Soigne et redirige ; la Baie Lampou l'aide contre Scalpereur.",
+  "en": "Heals and redirects; Colbur Berry helps against Kingambit.",
+  "tags": [
+   "Théffroyable",
+   "set",
+   "soutien"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "kTUpw5UqxUE",
+  "channel": "Autre",
+  "kind": "build",
+  "title": "Méga-Étouraptor avec Vent Arrière",
+  "context": "Pokémon Champions, doubles ; équipe sable Tyranocif et Minotaupe (version d'un ancien champion du monde) ; régulation non précisée ; répartition partielle",
+  "steps": [
+   "Objet : Méga-gemme d'Étouraptor",
+   "Talent : Intimidation, puis Contestation après méga-évolution",
+   "Points : Vitesse et PV presque au maximum, un peu d'Attaque",
+   "Attaques : Rapace, Close Combat, Vent Arrière, Abri"
+  ],
+  "fr": "Intimidation avant la Méga, puis Contestation fait monter ses défenses avec Close Combat.",
+  "en": "Intimidate before Mega, then Contrary boosts defenses through Close Combat.",
+  "tags": [
+   "Étouraptor",
+   "set",
+   "Vent Arrière"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "kTUpw5UqxUE",
+  "channel": "Autre",
+  "kind": "plan",
+  "title": "Leads et matchups de l'équipe sable",
+  "context": "Pokémon Champions, doubles ; équipe sable Tyranocif et Minotaupe (version d'un ancien champion du monde) ; régulation non précisée",
+  "steps": [
+   "Contre le big six : Étouraptor + Gromago, Tyranocif et Milobellus derrière",
+   "Contre une équipe soleil : Tyranocif + Minotaupe, Milobellus et Gromago ou Étouraptor derrière",
+   "Contre Distorsion complète : Milobellus + Tyranocif, Gromago et Théffroyable derrière, encaisser les tours",
+   "Contre Goupelin et Tortank : Théffroyable + Étouraptor, Minotaupe et Tyranocif derrière",
+   "Contre soleil et pluie mêlés : Étouraptor et Gromago sont les pièces clés, garder Tyranocif"
+  ],
+  "fr": "Étouraptor avec Gromago est le lead le plus souple, Tyranocif avec Minotaupe l'alternative agressive.",
+  "en": "Staraptor plus Gholdengo is the flexible lead; Tyranitar plus Excadrill the aggressive one.",
+  "tags": [
+   "sable",
+   "lead",
+   "matchup"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "Un2RgOSuvyg",
+  "channel": "Autre",
+  "kind": "build",
+  "title": "Équipe double météo Méga-Dracaufeu Y et Pondralugon",
+  "context": "Pokémon Champions, doubles ; équipe double météo soleil et pluie ; régulation non précisée ; partiel (objets, natures et points non dits)",
+  "steps": [
+   "Méga-Dracaufeu Y : Abri, Canicule, Lance-Soleil, Ball'Météo",
+   "Angoliath (Farceur) : Spirit Break, Mur Lumière, Protection, Dernier Mot",
+   "Pondralugon (Endurance) : Electro Shot, Dracochoc, Luminocanon, Abri",
+   "Paragruel (Adaptabilité) : Wave Crash, Last Respects, Aqua-Jet, Flip Turn",
+   "Bekipan (Crachin) : Vent Violent, Ball'Météo, Vent Arrière, Garde Large",
+   "Florizarre (Chlorophylle) : Bomb-Beurk, Telluriforce, Poudre Dodo, Abri"
+  ],
+  "fr": "Six Pokémon qui alternent soleil et pluie.",
+  "en": "Six Pokémon switching between sun and rain.",
+  "tags": [
+   "météo",
+   "équipe",
+   "Dracaufeu",
+   "Pondralugon"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "Un2RgOSuvyg",
+  "channel": "Autre",
+  "kind": "plan",
+  "title": "Choisir le lead selon la météo voulue",
+  "context": "Pokémon Champions, doubles ; équipe double météo soleil et pluie ; régulation non précisée",
+  "steps": [
+   "Soleil : Dracaufeu + Florizarre",
+   "Pluie : Bekipan + Pondralugon si l'adversaire frappe peu fort d'entrée",
+   "Prudent : Angoliath + Pondralugon, écran, Dernier Mot vers Bekipan, puis Electro Shot",
+   "Pour un KO précoce : Paragruel avec Bekipan ou Angoliath"
+  ],
+  "fr": "Dracaufeu avec Florizarre pour le soleil, Bekipan avec Pondralugon pour la pluie, ou Angoliath avec Pondralugon pour poser un écran puis faire entrer Bekipan.",
+  "en": "Charizard plus Venusaur for sun, Pelipper plus Archaludon for rain, or Grimmsnarl plus Archaludon to set screens then bring Pelipper.",
+  "tags": [
+   "lead",
+   "météo"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "ZNzwaN_gJpk",
+  "channel": "Caprisean",
+  "kind": "counter",
+  "title": "Groret anti-méta",
+  "context": "Pokémon Champions, Régulation M-D (telle qu'entendue) ; proposition anti-méta d'un créateur, au ton exagéré ; partiel",
+  "steps": [
+   "Talent Isograisse et Veste de Combat",
+   "Telluriforce sur Méga-Heatran",
+   "Rayon Gemme sur Méga-Dracaufeu",
+   "Vent Glace sur Carchacrok",
+   "Psyko sur Farfurex ; ajouter un partenaire avec Intimidation"
+  ],
+  "fr": "Groret Isograisse avec Veste de Combat encaisse le Feu et la Glace et dispose d'attaques contre Heatran, Dracaufeu, Carchacrok et Farfurex.",
+  "en": "Thick Fat Grumpig with Assault Vest takes Fire and Ice hits and carries answers to Heatran, Charizard, Garchomp and Sneasler.",
+  "tags": [
+   "Groret",
+   "anti-méta",
+   "contre"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "ZNzwaN_gJpk",
+  "channel": "Caprisean",
+  "kind": "tip",
+  "title": "Groret en variante soutien",
+  "context": "Pokémon Champions, Régulation M-D (telle qu'entendue) ; proposition anti-méta d'un créateur, au ton exagéré ; partiel",
+  "steps": [],
+  "fr": "Sans Veste de Combat : Tempo Perso avec Adrenaline Orb pour gagner de la vitesse face à Intimidation, et un large soutien (Rayon Simple, Interversion, Distorsion, Aboiement, Douche Froide).",
+  "en": "Without Assault Vest: Own Tempo with Adrenaline Orb to gain speed off Intimidate, plus wide support (Simple Beam, Ally Switch, Trick Room, Snarl, Chilling Water).",
+  "tags": [
+   "Groret",
+   "soutien"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "hKW7vM3ZJ54",
+  "channel": "DriftingTheTrainer",
+  "kind": "build",
+  "title": "Méga-Heatran spécial Modeste",
+  "context": "Pokémon Champions, Régulation M-D (telle qu'entendue), doubles",
+  "steps": [
+   "Objet : Méga-gemme de Heatran",
+   "Nature : Modeste",
+   "Points : Attaque Spéciale au maximum, 27 en Vitesse (28 pour passer aussi un Tyranocif Jovial non méga-évolué), le reste en PV",
+   "Attaques : Canicule, Abri, Telluriforce, Rayon Gemme",
+   "Options : Vortex Magma, Luminocanon, Tacle Lourd, Big Splash, Provoc"
+  ],
+  "fr": "Puissance spéciale maximale et juste assez de vitesse pour passer Gorythmic.",
+  "en": "Max special power and just enough speed to creep Rillaboom.",
+  "tags": [
+   "Heatran",
+   "set",
+   "points"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "hKW7vM3ZJ54",
+  "channel": "DriftingTheTrainer",
+  "kind": "tip",
+  "title": "Heatran sans méga-évoluer",
+  "context": "Pokémon Champions, Régulation M-D (telle qu'entendue), doubles",
+  "steps": [],
+  "fr": "Heatran reste bon sans Méga : il garde Torche contre le Feu et plus de vitesse, puis méga-évolue au besoin, utile dans les équipes à plusieurs Méga.",
+  "en": "Heatran is good unevolved: it keeps Flash Fire and more speed and Megas only when needed, great in multi-Mega teams.",
+  "tags": [
+   "Heatran",
+   "Méga",
+   "Torche"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "hKW7vM3ZJ54",
+  "channel": "DriftingTheTrainer",
+  "kind": "plan",
+  "title": "Partenaires de Heatran",
+  "context": "Pokémon Champions, Régulation M-D (telle qu'entendue), doubles",
+  "steps": [
+   "Gorythmic : champ herbu (soin, Séisme affaibli) et Bluff",
+   "Théffroyable : Hospitalité et Poudre Fureur pour détourner Close Combat",
+   "Drattak ou Dracolosse : Vent Arrière pour compenser la vitesse",
+   "Méga-Raichu contre la pluie, Méga-Floette contre le Combat"
+  ],
+  "fr": "Gorythmic et Théffroyable soignent et couvrent Eau et Sol, Drattak ou Dracolosse apportent Vent Arrière.",
+  "en": "Rillaboom and Sinistcha heal and cover Water and Ground, Salamence or Dragonite bring Tailwind.",
+  "tags": [
+   "Heatran",
+   "synergie"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "qllfCEBI0uQ",
+  "channel": "DriftingTheTrainer",
+  "kind": "build",
+  "title": "Méga-Drattak mixte Vent Arrière",
+  "context": "Pokémon Champions, doubles et simple ; Méga-Drattak ; régulation non précisée ; partiel",
+  "steps": [
+   "Objet : Drattakite",
+   "Talent : Intimidation (pas Impudence)",
+   "Nature : Pressé ou Naïf",
+   "Points : 29 Vitesse, 21 Attaque, 1 PV, le reste en Attaque Spéciale",
+   "Attaques : Mégaphone, Damoclès, Abri, Vent Arrière (ou Draco-Météore contre les autres Drattak)"
+  ],
+  "fr": "Set mixte populaire : assez de vitesse pour passer Farfaduvet et de l'Attaque pour Damoclès.",
+  "en": "Popular mixed set: enough speed to outrun Whimsicott and Attack investment for Double-Edge.",
+  "tags": [
+   "Drattak",
+   "set",
+   "points"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "qllfCEBI0uQ",
+  "channel": "DriftingTheTrainer",
+  "kind": "build",
+  "title": "Variantes de Méga-Drattak",
+  "context": "Pokémon Champions, doubles et simple ; Méga-Drattak ; régulation non précisée ; partiel",
+  "steps": [
+   "Spécial : Mégaphone et Draco-Météore, Vitesse élevée",
+   "Défensif : Vitesse et PV au maximum, reste en Défense, nature Naïf, Atterrissage possible",
+   "Danse Draco : Danse Draco, Damoclès, Atterrissage, Abri, avec un redirecteur"
+  ],
+  "fr": "Version spéciale, version défensive ou version Danse Draco.",
+  "en": "Special, bulky or Dragon Dance variants.",
+  "tags": [
+   "Drattak",
+   "set"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "qllfCEBI0uQ",
+  "channel": "DriftingTheTrainer",
+  "kind": "tip",
+  "title": "Associer Farfurex à Drattak",
+  "context": "Pokémon Champions, doubles et simple ; Méga-Drattak ; régulation non précisée",
+  "steps": [],
+  "fr": "Farfurex couvre les problèmes Roche, Acier, Glace et Fée de Drattak ; Gorythmic avec Graine Herbe active son Délestage.",
+  "en": "Sneasler covers Salamence's Rock, Steel, Ice and Fairy problems; Rillaboom plus Grassy Seed triggers its Unburden.",
+  "tags": [
+   "Drattak",
+   "Farfurex",
+   "synergie"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "Ci2XIZZnsXI",
+  "channel": "False_Swipe_Gaming",
+  "kind": "tip",
+  "title": "Double Shock devient une attaque poing",
+  "context": "Pokémon Champions, patch récent de mécaniques et d'attaques",
+  "steps": [],
+  "fr": "Double Shock profite désormais de Poing de Fer, ce qui renforce Pohmarmotte.",
+  "en": "Double Shock now counts as a punching move and gets Iron Fist on Pawmot.",
+  "tags": [
+   "patch",
+   "Pohmarmotte"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "Ci2XIZZnsXI",
+  "channel": "False_Swipe_Gaming",
+  "kind": "tip",
+  "title": "Lait à Boire soigne aussi l'allié",
+  "context": "Pokémon Champions, patch récent de mécaniques et d'attaques",
+  "steps": [],
+  "fr": "Lait à Boire peut soigner 50 % des PV du lanceur ou de l'allié, même à travers l'Abri de l'allié.",
+  "en": "Milk Drink can heal 50% of the user or the ally, even through the ally's Protect.",
+  "tags": [
+   "patch",
+   "soin",
+   "Chevroum"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "Ci2XIZZnsXI",
+  "channel": "False_Swipe_Gaming",
+  "kind": "tip",
+  "title": "Bouton Fuite n'annule plus les pivots",
+  "context": "Pokémon Champions, patch récent de mécaniques et d'attaques",
+  "steps": [],
+  "fr": "Toucher un porteur de Bouton Fuite avec Demi-Tour n'empêche plus l'attaquant de sortir.",
+  "en": "Eject Button no longer cancels the attacker's pivot switch.",
+  "tags": [
+   "patch",
+   "objet"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "Ci2XIZZnsXI",
+  "channel": "False_Swipe_Gaming",
+  "kind": "tip",
+  "title": "Autres changements : Fuite, puissances et PP",
+  "context": "Pokémon Champions, patch récent de mécaniques et d'attaques",
+  "steps": [],
+  "fr": "Fuite empêche désormais d'être piégé ; Meteor Assault passe à 170, Tranche à 80, Snipe Shot à 85 ; Strength Sap et Vœu tombent à 8 PP.",
+  "en": "Run Away now prevents trapping; Meteor Assault 170, Slash 80, Snipe Shot 85; Strength Sap and Wish drop to 8 PP.",
+  "tags": [
+   "patch"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "pxEaqI2EEeQ",
+  "channel": "Gaburii_Rui",
+  "kind": "build",
+  "title": "Heatran offensif non méga-évolué",
+  "context": "Pokémon Champions, Heatran et Méga-Heatran, simple et doubles ; régulation d'arrivée de Heatran ; partiel",
+  "steps": [
+   "Objet : Orbe Vie, Baie Jouca (pour survivre à une attaque Sol) ou Sable Doux",
+   "Talent : Torche",
+   "Points : 32 PV et 32 Attaque Spéciale, ou ajuster la Vitesse",
+   "Attaques : Canicule, Luminocanon, Telluriforce, Abri (Rayon Gemme à la place d'Abri avec Sable Doux)"
+  ],
+  "fr": "Heatran offensif avec Orbe Vie, Baie Jouca ou Sable Doux.",
+  "en": "Offensive Heatran with Life Orb, Shuca Berry or Soft Sand.",
+  "tags": [
+   "Heatran",
+   "set"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "pxEaqI2EEeQ",
+  "channel": "Gaburii_Rui",
+  "kind": "tip",
+  "title": "Repères de vitesse de Heatran",
+  "context": "Pokémon Champions, Heatran et Méga-Heatran, simple et doubles ; régulation d'arrivée de Heatran",
+  "steps": [],
+  "fr": "16 points de Vitesse passent un Scalpereur à vitesse max, 17 un Tyranocif à vitesse max ; 6 suffisent sous Vent Arrière pour passer Méga-Lockpin.",
+  "en": "16 speed points beat max-speed Kingambit, 17 max-speed Tyranitar; 6 under Tailwind beat Mega Lopunny.",
+  "tags": [
+   "Heatran",
+   "vitesse",
+   "points"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "pxEaqI2EEeQ",
+  "channel": "Gaburii_Rui",
+  "kind": "build",
+  "title": "Heatran Clonage et Restes",
+  "context": "Pokémon Champions, Heatran et Méga-Heatran, simple et doubles ; régulation d'arrivée de Heatran ; partiel",
+  "steps": [
+   "Objet : Restes",
+   "Jouer Clonage et Vortex Magma",
+   "Ne lancer Clonage que face à un adversaire qui menace peu",
+   "Soutenir avec Gorythmic, Vent Arrière ou Voile Aurore"
+  ],
+  "fr": "Clonage protège des attaques Sol et sécurise Vortex Magma.",
+  "en": "Substitute blocks Ground hits and makes Magma Storm safer.",
+  "tags": [
+   "Heatran",
+   "set",
+   "Clonage"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "pxEaqI2EEeQ",
+  "channel": "Gaburii_Rui",
+  "kind": "counter",
+  "title": "Battre Heatran",
+  "context": "Pokémon Champions, Heatran et Méga-Heatran, simple et doubles ; régulation d'arrivée de Heatran",
+  "steps": [
+   "Attaquer avec du Sol, y compris en couverture",
+   "Presser avec Farfurex ou Flamenroule",
+   "Bloquer avec Oratoria, Milobellus ou Paragruel"
+  ],
+  "fr": "Heatran craint beaucoup le Sol, les Combat rapides comme Farfurex et les Eau robustes.",
+  "en": "Heatran fears Ground, fast Fighting types like Sneasler and bulky Waters.",
+  "tags": [
+   "Heatran",
+   "contre"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "b1bATEq0djg",
+  "channel": "Hmaz",
+  "kind": "counter",
+  "title": "Contrer Éboulement avec Garde Large",
+  "context": "Pokémon Champions, rétrospective de la Régulation M-A ; contre Ptéra et Vent Arrière",
+  "steps": [
+   "Repérer Ptéra et ses attaques de zone",
+   "Lancer Garde Large le tour où Éboulement est probable"
+  ],
+  "fr": "Garde Large bloque Éboulement et ses 30 % d'apeurement.",
+  "en": "Wide Guard blocks Rock Slide and its 30% flinch.",
+  "tags": [
+   "Ptéra",
+   "Éboulement",
+   "Garde Large"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "b1bATEq0djg",
+  "channel": "Hmaz",
+  "kind": "counter",
+  "title": "Casser la Distorsion en visant le poseur",
+  "context": "Pokémon Champions, rétrospective de la Régulation M-A ; Distorsion complète avec Farigiraf",
+  "steps": [
+   "Doubler le poseur de Distorsion",
+   "S'il va probablement s'abriter, doubler son partenaire",
+   "Option : Possessif avec Distorsion pour bloquer la leur"
+  ],
+  "fr": "Les premiers tours décident : viser deux fois le poseur, ou prédire son Abri et doubler l'autre case.",
+  "en": "The first turns decide: double target the setter, or read its Protect and double the partner.",
+  "tags": [
+   "Distorsion",
+   "contre"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "b1bATEq0djg",
+  "channel": "Hmaz",
+  "kind": "plan",
+  "title": "Piège Requiem avec Ectoplasma",
+  "context": "Pokémon Champions, rétrospective de la Régulation M-A",
+  "steps": [
+   "Bluff avec Félinferno et Requiem avec Méga-Ectoplasma",
+   "Double Abri",
+   "Retirer Ectoplasma",
+   "Dernier Mot pour le faire revenir",
+   "Double Abri jusqu'au KO"
+  ],
+  "fr": "Bluff, Requiem, double Abri, puis Dernier Mot pour faire revenir Méga-Ectoplasma, qui doit être sur le terrain pour piéger.",
+  "en": "Fake Out, Perish Song, double Protect, then Parting Shot to bring Mega Gengar back; it must be on the field to trap.",
+  "tags": [
+   "Requiem",
+   "Ectoplasma",
+   "Félinferno"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "bKZWeg-BMnY",
+  "channel": "IanVGC_Live",
+  "kind": "tip",
+  "title": "Seuil de vitesse 112 quand la vitesse est doublée",
+  "context": "Pokémon Champions, doubles ; seuils de points ; régulation non précisée",
+  "steps": [],
+  "fr": "Une stat de Vitesse de 112 suffit à tout dépasser quand la vitesse est doublée ; Méga-Laggron y arrive avec 22 points.",
+  "en": "A 112 speed stat outruns everything when doubled; Mega Swampert needs 22 points.",
+  "tags": [
+   "vitesse",
+   "Laggron",
+   "points"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "bKZWeg-BMnY",
+  "channel": "IanVGC_Live",
+  "kind": "build",
+  "title": "Seuils de survie utiles",
+  "context": "Pokémon Champions, doubles ; seuils de points ; régulation non précisée ; partiel",
+  "steps": [
+   "Dracaufeu : PV max, 22 Défense, nature Assuré pour survivre à Éboulement de Carchacrok Jovial Orbe Vie",
+   "Félinferno : 32 PV et 21 Défense contre Wave Crash de Paragruel Rigide Mouchoir Choix",
+   "Félinferno : Défense Spéciale max, nature Prudent et 12 PV contre Light of Ruin de Méga-Floette",
+   "Carchacrok : 25 Défense contre Dracogriffe de Carchacrok Jovial Orbe Vie, 3 suffisent contre un Rigide sans Orbe Vie",
+   "Paragruel : au moins 14 Défense contre Coup Bas de Scalpereur Rigide à Attaque max"
+  ],
+  "fr": "Répartitions pour survivre aux menaces courantes.",
+  "en": "Spreads to survive common threats.",
+  "tags": [
+   "points",
+   "calc",
+   "défense"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "bKZWeg-BMnY",
+  "channel": "IanVGC_Live",
+  "kind": "tip",
+  "title": "PV optimaux : Orbe Vie, sable, champ herbu",
+  "context": "Pokémon Champions, doubles ; seuils de points ; régulation non précisée",
+  "steps": [],
+  "fr": "Avec Orbe Vie viser des PV finissant par 9 ; contre le sable 16n-1 ; avec le champ herbu un multiple de 16.",
+  "en": "With Life Orb aim for HP ending in 9; against sand 16n-1; with Grassy Terrain a multiple of 16.",
+  "tags": [
+   "PV",
+   "points",
+   "Orbe Vie"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "Z9X76nbnd50",
+  "channel": "IanVGC_Live",
+  "kind": "build",
+  "title": "Pyrax : vitesse et Casque Brut",
+  "context": "Pokémon Champions, doubles ; répartitions de joueurs pro ; Régulation M-C (telle qu'entendue) ; partiel",
+  "steps": [
+   "Objet : Casque Brut",
+   "Nature Timide et 17 points de Vitesse pour passer un Gromago à vitesse max (23 pour viser 156)",
+   "Attaques citées : Surchauffe, Vent Arrière"
+  ],
+  "fr": "Vitesse calibrée pour passer Gromago, et Casque Brut pour casser une Ceinture Force.",
+  "en": "Speed tuned to outrun Gholdengo, Rocky Helmet to break a Focus Sash.",
+  "tags": [
+   "Pyrax",
+   "set",
+   "vitesse"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "Z9X76nbnd50",
+  "channel": "IanVGC_Live",
+  "kind": "build",
+  "title": "Méga-Raichu Y rapide",
+  "context": "Pokémon Champions, doubles ; répartitions de joueurs pro ; Régulation M-C (telle qu'entendue) ; partiel",
+  "steps": [
+   "Nature augmentant la Vitesse",
+   "23 points de Vitesse",
+   "Assez de PV et de Défense pour encaisser le Coup Bas d'un Scalpereur à +1"
+  ],
+  "fr": "Nature de vitesse et 23 points pour passer les base 120 (Farfurex, Drattak, Momartik).",
+  "en": "Speed nature and 23 points outrun base 120s.",
+  "tags": [
+   "Raichu",
+   "points",
+   "vitesse"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "Z9X76nbnd50",
+  "channel": "IanVGC_Live",
+  "kind": "tip",
+  "title": "Passer Carchacrok avec un base 120",
+  "context": "Pokémon Champions, doubles ; répartitions de joueurs pro ; Régulation M-C (telle qu'entendue) ; partiel",
+  "steps": [],
+  "fr": "Pour passer un Carchacrok à vitesse max (169), un base 120 comme Drattak ou Farfurex met 30 points de Vitesse, ou environ la moitié avec la nature de vitesse.",
+  "en": "To beat max-speed Garchomp (169), a base 120 Pokémon uses 30 speed points, or about half plus a speed nature.",
+  "tags": [
+   "vitesse",
+   "Carchacrok",
+   "points"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "Z9X76nbnd50",
+  "channel": "IanVGC_Live",
+  "kind": "counter",
+  "title": "Lanssorien contre Méga-Carchacrok Z",
+  "context": "Pokémon Champions, doubles ; répartitions de joueurs pro ; Régulation M-C (telle qu'entendue) ; partiel",
+  "steps": [
+   "Nature Naïf et 24 points de Vitesse",
+   "11 points d'Attaque Spéciale pour garantir le KO avec Draco-Météore",
+   "23 points de Défense pour survivre le plus souvent au Coup Bas d'un Scalpereur sans objet offensif"
+  ],
+  "fr": "Un Lanssorien Naïf avec 24 points de Vitesse dépasse Carchacrok Z et le met KO avec Draco-Météore.",
+  "en": "A Naive Dragapult with 24 speed outruns Mega Garchomp Z and KOs it with Draco Meteor.",
+  "tags": [
+   "Lanssorien",
+   "Carchacrok",
+   "contre"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "WeiS3BOuH4A",
+  "channel": "IanVGC_Live",
+  "kind": "plan",
+  "title": "Monter une équipe Distorsion",
+  "context": "Pokémon Champions, doubles, Distorsion ; Régulation M-B",
+  "steps": [
+   "Choisir le poseur : Farigiraf (Armor Tail bloque les priorités), Théffroyable ou Sorcilence",
+   "Lead : poseur et gêneur (Bluff, Poudre Fureur, Par Ici, Tout ou Rien)",
+   "Attaquants : Méga-Mysdibule, Chartor, Nymphali, Scalpereur",
+   "Garder un rapide (Paragruel, Farfurex, Kangourex)",
+   "Sous Distorsion, attaquer agressivement au lieu de temporiser"
+  ],
+  "fr": "Un poseur fiable avec un gêneur, des Pokémon lents et au moins un attaquant rapide pour jouer sans Distorsion.",
+  "en": "A reliable setter with a disruptor, slow attackers and at least one fast attacker.",
+  "tags": [
+   "Distorsion",
+   "construction"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "WeiS3BOuH4A",
+  "channel": "IanVGC_Live",
+  "kind": "counter",
+  "title": "Contrer la Distorsion",
+  "context": "Pokémon Champions, doubles, Distorsion ; Régulation M-B",
+  "steps": [
+   "Possessif avec Distorsion pour interdire la leur",
+   "Provoc sur le poseur",
+   "Hurlement ou Cyclone pour le sortir",
+   "Utiliser des immunités pour gaspiller des tours de Distorsion"
+  ],
+  "fr": "Possessif, Provoc, Hurlement ou Cyclone et les immunités cassent le plan.",
+  "en": "Imprison, Taunt, Roar or Whirlwind and immunities break the plan.",
+  "tags": [
+   "Distorsion",
+   "contre"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "WeiS3BOuH4A",
+  "channel": "IanVGC_Live",
+  "kind": "reflex",
+  "title": "Sorcilence face à Dernier Mot",
+  "context": "Pokémon Champions, doubles, Distorsion ; Régulation M-B",
+  "steps": [],
+  "fr": "Miroir Magik renvoie Dernier Mot, et c'est alors Sorcilence qui est forcée de sortir : en tenir compte.",
+  "en": "Magic Bounce reflects Parting Shot and Hatterene ends up switching out herself; plan for it.",
+  "tags": [
+   "Sorcilence",
+   "Dernier Mot"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "_f58ly45D5E",
+  "channel": "IanVGC_Live",
+  "kind": "plan",
+  "title": "Construire une équipe pluie",
+  "context": "Pokémon Champions, doubles, équipes pluie ; Régulation M-A ou M-B (sous-titre ambigu)",
+  "steps": [
+   "Poseur : Bekipan (Vent Arrière, Garde Large), Ténéfix avec Danse Pluie, ou Tarpaud (Requiem)",
+   "Ajouter Pondralugon (Electro Shot en un tour) et Paragruel Adaptabilité",
+   "Soutenir avec Théffroyable",
+   "Couvrir Plante et Électrik (Méga-Florizarre, Scalpereur)",
+   "Casser les Acier avec Close Combat ou Telluriforce"
+  ],
+  "fr": "Un poseur, une Méga compatible, Pondralugon et Paragruel, puis des réponses aux Plante, Électrik, Vol et Acier.",
+  "en": "A setter, a fitting Mega, Archaludon and Basculegion, then Grass, Electric, Flying and Steel answers.",
+  "tags": [
+   "pluie",
+   "construction"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "_f58ly45D5E",
+  "channel": "IanVGC_Live",
+  "kind": "reflex",
+  "title": "Pluie manuelle après la météo adverse",
+  "context": "Pokémon Champions, doubles, équipes pluie ; Régulation M-A ou M-B (sous-titre ambigu)",
+  "steps": [
+   "Attendre l'entrée ou la méga-évolution du poseur adverse",
+   "Lancer Danse Pluie avec Ténéfix"
+  ],
+  "fr": "L'ordre est changements, méga-évolutions puis attaques : Ténéfix Farceur remet la pluie après l'entrée de Tyranocif ou la Méga de Dracaufeu.",
+  "en": "Order is switches, Megas, then moves: Prankster Sableye resets rain after an opposing weather setter.",
+  "tags": [
+   "pluie",
+   "météo",
+   "Ténéfix"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "_f58ly45D5E",
+  "channel": "IanVGC_Live",
+  "kind": "tip",
+  "title": "Ne pas lancer Vent Arrière par réflexe",
+  "context": "Pokémon Champions, doubles, équipes pluie ; Régulation M-A ou M-B (sous-titre ambigu)",
+  "steps": [],
+  "fr": "Vérifier que Vent Arrière est utile avant de le lancer, et se méfier des attaques mono-cible face à Par Ici ou Poudre Fureur.",
+  "en": "Check you need Tailwind before clicking it, and beware single-target attacks into redirection.",
+  "tags": [
+   "Vent Arrière",
+   "redirection"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "_f58ly45D5E",
+  "channel": "IanVGC_Live",
+  "kind": "counter",
+  "title": "Battre la pluie",
+  "context": "Pokémon Champions, doubles, équipes pluie ; Régulation M-A ou M-B (sous-titre ambigu)",
+  "steps": [
+   "Attaquer en Électrik, Plante ou Vol",
+   "Amener des Acier pour résister",
+   "Utiliser Par Ici ou Poudre Fureur contre les attaques mono-cible"
+  ],
+  "fr": "La pluie craint l'Électrik, la Plante, le Vol, les Acier et la redirection.",
+  "en": "Rain dislikes Electric, Grass, Flying, Steel types and redirection.",
+  "tags": [
+   "pluie",
+   "contre"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "_f58ly45D5E",
+  "channel": "IanVGC_Live",
+  "kind": "plan",
+  "title": "Leads pluie contre soleil et sable",
+  "context": "Pokémon Champions, doubles, équipes pluie ; Régulation M-A ou M-B (sous-titre ambigu)",
+  "steps": [
+   "Soleil : Ténéfix d'entrée pour gêner Vent Arrière puis Canicule",
+   "Soleil : amener Bekipan pour gagner la guerre météo",
+   "Sable : mener Paragruel et Farfurex, Flip Turn pour se repositionner face à Motisma Lavage"
+  ],
+  "fr": "Contre Farfaduvet et Dracaufeu, mener Ténéfix ; contre le sable, mener Paragruel et Farfurex.",
+  "en": "Into Whimsicott plus Charizard lead Sableye; into sand lead Basculegion and Sneasler.",
+  "tags": [
+   "pluie",
+   "lead",
+   "matchup"
+  ],
+  "level": "mid"
+ }
+]
