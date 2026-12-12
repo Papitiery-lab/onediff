@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Accueil", "Home"),
+        items: [
+          b("Les jeux sont rangés par famille : Age of Empires IV, Dawn of War IV et StarCraft II, puis Pokémon Champions, Heroes of the Storm, League of Legends et TFT, puis World of Warcraft.", "Games are now grouped by family: Age of Empires IV, Dawn of War IV and StarCraft II, then Pokémon Champions, Heroes of the Storm, League of Legends and TFT, then World of Warcraft."),
+        ],
+      },
+      {
         title: b("Retours", "Feedback"),
         items: [
           b("Un souci, une idée ? Écris-nous à feedbacks@onediff.app (lien en bas de chaque page) : tes retours nous aident à chasser les bugs.", "A problem, an idea? Write to feedbacks@onediff.app (link at the bottom of every page): your feedback helps us hunt down bugs."),
