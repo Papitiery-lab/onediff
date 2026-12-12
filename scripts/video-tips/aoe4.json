@@ -1,0 +1,15 @@
+{
+  "context": "Age of Empires IV (ranked 1v1 and team games: build orders, economy, scouting, army control, civilisation matchups, mindset)",
+  "channels": [
+    { "id": "UCyzgM7IMV8AXN8suRSyNhiQ", "name": "Valdy", "lang": "en" },
+    { "id": "UC0IMY7nkVsUimZDMAWWcDsg", "name": "Aussie_Drongo", "lang": "en" },
+    { "id": "UCJYPsyIdAAKSmM0o7B16ZVQ", "name": "Mao Mao", "lang": "en" },
+    { "id": "UCmLhmT4VFtEP9t-BOUNPjOA", "name": "BeastyqtGaming", "lang": "en" },
+    { "id": "UCo4EukJcKyZL6oXoLfsWxfA", "name": "BeastyqtSC2", "lang": "en" },
+    { "id": "UCURqeodRZW_9EwHqRN_Fgkw", "name": "Palissade de Ruon", "lang": "fr" },
+    { "id": "UCedKVOBMLTi7-aKaIUa5Myw", "name": "Cabane de Ruon", "lang": "fr" }
+  ],
+  "include": "(age of empires|aoe ?4|aoe ?iv|\\bAoE\\b).*(guide|build|how|learn|counter|mistake|tips|why|analy|explain|dummies|discover|decouv|astuce|conseil|erreur|pourquoi|comment|strat|macro|econom|vs|matchup)|(guide|build order|how to|counter|mistake|tips|analyse|pour les nuls|dummies)",
+  "exclude": "tier list|patch notes|reaction|reacts|tournament|highlights|shorts|starcraft|sc2|stream vod|devs just|sniped|archive",
+  "tags": ["build-order", "economy", "scouting", "army", "micro", "macro", "matchup", "map", "defense", "timing", "mindset", "civ", "team", "training"]
+}

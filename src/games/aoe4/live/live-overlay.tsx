@@ -15,23 +15,45 @@ import type { LiveTexts } from "./texts";
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
-type BuildChoice = { id: string; title: string; steps: TimerStep[] };
+type BuildChoice = { id: string; title: string; matched: boolean; steps: TimerStep[] };
+
+/** After this game time the build order hands over to the plan: units for the match-up, then the age plan. */
+const BUILD_UNTIL = 12 * 60;
 
 /** The best builds of the viewer's civilization, loaded when the overlay opens. */
-function useBuilds(civ: string | undefined, active: boolean): BuildChoice[] {
+function useBuilds(civ: string | undefined, vs: string | undefined, active: boolean): BuildChoice[] {
+  const key = `${civ}|${vs ?? ""}`;
   const [loaded, setLoaded] = useState<{ civ: string; builds: BuildChoice[] } | null>(null);
   useEffect(() => {
     if (!active || !civ) return;
     let stop = false;
-    fetch(`/api/aoe4/builds?civ=${encodeURIComponent(civ)}`)
+    fetch(`/api/aoe4/builds?civ=${encodeURIComponent(civ)}${vs ? `&vs=${encodeURIComponent(vs)}` : ""}`)
       .then((r) => (r.ok ? r.json() : null))
-      .then((j) => !stop && j && setLoaded({ civ, builds: j.builds ?? [] }))
+      .then((j) => !stop && j && setLoaded({ civ: key, builds: j.builds ?? [] }))
       .catch(() => {});
     return () => {
       stop = true;
     };
-  }, [civ, active]);
-  return loaded && loaded.civ === civ ? loaded.builds : [];
+  }, [civ, vs, key, active]);
+  return loaded && loaded.civ === key ? loaded.builds : [];
+}
+
+const DOTS = { food: "bg-res-food", wood: "bg-res-wood", gold: "bg-res-gold", stone: "bg-res-stone" } as const;
+
+/** Villagers on each resource at this step, when the author gave them. */
+function Split({ step }: { step: TimerStep }) {
+  const items = (Object.keys(DOTS) as (keyof typeof DOTS)[]).filter((k) => step[k]);
+  if (!items.length) return null;
+  return (
+    <p className="flex flex-wrap gap-x-3 text-xs tabular-nums">
+      {items.map((k) => (
+        <span key={k} className="inline-flex items-center gap-1">
+          <i className={cn("size-2 rounded-full", DOTS[k])} />
+          {step[k]}
+        </span>
+      ))}
+    </p>
+  );
 }
 
 const COMPACT = { width: 300, height: 190 };
@@ -39,8 +61,15 @@ const FULL = { width: 360, height: 560 };
 
 function OverlayView({ view, plan, elapsed, t, onClose, onResize, builds }: { view: LiveView | null; plan: PlanView | null; elapsed: number; t: LiveTexts; onClose: () => void; onResize: (full: boolean) => void; builds: BuildChoice[] }) {
   const [buildId, setBuildId] = useState("");
-  const build = builds.find((b) => b.id === buildId);
+  // The recommended build (first of the list) unless the player picked another.
+  const build = builds.find((b) => b.id === buildId) ?? builds[0];
   const bi = build ? stepAt(build.steps, elapsed, 0) : 0;
+  // Build order until 12:00, the plan after. A hand pick holds for the phase it was made in only, so the
+  // switch at 12:00 always happens once, and the player can come back by hand.
+  const phase = elapsed >= BUILD_UNTIL && view?.status === "ongoing" ? "late" : "early";
+  const [pick, setPick] = useState<{ tab: "build" | "plan"; phase: string } | null>(null);
+  const tab = pick && pick.phase === phase ? pick.tab : phase === "late" ? "plan" : "build";
+  const setTab = (k: "build" | "plan") => setPick({ tab: k, phase });
   const [pinned, setPinned] = useState<number | null>(null);
   const [compact, setCompact] = useState(true);
   const game = view?.game;
@@ -52,6 +81,15 @@ function OverlayView({ view, plan, elapsed, t, onClose, onResize, builds }: { vi
   const age = ages[index];
   const cell = age?.cells[me] ?? age?.cells[0];
   const opponents = view?.opponents.flat() ?? [];
+  const tabs = (
+    <div className="flex gap-1" role="group">
+      {(["build", "plan"] as const).map((k) => (
+        <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)} className={cn("flex-1 rounded px-2 py-1 text-xs", tab === k ? "bg-brand text-on-brand" : "border border-border hover:bg-muted")}>
+          {k === "build" ? t.buildTab : t.planTab}
+        </button>
+      ))}
+    </div>
+  );
   const toggle = () => {
     onResize(compact);
     setCompact(!compact);
@@ -69,40 +107,66 @@ function OverlayView({ view, plan, elapsed, t, onClose, onResize, builds }: { vi
             <button type="button" onClick={onClose} className="rounded border border-border px-2 py-1 text-xs hover:bg-muted" aria-label={t.closeOverlay}>✕</button>
           </span>
         </header>
-        {builds.length > 0 && (
-          <select value={buildId} onChange={(e) => setBuildId(e.target.value)} aria-label={t.byAge} className="h-7 w-full rounded border border-border bg-card px-1 text-xs">
-            <option value="">{t.byAge}</option>
-            {builds.map((b) => (
-              <option key={b.id} value={b.id}>{b.title}</option>
-            ))}
-          </select>
-        )}
-        {build ? (
+        {tabs}
+        {tab === "build" ? (
           <>
-            <p className="line-clamp-3 text-sm">
-              <b className="font-pixel text-xs uppercase text-info-text">{t.nowDo} · {t.stepOf} {bi + 1}/{build.steps.length} </b>
-              {build.steps[bi].text}
-            </p>
-            {build.steps[bi + 1] && (
-              <p className="line-clamp-2 border-t border-border pt-1.5 text-xs text-muted-foreground">
-                <b className="font-pixel uppercase">{t.nextUp}{build.steps[bi + 1].at !== null ? ` · ${t.nextIn} ${clock(Math.max(0, build.steps[bi + 1].at! - elapsed))}` : ""} </b>
-                {build.steps[bi + 1].text}
-              </p>
+            {builds.length > 1 && (
+              <select value={build?.id ?? ""} onChange={(e) => setBuildId(e.target.value)} aria-label={t.pickBuild} className="h-7 w-full rounded border border-border bg-card px-1 text-xs">
+                {builds.map((b) => (
+                  <option key={b.id} value={b.id}>{b.matched ? "★ " : ""}{b.title}</option>
+                ))}
+              </select>
+            )}
+            {build ? (
+              <>
+                <p className="line-clamp-3 text-sm">
+                  <b className="font-pixel text-xs uppercase text-info-text">{t.stepOf} {bi + 1}/{build.steps.length} </b>
+                  {build.steps[bi].text}
+                </p>
+                <Split step={build.steps[bi]} />
+                {build.steps[bi + 1] && (
+                  <p className="line-clamp-2 border-t border-border pt-1.5 text-xs text-muted-foreground">
+                    <b className="font-pixel uppercase">{t.nextUp}{build.steps[bi + 1].at !== null ? ` · ${t.nextIn} ${clock(Math.max(0, build.steps[bi + 1].at! - elapsed))}` : ""} </b>
+                    {build.steps[bi + 1].text}
+                  </p>
+                )}
+              </>
+            ) : (
+              <p className="text-xs text-muted-foreground">{t.noBuild}</p>
             )}
           </>
         ) : cell ? (
-          <p className="line-clamp-3 text-sm">
-            <b className="font-pixel text-xs uppercase text-info-text">{age?.label} · {t.nowDo} </b>
-            {cell.text}
-          </p>
+          <>
+            {plan && plan.advice.length > 0 && (
+              <p className="line-clamp-3 rounded border border-info/40 bg-card px-1.5 py-1 text-xs">
+                <b className="font-pixel uppercase text-info-text">{t.advice} · </b>
+                {plan.advice[0]}
+              </p>
+            )}
+            <p className="line-clamp-3 text-sm">
+              <b className="font-pixel text-xs uppercase text-info-text">{age?.label} · {t.nowDo} </b>
+              {cell.text}
+            </p>
+            {cell.units.length > 0 && (
+              <ul className="flex flex-wrap gap-1">
+                {cell.units.slice(0, 4).map((u) => (
+                  <li key={u.key} className="flex items-center gap-1 rounded border border-border bg-background/50 py-0.5 pr-1.5 pl-0.5 text-xs">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {u.icon && <img src={u.icon} alt="" width={22} height={22} className="size-5 rounded" />}
+                    {u.name}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {nextAge && nextCell && (
+              <p className="line-clamp-2 border-t border-border pt-1.5 text-xs text-muted-foreground">
+                <b className="font-pixel uppercase">{nextAge.label} · {t.nextIn} {ongoing ? clock(left) : ""} </b>
+                {nextCell.text}
+              </p>
+            )}
+          </>
         ) : (
           <p className="text-xs text-muted-foreground">{game ? t.noPlan : t.waitingShort}</p>
-        )}
-        {!build && nextAge && nextCell && (
-          <p className="line-clamp-2 border-t border-border pt-1.5 text-xs text-muted-foreground">
-            <b className="font-pixel uppercase">{nextAge.label} · {t.nextIn} {ongoing ? clock(left) : ""} </b>
-            {nextCell.text}
-          </p>
         )}
       </div>
     );
@@ -118,7 +182,37 @@ function OverlayView({ view, plan, elapsed, t, onClose, onResize, builds }: { vi
         </span>
       </header>
 
-      {ages.length > 0 && (
+      {tabs}
+
+      {tab === "build" && (
+        <section className="space-y-2">
+          {builds.length > 1 && (
+            <select value={build?.id ?? ""} onChange={(e) => setBuildId(e.target.value)} aria-label={t.pickBuild} className="h-9 w-full rounded border border-border bg-card px-2 text-sm">
+              {builds.map((b) => (
+                <option key={b.id} value={b.id}>{b.matched ? "★ " : ""}{b.title}</option>
+              ))}
+            </select>
+          )}
+          {build ? (
+            <ol className="space-y-1.5">
+              {build.steps.slice(Math.max(0, bi - 1), bi + 6).map((st, k) => {
+                const n = Math.max(0, bi - 1) + k;
+                return (
+                  <li key={n} className={cn("space-y-0.5 rounded border p-2 text-sm", n === bi ? "border-info/60 bg-card" : "border-border opacity-70")}>
+                    <span className="font-pixel text-xs text-muted-foreground">{st.at !== null ? clock(st.at) : `${t.stepOf} ${n + 1}`}</span>
+                    <p>{st.text}</p>
+                    {n === bi && <Split step={st} />}
+                  </li>
+                );
+              })}
+            </ol>
+          ) : (
+            <p className="text-sm text-muted-foreground">{t.noBuild}</p>
+          )}
+        </section>
+      )}
+
+      {tab === "plan" && ages.length > 0 && (
         <div className="flex gap-1" role="group">
           {ages.map((a, i) => (
             <button key={a.label} type="button" aria-pressed={index === i} onClick={() => setPinned(i)} className={cn("flex-1 rounded px-2 py-1.5 text-sm", index === i ? "bg-brand text-on-brand" : "border border-border hover:bg-muted")}>
@@ -129,7 +223,14 @@ function OverlayView({ view, plan, elapsed, t, onClose, onResize, builds }: { vi
         </div>
       )}
 
-      {cell && (
+      {tab === "plan" && plan && plan.advice.length > 0 && (
+        <section className="space-y-1 rounded-lg border border-info/50 bg-card p-2.5 text-sm">
+          <h3 className="font-pixel text-xs uppercase text-muted-foreground">{t.advice}</h3>
+          <ul className="space-y-1">{plan.advice.map((l) => <li key={l}>{l}</li>)}</ul>
+        </section>
+      )}
+
+      {tab === "plan" && cell && (
         <section className="space-y-1.5 rounded-lg border border-info/50 bg-card p-2.5">
           <h3 className="font-pixel text-xs uppercase text-muted-foreground">{t.youDo}</h3>
           <p className="text-sm">{cell.text}</p>
@@ -146,19 +247,19 @@ function OverlayView({ view, plan, elapsed, t, onClose, onResize, builds }: { vi
           )}
         </section>
       )}
-      {age && age.together.length > 0 && (
+      {tab === "plan" && age && age.together.length > 0 && (
         <section className="space-y-1 text-sm">
           <h3 className="font-pixel text-xs uppercase text-muted-foreground">{t.together}</h3>
           <ul className="space-y-1">{age.together.slice(0, 2).map((l) => <li key={l}>{l}</li>)}</ul>
         </section>
       )}
-      {plan && plan.threats.length > 0 && (
+      {tab === "plan" && plan && plan.threats.length > 0 && (
         <section className="space-y-1 rounded-lg border border-danger/40 bg-danger/5 p-2.5 text-sm">
           <h3 className="font-pixel text-xs uppercase text-muted-foreground">{t.against}</h3>
           <ul className="space-y-1">{plan.threats.slice(0, 3).map((l) => <li key={l}>{l}</li>)}</ul>
         </section>
       )}
-      {view && !plan && ongoing && <p className="text-xs text-muted-foreground">{t.noPlan}</p>}
+      {tab === "plan" && view && !plan && ongoing && <p className="text-xs text-muted-foreground">{t.noPlan}</p>}
 
       {opponents.length > 0 && (
         <section className="space-y-1.5">
@@ -189,7 +290,8 @@ function OverlayView({ view, plan, elapsed, t, onClose, onResize, builds }: { vi
 export function LiveOverlay({ view, plan, elapsed, t }: { view: LiveView | null; plan: PlanView | null; elapsed: number; t: LiveTexts }) {
   const { win, open, close, unsupported } = usePip(COMPACT);
   const mine = view?.allies.find((p) => p.profileId === view.viewer) ?? view?.allies[0];
-  const builds = useBuilds(mine?.civilization, !!win);
+  const vs = view?.opponents.flat()[0]?.civilization;
+  const builds = useBuilds(mine?.civilization, vs, !!win);
   return (
     <div className="space-y-1">
       <button

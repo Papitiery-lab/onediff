@@ -48,6 +48,8 @@ export type GameNav = {
   short: string;
   colorClass: string;
   tabs: GameTab[];
+  /** Labels of AoE IV menu lines this game does not want at all (no "Bientôt" line either): LoL has no match-ups, maps or tech tree. */
+  hide?: string[];
 };
 
 /** Server components cannot hand icons to this client component: they name them. */

@@ -125,3 +125,38 @@ export async function getProTierList(): Promise<ProData | null> {
     return null;
   }
 }
+
+export type ProPlayer = { name: string; team: string; role: Role | null; games: number; wins: number };
+
+/** The most active pros of the last PRO_DAYS days (games, wins, team, role) from Leaguepedia; null when it can't be read. */
+export async function getProPlayers(): Promise<ProPlayer[] | null> {
+  "use cache: remote";
+  cacheLife({ stale: 3600, revalidate: 6 * 3600, expire: 2 * 86400 });
+  const since = `SG.DateTime_UTC > "${new Date(Date.now() - PRO_DAYS * 86400_000).toISOString().slice(0, 10)}" AND ${NOT_FUN}`;
+  try {
+    const games = await cargo({
+      ...SPSG,
+      fields: "SP.Link=Player, SP.Team=Team, SP.Role=Role, COUNT(*)=N",
+      where: since,
+      group_by: "SP.Link, SP.Team, SP.Role",
+      having: "COUNT(*) >= 4",
+    });
+    const wins = await cargo({
+      ...SPSG,
+      fields: "SP.Link=Player, SP.Team=Team, SP.Role=Role, COUNT(*)=N",
+      where: `${since} AND SP.PlayerWin="Yes"`,
+      group_by: "SP.Link, SP.Team, SP.Role",
+    });
+    const won = new Map(wins.map((w) => [`${w.Player}|${w.Team}|${w.Role}`, Number(w.N)]));
+    const list = games
+      .filter((g) => g.Player && PRO_ROLES[g.Role])
+      .map((g) => ({ name: g.Player, team: g.Team, role: PRO_ROLES[g.Role] ?? null, games: Number(g.N), wins: won.get(`${g.Player}|${g.Team}|${g.Role}`) ?? 0 }))
+      .sort((a, b) => b.games - a.games || b.wins - a.wins)
+      .slice(0, 100);
+    return list.length ? list : null;
+  } catch (e) {
+    console.error(e);
+    cacheLife("minutes");
+    return null;
+  }
+}

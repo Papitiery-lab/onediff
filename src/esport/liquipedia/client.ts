@@ -5,6 +5,7 @@ import { parsePlayer, type Player } from "./player";
 import { parseTournamentPage, type TournamentPage } from "./tournament";
 import { parseTournaments, splitTournaments } from "./tournaments";
 import { parseSc2Tournament, type Sc2TournamentPage } from "./sc2-tournament";
+import { parseTftEarners, type TftEarner } from "./tft-players";
 import { parseSidebarTournaments, type SidebarTournaments } from "./sidebar";
 
 // Liquipedia API terms: a User-Agent naming the site, gzip, at most one parse request every 30 s, cached results.
@@ -204,6 +205,24 @@ export async function sc2Tournaments(): Promise<Sc2Tournaments | null> {
 export async function tftTournaments(): Promise<TftTournaments | null> {
   "use cache: remote";
   return sidebarTournaments("tft", "liquipedia:tft-sidebar");
+}
+
+/** Top TFT players by prize money, from the wiki's Statistics portal (a heavy page: read through the site-wide pace, cached a day). Null when it can't be read. */
+export async function tftTopEarners(): Promise<TftEarner[] | null> {
+  "use cache: remote";
+  const db = await getDb().catch(() => null);
+  const snap = "liquipedia:tft-earners";
+  try {
+    const list = parseTftEarners(await parsePage("tft", "Portal:Statistics"));
+    if (!list.length) throw new Error("Liquipedia: no TFT earnings table");
+    cacheLife("days");
+    if (db) await saveSnapshot(db, snap, list).catch(report);
+    return list;
+  } catch (e) {
+    report(e);
+    cacheLife("minutes");
+    return db ? await readSnapshot<TftEarner[]>(db, snap).catch(() => null) : null;
+  }
 }
 
 /** Heroes of the Storm tournaments (HGC is over: community events, Heroes Lounge, Nexus Cup…). Page "Liquipedia:Tournaments" of the "heroes" wiki. Wiki slug from liquipedia.net/heroes; the page itself could not be read from the cloud. */

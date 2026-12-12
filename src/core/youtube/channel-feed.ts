@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
 import { parseFeed, type Video } from "@/games/aoe4/youtube/feed";
+import { parseChannelPage } from "./channel-page";
 import { isAoe4Video } from "@/games/aoe4/youtube/channels";
 import { categoryOf, isNoise, type Category } from "./categories";
 
@@ -27,7 +28,7 @@ export interface CreatorChannel {
 }
 
 const FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=";
-const HEADERS = { "User-Agent": "Mozilla/5.0 (compatible; 1DIFF/1.0; +https://onediff.app)", "Accept-Language": "en" };
+const HEADERS = { "User-Agent": "Mozilla/5.0 (compatible; 1DIFF/1.0; +https://onediff.app)", "Accept-Language": "en", Cookie: "SOCS=CAI; CONSENT=PENDING+987" };
 
 // YouTube answers 429 when a page asks about a hundred channels at once: at most 4 requests in flight,
 // and two retries with a pause when it says "slow down" (429) or fails on its side (5xx).
@@ -95,12 +96,29 @@ async function handleId(handle: string): Promise<string | null> {
   return id;
 }
 
+let feedBlockedUntil = 0;
+
+/** The channel's latest uploads read from its public "videos" page: the way round when the RSS feed is refused (503). */
+async function pageVideos(id: string): Promise<{ channel: string; videos: Video[] }> {
+  "use cache: remote";
+  const res = await politeFetch(`https://www.youtube.com/channel/${id}/videos`);
+  const page = res.ok ? parseChannelPage(await res.text()) : { channel: "", videos: [] };
+  cacheLife(page.videos.length ? FEED_LIFE : DOWN);
+  return page;
+}
+
 type Feed = { xml: string | null } | { down: number };
 
 /** A channel's feed text: shared by the video lists and the "followed channels" page, so each channel is asked once per cache period. xml null = no such channel (404); down = YouTube busy or failing (kept 30 minutes). */
 async function feedXml(id: string): Promise<Feed> {
   "use cache: remote";
+  // YouTube answers 503 to the feeds from a datacenter address: after one such answer, the next channels skip the feed for a while.
+  if (Date.now() < feedBlockedUntil) {
+    cacheLife(DOWN);
+    return { down: 503 };
+  }
   const res = await politeFetch(FEED + id, "application/atom+xml");
+  if (res.status === 503) feedBlockedUntil = Date.now() + 10 * 60_000;
   if (res.status === 404) {
     cacheLife(GONE);
     return { xml: null };
@@ -143,11 +161,18 @@ async function channelVideos(channel: CreatorChannel): Promise<Video[]> {
     return [];
   }
   const feed = await feedXml(id);
-  if (!("xml" in feed) || feed.xml == null) {
-    cacheLife("down" in feed ? DOWN : GONE);
+  let videos: Video[];
+  if ("xml" in feed && feed.xml != null) videos = parseFeed(feed.xml);
+  else if ("down" in feed) {
+    videos = (await pageVideos(id)).videos;
+    if (videos.length === 0) {
+      cacheLife(DOWN);
+      return [];
+    }
+  } else {
+    cacheLife(GONE);
     return [];
   }
-  const videos = parseFeed(feed.xml);
   // An id given by hand is trusted; one found from a handle must carry the expected name.
   if (!channel.id && videos[0] && !sameChannelName(videos[0].channel, channel.expect ?? channel.name)) {
     cacheLife(GONE);

@@ -6,6 +6,12 @@
 //   node scripts/video-tips.mjs --game lol                 # channels of scripts/video-tips/<game>.json, newest videos
 //   node scripts/video-tips.mjs --game lol --ids a,b,c     # chosen video ids (for example the whole back catalog from yt-dlp)
 //   node scripts/video-tips.mjs --game aoe4 --limit 10 --dry   # only list what would be read
+//   node scripts/video-tips.mjs --game lol --subs-only --cookies chrome   # if YouTube refuses: use the Chrome session
+//   node scripts/video-tips.mjs --game lol --subs-only --limit 10   # FREE mode: only saves the cleaned subtitles (no API key)
+//
+// Free mode (--subs-only): no Anthropic key, no summary. The subtitles of each video are saved as text files in
+// transcripts/<game>/ (one file per video, plus "lot-*.txt" files that group about a dozen videos to hand over in one go),
+// and the tips are extracted afterwards in a Claude conversation.
 //
 // Needs on the machine that runs it: yt-dlp (transcripts), ANTHROPIC_API_KEY (the summary). YouTube blocks cloud servers:
 // run it on a normal computer. Cost: one small-model call per video, never repeated (state in scripts/video-tips/state).
@@ -27,6 +33,8 @@ if (!game || game === true) {
 }
 const limit = Number(arg("limit", 20));
 const dry = arg("dry", false) === true;
+const subsOnly = arg("subs-only", false) === true;
+const subsDir = typeof arg("out", false) === "string" ? arg("out") : join(root, "transcripts", game);
 const MODEL = process.env.TIPS_MODEL || "claude-haiku-5-5";
 
 const configPath = join(root, "scripts/video-tips", `${game}.json`);
@@ -39,6 +47,7 @@ const config = JSON.parse(readFileSync(configPath, "utf8"));
 const statePath = join(root, "scripts/video-tips/state", `${game}.json`);
 const outPath = join(root, "src/core/tips", `${game}.json`);
 const state = existsSync(statePath) ? JSON.parse(readFileSync(statePath, "utf8")) : { done: {} };
+state.subs ??= {};
 const tips = existsSync(outPath) ? JSON.parse(readFileSync(outPath, "utf8")) : [];
 const save = () => {
   mkdirSync(dirname(statePath), { recursive: true });
@@ -52,29 +61,47 @@ async function latest(channel) {
   const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${channel.id}`);
   if (!res.ok) throw new Error(`RSS ${channel.name}: ${res.status}`);
   const xml = await res.text();
-  return [...xml.matchAll(/<entry>[\s\S]*?<yt:videoId>([^<]+)<\/yt:videoId>[\s\S]*?<title>([^<]*)<\/title>/g)].map((m) => ({
+  return [...xml.matchAll(/<entry>[\s\S]*?<yt:videoId>([^<]+)<\/yt:videoId>[\s\S]*?<title>([^<]*)<\/title>[\s\S]*?<published>([^<]+)<\/published>/g)].map((m) => ({
     id: m[1],
     title: m[2].replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"'),
     channel: channel.name,
+    lang: channel.lang || "en",
   }));
 }
 
 /** Title triage, before any reading: guides and lessons in, tier lists, patch notes, reactions and esports out. */
 const include = new RegExp(config.include || ".", "i");
 const exclude = new RegExp(config.exclude || "^$", "i");
-const worth = (v) => include.test(v.title) && !exclude.test(v.title);
+const maxMonths = Number(arg("months", 6)); // only recent videos
+const cutoff = Date.now() - maxMonths * 30 * 864e5;
+const worth = (v) => include.test(v.title) && !exclude.test(v.title) && (!v.published || Date.parse(v.published) >= cutoff);
 
-function transcript(id) {
+const cookies = typeof arg("cookies", false) === "string" ? arg("cookies") : null; // --cookies chrome: use the browser's YouTube session
+let lastError = "";
+function transcript(id, lang = "en") {
   const dir = join(tmpdir(), `video-tips-${id}`);
   mkdirSync(dir, { recursive: true });
-  try {
-    execFileSync(
-      "yt-dlp",
-      ["--skip-download", "--write-auto-subs", "--write-subs", "--sub-langs", "en.*,fr.*", "--sub-format", "vtt", "-o", join(dir, "%(id)s"), `https://www.youtube.com/watch?v=${id}`],
-      { stdio: "ignore" },
-    );
-  } catch {
-    return null;
+  lastError = "";
+  // The original auto captions first ("en-orig"): YouTube often answers 429 for the other variants.
+  for (const sub of [`${lang}-orig`, lang]) {
+    lastError = "";
+    try {
+      execFileSync(
+        "yt-dlp",
+        [
+          "--skip-download", "--write-auto-subs", "--write-subs", "--sub-langs", sub, "--sub-format", "vtt",
+          "--sleep-subtitles", "5", "--js-runtimes", "node", ...(cookies ? ["--cookies-from-browser", cookies] : []),
+          "-o", join(dir, "%(id)s"), `https://www.youtube.com/watch?v=${id}`,
+        ],
+        { stdio: ["ignore", "ignore", "pipe"] },
+      );
+    } catch (e) {
+      lastError = String(e.stderr ?? e.message ?? "").trim().split("\n").slice(-2).join(" | ").slice(0, 300);
+    }
+    if (readdirSync(dir).some((f) => f.endsWith(".vtt"))) {
+      lastError = "";
+      break;
+    }
   }
   const file = readdirSync(dir).find((f) => f.endsWith(".vtt"));
   if (!file) return null;
@@ -116,19 +143,62 @@ async function summarize(video, text) {
 
 let videos;
 const ids = arg("ids", null);
-if (typeof ids === "string") videos = ids.split(",").map((id) => ({ id: id.trim(), title: id.trim(), channel: "" }));
+if (typeof ids === "string") videos = ids.split(",").map((x) => {
+  const [id, lang = "en", channel = ""] = x.trim().split(":"); // id[:lang[:channel]]
+  return { id, lang, channel, title: id };
+});
 else videos = (await Promise.all(config.channels.map((c) => latest(c).catch((e) => (console.error(e.message), []))))).flat();
 
-const todo = videos.filter((v) => !state.done[v.id] && (typeof ids === "string" || worth(v))).slice(0, limit);
+const todo = videos.filter((v) => !(subsOnly ? state.subs[v.id] : state.done[v.id]) && (typeof ids === "string" || worth(v))).slice(0, limit);
 console.log(`${videos.length} vidéos, ${todo.length} à lire (déjà lues ou écartées par le titre : ${videos.length - todo.length}).`);
 if (dry) for (const v of todo) console.log(`- ${v.id} ${v.channel} · ${v.title}`);
-else
+else if (subsOnly) {
+  mkdirSync(subsDir, { recursive: true });
+  const safe = (x) => x.replace(/[^a-z0-9]+/gi, "-").slice(0, 40);
+  const fresh = [];
+  let refused = 0;
+  for (const v of todo) {
+    const text = transcript(v.id, v.lang);
+    if (/429|Too Many Requests/i.test(lastError)) {
+      // YouTube asks for a pause: two refusals in a row stop the run cleanly (the videos not read are retried next time).
+      if (++refused >= 2) {
+        console.log("YouTube demande une pause (trop de demandes). Arrêt propre : relance la même commande dans une heure.");
+        break;
+      }
+    } else refused = 0;
+    if (!text || text.length < 2000) {
+      // Only a video that really has no subtitles is marked: a refusal of YouTube (an error) is retried next time.
+      if (!lastError) state.subs[v.id] = "no-transcript";
+      console.log(`× ${v.id} pas de sous-titres${lastError ? ` (${lastError})` : ""}`);
+      continue;
+    }
+    const body = `# ${v.title}\n# ${v.channel}\n# https://www.youtube.com/watch?v=${v.id}\n\n${text}\n`;
+    writeFileSync(join(subsDir, `${safe(v.channel || "video")}__${v.id}.txt`), body);
+    fresh.push(body);
+    state.subs[v.id] = "ok";
+    await new Promise((r) => setTimeout(r, 8000)); // a calm pace: YouTube refuses fast series
+    console.log(`✓ ${v.id} ${Math.round(text.length / 1000)} k caractères · ${v.title}`);
+    mkdirSync(dirname(statePath), { recursive: true });
+    writeFileSync(statePath, JSON.stringify(state, null, 1));
+  }
+  // Groups of about 300 000 characters (~12 videos): one file to hand over at a time.
+  const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
+  let part = 1;
+  let acc = "";
+  const flush = () => acc && (writeFileSync(join(subsDir, `lot-${stamp}-${part++}.txt`), acc), (acc = ""));
+  for (const b of fresh) {
+    if (acc.length + b.length > 300_000) flush();
+    acc += `\n\n=====\n${b}`;
+  }
+  flush();
+  console.log(`${fresh.length} sous-titres enregistrés dans ${subsDir}`);
+} else
   for (const v of todo) {
     const text = transcript(v.id);
     if (!text || text.length < 2000) {
-      state.done[v.id] = "no-transcript";
+      if (!lastError) state.done[v.id] = "no-transcript";
       save();
-      console.log(`× ${v.id} pas de transcription`);
+      console.log(`× ${v.id} pas de transcription${lastError ? ` (${lastError})` : ""}`);
       continue;
     }
     try {

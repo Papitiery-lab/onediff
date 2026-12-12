@@ -26,7 +26,7 @@ export function completeNav(nav: GameNav): GameNav {
     const own = nav.tabs.find((t) => t.label === model.label);
     const ownLinks = own?.links ?? [];
     const used = new Set<GameLink>();
-    const links: GameLink[] = (model.links ?? []).map((m) => {
+    const links: GameLink[] = (model.links ?? []).filter((m) => !nav.hide?.includes(m.label)).map((m) => {
       const hit = ownLinks.find((l) => !used.has(l) && (l.as ?? l.label) === m.label);
       if (hit) {
         used.add(hit);

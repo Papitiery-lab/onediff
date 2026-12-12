@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL } from "@/core/contact";
+import { CONTACT_EMAIL, FEEDBACK_EMAIL } from "@/core/contact";
 import { donateUrl } from "@/core/donate";
 import { siteUrl } from "@/core/site/url";
 import type { Metadata, Viewport } from "next";
@@ -173,6 +173,12 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
                 </a>
               ) : null}
               {donate ? <p className="max-w-xs">{tSupport("donateNote")}</p> : null}
+              <p className="max-w-xs">
+                {tSupport("feedback")}{" "}
+                <a href={`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(tSupport("feedbackSubject"))}`} className="font-medium underline underline-offset-2 hover:text-foreground">
+                  {FEEDBACK_EMAIL}
+                </a>
+              </p>
               <p>
                 {tSupport("contact")}{" "}
                 <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-2 hover:text-foreground">

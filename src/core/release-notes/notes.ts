@@ -19,6 +19,20 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-12",
+    title: b("StarCraft II : des silhouettes plus parlantes", "StarCraft II: more expressive silhouettes"),
+    summary: b(
+      "Dans l'encyclopédie StarCraft II, chaque famille d'unités et de bâtiments a désormais sa propre silhouette (chars, marcheurs, vaisseaux, insectes, tours…).",
+      "In the StarCraft II encyclopedia, each family of units and buildings now has its own silhouette (tanks, walkers, ships, bugs, towers…).",
+    ),
+    groups: [
+      {
+        title: b("StarCraft II", "StarCraft II"),
+        items: [b("Des dessins plus reconnaissables dans l'encyclopédie.", "More recognizable drawings in the encyclopedia.")],
+      },
+    ],
+  },
+  {
     date: "2026-12-11",
     title: b("Dawn of War IV arrive en bêta", "Dawn of War IV arrives in beta"),
     summary: b(
@@ -26,6 +40,34 @@ export const NOTES: ReleaseNote[] = [
       "Pick your faction and improve: the units of the Space Marines, Orks, Necrons and Adeptus Mechanicus, tier lists, builds and creators' videos.",
     ),
     groups: [
+      {
+        title: b("Accueil", "Home"),
+        items: [
+          b("Les jeux sont rangés par famille : Age of Empires IV, Dawn of War IV et StarCraft II, puis Pokémon Champions, Heroes of the Storm, League of Legends et TFT, puis World of Warcraft.", "Games are now grouped by family: Age of Empires IV, Dawn of War IV and StarCraft II, then Pokémon Champions, Heroes of the Storm, League of Legends and TFT, then World of Warcraft."),
+        ],
+      },
+      {
+        title: b("Retours", "Feedback"),
+        items: [
+          b("Un souci, une idée ? Écris-nous à feedbacks@onediff.app (lien en bas de chaque page) : tes retours nous aident à chasser les bugs.", "A problem, an idea? Write to feedbacks@onediff.app (link at the bottom of every page): your feedback helps us hunt down bugs."),
+        ],
+      },
+      {
+        title: b("TFT", "TFT"),
+        items: [
+          b("Nouvelle page Regarder : les streams Teamfight Tactics en direct sur Twitch, en français et en anglais.", "New Watch page: Teamfight Tactics streams live on Twitch, in French and English."),
+          b("Compétition : les 20 joueurs pros TFT qui ont le plus gagné en tournoi, avec leur pays et un lien vers leur fiche Liquipedia.", "Competition: the 20 TFT pros with the highest tournament earnings, with their country and a link to their Liquipedia page."),
+        ],
+      },
+      {
+        title: b("League of Legends · Mon profil, Regarder et compétition", "League of Legends · My profile, Watch and competition"),
+        items: [
+          b("Le menu Mon profil ouvre enfin tes pages : Mes parties, Partie en cours, Statistiques et Progression, avec ton premier compte Riot.", "The My profile menu now opens your pages: My games, Live game, Statistics and Progress, with your first Riot account."),
+          b("Le menu LoL ne garde que l'utile : plus de match-ups, cartes, compositions ni arbre technologique, et une ligne Builds par champion.", "The LoL menu keeps what matters: no more match-ups, maps, compositions or tech tree, and a Builds line per champion."),
+          b("Regarder : des pros qui streament, avec leur dernière partie analysée et le replay Twitch au bon moment quand il existe.", "Watch: streaming pros, with their latest game analysed and the Twitch replay at the right moment when there is one."),
+          b("Compétition : la liste des joueurs pro les plus actifs et un accès direct à la tier list pro.", "Competition: the list of the most active pro players and a direct link to the pro tier list."),
+        ],
+      },
       {
         title: b("Accès et compte", "Access and account"),
         items: [
@@ -72,6 +114,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Dawn of War IV, visuels et vidéos", "Dawn of War IV, artwork and videos"),
         items: [
+          b("La bande-annonce officielle de chaque faction, à lire depuis la page de l'encyclopédie.", "The official trailer of each faction, playable from the encyclopedia page."),
           b("Les chiffres des unités, commandants et bâtiments (PV, armure, coût, population, dégâts par seconde, temps de production) viennent maintenant de metabot.gg, lus dans les fichiers du jeu.", "Unit, commander and building figures (hit points, armour, cost, population, damage per second, build time) now come from metabot.gg, read from the game files."),
           b("Un visuel dessiné par 1DIFF sur chaque carte et chaque fiche de l'encyclopédie.", "Artwork drawn by 1DIFF on every encyclopedia card and page."),
           b("Les vidéos de Marinelord, AlphaCast, VortiX, Bidal, zuka, Turin et d'autres, avec uniquement leurs vidéos Dawn of War IV.", "Videos from Marinelord, AlphaCast, VortiX, Bidal, zuka, Turin and more, with only their Dawn of War IV videos."),
@@ -243,7 +286,7 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("Les pages de build ont un minuteur : lance le chrono avec la partie, chaque étape s'affiche (et se lit à voix haute) au bon moment, avec vitesse de jeu 1×, 1,5× ou 2×.", "Build pages have a timer: start the clock with the game and each step shows (and is read aloud) at the right moment, at 1×, 1.5× or 2× game speed."),
           b("Nouveau titre dans l'analyse de partie : « Secret MVP » pour le joueur de l'équipe perdante dont l'impact dépasse celui de tous les joueurs de l'équipe gagnante.", "New title in the game analysis: “Secret MVP” for the player on the losing team whose impact is higher than every player on the winning team."),
-          b("L'overlay de la partie en cours s'ouvre maintenant en mode compact : le chrono, ce que tu fais maintenant et l'objectif suivant avec le temps qu'il reste. Tu peux aussi choisir un build de ta civilisation : l'overlay suit alors son étape actuelle et la suivante. Un bouton l'agrandit pour retrouver le plan complet et les adversaires, et le bouton Overlay est visible même sans partie.", "The live-game overlay now opens in a compact mode: the clock, what you do now and the next goal with the time left. You can also pick a build for your civilization: the overlay then follows its current and next step. A button expands it for the full plan and opponents, and the Overlay button shows even without a game."),
+          b("L'overlay de la partie en cours s'ouvre maintenant en mode compact : le chrono, ce que tu fais maintenant et l'objectif suivant avec le temps qu'il reste. Deux boutons : « Build order » (le build conseillé contre la civilisation d'en face, étape par étape avec les villageois par ressource, jusqu'à 12 minutes) et « Plan d'action » (qui prend le relais tout seul après 12 minutes) avec un conseil 1DIFF en 1 contre 1 : le taux de victoire du match-up, le passage en Féodal qui gagne le plus et le plan des meilleurs joueurs, puis les unités à faire. Un bouton l'agrandit pour retrouver le plan complet et les adversaires, et le bouton Overlay est visible même sans partie.", "The live-game overlay now opens in a compact mode: the clock, what you do now and the next goal with the time left. Two buttons: “Build order” (the build suggested against the opposing civilization, step by step with villagers per resource, up to 12 minutes) and “Game plan” (which takes over by itself after 12 minutes) with a 1DIFF advice in 1v1: the match-up win rate, the Feudal landmark that wins the most and the strong players' plan, then the units to make. A button expands it for the full plan and opponents, and the Overlay button shows even without a game."),
           b("Une petite fenêtre flottante reste au-dessus du jeu (Chrome ou Edge, AoE IV en plein écran fenêtré) : pour le build, avec le chrono, et pour la partie en cours, avec ton plan par âge et tes adversaires.", "A small floating window stays above the game (Chrome or Edge, AoE IV in borderless windowed mode): for a build, with the clock, and for the live game, with your plan by age and your opponents."),
         ],
       },

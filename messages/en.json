@@ -1089,6 +1089,7 @@
     "tftAugmentsDesc": "What they do, in plain words",
     "tftTeamBuilderDesc": "Your team's synergies",
     "tftSimulator": "Simulator",
+    "tftWatchDesc": "Live TFT streams",
     "tftSimulatorDesc": "Two teams head to head",
     "predictions": "Predictions",
     "predictionsDesc": "Bet 1Coins on matches",
@@ -3462,6 +3463,17 @@
     "emblemAdd": "Add the {name} emblem",
     "emblemRemove": "Remove the {name} emblem",
     "emblemsFull": "{max} emblems at most",
+    "watchTitle": "Watch TFT",
+    "watchHint": "Teamfight Tactics streams live on Twitch, in French and English.",
+    "watchDown": "Twitch is not answering right now. Try again in a few minutes.",
+    "watchNone": "Nobody is streaming TFT right now.",
+    "watchLang": "Language",
+    "watchVideos": "See the videos",
+    "watchSource": "Twitch data, refreshed every two minutes.",
+    "live": "LIVE",
+    "viewers": "{n} viewers",
+    "prosTitle": "Pro players",
+    "prosHint": "The 20 players with the highest tournament earnings, from Liquipedia. Click to open their page.",
     "teamTraits": "Team traits",
     "teamNoTrait": "No active trait yet.",
     "teamRemove": "Remove {name}",
@@ -3824,9 +3836,11 @@
     "home": "Back to 1DIFF"
   },
   "Support": {
-    "contact": "A question, an idea, a bug? Write to us:",
+    "contact": "Another question? Write to us:",
     "donate": "Support 1DIFF on Ko-fi",
-    "donateNote": "1DIFF stays free and ad-free: a donation only helps cover the costs."
+    "donateNote": "1DIFF stays free and ad-free: a donation only helps cover the costs.",
+    "feedback": "Help us hunt down bugs: a problem, an idea, some feedback? Tell us at",
+    "feedbackSubject": "1DIFF feedback"
   },
   "ReleaseNotes": {
     "title": "Release notes",
@@ -4801,6 +4815,10 @@
     "together": "Over your last {n} games, all {accounts} accounts together"
   },
   "LolWatch": {
+    "proTitle": "Pros and streamers",
+    "proIntro": "Pros who stream: their latest ranked game analysed, with the Twitch replay at the right moment when there is one.",
+    "replay": "Twitch replay",
+    "channel": "Twitch channel",
     "title": "Watch",
     "intro": "The best players of the server and their latest ranked game: open the analysis to see what they do better and learn from it.",
     "server": "Server",
@@ -4972,7 +4990,9 @@
     "statDpsRanged": "ranged",
     "statDpsMelee": "melee",
     "statInvulnPct": "Invulnerable save",
-    "metabotCredit": "Figures: metabot.gg"
+    "metabotCredit": "Figures: metabot.gg",
+    "trailerTitle": "Official trailer, {faction}",
+    "trailerPlay": "Play the trailer"
   },
   "LolLive": {
     "back": "Back to profile",
@@ -5008,5 +5028,17 @@
     "views": "{n} views",
     "onYoutube": "Open on YouTube",
     "related": "Watch next"
+  },
+  "LolProPlayers": {
+    "title": "LoL pro players",
+    "intro": "The most active pros over the last {days} days: team, role, games played and win rate.",
+    "source": "Data: Leaguepedia (CC BY-SA 3.0), fun events left out.",
+    "unavailable": "Leaguepedia is not answering right now. Try again in a few minutes.",
+    "loading": "Loading players…",
+    "player": "Player",
+    "team": "Team",
+    "role": "Role",
+    "games": "Games",
+    "winRate": "Win rate"
   }
 }

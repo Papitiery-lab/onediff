@@ -20,6 +20,7 @@ export const TFT_NAV: GameNav = {
         { href: "/tft/objets", label: "items", desc: "tftItemsDesc" },
         { href: "/tft/augments", label: "augments", desc: "tftAugmentsDesc" },
         { href: "/tft/videos", label: "videos", desc: "videosDesc" },
+        { href: "/tft/regarder", label: "watch", desc: "tftWatchDesc" },
       ],
     },
     {

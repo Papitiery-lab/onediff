@@ -9,13 +9,15 @@ import { FilterLinks, withParams } from "@/components/common/filter-links";
 
 export const generateMetadata = () => seoPage("lolChampions", "/lol/champions");
 
-type Search = { role?: string; q?: string };
+type Search = { role?: string; q?: string; builds?: string };
 const PATH = "/lol/champions";
 
 async function List({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
   const role: Role | undefined = isRole(sp.role) ? sp.role : undefined;
   const q = sp.q?.trim() || undefined;
+  // "Builds" menu line: same list, each champion opens on its recommended builds.
+  const anchor = sp.builds ? "#champ-stats" : "";
   const needle = q?.toLowerCase();
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("Lol");
@@ -53,7 +55,7 @@ async function List({ searchParams }: { searchParams: Promise<Search> }) {
         {list.map((c) => (
           <li key={c.id}>
             <Link
-              href={`${PATH}/${c.id}`}
+              href={`${PATH}/${c.id}${anchor}`}
               className="rounded-xl group flex flex-col items-center gap-1.5 border border-transparent p-2 text-center transition-colors hover:border-brand/60"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
