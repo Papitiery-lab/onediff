@@ -9,7 +9,7 @@ import { BUILDING_KINDS, COST_BRACKETS, ROLES, buildingsOf, commandersOf, costBr
 import { FactionTabs } from "@/games/dow4/components/faction-tabs";
 import { FilterIcon } from "@/games/dow4/components/filter-icons";
 import { EntryArt } from "@/games/dow4/components/entry-art";
-import { TierBadge, Unsure, VersionBadge, costParts, hpShort, isUncertain } from "@/games/dow4/components/entry-ui";
+import { MetabotCredit, TierBadge, Unsure, VersionBadge, costParts, hpShort, isUncertain } from "@/games/dow4/components/entry-ui";
 
 export async function generateMetadata() {
   const [t, locale] = await Promise.all([getTranslations("Dow4"), getLocale()]);
@@ -125,6 +125,7 @@ async function Dow4EncyclopediaContent({ searchParams }: { searchParams: Promise
         </ul>
       )}
       <p className="text-xs text-muted-foreground">{t("gap")}</p>
+      <MetabotCredit />
     </div>
   );
 }

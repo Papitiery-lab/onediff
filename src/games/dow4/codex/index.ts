@@ -2,13 +2,15 @@ import { ADM_BUILDINGS, ADM_COMMANDERS, ADM_UNITS } from "./adm";
 import { NEC_BUILDINGS, NEC_COMMANDERS, NEC_UNITS } from "./nec";
 import { ORK_BUILDINGS, ORK_COMMANDERS, ORK_UNITS } from "./ork";
 import { SM_BUILDINGS, SM_COMMANDERS, SM_UNITS } from "./sm";
+import { withMetabot } from "./apply-metabot";
 import type { Building, BuildingKind, Commander, Entry, FactionId, RoleId, Unit } from "./types";
 
 export * from "./types";
+export { METABOT_BUILD, METABOT_DATE, METABOT_URL } from "./metabot";
 
-export const UNIT_LIST: Unit[] = [...SM_UNITS, ...ORK_UNITS, ...NEC_UNITS, ...ADM_UNITS];
-export const COMMANDER_LIST: Commander[] = [...SM_COMMANDERS, ...ORK_COMMANDERS, ...NEC_COMMANDERS, ...ADM_COMMANDERS];
-export const BUILDING_LIST: Building[] = [...SM_BUILDINGS, ...ORK_BUILDINGS, ...NEC_BUILDINGS, ...ADM_BUILDINGS];
+export const UNIT_LIST: Unit[] = [...SM_UNITS, ...ORK_UNITS, ...NEC_UNITS, ...ADM_UNITS].map(withMetabot);
+export const COMMANDER_LIST: Commander[] = [...SM_COMMANDERS, ...ORK_COMMANDERS, ...NEC_COMMANDERS, ...ADM_COMMANDERS].map(withMetabot);
+export const BUILDING_LIST: Building[] = [...SM_BUILDINGS, ...ORK_BUILDINGS, ...NEC_BUILDINGS, ...ADM_BUILDINGS].map(withMetabot);
 export const ALL_ENTRIES: Entry[] = [...UNIT_LIST, ...COMMANDER_LIST, ...BUILDING_LIST];
 
 export const BY_ID = new Map<string, Entry>(ALL_ENTRIES.map((e) => [e.id, e]));
@@ -43,7 +45,7 @@ export const mainCost = (e: Entry): { value: number; unit: "R" | "D" } | undefin
 export const costBracket = (e: Entry): CostBracket => {
   const c = mainCost(e);
   if (!c) return "unknown";
-  const [lo, hi] = c.unit === "D" ? [30, 60] : [150, 300];
+  const [lo, hi] = c.unit === "D" ? [30, 60] : [200, 400];
   return c.value <= lo ? "low" : c.value <= hi ? "mid" : "high";
 };
 
