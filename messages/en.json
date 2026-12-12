@@ -3824,9 +3824,11 @@
     "home": "Back to 1DIFF"
   },
   "Support": {
-    "contact": "A question, an idea, a bug? Write to us:",
+    "contact": "Another question? Write to us:",
     "donate": "Support 1DIFF on Ko-fi",
-    "donateNote": "1DIFF stays free and ad-free: a donation only helps cover the costs."
+    "donateNote": "1DIFF stays free and ad-free: a donation only helps cover the costs.",
+    "feedback": "Help us hunt down bugs: a problem, an idea, some feedback? Tell us at",
+    "feedbackSubject": "1DIFF feedback"
   },
   "ReleaseNotes": {
     "title": "Release notes",

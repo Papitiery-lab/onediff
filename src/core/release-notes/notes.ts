@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Retours", "Feedback"),
+        items: [
+          b("Un souci, une idée ? Écris-nous à feedbacks@onediff.app (lien en bas de chaque page) : tes retours nous aident à chasser les bugs.", "A problem, an idea? Write to feedbacks@onediff.app (link at the bottom of every page): your feedback helps us hunt down bugs."),
+        ],
+      },
+      {
         title: b("Accès et compte", "Access and account"),
         items: [
           b("1DIFF est ouvert à tous : plus besoin d'invitation. Seuls League of Legends et TFT demandent de se connecter (compte gratuit).", "1DIFF is open to everyone: no invitation needed. Only League of Legends and TFT ask you to sign in (free account)."),

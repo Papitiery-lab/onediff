@@ -3824,9 +3824,11 @@
     "home": "Retour à 1DIFF"
   },
   "Support": {
-    "contact": "Une question, une idée, un bug ? Écris-nous :",
+    "contact": "Une autre question ? Écris-nous :",
     "donate": "Soutenir 1DIFF sur Ko-fi",
-    "donateNote": "1DIFF reste gratuit et sans pub : un don aide à couvrir les frais, rien de plus."
+    "donateNote": "1DIFF reste gratuit et sans pub : un don aide à couvrir les frais, rien de plus.",
+    "feedback": "Aidez-nous à chasser les bugs : un souci, une idée, un retour ? Dites-le-nous à",
+    "feedbackSubject": "Retour sur 1DIFF"
   },
   "ReleaseNotes": {
     "title": "Notes de version",
