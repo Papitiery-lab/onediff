@@ -17,6 +17,7 @@ import { label } from "@/games/aoe4/data/names";
 import { getMatchupStats } from "@/games/aoe4/tools/matchups";
 import { MAPS, mapSheet } from "@/games/aoe4/maps/maps";
 import { mapSheetHref } from "@/games/aoe4/maps/map-in-game";
+import { planAdvice } from "@/games/aoe4/tools/plan-advice";
 import { briefing, type BriefLine } from "@/games/aoe4/tools/briefing";
 import sampleData from "@/games/aoe4/tools/data/team-sample.json";
 import {
@@ -126,6 +127,8 @@ export type PlanView = {
   ages: { label: string; cells: { civ: string; text: string; units: UnitView[] }[]; together: string[] }[];
   /** Against them: when they hit, with what, and who answers with what. */
   threats: string[];
+  /** 1v1 only: what 1DIFF recommends from the played and won statistics, strongest first. */
+  advice: string[];
   /** On the map: who takes control, sacred sites, relics, trade. */
   actions: string[];
   /** The map, when it has a sheet: its traits. */
@@ -194,6 +197,7 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
     timings: p.timings.map((tm) => ({ label: t("timing", { key: tm.key }), range: `${clock(tm.from)}–${clock(tm.to)}` })),
     armies: p.armies.filter((a) => a.age !== 4).map((a) => ({ label: ageLabel(a.age), units: a.units.map((u) => unit(u, p.civ)) })),
   });
+  const advice = size === 1 && ours[0] ? await planAdvice(ours[0], theirs[0], lang).catch(() => []) : [];
   return {
     mode,
     href: planHref(mode, ours, theirs, sheet?.slug, rank),
@@ -207,6 +211,7 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
       together: a.together.map(brief),
     })),
     threats: b.threats.map(brief),
+    advice,
     actions: b.actions.map(brief),
     map: sheet
       ? {

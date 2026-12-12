@@ -137,6 +137,12 @@ function OverlayView({ view, plan, elapsed, t, onClose, onResize, builds }: { vi
           </>
         ) : cell ? (
           <>
+            {plan && plan.advice.length > 0 && (
+              <p className="line-clamp-3 rounded border border-info/40 bg-card px-1.5 py-1 text-xs">
+                <b className="font-pixel uppercase text-info-text">{t.advice} · </b>
+                {plan.advice[0]}
+              </p>
+            )}
             <p className="line-clamp-3 text-sm">
               <b className="font-pixel text-xs uppercase text-info-text">{age?.label} · {t.nowDo} </b>
               {cell.text}
@@ -215,6 +221,13 @@ function OverlayView({ view, plan, elapsed, t, onClose, onResize, builds }: { vi
           ))}
           <button type="button" aria-pressed={pinned === null} onClick={() => setPinned(null)} className={cn("rounded px-2 py-1.5 text-xs", pinned === null ? "bg-info/20 text-info-text" : "border border-border hover:bg-muted")}>{t.ageAuto}</button>
         </div>
+      )}
+
+      {tab === "plan" && plan && plan.advice.length > 0 && (
+        <section className="space-y-1 rounded-lg border border-info/50 bg-card p-2.5 text-sm">
+          <h3 className="font-pixel text-xs uppercase text-muted-foreground">{t.advice}</h3>
+          <ul className="space-y-1">{plan.advice.map((l) => <li key={l}>{l}</li>)}</ul>
+        </section>
       )}
 
       {tab === "plan" && cell && (
