@@ -81,6 +81,9 @@ function OverlayView({ view, plan, elapsed, t, onClose, onResize, builds }: { vi
   const age = ages[index];
   const cell = age?.cells[me] ?? age?.cells[0];
   const opponents = view?.opponents.flat() ?? [];
+  // A pro tip as a reminder, changing every 90 s so each one comes back during the game.
+  const pros = plan?.pros ?? [];
+  const reminder = pros.length ? pros[Math.floor(elapsed / 90) % pros.length] : null;
   const tabs = (
     <div className="flex gap-1" role="group">
       {(["build", "plan"] as const).map((k) => (
@@ -164,6 +167,12 @@ function OverlayView({ view, plan, elapsed, t, onClose, onResize, builds }: { vi
                 ))}
               </ul>
             )}
+            {reminder && (
+              <p className="line-clamp-3 border-t border-border pt-1.5 text-xs">
+                <a href={reminder.link} target="_blank" rel="noopener noreferrer" className="font-pixel uppercase text-info-text underline-offset-2 hover:underline">{t.pros} · {reminder.who}</a>{" "}
+                {reminder.text}
+              </p>
+            )}
             {nextAge && nextCell && (
               <p className="line-clamp-2 border-t border-border pt-1.5 text-xs text-muted-foreground">
                 <b className="font-pixel uppercase">{nextAge.label} · {t.nextIn} {ongoing ? clock(left) : ""} </b>
@@ -240,6 +249,20 @@ function OverlayView({ view, plan, elapsed, t, onClose, onResize, builds }: { vi
         <section className="space-y-1 rounded-lg border border-info/50 bg-card p-2.5 text-sm">
           <h3 className="font-pixel text-xs uppercase text-muted-foreground">{t.advice}</h3>
           <ul className="space-y-1">{plan.advice.map((l) => <li key={l}>{l}</li>)}</ul>
+        </section>
+      )}
+
+      {tab === "plan" && pros.length > 0 && (
+        <section className="space-y-1.5 text-sm">
+          <h3 className="font-pixel text-xs uppercase text-muted-foreground">{t.pros}</h3>
+          <ul className="space-y-1.5">
+            {pros.map((x) => (
+              <li key={x.link + x.text}>
+                {x.text}{" "}
+                <a href={x.link} target="_blank" rel="noopener noreferrer" className="text-xs text-info-text underline-offset-2 hover:underline">{x.who} ↗</a>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
