@@ -27,6 +27,13 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Accès et compte", "Access and account"),
+        items: [
+          b("1DIFF est ouvert à tous : plus besoin d'invitation. Seuls League of Legends et TFT demandent de se connecter (compte gratuit).", "1DIFF is open to everyone: no invitation needed. Only League of Legends and TFT ask you to sign in (free account)."),
+          b("Quand tu es connecté, l'en-tête te le montre toujours (profil, 1Coins, menu du compte) au lieu d'afficher « Se connecter ».", "When you are signed in, the header always shows it (profile, 1Coins, account menu) instead of \"Sign in\"."),
+        ],
+      },
+      {
         title: b("Pronostics", "Predictions"),
         items: [
           b("La page Pronostics a maintenant ses sous-menus (Matchs, Classement, Mes pronostics), et le classement est un seul tableau avec les points et les 1Coins. Chaque joueur ayant voté y apparaît, même avant la fin de son premier match.", "The Predictions page now has sub-menus (Matches, Ranking, My predictions), and the ranking is a single table with points and 1Coins. Every player who has voted shows up, even before their first match ends."),

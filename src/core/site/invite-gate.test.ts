@@ -1,11 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { closedPage, isInviteOnly, isOpenPath } from "./invite-gate";
+import { closedPage, isMembersPath, isOpenPath, isSiteClosed } from "./invite-gate";
 
 describe("invite gate", () => {
-  it("is off unless SITE_ACCESS=invite", () => {
-    expect(isInviteOnly(undefined)).toBe(false);
-    expect(isInviteOnly("public")).toBe(false);
-    expect(isInviteOnly(" Invite ")).toBe(true);
+  it("closes the whole site only with SITE_ACCESS=closed", () => {
+    expect(isSiteClosed(undefined)).toBe(false);
+    expect(isSiteClosed("public")).toBe(false);
+    expect(isSiteClosed("invite")).toBe(false);
+    expect(isSiteClosed(" Closed ")).toBe(true);
+  });
+  it("asks for a sign-in on LoL and TFT only", () => {
+    for (const p of ["/lol", "/lol/champions", "/en/lol/joueurs/euw/a-b", "/tft", "/en/tft/meta", "/api/lol/tier-list", "/api/tft/x"]) expect(isMembersPath(p)).toBe(true);
+    for (const p of ["/", "/aoe4", "/en/aoe4", "/lolita", "/tftx", "/sc2/lol", "/api/suggestions", "/compte"]) expect(isMembersPath(p)).toBe(false);
   });
   it("keeps sign-in reachable", () => {
     expect(isOpenPath("/compte")).toBe(true);
@@ -19,6 +24,14 @@ describe("invite gate", () => {
   it("answers in the visitor's language", () => {
     expect(closedPage("/en/aoe4")).toContain("closed beta");
     expect(closedPage("/aoe4")).toContain("bêta fermée");
+  });
+});
+
+describe("members page", () => {
+  it("invites to sign in, in the visitor's language", () => {
+    expect(closedPage("/lol", true)).toContain("réservés aux comptes");
+    expect(closedPage("/en/tft", true)).toContain("signed-in players");
+    expect(closedPage("/lol", true)).toContain('href="/compte"');
   });
 });
 

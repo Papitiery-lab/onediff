@@ -11,7 +11,7 @@ export default function robots(): MetadataRoute.Robots {
         // Player, game and character pages are endless (one per account on the ladder): crawling them cost a page
         // render and cache writes each time, for pages nobody searches. The lists and guides stay open.
         disallow: [
-          "/api/", "/connexion/", "/compte", "/en/compte",
+          "/api/", "/connexion/", "/compte", "/en/compte", "/lol", "/en/lol", "/tft", "/en/tft",
           "/aoe4/joueurs/", "/en/aoe4/joueurs/", "/sc2/joueurs/", "/en/sc2/joueurs/", "/lol/joueurs/", "/en/lol/joueurs/",
           "/wow/personnage/", "/en/wow/personnage/", "/wow/forever/personnage/", "/en/wow/forever/personnage/",
           "/wow/guilde/", "/en/wow/guilde/", "/wow/forever/eu/", "/en/wow/forever/eu/", "/wow/forever/us/", "/en/wow/forever/us/", "/wow/guides/butin/objet/", "/en/wow/guides/butin/objet/",
