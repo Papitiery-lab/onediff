@@ -1,6 +1,6 @@
 # World of Warcraft : synthèse des conseils vidéo
 
-Source : 341 entrées (7 fichiers `knowledge/raw/wow/lot-*.json`, 93 vidéos). Rien n'est ajouté en dehors de ces entrées.
+Source : 469 entrées (9 fichiers `knowledge/raw/wow/lot-*.json`, lots 001 à 009, 125 vidéos). Rien n'est ajouté en dehors de ces entrées.
 
 Conventions :
 - `[id]` = identifiant de la vidéo YouTube source. Plusieurs ids = point confirmé par plusieurs vidéos.
@@ -15,15 +15,15 @@ Conventions :
 |---|---|---|
 | **WoW Retail** (extension Midnight) | Saisons 1 et 2 de Midnight ; patchs 12.1, 12.1.5, 12.1.7 | la majorité des vidéos Retail ci-dessous |
 | **PTR** (serveur de test) | Patch 12.2 / saison 3 de Midnight. Tout peut encore changer | [L_fiCGSU32E] [Zb9_H-18Ry8] [j9vmj1WH0Is] [k5t1WxEHuMo] [l6jOeBSv8z4] [pMracDoDXtw] [wsw7WdioLbI] |
-| **WoW Forever** | Version de type « classique » remaniée (niveau 60, talents changés, nouvelle zone, points d'héritage). Beaucoup d'avis datent de la bêta | voir partie Forever |
-| **Version incertaine** | Le sous-titre ne nomme pas la version ; probablement Forever | [3v2BRIGkm8g] [6lztfauSJgc] [CU_nJrTm85o] [cfB7uh1Jc7o] [hQqGnMic3zI] [rvnpMOoTMWI] [yNa_7B3bQko] |
+| **WoW Forever** | Version de type « classique » remaniée (niveau 60, talents changés, nouvelle zone, points d'héritage). Beaucoup d'avis datent de la bêta. Pour [7ZVXIQuNOHM], la version est seulement déduite du contenu | voir partie Forever |
+| **Version incertaine** | Le sous-titre ne nomme pas la version ; probablement Forever | [3v2BRIGkm8g] [6lztfauSJgc] [CU_nJrTm85o] [cfB7uh1Jc7o] [hQqGnMic3zI] [rvnpMOoTMWI] [yNa_7B3bQko] [WMH1IQ5XyAc] (« Forever probable, niveau 60 d'après la vidéo ») |
 
 ### Repères de patch et de saison cités
 
 | Repère | Vidéos |
 |---|---|
-| Midnight saison 1 (raid L'ura, Marche sur Quel'Danas ; Totemic/Stormbringer) | [-gUc0z2-95g] [qPlg8o5soFo] |
-| Patch 12.1, début de saison 2 | [Ixd8HBGOSOI] [0fhrcnCfW-A] [1ZsZE5QDN9o] [kQCF3tPgB-E] [UsH9BKBxAEc] |
+| Midnight saison 1 (raid L'ura, Marche sur Quel'Danas ; Totemic/Stormbringer ; Évocateur Préservation PvE) | [-gUc0z2-95g] [qPlg8o5soFo] [j7rqV8jO1CI] |
+| Patch 12.1, début de saison 2 | [Ixd8HBGOSOI] [0fhrcnCfW-A] [1ZsZE5QDN9o] [kQCF3tPgB-E] [UsH9BKBxAEc] [2_zNT-PJDX8] [YZ9LHpKH6pc] [iiCioytcDpk] [_ubi0XUWcpY] [J-xgx-vzxPQ] |
 | Équilibrage avant 12.1.5 | [mYt-nBOsKus] |
 | Sortie de 12.1.5 | [NARw20LSu00] |
 | Tier list du 25 septembre, avant le mi-patch | [8oo2DV7_K5U] |
@@ -55,13 +55,52 @@ Conventions :
 **Protection** : seulement conseillé en tank avec une compo à plusieurs voleurs Finesse [w1T3QBKrX48].
 
 ### Paladin
-- **Vindicte** : arbre héroïque Héraut plutôt que Templier, même après les buffs de Templier (avant le patch d'octobre) [zCmM6P12vrQ]. **⚠ Contradiction** : sur le PTR saison 3, le Templier fait mieux que le Héraut du soleil [L_fiCGSU32E]. PTR : le 4 pièces accélère les longues recharges ; prendre deux bijoux passifs ou retenir les bijoux à activer [pMracDoDXtw] [L_fiCGSU32E].
-- **Sacré** : fort en clés comme en raid (12.1.5) [NARw20LSu00] ; garde l'avantage sur le Druide Restauration grâce à sa réduction de dégâts de groupe [8oo2DV7_K5U].
+**Vindicte, PvE (saison 2)** [ibqrxJdyUNs] [Jpkqk31FKPY]
+- **Build (partiel)** : Héraut du soleil (Herald of the Sun), le plus polyvalent, qui s'accorde avec le 4 pièces : Dawnlight donne un proc Divine Purpose à chaque Wake of Ashes ; recharges d'environ 1 min avec Crusade ; pas de Radiant Glory ; Jurisdiction plutôt que Sanctified Plates [ibqrxJdyUNs]. Templar pour un burst plus court et de meilleurs défensifs ; interruptions et étourdissements en M+ ; jeu simplifié : Radiant Glory à la place d'Execution Sentence (un peu moins de mono-cible) [Jpkqk31FKPY]. **⚠ Contradiction** : Bidal déconseille Radiant Glory [ibqrxJdyUNs], NinoMMO le propose comme option simple [Jpkqk31FKPY].
+- **Stats** : critique et maîtrise, hâte en 3e, pas de polyvalence [ibqrxJdyUNs]. **⚠ Contradiction** : niveau d'objet et Force d'abord, puis maîtrise, hâte, critique à peu près égales, polyvalence en dernier [Jpkqk31FKPY].
+- **Équipement** : 4 pièces d'abord ; fabriquer anneau et brassards, puis arme si besoin ; jets bonus sur le boss Coiled Altar (nom anglais tel qu'entendu), en héroïque, pour arme et bijou ; enchanter, sertir, potions de soins [Jpkqk31FKPY].
+- **Ouverture mono-cible (Héraut)** : Judgment à distance, Blade of Justice (2 points), Wake of Ashes, Avenging Wrath, trois dépenses pour monter Crusade, puis Execution Sentence et Divine Toll ; Divine Storm pour consommer Divine Arbiter [ibqrxJdyUNs] (le sous-titre déforme le nom d'Execution Sentence).
+- **Priorité mono-cible (Héraut, 4 pièces)** : Avenging Wrath et Execution Sentence ; Divine Storm avec Divine Arbiter à 5 points ; Final Verdict à 5 ; Wake of Ashes, Divine Toll ; Blade of Justice à 2 charges d'Art of War ; Hammer of Wrath à 2 charges ; puis Hammer of Wrath, Blade of Justice, Judgment. Pendant les ailes, Hammer of Wrath passe devant Blade of Justice (Walk into Light) [Jpkqk31FKPY].
+- **Deux cibles ou plus** : Divine Storm devient la dépense principale, Final Verdict consomme les procs (Divine Arbiter, Empyrean Legacy) [Jpkqk31FKPY]. Réflexe : avec Divine Arbiter, utiliser l'autre dépense (Divine Storm en mono, Final Verdict en multi), le bon bouton brille [ibqrxJdyUNs].
+- **Templar** : Hammer of Light après chaque Wake of Ashes (même bouton), en tête de priorité, procs Light's Deliverance compris ; garder un Hammer of Light gratuit quelques secondes si les ailes reviennent ; Blade of Justice avant Hammer of Wrath ; en multi, inverser Divine Storm et Final Verdict [Jpkqk31FKPY].
+- **Réflexes** : Wake of Ashes prêt mais inutile 10-15 s : le lancer à vide pour arriver au pack suivant avec le proc et les charges de Dawnlight [ibqrxJdyUNs] ; envoyer les recharges tôt sauf gros pack imminent, Divine Protection avant les dégâts, Lay on Hands et Divine Shield partagent Forbearance [Jpkqk31FKPY].
+- **Méta** : Héraut plutôt que Templier, même après les buffs de Templier (avant le patch d'octobre) [zCmM6P12vrQ]. **⚠ Contradiction** : sur le PTR saison 3, le Templier fait mieux que le Héraut du soleil [L_fiCGSU32E]. PTR : le 4 pièces accélère les longues recharges ; prendre deux bijoux passifs ou retenir les bijoux à activer [pMracDoDXtw] [L_fiCGSU32E].
+
+**Vindicte, JcJ (arène)** [ECM-1WAXQhg] [f_0e5d6tRx0]
+- **Burst** : Wake of Ashes prêt (idéalement Divine Toll aussi) ; Judgment, Blade of Justice, Final Verdict, Wake of Ashes, deux Final Verdict, Divine Toll, Final Verdict, générateur, Final Verdict ; avec Hammer of Justice sur le soigneur [f_0e5d6tRx0].
+- À 3 points ou moins, générateurs prêts d'abord ; à 5, dépenser [f_0e5d6tRx0]. Cible qui s'échappe pendant les ailes : frapper ce qui est à portée [f_0e5d6tRx0].
+- Rester au contact (plus de procs Art of War) ; mobilité seulement pour fuir un burst ou finir un kill [ECM-1WAXQhg].
+- Talent JcJ Blessing of Sanctuary à chaque partie, macro par coéquipier, pour retirer étourdissement, peur ou silence du soigneur ; contre un DK, le garder pour Strangulate [ECM-1WAXQhg]. Protection / Spellwarding et Freedom : voir contres JcJ.
+- **Build Templar critique (partiel)** [2ybPVhf7_zo] : beaucoup de critique (~23 % en combat JcJ) et de maîtrise, au prix de la polyvalence ; Templar avec Art of War, Balanced Judgment, Templar Strikes ; Divine Exaction (utile seulement avec critique et maîtrise élevés) ; deux bijoux offensifs pour un Humain, sinon l'insigne de férocité comme bijou offensif. Burst : Blade of Justice, Judgment, bijou, Wake of Ashes, Hammer of Light, Divine Toll ; proc Light Within si pas de Holy Power gaspillé, sinon Final Verdict ; entretenir Shake the Heavens. **⚠ Nuance** : ce build sacrifie la polyvalence, alors qu'une autre vidéo (Mage Feu) conseille d'en garder au moins ~15 % en JcJ [keQideUdUXE].
+- **Macros de burst** [HZgCGVy1Y90] : bijou + Avenging Wrath + Execution Sentence ; Divine Toll puis Wake of Ashes ; puis Judgment et Final Verdict sans plafonner le Holy Power. Le gestionnaire de recharges intégré (mode édition, réglages avancés) place les sorts clés au centre et peut les annoncer par un son ou la synthèse vocale (utile à toute classe).
+
+**Sacré, M+ (saison 2)** [iiCioytcDpk] [z_K76xUjoxI]
+- **Lightsmith (12.1, partiel)** [iiCioytcDpk] : 2 points dans Call of the Righteous (ailes plus courtes et plus fréquentes), réduction de recharge de Lay on Hands (Laying Down Arms), rien dans les talents de Holy Shock, réduction de recharge de la dissipation plutôt que Tempered in Battle. Priorité : dépenser à 5 points ; Holy Armaments à 2 points ou moins ; procs Infusion of Light en Flash of Light (ou Judgment pour les dégâts) ; dépenser à 3 si un allié en a besoin ; Holy Light pour créer 2 procs (4 pièces) ; Holy Shock en dernier ou en mouvement. Holy Bulwark sur le tank ou un DPS exposé ; sans Tempered in Battle, Sacred Weapon sur soi (Solidarity en donne une à un DPS). Fenêtre de dégâts : Holy Bulwark, dépense, arme sacrée, dépense, Avenging Wrath (deux Sacred Weapon), Shield of the Righteous en boucle, potion. Stats : maîtrise, puis hâte = critique, polyvalence en dernier (plus de dégâts : maîtrise vers hâte/critique).
+- **Héraut du soleil** [z_K76xUjoxI] : pour débuter (plus de soin, 5 % de hâte) ; Lightsmith en hautes clés ; Beacon of Virtue dans la plupart des groupes, Beacon of Faith avec un groupe très solide ; Call of the Righteous ou Divine Overload selon les boss. Boucle : Holy Shock et Judgment dès que possible ; Word of Glory / Eternal Flame si besoin, sinon Shield of the Righteous ; Flash of Light seulement avec Infusion ; Holy Light pour les procs ; pas de Light of Dawn en donjon. Équipement : niveau d'objet et Intelligence, ~25 % de hâte puis polyvalence en hautes clés ; bijou Soulcoiler Ritual Vessel (1er boss du raid) + un bijou à stats ; arme fabriquée tôt avec l'embellissement Darkmoon ; Nain : Forme de pierre contre les affaiblissements.
+- **⚠ Contradiction** : héros Lightsmith [iiCioytcDpk] ou Héraut pour commencer [z_K76xUjoxI] ; stats maîtrise d'abord [iiCioytcDpk] contre hâte ~25 % puis polyvalence [z_K76xUjoxI].
+- **Réflexes** [z_K76xUjoxI] : avant des dégâts de groupe sans Infusion, Holy Light sur un allié puis Beacon of Virtue pendant le trajet, puis les deux Flash of Light ; Beacon of Virtue ne se propage qu'à 30 m : sur soi, au milieu du groupe ; urgence sans Infusion : Avenging Wrath puis Holy Light instantané (Hand of Divinity).
+- **Build saison 2 (M+ et raid, partiel)** [w4MTlSOTaLM] : Beacon of Virtue (Beacon of Faith possible avec beaucoup de classes solides) ; Herald of the Sun (Word of Glory devient Eternal Flame) ; stats maîtrise, puis hâte ou critique (très proches), puis polyvalence (surtout pour la survie en clés très hautes) ; en raid, Overflowing Light et Glistening Radiance. **⚠ Contradiction (suite)** : cette vidéo rejoint [iiCioytcDpk] sur la maîtrise d'abord et [z_K76xUjoxI] sur le Héraut.
+- **Boucle de base (donjon)** [w4MTlSOTaLM] : Beacon of Virtue avant les dégâts (sur soi si la portée de 30 m n'est pas sûre) ; Holy Shock pour les dégâts faibles à moyens ; Holy Light pour les gros (avec le 4 pièces, il donne Infusion of Light) ; Infusion en Flash of Light, ou Judgment si personne n'a besoin de soin ; dépenser le Holy Power (Eternal Flame ou Shield of the Righteous) sans plafonner à 5. Urgence sans recharge : Holy Light puis Beacon of Virtue mis en file sur la même cible avant la fin de l'incantation (concorde avec [z_K76xUjoxI]).
+- **Ordre des recharges en donjon** [XP23aObR4fo] : Avenging Wrath dès qu'un soin renforcé sert ; bijou de bouclier de groupe (premier boss du raid) ; Aura Mastery avec Ringing of the Heavens, plutôt en réaction ; Divine Shield avec Blessing of Sacrifice sur un allié fragile ; ensuite Divine Protection, potions, Divine Toll avec Beacon of Virtue, Blessing of Protection avec Echoing Blessings, Lay on Hands. Sans les ailes : potion de stats avec Divine Protection ; potion de vie ou pierre de soins hors temps de recharge global pour continuer à soigner.
+- **Utilitaires** [w4MTlSOTaLM] : Blessing of Freedom sur un allié enraciné ou ralenti (posée avant, elle bloque aussi certains affaiblissements, par ex. ceux des petits dragons sur le tank au premier boss de Ruby Life Pools, nom anglais tel qu'entendu) ; Blessing of Protection retire les saignements cumulés. Divine Protection ne réduit pas les dégâts reçus par Blessing of Sacrifice (Divine Shield, ou Protection si physique, le font) ; le lien saute sous 20 % de vie ; Lay on Hands (Forbearance) pour les alliés, Divine Shield pour soi.
+- **Raid, Twin Fangs** [w4MTlSOTaLM] : afficher les noms sur les barres ; quand les marqués s'écartent vers les bords, Beacon of Virtue sur l'un d'eux près d'autres marqués ; soigner à chaque global (dégâts maximaux à la fin de l'affaiblissement) ; sur-soigner en Holy Light et Flash of Light pour monter des boucliers (Overflowing Light).
+- **Méta** : fort en clés comme en raid (12.1.5) [NARw20LSu00] ; garde l'avantage sur le Druide Restauration grâce à sa réduction de dégâts de groupe [8oo2DV7_K5U].
+
 - **Protection** : ensemble saison 3 jugé décevant (PTR) [pMracDoDXtw].
 
 ### Chasseur
+- **Tous chasseurs** : Hunter's Mark sur chaque boss et sur la cible prioritaire d'un pack, de préférence en courant avant le combat (coûte un global) [LSKkSnwBtbs] [_ubi0XUWcpY]. Affaiblissement qui explose à son expiration : Aspect of the Turtle à ce moment (compte comme une attaque, l'immunité l'évite) ; Feign Death peut aussi faire perdre le ciblage suivant [v1Tie4-SjLY] (boss non nommé).
+- **Survie, Retail (Midnight)** [LSKkSnwBtbs] : familier invoqué, ouvrir par Kill Command (2 charges de Tip of the Spear, max 3) ; Takedown, puis Boomstick, Wildfire Bomb, Raptor Strike ; Kill Command seulement à 0 ou 1 charge ; jamais de gros coup sans Tip of the Spear ; ne pas laisser la bombe à 2 charges ; les bombes réduisent la recharge de Boomstick d'1 s par cible. (Changement de patch : sur le PTR saison 3 le build bombes remplace Raptor Strike, voir ci-dessous.)
 - **Survie (PTR saison 3)** : retour au build bombes, qui remplace Frappe du raptor ; le set renforce le boomstick et Retrait [L_fiCGSU32E]. Le 2 pièces pousse à prendre le talent qui ramène Takedown à 1 minute et les bonus de Boomstick [pMracDoDXtw].
-- Maîtrise des bêtes et Précision : rien.
+- **Précision, PvE (saison 2)** [EX56m-2zkuI] : Explosive Shot dès que prêt (deux fois de suite avec Unstable Trigger) ; Trueshot, si possible avec Explosive Shot ; Rapid Fire dès que prêt ; Aimed Shot puis dépenser Precise Shots en Arcane Shot, ou mieux Kill Shot / Black Arrow ; Moonlight Chakram ou Wailing Arrow avant la fin de Trueshot ; Steady Shot pour combler. Multicible : Volley au début active Trick Shots (Aimed Shot et Rapid Fire touchent plusieurs cibles), Multi-Shot pour dépenser Precise Shots ou entretenir Trick Shots, Black Arrow en priorité.
+- **Précision, ouverture M+** [LSKkSnwBtbs] : potion et bijou, Explosive Shot deux fois (2e appui par talent), Volley, Trueshot, Rapid Fire puis un seul Aimed Shot pendant Volley ; alterner Multi-Shot (Trick Shots) et Aimed Shot ou Rapid Fire (Rapid Fire d'abord si les deux sont prêts) ; Steady Shot seulement s'il n'y a rien d'autre ; en mono-cible, Arcane Shot à la place de Multi-Shot. (Concorde avec [EX56m-2zkuI].)
+- **Précision, JcJ** [H7ahslSnLr4] [YZ9LHpKH6pc] : build burst Dark Ranger avec Black Arrow, Bulletstorm, Deathblow, Unmatched Precision, Unerring Vision (ou Calling the Shots pour plus de Trueshot) ; talents JcJ Chimaeral Sting, Survival Tactics, Sniper's Advantage (ou Scatter Shot) [H7ahslSnLr4]. Stats : 25 % de polyvalence puis tout en maîtrise, ensemble complété même avec des gants hâte, deux bijoux offensifs [H7ahslSnLr4]. Macros : survol pour Binding Shot, Freezing Trap, Flare, Volley ; Exhilaration + pierre de soins ; Roar of Sacrifice + Survival of the Fittest ; Trueshot + bijou [H7ahslSnLr4]. Burst (12.1) : Explosive Shot, Trueshot, Rapid Fire, Aimed Shot + Arcane Shot, Volley (Explosive Shot via Salvo), Aimed + Arcane, Moonlight Chakram, Aimed + Arcane ; sans Volley, sauter l'étape [YZ9LHpKH6pc]. Toujours une charge d'Aimed Shot en recharge, l'incanter dès que la pression baisse [YZ9LHpKH6pc]. Allié qui étourdit le soigneur : Freezing Trap sur lui et burst ; Intimidation crée la fenêtre soi-même [YZ9LHpKH6pc].
+**Maîtrise des bêtes**
+- **Build (12.1, partiel)** [_ubi0XUWcpY] : agilité, puis maîtrise (renforce chasseur et familier), puis critique et hâte selon le contenu ; en montée de niveau, le plus haut niveau d'objet ; en M+, héros Pack Leader.
+- **Rotation PvE** [LSKkSnwBtbs] [_ubi0XUWcpY] : deux familiers actifs ; Hunter's Mark avant le pull, Misdirection sur le tank [_ubi0XUWcpY] ; ouvrir par Barbed Shot, Wild Thrash en zone, Bestial Wrath (bijou, potion, raciaux dedans) ; jamais 2 charges de Barbed Shot ni de Kill Command ; Kill Command dès que le buff Apex est actif ; avec le set, un Cobra Shot renforcé avant le Barbed Shot suivant ; Wild Thrash dès 2 cibles (bonus dès 3) ; Cobra Shot pour combler ; la spé fait tous ses dégâts en mouvement.
+- **Ouverture de pack M+ (saison 2)** [X9f_KDPUIT0] : Hunter's Mark, un Barbed Shot, Wild Thrash pendant que le tank regroupe (Beast Cleave 10 s, recharge 8 s) ; à moins d'un global de Wild Thrash : potion et bijou ; Bestial Wrath puis Wild Thrash aussitôt (le familier Apex invoqué n'a pas Beast Cleave et doit le recevoir avant son propre Bestial Wrath, 1,5 s après) ; ensuite retenir un peu Wild Thrash jusqu'à moins de 10 s de Bestial Wrath, sans perdre Beast Cleave.
+- **Réflexe** [v1Tie4-SjLY] : deux Barbed Shot sur la même cible ne perdent rien (le reste s'ajoute au suivant) ; les étaler sur deux cibles fait courir le familier.
+- **JcJ (arène, Pack Leader, 12.1)** [J-xgx-vzxPQ] : burst = Hunter's Mark en ligne de vue (pour la Stampede), familier déjà sur la cible (Bloodshed), Barbed Shot, Bestial Wrath puis Kill Command, Barbed Shot, Kill Command, puis alterner, Cobra Shot en remplissage ; Bestial Wrath presque à la recharge, avec Freezing Trap sur le soigneur si possible sans le retenir. Familiers : principal avec blessure mortelle, Shadow Step et Prowl ; à l'écurie un Tenacity avec blessure mortelle (matchs défensifs) et un Ferocity avec Primal Rage ; Roar of Sacrifice (25 % de réduction en JcJ) en macro sur un allié. Plan d'usure : piéger le soigneur à l'ouverture puis à chaque recharge, préparé par Intimidation, Binding Shot, Chimaeral Sting ou Scatter Shot, après la fin des rendements décroissants (20 s) ; viser la victoire tard sous Dampening quand Bestial Wrath tombe avec un piège.
 
 ### Voleur
 **Assassinat (JcJ champs de bataille / Blitz, build tout poison)** [MFFFxXpkdwM]
@@ -73,8 +112,30 @@ Conventions :
 **Hors-la-loi** : option DPS de la compo physique [8oo2DV7_K5U]. PTR 12.2 : Déluge de lames sans plafond de cibles (dégâts réduits au-delà de 5) ; les hausses de dégâts subis ne comptent que sur la cible principale [Zb9_H-18Ry8].
 
 ### Prêtre
-- **Sacré** très bon en clés basses à moyennes ; **Discipline** a la meilleure boîte à outils en très haute clé, mais il faut quelqu'un d'autre pour dissiper les poisons [8oo2DV7_K5U].
-- **Discipline** : après +40 % de soins d'Atonement en M+, Voidweaver redevient une option face à Oracle (à confirmer, avant 12.1.5) [mYt-nBOsKus].
+**Discipline (saison 2)** [2_zNT-PJDX8]
+- **M+ (partiel)** : Oracle pour superposer les Void Shield ; Shadow Mend (remplace Flash Heal, plus fort et plus cher), Searing Light (Penance se lance sur les ennemis), Archangel et Ultimate Penitence en grosses recharges, Protector of the Frail (chaque bouclier réduit Pain Suppression).
+- **Raid (12.1, début de saison)** : Void Weaver d'abord (meilleur sur le papier, jouer autour de Greater Smite et des Void Blast), Oracle si le combat bouge beaucoup ; entre les recharges, 5 à 10 Atonement actifs (jusqu'à 15 en Oracle).
+- **Stats** : hâte, maîtrise, critique, polyvalence ; en raid Void Weaver, nourriture de hâte plutôt qu'intelligence.
+- **Rotation** : Shadow Word: Pain entretenu (prolongé par les Penance offensives) ; Mind Blast et Penance dès que prêts ; dépenser les Void Shield avant les dégâts sans rester à 2 charges ; Shadow Word: Death sous 20 %, Smite pour combler ; procs Surge of Light sans attendre ; Shadow Mend incanté en dernier recours (mana) ; Pain Suppression sur qui va encaisser.
+- **Réflexe** : une Penance sur quatre et chaque Mind Blast donnent un Void Shield : à 2 charges, en dépenser une avant.
+- **Montée Ultimate Penitence (raid)** : Flash Heal (Atonement sur une cible et sur soi), deux Void Shield, Power Word: Radiance en boucle avec Evangelism, Mind Blast (Entropic Rift), Ultimate Penitence sur un ennemi, sort instantané en file à la fin de l'incantation.
+
+**Sacré (saison 2)** [Sn_-UIyLnhY]
+- **M+ (partiel)** : Oracle (plus économe en mana), Ultimate Serenity (soigne 4 alliés, remplace Sanctify), Lasting Words (Renew sur le groupe via Serenity), Renewed Faith, Prompt Prognosis avec Prayer of Mending, Petrifying Scream.
+- **Raid (partiel)** : Archon, devant Oracle selon les tests ; mêmes talents de Serenity ; talent qui réduit le coût de Prayer of Healing avec Surge of Light ; Halo une fois entre deux Apotheosis ; procs Surge of Light sur Prayer of Healing ; Smite dans les temps calmes. Contrainte : le mana.
+- **Stats** : M+ critique, puis polyvalence et hâte, maîtrise en dernier ; raid critique, puis polyvalence = maîtrise, hâte en dernier.
+- **Priorités** : jamais 2 charges de Serenity ; Prayer of Mending dès que prêt ; ne pas déborder Benediction ; garder une charge de Serenity ou Prayer of Mending avant un pic ; Chastise puis Holy Fire au calme.
+- **Apotheosis** (-70 % de mana sur les Holy Word) : avoir une charge prête, activer, dépenser Serenity tout de suite, alterner Serenity, Benediction, Prayer of Mending.
+- **Réflexe** : 2-3 alliés frappés en même temps : Guardian Spirit sur l'un, soigner les autres.
+- **Raid, Oracle (partiel)** [4ucyuWQbmOU] : intelligence, puis critique, maîtrise, polyvalence de près, hâte (~600 pour le confort) ; jouer sans Prayer of Healing et enchaîner les Flash Heal pour recharger les Holy Words ; plus de dégâts : retirer la durée en plus du cheat death et le talent de soin ciblé pour les deux talents de dégâts. **⚠ Contradiction** : héros de raid Archon devant Oracle [Sn_-UIyLnhY] contre Oracle [4ucyuWQbmOU] ; Prayer of Healing utilisée avec Surge of Light en raid [Sn_-UIyLnhY] contre jeu sans Prayer of Healing [4ucyuWQbmOU]. Stats : critique d'abord et hâte en dernier dans les deux.
+- **Raid, gestion** [4ucyuWQbmOU] : ~8 s avant un gros pic, ne plus lancer de Holy Words pour en avoir près de 2 charges ; sinon ne jamais rester plus de 3 s à 2 charges (ni sur Prayer of Mending) ; sur un combat mobile, garder une charge de Prayer of Mending pour soigner en bougeant ; mana au rythme de la vie du boss (boss à 50 %, ~60 % de mana), Smite ou Holy Nova au calme, réserve pour la phase la plus dure, Innervate si on finit à sec et un autre soigneur avec de la marge ; Apotheosis (32 s) lancée 20 s avant le pull si le prochain usage est prévu vers 1 min 40, pour empiler les Renew. Repères de logs par minute : au moins 7 Prayer of Mending, 7 à 9 Serenity (6 si combat très mobile), 10 à 15 Benediction et 10 à 15 Flash Heal, avec plus de Benediction que de Flash Heal.
+- **Débutant, donjon** [__hWPrv-0_8] : Prayer of Mending dès que prêt ; joueur en grand danger : Serenity ; un blessé : Flash Heal, plusieurs : Prayer of Healing (les deux réduisent la recharge de Serenity) ; sans soin à faire, Smite pour chercher Surge of Light ; Apotheosis quand il ne reste plus de Holy Word. Tous prêtres : macro Angelic Feather sous ses pieds.
+- Saignement Grievous Thrash (Lightwarden Ruia, Blinding Vale) : voir donjons.
+
+**Ombre, JcJ (arène 3c3, saison 2)** [kdPyQysDl1I] : Voidweaver, jugé meilleur qu'Archon en fin de match. Ouverture : attirer les ennemis loin de leur soigneur, Vampiric Touch via Tentacle Slam, Shadow Word: Pain à la main (plus automatique), Void Eruption hors de portée des interruptions, Shadow Word: Madness, Void Torrent quand les interruptions sont parties. Psyfiend sur une cible basse (réduit le gros soin) ; Psychic Scream sur les familiers pendant Bestial Wrath ou sur le soigneur selon la cible. Interrompu en ombre : Flash Heal (réduction de dégâts) ; interrompu en sacré : revenir à l'ombre ; ne pas abuser des feintes. Contres : voir A2.
+
+- **Méta** : **Sacré** très bon en clés basses à moyennes ; **Discipline** a la meilleure boîte à outils en très haute clé, mais il faut quelqu'un d'autre pour dissiper les poisons [8oo2DV7_K5U].
+- **Discipline** : après +40 % de soins d'Atonement en M+, Voidweaver redevient une option face à Oracle (à confirmer, avant 12.1.5) [mYt-nBOsKus]. (Concorde avec [2_zNT-PJDX8] : Oracle en M+, Void Weaver en raid.)
 - **Ombre (PTR 12.2)** : Halo part avec Forme du Vide, un talent raccourcit sa recharge de 30 s : aligner les bijoux sur ~1 min 30 [Zb9_H-18Ry8].
 - Donner l'Infusion de puissance au Chaman Amélioration pendant son Ascendance [k5t1WxEHuMo].
 
@@ -138,8 +199,34 @@ Conventions :
 - Duel contre paladin : Blur à l'avance au contact, garder le salto arrière contre l'étourdissement [cOr82Q8Leq0].
 
 ### Évocateur
-- Augmentation et Dévastation brillent en raid, peu en M+ (12.1.5) [NARw20LSu00] ; Augmentation trop faible en haute clé [zCmM6P12vrQ].
-- Préservation : voir contres JcJ.
+**Dévastation, PvE (saison 2)** [hOfzWNd7IZs]
+- **Ouverture multicible M+** : pendant que le tank regroupe, rester sous Hover et lancer Living Flame (pas Azure Strike, qui ralentit) ; une fois la menace prise : deux Deep Breath, Dragonrage, Tip the Scales avec Eternity Surge, Fire Breath rang 1, Mass Disintegrate, consommer les 20 charges de Charged Blast avec Pyre ; boucler sorts à charge, Mass Disintegrate, Pyre.
+- **Mono-cible** : un seul Deep Breath, Dragonrage, Tip the Scales sur Fire Breath ou Eternity Surge, Disintegrate en boucle, second Deep Breath avant la fin de Strafing Run, sorts à charge dès qu'ils reviennent.
+- **Réflexes** : Deep Breath prêt avec des Mass Disintegrate en réserve : souffler d'abord (+20 % de dégâts des sorts d'essence) ; à court d'essence, Living Flame instantané (Burnout), sinon en multi Azure Strike plutôt qu'un Living Flame incanté ; une charge de Hover par mécanique de déplacement (Deep Breath en rend une, Time Spiral donne un déplacement au groupe) ; relancer Disintegrate après l'avant-dernier repère pour reporter un tic, jamais couper Mass Disintegrate (gain très faible).
+
+**Dévastation, JcJ (saison 2)** [oeAnlxBcxpw]
+- **Build (partiel)** : Scalecommander plutôt que Flameshaper (Slipstream rend une charge de Hover avec Deep Breath) ; Forger of Mountains contre les mêlées (préférence de l'auteur), Innate Magic, Strafing Run, Imminent Destruction, Hardened Scales. Talents JcJ : Scouring Flame et Obsidian Mettle par défaut ; Time Stop en solo ; Chrono Loop surtout en champ de bataille à drapeau ; éviter Divide and Conquer et Dream Walker's Embrace (jugés mauvais ou bugués).
+- **Stats** : 4 pièces, maîtrise partout, ~30 % de polyvalence, un peu de hâte ; gemme -5 % de dégâts sous contrôle plutôt que Precognition.
+- **Burst** : sous Hover, Disintegrate pour monter Unrelenting Siege ; ennemis groupés et pas immobilisé : Dragonrage, Fire Breath rang 1, Tip the Scales + Eternity Surge, Deep Breath (Melt Armor : +20 % de dégâts d'essence), Mass Disintegrate sur les procs Essence Burst, second Deep Breath avant la fin de Strafing Run ; Unbound Flame pour un burst à la demande.
+- **Réflexe** : ennemi sous Sleep Walk près de la cible : lui tourner le dos (caméra) avant Mass Disintegrate.
+
+- **Méta** : Augmentation et Dévastation brillent en raid, peu en M+ (12.1.5) [NARw20LSu00] ; Augmentation trop faible en haute clé [zCmM6P12vrQ].
+**Préservation, PvE (saison 1)** [j7rqV8jO1CI]
+- **Build (partiel)** : M+ Chronowarden ; raid Flameshaper (soin de zone) ou Chronowarden (soin ciblé). M+ : Stasis, deux charges de Verdant Embrace, Temporal Barrier pour débuter (Nozdormu's Teachings ensuite). Stats raid : maîtrise 1200-1400, puis critique, hâte ; M+ : maîtrise 1100-1200, 15 à 20 % de hâte, reste en critique, la polyvalence vaut plus en haute clé. Huile de phénix ; flacon maîtrise en raid, critique ou polyvalence en M+.
+- **M+** : Dream Breath, Temporal Anomaly ou Echo à la main, puis Reversion (Merithra's Blessing) ; proc sans Dream Breath : Echo puis Reversion ; sinon Echo sur les alliés puis Verdant Embrace sur soi ; Essence Burst en Emerald Blossom (Twin Echoes) ; Living Flame seulement pour les dégâts.
+- **Raid** : Dream Breath, Temporal Anomaly puis Echo (l'inverse écrase la durée des Echo), Reversion au moment des dégâts ; Stasis (Dream Breath, Temporal Anomaly, Echo) pour un 2e pic ; Verdant Embrace seulement sur soi ; Flameshaper : deux charges de Dream Breath et Fire Breath rang 1 pour les Essence Burst.
+- **Réflexes** : avant plusieurs saignements, stocker trois Cauterizing Flame dans Stasis, les relâcher puis dissiper encore (4 cibles, ou 2 fois le tank) ; Verdant Embrace sur soi sauf position sûre de l'allié.
+
+**Préservation, JcJ (saison 2)** [0Gsnn45r0p4] [oaFwLgIcduY]
+- **Build (partiel)** : Flameshaper, Innate Magic plutôt qu'Instinctive Arcana (essence), Tailwind pour la mobilité, Verdant Embrace gardé, dégâts via Disintegrate et Essence Burst [0Gsnn45r0p4]. Hâte et polyvalence selon préférence, Arcane Weave sur deux pièces fabriquées (pas les anneaux), 4 pièces (Verdant Embrace donne toujours Essence Burst), talents JcJ Emerald Communion + Nullifying Shroud + un au choix, Energy Loop si manque de mana [oaFwLgIcduY]. **⚠ Nuance** : Chronowarden avec de l'expérience (plus agressif), sinon Flameshaper [oaFwLgIcduY] ; EliteDamit joue Flameshaper [0Gsnn45r0p4].
+- **Ouverture** : Echo sur les deux alliés, se placer pour toucher tout le monde avec Dream Breath, Stasis sur le 2e cycle de Dream Breath (toujours un Dream Breath précédé d'Echo dedans), puis attaquer plutôt que sur-soigner [0Gsnn45r0p4]. **⚠ Contradiction** : pas de Stasis dans la salle de départ [0Gsnn45r0p4] contre Stasis activée dans la salle de départ avec deux Dream Breath chargés stockés, le 3e sort à l'ouverture, macro d'annulation [oaFwLgIcduY].
+- **Réflexes** : sortie de contrôle avec un allié très bas : Time Dilation d'abord (hors global) puis les soins sur la durée ; on peut aussi la poser avant un contrôle, puis prévoir les dégâts différés [0Gsnn45r0p4]. Verdant Embrace (soin, mobilité, Nullifying Shroud) consomme les Dream Breath : le doubler avec Echo seulement pour sauver quelqu'un [0Gsnn45r0p4]. Allié avec Echo très touché dans les 5 dernières s : Reversion (Golden Hour rend 15 % des dégâts récents, doublé par Echo) [oaFwLgIcduY]. Plus gros soin (Flameshaper) : Reversion active, Echo Dream Breath, puis Echo + Verdant Embrace (consomme 8 s du Breath au lieu de 4) [oaFwLgIcduY].
+- **Placement (soigneurs)** : hors ligne de vue ou de portée de ce qu'on veut éviter, distance maximale en défense, n'avancer que pour placer un contrôle (ex. peur du Prêtre) [0Gsnn45r0p4].
+
+**Augmentation, JcJ (saison 2)** [wN3LstaOuqg]
+- **Build** : Scalecommander plutôt que Chronowarden ; polyvalence/hâte (37 % polyvalence, plus de 29 % hâte) ou critique/hâte, éviter la maîtrise ; Echoing Strike avec Azure Strike plutôt que Living Flame ; Seismic Slam avec Forge of the Mountain ; Walloping Blow pour enchaîner Tail Swipe et Landslide ; Draconic Attunements ; éviter Molten Blood et Blistering Scales (purgé trop facilement).
+- **Ouverture / burst** : avant les portes, buffs et Source of Magic sur le soigneur ; Prescience sur un allié et sur soi ; Ebon Might, Fire Breath ; Breath of Eons, Tip the Scales, Upheaval et Landslide pour étourdir ; vider les Mass Eruption pendant Temporal Wound ; entretenir Ebon Might et les sorts renforcés pour raccourcir Breath of Eons.
+- Contres : voir A2.
 
 ### Compositions M+ (méta)
 - **Compo physique** (25 septembre, avant mi-patch) : Moine Maître brasseur + Chaman Restauration + Guerrier Armes + un parmi Marche-vent, Farouche, Hors-la-loi, Vindicte [8oo2DV7_K5U].
@@ -155,8 +242,15 @@ Conventions :
 - **Contre Chasseur de démons Dévastation (Rain from Above)** : couper la ligne de vue pendant le vol, sinon défensif ; le punir à l'atterrissage (peu de polyvalence) [1ZsZE5QDN9o].
 - **Contre mage Arcanosphere** : repérer le mage qui charge (surtout après Éveil des arcanes), l'interrompre ou le contrôler ; sinon quitter la ligne droite ou changer de hauteur [kQCF3tPgB-E].
 - **Contre mage (arène, Chaman Amélioration)** : user d'abord ses Blocs de glace par la pression, puis Ascendance [aeDiVswQKDI].
+- **Contre lanceurs (Démoniste Destruction, Chasseur de démons Dévoreur), en Évocateur Augmentation** [wN3LstaOuqg] : sur Collapsing Star ou Chaos Bolt, Tail Swipe puis Landslide ; l'étourdissement Upheaval + Landslide ne se dissipe pas (bijou ou immunité forcés) ; attention au renvoi de sort (Guerrier, Nether Ward du Démoniste) ; Sleepwalk ensuite puis pilier ; repositionner avec Wing Buffet.
+- **Contre Chaman (Grounding Totem), en Chasseur** [J-xgx-vzxPQ] : ne pas annoncer le piège par Intimidation si le Chaman peut répondre ; ralentir avec Concussive Shot et piéger à la main, ou poser Tar Trap pour faire sortir le totem avant ; profiter du ralentissement pour piéger avec Bestial Wrath.
 - **Contre Évocateur Préservation porteur de drapeau** : pas seul ; protéger d'abord son porteur ; focus coordonné avec Solar Beam, Spear of Bastion et les recharges ; ramener le drapeau après [Nkcjs-wgxPc].
 - **Contre Chasseur** : purger son Master's Call [5XWCKEaFMZE].
+- **Contre Chasseur ou Paladin Vindicte (Prêtre Ombre)** : surveiller son soigneur en ouverture ; Mass Dispel sur Hammer of Justice ou Freezing Trap, incanté hors de vue des interruptions ; garder la première utilisation pour l'ouverture [kdPyQysDl1I].
+- **Contre Druide Restauration (Prêtre Ombre)** : ne pas foncer au début (laisser expirer ses soins s'il est camouflé) ; changer souvent de cible, effets sur les trois ennemis ; purger Lifebloom à une charge ; pas de grosse recharge quand il approche en félin (étourdissement) ; à court de mana, contrôler ses DPS plutôt que lui [kdPyQysDl1I].
+- **Contre RMP (Voleur/Mage/Prêtre), en Évocateur Dévastation** : Time Stop au lieu d'Obsidian Mettle, pour bloquer leur enchaînement sur vous ou votre soigneur ; dissiper l'Alter Time du mage [oeAnlxBcxpw].
+- **Paladin Vindicte, Protection ou Spellwarding** : deux physiques = Blessing of Protection ; deux lanceurs = Spellwarding ; mixte avec dissipation offensive adverse = Spellwarding (indissipable), sans = Protection ; jamais Protection contre un Mage (vol de sort) ; contre Druide Farouche, Protection retire les saignements [ECM-1WAXQhg].
+- **Paladin contre Mage** : macro qui annule Blessing of Freedom ; Freedom pour sortir de l'enracinement puis l'annuler aussitôt (vol de sort) ; la garder contre Snowdrift [ECM-1WAXQhg].
 - **Contre Voleur camouflé** (Silvershard Mines) : totem d'entrave sur le pont, il attrape même camouflé [5XWCKEaFMZE].
 - **Contre un soigneur qu'on ne tue pas** (sans réduction de soins ni contrôle) : le lâcher et aller sur un chariot [5XWCKEaFMZE].
 - **Duels** : DH contre paladin, Blur à l'avance + garder le salto [cOr82Q8Leq0] ; prêtre contre DK, un silence pendant sa pression laisse le temps de se soigner [cOr82Q8Leq0].
@@ -181,6 +275,7 @@ Conventions :
 **Le Val aveuglant / The Blinding Vale** [5ECJKm1PRww]
 - Trash : interrompre le Hurlement des colibris (peur 12 s), les trois packs sont liés (longer le bord droit), attention au projeteur ; monstre renforcé par la graine = insensible aux contrôles et se soigne 5 % / 2 s : le focus ; Gueule épine : remonter le tank à 100 % pour retirer le saignement.
 - Boss 1 : interrompre, ne pas se superposer ni rester entre les fleurs, sortir avant l'éventail, absorber faisceaux et champignons.
+- Lightwarden Ruia (nom anglais tel qu'entendu ; rang du boss non précisé), saignement Grievous Thrash : il ne part qu'à 100 % de vie, donc remonter les cibles une ou deux à la fois ; alterner Divine Hymn et Apotheosis sur les vagues ; sans grosse recharge, potion pour soi, Guardian Spirit sur un allié, Serenity sur un autre ; garder des charges pour chaque vague [Sn_-UIyLnhY]. (Concorde avec « Gueule épine : remonter le tank à 100 % pour retirer le saignement » [5ECJKm1PRww].)
 - Boss 2 (placement) : se rapprocher avant le piétinement sans racine dans le dos ; détruire les zones ; la cible kite le boss dans les racines ; sous 50 %, défensifs sur le rugissement.
 - Boss 3 (changeur de forme) : tuer les petits loin du milieu ; interrompre Courroux ; s'écarter avec les orbes ; remonter tout le monde à 100 % au changement de forme ; sous 35 % tout se combine.
 - Dernier boss : groupés au contact ; ramasser les orbes avant qu'elles touchent le boss (+10 % dégâts/soins, dégâts continus) ; en très haute clé, 4 cumuls peuvent tuer un DPS, le soigneur en prend ; souffle orienté sur les adds. Groupe très organisé : prendre les orbes une par une pour garder le bonus pendant tout le burst.
@@ -210,6 +305,8 @@ Conventions :
 - Dernier mini-boss : rotation d'interruptions sur les chaînes d'éclairs, séismes au bord, totems détruits.
 - Dernier boss : esprits d'ours toujours dans le même coin ; derrière le bouclier de Zul'jarra (-80 %) ; sortir pour le dernier coup (gros défensif tank) ; en transition, intercepter les ours rouges avec une rotation d'immunités.
 
+**Ruby Life Pools (nom anglais tel qu'entendu)** : premier boss, poser Blessing of Freedom sur le tank avant les cumuls des petits dragons [w4MTlSOTaLM].
+
 **Murder Row** [l6bJ-pcX-h4] : malédiction du démoniste dissipée par druide ou mage ; sinon le maudit se regroupe pour partager ; ne pas mourir maudit (garde funeste).
 
 **Donjon(s) non nommé(s)** (+24 et premier +23 mondial)
@@ -227,7 +324,7 @@ Conventions :
 - P3 : rester dans la lumière des cristaux ; sur Archange sombre, un seul porteur active la barrière (99 %), puis quitter le quart détruit ; esquiver les constellations ; en héroïque, remplir les grosses sphères avec un défensif en alternant.
 
 **Venomous Abyss (saison 2, nom anglais tel qu'entendu)**
-- Twin Fang(s) (nom incertain : singulier ou pluriel) : interrompre, partager les absorptions au sol, esquiver les vagues, tuer les adds avant leur 2e rayon, éviter les morts (orbes en plus) [C9AQaiKbUEg] ; en mythique, rotation de 14 interruptions gérée par une macro de ping qui désigne le suivant [i_-gE4p9Ngo].
+- Twin Fang(s) (nom incertain : singulier ou pluriel) : interrompre, partager les absorptions au sol, esquiver les vagues, tuer les adds avant leur 2e rayon, éviter les morts (orbes en plus) [C9AQaiKbUEg] ; en mythique, rotation de 14 interruptions gérée par une macro de ping qui désigne le suivant [i_-gE4p9Ngo] ; soin des affaiblissements qui explosent (Paladin Sacré) : voir Paladin [w4MTlSOTaLM] (l'entrée dit « Twin Fangs » sans nommer le raid).
 - Malacrass : briser le bouclier d'Eternal Nightfall avec des recharges prévues [C9AQaiKbUEg].
 - Œufs : deux porteurs ne doivent pas se croiser [C9AQaiKbUEg].
 
@@ -352,10 +449,18 @@ Tout est provisoire. Les points PTR sont déjà rangés par classe dans la parti
 - Formation de monture gratuite (quête) [c82NazjzRRQ].
 
 ### Chasseur
+**Leveling (talents, partiels)** [iWfQci7IQpc]
+- **Maîtrise des bêtes** (conseillée pour monter) : Endurance Training, Deadly Aspects (Improved Aspect of the Monkey seulement si le familier meurt), 2 points Aspect of the Cheetah vers 18-19, Bestial Swiftness au 20, 4 Unleashed Fury, Ferocity, 5 Frenzy, Intimidation, Spirit Bond, jusqu'à Bestial Wrath.
+- **Précision** (Aimed Shot au niveau 20) : Lethal Attacks, Careful Aim (surtout avec de l'Intelligence), Rapid Killing, Efficiency ou Improved Stings, Trueshot Aura, 4 Mortal Shots, Rapid Recuperation, Scatter Shot, dernier point de Mortal Shots ; vers 33, Deadly Aspects en Maîtrise des bêtes.
+- **Survie** (devenue une spé de mêlée ; Wyvern Sting a disparu) : Deflection, Savage Strikes, Entrapment (bloque un groupe 3 s), Deterrence, Surefooted, Improved Wing Clip puis Counterattack seulement si vous tankez, la nouvelle frappe à +30 % de vitesse dès que possible, Resourcefulness, Expose Prey, Lightning Reflexes, Lacerating Strikes avec Mongoose Bite.
+- **Réflexes** : touche pour l'attaque du familier, vérifier qu'il connaît Growl, l'envoyer avant de tirer ; mana : pas de Serpent Sting sur une cible qui meurt, pas de spam d'Arcane Shot, profiter des 5 s sans incanter [iWfQci7IQpc].
 - Zone morte toujours présente : surveiller la distance, envoyer le familier, Feindre la mort [ol4GLfQNw-g]. Nourrir le familier (satisfaction comme à l'origine) [7_WZZj8Wsk4]. Race : nain (toucher) [dQIL2QyMIh4] ou orc [cym48aVpt9U].
 
 ### Prêtre
-- Rien de propre à la classe, hors règles générales des lanceurs de sorts.
+**Sacré / Discipline JcJ, champs de bataille (niveau 60 ; version Forever déduite du contenu, partiel)** [7ZVXIQuNOHM]
+- **Build** : Discipline Twin Disciplines, Silent Resolve, Martyrdom, un point de moins en Mental Agility pour Soul Warding ; Sacré Improved Renew, 4/5 en critique, Divine Fury, Holy Nova, Improved Healing, 4/5 Spiritual Guidance, Spiritual Healing, Prayer of Mending (jugé plus fort que Penance) ; variante Discipline : Penance à la place de Prayer of Mending.
+- **Plan** : Sacré, Prayer of Mending à chaque recharge, relancé par Lesser Heal ou Holy Nova rang 1 ; Discipline, Penance à chaque recharge ; Renew entretenu ; boucliers en avance ou contre la réduction de soins ; Flash Heal en urgence ; rester derrière son groupe, ne pas s'avancer pour fear.
+- **Équipement** : enchantements d'endurance (1 point = 15 PV) ; baguette rapide pour les totems et les fins de vie.
 
 ### Races (avis des streamers, équilibrage mouvant)
 - JcJ : gnome et nain très hauts (Alliance), tauren et orc (Horde) [1DnzFpJjlDk] ; humain, mort-vivant et gnome très bien notés, Skyborne faible, troll peu utile hors Prêtre et Mage [cym48aVpt9U].
@@ -403,6 +508,7 @@ Tout est provisoire. Les points PTR sont déjà rangés par classe dans la parti
 
 - **Mage Arcanes, leveling (état au niveau 21, partiel)** [rvnpMOoTMWI] : 5 Improved Channeling, 2 Missile Barrage, 3 Arcane Concentration, Arcane Blast, Arcane Subtlety, finir Arcane Concentration, puis portée ou Improved Counterspell, Arcane Meditation, Présence spirituelle. Rotation : Déflagration des arcanes (2 charges max), Projectiles sur Missile Barrage tout de suite, baguette pour finir. Monstre dangereux : Éclair de givre, Déflagration, proc, Déflagration, Nova de givre et distance, Projectiles.
 - **Mage Arcane/Feu JcJ « canon de verre » (partiel)** [hQqGnMic3zI] : Arcane Blast, Missile Barrage, Presence of Mind + Arcane Power, Improved Counterspell ; Feu : Incineration, Flame Throwing, Ignite, Improved Fire Blast (jusqu'à 41 m), Impact au fil du toucher ; pas d'Ice Block ni d'Ice Barrier. Plan : rester derrière le groupe, Fire Blast à chaque recharge (accélère Pyroblast), Pyroblast accéléré, reculer si on fonce sur vous. Interrompu en Feu : continuer en Arcane.
+- **Prêtre Ombre JcJ, champs de bataille (« Forever probable, niveau 60 d'après la vidéo », talents seulement)** [WMH1IQ5XyAc] : arbre Ombre : Shadow Focus (toucher), Blackout, Shadow Word: Pain prolongé, Shadow Reach, Improved Psychic Scream, Improved Mind Flay, Shadow Weaving, Vampiric Embrace, Silence, Devouring Contagion, Darkness, Shadowform. Arbre Discipline « solide » : Twin Disciplines, Silent Resolve, Martyrdom, Mental Agility plutôt que Meditation (peu d'Esprit sur l'équipement JcJ), Improved Power Word: Shield, Improved Inner Fire, dernier point en Soul Warding plutôt qu'Inner Focus. But : rester longtemps en Shadowform. (Concorde avec la partie Discipline de [7ZVXIQuNOHM].) Pas de rotation.
 - **Mage, burst en monde ouvert** : cumuler Arcane Power (+30 %), Eureka et l'intelligence avant de frapper [6lztfauSJgc].
 - **Quête de classe Chaman (50+)** : ruines des montagnes d'Alterac ; acheter les éléments à l'hôtel des ventes (~2 po) ; œil et griffe dans les Maleterres de l'ouest ; au Temple englouti, après deux boss, six mini-boss trolls (2 plumes ambre, 2 bleues, 2 vertes) ; donne mains, bijou et bâton [3v2BRIGkm8g].
 - **Or** : prendre la récompense de quête qui se vend le plus (50 pa à 2 po d'écart) ; n'acheter que les sorts utiles, revendre tissu et verts, l'or rentre vite vers 37-40 [CU_nJrTm85o] ; donjons + revente, minage et pêche, vendre les matériaux demandés (essences), éviter enchantements et réinitialisations [cfB7uh1Jc7o] ; garder les minerais pour plus tard ; Dépeçage dès le départ (Ingénierie trop chère au début) ; pêche à 150 puis coffres à la Baie-du-Butin (astuce non vérifiée) [yNa_7B3bQko].
@@ -412,11 +518,16 @@ Tout est provisoire. Les points PTR sont déjà rangés par classe dans la parti
 ## Noms incertains ou orthographes variables
 - « Tailbound » (mode), « Witch », « Slayer » (classes du mode) [plwFKQ1rBWw].
 - « Liadrin » (boss final) [vZcg0z00X30].
-- « Twin Fang » / « Twin Fangs » [C9AQaiKbUEg] [i_-gE4p9Ngo].
+- « Twin Fang » / « Twin Fangs » [C9AQaiKbUEg] [i_-gE4p9Ngo] [w4MTlSOTaLM].
+- « Ruby Life Pools » (donjon, nom anglais tel qu'entendu) [w4MTlSOTaLM].
+- [WMH1IQ5XyAc] : « Forever probable », version non certaine.
 - « Skyborne » / « Skyborn » (race Forever) [cym48aVpt9U] [dQIL2QyMIh4].
 - « Le Val aveuglant » = « The Blinding Vale » ; « Voidscar Arena » = « l'arène de la Cicatrice du Vide » (même lieu selon les entrées) [5ECJKm1PRww] [qyQ4UilUC30] [gNtDE2Klx0o].
 - Donjons non nommés : [EZ30DgyUAHs] [JbqP-XJ-2Qc] (beaucoup d'ours ; pas de lien sûr avec L'antre de Nalorakk).
-- Noms anglais tels qu'entendus : Venomous Abyss, Malacrass, Eternal Nightfall, Trovehunter's Bounty, Coil Isle, Arcanoweave, Omnium Folios.
+- Noms anglais tels qu'entendus : Venomous Abyss, Malacrass, Eternal Nightfall, Trovehunter's Bounty, Coil Isle, Arcanoweave, Omnium Folios, Coiled Altar (boss) [Jpkqk31FKPY], Soulcoiler Ritual Vessel (bijou du 1er boss du raid) [z_K76xUjoxI], Lightwarden Ruia (boss du Blinding Vale) [Sn_-UIyLnhY].
+- « Execution Sentence » mal transcrit dans les sous-titres de [ibqrxJdyUNs].
+- Héros du prêtre : « Void Weaver » / « Voidweaver » (même nom, deux graphies) [2_zNT-PJDX8] [kdPyQysDl1I] [mYt-nBOsKus].
+- [7ZVXIQuNOHM] : version (Forever) déduite du contenu, pas dite.
 
 ## Classes sans build ou sans plan
 
@@ -424,10 +535,10 @@ Liste de référence : les classes citées dans les entrées.
 
 **Retail** (build = talents/stats ; plan = rotation ou plan de jeu)
 - **Guerrier** : Armes complet. Fureur sans build ni plan (PTR seulement). Protection sans build ni plan.
-- **Paladin** : aucune spé avec build ou plan (Vindicte, Sacré, Protection : avis de méta seulement).
-- **Chasseur** : aucun build ni plan (Survie : notes PTR seulement ; Maîtrise des bêtes, Précision : rien).
+- **Paladin** : Vindicte complet (PvE et JcJ). Sacré complet (M+ et raid, dont Twin Fangs). Protection sans build ni plan.
+- **Chasseur** : Précision complet (PvE et JcJ). Maîtrise des bêtes complet (build partiel, rotation PvE, JcJ). Survie : rotation Retail sans talents ni stats + notes PTR.
 - **Voleur** : Assassinat (JcJ) complet. Finesse et Hors-la-loi sans build ni plan.
-- **Prêtre** : aucun build ni plan.
+- **Prêtre** : Discipline et Sacré complets (M+ et raid). Ombre : plan JcJ sans talents ni stats ; rien en PvE.
 - **Chevalier de la mort** : Impie a un build partiel (pas de rotation détaillée). Givre et Sang sans build ni plan.
 - **Chaman** : Amélioration complet. Élémentaire et Restauration sans build ni plan.
 - **Mage** : Arcanes et Feu en JcJ seulement (builds expérimentaux). Givre rien. Aucun build PvE.
@@ -435,7 +546,7 @@ Liste de référence : les classes citées dans les entrées.
 - **Moine** : Maître brasseur complet. Marche-vent et Tisse-brume sans build ni plan.
 - **Druide** : Équilibre en JcJ seulement. Farouche, Gardien, Restauration sans build ni plan.
 - **Chasseur de démons** : Dévastation en JcJ seulement ; Devourer : plan PTR sans build. Vengeance rien.
-- **Évocateur** : aucun build ni plan (Dévastation, Préservation, Augmentation).
+- **Évocateur** : Dévastation complet en JcJ ; en PvE, rotation sans talents ni stats. Préservation complet (PvE saison 1, JcJ saison 2). Augmentation complet en JcJ ; rien en PvE.
 
 **Forever**
 - **Guerrier** : Protection, Armes, Fureur ont des builds ; pas de rotation Armes ni Fureur.
@@ -445,6 +556,6 @@ Liste de référence : les classes citées dans les entrées.
 - **Druide** : Équilibre plan sans build ; Farouche et Restauration rien.
 - **Paladin** : Protection et Vindicte : plan / conseil sans build ; Sacré rien.
 - **Démoniste** : Démonologie build partiel sans plan ; Affliction et Destruction rien.
-- **Chasseur** : aucun build ni plan.
-- **Prêtre** : aucun build ni plan.
+- **Chasseur** : builds de leveling (Maîtrise des bêtes, Précision, Survie) ; pas de build 60 ni de rotation.
+- **Prêtre** : Sacré et Discipline JcJ (build + plan, version déduite) ; rien en JcE ; Ombre : talents JcJ seulement, en version incertaine [WMH1IQ5XyAc], sans plan.
 - Aucun plan de donjon ou de raid sur Forever.

@@ -1,7 +1,7 @@
 # League of Legends : synthèse des conseils vidéo
 
-Sources : 6 lots (`knowledge/raw/lol/lot-001` à `lot-006.json`). Les ids des vidéos sont entre crochets. On indique le patch seulement quand la vidéo le donne. Sinon, on écrit « patch non dit ».
-Patchs cités : 26.22 [Q_XjbYd_X3s], 26.23 [7sPm19ibUxw] [gChOsJ69rsw], 26.24 [IHQomgAg2Q0] [4E0XmdP3X2A] [2ZQRG0KeXsA]. Une vidéo date apparemment d'une saison plus ancienne [3dtieJJ6W34].
+Sources : 8 lots (`knowledge/raw/lol/lot-001` à `lot-008.json`). Les ids des vidéos sont entre crochets. On indique le patch seulement quand la vidéo le donne. Sinon, on écrit « patch non dit ».
+Patchs cités : 26.22 [Q_XjbYd_X3s], 26.23 [7sPm19ibUxw] [gChOsJ69rsw], 26.24 [IHQomgAg2Q0] [4E0XmdP3X2A] [2ZQRG0KeXsA]. Une vidéo date apparemment d'une saison plus ancienne [3dtieJJ6W34]. Sans numéro de patch, quatre vidéos disent « saison 16 » [ppryenkYaNY] [xqm_f0x5ly4] [z8jp-YjOwI0] [kVBakko2qNk] et une « saison 2026 » [D7DemQewZqM]. Les lots 007 et 008 ne donnent aucun numéro de patch.
 Les noms d'objets et de runes sont gardés comme dans les sources, parfois en anglais, parfois en français.
 
 ---
@@ -19,6 +19,20 @@ Les noms d'objets et de runes sont gardés comme dans les sources, parfois en an
 **Cho'Gath top** [RJMZgqy6Jwo]
 - Très fort en lane, sauf contre un adversaire qui le kite beaucoup ou qui engage pendant que ses sorts rechargent. Jouer autour de ses sorts clés.
 - Si un combat est possible, ne pas dépenser le R sur un sbire : le garder pour l'échange contre le champion.
+
+**Kayle top** (partiel) [Sy2b45HjLHc]
+- Runes entendues avec certitude : Tempo mortel, Présence d'esprit, Coup de grâce, Tempête menaçante, Ossature.
+- Sorts d'invocateur : Fantôme et Saut éclair, sans Téléportation, donc garder ses PV hauts (voir « Contradictions »).
+- Objets : Dent de Nashor, puis Crépuscule et Aube, Flamme-ombre, Coiffe de Rabadon. Stimul-lame de Statikk possible très tard.
+- Contre Fiora : voir partie 2. Voir aussi Kayle en partie mid [Z57tMUTcvos].
+
+**Sett** (contre Kayle, haut niveau, partiel) [H-bkAWca18I]
+- Premier retour : pas de Tiamat. Phage et bottes, puis vie et dégâts (le bouclier du W grandit avec les PV).
+
+**Renekton et Jax AP** : seuil pour nettoyer vite les sbires à distance. Renekton au niveau 5 (E, Q renforcé, E). Jax AP avec une Baguette explosive et E rang 3 [tEJx0Dh-rBw].
+
+**Choisir ses champions top** [xqm_f0x5ly4]
+- Garder un choix à l'aveugle sûr, utile même dans un mauvais matchup (Renekton, Ornn, Sion, Rumble, Kennen, Malphite, Camille). Construire le reste autour de son style.
 
 **Meilleurs choix top** (patch 26.22) : Ornn, Malphite, Kayle [Q_XjbYd_X3s].
 
@@ -97,13 +111,30 @@ Les noms d'objets et de runes sont gardés comme dans les sources, parfois en an
 
 **Ekko** : en tête au mid au patch 26.22 [Q_XjbYd_X3s]. Contre Syndra : voir partie 2.
 
+**Viktor** (partiel) [8T6cI_EWaq4]
+- Téléportation. Fragment de vitesse de déplacement au lieu de la force adaptative. Faire évoluer le Q en premier dans la plupart des parties.
+- Objets : Chapitre perdu puis bottes. Ensuite Torche de feu noir avec Chaussures du sorcier, Tourment de Liandry, Sablier de Zhonya, Coiffe de Rabadon.
+- Q sur un sbire, se servir de la vitesse gagnée pour être à portée du E, toucher le champion, reculer.
+- Contre Skarner : interrompre sa charge (E) avec l'ultime. Timing délicat.
+- Plaque d'os contre les échanges d'Ekko [ueIsPs8onxI]. Matchups : voir partie 2.
+
+**Akali**
+- Contre Viktor [b0Uk1LZAOyQ] : Bouclier de Doran, Second souffle, Électrocution, Embrasement, fragment de vitesse de déplacement. Composants de puissance d'abord, puis Chaussures du sorcier et Pistolame Hextech. Zhonya contre les réinitialisations adverses, sinon dégâts (partiel).
+- Contre Malzahar [i-B-VubVvUQ] : Bouclier de Doran, Second souffle, Électrocution, Sandales de Mercure.
+- Viser avec le bord du Q : un peu plus de portée, et il ralentit à portée maximale [b0Uk1LZAOyQ].
+- Prendre tôt le balayeur (balise rouge) sur un assassin, pour retirer la vision avant de bouger [b0Uk1LZAOyQ].
+
+**Cassiopeia** : contre Syndra, voir partie 2 [kVBakko2qNk].
+
 **Ahri et Galio mid** : même plan. Nettoyer la vague, arriver le premier sur la voie latérale, puis rejoindre le combat dès que l'ultime est prêt [Z6xqaI1M1qM].
 
-**Composer son groupe de champions mid** [x4611gs-nc0]
+**Composer son groupe de champions mid** [x4611gs-nc0] [rxoVGk_W9eA]
 - Un champion neutre à prendre à l'aveugle (Orianna, Syndra, Ahri).
-- Un choix solide contre les assassins (Cassiopeia, Vex, Vladimir, Malphite).
+- Un choix solide contre les assassins : Cassiopeia, Vex, Vladimir, Malphite [x4611gs-nc0] ; Cassiopeia, Veigar, Vladimir, Malphite [rxoVGk_W9eA] (Vex ou Veigar : voir « Noms incertains »).
 - Un champion AD pour éviter une équipe tout en AP.
-- Vérifier qu'il colle au plan de l'équipe (engage ou poke).
+- Vérifier qu'il colle au plan de l'équipe (engage, poke, dive).
+
+**Sorts d'invocateur au mid (saison 16)** : grâce aux nouveaux bonus de retour, préférer Embrasement, Fantôme, Purge ou Fatigue. La Téléportation reste utile pour Veigar, Azir ou Twisted Fate [kVBakko2qNk] (voir « Contradictions »).
 
 ### Tireur (ADC, voie du bas)
 
@@ -160,6 +191,15 @@ Les noms d'objets et de runes sont gardés comme dans les sources, parfois en an
 - Utiliser la touche S pour s'arrêter net et rattraper les haches.
 - Plan : forcer les combats au milieu de partie. Il est dépassé vers 22-23 min. Avec le Nashor en jeu, rester groupé.
 
+**Lucian** (patch non dit, Booshi) [0mhBisHIlsE]
+- Sorts : commencer Q (voie lente) ou W (agression aux niveaux 1-2). Monter Q, puis W, puis E.
+- Runes : Attaque soutenue, Présence d'esprit, Coup de grâce. Légende : Alacrité avec des bottes d'attaque ou de hâte, Lignée si l'on prévoit des Coques en acier renforcé (trois AD en face). Avec Nami contre une composition à poke : Premier coup, Brassard de mana et Brûlure en secondaire (partiel).
+- Objets contre mêlée ou courte portée : Faucheur d'essence, bottes juste après, Lamescintille de Navori, Lame d'infini, Dominik ou Rappel mortel, puis Soif-de-sang et Ange gardien. Couperet noir possible pour les PV, sauf si l'on est la seule source de dégâts.
+- Contre une composition à longue portée et fragile : Faucheur d'essence, Lame d'infini, pénétration d'armure, puis adapter (pas de Navori en 2e). Avec Nami contre une équipe fragile : Lame tempête, Canon ultrarapide, Lame d'infini, pénétration, Soif-de-sang, Ange gardien.
+- Mécanique : une attaque de base après chaque sort (passif, et recharge du E réduite). Ouvrir avec W est plus sûr qu'avec E.
+- Supports : Milio en premier, puis Braum, Rakan, Taric, Leona, Thresh. À éviter : Lulu, Brand, Vel'Koz, Morgana.
+- Matchups : voir partie 2.
+
 **Corki** (patch 26.23, partiel) [gChOsJ69rsw]
 - Faucheur d'essence, puis Le Collecteur (équipe fragile) ou Hexoptics C44 (tanks), puis Lame d'infini. Pas de Force de la Trinité.
 
@@ -195,11 +235,42 @@ Les noms d'objets et de runes sont gardés comme dans les sources, parfois en an
 **Choisir le support selon l'ADC** (patch 26.24) [4E0XmdP3X2A]
 - Avec Jhin : Vel'Koz ou Zyra. Avec Kai'Sa ou Miss Fortune : Galio. Avec un hyper carry comme Jinx : Janna ou Nami.
 
-**Lulu** : très forte au niveau 1. Contre une voie à soins (Soraka), son avantage s'efface vers les niveaux 3-4 [yjv_YQnra_k].
+**Choisir son type de support**
+- Six types : enchanteur, engage, gardien, grappin, mage, atypique. Engage, gardiens et grappins sont favoris contre les enchanteurs. Les enchanteurs sont favoris contre les mages et les atypiques. Ce qui réduit la distance bat les mages. Les gardiens cèdent la voie mais gagnent les longues parties. Le champion compte plus que le type (statistiques Master et plus) [D7DemQewZqM].
+- Selon le rang : de Fer à Or, les mages (Brand, Zyra, Lux) sont autonomes et les enchanteurs profitent des parties longues. À partir de Diamant, engageurs et enchanteurs valent plus. Un champion maîtrisé reste préférable [msXkKk8xIsc].
+- Accorder le support à l'ADC : pas d'engage si l'ADC ne veut pas se battre tôt. Gardien avec un ADC qui monte en puissance (Braum avec Aphelios). Ezreal avec Nautilus s'accorde mal [D7DemQewZqM].
+
+**Lulu**
+- Très forte au niveau 1. Contre une voie à soins (Soraka), son avantage s'efface vers les niveaux 3-4 [yjv_YQnra_k].
+- Rune : Invocation d'Aery (le poke vaut plus que Gardien). Objets au choix : Creuset de Mikaël, Encensoir ardent, Chant de guerre de Shurelya, Rédemption. Avec un hyper carry (Tristana) : Encensoir ardent puis Vœu du chevalier. Ne pas rusher la Pierre de lune (partiel) [eTbcaloqDEQ].
+- Quand l'ennemi avance pour un dernier coup, une attaque puis reculer aussitôt [eTbcaloqDEQ].
+- Contre Akali : E sur elle dans son voile pour la voir [eTbcaloqDEQ].
+
+**Nami** [HZNsDmD-ycQ] sauf mention
+- Rune : Invocation d'Aery. Mandat impérial pour le contrôle, ou Échos d'Hélia pour les soins. Compléter avec Traîneau du solstice ou Façonneur de rêves (partiel).
+- Avec Lucian : E sur lui, puis bulle sur la cible ralentie, de préférence le long d'un mur. La bulle sert au suivi, pas à l'engage.
+- Voie gagnée : garder le mana du W pour toucher l'ennemi plutôt que soigner un allié peu blessé.
+- Ultime de loin, à travers les alliés et le long d'un mur.
+- Faire rebondir le W depuis soi ou un allié vers l'ennemi, pour ne pas attirer les sbires [DKmUP1rmpEY].
+
+**Alistar** : avoir deux charges de E avant le combo W puis Q, pour enchaîner l'étourdissement [DKmUP1rmpEY].
+
+**Blitzcrank** : contre une cible avec ténacité et Flash, grappin, puis ultime (silence), puis E [DKmUP1rmpEY].
+
+**Zyra support** : faire pousser les plantes loin de la vague, derrière les sbires à distance. Toucher un ennemi les force à le cibler [DKmUP1rmpEY].
+
+**Soraka et Lux** : contre des tireurs qui punissent mal, Soraka lance son E dès qu'il est prêt (Aery, Brûlure, Brassard de mana). Le E de Lux est invisible si son centre est dans un mur ou un buisson [DKmUP1rmpEY].
+
+**Milio** : contre beaucoup de soins, un Orbe de l'oubli (800 or) étend la réduction des soins aux attaques des alliés via le passif [DKmUP1rmpEY].
 
 **Nautilus** (avec Varus) [Uf1B_FcCy5Q]
 - Ne pas superposer les contrôles : Q une fois la cible ralentie par le E de Varus, laisser finir la projection, W après une attaque pour en remettre une.
 - Plan d'un support d'engage : aider à prendre le niveau 2, écraser la 3e vague (celle du canon), rentrer ou laisser revenir la vague, engager quand la vague est de son côté ou au milieu.
+- Combo selon le Flash adverse : s'il l'a, grappin, E pendant l'animation, attaque, W. Sinon, grappin, attaque, W, puis E pour ralentir à la fin de l'immobilisation [DKmUP1rmpEY].
+
+**Support d'engage (Camille, Alistar, Rell) qui subit le poke** [mUwoolyjJxk]
+- Laisser la vague venir, nettoyer la vision de la rivière au Brouilleur, se placer sur le flanc côté rivière, simuler des engages pendant que l'ADC farme, engager dans le dos si l'ennemi plonge sur l'ADC.
+- Engager seulement si l'ADC peut suivre, pas s'il farme sous la tour [msXkKk8xIsc]. Préférer des actions simples que les alliés comprennent d'un coup d'œil, surtout en bas niveau [qGaXQVWLgq4].
 
 **Vision du support**
 - Au début, si le duo est plus fort aux niveaux 1-2 : prendre le Brouilleur (« sweeper »), nettoyer le buisson du milieu, puis avancer au 3e buisson. Sinon, seulement le baliser [yjv_YQnra_k].
@@ -207,10 +278,29 @@ Les noms d'objets et de runes sont gardés comme dans les sources, parfois en an
 - En retard (vague poussée vers soi) : la balise de contrôle va dans le buisson de gank, quand le jungler est proche [mpckGezqdtE].
 - Balisage profond : balayeur d'abord, poser par-dessus le mur, avancer de balise en balise, garder un chemin de retour éclairé [yJU3a_VnWso].
 - Seul vivant et ennemis invisibles : attendre 15 à 30 s avant d'aller baliser [yJU3a_VnWso].
+- Ne pas partir baliser en profondeur tant que la vague mid n'est pas poussée. Pousser, attendre qu'un ennemi se montre, puis baliser avec l'équipe [z8jp-YjOwI0].
+- Balises de contrôle : tôt seulement si l'on est devant et qu'on peut la protéger. Après la quête, repartir avec deux, sans retarder un composant important [z8jp-YjOwI0]. Après la quête, en acheter à chaque retour [D7DemQewZqM].
+
+**Règles du support**
+- Rester en voie jusqu'au niveau 5. Si l'ADC rentre, rentrer ou aller baliser. S'il est mort, prendre ou retenir la vague. Être à l'objectif environ une minute avant le dragon ou les larves [D7DemQewZqM].
+- Charges de l'objet de support (saison 16) : les garder pour exécuter deux sbires et passer niveau 2 à la 2e vague, ou donner à l'ADC un sbire qu'il ne peut pas atteindre. Ne pas rester longtemps à trois charges [z8jp-YjOwI0].
+- Laisser plaques et tours au carry : l'or est partagé entre alliés proches et la tour devient plus résistante avec plus de monde [z8jp-YjOwI0].
+- Additionner les PV du duo : si le vôtre est plus haut, le joueur en forme avance pendant que le blessé reste derrière [z8jp-YjOwI0].
+- Après le niveau 6 : ne pas dépenser l'ultime dans un simple 2 contre 2. Le garder pour une action avec le jungler ou le mid [mUwoolyjJxk]. Se placer côté rivière de la voie pour aider le bot, suivre le jungler ou rejoindre le mid [mUwoolyjJxk].
+- Quand partir de la voie : comparer ce que perd l'ADC et le gain probable ailleurs. Ne pas partir si la vague s'éloigne de l'ADC ou si une grosse vague va s'écraser sous sa tour. Si l'ADC est le seul allié fort, rester avec lui [z8jp-YjOwI0].
+- Milieu de partie : action, retour à la base, action suivante. Le support rentre presque sans coût [qGaXQVWLgq4]. Ne pas rester collé à l'ADC au mid : poser la vision des flancs, puis aider les côtés avec le jungler [eTbcaloqDEQ]. Harceler un laner qui doit retourner à sa vague [qGaXQVWLgq4].
+- Voie confuse et PV bas : rentrer, pour revenir plein PV et rendre l'engage clair [qGaXQVWLgq4].
 
 ---
 
 ## 2. Matchups et contres
+
+**Top**
+- Kayle contre Fiora : ne pas l'approcher au début, laisser la vague venir sous sa tour, Ossature, attendre le niveau 6, garder la vague gelée près de soi, chercher les longs combats avec Tempo mortel, accélérer dès le niveau 11 [Sy2b45HjLHc].
+- Sett contre Kayle (Grand Master) : niveaux 1-3, échanger fort et lui interdire la vague. Forcer son Flash avant le 6, la plonger sous tour dès le 6, geler, se placer entre elle et sa tour à son retour pour forcer sa Téléportation. Continuer jusqu'au niveau 11 [H-bkAWca18I].
+- Contre Kennen : attendre les Sandales de Mercure. Contre Warwick : réduction des soins (Gilet de ronces, Appel du bourreau) ou Embrasement [tEJx0Dh-rBw].
+- Matchup inconnu : céder les premières vagues en prenant l'expérience, jouer sur la vague qui revient, tester un échange près de sa tour ou avec la Téléportation, repérer son pic de force [tEJx0Dh-rBw].
+- Contre un top à distance qui aura forcément la poussée : prendre le moins de dégâts possible, ne pas contester, le laisser attaquer (ses attaques attirent vos sbires et gênent son retour anticipé), farmer sous la tour, puis poussée lente sur le rebond ou all-in au niveau 3 si l'on gagne [xqm_f0x5ly4].
 
 **Jungle**
 - Mordekaiser bat Wukong et Volibear [IHQomgAg2Q0].
@@ -227,6 +317,12 @@ Les noms d'objets et de runes sont gardés comme dans les sources, parfois en an
 - Vex contre Yasuo et Yone : parmi ses meilleurs duels (patch 26.22) [Q_XjbYd_X3s].
 - Annie contre Viktor ou Orianna : voir le plan d'Annie [d10j-k2_IIw].
 - Ne pas poursuivre un Sion qui pousse derrière les tours (proxy) : on perd vagues et expérience [Z57tMUTcvos].
+- Viktor contre Vladimir : pousser les premiers niveaux, baliser sans craindre son niveau 1, rester loin du Q renforcé (un Q normal passe avec le bouclier), rentrer vers les niveaux 4-5 quand le mana manque et revenir en Téléportation, devenir agressif avec le Q évolué, ne pas multiplier les échanges dans beaucoup de sbires [8T6cI_EWaq4].
+- Viktor contre un Ekko qui commence E (Rek'Sai en jungle adverse) : le contester tôt pour l'empêcher de baliser, frapper puis reculer avant le 3e coup de son passif, plus prudent dès qu'il a Q, lui refuser des sbires, Plaque d'os [ueIsPs8onxI].
+- Akali contre Viktor : Viktor domine le début mais manque de mana. Rester à bas PV sans paniquer, ne pas boire la potion trop tôt (le Bouclier de Doran soigne plus à bas PV), laisser des sbires à distance si besoin, all-in quand il n'a plus Flash [b0Uk1LZAOyQ].
+- Akali contre Malzahar (Master ~800 LP) : lui coller dessus, punir chaque dernier coup avec Électrocution, faire tomber son bouclier passif avant d'engager, geler près de sa tour, puis all-in avec les Sandales de Mercure. Après son retour forcé, pousser et prendre les plaques [i-B-VubVvUQ].
+- Cassiopeia contre Syndra (saison 16) : au niveau 1, profiter du Q (recharge ~3,5 s contre 7, portée 850 contre 800). Respecter la portée du E de Syndra (~1300), l'appâter, puis reprendre les échanges pendant sa recharge (~15 s) [kVBakko2qNk].
+- Mêlée contre distance au mid : garder ses PV aux niveaux 1 et 2, rester à portée d'expérience, puis échanger au niveau 3 [kVBakko2qNk].
 
 **Voie du bas**
 - Jhin + Blitzcrank contre Caitlyn + Morgana : très bonne voie. Jouer tôt, car Morgana est faible au début. Si elle commence par W, la punir [yjv_YQnra_k].
@@ -240,8 +336,15 @@ Les noms d'objets et de runes sont gardés comme dans les sources, parfois en an
 - Draven contre Yasuo (avec Zac) : se laisser pousser au début, ne pas entrer dans une grosse vague, attention au combo Q puis saut de Zac au niveau 2, farmer près de sa tour [OsLeG37Euh8].
 - Contre Veigar : pousser la vague vers lui pour limiter ses cumuls [7HKD7PLx8WM].
 - Zigzaguer devant un grappin (Thresh) [bkGKCzM3H3Y].
+- Lucian contre Kai'Sa : la frapper quand elle va chercher un dernier coup, échanges courts répétés, engager quand elle est basse. Contre Tristana : W puis Q, garder E pour esquiver son saut. Contre Yunara : échanges courts, Q, et son ultime pour répondre au sien au milieu de partie [0mhBisHIlsE].
+- Lucian : difficiles contre Caitlyn, Cassiopeia, Draven, Taliyah ; faciles contre Kai'Sa, Vayne, Zeri, Samira, Sivir [0mhBisHIlsE].
+- Lulu et Tristana contre Kai'Sa et Rell : E puis Q sur Kai'Sa (niveaux 2 à 5), Tristana saute, suivre avec le W. Esquiver le bond de Rell. S'il engage sur Lulu loin de sa tour, Kai'Sa reste exposée [eTbcaloqDEQ].
 
-**Support** : voir Galio et Janna en partie 1.
+**Support**
+- Voir Galio et Janna en partie 1.
+- Contre Nautilus : Rell, Braum, Rakan ou Alistar. Braum bloque le grappin avec son bouclier. Avancer pendant la recharge du grappin. Poppy arrête son élan avec le « Z » [D7DemQewZqM].
+- Désengager (Janna, Lulu, Morgana, Milio, Braum, Poppy) : garder le sort pour le moment où l'engageur fonce, reculer quand il est en recharge. Limites : le bouclier de Braum n'arrête pas un dash, la purge de Milio n'enlève pas les projections en l'air, le bouclier noir ne bloque pas les dégâts physiques [D7DemQewZqM].
+- Contre un grappin (Blitzcrank, Thresh, Pyke, Morgana) : rester derrière les sbires, ne pas laisser l'ADC seul, punir après un raté. Contre Pyke, Alistar, Braum ou Rell restent au-dessus de son seuil d'exécution [D7DemQewZqM].
 
 **Draft**
 - Contre une équipe qui fonce : ne pas la laisser choisir le moment, arriver en premier à l'objectif, la harceler à distance, jouer quand ses ultimes d'engage sont indisponibles [ngH5BwpmIRI].
@@ -260,10 +363,24 @@ Les noms d'objets et de runes sont gardés comme dans les sources, parfois en an
 - Geler (freeze) seulement si tu es plus fort ou si le jungler ennemi est loin, avec 3-4 sbires ennemis de plus juste devant ta tour. Pas si un objectif arrive [Cc3pKK4ajco]. Si l'ennemi te gèle, ne pas avancer seul [Cc3pKK4ajco].
 - Avec un support de mêlée : geler près de sa tour (niveaux 3-5), puis pousser lentement, puis vite pour écraser [bkGKCzM3H3Y]. Geler côté haut de la voie pour que le support d'engage passe par le buisson [7HKD7PLx8WM].
 - ADC absent : le support tient la vague juste hors de portée de la tour [yjv_YQnra_k] ou reste caché dans un buisson [Uf1B_FcCy5Q].
-- Support blessé et pas d'or : garder la vague au milieu [c438EZD5kEE].
+- Support blessé et pas d'or : garder la vague au milieu [c438EZD5kEE]. ADC ou laner absent : tenir la vague hors de la tour jusqu'à son retour [z8jp-YjOwI0].
+- Monter un gel en top : poussée lente avec un léger surplus, nettoyer la dernière vague pour envoyer deux ou trois vagues dans la tour, puis garder 2 à 4 sbires ennemis de plus près de sa tour, éclaircir si la vague grossit trop [wohp6YezAjI]. Au mid, garder 2 ou 3 sbires ennemis en vie pour fixer la vague de son côté [ueIsPs8onxI].
+- Écraser la vague avant de rentrer ou de quitter la voie (avec plus de 5 sbires, on perd peu) [wohp6YezAjI] [i-B-VubVvUQ].
+
+**Top : début de voie**
+- Niveaux 1-3 : être en voie à l'arrivée des sbires, prendre une légère avance de poussée, ne frapper qu'autant que l'adversaire, garder ses sorts. Niveau 2 en premier, puis all-in si l'ennemi ne respecte pas. Sinon, poussée lente au milieu de la voie [xqm_f0x5ly4].
+- Retour anticipé (« cheater recall », saison 16) : poussée dès la 1re vague, retarder ses derniers coups sur la 2e, pousser fort la 3e (canon) sous la tour, disparaître et rentrer avec 400 à 500 or (« Abatteur », Épée longue, Cristal de rubis ou Sceau noir), puis geler la vague qui revient [xqm_f0x5ly4].
+- Paliers de niveau en solo : niveau 2 au premier sbire de la vague 2, niveau 3 au 2e sbire de la vague 3, niveau 4 au dernier sbire de la vague 4, niveau 5 au canon de la vague 6. Avancer juste avant de monter de niveau [wohp6YezAjI].
+- Connaître le niveau ou l'objet où l'on nettoie vite les sbires à distance : c'est le contrôle de la vague [tEJx0Dh-rBw].
+- Suivre le jungler adverse : faire baliser ses Raptors par le mid, déduire son trajet (les camps réapparaissent dans l'ordre où ils sont tués), compter ses sbires (un camp vaut 4). Jungler allié en haut et ennemi en bas : écraser deux ou trois vagues puis geler. Sinon, respecter [wohp6YezAjI].
+- Fruit de soin : après un gros échange, quand la vague part vers l'ennemi, aller le chercher (vers 6:05 à 6:20). Pas si la vague arrive sur sa tour depuis un moment [wohp6YezAjI].
 
 **Échanges**
-- Le niveau 2 vient après les 3 premiers sbires de la 2e vague. Engager au moment où l'on passe niveau 2, 3 ou 6 avant l'ennemi [yjv_YQnra_k] [ogQHKuleGeQ].
+- En bot, le niveau 2 vient après les 3 premiers sbires (les mêlées) de la 2e vague. Engager au moment où l'on passe niveau 2, 3 ou 6 avant l'ennemi [yjv_YQnra_k] [ogQHKuleGeQ] [D7DemQewZqM].
+- Échanges longs ou courts : comparer les dégâts sur la durée des deux champions, puis les runes. Conquérant et Tempo mortel favorisent beaucoup les longs, Attaque soutenue un peu moins, Électrocution, Poigne de l'immortel ou Comète arcanique peu, Jeu de jambes ou Assaut du maraudeur presque pas. Court : burst puis repli. Long : s'engager entre 80 et 100 % de PV [xqm_f0x5ly4]. Le décider avant la voie ; pour un long, avoir la vague de son côté [tEJx0Dh-rBw].
+- Timers d'action : arriver le premier sur la vague, harceler pendant le dernier coup adverse, ne pas lancer de sort lent quand il est libre de bouger [kVBakko2qNk].
+- Sort adverse gaspillé : avancer pour échanger, reculer avant qu'il revienne [kVBakko2qNk]. Esquiver un projectile en ligne à 90° ; contre une zone, avancer [kVBakko2qNk].
+- Compter les sorts d'invocateur après un combat : si les tiens reviennent avant, forcer ; sinon jouer lentement. Embrasement 180 s, Fatigue 240 s (hors hâte) [wohp6YezAjI].
 - Utiliser Soins et Barrière tôt plutôt que d'attendre le moment parfait [yjv_YQnra_k].
 - Durée d'un échange selon la rune clé : poke (1 coup), burst (~3), all-in (~6). Allonger si ta rune demande plus de coups [ogQHKuleGeQ].
 - Punir un sort important dépensé (grappin) [ogQHKuleGeQ]. Lancer ses sorts quand l'ennemi prend un sbire [x4611gs-nc0].
@@ -273,10 +390,14 @@ Les noms d'objets et de runes sont gardés comme dans les sources, parfois en an
 - Signaux : ~1000 or, moins de 50 % de PV, moins de 30 % de mana, risque de mourir. Dès que deux sont réunis, rentrer [Cc3pKK4ajco].
 - Checklist mid : écraser la vague, vérifier l'or, comparer PV et mana avec l'adversaire, caler un retour forcé sur une vague canon [x4611gs-nc0].
 - Avant de partir : vague qui vient doucement vers toi, partir ; qui va vers l'ennemi, rester l'écraser ; qui touche ta tour, la nettoyer [Cc3pKK4ajco].
+- Mid : un retour coûte environ 8 s d'incantation et 12 s de marche jusqu'à la tour mid. Viser un objet ou un gros composant (ex. Chapitre perdu). Ne pas rentrer si l'adversaire est très bas et toi plein PV [rxoVGk_W9eA]. Adversaire mort ou renvoyé : écraser la vague et rentrer au lieu de viser une plaque de plus, sauf si la vague est en poussée lente ou gelée en ta faveur [kVBakko2qNk].
+- Mid : rentrer peu avant l'objectif pour arriver avec ses achats [b0Uk1LZAOyQ].
+- Flash en recharge : poser une balise de contrôle sur le chemin probable du gank [ueIsPs8onxI].
 
 **Mid : roam et vision**
-- Baliser les Raptors adverses et se placer du côté opposé au jungler. Refaire vers 3:40 [x4611gs-nc0].
-- Demi-roam : entrer dans la rivière hors de vue, attendre, revenir si rien ne se passe [x4611gs-nc0].
+- Baliser les Raptors adverses et se placer du côté opposé au jungler. Refaire vers 3:40 [x4611gs-nc0]. Même conseil avec le mot « corbins » [rxoVGk_W9eA].
+- Demi-roam : entrer dans la rivière hors de vue, attendre, revenir si rien ne se passe [x4611gs-nc0] [rxoVGk_W9eA].
+- Décider un roam : pousser d'abord, se placer à mi-chemin et observer. Combat perdu : y aller seulement si l'arrivée le renverse. Combat déjà gagné : rester farmer. Combat neutre : seulement si le gain est sûr. Alliés morts à l'arrivée : prendre la vague latérale proche [kVBakko2qNk]. Vague ennemie déjà près de ses tours : roam seulement pour un gain sûr [rxoVGk_W9eA].
 - Garder la Téléportation pour répondre à la carte, pas pour revenir en voie [d10j-k2_IIw].
 
 **Jungle : début**
@@ -299,7 +420,9 @@ Les noms d'objets et de runes sont gardés comme dans les sources, parfois en an
 
 ### Milieu de partie
 - ADC : une vague mid, un camp proche, retour au mid environ toutes les 30 s. Ne pas rester seul en bot [eb0fEjE0B4s]. Maximiser sbires, camps et plaques, mourir peu, tenir jusqu'à 30 min avec 5-6 objets [Lp9r7ZwxtA8].
-- Mid après ~14 min : ne pas échanger de voie par défaut, pousser une voie latérale vide, ajuster sa profondeur selon la position des alliés [x4611gs-nc0].
+- Mid après ~14 min : ne pas échanger de voie par défaut, pousser une voie latérale vide, ajuster sa profondeur selon la position des alliés [x4611gs-nc0]. Côté faible : farmer près de sa tour, pas au-delà de la moitié de la carte. Côté fort ou ennemis visibles : avancer plus. Pas de plongée sous tour à nombre égal. Très devant avec un ADC en retard : rester mid avec le support peut valoir mieux [rxoVGk_W9eA].
+- Mid assassin après la chute des tours du bas : laisser le mid à l'ADC, prendre une voie latérale, pousser toute la vague dans la tour avant de bouger, puis revenir pour la suivante [i-B-VubVvUQ].
+- Top en milieu de partie (saison 16) : pousser la voie latérale jusqu'à la tour, rejoindre l'équipe pendant qu'un ennemi défend, sinon revenir avant que les sbires touchent sa tour, recommencer. Pousser quand l'équipe conteste la carte, pas quand elle rentre. Si les alliés rentrent ou sont loin, caler son retour, prendre un camp ou tendre un piège. Feinte : faire mine de partir, baliser, attendre dans un buisson [ppryenkYaNY].
 - Champion : 1 contre 1 fort, pousser seul (split push) ; fort en escarmouche, jouer les côtés ; fort en combat d'équipe, jouer les objectifs ; dépendant de l'ultime, agir quand il est prêt [Z6xqaI1M1qM].
 - Sans ultime : ne pas forcer de roam, de Téléportation agressive ni d'objectif [d10j-k2_IIw].
 - En avance : aller au dragon, forcer les tours, aider les autres voies [UNK_o2_hido] [3hOJ_YllBUI]. Avec une grosse avance, la discipline compte plus que les kills [6eJTeGEvVsQ].
@@ -313,6 +436,7 @@ Les noms d'objets et de runes sont gardés comme dans les sources, parfois en an
 
 ### Combats d'équipe
 - Protéger le carry très en avance plutôt que chasser une cible lointaine [2_1nx2QWy9w].
+- Nami : ultime de loin à travers les alliés, puis rester près du carry le plus utile [HZNsDmD-ycQ].
 - Carry sorti du combat : ne pas réengager [2_1nx2QWy9w].
 - Combat douteux et vague qui arrive (ADC) : prendre la vague [eb0fEjE0B4s].
 
@@ -346,11 +470,19 @@ Les noms d'objets et de runes sont gardés comme dans les sources, parfois en an
 - **Xayah, rune clé** : Conqueror (préférence de Booshi) ou Lethal Tempo (le plus joué) [b_gIC64001E]. C'est une alternative dite par la source.
 - **Rythme des vagues** : 30 s au début puis 25 s après 14 min [Cc3pKK4ajco], contre un retour au mid environ toutes les 30 s pour l'ADC après 14 min [eb0fEjE0B4s]. L'écart est faible.
 - **Valeur du dragon** : peu utile sans âme possible [tovLpyFzc50], prioritaire pour une équipe dépassée en fin de partie [sOAVjgX5ezM]. Ça dépend du contexte.
+- **Téléportation au mid** : la garder pour répondre à la carte [d10j-k2_IIw], la prendre sur Viktor [8T6cI_EWaq4], contre préférer des sorts de combat en saison 16, sauf pour Veigar, Azir ou Twisted Fate [kVBakko2qNk].
+- **Kayle et la Téléportation** : partir sans Téléportation est une mauvaise préparation contre Brand [Z57tMUTcvos] ; contre Fiora, Fantôme et Flash sans Téléportation [Sy2b45HjLHc]. Les matchups diffèrent.
+- **Groupe mid contre les assassins** : Vex [x4611gs-nc0] ou Veigar [rxoVGk_W9eA] dans une liste par ailleurs identique. Possible erreur de transcription.
+- **Rentrer après un échange gagné au mid** : rentrer tout de suite quand l'adversaire est mort ou renvoyé [kVBakko2qNk], mais ne pas rentrer s'il est très bas et toi plein PV, pour le garder sous pression [rxoVGk_W9eA]. Ce sont deux situations proches mais différentes.
 
 ## Noms incertains
 
 - « Pike » [4E0XmdP3X2A] : sans doute Pyke, cité ailleurs.
-- « Corbins » (camp de jungle) [tovLpyFzc50] : nom non reconnu tel quel.
+- « Corbins » (camp de jungle) [tovLpyFzc50] [rxoVGk_W9eA] : la version anglaise de [rxoVGk_W9eA] le traduit par « raptors ». Sans doute les Raptors.
+- « Abatteur » (objet du retour anticipé, top) [xqm_f0x5ly4] : nom non reconnu tel quel.
+- « Z » de Poppy [D7DemQewZqM] : touche ou sort non précisé.
+- « Ossature » [Sy2b45HjLHc] : rune, nom gardé tel quel.
+- Vex / Veigar dans la même liste mid [x4611gs-nc0] [rxoVGk_W9eA].
 - « Malignance » / « Malignité » [gChOsJ69rsw] : deux traductions du même objet dans la même entrée.
 - « Ceinture-roquette Hextech » / « ceinture-fusée » [gChOsJ69rsw] : même objet, deux noms.
 - « Coachless » (site de statistiques) [Lp9r7ZwxtA8].
@@ -359,11 +491,12 @@ Les noms d'objets et de runes sont gardés comme dans les sources, parfois en an
 
 ## Manques
 
-- **Top** : très peu couvert. Seulement Darius (2 objets), Illaoi (draft) et Cho'Gath (2 conseils). Pas de runes, pas de plan de voie top, aucun matchup top détaillé.
-- **Mid** : pas de build complet. Annie a des objets sans runes, Kayle n'a ni objets ni runes. Rien sur Syndra, Orianna, Ahri en tant que champions joués.
-- **Support** : seul Galio a un build. Pas de runes ni d'objets pour Nautilus, Lulu, Janna, Leona, Rell, Braum.
-- **Jungle** : beaucoup de builds partiels. Ordre des sorts seulement pour Vi. Pas de runes pour Master Yi, Zyra, Jarvan IV, Cho'Gath.
-- **Sorts d'invocateur** : rarement précisés (Ezreal, Annie, quelques mentions de Flash et de Téléportation).
-- **Patch** : la plupart des vidéos ne le disent pas. Seules 26.22, 26.23 et 26.24 sont citées, et une vidéo Vi date d'une saison plus ancienne.
+- **Jungle** : aucune entrée nouvelle dans les lots 007 et 008. Beaucoup de builds partiels. Ordre des sorts seulement pour Vi. Pas de runes pour Master Yi, Zyra, Jarvan IV, Cho'Gath.
+- **Top** : mieux couvert (gel, retour anticipé, paliers de niveau, échanges, macro en voie latérale, Kayle contre Fiora, Sett contre Kayle). Mais un seul build presque complet (Kayle). Sett, Darius, Renekton, Jax, Ornn, Malphite : pas de runes ni de build complet.
+- **Mid** : builds partiels pour Viktor, Akali et Annie. Toujours rien de joué pour Syndra, Orianna, Ahri, Vex, Vladimir (seulement comme adversaires ou dans des listes).
+- **Support** : builds partiels pour Galio, Lulu, Nami. Pas d'objets ni de runes pour Nautilus, Leona, Rell, Braum, Janna, Alistar, Blitzcrank, Thresh.
+- **ADC** : bien couvert (Ezreal, Kalista, Xayah, Yunara, Lucian, Jhin, Kai'Sa, Draven). Rien de complet pour Jinx, Caitlyn, Miss Fortune, Smolder, Tristana.
+- **Sorts d'invocateur** : un peu plus présents (Kayle, Viktor, Akali, règle du mid en saison 16), mais des avis opposés sur la Téléportation.
+- **Patch** : la plupart des vidéos ne le disent pas. Seules 26.22, 26.23 et 26.24 sont citées. Cinq vidéos disent seulement « saison 16 » ou « saison 2026 ». Une vidéo Vi date d'une saison plus ancienne.
 - **Fin de partie** : peu de conseils précis sur les combats après 30 min, l'Ancien dragon ou le placement en combat de fin.
-- **Phases et timings** : peu de chiffres d'apparition des objectifs (seulement ~7 min pour les larves, ~3:40 pour la réapparition des camps).
+- **Phases et timings** : quelques chiffres en plus (fruit de soin ~6:05-6:20, Embrasement 180 s, Fatigue 240 s, recharges Cassiopeia et Syndra, retour mid ~8 + 12 s). Toujours peu d'heures d'apparition des objectifs (seulement ~7 min pour les larves, ~3:40 pour la réapparition des camps).
