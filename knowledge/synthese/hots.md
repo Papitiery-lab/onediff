@@ -1,6 +1,6 @@
 # Heroes of the Storm : synthèse des conseils vidéo
 
-Source : `knowledge/raw/hots/lot-001.json` à `lot-006.json` (environ 245 entrées, 52 vidéos, chaînes HotS_Fox, McIntyre, Eowea, FanHOTS, Khaldor, Malganyr).
+Source : `knowledge/raw/hots/lot-001.json` à `lot-007.json` (environ 286 entrées, 65 vidéos, chaînes HotS_Fox, McIntyre, Eowea, FanHOTS, Khaldor, Malganyr).
 Les ids entre crochets sont ceux des vidéos YouTube. Rien n'est ajouté en dehors de ces sources.
 
 Conventions :
@@ -47,7 +47,7 @@ Conventions :
 
 ### Anub'arak
 - Voir contres (Medivh : Bed of Barbs au niveau 4) et draft (duo avec Yrel). [gFGpy5HKnpc] [hhptylaIrlE]
-- Alterac Pass : à l'apparition du camp de prisonniers, envoyer des scarabées sur les gardes et commencer à canaliser pour forcer l'ennemi à surveiller. [hhptylaIrlE]
+- Alterac Pass : à l'apparition du camp de prisonniers, envoyer des scarabées sur les gardes et commencer à canaliser pour forcer l'ennemi à surveiller. [hhptylaIrlE] Les scarabées font avancer l'objectif en cachette et encaissent les tirs de fort pendant une poussée de boss. [vXp5JRgXLrg]
 - En composition plongeuse : engager le premier, protéger la cible visée (souvent le soigneur), ne pas rester collés, contre-attaquer quand le combo adverse est en recharge. [gFGpy5HKnpc]
 
 ### Arthas
@@ -114,7 +114,8 @@ Conventions :
 - En solo contre les héros qui canalisent (Yrel, Qhira). [0_EGVSAmm_o]
 
 ### Falstad
-- Quête : Frequent Flyer [hhptylaIrlE] ou Gathering Storm (niveau 1, paliers 30 et 80 puis récompense mythique, monte vite contre une équipe groupée) [8eRsMg3KTwU]. Les deux noms apparaissent ; lien entre eux non précisé.
+- Quête : Frequent Flyer [hhptylaIrlE] ou Gathering Storm (niveau 1, paliers 30 et 80 puis récompense mythique, monte vite contre une équipe groupée) [8eRsMg3KTwU]. Une autre vidéo les présente comme deux choix distincts de niveau 1, tous deux plus faciles à empiler que le build foudre. [OxNn5QBzySo]
+- Build foudre (partiel, contre des plongeurs comme Illidan et Chen) : talent défensif possible ; viser 20 charges puis 45 pour les vrais gains ; s'empile difficilement, les builds attaques de base ou tempête sont plus fiables. 20 : tunnel de vent habituel, monture épique surtout en fin de partie sans globaux adverses. [OxNn5QBzySo]
 - Plan : vol global pour tenir les voies latérales ; finir la quête (une ou deux vagues latérales plutôt qu'un camp quand la récompense est proche), éviter les combats forcés d'ici là, puis forcer avec les dégâts monocible. [EucrG1awr2Y] [hhptylaIrlE] [r2Kq9ATVzLc]
 - Mighty Gust : séparer avant et arrière, repousser d'un objectif, voler un boss, sauver un allié. Arriver dans un 1v1 depuis le brouillard avec E et Z. Fragile. [18HXIb2xmjU] [CQSBIbgbDjw]
 - Classé en haut des assassins à distance ; conseillé pour débuter. [CQSBIbgbDjw] [18HXIb2xmjU]
@@ -174,6 +175,9 @@ Conventions :
 
 ### Lunara (partiel)
 - 1 vision sur cibles empoisonnées ; 4 soin ou nettoyage ; 7 Splinter Spear ; 13 Leaping Strike ; 16 et 20 au choix. Rester à distance et empoisonner plusieurs cibles. [CQSBIbgbDjw]
+- Autre version (McIntyre) : 1 Nature's Culling seulement s'il manque du nettoyage ; 4 Siphoning Toxin ; 7 Splintered Spear ; héroïque Leaping Strike pour finir une cible ; 16 Starwood Spear contre une menace qui plonge, sinon Giant Killer ; 20 talent de poison si l'on cumule facilement trois charges. Après le Z, la portée et les éclats touchent la ligne arrière en frappant la ligne avant. [fC_hu-1xZ1c]
+- **Divergence** : Leaping Strike placé au 13 [CQSBIbgbDjw] ou comme héroïque [fC_hu-1xZ1c] ; niveau 1 vision [CQSBIbgbDjw] ou Nature's Culling selon le besoin [fC_hu-1xZ1c].
+- Contre un Raynor ancré : passer par les sbires ou le tank pour l'empoisonner plutôt que le duel direct. [fC_hu-1xZ1c]
 - Ne pas sauter seule dans quatre ennemis parce que l'héroïque est prêt. [yOy62Gzh9bE]
 
 ### Lt. Morales
@@ -187,6 +191,9 @@ Conventions :
 - Combat : Sarments après le contrôle du tank ; Tranquillité en début ou milieu de combat, ou Rêve crépusculaire contre un plongeur. Fragile, pas de gros soin immédiat. [auMuOt9X1FQ]
 - La voie soin sur la durée est inutile si un allié meurt d'un coup : adapter à la menace. [qGK3IybkoHs]
 - Classé « situationnel » [WAdfq3kbkpc] ; bon duo avec un tank à contrôles (Muradin) [el1EsAElcxE] ou un mage [wPaadSRgZDg].
+
+### Maiev
+- Jugée très forte avec plusieurs builds viables ; le build E est le plus simple pour débuter (talents non détaillés). [huc55xAbgN0]
 
 ### Mal'Ganis (patch du 11 mai 2026)
 - Presque jamais Dark Conversion ni son 20 ; préférer Carrion Swarm et son 20, ou le 20 du E (Dark Isolation). 13 : talent de sommeil qui marche aussi avec les sommeils d'Ana. [Dk8L6N5YbwE]
@@ -222,9 +229,19 @@ Conventions :
 
 ### Ragnaros
 - Patch récent (2026) : le 20 de Vague de lave ne réduit plus la recharge ; sbires et mercenaires suivent la vague ; deux charges conservées. [MBltebj9TYc]
+- Build Météore pour le jouer presque comme un héros à distance. [xjfrKKJ7Xsw]
+- Tomb of the Spider Queen : placé au milieu, il aide les trois voies avec son trait. [Ke0TvIknaKE]
+
+### Rehgar
+- Le prendre implique de faire les camps de mercenaires. [huc55xAbgN0]
 
 ### Samuro
 - Plan (Alterac Pass, partiel) : 1 Way of the Wind, 10 Bladestorm, 13 Shukuchi ; tenir une voie latérale, nettoyer avec Bladestorm, frapper les forts avec les sbires renforcés. [ZveP_09W710]
+
+### Sergent Marteau (build mines, expérimental, partiel : niveau 10 non donné)
+- 1 talent Maelstrom (plus de dégâts) ; 4 Barricade (le Z crée un mur) ; 7 mines à explosions multiples, recharge réduite par les attaques sur héros ; 13 recharge du réacteur par attaques plutôt que mines posées par le réacteur ; 16 bouclier avec dégâts bonus, Executioner avec beaucoup de contrôles alliés, ou Giant Killer ; 20 Shrapnel Mines (réduisent l'armure, pic du build). [gbWsyTSKRnU]
+- Rester en siège et attaquer sans relâche ; garder le réacteur (Z) pour quitter le siège face à un plongeon. Mines devant soi pour zoner les plongeurs ou nettoyer une vague ; elles ne prennent pas l'aggro des tours mais explosent aussitôt sur les murs. [gbWsyTSKRnU]
+- Note : la source appelle le Z à la fois Barricade (talent 4) et réacteur ; la touche exacte n'est pas claire.
 
 ### Sonya (build tourbillon, partiel)
 - Tough as Nails ; 10 Wrath of the Berserker ; 13 tourbillon plus fort sous 50 % ; 16 Stoneskin ; 20 Hardened Shield. Contre attaques de base et peu de contrôles ; attendre que Condemn, bouclier béni ou Fracture soient partis. [rG0vNDEfYRU]
@@ -244,6 +261,8 @@ Conventions :
 - Bouclier antisort réduit de 70 à 50 **(PTR)** : l'activer au moment où les sorts arrivent. [Tuh_qulFIj4]
 - Plan : triple mêlée ou solo sur carte à deux voies ; flanc en monture, attendre les contrôles des tanks, Esprit farouche puis attaques, Furie des vents pour sortir et revenir. Fracture part même s'il est étourdi pendant le lancement. Rage ancestrale sur la cible pour tuer, sur l'ennemi le plus vivant pour survivre. Intercaler une attaque entre les sorts. [89_ZpUId4tY]
 - Remarque : seuils de la quête Maelström différents selon les sources (25 [89_ZpUId4tY], 55 [r2Kq9ATVzLc]) : probablement deux paliers, non confirmé.
+- **Contradiction** : Malganyr prend Arme du Maelström au 1 [89_ZpUId4tY] ; Khaldor juge Écho des éléments nettement meilleur que la « quête d'éclair », qui perd une grande part de ses charges à chaque mort [OxNn5QBzySo]. Lien entre « quête d'éclair » et Arme du Maelström non confirmé (nom incertain).
+- Tomb of the Spider Queen avec Écho des éléments : rotations avec un tank (Johanna) pour lui donner les vagues, finir la quête avant les grands combats, puis harceler de loin et pousser les forts avec les tisseurs. [Ke0TvIknaKE]
 
 ### Tychus (partiel)
 - 1 Quarterback ; 4 Master Assassin ; 7 Melting Point (nettoyage) ou Relentless Soldier (contrôles) ; 10 Odin ; 13 portée et ralentissement d'Overkill ; 16 Overkill qui monte jusqu'à +60 % ; 20 Big Red Button, ou amélioration d'Overkill contre une équipe sans contrôle à clic. [PdAZH5aX6QY]
@@ -272,6 +291,7 @@ Conventions :
 - Build auto-attaque avec trois mêlées devant (partiel) : 1 Creed of the Hunter ; 13 Tempered by Discipline ; 16 Manticore ; 20 Farflight Quiver. [WoL3AkFIWXI]
 - Garder le E (Vault) pour quand on s'engage sur elle. [18HXIb2xmjU]
 - Bannir si l'adversaire la maîtrise sur Battlefield of Eternity ; conseillée pour débuter. [r2Kq9ATVzLc] [18HXIb2xmjU]
+- Battlefield of Eternity (partiel) : build flèches pour la course à l'Immortel, talent de synergie du niveau 7 obligatoire (nom non donné), toucher le combo de flèches pour les charges ; build attaques de base seulement pour une composition de combat. [GR7y2N5ylM0]
 
 ### Varian
 - 4 : Taunt, seul choix sérieux en tank / jeu organisé. [hhptylaIrlE] [d7VmqHsuzbg]
@@ -292,6 +312,11 @@ Conventions :
 - Talents : voie W la plus simple (1, 4 et 20 sur le W) [b8nYdqKiU8M] ; 16 : talent qui ajoute une traînée de feu au D, toujours le meilleur malgré le nerf (patch du 23 novembre 2026) [YcmtRjkeT3g]. Talents non nommés.
 - Combo : Shadow Mark (centre) puis Dark Heart Ritual qui suit la cible et explose ; après une téléportation, W puis Q (le plus lent d'abord). Dark Heart Ritual (8 s) révèle : buisson, vague, démonter. [rrA3EqmcMCo] [b8nYdqKiU8M]
 - Très fragile : sortir au moindre dégât, garder Void Step. [rrA3EqmcMCo] [gCjtCmW1DPM]
+- Quête du trait : augmente les dégâts « jusqu'à 100 % » [GR7y2N5ylM0]. **Contradiction** avec « +50 % de dégâts » à 100 héros touchés [rrA3EqmcMCo] [gCjtCmW1DPM].
+- E : jusqu'à trois téléportations, interruptibles après une ou deux pour fuir ou se replacer ; l'attaque de base continue pendant les déplacements. [fT42D5Os9RA] Le centre du Q marque une cible que suivent aussi les serviteurs du Vide de l'héroïque. [fT42D5Os9RA]
+- **Après le nerf (date non donnée)** : contre les cibles non héroïques, deux touches pour une charge du trait, donc chercher les héros [5qjk1V1dUNc] ; E deux fois plus court et interrompu par un enracinement [ov77krZ83bc] ; le silence du 13 ne s'applique plus à la pose du Cœur obscur, il faut le faire exploser avec la marque du Q [5qjk1V1dUNc] ; les invocations du talent 20 (portail) meurent en une attaque ou un sort [5qjk1V1dUNc].
+- Build Q après le nerf (McIntyre, partiel) : 1 talent qui renforce Q et W ; héroïque Convergence du Vide (corps devant soi, siège sous les tours) ; 13 ralentissement de 50 % pendant 2 s plutôt que le silence affaibli ; 16 bouclier en attaquant une cible marquée ; 20 deux charges du Q. [ov77krZ83bc]
+- **Contradictions** : voie W la plus simple [b8nYdqKiU8M] contre build Q jugé fort après le nerf [ov77krZ83bc] ; au 16, traînée de feu du D [YcmtRjkeT3g] contre bouclier sur cible marquée [ov77krZ83bc]. « Cœur obscur » correspond sans doute à Dark Heart Ritual (non confirmé).
 
 ### Yrel
 - Patch du 20 juillet 2026 (partiel) : 4 Hand of Freedom ; 20 Seraphim ; lancer l'héroïque réinitialise D ; les enracinements ne coupent plus son E. [bc02PqNzgNE]
@@ -335,7 +360,9 @@ Conventions :
 | Valeera | Sorts de zone dans les endroits suspects (Johanna, Multishot de Valla) ; moins dangereuse sur cartes symétriques (Dragon Shire, Cursed Hollow), méfiance sur Garden of Terror | [XfaDHfWPnbo] |
 | Valla, Li-Ming (avec Tychus) | Overkill quand elles avancent, Odin pour les repousser | [PdAZH5aX6QY] |
 | Vikings perdus | Héros mobiles à gros dégâts, furtifs (Zeratul, Nova), Falstad, Li-Ming, ganks réguliers | [i7GW5c9l3yU] |
-| Xal'atath | Héros qui la suit (Zeratul), frapper quand sa protection est loin | [gCjtCmW1DPM] |
+| Xal'atath | Héros qui la suit (Zeratul), frapper quand sa protection est loin [gCjtCmW1DPM] ; plonger à plusieurs et la tuer vite (avant le nerf) [huc55xAbgN0] ; après le nerf : lui refuser les attaques sur héros, enracinement ou zone de contrôle pendant son E, plongeon (Artanis avec le blocage au 1 la rejoint avec son Z) [ov77krZ83bc] ; Nova correcte grâce à sa portée, mais des clones mal placés lui donnent des charges [VomnH9vZZ7c] ; détruire les portails du talent 20 d'une attaque [5qjk1V1dUNc] | [gCjtCmW1DPM] [huc55xAbgN0] [ov77krZ83bc] [VomnH9vZZ7c] [5qjk1V1dUNc] |
+| Raynor (avec Lunara) | Empoisonner via sbires ou tank au lieu du duel | [fC_hu-1xZ1c] |
+| Plongeurs (avec Sergent Marteau) | Mines devant soi, réacteur gardé pour quitter le siège | [gbWsyTSKRnU] |
 | Yrel, Qhira (canalisations) | ETC en solo ; un enracinement ne coupe plus le E d'Yrel (patch du 20 juillet 2026) | [0_EGVSAmm_o] [bc02PqNzgNE] |
 | Uther (combo avec Xal'atath) | Malthael Last Rites, attendre le Bouclier divin | [8eRsMg3KTwU] |
 | Zeratul (avec Medivh) | Raven Familiar au 4 plutôt que la révélation | [Tuh_qulFIj4] |
@@ -370,7 +397,8 @@ Conventions :
 - Solo solide : Towers of Doom, Infernal Shrines, Volskaya Foundry, Braxis (« Laboratoire de Braxis » dans la source, nom incertain).
 - Globaux et split push (Dehaka, Falstad) : Towers of Doom, Battlefield of Eternity, Dragon Shire.
 - Garden of Terror : Hogger banni ou pris tôt, Falstad intéressant. [8eRsMg3KTwU]
-- Battlefield of Eternity : course à l'Immortel avec Valla, Li-Ming, Hanzo, Greymane, Tyrande (Hunter's Mark). [r2Kq9ATVzLc]
+- Battlefield of Eternity : course à l'Immortel avec Valla (build flèches [GR7y2N5ylM0]), Li-Ming, Hanzo, Greymane, Tyrande (Hunter's Mark). [r2Kq9ATVzLc]
+- Tomb of the Spider Queen : Thrall (Écho des éléments) avec un tank qui fait les rotations, Ragnaros au milieu. [Ke0TvIknaKE]
 - Cursed Hollow : distant à nettoyage (Junkrat, Hanzo, Li-Ming), global (Brightwing, Falstad, Dehaka), preneur de camps (Greymane), tank à contrôles + soutien à contrôles (Muradin + Malfurion), anti-boss (Tyrael, Falstad, Chen), solo qui ne meurt jamais. [el1EsAElcxE]
 - Mine hantée : soit camps en boucle avec bons défenseurs, soit composition de combat (contrôles, sustain, soins) pour la mine étroite ; héros qui exploitent les murs (Diablo, Hogger, Hanzo, Auriel). [6LcTtaws0yk]
 
@@ -396,13 +424,20 @@ Conventions :
 - Prendre un camp juste avant l'objectif : l'ennemi doit envoyer quelqu'un (5 contre 4) ou le laisser pousser. [wPaadSRgZDg] [r2Kq9ATVzLc]
 - Objectif impossible : harceler sans mourir, céder, regrouper et ramasser des vagues, prévenir l'équipe. [B2MnWFqyRO8] [ZifsZ1Ogov4]
 - Avoir plus de forts donne de l'XP passive. [LckNNcHHfEs] [yOy62Gzh9bE]
-- Après 20 min, les catapultes font très mal : les nettoyer avant de s'engager ailleurs ; l'équipe en retard repousse les voies avant de combattre. [ZifsZ1Ogov4] [yOy62Gzh9bE]
+- Après 20 min, les catapultes font très mal : les nettoyer avant de s'engager ailleurs ; l'équipe en retard repousse les voies avant de combattre. [ZifsZ1Ogov4] [yOy62Gzh9bE] Catapultes vers un cœur exposé : envoyer quelqu'un les détruire, elles peuvent finir la partie seules. [OxNn5QBzySo]
+- Structures : une attaque de base sur un bâtiment avec des sbires à côté accélère leur attaque et leur déplacement quelques secondes ; les tirs du fort, du donjon, du cœur et des tours devant eux réduisent l'armure des héros, ne pas rester à portée. [9UuhCAdO7Ho]
+- Un seul gros globe d'XP désormais : non ramassé, il disparaît. [9UuhCAdO7Ho]
+- Tour de vision capturée puis laissée seule 45 s : redevient neutre. [9UuhCAdO7Ho]
+- Quatre ennemis visibles en bas : faire le boss en haut au lieu d'aller leur offrir un kill. [huc55xAbgN0]
+- Camp adverse qui pousse : ne pas l'ignorer, envoyer un héros l'arrêter (surtout avec le renfort des sbires quand un héros frappe vos structures). [OxNn5QBzySo]
 - Prendre le boss en surnombre, même pour peu, pour le retirer à l'adversaire. [gCjtCmW1DPM] Si les ennemis sont à quatre et coupables, lâcher le boss et foncer. [BkuL21v_fgo]
 
 ### Alterac Pass
 - Camp central au plus tôt (deux fois avant le premier objectif), se faufiler sur l'autre objectif, deux donjons avant le noyau. [No6gQw4U4_k]
 - Noyau avec deux boucliers vers 13 min : prendre keeps et objectifs plutôt que forcer la fin, même avec le boss. [d7VmqHsuzbg]
 - Camp de prisonniers : voir Anub'arak. [hhptylaIrlE]
+- Première cavalerie (avant environ 4 min) : peu de dégâts, la céder et la défendre si le combat est mauvais. [vXp5JRgXLrg]
+- Fin de partie : détruire les trois donjons pour retirer les boucliers d'armure du cœur, pousser plusieurs voies avec objectif et boss, puis boss ou objectif juste après un kill pour finir. [vXp5JRgXLrg]
 
 ### Battlefield of Eternity
 - Décider dès la draft : course aux dégâts ou combat ; Fallen Shaman en équipe avant l'objectif ; après l'Immortel gagné, pousser la voie opposée. [No6gQw4U4_k] [r2Kq9ATVzLc]
@@ -436,6 +471,8 @@ Conventions :
 ### Infernal Shrines
 - Solo en haut, quatre en rotation milieu-bas, revenir vite si l'ennemi regroupe en haut. [gCjtCmW1DPM]
 - Arriver tôt ; envisager de céder le premier et pousser ; camps pendant que l'ennemi défend ; contrôles gardés pour le saut du Punisher. [No6gQw4U4_k]
+- Premier Punisher (Dominateur) cédé si le combat est mauvais : pousser le milieu pour casser mur et tours, puis défendre ensemble ; il saute désormais les murs. [vXp5JRgXLrg]
+- Pendant l'objectif, surveiller la minicarte et arrêter un camp qui pousse. [OxNn5QBzySo]
 
 ### Sky Temple
 - Frapper le boss du côté opposé à votre noyau (tornade). [No6gQw4U4_k]
@@ -443,10 +480,13 @@ Conventions :
 ### Tomb of the Spider Queen
 - Nettoyer avant de déposer, éviter un dépôt entre 6 et 8, caler le premier sur le niveau 10, privilégier le haut pour préparer un boss. [No6gQw4U4_k]
 - Carte où les parties longues profitent à Nazeebo. [174gaGXXip8]
+- Thrall (Écho des éléments) et Ragnaros au milieu : voir leurs fiches. [Ke0TvIknaKE]
 
 ### Towers of Doom
 - Carte du retour : affaiblir plusieurs forts puis finir d'un coup, surveiller la réapparition des tours, priorité au bas, camps de citrouilles pour le noyau. [No6gQw4U4_k]
 - Ne pas canaliser un autel sous le feu. [el1EsAElcxE]
+- Ne pas contester un autel avec un palier de talents de retard : attendre le palier pour l'objectif, le camp ou le boss suivant. [Ke0TvIknaKE]
+- Cœur ennemi presque détruit : convertir les beffrois, puis menacer plusieurs sources à la fois (autel, boss, camp de sapeurs lancé en même temps que l'autel). [Ke0TvIknaKE]
 
 ### Volskaya Foundry
 - Premier Protector : murs du milieu et du haut ; en avance profond (keeps), en retard large (forts) ; à 23+ dans le Protector, attaquer le noyau. [No6gQw4U4_k]
@@ -454,9 +494,11 @@ Conventions :
 
 ### Warhead Junction
 - Égouts pour traverser, tenir la vision, finir la vague avant de partir, frapper un fort touché par une nuke. [No6gQw4U4_k]
+- Le lancement d'ogive est long et s'annule au moindre dégât : une attaque suffit à l'interrompre. [9UuhCAdO7Ho] (La source dit « Ogives (menace nucléaire) », rattaché ici à Warhead Junction par traduction.)
 
 ### Dragon Shire
-- Seulement cité (global utile, Valeera moins dangereuse, composition Uther/Muradin/Xal'atath). [wPaadSRgZDg] [XfaDHfWPnbo] [8eRsMg3KTwU]
+- Cité ailleurs (global utile, Valeera moins dangereuse, composition Uther/Muradin/Xal'atath). [wPaadSRgZDg] [XfaDHfWPnbo] [8eRsMg3KTwU]
+- Avance précoce : percer les murs avec les camps, prendre le Chevalier dragon dès qu'un niveau d'avance ou un kill le permet, détruire forts et donjons avant le pic adverse, garder les camps disputés pour les combats favorables. [OxNn5QBzySo]
 
 ---
 
@@ -465,9 +507,12 @@ Conventions :
 - Personne sur la minicarte : ils viennent pour vous, restez hors vision. [B2MnWFqyRO8]
 - Avant 5, une vague vaut plus qu'un kill ; ramasser les globes d'XP. [B2MnWFqyRO8]
 - Forcer le 5 contre 5 avec l'avance au 7, 10, 16 ou 20 ; ne pas combattre si l'ennemi a son 20 avant vous. [B2MnWFqyRO8] [ZveP_09W710]
+- En retard : la fenêtre pour forcer est juste après avoir rattrapé un palier, avant que l'ennemi prenne le suivant. [GR7y2N5ylM0]
+- Au 10, choisir l'héroïque immédiatement : une demi-seconde d'avance suffit à lancer les ultimes en premier. [GR7y2N5ylM0]
+- Adversaire trop fort en voie : lui faire manquer l'XP plutôt que le duel. [xjfrKKJ7Xsw]
 - Quatre niveaux de retard : viser les héros ; en avance, priver l'ennemi de ganks et de camps. [B2MnWFqyRO8]
 - Laisser finir un stun allié avant le vôtre. [B2MnWFqyRO8]
-- Les tanks et héros mobiles ramassent les globes pour les fragiles, et ceux en trop pour en priver l'ennemi. [B2MnWFqyRO8]
+- Les tanks et héros mobiles ramassent les globes pour les fragiles, et ceux en trop pour en priver l'ennemi. [B2MnWFqyRO8] (Depuis, un seul gros globe d'XP selon [9UuhCAdO7Ho] : à revérifier pour les globes d'XP.)
 - Solo : l'XP passe avant le duel, ne pas mourir, pousser puis tourner. [wPaadSRgZDg] [0_EGVSAmm_o] [rG0vNDEfYRU]
 - Fontaine puis contre-engagement quand l'ennemi s'enfonce. [gFGpy5HKnpc]
 - Fin de partie : pas de morts une par une ; après un assaut raté, attendre d'être cinq. [hhptylaIrlE] [el1EsAElcxE] [ZveP_09W710]
@@ -481,9 +526,9 @@ Conventions :
 
 ## Manques
 
-- Héros sans aucune donnée : la majorité du roster (ex. Artanis, Chromie, Gul'dan, Kael'thas, Genji, Greymane, Nova, Raynor, Sylvanas, Zagara, Rehgar, Deckard Cain, Tassadar, Zarya, D.Va, Mephisto, Fenix, Leoric, Malthael, Gazlowe, Ragnaros, Orphea, Imperius) : seulement cités, sans ordre de talents ni plan.
-- Ordres de talents complets seulement pour Deathwing, Thrall et Anduin (trois voies) ; les autres sont partiels ou non nommés (Xal'atath, Imperius, héros à totem).
-- Cartes peu ou pas couvertes : Dragon Shire (citée seulement), Hanamura, Sky Temple (un seul conseil), Blackheart's Bay et Braxis (une vidéo chacune).
-- Patchs multiples (mai, juillet, novembre 2026, hotfix 2.57.1, PTR de novembre) : l'état actuel du jeu n'est pas établi ; Medivh (portail en corbeau) est à vérifier en jeu.
-- Noms incertains : talents de Thrall au 7, Morales aux 7 et 13, Zeratul aux 1, 4 et 13, Nazeebo au 4, quête de Falstad (Frequent Flyer ou Gathering Storm), Braxis (« Laboratoire »), héros à totem.
+- Héros sans aucune donnée : la majorité du roster (ex. Artanis, Chromie, Gul'dan, Kael'thas, Genji, Greymane, Nova, Raynor, Sylvanas, Zagara, Rehgar, Deckard Cain, Tassadar, Zarya, D.Va, Mephisto, Fenix, Leoric, Malthael, Gazlowe, Orphea, Imperius) : seulement cités ou un conseil isolé, sans ordre de talents ni plan. Maiev : build E recommandé sans talents détaillés ; Ragnaros : build Météore sans talents.
+- Ordres de talents complets seulement pour Deathwing, Thrall et Anduin (trois voies) ; presque complets pour Sergent Marteau (sans le 10) et Lunara (version McIntyre, sans le 13) ; les autres sont partiels ou non nommés (Xal'atath, Valla au 7, Imperius, héros à totem).
+- Cartes peu ou pas couvertes : Hanamura (rien), Sky Temple (un seul conseil), Blackheart's Bay, Braxis et Dragon Shire (une vidéo de plan chacune).
+- Patchs multiples (mai, juillet, novembre 2026, hotfix 2.57.1, PTR de novembre, nerf de Xal'atath non daté) : l'état actuel du jeu n'est pas établi ; Medivh (portail en corbeau) et Xal'atath (talents 13, 16, 20 et dégâts de la quête) sont à vérifier en jeu.
+- Noms incertains : talents de Thrall au 7, « quête d'éclair » de Thrall, Morales aux 7 et 13, Zeratul aux 1, 4 et 13, Nazeebo au 4, Valla au 7, « Cœur obscur » de Xal'atath, touche du réacteur de Sergent Marteau, Braxis (« Laboratoire »), « Ogives » (Warhead Junction), héros à totem.
 - Aucun conseil sur ARAM en dehors de Lucio, ni sur le mode classé au-delà du bronze.
