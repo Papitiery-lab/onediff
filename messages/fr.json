@@ -5040,5 +5040,18 @@
     "role": "Rôle",
     "games": "Parties",
     "winRate": "Victoires"
+  },
+  "LolKnowledge": {
+    "title": "Ce que disent les créateurs",
+    "note": "Des conseils lus dans des vidéos de coachs, reformulés : ce sont des avis, pas des mesures de 1DIFF.",
+    "build": "Builds",
+    "counter": "Contres",
+    "reflex": "Réflexes et erreurs à éviter",
+    "plan": "Plan de jeu",
+    "uncertain": "À confirmer",
+    "source": "Vidéo de {channel}",
+    "dailyTitle": "Conseil du jour",
+    "opinionsTitle": "Avis des créateurs sur la méta",
+    "opinionsNote": "Des avis datés de leur vidéo, pas des mesures : compare avec les chiffres ci-dessus."
   }
 }

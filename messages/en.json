@@ -5040,5 +5040,18 @@
     "role": "Role",
     "games": "Games",
     "winRate": "Win rate"
+  },
+  "LolKnowledge": {
+    "title": "What creators say",
+    "note": "Tips read in coaches' videos, reworded: opinions, not 1DIFF measurements.",
+    "build": "Builds",
+    "counter": "Counters",
+    "reflex": "Reflexes and mistakes to avoid",
+    "plan": "Game plan",
+    "uncertain": "To confirm",
+    "source": "Video by {channel}",
+    "dailyTitle": "Tip of the day",
+    "opinionsTitle": "What creators think of the meta",
+    "opinionsNote": "Opinions dated by their video, not measures: compare them with the numbers above."
   }
 }

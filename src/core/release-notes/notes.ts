@@ -27,6 +27,13 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("League of Legends · l'avis des créateurs", "League of Legends · what creators say"),
+        items: [
+          b("Chaque fiche champion ajoute ce que disent les coachs : builds, contres, réflexes et plan de jeu, avec la vidéo source et un badge « À confirmer » quand une info est incertaine.", "Each champion page adds what coaches say: builds, counters, reflexes and game plan, with the source video and a \"To confirm\" badge when something is uncertain."),
+          b("L'accueil LoL affiche un conseil du jour, et la tier list montre l'avis des créateurs sur la méta.", "The LoL home shows a tip of the day, and the tier list shows what creators think of the meta."),
+        ],
+      },
+      {
         title: b("StarCraft II", "StarCraft II"),
         items: [b("Des dessins plus reconnaissables dans l'encyclopédie.", "More recognizable drawings in the encyclopedia.")],
       },
