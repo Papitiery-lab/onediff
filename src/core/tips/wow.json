@@ -1,0 +1,301 @@
+[
+ {
+  "id": "UQw46lnKaX4-1",
+  "game": "wow",
+  "video": "UQw46lnKaX4",
+  "channel": "Devorta",
+  "fr": "Pour apprendre une nouvelle spé, commence par l'essayer sur les mannequins et en montant de niveau, en lisant ce que font tes sorts et talents, avant de suivre un guide.",
+  "en": "To learn a new spec, first play it on dummies and while levelling, reading what your spells and talents do, before following a guide.",
+  "tags": [
+   "class",
+   "retail",
+   "mindset"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "UQw46lnKaX4-2",
+  "game": "wow",
+  "video": "UQw46lnKaX4",
+  "channel": "Devorta",
+  "fr": "Imite un excellent joueur : regarde sa vidéo ou ses logs sur le même boss et demande-toi pourquoi il fait chaque mouvement et chaque cooldown.",
+  "en": "Copy a great player: watch their video or logs on the same boss and ask why they make each move and use each cooldown.",
+  "tags": [
+   "class",
+   "raid",
+   "retail"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "UQw46lnKaX4-3",
+  "game": "wow",
+  "video": "UQw46lnKaX4",
+  "channel": "Devorta",
+  "fr": "N'essaie pas d'appliquer tout d'un coup : travaille la rotation sur un combat aux mécaniques simples, puis les défensifs et le placement sur un combat plus dur.",
+  "en": "Do not apply everything at once: practise your rotation on a mechanically simple fight, then defensives and positioning on a harder one.",
+  "tags": [
+   "mindset",
+   "raid",
+   "retail"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "UQw46lnKaX4-4",
+  "game": "wow",
+  "video": "UQw46lnKaX4",
+  "channel": "Devorta",
+  "fr": "Relis tes combats avec un enregistrement et des analyseurs de logs, même quand le boss meurt : il reste toujours une erreur à corriger.",
+  "en": "Review your fights with a recorder and log analysers, even on a kill: there is always a mistake left to fix.",
+  "tags": [
+   "mindset",
+   "raid",
+   "retail"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "UQw46lnKaX4-5",
+  "game": "wow",
+  "video": "UQw46lnKaX4",
+  "channel": "Devorta",
+  "fr": "Fais des macros et adapte ton interface à ta spé (cibles, seuils d'exécution) pour libérer de l'attention en combat.",
+  "en": "Set up macros and adapt your UI to your spec (targets, execute thresholds) to free up attention in combat.",
+  "tags": [
+   "addons",
+   "class",
+   "retail"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "L2GzlwM-cSE-1",
+  "game": "wow",
+  "video": "L2GzlwM-cSE",
+  "channel": "Devorta",
+  "fr": "En guerrier Armes, ne gâche pas d'utilisations de Tempête de lames en attendant toujours Frappe du colosse : désynchronise-les si l'un est prêt longtemps avant l'autre.",
+  "en": "As Arms Warrior, do not lose Bladestorm casts by always waiting for Colossus Smash: desync them if one is ready well before the other.",
+  "tags": [
+   "class",
+   "retail"
+  ],
+  "level": "high"
+ },
+ {
+  "id": "L2GzlwM-cSE-2",
+  "game": "wow",
+  "video": "L2GzlwM-cSE",
+  "channel": "Devorta",
+  "fr": "En guerrier Armes, garde Pourfendre actif et, à plusieurs cibles, appuie-toi sur Enchaînement pour l'appliquer à tout le monde.",
+  "en": "As Arms Warrior, keep Rend up and, on several targets, use Cleave to spread it to everything.",
+  "tags": [
+   "class",
+   "retail",
+   "mythic-plus"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "klpqxavG7PM-1",
+  "game": "wow",
+  "video": "klpqxavG7PM",
+  "channel": "LuuxiA",
+  "fr": "Dans WoW Forever, fais chaque donjon au moins une fois en ayant pris toutes ses quêtes avant d'entrer : beaucoup d'expérience et de bon butin.",
+  "en": "In WoW Forever, run every dungeon at least once with all its quests picked up first: lots of experience and good loot.",
+  "tags": [
+   "forever",
+   "leveling"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "klpqxavG7PM-2",
+  "game": "wow",
+  "video": "klpqxavG7PM",
+  "channel": "LuuxiA",
+  "fr": "Sur un royaume JcJ, tu es marqué automatiquement en zone contestée ou ennemie : si tu veux monter tranquille, choisis un royaume normal.",
+  "en": "On a PvP realm you are flagged automatically in contested or enemy zones: pick a normal realm if you want to level in peace.",
+  "tags": [
+   "forever",
+   "pvp",
+   "leveling"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "klpqxavG7PM-3",
+  "game": "wow",
+  "video": "klpqxavG7PM",
+  "channel": "LuuxiA",
+  "fr": "Crée un personnage banque : envoie tes objets par courrier à un reroll posé en capitale pour avoir de la place en plus.",
+  "en": "Make a bank alt: mail items to a character parked in a capital for extra storage.",
+  "tags": [
+   "forever",
+   "gear"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "klpqxavG7PM-4",
+  "game": "wow",
+  "video": "klpqxavG7PM",
+  "channel": "LuuxiA",
+  "fr": "Prends au moins un métier de récolte dès la zone de départ pour commencer à accumuler des ressources et de l'or.",
+  "en": "Pick up at least one gathering profession from the starting zone to start stockpiling materials and gold.",
+  "tags": [
+   "forever",
+   "leveling"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "hTtDhXRuDY8-1",
+  "game": "wow",
+  "video": "hTtDhXRuDY8",
+  "channel": "Solitary Pop",
+  "fr": "Dans les champs de bataille de WoW Forever, évite de t'inscrire en bas de ta tranche de niveaux : attends d'être proche du haut de la tranche.",
+  "en": "In WoW Forever battlegrounds, avoid queuing at the bottom of your level bracket: wait until you are near the top.",
+  "tags": [
+   "forever",
+   "pvp"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "hTtDhXRuDY8-2",
+  "game": "wow",
+  "video": "hTtDhXRuDY8",
+  "channel": "Solitary Pop",
+  "fr": "En champ de bataille, combats là où ta classe est avantagée : contre un chasseur, attire-le à l'intérieur ou coupe sa ligne de vue au lieu de l'affronter à découvert.",
+  "en": "In battlegrounds, fight where your class has the edge: against a hunter, pull them indoors or break line of sight instead of fighting in the open.",
+  "tags": [
+   "forever",
+   "pvp",
+   "class"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "hTtDhXRuDY8-3",
+  "game": "wow",
+  "video": "hTtDhXRuDY8",
+  "channel": "Solitary Pop",
+  "fr": "Au Goulet des Chanteguerres sur Forever, annonce où se cache le porteur de drapeau adverse : les informations à l'écran sont limitées.",
+  "en": "In Forever Warsong Gulch, call out where the enemy flag carrier is hiding: on-screen information is limited.",
+  "tags": [
+   "forever",
+   "pvp"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "hTtDhXRuDY8-4",
+  "game": "wow",
+  "video": "hTtDhXRuDY8",
+  "channel": "Solitary Pop",
+  "fr": "Ne charge pas seul contre cinq : regroupez-vous, protégez les soigneurs et concentrez les mêmes cibles.",
+  "en": "Do not charge five enemies alone: group up, protect the healers and focus the same targets.",
+  "tags": [
+   "forever",
+   "pvp"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "vkkGWN7mI_0-1",
+  "game": "wow",
+  "video": "vkkGWN7mI_0",
+  "channel": "Sorgol97",
+  "fr": "En chaman Amélioration sur WoW Forever, mets tôt des points dans le talent de toucher : rater avec une arme lente à deux mains coûte très cher.",
+  "en": "As an Enhancement Shaman in WoW Forever, take the hit talent early: missing with a slow two-hander costs a lot.",
+  "tags": [
+   "forever",
+   "class",
+   "leveling"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "vkkGWN7mI_0-2",
+  "game": "wow",
+  "video": "vkkGWN7mI_0",
+  "channel": "Sorgol97",
+  "fr": "En chaman Horde qui monte de niveau sur Forever, privilégie les masses à deux mains, faciles à trouver dans les quêtes et donjons.",
+  "en": "Levelling a Horde Shaman in Forever, favour two-handed maces, which are easy to get from quests and dungeons.",
+  "tags": [
+   "forever",
+   "class",
+   "leveling",
+   "gear"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "YMgn4pcvVh8-1",
+  "game": "wow",
+  "video": "YMgn4pcvVh8",
+  "channel": "Oonolive",
+  "fr": "En moine Maître brasseur, purifie souvent ton report au lieu de le laisser s'accumuler, surtout quand la barre passe au rouge.",
+  "en": "As Brewmaster Monk, purify your stagger often instead of letting it build up, especially when it turns red.",
+  "tags": [
+   "class",
+   "retail",
+   "mythic-plus"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "YMgn4pcvVh8-2",
+  "game": "wow",
+  "video": "YMgn4pcvVh8",
+  "channel": "Oonolive",
+  "fr": "En tank, prévois dans quel ordre tirer les packs : amener les mobs de mêlée vers les lanceurs de sorts les regroupe sans effort.",
+  "en": "As a tank, plan your pull order: bringing melee mobs onto the casters groups them with no effort.",
+  "tags": [
+   "class",
+   "retail",
+   "mythic-plus"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "YMgn4pcvVh8-3",
+  "game": "wow",
+  "video": "YMgn4pcvVh8",
+  "channel": "Oonolive",
+  "fr": "En tank, écarte-toi quand les ennemis sont presque morts ou vont lancer une zone, pour que tes alliés puissent continuer à frapper.",
+  "en": "As a tank, move mobs away when they are about to cast an area effect so your allies can keep hitting.",
+  "tags": [
+   "retail",
+   "mythic-plus"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "YMgn4pcvVh8-4",
+  "game": "wow",
+  "video": "YMgn4pcvVh8",
+  "channel": "Oonolive",
+  "fr": "En clé mythique, répartissez les interruptions à l'avance : un seul sort non interrompu peut faire rater le deuxième coffre.",
+  "en": "In Mythic+, assign interrupts beforehand: a single missed kick can cost you the two-chest.",
+  "tags": [
+   "retail",
+   "mythic-plus"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "YMgn4pcvVh8-5",
+  "game": "wow",
+  "video": "YMgn4pcvVh8",
+  "channel": "Oonolive",
+  "fr": "En moine, la roulade suit la direction de ton déplacement : déplace-toi de côté puis roule pour sortir d'un cône.",
+  "en": "As a Monk, Roll follows your movement direction: strafe and then roll to get out of a frontal.",
+  "tags": [
+   "class",
+   "retail"
+  ],
+  "level": "low"
+ }
+]
