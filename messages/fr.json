@@ -1250,6 +1250,8 @@
     "searching": "Recherche…"
   },
   "Aoe4Home": {
+    "dailyTip": "Conseil du jour",
+    "dailyWatch": "Voir la vidéo de {who}",
     "lastGames": "Tes 4 dernières parties",
     "allHistory": "Tout mon historique",
     "win": "Victoire",

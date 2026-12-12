@@ -46,3 +46,15 @@ describe("creator video tips", () => {
     expect(tips.length).toBeGreaterThan(0);
   });
 });
+
+describe("tip of the day", () => {
+  it("is the same all day, at the player's level, and speaks of their civilization on half the days", async () => {
+    const { dailyTip } = await import("./pro-insights");
+    const a = dailyTip({ civs: ["scots"], rating: 1000, day: 20_000 });
+    expect(a).not.toBeNull();
+    expect(dailyTip({ civs: ["scots"], rating: 1000, day: 20_000 })?.id).toBe(a?.id);
+    expect(a?.kind).toBe("creator");
+    const mine = dailyTip({ civs: ["scots"], rating: 1000, day: 20_002 });
+    expect(mine?.civs).toContain("scots");
+  });
+});

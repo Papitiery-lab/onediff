@@ -104,3 +104,18 @@ export function proInsightsFor(
   }
   return out;
 }
+
+/**
+ * The tip of the day for the AoE IV home: a creator's tip for one of the civilizations the player
+ * uses (else a general one), at their level, the same all day for the same player.
+ */
+export function dailyTip(input: { civs: string[]; rating: number | null; day: number }): ProInsight | null {
+  const creators = INSIGHTS.filter((i) => i.kind === "creator" && !i.vs.length);
+  const levels = input.rating === null ? ["low", "mid", "high"] : input.rating < 800 ? ["low", "mid"] : input.rating < 1400 ? ["low", "mid", "high"] : ["mid", "high"];
+  const fitting = creators.filter((i) => !i.level || levels.includes(i.level));
+  const mine = fitting.filter((i) => i.civs.some((c) => input.civs.some((m) => civMatch(m, [c]) >= 2)));
+  const general = fitting.filter((i) => !i.civs.length);
+  // Half of the days speak about the player's civilizations when there are tips for them, the others are general.
+  const pool = mine.length && (input.day % 2 === 0 || !general.length) ? mine : general.length ? general : mine;
+  return pool.length ? pool[input.day % pool.length] : null;
+}

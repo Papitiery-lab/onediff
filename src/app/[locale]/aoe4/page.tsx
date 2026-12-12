@@ -8,6 +8,7 @@ import { ArrowRight } from "lucide-react";
 import { myProfiles } from "@/games/aoe4/my-profiles";
 import { mergeGames } from "@/games/aoe4/aoe4world/accounts";
 import { getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import { dailyTip } from "@/games/aoe4/analysis/pro-insights";
 import { digestOrNull } from "@/games/aoe4/aoe4world/digest-cache";
 import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { digestLabel, titleHelp } from "@/games/aoe4/analysis/digest-labels";
@@ -169,6 +170,37 @@ async function homeRank(): Promise<Rank> {
   }
 }
 
+/** Days since 1970: read after the player's cookies, so never in the prerendered shell. */
+const today = () => Math.floor(Date.now() / 86_400_000);
+
+/** The tip of the day (creator videos), for the civilizations the signed-in player uses and their level. */
+async function DailyTip() {
+  const lang = (await getLocale()) as Lang;
+  const t = await getTranslations("Aoe4Home");
+  const ids = (await myProfiles().catch(() => [])).slice(0, 3);
+  const players = await Promise.all(ids.map((id) => getPlayer(id).catch(() => null)));
+  const rating = ids.length ? Math.max(0, ...players.flatMap((p) => [p?.modes.rm_solo?.rating ?? 0, p?.modes.rm_team?.rating ?? 0])) || null : null;
+  const lists = await Promise.all(ids.map(async (id) => ({ account: id, games: (await getPlayerGames(id, { limit: 20 }).catch(() => ({ games: [] }))).games })));
+  const count = new Map<string, number>();
+  for (const g of mergeGames(lists)) {
+    const civ = g.me?.civilization;
+    if (civ) count.set(civ, (count.get(civ) ?? 0) + 1);
+  }
+  const civs = [...count].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([c]) => c);
+  const tip = dailyTip({ civs, rating, day: today() });
+  if (!tip) return null;
+  return (
+    <section aria-labelledby="daily-tip" className={cn(CARD, "flex flex-col gap-2 p-5")}>
+      <h2 id="daily-tip" className="text-xl font-bold tracking-tight">{t("dailyTip")}</h2>
+      {tip.civs.length > 0 && <p className="text-xs font-medium text-muted-foreground">{tip.civs.map((c) => civLabel(c, lang)).join(", ")}</p>}
+      <p className="leading-relaxed">{lang === "en" ? (tip.en ?? tip.fr) : tip.fr}</p>
+      <a href={tip.link} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-brand-text hover:underline">
+        {t("dailyWatch", { who: tip.who })}
+      </a>
+    </section>
+  );
+}
+
 async function TierPreview() {
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("Aoe4Civs");
@@ -301,6 +333,10 @@ export default async function Aoe4Home() {
 
       <Suspense fallback={null}>
         <LastGames />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <DailyTip />
       </Suspense>
 
       <section className="grid gap-4 lg:grid-cols-[1.35fr_1fr]">
