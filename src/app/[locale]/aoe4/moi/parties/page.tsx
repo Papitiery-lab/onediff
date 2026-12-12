@@ -26,8 +26,8 @@ export async function generateMetadata() {
 async function Games({ searchParams }: { searchParams: Promise<{ page?: string; compte?: string; file?: string }> }) {
   const mine = await myProfiles();
   if (mine.length === 0) await localRedirect("/compte");
-  // One account: its own profile page already lists its games.
-  if (mine.length === 1) await localRedirect(`/aoe4/joueurs/${mine[0]}`);
+  // One account: straight to the games list of that account (not its profile page, which is not what "My games" asks for).
+  if (mine.length === 1) await localRedirect(`/aoe4/joueurs/${mine[0]}/parties`);
 
   const t = await getTranslations("Aoe4MyAccounts");
   const sp = await searchParams;

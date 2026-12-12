@@ -27,6 +27,37 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Accès et compte", "Access and account"),
+        items: [
+          b("1DIFF est ouvert à tous : plus besoin d'invitation. Seuls League of Legends et TFT demandent de se connecter (compte gratuit).", "1DIFF is open to everyone: no invitation needed. Only League of Legends and TFT ask you to sign in (free account)."),
+          b("Quand tu es connecté, l'en-tête te le montre toujours (profil, 1Coins, menu du compte) au lieu d'afficher « Se connecter ».", "When you are signed in, the header always shows it (profile, 1Coins, account menu) instead of \"Sign in\"."),
+        ],
+      },
+      {
+        title: b("Pronostics", "Predictions"),
+        items: [
+          b("La page Pronostics a maintenant ses sous-menus (Matchs, Classement, Mes pronostics), et le classement est un seul tableau avec les points et les 1Coins. Chaque joueur ayant voté y apparaît, même avant la fin de son premier match.", "The Predictions page now has sub-menus (Matches, Ranking, My predictions), and the ranking is a single table with points and 1Coins. Every player who has voted shows up, even before their first match ends."),
+        ],
+      },
+      {
+        title: b("Menus", "Menus"),
+        items: [
+          b("Tous les jeux ont maintenant les mêmes onglets et sous-menus qu'Age of Empires IV (Mon profil, Méta, Apprendre, Outils, Compétition). Ce qui n'existe pas encore pour un jeu est grisé avec « Bientôt ».", "Every game now has the same tabs and sub-menus as Age of Empires IV (My profile, Meta, Learn, Tools, Competition). What a game does not have yet is greyed out with \"Soon\"."),
+        ],
+      },
+      {
+        title: b("Age of Empires IV", "Age of Empires IV"),
+        items: [
+          b("« Mes parties » t'amène maintenant directement à la liste de tes parties, et non plus sur ton profil ou ton compte.", "\"My games\" now takes you straight to your list of games, no longer to your profile or account."),
+        ],
+      },
+      {
+        title: b("Vidéos", "Videos"),
+        items: [
+          b("Trois nouvelles chaînes suivies : SplashPlate (Pokémon Champions), Chuckfrancis (AoE IV, en français) et RTS Papercut (AoE IV et Dawn of War IV).", "Three more channels followed: SplashPlate (Pokémon Champions), Chuckfrancis (AoE IV, in French) and RTS Papercut (AoE IV and Dawn of War IV)."),
+        ],
+      },
+      {
         title: b("Compte", "Account"),
         items: [
           b("Une fois connecté, ton profil s'affiche tout de suite dans l'en-tête, sans avoir à recharger la page.", "Once signed in, your profile shows in the header right away, no page reload needed."),
@@ -41,6 +72,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Dawn of War IV, visuels et vidéos", "Dawn of War IV, artwork and videos"),
         items: [
+          b("Les chiffres des unités, commandants et bâtiments (PV, armure, coût, population, dégâts par seconde, temps de production) viennent maintenant de metabot.gg, lus dans les fichiers du jeu.", "Unit, commander and building figures (hit points, armour, cost, population, damage per second, build time) now come from metabot.gg, read from the game files."),
           b("Un visuel dessiné par 1DIFF sur chaque carte et chaque fiche de l'encyclopédie.", "Artwork drawn by 1DIFF on every encyclopedia card and page."),
           b("Les vidéos de Marinelord, AlphaCast, VortiX, Bidal, zuka, Turin et d'autres, avec uniquement leurs vidéos Dawn of War IV.", "Videos from Marinelord, AlphaCast, VortiX, Bidal, zuka, Turin and more, with only their Dawn of War IV videos."),
         ],
@@ -94,6 +126,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("WoW", "WoW"),
         items: [
+          b("WoW Forever : les guildes arrivent. Cherche une guilde par son nom et vois chaque membre avec sa classe, sa race, sa faction et son grade ; le menu Moi donne accès aux guildes comme sur Retail.", "WoW Forever: guilds are here. Search a guild by name and see each member with class, race, faction and rank; the Me menu leads to guilds just like on Retail."),
           b("Méta JcJ : le classement affiche les 10 premiers joueurs avec un lien pour voir les 50, et la page se charge plus vite.", "PvP Meta: the ladder shows the top 10 players with a link to see all 50, and the page loads faster."),
           b("Builds des meilleurs joueurs : jusqu'à 3 enchantements par emplacement avec leur barre d'usage, 8 gemmes les plus portées, et la fiche personnage charge elle aussi les textes de talents au toucher.", "Top players' builds: up to 3 enchants per slot with usage bars, the 8 most worn gems, and the character sheet also loads talent texts on tap."),
           b("Les pages WoW se chargent de façon plus fiable : quand beaucoup de pages sont ouvertes en même temps, les appels à Blizzard, Raider.io et Warcraft Logs sont étalés et repris en cas de refus, au lieu de laisser des objets ou des blocs vides.", "WoW pages load more reliably: when many pages are opened at once, calls to Blizzard, Raider.io and Warcraft Logs are spread out and retried when refused, instead of leaving items or blocks empty."),
@@ -209,6 +242,7 @@ export const NOTES: ReleaseNote[] = [
         title: b("Age of Empires IV : en jeu", "Age of Empires IV: in game"),
         items: [
           b("Les pages de build ont un minuteur : lance le chrono avec la partie, chaque étape s'affiche (et se lit à voix haute) au bon moment, avec vitesse de jeu 1×, 1,5× ou 2×.", "Build pages have a timer: start the clock with the game and each step shows (and is read aloud) at the right moment, at 1×, 1.5× or 2× game speed."),
+          b("Nouveau titre dans l'analyse de partie : « Secret MVP » pour le joueur de l'équipe perdante dont l'impact dépasse celui de tous les joueurs de l'équipe gagnante.", "New title in the game analysis: “Secret MVP” for the player on the losing team whose impact is higher than every player on the winning team."),
           b("L'overlay de la partie en cours s'ouvre maintenant en mode compact : le chrono, ce que tu fais maintenant et l'objectif suivant avec le temps qu'il reste. Tu peux aussi choisir un build de ta civilisation : l'overlay suit alors son étape actuelle et la suivante. Un bouton l'agrandit pour retrouver le plan complet et les adversaires, et le bouton Overlay est visible même sans partie.", "The live-game overlay now opens in a compact mode: the clock, what you do now and the next goal with the time left. You can also pick a build for your civilization: the overlay then follows its current and next step. A button expands it for the full plan and opponents, and the Overlay button shows even without a game."),
           b("Une petite fenêtre flottante reste au-dessus du jeu (Chrome ou Edge, AoE IV en plein écran fenêtré) : pour le build, avec le chrono, et pour la partie en cours, avec ton plan par âge et tes adversaires.", "A small floating window stays above the game (Chrome or Edge, AoE IV in borderless windowed mode): for a build, with the clock, and for the live game, with your plan by age and your opponents."),
         ],

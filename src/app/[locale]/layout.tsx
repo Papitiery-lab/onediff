@@ -12,7 +12,6 @@ import { ThemeToggle, themeScript } from "@/components/common/theme-toggle";
 import { GameSwitcher } from "@/components/common/game-switcher";
 import { GameRail } from "@/components/common/game-rail";
 import { LanguageSwitcher } from "@/components/common/language-switcher";
-import Script from "next/script";
 import { Toaster } from "@/components/common/toaster";
 import { ExternalLinks } from "@/components/common/external-links";
 import { MotionLayer } from "@/components/common/motion-layer-lazy";
@@ -211,9 +210,10 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
         </NextIntlClientProvider>
         {/* Visits and page speed, counted by Cloudflare Web Analytics without cookies (no consent banner needed). The token is public. */}
         {process.env.NODE_ENV === "production" && (
-          <Script
+          // The snippet as Cloudflare gives it (plain tag in the page, token in data-cf-beacon), not injected after hydration.
+          <script
+            defer
             src="https://static.cloudflareinsights.com/beacon.min.js"
-            strategy="afterInteractive"
             data-cf-beacon={JSON.stringify({ token: process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN || "f3534fa1b7e14277ba97dd4f5ab5fe19" })}
           />
         )}

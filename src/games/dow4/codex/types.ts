@@ -18,6 +18,10 @@ export type Cost = {
   power?: number;
   dominion?: number;
   upkeep?: number;
+  /** Orks only: the Waaagh! points a unit or building also costs. */
+  waaagh?: number;
+  /** Population (what the unit takes of the army cap). */
+  pop?: number;
   /** Command points (stratagems and commander calls). */
   cp?: number;
   note?: Bilingual;
@@ -45,6 +49,8 @@ type Base = {
   unc?: Stat[];
   /** Other names the sources use for it (searchable). */
   aka?: string[];
+  /** Figures read on metabot.gg: when present, the page shows the credit with a link. */
+  mb?: { cls: string; build?: number; dpsRanged?: number; dpsMelee?: number; invuln?: number; units?: string; armed?: boolean };
 };
 export type Unit = Base & {
   kind: "unit";

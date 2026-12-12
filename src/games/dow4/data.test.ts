@@ -54,7 +54,8 @@ describe("Dawn of War IV data", () => {
     expect(costBracket(BY_ID.get("squig-hog-riders")!)).toBe("mid");
     expect(costBracket(BY_ID.get("canoptek-spyder")!)).toBe("low");
     expect(costBracket(BY_ID.get("gorkanaut")!)).toBe("high");
-    expect(costBracket(BY_ID.get("intercessors")!)).toBe("unknown");
+    expect(costBracket(BY_ID.get("intercessors")!)).toBe("mid");
+    expect(costBracket(BY_ID.get("squig-hog-pen")!)).toBe("unknown");
   });
   it("falls back to a faction for an unknown id", () => {
     expect(factionOf("nope").id).toBe("adm");

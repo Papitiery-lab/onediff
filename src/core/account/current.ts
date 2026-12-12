@@ -15,10 +15,10 @@ export const userCookieOptions = {
 
 /** The signed-in 1DIFF account, or null (also null when the site has no database yet). */
 export async function currentUser(): Promise<{ db: Db; user: User } | null> {
-  if (!hasDatabase()) return null;
-  // Read the cookie first: it marks the render as per-request, so the build never queries the database.
+  // Read the cookie first, whatever the build knew: it marks the render as per-request. The site is built (in CI) without the
+  // database address and run with it; when this returned early at build time, the signed-out header was baked into the page.
   const token = (await cookies()).get(USER_COOKIE)?.value;
-  if (!token) return null;
+  if (!hasDatabase() || !token) return null;
   const db = await getDb();
   if (!db) return null;
   const user = await userForSession(db, token);

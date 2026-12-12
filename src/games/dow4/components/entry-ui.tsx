@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { cn } from "@/lib/utils";
-import type { Cost, Entry, Stat, Tier } from "../codex";
+import { METABOT_BUILD, METABOT_URL, type Cost, type Entry, type Stat, type Tier } from "../codex";
 
 type T = Awaited<ReturnType<typeof getTranslations<"Dow4">>>;
 
@@ -11,6 +11,7 @@ export const costParts = (c: Cost | undefined, t: T): string[] => {
   if (c.req != null) p.push(`${c.req} ${t("curReq")}`);
   if (c.power != null) p.push(`${c.power} ${t("curPower")}`);
   if (c.dominion != null) p.push(`${c.dominion} ${t("curDominion")}`);
+  if (c.waaagh != null) p.push(`${c.waaagh} ${t("curWaaagh")}`);
   if (c.cp != null && c.cp > 0) p.push(`${c.cp} ${t("statCp")}`);
   if (c.upkeep != null) p.push(`${t("statUpkeep")} ${c.upkeep}`);
   return p;
@@ -42,3 +43,13 @@ export async function Unsure() {
 
 /** The leading number of a hit-point note ("1 950 pour 3 motos" gives "1 950"), or the whole note when there is none. */
 export const hpShort = (hp: string) => hp.match(/^~?\d[\d\s\u202f]*\d/)?.[0] ?? hp;
+
+/** The credit metabot.gg asks for on every page that shows its figures: a plain link (no nofollow). */
+export async function MetabotCredit({ className }: { className?: string }) {
+  const t = await getTranslations("Dow4");
+  return (
+    <p className={cn("text-xs text-muted-foreground", className)}>
+      <a href={METABOT_URL} target="_blank" rel="noopener" className="font-semibold text-foreground underline-offset-2 hover:underline">{t("metabotCredit")}</a> · build {METABOT_BUILD}
+    </p>
+  );
+}

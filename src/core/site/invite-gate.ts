@@ -3,7 +3,8 @@ import { CONTACT_EMAIL } from "@/core/contact";
 import { donateUrl } from "@/core/donate";
 
 /**
- * "Invitation only" mode, a switch for the free Vercel plan (SITE_ACCESS=invite in the environment variables).
+ * Site access (SITE_ACCESS): "closed" shuts the whole site (formerly "invite", a switch for the free Vercel plan); any other value leaves it
+ * public, and only the League of Legends and TFT pages ask for a sign-in (see isMembersPath). Notes below describe the closed mode.
  *
  * Vercel Hobby only includes 4 h of function time a month: past that the whole site is paused for 30 days. With the
  * switch on, visitors without a 1DIFF sign-in cookie get one tiny static page (no render, no database, no cache write)
@@ -16,8 +17,17 @@ export const INVITE_COOKIE = "1diff_sid";
 
 const OPEN_PREFIXES = ["/compte", "/en/compte", "/confidentialite", "/en/confidentialite", "/merci", "/en/merci", "/connexion"];
 
-export function isInviteOnly(env: string | undefined = process.env.SITE_ACCESS): boolean {
-  return env?.trim().toLowerCase() === "invite";
+/** The whole site closed (SITE_ACCESS=closed). Any other value, "invite" included, leaves the site open apart from the members' pages. */
+export function isSiteClosed(env: string | undefined = process.env.SITE_ACCESS): boolean {
+  return env?.trim().toLowerCase() === "closed";
+}
+
+/**
+ * Pages that need a sign-in even though the site is public (Martin, 12/12): League of Legends and Teamfight Tactics, because of the
+ * Riot key limits. The pages, their data routes and the English versions.
+ */
+export function isMembersPath(pathname: string): boolean {
+  return /^(\/en)?\/(lol|tft)(\/|$)/.test(pathname) || /^\/api\/(lol|tft)(\/|$)/.test(pathname);
 }
 
 /** Paths that stay reachable without signing in: the account page (to sign in), legal text and sign-in callbacks. */
@@ -48,9 +58,27 @@ const TEXT = {
   },
 };
 
-export function closedPage(pathname: string): string {
+const MEMBERS_TEXT = {
+  fr: {
+    title: "1DIFF : LoL et TFT sur compte",
+    h1: "League of Legends et TFT sont réservés aux comptes",
+    p1: "Pour League of Legends et Teamfight Tactics, connecte-toi ou crée un compte gratuit en quelques secondes. Tout le reste de 1DIFF reste ouvert à tous.",
+    p2: "Tu peux aussi découvrir les autres jeux sans compte : Age of Empires IV, StarCraft II, WoW, Dawn of War IV, Pokémon Champions…",
+    home: "Retour à l'accueil",
+  },
+  en: {
+    title: "1DIFF: LoL and TFT need an account",
+    h1: "League of Legends and TFT are for signed-in players",
+    p1: "For League of Legends and Teamfight Tactics, sign in or create a free account in a few seconds. Everything else on 1DIFF stays open to everyone.",
+    p2: "You can also explore the other games without an account: Age of Empires IV, StarCraft II, WoW, Dawn of War IV, Pokémon Champions…",
+    home: "Back to the home page",
+  },
+};
+
+export function closedPage(pathname: string, members = false): string {
   const en = pathname === "/en" || pathname.startsWith("/en/");
-  const t = en ? TEXT.en : TEXT.fr;
+  const base = en ? TEXT.en : TEXT.fr;
+  const t = members ? { ...base, ...(en ? MEMBERS_TEXT.en : MEMBERS_TEXT.fr) } : base;
   const donate = donateUrl();
   const href = en ? "/en/compte" : "/compte";
   const css =
@@ -59,20 +87,30 @@ export function closedPage(pathname: string): string {
     "h1{font-size:clamp(1.5rem,5vw,2rem);line-height:1.2;margin:0 0 1rem}p{margin:0 0 .9rem;color:#e9d8b4}" +
     ".b{display:inline-block;margin:.6rem 0 1.4rem;padding:.85rem 1.5rem;border-radius:.75rem;background:#ff8f1f;color:#1b0f08;font-weight:700;text-decoration:none;box-shadow:0 0 28px rgba(255,143,31,.35)}.b:hover,.b:focus-visible{background:#f6b52a}" +
     ".beta{display:inline-block;vertical-align:middle;padding:.15rem .5rem;border:1px solid #ff8f1f;border-radius:.4rem;background:rgba(255,143,31,.15);color:#f6b52a;font-size:.65rem;letter-spacing:.1em}.s{font-size:.9rem;color:#a8937a}.l{color:#f6b52a;text-decoration:underline}";
-  const extra = `${t.contact} <a class="l" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>${donate ? ` · <a class="l" href="${donate}" target="_blank" rel="noopener noreferrer">${t.donate}</a>` : ""}`;
+  const home = members ? `<a class="l" href="${en ? "/en" : "/"}">${(en ? MEMBERS_TEXT.en : MEMBERS_TEXT.fr).home}</a> · ` : "";
+  const extra = `${home}${t.contact} <a class="l" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>${donate ? ` · <a class="l" href="${donate}" target="_blank" rel="noopener noreferrer">${t.donate}</a>` : ""}`;
   return `<!doctype html><html lang="${t.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#120904"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/app-icons/icon-192.png"><title>${t.title}</title><style>${css}</style></head><body><main><img src="/brand/1diff-logo-nuit.svg" alt="1DIFF" width="240" height="135"><h1>${t.h1} <span class="beta">BETA</span></h1><p>${t.p1}</p><p>${t.p2}</p><a class="b" href="${href}">${t.cta}</a><p class="s">${extra}</p></main><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js",{scope:"/",updateViaCache:"none"}).catch(function(){})</script></body></html>`;
 }
 
 /** The answer to give instead of the page, or null when the request may go on. */
 export function inviteGate(request: NextRequest): NextResponse | null {
-  if (!isInviteOnly()) return null;
   const { pathname } = request.nextUrl;
+  const closed = isSiteClosed();
+  const members = isMembersPath(pathname);
+  if (!closed && !members) return null;
   if (isOpenPath(pathname)) return null;
-  // Scheduled jobs (Vercel sends the cron secret) and signed-in visitors go through.
+  // Scheduled jobs (they send the cron secret) and signed-in visitors go through.
   if (request.headers.get("authorization")?.startsWith("Bearer ")) return null;
   if (request.cookies.get(INVITE_COOKIE)?.value) return null;
   const isApi = pathname === "/api" || pathname.startsWith("/api/");
-  if (isApi) return new NextResponse(JSON.stringify({ error: "invite_only" }), { status: 401, headers: { "content-type": "application/json" } });
+  if (isApi) return new NextResponse(JSON.stringify({ error: members && !closed ? "sign_in_required" : "invite_only" }), { status: 401, headers: { "content-type": "application/json" } });
+  if (!closed) {
+    // A members' page: depends on the cookie, so never kept by a cache.
+    return new NextResponse(closedPage(pathname, true), {
+      status: 401,
+      headers: { "content-type": "text/html; charset=utf-8", "cache-control": "private, no-store" },
+    });
+  }
   // The home page answers 200 (still noindex): PWABuilder and the Microsoft Store checks read the manifest and the service
   // worker from it, and a 503 there makes them see "no manifest". Every other page keeps the 503.
   const isHome = pathname === "/" || pathname === "/en";

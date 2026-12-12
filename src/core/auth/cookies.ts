@@ -5,6 +5,8 @@ import { cookieOptions, decode, EMPTY, encode, secret, SESSION_COOKIE, type Sess
 
 /** The current player's linked accounts (empty when sign-in is not configured). */
 export async function readSession(): Promise<Session> {
+  // Always per-request, also in a build that did not know the database or the secret (see currentUser).
+  const jar = await cookies();
   // With a database, the 1DIFF account holds the game accounts; the cookie list is the fallback before it exists.
   if (hasDatabase()) {
     const a = await currentAccount();
@@ -17,7 +19,7 @@ export async function readSession(): Promise<Session> {
   }
   const key = secret();
   if (!key) return EMPTY;
-  return decode((await cookies()).get(SESSION_COOKIE)?.value, key);
+  return decode(jar.get(SESSION_COOKIE)?.value, key);
 }
 
 export async function writeSession(session: Session): Promise<void> {

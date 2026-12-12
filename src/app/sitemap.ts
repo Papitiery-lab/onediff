@@ -1,3 +1,4 @@
+import { isMembersPath } from "@/core/site/invite-gate";
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/core/site/url";
 import { OPEN } from "@/core/site/features";
@@ -120,7 +121,8 @@ const WAITING: [string, boolean][] = [
   ["/wow/pvp", OPEN.blizzard],
   ["/wow/pvp/tier-list", OPEN.blizzard],
 ];
-const isOpen = (path: string) => WAITING.every(([p, open]) => p !== path || open);
+// LoL and TFT need a sign-in (see isMembersPath): never listed for search engines.
+const isOpen = (path: string) => !isMembersPath(path) && WAITING.every(([p, open]) => p !== path || open);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl();
