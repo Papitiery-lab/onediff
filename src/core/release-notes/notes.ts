@@ -30,6 +30,7 @@ export const NOTES: ReleaseNote[] = [
         title: b("TFT", "TFT"),
         items: [
           b("Nouvelle page Regarder : les streams Teamfight Tactics en direct sur Twitch, en français et en anglais.", "New Watch page: Teamfight Tactics streams live on Twitch, in French and English."),
+          b("Compétition : les 20 joueurs pros TFT qui ont le plus gagné en tournoi, avec leur pays et un lien vers leur fiche Liquipedia.", "Competition: the 20 TFT pros with the highest tournament earnings, with their country and a link to their Liquipedia page."),
         ],
       },
       {

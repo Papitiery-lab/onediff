@@ -3472,6 +3472,8 @@
     "watchSource": "Twitch data, refreshed every two minutes.",
     "live": "LIVE",
     "viewers": "{n} viewers",
+    "prosTitle": "Pro players",
+    "prosHint": "The 20 players with the highest tournament earnings, from Liquipedia. Click to open their page.",
     "teamTraits": "Team traits",
     "teamNoTrait": "No active trait yet.",
     "teamRemove": "Remove {name}",

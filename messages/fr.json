@@ -3472,6 +3472,8 @@
     "watchSource": "Données Twitch, mises à jour toutes les deux minutes.",
     "live": "EN DIRECT",
     "viewers": "{n} spectateurs",
+    "prosTitle": "Joueurs pros",
+    "prosHint": "Les 20 joueurs qui ont gagné le plus en tournoi, d'après Liquipedia. Un clic ouvre leur fiche.",
     "teamTraits": "Traits de l'équipe",
     "teamNoTrait": "Aucun trait actif pour l'instant.",
     "teamRemove": "Retirer {name}",
