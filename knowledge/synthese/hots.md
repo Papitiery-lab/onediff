@@ -1,6 +1,6 @@
 # Heroes of the Storm : synthèse des conseils vidéo
 
-Source : `knowledge/raw/hots/lot-001.json` à `lot-008.json` (environ 300 entrées, 67 vidéos, chaînes HotS_Fox, McIntyre, Eowea, FanHOTS, Khaldor, Malganyr, MFPallytime).
+Source : `knowledge/raw/hots/lot-001.json` à `lot-009.json` (environ 325 entrées, 77 vidéos, chaînes HotS_Fox, McIntyre, Eowea, FanHOTS, Khaldor, Malganyr, MFPallytime, CrisHeroes_Moba, Dannehaka, GrubbyPlays, Reloader, Rixixle).
 Les ids entre crochets sont ceux des vidéos YouTube. Rien n'est ajouté en dehors de ces sources.
 
 Conventions :
@@ -18,6 +18,11 @@ Conventions :
 ### Abathur
 - Plan : toujours faire quelque chose. Annoncer les positions vues sur la minicarte, poser les nids toxiques pour voir les rotations et protéger le solo, mettre le symbiote sur héros, sbires ou bâtiments, ramasser l'XP avec lui. Ne pas se prendre pour le chef ni pour le tank. [wc6nN2HZanE]
 - Héroïque : Évolution ultime clone un allié 20 s (sans talents, +20 % de puissance, +10 % de vitesse), demande de connaître les héros ; Monstruosité met la pression sur les voies et grossit avec les sbires ennemis morts. [wc6nN2HZanE]
+- Build Hivemind / Symbiote (ordre sans niveaux, partiel) : Needlespine (Adrenal Overload bon aussi, surtout sur héros à attaques de base) ; Networked Carapace (MULE possible, ex. Sky Temple) ; Evolve Monstrosity ; Soma Transference ; bonus de vitesse pour l'allié porteur (héros lents comme Uther, Arthas) ; Hivemind (deux Symbiotes). Fait d'Abathur presque un cinquième combattant. [AddBbsa9SSI]
+- Build nids toxiques : Vile Nest, Prolific Dispersal, Envenomed Nest ; éviter le talent de ralentissement des nids ; Networked Carapace ; 10 Ultimate Evolution ; puis Soma Transference, Volatile Mutation ou Evolutionary Link ; jamais Hivemind sans talents de Symbiote ; nids partout sur les trajets de rotation. [AddBbsa9SSI]
+- Build Locusts (poussée, sans tenir compte des changements de patch sur Survival Instincts) : Locust Brood, Bombard Strain, Survival Instincts, Locust Nest ; 4 et 7 libres (Networked Carapace conseillé) ; 10 Ultimate Evolution ; aller sur la carte avec le corps pour poser le nid. [AddBbsa9SSI]
+- Débutant : Networked Carapace plutôt que MULE (facile à oublier ou mal placer). [AddBbsa9SSI]
+- Remarque : Evolve Monstrosity figure dans le build Hivemind alors que les deux autres builds prennent Ultimate Evolution au 10 ; choix d'héroïque différent selon le build. [AddBbsa9SSI]
 
 ### Alarak
 - Talents (partiel) : branche E (Lightning Surge), monter la quête du E ; héroïque Counter-Strike (à garder pour quand l'ennemi s'engage sur vous) ; 16 : talent qui permet d'utiliser le E deux fois ; 20 : Rewind. Deadly Charge jugée trop risquée. [XfaDHfWPnbo] [18HXIb2xmjU]
@@ -49,6 +54,11 @@ Conventions :
 - Voir contres (Medivh : Bed of Barbs au niveau 4) et draft (duo avec Yrel). [gFGpy5HKnpc] [hhptylaIrlE]
 - Alterac Pass : à l'apparition du camp de prisonniers, envoyer des scarabées sur les gardes et commencer à canaliser pour forcer l'ennemi à surveiller. [hhptylaIrlE] Les scarabées font avancer l'objectif en cachette et encaissent les tirs de fort pendant une poussée de boss. [vXp5JRgXLrg]
 - En composition plongeuse : engager le premier, protéger la cible visée (souvent le soigneur), ne pas rester collés, contre-attaquer quand le combo adverse est en recharge. [gFGpy5HKnpc]
+
+### Artanis
+- Build dégâts d'attaque (complet) : 1 quête qui augmente les dégâts d'attaque de base à chaque coup sur héros (plus sur élimination) ; 4 Shield Battery (l'autre option défensive aussi bonne) ; 7 Final Cut (+40 % sur l'attaque après une compétence) ; 10 Purifier Beam, sur une cible que les tanks ne peuvent pas protéger ; 13 Triple Strike ; 16 Titan Killer, fort contre deux tanks ; 20 amélioration de Twin Blades pour poursuivre. Frapper les héros sans arrêt avec W. [7AvMzcCIbjI]
+- Sous une tour qui le cible : Q (aller-retour) pour lui faire lâcher l'aggro. [7AvMzcCIbjI]
+- Talent de blocage au 1 pour rejoindre Xal'atath avec le Z (voir contres). [ov77krZ83bc]
 
 ### Arthas
 - Deux plans selon le rôle :
@@ -91,6 +101,8 @@ Conventions :
 
 ### Chen (patch du 11 mai 2026, partiel)
 - Build classique conseillée : 1 talent des globes ; 4 Flying Kick ; boire très brièvement (D) pour le bouclier puis engager au coup de pied. La version tonneaux se joue plus à distance. [Dk8L6N5YbwE]
+- Build W (populaire, 20 au choix) : 1 talent de W qui cumule avec les flammes ; 4 talent de Q ; 7 Brewmaster's Balance ; 10 Wandering Keg ; 13 A Touch of Honey (prolonge le W) ; 16 Flying Leap ; 20 dégâts ou amélioration de Wandering Keg. [HTaWI0NPEas]
+- **Divergence** : niveau 1 talent des globes et 4 Flying Kick [Dk8L6N5YbwE] contre niveau 1 talent du W et 4 talent du Q [HTaWI0NPEas] ; builds différents, sans date pour le second.
 
 ### Deathwing (après refonte 2026)
 - Ignore contrôles et soins alliés (seuls les globes le soignent) ; les réductions de dégâts l'affectent, pas les bonus de dégâts alliés. [7P8ZZDdiyD8]
@@ -145,6 +157,7 @@ Conventions :
 
 ### Imperius
 - Nettoie mal ; des talents orientés W (non nommés) donnent un nettoyage passable en solo. [BkuL21v_fgo]
+- Le build montré (non détaillé) devient très fort au niveau 7 : priorité à l'XP jusque-là ; tout repose sur la précision du Q. [PwaSgdbO9Iw]
 
 ### Jaina
 - Blizzard surtout sur les vagues : avec Arcane Intellect au 4, les cibles gelées rendent du mana. [CQSBIbgbDjw]
@@ -221,6 +234,9 @@ Conventions :
 - Crapauds de loin pour harceler, à bout portant pour toucher les cinq. Grenouilles à portée max sur murs et bastions. [174gaGXXip8] [CQSBIbgbDjw]
 - Plan : pousser, défendre (mur de zombies sur les vagues), ne pas mourir avec beaucoup de gemmes, au moins 175 piles avant 20 pour Vile Infection, puis combattre. [174gaGXXip8] [r2Kq9ATVzLc]
 - Conseillé pour débuter. [18HXIb2xmjU]
+- Build Zombie Wall (farm et poussée, moins exigeant) : 1 Things of the Deep (+20 % de portée, renforcé par la quête Voodoo Ritual) ; 4 Blood Ritual (rester sur la carte) ; 7 Dead Rush ; 10 Ravenous Spirit ; 13 Ice Block, surtout contre Butcher ; 16 Soul Harvest près des sbires ; 20 Annihilating Spirit selon le récapitulatif, mais l'auteur annonce Vile Infection en jeu quand la quête est avancée (**contradiction interne** à la source). [pYoPeywb0BA]
+- Plan Zombie Wall : nettoyer en continu (deux voies si possible), laisser le mur sur une vague et partir à la suivante, au moins 175 charges avant 20 (comme [174gaGXXip8]), puis pousser les bâtiments. Araignées sur un sbire isolé : elles sautent sur les cibles voisines. [pYoPeywb0BA]
+- Classé au sommet des dégâts à distance en ARAM. [dglZ5s2imH8]
 
 ### Orphea
 - Forte tôt quand les deux équipes restent groupées. [SW33GJvHPaY]
@@ -235,11 +251,17 @@ Conventions :
 - Build Météore pour le jouer presque comme un héros à distance. [xjfrKKJ7Xsw]
 - Tomb of the Spider Queen : placé au milieu, il aide les trois voies avec son trait. [Ke0TvIknaKE]
 
+### Raynor
+- Build Adrenaline Rush / Inspire (complet, conseillé aux débutants) : 1 Exterminator ; 4 Fight or Flight ; 7 talent de recharge d'Adrenaline Rush ; 10 Hyperion (100 s) ; 13 Give Me More ; 16 talent d'Inspire (+20 % de vitesse d'attaque, Inspire gratuit après 12 attaques) ; 20 amélioration qui rend inarrêtable avec Adrenaline Rush. Dégâts continus, facile à prendre en main. [upuFMxmhSSY]
+- En haut des assassins à distance [CQSBIbgbDjw] ; contre lui avec Lunara, voir contres [fC_hu-1xZ1c].
+
 ### Rehgar
 - Le prendre implique de faire les camps de mercenaires. [huc55xAbgN0]
 
 ### Samuro
 - Plan (Alterac Pass, partiel) : 1 Way of the Wind, 10 Bladestorm, 13 Shukuchi ; tenir une voie latérale, nettoyer avec Bladestorm, frapper les forts avec les sbires renforcés. [ZveP_09W710]
+- Build E pour débutant (partiel) : 1 talent du E en général (talent du W si celui du E n'est pas utile contre la composition adverse) ; Bladestorm pour les vagues ; en combat, entrer avec E, attaques de base, sortir avec Q grâce au passif. [cCG6bAXQ9SA] (Lien entre ce talent de E et Way of the Wind [ZveP_09W710] non établi.)
+- Jugé faible en ARAM. [dglZ5s2imH8]
 
 ### Sergent Marteau (build mines, expérimental, partiel : niveau 10 non donné)
 - 1 talent Maelstrom (plus de dégâts) ; 4 Barricade (le Z crée un mur) ; 7 mines à explosions multiples, recharge réduite par les attaques sur héros ; 13 recharge du réacteur par attaques plutôt que mines posées par le réacteur ; 16 bouclier avec dégâts bonus, Executioner avec beaucoup de contrôles alliés, ou Giant Killer ; 20 Shrapnel Mines (réduisent l'armure, pic du build). [gbWsyTSKRnU]
@@ -320,6 +342,11 @@ Conventions :
 - **Après le nerf (date non donnée)** : contre les cibles non héroïques, deux touches pour une charge du trait, donc chercher les héros [5qjk1V1dUNc] ; E deux fois plus court et interrompu par un enracinement [ov77krZ83bc] ; le silence du 13 ne s'applique plus à la pose du Cœur obscur, il faut le faire exploser avec la marque du Q [5qjk1V1dUNc] ; les invocations du talent 20 (portail) meurent en une attaque ou un sort [5qjk1V1dUNc].
 - Build Q après le nerf (McIntyre, partiel) : 1 talent qui renforce Q et W ; héroïque Convergence du Vide (corps devant soi, siège sous les tours) ; 13 ralentissement de 50 % pendant 2 s plutôt que le silence affaibli ; 16 bouclier en attaquant une cible marquée ; 20 deux charges du Q. [ov77krZ83bc]
 - **Contradictions** : voie W la plus simple [b8nYdqKiU8M] contre build Q jugé fort après le nerf [ov77krZ83bc] ; au 16, traînée de feu du D [YcmtRjkeT3g] contre bouclier sur cible marquée [ov77krZ83bc]. « Cœur obscur » correspond sans doute à Dark Heart Ritual (non confirmé).
+- Build E (Dark Heart) **(PTR, avant sa sortie, partiel)** : 1 talent du E (rayon, durée, rebond) ; 4 Dark Barrier (bouclier quand le E touche un héros) ; 10 Void Eruption (semblait buguée, invocations peut-être meilleures) ; 16 talent de bouclier ; 20 amélioration du Q (gros bouclier en attaquant la cible touchée). Fort en combats prolongés. [2XQFwDhXC1w]
+- D lancé à portée maximale : un lancer court ne touche rien au-delà du point visé. [2XQFwDhXC1w]
+- Trait **(PTR)** : 30 charges plus de portée, 55 une attaque de moins (4 au lieu de 5), 90 +50 % de dégâts ; les sbires comptent ; la mort retire des charges sans descendre sous un palier atteint ; surveiller le mana. [2XQFwDhXC1w] **Contradiction** avec les paliers 20 / 60 / 100 [rrA3EqmcMCo] [gCjtCmW1DPM] (valeurs PTR probablement modifiées à la sortie, non confirmé).
+- **Divergence** : E désigné comme Dark Heart dans le build PTR [2XQFwDhXC1w], alors qu'ailleurs le E est une suite de téléportations [fT42D5Os9RA] et Dark Heart Ritual un sort distinct [rrA3EqmcMCo] ; touches à vérifier.
+- Classée au sommet des dégâts à distance en ARAM. [dglZ5s2imH8]
 
 ### Yrel
 - Patch du 20 juillet 2026 (partiel) : 4 Hand of Freedom ; 20 Seraphim ; lancer l'héroïque réinitialise D ; les enracinements ne coupent plus son E. [bc02PqNzgNE]
@@ -333,7 +360,7 @@ Conventions :
 - Marque de Lame vorpale sur une cible lointaine comme sortie (3 s, sans portée max). Immobile = vraiment invisible ; gros donc visible en mouvement. Nerazim copie le dernier sort à moitié des dégâts. [6UaF1dQWw-w]
 
 ### Autres mentions brèves
-- Genji, Raynor : en haut des assassins à distance [CQSBIbgbDjw]. Garrosh, Mal'Ganis, Diablo, Muradin, ETC : bons tanks [zVBY3qyDdsQ]. Deckard Cain : bénédiction antique contre Deathwing [7P8ZZDdiyD8], classé situationnel [WAdfq3kbkpc]. Rehgar : « très bon » [WAdfq3kbkpc].
+- Genji : en haut des assassins à distance [CQSBIbgbDjw]. Garrosh, Mal'Ganis, Diablo, Muradin, ETC : bons tanks [zVBY3qyDdsQ]. Deckard Cain : bénédiction antique contre Deathwing [7P8ZZDdiyD8], classé situationnel [WAdfq3kbkpc]. Rehgar : « très bon » [WAdfq3kbkpc].
 - Héros à totem non nommé : Wellspring si le totem vit toute sa durée, voie Q sinon (nom du héros incertain) [MBltebj9TYc].
 
 ---
@@ -363,7 +390,9 @@ Conventions :
 | Valeera | Sorts de zone dans les endroits suspects (Johanna, Multishot de Valla) ; moins dangereuse sur cartes symétriques (Dragon Shire, Cursed Hollow), méfiance sur Garden of Terror | [XfaDHfWPnbo] |
 | Valla, Li-Ming (avec Tychus) | Overkill quand elles avancent, Odin pour les repousser | [PdAZH5aX6QY] |
 | Vikings perdus | Héros mobiles à gros dégâts, furtifs (Zeratul, Nova), Falstad, Li-Ming, ganks réguliers | [i7GW5c9l3yU] |
-| Xal'atath | Héros qui la suit (Zeratul), frapper quand sa protection est loin [gCjtCmW1DPM] ; plonger à plusieurs et la tuer vite (avant le nerf) [huc55xAbgN0] ; après le nerf : lui refuser les attaques sur héros, enracinement ou zone de contrôle pendant son E, plongeon (Artanis avec le blocage au 1 la rejoint avec son Z) [ov77krZ83bc] ; Nova correcte grâce à sa portée, mais des clones mal placés lui donnent des charges [VomnH9vZZ7c] ; détruire les portails du talent 20 d'une attaque [5qjk1V1dUNc] | [gCjtCmW1DPM] [huc55xAbgN0] [ov77krZ83bc] [VomnH9vZZ7c] [5qjk1V1dUNc] |
+| Xal'atath | Héros qui la suit (Zeratul), frapper quand sa protection est loin [gCjtCmW1DPM] ; plonger à plusieurs et la tuer vite (avant le nerf) [huc55xAbgN0] ; après le nerf : lui refuser les attaques sur héros, enracinement ou zone de contrôle pendant son E, plongeon (Artanis avec le blocage au 1 la rejoint avec son Z) [ov77krZ83bc] ; Nova correcte grâce à sa portée, mais des clones mal placés lui donnent des charges [VomnH9vZZ7c] ; détruire les portails du talent 20 d'une attaque [5qjk1V1dUNc] ; héros furtifs, attendre qu'elle ait dépensé ses sorts puis aller au contact, elle s'échappe mal (avis attribué par la source au chef de projet du jeu) [Avisq3A4t14] | [gCjtCmW1DPM] [huc55xAbgN0] [ov77krZ83bc] [VomnH9vZZ7c] [5qjk1V1dUNc] [Avisq3A4t14] |
+| Probius | Repérer et détruire ses pylônes en priorité : sans eux il perd presque tout | [dglZ5s2imH8] |
+| Zarya (bouclier) | Bouclier actif : cesser de frapper la cible protégée, changer de cible ou avancer | [dglZ5s2imH8] |
 | Raynor (avec Lunara) | Empoisonner via sbires ou tank au lieu du duel | [fC_hu-1xZ1c] |
 | Plongeurs (avec Sergent Marteau) | Mines devant soi, réacteur gardé pour quitter le siège | [gbWsyTSKRnU] |
 | Yrel, Qhira (canalisations) | ETC en solo ; un enracinement ne coupe plus le E d'Yrel (patch du 20 juillet 2026) | [0_EGVSAmm_o] [bc02PqNzgNE] |
@@ -393,7 +422,12 @@ Conventions :
 - Tanks : Johanna meilleure, Arthas et Tyrael tout en haut, puis Muradin, ETC, Diablo, Mal'Ganis, Garrosh ; préférer le tank qui crée des actions seul. [zVBY3qyDdsQ]
 - Solos (octobre 2026) : Yrel, Hogger, Blaze au sommet ; Varian et Zagara déconseillés. [0_EGVSAmm_o]
 - Assassins à distance : Genji, Falstad, Li-Ming, Lunara, Raynor, Tychus tout en haut ; héros autonomes qui nettoient. [CQSBIbgbDjw]
-- Pour débuter (fin 2026) : Johanna ou Arthas (tank), Brightwing ou Anduin (soin), Yrel (solo), Valla, Falstad ou Nazeebo (distance) ; Varian tank accessible. [18HXIb2xmjU]
+- Pour débuter (fin 2026) : Johanna ou Arthas (tank), Brightwing ou Anduin (soin), Yrel (solo), Valla, Falstad ou Nazeebo (distance) ; Varian tank accessible. [18HXIb2xmjU] Raynor également conseillé aux débutants [upuFMxmhSSY] ; Samuro (build E) présenté pour débutant [cCG6bAXQ9SA].
+
+### ARAM (avis d'un joueur grand public, Rixixle) [dglZ5s2imH8]
+- Tanks et flex au sommet : Mal'Ganis, Arthas, Johanna, Stitches, Varian.
+- Distance au sommet : Kael'thas, Gul'dan, Chromie, Nazeebo, Mephisto, Tassadar, Xal'atath ; soin : Anduin ou Auriel.
+- Très faibles : Valeera, Nova, Murky ; faibles sur une seule voie : Tracer, Genji, Samuro, Malthael, Kharazim.
 
 ### Priorités par carte [wPaadSRgZDg]
 - Nettoyage de vagues : Tomb of the Spider Queen, Infernal Shrines.
@@ -531,6 +565,8 @@ Conventions :
 - Canalisation contestée : gagner le combat avant de canaliser. [el1EsAElcxE]
 - Combo à deux sorts : lancer le plus lent en premier. [b8nYdqKiU8M]
 - Sans mobilité, ne pas plonger dans quatre ennemis. [yOy62Gzh9bE]
+- L'XP des sbires profite à toute l'équipe : être près des sbires qui meurent (coup final inutile) et ramasser les globes ; une vague manquée affaiblit les cinq. [PwaSgdbO9Iw] (Contradiction légère avec « donner le coup final aux sbires » [-unpiUOTMzo].)
+- Deux ralentissements identiques ne s'additionnent pas (40 % + 40 % = 40 %) : un second talent de ralentissement peut être perdu. [AddBbsa9SSI]
 - Pour monter en classement depuis le bronze : travailler la macro et les guides de vos héros. [qGK3IybkoHs]
 
 ---
@@ -538,9 +574,10 @@ Conventions :
 ## Manques
 
 - Lot 008 : seulement deux vidéos (MFPallytime) : un build Diablo et des bases de macro pour débutants ; aucune nouvelle carte détaillée.
-- Héros sans aucune donnée : la majorité du roster (ex. Artanis, Chromie, Gul'dan, Kael'thas, Genji, Greymane, Nova, Raynor, Sylvanas, Zagara, Rehgar, Deckard Cain, Tassadar, Zarya, D.Va, Mephisto, Fenix, Leoric, Malthael, Gazlowe, Orphea, Imperius) : seulement cités ou un conseil isolé, sans ordre de talents ni plan. Maiev : build E recommandé sans talents détaillés ; Ragnaros : build Météore sans talents.
-- Ordres de talents complets seulement pour Deathwing, Thrall, Anduin (trois voies) et Diablo (build attaques de base, nom du 16 omis, patch du 20 juillet sans année) ; presque complets pour Sergent Marteau (sans le 10) et Lunara (version McIntyre, sans le 13) ; les autres sont partiels ou non nommés (Xal'atath, Valla au 7, Imperius, héros à totem).
+- Lot 009 : dix vidéos (nouvelles chaînes CrisHeroes_Moba, Dannehaka, GrubbyPlays, Reloader, Rixixle) : builds Abathur, Artanis, Chen, Nazeebo, Raynor, Samuro, Xal'atath (PTR), avis ARAM ; aucune carte.
+- Héros sans aucune donnée : la majorité du roster (ex. Chromie, Gul'dan, Kael'thas, Genji, Greymane, Nova, Sylvanas, Zagara, Rehgar, Deckard Cain, Tassadar, Zarya, D.Va, Mephisto, Fenix, Leoric, Malthael, Gazlowe, Orphea, Probius, Imperius) : seulement cités ou un conseil isolé, sans ordre de talents ni plan. Maiev : build E recommandé sans talents détaillés ; Ragnaros : build Météore sans talents.
+- Ordres de talents complets seulement pour Deathwing, Thrall, Anduin (trois voies), Diablo (build attaques de base, nom du 16 omis, patch du 20 juillet sans année), Artanis, Raynor, Chen (build W, 20 au choix) et Nazeebo (Zombie Wall, 20 contradictoire) ; Abathur : trois builds sans niveaux précis ; presque complets pour Sergent Marteau (sans le 10) et Lunara (version McIntyre, sans le 13) ; les autres sont partiels ou non nommés (Xal'atath, Valla au 7, Imperius, héros à totem).
 - Cartes peu ou pas couvertes : Hanamura (rien), Sky Temple (un seul conseil), Blackheart's Bay, Braxis et Dragon Shire (une vidéo de plan chacune).
-- Patchs multiples (mai, juillet, novembre 2026, hotfix 2.57.1, PTR de novembre, nerf de Xal'atath non daté) : l'état actuel du jeu n'est pas établi ; Medivh (portail en corbeau) et Xal'atath (talents 13, 16, 20 et dégâts de la quête) sont à vérifier en jeu.
-- Noms incertains : talent 16 de Diablo, talents de Thrall au 7, « quête d'éclair » de Thrall, Morales aux 7 et 13, Zeratul aux 1, 4 et 13, Nazeebo au 4, Valla au 7, « Cœur obscur » de Xal'atath, touche du réacteur de Sergent Marteau, Braxis (« Laboratoire »), « Ogives » (Warhead Junction), héros à totem.
-- Aucun conseil sur ARAM en dehors de Lucio, ni sur le mode classé au-delà du bronze.
+- Patchs multiples (mai, juillet, novembre 2026, hotfix 2.57.1, PTR de novembre, nerf de Xal'atath non daté) : l'état actuel du jeu n'est pas établi ; Medivh (portail en corbeau) et Xal'atath (talents 13, 16, 20, paliers et dégâts de la quête, build E du PTR) sont à vérifier en jeu. Plusieurs vidéos du lot 009 ne sont pas datées.
+- Noms incertains : talent 16 de Diablo, talents de Thrall au 7, « quête d'éclair » de Thrall, Morales aux 7 et 13, Zeratul aux 1, 4 et 13, Nazeebo au 4, Valla au 7, « Cœur obscur » de Xal'atath, touche du réacteur de Sergent Marteau, Braxis (« Laboratoire »), « Ogives » (Warhead Junction), héros à totem, talent de E de Samuro au 1, talents de Raynor au 7 et 16, de Chen aux 1 et 4, touche du « Dark Heart » de Xal'atath (E ou autre).
+- ARAM : une seule liste d'avis (joueur grand public) et le conseil Lucio ; rien sur le mode classé au-delà du bronze.
