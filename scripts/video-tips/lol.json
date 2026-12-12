@@ -3,35 +3,43 @@
   "channels": [
     {
       "id": "UCFl1mGlf5j0Qno1Kxnyv6FA",
-      "name": "Skill Capped Challenger LoL Guides"
+      "name": "Skill Capped Challenger LoL Guides",
+      "lang": "en"
     },
     {
       "id": "UCcoZq8yFAAX7TtdRaHhJlZg",
-      "name": "Coach Curtis"
+      "name": "Coach Curtis",
+      "lang": "en"
     },
     {
       "id": "UCLrwY-46wPor7pjCaDz2NgA",
-      "name": "Coach Kirei"
+      "name": "Coach Kirei",
+      "lang": "en"
     },
     {
       "id": "UCi_CgJh7KQTg0wsa5oKrFKw",
-      "name": "Coach K"
+      "name": "Coach K",
+      "lang": "en"
     },
     {
       "id": "UC8dFL-V-R34S-Appj1o7vWA",
-      "name": "Tolkin"
+      "name": "Tolkin",
+      "lang": "en"
     },
     {
       "id": "UCgMQOWfdZaiZdgOiKlBH0Nw",
-      "name": "Sawyer Jungle"
+      "name": "Sawyer Jungle",
+      "lang": "en"
     },
     {
       "id": "UCRE9cpOPYEBMx4V6vTzfOWQ",
-      "name": "Sixen"
+      "name": "Sixen",
+      "lang": "fr"
     },
     {
       "id": "UCfl5hER45ci1_WtLs1NeBnQ",
-      "name": "OTP"
+      "name": "OTP",
+      "lang": "fr"
     }
   ],
   "include": "(guide|how to|tips?|mistakes?|climb|learn|wish|master|fundamentals|macro|laning|wave|jungle|support|adc|mid|top|why you|stop|never|always|secret|improve|coach|elo)",
