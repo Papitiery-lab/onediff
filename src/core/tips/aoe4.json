@@ -1,0 +1,484 @@
+[
+ {
+  "id": "rrAQPrN1l_A-1",
+  "game": "aoe4",
+  "video": "rrAQPrN1l_A",
+  "channel": "Valdy",
+  "fr": "Avec les Écossais, choisis dès le début ton plan : si tu veux de l’agressivité, produis vite tes vaches des Highlands ; si tu joues deux centres-villes, reste plutôt sur les points de repère des Basses-Terres.",
+  "en": "With the Scots, pick your plan early: for aggression, make your Highland cattle quickly; for a two-town-center game, lean on the Lowland landmarks instead.",
+  "tags": [
+   "civ",
+   "build-order",
+   "economy"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "rrAQPrN1l_A-2",
+  "game": "aoe4",
+  "video": "rrAQPrN1l_A",
+  "channel": "Valdy",
+  "fr": "Place une maison-tour près de tes baies pour protéger tes vaches : les Écossais sont vulnérables aux attaques de lanciers très précoces, et la tour couvre aussi ta population.",
+  "en": "Build a tower house next to your berries to protect your cattle: the Scots are weak to very early spear rushes, and the tower also gives you population.",
+  "tags": [
+   "defense",
+   "economy",
+   "civ"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "rrAQPrN1l_A-3",
+  "game": "aoe4",
+  "video": "rrAQPrN1l_A",
+  "channel": "Valdy",
+  "fr": "Garde tes vaches en sécurité quand l’adversaire t’attaque à cheval : rentre-les dans le centre-ville, soigne tes archers autour d’un lieu de guérison et contre-attaque quand ses raids sont repoussés.",
+  "en": "When enemy horsemen raid your cattle, pull them into the town center, heal your archers around a healing landmark and counter-attack once the raid is beaten back.",
+  "tags": [
+   "defense",
+   "army",
+   "micro"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "rrAQPrN1l_A-4",
+  "game": "aoe4",
+  "video": "rrAQPrN1l_A",
+  "channel": "Valdy",
+  "fr": "Dépense ton surplus de nourriture dans des unités qui coûtent beaucoup de nourriture : avec 180 nourriture par minute grâce aux vaches, tu peux produire sans temps mort.",
+  "en": "Spend your food surplus on food-heavy units: with about 180 food per minute from cattle you can keep producing with no idle time.",
+  "tags": [
+   "economy",
+   "macro"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "rrAQPrN1l_A-5",
+  "game": "aoe4",
+  "video": "rrAQPrN1l_A",
+  "channel": "Valdy",
+  "fr": "Construis tes bâtiments de production et tes tours pour remplir la zone de rassemblement, puis utilise le rassemblement pour sortir des renforts rapidement quand tu veux une attaque chronométrée ou que tu te fais attaquer sans assez de casernes.",
+  "en": "Fill your mustering area with buildings, then use musters to get fast reinforcements for timing attacks or when you are under pressure without enough production buildings.",
+  "tags": [
+   "timing",
+   "army",
+   "macro"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "rrAQPrN1l_A-6",
+  "game": "aoe4",
+  "video": "rrAQPrN1l_A",
+  "channel": "Valdy",
+  "fr": "En fin de partie, vise une composition simple : des canons à main (taxmen) soutenus par des couleuvrines, et rentabilise toujours les réductions de prix de tes points de repère avant d’acheter les améliorations.",
+  "en": "In the late game, aim for a simple composition of hand-cannon taxmen backed by culverins, and always take the landmark discounts into account before buying upgrades.",
+  "tags": [
+   "army",
+   "civ"
+  ],
+  "level": "high"
+ },
+ {
+  "id": "DGW0mPhA4do-1",
+  "game": "aoe4",
+  "video": "DGW0mPhA4do",
+  "channel": "Valdy",
+  "fr": "Avec les Vikings, les villageois sont gratuits : profite-en pour poser un deuxième forum tôt, tu prends l'avance économique sans vraiment ralentir ton armée.",
+  "en": "With the Vikings villagers are free: use it to add an early second town center and get ahead on economy without slowing your army much.",
+  "tags": [
+   "civ",
+   "build-order",
+   "economy"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "DGW0mPhA4do-2",
+  "game": "aoe4",
+  "video": "DGW0mPhA4do",
+  "channel": "Valdy",
+  "fr": "Chez les Vikings, construis des maisons longues en continu (garde trois ou quatre villageois sur le bois), sinon la production de villageois se bloque.",
+  "en": "As the Vikings keep building longhouses (three or four villagers on wood), otherwise villager production stalls.",
+  "tags": [
+   "civ",
+   "economy",
+   "macro"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "DGW0mPhA4do-3",
+  "game": "aoe4",
+  "video": "DGW0mPhA4do",
+  "channel": "Valdy",
+  "fr": "Si on te rush aux lanciers à l'âge sombre avec les Vikings, mets quelques villageois sur le bois et sors des lanciers de ta maison longue : la défense est facile.",
+  "en": "If you get spear rushed in the Dark Age as the Vikings, put a few villagers on wood and train spears from your longhouse: defending is easy.",
+  "tags": [
+   "defense",
+   "civ"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "DGW0mPhA4do-4",
+  "game": "aoe4",
+  "video": "DGW0mPhA4do",
+  "channel": "Valdy",
+  "fr": "Lance les améliorations de forge des Vikings très tôt : elles mettent plusieurs minutes à arriver, mieux vaut anticiper.",
+  "en": "Start the Vikings' blacksmith upgrades early: they take several minutes to arrive, so plan ahead.",
+  "tags": [
+   "timing",
+   "civ"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "2lofRFHlDac-1",
+  "game": "aoe4",
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "fr": "Contre les Vikings, attaque dans les minutes qui suivent leur changement d'âge : leurs améliorations de forge arrivent très lentement et les tiennes te donnent l'avantage.",
+  "en": "Against the Vikings, attack in the minutes after they age up: their blacksmith upgrades come in very slowly and yours give you the edge.",
+  "tags": [
+   "matchup",
+   "timing"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "2lofRFHlDac-2",
+  "game": "aoe4",
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "fr": "Contre les Écossais, attaque tôt avec des lanciers ou des cavaliers légers pour tuer leurs vaches et les empêcher d'aller chasser.",
+  "en": "Against the Scots, pressure early with spears or horsemen to kill their cattle and keep them off deer.",
+  "tags": [
+   "matchup",
+   "timing"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "2lofRFHlDac-3",
+  "game": "aoe4",
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "fr": "Face à une civilisation qui veut deux forums et des fermes, coupe-lui le bois : sans bois, elle doit choisir entre économie et armée.",
+  "en": "Against a civilisation that wants a second town center and farms, deny its wood: without wood it must choose between economy and army.",
+  "tags": [
+   "matchup",
+   "economy"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "2lofRFHlDac-4",
+  "game": "aoe4",
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "fr": "Contre les Français, fais tôt une écurie et harcèle leur or et leurs cerfs avec des cavaliers légers, plus rapides que leurs chevaliers, puis protège-toi avec des lanciers.",
+  "en": "Against the French, open a stable early and raid their gold and deer with horsemen, faster than their knights, then cover yourself with spears.",
+  "tags": [
+   "matchup",
+   "army",
+   "defense"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "2lofRFHlDac-5",
+  "game": "aoe4",
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "fr": "Contre les Japonais, vise leur or et empêche-les d'atteindre l'âge des châteaux ; leurs bons archers arrivent tard, profite de l'âge féodal.",
+  "en": "Against Japan, go after their gold and delay their Castle Age; their strong archers come late, so make use of the Feudal Age.",
+  "tags": [
+   "matchup",
+   "timing"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "2lofRFHlDac-6",
+  "game": "aoe4",
+  "video": "2lofRFHlDac",
+  "channel": "Valdy",
+  "fr": "Contre une armée très typée, réponds avec le contre direct (lanciers contre chevaliers, arbalétriers contre hommes d'armes) plutôt qu'avec une composition au hasard.",
+  "en": "Against a specialised army, answer with the direct counter (spears against knights, crossbows against men-at-arms) rather than a random mix.",
+  "tags": [
+   "army",
+   "matchup"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "7E7CSySsmsk-1",
+  "game": "aoe4",
+  "video": "7E7CSySsmsk",
+  "channel": "Valdy",
+  "fr": "En 2 contre 2 sur carte ouverte, associez une civilisation à chevaliers et une civilisation d'infanterie rapide avec de bons archers : le duo se complète bien.",
+  "en": "In 2v2 on open maps, pair a knight civilisation with a fast-infantry civilisation with good archers: the two complement each other.",
+  "tags": [
+   "team",
+   "civ",
+   "map"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "7E7CSySsmsk-2",
+  "game": "aoe4",
+  "video": "7E7CSySsmsk",
+  "channel": "Valdy",
+  "fr": "En équipe, le joueur d'infanterie protège le joueur cavalerie : tant que l'adversaire est occupé sur toi et pas sur l'or de ton allié, ça va.",
+  "en": "In team games the infantry player covers the cavalry player: as long as the enemy is busy with you and not your ally's gold, you are fine.",
+  "tags": [
+   "team",
+   "defense"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "7E7CSySsmsk-3",
+  "game": "aoe4",
+  "video": "7E7CSySsmsk",
+  "channel": "Valdy",
+  "fr": "Dans un 2 contre 2, fais monter en âge le joueur d'archers en premier : l'amélioration d'attaque à distance crée une fenêtre pour éliminer l'armée adverse.",
+  "en": "In 2v2 let the archer player age up first: the ranged attack upgrade opens a window to wipe out the enemy army.",
+  "tags": [
+   "team",
+   "timing",
+   "army"
+  ],
+  "level": "high"
+ },
+ {
+  "id": "7E7CSySsmsk-4",
+  "game": "aoe4",
+  "video": "7E7CSySsmsk",
+  "channel": "Valdy",
+  "fr": "Construis des tours pour voir venir les raids et des murs pour les ralentir : les deux te donnent le temps de déplacer ton armée.",
+  "en": "Build towers to see raids coming and walls to slow them: both buy you time to move your army.",
+  "tags": [
+   "defense",
+   "map"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "7E7CSySsmsk-5",
+  "game": "aoe4",
+  "video": "7E7CSySsmsk",
+  "channel": "Valdy",
+  "fr": "Cherche des petits échanges favorables en permanence, même un ou deux lanciers à la fois : ils s'additionnent et donnent un avantage pour le grand combat.",
+  "en": "Keep looking for small favourable trades, even one or two spears at a time: they add up into an advantage for the big fight.",
+  "tags": [
+   "army",
+   "micro"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "fjSK2ekeprE-1",
+  "game": "aoe4",
+  "video": "fjSK2ekeprE",
+  "channel": "Valdy",
+  "fr": "Demande-toi régulièrement « est-ce que ce que je fais rapporte encore ? » : si oui, continue ; sinon, change de composition, investis dans l'économie ou monte en âge.",
+  "en": "Ask yourself regularly: is what I'm doing still paying off? If yes, keep going; if not, change your army, invest in economy or age up.",
+  "tags": [
+   "mindset",
+   "macro"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "fjSK2ekeprE-2",
+  "game": "aoe4",
+  "video": "fjSK2ekeprE",
+  "channel": "Valdy",
+  "fr": "Regarde la composition adverse et choisis l'unité qui la contre ; si elle marche toujours, continue à la produire au lieu d'ajouter des unités par habitude.",
+  "en": "Look at the enemy composition and pick the unit that counters it; while it works, keep making it instead of adding units out of habit.",
+  "tags": [
+   "army",
+   "scouting"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "fjSK2ekeprE-3",
+  "game": "aoe4",
+  "video": "fjSK2ekeprE",
+  "channel": "Valdy",
+  "fr": "Écarte les cerfs près de la base adverse : sa récolte devient moins efficace et il doit investir davantage.",
+  "en": "Scatter the deer near the enemy base: their gathering gets slower and they have to invest more.",
+  "tags": [
+   "economy",
+   "scouting"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "fjSK2ekeprE-4",
+  "game": "aoe4",
+  "video": "fjSK2ekeprE",
+  "channel": "Valdy",
+  "fr": "Quand tu prends un grand combat, envoie une petite unité frapper l'économie en même temps : même un échange égal devient bon pour toi.",
+  "en": "During a big fight, send one unit to hit the enemy economy: even an even trade then favours you.",
+  "tags": [
+   "micro",
+   "economy"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "fjSK2ekeprE-5",
+  "game": "aoe4",
+  "video": "fjSK2ekeprE",
+  "channel": "Valdy",
+  "fr": "Au moment de changer d'unités, envoie tes anciennes troupes harceler l'adversaire : les perdre en le bloquant chez lui vaut mieux que les garder inutiles.",
+  "en": "When you switch units, send the old ones to harass: losing them while keeping the enemy at home beats keeping them idle.",
+  "tags": [
+   "army",
+   "timing"
+  ],
+  "level": "high"
+ },
+ {
+  "id": "EIsr7jlvvdE-1",
+  "game": "aoe4",
+  "video": "EIsr7jlvvdE",
+  "channel": "Cabane de Ruon",
+  "fr": "Avec les Russes, chasse dès que possible et protège tes chasseurs : la nourriture animale rapporte aussi de l'or et accélère la récolte.",
+  "en": "With the Rus, hunt early and protect your hunters: animal food also earns gold and speeds up gathering.",
+  "tags": [
+   "civ",
+   "economy"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "EIsr7jlvvdE-2",
+  "game": "aoe4",
+  "video": "EIsr7jlvvdE",
+  "channel": "Cabane de Ruon",
+  "fr": "Espace tes cabanes de chasse et entoure-les d'arbres : les arbres partagés ne comptent que pour une seule cabane.",
+  "en": "Space your hunting cabins and surround them with trees: shared trees only count for one cabin.",
+  "tags": [
+   "civ",
+   "economy",
+   "map"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "EIsr7jlvvdE-3",
+  "game": "aoe4",
+  "video": "EIsr7jlvvdE",
+  "channel": "Cabane de Ruon",
+  "fr": "Les Russes gagnent beaucoup d'or : vérifie souvent le nombre de tes mineurs, mais garde assez d'or pour une grosse production de chevaliers.",
+  "en": "The Rus earn a lot of gold: check your gold miners often, but keep enough for heavy knight production.",
+  "tags": [
+   "civ",
+   "economy",
+   "macro"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "EIsr7jlvvdE-4",
+  "game": "aoe4",
+  "video": "EIsr7jlvvdE",
+  "channel": "Cabane de Ruon",
+  "fr": "Accompagne tes archers montés de chevaliers : ils les protègent de la cavalerie légère tout en restant aussi mobiles.",
+  "en": "Escort your horse archers with knights: they shield them from light cavalry while staying just as mobile.",
+  "tags": [
+   "civ",
+   "army"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "EIsr7jlvvdE-5",
+  "game": "aoe4",
+  "video": "EIsr7jlvvdE",
+  "channel": "Cabane de Ruon",
+  "fr": "Garde quelques moines guerriers dans ton armée russe : leurs coups donnent un bonus d'attaque et d'armure aux troupes autour.",
+  "en": "Keep a few warrior monks in your Rus army: their hits grant nearby troops extra damage and armour.",
+  "tags": [
+   "civ",
+   "army"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "tGr5Rkbg2pQ-1",
+  "game": "aoe4",
+  "video": "tGr5Rkbg2pQ",
+  "channel": "Cabane de Ruon",
+  "fr": "Avec les Japonais, laisse de l'espace autour de la zone agricole de ton forum pour y poser tes fermes plus tard.",
+  "en": "With Japan, leave room around your town center's farming area so you can place farms there later.",
+  "tags": [
+   "civ",
+   "economy",
+   "build-order"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "tGr5Rkbg2pQ-2",
+  "game": "aoe4",
+  "video": "tGr5Rkbg2pQ",
+  "channel": "Cabane de Ruon",
+  "fr": "Pour un fast castle japonais, prends l'entrepôt Kura puis la porte flottante, mets le premier Yorishiro dans une écurie et envoie des samouraïs montés harceler.",
+  "en": "For a Japanese fast castle, take the Kura storehouse then the floating gate, put the first Yorishiro in a stable and send mounted samurai to harass.",
+  "tags": [
+   "civ",
+   "build-order",
+   "timing"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "tGr5Rkbg2pQ-3",
+  "game": "aoe4",
+  "video": "tGr5Rkbg2pQ",
+  "channel": "Cabane de Ruon",
+  "fr": "L'infanterie japonaise fonctionne bien en duo : les samouraïs devant pour encaisser, les onna-bugeisha derrière pour frapper avec leur longue portée.",
+  "en": "Japanese infantry pairs well: samurai in front to soak damage, onna-bugeisha behind to strike with their reach.",
+  "tags": [
+   "civ",
+   "army",
+   "micro"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "tGr5Rkbg2pQ-4",
+  "game": "aoe4",
+  "video": "tGr5Rkbg2pQ",
+  "channel": "Cabane de Ruon",
+  "fr": "Protège tes porte-bannières : leur aura augmente nettement les dégâts des unités du même type autour d'eux.",
+  "en": "Protect your banner bearers: their aura sharply boosts the damage of nearby units of the same type.",
+  "tags": [
+   "civ",
+   "army"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "tGr5Rkbg2pQ-5",
+  "game": "aoe4",
+  "video": "tGr5Rkbg2pQ",
+  "channel": "Cabane de Ruon",
+  "fr": "Sans donjon à l'âge des châteaux avec les Japonais, compte sur des tours renforcées si tu vises la victoire par sites sacrés.",
+  "en": "Japan has no keep in the Castle Age: rely on reinforced towers if you aim for a sacred-site victory.",
+  "tags": [
+   "civ",
+   "defense"
+  ],
+  "level": "high"
+ }
+]
