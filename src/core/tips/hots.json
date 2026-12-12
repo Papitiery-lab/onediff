@@ -1,0 +1,364 @@
+[
+ {
+  "id": "PdAZH5aX6QY-1",
+  "game": "hots",
+  "video": "PdAZH5aX6QY",
+  "channel": "McIntyre",
+  "fr": "Avec Tychus, la grenade repousse une cible en fuite vers toi et permet de profiter jusqu'au bout des 3 secondes de ton trait.",
+  "en": "As Tychus, use the grenade to knock a fleeing target back to you and get the full 3 seconds of your trait.",
+  "tags": [
+   "hero",
+   "teamfight"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "PdAZH5aX6QY-2",
+  "game": "hots",
+  "video": "PdAZH5aX6QY",
+  "channel": "McIntyre",
+  "fr": "Contre les tireurs et les mages qui s'approchent pour te harceler, punis chaque pas en avant avec Overkill au lieu de courir après eux.",
+  "en": "Against ranged damage dealers who step up to poke you, punish each step with Overkill instead of chasing them.",
+  "tags": [
+   "hero",
+   "teamfight"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "XfaDHfWPnbo-1",
+  "game": "hots",
+  "video": "XfaDHfWPnbo",
+  "channel": "McIntyre",
+  "fr": "Avec un assassin à quête (Kerrigan, Butcher), priorise les charges de quête : une fois terminée, le héros peut retourner la partie.",
+  "en": "With a quest assassin (Kerrigan, Butcher), prioritise quest stacks: once complete, the hero can swing the game.",
+  "tags": [
+   "hero",
+   "macro"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "XfaDHfWPnbo-2",
+  "game": "hots",
+  "video": "XfaDHfWPnbo",
+  "channel": "McIntyre",
+  "fr": "Joue Butcher en mur de première ligne et marque la cible sortie de position, plutôt que de charger seul dans toute l'équipe.",
+  "en": "Play Butcher as a frontline wall and mark whoever steps out of position, instead of charging alone into the whole team.",
+  "tags": [
+   "hero",
+   "teamfight"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "XfaDHfWPnbo-3",
+  "game": "hots",
+  "video": "XfaDHfWPnbo",
+  "channel": "McIntyre",
+  "fr": "Choisis Valeera sur des cartes à recoins, où elle peut contourner ; sur les cartes symétriques comme Cursed Hollow ou Dragon Shire, elle est faible.",
+  "en": "Pick Valeera on maps with nooks where she can flank; on symmetrical maps such as Cursed Hollow or Dragon Shire she is weak.",
+  "tags": [
+   "hero",
+   "draft",
+   "map"
+  ],
+  "level": "high"
+ },
+ {
+  "id": "WAdfq3kbkpc-1",
+  "game": "hots",
+  "video": "WAdfq3kbkpc",
+  "channel": "McIntyre",
+  "fr": "Pour grimper en soigneur, McIntyre conseille Anduin, Auriel, Brightwing et Whitemane, à adapter à la composition adverse.",
+  "en": "To climb as a healer, McIntyre recommends Anduin, Auriel, Brightwing and Whitemane, adjusted to the enemy composition.",
+  "tags": [
+   "draft",
+   "hero"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "WAdfq3kbkpc-2",
+  "game": "hots",
+  "video": "WAdfq3kbkpc",
+  "channel": "McIntyre",
+  "fr": "En soigneur, prends normalement la Purification : elle permet de sauver un allié pris dans un contrôle.",
+  "en": "As a healer, you should normally take Cleanse: it saves an ally caught by crowd control.",
+  "tags": [
+   "teamfight",
+   "draft"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "WAdfq3kbkpc-3",
+  "game": "hots",
+  "video": "WAdfq3kbkpc",
+  "channel": "McIntyre",
+  "fr": "Avec Malfurion, pose Régénération avant le combat et pense à en garder une sur toi pour survivre à l'engagement.",
+  "en": "As Malfurion, apply Regrowth before the fight and remember to keep one on yourself to survive the engage.",
+  "tags": [
+   "hero",
+   "teamfight"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "el1EsAElcxE-1",
+  "game": "hots",
+  "video": "el1EsAElcxE",
+  "channel": "McIntyre",
+  "fr": "Sur Cursed Hollow, ne meurs pas pendant qu'un boss ou un tribut est jouable : un joueur de moins suffit à perdre l'objectif.",
+  "en": "On Cursed Hollow, don't die while a boss or tribute is up: one missing player is enough to lose the objective.",
+  "tags": [
+   "map",
+   "macro"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "el1EsAElcxE-2",
+  "game": "hots",
+  "video": "el1EsAElcxE",
+  "channel": "McIntyre",
+  "fr": "Quand l'ennemi est maudit, répartissez-vous pour ramasser toute l'expérience au lieu de pousser à cinq sur une seule voie.",
+  "en": "When the enemy is cursed, spread out to collect all the experience instead of pushing as five down one lane.",
+  "tags": [
+   "map",
+   "macro"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "el1EsAElcxE-3",
+  "game": "hots",
+  "video": "el1EsAElcxE",
+  "channel": "McIntyre",
+  "fr": "En tank, évite de te montrer en voie au milieu de partie : reste dans les buissons pour la vision et les prises de cible.",
+  "en": "As a tank, avoid showing in lane mid game: stay in bushes for vision and picks.",
+  "tags": [
+   "map",
+   "teamfight"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "el1EsAElcxE-4",
+  "game": "hots",
+  "video": "el1EsAElcxE",
+  "channel": "McIntyre",
+  "fr": "Ne faites le boss qu'après avoir éliminé quelqu'un : avec cinq ennemis vivants, le boss combat avec eux.",
+  "en": "Only take the boss after getting a kill: with all five enemies alive, the boss fights on their side.",
+  "tags": [
+   "macro",
+   "map"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "el1EsAElcxE-5",
+  "game": "hots",
+  "video": "el1EsAElcxE",
+  "channel": "McIntyre",
+  "fr": "Avec une avance de niveaux, accélère et poussez ensemble derrière le boss ; sans avance, ralentis.",
+  "en": "With a level lead, speed up and push together behind the boss; without one, slow down.",
+  "tags": [
+   "macro",
+   "mindset"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "el1EsAElcxE-6",
+  "game": "hots",
+  "video": "el1EsAElcxE",
+  "channel": "McIntyre",
+  "fr": "En retard sur Cursed Hollow, forcez des combats avant le troisième tribut ou le boss adverse décisif : un échange y est bon pour vous.",
+  "en": "When behind on Cursed Hollow, force fights before the third tribute or the game-ending enemy boss: a trade is good for you.",
+  "tags": [
+   "map",
+   "teamfight"
+  ],
+  "level": "high"
+ },
+ {
+  "id": "No6gQw4U4_k-1",
+  "game": "hots",
+  "video": "No6gQw4U4_k",
+  "channel": "HotS_Fox",
+  "fr": "Sur Braxis Holdout, envoie ton meilleur duelliste en voie solo et va l'aider à gank dès que les combats se calment.",
+  "en": "On Braxis Holdout, send your best duelist to the solo lane and gank for them once team fights settle.",
+  "tags": [
+   "map",
+   "macro"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "No6gQw4U4_k-2",
+  "game": "hots",
+  "video": "No6gQw4U4_k",
+  "channel": "HotS_Fox",
+  "fr": "Sur Infernal Shrines, garde tes contrôles pour le saut du Punisher sur un héros ennemi : c'est une élimination presque assurée.",
+  "en": "On Infernal Shrines, hold crowd control for when the Punisher jumps on an enemy hero: it is an almost sure kill.",
+  "tags": [
+   "map",
+   "teamfight"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "No6gQw4U4_k-3",
+  "game": "hots",
+  "video": "No6gQw4U4_k",
+  "channel": "HotS_Fox",
+  "fr": "Sur Tomb of the Spider Queen, retarde le premier dépôt de gemmes pour avoir le niveau 10 quand les araignées arrivent.",
+  "en": "On Tomb of the Spider Queen, delay the first gem turn-in so your team has level 10 while the spiders are out.",
+  "tags": [
+   "map",
+   "macro"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "No6gQw4U4_k-4",
+  "game": "hots",
+  "video": "No6gQw4U4_k",
+  "channel": "HotS_Fox",
+  "fr": "Sur Warhead Junction, la carte est grande : nettoie la vague entière avant de quitter la voie, l'expérience perdue coûte cher.",
+  "en": "On Warhead Junction the map is large: clear the whole wave before leaving lane, lost experience is costly there.",
+  "tags": [
+   "map",
+   "macro"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "No6gQw4U4_k-5",
+  "game": "hots",
+  "video": "No6gQw4U4_k",
+  "channel": "HotS_Fox",
+  "fr": "Sur Towers of Doom, ne renonce jamais : il suffit d'un point de vie pour gagner, et la carte permet de grands retours.",
+  "en": "On Towers of Doom, never give up: you only need one health to win, and the map allows big comebacks.",
+  "tags": [
+   "map",
+   "mindset"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "B2MnWFqyRO8-1",
+  "game": "hots",
+  "video": "B2MnWFqyRO8",
+  "channel": "HotS_Fox",
+  "fr": "Termine un camp de mercenaires vers 2 min 35 : il pousse pendant que tu vas au premier objectif.",
+  "en": "Finish a mercenary camp around 2:35 so it pushes while you go to the first objective.",
+  "tags": [
+   "macro"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "B2MnWFqyRO8-2",
+  "game": "hots",
+  "video": "B2MnWFqyRO8",
+  "channel": "HotS_Fox",
+  "fr": "Jusqu'au niveau 5, les vagues de sbires rapportent plus d'expérience que les éliminations : ramasse les globes.",
+  "en": "Until level 5, minion waves give more experience than hero kills: pick up the globes.",
+  "tags": [
+   "macro"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "B2MnWFqyRO8-3",
+  "game": "hots",
+  "video": "B2MnWFqyRO8",
+  "channel": "HotS_Fox",
+  "fr": "Ramasse les globes de soin même si tu n'en as pas besoin, pour que l'ennemi ne les prenne pas.",
+  "en": "Grab healing globes even if you don't need them, so the enemy can't.",
+  "tags": [
+   "teamfight",
+   "macro"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "B2MnWFqyRO8-4",
+  "game": "hots",
+  "video": "B2MnWFqyRO8",
+  "channel": "HotS_Fox",
+  "fr": "Force les combats à cinq quand tu atteins un palier de talents avant l'adversaire : niveaux 7, 10, 16 ou 20.",
+  "en": "Force five-on-five fights when you hit a talent tier before the enemy: levels 7, 10, 16 or 20.",
+  "tags": [
+   "teamfight",
+   "macro"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "B2MnWFqyRO8-5",
+  "game": "hots",
+  "video": "B2MnWFqyRO8",
+  "channel": "HotS_Fox",
+  "fr": "Si tu ne vois aucun ennemi sur la mini-carte, considère qu'ils viennent pour toi.",
+  "en": "If you see no enemies on the minimap, assume they are coming for you.",
+  "tags": [
+   "map",
+   "mindset"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "rrA3EqmcMCo-1",
+  "game": "hots",
+  "video": "rrA3EqmcMCo",
+  "channel": "HotS_Fox",
+  "fr": "Avec Xal'atath, charge ton trait sur les héros et termine vite les 20 premiers héros touchés : la quête ne repart alors plus de zéro à ta mort.",
+  "en": "As Xal'atath, charge your trait on heroes and reach 20 hero hits quickly: the quest then no longer resets when you die.",
+  "tags": [
+   "hero"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "rrA3EqmcMCo-2",
+  "game": "hots",
+  "video": "rrA3EqmcMCo",
+  "channel": "HotS_Fox",
+  "fr": "Xal'atath est très fragile : recule dès que tu perds un peu de vie et garde Void Step pour fuir.",
+  "en": "Xal'atath is very fragile: back off as soon as you lose some health and keep Void Step to escape.",
+  "tags": [
+   "hero",
+   "teamfight"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "XKvT3nU3nOU-1",
+  "game": "hots",
+  "video": "XKvT3nU3nOU",
+  "channel": "HotS_Fox",
+  "fr": "Avec Qhira, ne reste pas enfermée en voie : les charges montent bien plus vite au milieu de plusieurs héros.",
+  "en": "As Qhira, don't get stuck in lane: stacks build much faster around several heroes.",
+  "tags": [
+   "hero",
+   "macro"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "XKvT3nU3nOU-2",
+  "game": "hots",
+  "video": "XKvT3nU3nOU",
+  "channel": "HotS_Fox",
+  "fr": "Contre Qhira, évite le duel : nettoie les sbires à distance et ne lui donne pas de charges.",
+  "en": "Against Qhira, avoid the duel: clear minions safely and don't feed her stacks.",
+  "tags": [
+   "hero",
+   "mindset"
+  ],
+  "level": "mid"
+ }
+]

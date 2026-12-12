@@ -1251,6 +1251,8 @@
     "searching": "Recherche…"
   },
   "Aoe4Home": {
+    "dailyTip": "Conseil du jour",
+    "dailyWatch": "Voir la vidéo de {who}",
     "lastGames": "Tes 4 dernières parties",
     "allHistory": "Tout mon historique",
     "win": "Victoire",
@@ -1937,11 +1939,12 @@
       "kind": {
         "observation": "Vu en tournoi",
         "avis": "Avis de commentateur",
-        "pro": "Joueur pro"
+        "pro": "Joueur pro",
+        "creator": "Avis d'un créateur"
       },
       "matchup": "{civs} contre {vs}",
       "watch": "Voir le passage en vidéo",
-      "source": "Source : {titles}. Tournoi joué sur le patch d'avant le 17.1 : certains équilibrages ont changé depuis.",
+      "source": "Sources : {titles}. Avis de casts et de vidéos, parfois d'avant le patch 17.1 : certains équilibrages ont changé depuis.",
       "introFocused": "Choisis en priorité pour ce que tu dois travailler dans cette partie, puis pour ta civilisation. Ce sont des avis de casts et de pros, d'avant le patch 17.1 pour beaucoup."
     },
     "synthesis": {
@@ -4650,6 +4653,15 @@
     "hpTalents": "Talents les plus gagnants",
     "hpHeroes": "Tier list des héros",
     "hpOut": "Ouvre un autre site, en anglais.",
+    "savoirTitle": "Conseils des créateurs",
+    "savoirHint": "Résumé de vidéos de HotS_Fox, McIntyre, Eowea, FanHOTS, Khaldor et Malganyr : clique sur ▶ pour voir la vidéo d'origine.",
+    "savoirFrOnly": "These tips are in French for now.",
+    "savoirFrOnlyShort": "Résumé de vidéos de créateurs.",
+    "savoirNote": "Version concernée : {note}.",
+    "counterTitle": "Comment le contrer",
+    "recheck": "À revérifier",
+    "dayTip": "Conseil du jour",
+    "mapTipsTitle": "Conseils des créateurs",
     "comingTitle": "La tier list arrive",
     "comingText": "Pour une méta fiable, il nous faut des statistiques de parties sur de gros volumes de replays. On cherche une source ouverte : dès qu'elle est là, tu retrouves ici la tier list, les meilleurs talents par héros et ton profil de joueur.",
     "source": "Heroes of the Storm : héros et talents de heroes-talents (licence MIT, données de novembre 2023, sans les derniers équilibrages), cartes et e-sport de Liquipedia."
@@ -5040,5 +5052,18 @@
     "role": "Rôle",
     "games": "Parties",
     "winRate": "Victoires"
+  },
+  "LolKnowledge": {
+    "title": "Ce que disent les créateurs",
+    "note": "Des conseils lus dans des vidéos de coachs, reformulés : ce sont des avis, pas des mesures de 1DIFF.",
+    "build": "Builds",
+    "counter": "Contres",
+    "reflex": "Réflexes et erreurs à éviter",
+    "plan": "Plan de jeu",
+    "uncertain": "À confirmer",
+    "source": "Vidéo de {channel}",
+    "dailyTitle": "Conseil du jour",
+    "opinionsTitle": "Avis des créateurs sur la méta",
+    "opinionsNote": "Des avis datés de leur vidéo, pas des mesures : compare avec les chiffres ci-dessus."
   }
 }

@@ -56,3 +56,11 @@ export function searchHeroes(q: string, sub?: Sub): Hero[] {
 
 /** The heroes' tags in the data are a game's text: "Active" and "Passive" become short key labels. */
 export const keyLabel = (k: string | null) => (k === "Passive" ? "·" : k === "Active" ? "⚡" : k === "Heroic" ? "R" : k === "Trait" ? "D" : k);
+
+/** Tips distilled from creators' videos (built by scripts/hots-savoir.mjs). French text; ids are YouTube video ids. */
+import savoirData from "./data/savoir.json";
+export type SavoirLine = { t: string; v: string[]; sub?: boolean };
+export type SavoirHero = { note: string | null; lines: SavoirLine[]; counters: SavoirLine[] };
+export const SAVOIR = savoirData as unknown as { heroes: Record<string, SavoirHero>; maps: Record<string, { lines: SavoirLine[] }>; tips: SavoirLine[]; videos: Record<string, string | null> };
+/** A line to re-check: it comes from a test patch, a dated patch, or a partial / uncertain source. */
+export const isUncertain = (t: string) => /PTR|patch|partiel|incertain|expérimental/i.test(t);

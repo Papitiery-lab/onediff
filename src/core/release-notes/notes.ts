@@ -27,6 +27,21 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("League of Legends · l'avis des créateurs", "League of Legends · what creators say"),
+        items: [
+          b("Chaque fiche champion ajoute ce que disent les coachs : builds, contres, réflexes et plan de jeu, avec la vidéo source et un badge « À confirmer » quand une info est incertaine.", "Each champion page adds what coaches say: builds, counters, reflexes and game plan, with the source video and a \"To confirm\" badge when something is uncertain."),
+          b("L'accueil LoL affiche un conseil du jour, et la tier list montre l'avis des créateurs sur la méta.", "The LoL home shows a tip of the day, and the tier list shows what creators think of the meta."),
+        ],
+      },
+      {
+        title: b("Heroes of the Storm : les conseils des créateurs", "Heroes of the Storm: creator tips"),
+        items: [
+          b("Chaque héros a une section « Conseils des créateurs » (talents, plan de jeu, comment le contrer), tirée de vidéos de HotS_Fox, McIntyre, Eowea, FanHOTS, Khaldor et Malganyr, avec un lien vers chaque vidéo. Ce qui vient d'un patch de test ou reste partiel est marqué « À revérifier ».", "Every hero has a \"Creator tips\" section (talents, game plan, how to counter), taken from videos by HotS_Fox, McIntyre, Eowea, FanHOTS, Khaldor and Malganyr, with a link to each video. Anything from a test patch or still partial is marked \"Re-check\". The tips are in French for now."),
+          b("Cartes : les plans de jeu par carte se déplient sous chaque champ de bataille.", "Maps: game plans per map unfold under each battleground."),
+          b("Accueil : un « Conseil du jour » change chaque jour.", "Home: a \"Tip of the day\" changes every day."),
+        ],
+      },
+      {
         title: b("StarCraft II", "StarCraft II"),
         items: [b("Des dessins plus reconnaissables dans l'encyclopédie.", "More recognizable drawings in the encyclopedia.")],
       },
@@ -287,6 +302,8 @@ export const NOTES: ReleaseNote[] = [
           b("Les pages de build ont un minuteur : lance le chrono avec la partie, chaque étape s'affiche (et se lit à voix haute) au bon moment, avec vitesse de jeu 1×, 1,5× ou 2×.", "Build pages have a timer: start the clock with the game and each step shows (and is read aloud) at the right moment, at 1×, 1.5× or 2× game speed."),
           b("Nouveau titre dans l'analyse de partie : « Secret MVP » pour le joueur de l'équipe perdante dont l'impact dépasse celui de tous les joueurs de l'équipe gagnante.", "New title in the game analysis: “Secret MVP” for the player on the losing team whose impact is higher than every player on the winning team."),
           b("L'overlay marche aussi en partie rapide et en équipe (2 contre 2 à 4 contre 4) : ton rôle dans l'équipe, et un conseil qui tient compte de toutes les civilisations d'en face.", "The overlay also works in quick match and team games (2v2 to 4v4): your role in the team, and advice that takes every opposing civilization into account."),
+          b("Un conseil du jour sur l'accueil AoE IV, tiré des vidéos de créateurs : pour une des civilisations que tu joues, à ton niveau, avec le lien vers la vidéo. Il change chaque jour.", "A tip of the day on the AoE IV home, from creator videos: for one of the civilizations you play, at your level, with a link to the video. It changes every day."),
+          b("Les conseils de 84 vidéos de créateurs AoE IV (Valdy, Jeando, Palissade, Cabane…) alimentent « Ce que disent les pros » dans l'analyse de partie et l'overlay : contre la civilisation d'en face, pour ce que tu dois travailler, avec le lien vers la vidéo. Dans l'overlay, un rappel change toutes les 90 secondes.", "Tips from 84 AoE IV creator videos (Valdy, Jeando, Palissade, Cabane…) now feed “What the pros say” in the game analysis and the overlay: against the opposing civilization, for what you should work on, with a link to the video. In the overlay, a reminder changes every 90 seconds."),
           b("L'overlay de la partie en cours s'ouvre maintenant en mode compact : le chrono, ce que tu fais maintenant et l'objectif suivant avec le temps qu'il reste. Deux boutons : « Build order » (le build conseillé contre la civilisation d'en face, étape par étape avec les villageois par ressource, jusqu'à 12 minutes) et « Plan d'action » (qui prend le relais tout seul après 12 minutes) avec un conseil 1DIFF en 1 contre 1 : le taux de victoire du match-up, le passage en Féodal qui gagne le plus et le plan des meilleurs joueurs, puis les unités à faire. Un bouton l'agrandit pour retrouver le plan complet et les adversaires, et le bouton Overlay est visible même sans partie.", "The live-game overlay now opens in a compact mode: the clock, what you do now and the next goal with the time left. Two buttons: “Build order” (the build suggested against the opposing civilization, step by step with villagers per resource, up to 12 minutes) and “Game plan” (which takes over by itself after 12 minutes) with a 1DIFF advice in 1v1: the match-up win rate, the Feudal landmark that wins the most and the strong players' plan, then the units to make. A button expands it for the full plan and opponents, and the Overlay button shows even without a game."),
           b("Une petite fenêtre flottante reste au-dessus du jeu (Chrome ou Edge, AoE IV en plein écran fenêtré) : pour le build, avec le chrono, et pour la partie en cours, avec ton plan par âge et tes adversaires.", "A small floating window stays above the game (Chrome or Edge, AoE IV in borderless windowed mode): for a build, with the clock, and for the live game, with your plan by age and your opponents."),
         ],

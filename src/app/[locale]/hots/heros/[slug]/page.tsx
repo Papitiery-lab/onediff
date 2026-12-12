@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { seoMetadata } from "@/core/site/seo";
 import { intlLocale, type Lang } from "@/i18n/format";
+import { HeroSavoir } from "@/games/hots/components/savoir";
 import { HotsSources } from "@/games/hots/components/sources";
 import { HEROES, heroBySlug, heroPortrait, iconUrl, keyLabel, SUB_KEY, SUB_TEXT, type Ability, type Sub } from "@/games/hots/model";
 
@@ -105,6 +106,7 @@ export default async function HeroPage({ params }: PageProps<"/[locale]/hots/her
           ))}
         </ul>
       </section>
+      <HeroSavoir slug={slug} />
       <HotsSources />
     </div>
   );

@@ -1,0 +1,15 @@
+{
+  "context": "Pokemon Champions (competitive doubles and singles battles: team building, movesets, regulations, plays)",
+  "channels": [
+    { "id": "UCtLTTeKYVs4UhB5Soaz_qjA", "name": "MichaelderBeste", "lang": "en" },
+    { "id": "UCYoTO-akZCsiusTe4rBxfhA", "name": "CybertronVGC", "lang": "en" },
+    { "id": "UC9OZkS1Mhl5UvKSiPrYqsxg", "name": "WolfeyVGC", "lang": "en" },
+    { "id": "UCV1aAmztXWk-uM-nw57hFLQ", "name": "HARI", "lang": "fr" },
+    { "id": "UCMQl62dZPW6tDW8s8KsU5Ew", "name": "RashidVGC", "lang": "en" },
+    { "id": "UCdSbLHb3dy8qxnaPGhh7IIA", "name": "SplashPlate", "lang": "en" },
+    { "id": "UChcy6pDFGlhykG97hZa0w8w", "name": "PokeGrinding", "lang": "en" }
+  ],
+  "include": "guide|how|tips|best|team|tier",
+  "exclude": "news|reaction|podcast",
+  "tags": ["team", "moveset", "battle", "regulation", "matchup", "mindset"]
+}

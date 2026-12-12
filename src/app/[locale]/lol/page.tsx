@@ -4,6 +4,7 @@ import { HeroBackdrop } from "@/components/common/hero-backdrop";
 import { Suspense } from "react";
 import { EsportBlock, MetaBlock, Tiles, VideosBlock } from "@/games/lol/components/home-blocks";
 import { PatchNote } from "@/games/lol/components/patch-note";
+import { DailyTip } from "@/games/lol/components/daily-tip";
 import { MyGames } from "@/games/lol/components/my-games";
 import { PlayerSearch } from "@/games/lol/components/player-search";
 import { LeaguepediaSources } from "@/games/lol/esport/sources";
@@ -28,6 +29,9 @@ export default function LolHome() {
           <MyGames />
         </Suspense>
       )}
+      <Suspense fallback={null}>
+        <DailyTip />
+      </Suspense>
       <Suspense fallback={<Loading h="h-64" />}>
         <MetaBlock />
       </Suspense>

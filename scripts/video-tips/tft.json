@@ -1,0 +1,10 @@
+{
+  "context": "Teamfight Tactics (auto battler: economy, levelling, rolling, comps, items, augments, positioning)",
+  "channels": [
+    { "id": "UCpdmH0EPVKzkJjGIKnuzrxA", "name": "BunnyMuffins", "lang": "en" },
+    { "id": "UCsY94ljKzTlXNueC2m3hf-A", "name": "BoxBox", "lang": "en" }
+  ],
+  "include": "guide|how|tips|comps|beginner|augment",
+  "exclude": "news|reveal|podcast",
+  "tags": ["economy", "comp", "item", "augment", "positioning", "mindset"]
+}

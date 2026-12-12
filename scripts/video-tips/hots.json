@@ -1,0 +1,14 @@
+{
+  "context": "Heroes of the Storm (team MOBA: heroes, talents, draft, map objectives, macro, teamfights)",
+  "channels": [
+    { "id": "UCy2pSbktCNa0P9cR0wfLtwg", "name": "McIntyre", "lang": "en" },
+    { "id": "UCmrYR_1TM7W5kLProbKqPSA", "name": "HotS_Fox", "lang": "en" },
+    { "id": "UClntdP-abV6GX9MkfIiYnMA", "name": "FanHOTS", "lang": "en" },
+    { "id": "UCPsyRq7cuI-F2ZdVhul8OZQ", "name": "Eowea", "lang": "en" },
+    { "id": "UChC7zO4y0QPXax65t1W41lQ", "name": "Khaldor", "lang": "en" },
+    { "id": "UClFf2aAHu-plYa9NA64nJJA", "name": "Malganyr", "lang": "fr" }
+  ],
+  "include": "guide|how|tips|tier|best|review",
+  "exclude": "news|patch|podcast",
+  "tags": ["hero", "draft", "macro", "map", "teamfight", "mindset"]
+}

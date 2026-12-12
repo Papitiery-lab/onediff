@@ -1251,6 +1251,8 @@
     "searching": "Searching…"
   },
   "Aoe4Home": {
+    "dailyTip": "Tip of the day",
+    "dailyWatch": "Watch the video by {who}",
     "lastGames": "Your last 4 games",
     "allHistory": "My full history",
     "win": "Win",
@@ -1937,11 +1939,12 @@
       "kind": {
         "observation": "Seen in a tournament",
         "avis": "Caster's take",
-        "pro": "Pro player"
+        "pro": "Pro player",
+        "creator": "Content creator's take"
       },
       "matchup": "{civs} vs {vs}",
       "watch": "Watch the moment",
-      "source": "Source: {titles}. Tournament played on the patch before 17.1: some balance has changed since.",
+      "source": "Sources: {titles}. Opinions from casts and videos, some from before patch 17.1: some balance changes have happened since.",
       "introFocused": "Picked first for what you have to work on in this game, then for your civilization. These are opinions from casts and pros, many from before patch 17.1."
     },
     "synthesis": {
@@ -4650,6 +4653,15 @@
     "hpTalents": "Best-performing talents",
     "hpHeroes": "Hero tier list",
     "hpOut": "Opens another site, in English.",
+    "savoirTitle": "Creator tips",
+    "savoirHint": "Summed up from videos by HotS_Fox, McIntyre, Eowea, FanHOTS, Khaldor and Malganyr: click ▶ to watch the original video.",
+    "savoirFrOnly": "These tips are in French for now.",
+    "savoirFrOnlyShort": "Summed up from creator videos (in French).",
+    "savoirNote": "Applies to: {note}.",
+    "counterTitle": "How to counter",
+    "recheck": "Re-check",
+    "dayTip": "Tip of the day",
+    "mapTipsTitle": "Creator tips",
     "comingTitle": "The tier list is coming",
     "comingText": "A reliable meta needs match statistics from large volumes of replays. We're looking for an open source: as soon as it's here, you'll find the tier list, the best talents per hero and your player profile on this page.",
     "source": "Heroes of the Storm: heroes and talents from heroes-talents (MIT licence, November 2023 data, without the latest balance changes), maps and esports from Liquipedia."
@@ -5040,5 +5052,18 @@
     "role": "Role",
     "games": "Games",
     "winRate": "Win rate"
+  },
+  "LolKnowledge": {
+    "title": "What creators say",
+    "note": "Tips read in coaches' videos, reworded: opinions, not 1DIFF measurements.",
+    "build": "Builds",
+    "counter": "Counters",
+    "reflex": "Reflexes and mistakes to avoid",
+    "plan": "Game plan",
+    "uncertain": "To confirm",
+    "source": "Video by {channel}",
+    "dailyTitle": "Tip of the day",
+    "opinionsTitle": "What creators think of the meta",
+    "opinionsNote": "Opinions dated by their video, not measures: compare them with the numbers above."
   }
 }

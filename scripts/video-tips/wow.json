@@ -1,0 +1,21 @@
+{
+  "context": "World of Warcraft (Retail Midnight and WoW Forever: class play, Mythic+, raids, PvP, leveling, gearing)",
+  "channels": [
+    { "id": "UC29HGjGdZmTeKmGMswGjSPA", "name": "Sorgol97", "lang": "en" },
+    { "id": "UC2W2vbTH2n8PLL85b2YJAXQ", "name": "Solitary Pop", "lang": "en" },
+    { "id": "UCiWFHBP-d3GNxg_U3NYJKyg", "name": "Bajheera", "lang": "en" },
+    { "id": "UCL1w_mREZgr1NXpRz_i088Q", "name": "Venruki", "lang": "en" },
+    { "id": "UC61jJGpguAJ5MFQttkyzERQ", "name": "izen", "lang": "en" },
+    { "id": "UCobP8-RBCEPh4Bzsm02BNFQ", "name": "Dalaran Gaming", "lang": "en" },
+    { "id": "UCLZ3VQs9vpaB2qNeH71Qv8g", "name": "Kusa", "lang": "en" },
+    { "id": "UC3tHNZz5qq4K3eDRZkUzZCw", "name": "Sektor", "lang": "en" },
+    { "id": "UCRo6mFOxHVlYEqfAewqvxqg", "name": "LuuxiA", "lang": "en" },
+    { "id": "UCxK_2pn_a5aVEUilqHPrBNg", "name": "Petko", "lang": "en" },
+    { "id": "UCyBiMmNzlkmbDdyVvKgBJBg", "name": "Devorta", "lang": "en" },
+    { "id": "UCAmKKcfU05H1GZYFD-JmXUQ", "name": "Oonolive", "lang": "fr" },
+    { "id": "UC_ODNEPbkVolMCWSjchNdfA", "name": "The Comeback Kids", "lang": "en" }
+  ],
+  "include": "guide|how|tips|learn|things|get started",
+  "exclude": "news|reaction|podcast",
+  "tags": ["retail", "forever", "class", "mythic-plus", "raid", "pvp", "leveling", "gear", "addons", "mindset"]
+}
