@@ -61,7 +61,7 @@ async function latest(channel) {
   const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${channel.id}`);
   if (!res.ok) throw new Error(`RSS ${channel.name}: ${res.status}`);
   const xml = await res.text();
-  return [...xml.matchAll(/<entry>[\s\S]*?<yt:videoId>([^<]+)<\/yt:videoId>[\s\S]*?<title>([^<]*)<\/title>/g)].map((m) => ({
+  return [...xml.matchAll(/<entry>[\s\S]*?<yt:videoId>([^<]+)<\/yt:videoId>[\s\S]*?<title>([^<]*)<\/title>[\s\S]*?<published>([^<]+)<\/published>/g)].map((m) => ({
     id: m[1],
     title: m[2].replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"'),
     channel: channel.name,
@@ -72,7 +72,9 @@ async function latest(channel) {
 /** Title triage, before any reading: guides and lessons in, tier lists, patch notes, reactions and esports out. */
 const include = new RegExp(config.include || ".", "i");
 const exclude = new RegExp(config.exclude || "^$", "i");
-const worth = (v) => include.test(v.title) && !exclude.test(v.title);
+const maxMonths = Number(arg("months", 6)); // only recent videos
+const cutoff = Date.now() - maxMonths * 30 * 864e5;
+const worth = (v) => include.test(v.title) && !exclude.test(v.title) && (!v.published || Date.parse(v.published) >= cutoff);
 
 const cookies = typeof arg("cookies", false) === "string" ? arg("cookies") : null; // --cookies chrome: use the browser's YouTube session
 let lastError = "";
@@ -80,19 +82,26 @@ function transcript(id, lang = "en") {
   const dir = join(tmpdir(), `video-tips-${id}`);
   mkdirSync(dir, { recursive: true });
   lastError = "";
-  try {
-    execFileSync(
-      "yt-dlp",
-      [
-        "--skip-download", "--write-auto-subs", "--write-subs", "--sub-langs", `${lang}.*`, "--sub-format", "vtt",
-        "--sleep-subtitles", "5", "--js-runtimes", "node", ...(cookies ? ["--cookies-from-browser", cookies] : []),
-        "-o", join(dir, "%(id)s"), `https://www.youtube.com/watch?v=${id}`,
-      ],
-      { stdio: ["ignore", "ignore", "pipe"] },
-    );
-  } catch (e) {
-    // yt-dlp also fails when only ONE of the languages is refused: a file may be there anyway.
-    lastError = String(e.stderr ?? e.message ?? "").trim().split("\n").slice(-2).join(" | ").slice(0, 300);
+  // The original auto captions first ("en-orig"): YouTube often answers 429 for the other variants.
+  for (const sub of [`${lang}-orig`, lang]) {
+    lastError = "";
+    try {
+      execFileSync(
+        "yt-dlp",
+        [
+          "--skip-download", "--write-auto-subs", "--write-subs", "--sub-langs", sub, "--sub-format", "vtt",
+          "--sleep-subtitles", "5", "--js-runtimes", "node", ...(cookies ? ["--cookies-from-browser", cookies] : []),
+          "-o", join(dir, "%(id)s"), `https://www.youtube.com/watch?v=${id}`,
+        ],
+        { stdio: ["ignore", "ignore", "pipe"] },
+      );
+    } catch (e) {
+      lastError = String(e.stderr ?? e.message ?? "").trim().split("\n").slice(-2).join(" | ").slice(0, 300);
+    }
+    if (readdirSync(dir).some((f) => f.endsWith(".vtt"))) {
+      lastError = "";
+      break;
+    }
   }
   const file = readdirSync(dir).find((f) => f.endsWith(".vtt"));
   if (!file) return null;
@@ -134,7 +143,10 @@ async function summarize(video, text) {
 
 let videos;
 const ids = arg("ids", null);
-if (typeof ids === "string") videos = ids.split(",").map((id) => ({ id: id.trim(), title: id.trim(), channel: "" }));
+if (typeof ids === "string") videos = ids.split(",").map((x) => {
+  const [id, lang = "en", channel = ""] = x.trim().split(":"); // id[:lang[:channel]]
+  return { id, lang, channel, title: id };
+});
 else videos = (await Promise.all(config.channels.map((c) => latest(c).catch((e) => (console.error(e.message), []))))).flat();
 
 const todo = videos.filter((v) => !(subsOnly ? state.subs[v.id] : state.done[v.id]) && (typeof ids === "string" || worth(v))).slice(0, limit);
