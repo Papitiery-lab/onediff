@@ -1,0 +1,426 @@
+[
+  {
+    "video": "ReeDgu2RUpQ",
+    "channel": "Play Pokemon",
+    "kind": "plan",
+    "title": "Superdofin et Farfurex : pivoter puis booster avec Coaching",
+    "context": "Pokémon Champions, doubles (VGC), Régional, régulation M-A ; lead Superdofin + Farfurex contre Tyranocif et Corvaillus sous Vent Arrière",
+    "steps": [
+      "Ouvrir avec Superdofin et Farfurex",
+      "Sortir Superdofin au premier tour pour activer sa forme Héros et faire entrer un attaquant physique (Carchacrok)",
+      "Booster l'attaquant avec Coaching (Attaque et Défense +1), deux fois si possible",
+      "Protéger Superdofin et Farfurex selon les menaces pour les garder pour plus tard",
+      "Attaquer avec l'allié boosté, qui encaisse désormais les coups physiques, pendant que le Vent Arrière adverse s'épuise"
+    ],
+    "fr": "Le pivot initial transforme Superdofin, puis Coaching rend l'allié physique presque impossible à mettre K.O. Cela fait perdre à l'adversaire ses tours de Vent Arrière.",
+    "en": "Pivot Palafin out to unlock Hero form, then stack Coaching on a physical partner so it outlasts physical attackers while the foe's Tailwind runs out.",
+    "tags": ["Superdofin", "Farfurex", "Coaching", "Carchacrok", "doubles"],
+    "level": "mid"
+  },
+  {
+    "video": "ReeDgu2RUpQ",
+    "channel": "Play Pokemon",
+    "kind": "counter",
+    "title": "Battre le duo Coaching et Gonflette",
+    "context": "Pokémon Champions, doubles (VGC) ; contre Farfurex à Coaching et Superdofin à Gonflette ; ajustement entre la manche 1 et la manche 2",
+    "steps": [
+      "Emmener au moins un attaquant spécial (ici Méga-Floette), pas quatre attaquants physiques",
+      "Mettre la pression sur Farfurex tôt pour l'empêcher de distribuer ses Coaching",
+      "Ne pas lancer le Vent Arrière trop vite, afin qu'il reste des tours quand l'attaquant spécial entre",
+      "Faire entrer l'attaquant spécial sous Vent Arrière et frapper les deux adversaires"
+    ],
+    "fr": "Contre des boosts de Défense, quatre attaquants physiques ne suffisent pas. Il faut un attaquant spécial, de la pression sur le soutien et un Vent Arrière mieux placé.",
+    "en": "Against Defense boosting, bring a special attacker, pressure the Coaching user early and time Tailwind so your sweeper gets to use it.",
+    "tags": ["Farfurex", "Superdofin", "Floette", "Vent Arrière", "contre"],
+    "level": "mid"
+  },
+  {
+    "video": "ReeDgu2RUpQ",
+    "channel": "Play Pokemon",
+    "kind": "tip",
+    "title": "La tempête de sable de son Tyranocif casse sa propre Ceinture Force",
+    "context": "Pokémon Champions, doubles (VGC) ; équipe avec Tyranocif et Ectoplasma à Ceinture Force",
+    "steps": [],
+    "fr": "Quand on choisit ses quatre Pokémon, éviter de compter sur une Ceinture Force à côté de Tyranocif : le sable l'entame et la rend inutile.",
+    "en": "Do not rely on a Focus Sash user next to your own Tyranitar: sand chip damage breaks the Sash.",
+    "tags": ["Tyranocif", "Ceinture Force", "sable", "sélection"],
+    "level": "low"
+  },
+  {
+    "video": "ReeDgu2RUpQ",
+    "channel": "Play Pokemon",
+    "kind": "tip",
+    "title": "Météo adverse : un Tyranocif en réserve coupe la neige et le Voile Aurore",
+    "context": "Pokémon Champions, doubles (VGC) ; contre Méga-Momartik (neige, Blizzard, Voile Aurore)",
+    "steps": [],
+    "fr": "Faire entrer Tyranocif contre Méga-Momartik remplace la neige par le sable, ce qui retire le Blizzard toujours précis et empêche de poser le Voile Aurore.",
+    "en": "Switching Tyranitar in against Mega Froslass replaces snow, removing its never-miss Blizzard and its ability to set Aurora Veil.",
+    "tags": ["Tyranocif", "Momartik", "neige", "Voile Aurore", "météo"],
+    "level": "mid"
+  },
+  {
+    "video": "T1xdxAo3VZU",
+    "channel": "Play Pokemon",
+    "kind": "build",
+    "title": "Équipe doubles : Méga-Florizarre soutenu par les écrans de Ténéfix",
+    "context": "Pokémon Champions, doubles (VGC), tournoi officiel, équipe de Chase Libert selon le commentaire ; partielle",
+    "steps": [
+      "Méga-Florizarre (Isograisse) : Giga-Sangsue, Bombe Beurk, Telluriforce, Abri",
+      "Ténéfix : Protection, Mur Lumière, Encore, Danse Pluie",
+      "Pondralugon (Endurance) avec Restes : Luminocanon, Telluriforce, Dracochoc, Electro Shot",
+      "Bekipan d'alignement Assuré pour durer et poser la pluie",
+      "Méga-Lockpin (Querelleur) comme option rapide avec Bluff, Close Combat et Demi-Tour",
+      "Paragruel avec Mouchoir Choix"
+    ],
+    "fr": "Ténéfix pose les écrans et contrôle avec Encore pour que Méga-Florizarre tienne et récupère avec Giga-Sangsue. Pondralugon et Méga-Lockpin donnent d'autres plans.",
+    "en": "Sableye sets screens and uses Encore so Mega Venusaur can sit and recover with Giga Drain; Archaludon and Mega Lopunny offer alternate plans.",
+    "tags": ["équipe", "Florizarre", "Ténéfix", "Pondralugon", "Lockpin"],
+    "level": "mid"
+  },
+  {
+    "video": "T1xdxAo3VZU",
+    "channel": "Play Pokemon",
+    "kind": "reflex",
+    "title": "Scalpereur menace Coup Bas : attaquer avec une priorité plus rapide",
+    "context": "Pokémon Champions, doubles (VGC) ; Paragruel rapide avec Aqua-Jet contre Scalpereur",
+    "steps": [],
+    "fr": "Face à Coup Bas, un Aqua-Jet d'un Pokémon plus rapide part avant et le fait échouer. Changer de Pokémon le fait aussi rater.",
+    "en": "When Kingambit threatens Sucker Punch, a faster priority Aqua Jet moves first and makes it fail; switching out also dodges it.",
+    "tags": ["Scalpereur", "Coup Bas", "Aqua-Jet", "priorité"],
+    "level": "mid"
+  },
+  {
+    "video": "T1xdxAo3VZU",
+    "channel": "Play Pokemon",
+    "kind": "reflex",
+    "title": "Après un Bluff ou une priorité, menacer d'Encore",
+    "context": "Pokémon Champions, doubles (VGC) ; Ténéfix avec Encore",
+    "steps": [],
+    "fr": "Quand l'adversaire vient d'utiliser Bluff ou une attaque prioritaire, Encore l'y bloque. L'adversaire est alors souvent obligé de changer.",
+    "en": "After the foe uses Fake Out or a priority move, Encore locks them into it and often forces a switch.",
+    "tags": ["Encore", "Ténéfix", "Bluff"],
+    "level": "mid"
+  },
+  {
+    "video": "T1xdxAo3VZU",
+    "channel": "Play Pokemon",
+    "kind": "counter",
+    "title": "Venir à bout d'un Méga-Florizarre très résistant",
+    "context": "Pokémon Champions, doubles (VGC) ; contre Méga-Florizarre derrière les écrans de Ténéfix",
+    "steps": [
+      "Mettre Ténéfix K.O. en priorité pour ne plus subir écrans ni Encore",
+      "Cibler Florizarre tour après tour au lieu de compter sur un seul gros coup",
+      "Profiter des tours où il doit attaquer ou se protéger pour placer le coup final",
+      "Garder en tête qu'Isograisse réduit le Feu et la Glace : privilégier d'autres attaques"
+    ],
+    "fr": "On ne sort pas Méga-Florizarre d'un coup : on retire d'abord son soutien, puis on l'use par des attaques répétées avant qu'il ne se soigne.",
+    "en": "Remove the Sableye support first, then chip Mega Venusaur turn after turn; one hit rarely does it and Thick Fat blunts Fire and Ice.",
+    "tags": ["Florizarre", "Ténéfix", "Isograisse", "contre"],
+    "level": "mid"
+  },
+  {
+    "video": "T1xdxAo3VZU",
+    "channel": "Play Pokemon",
+    "kind": "tip",
+    "title": "Méga-Lockpin touche les Spectres et dépasse Farfurex",
+    "context": "Pokémon Champions, doubles (VGC) ; Méga-Lockpin (Querelleur)",
+    "steps": [],
+    "fr": "Avec Querelleur, Bluff et Close Combat touchent les Spectres. Lockpin est aussi plus rapide que Farfurex avant que Délestage s'active, mais reste fragile.",
+    "en": "Scrappy lets Fake Out and Close Combat hit Ghosts; Mega Lopunny outspeeds Sneasler before Unburden but is frail.",
+    "tags": ["Lockpin", "Querelleur", "Farfurex", "vitesse"],
+    "level": "low"
+  },
+  {
+    "video": "T1xdxAo3VZU",
+    "channel": "Play Pokemon",
+    "kind": "plan",
+    "title": "Fin de partie contre la neige : gagner du temps",
+    "context": "Pokémon Champions, doubles (VGC) ; contre Méga-Momartik et Scalpereur boosté à la Danse Lames",
+    "steps": [
+      "Alterner Abri et changements pour écouler les tours de neige",
+      "Une fois la neige finie, le Blizzard peut de nouveau rater",
+      "Garder Paragruel sur Aqua-Jet tant qu'il sert à faire échouer Coup Bas",
+      "Conserver Méga-Lockpin pour le dernier duel contre les types Glace et Ténèbres"
+    ],
+    "fr": "Retarder les échanges jusqu'à la fin de la neige rend le Blizzard adverse incertain et préserve les pièces utiles à la fin de partie.",
+    "en": "Stall out the snow turns with Protect and switches so Blizzard can miss again, while saving your endgame pieces.",
+    "tags": ["neige", "Blizzard", "Momartik", "Scalpereur", "fin de partie"],
+    "level": "high"
+  },
+  {
+    "video": "2fokIpxXbVI",
+    "channel": "PokeaimMD",
+    "kind": "build",
+    "title": "Équipe Distorsion : Méga-Aligatueur à Malédiction",
+    "context": "Pokémon Champions, doubles, ladder, saison juste avant la régulation M-D ; équipe de Toppo selon la vidéo",
+    "steps": [
+      "Méga-Aligatueur : Aqua-Brèche, Damoclès (devient Dragon après méga), Malédiction, Abri ; Sans Limite avant la méga",
+      "Wimessir femelle avec Graine Psychique, orienté Défense : Psyko, Par Ici, Coup d'Main, Distorsion",
+      "Chartor avec Charbon, sans Abri : Éruption, Lance-Flammes, Lance-Soleil, Zénith",
+      "Scalpereur avec Lunettes Noires, sans Abri : Provoc, Coup Bas, Danse Lames, Balayage",
+      "Sorcilence avec Orbe Vie : Vaste Pouvoir et Éclat Magique, second poseur de Distorsion",
+      "Famignol avec Loupe : Par Ici, Population Bomb, Abri"
+    ],
+    "fr": "Wimessir pose la Distorsion et redirige pendant qu'Aligatueur se renforce et ralentit avec Malédiction. Chartor, Scalpereur et Sorcilence frappent ensuite.",
+    "en": "Indeedee redirects and sets Trick Room while Feraligatr uses Curse; Torkoal, Kingambit and Hatterene then clean up.",
+    "tags": ["équipe", "Distorsion", "Aligatueur", "Malédiction", "Chartor"],
+    "level": "mid"
+  },
+  {
+    "video": "2fokIpxXbVI",
+    "channel": "PokeaimMD",
+    "kind": "plan",
+    "title": "Ouverture : Distorsion protégée puis Malédiction",
+    "context": "Pokémon Champions, doubles ; Wimessir + Méga-Aligatueur en tête, Chartor derrière",
+    "steps": [
+      "Ouvrir Wimessir (Graine Psychique), qui encaisse un coup de presque tout, avec Aligatueur",
+      "Poser la Distorsion, rediriger avec Par Ici pendant qu'Aligatueur lance Malédiction",
+      "Sous Malédiction, Aligatueur devient plus lent que Félinferno et agit avant lui sous Distorsion",
+      "Faire entrer Chartor et combiner Éruption avec Damoclès",
+      "Compter les tours de Distorsion et de terrain avant de choisir les attaques finales"
+    ],
+    "fr": "La Distorsion et une ou deux Malédictions transforment Méga-Aligatueur en attaquant lent et très solide, épaulé par l'Éruption de Chartor.",
+    "en": "Set Trick Room behind redirection, Curse once or twice, then pair Feraligatr's attacks with Torkoal's Eruption while tracking turn counts.",
+    "tags": ["Distorsion", "Malédiction", "Wimessir", "Aligatueur"],
+    "level": "mid"
+  },
+  {
+    "video": "2fokIpxXbVI",
+    "channel": "PokeaimMD",
+    "kind": "reflex",
+    "title": "Garde Large en face : retirer le terrain pour viser une seule cible",
+    "context": "Pokémon Champions, doubles ; Sorcilence ou Wimessir avec Vaste Pouvoir",
+    "steps": [],
+    "fr": "Sans Champ Psychique, Vaste Pouvoir ne vise qu'une cible et n'est donc pas bloqué par Garde Large.",
+    "en": "Without Psychic Terrain, Expanding Force is single target and gets around Wide Guard.",
+    "tags": ["Vaste Pouvoir", "Garde Large", "Champ Psychique"],
+    "level": "high"
+  },
+  {
+    "video": "2fokIpxXbVI",
+    "channel": "PokeaimMD",
+    "kind": "tip",
+    "title": "Zénith sur Chartor contre les équipes pluie",
+    "context": "Pokémon Champions, doubles, ladder où la pluie est très fréquente",
+    "steps": [],
+    "fr": "Jouer Zénith à la place d'Abri permet de reprendre la météo quand Bekipan ou un autre poseur de pluie entre.",
+    "en": "Running Sunny Day over Protect on Torkoal lets you overwrite rain when Pelipper switches in.",
+    "tags": ["Chartor", "Zénith", "pluie", "Bekipan"],
+    "level": "mid"
+  },
+  {
+    "video": "2fokIpxXbVI",
+    "channel": "PokeaimMD",
+    "kind": "tip",
+    "title": "Son propre Champ Psychique bloque aussi son Coup Bas",
+    "context": "Pokémon Champions, doubles ; Wimessir avec Scalpereur",
+    "steps": [],
+    "fr": "Sous Champ Psychique, Coup Bas ne touche pas les cibles au sol : ne compter dessus que contre les cibles en lévitation ou volantes, ou après la fin du terrain.",
+    "en": "Psychic Terrain stops your own Sucker Punch on grounded targets; use it on Flying or levitating foes, or wait for the terrain to end.",
+    "tags": ["Champ Psychique", "Coup Bas", "Scalpereur"],
+    "level": "low"
+  },
+  {
+    "video": "DUMw8dEZMFQ",
+    "channel": "PokeaimMD",
+    "kind": "build",
+    "title": "Équipe draft : Voltali soutien, Méga-Lucario et Méga-Ectoplasma",
+    "context": "Pokémon Champions, doubles, format DRAFT LEAGUE (équipes imposées par la draft) ; sets partiels",
+    "steps": [
+      "Voltali avec Poudre Claire : Tonnerre, Toile Élek, Croco Larme, Ondes Étranges",
+      "Méga-Lucario spécial : Luminocanon, Aurasphère, Ball'Ombre, Détection",
+      "Gorythmic avec Graine Miracle : Bluff, Gliss'Herbe, Cavalerie Lourde",
+      "Limonde de Galar avec Restes : Snap Trap, Bâillement, Abri, Telluriforce, attaque spéciale et Déf. Spé.",
+      "Lugulabre Modeste avec Ceinture Force : Canicule, Ball'Ombre, Distorsion, Abri",
+      "Méga-Ectoplasma : Ball'Ombre, Bombe Beurk, Coup Bas"
+    ],
+    "fr": "Voltali ralentit et affaiblit la Défense Spéciale adverse pour ouvrir la voie à des attaquants spéciaux, même à travers Mur Lumière.",
+    "en": "Draft team where Jolteon's speed drops and Fake Tears enable special attackers, even through Light Screen.",
+    "tags": ["draft", "Voltali", "Lugulabre", "Lucario", "Ectoplasma"],
+    "level": "mid"
+  },
+  {
+    "video": "DUMw8dEZMFQ",
+    "channel": "PokeaimMD",
+    "kind": "counter",
+    "title": "Contrer les écrans avec Croco Larme",
+    "context": "Pokémon Champions, doubles (draft) ; contre Trousselin qui pose les écrans",
+    "steps": [
+      "Utiliser Croco Larme sur la cible prioritaire (ici Pondralugon)",
+      "Faire suivre avec une attaque spéciale de l'allié",
+      "Répéter si la cible reste en jeu pour creuser encore sa Défense Spéciale",
+      "Se rappeler qu'en doubles les écrans réduisent les dégâts d'environ un tiers, pas de moitié"
+    ],
+    "fr": "Un seul Croco Larme fait plus que compenser Mur Lumière en doubles, où les écrans sont moins forts qu'en simples.",
+    "en": "A single Fake Tears more than offsets Light Screen in doubles, where screens cut only about a third.",
+    "tags": ["Croco Larme", "Mur Lumière", "Trousselin", "écrans"],
+    "level": "mid"
+  },
+  {
+    "video": "DUMw8dEZMFQ",
+    "channel": "PokeaimMD",
+    "kind": "reflex",
+    "title": "Suspicion de Mouchoir Choix ou de Ceinture Force : Toile Élek",
+    "context": "Pokémon Champions, doubles (draft) ; Voltali en tête",
+    "steps": [],
+    "fr": "Toile Élek au premier tour touche les deux adversaires : elle neutralise l'avance d'un Mouchoir Choix et entame une Ceinture Force.",
+    "en": "Lead Electroweb to hit both foes: it offsets a Choice Scarf speed edge and breaks a Focus Sash.",
+    "tags": ["Toile Élek", "vitesse", "Ceinture Force", "Mouchoir Choix"],
+    "level": "mid"
+  },
+  {
+    "video": "DUMw8dEZMFQ",
+    "channel": "PokeaimMD",
+    "kind": "tip",
+    "title": "Gorythmic dénature Limonde de Galar et soigne l'adversaire",
+    "context": "Pokémon Champions, doubles (draft) ; Champ Herbu, Limonde de Galar, Pondralugon adverse avec Restes",
+    "steps": [],
+    "fr": "Le Champ Herbu change le type de Limonde de Galar en Plante, qui perd ses résistances Acier. Il soigne aussi les adversaires au sol, comme Pondralugon à Restes.",
+    "en": "Grassy Terrain turns Galarian Stunfisk into a Grass type and also heals grounded foes like Leftovers Archaludon.",
+    "tags": ["Limonde", "Gorythmic", "Champ Herbu", "Pondralugon"],
+    "level": "high"
+  },
+  {
+    "video": "SDxlEGfksSI",
+    "channel": "PokeaimMD",
+    "kind": "build",
+    "title": "Pondralugon et Gorythmic avec Veste de Combat",
+    "context": "Pokémon Champions, régulation M-D, avis donné avant la sortie (non testé), surtout doubles",
+    "steps": [
+      "Pondralugon : Veste de Combat, Electro Shot, Dracochoc, puis Luminocanon et/ou Aboiement à la place d'Abri",
+      "Gorythmic : Veste de Combat, Bluff, Demi-Tour, Gliss'Herbe, Martobois (Cavalerie Lourde en couverture)",
+      "Se servir de Gorythmic pour entrer sur les attaques spéciales comme le Mégaphone de Méga-Gardevoir"
+    ],
+    "fr": "La Veste de Combat, ajoutée en M-D, convient surtout à Pondralugon et Gorythmic. Elle est jugée peu adaptée à Félinferno, qui n'a plus de pivot sûr selon l'auteur.",
+    "en": "Assault Vest, added in M-D, mainly benefits Archaludon and Rillaboom as special sponges, especially into psyspam.",
+    "tags": ["Veste de Combat", "Pondralugon", "Gorythmic", "M-D"],
+    "level": "mid"
+  },
+  {
+    "video": "SDxlEGfksSI",
+    "channel": "PokeaimMD",
+    "kind": "build",
+    "title": "Bétochef Cran et Orbe Flamme pour la Distorsion",
+    "context": "Pokémon Champions, régulation M-D, avis avant la sortie ; partiel",
+    "steps": [
+      "Bétochef avec Cran et Orbe Flamme",
+      "Attaques : Façade et Close Combat",
+      "Le jouer comme attaquant lent sous Distorsion"
+    ],
+    "fr": "Avec l'Orbe Flamme, Façade peut mettre K.O. une Floette sans investissement défensif d'un seul coup, mais pas à coup sûr une Floette tout en défense.",
+    "en": "Guts Flame Orb Conkeldurr is a strong Trick Room attacker; Facade OHKOs an uninvested Floette.",
+    "tags": ["Bétochef", "Orbe Flamme", "Façade", "Distorsion"],
+    "level": "mid"
+  },
+  {
+    "video": "SDxlEGfksSI",
+    "channel": "PokeaimMD",
+    "kind": "counter",
+    "title": "Herbe Miroir contre le boost d'Acharné",
+    "context": "Pokémon Champions, régulation M-D, avis avant la sortie ; contre Scalpereur ou Courrousinge activés par Intimidation",
+    "steps": [
+      "Donner l'Herbe Miroir (Mirror Herb) à un utilisateur d'Intimidation ou à un attaquant comme un Tauros de Paldea ou Félinferno",
+      "Laisser l'adversaire gagner son boost",
+      "Copier ce boost grâce à l'objet",
+      "Frapper avec l'Attaque ainsi augmentée"
+    ],
+    "fr": "L'Herbe Miroir retourne le boost d'Acharné contre son porteur, par exemple pour venir à bout d'un Scalpereur défensif.",
+    "en": "Mirror Herb copies the Defiant boost your Intimidate triggered, letting your attacker break bulky Kingambit.",
+    "tags": ["Herbe Miroir", "Acharné", "Scalpereur", "Intimidation"],
+    "level": "high"
+  },
+  {
+    "video": "SDxlEGfksSI",
+    "channel": "PokeaimMD",
+    "kind": "counter",
+    "title": "Florges contre Oyacata boosté : Herbe Miroir puis échange de talents",
+    "context": "Pokémon Champions, régulation M-D, avis avant la sortie ; contre le duo Oyacata + Nigirigon",
+    "steps": [
+      "Faire entrer Florges avec l'Herbe Miroir quand Oyacata reçoit ses boosts",
+      "Copier les boosts",
+      "Utiliser Échange pour prendre Inconscient à Oyacata et lui donner Flora-Voile",
+      "Attaquer : ses boosts sont ignorés et les vôtres comptent"
+    ],
+    "fr": "Florges copie les boosts d'Oyacata puis lui prend Inconscient, ce qui inverse complètement le duel.",
+    "en": "Florges copies Dondozo's boosts with Mirror Herb, then Skill Swaps away Unaware to flip the matchup.",
+    "tags": ["Oyacata", "Florges", "Herbe Miroir", "Échange"],
+    "level": "high"
+  },
+  {
+    "video": "SDxlEGfksSI",
+    "channel": "PokeaimMD",
+    "kind": "tip",
+    "title": "Orbe Adrénaline sur les Pokémon à Battant ou Acharné",
+    "context": "Pokémon Champions, régulation M-D, avis avant la sortie ; contre les équipes à Intimidation",
+    "steps": [],
+    "fr": "Quand l'Intimidation les touche, Milobellus, Pingoléon ou Courrousinge gagnent le boost de leur talent et de la Vitesse grâce à l'Orbe Adrénaline.",
+    "en": "Adrenaline Orb on Competitive or Defiant users turns enemy Intimidate into both an offensive boost and extra Speed.",
+    "tags": ["Orbe Adrénaline", "Milobellus", "Courrousinge", "Intimidation"],
+    "level": "mid"
+  },
+  {
+    "video": "SDxlEGfksSI",
+    "channel": "PokeaimMD",
+    "kind": "tip",
+    "title": "Candidats au Bandeau Choix : Dracolosse et Paragruel",
+    "context": "Pokémon Champions, régulation M-D, avis avant la sortie",
+    "steps": [],
+    "fr": "L'auteur voit Dracolosse (Attention ignore l'Intimidation) et Paragruel (Adaptabilité ou Glissade) comme les meilleurs porteurs du Bandeau Choix.",
+    "en": "Inner Focus Dragonite and Basculegion are seen as the best Choice Band users in M-D.",
+    "tags": ["Bandeau Choix", "Dracolosse", "Paragruel", "M-D"],
+    "level": "mid"
+  },
+  {
+    "video": "XYu3IrAi_mo",
+    "channel": "PokeaimMD",
+    "kind": "build",
+    "title": "Équipe simples National Dex : Yuyu et Spectreval à Lunettes Choix",
+    "context": "AUTRE FORMAT : simples 6v6, National Dex, ladder, tout début du format avant bannissements ; sets partiels",
+    "steps": [
+      "Yuyu Modeste avec Lunettes Choix : Surchauffe et Vibrobscur",
+      "Spectreval avec Lunettes Choix : Ball'Ombre",
+      "Méga-Sarmuraï : Danse Lames, Vampirisme, Aqua-Jet",
+      "Mamanbo avec Veste de Combat : Eau Revoir, Ébullition, Voile Miroir",
+      "Démétéros défensif : Piège de Roc, Demi-Tour, Séisme",
+      "Sixième : un utilisateur de Tour Rapide (Terapagos)"
+    ],
+    "fr": "Deux gros attaquants spéciaux à Lunettes Choix, soutenus par des pivots. Méga-Sarmuraï sert de finisseur avec Aqua-Jet.",
+    "en": "Singles National Dex team with two Choice Specs special breakers, pivot support and a Mega Golisopod cleaner.",
+    "tags": ["simples", "National Dex", "Yuyu", "Spectreval", "Mamanbo"],
+    "level": "high"
+  },
+  {
+    "video": "XYu3IrAi_mo",
+    "channel": "PokeaimMD",
+    "kind": "plan",
+    "title": "Spammer l'attaque que rien ne résiste, finir à la priorité",
+    "context": "AUTRE FORMAT : simples 6v6, National Dex ; Spectreval, Yuyu, Méga-Sarmuraï",
+    "steps": [
+      "À l'aperçu d'équipe, vérifier si l'adversaire a une résistance Spectre ou Ténèbres",
+      "Sans résistance, garder l'attaquant correspondant en jeu et répéter Ball'Ombre ou Vibrobscur",
+      "Pivoter avec Demi-Tour ou Eau Revoir pour le faire entrer sans risque",
+      "Affaiblir les menaces puis terminer avec Aqua-Jet de Méga-Sarmuraï",
+      "Cacher Aqua-Jet tant qu'il ne décide pas la partie"
+    ],
+    "fr": "Sans résistance en face, les attaquants à Lunettes Choix forcent un sacrifice à chaque tour. Aqua-Jet, gardé secret, conclut.",
+    "en": "If the foe has no Ghost or Dark resist, spam the matching Specs attacker, pivot it in safely and close with a hidden Aqua Jet.",
+    "tags": ["simples", "Lunettes Choix", "pivot", "Aqua-Jet"],
+    "level": "high"
+  },
+  {
+    "video": "XYu3IrAi_mo",
+    "channel": "PokeaimMD",
+    "kind": "counter",
+    "title": "Arrêter Yuyu avec Mamanbo à Veste de Combat",
+    "context": "AUTRE FORMAT : simples 6v6, National Dex ; contre Yuyu à Lunettes Choix",
+    "steps": [
+      "Garder Mamanbo à Veste de Combat en bonne santé",
+      "L'envoyer sur les attaques de Yuyu",
+      "Repartir avec Eau Revoir pour récupérer des PV avec Régé-Force et garder l'initiative"
+    ],
+    "fr": "Mamanbo à Veste de Combat encaisse Yuyu et soigne ses PV en pivotant : c'est la réponse que l'auteur juge décisive.",
+    "en": "Assault Vest Alomomola tanks Chi-Yu and recovers through Regenerator while pivoting with Flip Turn.",
+    "tags": ["Yuyu", "Mamanbo", "Veste de Combat", "Régé-Force", "simples"],
+    "level": "high"
+  }
+]
