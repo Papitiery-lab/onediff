@@ -7,6 +7,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { seoPage } from "@/core/site/seo";
 import { getChampions, type ChampionSummary, type Lang } from "@/games/lol/data/ddragon";
 import { getTierList } from "@/games/lol/tierlist/data";
+import { MetaOpinions } from "@/games/lol/components/creator-advice";
 import { getProTierList } from "@/games/lol/tierlist/leaguepedia";
 import { champKey } from "@/games/lol/tierlist/pro";
 import { BRACKETS, isRank, isRole, ROLES, type Rank, type Role, type Tier } from "@/games/lol/tierlist/stats";
@@ -198,6 +199,9 @@ export default async function TierListPage({ searchParams }: PageProps<"/[locale
       <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <Content searchParams={searchParams as Promise<Search>} />
+      </Suspense>
+      <Suspense fallback={null}>
+        <MetaOpinions />
       </Suspense>
     </section>
   );

@@ -6,6 +6,7 @@ import type { Messages } from "next-intl";
 import { useTranslations } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ChampionStats } from "@/games/lol/components/champion-stats";
+import { CreatorAdvice } from "@/games/lol/components/creator-advice";
 import { getChampion, type Lang, type Spell } from "@/games/lol/data/ddragon";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
@@ -100,6 +101,10 @@ async function Fiche({ params, searchParams }: { params: Promise<{ id: string }>
 
       <Suspense fallback={null}>
         <ChampionStats championId={Number(c.key)} role={role} />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <CreatorAdvice names={[c.name, c.id]} />
       </Suspense>
 
       <section className="space-y-2">
