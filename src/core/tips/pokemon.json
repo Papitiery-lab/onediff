@@ -1,0 +1,352 @@
+[
+ {
+  "id": "VRGtCo--XDk-1",
+  "game": "pokemon",
+  "video": "VRGtCo--XDk",
+  "channel": "CybertronVGC",
+  "fr": "En Régulation M-D, le Bandeau Choix, les Lunettes Choix et la Veste de Combat reviennent : prévois des dégâts plus élevés et des attaquants spéciaux plus durs à mettre KO.",
+  "en": "In Regulation M-D, Choice Band, Choice Specs and Assault Vest return: expect higher damage and special walls that are harder to knock out.",
+  "tags": [
+   "regulation",
+   "team"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "VRGtCo--XDk-2",
+  "game": "pokemon",
+  "video": "VRGtCo--XDk",
+  "channel": "CybertronVGC",
+  "fr": "Contre Oyacata et Nigirigon, garde une réponse dédiée : Buée Noire, Intimidation ou un attaquant plus rapide capable de frapper fort.",
+  "en": "Against Dondozo and Tatsugiri, keep a dedicated answer: Haze, Intimidate or a faster attacker that hits hard.",
+  "tags": [
+   "matchup",
+   "team"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "VRGtCo--XDk-3",
+  "game": "pokemon",
+  "video": "VRGtCo--XDk",
+  "channel": "CybertronVGC",
+  "fr": "Oyacata a été affaibli : il perd Bâillement et Abîme, et les attaques visant Nigirigon sont redirigées sur lui. Les attaques de zone lui font désormais les dégâts d'une attaque à cible unique.",
+  "en": "Dondozo was nerfed: it lost Yawn and Fissure, moves aimed at Tatsugiri are redirected into it, and spread moves now hit it for single-target damage.",
+  "tags": [
+   "regulation",
+   "matchup"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "VRGtCo--XDk-4",
+  "game": "pokemon",
+  "video": "VRGtCo--XDk",
+  "channel": "CybertronVGC",
+  "fr": "Avant de méga-évoluer Latios ou Latias, demande-toi si un objet classique comme l'Orbe Vie ou un objet Choix ne vaut pas mieux que la méga.",
+  "en": "Before Mega Evolving Latios or Latias, ask whether a regular item such as Life Orb or a Choice item is worth more than the mega.",
+  "tags": [
+   "team",
+   "moveset"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "VRGtCo--XDk-5",
+  "game": "pokemon",
+  "video": "VRGtCo--XDk",
+  "channel": "CybertronVGC",
+  "fr": "Amphinobi avec Synergie garde ses bonus en méga-évoluant ensuite : prends d'abord un KO, puis méga-évolue.",
+  "en": "Battle Bond Greninja keeps its boosts when it Mega Evolves later: score a knockout first, then Mega Evolve.",
+  "tags": [
+   "battle"
+  ],
+  "level": "high"
+ },
+ {
+  "id": "v41F7xeTubI-1",
+  "game": "pokemon",
+  "video": "v41F7xeTubI",
+  "channel": "MichaelderBeste",
+  "fr": "Ne retire pas Telluriforce d'Heatran : c'est sa meilleure couverture, contre les Heatran adverses comme contre Félinferno.",
+  "en": "Don't drop Earth Power on Heatran: it is its best coverage, against opposing Heatran as well as Incineroar.",
+  "tags": [
+   "moveset",
+   "matchup"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "v41F7xeTubI-2",
+  "game": "pokemon",
+  "video": "v41F7xeTubI",
+  "channel": "MichaelderBeste",
+  "fr": "Mangriff frappe très fort mais reste un piège : fragile, limité à des attaques à cible unique, et il perd un tour à activer son Orbe Toxique.",
+  "en": "Zangoose hits very hard but is a trap: frail, limited to single-target moves, and it spends a turn activating its Toxic Orb.",
+  "tags": [
+   "team"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "v41F7xeTubI-3",
+  "game": "pokemon",
+  "video": "v41F7xeTubI",
+  "channel": "MichaelderBeste",
+  "fr": "Porygon-Z avec Adaptabilité et les Lunettes Choix inflige d'énormes dégâts ; donne-lui Laser Glace pour les dragons et Ball'Ombre pour les spectres.",
+  "en": "Adaptability Porygon-Z with Choice Specs deals huge damage; give it Ice Beam for dragons and Shadow Ball for ghosts.",
+  "tags": [
+   "moveset"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "v41F7xeTubI-4",
+  "game": "pokemon",
+  "video": "v41F7xeTubI",
+  "channel": "MichaelderBeste",
+  "fr": "Regieleki n'a presque que des attaques Électrik : associe-le à des partenaires qui couvrent les types Sol, par exemple dans une équipe pluie.",
+  "en": "Regieleki has little beyond Electric moves: pair it with partners that cover Ground types, for example on a rain team.",
+  "tags": [
+   "team",
+   "matchup"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "v41F7xeTubI-5",
+  "game": "pokemon",
+  "video": "v41F7xeTubI",
+  "channel": "MichaelderBeste",
+  "fr": "En liste d'équipe fermée, si tu vois Regigigas, cherche chez l'adversaire un Pokémon qui peut échanger ou remplacer son talent : c'est ainsi qu'il est le plus souvent joué.",
+  "en": "In closed team sheet, when you see Regigigas, look for a partner that can swap or override its ability: that is how it is mostly played.",
+  "tags": [
+   "matchup"
+  ],
+  "level": "high"
+ },
+ {
+  "id": "r3N-rH6vPXc-1",
+  "game": "pokemon",
+  "video": "r3N-rH6vPXc",
+  "channel": "HARI",
+  "fr": "Parmi les nouveaux venus de la Régulation M-D, Regidrago et Regieleki sont des menaces majeures : vérifie que ton équipe a une réponse aux deux.",
+  "en": "Among Regulation M-D newcomers, Regidrago and Regieleki are major threats: make sure your team can answer both.",
+  "tags": [
+   "regulation",
+   "team"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "r3N-rH6vPXc-2",
+  "game": "pokemon",
+  "video": "r3N-rH6vPXc",
+  "channel": "HARI",
+  "fr": "Telluriforce permet à Regidrago de toucher Heatran et les types Acier qui résistent à ses attaques Dragon.",
+  "en": "Earth Power lets Regidrago hit Heatran and other Steel types that resist its Dragon moves.",
+  "tags": [
+   "moveset"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "r3N-rH6vPXc-3",
+  "game": "pokemon",
+  "video": "r3N-rH6vPXc",
+  "channel": "HARI",
+  "fr": "Vortex Magma n'a que 75 % de précision : sur Heatran, la Lentille Zoom la fait monter à 90 % quand tu agis après ta cible.",
+  "en": "Magma Storm is only 75% accurate: on Heatran, Zoom Lens raises it to 90% when you move after the target.",
+  "tags": [
+   "moveset"
+  ],
+  "level": "high"
+ },
+ {
+  "id": "r3N-rH6vPXc-4",
+  "game": "pokemon",
+  "video": "r3N-rH6vPXc",
+  "channel": "HARI",
+  "fr": "Entre Latias et Latios, choisis selon le rôle : Latias pour le soutien et la résistance, Latios pour les dégâts, souvent avec l'Orbe Vie plutôt que la méga.",
+  "en": "Between Latias and Latios, pick by role: Latias for support and bulk, Latios for damage, often with Life Orb rather than the mega.",
+  "tags": [
+   "team"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "r3N-rH6vPXc-5",
+  "game": "pokemon",
+  "video": "r3N-rH6vPXc",
+  "channel": "HARI",
+  "fr": "Registeel est souvent un meilleur choix que Regirock grâce à son type ; Mur de Fer avec Big Splash est un set solide.",
+  "en": "Registeel is often a better pick than Regirock thanks to its typing; Iron Defense with Body Press is a solid set.",
+  "tags": [
+   "team",
+   "moveset"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "hQyHSKRdpeQ-1",
+  "game": "pokemon",
+  "video": "hQyHSKRdpeQ",
+  "channel": "Redemption",
+  "fr": "Méga-Heatran gagne beaucoup de Défense quand une attaque Eau le touche : fais-le viser par l'Aqua-Jet de ton propre Oratoria.",
+  "en": "Mega Heatran gains a large Defense boost when a Water move hits it: target it with your own Primarina's Aqua Jet.",
+  "tags": [
+   "battle"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "hQyHSKRdpeQ-2",
+  "game": "pokemon",
+  "video": "hQyHSKRdpeQ",
+  "channel": "Redemption",
+  "fr": "Heatran perd de la vitesse en méga-évoluant : au premier tour, garde-le sous sa forme de base si tu dois agir avant l'adversaire.",
+  "en": "Heatran loses Speed when it Mega Evolves: stay in base form on turn one if you need to move first.",
+  "tags": [
+   "battle"
+  ],
+  "level": "high"
+ },
+ {
+  "id": "hQyHSKRdpeQ-3",
+  "game": "pokemon",
+  "video": "hQyHSKRdpeQ",
+  "channel": "Redemption",
+  "fr": "Le bonus de Torche est conservé après la méga-évolution : active-le d'abord, par exemple avec l'Ébullilave d'un allié, puis méga-évolue.",
+  "en": "Flash Fire stays active through Mega Evolution: trigger it first, for example with an ally's Lava Plume, then Mega Evolve.",
+  "tags": [
+   "battle"
+  ],
+  "level": "high"
+ },
+ {
+  "id": "hQyHSKRdpeQ-4",
+  "game": "pokemon",
+  "video": "hQyHSKRdpeQ",
+  "channel": "Redemption",
+  "fr": "Gorythmic est un bon partenaire d'Heatran : son champ herbu réduit les dégâts de Séisme et le soigne un peu à chaque tour.",
+  "en": "Rillaboom is a good Heatran partner: Grassy Terrain weakens Earthquake and heals it a little each turn.",
+  "tags": [
+   "team"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "QgFzzdxT2mM-1",
+  "game": "pokemon",
+  "video": "QgFzzdxT2mM",
+  "channel": "RashidVGC",
+  "fr": "Wimessir pose le Champ Psychique, qui bloque les attaques prioritaires et transforme Vaste Pouvoir en attaque de zone renforcée.",
+  "en": "Indeedee sets Psychic Terrain, which blocks priority moves and turns Expanding Force into a boosted spread attack.",
+  "tags": [
+   "team",
+   "battle"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "QgFzzdxT2mM-2",
+  "game": "pokemon",
+  "video": "QgFzzdxT2mM",
+  "channel": "RashidVGC",
+  "fr": "Ne pose pas la Distorsion par réflexe : si tu es déjà plus rapide que l'équipe adverse, attaque directement.",
+  "en": "Don't set Trick Room on reflex: if you already outspeed the opposing side, just attack.",
+  "tags": [
+   "battle",
+   "mindset"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "O_G5y70YO6o-1",
+  "game": "pokemon",
+  "video": "O_G5y70YO6o",
+  "channel": "RashidVGC",
+  "fr": "En combat solo, la vitesse compte énormément : un Pokémon lent a besoin d'un moyen d'agir en premier, comme Tir Vif et la Vive Griffe sur Flagadoss de Galar.",
+  "en": "In singles, Speed matters a lot: a slow Pokemon needs a way to move first, like Quick Draw and Quick Claw on Galarian Slowbro.",
+  "tags": [
+   "moveset",
+   "battle"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "O_G5y70YO6o-2",
+  "game": "pokemon",
+  "video": "O_G5y70YO6o",
+  "channel": "RashidVGC",
+  "fr": "Garde Casse-Brique dans ton équipe contre les écrans : détruire Protection et Mur Lumière tôt évite une partie interminable.",
+  "en": "Keep Brick Break on your team against screens: removing Reflect and Light Screen early avoids a drawn-out game.",
+  "tags": [
+   "moveset",
+   "matchup"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "YJ1phwcRdHc-1",
+  "game": "pokemon",
+  "video": "YJ1phwcRdHc",
+  "channel": "SplashPlate",
+  "fr": "Muplodocus avec la Veste de Combat est un très bon premier Pokémon contre les attaquants spéciaux comme Latios, grâce à sa défense spéciale et à sa large couverture.",
+  "en": "Assault Vest Goodra is a strong lead into special attackers such as Latios, thanks to its special bulk and wide coverage.",
+  "tags": [
+   "team",
+   "matchup"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "YJ1phwcRdHc-2",
+  "game": "pokemon",
+  "video": "YJ1phwcRdHc",
+  "channel": "SplashPlate",
+  "fr": "Poser Piège de Roc tôt use toute l'équipe adverse et met ensuite les Pokémon à portée d'un Coup Bas.",
+  "en": "Setting Stealth Rock early wears down the whole enemy team and later puts targets in range of Sucker Punch.",
+  "tags": [
+   "battle"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "YJ1phwcRdHc-3",
+  "game": "pokemon",
+  "video": "YJ1phwcRdHc",
+  "channel": "SplashPlate",
+  "fr": "Contre un adversaire qui a sans doute une Ceinture Force, joue le mind game du Coup Bas dès son premier tour sur le terrain.",
+  "en": "Against a likely Focus Sash holder, play the Sucker Punch mind game from its first turn on the field.",
+  "tags": [
+   "battle"
+  ],
+  "level": "high"
+ },
+ {
+  "id": "foBP2dNHMsg-1",
+  "game": "pokemon",
+  "video": "foBP2dNHMsg",
+  "channel": "SplashPlate",
+  "fr": "Avec un Scorvol Soin Poison, utilise Abri dès que ça ne te coûte rien : un tour de soin peut sauver la fin de partie.",
+  "en": "With Poison Heal Gliscor, use Protect whenever it costs you nothing: one turn of healing can save the endgame.",
+  "tags": [
+   "battle"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "foBP2dNHMsg-2",
+  "game": "pokemon",
+  "video": "foBP2dNHMsg",
+  "channel": "SplashPlate",
+  "fr": "Si l'adversaire a Oyacata, emmène ta réponse même si un autre Pokémon te tente : sans elle, tu risques de ne plus pouvoir percer en fin de partie.",
+  "en": "If the opponent has Dondozo, bring your answer even if another pick is tempting: without it you may be unable to break through late game.",
+  "tags": [
+   "matchup",
+   "team"
+  ],
+  "level": "low"
+ }
+]
