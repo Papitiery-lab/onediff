@@ -480,5 +480,297 @@
    "defense"
   ],
   "level": "high"
+ },
+ {
+  "id": "C8BUhFW6f8I-1",
+  "game": "aoe4",
+  "video": "C8BUhFW6f8I",
+  "channel": "Jeando Tutos",
+  "fr": "En double forum écossais, pose le deuxième forum dans l'aura de la pierre du destin, près des cerfs et du bois : une partie de son coût t'est remboursée en or.",
+  "en": "For a Scottish two-town-center game, place the second town center inside the Stone of Destiny aura near deer and wood: part of its cost is refunded in gold.",
+  "tags": [
+   "civ",
+   "build-order",
+   "economy"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "C8BUhFW6f8I-2",
+  "game": "aoe4",
+  "video": "C8BUhFW6f8I",
+  "channel": "Jeando Tutos",
+  "fr": "Au moment de poser ton second forum, envoie ton éclaireur voir ce que fait l'adversaire : tu sauras s'il faut produire une armée ou filer à l'âge des châteaux.",
+  "en": "As you place your second town center, scout the enemy: you will know whether to build an army or head to the Castle Age.",
+  "tags": [
+   "scouting",
+   "timing"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "C8BUhFW6f8I-3",
+  "game": "aoe4",
+  "video": "C8BUhFW6f8I",
+  "channel": "Jeando Tutos",
+  "fr": "Construis tes maisons en diagonale de ton forum et ne sacrifie pas les arbres isolés avant de les avoir récoltés : un bâtiment posé sur un arbre le fait disparaître.",
+  "en": "Watch where you build around your town center: a building placed on a stray tree removes it, and that wood can matter early.",
+  "tags": [
+   "economy",
+   "build-order"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "YXQ3PRsd3Jc-1",
+  "game": "aoe4",
+  "video": "YXQ3PRsd3Jc",
+  "channel": "Maly Libi",
+  "fr": "Avec les Vikings, répare avec un seul villageois quand tu le peux : en mettre plusieurs est moins efficace.",
+  "en": "Repair with a single villager when you can: using several is less efficient.",
+  "tags": [
+   "economy",
+   "micro"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "YXQ3PRsd3Jc-2",
+  "game": "aoe4",
+  "video": "YXQ3PRsd3Jc",
+  "channel": "Maly Libi",
+  "fr": "Une petite pression à l'âge sombre avec deux lanciers peut faire perdre beaucoup de temps à l'adversaire et retarder ses ressources.",
+  "en": "A light Dark Age push with two spearmen can cost your opponent a lot of idle time and delay their resources.",
+  "tags": [
+   "timing",
+   "army"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "W-8Lr6cxaho-1",
+  "game": "aoe4",
+  "video": "W-8Lr6cxaho",
+  "channel": "Maly Libi",
+  "fr": "Avec le rush aux archers longs anglais, place les hommes d'armes devant, des lanciers contre la cavalerie et les archers derrière, et ne les fais jamais avancer sans savoir où est l'armée adverse.",
+  "en": "With the English longbow rush, keep men-at-arms in front, spears against cavalry and longbows behind, and never move them without knowing where the enemy army is.",
+  "tags": [
+   "civ",
+   "army",
+   "scouting"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "W-8Lr6cxaho-2",
+  "game": "aoe4",
+  "video": "W-8Lr6cxaho",
+  "channel": "Maly Libi",
+  "fr": "Les archers longs sont lents : ne les mets jamais dans une situation où ils devraient s'enfuir, une seule erreur peut coûter l'armée.",
+  "en": "Longbows are slow: never put them where they would have to run, one mistake can cost the whole army.",
+  "tags": [
+   "micro",
+   "civ"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "W-8Lr6cxaho-3",
+  "game": "aoe4",
+  "video": "W-8Lr6cxaho",
+  "channel": "Maly Libi",
+  "fr": "Choisis ton rush aux archers longs selon l'adversaire : très bon contre un double forum, risqué contre une cavalerie rapide comme les Français.",
+  "en": "Pick the longbow rush based on the opponent: great against a two-town-center player, risky against fast cavalry like the French.",
+  "tags": [
+   "matchup",
+   "civ"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "W-8Lr6cxaho-4",
+  "game": "aoe4",
+  "video": "W-8Lr6cxaho",
+  "channel": "Maly Libi",
+  "fr": "Pour détruire un second forum, amène un bélier et garde tes archers longs juste hors de portée du forum pour qu'ils protègent le bélier.",
+  "en": "To kill a second town center, bring a ram and keep your longbows just outside its range so they protect the ram.",
+  "tags": [
+   "timing",
+   "army"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "8BDzHRFR7vI-1",
+  "game": "aoe4",
+  "video": "8BDzHRFR7vI",
+  "channel": "GiveUAnxiety",
+  "fr": "Avec les Russes, construis tes cabanes de chasse dès le début et fais-y tes éclaireurs, pour ne pas couper la production de villageois du forum.",
+  "en": "With the Rus, build hunting cabins at the start and train scouts from them, so your town center never stops making villagers.",
+  "tags": [
+   "civ",
+   "build-order"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "8BDzHRFR7vI-2",
+  "game": "aoe4",
+  "video": "8BDzHRFR7vI",
+  "channel": "GiveUAnxiety",
+  "fr": "Pose le Kremlin près du gibier et d'un bois, puis le second forum juste à côté : il protège tes villageois sans avoir à produire une grosse armée.",
+  "en": "Put the Kremlin near deer or boar and wood, then the second town center next to it: it protects your villagers without a big army.",
+  "tags": [
+   "civ",
+   "build-order",
+   "defense"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "8BDzHRFR7vI-3",
+  "game": "aoe4",
+  "video": "8BDzHRFR7vI",
+  "channel": "GiveUAnxiety",
+  "fr": "Attends l'âge des châteaux pour appeler la milice russe : pour le même prix, tu reçois aussi des canons à main.",
+  "en": "Wait until the Castle Age to call the Rus militia: for the same price you also get hand cannons.",
+  "tags": [
+   "civ",
+   "timing"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "8BDzHRFR7vI-4",
+  "game": "aoe4",
+  "video": "8BDzHRFR7vI",
+  "channel": "GiveUAnxiety",
+  "fr": "Quand tu as un trou dans ta macro, mets ton armée en retrait une minute et dépense tes ressources : files de villageois, bâtiments militaires, améliorations.",
+  "en": "When your macro slips, pull the army back for a minute and spend: queue villagers, add production buildings, research upgrades.",
+  "tags": [
+   "macro",
+   "mindset"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "8BDzHRFR7vI-5",
+  "game": "aoe4",
+  "video": "8BDzHRFR7vI",
+  "channel": "GiveUAnxiety",
+  "fr": "Si l'armée adverse est regroupée à un endroit, va capturer les sites sacrés ou les reliques à l'autre bout : elle ne peut pas être partout.",
+  "en": "If the enemy army is in one place, take the sacred sites or relics on the other side: it cannot be everywhere.",
+  "tags": [
+   "map",
+   "timing"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "gWufa6SHXNI-1",
+  "game": "aoe4",
+  "video": "gWufa6SHXNI",
+  "channel": "Swaggy Professor",
+  "fr": "Avant un rush au fort avec les Tughlaq, regarde la carte : il est bien plus fort quand la nourriture et l'or de l'adversaire sont à l'avant et à portée du fort.",
+  "en": "Before a Tughlaq fort rush, read the map: it is far stronger when the enemy's food and gold are forward and within reach of the fort.",
+  "tags": [
+   "map",
+   "matchup",
+   "civ"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "gWufa6SHXNI-2",
+  "game": "aoe4",
+  "video": "gWufa6SHXNI",
+  "channel": "Swaggy Professor",
+  "fr": "Contourne la vision adverse avec tes villageois avant de poser un fort avancé, et attends qu'il regarde ailleurs.",
+  "en": "Route your villagers around enemy vision before a forward fort, and wait until the opponent is looking elsewhere.",
+  "tags": [
+   "scouting",
+   "timing"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "gWufa6SHXNI-3",
+  "game": "aoe4",
+  "video": "gWufa6SHXNI",
+  "channel": "Swaggy Professor",
+  "fr": "Contre la cavalerie lourde, ajoute une caserne de lanciers même si ton plan prévoyait des archers : elle protège tes villageois des raids.",
+  "en": "Against heavy cavalry, add a spearman barracks even if your plan was archers: it protects your villagers from raids.",
+  "tags": [
+   "army",
+   "defense",
+   "matchup"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "gWufa6SHXNI-4",
+  "game": "aoe4",
+  "video": "gWufa6SHXNI",
+  "channel": "Swaggy Professor",
+  "fr": "Prive l'adversaire de nourriture avant tout : sans elle, il ne peut ni monter en âge ni produire.",
+  "en": "Deny food first: without it the enemy cannot age up or produce units.",
+  "tags": [
+   "economy",
+   "matchup"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "gWufa6SHXNI-5",
+  "game": "aoe4",
+  "video": "gWufa6SHXNI",
+  "channel": "Swaggy Professor",
+  "fr": "Patrouille avec ton éclaireur sur les sources de nourriture que l'adversaire doit aller chercher : tu repères tôt un âge avancé caché.",
+  "en": "Patrol your scout on the food spots the enemy needs: you spot a hidden greedy fast castle early.",
+  "tags": [
+   "scouting",
+   "map"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "fYBFJVz1XYQ-1",
+  "game": "aoe4",
+  "video": "fYBFJVz1XYQ",
+  "channel": "VortiX",
+  "fr": "Avec les Écossais contre les Anglais, évite le rush aux cavaliers à canon : leurs archers longs le contrent, le match-up est très défavorable.",
+  "en": "As the Scots against the English, avoid relying on raiders: longbows counter them and the matchup is very unfavourable.",
+  "tags": [
+   "matchup",
+   "civ"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "fYBFJVz1XYQ-2",
+  "game": "aoe4",
+  "video": "fYBFJVz1XYQ",
+  "channel": "VortiX",
+  "fr": "Avec les Vikings contre les Écossais, fais une maison longue forge dès l'âge féodal pour avoir +1 dégât d'archers avant l'arrivée des cavaliers à canon.",
+  "en": "As the Vikings against the Scots, add a forge longhouse on reaching Feudal so your archers get +1 damage before the border reivers arrive.",
+  "tags": [
+   "matchup",
+   "timing",
+   "civ"
+  ],
+  "level": "high"
+ },
+ {
+  "id": "fYBFJVz1XYQ-3",
+  "game": "aoe4",
+  "video": "fYBFJVz1XYQ",
+  "channel": "VortiX",
+  "fr": "Avec les Écossais contre les Abbassides, les Delhi ou un double forum solide, ne compte pas sur une victoire automatique : adapte ta composition à ce que tu vois.",
+  "en": "As the Scots, do not expect a free win against Abbasid, Delhi or a solid two-town-center player: adapt your army to what you see.",
+  "tags": [
+   "matchup",
+   "scouting"
+  ],
+  "level": "high"
  }
 ]
