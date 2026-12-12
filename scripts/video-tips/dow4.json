@@ -1,0 +1,12 @@
+{
+  "context": "Warhammer 40,000: Dawn of War IV (real-time strategy: factions, build orders, economy, army composition, micro)",
+  "channels": [
+    { "id": "UCwDsz-RDLgt-O5Pw2FucZHA", "name": "Swaggy", "lang": "en" },
+    { "id": "UCYk9AH19xF7dtzM9OY7obmA", "name": "VortiX", "lang": "en" },
+    { "id": "UCfZkXDn1N3hkgYVsBLinE-Q", "name": "RTS_Papercut", "lang": "en" },
+    { "id": "UCrdEZ_xdGEMyf6LJOqSA98g", "name": "KillerPigeon", "lang": "en" }
+  ],
+  "include": "guide|how|tips|tutorial|beginner|coaching",
+  "exclude": "news|reaction|podcast",
+  "tags": ["faction", "build", "unit", "economy", "micro", "mindset"]
+}

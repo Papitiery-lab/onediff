@@ -1,0 +1,324 @@
+[
+ {
+  "id": "jB9Kfr-SmCs-1",
+  "game": "dow4",
+  "video": "jB9Kfr-SmCs",
+  "channel": "Swaggy",
+  "fr": "Avant ton premier match classé, lance une escarmouche contre une IA facile pour répéter l'ouverture de ta faction.",
+  "en": "Before your first ranked match, play a skirmish against an easy AI to rehearse your faction's opening.",
+  "tags": [
+   "mindset",
+   "build"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "jB9Kfr-SmCs-2",
+  "game": "dow4",
+  "video": "jB9Kfr-SmCs",
+  "channel": "Swaggy",
+  "fr": "Si tu débutes, commence par les Space Marines, la faction la plus simple, et garde une seule faction le temps de l'apprendre.",
+  "en": "If you are new, start with the Space Marines, the simplest faction, and stick to one faction while you learn it.",
+  "tags": [
+   "faction",
+   "mindset"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "jB9Kfr-SmCs-3",
+  "game": "dow4",
+  "video": "jB9Kfr-SmCs",
+  "channel": "Swaggy",
+  "fr": "Envoie tes unités de mêlée au contact des unités à distance adverses : engluées, elles tirent beaucoup moins bien.",
+  "en": "Send your melee units into enemy ranged units: once tied up, they fight far less well.",
+  "tags": [
+   "micro",
+   "unit"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "jB9Kfr-SmCs-4",
+  "game": "dow4",
+  "video": "jB9Kfr-SmCs",
+  "channel": "Swaggy",
+  "fr": "Pense à te tenir sur les points de réquisition adverses : tant que ton unité y est, l'ennemi ne les capture pas.",
+  "en": "Remember to stand on requisition points: while your unit is there, the enemy does not capture them.",
+  "tags": [
+   "micro",
+   "economy"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "LqkesHWQ3SU-1",
+  "game": "dow4",
+  "video": "LqkesHWQ3SU",
+  "channel": "Swaggy",
+  "fr": "Contre les Space Marines, surveille les bunkers posés près de tes points d'énergie et de ta base, et détruis-les avant leur amélioration lance-flammes.",
+  "en": "Against Space Marines, watch for bunkers dropped near your power nodes and base, and destroy them before the flamer upgrade.",
+  "tags": [
+   "faction",
+   "micro"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "_xTKtQSIEfw-1",
+  "game": "dow4",
+  "video": "_xTKtQSIEfw",
+  "channel": "VortiX",
+  "fr": "Utilise la retraite (F) avant de perdre une escouade : elle revient plus vite et encaisse moins de tirs qu'en reculant à la main.",
+  "en": "Use retreat (F) before losing a squad: it returns faster and takes less ranged damage than walking it back.",
+  "tags": [
+   "micro"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "_xTKtQSIEfw-2",
+  "game": "dow4",
+  "video": "_xTKtQSIEfw",
+  "channel": "VortiX",
+  "fr": "Mets le renforcement en automatique (clic droit) : reconstituer une escouade coûte bien moins cher qu'en produire une nouvelle.",
+  "en": "Set reinforce to automatic (right click): refilling a squad is far cheaper than building a new one.",
+  "tags": [
+   "economy",
+   "unit"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "_xTKtQSIEfw-3",
+  "game": "dow4",
+  "video": "_xTKtQSIEfw",
+  "channel": "VortiX",
+  "fr": "Les technologies sont gratuites et ne coûtent que du temps : garde toujours une recherche en cours, répartie entre tes bâtiments.",
+  "en": "Technologies are free and only cost time: always keep research running, spread across your buildings.",
+  "tags": [
+   "build",
+   "economy"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "_xTKtQSIEfw-4",
+  "game": "dow4",
+  "video": "_xTKtQSIEfw",
+  "channel": "VortiX",
+  "fr": "Investis dans les améliorations d'escouade en fonction de l'armée adverse : par exemple, les bonus anti-véhicule ne servent à rien sans véhicules en face.",
+  "en": "Buy squad upgrades to match the enemy army: anti-vehicle upgrades are useless if there are no vehicles to fight.",
+  "tags": [
+   "unit",
+   "economy"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "_xTKtQSIEfw-5",
+  "game": "dow4",
+  "video": "_xTKtQSIEfw",
+  "channel": "VortiX",
+  "fr": "Améliore ton économie quand tu contrôles plus la carte et que ton armée est devant.",
+  "en": "Upgrade your economy when you hold more of the map and your army is ahead.",
+  "tags": [
+   "economy"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "_xTKtQSIEfw-6",
+  "game": "dow4",
+  "video": "_xTKtQSIEfw",
+  "channel": "VortiX",
+  "fr": "N'améliore pas trop un point d'énergie éloigné : s'il est pris, les améliorations passent à l'adversaire.",
+  "en": "Don't over-invest in a far power node: if it is taken, the upgrades go to your opponent.",
+  "tags": [
+   "economy"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "_xTKtQSIEfw-7",
+  "game": "dow4",
+  "video": "_xTKtQSIEfw",
+  "channel": "VortiX",
+  "fr": "Amène un point de réquisition au niveau 3 dès que tu peux : il compte comme quatre points et se défend tout seul.",
+  "en": "Get a requisition point to level 3 when you can: it counts as four points and defends itself.",
+  "tags": [
+   "economy"
+  ],
+  "level": "high"
+ },
+ {
+  "id": "_xTKtQSIEfw-8",
+  "game": "dow4",
+  "video": "_xTKtQSIEfw",
+  "channel": "VortiX",
+  "fr": "Ne te précipite pas sur le commandant : son prix vaut environ deux escouades, fais d'abord ton armée.",
+  "en": "Don't rush your commander: it costs about two squads, so build your army first.",
+  "tags": [
+   "build",
+   "unit"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "x4gCuXbTp3U-1",
+  "game": "dow4",
+  "video": "x4gCuXbTp3U",
+  "channel": "VortiX",
+  "fr": "Avec les Space Marines, ne multiplie pas les Infiltrators : passe vite à une ou deux escouades d'Assault Intercessors pour gérer la mêlée.",
+  "en": "With Space Marines, don't spam Infiltrators: move quickly to one or two Assault Intercessor squads to handle melee.",
+  "tags": [
+   "faction",
+   "unit"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "x4gCuXbTp3U-2",
+  "game": "dow4",
+  "video": "x4gCuXbTp3U",
+  "channel": "VortiX",
+  "fr": "Avec les Orks, combats sans arrêt pour faire monter la Waaagh! et lance le largage de rocher dès qu'il est disponible.",
+  "en": "With Orks, keep fighting to build Waaagh! and use the Rock Drop whenever it is available.",
+  "tags": [
+   "faction",
+   "micro"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "x4gCuXbTp3U-3",
+  "game": "dow4",
+  "video": "x4gCuXbTp3U",
+  "channel": "VortiX",
+  "fr": "Avec les Nécrons, choisis selon la carte : des Guerriers sur une petite carte, des Immortels plus mobiles sur une grande.",
+  "en": "With Necrons, choose by map size: Warriors on small maps, the more mobile Immortals on large ones.",
+  "tags": [
+   "faction",
+   "unit"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "x4gCuXbTp3U-4",
+  "game": "dow4",
+  "video": "x4gCuXbTp3U",
+  "channel": "VortiX",
+  "fr": "Avec les Nécrons et l'Adeptus Mechanicus, étends ton réseau d'énergie tôt et vérifie que tes bâtiments y sont bien reliés.",
+  "en": "With Necrons and Adeptus Mechanicus, extend your power network early and make sure your buildings are connected to it.",
+  "tags": [
+   "faction",
+   "build"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "6jN6yCxjt8c-1",
+  "game": "dow4",
+  "video": "6jN6yCxjt8c",
+  "channel": "RTS_Papercut",
+  "fr": "Avec les Orks, ouvre avec des Grots : ils coûtent très peu à produire et à entretenir, et construisent pendant que tes combattants se battent.",
+  "en": "With Orks, open with Gretchin: they are very cheap to build and maintain, and they construct while your fighters fight.",
+  "tags": [
+   "faction",
+   "build",
+   "economy"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "6jN6yCxjt8c-2",
+  "game": "dow4",
+  "video": "6jN6yCxjt8c",
+  "channel": "RTS_Papercut",
+  "fr": "Sépare tes deux bâtiments de production Orks sur deux côtés de la carte et pousse les deux en même temps.",
+  "en": "Put your two Ork production buildings on different sides of the map and push both at once.",
+  "tags": [
+   "faction",
+   "build"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "6jN6yCxjt8c-3",
+  "game": "dow4",
+  "video": "6jN6yCxjt8c",
+  "channel": "RTS_Papercut",
+  "fr": "Ne regarde pas tes combats jusqu'au bout : décide en une seconde de rester ou de te replier, puis retourne produire et améliorer.",
+  "en": "Don't watch fights to the end: decide in a second to stay or retreat, then go back to producing and upgrading.",
+  "tags": [
+   "micro",
+   "mindset"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "6jN6yCxjt8c-4",
+  "game": "dow4",
+  "video": "6jN6yCxjt8c",
+  "channel": "RTS_Papercut",
+  "fr": "Quand l'adversaire regroupe toute son armée d'un côté, replie-toi là et frappe de l'autre côté.",
+  "en": "When your opponent groups the whole army on one side, pull back there and hit the other side.",
+  "tags": [
+   "micro",
+   "mindset"
+  ],
+  "level": "high"
+ },
+ {
+  "id": "yH87EKCjF2s-1",
+  "game": "dow4",
+  "video": "yH87EKCjF2s",
+  "channel": "RTS_Papercut",
+  "fr": "Avec les Orks, évite les combats à nombre égal : frappe là où l'adversaire n'est pas et submerge ses points faibles.",
+  "en": "With Orks, avoid even-numbered fights: hit where your opponent isn't and overwhelm the weak spots.",
+  "tags": [
+   "faction",
+   "mindset"
+  ],
+  "level": "low"
+ },
+ {
+  "id": "yH87EKCjF2s-2",
+  "game": "dow4",
+  "video": "yH87EKCjF2s",
+  "channel": "RTS_Papercut",
+  "fr": "Tous les bâtiments Orks peuvent tirer et se poser en avant : construis près du front pour renforcer plus vite.",
+  "en": "All Ork buildings can shoot and be placed forward: build near the front to reinforce faster.",
+  "tags": [
+   "faction",
+   "build"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "yH87EKCjF2s-3",
+  "game": "dow4",
+  "video": "yH87EKCjF2s",
+  "channel": "RTS_Papercut",
+  "fr": "Contre les blindés, les Orks ont les Deffkoptas et les Flash Gitz ; les Mega Nobz sont très bons contre les bâtiments.",
+  "en": "Against armour, Orks have Deffkoptas and Flash Gitz; Mega Nobz are very strong against structures.",
+  "tags": [
+   "faction",
+   "unit"
+  ],
+  "level": "mid"
+ },
+ {
+  "id": "56x20yVZCcE-1",
+  "game": "dow4",
+  "video": "56x20yVZCcE",
+  "channel": "KillerPigeon",
+  "fr": "Un largage avec tourelle et escouade d'assaut dans ta base peut finir la partie : réagis tout de suite et répare.",
+  "en": "A drop with a turret and an assault squad on your base can end the game: react at once and repair.",
+  "tags": [
+   "micro",
+   "mindset"
+  ],
+  "level": "mid"
+ }
+]
