@@ -20,10 +20,10 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-13",
-    title: b("Un site plus lisible, sur ordinateur comme sur téléphone", "An easier-to-read site, on computer and phone"),
+    title: b("Conseils des créateurs : vérifiés et plus nombreux", "Creator tips: checked and more of them"),
     summary: b(
-      "Textes plus grands, pages plus larges sur grand écran, menus qui restent sous la main et analyse de partie plus claire.",
-      "Bigger text, wider pages on large screens, menus that stay at hand and a clearer match analysis.",
+      "Les conseils tirés des vidéos de créateurs ont été relus un par un contre ce que dit la vidéo, corrigés quand il le fallait, et de nouvelles vidéos s'ajoutent.",
+      "The tips taken from creator videos were checked one by one against what the video says, fixed where needed, and new videos join in.",
     ),
     groups: [
       {
@@ -44,16 +44,6 @@ export const NOTES: ReleaseNote[] = [
           b("Dans « Où vont les ressources », ta carte passe en premier.", "In \"Where the resources go\", your card comes first."),
         ],
       },
-    ],
-  },
-  {
-    date: "2026-12-13",
-    title: b("Conseils des créateurs : vérifiés et plus nombreux", "Creator tips: checked and more of them"),
-    summary: b(
-      "Les conseils tirés des vidéos de créateurs ont été relus un par un contre ce que dit la vidéo, corrigés quand il le fallait, et de nouvelles vidéos s'ajoutent.",
-      "The tips taken from creator videos were checked one by one against what the video says, fixed where needed, and new videos join in.",
-    ),
-    groups: [
       {
         title: b("WoW Forever · recherche", "WoW Forever · search"),
         items: [
