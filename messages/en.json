@@ -2503,6 +2503,7 @@
     "view": "View",
     "pickLabel": "Pick rate",
     "winLabel": "Win rate",
+    "leagues": "League",
     "levelSingle": "Rating bracket",
     "levelCumul": "This level and above",
     "levelGames": "Level {level}: {count} games analysed.",

@@ -2503,6 +2503,7 @@
     "view": "Vue",
     "pickLabel": "Popularité",
     "winLabel": "Taux de victoire",
+    "leagues": "Ligue",
     "levelSingle": "Tranche de rang",
     "levelCumul": "Ce niveau et au-dessus",
     "levelGames": "Niveau {level} : {count} parties analysées.",
