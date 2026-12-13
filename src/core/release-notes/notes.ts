@@ -110,6 +110,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Analyse de partie", "Game analysis"),
         items: [
+          b("Le tableau de fin de partie affiche maintenant le score d'impact (celui du MVP) de chaque joueur.", "The end-of-game table now shows each player's impact score (the MVP measure)."),
           b("Nouveau titre de fin de partie « Cav enjoyer » : plus de 90 % de cavalerie dans l'armée produite.", "New end-of-game title “Cav Enjoyer”: more than 90% cavalry in the army trained."),
           b("MVP : un bâtiment détruit rapporte 2 points jusqu'à 12 min, puis 1, puis 0,5 en fin de partie ; les villageois tués descendent aussi à 0,5 en fin de partie.", "MVP: a destroyed building is worth 2 points until 12:00, then 1, then 0.5 late in the game; villagers killed also fade to 0.5 late in the game."),
           b("« Où vont les ressources » compte maintenant les unités tuées et perdues comme le tableau de fin de partie : plus d'écart entre les deux blocs.", "“Where resources go” now counts units killed and lost like the end-of-game table: no more gap between the two blocks."),

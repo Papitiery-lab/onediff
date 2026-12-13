@@ -33,6 +33,8 @@ export type ScoreRow = {
   buildingsLost: number;
   gathered: number;
   apm: number;
+  /** Impact points (the MVP measure, mvp.ts). */
+  impact: number;
 };
 
 const isVillager = isVillagerKey;
@@ -42,6 +44,7 @@ function villagersLost(p: SummaryPlayer): number {
 }
 
 export function scoreboard(summary: GameSummary): ScoreRow[] {
+  const impact = new Map(impactPoints(summary).map((x) => [x.profileId, x.points]));
   return summary.players.map((p) => {
     const f = computeFacts(p);
     return {
@@ -67,6 +70,7 @@ export function scoreboard(summary: GameSummary): ScoreRow[] {
       buildingsLost: p._stats?.blost ?? 0,
       gathered: p.totalResourcesGathered?.total ?? 0,
       apm: f.apm,
+      impact: impact.get(Number(p.profileId)) ?? 0,
     };
   });
 }

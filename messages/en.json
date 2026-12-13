@@ -1735,6 +1735,7 @@
       "army": "Army",
       "villagers": "Villagers",
       "gathered": "Gathered",
+      "impact": "Impact",
       "apm": "APM",
       "win": "Victory",
       "loss": "Defeat",
@@ -1743,7 +1744,7 @@
       "killed": "{n} killed",
       "lost": "{n} lost",
       "trained": "{n} trained",
-      "note": "Score, ages, units and resources from the aoe4world summary. In bold: the game's best in that column. Hover the score bar for details. The icons under each player are their titles: hover or tap them to read them (dark icon = their strong point)."
+      "note": "Score, ages, units and resources from the aoe4world summary. In bold: the game's best in that column. Hover the score bar for details. The icons under each player are their titles: hover or tap them to read them (dark icon = their strong point). The Impact column is the impact score (the MVP measure): damage done to the opponent, plus resources gathered."
     },
     "status": {
       "title": "End-of-game status",
