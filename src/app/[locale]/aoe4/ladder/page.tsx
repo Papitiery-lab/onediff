@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { getLadder, LADDER_MODES, type Ladder, type LadderMode, type RatingSeries } from "@/games/aoe4/aoe4world/ladder";
 import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
+import { RankBadge } from "@/games/aoe4/components/rank-badge";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { Card, CardContent } from "@/components/ui/card";
 import { num, pct, type Lang } from "@/i18n/format";
@@ -23,6 +24,7 @@ const LEAGUES = [
   { id: "conquerant4", fr: "Conquérant IV", en: "Conqueror IV", from: 1700, to: 99999 },
 ] as const;
 type League = (typeof LEAGUES)[number];
+const BADGE: Record<string, string> = { bronze: "bronze_1", argent: "silver_1", or: "gold_1", platine: "platinum_1", diamant: "diamond_1", conquerant: "conqueror_1", conquerant4: "conqueror_4" };
 const DEFAULT_LEVEL = "plus-bronze";
 const bracketStart = (b: string) => (b.startsWith("<") ? 0 : Number(b.replace(">", "").split("-")[0]));
 
@@ -136,20 +138,26 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
     </>
   );
   const kind: "win" | "pick" = sp.vue === "win" ? "win" : "pick";
-  const plus = sp.niveau?.startsWith("plus-");
   const league: League | null = LEAGUES.find((x) => x.id === sp.niveau?.replace(/^plus-/, "")) ?? null;
-  const level = league ? (plus ? `plus-${league.id}` : league.id) : DEFAULT_LEVEL;
-  const range = league ? { from: league.from, to: plus ? 99999 : league.to } : { from: 0, to: 99999 };
+  const level = league ? (league.id === "conquerant4" ? "conquerant4" : league.id === "bronze" ? DEFAULT_LEVEL : `plus-${league.id}`) : DEFAULT_LEVEL;
+  const range = league ? { from: league.from, to: 99999 } : { from: 0, to: 99999 };
   const name = (x: League) => (lang === "en" ? x.en : x.fr);
+  const short = (x: League) => (x.id === "conquerant" ? (lang === "en" ? "Conqueror" : "Conquérant") : name(x));
   const civ = ladder.pick.some((s) => s.civ === sp.civ) ? sp.civ! : null;
   const base = { mode: mode === "rm_solo" ? undefined : mode, vue: kind === "pick" ? undefined : kind, niveau: level === DEFAULT_LEVEL ? undefined : level };
   const pool: RatingSeries[] = kind === "win" ? ladder.win : ladder.pick;
   const picked = leagueValues(ladder, pool, range);
   const rows = picked.rows.filter((r): r is { civ: string; v: number } => r.v != null).sort((a, b) => b.v - a.v);
-  const levelLabel = league ? (plus ? t("andAbove", { league: league.id === "conquerant" ? (lang === "en" ? "Conqueror" : "Conquérant") : name(league) }) : name(league)) : t("allRanks");
+  const levelLabel = league ? (league.id === "conquerant4" ? name(league) : t("andAbove", { league: short(league) })) : t("andAbove", { league: short(LEAGUES[0]) });
   const href = (niveau: string) => withParams(PATH, { ...base, civ: sp.civ }, { niveau: niveau === DEFAULT_LEVEL ? undefined : niveau });
-  const leagueItems = LEAGUES.map((x) => ({ value: x.id, label: name(x), href: href(x.id) }));
-  const plusItems = [{ value: DEFAULT_LEVEL, label: t("allRanks"), href: href(DEFAULT_LEVEL) }, ...LEAGUES.slice(1, 6).map((x) => ({ value: `plus-${x.id}`, label: t("andAbove", { league: x.id === "conquerant" ? (lang === "en" ? "Conqueror" : "Conquérant") : name(x) }), href: href(`plus-${x.id}`) }))];
+  // One row, as in the Matchups filter: Bronze + (all ranks) to Conqueror +, then Conqueror IV alone, each with its badge.
+  const rankItems = [
+    ...LEAGUES.slice(0, 6).map((x, i) => {
+      const value = i === 0 ? DEFAULT_LEVEL : `plus-${x.id}`;
+      return { value, label: t("andAbove", { league: short(x) }), href: href(value), icon: <RankBadge level={BADGE[x.id]} size={20} label={false} /> };
+    }),
+    { value: "conquerant4", label: name(LEAGUES[6]), href: href("conquerant4"), icon: <RankBadge level={BADGE.conquerant4} size={20} label={false} /> },
+  ];
   const peak = Math.max(...ladder.players.map((p) => p.count), 1);
   const total = ladder.players.reduce((s, p) => s + p.count, 0);
   const marks = [500, 800, 1000, 1200, 1400, 1600, 1800, 2000].map((r) => ({ r, p: ladder.players.find((x) => x.from === r) })).filter((m) => m.p);
@@ -196,10 +204,7 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
             current={kind}
           />
           <div className="space-y-1">
-            <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{t("leagues")}</p>
-            <FilterLinks label={t("leagues")} items={leagueItems} current={level} />
-            <p className="pt-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">{t("levelCumul")}</p>
-            <FilterLinks label={t("levelCumul")} items={plusItems} current={level} />
+            <FilterLinks label={t("leagues")} items={rankItems} current={level} />
           </div>
           <p className="text-sm text-muted-foreground">
             {t("levelGames", { level: levelLabel, count: num(picked.games, lang) })} {t("tapCiv")}

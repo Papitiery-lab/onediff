@@ -2505,7 +2505,7 @@
     "winLabel": "Taux de victoire",
     "leagues": "Ligue",
     "allRanks": "Tous les rangs",
-    "andAbove": "{league} et plus",
+    "andAbove": "{league} +",
     "levelCumul": "Ligue et au-dessus",
     "levelGames": "Niveau {level} : {count} parties analysées.",
     "tapCiv": "Touche une civ pour son évolution.",

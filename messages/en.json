@@ -2505,7 +2505,7 @@
     "winLabel": "Win rate",
     "leagues": "League",
     "allRanks": "All ranks",
-    "andAbove": "{league} and above",
+    "andAbove": "{league} +",
     "levelCumul": "League and above",
     "levelGames": "Level {level}: {count} games analysed.",
     "tapCiv": "Tap a civ for its trend.",
