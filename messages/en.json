@@ -1365,7 +1365,8 @@
     "win": "Win",
     "loss": "Loss",
     "peak": "PEAK {n}",
-    "liveGame": "Live game"
+    "liveGame": "Live game",
+    "pastSeasonsShort": "Seasons"
   },
   "Aoe4Boards": {
     "title": "Leaderboards",

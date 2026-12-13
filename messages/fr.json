@@ -1365,7 +1365,8 @@
     "win": "Victoire",
     "loss": "Défaite",
     "peak": "PIC {n}",
-    "liveGame": "Partie en cours"
+    "liveGame": "Partie en cours",
+    "pastSeasonsShort": "Saisons"
   },
   "Aoe4Boards": {
     "title": "Classements",
