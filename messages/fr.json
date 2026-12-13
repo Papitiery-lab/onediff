@@ -776,7 +776,25 @@
     "accounts": "Relie tes comptes une fois, on retrouve tes parties partout.",
     "preview": "Aperçu",
     "soonRow": "Bientôt sur 1DIFF",
-    "soonHint": "Leurs pages sont déjà là : stats et analyse arrivent jeu par jeu."
+    "soonHint": "Leurs pages sont déjà là : stats et analyse arrivent jeu par jeu.",
+    "tags": {
+      "aoe4": "Analyse de parties",
+      "dow4": "Encyclopédie et tier lists",
+      "sc2": "Ladder et profils",
+      "pokemon": "Combat et méta",
+      "hots": "Héros et e-sport",
+      "lol": "Connexion requise",
+      "tft": "Connexion requise",
+      "wow": "Personnages et M+",
+      "forever": "Personnages et guides"
+    },
+    "doors": {
+      "label": "Par où commencer",
+      "lastGame": "Analyse ta dernière partie",
+      "analyse": "Analyse une partie AoE IV",
+      "meta": "La méta AoE IV",
+      "esport": "L'e-sport en direct"
+    }
   },
   "PlayerSearch": {
     "placeholder": "Pseudo ou identifiant aoe4world",
@@ -1049,7 +1067,7 @@
     "matchupsDesc": "Civ contre civ",
     "timings": "Timings d'âge",
     "timingsDesc": "Temps de passage d'âge par civ",
-    "ladder": "Ladder",
+    "ladder": "Rangs et ligues",
     "ladderDesc": "Répartition des joueurs et civs par rang",
     "mapsDesc": "Qui gagne sur chaque carte",
     "teamsDesc": "Les meilleures équipes de civs",
@@ -1277,7 +1295,9 @@
     "videos": "Vidéos",
     "allVideos": "Toutes les vidéos",
     "allLevels": "Tous niveaux",
-    "patch": "Patch {patch}"
+    "patch": "Patch {patch}",
+    "patchCurrent": "Patch actuel",
+    "tierHelp": "S, A, B : niveau du tournoi selon Liquipedia (S = le plus grand)"
   },
   "Aoe4Game": {
     "win": "Victoire",

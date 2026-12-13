@@ -45,6 +45,16 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("Accueils", "Home pages"),
+        items: [
+          b("Sous la recherche, trois raccourcis : ta dernière partie analysée en un clic, la méta AoE IV et l'e-sport en direct.", "Under the search, three shortcuts: your last game analysed in one click, the AoE IV meta and live e-sports."),
+          b("Chaque jeu dit ce que tu y trouves (« Analyse de parties », « Combat et méta », « Connexion requise »…), et le bandeau « Relie tes comptes » disparaît une fois tes comptes reliés.", "Each game says what you will find there (\"Match analysis\", \"Battles and meta\", \"Sign-in required\"…), and the \"Link your accounts\" banner goes away once your accounts are linked."),
+          b("AoE IV : cartes de parties plus compactes, noms des civilisations dans la tier list, légende des niveaux de tournoi, conseil du jour découpé en points, et l'essentiel avant le conseil.", "AoE IV: more compact game cards, civilization names in the tier list, a legend for tournament tiers, the tip of the day split into points, and the key data before the tip."),
+          b("LoL et HotS : la méta et les héros d'abord, le conseil du jour ensuite.", "LoL and HotS: meta and heroes first, the tip of the day after."),
+          b("Le menu « Ladder » devient « Rangs et ligues », pour ne plus le confondre avec les classements.", "The \"Ladder\" menu becomes \"Ranks & leagues\", so it is not mixed up with the leaderboards."),
+        ],
+      },
+      {
         title: b("WoW Forever · recherche", "WoW Forever · search"),
         items: [
           b("La recherche de WoW Forever reste sur WoW Forever (elle ne te renvoie plus vers Retail) et tu peux choisir de chercher un personnage ou une guilde.", "The WoW Forever search now stays on Forever (it no longer sends you to Retail) and you can pick a character or a guild."),
