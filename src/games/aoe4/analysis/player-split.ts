@@ -8,6 +8,8 @@ const VILLAGER_COST = 50;
 export type PlayerSplit = {
   profileId: number;
   name: string;
+  /** aoe4world slug of the civilization played. */
+  civ: string;
   team: number;
   /** Resources put into military units. */
   army: number;
@@ -85,6 +87,7 @@ export function playerSplits(summary: GameSummary, costOf: CostOf): PlayerSplit[
     return {
       profileId: Number(p.profileId),
       name: p.name,
+      civ: p.civilization,
       team: Number(p.team),
       army,
       eco,

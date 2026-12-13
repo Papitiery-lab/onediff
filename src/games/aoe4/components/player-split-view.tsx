@@ -1,5 +1,6 @@
 import { useLocale } from "next-intl";
 import type { PlayerSplit } from "@/games/aoe4/analysis/player-split";
+import { CivSlugFlag } from "@/games/aoe4/components/civ-flag";
 import { cn } from "@/lib/utils";
 
 const nfIn = (lang: string) => new Intl.NumberFormat(lang === "en" ? "en-GB" : "fr-FR");
@@ -29,7 +30,8 @@ export type PlayerSplitLabels = {
  * then the fights taken alone (units killed and lost, value killed against value lost).
  */
 export function PlayerSplitView({ rows, viewer, labels }: { rows: PlayerSplit[]; viewer: number; labels: PlayerSplitLabels }) {
-  const nf = nfIn(useLocale());
+  const locale = useLocale();
+  const nf = nfIn(locale);
   const myTeam = rows.find((r) => r.profileId === viewer)?.team;
   const sorted = [...rows].sort((a, b) => Number(b.team === myTeam) - Number(a.team === myTeam) || a.team - b.team);
   return (
@@ -37,9 +39,10 @@ export function PlayerSplitView({ rows, viewer, labels }: { rows: PlayerSplit[];
       <div className="grid gap-3 md:grid-cols-2">
         {sorted.map((r) => (
           <article key={r.profileId} className={cn("space-y-3 rounded-xl border bg-card p-4", r.profileId === viewer ? "border-primary/60" : "border-border")}>
-            <h3 className="text-sm font-semibold">
-              {r.name}
-              {r.profileId === viewer && <span className="ml-2 text-xs font-normal text-primary">{labels.you}</span>}
+            <h3 className="flex flex-wrap items-center gap-x-2 text-sm font-semibold">
+              {r.civ && <CivSlugFlag civ={r.civ} lang={locale === "en" ? "en" : "fr"} />}
+              <span>{r.name}</span>
+              {r.profileId === viewer && <span className="text-xs font-normal text-primary">{labels.you}</span>}
             </h3>
             <div className="flex h-3 overflow-hidden rounded-full bg-muted" role="img" aria-label={PARTS.map((p) => `${labels[p.key]} ${share(r[p.key], r.total)} %`).join(", ")}>
               {PARTS.map((p) => (

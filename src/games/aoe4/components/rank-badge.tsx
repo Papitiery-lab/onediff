@@ -37,10 +37,11 @@ const LOZENGE = [
 const CROWN = ["X..X..X..X..", "XX.XX.XX.XX.", "XXXXXXXXXXX."];
 /** The "1" of the logo, in the middle of the badge. */
 const ONE = [[6, 3], [5, 4], [6, 4], [6, 5], [6, 6], [6, 7], [6, 8], [5, 9], [6, 9], [7, 9]];
-/** The division in the middle (Conquérant III shows a 3): the logo's "1" read as division I on every badge. */
+/** The division in the middle (Conquérant III shows a 3, Conquérant IV a 4): the logo's "1" read as division I on every badge. */
 const TWO = [[5, 3], [6, 3], [7, 3], [7, 4], [7, 5], [5, 6], [6, 6], [7, 6], [5, 7], [5, 8], [5, 9], [6, 9], [7, 9]];
 const THREE = [[5, 3], [6, 3], [7, 3], [7, 4], [7, 5], [6, 6], [7, 6], [7, 7], [7, 8], [5, 9], [6, 9], [7, 9]];
-const DIGITS: Record<number, number[][]> = { 1: ONE, 2: TWO, 3: THREE };
+const FOUR = [[5, 3], [7, 3], [5, 4], [7, 4], [5, 5], [7, 5], [5, 6], [6, 6], [7, 6], [7, 7], [7, 8], [7, 9]];
+const DIGITS: Record<number, number[][]> = { 1: ONE, 2: TWO, 3: THREE, 4: FOUR };
 /** A question mark for unranked. */
 const ASK = [[5, 3], [6, 3], [7, 3], [7, 4], [7, 5], [6, 6], [6, 7], [6, 9]];
 
@@ -87,7 +88,7 @@ export function RankBadge({ level, size = 64, label = true }: { level?: string |
   const shape = league === "diamond" ? LOZENGE : SHIELD;
   const crown = league === "conqueror";
   const top = crown ? 3 : 0;
-  const tiers = league === "unranked" ? 0 : Math.min(3, Math.max(1, division));
+  const tiers = league === "unranked" ? 0 : Math.min(4, Math.max(1, division));
   const W = 14 * P;
   const H = (14 + top + 2 + 3) * P;
   const name = rankLevelLabel(level, lang) ?? pick(lang, "Non classé", "Unranked");
