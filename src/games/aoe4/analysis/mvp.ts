@@ -13,8 +13,8 @@ import { isVillagerKey } from "./unit-kinds";
  * player who spent the first ten minutes hurting the opponent. Impact points count
  * what each player did to the other side, with early damage worth double:
  *
- *   - enemy villager killed: 4 points (8 before 10:00; worth less and less after 20:00, a quarter at 40:00)
- *   - enemy building destroyed: 2 points (4 before 10:00)
+ *   - enemy villager killed: 4 points (8 before 10:00; worth less and less after 20:00, half at 40:00)
+ *   - enemy building destroyed: 2 points until 12:00 (4 before 10:00), 1 point until 20:00, then down to 0.5 at 40:00
  *   - enemy army unit killed: 1 point
  *   - enemy villager kept from coming out (production cut during an attack, see
  *     pressure.ts): 2 points
@@ -31,7 +31,10 @@ export const EARLY = 10 * 60;
 export const VILLAGER_FADE_FROM = 20 * 60;
 /** The villager weight reaches its floor this long after it starts to fade. */
 const VILLAGER_FADE_FOR = 20 * 60;
-const VILLAGER_FLOOR = 0.25;
+const VILLAGER_FLOOR = 0.5;
+/** Buildings: full value until 12:00, half from 12:00 to 20:00, then fading to a quarter (0.5 point) at 40:00. */
+export const BUILDING_FULL_UNTIL = 12 * 60;
+const BUILDING_FLOOR = 0.25;
 const P = { villager: 4, building: 2, unit: 1, denied: 2, resources: 200, villagerLost: 2 };
 /**
  * Diminishing returns on villagers killed (Martin, 11/12): the first VILLAGER_FULL (weighted) villagers are
@@ -46,6 +49,13 @@ export const PRESSURE_UNTIL = 14 * 60;
 export function villagerWeight(t: number): number {
   if (t <= VILLAGER_FADE_FROM) return 1;
   return Math.max(VILLAGER_FLOOR, 1 - ((1 - VILLAGER_FLOOR) * (t - VILLAGER_FADE_FROM)) / VILLAGER_FADE_FOR);
+}
+
+/** Weight of a building destroyed at time t: 1 until 12:00 (2 points), 0.5 until 20:00 (1 point), then down to 0.25 (0.5 point) at 40:00. */
+export function buildingWeight(t: number): number {
+  if (t <= BUILDING_FULL_UNTIL) return 1;
+  if (t <= VILLAGER_FADE_FROM) return 0.5;
+  return Math.max(BUILDING_FLOOR, 0.5 - ((0.5 - BUILDING_FLOOR) * (t - VILLAGER_FADE_FROM)) / VILLAGER_FADE_FOR);
 }
 
 export type Impact = {
@@ -79,7 +89,7 @@ function losses(p: SummaryPlayer) {
 
 export function impactPoints(summary: GameSummary): Impact[] {
   const ps = summary.players.map((p) => ({ p, team: Number(p.team), lives: militaryLives(p), lost: losses(p), f: computeFacts(p) }));
-  const credit = new Map(ps.map((x) => [x.p, { v: 0, b: 0, vEarly: 0, bEarly: 0, vFaded: 0, p: 0 }]));
+  const credit = new Map(ps.map((x) => [x.p, { v: 0, b: 0, bW: 0, vEarly: 0, bEarly: 0, vFaded: 0, p: 0 }]));
 
   for (const victim of ps) {
     const foes = ps.filter((x) => x.team !== victim.team);
@@ -92,6 +102,7 @@ export function impactPoints(summary: GameSummary): Impact[] {
         const c = credit.get(x.p)!;
         c[kind] += part;
         if (kind === "v") c.vFaded += part * villagerWeight(t);
+        else c.bW += part * buildingWeight(t);
         if (t < EARLY) c[kind === "v" ? "vEarly" : "bEarly"] += part;
         if (t < PRESSURE_UNTIL) c.p += 2 * part;
       });
@@ -115,7 +126,7 @@ export function impactPoints(summary: GameSummary): Impact[] {
     const vWeighted = c.vFaded + c.vEarly;
     const points =
       P.villager * Math.min(vWeighted, VILLAGER_FULL) + VILLAGER_AFTER * Math.max(0, vWeighted - VILLAGER_FULL) +
-      P.building * (c.b + c.bEarly) +
+      P.building * (c.bW + c.bEarly) +
       P.unit * f.kills +
       P.denied * d +
       gathered / P.resources -

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
-import { impactPoints, mvp, villagerWeight } from "./mvp";
+import { buildingWeight, impactPoints, mvp, villagerWeight } from "./mvp";
 
 const empty = { timestamps: [], food: [], gold: [], stone: [], wood: [] };
 const unit = (icon: string, finished: number[], destroyed: number[] = []) => ({ id: icon, icon, type: "Unit", finished, constructed: [], destroyed });
@@ -68,8 +68,18 @@ describe("impact points", () => {
   it("lets the value of a villager fade after 20:00, down to a quarter at 40:00", () => {
     expect(villagerWeight(600)).toBe(1);
     expect(villagerWeight(1200)).toBe(1);
-    expect(villagerWeight(1800)).toBeCloseTo(0.625);
-    expect(villagerWeight(2400)).toBeCloseTo(0.25);
-    expect(villagerWeight(4000)).toBeCloseTo(0.25);
+    expect(villagerWeight(1800)).toBeCloseTo(0.75);
+    expect(villagerWeight(2400)).toBeCloseTo(0.5);
+    expect(villagerWeight(4000)).toBeCloseTo(0.5);
+  });
+});
+
+describe("buildingWeight", () => {
+  it("is full until 12:00, half until 20:00, then fades to a quarter", () => {
+    expect(buildingWeight(600)).toBe(1);
+    expect(buildingWeight(720)).toBe(1);
+    expect(buildingWeight(900)).toBe(0.5);
+    expect(buildingWeight(1800)).toBeCloseTo(0.375);
+    expect(buildingWeight(3000)).toBeCloseTo(0.25);
   });
 });
