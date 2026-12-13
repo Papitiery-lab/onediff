@@ -1,0 +1,84 @@
+name: Recette nocturne
+
+# Teste chaque nuit toutes les pages du site en ligne (sitemap, FR et EN, bureau et mobile), les boutons de l'en-tête, les liens internes
+# et les images, avec Playwright. Gratuit : aucun appel à Claude. Rapport en pièce jointe du lancement (recette-out/report.md, captures des
+# pages en échec) et dans une issue « Recette nocturne » (ouverte si ça casse, commentée puis fermée quand tout est vert).
+# Facultatif : secret CRON_SECRET (le même que sur Vercel) pour aussi tester les pages LoL et TFT réservées aux comptes.
+# Lancement à la main : onglet Actions > Recette nocturne > Run workflow (on peut changer le site testé et les passes).
+
+on:
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Site à tester"
+        default: "https://onediff.app"
+      passes:
+        description: "Passes : fr-desktop, fr-mobile, en-desktop, en-mobile"
+        default: "fr-desktop,fr-mobile,en-desktop"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  recette:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Installer Playwright (hors package.json)
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright
+          npx playwright install --with-deps chromium
+      - name: Recette
+        id: run
+        continue-on-error: true
+        env:
+          BASE_URL: ${{ inputs.base_url || 'https://onediff.app' }}
+          PASSES: ${{ inputs.passes || 'fr-desktop,fr-mobile,en-desktop' }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: node scripts/recette-nocturne.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recette-nocturne
+          path: recette-out
+          retention-days: 14
+      - name: Résumé du lancement
+        if: always()
+        run: cat recette-out/report.md >> "$GITHUB_STEP_SUMMARY" || echo "Pas de rapport (le script a planté avant)." >> "$GITHUB_STEP_SUMMARY"
+      - name: Issue « Recette nocturne »
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          OUTCOME: ${{ steps.run.outcome }}
+        with:
+          script: |
+            const fs = require('fs');
+            const label = 'recette-nocturne';
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            let report = '';
+            try { report = fs.readFileSync('recette-out/report.md', 'utf8'); } catch { report = '# Recette nocturne\n\nLe script a planté avant d\'écrire un rapport : voir le lancement.'; }
+            const red = process.env.OUTCOME !== 'success';
+            try { await github.rest.issues.createLabel({ ...context.repo, name: label, color: 'd93f0b', description: 'Recette automatique quotidienne' }); } catch {}
+            const { data: open } = await github.rest.issues.listForRepo({ ...context.repo, labels: label, state: 'open', per_page: 1 });
+            const body = (report.length > 60000 ? report.slice(0, 60000) + '\n\n… rapport tronqué, voir la pièce jointe.' : report) + `\n\n[Lancement, captures des pages en échec et results.json](${run})`;
+            if (red) {
+              if (open.length) {
+                await github.rest.issues.update({ ...context.repo, issue_number: open[0].number, body });
+                await github.rest.issues.createComment({ ...context.repo, issue_number: open[0].number, body: `Recette du jour : toujours des défauts. [Lancement](${run})` });
+              } else {
+                await github.rest.issues.create({ ...context.repo, title: 'Recette nocturne : défauts à corriger', labels: [label], body });
+              }
+            } else if (open.length) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: open[0].number, body: `Recette du jour : tout est vert, je ferme. [Lancement](${run})` });
+              await github.rest.issues.update({ ...context.repo, issue_number: open[0].number, state: 'closed' });
+            }
+      - name: Échec si défauts
+        if: steps.run.outcome != 'success'
+        run: exit 1
