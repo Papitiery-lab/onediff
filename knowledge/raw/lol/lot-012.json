@@ -1,0 +1,433 @@
+[
+ {
+  "video": "o516DOrdwaY",
+  "channel": "Sixen_VOD",
+  "kind": "plan",
+  "title": "Larves du Néant ou dragon : choisir selon la compo et la priorité",
+  "context": "Jungle, Nafiri ; compo qui veut prendre l'avance",
+  "steps": [
+   "Regarder les compos : snowball (larves pour l'or) ou scaling (dragon)",
+   "Vérifier où sont les joueurs forts et la priorité de voie",
+   "Ne prendre que l'objectif qu'on peut réellement se permettre"
+  ],
+  "fr": "Une compo qui devient forte avec l'or privilégie les larves (or) ; le dragon sert davantage le scaling. Il faut aussi regarder de quel côté sont les bonnes voies et la priorité.",
+  "en": "A snowball comp that scales with gold favors void grubs; dragon is more of a scaling objective. Also weigh which side your strong lanes and priority are on.",
+  "tags": [
+   "jungle",
+   "grubs",
+   "dragon",
+   "objectifs"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "o516DOrdwaY",
+  "channel": "Sixen_VOD",
+  "kind": "reflex",
+  "title": "Jungler ennemi à l'opposé : envahir son côté",
+  "context": "Jungle, Nafiri contre un jungler orienté défense (Zac)",
+  "steps": [],
+  "fr": "Quand le jungler adverse est de l'autre côté, que ses camps vont réapparaître et que sa rune est défensive, aller voler ses camps : trois pris chez lui créent un gros écart.",
+  "en": "When the enemy jungler is across the map, his camps are about to respawn and his rune is defensive, invade and steal them to build a large camp lead.",
+  "tags": [
+   "jungle",
+   "invade",
+   "tempo"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "o516DOrdwaY",
+  "channel": "Sixen_VOD",
+  "kind": "tip",
+  "title": "Préparer l'objectif suivant avec 30 secondes d'avance",
+  "context": "Jungle, milieu et fin de partie",
+  "steps": [],
+  "fr": "Après un gros objectif, regarder tout de suite ce qu'on peut faire ensuite et se préparer au moins 30 secondes avant le prochain.",
+  "en": "After a big objective, immediately plan the next action and set up at least 30 seconds before the next one.",
+  "tags": [
+   "objectifs",
+   "dragon",
+   "macro"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "o516DOrdwaY",
+  "channel": "Sixen_VOD",
+  "kind": "tip",
+  "title": "Héraut avec trois larves : à quatre plaques restantes, la tour tombe assez facilement",
+  "context": "Jungle, Nafiri ; début de milieu de partie",
+  "steps": [],
+  "fr": "Avec trois larves du Néant et une tour à qui il reste quatre plaques, le Héraut permet de la faire tomber assez facilement et d'accélérer la partie ; à cinq plaques, l'auteur n'est pas sûr qu'il aurait tenté.",
+  "en": "With three void grubs and a turret with four plates left, Rift Herald takes it fairly easily and speeds up the game; with five plates the player is not sure he would have tried.",
+  "tags": [
+   "herald",
+   "grubs",
+   "tour",
+   "tempo"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "o516DOrdwaY",
+  "channel": "Sixen_VOD",
+  "kind": "plan",
+  "title": "Fermer la partie quand on mène avec un gros shutdown",
+  "context": "Jungle, Nafiri ; après le Baron, vers 23 minutes",
+  "steps": [
+   "Acheter de la défense (Guardian Angel) pour ne pas offrir son shutdown",
+   "Laisser les vagues top et mid s'accumuler en slow push sans précipiter",
+   "Avec le Baron, pousser les inhibiteurs l'un après l'autre",
+   "En combat, viser les champions fragiles plutôt que la frontline",
+   "Rejoindre l'équipe quand elle force un combat, pour éviter le comeback"
+  ],
+  "fr": "Jouer proprement : acheter un objet défensif, choisir les moves sûrs et utiliser le Baron et les vagues en slow push pour prendre les inhibiteurs.",
+  "en": "With a big bounty and a lead, play clean: buy a defensive item, take safe moves, and use Baron plus slow pushing waves to take inhibitors.",
+  "tags": [
+   "baron",
+   "fermeture",
+   "inhibiteur",
+   "shutdown"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "o516DOrdwaY",
+  "channel": "Sixen_VOD",
+  "kind": "build",
+  "title": "Sabre cyclovoltaïque sur Nafiri",
+  "context": "Jungle, Nafiri ; partiel",
+  "steps": [
+   "Prendre Voltaic Cyclosword pour les ganks"
+  ],
+  "fr": "Le Voltaic Cyclosword convient bien à Nafiri : dégâts, létalité, accélération et un coup chargé très fort en gank, facile à recharger grâce à sa mobilité.",
+  "en": "Voltaic Cyclosword suits Nafiri: damage, lethality, haste and an energized hit that is very strong on ganks, easy to charge thanks to her mobility.",
+  "tags": [
+   "nafiri",
+   "assassin",
+   "objets"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "LFmayfYFrww",
+  "channel": "Vambient",
+  "kind": "build",
+  "title": "Jarvan IV bruiser plutôt qu'assassin",
+  "context": "Jungle, Jarvan IV ; saison 16, patch 16.10 ; partiel",
+  "steps": [
+   "Acheter une pioche au premier retour",
+   "Terminer Eclipse",
+   "Puis Sundered Sky",
+   "Puis Frozen Heart"
+  ],
+  "fr": "Une version bruiser survit mieux aux erreurs de placement et reste utile contre des cibles tanky.",
+  "en": "A bruiser Jarvan build forgives positioning mistakes and stays useful against tanky targets, unlike the assassin build.",
+  "tags": [
+   "jarvan",
+   "jungle",
+   "objets"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "LFmayfYFrww",
+  "channel": "Vambient",
+  "kind": "tip",
+  "title": "Garder son enchaînement : éviter de faire le E-A par-dessus un mur",
+  "context": "Jungle, Jarvan IV ; saison 16, patch 16.10",
+  "steps": [],
+  "fr": "Traverser un mur avec le E-A consomme la moitié du combo ; chercher plutôt à passer d'abord ou à engager avec l'ultime.",
+  "en": "Using E-Q to cross a wall spends half your combo; cross first or look to open with the ultimate instead.",
+  "tags": [
+   "jarvan",
+   "combo"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "LFmayfYFrww",
+  "channel": "Vambient",
+  "kind": "plan",
+  "title": "Jouer les dragons jusqu'à l'âme puis l'Ancestral",
+  "context": "Jungle, Jarvan IV ; saison 16, patch 16.10",
+  "steps": [
+   "Enchaîner deux clears complets puis aller au dragon à son apparition",
+   "Mettre la vision sur le dragon et jouer les objectifs plutôt que les kills",
+   "Prendre l'âme",
+   "Se préparer pour le Dragon Ancestral et finir la partie avec"
+  ],
+  "fr": "Deux clears complets puis dragon, et répéter : empiler les dragons force l'ennemi à venir se battre dans de mauvaises conditions.",
+  "en": "Chain full clears into each dragon: stacking drakes forces the enemy to contest and leads to soul and an early Elder.",
+  "tags": [
+   "dragon",
+   "jungle",
+   "âme",
+   "objectifs"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "LFmayfYFrww",
+  "channel": "Vambient",
+  "kind": "plan",
+  "title": "Finir une partie avec Ancestral et Baron",
+  "context": "Jungle, Jarvan IV ; saison 16, patch 16.10 ; fin de partie, ennemi retranché dans sa base",
+  "steps": [
+   "Ne pas s'engager à fond sous les tours ni trop frapper les tours à découvert",
+   "Reculer dès qu'un danger apparaît et repartir sur le dragon",
+   "Acheter un élixir avant le combat décisif",
+   "Prendre les deux objectifs, Ancestral et Baron",
+   "Entrer avec les super sbires en faisant écran pour ses carrys"
+  ],
+  "fr": "Ne pas plonger : prendre le Dragon Ancestral et le Baron, puis avancer prudemment avec les vagues d'inhibiteur.",
+  "en": "Don't dive: take both Elder and Baron, then advance carefully with super minions and end.",
+  "tags": [
+   "baron",
+   "elder",
+   "fermeture",
+   "fin de partie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "LFmayfYFrww",
+  "channel": "Vambient",
+  "kind": "reflex",
+  "title": "Pinger la position et le chemin du jungler ennemi",
+  "context": "Jungle, Jarvan IV ; saison 16, patch 16.10",
+  "steps": [],
+  "fr": "Quand on sait où le jungler adverse commence ou va se trouver, le signaler à ses voies, et noter les sorts utilisés (Flash, Châtiment).",
+  "en": "When you know where the enemy jungler started or will be, ping it for your lanes, and track the spells he used (Flash, Smite).",
+  "tags": [
+   "jungle",
+   "tracking",
+   "communication"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "r7r_VbT82ws",
+  "channel": "Pestify_Lol",
+  "kind": "plan",
+  "title": "Choisir ses objets de support tank",
+  "context": "Support ; saison 2026 ; tanks (ex. Nautilus)",
+  "steps": [
+   "Menace surtout physique : armure ; surtout magique : résistance magique",
+   "Menaces mixtes : objet à double résistance (Locket of the Iron Solari) en premier",
+   "Acheter vie, résistance utile et vitesse tôt, l'accélération compte plus tard",
+   "Après la quête, avoir toujours deux balises de contrôle si cela ne retarde pas un objet"
+  ],
+  "fr": "Regarder les dégâts adverses, réduire la liste aux objets qui collent au kit, puis acheter d'abord les composants utiles à la survie.",
+  "en": "For tank supports, read enemy damage types, narrow to items that fit the kit, then buy survival components first.",
+  "tags": [
+   "support",
+   "tank",
+   "objets"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "r7r_VbT82ws",
+  "channel": "Pestify_Lol",
+  "kind": "plan",
+  "title": "Choisir ses objets d'enchanteur selon ses alliés",
+  "context": "Support ; saison 2026 ; enchanteurs (ex. Nami)",
+  "steps": [
+   "Au premier retour : puissance, vitesse et régénération de mana",
+   "Finir les composants du premier objet sans s'éparpiller, en priorité sur les bottes (l'auteur juge son achat de bottes précoce comme une erreur)",
+   "Sur Nami : Echoes of Helia puis Moonstone, avec Solstice Sleigh",
+   "Ensuite Staff of Flowing Water ou Ardent Censer selon les alliés"
+  ],
+  "fr": "Le premier objet est souvent standard ; ensuite on choisit selon les alliés : Staff of Flowing Water avec des lanceurs de sorts, Ardent Censer avec des attaquants rapides.",
+  "en": "The first item is usually standard; then pick by your team: Staff of Flowing Water for casters, Ardent Censer for attack speed carries.",
+  "tags": [
+   "support",
+   "enchanteur",
+   "objets"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "r7r_VbT82ws",
+  "channel": "Pestify_Lol",
+  "kind": "counter",
+  "title": "Survivre au burst magique avec Kaenic Rookern",
+  "context": "Support ; saison 2026 ; support tank contre des menaces magiques mobiles (ex. Fizz)",
+  "steps": [
+   "Acheter d'abord Spectre's Cowl",
+   "Compléter avec Negatron Cloak",
+   "Finir Kaenic Rookern"
+  ],
+  "fr": "Contre un assassin magique trop mobile pour être suivi, Kaenic Rookern vaut mieux qu'Abyssal Mask.",
+  "en": "Against a mobile magic burst threat you cannot stick to, Kaenic Rookern beats Abyssal Mask.",
+  "tags": [
+   "fizz",
+   "résistance magique",
+   "support"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "r7r_VbT82ws",
+  "channel": "Pestify_Lol",
+  "kind": "reflex",
+  "title": "Beaucoup de soins adverses : le composant suffit",
+  "context": "Support ; saison 2026",
+  "steps": [],
+  "fr": "Contre beaucoup de soins, Bramble Vest (tank) ou Oblivion Orb (mage) donnent déjà toute l'anti-guérison ; ne finir l'objet que plus tard.",
+  "en": "Against heavy healing, Bramble Vest or Oblivion Orb already give the full grievous wounds; upgrade only later for stats.",
+  "tags": [
+   "antiheal",
+   "objets"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "r7r_VbT82ws",
+  "channel": "Pestify_Lol",
+  "kind": "reflex",
+  "title": "Contre des contrôles à sort unique : Mikael's ou voile",
+  "context": "Support ; saison 2026",
+  "steps": [],
+  "fr": "Face à une compo de pick (Ashe, Seraphine, Zoe), Mikael's Blessing sur enchanteur ou Banshee's Veil sur mage support coupent l'ouverture adverse.",
+  "en": "Against single spell pick comps (Ashe, Seraphine, Zoe), Mikael's Blessing or Banshee's Veil shut down the opening.",
+  "tags": [
+   "anti-cc",
+   "objets",
+   "support"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "STE6pzUn2ZY",
+  "channel": "Yi_Jian",
+  "kind": "counter",
+  "title": "Yone contre Gragas en voie du haut",
+  "context": "Top, Yone contre Gragas",
+  "steps": [
+   "Niveau 1 : rester derrière les sbires s'il commence E",
+   "S'il rate E, trader immédiatement",
+   "Slow push la vague contre lui tant qu'il la nettoie mal",
+   "Trader avec A3 (tornade) quand son E est en recharge"
+  ],
+  "fr": "Éviter le poke du A de Gragas et punir ses temps de recharge, surtout son E.",
+  "en": "Avoid Gragas's Q poke and punish his cooldowns, especially E.",
+  "tags": [
+   "yone",
+   "gragas",
+   "matchup"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "STE6pzUn2ZY",
+  "channel": "Yi_Jian",
+  "kind": "reflex",
+  "title": "Un contre deux avec Yone : espacer et isoler",
+  "context": "Top, Yone contre Gragas ; gank adverse",
+  "steps": [],
+  "fr": "Quand le jungler arrive, se placer avec A3 et E, bloquer les dégâts avec W et séparer les deux adversaires.",
+  "en": "In a 1v2, space with Q3 and E, block damage with W and isolate one target.",
+  "tags": [
+   "yone",
+   "gank"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "STE6pzUn2ZY",
+  "channel": "Yi_Jian",
+  "kind": "plan",
+  "title": "TP déjà utilisée en bas : échanger sa tour du haut contre des gains en bas",
+  "context": "Top, Yone contre Gragas ; milieu de partie, après une TP sur un combat en bas",
+  "steps": [
+   "Avec la TP, rejoindre le combat en bas",
+   "Si la TP n'est plus disponible pour remonter : rester en bas et prendre la tour, les plaques et le dragon en échange de sa tour du haut",
+   "Ensuite farmer la voie opposée à l'objectif tant que la TP permet de revenir"
+  ],
+  "fr": "Après une TP en bas, ne pas remonter à pied défendre sa T1 du haut : la céder contre la tour du bas, des plaques de la T2 et le dragon vaut à peu près autant. Avec la TP, il aurait valu la peine de remonter.",
+  "en": "After TPing bot, don't walk back up: trading your top tier one for the bot turret, some tier two plates and a drake is about even. If TP were still up, teleporting back top would be worth it.",
+  "tags": [
+   "macro",
+   "échange",
+   "tp"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "v8SENHdqEM8",
+  "channel": "ZTechie_Poppy",
+  "kind": "counter",
+  "title": "Contre Aphelios avec l'arme verte, échanges très courts",
+  "context": "Botlane, Nautilus support",
+  "steps": [
+   "Lui laisser la priorité",
+   "Saisir un grab ou un échange rapide",
+   "Sortir aussitôt"
+  ],
+  "fr": "Aphelios avec son arme à longue portée a la priorité : ne prendre que des échanges brefs puis se retirer, sinon on perd de la vie au poke.",
+  "en": "Aphelios with his green long range gun has priority: only take very short trades and leave, or you bleed to poke.",
+  "tags": [
+   "aphelios",
+   "botlane"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "6dGVzc_eKAE",
+  "channel": "Zyn_Macro",
+  "kind": "tip",
+  "title": "Retour 40 secondes avant le dragon ou le Baron",
+  "context": "Wild Rift (mobile) ; voies et jungle",
+  "steps": [],
+  "fr": "Regarder le chrono à 40 secondes, finir la vague ou le camp et rentrer, pour être à la rivière avec vie, mana et objets avant l'apparition.",
+  "en": "Check the timer at 40 seconds, finish your wave or camp and recall, so you reach river healthy and itemized before spawn.",
+  "tags": [
+   "wild rift",
+   "recall",
+   "dragon",
+   "baron"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "6dGVzc_eKAE",
+  "channel": "Zyn_Macro",
+  "kind": "reflex",
+  "title": "Avant de rentrer, écraser la vague",
+  "context": "Wild Rift (mobile) ; en voie",
+  "steps": [],
+  "fr": "Quand on veut rentrer, vider ses sorts pour nettoyer la vague (avec l'aide du support au besoin), puis rappeler aussitôt sans se laisser entraîner dans un combat.",
+  "en": "Before recalling, dump spells to clear the wave (ask support if needed), then recall at once and avoid an all-in.",
+  "tags": [
+   "wild rift",
+   "recall",
+   "wave"
+  ],
+  "level": "low",
+  "verif": "ok"
+ }
+]
