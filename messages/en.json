@@ -1964,7 +1964,7 @@
         "theirs": "{solo, select, true {Opponent} other {Opponents}}"
       },
       "short": {
-        "mine": "{solo, select, true {You} other {You}}",
+        "mine": "{solo, select, true {You} other {Your team}}",
         "theirs": "Them"
       },
       "figure": {
@@ -1984,9 +1984,9 @@
           "bad": "Army {gap}% smaller at its peak"
         },
         "destroyed": {
-          "good": "Your fights earned more than they cost",
+          "good": "{solo, select, true {Your fights earned more than they cost} other {Your team's fights earned more than they cost}}",
           "even": "Even fights",
-          "bad": "Your fights cost more than they earned"
+          "bad": "{solo, select, true {Your fights cost more than they earned} other {Your team's fights cost more than they earned}}"
         }
       },
       "worked": "What worked",
@@ -2001,7 +2001,13 @@
       "show": "Show",
       "hide": "Hide",
       "elo": "{diff} Elo",
-      "date": "{date}"
+      "date": "{date}",
+      "watch": {
+        "intro": "{solo, select, true {No major mistake spotted in your choices, but these figures show what to work on:} other {No major mistake spotted on your side, but as a team, here is what to work on:}}",
+        "income10": "Economy {gap}% behind at 10:00: keep villager production constant and work every resource from the start.",
+        "armyPeak": "Army {gap}% smaller at its peak: start military production earlier and keep it running before the big fights.",
+        "destroyed": "Fights cost more than they earned: fight close to your towers and reinforcements, and pick off isolated units."
+      }
     },
     "planCheck": {
       "title": "The plan against what you played",
@@ -2036,7 +2042,8 @@
       "back": "Back to {name}'s view"
     },
     "ladderSolo": "Solo",
-    "ladderTeam": "Team"
+    "ladderTeam": "Team",
+    "howToRead": "How to read this table"
   },
   "HeaderSearch": {
     "hotsLabel": "Search for a hero",

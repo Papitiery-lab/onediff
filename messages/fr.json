@@ -1964,7 +1964,7 @@
         "theirs": "{solo, select, true {Adversaire} other {En face}}"
       },
       "short": {
-        "mine": "{solo, select, true {Toi} other {Vous}}",
+        "mine": "{solo, select, true {Toi} other {Ton équipe}}",
         "theirs": "En face"
       },
       "figure": {
@@ -1984,9 +1984,9 @@
           "bad": "Armée plus faible de {gap} % au pic"
         },
         "destroyed": {
-          "good": "{solo, select, true {Tes combats ont rapporté plus qu'ils n'ont coûté} other {Vos combats ont rapporté plus qu'ils n'ont coûté}}",
+          "good": "{solo, select, true {Tes combats ont rapporté plus qu'ils n'ont coûté} other {Les combats de ton équipe ont rapporté plus qu'ils n'ont coûté}}",
           "even": "Combats équilibrés",
-          "bad": "{solo, select, true {Tes combats ont coûté plus qu'ils n'ont rapporté} other {Vos combats ont coûté plus qu'ils n'ont rapporté}}"
+          "bad": "{solo, select, true {Tes combats ont coûté plus qu'ils n'ont rapporté} other {Les combats de ton équipe ont coûté plus qu'ils n'ont rapporté}}"
         }
       },
       "worked": "Ce qui a marché",
@@ -2001,7 +2001,13 @@
       "show": "Afficher",
       "hide": "Masquer",
       "elo": "{diff} Elo",
-      "date": "{date}"
+      "date": "{date}",
+      "watch": {
+        "intro": "{solo, select, true {Pas de grosse faute repérée dans tes choix, mais ces chiffres montrent quoi travailler :} other {Pas de grosse faute repérée de ton côté, mais en équipe, voici quoi travailler :}}",
+        "income10": "Économie en retard de {gap} % à 10:00 : garde la production de villageois continue et occupe chaque ressource dès le début.",
+        "armyPeak": "Armée plus faible de {gap} % au pic : lancez la production militaire plus tôt et sans pause avant les gros combats.",
+        "destroyed": "Combats plus coûteux que rentables : battez-vous près de vos tours et de vos renforts, et visez les unités isolées."
+      }
     },
     "planCheck": {
       "title": "Le plan face à ce que vous avez joué",
@@ -2036,7 +2042,8 @@
       "back": "Revenir à la vue de {name}"
     },
     "ladderSolo": "Solo",
-    "ladderTeam": "Équipe"
+    "ladderTeam": "Équipe",
+    "howToRead": "Comment lire ce tableau"
   },
   "HeaderSearch": {
     "hotsLabel": "Chercher un héros",

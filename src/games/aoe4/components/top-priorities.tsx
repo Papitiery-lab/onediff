@@ -6,7 +6,13 @@ import type { Priority } from "@/games/aoe4/analysis/priorities";
 /** One teammate and the role they held (team.ts), already worded in the page's language. */
 export type TeamChip = { name: string; role: string; me: boolean };
 
-export function TopPriorities({ top, strengths, href, lang, title, sub, more, none, team }: { top: Priority[]; strengths: string[]; href: (v: string) => string; lang: "fr" | "en"; title: string; sub: string; more: string; none: string; team?: TeamChip[] }) {
+/**
+ * What the key figures show when the Top 3 found nothing (UI/UX review, 13/12): the block never says
+ * "nothing to fix" while the cards under it are red.
+ */
+export type FigureWatch = { intro: string; items: string[] };
+
+export function TopPriorities({ top, strengths, href, lang, title, sub, more, none, team, watch }: { top: Priority[]; strengths: string[]; href: (v: string) => string; lang: "fr" | "en"; title: string; sub: string; more: string; none: string; team?: TeamChip[]; watch?: FigureWatch }) {
   return (
     <section data-reveal aria-labelledby="top3" className="shadow-stack rounded-2xl border border-brand bg-card p-3 sm:p-4">
       <h2 id="top3" className="flex items-center gap-2 text-lg font-bold">
@@ -23,7 +29,19 @@ export function TopPriorities({ top, strengths, href, lang, title, sub, more, no
           ))}
         </div>
       )}
-      {top.length === 0 ? (
+      {top.length === 0 && watch && watch.items.length > 0 ? (
+        <div className="mt-2 text-sm">
+          <p className="font-medium">{watch.intro}</p>
+          <ol className="mt-1.5 space-y-1.5">
+            {watch.items.map((w, i) => (
+              <li key={w} className="grid grid-cols-[2.25rem_1fr] items-start gap-3">
+                <span className="grid size-8 place-items-center rounded-lg bg-brand text-base font-extrabold text-[#2B160C]">{i + 1}</span>
+                <span className="pt-1">{w}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ) : top.length === 0 ? (
         <p className="mt-2 text-sm font-medium text-teal">{none}</p>
       ) : (
         <ol className="mt-2 divide-y divide-border">
