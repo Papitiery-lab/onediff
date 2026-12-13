@@ -20,6 +20,34 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-13",
+    title: b("Un site plus lisible, sur ordinateur comme sur téléphone", "An easier-to-read site, on computer and phone"),
+    summary: b(
+      "Textes plus grands, pages plus larges sur grand écran, menus qui restent sous la main et analyse de partie plus claire.",
+      "Bigger text, wider pages on large screens, menus that stay at hand and a clearer match analysis.",
+    ),
+    groups: [
+      {
+        title: b("Tout le site", "Whole site"),
+        items: [
+          b("Les petits textes sont plus grands et les pages profitent de toute la largeur des grands écrans.", "Small print is bigger and pages use the full width of large screens."),
+          b("Sur ordinateur, les onglets du jeu restent en haut quand tu fais défiler la page.", "On computer, the game tabs stay at the top while you scroll."),
+          b("Plus d'onglets grisés : une rubrique en attente de données apparaîtra dès qu'elle sera prête.", "No more greyed-out tabs: a section waiting for data will show up as soon as it is ready."),
+          b("Sur téléphone, un en-tête plus simple : langue et thème sont dans le menu des jeux, et la loupe de l'en-tête suffit pour chercher.", "On phones, a simpler header: language and theme are in the games menu, and the header magnifier is all you need to search."),
+          b("Les décorations « 1 » restent sur les accueils et laissent la place aux données ailleurs.", "The \"1\" decorations stay on the home pages and leave room for data elsewhere."),
+        ],
+      },
+      {
+        title: b("Age of Empires IV · analyse de partie", "Age of Empires IV · match analysis"),
+        items: [
+          b("Le Top 3 ne dit plus « beau travail » quand les chiffres clés montrent un écart : il te dit quoi travailler en équipe.", "The Top 3 no longer says \"nice work\" when the key figures show a gap: it tells you what to work on as a team."),
+          b("Sur téléphone, le tableau de fin de partie devient une carte par joueur, sans colonnes coupées.", "On phones, the end-of-game table becomes one card per player, with no cut-off columns."),
+          b("Dans « Où vont les ressources », ta carte passe en premier.", "In \"Where the resources go\", your card comes first."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-13",
     title: b("Conseils des créateurs : vérifiés et plus nombreux", "Creator tips: checked and more of them"),
     summary: b(
       "Les conseils tirés des vidéos de créateurs ont été relus un par un contre ce que dit la vidéo, corrigés quand il le fallait, et de nouvelles vidéos s'ajoutent.",

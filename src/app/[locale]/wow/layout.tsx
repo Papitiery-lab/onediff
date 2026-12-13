@@ -1,11 +1,11 @@
 import { Suspense } from "react";
-import { HomeDecor } from "@/components/common/home-decor";
+import { HomeOnlyDecor } from "@/components/common/page-backdrop";
 import { WowSubnav } from "@/games/wow/components/subnav";
 
 export default function WowLayout({ children }: LayoutProps<"/[locale]/wow">) {
   return (
     <>
-      <HomeDecor sides />
+      <HomeOnlyDecor />
       {/* The menu reads the address (Retail or Forever): outside Suspense a dynamic page cannot be prerendered. */}
       <Suspense fallback={null}>
         <WowSubnav />

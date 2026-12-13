@@ -1,10 +1,10 @@
-import { HomeDecor } from "@/components/common/home-decor";
+import { HomeOnlyDecor } from "@/components/common/page-backdrop";
 import { PokemonSubnav } from "@/games/pokemon/components/subnav";
 
 export default function PokemonLayout({ children }: LayoutProps<"/[locale]/pokemon-champions">) {
   return (
     <>
-      <HomeDecor sides />
+      <HomeOnlyDecor />
       <PokemonSubnav />
       {children}
     </>
