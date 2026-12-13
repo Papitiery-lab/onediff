@@ -427,7 +427,7 @@
     "clearAll": "Clear all",
     "eachArmy": "Each army has its own age, blacksmith and stance.",
     "needUnits": "Add at least one unit to each army.",
-    "note": "An approximation, not the game engine: no formations, terrain or abilities. Blacksmith: +1 attack and +1 armor per level. Data: data.aoe4world.com. Use it to compare armies and counters.",
+    "note": "An approximation, not the game engine: no formations, terrain or abilities, no area damage (iron pagodas, landsknechts, elephants) and no unique technologies. The charge only plays in the Charge stance (+50% on the first hit). Blacksmith: +1 attack and +1 armor per level. Data: data.aoe4world.com. Use it to compare armies and counters.",
     "draw": "A draw: both armies fell.",
     "winner": "{army} wins in {s} s",
     "battlefield": "Battlefield",

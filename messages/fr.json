@@ -427,7 +427,7 @@
     "clearAll": "Tout vider",
     "eachArmy": "Chaque armée a son âge, sa forge et sa posture.",
     "needUnits": "Ajoute au moins une unité dans chaque armée.",
-    "note": "Approximation, pas le moteur du jeu : pas de formations, de terrain ni de capacités. Forge : +1 attaque et +1 armure par niveau. Données : data.aoe4world.com. À utiliser pour comparer des armées et des contres.",
+    "note": "Approximation, pas le moteur du jeu : pas de formations, de terrain ni de capacités, pas de dégâts de zone (pagodes de fer, lansquenets, éléphants), ni de technologies uniques. La charge n'est jouée qu'en posture Charge (+50 % au premier coup). Forge : +1 attaque et +1 armure par niveau. Données : data.aoe4world.com. À utiliser pour comparer des armées et des contres.",
     "draw": "Match nul : les deux armées sont tombées.",
     "winner": "{army} gagne en {s} s",
     "battlefield": "Champ de bataille",
