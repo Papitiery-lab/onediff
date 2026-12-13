@@ -2,7 +2,7 @@ import { cacheLife } from "next/cache";
 import { AOE4WORLD_HEADERS } from "../aoe4world/user-agent";
 import { DATA_CIVS } from "../data/civs";
 import { frenchName } from "../data/catalog";
-import { isChargeWeapon } from "../data/counters";
+import { burstOf, combatWeapons } from "../data/counters";
 import { applyPatchFixes } from "@/games/aoe4/data/patch-fixes";
 
 /**
@@ -14,7 +14,7 @@ import { applyPatchFixes } from "@/games/aoe4/data/patch-fixes";
  */
 
 export type ToolModifier = { classes: string[][]; value: number };
-export type ToolWeapon = { type: "melee" | "ranged"; damage: number; speed: number; range: number; modifiers: ToolModifier[] };
+export type ToolWeapon = { type: "melee" | "ranged"; damage: number; /** Projectiles per attack (1 for most units). */ burst?: number; speed: number; range: number; modifiers: ToolModifier[] };
 export type ToolCosts = { food: number; wood: number; gold: number; stone: number; oliveoil: number; silver?: number; total: number; time: number; popcap: number };
 
 export type ToolUnit = {
@@ -41,6 +41,7 @@ export type ToolUnit = {
 };
 
 type RawWeapon = {
+  burst?: { count?: number };
   id?: string;
   attribName?: string;
   type: string;
@@ -65,16 +66,15 @@ type RawVariation = {
   icon?: string;
 };
 
-const COMBAT = new Set(["melee", "ranged"]);
 
 export function toToolUnit(v: RawVariation): ToolUnit | null {
   if (!v.classes.includes("land_military") && !v.classes.includes("worker")) return null;
   if (v.classes.includes("siege") || !v.hitpoints || !v.costs?.total) return null;
-  const weapons: ToolWeapon[] = (v.weapons ?? [])
-    .filter((w) => COMBAT.has(w.type) && w.speed > 0 && !isChargeWeapon(w))
+  const weapons: ToolWeapon[] = combatWeapons(v.weapons)
     .map((w) => ({
       type: w.type as "melee" | "ranged",
       damage: w.damage,
+      burst: burstOf(w),
       speed: w.speed,
       range: w.range?.max ?? 0,
       modifiers: (w.modifiers ?? [])

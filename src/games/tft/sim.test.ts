@@ -183,3 +183,65 @@ describe("saved teams merge", () => {
     expect(out.map((x) => `${x.id}:${x.name}`)).toEqual(["b:b", "a:new"]);
   });
 });
+
+describe("spell reading on known cases", () => {
+  it("reads the heal of a spell that ends the sentence or scales with max HP", async () => {
+    const { parseAbility: pa } = await import("./ability");
+    expect(pa("Heal 450/575/725% AP. Toss bandages at the 4 nearest enemies, dealing 100/150/240% AP magic damage.", 2).heal?.ap).toBe(575);
+    const g = pa("Heal (10% max HP + 350/400/2400% AP), then fire a wave towards the current target, dealing 70/105/2800% AD physical damage to enemies hit.", 2).heal;
+    expect(g).toMatchObject({ maxHp: 10, ap: 400 });
+  });
+  it("counts streams and bolts named with an adjective", async () => {
+    const { parseAbility: pa } = await import("./ability");
+    expect(pa("Throw 3 confetti streams at the target that each deal 70/105/155% AP magic damage.", 2).hits[0].count).toBe(3);
+  });
+  it("does not add an alternative effect or a once-in-N-casts effect in full", async () => {
+    const { parseAbility: pa } = await import("./ability");
+    const ahri = pa("Launch all fox-fires at the target, each dealing 28/42/400% AP magic damage. If in the flow, instead launch a heart at the target that deals 235/350/2000% AP magic damage.", 2);
+    expect(ahri.hits).toHaveLength(1);
+    const yas = pa("Dash and thrust, dealing 180/270/1400% AD physical damage. Every 3rd cast, knock up the target and deal 400/600/2500% AD physical damage.", 2);
+    expect(yas.hits[1].count).toBeCloseTo(1 / 3, 5);
+  });
+  it("sums a bouncing shot that loses damage on each hit", async () => {
+    const { parseAbility: pa } = await import("./ability");
+    const mf = pa("Fire a pinball towards the target, dealing (150/225/1337% AD + 15/25/908% AP) physical damage. After hitting an enemy, it continues bouncing until damaging enemies 12 times, reducing its damage by 30% each hit. (Minimum damage: 20%)", 2);
+    expect(mf.hits[0].count).toBeGreaterThan(3);
+    expect(mf.hits[0].count).toBeLessThan(4);
+  });
+  it("reads timers of champions that cast every few seconds", async () => {
+    const { castPeriod } = await import("./ability");
+    expect(castPeriod("Cannot attack, instead every 3 seconds, gain 30 Mana, deal 120% AP magic damage.", 220)).toBe(3);
+    expect(castPeriod("Every second, zap adjacent enemies, dealing 12% AP magic damage.", 0)).toBe(1);
+    expect(castPeriod("Every 3rd attack is replaced with a rock.", 3)).toBeNull();
+    expect(castPeriod("Every 6 seconds, Captivate the farthest enemy.", 100)).toBeNull();
+  });
+});
+
+describe("mana, timers and item stats in a fight", () => {
+  const champ = (over: Record<string, unknown>) => ({ id: "c", name: "C", icon: "", ability: null, abilityEn: null, stats: { hp: 900, mana: 60, initialMana: 0, armor: 30, magicResist: 30, damage: 50, attackSpeed: 1, range: 1 }, ...over });
+  it("a mana bar of 3 counts attacks: three attacks make a cast, not one", () => {
+    const gnar = toSimUnit(champ({ abilityEn: "Every 3rd attack is replaced with a rock that deals 120/180/270% AD physical damage.", stats: { hp: 900, mana: 3, initialMana: 0, armor: 30, magicResist: 30, damage: 50, attackSpeed: 1, range: 1 } }), { side: "a", row: 4, col: 3 });
+    expect(gnar.manaPerAttack).toBe(1);
+    expect(gnar.startMana).toBe(0);
+  });
+  it("a champion that cannot attack still casts on its timer", () => {
+    const sona = toSimUnit(champ({ abilityEn: "Cannot attack, instead every 3 seconds, gain 30 Mana, deal 120/180/1000% AP magic damage to the 3 nearest enemies.", stats: { hp: 900, mana: 220, initialMana: 0, armor: 30, magicResist: 30, damage: 50, attackSpeed: 1, range: 4 } }), { side: "a", row: 4, col: 3 });
+    expect(sona.period).toBe(3);
+    const r = simulate([sona, b({ hp: 5000 })]);
+    expect(r.stats[0].casts).toBeGreaterThanOrEqual(3);
+    expect(r.stats[0].damage).toBeGreaterThan(0);
+  });
+  it("items give crit, damage amp, percent health and omnivamp", () => {
+    const u = toSimUnit(champ({}), { side: "a", row: 4, col: 3, bonus: { CritChance: 35, BonusDamage: 0.15, BonusPercentHP: 0.18, StatOmnivamp: 0.2, Health: 500 } });
+    expect(u.crit).toBe(60);
+    expect(u.dmgAmp).toBeCloseTo(15, 5);
+    expect(u.hp).toBe(Math.round((900 + 500) * 1.18));
+    expect(u.omnivamp).toBeCloseTo(20, 5);
+  });
+  it("a unit hit fills its mana, so tanks cast sooner than their attacks alone allow", () => {
+    const caster = a({ mana: 100, startMana: 0, ad: 0, hp: 5000 });
+    const hitter = b({ ad: 400, hp: 100000, as: 2 });
+    const r = simulate([caster, hitter]);
+    expect(r.stats[0].casts).toBeGreaterThan(0);
+  });
+});

@@ -65,7 +65,8 @@ export function hitOf(a: ToolUnit, b: ToolUnit, forgeA = 0, forgeB = 0): Hit {
   let best: Hit = { damage: 0, bonus: 0, dps: 0, type: "melee", range: 0 };
   for (const w of a.weapons) {
     const bonus = bonusOf(w, target);
-    const damage = Math.max(1, w.damage + bonus + forgeA - b.armor[w.type] - forgeB);
+    // Armour applies to each projectile of a burst (Zhuge Nu: 3 bolts).
+    const damage = (w.burst ?? 1) * Math.max(1, w.damage + bonus + forgeA - b.armor[w.type] - forgeB);
     const dps = damage / w.speed;
     if (dps > best.dps) best = { damage, bonus, dps, type: w.type, range: w.range };
   }

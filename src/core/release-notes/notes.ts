@@ -27,6 +27,40 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Pokémon Champions", "Pokémon Champions"),
+        items: [
+          b("Le simulateur de dégâts a été comparé au moteur de combat sur des milliers de cas et corrigé : baie Chilan, Presse Volante, Lyophilisation, Cran, Carapace, Mâchouille, Éruption et Giclée à faible PV, Lame Solaire sous la pluie, Peau Sèche, Ciel Dégagé, Maladresse et l'arrondi des bonus.", "The damage calculator was compared with the battle engine on thousands of cases and fixed: Chilan Berry, Flying Press, Freeze-Dry, Guts, Shell Armor, Knock Off, Eruption and Water Spout at low HP, Solar Blade in rain, Dry Skin, Cloud Nine, Klutz and the rounding of bonuses."),
+        ],
+      },
+      {
+        title: b("Tout le site", "Whole site"),
+        items: [
+          b("Les petits textes sont plus grands et les pages profitent de toute la largeur des grands écrans.", "Small print is bigger and pages use the full width of large screens."),
+          b("Sur ordinateur, les onglets du jeu restent en haut quand tu fais défiler la page.", "On computer, the game tabs stay at the top while you scroll."),
+          b("Plus d'onglets grisés : une rubrique en attente de données apparaîtra dès qu'elle sera prête.", "No more greyed-out tabs: a section waiting for data will show up as soon as it is ready."),
+          b("Sur téléphone, un en-tête plus simple : langue et thème sont dans le menu des jeux, et la loupe de l'en-tête suffit pour chercher.", "On phones, a simpler header: language and theme are in the games menu, and the header magnifier is all you need to search."),
+          b("Les décorations « 1 » restent sur les accueils et laissent la place aux données ailleurs.", "The \"1\" decorations stay on the home pages and leave room for data elsewhere."),
+        ],
+      },
+      {
+        title: b("Age of Empires IV · analyse de partie", "Age of Empires IV · match analysis"),
+        items: [
+          b("Le Top 3 ne dit plus « beau travail » quand les chiffres clés montrent un écart : il te dit quoi travailler en équipe.", "The Top 3 no longer says \"nice work\" when the key figures show a gap: it tells you what to work on as a team."),
+          b("Sur téléphone, le tableau de fin de partie devient une carte par joueur, sans colonnes coupées.", "On phones, the end-of-game table becomes one card per player, with no cut-off columns."),
+          b("Dans « Où vont les ressources », ta carte passe en premier.", "In \"Where the resources go\", your card comes first."),
+        ],
+      },
+      {
+        title: b("Accueils", "Home pages"),
+        items: [
+          b("Sous la recherche, trois raccourcis : ta dernière partie analysée en un clic, la méta AoE IV et l'e-sport en direct.", "Under the search, three shortcuts: your last game analysed in one click, the AoE IV meta and live e-sports."),
+          b("Chaque jeu dit ce que tu y trouves (« Analyse de parties », « Combat et méta », « Connexion requise »…), et le bandeau « Relie tes comptes » disparaît une fois tes comptes reliés.", "Each game says what you will find there (\"Match analysis\", \"Battles and meta\", \"Sign-in required\"…), and the \"Link your accounts\" banner goes away once your accounts are linked."),
+          b("AoE IV : cartes de parties plus compactes, noms des civilisations dans la tier list, légende des niveaux de tournoi, conseil du jour découpé en points, et l'essentiel avant le conseil.", "AoE IV: more compact game cards, civilization names in the tier list, a legend for tournament tiers, the tip of the day split into points, and the key data before the tip."),
+          b("LoL et HotS : la méta et les héros d'abord, le conseil du jour ensuite.", "LoL and HotS: meta and heroes first, the tip of the day after."),
+          b("Le menu « Ladder » devient « Rangs et ligues », pour ne plus le confondre avec les classements.", "The \"Ladder\" menu becomes \"Ranks & leagues\", so it is not mixed up with the leaderboards."),
+        ],
+      },
+      {
         title: b("WoW Forever · recherche", "WoW Forever · search"),
         items: [
           b("La recherche de WoW Forever reste sur WoW Forever (elle ne te renvoie plus vers Retail) et tu peux choisir de chercher un personnage ou une guilde.", "The WoW Forever search now stays on Forever (it no longer sends you to Retail) and you can pick a character or a guild."),
@@ -119,6 +153,7 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("Le tableau de fin de partie affiche maintenant le score d'impact (celui du MVP) de chaque joueur.", "The end-of-game table now shows each player's impact score (the MVP measure)."),
           b("Nouveau titre de fin de partie « Cav enjoyer » : plus de 90 % de cavalerie dans l'armée produite.", "New end-of-game title “Cav Enjoyer”: more than 90% cavalry in the army trained."),
+          b("Audit du simulateur AoE IV : les tirs en rafale comptent enfin chaque projectile (Zhuge Nu ×3, Akinji), et les armes d'appoint ne passent plus pour l'attaque normale (mur de lances, javelot du Donso, dague de la Garde du comte, armes des technologies uniques).", "AoE IV simulator audit: burst attacks now count every projectile (Zhuge Nu ×3, Akinji), and occasional weapons no longer pass for the normal attack (spearwall, Donso javelin, Earl's Guard dagger, unique-tech weapons)."),
           b("Simulateur de combat et matchups : la lance de charge (pagodes de fer, keshiks, cataphractes, samouraïs montés…) était comptée comme une attaque normale, ces cavaleries frappaient 4 à 5 fois trop fort. Corrigé : chevaliers royaux contre pagodes de fer, c'est désormais un combat serré.", "Combat simulator and matchups: the charge lance (iron pagodas, keshiks, cataphracts, mounted samurai…) was counted as a normal attack, so these cavalry units hit 4 to 5 times too hard. Fixed: royal knights against iron pagodas is now a close fight."),
           b("MVP : les villageois tués comptent maintenant à part, 100 chacun (leur coût plus la récolte qu'ils font perdre), et reviennent à celui qui les a tués : les raids sont mieux reconnus.", "MVP: villagers killed now count separately, 100 each (their cost plus the gathering they take away), credited to whoever killed them: raids get more credit."),
           b("Nouveau calcul du MVP, pensé pour le jeu en équipe : la valeur en ressources des unités adverses tuées (plus forte en début de partie, de ×2 à ×0,5 à 40 min), les bâtiments détruits et un peu de récolte. Un joueur qui ne fait que booster ne passe plus devant ceux qui ont fait les dégâts.", "New MVP calculation, built for team games: the resource value of enemy units killed (weighted higher early, from ×2 down to ×0.5 at 40 min), buildings destroyed and a little gathering. A player who only booms no longer overtakes those who did the damage."),
@@ -141,6 +176,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("TFT", "TFT"),
         items: [
+          b("Simulateur TFT revu : le mana gagné en encaissant des coups, les champions qui lancent leur sort toutes les N attaques ou toutes les N secondes (Gnar, Jhin, Sona, Kennen), les soins et les projectiles mieux lus, et les objets comptent enfin leurs critiques, dégâts bonus, vie en pourcentage et vol de vie.", "TFT simulator reviewed: mana gained when hit, champions that cast every N attacks or every N seconds (Gnar, Jhin, Sona, Kennen), heals and projectiles read better, and items now count their crits, bonus damage, percent health and omnivamp."),
           b("Nouvelle page Regarder : les streams Teamfight Tactics en direct sur Twitch, en français et en anglais.", "New Watch page: Teamfight Tactics streams live on Twitch, in French and English."),
           b("Compétition : les 20 joueurs pros TFT qui ont le plus gagné en tournoi, avec leur pays et un lien vers leur fiche Liquipedia.", "Competition: the 20 TFT pros with the highest tournament earnings, with their country and a link to their Liquipedia page."),
         ],

@@ -340,9 +340,9 @@ async function Analysis({
           )}
           {myRating && (
             <RatingWhy axes={myRating.axes}>
-              <Link href={`${href("joueurs", `&focus=${id}`)}#score`} className="shadow-stack mr-2 mb-2 grid size-24 place-items-center rounded-xl border border-border bg-card">
+              <Link href={`${href("joueurs", `&focus=${id}`)}#score`} className="shadow-stack mr-2 mb-2 grid size-16 place-items-center rounded-xl border border-border bg-card sm:size-24">
                 <span className="grid justify-items-center">
-                  <RatingBadge score={myRating.score} size="lg" short={myRating.short} />
+                  <RatingBadge score={myRating.score} size="lg" short={myRating.short} className="text-[34px] sm:text-[52px]" />
                   <span className="text-xs text-muted-foreground">1DIFF</span>
                 </span>
               </Link>
@@ -397,7 +397,7 @@ async function Analysis({
             );
           })}
         </nav>
-        <p className="text-xs text-muted-foreground">{t("synthesis.playersHint")}</p>
+        <p className="hidden text-xs text-muted-foreground sm:block">{t("synthesis.playersHint")}</p>
       </section>
 
       <section className="space-y-3">
@@ -439,6 +439,11 @@ async function Analysis({
             sub={pick(lang, "Les choses qui t'ont le plus coûté dans cette partie, par ordre d'impact estimé. Tu veux progresser ? On te dit comment.", "What cost you the most in this game, by estimated impact. Want to improve? Here's how.")}
             more={pick(lang, "Voir le détail →", "See the detail →")}
             none={pick(lang, "Rien de gros à corriger sur cette partie : beau travail.", "Nothing major to fix in this game: nice work.")}
+            watch={{
+              intro: t("synthesis.watch.intro", { solo: String(solo) }),
+              // Only clear gaps (15 % and more): an even game stays "nice work".
+              items: figures.filter((f) => f.tone === "bad" && (f.id === "destroyed" || f.gap >= 15)).map((f) => t(`synthesis.watch.${f.id}`, { gap: f.gap })),
+            }}
           />
         );
       })()}

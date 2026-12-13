@@ -37,7 +37,7 @@ export function HomeDecor({ sides = false }: { sides?: boolean }) {
       {PIECES.map((p, i) => (
         <span
           key={i}
-          className={`home-deco absolute ${sides ? "max-[1199px]:hidden" : p.phone ? "" : "max-sm:hidden"}`}
+          className={`home-deco absolute ${sides ? "max-[1535px]:hidden" : p.phone ? "" : "max-sm:hidden"}`}
           style={
             {
               "--x": p.x,
