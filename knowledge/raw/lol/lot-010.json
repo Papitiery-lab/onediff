@@ -20,7 +20,8 @@
    "début de partie",
    "objectifs"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "WfeNuZ37b1M",
@@ -36,7 +37,8 @@
    "contre-jungle",
    "gank"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "WfeNuZ37b1M",
@@ -52,7 +54,8 @@
    "gestion des vagues",
    "rappel"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "WfeNuZ37b1M",
@@ -68,7 +71,8 @@
    "or",
    "combat"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "WfeNuZ37b1M",
@@ -91,7 +95,8 @@
    "baron",
    "placement"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "WfeNuZ37b1M",
@@ -112,7 +117,8 @@
    "appât",
    "combat d'équipe"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "WfeNuZ37b1M",
@@ -128,7 +134,8 @@
    "vision",
    "survie"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "rEGb4VtB4_g",
@@ -150,7 +157,8 @@
    "split push",
    "milieu de partie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "rEGb4VtB4_g",
@@ -173,7 +181,8 @@
    "support",
    "jungle"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "rEGb4VtB4_g",
@@ -182,14 +191,15 @@
   "title": "Décider tôt : contester ou échanger l'objectif",
   "context": "milieu de partie, objectifs non majeurs",
   "steps": [],
-  "fr": "Deux à trois minutes avant, choisis clairement : contrôler l'objectif, ou le laisser et prendre quelque chose de l'autre côté (camps, plongée, tour). Annonce-le à l'équipe.",
-  "en": "Two to three minutes ahead, clearly choose to contest or to give the objective and trade for camps, dives or a tower on the other side. Tell the team.",
+  "fr": "Deux minutes et demie à trois minutes avant, choisis clairement : contrôler l'objectif, ou le laisser et prendre quelque chose de l'autre côté (camps, plongée, tour). Annonce-le à l'équipe.",
+  "en": "Two and a half to three minutes ahead, clearly choose to contest or to give the objective and trade for camps, dives or a tower on the other side. Tell the team.",
   "tags": [
    "échange",
    "objectifs",
    "décision"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "rEGb4VtB4_g",
@@ -206,7 +216,8 @@
    "dragon ancestral",
    "fin de partie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "OlDXkbs7vlo",
@@ -222,7 +233,8 @@
    "mimétisme",
    "camps"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "OlDXkbs7vlo",
@@ -243,7 +255,8 @@
    "tempo",
    "décision"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "OlDXkbs7vlo",
@@ -259,7 +272,8 @@
    "rappel",
    "plan"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "OlDXkbs7vlo",
@@ -280,7 +294,8 @@
    "milieu de partie",
    "âme"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "OlDXkbs7vlo",
@@ -296,7 +311,8 @@
    "rappel",
    "placement"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "UJOVJb_IVMI",
@@ -312,7 +328,8 @@
    "dragon",
    "jungle"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "UJOVJb_IVMI",
@@ -328,7 +345,8 @@
    "dragon",
    "conversion"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "UJOVJb_IVMI",
@@ -343,7 +361,8 @@
    "décision",
    "engagement"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "kQAoOEKvfuc",
@@ -359,7 +378,8 @@
    "tempo",
    "efficacité"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "kQAoOEKvfuc",
@@ -374,7 +394,8 @@
    "rappel",
    "pathing"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "kQAoOEKvfuc",
@@ -390,7 +411,8 @@
    "tours",
    "milieu de partie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "kQAoOEKvfuc",
@@ -406,7 +428,8 @@
    "héraut",
    "cross map"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "kQAoOEKvfuc",
@@ -422,7 +445,8 @@
    "placement",
    "assassin"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "kQAoOEKvfuc",
@@ -438,7 +462,8 @@
    "combo",
    "combat"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "L2-BNMjgKVY",
@@ -454,7 +479,8 @@
    "Kindred",
    "tracking"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "L2-BNMjgKVY",
@@ -470,7 +496,8 @@
    "dragon",
    "fermer la partie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "L2-BNMjgKVY",
@@ -492,7 +519,8 @@
    "baron",
    "inhibiteur"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "eOji0IGPNhI",
@@ -515,7 +543,8 @@
    "runes",
    "objets"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "eOji0IGPNhI",
@@ -531,7 +560,8 @@
    "combo",
    "engagement"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "eOji0IGPNhI",
@@ -547,7 +577,8 @@
    "bouclier",
    "support"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "eOji0IGPNhI",
@@ -568,7 +599,8 @@
    "engagement",
    "support"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "T1EpBJVge9E",
@@ -579,8 +611,8 @@
   "steps": [
    "Commencer aux corbins, puis le buff rouge, puis les golems (Châtiment sur les golems)",
    "Rentrer acheter un composant",
-   "Faire les loups, puis le crapaud et le buff bleu",
-   "Arriver au carapateur à 2:55 au plus tard, avec un objet d'avance"
+   "Faire les loups, puis le crapaud et le buff bleu ; si le temps manque pour le carapateur, faire le bleu avant le crapaud",
+   "Arriver au carapateur à 2:55 au plus tard, avec un composant d'avance"
   ],
   "fr": "Un rappel glissé dans le premier nettoyage permet d'arriver au carapateur avec un composant d'avance et décale les quadrants.",
   "en": "A recall slipped into the first clear gets you to scuttle with an item component and desyncs your quadrants.",
@@ -590,7 +622,8 @@
    "pathing",
    "carapateur"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "T1EpBJVge9E",
@@ -612,7 +645,8 @@
    "tempo",
    "gank"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "T1EpBJVge9E",
@@ -628,7 +662,8 @@
    "corbins",
    "pathing"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "zeMhXijaV3Y",
@@ -644,7 +679,8 @@
    "gank",
    "dragon"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "zeMhXijaV3Y",
@@ -660,7 +696,8 @@
    "gank",
    "farm"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "zeMhXijaV3Y",
@@ -676,7 +713,8 @@
    "farm",
    "tempo"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "zeMhXijaV3Y",
@@ -692,13 +730,14 @@
    "farm",
    "décision"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "zeMhXijaV3Y",
   "channel": "Skill_Capped_Challenger_LoL_Guides",
   "kind": "reflex",
-  "title": "Jungler ennemi vu dans ta jungle : échanger les quadrants",
+  "title": "Jungler ennemi passé par ta jungle : échanger les quadrants",
   "context": "jungle, niveau 3 environ",
   "steps": [],
   "fr": "Si le jungler adverse n'a pas paru aux corbins puis se montre ailleurs avec un buff de ton côté, fonce tout de suite sur son quadrant opposé au lieu de tenter une contre-embuscade peu probable.",
@@ -708,7 +747,8 @@
    "contre-jungle",
    "échange"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "zeMhXijaV3Y",
@@ -724,7 +764,8 @@
    "gestion des vagues",
    "anticipation"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "zeMhXijaV3Y",
@@ -740,7 +781,8 @@
    "combo",
    "Saut éclair"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "zeMhXijaV3Y",
@@ -756,7 +798,8 @@
    "dragon",
    "baron"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "zeMhXijaV3Y",
@@ -772,7 +815,8 @@
    "prime",
    "bas elo"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "GP5HUIbc7DE",
@@ -793,7 +837,8 @@
    "full clear",
    "débutant"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "GP5HUIbc7DE",
@@ -809,7 +854,8 @@
    "tempo",
    "cycle"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "GP5HUIbc7DE",
@@ -818,13 +864,14 @@
   "title": "Ne pas tenir la ligne d'un allié mort si des camps sont là",
   "context": "jungle, début et milieu de partie",
   "steps": [],
-  "fr": "L'objet de jungle réduit fortement l'expérience des sbires (49 % vers 6 minutes). Priorité aux camps disponibles.",
-  "en": "The jungle item sharply cuts minion XP (49% around minute 6). Camps that are up come first.",
+  "fr": "L'objet de jungle réduit fortement l'expérience des sbires (vers 6 minutes, tu n'en touches que 49 %). Priorité aux camps disponibles.",
+  "en": "The jungle item sharply cuts minion XP (around minute 6 you only get 49% of it). Camps that are up come first.",
   "tags": [
    "farm",
    "expérience",
    "sbires"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  }
 ]

@@ -517,11 +517,11 @@
       "Faire des unités pour les enfermer dans leur base.",
       "Passer tout de suite en âge des châteaux, prendre reliques et sites sacrés.",
       "Monter des trébuchets contre le fort ou le second centre-ville.",
-      "Faire des piquiers contre les éléphants (le maintien de position arrête le piétinement)."
+      "Faire des piquiers contre les éléphants (seule la posture défensive des piquiers arrête le piétinement)."
     ],
     "fr": "Tughlaq manque vite de nourriture : l'enfermer, passer en âge des châteaux et le trébucher, avec des piquiers contre les éléphants.",
     "en": "Tughlaq runs out of food fast: contain them, go Castle and trebuchet them, with spearmen against elephants.",
-    "verif": "ok", "tags": ["tughlaq", "contre", "trebuchets"], "level": "mid" },
+    "verif": "corrige", "tags": ["tughlaq", "contre", "trebuchets"], "level": "mid" },
   { "video": "z1uL_JMpeFk", "channel": "Swaggy_Professor", "kind": "counter",
     "title": "Contre la dynastie Jin",
     "context": "contre Dynastie Jin",

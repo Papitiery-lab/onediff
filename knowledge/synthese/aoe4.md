@@ -1,8 +1,11 @@
 # Age of Empires IV : synthèse des conseils vidéo
 
-Source : 726 entrées (16 fichiers `knowledge/raw/aoe4/lot-001.json` à `lot-016.json`, 139 vidéos). Rien n'est ajouté en dehors de ces entrées.
+> **Vérification** : tous les conseils ont été vérifiés contre les sous-titres des vidéos (pas contre l'image des vidéos). Ce que montre l'écran sans être dit n'a pas pu être contrôlé.
+
+Source : 874 entrées (20 fichiers `knowledge/raw/aoe4/lot-001.json` à `lot-020.json`, 162 vidéos), toutes vérifiées (détail dans `knowledge/verif/aoe4-lot-*.md`). Rien n'est ajouté en dehors de ces entrées.
 
 Conventions :
+- **(?)** : entrée marquée « douteux » à la vérification (sous-titre trop confus pour trancher). À prendre avec prudence.
 - `[id]` = identifiant de la vidéo YouTube source. Plusieurs ids = point confirmé par plusieurs vidéos.
 - **Patch / saison** : indiqué seulement quand l'entrée le donne. Sinon, aucune date n'est connue.
 - **(nom incertain)** : nom repris des sous-titres, orthographe ou identité pas sûre.
@@ -28,8 +31,10 @@ Conventions :
 | Patch récent : trébuchets de nouveau viables | [B5-I65-0AQM] |
 | 2e TC Jin à 300 pierre (« maintenant ») | [d_vP08tT3NY] |
 | Patch non précisé : château de Lancastre qui abrite des villageois, Ayyoubides sans or miné pour monter, Rus sans pro scouts | [sP9XpQT-hMQ] |
+| Patch de buff byzantin : citernes −25 pierre, maison des mercenaires −50 bois, piquiers +5 PV, champs 15 % d'huile au lieu de 20 | [yvaWvgufajk] |
+| Mise à jour de juin (Jin) : chevaux du Grand Pâturage en 75 s au lieu de 90 | [I54KtEakRsQ] |
 
-Niveau de jeu cité : Conquérant 3 [cLkM_LH61Dg] ; top 30 du ladder [Nl84Zk6Muvw] ; or/platine [c_r8I644mO0] ; bas et moyen niveau [b5pilhhCuUQ] ; bronze à or [yggn8vYgQlQ] ; débutant [HsN2VMNOwiI] [RYyEbPHaf1g] ; parties pro ou haut niveau commentées [wJTn_OdGDBo] [HTX6g8AEsqI] [AQGVGdW7-m8] ; tournois [tEUxJE-bJI0] [G7gK6PFnTjM] [2C7norX83hc] [8w4IHYRAqKE] [k_7_vhEfXg8] [fZ4bTZNbaZY] [WZeczqGf9EA].
+Niveau de jeu cité : Conquérant 3 [cLkM_LH61Dg] ; top 30 du ladder [Nl84Zk6Muvw] ; or/platine [c_r8I644mO0] ; bas et moyen niveau [b5pilhhCuUQ] ; bronze à or [yggn8vYgQlQ] [PTAk0i0kN2Y] ; débutant [HsN2VMNOwiI] [RYyEbPHaf1g] [mCS0Zhq7rDw] [6kvAelr1TKc] ; parties pro ou haut niveau commentées [wJTn_OdGDBo] [HTX6g8AEsqI] [AQGVGdW7-m8] [Bo7emkwN-sQ] ; tournois [G7gK6PFnTjM] [2C7norX83hc] [8w4IHYRAqKE] [k_7_vhEfXg8] [fZ4bTZNbaZY] [WZeczqGf9EA] ; [tEUxJE-bJI0] (?) (la vérification note que la partie n'est pas présentée comme un match de tournoi).
 
 Vidéos en arabe lues via traduction automatique (détails moins sûrs) : [f-BzxMnvN-Y] [UqhH3eRx8kM].
 
