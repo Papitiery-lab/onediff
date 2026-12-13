@@ -356,28 +356,6 @@ async function Analysis({
         </h2>
       )}
 
-      {(() => {
-        setAnalysisLang(analysisLocale);
-        const { top, strengths, teamContext: team } = mine;
-        // Worded here, in the same synchronous stretch as setAnalysisLang.
-        const teamChips = team?.members.slice().sort((a, b) => Number(b.me) - Number(a.me)).map((m) => ({ name: m.name, role: ROLE_LABEL(m.role), me: m.me }));
-        return (
-          <TopPriorities
-            top={top}
-            team={teamChips}
-            strengths={strengths}
-            href={href}
-            lang={lang}
-            title={pick(lang, "Ton Top 3 pour progresser", "Your Top 3 to improve")}
-            sub={pick(lang, "Les choses qui t'ont le plus coûté dans cette partie, par ordre d'impact estimé. Tu veux progresser ? On te dit comment.", "What cost you the most in this game, by estimated impact. Want to improve? Here's how.")}
-            more={pick(lang, "Voir le détail →", "See the detail →")}
-            none={pick(lang, "Rien de gros à corriger sur cette partie : beau travail.", "Nothing major to fix in this game: nice work.")}
-          />
-        );
-      })()}
-
-      <KeyFigures figures={figures} lang={lang} solo={solo} />
-
       <section data-reveal className="space-y-2">
         <h2 className="text-base font-semibold">{t("synthesis.players")}</h2>
         <nav aria-label={t("ratingsLabel")} className="space-y-2">
@@ -421,6 +399,11 @@ async function Analysis({
         <p className="text-xs text-muted-foreground">{t("synthesis.playersHint")}</p>
       </section>
 
+      <section className="space-y-3">
+        <H2 id="tableau">{t("board.title")}</H2>
+        <ScoreboardView rows={scoreboard(summary)} statuses={endStatuses(summary)} viewer={id} ladders={ladders} />
+      </section>
+
       {/* The game in curves and in one table, on the page (Martin, 06/12): army value is a figure the game never shows. */}
       <section className="space-y-3">
         <H2 id="scores">{tc("title")}</H2>
@@ -439,10 +422,27 @@ async function Analysis({
           />
         </div>
       </section>
-      <section className="space-y-3">
-        <H2 id="tableau">{t("board.title")}</H2>
-        <ScoreboardView rows={scoreboard(summary)} statuses={endStatuses(summary)} viewer={id} ladders={ladders} />
-      </section>
+      {(() => {
+        setAnalysisLang(analysisLocale);
+        const { top, strengths, teamContext: team } = mine;
+        // Worded here, in the same synchronous stretch as setAnalysisLang.
+        const teamChips = team?.members.slice().sort((a, b) => Number(b.me) - Number(a.me)).map((m) => ({ name: m.name, role: ROLE_LABEL(m.role), me: m.me }));
+        return (
+          <TopPriorities
+            top={top}
+            team={teamChips}
+            strengths={strengths}
+            href={href}
+            lang={lang}
+            title={pick(lang, "Ton Top 3 pour progresser", "Your Top 3 to improve")}
+            sub={pick(lang, "Les choses qui t'ont le plus coûté dans cette partie, par ordre d'impact estimé. Tu veux progresser ? On te dit comment.", "What cost you the most in this game, by estimated impact. Want to improve? Here's how.")}
+            more={pick(lang, "Voir le détail →", "See the detail →")}
+            none={pick(lang, "Rien de gros à corriger sur cette partie : beau travail.", "Nothing major to fix in this game: nice work.")}
+          />
+        );
+      })()}
+
+      <KeyFigures figures={figures} lang={lang} solo={solo} />
 
       <section className="space-y-3">
         <H2 id="ressources">{t("split.title")}</H2>

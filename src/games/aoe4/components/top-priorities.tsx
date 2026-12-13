@@ -8,13 +8,13 @@ export type TeamChip = { name: string; role: string; me: boolean };
 
 export function TopPriorities({ top, strengths, href, lang, title, sub, more, none, team }: { top: Priority[]; strengths: string[]; href: (v: string) => string; lang: "fr" | "en"; title: string; sub: string; more: string; none: string; team?: TeamChip[] }) {
   return (
-    <section data-reveal aria-labelledby="top3" className="shadow-stack rounded-2xl border border-brand bg-card p-4 sm:p-5">
-      <h2 id="top3" className="flex items-center gap-2 text-xl font-bold">
+    <section data-reveal aria-labelledby="top3" className="shadow-stack rounded-2xl border border-brand bg-card p-3 sm:p-4">
+      <h2 id="top3" className="flex items-center gap-2 text-lg font-bold">
         <Target className="size-5 text-brand-text" aria-hidden /> {title}
       </h2>
-      <p className="mt-1 text-sm text-muted-foreground">{sub}</p>
+      <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">{sub}</p>
       {team && team.length > 1 && (
-        <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
+        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
           <span className="font-semibold text-muted-foreground">{lang === "en" ? "Roles in your team:" : "Rôles dans ton équipe :"}</span>
           {team.map((m) => (
             <span key={m.name} className={`max-w-full truncate rounded-full border px-2 py-0.5 ${m.me ? "border-brand text-foreground" : "border-border text-muted-foreground"}`}>
@@ -24,17 +24,17 @@ export function TopPriorities({ top, strengths, href, lang, title, sub, more, no
         </div>
       )}
       {top.length === 0 ? (
-        <p className="mt-4 text-sm font-medium text-teal">{none}</p>
+        <p className="mt-2 text-sm font-medium text-teal">{none}</p>
       ) : (
-        <ol className="mt-3 divide-y divide-border">
+        <ol className="mt-2 divide-y divide-border">
           {top.map((p, i) => (
-            <li key={p.id} className="grid grid-cols-[2.25rem_1fr] gap-3 py-4 sm:grid-cols-[2.5rem_1fr_13rem] sm:items-center">
+            <li key={p.id} className="grid grid-cols-[2.25rem_1fr] gap-3 py-2.5 sm:grid-cols-[2.5rem_1fr_13rem] sm:items-center">
               <span className="grid size-9 place-items-center rounded-lg bg-brand text-lg font-extrabold text-[#2B160C] sm:size-10">{i + 1}</span>
               <div className="min-w-0">
                 <h3 className="font-semibold leading-snug">{p.title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{p.why}</p>
-                <p className="mt-2 text-sm font-medium text-teal">{p.fix}</p>
-                <Link href={`${href(p.view)}#bloc-${p.view === "builds" ? "builds" : p.view}`} className="mt-1 inline-block text-xs font-medium text-brand-text underline-offset-4 hover:underline">
+                <p className="mt-0.5 text-sm text-muted-foreground">{p.why}</p>
+                <p className="mt-1 text-sm font-medium text-teal">{p.fix}</p>
+                <Link href={`${href(p.view)}#bloc-${p.view === "builds" ? "builds" : p.view}`} className="mt-0.5 inline-block text-xs font-medium text-brand-text underline-offset-4 hover:underline">
                   {more}
                 </Link>
               </div>
@@ -53,9 +53,9 @@ export function TopPriorities({ top, strengths, href, lang, title, sub, more, no
         </ol>
       )}
       {strengths.length > 0 && (
-        <div className="border-t border-border pt-3 text-sm">
+        <div className="mt-2 border-t border-border pt-2 text-sm">
           <p className="font-semibold text-teal">{strengths.length > 1 ? (lang === "en" ? "Your strengths" : "Tes points forts") : lang === "en" ? "Your strength" : "Ton point fort"}</p>
-          <ul className="mt-1 list-disc space-y-1 pl-5">
+          <ul className="mt-1 list-disc space-y-0.5 pl-5">
             {strengths.map((t) => (
               <li key={t}>{t}</li>
             ))}
