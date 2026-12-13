@@ -1,10 +1,10 @@
-import { HomeDecor } from "@/components/common/home-decor";
+import { HomeOnlyDecor } from "@/components/common/page-backdrop";
 import { HotsSubnav } from "@/games/hots/components/subnav";
 
 export default function HotsLayout({ children }: LayoutProps<"/[locale]/hots">) {
   return (
     <>
-      <HomeDecor sides />
+      <HomeOnlyDecor />
       <HotsSubnav />
       {children}
     </>

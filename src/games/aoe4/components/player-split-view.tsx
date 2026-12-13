@@ -33,12 +33,13 @@ export function PlayerSplitView({ rows, viewer, labels }: { rows: PlayerSplit[];
   const locale = useLocale();
   const nf = nfIn(locale);
   const myTeam = rows.find((r) => r.profileId === viewer)?.team;
-  const sorted = [...rows].sort((a, b) => Number(b.team === myTeam) - Number(a.team === myTeam) || a.team - b.team);
+  // The player being read first, then their team, then the other side (UI/UX review, 13/12).
+  const sorted = [...rows].sort((a, b) => Number(b.profileId === viewer) - Number(a.profileId === viewer) || Number(b.team === myTeam) - Number(a.team === myTeam) || a.team - b.team);
   return (
     <div className="space-y-3">
       <div className="grid gap-3 md:grid-cols-2">
         {sorted.map((r) => (
-          <article key={r.profileId} className={cn("space-y-3 rounded-xl border bg-card p-4", r.profileId === viewer ? "border-primary/60" : "border-border")}>
+          <article key={r.profileId} className={cn("space-y-3 rounded-xl border bg-card p-4", r.profileId === viewer ? "border-brand ring-1 ring-brand/40" : "border-border")}>
             <h3 className="flex flex-wrap items-center gap-x-2 text-sm font-semibold">
               {r.civ && <CivSlugFlag civ={r.civ} lang={locale === "en" ? "en" : "fr"} />}
               <span>{r.name}</span>

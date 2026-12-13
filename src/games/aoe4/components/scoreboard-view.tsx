@@ -59,7 +59,83 @@ export async function ScoreboardView({ rows, statuses, viewer, ladders }: { rows
           </span>
         ))}
       </p>
-      <div className="overflow-x-auto rounded-xl border border-border bg-card">
+      {/* Phones: one card per player, nothing cut on the right (UI/UX review, 13/12). */}
+      <div className="space-y-3 sm:hidden">
+        {teams.map((team, i) => {
+          const mates = rows.filter((r) => r.team === team).sort((a, b) => b.scores.total - a.scores.total);
+          const won = mates[0]?.won;
+          return (
+            <section key={team} className="overflow-hidden rounded-xl border border-border bg-card">
+              <p className="border-b border-border bg-muted/40 px-3 py-1.5 text-xs font-medium">
+                <span className={won ? "text-success" : "text-danger"}>{won ? t("win") : t("loss")}</span>
+                <span className="text-muted-foreground"> · {team === myTeam ? t("yourTeam") : t("team", { n: i + 1 })}</span>
+              </p>
+              <ul className="divide-y divide-border/60">
+                {mates.map((r) => {
+                  const s = statuses.get(r.profileId);
+                  return (
+                    <li key={r.profileId} className={cn("space-y-2 px-3 py-3", r.profileId === viewer && "bg-brand/5")}>
+                      <div className="flex items-center justify-between gap-3">
+                        <p className={cn("flex min-w-0 items-center gap-2 font-medium", r.profileId === viewer && "text-brand-text")}>
+                          {/* eslint-disable-next-line @next/next/no-img-element -- tiny static flag */}
+                          <img src={flagSrc(r.civ)} alt={civLabel(r.civ, lang)} width={30} height={16} loading="lazy" className="h-4 w-auto shrink-0 rounded-[2px]" />
+                          <span className="truncate">{r.name}</span>
+                        </p>
+                        <p className={cn("shrink-0 text-base tabular-nums", mark(r.scores.total === best.total))}>{n(r.scores.total)}</p>
+                      </div>
+                      <div className="flex h-2 overflow-hidden rounded-sm bg-muted" style={{ width: `${(100 * r.scores.total) / maxScore}%` }}>
+                        {SCORE_PARTS.map((p) => (
+                          <span key={p} className={PART_COLOR[p]} style={{ width: `${r.scores.total ? (100 * r.scores[p]) / r.scores.total : 0}%` }} />
+                        ))}
+                      </div>
+                      <dl className="grid grid-cols-3 gap-x-3 gap-y-2 text-sm">
+                        <div>
+                          <dt className="text-xs text-muted-foreground">{t("impact")}</dt>
+                          <dd className={cn("tabular-nums", mark(r.impact === best.impact))}>{n(r.impact)}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs text-muted-foreground">{t("army")}</dt>
+                          <dd className={cn("tabular-nums", mark(r.kills === best.kills))}>
+                            {n(r.kills)} / {n(r.losses)}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs text-muted-foreground">{t("villagers")}</dt>
+                          <dd className={cn("tabular-nums", mark(r.villagers === best.villagers))}>{n(r.villagers)}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs text-muted-foreground">{t("apm")}</dt>
+                          <dd className={cn("tabular-nums", mark(r.apm === best.apm))}>{n(r.apm)}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs text-muted-foreground">{t("gathered")}</dt>
+                          <dd className={cn("tabular-nums", mark(r.gathered === best.gathered))}>{n(r.gathered)}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs text-muted-foreground">{t("ages")}</dt>
+                          <dd className="text-xs tabular-nums">
+                            II {clock(r.feudalAt)} · III {clock(r.castleAt)}
+                          </dd>
+                        </div>
+                      </dl>
+                      {s && s.length > 0 && (
+                        <ul aria-label={ts("listLabel", { name: r.name })} className="-ml-1.5 flex flex-wrap items-center">
+                          {s.map((x) => (
+                            <li key={x.id}>
+                              <TitleEmblem id={x.id} label={ts(`${x.id}.label`)} detail={statusText(x)} hollow={!x.best && x.id !== "mvp"} />
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
+      <div className="hidden overflow-x-auto rounded-xl border border-border bg-card sm:block">
         <table className="w-full min-w-[50rem] text-sm">
           <thead>
             <tr className="border-b border-border text-left text-xs text-muted-foreground">
@@ -155,7 +231,10 @@ export async function ScoreboardView({ rows, statuses, viewer, ladders }: { rows
           })}
         </table>
       </div>
-      <p className="text-xs text-muted-foreground">{t("note")}</p>
+      <details className="text-xs text-muted-foreground">
+        <summary className="cursor-pointer py-1 font-medium hover:text-foreground">{tg("howToRead")}</summary>
+        <p className="mt-1">{t("note")}</p>
+      </details>
     </div>
   );
 }
