@@ -3578,7 +3578,7 @@
     "simTraits": "Traits actifs, {team}",
     "simTraitSim": "Bonus joué dans le combat",
     "simTraitNot": "non simulé",
-    "simModelNote": "Les bonus de traits et les sorts sont lus dans les textes du set. Les invocations, transformations, marques et traits marqués « non simulé » ne sont pas joués ; les critiques sont comptés en moyenne.",
+    "simModelNote": "Les bonus de traits et les sorts sont lus dans les textes du set. Les invocations, transformations, marques et traits marqués « non simulé » ne sont pas joués ; les critiques sont comptés en moyenne. Les dégâts sur la durée sont comptés d'un coup, et le mana gagné en encaissant est approché (4 % des dégâts).",
     "simLog": "Déroulé du combat",
     "simCast": "{name} lance {ability}",
     "simDeath": "{name} tombe",

@@ -3578,7 +3578,7 @@
     "simTraits": "Active traits, {team}",
     "simTraitSim": "Bonus played in the fight",
     "simTraitNot": "not simulated",
-    "simModelNote": "Trait bonuses and spells are read from the set's texts. Summons, transformations, marks and traits marked \"not simulated\" are not played; critical strikes are counted as an average.",
+    "simModelNote": "Trait bonuses and spells are read from the set's texts. Summons, transformations, marks and traits marked \"not simulated\" are not played; critical strikes are counted as an average. Damage over time lands at once, and the mana gained when hit is approximated (4% of the damage).",
     "simLog": "How the fight went",
     "simCast": "{name} casts {ability}",
     "simDeath": "{name} falls",

@@ -3,11 +3,12 @@
 // stars, its items and the traits of its army. Critical strikes are played as their average, so a fight is always the same.
 // What the model leaves out: summons, transformations, stacking marks, projectile travel time and the traits it lists as not simulated.
 
-import { evalAmount, parseAbility, type AbilityFx } from "./ability";
+import { castPeriod, evalAmount, parseAbility, type AbilityFx } from "./ability";
 import { hexDistance, neighbors, type Cell, type Side } from "./board";
 import type { Mods } from "./rules";
 
-export type ItemBonus = { AD?: number; AP?: number; AS?: number; Armor?: number; MagicResist?: number; Health?: number };
+/** Stats an item gives, as the data lists them: AD, BonusDamage, BonusPercentHP and StatOmnivamp are fractions (0.1 = 10%), the others are plain numbers (AS and CritChance in %, ManaRegen per second, AttackSpeedPerStack in % per second). */
+export type ItemBonus = { AD?: number; AP?: number; AS?: number; Armor?: number; MagicResist?: number; Health?: number; CritChance?: number; ManaRegen?: number; BonusDamage?: number; BonusPercentHP?: number; StatOmnivamp?: number; AttackSpeedPerStack?: number };
 export type SimUnit = {
   id: string;
   name: string;
@@ -33,6 +34,14 @@ export type SimUnit = {
   durability?: number;
   omnivamp?: number;
   manaRegen?: number;
+  /** Attack speed gained every second of the fight, in % (Guinsoo's Rageblade). */
+  asStack?: number;
+  /** Seconds between two casts for champions that cast on a timer (Sona, Smeech, Kennen), instead of filling mana. */
+  period?: number;
+  /** The champion cannot attack (Sona). */
+  noAttack?: boolean;
+  /** Mana gained per attack: 10 for most, 1 for champions whose mana bar counts attacks (Gnar, Jhin). */
+  manaPerAttack?: number;
   shield?: number;
   trueDmg?: number;
   abilityRed?: number;
@@ -78,6 +87,7 @@ export function simulate(units: SimUnit[]): SimResult {
   const hits = new Array<number>(n).fill(0);
   const inspired = new Array<boolean>(n).fill(false);
   const casted = new Array<boolean>(n).fill(false);
+  const nextCast: (number | undefined)[] = new Array<number | undefined>(n).fill(undefined);
   const execLeft: Record<Side, number> = { a: 0, b: 0 };
   for (const u of units) execLeft[u.side] = Math.max(execLeft[u.side], u.dyn?.exec ?? 0);
   const nextAttack = units.map(() => 0.4);
@@ -115,7 +125,9 @@ export function simulate(units: SimUnit[]): SimResult {
     const u = units[i];
     const slay = u.dyn?.slayer ? u.dyn.slayer.as * (1 + missing(i)) : 0;
     const swift = u.dyn?.swift ? u.dyn.swift * Math.min(5, Math.floor(t / 2)) : 0;
-    return u.as * (1 + (slay + swift + (buff[i].until > t ? buff[i].as : 0)) / 100);
+    const stack = u.asStack ? u.asStack * Math.floor(t) : 0;
+    // Attack speed is capped at 5 attacks per second in the game.
+    return Math.min(5, u.as * (1 + (slay + swift + stack + (buff[i].until > t ? buff[i].as : 0)) / 100));
   };
   const omniOf = (i: number, t: number) => ((units[i].omnivamp ?? 0) + (units[i].dyn?.slayer ? units[i].dyn.slayer.omnivamp * (1 + missing(i)) : 0) + (buff[i].until > t ? buff[i].omnivamp : 0)) / 100;
 
@@ -216,15 +228,18 @@ export function simulate(units: SimUnit[]): SimResult {
       const dist = hexDistance(pos[i], pos[j]);
       if (dist <= u.range) {
         if (nextAttack[i] > t) return;
-        const cast = u.mana > 0 && mana[i] >= u.mana;
+        const timed = u.period ? t >= (nextCast[i] ?? u.period) : false;
+        const cast = u.period ? timed : u.mana > 0 && mana[i] >= u.mana;
+        if (u.noAttack && !cast) return;
         if (cast) {
+          if (u.period) nextCast[i] = t + u.period;
           castSpell(i, j, t);
           nextAttack[i] = t + CAST_TIME;
         } else {
           const crit = Math.min(1, (u.crit ?? 0) / 100);
           const expected = 1 + crit * ((BASE_CRIT_DMG + (u.critDmg ?? 0)) / 100);
           deal(i, j, adOf(i) * expected, "physical", false, t);
-          mana[i] += MANA_PER_ATTACK;
+          mana[i] += u.manaPerAttack ?? MANA_PER_ATTACK;
           nextAttack[i] = t + 1 / Math.max(asOf(i, t), 0.1);
         }
       } else if (nextMove[i] <= t) {
@@ -255,6 +270,8 @@ export function simulate(units: SimUnit[]): SimResult {
         stats[i].healed += healed;
       }
       if (damage[i] <= 0) return;
+      // Taking damage fills the mana bar: 1% of the damage before resists plus 3% of what went through, 42 at most per hit.
+      if (!units[i].period && units[i].mana > 0 && (units[i].manaPerAttack ?? MANA_PER_ATTACK) >= MANA_PER_ATTACK) mana[i] += Math.min(42, damage[i] * 0.04);
       stats[i].taken += damage[i];
       hp[i] = Math.max(0, hp[i] - damage[i]);
       // Pentakill: the first enemies that drop under 10% health are executed.
@@ -285,7 +302,10 @@ export function toSimUnit(
   const star = opts.star ?? 1;
   const b = opts.bonus ?? {};
   const m = opts.mods;
-  const baseHp = (s.hp ?? 500) * 1.8 ** (star - 1) + (b.Health ?? 0);
+  const baseHp = ((s.hp ?? 500) * 1.8 ** (star - 1) + (b.Health ?? 0)) * (1 + (b.BonusPercentHP ?? 0));
+  // A mana bar of 1 to 9 counts attacks (Gnar every 3rd attack, Jhin every 4th), it is not a 10-mana-per-attack bar.
+  const counter = (s.mana ?? 0) > 0 && (s.mana ?? 0) < 10;
+  const period = castPeriod(c.abilityEn, s.mana ?? 0);
   return {
     id: c.id,
     name: c.name,
@@ -303,13 +323,17 @@ export function toSimUnit(
     as: (s.attackSpeed ?? 0.7) * (1 + ((b.AS ?? 0) + (m?.as ?? 0)) / 100),
     range: s.range ?? 1,
     mana: s.mana ?? 0,
-    startMana: (s.initialMana ?? 0) + (m?.startMana ?? 0),
-    crit: 25 + (m?.crit ?? 0),
+    startMana: counter ? 0 : (s.initialMana ?? 0) + (m?.startMana ?? 0),
+    crit: 25 + (b.CritChance ?? 0) + (m?.crit ?? 0),
     critDmg: m?.critDmg,
-    dmgAmp: m?.dmgAmp,
+    dmgAmp: (m?.dmgAmp ?? 0) + (b.BonusDamage ?? 0) * 100 || undefined,
     durability: m?.durability,
-    omnivamp: m?.omnivamp,
-    manaRegen: m?.manaRegen,
+    omnivamp: (m?.omnivamp ?? 0) + (b.StatOmnivamp ?? 0) * 100 || undefined,
+    manaRegen: (m?.manaRegen ?? 0) + (b.ManaRegen ?? 0) || undefined,
+    asStack: b.AttackSpeedPerStack,
+    period: period ?? undefined,
+    noAttack: /cannot attack/i.test(c.abilityEn ?? "") || undefined,
+    manaPerAttack: counter ? 1 : undefined,
     shield: m?.shield,
     trueDmg: m?.trueDmg,
     abilityRed: m?.abilityRed,
