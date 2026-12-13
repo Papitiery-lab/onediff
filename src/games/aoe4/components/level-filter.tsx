@@ -29,8 +29,14 @@ export function LevelFilter({
       label={filter.ranks ? labels.rank : labels.elo}
       current={filter.value ?? "all"}
       items={[
-        { value: "all", label: filter.ranks ? labels.allRanks : labels.allElo, href: at(undefined) },
-        ...filter.options.map((o) =>
+        // With "and above", "all ranks" is "Bronze +": it takes the Bronze badge and the Bronze option is not repeated.
+        {
+          value: "all",
+          label: filter.ranks ? labels.allRanks : labels.allElo,
+          href: at(undefined),
+          ...(plus && filter.ranks ? { icon: <RankBadge level={filter.options[0]} size={20} label={false} /> } : {}),
+        },
+        ...filter.options.filter((o, i) => !(plus && filter.ranks && i === 0)).map((o) =>
           filter.ranks
             ? { value: o, label: plus ? plus(rankLevelLabel(o, lang) ?? o) : (rankLevelLabel(o, lang) ?? o), href: at(o), icon: <RankBadge level={o} size={20} label={false} /> }
             : { value: o, label: bracketLabel(o, lang), href: at(o) },
