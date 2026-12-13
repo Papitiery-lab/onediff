@@ -776,25 +776,7 @@
     "accounts": "Relie tes comptes une fois, on retrouve tes parties partout.",
     "preview": "Aperçu",
     "soonRow": "Bientôt sur 1DIFF",
-    "soonHint": "Leurs pages sont déjà là : stats et analyse arrivent jeu par jeu.",
-    "tags": {
-      "aoe4": "Analyse de parties",
-      "dow4": "Encyclopédie et tier lists",
-      "sc2": "Ladder et profils",
-      "pokemon": "Combat et méta",
-      "hots": "Héros et e-sport",
-      "lol": "Connexion requise",
-      "tft": "Connexion requise",
-      "wow": "Personnages et M+",
-      "forever": "Personnages et guides"
-    },
-    "doors": {
-      "label": "Par où commencer",
-      "lastGame": "Analyse ta dernière partie",
-      "analyse": "Analyse une partie AoE IV",
-      "meta": "La méta AoE IV",
-      "esport": "L'e-sport en direct"
-    }
+    "soonHint": "Leurs pages sont déjà là : stats et analyse arrivent jeu par jeu."
   },
   "PlayerSearch": {
     "placeholder": "Pseudo ou identifiant aoe4world",
@@ -1067,7 +1049,7 @@
     "matchupsDesc": "Civ contre civ",
     "timings": "Timings d'âge",
     "timingsDesc": "Temps de passage d'âge par civ",
-    "ladder": "Rangs et ligues",
+    "ladder": "Ladder",
     "ladderDesc": "Répartition des joueurs et civs par rang",
     "mapsDesc": "Qui gagne sur chaque carte",
     "teamsDesc": "Les meilleures équipes de civs",
@@ -1295,9 +1277,7 @@
     "videos": "Vidéos",
     "allVideos": "Toutes les vidéos",
     "allLevels": "Tous niveaux",
-    "patch": "Patch {patch}",
-    "patchCurrent": "Patch actuel",
-    "tierHelp": "S, A, B : niveau du tournoi selon Liquipedia (S = le plus grand)"
+    "patch": "Patch {patch}"
   },
   "Aoe4Game": {
     "win": "Victoire",
@@ -1984,7 +1964,7 @@
         "theirs": "{solo, select, true {Adversaire} other {En face}}"
       },
       "short": {
-        "mine": "{solo, select, true {Toi} other {Ton équipe}}",
+        "mine": "{solo, select, true {Toi} other {Vous}}",
         "theirs": "En face"
       },
       "figure": {
@@ -2004,9 +1984,9 @@
           "bad": "Armée plus faible de {gap} % au pic"
         },
         "destroyed": {
-          "good": "{solo, select, true {Tes combats ont rapporté plus qu'ils n'ont coûté} other {Les combats de ton équipe ont rapporté plus qu'ils n'ont coûté}}",
+          "good": "{solo, select, true {Tes combats ont rapporté plus qu'ils n'ont coûté} other {Vos combats ont rapporté plus qu'ils n'ont coûté}}",
           "even": "Combats équilibrés",
-          "bad": "{solo, select, true {Tes combats ont coûté plus qu'ils n'ont rapporté} other {Les combats de ton équipe ont coûté plus qu'ils n'ont rapporté}}"
+          "bad": "{solo, select, true {Tes combats ont coûté plus qu'ils n'ont rapporté} other {Vos combats ont coûté plus qu'ils n'ont rapporté}}"
         }
       },
       "worked": "Ce qui a marché",
@@ -2021,13 +2001,7 @@
       "show": "Afficher",
       "hide": "Masquer",
       "elo": "{diff} Elo",
-      "date": "{date}",
-      "watch": {
-        "intro": "{solo, select, true {Pas de grosse faute repérée dans tes choix, mais ces chiffres montrent quoi travailler :} other {Pas de grosse faute repérée de ton côté, mais en équipe, voici quoi travailler :}}",
-        "income10": "Économie en retard de {gap} % à 10:00 : garde la production de villageois continue et occupe chaque ressource dès le début.",
-        "armyPeak": "Armée plus faible de {gap} % au pic : lancez la production militaire plus tôt et sans pause avant les gros combats.",
-        "destroyed": "Combats plus coûteux que rentables : battez-vous près de vos tours et de vos renforts, et visez les unités isolées."
-      }
+      "date": "{date}"
     },
     "planCheck": {
       "title": "Le plan face à ce que vous avez joué",
@@ -2062,8 +2036,7 @@
       "back": "Revenir à la vue de {name}"
     },
     "ladderSolo": "Solo",
-    "ladderTeam": "Équipe",
-    "howToRead": "Comment lire ce tableau"
+    "ladderTeam": "Équipe"
   },
   "HeaderSearch": {
     "hotsLabel": "Chercher un héros",

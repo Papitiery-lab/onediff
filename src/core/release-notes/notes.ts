@@ -33,34 +33,6 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
-        title: b("Tout le site", "Whole site"),
-        items: [
-          b("Les petits textes sont plus grands et les pages profitent de toute la largeur des grands écrans.", "Small print is bigger and pages use the full width of large screens."),
-          b("Sur ordinateur, les onglets du jeu restent en haut quand tu fais défiler la page.", "On computer, the game tabs stay at the top while you scroll."),
-          b("Plus d'onglets grisés : une rubrique en attente de données apparaîtra dès qu'elle sera prête.", "No more greyed-out tabs: a section waiting for data will show up as soon as it is ready."),
-          b("Sur téléphone, un en-tête plus simple : langue et thème sont dans le menu des jeux, et la loupe de l'en-tête suffit pour chercher.", "On phones, a simpler header: language and theme are in the games menu, and the header magnifier is all you need to search."),
-          b("Les décorations « 1 » restent sur les accueils et laissent la place aux données ailleurs.", "The \"1\" decorations stay on the home pages and leave room for data elsewhere."),
-        ],
-      },
-      {
-        title: b("Age of Empires IV · analyse de partie", "Age of Empires IV · match analysis"),
-        items: [
-          b("Le Top 3 ne dit plus « beau travail » quand les chiffres clés montrent un écart : il te dit quoi travailler en équipe.", "The Top 3 no longer says \"nice work\" when the key figures show a gap: it tells you what to work on as a team."),
-          b("Sur téléphone, le tableau de fin de partie devient une carte par joueur, sans colonnes coupées.", "On phones, the end-of-game table becomes one card per player, with no cut-off columns."),
-          b("Dans « Où vont les ressources », ta carte passe en premier.", "In \"Where the resources go\", your card comes first."),
-        ],
-      },
-      {
-        title: b("Accueils", "Home pages"),
-        items: [
-          b("Sous la recherche, trois raccourcis : ta dernière partie analysée en un clic, la méta AoE IV et l'e-sport en direct.", "Under the search, three shortcuts: your last game analysed in one click, the AoE IV meta and live e-sports."),
-          b("Chaque jeu dit ce que tu y trouves (« Analyse de parties », « Combat et méta », « Connexion requise »…), et le bandeau « Relie tes comptes » disparaît une fois tes comptes reliés.", "Each game says what you will find there (\"Match analysis\", \"Battles and meta\", \"Sign-in required\"…), and the \"Link your accounts\" banner goes away once your accounts are linked."),
-          b("AoE IV : cartes de parties plus compactes, noms des civilisations dans la tier list, légende des niveaux de tournoi, conseil du jour découpé en points, et l'essentiel avant le conseil.", "AoE IV: more compact game cards, civilization names in the tier list, a legend for tournament tiers, the tip of the day split into points, and the key data before the tip."),
-          b("LoL et HotS : la méta et les héros d'abord, le conseil du jour ensuite.", "LoL and HotS: meta and heroes first, the tip of the day after."),
-          b("Le menu « Ladder » devient « Rangs et ligues », pour ne plus le confondre avec les classements.", "The \"Ladder\" menu becomes \"Ranks & leagues\", so it is not mixed up with the leaderboards."),
-        ],
-      },
-      {
         title: b("WoW Forever · recherche", "WoW Forever · search"),
         items: [
           b("La recherche de WoW Forever reste sur WoW Forever (elle ne te renvoie plus vers Retail) et tu peux choisir de chercher un personnage ou une guilde.", "The WoW Forever search now stays on Forever (it no longer sends you to Retail) and you can pick a character or a guild."),

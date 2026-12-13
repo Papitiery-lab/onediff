@@ -54,7 +54,7 @@ export async function KeyFigures({ figures, lang, solo }: { figures: KeyFigure[]
           <li key={f.id} className="rounded-xl border border-border bg-card p-4">
             <p className="text-xs text-muted-foreground">{t(`figure.${f.id}`, { unit: f.unit })}</p>
             {(["mine", "theirs"] as const).map((side) => (
-              <div key={side} className="mt-2 grid grid-cols-[5.5rem_minmax(0,1fr)_4rem] items-center gap-2">
+              <div key={side} className="mt-2 grid grid-cols-[3.5rem_minmax(0,1fr)_4.5rem] items-center gap-2">
                 <span className={cn("text-xs", SIDE_TEXT[side])}>{t(`short.${side}`, { solo: String(solo) })}</span>
                 <span className="h-2 overflow-hidden rounded-full bg-muted">
                   <span className={cn("block h-full rounded-full", SIDE[side])} style={{ width: `${(100 * f[side]) / max}%` }} />

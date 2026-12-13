@@ -6,23 +6,12 @@ import { siteUrl } from "@/core/site/url";
 import { Link } from "@/i18n/navigation";
 import { HomeSearch } from "./home-search";
 import { cn } from "@/lib/utils";
-import { Suspense } from "react";
-import { ArrowRight } from "lucide-react";
-import { readSession } from "@/core/auth/cookies";
-import { profileIds } from "@/core/auth/session";
-import { currentAccount } from "@/core/account/current";
-import { hasDatabase } from "@/core/db";
-import { myProfiles } from "@/games/aoe4/my-profiles";
-import { mergeGames } from "@/games/aoe4/aoe4world/accounts";
-import { getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
 
 type Game = {
   name: string;
   href: string;
-  /** What the player finds there, said on the tile instead of a vague "Open" (UI/UX review, 13/12). Key of Home.tags. */
-  tag: "aoe4" | "dow4" | "sc2" | "pokemon" | "hots" | "lol" | "tft" | "wow" | "forever";
   /** Our own pixel illustration (see home-scene.tsx). */
   scene: Scene;
   /** Open, but without player data yet (LoL waits for its Riot key): marked "Aperçu". */
@@ -30,15 +19,15 @@ type Game = {
 };
 
 const GAMES: Game[] = [
-  { name: "Age of Empires IV", href: "/aoe4", tag: "aoe4", scene: { game: "aoe4", top: "#f6b52a", mid: "#c8401c" } },
-  { name: "Dawn of War IV", href: "/dow4", tag: "dow4", scene: { game: "dow4", top: "#ff8a5c", mid: "#7a2a14" } },
-  { name: "StarCraft II", href: "/sc2", tag: "sc2", scene: { game: "sc2", top: "#8fb8ff", mid: "#2b3f9e" } },
-  { name: "Pokémon Champions", href: "/pokemon-champions", tag: "pokemon", scene: { game: "pokemon-champions", top: "#ffcb05", mid: "#3b5ba7" } },
-  { name: "Heroes of the Storm", href: "/hots", tag: "hots", scene: { game: "hots", top: "#6fe3ef", mid: "#1b5f86" } },
-  { name: "League of Legends", href: "/lol", tag: "lol", preview: true, scene: { game: "lol", top: "#4fd0ea", mid: "#1b5f86" } },
-  { name: "Teamfight Tactics", href: "/tft", tag: "tft", preview: true, scene: { game: "tft", top: "#e8c46a", mid: "#0f4a5a" } },
-  { name: "World of Warcraft", href: "/wow", tag: "wow", scene: { game: "wow", top: "#7fb0ff", mid: "#1f3f8f" } },
-  { name: "WoW Forever", href: "/wow/forever", tag: "forever", preview: true, scene: { game: "wow-forever", top: "#7fe0b8", mid: "#1f6f55" } },
+  { name: "Age of Empires IV", href: "/aoe4", scene: { game: "aoe4", top: "#f6b52a", mid: "#c8401c" } },
+  { name: "Dawn of War IV", href: "/dow4", scene: { game: "dow4", top: "#ff8a5c", mid: "#7a2a14" } },
+  { name: "StarCraft II", href: "/sc2", scene: { game: "sc2", top: "#8fb8ff", mid: "#2b3f9e" } },
+  { name: "Pokémon Champions", href: "/pokemon-champions", scene: { game: "pokemon-champions", top: "#ffcb05", mid: "#3b5ba7" } },
+  { name: "Heroes of the Storm", href: "/hots", scene: { game: "hots", top: "#6fe3ef", mid: "#1b5f86" } },
+  { name: "League of Legends", href: "/lol", preview: true, scene: { game: "lol", top: "#4fd0ea", mid: "#1b5f86" } },
+  { name: "Teamfight Tactics", href: "/tft", preview: true, scene: { game: "tft", top: "#e8c46a", mid: "#0f4a5a" } },
+  { name: "World of Warcraft", href: "/wow", scene: { game: "wow", top: "#7fb0ff", mid: "#1f3f8f" } },
+  { name: "WoW Forever", href: "/wow/forever", preview: true, scene: { game: "wow-forever", top: "#7fe0b8", mid: "#1f6f55" } },
 ];
 // The games to come are not tiles any more (benchmark 06/12): one discreet row of links under the open games.
 
@@ -62,7 +51,7 @@ function Tile({ g, seed }: { g: Game; seed: number }) {
       <span aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent from-40% to-[#0a080e]/90" />
       <span className="absolute top-3 left-3 flex items-center gap-1 rounded-full bg-brand px-2 py-0.5 text-xs font-extrabold text-on-brand sm:top-4 sm:left-4 sm:px-2.5 sm:py-1 sm:text-xs">
         <MiniOne className="h-2.5 w-auto sm:h-3" />
-        {t(`tags.${g.tag}`)}
+        {g.preview ? t("preview") : t("open")}
       </span>
       <span className="relative text-base leading-tight font-bold tracking-tight sm:text-[26px]">{g.name}</span>
     </Link>
@@ -130,9 +119,6 @@ export default async function Home() {
         <div className="w-full text-left">
           <HomeSearch />
         </div>
-        <Suspense fallback={<Doors lastGame={null} />}>
-          <DoorsForPlayer />
-        </Suspense>
       </div>
 
       <section aria-label={t("games")} className="relative left-1/2 mt-24 grid w-[min(1180px,94vw)] -translate-x-1/2 grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
@@ -141,24 +127,6 @@ export default async function Home() {
         ))}
       </section>
 
-      <Suspense fallback={null}>
-        <AccountsBanner />
-      </Suspense>
-    </>
-  );
-}
-
-/** Signed in with at least one account (any game with a database, AoE IV accounts from the cookie otherwise). */
-async function signedIn(): Promise<boolean> {
-  if (hasDatabase()) return Boolean(await currentAccount().catch(() => null));
-  return profileIds(await readSession()).length > 0;
-}
-
-/** "Link your accounts": only for someone who has not done it yet (UI/UX review, 13/12). */
-async function AccountsBanner() {
-  if (await signedIn()) return null;
-  const t = await getTranslations("Home");
-  return (
       <div className="relative left-1/2 mt-5 flex w-[min(1180px,94vw)] -translate-x-1/2 flex-wrap items-center gap-3.5 rounded-2xl border border-info/25 bg-info-surface px-[22px] py-[18px]">
         <p className="mr-auto flex items-center gap-3 text-[17px] font-bold">
           <OneSticker className="size-9 shrink-0 -rotate-6" />
@@ -183,32 +151,6 @@ async function AccountsBanner() {
           );
         })}
       </div>
-  );
-}
-
-/** The three doors under the search: the player's last game in one click, the meta, live e-sport (UI/UX review, 13/12). */
-async function DoorsForPlayer() {
-  const ids = await myProfiles().catch(() => [] as number[]);
-  if (ids.length === 0) return <Doors lastGame={null} />;
-  const lists = await Promise.all(ids.slice(0, 3).map(async (id) => ({ account: id, games: (await getPlayerGames(id, { limit: 3 }).catch(() => ({ games: [] }))).games })));
-  const last = mergeGames(lists).find((g) => g.me?.result === "win" || g.me?.result === "loss");
-  return <Doors lastGame={last ? `/aoe4/joueurs/${last.account}/parties/${last.game.game_id}` : null} />;
-}
-
-async function Doors({ lastGame }: { lastGame: string | null }) {
-  const t = await getTranslations("Home");
-  const doors = [
-    { href: lastGame ?? "/aoe4", label: lastGame ? t("doors.lastGame") : t("doors.analyse") },
-    { href: "/aoe4/civilisations", label: t("doors.meta") },
-    { href: "/esport", label: t("doors.esport") },
-  ];
-  return (
-    <nav aria-label={t("doors.label")} className="mt-5 flex w-full flex-wrap justify-center gap-2.5">
-      {doors.map((d) => (
-        <Link key={d.href} href={d.href} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-info/40 bg-card/70 px-4 text-sm font-semibold transition-colors hover:border-info hover:text-info-text">
-          {d.label} <ArrowRight className="size-4" aria-hidden />
-        </Link>
-      ))}
-    </nav>
+    </>
   );
 }
