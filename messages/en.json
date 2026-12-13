@@ -2504,8 +2504,9 @@
     "pickLabel": "Pick rate",
     "winLabel": "Win rate",
     "leagues": "League",
-    "levelSingle": "Rating bracket",
-    "levelCumul": "This level and above",
+    "allRanks": "All ranks",
+    "andAbove": "{league} and above",
+    "levelCumul": "League and above",
     "levelGames": "Level {level}: {count} games analysed.",
     "tapCiv": "Tap a civ for its trend.",
     "trend": "{civ} across ratings"

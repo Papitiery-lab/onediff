@@ -2504,8 +2504,9 @@
     "pickLabel": "Popularité",
     "winLabel": "Taux de victoire",
     "leagues": "Ligue",
-    "levelSingle": "Tranche de rang",
-    "levelCumul": "Ce niveau et au-dessus",
+    "allRanks": "Tous les rangs",
+    "andAbove": "{league} et plus",
+    "levelCumul": "Ligue et au-dessus",
     "levelGames": "Niveau {level} : {count} parties analysées.",
     "tapCiv": "Touche une civ pour son évolution.",
     "trend": "{civ} selon le rang"
