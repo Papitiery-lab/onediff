@@ -70,3 +70,17 @@ describe("hero in defeat", () => {
     });
   }
 });
+
+describe("Cav enjoyer", () => {
+  const keys = (p: GameSummary["players"][number]) => p.buildOrder.filter((x) => x.type === "Unit");
+  it("goes to a player whose army is more than 90 % cavalry, and only to them", () => {
+    const knight = (n: number) => ({ icon: "icons/units/knight_3", type: "Unit", finished: Array.from({ length: n }, (_, i) => 300 + i * 20), constructed: [], destroyed: [] });
+    const spear = (n: number) => ({ icon: "icons/units/spearman_2", type: "Unit", finished: Array.from({ length: n }, (_, i) => 300 + i * 20), constructed: [], destroyed: [] });
+    const players = b.players.map((p, i) => ({ ...p, buildOrder: [...p.buildOrder.filter((x) => x.type !== "Unit"), ...(i === 0 ? [knight(40), spear(2)] : [knight(10), spear(30)])] })) as unknown as GameSummary["players"];
+    const st = endStatuses({ ...b, players } as unknown as GameSummary);
+    const has = (i: number) => st.get(Number(players[i].profileId))!.some((x) => x.id === "cav");
+    expect(has(0)).toBe(true);
+    expect(has(1)).toBe(false);
+    expect(keys(players[0]).length).toBe(2);
+  });
+});

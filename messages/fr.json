@@ -1791,6 +1791,10 @@
         "label": "Le pionnier",
         "detail": "au Château à {value}"
       },
+      "cav": {
+        "label": "Cav enjoyer",
+        "detail": "{value} % de ton armée produite est de la cavalerie"
+      },
       "support": {
         "label": "Le soutien",
         "detail": "{value} ressources récoltées pour l'équipe"

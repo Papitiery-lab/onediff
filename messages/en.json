@@ -1791,6 +1791,10 @@
         "label": "The Pioneer",
         "detail": "Castle Age at {value}"
       },
+      "cav": {
+        "label": "Cav Enjoyer",
+        "detail": "{value}% of the army you trained is cavalry"
+      },
       "support": {
         "label": "The Support",
         "detail": "{value} resources gathered for the team"
