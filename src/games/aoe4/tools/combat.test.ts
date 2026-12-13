@@ -123,33 +123,3 @@ describe("charge weapons", () => {
     expect(pagoda.weapons[0].damage).toBe(21);
   });
 });
-
-describe("weapons the simulators keep (audit 13/12)", () => {
-  const base = { baseId: "x", name: "X", age: 3, civs: ["en"], classes: ["land_military", "infantry"], costs: { total: 100 }, hitpoints: 100, movement: { speed: 1 }, armor: [{ type: "ranged", value: 2 }] };
-  it("counts every bolt of a burst, armour per bolt", async () => {
-    const { toToolUnit } = await import("./units");
-    const zhuge = toToolUnit({ ...base, id: "zhuge-nu-3", weapons: [{ id: "repeater-crossbow", type: "ranged", damage: 5, speed: 1.75, burst: { count: 3 }, range: { max: 5 } }] })!;
-    const target = toToolUnit({ ...base, id: "t" })!;
-    expect(hitOf(zhuge, target).damage).toBe(3 * (5 - 2));
-  });
-  it("leaves out braced and thrown extras and tech-upgrade weapons, keeps a unit's only weapon", async () => {
-    const { toToolUnit } = await import("./units");
-    const spear = toToolUnit({ ...base, id: "heavy-spearman-3", weapons: [
-      { id: "spear", attribName: "weapon_heavy_spearman_3_tem", type: "melee", damage: 11, speed: 1.875, range: { max: 0.3 } },
-      { id: "spearwall", attribName: "weapon_heavy_spearman_3_brace_tem", type: "melee", damage: 15, speed: 1.125, range: { max: 1 } },
-    ] })!;
-    expect(spear.weapons.map((w) => w.damage)).toEqual([11]);
-    const donso = toToolUnit({ ...base, id: "donso-3", weapons: [
-      { id: "spear", type: "melee", damage: 9, speed: 1.875, range: { max: 0.3 } },
-      { id: "javelin", attribName: "weapon_javelin_1_donso", type: "ranged", damage: 8, speed: 0.75, range: { max: 6.5 } },
-    ] })!;
-    expect(donso.weapons.map((w) => w.type)).toEqual(["melee"]);
-    const hird = toToolUnit({ ...base, id: "hirdman-3", weapons: [
-      { id: "sword", type: "melee", damage: 15, speed: 1.375, range: { max: 0.3 } },
-      { id: "ulfberht-sword", type: "melee", damage: 20, speed: 1.375, range: { max: 0.3 } },
-    ] })!;
-    expect(hird.weapons.map((w) => w.damage)).toEqual([15]);
-    const serjeant = toToolUnit({ ...base, id: "serjeant-3", weapons: [{ id: "throwing-axe", attribName: "weapon_serjeant_2_tem", type: "melee", damage: 10, speed: 2, range: { max: 4 } }] })!;
-    expect(serjeant.weapons).toHaveLength(1);
-  });
-});

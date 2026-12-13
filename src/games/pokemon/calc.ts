@@ -4,10 +4,7 @@ import { effectiveness, MOVES, natureMod, statValue, type Move, type Species, ty
  * Damage calculator for Pokémon Champions (generation 9 formula, level 50, stat points instead of EVs).
  * Covers what decides most battles: stats, boosts, nature, STAB, type chart, critical hits, the 16 damage rolls,
  * weather, terrain, screens, spread moves in doubles, burn, the usual held items and the usual abilities.
- * Checked against Pokémon Showdown's own damage function (calc-engine.test.ts, thousands of random cases, identical
- * rolls). Not covered: Analytic, Rivalry (genders), Slow Start, Sheer Force, Reckless, Parental Bond, type-changing
- * abilities (Protean, Libero, Forecast, Mimicry), Payback/Hex/Venoshock-style moves that need the target's status or
- * the turn order (type the power by hand), random-power moves (Fickle Beam).
+ * Not covered (yet): variable-power moves other than a power typed in by hand, Parental Bond, Protean-like type changes.
  */
 export type Boosts = Record<"atk" | "def" | "spa" | "spd" | "spe", number>;
 export type Combatant = {
@@ -77,23 +74,18 @@ export type Result = {
 
 export type Opts = { crit: boolean; bp?: number };
 
-/** The item that counts: Klutz makes its holder's item useless. */
 function itemId(c: Combatant) {
-  return c.ability === "Klutz" ? "" : c.item;
+  return c.item;
 }
 
 /** Damage of `moveId` from `att` to `def`. */
-export function calcDamage(att: Combatant, def: Combatant, moveId: string, fieldIn: Field, opts: Opts): Result {
-  // Cloud Nine and Air Lock switch the weather off for everyone.
-  const noWeather = [att.ability, def.ability].some((a) => a === "Cloud Nine" || a === "Air Lock");
-  const field: Field = noWeather ? { ...fieldIn, weather: "" } : fieldIn;
+export function calcDamage(att: Combatant, def: Combatant, moveId: string, field: Field, opts: Opts): Result {
   const mv = MOVES[moveId] as Move | undefined;
   const hp = maxHp(def);
   const empty = (note: Result["note"]): Result => ({ rolls: Array(16).fill(0), min: 0, max: 0, minPct: 0, maxPct: 0, hp, hits: [1, 1], mult: 1, ko: { guaranteed: null, possible: null, chance: 0 }, note });
   if (!mv || mv.cat === "Status") return empty("status");
   const hits: [number, number] = mv.hits === undefined ? [1, 1] : typeof mv.hits === "number" ? [mv.hits, mv.hits] : mv.hits;
   const mold = IGNORES_ABILITY.includes(att.ability);
-  const crit = opts.crit && !(!mold && (def.ability === "Shell Armor" || def.ability === "Battle Armor"));
   const defAb = mold ? "" : def.ability;
   const attAb = att.ability;
 
@@ -105,11 +97,7 @@ export function calcDamage(att: Combatant, def: Combatant, moveId: string, field
     skinBoost = true;
   }
 
-  if (moveId === "weatherball" && field.weather) type = { sun: "Fire", rain: "Water", sand: "Rock", snow: "Ice" }[field.weather];
   let mult = effectiveness(type, def.species.types);
-  if (moveId === "flyingpress") mult *= effectiveness("Flying", def.species.types);
-  // Freeze-Dry is super effective against Water, whatever the rest of the types say.
-  if (moveId === "freezedry" && def.species.types.includes("Water")) mult = effectiveness("Ice", def.species.types.filter((t) => t !== "Water")) * 2 ** def.species.types.filter((t) => t === "Water").length;
   const immuneType = IMMUNE_ABILITY[defAb];
   if (immuneType === type) mult = 0;
   if (defAb === "Wonder Guard" && mult <= 1) mult = 0;
@@ -123,56 +111,37 @@ export function calcDamage(att: Combatant, def: Combatant, moveId: string, field
   }
 
   let bp = opts.bp ?? mv.bp;
-  if (opts.bp === undefined) {
-    // Moves whose power follows the situation, as the simulator computes it.
-    if (["eruption", "waterspout", "dragonenergy"].includes(moveId)) bp = Math.max(1, Math.floor((150 * Math.max(1, Math.round((maxHp(att) * att.hpPct) / 100))) / maxHp(att)));
-    if (moveId === "facade" && att.burned) bp *= 2;
-    if (moveId === "acrobatics" && !att.item) bp *= 2;
-    if (moveId === "weatherball" && field.weather) bp *= 2;
-    // 20 power, +20 for each of the user's raised stats.
-    if (moveId === "powertrip" || moveId === "storedpower") bp = 20 + 20 * Object.values(att.boosts).reduce((n, b) => n + Math.max(0, b), 0);
-  }
   if (mv.varBp && opts.bp === undefined) bp = 60;
   // Base power modifiers.
-  // Base power modifiers are chained in 4096ths, each rounded, then applied once (as the simulator does).
-  let bpMod = 4096;
-  const bp4 = (n: number) => {
-    bpMod = (bpMod * n + 2048) >> 12;
-  };
-  if (moveId === "knockoff" && def.item) bp4(6144);
-  if (defAb === "Dry Skin" && type === "Fire") bp4(5120);
-  if (attAb === "Technician" && bp <= 60) bp4(6144);
-  if (attAb === "Tough Claws" && mv.flags?.includes("contact")) bp4(5325);
-  if (attAb === "Strong Jaw" && mv.flags?.includes("bite")) bp4(6144);
-  if (attAb === "Iron Fist" && mv.flags?.includes("punch")) bp4(4915);
-  if (attAb === "Punk Rock" && mv.flags?.includes("sound")) bp4(5325);
-  if ((moveId === "solarbeam" || moveId === "solarblade") && ["rain", "sand", "snow"].includes(field.weather)) bp4(2048);
-  if (attAb === "Sharpness" && mv.flags?.includes("slicing")) bp4(6144);
-  if (attAb === "Mega Launcher" && mv.flags?.includes("pulse")) bp4(6144);
-  if (skinBoost) bp4(4915);
-  if (attAb === "Transistor" && type === "Electric") bp4(5325);
-  if (attAb === "Dragon's Maw" && type === "Dragon") bp4(6144);
-  if (attAb === "Steelworker" && type === "Steel") bp4(6144);
-  if (attAb === "Rocky Payload" && type === "Rock") bp4(6144);
-  if (att.hpPct <= 33.4 && ((attAb === "Blaze" && type === "Fire") || (attAb === "Torrent" && type === "Water") || (attAb === "Overgrow" && type === "Grass") || (attAb === "Swarm" && type === "Bug"))) bp4(6144);
+  let bpMod = 1;
+  if (attAb === "Technician" && bp <= 60) bpMod *= 1.5;
+  if (attAb === "Tough Claws" && mv.flags?.includes("contact")) bpMod *= 1.3;
+  if (attAb === "Strong Jaw" && mv.flags?.includes("bite")) bpMod *= 1.5;
+  if (attAb === "Iron Fist" && mv.flags?.includes("punch")) bpMod *= 1.2;
+  if (attAb === "Sharpness" && mv.flags?.includes("slicing")) bpMod *= 1.5;
+  if (attAb === "Mega Launcher" && mv.flags?.includes("pulse")) bpMod *= 1.5;
+  if (skinBoost) bpMod *= 1.2;
+  if (attAb === "Transistor" && type === "Electric") bpMod *= 1.3;
+  if (attAb === "Dragon's Maw" && type === "Dragon") bpMod *= 1.5;
+  if (attAb === "Steelworker" && type === "Steel") bpMod *= 1.5;
+  if (attAb === "Rocky Payload" && type === "Rock") bpMod *= 1.5;
+  if (att.hpPct <= 33.4 && ((attAb === "Blaze" && type === "Fire") || (attAb === "Torrent" && type === "Water") || (attAb === "Overgrow" && type === "Grass") || (attAb === "Swarm" && type === "Bug"))) bpMod *= 1.5;
   const boostType = TYPE_ITEMS[itemId(att)];
-  if (boostType === type) bp4(4915);
-  if (itemId(att) === "normalgem" && type === "Normal") bp4(5325);
-  if ((itemId(att) === "muscleband" && mv.cat === "Physical") || (itemId(att) === "wiseglasses" && mv.cat === "Special")) bp4(4505);
+  if (boostType === type) bpMod *= 1.2;
+  if (itemId(att) === "normalgem" && type === "Normal") bpMod *= 1.3;
+  if ((itemId(att) === "muscleband" && mv.cat === "Physical") || (itemId(att) === "wiseglasses" && mv.cat === "Special")) bpMod *= 1.1;
   // Terrain and field helpers.
   const attGrounded = !att.species.types.includes("Flying") && attAb !== "Levitate" && att.item !== "airballoon";
   const defGrounded = !def.species.types.includes("Flying") && defAb !== "Levitate" && def.item !== "airballoon";
   if (attGrounded) {
-    if (field.terrain === "electric" && type === "Electric") bp4(5325);
-    if (field.terrain === "grassy" && type === "Grass") bp4(5325);
-    if (field.terrain === "psychic" && type === "Psychic") bp4(5325);
+    if (field.terrain === "electric" && type === "Electric") bpMod *= 1.3;
+    if (field.terrain === "grassy" && type === "Grass") bpMod *= 1.3;
+    if (field.terrain === "psychic" && type === "Psychic") bpMod *= 1.3;
   }
-  if (defGrounded && field.terrain === "misty" && type === "Dragon") bp4(2048);
-  if (field.terrain === "grassy" && ["earthquake", "bulldoze", "magnitude"].includes(moveId)) bp4(2048);
-  if (attGrounded && ((moveId === "mistyexplosion" && field.terrain === "misty") || (moveId === "expandingforce" && field.terrain === "psychic") || (moveId === "psyblade" && field.terrain === "electric"))) bp4(6144);
-  if (moveId === "risingvoltage" && defGrounded && field.terrain === "electric") bp4(8192);
-  if (field.helpingHand) bp4(6144);
-  const power = Math.max(1, mod(bp, bpMod / 4096));
+  if (defGrounded && field.terrain === "misty" && type === "Dragon") bpMod *= 0.5;
+  if (field.terrain === "grassy" && moveId === "earthquake") bpMod *= 0.5;
+  if (field.helpingHand) bpMod *= 1.5;
+  const power = Math.max(1, mod(bp, bpMod));
 
   // Attack and defence statistics.
   const offMon = mv.offTarget ? def : att;
@@ -182,12 +151,10 @@ export function calcDamage(att: Combatant, def: Combatant, moveId: string, field
   const defKey = (defStat === "atk" ? "atk" : defStat === "spa" ? "spa" : defStat === "spd" ? "spd" : "def") as keyof Boosts;
   let offB = offMon.boosts[offKey];
   let defB = def.boosts[defKey];
-  if (crit) {
+  if (opts.crit) {
     offB = Math.max(0, offB);
     defB = Math.min(0, defB);
   }
-  // These moves ignore the target's defence stages.
-  if (["darkestlariat", "sacredsword", "chipaway"].includes(moveId)) defB = 0;
   let A = floor(statOf(offMon, offStat) * stage(offB));
   let D = floor(statOf(def, defStat) * stage(defB));
   let aMod = 1;
@@ -198,13 +165,8 @@ export function calcDamage(att: Combatant, def: Combatant, moveId: string, field
     if (itemId(att) === "choicespecs" && !physical) aMod *= 1.5;
     if ((attAb === "Huge Power" || attAb === "Pure Power") && physical) aMod *= 2;
     if (attAb === "Hustle" && physical) aMod *= 1.5;
-    if (attAb === "Guts" && att.burned && physical) aMod *= 1.5;
     if (attAb === "Solar Power" && !physical && field.weather === "sun") aMod *= 1.5;
     if (itemId(att) === "lightball" && att.species.base === "Pikachu") aMod *= 2;
-  }
-  if (offStat === "atk" || offStat === "spa") {
-    if ((defAb === "Thick Fat" && (type === "Fire" || type === "Ice")) || (defAb === "Heatproof" && type === "Fire") || (defAb === "Water Bubble" && type === "Fire") || (defAb === "Purifying Salt" && type === "Ghost")) aMod *= 0.5;
-    if (attAb === "Water Bubble" && type === "Water") aMod *= 2;
   }
   if (defStat === "spd" && itemId(def) === "assaultvest") dMod *= 1.5;
   if (defStat === "spd" && field.weather === "sand" && def.species.types.includes("Rock")) dMod *= 1.5;
@@ -221,40 +183,34 @@ export function calcDamage(att: Combatant, def: Combatant, moveId: string, field
   const stab = att.species.types.includes(type) ? (attAb === "Adaptability" ? 2 : 1.5) : 1;
   const weather = field.weather === "sun" ? (type === "Fire" ? 1.5 : type === "Water" ? 0.5 : 1) : field.weather === "rain" ? (type === "Water" ? 1.5 : type === "Fire" ? 0.5 : 1) : 1;
   const burn = att.burned && physical && attAb !== "Guts" && moveId !== "facade" ? 0.5 : 1;
-  const screen = !crit && ((physical && (field.reflect || field.auroraVeil)) || (!physical && (field.lightScreen || field.auroraVeil))) ? (field.doubles ? 2732 / 4096 : 0.5) : 1;
-  // The simulator chains these modifiers (each in 4096ths, rounded one after the other) and applies them once.
+  const screen = !opts.crit && ((physical && (field.reflect || field.auroraVeil)) || (!physical && (field.lightScreen || field.auroraVeil))) ? (field.doubles ? 2732 / 4096 : 0.5) : 1;
   let fin = 1;
-  const chain = (m: number) => {
-    fin = ((Math.trunc(fin * 4096) * Math.trunc(m * 4096) + 2048) >> 12) / 4096;
-  };
-  if (screen !== 1) chain(screen);
-  if (attAb === "Sniper" && crit) chain(1.5);
-  if (attAb === "Tinted Lens" && mult < 1) chain(2);
-  if (attAb === "Neuroforce" && mult > 1) chain(1.25);
-  if (itemId(att) === "lifeorb") chain(5324 / 4096);
-  if (itemId(att) === "expertbelt" && mult > 1) chain(1.2);
-  if (mult > 1 && (defAb === "Filter" || defAb === "Solid Rock" || defAb === "Prism Armor")) chain(0.75);
-  if ((defAb === "Multiscale" || defAb === "Shadow Shield") && def.hpPct >= 100) chain(0.5);
-  if (defAb === "Punk Rock" && mv.flags?.includes("sound")) chain(0.5);
-  if (defAb === "Ice Scales" && !physical) chain(0.5);
+  if (itemId(att) === "lifeorb") fin *= 5324 / 4096;
+  if (itemId(att) === "expertbelt" && mult > 1) fin *= 1.2;
+  if (mult > 1 && (defAb === "Filter" || defAb === "Solid Rock" || defAb === "Prism Armor")) fin *= 0.75;
+  if ((defAb === "Multiscale" || defAb === "Shadow Shield") && def.hpPct >= 100) fin *= 0.5;
+  if (defAb === "Thick Fat" && (type === "Fire" || type === "Ice")) fin *= 0.5;
+  if (defAb === "Heatproof" && type === "Fire") fin *= 0.5;
+  if (defAb === "Ice Scales" && !physical) fin *= 0.5;
   if (defAb === "Fluffy") {
-    if (mv.flags?.includes("contact")) chain(0.5);
-    if (type === "Fire") chain(2);
+    if (mv.flags?.includes("contact")) fin *= 0.5;
+    if (type === "Fire") fin *= 2;
   }
   const berry = BERRIES[itemId(def)];
-  if (berry && berry === type && mult > 1) chain(0.5);
-  if (itemId(def) === "chilanberry" && type === "Normal") chain(0.5);
+  if (berry && berry === type && mult > 1) fin *= 0.5;
+  if (itemId(def) === "chilanberry" && type === "Normal") fin *= 0.5;
 
   const rolls: number[] = [];
   for (let r = 85; r <= 100; r++) {
     let d = base;
     if (spread) d = mod(d, 0.75);
     d = mod(d, weather);
-    if (crit) d = mod(d, 1.5);
+    if (opts.crit) d = mod(d, 1.5);
     d = floor((d * r) / 100);
     d = stab !== 1 ? mod(d, stab) : d;
     d = floor(d * mult);
     d = burn !== 1 ? mod(d, burn) : d;
+    d = screen !== 1 ? mod(d, screen) : d;
     d = fin !== 1 ? mod(d, fin) : d;
     rolls.push(Math.max(1, d));
   }

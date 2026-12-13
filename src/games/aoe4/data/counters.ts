@@ -32,7 +32,7 @@ export type DataModifier = {
   effect: string;
   value: number;
 };
-export type DataWeapon = { id?: string; attribName?: string; type: string; damage: number; speed: number; burst?: { count?: number }; modifiers?: DataModifier[] };
+export type DataWeapon = { id?: string; attribName?: string; type: string; damage: number; speed: number; modifiers?: DataModifier[] };
 
 /**
  * Charge weapons (the lance of iron pagodas, keshiks, cataphracts, mounted samurai…): one hit when the
@@ -41,36 +41,6 @@ export type DataWeapon = { id?: string; attribName?: string; type: string; damag
  * cavalry). Fights use the sustained weapon only; the army battle adds the charge on its own.
  */
 export const isChargeWeapon = (w: { id?: string; attribName?: string }) => /charge/i.test(w.attribName ?? "") || /charge/i.test(w.id ?? "");
-
-/** Thrown or braced weapons used now and then, not as the unit's normal attack (Donso javelin, Earl's Guard dagger, spearwall…). */
-const OCCASIONAL = /spearwall|_brace_|throw/i;
-const THROWN = /^(javelin|dagger|throwing-axe)$/;
-
-/**
- * The weapons a unit fights with, as the simulators and matchups use them (audit of 13/12):
- * - no charge weapon (isChargeWeapon);
- * - no braced or occasional thrown weapon (spearwall, the Donso's javelin, the Earl's Guard dagger, the
- *   Riddari's throwing axe…), and no secondary ranged weapon faster than 0.8 s on a melee unit
- *   (levy samurai bow): data.aoe4world lists them like normal weapons, so they doubled the damage;
- * - one weapon per type, the first listed: the others are tech upgrades (Ulfberht sword, kilij,
- *   rhomphaia…), and the simulators assume no unique technology, like the blacksmith alone.
- */
-export function combatWeapons<W extends { id?: string; attribName?: string; type: string; speed: number }>(weapons: W[] | undefined): W[] {
-  const usable = (weapons ?? []).filter((w) => COMBAT.has(w.type) && w.speed > 0 && !isChargeWeapon(w));
-  const meleeFirst = usable[0]?.type === "melee";
-  const out: W[] = [];
-  for (const w of usable) {
-    if (out.some((o) => o.type === w.type)) continue;
-    // A unit's only weapon stays, even thrown (the Serjeant fights with its axes).
-    if (w !== usable[0] && (OCCASIONAL.test(w.attribName ?? "") || OCCASIONAL.test(w.id ?? ""))) continue;
-    if (meleeFirst && w.type === "ranged" && (THROWN.test(w.id ?? "") || w.speed < 0.8)) continue;
-    out.push(w);
-  }
-  return out;
-}
-
-/** Projectiles per attack (Zhuge Nu 3 bolts, Akinji 2.25 arrows…): damage counts once per projectile. */
-export const burstOf = (w: { burst?: { count?: number } }) => Math.max(1, w.burst?.count ?? 1);
 export type DataVariation = {
   id: string;
   baseId: string;
@@ -148,7 +118,8 @@ type Hit = { dps: number; bonus: number; weapon: string };
 /** Best melee or ranged damage per second of `a` against `b`. */
 function hit(a: DataVariation, b: DataVariation, bTokens: Set<string>): Hit {
   let best: Hit = { dps: 0, bonus: 0, weapon: "melee" };
-  for (const w of combatWeapons(a.weapons)) {
+  for (const w of a.weapons ?? []) {
+    if (!COMBAT.has(w.type) || w.speed <= 0 || isChargeWeapon(w)) continue;
     let bonus = 0;
     for (const m of w.modifiers ?? []) {
       if (m.effect !== "change" || m.property !== `${w.type}Attack`) continue;
@@ -156,7 +127,7 @@ function hit(a: DataVariation, b: DataVariation, bTokens: Set<string>): Hit {
       if (groups.some((g) => g.every((c) => bTokens.has(c)))) bonus += m.value;
     }
     const armor = (b.armor ?? []).find((x) => x.type === w.type)?.value ?? 0;
-    const dps = (burstOf(w) * Math.max(1, w.damage + bonus - armor)) / w.speed;
+    const dps = Math.max(1, w.damage + bonus - armor) / w.speed;
     if (dps > best.dps) best = { dps, bonus, weapon: w.type };
   }
   return best;
@@ -266,8 +237,8 @@ export async function getUnits(): Promise<Trimmed> {
       variations: u.variations.filter(isCombatUnit).map((v) => ({
         id: v.id, baseId: v.baseId, name: v.name, age: v.age, civs: v.civs, classes: v.classes,
         costs: v.costs && { total: v.costs.total }, hitpoints: v.hitpoints, armor: v.armor,
-        weapons: combatWeapons(v.weapons).map((w) => ({
-          type: w.type, damage: w.damage, speed: w.speed, burst: w.burst,
+        weapons: v.weapons?.filter((w) => COMBAT.has(w.type) && !isChargeWeapon(w)).map((w) => ({
+          type: w.type, damage: w.damage, speed: w.speed,
           modifiers: w.modifiers?.map((m) => ({ property: m.property, target: m.target, effect: m.effect, value: m.value })),
         })),
       })),

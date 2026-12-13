@@ -29,18 +29,17 @@ export default function LolHome() {
           <MyGames />
         </Suspense>
       )}
-      <Suspense fallback={<Loading h="h-64" />}>
-        <MetaBlock />
-      </Suspense>
-      {/* Key data first, then the tip, the e-sport and the videos (UI/UX review, 13/12). */}
       <Suspense fallback={null}>
         <DailyTip />
       </Suspense>
-      <Suspense fallback={<Loading h="h-72" />}>
-        <EsportBlock />
+      <Suspense fallback={<Loading h="h-64" />}>
+        <MetaBlock />
       </Suspense>
       <Suspense fallback={<Loading h="h-48" />}>
         <VideosBlock />
+      </Suspense>
+      <Suspense fallback={<Loading h="h-72" />}>
+        <EsportBlock />
       </Suspense>
       <Suspense fallback={null}>
         <Tiles />

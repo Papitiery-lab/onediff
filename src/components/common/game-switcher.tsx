@@ -1,7 +1,7 @@
 "use client";
 
 import { LayoutGrid, X } from "lucide-react";
-import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -13,7 +13,7 @@ import { GameTile } from "./game-tile";
  * the 1DIFF logo (back to the home page), then each game, to jump from one to another. The tiles
  * slide in one after the other.
  */
-function Switcher({ path, extras }: { path: string; extras?: ReactNode }) {
+function Switcher({ path }: { path: string }) {
   const t = useTranslations("Nav");
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -106,24 +106,22 @@ function Switcher({ path, extras }: { path: string; extras?: ReactNode }) {
               );
             })}
           </ul>
-          {/* Phones: language and theme live here, the header keeps only search and account (UI/UX review, 13/12). */}
-          {extras && <div className="mt-1 flex items-center justify-end gap-2 border-t border-border px-2 pt-2 sm:hidden">{extras}</div>}
         </nav>
       )}
     </div>
   );
 }
 
-function ForPath({ extras }: { extras?: ReactNode }) {
+function ForPath() {
   const path = usePathname();
   // A new page closes the menu (the key remounts it).
-  return <Switcher key={path} path={path} extras={extras} />;
+  return <Switcher key={path} path={path} />;
 }
 
-export function GameSwitcher({ extras }: { extras?: ReactNode } = {}) {
+export function GameSwitcher() {
   return (
-    <Suspense fallback={<Switcher path="" extras={extras} />}>
-      <ForPath extras={extras} />
+    <Suspense fallback={<Switcher path="" />}>
+      <ForPath />
     </Suspense>
   );
 }

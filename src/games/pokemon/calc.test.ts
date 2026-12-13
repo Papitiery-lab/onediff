@@ -69,38 +69,4 @@ describe("koChance", () => {
     expect(_koChance(r, 100, 3)).toBe(1);
     expect(_koChance({ ...r, note: "immune" as const }, 100, 2)).toBe(0);
   });
-
-  it("reads the defender's Chilan Berry, not the attacker's", () => {
-    const att = mon("snorlax", { pts: { atk: 32 } });
-    const plain = calcDamage(att, mon("garchomp"), "bodyslam", NO_FIELD, { crit: false });
-    const berry = calcDamage(att, mon("garchomp", { item: "chilanberry" }), "bodyslam", NO_FIELD, { crit: false });
-    const own = calcDamage({ ...att, item: "chilanberry" }, mon("garchomp"), "bodyslam", NO_FIELD, { crit: false });
-    expect(berry.max / plain.max).toBeCloseTo(0.5, 1);
-    expect(own.max).toBe(plain.max);
-  });
-
-  it("handles the moves whose power or type depends on the situation", () => {
-    const att = mon("hawlucha", { pts: { atk: 32 } });
-    // Flying Press adds Flying to Fighting: Flying hits a Bug-Fighting target 4 times as hard.
-    expect(calcDamage(att, mon("heracross"), "flyingpress", NO_FIELD, { crit: false }).mult).toBe(calcDamage(att, mon("heracross"), "closecombat", NO_FIELD, { crit: false }).mult * 4);
-    // Freeze-Dry hits Water types super effectively.
-    expect(calcDamage(mon("glaceon"), mon("vaporeon"), "freezedry", NO_FIELD, { crit: false }).mult).toBe(2);
-    // No critical hit against Shell Armor.
-    const def = mon("samurott", { ability: "Shell Armor" });
-    expect(calcDamage(att, def, "closecombat", NO_FIELD, { crit: true }).max).toBe(calcDamage(att, def, "closecombat", NO_FIELD, { crit: false }).max);
-    // Knock Off is stronger against a held item, Eruption weaker at low HP.
-    const k = (item: string) => calcDamage(att, mon("garchomp", { item }), "knockoff", NO_FIELD, { crit: false }).max;
-    expect(k("leftovers") / k("")).toBeGreaterThan(1.4);
-    const low = calcDamage({ ...mon("typhlosion"), hpPct: 50 }, mon("snorlax"), "eruption", NO_FIELD, { crit: false }).max;
-    expect(low / calcDamage(mon("typhlosion"), mon("snorlax"), "eruption", NO_FIELD, { crit: false }).max).toBeCloseTo(0.5, 1);
-  });
-
-  it("applies Guts, Thick Fat on the attack stat and the weather switched off by Cloud Nine", () => {
-    const guts = mon("conkeldurr", { ability: "Guts", burned: true, pts: { atk: 32 } });
-    const off = calcDamage({ ...guts, ability: "Iron Fist", burned: false }, mon("snorlax"), "dynamicpunch", NO_FIELD, { crit: false }).max;
-    expect(calcDamage(guts, mon("snorlax"), "dynamicpunch", NO_FIELD, { crit: false }).max).toBeGreaterThan(off);
-    const rain = { ...NO_FIELD, weather: "rain" as const };
-    const water = calcDamage(mon("vaporeon"), mon("drampa", { ability: "Cloud Nine" }), "surf", rain, { crit: false }).max;
-    expect(water).toBe(calcDamage(mon("vaporeon"), mon("drampa", { ability: "Cloud Nine" }), "surf", NO_FIELD, { crit: false }).max);
-  });
 });

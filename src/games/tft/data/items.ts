@@ -86,7 +86,7 @@ export function enrichItems(items: TftItem[], cd: Record<string, CdItem>, lang: 
       desc: c ? describe(c.desc, effects, lang) : "",
       recipe,
       stats: STAT_KEYS.filter((k) => k in effects),
-      bonus: Object.fromEntries(((["AD", "AP", "AS", "Armor", "MagicResist", "Health", "CritChance", "ManaRegen", "BonusDamage", "BonusPercentHP", "StatOmnivamp", "AttackSpeedPerStack"]) as const).filter((k) => typeof effects[k] === "number").map((k) => [k, effects[k]])),
+      bonus: Object.fromEntries(((["AD", "AP", "AS", "Armor", "MagicResist", "Health"]) as const).filter((k) => typeof effects[k] === "number").map((k) => [k, effects[k]])),
       buildsInto: [],
     };
   });

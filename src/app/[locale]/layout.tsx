@@ -17,7 +17,7 @@ import { ExternalLinks } from "@/components/common/external-links";
 import { MotionLayer } from "@/components/common/motion-layer-lazy";
 import { Coffee } from "lucide-react";
 import { PageBackdrop } from "@/components/common/page-backdrop";
-import { HeaderSearch } from "@/components/common/header-search";
+import { HeaderSearch, SearchFab } from "@/components/common/header-search";
 import { NextIntlClientProvider, type Messages } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
@@ -99,9 +99,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
         <div aria-hidden className="site-halo fixed inset-0 -z-10" />
         <div aria-hidden className="site-dots pixel-dots pointer-events-none fixed inset-x-0 top-0 -z-10 h-[75vh]" />
         <header className="site-header stripes-below sticky top-0 z-30 bg-background/75 backdrop-blur-md">
-          <nav className="mx-auto flex max-w-5xl xl:max-w-6xl 2xl:max-w-7xl items-center gap-3 px-4 py-2 max-[340px]:gap-2 sm:gap-6">
-            {/* The games button, at the top left of every page; on phones it also holds language and theme. */}
-            <GameSwitcher extras={<><LanguageSwitcher /><ThemeToggle /></>} />
+          <nav className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2 max-[340px]:gap-2 sm:gap-6">
+            {/* The games button, at the top left of every page. */}
+            <GameSwitcher />
             <Link href="/" aria-label={t("home")} className="shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/1diff-logo-jour.svg" alt="1DIFF" width={110} height={62} className="h-auto w-[110px] max-sm:hidden dark:hidden" />
@@ -112,7 +112,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
               <img src="/brand/1diff-un-nuit.svg" alt="1DIFF" width={30} height={38} className="h-[38px] w-auto sm:hidden" />
             </Link>
             {/* The site is a closed beta: the tag shows on every page, the app and phones included. */}
-            <span className="-ml-1 shrink-0 rounded border border-brand/60 bg-brand/15 px-1.5 py-0.5 font-pixel text-[10px] leading-none tracking-wider text-brand-text max-sm:hidden sm:-ml-3">BETA</span>
+            <span className="-ml-1 shrink-0 rounded border border-brand/60 bg-brand/15 px-1.5 py-0.5 font-pixel text-[10px] leading-none tracking-wider text-brand-text sm:-ml-3">BETA</span>
             {/* Search and profile side by side, pushed to the right. */}
             <div className="ml-auto flex items-center gap-2 sm:gap-3">
               <HeaderSearch />
@@ -120,36 +120,35 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
                 <AccountIndicator />
               </Suspense>
             </div>
-            <div className="flex items-center gap-3 max-sm:hidden sm:gap-6">
-              <LanguageSwitcher />
-              <ThemeToggle />
-            </div>
+            <LanguageSwitcher />
+            <ThemeToggle />
           </nav>
         </header>
         {/* The home page keeps only this light bar: its logo, search and games sit in the page (see [data-home] in globals.css). */}
         <div className="home-bar relative z-30 hidden items-center justify-end gap-3 px-4 py-4 sm:px-8">
-          <GameSwitcher extras={<><LanguageSwitcher /><ThemeToggle /></>} />
+          <GameSwitcher />
           <div className="ml-auto flex items-center gap-2 sm:gap-3">
             <HeaderSearch />
             <Suspense fallback={<AccountSlot />}>
               <AccountIndicator />
             </Suspense>
           </div>
-          <div className="flex items-center gap-3 max-sm:hidden">
-            <LanguageSwitcher />
-            <ThemeToggle />
-          </div>
+          <LanguageSwitcher />
+          <ThemeToggle />
         </div>
         <Suspense fallback={null}>
           <GameRail />
         </Suspense>
-        <main id="contenu" tabIndex={-1} className="relative isolate focus:outline-none mx-auto w-full max-w-5xl xl:max-w-6xl 2xl:max-w-7xl min-h-svh flex-1 px-4 py-10">
+        <Suspense fallback={null}>
+          <SearchFab />
+        </Suspense>
+        <main id="contenu" tabIndex={-1} className="relative isolate focus:outline-none mx-auto w-full max-w-5xl min-h-svh flex-1 px-4 py-10">
           {/* min-h-svh: the footer starts below the screen, so pages that stream in never push it (layout shift, Speed Insights). */}
           <PageBackdrop />
           {children}
         </main>
         <footer className="stripes-above mt-3 px-4 py-8 text-xs text-muted-foreground">
-          <div className="mx-auto flex max-w-5xl xl:max-w-6xl 2xl:max-w-7xl flex-col gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
+          <div className="mx-auto flex max-w-5xl flex-col gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
             <div className="max-w-md space-y-3">
               <p>{t("footerAbout")}</p>
               <nav aria-label={t("footerLinks")} className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
@@ -188,7 +187,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
               </p>
             </div>
           </div>
-          <details className="group mx-auto mt-5 max-w-5xl xl:max-w-6xl 2xl:max-w-7xl border-t border-border pt-4">
+          <details className="group mx-auto mt-5 max-w-5xl border-t border-border pt-4">
             <summary className="cursor-pointer list-none select-none hover:text-foreground [&::-webkit-details-marker]:hidden">
               <span className="underline underline-offset-2">{t("sources")}</span>
               <span id="page-sources-summary" />

@@ -427,7 +427,7 @@
     "clearAll": "Clear all",
     "eachArmy": "Each army has its own age, blacksmith and stance.",
     "needUnits": "Add at least one unit to each army.",
-    "note": "An approximation, not the game engine: no formations, terrain or abilities, no area damage (iron pagodas, landsknechts, elephants) and no unique technologies. The charge only plays in the Charge stance (+50% on the first hit). Blacksmith: +1 attack and +1 armor per level. Data: data.aoe4world.com. Use it to compare armies and counters.",
+    "note": "An approximation, not the game engine: no formations, terrain or abilities. Blacksmith: +1 attack and +1 armor per level. Data: data.aoe4world.com. Use it to compare armies and counters.",
     "draw": "A draw: both armies fell.",
     "winner": "{army} wins in {s} s",
     "battlefield": "Battlefield",
@@ -776,25 +776,7 @@
     "accounts": "Link your accounts once, we find your games everywhere.",
     "preview": "Preview",
     "soonRow": "Coming to 1DIFF",
-    "soonHint": "Their pages are already here: stats and analysis arrive one game at a time.",
-    "tags": {
-      "aoe4": "Match analysis",
-      "dow4": "Encyclopedia and tier lists",
-      "sc2": "Ladder and profiles",
-      "pokemon": "Battles and meta",
-      "hots": "Heroes and e-sports",
-      "lol": "Sign-in required",
-      "tft": "Sign-in required",
-      "wow": "Characters and M+",
-      "forever": "Characters and guides"
-    },
-    "doors": {
-      "label": "Where to start",
-      "lastGame": "Analyse your last game",
-      "analyse": "Analyse an AoE IV game",
-      "meta": "The AoE IV meta",
-      "esport": "Live e-sports"
-    }
+    "soonHint": "Their pages are already here: stats and analysis arrive one game at a time."
   },
   "PlayerSearch": {
     "placeholder": "Name or aoe4world ID",
@@ -1067,7 +1049,7 @@
     "matchupsDesc": "Civ against civ",
     "timings": "Age-up timings",
     "timingsDesc": "Age-up times by civ",
-    "ladder": "Ranks & leagues",
+    "ladder": "Ladder",
     "ladderDesc": "Player spread and civs by rating",
     "mapsDesc": "Who wins on each map",
     "teamsDesc": "The best civ teams",
@@ -1295,9 +1277,7 @@
     "videos": "Videos",
     "allVideos": "All videos",
     "allLevels": "All levels",
-    "patch": "Patch {patch}",
-    "patchCurrent": "Current patch",
-    "tierHelp": "S, A, B: tournament tier on Liquipedia (S = the biggest)"
+    "patch": "Patch {patch}"
   },
   "Aoe4Game": {
     "win": "Win",
@@ -1984,7 +1964,7 @@
         "theirs": "{solo, select, true {Opponent} other {Opponents}}"
       },
       "short": {
-        "mine": "{solo, select, true {You} other {Your team}}",
+        "mine": "{solo, select, true {You} other {You}}",
         "theirs": "Them"
       },
       "figure": {
@@ -2004,9 +1984,9 @@
           "bad": "Army {gap}% smaller at its peak"
         },
         "destroyed": {
-          "good": "{solo, select, true {Your fights earned more than they cost} other {Your team's fights earned more than they cost}}",
+          "good": "Your fights earned more than they cost",
           "even": "Even fights",
-          "bad": "{solo, select, true {Your fights cost more than they earned} other {Your team's fights cost more than they earned}}"
+          "bad": "Your fights cost more than they earned"
         }
       },
       "worked": "What worked",
@@ -2021,13 +2001,7 @@
       "show": "Show",
       "hide": "Hide",
       "elo": "{diff} Elo",
-      "date": "{date}",
-      "watch": {
-        "intro": "{solo, select, true {No major mistake spotted in your choices, but these figures show what to work on:} other {No major mistake spotted on your side, but as a team, here is what to work on:}}",
-        "income10": "Economy {gap}% behind at 10:00: keep villager production constant and work every resource from the start.",
-        "armyPeak": "Army {gap}% smaller at its peak: start military production earlier and keep it running before the big fights.",
-        "destroyed": "Fights cost more than they earned: fight close to your towers and reinforcements, and pick off isolated units."
-      }
+      "date": "{date}"
     },
     "planCheck": {
       "title": "The plan against what you played",
@@ -2062,8 +2036,7 @@
       "back": "Back to {name}'s view"
     },
     "ladderSolo": "Solo",
-    "ladderTeam": "Team",
-    "howToRead": "How to read this table"
+    "ladderTeam": "Team"
   },
   "HeaderSearch": {
     "hotsLabel": "Search for a hero",
@@ -3605,7 +3578,7 @@
     "simTraits": "Active traits, {team}",
     "simTraitSim": "Bonus played in the fight",
     "simTraitNot": "not simulated",
-    "simModelNote": "Trait bonuses and spells are read from the set's texts. Summons, transformations, marks and traits marked \"not simulated\" are not played; critical strikes are counted as an average. Damage over time lands at once, and the mana gained when hit is approximated (4% of the damage).",
+    "simModelNote": "Trait bonuses and spells are read from the set's texts. Summons, transformations, marks and traits marked \"not simulated\" are not played; critical strikes are counted as an average.",
     "simLog": "How the fight went",
     "simCast": "{name} casts {ability}",
     "simDeath": "{name} falls",

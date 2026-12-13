@@ -116,10 +116,10 @@ function BottomBar({ nav, tab }: { nav: GameNav; tab?: GameTab }) {
       <ul
         className="grid"
         style={{
-          gridTemplateColumns: `repeat(${nav.tabs.filter((t) => !t.soon).length}, minmax(0, 1fr))`,
+          gridTemplateColumns: `repeat(${nav.tabs.length}, minmax(0, 1fr))`,
         }}
       >
-        {nav.tabs.filter((t) => !t.soon).map((t) => {
+        {nav.tabs.map((t) => {
           const Icon = t.icon ? ICONS[t.icon] : undefined;
           const on = t === tab;
           return (
@@ -139,7 +139,7 @@ function BottomBar({ nav, tab }: { nav: GameNav; tab?: GameTab }) {
                 aria-current={on ? "page" : undefined}
                 aria-label={t.label}
                 className={cn(
-                  "flex flex-col items-center gap-0.5 px-0.5 pt-2 pb-1.5 text-[11px] leading-tight tracking-tight",
+                  "flex flex-col items-center gap-0.5 px-0.5 pt-2 pb-1.5 text-xs leading-tight",
                   on ? "text-info-text" : "text-muted-foreground",
                 )}
               >
@@ -164,6 +164,7 @@ function BottomBar({ nav, tab }: { nav: GameNav; tab?: GameTab }) {
  * Phones: a bar at the bottom. Everywhere: the pages of the open tab as chips under it.
  */
 function Tabs({ nav, path }: { nav: GameNav; path: string }) {
+  const soonLabel = useTranslations("NavSoon")("soon");
   // Someone else's profile is not "Me": only ask for the player's accounts on a profile page.
   const onProfile = nav.tabs.some((t) => profileIn(path, t.mine));
   const accounts = useQuickAccounts(onProfile);
@@ -219,11 +220,14 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
       >
         <ScrollRow
           aria-label={nav.game}
-          className="mx-auto flex max-w-5xl xl:max-w-6xl 2xl:max-w-7xl items-center gap-1 overflow-x-auto px-4 text-sm whitespace-nowrap [scrollbar-width:none]"
+          className="mx-auto flex max-w-5xl items-center gap-1 overflow-x-auto px-4 text-sm whitespace-nowrap [scrollbar-width:none]"
         >
           <span className={cn("mr-3 shrink-0 py-3 font-semibold", nav.colorClass)}>{nav.short}</span>
-          {/* No closed doors (UI/UX review, 13/12): a tab waiting for a key is hidden until the key comes. */}
-          {nav.tabs.map((t) => t.soon ? null : (
+          {nav.tabs.map((t) => t.soon ? (
+            <span key={t.href} aria-disabled="true" title={soonLabel} className="-mb-px shrink-0 border-b-2 border-transparent px-3.5 py-3 text-muted-foreground/60">
+              {t.label}
+            </span>
+          ) : (
             <Link
               key={t.href}
               href={t.href}
@@ -255,14 +259,18 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
       {tab?.links && tab.links.length > 1 && (
         <ScrollRow
           aria-label={tab.label}
-          className="mx-auto flex max-w-5xl xl:max-w-6xl 2xl:max-w-7xl gap-1.5 overflow-x-auto px-4 py-2 whitespace-nowrap [scrollbar-width:none] md:pt-0 md:pb-3"
+          className="mx-auto flex max-w-5xl gap-1.5 overflow-x-auto px-4 py-2 whitespace-nowrap [scrollbar-width:none] md:pt-0 md:pb-3"
         >
           {tab.links.map((l, i) => (
             <Fragment key={l.href}>
               {l.group && l.group !== tab.links![i - 1]?.group && (
                 <span className={cn("shrink-0 self-center py-1.5 text-xs font-semibold tracking-wide text-info-text uppercase", i > 0 && "ml-2 border-l border-border pl-3")}>{l.group}</span>
               )}
-              {l.soon ? null : (
+              {l.soon ? (
+            <span aria-disabled="true" title={soonLabel} className="shrink-0 rounded-lg px-3 py-1.5 text-sm text-muted-foreground/60">
+              {l.label}
+            </span>
+          ) : (
             <Link
               href={l.href}
               aria-current={l === link ? "page" : undefined}
@@ -289,8 +297,7 @@ function CurrentTabs({ nav }: { nav: GameNav }) {
 
 export function GameTabs({ nav }: { nav: GameNav }) {
   return (
-    // Large screens: the tabs stay under the header while the page scrolls (UI/UX review, 13/12).
-    <div className="-mt-10 mb-8 mx-[calc(50%-50vw)] max-md:-mt-6 max-md:mb-6 md:sticky md:top-[81px] md:z-20 md:bg-background/90 md:backdrop-blur-md">
+    <div className="-mt-10 mb-8 mx-[calc(50%-50vw)] max-md:-mt-6 max-md:mb-6">
       <Suspense fallback={<Tabs nav={nav} path="" />}>
         <CurrentTabs nav={nav} />
       </Suspense>

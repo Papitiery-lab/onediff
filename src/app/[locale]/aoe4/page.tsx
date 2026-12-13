@@ -78,7 +78,7 @@ async function LastGames() {
                 CARD,
                 // The latest game carries the logo's stacked shadow: the one highlighted block of the screen.
                 i === 0 && "logo-stack",
-                "relative flex flex-col overflow-hidden p-4 pl-5 transition-[transform,box-shadow] duration-150 hover:-translate-y-1 motion-reduce:hover:translate-y-0",
+                "relative overflow-hidden p-[18px] pl-[22px] transition-[transform,box-shadow] duration-150 hover:-translate-y-1 motion-reduce:hover:translate-y-0",
                 "before:absolute before:inset-y-0 before:left-0 before:w-1",
                 win && "before:bg-success before:shadow-[0_0_16px_var(--success)] hover:shadow-[0_0_0_1px_rgb(20_196_180/0.4),0_12px_30px_rgb(20_196_180/0.12)]",
                 loss && "before:bg-danger before:shadow-[0_0_16px_var(--danger)] hover:shadow-[0_0_0_1px_rgb(255_106_85/0.4),0_12px_30px_rgb(255_106_85/0.12)]",
@@ -95,7 +95,7 @@ async function LastGames() {
                 </span>
                 <GameWhen iso={game.started_at} duration={game.duration} />
               </span>
-              <span className="mt-3 flex items-center gap-2.5 font-semibold">
+              <span className="mt-3.5 flex items-center gap-2.5 font-semibold">
                 {me && (
                   <img
                     src={flagSrc(me.civilization)}
@@ -109,29 +109,24 @@ async function LastGames() {
                 <span className="truncate">{game.map}</span>
               </span>
               <span className="block text-[13px] text-muted-foreground">{modeLabel(game.kind, lang)}</span>
-              {/* Compact card (UI/UX review, 13/12): no empty rows when a game has no units or titles to show. */}
-              {d?.topUnits.length ? (
-              <span className="mt-3 flex gap-1.5">
-                {d.topUnits.map((u) => {
+              <span className="my-3.5 flex h-[34px] gap-1.5">
+                {d?.topUnits.map((u) => {
                   const src = unitIcon(icons, u.key, me?.civilization, u.pbgid);
                   return src ? (
                     <img key={u.key} src={src} alt={u.label} title={`${u.count} × ${u.label}`} width={34} height={34} className="size-[34px] rounded-md border border-border" />
                   ) : null;
                 })}
               </span>
-              ) : null}
               {/* Titles earned in the game (MVP first), as in the history. */}
-              {d?.titles.length ? (
-              <span className="mt-2.5 flex flex-wrap gap-1.5">
-                {[...d.titles]
+              <span className="mb-3 flex min-h-[22px] flex-wrap gap-1.5">
+                {[...(d?.titles ?? [])]
                   .sort((a, b) => Number(b.id === "mvp") - Number(a.id === "mvp"))
                   .slice(0, 3)
                   .map((ti) => (
                     <TitleTag key={ti.id} id={ti.id} label={digestLabel(ti.label, lang)} good={ti.good} help={titleHelp(ti.id, lang)} />
                   ))}
               </span>
-              ) : null}
-              <span className="mt-3 flex items-center justify-between gap-2 border-t border-border pt-3">
+              <span className="flex items-center justify-between gap-2 border-t border-border pt-3">
                 {d?.rating != null ? <ScoreBox score={d.rating} axes={d.ratingAxes} tip={{ align: "left", placement: "top", compact: true }} /> : <span />}
                 {diff !== null && <EloPill diff={diff} />}
               </span>
@@ -150,8 +145,7 @@ function TierContext({ patch, level }: { patch: string; level: string }) {
   const t = useTranslations("Aoe4Home");
   return (
     <div className="flex flex-wrap gap-1.5 px-5 pb-2">
-      {/* The build number (12465) means nothing to a player: the stats are always the current patch. */}
-      {[t("ranked1v1"), level, patch ? t("patchCurrent") : ""].filter(Boolean).map((x) => (
+      {[t("ranked1v1"), level, t("patch", { patch })].map((x) => (
         <span key={x} className="rounded-md bg-info/12 px-2 py-0.5 text-xs font-semibold text-info-text">
           {x}
         </span>
@@ -205,22 +199,7 @@ async function DailyTip() {
     <section aria-labelledby="daily-tip" className={cn(CARD, "flex flex-col gap-2 p-5")}>
       <h2 id="daily-tip" className="text-xl font-bold tracking-tight">{t("dailyTip")}</h2>
       {tip.civs.length > 0 && <p className="text-xs font-medium text-muted-foreground">{tip.civs.map((c) => civLabel(c, lang)).join(", ")}</p>}
-      {(() => {
-        // A wall of text cut on its arrows: the lead, then three points at most (UI/UX review, 13/12).
-        const [lead, ...points] = (lang === "en" ? (tip.en ?? tip.fr) : tip.fr).split(/\s*→\s*/);
-        return (
-          <>
-            <p className="leading-relaxed">{lead}</p>
-            {points.length > 0 && (
-              <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed">
-                {points.slice(0, 3).map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-            )}
-          </>
-        );
-      })()}
+      <p className="leading-relaxed">{lang === "en" ? (tip.en ?? tip.fr) : tip.fr}</p>
       <a href={tip.link} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-brand-text hover:underline">
         {t("dailyWatch", { who: tip.who })}
       </a>
@@ -259,11 +238,7 @@ async function TierPreview() {
                     height={24}
                     className="h-6 w-9 rounded-[2px] object-cover"
                   />
-                  {/* The name under the flag: nobody knows 22 flags by heart (UI/UX review, 13/12). */}
-                  <span className="grid leading-tight">
-                    <span className="max-w-28 truncate text-xs">{civLabel(c.civilization, lang)}</span>
-                    <span className="font-mono tabular-nums">{pct(c.win_rate, lang)}</span>
-                  </span>
+                  <span className="font-mono tabular-nums">{pct(c.win_rate, lang)}</span>
                 </Link>
               ))}
             </div>
@@ -306,13 +281,12 @@ async function TournamentsBox() {
         >
           <span className="text-[13px] text-muted-foreground">{dateRange(tour.start, tour.start, lang) ?? tour.dates}</span>
           <span className="truncate">{tour.name}</span>
-          <span title={t("tierHelp")} className={cn("rounded-[5px] bg-muted px-1.5 py-0.5 text-xs font-extrabold", letter(tour.tier) === "S" ? "text-brand-text" : "text-mustard")}>
+          <span className={cn("rounded-[5px] bg-muted px-1.5 py-0.5 text-xs font-extrabold", letter(tour.tier) === "S" ? "text-brand-text" : "text-mustard")}>
             {letter(tour.tier)}
           </span>
         </Link>
       ))}
       {!live && next.length === 0 && <p className="text-sm text-muted-foreground">{t("noTournament")}</p>}
-      {next.length > 0 && <p className="text-xs text-muted-foreground">{t("tierHelp")}</p>}
     </>
   );
 }
@@ -367,6 +341,10 @@ export default async function Aoe4Home() {
         <LastGames />
       </Suspense>
 
+      <Suspense fallback={null}>
+        <DailyTip />
+      </Suspense>
+
       <section className="grid gap-4 lg:grid-cols-[1.35fr_1fr]">
         <div className={CARD}>
           <div className="px-5 pt-5">
@@ -383,11 +361,6 @@ export default async function Aoe4Home() {
           </Suspense>
         </div>
       </section>
-
-      {/* Key data first, the tip after (UI/UX review, 13/12). */}
-      <Suspense fallback={null}>
-        <DailyTip />
-      </Suspense>
 
       <Suspense fallback={null}>
         <LatestVideos />

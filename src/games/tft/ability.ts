@@ -83,11 +83,6 @@ export function parseAbility(text: string | null | undefined, star: number): Abi
   const fx: AbilityFx = { hits: [], shield: null, heal: null, stun: 0, buff: null };
   if (!text) return fx;
   for (const s of sentences(text)) {
-    // "If in the flow, instead launch a heart...": an alternative to the main effect, not an addition.
-    if (/\binstead\b/i.test(s) && /^(?:If|Every \d+(?:st|nd|rd|th))\b/i.test(s.trim())) continue;
-    // "Every 3rd cast, ...": it happens once in N casts, so one Nth of a hit on average.
-    const nth = s.trim().match(/^Every (\d+)(?:st|nd|rd|th) cast\b/i);
-    const damageStart = fx.hits.length;
     const damage = [...s.matchAll(/(magic|physical|true)\s+(?:bonus\s+)?damage/gi)];
     let from = 0;
     for (const d of damage) {
@@ -99,39 +94,28 @@ export function parseAbility(text: string | null | undefined, star: number): Abi
       if (isEmpty(amount)) continue;
       const type = d[1].toLowerCase() as Hit["type"];
       const each = /each/i.test(s);
-      const countM = each ? s.match(new RegExp(String.raw`(?:^|[\s(])(${GROUP})(?:-part)?\s+(?:bonus\s+)?(?:[a-z-]+\s+)?([a-z-]+s)\b`, "i")) : null;
+      const countM = each ? s.match(new RegExp(String.raw`(?:^|[\s(])(${GROUP})(?:-part)?\s+(?:bonus\s+)?([a-z-]+s)\b`, "i")) : null;
       const noun = countM?.[2]?.toLowerCase() ?? "";
       const read = countM && !/^(hexes|seconds|enemies|allies|attacks|casts|stacks|times)$/.test(noun) ? Math.min(40, Math.max(1, Math.round(starValue(countM[1], star)))) : 0;
       const count = read || (each ? projectileCount(text, s) : 1);
       const within = s.match(/within (\d+) hex/i) ?? s.match(/in an? (\d+) hex (?:area|radius|circle|zone)/i) ?? s.match(/in a (\d+) hex/i);
       const near = s.match(/(\d+) (?:nearest|closest|nearby)(?: \w+)? enem/i) ?? s.match(/up to (\d+) (?:nearby|nearest)? ?enem/i);
-      const bounce = s.match(/bouncing until damaging enemies (\d+) times, reducing its damage by (\d+)% each hit(?: \(Minimum damage: (\d+)%\))?/i) ?? text.match(/bouncing until damaging enemies (\d+) times, reducing its damage by (\d+)% each hit(?: \(Minimum damage: (\d+)%\))?/i);
-      let bounced = count;
-      if (bounce && count === 1) {
-        // A ricochet that loses a share of its damage on each hit: the sum of the damage of every hit, in first-hit units.
-        const keep = 1 - Number(bounce[2]) / 100;
-        const floor = Number(bounce[3] ?? 0) / 100;
-        bounced = 0;
-        for (let k = 0; k < Number(bounce[1]); k++) bounced += Math.max(floor, keep ** k);
-        bounced = Math.round(bounced * 100) / 100;
-      }
       fx.hits.push({
         type,
         amount,
-        count: bounced,
+        count,
         radius: within ? Number(within[1]) : /adjacent/i.test(s) ? 1 : 0,
         adjacent: /adjacent/i.test(s),
         targets: near ? Number(near[1]) : 1,
         allEnemies: /all enemies|every enemy/i.test(s) && !/within|adjacent/i.test(s),
       });
     }
-    if (nth && Number(nth[1]) > 1) for (const h of fx.hits.slice(damageStart)) h.count /= Number(nth[1]);
     const shield = s.match(/(?:gain|grant)s?\s+([^.]*?)\s*(?:as\s+)?shield(?:\s+for\s+(\d+(?:\.\d+)?)\s*seconds?)?/i);
     if (shield && !fx.shield) {
       const amount = parseAmount(shield[1], star);
       if (!isEmpty(amount)) fx.shield = { amount, seconds: shield[2] ? Number(shield[2]) : 4 };
     }
-    const heal = s.match(/\bheal(?:s|ing)?\s+(?:for\s+)?([^.,]*?)\s*(?:\bhealth\b|\bover\b|\band\b|,|\.|$)/i);
+    const heal = s.match(/\bheal(?:s|ing)?\s+(?:for\s+)?([^.]*?)\s*(?:health|hp|over|and|,|$)/i);
     if (heal && !fx.heal && !/allies|ally/i.test(heal[0])) {
       const amount = parseAmount(heal[1], star);
       if (!isEmpty(amount)) fx.heal = amount;
@@ -152,18 +136,4 @@ export function parseAbility(text: string | null | undefined, star: number): Abi
 /** Value of an amount for a caster. Ability power counts from a base of 100. */
 export function evalAmount(a: Amount, c: { ad: number; ap: number; maxHp: number }): number {
   return (a.ad / 100) * c.ad + (a.ap / 100) * (100 + c.ap) + (a.maxHp / 100) * c.maxHp + a.flat;
-}
-
-/**
- * Seconds between two casts for champions that cast on a timer instead of filling mana ("Cannot attack, instead every 3 seconds",
- * "Every 4 seconds, cast", "Every second, zap"). Null for the others.
- */
-export function castPeriod(text: string | null | undefined, mana: number): number | null {
-  if (!text) return null;
-  const noAttack = /cannot attack/i.test(text);
-  if (!noAttack && mana >= 10) return null;
-  const m = text.match(/every (\d+(?:\.\d+)?|second)\s*(?:seconds?)?\s*,?\s*(?:instead\s*,?\s*)?(?:cast|zap|gain|deal|fire)/i) ?? text.match(/instead every (\d+(?:\.\d+)?) seconds/i);
-  if (!m) return null;
-  const v = m[1] === "second" ? 1 : Number(m[1]);
-  return v > 0 && v <= 10 ? v : null;
 }
