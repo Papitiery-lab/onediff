@@ -19,7 +19,8 @@ const LEAGUES = [
   { id: "or", fr: "Or", en: "Gold", from: 700, to: 999 },
   { id: "platine", fr: "Platine", en: "Platinum", from: 1000, to: 1199 },
   { id: "diamant", fr: "Diamant", en: "Diamond", from: 1200, to: 1399 },
-  { id: "conquerant", fr: "Conquérant", en: "Conqueror", from: 1400, to: 99999 },
+  { id: "conquerant", fr: "Conquérant I à III", en: "Conqueror I-III", from: 1400, to: 1699 },
+  { id: "conquerant4", fr: "Conquérant IV", en: "Conqueror IV", from: 1700, to: 99999 },
 ] as const;
 type League = (typeof LEAGUES)[number];
 const DEFAULT_LEVEL = "plus-bronze";
@@ -148,7 +149,7 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
   const levelLabel = league ? (plus ? t("andAbove", { league: name(league) }) : name(league)) : t("allRanks");
   const href = (niveau: string) => withParams(PATH, { ...base, civ: sp.civ }, { niveau: niveau === DEFAULT_LEVEL ? undefined : niveau });
   const leagueItems = LEAGUES.map((x) => ({ value: x.id, label: name(x), href: href(x.id) }));
-  const plusItems = [{ value: DEFAULT_LEVEL, label: t("allRanks"), href: href(DEFAULT_LEVEL) }, ...LEAGUES.slice(1, 5).map((x) => ({ value: `plus-${x.id}`, label: t("andAbove", { league: name(x) }), href: href(`plus-${x.id}`) }))];
+  const plusItems = [{ value: DEFAULT_LEVEL, label: t("allRanks"), href: href(DEFAULT_LEVEL) }, ...LEAGUES.slice(1, 6).map((x) => ({ value: `plus-${x.id}`, label: t("andAbove", { league: name(x) }), href: href(`plus-${x.id}`) }))];
   const peak = Math.max(...ladder.players.map((p) => p.count), 1);
   const total = ladder.players.reduce((s, p) => s + p.count, 0);
   const marks = [500, 800, 1000, 1200, 1400, 1600, 1800, 2000].map((r) => ({ r, p: ladder.players.find((x) => x.from === r) })).filter((m) => m.p);
