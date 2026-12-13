@@ -105,6 +105,12 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("Analyse de partie", "Game analysis"),
+        items: [
+          b("« Où vont les ressources » compte maintenant les unités tuées et perdues comme le tableau de fin de partie : plus d'écart entre les deux blocs.", "“Where resources go” now counts units killed and lost like the end-of-game table: no more gap between the two blocks."),
+        ],
+      },
+      {
         title: b("Version anglaise", "English version"),
         items: [
           b("Les conseils de créateurs AoE IV, LoL et HotS ont maintenant leurs titres et le conseil du jour en anglais (les étapes détaillées restent en français pour l'instant).", "Creator tips for AoE IV, LoL and HotS now have English titles and the tip of the day (detailed steps stay in French for now)."),
