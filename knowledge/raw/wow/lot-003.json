@@ -7,7 +7,7 @@
   "context": "WoW Forever, guerrier Armes, PvP (arbres de talents annoncés, partiel)",
   "steps": [
    "Prendre le socle Armes avec au moins un point dans Improved Slam et Spearing Strike",
-   "Mettre au moins un point dans Improved Hamstring pour pouvoir immobiliser la cible",
+   "Mettre de préférence un point (facultatif) dans Improved Hamstring pour pouvoir immobiliser la cible",
    "Prendre Booming Voice puis Piercing Howl côté Fureur",
    "Ajuster les points libres entre Enrage, Iron Will (surtout en orc) et Blood Craze"
   ],
@@ -19,7 +19,8 @@
    "talents",
    "pvp"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "CnE4LsUoAZA",
@@ -30,7 +31,7 @@
   "steps": [
    "Commencer par Improved Rend, Deflection et Improved Overpower",
    "Prendre Anger Management, Deep Wounds et les talents Slam",
-   "Aller ensuite en Fureur pour Booming Voice, Unbridled Wrath, Enrage ou Blood Craze",
+   "Aller ensuite en Fureur pour Booming Voice ou Unbridled Wrath, puis Enrage et Blood Craze",
    "Dépenser les derniers points dans Execute ou Improved Bloodrage",
    "En PvE, déplacer les points de Deflection vers Improved Heroic Strike"
   ],
@@ -42,7 +43,8 @@
    "talents",
    "leveling"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "CnE4LsUoAZA",
@@ -59,7 +61,8 @@
    "pvp",
    "burst"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "DfejDtsfFsk",
@@ -82,7 +85,8 @@
    "talents",
    "leveling"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "DfejDtsfFsk",
@@ -93,7 +97,7 @@
   "steps": [
    "Prioriser les talents de main gauche et de soins avant de compléter Enrage",
    "Aller chercher Death Wish, Flurry et Bloodthirst dès que possible",
-   "Placer au moins 31 à 34 points en Fureur avant d'aller en Armes",
+   "Placer au moins 33 à 34 points en Fureur avant d'aller en Armes",
    "Ajouter Impale seulement quand le taux de critique le justifie"
   ],
   "fr": "En ambidextrie, tout investir d'abord en Fureur (main gauche, soins, Enrage), viser Bloodthirst au plus tôt et ne toucher aux Armes qu'ensuite.",
@@ -104,7 +108,8 @@
    "ambidextrie",
    "leveling"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "DfejDtsfFsk",
@@ -126,7 +131,8 @@
    "pvp",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "DfejDtsfFsk",
@@ -142,7 +148,8 @@
    "fureur",
    "overpower"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "VdPGFPboww0",
@@ -152,7 +159,7 @@
   "context": "WoW Forever, guerrier Protection, leveling sans Piercing Howl",
   "steps": [
    "Remplacer Booming Voice et Piercing Howl par Unbridled Wrath",
-   "Mettre quatre à cinq points dans Enrage",
+   "Mettre quatre points dans Enrage",
    "Aller chercher cinq points de parade (Deflection)",
    "Transférer des points d'Improved Sunder Armor, voire d'Improved Bloodrage, vers Anticipation",
    "Finir Improved Thunder Clap"
@@ -165,7 +172,8 @@
    "talents",
    "leveling"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "VdPGFPboww0",
@@ -187,7 +195,8 @@
    "pvp",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "VdPGFPboww0",
@@ -204,7 +213,8 @@
    "mage",
    "silence"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "VdPGFPboww0",
@@ -221,7 +231,8 @@
    "menace",
    "donjon"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "VdPGFPboww0",
@@ -237,7 +248,8 @@
    "impale",
    "critique"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "yTF3PA0EyMg",
@@ -262,7 +274,8 @@
    "talents",
    "leveling"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "yTF3PA0EyMg",
@@ -278,7 +291,8 @@
    "macro",
    "protection"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "yTF3PA0EyMg",
@@ -294,7 +308,8 @@
    "piercing howl",
    "contrôle"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "cOr82Q8Leq0",
@@ -311,7 +326,8 @@
    "duel",
    "silence"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "cOr82Q8Leq0",
@@ -328,7 +344,8 @@
    "défensif",
    "duel"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "j9vmj1WH0Is",
@@ -351,7 +368,8 @@
    "ptr",
    "set"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "j9vmj1WH0Is",
@@ -372,7 +390,8 @@
    "ptr",
    "meteor"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "j9vmj1WH0Is",
@@ -389,7 +408,8 @@
    "ptr",
    "aoe"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "j9vmj1WH0Is",
@@ -405,7 +425,8 @@
    "impie",
    "ptr"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "j9vmj1WH0Is",
@@ -422,7 +443,8 @@
    "ptr",
    "burst"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "LaX_pfeF_YQ",
@@ -443,7 +465,8 @@
    "assassinat",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "LaX_pfeF_YQ",
@@ -466,7 +489,8 @@
    "assassinat",
    "rotation"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "LaX_pfeF_YQ",
@@ -481,7 +505,8 @@
    "voleur",
    "points de combo"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "LaX_pfeF_YQ",
@@ -497,7 +522,8 @@
    "statistiques",
    "équipement"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "LaX_pfeF_YQ",
@@ -513,7 +539,8 @@
    "poisons",
    "raid"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "vZcg0z00X30",
@@ -536,7 +563,8 @@
    "boss",
    "adds"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "vZcg0z00X30",
@@ -552,7 +580,8 @@
    "adds",
    "survie"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "vZcg0z00X30",
@@ -567,7 +596,8 @@
    "raid",
    "tank"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "vZcg0z00X30",
@@ -589,7 +619,8 @@
    "soins",
    "orbes"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "vZcg0z00X30",
@@ -610,7 +641,8 @@
    "boss",
    "bloodlust"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "45LBv6YijrQ",
@@ -625,7 +657,8 @@
    "mythique+",
    "équipement"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "mYt-nBOsKus",
@@ -641,7 +674,8 @@
    "discipline",
    "mythique+"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "NARw20LSu00",
@@ -650,15 +684,16 @@
   "title": "Spécialisations fortes à la sortie de 12.1.5",
   "context": "Midnight saison 2, patch 12.1.5, mythique+ et raid mythique",
   "steps": [],
-  "fr": "Armes, mage Arcanes, DK Sang et paladin Sacré sont forts en clés comme en raid ; Augmentation et Dévastation brillent en raid mais peu en mythique+.",
-  "en": "Arms, Arcane Mage, Blood DK and Holy Paladin are strong in both keys and raid; Augmentation and Devastation shine in raid but not in M+.",
+  "fr": "Armes, mage Arcanes et DK Sang sont forts en clés comme en raid ; le paladin Sacré domine en clés et reste très joué en raid, sans y être le plus performant ; Augmentation et Dévastation brillent en raid mais peu en mythique+.",
+  "en": "Arms, Arcane Mage and Blood DK are strong in both keys and raid; Holy Paladin dominates keys and is still widely played in raid without being a top performer there; Augmentation and Devastation shine in raid but not in M+.",
   "tags": [
    "méta",
    "composition",
    "mythique+",
    "raid"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "peDmFfrUZeg",
@@ -680,7 +715,8 @@
    "talents",
    "mythique+"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "peDmFfrUZeg",
@@ -696,7 +732,8 @@
    "priorité",
    "mythique+"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "peDmFfrUZeg",
@@ -712,7 +749,8 @@
    "composition",
    "burst"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "0fhrcnCfW-A",
@@ -733,7 +771,8 @@
    "saison 2",
    "équipement"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "0fhrcnCfW-A",
@@ -749,7 +788,8 @@
    "équipement",
    "jet bonus"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "0fhrcnCfW-A",
@@ -758,14 +798,15 @@
   "title": "Jet bonus sur les derniers boss",
   "context": "Retail saison 2, raid",
   "steps": [],
-  "fr": "Utiliser le jet bonus sur les derniers boss, même en Héroïque, permet de viser une version Mythique des meilleurs bijoux et armes ; le bijou clé des soigneurs est sur le premier boss.",
-  "en": "Using the bonus roll on the last bosses, even on Heroic, can yield a Mythic version of the best trinkets and weapons; the key healer trinket is on the first boss.",
+  "fr": "Utiliser le jet bonus sur les derniers boss, même en Héroïque, permet de viser une version Mythique des meilleurs bijoux et armes ; le meilleur bijou de soigneur pour le Mythique+ est sur le premier boss.",
+  "en": "Using the bonus roll on the last bosses, even on Heroic, can yield a Mythic version of the best trinkets and weapons; the best healer trinket for Mythic+ is on the first boss.",
   "tags": [
    "raid",
    "jet bonus",
    "bijoux"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "2p8ovIPPcMg",
@@ -781,6 +822,7 @@
    "addons",
    "sauvegarde"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  }
 ]

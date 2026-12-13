@@ -9,7 +9,8 @@
   "fr": "Quand tes premiers lanciers arrivent chez un Saint-Empire qui n'a qu'un prélat, frappe le prélat plutôt que les villageois. Sans lui, les villageois ne sont plus boostés et chaque seconde passée à se défendre retarde son passage d'âge.",
   "en": "When your first spearmen reach an HRE player with a single prelate, hit the prelate rather than the villagers. Without it the villagers lose their boost, and every second spent defending delays the age-up.",
   "tags": ["saint-empire", "ottomans", "harcelement", "prelat", "age-sombre"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "P5zcO5G6vh4",
@@ -28,7 +29,8 @@
   "fr": "Sur une carte riche en reliques, le Saint-Empire veut ses prélats tôt, un maximum de reliques et un passage impérial rapide. Le palais de Souabe donne une économie qui s'améliore avec le temps et les défenses rendent la base très difficile à casser.",
   "en": "On a relic-rich map, HRE wants early prelates, as many relics as possible and a fast Imperial. The Palace of Swabia gives an economy that keeps growing, and the defenses make the base very hard to break.",
   "tags": ["saint-empire", "reliques", "imperial", "souabe", "defense"],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "P5zcO5G6vh4",
@@ -46,7 +48,8 @@
   "fr": "Contre un Saint-Empire retranché en Impérial, la meilleure condition de victoire est souvent les sites sacrés et le raid des fermes, pas l'attaque frontale des défenses. Il faut garder des unités sur les sites pour qu'il ne puisse pas les décapturer.",
   "en": "Against an HRE turtling in Imperial, the best win condition is often sacred sites and raiding farms, not a frontal attack on the defenses. Keep units on the sites so he can't decap them.",
   "tags": ["saint-empire", "ottomans", "sites-sacres", "contre", "raid"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "P5zcO5G6vh4",
@@ -58,7 +61,8 @@
   "fr": "Quand l'ennemi attaque un bâtiment défensif clé, envoie tout de suite des villageois réparer et utilise la réparation d'urgence dès le début de l'assaut, pas quand il est presque détruit. Gagner 30 secondes peut suffire à ce que la capacité revienne.",
   "en": "When the enemy hits a key defensive building, send villagers to repair right away and use emergency repairs at the start of the assault, not when it's almost dead. Buying 30 seconds can be enough for the ability to come back.",
   "tags": ["defense", "reparation", "saint-empire", "imperial"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "P5zcO5G6vh4",
@@ -70,7 +74,8 @@
   "fr": "Une armée environ deux fois plus nombreuse tue l'adversaire si vite qu'elle ne perd presque rien. Si tu peux en plus remplacer tes pertes au front à temps, l'écart devient très dur à rattraper.",
   "en": "An army roughly twice the size kills the opponent so fast that it barely loses anything. If you can also replace losses at the front in time, the gap becomes very hard to close.",
   "tags": ["armee", "masse-critique", "bataille", "general"],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "P5zcO5G6vh4",
@@ -82,7 +87,8 @@
   "fr": "Si l'adversaire tient des sites sacrés, cherche le moment où son armée est occupée ailleurs pour envoyer une petite troupe décapturer. Même en perdant le combat suivant, tu gagnes du temps si tu joues la fin de partie.",
   "en": "If the opponent holds sacred sites, look for the moment his army is busy elsewhere and send a small group to decap. Even if you lose the next fight, you buy time when you're the one scaling.",
   "tags": ["sites-sacres", "decapture", "timing", "defense"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "P5zcO5G6vh4",
@@ -94,7 +100,8 @@
   "fr": "Quand tu vois des mangonneaux adverses sortis de leur protection, envoie tes lanciers dessus : ils les détruisent très vite. À l'inverse, garde toujours tes propres mangonneaux derrière ta ligne.",
   "en": "When you see enemy mangonels out of position, send your spearmen at them: they shred them. Conversely, always keep your own mangonels behind your line.",
   "tags": ["mangonneau", "lanciers", "siege", "general"],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "XKJluYl3cuw",
@@ -112,7 +119,8 @@
   "fr": "Contre une tour posée chez toi par des Vikings, il ne sert à rien de rester sur place : passe l'âge vite et sors l'infanterie légère écossaise, bon marché et très forte contre les bâtiments, pour détruire la tour.",
   "en": "Against a Viking tower placed in your base, don't stall: age up fast and make the cheap Scottish light infantry, which is very strong against buildings, to burn the tower down.",
   "tags": ["ecossais", "vikings", "rush-tour", "contre", "feodal"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "XKJluYl3cuw",
@@ -124,7 +132,8 @@
   "fr": "Une masse d'archers sortie loin de la base sans infanterie de mêlée devant se fait plonger par les cavaliers et perd beaucoup d'unités. Garde quelques fantassins ou lanciers devant tes archers quand tu t'éloignes.",
   "en": "An archer mass far from home without melee infantry in front gets dived by horsemen and loses a lot. Keep some infantry or spearmen in front of your archers when moving out.",
   "tags": ["archers", "cavaliers", "composition", "ecossais"],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "XKJluYl3cuw",
@@ -142,7 +151,8 @@
   "fr": "Les Écossais peuvent jouer défensif, distraire l'adversaire avec un raid pendant le passage d'âge, puis prendre l'avantage technologique à l'âge impérial. Une fois en avance d'un âge, l'infanterie améliorée gagne les combats et l'infanterie légère rase l'économie.",
   "en": "Scots can play defensively, distract the opponent with a raid while aging up, then take the tech lead in Imperial. Once an age ahead, upgraded infantry wins fights and the light infantry razes the economy.",
   "tags": ["ecossais", "imperial", "raid", "plan", "infanterie"],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "XKJluYl3cuw",
@@ -159,7 +169,8 @@
   "fr": "Les arbalétriers en kiting répondent bien à l'infanterie lourde écossaise, mais pas à leur infanterie légère. Être en retard d'un âge et perdre ses combats rend le retour très difficile.",
   "en": "Kiting crossbows answer Scottish heavy infantry well, but not their light infantry. Being an age behind while losing fights makes a comeback very hard.",
   "tags": ["vikings", "ecossais", "arbaletriers", "contre", "kiting"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "XKJluYl3cuw",
@@ -171,7 +182,8 @@
   "fr": "Quand tu vois des bosquets sacrés vikings sur la carte, va les détruire : ils font apparaître des berserkers gratuits en continu. Les supprimer coupe une grosse source d'armée.",
   "en": "When you see Viking sacred groves on the map, go destroy them: they keep spawning free berserkers. Removing them cuts a big source of army.",
   "tags": ["vikings", "berserkers", "bosquet-sacre", "raid"],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "XKJluYl3cuw",
@@ -183,7 +195,8 @@
   "fr": "Les berserkers se soignent quand leurs points de vie baissent, ce qui les rend durs à achever même avec beaucoup d'archers. Concentre les tirs pour finir chaque unité plutôt que d'étaler les dégâts.",
   "en": "Berserkers heal when their health gets low, which makes them hard to finish even with many archers. Focus fire to finish each unit instead of spreading damage.",
   "tags": ["vikings", "berserkers", "archers", "focus"],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "9FXq1Dqd-O4",
@@ -204,7 +217,8 @@
   "fr": "Ouverture avide où le Matsuri booste le bois pour produire des archers yumi en masse. Les Yatai donnent assez de nourriture passive pour garder presque tous les villageois au bois. À réserver contre des civilisations qui ne rushent pas tôt.",
   "en": "Greedy opening where the Matsuri boosts wood to mass yumi archers. Yatai give enough passive food to keep almost every villager on wood. Only use it against civs that don't rush early.",
   "tags": ["sengoku", "yumi", "archers", "build", "feodal"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "9FXq1Dqd-O4",
@@ -223,7 +237,8 @@
   "fr": "Contre une civilisation qui rushe, le Sengoku doit rester prudent : Matsuri sous le centre-ville, deux Yatai seulement et une tour sur l'or. Un rush tour est moins efficace car le Sengoku peut miner la pierre et toucher quand même de l'or.",
   "en": "Against a rushing civ, Sengoku must stay careful: Matsuri under the TC, only two Yatai and a tower on gold. A tower rush is less effective because Sengoku can mine stone and still get gold.",
   "tags": ["sengoku", "mongols", "rush-lanciers", "rush-tour", "contre"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "9FXq1Dqd-O4",
@@ -242,7 +257,8 @@
   "fr": "Le Sengoku s'appuie sur des Yatai bien placés : il faut les harceler tôt et souvent. Ce build n'est pas un âge des châteaux rapide, donc un deuxième centre-ville défensif combiné à des raids permet de prendre l'avantage.",
   "en": "Sengoku relies on well-placed Yatai: harass them early and often. This build isn't a fast castle, so a defensive second TC combined with raids lets you take the lead.",
   "tags": ["sengoku", "contre", "yatai", "raid", "double-tc"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "9FXq1Dqd-O4",
@@ -254,7 +270,8 @@
   "fr": "Avec un jeu archers, choisis le domaine du clan Oda : c'est lui qui donne l'armure à distance supplémentaire. Le domaine donne aussi une unité de type chevalier qui accélère l'attaque des unités proches de 10 % et accélère la production des bâtiments autour.",
   "en": "With an archer play, pick the Oda clan estate: it's the one that gives extra ranged armor. The estate also gives a knight-type unit that speeds up nearby units' attack by 10% and speeds up production of buildings around it.",
   "tags": ["sengoku", "clan-oda", "archers", "amelioration"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "9FXq1Dqd-O4",
@@ -266,7 +283,8 @@
   "fr": "Le Sengoku gagne de la pierre passive en minant l'or et de l'or passif en minant la pierre. La pierre se revend mieux que le bois au marché, donc miner la pierre et la vendre perd très peu.",
   "en": "Sengoku gets passive stone while mining gold and passive gold while mining stone. Stone sells better than wood at the market, so mining and selling stone loses very little.",
   "tags": ["sengoku", "economie", "marche", "pierre"],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "9FXq1Dqd-O4",
@@ -278,7 +296,8 @@
   "fr": "Quand tu as une vingtaine d'archers ou plus avec l'armure à distance et que l'adversaire n'a ni tours ni unités près de son monument, plonge sur ses archers et ses villageois. Attendre lui laisse le temps d'améliorer ses unités.",
   "en": "When you have twenty-plus archers with ranged armor and the opponent has no towers or units near his landmark, dive his archers and villagers. Waiting gives him time to upgrade.",
   "tags": ["archers", "plonger", "timing", "feodal"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "A7YMKoYZ8Zk",
@@ -299,7 +318,8 @@
   "fr": "Les villageois vikings étant gratuits, pas besoin de nourriture pour produire : on met tout au bois et à la pierre pour poser un deuxième centre-ville vers 5 minutes. L'éclaireur décide de la suite.",
   "en": "Since Viking villagers are free, no food is needed to produce: put everything on wood and stone to drop a second TC around 5 minutes. The scout decides what comes next.",
   "tags": ["vikings", "double-tc", "build", "feodal", "economie"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "A7YMKoYZ8Zk",
@@ -317,7 +337,8 @@
   "fr": "Si l'adversaire attaque après le double centre-ville, on ne sort pas : bois sécurisé, or passif, piquiers et archers en défense. Les améliorations de la forge profitent aussi aux tirs des centres-villes.",
   "en": "If the opponent attacks after the double TC, don't move out: safe wood, passive gold, spearmen and archers on defense. Blacksmith upgrades also boost the TCs' arrows.",
   "tags": ["vikings", "defense", "double-tc", "contre", "feodal"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "A7YMKoYZ8Zk",
@@ -329,7 +350,8 @@
   "fr": "L'unité défensive viking gagne dégâts et vitesse près des bâtiments alliés et donne de l'armure aux villageois, mais devient lente et faible loin de chez toi. Ne l'emmène pas en attaque ; place-en une sur chaque point de récolte pour protéger les villageois des raids.",
   "en": "The Viking defensive unit gains damage and speed near allied buildings and gives villagers armor, but becomes slow and weak away from home. Don't take it on attacks; put one on each gathering spot to protect villagers from raids.",
   "tags": ["vikings", "defense", "villageois", "raid"],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "A7YMKoYZ8Zk",
@@ -346,7 +368,8 @@
   "fr": "Contre un adversaire qui passe vite l'âge des châteaux, les Vikings se murent et répondent avec le château de Valdemar, qui rend gratuite une technologie de murs très résistants. L'adversaire ne peut presque plus entrer.",
   "en": "Against a fast castle, Vikings wall up and answer with Valdemar Castle, which makes a very sturdy wall technology free. The opponent can barely get in.",
   "tags": ["vikings", "fast-castle", "murs", "contre", "chateaux"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "A7YMKoYZ8Zk",
@@ -358,7 +381,8 @@
   "fr": "Mélange beaucoup de piquiers et d'archers : une technologie fait produire du bois aux piquiers (environ 250 bois par minute avec 25 piquiers) et les archers deviennent très forts à l'âge des châteaux grâce à une pluie de flèches. L'armée peut se soigner sur les buissons de baies ; évite de le faire sur les cerfs, à garder pour la chasse. La cavalerie viking est moins bonne.",
   "en": "Mix many spearmen and archers: one tech makes spearmen produce wood (about 250 wood per minute with 25 spearmen) and archers get very strong in Castle Age with an arrow volley. The army can heal on berry bushes; avoid deer, keep them for hunting. Viking cavalry is weaker.",
   "tags": ["vikings", "composition", "piquiers", "archers", "soin"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "A7YMKoYZ8Zk",
@@ -370,7 +394,8 @@
   "fr": "Avec le contrôle de la carte, chasse beaucoup : récolter plus de 2000 nourriture de chasse débloque une saga qui augmente la récolte des villageois de 10 %. Six extensions de maisons longues débloquent une saga qui accélère la production de villageois de 20 %, mais ne la rushe pas si tu es attaqué. Le textile ne bloque pas la production de villageois.",
   "en": "With map control, hunt a lot: gathering over 2000 food from hunt unlocks a saga that boosts villager gathering by 10%. Six longhouse extensions unlock a saga that speeds villager production by 20%, but don't rush it if you're under attack. Textiles don't block villager production.",
   "tags": ["vikings", "sagas", "economie", "chasse"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "A7YMKoYZ8Zk",
@@ -382,7 +407,8 @@
   "fr": "Si tu sais que l'adversaire va t'attaquer tôt, lance un deuxième éclaireur dès le début : tu ramènes plus de moutons et tu restes en sécurité chez toi plus longtemps.",
   "en": "If you know the opponent will attack early, queue a second scout right away: you bring back more sheep and stay safe at home longer.",
   "tags": ["vikings", "eclaireur", "moutons", "debut-de-partie"],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "LfPIRVri0Co",
@@ -401,7 +427,8 @@
   "fr": "Contre les Vikings, le Delhi gagne en jouant féodal défensif : beaucoup d'archers boostés en vitesse d'attaque, des lanciers pour la cavalerie et des murs partout. Prendre les reliques et détruire les bosquets coupe les berserkers gratuits.",
   "en": "Against Vikings, Delhi wins with a defensive Feudal game: many attack-speed-boosted archers, spearmen for cavalry and walls everywhere. Taking relics and destroying groves cuts the free berserkers.",
   "tags": ["delhi", "vikings", "archers", "murs", "contre"],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "LfPIRVri0Co",
@@ -413,7 +440,8 @@
   "fr": "Avant de sortir ta masse d'archers, demande-toi ce qui peut la détruire, en général des cavaliers. Même sans les avoir vus, aie des lanciers prêts : perdre sa masse d'archers sans eux peut coûter la partie.",
   "en": "Before moving out with your archer mass, ask what can kill it, usually horsemen. Even without having scouted them, have spearmen ready: losing your archers without them can cost the game.",
   "tags": ["archers", "cavaliers", "lanciers", "general"],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "LfPIRVri0Co",
@@ -425,7 +453,8 @@
   "fr": "Le Delhi a du mal contre les civilisations qui sortent des unités très blindées à l'âge féodal, comme le Saint-Empire ou l'Ordre du Dragon avec leurs hommes d'armes. Face à elles, ne compte pas seulement sur le volume d'archers.",
   "en": "Delhi struggles against civs with heavily armored Feudal units, like HRE or Order of the Dragon with their men-at-arms. Against them, don't rely only on archer volume.",
   "tags": ["delhi", "saint-empire", "ordre-du-dragon", "hommes-d-armes"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "tt7pWOSBOr0",
@@ -437,7 +466,8 @@
   "fr": "Quand l'adversaire français passe l'âge féodal, compte environ 30 secondes pour la sortie de son premier chevalier, puis le temps de traverser la carte. Retire alors tes villageois des baies ou de la chasse exposées.",
   "en": "When the French opponent hits Feudal, count about 30 seconds for the first knight, plus travel time across the map. Then pull your villagers off exposed berries or hunt.",
   "tags": ["francais", "chevaliers", "timing", "villageois"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "tt7pWOSBOr0",
@@ -449,7 +479,8 @@
   "fr": "Les Français doivent garder la pression avec leurs chevaliers. Monter l'âge des châteaux alors qu'on a perdu le contrôle de la carte, c'est se précipiter au moment où l'on est le plus faible et laisser l'adversaire s'installer.",
   "en": "French must keep pressure with knights. Going Castle Age after losing map control means rushing in when you are weakest and letting the opponent settle.",
   "tags": ["francais", "macedoniens", "controle-de-carte", "chevaliers"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "tt7pWOSBOr0",
@@ -461,7 +492,8 @@
   "fr": "Quand des chevaliers chargent tes villageois, mets à l'abri les villageois blessés en premier et utilise ton éclaireur pour encaisser la charge. Les villageois en bonne santé peuvent continuer à travailler.",
   "en": "When knights charge your villagers, shelter the injured ones first and use your scout to absorb the charge. Healthy villagers can keep working.",
   "tags": ["defense", "chevaliers", "villageois", "eclaireur"],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "tt7pWOSBOr0",
@@ -473,7 +505,8 @@
   "fr": "Quand tu assièges avec des trébuchets et que l'adversaire sort des canons pour les détruire, plonge avec ton armée sur ses canons et fais réparer tes trébuchets. Une fois ses canons morts, sa défense ne tient plus.",
   "en": "When you siege with trebuchets and the opponent brings out cannons to kill them, dive his cannons with your army and repair your trebuchets. Once his cannons are dead, his defense falls.",
   "tags": ["siege", "trebuchets", "canons", "imperial"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "SjSikTD0Jho",
@@ -491,7 +524,8 @@
   "fr": "Les Écossais prennent le contrôle de la carte avec leur infanterie légère très rapide puis passent l'âge des châteaux pendant que l'adversaire court après. Les chevaliers arrivent alors face à un adversaire sans lanciers.",
   "en": "Scots take map control with their very fast light infantry, then go Castle Age while the opponent chases it. Knights then hit an opponent with no spearmen.",
   "tags": ["ecossais", "chinois", "chateaux", "controle-de-carte", "plan"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "SjSikTD0Jho",
@@ -507,7 +541,8 @@
   "fr": "L'infanterie légère écossaise brûle les tours et gagne contre les cavaliers ; ce sont les archers qui la contrent. Il faut aussi repérer leur passage à l'âge des châteaux pour avoir des lanciers prêts.",
   "en": "Scottish light infantry burns towers and beats horsemen; archers are the counter. Also watch for their Castle Age so you have spearmen ready.",
   "tags": ["ecossais", "contre", "archers", "rush-tour", "lanciers"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "SjSikTD0Jho",
@@ -519,7 +554,8 @@
   "fr": "Le centre-ville chinois génère maintenant des taxes à chaque dépôt de ressources, donc tu peux mettre tes fermes autour du centre-ville et toucher des taxes, même si les greniers restent utiles. Les officiels impériaux coûtent plus cher : évite de les produire en masse trop tôt.",
   "en": "The Chinese TC now generates taxes on every resource drop-off, so you can put farms around the TC and still collect taxes, though granaries remain useful. Imperial officials cost more: avoid massing them too early.",
   "tags": ["chinois", "patch", "taxes", "economie"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "X9OFuFIi4Dk",
@@ -531,7 +567,8 @@
   "fr": "Perdre neuf archers montés en tuant neuf villageois est en général un bon échange. Contre une seule école militaire, qui produit lentement une unité à la fois, les villageois peuvent même se défendre et on peut passer l'âge sans trop de risque.",
   "en": "Losing nine horse archers while killing nine villagers is usually a good trade. Against a single military school, which slowly produces one unit at a time, villagers can even fight back and you can age up with little risk.",
   "tags": ["ottomans", "archers-montes", "raid", "echange"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "_vxi6bg-4f4",
@@ -543,6 +580,7 @@
   "fr": "Avec les Byzantins, les chameaux se sont montrés très efficaces contre une armée de cavaliers et de chevaliers. À ajouter quand l'adversaire spamme la cavalerie.",
   "en": "With Byzantines, camels proved very effective against an army of horsemen and knights. Add them when the opponent spams cavalry.",
   "tags": ["byzantins", "chameaux", "cavalerie", "contre"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  }
 ]

@@ -22,7 +22,8 @@
       "L'ura",
       "heroic"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "-gUc0z2-95g",
@@ -38,7 +39,8 @@
       "L'ura",
       "positioning"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "-gUc0z2-95g",
@@ -60,7 +62,8 @@
       "L'ura",
       "heroic"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "-gUc0z2-95g",
@@ -69,7 +72,7 @@
     "title": "L'ura P3 : lumière des cristaux et barrière",
     "context": "Retail, raid saison 1, L'ura (Marche sur Quel'Danas), phase 3",
     "steps": [
-      "Ramasser les cristaux d'aube et se regrouper sur le boss : hors de leur lumière, dégâts et ralentissement croissants",
+      "Ramasser les cristaux d'aube et se regrouper sur le boss : hors de leur lumière, dégâts constants et ralentissement croissant",
       "Sur Archange sombre, un seul porteur de cristal active la barrière (99 % de réduction), sinon le raid meurt",
       "Quitter ensuite le quart de salle qui va être détruit",
       "Esquiver les constellations et retenir l'ordre des traits",
@@ -83,7 +86,8 @@
       "L'ura",
       "defensives"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "corrige"
   },
   {
     "video": "-gUc0z2-95g",
@@ -98,7 +102,8 @@
       "raid",
       "L'ura"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "L2GzlwM-cSE",
@@ -121,7 +126,8 @@
       "arms",
       "talents"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "L2GzlwM-cSE",
@@ -137,7 +143,8 @@
       "arms",
       "talents"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "L2GzlwM-cSE",
@@ -160,7 +167,8 @@
       "arms",
       "rotation"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "L2GzlwM-cSE",
@@ -176,7 +184,8 @@
       "arms",
       "cooldowns"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "L2GzlwM-cSE",
@@ -197,7 +206,8 @@
       "arms",
       "execute"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "L2GzlwM-cSE",
@@ -219,7 +229,8 @@
       "arms",
       "aoe"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "L2GzlwM-cSE",
@@ -235,7 +246,8 @@
       "arms",
       "stats"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "UQw46lnKaX4",
@@ -256,7 +268,8 @@
       "learning",
       "logs"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "UQw46lnKaX4",
@@ -271,7 +284,8 @@
       "learning",
       "raid"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "UQw46lnKaX4",
@@ -286,7 +300,8 @@
       "macros",
       "ui"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "UQw46lnKaX4",
@@ -301,7 +316,8 @@
       "logs",
       "learning"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "YMgn4pcvVh8",
@@ -321,7 +337,8 @@
       "tank",
       "talents"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "YMgn4pcvVh8",
@@ -343,7 +360,8 @@
       "rotation",
       "tank"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "YMgn4pcvVh8",
@@ -359,7 +377,8 @@
       "positioning",
       "mythic plus"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "YMgn4pcvVh8",
@@ -374,7 +393,8 @@
       "tank",
       "positioning"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "YMgn4pcvVh8",
@@ -389,7 +409,8 @@
       "monk",
       "mobility"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "YMgn4pcvVh8",
@@ -405,7 +426,8 @@
       "kiting",
       "tank"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "YMgn4pcvVh8",
@@ -420,7 +442,8 @@
       "monk",
       "damage"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "YMgn4pcvVh8",
@@ -435,7 +458,8 @@
       "interrupts",
       "mythic plus"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "YMgn4pcvVh8",
@@ -444,14 +468,15 @@
     "title": "Dernier boss de Repos des rois : garder deux purifications",
     "context": "Retail, Moine Maître brasseur, Pandashan, Mythique+, Repos des rois, dernier boss",
     "steps": [],
-    "fr": "Avant le gros coup écrasant du boss, gardez deux charges de purification et le Breuvage céleste (ou un bijou défensif), et lancez la Furie sanguinaire à l'arrivée du premier add.",
-    "en": "Before the boss smash hold two Purifying Brew charges plus Celestial Brew or a defensive trinket, and use Bloodlust when the first add arrives.",
+    "fr": "Avant le gros coup écrasant du boss, gardez deux charges de purification et le Breuvage céleste (ou un bijou défensif), et faites lancer la Furie sanguinaire par le groupe à l'arrivée du premier add.",
+    "en": "Before the boss smash hold two Purifying Brew charges plus Celestial Brew or a defensive trinket, and have the group use Bloodlust when the first add arrives.",
     "tags": [
       "monk",
       "defensives",
       "boss"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "corrige"
   },
   {
     "video": "L_fiCGSU32E",
@@ -467,7 +492,8 @@
       "fury",
       "ptr"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "L_fiCGSU32E",
@@ -483,7 +509,8 @@
       "feral",
       "ptr"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "L_fiCGSU32E",
@@ -499,7 +526,8 @@
       "unholy",
       "ptr"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "L_fiCGSU32E",
@@ -515,7 +543,8 @@
       "frost",
       "ptr"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "L_fiCGSU32E",
@@ -531,7 +560,8 @@
       "retribution",
       "ptr"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "L_fiCGSU32E",
@@ -540,14 +570,15 @@
     "title": "Moine Marche-vent : réduire la recharge des frappes du set",
     "context": "Retail, PTR saison 3, Mythique+ (premières impressions, réglages susceptibles de changer) ; Moine Marche-vent, Pandashan",
     "steps": [],
-    "fr": "La plupart jouent Pandashan sans Conduit. Pour profiter du 4 pièces, priorisez la réduction de recharge du Coup de pied du soleil levant et des Poings de fureur.",
-    "en": "Most play Shado-Pan over Conduit. To use the four-piece, prioritise cooldown reduction on Rising Sun Kick and Fists of Fury.",
+    "fr": "La plupart jouent Pandashan sans Conduit. Pour profiter du 4 pièces, priorisez la réduction de recharge de Rushing Wind Kick et des Poings de fureur.",
+    "en": "Most play Shado-Pan over Conduit. To use the four-piece, prioritise cooldown reduction on Rushing Wind Kick and Fists of Fury.",
     "tags": [
       "monk",
       "windwalker",
       "ptr"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "corrige"
   },
   {
     "video": "L_fiCGSU32E",
@@ -556,14 +587,15 @@
     "title": "Chasseur Survie : retour au build bombes",
     "context": "Retail, PTR saison 3, Mythique+ (premières impressions, réglages susceptibles de changer) ; Chasseur Survie",
     "steps": [],
-    "fr": "La version axée sur les bombes remplace les builds Frappe du raptor ; le set renforce le boomstick et Retrait, et les bombes pèsent lourd dans les dégâts.",
+    "fr": "La version axée sur les bombes remplace les builds Frappe du raptor ; le set renforce le boomstick et Takedown, et les bombes pèsent lourd dans les dégâts.",
     "en": "The bomb build replaces the Raptor-heavy builds; the tier set boosts boomstick and Takedown, and bombs carry much of the damage.",
     "tags": [
       "hunter",
       "survival",
       "ptr"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "corrige"
   },
   {
     "video": "L_fiCGSU32E",
@@ -579,7 +611,8 @@
       "subtlety",
       "ptr"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "k5t1WxEHuMo",
@@ -595,7 +628,8 @@
       "enhancement",
       "ptr"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "k5t1WxEHuMo",
@@ -612,7 +646,8 @@
       "ptr",
       "bug"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "k5t1WxEHuMo",
@@ -628,7 +663,8 @@
       "shaman",
       "cooldowns"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "vkkGWN7mI_0",
@@ -642,8 +678,8 @@
       "Shamanistic Focus, Elemental Weapons, un point d'Anticipation, puis Stormstrike",
       "Si la mana manque : Mindfulness, Improved Reincarnation et Water Shield",
       "Improved Ghost Wolf (utile surtout avant la monture à 40)",
-      "Flurry, puis Improved Stormstrike, Spirit Weapons et Mental Quickness",
-      "Ensuite soit Maelstrom et Rage of the Farseer, soit Élémentaire (Concussion, Elemental Devastation, Call of Flame, clairvoyance) avec le reste en Flurry"
+      "Flurry, puis Spirit Weapons, Improved Stormstrike et Mental Quickness",
+      "Ensuite soit Maelstrom et Rage of the Farseer, soit Élémentaire (Concussion, Elemental Devastation, Call of Flame, Elemental Focus) avec le reste en Flurry"
     ],
     "fr": "Le toucher d'abord, puis Stormstrike, puis la mana et la vitesse d'attaque.",
     "en": "Hit chance first, then Stormstrike, then mana sustain and attack speed.",
@@ -652,7 +688,8 @@
       "talents",
       "leveling"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "corrige"
   },
   {
     "video": "vkkGWN7mI_0",
@@ -668,7 +705,8 @@
       "weapons",
       "leveling"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "vkkGWN7mI_0",
@@ -691,7 +729,8 @@
       "talents",
       "pve"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "vkkGWN7mI_0",
@@ -713,7 +752,8 @@
       "talents",
       "pvp"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "vkkGWN7mI_0",
@@ -736,7 +776,8 @@
       "pvp",
       "kiting"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "vkkGWN7mI_0",
@@ -752,7 +793,8 @@
       "rogue",
       "pvp"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "cym48aVpt9U",
@@ -767,7 +809,8 @@
       "races",
       "pve"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "cym48aVpt9U",
@@ -782,7 +825,8 @@
       "races",
       "pvp"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "cym48aVpt9U",
@@ -797,7 +841,8 @@
       "races",
       "tauren"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "klpqxavG7PM",
@@ -812,7 +857,8 @@
       "leveling",
       "dungeons"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "klpqxavG7PM",
@@ -833,7 +879,8 @@
       "gold",
       "professions"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "klpqxavG7PM",
@@ -855,7 +902,8 @@
       "talents",
       "professions"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "klpqxavG7PM",
@@ -871,7 +919,8 @@
       "gold",
       "mount"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "klpqxavG7PM",
@@ -886,7 +935,8 @@
       "realm",
       "pvp"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "1qCO62Ys2eg",
@@ -901,7 +951,8 @@
       "launch",
       "queues"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "lbgSM4Gr3Rk",
@@ -911,7 +962,7 @@
     "context": "WoW Forever, niveau 55 minimum ; suite à travers le monde",
     "steps": [
       "À Tanaris, sur la plage au sud (Lands End), lancer la suite de quêtes",
-      "Nager jusqu'à la plateforme pétrolière en mer (marche sur l'eau utile contre la fatigue) pour la quête Mechanical Romance ; une potion y donne 125 % de vitesse pendant 4 minutes",
+      "Nager jusqu'à la plateforme pétrolière en mer (marche sur l'eau utile contre la fatigue) pour la quête Mechanical Romance ; la potion reçue (125 % de vitesse pendant 4 minutes) aide à y aller",
       "Rendre la quête suivante à Long-Guet (Everlook), au Berceau-de-l'Hiver, et prendre Red Bag Blues",
       "Aller la rendre dans les montagnes des Steppes ardentes, en tuant quelques ennemis de niveau 58",
       "Récupérer le sac"
@@ -922,7 +973,8 @@
       "bags",
       "quest"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "corrige"
   },
   {
     "video": "hTtDhXRuDY8",
@@ -937,7 +989,8 @@
       "battlegrounds",
       "twink"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "hTtDhXRuDY8",
@@ -958,7 +1011,8 @@
       "pvp",
       "counter"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "hTtDhXRuDY8",
@@ -979,7 +1033,8 @@
       "flag",
       "strategy"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "hTtDhXRuDY8",
@@ -994,7 +1049,8 @@
       "scouting",
       "callouts"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "hTtDhXRuDY8",
@@ -1009,7 +1065,8 @@
       "teamfight",
       "focus"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "jDJvJsy_o4Q",
@@ -1024,7 +1081,8 @@
       "addons",
       "dungeons"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "jDJvJsy_o4Q",
@@ -1039,7 +1097,8 @@
       "addons",
       "gold"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "jDJvJsy_o4Q",
@@ -1054,7 +1113,8 @@
       "addons",
       "ui"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "jDJvJsy_o4Q",
@@ -1069,7 +1129,8 @@
       "addons",
       "talents"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "SI1PT6SjInM",
@@ -1084,7 +1145,8 @@
       "warrior",
       "addons"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "SI1PT6SjInM",
@@ -1099,7 +1161,8 @@
       "addons",
       "battlegrounds"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "ZCMvNhcHB30",
@@ -1114,7 +1177,8 @@
       "pvp",
       "honor"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "KY99NAl5c-g",
@@ -1129,7 +1193,8 @@
       "honor",
       "battlegrounds"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "KY99NAl5c-g",
@@ -1138,12 +1203,13 @@
     "title": "Réputation : Alterac monte bien plus vite qu'Arathi",
     "context": "WoW Forever, niveau 60, réputations de champs de bataille",
     "steps": [],
-    "fr": "La réputation Révéré s'obtient en un jour ou deux de répétition dans la Vallée d'Alterac, alors que le Bassin d'Arathi demande un nombre de parties énorme.",
-    "en": "Revered takes a day or two of Alterac Valley, while Arathi Basin needs a huge number of games.",
+    "fr": "La réputation Exalté s'obtient en un jour ou deux de répétition dans la Vallée d'Alterac, alors que le Bassin d'Arathi demande un nombre de parties énorme.",
+    "en": "Exalted takes a day or two of Alterac Valley, while Arathi Basin needs a huge number of games.",
     "tags": [
       "reputation",
       "battlegrounds"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "corrige"
   }
 ]

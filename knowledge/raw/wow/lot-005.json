@@ -6,20 +6,21 @@
   "title": "Équipement visé en raid (Amélioration)",
   "context": "Retail (saison en cours), Chaman Amélioration, raid et Mythique+ (partiel)",
   "steps": [
-   "Fabriquer deux pièces Arcanoweave (poignets, puis bottes ou ceinture), surtout si tu joues aussi Élémentaire ou Restauration ; sinon une Arcanoweave et une arme The Hunt",
+   "Fabriquer idéalement une pièce Arcanoweave et une arme The Hunt ; si tu joues aussi Élémentaire ou Restauration, deux Arcanoweave (poignets, puis bottes ou ceinture) pour éviter une troisième pièce",
    "Viser les deux bijoux du raid Venomous Abyss, sur les deux derniers boss",
    "Garder les jets bonus pour ces deux derniers boss, en héroïque ou plus, pas en normal",
    "Privilégier les pièces hâte et maîtrise, avec quelques pièces à gros critique (cou, torse)"
   ],
-  "fr": "Deux pièces Arcanoweave et les bijoux des deux derniers boss du raid sont la priorité. Les jets bonus se dépensent sur ces boss en héroïque ou mythique.",
-  "en": "Two Arcanoweave crafts and the trinkets from the last two raid bosses come first. Spend bonus rolls on those bosses on heroic or mythic.",
+  "fr": "Vise une pièce Arcanoweave et une arme The Hunt (ou deux Arcanoweave si tu joues plusieurs spés), puis les bijoux des deux derniers boss du raid. Dépense les jets bonus sur ces boss, en héroïque ou plus.",
+  "en": "Aim for one Arcanoweave piece and a The Hunt weapon (or two Arcanoweave crafts if you play several specs), then the trinkets from the last two raid bosses. Spend bonus rolls on those bosses, heroic or higher.",
   "tags": [
    "chaman",
    "amélioration",
    "équipement",
    "raid"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "qyQ4UilUC30",
@@ -42,7 +43,8 @@
    "mythique+",
    "bijoux"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "qyQ4UilUC30",
@@ -51,14 +53,15 @@
   "title": "Enchantements et gemmes d'Amélioration",
   "context": "Retail (saison en cours), Chaman Amélioration, raid et Mythique+",
   "steps": [],
-  "fr": "Enchante les armes avec Acuity of the Ren'dorei et Eyes of the Eagle. Le choix des gemmes (critique, hâte, maîtrise) dépend de ta simulation.",
-  "en": "Use Acuity of the Ren'dorei and Eyes of the Eagle enchants. Pick crit, haste or mastery gems based on your sims.",
+  "fr": "Sur les armes, utilise Acuity of the Ren'dorei, et prends aussi l'enchantement Eyes of the Eagle (dégâts critiques). Le choix des gemmes (critique, hâte, maîtrise) dépend de ta simulation.",
+  "en": "Use Acuity of the Ren'dorei on your weapons, plus the Eyes of the Eagle enchant (critical damage). Pick crit, haste or mastery gems based on your sims.",
   "tags": [
    "chaman",
    "amélioration",
    "enchantements"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "zbzkZr_QJng",
@@ -74,7 +77,8 @@
    "set",
    "catalyseur"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "zbzkZr_QJng",
@@ -96,7 +100,8 @@
    "voltaic blaze",
    "fire nova"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "O9ewGQehlbk",
@@ -117,7 +122,8 @@
    "leveling",
    "donjon"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "O9ewGQehlbk",
@@ -132,7 +138,8 @@
    "forever",
    "métiers"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "5QFReRKcQb4",
@@ -148,7 +155,8 @@
    "raid",
    "composition"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "ol4GLfQNw-g",
@@ -170,7 +178,8 @@
    "tank",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "ol4GLfQNw-g",
@@ -187,7 +196,8 @@
    "vindicte",
    "talents"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "ol4GLfQNw-g",
@@ -209,7 +219,8 @@
    "équilibre",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "ol4GLfQNw-g",
@@ -225,7 +236,8 @@
    "chasseur",
    "distance"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "ol4GLfQNw-g",
@@ -242,7 +254,8 @@
    "interruption",
    "points de combo"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "ol4GLfQNw-g",
@@ -263,7 +276,8 @@
    "arcane",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "ol4GLfQNw-g",
@@ -285,7 +299,8 @@
    "démonologie",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "ol4GLfQNw-g",
@@ -306,7 +321,8 @@
    "pvp",
    "monture"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "ol4GLfQNw-g",
@@ -327,7 +343,8 @@
    "tank",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "ol4GLfQNw-g",
@@ -349,7 +366,8 @@
    "amélioration",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "6lztfauSJgc",
@@ -365,7 +383,8 @@
    "burst",
    "pvp"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "cfB7uh1Jc7o",
@@ -387,7 +406,8 @@
    "monture",
    "économie"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "CU_nJrTm85o",
@@ -402,7 +422,8 @@
    "or",
    "quêtes"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "CU_nJrTm85o",
@@ -418,7 +439,8 @@
    "monture",
    "leveling"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "hQqGnMic3zI",
@@ -441,7 +463,8 @@
    "talents",
    "pvp"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "hQqGnMic3zI",
@@ -462,7 +485,8 @@
    "pvp",
    "positionnement"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "hQqGnMic3zI",
@@ -478,6 +502,7 @@
    "interruption",
    "pvp"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  }
 ]

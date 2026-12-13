@@ -12,7 +12,7 @@
     ],
     "fr": "Face à un Français qui part sur la chasse dès l'âge sombre, quelques lanciers suffisent à le chasser des cerfs et à gêner son or. Le second forum arrive plus tard qu'en boom pur, mais les lanciers ne sont pas perdus puisqu'ils servent contre les chevaliers.",
     "en": "Against a French player who goes on hunt in the Dark Age, a few spearmen are enough to push them off the deer and disrupt their gold. Your second Town Center comes later than in a pure boom, but the spearmen are not wasted since they help against knights.",
-    "tags": ["templiers", "francais", "lanciers", "chasse", "age sombre"], "level": "mid"
+    "tags": ["templiers", "francais", "lanciers", "chasse", "age sombre"], "level": "mid", "verif": "ok"
   },
   {
     "video": "Szt-IY1u8S4", "channel": "GiveUAnxiety", "kind": "reflex",
@@ -21,7 +21,7 @@
     "steps": [],
     "fr": "Le moulin français est peu cher : on peut le poser sur la chasse avant d'avoir repéré l'adversaire. Si un lancier vient chasser les villageois, on abandonne simplement cette chasse sans regret.",
     "en": "The French mill is cheap, so you can drop it on hunt before scouting your opponent. If a spearman shows up to chase your villagers, simply abandon that hunt.",
-    "tags": ["francais", "chasse", "moulin", "age sombre"], "level": "low"
+    "tags": ["francais", "chasse", "moulin", "age sombre"], "level": "low", "verif": "ok"
   },
   {
     "video": "Szt-IY1u8S4", "channel": "GiveUAnxiety", "kind": "tip",
@@ -30,7 +30,7 @@
     "steps": [],
     "fr": "L'éclaireur donne la vision qui permet aux chevaliers de charger de plus loin. Le perdre avant six minutes oblige à en reformer un à l'écurie, ce qui retarde d'environ 19 secondes le chevalier suivant.",
     "en": "The scout gives the vision that lets knights charge from further away. Losing it before six minutes forces you to rebuild one at the stable, delaying your next knight by about 19 seconds.",
-    "tags": ["francais", "eclaireur", "chevaliers", "vision"], "level": "mid"
+    "tags": ["francais", "eclaireur", "chevaliers", "vision"], "level": "mid", "verif": "ok"
   },
   {
     "video": "Szt-IY1u8S4", "channel": "GiveUAnxiety", "kind": "tip",
@@ -39,16 +39,16 @@
     "steps": [],
     "fr": "Les fermes templières n'ont aucun bonus et coûtent 75 de bois. Mais les villageois templiers récoltent le bois sans camp de bûcheron, donc très efficacement : ajouter des fermes petit à petit reste donc bon marché.",
     "en": "Templar farms have no bonus and cost 75 wood. But Templar villagers gather wood without lumber camps, very efficiently, so adding farms gradually stays cheap.",
-    "tags": ["templiers", "fermes", "bois", "economie"], "level": "mid"
+    "tags": ["templiers", "fermes", "bois", "economie"], "level": "mid", "verif": "ok"
   },
   {
     "video": "Szt-IY1u8S4", "channel": "GiveUAnxiety", "kind": "tip",
     "title": "Raider avec éclaireur et cavalier",
     "context": "Toutes civs, âge féodal, harcèlement",
     "steps": [],
-    "fr": "Un éclaireur pour la vision et un cavalier rapide qui distance les chevaliers suffisent à faire courir une dizaine de villageois adverses. Même sans tuer, chaque villageois qui marche ne récolte pas : c'est énormément de valeur pour très peu de ressources.",
-    "en": "A scout for vision plus one fast horseman that outruns knights is enough to make a dozen enemy villagers run. Even without kills, every walking villager is not gathering: huge value for very few resources.",
-    "tags": ["raid", "cavalier", "eclaireur", "idle"], "level": "mid"
+    "fr": "Un éclaireur pour la vision et un cavalier rapide qui distance les chevaliers suffisent à faire courir huit ou neuf villageois adverses. Même sans tuer, chaque villageois qui marche ne récolte pas : c'est énormément de valeur pour très peu de ressources.",
+    "en": "A scout for vision plus one fast horseman that outruns knights is enough to make eight or nine enemy villagers run. Even without kills, every walking villager is not gathering: huge value for very few resources.",
+    "tags": ["raid", "cavalier", "eclaireur", "idle"], "level": "mid", "verif": "corrige"
   },
   {
     "video": "Szt-IY1u8S4", "channel": "GiveUAnxiety", "kind": "tip",
@@ -57,7 +57,7 @@
     "steps": [],
     "fr": "Envoyer presque tous ses villageois en même temps vers un sanglier et une chasse lointains crée un trou de nourriture où les écuries restent inactives, puis un excès. Mieux vaut aller d'abord sur les cerfs un peu plus tôt, puis sur le sanglier une à deux minutes plus tard, pour produire sans interruption.",
     "en": "Sending almost all villagers at once to a far boar and hunt creates a food gap where stables sit idle, then a surplus. Better go on the deer a bit earlier, then the boar one or two minutes later, so production never stops.",
-    "tags": ["nourriture", "sanglier", "chasse", "production"], "level": "mid"
+    "tags": ["nourriture", "sanglier", "chasse", "production"], "level": "mid", "verif": "ok"
   },
   {
     "video": "Szt-IY1u8S4", "channel": "GiveUAnxiety", "kind": "reflex",
@@ -66,7 +66,7 @@
     "steps": [],
     "fr": "Quand la base adverse est trop bien défendue pour tuer des villageois, attaque le deuxième forum hors de portée du principal : il n'a que 2 500 points de vie et 8 places de garnison, contre 8 000 pour le forum principal. Le détruire coûte cher à l'adversaire et coupe sa production de villageois. C'est bien plus rentable que de casser des maisons.",
     "en": "When the enemy base is too well defended to kill villagers, hit the second Town Center out of range of the main one: it has only 2,500 HP and 8 garrison slots, against 8,000 for the main. Killing it is costly for the opponent and cuts villager production, far better than sieging houses.",
-    "tags": ["forum", "deuxieme forum", "siege", "cible"], "level": "mid"
+    "tags": ["forum", "deuxieme forum", "siege", "cible"], "level": "mid", "verif": "ok"
   },
   {
     "video": "Szt-IY1u8S4", "channel": "GiveUAnxiety", "kind": "plan",
@@ -82,7 +82,7 @@
     ],
     "fr": "Avec deux forums, le Templier prend l'avantage économique ; il lui suffit de survivre aux timings français. Lanciers, cavaliers et défenses statiques rendent la plongée trop coûteuse, et plus la partie dure, plus il gagne.",
     "en": "With two Town Centers the Templar gains the economic lead and only needs to survive French timings. Spearmen, horsemen and static defenses make diving too costly, and the longer the game goes, the more he wins.",
-    "tags": ["templiers", "francais", "deux forums", "defense", "forteresse"], "level": "high"
+    "tags": ["templiers", "francais", "deux forums", "defense", "forteresse"], "level": "high", "verif": "ok"
   },
   {
     "video": "Szt-IY1u8S4", "channel": "GiveUAnxiety", "kind": "tip",
@@ -91,7 +91,7 @@
     "steps": [],
     "fr": "Si l'adversaire a investi beaucoup dans la défense de sa base, la meilleure alternative est de contrôler la carte et de ramasser toutes les reliques pour un revenu d'or passif.",
     "en": "If the opponent invested heavily in base defense, the best alternative is to control the map and collect every relic for passive gold income.",
-    "tags": ["reliques", "controle carte", "or"], "level": "low"
+    "tags": ["reliques", "controle carte", "or"], "level": "low", "verif": "ok"
   },
   {
     "video": "U2fqsDnDVrg", "channel": "GiveUAnxiety", "kind": "tip",
@@ -100,7 +100,7 @@
     "steps": [],
     "fr": "Tirer le sanglier jusqu'au forum évite de construire un moulin, réduit la marche et met les villageois à l'abri. Huit villageois au maximum peuvent récolter un sanglier en même temps.",
     "en": "Luring the boar to the Town Center saves building a mill, cuts walking and keeps villagers safe. At most eight villagers can gather a boar at once.",
-    "tags": ["sanglier", "forum", "economie"], "level": "low"
+    "tags": ["sanglier", "forum", "economie"], "level": "low", "verif": "ok"
   },
   {
     "video": "U2fqsDnDVrg", "channel": "GiveUAnxiety", "kind": "tip",
@@ -109,7 +109,7 @@
     "steps": [],
     "fr": "Le Jin aime un deuxième forum rapide. Le poser près de baies, d'or, de bois et d'un sanglier permet d'attirer le sanglier dessus et d'y mettre huit villageois montés, qui récoltent bien plus vite que des villageois normaux.",
     "en": "Jin like a fast second Town Center. Placing it near berries, gold, wood and a boar lets you lure the boar onto it and put eight mounted villagers on it, who gather much faster than normal villagers.",
-    "tags": ["jin", "deuxieme forum", "sanglier", "villageois montes"], "level": "mid"
+    "tags": ["jin", "deuxieme forum", "sanglier", "villageois montes"], "level": "mid", "verif": "ok"
   },
   {
     "video": "U2fqsDnDVrg", "channel": "GiveUAnxiety", "kind": "reflex",
@@ -118,7 +118,7 @@
     "steps": [],
     "fr": "Si l'éclaireur adverse pousse tes cerfs pour les éparpiller, utilise ton propre éclaireur pour l'en empêcher. Si c'est trop tard, construis deux moulins plutôt que de faire marcher tes villageois.",
     "en": "If the enemy scout pushes your deer to scatter them, use your own scout to stop it. If it is too late, build two mills rather than make your villagers walk.",
-    "tags": ["cerfs", "eclaireur", "moulin", "chasse"], "level": "mid"
+    "tags": ["cerfs", "eclaireur", "moulin", "chasse"], "level": "mid", "verif": "ok"
   },
   {
     "video": "U2fqsDnDVrg", "channel": "GiveUAnxiety", "kind": "tip",
@@ -127,7 +127,7 @@
     "steps": [],
     "fr": "Avoir une armée bien plus grosse ne sert à rien si elle reste chez soi. Il faut l'utiliser : chasser l'adversaire de sa chasse, plonger sur son bois, tuer des villageois. Monter d'âge à la place laisse l'adversaire revenir.",
     "en": "A much bigger army is useless if it stays home. Use it: push the opponent off hunt, dive the wood line, kill villagers. Teching up instead lets the opponent come back.",
-    "tags": ["armee", "agression", "valeur"], "level": "mid"
+    "tags": ["armee", "agression", "valeur"], "level": "mid", "verif": "ok"
   },
   {
     "video": "U2fqsDnDVrg", "channel": "GiveUAnxiety", "kind": "reflex",
@@ -136,7 +136,7 @@
     "steps": [],
     "fr": "Dès qu'un poste de commerce Jin apparaît de ton côté de la carte, détruis-le tout de suite avec quelques unités ou des éclaireurs. Il ne doit jamais rester debout quand tu as la supériorité militaire.",
     "en": "As soon as a Jin trade post appears on your side of the map, destroy it immediately with a few units or scouts. It should never stand when you have military superiority.",
-    "tags": ["jin", "poste de commerce", "siege"], "level": "mid"
+    "tags": ["jin", "poste de commerce", "siege"], "level": "mid", "verif": "ok"
   },
   {
     "video": "U2fqsDnDVrg", "channel": "GiveUAnxiety", "kind": "tip",
@@ -145,7 +145,7 @@
     "steps": [],
     "fr": "Ne déplace pas toute l'armée d'un seul bloc pour répondre à quatre unités : le reste de la carte se retrouve sans défense et les villageois restent inactifs. Détache un petit groupe adapté pour chaque menace et garde le gros de l'armée en position.",
     "en": "Do not move your whole army in one blob to answer four units: the rest of the map is left open and villagers stay idle. Detach a small suitable group for each threat and keep the main army in position.",
-    "tags": ["micro", "raids", "armee", "split"], "level": "mid"
+    "tags": ["micro", "raids", "armee", "split"], "level": "mid", "verif": "ok"
   },
   {
     "video": "U2fqsDnDVrg", "channel": "GiveUAnxiety", "kind": "counter",
@@ -160,7 +160,7 @@
     ],
     "fr": "Les archers montés Rus sont forts en début d'âge des châteaux, mais une armée de cavaliers, Pagodes de fer et Nids d'abeilles les contre directement par la suite.",
     "en": "Rus horse archers are strong early in the Castle Age, but an army of horsemen, Iron Pagodas and Nest of Bees directly counters them later on.",
-    "tags": ["jin", "rus", "archers montes", "cavaliers", "nid d'abeilles"], "level": "high"
+    "tags": ["jin", "rus", "archers montes", "cavaliers", "nid d'abeilles"], "level": "high", "verif": "ok"
   },
   {
     "video": "U2fqsDnDVrg", "channel": "GiveUAnxiety", "kind": "tip",
@@ -169,7 +169,7 @@
     "steps": [],
     "fr": "En âge impérial, les améliorations de l'université renforcent toute l'armée et doivent passer avant les améliorations de ferme. Chacune prend environ une minute et demie : les lancer tard laisse l'armée affaiblie pendant longtemps.",
     "en": "In the Imperial Age, university upgrades strengthen the whole army and should come before farm upgrades. Each takes about a minute and a half, so starting them late leaves the army weaker for a long time.",
-    "tags": ["universite", "ameliorations", "age imperial"], "level": "mid"
+    "tags": ["universite", "ameliorations", "age imperial"], "level": "mid", "verif": "ok"
   },
   {
     "video": "U2fqsDnDVrg", "channel": "GiveUAnxiety", "kind": "reflex",
@@ -178,7 +178,7 @@
     "steps": [],
     "fr": "Quand l'adversaire accumule des Nids d'abeilles, quelques bombardes permettent de les détruire avant qu'ils ne déciment tes archers montés. Sinon, change de composition.",
     "en": "When the opponent stacks Nest of Bees, a few bombards let you snipe them before they wipe your horse archers. Otherwise switch composition.",
-    "tags": ["nid d'abeilles", "bombarde", "archers montes"], "level": "mid"
+    "tags": ["nid d'abeilles", "bombarde", "archers montes"], "level": "mid", "verif": "ok"
   },
   {
     "video": "U2fqsDnDVrg", "channel": "GiveUAnxiety", "kind": "tip",
@@ -187,7 +187,7 @@
     "steps": [],
     "fr": "Si tu joues avec peu de villageois pour avoir une grosse armée, reste à 200 de population et fais des dégâts tout de suite. Si tu attends, l'adversaire à grosse économie peut renvoyer des vagues d'unités sans fin.",
     "en": "If you play with few villagers to have a big army, stay at 200 population and deal damage right away. If you wait, the opponent with the bigger economy can send endless waves of units.",
-    "tags": ["population", "economie", "fin de partie"], "level": "high"
+    "tags": ["population", "economie", "fin de partie"], "level": "high", "verif": "ok"
   },
   {
     "video": "U2fqsDnDVrg", "channel": "GiveUAnxiety", "kind": "tip",
@@ -196,7 +196,7 @@
     "steps": [],
     "fr": "Poser des donjons au milieu de ses champs rend la base très coûteuse à plonger pour la cavalerie adverse.",
     "en": "Dropping keeps among your farms makes your base very costly for enemy cavalry to dive.",
-    "tags": ["donjon", "fermes", "defense"], "level": "mid"
+    "tags": ["donjon", "fermes", "defense"], "level": "mid", "verif": "ok"
   },
   {
     "video": "U2fqsDnDVrg", "channel": "GiveUAnxiety", "kind": "tip",
@@ -205,7 +205,7 @@
     "steps": [],
     "fr": "En reliant les murs de pierre aux falaises naturelles, on ferme une grande partie de la carte pour peu de pierre.",
     "en": "Connecting stone walls to natural cliffs closes a large part of the map for little stone.",
-    "tags": ["murs", "falaises", "carte"], "level": "low"
+    "tags": ["murs", "falaises", "carte"], "level": "low", "verif": "ok"
   },
   {
     "video": "fZtlXO4XZbU", "channel": "Jeando Tutos", "kind": "build",
@@ -227,7 +227,7 @@
     ],
     "fr": "Build rapide vers l'âge des châteaux qui sécurise une chasse avec un poste avancé et des viviers, puis débloque 12 Border Reivers grâce au Hall de rassemblement. Il exige beaucoup de nourriture, d'où l'importance des cerfs.",
     "en": "Fast Castle build that secures a hunt with an outpost and fish ponds, then unlocks 12 Border Reivers through the Gathering Hall. It needs a lot of food, hence the importance of the deer.",
-    "tags": ["ecossais", "fast castle", "border reivers", "kirkman", "vivier"], "level": "mid"
+    "tags": ["ecossais", "fast castle", "border reivers", "kirkman", "vivier"], "level": "mid", "verif": "ok"
   },
   {
     "video": "fZtlXO4XZbU", "channel": "Jeando Tutos", "kind": "tip",
@@ -236,7 +236,7 @@
     "steps": [],
     "fr": "La Pierre du destin rembourse en or 30 % du coût des bâtiments construits dans sa zone. Place-la de façon à couvrir l'or et le bois, puis construis-y maisons, camps et bâtiments de production.",
     "en": "The Stone of Destiny refunds 30% of the cost of buildings built in its area as gold. Place it to cover gold and wood, then build houses, camps and production buildings inside it.",
-    "tags": ["ecossais", "pierre du destin", "placement", "or"], "level": "low"
+    "tags": ["ecossais", "pierre du destin", "placement", "or"], "level": "low", "verif": "ok"
   },
   {
     "video": "fZtlXO4XZbU", "channel": "Jeando Tutos", "kind": "tip",
@@ -245,7 +245,7 @@
     "steps": [],
     "fr": "Le vivier posé par un Kirkman rapporte 40 d'or par minute et accélère de 10 % les villageois proches. Quand la ressource autour est épuisée, déplace-le près des villageois encore actifs.",
     "en": "The fish pond placed by a Kirkman yields 40 gold per minute and speeds up nearby villagers by 10%. When the resource around it runs out, move it next to the villagers still working.",
-    "tags": ["ecossais", "vivier", "kirkman", "economie"], "level": "low"
+    "tags": ["ecossais", "vivier", "kirkman", "economie"], "level": "low", "verif": "ok"
   },
   {
     "video": "fZtlXO4XZbU", "channel": "Jeando Tutos", "kind": "reflex",
@@ -254,7 +254,7 @@
     "steps": [],
     "fr": "Le poste avancé écossais a 8 places de garnison. Mets 7 villageois sur la ressource et un Kirkman pour le vivier : tout le monde peut s'abriter si l'adversaire attaque.",
     "en": "The Scottish outpost has 8 garrison slots. Put 7 villagers on the resource plus one Kirkman for the fish pond so everyone can shelter if the opponent attacks.",
-    "tags": ["ecossais", "poste avance", "garnison", "chasse"], "level": "mid"
+    "tags": ["ecossais", "poste avance", "garnison", "chasse"], "level": "mid", "verif": "ok"
   },
   {
     "video": "fZtlXO4XZbU", "channel": "Jeando Tutos", "kind": "tip",
@@ -263,7 +263,7 @@
     "steps": [],
     "fr": "Ce build repose sur le contrôle des cerfs. Contre une civilisation qui peut lancer une course aux lanciers, on perd ces cerfs et le build s'effondre. Il peut aussi souffrir contre une poussée très forte comme celle du Français.",
     "en": "This build relies on controlling the deer. Against a civilization able to spear rush, you lose the deer and the build collapses. It can also struggle against very strong pushes like the French.",
-    "tags": ["ecossais", "lanciers", "rush", "risque"], "level": "mid"
+    "tags": ["ecossais", "lanciers", "rush", "risque"], "level": "mid", "verif": "ok"
   },
   {
     "video": "fZtlXO4XZbU", "channel": "Jeando Tutos", "kind": "reflex",
@@ -272,7 +272,7 @@
     "steps": [],
     "fr": "Si l'adversaire arrive vite avec de la cavalerie lourde, construis la maison-tour avec tous les villageois proches au lieu de deux. Recherche la brouette et les textiles pour des villageois plus rapides et plus résistants. Choisis les unités gratuites selon l'adversaire : hommes d'armes contre lanciers et archers, lanciers contre la cavalerie.",
     "en": "If the opponent arrives early with heavy cavalry, build the tower house with all nearby villagers instead of two. Research wheelbarrow and textiles for faster, tougher villagers. Pick free units according to the opponent: men-at-arms against spearmen and archers, spearmen against cavalry.",
-    "tags": ["ecossais", "defense", "brouette", "textiles"], "level": "mid"
+    "tags": ["ecossais", "defense", "brouette", "textiles"], "level": "mid", "verif": "ok"
   },
   {
     "video": "fZtlXO4XZbU", "channel": "Jeando Tutos", "kind": "plan",
@@ -288,7 +288,7 @@
     ],
     "fr": "Après le build, l'Écossais vit de son contrôle de carte et de l'or passif des reliques, des viviers et de la Pierre du destin. Le rang 3 du Hall de rassemblement rend les rassemblements d'unités très bon marché.",
     "en": "After the build, the Scots live on map control and passive gold from relics, fish ponds and the Stone of Destiny. Gathering Hall rank 3 makes unit gatherings very cheap.",
-    "tags": ["ecossais", "border reivers", "hall de rassemblement", "controle carte"], "level": "mid"
+    "tags": ["ecossais", "border reivers", "hall de rassemblement", "controle carte"], "level": "mid", "verif": "ok"
   },
   {
     "video": "ZadNCNlUbF4", "channel": "Jeando Tutos", "kind": "build",
@@ -308,7 +308,7 @@
     ],
     "fr": "Ouverture très agressive qui garde une bonne économie : les lanciers et la tour enferment l'adversaire pendant que les Vikings volent ses moutons puis prennent la chasse. Le passage d'âge se fait avec l'or des cinq villageois envoyés tôt.",
     "en": "Very aggressive opening that keeps a good economy: the spearmen and the tower lock the opponent in while the Vikings steal their sheep and then take the hunt. The age-up is paid with gold from the five villagers sent early.",
-    "tags": ["vikings", "tower rush", "lanciers", "maison longue"], "level": "mid"
+    "tags": ["vikings", "tower rush", "lanciers", "maison longue"], "level": "mid", "verif": "ok"
   },
   {
     "video": "ZadNCNlUbF4", "channel": "Jeando Tutos", "kind": "reflex",
@@ -317,7 +317,7 @@
     "steps": [],
     "fr": "Une tour sans unité à l'intérieur ne tire pas : l'adversaire peut venir la brûler avec ses villageois. Garde toujours au moins deux unités en garnison, trois c'est mieux, même si tu veux raider avec le reste.",
     "en": "A tower with no unit inside does not shoot: the opponent can burn it with villagers. Always keep at least two units garrisoned, three is better, even if you want to raid with the rest.",
-    "tags": ["tower rush", "garnison", "poste avance"], "level": "low"
+    "tags": ["tower rush", "garnison", "poste avance"], "level": "low", "verif": "ok"
   },
   {
     "video": "ZadNCNlUbF4", "channel": "Jeando Tutos", "kind": "tip",
@@ -326,7 +326,7 @@
     "steps": [],
     "fr": "Les villageois anglais et de la maison de Lancastre tirent des flèches : ils tuent les lanciers et le villageois qui construit la tour. Évite ce build contre ces deux civilisations.",
     "en": "English and House of Lancaster villagers shoot arrows: they kill the spearmen and the villager building the tower. Avoid this build against those two civilizations.",
-    "tags": ["vikings", "anglais", "lancastre", "tower rush"], "level": "low"
+    "tags": ["vikings", "anglais", "lancastre", "tower rush"], "level": "low", "verif": "ok"
   },
   {
     "video": "ZadNCNlUbF4", "channel": "Jeando Tutos", "kind": "tip",
@@ -335,7 +335,7 @@
     "steps": [],
     "fr": "Un villageois qui construit un bâtiment de dépôt y dépose ce qu'il porte, quelle que soit la ressource. En passant par la pierre en allant aux cerfs, cinq villageois rapportent ainsi 50 de pierre en construisant le moulin, de quoi payer les meurtrières d'une tour sans camp de mineur.",
     "en": "A villager who builds a drop-off building deposits whatever it carries, whatever the resource. Passing by stone on the way to the deer, five villagers bring 50 stone by building the mill, enough for a tower's arrowslits without a mining camp.",
-    "tags": ["astuce", "pierre", "moulin", "meurtrieres"], "level": "high"
+    "tags": ["astuce", "pierre", "moulin", "meurtrieres"], "level": "high", "verif": "ok"
   },
   {
     "video": "ZadNCNlUbF4", "channel": "Jeando Tutos", "kind": "tip",
@@ -344,7 +344,7 @@
     "steps": [],
     "fr": "Récolter 2 000 de nourriture sur les sangliers, cerfs ou poissons de rivage termine une saga : +10 % de vitesse de récolte et +5 de capacité de transport pour les villageois. Il faut donc chasser très tôt, y compris chez l'adversaire.",
     "en": "Gathering 2,000 food from boar, deer or shore fish completes a saga: +10% gather rate and +5 carry capacity for villagers. So hunt very early, including in the enemy base.",
-    "tags": ["vikings", "saga", "chasse", "economie"], "level": "mid"
+    "tags": ["vikings", "saga", "chasse", "economie"], "level": "mid", "verif": "ok"
   },
   {
     "video": "ZadNCNlUbF4", "channel": "Jeando Tutos", "kind": "tip",
@@ -353,7 +353,7 @@
     "steps": [],
     "fr": "Détruire deux bâtiments de technologie ou d'économie adverses (camp de mineur, moulin, camp de bûcheron) termine une saga : technologies 15 % moins chères et recherches de forge et d'université 45 secondes plus rapides. Les lanciers du tower rush peuvent viser le camp de mineur.",
     "en": "Destroying two enemy technology or economy buildings (mining camp, mill, lumber camp) completes a saga: technologies 15% cheaper and blacksmith and university research 45 seconds faster. Tower rush spearmen can target the mining camp.",
-    "tags": ["vikings", "saga", "raid", "technologies"], "level": "mid"
+    "tags": ["vikings", "saga", "raid", "technologies"], "level": "mid", "verif": "ok"
   },
   {
     "video": "ZadNCNlUbF4", "channel": "Jeando Tutos", "kind": "plan",
@@ -371,7 +371,7 @@
     ],
     "fr": "Après la tour, on garde la pression avec infanterie et cavalerie légère pour empêcher l'adversaire de sortir, tout en prenant toute la chasse de la carte. On reste ainsi à la fois agressif et en avance économiquement.",
     "en": "After the tower, keep pressure with infantry and light cavalry so the opponent cannot leave the base, while taking all the hunt on the map. You stay both aggressive and economically ahead.",
-    "tags": ["vikings", "feodal", "pression", "chasse"], "level": "mid"
+    "tags": ["vikings", "feodal", "pression", "chasse"], "level": "mid", "verif": "ok"
   },
   {
     "video": "ZadNCNlUbF4", "channel": "Jeando Tutos", "kind": "tip",
@@ -380,7 +380,7 @@
     "steps": [],
     "fr": "Avec deux éclaireurs, donne-leur chacun une moitié de la carte (haut et bas, ou gauche et droite) pour ne jamais repasser deux fois au même endroit.",
     "en": "With two scouts, give each one half of the map (top and bottom, or left and right) so they never cover the same area twice.",
-    "tags": ["eclaireur", "scouting", "carte"], "level": "low"
+    "tags": ["eclaireur", "scouting", "carte"], "level": "low", "verif": "ok"
   },
   {
     "video": "k_7_vhEfXg8", "channel": "Jeando", "kind": "tip",
@@ -389,7 +389,7 @@
     "steps": [],
     "fr": "Selon les commentateurs, le Chinois met une grosse pression tôt mais sans fermes. S'il ne fait pas assez de dégâts, le Byzantin s'installe et ses cataphractes finissent par l'emporter en fin de partie.",
     "en": "According to the casters, the Chinese put big early pressure but without farms. If they do not deal enough damage, the Byzantine settles and their cataphracts end up winning the late game.",
-    "tags": ["chinois", "byzantins", "timing", "matchup"], "level": "mid"
+    "tags": ["chinois", "byzantins", "timing", "matchup"], "level": "mid", "verif": "ok"
   },
   {
     "video": "k_7_vhEfXg8", "channel": "Jeando", "kind": "reflex",
@@ -398,7 +398,7 @@
     "steps": [],
     "fr": "Si l'adversaire n'envoie que de la cavalerie, tes archers ou archers longs ne servent presque à rien. Ajoute tout de suite quelques lanciers : ils changent complètement le combat.",
     "en": "If the opponent sends only cavalry, your archers or longbows are almost useless. Add a few spearmen right away: they completely change the fight.",
-    "tags": ["lanciers", "cavalerie", "composition"], "level": "low"
+    "tags": ["lanciers", "cavalerie", "composition"], "level": "low", "verif": "ok"
   },
   {
     "video": "k_7_vhEfXg8", "channel": "Jeando", "kind": "reflex",
@@ -407,7 +407,7 @@
     "steps": [],
     "fr": "La bonne réponse n'est pas toujours de passer d'âge aussi. Rester un peu à l'âge féodal avec des tours, y compris dans le bois, et des lanciers permet de tenir le moment dur, puis de monter. Il ne faut pas trop attendre non plus, sinon la cavalerie lourde arrive en nombre.",
     "en": "The right answer is not always to age up too. Staying a bit in Feudal with towers, even in the wood line, and spearmen lets you survive the hard moment, then age up. Do not wait too long either, or heavy cavalry arrives in numbers.",
-    "tags": ["passage d'age", "defense", "tours", "timing"], "level": "high"
+    "tags": ["passage d'age", "defense", "tours", "timing"], "level": "high", "verif": "ok"
   },
   {
     "video": "k_7_vhEfXg8", "channel": "Jeando", "kind": "tip",
@@ -416,7 +416,7 @@
     "steps": [],
     "fr": "Produire beaucoup d'unités génère beaucoup de taxes, ce qui permet de passer l'âge des châteaux sans miner beaucoup d'or. En contrepartie, la nourriture s'épuise vite, surtout si on combat tôt : il faut prévoir la transition vers les fermes.",
     "en": "Producing many units generates a lot of taxes, which lets you reach the Castle Age without mining much gold. In return food runs out fast, especially if you fight early: plan the farm transition.",
-    "tags": ["chinois", "taxes", "feodal", "fermes"], "level": "mid"
+    "tags": ["chinois", "taxes", "feodal", "fermes"], "level": "mid", "verif": "ok"
   },
   {
     "video": "k_7_vhEfXg8", "channel": "Jeando", "kind": "tip",
@@ -425,7 +425,7 @@
     "steps": [],
     "fr": "Les examens impériaux augmentent la quantité de taxes qu'un fonctionnaire transporte (de 40 à 70). Sans cette technologie, l'or s'accumule dans les bâtiments : 800 d'or bloqués dans un moulin dans cette partie. Place aussi un fonctionnaire sur les bâtiments actifs, pas sur un moulin vide.",
     "en": "Imperial Examinations raise how many taxes an official carries (from 40 to 70). Without it, gold piles up in buildings: 800 gold stuck in a mill in this game. Also place officials on active buildings, not an idle mill.",
-    "tags": ["chinois", "fonctionnaires", "taxes", "examens imperiaux"], "level": "mid"
+    "tags": ["chinois", "fonctionnaires", "taxes", "examens imperiaux"], "level": "mid", "verif": "ok"
   },
   {
     "video": "k_7_vhEfXg8", "channel": "Jeando", "kind": "tip",
@@ -434,7 +434,7 @@
     "steps": [],
     "fr": "Mettre presque tous ses villageois sur l'or et acheter de la nourriture au marché permet de pousser une attaque jusqu'au bout. C'est risqué : chaque achat fait monter le prix et, si tu perds le contrôle de la carte et ton or, tu n'as plus rien.",
     "en": "Putting almost all villagers on gold and buying food at the market lets you push an attack all the way. It is risky: each purchase raises the price, and if you lose map control and your gold, you have nothing left.",
-    "tags": ["marche", "all-in", "or", "nourriture"], "level": "high"
+    "tags": ["marche", "all-in", "or", "nourriture"], "level": "high", "verif": "ok"
   },
   {
     "video": "k_7_vhEfXg8", "channel": "Jeando", "kind": "tip",
@@ -443,7 +443,7 @@
     "steps": [],
     "fr": "Les fermes byzantines donnent désormais moins d'huile d'olive, ce qui affaiblit le Grand vignoble une fois les baies finies. Y placer trois reliques compense largement : environ 240 d'huile par minute selon les commentateurs.",
     "en": "Byzantine farms now yield less olive oil, which weakens the Grand Winery once berries run out. Placing three relics in it compensates well: about 240 oil per minute according to the casters.",
-    "tags": ["byzantins", "grand vignoble", "reliques", "huile"], "level": "mid"
+    "tags": ["byzantins", "grand vignoble", "reliques", "huile"], "level": "mid", "verif": "ok"
   },
   {
     "video": "k_7_vhEfXg8", "channel": "Jeando", "kind": "tip",
@@ -452,7 +452,7 @@
     "steps": [],
     "fr": "Les commentateurs calculent qu'une technologie à 500 ressources qui ajoute 90 ressources par minute par relique se rembourse en un peu plus d'une minute avec cinq reliques, et en moins de trois minutes avec deux. Avec une seule relique, elle n'en vaut pas la peine.",
     "en": "The casters calculate that a 500-resource technology adding 90 resources per minute per relic pays back in just over a minute with five relics, and in under three minutes with two. With a single relic it is not worth it.",
-    "tags": ["chinois", "reliques", "technologie", "rentabilite"], "level": "high"
+    "tags": ["chinois", "reliques", "technologie", "rentabilite"], "level": "high", "verif": "ok"
   },
   {
     "video": "ntXPAkKdkAM", "channel": "Jeando", "kind": "tip",
@@ -461,7 +461,7 @@
     "steps": [],
     "fr": "La dynastie Tang donne 15 % de vision en plus à l'éclaireur : tu vois l'éclaireur adverse avant qu'il te voie. On peut en profiter pour lui prendre ses moutons ; ici 20 moutons contre 10, soit un énorme écart de nourriture.",
     "en": "The Tang dynasty gives the scout 15% more vision: you see the enemy scout before it sees you. Use it to steal their sheep; here 20 sheep against 10, a huge food gap.",
-    "tags": ["chinois", "tang", "eclaireur", "moutons"], "level": "mid"
+    "tags": ["chinois", "tang", "eclaireur", "moutons"], "level": "mid", "verif": "ok"
   },
   {
     "video": "ntXPAkKdkAM", "channel": "Jeando", "kind": "plan",
@@ -477,7 +477,7 @@
     ],
     "fr": "Sur une carte étroite, le Chinois peut se fermer facilement et canaliser les chevaliers français, tout en rendant la pression avec sa cavalerie légère. La meilleure défense reste l'attaque.",
     "en": "On a narrow map the Chinese can easily wall in and funnel French knights, while giving back pressure with light cavalry. The best defense is still attack.",
-    "tags": ["chinois", "francais", "murs", "song", "carte fermee"], "level": "mid"
+    "tags": ["chinois", "francais", "murs", "song", "carte fermee"], "level": "mid", "verif": "ok"
   },
   {
     "video": "ntXPAkKdkAM", "channel": "Jeando", "kind": "reflex",
@@ -486,16 +486,16 @@
     "steps": [],
     "fr": "Si tu restes enfermé contre un Français qui t'agresse, ce sera encore plus dur. Envoie quelques cavaliers légers dans sa base : il devra murer et retirer des villageois, ce qui lui coûte des ressources pour son attaque.",
     "en": "If you turtle against an aggressive French player, it gets even harder. Send a few horsemen into their base: they must wall and pull villagers, which costs resources they needed for the attack.",
-    "tags": ["francais", "contre-attaque", "cavalerie legere", "pression"], "level": "mid"
+    "tags": ["francais", "contre-attaque", "cavalerie legere", "pression"], "level": "mid", "verif": "ok"
   },
   {
     "video": "ntXPAkKdkAM", "channel": "Jeando", "kind": "tip",
     "title": "Français sur carte fermée : jouer l'économie",
     "context": "Français, carte étroite contre un adversaire muré",
     "steps": [],
-    "fr": "Quand l'adversaire a muré une petite carte, les chevaliers français ne peuvent plus rien. Les commentateurs conseillent alors de passer en économie : un forum de plus et un passage d'âge plus défensif, plutôt que de continuer à attaquer.",
-    "en": "When the opponent has walled a small map, French knights can no longer do anything. The casters then advise switching to economy: one more Town Center and a more defensive age-up instead of keeping on attacking.",
-    "tags": ["francais", "carte fermee", "economie", "adaptation"], "level": "mid"
+    "fr": "Quand l'adversaire a muré une petite carte, les chevaliers français ne peuvent plus rien. Les commentateurs conseillent alors de passer en économie : un forum de plus et l'âge des châteaux avec la Guilde, plutôt que de continuer à attaquer.",
+    "en": "When the opponent has walled a small map, French knights can no longer do anything. The casters then advise switching to economy: one more Town Center and a Castle Age up with the Guild Hall instead of keeping on attacking.",
+    "tags": ["francais", "carte fermee", "economie", "adaptation"], "level": "mid", "verif": "corrige"
   },
   {
     "video": "ntXPAkKdkAM", "channel": "Jeando", "kind": "reflex",
@@ -504,7 +504,7 @@
     "steps": [],
     "fr": "Si tu as perdu beaucoup d'unités et que tu cliques l'âge suivant trop tôt, l'adversaire arrive avec son armée pendant que tu n'as plus rien. Reconstruis d'abord de quoi défendre avant de monter.",
     "en": "If you lost many units and click the next age too early, the opponent arrives with their army while you have nothing. Rebuild enough defense first before aging up.",
-    "tags": ["passage d'age", "armee", "timing"], "level": "mid"
+    "tags": ["passage d'age", "armee", "timing"], "level": "mid", "verif": "ok"
   },
   {
     "video": "2C7norX83hc", "channel": "KillerPigeon", "kind": "tip",
@@ -513,16 +513,16 @@
     "steps": [],
     "fr": "Le Khan donne 10 % de dégâts en plus, mais seulement tant que les unités se battent ; le bonus disparaît vite si le combat s'arrête. La Horde d'or semble perdre au début des combats et les gagne sur la durée : elle doit continuer à envoyer des renforts.",
     "en": "The Khan gives 10% more damage, but only while units keep fighting; the buff fades quickly when combat stops. The Golden Horde looks weak at the start of fights and wins them over time: it must keep sending reinforcements.",
-    "tags": ["horde d'or", "khan", "combat"], "level": "mid"
+    "tags": ["horde d'or", "khan", "combat"], "level": "mid", "verif": "ok"
   },
   {
     "video": "2C7norX83hc", "channel": "KillerPigeon", "kind": "tip",
     "title": "Torguud : solides mais ne se soignent pas",
     "context": "Contre la Horde d'or, âge féodal",
     "steps": [],
-    "fr": "Les Torguud ont beaucoup de santé mais peu de dégâts, et ne récupèrent pas de vie avant une technologie de l'âge des châteaux. Grignoter leur santé avec des tirs finit par les faire tomber tous en même temps.",
-    "en": "Torguud have lots of health but little damage, and do not heal until a Castle Age technology. Chipping their health with ranged fire eventually makes them all drop at once.",
-    "tags": ["horde d'or", "torguud", "archers", "attrition"], "level": "mid"
+    "fr": "Les Torguud ont beaucoup de santé mais peu de dégâts, et leur vie perdue ne remonte pas. Grignoter leur santé avec des tirs finit par les faire tomber tous en même temps.",
+    "en": "Torguud have lots of health but little damage, and the health they lose does not come back. Chipping their health with ranged fire eventually makes them all drop at once.",
+    "tags": ["horde d'or", "torguud", "archers", "attrition"], "level": "mid", "verif": "corrige"
   },
   {
     "video": "2C7norX83hc", "channel": "KillerPigeon", "kind": "counter",
@@ -532,12 +532,11 @@
       "Les Sofa battent les Torguud seuls au premier combat : s'en servir, mais ne pas foncer dans la vague de renforts.",
       "Les Musofadi percent les Torguud, mais l'armure Karash réduit leurs dégâts contre les lanciers.",
       "Contre une masse d'archers de 20 unités ou plus, les Musofadi fondent : il faut des javelotiers.",
-      "Après une défaite, raider l'économie avec les Sofa restants pour gagner du temps et poser un deuxième forum à l'abri.",
-      "Murer la base pour éviter les plongées de Musofadi ou de cavalerie."
+      "Après une défaite, raider l'économie avec les Sofa restants pour gagner du temps et poser un deuxième forum à l'abri."
     ],
     "fr": "La Horde d'or répond avec archers, lanciers et Torguud. Investir dans une armée de mêlée améliorée face à beaucoup d'archers est une erreur : garder des javelotiers et éviter les combats prolongés contre le bonus du Khan.",
     "en": "The Golden Horde answers with archers, spearmen and Torguud. Investing in an upgraded melee army against many archers is a mistake: keep javelin throwers and avoid prolonged fights against the Khan buff.",
-    "tags": ["maliens", "horde d'or", "musofadi", "javelotiers", "sofa"], "level": "high"
+    "tags": ["maliens", "horde d'or", "musofadi", "javelotiers", "sofa"], "level": "high", "verif": "corrige"
   },
   {
     "video": "2C7norX83hc", "channel": "KillerPigeon", "kind": "tip",
@@ -546,7 +545,7 @@
     "steps": [],
     "fr": "Le premier choix d'unité améliorée de ce monument est gratuit, les suivants coûtent environ 350 ressources. On peut donc d'abord choisir des Musofadi, puis ajouter des javelotiers si l'adversaire passe aux archers, au lieu d'être bloqué dans un seul choix.",
     "en": "This landmark's first improved-unit choice is free, further ones cost about 350 resources. You can first pick Musofadi, then add javelin throwers if the opponent goes archers, instead of being locked into one choice.",
-    "tags": ["maliens", "farimba", "musofadi", "javelotiers"], "level": "high"
+    "tags": ["maliens", "farimba", "musofadi", "javelotiers"], "level": "high", "verif": "ok"
   },
   {
     "video": "2C7norX83hc", "channel": "KillerPigeon", "kind": "tip",
@@ -555,7 +554,7 @@
     "steps": [],
     "fr": "Le Sofa est la meilleure unité malienne mais il coûte beaucoup de nourriture. Avec peu de vaches et sans enclos peul, impossible de le produire en masse après une défaite : la reconstruction est très lente.",
     "en": "The Sofa is the best Malian unit but costs a lot of food. With few cattle and no Fulani corral, you cannot mass it after a lost fight: rebuilding is very slow.",
-    "tags": ["maliens", "sofa", "nourriture", "vaches"], "level": "high"
+    "tags": ["maliens", "sofa", "nourriture", "vaches"], "level": "high", "verif": "ok"
   },
   {
     "video": "2C7norX83hc", "channel": "KillerPigeon", "kind": "tip",
@@ -564,7 +563,7 @@
     "steps": [],
     "fr": "Poser un poste avancé sur une chasse proche du front permet d'y regrouper la production : on protège l'économie tout en profitant du bonus de vitesse de production du poste.",
     "en": "Dropping an outpost on a hunt near the front lets you group production there: you protect the economy while benefiting from the outpost's production speed bonus.",
-    "tags": ["horde d'or", "poste avance", "chasse", "production"], "level": "mid"
+    "tags": ["horde d'or", "poste avance", "chasse", "production"], "level": "mid", "verif": "ok"
   },
   {
     "video": "8w4IHYRAqKE", "channel": "KillerPigeon", "kind": "plan",
@@ -580,7 +579,7 @@
     ],
     "fr": "Malgré des villageois perdus, le joueur de Lancastre tient la pression féodale sous ses forums, puis profite d'une économie bien supérieure. Il lui a surtout manqué des seigneurs pour casser les béliers.",
     "en": "Despite losing villagers, the Lancaster player holds the Feudal pressure under his Town Centers, then enjoys a much stronger economy. He mainly lacked lords to break the rams.",
-    "tags": ["lancastre", "horde d'or", "deux forums", "defense"], "level": "high"
+    "tags": ["lancastre", "horde d'or", "deux forums", "defense"], "level": "high", "verif": "ok"
   },
   {
     "video": "8w4IHYRAqKE", "channel": "KillerPigeon", "kind": "tip",
@@ -589,7 +588,7 @@
     "steps": [],
     "fr": "Les Torguud font peu de dégâts. Quelques lanciers suffisent à les bloquer sur place pendant que le forum et les archers les tuent.",
     "en": "Torguud deal little damage. A few spearmen are enough to hold them in place while the Town Center and archers kill them.",
-    "tags": ["horde d'or", "torguud", "lanciers", "forum"], "level": "mid"
+    "tags": ["horde d'or", "torguud", "lanciers", "forum"], "level": "mid", "verif": "ok"
   },
   {
     "video": "8w4IHYRAqKE", "channel": "KillerPigeon", "kind": "reflex",
@@ -598,7 +597,7 @@
     "steps": [],
     "fr": "Quand les Torguud gagnent leur amélioration d'armure, les archers yeoman ne leur font presque plus rien. Passe aux arbalétriers, dont le bonus contre la cavalerie lourde compense largement l'armure.",
     "en": "When Torguud get their armor upgrade, yeoman archers barely hurt them. Switch to crossbowmen, whose bonus against heavy cavalry easily offsets the armor.",
-    "tags": ["lancastre", "torguud", "arbaletriers", "yeoman"], "level": "mid"
+    "tags": ["lancastre", "torguud", "arbaletriers", "yeoman"], "level": "mid", "verif": "ok"
   },
   {
     "video": "8w4IHYRAqKE", "channel": "KillerPigeon", "kind": "tip",
@@ -607,7 +606,7 @@
     "steps": [],
     "fr": "Selon le commentateur, le passage d'âge de la Horde d'or prend environ deux minutes. C'est bien quand on mène et qu'on attaque, mais dangereux quand on est derrière ou à égalité.",
     "en": "According to the caster, the Golden Horde age-up takes about two minutes. Fine when ahead and attacking, dangerous when behind or even.",
-    "tags": ["horde d'or", "passage d'age", "timing"], "level": "mid"
+    "tags": ["horde d'or", "passage d'age", "timing"], "level": "mid", "verif": "ok"
   },
   {
     "video": "8w4IHYRAqKE", "channel": "KillerPigeon", "kind": "counter",
@@ -622,7 +621,7 @@
     ],
     "fr": "Une fois le Khan tué et les cavaliers contrés par les lanciers, l'armée de la Horde d'or s'effondre et le joueur de Lancastre peut pousser vers la base adverse.",
     "en": "Once the Khan is killed and horsemen are countered by spearmen, the Golden Horde army collapses and the Lancaster player can push into the enemy base.",
-    "tags": ["lancastre", "horde d'or", "hobelars", "khan"], "level": "high"
+    "tags": ["lancastre", "horde d'or", "hobelars", "khan"], "level": "high", "verif": "ok"
   },
   {
     "video": "8w4IHYRAqKE", "channel": "KillerPigeon", "kind": "tip",
@@ -631,7 +630,7 @@
     "steps": [],
     "fr": "Une infanterie lourde lente ne peut pas réagir à temps aux raids de cavalerie sur les flancs. Murer la base compense ce manque de mobilité.",
     "en": "Slow heavy infantry cannot react in time to cavalry raids on the flanks. Walling the base makes up for that lack of mobility.",
-    "tags": ["murs", "raids", "infanterie"], "level": "mid"
+    "tags": ["murs", "raids", "infanterie"], "level": "mid", "verif": "ok"
   },
   {
     "video": "41xvGqPtjq8", "channel": "MalyLibi", "kind": "build",
@@ -650,7 +649,7 @@
     ],
     "fr": "Contre le Français, mieux vaut ramener les cerfs avec des éclaireurs que d'envoyer des villageois sur une chasse à protéger : l'armée reste libre de punir l'adversaire.",
     "en": "Against the French, it is better to bring deer in with scouts than send villagers to a hunt you must protect: the army stays free to punish the opponent.",
-    "tags": ["zhu xi", "francais", "eclaireurs", "lanciers", "feodal"], "level": "mid"
+    "tags": ["zhu xi", "francais", "eclaireurs", "lanciers", "feodal"], "level": "mid", "verif": "ok"
   },
   {
     "video": "41xvGqPtjq8", "channel": "MalyLibi", "kind": "counter",
@@ -665,7 +664,7 @@
     ],
     "fr": "Même si les Zhuge Nu sont parmi les meilleurs archers, contre le Français la composition lanciers et cavaliers est la bonne au départ. On ajoute les Zhuge Nu une fois que l'adversaire change de composition.",
     "en": "Even though Zhuge Nu are among the best archers, against the French a spearman and horseman composition is right at first. Add Zhuge Nu once the opponent changes composition.",
-    "tags": ["zhu xi", "francais", "lanciers", "cavaliers", "zhuge nu"], "level": "mid"
+    "tags": ["zhu xi", "francais", "lanciers", "cavaliers", "zhuge nu"], "level": "mid", "verif": "ok"
   },
   {
     "video": "66lAiqKYB5g", "channel": "MalyLibi", "kind": "tip",
@@ -674,7 +673,7 @@
     "steps": [],
     "fr": "Les vaches écossaises sont chères, longues à rentabiliser, difficiles à protéger et occupent les baies sûres. Un Kirkman et son vivier coûtent peu, accélèrent tout de suite de 10 % les villageois proches et rapportent de l'or, puis 20 % avec une amélioration de l'âge des châteaux. Les unités écossaises coûtant beaucoup de nourriture, la chasse sur la carte devient prioritaire.",
     "en": "Scottish cattle are expensive, slow to pay back, hard to protect and occupy the safe berries. A Kirkman and fish pond cost little, boost nearby villagers by 10% right away and yield gold, then 20% with a Castle Age upgrade. Since Scottish units cost a lot of food, map hunt becomes the priority.",
-    "tags": ["ecossais", "vivier", "vaches", "kirkman"], "level": "mid"
+    "tags": ["ecossais", "vivier", "vaches", "kirkman"], "level": "mid", "verif": "ok"
   },
   {
     "video": "66lAiqKYB5g", "channel": "MalyLibi", "kind": "build",
@@ -692,7 +691,7 @@
     ],
     "fr": "Build sans vaches basé sur les Kirkman et la chasse, pour une pression d'archers à l'âge féodal avant de viser l'âge des châteaux. Les bâtiments posés sous la Pierre du destin donnent de l'or qui accélère les Kirkman.",
     "en": "Cattle-free build based on Kirkmen and hunting, for Feudal archer pressure before aiming for the Castle Age. Buildings placed under the Stone of Destiny give gold that speeds up the Kirkmen.",
-    "tags": ["ecossais", "archers", "kirkman", "feodal"], "level": "mid"
+    "tags": ["ecossais", "archers", "kirkman", "feodal"], "level": "mid", "verif": "ok"
   },
   {
     "video": "66lAiqKYB5g", "channel": "MalyLibi", "kind": "counter",
@@ -706,6 +705,6 @@
     ],
     "fr": "Les samouraïs sont un mauvais choix contre une masse d'archers améliorés : ils se font décimer en approchant. Les cavaliers restent le seul danger.",
     "en": "Samurai are a bad pick against a mass of upgraded archers: they get shredded on approach. Horsemen remain the only real danger.",
-    "tags": ["ecossais", "japonais", "samourai", "archers"], "level": "mid"
+    "tags": ["ecossais", "japonais", "samourai", "archers"], "level": "mid", "verif": "ok"
   }
 ]

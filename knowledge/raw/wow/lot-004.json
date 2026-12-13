@@ -13,7 +13,8 @@
    "raid",
    "forever"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "DywQSccR3K8",
@@ -29,7 +30,8 @@
    "soigneur",
    "forever"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "DywQSccR3K8",
@@ -46,7 +48,8 @@
    "consommables",
    "forever"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "DywQSccR3K8",
@@ -62,7 +65,8 @@
    "macros",
    "retail"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "1DnzFpJjlDk",
@@ -78,7 +82,8 @@
    "jcj",
    "forever"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "1DnzFpJjlDk",
@@ -95,7 +100,8 @@
    "jcj",
    "forever"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "1DnzFpJjlDk",
@@ -112,7 +118,8 @@
    "jcj",
    "forever"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "1DnzFpJjlDk",
@@ -129,7 +136,8 @@
    "jcj",
    "forever"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "1DnzFpJjlDk",
@@ -146,7 +154,8 @@
    "contrôle",
    "forever"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "1DnzFpJjlDk",
@@ -162,7 +171,8 @@
    "jcj",
    "forever"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "1DnzFpJjlDk",
@@ -178,7 +188,8 @@
    "jcj",
    "forever"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "1DnzFpJjlDk",
@@ -194,7 +205,8 @@
    "jcj",
    "forever"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "7_WZZj8Wsk4",
@@ -212,7 +224,8 @@
    "rang 1",
    "forever"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "7_WZZj8Wsk4",
@@ -228,7 +241,8 @@
    "rotation",
    "forever"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "7_WZZj8Wsk4",
@@ -237,14 +251,15 @@
   "title": "Nourrir son familier de chasseur",
   "context": "WoW Forever, bêta, patch de la semaine 2, chasseur",
   "steps": [],
-  "fr": "La satisfaction du familier baisse désormais comme dans le jeu d'origine : penser à le nourrir.",
-  "en": "Pet happiness now drops as in the original game, so remember to feed your pet.",
+  "fr": "Sur la bêta, la satisfaction du familier ne baissait pas ; depuis ce patch, elle baisse : penser à le nourrir.",
+  "en": "On the beta, pet happiness did not drop; since this patch it does, so remember to feed your pet.",
   "tags": [
    "chasseur",
    "familier",
    "forever"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "kaRBHCBYNNw",
@@ -265,7 +280,8 @@
    "quêtes",
    "forever"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "kaRBHCBYNNw",
@@ -285,7 +301,8 @@
    "zone",
    "forever"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "4Fzjj8svGO8",
@@ -305,7 +322,8 @@
    "golems",
    "soigneur"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "4Fzjj8svGO8",
@@ -321,7 +339,8 @@
    "peur",
    "contrôle"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "4Fzjj8svGO8",
@@ -337,7 +356,8 @@
    "raptors",
    "placement"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "4Fzjj8svGO8",
@@ -358,7 +378,8 @@
    "boss",
    "placement"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "4Fzjj8svGO8",
@@ -380,7 +401,8 @@
    "kick",
    "enrage"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "4Fzjj8svGO8",
@@ -402,7 +424,8 @@
    "boss",
    "soigneur"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "4Fzjj8svGO8",
@@ -424,7 +447,8 @@
    "kick",
    "boss"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "4Fzjj8svGO8",
@@ -444,7 +468,8 @@
    "mini-boss",
    "placement"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "4Fzjj8svGO8",
@@ -467,7 +492,8 @@
    "tank",
    "placement"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "vW1zTKFZbWs",
@@ -483,7 +509,8 @@
    "kick",
    "trash"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "vW1zTKFZbWs",
@@ -504,7 +531,8 @@
    "enrage",
    "tank"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "vW1zTKFZbWs",
@@ -520,7 +548,8 @@
    "totems",
    "priorité"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "vW1zTKFZbWs",
@@ -541,7 +570,8 @@
    "boss",
    "soak"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "vW1zTKFZbWs",
@@ -557,7 +587,8 @@
    "kick",
    "placement"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "vW1zTKFZbWs",
@@ -579,7 +610,8 @@
    "soak",
    "dissipation"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "vW1zTKFZbWs",
@@ -599,7 +631,8 @@
    "kick",
    "totems"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "vW1zTKFZbWs",
@@ -621,7 +654,8 @@
    "tank",
    "placement"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "ZZ5_GGoFEGk",
@@ -637,7 +671,8 @@
    "préparation",
    "stratégie"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "ZZ5_GGoFEGk",
@@ -662,7 +697,8 @@
    "placement",
    "héroïsme"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "EZ30DgyUAHs",
@@ -679,7 +715,8 @@
    "saignement",
    "voleur"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "EZ30DgyUAHs",
@@ -688,15 +725,16 @@
   "title": "Totems qui maudissent : dissiper le tank d'abord",
   "context": "Retail, Midnight saison 2, clé +24 chronométrée (donjon non nommé)",
   "steps": [],
-  "fr": "Si des esprits atteignent les totems, tout le groupe est maudit (15 % de vie en moins) : dissipez la malédiction ou utilisez le racial nain, le tank avant tout.",
-  "en": "If spirits get through to the totems, the group is cursed (15% less health): remove the curse or use the dwarf racial, starting with the tank.",
+  "fr": "Quand des totems apparaissent, ne pas les laisser aller au bout, sinon tout le groupe est maudit (15 % de vie en moins) : dissipez la malédiction ou utilisez le racial nain, le tank avant tout.",
+  "en": "When totems spawn, do not let them go through or the whole group is cursed (15% less health): remove the curse or use the dwarf racial, starting with the tank.",
   "tags": [
    "m+",
    "malédiction",
    "tank",
    "dissipation"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "EZ30DgyUAHs",
@@ -712,7 +750,8 @@
    "contrôle",
    "route"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "EZ30DgyUAHs",
@@ -728,24 +767,26 @@
    "héroïsme",
    "route"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "EZ30DgyUAHs",
   "channel": "Petko",
   "kind": "reflex",
-  "title": "Dernier boss : défensif à la deuxième vague",
-  "context": "Retail, Midnight saison 2, clé +24 chronométrée (donjon non nommé), dernier boss",
+  "title": "Totems : défensif à la deuxième vague de zone",
+  "context": "Retail, Midnight saison 2, clé +24 chronométrée (donjon non nommé), passage à totems",
   "steps": [],
-  "fr": "Gardez vos défensifs pour la deuxième vague de zone, quand les totems sont sortis, puis détruisez les totems sans attendre.",
-  "en": "Save defensives for the second AoE, when the totems are out, then kill the totems right away.",
+  "fr": "La première vague de zone n'est pas un souci : gardez vos défensifs pour la deuxième, quand les totems sont sortis, puis détruisez les totems sans attendre.",
+  "en": "The first AoE is not a concern: save defensives for the second one, when the totems are out, then kill the totems right away.",
   "tags": [
    "m+",
    "défensif",
    "totems",
    "boss"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "w1T3QBKrX48",
@@ -762,7 +803,8 @@
    "voleur",
    "méta"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "Zb9_H-18Ry8",
@@ -779,7 +821,8 @@
    "talents",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Zb9_H-18Ry8",
@@ -796,7 +839,8 @@
    "aoe",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Zb9_H-18Ry8",
@@ -805,15 +849,16 @@
   "title": "Prêtre Ombre : Halo intégré à Forme du Vide",
   "context": "PTR 12.2, première version (changements susceptibles d'évoluer), prêtre Ombre",
   "steps": [],
-  "fr": "Sur le PTR, Halo part avec Forme du Vide et un talent raccourcit sa recharge de 30 secondes : aligner les bijoux sur une recharge d'environ 1 min 30.",
-  "en": "On the PTR, Halo fires with Voidform and a talent cuts its cooldown by 30 seconds, so line trinkets up with a roughly 90-second cycle.",
+  "fr": "Sur le PTR, Halo part avec Forme du Vide et un talent raccourcit de 30 secondes la recharge de Forme du Vide : aligner les bijoux sur une recharge d'environ 1 min 30.",
+  "en": "On the PTR, Halo fires with Voidform and a talent cuts Voidform's cooldown by 30 seconds, so line trinkets up with a roughly 90-second cycle.",
   "tags": [
    "ptr",
    "prêtre",
    "talents",
    "recharges"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "Zb9_H-18Ry8",
@@ -829,7 +874,8 @@
    "druide",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Zb9_H-18Ry8",
@@ -845,7 +891,8 @@
    "guerrier",
    "défensif"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "8OIXg6TMrQc",
@@ -869,7 +916,8 @@
    "arme",
    "forever"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "8OIXg6TMrQc",
@@ -885,7 +933,8 @@
    "arme",
    "forever"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "aeDiVswQKDI",
@@ -902,7 +951,8 @@
    "mage",
    "burst"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "aeDiVswQKDI",
@@ -918,7 +968,8 @@
    "chaman",
    "recharges"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "8Nm3amuah0g",
@@ -941,7 +992,8 @@
    "maîtrise",
    "jcj"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "8Nm3amuah0g",
@@ -964,7 +1016,8 @@
    "burst",
    "jcj"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "8Nm3amuah0g",
@@ -980,7 +1033,8 @@
    "artisanat",
    "jcj"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "keQideUdUXE",
@@ -1003,7 +1057,8 @@
    "critique",
    "jcj"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "keQideUdUXE",
@@ -1025,7 +1080,8 @@
    "burst",
    "jcj"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "keQideUdUXE",
@@ -1041,7 +1097,8 @@
    "rotation",
    "jcj"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "keQideUdUXE",
@@ -1057,7 +1114,8 @@
    "équipement",
    "jcj"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "kQCF3tPgB-E",
@@ -1080,7 +1138,8 @@
    "maîtrise",
    "jcj"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "kQCF3tPgB-E",
@@ -1102,7 +1161,8 @@
    "rotation",
    "jcj"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "kQCF3tPgB-E",
@@ -1122,7 +1182,8 @@
    "interruption",
    "jcj"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "JtlSV0Yz40s",
@@ -1143,7 +1204,8 @@
    "statistiques",
    "équipement"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "JtlSV0Yz40s",
@@ -1166,7 +1228,8 @@
    "rotation",
    "ouverture"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "JtlSV0Yz40s",
@@ -1187,7 +1250,8 @@
    "aoe",
    "m+"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "JtlSV0Yz40s",
@@ -1203,7 +1267,8 @@
    "maelström",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "JtlSV0Yz40s",
@@ -1219,6 +1284,7 @@
    "talents",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  }
 ]

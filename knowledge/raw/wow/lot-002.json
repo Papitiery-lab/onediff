@@ -14,7 +14,8 @@
    "overpower",
    "revenge"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "SI1PT6SjInM",
@@ -30,7 +31,8 @@
    "professions",
    "gold"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "SI1PT6SjInM",
@@ -46,7 +48,8 @@
    "pvp",
    "battlegrounds"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "KY99NAl5c-g",
@@ -63,7 +66,8 @@
    "arathi-basin",
    "warsong-gulch"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "1za8-HwORNs",
@@ -86,7 +90,8 @@
    "talents",
    "pve"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "1za8-HwORNs",
@@ -110,7 +115,8 @@
    "talents",
    "pvp"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "1za8-HwORNs",
@@ -133,7 +139,8 @@
    "rotation",
    "pve"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "1za8-HwORNs",
@@ -145,7 +152,7 @@
    "Charger et poser Hamstring ; Concussion Blow juste avant Shield Slam fonctionne aussi en ouverture",
    "Maintenir Hamstring et lancer Shield Slam toutes les 6 secondes",
    "Si la cible vous frappe : Defensive Stance, Shield Block puis Revenge",
-   "Sinon rester en Battle ou Berserker Stance, poser Rend et Sunder Armor en remplissage",
+   "Sinon rester en Battle ou Berserker Stance, avec Sunder Armor en remplissage et Rend quand on est en Battle Stance",
    "Utiliser Overpower quand une attaque est esquivée, puis Execute quand la cible est basse"
   ],
   "fr": "Charger, ralentir, puis frapper avec Shield Slam dès que possible ; Revenge quand la cible riposte.",
@@ -156,7 +163,8 @@
    "rotation",
    "pvp"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "1za8-HwORNs",
@@ -173,7 +181,8 @@
    "silence",
    "pvp"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "1za8-HwORNs",
@@ -188,7 +197,8 @@
    "warrior",
    "macros"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "1za8-HwORNs",
@@ -209,7 +219,8 @@
    "gear",
    "pvp"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "plwFKQ1rBWw",
@@ -232,7 +243,8 @@
    "ptr",
    "12.1.7"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "plwFKQ1rBWw",
@@ -249,13 +261,14 @@
    "ptr",
    "12.1.7"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "plwFKQ1rBWw",
   "channel": "Dalaran Gaming",
   "kind": "reflex",
-  "title": "Slayer : garder une immunité pour l'attaque inesquivable",
+  "title": "Slayer : garder une immunité pour les attaques difficiles à esquiver",
   "context": "Retail Midnight, patch 12.1.7, mode Tailbound (nom tel qu'entendu), testé sur PTR, Slayer",
   "steps": [],
   "fr": "Quand une attaque est difficile à esquiver, utilisez Silver Bolt ou Dance Macabre pour l'immunité.",
@@ -265,7 +278,8 @@
    "immunity",
    "ptr"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "i_-gE4p9Ngo",
@@ -282,7 +296,8 @@
    "macro",
    "ping"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "C9AQaiKbUEg",
@@ -304,7 +319,8 @@
    "twin-fangs",
    "poison"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "C9AQaiKbUEg",
@@ -313,13 +329,14 @@
   "title": "Ne pas entrechoquer les œufs",
   "context": "Retail Midnight saison 2, raid Venomous Abyss (certaines pénalités réduites par des nerfs)",
   "steps": [],
-  "fr": "Quand vous portez un œuf, gardez vos distances avec l'autre porteur : le choc fait naître le serpent trop tôt et risque de faire échouer le groupe.",
-  "en": "When carrying an egg, stay away from the other carrier: a collision hatches the serpent early and often wipes the raid.",
+  "fr": "Quand vous portez un œuf, gardez vos distances avec l'autre porteur : le choc fait naître l'oiseau-serpent trop tôt et risque de faire échouer le groupe.",
+  "en": "When carrying an egg, stay away from the other carrier: a collision hatches the snake bird early and often wipes the raid.",
   "tags": [
    "raid",
    "positioning"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "C9AQaiKbUEg",
@@ -335,7 +352,8 @@
    "malacrass",
    "cooldowns"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "Ixd8HBGOSOI",
@@ -351,7 +369,8 @@
    "housing",
    "12.1"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "Ixd8HBGOSOI",
@@ -367,7 +386,8 @@
    "gear",
    "12.1"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Ixd8HBGOSOI",
@@ -384,14 +404,15 @@
    "trinket",
    "shaman"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "LmBoZipAj98",
   "channel": "LuuxiA",
   "kind": "plan",
   "title": "Farm en groupe en changeant de layer",
-  "context": "WoW Forever, montée en niveau à 5 (triple Mage, tank Paladin, plus un cinquième joueur), résumé d'une course de Joker et son équipe",
+  "context": "WoW Forever, montée en niveau à 5 (triple Mage, Chaman, tank Paladin), résumé d'une course de Joker et son équipe",
   "steps": [
    "Former un groupe de 5 avec de la forte capacité de zone",
    "Rassembler et tuer les paquets de la zone",
@@ -405,7 +426,8 @@
    "layer",
    "group"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "LmBoZipAj98",
@@ -420,16 +442,17 @@
    "leveling",
    "group"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "5ECJKm1PRww",
   "channel": "Oonolive",
   "kind": "counter",
-  "title": "Monstres renforcés par la graine",
-  "context": "Retail Midnight saison 2, Mythique+, donjon Le Val aveuglant, trash",
+  "title": "Monstres renforcés par le semeur radieux",
+  "context": "Retail Midnight saison 2, Mythique+, donjon Le Val aveuglant, trash (nom « semeur radieux » tel qu'entendu)",
   "steps": [
-   "Repérer le monstre renforcé par la graine dans le paquet",
+   "Repérer le semeur radieux dans le paquet : sa présence annonce un monstre renforcé",
    "Tant qu'il l'est, ne pas compter sur les étourdissements ni les interruptions dans son cercle",
    "Le focaliser et briser vite son bouclier : il récupère 5 % de vie toutes les 2 secondes"
   ],
@@ -440,7 +463,8 @@
    "trash",
    "focus"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "5ECJKm1PRww",
@@ -451,7 +475,7 @@
   "steps": [
    "Toujours interrompre le Hurlement : la peur dure longtemps (12 secondes)",
    "En tirer un attire les trois : longer le bord droit",
-   "Se méfier du projeteur (surveillant) qui peut vous pousser dans un autre paquet ou dans le vide"
+   "Se méfier du surveillant qui peut vous pousser dans un autre paquet ou dans le vide"
   ],
   "fr": "La peur des colibris est quasi mortelle, et les trois packs d'oiseaux sont liés.",
   "en": "The hummingbirds' fear is nearly lethal, and the three bird packs are linked.",
@@ -460,7 +484,8 @@
    "interrupt",
    "fear"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "5ECJKm1PRww",
@@ -477,7 +502,8 @@
    "tank",
    "bleed"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "5ECJKm1PRww",
@@ -497,7 +523,8 @@
    "mythic-plus",
    "boss"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "5ECJKm1PRww",
@@ -518,7 +545,8 @@
    "boss",
    "positioning"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "5ECJKm1PRww",
@@ -541,7 +569,8 @@
    "healing",
    "bleed"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "5ECJKm1PRww",
@@ -562,7 +591,8 @@
    "boss",
    "orbs"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "5ECJKm1PRww",
@@ -579,7 +609,8 @@
    "min-max",
    "cooldowns"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "pMracDoDXtw",
@@ -597,7 +628,8 @@
    "survival",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "pMracDoDXtw",
@@ -615,7 +647,8 @@
    "elemental",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "pMracDoDXtw",
@@ -633,7 +666,8 @@
    "retribution",
    "trinket"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "pMracDoDXtw",
@@ -650,7 +684,8 @@
    "warlock",
    "affliction"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "pMracDoDXtw",
@@ -667,7 +702,8 @@
    "druid",
    "feral"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "pMracDoDXtw",
@@ -676,14 +712,15 @@
   "title": "Classement provisoire des ensembles de la saison 3",
   "context": "PTR, patch 12.2 / saison 3, bonus d'ensemble (réglages susceptibles de changer)",
   "steps": [],
-  "fr": "Première impression : Chevalier de la mort Sang, Dévoreur et Affliction très prometteurs ; Démonologie, Destruction et Paladin Protection décevants.",
-  "en": "First impression: Blood Death Knight, Devourer and Affliction look very strong; Demonology, Destruction and Protection Paladin look weak.",
+  "fr": "Première impression : Chevalier de la mort Sang, Dévoreur et Affliction très prometteurs ; Démonologie, Destruction et Guerrier Protection décevants.",
+  "en": "First impression: Blood Death Knight, Devourer and Affliction look very strong; Demonology, Destruction and Protection Warrior look weak.",
   "tags": [
    "ptr",
    "tier-set",
    "tier-list"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "3v2BRIGkm8g",
@@ -705,7 +742,8 @@
    "class-quest",
    "sunken-temple"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "1ZsZE5QDN9o",
@@ -722,7 +760,8 @@
    "stats",
    "pvp"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "1ZsZE5QDN9o",
@@ -745,7 +784,8 @@
    "talents",
    "pvp"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "1ZsZE5QDN9o",
@@ -767,7 +807,8 @@
    "burst",
    "pvp"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "1ZsZE5QDN9o",
@@ -787,7 +828,8 @@
    "pvp",
    "defensive"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "UsH9BKBxAEc",
@@ -810,7 +852,8 @@
    "talents",
    "pvp"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "UsH9BKBxAEc",
@@ -833,7 +876,8 @@
    "burst",
    "rotation"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "UsH9BKBxAEc",
@@ -851,7 +895,8 @@
    "mana",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "UsH9BKBxAEc",
@@ -868,7 +913,8 @@
    "racial",
    "forever"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "5XWCKEaFMZE",
@@ -885,7 +931,8 @@
    "purge",
    "pvp"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "5XWCKEaFMZE",
@@ -902,7 +949,8 @@
    "stealth",
    "objective"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "5XWCKEaFMZE",
@@ -919,7 +967,8 @@
    "rotation",
    "pvp"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "5XWCKEaFMZE",
@@ -940,7 +989,8 @@
    "silvershard-mines",
    "objective"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "l6jOeBSv8z4",
@@ -949,8 +999,8 @@
   "title": "Stormbringer : Lava Lash rejoint la rotation",
   "context": "PTR, Midnight saison 3, Chaman Amélioration, premières notes (non testées, peuvent changer), Stormbringer",
   "steps": [],
-  "fr": "Avec Arc Discharge modifié, Tempest réinitialise Lava Lash, l'augmente de 75 % et lance Stormstrike à pleine puissance, jusqu'à deux charges.",
-  "en": "With the reworked Arc Discharge, Tempest resets Lava Lash, boosts it by 75% and casts Stormstrike at full effect, up to two charges.",
+  "fr": "Avec Arc Discharge modifié, Tempest réinitialise Lava Lash, qui inflige 75 % de dégâts en plus et lance Stormstrike à pleine puissance, jusqu'à deux charges.",
+  "en": "With the reworked Arc Discharge, Tempest resets Lava Lash, which deals 75% more damage and casts Stormstrike at full effect, up to two charges.",
   "tags": [
    "ptr",
    "shaman",
@@ -958,7 +1008,8 @@
    "stormbringer",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "l6jOeBSv8z4",
@@ -975,7 +1026,8 @@
    "enhancement",
    "maelstrom"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "l6jOeBSv8z4",
@@ -984,8 +1036,8 @@
   "title": "Ensemble saison 3 : Lava Lash au centre",
   "context": "PTR, Midnight saison 3, Chaman Amélioration, premières notes (non testées, peuvent changer)",
   "steps": [],
-  "fr": "Lava Lash peut déclencher des flammes du vide ; avec 4 pièces, cela réinitialise Stormstrike et Lava Lash et les augmente de 55 % pendant 8 secondes. Totemic pourrait en profiter le plus.",
-  "en": "Lava Lash can erupt void flames; with 4-piece this resets Stormstrike and Lava Lash and boosts them by 55% for 8 seconds. Totemic may benefit most.",
+  "fr": "Avec 2 pièces, Lava Lash peut déclencher des flammes du vide ; avec 4 pièces, cela réinitialise Stormstrike et Lava Lash et les augmente de 55 % pendant 8 secondes. Totemic pourrait en profiter le plus.",
+  "en": "With 2-piece, Lava Lash can erupt void flames; with 4-piece this resets Stormstrike and Lava Lash and boosts them by 55% for 8 seconds. Totemic may benefit most.",
   "tags": [
    "ptr",
    "shaman",
@@ -993,7 +1045,8 @@
    "tier-set",
    "totemic"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "5REUWjSUmU4",
@@ -1015,7 +1068,8 @@
    "forever",
    "beginner"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "F_AIX2o4AIQ",
@@ -1037,7 +1091,8 @@
    "talents",
    "raid"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "F_AIX2o4AIQ",
@@ -1059,7 +1114,8 @@
    "rotation",
    "raid"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "F_AIX2o4AIQ",
@@ -1075,6 +1131,7 @@
    "consumables",
    "raid"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  }
 ]
