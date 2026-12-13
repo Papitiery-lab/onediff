@@ -19,6 +19,35 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-13",
+    title: b("Conseils des créateurs : vérifiés et plus nombreux", "Creator tips: checked and more of them"),
+    summary: b(
+      "Les conseils tirés des vidéos de créateurs ont été relus un par un contre ce que dit la vidéo, corrigés quand il le fallait, et de nouvelles vidéos s'ajoutent.",
+      "The tips taken from creator videos were checked one by one against what the video says, fixed where needed, and new videos join in.",
+    ),
+    groups: [
+      {
+        title: b("Age of Empires IV", "Age of Empires IV"),
+        items: [
+          b("866 conseils de créateurs dans l'analyse de partie et l'overlay (contre 499), pour toutes les civilisations, avec leur titre en anglais.", "866 creator tips in the match analysis and the overlay (up from 499), for every civilization, with English titles."),
+        ],
+      },
+      {
+        title: b("League of Legends", "League of Legends"),
+        items: [
+          b("Les fiches champion et la méta s'appuient sur 488 conseils de coachs (contre 197). Les conseils propres à Wild Rift n'y figurent pas.", "Champion pages and the meta rely on 488 coach tips (up from 197). Tips specific to Wild Rift are left out."),
+        ],
+      },
+      {
+        title: b("Heroes of the Storm, WoW, TFT", "Heroes of the Storm, WoW, TFT"),
+        items: [
+          b("HotS : conseils par héros et par carte mis à jour, et 20 conseils du jour. Ce que les sources ne confirment pas n'est plus affiché.", "HotS: hero and map tips updated, and 20 tips of the day. What the sources don't confirm is no longer shown."),
+          b("WoW : les conseils qui concernent WoW Forever le disent clairement. TFT : un nom de composition corrigé.", "WoW: tips about WoW Forever now say so clearly. TFT: a composition name fixed."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-12",
     title: b("StarCraft II : des silhouettes plus parlantes", "StarCraft II: more expressive silhouettes"),
     summary: b(
