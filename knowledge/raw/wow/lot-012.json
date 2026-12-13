@@ -13,7 +13,8 @@
    "affliction",
    "stats"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "7in67yj-Lzw",
@@ -36,7 +37,8 @@
    "talents",
    "mythic+"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "7in67yj-Lzw",
@@ -59,7 +61,8 @@
    "talents",
    "raid"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "7in67yj-Lzw",
@@ -83,7 +86,8 @@
    "rotation",
    "mono-cible"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "7in67yj-Lzw",
@@ -108,7 +112,8 @@
    "rotation",
    "aoe"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "7in67yj-Lzw",
@@ -124,7 +129,8 @@
    "affliction",
    "tier set"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "7in67yj-Lzw",
@@ -148,7 +154,8 @@
    "hellcaller",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "7in67yj-Lzw",
@@ -172,7 +179,8 @@
    "hellcaller",
    "aoe"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "7in67yj-Lzw",
@@ -181,14 +189,15 @@
   "title": "Téléporte-toi pour retirer un ralentissement",
   "context": "WoW Retail Midnight saison 2 (guide réalisé sur le PTR), Démoniste Affliction",
   "steps": [],
-  "fr": "Quand un debuff compte comme un enracinement ou un ralentissement, la téléportation du Démoniste le retire et donne un peu de réduction de dégâts.",
-  "en": "When a debuff counts as a root or snare, teleporting removes it and grants some damage reduction.",
+  "fr": "Quand un debuff compte comme un enracinement ou un ralentissement, la téléportation du Démoniste le retire ; avec le talent Abyss Walker, tu gagnes aussi un peu de réduction de dégâts.",
+  "en": "When a debuff counts as a root or snare, teleporting removes it; with the Abyss Walker talent you also get some damage reduction.",
   "tags": [
    "démoniste",
    "survie",
    "mythic+"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "7in67yj-Lzw",
@@ -204,19 +213,21 @@
    "interface",
    "macro"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "BSQRXoCC4No",
   "channel": "Autre",
   "kind": "plan",
   "title": "Rotation mono-cible Guerrier Fury",
-  "context": "WoW Classic (guide de type vanilla), Guerrier Fury",
+  "context": "WoW Forever, Guerrier Fury",
   "steps": [
    "Entretenir Battle Shout, et Sunder Armor si le groupe l'utilise",
    "Execute en priorité sous 20 % de vie",
    "Bloodthirst dès que disponible",
    "Whirlwind dès que disponible",
+   "Overpower quand la rage est sous 30",
    "Heroic Strike au-delà d'environ 65 de rage",
    "Hamstring au-delà d'environ 85 de rage pour ne pas gaspiller"
   ],
@@ -225,22 +236,24 @@
   "tags": [
    "guerrier",
    "fury",
-   "classic",
+   "forever",
    "rotation"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "BSQRXoCC4No",
   "channel": "Autre",
   "kind": "plan",
   "title": "Rotation multi-cibles Guerrier Fury",
-  "context": "WoW Classic (guide de type vanilla), Guerrier Fury",
+  "context": "WoW Forever, Guerrier Fury",
   "steps": [
    "Entretenir Battle Shout et Sunder Armor sur la cible principale",
    "Whirlwind dès que disponible",
    "Execute sur la cible dangereuse sous 20 %",
    "Bloodthirst dès que disponible",
+   "Overpower quand la rage est sous 30",
    "Cleave à la place de Heroic Strike au-delà d'environ 60 de rage"
   ],
   "fr": "Contre un groupe, Whirlwind d'abord et Cleave remplace Heroic Strike.",
@@ -248,27 +261,29 @@
   "tags": [
    "guerrier",
    "fury",
-   "classic",
+   "forever",
    "aoe"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "BSQRXoCC4No",
   "channel": "Autre",
   "kind": "tip",
   "title": "Utiliser Death Wish et Recklessness",
-  "context": "WoW Classic (guide de type vanilla), Guerrier Fury",
+  "context": "WoW Forever, Guerrier Fury",
   "steps": [],
   "fr": "Death Wish (+20 % de dégâts, 30 s, 3 min de recharge) se garde pour la phase d'exécution ou un gros cleave ; combine-le avec Recklessness pour le meilleur burst.",
   "en": "Keep Death Wish (+20% damage, 30s, 3 min cooldown) for execute or a big cleave, and pair it with Recklessness.",
   "tags": [
    "guerrier",
    "fury",
-   "classic",
+   "forever",
    "cooldowns"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "iI2O02l_tE4",
@@ -284,7 +299,8 @@
    "élémentaire",
    "tier set"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "iI2O02l_tE4",
@@ -300,7 +316,8 @@
    "élémentaire",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "iI2O02l_tE4",
@@ -316,7 +333,8 @@
    "élémentaire",
    "proc"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "iI2O02l_tE4",
@@ -332,7 +350,8 @@
    "interface",
    "cooldown manager"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "iI2O02l_tE4",
@@ -355,7 +374,8 @@
    "élémentaire",
    "aoe"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "iI2O02l_tE4",
@@ -376,7 +396,8 @@
    "élémentaire",
    "boss"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "JqCJSN4oAyo",
@@ -386,7 +407,7 @@
   "context": "WoW Forever (version Classic remaniée), Prêtre Ombre, leveling, partiel",
   "steps": [
    "Monter en Ombre en remplissant à la baguette pour économiser le mana avant le niveau 40",
-   "Au niveau 40, respécialiser : retirer les points investis dans l'autre spécialisation",
+   "Au niveau 40, respécialiser : retirer les points investis dans le talent de baguette (Wand Specialization)",
    "Prendre Shadowform",
    "Utiliser Power Word: Shield, Devouring Plague et Vampiric Embrace pour survivre"
   ],
@@ -398,7 +419,8 @@
    "forever",
    "leveling"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "JqCJSN4oAyo",
@@ -415,7 +437,8 @@
    "forever",
    "donjon"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "JqCJSN4oAyo",
@@ -431,7 +454,8 @@
    "ombre",
    "forever"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "ZNI9rdgc3r0",
@@ -458,7 +482,8 @@
    "leveling",
    "talents"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "ZNI9rdgc3r0",
@@ -481,7 +506,8 @@
    "forever",
    "rotation"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "ZNI9rdgc3r0",
@@ -497,7 +523,8 @@
    "protection",
    "forever"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "ZNI9rdgc3r0",
@@ -514,7 +541,8 @@
    "forever",
    "macro"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "ZNI9rdgc3r0",
@@ -531,7 +559,8 @@
    "forever",
    "équipement"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "ZNI9rdgc3r0",
@@ -547,7 +576,8 @@
    "forever",
    "leveling"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "ZNI9rdgc3r0",
@@ -563,7 +593,8 @@
    "or",
    "leveling"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "rKjGaAE1k3w",
@@ -576,7 +607,7 @@
    "Raid : garder Deeper Stratagem et prendre Fast Action ; laisser Blade Rush si la hâte est suffisante",
    "Donjon : reprendre Blade Rush (recommandé en AoE) et les talents de zone",
    "Garder Preparation, Keep It Rolling et Killing Spree",
-   "Arbre de classe : Gouge (plutôt que Blind de zone) et Shiv au choix"
+   "Arbre de classe : Gouge plutôt que Blind de zone (au choix) et prendre Shiv"
   ],
   "fr": "Base commune, avec Blade Rush surtout en donjon.",
   "en": "Shared core, with Blade Rush mainly for dungeons.",
@@ -585,7 +616,8 @@
    "outlaw",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "rKjGaAE1k3w",
@@ -608,7 +640,8 @@
    "outlaw",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "rKjGaAE1k3w",
@@ -622,16 +655,17 @@
    "Blade Flurry et Blade Rush si plusieurs ennemis",
    "Construire puis Between the Eyes",
    "Reconstruire à 6+ puis Killing Spree",
-   "Preparation pour réinitialiser, puis Between the Eyes et un second Killing Spree"
+   "Preparation pour réinitialiser, continuer à dépenser jusqu'à la fin d'Adrenaline Rush, puis le relancer avec Between the Eyes et un second Killing Spree"
   ],
-  "fr": "Deux Between the Eyes et deux Killing Spree grâce à Preparation dès l'ouverture.",
-  "en": "Preparation gives a second Between the Eyes and Killing Spree in the opener.",
+  "fr": "Preparation permet un second Adrenaline Rush avec un nouveau Between the Eyes et un second Killing Spree.",
+  "en": "Preparation resets cooldowns for a second Adrenaline Rush with another Between the Eyes and Killing Spree.",
   "tags": [
    "voleur",
    "outlaw",
    "opener"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "rKjGaAE1k3w",
@@ -647,7 +681,8 @@
    "outlaw",
    "cooldowns"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "rKjGaAE1k3w",
@@ -663,7 +698,8 @@
    "outlaw",
    "cooldowns"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "rKjGaAE1k3w",
@@ -679,7 +715,8 @@
    "outlaw",
    "stats"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "PwYkac7VUz0",
@@ -699,7 +736,8 @@
    "givre",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "PwYkac7VUz0",
@@ -721,7 +759,8 @@
    "givre",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "PwYkac7VUz0",
@@ -742,7 +781,8 @@
    "givre",
    "aoe"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "PwYkac7VUz0",
@@ -758,7 +798,8 @@
    "givre",
    "proc"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "PwYkac7VUz0",
@@ -774,7 +815,8 @@
    "givre",
    "stats"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "PwYkac7VUz0",
@@ -790,7 +832,8 @@
    "macro",
    "mythic+"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "Vl3wRNQThtQ",
@@ -814,7 +857,8 @@
    "assassinat",
    "opener"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Vl3wRNQThtQ",
@@ -837,7 +881,8 @@
    "assassinat",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Vl3wRNQThtQ",
@@ -857,7 +902,8 @@
    "assassinat",
    "aoe"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Vl3wRNQThtQ",
@@ -873,7 +919,8 @@
    "assassinat",
    "poisons"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Vl3wRNQThtQ",
@@ -889,7 +936,8 @@
    "assassinat",
    "stats"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Vl3wRNQThtQ",
@@ -905,7 +953,8 @@
    "assassinat",
    "uptime"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "UC7VzjyPxTM",
@@ -925,7 +974,8 @@
    "forever",
    "talents"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "UC7VzjyPxTM",
@@ -946,7 +996,8 @@
    "forever",
    "talents"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "UC7VzjyPxTM",
@@ -967,7 +1018,8 @@
    "forever",
    "donjon"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "UC7VzjyPxTM",
@@ -982,15 +1034,16 @@
    "Raptor Strike, Strider Kick, Mongoose Bite si proc, Immolation Trap",
    "Revenir à distance et recommencer"
   ],
-  "fr": "Vider les sorts à distance puis ceux de mêlée ; ce tissage simple vaut 15 à 20 % de plus que le pur corps à corps.",
-  "en": "Dump ranged spells then melee ones; basic weaving is 15-20% ahead of pure melee.",
+  "fr": "Vider les sorts à distance puis ceux de mêlée ; le tissage vaut 15 à 20 % de plus que le pur corps à corps, et cette version simple n'est qu'environ 2 % sous la version avancée.",
+  "en": "Dump ranged spells then melee ones; weaving is 15-20% ahead of pure melee, and this basic version is only about 2% behind advanced weaving.",
   "tags": [
    "chasseur",
    "survie",
    "forever",
    "weaving"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "UC7VzjyPxTM",
@@ -1013,7 +1066,8 @@
    "forever",
    "weaving"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "UC7VzjyPxTM",
@@ -1029,7 +1083,8 @@
    "forever",
    "swing timer"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "UC7VzjyPxTM",
@@ -1052,7 +1107,8 @@
    "forever",
    "rotation"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "UC7VzjyPxTM",
@@ -1075,7 +1131,8 @@
    "forever",
    "aoe"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "R5jz5YjVEC8",
@@ -1096,7 +1153,8 @@
    "givre",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "R5jz5YjVEC8",
@@ -1120,7 +1178,8 @@
    "givre",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "R5jz5YjVEC8",
@@ -1142,7 +1201,8 @@
    "givre",
    "opener"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "R5jz5YjVEC8",
@@ -1164,7 +1224,8 @@
    "deathbringer",
    "opener"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "R5jz5YjVEC8",
@@ -1180,7 +1241,8 @@
    "givre",
    "proc"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "R5jz5YjVEC8",
@@ -1196,14 +1258,15 @@
    "givre",
    "stats"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "pEItWKQMcgw",
   "channel": "Realm_Gaming_TV",
   "kind": "build",
   "title": "Talents Restauration leveling 10/41 (partiel)",
-  "context": "WoW version Classic (systèmes de camping et legacy, type Forever), Chaman Restauration, leveling, partiel",
+  "context": "WoW Forever, Chaman Restauration, leveling, partiel",
   "steps": [
    "41 points en Restauration, 10 en Amélioration",
    "Prendre tôt Tidal Focus, Mindfulness et Water Shield",
@@ -1217,14 +1280,15 @@
    "leveling",
    "talents"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "pEItWKQMcgw",
   "channel": "Realm_Gaming_TV",
   "kind": "plan",
   "title": "Soin en donjon",
-  "context": "WoW version Classic (systèmes de camping et legacy, type Forever), Chaman Restauration, leveling, donjons",
+  "context": "WoW Forever, Chaman Restauration, leveling, donjons",
   "steps": [
    "Maintenir Flametongue Weapon et Lightning Shield ou Water Shield",
    "Poser Strength of Earth, Windfury et Searing Totem",
@@ -1240,14 +1304,15 @@
    "rotation",
    "donjon"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "pEItWKQMcgw",
   "channel": "Realm_Gaming_TV",
   "kind": "tip",
   "title": "Économiser le mana",
-  "context": "WoW version Classic (systèmes de camping et legacy, type Forever), Chaman Restauration, leveling",
+  "context": "WoW Forever, Chaman Restauration, leveling",
   "steps": [],
   "fr": "Utilise des rangs de soin plus bas, laisse passer les 5 secondes sans dépense pour régénérer et ne repose pas tous les totems à chaque pack.",
   "en": "Downrank heals, respect the five-second mana regen rule and do not replace every totem for every pull.",
@@ -1256,14 +1321,15 @@
    "restauration",
    "mana"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "pEItWKQMcgw",
   "channel": "Realm_Gaming_TV",
   "kind": "plan",
   "title": "Survie en solo",
-  "context": "WoW version Classic (systèmes de camping et legacy, type Forever), Chaman Restauration, leveling, solo",
+  "context": "WoW Forever, Chaman Restauration, leveling, solo",
   "steps": [
    "Tirer avec Lightning Bolt et laisser Searing Totem faire des dégâts",
    "Frost Shock pour créer de la distance, Earth Shock pour interrompre",
@@ -1277,14 +1343,15 @@
    "leveling",
    "solo"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "pEItWKQMcgw",
   "channel": "Realm_Gaming_TV",
   "kind": "tip",
   "title": "Nourriture pour l'expérience",
-  "context": "WoW version Classic (systèmes de camping et legacy, type Forever), Chaman Restauration, leveling",
+  "context": "WoW Forever, Chaman Restauration, leveling",
   "steps": [],
   "fr": "Garde toujours un buff de nourriture : 5 % d'expérience en plus sur les monstres ; la cuisine est donc très rentable.",
   "en": "Keep a food buff up for 5% extra kill experience; cooking pays off.",
@@ -1293,7 +1360,8 @@
    "leveling",
    "cuisine"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "rN7aNV5-MNM",
@@ -1317,7 +1385,8 @@
    "rotation",
    "tank"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "rN7aNV5-MNM",
@@ -1333,7 +1402,8 @@
    "protection",
    "survie"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "rN7aNV5-MNM",
@@ -1349,7 +1419,8 @@
    "protection",
    "défensifs"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "bVyBmGn97pE",
@@ -1372,7 +1443,8 @@
    "rotation",
    "tank"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "bVyBmGn97pE",
@@ -1388,7 +1460,8 @@
    "sang",
    "survie"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "bVyBmGn97pE",
@@ -1404,7 +1477,8 @@
    "sang",
    "tier set"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "bVyBmGn97pE",
@@ -1420,7 +1494,8 @@
    "sang",
    "cooldowns"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "bVyBmGn97pE",
@@ -1430,13 +1505,14 @@
   "context": "WoW Retail Midnight saison 2, Chevalier de la mort Sang, San'layn",
   "steps": [],
   "fr": "Vampiric Blood pour les gros dégâts soutenus, Icebound Fortitude avant un gros coup, Anti-Magic Shell souvent contre la magie, Anti-Magic Zone avant de gros dégâts magiques sur le groupe.",
-  "en": "Vampiric Blood for heavy damage, Icebound Fortitude before big hits, Anti-Magic Shell often against magic, Anti-Magic Zone before raid magic damage.",
+  "en": "Vampiric Blood for heavy damage, Icebound Fortitude before big hits, Anti-Magic Shell often against magic, Anti-Magic Zone before the group takes heavy magic damage.",
   "tags": [
    "chevalier de la mort",
    "sang",
    "défensifs"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "bVyBmGn97pE",
@@ -1452,7 +1528,8 @@
    "sang",
    "ressources"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "bVyBmGn97pE",
@@ -1468,7 +1545,8 @@
    "sang",
    "stats"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "bVyBmGn97pE",
@@ -1489,7 +1567,8 @@
    "contrôle",
    "mythic+"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "5YI2V_9ktvo",
@@ -1513,7 +1592,8 @@
    "augmentation",
    "rotation"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "5YI2V_9ktvo",
@@ -1528,7 +1608,8 @@
    "évocateur",
    "augmentation"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "5YI2V_9ktvo",
@@ -1544,7 +1625,8 @@
    "augmentation",
    "empower"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "5YI2V_9ktvo",
@@ -1560,7 +1642,8 @@
    "augmentation",
    "bombardments"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "5YI2V_9ktvo",
@@ -1576,7 +1659,8 @@
    "augmentation",
    "buffs"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "5YI2V_9ktvo",
@@ -1592,7 +1676,8 @@
    "augmentation",
    "mobilité"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "5YI2V_9ktvo",
@@ -1607,6 +1692,7 @@
    "évocateur",
    "mobilité"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  }
 ]
