@@ -9,7 +9,7 @@
       "Le villageois du sanglier construit la caserne dès 150 bois, à portée de l'ovoo ; tous les nouveaux villageois vont à la nourriture",
       "Caserne lancée : retirer 2 villageois du bois (en garder 3 si on fait une tour, 2 sinon) et lancer 2 lanciers tout de suite",
       "En même temps que les lanciers, envoyer un villageois construire une tour chez l'adversaire",
-      "Récolter 120 bois au total (4 lanciers avec la pierre + 100 pour la tour), puis passer ces 3 villageois à l'or ; 2 lanciers de plus dès que la pierre le permet",
+      "Récolter 140 bois en tout (40 pour 4 lanciers avec la pierre + 100 pour la tour) : après les 20 bois des 2 premiers lanciers, monter à 120 bois, puis passer ces 3 villageois à l'or ; 2 lanciers de plus dès que la pierre le permet",
       "Monter en Féodal avec 4 villageois sur les Pierres de cerf",
       "En Féodal : 4 à la nourriture, 2 à l'or, tout le reste au bois ; 2 villageois construisent 2 champs de tir (au moins un à portée de l'ovoo pour produire en double)",
       "Amélioration de récolte du bois immédiate, meurtrières sur la tour, forge tôt et +1 attaque à distance avec l'or",
@@ -18,7 +18,7 @@
     "fr": "Ouverture Mongols qui harcèle avec lanciers et tour, puis masse des archers très vite grâce à deux champs de tir dont un doublé par l'ovoo. Le but est d'avoir bien plus d'archers que l'adversaire et de lui refuser bois et or.",
     "en": "Mongol opening that harasses with spearmen and a tower, then masses archers fast from two archery ranges, one doubled by the ovoo. The goal is to outnumber the opponent's archers and deny wood and gold.",
     "tags": ["mongols", "feudal", "archers", "spearmen", "tower rush", "ovoo", "build order"],
-    "level": "mid"
+    "level": "mid", "verif": "corrige"
   },
   {
     "video": "9E4C67TnEc8", "channel": "Autre", "kind": "plan",
@@ -34,7 +34,7 @@
     "fr": "Si l'adversaire n'égale pas le nombre d'archers, ses archers ne peuvent pas tuer vos lanciers et sa cavalerie fond. Refuser le bois suffit souvent à gagner.",
     "en": "If the opponent does not match your archer count, their archers cannot kill your spearmen and their cavalry melts. Denying wood alone often wins.",
     "tags": ["mongols", "feudal", "pressure", "deny resources", "rams"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "9E4C67TnEc8", "channel": "Autre", "kind": "tip",
@@ -44,7 +44,7 @@
     "fr": "Incendier un bâtiment donne du butin, mais l'adversaire peut le supprimer avant. Si le Khan tire deux flèches dessus d'abord, le bâtiment n'est plus à pleine vie et sa suppression vous donne quand même le butin.",
     "en": "Torching a building gives loot, but the opponent can delete it first. If the Khan shoots it twice beforehand, it is no longer at full HP and deleting it still gives you the loot.",
     "tags": ["mongols", "khan", "loot", "raid"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "9E4C67TnEc8", "channel": "Autre", "kind": "tip",
@@ -54,7 +54,7 @@
     "fr": "Placer la tour pour refuser à la fois le bois et l'or adverses, mais pas trop près de son centre-ville : il pourrait la brûler avec ses villageois sous la protection du centre-ville.",
     "en": "Place the tower to deny both enemy wood and gold, but not too close to their town center, or they can burn it with villagers under TC cover.",
     "tags": ["mongols", "tower rush", "placement"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "9E4C67TnEc8", "channel": "Autre", "kind": "tip",
@@ -64,7 +64,7 @@
     "fr": "Contre Anglais et Lancastre, l'ouverture lanciers est risquée car leurs villageois tirent à distance. Contre le Saint-Empire, qui fait souvent des lanciers aussi, ne pas tenter la tour. Contre Lancastre, préférer l'ouverture Keshiks classique.",
     "en": "Against English and Lancaster the spear opening is risky because their villagers shoot at range. Against HRE, which often makes spearmen too, skip the tower. Against Lancaster, prefer the classic Keshik opening.",
     "tags": ["mongols", "matchup", "english", "lancaster", "hre"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "9E4C67TnEc8", "channel": "Autre", "kind": "tip",
@@ -74,7 +74,7 @@
     "fr": "Les ressources portées comptent des décimales invisibles. Si vous restez bloqué juste sous un seuil, faites déposer manuellement les villageois qui portent encore du bois pour l'atteindre.",
     "en": "Carried resources have hidden decimals. If you are stuck just below a threshold, manually make villagers still carrying wood drop it off.",
     "tags": ["economy", "drop off", "build order"],
-    "level": "low"
+    "level": "low", "verif": "ok"
   },
   {
     "video": "B5-I65-0AQM", "channel": "Autre", "kind": "reflex",
@@ -84,7 +84,7 @@
     "fr": "Quand des lanciers arrivent sur vos villageois de Lancastre, éloignez-les ou tirez une fois puis retournez récolter. Rester à tirer en les poursuivant crée trop de temps mort et fait perdre des villageois.",
     "en": "When spearmen reach your Lancaster villagers, move them away or shoot once and go back to gathering. Chasing while shooting causes too much idle time and loses villagers.",
     "tags": ["lancaster", "villagers", "spear rush", "micro"],
-    "level": "low"
+    "level": "low", "verif": "ok"
   },
   {
     "video": "B5-I65-0AQM", "channel": "Autre", "kind": "plan",
@@ -99,7 +99,7 @@
     "fr": "La White Tower donne trois Earl's Guards très blindés : c'est une fenêtre pour plonger dans l'économie adverse avec les Demilancers. Sans éclaireur ni engagement, la fenêtre est perdue.",
     "en": "The White Tower gives three heavily armored Earl's Guards: a window to dive the enemy economy with Demilancers. Without a scout or commitment, the window is wasted.",
     "tags": ["lancaster", "demilancer", "white tower", "timing"],
-    "level": "high"
+    "level": "high", "verif": "ok"
   },
   {
     "video": "B5-I65-0AQM", "channel": "Autre", "kind": "tip",
@@ -109,7 +109,7 @@
     "fr": "Pendant que l'armée adverse protège ses engins ou défend, envoyer un seul chevalier raider les villageois rapporte beaucoup pour très peu.",
     "en": "While the enemy army is busy defending or guarding siege, sending a single knight to raid villagers gives high value for very little.",
     "tags": ["raid", "knight", "multitask"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "B5-I65-0AQM", "channel": "Autre", "kind": "tip",
@@ -119,7 +119,7 @@
     "fr": "Les reliques vont à celui qui a l'armée la plus forte. Si vous êtes derrière en armée, investir dans un monastère et des moines rapporte peu ; mieux vaut produire des unités.",
     "en": "Relics go to whoever has the stronger army. If you are behind militarily, a monastery and monks pay off poorly; build units instead.",
     "tags": ["relics", "monastery", "castle"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "B5-I65-0AQM", "channel": "Autre", "kind": "tip",
@@ -129,7 +129,7 @@
     "fr": "Un monument qui tire fait très peu aux unités blindées. Ciblez manuellement les lanciers ou autres unités légères, et réparez-le tôt.",
     "en": "A shooting landmark does very little to armored units. Manually target spearmen or other light units, and repair it early.",
     "tags": ["landmark", "defense", "targeting"],
-    "level": "low"
+    "level": "low", "verif": "ok"
   },
   {
     "video": "B5-I65-0AQM", "channel": "Autre", "kind": "tip",
@@ -139,7 +139,7 @@
     "fr": "Les trébuchets sont redevenus une option correcte contre les bâtiments ; deux ou trois suffisent pour une vraie menace, quatre semble trop. Les Mongols peuvent les produire sur place.",
     "en": "Trebuchets are a decent option against buildings again; two or three are a real threat, four seems excessive. Mongols can produce them forward.",
     "tags": ["mongols", "trebuchet", "siege", "late game"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "rqJS6mzAho4", "channel": "BeastyqtSC2", "kind": "build",
@@ -160,7 +160,7 @@
     "fr": "Le second centre-ville le plus rapide du jeu, sans miner d'or au départ. Le centre-ville finit souvent avant que l'adversaire ait atteint le Féodal, ce qui donne une avance de plusieurs villageois.",
     "en": "The fastest second TC in the game, with no gold mining at the start. The TC often finishes before the opponent reaches Feudal, giving a lead of several villagers.",
     "tags": ["ayyubids", "2tc", "boom", "build order", "house of wisdom"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "rqJS6mzAho4", "channel": "BeastyqtSC2", "kind": "reflex",
@@ -170,7 +170,7 @@
     "fr": "Si l'éclaireur voit l'adversaire monter en Château sans bâtiments militaires, retirez beaucoup de villageois du bois vers l'or et la nourriture et montez aussi, en sautant les améliorations économiques jusqu'au passage d'âge. Ensuite remettez des villageois au bois pour les bâtiments de production.",
     "en": "If your scout sees the opponent going Castle with no military buildings, pull many villagers from wood to gold and food and age up too, skipping eco upgrades until then. Then move villagers back to wood for production buildings.",
     "tags": ["ayyubids", "fast castle", "scouting", "2tc"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "rqJS6mzAho4", "channel": "BeastyqtSC2", "kind": "counter",
@@ -187,7 +187,7 @@
     "fr": "Avec deux centres-villes vous êtes déjà devant : il suffit de ne pas subir de dégâts. Construisez les bâtiments de production qui contrent ce que l'éclaireur montre.",
     "en": "With two TCs you are already ahead: you just need to avoid damage. Build the production that counters what your scout shows.",
     "tags": ["ayyubids", "2tc", "defense", "scouting", "desert raider"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "rqJS6mzAho4", "channel": "BeastyqtSC2", "kind": "plan",
@@ -203,7 +203,7 @@
     "fr": "Les autres ailes de Château sont jugées trop gourmandes ou lentes en 2 TC ; les renforts militaires aident à défendre. Ensuite, avantage économique converti en armée Camel Lancers + tireurs.",
     "en": "Other Castle wings are judged too greedy or slow on 2 TC; military reinforcements help defend. Then the eco lead is turned into Camel Lancers plus ranged units.",
     "tags": ["ayyubids", "castle", "camel lancer", "military wing"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "rqJS6mzAho4", "channel": "BeastyqtSC2", "kind": "tip",
@@ -213,7 +213,7 @@
     "fr": "Même en boom, une écurie et un ou deux Desert Raiders suffisent à forcer du temps mort chez l'adversaire. Ce harcèlement refuse souvent plus de ressources qu'il n'en coûte.",
     "en": "Even while booming, a stable and one or two Desert Raiders can force idle time on the opponent. This harassment often denies more than it costs.",
     "tags": ["ayyubids", "harass", "desert raider", "2tc"],
-    "level": "low"
+    "level": "low", "verif": "ok"
   },
   {
     "video": "tEfEB9-U0rE", "channel": "BeastyqtSC2", "kind": "build",
@@ -233,7 +233,7 @@
     "fr": "Build Jin qui met la pression dès le Féodal avec des Iron Pagodas, puis des tribesmen Mohe quand l'adversaire fait des lanciers. Les villageois montés demandent moins de maisons et récoltent très vite.",
     "en": "Jin build that pressures from Feudal with Iron Pagodas, then Mohe tribesmen once the opponent makes spearmen. Mounted villagers need fewer houses and gather very fast.",
     "tags": ["jin dynasty", "great pasture", "iron pagoda", "mounted villagers", "build order"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "tEfEB9-U0rE", "channel": "BeastyqtSC2", "kind": "counter",
@@ -250,7 +250,7 @@
     "fr": "La composition Jin ne se joue pas à l'aveugle : Iron Pagodas tant qu'il n'y a pas de lanciers, tribesmen contre infanterie et tireurs, arbalétriers contre les chevaliers.",
     "en": "Jin composition must adapt: Iron Pagodas while there are no spearmen, tribesmen against infantry and ranged, crossbows against knights.",
     "tags": ["jin dynasty", "composition", "iron pagoda", "counter"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "tEfEB9-U0rE", "channel": "BeastyqtSC2", "kind": "plan",
@@ -267,7 +267,7 @@
     "fr": "L'armée Jin est rapide mais fragile : il faut gagner par le harcèlement et des combats choisis plutôt que par des engagements frontaux. L'Impérial est l'âge le plus fort de la civ.",
     "en": "The Jin army is fast but squishy: win through harassment and chosen fights rather than head-on engagements. Imperial is the civ's strongest age.",
     "tags": ["jin dynasty", "harass", "mobility", "dragon pavilion"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "tEfEB9-U0rE", "channel": "BeastyqtSC2", "kind": "tip",
@@ -277,7 +277,7 @@
     "fr": "La réduction de coût est faible ; l'intérêt est de faire apparaître des unités tout de suite en cas d'attaque. En Château et Impérial, laisser les chevaux s'accumuler donne des PV en plus à la cavalerie de mêlée et aux tribesmen, gratuitement.",
     "en": "The discount is small; the value is spawning units instantly when attacked. In Castle and Imperial, letting horses accumulate gives free bonus HP to melee cavalry and tribesmen.",
     "tags": ["jin dynasty", "grassland post", "hp bonus"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "tEfEB9-U0rE", "channel": "BeastyqtSC2", "kind": "tip",
@@ -287,7 +287,7 @@
     "fr": "Un villageois monté sur une ferme récolte presque comme deux villageois normaux pour une seule ferme, se déplace plus vite autour et reste protégé près du centre-ville. La brouette n'est pas urgente car ils sont déjà rapides.",
     "en": "A mounted villager on a farm gathers almost like two normal villagers for one farm, moves faster around it and stays safe near the TC. Wheelbarrow is not urgent since they are already fast.",
     "tags": ["jin dynasty", "farms", "mounted villagers", "economy"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "0fOhWXK-9pQ", "channel": "Corvinus1", "kind": "build",
@@ -305,7 +305,7 @@
     "fr": "En équipe, Delhi monte en Féodal pour produire des Ghazi Raiders et prendre les sites sacrés avec des érudits. Les éclaireurs professionnels sont gratuits pour Delhi : les prendre tout de suite.",
     "en": "In team games, Delhi goes Feudal to make Ghazi Raiders and take sacred sites with scholars. Professional Scouts are free for Delhi: get them right away.",
     "tags": ["delhi", "team games", "ghazi raider", "scholars", "build order"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "0fOhWXK-9pQ", "channel": "Corvinus1", "kind": "plan",
@@ -322,7 +322,7 @@
     "fr": "Delhi en équipe se joue en murant tout et en posant des donjons offensifs qui deviennent des centres-villes. La House of Learning prépare la Hisar Academy en Impérial.",
     "en": "Delhi in team games walls everything and drops forward keeps that act as town centers. House of Learning sets up Hisar Academy in Imperial.",
     "tags": ["delhi", "keeps", "walls", "house of learning", "hisar academy"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "BDbsUQZA1ts", "channel": "Corvinus1", "kind": "plan",
@@ -339,7 +339,7 @@
     "fr": "L'Abbasside en équipe boome et fonce en Impérial pendant que les alliés tiennent. Si un allié est attaqué, produire des unités tout de suite au lieu de monter.",
     "en": "In team games the Abbasid booms and rushes Imperial while allies hold. If an ally is under attack, make units right away instead of aging.",
     "tags": ["abbasid", "team games", "boom", "camel rider", "culture wing"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "BDbsUQZA1ts", "channel": "Corvinus1", "kind": "tip",
@@ -349,7 +349,7 @@
     "fr": "Au-delà de deux ou trois villageois sur un même buisson, ils se gênent au dépôt. Répartissez-les sur plusieurs buissons autour du moulin.",
     "en": "Beyond two or three villagers on one bush, they block each other when dropping off. Spread them across several bushes around the mill.",
     "tags": ["berries", "economy", "mill"],
-    "level": "low"
+    "level": "low", "verif": "ok"
   },
   {
     "video": "BDbsUQZA1ts", "channel": "Corvinus1", "kind": "tip",
@@ -359,7 +359,7 @@
     "fr": "Surveillez les alliés : s'ils demandent de l'aide, envoyez des unités tout de suite. Vous pouvez aussi construire un moulin sur leurs baies pour les aider.",
     "en": "Watch your allies: if they call for help, send units right away. You can also build a mill on their berries to help them.",
     "tags": ["team games", "teamwork"],
-    "level": "low"
+    "level": "low", "verif": "ok"
   },
   {
     "video": "beh7Vf2MY4E", "channel": "Corvinus1", "kind": "build",
@@ -375,7 +375,7 @@
     "fr": "La civ macédonienne est simple au début. En équipe, une Golden Horn Tower posée en avant protège la nourriture des alliés et donne de la vision.",
     "en": "The Macedonian civ is simple early on. In team games, a forward Golden Horn Tower protects allies' food and gives vision.",
     "tags": ["macedonian", "team games", "golden horn tower", "build order"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "beh7Vf2MY4E", "channel": "Corvinus1", "kind": "tip",
@@ -385,7 +385,7 @@
     "fr": "Améliorer une caserne pour 100 or et 50 pierre donne à toutes vos casernes une meurtrière qui tire comme une tour. Très fort contre les unités sans armure.",
     "en": "Upgrading one barracks for 100 gold and 50 stone gives all your barracks an arrow slit that fires like a tower. Very strong against unarmored units.",
     "tags": ["macedonian", "barracks", "defense"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "beh7Vf2MY4E", "channel": "Corvinus1", "kind": "tip",
@@ -395,7 +395,7 @@
     "fr": "Avec l'amélioration du camp de guerre, détruire centres-villes et monuments adverses rapporte de l'argent pour produire plus d'unités. Raider ces bâtiments finance l'armée.",
     "en": "With the war camp upgrade, destroying enemy town centers and landmarks gives silver to make more units. Raiding these buildings funds the army.",
     "tags": ["macedonian", "silver", "raid"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "beh7Vf2MY4E", "channel": "Corvinus1", "kind": "tip",
@@ -405,7 +405,7 @@
     "fr": "La garde varègue a un bonus contre l'infanterie légère, est blindée et peu chère. N'activez la frénésie qu'avec un grand nombre d'entre eux, jamais sous un centre-ville.",
     "en": "Varangian Guards deal bonus damage to light infantry, are armored and cheap. Only trigger berserking with a large group, never under a town center.",
     "tags": ["macedonian", "varangian guard", "light infantry"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "wJTn_OdGDBo", "channel": "Corvinus1", "kind": "build",
@@ -422,7 +422,7 @@
     "fr": "Contre les Français, la clé du 2 TC abbasside est de survivre à la pression des chevaliers en murant et en produisant lanciers et cavaliers, puis de monter en Château avec une économie de fermes solide.",
     "en": "Against French, the key to Abbasid 2 TC is surviving knight pressure with walls, spearmen and horsemen, then reaching Castle with a solid farm economy.",
     "tags": ["abbasid", "french", "2tc", "build order"],
-    "level": "high"
+    "level": "high", "verif": "douteux"
   },
   {
     "video": "wJTn_OdGDBo", "channel": "Corvinus1", "kind": "counter",
@@ -439,7 +439,7 @@
     "fr": "Une armée lanciers-cavaliers bien encerclante bat le chevalier-archer français. Des archers à dos de chameau auraient aussi aidé contre les chevaliers.",
     "en": "A spearman-horseman army that wraps around well beats the French knight-archer mix. Camel archers would also help against knights.",
     "tags": ["abbasid", "french", "spearman", "horseman", "counter"],
-    "level": "high"
+    "level": "high", "verif": "ok"
   },
   {
     "video": "wJTn_OdGDBo", "channel": "Corvinus1", "kind": "tip",
@@ -449,7 +449,7 @@
     "fr": "Le sanglier donne une meilleure vitesse de récolte que les cerfs, même s'il ne prend que huit villageois. Le contrôle de la carte permet d'aller chercher ces sources de nourriture.",
     "en": "Boar gathers faster than deer even though it only fits eight villagers. Map control lets you claim these food sources.",
     "tags": ["boar", "food", "map control"],
-    "level": "low"
+    "level": "low", "verif": "ok"
   },
   {
     "video": "wJTn_OdGDBo", "channel": "Corvinus1", "kind": "tip",
@@ -459,7 +459,7 @@
     "fr": "Siege Directive donne plus de dégâts aux engins de siège et les assemble bien plus vite sur le terrain, ce qui rend mangonneaux, springalds et béliers très rapides à déployer.",
     "en": "Siege Directive gives siege weapons more damage and much faster field construction, making mangonels, springalds and rams quick to deploy.",
     "tags": ["abbasid", "administration wing", "siege"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "c_5ARGcY-GE", "channel": "GiveUAnxiety", "kind": "build",
@@ -478,7 +478,7 @@
     "fr": "Les Maliens tirent beaucoup de ressources passives des mines à ciel ouvert, des maisons et du bétail, sans population ni temps mort. Civ très accessible et très forte actuellement.",
     "en": "Malians get huge passive income from pit mines, houses and cattle, with no population cost or idle time. A very accessible and currently very strong civ.",
     "tags": ["malians", "pit mine", "cattle", "boom", "build order"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "c_5ARGcY-GE", "channel": "GiveUAnxiety", "kind": "counter",
@@ -493,7 +493,7 @@
     "fr": "Le revenu malien dépend des maisons autour des mines à ciel ouvert. Une seule unité qui tue le constructeur coupe une grosse part de ce revenu.",
     "en": "Malian income depends on houses around pit mines. A single unit killing the builder cuts a big part of that income.",
     "tags": ["malians", "counter", "raid", "pit mine"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "c_5ARGcY-GE", "channel": "GiveUAnxiety", "kind": "plan",
@@ -509,7 +509,7 @@
     "fr": "La nourriture passive permet de produire beaucoup de sofas, et les archers avec Poison Arrows sont parmi les meilleurs du jeu en Château. Plonger avant les améliorations coûte cher.",
     "en": "Passive food lets you spam sofas, and archers with Poison Arrows are among the best in Castle. Diving before the upgrades is costly.",
     "tags": ["malians", "sofa", "archers", "poison arrows", "castle"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "c_5ARGcY-GE", "channel": "GiveUAnxiety", "kind": "tip",
@@ -519,7 +519,7 @@
     "fr": "Remplir les ranchs au plus vite est prioritaire ; un second moulin produit le bétail deux fois plus vite. Vérifiez que chaque bête est bien rattachée à un ranch, trois par ranch.",
     "en": "Filling ranches fast is a priority; a second mill doubles cattle production. Check that every cow is attached to a ranch, three per ranch.",
     "tags": ["malians", "cattle", "mill", "macro"],
-    "level": "low"
+    "level": "low", "verif": "ok"
   },
   {
     "video": "exw-tOvnAlE", "channel": "GiveUAnxiety", "kind": "build",
@@ -529,14 +529,14 @@
       "Tous les villageois de départ coupent un arbre isolé et déposent une fois",
       "Les envoyer sur les cerfs ; si l'éclaireur ne les trouve pas, les mettre sur les moutons sans paniquer",
       "Environ 6 villageois sur les cerfs avec un moulin",
-      "Les 4 villageois suivants à l'or (400 or au total)",
+      "Les 4 villageois suivants à l'or",
       "Rechercher Survival Techniques et la brouette en âge sombre (le bois de départ suffit pour les deux)",
       "Jeanne construit le monument de passage d'âge"
     ],
     "fr": "Contre une civ qui fait des lanciers dès l'âge sombre, rester sur les moutons et monter directement. Sinon, l'ouverture cerfs donne une économie forte et les améliorations tôt.",
     "en": "Against a civ that spear rushes, stay on sheep and age up directly. Otherwise the deer opening gives a strong economy and early upgrades.",
     "tags": ["jeanne d'arc", "deer", "wheelbarrow", "build order"],
-    "level": "mid"
+    "level": "mid", "verif": "corrige"
   },
   {
     "video": "exw-tOvnAlE", "channel": "GiveUAnxiety", "kind": "plan",
@@ -553,7 +553,7 @@
     "fr": "Plutôt que de spammer des chevaliers chers, Jeanne mise sur un grand nombre d'unités bon marché pour forcer des combats en Féodal et faire monter son héroïne. Jeanne et les Français jouent très bien en retard d'âge.",
     "en": "Instead of spamming expensive knights, Jeanne relies on many cheap units to force Feudal fights and level up the hero. Jeanne and French play well while behind in age.",
     "tags": ["jeanne d'arc", "feudal", "horsemen", "hero", "pressure"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "exw-tOvnAlE", "channel": "GiveUAnxiety", "kind": "tip",
@@ -563,7 +563,7 @@
     "fr": "Le micro est le facteur le moins important : avoir plus d'unités et une production continue gagne davantage de combats que de bien les contrôler.",
     "en": "Micro is the least important factor: having more units and constant production wins more fights than controlling them well.",
     "tags": ["macro", "fundamentals"],
-    "level": "low"
+    "level": "low", "verif": "ok"
   },
   {
     "video": "exw-tOvnAlE", "channel": "GiveUAnxiety", "kind": "tip",
@@ -573,7 +573,7 @@
     "fr": "Tirez le sanglier aussi près que possible de votre base, idéalement près d'une relique ou d'une mine d'or : une seule tour protège alors plusieurs ressources.",
     "en": "Pull the boar as close to your base as possible, ideally near a relic or gold mine, so one tower protects several resources.",
     "tags": ["boar", "tower", "economy"],
-    "level": "low"
+    "level": "low", "verif": "ok"
   },
   {
     "video": "nb5RuXu3x9k", "channel": "GiveUAnxiety", "kind": "build",
@@ -592,7 +592,7 @@
     "fr": "Anatolian Hills n'est plus disponible en premier, donc l'Ottoman doit aller chercher sa nourriture sur la carte plus tôt. Les imams de Field Work donnent des soins très forts en Féodal.",
     "en": "Anatolian Hills is no longer available first, so Ottomans must go out for food earlier. Field Work imams give very strong Feudal healing.",
     "tags": ["ottomans", "military school", "vizier", "janissary", "build order"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "nb5RuXu3x9k", "channel": "GiveUAnxiety", "kind": "counter",
@@ -609,7 +609,7 @@
     "fr": "Le rush tour retarde surtout celui qui le fait. Céder l'or un moment, défendre sous le centre-ville puis détruire la tour avec soins des imams donne un gros avantage.",
     "en": "A tower rush mostly delays the rusher. Give up gold for a while, defend under the TC, then kill the tower with imam healing for a big lead.",
     "tags": ["ottomans", "tower rush", "spear rush", "defense"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "nb5RuXu3x9k", "channel": "GiveUAnxiety", "kind": "counter",
@@ -626,7 +626,7 @@
     "fr": "Contre une masse d'hommes d'armes, jouez la défense dans des passages étroits et gardez les arbalétriers en vie. Les janissaires gratuits des écoles militaires renversent souvent ce genre d'attaque.",
     "en": "Against a men-at-arms mass, defend in tight choke points and keep crossbows alive. Free janissaries from military schools often turn these attacks around.",
     "tags": ["ottomans", "men-at-arms", "janissary", "choke point"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "nb5RuXu3x9k", "channel": "GiveUAnxiety", "kind": "tip",
@@ -636,7 +636,7 @@
     "fr": "Avant d'avoir les ressources, mettez le nombre exact de villageois prévus pour le monument dans un groupe de contrôle : vous n'aurez plus qu'à les envoyer.",
     "en": "Before you have the resources, put the exact number of villagers planned for the landmark in a control group, so you just send them.",
     "tags": ["control group", "landmark", "age up"],
-    "level": "low"
+    "level": "low", "verif": "ok"
   },
   {
     "video": "nb5RuXu3x9k", "channel": "GiveUAnxiety", "kind": "reflex",
@@ -646,7 +646,7 @@
     "fr": "Quand vous sélectionnez toute l'armée avec du siège, elle avance à la vitesse la plus lente. Sélectionnez la cavalerie seule pour qu'elle garde sa vitesse.",
     "en": "When you box-select an army with siege, it moves at the slowest speed. Select the cavalry alone so it keeps its speed.",
     "tags": ["army control", "siege", "cavalry"],
-    "level": "low"
+    "level": "low", "verif": "ok"
   },
   {
     "video": "nb5RuXu3x9k", "channel": "GiveUAnxiety", "kind": "tip",
@@ -656,7 +656,7 @@
     "fr": "Les cerfs fuient les unités proches : placez une unité inoccupée à côté pour les pousser contre le moulin et raccourcir les trajets des villageois.",
     "en": "Deer flee from nearby units: place an idle unit next to them to push them to the mill and shorten villager walks.",
     "tags": ["deer", "hunt", "mill"],
-    "level": "low"
+    "level": "low", "verif": "ok"
   },
   {
     "video": "nb5RuXu3x9k", "channel": "GiveUAnxiety", "kind": "tip",
@@ -666,7 +666,7 @@
     "fr": "Accompagnez le siège d'un éclaireur pour la vision. Le contrôle le plus important est de faire tirer les mangonneaux sur la masse d'archers plutôt que sur les hommes d'armes.",
     "en": "Escort siege with a scout for vision. The key control is making mangonels hit the archer mass instead of men-at-arms.",
     "tags": ["mangonel", "siege", "scout"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "tKCCeIbRW-w", "channel": "GiveUAnxiety", "kind": "build",
@@ -684,7 +684,7 @@
     "fr": "Le rush lanciers + tour templier dérange l'adversaire, surtout la Chine qui veut prendre ses éclaireurs professionnels sur les cerfs. On enchaîne ensuite sur un second centre-ville.",
     "en": "The Templar spear + tower rush disrupts the opponent, especially China who wants to pro-scout deer. It then transitions into a second TC.",
     "tags": ["knights templar", "tower rush", "spear rush", "2tc", "build order"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "tKCCeIbRW-w", "channel": "GiveUAnxiety", "kind": "tip",
@@ -694,7 +694,7 @@
     "fr": "La Chine fait rarement une caserne en âge sombre, donc deux lanciers suffisent pour escorter la tour. Placer la tour près des cerfs gêne ses éclaireurs professionnels.",
     "en": "China rarely builds a barracks in Dark Age, so two spearmen are enough to escort the tower. Placing it near deer hampers their pro scouts.",
     "tags": ["knights templar", "china", "tower rush", "matchup"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   },
   {
     "video": "tKCCeIbRW-w", "channel": "GiveUAnxiety", "kind": "plan",
@@ -710,6 +710,6 @@
     "fr": "Un adversaire sorti de son plan habituel gère mal le chaos. Multiplier les attaques sur la carte pour qu'il ne sache plus où défendre.",
     "en": "An opponent knocked off their usual plan handles chaos badly. Attack all over the map so they no longer know where to defend.",
     "tags": ["knights templar", "raids", "multitask", "chaos"],
-    "level": "mid"
+    "level": "mid", "verif": "ok"
   }
 ]

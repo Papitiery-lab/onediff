@@ -13,7 +13,8 @@
    "economie",
    "or"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "EIsr7jlvvdE",
@@ -29,7 +30,8 @@
    "bois",
    "defense"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "EIsr7jlvvdE",
@@ -49,7 +51,8 @@
    "archers montes",
    "cavalerie legere"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "EIsr7jlvvdE",
@@ -69,7 +72,8 @@
    "streltsy",
    "mangonneau"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "EIsr7jlvvdE",
@@ -85,7 +89,8 @@
    "economie",
    "or"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "EIsr7jlvvdE",
@@ -101,7 +106,8 @@
    "moines",
    "controle"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "tGr5Rkbg2pQ",
@@ -123,7 +129,8 @@
    "fast castle",
    "samourai monte"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "tGr5Rkbg2pQ",
@@ -143,7 +150,8 @@
    "samourai",
    "cavalerie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "tGr5Rkbg2pQ",
@@ -162,7 +170,8 @@
    "archers",
    "lanciers"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "tGr5Rkbg2pQ",
@@ -178,7 +187,8 @@
    "shinobi",
    "detection"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "tGr5Rkbg2pQ",
@@ -199,7 +209,8 @@
    "composition",
    "infanterie"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "tGr5Rkbg2pQ",
@@ -215,7 +226,8 @@
    "placement",
    "fermes"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "8BDzHRFR7vI",
@@ -239,7 +251,8 @@
    "deux forums",
    "kremlin"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "8BDzHRFR7vI",
@@ -262,7 +275,8 @@
    "archers montes",
    "macro"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "8BDzHRFR7vI",
@@ -278,7 +292,8 @@
    "kremlin",
    "milice"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "8BDzHRFR7vI",
@@ -294,7 +309,8 @@
    "defense",
    "temporiser"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "8BDzHRFR7vI",
@@ -310,7 +326,8 @@
    "mobilite",
    "sites sacres"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "8BDzHRFR7vI",
@@ -325,7 +342,8 @@
    "macro",
    "villageois"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "C8BUhFW6f8I",
@@ -350,7 +368,8 @@
    "deux forums",
    "pierre du destin"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "C8BUhFW6f8I",
@@ -366,7 +385,8 @@
    "placement",
    "or"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "C8BUhFW6f8I",
@@ -388,7 +408,8 @@
    "defense",
    "late game"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "C8BUhFW6f8I",
@@ -404,7 +425,8 @@
    "rassemblement",
    "armee"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "C8BUhFW6f8I",
@@ -420,7 +442,8 @@
    "reliques",
    "kirkman"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Je3gyIg85NY",
@@ -445,7 +468,8 @@
    "bovins",
    "ouverture"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Je3gyIg85NY",
@@ -461,7 +485,8 @@
    "choix",
    "matchup"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Je3gyIg85NY",
@@ -482,7 +507,8 @@
    "bovins",
    "rush lanciers"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Je3gyIg85NY",
@@ -494,7 +520,7 @@
    "Mettre cinq villageois au bois",
    "Mettre les quatre constructeurs de la pierre du destin à l'or et le reste à la nourriture",
    "Produire deux Kirkman : un sur l'or, un sur la nourriture",
-   "Avec le bois, ajouter un forum ou un moulin pour sécuriser d'autres baies",
+   "Avec le bois, ajouter une maison-tour et un moulin pour sécuriser d'autres baies",
    "Construire ensuite une caserne ou une écurie pour se défendre ou harceler"
   ],
   "fr": "Cinq villageois au bois, les quatre du passage d'âge à l'or, le reste à la nourriture, avec deux Kirkman.",
@@ -504,7 +530,8 @@
    "fast castle",
    "economie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "Je3gyIg85NY",
@@ -520,7 +547,8 @@
    "kirkman",
    "soin"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "W-8Lr6cxaho",
@@ -546,7 +574,8 @@
    "arcs longs",
    "hall du conseil"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "W-8Lr6cxaho",
@@ -562,7 +591,8 @@
    "positionnement",
    "arcs longs"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "W-8Lr6cxaho",
@@ -582,7 +612,8 @@
    "matchup",
    "francais"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "W-8Lr6cxaho",
@@ -603,7 +634,8 @@
    "belier",
    "deux forums"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "W-8Lr6cxaho",
@@ -622,7 +654,8 @@
    "lanciers",
    "archers"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "W-8Lr6cxaho",
@@ -641,7 +674,8 @@
    "cavalerie",
    "pieux"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "W-8Lr6cxaho",
@@ -659,7 +693,8 @@
    "anglais",
    "hommes d'armes"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "YXQ3PRsd3Jc",
@@ -683,7 +718,8 @@
    "deux forums",
    "lanciers"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "YXQ3PRsd3Jc",
@@ -703,7 +739,8 @@
    "harcelement",
    "nourriture"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "YXQ3PRsd3Jc",
@@ -719,7 +756,8 @@
    "economie",
    "population"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "YXQ3PRsd3Jc",
@@ -734,6 +772,7 @@
    "reparation",
    "economie"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  }
 ]

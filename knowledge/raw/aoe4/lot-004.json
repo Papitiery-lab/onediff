@@ -16,7 +16,8 @@
   "fr": "Les écoles militaires produisent des unités gratuitement et se remboursent en environ deux minutes trente. Contre les chevaliers français, on mine la pierre plutôt que l'or pour n'avoir qu'une zone à défendre.",
   "en": "Military schools produce free units and pay for themselves in about two and a half minutes. Against French knights, mine stone rather than gold so there is only one spot to defend.",
   "tags": ["ottomans", "francais", "ecole-militaire", "feodal", "build"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "e-p-ZRO7PuA",
@@ -28,7 +29,8 @@
   "fr": "Face aux raids de chevaliers, ne pas exploiter or et pierre à la fois : défendre deux points oblige à disperser les piquiers et on se fait punir. Choisir une ressource et la protéger.",
   "en": "Against knight raids, don't mine gold and stone at the same time: two spots force you to split your spearmen and you get punished. Pick one resource and protect it.",
   "tags": ["ottomans", "francais", "defense", "raid", "chevaliers"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "e-p-ZRO7PuA",
@@ -40,7 +42,8 @@
   "fr": "Les imams soignent les piquiers abîmés par les charges de chevaliers, mais il faut savoir reculer les unités blessées et ne pas perdre les imams. Pour un joueur intermédiaire, le Mehter et son bonus de vitesse de déplacement est plus simple et aide à rattraper les archers qui font du hit and run.",
   "en": "Imams heal spearmen hurt by knight charges, but you must pull back wounded units and keep the imams alive. For intermediate players the Mehter movement speed bonus is simpler and helps catch kiting archers.",
   "tags": ["ottomans", "imam", "mehter", "conseil-imperial", "soin"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "e-p-ZRO7PuA",
@@ -52,7 +55,8 @@
   "fr": "Quand des baies exposées sont collées à une forêt qui cache les unités ennemies, une tour donne la vision dans la forêt et évite de se faire surprendre par les raids.",
   "en": "When exposed berries sit next to a forest that hides enemy units, a tower gives vision into the forest and prevents surprise raids.",
   "tags": ["tour", "vision", "baies", "anti-raid"],
-  "level": "low"
+  "level": "low",
+  "verif": "douteux"
  },
  {
   "video": "e-p-ZRO7PuA",
@@ -70,7 +74,8 @@
   "fr": "Les Français sont forts à l'âge féodal et à l'âge impérial, plus faibles à l'âge des châteaux. Des murs bien placés piègent aussi les chevaliers qui entrent dans la base, car ils ne peuvent plus ressortir.",
   "en": "French are strong in Feudal and Imperial, weaker in Castle Age. Well placed walls also trap knights that raid inside, since they can't get back out.",
   "tags": ["francais", "ottomans", "murs", "timing", "chateaux"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "douteux"
  },
  {
   "video": "e-p-ZRO7PuA",
@@ -82,7 +87,8 @@
   "fr": "Avec les Français, les technologies économiques coûtent moins cher et les villageois sortent plus vite : les oublier, c'est perdre un gros avantage de la civilisation.",
   "en": "As French, economic techs are cheaper and villagers come out faster: skipping them throws away a big civ advantage.",
   "tags": ["francais", "economie", "technologies"],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "e-p-ZRO7PuA",
@@ -94,7 +100,8 @@
   "fr": "Avec peu de piquiers en face, les archers les tuent avant d'être rattrapés. Avec vingt ou trente piquiers, il faut reculer plus longtemps et les archers finissent par être rattrapés : le kite devient moins rentable à mesure que l'armée adverse grossit.",
   "en": "Against a few spearmen, archers kill them before being caught. Against twenty or thirty, they must retreat much longer and eventually get caught: kiting pays less as the enemy army grows.",
   "tags": ["archers", "micro", "hit-and-run", "piquiers"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "e-p-ZRO7PuA",
@@ -106,7 +113,8 @@
   "fr": "Quand tu vois que le Français accumule la nourriture pour passer à l'âge impérial et que tu ne peux pas le tuer avant, pose un deuxième forum pour ne pas prendre de retard économique.",
   "en": "When you see the French player saving food to reach Imperial and you can't kill him before, add a second Town Center so you don't fall behind economically.",
   "tags": ["ottomans", "francais", "forum", "economie", "imperial"],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "e-p-ZRO7PuA",
@@ -118,7 +126,8 @@
   "fr": "Dans les écoles militaires, produire des janissaires si l'on veut garder son or, des sipahis si l'on veut garder sa nourriture. Les janissaires ont besoin d'une ligne de front devant eux, sinon ils fondent.",
   "en": "In military schools, make janissaries to save gold, sipahis to save food. Janissaries need a front line in front of them or they melt.",
   "tags": ["ottomans", "janissaire", "sipahi", "ecole-militaire"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "e-p-ZRO7PuA",
@@ -130,7 +139,8 @@
   "fr": "Avec seulement une douzaine de chevaliers, l'amélioration impériale coûte trop cher. Mieux vaut investir dans les flèches enflammées et la portée des archers.",
   "en": "With only a dozen knights, the Imperial upgrade is too expensive. Invest in fire arrows and archer range instead.",
   "tags": ["francais", "archers", "imperial", "technologies"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "e-p-ZRO7PuA",
@@ -142,7 +152,8 @@
   "fr": "En exploration de début de partie, longer les bords de la carte pour ne pas rater le sanglier, une grosse source de nourriture qui se récolte vite.",
   "en": "During early scouting, follow the map edges so you don't miss the boar, a big and fast food source.",
   "tags": ["exploration", "sanglier", "economie", "age-sombre"],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "e-p-ZRO7PuA",
@@ -154,7 +165,8 @@
   "fr": "L'armée ottomane est lente : si elle part à l'autre bout de la carte, elle ne pourra pas revenir défendre. Garder l'armée près des zones à protéger, ou prendre le Mehter pour gagner de la vitesse.",
   "en": "The Ottoman army is slow: sent to the far side of the map, it can't come back to defend. Keep it near what you protect, or take the Mehter for speed.",
   "tags": ["ottomans", "mobilite", "mehter", "armee"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "LFqh2H3J4ig",
@@ -172,7 +184,8 @@
   "fr": "Contre un adversaire qui part sur deux forums, une pression de tours et de béliers dès l'âge féodal peut abattre le forum et lui faire perdre beaucoup de ressources.",
   "en": "Against an opponent going two Town Centers, early tower and ram pressure in Feudal can take the TC down and cost them a lot.",
   "tags": ["jin", "templiers", "tower-rush", "belier", "deux-forums"],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "LFqh2H3J4ig",
@@ -184,7 +197,8 @@
   "fr": "Le joueur Jin envoie seulement deux villageois sur les cerfs, surtout pour lancer tôt les améliorations comme la brouette : elles rapportent davantage quand les villageois ne perdent pas de temps.",
   "en": "The Jin player sends only two villagers to deer, mainly to get early upgrades like Wheelbarrow: they pay off more when villagers waste little time.",
   "tags": ["jin", "economie", "brouette", "age-sombre"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "LFqh2H3J4ig",
@@ -196,7 +210,8 @@
   "fr": "Un deuxième forum loin derrière perd l'accès à la nourriture, trop en avant il est exposé. Le mieux est souvent près des baies et des cerfs, quitte à prendre un peu de risque.",
   "en": "A second Town Center far back loses food access, too far forward it is exposed. Near berries and deer is usually best, even if slightly risky.",
   "tags": ["forum", "deux-forums", "placement", "economie"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "LFqh2H3J4ig",
@@ -205,10 +220,11 @@
   "title": "Templiers contre hommes d'armes : les Hospitaliers tiennent",
   "context": "Templiers contre hommes d'armes, âge féodal",
   "steps": [],
-  "fr": "Les chevaliers Hospitaliers se défendent bien contre un spam d'hommes d'armes grâce au soin. Il faut aussi récupérer vite les reliques : avec toutes les reliques, le revenu en or devient énorme.",
-  "en": "Hospitaller knights hold up well against a men-at-arms spam thanks to healing. Also grab relics fast: with all of them, gold income becomes huge.",
+  "fr": "Les chevaliers Hospitaliers se défendent mieux que prévu contre un spam d'hommes d'armes. Il faut aussi récupérer vite les reliques : avec toutes les reliques, le revenu en or devient énorme.",
+  "en": "Hospitaller knights hold up better than expected against a men-at-arms spam. Also grab relics fast: with all of them, gold income becomes huge.",
   "tags": ["templiers", "hospitaliers", "hommes-d-armes", "reliques"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "LFqh2H3J4ig",
@@ -220,7 +236,8 @@
   "fr": "Les villageois Jin coûtent cher : en perdre deux est un vrai coup. Les protéger avec les tours plutôt que de les laisser exposés.",
   "en": "Jin villagers are expensive: losing two is a real blow. Protect them with towers instead of leaving them exposed.",
   "tags": ["jin", "villageois", "defense"],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "uzbqYTjgWhQ",
@@ -239,7 +256,8 @@
   "fr": "Face à un Français parti à l'âge des châteaux, l'Ayyoubide garde l'âge féodal, enferme l'adversaire dans sa base et l'étouffe avec une masse d'unités produite sans pause.",
   "en": "Against French who went to Castle Age, the Ayyubid player stays Feudal, locks the opponent in his base and smothers him with nonstop production.",
   "tags": ["ayyoubides", "francais", "feodal", "pression", "reliques"],
-  "level": "high"
+  "level": "high",
+  "verif": "douteux"
  },
  {
   "video": "uzbqYTjgWhQ",
@@ -251,7 +269,8 @@
   "fr": "Les premiers pillards du désert sont faibles en combat frontal. Les utiliser pour faire des dégâts économiques chez l'adversaire pendant qu'il attaque.",
   "en": "Early desert raiders are weak in head-on fights. Use them to deal economic damage while the opponent attacks you.",
   "tags": ["ayyoubides", "pillard-du-desert", "raid", "economie"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "uzbqYTjgWhQ",
@@ -263,7 +282,8 @@
   "fr": "Mettre beaucoup de villageois sur l'or pour finalement produire des cavaliers (sans or) gaspille de l'économie. Adapter la répartition à ce qu'on produit vraiment.",
   "en": "Putting many villagers on gold and then making horsemen (no gold) wastes economy. Match villager split to what you actually produce.",
   "tags": ["economie", "repartition", "cavaliers", "or"],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "uzbqYTjgWhQ",
@@ -275,7 +295,8 @@
   "fr": "Si les villageois font de longs allers-retours vers une ressource, poser un camp de mine à côté. Ne pas oublier la brouette tôt dans la partie.",
   "en": "If villagers walk far to a resource, build a mining camp next to it. Don't forget Wheelbarrow early on.",
   "tags": ["economie", "camp-de-mine", "brouette"],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "uzbqYTjgWhQ",
@@ -287,7 +308,8 @@
   "fr": "Face à beaucoup de pillards du désert, l'amélioration d'armure des archers est plus utile que l'attaque à distance, sauf si l'on prévoit d'attaquer un forum.",
   "en": "Against many desert raiders, archer armor upgrades are more useful than ranged attack, unless you plan to dive a Town Center.",
   "tags": ["francais", "ayyoubides", "archers", "forge", "armure"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "uzbqYTjgWhQ",
@@ -296,10 +318,11 @@
   "title": "L'adversaire lance son passage d'âge : attaquer",
   "context": "Toutes civs",
   "steps": [],
-  "fr": "Quand tu vois que l'adversaire lance son monument pour passer l'âge, il vient de dépenser ses ressources : c'est le moment d'attaquer.",
-  "en": "When you see the opponent start his age-up landmark, he just spent his resources: that's the moment to attack.",
+  "fr": "Quand tu vois que l'adversaire lance son monument pour passer l'âge, c'est le moment d'attaquer.",
+  "en": "When you see the opponent start his age-up landmark, that's the moment to attack.",
   "tags": ["exploration", "timing", "passage-d-age", "agression"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "S1braq10DyI",
@@ -318,7 +341,8 @@
   "fr": "Comme les villageois vikings sont gratuits, chaque forum supplémentaire augmente l'économie sans coût en nourriture. Il faut seulement penser aux maisons longues pour ne pas bloquer la population.",
   "en": "Since Viking villagers are free, each extra Town Center grows the economy without costing food. Just keep building longhouses so you don't get pop capped.",
   "tags": ["vikings", "deux-forums", "fast-castle", "chevaliers"],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "S1braq10DyI",
@@ -335,7 +359,8 @@
   "fr": "Les berserkers sont rapides et sans armure, et deviennent plus forts quand leurs PV baissent. Les archers soutenus par des chevaliers les battent.",
   "en": "Berserkers are fast and unarmored, and get stronger at low health. Archers backed by knights beat them.",
   "tags": ["vikings", "berserker", "archers", "verger-sacre"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "S1braq10DyI",
@@ -347,7 +372,8 @@
   "fr": "Les deux joueurs construisent leurs maisons-tours près des baies : elles abritent les villageois, tirent et produisent des vaches Highland, une source de nourriture sans aller-retour, mais qui coûte de l'or.",
   "en": "Both players build tower houses near berries: they garrison villagers, shoot, and produce Highland cattle, a food source with no walking, but it costs gold.",
   "tags": ["ecossais", "maison-tour", "economie", "baies"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "S1braq10DyI",
@@ -359,7 +385,8 @@
   "fr": "Le Ghillie peut devenir invisible et s'approcher de la base adverse pour suivre ses choix, tant qu'il n'attaque pas. Les éclaireurs et les tours peuvent le révéler.",
   "en": "The Ghillie can turn invisible and sit near the enemy base to watch their choices, as long as it doesn't attack. Scouts and towers can reveal it.",
   "tags": ["ecossais", "ghillie", "exploration", "invisibilite"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "S1braq10DyI",
@@ -371,7 +398,8 @@
   "fr": "Les Catérans sont faits pour piller, mais comme toute infanterie rapide ils souffrent sous le tir du forum. Contre une base compacte, leur pression donne peu.",
   "en": "Caterans are built to raid, but like all fast infantry they suffer under Town Center fire. Against a compact base their pressure achieves little.",
   "tags": ["ecossais", "cateran", "raid", "forum"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "N1EKU_culcs",
@@ -390,7 +418,8 @@
   "fr": "Le Français passe l'âge vers 4 min à 4 min 30 et envoie des chevaliers tuer des villageois. Bien explorer et avoir le bon contre au bon endroit suffit en général à le neutraliser.",
   "en": "French ages up around 4:00 to 4:30 and sends knights to kill villagers. Good scouting and the right counter in the right place usually neutralizes it.",
   "tags": ["francais", "chevaliers", "piquiers", "cavaliers", "murs", "exploration"],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "N1EKU_culcs",
@@ -402,7 +431,8 @@
   "fr": "Quand tu repères un mur facile, comme un filon d'or collé à une forêt, mure-le avant les premiers raids et pas après avoir perdu des villageois.",
   "en": "When you spot an easy wall, like a gold vein touching a woodline, wall it before the first raids, not after losing villagers.",
   "tags": ["murs", "anti-raid", "defense"],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "N1EKU_culcs",
@@ -420,7 +450,8 @@
   "fr": "Une fois à l'âge des châteaux puis impérial, la dynastie macédonienne devient très difficile à battre. Il faut l'agresser dès le début pour qu'elle n'y arrive jamais.",
   "en": "Once in Castle then Imperial Age, the Macedonian Dynasty is very hard to beat. Attack from the start so it never gets there.",
   "tags": ["macedonienne", "rush", "piquiers", "age-sombre", "cataphracte"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "N1EKU_culcs",
@@ -438,7 +469,8 @@
   "fr": "Une fois les forteresses posées partout, les Templiers ont une économie et des unités très fortes en fin de partie. Il faut les empêcher d'y arriver plutôt que de chercher à les casser après.",
   "en": "Once fortresses are everywhere, Templars have a top economy and units late game. Prevent it rather than trying to break it afterwards.",
   "tags": ["templiers", "forteresse", "agression", "sites-sacres", "archers"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "N1EKU_culcs",
@@ -457,7 +489,8 @@
   "fr": "Envoyer dix villageois traverser la carte est un gros investissement. En ignorant le château et en produisant, on prend l'avance.",
   "en": "Sending ten villagers across the map is a big investment. Ignore the castle, keep producing, and you get ahead.",
   "tags": ["lancastre", "anglais", "chateau", "exploration", "rush"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "N1EKU_culcs",
@@ -475,6 +508,7 @@
   "fr": "Cette stratégie produit plus d'unités que presque toutes les autres civs, mais dépend de la nourriture naturelle. Survivre jusqu'à l'épuisement de cette nourriture est la clé.",
   "en": "This strategy outproduces almost every civ but relies on natural food. Surviving until that food runs out is the key.",
   "tags": ["japonais", "raid", "archers", "defense", "timing"],
-  "level": "mid"
+  "level": "mid",
+  "verif": "douteux"
  }
 ]

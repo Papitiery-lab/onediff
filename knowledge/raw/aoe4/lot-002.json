@@ -9,7 +9,7 @@
    "Si les unités anglaises brillent, reculer.",
    "Vérifier le nombre d'hommes d'armes et avoir de quoi les percer avant d'engager.",
    "Abattre avec un ou deux trébuchets la tour qui donne le bonus.",
-   "Engager ensuite avec les Huscarls, hors de l'influence des tours.",
+   "Engager ensuite avec les hommes d'armes vikings (Herdman dans la vidéo), hors de l'influence des tours.",
    "Harceler la base avec la cavalerie pendant ce temps."
   ],
   "fr": "Le bonus de vitesse d'attaque du réseau de châteaux rend les combats près des tours anglaises très défavorables. Il faut abattre les tours au trébuchet ou combattre ailleurs.",
@@ -20,7 +20,8 @@
    "trebuchet",
    "reseau-de-chateaux"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "y3cyWs7_zM8",
@@ -36,7 +37,8 @@
    "archers",
    "micro"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "y3cyWs7_zM8",
@@ -53,7 +55,8 @@
    "vikings",
    "chevalier"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "y3cyWs7_zM8",
@@ -69,7 +72,8 @@
    "macro",
    "economie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "y3cyWs7_zM8",
@@ -85,7 +89,8 @@
    "depense",
    "production"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "y3cyWs7_zM8",
@@ -101,7 +106,8 @@
    "population",
    "macro"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "y3cyWs7_zM8",
@@ -117,7 +123,8 @@
    "micro",
    "siege"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "y3cyWs7_zM8",
@@ -133,7 +140,8 @@
    "macro",
    "astuce"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "y3cyWs7_zM8",
@@ -156,7 +164,8 @@
    "lieu-sacre",
    "vikings"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "y3cyWs7_zM8",
@@ -171,7 +180,8 @@
    "carte",
    "strategie"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "gWufa6SHXNI",
@@ -196,7 +206,8 @@
    "elephant",
    "agression"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "gWufa6SHXNI",
@@ -220,7 +231,8 @@
    "lanciers",
    "fort"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "gWufa6SHXNI",
@@ -236,7 +248,8 @@
    "cavalerie",
    "composition"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "gWufa6SHXNI",
@@ -252,7 +265,8 @@
    "carte",
    "fort-rush"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "gWufa6SHXNI",
@@ -268,7 +282,8 @@
    "vision",
    "deni"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "gWufa6SHXNI",
@@ -284,7 +299,8 @@
    "micro",
    "elephant"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -304,7 +320,8 @@
    "contre-civ",
    "ecossais"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -317,14 +334,15 @@
    "Prendre vétéran et +2 d'attaque à la forge.",
    "Attaquer pendant que leurs améliorations tournent."
   ],
-  "fr": "Les améliorations de forge vikings mettent environ cinq minutes à arriver, ce qui ouvre une fenêtre après chaque passage d'âge.",
-  "en": "Viking blacksmith upgrades take about five minutes, leaving a window after each age-up.",
+  "fr": "Les améliorations de forge vikings mettent quatre à cinq minutes à arriver, ce qui ouvre une fenêtre après chaque passage d'âge.",
+  "en": "Viking blacksmith upgrades take four to five minutes, leaving a window after each age-up.",
   "tags": [
    "contre-civ",
    "vikings",
    "timing"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "2lofRFHlDac",
@@ -343,7 +361,8 @@
    "contre-civ",
    "abbassides"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -362,7 +381,8 @@
    "contre-civ",
    "ayyoubides"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -382,7 +402,8 @@
    "contre-civ",
    "byzantins"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -402,7 +423,8 @@
    "contre-civ",
    "macedoniens"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -421,7 +443,8 @@
    "contre-civ",
    "chinois"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -440,7 +463,8 @@
    "contre-civ",
    "jin"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -459,7 +483,8 @@
    "contre-civ",
    "zhu-xi"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -478,7 +503,8 @@
    "contre-civ",
    "delhi"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -497,7 +523,8 @@
    "contre-civ",
    "tughlaq"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -517,7 +544,8 @@
    "contre-civ",
    "anglais"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -537,7 +565,8 @@
    "contre-civ",
    "lancaster"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -559,7 +588,8 @@
    "francais",
    "raid"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -578,7 +608,8 @@
    "contre-civ",
    "jeanne"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -597,7 +628,8 @@
    "contre-civ",
    "templiers"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -618,7 +650,8 @@
    "saint-empire",
    "arbaletriers"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -638,7 +671,8 @@
    "contre-civ",
    "ordre-du-dragon"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -657,7 +691,8 @@
    "contre-civ",
    "japonais"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -676,7 +711,8 @@
    "contre-civ",
    "sengoku"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -696,7 +732,8 @@
    "contre-civ",
    "maliens"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -715,7 +752,8 @@
    "contre-civ",
    "mongols"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -734,7 +772,8 @@
    "contre-civ",
    "horde-d-or"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -753,7 +792,8 @@
    "contre-civ",
    "ottomans"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2lofRFHlDac",
@@ -773,7 +813,8 @@
    "contre-civ",
    "rus"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "7E7CSySsmsk",
@@ -797,7 +838,8 @@
    "japon",
    "francais"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "7E7CSySsmsk",
@@ -814,7 +856,8 @@
    "composition",
    "communication"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "7E7CSySsmsk",
@@ -829,7 +872,8 @@
    "raid",
    "echange"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "7E7CSySsmsk",
@@ -845,7 +889,8 @@
    "timing",
    "or"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "7E7CSySsmsk",
@@ -866,7 +911,8 @@
    "archers",
    "ameliorations"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "7E7CSySsmsk",
@@ -883,7 +929,8 @@
    "vision",
    "defense"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "7E7CSySsmsk",
@@ -900,7 +947,8 @@
    "carte",
    "draft"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "7E7CSySsmsk",
@@ -915,7 +963,8 @@
    "pression",
    "initiative"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "DGW0mPhA4do",
@@ -940,7 +989,8 @@
    "2tc",
    "boom"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "DGW0mPhA4do",
@@ -956,7 +1006,8 @@
    "macro",
    "population"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "DGW0mPhA4do",
@@ -972,7 +1023,8 @@
    "defense",
    "lanciers"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "DGW0mPhA4do",
@@ -993,7 +1045,8 @@
    "landmark",
    "strategie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "DGW0mPhA4do",
@@ -1009,7 +1062,8 @@
    "contre",
    "relique"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "DGW0mPhA4do",
@@ -1025,7 +1079,8 @@
    "ameliorations",
    "saga"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "fjSK2ekeprE",
@@ -1046,7 +1101,8 @@
    "valeur",
    "tempo"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "fjSK2ekeprE",
@@ -1068,7 +1124,8 @@
    "francais",
    "sipahi"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "fjSK2ekeprE",
@@ -1091,7 +1148,8 @@
    "homme-d-armes",
    "agression"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "fjSK2ekeprE",
@@ -1114,7 +1172,8 @@
    "chinois",
    "samourai"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "fjSK2ekeprE",
@@ -1130,7 +1189,8 @@
    "composition",
    "transition"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "fjSK2ekeprE",
@@ -1146,7 +1206,8 @@
    "raid",
    "tempo"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "fjSK2ekeprE",
@@ -1161,7 +1222,8 @@
    "composition",
    "contre"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "fjSK2ekeprE",
@@ -1177,7 +1239,8 @@
    "eclaireur",
    "deni"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "rrAQPrN1l_A",
@@ -1202,7 +1265,8 @@
    "betail",
    "agression"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "rrAQPrN1l_A",
@@ -1223,7 +1287,8 @@
    "landmark",
    "strategie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "rrAQPrN1l_A",
@@ -1243,7 +1308,8 @@
    "lanciers",
    "betail"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "rrAQPrN1l_A",
@@ -1259,7 +1325,8 @@
    "relique",
    "production"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "rrAQPrN1l_A",
@@ -1274,7 +1341,8 @@
    "ecossais",
    "archers"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "fYBFJVz1XYQ",
@@ -1296,7 +1364,8 @@
    "forge",
    "archers"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "fYBFJVz1XYQ",
@@ -1317,7 +1386,8 @@
    "ecossais",
    "daimyo"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "fYBFJVz1XYQ",
@@ -1338,7 +1408,8 @@
    "ecossais",
    "mercenaires"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "fYBFJVz1XYQ",
@@ -1358,7 +1429,8 @@
    "ecossais",
    "composition"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "fYBFJVz1XYQ",
@@ -1378,7 +1450,8 @@
    "ecossais",
    "archers"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "fYBFJVz1XYQ",
@@ -1398,7 +1471,8 @@
    "ecossais",
    "pro-scouts"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "fYBFJVz1XYQ",
@@ -1418,7 +1492,8 @@
    "ecossais",
    "arcs-longs"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "fYBFJVz1XYQ",
@@ -1437,6 +1512,7 @@
    "reivers",
    "chevaliers"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  }
 ]

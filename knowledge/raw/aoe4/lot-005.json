@@ -130,19 +130,18 @@
   "video": "XKJluYl3cuw",
   "channel": "FitzBro",
   "kind": "plan",
-  "title": "Écossais : distraire, murer puis passer Impérial",
+  "title": "Écossais : distraire par un raid puis passer Impérial",
   "context": "Écossais contre Vikings, âge des châteaux vers l'âge impérial",
   "steps": [
-   "Envoyer un raid sur la base adverse pour occuper l'adversaire pendant le passage d'âge.",
-   "Quand ses raiders entrent dans ta base, poser des murs rapides pour leur couper la sortie et les tuer.",
+   "Envoyer un raid (cavaliers rapides) sur la base adverse pour occuper l'adversaire pendant le passage d'âge ; même si le raid est stoppé, il a fait gagner du temps.",
    "Passer l'âge impérial avec le monument qui rend les armes de siège à poudre moins chères (100 or de moins) et leur donne une case de portée en plus.",
    "Combattre sous ce monument, qui tire loin et fait très mal, si l'adversaire tente d'empêcher le passage d'âge.",
    "Prendre les améliorations impériales puis pousser avec l'infanterie lourde améliorée et l'infanterie légère qui détruit maisons longues et centres-villes.",
-   "Construire un atelier de siège avancé et une couleuvrine pour abattre le donjon-monument adverse."
+   "Construire un atelier de siège avancé (près de la base adverse) et une couleuvrine pour abattre le donjon-monument adverse."
   ],
-  "fr": "Les Écossais peuvent jouer défensif, distraire l'adversaire avec des raids et des murs rapides, puis prendre l'avantage technologique à l'âge impérial. Une fois en avance d'un âge, l'infanterie améliorée gagne les combats et l'infanterie légère rase l'économie.",
-  "en": "Scots can play defensively, distract with raids and quick walls, then take the tech lead in Imperial. Once an age ahead, upgraded infantry wins fights and the light infantry razes the economy.",
-  "tags": ["ecossais", "imperial", "murs", "plan", "infanterie"],
+  "fr": "Les Écossais peuvent jouer défensif, distraire l'adversaire avec un raid pendant le passage d'âge, puis prendre l'avantage technologique à l'âge impérial. Une fois en avance d'un âge, l'infanterie améliorée gagne les combats et l'infanterie légère rase l'économie.",
+  "en": "Scots can play defensively, distract the opponent with a raid while aging up, then take the tech lead in Imperial. Once an age ahead, upgraded infantry wins fights and the light infantry razes the economy.",
+  "tags": ["ecossais", "imperial", "raid", "plan", "infanterie"],
   "level": "high"
  },
  {
@@ -155,7 +154,7 @@
    "Produire en masse des arbalétriers pour répondre à l'infanterie lourde.",
    "Faire du kiting : tirer, reculer, retirer pour ne jamais laisser l'infanterie arriver au contact.",
    "Ne pas compter sur les arbalétriers contre l'infanterie légère écossaise, qui n'est pas lourde et ne prend pas leur bonus.",
-   "Ne pas relancer des unités lourdes contre une armée mieux améliorée : rattraper l'âge d'abord."
+   "Ne pas tout jeter dans des attaques perdues en ayant un âge de retard : garder de quoi passer l'âge."
   ],
   "fr": "Les arbalétriers en kiting répondent bien à l'infanterie lourde écossaise, mais pas à leur infanterie légère. Être en retard d'un âge et perdre ses combats rend le retour très difficile.",
   "en": "Kiting crossbows answer Scottish heavy infantry well, but not their light infantry. Being an age behind while losing fights makes a comeback very hard.",
