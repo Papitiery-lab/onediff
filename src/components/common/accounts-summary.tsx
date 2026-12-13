@@ -32,8 +32,7 @@ export async function accountRows(acc: NonNullable<Awaited<ReturnType<typeof cur
     acc.mine.map((g) =>
       g.game === "aoe4"
         ? getPlayer(g.profileId)
-            // Solo when ranked, else team: a team Diamond is not "unranked" (UI/UX review, 13/12).
-            .then((p) => [p.modes.rm_solo, p.modes.rm_team].find((m) => m?.rank_level && m.rank_level !== "unranked" && m.games_count > 0))
+            .then((p) => p.modes.rm_solo)
             .catch(() => undefined)
         : undefined,
     ),

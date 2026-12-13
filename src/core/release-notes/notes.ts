@@ -72,7 +72,6 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("Ladder : une seule rangée de filtres de rang, de Bronze à Conquérant IV, avec les badges, des repères par ligue au survol ou à l'appui, et le nouveau badge Conquérant IV partout.", "Ladder: a single row of rank filters, from Bronze to Conquerant IV, with badges, per-league hints on hover or tap, and the new Conquerant IV badge everywhere."),
           b("Analyse de partie réordonnée et Top 3 plus compact ; drapeaux de civilisation dans « Où vont les ressources ».", "Match analysis reordered with a more compact Top 3; civilization flags in \"Where the resources go\"."),
-          b("Ma progression : comptes et classements plus compacts, solo et équipe côte à côte, saisons passées alignées en colonnes.", "My progress: accounts and ranks are more compact, solo and team side by side, past seasons lined up in columns."),
           b("Accueil AoE IV : la tier list suit d'abord ton rang en solo.", "AoE IV home: the tier list follows your solo rank first."),
           b("866 conseils de créateurs dans l'analyse de partie et l'overlay (contre 499), pour toutes les civilisations, avec leur titre en anglais.", "866 creator tips in the match analysis and the overlay (up from 499), for every civilization, with English titles."),
         ],

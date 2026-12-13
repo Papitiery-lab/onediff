@@ -42,30 +42,30 @@ export async function MyProfileHeader({ ids }: { ids: number[] }) {
   const t = await getTranslations("Aoe4MyAccounts");
   const several = players.length > 1;
   return (
-    <header key={ids.join("-")} className="animate-in fade-in zoom-in-95 duration-300 flex flex-wrap items-center gap-4 rounded-xl border border-border bg-card px-4 py-3">
+    <header key={ids.join("-")} className="animate-in fade-in zoom-in-95 duration-300 shadow-stack mr-2.5 mb-2.5 flex flex-wrap items-center gap-5 rounded-xl border border-border bg-card p-5">
       {p.avatars?.medium ? (
-        <img src={p.avatars.medium} alt="" width={48} height={48} className="size-12 rounded-full" />
+        <img src={p.avatars.medium} alt="" width={64} height={64} className="size-16 rounded-full" />
       ) : (
-        <span className="grid size-12 place-items-center rounded-full bg-brand text-xl font-extrabold text-on-brand">
+        <span className="grid size-16 place-items-center rounded-full bg-brand text-2xl font-extrabold text-on-brand">
           {p.name.slice(0, 1).toUpperCase()}
         </span>
       )}
       <div className="min-w-40 flex-1">
         {several ? (
           <>
-            <p className="text-xl font-bold tracking-tight">{t("all")}</p>
+            <p className="text-2xl font-bold tracking-tight">{t("all")}</p>
             <p className="text-sm text-muted-foreground">{t("combined", { names: players.map((x) => x.name).join(" · ") })}</p>
           </>
         ) : (
           <>
-            <Link href={`/aoe4/joueurs/${p.profile_id}`} className="text-xl font-bold tracking-tight hover:text-brand-text">
+            <Link href={`/aoe4/joueurs/${p.profile_id}`} className="text-2xl font-bold tracking-tight hover:text-brand-text">
               {p.name}
             </Link>
             {p.country && <p className="flex items-center gap-1.5 text-sm text-muted-foreground"><CountryFlag code={p.country} /></p>}
           </>
         )}
       </div>
-      {!several && <Ranks p={p} size={36} />}
+      {!several && <Ranks p={p} size={44} />}
     </header>
   );
 }

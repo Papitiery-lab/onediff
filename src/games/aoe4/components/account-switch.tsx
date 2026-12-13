@@ -43,14 +43,14 @@ export async function AccountSwitch({
               aria-label={active ? t("backToAll", { name }) : t("showOnly", { name })}
               style={{ animationDelay: `${i * 70}ms` }}
               className={cn(
-                "group relative flex w-56 shrink-0 snap-start items-center gap-2.5 rounded-xl border bg-card px-3 py-2 transition-[transform,border-color,background-color] duration-200 animate-in fade-in slide-in-from-right-6 fill-mode-both hover:-translate-y-0.5 active:scale-[0.97]",
+                "group relative flex w-60 shrink-0 snap-start items-center gap-3 rounded-xl border bg-card p-3 transition-[transform,border-color,background-color] duration-200 animate-in fade-in slide-in-from-right-6 fill-mode-both hover:-translate-y-0.5 active:scale-[0.97]",
                 active ? "border-info bg-info/10 shadow-[inset_0_-2px_0_var(--info)] [animation:settle_320ms_cubic-bezier(0.3,1.5,0.5,1)]" : "border-border hover:border-info/60",
               )}
             >
               {p?.avatars?.small ? (
-                <img src={p.avatars.small} alt="" width={32} height={32} className="size-8 shrink-0 rounded-full" />
+                <img src={p.avatars.small} alt="" width={40} height={40} className="size-10 shrink-0 rounded-full" />
               ) : (
-                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand text-sm font-extrabold text-on-brand">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand font-extrabold text-on-brand">
                   {name.slice(0, 1).toUpperCase()}
                 </span>
               )}
