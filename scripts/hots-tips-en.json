@@ -1,0 +1,22 @@
+{
+ "Personne sur la minicarte : ils viennent pour vous, restez hors vision.": "Nobody on the minimap: they're coming for you, stay out of sight.",
+ "Avant 5, une vague vaut plus qu'un kill ; ramasser les globes d'XP. Être sur la première vague (plus d'XP qu'un premier kill), donner le coup final aux sbires, repousser l'ennemi loin de ses globes d'XP ; chaque niveau vaut environ 4 % de statistiques.": "Before 5, a wave is worth more than a kill; pick up the XP globes. Be on the first wave (more XP than a first kill), last hit minions, push the enemy away from their XP globes; each level is worth about 4% stats.",
+ "Globe de régénération : 9 % de PV et 7 % de mana, neutre (volable) après 3 s ; tous les ramasser gagne les échanges longs.": "Regeneration globe: 9% health and 7% mana, neutral (stealable) after 3 s; picking them all up wins long trades.",
+ "Ne pas utiliser la fontaine (2 min de recharge) juste avant de rentrer ; loin du puits, rentrer par la pierre de foyer (soin immédiat).": "Don't use the fountain (2 min cooldown) right before going back; far from the well, hearth home (instant heal).",
+ "Alterner attaque-déplacement (A par défaut) et clic de déplacement pour kiter au lieu de seulement fuir.": "Alternate attack-move (A by default) and move clicks to kite instead of just running away.",
+ "Forcer le 5 contre 5 avec l'avance au 7, 10, 16 ou 20 ; ne pas combattre si l'ennemi a son 20 avant vous.": "Force the 5v5 with a lead at 7, 10, 16 or 20; don't fight if the enemy hits 20 before you.",
+ "En retard : la fenêtre pour forcer est juste après avoir rattrapé un palier, avant que l'ennemi prenne le suivant.": "Behind: the window to force is right after you catch up a tier, before the enemy takes the next one.",
+ "Au 10, choisir l'héroïque immédiatement : une demi-seconde d'avance suffit à lancer les ultimes en premier.": "At 10, pick the heroic immediately: half a second's lead is enough to cast ultimates first.",
+ "Adversaire trop fort en voie : lui faire manquer l'XP plutôt que le duel.": "Opponent too strong in lane: make them miss the XP rather than winning the duel.",
+ "Quatre niveaux de retard : viser les héros ; en avance, priver l'ennemi de ganks et de camps.": "Four levels behind: aim for the heroes; ahead, deny the enemy ganks and camps.",
+ "Laisser finir un stun allié avant le vôtre.": "Let an ally's stun finish before yours.",
+ "Solo : l'XP passe avant le duel, ne pas mourir, pousser puis tourner.": "Solo: XP comes before the duel, don't die, push then rotate.",
+ "Fontaine puis contre-engagement quand l'ennemi s'enfonce.": "Fountain then counter-engage when the enemy overextends.",
+ "Fin de partie : pas de morts une par une ; après un assaut raté, attendre d'être cinq.": "Late game: no picking off deaths one by one; after a failed assault, wait until you're five.",
+ "En avance : ne pas rester seul sur une voie (ex. la mort de Valla lui fait perdre une partie de son bonus de vitesse d'attaque), ne pas contester le boss sans besoin ; convertir les kills en structures.": "When ahead: don't stay alone in a lane (e.g. dying makes Valla lose part of her attack speed bonus), don't contest the boss without need; turn kills into structures.",
+ "Canalisation contestée : gagner le combat avant de canaliser.": "Contested channel: win the fight before channeling.",
+ "Combo à deux sorts : lancer le plus lent en premier.": "Two-spell combo: cast the slower one first.",
+ "Sans mobilité, ne pas plonger dans quatre ennemis.": "Without mobility, don't dive into four enemies.",
+ "Deux ralentissements identiques ne s'additionnent pas (40 % + 40 % = 40 %) : un second talent de ralentissement peut être perdu.": "Two identical slows don't stack (40% + 40% = 40%): a second slow talent can be wasted.",
+ "Pour monter en classement depuis le bronze : travailler la macro et les guides de vos héros.": "To climb out of bronze: work on macro and your heroes' guides."
+}
