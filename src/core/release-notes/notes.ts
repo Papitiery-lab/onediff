@@ -29,6 +29,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Pokémon Champions", "Pokémon Champions"),
         items: [
+          b("Sur téléphone, « La méta du moment » de l'accueil Pokémon passe sur une colonne : noms entiers, pourcentages et types lisibles.", "On phones, \"The current meta\" on the Pokémon home page is now a single column: full names, percentages and types are readable."),
           b("Le simulateur de dégâts a été comparé au moteur de combat sur des milliers de cas et corrigé : baie Chilan, Presse Volante, Lyophilisation, Cran, Carapace, Mâchouille, Éruption et Giclée à faible PV, Lame Solaire sous la pluie, Peau Sèche, Ciel Dégagé, Maladresse et l'arrondi des bonus.", "The damage calculator was compared with the battle engine on thousands of cases and fixed: Chilan Berry, Flying Press, Freeze-Dry, Guts, Shell Armor, Knock Off, Eruption and Water Spout at low HP, Solar Blade in rain, Dry Skin, Cloud Nine, Klutz and the rounding of bonuses."),
         ],
       },

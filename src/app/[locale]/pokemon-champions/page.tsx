@@ -39,24 +39,24 @@ async function MetaPreview() {
   if (!meta) return <p className="px-5 pb-5 text-sm text-muted-foreground">{t("smogonDown")}</p>;
   return (
     <div className="px-5 pb-5">
-      <ol className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+      <ol className="grid grid-cols-1 gap-1.5 min-[560px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {meta.mons.slice(0, 12).map((m) => {
           const sp = speciesByName(m.name);
           if (!sp) return null;
           return (
             <li key={m.name}>
               <Link href={`/pokemon-champions/pokemon/${sp.id}`} className="flex items-center gap-2 rounded-lg px-1.5 py-1 hover:bg-muted">
-                <span className="w-5 font-mono text-xs text-muted-foreground">{m.rank}</span>
+                <span className="w-6 shrink-0 font-mono text-xs text-muted-foreground tabular-nums">{m.rank}</span>
                 <MonSprite species={sp} size={40} />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold">{speciesName(sp, lang)}</span>
-                  <span className="flex gap-1">
+                  <span className="flex flex-wrap gap-1">
                     {sp.types.map((x) => (
                       <TypeBadgeView key={x} type={x} lang={lang} className="px-1.5 py-0 text-xs" />
                     ))}
                   </span>
                 </span>
-                <span className="font-mono text-xs tabular-nums">{pct(m.usage, lang, 0)}</span>
+                <span className="shrink-0 font-mono text-xs tabular-nums">{pct(m.usage, lang, 0)}</span>
               </Link>
             </li>
           );
