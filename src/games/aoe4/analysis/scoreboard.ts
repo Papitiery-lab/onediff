@@ -6,7 +6,7 @@ import { itemKey } from "./game";
 import { impactPoints, mvp } from "./mvp";
 import { playerDefenses } from "./defense";
 import { villagerTimeline } from "./villagers";
-import { isVillagerKey } from "./unit-kinds";
+import { isCavalryKey, isVillagerKey } from "./unit-kinds";
 
 /**
  * The end-of-game table (as on aoe4world, made easier to read), the curves behind it
@@ -33,6 +33,10 @@ export type ScoreRow = {
   buildingsLost: number;
   gathered: number;
   apm: number;
+  /** Impact points (the MVP measure, mvp.ts). */
+  impact: number;
+  /** Share of the team's impact points (1 alone). */
+  impactShare: number;
 };
 
 const isVillager = isVillagerKey;
@@ -41,7 +45,8 @@ function villagersLost(p: SummaryPlayer): number {
   return p.buildOrder.filter((b) => b.type === "Unit" && isVillager(itemKey(b.icon))).reduce((n, b) => n + b.destroyed.length, 0);
 }
 
-export function scoreboard(summary: GameSummary): ScoreRow[] {
+export function scoreboard(summary: GameSummary, costOf?: CostOf): ScoreRow[] {
+  const impact = new Map(impactPoints(summary, costOf).map((x) => [x.profileId, x]));
   return summary.players.map((p) => {
     const f = computeFacts(p);
     return {
@@ -67,6 +72,8 @@ export function scoreboard(summary: GameSummary): ScoreRow[] {
       buildingsLost: p._stats?.blost ?? 0,
       gathered: p.totalResourcesGathered?.total ?? 0,
       apm: f.apm,
+      impact: impact.get(Number(p.profileId))?.points ?? 0,
+      impactShare: impact.get(Number(p.profileId))?.teamShare ?? 1,
     };
   });
 }
@@ -148,6 +155,7 @@ export const STATUSES = [
   "defender",
   "survivor",
   "support",
+  "cav",
 ] as const;
 export type StatusId = (typeof STATUSES)[number];
 /** best: the best of the game on this measure; false: the player's strong point, closest to the best. */
@@ -155,28 +163,48 @@ export type EndStatus = { id: StatusId; value: number; best: boolean };
 
 /** Under this length, a game says too little for the titles about steadiness and survival. */
 const LONG_ENOUGH = 12 * 60;
+/** "Cav enjoyer" (Martin, 13/12): more than this share of the army units produced is cavalry. */
+export const CAV_SHARE = 0.9;
+/** Under this many army units produced, a cavalry share says nothing. */
+const CAV_MIN_UNITS = 15;
+
+/** Share (0 to 1) of cavalry among the army units a player trained, and how many they trained. */
+export function cavalryShare(p: SummaryPlayer): { share: number; units: number } {
+  let cav = 0;
+  let all = 0;
+  for (const b of p.buildOrder) {
+    if (b.type !== "Unit") continue;
+    const key = itemKey(b.icon);
+    if (!isMilitary(key)) continue;
+    const n = b.finished.filter((t) => t > 0).length;
+    all += n;
+    if (isCavalryKey(key)) cav += n;
+  }
+  return { share: all ? cav / all : 0, units: all };
+}
+
 /** Under this much early pressure, nobody is called the aggressor. */
 const MIN_PRESSURE = 8;
 
-type Measured = Exclude<StatusId, "mvp" | "hero" | "support">;
+type Measured = Exclude<StatusId, "mvp" | "hero" | "support" | "cav">;
 
-export function endStatuses(summary: GameSummary): Map<number, EndStatus[]> {
-  const rows = scoreboard(summary);
+export function endStatuses(summary: GameSummary, costOf?: CostOf): Map<number, EndStatus[]> {
+  const rows = scoreboard(summary, costOf);
   const out = new Map<number, EndStatus[]>(rows.map((r) => [r.profileId, []]));
   if (rows.length < 2) return out;
-  const impact = new Map(impactPoints(summary).map((x) => [x.profileId, x]));
+  const impact = new Map(impactPoints(summary, costOf).map((x) => [x.profileId, x]));
   const players = new Map(summary.players.map((p) => [Number(p.profileId), p]));
   const facts = new Map(summary.players.map((p) => [Number(p.profileId), computeFacts(p)]));
   const long = summary.duration >= LONG_ENOUGH;
 
-  const best = mvp(summary);
+  const best = mvp(summary, costOf);
   if (best) out.get(best.profileId)?.push({ id: "mvp", value: best.points, best: true });
 
   // Hero in defeat (Martin, 11/12): the best impact of a losing player when it beats every player of the winning side.
   const won = new Set(summary.players.filter((p) => p.result === "win").map((p) => Number(p.profileId)));
   const lost = new Set(summary.players.filter((p) => p.result === "loss").map((p) => Number(p.profileId)));
   if (won.size && lost.size) {
-    const all = impactPoints(summary);
+    const all = [...impact.values()];
     const topWon = Math.max(...all.filter((x) => won.has(x.profileId)).map((x) => x.points));
     const topLost = all.filter((x) => lost.has(x.profileId)).sort((a, b) => b.points - a.points)[0];
     if (topLost && topLost.points > topWon) out.get(topLost.profileId)?.push({ id: "hero", value: topLost.points, best: true });
@@ -237,6 +265,12 @@ export function endStatuses(summary: GameSummary): Map<number, EndStatus[]> {
     // Nobody stands out when everyone is tied (all 0 villagers lost, for example).
     if (list.every((x) => x.v === top)) continue;
     for (const x of list) if (x.v === top) out.get(x.r.profileId)!.push({ id: k, value: value(k, x.v), best: true });
+  }
+
+  // Cav enjoyer: a threshold title, not a ranking (only cavalry, above 90 % of the army trained).
+  for (const r of rows) {
+    const c = cavalryShare(players.get(r.profileId)!);
+    if (c.units >= CAV_MIN_UNITS && c.share > CAV_SHARE) out.get(r.profileId)!.push({ id: "cav", value: Math.round(c.share * 100), best: true });
   }
 
   // Strong point for the others: the title where they come closest to the best (0 = the worst, 1 = the best).

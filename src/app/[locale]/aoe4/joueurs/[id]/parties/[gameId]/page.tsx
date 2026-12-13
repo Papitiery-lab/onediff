@@ -207,7 +207,8 @@ async function Analysis({
     viewer: r.profileId === id,
   }));
 
-  const titles = playerTitles(summary);
+  const costOf = splitCosts ? unitCosts(splitCosts) : undefined;
+  const titles = playerTitles(summary, costOf);
   const insights = new Map<number, PlayerInsight>(
     report.teams.flat().map((r) => [
       r.profileId,
@@ -284,7 +285,7 @@ async function Analysis({
     ? new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "fr-FR", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Paris" }).format(new Date(game.started_at))
     : null;
   const myRating = ratings.find((r) => r.profileId === id);
-  const mvpId = mvp(summary)?.profileId ?? null;
+  const mvpId = mvp(summary, costOf)?.profileId ?? null;
   const figures = keyFigures(myTeam, economy, curves, matchup);
   // The weak points the analysis found, to bring the pro advice that speaks to them first.
   const weakIds = new Set(mine.top.map((p) => p.id));
@@ -401,7 +402,7 @@ async function Analysis({
 
       <section className="space-y-3">
         <H2 id="tableau">{t("board.title")}</H2>
-        <ScoreboardView rows={scoreboard(summary)} statuses={endStatuses(summary)} viewer={id} ladders={ladders} />
+        <ScoreboardView rows={scoreboard(summary, costOf)} statuses={endStatuses(summary, costOf)} viewer={id} ladders={ladders} />
       </section>
 
       {/* The game in curves and in one table, on the page (Martin, 06/12): army value is a figure the game never shows. */}

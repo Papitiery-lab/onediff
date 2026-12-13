@@ -21,7 +21,15 @@ async function GuildPage({ params }: { params: Promise<{ region: string; name: s
   const [t, lang] = await Promise.all([getTranslations("Wow"), getLocale() as Promise<Lang>]);
   const loc = lang === "fr" ? "fr_FR" : "en_GB";
   const [g, races] = await Promise.all([getForeverGuild(region, name, loc), getRaceNames(loc)]);
-  if (!g) return <EmptyState>{t("guildNotFound")}</EmptyState>;
+  if (!g)
+    return (
+      <div className="space-y-4">
+        <EmptyState>{t("guildNotFound")}</EmptyState>
+        <Link href="/wow/forever/guilde" className="text-sm font-medium text-brand-text hover:underline">
+          {t("guildSearch")}
+        </Link>
+      </div>
+    );
   return (
     <div className="space-y-6">
       <header>

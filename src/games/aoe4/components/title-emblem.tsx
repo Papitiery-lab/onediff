@@ -30,6 +30,7 @@ const GLYPHS: Record<string, string[]> = {
   defender: ["#.#..#.#", "########", ".######.", ".##..##.", ".######.", ".######.", ".##..##.", "########"],
   survivor: [".##..##.", "########", "########", "########", ".######.", "..####..", "...##...", "........"],
   support: ["...##...", "...##...", "...##...", "########", "########", "...##...", "...##...", "...##..."],
+  cav: ["..##....", ".###....", ".####...", "######..", "#.####..", "..####..", "..####.#", "..##.###"],
 };
 
 /** [edge, body] per family: military, economy, technology, society, MVP gold, neutral. */
@@ -49,6 +50,7 @@ const FAMILY_OF: Record<string, keyof typeof FAMILY> = {
   aggressor: "military",
   butcher: "military",
   wall: "military",
+  cav: "military",
   steward: "economy",
   thrifty: "economy",
   steady: "economy",

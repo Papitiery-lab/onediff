@@ -40,6 +40,7 @@ export async function ScoreboardView({ rows, statuses, viewer, ladders }: { rows
     villagers: Math.max(...rows.map((r) => r.villagers)),
     gathered: Math.max(...rows.map((r) => r.gathered)),
     apm: Math.max(...rows.map((r) => r.apm)),
+    impact: Math.max(...rows.map((r) => r.impact)),
     ratio: Math.max(...rows.map((r) => ratio(r))),
   };
   const mark = (on: boolean) => (on ? "font-semibold text-mustard" : "");
@@ -59,11 +60,12 @@ export async function ScoreboardView({ rows, statuses, viewer, ladders }: { rows
         ))}
       </p>
       <div className="overflow-x-auto rounded-xl border border-border bg-card">
-        <table className="w-full min-w-[46rem] text-sm">
+        <table className="w-full min-w-[50rem] text-sm">
           <thead>
             <tr className="border-b border-border text-left text-xs text-muted-foreground">
               <th className="px-3 py-2 font-medium">{t("player")}</th>
               <th className="px-3 py-2 font-medium">{t("score")}</th>
+              <th className="px-3 py-2 text-right font-medium">{t("impact")}</th>
               <th className="px-3 py-2 text-right font-medium">{t("apm")}</th>
               <th className="px-3 py-2 text-right font-medium">{t("ages")}</th>
               <th className="px-3 py-2 text-right font-medium">{t("army")}</th>
@@ -77,7 +79,7 @@ export async function ScoreboardView({ rows, statuses, viewer, ladders }: { rows
             return (
               <tbody key={team}>
                 <tr className="border-t border-border bg-muted/40">
-                  <td colSpan={8} className="px-3 py-1.5 text-xs font-medium">
+                  <td colSpan={9} className="px-3 py-1.5 text-xs font-medium">
                     <span className={won ? "text-success" : "text-danger"}>{won ? t("win") : t("loss")}</span>
                     <span className="text-muted-foreground"> · {team === myTeam ? t("yourTeam") : t("team", { n: i + 1 })}</span>
                   </td>
@@ -124,6 +126,10 @@ export async function ScoreboardView({ rows, statuses, viewer, ladders }: { rows
                         <p className="mt-1 text-xs text-muted-foreground tabular-nums">
                           {SCORE_PARTS.map((p) => n(r.scores[p])).join(" · ")}
                         </p>
+                      </td>
+                      <td className="px-3 py-2.5 text-right tabular-nums">
+                        <p className={mark(r.impact === best.impact)}>{n(r.impact)}</p>
+                        {mates.length > 1 && <p className="text-xs text-muted-foreground">{t("teamShare", { n: Math.round(100 * r.impactShare) })}</p>}
                       </td>
                       <td className={cn("px-3 py-2.5 text-right tabular-nums", mark(r.apm === best.apm))}>{n(r.apm)}</td>
                       <td className="px-3 py-2.5 text-right text-xs tabular-nums text-muted-foreground">

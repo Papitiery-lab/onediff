@@ -27,6 +27,13 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("WoW Forever · recherche", "WoW Forever · search"),
+        items: [
+          b("La recherche de WoW Forever reste sur WoW Forever (elle ne te renvoie plus vers Retail) et tu peux choisir de chercher un personnage ou une guilde.", "The WoW Forever search now stays on Forever (it no longer sends you to Retail) and you can pick a character or a guild."),
+          b("Les noms de guilde avec espaces, accents ou apostrophes sont mieux reconnus.", "Guild names with spaces, accents or apostrophes are recognised more reliably."),
+        ],
+      },
+      {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
           b("Ladder : une seule rangée de filtres de rang, de Bronze à Conquérant IV, avec les badges, des repères par ligue au survol ou à l'appui, et le nouveau badge Conquérant IV partout.", "Ladder: a single row of rank filters, from Bronze to Conquerant IV, with badges, per-league hints on hover or tap, and the new Conquerant IV badge everywhere."),
@@ -105,6 +112,16 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("Nouvelle page Timings d'âge : temps moyen de passage Féodal, Château et Impérial de chaque civ, par mode et par rang, avec les taux de victoire selon ton timing, les matchups et le monument féodal à choisir.", "New Age-up timings page: average Feudal, Castle and Imperial times of every civ, by mode and rank, with win rates by timing, matchups and the Feudal landmark to pick."),
           b("Nouvelle page Ladder : répartition des joueurs par rang (« 1200+ = top 12 % ») et taux de victoire et popularité de chaque civ à chaque niveau.", "New Ladder page: player distribution by rating (“1200+ = top 12%”) and each civ's win and pick rate at every level."),
+        ],
+      },
+      {
+        title: b("Analyse de partie", "Game analysis"),
+        items: [
+          b("Le tableau de fin de partie affiche maintenant le score d'impact (celui du MVP) de chaque joueur.", "The end-of-game table now shows each player's impact score (the MVP measure)."),
+          b("Nouveau titre de fin de partie « Cav enjoyer » : plus de 90 % de cavalerie dans l'armée produite.", "New end-of-game title “Cav Enjoyer”: more than 90% cavalry in the army trained."),
+          b("Nouveau calcul du MVP, pensé pour le jeu en équipe : la valeur en ressources des unités adverses tuées (plus forte en début de partie, de ×2 à ×0,5 à 40 min), les bâtiments détruits et un peu de récolte. Un joueur qui ne fait que booster ne passe plus devant ceux qui ont fait les dégâts.", "New MVP calculation, built for team games: the resource value of enemy units killed (weighted higher early, from ×2 down to ×0.5 at 40 min), buildings destroyed and a little gathering. A player who only booms no longer overtakes those who did the damage."),
+          b("Tableau de fin de partie : la colonne Impact montre aussi la part de chaque joueur dans l'impact de son équipe.", "End-of-game table: the Impact column also shows each player's share of their team's impact."),
+          b("« Où vont les ressources » compte maintenant les unités tuées et perdues comme le tableau de fin de partie : plus d'écart entre les deux blocs.", "“Where resources go” now counts units killed and lost like the end-of-game table: no more gap between the two blocks."),
         ],
       },
       {

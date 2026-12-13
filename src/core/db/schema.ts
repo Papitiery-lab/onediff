@@ -159,6 +159,24 @@ export const SCHEMA = [
     created_at timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (user_id, kind, ref)
   )`,
+  // End of a pronostics season: the final ranking is copied here before points and 1Coins restart (src/core/predictions/season.ts).
+  `CREATE TABLE IF NOT EXISTS prediction_seasons (
+    season text NOT NULL,
+    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    name text NOT NULL,
+    rank integer NOT NULL,
+    points integer NOT NULL,
+    coins integer NOT NULL,
+    won integer NOT NULL,
+    lost integer NOT NULL,
+    PRIMARY KEY (season, user_id)
+  )`,
+  // One row per season already closed, so a season is never reset twice.
+  `CREATE TABLE IF NOT EXISTS prediction_season_resets (
+    season text PRIMARY KEY,
+    closed_at timestamptz NOT NULL DEFAULT now(),
+    players integer NOT NULL DEFAULT 0
+  )`,
   // Pokémon Champions battles between two 1DIFF players, through a link: the seed, both teams and every choice, so the
   // server replays the battle on each call (src/games/pokemon/arena/duel.ts). Old ones are cleared after 7 days.
   `CREATE TABLE IF NOT EXISTS pkm_duels (

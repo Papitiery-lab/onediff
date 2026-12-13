@@ -1735,6 +1735,8 @@
       "army": "Army",
       "villagers": "Villagers",
       "gathered": "Gathered",
+      "impact": "Impact",
+      "teamShare": "{n}% of the team",
       "apm": "APM",
       "win": "Victory",
       "loss": "Defeat",
@@ -1743,7 +1745,7 @@
       "killed": "{n} killed",
       "lost": "{n} lost",
       "trained": "{n} trained",
-      "note": "Score, ages, units and resources from the aoe4world summary. In bold: the game's best in that column. Hover the score bar for details. The icons under each player are their titles: hover or tap them to read them (dark icon = their strong point)."
+      "note": "Score, ages, units and resources from the aoe4world summary. In bold: the game's best in that column. Hover the score bar for details. The icons under each player are their titles: hover or tap them to read them (dark icon = their strong point). The Impact column is the impact score (the MVP measure): the value of enemy units and buildings destroyed, weighted higher early in the game, plus a little gathering. In team games, each player's share of the team's impact is shown below."
     },
     "status": {
       "title": "End-of-game status",
@@ -1790,6 +1792,10 @@
       "pioneer": {
         "label": "The Pioneer",
         "detail": "Castle Age at {value}"
+      },
+      "cav": {
+        "label": "Cav Enjoyer",
+        "detail": "{value}% of the army you trained is cavalry"
       },
       "support": {
         "label": "The Support",
@@ -2981,6 +2987,8 @@
     "sourcesDown": "The tournament calendars aren't answering right now. Try again in a few minutes.",
     "noneOpen": "No match is open for votes right now. Come back when the next matches are announced.",
     "leaderboard": "1DIFF ranking",
+    "seasonNotice": "On 1 January 2027, points and 1Coins restart from zero for a new season: the final 2026 ranking is kept. Your badges and their 1Coins stay.",
+    "pastSeason": "Final {season} ranking (points)",
     "emptyBoard": "The ranking fills up as soon as the first results are in.",
     "history": "Your latest predictions",
     "loading": "Loading…",
@@ -4037,6 +4045,9 @@
     "dungeonsTitle": "Dungeons",
     "lootBack": "All dungeons and raids",
     "sourceBlizzard": "Loot: Blizzard game data (dungeon journal), refreshed every patch.",
+    "foreverSearchType": "Search type",
+    "foreverTypeCharacter": "Character",
+    "foreverTypeGuild": "Guild",
     "foreverNeedsSurname": "For WoW Forever, type the name followed by the surname.",
     "noHit": "No character named {q} found.",
     "hitsTitle": "{n} characters named {q}",

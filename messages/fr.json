@@ -1735,6 +1735,8 @@
       "army": "Armée",
       "villagers": "Villageois",
       "gathered": "Récolté",
+      "impact": "Impact",
+      "teamShare": "{n} % de l'équipe",
       "apm": "APM",
       "win": "Victoire",
       "loss": "Défaite",
@@ -1743,7 +1745,7 @@
       "killed": "{n} tuées",
       "lost": "{n} perdues",
       "trained": "{n} produits",
-      "note": "Score, âges, unités et ressources du résumé aoe4world. En gras : le meilleur de la partie dans la colonne. Survole la barre de score pour le détail. Les icônes sous chaque joueur sont ses titres : survole-les ou touche-les pour les lire (icône foncée = son point fort)."
+      "note": "Score, âges, unités et ressources du résumé aoe4world. En gras : le meilleur de la partie dans la colonne. Survole la barre de score pour le détail. Les icônes sous chaque joueur sont ses titres : survole-les ou touche-les pour les lire (icône foncée = son point fort). La colonne Impact est le score d'impact (celui du MVP) : la valeur des unités et bâtiments adverses détruits, plus forte en début de partie, et un peu de récolte. En équipe, la part de chacun dans l'impact de l'équipe est indiquée dessous."
     },
     "status": {
       "title": "Statut de fin de partie",
@@ -1790,6 +1792,10 @@
       "pioneer": {
         "label": "Le pionnier",
         "detail": "au Château à {value}"
+      },
+      "cav": {
+        "label": "Cav enjoyer",
+        "detail": "{value} % de ton armée produite est de la cavalerie"
       },
       "support": {
         "label": "Le soutien",
@@ -2981,6 +2987,8 @@
     "sourcesDown": "Les calendriers de tournois ne répondent pas pour l'instant. Réessaie dans quelques minutes.",
     "noneOpen": "Aucun match ouvert aux votes pour l'instant. Reviens quand les prochains matchs sont annoncés.",
     "leaderboard": "Classement 1DIFF",
+    "seasonNotice": "Le 1er janvier 2027, les points et les 1Coins repartent à zéro pour une nouvelle saison : le classement final de 2026 est gardé. Tes badges et leurs 1Coins ne changent pas.",
+    "pastSeason": "Classement final {season} (points)",
     "emptyBoard": "Le classement se remplit dès les premiers résultats.",
     "history": "Tes derniers pronostics",
     "loading": "Chargement…",
@@ -4037,6 +4045,9 @@
     "dungeonsTitle": "Donjons",
     "lootBack": "Tous les donjons et raids",
     "sourceBlizzard": "Butin : données de jeu Blizzard (journal des donjons), mises à jour à chaque patch.",
+    "foreverSearchType": "Type de recherche",
+    "foreverTypeCharacter": "Personnage",
+    "foreverTypeGuild": "Guilde",
     "foreverNeedsSurname": "Pour WoW Forever, tape le pseudo suivi du nom de famille.",
     "noHit": "Aucun personnage nommé {q} trouvé.",
     "hitsTitle": "{n} personnages nommés {q}",

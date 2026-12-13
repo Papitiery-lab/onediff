@@ -16,4 +16,11 @@ describe("playerSplits", () => {
   it("estimates the value killed from the kill count", () => {
     for (const s of splits) if (s.kills > 0 && s.lostValue > 0) expect(s.efficiency).not.toBeNull();
   });
+  it("counts kills and losses like the end-of-game table (squads, not the raw kill counter)", () => {
+    const first = summary.players[0];
+    const modified = { ...summary, players: summary.players.map((p, i) => (i === 0 ? { ...p, _stats: { ...p._stats, sqkill: 321, sqlost: 12, ekills: 5, edeaths: 6 } } : p)) } as unknown as GameSummary;
+    const s = playerSplits(modified, () => 100).find((x) => x.profileId === Number(first.profileId))!;
+    expect(s.kills).toBe(321);
+    expect(s.deaths).toBe(12);
+  });
 });

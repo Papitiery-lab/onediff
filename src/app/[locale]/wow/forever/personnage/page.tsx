@@ -1,17 +1,38 @@
-import { getTranslations } from "next-intl/server";
+import { Suspense } from "react";
+import { getLocale, getTranslations } from "next-intl/server";
+import { EmptyState } from "@/components/common/empty-state";
+import { redirect } from "@/i18n/navigation";
 import { FavoriteList } from "@/games/wow/components/favorites";
 import { CharacterSearch, WowSources } from "@/games/wow/components/wow-parts";
+import { foreverPath, isRegion, parseCharacter } from "@/games/wow/model";
 
 export async function generateMetadata() {
   return { title: (await getTranslations("Wow"))("foreverGoSheet") };
 }
 
-export default async function Page() {
+/** A WoW Forever search stays on Forever: a guild goes to its roster, a "name surname" to its sheet, anything else gets a hint here. */
+async function Search({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const sp = await searchParams;
+  const q = typeof sp.q === "string" ? sp.q.trim() : "";
+  if (!q) return null;
+  const r = typeof sp.region === "string" ? sp.region.toLowerCase() : "eu";
+  const region = isRegion(r) ? r : "eu";
+  const [t, locale] = await Promise.all([getTranslations("Wow"), getLocale()]);
+  if (sp.type === "guilde") redirect({ href: `/wow/forever/guilde/${region}/${encodeURIComponent(q)}`, locale });
+  const direct = parseCharacter(q, region);
+  if (direct) redirect({ href: foreverPath(direct), locale });
+  return <EmptyState>{t("foreverNeedsSurname")}</EmptyState>;
+}
+
+export default async function Page({ searchParams }: PageProps<"/[locale]/wow/forever/personnage">) {
   const t = await getTranslations("Wow");
   return (
     <div className="space-y-6">
       <h1 className="text-3xl font-semibold tracking-tight">{t("foreverGoSheet")}</h1>
       <CharacterSearch forever />
+      <Suspense fallback={<div className="h-16 animate-pulse rounded-xl bg-muted/60" />}>
+        <Search searchParams={searchParams} />
+      </Suspense>
       <FavoriteList only="/wow/forever/" />
       <WowSources />
     </div>

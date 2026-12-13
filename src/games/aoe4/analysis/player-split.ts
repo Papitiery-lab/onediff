@@ -65,7 +65,7 @@ function lostUnits(p: SummaryPlayer, costOf: CostOf): number {
 /**
  * Where each player's resources went (army, economy, other, never spent) and how efficient their fights were.
  *
- * The game does not say who killed what in a team game, only how many units each player killed (ekills).
+ * The game does not say who killed what in a team game, only how many units each player killed (sqkill, the same counter as the end-of-game table).
  * killedValue is therefore an estimate: kills × the average value of a unit lost by the other teams.
  */
 export function playerSplits(summary: GameSummary, costOf: CostOf): PlayerSplit[] {
@@ -79,9 +79,9 @@ export function playerSplits(summary: GameSummary, costOf: CostOf): PlayerSplit[
     // What was really left in the bank at the end; gathered − spent only when the samples are missing.
     const unspent = finalBank(p) ?? Math.max(0, gathered - spent);
     const enemies = summary.players.filter((o) => Number(o.team) !== Number(p.team));
-    const enemyDeaths = enemies.reduce((n, o) => n + (o._stats.edeaths ?? 0), 0);
+    const enemyDeaths = enemies.reduce((n, o) => n + (o._stats.sqlost ?? o._stats.edeaths ?? 0), 0);
     const enemyLoss = enemies.reduce((n, o) => n + (lost.get(o) ?? 0), 0);
-    const kills = p._stats.ekills ?? 0;
+    const kills = p._stats.sqkill ?? p._stats.ekills ?? 0;
     const killedValue = enemyDeaths > 0 ? Math.round((kills * enemyLoss) / enemyDeaths) : 0;
     const lostValue = lost.get(p) ?? 0;
     return {
@@ -95,7 +95,7 @@ export function playerSplits(summary: GameSummary, costOf: CostOf): PlayerSplit[
       unspent,
       total: army + eco + other + unspent,
       kills,
-      deaths: p._stats.edeaths ?? 0,
+      deaths: p._stats.sqlost ?? p._stats.edeaths ?? 0,
       killedValue,
       lostValue,
       efficiency: lostValue > 0 ? killedValue / lostValue : null,
