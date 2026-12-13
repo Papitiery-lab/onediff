@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { getLadder, LADDER_MODES, type Ladder, type LadderMode, type RatingSeries } from "@/games/aoe4/aoe4world/ladder";
 import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
+import { LadderDistribution } from "@/games/aoe4/components/ladder-distribution";
 import { RankBadge } from "@/games/aoe4/components/rank-badge";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { Card, CardContent } from "@/components/ui/card";
@@ -158,9 +159,13 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
     }),
     { value: "conquerant4", label: name(LEAGUES[6]), href: href("conquerant4"), icon: <RankBadge level={BADGE.conquerant4} size={20} label={false} /> },
   ];
-  const peak = Math.max(...ladder.players.map((p) => p.count), 1);
   const total = ladder.players.reduce((s, p) => s + p.count, 0);
-  const marks = [500, 800, 1000, 1200, 1400, 1600, 1800, 2000].map((r) => ({ r, p: ladder.players.find((x) => x.from === r) })).filter((m) => m.p);
+  // Share of players at or above the floor of each league (Bronze + is everybody), one line per league like the filter below.
+  const topAt = (from: number) => ladder.players.find((x) => x.from >= from)?.top ?? 0;
+  const marks = [
+    ...LEAGUES.slice(0, 6).map((x, i) => ({ id: x.id, label: t("andAbove", { league: short(x) }), top: i === 0 ? 100 : topAt(x.from) })),
+    { id: LEAGUES[6].id, label: name(LEAGUES[6]), top: topAt(LEAGUES[6].from) },
+  ];
   return (
     <>
       {filter}
@@ -170,19 +175,23 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
             <h2 className="text-xl font-semibold">{t("distribution")}</h2>
             <p className="text-sm text-muted-foreground">{t("distributionIntro", { players: num(total, lang) })}</p>
           </div>
-          <div role="img" aria-label={t("distribution")} className="flex h-36 items-end gap-px">
-            {ladder.players.map((p) => (
-              <div key={p.from} title={t("bucket", { from: p.from, to: p.from + 49, count: num(p.count, lang), top: pct(p.top, lang, 1) })} className="min-w-0 flex-1 rounded-t-[2px] bg-info/60" style={{ height: `${Math.max(2, (p.count / peak) * 100)}%` }} />
-            ))}
-          </div>
+          <LadderDistribution
+            aria={t("distribution")}
+            hint={t("hoverHint")}
+            bars={ladder.players.map((p) => ({ count: p.count, label: t("bucket", { from: p.from, to: p.from + 49, count: num(p.count, lang), top: pct(p.top, lang, 1) }) }))}
+          />
           <div className="flex justify-between text-xs text-muted-foreground tabular-nums">
             <span>{ladder.players[0]?.from}</span>
             <span>{ladder.players.at(-1)!.from + 49}</span>
           </div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {marks.map(({ r, p }) => (
-              <p key={r} className="rounded-lg border border-border px-3 py-2 text-sm">
-                <span className="font-semibold tabular-nums">{r}+</span> <span className="text-muted-foreground">{t("topShare", { top: pct(p!.top, lang, 1) })}</span>
+            {marks.map((m) => (
+              <p key={m.id} className="flex items-center gap-2.5 rounded-lg border border-border px-3 py-2 text-sm">
+                <RankBadge level={BADGE[m.id]} size={24} label={false} />
+                <span className="min-w-0">
+                  <span className="block font-semibold whitespace-nowrap">{m.label}</span>
+                  <span className="block text-xs whitespace-nowrap text-muted-foreground">{t("topShare", { top: pct(m.top, lang, 1) })}</span>
+                </span>
               </p>
             ))}
           </div>

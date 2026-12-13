@@ -154,13 +154,19 @@ function TierContext({ patch, level }: { patch: string; level: string }) {
   );
 }
 
-/** League of the player's best rated account, kept between Silver and Diamond (below or above, the lists are too wide or too thin). */
+/** The rating that places a player: solo first (ranked solo, then the 1v1 Elo), the team rating only when there is no solo rating. */
+const placingRating = (players: ({ modes: Record<string, { rating?: number | null } | null | undefined> } | null)[]) => {
+  const best = (key: string) => Math.max(0, ...players.map((p) => p?.modes[key]?.rating ?? 0));
+  return best("rm_solo") || best("rm_1v1_elo") || best("rm_team");
+};
+
+/** League of the player's best rated account (solo first), kept between Silver and Diamond (below or above, the lists are too wide or too thin). */
 async function homeRank(): Promise<Rank> {
   try {
     const ids = await myProfiles();
     if (ids.length === 0) return "platinum";
     const players = await Promise.all(ids.slice(0, 5).map((id) => getPlayer(id).catch(() => null)));
-    const best = Math.max(0, ...players.flatMap((p) => [p?.modes.rm_solo?.rating ?? 0, p?.modes.rm_team?.rating ?? 0]));
+    const best = placingRating(players);
     if (best === 0) return "platinum";
     const tier = [...RANK_TIERS].reverse().find((x) => best >= x.min)?.level.split("_")[0] as Rank | undefined;
     const order = RANKS.indexOf(tier ?? "platinum");
@@ -179,7 +185,7 @@ async function DailyTip() {
   const t = await getTranslations("Aoe4Home");
   const ids = (await myProfiles().catch(() => [])).slice(0, 3);
   const players = await Promise.all(ids.map((id) => getPlayer(id).catch(() => null)));
-  const rating = ids.length ? Math.max(0, ...players.flatMap((p) => [p?.modes.rm_solo?.rating ?? 0, p?.modes.rm_team?.rating ?? 0])) || null : null;
+  const rating = ids.length ? placingRating(players) || null : null;
   const lists = await Promise.all(ids.map(async (id) => ({ account: id, games: (await getPlayerGames(id, { limit: 20 }).catch(() => ({ games: [] }))).games })));
   const count = new Map<string, number>();
   for (const g of mergeGames(lists)) {
