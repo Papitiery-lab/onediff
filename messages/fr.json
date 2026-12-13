@@ -361,7 +361,7 @@
       "production": "Dès que tes ressources dépassent 600, pose un bâtiment de production de plus ou lance une amélioration.",
       "army": "Regarde ton armée toutes les deux minutes : elle doit grossir en continu, pas par à-coups.",
       "raids": "Mets tes villageois à l'abri dès qu'une attaque arrive, et garde une tour ou deux lances près de tes lignes de bois et d'or.",
-      "counters": "Avant chaque production, jette un œil à l'armée d'en face : des lanciers contre la cavalerie, de la cavalerie légère ou des arbalétriers contre les archers.",
+      "counters": "Avant chaque production, jette un œil à l'armée d'en face : des lanciers contre la cavalerie, de la cavalerie légère ou des hommes d'armes contre les archers, des arbalétriers contre les unités lourdes (hommes d'armes, chevaliers).",
       "objectives": "Prends un objectif de la carte (relique, site sacré ou commerce) avant 12:00 pour creuser l'écart."
     }
   },

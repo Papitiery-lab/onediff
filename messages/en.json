@@ -361,7 +361,7 @@
       "production": "As soon as your resources go over 600, add a production building or start an upgrade.",
       "army": "Check your army every two minutes: it should grow steadily, not in bursts.",
       "raids": "Pull your villagers to safety as soon as an attack lands, and keep a tower or two spearmen near your wood and gold lines.",
-      "counters": "Before each production, glance at the enemy army: spearmen against cavalry, light cavalry or crossbowmen against archers.",
+      "counters": "Before each production, glance at the enemy army: spearmen against cavalry, light cavalry or men-at-arms against archers, crossbowmen against heavy units (men-at-arms, knights).",
       "objectives": "Take a map objective (relic, sacred site or trade) before 12:00 to widen the gap."
     }
   },
