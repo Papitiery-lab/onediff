@@ -40,9 +40,9 @@ describe("impact points", () => {
   it("counts the value destroyed, weighted by time, plus a small part of the gathering", () => {
     const raider = impactPoints(game).find((x) => x.name === "raider")!;
     expect(raider.villagersKilled).toBe(10);
-    expect(raider.killedValue).toBe(500); // 10 kills × 50 (a villager, no cost table)
-    // 500 × 1.775 (6:00) / 100 + 8000 / 1000
-    expect(raider.points).toBe(Math.round(8.875 + 8));
+    expect(raider.killedValue).toBe(1000); // 10 villagers killed × 100
+    // 1000 × 1.775 (6:00) / 100 + 8000 / 1000
+    expect(raider.points).toBe(Math.round(17.75 + 8));
   });
 
   it("gives the same damage less weight later in the game", () => {
