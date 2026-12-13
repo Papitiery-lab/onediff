@@ -4,17 +4,17 @@
   "channel": "RashidVGC",
   "kind": "build",
   "title": "Équipe stall Lilliput + Boost à talent Farceur",
-  "context": "Pokémon Champions, format double (autre format que le simple 3v3) ; équipe partielle (EV, natures et la plupart des objets non donnés ; forme de Qwilfish non précisée)",
+  "context": "Pokémon Champions, format double (autre format que le simple 3v3) ; équipe partielle (EV, natures et la plupart des objets non donnés ; Baie Sitrus jouée, porteur non précisé)",
   "steps": [
-   "Qwilfish (Intimidation) : Lilliput, Stockage, Repos, Baie Sitrus ; c'est le Pokémon qui accumule les boosts",
+   "Qwilpik (Intimidation) : Lilliput, Stockage, Repos, Multitoxik ; c'est le Pokémon qui accumule les boosts",
    "Mistigrix (Farceur) : Échange de talent, Zénith, Bâillement",
-   "Trousselin (Farceur) : Boost pour copier les hausses de l'allié, Clonage, Plénitude, Multitoxik",
+   "Trousselin (Farceur) : Boost pour copier les hausses de l'allié, Clonage, Plénitude",
    "Méga-Ténéfix : Boost puis attaques qui soignent (Vampibaiser, Giga-Sangsue), principal finisseur"
   ],
-  "fr": "Une équipe défensive qui empile esquive et défenses sur Qwilfish, puis les copie avec Boost sur Trousselin et Ténéfix.",
-  "en": "A stall team that stacks evasion and defenses on Qwilfish, then copies them with Psych Up onto Klefki and Sableye.",
+  "fr": "Une équipe défensive qui empile esquive et défenses sur Qwilpik, puis les copie avec Boost sur Trousselin et Ténéfix.",
+  "en": "A stall team that stacks evasion and defenses on Overqwil, then copies them with Psych Up onto Klefki and Sableye.",
   "tags": [
-   "Qwilfish",
+   "Qwilpik",
    "Mistigrix",
    "Trousselin",
    "Ténéfix",
@@ -22,7 +22,8 @@
    "Lilliput",
    "Farceur"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "_mZ4GBL-6lk",
@@ -31,21 +32,22 @@
   "title": "Plan du stall : voler le talent Farceur puis copier les boosts",
   "context": "Pokémon Champions, format double (autre format que le simple 3v3)",
   "steps": [
-   "Au début, utiliser Échange avec Mistigrix : Qwilfish gagne Farceur et Intimidation se redéclenche sur les adversaires",
-   "Endormir les menaces avec Bâillement pendant que Qwilfish enchaîne Lilliput",
+   "Au début, utiliser Échange avec Mistigrix : Qwilpik gagne Farceur et Intimidation se redéclenche sur les adversaires",
+   "Endormir les menaces avec Bâillement pendant que Qwilpik enchaîne Lilliput",
    "Placer les trois Stockage (Repos en secours)",
    "Faire entrer Trousselin ou Ténéfix et utiliser Boost pour copier toutes les hausses",
    "Poser Clonage, monter avec Plénitude, puis attaquer en se soignant"
   ],
-  "fr": "Qwilfish prépare les boosts à l'abri de la priorité de Farceur, puis un allié les recopie et termine la partie.",
-  "en": "Qwilfish sets up behind Prankster priority, then a partner copies the boosts and closes the game.",
+  "fr": "Qwilpik prépare les boosts à l'abri de la priorité de Farceur, puis un allié les recopie et termine la partie.",
+  "en": "Overqwil sets up behind Prankster priority, then a partner copies the boosts and closes the game.",
   "tags": [
    "stall",
    "Boost",
    "Lilliput",
    "Bâillement"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "_mZ4GBL-6lk",
@@ -61,7 +63,8 @@
    "Farceur",
    "méga-évolution"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "-CamAZH1fmM",
@@ -71,7 +74,7 @@
   "context": "Pokémon Champions, simple 3v3 classé ; règlement MC ; partiel (EV, natures et plusieurs attaques non donnés)",
   "steps": [
    "Salarsen (Punk Rock, Orbe Vie) : Overdrive, Bang Sonique, Changement Vitesse, Change Éclair",
-   "Méga-Carchacrok : lead possible, Piège de Roc, Téléforce ou attaques Sol",
+   "Méga-Carchacrok : lead possible, Piège de Roc, Telluriforce",
    "Braségali avec Ceinture Force",
    "Oratoria avec Baie Sitrus",
    "Miascarade au Mouchoir Choix : Demi-Tour, Sabotage, Triple Axel",
@@ -88,7 +91,8 @@
    "Sarmuraï",
    "pivot"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "-CamAZH1fmM",
@@ -109,7 +113,8 @@
    "Salarsen",
    "Punk Rock"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "-CamAZH1fmM",
@@ -125,13 +130,14 @@
    "Bang Sonique",
    "Overdrive"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "-CamAZH1fmM",
   "channel": "Redemption",
   "kind": "reflex",
-  "title": "Face à un Demi-Tour lent possible, pivoter en chaîne pour faire entrer le sweeper",
+  "title": "Enchaîner les Demi-Tour pour faire entrer le sweeper",
   "context": "Pokémon Champions, simple 3v3 classé ; équipe Salarsen",
   "steps": [],
   "fr": "Quand l'adversaire ne veut pas perdre le tempo, enchaîner les Demi-Tour (Sarmuraï, Miascarade) pour user son équipe et faire entrer Salarsen gratuitement.",
@@ -141,7 +147,8 @@
    "Demi-Tour",
    "Salarsen"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "ausDjy4XiOk",
@@ -155,7 +162,7 @@
    "Oratoria plutôt résistant et offensif",
    "Scalpereur pour finir : Danse Lames et Coup Bas",
    "Minotaupe au Mouchoir Choix avec Brise-Moule, contre Mimiqui",
-   "Méga-Dracaufeu, pour dissuader l'adversaire de ne sortir que ses types Acier"
+   "Méga-Dracaufeu, pour dissuader l'adversaire de sortir ses types Acier"
   ],
   "fr": "Poser des pièges avec Floréclat, user les réponses à Altaria, puis le faire monter avec Danse Draco.",
   "en": "Set hazards with Glimmora, wear down the Altaria answers, then set up with Dragon Dance.",
@@ -167,7 +174,8 @@
    "Minotaupe",
    "Dracaufeu"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "ausDjy4XiOk",
@@ -189,7 +197,8 @@
    "Danse Draco",
    "Piège de Roc"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "ausDjy4XiOk",
@@ -204,7 +213,8 @@
    "setup",
    "3v3"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "ausDjy4XiOk",
@@ -219,7 +229,8 @@
    "placement",
    "préservation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "DhnmQ-M33bc",
@@ -245,7 +256,8 @@
    "Nymphali",
    "Goupelin"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "DhnmQ-M33bc",
@@ -261,7 +273,8 @@
    "Lien du Destin",
    "Encore"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "DhnmQ-M33bc",
@@ -282,7 +295,8 @@
    "Pomarmotte",
    "Branette"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "DhnmQ-M33bc",
@@ -303,7 +317,8 @@
    "Mimiqui",
    "Léviator"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "DhnmQ-M33bc",
@@ -319,7 +334,8 @@
    "Lucario",
    "Branette"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "-qo3nfyIUss",
@@ -332,7 +348,7 @@
    "Muplodocus de Hisui offensif : Tonnerre, Lance-Flammes",
    "Mackogneur : Lame de Roc, Pisto-Poing, Poing-Glace",
    "Paragruel",
-   "Farfurex avec Joyau Normal et Délestage : Bluff, Dire Claw, Exécu-Son",
+   "Farfurex avec Joyau Normal et Délestage : Bluff, Griffes Funestes, Exécu-Son",
    "Méga-Méganium (bien investi en PV) : Ball'Météo, Lance-Soleil"
   ],
   "fr": "Une équipe hors méta qui mise sur la surprise de l'Illusion et la vitesse de Farfurex après Bluff.",
@@ -345,7 +361,8 @@
    "Farfurex",
    "Méganium"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "-qo3nfyIUss",
@@ -365,7 +382,8 @@
    "Illusion",
    "lead"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "-qo3nfyIUss",
@@ -381,7 +399,8 @@
    "Bluff",
    "Délestage"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "-qo3nfyIUss",
@@ -397,7 +416,8 @@
    "Staross",
    "Tonnerre"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "-qo3nfyIUss",
@@ -417,7 +437,8 @@
    "Lucario",
    "matchup"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "-qo3nfyIUss",
@@ -440,7 +461,8 @@
    "Lucario",
    "Zoroark"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "4s3h0NimVNc",
@@ -466,7 +488,8 @@
    "Dracaufeu",
    "Sarmuraï"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "4s3h0NimVNc",
@@ -487,7 +510,8 @@
    "Hippodocus",
    "Pics Toxiques"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "4s3h0NimVNc",
@@ -504,7 +528,8 @@
    "Scovilain",
    "Lucario"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "4s3h0NimVNc",
@@ -519,7 +544,8 @@
    "Abri",
    "Danse Lames"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "4s3h0NimVNc",
@@ -535,6 +561,7 @@
    "Lucario",
    "Carchacrok"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  }
 ]

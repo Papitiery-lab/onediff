@@ -6,11 +6,11 @@
     "title": "Équipe simples : Typhlosion Endeavor et Méga-Mélodelfe",
     "context": "Pokémon Champions, ladder en SIMPLES (autre format que le double) ; équipe jouée jusqu'au rang Champion la saison précédente ; partielle (sets incomplets)",
     "steps": [
-      "Méga-Mélodelfe très défensif (PV au maximum, un point en Déf. Spé.) avec Pouvoir Lunaire, Plénitude et Rayon Lune ; Inconscient en forme de base",
+      "Méga-Mélodelfe offensif (Attaque Spéciale investie, peu de défense) avec Pouvoir Lunaire, Plénitude et Rayon Lune ; Inconscient en forme de base",
       "Typhlosion Ceinture Force avec Flamme Ultime, Effort et Tomberoche",
       "Farfurex Mouchoir Choix au lieu de la vitesse par Délestage",
       "Clamiral de Hisui avec Vagues à Lames (Picots) et une attaque prioritaire",
-      "Glaivodo Rigide, attaque au maximum, avec Crocs Éclair et Éclats Glace",
+      "Glaivodo Rigide, PV et Attaque au maximum, un point en Déf. Spé., avec Crocs Éclair et Éclats Glace",
       "Corvaillus avec Tête de Fer, Atterrissage et Demi-Tour"
     ],
     "fr": "Équipe de simples qui mêle des sets inattendus : Typhlosion Effort avec Ceinture Force, Farfurex Mouchoir Choix et Glaivodo avec Crocs Éclair.",
@@ -22,7 +22,8 @@
       "Méga-Mélodelfe",
       "Glaivodo"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "corrige"
   },
   {
     "video": "pdwC2VpLklI",
@@ -35,17 +36,18 @@
       "Utiliser Flamme Ultime pour perdre le type Feu si cela sert la suite",
       "Placer Tomberoche pour baisser sa vitesse et agir avant elle au tour suivant",
       "Une fois tombé sur la Ceinture Force, frapper avec Effort pour ramener ses PV très bas",
-      "Terminer avec une attaque prioritaire d'un partenaire"
+      "Terminer avec un partenaire : une attaque prioritaire est l'option sûre (dans la vidéo, le joueur prend le risque de Vagues à Lames pour poser des Picots)"
     ],
-    "fr": "Typhlosion Tomberoche puis Effort permet de battre une Floette qui a accumulé des boosts, avec une priorité pour l'achever.",
-    "en": "Rock Tomb then Endeavor from Focus Sash Typhlosion beats a boosted Floette, with a priority move to finish it.",
+    "fr": "Typhlosion Tomberoche puis Effort permet de battre une Floette qui a accumulé des boosts, puis un partenaire l'achève (la priorité est l'option sûre).",
+    "en": "Rock Tomb then Endeavor from Focus Sash Typhlosion beats a boosted Floette, then a partner finishes it (priority is the safe option).",
     "tags": [
       "Floette",
       "Typhlosion",
       "Effort",
       "Ceinture Force"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "corrige"
   },
   {
     "video": "pdwC2VpLklI",
@@ -62,7 +64,8 @@
       "méga",
       "Exuviation"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "pdwC2VpLklI",
@@ -78,7 +81,8 @@
       "Picots",
       "hazards"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "pdwC2VpLklI",
@@ -99,7 +103,8 @@
       "Crocs Éclair",
       "tech"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "pdwC2VpLklI",
@@ -115,7 +120,8 @@
       "Oratoria",
       "Corvaillus"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "VOUtJeZfe0Y",
@@ -127,7 +133,7 @@
       "Méga-Drattak avec Damoclès, Séisme, Draco-Météore et Lance-Flammes (utilisable aussi sans méga)",
       "Muplodocus avec Tonnerre, Lance-Flammes, Luminocanon et Baie Jouca",
       "Ectoplasma Ceinture Force avec Lien du Destin, Vent Glace, Ball'Ombre et Cradovague",
-      "Méga-Momartik pour Carchacrok, Hippodocus et Drattak",
+      "Méga-Momartik pour Carchacrok, Hippodocus et Dracaufeu",
       "Clamiral de Hisui pour les Picots",
       "Forgelina Ballon à la place de Sorcilence (jamais sélectionnée) pour Piège de Roc et Encore"
     ],
@@ -140,7 +146,8 @@
       "Ectoplasma",
       "Muplodocus"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "corrige"
   },
   {
     "video": "VOUtJeZfe0Y",
@@ -156,7 +163,8 @@
       "sélection",
       "Drattak"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "VOUtJeZfe0Y",
@@ -172,7 +180,8 @@
       "équipe",
       "Piège de Roc"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "VOUtJeZfe0Y",
@@ -187,7 +196,8 @@
       "Ectoplasma",
       "Lien du Destin"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "VOUtJeZfe0Y",
@@ -203,7 +213,8 @@
       "calcul de dégâts",
       "Carchacrok"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "VOUtJeZfe0Y",
@@ -217,14 +228,15 @@
       "Sinon frapper avec Marteau Mastoc pour le mettre à portée de Séisme de Drattak",
       "Garder Muplodocus pour encaisser et riposter au Luminocanon une fois le sable tombé"
     ],
-    "fr": "Forgelina bloque Tyranocif avec Encore ou l'affaiblit, puis Drattak ou Muplodocus conclut.",
-    "en": "Tinkaton traps Tyranitar with Encore or chips it, then Salamence or Goodra finishes.",
+    "fr": "Forgelina bloque Tyranocif avec Encore ou l'affaiblit, puis Drattak ou Muplodocus prennent le relais (la partie de la vidéo est finalement perdue).",
+    "en": "Tinkaton locks Tyranitar with Encore or chips it, then Salamence or Goodra take over (the game shown is eventually lost).",
     "tags": [
       "Tyranocif",
       "Forgelina",
       "Encore"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "corrige"
   },
   {
     "video": "yr-vGs80bGQ",
@@ -233,10 +245,10 @@
     "title": "Équipe cycle : Roigada, Méga-Ectoplasma, Méga-Lockpin",
     "context": "Pokémon Champions, ladder en SIMPLES (autre format que le double) ; équipe de The Baker, 55e mondial du ladder ; partielle",
     "steps": [
-      "Roigada avec Ébullition, Paresse et Chilly Reception (Régé-Force, Baie Sitrus)",
+      "Roigada avec Ébullition, Paresse et Chilly Reception (Régé-Force)",
       "Corvaillus avec Demi-Tour, Big Splash, Atterrissage et Mur de Fer",
       "Wimessir Mouchoir Choix avec Tour de Magie, Encore, Vaste Pouvoir et Feu Ensorcelé",
-      "Tyranocif résistant mais offensif avec Piège de Roc, Sabotage et Poing Glace",
+      "Tyranocif résistant mais offensif (Baie Sitrus) avec Piège de Roc, Sabotage et Poing Glace",
       "Méga-Ectoplasma avec Ball'Ombre, Cradovague, Vent Glace et Abri",
       "Méga-Lockpin avec Bluff, Close Combat, Poing Glace et Encore"
     ],
@@ -249,7 +261,8 @@
       "Roigada",
       "Ectoplasma"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "corrige"
   },
   {
     "video": "yr-vGs80bGQ",
@@ -271,27 +284,29 @@
       "Chilly Reception",
       "sable"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "yr-vGs80bGQ",
     "channel": "SplashPlate",
     "kind": "counter",
     "title": "Corvaillus Demi-Tour contre Clamiral de Hisui en tête",
-    "context": "Pokémon Champions, ladder en SIMPLES (autre format que le double) ; lead Clamiral de Hisui avec Picots",
+    "context": "Pokémon Champions, ladder en SIMPLES (autre format que le double) ; lead Clamiral de Hisui avec Picots ; plan envisagé, mais dans la partie le joueur mène finalement Méga-Lockpin et découvre que Clamiral a Encore",
     "steps": [
       "Mener avec Corvaillus, qui encaisse Clamiral",
       "Sortir avec Demi-Tour pour garder l'initiative",
       "Ne pas laisser Clamiral poser gratuitement ses Picots, qui gênent ensuite les changements"
     ],
-    "fr": "Corvaillus est la réponse à Clamiral de Hisui, idéalement en tête avec Demi-Tour.",
-    "en": "Corviknight is the answer to Hisuian Samurott, ideally led with U-turn.",
+    "fr": "Corvaillus est la réponse envisagée à Clamiral de Hisui, en tête avec Demi-Tour, mais un Clamiral avec Encore complique le duel.",
+    "en": "Corviknight is the planned answer to Hisuian Samurott, led with U-turn, but an Encore set makes the duel much harder.",
     "tags": [
       "Clamiral",
       "Corvaillus",
       "lead"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "corrige"
   },
   {
     "video": "yr-vGs80bGQ",
@@ -307,7 +322,8 @@
       "Roigada",
       "Mouchoir Choix"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "yr-vGs80bGQ",
@@ -323,7 +339,8 @@
       "Big Splash",
       "Encore"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "-wtF-bJ7CEY",
@@ -338,7 +355,8 @@
       "construction",
       "défense"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "-wtF-bJ7CEY",
@@ -353,7 +371,8 @@
       "construction",
       "setup"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "-wtF-bJ7CEY",
@@ -369,7 +388,8 @@
       "combo",
       "switch"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "3zyF3PDioXI",
@@ -389,7 +409,8 @@
       "Ténèbres",
       "setup"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "3zyF3PDioXI",
@@ -405,7 +426,8 @@
       "Marque Ombre",
       "Abri"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "luNHAhqraCI",
@@ -421,7 +443,8 @@
       "Coup d’Main",
       "météo"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "luNHAhqraCI",
@@ -442,7 +465,8 @@
       "soleil",
       "Coup d’Main"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "luNHAhqraCI",
@@ -464,14 +488,15 @@
       "pluie",
       "matchup"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "luNHAhqraCI",
     "channel": "WolfeyVGC",
     "kind": "plan",
     "title": "Gagner avec trois attaquants du même type",
-    "context": "Pokémon Champions et doubles VGC (certains exemples viennent d’Écarlate/Violet, signalés) ; équipe triple Feu avec Aligatueur et Félinferno (tournoi en ligne gagné, format Écarlate/Violet avec Torkoal et Typhlosion)",
+    "context": "Pokémon Champions et doubles VGC (certains exemples viennent d’Écarlate/Violet, signalés) ; équipe à trois types Feu, dont Chartor et Typhlosion, avec aussi Aligatueur et Félinferno (tournoi en ligne gagné, format Écarlate/Violet)",
     "steps": [
       "S'attendre à ce que l'adversaire mène avec ses résistances au Feu",
       "User ces résistances avec Aligatueur et Félinferno",
@@ -485,7 +510,8 @@
       "Typhlosion",
       "fin de partie"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "corrige"
   },
   {
     "video": "ncFaAgHjWBU",
@@ -501,7 +527,8 @@
       "Wandering Spirit",
       "contact"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "ncFaAgHjWBU",
@@ -517,6 +544,7 @@
       "sable",
       "météo"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   }
 ]

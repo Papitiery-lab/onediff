@@ -25,7 +25,8 @@
    "Torkoal",
    "Kingambit"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "h17sXFumLzo",
@@ -46,7 +47,8 @@
    "Final Gambit",
    "trick room"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "h17sXFumLzo",
@@ -62,7 +64,8 @@
    "Sludge Wave",
    "synergie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "h17sXFumLzo",
@@ -78,7 +81,8 @@
    "moveset",
    "Psychic Terrain"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "h17sXFumLzo",
@@ -100,7 +104,8 @@
    "Indeedee",
    "Frisk"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "jl4pQ-nm_uE",
@@ -126,7 +131,8 @@
    "Mega Camerupt",
    "Primarina"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "jl4pQ-nm_uE",
@@ -148,7 +154,8 @@
    "Scrappy",
    "lead"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "jl4pQ-nm_uE",
@@ -169,7 +176,8 @@
    "Whimsicott",
    "trick room"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "jl4pQ-nm_uE",
@@ -185,13 +193,14 @@
    "Farigiraf",
    "Camerupt"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "jl4pQ-nm_uE",
   "channel": "PokeGrinding",
   "kind": "reflex",
-  "title": "Adversaire qui pose Distorsion en retour : garder Étouraptor derrière",
+  "title": "Adversaire qui se protège et laisse poser la Distorsion : garder Étouraptor derrière",
   "context": "Pokémon Champions, combats duo classés (Master Ball) ; Étouraptor Mouchoir Choix en lead",
   "steps": [],
   "fr": "Si l'adversaire protège sa cible et laisse la Distorsion se poser, retirer Étouraptor pour le garder comme Tout ou Rien rapide à la fin de la Distorsion.",
@@ -200,7 +209,8 @@
    "Final Gambit",
    "timing"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "jl4pQ-nm_uE",
@@ -215,7 +225,8 @@
    "Final Gambit",
    "seuils"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "jl4pQ-nm_uE",
@@ -237,7 +248,8 @@
    "Pelipper",
    "Archaludon"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "LBYIO1Yl4ks",
@@ -262,7 +274,8 @@
    "Mega Blastoise",
    "Rillaboom"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "LBYIO1Yl4ks",
@@ -283,7 +296,8 @@
    "sacrifice",
    "trick room"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "LBYIO1Yl4ks",
@@ -304,7 +318,8 @@
    "Final Gambit",
    "Torkoal"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "LBYIO1Yl4ks",
@@ -319,7 +334,8 @@
    "Overqwil",
    "setup"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "LBYIO1Yl4ks",
@@ -335,7 +351,8 @@
    "ghost",
    "lead"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "LBYIO1Yl4ks",
@@ -345,19 +362,20 @@
   "context": "Pokémon Champions, combats duo classés (Master Ball) ; adversaire Dracaufeu + Florizarre avec Poudre Dodo",
   "steps": [
    "Lead Étouraptor + Wimessir",
-   "Par Ici pour détourner Poudre Dodo d'Étouraptor",
-   "Tout ou Rien sur Dracaufeu (plus sûr que de tenter la Distorsion d'abord, selon le créateur après coup)",
+   "Tour 1 joué : Distorsion + Tout ou Rien sur Dracaufeu ; Florizarre endort Étouraptor",
+   "Alternative : Par Ici pour détourner Poudre Dodo + Tout ou Rien sur Dracaufeu (KO, mais Distorsion non posée)",
    "Ensuite Éruption et Vaste Pouvoir pour finir"
   ],
-  "fr": "Protéger Étouraptor avec Par Ici permet d'éliminer Dracaufeu avant que Florizarre ne l'endorme.",
-  "en": "Redirecting with Follow Me lets Staraptor remove Charizard before Venusaur can put it to sleep.",
+  "fr": "Par Ici garantit le KO de Dracaufeu mais laisse la Distorsion à poser. Après coup, le créateur juge que poser la Distorsion tout de suite restait le meilleur choix, malgré le sommeil.",
+  "en": "Follow Me guarantees the Charizard KO but leaves Trick Room unset. In hindsight the creator rates setting Trick Room right away as the better line, despite the sleep.",
   "tags": [
    "Charizard",
    "Venusaur",
    "sleep",
    "Follow Me"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "LBYIO1Yl4ks",
@@ -372,7 +390,8 @@
    "Final Gambit",
    "mécanique"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "LBYIO1Yl4ks",
@@ -387,7 +406,8 @@
    "Torterra",
    "Wide Guard"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "NxI1l4KpVUk",
@@ -396,7 +416,7 @@
   "title": "Équipe Distorsion Tortank / Farigiraf avec mode soleil",
   "context": "Pokémon Champions, combats duo classés (Master Ball) ; équipe Distorsion + mode rapide, sets partiels",
   "steps": [
-   "Lead principal : Méga-Tortank (Méga Blaster : Aurasphère, Vibrobscur, Giclédo) + Farigiraf (Distorsion, Possessif, Abri, Psyko)",
+   "Lead principal : Méga-Tortank (Méga Blaster : Bluff, Aurasphère, Vibrobscur, Giclédo) + Farigiraf (Distorsion, Possessif, Abri, Psyko)",
    "Arrière lent : Nymphali (Plume Enchantée), Scalpereur (Lunettes Noires), Chartor (Charbon)",
    "Mode rapide : Chartor + Rafflesia (Chlorophylle) avec Poudre Dodo et Après Vous sur Éruption",
    "Choisir 4 parmi ces 6 selon l'équipe adverse"
@@ -413,7 +433,8 @@
    "Torkoal",
    "Vileplume"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "NxI1l4KpVUk",
@@ -422,7 +443,7 @@
   "title": "Distorsion puis Possessif pour empêcher les Abris",
   "context": "Pokémon Champions, combats duo classés (Master Ball) ; Farigiraf avec Abri et Possessif",
   "steps": [
-   "Tour 1 : poser la Distorsion (Bluff d'un allié ou pression de Tortank)",
+   "Tour 1 : poser la Distorsion, protégée par le Bluff de Tortank ou par sa pression",
    "Tour 2 : Possessif avec Farigiraf, qui connaît Abri",
    "Les adversaires ne peuvent plus utiliser Abri tant que Farigiraf est sur le terrain",
    "Focaliser les cibles clés pendant que les tours de Distorsion restent"
@@ -434,7 +455,8 @@
    "Farigiraf",
    "Protect"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "NxI1l4KpVUk",
@@ -457,7 +479,8 @@
    "Archaludon",
    "weather war"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "NxI1l4KpVUk",
@@ -479,7 +502,8 @@
    "Kingambit",
    "Aura Sphere"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "NxI1l4KpVUk",
@@ -488,13 +512,14 @@
   "title": "Aurasphère sur Scalpereur : attention à la baie anti-Combat",
   "context": "Pokémon Champions, combats duo classés (Master Ball) ; Méga-Tortank face à Scalpereur",
   "steps": [],
-  "fr": "Scalpereur porte souvent une baie anti-Combat (Chople) et survit alors à Aurasphère : le plus sûr est Bluff sur lui et Distorsion.",
+  "fr": "Scalpereur porte souvent une baie anti-Combat (Pomroz) et survit alors à Aurasphère : le plus sûr est Bluff sur lui et Distorsion.",
   "en": "Kingambit often holds a Chople Berry and survives Aura Sphere, so the safe line is Fake Out on it plus Trick Room.",
   "tags": [
    "Kingambit",
    "Chople Berry"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "NxI1l4KpVUk",
@@ -505,7 +530,7 @@
   "steps": [
    "Angoliath pose Mur Lumière puis spamme Choc Émotionnel pour baisser l'Attaque Spéciale",
    "Retirer ou faire reculer le Pokémon baissé pour effacer les malus",
-   "Une attaque physique (Scalpereur) entrant sur Choc Émotionnel punit ce jeu, selon le créateur"
+   "Faire entrer un attaquant physique (Scalpereur) sur Choc Émotionnel punit ce jeu, selon le créateur"
   ],
   "fr": "Angoliath affaiblit fortement une équipe toute spéciale ; prévoir un attaquant physique comme réponse.",
   "en": "Grimmsnarl badly weakens an all-special team, so keep a physical attacker as the answer.",
@@ -514,7 +539,8 @@
    "screens",
    "Spirit Break"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "NxI1l4KpVUk",
@@ -529,7 +555,8 @@
    "weather",
    "Water Spout"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "OrX0-PJJOwU",
@@ -555,7 +582,8 @@
    "Armarouge",
    "Hatterene"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "OrX0-PJJOwU",
@@ -571,7 +599,8 @@
    "Rillaboom",
    "terrain"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "OrX0-PJJOwU",
@@ -593,7 +622,8 @@
    "Contrary",
    "Superpower"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "OrX0-PJJOwU",
@@ -612,7 +642,8 @@
    "Kingambit",
    "Sucker Punch"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "OrX0-PJJOwU",
@@ -633,14 +664,15 @@
    "Armarouge",
    "Torkoal"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "OrX0-PJJOwU",
   "channel": "PokeGrinding",
   "kind": "tip",
   "title": "Garde Large sur Carmadura contre les attaques de zone",
-  "context": "Pokémon Champions, combats duo classés (Master Ball) ; miroir size spam ou double Dracaufeu",
+  "context": "Pokémon Champions, combats duo classés (Master Ball) ; miroir size spam ou face à Méga-Dracaufeu",
   "steps": [],
   "fr": "Remplacer Plénitude par Garde Large sur Carmadura ouvre un lead solide contre les équipes spéciales à attaques de zone.",
   "en": "Swapping Calm Mind for Wide Guard on Armarouge gives a strong lead into special spread attackers.",
@@ -648,7 +680,8 @@
    "Armarouge",
    "Wide Guard"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "OrX0-PJJOwU",
@@ -657,13 +690,14 @@
   "title": "Lead adverse qui ne peut pas bloquer la Distorsion : choisir quand prendre le boost",
   "context": "Pokémon Champions, combats duo classés (Master Ball) ; Wimessir + Sepiatroce",
   "steps": [],
-  "fr": "Si aucun des deux adversaires ne peut mettre un partenaire KO, attaquer directement avec Surpuissance ; sinon Par Ici + Distorsion.",
-  "en": "If neither foe can KO a partner, attack with Superpower right away; otherwise Follow Me plus Trick Room.",
+  "fr": "Si aucun des deux adversaires ne peut mettre un partenaire KO, lancer Surpuissance avec Sepiatroce pendant que Wimessir pose la Distorsion ; sinon Par Ici (Wimessir) + Distorsion (Sepiatroce).",
+  "en": "If neither foe can KO a partner, use Superpower with Malamar while Indeedee sets Trick Room; otherwise Follow Me (Indeedee) plus Trick Room (Malamar).",
   "tags": [
    "lead",
    "Malamar"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "hWVFySyhwRo",
@@ -688,7 +722,8 @@
    "Entrainment",
    "No Guard"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "hWVFySyhwRo",
@@ -698,7 +733,6 @@
   "context": "Pokémon Champions, duo classé (Master Ball), équipe gadget ; vidéo en français ; face à Minotaupe Annule Garde",
   "steps": [
    "Amener un Pokémon Spectre (immunisé à Empal'Korne) qui a aussi Lévitation (immunisé à Abîme)",
-   "Utiliser Poudre Fureur pour rediriger",
    "La Distorsion gêne cette équipe, qui compte sur le Vent Arrière"
   ],
   "fr": "Un Spectre avec Lévitation ignore les deux attaques KO et bloque toute la stratégie.",
@@ -709,7 +743,8 @@
    "ghost",
    "Levitate"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "JxLuF6cPgBA",
@@ -721,7 +756,7 @@
    "Pomdrapi avec Agitation (Attaque x1,5, précision -20 %)",
    "Poser Gravité pour compenser la précision et booster Force G de 50 %",
    "Champ Herbu (Gorythmic) : attaques Plante +30 %",
-   "Gorythmic : Gliss'Herbe prioritaire pour achever",
+   "Gliss'Herbe, prioritaire sous Champ Herbu, pour achever",
    "Force G baisse la Défense de la cible"
   ],
   "fr": "Gravité et Champ Herbu cumulent leurs bonus sur Force G et annulent la perte de précision d'Agitation. Le créateur juge l'équipe difficile à jouer.",
@@ -732,7 +767,8 @@
    "Rillaboom",
    "gimmick"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "JxLuF6cPgBA",
@@ -747,7 +783,8 @@
    "Focus Sash",
    "Aerodactyl"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "MwA06CFIqMw",
@@ -771,7 +808,8 @@
    "Gravity",
    "gimmick"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "MwA06CFIqMw",
@@ -792,6 +830,7 @@
    "Rough Skin",
    "counter"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  }
 ]
