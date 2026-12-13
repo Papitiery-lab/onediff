@@ -28,7 +28,7 @@ function NextRank({ rating }: { rating: number }) {
         <span className="font-mono font-semibold tabular-nums">{r.missing}</span> {t("pointsBefore", { count: r.missing, rank: rankLevelLabel(r.next.level, lang) ?? "" })}
       </p>
       <div
-        className="h-2 w-52 max-w-full overflow-hidden rounded-full bg-muted"
+        className="h-1.5 w-full max-w-52 overflow-hidden rounded-full bg-muted"
         role="progressbar"
         aria-label={t("progressTo", { rank: rankLevelLabel(r.next.level, lang) ?? "" })}
         aria-valuenow={Math.round(100 * r.progress)}
@@ -63,18 +63,18 @@ function LadderCard({ label, m, season }: { label: string; m?: ModeStats; season
   const best = bestPast(m);
   const ranked = !!m && m.games_count > 0 && !!m.rank_level && m.rank_level !== "unranked";
   return (
-    <div className="flex items-center gap-5 rounded-xl border border-border bg-card p-4 shadow-stack sm:p-5">
-      <RankBadge level={ranked ? m!.rank_level : "unranked"} size={96} label={false} />
-      <div className="min-w-0 space-y-1">
+    <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-4">
+      <RankBadge level={ranked ? m!.rank_level : "unranked"} size={64} label={false} />
+      <div className="min-w-0 space-y-0.5">
         <p className="text-xs font-medium text-muted-foreground">
           {label}
           {season ? ` · ${t("season", { n: season })}` : ""}
         </p>
-        <p className="text-2xl font-bold tracking-tight sm:text-[28px]">{ranked ? rankLevelLabel(m!.rank_level, lang) : t("unranked")}</p>
+        <p className="text-xl font-bold tracking-tight">{ranked ? rankLevelLabel(m!.rank_level, lang) : t("unranked")}</p>
         {ranked ? (
           <>
             <p className="tabular-nums">
-              <Peak m={m} className="font-mono text-3xl font-semibold">{m!.rating}</Peak>
+              <Peak m={m} className="font-mono text-2xl font-semibold">{m!.rating}</Peak>
               <span className="text-sm text-muted-foreground"> {t("points")} · {t("worldRank", { rank: nf.format(m!.rank ?? 0) })}</span>
             </p>
             <p className="text-sm text-muted-foreground tabular-nums">
@@ -116,35 +116,40 @@ export function SeasonPanel({ player }: { player: Player }) {
       <h2 id="saison" className="sr-only">
         {t("currentSeason")}
       </h2>
-      {/* Solo and team of the season stacked on the left, past seasons listed beside them: no sideways scrolling (Martin, 06/12). */}
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-start">
-        <div className="grid gap-5">
+      {/* Compact (Martin, 13/12: "trop de place"): solo and team side by side, past seasons in aligned columns under them. */}
+      <div className="space-y-3">
+        <div className="grid gap-3 sm:grid-cols-2">
           {LADDERS.map((l) => (
             <LadderCard key={l.key} label={t(l.label)} m={player.modes[l.key]} season={season} />
           ))}
         </div>
         {seasons.length > 0 && (
-          <div className="space-y-2 rounded-xl border border-border bg-card p-3">
-            <p className="font-pixel text-xs uppercase text-muted-foreground">{t("pastSeasons")}</p>
-            <ul className="divide-y divide-border">
-              {seasons.map(([n, s]) => (
-                <li key={n} className="grid grid-cols-[4.5rem_1fr_1fr] items-center gap-2 py-1.5 text-xs">
-                  <span className="font-pixel text-xs uppercase text-muted-foreground">{t("seasonN", { n })}</span>
-                  {LADDERS.map((l) => {
-                    const x = s[l.key];
-                    return (
-                      <span key={l.key} className="flex min-w-0 items-center gap-1.5" title={l.label === "solo" ? t("solo") : t("teamShort")}>
-                        <RankBadge level={x?.rank_level ?? "unranked"} size={22} label={false} />
-                        <span className="min-w-0 leading-tight">
-                          <span className="block truncate">{x ? (rankLevelLabel(x.rank_level, lang) ?? "–") : "–"}</span>
-                          {x && <span className="block font-mono text-xs text-muted-foreground tabular-nums">{x.rating ?? "–"}</span>}
+          <div className="rounded-xl border border-border bg-card p-3">
+            <div className="grid grid-cols-[3.25rem_minmax(0,1fr)] items-start gap-x-2">
+              {/* Row labels, aligned with the two badge rows of each season. */}
+              <div className="grid grid-rows-[1.25rem_2.25rem_2.25rem] gap-y-1 text-xs text-muted-foreground">
+                <span className="font-pixel uppercase">{t("pastSeasonsShort")}</span>
+                <span className="self-center">{t("solo")}</span>
+                <span className="self-center">{t("teamShort")}</span>
+              </div>
+              <ol className="flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:thin]">
+                {seasons.map(([n, s]) => (
+                  <li key={n} className="grid w-[4.25rem] shrink-0 grid-rows-[1.25rem_2.25rem_2.25rem] gap-y-1 rounded-lg bg-muted/40 px-1.5 py-1 text-center">
+                    <span className="text-xs font-semibold text-muted-foreground">S{n}</span>
+                    {LADDERS.map((l) => {
+                      const x = s[l.key];
+                      const label = x ? (rankLevelLabel(x.rank_level, lang) ?? "–") : "–";
+                      return (
+                        <span key={l.key} className="flex items-center justify-center gap-1" title={`${t("seasonN", { n })} · ${l.label === "solo" ? t("solo") : t("teamShort")} · ${label}${x?.rating ? ` · ${x.rating}` : ""}`}>
+                          <RankBadge level={x?.rank_level ?? "unranked"} size={20} label={false} />
+                          <span className="font-mono text-xs tabular-nums">{x?.rating ?? "–"}</span>
                         </span>
-                      </span>
-                    );
-                  })}
-                </li>
-              ))}
-            </ul>
+                      );
+                    })}
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         )}
       </div>
