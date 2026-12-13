@@ -13,6 +13,7 @@ import { VoteSlot } from "@/esport/components/vote-slot";
 import { claimBadgeCoins, leaderboard, pendingKeys, pendingTournaments, settleTournament, standingIn, userPredictions, wallet, weeklyClaimed, type Ranking } from "@/core/predictions/store";
 import { matchDate, requestTime, tournamentHref } from "@/esport/components/format";
 import { CALENDAR_ID, isCalendarGame, isPredGame, loadTournament, ongoingTournaments, PRED_GAMES, type PredGame, type PredMatch } from "@/core/predictions/games";
+import { lastSeason, SEASON } from "@/core/predictions/season";
 import { WeeklyClaim } from "@/esport/components/weekly-claim";
 import { Link } from "@/i18n/navigation";
 import { GameTile } from "@/components/common/game-tile";
@@ -260,6 +261,7 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
   ]);
   const board = ranking.slice(0, 30);
   const me = standingIn(ranking, c.user.id);
+  const past = vue === "classement" ? await lastSeason(c.db).catch(() => null) : null;
   return (
     <>
       {top}
@@ -341,6 +343,20 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
               </tbody>
             </table>
           )}
+          {past && past.rows.length > 0 && (
+            <div className="space-y-1 pt-4">
+              <h3 className="text-sm font-semibold">{t("pastSeason", { season: past.season })}</h3>
+              <ol className="text-sm text-muted-foreground">
+                {past.rows.map((r) => (
+                  <li key={r.rank} className="flex gap-3 py-0.5">
+                    <span className="w-6 tabular-nums">{r.rank}</span>
+                    <span className="min-w-0 flex-1 truncate">{r.name}</span>
+                    <span className="tabular-nums">{r.points}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
         </section>}
         {vue === "mes" && <section className="space-y-2">
           <h2 className="text-lg font-semibold">{t("history")}</h2>
@@ -366,6 +382,14 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
   );
 }
 
+/** Announces the 1 January reset until it has happened. */
+async function SeasonNotice() {
+  await io();
+  if (requestTime() >= SEASON.endsAt) return null;
+  const t = await getTranslations("Predictions");
+  return <p className="text-sm font-medium text-mustard">{t("seasonNotice")}</p>;
+}
+
 export default async function PredictionsPage({ searchParams }: { searchParams: Promise<{ tri?: string; jeu?: string; vue?: string }> }) {
   const t = await getTranslations("Predictions");
   return (
@@ -373,6 +397,9 @@ export default async function PredictionsPage({ searchParams }: { searchParams: 
       <div className="space-y-2">
         <h1 className="font-pixel text-3xl">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">{t("rules")}</p>
+        <Suspense fallback={null}>
+          <SeasonNotice />
+        </Suspense>
       </div>
       <Suspense fallback={<p className="text-sm text-muted-foreground">{t("loading")}</p>}>
         <Content search={searchParams} />
