@@ -15,7 +15,7 @@ const INPUT = "h-14 w-full rounded-[14px] border border-info bg-info-surface px-
 export async function CharacterSearch({ forever = false }: { forever?: boolean } = {}) {
   const t = await getTranslations("Wow");
   return (
-    <form action="/wow/personnage" role="search" className="mx-auto flex max-w-[1040px] flex-col items-stretch gap-2.5 sm:flex-row sm:flex-wrap sm:items-center lg:flex-nowrap">
+    <form action={forever ? "/wow/forever/personnage" : "/wow/personnage"} role="search" className="mx-auto flex max-w-[1040px] flex-col items-stretch gap-2.5 sm:flex-row sm:flex-wrap sm:items-center lg:flex-nowrap">
       {forever ? (
         <ForeverInput label={t("searchLabel")} placeholder={t("foreverPlaceholder")} recentLabel={t("foreverRecent")} favLabel={t("foreverFavs")} className="min-w-0 flex-1" inputClassName={INPUT} />
       ) : (
@@ -29,6 +29,12 @@ export async function CharacterSearch({ forever = false }: { forever?: boolean }
               {r.toUpperCase()}
             </option>
           ))}
+        </select>
+      )}
+      {forever && (
+        <select name="type" aria-label={t("foreverSearchType")} defaultValue="personnage" className="h-14 rounded-[14px] border border-border bg-card px-4 text-sm sm:h-[72px]">
+          <option value="personnage">{t("foreverTypeCharacter")}</option>
+          <option value="guilde">{t("foreverTypeGuild")}</option>
         </select>
       )}
       <button className="btn-press h-14 shrink-0 bg-brand px-6 font-bold text-on-brand sm:h-[72px] sm:px-8 sm:text-lg">{t("search")}</button>
