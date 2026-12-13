@@ -142,6 +142,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("TFT", "TFT"),
         items: [
+          b("Simulateur TFT revu : le mana gagné en encaissant des coups, les champions qui lancent leur sort toutes les N attaques ou toutes les N secondes (Gnar, Jhin, Sona, Kennen), les soins et les projectiles mieux lus, et les objets comptent enfin leurs critiques, dégâts bonus, vie en pourcentage et vol de vie.", "TFT simulator reviewed: mana gained when hit, champions that cast every N attacks or every N seconds (Gnar, Jhin, Sona, Kennen), heals and projectiles read better, and items now count their crits, bonus damage, percent health and omnivamp."),
           b("Nouvelle page Regarder : les streams Teamfight Tactics en direct sur Twitch, en français et en anglais.", "New Watch page: Teamfight Tactics streams live on Twitch, in French and English."),
           b("Compétition : les 20 joueurs pros TFT qui ont le plus gagné en tournoi, avec leur pays et un lien vers leur fiche Liquipedia.", "Competition: the 20 TFT pros with the highest tournament earnings, with their country and a link to their Liquipedia page."),
         ],
