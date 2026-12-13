@@ -20,7 +20,8 @@
    "fureur",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Rk2oYOWVSG8",
@@ -44,7 +45,8 @@
    "rotation",
    "deux mains"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Rk2oYOWVSG8",
@@ -66,7 +68,8 @@
    "fureur",
    "aoe"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Rk2oYOWVSG8",
@@ -87,7 +90,8 @@
    "guerrier",
    "execute"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "Rk2oYOWVSG8",
@@ -107,7 +111,8 @@
    "guerrier",
    "cooldowns"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Rk2oYOWVSG8",
@@ -122,7 +127,8 @@
    "guerrier",
    "rage"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "uCyFmdCIIvA",
@@ -144,7 +150,8 @@
    "élémentaire",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "uCyFmdCIIvA",
@@ -170,7 +177,8 @@
    "rotation",
    "raid"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "uCyFmdCIIvA",
@@ -194,7 +202,8 @@
    "élémentaire",
    "mythique+"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "uCyFmdCIIvA",
@@ -216,7 +225,8 @@
    "élémentaire",
    "aoe"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "uCyFmdCIIvA",
@@ -240,7 +250,8 @@
    "aoe",
    "mythique+"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "uCyFmdCIIvA",
@@ -255,7 +266,8 @@
    "chaman",
    "cooldowns"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "uCyFmdCIIvA",
@@ -270,7 +282,8 @@
    "chaman",
    "statistiques"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "R0bnOuO9eLA",
@@ -293,7 +306,8 @@
    "protection",
    "tank"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "R0bnOuO9eLA",
@@ -316,7 +330,8 @@
    "protection",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "R0bnOuO9eLA",
@@ -331,7 +346,8 @@
    "paladin",
    "protection"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "R0bnOuO9eLA",
@@ -347,7 +363,8 @@
    "protection",
    "survie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "R0bnOuO9eLA",
@@ -362,7 +379,8 @@
    "paladin",
    "défensifs"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "R0bnOuO9eLA",
@@ -378,7 +396,8 @@
    "protection",
    "statistiques"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "3McG3W26-DA",
@@ -402,7 +421,8 @@
    "pvp",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "3McG3W26-DA",
@@ -423,7 +443,8 @@
    "assassinat",
    "ouverture"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "3McG3W26-DA",
@@ -445,7 +466,8 @@
    "assassinat",
    "burst"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "3McG3W26-DA",
@@ -460,7 +482,8 @@
    "voleur",
    "pvp"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "3McG3W26-DA",
@@ -479,7 +502,8 @@
    "pvp",
    "counter"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "3McG3W26-DA",
@@ -494,14 +518,15 @@
    "voleur",
    "pvp"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "jtadUTfgFKM",
   "channel": "Cliptis",
   "kind": "build",
   "title": "Talents de montée en niveau du guerrier Protection",
-  "context": "Guerrier Protection, montée en niveau, version classique de World of Warcraft (partiel : arbre complet sur un planificateur externe)",
+  "context": "Guerrier Protection, montée en niveau, World of Warcraft Forever (partiel : arbre complet sur un planificateur externe)",
   "steps": [
    "Mettre les 5 premiers points dans Shield Specialization (blocage et rage)",
    "Puis Improved Blood Rage si vous pouvez encaisser le coût en vie, sinon Improved Revenge d'abord",
@@ -516,14 +541,15 @@
    "leveling",
    "talents"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "jtadUTfgFKM",
   "channel": "Cliptis",
   "kind": "build",
   "title": "Rotation de montée en niveau avant Shield Block",
-  "context": "Guerrier Protection, montée en niveau, version classique de World of Warcraft, niveaux 1 à 15",
+  "context": "Guerrier Protection, montée en niveau, World of Warcraft Forever, niveaux 1 à 15",
   "steps": [
    "Engager avec Charge avant que le monstre ne vous repère, pour avoir de la rage",
    "Poser Rend, utile aussi quand le monstre s'enfuit",
@@ -538,14 +564,15 @@
    "protection",
    "leveling"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "jtadUTfgFKM",
   "channel": "Cliptis",
   "kind": "build",
   "title": "Rotation à partir de Shield Block (niveau 16)",
-  "context": "Guerrier Protection, montée en niveau, version classique de World of Warcraft, niveaux 16 à 39",
+  "context": "Guerrier Protection, montée en niveau, World of Warcraft Forever, niveaux 16 à 39",
   "steps": [
    "Charger, passer en posture défensive, puis Blood Rage",
    "Garder Shield Block et Revenge en recharge permanente",
@@ -561,14 +588,15 @@
    "leveling",
    "rotation"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "jtadUTfgFKM",
   "channel": "Cliptis",
   "kind": "build",
   "title": "Rotation à partir de Shield Slam (niveau 40)",
-  "context": "Guerrier Protection, montée en niveau, version classique de World of Warcraft, niveau 40 et plus",
+  "context": "Guerrier Protection, montée en niveau, World of Warcraft Forever, niveau 40 et plus",
   "steps": [
    "Charge puis Blood Rage",
    "Shield Slam et Shield Block ensemble",
@@ -584,14 +612,15 @@
    "leveling",
    "rotation"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "jtadUTfgFKM",
   "channel": "Cliptis",
   "kind": "reflex",
   "title": "Beaucoup de rage accumulée : ne pas changer de posture pour charger",
-  "context": "Guerrier Protection, montée en niveau, version classique de World of Warcraft",
+  "context": "Guerrier Protection, montée en niveau, World of Warcraft Forever",
   "steps": [],
   "fr": "Si vous avez beaucoup de rage en posture défensive, ne repassez pas en posture de combat pour charger : vous perdriez la rage pour n'en regagner qu'une petite partie.",
   "en": "With lots of rage in Defensive Stance, do not swap to Battle Stance to Charge: you would lose the rage to gain back only a little.",
@@ -599,14 +628,15 @@
    "guerrier",
    "rage"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "jtadUTfgFKM",
   "channel": "Cliptis",
   "kind": "reflex",
   "title": "Gros pack : Retaliation puis défensifs",
-  "context": "Guerrier Protection, montée en niveau, version classique de World of Warcraft, trop de monstres attirés",
+  "context": "Guerrier Protection, montée en niveau, World of Warcraft Forever, trop de monstres attirés",
   "steps": [],
   "fr": "Si vous attirez beaucoup de monstres, passez en posture de combat pour lancer Retaliation, revenez en posture défensive, puis utilisez Last Stand et Shield Wall si nécessaire.",
   "en": "If you pull many mobs, swap to Battle Stance for Retaliation, go back to Defensive Stance, then use Last Stand and Shield Wall if needed.",
@@ -615,7 +645,8 @@
    "protection",
    "survie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "YMUQNvUGxB8",
@@ -638,7 +669,8 @@
    "pvp",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "YMUQNvUGxB8",
@@ -662,7 +694,8 @@
    "givre",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "YMUQNvUGxB8",
@@ -678,7 +711,8 @@
    "givre",
    "pvp"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "YMUQNvUGxB8",
@@ -694,7 +728,8 @@
    "givre",
    "pvp"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2kD5t9BA2Y8",
@@ -714,7 +749,8 @@
    "dévoreur",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2kD5t9BA2Y8",
@@ -737,7 +773,8 @@
    "dévoreur",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2kD5t9BA2Y8",
@@ -758,7 +795,8 @@
    "dévoreur",
    "aoe"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "2kD5t9BA2Y8",
@@ -775,14 +813,15 @@
    "statistiques",
    "bijoux"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "GeRcRnu7LzA",
   "channel": "KaidGames2",
   "kind": "build",
   "title": "Talents de fin de jeu du chaman Restauration",
-  "context": "Chaman Restauration, version classique de World of Warcraft (niveau maximum 60) (partiel)",
+  "context": "Chaman Restauration, World of Warcraft Forever (niveau maximum 60) (partiel)",
   "steps": [
    "Mettre 41 points en Restauration d'abord",
    "Mettre le reste en Amélioration, aucun en Élémentaire",
@@ -796,14 +835,15 @@
    "restauration",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "GeRcRnu7LzA",
   "channel": "KaidGames2",
   "kind": "plan",
   "title": "Rotation de soin du chaman Restauration",
-  "context": "Chaman Restauration, version classique de World of Warcraft (niveau maximum 60), donjons et groupe",
+  "context": "Chaman Restauration, World of Warcraft Forever (niveau maximum 60), donjons et groupe",
   "steps": [
    "Avant le pull : Water Shield, totems de soutien, rester à portée du tank",
    "Sur le tank : Riptide, puis Healing Wave par défaut ; Lesser Healing Wave seulement si l'incantation longue arrive trop tard",
@@ -819,14 +859,15 @@
    "restauration",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "GeRcRnu7LzA",
   "channel": "KaidGames2",
   "kind": "tip",
   "title": "Économiser le mana en soignant",
-  "context": "Chaman Restauration, version classique de World of Warcraft (niveau maximum 60)",
+  "context": "Chaman Restauration, World of Warcraft Forever (niveau maximum 60)",
   "steps": [],
   "fr": "La plupart des problèmes de mana viennent d'incantations trop nombreuses : ne soignez pas à chaque instant, buvez entre les packs et rafraîchissez Water Shield dans un moment calme.",
   "en": "Most mana trouble comes from casting too much: don't heal every second, drink between pulls and refresh Water Shield in a safe gap.",
@@ -835,14 +876,15 @@
    "mana",
    "soins"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "GeRcRnu7LzA",
   "channel": "KaidGames2",
   "kind": "tip",
   "title": "Statistiques et équipement en montant de niveau",
-  "context": "Chaman Restauration, version classique de World of Warcraft (niveau maximum 60)",
+  "context": "Chaman Restauration, World of Warcraft Forever (niveau maximum 60)",
   "steps": [],
   "fr": "Privilégiez les bonus de soins, l'Intelligence et l'Esprit ; comparez les armes sur les soins et le mana, pas sur leur DPS.",
   "en": "Favour healing bonus, Intellect and Spirit; compare weapons on healing and mana, not weapon DPS.",
@@ -851,14 +893,15 @@
    "statistiques",
    "équipement"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "GeRcRnu7LzA",
   "channel": "KaidGames2",
   "kind": "tip",
   "title": "Macro pour couper avec Earth Shock",
-  "context": "Chaman Restauration, version classique de World of Warcraft (niveau maximum 60)",
+  "context": "Chaman Restauration, World of Warcraft Forever (niveau maximum 60)",
   "steps": [],
   "fr": "Faites une macro qui arrête l'incantation et lance Earth Shock rang 1 pour interrompre, sans oublier qu'annuler un soin vital peut tuer un allié.",
   "en": "Make a stopcasting rank 1 Earth Shock macro for interrupts, remembering that cancelling a vital heal can kill someone.",
@@ -867,7 +910,8 @@
    "macro",
    "interruption"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "qwOXxz9ugd0",
@@ -887,7 +931,8 @@
    "démonologie",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "qwOXxz9ugd0",
@@ -909,7 +954,8 @@
    "démonologie",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "qwOXxz9ugd0",
@@ -930,7 +976,8 @@
    "démonologie",
    "aoe"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "qwOXxz9ugd0",
@@ -946,7 +993,8 @@
    "démonologie",
    "cooldowns"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "qwOXxz9ugd0",
@@ -961,7 +1009,8 @@
    "démoniste",
    "statistiques"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "ZCjATeXcxtQ",
@@ -982,7 +1031,8 @@
    "survie",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "ZCjATeXcxtQ",
@@ -1005,7 +1055,8 @@
    "survie",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "ZCjATeXcxtQ",
@@ -1028,7 +1079,8 @@
    "aoe",
    "donjon"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "ZCjATeXcxtQ",
@@ -1044,7 +1096,8 @@
    "mêlée",
    "positionnement"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "ZCjATeXcxtQ",
@@ -1059,7 +1112,8 @@
    "chasseur",
    "positionnement"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "ZCjATeXcxtQ",
@@ -1075,7 +1129,8 @@
    "familier",
    "équipement"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "x-60zEuBfTE",
@@ -1098,7 +1153,8 @@
    "marche-vent",
    "aoe"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "x-60zEuBfTE",
@@ -1120,7 +1176,8 @@
    "marche-vent",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "x-60zEuBfTE",
@@ -1135,7 +1192,8 @@
    "moine",
    "marche-vent"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "x-60zEuBfTE",
@@ -1156,7 +1214,8 @@
    "marche-vent",
    "shado-pan"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "NxYry1_2ZqA",
@@ -1181,7 +1240,8 @@
    "leveling",
    "talents"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "NxYry1_2ZqA",
@@ -1204,7 +1264,8 @@
    "affliction",
    "rotation"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "NxYry1_2ZqA",
@@ -1219,7 +1280,8 @@
    "démoniste",
    "leveling"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "NxYry1_2ZqA",
@@ -1234,7 +1296,8 @@
    "démoniste",
    "familier"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "NxYry1_2ZqA",
@@ -1249,7 +1312,8 @@
    "démoniste",
    "équipement"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "a0Brk7RJjAE",
@@ -1273,7 +1337,8 @@
    "pvp",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "a0Brk7RJjAE",
@@ -1297,7 +1362,8 @@
    "rotation",
    "pvp"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "a0Brk7RJjAE",
@@ -1313,7 +1379,8 @@
    "tisse-brume",
    "pvp"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "a0Brk7RJjAE",
@@ -1329,7 +1396,8 @@
    "pvp",
    "focus"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "a0Brk7RJjAE",
@@ -1338,14 +1406,15 @@
   "title": "Une mêlée se rapproche : se téléporter avant le contrôle",
   "context": "Moine Tisse-brume (Mistweaver), PvP arène, saison 2",
   "steps": [],
-  "fr": "Dès qu'une mêlée s'approche ou que l'équipe adverse pose des dégâts sur la durée sur vous, partez avec Transcendence sans attendre l'étourdissement ; gardez Chi Torpedo après un Incapacitation sur le soigneur.",
-  "en": "As soon as a melee closes in or dots appear on you, Transcendence out before the stun; keep Chi Torpedo after incapping a healer.",
+  "fr": "Dès qu'une mêlée s'approche ou que l'équipe adverse pose des dégâts sur la durée sur vous, partez avec Transcendence sans attendre l'étourdissement ; gardez une charge de Chi Torpedo pour ressortir après avoir contrôlé le soigneur.",
+  "en": "As soon as a melee closes in or dots appear on you, Transcendence out before the stun; keep a Chi Torpedo charge to get back out after incapping a healer.",
   "tags": [
    "moine",
    "pvp",
    "survie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "a0Brk7RJjAE",
@@ -1361,7 +1430,8 @@
    "pvp",
    "mobilité"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "a0Brk7RJjAE",
@@ -1376,7 +1446,8 @@
    "moine",
    "mana"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "a0Brk7RJjAE",
@@ -1392,7 +1463,8 @@
    "statistiques",
    "pvp"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "pRk8h_HIHqk",
@@ -1414,7 +1486,8 @@
    "gardien",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "pRk8h_HIHqk",
@@ -1435,7 +1508,8 @@
    "gardien",
    "rage"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "pRk8h_HIHqk",
@@ -1446,8 +1520,8 @@
   "steps": [
    "Lancer Lunar Beam le plus souvent possible",
    "Le retenir si Incarnation revient bientôt, pour les lancer ensemble (Incarnation garantit un esprit)",
-   "Sans esprit actif, réactiver Incarnation pour obtenir Dream Conduit",
-   "Lancer Maul une seule fois pour garantir un nouvel esprit (environ 7 secondes pour le faire)"
+   "Après Incarnation, réappuyer sur le bouton pour obtenir Dream Conduit (le prochain Maul invoque à coup sûr un esprit)",
+   "Lancer ce Maul seulement quand aucun esprit n'est actif : sinon la durée ne dépasse pas les 7 secondes habituelles de l'esprit"
   ],
   "fr": "Aligner Lunar Beam avec Incarnation et n'utiliser Maul que pour Dream Conduit.",
   "en": "Line Lunar Beam up with Incarnation and only press Maul for Dream Conduit.",
@@ -1456,7 +1530,8 @@
    "gardien",
    "cooldowns"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "pRk8h_HIHqk",
@@ -1472,7 +1547,8 @@
    "gardien",
    "survie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "pRk8h_HIHqk",
@@ -1488,7 +1564,8 @@
    "gardien",
    "défensifs"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "pRk8h_HIHqk",
@@ -1504,7 +1581,8 @@
    "gardien",
    "rage"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "pRk8h_HIHqk",
@@ -1524,7 +1602,8 @@
    "gardien",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "pRk8h_HIHqk",
@@ -1540,7 +1619,8 @@
    "gardien",
    "statistiques"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "f-cPztz6gVc",
@@ -1561,7 +1641,8 @@
    "givre",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "f-cPztz6gVc",
@@ -1587,7 +1668,8 @@
    "givre",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "f-cPztz6gVc",
@@ -1608,7 +1690,8 @@
    "givre",
    "aoe"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "f-cPztz6gVc",
@@ -1624,7 +1707,8 @@
    "givre",
    "cooldowns"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "f-cPztz6gVc",
@@ -1639,7 +1723,8 @@
    "chevalier de la mort",
    "cooldowns"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "f-cPztz6gVc",
@@ -1659,7 +1744,8 @@
    "chevalier de la mort",
    "équipement"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "DRC8_KugtK4",
@@ -1684,7 +1770,8 @@
    "rotation",
    "mythique+"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "DRC8_KugtK4",
@@ -1707,7 +1794,8 @@
    "restauration",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "DRC8_KugtK4",
@@ -1730,7 +1818,8 @@
    "restauration",
    "préparation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "DRC8_KugtK4",
@@ -1753,7 +1842,8 @@
    "restauration",
    "cooldowns"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "DRC8_KugtK4",
@@ -1774,7 +1864,8 @@
    "restauration",
    "cooldowns"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "DRC8_KugtK4",
@@ -1796,7 +1887,8 @@
    "restauration",
    "dégâts"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "DRC8_KugtK4",
@@ -1811,14 +1903,15 @@
    "druide",
    "restauration"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "NZ2YxhEi4wM",
   "channel": "Realm_Gaming_TV",
   "kind": "build",
   "title": "Ouverture et priorité monocible du prêtre Ombre",
-  "context": "Prêtre Ombre, PvE, version classique avec arbre de talents à points, monocible",
+  "context": "Prêtre Ombre, PvE, World of Warcraft Forever, monocible",
   "steps": [
    "Fade avant le combat si la menace pose problème",
    "Précaster Mind Blast pour qu'il tombe au début du combat",
@@ -1835,14 +1928,15 @@
    "ombre",
    "rotation"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "NZ2YxhEi4wM",
   "channel": "Realm_Gaming_TV",
   "kind": "build",
   "title": "Prêtre Ombre sur plusieurs cibles",
-  "context": "Prêtre Ombre, PvE, version classique avec arbre de talents à points, plusieurs ennemis",
+  "context": "Prêtre Ombre, PvE, World of Warcraft Forever, plusieurs ennemis",
   "steps": [
    "Ouvrir comme en monocible sur la cible principale",
    "Étendre Shadow Word: Pain aux cibles qui vivront assez longtemps",
@@ -1857,14 +1951,15 @@
    "ombre",
    "aoe"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "NZ2YxhEi4wM",
   "channel": "Realm_Gaming_TV",
   "kind": "tip",
   "title": "Aller au bout de Mind Flay",
-  "context": "Prêtre Ombre, PvE, version classique avec arbre de talents à points",
+  "context": "Prêtre Ombre, PvE, World of Warcraft Forever",
   "steps": [],
   "fr": "Avec Improved Mind Flay, les dégâts montent pendant la canalisation : ne la commencez pas si vous savez devoir l'interrompre.",
   "en": "With Improved Mind Flay damage ramps during the channel: don't start it if you know you'll have to cut it.",
@@ -1872,21 +1967,23 @@
    "prêtre",
    "ombre"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "NZ2YxhEi4wM",
   "channel": "Realm_Gaming_TV",
   "kind": "tip",
   "title": "Mana du prêtre Ombre",
-  "context": "Prêtre Ombre, PvE, version classique avec arbre de talents à points",
+  "context": "Prêtre Ombre, PvE, World of Warcraft Forever",
   "steps": [],
-  "fr": "Sur les longs combats et à plusieurs cibles, choisissez vos cibles pour Shadow Word: Pain ; avec Spirit Tap, achevez des ennemis à peu de vie pour récupérer du mana.",
-  "en": "In long or multi-target fights pick Pain targets carefully; with Spirit Tap, use low-health enemies to regain mana.",
+  "fr": "Sur les longs combats et à plusieurs cibles, choisissez vos cibles pour Shadow Word: Pain ; avec Spirit Tap, Vampiric Embrace peut aussi se poser sur un ennemi à peu de vie pour récupérer du mana.",
+  "en": "In long or multi-target fights pick Pain targets carefully; with Spirit Tap, Vampiric Embrace can also go on a low-health enemy to regain mana.",
   "tags": [
    "prêtre",
    "mana"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  }
 ]
