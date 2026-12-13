@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { GameDayTip, CreatorOpinions } from "@/core/tips/creator-tips";
 import { ArrowRight, Swords } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { HeroBackdrop } from "@/components/common/hero-backdrop";
@@ -211,6 +212,10 @@ export default async function PokemonHome() {
           ))}
         </div>
       </section>
+      <Suspense fallback={<div className="h-36 animate-pulse rounded-xl bg-muted/60" />}>
+        <GameDayTip game="pokemon" tags={["team","battle","matchup","moveset"]} />
+      </Suspense>
+
       <Suspense fallback={null}>
         <VideosPreview />
       </Suspense>

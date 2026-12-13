@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { GameDayTip, CreatorOpinions } from "@/core/tips/creator-tips";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { seoMetadata } from "@/core/site/seo";
@@ -29,6 +30,7 @@ export default function TierList() {
       <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-muted/60" />}>
         <Body />
       </Suspense>
+      <CreatorOpinions game="pokemon" tags={["team","matchup","regulation","moveset"]} limit={6} />
       <PokemonSources smogon limitless />
     </div>
   );

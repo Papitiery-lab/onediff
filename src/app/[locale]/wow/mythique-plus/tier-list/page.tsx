@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { GameDayTip, CreatorOpinions } from "@/core/tips/creator-tips";
 import { getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
@@ -108,6 +109,7 @@ export default async function Page({ searchParams }: PageProps<"/[locale]/wow/my
       <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
         <Tiers searchParams={searchParams} />
       </Suspense>
+      <CreatorOpinions game="wow" tags={["mythic-plus","raid","retail"]} limit={6} />
       <p className="text-sm text-muted-foreground">{t("tierPvp")}</p>
       <WowSources />
     </div>

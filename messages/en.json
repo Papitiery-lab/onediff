@@ -3413,6 +3413,7 @@
     "comingTitle": "Coming: the meta and your games",
     "comingText": "The rising comps, the augments to take and your game analysis arrive as soon as Riot gives us API access.",
     "metaTitle": "TFT meta",
+    "metaCreatorsTitle": "What creators say about comps",
     "metaIntro": "What works right now: comps, items and augments, patch after patch.",
     "meta1": "Comps ranked by average placement",
     "meta2": "The best augments and items for each champion",
@@ -5107,6 +5108,13 @@
     "role": "Role",
     "games": "Games",
     "winRate": "Win rate"
+  },
+  "CreatorTips": {
+    "dayTitle": "Tip of the day",
+    "dayNote": "Summary of a creator's video:",
+    "opinionsTitle": "What creators think of the meta",
+    "opinionsNote": "Opinions read in their videos, not 1DIFF measures: compare them with the numbers on the page.",
+    "source": "Video by {channel}"
   },
   "LolKnowledge": {
     "title": "What creators say",

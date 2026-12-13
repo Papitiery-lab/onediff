@@ -27,6 +27,13 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("WoW, Pokémon Champions, TFT · conseils des créateurs", "WoW, Pokémon Champions, TFT · creator tips"),
+        items: [
+          b("Un conseil du jour tiré de vidéos de créateurs sur l'accueil de WoW, de Pokémon Champions et de TFT, avec le lien vers la vidéo d'origine.", "A tip of the day from creator videos on the WoW, Pokémon Champions and TFT homes, with a link to the original video."),
+          b("Sous les tier lists WoW (M+ et JcJ) et Pokémon, et sur la méta TFT : l'avis des créateurs, daté de leur vidéo, à comparer avec les chiffres.", "Under the WoW (M+ and PvP) and Pokémon tier lists, and on the TFT meta page: what creators think, dated by their video, to compare with the numbers."),
+        ],
+      },
+      {
         title: b("League of Legends · l'avis des créateurs", "League of Legends · what creators say"),
         items: [
           b("Chaque fiche champion ajoute ce que disent les coachs : builds, contres, réflexes et plan de jeu, avec la vidéo source et un badge « À confirmer » quand une info est incertaine.", "Each champion page adds what coaches say: builds, counters, reflexes and game plan, with the source video and a \"To confirm\" badge when something is uncertain."),
