@@ -2497,11 +2497,17 @@
     "distributionIntro": "{players} players, in 50-point steps. Hover a bar to see its share.",
     "bucket": "{from}-{to}: {count} players (top {top})",
     "topShare": "= top {top}",
-    "winAcross": "Win rate by rating",
-    "winIntro": "Green: the civ wins more than average at that level. Red: it struggles. The right-hand columns are cumulative (>700 = 700 points and above).",
-    "pickAcross": "Pick rate by rating",
-    "pickIntro": "Share of games where the civ is played at each level (darker = more played). Right-hand columns are cumulative.",
-    "source": "Data from aoe4world (current patch), refreshed daily."
+    "source": "Data from aoe4world (current patch), refreshed daily.",
+    "civsByRating": "Civs by rating",
+    "civsIntro": "Pick a view and a level: the list ranks itself. Tap a civ to see how it evolves from rank to rank.",
+    "view": "View",
+    "pickLabel": "Pick rate",
+    "winLabel": "Win rate",
+    "levelSingle": "Rating bracket",
+    "levelCumul": "This level and above",
+    "levelGames": "Level {level}: {count} games analysed.",
+    "tapCiv": "Tap a civ for its trend.",
+    "trend": "{civ} across ratings"
   },
   "Aoe4Maps": {
     "title": "Maps",

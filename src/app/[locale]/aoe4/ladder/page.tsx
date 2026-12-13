@@ -1,6 +1,7 @@
 import { Suspense } from "react";
+import { Link } from "@/i18n/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { getLadder, LADDER_MODES, type LadderMode, type RatingSeries } from "@/games/aoe4/aoe4world/ladder";
+import { getLadder, LADDER_MODES, type Ladder, type LadderMode, type RatingSeries } from "@/games/aoe4/aoe4world/ladder";
 import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
@@ -8,63 +9,90 @@ import { Card, CardContent } from "@/components/ui/card";
 import { num, pct, type Lang } from "@/i18n/format";
 import { cn } from "@/lib/utils";
 
-type Search = { mode?: string };
+type Search = { mode?: string; vue?: string; niveau?: string; civ?: string };
+type T = Awaited<ReturnType<typeof getTranslations<"Aoe4Ladder">>>;
 const PATH = "/aoe4/ladder";
+const DEFAULT_LEVEL = ">700";
 
 export async function generateMetadata() {
   const t = await getTranslations("Aoe4Ladder");
   return { title: `${t("title")} AoE IV` };
 }
 
-/** Cell colour for a win rate: green above 50 %, red below, in three steps. */
-function winTone(v: number | null) {
-  if (v == null) return "";
-  const d = v - 50;
-  if (d >= 4) return "bg-success/45";
-  if (d >= 1.5) return "bg-success/20";
-  if (d <= -4) return "bg-danger/45";
-  if (d <= -1.5) return "bg-danger/20";
-  return "";
+/** "<399" -> "–399", ">700" -> "700+", "400-499" stays. */
+const bracketLabel = (b: string) => (b.startsWith("<") ? `–${b.slice(1)}` : b.startsWith(">") ? `${b.slice(1)}+` : b);
+
+/** A civilization's line across the single rating brackets (SVG, scales to the width of the screen). */
+function Trend({ series, brackets, color, fmt }: { series: (number | null)[]; brackets: string[]; color: string; fmt: (v: number) => string }) {
+  const W = 320;
+  const H = 110;
+  const pts = series.map((v, i) => ({ v, x: 8 + (i * (W - 16)) / Math.max(1, series.length - 1) })).filter((p): p is { v: number; x: number } => p.v != null);
+  if (pts.length < 2) return null;
+  const lo = Math.min(...pts.map((p) => p.v));
+  const hi = Math.max(...pts.map((p) => p.v));
+  const y = (v: number) => 10 + (1 - (v - lo) / Math.max(0.1, hi - lo)) * (H - 20);
+  return (
+    <div>
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-28 w-full" role="img" aria-label={`${fmt(lo)} – ${fmt(hi)}`}>
+        <polyline fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" points={pts.map((p) => `${p.x},${y(p.v)}`).join(" ")} />
+        {pts.map((p) => (
+          <circle key={p.x} cx={p.x} cy={y(p.v)} r="2.5" fill={color} />
+        ))}
+      </svg>
+      <div className="flex justify-between text-[11px] text-muted-foreground tabular-nums">
+        <span>{bracketLabel(brackets[0])}</span>
+        <span>{fmt(lo)} – {fmt(hi)}</span>
+        <span>{bracketLabel(brackets[series.length - 1])}</span>
+      </div>
+    </div>
+  );
 }
 
-function Heat({ series, brackets, split, lang, kind }: { series: RatingSeries[]; brackets: string[]; split: number; lang: Lang; kind: "win" | "pick" }) {
-  const rows = [...series].sort((a, b) => civLabel(a.civ, lang).localeCompare(civLabel(b.civ, lang), lang));
-  const max = Math.max(...series.flatMap((s) => s.values.map((v) => v ?? 0)), 1);
+function CivRows({ rows, kind, lang, base, civ }: { rows: { civ: string; v: number }[]; kind: "win" | "pick"; lang: Lang; base: Record<string, string | undefined>; civ: string | null }) {
+  const max = Math.max(...rows.map((r) => r.v), 1);
   return (
-    <div className="-mx-4 overflow-x-auto px-4 pb-2">
-      <table className="w-full min-w-[640px] border-separate border-spacing-0 text-xs tabular-nums">
-        <thead>
-          <tr>
-            <th className="sticky left-0 z-10 bg-background py-1 pr-3 text-left font-medium" />
-            {brackets.map((b, i) => (
-              <th key={b} className={cn("px-1 py-1 text-center font-medium text-muted-foreground", i === split && "border-l border-border pl-2")}>
-                {b}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((s) => (
-            <tr key={s.civ}>
-              <th className="sticky left-0 z-10 bg-background py-0.5 pr-3 text-left text-sm font-medium whitespace-nowrap">
-                {/* eslint-disable-next-line @next/next/no-img-element -- tiny static flag */}
-                <img src={flagSrc(s.civ)} alt="" width={24} height={16} loading="lazy" className="mr-2 inline h-4 w-6 rounded-[2px] object-cover align-text-bottom" />
-                {civLabel(s.civ, lang)}
-              </th>
-              {s.values.map((v, i) => (
-                <td
-                  key={i}
-                  className={cn("px-1 py-1 text-center", kind === "win" && winTone(v), i === split && "border-l border-border")}
-                  style={kind === "pick" && v != null ? { backgroundColor: `color-mix(in oklab, var(--color-info) ${Math.round((v / max) * 55)}%, transparent)` } : undefined}
-                >
-                  {v == null ? "–" : v.toFixed(1).replace(".", lang === "en" ? "." : ",")}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <ul className="divide-y divide-border/60">
+      {rows.map((r, i) => (
+        <li key={r.civ}>
+          <Link href={withParams(PATH, base, { civ: civ === r.civ ? undefined : r.civ })} scroll={false} aria-current={civ === r.civ ? "true" : undefined} className={cn("flex min-h-12 items-center gap-3 rounded-md px-2 py-2 hover:bg-muted/40", civ === r.civ && "bg-info/10")}>
+            <span className="w-5 shrink-0 text-right text-xs text-muted-foreground tabular-nums">{i + 1}</span>
+            {/* eslint-disable-next-line @next/next/no-img-element -- tiny static flag */}
+            <img src={flagSrc(r.civ)} alt="" width={30} height={20} loading="lazy" className="h-5 w-[30px] shrink-0 rounded-[2px] object-cover" />
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm font-medium">{civLabel(r.civ, lang)}</span>
+              <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-muted/60">
+                <span className={cn("block h-full rounded-full", kind === "win" ? (r.v >= 50 ? "bg-success/70" : "bg-danger/60") : "bg-info/70")} style={{ width: `${kind === "win" ? Math.max(3, ((r.v - 35) / 30) * 100) : Math.max(3, (r.v / max) * 100)}%` }} />
+              </span>
+            </span>
+            <span className={cn("w-14 shrink-0 text-right text-sm font-semibold tabular-nums", kind === "win" && (r.v >= 50 ? "text-success" : "text-danger"))}>{pct(r.v, lang)}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Detail({ t, l, lang, civ }: { t: T; l: Ladder; lang: Lang; civ: string }) {
+  const pick = l.pick.find((s) => s.civ === civ);
+  const win = l.win.find((s) => s.civ === civ);
+  const singles = l.brackets.slice(0, l.split);
+  if (!pick || !win) return null;
+  return (
+    <Card>
+      <CardContent className="space-y-4 p-4 sm:p-5">
+        <h3 className="text-lg font-semibold">{t("trend", { civ: civLabel(civ, lang) })}</h3>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div className="space-y-1">
+            <p className="text-sm font-medium">{t("winLabel")}</p>
+            <Trend series={win.values.slice(0, l.split)} brackets={singles} color="var(--color-success)" fmt={(v) => pct(v, lang)} />
+          </div>
+          <div className="space-y-1">
+            <p className="text-sm font-medium">{t("pickLabel")}</p>
+            <Trend series={pick.values.slice(0, l.split)} brackets={singles} color="var(--color-info)" fmt={(v) => pct(v, lang)} />
+          </div>
+        </div>
+      </CardContent>
+    </Card>
   );
 }
 
@@ -74,7 +102,7 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
   const mode: LadderMode = LADDER_MODES.includes(sp.mode as LadderMode) ? (sp.mode as LadderMode) : "rm_solo";
   const ladder = await getLadder(mode);
-  const modes = LADDER_MODES.map((m) => ({ value: m, label: modeLabel(m, lang), href: withParams(PATH, {}, { mode: m === "rm_solo" ? undefined : m }) }));
+  const modes = LADDER_MODES.map((m) => ({ value: m, label: modeLabel(m, lang), href: withParams(PATH, { vue: sp.vue, niveau: sp.niveau }, { mode: m === "rm_solo" ? undefined : m }) }));
   const filter = <FilterLinks label={t("mode")} items={modes} current={mode} />;
   if (!ladder) return (
     <>
@@ -82,6 +110,14 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
       <p className="text-sm text-muted-foreground">{t("unavailable")}</p>
     </>
   );
+  const kind: "win" | "pick" = sp.vue === "win" ? "win" : "pick";
+  const level = ladder.brackets.includes(sp.niveau ?? "") ? sp.niveau! : ladder.brackets.includes(DEFAULT_LEVEL) ? DEFAULT_LEVEL : ladder.brackets[0];
+  const li = ladder.brackets.indexOf(level);
+  const civ = ladder.pick.some((s) => s.civ === sp.civ) ? sp.civ! : null;
+  const base = { mode: mode === "rm_solo" ? undefined : mode, vue: kind === "pick" ? undefined : kind, niveau: level === DEFAULT_LEVEL ? undefined : level };
+  const pool: RatingSeries[] = kind === "win" ? ladder.win : ladder.pick;
+  const rows = pool.map((s) => ({ civ: s.civ, v: s.values[li] })).filter((r): r is { civ: string; v: number } => r.v != null).sort((a, b) => b.v - a.v);
+  const levelItems = (from: number, to: number) => ladder.brackets.slice(from, to).map((b) => ({ value: b, label: bracketLabel(b), href: withParams(PATH, { ...base, civ: sp.civ }, { niveau: b === DEFAULT_LEVEL ? undefined : b }) }));
   const peak = Math.max(...ladder.players.map((p) => p.count), 1);
   const total = ladder.players.reduce((s, p) => s + p.count, 0);
   const marks = [500, 800, 1000, 1200, 1400, 1600, 1800, 2000].map((r) => ({ r, p: ladder.players.find((x) => x.from === r) })).filter((m) => m.p);
@@ -94,14 +130,9 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
             <h2 className="text-xl font-semibold">{t("distribution")}</h2>
             <p className="text-sm text-muted-foreground">{t("distributionIntro", { players: num(total, lang) })}</p>
           </div>
-          <div role="img" aria-label={t("distribution")} className="flex h-40 items-end gap-px">
+          <div role="img" aria-label={t("distribution")} className="flex h-36 items-end gap-px">
             {ladder.players.map((p) => (
-              <div
-                key={p.from}
-                title={t("bucket", { from: p.from, to: p.from + 49, count: num(p.count, lang), top: pct(p.top, lang, 1) })}
-                className="min-w-0 flex-1 rounded-t-[2px] bg-info/60"
-                style={{ height: `${Math.max(2, (p.count / peak) * 100)}%` }}
-              />
+              <div key={p.from} title={t("bucket", { from: p.from, to: p.from + 49, count: num(p.count, lang), top: pct(p.top, lang, 1) })} className="min-w-0 flex-1 rounded-t-[2px] bg-info/60" style={{ height: `${Math.max(2, (p.count / peak) * 100)}%` }} />
             ))}
           </div>
           <div className="flex justify-between text-xs text-muted-foreground tabular-nums">
@@ -117,24 +148,34 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
           </div>
         </CardContent>
       </Card>
+
       <Card>
-        <CardContent className="space-y-3 p-4 sm:p-5">
+        <CardContent className="space-y-4 p-4 sm:p-5">
           <div>
-            <h2 className="text-xl font-semibold">{t("winAcross")}</h2>
-            <p className="text-sm text-muted-foreground">{t("winIntro")}</p>
+            <h2 className="text-xl font-semibold">{t("civsByRating")}</h2>
+            <p className="text-sm text-muted-foreground">{t("civsIntro")}</p>
           </div>
-          <Heat series={ladder.win} brackets={ladder.brackets} split={ladder.split} lang={lang} kind="win" />
+          <FilterLinks
+            label={t("view")}
+            items={[
+              { value: "pick", label: t("pickLabel"), href: withParams(PATH, { ...base, civ: sp.civ }, { vue: undefined }) },
+              { value: "win", label: t("winLabel"), href: withParams(PATH, { ...base, civ: sp.civ }, { vue: "win" }) },
+            ]}
+            current={kind}
+          />
+          <div className="space-y-1">
+            <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{t("levelSingle")}</p>
+            <FilterLinks label={t("levelSingle")} items={levelItems(0, ladder.split)} current={level} />
+            <p className="pt-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">{t("levelCumul")}</p>
+            <FilterLinks label={t("levelCumul")} items={levelItems(ladder.split, ladder.brackets.length)} current={level} />
+          </div>
+          <p className="text-sm text-muted-foreground">
+            {t("levelGames", { level: bracketLabel(level), count: num(ladder.games[li] ?? 0, lang) })} {t("tapCiv")}
+          </p>
+          <CivRows rows={rows} kind={kind} lang={lang} base={base} civ={civ} />
         </CardContent>
       </Card>
-      <Card>
-        <CardContent className="space-y-3 p-4 sm:p-5">
-          <div>
-            <h2 className="text-xl font-semibold">{t("pickAcross")}</h2>
-            <p className="text-sm text-muted-foreground">{t("pickIntro")}</p>
-          </div>
-          <Heat series={ladder.pick} brackets={ladder.brackets} split={ladder.split} lang={lang} kind="pick" />
-        </CardContent>
-      </Card>
+      {civ && <Detail t={t} l={ladder} lang={lang} civ={civ} />}
       <p className="text-xs text-muted-foreground">{t("source")}</p>
     </>
   );
