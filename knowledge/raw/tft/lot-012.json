@@ -6,7 +6,7 @@
     "steps": [],
     "fr": "Neeko gagne 1 AP par unité qu'elle élimine, sans limite annoncée. La poser tôt et la garder en vie la rend très forte en fin de partie.",
     "en": "Neeko gains 1 AP for every unit she kills, with no stated cap. Fielding her early and keeping her alive makes her very strong late.",
-    "tags": ["neeko", "scaling", "carry AP"], "level": "mid"
+    "tags": ["neeko", "scaling", "carry AP"], "level": "mid", "verif": "ok"
   },
   {
     "video": "xVvj94yN8Wc", "channel": "Send_TFT", "kind": "plan",
@@ -16,12 +16,11 @@
       "Garder Neeko et la monter en étoiles pour accumuler de l'AP à chaque élimination",
       "Jouer KDA pour réduire le mana de Neeko et lancer son sort plus souvent",
       "Compléter avec des traits de tank et un soutien qui donne de l'AP à toute l'équipe",
-      "Monter en niveau vite (9, puis 10) au lieu de relancer beaucoup",
-      "Ne pas laisser une récompense à accumuler faire perdre la partie"
+      "Monter en niveau vite (9, puis 10) au lieu de relancer beaucoup"
     ],
     "fr": "Avec une très bonne économie, on construit autour de Neeko, on empile KDA et des sources d'AP d'équipe, puis on monte les niveaux pour finir la composition.",
     "en": "With a very strong economy, build around Neeko, stack KDA and team-wide AP sources, then level up to finish the board.",
-    "tags": ["neeko", "KDA", "fast 9"], "level": "mid"
+    "tags": ["neeko", "KDA", "fast 9"], "level": "mid", "verif": "corrige"
   },
   {
     "video": "xVvj94yN8Wc", "channel": "Send_TFT", "kind": "tip",
@@ -30,7 +29,7 @@
     "steps": [],
     "fr": "Manager crée une case mise en lumière : l'allié qui y commence le combat reçoit des bonus au début puis toutes les 5 secondes, même sans être Manager.",
     "en": "Manager creates a spotlight hex: the ally starting there gets bonuses at combat start and every 5 seconds, even if not a Manager.",
-    "tags": ["manager", "trait", "positionnement"], "level": "low"
+    "tags": ["manager", "trait", "positionnement"], "level": "low", "verif": "ok"
   },
   {
     "video": "xVvj94yN8Wc", "channel": "Send_TFT", "kind": "reflex",
@@ -39,7 +38,7 @@
     "steps": [],
     "fr": "Quand la récompense dépend de la survie de Mundo, le replacer plus au centre pour qu'il vive pendant le combat.",
     "en": "When the reward depends on Mundo staying alive, move him to a more central spot so he survives the fight.",
-    "tags": ["mundo", "positionnement"], "level": "mid"
+    "tags": ["mundo", "positionnement"], "level": "mid", "verif": "ok"
   },
   {
     "video": "EcmsbUoYdrk", "channel": "Subzeroark", "kind": "plan",
@@ -54,7 +53,7 @@
     ],
     "fr": "Ligne AP très régulière dès qu'on a un bon départ AP : Ahri et Mel en carry, Leona et Garen devant, Smeech en plafond au niveau 9.",
     "en": "A very consistent AP line whenever you have a good AP spot: Ahri and Mel carry, Leona and Garen tank, Smeech caps the board at level 9.",
-    "tags": ["jazz", "ahri", "mel", "compo"], "level": "mid"
+    "tags": ["jazz", "ahri", "mel", "compo"], "level": "mid", "verif": "ok"
   },
   {
     "video": "EcmsbUoYdrk", "channel": "Subzeroark", "kind": "build",
@@ -68,7 +67,7 @@
     ],
     "fr": "Ahri a surtout besoin de mana pour lancer souvent, Mel porte l'anti-soin et la réduction de résistance magique, Garen encaisse.",
     "en": "Ahri mostly needs mana to cast often, Mel holds anti-heal and magic resist shred, Garen tanks.",
-    "tags": ["ahri", "mel", "garen", "objets"], "level": "mid"
+    "tags": ["ahri", "mel", "garen", "objets"], "level": "mid", "verif": "ok"
   },
   {
     "video": "EcmsbUoYdrk", "channel": "Subzeroark", "kind": "tip",
@@ -77,16 +76,16 @@
     "steps": [],
     "fr": "En KDA vertical, Ahri préfère Spear of Shojin. Sans la vitesse d'attaque de KDA, Blue Buff est souvent un peu meilleur.",
     "en": "In vertical KDA, Ahri wants Spear of Shojin. Without KDA attack speed, Blue Buff is usually slightly better.",
-    "tags": ["ahri", "blue buff", "shojin", "KDA"], "level": "high"
+    "tags": ["ahri", "blue buff", "shojin", "KDA"], "level": "high", "verif": "ok"
   },
   {
     "video": "EcmsbUoYdrk", "channel": "Subzeroark", "kind": "reflex",
-    "title": "Carry 1 coût bloqué : passer sur un 3 coûts",
+    "title": "Carry 2 coûts non amélioré : passer sur un 3 coûts",
     "context": "Set 19, milieu de partie avant d'avoir Ahri",
     "steps": [],
     "fr": "Quand on trouve un carry 3 coûts alors que les objets sont sur un carry 2 coûts non amélioré, transférer carry et objets tank sur des 3 coûts en attendant le carry final.",
     "en": "When you hit a 3-cost carry while items sit on an unupgraded 2-cost, move carry and tank items to 3-costs until the final carry arrives.",
-    "tags": ["transition", "objets", "tempo"], "level": "mid"
+    "tags": ["transition", "objets", "tempo"], "level": "mid", "verif": "corrige"
   },
   {
     "video": "EcmsbUoYdrk", "channel": "Subzeroark", "kind": "tip",
@@ -95,7 +94,7 @@
     "steps": [],
     "fr": "Les quêtes demandent de dépenser de l'or : ne pas les faire dès le début du stage, quand l'or compte le plus. Par exemple les valider vers 2-7.",
     "en": "The quests require spending gold, so do not complete them right at stage start when gold matters most; for example cash in around 2-7.",
-    "tags": ["augment", "économie"], "level": "mid"
+    "tags": ["augment", "économie"], "level": "mid", "verif": "ok"
   },
   {
     "video": "EcmsbUoYdrk", "channel": "Subzeroark", "kind": "tip",
@@ -104,14 +103,14 @@
     "steps": [],
     "fr": "Jazz est aujourd'hui plus fort que Manager, mais prendre Dr. Mundo tôt lui fait accumuler beaucoup de PV s'il survit aux combats.",
     "en": "Jazz is currently stronger than Manager, but picking up Dr. Mundo early lets him stack a lot of HP if he survives fights.",
-    "tags": ["jazz", "manager", "mundo"], "level": "mid"
+    "tags": ["jazz", "manager", "mundo"], "level": "mid", "verif": "ok"
   },
   {
     "video": "iz03XnTpd-E", "channel": "TFT_Guides", "kind": "plan",
     "title": "AP Exodia (Alune et Lux), rang S",
     "context": "Patch 18.7",
     "steps": [
-      "Partir avec des Tears ; avec des BF Swords, préférer AD Exodia",
+      "Partir avec des Tears ; avec des BF Swords, préférer The Final Forest (Draven et Ezreal)",
       "Ouverture : 3 Elderwood et 2 Defender",
       "Milieu : 3 Spellweaver et 3 Elderwood",
       "Final : 4 Vanguard, 3 Lunar, 2 Spellweaver",
@@ -121,7 +120,7 @@
     ],
     "fr": "Composition classée première : à jouer si les premières boutiques donnent Fiddlesticks et Alistar.",
     "en": "Ranked first: play it if your early shops give Fiddlesticks and Alistar.",
-    "tags": ["alune", "lux", "compo", "18.7"], "level": "mid"
+    "tags": ["alune", "lux", "compo", "18.7"], "level": "mid", "verif": "corrige"
   },
   {
     "video": "iz03XnTpd-E", "channel": "TFT_Guides", "kind": "plan",
@@ -137,7 +136,7 @@
     ],
     "fr": "Composition Elderwood à jouer seulement si personne d'autre dans la partie ne prend Aphelios.",
     "en": "Elderwood comp to play only if nobody else in the lobby is on Aphelios.",
-    "tags": ["lux", "aphelios", "elderwood", "18.7"], "level": "mid"
+    "tags": ["lux", "aphelios", "elderwood", "18.7"], "level": "mid", "verif": "ok"
   },
   {
     "video": "iz03XnTpd-E", "channel": "TFT_Guides", "kind": "plan",
@@ -154,7 +153,7 @@
     ],
     "fr": "Composition difficile, à choisir seulement si on est à l'aise avec.",
     "en": "A hard comp; only pick it if you are comfortable with it.",
-    "tags": ["draven", "elder dragon", "compo", "18.7"], "level": "high"
+    "tags": ["draven", "elder dragon", "compo", "18.7"], "level": "high", "verif": "ok"
   },
   {
     "video": "iz03XnTpd-E", "channel": "TFT_Guides", "kind": "plan",
@@ -169,7 +168,7 @@
     ],
     "fr": "Composition à montée de niveau tardive, avec Nidalee et Master Yi en carry.",
     "en": "Late-leveling comp carried by Nidalee and Master Yi.",
-    "tags": ["nidalee", "master yi", "compo", "18.7"], "level": "mid"
+    "tags": ["nidalee", "master yi", "compo", "18.7"], "level": "mid", "verif": "ok"
   },
   {
     "video": "iz03XnTpd-E", "channel": "TFT_Guides", "kind": "plan",
@@ -185,7 +184,7 @@
     ],
     "fr": "À jouer quand l'ouverture donne des gants et des arcs.",
     "en": "Play it when your opener gives gloves and bows.",
-    "tags": ["rift beast", "elder dragon", "compo", "18.7"], "level": "mid"
+    "tags": ["rift beast", "elder dragon", "compo", "18.7"], "level": "mid", "verif": "ok"
   },
   {
     "video": "iz03XnTpd-E", "channel": "TFT_Guides", "kind": "plan",
@@ -194,14 +193,14 @@
     "steps": [
       "Ouverture : 3 Elderwood et 2 Rapid Fire",
       "Milieu : 5 Elderwood et 2 Defender",
-      "Final : 6 Elderwood et 3 Executioner",
+      "Final : 6 Elderwood, 3 Executioner et 2 Flora Fatalis",
       "Ezreal : Deathblade, Spear of Shojin, Last Whisper",
       "Soraka : Rabadon's Deathcap, Spear of Shojin, emblème Elderwood",
       "Niveau 8 en 4-2, niveau 9 en 5-5"
     ],
     "fr": "À jouer avec des BF Swords et des Tears tôt. Toutes les variantes avec Ezreal montent Spear of Shojin et Last Whisper.",
     "en": "Play it with early BF Swords and Tears. Every Ezreal variant builds Spear of Shojin and Last Whisper.",
-    "tags": ["ezreal", "soraka", "elderwood", "18.7"], "level": "mid"
+    "tags": ["ezreal", "soraka", "elderwood", "18.7"], "level": "mid", "verif": "corrige"
   },
   {
     "video": "iz03XnTpd-E", "channel": "TFT_Guides", "kind": "reflex",
@@ -210,7 +209,7 @@
     "steps": [],
     "fr": "Avant de s'engager ou de relancer pour des 3 étoiles, regarder les autres plateaux : si un adversaire prend déjà le même carry, choisir une composition moins disputée.",
     "en": "Before committing or slow rolling for three-stars, scout other boards: if someone already takes your carry, pick a less contested comp.",
-    "tags": ["scouting", "contest", "18.7"], "level": "low"
+    "tags": ["scouting", "contest", "18.7"], "level": "low", "verif": "ok"
   },
   {
     "video": "iz03XnTpd-E", "channel": "TFT_Guides", "kind": "tip",
@@ -219,6 +218,6 @@
     "steps": [],
     "fr": "Certains objets sont communs à toutes les variantes d'un carry : Spear of Shojin pour Ahri, Guinsoo's Rageblade et Edge of Night pour Rengar, Red Buff et Spear of Shojin pour Ashe. On peut les poser avant de choisir.",
     "en": "Some items are shared by every variant of a carry: Spear of Shojin on Ahri, Guinsoo's Rageblade and Edge of Night on Rengar, Red Buff and Spear of Shojin on Ashe. Slam them before deciding.",
-    "tags": ["objets", "slam", "flex"], "level": "mid"
+    "tags": ["objets", "slam", "flex"], "level": "mid", "verif": "ok"
   }
 ]

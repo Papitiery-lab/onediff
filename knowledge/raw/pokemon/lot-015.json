@@ -20,7 +20,8 @@
    "Tyranocif",
    "construction"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "-XGOlWA4IB0",
@@ -36,7 +37,8 @@
    "points",
    "PV"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "-XGOlWA4IB0",
@@ -58,7 +60,8 @@
    "pluie",
    "Vent Arrière"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "-XGOlWA4IB0",
@@ -77,7 +80,8 @@
    "sable",
    "team preview"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "j4VL86uL99U",
@@ -97,7 +101,8 @@
    "team preview",
    "ladder"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "j4VL86uL99U",
@@ -108,7 +113,7 @@
   "steps": [
    "Ouvrir très offensif avec Tyranocif et Minotaupe pour menacer Méga-Ectoplasma",
    "Garder le contrôle météo pour empêcher l'Electro Shot en un tour de Pondralugon",
-   "Utiliser Méga-Étouraptor : attaque Combat sur Pondralugon, Intimidation sur Méga-Laggron, immunité au Sol",
+   "Utiliser Étouraptor : Intimidation à l'entrée sur Méga-Laggron, puis, méga-évolué, attaque Combat sur Pondralugon ; immunité au Sol",
    "Utiliser Florizarre contre Tarpaud et Laggron"
   ],
   "fr": "Le sable coupe la pluie, et Minotaupe avec Tyranocif menacent Méga-Ectoplasma avant la fin du Requiem.",
@@ -120,7 +125,8 @@
    "Ectoplasma",
    "sable"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "j4VL86uL99U",
@@ -140,7 +146,8 @@
    "Pondralugon",
    "positionnement"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "j4VL86uL99U",
@@ -155,7 +162,8 @@
    "mental",
    "progression"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "kTUpw5UqxUE",
@@ -176,7 +184,8 @@
    "set",
    "sable"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "kTUpw5UqxUE",
@@ -198,7 +207,8 @@
    "set",
    "sable"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "kTUpw5UqxUE",
@@ -219,7 +229,8 @@
    "Gromago",
    "set"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "kTUpw5UqxUE",
@@ -240,7 +251,8 @@
    "Milobellus",
    "set"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "kTUpw5UqxUE",
@@ -261,7 +273,8 @@
    "set",
    "soutien"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "kTUpw5UqxUE",
@@ -282,7 +295,8 @@
    "set",
    "Vent Arrière"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "kTUpw5UqxUE",
@@ -304,7 +318,8 @@
    "lead",
    "matchup"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Un2RgOSuvyg",
@@ -328,7 +343,8 @@
    "Dracaufeu",
    "Pondralugon"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Un2RgOSuvyg",
@@ -348,7 +364,8 @@
    "lead",
    "météo"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "ZNzwaN_gJpk",
@@ -370,7 +387,8 @@
    "anti-méta",
    "contre"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "ZNzwaN_gJpk",
@@ -385,7 +403,8 @@
    "Groret",
    "soutien"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "hKW7vM3ZJ54",
@@ -396,7 +415,7 @@
   "steps": [
    "Objet : Méga-gemme de Heatran",
    "Nature : Modeste",
-   "Points : Attaque Spéciale au maximum, 27 en Vitesse (28 pour passer aussi un Tyranocif Jovial non méga-évolué), le reste en PV",
+   "Points : Attaque Spéciale au maximum, 27 en Vitesse (28 pour qu'un Heatran non méga-évolué passe aussi un Tyranocif Jovial non méga-évolué), le reste en PV",
    "Attaques : Canicule, Abri, Telluriforce, Rayon Gemme",
    "Options : Vortex Magma, Luminocanon, Tacle Lourd, Big Splash, Provoc"
   ],
@@ -407,7 +426,8 @@
    "set",
    "points"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "hKW7vM3ZJ54",
@@ -423,7 +443,8 @@
    "Méga",
    "Torche"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "hKW7vM3ZJ54",
@@ -443,7 +464,8 @@
    "Heatran",
    "synergie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "qllfCEBI0uQ",
@@ -465,7 +487,8 @@
    "set",
    "points"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "qllfCEBI0uQ",
@@ -484,7 +507,8 @@
    "Drattak",
    "set"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "qllfCEBI0uQ",
@@ -500,7 +524,8 @@
    "Farfurex",
    "synergie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Ci2XIZZnsXI",
@@ -515,7 +540,8 @@
    "patch",
    "Pohmarmotte"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Ci2XIZZnsXI",
@@ -531,7 +557,8 @@
    "soin",
    "Chevroum"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Ci2XIZZnsXI",
@@ -546,7 +573,8 @@
    "patch",
    "objet"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Ci2XIZZnsXI",
@@ -560,7 +588,8 @@
   "tags": [
    "patch"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "pxEaqI2EEeQ",
@@ -580,7 +609,8 @@
    "Heatran",
    "set"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "pxEaqI2EEeQ",
@@ -596,7 +626,8 @@
    "vitesse",
    "points"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "pxEaqI2EEeQ",
@@ -617,7 +648,8 @@
    "set",
    "Clonage"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "pxEaqI2EEeQ",
@@ -636,7 +668,8 @@
    "Heatran",
    "contre"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "b1bATEq0djg",
@@ -655,7 +688,8 @@
    "Éboulement",
    "Garde Large"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "b1bATEq0djg",
@@ -674,7 +708,8 @@
    "Distorsion",
    "contre"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "b1bATEq0djg",
@@ -696,7 +731,8 @@
    "Ectoplasma",
    "Félinferno"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "bKZWeg-BMnY",
@@ -712,7 +748,8 @@
    "Laggron",
    "points"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "bKZWeg-BMnY",
@@ -721,11 +758,11 @@
   "title": "Seuils de survie utiles",
   "context": "Pokémon Champions, doubles ; seuils de points ; régulation non précisée ; partiel",
   "steps": [
-   "Dracaufeu : PV max, 22 Défense, nature Assuré pour survivre à Éboulement de Carchacrok Jovial Orbe Vie",
-   "Félinferno : 32 PV et 21 Défense contre Wave Crash de Paragruel Rigide Mouchoir Choix",
+   "Dracaufeu : PV max, 22 Défense, nature Assuré pour survivre à Éboulement de Carchacrok Jovial Orbe Vie touchant les deux cibles",
+   "Félinferno : 32 PV et 21 Défense contre Wave Crash de Paragruel Rigide Mouchoir Choix à -1 en Attaque",
    "Félinferno : Défense Spéciale max, nature Prudent et 12 PV contre Light of Ruin de Méga-Floette",
    "Carchacrok : 25 Défense contre Dracogriffe de Carchacrok Jovial Orbe Vie, 3 suffisent contre un Rigide sans Orbe Vie",
-   "Paragruel : au moins 14 Défense contre Coup Bas de Scalpereur Rigide à Attaque max"
+   "Paragruel : au moins 14 Défense contre Coup Bas de Scalpereur Rigide à Attaque max sans objet offensif (Baie Pomroz)"
   ],
   "fr": "Répartitions pour survivre aux menaces courantes.",
   "en": "Spreads to survive common threats.",
@@ -734,7 +771,8 @@
    "calc",
    "défense"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "bKZWeg-BMnY",
@@ -750,7 +788,8 @@
    "points",
    "Orbe Vie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Z9X76nbnd50",
@@ -770,7 +809,8 @@
    "set",
    "vitesse"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "Z9X76nbnd50",
@@ -781,16 +821,17 @@
   "steps": [
    "Nature augmentant la Vitesse",
    "23 points de Vitesse",
-   "Assez de PV et de Défense pour encaisser le Coup Bas d'un Scalpereur à +1"
+   "Assez de PV et de Défense pour encaisser le Coup Bas d'un Scalpereur à +1, sans Lunettes Noires ni Orbe Vie"
   ],
-  "fr": "Nature de vitesse et 23 points pour passer les base 120 (Farfurex, Drattak, Momartik).",
+  "fr": "Nature de vitesse et 23 points pour passer les base 120 (Farfurex, Méga-Drattak, Méga-Momartik).",
   "en": "Speed nature and 23 points outrun base 120s.",
   "tags": [
    "Raichu",
    "points",
    "vitesse"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "Z9X76nbnd50",
@@ -799,14 +840,15 @@
   "title": "Passer Carchacrok avec un base 120",
   "context": "Pokémon Champions, doubles ; répartitions de joueurs pro ; Régulation M-C (telle qu'entendue) ; partiel",
   "steps": [],
-  "fr": "Pour passer un Carchacrok à vitesse max (169), un base 120 comme Drattak ou Farfurex met 30 points de Vitesse, ou environ la moitié avec la nature de vitesse.",
+  "fr": "Pour passer un Carchacrok à vitesse max (169), un base 120 comme Méga-Drattak ou Farfurex met 30 points de Vitesse, ou environ la moitié avec la nature de vitesse.",
   "en": "To beat max-speed Garchomp (169), a base 120 Pokémon uses 30 speed points, or about half plus a speed nature.",
   "tags": [
    "vitesse",
    "Carchacrok",
    "points"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "Z9X76nbnd50",
@@ -819,14 +861,15 @@
    "11 points d'Attaque Spéciale pour garantir le KO avec Draco-Météore",
    "23 points de Défense pour survivre le plus souvent au Coup Bas d'un Scalpereur sans objet offensif"
   ],
-  "fr": "Un Lanssorien Naïf avec 24 points de Vitesse dépasse Carchacrok Z et le met KO avec Draco-Météore.",
-  "en": "A Naive Dragapult with 24 speed outruns Mega Garchomp Z and KOs it with Draco Meteor.",
+  "fr": "Un Lanssorien Naïf avec 24 points de Vitesse dépasse un Méga-Carchacrok Z Modeste à Vitesse max (203) et le met KO avec Draco-Météore.",
+  "en": "A Naive Dragapult with 24 speed outruns a max-speed Modest Mega Garchomp Z (203) and KOs it with Draco Meteor.",
   "tags": [
    "Lanssorien",
    "Carchacrok",
    "contre"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "WeiS3BOuH4A",
@@ -847,7 +890,8 @@
    "Distorsion",
    "construction"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "WeiS3BOuH4A",
@@ -867,7 +911,8 @@
    "Distorsion",
    "contre"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "WeiS3BOuH4A",
@@ -882,7 +927,8 @@
    "Sorcilence",
    "Dernier Mot"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "_f58ly45D5E",
@@ -903,7 +949,8 @@
    "pluie",
    "construction"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "_f58ly45D5E",
@@ -922,7 +969,8 @@
    "météo",
    "Ténéfix"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "_f58ly45D5E",
@@ -937,7 +985,8 @@
    "Vent Arrière",
    "redirection"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "_f58ly45D5E",
@@ -956,7 +1005,8 @@
    "pluie",
    "contre"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "_f58ly45D5E",
@@ -976,6 +1026,7 @@
    "lead",
    "matchup"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  }
 ]

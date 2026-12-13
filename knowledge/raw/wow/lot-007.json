@@ -13,7 +13,8 @@
    "trash",
    "contrôle"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "NLXNaIkXATk",
@@ -36,7 +37,8 @@
    "donjon",
    "placement"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "NLXNaIkXATk",
@@ -59,7 +61,8 @@
    "donjon",
    "serpent"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "NLXNaIkXATk",
@@ -75,7 +78,8 @@
    "purge",
    "donjon"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "NLXNaIkXATk",
@@ -90,7 +94,8 @@
    "trash",
    "placement"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "NLXNaIkXATk",
@@ -112,7 +117,8 @@
    "soak",
    "donjon"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "NLXNaIkXATk",
@@ -129,14 +135,15 @@
    "Ne pas laisser le gardien exploser près de la souilleuse (grande flaque violette)",
    "Répéter les phases jusqu'à 100 % de vie du boss"
   ],
-  "fr": "Interromps le maléficieur, tue la souilleuse pour pouvoir soigner le boss, et tue les adds qui poursuivent le healer : leurs orbes le soignent.",
+  "fr": "Interromps le maléficieur, tue la souilleuse pour pouvoir soigner le boss, et tue les adds qui poursuivent le healer : leurs orbes soignent le boss.",
   "en": "Interrupt the hex caster, kill the defiler so the boss can be healed, and kill the adds chasing the healer: their orbs heal the boss.",
   "tags": [
    "boss",
    "heal",
    "interruption"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "8oo2DV7_K5U",
@@ -157,7 +164,8 @@
    "méta",
    "mythique+"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "8oo2DV7_K5U",
@@ -173,7 +181,8 @@
    "dk",
    "survie"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "8oo2DV7_K5U",
@@ -188,7 +197,8 @@
    "healer",
    "méta"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "8oo2DV7_K5U",
@@ -203,7 +213,8 @@
    "healer",
    "prêtre"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "JbqP-XJ-2Qc",
@@ -218,7 +229,8 @@
    "route",
    "buff"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "JbqP-XJ-2Qc",
@@ -230,16 +242,17 @@
    "Contrôler les petits (Maléfice du chaman, Assommer) avant de tirer les gros ours",
    "Amener les ours, y compris sur un boss",
    "Éviter de tuer les petits près d'un ours, ce qui le fait enrager",
-   "Garder l'apaisement du voleur pour un ours enragé"
+   "Utiliser le voleur pour retirer l’enrage d’un ours enragé"
   ],
-  "fr": "Contrôle les petits pour que les grands ours ne s'enragent pas : ils donnent alors du pourcentage sans danger. Un voleur peut apaiser celui qui s'enrage.",
-  "en": "Crowd control the cubs so the big bears do not enrage, making them free count. A rogue can soothe one that does.",
+  "fr": "Contrôle les petits pour que les grands ours ne s'enragent pas : ils donnent alors du pourcentage sans danger. Un voleur peut retirer l’enrage d’un ours.",
+  "en": "Crowd control the cubs so the big bears do not enrage, making them free count. A rogue can remove the enrage from one that does.",
   "tags": [
    "trash",
    "contrôle",
    "route"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "JbqP-XJ-2Qc",
@@ -260,7 +273,8 @@
    "funnel",
    "boss"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "zCmM6P12vrQ",
@@ -275,7 +289,8 @@
    "méta",
    "tank"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "zCmM6P12vrQ",
@@ -290,7 +305,8 @@
    "paladin",
    "talents"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "zCmM6P12vrQ",
@@ -306,7 +322,8 @@
    "mage",
    "évocateur"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "MFFFxXpkdwM",
@@ -329,7 +346,8 @@
    "talents",
    "poison"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "MFFFxXpkdwM",
@@ -351,7 +369,8 @@
    "burst",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "MFFFxXpkdwM",
@@ -366,7 +385,8 @@
    "battleground",
    "rotation de carte"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "Nkcjs-wgxPc",
@@ -389,7 +409,8 @@
    "talents",
    "zone"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Nkcjs-wgxPc",
@@ -411,7 +432,8 @@
    "rotation",
    "battleground"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Nkcjs-wgxPc",
@@ -432,7 +454,8 @@
    "drapeau",
    "focus"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "qPlg8o5soFo",
@@ -447,7 +470,8 @@
    "chaman",
    "talents héroïques"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "wsw7WdioLbI",
@@ -463,7 +487,8 @@
    "rotation",
    "PTR"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "wsw7WdioLbI",
@@ -479,7 +504,8 @@
    "rotation",
    "PTR"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "wsw7WdioLbI",
@@ -495,7 +521,8 @@
    "talents",
    "PTR"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "-ZSeUYGWF8c",
@@ -516,7 +543,8 @@
    "équipement",
    "écus"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "-ZSeUYGWF8c",
@@ -531,7 +559,8 @@
    "gouffres",
    "équipement"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "-ZSeUYGWF8c",
@@ -546,7 +575,8 @@
    "traque",
    "efficacité"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "-ZSeUYGWF8c",
@@ -561,7 +591,8 @@
    "équipement",
    "ensemble"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "dRGjviQEu2g",
@@ -584,7 +615,8 @@
    "équipement",
    "hebdomadaire"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "dRGjviQEu2g",
@@ -603,7 +635,8 @@
    "mythique+",
    "équipement"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "dRGjviQEu2g",
@@ -618,7 +651,8 @@
    "raid",
    "chambre-forte"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "rvnpMOoTMWI",
@@ -633,7 +667,7 @@
    "Arcane Blast",
    "1 point dans Arcane Subtlety, puis le second",
    "Terminer Arcane Concentration",
-   "Ensuite portée ou Improved Counterspell, Arcane Meditation, puis Présence spirituelle"
+   "Ensuite Arcane Wrath, puis portée et Improved Counterspell, Arcane Meditation et Présence spirituelle"
   ],
   "fr": "Ordre de talents orienté procs et économie de mana pour la montée de niveau en Arcanes.",
   "en": "Talent order built around procs and mana efficiency for Arcane leveling.",
@@ -642,7 +676,8 @@
    "talents",
    "leveling"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "rvnpMOoTMWI",
@@ -664,7 +699,8 @@
    "rotation",
    "leveling"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "rvnpMOoTMWI",
@@ -679,7 +715,8 @@
    "mage",
    "proc"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "rvnpMOoTMWI",
@@ -690,7 +727,7 @@
   "steps": [
    "Ouvrir avec Éclair de givre",
    "Lancer Déflagration des arcanes",
-   "Dépenser le proc Missile Barrage",
+   "Dépenser le proc Missile Barrage s’il se déclenche",
    "Relancer une Déflagration",
    "Nova de givre et prendre de la distance",
    "Lancer Projectiles des arcanes jusqu'à la chute des charges"
@@ -701,7 +738,8 @@
    "mage",
    "kiting"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "yNa_7B3bQko",
@@ -717,7 +755,8 @@
    "métiers",
    "leveling"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "yNa_7B3bQko",
@@ -732,7 +771,8 @@
    "or",
    "pêche"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "yNa_7B3bQko",
@@ -747,6 +787,7 @@
    "or",
    "économie"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  }
 ]

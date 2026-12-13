@@ -18,7 +18,8 @@
    "or",
    "leveling"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "c82NazjzRRQ",
@@ -33,7 +34,8 @@
    "monture",
    "réputation"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "5B0cZzPxGAs",
@@ -49,7 +51,8 @@
    "mana",
    "sorts"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "5B0cZzPxGAs",
@@ -65,7 +68,8 @@
    "chasseur",
    "contrôle"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "TzSiVKp_7Vo",
@@ -80,7 +84,8 @@
    "progression",
    "patch 12.1.7"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "3Ra1jbFb_8Y",
@@ -96,7 +101,8 @@
    "purge",
    "consommables"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "3Ra1jbFb_8Y",
@@ -112,7 +118,8 @@
    "composition",
    "druide"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "3Ra1jbFb_8Y",
@@ -126,7 +133,8 @@
   "tags": [
    "choix de classe"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "dQIL2QyMIh4",
@@ -142,7 +150,8 @@
    "raciaux",
    "alliance"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "dQIL2QyMIh4",
@@ -158,7 +167,8 @@
    "raciaux",
    "horde"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "8DST2L5Xsyc",
@@ -178,7 +188,8 @@
    "talents",
    "combat"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "8DST2L5Xsyc",
@@ -201,7 +212,8 @@
    "voleur",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "8DST2L5Xsyc",
@@ -223,7 +235,8 @@
    "voleur",
    "ouverture"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "8DST2L5Xsyc",
@@ -238,7 +251,8 @@
    "voleur",
    "poisons"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "8DST2L5Xsyc",
@@ -253,7 +267,8 @@
    "voleur",
    "statistiques"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "8DST2L5Xsyc",
@@ -269,7 +284,8 @@
    "raid",
    "armure"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "oK4-5hISXEc",
@@ -292,7 +308,8 @@
    "poisons",
    "quête"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "oK4-5hISXEc",
@@ -302,18 +319,19 @@
   "context": "WoW Forever, voleur, utilitaires et leveling, crochetage de 1 à 250 et plus",
   "steps": [
    "1-100 : Alther's Mill (Alliance) ou bateau pirate de la côte marchande au sud de Cabestan (Horde).",
-   "Vers 100-125 ou 150 : Zoram Strand en Orneval ; ou Bluegill Marsh aux Paluns (Alliance), Windshear Crag aux Serres-Rocheuses (Horde).",
+   "De 100 à 125-150 : Zoram Strand en Orneval ; puis, jusqu'à ce que les coffres passent au vert : Bluegill Marsh aux Paluns (Alliance) ou Windshear Crag aux Serres-Rocheuses (Horde).",
    "Ensuite : forteresse d'Angor dans les Terres ingrates, coffres du haut puis ceux du bas.",
-   "200-250 : Slag Pit aux Gorges des Vents brûlants, la carrière puis les baraquements.",
+   "200-250 : Slag Pit aux Gorge des Vents brûlants, la carrière puis les baraquements.",
    "Au-delà : porte de Shadowforge dans les Profondeurs de Rochenoire ou coffres de Tyr's Hand aux Maleterres de l'Est."
   ],
-  "fr": "Enchaîner les zones à coffres selon le niveau de compétence, jusqu'aux Terres ingrates puis aux Gorges des Vents brûlants.",
+  "fr": "Enchaîner les zones à coffres selon le niveau de compétence, jusqu'aux Terres ingrates puis aux Gorge des Vents brûlants.",
   "en": "Move between lockbox spots as your skill rises, ending in Badlands and Searing Gorge.",
   "tags": [
    "voleur",
    "crochetage"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "oK4-5hISXEc",
@@ -329,7 +347,8 @@
    "or",
    "pickpocket"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "oK4-5hISXEc",
@@ -344,7 +363,8 @@
    "voleur",
    "composants"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "oK4-5hISXEc",
@@ -359,7 +379,8 @@
    "voleur",
    "consommables"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "oK4-5hISXEc",
@@ -375,7 +396,8 @@
    "poisons",
    "contrôle"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "u5OVwu1PJ7Q",
@@ -395,7 +417,8 @@
    "talents",
    "finesse"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "u5OVwu1PJ7Q",
@@ -418,7 +441,8 @@
    "rotation",
    "saignement"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "u5OVwu1PJ7Q",
@@ -442,7 +466,8 @@
    "ouverture",
    "burst"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "u5OVwu1PJ7Q",
@@ -457,7 +482,8 @@
    "voleur",
    "donjon"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "u5OVwu1PJ7Q",
@@ -472,7 +498,8 @@
    "voleur",
    "poisons"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "l6bJ-pcX-h4",
@@ -481,14 +508,15 @@
   "title": "Ralentissement à dégâts : le retirer soi-même",
   "context": "retail, Mythique+ Midnight saison 2",
   "steps": [],
-  "fr": "Quand tu reçois un effet de ralentissement qui inflige des dégâts, retire-le avec ta propre capacité (Désengagement, Appel du tigre, Bénédiction de liberté, téléportation du Cercle démoniaque avec Combustion de l'âme) sans attendre la dissipation du soigneur.",
+  "fr": "Quand tu reçois un effet de ralentissement qui inflige des dégâts, retire-le avec ta propre capacité (Désengagement, Soif du tigre, Bénédiction de liberté, téléportation du Cercle démoniaque avec Brûlure d'âme) sans attendre la dissipation du soigneur.",
   "en": "When a damaging snare hits you, clear it yourself (Disengage, Tiger's Lust, Blessing of Freedom, Soulburn Demonic Circle teleport) instead of waiting for a dispel.",
   "tags": [
    "mythique+",
    "dissipation",
    "survie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "l6bJ-pcX-h4",
@@ -508,7 +536,8 @@
    "malédiction",
    "murder row"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "l6bJ-pcX-h4",
@@ -523,7 +552,8 @@
    "mythique+",
    "saignement"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "nN28Rxe40_Y",
@@ -539,7 +569,8 @@
    "défensifs",
    "survie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "nN28Rxe40_Y",
@@ -554,7 +585,8 @@
    "mythique+",
    "défensifs"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "nN28Rxe40_Y",
@@ -569,7 +601,8 @@
    "mythique+",
    "potion"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "nN28Rxe40_Y",
@@ -585,7 +618,8 @@
    "raid cooldown",
    "guerrier"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "nN28Rxe40_Y",
@@ -600,7 +634,8 @@
    "mythique+",
    "défensifs"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "nN28Rxe40_Y",
@@ -615,7 +650,8 @@
    "mythique+",
    "interruption"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "gNtDE2Klx0o",
@@ -635,7 +671,8 @@
    "route",
    "tank"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "gNtDE2Klx0o",
@@ -655,7 +692,8 @@
    "interruption",
    "trash"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "gNtDE2Klx0o",
@@ -675,7 +713,8 @@
    "bouclier",
    "mini-boss"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "gNtDE2Klx0o",
@@ -695,7 +734,8 @@
    "tank",
    "arène"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "gNtDE2Klx0o",
@@ -716,7 +756,8 @@
    "boss",
    "placement"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "gNtDE2Klx0o",
@@ -738,7 +779,8 @@
    "boss",
    "poison"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "gNtDE2Klx0o",
@@ -759,7 +801,8 @@
    "interruption",
    "peur"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "gNtDE2Klx0o",
@@ -780,6 +823,7 @@
    "boss",
    "charonus"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  }
 ]
