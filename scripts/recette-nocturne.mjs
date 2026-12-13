@@ -10,6 +10,8 @@
  *   PASSES       passes à faire, parmi fr-desktop, fr-mobile, en-desktop, en-mobile (défaut : les trois premières)
  *   MAX_PAGES    limite de pages par passe (essais)
  *   OUT_DIR      dossier du rapport (défaut recette-out)
+ *   CONCURRENCY  pages ouvertes en même temps (défaut 2 : le site tourne sur un petit serveur)
+ *   DELAY_MS     pause de chaque travailleur entre deux pages (défaut 1200 ms), pour étaler la charge
  *
  * Sortie : OUT_DIR/report.md, OUT_DIR/results.json, OUT_DIR/shots/*.png (pages en échec).
  * Gravité : bloquant (site fermé, 5xx, page qui ne charge pas), majeur (erreur JS, image cassée, requête en 4xx/5xx, page vide, texte-bouchon),
@@ -23,6 +25,9 @@ const ORIGIN = new URL(BASE).origin;
 const SECRET = process.env.CRON_SECRET || "";
 const OUT = process.env.OUT_DIR || "recette-out";
 const MAX = Number(process.env.MAX_PAGES || 0);
+const CONC = Math.max(1, Number(process.env.CONCURRENCY || 2));
+const DELAY = Number(process.env.DELAY_MS ?? 1200);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const PASSES = (process.env.PASSES || "fr-desktop,fr-mobile,en-desktop").split(",").map((s) => s.trim()).filter(Boolean);
 const VIEW = { desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 800 } };
 const UA = "1DIFF-recette/1.0 (contrôle automatique du site, GitHub Actions)";
@@ -142,16 +147,16 @@ async function checkHeader(browser, pass, dev, lang) {
 }
 
 async function checkLinks(browser, known, seen) {
-  const ctx = await newContext(browser, "desktop"); const todo = [...seen.keys()].filter((l) => !known.has(l) && !/^\/(connexion|api|_next|brand)/.test(l) && !/\.[a-z0-9]{2,4}$/i.test(l)).slice(0, 300);
+  const ctx = await newContext(browser, "desktop"); const todo = [...seen.keys()].filter((l) => !known.has(l) && !/^\/(connexion|api|_next|brand)/.test(l) && !/\/(joueurs|parties|profil|moi)(\/|$)/.test(l) && !/\.[a-z0-9]{2,4}$/i.test(l)).slice(0, 150);
   let i = 0; let checked = 0;
   async function w() {
     while (i < todo.length) {
-      const l = todo[i++];
+      const l = todo[i++]; await sleep(DELAY);
       try { const r = await ctx.request.get(BASE + l, { timeout: 30000, maxRedirects: 5 }); checked++; if (r.status() >= 400 && !(r.status() === 401 && isMembers(l) && !SECRET)) add(r.status() >= 500 ? "bloquant" : "majeur", "liens", l, `lien interne en HTTP ${r.status()} (trouvé sur : ${seen.get(l) ?? "?"})`); }
       catch (e) { add("majeur", "liens", l, `lien interne injoignable : ${String(e).slice(0, 80)}`); }
     }
   }
-  await Promise.all([w(), w(), w()]); await ctx.close(); return checked;
+  await Promise.all(Array.from({ length: CONC }, w)); await ctx.close(); return checked;
 }
 
 const t0 = Date.now();
@@ -171,13 +176,13 @@ for (const pass of PASSES) {
   async function worker() {
     const pg = await ctx.newPage();
     while (q.length && !stats.closed) {
-      const p = q.shift(); const r = await checkPage(pg, pass, dev, p, lang); stats.pages++;
+      const p = q.shift(); const r = await checkPage(pg, pass, dev, p, lang); stats.pages++; await sleep(DELAY);
       if (r.closed) stats.closed = true;
       r.links.forEach((l) => { if (!allLinks.has(l)) allLinks.set(l, p); });
     }
     await pg.close();
   }
-  await Promise.all([worker(), worker(), worker()]);
+  await Promise.all(Array.from({ length: CONC }, worker));
   await ctx.close();
   await checkHeader(browser, pass, dev, lang);
 }

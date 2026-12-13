@@ -3,7 +3,7 @@ name: Recette nocturne
 # Teste chaque nuit toutes les pages du site en ligne (sitemap, FR et EN, bureau et mobile), les boutons de l'en-tête, les liens internes
 # et les images, avec Playwright. Gratuit : aucun appel à Claude. Rapport en pièce jointe du lancement (recette-out/report.md, captures des
 # pages en échec) et dans une issue « Recette nocturne » (ouverte si ça casse, commentée puis fermée quand tout est vert).
-# Facultatif : secret CRON_SECRET (le même que sur Vercel) pour aussi tester les pages LoL et TFT réservées aux comptes.
+# Facultatif : secret CRON_SECRET (la valeur de CRON_SECRET dans /opt/1diff/.env du serveur ; à remettre à jour si on la change) pour aussi tester les pages LoL et TFT réservées aux comptes.
 # Lancement à la main : onglet Actions > Recette nocturne > Run workflow (on peut changer le site testé et les passes).
 
 on:
