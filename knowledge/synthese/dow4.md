@@ -1,6 +1,8 @@
 # Dawn of War 4 : synthèse
 
-Sources : 82 entrées tirées de 25 vidéos (chaînes VortiX, Swaggy, RTS_Papercut, KillerPigeon, Marinelord), fichiers `raw/dow4/lot-001.json` à `lot-003.json`. Les ids des vidéos sont entre crochets.
+> Conseils vérifiés contre les sous-titres des vidéos (pas contre l'image) : les entrées corrigées sont répercutées ici, les points douteux portent un (?).
+
+Sources : 82 entrées (dont 2 tirées d'une vidéo sur Dawn of War 1, mises à part en annexe) tirées de 25 vidéos (chaînes VortiX, Swaggy, RTS_Papercut, KillerPigeon, Marinelord), fichiers `raw/dow4/lot-001.json` à `lot-003.json`. Les ids des vidéos sont entre crochets.
 
 ## Comment lire les dates
 
@@ -14,7 +16,7 @@ Sources : 82 entrées tirées de 25 vidéos (chaînes VortiX, Swaggy, RTS_Paperc
 - Les bâtiments principaux (QG) ont plus de points de vie : il est plus dur de les détruire vite [cKIK-FItPnI]. Cela peut affaiblir le bunker rush et les attaques rapides sur la base (voir plus bas).
 - Les Nécrons ne peuvent plus se téléporter que sur leur propre matrice d'énergie [cKIK-FItPnI] [NNpPOGGXSU0].
 - Les stratagèmes tombent plus vite, donc ils sont plus durs à esquiver [cKIK-FItPnI].
-- Gravity Pulse (le « trou noir » nécron) se recharge plus lentement, presque deux fois plus [cKIK-FItPnI] [NNpPOGGXSU0].
+- Gravity Pulse (le « trou noir » nécron) : son temps de recharge a presque doublé [cKIK-FItPnI] [NNpPOGGXSU0].
 - Les Sicarian Ruststalkers (Adeptus Mechanicus) font moins de dégâts, surtout aux véhicules et aux bâtiments, percent moins l'armure et coûtent plus cher [15RFuvRvwuE].
 - La Précognition du Librarian ne coûte plus de points de commandement [15RFuvRvwuE].
 
@@ -49,7 +51,7 @@ Sources : 82 entrées tirées de 25 vidéos (chaînes VortiX, Swaggy, RTS_Paperc
 
 - Peu d'escouades mais très fortes, orientées mêlée [x4gCuXbTp3U].
 - Intercessors : prendre en priorité le lance-grenades auxiliaire. Les Assault Intercessors sautent sur les tireurs ennemis [yptLlSnlvQQ avant patch 1].
-- **Jeu véhicules** (surtout contre un adversaire lent comme les Nécrons) [yptLlSnlvQQ avant patch 1] : Chaplain, grosse économie, Outriders (motos) pour harceler et raser les bâtiments, Chaplain attaché aux motos (touche V). Tard : Gladiator Reaper (anti-infanterie) couvert par un Repulsor Executioner (contre presque tout).
+- **Jeu véhicules** [yptLlSnlvQQ avant patch 1] : Chaplain, Outriders (motos) pour harceler et raser les bâtiments, Chaplain attaché aux motos (touche V). Gros chars seulement avec une grosse économie, un bon contrôle de carte et un départ adverse très lent (par exemple les Nécrons) : tard, Gladiator Reaper (anti-infanterie) couvert par un Repulsor Executioner (contre presque tout).
 
 **Plan de jeu**
 
@@ -90,7 +92,7 @@ Sources : 82 entrées tirées de 25 vidéos (chaînes VortiX, Swaggy, RTS_Paperc
 **Plan de jeu**
 
 - Beaucoup d'escouades tôt et combats permanents pour monter le Waaagh!, au moins au niveau 4. Lancer le « Rokk » (nom incertain) dès qu'il est prêt. Au maximum de Waaagh!, les escouades de base sont gratuites [x4gCuXbTp3U].
-- Règle d'or : fortifier chaque point dès sa prise (bannière et une amélioration) [yptLlSnlvQQ].
+- Règle d'or : une bannière sur chaque point dès sa prise ; sur les points de réquisition seulement, ajouter une amélioration (mitrailleuse) [yptLlSnlvQQ].
 - Diviser la carte en deux couloirs, frapper le côté non défendu, reculer devant la masse adverse et pousser ailleurs. Ne jamais se battre à nombre égal [6jN6yCxjt8c] [yH87EKCjF2s].
 - Construire près des points pour les tenir. Préférer les unités aux défenses, chères [yH87EKCjF2s]. Exception : l'atelier Mekboy, moins cher, avec un bon canon et des recherches importantes (dégâts de mêlée d'abord) [6jN6yCxjt8c].
 - Finir avec le char et le dernier stratagème une fois en avance [6jN6yCxjt8c].
@@ -104,11 +106,10 @@ Sources : 82 entrées tirées de 25 vidéos (chaînes VortiX, Swaggy, RTS_Paperc
   1. Amélioration des Canoptek Scarabs et 2 escouades de Scarabs.
   2. Scarabs et Necron Warriors sur les points proches ; les Warriors au milieu comme ancre.
   3. 2 « Convergences of Dominion » (nom à vérifier), puis d'autres dès que la matrice le permet (environ 5 en 2 ou 3 vagues).
-  4. Skorpekh Lord seul sur un flanc pour nettoyer des points.
-  5. Tier 2, puis 3 escouades de Deathmarks.
-  6. Une galerie de résurrection bien placée.
-  7. Canoptek Wraiths comme ligne de front mobile.
-  8. Canoptek Foundry ; en fin de partie Monolith ou Shard of the Void Dragon.
+  4. Tier 2, puis 3 escouades de Deathmarks.
+  5. Une galerie de résurrection bien placée.
+  6. Canoptek Wraiths comme ligne de front mobile.
+  7. Canoptek Foundry ; en fin de partie Monolith ou Shard of the Void Dragon. Le Skorpekh Lord, très cher, ne vient qu'à ce stade, pour frapper les flancs : ne pas le sortir tôt.
 - **Ouverture économique, Chronomancien** [yptLlSnlvQQ avant patch 1] :
   1. Beaucoup de Scarabs pour prendre la carte.
   2. Étendre le domaine par des convergences tant que le gain affiché n'est pas nul.
@@ -170,7 +171,7 @@ Sources : 82 entrées tirées de 25 vidéos (chaînes VortiX, Swaggy, RTS_Paperc
 - Bladeguard Veterans (Space Marines) [x4gCuXbTp3U]. Canoptek Wraiths (Nécrons) [yptLlSnlvQQ]. Ruststalkers (Mechanicus, avant patch 1) [yptLlSnlvQQ]. Skitarii Rangers [x4gCuXbTp3U]. Stratagème Beast Snagga sur les tireurs arrière (Orks) [6jN6yCxjt8c].
 
 **Contre les Deathmarks (Nécrons)**
-- Réacteurs dorsaux ou motos, en passant par derrière ; ils se battent mal une fois atteints. Avis d'un joueur, en 2v2 [LY7PpBzAW24].
+- (?) Réacteurs dorsaux pour les atteindre : piste évoquée en direct, sans savoir si le joueur l'approuve. À vérifier en jeu [LY7PpBzAW24].
 
 **Contre les véhicules et blindés**
 - Space Marines : Eradicators [x4gCuXbTp3U].
@@ -179,8 +180,8 @@ Sources : 82 entrées tirées de 25 vidéos (chaînes VortiX, Swaggy, RTS_Paperc
 - Orks : Bomb Squigs contre un véhicule précoce, puis 4 ou 5 Squighog avec Monsta Huntas, Deffkoptas, recherche de pénétration d'armure [yH87EKCjF2s] [6jN6yCxjt8c]. Squighog Boyz sur un raccourci dédié, capacité en manuel, lances explosives lancées ensemble sur la même cible [kNElhRehpYY].
   - **Contradiction** : [yptLlSnlvQQ, avant patch 1] déconseille les Bomb Squigs, chers pour peu d'effet.
 
-**Contre l'infanterie lourde ou les grosses escouades**
-- Orks : Flash Gitz [yH87EKCjF2s]. Mechanicus : Electro-priests [yptLlSnlvQQ].
+**Contre les unités lourdes ou les grosses escouades**
+- Orks : Flash Gitz, infanterie anti-blindage, contre les unités lourdes [yH87EKCjF2s]. Mechanicus : Electro-priests [yptLlSnlvQQ].
 
 **Contre les défenses fixes (tourelles, bunkers)**
 - Orks : Boyz Fort posé tout près (environ 150 réquisition), puis Meganobz ou Flash Gitz [yH87EKCjF2s] [6jN6yCxjt8c].
@@ -244,9 +245,12 @@ Sources : 82 entrées tirées de 25 vidéos (chaînes VortiX, Swaggy, RTS_Paperc
 
 ---
 
-## Annexe : hors Dawn of War 4
+## Annexe : Dawn of War 1, pas Dawn of War IV
 
-- Dawn of War 1 [stHB1teM03A] : renforcer et armer ses escouades est souvent plus rentable qu'en former de nouvelles ; charger une escouade forte à distance pour la forcer au corps à corps. Mêmes idées que dans DoW 4, non reprises dans le corps.
+Ces deux conseils viennent d'une vidéo sur le premier Dawn of War [stHB1teM03A]. Ils ne sont pas repris dans les parties 1 à 3 et ne doivent pas être présentés comme des conseils Dawn of War IV.
+
+- Renforcer et armer ses escouades existantes est souvent plus rentable qu'en former de nouvelles.
+- Contre une escouade ennemie forte à distance : la charger pour la forcer au corps à corps.
 
 ---
 

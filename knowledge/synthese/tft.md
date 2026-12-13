@@ -1,5 +1,7 @@
 # Teamfight Tactics : synthèse des conseils vidéo
 
+**Vérification** : les conseils des lots 001 à 012 ont été vérifiés contre les sous-titres des vidéos (pas contre l'image des vidéos) ; les corrections sont reprises ici (détail dans `knowledge/verif/tft-lot-*.md`), aucune entrée n'a été jugée douteuse.
+
 Sources : 12 lots (`knowledge/raw/tft/lot-001.json` à `lot-012.json`), 89 vidéos de 28 chaînes : BunnyMuffins, BoxBox, scarra (lots 001 à 007), puis Broseph_Tech, dpei (seul ou avec MetaTFT), ExTIRIA, JakeskiTFT, Khomanov, Opesanec, Tacticians Institute, Upsetmax, Void_TFT, Everythingleague, Redox, TFTAcademy (avec Wasianiverson) et Wasianiverson (lots 008 et 009), puis Camarito_Gaming, CammyTFT, Catalyst, Grim_BG, IceNakama, leduck, Mika, PoroPopp, Send_TFT, SyphuVT, TFT_Guides et Subzeroark (lots 010 à 012, avec de nouvelles vidéos de dpei, Everythingleague, JakeskiTFT, Tacticians Institute et Wasianiverson).
 Les ids des vidéos sources sont entre crochets. Rien n'a été ajouté en dehors de ces entrées.
 
@@ -49,7 +51,7 @@ Repères de lecture :
 | Seraphine | 4 relances avant le carrousel du stage 2 (« au 2-3 » [Xn-JLXJjfTo]) ; sinon verrouillée toute la partie ; donne une unité après chaque combat ; gagne des capacités à chaque 3 étoiles du plateau, « superstar » avec quatre 3 étoiles | [b58kc-L5RJI] [hB5uzHsGrcU] [o2tIJqLHims] [E3629Zhnm8k] [ScopdvMOWvQ] [4LwZuDu5aBI] [Xn-JLXJjfTo] [0CseJ-zAMdw] |
 | Vladimir | ne laisser qu'une seule unité dans les deux rangées de devant ; au niveau 8 ; ne pas casser une grosse série pour lui | [E3629Zhnm8k] [b58kc-L5RJI] [Ktq7lylkP44] [4LwZuDu5aBI] [Bxh0Yu7W_gQ] |
 | Thresh | aligner des Classical (stage 3) ; « captiver » assez longtemps (250 ; « 275 secondes d'ennemis captivés » selon [Y7SnZQ0rAJQ]) ; Renata, qui captive trois ennemis, est la voie la plus rapide | [o2tIJqLHims] [E3629Zhnm8k] [4LwZuDu5aBI] [aONVtkZ8_t8] [Y7SnZQ0rAJQ] |
-| Samira | objets sur une unité Classical | [aONVtkZ8_t8] |
+| Samira | deux objets sur une unité Classical (un objet complet et un composant suffisent) | [aONVtkZ8_t8] |
 | Zac | 5 champions uniques Beach Pop ou Juggernaut (par ex. sur une manche neutre) ; « Rock » (?) cité une fois | [o2tIJqLHims] [E3629Zhnm8k] [TXEgXmQ2RXY] [aONVtkZ8_t8] |
 | Vayne | Trickshots, niveau 7 ; Gnar 2 et Olaf 2 (plus Samira) ; « cinq étoiles uniques Rock ou Trickshot » | [E3629Zhnm8k] [hB5uzHsGrcU] [3RyUVtr2ZOQ] [ScopdvMOWvQ] [TXEgXmQ2RXY] [FDhy4VXuLWo] |
 | Kayle | quatre unités Pentakill au niveau 7 (« Pentakill ou Swift Striker différents » selon [GVsf19bGKMw]) | [Ktq7lylkP44] [GVsf19bGKMw] |
@@ -59,7 +61,7 @@ Repères de lecture :
 | Sona (7 coût) | 20 cumuls de Collab (environ 7 tours avec 3 Collab), puis niveau 10 : elle apparaît gratuitement en boutique | [GeyEWKAsDo4] |
 | Jinx, Alune, Vayne, Kayle | 4 or débloqués au niveau 7 | [hB5uzHsGrcU] |
 | Alune | 4 champions Heartsteel ou Prodigy différents avant 4-1 | [E3629Zhnm8k] [3RyUVtr2ZOQ] [FDhy4VXuLWo] |
-| Alistar | Chain Vest (cotte de mailles) sur une unité de la ligne arrière (lanceur ou tireur) au niveau 7 ; astuce : faire Alistar et Pyke (85 or en fin de combat au niveau 7) sur la manche de monstres 3-7 pour ne pas sacrifier un combat contre un joueur [Y7SnZQ0rAJQ] | [aONVtkZ8_t8] [Y7SnZQ0rAJQ] |
+| Alistar | Chain Vest (cotte de mailles), ou un objet qui en contient [aONVtkZ8_t8], sur une unité de la ligne arrière (lanceur ou tireur) au niveau 7 ; astuce : faire Alistar et Pyke (85 or en fin de combat au niveau 7) sur la manche de monstres 3-7 pour ne pas sacrifier un combat contre un joueur [Y7SnZQ0rAJQ] | [aONVtkZ8_t8] [Y7SnZQ0rAJQ] |
 | Taliyah | une unité de chaque coût (1 à 5) en même temps sur les cases Beach Pop ; astuce : Vladimir débloqué sert de 5 or | [E3629Zhnm8k] [aONVtkZ8_t8] [Bxh0Yu7W_gQ] |
 | Kobuko | Ziggs 2 étoiles avec un objet (« un composant » selon [aONVtkZ8_t8]) | [o2tIJqLHims] [ScopdvMOWvQ] [4LwZuDu5aBI] [aONVtkZ8_t8] |
 | Lulu | 10 sorts Hyperpop | [aONVtkZ8_t8] [lMQpumDNy2E] |
@@ -69,7 +71,7 @@ Repères de lecture :
 | Tibbers | objet posé sur Annie tôt | [1PWkemd94X0] |
 | Wukong, Janna, Lee Sin | à partir de Xayah en jeu : dégâts (Wukong), 25 or d'intérêts (Janna ; « 20 » selon [Eb8UFdtuNFo]), 40 dégâts aux joueurs (Lee Sin) | [Bxh0Yu7W_gQ] [aONVtkZ8_t8] [Eb8UFdtuNFo] |
 | Rakan | perdre 3 combats d'affilée au niveau 8, passer 9, puis gagner 4 combats d'affilée | [aONVtkZ8_t8] |
-| Baron (Nashor) | via Malzahar : 65 000 dégâts avec Malzahar [Xn-JLXJjfTo], puis les cinq instruments apparus en boutique ; leur rareté suit les cotes de boutique, le dernier demande souvent le niveau 8 ; prend deux places | [aONVtkZ8_t8] [Xn-JLXJjfTo] |
+| Baron (Nashor) | via Malzahar : 65 000 dégâts avec Malzahar [Xn-JLXJjfTo] (60 000 selon [aONVtkZ8_t8]), puis les cinq instruments apparus en boutique ; leur rareté suit les cotes de boutique, le dernier demande souvent le niveau 8 ; prend deux places [Xn-JLXJjfTo] | [aONVtkZ8_t8] [Xn-JLXJjfTo] |
 | Akali (KDA) | citée comme débloquée, condition non donnée | [8NMD1qPGYEs] |
 
 **Règles des déblocages** [Bxh0Yu7W_gQ] [QDD027IzAPY] [aONVtkZ8_t8]
@@ -79,9 +81,9 @@ Repères de lecture :
 
 **Vayne Trickshot (fast 8, palier S)** [o2tIJqLHims] [E3629Zhnm8k] [3RyUVtr2ZOQ] [ScopdvMOWvQ] [TXEgXmQ2RXY] [1rIfonrUqTY] [FDhy4VXuLWo]
 - Ouverture : Gnar (avec Guinsoo's Rageblade) et un Juggernaut comme Olaf ; Pentakill + Juggernaut avec un Trickshot [3RyUVtr2ZOQ] [TXEgXmQ2RXY] [FDhy4VXuLWo]. Garder les objets sur Gnar 2 jusqu'au stage 4 tant que Vayne est 1 étoile [ScopdvMOWvQ].
-- Unités : Trickshots devant et derrière, Juggernauts (4 Juggernaut + 3 ou 4 Trickshot [1rIfonrUqTY]), Yorick et Zac en tanks (Yorick plutôt que Zac si Pentakill est actif [FDhy4VXuLWo]) ; Samira débloquée tôt comme carry temporaire.
+- Unités : quatre Trickshot derrière et quatre Juggernaut devant, Yorick tank principal [E3629Zhnm8k] (4 Juggernaut + 3 ou 4 Trickshot [1rIfonrUqTY]), Yorick et Zac en tanks (Yorick plutôt que Zac si Pentakill est actif [FDhy4VXuLWo]) ; Samira débloquée tôt comme carry temporaire.
 - Objets Vayne : Guinsoo's Rageblade obligatoire [3RyUVtr2ZOQ] (ou Red Buff [1rIfonrUqTY]), Kraken Slayer, Giant Slayer, Infinity Edge, Last Whisper, Deathblade selon les sources [ScopdvMOWvQ] [TXEgXmQ2RXY] [FDhy4VXuLWo]. Draven : Last Whisper ; Pyke : Edge of Night [TXEgXmQ2RXY]. Tank : Gargoyle Stoneplate, Crownguard, Spirit Visage [ScopdvMOWvQ]. Prendre des augments d'objets ; en attendant Vayne, Kai'Sa, Samira ou Nami portent ses objets.
-- Jeu : économiser 85 or pour Pyke (au plus tard 4-1 [3RyUVtr2ZOQ]) ; variante : rester niveau 7 en 4-2 et 4-3, accepter deux défaites, puis niveau 8 en 4-5 et relancer, ce qui demande d'avoir gardé des PV [TXEgXmQ2RXY]. Au niveau 8, Pyke donne Renegade à Graves et Zac apporte Beach Pop [ScopdvMOWvQ].
+- Jeu : économiser 85 or pour Pyke (au plus tard 4-1 [3RyUVtr2ZOQ]) avant le niveau 8, surtout avec Graves ; en version 4 Trickshot, on peut attendre le niveau 9 [o2tIJqLHims] ; variante : rester niveau 7 en 4-2 et 4-3, accepter deux défaites, puis niveau 8 en 4-5 et relancer, ce qui demande d'avoir gardé des PV [TXEgXmQ2RXY]. Au niveau 8, Pyke donne Renegade à Graves et Zac apporte Beach Pop [ScopdvMOWvQ].
 - Variantes : Graves avec un objet (Sterak's, Hand of Justice, Edge of Night, Deathblade) ou quatre Trickshot [3RyUVtr2ZOQ] ; avec des objets de combattant, Graves et Taric remplacent Draven et Braum [1rIfonrUqTY].
 - Fin : Twisted Fate (anti-soin, à côté de Vayne) au niveau 9 ; Vi 2 étoiles comme condition de victoire ; remplacer Gnar et Olaf par Twisted Fate et Vi [ScopdvMOWvQ] [TXEgXmQ2RXY] [1rIfonrUqTY].
 - Très régulière, vise le top 4 ou le top 2 ; plafond limité au niveau 9 [3RyUVtr2ZOQ] ; jouable depuis une série de défaites, les augments de combat permettent de gagner [FDhy4VXuLWo]. L'augment Royalties est très fort ici [E3629Zhnm8k].
@@ -89,7 +91,7 @@ Repères de lecture :
 **Reroll Bodyguard : Jax, Nasus, Seraphine (reroll 2 or, palier S)** [o2tIJqLHims] [hB5uzHsGrcU] [gXHU5aacXdA] [1rIfonrUqTY]
 - Rôles : Nasus tanke, Jax porte, Seraphine apporte l'utilité (son sort touche tout le plateau [gXHU5aacXdA]).
 - Objets Jax : Spear of Shojin (très fort tôt), Titan's Resolve, Bloodthirster. Seraphine : Spear of Shojin, Void Staff, Morellonomicon [gXHU5aacXdA] ou Blue Buff, Shroud et brûlure [1rIfonrUqTY]. Nasus : les restes de tank.
-- Jeu : prendre un augment de relances ou de copies [o2tIJqLHims], ou d'économie en priorité puis d'objets [gXHU5aacXdA] [1rIfonrUqTY] ; niveau 6 à 3-2 avec Seraphine et 5 Bodyguard, relancer ; viser Jax, Seraphine, Nasus et un 1 or (Lillia ou Kennen) à 3 étoiles ; après les 3 étoiles, niveau 7 et 6 Bodyguard ; au niveau 8, ajouter un 5 or trouvé.
+- Jeu : prendre un augment de relances ou de copies [o2tIJqLHims], ou d'économie en priorité puis d'objets [gXHU5aacXdA] [1rIfonrUqTY] ; niveau 6 à 3-2 avec Seraphine et 5 Bodyguard, relancer ; viser Jax, Seraphine, Nasus et un 1 or (Lillia ou Kennen) à 3 étoiles ; après les 3 étoiles, niveau 7 et 6 Bodyguard ; au niveau 8, ajouter Vi si on la trouve (au carrousel par exemple) [o2tIJqLHims].
 - Variante [gXHU5aacXdA] : niveau 4 après les Krugs, chercher Lillia et Kennen, niveau 5 et slow roll au-dessus de 50 or, niveau 6 dès Kennen ou Lillia 3 étoiles. Plateau : Kennen, Lillia, Cassiopeia, Leona, Nasus, Jax, Seraphine, puis Vi.
 - Seraphine très disputée et Jax avec un artefact : remplacer Seraphine par Renata (Archangel's Staff, Blue Buff, Spear of Shojin ou Hextech Gunblade) ; sans artefact, changer de compo [gXHU5aacXdA].
 - Un emblème Bodyguard (poêle + Chain Vest) donne 6 Bodyguard dès le niveau 6.
@@ -103,7 +105,7 @@ Repères de lecture :
 
 **Reroll Qiyana puis Evelynn (Renegade, reroll 2 puis 3 or, palier S)** [o2tIJqLHims] [hB5uzHsGrcU] [FDhy4VXuLWo]
 - Objets Qiyana : Edge of Night dès 2-1, puis Hand of Justice ou Deathblade.
-- Jeu : niveau 6, relancer pour Qiyana et Gragas 2 étoiles ; refaire l'économie ; avec 8 copies et beaucoup d'or, niveau 7 pour Evelynn.
+- Jeu : niveau 6, relancer pour Qiyana et Gragas 2 étoiles ; refaire l'économie ; avec huit copies de Qiyana et de Gragas et beaucoup d'or, niveau 7 pour Evelynn.
 - Placement : Gragas à gauche à côté des porteurs, unités secondaires à droite.
 - Une Qiyana en début de partie oriente vers ce reroll [hB5uzHsGrcU].
 - Version depuis True Damage [FDhy4VXuLWo] : Gragas tank principal, double carry Qiyana et Evelynn, ajouter Cassiopeia puis Graves, plus tard Leona à la place de Kennen. Si quelqu'un joue KDA, remplacer par Samira et Nasus ; sinon pivoter sur Graves depuis une Qiyana 2 étoiles. Jugé fort et sous-estimé (contrairement à Yasuo Yone).
@@ -115,7 +117,7 @@ Repères de lecture :
 - Garder Jazz ; débloquer Smeech (?) avec Mel, Lucian ou Ezreal ; trois dernières places : Yone, Nunu, Thresh (si 2 étoiles), sinon Rell, Cassiopeia, Nasus [FDhy4VXuLWo].
 - Si les objets vont à un 4 or débloquable, monter vite niveau 7 et l'utiliser comme carry temporaire [E3629Zhnm8k].
 - Fast 9 flexible [gqqdxtTkXCM] : choisir les carrys selon les objets ; au roll down, prendre toute amélioration de première ligne, ne pas payer pour monter des unités arrière sans objets (Bard, Lucian) ; trois objets sur un tank, le carry et le second carry ; anti-soin et réduction d'armure. Une Zeri 1 étoile bien protégée peut valoir mieux qu'une Zeri 2 étoiles mal protégée.
-- Objets [gqqdxtTkXCM] : Zeri et Vladimir génération de mana (Shojin) ; double Shojin correct sur Zeri, dont le premier sort vole de l'AD à chaque cible et le second achève souvent ; Vi ou Smeech objets de combattant (Bloodthirster, Sterak's, Titan's) ; Rell armure et résistance magique. Vi vaut environ 80 % de Smeech : la jouer si Smeech coûte trop cher à débloquer ou si la ligne est disputée.
+- Objets [gqqdxtTkXCM] : Zeri et Vladimir génération de mana (Shojin) ; double Shojin correct sur Zeri, dont le premier sort vole de l'AD à chaque cible et le second achève souvent ; Vi ou Smeech objets de combattant (Bloodthirster, Sterak's, Titan's) ; Rell armure et résistance magique. Vi vaut environ 80 % de Smeech en dégâts bruts : la jouer, avec les mêmes objets de combattant, si Smeech coûte trop cher ou est trop difficile à débloquer.
 - Préparer Smeech [GeyEWKAsDo4] : dès le stage 4, garder sur le banc les unités qui ajoutent des traits (deux ou trois traits : K'Sante, Sett, Yone pour Heartsteel ; Rell, Mel pour R&B), décider à l'avance qui retirer (d'abord les uniques aux traits inactifs), monter niveau 9 en 4-7 (manche neutre, on peut retirer le carry un tour), chercher les manquants seulement une fois au 9. La manche PvE ne laisse que 20 secondes : résoudre le puzzle deux à cinq tours avant.
 - Quand y aller [GeyEWKAsDo4] : la win streak est le moyen le plus sûr ; envisager le fast 9 en arrivant au stage 4 avec plus de 80-85 PV et beaucoup d'or ; augment d'économie en 4-2 si besoin ; garder 60 à 80 or après la montée. Forcer le 9 avec un augment ou une rencontre d'or est plus risqué.
 
@@ -137,7 +139,7 @@ Repères de lecture :
 **Ahri (+ Alune ou Mel, Choreographer)** [E3629Zhnm8k] [3RyUVtr2ZOQ] [ScopdvMOWvQ] [TXEgXmQ2RXY] [4LwZuDu5aBI] [FDhy4VXuLWo]
 - Départ AP ou KDA ; ouverture Ziggs et Kobuko avec un Swift Striker, un Arcanist ou un Frontman (Swain, Galio), possible depuis une série de défaites [FDhy4VXuLWo] ; ou Neeko et Lillia pour débloquer Alune [3RyUVtr2ZOQ].
 - Ahri : Spear of Shojin et Jeweled Gauntlet indispensables [3RyUVtr2ZOQ] [FDhy4VXuLWo] ; Rabadon, ou Archangel's Staff et Blue Buff [TXEgXmQ2RXY] ; mana et critique (Nashor's Tooth, Blue Buff) plutôt qu'amplification, car Choreographer en donne déjà [4LwZuDu5aBI].
-- Alune : Red Buff avec les arcs restants [3RyUVtr2ZOQ] ; Mel porte l'utilitaire [TXEgXmQ2RXY] [4LwZuDu5aBI].
+- Version avec Alune : Red Buff avec les arcs restants, car Malzahar réduit déjà la résistance magique (Void Staff dans la version avec « Yumi » (?)) [3RyUVtr2ZOQ] ; Mel porte l'utilitaire [TXEgXmQ2RXY] [4LwZuDu5aBI].
 - Un seul tank 4 or équipé : Garen (Gargoyle Stoneplate, Warmog's ou Sterak's, Crownguard) ou Leona, celui qui est 2 étoiles [3RyUVtr2ZOQ] [TXEgXmQ2RXY] [4LwZuDu5aBI].
 - Malzahar réduit déjà la résistance magique : pas de Void Staff, plutôt du mana sur Ahri ; si un Void Staff est forcé, jouer la version Amumu [ScopdvMOWvQ] [E3629Zhnm8k].
 - Relancer au niveau 8 jusqu'à Ahri 2 et un tank ; au niveau 9, 9 traits pour Smeech (ajouter un Swift Striker ou un Hitmaker comme Senna), puis Viego ; légendaires Viego et Yone, sinon Nidalee et Dr. Mundo [TXEgXmQ2RXY] [4LwZuDu5aBI] [FDhy4VXuLWo]. Prévoir l'anti-soin.
@@ -150,6 +152,7 @@ Repères de lecture :
 - Partir avec au moins une larme, ou en lose streak pour en prendre au carrousel.
 - Aurora est le carry principal (pas Locke) : lui donner les objets de carry avant tout, même 1 étoile ; Spear of Shojin ou Blue Buff + objets AP, Morellonomicon, Rabadon ; d'abord mana et utilitaire, puis remplacer l'utilitaire par des dégâts [o2tIJqLHims] [Ktq7lylkP44] [1rIfonrUqTY].
 - Alistar : d'abord de la vie pour activer son seuil de durabilité, puis du mana (Protector's Vow, Warmog's, Spirit Visage) [o2tIJqLHims] [3RyUVtr2ZOQ] [1rIfonrUqTY]. Seuil en PV bonus : voir « Contradictions ».
+- Duo de porteurs Aurora et Locke selon [o2tIJqLHims] ; Locke : Thief's Gloves possibles [o2tIJqLHims].
 - Débloquer Pyke (85 or) avant de relancer. Avec Swift Striker et Jazz [Ktq7lylkP44].
 - Placement : voir section 3 (Contres). La compo gagne quand les rerolls faiblissent [Ktq7lylkP44].
 
@@ -169,13 +172,13 @@ Repères de lecture :
 - Bon départ : environ trois Neeko et deux Lillia, ou un augment KDA / de relances ; de préférence non disputé [ScopdvMOWvQ] [8NMD1qPGYEs]. Sans le bon augment, l'ouverture gagne peu de manches [FDhy4VXuLWo].
 - Les paliers comptent le total d'étoiles des KDA, pas leur nombre [73QN8dBOG2M] [E3629Zhnm8k] [pJdJBbtbA-o] [QDD027IzAPY] ; chaque palier ajoute un effet (moins de mana, boucliers, vitesse d'attaque, étourdissement, brûlure des PV max) [pJdJBbtbA-o] ; viser 13 étoiles pour étourdir tout le plateau adverse [ScopdvMOWvQ]. Seraphine est indispensable.
 - Jeu : 4 relances avant le carrousel pour Seraphine ; relancer au niveau 5 pour Neeko et Lillia 3 étoiles, puis niveau 6 pour Gragas et Seraphine 3 étoiles ; Evelynn 3 étoiles (vrai carry) au niveau 7 [ScopdvMOWvQ], seulement avec beaucoup de copies [o2tIJqLHims]. Toujours jouer Ekko [FDhy4VXuLWo] ; Ahri inutile, ajouter Akali une fois débloquée [8NMD1qPGYEs].
-- Objets : Gragas seul tank avec Gargoyle Stoneplate (ou Crownguard, Warmog's), à poser tôt [8NMD1qPGYEs]. Seraphine : Spear of Shojin, Void Staff, Morellonomicon, appliqués à tous [ScopdvMOWvQ] [8NMD1qPGYEs]. Neeko carry (+1 AP par élimination) : Jeweled Gauntlet, Spear of Shojin, Guardbreaker ; Ionic Spark [T6IZisp6bUk]. Akali : Edge of Night, Bloodthirster, Infinity Edge (inutile avec Jeweled Lotus), Sterak's Gage [8NMD1qPGYEs].
+- Objets : Gragas seul tank avec Gargoyle Stoneplate (ou Crownguard, Warmog's), à poser tôt [8NMD1qPGYEs]. Seraphine : Spear of Shojin, Void Staff, Morellonomicon, appliqués à tous [ScopdvMOWvQ] [8NMD1qPGYEs]. Neeko carry (+1 AP par élimination) : Jeweled Gauntlet, Spear of Shojin, Guardbreaker ; Ionic Spark [T6IZisp6bUk]. Akali : Edge of Night, Bloodthirster, Infinity Edge (pas nécessaire avec Jeweled Lotus), Sterak's Gage [8NMD1qPGYEs].
 - Placement : Gragas placé pour prendre le focus, Akali à l'autre bout du plateau [8NMD1qPGYEs].
 - Augment Star Power : chaque KDA monté 2 étoiles donne un KDA gratuit [T6IZisp6bUk].
 - Version Neeko et Seraphine [0CseJ-zAMdw, première semaine] : ouvrir K/DA + Bodyguard (Lillia, Kennen, Ekko, Gragas) ; relancer au niveau 5 pour Neeko et Lillia 3 étoiles, puis niveau 6 pour Seraphine et Gragas ; quatre 3 étoiles pour la superstar de Seraphine, viser 15 étoiles K/DA. Neeko : Blue Buff ou Shojin, puis Jeweled Gauntlet et Striker's Flail (Rabadon en dépannage), à poser tôt pour qu'elle accumule ; Gragas Gargoyle Stoneplate, Crownguard, Warmog's ; Seraphine utilitaire. Augment Chalice of Power utile ; emblème K/DA sur Seraphine très fort. Ouverture faible (défaites, peu de paires) : aligner Seraphine pour générer des champions, ou les seuils K/DA s'il faut sauver des PV.
 - 13 étoiles K/DA étourdissent environ 1,5 seconde [Xn-JLXJjfTo] ; K/DA s'active à 3 étoiles [HROBtSFd_Dk].
 - Augment prismatique K/DA [9ZnYZft4q7E, playtest] : quête à 21 étoiles K/DA (1 coût à 3 étoiles, Gragas et Kai'Sa 3 étoiles ou Samira avec emblème, 4 coûts K/DA à 2 étoiles) ; ensuite les membres K/DA montent peu à peu à 4 étoiles ; le niveau 10 n'est pas obligatoire.
-- Neeko 4 étoiles [xVvj94yN8Wc, set déduit, partiel] : avec une très bonne économie, garder Neeko (1 AP par élimination, sans limite annoncée), K/DA pour réduire son mana, traits de tank et un soutien qui donne de l'AP à l'équipe, monter 9 puis 10 plutôt que relancer beaucoup ; ne pas laisser une récompense à accumuler faire perdre la partie.
+- Neeko 4 étoiles [xVvj94yN8Wc, set déduit, partiel] : avec une très bonne économie, garder Neeko (1 AP par élimination, sans limite annoncée), K/DA pour réduire son mana, traits de tank et un soutien qui donne de l'AP à l'équipe, monter 9 puis 10 plutôt que relancer beaucoup.
 - Version Akali et Seraphine (niveau 8 en 5-2) : voir « K/DA Rising Stars » [d3xqZaTejhA] ; objets d'Akali différents de [8NMD1qPGYEs] (Hand of Justice, Edge of Night, Red Buff).
 - Faible au début, très forte en fin de partie [ScopdvMOWvQ] ; facile en win streak [8NMD1qPGYEs] ; bonne compo pour apprendre le set [gjeBnDq_KtQ] [pJdJBbtbA-o].
 - Contradiction sur le niveau de relance : voir « Contradictions ».
@@ -192,8 +195,8 @@ Repères de lecture :
 - Depuis un début Slayer ou mêlée : poser Last Whisper ou Sterak's. Zac tank principal, Pyke indispensable ; réduction d'armure, Sterak's, Deathblade.
 - Graves profite énormément des artefacts (Titanic Hydra, Wit's End). Plafond : Pyke et Vi 2 étoiles ; dernière place libre.
 
-**Yone Rageblade puis Jazz Jinx** [FDhy4VXuLWo]
-- Ouvrir avec 3 Ionic Spark seulement avec Guinsoo's Rageblade pour Yone, puis Infinity Edge et Last Whisper.
+**Yunara Rageblade puis Jazz Jinx** [FDhy4VXuLWo]
+- Ouvrir avec 3 Ionic Spark seulement avec Guinsoo's Rageblade pour Yunara (« Yone » dans les sous-titres), puis Infinity Edge et Last Whisper.
 - Niveau 8 : pivoter sur Jazz Jinx avec Yuumi, Mel, Shyvana, Galio et transférer les objets sur Jinx ; Yuumi « meilleur carry », Mel porte mieux le Morellonomicon.
 - Très régulière pour le top 4, gagne rarement.
 
@@ -231,7 +234,7 @@ Repères de lecture :
 - Draven rapporte de l'or à chaque manche : l'acheter vite et lui transférer les objets du porteur temporaire [HN7ZZkWcoXI].
 - Objets à accumulation : Guinsoo's Rageblade, Titan's Resolve, Kraken Slayer, si la ligne de devant tient [HN7ZZkWcoXI] ; ou un objet radiant [2zvcn8j7qug].
 - Fast 9 quand tout s'aligne : économie, gros objet sur Draven, puis front 2 étoiles (ex. Taric pour Vanguard) [2zvcn8j7qug].
-- Trait « Warpath » (?) : si tu ne peux pas l'encaisser avant que les autres montent en puissance, garde l'économie et vise le niveau 9 [4gjZ-hAMaAM].
+- Trait « Warpath » (?) : si tu ne peux pas l'encaisser avant que les autres montent en puissance, ne force pas : sacrifie les rounds, garde ton or et vise le niveau 9 [4gjZ-hAMaAM].
 
 **Compos avec augment de héros (toutes en reroll, visent surtout le top 4)** [1PWkemd94X0] [vLay65P_iCQ]
 - Règle : ne le prendre que si la compo est bonne dans la méta, si tu as déjà des copies (trois pour un 1 or) et de bons objets.
@@ -289,7 +292,7 @@ Repères de lecture :
 
 **Objets par rôle** [PJ5hfSRgrUk, avis PBE avant sortie]
 - Carry AD : base Infinity Edge + Last Whisper, plus Guinsoo's Rageblade, Deathblade ou Shojin ; Deathblade très bon sans AD venant des traits (Graves, Jhin).
-- Carry AP : base Blue Buff, Jeweled Gauntlet, Striker's Flail ; Shojin dépasse Blue Buff sur un porteur à forte vitesse d'attaque (Zeri) ; Rabadon surtout sans AP venant des traits (Ahri, Malzahar).
+- Carry AP : base Blue Buff, Jeweled Gauntlet, Striker's Flail ; Shojin dépasse Blue Buff sur un porteur à forte vitesse d'attaque (Zeri) ; Rabadon surtout avec peu ou pas d'AP venant des traits (Ahri, Malzahar, qui en reçoit un peu de Composer).
 - Carry de mêlée : Bloodthirster et Titan's Resolve (après leurs buffs), souvent avec Sterak's ; Quicksilver et Edge of Night derrière.
 - Tank : Gargoyle Stoneplate + Crownguard (surtout tanks à soins ou boucliers) ; Warmog's pour les sorts qui dépendent des PV ; Spirit Visage pour tous ; Dragon's Claw jugé très faible (voir « Contradictions »).
 - Objets à poser tôt sans engagement : Shojin et objets de tank [UP5lMYh9c5M] ; Edge of Night et Red Buff avant de choisir entre les compos Akali [d3xqZaTejhA].
@@ -299,7 +302,7 @@ Repères de lecture :
 **Bases**
 - Chaque tranche de 10 or gardée rapporte 1 or d'intérêt, jusqu'à 5 or à 50 or. Les séries (victoires ou défaites) donnent de l'or bonus [-O-m1dNGMcY]. Dépenser surtout l'or au-dessus de 50 ; si l'on perd, perdre en série [QDD027IzAPY].
 - Niveau 7 à 8 : 60 XP, soit 4 or de plus « qu'avant » [QDD027IzAPY].
-- Niveau de relance selon le coût visé : 1 or au niveau 5 au plus, 2 or au 6, 3 or au 7, 4 or au 8, 5 or au 9. Choisir des porteurs de coût proche pour les trouver ensemble [-O-m1dNGMcY] [HROBtSFd_Dk].
+- Niveau de relance selon le coût visé : 1 or au niveau 5, 2 or au 6, 3 or au 7, 4 or au 8, 5 or au 9. Choisir des porteurs de coût proche pour les trouver ensemble [-O-m1dNGMcY] [HROBtSFd_Dk].
 
 **Plan des trois premiers stages** [HROBtSFd_Dk]
 - Stage 1 : acheter les paires (une 1 étoile se revend au prix plein). Stage 2 : aligner les meilleures 2 étoiles et un ou deux petits traits.
@@ -348,7 +351,7 @@ Repères de lecture :
 
 **Règles d'or** [b58kc-L5RJI] [OfS9dXKlau0] [vLay65P_iCQ]
 - Monter au niveau 6 ou plus seulement s'il reste au moins 30 or, sauf déblocage clé ou série à garder [b58kc-L5RJI]. Si un achat d'XP fait chuter l'économie, attendre un tour [OfS9dXKlau0].
-- Ne pas descendre sous 10 or tant qu'il reste plus de deux défaites de marge [b58kc-L5RJI].
+- Ne pas descendre sous 10 or tant qu'il reste plus de deux défaites de marge : en dessous, l'intérêt devient très dur à reconstruire [b58kc-L5RJI].
 - Beaucoup de paires (surtout sur des unités équipées) : relancer même hors plan [b58kc-L5RJI].
 - Descendre à 40 or ne coûte qu'un palier d'intérêt : si cela rapproche d'un 3 étoiles, tout dépenser, sinon s'arrêter [vLay65P_iCQ].
 - Boutiques ratées et plateau faible : relancer fort pour quelques 2 étoiles et sauver des PV, puis viser un classement correct [vLay65P_iCQ].
@@ -378,7 +381,7 @@ Repères de lecture :
 - **Lobby AD ou AP** : Bramble Vest sur le tank (Yorick) contre l'AD, Dragon's Claw contre l'AP [1rIfonrUqTY]. Lobby très AD : Bramble Vest tôt, ses dégâts sont forts quand on subit surtout des auto-attaques [PJ5hfSRgrUk].
 - **Unité qui vise l'ennemi le plus éloigné** : placer un bloqueur sur la trajectoire de ton carry [gjeBnDq_KtQ, PBE].
 - **Te protéger d'un joueur qui conteste ton carry** : si tu risques de l'affronter en finale, garder des copies sur le banc pour l'empêcher de monter [GUKWe1dQCG8].
-- **Équipes qui se soignent / tanks** : prévoir anti-soin (Sunfire Cape, Evenshroud, Morellonomicon, Red Buff, partenaire de Twisted Fate) et réduction de résistance (Ionic Spark, Void Staff, Last Whisper, Evenshroud, Malzahar) [-O-m1dNGMcY] [1PWkemd94X0] [o2tIJqLHims] [TXEgXmQ2RXY] [ScopdvMOWvQ]. Avec un carry AP, vérifier qu'on réduit la résistance magique ; ne pas cumuler l'anti-soin en double [tfjy3FDGeq8]. Construire ces objets utilitaires avant les objets de carry [1rIfonrUqTY]. Un objet à base de baguette peut couvrir les deux [AJLiRbqXG_s, playtest]. Les tanks du set (Yorick, Zac, Thresh) se soignent énormément : au moins un anti-soin obligatoire ; ordre Morellonomicon (sur un porteur qui touche beaucoup d'ennemis : Seraphine, Aurora, Vladimir, Mel, Bard ; posable dès le stage 2), puis Red Buff (à réappliquer), puis Sunfire Cape ; trois objets de dégâts sur le carry [PJ5hfSRgrUk].
+- **Équipes qui se soignent / tanks** : prévoir anti-soin (Sunfire Cape, Evenshroud, Morellonomicon, Red Buff, partenaire de Twisted Fate) et réduction de résistance (Ionic Spark, Void Staff, Last Whisper, Evenshroud, Malzahar) [-O-m1dNGMcY] [1PWkemd94X0] [o2tIJqLHims] [TXEgXmQ2RXY] [ScopdvMOWvQ]. Avec un carry AP, vérifier qu'on réduit la résistance magique ; ne pas cumuler l'anti-soin en double [tfjy3FDGeq8]. Construire ces objets utilitaires avant les objets de carry [1rIfonrUqTY]. Les composants arc ou baguette permettent de combler ces deux manques [AJLiRbqXG_s, playtest]. Les tanks du set (Yorick, Zac, Thresh) se soignent énormément : au moins un anti-soin obligatoire ; ordre Morellonomicon (sur un porteur qui touche beaucoup d'ennemis : Seraphine, Aurora, Vladimir, Mel, Bard ; posable dès le stage 2), puis Red Buff (à réappliquer), puis Sunfire Cape ; trois objets de dégâts sur le carry [PJ5hfSRgrUk].
 - **Zoe** : la placer dans le coin opposé pour atteindre le carry adverse ; si le tir est toujours bloqué, revenir à un placement classique [5f2MWK6vTuQ].
 - **Compos de mêlée** : Jazz Kayle s'en sort bien [1rIfonrUqTY].
 - Les contres de placement détaillés (Kha'Zix, Kennen, Ashe, Hunters, Ahri) viennent du set 18 : voir l'annexe.
@@ -426,7 +429,7 @@ Repères de lecture :
 7. **Alistar** : plus de 500 PV bonus [o2tIJqLHims] contre 450 [aONVtkZ8_t8].
 8. **Guinsoo's Rageblade sur Ziggs** : idéale [o2tIJqLHims] [E3629Zhnm8k] [GeyEWKAsDo4] contre à éviter, composants trop précieux [4LwZuDu5aBI]. Carry Hyperpop : Ziggs [o2tIJqLHims], Seraphine [4LwZuDu5aBI] ou Teemo en fin de partie [d3xqZaTejhA].
 9. **Ahri Alune, niveau à viser** : niveau 8, le 9 est un bonus [E3629Zhnm8k], contre niveau 9 indispensable, plateau faible au 8 [3RyUVtr2ZOQ].
-10. **Ahri, amplification** : Rabadon cité [TXEgXmQ2RXY] [Y7SnZQ0rAJQ] [EcmsbUoYdrk] et jugé bon sans AP venant des traits [PJ5hfSRgrUk], contre mana et critique plutôt qu'amplification [4LwZuDu5aBI]. Shojin contre Blue Buff : Shojin en priorité [EcmsbUoYdrk, en KDA vertical] contre Blue Buff souvent un peu meilleur hors KDA [EcmsbUoYdrk].
+10. **Ahri, amplification** : Rabadon cité [TXEgXmQ2RXY] [Y7SnZQ0rAJQ] [EcmsbUoYdrk] et jugé bon avec peu ou pas d'AP venant des traits [PJ5hfSRgrUk], contre mana et critique plutôt qu'amplification [4LwZuDu5aBI]. Shojin contre Blue Buff : Shojin en priorité [EcmsbUoYdrk, en KDA vertical] contre Blue Buff souvent un peu meilleur hors KDA [EcmsbUoYdrk].
 11. **Trait Rock** : désormais confirmé comme trait par plusieurs sources (seuil 3, Olaf en fait partie, invocation) [HROBtSFd_Dk] [ibX8VyTpxgg] [2diOgO9Vtuo] [Y7SnZQ0rAJQ] ; reste flou son lien avec les déblocages : Zac [o2tIJqLHims] ou Vayne [TXEgXmQ2RXY].
 12. **Ashe** : deux objets [1PWkemd94X0] contre un objet complet et un composant [aONVtkZ8_t8] ; vitesse d'attaque [1PWkemd94X0] contre objets AD plutôt que Rageblade seule [aONVtkZ8_t8].
 13. **Pyke** : à débloquer dans la plupart des compos, mais à éviter en fast 9 sauf augment d'or [aONVtkZ8_t8].
@@ -444,6 +447,7 @@ Repères de lecture :
 25. **Objectif d'étoiles K/DA** : 13 pour l'étourdissement [ScopdvMOWvQ] [Xn-JLXJjfTo], 15 [0CseJ-zAMdw], 21 avec l'augment prismatique [9ZnYZft4q7E] : pas forcément contradictoire, cibles différentes.
 26. **Vidéo [s8adv0G8s0c]** : sous-titre annonçant « 19.1 », mais compos du set 18 et comparaison avec 18.7 ; contenu presque identique à [iz03XnTpd-E] (18.7). Classée en annexe B.
 27. **Rift Beasts** : [dDzK1iklrDk] les place dans un set antérieur au 19, ce qui conforte le classement de l'annexe A.
+28. **Seuil de Baron** : 65 000 dégâts de Malzahar [Xn-JLXJjfTo] contre 60 000 [aONVtkZ8_t8].
 
 ---
 
@@ -451,22 +455,22 @@ Repères de lecture :
 
 [k6Qm8-JXJ4c] [BAuSmquA_eA] [CAPCvV9xp-w] [6Nx8_oWYjac]
 - Ouverture Akali et Camille, Infinity Edge sur Akali, Sterak's pour Nidalee ; transition vers Sivir (Spear of Shojin, Infinity Edge, Red Buff) et Nidalee, Sett et Ashe en fin de partie [k6Qm8-JXJ4c].
-- Avec Kog'Maw (qui brise l'armure), pas de Last Whisper tôt [k6Qm8-JXJ4c].
-- Rift Beasts : chercher Cinderling dès le niveau 5, 3 étoiles pour stabiliser, puis slow roll au 7 ou 8 [k6Qm8-JXJ4c]. Plusieurs Thief's Gloves vont bien sur des bêtes 2 étoiles [BAuSmquA_eA]. Compter les copies de Brambleback et les rivaux avant de forcer [BAuSmquA_eA].
+- Avec Kog'Maw (qui brise l'armure), pas de Last Whisper tôt ; il peut se justifier plus tard comme objet tertiaire, à transférer ensuite sur un autre carry (ex. Ashe) [k6Qm8-JXJ4c].
+- Rift Beasts : chercher Cinderling dès le niveau 5, 3 étoiles pour stabiliser, slow roll jusqu'à environ 7 ou 8 copies, puis monter de niveau ; ne pas attendre le niveau 7 en encaissant des défaites [k6Qm8-JXJ4c]. Plusieurs Thief's Gloves vont bien sur des bêtes 2 étoiles [BAuSmquA_eA]. Compter les copies de Brambleback et les rivaux avant de forcer [BAuSmquA_eA].
 - Cassiopeia reroll avec Defenders : Rammus 2 étoiles, Cassiopeia avec deux Archangel's Staff et Hextech Gunblade, 6 Defenders (ou 4 avec Veigar et Kha'Zix et un emblème « Spriken » (?)), anti-soin [CAPCvV9xp-w].
-- Augment Makeshift Armor : objets offensifs sur l'arrière, front sans objet tant que la série tient, puis un seul vrai tank [6Nx8_oWYjac]. Bronze for Life : niveau 9 improvisé avec beaucoup de petits traits [6Nx8_oWYjac].
-- Placement : si les unités en bord font un pas puis changent de cible, décaler Akali et le Merc Wolf d'une case [k6Qm8-JXJ4c]. Place assurée et plusieurs 4 or proches du 3 étoiles : rester niveau 8 et relancer [k6Qm8-JXJ4c].
+- Augment Makeshift Armor : objets offensifs sur l'arrière, front sans objet tant que la série tient, puis un seul vrai tank [6Nx8_oWYjac]. Avec un augment d'économie, viser le niveau 9 ; sans, roll down au tour suivant ; avec Bronze for Life et une bonne économie, niveau 9 improvisé avec beaucoup de petits traits [6Nx8_oWYjac].
+- Placement : des unités tout en haut à gauche peuvent faire un pas puis changer de cible : décaler Akali et le Merc Wolf d'une case vers la droite [k6Qm8-JXJ4c]. Place assurée et plusieurs 4 or proches du 3 étoiles : rester niveau 8 et relancer [k6Qm8-JXJ4c].
 
 ## Annexe B : set 18 (patchs 18.1d à 18.7, plus PBE)
 
 **Classement 18.7 (TFT_Guides)** [iz03XnTpd-E] [s8adv0G8s0c, patch incertain, voir « Contradictions » point 26]
-- AP Exodia (Alune, Lux), classée première : avec des Tears (BF Swords → AD Exodia) ; si les premières boutiques donnent Fiddlesticks et Alistar ; final 4 Vanguard, 3 Lunar, 2 Spellweaver ; Alune Jeweled Gauntlet, Blue Buff, Archangel's ; Lux Morellonomicon, Void Staff, Shojin ; niv. 8 en 4-2, 9 en 5-2.
+- AP Exodia (Alune, Lux), classée première : avec des Tears (avec des BF Swords, préférer The Final Forest, Draven et Ezreal [iz03XnTpd-E]) ; si les premières boutiques donnent Fiddlesticks et Alistar ; final 4 Vanguard, 3 Lunar, 2 Spellweaver ; Alune Jeweled Gauntlet, Blue Buff, Archangel's ; Lux Morellonomicon, Void Staff, Shojin ; niv. 8 en 4-2, 9 en 5-2.
 - Wrath of the Woods (Lux, Aphelios) : 7 Elderwood, 2 Brawler, 2 Rapid Fire ; Aphelios Guinsoo's, Kraken's Fury, emblème Elderwood ; seulement si personne d'autre ne prend Aphelios ; niv. 9 en 5-5.
 - AD Exodia (Draven, Elder Dragon), difficile : avec des arcs, Elder Dragon non disputé ; Draven Red Buff, Kraken's Fury, Guinsoo's ; Elder Dragon Last Whisper, Striker's Flail, Infinity Edge.
 - Adapt or Die (Nidalee, Master Yi) [iz03XnTpd-E] : 3 Brawler, 3 Blossom, 2 Primal ; Nidalee Guinsoo's, Jeweled Gauntlet, Rabadon ; Yi Edge of Night, Guinsoo's, emblème Brawler ; niv. 8 en 5-5.
 - Rift Beast Ascension (Elder Dragon, Brambleback) : 6 Rift Beast, 2 Brawler, 2 Vanguard ; avec gants et arcs ; Brambleback partagé, observer le lobby.
 - Beak Performance (Zyra, Mama Beak) [s8adv0G8s0c] : 4 Summoner, 3 Elderwood, 3 Riftwalker ; niv. 8 en 5-5.
-- Deadwood Execution (Ezreal, Soraka), 7e [iz03XnTpd-E] : 6 Elderwood, 3 Executioner ; toutes les variantes d'Ezreal montent Shojin et Last Whisper.
+- Deadwood Execution (Ezreal, Soraka), 7e [iz03XnTpd-E] : 6 Elderwood, 3 Executioner, 2 Flora Fatalis ; toutes les variantes d'Ezreal montent Shojin et Last Whisper.
 - Scouter avant de s'engager ou de relancer pour des 3 étoiles quand le carry sert à plusieurs compos (Aphelios, Ahri, Ezreal, Sivir, Zyra, Brambleback, Nidalee) [iz03XnTpd-E] [s8adv0G8s0c]. Objets communs à toutes les variantes, à poser avant de choisir : Shojin (Ahri), Guinsoo's et Edge of Night (Rengar), Red Buff et Shojin (Ashe) [iz03XnTpd-E].
 - Aphelios [UP5lMYh9c5M] : seulement avec un objet d'arc tôt ; ouverture Elderwood (Hecarim 2 étoiles) → version Elderwood ; Vi 2 étoiles → version Nidalee. Une variante B qu'on touche vaut mieux qu'une A à reconstruire au 4-2.
 
@@ -514,7 +518,7 @@ Repères de lecture :
 - **Contres du set 19** : placement contre un carry en coin, objet du tank selon le lobby, anti-soin, Bodyguard (tuer les gardes du corps), Zeri contre l'AD de mêlée, Vayne / Rock / Akali contre les tanks ; toujours rien sur la manière de battre Vayne, Qiyana, KDA ou Zeri.
 - **Patch** : l'ordre 19.1 / 19.1b / « patch B » / 19.1d n'est pas confirmé par les sources ; aucune vidéo après 19.1d n'est identifiée. Plusieurs vidéos des lots 010 à 012 viennent du playtest ou d'avant la sortie et peuvent être dépassées.
 - **Traits du set 19** : seuils d'activation donnés par une seule source [HROBtSFd_Dk] ; Classical, Collab, Swift Striker, Pentakill et Rock maintenant décrits, mais les paliers supérieurs restent sans chiffres ; Prodigy, Ionic Spark, Trickshot, Renegade, Slayer, Arcanist, Hitmaker, Beach Pop (hors instruments), Encore ne sont pas décrits.
-- **Déblocages** : condition d'Akali non donnée ; nom du carry Rock de mêlée à 4 coûts non donné ; seuils de Thresh et de Janna contradictoires.
+- **Déblocages** : condition d'Akali non donnée ; nom du carry Rock de mêlée à 4 coûts non donné ; seuils de Thresh, de Janna et de Baron contradictoires.
 - **Augments et objets du set 19** : augments nommés en plus (Cheat Code, Chalice of Power, Level Up) ; une grille d'objets par rôle existe mais vient d'une seule source d'avant sortie [PJ5hfSRgrUk] ; artefacts seulement évoqués (Titanic Hydra, Wit's End, Jeweled Lotus).
 - **Sources** : 28 chaînes, mais BunnyMuffins domine les lots 001 à 007 et la plupart des chaînes n'ont qu'une ou deux vidéos ; la plupart des vidéos datent du lancement du set ou d'avant. TFT_Guides a deux vidéos presque identiques sur le set 18 [s8adv0G8s0c] [iz03XnTpd-E].
 - **Set de plusieurs vidéos BoxBox** : déduit et parfois douteux (voir annexe A).

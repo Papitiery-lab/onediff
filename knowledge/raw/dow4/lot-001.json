@@ -13,7 +13,8 @@
    "micro",
    "survie"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "_xTKtQSIEfw",
@@ -28,7 +29,8 @@
    "renfort",
    "economie"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "_xTKtQSIEfw",
@@ -43,7 +45,8 @@
    "recherches",
    "ameliorations"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "_xTKtQSIEfw",
@@ -58,7 +61,8 @@
    "escouades",
    "ameliorations"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "_xTKtQSIEfw",
@@ -74,7 +78,8 @@
    "blocage",
    "micro"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "_xTKtQSIEfw",
@@ -95,7 +100,8 @@
    "requisition",
    "energie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "_xTKtQSIEfw",
@@ -115,7 +121,8 @@
    "carte",
    "mobilite"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "_xTKtQSIEfw",
@@ -130,7 +137,8 @@
    "defense",
    "positionnement"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "_xTKtQSIEfw",
@@ -146,7 +154,8 @@
    "veterance",
    "tempo"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "x4gCuXbTp3U",
@@ -170,7 +179,8 @@
    "assaultintercessors",
    "bladeguard"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "x4gCuXbTp3U",
@@ -193,7 +203,8 @@
    "waaagh",
    "rokk"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "x4gCuXbTp3U",
@@ -215,7 +226,8 @@
    "warriors",
    "scarabs"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "x4gCuXbTp3U",
@@ -237,7 +249,8 @@
    "immortals",
    "wraiths"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "x4gCuXbTp3U",
@@ -260,7 +273,8 @@
    "skitarii",
    "kataphron"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "x4gCuXbTp3U",
@@ -280,7 +294,8 @@
    "ironstriders",
    "anti-vehicule"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "jB9Kfr-SmCs",
@@ -295,7 +310,8 @@
    "debutant",
    "entrainement"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "jB9Kfr-SmCs",
@@ -310,7 +326,8 @@
    "requisition",
    "energie"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "jB9Kfr-SmCs",
@@ -324,7 +341,8 @@
   "tags": [
    "capture"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "jB9Kfr-SmCs",
@@ -344,7 +362,8 @@
    "plan",
    "bunker"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "LqkesHWQ3SU",
@@ -367,7 +386,8 @@
    "allin",
    "spacemarines"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "LqkesHWQ3SU",
@@ -382,7 +402,8 @@
    "bunker",
    "tarantula"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "LqkesHWQ3SU",
@@ -396,7 +417,8 @@
   "tags": [
    "energie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "LqkesHWQ3SU",
@@ -416,7 +438,8 @@
    "scarabs",
    "antirush"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "6jN6yCxjt8c",
@@ -440,7 +463,8 @@
    "gretchin",
    "beastsnagga"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "6jN6yCxjt8c",
@@ -462,7 +486,8 @@
    "deuxfronts",
    "pression"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "6jN6yCxjt8c",
@@ -477,7 +502,8 @@
    "macro",
    "retraite"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "6jN6yCxjt8c",
@@ -492,7 +518,8 @@
    "stratageme",
    "beastsnagga"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "6jN6yCxjt8c",
@@ -507,7 +534,8 @@
    "stormboyz",
    "veterance"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "6jN6yCxjt8c",
@@ -522,7 +550,8 @@
    "recherches",
    "anti-armure"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "6jN6yCxjt8c",
@@ -537,7 +566,8 @@
    "deffkoptas",
    "vehicules"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "6jN6yCxjt8c",
@@ -552,7 +582,8 @@
    "mekboy",
    "defense"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "yH87EKCjF2s",
@@ -575,19 +606,20 @@
    "beastsnagga",
    "squighog"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "yH87EKCjF2s",
   "channel": "RTS_Papercut",
   "kind": "counter",
   "title": "Orks contre blindés et véhicules",
-  "context": "Orks contre véhicules ou infanterie lourde",
+  "context": "Orks contre véhicules ou unités lourdes",
   "steps": [
    "Véhicule précoce : Bomb Squigs",
    "Groupe de quatre ou cinq Squighog avec Monsta Huntas",
    "Deffkoptas, mobiles, contre les véhicules",
-   "Flash Gitz contre l'infanterie lourde"
+   "Flash Gitz, infanterie anti-blindage, contre les unités lourdes"
   ],
   "fr": "Plusieurs réponses selon le moment : Bomb Squigs tôt, puis Squighog en nombre, Deffkoptas et Flash Gitz.",
   "en": "Several answers: Bomb Squigs early, then massed Squighog, Deffkoptas and Flash Gitz.",
@@ -596,7 +628,8 @@
    "bombsquig",
    "flashgitz"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "yH87EKCjF2s",
@@ -617,7 +650,8 @@
    "meganobz",
    "flashgitz"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "yH87EKCjF2s",
@@ -639,7 +673,8 @@
    "macro",
    "fronts"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "56x20yVZCcE",
@@ -655,6 +690,7 @@
    "tourelle",
    "defense"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  }
 ]

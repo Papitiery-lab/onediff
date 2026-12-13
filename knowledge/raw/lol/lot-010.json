@@ -1,0 +1,830 @@
+[
+ {
+  "video": "WfeNuZ37b1M",
+  "channel": "Blanquette_-_League_of_Legends",
+  "kind": "plan",
+  "title": "Jungle : les 15 premières minutes, le farm d'abord",
+  "context": "jungle, bas elo, coaching",
+  "steps": [
+   "Nettoyer ses camps en ligne, toujours dans le même ordre, jusqu'au bout avant de revenir à la base",
+   "Être sur place quand ses camps réapparaissent, idéalement quelques secondes avant pour vérifier la vision",
+   "Prendre les camps adverses seulement quand le jungler ennemi s'est montré ailleurs ou a raté son jeu",
+   "Ne pas se sacrifier pour les larves ou les deux premiers dragons",
+   "À partir d'environ 15 minutes (premier objet), donner plus de poids aux objectifs"
+  ],
+  "fr": "Avant 15 minutes, le revenu régulier des camps vaut plus que les objectifs contestés. On profite des erreurs du jungler adverse sans forcer.",
+  "en": "Before 15 minutes, steady camp income matters more than contested objectives. Punish the enemy jungler's mistakes without forcing.",
+  "tags": [
+   "jungle",
+   "farm",
+   "début de partie",
+   "objectifs"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "WfeNuZ37b1M",
+  "channel": "Blanquette_-_League_of_Legends",
+  "kind": "reflex",
+  "title": "Jungler adverse vu en haut : prendre ses camps du bas",
+  "context": "jungle",
+  "steps": [],
+  "fr": "Quand le jungler ennemi se montre d'un côté, sécurise d'abord tes camps menacés (tes corbins par exemple), puis prends ses camps du côté opposé. Passer par sa jungle ouvre aussi des ganks dans le dos.",
+  "en": "When the enemy jungler shows on one side, secure your exposed camps first, then take his camps on the other side. Being in his jungle also opens ganks from behind.",
+  "tags": [
+   "jungle tracking",
+   "contre-jungle",
+   "gank"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "WfeNuZ37b1M",
+  "channel": "Blanquette_-_League_of_Legends",
+  "kind": "reflex",
+  "title": "Ganker quand l'adversaire écrase sa vague, aider ses alliés à écraser",
+  "context": "jungle, lecture des lignes",
+  "steps": [],
+  "fr": "Le bon moment pour ganker est quand l'adversaire est en train d'écraser sa vague sous ta tour. Côté allié, aide à pousser la vague puis pousse tes alliés à rentrer, au lieu de forcer un combat.",
+  "en": "The best time to gank is while the enemy is crashing a wave. For your allies, help them crash it and then get them to recall instead of forcing a fight.",
+  "tags": [
+   "gank",
+   "gestion des vagues",
+   "rappel"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "WfeNuZ37b1M",
+  "channel": "Blanquette_-_League_of_Legends",
+  "kind": "tip",
+  "title": "Ne pas se battre avec beaucoup d'or non dépensé",
+  "context": "toute la partie, avant un combat ou un objectif",
+  "steps": [],
+  "fr": "Avec beaucoup d'or en poche, peu de mana ou peu de PV, on rentre acheter avant de se battre ou de lancer un objectif, surtout face à des adversaires frais.",
+  "en": "If you are holding lots of gold or are low on HP or mana, recall and buy before fighting or starting an objective.",
+  "tags": [
+   "rappel",
+   "or",
+   "combat"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "WfeNuZ37b1M",
+  "channel": "Blanquette_-_League_of_Legends",
+  "kind": "plan",
+  "title": "Préparer un objectif : vision et buissons d'abord",
+  "context": "milieu de partie, dragon, héraut, baron",
+  "steps": [
+   "Surveiller les minuteries dans le tableau des scores et arriver 30 à 45 secondes avant le dragon",
+   "Avoir une balise de contrôle et la lentille de détection",
+   "Balayer les buissons autour de l'objectif et les prendre",
+   "Poser la balise de contrôle près de l'objectif",
+   "Ne pas lancer l'objectif si la zone n'est pas sous contrôle"
+  ],
+  "fr": "On gagne les objectifs en contrôlant le terrain avant leur apparition, surtout les buissons clés de la rivière.",
+  "en": "Objectives are won by controlling territory before they spawn, especially the key river bushes.",
+  "tags": [
+   "vision",
+   "dragon",
+   "baron",
+   "placement"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "WfeNuZ37b1M",
+  "channel": "Blanquette_-_League_of_Legends",
+  "kind": "plan",
+  "title": "Baron : l'utiliser comme appât et se battre",
+  "context": "milieu et fin de partie, baron",
+  "steps": [
+   "Lancer le baron avec l'avantage du nombre seulement comme moyen d'attirer les adversaires",
+   "Garder les yeux sur les ennemis, pas sur la barre du baron",
+   "Dès qu'un combat démarre, lâcher le baron et aller aider",
+   "Possible : faire semblant de commencer, puis se cacher dans un buisson avec une balise de contrôle et attendre"
+  ],
+  "fr": "Le but n'est pas de finir le baron à tout prix mais de tuer ceux qui viennent le défendre.",
+  "en": "The goal is not to finish Baron at all costs but to kill whoever comes to contest it.",
+  "tags": [
+   "baron",
+   "appât",
+   "combat d'équipe"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "WfeNuZ37b1M",
+  "channel": "Blanquette_-_League_of_Legends",
+  "kind": "reflex",
+  "title": "Ennemi absent de la mini-carte : le supposer dans le buisson",
+  "context": "jungle, rivière, buissons sans balise",
+  "steps": [],
+  "fr": "Si tu ne vois pas tous les ennemis, considère chaque buisson non balisé comme occupé : longe les murs, ne regarde pas à l'aveugle et reste prêt à esquiver, par exemple sur le carapateur.",
+  "en": "If you cannot see every enemy, treat each unwarded bush as occupied: hug walls, don't face-check and be ready to dodge, for example at the scuttle.",
+  "tags": [
+   "placement",
+   "vision",
+   "survie"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "rEGb4VtB4_g",
+  "channel": "Coach_Chippys",
+  "kind": "plan",
+  "title": "Milieu de partie : répartir les lignes selon le prochain objectif",
+  "context": "milieu de partie, tous les rôles, après la quête de rôle",
+  "steps": [
+   "L'ADC passe au milieu dès qu'il peut bien rentrer",
+   "Envoyer le champion de ligne latérale le plus fort du côté opposé au prochain objectif",
+   "Mettre le mage de contrôle sur la ligne latérale proche de l'objectif, avec l'aide du jungler pour la vision",
+   "Si les alliés vont n'importe où, aller tôt soi-même sur la bonne ligne pour qu'ils complètent"
+  ],
+  "fr": "En milieu de partie, chaque décision dépend du prochain objectif. Un champion solide occupe la ligne éloignée pour créer de la pression.",
+  "en": "In the mid game every decision depends on the next objective. A strong side laner takes the far lane to create pressure.",
+  "tags": [
+   "macro",
+   "lignes",
+   "split push",
+   "milieu de partie"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "rEGb4VtB4_g",
+  "channel": "Coach_Chippys",
+  "kind": "plan",
+  "title": "Contrôler l'objectif : duo jungler et support",
+  "context": "milieu de partie, dragon et héraut",
+  "steps": [
+   "Jungler et support se regroupent 45 à 75 secondes avant l'apparition",
+   "Rentrer avant avec les PV pleins, l'or dépensé et les balises rechargées",
+   "Avoir nettoyé les camps du côté opposé à l'objectif",
+   "Communiquer l'intention avec des pings",
+   "Le joueur de la ligne opposée rentre environ 30 secondes plus tôt que les autres pour pousser sa vague avant le combat"
+  ],
+  "fr": "L'équipe arrivée la première avec la vision a un énorme avantage. Le support et le jungler avancent ensemble, jamais seuls dans le noir.",
+  "en": "The team that arrives first with vision has a huge edge. Support and jungler move together, never alone into the dark.",
+  "tags": [
+   "vision",
+   "objectifs",
+   "support",
+   "jungle"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "rEGb4VtB4_g",
+  "channel": "Coach_Chippys",
+  "kind": "tip",
+  "title": "Décider tôt : contester ou échanger l'objectif",
+  "context": "milieu de partie, objectifs non majeurs",
+  "steps": [],
+  "fr": "Deux à trois minutes avant, choisis clairement : contrôler l'objectif, ou le laisser et prendre quelque chose de l'autre côté (camps, plongée, tour). Annonce-le à l'équipe.",
+  "en": "Two to three minutes ahead, clearly choose to contest or to give the objective and trade for camps, dives or a tower on the other side. Tell the team.",
+  "tags": [
+   "échange",
+   "objectifs",
+   "décision"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "rEGb4VtB4_g",
+  "channel": "Coach_Chippys",
+  "kind": "tip",
+  "title": "Baron, âme et Ancien : ne pas les abandonner",
+  "context": "fin de partie, baron, âme du dragon, dragon ancestral",
+  "steps": [],
+  "fr": "Pour ces trois objectifs, on n'échange pas : toute la séquence sert à prendre le contrôle autour. Pas de camps ni d'objet à grappiller, pas de sortie seul.",
+  "en": "For Baron, dragon soul and elder, don't trade: the whole sequence is about getting control. No greedy farming or getting caught out.",
+  "tags": [
+   "baron",
+   "âme",
+   "dragon ancestral",
+   "fin de partie"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "OlDXkbs7vlo",
+  "channel": "Coach_Leo",
+  "kind": "tip",
+  "title": "Suivre le jungler adverse et le mimer",
+  "context": "jungle, début de partie",
+  "steps": [],
+  "fr": "Repère son chemin avec une balise sur ses corbins, par déduction au carapateur, ou en vérifiant ses buffs quand il se montre. Puis calque ton ordre de camps sur le sien tant qu'il ne dévie pas.",
+  "en": "Track him with a trinket on his raptors, by elimination at the scuttle, or by checking his buffs when he shows. Then mirror his camp order until he deviates.",
+  "tags": [
+   "jungle tracking",
+   "mimétisme",
+   "camps"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "OlDXkbs7vlo",
+  "channel": "Coach_Leo",
+  "kind": "plan",
+  "title": "Contrer, échanger ou limiter la casse",
+  "context": "jungle, quand le jungler adverse agit",
+  "steps": [
+   "Évaluer sa force et son tempo, et ceux des deux équipes",
+   "Si tu es plus fort et à tempo égal : aller le combattre",
+   "Sinon : prendre autre chose de l'autre côté (plongée, ressource)",
+   "Si aucun échange n'est possible : farmer ses camps et minimiser les pertes"
+  ],
+  "fr": "Face à chaque action adverse, on choisit entre répondre directement, échanger ou limiter les pertes, sans s'acharner.",
+  "en": "For each enemy play, choose to match, trade or minimize, without forcing.",
+  "tags": [
+   "échange",
+   "tempo",
+   "décision"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "OlDXkbs7vlo",
+  "channel": "Coach_Leo",
+  "kind": "tip",
+  "title": "Planifier pendant le rappel et rester dans le tempo",
+  "context": "jungle, temps morts",
+  "steps": [],
+  "fr": "Pendant le rappel, fixe ton plan pour le prochain tour (côté fort, objectif à venir, sort d'invocateur absent). Ne retarde ton rappel que pour un gain certain.",
+  "en": "While recalling, set your plan for the next cycle (strong side, upcoming objective, missing summoner). Only delay a recall for a guaranteed gain.",
+  "tags": [
+   "tempo",
+   "rappel",
+   "plan"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "OlDXkbs7vlo",
+  "channel": "Coach_Leo",
+  "kind": "plan",
+  "title": "Milieu de partie : agir selon l'état de la partie",
+  "context": "milieu de partie, jungle",
+  "steps": [
+   "Identifier la condition de victoire (par exemple l'âme du dragon) et se renforcer pour elle",
+   "En avance : convertir la force en objectifs, camps adverses et vision",
+   "En retard : échanger et attendre une erreur ou un combat en surnombre",
+   "À égalité : mélanger les deux, surtout en gérant les vagues"
+  ],
+  "fr": "Sans direction on perd son avance. Un objectif directeur guide les choix, mais on échange s'il n'est pas possible.",
+  "en": "Without direction you throw your lead. A north-star goal guides choices, but trade when it isn't available.",
+  "tags": [
+   "condition de victoire",
+   "milieu de partie",
+   "âme"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "OlDXkbs7vlo",
+  "channel": "Coach_Leo",
+  "kind": "tip",
+  "title": "Se synchroniser avec les temps forts et morts de l'équipe",
+  "context": "milieu de partie",
+  "steps": [],
+  "fr": "Quand l'équipe est sur la carte, prends la meilleure ressource près d'elle pour pouvoir la rejoindre ou échanger. Quand elle meurt, farme si tu as peu d'or, ou rentre pour ressortir avec elle si tu en as beaucoup.",
+  "en": "While your team is on the map, take the best resource near them so you can join or trade. When they are dead, farm if low on gold, or base to leave with them if rich.",
+  "tags": [
+   "synchronisation",
+   "rappel",
+   "placement"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "UJOVJb_IVMI",
+  "channel": "Dantes_LIVE",
+  "kind": "tip",
+  "title": "Garder deux charges de Châtiment pour le dragon",
+  "context": "jungle, Maître Yi, conseil rapporté d'un coach",
+  "steps": [],
+  "fr": "Conserve les deux charges de Châtiment avant un dragon pour les utiliser toutes les deux et le finir vite.",
+  "en": "Keep both Smite charges before dragon so you can use both and finish it quickly.",
+  "tags": [
+   "châtiment",
+   "dragon",
+   "jungle"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "UJOVJb_IVMI",
+  "channel": "Dantes_LIVE",
+  "kind": "reflex",
+  "title": "Après un gank réussi, arrêter la poursuite et prendre le dragon",
+  "context": "jungle",
+  "steps": [],
+  "fr": "Quand le gank a fait son effet, n'insiste pas sur les fuyards : recule et convertis en dragon.",
+  "en": "Once the gank has done its job, don't chase: back off and turn it into dragon.",
+  "tags": [
+   "gank",
+   "dragon",
+   "conversion"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "UJOVJb_IVMI",
+  "channel": "Dantes_LIVE",
+  "kind": "tip",
+  "title": "Choisir un jeu et s'y engager sans hésiter",
+  "context": "jungle, occasion de dragon, carapateur ou plongée",
+  "steps": [],
+  "fr": "Entre deux bonnes options, l'hésitation est le pire choix : décide vite et exécute jusqu'au bout.",
+  "en": "Between two good options, hesitating is the worst choice: decide quickly and commit.",
+  "tags": [
+   "décision",
+   "engagement"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "kQAoOEKvfuc",
+  "channel": "Eagz",
+  "kind": "tip",
+  "title": "Rappeler selon la distance de la prochaine ressource",
+  "context": "jungle, Talon et champions qui passent les murs",
+  "steps": [],
+  "fr": "Si ton prochain camp est juste à côté, prends-le avant de rentrer, même avec beaucoup d'or. Rappelle quand la prochaine destination est loin.",
+  "en": "If your next camp is right next to you, take it before recalling, even with lots of gold. Recall when your next destination is far anyway.",
+  "tags": [
+   "rappel",
+   "tempo",
+   "efficacité"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "kQAoOEKvfuc",
+  "channel": "Eagz",
+  "kind": "tip",
+  "title": "Champions sans franchissement : le rappel coûte moins",
+  "context": "jungle, Hecarim, Lillia, Udyr, Warwick",
+  "steps": [],
+  "fr": "Avec un jungler qui suit les chemins, rentrer depuis un camp un peu éloigné peut valoir quelques secondes perdues si l'achat rend nettement plus fort.",
+  "en": "With junglers that follow paths, recalling from a slightly distant camp can be worth a few lost seconds if the purchase is a big power gain.",
+  "tags": [
+   "rappel",
+   "pathing"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "kQAoOEKvfuc",
+  "channel": "Eagz",
+  "kind": "tip",
+  "title": "Garder le Héraut tant que la tour tombe sans lui",
+  "context": "milieu de partie, héraut",
+  "steps": [],
+  "fr": "Ne pose pas le Héraut sur une tour que tu prendrais de toute façon : garde-le pour un moment où il rapporte plus.",
+  "en": "Don't drop Herald on a tower you would get anyway: save it for when it gains more.",
+  "tags": [
+   "héraut",
+   "tours",
+   "milieu de partie"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "kQAoOEKvfuc",
+  "channel": "Eagz",
+  "kind": "reflex",
+  "title": "Jungler ennemi en bas : jouer le haut de la carte",
+  "context": "jungle, milieu de partie",
+  "steps": [],
+  "fr": "Quand le jungler adverse est en bas, ses camps du haut et le Héraut s'ouvrent. Va d'abord au plus précieux, comme son camp ou la tour.",
+  "en": "When the enemy jungler is bot, his top camps and Herald open up. Go first for the most valuable thing.",
+  "tags": [
+   "contre-jungle",
+   "héraut",
+   "cross map"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "kQAoOEKvfuc",
+  "channel": "Eagz",
+  "kind": "tip",
+  "title": "Attaquer depuis l'angle mort des ennemis",
+  "context": "combat d'équipe, assassin",
+  "steps": [],
+  "fr": "Approche par le côté que les ennemis ne regardent pas, loin de tes alliés. Une fois repéré, change d'angle. Si le combat est immédiat, va au plus court.",
+  "en": "Approach from the side enemies aren't watching, away from your allies. Once spotted, change angle; if the fight is happening now, take the short route.",
+  "tags": [
+   "flanc",
+   "placement",
+   "assassin"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "kQAoOEKvfuc",
+  "channel": "Eagz",
+  "kind": "tip",
+  "title": "Talon : entrer avec le Q avant le W contre plusieurs cibles",
+  "context": "Talon, combats à plusieurs",
+  "steps": [],
+  "fr": "Entre d'abord avec le Q pour placer le W et l'ultime sur plusieurs champions : lancer le W de loin laisse un temps d'incantation qui permet à la cible de fuir.",
+  "en": "Enter with Q first to line up W and ultimate on several champions; casting W from range gives targets time to escape.",
+  "tags": [
+   "Talon",
+   "combo",
+   "combat"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "L2-BNMjgKVY",
+  "channel": "Eagz",
+  "kind": "reflex",
+  "title": "Jungler adverse en bas et vague qui pousse : punir le haut",
+  "context": "jungle, Kindred, adversaire sans Saut éclair",
+  "steps": [],
+  "fr": "Si le jungler ennemi est en bas et que la vague avance vers ton allié du haut, attends dans la rivière hors des balises puis frappe quand la cible s'avance.",
+  "en": "If the enemy jungler is bot and the wave is pushing toward your top laner, wait in the river off wards, then strike when the target steps up.",
+  "tags": [
+   "gank",
+   "Kindred",
+   "tracking"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "L2-BNMjgKVY",
+  "channel": "Eagz",
+  "kind": "tip",
+  "title": "Occuper l'attente avant le dragon avec du farm",
+  "context": "milieu et fin de partie, partie gagnée",
+  "steps": [],
+  "fr": "S'il reste du temps avant le dragon, farme au lieu de tenter des actions risquées. Quand il approche, rentre, signale-le par ping et joue l'objectif.",
+  "en": "If there is time before dragon, farm instead of taking risks. As it approaches, recall, ping it and play the objective.",
+  "tags": [
+   "farm",
+   "dragon",
+   "fermer la partie"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "L2-BNMjgKVY",
+  "channel": "Eagz",
+  "kind": "plan",
+  "title": "Fermer une partie quand on est très en avance",
+  "context": "fin de partie, Kindred très nourrie",
+  "steps": [
+   "Farmer les camps entre les objectifs : l'adversaire devra finir par se battre",
+   "Nettoyer la vision en évitant de regarder à l'aveugle dans les buissons",
+   "Après une mort adverse importante, ping et pression sur le baron",
+   "Ne pas risquer sa vie pour une tour qui tombera de toute façon",
+   "Presser l'inhibiteur du côté opposé aux super sbires pour forcer les ennemis à réagir"
+  ],
+  "fr": "Efficacité et patience suffisent : on attend le combat obligatoire sans offrir d'occasion à l'ennemi.",
+  "en": "Efficiency and patience are enough: wait for the forced fight without giving the enemy openings.",
+  "tags": [
+   "fin de partie",
+   "baron",
+   "inhibiteur"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "eOji0IGPNhI",
+  "channel": "EcoreLoL",
+  "kind": "build",
+  "title": "Rell : runes et objets",
+  "context": "Rell support (partiel)",
+  "steps": [
+   "Rune principale : Aftershock ; Glacial Augment contre les équipes très mobiles ou pour plus d'utilité",
+   "Objet de support : Celestial Opposition (le plus courant), Solstice Sleigh (plus d'utilité) ou Bloodsong (dégâts)",
+   "Zeke's Convergence",
+   "Knight's Vow sur l'allié le plus fort",
+   "Ensuite Locket of the Iron Solari et autres objets d'équipe"
+  ],
+  "fr": "Aftershock profite des résistances de Rell, avec des objets qui protègent le porteur de l'équipe.",
+  "en": "Aftershock scales with Rell's resistances, followed by items that protect the carry.",
+  "tags": [
+   "Rell",
+   "support",
+   "runes",
+   "objets"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "eOji0IGPNhI",
+  "channel": "EcoreLoL",
+  "kind": "tip",
+  "title": "Rell : préparer le W avec le Q et annuler avec l'ultime",
+  "context": "Rell, engagement",
+  "steps": [],
+  "fr": "Lance le Q pour étourdir avant le W, qui est lent. L'ultime pendant le W attire les cibles et raccourcit l'animation. Q puis Saut éclair rend le Q plus dur à éviter.",
+  "en": "Use Q to set up the slow W. Casting ultimate during W pulls targets in and shortens it. Q-Flash makes Q much harder to react to.",
+  "tags": [
+   "Rell",
+   "combo",
+   "engagement"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "eOji0IGPNhI",
+  "channel": "EcoreLoL",
+  "kind": "reflex",
+  "title": "Rell : garder le Q pour briser un bouclier",
+  "context": "Rell, cible avec Barrière",
+  "steps": [],
+  "fr": "Le Q retire les boucliers : si l'ADC adverse a encore Barrière, garde-le pour finir la cible.",
+  "en": "Q removes shields: if the enemy ADC still has Barrier, hold it to secure the kill.",
+  "tags": [
+   "Rell",
+   "bouclier",
+   "support"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "eOji0IGPNhI",
+  "channel": "EcoreLoL",
+  "kind": "plan",
+  "title": "Rell : forte tôt, patiente tard",
+  "context": "Rell support",
+  "steps": [
+   "Au début, se placer en avant et contrôler les buissons pour chercher des engagements",
+   "Être proactif en début et milieu de partie",
+   "Après environ 15 minutes, jouer avec l'équipe au lieu de forcer",
+   "Attendre que les alliés soient prêts et accepter de suivre un autre engageur"
+  ],
+  "fr": "Rell brille tôt. Tard, sa faible puissance de dégâts impose d'engager seulement quand l'équipe peut suivre.",
+  "en": "Rell shines early. Late, her low damage means engaging only when the team can follow up.",
+  "tags": [
+   "Rell",
+   "engagement",
+   "support"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "T1EpBJVge9E",
+  "channel": "Skill_Capped_Challenger_LoL_Guides",
+  "kind": "build",
+  "title": "Ouverture corbins, rouge, golems puis rappel",
+  "context": "jungle, champions capables de sauter le mur vers les loups (Lee Sin dans l'exemple)",
+  "steps": [
+   "Commencer aux corbins, puis le buff rouge, puis les golems (Châtiment sur les golems)",
+   "Rentrer acheter un composant",
+   "Faire les loups, puis le crapaud et le buff bleu",
+   "Arriver au carapateur à 2:55 au plus tard, avec un objet d'avance"
+  ],
+  "fr": "Un rappel glissé dans le premier nettoyage permet d'arriver au carapateur avec un composant d'avance et décale les quadrants.",
+  "en": "A recall slipped into the first clear gets you to scuttle with an item component and desyncs your quadrants.",
+  "tags": [
+   "ouverture",
+   "jungle",
+   "pathing",
+   "carapateur"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "T1EpBJVge9E",
+  "channel": "Skill_Capped_Challenger_LoL_Guides",
+  "kind": "plan",
+  "title": "Quadrants décalés : 30 secondes libres entre chaque",
+  "context": "jungle, ouverture par les corbins",
+  "steps": [
+   "Nettoyer un quadrant",
+   "Utiliser la trentaine de secondes libres pour ganker, repérer ou appuyer l'équipe",
+   "Revenir quand l'autre quadrant réapparaît",
+   "Ne pas aller dans un quadrant pour un seul camp : en attendre au moins deux",
+   "Vers le niveau 7, adapter son chemin en fonction des objectifs"
+  ],
+  "fr": "Le décalage crée des fenêtres régulières pour agir sans perdre de camps.",
+  "en": "Desynced quadrants create regular windows to act without losing camps.",
+  "tags": [
+   "pathing",
+   "tempo",
+   "gank"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "T1EpBJVge9E",
+  "channel": "Skill_Capped_Challenger_LoL_Guides",
+  "kind": "reflex",
+  "title": "Après le bleu : boucle vers les corbins adverses",
+  "context": "jungle, ouverture par les corbins",
+  "steps": [],
+  "fr": "Tes corbins réapparaissent après ton côté bleu : traverse vers ceux de l'adversaire s'il n'est pas là, repasse par le milieu avec un gank possible, puis prends les tiens. Évite un top incertain qui laisse ton camp exposé.",
+  "en": "Your raptors respawn after your blue side: cross to the enemy raptors if he's away, come back through mid for a possible gank, then take yours. Avoid an uncertain top gank that leaves your camp exposed.",
+  "tags": [
+   "contre-jungle",
+   "corbins",
+   "pathing"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "zeMhXijaV3Y",
+  "channel": "Skill_Capped_Challenger_LoL_Guides",
+  "kind": "tip",
+  "title": "Choisir son premier camp selon où on veut finir",
+  "context": "jungle, début de partie",
+  "steps": [],
+  "fr": "On a le plus de temps libre du côté où finit le premier nettoyage : choisis la ligne la plus facile à ganker (adversaire qui pousse, beaucoup d'échanges). Sans choix évident, finis en bas pour les dragons.",
+  "en": "You have the most free time on the side where your first clear ends: pick the lane easiest to gank (enemy pushing, lots of trading). With no clear choice, path bot for dragons.",
+  "tags": [
+   "pathing",
+   "gank",
+   "dragon"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "zeMhXijaV3Y",
+  "channel": "Skill_Capped_Challenger_LoL_Guides",
+  "kind": "tip",
+  "title": "La règle des 80 %",
+  "context": "jungle, camps vivants",
+  "steps": [],
+  "fr": "Ne quitte des camps disponibles pour un jeu que s'il a environ 80 % de chances de réussir. Sinon continue de farmer et fais-le pendant ton temps libre.",
+  "en": "Only leave camps that are up for a play if you think it is about 80% likely to work. Otherwise keep clearing and do it in your free time.",
+  "tags": [
+   "décision",
+   "gank",
+   "farm"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "zeMhXijaV3Y",
+  "channel": "Skill_Capped_Challenger_LoL_Guides",
+  "kind": "tip",
+  "title": "Finir le quadrant commencé",
+  "context": "jungle",
+  "steps": [],
+  "fr": "Nettoie tous les camps d'un quadrant avant de partir, ou retarde son début si un jeu très probable presse. Un camp oublié désynchronise tout le cycle.",
+  "en": "Clear every camp in a quadrant before leaving, or delay starting it if a high-odds play is urgent. A camp left behind desyncs the whole cycle.",
+  "tags": [
+   "pathing",
+   "farm",
+   "tempo"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "zeMhXijaV3Y",
+  "channel": "Skill_Capped_Challenger_LoL_Guides",
+  "kind": "tip",
+  "title": "Juger la valeur d'un camp selon les paliers",
+  "context": "jungle, milieu de partie",
+  "steps": [],
+  "fr": "L'or et l'expérience ne comptent qu'au palier atteint. Près d'un objet, les camps valent beaucoup. Juste après un niveau ou un objet, mieux vaut utiliser ton avantage : envahir, objectif, combat.",
+  "en": "Gold and XP only matter once cashed in. Near an item, camps are very valuable. Right after a level or item spike, use it: invade, objective, fight.",
+  "tags": [
+   "power spike",
+   "farm",
+   "décision"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "zeMhXijaV3Y",
+  "channel": "Skill_Capped_Challenger_LoL_Guides",
+  "kind": "reflex",
+  "title": "Jungler ennemi vu dans ta jungle : échanger les quadrants",
+  "context": "jungle, niveau 3 environ",
+  "steps": [],
+  "fr": "Si le jungler adverse n'a pas paru aux corbins puis se montre ailleurs avec un buff de ton côté, fonce tout de suite sur son quadrant opposé au lieu de tenter une contre-embuscade peu probable.",
+  "en": "If the enemy jungler missed his raptors and then shows with one of your buffs, go straight to his opposite quadrant instead of attempting an unlikely countergank.",
+  "tags": [
+   "jungle tracking",
+   "contre-jungle",
+   "échange"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "zeMhXijaV3Y",
+  "channel": "Skill_Capped_Challenger_LoL_Guides",
+  "kind": "reflex",
+  "title": "Ta vague va s'écraser : préparer le gank sur le rebond",
+  "context": "jungle, suivi des vagues",
+  "steps": [],
+  "fr": "Après un kill, si la grosse vague de ton allié va s'écraser sous la tour adverse, elle rebondira vers lui en environ une minute. Nettoie le quadrant voisin, puis ganke quand l'adversaire s'avance.",
+  "en": "After a kill, if your ally's big wave is about to crash into the enemy tower, it will push back toward him over about a minute. Clear the nearby quadrant, then gank when the enemy steps up.",
+  "tags": [
+   "gank",
+   "gestion des vagues",
+   "anticipation"
+  ],
+  "level": "high"
+ },
+ {
+  "video": "zeMhXijaV3Y",
+  "channel": "Skill_Capped_Challenger_LoL_Guides",
+  "kind": "tip",
+  "title": "Ganker sans gaspiller ses sorts",
+  "context": "jungle, gank",
+  "steps": [],
+  "fr": "Si tu n'auras qu'une rotation de sorts, approche par un angle qui coupe la fuite, frappe aux attaques de base et garde l'engagement pour après le Saut éclair adverse. Si la cible est loin de sa tour et pleine vie, tu peux les lancer tôt.",
+  "en": "If you only get one rotation, cut off the escape, auto attack and hold your engage for the enemy Flash. If the target is far up with lots of HP, you can spend spells early.",
+  "tags": [
+   "gank",
+   "combo",
+   "Saut éclair"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "zeMhXijaV3Y",
+  "channel": "Skill_Capped_Challenger_LoL_Guides",
+  "kind": "reflex",
+  "title": "Objectif évident : le prendre, sinon laisser",
+  "context": "jungle, dragon, larves, baron",
+  "steps": [],
+  "fr": "Fais l'objectif quand le moment est clair : après un pick, quand le jungler ennemi est à l'opposé, après un combat gagné ou quand l'adversaire ne peut pas contester. S'il faut peser dix facteurs, ce n'est sans doute pas le bon moment.",
+  "en": "Take objectives when the window is obvious: after a pick, when the enemy jungler is across the map, after winning a fight, or when they can't contest. If you need ten factors to justify it, it's probably bad.",
+  "tags": [
+   "objectifs",
+   "dragon",
+   "baron"
+  ],
+  "level": "mid"
+ },
+ {
+  "video": "zeMhXijaV3Y",
+  "channel": "Skill_Capped_Challenger_LoL_Guides",
+  "kind": "tip",
+  "title": "Ne pas abandonner d'office une ligne perdante en bas elo",
+  "context": "jungle, bas elo",
+  "steps": [],
+  "fr": "Un adversaire très en avance attaque souvent trop et devient facile à ganker, avec une prime à prendre. Ganke tant que le 2 contre 1 est gagnable.",
+  "en": "A fed opponent often overextends and becomes easy to gank, with a bounty. Gank as long as the 2v1 is winnable.",
+  "tags": [
+   "gank",
+   "prime",
+   "bas elo"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "GP5HUIbc7DE",
+  "channel": "Xila_-_League_of_Legends",
+  "kind": "build",
+  "title": "Premier nettoyage complet pour débutant",
+  "context": "jungle, débutant (Nocturne dans l'exemple)",
+  "steps": [
+   "De haut en bas : buff bleu, crapaud, loups, corbins, buff rouge, golems",
+   "De bas en haut : buff rouge, golems, corbins, loups, crapaud, buff bleu",
+   "Ramener les monstres vers le camp suivant en les attirant",
+   "Finir niveau 4 et être dans la rivière à 2:55 pour le carapateur"
+  ],
+  "fr": "Un ordre simple, un quadrant entier puis l'autre, pour arriver à l'heure au carapateur.",
+  "en": "A simple order, one full quadrant then the other, to be on time for scuttle.",
+  "tags": [
+   "ouverture",
+   "full clear",
+   "débutant"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "GP5HUIbc7DE",
+  "channel": "Xila_-_League_of_Legends",
+  "kind": "tip",
+  "title": "Rappeler 25 à 30 secondes avant le retour du premier camp",
+  "context": "jungle, après le premier nettoyage",
+  "steps": [],
+  "fr": "Après le carapateur ou le premier gank, lance le rappel quand il reste 25 à 30 secondes avant la réapparition de ton premier camp, même si ton allié demande de l'aide pour pousser.",
+  "en": "After scuttle or your first gank, recall when 25 to 30 seconds remain before your first camp respawns, even if your laner asks for help pushing.",
+  "tags": [
+   "rappel",
+   "tempo",
+   "cycle"
+  ],
+  "level": "low"
+ },
+ {
+  "video": "GP5HUIbc7DE",
+  "channel": "Xila_-_League_of_Legends",
+  "kind": "tip",
+  "title": "Ne pas tenir la ligne d'un allié mort si des camps sont là",
+  "context": "jungle, début et milieu de partie",
+  "steps": [],
+  "fr": "L'objet de jungle réduit fortement l'expérience des sbires (49 % vers 6 minutes). Priorité aux camps disponibles.",
+  "en": "The jungle item sharply cuts minion XP (49% around minute 6). Camps that are up come first.",
+  "tags": [
+   "farm",
+   "expérience",
+   "sbires"
+  ],
+  "level": "low"
+ }
+]

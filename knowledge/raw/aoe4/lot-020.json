@@ -1,0 +1,234 @@
+[
+  {
+    "video": "PTAk0i0kN2Y", "channel": "Autre", "kind": "counter",
+    "title": "Vikings : punir un adversaire français avec des piquiers tôt",
+    "context": "Vikings contre Français, bas niveau (or), âge 1-2",
+    "steps": [
+      "Laisser la production automatique de villageois tourner et construire des maisons longues à temps pour ne jamais être bloqué en population",
+      "Sortir deux piquiers depuis les maisons longues, qui servent de caserne dès le départ",
+      "Aller sur l'or du Français pour l'empêcher de miner et donc de produire des chevaliers",
+      "Brûler les maisons mal placées et voler les moutons laissés loin du centre-ville",
+      "Dépenser le bois en trop pour passer l'âge féodal plus tôt plutôt que de le stocker"
+    ],
+    "fr": "Le Français veut de l'or pour ses chevaliers ; deux piquiers vikings sortis des maisons longues suffisent à le gêner à bas niveau. Ne pas laisser 200 de bois dormir : il sert à passer l'âge plus vite.",
+    "en": "The French want gold for knights; two Viking spearmen from longhouses are enough to harass them at low level. Do not float 200 wood: spend it to age up sooner.",
+    "tags": ["vikings", "français", "piquiers", "harcèlement", "or"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "PTAk0i0kN2Y", "channel": "Autre", "kind": "reflex",
+    "title": "Contre des piquiers vikings sur ton or",
+    "context": "Français contre Vikings, âge 1-2",
+    "steps": [],
+    "fr": "Le Viking peut produire depuis ses maisons longues sans bâtiment visible : il faut éclaireur pour voir les piquiers arriver. Quand ils sont là, murer l'or ou y poser une tour, ou quitter cet or le temps de faire des archers pour le reprendre.",
+    "en": "Vikings can produce from longhouses with no visible military building, so scout to see spearmen coming. When they arrive, wall or tower your gold, or leave it until archers can retake it.",
+    "tags": ["français", "vikings", "éclairage", "tour", "murs", "archers"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "PTAk0i0kN2Y", "channel": "Autre", "kind": "tip",
+    "title": "Moutons et maisons près du centre-ville",
+    "context": "Toutes civs, début de partie, bas niveau",
+    "steps": [],
+    "fr": "Garder les moutons sous le centre-ville et ne pas construire de maison isolée vers l'adversaire : un éclaireur ou deux piquiers peuvent voler la nourriture et brûler la maison, ce qui bloque la production de villageois.",
+    "en": "Keep sheep under the town center and avoid isolated forward houses: a scout or two spearmen can steal the food and burn the house, stalling villager production.",
+    "tags": ["moutons", "maisons", "début de partie", "temps mort"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "PTAk0i0kN2Y", "channel": "Autre", "kind": "tip",
+    "title": "Monter au classement : produire des villageois sans arrêt",
+    "context": "Toutes civs, bronze à or",
+    "steps": [],
+    "fr": "À bas niveau, les erreurs qui coûtent le plus sont économiques, pas de micro. Produire des villageois en continu et suivre un plan simple (attaque à l'âge féodal ou deux centres-villes) suffit pour grimper, car on a plus d'unités que l'adversaire.",
+    "en": "At low level the costliest mistakes are macro, not micro. Constant villager production plus a simple plan (feudal attack or two town centers) is enough to climb, because you simply have more units.",
+    "tags": ["macro", "villageois", "classement", "débutant"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "m6wSyqs0SqY", "channel": "Jeando_Tutos", "kind": "build",
+    "title": "Sengoku : un seul yatai, ouverture de survie contre cavalerie lourde",
+    "context": "Daimyos Sengoku contre Français, Jeanne d'Arc ou civ à cavalerie lourde rapide ; âge 1 à 3 (étapes de l'âge 2 et 3 partielles)",
+    "steps": [
+      "Départ : 3 villageois à l'or, 2 au bois, 1 à la nourriture ; point de ralliement du centre-ville sur les moutons, rapprochés au maximum",
+      "Habitation de ferme près des baies pour ne pas être bloqué en population",
+      "Dès 130 d'or, faire un échange pour obtenir 100 de bois et payer tout de suite le premier yatai",
+      "Après avoir lancé le yatai, les bûcherons finissent leur charge puis passent à la nourriture ; garder au moins 25 de bois pour Tawara",
+      "Lancer Tawara (récolte, vitesse et capacité de transport sur les baies) et n'aller aux baies qu'une fois la tech finie",
+      "Envoyer 8 villageois aux baies ; les nouveaux villageois restent sur les moutons",
+      "4 villageois des baies construisent le monument de passage d'âge juste à côté des baies ; les villageois des moutons passent au bois et le ralliement va au bois",
+      "Deuxième habitation sous le centre-ville pour qu'un chevalier ne puisse pas la brûler",
+      "Selon la carte : caserne si l'or est derrière (protéger les baies), tour sur l'or si l'or est devant",
+      "À l'âge 2, sortir des piquiers ; faire la deuxième tech de baies seulement pour jouer âge 2, la sauter pour monter vite en âge 3",
+      "Pour l'âge 3 : deux postes avancés sur l'or, quelques piquiers, puis surtout nourriture et or ; passer l'âge 3 avec la brasserie de saké"
+    ],
+    "fr": "Contre une civ qui arrive vite avec de la cavalerie lourde, ne faire qu'un yatai, accélérer la récolte des baies avec Tawara pour garder les moutons en réserve, et viser un âge 3 rapide derrière des piquiers. Le premier chevalier français arrive vers 5 minutes.",
+    "en": "Against a civ with fast heavy cavalry, build only one yatai, speed up berries with Tawara to save the sheep, and aim for a quick Age 3 behind spearmen. The first French knight shows up around 5 minutes.",
+    "tags": ["sengoku", "daimyos", "build", "yatai", "baies", "français", "jeanne d'arc", "âge 3 rapide"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "m6wSyqs0SqY", "channel": "Jeando_Tutos", "kind": "counter",
+    "title": "Sengoku contre Français et Jeanne d'Arc",
+    "context": "Daimyos Sengoku contre Français ou Jeanne d'Arc, âge 2",
+    "steps": [
+      "Ne pas ouvrir avec trois yatais : trop lent face à la pression des chevaliers",
+      "Prendre les baies tôt pour économiser les moutons, plus sûrs sous le centre-ville",
+      "Sortir des piquiers tôt pour rester sur les baies : l'adversaire doit alors faire des archers pour vous en chasser",
+      "Poser de petits murs pour forcer les chevaliers à faire le tour",
+      "Monter en âge 3 le plus vite possible, car le nombre de chevaliers adverses augmente avec le temps",
+      "Pour rester âge 2 : piquiers plus cavalerie, avec le daimyo dans l'armée ; le clan Takeda est conseillé pour sa cavalerie lourde améliorée"
+    ],
+    "fr": "Contre Français ou Jeanne d'Arc, plus on attend, plus il y a de chevaliers : piquiers tôt, petits murs et âge 3 rapide. Pour jouer l'âge 2, piquiers et cavalerie avec le daimyo, clan Takeda de préférence.",
+    "en": "Against French or Joan of Arc, waiting means more knights: early spearmen, small walls and a fast Age 3. To play Age 2, go spearmen and cavalry with the daimyo, preferably the Takeda clan.",
+    "tags": ["sengoku", "français", "jeanne d'arc", "piquiers", "murs", "chevaliers"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "m6wSyqs0SqY", "channel": "Jeando_Tutos", "kind": "tip",
+    "title": "Placer la deuxième maison sous le centre-ville",
+    "context": "Toutes civs, contre une civ de raid à cheval",
+    "steps": [],
+    "fr": "La deuxième maison se pose sous le centre-ville, même si un dépôt plus proche ferait gagner un peu de récolte : un chevalier qui vient la brûler prend les flèches du centre-ville. Perdre une maison coûte 50 de bois en début de partie.",
+    "en": "Put the second house under the town center even if a closer drop-off would save a bit of gathering: a knight trying to burn it takes town center arrows. Losing a house costs 50 wood early on.",
+    "tags": ["maisons", "raid", "chevaliers", "centre-ville"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "Bo7emkwN-sQ", "channel": "Jeando_Gaming", "kind": "plan",
+    "title": "Héritage de Zhu Xi : répondre au timing de l'adversaire",
+    "context": "Héritage de Zhu Xi, âge 1-3, partie commentée (ordre partiel, adversaire à samouraïs non identifié avec certitude)",
+    "steps": [
+      "Ouverture : 6 villageois au bois et 6 à la nourriture ; ne pas sortir un deuxième officiel tôt, il coûte trop cher pour ce qu'il rapporte",
+      "Mettre le villageois en plus à l'or pour arriver plus vite aux éclaireurs améliorés",
+      "Monter jusqu'à 8 au bois puis basculer la récolte sur la nourriture",
+      "Les officiels collectent les taxes, les déposent, puis supervisent un point de récolte (l'or par exemple)",
+      "Éclairer : si l'adversaire passe l'âge 2 tard et fait une caserne avec des piquiers, construire deux casernes et sortir des hommes d'armes",
+      "Faire les techniques de survie et l'amélioration des hommes d'armes",
+      "Si l'adversaire avait monté vite en âge 3, jouer plutôt cavalerie lourde et arbalétriers"
+    ],
+    "fr": "Avec Zhu Xi, éclairer pour savoir si l'adversaire monte vite en âge 3 ou joue l'âge 2. Contre une armée d'âge 2 à base de piquiers, deux casernes d'hommes d'armes ; contre un âge 3 rapide, cavalerie lourde et arbalétriers.",
+    "en": "With Zhu Xi, scout to know whether the opponent fast-castles or plays Feudal. Against a Feudal spearman army, double barracks men-at-arms; against a fast Castle, heavy cavalry and crossbowmen.",
+    "tags": ["zhu xi", "officiels", "hommes d'armes", "éclairage"], "level": "high", "verif": "corrige"
+  },
+  {
+    "video": "g0zYEyTRlT4", "channel": "Jeando_Tutos", "kind": "build",
+    "title": "Templiers : rush tour avec piquiers sur l'or adverse",
+    "context": "Templiers, 1v1, carte terrestre ; âge 1 à 2",
+    "steps": [
+      "Les 6 premiers villageois vont au bois ; point de ralliement du centre-ville sur les moutons, production de villageois sans arrêt",
+      "À 150 de bois, un bûcheron construit la caserne",
+      "À 50 de bois, un bûcheron construit une maison et un autre bûcheron passe à la nourriture : il reste 3 villageois au bois",
+      "Les constructeurs de la caserne et de la maison retournent à la nourriture",
+      "Produire des piquiers dès que possible, jusqu'à 5 (la capacité de la tour)",
+      "Éclaireur : choisir un côté de la base adverse et le garder pour trouver l'or ; s'il n'est pas d'un côté, il est de l'autre",
+      "Avec 8 villageois à la nourriture, le suivant va construire la tour (poste avancé) sur l'or adverse ; monter à 10 à la nourriture puis ralliement au bois",
+      "À 52 de bois, les 4 bûcherons construisent un camp de mineur et passent à l'or",
+      "À 400 de nourriture, tous les villageois partent au bois et on passe l'âge 2",
+      "Le villageois de la tour coupe du bois sur place pour réparer et construire caserne, champ de tir ou écurie à côté",
+      "Âge 2 : principauté d'Antioche, lanceurs de haches pour détruire les bâtiments de loin ; recherche de pèlerinage rang 1 tout de suite"
+    ],
+    "fr": "Le passage d'âge templier dure une minute sans production de villageois ; un rush tour met la pression et repousse cette perte à un moment où elle pèse moins. Cinq piquiers dans une tour sur l'or adverse, puis Antioche et lanceurs de haches.",
+    "en": "The Templar age-up takes a minute without villager production; a tower rush applies pressure and delays that loss to when it hurts less. Five spearmen in a tower on the enemy gold, then Antioch and axe throwers.",
+    "tags": ["templiers", "build", "rush tour", "piquiers", "antioche", "lanceurs de haches"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "g0zYEyTRlT4", "channel": "Jeando_Tutos", "kind": "plan",
+    "title": "Templiers : quand faire le rush tour",
+    "context": "Templiers, choix du matchup",
+    "steps": [
+      "Le faire surtout en 1v1 et sur carte terrestre, jamais sur carte hybride ou maritime",
+      "Contre Français : tour sur son or pour l'empêcher de faire des chevaliers facilement",
+      "Contre Byzantins : le gêner pour qu'il ne pose pas son économie d'huile d'olive et limite ses mercenaires",
+      "Bon aussi contre une civ qui veut deux centres-villes",
+      "Ne pas le faire contre Anglais ni Lancastre : leurs villageois tirent des flèches et tuent le bâtisseur de la tour et les piquiers"
+    ],
+    "fr": "Le rush tour templier sert à priver l'adversaire de la carte, surtout de son or. Il est fort en 1v1 contre Français, Byzantins ou deux centres-villes, et à éviter contre Anglais et Lancastre dont les villageois tirent.",
+    "en": "The Templar tower rush denies the map, especially gold. Strong in 1v1 against French, Byzantines or double town center, to avoid against English and Lancaster whose villagers shoot arrows.",
+    "tags": ["templiers", "rush tour", "anglais", "lancastre", "français", "byzantins"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "g0zYEyTRlT4", "channel": "Jeando_Tutos", "kind": "tip",
+    "title": "Micro des piquiers pendant un rush",
+    "context": "Rush piquiers ou tour, toutes civs",
+    "steps": [],
+    "fr": "Mettre les piquiers dans un groupe de contrôle et y revenir souvent pour qu'ils ne s'approchent pas du centre-ville. Quand on doit gérer autre chose, leur faire attaquer le camp de mineur ; quand on les regarde, frapper les villageois.",
+    "en": "Put spearmen in a control group and check them often so they never wander under the town center. When busy elsewhere, set them on the mining camp; when watching, hit the villagers.",
+    "tags": ["micro", "piquiers", "groupes de contrôle", "harcèlement"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "g0zYEyTRlT4", "channel": "Jeando_Tutos", "kind": "tip",
+    "title": "Templiers âge 2 : choix et répartition après le rush",
+    "context": "Templiers, âge 2 après un rush tour",
+    "steps": [],
+    "fr": "Le royaume de France est déconseillé : les chevaliers compagnons sont une cavalerie lourde faible. Les hospitaliers sont une alternative aux lanceurs de haches. Mettre deux villageois à la pierre pour améliorer le poste avancé en archers, puis 5 villageois sur chacun de deux postes moulins avec les techniques de survie ; si le bois déborde, envoyer 5 bûcherons sur des baies.",
+    "en": "Avoid the Kingdom of France: companion knights are weak heavy cavalry. Hospitallers are an alternative to axe throwers. Put two villagers on stone to upgrade the outpost with arrows, then 5 villagers on each of two mill outposts with survival techniques; with too much wood, move 5 woodcutters to berries.",
+    "tags": ["templiers", "âge 2", "hospitaliers", "économie", "pèlerinage"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "L750drYy8WI", "channel": "VortiX", "kind": "build",
+    "title": "Chinois : moulin, académie impériale et éclaireurs améliorés",
+    "context": "Chinois, 1v1, cartes terrestres favorables aux éclaireurs (Highview, Gorge, Hidden Valley, Dry Arabia) ; âge 1 à 3",
+    "steps": [
+      "Ouvrir avec un moulin à deux cases du centre-ville, ni plus près ni plus loin ; les deux villageois suivants vont à l'or",
+      "Repérer les deux groupes de cerfs avant d'aller voir l'adversaire",
+      "Avec 10 villageois à la nourriture, 5 villageois construisent l'académie impériale collée au moulin",
+      "Après le clic : 8 à la nourriture, 2 à l'or, les 5 constructeurs au bois ; les suivants au bois jusqu'à 12 bûcherons",
+      "Premier village (maison) collé à la nourriture pour y abriter les villageois en cas de raid",
+      "Chaque officiel collecte d'abord les taxes du moulin ; le 2e supervise l'or, le 3e le camp de bûcherons, le 4e collecte les taxes en permanence",
+      "Construire une écurie, retirer les 2 de l'or vers le bois, l'officiel de l'or supervise l'écurie ; 3 éclaireurs de plus et éclaireurs améliorés (recherche à mi-chemin vers 5 min 20)",
+      "Les éclaireurs chassent les cerfs et rapportent au moulin ; techniques de survie, champ de tir et caserne",
+      "Forge : armure d'abord, puis flèches ; amélioration du bois ; produire sans arrêt dans les trois bâtiments",
+      "Si un combat est gagné ou l'adversaire recule : 12 à l'or, l'officiel libre supervise l'or, arrêter les cavaliers (gros coût en nourriture), palais impérial pour l'âge 3",
+      "Âge 3 : deuxième champ de tir et écuries supplémentaires, archers vétérans et chevaliers"
+    ],
+    "fr": "Le Chinois se joue toujours pareil : moulin, académie impériale, officiels aux rôles fixes, éclaireurs améliorés pour chasser les cerfs et production continue dans trois bâtiments. On finit en âge 3 avec chevaliers et archers vétérans.",
+    "en": "Chinese always plays the same way: mill, Imperial Academy, officials with fixed roles, Pro Scouts for deer and nonstop production from three buildings. Close it out in Castle with knights and veteran archers.",
+    "tags": ["chinois", "build", "officiels", "éclaireurs améliorés", "cerfs", "académie impériale"], "level": "mid", "verif": "corrige"
+  },
+  {
+    "video": "L750drYy8WI", "channel": "VortiX", "kind": "tip",
+    "title": "Chinois : rôles fixes des officiels impériaux",
+    "context": "Chinois, toute la partie",
+    "steps": [],
+    "fr": "Un officiel supervise le bois, un le moulin, un collecte les taxes, et le quatrième se déplace selon le besoin : champ de tir pour plus d'archers, écurie pour plus de cavaliers, forge pour accélérer les améliorations. Les trois premiers ne bougent jamais.",
+    "en": "One official supervises wood, one the mill, one collects taxes, and the fourth moves as needed: archery range for archers, stable for cavalry, blacksmith for faster upgrades. The first three never move.",
+    "tags": ["chinois", "officiels", "taxes", "supervision"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "L750drYy8WI", "channel": "VortiX", "kind": "reflex",
+    "title": "Chinois sous pression tôt : sécuriser 135 d'or",
+    "context": "Chinois contre une pression précoce (ex. Ottomans avec piquiers)",
+    "steps": [],
+    "fr": "Quand l'adversaire arrive tôt avec des piquiers, mettre quelques villageois de plus à l'or pour avoir au moins 135 d'or (35 de plus) et sortir le premier officiel. Une fois cet or obtenu, on peut lâcher l'or ; les éclaireurs améliorés arrivent juste un peu plus tard.",
+    "en": "When the opponent comes early with spearmen, add a few villagers on gold to reach at least 135 gold (35 extra) for the first official. Once you have it, you can abandon the gold; Pro Scouts just come a bit later.",
+    "tags": ["chinois", "ottomans", "pression", "officiels", "or"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "L750drYy8WI", "channel": "VortiX", "kind": "tip",
+    "title": "Chinois : rapporter la chasse au moulin et finir la conversion en cerfs",
+    "context": "Chinois, éclaireurs améliorés",
+    "steps": [],
+    "fr": "Pour que les éclaireurs rapportent la viande au moulin, les sélectionner, appuyer sur T et cliquer sur le moulin. Penser aussi à envoyer les villageois des moutons sur les cerfs une fois les moutons finis, sinon ils restent inactifs.",
+    "en": "To make scouts drop hunt at the mill, select them, press T and click the mill. Also send sheep villagers to the deer once the sheep run out, or they idle.",
+    "tags": ["chinois", "éclaireurs", "cerfs", "raccourci"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "L750drYy8WI", "channel": "VortiX", "kind": "build",
+    "title": "Chinois sur carte d'eau proche : ouverture port",
+    "context": "Chinois, carte maritime avec côte proche, contre Templiers (partiel)",
+    "steps": [
+      "Mettre 6 villageois au bois ; le premier villageois qui sort construit le port (le Chinois construit trop vite pour l'ouverture habituelle 5 bois et 1 port)",
+      "Faire tourner le port sans arrêt avec des bateaux de pêche, pas plus de 3 par banc de poissons profonds",
+      "4 villageois à la nourriture au total",
+      "Prendre l'officiel directement avec le monument de l'âge 2, pas au centre-ville",
+      "Deux officiels : un pour les bûcherons, un pour les taxes",
+      "Armée navale : une galère, puis des urcas, éventuellement des navires de démolition"
+    ],
+    "fr": "Sur une carte d'eau avec côte proche, le Chinois met 6 villageois au bois et le premier suivant construit le port. Sur l'eau la plupart des taxes viennent du bois, donc un officiel y supervise et un autre collecte.",
+    "en": "On a water map with a close shore, Chinese puts 6 villagers on wood and the next one builds the dock. On water most taxes come from wood, so one official supervises it and another collects.",
+    "tags": ["chinois", "carte d'eau", "port", "pêche", "officiels"], "level": "mid", "verif": "corrige"
+  },
+  {
+    "video": "L750drYy8WI", "channel": "VortiX", "kind": "tip",
+    "title": "Templiers forts sur l'eau : ne pas combattre près de leurs ports",
+    "context": "Contre Templiers, carte d'eau",
+    "steps": [],
+    "fr": "Les Templiers excellent sur l'eau car leurs bûcherons produisent aussi de la nourriture, et sur l'eau presque tous les villageois sont au bois. Leurs navires sont plus résistants près de leurs ports : les attirer loin avant d'engager.",
+    "en": "Templars excel on water because woodcutters also yield food, and on water almost everyone is on wood. Their ships are tougher near their docks: lure them away before engaging.",
+    "tags": ["templiers", "carte d'eau", "navires", "ports"], "level": "mid", "verif": "ok"
+  }
+]

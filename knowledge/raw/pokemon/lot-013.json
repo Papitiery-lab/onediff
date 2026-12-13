@@ -16,7 +16,8 @@
     "fr": "Distorsion protégée par Armure Caudale et Félinferno, puis double écran et un attaquant lent qui frappe large. Théffroyable soigne et encaisse ce qui menace Félinferno.",
     "en": "Trick Room secured by Armor Tail and Incineroar, then both screens and a slow spread attacker. Sinistcha heals and covers Incineroar's weaknesses.",
     "tags": ["double", "équipe", "Distorsion", "Farigiraf", "Méga-Floette", "Chartor", "écrans"],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "ixgNP79qDi4",
@@ -34,7 +35,8 @@
     "fr": "Sécuriser la Distorsion avec Bluff, réduire les dégâts adverses avec Intimidation, Dernier Mot et les écrans, puis lancer le balayeur.",
     "en": "Secure Trick Room with Fake Out, cut enemy damage with Intimidate, Parting Shot and screens, then bring in the sweeper.",
     "tags": ["double", "Distorsion", "Bluff", "écrans"],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "ixgNP79qDi4",
@@ -46,24 +48,26 @@
     "fr": "Ne pas craindre le boost d'Acharné : bloquer Scalpereur avec Bluff, poser la Distorsion, puis le frapper avec Boutefeu au tour suivant. La Baie Pomroz permet à Félinferno de survivre à Balayage, même boosté.",
     "en": "Do not fear the Defiant boost: Fake Out Kingambit, set Trick Room, then Flare Blitz it next turn. Chople Berry lets Incineroar survive Low Kick even when boosted.",
     "tags": ["Scalpereur", "Félinferno", "Bluff", "Baie Pomroz"],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "ixgNP79qDi4",
     "channel": "PokeGrinding",
     "kind": "counter",
-    "title": "Chartor comme réponse à Méga-Cizayox",
-    "context": "Pokémon Champions, DOUBLE ; équipe adverse avec Méga-Cizayox et Tyranocif, Farigiraf avec baie anti-Ténèbres",
+    "title": "Chartor comme réponse à Cizayox",
+    "context": "Pokémon Champions, DOUBLE ; équipe adverse avec Cizayox, Tyranocif et Méga-Goupelin, Farigiraf avec baie anti-Ténèbres",
     "steps": [
-      "Lead Félinferno + Farigiraf : Bluff sur Tyranocif et Distorsion (la baie de Farigiraf amortit Sabotage)",
+      "Lead Félinferno + Farigiraf : Bluff et Distorsion (l'auteur a visé Tyranocif puis juge qu'il fallait viser Cizayox ; la baie de Farigiraf amortit Sabotage)",
       "Faire entrer Chartor par Dernier Mot",
       "Garder Chartor en vie pour Cizayox, qui ne peut presque rien lui faire",
       "Profiter de la tempête de sable pour frapper les faiblesses avec Ball'Météo"
     ],
-    "fr": "Chartor doit être préservé tant que Méga-Cizayox est là. Ball'Météo change de type avec la météo adverse et ouvre des cibles inattendues.",
-    "en": "Preserve Torkoal while Mega Scizor is alive. Weather Ball changes type with the enemy weather and opens unexpected targets.",
-    "tags": ["Méga-Cizayox", "Chartor", "Ball'Météo", "double"],
-    "level": "mid"
+    "fr": "Chartor doit être préservé tant que Cizayox est là. Ball'Météo change de type avec la météo adverse et ouvre des cibles inattendues.",
+    "en": "Preserve Torkoal while Scizor is alive. Weather Ball changes type with the enemy weather and opens unexpected targets.",
+    "tags": ["Cizayox", "Chartor", "Ball'Météo", "double"],
+    "level": "mid",
+    "verif": "corrige"
   },
   {
     "video": "ixgNP79qDi4",
@@ -75,7 +79,8 @@
     "fr": "L'auteur a remplacé son méga par Chartor parce que Scalpereur, comme attaquant de Distorsion, perdait des égalités de vitesse contre les Scalpereur adverses. Chartor est quasiment le plus lent du format (égalité possible avec Méga-Camérupt).",
     "en": "The author added Torkoal because relying on Kingambit led to speed ties with enemy Kingambits. Torkoal is close to the slowest in the format (it can tie with Mega Camerupt).",
     "tags": ["Distorsion", "vitesse", "Chartor"],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "KAO6AvGWrWQ",
@@ -94,7 +99,8 @@
     "fr": "Méga-Heatran balaie sous Distorsion, Gorythmic le protège du Sol, Séracrawl répond aux Dragons et aux attaquants physiques. Kangourex peut remplacer Étouraptor.",
     "en": "Mega Heatran sweeps under Trick Room, Rillaboom covers its Ground weakness, Hisuian Avalugg answers Dragons and physical attackers. Kangaskhan can replace Staraptor.",
     "tags": ["double", "équipe", "Distorsion", "Méga-Heatran", "Séracrawl de Hisui", "Gorythmic"],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "KAO6AvGWrWQ",
@@ -106,7 +112,8 @@
     "fr": "Face à un Heatran qui n'est pas méga-évolué, ne pas compter sur une attaque Feu : Torche l'immunise et renforce ses propres attaques Feu. L'attaquer au Sol.",
     "en": "Against a non-mega Heatran, do not use Fire moves: Flash Fire makes it immune and boosts its own Fire attacks. Hit it with Ground moves.",
     "tags": ["Heatran", "Torche", "immunité"],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "KAO6AvGWrWQ",
@@ -115,10 +122,11 @@
     "title": "Champ Herbu : protection Sol et Graine Herbe",
     "context": "Pokémon Champions, DOUBLE ; Gorythmic avec Méga-Heatran et Séracrawl de Hisui",
     "steps": [],
-    "fr": "Le Champ Herbu de Gorythmic aide Heatran et Séracrawl face à leur faiblesse Sol (il réduit Séisme) et les soigne. La Graine Herbe donne +1 en Défense à Séracrawl à chaque entrée sur le terrain, ce qui renforce aussi Big Splash.",
+    "fr": "Le Champ Herbu de Gorythmic aide Heatran et Séracrawl face à leur faiblesse Sol (il réduit Séisme) et les soigne. La Graine Herbe (à usage unique) donne +1 en Défense à Séracrawl quand il entre sur le Champ Herbu, ce qui renforce aussi Big Splash.",
     "en": "Rillaboom's Grassy Terrain helps Heatran and Avalugg with their Ground weakness (it weakens Earthquake) and heals them. Grassy Seed gives Avalugg +1 Defense when it switches onto the terrain, which also powers up Body Press.",
     "tags": ["Champ Herbu", "Graine Herbe", "Big Splash"],
-    "level": "mid"
+    "level": "mid",
+    "verif": "corrige"
   },
   {
     "video": "KAO6AvGWrWQ",
@@ -130,7 +138,8 @@
     "fr": "Sous Distorsion, Farigiraf agit avant Méga-Heatran : lancer Zénith avec l'un et Canicule avec l'autre le même tour, pour que la Canicule profite du soleil.",
     "en": "Under Trick Room, Farigiraf moves before Mega Heatran: use Sunny Day and Heat Wave on the same turn so Heat Wave gets the sun boost.",
     "tags": ["Zénith", "Canicule", "météo", "Distorsion"],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "KAO6AvGWrWQ",
@@ -142,7 +151,8 @@
     "fr": "Si Gorythmic est plus lent que Wimessir, son Champ Herbu s'active en dernier et remplace le Champ Psy : Bluff redevient possible. Ensuite, sortir Wimessir en priorité, car il redirige et soutient la remise à zéro de la Distorsion.",
     "en": "If Rillaboom is slower than Indeedee, its Grassy Terrain goes up last and replaces Psychic Terrain, so Fake Out works again. Then remove Indeedee first, since it redirects and supports undoing your Trick Room.",
     "tags": ["Wimessir", "terrain", "Bluff", "vitesse"],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "KAO6AvGWrWQ",
@@ -160,7 +170,8 @@
     "fr": "Martobois sous Champ Herbu entame lourdement Oyacata même après son boost de Commandant ; deux attaques ciblées le terminent.",
     "en": "Wood Hammer in Grassy Terrain takes a huge chunk of Dondozo even after the Commander boost; two focused hits finish it.",
     "tags": ["Oyacata", "Nigirigon", "Gorythmic", "Martobois"],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "wI7NzRXfMYc",
@@ -179,7 +190,8 @@
     "fr": "Distorsion garantie par Bluff de Kangourex ou Tout ou Rien d'Étouraptor, puis Méga-Camérupt, Nymphali et Scalpereur avec une large couverture.",
     "en": "Trick Room is secured by Kangaskhan's Fake Out or Staraptor's Final Gambit, then Mega Camerupt, Sylveon and Kingambit provide wide coverage.",
     "tags": ["double", "équipe", "Méga-Camérupt", "Distorsion", "Kangourex", "Étouraptor"],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "wI7NzRXfMYc",
@@ -196,7 +208,8 @@
     "fr": "Le lead dépend de la capacité adverse à bloquer Bluff et de sa vitesse sous météo. Méga-Camérupt doit arriver le plus intact possible.",
     "en": "The lead depends on whether the opponent can block Fake Out and on their weather speed. Bring Mega Camerupt in as healthy as possible.",
     "tags": ["lead", "Bluff", "Tout ou Rien", "Chlorophylle"],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "wI7NzRXfMYc",
@@ -213,7 +226,8 @@
     "fr": "Retirer d'abord Wimessir, puis ne pas laisser vivre Carmadura : l'auteur perd quand il l'ignore trop longtemps.",
     "en": "Remove Indeedee first, then do not let Armarouge survive: the author loses when he ignores it too long.",
     "tags": ["Wimessir", "Carmadura", "Possessif", "double"],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "wI7NzRXfMYc",
@@ -229,7 +243,8 @@
     "fr": "Un Minotaupe avec Ceinture Force intacte peut retourner une partie avec Séisme et Éboulement : la casser est la priorité.",
     "en": "Excadrill with an intact Focus Sash can turn a game with Earthquake and Rock Slide: breaking it is the priority.",
     "tags": ["sable", "Minotaupe", "Ceinture Force"],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "wI7NzRXfMYc",
@@ -246,7 +261,8 @@
     "fr": "Qwilpik doit tomber à tout prix : Tout ou Rien au premier tour évite de devoir toucher une cible qui monte son esquive.",
     "en": "Overqwil must go down at all costs: a turn-one Final Gambit avoids having to hit a target that boosts its evasion.",
     "tags": ["Qwilpik", "Bekipan", "pluie", "Tout ou Rien"],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "wI7NzRXfMYc",
@@ -258,24 +274,26 @@
     "fr": "Quand il suffit d'infliger des dégâts, choisir Mégaphone plutôt qu'Ultralaser qui peut rater. Et quand le coup adverse le plus évident est connu, le couvrir au lieu de tenter une grosse lecture : l'auteur perd plusieurs parties en sur-réfléchissant.",
     "en": "When any damage wins, pick Hyper Voice over Hyper Beam, which can miss. Cover the obvious enemy play instead of going for a hard read: the author loses games by overthinking.",
     "tags": ["précision", "prédiction", "fin de partie"],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "2szCBwviHPE",
     "channel": "RashidVGC",
     "kind": "build",
     "title": "Tauros Colérique dopé par Souffle Glacé",
-    "context": "Pokémon Champions, ladder Master Ball en DOUBLE ; Tauros de Paldea Eau (déduit du set), sets partiels ; nom du lanceur de Souffle Glacé incertain",
+    "context": "Pokémon Champions, ladder Master Ball en DOUBLE ; Tauros de Paldea Eau (déduit du set), sets partiels ; lanceur de Souffle Glacé : Motisma Froid d'après les sous-titres traduits",
     "steps": [
       "Tauros Colérique avec Eau Mystique, Taurogne (Raging Bull) et Aqua-Jet",
-      "Un partenaire avec Souffle Glacé, coup toujours critique, à lancer sur Tauros",
+      "Motisma Froid avec Souffle Glacé, coup toujours critique, à lancer sur Tauros",
       "Tarpaud (Crachin) gardé en réserve pour la pluie",
       "Vent Arrière et écrans en options selon le matchup"
     ],
     "fr": "Un coup critique de son propre allié met l'Attaque de Tauros au maximum grâce à Colérique. Taurogne brise Protection et Mur Lumière, et Aqua-Jet sous la pluie sert de priorité.",
     "en": "A guaranteed critical hit from your own ally maxes Tauros's Attack through Anger Point. Raging Bull breaks screens, and rain-boosted Aqua Jet gives priority.",
     "tags": ["double", "Tauros", "Colérique", "Souffle Glacé", "combo"],
-    "level": "low"
+    "level": "low",
+    "verif": "corrige"
   },
   {
     "video": "2szCBwviHPE",
@@ -287,7 +305,8 @@
     "fr": "La méga-évolution de Tyranocif relance la tempête de sable et écrase la météo : garder son poseur de pluie en réserve pour la remettre ensuite.",
     "en": "Tyranitar's mega evolution restarts the sand and overrides your weather: keep your rain setter in the back to set it again afterwards.",
     "tags": ["météo", "Tyranocif", "sable", "pluie"],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "HS--mF6OOds",
@@ -297,26 +316,28 @@
     "context": "Pokémon Champions, DOUBLE ; équipe pluie + neige (Bekipan, Farigiraf, Momartik) ; partielle, plusieurs noms illisibles",
     "steps": [
       "Contre une équipe rapide, poser Vent Arrière avec Bekipan",
-      "Contre des menaces lentes à battre (Motisma Lavage, Carchacrok), passer par la Distorsion de Farigiraf",
+      "Contre Motisma Lavage et Carchacrok, qui ne peuvent pas facilement mettre l'équipe à terre, poser la Distorsion avec Farigiraf",
       "Sortir et ramener ses poseurs de météo pour remettre la pluie ou la neige",
       "Sous la neige, enchaîner Blizzard"
     ],
     "fr": "L'équipe choisit son contrôle de vitesse selon le matchup et alterne pluie et neige pour placer ses grosses attaques.",
     "en": "The team picks its speed control per matchup and alternates rain and snow to set up its big attacks.",
     "tags": ["double", "pluie", "neige", "Vent Arrière", "Distorsion"],
-    "level": "mid"
+    "level": "mid",
+    "verif": "corrige"
   },
   {
     "video": "HS--mF6OOds",
     "channel": "RashidVGC",
     "kind": "tip",
     "title": "Farigiraf avec une attaque Plante contre Motisma Lavage",
-    "context": "Pokémon Champions, DOUBLE ; set de Farigiraf de tournoi communautaire",
+    "context": "Pokémon Champions, DOUBLE ; set de Farigiraf de l'équipe d'un membre du Discord (rang Master Ball)",
     "steps": [],
     "fr": "Une attaque Plante sur Farigiraf surprend Motisma Lavage, là où la plupart jouent Éclat Magique ou Tonnerre. Armure Caudale bloque aussi les attaques prioritaires visant son camp.",
     "en": "A Grass move on Farigiraf surprises Wash Rotom, where most run Dazzling Gleam or Thunderbolt. Armor Tail also blocks priority moves aimed at its side.",
     "tags": ["Farigiraf", "Motisma Lavage", "Armure Caudale"],
-    "level": "mid"
+    "level": "mid",
+    "verif": "corrige"
   },
   {
     "video": "qR0G2ZmLg0g",
@@ -335,7 +356,8 @@
     "fr": "Halloween ajoute le type Spectre à un adversaire, que Vibrobscur de Méga-Démolosse frappe ensuite super efficacement sous le soleil.",
     "en": "Trick-or-Treat adds the Ghost type to a foe, which Mega Houndoom's Dark Pulse then hits super effectively in sun.",
     "tags": ["double", "soleil", "Méga-Démolosse", "Banshitrouye", "Halloween", "combo"],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "qR0G2ZmLg0g",
@@ -353,7 +375,8 @@
     "fr": "Halloween crée la faiblesse, Vibrobscur la punit. Poudre Dodo sert de secours contre les attaquants qui se boostent.",
     "en": "Trick-or-Treat creates the weakness, Dark Pulse punishes it. Sleep Powder is the fallback against boosting attackers.",
     "tags": ["Halloween", "Vibrobscur", "Poudre Dodo"],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "4E5Ru_gbRHQ",
@@ -372,7 +395,8 @@
     "fr": "Prismillon endort puis se booste derrière Clonage ; ses partenaires bloquent les Piège de Roc et couvrent ses menaces.",
     "en": "Vivillon puts foes to sleep and sets up behind Substitute; its partners block Stealth Rock and cover its threats.",
     "tags": ["simples", "équipe", "Prismillon", "Méga-Lockpin", "Poudre Dodo"],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "4E5Ru_gbRHQ",
@@ -390,7 +414,8 @@
     "fr": "La durée du sommeil étant prévisible dans Champions, Clonage couvre le tour de réveil avant de rendormir. Inutile de continuer à se booster quand l'attaque suffit.",
     "en": "Sleep length is predictable in Champions, so Substitute covers the wake-up turn before putting the foe back to sleep. Stop boosting once attacking is enough.",
     "tags": ["simples", "sommeil", "Clonage", "Papillodanse"],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "4E5Ru_gbRHQ",
@@ -402,7 +427,8 @@
     "fr": "Avant d'achever Méga-Branette, penser à Lien du Destin prioritaire (et à Encore). Passer sur Prismillon et l'endormir neutralise la menace.",
     "en": "Before knocking out Mega Banette, expect a Prankster Destiny Bond (and Encore). Switching to Vivillon and putting it to sleep neutralises it.",
     "tags": ["Méga-Branette", "Lien du Destin", "Farceur", "simples"],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "4E5Ru_gbRHQ",
@@ -414,6 +440,7 @@
     "fr": "Cacher Mach Punch tant qu'il n'est pas utile : l'adversaire croit pouvoir reprendre l'avantage et laisse sa cible exposée à la priorité.",
     "en": "Keep Mach Punch hidden until you need it: the foe thinks it can retaliate and leaves its target open to priority.",
     "tags": ["Méga-Lockpin", "priorité", "information", "simples"],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   }
 ]
