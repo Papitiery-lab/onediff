@@ -21,7 +21,8 @@
       "sable",
       "champ psychique"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "gos6wG3cxg8",
@@ -31,7 +32,7 @@
     "context": "Pokémon Champions, règlement M-C, équipe sable autour de Méga-Carchacrok Z",
     "steps": [
       "Envoyer Wimessir (Mouchoir Choix) avec Farfurex pour que le champ psychique active la Graine",
-      "Cibler à deux la menace qui peut se booster ou le Wimessir adverse",
+      "Concentrer la menace qui peut se booster ; contre un Wimessir adverse, l'Exécu-Son de Farfurex le met KO en un coup (sauf gros investissement défensif)",
       "Utiliser Tour de Magie pour bloquer un Farigiraf qui veut poser la Distorsion ou un Pokémon qui veut se booster",
       "Contre une équipe lente, Minotaupe peut jouer sans avoir besoin de la tempête de sable"
     ],
@@ -42,7 +43,8 @@
       "wimessir",
       "farfurex"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "corrige"
   },
   {
     "video": "gos6wG3cxg8",
@@ -58,7 +60,8 @@
       "farfurex",
       "graine"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "gos6wG3cxg8",
@@ -74,7 +77,8 @@
       "champ herbu",
       "timing"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "gos6wG3cxg8",
@@ -93,7 +97,8 @@
       "félinferno",
       "milobellus"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "_LN5aHaM0mw",
@@ -115,7 +120,8 @@
       "bekipan",
       "météo"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "_LN5aHaM0mw",
@@ -131,7 +137,8 @@
       "anti-bruit",
       "ékaïser"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "_LN5aHaM0mw",
@@ -147,7 +154,8 @@
       "abri",
       "bo3"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "_LN5aHaM0mw",
@@ -162,7 +170,8 @@
       "mental",
       "bo3"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "_LN5aHaM0mw",
@@ -178,7 +187,8 @@
       "double volée",
       "farfurex"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "_LN5aHaM0mw",
@@ -193,7 +203,8 @@
       "scalpereur",
       "fin de partie"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "-J2HDtS1CW0",
@@ -215,7 +226,8 @@
       "nigirigon",
       "équipe"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "-J2HDtS1CW0",
@@ -236,7 +248,8 @@
       "nigirigon",
       "pyrax"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "-J2HDtS1CW0",
@@ -256,7 +269,8 @@
       "hommage posthume",
       "paragruel"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "-J2HDtS1CW0",
@@ -271,7 +285,8 @@
       "farfurex",
       "détricanon"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "-J2HDtS1CW0",
@@ -287,7 +302,8 @@
       "bluff",
       "glissherbe"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "o-qhU5AindQ",
@@ -302,7 +318,8 @@
       "mondiaux",
       "championship points"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "o-qhU5AindQ",
@@ -322,7 +339,8 @@
       "inscription",
       "rk9"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "o-qhU5AindQ",
@@ -337,7 +355,8 @@
       "global challenge",
       "en ligne"
     ],
-    "level": "low"
+    "level": "low",
+    "verif": "ok"
   },
   {
     "video": "SR7hWM49wy4",
@@ -360,7 +379,8 @@
       "laggron",
       "ectoplasma"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "SR7hWM49wy4",
@@ -369,13 +389,14 @@
     "title": "Clonage sur Méga-Ectoplasma",
     "context": "Pokémon Champions, Mondiaux 2026, équipe Méga-Laggron + Méga-Ectoplasma",
     "steps": [],
-    "fr": "Pose Clonage devant un Pokémon passif ou bloqué : si l'adversaire cible l'autre, Ectoplasma reste derrière son clone, et sinon le partenaire agit librement.",
-    "en": "Set Substitute in front of passive Pokémon: if they target your partner, Gengar sits behind its sub, otherwise the partner gets a free move.",
+    "fr": "Pose Clonage devant un Pokémon passif, ou pour piéger un adversaire offensif : s'il concentre ses deux attaques sur le partenaire, Ectoplasma se retrouve derrière son clone à côté d'un nouveau Pokémon ; s'il répartit ses cibles, le partenaire agit librement.",
+    "en": "Set Substitute in front of passive Pokémon, or to pin offensive ones: if they double target your partner, Gengar ends up behind its sub next to a fresh Pokémon; if they split their attacks, the partner gets a free move.",
     "tags": [
       "ectoplasma",
       "clonage"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "corrige"
   },
   {
     "video": "SR7hWM49wy4",
@@ -394,7 +415,8 @@
       "scalpereur",
       "farfurex"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "SR7hWM49wy4",
@@ -415,7 +437,8 @@
       "soleil",
       "pondralugon"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "SR7hWM49wy4",
@@ -436,7 +459,8 @@
       "tyranocif",
       "minotaupe"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "SR7hWM49wy4",
@@ -455,7 +479,8 @@
       "timer",
       "milobellus"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "SR7hWM49wy4",
@@ -471,7 +496,8 @@
       "dracolosse",
       "distorsion"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "SR7hWM49wy4",
@@ -494,7 +520,8 @@
       "farfaduvet",
       "ectoplasma"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "_wSEBk_RByM",
@@ -510,7 +537,8 @@
       "farfurex",
       "floette"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "_wSEBk_RByM",
@@ -525,13 +553,14 @@
       "abri",
       "ressources"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "_wSEBk_RByM",
     "channel": "MichaelderBeste",
     "kind": "tip",
-    "title": "Vent Arrière via Farceur change aussitôt les priorités",
+    "title": "Vent Arrière via Farceur change l'ordre d'action dès le même tour",
     "context": "Pokémon Champions, analyse de la finale des Mondiaux 2026 (Onishi contre Yamazaki)",
     "steps": [],
     "fr": "La vitesse est recalculée pendant le tour : après un Vent Arrière posé grâce à Farceur, un Coup Bas peut partir avant l'Aqua-Jet adverse.",
@@ -541,19 +570,20 @@
       "farceur",
       "vitesse"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "corrige"
   },
   {
     "video": "_wSEBk_RByM",
     "channel": "MichaelderBeste",
     "kind": "counter",
-    "title": "Empêcher le plan Vent Arrière + Méga-Floette",
+    "title": "Empêcher le plan Vent Arrière + Floette",
     "context": "Pokémon Champions, analyse de la finale des Mondiaux 2026 (Onishi contre Yamazaki)",
     "steps": [
       "Vérifier qui entre après un KO avant de prendre un double KO",
-      "Se servir de Multiécaille de Dracolosse pour encaisser et changer de cible",
+      "Faire entrer Dracolosse sur le slot visé : il encaisse l'attaque grâce à Multiécaille",
       "Lister les combinaisons Abri, Vent Arrière, Éclat Magique, Pouvoir Lunaire et choisir le coup qui en couvre le plus",
-      "Ruse bat le double Abri ; Bluff plus Tête de Fer sur la même cible bat plusieurs autres lignes"
+      "Ruse plus Tête de Fer bat le double Abri ; Bluff plus Tête de Fer sur la même cible bat plusieurs autres lignes"
     ],
     "fr": "Quand l'adversaire veut poser Vent Arrière avec Farfaduvet pour finir avec Floette, il faut absolument l'en empêcher sans se jeter sur un double KO piégé.",
     "en": "When the opponent wants Whimsicott Tailwind into a Floette sweep, deny it without grabbing a trap double KO.",
@@ -562,7 +592,8 @@
       "farfaduvet",
       "fin de partie"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "corrige"
   },
   {
     "video": "_wSEBk_RByM",
@@ -578,7 +609,8 @@
       "soleil",
       "dracaufeu"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "_wSEBk_RByM",
@@ -594,7 +626,8 @@
       "toxitouche",
       "farfurex"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "4XNABl95euk",
@@ -610,7 +643,8 @@
       "lecture",
       "téracristal"
     ],
-    "level": "high"
+    "level": "high",
+    "verif": "ok"
   },
   {
     "video": "BMkS1VX4aZU",
@@ -625,7 +659,8 @@
       "fin de partie",
       "vent arrière"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "BMkS1VX4aZU",
@@ -644,7 +679,8 @@
       "vent arrière",
       "abri"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   },
   {
     "video": "BMkS1VX4aZU",
@@ -659,6 +695,7 @@
       "abri",
       "lecture"
     ],
-    "level": "mid"
+    "level": "mid",
+    "verif": "ok"
   }
 ]

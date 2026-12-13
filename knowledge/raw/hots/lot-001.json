@@ -17,7 +17,8 @@
    "timing",
    "camps"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "B2MnWFqyRO8",
@@ -38,7 +39,8 @@
    "soak",
    "macro"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "B2MnWFqyRO8",
@@ -54,7 +56,8 @@
    "vision",
    "gank"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "B2MnWFqyRO8",
@@ -70,7 +73,8 @@
    "teamfight",
    "paliers"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "B2MnWFqyRO8",
@@ -86,7 +90,8 @@
    "soak",
    "early"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "B2MnWFqyRO8",
@@ -102,7 +107,8 @@
    "avance",
    "ganks"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "B2MnWFqyRO8",
@@ -118,7 +124,8 @@
    "cc",
    "teamfight"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "B2MnWFqyRO8",
@@ -134,7 +141,8 @@
    "soin",
    "tank"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "No6gQw4U4_k",
@@ -154,7 +162,8 @@
    "camps",
    "keeps"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "No6gQw4U4_k",
@@ -174,7 +183,8 @@
    "battlefield of eternity",
    "immortal"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "No6gQw4U4_k",
@@ -194,7 +204,8 @@
    "blackheart's bay",
    "picks"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "No6gQw4U4_k",
@@ -215,7 +226,8 @@
    "zerg",
    "gank"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "No6gQw4U4_k",
@@ -237,7 +249,8 @@
    "tribut",
    "boss"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "No6gQw4U4_k",
@@ -257,7 +270,8 @@
    "infernal shrines",
    "punisher"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "No6gQw4U4_k",
@@ -277,7 +291,8 @@
    "tomb of the spider queen",
    "gemmes"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "No6gQw4U4_k",
@@ -297,7 +312,8 @@
    "towers of doom",
    "comeback"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "No6gQw4U4_k",
@@ -317,7 +333,8 @@
    "volskaya foundry",
    "protector"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "No6gQw4U4_k",
@@ -338,7 +355,8 @@
    "rotation",
    "xp"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "No6gQw4U4_k",
@@ -354,7 +372,8 @@
    "buissons",
    "vision"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "No6gQw4U4_k",
@@ -369,7 +388,8 @@
    "sky temple",
    "boss"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "XKvT3nU3nOU",
@@ -390,7 +410,8 @@
    "voie solo",
    "stacks"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "XKvT3nU3nOU",
@@ -410,7 +431,8 @@
    "quête",
    "rotation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "XKvT3nU3nOU",
@@ -426,7 +448,8 @@
    "cooldowns",
    "peel"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "XKvT3nU3nOU",
@@ -442,7 +465,8 @@
    "combo",
    "mobilité"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "rrA3EqmcMCo",
@@ -463,7 +487,8 @@
    "quête",
    "void volley"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "rrA3EqmcMCo",
@@ -479,7 +504,8 @@
    "trait",
    "auto-attaque"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "rrA3EqmcMCo",
@@ -494,7 +520,8 @@
    "xal'atath",
    "survie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "rrA3EqmcMCo",
@@ -513,7 +540,8 @@
    "xal'atath",
    "combo"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "rrA3EqmcMCo",
@@ -529,7 +557,8 @@
    "vision",
    "vague"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "PdAZH5aX6QY",
@@ -553,7 +582,8 @@
    "talents",
    "odin"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "PdAZH5aX6QY",
@@ -574,7 +604,8 @@
    "tychus",
    "combo"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "PdAZH5aX6QY",
@@ -583,14 +614,15 @@
   "title": "Cible qui se purge ou meurt : changer de cible avec Overkill",
   "context": "Tychus, combat d'équipe",
   "steps": [],
-  "fr": "Minigun a une recharge courte : 1,5 seconde de tir, grenade, 1 seconde de plus donnent l'essentiel. Si la cible reçoit une purification, passez à la suivante.",
-  "en": "Minigun has a short cooldown: a burst, grenade, another burst gets most of the value. If the target is cleansed, switch.",
+  "fr": "Minigun ne dure que 3 secondes : 1,5 seconde de tir, grenade, 1 seconde de plus donnent l'essentiel. Si la cible reçoit une purification, passez à la suivante.",
+  "en": "Minigun only lasts 3 seconds: a burst, grenade, another burst gets most of the value. If the target is cleansed, switch.",
   "tags": [
    "tychus",
    "minigun",
    "cible"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "PdAZH5aX6QY",
@@ -611,7 +643,8 @@
    "valla",
    "li-ming"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "PdAZH5aX6QY",
@@ -620,7 +653,7 @@
   "title": "Tychus contre Johanna",
   "context": "contre Johanna",
   "steps": [
-   "Garder Overkill à chaque recharge",
+   "Lancer Overkill dès qu'il est disponible",
    "Prendre l'amélioration d'Overkill au niveau 20",
    "Si elle avance sur vous, reculer avec le dash"
   ],
@@ -631,7 +664,8 @@
    "johanna",
    "overkill"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "PdAZH5aX6QY",
@@ -647,7 +681,8 @@
    "odin",
    "armure"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "WAdfq3kbkpc",
@@ -667,7 +702,8 @@
    "draft",
    "tier list"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "WAdfq3kbkpc",
@@ -683,7 +719,8 @@
    "rehgar",
    "anti-soin"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "WAdfq3kbkpc",
@@ -703,7 +740,8 @@
    "poke",
    "cc"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "WAdfq3kbkpc",
@@ -719,7 +757,8 @@
    "blink heal",
    "niveau 20"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "WAdfq3kbkpc",
@@ -735,7 +774,8 @@
    "cooldown",
    "cleanse"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "WAdfq3kbkpc",
@@ -749,13 +789,14 @@
    "Gérer son énergie",
    "Ne pas se faire rattraper"
   ],
-  "fr": "Très forte sans mana tant qu'elle soigne une cible à la fois ; faible dès qu'on la plonge.",
-  "en": "Very strong without mana while healing one target at a time, weak once dived.",
+  "fr": "Sans mana, elle excelle dans les combats longs où elle soigne une cible à la fois ; faible dès qu'on la plonge.",
+  "en": "Having no mana, she excels in long fights healing one target at a time, weak once dived.",
   "tags": [
    "morales",
    "composition"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "WAdfq3kbkpc",
@@ -771,7 +812,8 @@
    "regrowth",
    "moonfire"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "WAdfq3kbkpc",
@@ -784,7 +826,7 @@
    "Utiliser W pour réduire les stacks de Q",
    "Activer D pour la puissance de sorts",
    "Placer E quand les Q sont sortis",
-   "Face à Falstad en position, presser R pour esquiver Mighty Gust et tenir"
+   "Au niveau 20 (amélioration qui la purifie), face à Falstad en position, presser R pour esquiver Mighty Gust et tenir"
   ],
   "fr": "Préparer la puissance de sorts et faire retomber les stacks du Q avant de soigner fort.",
   "en": "Set up spell power and manage Q stacks before the big heals.",
@@ -793,7 +835,8 @@
    "rotation",
    "soin"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "WAdfq3kbkpc",
@@ -807,14 +850,15 @@
    "Marquer Johanna avec Hunter's Mark et la focaliser",
    "Donner la vision avec le hibou"
   ],
-  "fr": "Tyrande peut purifier l'engage, mais elle ne peut pas étourdir Johanna aveuglante et a besoin de protection.",
-  "en": "Tyrande can cleanse the engage, but struggles to hit through Johanna's blind and needs peel.",
+  "fr": "Tyrande peut purifier l'engage, mais elle peine à étourdir ou toucher Johanna à cause de son aveuglement et a besoin de protection.",
+  "en": "Tyrande can cleanse the engage, but struggles to stun or hit Johanna through her blind and needs peel.",
   "tags": [
    "tyrande",
    "johanna",
    "cleanse"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "WAdfq3kbkpc",
@@ -833,7 +877,8 @@
    "tank",
    "draft"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "XfaDHfWPnbo",
@@ -854,14 +899,15 @@
    "soak",
    "stacks"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "XfaDHfWPnbo",
   "channel": "McIntyre",
   "kind": "build",
   "title": "Alarak en build E",
-  "context": "Alarak (partiel), 4 à plusieurs, pas de solo",
+  "context": "Alarak (partiel), dans le groupe de quatre, pas en voie solo",
   "steps": [
    "Choisir la branche E (Lightning Surge)",
    "Counter-Strike comme héroïque",
@@ -875,7 +921,8 @@
    "lightning surge",
    "sadism"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "XfaDHfWPnbo",
@@ -895,7 +942,8 @@
    "samuro",
    "split push"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "XfaDHfWPnbo",
@@ -905,7 +953,7 @@
   "context": "Butcher, quête Fresh Meat, Storm League",
   "steps": [
    "Niveau 1 : Chop Meat",
-   "Rester devant la ligne arrière au lieu de charger dans un Uther",
+   "Rester en mur devant la ligne arrière au lieu de charger comme si un Uther allait vous sauver avec Divine Shield",
    "Lamb to the Slaughter sur une cible trop avancée ou qui engage",
    "Une fois la quête finie, split push et boss en solo"
   ],
@@ -916,7 +964,8 @@
    "lamb to the slaughter",
    "quête"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "XfaDHfWPnbo",
@@ -932,7 +981,8 @@
    "falstad",
    "pick"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "XfaDHfWPnbo",
@@ -942,7 +992,7 @@
   "context": "contre Valeera furtive",
   "steps": [
    "Lancer une zone dans les endroits suspects (Blinding Light de Johanna, Multishot de Valla)",
-   "La préférer encore moins redoutable sur les cartes symétriques comme Dragon Shire ou Cursed Hollow",
+   "Elle est moins redoutable sur les cartes symétriques comme Dragon Shire ou Cursed Hollow",
    "Se méfier des rotations sur les cartes à recoins comme Garden of Terror"
   ],
   "fr": "Elle dépend de la furtivité : les attaques de zone l'en sortent.",
@@ -952,7 +1002,8 @@
    "furtivité",
    "aoe"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "XfaDHfWPnbo",
@@ -973,7 +1024,8 @@
    "split",
    "hunt"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "XfaDHfWPnbo",
@@ -994,7 +1046,8 @@
    "soak",
    "oeuf"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "XfaDHfWPnbo",
@@ -1014,7 +1067,8 @@
    "zeratul",
    "void prison"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "el1EsAElcxE",
@@ -1035,7 +1089,8 @@
    "offlane",
    "soak"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "el1EsAElcxE",
@@ -1056,7 +1111,8 @@
    "tank",
    "vision"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "el1EsAElcxE",
@@ -1068,17 +1124,18 @@
    "Nettoyer le milieu en premier pour avoir la priorité sur les camps",
    "Le soigneur suit le jungler et le tank",
    "Un distant à bon wave clear reste ancré sur une voie",
-   "Tribut en bas : le distant descend, le solo du haut reste en haut",
+   "Tribut en haut : le distant va encaisser en bas, le solo reste en haut avec les trois autres",
    "À quatre, temporiser même contre cinq pendant que le cinquième pousse"
   ],
-  "fr": "L'XP prime : n'envoyez au tribut que le joueur bien placé, les autres continuent d'encaisser.",
-  "en": "XP is king: send only the well placed player to a tribute while others keep soaking.",
+  "fr": "L'XP prime : quatre joueurs temporisent au tribut pendant que le cinquième continue d'encaisser une autre voie.",
+  "en": "XP is king: four players stall at the tribute while the fifth keeps soaking another lane.",
   "tags": [
    "cursed hollow",
    "rotation",
    "early"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "el1EsAElcxE",
@@ -1094,7 +1151,8 @@
    "malédiction",
    "xp"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "el1EsAElcxE",
@@ -1107,7 +1165,7 @@
    "Vérifier où sont les ennemis : s'ils défendent des vagues loin, commencer",
    "Avec l'avance, se regrouper et pousser avec le boss",
    "Un double boss marche si le donjon est assez entamé pour que le boss atteigne le noyau",
-   "Le boss du bas, après la chute du donjon du bas, ouvre la victoire"
+   "Côté bleu : le boss du bas, après la chute du donjon du bas, ouvre la victoire"
   ],
   "fr": "Le boss se fait après un pick, jamais contre cinq ennemis vivants.",
   "en": "Take the boss after a pick, never with five enemies alive.",
@@ -1115,14 +1173,15 @@
    "cursed hollow",
    "boss"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "el1EsAElcxE",
   "channel": "McIntyre",
   "kind": "reflex",
   "title": "Malédiction à 20 contre 18 : pousser au lieu de faire le boss",
-  "context": "Cursed Hollow, fin de partie",
+  "context": "Cursed Hollow, fin de partie, donjon du bas adverse déjà tombé",
   "steps": [],
   "fr": "Faire le boss à cinq gaspille la malédiction pendant que l'ennemi encaisse trois voies. Commencez par pousser, surtout en haut.",
   "en": "Five-manning the boss wastes the curse while the enemy triple soaks. Push first, especially top.",
@@ -1131,14 +1190,15 @@
    "malédiction",
    "boss"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "el1EsAElcxE",
   "channel": "McIntyre",
   "kind": "plan",
   "title": "Cursed Hollow : revenir quand on perd",
-  "context": "Cursed Hollow, en retard",
+  "context": "Cursed Hollow, en retard, côté rouge",
   "steps": [
    "Chercher les combats et échanges avant le 3e tribut adverse",
    "Punir le solo adverse par un flanc",
@@ -1150,7 +1210,8 @@
    "cursed hollow",
    "comeback"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "el1EsAElcxE",
@@ -1166,7 +1227,8 @@
    "fin de partie",
    "mort"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "el1EsAElcxE",
@@ -1182,7 +1244,8 @@
    "canalisation",
    "teamfight"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "el1EsAElcxE",
@@ -1204,6 +1267,7 @@
    "cursed hollow",
    "draft"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  }
 ]

@@ -6,14 +6,15 @@
   "title": "Intérêt et or de série",
   "context": "TFT set 19, économie de base",
   "steps": [],
-  "fr": "Chaque tranche de 10 or conservée rapporte 1 or d'intérêt par manche, avec un plafond de 5 à 50 or. Les séries de victoires comme de défaites donnent aussi de l'or bonus.",
+  "fr": "Chaque tranche de 10 or conservée rapporte 1 or d'intérêt par manche, plafonné à 5 (atteint à 50 or). Les séries de victoires comme de défaites donnent aussi de l'or bonus.",
   "en": "Every 10 gold you keep pays 1 interest gold per round, capped at 5 at 50 gold. Win and loss streaks also pay bonus gold.",
   "tags": [
    "economie",
    "interet",
    "serie"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "-O-m1dNGMcY",
@@ -22,7 +23,7 @@
   "title": "Niveau de relance selon le coût visé",
   "context": "TFT set 19, cotes de boutique",
   "steps": [
-   "Unités à 1 or : relancer au niveau 5 au plus",
+   "Unités à 1 or : relancer au niveau 5",
    "Unités à 2 or : niveau 6",
    "Unités à 3 or : niveau 7",
    "Unités à 4 or : niveau 8",
@@ -35,7 +36,8 @@
    "relance",
    "cotes"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "-O-m1dNGMcY",
@@ -58,7 +60,8 @@
    "classical",
    "reroll"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "-O-m1dNGMcY",
@@ -74,7 +77,8 @@
    "porteur",
    "tank"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "-O-m1dNGMcY",
@@ -90,7 +94,8 @@
    "antisoin",
    "shred"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "-O-m1dNGMcY",
@@ -104,7 +109,8 @@
   "tags": [
    "placement"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "-O-m1dNGMcY",
@@ -119,7 +125,8 @@
    "raccourcis",
    "banc"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "1PWkemd94X0",
@@ -135,7 +142,8 @@
    "hero",
    "reroll"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "1PWkemd94X0",
@@ -158,7 +166,8 @@
    "beachpop",
    "reroll"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "1PWkemd94X0",
@@ -182,7 +191,8 @@
    "reroll",
    "1cout"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "1PWkemd94X0",
@@ -205,7 +215,8 @@
    "taric",
    "reroll"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "1PWkemd94X0",
@@ -229,7 +240,8 @@
    "bodyguard",
    "reroll"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "1PWkemd94X0",
@@ -251,7 +263,8 @@
    "ionicspark",
    "reroll"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "1PWkemd94X0",
@@ -274,7 +287,8 @@
    "ionicspark",
    "reroll"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "b58kc-L5RJI",
@@ -296,7 +310,8 @@
    "niveaux",
    "winstreak"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "b58kc-L5RJI",
@@ -319,7 +334,8 @@
    "stabilisation",
    "niveaux"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "b58kc-L5RJI",
@@ -341,7 +357,8 @@
    "3cout",
    "slowroll"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "b58kc-L5RJI",
@@ -361,7 +378,8 @@
    "reroll",
    "2cout"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "b58kc-L5RJI",
@@ -381,7 +399,8 @@
    "reroll",
    "1cout"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "b58kc-L5RJI",
@@ -396,7 +415,8 @@
    "niveaux",
    "or"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "b58kc-L5RJI",
@@ -405,13 +425,14 @@
   "title": "Garder au moins 10 or avant la fin",
   "context": "TFT set 19 (patch non précisé), gestion de l'or",
   "steps": [],
-  "fr": "Ne descends pas sous 10 or tant qu'il te reste plus de deux défaites de marge ; dépasser ce seuil bloque l'intérêt toute la partie.",
-  "en": "Do not go below 10 gold until you are down to about two losses of health; it kills your interest.",
+  "fr": "Ne descends pas sous 10 or tant qu'il te reste plus de deux défaites de marge : en dessous, il devient très dur de reconstruire ton intérêt.",
+  "en": "Do not go below 10 gold until you are down to about two losses of health; rebuilding interest becomes very hard.",
   "tags": [
    "or",
    "relance"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "b58kc-L5RJI",
@@ -426,7 +447,8 @@
    "paires",
    "relance"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "b58kc-L5RJI",
@@ -441,7 +463,8 @@
    "augments",
    "economie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "b58kc-L5RJI",
@@ -457,7 +480,8 @@
    "pyke",
    "seraphine"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "hB5uzHsGrcU",
@@ -474,7 +498,8 @@
    "kda",
    "qiyana"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "hB5uzHsGrcU",
@@ -496,7 +521,8 @@
    "opener",
    "objets"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "hB5uzHsGrcU",
@@ -517,7 +543,8 @@
    "losestreak",
    "opener"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "hB5uzHsGrcU",
@@ -532,7 +559,8 @@
    "objets",
    "porteur"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "hB5uzHsGrcU",
@@ -547,7 +575,8 @@
    "augments",
    "emblem"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "hB5uzHsGrcU",
@@ -568,7 +597,8 @@
    "bodyguard",
    "opener"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "hB5uzHsGrcU",
@@ -584,7 +614,8 @@
    "reroll",
    "econ"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "o2tIJqLHims",
@@ -599,7 +630,8 @@
    "tierlist",
    "meta"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "o2tIJqLHims",
@@ -610,7 +642,7 @@
   "steps": [
    "Jouer des Juggernaut, des Trickshot et Rock pour débloquer Zac et Vayne",
    "Prendre des optimisations d'objets",
-   "Économiser 85 or avant le niveau 8 pour débloquer Pyke",
+   "Débloquer Pyke (85 or économisés) avant le niveau 8, surtout avec Graves ; en version 4 Trickshot, on peut attendre le niveau 9",
    "Relancer au niveau 8 (standard fast 8)",
    "Variante Graves (surtout avec deux optimisations d'objets) ou Twisted Fate au niveau 9 ; Yorick et Zac en tanks"
   ],
@@ -622,7 +654,8 @@
    "pyke",
    "graves"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "o2tIJqLHims",
@@ -634,7 +667,7 @@
    "Prendre une optimisation de relances ou de copies",
    "Niveau 6 à 3-2 avec Seraphine et 5 Bodyguard, puis relancer",
    "Après les trois étoiles, niveau 7 et 6 Bodyguard",
-   "Au niveau 8, ajouter un 5 or trouvé",
+   "Au niveau 8, ajouter Vi si on la trouve (au carrousel par exemple)",
    "Un emblème Bodyguard (poêle + Chain Vest) donne 6 Bodyguard dès le niveau 6"
   ],
   "fr": "Nasus tanke, Jax porte avec Spear of Shojin, Titan's Resolve et Bloodthirster, Seraphine tient l'utilité.",
@@ -645,7 +678,8 @@
    "nasus",
    "seraphine"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "o2tIJqLHims",
@@ -656,7 +690,7 @@
   "steps": [
    "Poser un objet sur Qiyana dès 2-1 (Edge of Night en priorité)",
    "Niveau 6, relancer pour Qiyana et Gragas deux étoiles",
-   "Refaire l'économie ; avec huit copies et beaucoup d'or, niveau 7 pour chercher Evelynn",
+   "Refaire l'économie ; avec huit copies de Qiyana et de Gragas et beaucoup d'or, niveau 7 pour chercher Evelynn",
    "Qiyana : Edge of Night puis Hand of Justice ou Deathblade",
    "Gragas à gauche à côté des porteurs, unités secondaires à droite"
   ],
@@ -668,7 +702,8 @@
    "gragas",
    "renegade"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "o2tIJqLHims",
@@ -691,7 +726,8 @@
    "smeech",
    "mundo"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "o2tIJqLHims",
@@ -714,7 +750,8 @@
    "thresh",
    "classical"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "o2tIJqLHims",
@@ -736,7 +773,8 @@
    "kobuko",
    "teemo"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "o2tIJqLHims",
@@ -759,29 +797,31 @@
    "lillia",
    "evelynn"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "o2tIJqLHims",
   "channel": "BunnyMuffins",
   "kind": "build",
   "title": "Aurora en duo carry",
-  "context": "TFT set 19, patch 19.1d, composition Aurora, fast 8 avec Alistar",
+  "context": "TFT set 19, patch 19.1d, composition Aurora et Locke, fast 8 avec Alistar",
   "steps": [
    "Partir avec au moins une larme ou en série de défaites pour en prendre au carrousel",
    "Alistar : Protector's Vow, ou Warmog's pour atteindre les 500 PV bonus",
-   "Aurora : Spear of Shojin ou Blue Buff et des objets AP",
+   "Aurora : Spear of Shojin ou Blue Buff et des objets AP ; Locke : Thief's Gloves possibles",
    "Débloquer Pyke (au moins 85 or) avant de relancer",
    "Fast 8 standard"
   ],
-  "fr": "Duo de porteurs gourmand en mana ; Alistar doit dépasser 500 PV bonus pour activer son trait.",
-  "en": "A duo carry comp hungry for mana; Alistar needs over 500 bonus HP to activate his trait.",
+  "fr": "Duo de porteurs Aurora et Locke, gourmand en mana ; Alistar doit dépasser 500 PV bonus pour activer son trait.",
+  "en": "An Aurora and Locke duo carry comp hungry for mana; Alistar needs over 500 bonus HP to activate his trait.",
   "tags": [
    "aurora",
    "alistar",
    "pyke",
    "fast8"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  }
 ]

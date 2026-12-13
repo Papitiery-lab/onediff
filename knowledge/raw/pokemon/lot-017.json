@@ -11,7 +11,7 @@
    "23 points en Vitesse (un de plus que les Laggron adverses à 22), le reste en résistance",
    "Attaques : Séisme, Wave Crash, Abri, Sabotage"
   ],
-  "fr": "Sabotage remplace Poing Glace : il frappe Théffroyable et Farigiraf et retire les objets à l'entrée. Sous la pluie, Wave Crash suffit contre Carchacrok.",
+  "fr": "Sabotage remplace Poing Glace : il frappe Théffroyable et Farigiraf et retire l'objet des Pokémon qui entrent face à lui. Sous la pluie, Wave Crash suffit contre Carchacrok.",
   "en": "Adamant Mega Swampert with max Attack and 23 Speed points: Earthquake, Wave Crash, Protect, Knock Off.",
   "tags": [
    "set",
@@ -19,7 +19,8 @@
    "pluie",
    "doubles"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "nG_1y_KPY-0",
@@ -39,7 +40,8 @@
    "pelipper",
    "pluie"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "nG_1y_KPY-0",
@@ -60,7 +62,8 @@
    "pluie",
    "météo"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "nG_1y_KPY-0",
@@ -81,7 +84,8 @@
    "soleil",
    "météo"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "qYUNwcQbEsk",
@@ -94,7 +98,7 @@
    "Méga-Étouraptor : nature Jovial, 21 points d'Attaque, 13 de Vitesse ; Close Combat, Rapace, Atterrissage",
    "Gromago : nature Modeste, Attaque Spéciale au maximum ; Ruée d'Or, Ball'Ombre"
   ],
-  "fr": "Une équipe rapide et agressive avec écrans de Angoliath et deux Méga au choix.",
+  "fr": "Une équipe rapide et agressive avec écrans d'Angoliath et deux Méga au choix.",
   "en": "Careful screen Grimmsnarl, Jolly Mega Staraptor and Modest Gholdengo.",
   "tags": [
    "set",
@@ -102,7 +106,8 @@
    "staraptor",
    "gholdengo"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "qYUNwcQbEsk",
@@ -111,14 +116,15 @@
   "title": "Séisme plutôt que Wave Crash si le recul menace",
   "context": "Pokémon Champions, Méga-Laggron à côté de Bekipan qui doit poser le Vent Arrière",
   "steps": [],
-  "fr": "Quand le recul d'Wave Crash peut mettre Laggron K.O. et exposer Bekipan à deux attaques, jouer Séisme pour que le Vent Arrière passe.",
+  "fr": "Quand le recul de Wave Crash peut mettre Laggron K.O. et exposer Bekipan à deux attaques, jouer Séisme pour que le Vent Arrière passe.",
   "en": "If Wave Crash recoil could faint Swampert and leave Pelipper double-targeted, use Earthquake so Tailwind goes up.",
   "tags": [
    "laggron",
    "vent arrière",
    "positionnement"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "qYUNwcQbEsk",
@@ -133,7 +139,8 @@
    "abri",
    "ouverture"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "yMa_lLPmhu0",
@@ -145,7 +152,7 @@
    "Sortir Laggron (quatre fois faible à la Plante, Florizarre et Dracaufeu ont Lance-Soleil)",
    "Choisir Farfurex, Méga-Raichu, Bekipan et Pondralugon",
    "Ouvrir en bluffant Florizarre et en visant Dracaufeu avec Élecanon",
-   "Faire entrer Bekipan pour reprendre la météo quand Dracaufeu a méga-évolué"
+   "Faire entrer Bekipan tôt pour pousser Dracaufeu à méga-évoluer pendant que Bekipan peut encore reprendre la météo"
   ],
   "fr": "Contre le soleil, l'attaque électrique et la reprise de météo remplacent Laggron.",
   "en": "Against sun, bench Swampert; use Fake Out, Zap Cannon and a timed Pelipper switch.",
@@ -154,7 +161,8 @@
    "soleil",
    "sélection"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "yMa_lLPmhu0",
@@ -174,9 +182,10 @@
    "contre",
    "sable",
    "tyranocif",
-   "scalproie"
+   "scalpereur"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "yMa_lLPmhu0",
@@ -191,7 +200,8 @@
    "famignol",
    "focus"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "QmQH9excaEU",
@@ -206,7 +216,8 @@
    "méta",
    "M-D"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "QmQH9excaEU",
@@ -216,7 +227,7 @@
   "context": "Pokémon Champions, doubles, Régulation M-D (partiel : natures et points non dits)",
   "steps": [
    "Heatran : Restes ; Canicule, Abri, Clonage, Telluriforce",
-   "Regidrago : Orbe Vie ; Dragon Énergie, Draco-Météore, Telluriforce, Abri",
+   "Regidrago : Orbe Vie ; Draco-Énergie, Draco-Météore, Telluriforce, Abri",
    "Méga-Momartik : Voile Aurore, Ball'Ombre, Blizzard, Abri"
   ],
   "fr": "Les sets les plus courants des nouvelles menaces, sensibles pour plusieurs à Garde Large.",
@@ -228,7 +239,8 @@
    "momartik",
    "M-D"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "QmQH9excaEU",
@@ -250,7 +262,8 @@
    "latios",
    "M-D"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "QmQH9excaEU",
@@ -260,7 +273,7 @@
   "context": "Pokémon Champions, doubles, Régulation M-D, contre Heatran, Regidrago, Méga-Momartik",
   "steps": [
    "Donner Garde Large à Exagide, avec Vulné-Assurance et un contrôle de vitesse",
-   "Bloquer Canicule et Dragon Énergie avec Garde Large",
+   "Bloquer Canicule et Draco-Énergie avec Garde Large",
    "Riposter avec Tête de Fer et Lame Sainte",
    "L'associer à Méga-Latios devant Momartik, qui n'a pas d'attaque Glace monocible courante"
   ],
@@ -272,7 +285,8 @@
    "garde large",
    "M-D"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "QmQH9excaEU",
@@ -294,7 +308,8 @@
    "anti-méta",
    "M-D"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "sFnrLEuwv3M",
@@ -309,7 +324,8 @@
    "aperçu",
    "stratégie"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "sFnrLEuwv3M",
@@ -334,7 +350,8 @@
    "construction",
    "méthode"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "Ot96khUy53M",
@@ -357,7 +374,8 @@
    "raichu",
    "famignol"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "Ot96khUy53M",
@@ -368,7 +386,7 @@
   "steps": [
    "Ouvrir Famignol et Méga-Raichu Y sans amener sa propre pluie",
    "Bluff et Prolifération sur Farfaduvet",
-   "Élecanon sur Tarpaud, qui touche aussi un Pondralugon entrant",
+   "Élecanon sur la place de Tarpaud : K.O., ou touche un Pondralugon qui le remplace",
    "Ne pas méga-évoluer trop tôt si la pluie expose Raichu à Electro Shot",
    "Exploforce sur Pondralugon (environ 80 % ou plus)"
   ],
@@ -377,9 +395,10 @@
   "tags": [
    "contre",
    "pluie",
-   "duralugon"
+   "pondralugon"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "Ot96khUy53M",
@@ -394,7 +413,8 @@
    "sneasler",
    "ouverture"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "Ct51RNOQ7Vs",
@@ -415,7 +435,8 @@
    "m. glaquette",
    "distorsion"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "Ct51RNOQ7Vs",
@@ -435,7 +456,8 @@
    "ténéfix",
    "distorsion"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "Ct51RNOQ7Vs",
@@ -457,13 +479,14 @@
    "desséliande",
    "distorsion"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "Ct51RNOQ7Vs",
   "channel": "THATSAplusONE",
   "kind": "reflex",
-  "title": "Face à un adversaire qui attend la Distorsion, évaluer qui en a le plus besoin",
+  "title": "Face à une équipe très agressive, ne pas forcer le combo de Distorsion",
   "context": "Pokémon Champions, doubles, équipe Distorsion",
   "steps": [],
   "fr": "Contre des équipes très agressives, ne pas forcer le combo : poser la Distorsion avec Bluff à côté et jouer les attaques normales si elles suffisent.",
@@ -472,7 +495,8 @@
    "distorsion",
    "flexibilité"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "Yin99Dhf_Fk",
@@ -494,7 +518,8 @@
    "distorsion",
    "M-B"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Yin99Dhf_Fk",
@@ -517,7 +542,8 @@
    "farigiraf",
    "M-B"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "Yin99Dhf_Fk",
@@ -526,13 +552,14 @@
   "title": "Sans IV, les égalités de vitesse comptent",
   "context": "Pokémon Champions, Distorsion",
   "steps": [],
-  "fr": "On ne peut plus réduire les IV de Vitesse : Méga-Mysdibule et Scalpereur (base 50) peuvent être à égalité, à régler par la nature.",
-  "en": "Without IVs, base-50 Mawile and Kingambit can speed tie; adjust with natures.",
+  "fr": "On ne peut plus réduire les IV de Vitesse : Méga-Mysdibule et Scalpereur (base 50) peuvent être à égalité.",
+  "en": "Without IVs, base-50 Mawile and Kingambit can speed tie.",
   "tags": [
    "vitesse",
    "distorsion"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "gHSKnM2BtjE",
@@ -547,7 +574,8 @@
    "statuts",
    "mécaniques"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "gHSKnM2BtjE",
@@ -561,7 +589,8 @@
   "tags": [
    "sommeil"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "gHSKnM2BtjE",
@@ -582,7 +611,8 @@
    "possessif",
    "distorsion"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "fNtcFB8Q6I0",
@@ -604,7 +634,8 @@
    "ectoplasma",
    "points"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "fNtcFB8Q6I0",
@@ -619,7 +650,8 @@
    "points",
    "calculs"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "umgUDS1-KWk",
@@ -642,7 +674,8 @@
    "construction",
    "méthode"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "umgUDS1-KWk",
@@ -662,7 +695,8 @@
    "sneasler",
    "carchacrok"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "umgUDS1-KWk",
@@ -680,9 +714,10 @@
   "en": "Beat Kingambit with Fighting attacks, not Intimidate.",
   "tags": [
    "contre",
-   "scalproie"
+   "scalpereur"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "lLo_8sTXc8A",
@@ -701,7 +736,8 @@
    "porygon-z",
    "simple"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "lLo_8sTXc8A",
@@ -711,7 +747,7 @@
   "context": "Pokémon Champions, simple : Méga-Momartik, Méga-Florizarre, Latias, Porygon-Z, Regieleki, Brasegali",
   "steps": [
    "Poser Voile Aurore avec Méga-Momartik (Ball'Ombre, Blizzard, Vampibaiser)",
-   "Pivoter vers Porygon-Z avec Change Éclair",
+   "Faire entrer Porygon-Z, puis pivoter avec son Change Éclair",
    "Encaisser avec Latias au Casque Brut pour user les attaques de contact",
    "Revenir poser le voile quand il expire"
   ],
@@ -721,7 +757,8 @@
    "simple",
    "voile aurore"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "X7SDc5RhoKw",
@@ -745,7 +782,8 @@
    "distorsion",
    "M-C"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "X7SDc5RhoKw",
@@ -767,7 +805,8 @@
    "sable",
    "M-C"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "mT_Sby675Gg",
@@ -789,10 +828,11 @@
    "set",
    "draïeul",
    "roigada",
-   "poulpaf",
+   "krakos",
    "distorsion"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "mT_Sby675Gg",
@@ -813,7 +853,8 @@
    "minotaupe",
    "casque brut"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "mT_Sby675Gg",
@@ -835,6 +876,7 @@
    "pluie",
    "draïeul"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  }
 ]

@@ -4,7 +4,7 @@
   "channel": "CybertronVGC",
   "kind": "plan",
   "title": "Débuter en Règlement MC",
-  "context": "Pokémon Champions, VGC doubles, Règlement MC (présentation avant la sortie, méta annoncée et non encore observée)",
+  "context": "Pokémon Champions, VGC doubles, Règlement MC (présentation à la sortie, méta anticipée et non encore observée)",
   "steps": [
    "Reprendre une équipe MA ou MB à succès",
    "Y ajuster les nouveautés (Gorythmic, Wimessir, Pomarmotte, graines de terrain)",
@@ -16,14 +16,15 @@
    "regulation-mc",
    "teambuilding"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "corrige"
  },
  {
   "video": "aLD2KBlmN4Q",
   "channel": "CybertronVGC",
   "kind": "tip",
   "title": "Duo Gorythmic + Félinferno autour d'un méga à installer",
-  "context": "Pokémon Champions, VGC doubles, Règlement MC (présentation avant la sortie, méta annoncée et non encore observée)",
+  "context": "Pokémon Champions, VGC doubles, Règlement MC (présentation à la sortie, méta anticipée et non encore observée)",
   "steps": [],
   "fr": "Gorythmic avec Félinferno donne deux Bluff et la récupération du Champ Herbu pour soutenir un Pokémon à boosts ; Méga-Floette est un troisième naturel.",
   "en": "Rillaboom plus Incineroar gives double Fake Out and Grassy Terrain recovery to back a setup Pokémon; Mega Floette is a natural third.",
@@ -33,14 +34,15 @@
    "floette",
    "fake-out"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "aLD2KBlmN4Q",
   "channel": "CybertronVGC",
   "kind": "plan",
   "title": "Wimessir Bouton Fuite pour installer Distorsion",
-  "context": "Pokémon Champions, VGC doubles, Règlement MC (présentation avant la sortie, méta annoncée et non encore observée)",
+  "context": "Pokémon Champions, VGC doubles, Règlement MC (présentation à la sortie, méta anticipée et non encore observée)",
   "steps": [
    "Ouvrir avec Wimessir (Bouton Fuite) + Sorcilence",
    "Utiliser Par Ici tout en posant Distorsion",
@@ -54,14 +56,15 @@
    "eject-button",
    "trick-room"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "aLD2KBlmN4Q",
   "channel": "CybertronVGC",
   "kind": "tip",
-  "title": "Attendre Sneasler avec graine et Délestage",
-  "context": "Pokémon Champions, VGC doubles, Règlement MC (présentation avant la sortie, méta annoncée et non encore observée)",
+  "title": "Attendre Farfurex avec graine et Délestage",
+  "context": "Pokémon Champions, VGC doubles, Règlement MC (présentation à la sortie, méta anticipée et non encore observée)",
   "steps": [],
   "fr": "Farfurex peut désormais combiner Délestage avec une Graine Herbe (Gorythmic) ou une Graine Psychique (Wimessir), et jouer plus facilement Danse-Lames ou Acrobatie.",
   "en": "Sneasler can now pair Unburden with a Grassy Seed (Rillaboom) or Psychic Seed (Indeedee), and can more easily run Swords Dance or Acrobatics.",
@@ -70,14 +73,15 @@
    "unburden",
    "seeds"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "aLD2KBlmN4Q",
   "channel": "CybertronVGC",
   "kind": "tip",
   "title": "Bouton Fuite dans les équipes Requiem",
-  "context": "Pokémon Champions, VGC doubles, Règlement MC (présentation avant la sortie, méta annoncée et non encore observée)",
+  "context": "Pokémon Champions, VGC doubles, Règlement MC (présentation à la sortie, méta anticipée et non encore observée)",
   "steps": [],
   "fr": "Face à Méga-Ectoplasma Requiem, s'attendre au Bouton Fuite sur des alliés comme Félinferno ou Théffroyable, qui facilite ses sorties et retours.",
   "en": "Against Perish Song Mega Gengar, expect Eject Button on partners such as Incineroar or Sinistcha, which helps it pivot out and back in.",
@@ -86,14 +90,15 @@
    "perish-song",
    "eject-button"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "aLD2KBlmN4Q",
   "channel": "CybertronVGC",
   "kind": "tip",
   "title": "Méga-Drattak : couvrir la faiblesse Fée",
-  "context": "Pokémon Champions, VGC doubles, Règlement MC (présentation avant la sortie, méta annoncée et non encore observée)",
+  "context": "Pokémon Champions, VGC doubles, Règlement MC (présentation à la sortie, méta anticipée et non encore observée)",
   "steps": [],
   "fr": "Méga-Drattak se marie bien avec Bluff ou le sable et demande des partenaires Acier ou Poison contre les types Fée.",
   "en": "Mega Salamence pairs well with Fake Out or sand and wants Steel or Poison partners to cover Fairy types.",
@@ -102,7 +107,8 @@
    "teambuilding",
    "fairy"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "aLD2KBlmN4Q",
@@ -118,7 +124,8 @@
    "kingambit",
    "incineroar"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "fp42NJ4io7o",
@@ -140,7 +147,8 @@
    "set",
    "mega"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "fp42NJ4io7o",
@@ -160,7 +168,8 @@
    "staraptor",
    "game-plan"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "fp42NJ4io7o",
@@ -181,7 +190,8 @@
    "corviknight",
    "counter"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "fp42NJ4io7o",
@@ -205,7 +215,8 @@
    "sand",
    "set"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "fp42NJ4io7o",
@@ -226,7 +237,8 @@
    "set",
    "support"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "fp42NJ4io7o",
@@ -235,14 +247,15 @@
   "title": "Voir une Ceinture Force ailleurs change Farfaduvet",
   "context": "Pokémon Champions, VGC doubles, Règlement MB",
   "steps": [],
-  "fr": "Si l'équipe adverse a un autre porteur probable de Ceinture Force (Floréclat par exemple) ou un Baie Chocco affiché, attends-toi à un Farfaduvet très résistant ; l'inverse existe aussi, avec la Ceinture sur Farfaduvet et une méga-gemme sur Floréclat.",
+  "fr": "Si l'équipe adverse a un autre porteur probable de Ceinture Force (Floréclat par exemple) ou une Baie Chocco affichée, attends-toi à un Farfaduvet très résistant ; l'inverse existe aussi, avec la Ceinture sur Farfaduvet et une méga-gemme sur Floréclat.",
   "en": "If another likely Focus Sash holder is on the team (Glimmora for example), expect a bulky Whimsicott; the reverse also happens, with Sash on Whimsicott and a Mega Stone on Glimmora.",
   "tags": [
    "whimsicott",
    "glimmora",
    "items"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "fp42NJ4io7o",
@@ -256,7 +269,7 @@
    "Dracacophonie",
    "Aurasphère",
    "Onde Vide en priorité",
-   "Partenaires : Farfaduvet, Angoliath, Feunard d'Alola"
+   "Partenaires : Farfaduvet, Floréclat, Feunard d'Alola"
   ],
   "fr": "Ékaïser Orbe Vie frappe très fort et perce les Acier avec ses attaques Combat ; il lui faut des alliés qui chassent les Fées.",
   "en": "Life Orb Kommo-o hits very hard and breaks Steel types with its Fighting moves; it needs partners that handle Fairies.",
@@ -264,7 +277,8 @@
    "kommo-o",
    "set"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "fp42NJ4io7o",
@@ -287,7 +301,8 @@
    "whimsicott",
    "team"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "nl7J2IYG2Ic",
@@ -310,7 +325,8 @@
    "sneasler",
    "garchomp"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "nl7J2IYG2Ic",
@@ -332,7 +348,8 @@
    "whimsicott",
    "dragonite"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "nl7J2IYG2Ic",
@@ -353,7 +370,8 @@
    "dragonite",
    "team"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "nl7J2IYG2Ic",
@@ -369,7 +387,8 @@
    "spread",
    "damage-calc"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "nl7J2IYG2Ic",
@@ -385,7 +404,8 @@
    "swords-dance",
    "sucker-punch"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "nl7J2IYG2Ic",
@@ -407,7 +427,8 @@
    "maushold",
    "set"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "nl7J2IYG2Ic",
@@ -423,7 +444,8 @@
    "speed",
    "tailwind"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "nl7J2IYG2Ic",
@@ -445,7 +467,8 @@
    "torkoal",
    "trick-room"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "nl7J2IYG2Ic",
@@ -468,7 +491,8 @@
    "hippowdon",
    "gholdengo"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "nl7J2IYG2Ic",
@@ -488,7 +512,8 @@
    "scizor",
    "delphox"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "xejp0LfrKHo",
@@ -504,7 +529,8 @@
    "encore",
    "protect"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "xejp0LfrKHo",
@@ -520,7 +546,8 @@
    "toxicroak",
    "targeting"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "xejp0LfrKHo",
@@ -536,7 +563,8 @@
    "bulk",
    "armarouge"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "xejp0LfrKHo",
@@ -551,7 +579,8 @@
    "draft",
    "preparation"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "xejp0LfrKHo",
@@ -560,21 +589,22 @@
   "title": "Garder Braségali en réserve pour balayer",
   "context": "AUTRE CONTEXTE : second combat montré en fin de vidéo, format non précisé ; adversaire Farfaduvet, Nymphali, Scalpereur, Dracaufeu, Paragruel, Carchacrok",
   "steps": [
-   "Ouvrir Dracolosse (Ceinture Force) + Nymphali, Braségali et Miascarade derrière",
+   "Ouvrir Dracolosse + Nymphali (Multiécaille et Ceinture Force pour encaisser), Braségali et Miascarade derrière",
    "Éliminer Farfaduvet en priorité (Encore gêne Braségali)",
    "Vitesse Extrême passe avant Encore",
    "Faire entrer Braségali avec Abri pour gagner un boost",
-   "Achever Dracaufeu à Vitesse Extrême s'il n'a pas méga-évolué et que Boutefeu ne suffit pas"
+   "Si Dracaufeu n'a pas méga-évolué (pas de soleil), ajouter Vitesse Extrême au cas où Boutefeu ne suffise pas à mettre Nymphali KO"
   ],
-  "fr": "Braségali n'ouvre pas : Dracolosse Ceinture Force et Nymphali encaissent le Vent Arrière, puis Braségali entre protégé par Vitesse Extrême pour accumuler Turbo.",
-  "en": "Do not lead Blaziken: Focus Sash Dragonite and Sylveon weather the Tailwind, then Blaziken comes in covered by Extreme Speed to stack Speed Boost.",
+  "fr": "Braségali n'ouvre pas : Dracolosse et Nymphali encaissent le Vent Arrière, puis Braségali entre protégé par Vitesse Extrême pour accumuler Turbo.",
+  "en": "Do not lead Blaziken: Dragonite and Sylveon weather the Tailwind, then Blaziken comes in covered by Extreme Speed to stack Speed Boost.",
   "tags": [
    "blaziken",
    "dragonite",
    "extreme-speed",
    "speed-boost"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "-Pp2Hyv1xa4",
@@ -597,7 +627,8 @@
    "explosion",
    "team"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "-Pp2Hyv1xa4",
@@ -607,7 +638,7 @@
   "context": "Pokémon Champions, classement doubles, équipe Méga-Oniglali (règlement non précisé)",
   "steps": [
    "Ouvrir Flambusard + Carchacrok pour faire des dégâts et forcer les entrées",
-   "Garder Oniglali tant que Félinferno ou un Acier rapide peut le bloquer",
+   "Garder Oniglali tant que Félinferno ou Gromago peut le bloquer",
    "Retirer d'abord Félinferno, qui résiste à la Glace",
    "Contre les équipes lentes, Wimessir bloque Distorsion avec Possessif",
    "Sous Vent Arrière ou avec l'avantage, finir avec Explosion"
@@ -619,7 +650,8 @@
    "tailwind",
    "game-plan"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "-Pp2Hyv1xa4",
@@ -641,7 +673,8 @@
    "gardevoir",
    "sylveon"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "-Pp2Hyv1xa4",
@@ -656,7 +689,8 @@
    "explosion",
    "rules"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "-Pp2Hyv1xa4",
@@ -672,7 +706,8 @@
    "inner-focus",
    "flinch"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "-Pp2Hyv1xa4",
@@ -688,7 +723,8 @@
    "revival-blessing",
    "mega"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "fMDXOsKfZMQ",
@@ -700,7 +736,7 @@
    "Bekipan (Roche Humide ou Baie Sitrus, Crachin) : Coup d'Main, Garde Large ; PV et défense",
    "Paragruel femelle Modeste (Glissade, Ceinture Force) : Laser Glace, Ball'Ombre, Ocroupi",
    "Pondralugon (nature Défense, Défense Spéciale presque max, Restes) : Fulgurayon, Dracochoc, Aurasphère, Abri",
-   "Méga-Sarmuraï : Vampirisme, Coup Bas, Abri ; nature Attaque",
+   "Méga-Sarmuraï : Vampirisme, Tête de Fer, Coup Bas ; nature Attaque",
    "Farfurex (Herbe Blanche, Délestage, Vitesse max) : Close Combat, Éboulement",
    "Méga-Floette offensive, Vitesse max : Pouvoir Lunaire, Lumière du Néant"
   ],
@@ -714,7 +750,8 @@
    "golisopod",
    "team"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "fMDXOsKfZMQ",
@@ -730,7 +767,8 @@
    "damp-rock",
    "items"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "fMDXOsKfZMQ",
@@ -745,7 +783,8 @@
    "basculegion",
    "set"
   ],
-  "level": "low"
+  "level": "low",
+  "verif": "ok"
  },
  {
   "video": "fMDXOsKfZMQ",
@@ -758,17 +797,18 @@
    "Garder Sarmuraï (Coup Bas) derrière",
    "Abri sur Pondralugon quand il est visé par Ball'Ombre",
    "Ne pas sortir Bekipan s'il est victime des Pokémon adverses",
-   "Flinch d'Éboulement et Vampirisme pour punir Laggron"
+   "Tenter le flinch d'Éboulement sur Bekipan et punir Laggron avec Vampirisme"
   ],
-  "fr": "Protéger ton Pondralugon des coups inutiles, accumuler les boosts d'Endurance avec les Restes, puis entrer Sarmuraï et garder l'avance de PV.",
-  "en": "Spare your Archaludon needless damage, stack Stamina boosts with Leftovers, then bring Golisopod and keep the HP lead.",
+  "fr": "Protéger ton Pondralugon des coups inutiles, accumuler les boosts d'Endurance, récupérer avec les Restes, puis entrer Sarmuraï et garder l'avance de PV.",
+  "en": "Spare your Archaludon needless damage, stack Stamina boosts, recover with Leftovers, then bring Golisopod and keep the HP lead.",
   "tags": [
    "rain",
    "mirror",
    "archaludon",
    "stamina"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "fMDXOsKfZMQ",
@@ -789,7 +829,8 @@
    "gholdengo",
    "archaludon"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "fMDXOsKfZMQ",
@@ -806,7 +847,8 @@
    "garchomp",
    "ice-beam"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "fMDXOsKfZMQ",
@@ -823,6 +865,7 @@
    "unburden",
    "intimidate"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  }
 ]

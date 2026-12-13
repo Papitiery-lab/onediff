@@ -8,7 +8,7 @@
   "steps": [
    "Regirock : Graine Herbe, Malédiction, Big Splash, Éboulement, investi en Attaque et Défense (252/252)",
    "Bétochef : Orbe Flamme, Coaching, Garde Large, Façade, Vampipoing",
-   "Gorythmic : Orbe Vie, Bluff, Marteau-Bois, Gliss'Herbe, Cavalerie Lourde",
+   "Gorythmic : Orbe Vie, Bluff, Martobois, Gliss'Herbe, Cavalerie Lourde",
    "Farigiraf : Distorsion, Psyko, Zénith",
    "Méga-Camérupt : Canicule, Telluriforce",
    "Nymphali : Plume Enchantée, Mégaphone"
@@ -21,7 +21,8 @@
    "Trick Room",
    "team"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "qDiv7gud7KA",
@@ -35,14 +36,15 @@
    "Poser Distorsion avec Farigiraf, protégé aussi des attaques prioritaires par son talent",
    "Ensuite taper sans attendre avec les Pokémon présents, puis amener Méga-Camérupt ou Regirock quand un emplacement se libère"
   ],
-  "fr": "Bluff de Gorythmic couvre la Distorsion de Farigiraf. Contre Dracaufeu ou Heatran, on garde Méga-Camérupt dans les quatre.",
-  "en": "Rillaboom's Fake Out covers Farigiraf's Trick Room. Against Charizard or Heatran, keep Mega Camerupt among your four.",
+  "fr": "Bluff de Gorythmic couvre la Distorsion de Farigiraf. Contre Gromago ou Méga-Heatran, on garde Méga-Camérupt dans les quatre.",
+  "en": "Rillaboom's Fake Out covers Farigiraf's Trick Room. Against Gholdengo or Mega Heatran, keep Mega Camerupt among your four.",
   "tags": [
    "Trick Room",
    "Fake Out",
    "lead"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "qDiv7gud7KA",
@@ -57,7 +59,8 @@
    "Trick Room",
    "tempo"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "qDiv7gud7KA",
@@ -73,7 +76,8 @@
    "rain",
    "Sunny Day"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "qDiv7gud7KA",
@@ -94,22 +98,24 @@
    "Wide Guard",
    "Conkeldurr"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "qDiv7gud7KA",
   "channel": "PokeGrinding",
   "kind": "reflex",
-  "title": "Deux Abri probables : Malédiction + Garde Large",
+  "title": "Deux Abri probables : Malédiction + Coaching",
   "context": "Regirock + Bétochef face à deux adversaires qui devraient se protéger",
   "steps": [],
-  "fr": "Quand l'adversaire a de bonnes raisons de doubler Abri, profite du tour pour te renforcer (Malédiction, Coaching) au lieu d'attaquer dans le vide, et couvre-toi avec Garde Large si une attaque de zone menace.",
-  "en": "When the foe is likely to double Protect, spend the turn boosting (Curse, Coaching) instead of attacking into it, and cover with Wide Guard if a spread move threatens.",
+  "fr": "Quand l'adversaire a de bonnes raisons de doubler Abri, profite du tour pour te renforcer (Malédiction avec Regirock, Coaching avec Bétochef) au lieu d'attaquer dans le vide. Si une attaque de zone menace, Bétochef joue Garde Large à la place de Coaching.",
+  "en": "When the foe is likely to double Protect, spend the turn boosting (Curse with Regirock, Coaching with Conkeldurr) instead of attacking into it. If a spread move threatens, Conkeldurr uses Wide Guard instead of Coaching.",
   "tags": [
    "Protect",
    "setup"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "qDiv7gud7KA",
@@ -124,7 +130,8 @@
    "Gholdengo",
    "Make It Rain"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "7HnB-uV9K14",
@@ -149,7 +156,8 @@
    "Basculegion",
    "team"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "7HnB-uV9K14",
@@ -170,7 +178,8 @@
    "Helping Hand",
    "Last Respects"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "7HnB-uV9K14",
@@ -191,7 +200,8 @@
    "Protect",
    "Ghost"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "7HnB-uV9K14",
@@ -206,7 +216,8 @@
    "Metagross",
    "resource"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "BZZZkform48",
@@ -232,7 +243,8 @@
    "Vaporeon",
    "team"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "BZZZkform48",
@@ -253,7 +265,8 @@
    "spread",
    "synergy"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "BZZZkform48",
@@ -269,7 +282,8 @@
    "Dry Skin",
    "sun"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "BZZZkform48",
@@ -284,14 +298,15 @@
    "Trick Room",
    "stall"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "ka7EJiE9UD0",
   "channel": "Redemption",
   "kind": "build",
   "title": "Équipe Méga-Camérupt Distorsion",
-  "context": "Pokémon Champions, doubles, équipe Distorsion Méga-Camérupt (partiel : sixième membre et EV non précisés)",
+  "context": "Pokémon Champions, doubles, équipe Distorsion Méga-Camérupt (partiel : EV non précisés)",
   "steps": [
    "Méga-Camérupt : Éruption, Canicule, Telluriforce (les deux dernières profitent de Sans Limite)",
    "Gouroutan : Distorsion, Sommation",
@@ -308,7 +323,8 @@
    "Trick Room",
    "team"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "corrige"
  },
  {
   "video": "ka7EJiE9UD0",
@@ -329,7 +345,8 @@
    "Eruption",
    "Trick Room"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "ka7EJiE9UD0",
@@ -350,7 +367,8 @@
    "Staraptor",
    "free switch"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "ka7EJiE9UD0",
@@ -371,7 +389,8 @@
    "Dual Wingbeat",
    "Focus Sash"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "ka7EJiE9UD0",
@@ -387,7 +406,8 @@
    "Sneasler",
    "Unburden"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "ka7EJiE9UD0",
@@ -407,7 +427,8 @@
    "Psychic Terrain",
    "Indeedee"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "jI-cLjRhGOY",
@@ -431,7 +452,8 @@
    "Cinderace",
    "team"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "jI-cLjRhGOY",
@@ -452,7 +474,8 @@
    "Clefable",
    "scouting"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "jI-cLjRhGOY",
@@ -473,7 +496,8 @@
    "Endeavor",
    "Focus Sash"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "jI-cLjRhGOY",
@@ -493,7 +517,8 @@
    "Dragon Tail",
    "phazing"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "jI-cLjRhGOY",
@@ -509,7 +534,8 @@
    "priority",
    "Cinderace"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "jI-cLjRhGOY",
@@ -525,7 +551,8 @@
    "Shuca Berry",
    "lead"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "jI-cLjRhGOY",
@@ -540,7 +567,8 @@
    "Salamence",
    "scouting"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "621lrISdNi8",
@@ -560,7 +588,8 @@
    "Wide Guard",
    "flinch"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "621lrISdNi8",
@@ -581,7 +610,8 @@
    "Disable",
    "Shadow Tag"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "621lrISdNi8",
@@ -602,7 +632,8 @@
    "Roar",
    "Baton Pass"
   ],
-  "level": "mid"
+  "level": "mid",
+  "verif": "ok"
  },
  {
   "video": "621lrISdNi8",
@@ -612,7 +643,7 @@
   "context": "Fermite donne Absentéisme avec Ten-danse, appuyé par Marque Ombre",
   "steps": [
    "Jouer Abri au tour de Ten-danse : Fermite perd alors son action suivante",
-   "Si le piège a réussi, attaquer son propre partenaire pendant les tours perdus",
+   "Si le piège a réussi, mettre K.O. son propre partenaire aux tours où l'adversaire se protège",
    "Faire entrer des Pokémon frais et mettre K.O. avant la fin des renforcements"
   ],
   "fr": "Abri au bon moment ou le K.O. volontaire de son propre allié permettent de sortir du piège.",
@@ -622,7 +653,8 @@
    "Truant",
    "trap"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "corrige"
  },
  {
   "video": "621lrISdNi8",
@@ -644,7 +676,8 @@
    "No Guard",
    "OHKO"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "9AuuJSGrXzk",
@@ -660,7 +693,8 @@
    "Trick Room",
    "positioning"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  },
  {
   "video": "9AuuJSGrXzk",
@@ -675,6 +709,7 @@
    "redirection",
    "team building"
   ],
-  "level": "high"
+  "level": "high",
+  "verif": "ok"
  }
 ]
