@@ -10,6 +10,8 @@ export type Ladder = {
   players: LadderBucket[];
   /** Rating brackets of the two series below, e.g. "<399", "400-499", ">1400". */
   brackets: string[];
+  /** Index of the first cumulative bracket (">700"…): the ones before are single 100-point brackets. */
+  split: number;
   games: number[];
   pick: RatingSeries[];
   win: RatingSeries[];
@@ -43,11 +45,15 @@ export function parseLadder(html: string): Ladder | null {
     const m = l.match(/^(\d+)-\d+ \(([\d.]+)% \/ top ([\d.]+)%\)/);
     if (m) buckets.push({ from: Number(m[1]), count: players.datasets[0]?.data[i] ?? 0, share: Number(m[2]), top: Number(m[3]) });
   });
-  const brackets = pick.labels.map((l) => l.replace(/ \(.*$/, ""));
-  const games = pick.labels.map((l) => num(l.match(/\(([\d,]+) games\)/)?.[1] ?? "0"));
-  const series = (c: Chart): RatingSeries[] => c.datasets.map((d) => ({ civ: civSlug(d.label), values: d.data }));
+  // aoe4world separates the single brackets from the cumulative ones with an empty label: we drop that column.
+  const gap = pick.labels.indexOf("");
+  const keep = pick.labels.map((_, i) => i).filter((i) => pick.labels[i] !== "");
+  const split = gap < 0 ? pick.labels.length : gap;
+  const brackets = keep.map((i) => pick.labels[i].replace(/ \(.*$/, ""));
+  const games = keep.map((i) => num(pick.labels[i].match(/\(([\d,]+) games\)/)?.[1] ?? "0"));
+  const series = (c: Chart): RatingSeries[] => c.datasets.map((d) => ({ civ: civSlug(d.label), values: keep.map((i) => d.data[i] ?? null) }));
   if (!buckets.length || !brackets.length) return null;
-  return { players: buckets, brackets, games, pick: series(pick), win: series(win) };
+  return { players: buckets, brackets, split, games, pick: series(pick), win: series(win) };
 }
 
 /** The Ladder statistics of one mode, cached for a day (one request). Null when aoe4world did not answer or the page changed. */

@@ -2498,9 +2498,9 @@
     "bucket": "{from}-{to} : {count} joueurs (top {top})",
     "topShare": "= top {top}",
     "winAcross": "Taux de victoire selon le rang",
-    "winIntro": "Vert : la civ gagne plus que la moyenne à ce niveau. Rouge : elle souffre.",
+    "winIntro": "Vert : la civ gagne plus que la moyenne à ce niveau. Rouge : elle souffre. Les colonnes de droite cumulent (>700 = 700 points et plus).",
     "pickAcross": "Popularité selon le rang",
-    "pickIntro": "Part des parties où la civ est jouée à chaque niveau (plus foncé = plus jouée).",
+    "pickIntro": "Part des parties où la civ est jouée à chaque niveau (plus foncé = plus jouée). Colonnes de droite cumulées.",
     "source": "Données aoe4world (patch en cours), mises à jour chaque jour."
   },
   "Aoe4Maps": {

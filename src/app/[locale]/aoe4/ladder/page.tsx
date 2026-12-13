@@ -27,7 +27,7 @@ function winTone(v: number | null) {
   return "";
 }
 
-function Heat({ series, brackets, lang, kind }: { series: RatingSeries[]; brackets: string[]; lang: Lang; kind: "win" | "pick" }) {
+function Heat({ series, brackets, split, lang, kind }: { series: RatingSeries[]; brackets: string[]; split: number; lang: Lang; kind: "win" | "pick" }) {
   const rows = [...series].sort((a, b) => civLabel(a.civ, lang).localeCompare(civLabel(b.civ, lang), lang));
   const max = Math.max(...series.flatMap((s) => s.values.map((v) => v ?? 0)), 1);
   return (
@@ -36,8 +36,8 @@ function Heat({ series, brackets, lang, kind }: { series: RatingSeries[]; bracke
         <thead>
           <tr>
             <th className="sticky left-0 z-10 bg-background py-1 pr-3 text-left font-medium" />
-            {brackets.map((b) => (
-              <th key={b} className="px-1 py-1 text-center font-medium text-muted-foreground">
+            {brackets.map((b, i) => (
+              <th key={b} className={cn("px-1 py-1 text-center font-medium text-muted-foreground", i === split && "border-l border-border pl-2")}>
                 {b}
               </th>
             ))}
@@ -54,7 +54,7 @@ function Heat({ series, brackets, lang, kind }: { series: RatingSeries[]; bracke
               {s.values.map((v, i) => (
                 <td
                   key={i}
-                  className={cn("px-1 py-1 text-center", kind === "win" && winTone(v))}
+                  className={cn("px-1 py-1 text-center", kind === "win" && winTone(v), i === split && "border-l border-border")}
                   style={kind === "pick" && v != null ? { backgroundColor: `color-mix(in oklab, var(--color-info) ${Math.round((v / max) * 55)}%, transparent)` } : undefined}
                 >
                   {v == null ? "–" : v.toFixed(1).replace(".", lang === "en" ? "." : ",")}
@@ -123,7 +123,7 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
             <h2 className="text-xl font-semibold">{t("winAcross")}</h2>
             <p className="text-sm text-muted-foreground">{t("winIntro")}</p>
           </div>
-          <Heat series={ladder.win} brackets={ladder.brackets} lang={lang} kind="win" />
+          <Heat series={ladder.win} brackets={ladder.brackets} split={ladder.split} lang={lang} kind="win" />
         </CardContent>
       </Card>
       <Card>
@@ -132,7 +132,7 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
             <h2 className="text-xl font-semibold">{t("pickAcross")}</h2>
             <p className="text-sm text-muted-foreground">{t("pickIntro")}</p>
           </div>
-          <Heat series={ladder.pick} brackets={ladder.brackets} lang={lang} kind="pick" />
+          <Heat series={ladder.pick} brackets={ladder.brackets} split={ladder.split} lang={lang} kind="pick" />
         </CardContent>
       </Card>
       <p className="text-xs text-muted-foreground">{t("source")}</p>
