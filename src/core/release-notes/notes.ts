@@ -27,6 +27,13 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("WoW Forever · recherche", "WoW Forever · search"),
+        items: [
+          b("La recherche de WoW Forever reste sur WoW Forever (elle ne te renvoie plus vers Retail) et tu peux choisir de chercher un personnage ou une guilde.", "The WoW Forever search now stays on Forever (it no longer sends you to Retail) and you can pick a character or a guild."),
+          b("Les noms de guilde avec espaces, accents ou apostrophes sont mieux reconnus.", "Guild names with spaces, accents or apostrophes are recognised more reliably."),
+        ],
+      },
+      {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
           b("Ladder : une seule rangée de filtres de rang, de Bronze à Conquérant IV, avec les badges, des repères par ligue au survol ou à l'appui, et le nouveau badge Conquérant IV partout.", "Ladder: a single row of rank filters, from Bronze to Conquerant IV, with badges, per-league hints on hover or tap, and the new Conquerant IV badge everywhere."),

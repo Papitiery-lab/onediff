@@ -624,14 +624,35 @@ export type ForeverGuild = { name: string; faction: string; members: number; ach
  * A WoW Forever guild and its roster (public, namespace profile-forever). Guilds have no realm there: the slug is the name. Each member comes with
  * class, race, faction and rank, and a slug that opens the character's sheet. Null when unknown or unreachable.
  */
+/** Slugs a guild name may have at Blizzard: lower case, spaces to dashes, accents and apostrophes kept or dropped. */
+export function foreverGuildSlugs(name: string): string[] {
+  const base = name.toLowerCase().trim().replace(/['’]/g, "").replace(/\s+/g, "-");
+  const plain = base.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const kept = name.toLowerCase().trim().replace(/\s+/g, "-");
+  return [...new Set([base, plain, kept])].filter(Boolean);
+}
+
 export async function getForeverGuild(region: string, name: string, locale = "fr_FR"): Promise<ForeverGuild | null> {
   "use cache";
   const t = await token();
   if (!t) return null;
-  const slug = name.toLowerCase().trim().replace(/['’]/g, "").replace(/\s+/g, "-");
-  const base = `https://${region}.api.blizzard.com/data/wow/guild/${encodeURIComponent(slug)}`;
+  const slugs = foreverGuildSlugs(name);
   const q = `namespace=profile-forever-${region}&locale=${locale}`;
   try {
+    let base = "";
+    // Spelling is forgiving: with or without accents, apostrophes and dashes.
+    for (const slug of slugs) {
+      const b = `https://${region}.api.blizzard.com/data/wow/guild/${encodeURIComponent(slug)}`;
+      const ok = await wfetch(`${b}?${q}`, { headers: { Authorization: `Bearer ${t}` } }).then((x) => x.ok).catch(() => false);
+      if (ok) {
+        base = b;
+        break;
+      }
+    }
+    if (!base) {
+      cacheLife("minutes");
+      return null;
+    }
     type Raw = { name?: string; faction?: { name?: string }; member_count?: number; achievement_points?: number };
     type Roster = { members?: { character?: { name?: string; slug?: string; level?: number; playable_class?: { id?: number }; playable_race?: { id?: number }; faction?: { type?: string } }; rank?: number }[] };
     const [g, r] = await Promise.all([
