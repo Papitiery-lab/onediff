@@ -43,7 +43,7 @@ export function peakVillagers(p: SummaryPlayer): number {
 
 export function previewOf(summary: GameSummary, costOf?: CostOf): GamePreview {
   setAnalysisLang("fr"); // stored and keyed texts stay French; the pages translate them
-  const board = new Map(scoreboard(summary).map((r) => [r.profileId, r]));
+  const board = new Map(scoreboard(summary, costOf).map((r) => [r.profileId, r]));
   const full = scoreCurves(summary, costOf);
   return {
     // Total score, military score and army value: what the row's chart offers.

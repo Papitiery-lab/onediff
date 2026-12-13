@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
-import { buildingWeight, impactPoints, mvp, villagerWeight } from "./mvp";
+import { impactPoints, mvp, timeWeight } from "./mvp";
 
 const empty = { timestamps: [], food: [], gold: [], stone: [], wood: [] };
 const unit = (icon: string, finished: number[], destroyed: number[] = []) => ({ id: icon, icon, type: "Unit", finished, constructed: [], destroyed });
@@ -21,7 +21,7 @@ const player = (over: Partial<SummaryPlayer>): SummaryPlayer => ({
   ...over,
 });
 
-// A 2v2: the raider kills 10 villagers at 6:00 with 10 horsemen; the boomer gathers twice as much.
+// A 2v2: the raider kills 10 villagers at 6:00 with 10 horsemen; the boomer gathers 50 % more and fights nobody.
 const game = {
   gameId: 1,
   winReason: "",
@@ -29,57 +29,46 @@ const game = {
   leaderboard: "rm_2v2",
   duration: 1500,
   players: [
-    player({ profileId: 1, name: "raider", _stats: { sqkill: 5 }, totalResourcesGathered: { total: 8000 }, buildOrder: [unit("icons/races/common/units/horseman_1", Array(10).fill(240))] }),
-    player({ profileId: 2, name: "boomer", _stats: { sqkill: 5 }, totalResourcesGathered: { total: 20000 } }),
-    player({ profileId: 3, name: "victim", team: 1, result: "loss", buildOrder: [unit("icons/races/common/units/villager", Array(30).fill(30), Array(10).fill(360))] }),
+    player({ profileId: 1, name: "raider", _stats: { sqkill: 10 }, totalResourcesGathered: { total: 8000 }, buildOrder: [unit("icons/races/common/units/horseman_1", Array(10).fill(240))] }),
+    player({ profileId: 2, name: "boomer", _stats: { sqkill: 0 }, totalResourcesGathered: { total: 12000 } }),
+    player({ profileId: 3, name: "victim", team: 1, result: "loss", _stats: { sqlost: 10 }, buildOrder: [unit("icons/races/common/units/villager", Array(30).fill(30), Array(10).fill(360))] }),
     player({ profileId: 4, name: "other", team: 1, result: "loss" }),
   ],
 } as unknown as GameSummary;
 
 describe("impact points", () => {
-  it("credits enemy villager deaths to the player whose army was there, double before 10:00", () => {
+  it("counts the value destroyed, weighted by time, plus a small part of the gathering", () => {
     const raider = impactPoints(game).find((x) => x.name === "raider")!;
     expect(raider.villagersKilled).toBe(10);
-    // 10 villagers: 4 points each for the first 10 weighted (10 early ones count 20, so 10 × 4 + 10 × 2), + 5 kills + 8000 / 200
-    expect(raider.points).toBe(40 + 20 + 5 + 40);
+    expect(raider.killedValue).toBe(500); // 10 kills × 50 (a villager, no cost table)
+    // 500 × 1.775 (6:00) / 100 + 8000 / 1000
+    expect(raider.points).toBe(Math.round(8.875 + 8));
   });
 
-  it("smooths villagers killed: 4 points up to 10, 2 after", () => {
-    const g = { ...game, players: game.players.map((p) => (p.profileId === 3 ? player({ ...p, buildOrder: [unit("icons/races/common/units/villager", Array(40).fill(30), Array(30).fill(1200))] }) : p)) } as unknown as GameSummary;
-    const r = impactPoints(g).find((x) => x.name === "raider")!;
-    expect(r.villagersKilled).toBe(30);
-    // 30 weighted villagers (late, weight 1): 10 × 4 + 20 × 2 = 80, not 120
-    expect(r.points).toBe(80 + 5 + 40);
+  it("gives the same damage less weight later in the game", () => {
+    const late = { ...game, players: game.players.map((p) => (p.profileId === 3 ? player({ ...p, buildOrder: [unit("icons/races/common/units/villager", Array(30).fill(30), Array(10).fill(2000))] }) : p)) } as unknown as GameSummary;
+    expect(impactPoints(late).find((x) => x.name === "raider")!.points).toBeLessThan(impactPoints(game).find((x) => x.name === "raider")!.points);
   });
 
   it("counts early pressure (before 14:00) for the aggressor title", () => {
-    const r = impactPoints(game).find((x) => x.name === "raider")!;
-    expect(r.pressure).toBe(20);
+    expect(impactPoints(game).find((x) => x.name === "raider")!.pressure).toBe(20);
   });
 
-  it("makes the early raider MVP over a boomer with far more resources", () => {
+  it("makes the early raider MVP over a boomer who only gathered more", () => {
     expect(mvp(game)!.name).toBe("raider");
   });
 
-  it("takes away points for villagers lost", () => {
-    expect(impactPoints(game).find((x) => x.name === "victim")!.points).toBe(-20);
+  it("gives each player's share of the team's impact", () => {
+    const all = impactPoints(game);
+    const team = all.filter((x) => x.team === 0);
+    expect(team.reduce((n, x) => n + x.teamShare, 0)).toBeCloseTo(1);
+    expect(all.find((x) => x.name === "raider")!.teamShare).toBeGreaterThan(0.5);
   });
 
-  it("lets the value of a villager fade after 20:00, down to a quarter at 40:00", () => {
-    expect(villagerWeight(600)).toBe(1);
-    expect(villagerWeight(1200)).toBe(1);
-    expect(villagerWeight(1800)).toBeCloseTo(0.75);
-    expect(villagerWeight(2400)).toBeCloseTo(0.5);
-    expect(villagerWeight(4000)).toBeCloseTo(0.5);
-  });
-});
-
-describe("buildingWeight", () => {
-  it("is full until 12:00, half until 20:00, then fades to a quarter", () => {
-    expect(buildingWeight(600)).toBe(1);
-    expect(buildingWeight(720)).toBe(1);
-    expect(buildingWeight(900)).toBe(0.5);
-    expect(buildingWeight(1800)).toBeCloseTo(0.375);
-    expect(buildingWeight(3000)).toBeCloseTo(0.25);
+  it("fades smoothly from ×2 at 0:00 to ×0.5 at 40:00", () => {
+    expect(timeWeight(0)).toBe(2);
+    expect(timeWeight(1200)).toBeCloseTo(1.25);
+    expect(timeWeight(2400)).toBeCloseTo(0.5);
+    expect(timeWeight(4000)).toBe(0.5);
   });
 });

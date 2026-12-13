@@ -1736,6 +1736,7 @@
       "villagers": "Villageois",
       "gathered": "Récolté",
       "impact": "Impact",
+      "teamShare": "{n} % de l'équipe",
       "apm": "APM",
       "win": "Victoire",
       "loss": "Défaite",
@@ -1744,7 +1745,7 @@
       "killed": "{n} tuées",
       "lost": "{n} perdues",
       "trained": "{n} produits",
-      "note": "Score, âges, unités et ressources du résumé aoe4world. En gras : le meilleur de la partie dans la colonne. Survole la barre de score pour le détail. Les icônes sous chaque joueur sont ses titres : survole-les ou touche-les pour les lire (icône foncée = son point fort). La colonne Impact est le score d'impact (celui du MVP) : dégâts faits à l'adversaire, plus ressources récoltées."
+      "note": "Score, âges, unités et ressources du résumé aoe4world. En gras : le meilleur de la partie dans la colonne. Survole la barre de score pour le détail. Les icônes sous chaque joueur sont ses titres : survole-les ou touche-les pour les lire (icône foncée = son point fort). La colonne Impact est le score d'impact (celui du MVP) : la valeur des unités et bâtiments adverses détruits, plus forte en début de partie, et un peu de récolte. En équipe, la part de chacun dans l'impact de l'équipe est indiquée dessous."
     },
     "status": {
       "title": "Statut de fin de partie",

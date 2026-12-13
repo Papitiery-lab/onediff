@@ -112,7 +112,8 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("Le tableau de fin de partie affiche maintenant le score d'impact (celui du MVP) de chaque joueur.", "The end-of-game table now shows each player's impact score (the MVP measure)."),
           b("Nouveau titre de fin de partie « Cav enjoyer » : plus de 90 % de cavalerie dans l'armée produite.", "New end-of-game title “Cav Enjoyer”: more than 90% cavalry in the army trained."),
-          b("MVP : un bâtiment détruit rapporte 2 points jusqu'à 12 min, puis 1, puis 0,5 en fin de partie ; les villageois tués descendent aussi à 0,5 en fin de partie.", "MVP: a destroyed building is worth 2 points until 12:00, then 1, then 0.5 late in the game; villagers killed also fade to 0.5 late in the game."),
+          b("Nouveau calcul du MVP, pensé pour le jeu en équipe : la valeur en ressources des unités adverses tuées (plus forte en début de partie, de ×2 à ×0,5 à 40 min), les bâtiments détruits et un peu de récolte. Un joueur qui ne fait que booster ne passe plus devant ceux qui ont fait les dégâts.", "New MVP calculation, built for team games: the resource value of enemy units killed (weighted higher early, from ×2 down to ×0.5 at 40 min), buildings destroyed and a little gathering. A player who only booms no longer overtakes those who did the damage."),
+          b("Tableau de fin de partie : la colonne Impact montre aussi la part de chaque joueur dans l'impact de son équipe.", "End-of-game table: the Impact column also shows each player's share of their team's impact."),
           b("« Où vont les ressources » compte maintenant les unités tuées et perdues comme le tableau de fin de partie : plus d'écart entre les deux blocs.", "“Where resources go” now counts units killed and lost like the end-of-game table: no more gap between the two blocks."),
         ],
       },

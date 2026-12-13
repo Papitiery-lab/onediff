@@ -35,6 +35,8 @@ export type ScoreRow = {
   apm: number;
   /** Impact points (the MVP measure, mvp.ts). */
   impact: number;
+  /** Share of the team's impact points (1 alone). */
+  impactShare: number;
 };
 
 const isVillager = isVillagerKey;
@@ -43,8 +45,8 @@ function villagersLost(p: SummaryPlayer): number {
   return p.buildOrder.filter((b) => b.type === "Unit" && isVillager(itemKey(b.icon))).reduce((n, b) => n + b.destroyed.length, 0);
 }
 
-export function scoreboard(summary: GameSummary): ScoreRow[] {
-  const impact = new Map(impactPoints(summary).map((x) => [x.profileId, x.points]));
+export function scoreboard(summary: GameSummary, costOf?: CostOf): ScoreRow[] {
+  const impact = new Map(impactPoints(summary, costOf).map((x) => [x.profileId, x]));
   return summary.players.map((p) => {
     const f = computeFacts(p);
     return {
@@ -70,7 +72,8 @@ export function scoreboard(summary: GameSummary): ScoreRow[] {
       buildingsLost: p._stats?.blost ?? 0,
       gathered: p.totalResourcesGathered?.total ?? 0,
       apm: f.apm,
-      impact: impact.get(Number(p.profileId)) ?? 0,
+      impact: impact.get(Number(p.profileId))?.points ?? 0,
+      impactShare: impact.get(Number(p.profileId))?.teamShare ?? 1,
     };
   });
 }
@@ -185,23 +188,23 @@ const MIN_PRESSURE = 8;
 
 type Measured = Exclude<StatusId, "mvp" | "hero" | "support" | "cav">;
 
-export function endStatuses(summary: GameSummary): Map<number, EndStatus[]> {
-  const rows = scoreboard(summary);
+export function endStatuses(summary: GameSummary, costOf?: CostOf): Map<number, EndStatus[]> {
+  const rows = scoreboard(summary, costOf);
   const out = new Map<number, EndStatus[]>(rows.map((r) => [r.profileId, []]));
   if (rows.length < 2) return out;
-  const impact = new Map(impactPoints(summary).map((x) => [x.profileId, x]));
+  const impact = new Map(impactPoints(summary, costOf).map((x) => [x.profileId, x]));
   const players = new Map(summary.players.map((p) => [Number(p.profileId), p]));
   const facts = new Map(summary.players.map((p) => [Number(p.profileId), computeFacts(p)]));
   const long = summary.duration >= LONG_ENOUGH;
 
-  const best = mvp(summary);
+  const best = mvp(summary, costOf);
   if (best) out.get(best.profileId)?.push({ id: "mvp", value: best.points, best: true });
 
   // Hero in defeat (Martin, 11/12): the best impact of a losing player when it beats every player of the winning side.
   const won = new Set(summary.players.filter((p) => p.result === "win").map((p) => Number(p.profileId)));
   const lost = new Set(summary.players.filter((p) => p.result === "loss").map((p) => Number(p.profileId)));
   if (won.size && lost.size) {
-    const all = impactPoints(summary);
+    const all = [...impact.values()];
     const topWon = Math.max(...all.filter((x) => won.has(x.profileId)).map((x) => x.points));
     const topLost = all.filter((x) => lost.has(x.profileId)).sort((a, b) => b.points - a.points)[0];
     if (topLost && topLost.points > topWon) out.get(topLost.profileId)?.push({ id: "hero", value: topLost.points, best: true });

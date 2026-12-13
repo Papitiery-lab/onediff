@@ -127,7 +127,10 @@ export async function ScoreboardView({ rows, statuses, viewer, ladders }: { rows
                           {SCORE_PARTS.map((p) => n(r.scores[p])).join(" · ")}
                         </p>
                       </td>
-                      <td className={cn("px-3 py-2.5 text-right tabular-nums", mark(r.impact === best.impact))}>{n(r.impact)}</td>
+                      <td className="px-3 py-2.5 text-right tabular-nums">
+                        <p className={mark(r.impact === best.impact)}>{n(r.impact)}</p>
+                        {mates.length > 1 && <p className="text-xs text-muted-foreground">{t("teamShare", { n: Math.round(100 * r.impactShare) })}</p>}
+                      </td>
                       <td className={cn("px-3 py-2.5 text-right tabular-nums", mark(r.apm === best.apm))}>{n(r.apm)}</td>
                       <td className="px-3 py-2.5 text-right text-xs tabular-nums text-muted-foreground">
                         <p>II {clock(r.feudalAt)}</p>

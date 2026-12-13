@@ -5,6 +5,7 @@ import { computeFacts, type GameFacts } from "./aoe4";
 import { villagerTimeline } from "./villagers";
 import { ECO_UNITS } from "./army";
 import { impactDetail, mvp } from "./mvp";
+import type { CostOf } from "./economy";
 
 export { ECO_UNITS };
 
@@ -116,7 +117,7 @@ export type Title = { id: string; label: string; detail: string; good: boolean }
 type P = { p: SummaryPlayer; f: GameFacts; team: number; gathered: number; villagersLost: number; buildingsLost: number };
 
 /** Titles, in French, earned by each player of the game (profileId → titles). */
-export function playerTitles(summary: GameSummary): Map<number, Title[]> {
+export function playerTitles(summary: GameSummary, costOf?: CostOf): Map<number, Title[]> {
   const ps: P[] = summary.players.map((p) => {
     const list = items(p);
     return {
@@ -134,7 +135,7 @@ export function playerTitles(summary: GameSummary): Map<number, Title[]> {
   if (ps.length < 2) return out;
 
   // MVP on impact points (mvp.ts), not on the in-game score that favours economy over early pressure.
-  const best = mvp(summary);
+  const best = mvp(summary, costOf);
   const star = best && ps.find((x) => Number(x.p.profileId) === best.profileId);
   if (best && star) give(star, { id: "mvp", label: "MVP", detail: impactDetail(best), good: true });
   const mil = top((x) => x.p.scores.military);

@@ -5,57 +5,46 @@ import { computeFacts } from "./aoe4";
 import { itemKey } from "./game";
 import { deniedBy, forcedStops } from "./pressure";
 import { isVillagerKey } from "./unit-kinds";
+import type { CostOf } from "./economy";
 
 /**
- * Impact points: who weighed most on the game, for the MVP title.
+ * Impact points: who weighed most on the game, for the MVP title (Martin, 13/12: the "V2" scale,
+ * chosen for team games after a simulation on his last 16 wins).
  *
- * The in-game score rewards economy and technology, so a boomer always beats the
- * player who spent the first ten minutes hurting the opponent. Impact points count
- * what each player did to the other side, with early damage worth double:
+ * The in-game score rewards economy, so a boomer always beats the player who spent the game
+ * hurting the opponent. Impact points count what each player cost the other side, in resources:
  *
- *   - enemy villager killed: 4 points (8 before 10:00; worth less and less after 20:00, half at 40:00)
- *   - enemy building destroyed: 2 points until 12:00 (4 before 10:00), 1 point until 20:00, then down to 0.5 at 40:00
- *   - enemy army unit killed: 1 point
- *   - enemy villager kept from coming out (production cut during an attack, see
- *     pressure.ts): 2 points
- *   - every 200 resources gathered: 1 point
- *   - own villager lost: −2 points (fading like the villagers killed)
+ *   - enemy units killed (villagers included): kills × the average value of a unit lost by the
+ *     other side, × a time factor (×2 at 0:00 down to ×0.5 at 40:00, smooth, no steps): damage
+ *     done early weighs more than the same damage late;
+ *   - enemy buildings destroyed: 200 resources each, without the time factor (with it, early
+ *     building raids took the title in 10 of 16 games: the simulation kept them flat);
+ *   - resources gathered: a small part (1 point per 1 000), so a pure boom never overtakes the
+ *     players who did the damage.
  *
- * The summary does not say who killed what. Each enemy death is shared among the
- * opposing players by the size of their army at that moment, so the player whose
- * army was there gets the credit.
+ *   points = (value destroyed, time-weighted) / 100 + gathered / 1 000
+ *
+ * The kill counts are exact (sqkill, the counter of the end-of-game table: a team's kills add up to
+ * the other team's losses). The summary does not say who killed what, so the value of each kill is
+ * the average of what the other side lost, and the time factor of a player is the moment of the
+ * enemy deaths shared by the size of each army at that moment.
  */
 
-export const EARLY = 10 * 60;
-/** From this time on, villagers are worth less: late in the game they are replaced easily. */
-export const VILLAGER_FADE_FROM = 20 * 60;
-/** The villager weight reaches its floor this long after it starts to fade. */
-const VILLAGER_FADE_FOR = 20 * 60;
-const VILLAGER_FLOOR = 0.5;
-/** Buildings: full value until 12:00, half from 12:00 to 20:00, then fading to a quarter (0.5 point) at 40:00. */
-export const BUILDING_FULL_UNTIL = 12 * 60;
-const BUILDING_FLOOR = 0.25;
-const P = { villager: 4, building: 2, unit: 1, denied: 2, resources: 200, villagerLost: 2 };
-/**
- * Diminishing returns on villagers killed (Martin, 11/12): the first VILLAGER_FULL (weighted) villagers are
- * worth 4 points each, the following ones 2, so one huge raid cannot decide the MVP alone.
- */
-export const VILLAGER_FULL = 10;
-const VILLAGER_AFTER = 2;
+/** Value of a destroyed building, in resources (the summary gives no building costs). */
+const BUILDING_VALUE = 200;
+/** When a unit cost is unknown: a villager is 50, anything else this. */
+const UNIT_FALLBACK = 120;
+const VILLAGER_COST = 50;
 /** Before this time a game is still in its Feudal fight: what the "aggressor" title measures. */
 export const PRESSURE_UNTIL = 14 * 60;
+/** The time factor goes from START to END over FADE_FOR seconds, then stays at END. */
+const TIME_START = 2;
+const TIME_END = 0.5;
+const FADE_FOR = 40 * 60;
 
-/** Weight of a villager killed or lost at time t: 1 until 20:00, then smoothly down to 0.25 at 40:00. */
-export function villagerWeight(t: number): number {
-  if (t <= VILLAGER_FADE_FROM) return 1;
-  return Math.max(VILLAGER_FLOOR, 1 - ((1 - VILLAGER_FLOOR) * (t - VILLAGER_FADE_FROM)) / VILLAGER_FADE_FOR);
-}
-
-/** Weight of a building destroyed at time t: 1 until 12:00 (2 points), 0.5 until 20:00 (1 point), then down to 0.25 (0.5 point) at 40:00. */
-export function buildingWeight(t: number): number {
-  if (t <= BUILDING_FULL_UNTIL) return 1;
-  if (t <= VILLAGER_FADE_FROM) return 0.5;
-  return Math.max(BUILDING_FLOOR, 0.5 - ((0.5 - BUILDING_FLOOR) * (t - VILLAGER_FADE_FROM)) / VILLAGER_FADE_FOR);
+/** Weight of damage done at time t: ×2 at 0:00, down in a straight line to ×0.5 at 40:00, then ×0.5. */
+export function timeWeight(t: number): number {
+  return Math.max(TIME_END, TIME_START - ((TIME_START - TIME_END) * Math.max(0, t)) / FADE_FOR);
 }
 
 export type Impact = {
@@ -63,6 +52,10 @@ export type Impact = {
   name: string;
   team: number;
   points: number;
+  /** This player's share of their team's impact points (1 alone or in 1v1). */
+  teamShare: number;
+  /** Estimated value of the enemy units killed, in resources, before the time factor. */
+  killedValue: number;
   villagersKilled: number;
   buildingsKilled: number;
   unitsKilled: number;
@@ -79,36 +72,55 @@ const isVillager = isVillagerKey;
 function losses(p: SummaryPlayer) {
   const v: number[] = [];
   const b: number[] = [];
+  const units: number[] = [];
   for (const it of p.buildOrder) {
     const key = itemKey(it.icon);
-    if (it.type === "Unit" && isVillager(key)) v.push(...it.destroyed);
-    else if (it.type === "Building") b.push(...it.destroyed);
+    if (it.type === "Unit") {
+      units.push(...it.destroyed);
+      if (isVillager(key)) v.push(...it.destroyed);
+    } else if (it.type === "Building") b.push(...it.destroyed);
   }
-  return { villagers: v, buildings: b };
+  return { villagers: v, buildings: b, units };
 }
 
-export function impactPoints(summary: GameSummary): Impact[] {
+/** Value of the units a player lost, from unit costs (a fixed guess without a cost table). */
+function lostValue(p: SummaryPlayer, costOf?: CostOf): number {
+  let total = 0;
+  for (const b of p.buildOrder) {
+    if (b.type !== "Unit" || !b.destroyed.length) continue;
+    const key = itemKey(b.icon);
+    // Same rule as the resource split (player-split.ts): with a cost table, an unknown unit counts 0.
+    const cost = (costOf ? costOf(key, p.civilization) : null) ?? (isVillager(key) ? VILLAGER_COST : costOf ? 0 : UNIT_FALLBACK);
+    total += cost * b.destroyed.length;
+  }
+  return total;
+}
+
+export function impactPoints(summary: GameSummary, costOf?: CostOf): Impact[] {
   const ps = summary.players.map((p) => ({ p, team: Number(p.team), lives: militaryLives(p), lost: losses(p), f: computeFacts(p) }));
-  const credit = new Map(ps.map((x) => [x.p, { v: 0, b: 0, bW: 0, vEarly: 0, bEarly: 0, vFaded: 0, p: 0 }]));
+  const credit = new Map(ps.map((x) => [x.p, { v: 0, b: 0, u: 0, uW: 0, p: 0 }]));
 
   for (const victim of ps) {
     const foes = ps.filter((x) => x.team !== victim.team);
     if (foes.length === 0) continue;
-    const share = (t: number, kind: "v" | "b") => {
+    const share = (t: number, kind: "v" | "b" | "u") => {
       const armies = foes.map((x) => aliveAt(x.lives, t));
       const total = armies.reduce((a, b) => a + b, 0);
       foes.forEach((x, i) => {
         const part = total ? armies[i] / total : 1 / foes.length;
         const c = credit.get(x.p)!;
+        if (kind === "u") {
+          c.u += part;
+          c.uW += part * timeWeight(t);
+          return;
+        }
         c[kind] += part;
-        if (kind === "v") c.vFaded += part * villagerWeight(t);
-        else c.bW += part * buildingWeight(t);
-        if (t < EARLY) c[kind === "v" ? "vEarly" : "bEarly"] += part;
         if (t < PRESSURE_UNTIL) c.p += 2 * part;
       });
     };
     victim.lost.villagers.forEach((t) => share(t, "v"));
     victim.lost.buildings.forEach((t) => share(t, "b"));
+    victim.lost.units.forEach((t) => share(t, "u"));
     // Army units lost early also count as pressure, shared like the rest.
     for (const l of victim.lives) {
       if (l.died === null || l.died >= PRESSURE_UNTIL) continue;
@@ -118,24 +130,35 @@ export function impactPoints(summary: GameSummary): Impact[] {
     }
   }
 
+  // Average value of a unit lost by each team, from its exact loss count.
+  const teams = [...new Set(ps.map((x) => x.team))];
+  const avgLoss = new Map(
+    teams.map((t) => {
+      const mates = ps.filter((x) => x.team === t);
+      const value = mates.reduce((n, x) => n + lostValue(x.p, costOf), 0);
+      const count = mates.reduce((n, x) => n + (x.p._stats?.sqlost ?? x.lost.units.length), 0);
+      return [t, count ? value / count : 0];
+    }),
+  );
+
   const denied = deniedBy(forcedStops(summary));
-  return ps.map(({ p, team, lost, f }) => {
+  const rows = ps.map(({ p, team, lost, f }) => {
     const c = credit.get(p)!;
     const d = denied.get(Number(p.profileId)) ?? 0;
     const gathered = p.totalResourcesGathered?.total ?? 0;
-    const vWeighted = c.vFaded + c.vEarly;
-    const points =
-      P.villager * Math.min(vWeighted, VILLAGER_FULL) + VILLAGER_AFTER * Math.max(0, vWeighted - VILLAGER_FULL) +
-      P.building * (c.bW + c.bEarly) +
-      P.unit * f.kills +
-      P.denied * d +
-      gathered / P.resources -
-      P.villagerLost * lost.villagers.reduce((n, t) => n + villagerWeight(t), 0);
+    const enemies = teams.filter((t) => t !== team);
+    const perKill = enemies.length ? enemies.reduce((n, t) => n + avgLoss.get(t)!, 0) / enemies.length : 0;
+    const killedValue = f.kills * perKill;
+    const factor = c.u ? c.uW / c.u : 1;
+    const raw = (killedValue * factor + BUILDING_VALUE * c.b) / 100 + gathered / 1000;
     return {
       profileId: Number(p.profileId),
       name: p.name,
       team,
-      points: Math.round(points),
+      raw,
+      points: Math.round(raw),
+      teamShare: 1,
+      killedValue: Math.round(killedValue),
       villagersKilled: Math.round(c.v),
       buildingsKilled: Math.round(c.b),
       unitsKilled: f.kills,
@@ -145,11 +168,15 @@ export function impactPoints(summary: GameSummary): Impact[] {
       pressure: Math.round(c.p + 2 * d),
     };
   });
+  return rows.map(({ raw, ...x }) => {
+    const total = rows.filter((r) => r.team === x.team).reduce((n, r) => n + Math.max(0, r.raw), 0);
+    return { ...x, teamShare: total > 0 ? Math.max(0, raw) / total : 1 };
+  });
 }
 
 /** The MVP: most impact points; in a team game, taken from the winning side. */
-export function mvp(summary: GameSummary): Impact | null {
-  const all = impactPoints(summary);
+export function mvp(summary: GameSummary, costOf?: CostOf): Impact | null {
+  const all = impactPoints(summary, costOf);
   if (all.length < 2) return null;
   const winners = new Set(summary.players.filter((p) => p.result === "win").map((p) => Number(p.profileId)));
   const pool = all.filter((x) => winners.has(x.profileId));
@@ -158,4 +185,7 @@ export function mvp(summary: GameSummary): Impact | null {
 
 const nf = { format: (n: number) => new Intl.NumberFormat(tl("fr-FR", "en-US")).format(n) };
 export const impactDetail = (x: Impact) =>
-  tl(`${x.points} points d'impact : ${x.villagersKilled} villageois et ${x.buildingsKilled} bâtiments adverses détruits, ${x.unitsKilled} unités tuées${x.villagersDenied ? tl(`, ${x.villagersDenied} villageois adverses empêchés de sortir`, `, ${x.villagersDenied} opposing villagers kept from coming out`) : ""}, ${nf.format(x.gathered)} ressources récoltées`, `${x.points} impact points: ${x.villagersKilled} villagers and ${x.buildingsKilled} buildings destroyed, ${x.unitsKilled} units killed${x.villagersDenied ? tl(`, ${x.villagersDenied} villageois adverses empêchés de sortir`, `, ${x.villagersDenied} opposing villagers kept from coming out`) : ""}, ${nf.format(x.gathered)} resources gathered`);
+  tl(
+    `${x.points} points d'impact : environ ${nf.format(x.killedValue)} ressources d'unités adverses détruites (${x.unitsKilled} unités tuées, dont ${x.villagersKilled} villageois), ${x.buildingsKilled} bâtiments détruits, ${nf.format(x.gathered)} ressources récoltées. Les dégâts faits tôt comptent plus.`,
+    `${x.points} impact points: about ${nf.format(x.killedValue)} resources of enemy units destroyed (${x.unitsKilled} units killed, ${x.villagersKilled} of them villagers), ${x.buildingsKilled} buildings destroyed, ${nf.format(x.gathered)} resources gathered. Early damage counts more.`,
+  );
