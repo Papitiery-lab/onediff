@@ -16,6 +16,8 @@ export const SITEMAP_PATHS = [
   "/aoe4",
   "/aoe4/civilisations",
   "/aoe4/classements",
+  "/aoe4/timings",
+  "/aoe4/ladder",
   "/aoe4/builds",
   "/aoe4/patchs",
   "/aoe4/encyclopedie",

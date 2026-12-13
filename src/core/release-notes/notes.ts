@@ -19,6 +19,35 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-13",
+    title: b("Conseils des créateurs : vérifiés et plus nombreux", "Creator tips: checked and more of them"),
+    summary: b(
+      "Les conseils tirés des vidéos de créateurs ont été relus un par un contre ce que dit la vidéo, corrigés quand il le fallait, et de nouvelles vidéos s'ajoutent.",
+      "The tips taken from creator videos were checked one by one against what the video says, fixed where needed, and new videos join in.",
+    ),
+    groups: [
+      {
+        title: b("Age of Empires IV", "Age of Empires IV"),
+        items: [
+          b("866 conseils de créateurs dans l'analyse de partie et l'overlay (contre 499), pour toutes les civilisations, avec leur titre en anglais.", "866 creator tips in the match analysis and the overlay (up from 499), for every civilization, with English titles."),
+        ],
+      },
+      {
+        title: b("League of Legends", "League of Legends"),
+        items: [
+          b("Les fiches champion et la méta s'appuient sur 488 conseils de coachs (contre 197). Les conseils propres à Wild Rift n'y figurent pas.", "Champion pages and the meta rely on 488 coach tips (up from 197). Tips specific to Wild Rift are left out."),
+        ],
+      },
+      {
+        title: b("Heroes of the Storm, WoW, TFT", "Heroes of the Storm, WoW, TFT"),
+        items: [
+          b("HotS : conseils par héros et par carte mis à jour, et 20 conseils du jour. Ce que les sources ne confirment pas n'est plus affiché.", "HotS: hero and map tips updated, and 20 tips of the day. What the sources don't confirm is no longer shown."),
+          b("WoW : les conseils qui concernent WoW Forever le disent clairement. TFT : un nom de composition corrigé.", "WoW: tips about WoW Forever now say so clearly. TFT: a composition name fixed."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-12",
     title: b("StarCraft II : des silhouettes plus parlantes", "StarCraft II: more expressive silhouettes"),
     summary: b(
@@ -26,6 +55,13 @@ export const NOTES: ReleaseNote[] = [
       "In the StarCraft II encyclopedia, each family of units and buildings now has its own silhouette (tanks, walkers, ships, bugs, towers…).",
     ),
     groups: [
+      {
+        title: b("WoW, Pokémon Champions, TFT · conseils des créateurs", "WoW, Pokémon Champions, TFT · creator tips"),
+        items: [
+          b("Un conseil du jour tiré de vidéos de créateurs sur l'accueil de WoW, de Pokémon Champions et de TFT, avec le lien vers la vidéo d'origine.", "A tip of the day from creator videos on the WoW, Pokémon Champions and TFT homes, with a link to the original video."),
+          b("Sous les tier lists WoW (M+ et JcJ) et Pokémon, et sur la méta TFT : l'avis des créateurs, daté de leur vidéo, à comparer avec les chiffres.", "Under the WoW (M+ and PvP) and Pokémon tier lists, and on the TFT meta page: what creators think, dated by their video, to compare with the numbers."),
+        ],
+      },
       {
         title: b("League of Legends · l'avis des créateurs", "League of Legends · what creators say"),
         items: [
@@ -59,6 +95,19 @@ export const NOTES: ReleaseNote[] = [
         title: b("Accueil", "Home"),
         items: [
           b("Les jeux sont rangés par famille : Age of Empires IV, Dawn of War IV et StarCraft II, puis Pokémon Champions, Heroes of the Storm, League of Legends et TFT, puis World of Warcraft.", "Games are now grouped by family: Age of Empires IV, Dawn of War IV and StarCraft II, then Pokémon Champions, Heroes of the Storm, League of Legends and TFT, then World of Warcraft."),
+        ],
+      },
+      {
+        title: b("Méta AoE IV", "AoE IV meta"),
+        items: [
+          b("Nouvelle page Timings d'âge : temps moyen de passage Féodal, Château et Impérial de chaque civ, par mode et par rang, avec les taux de victoire selon ton timing, les matchups et le monument féodal à choisir.", "New Age-up timings page: average Feudal, Castle and Imperial times of every civ, by mode and rank, with win rates by timing, matchups and the Feudal landmark to pick."),
+          b("Nouvelle page Ladder : répartition des joueurs par rang (« 1200+ = top 12 % ») et taux de victoire et popularité de chaque civ à chaque niveau.", "New Ladder page: player distribution by rating (“1200+ = top 12%”) and each civ's win and pick rate at every level."),
+        ],
+      },
+      {
+        title: b("Version anglaise", "English version"),
+        items: [
+          b("Les conseils de créateurs AoE IV, LoL et HotS ont maintenant leurs titres et le conseil du jour en anglais (les étapes détaillées restent en français pour l'instant).", "Creator tips for AoE IV, LoL and HotS now have English titles and the tip of the day (detailed steps stay in French for now)."),
         ],
       },
       {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compiles the AoE IV video knowledge (branch savoir-videos, knowledge/raw/aoe4/lot-*.json) into
+"""Compiles the AoE IV video knowledge (branch savoir-videos, knowledge/raw/aoe4/lot-*.json, checked against the subtitles) into
 src/games/aoe4/data/video-insights.json, in the shape of pro-insights.json (civs, vs, topics, link).
 Usage: scripts/aoe4-video-insights.py <dir with the lot-*.json files>"""
 import glob, json, re, sys, unicodedata
@@ -37,13 +37,14 @@ def civs_in(text):
     return out
 
 def main(src):
+    titles_en = json.load(open("scripts/aoe4-video-titles-en.json"))
     raw = []
     for f in sorted(glob.glob(src + "/*.json")):
         raw += json.load(open(f))
     insights, videos, n = [], {}, {}
     for e in raw:
         blob = json.dumps(e, ensure_ascii=False)
-        if "incertain" in blob.lower():
+        if "incertain" in blob.lower() or e.get("verif") == "douteux":
             continue
         title_ctx = e["title"] + " " + e.get("context", "")
         tags_civs = civs_in(" ".join(e.get("tags", [])))
@@ -65,11 +66,11 @@ def main(src):
         n[v] = n.get(v, 0) + 1
         insights.append({
             "id": f"{v}-c{n[v]:02d}", "video": v, "link": f"https://www.youtube.com/watch?v={v}", "who": e["channel"],
-            "kind": "creator", "topics": topics, "civs": civs, "vs": vs, "map": None, "fr": f"{e['title']}. {fr}", "en": en,
+            "kind": "creator", "topics": topics, "civs": civs, "vs": vs, "map": None, "fr": f"{e['title']}. {fr}", "en": f"{titles_en[f'{v}-c{n[v]:02d}']}. {en}" if f"{v}-c{n[v]:02d}" in titles_en else en,
             "level": e.get("level"),
         })
         videos[v] = {"id": v, "url": f"https://www.youtube.com/watch?v={v}", "title": e["channel"], "streamed": "", "channel": e["channel"]}
-    out = {"meta": {"generated": "2026-12-12", "source": "branche savoir-videos, knowledge/raw/aoe4", "count": len(insights)}, "videos": list(videos.values()), "insights": insights}
+    out = {"meta": {"generated": "2026-12-13", "source": "branche savoir-videos, knowledge/raw/aoe4", "count": len(insights)}, "videos": list(videos.values()), "insights": insights}
     json.dump(out, open("src/games/aoe4/data/video-insights.json", "w"), ensure_ascii=False, indent=0)
     print(len(insights), "entries,", len(videos), "videos")
 

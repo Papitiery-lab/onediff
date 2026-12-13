@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { GameDayTip, CreatorOpinions } from "@/core/tips/creator-tips";
 import { EmptyState } from "@/components/common/empty-state";
 import { hasRiotKey } from "@/games/lol/riot/client";
 
@@ -21,6 +22,7 @@ export default async function Page() {
           </li>
         ))}
       </ul>
+      <CreatorOpinions game="tft" tags={["comp","economy","item","augment"]} limit={6} title={t("metaCreatorsTitle")} />
       {!hasRiotKey() && <EmptyState>{t("waitingKey")}</EmptyState>}
     </section>
   );

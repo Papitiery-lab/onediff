@@ -37,6 +37,8 @@ export const AOE4_NAV: GameNav = {
         { href: "/aoe4/civilisations", label: "tierList", desc: "tierListDesc" },
         { href: "/aoe4/outils/matchups", label: "matchups", desc: "matchupsDesc" },
         { href: "/aoe4/outils/cartes", label: "maps", desc: "mapsDesc" },
+        { href: "/aoe4/timings", label: "timings", desc: "timingsDesc" },
+        { href: "/aoe4/ladder", label: "ladder", desc: "ladderDesc" },
         { href: "/aoe4/outils/compositions", label: "teams", desc: "teamsDesc" },
       ],
     },

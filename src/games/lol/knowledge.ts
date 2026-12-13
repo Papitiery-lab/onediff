@@ -9,6 +9,8 @@ export type Knowledge = {
   channel: string;
   kind: "tip" | "reflex" | "build" | "counter" | "plan";
   title: string;
+  /** English title (the steps stay in French: they are hidden on the English site). */
+  titleEn: string;
   context: string;
   steps: string[];
   fr: string;

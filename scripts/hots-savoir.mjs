@@ -1,5 +1,7 @@
 // Builds src/games/hots/data/savoir.json from the video synthesis (knowledge/synthese/hots.md on branch savoir-videos)
 // and its raw lots (video id -> channel):  node scripts/hots-savoir.mjs <hots.md> <raw dir with lot-*.json>
+// Lines the synthesis marks as unsure or contradictory (with their sub-lines) stay off the site.
+// English of the tips of the day: scripts/hots-tips-en.json (French text -> English), to complete for every new tip.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -18,11 +20,14 @@ const mapOf = (name) => MAPS[name.replace(/\(.*$/, "").toLowerCase().replace(/[^
 /** "text [id1] ... [id2]" -> { t, v }: every video id in the line, removed from the text. */
 function line(raw) {
   const v = [...raw.matchAll(/\[([\w-]{11})\]/g)].map((m) => m[1]);
-  const t = raw.replace(/\s*\[[\w-]{11}\]/g, "").replace(/\s+([,.])/g, "$1").trim();
+  const t = raw.replace(/\*\*/g, "").replace(/\s*\[[\w-]{11}\]/g, "").replace(/\s+([,.])/g, "$1").trim();
   return { t, v: [...new Set(v)] };
 }
 
+const UNSURE = /incertain|douteux|non confirm|vérifier|contradiction/i;
+const TIPS_EN = JSON.parse(readFileSync("scripts/hots-tips-en.json", "utf8"));
 const md = readFileSync(mdPath, "utf8").split("\n");
+let skipSubs = false;
 const out = { heroes: {}, maps: {}, tips: [], videos: {} };
 let section = "";
 let cur = null;
@@ -44,10 +49,15 @@ for (const l of md) {
     continue;
   }
   const bullet = l.match(/^(\s*)- (.+)/);
+  if (bullet) {
+    if (bullet[1].length === 0) skipSubs = UNSURE.test(bullet[2]);
+    if (skipSubs || UNSURE.test(bullet[2])) continue;
+  }
   if (bullet && cur) cur.lines.push({ ...line(bullet[2]), sub: bullet[1].length > 0 });
   else if (bullet && section.startsWith("5.")) out.tips.push(line(bullet[2]));
   else if (section.startsWith("2.") && l.startsWith("| ") && !l.startsWith("| Cible") && !l.startsWith("|---")) {
     const [, who, how, src] = l.split("|").map((c) => c.trim());
+    if (UNSURE.test(how)) continue;
     const entry = line(`${how} ${(src.match(/\[[\w-]{11}\]/g) ?? []).join(" ")}`);
     const slugs = new Set(who.split(/,|\bet\b/).map(heroOf).filter(Boolean));
     for (const s of slugs) (out.heroes[s] ??= { note: null, lines: [], counters: [] }).counters.push(entry);
@@ -56,6 +66,9 @@ for (const l of md) {
 for (const f of readdirSync(rawDir).filter((x) => x.endsWith(".json"))) {
   for (const e of JSON.parse(readFileSync(join(rawDir, f), "utf8"))) out.videos[e.video] = e.channel;
 }
+out.tips = out.tips.map((x) => ({ ...x, en: TIPS_EN[x.t] }));
+const noEn = out.tips.filter((x) => !x.en);
+if (noEn.length) throw new Error(`English missing in scripts/hots-tips-en.json for: ${noEn.map((x) => x.t).join(" | ")}`);
 const ids = new Set([...Object.values(out.heroes).flatMap((h) => [...h.lines, ...h.counters]), ...Object.values(out.maps).flatMap((m) => m.lines), ...out.tips].flatMap((x) => x.v));
 out.videos = Object.fromEntries([...ids].map((i) => [i, out.videos[i] ?? null]));
 writeFileSync("src/games/hots/data/savoir.json", JSON.stringify(out));
