@@ -2987,6 +2987,8 @@
     "sourcesDown": "The tournament calendars aren't answering right now. Try again in a few minutes.",
     "noneOpen": "No match is open for votes right now. Come back when the next matches are announced.",
     "leaderboard": "1DIFF ranking",
+    "seasonNotice": "On 1 January 2027, points and 1Coins restart from zero for a new season: the final 2026 ranking is kept. Your badges and their 1Coins stay.",
+    "pastSeason": "Final {season} ranking (points)",
     "emptyBoard": "The ranking fills up as soon as the first results are in.",
     "history": "Your latest predictions",
     "loading": "Loading…",
