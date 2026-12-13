@@ -2,6 +2,7 @@ import { cacheLife } from "next/cache";
 import { AOE4WORLD_HEADERS } from "../aoe4world/user-agent";
 import { DATA_CIVS } from "../data/civs";
 import { frenchName } from "../data/catalog";
+import { isChargeWeapon } from "../data/counters";
 import { applyPatchFixes } from "@/games/aoe4/data/patch-fixes";
 
 /**
@@ -40,6 +41,8 @@ export type ToolUnit = {
 };
 
 type RawWeapon = {
+  id?: string;
+  attribName?: string;
   type: string;
   damage: number;
   speed: number;
@@ -68,7 +71,7 @@ export function toToolUnit(v: RawVariation): ToolUnit | null {
   if (!v.classes.includes("land_military") && !v.classes.includes("worker")) return null;
   if (v.classes.includes("siege") || !v.hitpoints || !v.costs?.total) return null;
   const weapons: ToolWeapon[] = (v.weapons ?? [])
-    .filter((w) => COMBAT.has(w.type) && w.speed > 0)
+    .filter((w) => COMBAT.has(w.type) && w.speed > 0 && !isChargeWeapon(w))
     .map((w) => ({
       type: w.type as "melee" | "ranged",
       damage: w.damage,

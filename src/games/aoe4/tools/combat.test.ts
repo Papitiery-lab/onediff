@@ -106,3 +106,20 @@ describe("closestUnit", () => {
     expect(closestUnit(chinese, knight)?.baseId).toBe("lancer");
   });
 });
+
+describe("charge weapons", () => {
+  it("leaves the one-hit charge lance out of the sustained damage", async () => {
+    const { toToolUnit } = await import("./units");
+    const pagoda = toToolUnit({
+      id: "iron-pagoda-3", baseId: "iron-pagoda", name: "Iron Pagoda", age: 3, civs: ["jin"], classes: ["land_military", "cavalry_armored"],
+      costs: { total: 240 }, hitpoints: 255, movement: { speed: 1.625 },
+      armor: [{ type: "melee", value: 6 }, { type: "ranged", value: 4 }],
+      weapons: [
+        { id: "podao", attribName: "weapon_iron_pagoda_3_jin", type: "melee", damage: 21, speed: 1.5, range: { max: 0.29 } },
+        { id: "lance", attribName: "weapon_iron_pagoda_3_charge_jin", type: "melee", damage: 31, speed: 0.525, range: { max: 1.04 } },
+      ],
+    })!;
+    expect(pagoda.weapons).toHaveLength(1);
+    expect(pagoda.weapons[0].damage).toBe(21);
+  });
+});

@@ -32,7 +32,15 @@ export type DataModifier = {
   effect: string;
   value: number;
 };
-export type DataWeapon = { type: string; damage: number; speed: number; modifiers?: DataModifier[] };
+export type DataWeapon = { id?: string; attribName?: string; type: string; damage: number; speed: number; modifiers?: DataModifier[] };
+
+/**
+ * Charge weapons (the lance of iron pagodas, keshiks, cataphracts, mounted samurai…): one hit when the
+ * charge lands, listed by data.aoe4world with a 0.5 s "speed". Taken as a normal weapon, it made these
+ * units hit 4 to 5 times harder than they do (Martin, 13/12: French knights lost every fight to Jin
+ * cavalry). Fights use the sustained weapon only; the army battle adds the charge on its own.
+ */
+export const isChargeWeapon = (w: { id?: string; attribName?: string }) => /charge/i.test(w.attribName ?? "") || /charge/i.test(w.id ?? "");
 export type DataVariation = {
   id: string;
   baseId: string;
@@ -111,7 +119,7 @@ type Hit = { dps: number; bonus: number; weapon: string };
 function hit(a: DataVariation, b: DataVariation, bTokens: Set<string>): Hit {
   let best: Hit = { dps: 0, bonus: 0, weapon: "melee" };
   for (const w of a.weapons ?? []) {
-    if (!COMBAT.has(w.type) || w.speed <= 0) continue;
+    if (!COMBAT.has(w.type) || w.speed <= 0 || isChargeWeapon(w)) continue;
     let bonus = 0;
     for (const m of w.modifiers ?? []) {
       if (m.effect !== "change" || m.property !== `${w.type}Attack`) continue;
@@ -229,7 +237,7 @@ export async function getUnits(): Promise<Trimmed> {
       variations: u.variations.filter(isCombatUnit).map((v) => ({
         id: v.id, baseId: v.baseId, name: v.name, age: v.age, civs: v.civs, classes: v.classes,
         costs: v.costs && { total: v.costs.total }, hitpoints: v.hitpoints, armor: v.armor,
-        weapons: v.weapons?.filter((w) => COMBAT.has(w.type)).map((w) => ({
+        weapons: v.weapons?.filter((w) => COMBAT.has(w.type) && !isChargeWeapon(w)).map((w) => ({
           type: w.type, damage: w.damage, speed: w.speed,
           modifiers: w.modifiers?.map((m) => ({ property: m.property, target: m.target, effect: m.effect, value: m.value })),
         })),

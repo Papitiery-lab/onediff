@@ -14,8 +14,9 @@ import type { CostOf } from "./economy";
  * The in-game score rewards economy, so a boomer always beats the player who spent the game
  * hurting the opponent. Impact points count what each player cost the other side, in resources:
  *
- *   - enemy units killed (villagers included): kills × the average value of a unit lost by the
- *     other side, × a time factor (×2 at 0:00 down to ×0.5 at 40:00, smooth, no steps): damage
+ *   - enemy villagers killed: 100 each (cost + lost gathering, Martin 13/12); other enemy units
+ *     killed: × the average value of an army unit lost by the other side;
+ *     both × a time factor (×2 at 0:00 down to ×0.5 at 40:00, smooth, no steps): damage
  *     done early weighs more than the same damage late;
  *   - enemy buildings destroyed: 200 resources each, without the time factor (with it, early
  *     building raids took the title in 10 of 16 games: the simulation kept them flat);
@@ -34,7 +35,8 @@ import type { CostOf } from "./economy";
 const BUILDING_VALUE = 200;
 /** When a unit cost is unknown: a villager is 50, anything else this. */
 const UNIT_FALLBACK = 120;
-const VILLAGER_COST = 50;
+/** A villager killed: its cost (50) plus part of the gathering it takes away (Martin, 13/12). */
+export const VILLAGER_KILL = 100;
 /** Before this time a game is still in its Feudal fight: what the "aggressor" title measures. */
 export const PRESSURE_UNTIL = 14 * 60;
 /** The time factor goes from START to END over FADE_FOR seconds, then stays at END. */
@@ -83,14 +85,15 @@ function losses(p: SummaryPlayer) {
   return { villagers: v, buildings: b, units };
 }
 
-/** Value of the units a player lost, from unit costs (a fixed guess without a cost table). */
+/** Value of the ARMY units a player lost (villagers left out), from unit costs (a fixed guess without a cost table). */
 function lostValue(p: SummaryPlayer, costOf?: CostOf): number {
   let total = 0;
   for (const b of p.buildOrder) {
     if (b.type !== "Unit" || !b.destroyed.length) continue;
     const key = itemKey(b.icon);
+    if (isVillager(key)) continue;
     // Same rule as the resource split (player-split.ts): with a cost table, an unknown unit counts 0.
-    const cost = (costOf ? costOf(key, p.civilization) : null) ?? (isVillager(key) ? VILLAGER_COST : costOf ? 0 : UNIT_FALLBACK);
+    const cost = (costOf ? costOf(key, p.civilization) : null) ?? (costOf ? 0 : UNIT_FALLBACK);
     total += cost * b.destroyed.length;
   }
   return total;
@@ -136,7 +139,7 @@ export function impactPoints(summary: GameSummary, costOf?: CostOf): Impact[] {
     teams.map((t) => {
       const mates = ps.filter((x) => x.team === t);
       const value = mates.reduce((n, x) => n + lostValue(x.p, costOf), 0);
-      const count = mates.reduce((n, x) => n + (x.p._stats?.sqlost ?? x.lost.units.length), 0);
+      const count = mates.reduce((n, x) => n + (x.p._stats?.sqlost ?? x.lost.units.length) - x.lost.villagers.length, 0);
       return [t, count ? value / count : 0];
     }),
   );
@@ -148,7 +151,9 @@ export function impactPoints(summary: GameSummary, costOf?: CostOf): Impact[] {
     const gathered = p.totalResourcesGathered?.total ?? 0;
     const enemies = teams.filter((t) => t !== team);
     const perKill = enemies.length ? enemies.reduce((n, t) => n + avgLoss.get(t)!, 0) / enemies.length : 0;
-    const killedValue = f.kills * perKill;
+    // Villagers this player killed (shared by army presence) are worth VILLAGER_KILL each, the rest the enemy army average.
+    const vk = Math.min(c.v, f.kills);
+    const killedValue = (f.kills - vk) * perKill + vk * VILLAGER_KILL;
     const factor = c.u ? c.uW / c.u : 1;
     const raw = (killedValue * factor + BUILDING_VALUE * c.b) / 100 + gathered / 1000;
     return {
