@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Accueil", "Home"),
+        items: [
+          b("Les raccourcis sous la recherche suivent tes jeux liés ; sans compte, ils mélangent les jeux ouverts, avec l'icône du jeu.", "The shortcuts under the search follow your linked games; without an account they mix the open games, each with its icon."),
+        ],
+      },
+      {
         title: b("Tout le site", "Whole site"),
         items: [
           b("Un fil d'Ariane sur les pages, un plan du site et des règles d'exploration revus pour que Google trouve mieux les pages utiles.", "Breadcrumbs on pages, a revised sitemap and crawl rules so Google finds the useful pages more easily."),
