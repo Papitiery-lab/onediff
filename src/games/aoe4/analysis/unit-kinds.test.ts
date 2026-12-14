@@ -46,3 +46,20 @@ describe("villagers lost", () => {
     expect(countedVillagerDeaths(player("Papitiery")).length).toBe(66);
   });
 });
+
+import { isCavalryKey } from "./unit-kinds";
+import { label } from "@/games/aoe4/data/names";
+
+describe("cavalry of the newer civilizations", () => {
+  it("reads the Sengoku yari, Jin iron pagodas and Macedonian riddari as cavalry", () => {
+    for (const k of ["yari", "yari_age2", "yari_age4", "iron_pagoda", "kipchak_age3", "riddari_age3", "palatine_cataphracts_bulk_train", "mounted_samurai", "torguud"]) {
+      expect(isCavalryKey(k), k).toBe(true);
+    }
+    for (const k of ["spearman", "kanabo_age2", "atgeir_age2", "zhanma_swordsman", "scout", "mounted_villager"]) expect(isCavalryKey(k), k).toBe(false);
+  });
+  it("names them", () => {
+    expect(label("riddari_age3", "en")).toBe("Riddari");
+    expect(label("palatine_cataphracts_bulk_train", "en")).toBe("Cataphract");
+    expect(label("yari", "en")).toBe("Yari Cavalry");
+  });
+});
