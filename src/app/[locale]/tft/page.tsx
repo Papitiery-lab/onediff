@@ -1,9 +1,9 @@
+import { GameHero } from "@/components/common/game-hero";
 import { OPEN } from "@/core/site/features";
 import { Suspense } from "react";
 import { GameDayTip, CreatorOpinions } from "@/core/tips/creator-tips";
 import { ArrowRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { HeroBackdrop } from "@/components/common/hero-backdrop";
 import { Autocomplete } from "@/components/common/autocomplete";
 import { Link } from "@/i18n/navigation";
 import { seoPage } from "@/core/site/seo";
@@ -89,9 +89,7 @@ export default async function TftHome() {
   const t = await getTranslations("Tft");
   return (
     <div className="space-y-14">
-      <section data-big-search className="relative isolate pt-6 text-center sm:pt-10">
-        <HeroBackdrop game="/tft" />
-        <h1 className="hero-title mb-6 text-4xl font-extrabold tracking-tight sm:text-[52px]">{t("title")}</h1>
+      <GameHero game="/tft" title={t("title")}>
         <form action="/tft/champions" role="search" className="mx-auto flex max-w-[1040px] flex-col items-stretch gap-2.5 sm:flex-row sm:items-center">
           <Autocomplete
             source="tft"
@@ -102,7 +100,7 @@ export default async function TftHome() {
           />
           <button className="btn-press h-12 shrink-0 bg-brand px-6 font-bold text-on-brand sm:h-[52px]">{t("search")}</button>
         </form>
-      </section>
+      </GameHero>
 
       {OPEN.tftPlayers && (
         <Suspense fallback={<div className="h-48 animate-pulse rounded-xl bg-muted/60" />}>

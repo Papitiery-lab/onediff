@@ -12,10 +12,19 @@ import { mergeGames, parseProfileIds, type AccountGame } from "@/games/aoe4/aoe4
 import { summaryOrNull, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { byModeOrder, civLabel, isListedMode, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { computeFacts, type GameFacts } from "@/games/aoe4/analysis/aoe4";
+import { ageupKind, rankGroup } from "@/games/aoe4/analysis/age-benchmark";
+import { bracketOf, myMarks } from "@/games/aoe4/analysis/rank-marks";
+import { income10Of, unitCosts } from "@/games/aoe4/analysis/economy";
+import { oneDiffRating } from "@/games/aoe4/analysis/rating";
+import { compositionsByPhase } from "@/games/aoe4/analysis/compositions";
+import { impactPoints } from "@/games/aoe4/analysis/mvp";
+import { getUnitCosts, getUnits } from "@/games/aoe4/data/counters";
+import { Sparkline } from "@/components/common/sparkline";
 import {
   assess,
   civChallenge,
   coachLine,
+  GOAL_HITS,
   streaks,
   weekStart,
   weeklyGoals,
@@ -25,6 +34,7 @@ import {
 } from "@/games/aoe4/coach/coach";
 import { FOCUS_TOPICS, proInsightsFor, type MatchedInsight } from "@/games/aoe4/analysis/pro-insights";
 import { HabitCards } from "@/games/aoe4/components/habit-cards";
+import { RatingCurves } from "@/games/aoe4/components/rating-curves";
 import { LeagueCards } from "@/games/aoe4/components/league-cards";
 import { CivMasteries } from "@/games/aoe4/components/civ-masteries";
 import { GamificationHelp } from "@/games/aoe4/components/gamification-help";
@@ -37,7 +47,7 @@ import { MetaBadges } from "@/games/aoe4/components/meta-badges";
 import { RhythmBadges } from "@/games/aoe4/components/rhythm-badges";
 import { StyleBadges } from "@/games/aoe4/components/style-badges";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { useTranslations } from "next-intl";
 import type { Lang } from "@/i18n/format";
 
@@ -51,13 +61,34 @@ const SUMMARY_WAIT_MS = 1500;
 async function factsFor(games: AccountGame[], limit: number): Promise<FactsById> {
   const allowed = games.slice(0, limit);
   const out: FactsById = new Map();
+  // The same unit data as the game page, so the 1DIFF rating and the impact read the same here (cached for days).
+  const [units, costs] = await Promise.all([getUnits().catch(() => null), getUnitCosts().catch(() => null)]);
+  const costOf = costs ? unitCosts(costs) : undefined;
   await Promise.all(
     allowed.map(async (g) => {
       // A summary not cached yet is waited for a moment only (Martin, 06/12: switching modes was slow);
       // its read goes on and fills the cache for the next visit.
       const summary = await Promise.race([summaryOrNull(g.account, g.game.game_id), new Promise<null>((r) => setTimeout(() => r(null), SUMMARY_WAIT_MS))]);
       const player = summary?.players.find((p) => Number(p.profileId) === g.account);
-      if (player) out.set(g.game.game_id, computeFacts(player) as GameFacts);
+      if (!player) return;
+      const facts = computeFacts(player) as GameFacts;
+      // Ranked games are also read against the winners of the same mode and rank (coach axes).
+      const bracket = bracketOf(rankGroup(g.me?.rating ?? g.me?.mmr));
+      if (bracket && summary) {
+        const kind = ageupKind(summary.leaderboard, summary.players.filter((p) => Number(p.team) === Number(player.team)).length);
+        facts.rank = { kind, bracket, marks: myMarks(player, summary, income10Of(player, summary.duration), facts.averageBank) };
+      }
+      if (summary) {
+        const rated = oneDiffRating(summary, g.account, units ? compositionsByPhase(summary, units, g.account) : []);
+        const impact = impactPoints(summary, costOf).find((x) => x.profileId === g.account);
+        facts.extra = {
+          rating: rated && !rated.short ? rated.score : null,
+          impact: impact ? impact.points : null,
+          impactShare: impact ? impact.teamShare : null,
+          pressure: impact ? impact.villagersKilled + impact.villagersDenied : null,
+        };
+      }
+      out.set(g.game.game_id, facts);
     }),
   );
   return out;
@@ -76,69 +107,73 @@ const axisTone = (a: Axis) => (a.score >= 70 ? "bg-success" : a.score >= 40 ? "b
 const fmt = (v: number, unit: string) =>
   unit === "time" ? `${Math.floor(v / 60)}:${String(Math.round(v % 60)).padStart(2, "0")}` : unit === "s" ? `${Math.round(v)} s` : String(v).replace(".", ",");
 
-/** The measure over the recent games, oldest on the left, with the line to beat. */
+/** The measure over the recent games, oldest on the left, with the target line: green dots reach it, red ones don't. */
 function GoalCurve({ curve }: { curve: NonNullable<Goal["curve"]> }) {
   const t = useTranslations("Aoe4Progress");
   const { values, limit, better, unit } = curve;
   if (values.length < 2) return null;
-  const max = Math.max(limit * 1.3, ...values);
-  const w = 100;
-  const h = 32;
-  const x = (i: number) => (i * w) / (values.length - 1);
-  const y = (v: number) => h - (Math.min(v, max) / max) * h;
   const ok = (v: number) => (better === "lower" ? v <= limit : v >= limit);
+  const show = (v: number) => fmt(Math.round(v * 10) / 10, unit);
   return (
     <figure className="space-y-1">
-      <svg viewBox={`-2 -2 ${w + 4} ${h + 4}`} className="h-10 w-full" preserveAspectRatio="none" aria-hidden>
-        <line x1={0} x2={w} y1={y(limit)} y2={y(limit)} className="stroke-muted-foreground/50" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
-        <polyline points={values.map((v, i) => `${x(i)},${y(v)}`).join(" ")} fill="none" className="stroke-foreground/60" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
-        {values.map((v, i) => (
-          <circle key={i} cx={x(i)} cy={y(v)} r={2.2} className={ok(v) ? "fill-success" : "fill-danger"} vectorEffect="non-scaling-stroke" />
-        ))}
-      </svg>
+      <Sparkline
+        points={values.map((v) => ({ value: v, average: v, won: ok(v) }))}
+        lowerIsBetter={better === "lower"}
+        target={limit}
+        targetLabel={t("targetLine", { value: show(limit) })}
+        format={show}
+        label={t("goalCurve", { n: values.length })}
+      />
       <figcaption className="flex justify-between text-xs text-muted-foreground">
-        <span>{values.length} {t("lastGames")}</span>
-        <span>
-          {t("line")}{" "}{fmt(limit, unit)} {t("latest")}{" "}{fmt(values[values.length - 1], unit)}
-        </span>
+        <span>{t("goalCurve", { n: values.length })}</span>
+        <span>{t("latestValue", { value: show(values[values.length - 1]) })}</span>
       </figcaption>
     </figure>
   );
 }
 
+/** The first sentence of a pro tip, cut short (Martin, 14/12: "trop long"); the link opens the whole tip. */
+function shortTip(text: string, max = 120) {
+  const first = text.split(/(?<=[.!?])\s/)[0] ?? text;
+  return first.length <= max ? first : `${first.slice(0, max).replace(/\s+\S*$/, "")}…`;
+}
+
 function GoalCard({ g, tip }: { g: Goal; tip?: MatchedInsight }) {
   const t = useTranslations("Aoe4Progress");
   const lang = useLocale();
+  const skill = g.results !== undefined;
+  const status = g.done
+    ? t("goalDone")
+    : skill && g.results!.length === 0
+      ? t("weekStarts")
+      : skill
+        ? t("hitsOf", { n: g.progress, of: g.target, games: g.results!.length })
+        : t("progressOf", { n: g.progress, of: g.target });
+  const tipText = tip ? (lang === "en" && tip.en ? tip.en : tip.fr) : null;
   return (
     <Card size="sm" className={g.done ? "border-success/60" : ""}>
       <CardContent className="space-y-2">
         <div className="flex items-start justify-between gap-3">
           <p className="font-medium">{g.title}</p>
-          <span className={`shrink-0 text-right text-xs tabular-nums ${g.done ? "text-success" : "text-muted-foreground"}`}>
-            {g.done ? pick(lang, "Objectif atteint", "Goal reached") : pick(lang, `${g.progress} réussite${g.progress > 1 ? "s" : ""} sur ${g.target}`, `${g.progress} of ${g.target} done`)}
-          </span>
+          <span className={`shrink-0 text-right text-xs tabular-nums ${g.done ? "text-success" : "text-muted-foreground"}`}>{status}</span>
         </div>
         <Bar value={g.progress} max={g.target} tone={g.done ? "bg-success" : "bg-brand"} />
         <p className="text-sm text-muted-foreground">{g.detail}</p>
-        {g.results && (
+        {skill && g.results!.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
             <span>{t("thisWeek")}</span>
-            {g.results.length === 0 ? (
-              <span>{t("noAnalyzedGameYet")}</span>
-            ) : (
-              g.results.map((r, i) => (
-                <span key={i} title={r ? t("ok") : t("missed")} className={`grid size-4 place-items-center rounded-sm text-xs font-bold text-white ${r ? "bg-success" : "bg-danger/80"}`}>
-                  {r ? "✓" : "✗"}
-                </span>
-              ))
-            )}
+            {g.results!.map((r, i) => (
+              <span key={i} title={r ? t("ok") : t("missed")} className={`grid size-4 place-items-center rounded-sm text-xs font-bold text-white ${r ? "bg-success" : "bg-danger/80"}`}>
+                {r ? "✓" : "✗"}
+              </span>
+            ))}
           </div>
         )}
         {g.curve && <GoalCurve curve={g.curve} />}
-        {tip && (
+        {tip && tipText && (
           <p className="rounded-lg bg-muted/50 px-3 py-2 text-xs leading-relaxed">
             <span className="font-medium">{t("whatTheProsSay")}{" "}</span>
-            {tip.fr}{" "}
+            {shortTip(tipText)}{" "}
             <a href={tip.link} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-text underline-offset-4 hover:underline">
               {t("see")}</a>
           </p>
@@ -190,23 +225,15 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
   await io();
   const since = weekStart(new Date());
   const week = history.filter((g) => new Date(g.game.started_at) >= since);
-  // The last 10 losses: what comes back the most in them sets the week's goals.
-  const losses = history.filter((g) => g.me?.result === "loss").slice(0, BASELINE);
-  const facts = await factsFor([...new Map([...week, ...baseline, ...losses].map((g) => [g.game.game_id, g])).values()], 35);
+  // The week's games, the last 10 and the 15 the goal curves draw.
+  const recent = history.slice(0, 15);
+  const facts = await factsFor([...new Map([...week, ...baseline, ...recent].map((g) => [g.game.game_id, g])).values()], 35);
 
   setAnalysisLang(lang);
   const a = assess(baseline, facts);
-  // Level and rating change only mean something on one ladder (Martin, 06/12): the chosen mode,
-  // else the ranked ladder (solo or team) played most in these games.
-  const ladderOf = (g: AccountGame) => (g.game.leaderboard === "rm_solo" || g.game.leaderboard === "rm_team" ? g.game.leaderboard : null);
-  const counts = (k: string) => history.filter((g) => ladderOf(g) === k).length;
-  const ladder = mode ?? (counts("rm_solo") >= counts("rm_team") ? (counts("rm_solo") ? "rm_solo" : null) : "rm_team");
-  const ladderGames = (mode ? history : history.filter((g) => ladderOf(g) === ladder)).slice(0, BASELINE);
-  const rated = assess(ladderGames, new Map());
-  const ladderName = ladder ? modeLabel(ladder, lang) : null;
   const challenge = civChallenge(history);
   const labelled = challenge && { ...challenge, civilization: civLabel(challenge.civilization, lang) };
-  const goals = weeklyGoals(a, week, facts, labelled, losses, history.slice(0, 15));
+  const goals = weeklyGoals(a, week, facts, labelled, recent);
   const s = streaks(history);
   // One pro tip per skill goal, picked for the civilization played the most (knowledge base).
   const topCiv = a.topCivs[0]?.civilization;
@@ -216,6 +243,16 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
       return tip ? [[g.key, tip] as const] : [];
     }),
   );
+  // Averages of the last games that have a summary (the rating needs a long enough game).
+  const extras = baseline.map((g) => facts.get(g.game.game_id)?.extra).filter((x) => !!x);
+  const mean = (xs: (number | null | undefined)[]) => {
+    const v = xs.filter((x): x is number => typeof x === "number");
+    return v.length ? v.reduce((p, q) => p + q, 0) / v.length : null;
+  };
+  const r1 = mean(extras.map((x) => x!.rating));
+  const i1 = mean(extras.map((x) => x!.impact));
+  const s1 = mean(extras.filter((x) => (x!.impactShare ?? 1) < 1).map((x) => x!.impactShare));
+  const lineStats = { rating: r1 === null ? null : Math.round(r1), impact: i1 === null ? null : Math.round(i1), share: s1 === null ? null : Math.round(100 * s1) };
   const weekProgress = {
     games: week.length,
     ratingGain: week.some((g) => typeof g.me?.rating_diff === "number") ? week.reduce((n, g) => n + (g.me?.rating_diff ?? 0), 0) : null,
@@ -227,19 +264,22 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
     <>
       {!embedded && (
         <Suspense fallback={null}>
-          <MyProfileHeader ids={ids} />
+          {/* The accounts sit in the header line (Martin, 14/12). */}
+          <MyProfileHeader
+            ids={ids}
+            aside={
+              mine.length > 1 ? (
+                <AccountSwitch
+                  inline
+                  accounts={mine}
+                  current={one ?? "all"}
+                  allHref={withParams(PATH, { mode }, {})}
+                  accountHref={(id) => withParams(PATH, { mode }, { compte: String(id) })}
+                />
+              ) : undefined
+            }
+          />
         </Suspense>
-      )}
-
-      {!embedded && (
-      <Suspense fallback={null}>
-        <AccountSwitch
-          accounts={mine}
-          current={one ?? "all"}
-          allHref={withParams(PATH, { mode }, {})}
-          accountHref={(id) => withParams(PATH, { mode }, { compte: String(id) })}
-        />
-      </Suspense>
       )}
 
       {!embedded && (
@@ -270,36 +310,35 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
 
       <p className="rounded-xl border border-info/30 bg-info/10 px-4 py-3 text-sm font-medium">{coachLine(a, s, goals)}</p>
 
-      <section className="grid gap-3 sm:grid-cols-4">
-        {[
-          {
-            label: ladderName ? t("estLevelIn", { ladder: ladderName }) : t("estLevel"),
-            value: rated.level ?? "—",
-            hint: rated.rating ? t("leagueHint", { rating: rated.rating, games: rated.games }) : "",
-          },
-          { label: pick(lang, `Victoires sur ${a.games} parties`, `Wins over ${a.games} games`), value: a.winRate === null ? "—" : lang === "en" ? `${a.winRate}%` : `${String(a.winRate).replace(".", ",")} %`, hint: pick(lang, `${a.wins} gagnées`, `${a.wins} won`) },
-          {
-            label: ladderName ? `${pick(lang, "Évolution de la cote", "Rating change")} · ${ladderName}` : pick(lang, "Évolution de la cote", "Rating change"),
-            value: `${rated.ratingChange > 0 ? "+" : ""}${rated.ratingChange}`,
-            hint: pick(lang, `points gagnés ou perdus sur tes ${rated.games} dernières parties`, `points won or lost over your last ${rated.games} games`),
-          },
-          { label: t("topCiv"), value: a.topCivs[0] ? civLabel(a.topCivs[0].civilization, lang) : "—", hint: a.topCivs[0] ? t("gamesN", { n: a.topCivs[0].games }) : "" },
-        ].map((c) => (
-          <Card key={c.label} size="sm">
-            <CardHeader>
-              <p className="text-xs text-muted-foreground">{c.label}</p>
-              <CardTitle className="text-xl font-bold tabular-nums">{c.value}</CardTitle>
-              {c.hint && <p className="text-xs text-muted-foreground">{c.hint}</p>}
-            </CardHeader>
-          </Card>
-        ))}
-      </section>
+      {/* One quiet line instead of four cards (Martin, 14/12): wins, average 1DIFF rating and average impact of the last games. */}
+      <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+        <span>
+          {pick(lang, `${a.games} dernières parties : `, `Last ${a.games} games: `)}
+          <span className="font-medium text-foreground tabular-nums">
+            {a.winRate === null ? "—" : `${lang === "en" ? `${a.winRate}%` : `${String(a.winRate).replace(".", ",")} %`}`}
+          </span>{" "}
+          <span className="tabular-nums">{pick(lang, `(${a.wins} V / ${a.games - a.wins} D)`, `(${a.wins} W / ${a.games - a.wins} L)`)}</span>
+        </span>
+        {lineStats.rating !== null && (
+          <span>
+            {pick(lang, "Note 1DIFF moyenne : ", "Average 1DIFF rating: ")}
+            <span className="font-medium text-foreground tabular-nums">{lineStats.rating}</span>
+          </span>
+        )}
+        {lineStats.impact !== null && (
+          <span>
+            {pick(lang, "Impact moyen : ", "Average impact: ")}
+            <span className="font-medium text-foreground tabular-nums">{lineStats.impact}</span>
+            {lineStats.share !== null && <span className="tabular-nums">{pick(lang, ` (${lineStats.share} % de l'équipe)`, ` (${lineStats.share}% of the team)`)}</span>}
+          </span>
+        )}
+      </p>
 
       <section className="space-y-3">
         <h2 className="no-pixel flex items-center gap-2 text-lg font-semibold">
           <Target className="size-5 text-brand-text" /> {t("thisWeekSGoals")}</h2>
         <p className="text-sm text-muted-foreground">
-          {t("drawnFromWhatComesUp")}{" "}{losses.length} {t("lastLossesEveryGameThis")}</p>
+          {t("goalsLead", { hits: GOAL_HITS })}</p>
         <div className="grid gap-3 md:grid-cols-3">
           {goals.map((g) => (
             <GoalCard key={g.key} g={g} tip={goalTips.get(g.key)} />
@@ -317,7 +356,7 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
             <CardContent className="space-y-4">
               {a.axes.map((x) => (
                 <div key={x.key} className="space-y-1.5">
-                  <div className="flex justify-between gap-3 text-sm">
+                  <div className="flex flex-col gap-x-3 text-sm sm:flex-row sm:justify-between">
                     <span className="font-medium">{x.label}</span>
                     <span className="text-muted-foreground">{x.display}</span>
                   </div>
@@ -367,6 +406,13 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
         <h2 className="text-lg font-semibold">{th("leaguesTitle")}</h2>
         <Suspense fallback={<p className="text-sm text-muted-foreground">…</p>}>
           <LeagueCards profileIds={ids} />
+        </Suspense>
+      </section>
+
+      <section id="cote" className="scroll-mt-24 space-y-3">
+        <h2 className="text-lg font-semibold">{t("ratingCurvesTitle")}</h2>
+        <Suspense fallback={<div className="aspect-[720/150] w-full animate-pulse rounded-xl bg-muted/40" aria-hidden />}>
+          <RatingCurves id={ids[0]} />
         </Suspense>
       </section>
 

@@ -14,6 +14,8 @@ export type LivePlayer = {
   randomCiv: boolean;
   /** Ladder of the game (rm_team, rm_solo, qm_2v2…): rating, rank, season record. */
   rating: number | null;
+  /** Matchmaking rating in this game (aoe4world games/last), the hidden level the matchmaking uses. */
+  mmr: number | null;
   maxRating: number | null;
   rankLevel: string | null;
   winRate: number | null;
@@ -32,6 +34,15 @@ export type LivePlayer = {
 
 export type LadderLine = { ladder: "rm_solo" | "rm_team"; season: number | null; current: boolean; rankLevel: string | null; rating: number | null };
 
+/** Past seasons shown per ladder (Martin, 14/12: "6 en solo et 6 en équipe", aligned). */
+export const PAST_SEASONS = 6;
+
+/** Average MMR of a team, null when no player has one. */
+export function teamMmr(players: LivePlayer[]): number | null {
+  const xs = players.map((p) => p.mmr).filter((v): v is number => v !== null);
+  return xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null;
+}
+
 /** Solo then team, this season (with the season number) and the two before, from the profile. */
 export function laddersOf(profile?: Player | null): LadderLine[] {
   const out: LadderLine[] = [];
@@ -39,7 +50,7 @@ export function laddersOf(profile?: Player | null): LadderLine[] {
     const m = profile?.modes?.[ladder];
     if (!m) continue;
     out.push({ ladder, season: m.season ?? null, current: true, rankLevel: m.rank_level ?? null, rating: m.rating ?? null });
-    for (const s of (m.previous_seasons ?? []).slice().sort((a, b) => b.season - a.season).slice(0, 2))
+    for (const s of (m.previous_seasons ?? []).slice().sort((a, b) => b.season - a.season).slice(0, PAST_SEASONS))
       out.push({ ladder, season: s.season, current: false, rankLevel: s.rank_level ?? null, rating: s.rating ?? null });
   }
   return out;
@@ -124,6 +135,7 @@ export function livePlayer(p: LastGamePlayer, leaderboard: string, profile?: Pla
     civilization: p.civilization,
     randomCiv: !!p.civilization_randomized,
     rating: m?.rating ?? p.rating ?? null,
+    mmr: round(p.mmr),
     maxRating: m?.max_rating ?? null,
     rankLevel: m?.rank_level ?? null,
     winRate: round(m?.win_rate),

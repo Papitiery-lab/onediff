@@ -99,31 +99,48 @@ function Notes({ title, lines, tone, children }: { title: string; lines: string[
   );
 }
 
-/** One enemy civ in a line: its flag, its usual plan with the moment it lands, and its first units. */
-function EnemyLine({ p }: { p: PlayerView }) {
+/**
+ * One enemy (Martin, 14/12: "contre eux, par civilisation"): what they do (plan, when, first units) and,
+ * under it, our answers to them only.
+ */
+function EnemyCard({ p, title, lines, answer }: { p: PlayerView; title: string; lines: string[]; answer: string }) {
   const first = p.timings[0];
   const units = p.armies[0]?.units.slice(0, 3) ?? [];
   return (
-    <li className="flex flex-wrap items-center gap-x-2 gap-y-1">
-      <Flag src={p.flag} className="h-5 w-7" />
-      <span className="font-medium">{p.name}</span>
-      <span className={cn("rounded-md px-2 py-0.5 text-xs font-medium", ROLE_TONE[p.role])}>{p.roleText}</span>
-      {first && (
-        <span className="text-xs text-muted-foreground tabular-nums">
-          {first.label} {first.range}
-        </span>
-      )}
-      {units.length > 0 && (
-        <span className="flex items-center gap-1">
-          {units.map((u) =>
-            u.icon ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={u.key} src={u.icon} alt={u.name} title={u.name} width={24} height={24} className="size-6 rounded" />
-            ) : (
-              <span key={u.key} className="text-xs">{u.name}</span>
-            ),
-          )}
-        </span>
+    <li className="space-y-2 rounded-xl border border-t-4 border-border border-t-danger/70 bg-card/60 p-3">
+      <p className="flex items-center gap-2">
+        <Flag src={p.flag} className="h-5 w-7" />
+        <span className="font-semibold">{title}</span>
+      </p>
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span className={cn("rounded-md px-2 py-0.5 text-xs font-medium", ROLE_TONE[p.role])}>{p.roleText}</span>
+        {first && (
+          <span className="text-xs text-muted-foreground tabular-nums">
+            {first.label} {first.range}
+          </span>
+        )}
+        {units.length > 0 && (
+          <span className="flex items-center gap-1">
+            {units.map((u) =>
+              u.icon ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={u.key} src={u.icon} alt={u.name} title={u.name} width={24} height={24} className="size-6 rounded" />
+              ) : (
+                <span key={u.key} className="text-xs">{u.name}</span>
+              ),
+            )}
+          </span>
+        )}
+      </p>
+      {lines.length > 0 && (
+        <div className="space-y-1 border-t border-border pt-2">
+          <p className="text-xs font-medium text-info-text">{answer}</p>
+          <ul className="space-y-1 text-sm">
+            {lines.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
+          </ul>
+        </div>
       )}
     </li>
   );
@@ -187,10 +204,11 @@ export function TeamPlanCard({ view, me, compact = false }: { view: PlanView; me
   const { labels } = view;
   return (
     <section className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card/60 p-5 shadow-stack">
+      <div className={cn("flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card/60 shadow-stack", compact ? "p-4" : "p-5")}>
         <div className="space-y-2">
-          <h2 className="text-2xl font-semibold tracking-tight">{labels.plan}</h2>
-          {view.enemies.length > 0 && (
+          <h2 className={cn("font-semibold tracking-tight", compact ? "text-xl" : "text-2xl")}>{labels.plan}</h2>
+          {/* On the live page and the profile the enemies are right above: no need to list them again. */}
+          {!compact && view.enemies.length > 0 && (
             <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
               {labels.theirs}
               {view.enemies.map((e, i) => (
@@ -200,10 +218,10 @@ export function TeamPlanCard({ view, me, compact = false }: { view: PlanView; me
           )}
         </div>
         <div className="flex items-center gap-5">
-          <p className="text-right">
-            <span className={cn("score block font-mono text-4xl font-bold tabular-nums", view.chance >= 0.5 ? "text-teal" : "text-danger")}>{view.chanceText}</span>
+          {/* How the chance is computed: on hover only (Martin, 14/12: the text took the room for little). */}
+          <p className="text-right" title={labels.chanceHow}>
+            <span className={cn("score block font-mono font-bold tabular-nums", compact ? "text-3xl" : "text-4xl", view.chance >= 0.5 ? "text-teal" : "text-danger")}>{view.chanceText}</span>
             <span className="text-xs text-muted-foreground">{labels.chance}</span>
-            <span className="block max-w-56 text-xs leading-snug text-muted-foreground">{labels.chanceHow}</span>
           </p>
           {compact && (
             <Link href={view.href} className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand px-4 text-sm font-medium text-on-brand btn-press">
@@ -220,18 +238,18 @@ export function TeamPlanCard({ view, me, compact = false }: { view: PlanView; me
         ))}
       </ul>
 
-      {view.enemies.length > 0 && (
-        <div className="space-y-2 rounded-xl border border-l-4 border-border border-l-danger bg-card/60 p-4">
-          <h3 className="font-semibold">{labels.eachEnemy}</h3>
-          <ul className="space-y-2 text-sm">
+      {view.enemies.length > 0 ? (
+        <div className="space-y-2">
+          <h3 className="font-semibold">{labels.threats}</h3>
+          <ul className={grid(view.enemies.length)}>
             {view.enemies.map((e, i) => (
-              <EnemyLine key={`${e.civ}-${i}`} p={e} />
+              <EnemyCard key={`${e.civ}-${i}`} p={e} title={labels.against?.[i] ?? e.name} lines={view.threatsByEnemy?.[i] ?? []} answer={labels.answer ?? ""} />
             ))}
           </ul>
         </div>
+      ) : (
+        <Notes title={labels.threats} lines={view.threats} tone="border-l-danger" />
       )}
-
-      <Notes title={labels.threats} lines={view.threats} tone="border-l-danger" />
 
       {view.ages.map((a) => (
         <AgeBlock key={a.label} age={a} players={view.players} me={me} labels={labels} />

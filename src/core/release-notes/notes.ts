@@ -19,6 +19,36 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-14",
+    title: b("Accueils au même format, menus plus clairs", "Same layout for every home, clearer menus"),
+    summary: b(
+      "Les accueils des 9 jeux ont le même en-tête, les menus Pokémon et WoW sont mieux rangés, et Ma progression AoE IV tient en moins de place.",
+      "The homes of the 9 games share the same header, the Pokémon and WoW menus are better sorted, and AoE IV My progress takes less room.",
+    ),
+    groups: [
+      {
+        title: b("Age of Empires IV", "Age of Empires IV"),
+        items: [
+          b("Ton profil et celui d'un autre joueur ont les mêmes rubriques, dans le même ordre : Profil, Progression, Parties, Partie en cours, Statistiques, Historique de classement. Seule différence : sur le tien, tes comptes s'additionnent.", "Your profile and another player's have the same sections, in the same order: Profile, Progress, Games, Live game, Statistics, Rating history. The only difference: on yours, your accounts add up."),
+          b("Ma progression : tes comptes sont dans la ligne « Tous mes comptes », et solo, équipe et saisons passées sont côte à côte sur ordinateur.", "My progress: your accounts sit in the \"All my accounts\" line, and solo, team and past seasons are side by side on computer."),
+        ],
+      },
+      {
+        title: b("Pokémon Champions et WoW", "Pokémon Champions and WoW"),
+        items: [
+          b("Pokémon : les équipes des tournois rejoignent le menu Méta.", "Pokémon: tournament teams move to the Meta menu."),
+          b("WoW et WoW Forever : l’onglet « Moi » passe en deuxième, comme dans les autres jeux.", "WoW and WoW Forever: the \"Me\" tab moves to second place, as in the other games."),
+        ],
+      },
+      {
+        title: b("Tout le site", "Whole site"),
+        items: [
+          b("Le haut de l'accueil de chaque jeu suit le même modèle : titre, une phrase, puis la recherche ou les boutons principaux.", "The top of every game home follows the same model: title, one line, then the search or the main buttons."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-13",
     title: b("Conseils des créateurs : vérifiés et plus nombreux", "Creator tips: checked and more of them"),
     summary: b(
@@ -29,6 +59,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Pokémon Champions", "Pokémon Champions"),
         items: [
+          b("Sur téléphone, « La méta du moment » de l'accueil Pokémon passe sur une colonne : noms entiers, pourcentages et types lisibles.", "On phones, \"The current meta\" on the Pokémon home page is now a single column: full names, percentages and types are readable."),
           b("Le simulateur de dégâts a été comparé au moteur de combat sur des milliers de cas et corrigé : baie Chilan, Presse Volante, Lyophilisation, Cran, Carapace, Mâchouille, Éruption et Giclée à faible PV, Lame Solaire sous la pluie, Peau Sèche, Ciel Dégagé, Maladresse et l'arrondi des bonus.", "The damage calculator was compared with the battle engine on thousands of cases and fixed: Chilan Berry, Flying Press, Freeze-Dry, Guts, Shell Armor, Knock Off, Eruption and Water Spout at low HP, Solar Blade in rain, Dry Skin, Cloud Nine, Klutz and the rounding of bonuses."),
         ],
       },
@@ -154,6 +185,12 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("Le tableau de fin de partie affiche maintenant le score d'impact (celui du MVP) de chaque joueur.", "The end-of-game table now shows each player's impact score (the MVP measure)."),
           b("Nouveau titre de fin de partie « Cav enjoyer » : plus de 90 % de cavalerie dans l'armée produite.", "New end-of-game title “Cav Enjoyer”: more than 90% cavalry in the army trained."),
+          b("Méta AoE IV : filtres de rang cumulatifs partout avec leurs logos (Bronze + à Conquérant +, Conquérant IV à part) sur la tier list, les matchups, les timings d'âge, les compositions et Regarder ; cartes en français et regroupées en terrestres, hybrides et eau ; drapeaux dans le tableau des matchups et les sélecteurs de civilisation ; parties rapides retirées des statistiques.", "AoE IV meta: cumulative rank filters everywhere with their badges (Bronze + to Conqueror +, Conqueror IV apart) on the tier list, matchups, age-up timings, team compositions and Watch; maps in French and grouped into land, hybrid and water; flags in the matchup table and the civilization pickers; quick match left out of the stats."),
+          b("Analyse de partie : Top 3 avec un conseil de pro sur chaque point ; courbe « Réserve » (ressources non dépensées) dans les scores ; passages d'âge en tableau lisible ; puces des rôles cliquables ; emblèmes des titres sans être le meilleur en pointillés ; textes d'aide superflus retirés.", "Game analysis: Top 3 with a pro tip on each point; a “Bank” curve (unspent resources) in the scores; age-ups in a readable table; clickable role chips; dashed emblems for titles that are not the best of the game; extra help texts removed."),
+          b("Partie en cours : un petit bouton « Overlay » et une ligne d'attente discrète ; cartes adverses compactes (civ jouée, drapeau du pays, MMR, solo et équipe alignés avec 6 saisons passées, sans doublons) ; MMR moyen de la partie ; Plan de jeu réduit au % estimé ; « Contre eux » regroupé par civilisation adverse. Ma progression : courbe des points de classement solo et équipe de la saison.", "Live game: a small “Overlay” button and a quiet waiting line; compact opponent cards (civ played, country flag, MMR, solo and team aligned with 6 past seasons, no repeats); the game's average MMR; the game plan trimmed to the estimated %; “Against them” grouped per enemy civilization. My progress: ranking points curves, solo and team, this season."),
+          b("Ma progression : une ligne discrète (victoires, note 1DIFF moyenne, impact moyen). Objectifs de la semaine refaits : un objectif éco et un objectif armée calés sur les gagnants de ton rang, réussis en 3 parties, « Ta semaine commence » le lundi, conseils de pros en une phrase. « Tes habitudes de jeu » se lisent sur toute la saison, avec la courbe de ta note 1DIFF et des graphiques plus lisibles (valeurs, dates, victoires en vert, défaites en rouge).", "My progress: one quiet line (wins, average 1DIFF rating, average impact). Weekly goals redone: one economy goal and one army goal set on the winners of your rank, met in 3 games, “Your week starts” on Mondays, pro tips in one sentence. “Your game habits” read the whole season, with your 1DIFF rating curve and clearer charts (values, dates, wins in green, losses in red)."),
+          b("Ma progression : ton point fort et le point à travailler se lisent maintenant face aux gagnants de ton rang et de ton mode (villageois à 15:00, revenu, réserve, villageois perdus, combats) ; le passage en Féodal n'en fait plus partie. Les 4 encarts laissent place à une ligne (victoires, cote, civilisation), et le niveau suit les mêmes ligues que le reste du site.", "My progress: your strength and the point to work on are now read against the winners of your rank and mode (villagers at 15:00, income, bank, villagers lost, fights); the Feudal timing is no longer one of them. The 4 cards give way to one line (wins, rating, civilization), and the level follows the same leagues as the rest of the site."),
+          b("Défi « Contres » du profil corrigé : les arbalétriers servent contre les unités lourdes, pas contre les archers (merci Martin).", "Profile “Counters” challenge fixed: crossbowmen are for heavy units, not archers."),
           b("Audit du simulateur AoE IV : les tirs en rafale comptent enfin chaque projectile (Zhuge Nu ×3, Akinji), et les armes d'appoint ne passent plus pour l'attaque normale (mur de lances, javelot du Donso, dague de la Garde du comte, armes des technologies uniques).", "AoE IV simulator audit: burst attacks now count every projectile (Zhuge Nu ×3, Akinji), and occasional weapons no longer pass for the normal attack (spearwall, Donso javelin, Earl's Guard dagger, unique-tech weapons)."),
           b("Simulateur de combat et matchups : la lance de charge (pagodes de fer, keshiks, cataphractes, samouraïs montés…) était comptée comme une attaque normale, ces cavaleries frappaient 4 à 5 fois trop fort. Corrigé : chevaliers royaux contre pagodes de fer, c'est désormais un combat serré.", "Combat simulator and matchups: the charge lance (iron pagodas, keshiks, cataphracts, mounted samurai…) was counted as a normal attack, so these cavalry units hit 4 to 5 times too hard. Fixed: royal knights against iron pagodas is now a close fight."),
           b("MVP : les villageois tués comptent maintenant à part, 100 chacun (leur coût plus la récolte qu'ils font perdre), et reviennent à celui qui les a tués : les raids sont mieux reconnus.", "MVP: villagers killed now count separately, 100 each (their cost plus the gathering they take away), credited to whoever killed them: raids get more credit."),

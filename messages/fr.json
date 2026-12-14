@@ -141,7 +141,8 @@
     "about": "Environ",
     "missingVillagers": "villageois manquants",
     "comparedWithItsTownCenters": "par rapport à ses centres-villes produisant chacun un villageois toutes les 20 s sans s'arrêter.",
-    "orangeYourTeamOrTeam": "Orange : ton équipe (ou l'équipe 1). Turquoise : l'équipe d'en face."
+    "orangeYourTeamOrTeam": "Orange : ton équipe (ou l'équipe 1). Turquoise : l'équipe d'en face.",
+    "ageTableLegend": "Carré orange : ton équipe, turquoise : l'équipe d'en face. En jaune, le plus rapide de chaque âge ; « +1:20 » = l'écart avec lui."
   },
   "Aoe4TechTree": {
     "hoverAnIconToSee": "Survole une icône pour voir son coût.",
@@ -194,7 +195,7 @@
     "leagues": "Ligues",
     "everyNewLeagueReachedIn": "Chaque nouvelle ligue atteinte en classé solo ou en équipe, et chaque nouvelle division, te rapporte des 1Coins une seule fois. Si tu redescends, tu ne perds rien, et remonter ne repaie pas ce qui l'a déjà été.",
     "playHabits": "Habitudes de jeu",
-    "gapFreeProductionVillagersOn": "Production sans trous, villageois à l'heure à 10:00, villageois protégés, pression sur l'adversaire et départ rapide se lisent dans le résumé de tes 10 dernières parties analysées. Chaque habitude a ses paliers, de Bronze à Conquérant, et une courbe pour voir si tu progresses. Un palier atteint reste à toi.",
+    "gapFreeProductionVillagersOn": "Production sans trous, villageois à l'heure à 10:00, villageois protégés, pression sur l'adversaire et départ rapide se lisent dans le résumé de tes parties analysées de la saison. Chaque habitude a ses paliers, de Bronze à Conquérant, et une courbe pour voir si tu progresses. Un palier atteint reste à toi.",
     "andComparedWithOtherPlayers": "Et par rapport aux autres joueurs ?",
     "soonEachMasteryWillAlso": "Bientôt, chaque maîtrise dira aussi où tu te situes, par exemple « dans les 5 % de joueurs qui ont le plus joué Byzantins ». Les paliers, eux, ne bougeront pas : ils dépendent seulement de tes parties."
   },
@@ -321,6 +322,7 @@
     "loadingGames": "Chargement des parties…"
   },
   "Aoe4MatchupsTool": {
+    "rankedOnly": "Parties classées 1v1 : aoe4world ne publie les face-à-face civ contre civ qu'en 1v1.",
     "vs": "contre",
     "games": "parties",
     "itsBestMatchups": "Ses meilleurs matchups",
@@ -361,7 +363,7 @@
       "production": "Dès que tes ressources dépassent 600, pose un bâtiment de production de plus ou lance une amélioration.",
       "army": "Regarde ton armée toutes les deux minutes : elle doit grossir en continu, pas par à-coups.",
       "raids": "Mets tes villageois à l'abri dès qu'une attaque arrive, et garde une tour ou deux lances près de tes lignes de bois et d'or.",
-      "counters": "Avant chaque production, jette un œil à l'armée d'en face : des lanciers contre la cavalerie, de la cavalerie légère ou des arbalétriers contre les archers.",
+      "counters": "Avant chaque production, jette un œil à l'armée d'en face : des lanciers contre la cavalerie, de la cavalerie légère ou des hommes d'armes contre les archers, des arbalétriers contre les unités lourdes (hommes d'armes, chevaliers).",
       "objectives": "Prends un objectif de la carte (relique, site sacré ou commerce) avant 12:00 pour creuser l'écart."
     }
   },
@@ -533,7 +535,18 @@
     "topCiv": "Civilisation la plus jouée",
     "gamesN": "{n} parties",
     "challengeLine": "Défi {civ} : {games} / {next}",
-    "noChallenge": "Aucun défi en cours"
+    "noChallenge": "Aucun défi en cours",
+    "goalsLead": "Un objectif éco et un objectif armée, là où tu es le plus loin des gagnants de ton rang, plus ton défi de civilisation. La cible se réussit environ une partie sur deux : {hits} parties réussies dans la semaine suffisent.",
+    "weekStarts": "Ta semaine commence",
+    "hitsOf": "{n} sur {of} ({games, plural, one {# partie jouée} other {# parties jouées}})",
+    "progressOf": "{n} sur {of}",
+    "goalDone": "Objectif atteint",
+    "targetLine": "Cible : {value}",
+    "goalCurve": "Tes {n} dernières parties",
+    "latestValue": "Dernière : {value}",
+    "ratingCurvesTitle": "Ta cote",
+    "ratingCurve": "Points de classement · {ladder, select, team {classé équipe} other {classé solo}}",
+    "ratingCurvesEmpty": "Joue quelques parties classées pour voir ta cote évoluer."
   },
   "Aoe4UnitSheet": {
     "free": "gratuit",
@@ -1165,7 +1178,9 @@
     "wowPvpTierDesc": "Les spés les plus jouées en arène",
     "dow4TierListDesc": "Les unités les plus fortes de chaque faction",
     "dow4EncyclopediaDesc": "Unités, commandants et bâtiments, avec coûts, forces et avis",
-    "dow4GuidesDesc": "Builds et ouvertures pas à pas"
+    "dow4GuidesDesc": "Builds et ouvertures pas à pas",
+    "profileOverview": "Profil",
+    "profileOverviewDesc": "Rangs, Elo et classements de ton compte principal"
   },
   "Lol": {
     "hubSignIn": "Connecte-toi pour retrouver ton profil et tes parties.",
@@ -1366,7 +1381,10 @@
     "loss": "Défaite",
     "peak": "PIC {n}",
     "liveGame": "Partie en cours",
-    "pastSeasonsShort": "Saisons"
+    "pastSeasonsShort": "Saisons",
+    "tabHistory": "Historique de classement",
+    "historyOf": "Historique de classement de {name}",
+    "liveOf": "Partie en cours de {name}"
   },
   "Aoe4Boards": {
     "title": "Classements",
@@ -1842,21 +1860,22 @@
         "label": "L'increvable",
         "detail": "{value} villageois perdus seulement"
       },
-      "strong": "Point fort : {detail}",
+      "strong": "Son point fort, sans être le meilleur de la partie : {detail}",
       "best": "Le meilleur de la partie : {detail}",
       "listLabel": "Titres de {name}"
     },
     "chart": {
       "title": "Scores dans le temps",
       "aria": "un trait par joueur",
-      "note": "Scores du jeu toutes les 20 s, avec les couleurs du jeu (toi en orange). Valeur d'armée : ressources investies dans les unités militaires encore en vie, d'après les coûts de data.aoe4world. Traits verticaux : tes passages d'âge.",
+      "note": "Scores du jeu toutes les 20 s (toi en orange). Valeur d'armée : ressources dans les unités militaires en vie. Réserve : nourriture, bois, or et pierre non dépensés. Traits verticaux : tes passages d'âge.",
       "metrics": {
         "total": "Score",
         "military": "Militaire",
         "economy": "Économie",
         "technology": "Technologie",
         "society": "Société",
-        "army": "Valeur d'armée"
+        "army": "Valeur d'armée",
+        "bank": "Réserve"
       },
       "apmTitle": "Actions par minute",
       "apmUnit": "APM",
@@ -2161,7 +2180,9 @@
       "rm_2v2": "2v2",
       "rm_3v3": "3v3",
       "rm_4v4": "4v4"
-    }
+    },
+    "showcaseOther": "Vitrine",
+    "allBadgesOther": "Tous ses badges"
   },
   "NavSoon": {
     "soon": "Bientôt"
@@ -2322,7 +2343,9 @@
       "threats": "Contre eux",
       "together": "Ensemble",
       "actions": "Sur la carte",
-      "imperial": "Impérial"
+      "imperial": "Impérial",
+      "answer": "Votre réponse",
+      "against": "Contre {civ}"
     }
   },
   "Seo": {
@@ -2899,7 +2922,8 @@
       "economy": "Économie",
       "technology": "Technologie",
       "society": "Société",
-      "army": "Valeur d'armée"
+      "army": "Valeur d'armée",
+      "bank": "Réserve"
     },
     "apmTitle": "Actions par minute",
     "apmNote": "Moyenne de la partie.",
@@ -4633,9 +4657,9 @@
     "bestLeague": "Meilleure ligue : {league}",
     "unranked": "Pas encore classé",
     "habitsTitle": "Tes habitudes de jeu",
-    "habitsLead": "Lues sur tes dernières parties analysées. Chaque palier atteint est un badge à toi, et la courbe montre où tu en es.",
+    "habitsLead": "Lues sur toute la saison ({n, plural, one {# partie analysée} other {# parties analysées}}). Chaque palier atteint est un badge à toi ; la courbe montre où tu en es.",
     "habitsEmpty": "Tes prochaines parties analysées dessineront tes habitudes.",
-    "habitsHelp": "Chaque habitude est la moyenne de tes 10 dernières parties analysées. Bronze, Argent, Or, Platine, Diamant puis Conquérant : un palier atteint reste à toi, même si ta moyenne varie ensuite. Les seuils sont de premières valeurs, ajustées quand on aura mesuré plus de joueurs.",
+    "habitsHelp": "Chaque habitude est ta moyenne sur la saison ; « 10 dernières » montre ta forme du moment. Bronze, Argent, Or, Platine, Diamant puis Conquérant : un palier atteint reste à toi, même si ta moyenne varie ensuite. Les seuils sont de premières valeurs, ajustées quand on aura mesuré plus de joueurs.",
     "measured": "{n, plural, one {# partie lue} other {# parties lues}}",
     "notEnough": "Encore {n, plural, one {# partie analysée} other {# parties analysées}} pour lire cette habitude.",
     "average": "En moyenne : {value}",
@@ -4679,6 +4703,19 @@
         "rule": "Heure de passage en Âge féodal. Plus tôt, mieux.",
         "value": "Âge féodal à {value}"
       }
+    },
+    "seasonAverage": "de moyenne sur la saison",
+    "formLast": "10 dernières : {value}",
+    "formUp": "en progrès",
+    "formDown": "en baisse",
+    "formSteady": "stable",
+    "legendWin": "Victoire",
+    "legendLoss": "Défaite",
+    "legendLine": "Moyenne des 10 dernières",
+    "legendUp": "Plus haut sur la courbe = mieux. Pointillés : prochain palier.",
+    "rating": {
+      "name": "Note 1DIFF",
+      "rule": "Ta note de qualité de jeu sur 100, partie par partie."
     }
   },
   "WowFavorites": {

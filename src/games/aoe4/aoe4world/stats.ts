@@ -4,6 +4,8 @@ import type { CivStat } from "./types";
 
 export type StatsMode = { id: string; label: string; labelEn: string; ranked: boolean };
 
+/** Ranked modes only (Martin, 14/12: nobody looks at quick match stats). */
+export const RANKED_MODES = (): StatsMode[] => STATS_MODES.filter((m) => m.ranked);
 export const STATS_MODES: StatsMode[] = [
   { id: "rm_solo", label: "Classé 1v1", labelEn: "Ranked 1v1", ranked: true },
   { id: "rm_2v2", label: "Classé 2v2", labelEn: "Ranked 2v2", ranked: true },
@@ -70,11 +72,26 @@ export const CUMULATIVE_RATING: Record<Rank, (string | undefined)[]> = {
   conqueror: [">1400"],
 };
 
-/** Level filter of the tier list: "Bronze and above" … "Conqueror". Quick match keeps its Elo brackets. */
-export function cumulativeFilter(mode: string, sp: { rang?: string; elo?: string }) {
-  if (mode.startsWith("qm_")) return { ...levelFilter(mode, sp), ratings: [levelFilter(mode, sp).rating], cumulative: false as const };
-  const value: Rank | undefined = isRank(sp.rang) && sp.rang !== "bronze" ? sp.rang : undefined;
-  return { param: "rang" as const, value, rating: undefined, ratings: CUMULATIVE_RATING[value ?? "bronze"], ranks: true as const, options: RANKS.slice(1) as string[], cumulative: true as const };
+/**
+ * Every rank filter of the AoE IV pages (Martin, 14/12): cumulative, "Bronze +" (everyone) to "Conqueror +",
+ * then Conqueror IV alone (rating 1700 and above), always with the rank badges.
+ */
+export const PLUS_LEVELS = ["bronze", "silver", "gold", "platinum", "diamond", "conqueror", "conqueror4"] as const;
+export type PlusLevel = (typeof PLUS_LEVELS)[number];
+/** Rating ranges aoe4world takes for each level, added up when there are several. */
+export const PLUS_RATINGS: Record<PlusLevel, (string | undefined)[]> = { ...CUMULATIVE_RATING, conqueror4: [">1700"] };
+/** The level of a `?rang=` value (older single-league links read as "and above"); Bronze + by default. */
+export const plusLevel = (v?: string | null): PlusLevel => ((PLUS_LEVELS as readonly string[]).includes(v ?? "") ? (v as PlusLevel) : "bronze");
+export const plusLabel = (l: PlusLevel, lang: "fr" | "en" = "fr") =>
+  l === "conqueror4" ? (lang === "en" ? "Conqueror IV" : "Conquérant IV") : `${rankLevelLabel(l, lang) ?? l} +`;
+export const plusBadge = (l: PlusLevel) => (l === "conqueror4" ? "conqueror_4" : `${l}_1`);
+/** Lowest rating of a level, for data read from our own samples. */
+export const PLUS_FLOOR: Record<PlusLevel, number> = { bronze: 0, silver: 500, gold: 700, platinum: 1000, diamond: 1200, conqueror: 1400, conqueror4: 1700 };
+
+/** Level filter of the stats pages: "Bronze +" … "Conqueror +", Conqueror IV. `value` is undefined for Bronze + (no param). */
+export function cumulativeFilter(_mode: string, sp: { rang?: string; elo?: string }) {
+  const level = plusLevel(sp.rang);
+  return { param: "rang" as const, value: level === "bronze" ? undefined : level, level, ratings: PLUS_RATINGS[level] };
 }
 
 /** Adds up civilization stats of several rating ranges: games add up, rates are weighted by games. */

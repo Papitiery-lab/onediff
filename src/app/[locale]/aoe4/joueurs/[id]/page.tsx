@@ -116,9 +116,6 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
             <Suspense fallback={null}>
               <FollowButtons id={id} />
             </Suspense>
-            <Link href={`/aoe4/historique?ids=${id}`} className="text-sm text-brand-text hover:underline">
-              {t("rankHistory")}
-            </Link>
             <Suspense fallback={null}>
               <ProLink id={id} />
             </Suspense>
@@ -130,7 +127,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
 
       {mine.includes(id) && <OwnAccounts id={id} mine={mine} />}
 
-      <PlayerTabs id={id} current="profil" />
+      <PlayerTabs id={id} current="profil" own={mine.includes(id)} />
 
       <div data-reveal>
         <SeasonPanel player={player} />

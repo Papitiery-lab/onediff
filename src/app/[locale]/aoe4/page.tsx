@@ -1,5 +1,6 @@
+import { mapName } from "@/games/aoe4/maps/maps";
 /* eslint-disable @next/next/no-img-element -- small static flags and unit icons */
-import { HeroBackdrop } from "@/components/common/hero-backdrop";
+import { GameHero } from "@/components/common/game-hero";
 import { seoPage } from "@/core/site/seo";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
@@ -106,7 +107,7 @@ async function LastGames() {
                     className="h-5 w-[30px] rounded-[2px] object-cover"
                   />
                 )}
-                <span className="truncate">{game.map}</span>
+                <span className="truncate">{mapName(game.map, lang)}</span>
               </span>
               <span className="block text-[13px] text-muted-foreground">{modeLabel(game.kind, lang)}</span>
               {/* Compact card (UI/UX review, 13/12): no empty rows when a game has no units or titles to show. */}
@@ -348,9 +349,7 @@ export default async function Aoe4Home() {
   const t = await getTranslations("Aoe4Home");
   return (
     <div className="space-y-14">
-      <section data-big-search className="relative isolate pt-6 text-center sm:pt-10">
-        <HeroBackdrop game="/aoe4" />
-        <h1 className="hero-title mb-6 text-4xl font-extrabold tracking-tight sm:text-[52px]">{t("title")}</h1>
+      <GameHero game="/aoe4" title={t("title")}>
         <form action="/aoe4/recherche" role="search" className="mx-auto flex max-w-[1040px] flex-col items-stretch gap-2.5 sm:flex-row sm:items-center">
           <Autocomplete
             source="joueurs-aoe4"
@@ -361,7 +360,7 @@ export default async function Aoe4Home() {
           />
           <button className="btn-press h-12 shrink-0 bg-brand px-6 font-bold text-on-brand sm:h-[52px]">{t("search")}</button>
         </form>
-      </section>
+      </GameHero>
 
       <Suspense fallback={null}>
         <LastGames />

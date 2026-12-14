@@ -1,3 +1,4 @@
+import { mapName } from "@/games/aoe4/maps/maps";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -268,7 +269,7 @@ async function Accounts({ searchParams }: { searchParams: Promise<Search> }) {
                 <ResultMark result={me?.result} />
                 <span className="font-medium">{me ? civLabel(me.civilization, lang) : ""}</span>
                 <span className="text-muted-foreground">
-                  {modeLabel(g.kind, lang)} · {g.map} · {formatTime(g.duration, lang)}
+                  {modeLabel(g.kind, lang)} · {mapName(g.map, lang)} · {formatTime(g.duration, lang)}
                 </span>
                 {players.length > 1 && <span className="text-xs text-muted-foreground">{nameOf.get(acc)}</span>}
                 <span className="text-muted-foreground">{new Date(g.started_at).toLocaleDateString(intlLocale(lang))}</span>

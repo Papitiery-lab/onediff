@@ -105,10 +105,12 @@ export function inviteGate(request: NextRequest): NextResponse | null {
   const isApi = pathname === "/api" || pathname.startsWith("/api/");
   if (isApi) return new NextResponse(JSON.stringify({ error: members && !closed ? "sign_in_required" : "invite_only" }), { status: 401, headers: { "content-type": "application/json" } });
   if (!closed) {
-    // A members' page: depends on the cookie, so never kept by a cache.
+    // A members' page: depends on the cookie, so never kept by a cache. It answers 200 + noindex rather than 401: every page links
+    // to /lol and /tft, and Google Search Console counted those 401s as "blocked by another 4xx problem". A noindex page is a
+    // normal, expected exclusion there. The data routes (/api/...) keep their 401.
     return new NextResponse(closedPage(pathname, true), {
-      status: 401,
-      headers: { "content-type": "text/html; charset=utf-8", "cache-control": "private, no-store" },
+      status: 200,
+      headers: { "content-type": "text/html; charset=utf-8", "cache-control": "private, no-store", "x-robots-tag": "noindex, nofollow" },
     });
   }
   // The home page answers 200 (still noindex): PWABuilder and the Microsoft Store checks read the manifest and the service

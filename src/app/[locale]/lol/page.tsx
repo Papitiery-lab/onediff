@@ -1,6 +1,6 @@
+import { GameHero } from "@/components/common/game-hero";
 import { OPEN } from "@/core/site/features";
 import { seoPage } from "@/core/site/seo";
-import { HeroBackdrop } from "@/components/common/hero-backdrop";
 import { Suspense } from "react";
 import { EsportBlock, MetaBlock, Tiles, VideosBlock } from "@/games/lol/components/home-blocks";
 import { PatchNote } from "@/games/lol/components/patch-note";
@@ -16,13 +16,15 @@ const Loading = ({ h }: { h: string }) => <div className={`${h} animate-pulse ro
 export default function LolHome() {
   return (
     <div className="space-y-10">
-      <header className="relative isolate space-y-2 pt-4">
-        <HeroBackdrop game="/lol" short />
-        <h1 className="text-4xl font-semibold tracking-tight">League of Legends</h1>
-        <Suspense fallback={null}>
-          <PatchNote />
-        </Suspense>
-      </header>
+      <GameHero
+        game="/lol"
+        title="League of Legends"
+        lead={
+          <Suspense fallback={null}>
+            <PatchNote />
+          </Suspense>
+        }
+      />
       {OPEN.riot && <PlayerSearch />}
       {OPEN.riot && (
         <Suspense fallback={<Loading h="h-48" />}>

@@ -2,8 +2,12 @@ import { setAnalysisLang } from "@/i18n/analysis-lang";
 import type { GameSummary } from "@/games/aoe4/aoe4world/types";
 import { computeFacts } from "@/games/aoe4/analysis/aoe4";
 import { impactPoints } from "@/games/aoe4/analysis/mvp";
+import { oneDiffRating } from "@/games/aoe4/analysis/rating";
+import { compositionsByPhase } from "@/games/aoe4/analysis/compositions";
+import type { CostOf } from "@/games/aoe4/analysis/economy";
+import type { DataUnit } from "@/games/aoe4/data/counters";
 import { townCenterIdle } from "@/games/aoe4/analysis/missed";
-import { HABIT_MIN_GAMES, HABIT_WINDOW, type HabitDef } from "@/core/gamification/habits";
+import { HABIT_MIN_GAMES, HABIT_WINDOW, readHabits, type HabitDef } from "@/core/gamification/habits";
 import { expectedVillagers, townCenterEvents, villagerSlots, villagerWork, VILLAGER_TARGET } from "@/games/aoe4/analysis/villagers";
 
 /**
@@ -32,12 +36,22 @@ export type HabitGame = {
   pressure: number | null;
   /** Feudal Age click, in seconds. */
   feudal: number | null;
+  /** 1DIFF rating out of 100, the same as on the game page when the units are known; null for a short game. */
+  rating: number | null;
+  /** MVP impact points and the share of the team's (0 to 1). */
+  impact: number | null;
+  impactShare: number | null;
 };
 
 const PACE_AT = 10 * 60;
 
 /** Measures of one player in one game. */
-export function habitGame(summary: GameSummary, profileId: number, meta: { gameId: number; account: number; at: string }): HabitGame | null {
+export function habitGame(
+  summary: GameSummary,
+  profileId: number,
+  meta: { gameId: number; account: number; at: string },
+  data: { units?: DataUnit[] | null; costOf?: CostOf } = {},
+): HabitGame | null {
   setAnalysisLang("fr"); // stored and keyed texts stay French; the pages translate them
   const me = summary.players.find((p) => Number(p.profileId) === profileId);
   if (!me) return null;
@@ -48,7 +62,8 @@ export function habitGame(summary: GameSummary, profileId: number, meta: { gameI
     const expected = Math.min(VILLAGER_TARGET, expectedVillagers(me, PACE_AT, townCenterEvents(me)));
     if (expected >= 5) pace = Math.min(100, Math.round((100 * villagerWork(me, PACE_AT, villagerSlots(me))) / expected));
   }
-  const impact = impactPoints(summary).find((x) => x.profileId === profileId);
+  const impact = impactPoints(summary, data.costOf).find((x) => x.profileId === profileId);
+  const rated = oneDiffRating(summary, profileId, data.units ? compositionsByPhase(summary, data.units, profileId) : []);
   return {
     ...meta,
     won: me.result === "win" ? true : me.result === "loss" ? false : null,
@@ -57,6 +72,9 @@ export function habitGame(summary: GameSummary, profileId: number, meta: { gameI
     lost: impact ? impact.villagersLost : null,
     pressure: impact ? impact.villagersKilled + impact.villagersDenied : null,
     feudal: facts.feudalAt,
+    rating: rated && !rated.short ? rated.score : null,
+    impact: impact ? impact.points : null,
+    impactShare: impact ? impact.teamShare : null,
   };
 }
 
@@ -73,3 +91,14 @@ export const HABITS: HabitDef<HabitGame, HabitKey>[] = [
 ];
 
 export { HABIT_MIN_GAMES, HABIT_WINDOW };
+
+/** The habits over the whole season (Martin, 14/12): every game loadHabitGames gives counts. */
+export function readSeasonHabits(games: HabitGame[]) {
+  return readHabits(HABITS, games, Math.max(HABIT_WINDOW, games.length));
+}
+
+/** Average of a measure over the last HABIT_WINDOW games that have it, null under HABIT_MIN_GAMES. */
+export function recentAverage(games: HabitGame[], value: (g: HabitGame) => number | null): number | null {
+  const xs = games.map(value).filter((v): v is number => v !== null).slice(0, HABIT_WINDOW);
+  return xs.length >= HABIT_MIN_GAMES ? Math.round((10 * xs.reduce((a, b) => a + b, 0)) / xs.length) / 10 : null;
+}
