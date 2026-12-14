@@ -8,7 +8,6 @@ import { AccountIndicator, AccountSlot } from "@/components/common/account-indic
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { cn } from "@/lib/utils";
-import { Breadcrumbs } from "@/components/common/breadcrumbs";
 import { ThemeToggle, themeScript } from "@/components/common/theme-toggle";
 import { GameSwitcher } from "@/components/common/game-switcher";
 import { GameRail } from "@/components/common/game-rail";
@@ -113,7 +112,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
               <img src="/brand/1diff-un-nuit.svg" alt="1DIFF" width={30} height={38} className="h-[38px] w-auto sm:hidden" />
             </Link>
             {/* The site is a closed beta: the tag shows on every page, the app and phones included. */}
-            <span className="-ml-1 shrink-0 rounded border border-brand/60 bg-brand/15 px-2 py-1 font-pixel text-xs leading-none tracking-wider text-brand-text max-sm:hidden sm:-ml-3">BETA</span>
+            <span className="-ml-1 shrink-0 rounded border border-brand/60 bg-brand/15 px-1.5 py-0.5 font-pixel text-[10px] leading-none tracking-wider text-brand-text max-sm:hidden sm:-ml-3">BETA</span>
             {/* Search and profile side by side, pushed to the right. */}
             <div className="ml-auto flex items-center gap-2 sm:gap-3">
               <HeaderSearch />
@@ -147,9 +146,6 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
         <main id="contenu" tabIndex={-1} className="relative isolate focus:outline-none mx-auto w-full max-w-5xl xl:max-w-6xl 2xl:max-w-7xl min-h-svh flex-1 px-4 py-10">
           {/* min-h-svh: the footer starts below the screen, so pages that stream in never push it (layout shift, Speed Insights). */}
           <PageBackdrop />
-          <Suspense fallback={null}>
-            <Breadcrumbs />
-          </Suspense>
           {children}
         </main>
         <footer className="stripes-above mt-3 px-4 py-8 text-xs text-muted-foreground">
@@ -157,10 +153,10 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
             <div className="max-w-md space-y-3">
               <p>{t("footerAbout")}</p>
               <nav aria-label={t("footerLinks")} className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-                <Link href="/confidentialite" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-foreground">
+                <Link href="/confidentialite" className="underline underline-offset-2 hover:text-foreground">
                   {tPrivacy("link")}
                 </Link>
-                <Link href="/notes-de-version" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-foreground">
+                <Link href="/notes-de-version" className="underline underline-offset-2 hover:text-foreground">
                   {tNotes("link")}
                 </Link>
               </nav>

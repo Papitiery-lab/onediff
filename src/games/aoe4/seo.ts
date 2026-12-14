@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { seoMetadata } from "@/core/site/seo";
 import type { Lang } from "@/i18n/format";
-import { proOfProfile } from "@/esport/pros";
 import { getGame, getPlayer } from "@/games/aoe4/aoe4world/client";
 import type { GamePlayer } from "@/games/aoe4/aoe4world/types";
 import { civLabel, formatTime, modeLabel } from "@/games/aoe4/aoe4world/labels";
@@ -17,10 +16,8 @@ export async function playerPageMetadata(key: "player" | "playerStats" | "player
   const path = `/aoe4/joueurs/${rawId}${suffix}`;
   const name = Number.isInteger(id) ? await getPlayer(id).then((p) => p.name).catch(() => null) : null;
   if (!name) return seoMetadata({ path, locale, title: t("aoe4.title"), description: t("aoe4.description"), noindex: true });
-  // A comparison page depends on who is compared. Only the profiles of pros with an e-sport sheet are indexed:
-  // ordinary players stay out of search engines (Martin, 14/12).
-  const pro = key === "playerCompare" ? null : await proOfProfile(id).catch(() => null);
-  return seoMetadata({ path, locale, title: t(`${key}.title`, { name }), description: t(`${key}.description`, { name }), noindex: !pro });
+  // A comparison page depends on who is compared: only the profile and its stats are indexed.
+  return seoMetadata({ path, locale, title: t(`${key}.title`, { name }), description: t(`${key}.description`, { name }), noindex: key === "playerCompare" });
 }
 
 export async function gamePageMetadata(rawId: string, rawGame: string): Promise<Metadata> {

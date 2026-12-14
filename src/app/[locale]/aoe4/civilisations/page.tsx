@@ -100,7 +100,6 @@ async function Stats({ searchParams }: { searchParams: Promise<Search> }) {
           // The top tier carries the logo's stacked shadow: the one highlighted block of the page.
           <Card key={tier} size="sm" className={i === 0 ? "shadow-stack mr-2.5 mb-5" : undefined}>
             <CardContent className="flex gap-4">
-              <h2 className="sr-only">{`${tier} · ${t(TIER_TEXT[tier])}`}</h2>
               <div className="flex w-14 shrink-0 flex-col items-center gap-1">
                 <span className={cn("flex size-10 items-center justify-center rounded-md text-lg font-bold", TIER_STYLE[tier])}>
                   {tier}
@@ -157,7 +156,7 @@ export default async function CivsPage({ searchParams }: PageProps<"/[locale]/ao
     <section className="space-y-5">
       <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
       <TierSourceTabs current="ladder" />
-      <Suspense fallback={<div aria-busy className="min-h-[60svh]" />}>
+      <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <Stats searchParams={searchParams as Promise<Search>} />
       </Suspense>
     </section>

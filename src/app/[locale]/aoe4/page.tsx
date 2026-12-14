@@ -340,9 +340,9 @@ async function LatestVideos() {
   );
 }
 
-/** Blank block of the tier list's height while it loads: no text appearing then vanishing, nothing below jumps. */
 function Loading() {
-  return <div aria-busy className="min-h-[18rem]" />;
+  const t = useTranslations("Aoe4Home");
+  return <p className="px-5 py-4 text-sm text-muted-foreground">{t("loading")}</p>;
 }
 
 export default async function Aoe4Home() {
