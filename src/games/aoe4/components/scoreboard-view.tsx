@@ -231,10 +231,6 @@ export async function ScoreboardView({ rows, statuses, viewer, ladders }: { rows
           })}
         </table>
       </div>
-      <details className="text-xs text-muted-foreground">
-        <summary className="cursor-pointer py-1 font-medium hover:text-foreground">{tg("howToRead")}</summary>
-        <p className="mt-1">{t("note")}</p>
-      </details>
     </div>
   );
 }

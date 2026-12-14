@@ -1,3 +1,4 @@
+import { mapName } from "@/games/aoe4/maps/maps";
 import { pageTitle } from "@/i18n/page-title";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
@@ -28,7 +29,7 @@ function GameRow({ g, top }: { g: TopGame; top: Set<number> }) {
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-xs text-muted-foreground">
         <span>
           <span className="score mr-2 text-sm text-foreground">{averageRating(g)}</span>
-          {g.map} · {minutes(g.duration)} · {day(g.started_at, lang)}
+          {mapName(g.map, lang)} · {minutes(g.duration)} · {day(g.started_at, lang)}
         </span>
         <span className="flex gap-3">
           <Link
