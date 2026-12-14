@@ -1,6 +1,8 @@
 import { tl, lz } from "@/i18n/analysis-lang";
 import type { AccountGame } from "@/games/aoe4/aoe4world/accounts";
 import { THRESHOLDS, type GameFacts } from "@/games/aoe4/analysis/aoe4";
+import { RANK_GROUP_LABEL, rankGroup } from "@/games/aoe4/analysis/age-benchmark";
+import { LOWER_IS_BETTER, winnersRange, type MarkKey, type Range } from "@/games/aoe4/analysis/rank-marks";
 
 /**
  * The coach: a player's level from their recent games, weekly goals built on their weak
@@ -11,14 +13,20 @@ import { THRESHOLDS, type GameFacts } from "@/games/aoe4/analysis/aoe4";
 export type FactsById = Map<number, GameFacts>;
 
 export type Axis = {
-  key: "feudal" | "villagers" | "bank" | "trade";
+  /** v15, income10, vLost20 and bank (with a rank) are read against the winners of the player's rank; villagers and bank without. */
+  key: "v15" | "income10" | "vLost20" | "bank" | "trade" | "villagers";
   label: string;
   /** Player's average, in the unit of the axis. */
   value: number;
   display: string;
-  /** 0 (to work on) to 100 (excellent), against the reference thresholds. */
+  /**
+   * 0 (to work on) to 100 (excellent). Against the winners of the same mode and rank when the games
+   * have a rank: 25 = like the weaker winners (p25), 50 = their median, 75 = the stronger ones (p75).
+   */
   score: number;
   games: number;
+  /** Median of the winners of the player's rank, averaged over the games (rank axes only). */
+  ref?: number;
 };
 
 export type Assessment = {
@@ -133,38 +141,74 @@ const clamp = (n: number) => Math.max(0, Math.min(100, Math.round(n)));
 /** Score from 0 to 100: 100 at or past `best`, 0 at or past `worst` (either direction). */
 const scale = (v: number, best: number, worst: number) => clamp(((worst - v) / (worst - best)) * 100);
 
-/** Rough level from the rating, on the ranked ladder bands. */
+/** League from the rating, on the same bands as the rest of the site (age-benchmark.ts rankGroup). */
 export function levelFor(rating: number | null): string | null {
-  if (rating === null) return null;
-  if (rating >= 1600) return tl("Conquérant", "Conqueror");
-  if (rating >= 1400) return tl("Diamant", "Diamond");
-  if (rating >= 1200) return tl("Platine", "Platinum");
-  if (rating >= 1000) return tl("Or", "Gold");
-  if (rating >= 800) return tl("Argent", "Silver");
-  return "Bronze";
+  const g = rankGroup(rating);
+  return g ? RANK_GROUP_LABEL[g] : null;
 }
 
 function gap(f: GameFacts) {
   return f.longestVillagerGap ? f.longestVillagerGap.to - f.longestVillagerGap.from : null;
 }
 
+/**
+ * Where a value sits among the winners of a rank: 25 at their p25, 50 at the median, 75 at p75,
+ * extended in a straight line beyond (0 to 100). Lower-is-better measures are read the other way.
+ */
+export function rankPosition(v: number, r: Range, lowerIsBetter: boolean): number {
+  const [x, p25, med, p75] = lowerIsBetter ? [-v, -r.p75, -r.med, -r.p25] : [v, r.p25, r.med, r.p75];
+  const lo = Math.max(med - p25, 1);
+  const hi = Math.max(p75 - med, 1);
+  if (x <= p25) return clamp(25 - (25 * (p25 - x)) / lo);
+  if (x <= med) return clamp(25 + (25 * (x - p25)) / lo);
+  if (x <= p75) return clamp(50 + (25 * (x - med)) / hi);
+  return clamp(75 + (25 * (x - p75)) / hi);
+}
+
+/** The measures read against the winners of the rank, in the order shown (APM left out: not something to "work on"). */
+const RANK_AXES: { key: Extract<MarkKey, "v15" | "income10" | "bank" | "vLost20">; label: () => string; display: (v: number, ref: number) => string }[] = [
+  { key: "v15", label: () => tl("Villageois à 15:00", "Villagers at 15:00"), display: (v, ref) => tl(`${Math.round(v)} (gagnants de ton rang : ${Math.round(ref)})`, `${Math.round(v)} (winners at your rank: ${Math.round(ref)})`) },
+  { key: "income10", label: () => tl("Revenu à 10:00", "Income at 10:00"), display: (v, ref) => tl(`${Math.round(v)}/min (gagnants de ton rang : ${Math.round(ref)})`, `${Math.round(v)}/min (winners at your rank: ${Math.round(ref)})`) },
+  { key: "bank", label: () => tl("Ressources dépensées", "Resources spent"), display: (v, ref) => tl(`${Math.round(v)} en réserve (gagnants de ton rang : ${Math.round(ref)})`, `${Math.round(v)} banked (winners at your rank: ${Math.round(ref)})`) },
+  { key: "vLost20", label: () => tl("Villageois protégés", "Villagers kept alive"), display: (v, ref) => tl(`${v.toFixed(1).replace(".", ",")} perdus avant 20:00 (gagnants de ton rang : ${ref.toFixed(1).replace(".", ",")})`, `${v.toFixed(1)} lost before 20:00 (winners at your rank: ${ref.toFixed(1)})`) },
+];
+/** Under this many games, an axis says little: left out. */
+const MIN_AXIS_GAMES = 2;
+
+/**
+ * The player's skills over their recent games. With a rank (ranked games), each measure is read
+ * against the winners of the same mode and rank (08/12 audit), because a fixed scale judged every
+ * rank the same way (Martin, 14/12: "toujours la production de villageois"). The Feudal timing is
+ * no longer an axis: in the audit it hardly tells winners from losers.
+ */
 export function axesFrom(facts: GameFacts[]): Axis[] {
   const T = THRESHOLDS;
   const out: Axis[] = [];
-  const feudal = facts.map((f) => f.feudalAt).filter((t): t is number => t !== null);
-  const f = avg(feudal);
-  if (f !== null)
-    out.push({ key: "feudal", label: tl("Passage en Féodal", "Reaching Feudal Age"), value: f, display: mmss(f), score: scale(f, T.feudalFast, T.feudalSlow + 60), games: feudal.length });
-  const gaps = facts.map(gap).filter((g): g is number => g !== null);
-  const g = avg(gaps);
-  if (g !== null)
-    out.push({ key: "villagers", label: tl("Production de villageois", "Villager production"), value: g, display: tl(`${Math.round(g)} s de coupure max`, `${Math.round(g)} s max gap`), score: scale(g, 20, T.villagerGap * 2), games: gaps.length });
-  const banks = facts.map((x) => x.averageBank).filter((b): b is number => b !== null);
-  const b = avg(banks);
-  if (b !== null)
-    out.push({ key: "bank", label: tl("Ressources dépensées", "Resources spent"), value: b, display: tl(`${Math.round(b)} en réserve (pondérée selon l'âge)`, `${Math.round(b)} banked (weighted by age)`), score: scale(b, T.bankLow - 200, T.bankHigh + 500), games: banks.length });
+  const ranked = facts.filter((f) => f.rank);
+  if (ranked.length) {
+    for (const ax of RANK_AXES) {
+      const rows = ranked.flatMap((f) => {
+        const v = f.rank!.marks[ax.key];
+        const r = winnersRange(f.rank!.kind, f.rank!.bracket, ax.key);
+        return v === undefined || !r ? [] : [{ v, r }];
+      });
+      if (rows.length < MIN_AXIS_GAMES) continue;
+      const value = avg(rows.map((x) => x.v))!;
+      const ref = avg(rows.map((x) => x.r.med))!;
+      out.push({ key: ax.key, label: ax.label(), value, display: ax.display(value, ref), score: clamp(avg(rows.map((x) => rankPosition(x.v, x.r, LOWER_IS_BETTER[ax.key])))!), games: rows.length, ref });
+    }
+  } else {
+    const gaps = facts.map(gap).filter((g): g is number => g !== null);
+    const g = avg(gaps);
+    if (g !== null)
+      out.push({ key: "villagers", label: tl("Production de villageois", "Villager production"), value: g, display: tl(`${Math.round(g)} s de coupure max`, `${Math.round(g)} s max gap`), score: scale(g, 20, T.villagerGap * 2), games: gaps.length });
+    const banks = facts.map((x) => x.averageBank).filter((b): b is number => b !== null);
+    const b = avg(banks);
+    if (b !== null)
+      out.push({ key: "bank", label: tl("Ressources dépensées", "Resources spent"), value: b, display: tl(`${Math.round(b)} en réserve (pondérée selon l'âge)`, `${Math.round(b)} banked (weighted by age)`), score: scale(b, T.bankLow - 200, T.bankHigh + 500), games: banks.length });
+  }
   const fights = facts.filter((x) => x.kills + x.losses > 0);
-  if (fights.length) {
+  if (fights.length >= MIN_AXIS_GAMES) {
     const ratio = fights.reduce((s, x) => s + x.kills, 0) / Math.max(1, fights.reduce((s, x) => s + x.losses, 0));
     out.push({ key: "trade", label: "Combats", value: ratio, display: tl(`${ratio.toFixed(2).replace(".", ",")} tué pour 1 perdu`, `${ratio.toFixed(2).replace(".", ",")} killed per 1 lost`), score: scale(ratio, 1.5, 0.5), games: fights.length });
   }
@@ -253,11 +297,19 @@ export function weeklyGoals(
     .slice(0, Math.max(0, 2 - goals.length));
 
   for (const axis of weakest) {
-    if (axis.key === "feudal") {
-      // Aim 15 s faster than the current average, never slower than the "fast" reference.
-      const target = Math.max(THRESHOLDS.feudalFast, Math.round((axis.value - 15) / 5) * 5);
-      const n = weekFacts.filter((f) => f.feudalAt !== null && f.feudalAt <= target).length;
-      goals.push({ key: "feudal", title: tl(`Féodal avant ${mmss(target)}`, `Feudal Age before ${mmss(target)}`), detail: tl(`Objectif : ${GOAL_GAMES} parties cette semaine. Ta moyenne : ${axis.display}.`, `Goal: ${GOAL_GAMES} games this week. Your average: ${axis.display}.`), target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
+    const marked = weekFacts.filter((f) => f.rank);
+    if (axis.key === "v15" && axis.ref !== undefined) {
+      const target = Math.round(axis.ref);
+      const n = marked.filter((f) => (f.rank!.marks.v15 ?? -1) >= target).length;
+      goals.push({ key: "v15", title: tl(`${target} villageois à 15:00`, `${target} villagers at 15:00`), detail: tl(`La médiane des gagnants de ton rang, dans ${GOAL_GAMES} parties. Ta moyenne : ${Math.round(axis.value)}.`, `The median of the winners at your rank, in ${GOAL_GAMES} games. Your average: ${Math.round(axis.value)}.`), target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
+    } else if (axis.key === "income10" && axis.ref !== undefined) {
+      const target = Math.round(axis.ref / 10) * 10;
+      const n = marked.filter((f) => (f.rank!.marks.income10 ?? -1) >= target).length;
+      goals.push({ key: "income10", title: tl(`${target} ressources/min à 10:00`, `${target} resources/min at 10:00`), detail: tl(`Le revenu médian des gagnants de ton rang, dans ${GOAL_GAMES} parties. Ta moyenne : ${Math.round(axis.value)}.`, `The median income of the winners at your rank, in ${GOAL_GAMES} games. Your average: ${Math.round(axis.value)}.`), target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
+    } else if (axis.key === "vLost20" && axis.ref !== undefined) {
+      const target = Math.max(0, Math.round(axis.ref));
+      const n = marked.filter((f) => f.rank!.marks.vLost20 !== undefined && f.rank!.marks.vLost20 <= target).length;
+      goals.push({ key: "vLost20", title: tl(`Au plus ${target} villageois perdus avant 20:00`, `At most ${target} villagers lost before 20:00`), detail: tl(`Comme la moitié des gagnants de ton rang, dans ${GOAL_GAMES} parties. Ta moyenne : ${axis.value.toFixed(1).replace(".", ",")}.`, `Like half the winners at your rank, in ${GOAL_GAMES} games. Your average: ${axis.value.toFixed(1)}.`), target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
     } else if (axis.key === "villagers") {
       const n = weekFacts.filter((f) => (gap(f) ?? Infinity) <= THRESHOLDS.villagerGap).length;
       goals.push({ key: "villagers", title: tl("Aucune coupure de villageois", "No villager production gaps"), detail: tl(`Pas plus de ${THRESHOLDS.villagerGap} s sans lancer de villageois avant le Château, dans ${GOAL_GAMES} parties.`, `No more than ${THRESHOLDS.villagerGap} s without queuing a villager before Castle Age, in ${GOAL_GAMES} games.`), target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
@@ -326,6 +378,14 @@ export function coachLine(a: Assessment, s: Streaks, goals: Goal[]): string {
   if (s.currentKind === "win" && s.current >= 3) return tl(`${s.current} victoires d'affilée : garde le même plan de jeu, il marche.`, `${s.current} wins in a row: keep the same game plan, it works.`);
   if (s.currentKind === "loss" && s.current >= 3) return tl(`${s.current} défaites de suite : fais une pause, puis concentre-toi sur un seul objectif, ${weak ? weak.label.toLowerCase() : tl("ton ouverture", "your opening")}.`, `${s.current} losses in a row: take a break, then focus on a single goal, ${weak ? weak.label.toLowerCase() : tl("ton ouverture", "your opening")}.`);
   if (done === goals.length && goals.length) return tl("Tous tes objectifs de la semaine sont remplis. Bravo, on monte la barre la semaine prochaine.", "All your goals for the week are done. Well played, we raise the bar next week.");
-  if (best && weak && best !== weak) return tl(`Ton point fort : ${best.label.toLowerCase()}. Le plus rentable à travailler : ${weak.label.toLowerCase()}.`, `Your strength: ${best.label.toLowerCase()}. Most worthwhile to work on: ${weak.label.toLowerCase()}.`);
+  if (best && weak && best !== weak) {
+    // Against the winners of the rank when the axes have one; a "strength" only when it is at least their median.
+    const vs = a.axes.some((x) => x.ref !== undefined);
+    const lead = vs ? tl("Face aux gagnants de ton rang, ", "Against the winners at your rank, ") : "";
+    const cap = (t: string) => (lead ? t : t.charAt(0).toUpperCase() + t.slice(1));
+    if (best.score >= 50)
+      return cap(tl(`${lead}ton point fort : ${best.label.toLowerCase()}. Le plus rentable à travailler : ${weak.label.toLowerCase()}.`, `${lead}your strength: ${best.label.toLowerCase()}. Most worthwhile to work on: ${weak.label.toLowerCase()}.`));
+    return cap(tl(`${lead}le plus rentable à travailler : ${weak.label.toLowerCase()}.`, `${lead}most worthwhile to work on: ${weak.label.toLowerCase()}.`));
+  }
   return tl("Joue quelques parties classées : le bilan se précise à chaque partie.", "Play a few ranked games: the picture gets sharper with every game.");
 }

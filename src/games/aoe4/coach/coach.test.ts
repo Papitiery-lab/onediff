@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { AccountGame } from "@/games/aoe4/aoe4world/accounts";
 import type { GameFacts } from "@/games/aoe4/analysis/aoe4";
-import { assess, civChallenge, coachLine, levelFor, recurringDefects, streaks, weekStart, weeklyGoals } from "./coach";
+import { assess, civChallenge, coachLine, levelFor, rankPosition, recurringDefects, streaks, weekStart, weeklyGoals } from "./coach";
+import { winnersRange } from "@/games/aoe4/analysis/rank-marks";
 
 let id = 0;
 function game(result: "win" | "loss", civ = "jin_dynasty", rating = 1150, diff = 10): AccountGame {
@@ -25,7 +26,8 @@ function facts(over: Partial<GameFacts> = {}): GameFacts {
 
 describe("levelFor", () => {
   it("maps ratings to ladder bands", () => {
-    expect(levelFor(1150)).toBe("Or");
+    expect(levelFor(1150)).toBe("Platine");
+    expect(levelFor(1267)).toBe("Diamant");
     expect(levelFor(1650)).toBe("Conquérant");
     expect(levelFor(null)).toBeNull();
   });
@@ -37,14 +39,35 @@ describe("assess", () => {
   const a = assess(games, f);
 
   it("sums results, level and civilizations", () => {
-    expect(a).toMatchObject({ games: 4, wins: 3, winRate: 75, rating: 1150, level: "Or", ratingChange: 20 });
+    expect(a).toMatchObject({ games: 4, wins: 3, winRate: 75, rating: 1150, level: "Platine", ratingChange: 20 });
     expect(a.topCivs[0]).toMatchObject({ civilization: "jin_dynasty", games: 3 });
   });
 
   it("scores the skills from the analysed games", () => {
     const keys = a.axes.map((x) => x.key);
-    expect(keys).toEqual(["feudal", "villagers", "bank", "trade"]);
+    // No rank on the games: fixed scales, and the Feudal timing is no longer an axis (Martin, 14/12).
+    expect(keys).toEqual(["villagers", "bank", "trade"]);
     expect(a.axes.find((x) => x.key === "bank")!.score).toBeLessThan(50);
+  });
+
+  it("reads ranked games against the winners of the same mode and rank", () => {
+    const ref = winnersRange("rm_2v2", "platine", "v15")!;
+    const ranked = new Map(games.map((g) => [g.game.game_id, facts({ rank: { kind: "rm_2v2", bracket: "platine", marks: { v15: ref.med, bank: 0 } } })]));
+    const r = assess(games, ranked);
+    expect(r.axes.map((x) => x.key)).toEqual(["v15", "bank", "trade"]);
+    const v15 = r.axes.find((x) => x.key === "v15")!;
+    expect(v15.score).toBe(50);
+    expect(v15.ref).toBe(ref.med);
+    expect(r.axes.find((x) => x.key === "bank")!.score).toBeGreaterThan(75);
+    expect(coachLine(r, { current: 1, currentKind: "win", bestWin: 1 }, [])).toMatch(/^Face aux gagnants de ton rang, ton point fort : ressources dépensées\. Le plus rentable à travailler : combats\.$/);
+  });
+
+  it("places a value among the winners", () => {
+    const r = { n: 50, p25: 30, med: 40, p75: 50 };
+    expect([rankPosition(30, r, false), rankPosition(40, r, false), rankPosition(50, r, false)]).toEqual([25, 50, 75]);
+    expect(rankPosition(30, r, true)).toBe(75);
+    expect(rankPosition(0, r, false)).toBe(0);
+    expect(rankPosition(200, r, false)).toBe(100);
   });
 
   it("works without any analysed game", () => {

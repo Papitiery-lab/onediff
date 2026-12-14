@@ -12,6 +12,9 @@ import { mergeGames, parseProfileIds, type AccountGame } from "@/games/aoe4/aoe4
 import { summaryOrNull, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { byModeOrder, civLabel, isListedMode, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { computeFacts, type GameFacts } from "@/games/aoe4/analysis/aoe4";
+import { ageupKind, rankGroup } from "@/games/aoe4/analysis/age-benchmark";
+import { bracketOf, myMarks } from "@/games/aoe4/analysis/rank-marks";
+import { income10Of } from "@/games/aoe4/analysis/economy";
 import {
   assess,
   civChallenge,
@@ -37,7 +40,7 @@ import { MetaBadges } from "@/games/aoe4/components/meta-badges";
 import { RhythmBadges } from "@/games/aoe4/components/rhythm-badges";
 import { StyleBadges } from "@/games/aoe4/components/style-badges";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { useTranslations } from "next-intl";
 import type { Lang } from "@/i18n/format";
 
@@ -57,7 +60,15 @@ async function factsFor(games: AccountGame[], limit: number): Promise<FactsById>
       // its read goes on and fills the cache for the next visit.
       const summary = await Promise.race([summaryOrNull(g.account, g.game.game_id), new Promise<null>((r) => setTimeout(() => r(null), SUMMARY_WAIT_MS))]);
       const player = summary?.players.find((p) => Number(p.profileId) === g.account);
-      if (player) out.set(g.game.game_id, computeFacts(player) as GameFacts);
+      if (!player) return;
+      const facts = computeFacts(player) as GameFacts;
+      // Ranked games are also read against the winners of the same mode and rank (coach axes).
+      const bracket = bracketOf(rankGroup(g.me?.rating ?? g.me?.mmr));
+      if (bracket && summary) {
+        const kind = ageupKind(summary.leaderboard, summary.players.filter((p) => Number(p.team) === Number(player.team)).length);
+        facts.rank = { kind, bracket, marks: myMarks(player, summary, income10Of(player, summary.duration), facts.averageBank) };
+      }
+      out.set(g.game.game_id, facts);
     }),
   );
   return out;
@@ -270,30 +281,28 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
 
       <p className="rounded-xl border border-info/30 bg-info/10 px-4 py-3 text-sm font-medium">{coachLine(a, s, goals)}</p>
 
-      <section className="grid gap-3 sm:grid-cols-4">
-        {[
-          {
-            label: ladderName ? t("estLevelIn", { ladder: ladderName }) : t("estLevel"),
-            value: rated.level ?? "—",
-            hint: rated.rating ? t("leagueHint", { rating: rated.rating, games: rated.games }) : "",
-          },
-          { label: pick(lang, `Victoires sur ${a.games} parties`, `Wins over ${a.games} games`), value: a.winRate === null ? "—" : lang === "en" ? `${a.winRate}%` : `${String(a.winRate).replace(".", ",")} %`, hint: pick(lang, `${a.wins} gagnées`, `${a.wins} won`) },
-          {
-            label: ladderName ? `${pick(lang, "Évolution de la cote", "Rating change")} · ${ladderName}` : pick(lang, "Évolution de la cote", "Rating change"),
-            value: `${rated.ratingChange > 0 ? "+" : ""}${rated.ratingChange}`,
-            hint: pick(lang, `points gagnés ou perdus sur tes ${rated.games} dernières parties`, `points won or lost over your last ${rated.games} games`),
-          },
-          { label: t("topCiv"), value: a.topCivs[0] ? civLabel(a.topCivs[0].civilization, lang) : "—", hint: a.topCivs[0] ? t("gamesN", { n: a.topCivs[0].games }) : "" },
-        ].map((c) => (
-          <Card key={c.label} size="sm">
-            <CardHeader>
-              <p className="text-xs text-muted-foreground">{c.label}</p>
-              <CardTitle className="text-xl font-bold tabular-nums">{c.value}</CardTitle>
-              {c.hint && <p className="text-xs text-muted-foreground">{c.hint}</p>}
-            </CardHeader>
-          </Card>
-        ))}
-      </section>
+      {/* One line instead of four cards (Martin, 14/12): the rating is in the header, the civilizations in Statistics. */}
+      <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted-foreground">
+        <span>
+          {pick(lang, `${a.games} dernières parties : `, `Last ${a.games} games: `)}
+          <span className="font-medium text-foreground tabular-nums">{pick(lang, `${a.wins} V / ${a.games - a.wins} D`, `${a.wins} W / ${a.games - a.wins} L`)}</span>
+        </span>
+        {rated.rating !== null && (
+          <span>
+            {ladderName ? `${ladderName} · ` : ""}
+            <span className="font-medium text-foreground">{rated.level}</span>{" "}
+            <span className="tabular-nums">{rated.rating}</span>{" "}
+            <span className={`tabular-nums ${rated.ratingChange > 0 ? "text-success" : rated.ratingChange < 0 ? "text-destructive" : ""}`}>
+              ({rated.ratingChange > 0 ? "+" : rated.ratingChange === 0 ? "±" : ""}{rated.ratingChange})
+            </span>
+          </span>
+        )}
+        {a.topCivs[0] && (
+          <span>
+            <span className="font-medium text-foreground">{civLabel(a.topCivs[0].civilization, lang)}</span> ×{a.topCivs[0].games}
+          </span>
+        )}
+      </p>
 
       <section className="space-y-3">
         <h2 className="no-pixel flex items-center gap-2 text-lg font-semibold">

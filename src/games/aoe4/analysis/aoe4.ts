@@ -1,6 +1,8 @@
 import { tl } from "@/i18n/analysis-lang";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { bankSamples, bankSummary, type BankSummary } from "./bank";
+import type { AgeupKind } from "./age-benchmark";
+import type { Bracket, MarkKey } from "./rank-marks";
 
 /**
  * First version of the single-game analysis for AoE IV.
@@ -39,6 +41,11 @@ export type GameFacts = {
   apm: number;
   inactivePeriods: number;
   scores: SummaryPlayer["scores"];
+  /**
+   * The game's marks against the winners of the same mode and rank (rank-marks.ts), filled by the
+   * progress page from the game list (it knows the rating); absent elsewhere.
+   */
+  rank?: { kind: AgeupKind; bracket: Bracket; marks: Partial<Record<MarkKey, number>> };
 };
 
 export const THRESHOLDS = {

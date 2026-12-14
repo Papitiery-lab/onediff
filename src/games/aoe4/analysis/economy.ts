@@ -50,6 +50,8 @@ function at(p: SummaryPlayer, name: string, t: number): number {
 
 const bankAt = (p: SummaryPlayer, t: number) => RESOURCES.reduce((n, r) => n + at(p, r, t), 0);
 const incomeAt = (p: SummaryPlayer, t: number) => RESOURCES.reduce((n, r) => n + at(p, `${r}PerMin`, t), 0);
+/** Income per minute at 10:00 (or the end of a shorter game), as the economy report and the rank marks read it. */
+export const income10Of = (p: SummaryPlayer, duration: number) => Math.round(incomeAt(p, Math.min(600, duration)));
 
 export type PlayerEconomy = {
   profileId: number;
@@ -130,7 +132,7 @@ export function economyReport(summary: GameSummary, profileId: number, fights: F
       spent: per((r) => p.totalResourcesSpent?.[r] ?? 0),
       bank: per((r) => (times.length ? Math.round(times.reduce((n, t) => n + at(p, r, t), 0) / times.length) : 0)),
       bankWeighted: per((r) => (times.length ? Math.round(times.reduce((n, t) => n + at(p, r, t) * w(t), 0) / times.length) : 0)),
-      income10: Math.round(incomeAt(p, Math.min(600, summary.duration))),
+      income10: income10Of(p, summary.duration),
       lostValue: lostValue(p, costOf),
     };
   });
