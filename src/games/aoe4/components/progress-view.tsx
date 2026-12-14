@@ -18,11 +18,6 @@ import { income10Of, unitCosts } from "@/games/aoe4/analysis/economy";
 import { oneDiffRating } from "@/games/aoe4/analysis/rating";
 import { compositionsByPhase } from "@/games/aoe4/analysis/compositions";
 import { impactPoints } from "@/games/aoe4/analysis/mvp";
-import { endStatuses } from "@/games/aoe4/analysis/scoreboard";
-import { townCenterIdle } from "@/games/aoe4/analysis/missed";
-import { playerSplits } from "@/games/aoe4/analysis/player-split";
-import { isVillagerKey } from "@/games/aoe4/analysis/unit-kinds";
-import { itemKey } from "@/games/aoe4/analysis/game";
 import { getUnitCosts, getUnits } from "@/games/aoe4/data/counters";
 import { Sparkline } from "@/components/common/sparkline";
 import {
@@ -30,8 +25,6 @@ import {
   civChallenge,
   coachLine,
   GOAL_HITS,
-  goalCatalog,
-  PICKS_MAX,
   streaks,
   weekStart,
   weeklyGoals,
@@ -44,10 +37,6 @@ import { HabitCards } from "@/games/aoe4/components/habit-cards";
 import { RatingCurves } from "@/games/aoe4/components/rating-curves";
 import { LeagueCards } from "@/games/aoe4/components/league-cards";
 import { CivMasteries } from "@/games/aoe4/components/civ-masteries";
-import { PersonalGoals } from "@/games/aoe4/components/personal-goals";
-import { currentUser } from "@/core/account/current";
-import { getGoalPicks } from "@/games/aoe4/gamification/personal-goals";
-import { saveWeeklyPicks } from "@/app/[locale]/aoe4/progression/actions";
 import { GamificationHelp } from "@/games/aoe4/components/gamification-help";
 import { BadgeSync } from "@/games/aoe4/components/badge-sync";
 import { AccountSwitch } from "@/games/aoe4/components/account-switch";
@@ -63,7 +52,7 @@ import { useTranslations } from "next-intl";
 import type { Lang } from "@/i18n/format";
 
 
-export type ProgressSearch = { ids?: string; mode?: string; compte?: string; objectif?: string };
+export type ProgressSearch = { ids?: string; mode?: string; compte?: string };
 type Search = ProgressSearch;
 const BASELINE = 10;
 const SUMMARY_WAIT_MS = 1500;
@@ -92,22 +81,11 @@ async function factsFor(games: AccountGame[], limit: number): Promise<FactsById>
       if (summary) {
         const rated = oneDiffRating(summary, g.account, units ? compositionsByPhase(summary, units, g.account) : []);
         const impact = impactPoints(summary, costOf).find((x) => x.profileId === g.account);
-        const statuses = (endStatuses(summary, costOf).get(g.account) ?? []).map((x) => x.id);
-        const idle = townCenterIdle(player, summary.duration);
-        const split = costOf ? playerSplits(summary, costOf).find((x) => x.profileId === g.account) : undefined;
-        const villagerDeaths = player.buildOrder.filter((b) => b.type === "Unit" && isVillagerKey(itemKey(b.icon))).flatMap((b) => b.destroyed);
         facts.extra = {
           rating: rated && !rated.short ? rated.score : null,
           impact: impact ? impact.points : null,
           impactShare: impact ? impact.teamShare : null,
           pressure: impact ? impact.villagersKilled + impact.villagersDenied : null,
-          teamGame: summary.players.filter((p) => Number(p.team) === Number(player.team)).length > 1,
-          mvp: statuses.includes("mvp"),
-          aggressor: statuses.includes("aggressor"),
-          idle: idle ? Math.round((100 * idle.idle) / idle.window) : null,
-          vLost10: summary.duration >= 600 ? villagerDeaths.filter((t) => t <= 600).length : null,
-          vLost: impact ? impact.villagersLost : null,
-          spent: split && split.total > 0 ? Math.round(100 * (1 - split.unspent / split.total)) : null,
         };
       }
       out.set(g.game.game_id, facts);
@@ -127,7 +105,7 @@ function Bar({ value, max, tone = "bg-brand" }: { value: number; max: number; to
 const axisTone = (a: Axis) => (a.score >= 70 ? "bg-success" : a.score >= 40 ? "bg-brand" : "bg-danger");
 
 const fmt = (v: number, unit: string) =>
-  unit === "time" ? `${Math.floor(v / 60)}:${String(Math.round(v % 60)).padStart(2, "0")}` : unit === "s" ? `${Math.round(v)} s` : unit === "%" ? `${Math.round(v)} %` : String(v).replace(".", ",");
+  unit === "time" ? `${Math.floor(v / 60)}:${String(Math.round(v % 60)).padStart(2, "0")}` : unit === "s" ? `${Math.round(v)} s` : String(v).replace(".", ",");
 
 /** The measure over the recent games, oldest on the left, with the target line: green dots reach it, red ones don't. */
 function GoalCurve({ curve }: { curve: NonNullable<Goal["curve"]> }) {
@@ -255,11 +233,7 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
   const a = assess(baseline, facts);
   const challenge = civChallenge(history);
   const labelled = challenge && { ...challenge, civilization: civLabel(challenge.civilization, lang) };
-  // The player's own picks replace the automatic goals (Martin, 14/12), on their own page only.
-  const me = !embedded && !sp.ids ? await currentUser() : null;
-  const picks = me ? await getGoalPicks(me.db, me.user.id).catch(() => []) : [];
-  const goals = weeklyGoals(a, week, facts, labelled, recent, picks);
-  const catalog = me ? goalCatalog(a, facts, labelled, recent) : [];
+  const goals = weeklyGoals(a, week, facts, labelled, recent);
   const s = streaks(history);
   // One pro tip per skill goal, picked for the civilization played the most (knowledge base).
   const topCiv = a.topCivs[0]?.civilization;
@@ -360,55 +334,17 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
         )}
       </p>
 
-      <section id="objectifs-semaine" className="scroll-mt-24 space-y-3">
+      <section className="space-y-3">
         <h2 className="no-pixel flex items-center gap-2 text-lg font-semibold">
           <Target className="size-5 text-brand-text" /> {t("thisWeekSGoals")}</h2>
         <p className="text-sm text-muted-foreground">
-          {picks.length > 0 ? t("picksLead", { hits: GOAL_HITS }) : t("goalsLead", { hits: GOAL_HITS })}</p>
+          {t("goalsLead", { hits: GOAL_HITS })}</p>
         <div className="grid gap-3 md:grid-cols-3">
           {goals.map((g) => (
             <GoalCard key={g.key} g={g} tip={goalTips.get(g.key)} />
           ))}
         </div>
-        {catalog.length > 0 && (
-          <details className="rounded-xl border bg-card p-4 text-sm">
-            <summary className="cursor-pointer font-medium">{t("pickGoals", { max: PICKS_MAX })}</summary>
-            <form action={saveWeeklyPicks} className="mt-3 space-y-3">
-              <input type="hidden" name="retour" value={lang === "en" ? `/en${PATH}` : PATH} />
-              <p className="text-muted-foreground">{t("pickHelp", { max: PICKS_MAX })}</p>
-              {(["eco", "safety", "onediff", "volume"] as const).map((group) => {
-                const items = catalog.filter((c) => c.group === group);
-                return items.length === 0 ? null : (
-                  <fieldset key={group} className="space-y-2">
-                    <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t(`pickGroup.${group}`)}</legend>
-                    <div className="grid gap-2 sm:grid-cols-2">
-                      {items.map((c) => (
-                        <label key={c.key} className="flex items-start gap-2 rounded-lg border px-3 py-2 has-[:checked]:border-brand">
-                          <input type="checkbox" name="pick" value={c.key} defaultChecked={picks.includes(c.key)} className="mt-0.5 size-4 accent-[var(--color-brand)]" />
-                          <span>{c.title}</span>
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
-                );
-              })}
-              <div className="flex flex-wrap gap-2">
-                <button type="submit" className="h-10 rounded-lg bg-brand px-4 font-medium text-on-brand btn-press">{t("picksSave")}</button>
-                {picks.length > 0 && (
-                  <button type="submit" name="auto" value="1" className="h-10 rounded-lg border px-4 font-medium hover:bg-muted">{t("picksAuto")}</button>
-                )}
-              </div>
-            </form>
-          </details>
-        )}
       </section>
-
-      {/* Goals the player picks (Martin, 14/12), on their own page only: all their accounts added up. */}
-      {!embedded && !sp.ids && (
-        <Suspense fallback={<p className="animate-pulse text-sm text-muted-foreground">{t("readingYourLatestGames")}</p>}>
-          <PersonalGoals profileIds={mine} path={PATH} status={sp.objectif} />
-        </Suspense>
-      )}
 
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">{t("reviewOfYour")}{" "}{a.games} {t("lastGames")}</h2>

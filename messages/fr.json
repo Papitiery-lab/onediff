@@ -497,12 +497,6 @@
     "by": "par {author}"
   },
   "Aoe4Progress": {
-    "pickGroup": {"eco": "Économie", "safety": "Villageois en sécurité et pression", "onediff": "Style 1DIFF", "volume": "Volume de jeu"},
-    "picksLead": "Les objectifs que tu as choisis (complétés par 1DIFF s'il en manque). Un objectif de jeu est réussi en {hits} parties de la semaine.",
-    "pickGoals": "Choisir mes objectifs (jusqu'à {max})",
-    "pickHelp": "Coche jusqu'à {max} objectifs : ils remplacent ceux choisis par 1DIFF et restent sur ton compte d'une semaine à l'autre. Les cibles s'ajustent à ton rang.",
-    "picksSave": "Enregistrer mes objectifs",
-    "picksAuto": "Revenir aux objectifs automatiques",
     "playerProgress": "Progression de {name}",
     "lastGames": "dernières parties",
     "line": "Ligne :",
@@ -555,15 +549,6 @@
     "ratingCurvesEmpty": "Joue quelques parties classées pour voir ta cote évoluer."
   },
   "Aoe4UnitSheet": {
-    "villagerTimes": "Temps réel d'un villageois",
-    "villagerTimesLead": "Secondes par villageois depuis un centre-ville, à chaque âge, bonus de civilisation compris (mesuré sur de vraies parties).",
-    "villagerOthers": "Les {n} autres civs",
-    "villagerNote": {
-      "french": "Centre-ville 15 % plus rapide (âges I-II), 20 % (III), 25 % (IV).",
-      "song": "15 s après la dynastie Song.",
-      "falkr": "20 s après la saga Falkr.",
-      "pairs": "2 villageois toutes les 37 s."
-    },
     "free": "gratuit",
     "damage": "Dégâts",
     "interval": "Intervalle",
@@ -801,18 +786,9 @@
     "h1": "Analyse tes parties et progresse sur tes jeux compétitifs",
     "what": {
       "title": "Ce que fait 1DIFF",
-      "a": {
-        "t": "Analyse de tes parties",
-        "d": "Cherche ton pseudo AoE IV : une note sur 100, le MVP, tes points forts et ce qu'il faut corriger."
-      },
-      "b": {
-        "t": "Méta et apprentissage",
-        "d": "Tier lists, builds, encyclopédies et conseils tirés de vidéos de créateurs, pour AoE IV, DoW IV, StarCraft II, Pokémon, HotS et WoW."
-      },
-      "c": {
-        "t": "E-sport et pronostics",
-        "d": "Suis les tournois et pronostique les matchs avec des 1Coins fictifs. Gratuit, sans pub."
-      },
+      "a": {"t": "Analyse de tes parties", "d": "Cherche ton pseudo AoE IV : une note sur 100, le MVP, tes points forts et ce qu'il faut corriger."},
+      "b": {"t": "Méta et apprentissage", "d": "Tier lists, builds, encyclopédies et conseils tirés de vidéos de créateurs, pour AoE IV, DoW IV, StarCraft II, Pokémon, HotS et WoW."},
+      "c": {"t": "E-sport et pronostics", "d": "Suis les tournois et pronostique les matchs avec des 1Coins fictifs. Gratuit, sans pub."},
       "example": "Exemple d'analyse : « Ton économie était 12 % au-dessus de la moyenne de ton rang, mais ta première attaque est arrivée 3 minutes trop tard. »"
     },
     "games": "Jeux",
@@ -836,9 +812,9 @@
     "doors": {
       "label": "Par où commencer",
       "lastGame": "Analyse ta dernière partie",
-      "analyse": "Analyse tes parties {game}",
-      "meta": "La méta {game}",
-      "competition": "Les tournois {game}"
+      "analyse": "Analyse une partie AoE IV",
+      "meta": "La méta AoE IV",
+      "esport": "L'e-sport AoE IV"
     }
   },
   "PlayerSearch": {
@@ -5237,25 +5213,5 @@
     "dailyTitle": "Conseil du jour",
     "opinionsTitle": "Avis des créateurs sur la méta",
     "opinionsNote": "Des avis datés de leur vidéo, pas des mesures : compare avec les chiffres ci-dessus."
-  },
-  "Aoe4PersonalGoals": {
-    "title": "Mes objectifs",
-    "lead": "Fixe-toi un défi : un nombre de parties avec une civ, à partir d'une date. Tous les modes comptent, classé ou non, sur tous tes comptes.",
-    "goalName": "{target} parties de {civ}",
-    "since": "Depuis le {date}",
-    "progress": "{n} / {of}",
-    "done": "Objectif atteint !",
-    "record": "{wins} V / {losses} D",
-    "villagersLost": "Villageois perdus en moyenne :",
-    "lostCurve": "Villageois perdus sur tes {n} parties lues",
-    "noGameYet": "Ta première partie de {civ} lancera le compteur.",
-    "remove": "Retirer l'objectif",
-    "civ": "Civilisation",
-    "pickCiv": "Choisir une civ",
-    "target": "Nombre de parties",
-    "from": "À partir du",
-    "add": "Ajouter l'objectif",
-    "invalid": "Choisis une civ, un nombre de parties entre 1 et 1 000 et une date de moins d'un an.",
-    "tooMany": "{max} objectifs au plus : retires-en un pour en ajouter un autre."
   }
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { SummaryPlayer } from "@/games/aoe4/aoe4world/types";
-import { villagerSecondsByAge, villagerTimeline } from "./villagers";
+import { villagerTimeline } from "./villagers";
 
 const unit = (icon: string, finished: number[]) => ({ type: "Unit", icon, finished, constructed: [], destroyed: [] });
 const player = (items: ReturnType<typeof unit>[]) =>
@@ -50,12 +50,5 @@ describe("villager production by civilization", () => {
     const pairs = every(37, 20).flatMap((t) => [t, t]);
     expect(villagerTimeline(civPlayer("golden_horde", [unit("icons/races/common/units/villager", pairs)]), 760).missing).toBe(0);
     expect(villagerTimeline(civPlayer("vikings", [unit("icons/races/common/units/villager", every(22, 30))]), 700).missing).toBe(0);
-  });
-
-  it("gives the encyclopedia the real seconds per villager by age", () => {
-    expect(villagerSecondsByAge("french")).toEqual({ ages: [17.4, 17.4, 16.7, 16], note: "french" });
-    expect(villagerSecondsByAge("jeanne_darc")).toEqual({ ages: [20, 20, 20, 20], note: null });
-    expect(villagerSecondsByAge("vikings").ages[0]).toBe(22);
-    expect(villagerSecondsByAge("golden_horde").note).toBe("pairs");
   });
 });

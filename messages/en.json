@@ -497,12 +497,6 @@
     "by": "by {author}"
   },
   "Aoe4Progress": {
-    "pickGroup": {"eco": "Economy", "safety": "Safe villagers and pressure", "onediff": "1DIFF style", "volume": "Playing volume"},
-    "picksLead": "The goals you picked (1DIFF adds one if any is missing). A skill goal is met in {hits} games of the week.",
-    "pickGoals": "Pick my goals (up to {max})",
-    "pickHelp": "Tick up to {max} goals: they replace those 1DIFF picks and stay on your account from week to week. Targets follow your rank.",
-    "picksSave": "Save my goals",
-    "picksAuto": "Back to automatic goals",
     "playerProgress": "{name}'s progress",
     "lastGames": "last games",
     "line": "Line:",
@@ -555,15 +549,6 @@
     "ratingCurvesEmpty": "Play a few ranked games to see your rating move."
   },
   "Aoe4UnitSheet": {
-    "villagerTimes": "Real villager time",
-    "villagerTimesLead": "Seconds per villager from one town center, in each age, civilization bonuses included (measured on real games).",
-    "villagerOthers": "The {n} other civs",
-    "villagerNote": {
-      "french": "Town center 15% faster (ages I-II), 20% (III), 25% (IV).",
-      "song": "15 s after the Song dynasty.",
-      "falkr": "20 s after the Falkr saga.",
-      "pairs": "2 villagers every 37 s."
-    },
     "free": "free",
     "damage": "Damage",
     "interval": "Interval",
@@ -801,18 +786,9 @@
     "h1": "Analyze your games and improve at your competitive titles",
     "what": {
       "title": "What 1DIFF does",
-      "a": {
-        "t": "Game analysis",
-        "d": "Search your AoE IV name: a score out of 100, the MVP, your strengths and what to fix."
-      },
-      "b": {
-        "t": "Meta and learning",
-        "d": "Tier lists, builds, encyclopedias and tips drawn from creators' videos, for AoE IV, DoW IV, StarCraft II, Pokémon, HotS and WoW."
-      },
-      "c": {
-        "t": "Esports and predictions",
-        "d": "Follow tournaments and predict matches with fictional 1Coins. Free, no ads."
-      },
+      "a": {"t": "Game analysis", "d": "Search your AoE IV name: a score out of 100, the MVP, your strengths and what to fix."},
+      "b": {"t": "Meta and learning", "d": "Tier lists, builds, encyclopedias and tips drawn from creators' videos, for AoE IV, DoW IV, StarCraft II, Pokémon, HotS and WoW."},
+      "c": {"t": "Esports and predictions", "d": "Follow tournaments and predict matches with fictional 1Coins. Free, no ads."},
       "example": "Example of an analysis: \"Your economy was 12% above the average for your rank, but your first attack came 3 minutes too late.\""
     },
     "games": "Games",
@@ -836,9 +812,9 @@
     "doors": {
       "label": "Where to start",
       "lastGame": "Analyse your last game",
-      "analyse": "Analyse your {game} games",
-      "meta": "The {game} meta",
-      "competition": "{game} tournaments"
+      "analyse": "Analyse an AoE IV game",
+      "meta": "The AoE IV meta",
+      "esport": "AoE IV esports"
     }
   },
   "PlayerSearch": {
@@ -5237,25 +5213,5 @@
     "dailyTitle": "Tip of the day",
     "opinionsTitle": "What creators think of the meta",
     "opinionsNote": "Opinions dated by their video, not measures: compare them with the numbers above."
-  },
-  "Aoe4PersonalGoals": {
-    "title": "My goals",
-    "lead": "Set yourself a challenge: a number of games with a civ, from a date. Every mode counts, ranked or not, on all your accounts.",
-    "goalName": "{target} games of {civ}",
-    "since": "Since {date}",
-    "progress": "{n} / {of}",
-    "done": "Goal reached!",
-    "record": "{wins} W / {losses} L",
-    "villagersLost": "Average villagers lost:",
-    "lostCurve": "Villagers lost over your {n} games read",
-    "noGameYet": "Your first {civ} game starts the count.",
-    "remove": "Remove the goal",
-    "civ": "Civilization",
-    "pickCiv": "Pick a civ",
-    "target": "Number of games",
-    "from": "From",
-    "add": "Add the goal",
-    "invalid": "Pick a civ, a number of games from 1 to 1,000 and a date within the last year.",
-    "tooMany": "{max} goals at most: remove one to add another."
   }
 }

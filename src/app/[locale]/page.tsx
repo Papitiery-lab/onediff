@@ -8,11 +8,6 @@ import { HomeSearch } from "./home-search";
 import { cn } from "@/lib/utils";
 import { Suspense } from "react";
 import { ArrowRight } from "lucide-react";
-import { io } from "next/cache";
-import { requestTime } from "@/esport/components/format";
-import { ScrollRow } from "@/components/common/scroll-row";
-import { GameTile } from "@/components/common/game-tile";
-import { DOOR_PAGES, playerDoors, visitorDoors, type Door, type DoorGame } from "./home-doors";
 import { readSession } from "@/core/auth/cookies";
 import { profileIds } from "@/core/auth/session";
 import { currentAccount } from "@/core/account/current";
@@ -136,7 +131,7 @@ export default async function Home() {
         <div className="w-full text-left">
           <HomeSearch />
         </div>
-        <Suspense fallback={null}>
+        <Suspense fallback={<Doors lastGame={null} />}>
           <DoorsForPlayer />
         </Suspense>
       </div>
@@ -205,38 +200,29 @@ async function AccountsBanner() {
   );
 }
 
-/** The shortcuts under the search: the player's own games when signed in, else a mix of open games (Martin, 14/12). */
+/** The three doors under the search: the player's last game in one click, the meta, live e-sport (UI/UX review, 13/12). */
 async function DoorsForPlayer() {
-  const a = hasDatabase() ? await currentAccount().catch(() => null) : null;
-  const fromPlatforms = (a?.platforms ?? []).flatMap((p) => (p.platform === "battlenet" ? ["sc2", "wow"] : p.platform === "riot" ? ["lol", "tft"] : []));
-  const linked = Array.from(new Set([...(a?.mine ?? []).map((g) => g.game), ...fromPlatforms])).filter((g): g is DoorGame => g in DOOR_PAGES);
   const ids = await myProfiles().catch(() => [] as number[]);
-  if (linked.length === 0 && ids.length > 0) linked.push("aoe4");
-  if (linked.length === 0) {
-    await io();
-    return <Doors doors={visitorDoors(Math.floor(requestTime() / 86_400_000))} />;
-  }
-  let last: string | null = null;
-  if (linked[0] === "aoe4" && ids.length > 0) {
-    const lists = await Promise.all(ids.slice(0, 3).map(async (id) => ({ account: id, games: (await getPlayerGames(id, { limit: 3 }).catch(() => ({ games: [] }))).games })));
-    const g = mergeGames(lists).find((x) => x.me?.result === "win" || x.me?.result === "loss");
-    last = g ? `/aoe4/joueurs/${g.account}/parties/${g.game.game_id}` : null;
-  }
-  return <Doors doors={playerDoors(linked, last)} />;
+  if (ids.length === 0) return <Doors lastGame={null} />;
+  const lists = await Promise.all(ids.slice(0, 3).map(async (id) => ({ account: id, games: (await getPlayerGames(id, { limit: 3 }).catch(() => ({ games: [] }))).games })));
+  const last = mergeGames(lists).find((g) => g.me?.result === "win" || g.me?.result === "loss");
+  return <Doors lastGame={last ? `/aoe4/joueurs/${last.account}/parties/${last.game.game_id}` : null} />;
 }
 
-async function Doors({ doors }: { doors: Door[] }) {
+async function Doors({ lastGame }: { lastGame: string | null }) {
   const t = await getTranslations("Home");
-  const name = (g: DoorGame) => GAMES.find((x) => x.href === DOOR_PAGES[g].home)?.name ?? g;
-  const label = (d: Door) => (d.kind === "meta" ? t("doors.meta", { game: name(d.game) }) : d.kind === "competition" ? t("doors.competition", { game: name(d.game) }) : d.kind === "lastGame" ? t("doors.lastGame") : t("doors.analyse", { game: name(d.game) }));
+  const doors = [
+    { href: lastGame ?? "/aoe4", label: lastGame ? t("doors.lastGame") : t("doors.analyse") },
+    { href: "/aoe4/civilisations", label: t("doors.meta") },
+    { href: "/esport", label: t("doors.esport") },
+  ];
   return (
-    <ScrollRow aria-label={t("doors.label")} className="mt-5 flex w-full gap-2.5 overflow-x-auto px-1 whitespace-nowrap [scrollbar-width:none] sm:flex-wrap sm:justify-center sm:overflow-visible">
+    <nav aria-label={t("doors.label")} className="mt-5 flex w-full flex-wrap justify-center gap-2.5">
       {doors.map((d) => (
-        <Link key={`${d.kind}-${d.href}`} href={d.href} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-info/40 bg-card/70 py-1 pr-4 pl-2 text-sm font-semibold transition-colors hover:border-info hover:text-info-text">
-          <GameTile game={d.game} className="size-7 rounded-lg" />
-          {label(d)} <ArrowRight className="size-4" aria-hidden />
+        <Link key={d.href} href={d.href} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-info/40 bg-card/70 px-4 text-sm font-semibold transition-colors hover:border-info hover:text-info-text">
+          {d.label} <ArrowRight className="size-4" aria-hidden />
         </Link>
       ))}
-    </ScrollRow>
+    </nav>
   );
 }

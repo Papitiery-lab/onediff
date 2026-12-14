@@ -47,23 +47,7 @@ export type GameFacts = {
    */
   rank?: { kind: AgeupKind; bracket: Bracket; marks: Partial<Record<MarkKey, number>> };
   /** What the progress page adds from the whole summary: 1DIFF rating, MVP impact, enemy villagers killed or kept from coming out. */
-  extra?: {
-    rating: number | null;
-    impact: number | null;
-    impactShare: number | null;
-    pressure: number | null;
-    /** Goals the player can pick (Martin, 14/12): set by the progress page, absent on older reads. */
-    teamGame?: boolean;
-    mvp?: boolean;
-    aggressor?: boolean;
-    /** Town-center idle time before 10:00, in % of the window. */
-    idle?: number | null;
-    /** Own villagers lost before 10:00, and over the whole game. */
-    vLost10?: number | null;
-    vLost?: number | null;
-    /** Share of the gathered resources that was spent, in %. */
-    spent?: number | null;
-  };
+  extra?: { rating: number | null; impact: number | null; impactShare: number | null; pressure: number | null };
 };
 
 export const THRESHOLDS = {
