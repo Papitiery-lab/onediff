@@ -1,13 +1,16 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/core/site/url";
+import { proProfileIds } from "@/esport/pro-paths";
 
 /** Without this file /robots.txt fell into [locale] and answered an HTML page. */
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  // The pros' own profile pages (and only those) are open: "$" stops the allow at the profile itself, not its games.
+  const pros = (await proProfileIds()).flatMap((id) => [`/aoe4/joueurs/${id}$`, `/en/aoe4/joueurs/${id}$`]);
   return {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        allow: ["/", ...pros],
         // Player, game and character pages are endless (one per account on the ladder): crawling them cost a page
         // render and cache writes each time, for pages nobody searches. The lists and guides stay open.
         disallow: [

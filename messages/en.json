@@ -993,7 +993,7 @@
     }
   },
   "HomeSearch": {
-    "placeholder": "A player, a unit, a champion… in every game",
+    "placeholder": "Player, unit, champion…",
     "label": "Search every game",
     "loading": "Searching…",
     "empty": "Nothing found.",
@@ -2113,7 +2113,7 @@
     "dow4Label": "Search a Dawn of War IV unit",
     "dow4Placeholder": "Unit…",
     "label": "Search every game",
-    "placeholder": "A player, a unit, a champion… in every game"
+    "placeholder": "Player, unit, champion…"
   },
   "Aoe4Builds": {
     "searchLabel": "Search a build or an author",

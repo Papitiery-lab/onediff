@@ -993,7 +993,7 @@
     }
   },
   "HomeSearch": {
-    "placeholder": "Un joueur, une unité, un champion… dans tous les jeux",
+    "placeholder": "Joueur, unité, champion…",
     "label": "Chercher dans tous les jeux",
     "loading": "Recherche…",
     "empty": "Aucun résultat.",
@@ -2113,7 +2113,7 @@
     "dow4Label": "Chercher une unité de Dawn of War IV",
     "dow4Placeholder": "Unité…",
     "label": "Chercher dans tous les jeux",
-    "placeholder": "Un joueur, une unité, un champion… dans tous les jeux"
+    "placeholder": "Joueur, unité, champion…"
   },
   "Aoe4Builds": {
     "searchLabel": "Chercher un build ou un auteur",
