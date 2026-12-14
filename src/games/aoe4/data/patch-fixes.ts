@@ -28,6 +28,9 @@ export type Fix = {
 export const FIXES: Fix[] = [
   // Chinese, Zhu Xi's Legacy
   { id: "grenadier", variation: "grenadier-4", civs: ["ch", "zx"], damage: { grenade: 13 } },
+  // French: data.aoe4world reads 19 s, but the town center works 15 % faster in ages I-II
+  // (20 / 1.15 = 17.4 s, measured on real games, 14/12); the per-age table is on the villager page.
+  { id: "villager", civs: ["fr"], costs: { time: 17 } },
   // Japanese, Sengoku Daimyo
   { id: "atakebune", hitpoints: 700 },
   // Jin Dynasty

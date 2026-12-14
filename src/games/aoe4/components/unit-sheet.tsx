@@ -16,6 +16,7 @@ import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { CivPicker } from "@/games/aoe4/components/civ-picker";
 import { CivMarks } from "@/games/aoe4/components/civ-marks";
 import { cn } from "@/lib/utils";
+import { villagerSecondsByAge, type VillagerTimeNote } from "@/games/aoe4/analysis/villagers";
 import { getTranslations, getLocale } from "next-intl/server";
 import { useLocale, useTranslations } from "next-intl";
 import { pick } from "@/i18n/format";
@@ -215,6 +216,52 @@ function Upgrades({ techs, civ, unitCivs, buildingNames }: { techs: TechInfo[]; 
   );
 }
 
+/** Real seconds per villager from one town center, by age (the data gives one raw time per civ). */
+async function VillagerTimes({ civs, lang }: { civs: string[]; lang: Lang }) {
+  const t = await getTranslations("Aoe4UnitSheet");
+  const rows = new Map<string, { slugs: string[]; ages: number[]; note: VillagerTimeNote }>();
+  for (const c of civs) {
+    const slug = DATA_CIVS[c] ?? c;
+    const { ages, note } = villagerSecondsByAge(slug);
+    const key = `${ages.join("/")}|${note}`;
+    const row = rows.get(key) ?? { slugs: [], ages, note };
+    row.slugs.push(slug);
+    rows.set(key, row);
+  }
+  const list = [...rows.values()].sort((a, b) => Number(b.slugs.length > 1) - Number(a.slugs.length > 1));
+  return (
+    <section className="space-y-3 rounded-xl border border-border bg-card p-4">
+      <h2 className="text-lg">{t("villagerTimes")}</h2>
+      <p className="text-sm text-muted-foreground">{t("villagerTimesLead")}</p>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm tabular-nums">
+          <thead>
+            <tr className="text-left text-xs text-muted-foreground">
+              <th className="py-1 pr-3 font-normal">{t("civilization")}</th>
+              {[1, 2, 3, 4].map((a) => (
+                <th key={a} className="w-10 py-1 pl-2 text-right font-normal sm:w-16">{ROMAN[a]}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {list.map((r) => (
+              <tr key={r.slugs.join()} className="border-t border-border align-top">
+                <td className="py-2 pr-3">
+                  {r.slugs.length > 3 ? t("villagerOthers", { n: r.slugs.length }) : r.slugs.map((s) => civLabel(s, lang)).join(", ")}
+                  {r.note && <span className="block text-xs text-muted-foreground">{t(`villagerNote.${r.note}`)}</span>}
+                </td>
+                {r.ages.map((x, i) => (
+                  <td key={i} className="py-2 pl-2 text-right whitespace-nowrap">{num(x, 1, lang)}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
 export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: string; civ?: string; age?: string }) {
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("Aoe4UnitSheet");
@@ -298,6 +345,8 @@ export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: stri
       </header>
 
       {description && <p className="max-w-3xl leading-relaxed whitespace-pre-line">{description}</p>}
+
+      {id === "villager" && <VillagerTimes civs={civ ? [civ] : el.civs} lang={lang as Lang} />}
 
       {fights && (
         <section className="grid gap-6 rounded-xl border border-border bg-card p-4 sm:grid-cols-2">

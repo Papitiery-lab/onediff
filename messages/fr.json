@@ -555,6 +555,15 @@
     "ratingCurvesEmpty": "Joue quelques parties classées pour voir ta cote évoluer."
   },
   "Aoe4UnitSheet": {
+    "villagerTimes": "Temps réel d'un villageois",
+    "villagerTimesLead": "Secondes par villageois depuis un centre-ville, à chaque âge, bonus de civilisation compris (mesuré sur de vraies parties).",
+    "villagerOthers": "Les {n} autres civs",
+    "villagerNote": {
+      "french": "Centre-ville 15 % plus rapide (âges I-II), 20 % (III), 25 % (IV).",
+      "song": "15 s après la dynastie Song.",
+      "falkr": "20 s après la saga Falkr.",
+      "pairs": "2 villageois toutes les 37 s."
+    },
     "free": "gratuit",
     "damage": "Dégâts",
     "interval": "Intervalle",

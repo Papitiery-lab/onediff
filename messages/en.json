@@ -555,6 +555,15 @@
     "ratingCurvesEmpty": "Play a few ranked games to see your rating move."
   },
   "Aoe4UnitSheet": {
+    "villagerTimes": "Real villager time",
+    "villagerTimesLead": "Seconds per villager from one town center, in each age, civilization bonuses included (measured on real games).",
+    "villagerOthers": "The {n} other civs",
+    "villagerNote": {
+      "french": "Town center 15% faster (ages I-II), 20% (III), 25% (IV).",
+      "song": "15 s after the Song dynasty.",
+      "falkr": "20 s after the Falkr saga.",
+      "pairs": "2 villagers every 37 s."
+    },
     "free": "free",
     "damage": "Damage",
     "interval": "Interval",
