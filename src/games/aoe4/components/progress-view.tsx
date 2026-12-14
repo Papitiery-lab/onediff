@@ -34,6 +34,7 @@ import {
 } from "@/games/aoe4/coach/coach";
 import { FOCUS_TOPICS, proInsightsFor, type MatchedInsight } from "@/games/aoe4/analysis/pro-insights";
 import { HabitCards } from "@/games/aoe4/components/habit-cards";
+import { RatingCurves } from "@/games/aoe4/components/rating-curves";
 import { LeagueCards } from "@/games/aoe4/components/league-cards";
 import { CivMasteries } from "@/games/aoe4/components/civ-masteries";
 import { GamificationHelp } from "@/games/aoe4/components/gamification-help";
@@ -402,6 +403,13 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
         <h2 className="text-lg font-semibold">{th("leaguesTitle")}</h2>
         <Suspense fallback={<p className="text-sm text-muted-foreground">…</p>}>
           <LeagueCards profileIds={ids} />
+        </Suspense>
+      </section>
+
+      <section id="cote" className="scroll-mt-24 space-y-3">
+        <h2 className="text-lg font-semibold">{t("ratingCurvesTitle")}</h2>
+        <Suspense fallback={<div className="aspect-[720/150] w-full animate-pulse rounded-xl bg-muted/40" aria-hidden />}>
+          <RatingCurves id={ids[0]} />
         </Suspense>
       </section>
 

@@ -541,7 +541,10 @@
     "goalDone": "Objectif atteint",
     "targetLine": "Cible : {value}",
     "goalCurve": "Tes {n} dernières parties",
-    "latestValue": "Dernière : {value}"
+    "latestValue": "Dernière : {value}",
+    "ratingCurvesTitle": "Ta cote",
+    "ratingCurve": "Points de classement · {ladder, select, team {classé équipe} other {classé solo}}",
+    "ratingCurvesEmpty": "Joue quelques parties classées pour voir ta cote évoluer."
   },
   "Aoe4UnitSheet": {
     "free": "gratuit",
@@ -2330,7 +2333,9 @@
       "threats": "Contre eux",
       "together": "Ensemble",
       "actions": "Sur la carte",
-      "imperial": "Impérial"
+      "imperial": "Impérial",
+      "answer": "Votre réponse",
+      "against": "Contre {civ}"
     }
   },
   "Seo": {

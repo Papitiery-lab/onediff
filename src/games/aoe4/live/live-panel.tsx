@@ -7,7 +7,8 @@ import { rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { RankBadge } from "@/games/aoe4/components/rank-badge";
 import { cn } from "@/lib/utils";
-import { teamPlanHref, type LivePlayer, type LiveView } from "./live";
+import { teamMmr, teamPlanHref, type LivePlayer, type LiveView } from "./live";
+import { CountryFlag } from "@/components/common/country-flag";
 import { LiveOverlay } from "./live-overlay";
 import { LivePlan, usePlan } from "./live-plan";
 import { LIVE_TEXTS, type LiveLang, type LiveTexts } from "./texts";
@@ -39,105 +40,103 @@ function Form({ form, t }: { form: boolean[]; t: LiveTexts }) {
 }
 
 /**
- * Both ranked ladders, always: solo first and bigger, then team, then the two seasons before
- * in small (Martin, 06/12). Falls back to the game's ladder when the profile is unknown.
+ * Solo then team, one row each, aligned (Martin, 14/12): this season (badge, league, points), then up to 6 past
+ * seasons, each a small badge over its season number. Falls back to the game's ladder when the profile is unknown.
  */
 function Ladders({ p, t }: { p: LivePlayer; t: LiveTexts }) {
-  const current = p.ladders.filter((l) => l.current);
-  const past = p.ladders.filter((l) => !l.current);
-  if (!current.length)
+  const league = (level: string | null | undefined) => (!level || level === "unranked" ? t.unranked : (rankLevelLabel(level) ?? t.unranked));
+  const rows = (["rm_solo", "rm_team"] as const).map((ladder) => ({
+    ladder,
+    current: p.ladders.find((l) => l.ladder === ladder && l.current),
+    past: p.ladders.filter((l) => l.ladder === ladder && !l.current),
+  })).filter((r) => r.current || r.past.length);
+  if (!rows.length)
     return (
       <p className="text-sm text-muted-foreground">
-        {rankLevelLabel(p.rankLevel) ?? t.unranked}
+        {league(p.rankLevel)}
         {p.rating != null && <span className="tabular-nums"> · {p.rating}</span>}
       </p>
     );
   return (
-    <div className="space-y-1.5">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-        {current.map((l) => {
-          const solo = l.ladder === "rm_solo";
-          return (
-            <span key={l.ladder} className={cn("flex items-center gap-1.5", solo ? "text-sm" : "text-xs text-muted-foreground")}>
-              <RankBadge level={l.rankLevel ?? "unranked"} size={solo ? 28 : 20} label={false} />
-              <span>
-                <span className="font-medium">{solo ? t.solo : t.team}</span> {rankLevelLabel(l.rankLevel) ?? t.unranked}
-                {l.rating != null && <span className="tabular-nums"> · {l.rating}</span>}
+    <div className="grid grid-cols-[2.5rem_7.5rem_minmax(0,1fr)] sm:grid-cols-[3rem_8.5rem_minmax(0,1fr)] items-center gap-x-2 gap-y-1.5 text-xs">
+      {rows.map((r) => (
+        <div key={r.ladder} className="contents">
+          <span className="font-medium text-muted-foreground">{r.ladder === "rm_solo" ? t.solo : t.team}</span>
+          <span className="flex min-w-0 items-center gap-1">
+              <RankBadge level={r.current?.rankLevel ?? "unranked"} size={22} label={false} />
+              <span className="truncate">
+                {league(r.current?.rankLevel)}
+                {r.current?.rating != null && <span className="tabular-nums text-muted-foreground"> · {r.current.rating}</span>}
               </span>
-            </span>
-          );
-        })}
-      </div>
-      {past.length > 0 && (
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
-          <span>{t.past}</span>
-          {past.map((l) => (
-            <span key={`${l.ladder}-${l.season}`} className="flex items-center gap-1">
-              <RankBadge level={l.rankLevel ?? "unranked"} size={14} label={false} />
-              {l.ladder === "rm_solo" ? t.solo : t.team} {l.season != null ? t.season(l.season) : ""}
-            </span>
-          ))}
-        </p>
-      )}
+          </span>
+          <span className="flex min-w-0 gap-0.5 overflow-hidden" aria-label={t.past}>
+            {r.past.map((l) => (
+              <span key={`${l.ladder}-${l.season}`} className="flex w-5 shrink-0 flex-col items-center leading-none text-muted-foreground" title={`${l.season != null ? t.season(l.season) : ""} · ${league(l.rankLevel)}`}>
+                <RankBadge level={l.rankLevel ?? "unranked"} size={16} label={false} />
+                <span className="text-[9px] tabular-nums">{l.season != null ? t.season(l.season) : ""}</span>
+              </span>
+            ))}
+          </span>
+        </div>
+      ))}
     </div>
   );
 }
 
+/**
+ * One opponent, compact and without repeats (Martin, 14/12): the civ they play by their name (not a rank badge),
+ * their country's flag, the game's MMR, their record with this civ (and on the ladder only when it differs),
+ * both ladders with the past seasons aligned, favourite civs and form.
+ */
 function OpponentCard({ p, t }: { p: LivePlayer; t: LiveTexts }) {
   const streak = p.streak >= 3 ? t.streakWin(p.streak) : p.streak <= -3 ? t.streakLoss(-p.streak) : null;
-  const solo = p.ladders.find((l) => l.current && l.ladder === "rm_solo");
+  const sameRecord = p.civGames != null && p.civGames === p.games;
+  const others = p.topCivs.filter((c) => c.civilization !== p.civilization || p.topCivs.length > 1);
   return (
     <li className="space-y-3 rounded-xl border border-border bg-card p-4">
       <div className="flex items-start gap-3">
-        <RankBadge level={(solo ? solo.rankLevel : p.rankLevel) ?? "unranked"} size={40} label={false} />
-        <div className="min-w-0 flex-1 space-y-1">
-          <Link href={`/aoe4/joueurs/${p.profileId}`} className="block truncate text-lg font-bold hover:text-brand-text">
-            {p.name}
-          </Link>
-          <Ladders p={p} t={t} />
-        </div>
-        {p.country && <span className="font-pixel text-xs uppercase text-muted-foreground">{p.country}</span>}
-      </div>
-
-      <div className="flex items-center gap-2">
         <Flag civ={p.civilization} />
-        <div className="min-w-0 text-sm">
-          <p className="font-medium">
-            {civLabel(p.civilization)}
-            {p.randomCiv && <span className="text-muted-foreground"> · {t.random}</span>}
+        <div className="min-w-0 flex-1">
+          <p className="flex items-center gap-2">
+            <Link href={`/aoe4/joueurs/${p.profileId}`} className="truncate text-lg font-bold hover:text-brand-text">
+              {p.name}
+            </Link>
+            {p.country && <CountryFlag code={p.country} />}
           </p>
-          {p.civGames != null && <p className="text-xs text-muted-foreground">{t.civRecord(p.civGames, p.civWinRate)}</p>}
+          <p className="text-xs text-muted-foreground">
+            <span className="font-medium text-foreground">{civLabel(p.civilization)}</span>
+            {p.randomCiv && <> · {t.random}</>}
+            {p.civGames != null && <> · {t.civRecord(p.civGames, p.civWinRate)}</>}
+          </p>
+          {!sameRecord && p.games > 0 && <p className="text-xs text-muted-foreground">{t.allCivs(p.games, p.winRate)}</p>}
         </div>
+        {p.mmr != null && (
+          <p className="shrink-0 text-right leading-tight">
+            <span className="block font-pixel text-lg tabular-nums">{p.mmr}</span>
+            <span className="text-[10px] uppercase text-muted-foreground">{t.mmr}</span>
+          </p>
+        )}
       </div>
 
-      <dl className="grid grid-cols-2 gap-2 text-sm">
-        <div className="rounded-lg border border-border px-2 py-1">
-          <dt className="font-pixel text-xs uppercase text-muted-foreground">{t.winRate}</dt>
-          <dd className="font-pixel text-lg tabular-nums">{p.winRate != null ? `${p.winRate}\u00a0%` : "–"}</dd>
-        </div>
-        <div className="rounded-lg border border-border px-2 py-1">
-          <dt className="font-pixel text-xs uppercase text-muted-foreground">{t.games}</dt>
-          <dd className="font-pixel text-lg tabular-nums">{p.games}</dd>
-        </div>
-      </dl>
+      <Ladders p={p} t={t} />
 
-      {p.topCivs.length > 0 && (
-        <div className="space-y-1">
-          <p className="font-pixel text-xs uppercase text-muted-foreground">{t.favorites}</p>
-          <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs">
-            {p.topCivs.map((c) => (
-              <li key={c.civilization} className="flex items-center gap-1">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={flagSrc(c.civilization)} alt="" width={104} height={56} className="h-3 w-auto" />
-                {civLabel(c.civilization)} <span className="text-muted-foreground tabular-nums">{c.pickRate}{"\u00a0%"}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+      {others.length > 0 && (
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+          <span className="text-muted-foreground">{t.favorites}</span>
+          {others.map((c) => (
+            <span key={c.civilization} className="flex items-center gap-1">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={flagSrc(c.civilization)} alt="" width={104} height={56} className="h-3 w-auto" />
+              {civLabel(c.civilization)} <span className="text-muted-foreground tabular-nums">{c.pickRate}{"\u00a0%"}</span>
+            </span>
+          ))}
+        </p>
       )}
 
-      <Form form={p.form} t={t} />
-      {streak && <p className="text-xs text-muted-foreground">{streak}</p>}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <Form form={p.form} t={t} />
+        {streak && <span className="text-xs text-muted-foreground">{streak}</span>}
+      </div>
     </li>
   );
 }
@@ -210,23 +209,14 @@ export function LivePanel({ ids, lang = "fr" }: { ids: number[]; lang?: LiveLang
       {!view && !failed && <div className="h-40 animate-pulse border border-border bg-muted" />}
       {failed && <p className="text-sm text-danger">{t.error}</p>}
 
-      {view && !ongoing && (
-        <div className="rounded-xl flex items-center gap-3 border border-dashed border-border p-4">
-          <span className="size-3 animate-pulse rounded-full bg-brand" aria-hidden />
-          <div>
-            <p className="font-bold">{t.waiting}</p>
-            <p className="text-sm text-muted-foreground">{t.waitingHint}</p>
-          </div>
-        </div>
-      )}
-
-      <div className="rounded-xl space-y-2 border border-border bg-card p-4">
-        <h2 className="font-bold">{t.overlay}</h2>
-        <ol className="list-decimal space-y-0.5 pl-5 text-sm text-muted-foreground">
-          {t.overlaySteps.map((x) => (
-            <li key={x}>{x}</li>
-          ))}
-        </ol>
+      {/* A quiet status line with the overlay button, so the game comes up (Martin, 14/12). */}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        {view && !ongoing && (
+          <p className="flex items-center gap-2 text-sm text-muted-foreground" title={t.waitingHint}>
+            <span className="size-2 animate-pulse rounded-full bg-brand" aria-hidden />
+            {t.waiting}
+          </p>
+        )}
         <LiveOverlay view={view} plan={plan} elapsed={ongoing ? Math.max(0, elapsed) : 0} t={t} />
       </div>
 
@@ -244,6 +234,9 @@ export function LivePanel({ ids, lang = "fr" }: { ids: number[]; lang?: LiveLang
             <h2 className="text-2xl font-bold">{game.map}</h2>
             <span className="text-muted-foreground">{modeLabel(game.kind)}</span>
             <span className="font-pixel tabular-nums">{clock(Math.max(0, elapsed))}</span>
+            {(teamMmr(view.allies) != null || teamMmr(view.opponents.flat()) != null) && (
+              <span className="text-sm text-muted-foreground tabular-nums">{t.gameMmr(teamMmr(view.allies), teamMmr(view.opponents.flat()))}</span>
+            )}
             {teamPlanHref(view) && (
               <Link href={teamPlanHref(view)!} className="text-sm font-medium text-info-text hover:underline">
                 {t.plan} →

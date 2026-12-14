@@ -541,7 +541,10 @@
     "goalDone": "Goal reached",
     "targetLine": "Target: {value}",
     "goalCurve": "Your last {n} games",
-    "latestValue": "Latest: {value}"
+    "latestValue": "Latest: {value}",
+    "ratingCurvesTitle": "Your rating",
+    "ratingCurve": "Ranking points · {ladder, select, team {ranked team} other {ranked solo}}",
+    "ratingCurvesEmpty": "Play a few ranked games to see your rating move."
   },
   "Aoe4UnitSheet": {
     "free": "free",
@@ -2330,7 +2333,9 @@
       "threats": "Against them",
       "together": "Together",
       "actions": "On the map",
-      "imperial": "Imperial"
+      "imperial": "Imperial",
+      "answer": "Your answer",
+      "against": "Against {civ}"
     }
   },
   "Seo": {

@@ -7,7 +7,8 @@ import { CIV_PROFILES, type PlayerPlan, type Role } from "./teams";
 
 /** A value of a line: text, number, civs to list, units to list (with a count), or "civ with unit" pairs. */
 export type BriefValue = string | number | { civs: string[] } | { units: Ref[]; count?: number } | { answers: { civ: string; unit: Ref }[] };
-export type BriefLine = { key: string; values: Record<string, BriefValue> };
+/** `against`: the enemy civs a threat line is about, to group them per enemy. */
+export type BriefLine = { key: string; values: Record<string, BriefValue>; against?: string[] };
 export type AgeCell = { civ: string; line: BriefLine; units: UnitPick[] };
 export type AgePlan = { age: Age; cells: AgeCell[]; together: BriefLine[] };
 export type Briefing = { ages: AgePlan[]; threats: BriefLine[]; actions: BriefLine[] };
@@ -71,13 +72,14 @@ export function briefing(players: PlayerPlan[], enemies: PlayerPlan[], map?: Bri
     if (hitters.length) {
       const first = hitAt(hitters[0]);
       const their = hitters.flatMap((e) => refs(e, armyAt(e, 2).slice(0, 1)));
-      threats.push({ key: "earlyHit", values: { civs: { civs: hitters.map((e) => e.civ) }, role: hitters[0].role, time: clock(first), units: { units: their } } });
+      const hitCivs = hitters.map((e) => e.civ);
+      threats.push({ key: "earlyHit", against: hitCivs, values: { civs: { civs: hitters.map((e) => e.civ) }, role: hitters[0].role, time: clock(first), units: { units: their } } });
       for (const p of players) {
         const army = armyAt(p, 2);
         const answer = army.find((u) => u.against.some((r) => hitters.some((e) => e.civ === r.civ))) ?? army.find((u) => u.why !== "core") ?? army[0];
         if (!answer) continue;
         const ready = clock(Math.max(60, first - 30));
-        threats.push({ key: EARLY.has(p.role) ? "earlyMeet" : "earlyHold", values: { civ: p.civ, units: { units: refs(p, [answer]), count: 5 }, time: ready } });
+        threats.push({ key: EARLY.has(p.role) ? "earlyMeet" : "earlyHold", against: hitCivs, values: { civ: p.civ, units: { units: refs(p, [answer]), count: 5 }, time: ready } });
       }
     }
     // 2. Their greedy players: our earliest player punishes them.
@@ -88,9 +90,10 @@ export function briefing(players: PlayerPlan[], enemies: PlayerPlan[], map?: Bri
       if (hunter)
         threats.push({
           key: "punish",
+          against: theirGreedy.map((e) => e.civ),
           values: { civs: { civs: theirGreedy.map((e) => e.civ) }, plan, civ: hunter.civ, time: clock((reach(hunter, 2) ?? 300) + 30), units: { units: refs(hunter, armyAt(hunter, 2).slice(0, 2)) } },
         });
-      else threats.push({ key: "punishNone", values: { civs: { civs: theirGreedy.map((e) => e.civ) }, plan } });
+      else threats.push({ key: "punishNone", against: theirGreedy.map((e) => e.civ), values: { civs: { civs: theirGreedy.map((e) => e.civ) }, plan } });
     }
     // 3. Each enemy's Castle army, and which of us answers it with what.
     const castle: { civs: string[]; units: Ref[]; answers: { civ: string; unit: Ref }[] }[] = [];
@@ -109,12 +112,12 @@ export function briefing(players: PlayerPlan[], enemies: PlayerPlan[], map?: Bri
         same.units.push({ civ: e.civ, id: core.id });
       } else castle.push({ civs: [e.civ], units: [{ civ: e.civ, id: core.id }], answers });
     }
-    for (const c of castle) threats.push({ key: "castleArmy", values: { civs: { civs: c.civs }, units: { units: c.units }, answers: { answers: c.answers } } });
+    for (const c of castle) threats.push({ key: "castleArmy", against: [...c.civs], values: { civs: { civs: c.civs }, units: { units: c.units }, answers: { answers: c.answers } } });
     // 4. Their trade: our cavalry raids it.
     const traders = enemies.filter((e) => CIV_PROFILES[e.civ]?.trade);
     const raider = players.map((p) => ({ p, u: armyAt(p, 3).find((u) => u.kind === "cav") })).find((x) => x.u);
     if (traders.length && raider && (!map || !map.features.includes("noTrade")))
-      threats.push({ key: "raidTrade", values: { civs: { civs: traders.map((e) => e.civ) }, civ: raider.p.civ, units: { units: refs(raider.p, [raider.u!]) } } });
+      threats.push({ key: "raidTrade", against: traders.map((e) => e.civ), values: { civs: { civs: traders.map((e) => e.civ) }, civ: raider.p.civ, units: { units: refs(raider.p, [raider.u!]) } } });
   }
 
   const actions: BriefLine[] = [];

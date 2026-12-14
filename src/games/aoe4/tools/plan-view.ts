@@ -128,6 +128,8 @@ export type PlanView = {
   ages: { label: string; cells: { civ: string; text: string; units: UnitView[] }[]; together: string[] }[];
   /** Against them: when they hit, with what, and who answers with what. */
   threats: string[];
+  /** The same lines grouped per enemy player (same order as `enemies`): "contre les Vikings…" (Martin, 14/12). */
+  threatsByEnemy: string[][];
   /** What 1DIFF recommends for the viewer from the played and won statistics, strongest first. */
   advice: string[];
   /** Tips from pros, casters and creators for this match-up, with the link to the video (shown as reminders in the overlay). */
@@ -138,7 +140,9 @@ export type PlanView = {
   map: { name: string; tags: string[]; layout: string; href: string; open: string } | null;
   labels: {
     plan: string; chance: string; chanceHow: string; eachEnemy: string; army: string; theirs: string; theirArmy: string; open: string; duty: string; armySource: string;
-    threats: string; together: string; actions: string;
+    threats: string; together: string; actions: string; answer: string;
+    /** "Contre les Vikings", one per enemy (same order as `enemies`). */
+    against: string[];
   };
 };
 
@@ -219,6 +223,8 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
       together: a.together.map(brief),
     })),
     threats: b.threats.map(brief),
+    // A line about several of them (they boom, same Castle army) goes under the first one it names only: no repeats.
+    threatsByEnemy: plan.enemies.map((_, i) => b.threats.filter((l) => plan.enemies.findIndex((x) => l.against?.includes(x.civ)) === i).map(brief)),
     advice,
     pros,
     actions: b.actions.map(brief),
@@ -247,6 +253,8 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
       threats: t("briefLabels.threats"),
       together: t("briefLabels.together"),
       actions: t("briefLabels.actions"),
+      answer: t("briefLabels.answer"),
+      against: plan.enemies.map((e) => t("briefLabels.against", { civ: civLabel(e.civ, lang) })),
       open: t("openPlan"),
       duty: t("duty"),
       armySource: t("armySource", { games: PRO_GAMES }),
