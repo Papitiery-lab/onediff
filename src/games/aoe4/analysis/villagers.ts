@@ -101,8 +101,23 @@ export function expectedVillagers(p: SummaryPlayer, t: number, events = townCent
  * expected: they are left out, which can only hide missing villagers, never invent them.
  */
 const UNIT_SECONDS: Record<string, number> = { mounted_villager: 35, gilded_villager: 23 };
-const FRENCH_SPEED = [1.15, 1.15, 1.2, 1.25];
-const SONG_SPEED = 1.33;
+export const FRENCH_SPEED = [1.15, 1.15, 1.2, 1.25];
+export const SONG_SPEED = 1.33;
+
+export type VillagerTimeNote = "french" | "song" | "falkr" | "pairs" | null;
+
+/**
+ * Seconds for one villager from a town center in ages I to IV, by civilization (aoe4world slug),
+ * the same rules as villagerTrainSeconds, for the encyclopedia (Martin, 14/12: the French villager
+ * read 19 s there, the raw data.aoe4world value, while the game trains one every 17-18 s).
+ */
+export function villagerSecondsByAge(civ: string): { ages: number[]; note: VillagerTimeNote } {
+  if (civ === "french") return { ages: FRENCH_SPEED.map((x) => Math.round((10 * VILLAGER_SECONDS) / x) / 10), note: "french" };
+  if (civ === "vikings") return { ages: [22, 22, 22, 22], note: "falkr" };
+  if (civ === "golden_horde") return { ages: [18.5, 18.5, 18.5, 18.5], note: "pairs" };
+  if (civ === "chinese" || civ === "zhu_xis_legacy") return { ages: [20, 20, 20, 20], note: "song" };
+  return { ages: [20, 20, 20, 20], note: null };
+}
 
 /** When an item of the build order (a dynasty, a saga, a landmark) first appears, or null. */
 const firstAt = (p: SummaryPlayer, test: RegExp) =>

@@ -272,7 +272,13 @@ type Candidate = {
   unit: string;
   title: string;
   detail: string;
+  /** Games of the week that meet it (GOAL_HITS by default). */
+  hits?: number;
+  /** Where it sits in the list of goals to pick. */
+  group?: GoalGroup;
 };
+
+export type GoalGroup = "eco" | "safety" | "onediff" | "volume";
 
 const median = (xs: number[]) => {
   if (!xs.length) return null;
@@ -332,6 +338,49 @@ function candidates(base: Assessment, recent: GameFacts[]): Candidate[] {
     // Only when the villagers are already safe (or not measured): then the army goes to hurting the opponent.
     out.push({ key: "pressure", family: "army", need: lost?.ref !== undefined && lost.score < 50 ? -100 : 0, measure: (f) => f.extra?.pressure ?? null, target: n, better: "higher", unit: "", title: tl(`${n} villageois adverses tués ou bloqués`, `${n} enemy villagers killed or held back`), detail: tl(`Raids et pression : tués, ou empêchés de sortir de leur centre-ville. Ta médiane : ${fr1(pm)}.`, `Raids and pressure: killed, or kept from coming out of their town center. Your median: ${pm}.`) });
   }
+
+  // Goals only picked by the player (Martin, 14/12, "à la sauce 1DIFF"): need far below, so the automatic choice never takes them.
+  const PICK_ONLY = -1000;
+  const values = (m: (f: GameFacts) => number | null | undefined) => recent.map(m).filter((v): v is number => typeof v === "number");
+  const teamGames = recent.filter((f) => f.extra?.teamGame);
+
+  const ratings = values((f) => f.extra?.rating);
+  const rm = median(ratings);
+  if (rm !== null && ratings.length >= 3) {
+    const n = Math.min(95, Math.round(rm) + 5);
+    out.push({ key: "rating", family: "eco", group: "onediff", need: PICK_ONLY, measure: (f) => f.extra?.rating ?? null, target: n, better: "higher", unit: "", title: tl(`Note 1DIFF de ${n} ou plus`, `1DIFF rating of ${n} or more`), detail: tl(`Ta note moyenne plus 5 points. Ta médiane : ${Math.round(rm)}.`, `Your usual rating plus 5 points. Your median: ${Math.round(rm)}.`) });
+  }
+  if (teamGames.length >= 3) {
+    out.push({ key: "mvp", family: "army", group: "onediff", need: PICK_ONLY, hits: 2, measure: (f) => (f.extra?.teamGame && f.extra.mvp !== undefined ? (f.extra.mvp ? 1 : 0) : null), target: 1, better: "higher", unit: "", title: tl("MVP de ton équipe 2 fois", "Your team's MVP twice"), detail: tl("Le MVP 1DIFF : le plus d'impact (unités tuées, bâtiments, récolte) dans l'équipe gagnante. Parties en équipe seulement.", "The 1DIFF MVP: the most impact (units killed, buildings, gathering) in the winning team. Team games only.") });
+    out.push({ key: "impactShare", family: "army", group: "onediff", need: PICK_ONLY, measure: (f) => (f.extra?.teamGame && typeof f.extra.impactShare === "number" ? Math.round(100 * f.extra.impactShare) : null), target: 35, better: "higher", unit: "%", title: tl("35 % de l'impact de ton équipe", "35% of your team's impact"), detail: tl("Ta part des points d'impact de l'équipe (tableau de fin de partie). Parties en équipe seulement.", "Your share of the team's impact points (end-of-game table). Team games only.") });
+  }
+  const feudals = recent.map((f) => f.feudalAt).filter((v): v is number => typeof v === "number");
+  const fm = median(feudals);
+  if (fm !== null && feudals.length >= 3) {
+    const n = Math.max(150, Math.round(fm) - 15);
+    const clock = (t: number) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+    out.push({ key: "feudal", family: "eco", group: "eco", need: PICK_ONLY, measure: (f) => f.feudalAt, target: n, better: "lower", unit: "time", title: tl(`Féodal avant ${clock(n)}`, `Feudal before ${clock(n)}`), detail: tl(`15 secondes de mieux que d'habitude. Ta médiane : ${clock(Math.round(fm))}.`, `15 seconds better than usual. Your median: ${clock(Math.round(fm))}.`) });
+  }
+  if (values((f) => f.extra?.idle).length >= 3)
+    out.push({ key: "idle", family: "eco", group: "eco", need: PICK_ONLY, measure: (f) => f.extra?.idle ?? null, target: 10, better: "lower", unit: "%", title: tl("Centre-ville actif : moins de 10 % de temps mort", "Busy town center: under 10% idle time"), detail: tl("Le temps sans villageois en production, avant 10:00 ou ton 60e villageois.", "Time with no villager in production, before 10:00 or your 60th villager.") });
+  if (values((f) => f.extra?.aggressor === undefined ? undefined : 1).length >= 3)
+    out.push({ key: "aggressor", family: "army", group: "onediff", need: PICK_ONLY, hits: 2, measure: (f) => (f.extra?.aggressor === undefined ? null : f.extra.aggressor ? 1 : 0), target: 1, better: "higher", unit: "", title: tl("Le titre « L'agresseur » 2 fois", "The \"Aggressor\" title twice"), detail: tl("La plus forte pression de la partie avant 14:00 : villageois et bâtiments détruits, unités tuées, villageois empêchés de sortir.", "The strongest pressure of the game before 14:00: villagers and buildings destroyed, units killed, villagers kept from coming out.") });
+
+  // Keeping villagers alive and spending what you gather (Martin, 14/12).
+  if (values((f) => f.extra?.vLost10).length >= 3)
+    out.push({ key: "vLost10", family: "army", group: "safety", need: PICK_ONLY, measure: (f) => f.extra?.vLost10 ?? null, target: 0, better: "lower", unit: "", title: tl("Aucun villageois perdu avant 10:00", "No villager lost before 10:00"), detail: tl("Tours, cloche et murets aux ressources : le début de partie sans perte.", "Towers, the bell and small walls at the resources: an opening with no losses.") });
+  const lostAll = values((f) => f.extra?.vLost);
+  const lm = median(lostAll);
+  if (lm !== null && lostAll.length >= 3) {
+    const n = Math.max(2, Math.floor(lm * 0.75));
+    out.push({ key: "vLostGame", family: "army", group: "safety", need: PICK_ONLY, measure: (f) => f.extra?.vLost ?? null, target: n, better: "lower", unit: "", title: tl(`Au plus ${n} villageois perdus sur la partie`, `At most ${n} villagers lost in the game`), detail: tl(`Un quart de moins que d'habitude. Ta médiane : ${fr1(lm)}.`, `A quarter fewer than usual. Your median: ${Math.round(lm * 10) / 10}.`) });
+  }
+  const spent = values((f) => f.extra?.spent);
+  const sm = median(spent);
+  if (sm !== null && spent.length >= 3) {
+    const n = Math.min(97, Math.max(85, Math.round(sm) + 3));
+    out.push({ key: "spent", family: "eco", group: "eco", need: PICK_ONLY, measure: (f) => f.extra?.spent ?? null, target: n, better: "higher", unit: "%", title: tl(`Dépenser ${n} % de ce que tu récoltes`, `Spend ${n}% of what you gather`), detail: tl(`Tout ce qui dort en réserve à la fin ne t'a pas servi. Ta médiane : ${Math.round(sm)} %.`, `Whatever sits in your bank at the end did nothing for you. Your median: ${Math.round(sm)}%.`) });
+  }
   return out;
 }
 
@@ -340,46 +389,94 @@ const meets = (c: { measure: (f: GameFacts) => number | null; target: number; be
   return v === null ? null : c.better === "lower" ? v <= c.target : v >= c.target;
 };
 
+/** Goals a player can pick instead of the automatic ones (Martin, 14/12): the skill goals, the civ challenge, the volume goal. */
+export const PICKABLE_GOALS = ["v15", "income10", "bank", "spent", "villagers", "idle", "feudal", "vLost10", "vLost20", "vLostGame", "pressure", "rating", "mvp", "impactShare", "aggressor", "civ", "volume"] as const;
+export type PickableGoal = (typeof PICKABLE_GOALS)[number];
+export const PICKS_MAX = 3;
+export const isPickableGoal = (k: unknown): k is PickableGoal => typeof k === "string" && (PICKABLE_GOALS as readonly string[]).includes(k);
+
+const VOLUME = 10;
+
+function skillGoal(c: Candidate, weekOldest: GameFacts[], recentOldest: GameFacts[]): Goal {
+  const results = weekOldest.map((f) => meets(c, f)).filter((r): r is boolean => r !== null);
+  const n = results.filter(Boolean).length;
+  const hits = c.hits ?? GOAL_HITS;
+  return {
+    key: c.key,
+    title: c.title,
+    detail: c.detail,
+    target: hits,
+    progress: Math.min(n, hits),
+    done: n >= hits,
+    results,
+    curve: { values: recentOldest.map(c.measure).filter((v): v is number => v !== null), limit: c.target, better: c.better, unit: c.unit },
+  };
+}
+
+function civGoal(challenge: CivChallenge): Goal {
+  return {
+    key: "civ",
+    title: tl(`${challenge.next} parties en ${challenge.civilization}`, `${challenge.next} games in ${challenge.civilization}`),
+    detail: tl(`Défi de civilisation, palier suivant après ${challenge.previous || tl("le début", "the start")}.`, `Civilization challenge, next tier after ${challenge.previous || tl("le début", "the start")}.`),
+    target: challenge.next,
+    progress: Math.min(challenge.games, challenge.next),
+    done: challenge.games >= challenge.next,
+  };
+}
+
+const volumeGoal = (week: AccountGame[]): Goal => ({
+  key: "volume",
+  title: tl(`${VOLUME} parties cette semaine`, `${VOLUME} games this week`),
+  detail: tl("La régularité fait progresser plus vite que les grosses sessions.", "Consistency makes you improve faster than big sessions."),
+  target: VOLUME,
+  progress: Math.min(week.length, VOLUME),
+  done: week.length >= VOLUME,
+});
+
+/** The goals the player can pick this week, with their title as they would read (those with no data yet are left out). */
+export function goalCatalog(base: Assessment, facts: FactsById, challenge: CivChallenge | null, recent: AccountGame[] = []): { key: PickableGoal; title: string; group: GoalGroup }[] {
+  const recentOldest = recent.map((g) => facts.get(g.game.game_id)).filter((f): f is GameFacts => !!f).reverse();
+  const all = candidates(base, recentOldest);
+  return PICKABLE_GOALS.flatMap((key): { key: PickableGoal; title: string; group: GoalGroup }[] => {
+    if (key === "civ") return challenge ? [{ key, title: civGoal(challenge).title, group: "volume" }] : [];
+    if (key === "volume") return [{ key, title: volumeGoal([]).title, group: "volume" }];
+    const c = all.find((x) => x.key === key);
+    return c ? [{ key, title: c.title, group: c.group ?? (c.family === "eco" ? "eco" : "safety") }] : [];
+  });
+}
+
 /**
  * Three goals for the week (Martin, 14/12): one on the economy, one on the army, both where the player is furthest
  * from the winners of their rank, each met in 3 games of the week; then the civilization challenge (or a volume
  * goal). Each skill goal is followed game by game, with its curve over the recent games.
+ * `picked`: the goals the player chose (at most 3, in their order); a pick with no data this week is replaced by an
+ * automatic goal, so the week always shows 3.
  */
-export function weeklyGoals(base: Assessment, week: AccountGame[], facts: FactsById, challenge: CivChallenge | null, recent: AccountGame[] = []): Goal[] {
+export function weeklyGoals(base: Assessment, week: AccountGame[], facts: FactsById, challenge: CivChallenge | null, recent: AccountGame[] = [], picked: string[] = []): Goal[] {
   const weekOldest = week.map((g) => facts.get(g.game.game_id)).filter((f): f is GameFacts => !!f).reverse();
   const recentOldest = recent.map((g) => facts.get(g.game.game_id)).filter((f): f is GameFacts => !!f).reverse();
   const all = candidates(base, recentOldest);
   const goals: Goal[] = [];
+  const add = (g: Goal | null) => {
+    if (g && goals.length < 3 && !goals.some((x) => x.key === g.key)) goals.push(g);
+  };
+  for (const key of picked.filter(isPickableGoal).slice(0, PICKS_MAX)) {
+    if (key === "civ") add(challenge ? civGoal(challenge) : null);
+    else if (key === "volume") add(volumeGoal(week));
+    else {
+      const c = all.find((x) => x.key === key);
+      add(c ? skillGoal(c, weekOldest, recentOldest) : null);
+    }
+  }
   for (const family of ["eco", "army"] as const) {
+    if (goals.length >= 3) break;
+    // With picks, an automatic goal fills a gap only in a family the player has not picked from.
+    if (goals.some((g) => all.find((c) => c.key === g.key)?.family === family)) continue;
     const c = all.filter((x) => x.family === family).sort((a, b) => b.need - a.need)[0];
-    if (!c) continue;
-    const results = weekOldest.map((f) => meets(c, f)).filter((r): r is boolean => r !== null);
-    const n = results.filter(Boolean).length;
-    goals.push({
-      key: c.key,
-      title: c.title,
-      detail: c.detail,
-      target: GOAL_HITS,
-      progress: Math.min(n, GOAL_HITS),
-      done: n >= GOAL_HITS,
-      results,
-      curve: { values: recentOldest.map(c.measure).filter((v): v is number => v !== null), limit: c.target, better: c.better, unit: c.unit },
-    });
+    if (c) add(skillGoal(c, weekOldest, recentOldest));
   }
-
-  if (challenge) {
-    goals.push({
-      key: "civ",
-      title: tl(`${challenge.next} parties en ${challenge.civilization}`, `${challenge.next} games in ${challenge.civilization}`),
-      detail: tl(`Défi de civilisation, palier suivant après ${challenge.previous || tl("le début", "the start")}.`, `Civilization challenge, next tier after ${challenge.previous || tl("le début", "the start")}.`),
-      target: challenge.next,
-      progress: Math.min(challenge.games, challenge.next),
-      done: challenge.games >= challenge.next,
-    });
-  }
-  const volume = 10;
-  if (goals.length < 3)
-    goals.push({ key: "volume", title: tl(`${volume} parties cette semaine`, `${volume} games this week`), detail: tl("La régularité fait progresser plus vite que les grosses sessions.", "Consistency makes you improve faster than big sessions."), target: volume, progress: Math.min(week.length, volume), done: week.length >= volume });
+  if (challenge) add(civGoal(challenge));
+  if (goals.length < 3) add(volumeGoal(week));
   return goals.slice(0, 3);
 }
 

@@ -209,4 +209,25 @@ export const SCHEMA = [
     saved_at timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (user_id, id)
   )`,
+  // Personal goals a player sets on the progress page, e.g. "50 games of Joan of Arc from 14/12" (Martin, 14/12).
+  // kind "civ_games": `target` games of `civ` played since `since`, every mode and ladder, on all own accounts.
+  `CREATE TABLE IF NOT EXISTS user_goals (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    game text NOT NULL,
+    kind text NOT NULL DEFAULT 'civ_games' CHECK (kind IN ('civ_games')),
+    civ text NOT NULL,
+    target integer NOT NULL CHECK (target BETWEEN 1 AND 1000),
+    since timestamptz NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT now()
+  )`,
+  `CREATE INDEX IF NOT EXISTS user_goals_user ON user_goals(user_id, game)`,
+  // The weekly goals a player picked instead of the automatic ones (keys of PICKABLE_GOALS, comma-separated, at most 3).
+  `CREATE TABLE IF NOT EXISTS user_goal_picks (
+    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    game text NOT NULL,
+    keys text NOT NULL,
+    updated_at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (user_id, game)
+  )`,
 ];

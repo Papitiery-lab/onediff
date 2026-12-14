@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Accueil", "Home"),
+        items: [
+          b("Les raccourcis sous la recherche suivent tes jeux liés ; sans compte, ils mélangent les jeux ouverts, avec l'icône du jeu.", "The shortcuts under the search follow your linked games; without an account they mix the open games, each with its icon."),
+        ],
+      },
+      {
         title: b("Tout le site", "Whole site"),
         items: [
           b("Un fil d'Ariane sur les pages, un plan du site et des règles d'exploration revus pour que Google trouve mieux les pages utiles.", "Breadcrumbs on pages, a revised sitemap and crawl rules so Google finds the useful pages more easily."),
@@ -35,6 +41,10 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
+          b("Objectifs de la semaine : 1DIFF les choisit toujours pour toi, mais tu peux maintenant cocher jusqu'à 3 objectifs dans une liste. Ils restent sur ton compte d'une semaine à l'autre. Nouveaux objectifs au choix : note 1DIFF, MVP de l'équipe, part de l'impact, titre « L'agresseur », Féodal plus tôt, centre-ville sans temps mort, aucun villageois perdu avant 10:00, moins de villageois perdus sur la partie, dépenser ce que tu récoltes.", "Weekly goals: 1DIFF still picks them for you, but you can now tick up to 3 goals from a list. They stay on your account from week to week. New goals to pick: 1DIFF rating, team MVP, share of the impact, the \"Aggressor\" title, earlier Feudal, a town center that never idles, no villager lost before 10:00, fewer villagers lost in the game, spending what you gather."),
+          b("Encyclopédie : prix corrigés là où les données brutes oubliaient un bonus de civilisation. Jeanne d'Arc (technologies économiques -35 %), Maison de Lancastre (navires -10 %), Templiers (engins et atelier de siège -25 % de bois), Saint-Empire (emplacements -20 %, technologies d'université -10 %), Ordre du Dragon (emplacements -20 %), Écossais (meurtrières de port -50 %), Héritage de Zhu Xi (monuments -15 %).", "Encyclopedia: prices fixed where the raw data missed a civilization bonus. Joan of Arc (economic technologies -35%), House of Lancaster (ships -10%), Knights Templar (siege engines and workshop -25% wood), Holy Roman Empire (emplacements -20%, university technologies -10%), Order of the Dragon (emplacements -20%), Scots (dock arrowslits -50%), Zhu Xi's Legacy (landmarks -15%)."),
+          b("Encyclopédie : le villageois affiche maintenant son vrai temps de production par civilisation et par âge. Les Français en sortent un toutes les 17 s environ (et non 19 s comme l'indiquaient les données brutes), jusqu'à 16 s à l'âge impérial.", "Encyclopedia: the villager now shows its real training time by civilization and by age. The French get one about every 17 s (not 19 s as the raw data said), down to 16 s in the Imperial Age."),
+          b("Ma progression : nouvelle rubrique « Mes objectifs ». Fixe-toi un défi, par exemple 50 parties de Jeanne d'Arc à partir d'aujourd'hui, tous modes confondus et sur tous tes comptes. Tu suis le compteur, tes victoires et tes villageois perdus en moyenne.", "My progress: a new \"My goals\" section. Set yourself a challenge, for example 50 Joan of Arc games from today, every mode and all your accounts. You follow the count, your wins and your average villagers lost."),
           b("Les conseils tirés des vidéos de créateurs passent de 866 à 2 919, pour l'analyse de partie et l'overlay.", "Tips taken from creator videos grow from 866 to 2,919, for the match analysis and the overlay."),
           b("Ton profil et celui d'un autre joueur ont les mêmes rubriques, dans le même ordre : Profil, Progression, Parties, Partie en cours, Statistiques, Historique de classement. Seule différence : sur le tien, tes comptes s'additionnent.", "Your profile and another player's have the same sections, in the same order: Profile, Progress, Games, Live game, Statistics, Rating history. The only difference: on yours, your accounts add up."),
           b("Ma progression : tes comptes sont dans la ligne « Tous mes comptes », et solo, équipe et saisons passées sont côte à côte sur ordinateur.", "My progress: your accounts sit in the \"All my accounts\" line, and solo, team and past seasons are side by side on computer."),
