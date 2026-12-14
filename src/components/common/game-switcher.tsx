@@ -72,11 +72,12 @@ function Switcher({ path, extras }: { path: string; extras?: ReactNode }) {
         aria-label={t(open ? "closeGames" : "openGames")}
         title={t("games")}
         className={cn(
-          "grid size-[38px] place-items-center rounded-full border border-border bg-card/60 text-foreground transition-[color,border-color,box-shadow] hover:border-info hover:text-info-text",
+          "inline-flex h-[38px] min-w-[38px] items-center justify-center gap-2 rounded-full border border-border bg-card/60 text-foreground transition-[color,border-color,box-shadow] hover:border-info hover:text-info-text",
           open && "border-info text-info-text shadow-[0_0_0_3px_color-mix(in_oklab,var(--info)_25%,transparent)]",
         )}
       >
         {open ? <X className="size-[18px]" aria-hidden /> : <LayoutGrid className="size-[18px]" aria-hidden />}
+        <span className="hidden pr-1 text-sm font-semibold md:inline">{t("games")}</span>
       </button>
       {open && (
         <nav

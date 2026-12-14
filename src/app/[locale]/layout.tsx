@@ -8,6 +8,7 @@ import { AccountIndicator, AccountSlot } from "@/components/common/account-indic
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { cn } from "@/lib/utils";
+import { Breadcrumbs } from "@/components/common/breadcrumbs";
 import { ThemeToggle, themeScript } from "@/components/common/theme-toggle";
 import { GameSwitcher } from "@/components/common/game-switcher";
 import { GameRail } from "@/components/common/game-rail";
@@ -146,6 +147,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
         <main id="contenu" tabIndex={-1} className="relative isolate focus:outline-none mx-auto w-full max-w-5xl xl:max-w-6xl 2xl:max-w-7xl min-h-svh flex-1 px-4 py-10">
           {/* min-h-svh: the footer starts below the screen, so pages that stream in never push it (layout shift, Speed Insights). */}
           <PageBackdrop />
+          <Suspense fallback={null}>
+            <Breadcrumbs />
+          </Suspense>
           {children}
         </main>
         <footer className="stripes-above mt-3 px-4 py-8 text-xs text-muted-foreground">
