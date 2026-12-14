@@ -1,0 +1,1037 @@
+[
+ {
+  "video": "AryptHpzxTg",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Calculer si un raid de chevalier est rentable",
+  "context": "Français contre Byzantins, raids de chevaliers en âge 2",
+  "steps": [],
+  "fr": "Perdre un chevalier (environ 240 ressources) pour tuer un villageois (50) laisse un écart d'environ 200. Avec un villageois qui récolte autour de 40 ressources par minute, il faut environ cinq minutes pour que l'échange devienne rentable : c'est trop long, l'adversaire a le temps de prendre l'avantage.",
+  "en": "Losing a knight (about 240 resources) to kill a villager (50) leaves a gap of about 200. With a villager gathering around 40 per minute, it takes about five minutes for the trade to pay off, which is too long: the opponent gets time to take the lead.",
+  "tags": [
+   "raid",
+   "chevalier",
+   "villageois",
+   "rentabilite",
+   "francais",
+   "byzantins"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "AryptHpzxTg",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Garder l'éclaireur devant la base adverse pour voir sortir le chevalier",
+  "context": "Byzantins contre Français, début de partie",
+  "steps": [],
+  "fr": "Laisse ton éclaireur juste devant la base adverse pour voir précisément quand le premier chevalier sort. Dès qu'il sort, tu sais si tu peux rester sur les ressources exposées ou s'il faut construire ta caserne et produire des piquiers.",
+  "en": "Keep your scout right in front of the enemy base to see exactly when the first knight comes out. As soon as it does, you know whether you can stay on exposed resources or must build your barracks and make spearmen.",
+  "tags": [
+   "eclaireur",
+   "scouting",
+   "chevalier",
+   "byzantins",
+   "francais"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "AryptHpzxTg",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Utiliser l'activable défensif des citernes byzantines",
+  "context": "Byzantins, citernes, contre les raids de chevaliers",
+  "steps": [],
+  "fr": "Relier les citernes entre elles fait monter le niveau d'eau, qui augmente les bonus de récolte. La citerne propose aussi un activable défensif (environ toutes les 120 secondes) qui donne +2 d'armure et des dégâts en plus aux villageois pendant quelques secondes : à garder pour encaisser un raid de chevaliers.",
+  "en": "Connecting cisterns raises the water level, which boosts gathering bonuses. The cistern also has a defensive ability (about every 120 seconds) giving villagers +2 armor and extra damage for a few seconds: keep it to absorb a knight raid.",
+  "tags": [
+   "byzantins",
+   "citerne",
+   "defense",
+   "villageois",
+   "raid"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "AryptHpzxTg",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Retirer le mur de boucliers des limitanei face aux chevaliers",
+  "context": "Byzantins, limitanei contre chevaliers et quelques archers",
+  "steps": [],
+  "fr": "Le mur de boucliers des limitanei réduit les dégâts à distance de 30 % mais coûte 25 % de vitesse de déplacement et 25 % de vitesse d'attaque. Quand tu combats surtout des chevaliers avec peu d'archers en face, enlève le bouclier pour taper plus vite et tuer les chevaliers.",
+  "en": "The limitanei shield wall cuts ranged damage by 30% but costs 25% movement speed and 25% attack speed. When you mostly fight knights with few enemy archers, drop the shield to hit faster and kill the knights.",
+  "tags": [
+   "byzantins",
+   "limitanei",
+   "mur-de-boucliers",
+   "chevalier",
+   "micro"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "AryptHpzxTg",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Murer entre les forêts contre les raids de chevaliers",
+  "context": "Carte ouverte, Byzantins contre Français",
+  "steps": [],
+  "fr": "Les murs sont sous-utilisés : un mur entre deux forêts empêche les chevaliers de s'échapper ou de passer pour raider. Sur une carte ouverte, murer autour du bois principal et du côté des ressources arrière rend la base beaucoup plus sûre pour un coût modéré.",
+  "en": "Walls are underused: a wall between two forests stops knights from escaping or slipping in to raid. On an open map, walling around your main wood and back resources makes your base much safer for a moderate cost.",
+  "tags": [
+   "murs",
+   "raid",
+   "chevalier",
+   "defense",
+   "byzantins"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "AryptHpzxTg",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Avant-postes byzantins pour la vision",
+  "context": "Byzantins, milieu de partie",
+  "steps": [],
+  "fr": "En plaçant des avant-postes un peu partout, le Byzantin a une large vision de la carte : il voit arriver les raids et peut placer son armée du bon côté à l'avance.",
+  "en": "By spreading outposts around, the Byzantine player gets wide map vision: he sees raids coming and can position his army on the right side in advance.",
+  "tags": [
+   "byzantins",
+   "avant-poste",
+   "vision",
+   "defense"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "AryptHpzxTg",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Ne pas garder d'or en banque quand on défend",
+  "context": "Général, défense contre une pression",
+  "steps": [],
+  "fr": "Accumuler plusieurs centaines d'or sans le dépenser pendant que l'adversaire attaque est une erreur : ces ressources doivent devenir des unités pour se défendre.",
+  "en": "Sitting on several hundred unspent gold while the opponent is attacking is a mistake: those resources must become units to defend.",
+  "tags": [
+   "economie",
+   "ressources-en-banque",
+   "defense",
+   "erreur"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "AryptHpzxTg",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Ne pas sacrifier son armée en lançant l'âge 3",
+  "context": "Français contre Byzantins, passage à l'âge 3",
+  "steps": [],
+  "fr": "Pendant que tu montes à l'âge 3, garde ton armée en vie et joue le tempo : la jeter dans un mauvais combat (chevaliers dans des piquiers) annule l'avantage que tu avais. Attends d'avoir l'âge et les technologies avant de reprendre le combat.",
+  "en": "While you are going up to Age 3, keep your army alive and play for tempo: throwing it into a bad fight (knights into spearmen) wastes the lead you had. Wait for the age and upgrades before fighting again.",
+  "tags": [
+   "age3",
+   "tempo",
+   "armee",
+   "erreur",
+   "francais"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "AryptHpzxTg",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Investir dans les technologies économiques quand on mène",
+  "context": "Général, avance économique nette",
+  "steps": [],
+  "fr": "Quand tu as une grosse avance (beaucoup de villageois adverses tués), profite-en pour payer les améliorations économiques de récolte (minage, etc.) jusqu'au niveau 3 : ton économie s'envole et l'adversaire ne peut plus rattraper.",
+  "en": "When you have a big lead (many enemy villagers killed), use it to buy the gathering upgrades (mining, etc.) up to level 3: your economy takes off and the opponent can no longer catch up.",
+  "tags": [
+   "economie",
+   "technologies",
+   "avance"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "N33tMOecgPs",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Rush samouraï contre les villageois archers de Lancastre",
+  "context": "Japonais contre Lancastre (ou Anglais), âge 1",
+  "steps": [
+   "Ne pas faire de rush piquier : les villageois anglais et de Lancastre tirent à l'arc et le tuent vite",
+   "Envoyer un samouraï à la place",
+   "Ses 3 d'armure à distance réduisent une flèche de villageois de 5 à 2 dégâts",
+   "Son armure déviatrice annule le premier coup : il faut environ 51 flèches pour le tuer",
+   "L'utiliser pour gêner l'or ou la pierre adverse"
+  ],
+  "fr": "Contre Lancastre ou Anglais, un rush piquier se fait abattre par les villageois archers. Le samouraï, lui, ne prend que 2 dégâts par flèche et annule le premier coup grâce à son armure déviatrice : il faut une cinquantaine de flèches pour le tuer.",
+  "en": "Against Lancaster or English, a spearman rush gets shot down by archer villagers. The samurai only takes 2 damage per arrow and negates the first hit with its deflective armor: it takes about fifty arrows to kill it.",
+  "tags": [
+   "japonais",
+   "lancastre",
+   "anglais",
+   "samourai",
+   "rush",
+   "villageois"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "N33tMOecgPs",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Lancastre se prête au fast âge 3",
+  "context": "Lancastre, début de partie",
+  "steps": [],
+  "fr": "Lancastre commence avec quatre moutons de plus et récolte les moutons 20 % plus vite : c'est une civilisation qui peut se permettre de passer rapidement à l'âge 3.",
+  "en": "Lancaster starts with four extra sheep and gathers sheep 20% faster: it is a civ that can afford a fast Age 3.",
+  "tags": [
+   "lancastre",
+   "fast-castle",
+   "age3",
+   "moutons"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "N33tMOecgPs",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Ne pas s'enfermer contre le Japonais sur carte hybride",
+  "context": "Lancastre contre Japonais, carte hybride avec lacs",
+  "steps": [
+   "Ne pas jouer château et tour blanche puis rester dans sa base",
+   "Contester l'eau : chaque lac a plusieurs bancs de poissons, une grosse source de nourriture",
+   "Garder le contrôle de la carte pour gêner les reliques adverses",
+   "Sinon le Japonais passe vite à l'âge 3, prend toutes les reliques et pose un deuxième centre-ville"
+  ],
+  "fr": "Sur une carte avec de l'eau, se replier derrière un château et une tour blanche laisse au Japonais la pêche, les reliques et un deuxième centre-ville. Il faut jouer le contrôle de la carte et de l'eau.",
+  "en": "On a map with water, turtling behind a castle and a white tower hands the Japanese the fishing, the relics and a second town center. You must play for map and water control.",
+  "tags": [
+   "lancastre",
+   "japonais",
+   "carte-hybride",
+   "peche",
+   "controle-de-carte",
+   "reliques"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "N33tMOecgPs",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Patrouiller pour annuler les ports adverses",
+  "context": "Carte hybride, début de partie",
+  "steps": [],
+  "fr": "Mets une unité (piquier ou homme d'armes) en patrouille près des emplacements de port adverses : dès qu'un port est en construction, elle le voit et le fait annuler.",
+  "en": "Set a unit (spearman or man-at-arms) on patrol near the enemy's dock spots: as soon as a dock is being built, it spots it and forces a cancel.",
+  "tags": [
+   "port",
+   "patrouille",
+   "carte-hybride",
+   "controle-de-carte"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "N33tMOecgPs",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Contrer les onna-musha",
+  "context": "Lancastre contre Japonais, âge 3",
+  "steps": [
+   "Faire des arbalétriers : seuls, ils tuent bien les onna-musha",
+   "Si tu fais des yeomen, en faire une dizaine, pas cinq, sinon la technologie vétéran ne vaut pas son prix",
+   "Répartir les lancers de dagues des hommes d'armes sur des onna-musha différents"
+  ],
+  "fr": "Les arbalétriers suffisent à tuer les onna-musha. Les yeomen n'ont d'intérêt qu'en nombre (une dizaine) : payer la technologie vétéran pour cinq unités coûte trop cher.",
+  "en": "Crossbowmen alone handle onna-musha well. Yeomen are only worth it in numbers (about ten): paying the veteran upgrade for five units is too expensive.",
+  "tags": [
+   "lancastre",
+   "japonais",
+   "onna-musha",
+   "arbaletrier",
+   "yeomen"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "N33tMOecgPs",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Les manoirs réduisent le coût des yeomen",
+  "context": "Lancastre, production de yeomen au château",
+  "steps": [],
+  "fr": "Chaque manoir réduit le coût des yeomen : avec plusieurs manoirs, produire un groupe d'une douzaine de yeomen revient nettement moins cher, l'équivalent de deux ou trois unités gratuites.",
+  "en": "Each manor lowers the cost of yeomen: with several manors, producing a batch of a dozen yeomen is much cheaper, worth two or three free units.",
+  "tags": [
+   "lancastre",
+   "manoir",
+   "yeomen",
+   "economie"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "N33tMOecgPs",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Onna-musha : porte-étendard de cavalerie, géré à part",
+  "context": "Japonais, armée d'onna-musha",
+  "steps": [],
+  "fr": "Les onna-musha se produisent au camp de tir à l'arc mais ce sont des unités montées : c'est le porte-étendard de cavalerie qui les renforce, pas celui des yumi. Contrôle-le séparément, sinon il fonce avec l'armée et meurt.",
+  "en": "Onna-musha are made at the archery range but they are mounted units: the cavalry banner bearer boosts them, not the yumi one. Control it separately or it charges in with the army and dies.",
+  "tags": [
+   "japonais",
+   "onna-musha",
+   "porte-etendard",
+   "micro"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "N33tMOecgPs",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Japonais : cavalerie légère et porte-étendard en âge 2",
+  "context": "Japonais, âge 2",
+  "steps": [],
+  "fr": "Une option sous-estimée avec le Japonais : jouer l'âge 2 avec de la cavalerie légère et le porte-étendard de cavalerie. Cela fait beaucoup de dégâts, sauf si l'adversaire joue beaucoup de piquiers.",
+  "en": "An underrated Japanese option: play Age 2 with light cavalry and the cavalry banner bearer. It deals a lot of damage unless the opponent goes heavy on spearmen.",
+  "tags": [
+   "japonais",
+   "cavalerie-legere",
+   "porte-etendard",
+   "age2"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "N33tMOecgPs",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Ne pas quitter une position forte avec son armée",
+  "context": "Lancastre contre Japonais, armée plus faible en valeur",
+  "steps": [],
+  "fr": "Quand ton armée est moins nombreuse, reste collé à ta tour ou ton château : aller combattre au milieu (par exemple sur un lieu sacré) loin de cette protection te fait écraser par l'armée adverse.",
+  "en": "When your army is smaller, stay right next to your tower or castle: going to fight in the middle (for example on a sacred site) away from that cover gets you crushed by the enemy army.",
+  "tags": [
+   "positionnement",
+   "armee",
+   "defense",
+   "erreur",
+   "lieu-sacre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "N33tMOecgPs",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Lancastre : poser les fermes autour des manoirs",
+  "context": "Lancastre, transition vers les fermes",
+  "steps": [],
+  "fr": "Avec du bois en banque et des manoirs posés, place tes fermes autour des manoirs plutôt que d'aller chercher de la nourriture risquée au milieu de la carte. Sinon, mure un peu ta base et récolte les baies de l'arrière.",
+  "en": "With wood banked and manors down, place your farms around the manors instead of chasing risky food in the middle of the map. Otherwise, wall part of your base and gather the back berries.",
+  "tags": [
+   "lancastre",
+   "manoir",
+   "fermes",
+   "economie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "O5w2m2NL0Kw",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Chinois : relever les impôts souvent",
+  "context": "Chinois, impôts et Académie impériale",
+  "steps": [],
+  "fr": "Les dépôts, technologies et unités génèrent des impôts que l'officier transforme en or. Un moulin sous l'influence de l'Académie impériale génère deux fois plus d'impôts : passe le récupérer régulièrement au lieu de laisser 60 à 80 d'impôts s'accumuler.",
+  "en": "Deposits, techs and units generate taxes that the official turns into gold. A mill under the Imperial Academy's influence generates double taxes: collect it regularly instead of letting 60 to 80 tax pile up.",
+  "tags": [
+   "chinois",
+   "impots",
+   "academie-imperiale",
+   "officier",
+   "economie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "O5w2m2NL0Kw",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Éclaireurs professionnels : moins remboursés en Zhu Xi",
+  "context": "Chinois et Zhu Xi, choix de la technologie d'éclaireurs professionnels",
+  "steps": [],
+  "fr": "La technologie d'éclaireurs professionnels coûte cher. Le Chinois sous l'Académie impériale en récupère deux fois plus en impôts que le Zhu Xi. Ne pas la prendre libère des ressources pour avoir plus d'armée que l'adversaire.",
+  "en": "The professional scouts tech is expensive. Chinese under the Imperial Academy get twice as much back in taxes as Zhu Xi. Skipping it frees resources to have more army than the opponent.",
+  "tags": [
+   "chinois",
+   "zhu-xi",
+   "eclaireurs-professionnels",
+   "impots"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "O5w2m2NL0Kw",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Placer la Barbacane du Soleil sur la chasse et l'or",
+  "context": "Chinois, dynastie Song, âge 2",
+  "steps": [],
+  "fr": "Construis la Barbacane du Soleil sur une position avec sanglier, cerfs et or : elle protège ces ressources. La dynastie Song produit les villageois en 15 secondes au lieu de 20, ce qui paie sur le long terme si tu tiens le début.",
+  "en": "Build the Barbican of the Sun on a spot with boar, deer and gold: it protects those resources. The Song dynasty produces villagers in 15 seconds instead of 20, which pays off long term if you survive the early game.",
+  "tags": [
+   "chinois",
+   "barbacane",
+   "dynastie-song",
+   "villageois",
+   "chasse"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "O5w2m2NL0Kw",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Toujours placer le moulin à l'arrière",
+  "context": "Général, placement des bâtiments de dépôt",
+  "steps": [],
+  "fr": "Mets toujours ton moulin (et les fermes) derrière ta base. Si tu te fais attaquer, tes villageois restent à l'abri et continuent à récolter ; un moulin devant te coûte de l'inactivité et des villageois morts.",
+  "en": "Always put your mill (and farms) behind your base. If you get attacked, your villagers stay safe and keep gathering; a mill in front costs you idle time and dead villagers.",
+  "tags": [
+   "moulin",
+   "placement",
+   "defense",
+   "economie",
+   "erreur"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "O5w2m2NL0Kw",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Zhu Xi : gardes du palais contre l'armée chinoise d'âge 2",
+  "context": "Zhu Xi contre Chinois, Zhu Xi déjà en âge 3",
+  "steps": [
+   "Passer à l'âge 3 pendant que le Chinois reste en âge 2",
+   "Produire des gardes du palais plutôt que des chevaliers : le Chinois d'âge 2 n'a pas de réponse, alors qu'il peut faire des piquiers contre les chevaliers",
+   "Payer l'amélioration des gardes du palais : elle s'applique aussi à ceux générés gratuitement par le bâtiment"
+  ],
+  "fr": "Une fois en âge 3 face à un Chinois resté en âge 2, le Zhu Xi doit miser sur les gardes du palais plutôt que sur les chevaliers, et payer leur amélioration qui profite aussi aux unités gratuites.",
+  "en": "Once in Age 3 against a Chinese still in Age 2, Zhu Xi should go palace guards rather than knights, and buy their upgrade, which also applies to the free units.",
+  "tags": [
+   "zhu-xi",
+   "chinois",
+   "garde-du-palais",
+   "age3",
+   "timing"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "O5w2m2NL0Kw",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Zhu Xi contre Chinois : gagner sur le timing",
+  "context": "Zhu Xi contre Chinois, âge 2",
+  "steps": [
+   "Produire des zhuge nu, forts en début d'âge 2",
+   "Frapper avant que le Chinois n'ait sa dynastie",
+   "Ne pas laisser traîner : sur la durée, le Chinois a le meilleur late game"
+  ],
+  "fr": "Le Zhu Xi doit prendre son timing d'âge 2 avec les zhuge nu et frapper avant que le Chinois ne lance sa dynastie ; s'il échoue, le Chinois prend le dessus en fin de partie.",
+  "en": "Zhu Xi must hit its Age 2 timing with zhuge nu and strike before the Chinese gets its dynasty going; if it fails, the Chinese wins the late game.",
+  "tags": [
+   "zhu-xi",
+   "chinois",
+   "zhuge-nu",
+   "timing",
+   "age2"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "O5w2m2NL0Kw",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Superviser le bon bâtiment avec l'officier",
+  "context": "Chinois et Zhu Xi, officiers",
+  "steps": [],
+  "fr": "Quand tu produis surtout depuis le camp de tir à l'arc, c'est lui que l'officier doit superviser : superviser un autre bâtiment fait perdre la production accélérée là où tu en as besoin.",
+  "en": "When you mostly produce from the archery range, that is the building your official should supervise: supervising another one wastes the faster production where you need it.",
+  "tags": [
+   "chinois",
+   "zhu-xi",
+   "officier",
+   "production"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ori3-bISd6o",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Caserne à 99 % puis annuler si l'adversaire est sur l'or",
+  "context": "Lancastre sur carte d'eau, début de partie",
+  "steps": [],
+  "fr": "Monte ta caserne jusqu'à 99 % sans la finir. Si ton éclaireur voit que l'adversaire est déjà sur l'or et ne rushe pas, annule-la et va directement sur les ports.",
+  "en": "Build your barracks up to 99% without finishing it. If your scout sees the opponent already on gold and not rushing, cancel it and go straight to docks.",
+  "tags": [
+   "lancastre",
+   "caserne",
+   "scouting",
+   "port",
+   "carte-eau"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "ori3-bISd6o",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Lancastre : double château en âge 2 contre les timings",
+  "context": "Lancastre contre Chinois (ou civs à timing), carte d'eau",
+  "steps": [
+   "Poser deux châteaux en âge 2 pour couvrir les ressources (par exemple les deux mines d'or)",
+   "Absorber les timings adverses de fin d'âge 2 et début d'âge 3 grâce aux défenses",
+   "Jouer l'économie sans s'exposer",
+   "Gagner en fin de partie si la macro est propre"
+  ],
+  "fr": "Avec deux châteaux dès l'âge 2, Lancastre meurt difficilement aux attaques à timing et ne peut pas vraiment être agressé ; joué proprement en macro, il domine la fin de partie, surtout contre le Chinois.",
+  "en": "With two castles from Age 2, Lancaster is hard to kill with timing attacks and can hardly be harassed; played cleanly on macro, it dominates the late game, especially against Chinese.",
+  "tags": [
+   "lancastre",
+   "chateau",
+   "defense",
+   "macro",
+   "chinois"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ori3-bISd6o",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Bateaux de pêche tôt, villageois et manoirs plus tard",
+  "context": "Lancastre sur carte d'eau",
+  "steps": [],
+  "fr": "En début de partie, les bateaux de pêche rapportent plus. Plus la partie avance, plus les villageois et les manoirs prennent le dessus : les poissons s'épuisent et les villageois sous manoir récoltent plus vite.",
+  "en": "Early on, fishing boats pay more. As the game goes on, villagers and manors take over: fish run out and villagers under manors gather faster.",
+  "tags": [
+   "lancastre",
+   "peche",
+   "manoir",
+   "carte-eau",
+   "economie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ori3-bISd6o",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Chinois : Académie impériale sur le bois",
+  "context": "Chinois, carte d'eau, impôts",
+  "steps": [],
+  "fr": "Place l'Académie impériale près du camp de bûcherons où travaillent beaucoup de villageois : chaque dépôt sous son influence génère deux impôts au lieu d'un. Avec un officier qui supervise ce camp, les impôts peuvent valoir autant que plusieurs villageois sur l'or.",
+  "en": "Place the Imperial Academy near the lumber camp where many villagers work: each deposit under its influence generates two taxes instead of one. With an official supervising that camp, taxes can be worth as much as several villagers on gold.",
+  "tags": [
+   "chinois",
+   "academie-imperiale",
+   "impots",
+   "bois",
+   "officier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ori3-bISd6o",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Dépenser l'or accumulé",
+  "context": "Général, économie",
+  "steps": [],
+  "fr": "Avec 300 à 600 d'or qui dorment, achète quelque chose d'utile : brouette, forge ou améliorations. Garder de l'or ne se justifie que si tu prépares tout de suite le passage d'âge.",
+  "en": "With 300 to 600 gold sitting idle, buy something useful: wheelbarrow, blacksmith or upgrades. Banking gold is only justified if you are about to age up.",
+  "tags": [
+   "economie",
+   "ressources-en-banque",
+   "technologies",
+   "erreur"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "ori3-bISd6o",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Payer vétéran avant de combattre avec beaucoup de cavalerie légère",
+  "context": "Chinois, armée d'une douzaine de cavaliers légers",
+  "steps": [],
+  "fr": "Avec une douzaine de cavaliers légers, paie l'amélioration vétéran avant de prendre un combat, surtout quand tu as de l'avance : l'investissement est rentable sur autant d'unités.",
+  "en": "With a dozen light cavalry, buy the veteran upgrade before taking a fight, especially when ahead: the investment pays off on that many units.",
+  "tags": [
+   "cavalerie-legere",
+   "veteran",
+   "technologies",
+   "combat"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ori3-bISd6o",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Ne pas attaquer sous le centre-ville quand l'armée adverse revient",
+  "context": "Général, attaque en base adverse",
+  "steps": [],
+  "fr": "Si tu as coincé l'armée adverse ailleurs, ne va pas pousser sous son centre-ville : avec le centre-ville qui tire et l'armée qui revient dans ton dos, le combat n'est plus du tout le même.",
+  "en": "If you have trapped the enemy army elsewhere, don't push under their town center: with the TC shooting and the army coming back behind you, the fight is completely different.",
+  "tags": [
+   "attaque",
+   "centre-ville",
+   "positionnement",
+   "erreur"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ori3-bISd6o",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Chinois : prévoir tôt la transition vers les fermes",
+  "context": "Chinois, milieu de partie",
+  "steps": [],
+  "fr": "La transition vers les fermes est difficile avec le Chinois : il faut la prévoir longtemps à l'avance et garder de la place dans la base, sinon les fermes finissent loin et exposées.",
+  "en": "The farm transition is hard with Chinese: plan it well in advance and keep room in your base, or the farms end up far away and exposed.",
+  "tags": [
+   "chinois",
+   "fermes",
+   "transition",
+   "economie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ori3-bISd6o",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "AoE4 est d'abord un jeu de timing",
+  "context": "Général, progression",
+  "steps": [],
+  "fr": "Être en retard de 30 secondes à une minute suffit à perdre à haut niveau. Travaille ton ordre de construction jusqu'à le connaître par cœur, vise des timings précis (un deuxième centre-ville à 5 min plutôt qu'à 5 min 30, le passage à l'âge 3) et garde zéro ressource en banque.",
+  "en": "Being 30 seconds to a minute late is enough to lose at high level. Practice your build order until you know it by heart, aim for precise timings (a second TC at 5:00 rather than 5:30, your Age 3 timing) and keep zero resources banked.",
+  "tags": [
+   "timing",
+   "build-order",
+   "ressources-en-banque",
+   "progression"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "RKrdg_SJP9A",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Contrer les éléphants",
+  "context": "Éléphants de mêlée et à distance, surtout en âge 4",
+  "steps": [
+   "Éléphants de mêlée (cavalerie lourde) : arbalétriers et piquiers",
+   "Éléphants à distance : cavalerie légère, et piquiers s'ils arrivent au contact",
+   "Contre tous les éléphants : bombardes",
+   "Le ribaudequin est aussi efficace s'il peut toucher l'éléphant"
+  ],
+  "fr": "Les éléphants de mêlée se contrent avec des unités anti-lourd (arbalétriers, piquiers) ; les éléphants à distance avec de la cavalerie légère. Les bombardes contrent tous les éléphants.",
+  "en": "Melee elephants are countered by anti-heavy units (crossbowmen, spearmen); ranged elephants by light cavalry. Bombards counter every elephant.",
+  "tags": [
+   "elephants",
+   "contre-unites",
+   "arbaletrier",
+   "bombarde",
+   "age4"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "RKrdg_SJP9A",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Zhu Xi : les deux variantes d'ouverture",
+  "context": "Zhu Xi, âge 2, ouverture (partiel)",
+  "steps": [],
+  "fr": "L'ouverture Zhu Xi varie peu : soit piquiers et cavalerie, soit zhuge nu et hommes d'armes. L'autre choix est de prendre ou non les éclaireurs professionnels.",
+  "en": "The Zhu Xi opening barely varies: either spearmen and cavalry, or zhuge nu and men-at-arms. The other choice is whether to get professional scouts.",
+  "tags": [
+   "zhu-xi",
+   "ouverture",
+   "zhuge-nu",
+   "homme-d-armes"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "RKrdg_SJP9A",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Nourriture éloignée : perdre l'armée, c'est perdre la nourriture",
+  "context": "Carte où les cerfs et sangliers sont loin, Français contre Zhu Xi",
+  "steps": [],
+  "fr": "Quand ta nourriture dépend de chasses éloignées, perdre un combat te coupe la nourriture. Prépare la transition vers les fermes et paie les technologies de survie (peu chères) avant d'envoyer tout le monde à la chasse.",
+  "en": "When your food relies on distant hunts, losing a fight cuts off your food. Prepare the farm transition and buy the cheap survival techs before sending everyone hunting.",
+  "tags": [
+   "nourriture",
+   "chasse",
+   "fermes",
+   "transition",
+   "francais"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "RKrdg_SJP9A",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Après un combat gagné, passer à l'âge 3",
+  "context": "Zhu Xi contre Français, âge 2",
+  "steps": [],
+  "fr": "Quand tu gagnes un gros combat, profite du répit pour lancer l'âge 3 : tu combats ensuite toujours avec un avantage technologique et l'adversaire ne pourra plus monter.",
+  "en": "When you win a big fight, use the breathing room to start Age 3: you then always fight with a tech advantage and the opponent can no longer age up.",
+  "tags": [
+   "age3",
+   "timing",
+   "avantage-technologique"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "RKrdg_SJP9A",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Arbalétriers et piquiers contre les chevaliers",
+  "context": "Zhu Xi contre Français, âge 3",
+  "steps": [
+   "Ajouter des arbalétriers et des piquiers à l'armée",
+   "Laisser les arbalétriers nettoyer les chevaliers, très rentable",
+   "Côté chevaliers : ne pas engager les arbalétriers de front, on perd tout"
+  ],
+  "fr": "Les arbalétriers appuyés par des piquiers sont très rentables contre les chevaliers. Avec des chevaliers, ne pas aller au combat contre une masse d'arbalétriers.",
+  "en": "Crossbowmen backed by spearmen are very cost-effective against knights. With knights, don't take a fight into a mass of crossbowmen.",
+  "tags": [
+   "arbaletrier",
+   "piquier",
+   "chevalier",
+   "contre-unites",
+   "francais",
+   "zhu-xi"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "RTdm5ooWMLk",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Route de la soie : prendre vite les camps de marchands",
+  "context": "Carte Route de la soie (Silk Road)",
+  "steps": [],
+  "fr": "Sur cette carte, les camps de marchands rapportent régulièrement 15 de nourriture, 15 de bois et 15 d'or. L'objectif est de les prendre le plus vite possible.",
+  "en": "On this map, merchant camps regularly give 15 food, 15 wood and 15 gold. The goal is to grab them as fast as possible.",
+  "tags": [
+   "silk-road",
+   "camps-de-marchands",
+   "controle-de-carte",
+   "economie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "RTdm5ooWMLk",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Mongols : cavalerie légère plutôt que piquiers pour les camps",
+  "context": "Mongols contre Jin, Route de la soie, début de partie",
+  "steps": [],
+  "fr": "Pour contester les camps de marchands contre le Jin, qui veut faire des archers montés, une écurie rapide et de la cavalerie légère valent mieux que des piquiers : la cavalerie court plus vite, alors que les piquiers se font rattraper par les archers montés.",
+  "en": "To contest merchant camps against Jin, who wants horse archers, an early stable and light cavalry beat spearmen: cavalry runs faster, while spearmen get caught by horse archers.",
+  "tags": [
+   "mongols",
+   "jin",
+   "cavalerie-legere",
+   "silk-road",
+   "camps-de-marchands"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "RTdm5ooWMLk",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Mongols contre les pagodes de fer Jin",
+  "context": "Mongols contre Jin, âge 2",
+  "steps": [
+   "Ne pas compter sur les keshig seuls : ils perdent contre les pagodes de fer",
+   "Ajouter des piquiers",
+   "Jouer keshig et piquiers ensemble",
+   "Bien placer la flèche de manœuvre du khan pour rattraper et bloquer l'armée adverse"
+  ],
+  "fr": "Les keshig se font battre par les pagodes de fer du Jin : le Mongol doit ajouter des piquiers et utiliser la flèche de manœuvre du khan au bon moment pour courir sur l'armée adverse.",
+  "en": "Keshig lose to Jin iron pagodas: the Mongol player must add spearmen and time the khan's maneuver arrow to run down the enemy army.",
+  "tags": [
+   "mongols",
+   "jin",
+   "keshig",
+   "piquier",
+   "khan",
+   "contre-unites"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "RTdm5ooWMLk",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Mongols : centre-ville sur le bois",
+  "context": "Mongols, Route de la soie",
+  "steps": [],
+  "fr": "Sur cette carte, les forêts sont loin des bases et apparaissent toujours au même endroit. Le Mongol peut y déplacer son centre-ville : son bois devient impossible à raider, alors que celui de l'adversaire reste loin de son centre-ville.",
+  "en": "On this map, forests are far from the bases and always spawn in the same spot. The Mongol can move his town center there: his wood becomes unraidable, while the opponent's wood stays far from their TC.",
+  "tags": [
+   "mongols",
+   "centre-ville",
+   "bois",
+   "silk-road"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "RTdm5ooWMLk",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Jin : ouverture agressive à exploiter tout de suite",
+  "context": "Jin, passage rapide à l'âge 2 avec des villageois normaux",
+  "steps": [],
+  "fr": "Le Jin peut passer à l'âge 2 très vite (vers 3 min 20) avec des villageois normaux et sortir une pagode de fer vers 4 min. Ce départ sert à mettre la pression immédiatement : si tu restes chez toi, il perd son intérêt.",
+  "en": "Jin can reach Age 2 very fast (around 3:20) with regular villagers and get an iron pagoda out around 4:00. This start is meant for immediate pressure: if you stay home, it loses its point.",
+  "tags": [
+   "jin",
+   "age2",
+   "timing",
+   "agression"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "RTdm5ooWMLk",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Jin : ne pas oublier le bâtiment bonus de la civilisation",
+  "context": "Jin, âge 2",
+  "steps": [],
+  "fr": "Faire une deuxième écurie sans avoir construit la « prairie » (100 de bois) revient à ne pas profiter du bonus de la civilisation : construis-la avant.",
+  "en": "Building a second stable without the 'prairie' building (100 wood) means missing out on the civ bonus: build it first.",
+  "tags": [
+   "jin",
+   "ecurie",
+   "bonus-de-civilisation",
+   "erreur"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "RTdm5ooWMLk",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Route de la soie : des tours partout",
+  "context": "Route de la soie, défense des ressources",
+  "steps": [],
+  "fr": "Sur cette carte, il faut placer des tours un peu partout pour protéger les ressources. Avec le Jin, un villageois sur la pierre et quelques tours avec emplacement d'escopette (25 dégâts par tir, peu chères) dissuadent les raids.",
+  "en": "On this map, you need towers all over to protect resources. With Jin, a villager on stone and a few towers with a handcannon emplacement (25 damage per shot, cheap) deter raids.",
+  "tags": [
+   "silk-road",
+   "tours",
+   "escopette",
+   "jin",
+   "defense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "SE4ZQHW_dDM",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Akinji contre l'infanterie japonaise",
+  "context": "Ottomans contre Japonais joué full infanterie",
+  "steps": [
+   "Côté ottoman : produire des akinji, mobiles et à distance avec double attaque",
+   "Ils tapent fort sur les hommes d'armes et les samouraïs",
+   "Côté japonais : arrêter immédiatement les samouraïs",
+   "Passer aux yumi ou à la cavalerie légère pour rattraper les akinji"
+  ],
+  "fr": "L'akinji, cavalier à distance à double attaque, punit une armée japonaise d'infanterie (hommes d'armes, samouraïs). Le Japonais doit vite basculer vers les yumi ou la cavalerie légère.",
+  "en": "The akinji, a ranged cavalry unit with a double attack, punishes a Japanese infantry army (men-at-arms, samurai). The Japanese player must quickly switch to yumi or light cavalry.",
+  "tags": [
+   "ottomans",
+   "japonais",
+   "akinji",
+   "infanterie",
+   "contre-unites"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "SE4ZQHW_dDM",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Akinji : l'amélioration des flèches compte double",
+  "context": "Ottomans, akinji",
+  "steps": [],
+  "fr": "Comme l'akinji a une double attaque, l'amélioration des dégâts de flèches lui profite beaucoup plus qu'à un archer simple.",
+  "en": "Because the akinji has a double attack, the arrow damage upgrade benefits it much more than a regular archer.",
+  "tags": [
+   "ottomans",
+   "akinji",
+   "forge",
+   "technologies"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "SE4ZQHW_dDM",
+  "channel": "Jeando Gaming",
+  "kind": "build",
+  "title": "Compagnie de janissaires : poser les écoles militaires avant",
+  "context": "Ottomans, âge 3, points du vizir",
+  "steps": [
+   "Prendre le point du vizir de campus militaire",
+   "Construire les écoles militaires supplémentaires",
+   "Seulement ensuite cliquer la compagnie de janissaires",
+   "Chaque école militaire posée fait apparaître deux janissaires de plus"
+  ],
+  "fr": "La compagnie de janissaires donne deux janissaires de base plus deux par école militaire posée : construis d'abord toutes tes écoles militaires, sinon tu perds plusieurs janissaires gratuits.",
+  "en": "The janissary company gives two janissaries plus two per military school on the field: build all your military schools first, or you lose several free janissaries.",
+  "tags": [
+   "ottomans",
+   "vizir",
+   "janissaire",
+   "ecole-militaire"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "SE4ZQHW_dDM",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Ottomans : cliquer les points du vizir sans attendre",
+  "context": "Ottomans, points du vizir",
+  "steps": [],
+  "fr": "Dépense chaque point du vizir dès qu'il arrive : le garder ne sert à rien. Points intéressants : vitesse de déplacement de la formation d'armée (sous-estimé), production plus rapide des villageois, commerce (+40 % d'or si tu as du commerce), murailles fortifiées pour survivre, imams plutôt en début de partie.",
+  "en": "Spend each vizier point as soon as you get it: holding it is useless. Good picks: army formation movement speed (underrated), faster villager production, trade (+40% gold if you trade), fortified walls to survive, imams rather early.",
+  "tags": [
+   "ottomans",
+   "vizir",
+   "points",
+   "erreur"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "SE4ZQHW_dDM",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Shinobi : saboter le port adverse",
+  "context": "Japonais, carte hybride, âge 2",
+  "steps": [],
+  "fr": "Le shinobi peut saboter le port adverse : cela empêche le port de produire mais pas les bateaux de déposer. Re-sabote tout de suite après la fin de l'effet et complète avec des grenades pour le détruire.",
+  "en": "The shinobi can sabotage the enemy dock: it stops the dock from producing but not boats from dropping off. Sabotage again right after it wears off and add grenades to destroy it.",
+  "tags": [
+   "japonais",
+   "shinobi",
+   "sabotage",
+   "port",
+   "carte-hybride"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "SE4ZQHW_dDM",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Jouer full infanterie est risqué",
+  "context": "Général, compositions d'infanterie",
+  "steps": [],
+  "fr": "Une armée tout infanterie est lente : contre de bons joueurs, elle se fait punir par les unités mobiles et à distance. Elle demande des déplacements parfaits, sans aucune erreur.",
+  "en": "An all-infantry army is slow: against good players it gets punished by mobile and ranged units. It needs flawless movement with no mistakes.",
+  "tags": [
+   "infanterie",
+   "composition",
+   "mobilite"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]
