@@ -27,6 +27,8 @@ export type Axis = {
   games: number;
   /** Median of the winners of the player's rank, averaged over the games (rank axes only). */
   ref?: number;
+  /** The stronger winners' mark (p75, or p25 when lower is better), averaged the same way. */
+  refHigh?: number;
 };
 
 export type Assessment = {
@@ -195,7 +197,8 @@ export function axesFrom(facts: GameFacts[]): Axis[] {
       if (rows.length < MIN_AXIS_GAMES) continue;
       const value = avg(rows.map((x) => x.v))!;
       const ref = avg(rows.map((x) => x.r.med))!;
-      out.push({ key: ax.key, label: ax.label(), value, display: ax.display(value, ref), score: clamp(avg(rows.map((x) => rankPosition(x.v, x.r, LOWER_IS_BETTER[ax.key])))!), games: rows.length, ref });
+      const refHigh = avg(rows.map((x) => (LOWER_IS_BETTER[ax.key] ? x.r.p25 : x.r.p75)))!;
+      out.push({ key: ax.key, label: ax.label(), value, display: ax.display(value, ref), score: clamp(avg(rows.map((x) => rankPosition(x.v, x.r, LOWER_IS_BETTER[ax.key])))!), games: rows.length, ref, refHigh });
     }
   } else {
     const gaps = facts.map(gap).filter((g): g is number => g !== null);
@@ -255,72 +258,113 @@ export function weekStart(now: Date): Date {
   return new Date(monday.getTime() - offset);
 }
 
-const GOAL_GAMES = 5;
+/** A skill goal is met when this many games of the week reach the target (Martin, 14/12: not 5 out of 5). */
+export const GOAL_HITS = 3;
+
+type Candidate = {
+  key: string;
+  family: "eco" | "army";
+  /** How far below the target the player is now: the largest comes first in its family. */
+  need: number;
+  measure: (f: GameFacts) => number | null;
+  target: number;
+  better: "lower" | "higher";
+  unit: string;
+  title: string;
+  detail: string;
+};
+
+const median = (xs: number[]) => {
+  if (!xs.length) return null;
+  const s = [...xs].sort((a, b) => a - b);
+  return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
+};
+const fr1 = (v: number) => (Math.round(v * 10) / 10).toString().replace(".", ",");
 
 /**
- * Three goals for the week. With the last losses: the two faults that came back the most in them,
- * each followed game by game this week, with its curve over the recent games. Without them: the
- * two weakest skills. Then a civilization challenge or a volume goal.
+ * The skill goals one could pick, by family (economy, army). The target is the median of the winners of the
+ * player's rank and mode, a mark reached in about one game out of two; a player already past it aims at the
+ * stronger winners (p75). Without a rank, the fixed thresholds of the analysis.
  */
-export function weeklyGoals(
-  base: Assessment,
-  week: AccountGame[],
-  facts: FactsById,
-  challenge: CivChallenge | null,
-  losses: AccountGame[] = [],
-  recent: AccountGame[] = [],
-): Goal[] {
-  const weekFacts = week.map((g) => facts.get(g.game.game_id)).filter((f): f is GameFacts => !!f);
-  const goals: Goal[] = [];
-  const lossFacts = losses.map((g) => facts.get(g.game.game_id)).filter((f): f is GameFacts => !!f);
-  // The week's games and the recent ones, oldest first, for the tracking and the curve.
-  const weekOldest = [...weekFacts].reverse();
+function candidates(base: Assessment, recent: GameFacts[]): Candidate[] {
+  const out: Candidate[] = [];
+  const axis = (k: Axis["key"]) => base.axes.find((a) => a.key === k);
+  const aim = (a: Axis) => (a.score >= 50 && a.refHigh !== undefined ? { target: a.refHigh, strong: true } : { target: a.ref!, strong: false });
+  const whose = (strong: boolean) => (strong ? tl("Comme les meilleurs gagnants de ton rang", "Like the stronger winners at your rank") : tl("Comme la moitié des gagnants de ton rang", "Like half the winners at your rank"));
+  const mark = (k: MarkKey) => (f: GameFacts) => f.rank?.marks[k] ?? null;
+
+  const v15 = axis("v15");
+  if (v15?.ref !== undefined) {
+    const { target, strong } = aim(v15);
+    const n = Math.round(target);
+    out.push({ key: "v15", family: "eco", need: 50 - v15.score, measure: mark("v15"), target: n, better: "higher", unit: "", title: tl(`${n} villageois à 15:00`, `${n} villagers at 15:00`), detail: tl(`${whose(strong)}. Ta moyenne : ${Math.round(v15.value)}.`, `${whose(strong)}. Your average: ${Math.round(v15.value)}.`) });
+  }
+  const inc = axis("income10");
+  if (inc?.ref !== undefined) {
+    const { target, strong } = aim(inc);
+    const n = Math.round(target / 10) * 10;
+    out.push({ key: "income10", family: "eco", need: 50 - inc.score, measure: mark("income10"), target: n, better: "higher", unit: "", title: tl(`${n} ressources/min à 10:00`, `${n} resources/min at 10:00`), detail: tl(`${whose(strong)}. Ta moyenne : ${Math.round(inc.value)}.`, `${whose(strong)}. Your average: ${Math.round(inc.value)}.`) });
+  }
+  const bank = axis("bank");
+  if (bank?.ref !== undefined) {
+    const { target, strong } = aim(bank);
+    const n = Math.max(100, Math.round(target / 50) * 50);
+    out.push({ key: "bank", family: "eco", need: 50 - bank.score, measure: mark("bank"), target: n, better: "lower", unit: "", title: tl(`Moins de ${n} ressources en réserve`, `Fewer than ${n} resources banked`), detail: tl(`${whose(strong)}, en moyenne sur la partie. Ta moyenne : ${Math.round(bank.value)}.`, `${whose(strong)}, on average over the game. Your average: ${Math.round(bank.value)}.`) });
+  } else if (bank) {
+    const n = Math.max(THRESHOLDS.bankLow, Math.round((bank.value * 0.85) / 50) * 50);
+    out.push({ key: "bank", family: "eco", need: 50 - bank.score, measure: (f) => f.averageBank, target: n, better: "lower", unit: "", title: tl(`Moins de ${n} ressources en réserve`, `Fewer than ${n} resources banked`), detail: tl(`En moyenne sur la partie. Ta moyenne : ${Math.round(bank.value)}.`, `On average over the game. Your average: ${Math.round(bank.value)}.`) });
+  }
+  const vil = axis("villagers");
+  if (vil)
+    out.push({ key: "villagers", family: "eco", need: 50 - vil.score, measure: gap, target: THRESHOLDS.villagerGap, better: "lower", unit: "s", title: tl("Aucune coupure de villageois", "No villager production gaps"), detail: tl(`Pas plus de ${THRESHOLDS.villagerGap} s sans lancer de villageois avant le Château.`, `No more than ${THRESHOLDS.villagerGap} s without queuing a villager before Castle Age.`) });
+
+  const lost = axis("vLost20");
+  if (lost?.ref !== undefined) {
+    const { target, strong } = aim(lost);
+    const n = Math.max(0, Math.round(target));
+    out.push({ key: "vLost20", family: "army", need: 50 - lost.score, measure: mark("vLost20"), target: n, better: "lower", unit: "", title: n === 0 ? tl("Aucun villageois perdu avant 20:00", "No villager lost before 20:00") : tl(`Au plus ${n} villageois perdus avant 20:00`, `At most ${n} villagers lost before 20:00`), detail: tl(`${whose(strong)} : tours, cloche, armée près des ressources. Ta moyenne : ${fr1(lost.value)}.`, `${whose(strong)}: towers, the bell, the army near your resources. Your average: ${(Math.round(lost.value * 10) / 10).toString()}.`) });
+  }
+  // Pressure has no winners' mark: the target is the player's own median, one more, so it stays within reach.
+  const pressures = recent.map((f) => f.extra?.pressure ?? null).filter((v): v is number => v !== null);
+  const pm = median(pressures);
+  if (pm !== null && pressures.length >= 3) {
+    const n = Math.max(3, Math.ceil(pm) + 1);
+    // Only when the villagers are already safe (or not measured): then the army goes to hurting the opponent.
+    out.push({ key: "pressure", family: "army", need: lost?.ref !== undefined && lost.score < 50 ? -100 : 0, measure: (f) => f.extra?.pressure ?? null, target: n, better: "higher", unit: "", title: tl(`${n} villageois adverses tués ou bloqués`, `${n} enemy villagers killed or held back`), detail: tl(`Raids et pression : tués, ou empêchés de sortir de leur centre-ville. Ta médiane : ${fr1(pm)}.`, `Raids and pressure: killed, or kept from coming out of their town center. Your median: ${pm}.`) });
+  }
+  return out;
+}
+
+const meets = (c: { measure: (f: GameFacts) => number | null; target: number; better: "lower" | "higher" }, f: GameFacts) => {
+  const v = c.measure(f);
+  return v === null ? null : c.better === "lower" ? v <= c.target : v >= c.target;
+};
+
+/**
+ * Three goals for the week (Martin, 14/12): one on the economy, one on the army, both where the player is furthest
+ * from the winners of their rank, each met in 3 games of the week; then the civilization challenge (or a volume
+ * goal). Each skill goal is followed game by game, with its curve over the recent games.
+ */
+export function weeklyGoals(base: Assessment, week: AccountGame[], facts: FactsById, challenge: CivChallenge | null, recent: AccountGame[] = []): Goal[] {
+  const weekOldest = week.map((g) => facts.get(g.game.game_id)).filter((f): f is GameFacts => !!f).reverse();
   const recentOldest = recent.map((g) => facts.get(g.game.game_id)).filter((f): f is GameFacts => !!f).reverse();
-  for (const r of recurringDefects(lossFacts).slice(0, 2)) {
-    const d = DEFECTS.find((x) => x.key === r.key)!;
-    const results = weekOldest.filter((f) => d.measure(f) !== null).map((f) => !failed(d, f));
+  const all = candidates(base, recentOldest);
+  const goals: Goal[] = [];
+  for (const family of ["eco", "army"] as const) {
+    const c = all.filter((x) => x.family === family).sort((a, b) => b.need - a.need)[0];
+    if (!c) continue;
+    const results = weekOldest.map((f) => meets(c, f)).filter((r): r is boolean => r !== null);
     const n = results.filter(Boolean).length;
     goals.push({
-      key: d.key,
-      title: d.title,
-      detail: tl(`${d.detail} Revenu dans ${r.count} de tes ${r.of} dernières défaites.`, `${d.detail} Income in ${r.count} of your last ${r.of} defeats.`),
-      target: GOAL_GAMES,
-      progress: Math.min(n, GOAL_GAMES),
-      done: n >= GOAL_GAMES,
+      key: c.key,
+      title: c.title,
+      detail: c.detail,
+      target: GOAL_HITS,
+      progress: Math.min(n, GOAL_HITS),
+      done: n >= GOAL_HITS,
       results,
-      curve: { values: recentOldest.map(d.measure).filter((v): v is number => v !== null), limit: d.limit, better: d.better, unit: d.unit },
+      curve: { values: recentOldest.map(c.measure).filter((v): v is number => v !== null), limit: c.target, better: c.better, unit: c.unit },
     });
-  }
-  const weakest = [...base.axes]
-    .sort((a, b) => a.score - b.score)
-    .filter((a) => a.score < 85 && !goals.some((g) => g.key === a.key))
-    .slice(0, Math.max(0, 2 - goals.length));
-
-  for (const axis of weakest) {
-    const marked = weekFacts.filter((f) => f.rank);
-    if (axis.key === "v15" && axis.ref !== undefined) {
-      const target = Math.round(axis.ref);
-      const n = marked.filter((f) => (f.rank!.marks.v15 ?? -1) >= target).length;
-      goals.push({ key: "v15", title: tl(`${target} villageois à 15:00`, `${target} villagers at 15:00`), detail: tl(`La médiane des gagnants de ton rang, dans ${GOAL_GAMES} parties. Ta moyenne : ${Math.round(axis.value)}.`, `The median of the winners at your rank, in ${GOAL_GAMES} games. Your average: ${Math.round(axis.value)}.`), target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
-    } else if (axis.key === "income10" && axis.ref !== undefined) {
-      const target = Math.round(axis.ref / 10) * 10;
-      const n = marked.filter((f) => (f.rank!.marks.income10 ?? -1) >= target).length;
-      goals.push({ key: "income10", title: tl(`${target} ressources/min à 10:00`, `${target} resources/min at 10:00`), detail: tl(`Le revenu médian des gagnants de ton rang, dans ${GOAL_GAMES} parties. Ta moyenne : ${Math.round(axis.value)}.`, `The median income of the winners at your rank, in ${GOAL_GAMES} games. Your average: ${Math.round(axis.value)}.`), target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
-    } else if (axis.key === "vLost20" && axis.ref !== undefined) {
-      const target = Math.max(0, Math.round(axis.ref));
-      const n = marked.filter((f) => f.rank!.marks.vLost20 !== undefined && f.rank!.marks.vLost20 <= target).length;
-      goals.push({ key: "vLost20", title: tl(`Au plus ${target} villageois perdus avant 20:00`, `At most ${target} villagers lost before 20:00`), detail: tl(`Comme la moitié des gagnants de ton rang, dans ${GOAL_GAMES} parties. Ta moyenne : ${axis.value.toFixed(1).replace(".", ",")}.`, `Like half the winners at your rank, in ${GOAL_GAMES} games. Your average: ${axis.value.toFixed(1)}.`), target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
-    } else if (axis.key === "villagers") {
-      const n = weekFacts.filter((f) => (gap(f) ?? Infinity) <= THRESHOLDS.villagerGap).length;
-      goals.push({ key: "villagers", title: tl("Aucune coupure de villageois", "No villager production gaps"), detail: tl(`Pas plus de ${THRESHOLDS.villagerGap} s sans lancer de villageois avant le Château, dans ${GOAL_GAMES} parties.`, `No more than ${THRESHOLDS.villagerGap} s without queuing a villager before Castle Age, in ${GOAL_GAMES} games.`), target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
-    } else if (axis.key === "bank") {
-      const target = Math.max(THRESHOLDS.bankLow, Math.round((axis.value * 0.8) / 50) * 50);
-      const n = weekFacts.filter((f) => f.averageBank !== null && f.averageBank <= target).length;
-      goals.push({ key: "bank", title: tl(`Moins de ${target} ressources en réserve`, `Fewer than ${target} resources banked`), detail: tl(`En moyenne sur la partie, dans ${GOAL_GAMES} parties. Aujourd'hui : ${Math.round(axis.value)}.`, `On average over the game, in ${GOAL_GAMES} games. Today: ${Math.round(axis.value)}.`), target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
-    } else if (axis.key === "trade") {
-      const n = weekFacts.filter((f) => f.kills > f.losses).length;
-      goals.push({ key: "trade", title: tl("Gagner tes combats", "Win your fights"), detail: tl(`Tue plus d'unités que tu n'en perds. Objectif : ${GOAL_GAMES} parties cette semaine.`, `Kill more units than you lose. Goal: ${GOAL_GAMES} games this week.`), target: GOAL_GAMES, progress: Math.min(n, GOAL_GAMES), done: n >= GOAL_GAMES });
-    }
   }
 
   if (challenge) {

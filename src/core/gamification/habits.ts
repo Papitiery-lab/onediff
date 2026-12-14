@@ -46,12 +46,15 @@ export function habitTier<G>(def: HabitDef<G>, value: number): number {
   return n;
 }
 
-/** Every habit from games listed newest first. */
-export function readHabits<G, K extends string>(defs: HabitDef<G, K>[], games: G[]): HabitReading<K>[] {
+/**
+ * Every habit from games listed newest first, averaged over the last `window` games (AoE IV: the whole season).
+ * `before` is the window before; with a season-long window there is none.
+ */
+export function readHabits<G, K extends string>(defs: HabitDef<G, K>[], games: G[], window = HABIT_WINDOW): HabitReading<K>[] {
   return defs.map((def) => {
     const values = games.map(def.value).filter((v): v is number => v !== null);
-    const recent = values.slice(0, HABIT_WINDOW);
-    const older = values.slice(HABIT_WINDOW, 2 * HABIT_WINDOW);
+    const recent = values.slice(0, window);
+    const older = values.slice(window, 2 * window);
     const average = recent.length >= HABIT_MIN_GAMES ? mean(recent) : null;
     const before = older.length >= HABIT_MIN_GAMES ? mean(older) : null;
     const i = average === null ? -1 : habitTier(def, average);

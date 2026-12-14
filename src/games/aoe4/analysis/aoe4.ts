@@ -46,6 +46,8 @@ export type GameFacts = {
    * progress page from the game list (it knows the rating); absent elsewhere.
    */
   rank?: { kind: AgeupKind; bracket: Bracket; marks: Partial<Record<MarkKey, number>> };
+  /** What the progress page adds from the whole summary: 1DIFF rating, MVP impact, enemy villagers killed or kept from coming out. */
+  extra?: { rating: number | null; impact: number | null; impactShare: number | null; pressure: number | null };
 };
 
 export const THRESHOLDS = {

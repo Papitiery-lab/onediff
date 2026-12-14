@@ -55,6 +55,7 @@ export const FOCUS_TOPICS: Record<string, string[]> = {
   v15: ["economy", "production"],
   income10: ["economy", "production"],
   vLost20: ["defense", "economy"],
+  pressure: ["raid", "timing"],
   bank: ["economy", "production", "upgrades"],
   trade: ["counter", "composition", "micro", "raid", "defense"],
   castle: ["timing", "build", "landmark"],

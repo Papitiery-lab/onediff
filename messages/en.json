@@ -194,7 +194,7 @@
     "leagues": "Leagues",
     "everyNewLeagueReachedIn": "Every new league reached in ranked solo or team, and every new division, earns you 1Coins once. If you drop back down you lose nothing, and climbing again does not pay again what was already paid.",
     "playHabits": "Play habits",
-    "gapFreeProductionVillagersOn": "Gap-free production, villagers on time at 10:00, protected villagers, pressure on the opponent and a fast start are read from the summaries of your last 10 analyzed games. Each habit has its tiers, from Bronze to Conqueror, and a curve to see whether you are improving. A tier reached is yours to keep.",
+    "gapFreeProductionVillagersOn": "Gap-free production, villagers on time at 10:00, protected villagers, pressure on the opponent and a fast start are read from the summaries of your analysed games this season. Each habit has its tiers, from Bronze to Conqueror, and a curve to see whether you are improving. A tier reached is yours to keep.",
     "andComparedWithOtherPlayers": "And compared with other players?",
     "soonEachMasteryWillAlso": "Soon, each mastery will also tell where you stand, for example “in the top 5% of players who played Byzantines the most”. The tiers will not move: they only depend on your games."
   },
@@ -533,7 +533,15 @@
     "topCiv": "Most played civilization",
     "gamesN": "{n} games",
     "challengeLine": "{civ} challenge: {games} / {next}",
-    "noChallenge": "No challenge in progress"
+    "noChallenge": "No challenge in progress",
+    "goalsLead": "One economy goal and one army goal, where you are furthest from the winners at your rank, plus your civilization challenge. The target is met in about one game out of two: {hits} games that make it this week are enough.",
+    "weekStarts": "Your week starts",
+    "hitsOf": "{n} of {of} ({games, plural, one {# game played} other {# games played}})",
+    "progressOf": "{n} of {of}",
+    "goalDone": "Goal reached",
+    "targetLine": "Target: {value}",
+    "goalCurve": "Your last {n} games",
+    "latestValue": "Latest: {value}"
   },
   "Aoe4UnitSheet": {
     "free": "free",
@@ -4633,9 +4641,9 @@
     "bestLeague": "Best league: {league}",
     "unranked": "Not ranked yet",
     "habitsTitle": "Your game habits",
-    "habitsLead": "Read on your latest analysed games. Every tier you reach is a badge that stays yours, and the curve shows where you stand.",
+    "habitsLead": "Read over the whole season ({n, plural, one {# analysed game} other {# analysed games}}). Every tier reached is a badge of yours; the curve shows where you stand.",
     "habitsEmpty": "Your next analysed games will draw your habits.",
-    "habitsHelp": "Each habit is the average of your last 10 analysed games. Bronze, Silver, Gold, Platinum, Diamond then Conqueror: a tier you reach stays yours, even if your average moves later. The thresholds are first values, adjusted once more players are measured.",
+    "habitsHelp": "Each habit is your season average; “last 10” shows your current form. Bronze, Silver, Gold, Platinum, Diamond then Conqueror: a tier reached stays yours, even if your average moves later. The thresholds are first values, adjusted once more players are measured.",
     "measured": "{n, plural, one {# game read} other {# games read}}",
     "notEnough": "{n, plural, one {# more analysed game} other {# more analysed games}} to read this habit.",
     "average": "On average: {value}",
@@ -4679,6 +4687,19 @@
         "rule": "When you reach the Feudal Age. Earlier is better.",
         "value": "Feudal Age at {value}"
       }
+    },
+    "seasonAverage": "season average",
+    "formLast": "Last 10: {value}",
+    "formUp": "improving",
+    "formDown": "dropping",
+    "formSteady": "steady",
+    "legendWin": "Win",
+    "legendLoss": "Loss",
+    "legendLine": "Average of the last 10",
+    "legendUp": "Higher on the curve = better. Dashes: next tier.",
+    "rating": {
+      "name": "1DIFF rating",
+      "rule": "Your game-quality rating out of 100, game by game."
     }
   },
   "WowFavorites": {
