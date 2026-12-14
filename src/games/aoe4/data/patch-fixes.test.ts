@@ -57,4 +57,18 @@ describe("applyPatchFixes (patch 17.1.12388)", () => {
     expect(FIXES.length).toBeGreaterThan(0);
     for (const f of FIXES) expect(f.costs ?? f.hitpoints ?? f.damage ?? f.armor).toBeDefined();
   });
+
+  it("applies a civ bonus to that civ only (Templar siege -25 % wood)", () => {
+    const mangonel = {
+      id: "mangonel",
+      civs: ["en", "kt"],
+      variations: [
+        { id: "mangonel-3", civs: ["en"], costs: { food: 0, wood: 400, gold: 200, stone: 0, total: 600, time: 40 } },
+        { id: "mangonel-3", civs: ["kt"], costs: { food: 0, wood: 400, gold: 200, stone: 0, total: 600, time: 40 } },
+      ],
+    };
+    const [out] = applyPatchFixes([mangonel]);
+    expect(out.variations[0].costs.wood).toBe(400);
+    expect(out.variations[1].costs).toMatchObject({ wood: 300, gold: 200, total: 500 });
+  });
 });
