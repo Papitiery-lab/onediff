@@ -29,6 +29,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
+          b("Ton profil et celui d'un autre joueur ont les mêmes rubriques, dans le même ordre : Profil, Progression, Parties, Partie en cours, Statistiques, Historique de classement. Seule différence : sur le tien, tes comptes s'additionnent.", "Your profile and another player's have the same sections, in the same order: Profile, Progress, Games, Live game, Statistics, Rating history. The only difference: on yours, your accounts add up."),
           b("Ma progression : tes comptes sont dans la ligne « Tous mes comptes », et solo, équipe et saisons passées sont côte à côte sur ordinateur.", "My progress: your accounts sit in the \"All my accounts\" line, and solo, team and past seasons are side by side on computer."),
         ],
       },

@@ -1165,7 +1165,9 @@
     "wowPvpTierDesc": "The most played specs in arena",
     "dow4TierListDesc": "The strongest units of each faction",
     "dow4EncyclopediaDesc": "Units, commanders and buildings, with costs, strengths and opinions",
-    "dow4GuidesDesc": "Step-by-step builds and openers"
+    "dow4GuidesDesc": "Step-by-step builds and openers",
+    "profileOverview": "Profile",
+    "profileOverviewDesc": "Ranks, Elo and leaderboards of your main account"
   },
   "Lol": {
     "hubSignIn": "Sign in to see your profile and games.",
@@ -1366,7 +1368,10 @@
     "loss": "Loss",
     "peak": "PEAK {n}",
     "liveGame": "Live game",
-    "pastSeasonsShort": "Seasons"
+    "pastSeasonsShort": "Seasons",
+    "tabHistory": "Rating history",
+    "historyOf": "{name}'s rating history",
+    "liveOf": "{name}'s live game"
   },
   "Aoe4Boards": {
     "title": "Leaderboards",
@@ -2161,7 +2166,9 @@
       "rm_2v2": "2v2",
       "rm_3v3": "3v3",
       "rm_4v4": "4v4"
-    }
+    },
+    "showcaseOther": "Showcase",
+    "allBadgesOther": "All badges"
   },
   "NavSoon": {
     "soon": "Coming soon"

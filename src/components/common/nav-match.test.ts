@@ -33,6 +33,17 @@ describe("AoE IV navigation by intention", () => {
     expect(activeLink(competition, "/aoe4/esport")?.label).toBe("tournaments");
   });
 
+  it("lights the matching line on the player's own profile pages", () => {
+    const mine = new Set(["8916202"]);
+    const me = activeTab(AOE4_NAV, "/aoe4/joueurs/8916202", mine);
+    expect(me?.label).toBe("myProfile");
+    expect(activeLink(me, "/aoe4/joueurs/8916202")?.label).toBe("profileOverview");
+    expect(activeLink(me, "/aoe4/joueurs/8916202/parties")?.label).toBe("myGames");
+    expect(activeLink(me, "/aoe4/joueurs/8916202/statistiques")?.label).toBe("statistics");
+    expect(activeLink(me, "/aoe4/joueurs/8916202/progression")?.label).toBe("overview");
+    expect(activeLink(me, "/aoe4/progression")?.label).toBe("overview");
+  });
+
   it("gives every page a description", () => {
     for (const t of AOE4_NAV.tabs) for (const l of t.links ?? []) expect(l.desc).toBeTruthy();
   });

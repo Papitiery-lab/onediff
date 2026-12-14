@@ -18,6 +18,8 @@ export type GameLink = {
   group?: string;
   /** Other path prefixes that belong to this page. */
   match?: string[];
+  /** On the player's own profile (the tab's `mine` prefix + an own id), the rest of the path that is this page: "" for the profile itself. */
+  mineRest?: string;
   /** The label of the AoE IV menu line this page fills, when its own label differs (see completeNav). */
   as?: string;
   /** Waiting for a key or for data: greyed out, not a link (the page itself says "Bientôt"). */

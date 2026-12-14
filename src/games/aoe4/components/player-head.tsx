@@ -2,10 +2,10 @@ import { ChevronRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getPlayer } from "@/games/aoe4/aoe4world/client";
-import { PlayerTabs } from "./player-tabs";
+import { PlayerTabs, type PlayerView } from "./player-tabs";
 
-/** Name of someone's profile with the profile tabs under it: the head of every sub-page (Games, Progress). */
-export async function PlayerHead({ id, current, own, title }: { id: number; current: "profil" | "parties" | "statistiques" | "progression"; own: boolean; title?: (name: string) => string }) {
+/** Name of someone's profile with the profile tabs under it: the head of every sub-page (Games, Progress, Live game, Rank history). */
+export async function PlayerHead({ id, current, own, title }: { id: number; current: PlayerView; own: boolean; title?: (name: string) => string }) {
   const [player, t] = await Promise.all([getPlayer(id), getTranslations("Nav")]);
   return (
     <header className="space-y-3">
