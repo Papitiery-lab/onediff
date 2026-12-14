@@ -227,19 +227,22 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
     <>
       {!embedded && (
         <Suspense fallback={null}>
-          <MyProfileHeader ids={ids} />
+          {/* The accounts sit in the header line (Martin, 14/12). */}
+          <MyProfileHeader
+            ids={ids}
+            aside={
+              mine.length > 1 ? (
+                <AccountSwitch
+                  inline
+                  accounts={mine}
+                  current={one ?? "all"}
+                  allHref={withParams(PATH, { mode }, {})}
+                  accountHref={(id) => withParams(PATH, { mode }, { compte: String(id) })}
+                />
+              ) : undefined
+            }
+          />
         </Suspense>
-      )}
-
-      {!embedded && (
-      <Suspense fallback={null}>
-        <AccountSwitch
-          accounts={mine}
-          current={one ?? "all"}
-          allHref={withParams(PATH, { mode }, {})}
-          accountHref={(id) => withParams(PATH, { mode }, { compte: String(id) })}
-        />
-      </Suspense>
       )}
 
       {!embedded && (

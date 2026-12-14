@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- avatar from Steam via aoe4world */
 import { CountryFlag } from "@/components/common/country-flag";
+import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import { getPlayer } from "@/games/aoe4/aoe4world/client";
@@ -34,8 +35,9 @@ async function Ranks({ p, size }: { p: Player; size: number }) {
 /**
  * Top of the "Moi" pages: avatar, name, and the solo and team ranks of the season.
  * With several accounts added up, "All my accounts" and their names (each account's ranks are on its thumbnail).
+ * `aside` (the account thumbnails) takes the place of the ranks, on the right; under the name on mobile.
  */
-export async function MyProfileHeader({ ids }: { ids: number[] }) {
+export async function MyProfileHeader({ ids, aside }: { ids: number[]; aside?: ReactNode }) {
   const players = (await Promise.all(ids.map((id) => getPlayer(id).catch(() => null)))).filter((p) => p !== null);
   const p = players[0];
   if (!p) return null;
@@ -65,7 +67,7 @@ export async function MyProfileHeader({ ids }: { ids: number[] }) {
           </>
         )}
       </div>
-      {!several && <Ranks p={p} size={36} />}
+      {aside ? <div className="min-w-0 basis-full sm:basis-auto sm:max-w-[60%]">{aside}</div> : !several && <Ranks p={p} size={36} />}
     </header>
   );
 }

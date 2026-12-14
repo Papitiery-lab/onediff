@@ -1,7 +1,7 @@
+import { GameHero } from "@/components/common/game-hero";
 import { Suspense } from "react";
 import { ArrowRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { HeroBackdrop } from "@/components/common/hero-backdrop";
 import { Link } from "@/i18n/navigation";
 import { seoPage } from "@/core/site/seo";
 import { num, pct, type Lang } from "@/i18n/format";
@@ -125,11 +125,9 @@ export default async function Sc2Home() {
   const buildings = SC2_ENTRIES.length - units;
   return (
     <div className="space-y-14">
-      <section data-big-search className="relative isolate pt-6 text-center sm:pt-10">
-        <HeroBackdrop game="/sc2" />
-        <h1 className="hero-title mb-6 text-4xl font-extrabold tracking-tight sm:text-[52px]">{t("title")}</h1>
+      <GameHero game="/sc2" title={t("title")}>
         <Sc2PlayerSearch big />
-      </section>
+      </GameHero>
 
       <section className={CARD}>
         <div className="px-5 pt-5">
