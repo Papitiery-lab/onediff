@@ -5,6 +5,7 @@ import { OPEN } from "@/core/site/features";
 import { CIV_GUIDE } from "@/games/aoe4/data/civ-guide";
 import { HEROES } from "@/games/hots/model";
 import { KINDS } from "@/games/aoe4/data/catalog";
+import { proProfileIds } from "@/esport/pro-paths";
 import { ALL_ENTRIES, entryHref } from "@/games/dow4/codex";
 
 /**
@@ -74,8 +75,6 @@ export const SITEMAP_PATHS = [
   "/wow/forever",
   "/wow",
   "/wow/videos",
-  "/cs2",
-  "/valorant",
   "/sc2",
   "/pokemon-champions",
   "/pokemon-champions/pokemon",
@@ -126,10 +125,15 @@ const WAITING: [string, boolean][] = [
 // LoL and TFT need a sign-in (see isMembersPath): never listed for search engines.
 const isOpen = (path: string) => !isMembersPath(path) && WAITING.every(([p, open]) => p !== path || open);
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// Date of this build: pages change with each deploy, so crawlers know when to come back (audit 14/12).
+const BUILT = new Date();
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
-  return [...SITEMAP_PATHS, ...ENCYCLOPEDIA_PATHS].filter(isOpen).map((path) => ({
+  const pros = (await proProfileIds()).map((id) => `/aoe4/joueurs/${id}`);
+  return [...SITEMAP_PATHS, ...ENCYCLOPEDIA_PATHS, ...pros].filter(isOpen).map((path) => ({
     url: `${base}${path || "/"}`,
+    lastModified: BUILT,
     alternates: { languages: { fr: `${base}${path || "/"}`, en: `${base}/en${path}` } },
   }));
 }

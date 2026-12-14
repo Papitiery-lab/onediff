@@ -1,0 +1,51 @@
+"use client";
+
+import { useLocale } from "next-intl";
+import { usePathname } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
+import { GAME_NAME } from "@/components/common/game-names";
+
+const SITE = "https://onediff.app";
+
+/** "mythique-plus" → "Mythique plus": pages carry no title table, the address is the label. */
+const label = (seg: string) => {
+  const s = decodeURIComponent(seg).replace(/-/g, " ");
+  return s.charAt(0).toUpperCase() + s.slice(1);
+};
+
+/**
+ * Trail under the header on pages two levels deep or more (audit 14/12): Home > game > section…, with BreadcrumbList data
+ * for search engines. Player, match and other id pages show only the levels up to their section.
+ */
+export function Breadcrumbs() {
+  const path = usePathname();
+  const lang = useLocale();
+  const segs = path.split("/").filter(Boolean);
+  if (segs.length < 2) return null;
+  const home = lang === "en" ? "Home" : "Accueil";
+  const prefix = lang === "en" ? "/en" : "";
+  const items = [{ name: home, href: "/" }];
+  segs.forEach((s, i) => items.push({ name: i === 0 ? (GAME_NAME[s] ?? label(s)) : label(s), href: `/${segs.slice(0, i + 1).join("/")}` }));
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: `${SITE}${prefix}${it.href === "/" ? "" : it.href}` })),
+  };
+  return (
+    <nav aria-label={lang === "en" ? "Breadcrumb" : "Fil d'Ariane"} className="mb-4 text-xs text-muted-foreground">
+      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+        {items.map((it, i) => (
+          <li key={it.href} className="flex items-center gap-1.5">
+            {i > 0 && <span aria-hidden>›</span>}
+            {i === items.length - 1 ? (
+              <span aria-current="page" className="truncate font-medium text-foreground/80">{it.name}</span>
+            ) : (
+              <Link href={it.href} className="hover:text-foreground hover:underline">{it.name}</Link>
+            )}
+          </li>
+        ))}
+      </ol>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />
+    </nav>
+  );
+}

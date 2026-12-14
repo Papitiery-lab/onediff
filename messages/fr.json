@@ -783,6 +783,14 @@
   },
   "Home": {
     "tagline": "Tu veux progresser ? <b>On te montre comment.</b>",
+    "h1": "Analyse tes parties et progresse sur tes jeux compétitifs",
+    "what": {
+      "title": "Ce que fait 1DIFF",
+      "a": {"t": "Analyse de tes parties", "d": "Cherche ton pseudo AoE IV : une note sur 100, le MVP, tes points forts et ce qu'il faut corriger."},
+      "b": {"t": "Méta et apprentissage", "d": "Tier lists, builds, encyclopédies et conseils tirés de vidéos de créateurs, pour AoE IV, DoW IV, StarCraft II, Pokémon, HotS et WoW."},
+      "c": {"t": "E-sport et pronostics", "d": "Suis les tournois et pronostique les matchs avec des 1Coins fictifs. Gratuit, sans pub."},
+      "example": "Exemple d'analyse : « Ton économie était 12 % au-dessus de la moyenne de ton rang, mais ta première attaque est arrivée 3 minutes trop tard. »"
+    },
     "games": "Jeux",
     "open": "Ouvert",
     "soon": "Bientôt",
@@ -796,8 +804,8 @@
       "sc2": "Ladder et profils",
       "pokemon": "Combat et méta",
       "hots": "Héros et e-sport",
-      "lol": "Connexion requise",
-      "tft": "Connexion requise",
+      "lol": "Bêta privée",
+      "tft": "Bêta privée",
       "wow": "Personnages et M+",
       "forever": "Personnages et guides"
     },
@@ -806,7 +814,7 @@
       "lastGame": "Analyse ta dernière partie",
       "analyse": "Analyse une partie AoE IV",
       "meta": "La méta AoE IV",
-      "esport": "L'e-sport en direct"
+      "esport": "L'e-sport AoE IV"
     }
   },
   "PlayerSearch": {
@@ -985,7 +993,7 @@
     }
   },
   "HomeSearch": {
-    "placeholder": "Un joueur, une unité, un champion… dans tous les jeux",
+    "placeholder": "Joueur, unité, champion…",
     "label": "Chercher dans tous les jeux",
     "loading": "Recherche…",
     "empty": "Aucun résultat.",
@@ -2105,7 +2113,7 @@
     "dow4Label": "Chercher une unité de Dawn of War IV",
     "dow4Placeholder": "Unité…",
     "label": "Chercher dans tous les jeux",
-    "placeholder": "Un joueur, une unité, un champion… dans tous les jeux"
+    "placeholder": "Joueur, unité, champion…"
   },
   "Aoe4Builds": {
     "searchLabel": "Chercher un build ou un auteur",
@@ -2350,8 +2358,8 @@
   },
   "Seo": {
     "home": {
-      "title": "1DIFF · Analyse de parties, stats et méta de tes jeux : AoE IV, LoL, TFT, SC2, WoW",
-      "description": "Analyse tes parties d'Age of Empires IV, League of Legends, TFT, StarCraft II et plus : note sur 100, MVP, points forts et conseils pour progresser. Tier lists, builds, encyclopédie et e-sport. Gratuit et sans pub."
+      "title": "1DIFF · Analyse de parties AoE IV, DoW IV, SC2, HotS",
+      "description": "Analyse tes parties d'Age of Empires IV : note sur 100, MVP, conseils. Encyclopédies, tier lists et e-sport pour DoW IV, SC2, HotS. Gratuit, sans pub."
     },
     "aoe4": {
       "title": "Age of Empires IV : analyse de parties, stats et méta",

@@ -783,6 +783,14 @@
   },
   "Home": {
     "tagline": "Want to get better? <b>We'll show you how.</b>",
+    "h1": "Analyze your games and improve at your competitive titles",
+    "what": {
+      "title": "What 1DIFF does",
+      "a": {"t": "Game analysis", "d": "Search your AoE IV name: a score out of 100, the MVP, your strengths and what to fix."},
+      "b": {"t": "Meta and learning", "d": "Tier lists, builds, encyclopedias and tips drawn from creators' videos, for AoE IV, DoW IV, StarCraft II, Pokémon, HotS and WoW."},
+      "c": {"t": "Esports and predictions", "d": "Follow tournaments and predict matches with fictional 1Coins. Free, no ads."},
+      "example": "Example of an analysis: \"Your economy was 12% above the average for your rank, but your first attack came 3 minutes too late.\""
+    },
     "games": "Games",
     "open": "Live",
     "soon": "Coming soon",
@@ -796,8 +804,8 @@
       "sc2": "Ladder and profiles",
       "pokemon": "Battles and meta",
       "hots": "Heroes and e-sports",
-      "lol": "Sign-in required",
-      "tft": "Sign-in required",
+      "lol": "Private beta",
+      "tft": "Private beta",
       "wow": "Characters and M+",
       "forever": "Characters and guides"
     },
@@ -806,7 +814,7 @@
       "lastGame": "Analyse your last game",
       "analyse": "Analyse an AoE IV game",
       "meta": "The AoE IV meta",
-      "esport": "Live e-sports"
+      "esport": "AoE IV esports"
     }
   },
   "PlayerSearch": {
@@ -985,7 +993,7 @@
     }
   },
   "HomeSearch": {
-    "placeholder": "A player, a unit, a champion… in every game",
+    "placeholder": "Player, unit, champion…",
     "label": "Search every game",
     "loading": "Searching…",
     "empty": "Nothing found.",
@@ -2105,7 +2113,7 @@
     "dow4Label": "Search a Dawn of War IV unit",
     "dow4Placeholder": "Unit…",
     "label": "Search every game",
-    "placeholder": "A player, a unit, a champion… in every game"
+    "placeholder": "Player, unit, champion…"
   },
   "Aoe4Builds": {
     "searchLabel": "Search a build or an author",
@@ -2350,8 +2358,8 @@
   },
   "Seo": {
     "home": {
-      "title": "1DIFF · Game analysis, stats and meta for AoE IV, LoL, TFT, SC2 and WoW",
-      "description": "Analyze your Age of Empires IV, League of Legends, TFT and StarCraft II games and more: a score out of 100, MVP, strengths and tips to improve. Tier lists, builds, encyclopedia and esports. Free, no ads."
+      "title": "1DIFF · AoE IV, DoW IV, SC2 and HotS game analysis",
+      "description": "Analyze your Age of Empires IV games: score out of 100, MVP, tips. Encyclopedias, tier lists and esports for DoW IV, StarCraft II, HotS. Free, no ads."
     },
     "aoe4": {
       "title": "Age of Empires IV: game analysis, stats and meta",
