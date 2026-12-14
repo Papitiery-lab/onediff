@@ -1,0 +1,734 @@
+[
+  {
+    "video": "-loHs5i9SCE", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Placer maisons et bâtiments de production sous la portée du centre-ville",
+    "context": "Général, tous niveaux ; cast d'un 2v2 bronze à platine",
+    "steps": [],
+    "fr": "Une maison ou une écurie posée hors de portée des flèches du centre-ville est détruite gratuitement au premier raid. Garde tes bâtiments dans la zone que le centre-ville défend avec les villageois abrités.",
+    "en": "A house or stable placed outside the town center's arrow range gets destroyed for free on the first raid. Keep your buildings inside the area the town center defends with garrisoned villagers.",
+    "tags": ["placement", "défense", "centre-ville", "maisons"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "-loHs5i9SCE", "channel": "Jeando Gaming", "kind": "plan",
+    "title": "Duo Français cavalerie lourde + Ottoman archers",
+    "context": "2v2, Français + Ottomans, bas niveau (bronze à platine)",
+    "steps": [
+      "Le Français produit de la cavalerie lourde et s'étend sur la carte pour récupérer baies et cerfs",
+      "L'Ottoman pose une deuxième école militaire, une forge et un camp de tir à l'arc",
+      "L'Ottoman masse les archers en soutien de la cavalerie lourde alliée",
+      "Pousser ensemble à la porte de l'adversaire : la cavalerie lourde encaisse et se renouvelle, les archers tirent derrière",
+      "Viser les bâtiments de production ennemis posés hors de portée du centre-ville"
+    ],
+    "fr": "En 2v2, le Français fournit la cavalerie lourde de première ligne et l'Ottoman le tir à l'arc en masse. Ensemble, ils mettent une pression continue et détruisent les bâtiments de production adverses.",
+    "en": "In 2v2, the French player provides the frontline heavy cavalry and the Ottoman player mass archers. Together they keep constant pressure and destroy the enemy's production buildings.",
+    "tags": ["2v2", "français", "ottomans", "cavalerie lourde", "archers", "composition"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "-loHs5i9SCE", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Coller le camp de bûcheron à la forêt",
+    "context": "Général, début de partie",
+    "steps": [],
+    "fr": "Un dépôt de bois ou une chapelle posés à deux cases de la forêt font perdre du temps de marche. Pousse-les jusqu'à toucher la forêt : un peu plus exposé, mais le bois est mieux exploité.",
+    "en": "A lumber camp or chapel placed two tiles from the forest wastes walking time. Push it until it touches the trees: slightly more exposed, but wood is gathered better.",
+    "tags": ["économie", "placement", "bois"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "-loHs5i9SCE", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Garder l'équilibre des ressources pendant un passage d'âge rapide",
+    "context": "Général ; exemple d'un Japonais qui vise un passage rapide en âge des châteaux",
+    "steps": [],
+    "fr": "Être réactif sur les villageois ne suffit pas : en visant un passage d'âge rapide, on finit avec trop d'or si on retire des gens de la nourriture pour le bois et une caserne. Quand l'or s'accumule, dépense-le dans une amélioration et rééquilibre ; trois villageois au bois suffisent souvent à ce stade.",
+    "en": "Fast villager reactions are not enough: when rushing the next age, pulling food villagers to wood for a barracks leaves you floating gold. When gold piles up, spend it on an upgrade and rebalance; three on wood is often enough at that point.",
+    "tags": ["économie", "villageois", "passage d'âge", "ressources"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "-loHs5i9SCE", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Couper la fuite des villageois avant d'attaquer",
+    "context": "Général, micro d'un raid",
+    "steps": [],
+    "fr": "Pour tuer un groupe de villageois qui s'enfuit, fais d'abord un clic droit pour faire passer tes unités devant eux, puis un clic d'attaque : tu formes une barrière et tu les prends presque tous.",
+    "en": "To kill a fleeing group of villagers, first right-click to move your units past them, then attack-move: you form a wall in front of them and catch almost all of them.",
+    "tags": ["micro", "raid", "villageois"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "-loHs5i9SCE", "channel": "Jeando Gaming", "kind": "reflex",
+    "title": "Quand tu perds des bâtiments de production, remets des villageois au bois",
+    "context": "Général, milieu de partie",
+    "steps": [],
+    "fr": "Si tu perds des bâtiments de production et que la nourriture s'empile (2000 en banque), n'envoie pas encore plus de monde sur les baies. Mets des villageois au bois et reconstruis de la production pour pouvoir dépenser ; deux bâtiments de production ne suffisent pas.",
+    "en": "If you lose production buildings and food piles up (2000 banked), do not send even more villagers to berries. Move villagers to wood and rebuild production so you can spend; two production buildings is not enough.",
+    "tags": ["économie", "production", "macro", "ressources flottantes"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "-loHs5i9SCE", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Pas de répartition fixe des villageois en fin de partie",
+    "context": "Général, fin de partie",
+    "steps": [],
+    "fr": "Il n'existe pas de bon nombre de villageois par ressource en fin de partie : cela dépend des pertes, des bâtiments de production et de ce que tu veux produire. Regarde sans cesse ta banque, demande-toi ce dont tu as besoin et déplace les villageois en conséquence au lieu de les laisser sur leur ancienne tâche.",
+    "en": "There is no correct villager count per resource in the late game: it depends on losses, production buildings and what you want to make. Keep checking your bank, ask what you need, and move villagers accordingly instead of leaving them on their old task.",
+    "tags": ["économie", "villageois", "adaptation", "fin de partie"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "-loHs5i9SCE", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Progresser en équipe : un partenaire régulier et de la communication",
+    "context": "2v2, 3v3, 4v4 : conseil propre au jeu en équipe",
+    "steps": [],
+    "fr": "Chaque format (1v1, 2v2, 3v3, 4v4) a ses spécificités : pour progresser dans un format, joue ce format. En équipe, l'idéal est d'avoir un partenaire régulier, car c'est la communication qui fait gagner.",
+    "en": "Each format (1v1, 2v2, 3v3, 4v4) has its own specifics: to improve in one, play that one. In team games, ideally find a regular partner, because communication is what wins.",
+    "tags": ["2v2", "3v3", "4v4", "communication", "progression"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "00sbGt-6cBo", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Chinois : double centre-ville avec la dynastie Song",
+    "context": "Chinois, partie en équipe sur Roi de la colline",
+    "steps": [],
+    "fr": "Le Chinois peut faire un deuxième centre-ville en passant par la dynastie Song : c'est plus sûr, la mise en place est longue, mais une fois lancé l'économie envoie beaucoup. Prendre du bois au début aide à atteindre le village de la dynastie.",
+    "en": "The Chinese can build a second town center through the Song dynasty: it is safer, the setup is long, but once running the economy is very strong. Taking wood early helps reach the dynasty's village.",
+    "tags": ["chinois", "dynastie song", "double centre-ville", "économie"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "00sbGt-6cBo", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Mongols : chasser l'éclaireur adverse avec la cavalerie légère",
+    "context": "Mongols, ouverture cavalerie légère, partie en équipe",
+    "steps": [],
+    "fr": "Avec une ouverture en cavalerie légère, essaie d'attraper l'éclaireur adverse tôt, avant qu'il rentre chez lui : il faut sortir les cavaliers vite pour que ça marche.",
+    "en": "With a light cavalry opening, try to catch the enemy scout early, before it gets home: you need the riders out quickly for it to work.",
+    "tags": ["mongols", "cavalerie légère", "éclaireur", "harcèlement"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "00sbGt-6cBo", "channel": "Jeando Gaming", "kind": "reflex",
+    "title": "Contre beaucoup d'archers, attendre l'armure contre les flèches",
+    "context": "Mongols (cavalerie) contre une masse d'archers, partie en équipe",
+    "steps": [],
+    "fr": "Si l'adversaire a beaucoup d'archers et que ton amélioration d'armure contre les flèches n'est pas finie, n'engage pas : recule, attends qu'elle tombe, puis lance le combat avec ton allié.",
+    "en": "If the opponent has many archers and your ranged armor upgrade is not done, do not engage: pull back, wait for it to finish, then take the fight with your ally.",
+    "tags": ["armure", "archers", "améliorations", "timing", "mongols"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "00sbGt-6cBo", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Mongols : utiliser et améliorer la flèche du khan",
+    "context": "Mongols",
+    "steps": [],
+    "fr": "N'oublie pas d'améliorer la flèche du khan et de l'utiliser à chaque combat : elle fait la différence quand tes cavaliers chargent des archers.",
+    "en": "Do not forget to upgrade the Khan's arrow and use it in every fight: it makes the difference when your riders charge archers.",
+    "tags": ["mongols", "khan", "améliorations", "capacité"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "00sbGt-6cBo", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Prendre l'armée ennemie à revers avec l'allié",
+    "context": "Partie en équipe (2v2 ou plus) : conseil propre au jeu en équipe",
+    "steps": [],
+    "fr": "Pendant que ton allié tient le combat de face, arrive par derrière avec tes unités rapides : attaquer de deux côtés désorganise l'armée adverse et transforme un combat serré en victoire.",
+    "en": "While your ally holds the fight from the front, come in from behind with your fast units: attacking from two sides disrupts the enemy army and turns a close fight into a win.",
+    "tags": ["2v2", "coordination", "combat", "encerclement"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "00sbGt-6cBo", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Mongols : brûler les bâtiments pour gagner des ressources",
+    "context": "Mongols, fin de partie",
+    "steps": [],
+    "fr": "Le Mongol gagne des ressources en brûlant les bâtiments ennemis, et une amélioration double le gain (50 et 50 au lieu de 25 et 25 par bâtiment). Une fois la base adverse ouverte, brûle tout autour plutôt que de seulement chasser l'armée, sans rester sous un bâtiment défensif qui fait très mal.",
+    "en": "The Mongols gain resources by burning enemy buildings, and an upgrade doubles the gain (50 and 50 instead of 25 and 25 per building). Once the enemy base is open, burn everything around rather than only chasing the army, without standing under a defensive building that hits hard.",
+    "tags": ["mongols", "raid", "économie", "bâtiments"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "00sbGt-6cBo", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Chinois : finir sur la dynastie Yuan en multijoueur",
+    "context": "Chinois, partie en équipe",
+    "steps": [],
+    "fr": "La dynastie Yuan (âge des châteaux) donne de la vitesse de déplacement à toutes les unités, villageois compris, ce qui est aussi un bonus économique. Elle est jugée meilleure en multijoueur que la dynastie Ming, qui donne des points de vie.",
+    "en": "The Yuan dynasty (Castle Age) gives movement speed to all units, villagers included, which is also an economic bonus. It is judged better in team games than the Ming dynasty, which gives hit points.",
+    "tags": ["chinois", "dynastie yuan", "dynastie ming", "multijoueur"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "22nd6aX0Y8Y", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Maliens : les vaches, une nourriture passive sans population",
+    "context": "Maliens",
+    "steps": [],
+    "fr": "La vache malienne coûte environ 90 d'or plus le prix de l'enclos, mais elle ne prend pas de population et donne de la nourriture passive à l'infini, à l'abri sous le centre-ville. C'est fort sur la durée.",
+    "en": "The Malian cow costs about 90 gold plus the pen, but it takes no population and gives endless passive food, safe under the town center. It is strong over time.",
+    "tags": ["maliens", "économie", "nourriture", "vaches"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "22nd6aX0Y8Y", "channel": "Jeando Gaming", "kind": "counter",
+    "title": "Contre un Français qui commerce en équipe",
+    "context": "2v2 contre Français (commerce) + Vikings (double centre-ville)",
+    "steps": [
+      "Ne pas laisser le Français commercer tranquillement : un Français qui commerce plus un Viking à deux centres-villes est quasi ingagnable en fin de partie",
+      "Envoyer quelques unités rapides sur la route commerciale pour tuer les marchands",
+      "Repérer si le Français se mure dans un coin pour commercer à l'abri",
+      "Profiter de ce qu'il commerce sur une courte distance, ce qui rapporte peu"
+    ],
+    "fr": "En équipe, le commerce français nourrit une très grosse armée en fin de partie. Il faut harceler les marchands avec quelques unités rapides, sinon l'équipe adverse prend un avantage décisif.",
+    "en": "In team games, French trade fuels a huge late-game army. Harass the traders with a few fast units, or the enemy team gets a decisive advantage.",
+    "tags": ["2v2", "français", "commerce", "marchands", "harcèlement"], "level": "mid", "verif": "corrige"
+  },
+  {
+    "video": "22nd6aX0Y8Y", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Le commerce rapporte selon la distance",
+    "context": "Général, commerce",
+    "steps": [],
+    "fr": "Le gain d'un marchand dépend de la distance entre le marché et le comptoir : une route trop courte rapporte très peu par voyage. Choisis un comptoir éloigné si ta position le permet.",
+    "en": "A trader's income depends on the distance between market and trade post: a route that is too short pays very little per trip. Pick a far trade post if your position allows it.",
+    "tags": ["commerce", "économie", "or"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "22nd6aX0Y8Y", "channel": "Jeando Gaming", "kind": "plan",
+    "title": "Duo double centre-ville muré, puis fin de partie avec reliques",
+    "context": "2v2 contre Français + Vikings ; plan d'équipe pour une civ forte en fin de partie",
+    "steps": [
+      "Les deux joueurs font un deuxième centre-ville",
+      "Se murer vite, car aucun allié ne peut défendre au début",
+      "Faire des moines tôt pour récupérer les reliques de la carte",
+      "Poser un château sur une grosse mine d'or ou de pierre pour avancer sur la carte",
+      "Passer aux fermes, prendre les améliorations clés (armure contre les flèches) et viser l'âge impérial",
+      "Se regrouper pour défendre l'allié attaqué, puis attaquer un adversaire à la fois"
+    ],
+    "fr": "Ce plan d'équipe mise sur deux centres-villes, des murs et les reliques pour atteindre une fin de partie très forte. Il ne marche que si l'adversaire laisse le temps de se mettre en place : face à une vraie pression, il ne tient pas.",
+    "en": "This team plan relies on two town centers, walls and relics to reach a very strong late game. It only works if the opponents give you time to set up: against real pressure it does not hold.",
+    "tags": ["2v2", "double centre-ville", "murs", "reliques", "fin de partie"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "22nd6aX0Y8Y", "channel": "Jeando Gaming", "kind": "reflex",
+    "title": "Allié attaqué avec la mauvaise composition : venir l'aider",
+    "context": "2v2 : conseil propre au jeu en équipe",
+    "steps": [],
+    "fr": "Si ton allié n'a que des piquiers et se fait attaquer par de l'infanterie, préviens-le et ramène ton armée chez lui. Un château proche aide aussi beaucoup à tenir la défense en attendant.",
+    "en": "If your ally only has spearmen and is attacked by infantry, warn them and bring your army to their base. A nearby castle also helps a lot to hold until you arrive.",
+    "tags": ["2v2", "coordination", "défense", "piquiers"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "55hf8arz-j4", "channel": "Jeando Gaming", "kind": "reflex",
+    "title": "Écossais : peu de bovins si un rush de piquiers est possible",
+    "context": "Écossais, 2v2 contre Vikings",
+    "steps": [],
+    "fr": "Si l'adversaire peut venir tôt avec des piquiers, ne fais pas trop de bovins : ils sont durs à défendre. Place-les sous ton centre-ville ou pose ton centre-ville près d'eux pour qu'ils restent protégés.",
+    "en": "If the opponent can come early with spearmen, do not make too many cattle: they are hard to defend. Keep them under your town center, or place your town center next to them so they stay protected.",
+    "tags": ["écossais", "bovins", "défense", "rush"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "55hf8arz-j4", "channel": "Jeando Gaming", "kind": "counter",
+    "title": "Écossais contre une masse de berserkers vikings",
+    "context": "2v2, double Écossais contre double Vikings",
+    "steps": [
+      "Faire un deuxième centre-ville tôt pour l'économie",
+      "Produire l'infanterie lourde écossaise à arme à feu, très efficace contre une armée full infanterie",
+      "Murer la base pour bloquer les raids de berserkers sur les villageois",
+      "Faire les améliorations de la forge, souvent oubliées",
+      "Arriver en fin de partie avec de l'artillerie à longue portée : le Viking a du mal à suivre si le jeu dure"
+    ],
+    "fr": "Contre des Vikings qui jouent full berserkers, l'infanterie lourde écossaise à arme à feu fait un massacre. Le Viking doit gagner tôt ; si l'Écossais survit, mure et fait ses améliorations, il prend le dessus en fin de partie.",
+    "en": "Against Vikings going full berserkers, the Scots' heavy gunpowder infantry wrecks them. The Viking must win early; if the Scots survive, wall and get their upgrades, they take over in the late game.",
+    "tags": ["2v2", "écossais", "vikings", "berserkers", "infanterie", "fin de partie"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "55hf8arz-j4", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Partager les reliques avec l'allié pour en ramasser plus",
+    "context": "2v2 : conseil propre au jeu en équipe",
+    "steps": [],
+    "fr": "Si une relique est plus près de la base de ton allié, dépose-la chez lui plutôt que de rentrer chez toi : ton moine repart aussitôt vers la suivante. L'équipe récupère ainsi plus de reliques que l'adversaire.",
+    "en": "If a relic is closer to your ally's base, drop it in their building instead of walking home: your monk heads straight to the next one. The team ends up with more relics than the opponents.",
+    "tags": ["2v2", "reliques", "moines", "coordination"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "55hf8arz-j4", "channel": "Jeando Gaming", "kind": "reflex",
+    "title": "Banque pleine d'une ressource : en envoyer à l'allié",
+    "context": "2v2 et plus : conseil propre au jeu en équipe",
+    "steps": [],
+    "fr": "Si tu as 10 000 de nourriture inutilisée pendant que ton allié manque de ressources pour reproduire son armée, envoie-lui-en une grosse part (quelques milliers) par le tribut. Ne laisse pas une ressource dormir quand l'équipe en a besoin.",
+    "en": "If you have 10,000 unused food while your ally lacks resources to rebuild their army, send them a large share (a few thousand) by tribute. Do not let a resource sit idle when the team needs it.",
+    "tags": ["2v2", "tribut", "ressources", "coordination"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "55hf8arz-j4", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Écossais : sécuriser l'accès à l'or pour la fin de partie",
+    "context": "Écossais, fin de partie en équipe",
+    "steps": [],
+    "fr": "Les unités et améliorations écossaises coûtent beaucoup d'or et la civ n'a pas d'or infini. Quand l'or de la carte s'épuise, l'armée s'effondre : garde le contrôle des mines, pense aux reliques et au commerce avant d'en manquer.",
+    "en": "Scots units and upgrades cost a lot of gold and the civ has no infinite gold. When the map's gold runs out the army collapses: hold the mines, and think of relics and trade before you run dry.",
+    "tags": ["écossais", "or", "fin de partie", "reliques", "commerce"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "55hf8arz-j4", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "En fin de partie, toujours plus de fermes et de villageois",
+    "context": "Général, fin de partie",
+    "steps": [],
+    "fr": "Si tu te demandes quoi faire en fin de partie, ajoute des fermes et continue de produire des villageois, surtout après avoir perdu des villageois sur un raid.",
+    "en": "If you wonder what to do in the late game, add farms and keep producing villagers, especially after losing villagers to a raid.",
+    "tags": ["économie", "fermes", "villageois", "fin de partie"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "cOkldCKuaHw", "channel": "Jeando Gaming", "kind": "reflex",
+    "title": "Piquiers adverses sur un bâtiment clé : réparer plutôt que se battre",
+    "context": "Japonais, début de partie en équipe",
+    "steps": [],
+    "fr": "Si des piquiers viennent frapper ton bâtiment d'âge ou un bâtiment économique tôt et que tu ne peux pas gagner le combat, garde des villageois dessus pour le réparer : tu ne le perds pas tant que tu répares.",
+    "en": "If spearmen hit your landmark or an economic building early and you cannot win the fight, keep villagers repairing it: you will not lose it as long as you repair.",
+    "tags": ["japonais", "réparation", "défense", "rush"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "cOkldCKuaHw", "channel": "Jeando Gaming", "kind": "reflex",
+    "title": "Allié sous pression : attaquer chez l'ennemi plutôt que lui envoyer des ressources",
+    "context": "2v2 : conseil propre au jeu en équipe",
+    "steps": [],
+    "fr": "Quand ton allié se fait harceler des deux côtés, lui envoyer des ressources par le marché aide peu. Va plutôt faire des dégâts dans la base d'un des adversaires : cela les force à reculer et soulage ton allié.",
+    "en": "When your ally is harassed from both sides, sending resources through the market helps little. Go deal damage in one opponent's base instead: it forces them back and relieves your ally.",
+    "tags": ["2v2", "coordination", "contre-attaque", "pression"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "cOkldCKuaHw", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Se murer en pierre sur un flanc pour libérer son armée",
+    "context": "Partie en équipe, Roi de la colline",
+    "steps": [],
+    "fr": "Si un adversaire te harcèle toute la partie, mure le côté par lequel il arrive en pierre. Tu es tranquille de ce côté et ton armée peut aller rejoindre ton allié au milieu.",
+    "en": "If an opponent keeps harassing you, build a stone wall on the side they come from. That side is safe and your army can join your ally in the middle.",
+    "tags": ["2v2", "murs", "défense", "roi de la colline"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "cOkldCKuaHw", "channel": "Jeando Gaming", "kind": "reflex",
+    "title": "Armée full infanterie face à la cavalerie : reculer vers l'allié",
+    "context": "Partie en équipe",
+    "steps": [],
+    "fr": "Avec une armée uniquement d'infanterie lente, ne t'avance pas seul au milieu face à de la cavalerie : tu te fais rattraper. Recule vers ton allié ; si l'ennemi te suit, ton allié peut engager pendant que tu tires de loin.",
+    "en": "With a slow, infantry-only army, do not push alone into the middle against cavalry: you get caught. Fall back toward your ally; if the enemy follows, your ally can engage while you shoot from range.",
+    "tags": ["2v2", "infanterie", "cavalerie", "positionnement"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "dgLvNypNOTo", "channel": "Jeando Gaming", "kind": "reflex",
+    "title": "L'adversaire construit une merveille : prendre les lieux sacrés",
+    "context": "Partie en équipe",
+    "steps": [],
+    "fr": "Si l'équipe adverse se lance dans une merveille, ne te contente pas d'attaquer la merveille : prends et tiens les lieux sacrés, c'est une autre condition de victoire qui peut les battre de vitesse.",
+    "en": "If the enemy team starts a wonder, do not only go for the wonder: capture and hold the sacred sites, another victory condition that can beat them to it.",
+    "tags": ["2v2", "merveille", "lieux sacrés", "conditions de victoire"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "dgLvNypNOTo", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Écossais : abriter les bovins dans un bâtiment",
+    "context": "Écossais",
+    "steps": [],
+    "fr": "Les bovins écossais peuvent entrer dans certains bâtiments pour être protégés. Un emplacement avec baies, or et tour collés est idéal pour les mettre à l'abri vite ; attention, leur déplacement est parfois capricieux.",
+    "en": "Scots cattle can go inside some buildings for protection. A spot with berries, gold and a tower close together is ideal to shelter them fast; beware, their pathing can be clumsy.",
+    "tags": ["écossais", "bovins", "défense", "économie"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "dgLvNypNOTo", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Écossais : une unité d'éclairage en plus pour trouver des moutons",
+    "context": "Écossais, début de partie",
+    "steps": [],
+    "fr": "Produire une deuxième unité d'éclairage bon marché (environ 65 de nourriture) permet de ramener quelques moutons de plus. C'est rentable, au prix d'un léger retard sur le premier bovin.",
+    "en": "Making a second cheap scouting unit (about 65 food) brings back a few extra sheep. It pays off, at the cost of a slight delay on the first cattle.",
+    "tags": ["écossais", "éclaireur", "moutons", "ouverture"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "dgLvNypNOTo", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Les archers sur une rive font très mal",
+    "context": "Général, cartes avec rivière",
+    "steps": [],
+    "fr": "Des archers placés au bord d'une rivière infligent de lourdes pertes aux unités qui traversent, même à l'âge féodal. Tiens les berges plutôt que de traverser sous leurs tirs.",
+    "en": "Archers placed on a riverbank deal heavy losses to units crossing, even in the Feudal Age. Hold the banks rather than crossing under their fire.",
+    "tags": ["archers", "rivière", "positionnement", "terrain"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "dgLvNypNOTo", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "S'installer près de l'allié sur une bonne zone de ressources",
+    "context": "2v2 : conseil propre au jeu en équipe",
+    "steps": [],
+    "fr": "Pose un avant-poste ou une base avancée à côté de ton allié, sur une zone avec des cerfs et de l'or : tu protèges son flanc et tu exploites de bonnes ressources en même temps.",
+    "en": "Place a forward base next to your ally, on a spot with deer and gold: you cover their flank and exploit good resources at the same time.",
+    "tags": ["2v2", "positionnement", "ressources", "coordination"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "dgLvNypNOTo", "channel": "Jeando Gaming", "kind": "counter",
+    "title": "Contre une cavalerie mobile qui brûle les bâtiments",
+    "context": "Contre la cavalerie à pistolets écossaise (nom incertain dans le sous-titre), 2v2",
+    "steps": [
+      "Produire 15 à 20 archers dès qu'on la voit arriver",
+      "Prendre les améliorations de dégâts des flèches",
+      "Garder les archers groupés : face à eux, elle ne peut plus engager"
+    ],
+    "fr": "Cette cavalerie mobile met une forte pression et brûle les bâtiments, mais elle est contrée par les archers : avec 15 à 20 archers en face, elle ne peut plus engager.",
+    "en": "This mobile cavalry puts heavy pressure and burns buildings, but archers counter it: facing 15 to 20 archers, it can no longer engage.",
+    "tags": ["2v2", "écossais", "archers", "cavalerie", "contre"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "DyK8abDdkcE", "channel": "Jeando Gaming", "kind": "reflex",
+    "title": "Mineurs harcelés tôt : une tour qui couvre deux ressources",
+    "context": "Partie en équipe contre Vikings, début de partie",
+    "steps": [],
+    "fr": "Si un adversaire vient embêter tes villageois sur l'or, construis une tour sur la mine. Place-la entre deux ressources (or et cerfs par exemple) pour sécuriser les deux en même temps.",
+    "en": "If an opponent harasses your villagers on gold, build a tower on the mine. Place it between two resources (gold and deer for example) to secure both at once.",
+    "tags": ["tour", "défense", "or", "harcèlement"], "level": "low", "verif": "corrige"
+  },
+  {
+    "video": "DyK8abDdkcE", "channel": "Jeando Gaming", "kind": "reflex",
+    "title": "L'adversaire vient de passer l'âge : moment pour attaquer",
+    "context": "2v2 contre Vikings",
+    "steps": [],
+    "fr": "Quand un adversaire vient de payer son passage d'âge, il a moins de ressources pour produire : c'est le bon moment pour aller faire des dégâts. Si son armée est trop grosse, évite-la et va plutôt tuer les villageois dans sa base.",
+    "en": "When an opponent has just paid for their age-up, they have fewer resources to produce: it is the right moment to deal damage. If their army is too big, avoid it and go kill villagers in their base instead.",
+    "tags": ["timing", "passage d'âge", "raid", "villageois"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "DyK8abDdkcE", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Sortir des moines du centre-ville pour sécuriser les reliques",
+    "context": "Partie en équipe, civ capable de produire des moines au centre-ville",
+    "steps": [],
+    "fr": "Produire deux moines depuis le centre-ville coûte un peu de temps de villageois, mais permet de récupérer et sécuriser les reliques plus tôt. En équipe, répartissez-vous les reliques à aller chercher.",
+    "en": "Producing two monks from the town center costs some villager time, but lets you collect and secure relics earlier. In team games, split up which relics each player goes for.",
+    "tags": ["2v2", "reliques", "moines"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "DyK8abDdkcE", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Zhu Xi et Chinois : moins forts en 2v2 qu'en 4v4",
+    "context": "Avis des joueurs sur le jeu en équipe : 2v2 et 4v4",
+    "steps": [],
+    "fr": "Selon les joueurs, l'Héritage de Zhu Xi et les Chinois sont moins forts en 2v2, où la pression arrive vite, qu'en 4v4, où ils ont le temps de développer leur économie et d'atteindre leurs unités fortes de fin de partie.",
+    "en": "According to the players, Zhu Xi's Legacy and the Chinese are weaker in 2v2, where pressure comes fast, than in 4v4, where they have time to boom and reach their strong late-game units.",
+    "tags": ["2v2", "4v4", "zhu xi", "chinois", "choix de civ"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "E2iWJY7zxYE", "channel": "Jeando Gaming", "kind": "reflex",
+    "title": "Harcelé tôt alors que tu voulais développer : passer aux piquiers",
+    "context": "2v2, Héritage de Zhu Xi + Ayyoubides contre une composition avec Mongols",
+    "steps": [],
+    "fr": "Si l'adversaire arrive tôt avec de la cavalerie alors que tu prévoyais un deuxième centre-ville ou un passage rapide en âge des châteaux, fais des piquiers pour toi et ton allié, et mure un peu pour te stabiliser.",
+    "en": "If the opponent arrives early with cavalry while you planned a second town center or a fast Castle Age, make spearmen for both you and your ally, and wall a bit to stabilise.",
+    "tags": ["2v2", "piquiers", "défense", "cavalerie", "zhu xi"], "level": "low", "verif": "corrige"
+  },
+  {
+    "video": "E2iWJY7zxYE", "channel": "Jeando Gaming", "kind": "reflex",
+    "title": "L'éclaireur voit beaucoup de pierre chez l'ennemi : l'attaquer",
+    "context": "2v2",
+    "steps": [],
+    "fr": "Regarde combien de pierre l'adversaire a récoltée : s'il en a beaucoup (900 par exemple) et peu d'or, il prépare un gros investissement économique ou défensif. C'est le moment de pousser avec ton armée pendant qu'il n'a rien pour se défendre.",
+    "en": "Check how much stone the opponent has gathered: if it is a lot (900 for example) with little gold, they are preparing a big economic or defensive investment. Push with your army now while they have nothing to defend with.",
+    "tags": ["2v2", "éclairage", "pierre", "timing", "attaque"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "E2iWJY7zxYE", "channel": "Jeando Gaming", "kind": "plan",
+    "title": "Attaquer en même temps chacun d'un côté",
+    "context": "2v2 : plan propre au jeu en équipe",
+    "steps": [
+      "Chaque joueur produit une armée (par exemple des piquiers) pendant que l'autre se mure",
+      "Pousser en même temps, chacun sur l'adversaire en face de lui",
+      "Une fois la pression mise, poser son deuxième centre-ville à la montée d'âge",
+      "Finir en prenant les lieux sacrés quand l'avantage est net"
+    ],
+    "fr": "Pousser chacun d'un côté en même temps empêche l'équipe adverse de s'entraider et calme leur agressivité. Cela donne ensuite le temps de développer son économie.",
+    "en": "Pushing on both sides at once stops the enemy team from helping each other and calms their aggression. It then buys time to grow your economy.",
+    "tags": ["2v2", "coordination", "attaque", "lieux sacrés"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "E2iWJY7zxYE", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Demander à l'allié s'il a de la place pour une relique",
+    "context": "2v2 : conseil propre au jeu en équipe",
+    "steps": [],
+    "fr": "Si tu as une relique en trop, demande à ton allié s'il a un monastère libre avant d'en construire un : tu évites de payer un bâtiment pour rien.",
+    "en": "If you have a spare relic, ask your ally whether they have a free monastery before building one: you avoid paying for a building for nothing.",
+    "tags": ["2v2", "reliques", "monastère", "communication"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "E2iWJY7zxYE", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Zhu Xi : le double centre-ville est très lent",
+    "context": "Héritage de Zhu Xi, 2v2",
+    "steps": [],
+    "fr": "Selon les joueurs, le double centre-ville avec l'Héritage de Zhu Xi est l'un des développements les plus lents du jeu : après 20 minutes, l'armée reste faible et il faut encore payer dynasties et âge impérial. La civ s'appuie plutôt sur une poussée.",
+    "en": "According to the players, a double town center with Zhu Xi's Legacy is one of the slowest setups in the game: after 20 minutes the army is still weak and you still need dynasties and Imperial Age. The civ relies more on a push.",
+    "tags": ["2v2", "zhu xi", "double centre-ville", "économie"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "EeizC3_o8t8", "channel": "Jeando Gaming", "kind": "plan",
+    "title": "Abbassides en défense contre Français + Anglais",
+    "context": "2v2, Abbassides contre Français + Anglais (début de partie)",
+    "steps": [
+      "Éviter les archers à dos de chameau contre l'Anglais : mauvaise idée",
+      "Jouer défensif le temps que l'allié sorte son armée",
+      "Poser un deuxième centre-ville placé en sécurité, il aide aussi à défendre",
+      "Construire deux tours et prendre les améliorations, dont les dégâts des flèches",
+      "Monter à l'âge des châteaux plutôt que de rester avec de la cavalerie légère"
+    ],
+    "fr": "Face à un duo Français et Anglais qui pousse tôt, l'Abbasside tient avec un deuxième centre-ville bien placé et des tours améliorées, puis passe à l'âge des châteaux pendant que l'allié gère la pression.",
+    "en": "Against a French and English duo pushing early, the Abbasid holds with a well-placed second town center and upgraded towers, then goes to Castle Age while the ally handles the pressure.",
+    "tags": ["2v2", "abbassides", "français", "anglais", "défense", "tours"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "EeizC3_o8t8", "channel": "Jeando Gaming", "kind": "plan",
+    "title": "Tuer un adversaire à deux pendant que l'autre est retardé",
+    "context": "2v2 : plan propre au jeu en équipe",
+    "steps": [
+      "Choisir une cible (ici le Français, avant qu'il ait un donjon ou un château)",
+      "Un joueur retarde le second adversaire le plus longtemps possible",
+      "L'autre frappe la cible, puis les deux se regroupent à deux contre un",
+      "Préparer de quoi casser ses défenses avant qu'il construise un château",
+      "Pendant ce temps, envoyer une ou deux cavaleries légères dans l'économie du second adversaire pour le perturber"
+    ],
+    "fr": "En 2v2, se concentrer à deux sur un adversaire pendant que l'autre est seulement ralenti permet de l'éliminer avant qu'il se fortifie. Des petits raids sur l'économie du second gardent la pression.",
+    "en": "In 2v2, focusing one opponent together while the other is only delayed lets you eliminate them before they fortify. Small raids on the second player's economy keep the pressure on.",
+    "tags": ["2v2", "coordination", "focus", "raid", "siège"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "EeizC3_o8t8", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Erreur : rentrer ses villageois à travers l'armée ennemie",
+    "context": "Général, raid en cours",
+    "steps": [],
+    "fr": "Quand tu rappelles des villageois chassés de leur mine, regarde leur chemin : s'ils doivent traverser l'armée adverse pour rentrer, ils se font massacrer (ici une trentaine de villageois perdus). Envoie-les ailleurs ou attends que la voie soit libre.",
+    "en": "When you call back villagers chased from their mine, check their path: if they must walk through the enemy army to get home, they get slaughtered (about thirty lost here). Send them elsewhere or wait until the way is clear.",
+    "tags": ["villageois", "erreur", "raid", "défense"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "f5yubGb6s3M", "channel": "Jeando Gaming", "kind": "plan",
+    "title": "Duo Ordre du Dragon + Japonais sur Gorge",
+    "context": "2v2, Ordre du Dragon + Japonais, carte Gorge ; bas niveau (bronze à platine)",
+    "steps": [
+      "Placer l'Ordre du Dragon et le Japonais de façon à ce que l'infanterie de l'Ordre du Dragon puisse défendre les deux bases",
+      "Le Japonais passe vite à l'âge des châteaux pour produire de la cavalerie lourde",
+      "Murer ensemble les entrées en début de partie",
+      "Sortir ensuite pour prendre cerfs et mines d'or sur les côtés grâce à la mobilité de la cavalerie"
+    ],
+    "fr": "Sur Gorge, la carte est étroite : l'infanterie de l'Ordre du Dragon peut couvrir les deux bases pendant que le Japonais monte vite pour sa cavalerie lourde. Sur une carte ouverte comme Arabie, cette synergie marche mal car l'allié ne peut pas défendre deux endroits.",
+    "en": "On Gorge the map is narrow: Order of the Dragon infantry can cover both bases while the Japanese age up fast for heavy cavalry. On an open map like Arabia this synergy works poorly because the ally cannot defend two places.",
+    "tags": ["2v2", "ordre du dragon", "japonais", "gorge", "composition", "murs"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "f5yubGb6s3M", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Gorge : étouffer l'adversaire par le contrôle de la carte",
+    "context": "Carte Gorge, 2v2",
+    "steps": [],
+    "fr": "Sur Gorge, on sait exactement où est l'adversaire mais les ressources proches s'épuisent vite et les autres sont sur les côtés. L'équipe qui contrôle la carte empêche l'autre d'aller chercher cerfs et or et l'asphyxie.",
+    "en": "On Gorge you know exactly where the enemy is, but nearby resources run out fast and the rest are on the sides. The team that controls the map stops the other from reaching deer and gold and chokes them.",
+    "tags": ["2v2", "gorge", "contrôle de carte", "ressources"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "f5yubGb6s3M", "channel": "Jeando Gaming", "kind": "reflex",
+    "title": "Une armée ennemie passe par un trou du mur : le refermer derrière elle",
+    "context": "Général, murs",
+    "steps": [],
+    "fr": "Si une armée adverse entre par une brèche de ton mur, prends deux ou trois villageois, viens avec ton armée et termine le mur derrière elle : elle est piégée et ne peut plus repartir.",
+    "en": "If an enemy army enters through a gap in your wall, grab two or three villagers, bring your army, and finish the wall behind it: it is trapped and cannot leave.",
+    "tags": ["murs", "défense", "piège", "villageois"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "f5yubGb6s3M", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Entourer les fermes de maisons pour ralentir les raids",
+    "context": "Japonais (habitude d'un commentateur), valable en général",
+    "steps": [],
+    "fr": "Placer les maisons autour des fermes ne bloque pas totalement les unités, qui passent entre les bâtiments, mais les ralentit. On anticipe aussi mieux par où passera l'adversaire pour le bloquer.",
+    "en": "Placing houses around farms does not fully block units, which pass between buildings, but it slows them. You also better predict where the opponent will come through to block them.",
+    "tags": ["placement", "maisons", "fermes", "défense"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "f5yubGb6s3M", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Ne pas laisser de cavalerie inactive, raider avec peu d'unités",
+    "context": "Général, cavalerie, 2v2",
+    "steps": [],
+    "fr": "Si tu as deux groupes de cavalerie, utilise les deux en même temps au lieu d'en laisser un inactif. Pour raider, deux ou trois cavaliers suffisent : perdre sept cavaliers lourds dans un raid (environ 250 de ressources chacun) te laisse sans défense ensuite.",
+    "en": "If you have two cavalry groups, use both at once instead of leaving one idle. To raid, two or three riders are enough: losing seven heavy cavalry in a raid (about 250 resources each) leaves you defenseless afterwards.",
+    "tags": ["cavalerie", "raid", "micro", "multitâche"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "f5yubGb6s3M", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Français : l'amélioration de charge de l'Institut royal",
+    "context": "Français, âge des châteaux",
+    "steps": [],
+    "fr": "À l'Institut royal, une amélioration peu chère fait passer le bonus de dégâts des chevaliers après la charge de +3 à +10 pendant quelques secondes, soit environ 40 % de dégâts en plus. À prendre vite.",
+    "en": "At the Royal Institute, a cheap upgrade raises the knights' post-charge damage bonus from +3 to +10 for a few seconds, about 40% more damage. Get it early.",
+    "tags": ["français", "chevaliers", "institut royal", "améliorations"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "f5yubGb6s3M", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Ne pas oublier les améliorations : flèches et unités élites",
+    "context": "Général, milieu et fin de partie",
+    "steps": [],
+    "fr": "Avec beaucoup d'archers et d'arbalétriers, l'amélioration de dégâts des flèches est prioritaire. Et si tu passes à l'âge impérial, améliore tout de suite tes chevaliers en élite : passer l'âge en gardant des unités de l'âge précédent n'a pas d'intérêt.",
+    "en": "With many archers and crossbowmen, the ranged damage upgrade is a priority. And if you go to the Imperial Age, upgrade your knights to elite right away: aging up while keeping previous-age units is pointless.",
+    "tags": ["améliorations", "archers", "élite", "âge impérial"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "f5yubGb6s3M", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Ordre du Dragon : archers forts de face, mauvais en harcèlement",
+    "context": "Ordre du Dragon",
+    "steps": [],
+    "fr": "Les archers de l'Ordre du Dragon tirent très vite : ils sont redoutables en combat frontal, mais mauvais pour tirer en reculant, car ils doivent s'arrêter sans cesse pour tirer.",
+    "en": "Order of the Dragon archers fire very fast: they are deadly in a frontal fight but poor at kiting, because they keep stopping to shoot.",
+    "tags": ["ordre du dragon", "archers", "micro"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "f5yubGb6s3M", "channel": "Jeando Gaming", "kind": "reflex",
+    "title": "L'ennemi tient des lieux sacrés : les reprendre",
+    "context": "Général, partie en équipe",
+    "steps": [],
+    "fr": "Ne tolère pas que l'adversaire contrôle deux lieux sacrés pendant plusieurs minutes : envoie des unités les reprendre, sinon il gagne des ressources et se rapproche de la victoire.",
+    "en": "Do not let the opponent hold two sacred sites for several minutes: send units to retake them, or they gain resources and move toward victory.",
+    "tags": ["lieux sacrés", "contrôle de carte"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "GKLGvM1g__A", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Double rangée de murs contre la cavalerie française",
+    "context": "2v2 contre Vikings + Français",
+    "steps": [],
+    "fr": "Contre des chevaliers français, deux rangées de murs l'une derrière l'autre gagnent beaucoup de temps : la cavalerie doit casser deux couches avant d'atteindre les villageois.",
+    "en": "Against French knights, two layers of walls buy a lot of time: the cavalry must break two layers before reaching the villagers.",
+    "tags": ["murs", "français", "chevaliers", "défense"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "GKLGvM1g__A", "channel": "Jeando Gaming", "kind": "counter",
+    "title": "Comment battre un Écossais",
+    "context": "Contre les Écossais (avis des joueurs)",
+    "steps": [
+      "Ne pas foncer sous son centre-ville : en défense il a des maisons-tours et un bonus d'armure près de ses bâtiments",
+      "L'empêcher d'aller miner l'or sur la carte",
+      "Sans or, son armée devient faible : garder la pression sur les mines plutôt que sur la base"
+    ],
+    "fr": "L'Écossais est fort en défense mais dépend beaucoup de l'or. Pour le battre, coupe-lui l'accès aux mines au lieu d'attaquer sa base.",
+    "en": "The Scots are strong on defense but rely heavily on gold. To beat them, cut their access to gold mines instead of attacking their base.",
+    "tags": ["écossais", "or", "contre", "contrôle de carte"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "GKLGvM1g__A", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Un allié tient pendant que l'autre fait son économie",
+    "context": "2v2 : conseil propre au jeu en équipe",
+    "steps": [],
+    "fr": "Si l'un des deux tient bien la défense, l'autre peut prendre le temps de faire un gros réseau de fermes et de murer tout son côté, ce qui aide aussi l'allié. Sans cette mise en place, il ne servira à rien dans la suite de la partie.",
+    "en": "If one player holds the defense well, the other can take time to build a big farm setup and wall their whole side, which also helps the ally. Without that setup they will be useless later.",
+    "tags": ["2v2", "coordination", "économie", "murs"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "GKLGvM1g__A", "channel": "Jeando Gaming", "kind": "reflex",
+    "title": "Ne pas sacrifier ses piquiers dans une mêlée perdue",
+    "context": "Général",
+    "steps": [],
+    "fr": "Si tes piquiers vont juste mourir dans un combat qu'ils ne peuvent pas gagner, recule-les. Attends d'avoir de quoi frapper fort avant de réengager contre une masse d'archers.",
+    "en": "If your spearmen will just die in a fight they cannot win, pull them back. Wait until you can hit hard before re-engaging a mass of archers.",
+    "tags": ["piquiers", "combat", "retraite"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "GKLGvM1g__A", "channel": "Jeando Gaming", "kind": "counter",
+    "title": "Contre les archers vikings de l'âge des châteaux",
+    "context": "2v2 contre Vikings, âge des châteaux puis impérial",
+    "steps": [
+      "Ne pas engager à découvert contre la masse d'archers",
+      "Ajouter quelques mangonneaux à l'armée",
+      "À l'âge impérial, les mangonneaux améliorés contrent bien ces archers",
+      "Construire un château devant chez soi pour sécuriser une mine d'or"
+    ],
+    "fr": "Les archers vikings de l'âge des châteaux font très mal. Recule, ajoute des mangonneaux et un château, puis reprends le combat une fois à l'âge impérial.",
+    "en": "Viking archers in the Castle Age hit very hard. Fall back, add mangonels and a castle, then retake the fight once in the Imperial Age.",
+    "tags": ["2v2", "vikings", "archers", "mangonneaux", "château"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "GKLGvM1g__A", "channel": "Jeando Gaming", "kind": "reflex",
+    "title": "Le Français ne se montre pas : il commerce",
+    "context": "2v2 contre Vikings + Français",
+    "steps": [],
+    "fr": "Si le Français reste absent pendant que son allié joue seul, il prépare probablement un gros commerce. Envoie des unités sur sa route commerciale pour tuer les marchands.",
+    "en": "If the French player stays absent while their ally plays alone, they are probably building up big trade. Send units onto their trade route to kill the traders.",
+    "tags": ["2v2", "français", "commerce", "éclairage"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "HTx8u3zzrz4", "channel": "Jeando Gaming", "kind": "plan",
+    "title": "Se répartir les rôles : un passage rapide, un double centre-ville",
+    "context": "2v2, Écossais, contre Vikings + Templiers",
+    "steps": [
+      "Décider ensemble avant la partie qui fait quoi",
+      "Un joueur passe vite à l'âge des châteaux pour sortir de l'armée",
+      "L'autre fait un deuxième centre-ville et prend les reliques",
+      "Le joueur à l'armée soutient celui qui fait son économie face au voisin le plus agressif",
+      "Une fois installés, combiner les deux armées en fin de partie"
+    ],
+    "fr": "En 2v2, un joueur qui monte vite et un joueur qui fait deux centres-villes se complètent : l'un protège, l'autre développe. Au final, leurs ressources récoltées sont proches.",
+    "en": "In 2v2, one player aging up fast and one going double town center complement each other: one protects, the other develops. In the end their gathered resources are close.",
+    "tags": ["2v2", "coordination", "double centre-ville", "passage d'âge", "écossais"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "HTx8u3zzrz4", "channel": "Jeando Gaming", "kind": "build",
+    "title": "Écossais : éclaireur en plus avant les bovins",
+    "context": "Écossais, cartes sans moutons près du centre-ville (ex. Roi de la colline) ; build partiel",
+    "steps": [
+      "Avant de lancer les bovins, produire une unité d'éclairage supplémentaire",
+      "Envoyer les deux éclaireurs chacun d'un côté pour ramener le plus de moutons possible",
+      "Retarder les fermes le plus longtemps possible",
+      "Avec un deuxième centre-ville, limiter les bovins à trois au début : le centre-ville sort vers 5 min 10 à 5 min 20 au lieu de 5 min sans bovins",
+      "Prendre tôt, dès l'âge féodal, l'amélioration qui donne 20 % sur les bovins et les fermes",
+      "Une fois les 1300 de nourriture du passage d'âge réunis, retirer des villageois de la nourriture"
+    ],
+    "fr": "Sur les cartes où les moutons sont loin, un éclaireur de plus ramène beaucoup de moutons à l'Écossais. Faire peu de bovins avant le deuxième centre-ville évite de trop le retarder, et l'amélioration de 20 % se prend tôt.",
+    "en": "On maps where sheep are far, an extra scout brings the Scots many sheep. Making few cattle before the second town center avoids delaying it, and the 20% upgrade is taken early.",
+    "tags": ["écossais", "ouverture", "moutons", "bovins", "double centre-ville"], "level": "high", "verif": "ok"
+  },
+  {
+    "video": "HTx8u3zzrz4", "channel": "Jeando Gaming", "kind": "counter",
+    "title": "Contre les lanceurs de haches vikings",
+    "context": "Vikings, 2v2",
+    "steps": [
+      "Ne pas répondre avec des hommes d'armes, que les lanceurs de haches contrent",
+      "Produire des archers, de préférence avec des dégâts améliorés"
+    ],
+    "fr": "Les lanceurs de haches vikings contrent les hommes d'armes. Réponds avec des archers.",
+    "en": "Viking axe throwers counter men-at-arms. Answer with archers.",
+    "tags": ["vikings", "lanceurs de haches", "archers", "contre"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "HTx8u3zzrz4", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Écossais : archers plus forts mais moins de portée",
+    "context": "Écossais",
+    "steps": [],
+    "fr": "Les archers écossais ont un point de dégât en plus mais une demi-case de portée en moins. Ils frappent fort de près mais sont moins bons pour éliminer de loin une armée adverse.",
+    "en": "Scots archers have one extra damage but half a tile less range. They hit hard up close but are worse at picking off an enemy army from range.",
+    "tags": ["écossais", "archers", "portée"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "hvxne9YCwfY", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Vikings : se protéger d'un rush de piquiers",
+    "context": "Vikings, début de partie",
+    "steps": [],
+    "fr": "Contre un rush de piquiers, le Viking peut ne pas aller à l'or et poser deux maisons longues : elles produisent des piquiers et le rendent tranquille. C'est moins fort qu'un deuxième centre-ville, mais un bon rush de piquiers empêche justement de poser ce centre-ville.",
+    "en": "Against a spearman rush, the Viking can skip gold and build two longhouses: they produce spearmen and keep you safe. It is weaker than a second town center, but a good spearman rush is exactly what stops that town center.",
+    "tags": ["vikings", "rush", "piquiers", "maisons longues"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "hvxne9YCwfY", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Erreur : les deux alliés jouent l'économie en même temps",
+    "context": "2v2 : conseil propre au jeu en équipe",
+    "steps": [],
+    "fr": "Si un allié fait quatre centres-villes pendant que l'autre fait un passage rapide à l'âge des châteaux sans armée, personne ne peut défendre quand les béliers arrivent tôt. L'un des deux doit garder de l'armée ou un château pour couvrir l'autre.",
+    "en": "If one ally builds four town centers while the other rushes Castle Age with no army, nobody can defend when early rams arrive. One of the two must keep an army or a castle to cover the other.",
+    "tags": ["2v2", "erreur", "coordination", "béliers", "économie"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "hvxne9YCwfY", "channel": "Jeando Gaming", "kind": "reflex",
+    "title": "Cavalerie légère adverse tôt : mettre les bovins à l'abri",
+    "context": "Écossais contre Mongols",
+    "steps": [],
+    "fr": "Les bovins sont très vulnérables à la cavalerie légère. Dès que tu vois l'adversaire en produire, mure ou ramène tes bovins près d'une défense, et sors quelques piquiers.",
+    "en": "Cattle are very vulnerable to light cavalry. As soon as you see the opponent making it, wall or bring your cattle near a defense, and make a few spearmen.",
+    "tags": ["écossais", "bovins", "cavalerie légère", "défense"], "level": "low", "verif": "ok"
+  },
+  {
+    "video": "hvxne9YCwfY", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Écossais : perdre ses tours fait perdre de la population",
+    "context": "Écossais",
+    "steps": [],
+    "fr": "Chez l'Écossais, les tours comptent pour la population : en perdre plusieurs te bloque la production. Protège-les et reconstruis-les vite.",
+    "en": "For the Scots, towers count toward population: losing several blocks your production. Protect them and rebuild them quickly.",
+    "tags": ["écossais", "tours", "population"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "hvxne9YCwfY", "channel": "Jeando Gaming", "kind": "reflex",
+    "title": "Un adversaire vient de passer l'âge impérial : engager à deux",
+    "context": "2v2 : conseil propre au jeu en équipe",
+    "steps": [],
+    "fr": "Quand un adversaire vient de payer son passage à l'âge impérial, il a peu d'armée et pas encore ses améliorations. N'attends pas d'avoir une armée parfaite : engage avec ton allié tout de suite et prends son armée de siège.",
+    "en": "When an opponent has just paid for the Imperial Age, they have little army and no upgrades yet. Do not wait for a perfect army: engage with your ally right away and take out their siege.",
+    "tags": ["2v2", "timing", "âge impérial", "coordination"], "level": "mid", "verif": "ok"
+  },
+  {
+    "video": "hvxne9YCwfY", "channel": "Jeando Gaming", "kind": "tip",
+    "title": "Vikings : fenêtre de faiblesse face à beaucoup d'archers",
+    "context": "Vikings",
+    "steps": [],
+    "fr": "Tant que le Viking n'a pas son amélioration d'armure, une masse d'archers en face le met en difficulté. Ne prends pas de gros combat avant de l'avoir.",
+    "en": "Until the Viking has their armor upgrade, a mass of archers is a real problem. Avoid big fights before getting it.",
+    "tags": ["vikings", "archers", "armure", "timing"], "level": "mid", "verif": "ok"
+  }
+]
