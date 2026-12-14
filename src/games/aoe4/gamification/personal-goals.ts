@@ -4,6 +4,7 @@
 
 import type { Db } from "@/core/db";
 import type { AccountGame } from "@/games/aoe4/aoe4world/accounts";
+import { isPickableGoal, PICKS_MAX, type PickableGoal } from "@/games/aoe4/coach/coach";
 
 export type PersonalGoal = { id: string; civ: string; target: number; since: string };
 
@@ -97,4 +98,28 @@ export async function addGoal(db: Db, userId: string, goal: Omit<PersonalGoal, "
 
 export async function removeGoal(db: Db, userId: string, id: string): Promise<void> {
   await db.query(`DELETE FROM user_goals WHERE user_id = $1 AND id::text = $2`, [userId, id]);
+}
+
+/** The weekly goals the player picked (empty: automatic goals). */
+export async function getGoalPicks(db: Db, userId: string): Promise<PickableGoal[]> {
+  const rows = await db.query<{ keys: string }>(`SELECT keys FROM user_goal_picks WHERE user_id = $1 AND game = 'aoe4'`, [userId]);
+  return parsePicks(rows[0]?.keys.split(",") ?? []);
+}
+
+/** Saves the picks; none means back to the automatic goals. */
+export async function saveGoalPicks(db: Db, userId: string, picks: PickableGoal[]): Promise<void> {
+  if (picks.length === 0) {
+    await db.query(`DELETE FROM user_goal_picks WHERE user_id = $1 AND game = 'aoe4'`, [userId]);
+    return;
+  }
+  await db.query(
+    `INSERT INTO user_goal_picks (user_id, game, keys) VALUES ($1, 'aoe4', $2)
+     ON CONFLICT (user_id, game) DO UPDATE SET keys = EXCLUDED.keys, updated_at = now()`,
+    [userId, picks.join(",")],
+  );
+}
+
+/** Known keys only, no repeats, at most PICKS_MAX, in the given order. */
+export function parsePicks(raw: unknown[]): PickableGoal[] {
+  return [...new Set(raw.map(String).filter(isPickableGoal))].slice(0, PICKS_MAX);
 }

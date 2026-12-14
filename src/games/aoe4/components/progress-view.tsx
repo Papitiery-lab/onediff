@@ -25,6 +25,8 @@ import {
   civChallenge,
   coachLine,
   GOAL_HITS,
+  goalCatalog,
+  PICKS_MAX,
   streaks,
   weekStart,
   weeklyGoals,
@@ -38,6 +40,9 @@ import { RatingCurves } from "@/games/aoe4/components/rating-curves";
 import { LeagueCards } from "@/games/aoe4/components/league-cards";
 import { CivMasteries } from "@/games/aoe4/components/civ-masteries";
 import { PersonalGoals } from "@/games/aoe4/components/personal-goals";
+import { currentUser } from "@/core/account/current";
+import { getGoalPicks } from "@/games/aoe4/gamification/personal-goals";
+import { saveWeeklyPicks } from "@/app/[locale]/aoe4/progression/actions";
 import { GamificationHelp } from "@/games/aoe4/components/gamification-help";
 import { BadgeSync } from "@/games/aoe4/components/badge-sync";
 import { AccountSwitch } from "@/games/aoe4/components/account-switch";
@@ -234,7 +239,11 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
   const a = assess(baseline, facts);
   const challenge = civChallenge(history);
   const labelled = challenge && { ...challenge, civilization: civLabel(challenge.civilization, lang) };
-  const goals = weeklyGoals(a, week, facts, labelled, recent);
+  // The player's own picks replace the automatic goals (Martin, 14/12), on their own page only.
+  const me = !embedded && !sp.ids ? await currentUser() : null;
+  const picks = me ? await getGoalPicks(me.db, me.user.id).catch(() => []) : [];
+  const goals = weeklyGoals(a, week, facts, labelled, recent, picks);
+  const catalog = me ? goalCatalog(a, facts, labelled, recent) : [];
   const s = streaks(history);
   // One pro tip per skill goal, picked for the civilization played the most (knowledge base).
   const topCiv = a.topCivs[0]?.civilization;
@@ -335,16 +344,39 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
         )}
       </p>
 
-      <section className="space-y-3">
+      <section id="objectifs-semaine" className="scroll-mt-24 space-y-3">
         <h2 className="no-pixel flex items-center gap-2 text-lg font-semibold">
           <Target className="size-5 text-brand-text" /> {t("thisWeekSGoals")}</h2>
         <p className="text-sm text-muted-foreground">
-          {t("goalsLead", { hits: GOAL_HITS })}</p>
+          {picks.length > 0 ? t("picksLead", { hits: GOAL_HITS }) : t("goalsLead", { hits: GOAL_HITS })}</p>
         <div className="grid gap-3 md:grid-cols-3">
           {goals.map((g) => (
             <GoalCard key={g.key} g={g} tip={goalTips.get(g.key)} />
           ))}
         </div>
+        {catalog.length > 0 && (
+          <details className="rounded-xl border bg-card p-4 text-sm">
+            <summary className="cursor-pointer font-medium">{t("pickGoals", { max: PICKS_MAX })}</summary>
+            <form action={saveWeeklyPicks} className="mt-3 space-y-3">
+              <input type="hidden" name="retour" value={lang === "en" ? `/en${PATH}` : PATH} />
+              <p className="text-muted-foreground">{t("pickHelp", { max: PICKS_MAX })}</p>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {catalog.map((c) => (
+                  <label key={c.key} className="flex items-start gap-2 rounded-lg border px-3 py-2 has-[:checked]:border-brand">
+                    <input type="checkbox" name="pick" value={c.key} defaultChecked={picks.includes(c.key)} className="mt-0.5 size-4 accent-[var(--color-brand)]" />
+                    <span>{c.title}</span>
+                  </label>
+                ))}
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <button type="submit" className="h-10 rounded-lg bg-brand px-4 font-medium text-on-brand btn-press">{t("picksSave")}</button>
+                {picks.length > 0 && (
+                  <button type="submit" name="auto" value="1" className="h-10 rounded-lg border px-4 font-medium hover:bg-muted">{t("picksAuto")}</button>
+                )}
+              </div>
+            </form>
+          </details>
+        )}
       </section>
 
       {/* Goals the player picks (Martin, 14/12), on their own page only: all their accounts added up. */}

@@ -497,6 +497,11 @@
     "by": "par {author}"
   },
   "Aoe4Progress": {
+    "picksLead": "Les objectifs que tu as choisis (complétés par 1DIFF s'il en manque). Un objectif de jeu est réussi en {hits} parties de la semaine.",
+    "pickGoals": "Choisir mes objectifs (jusqu'à {max})",
+    "pickHelp": "Coche jusqu'à {max} objectifs : ils remplacent ceux choisis par 1DIFF et restent sur ton compte d'une semaine à l'autre. Les cibles s'ajustent à ton rang.",
+    "picksSave": "Enregistrer mes objectifs",
+    "picksAuto": "Revenir aux objectifs automatiques",
     "playerProgress": "Progression de {name}",
     "lastGames": "dernières parties",
     "line": "Ligne :",

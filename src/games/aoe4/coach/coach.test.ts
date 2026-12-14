@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { AccountGame } from "@/games/aoe4/aoe4world/accounts";
 import type { GameFacts } from "@/games/aoe4/analysis/aoe4";
-import { assess, civChallenge, coachLine, levelFor, rankPosition, recurringDefects, streaks, weekStart, weeklyGoals } from "./coach";
+import { assess, civChallenge, coachLine, goalCatalog, levelFor, rankPosition, recurringDefects, streaks, weekStart, weeklyGoals } from "./coach";
 import { winnersRange } from "@/games/aoe4/analysis/rank-marks";
 
 let id = 0;
@@ -109,6 +109,16 @@ describe("weeklyGoals", () => {
     expect(weeklyGoals(assess(history, f), [], f, null, history).map((g) => g.key)).toEqual(["bank", "volume"]);
     const goals = weeklyGoals(assess(history, new Map()), history.slice(0, 10), new Map(), null);
     expect(goals).toEqual([expect.objectContaining({ key: "volume", progress: 10, done: true })]);
+  });
+
+  it("follows the player's picks first, in their order, and fills a missing one", () => {
+    const f = new Map(history.map((g) => [g.game.game_id, ranked(ref("v15").p25 - 5, ref("vLost20").p75 + 3, 8)]));
+    const base = assess(history, f);
+    const challenge = civChallenge(history);
+    expect(goalCatalog(base, f, challenge, history).map((c) => c.key)).toEqual(["v15", "vLost20", "pressure", "civ", "volume"]);
+    expect(weeklyGoals(base, [], f, challenge, history, ["volume", "pressure", "civ"]).map((g) => g.key)).toEqual(["volume", "pressure", "civ"]);
+    // "income10" has no data here: an automatic economy goal takes its place.
+    expect(weeklyGoals(base, [], f, challenge, history, ["income10", "pressure"]).map((g) => g.key)).toEqual(["pressure", "v15", "civ"]);
   });
 
   it("still finds the faults that come back in the losses", () => {

@@ -222,4 +222,12 @@ export const SCHEMA = [
     created_at timestamptz NOT NULL DEFAULT now()
   )`,
   `CREATE INDEX IF NOT EXISTS user_goals_user ON user_goals(user_id, game)`,
+  // The weekly goals a player picked instead of the automatic ones (keys of PICKABLE_GOALS, comma-separated, at most 3).
+  `CREATE TABLE IF NOT EXISTS user_goal_picks (
+    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    game text NOT NULL,
+    keys text NOT NULL,
+    updated_at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (user_id, game)
+  )`,
 ];

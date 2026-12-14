@@ -1,7 +1,7 @@
 import { PGlite } from "@electric-sql/pglite";
 import { beforeEach, describe, expect, it } from "vitest";
 import { migrate, type Db } from "@/core/db";
-import { addGoal, GOALS_MAX, listGoals, removeGoal } from "./personal-goals";
+import { addGoal, getGoalPicks, GOALS_MAX, listGoals, parsePicks, removeGoal, saveGoalPicks } from "./personal-goals";
 
 let db: Db;
 let user: string;
@@ -21,5 +21,15 @@ describe("personal goals store", () => {
     expect(await addGoal(db, user, { civ: "mongols", target: 10, since: goal.since })).toBe(false);
     await removeGoal(db, user, goal.id);
     expect((await listGoals(db, user)).map((g) => g.civ)).not.toContain("jeanne_darc");
+  });
+
+  it("keeps the weekly picks, and clears them to go back to automatic goals", async () => {
+    expect(parsePicks(["civ", "nope", "civ", "v15", "bank", "volume"])).toEqual(["civ", "v15", "bank"]);
+    await saveGoalPicks(db, user, ["pressure", "civ"]);
+    expect(await getGoalPicks(db, user)).toEqual(["pressure", "civ"]);
+    await saveGoalPicks(db, user, ["volume"]);
+    expect(await getGoalPicks(db, user)).toEqual(["volume"]);
+    await saveGoalPicks(db, user, []);
+    expect(await getGoalPicks(db, user)).toEqual([]);
   });
 });
