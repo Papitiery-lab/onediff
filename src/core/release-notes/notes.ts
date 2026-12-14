@@ -27,8 +27,15 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Tout le site", "Whole site"),
+        items: [
+          b("Un fil d'Ariane sur les pages, un plan du site et des règles d'exploration revus pour que Google trouve mieux les pages utiles.", "Breadcrumbs on pages, a revised sitemap and crawl rules so Google finds the useful pages more easily."),
+        ],
+      },
+      {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
+          b("Les conseils tirés des vidéos de créateurs passent de 866 à 2 919, pour l'analyse de partie et l'overlay.", "Tips taken from creator videos grow from 866 to 2,919, for the match analysis and the overlay."),
           b("Ton profil et celui d'un autre joueur ont les mêmes rubriques, dans le même ordre : Profil, Progression, Parties, Partie en cours, Statistiques, Historique de classement. Seule différence : sur le tien, tes comptes s'additionnent.", "Your profile and another player's have the same sections, in the same order: Profile, Progress, Games, Live game, Statistics, Rating history. The only difference: on yours, your accounts add up."),
           b("Ma progression : tes comptes sont dans la ligne « Tous mes comptes », et solo, équipe et saisons passées sont côte à côte sur ordinateur.", "My progress: your accounts sit in the \"All my accounts\" line, and solo, team and past seasons are side by side on computer."),
         ],
