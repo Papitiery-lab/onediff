@@ -322,6 +322,7 @@
     "loadingGames": "Chargement des parties…"
   },
   "Aoe4MatchupsTool": {
+    "rankedOnly": "Parties classées 1v1 : aoe4world ne publie les face-à-face civ contre civ qu'en 1v1.",
     "vs": "contre",
     "games": "parties",
     "itsBestMatchups": "Ses meilleurs matchups",

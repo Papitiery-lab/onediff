@@ -322,6 +322,7 @@
     "loadingGames": "Loading games…"
   },
   "Aoe4MatchupsTool": {
+    "rankedOnly": "Ranked 1v1 games: aoe4world only publishes civ-against-civ matchups for 1v1.",
     "vs": "vs",
     "games": "games",
     "itsBestMatchups": "Its best matchups",

@@ -2,11 +2,11 @@ import { pick } from "@/i18n/format";
 import { pageTitle } from "@/i18n/page-title";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
-import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
-import { levelFilter } from "@/games/aoe4/aoe4world/stats";
+import { civLabel } from "@/games/aoe4/aoe4world/labels";
+import { cumulativeFilter } from "@/games/aoe4/aoe4world/stats";
 import { LevelFilter } from "@/games/aoe4/components/level-filter";
-import { getMatchupStats, matchupsOf, matrix, MIN_MATCHUP_GAMES, type MatchupStat } from "@/games/aoe4/tools/matchups";
-import { FilterLinks, withParams } from "@/components/common/filter-links";
+import { getMatchupStatsPlus, matchupsOf, matrix, MIN_MATCHUP_GAMES, type MatchupStat } from "@/games/aoe4/tools/matchups";
+import { withParams } from "@/components/common/filter-links";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
@@ -20,10 +20,8 @@ export const generateMetadata = pageTitle("matchups");
 type Search = { mode?: string; elo?: string; rang?: string; civ?: string };
 const PATH = "/aoe4/outils/matchups";
 // aoe4world publishes matchups for 1v1 only.
-const MODES = [
-  { id: "rm_solo", label: "Classé 1v1" },
-  { id: "qm_1v1", label: "Rapide 1v1" },
-];
+// Ranked only (Martin, 14/12: nobody looks at quick match).
+const MODE = "rm_solo";
 
 const pct = (n: number) => `${n.toFixed(1).replace(".", ",")} %`;
 const minutes = (s: number) => `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, "0")}`;
@@ -53,7 +51,11 @@ function List({ title, rows, base }: { title: string; rows: MatchupStat[]; base:
               href={withParams(PATH, base, { civ: m.other_civilization })}
               className="flex items-baseline justify-between gap-3 py-2 text-sm hover:text-brand-text"
             >
-              <span>{t("vs")}{" "}{civLabel(m.other_civilization, lang)}</span>
+              <span className="flex items-center gap-2">
+                {/* eslint-disable-next-line @next/next/no-img-element -- tiny static flag */}
+                <img src={flagSrc(m.other_civilization)} alt="" width={24} height={16} className="h-4 w-6 shrink-0 self-center rounded-[2px] object-cover" />
+                {t("vs")}{" "}{civLabel(m.other_civilization, lang)}
+              </span>
               <span className="flex gap-3 tabular-nums text-muted-foreground">
                 <span className={cn("font-medium", m.win_rate >= 50 ? "text-success" : "text-danger")}>{pct(m.win_rate)}</span>
                 <span className="hidden sm:inline">{m.games_count.toLocaleString(intlLocale(lang))} {t("games")}</span>
@@ -84,7 +86,11 @@ function OneCiv({ data, civ, base }: { data: MatchupStat[]; civ: string; base: R
         <ul className="grid gap-x-6 sm:grid-cols-2">
           {all.map((m) => (
             <li key={m.other_civilization} className="flex items-center gap-3 py-1.5 text-sm">
-              <span className="w-40 shrink-0 truncate">{civLabel(m.other_civilization, lang)}</span>
+              <span className="flex w-44 shrink-0 items-center gap-2 truncate">
+                {/* eslint-disable-next-line @next/next/no-img-element -- tiny static flag */}
+                <img src={flagSrc(m.other_civilization)} alt="" width={24} height={16} className="h-4 w-6 shrink-0 rounded-[2px] object-cover" />
+                <span className="truncate">{civLabel(m.other_civilization, lang)}</span>
+              </span>
               <span className="relative h-2 flex-1 bg-muted" aria-hidden>
                 <span className="absolute inset-y-0 left-1/2 w-px bg-foreground/40" />
                 <span
@@ -150,10 +156,12 @@ function Table({ data, base }: { data: MatchupStat[]; base: Record<string, strin
           <tr>
             <th className="sticky left-0 z-10 w-44 bg-background" />
             {civs.map((c) => (
-              <th key={c} scope="col" className="relative h-40 w-9 min-w-9 p-0 align-bottom">
-                <span className="absolute bottom-2 left-1/2 origin-bottom-left -rotate-60 font-sans text-xs font-normal whitespace-nowrap text-muted-foreground">
-                  {civLabel(c, lang)}
-                </span>
+              <th key={c} scope="col" className="w-9 min-w-9 p-0 pb-1 align-bottom">
+                {/* Flags rather than slanted names (Martin, 14/12): the name shows on hover. */}
+                <Link href={withParams(PATH, base, { civ: c })} title={civLabel(c, lang)} className="mx-auto block w-fit">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- tiny static flag */}
+                  <img src={flagSrc(c)} alt={civLabel(c, lang)} width={27} height={18} className="h-[18px] w-[27px] rounded-[2px] object-cover" />
+                </Link>
               </th>
             ))}
           </tr>
@@ -162,7 +170,9 @@ function Table({ data, base }: { data: MatchupStat[]; base: Record<string, strin
           {civs.map((r) => (
             <tr key={r}>
               <th scope="row" className="sticky left-0 z-10 bg-background pr-2 text-left font-sans text-xs font-normal whitespace-nowrap">
-                <Link href={withParams(PATH, base, { civ: r })} className="hover:text-brand-text">
+                <Link href={withParams(PATH, base, { civ: r })} className="flex items-center gap-2 hover:text-brand-text">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- tiny static flag */}
+                  <img src={flagSrc(r)} alt="" width={24} height={16} className="h-4 w-6 shrink-0 rounded-[2px] object-cover" />
                   {civLabel(r, lang)}
                 </Link>
               </th>
@@ -191,22 +201,17 @@ async function Matchups({ searchParams }: { searchParams: Promise<Search> }) {
   const t = await getTranslations("Aoe4MatchupsTool");
   const tc = await getTranslations("Aoe4Civs");
   const sp = await searchParams;
-  const mode = MODES.some((m) => m.id === sp.mode) ? sp.mode! : "rm_solo";
-  const level = levelFilter(mode, sp);
-  const stats = await getMatchupStats(mode, level.rating);
+  const level = cumulativeFilter(MODE, sp);
+  const stats = await getMatchupStatsPlus(MODE, level.ratings);
   const civ = stats.data.some((m) => m.civilization === sp.civ) ? sp.civ : undefined;
-  const base = { mode: mode === "rm_solo" ? undefined : mode, [level.param]: level.value, civ };
+  const base = { rang: level.value, civ };
   const games = stats.data.reduce((s, m) => s + m.games_count, 0) / 2;
 
   return (
     <>
       <div className="space-y-2">
-        <FilterLinks
-          label={t("mode")}
-          current={mode}
-          items={MODES.map((m) => ({ value: m.id, label: modeLabel(m.id, lang), href: withParams(PATH, {}, { mode: m.id === "rm_solo" ? undefined : m.id, civ, rang: !m.id.startsWith("qm_") && level.ranks ? level.value : undefined }) }))}
-        />
-        <LevelFilter filter={level} path={PATH} base={base} lang={lang} plus={(r) => tc("plus", { rank: r })} labels={{ rank: tc("rank"), allRanks: tc("allRanksPlus"), elo: tc("elo"), allElo: tc("allElo") }} />
+        <p className="text-sm text-muted-foreground">{t("rankedOnly")}</p>
+        <LevelFilter level={level.level} lang={lang} label={tc("rank")} href={(v) => withParams(PATH, base, { rang: v })} />
       </div>
       <p className="text-sm text-muted-foreground">
         {Math.round(games).toLocaleString(intlLocale(lang))} {t("gamesAnalyzedByAoe4worldPatch")}{" "}{stats.patch.split(",").pop()}.
@@ -218,7 +223,11 @@ async function Matchups({ searchParams }: { searchParams: Promise<Search> }) {
       {civ ? (
         <>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="text-2xl font-semibold">{civLabel(civ, lang)}</p>
+            <p className="flex items-center gap-3 text-2xl font-semibold">
+              {/* eslint-disable-next-line @next/next/no-img-element -- tiny static flag */}
+              <img src={flagSrc(civ)} alt="" width={36} height={24} className="h-6 w-9 rounded-[3px] object-cover" />
+              {civLabel(civ, lang)}
+            </p>
             <Link href={withParams(PATH, base, { civ: undefined })} className="text-sm text-brand-text hover:underline">
               {t("seeTheFullTable")}</Link>
           </div>

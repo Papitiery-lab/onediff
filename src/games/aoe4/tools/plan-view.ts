@@ -5,16 +5,16 @@
 import { createTranslator } from "next-intl";
 import fr from "../../../../messages/fr.json";
 import en from "../../../../messages/en.json";
-import { getCivStats } from "@/games/aoe4/aoe4world/client";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
-import { RANK_RATING, RANKS, type Rank } from "@/games/aoe4/aoe4world/stats";
+import { PLUS_LEVELS, PLUS_RATINGS, type PlusLevel as Rank } from "@/games/aoe4/aoe4world/stats";
+import { civStatsFrom } from "@/games/aoe4/aoe4world/cumulative";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { availableUnits, getUnits, type DataUnit } from "@/games/aoe4/data/counters";
 import { isArmy, roleOf, type ArmyData, type ProArmies, type UnitPick, type UnitRole } from "@/games/aoe4/tools/armies";
 import proData from "@/games/aoe4/tools/data/pro-armies.json";
 import { itemIcon, itemIconMap } from "@/games/aoe4/data/item-icons";
 import { label } from "@/games/aoe4/data/names";
-import { getMatchupStats } from "@/games/aoe4/tools/matchups";
+import { getMatchupStatsPlus } from "@/games/aoe4/tools/matchups";
 import { MAPS, mapSheet } from "@/games/aoe4/maps/maps";
 import { mapSheetHref } from "@/games/aoe4/maps/map-in-game";
 import { proInsightsFor } from "@/games/aoe4/analysis/pro-insights";
@@ -60,11 +60,12 @@ export function planHref(mode: TeamMode, ours: string[], theirs: string[], map?:
 export const PLAN_MAPS = MAPS.map((m) => ({ slug: m.slug, name: m.name }));
 
 /** League from a URL param (`?rang=gold`), or null for every level. */
-export const rankOf = (v?: string | null): Rank | null => ((RANKS as readonly string[]).includes(v ?? "") ? (v as Rank) : null);
+/** "This league and above" (Martin, 14/12), Conqueror IV alone; null is Bronze + (everyone). */
+export const rankOf = (v?: string | null): Rank | null => ((PLUS_LEVELS as readonly string[]).includes(v ?? "") && v !== "bronze" ? (v as Rank) : null);
 
 async function winRates(mode: TeamMode, rank: Rank | null): Promise<Record<string, number>> {
   try {
-    const stats = await getCivStats(statsLeaderboard(mode), { rating: rank ? RANK_RATING[rank] : undefined });
+    const stats = await civStatsFrom(statsLeaderboard(mode), rank ?? undefined);
     return Object.fromEntries(stats.data.map((d) => [d.civilization, d.win_rate]));
   } catch {
     return {};
@@ -74,7 +75,7 @@ async function winRates(mode: TeamMode, rank: Rank | null): Promise<Record<strin
 async function matchups(mode: TeamMode, rank: Rank | null): Promise<Matchups> {
   if (mode !== "rm_1v1") return {};
   try {
-    const stats = await getMatchupStats("rm_solo", rank ? RANK_RATING[rank] : undefined);
+    const stats = await getMatchupStatsPlus("rm_solo", PLUS_RATINGS[rank ?? "bronze"]);
     return Object.fromEntries(stats.data.map((m) => [`${m.civilization}>${m.other_civilization}`, [m.win_rate, m.games_count] as [number, number]]));
   } catch {
     return {};

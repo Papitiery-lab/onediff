@@ -1,9 +1,11 @@
 import { Suspense } from "react";
 import { Link } from "@/i18n/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { getAgeupDistribution, getAgeupMatchups, getAgeupStats } from "@/games/aoe4/aoe4world/client";
+import { getAgeupDistributionPlus, getAgeupMatchupsPlus, getAgeupStatsPlus } from "@/games/aoe4/aoe4world/client";
+import { plusLevel, type PlusLevel } from "@/games/aoe4/aoe4world/stats";
+import { LevelFilter } from "@/games/aoe4/components/level-filter";
 import { civLabel, formatTime } from "@/games/aoe4/aoe4world/labels";
-import { MIN_GAMES, RANK_GROUP_LABEL_EN, type AgeupKind, type CivAgeups, type RankGroup, type TimingBucket } from "@/games/aoe4/analysis/age-benchmark";
+import { MIN_GAMES, type AgeupKind, type CivAgeups, type TimingBucket } from "@/games/aoe4/analysis/age-benchmark";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { Card, CardContent } from "@/components/ui/card";
@@ -14,8 +16,6 @@ type Search = { mode?: string; rang?: string; tri?: string; civ?: string };
 type T = Awaited<ReturnType<typeof getTranslations<"Aoe4Timings">>>;
 const PATH = "/aoe4/timings";
 const MODES: AgeupKind[] = ["rm_solo", "rm_2v2", "rm_3v3", "rm_4v4"];
-const RANKS: RankGroup[] = ["bronze", "silver", "gold", "platinum", "diamond", "conqueror"];
-const RANK_FR: Record<RankGroup, string> = { bronze: "Bronze", silver: "Argent", gold: "Or", platinum: "Platine", diamond: "Diamant", conqueror: "Conquérant" };
 const SORTS = ["feudal", "castle", "imperial", "win", "games"] as const;
 type Sort = (typeof SORTS)[number];
 
@@ -42,8 +42,8 @@ function bands(buckets: TimingBucket[], key: TimingBucket["age"], width: number)
   return all.filter((b) => b.games >= total * 0.01);
 }
 
-async function CivDetail({ t, civ, mode, rank, lang }: { t: T; civ: string; mode: AgeupKind; rank: RankGroup | null; lang: Lang }) {
-  const [dist, matchups] = await Promise.all([getAgeupDistribution(civ, rank, mode).catch(() => []), getAgeupMatchups(civ, rank, mode).catch(() => [])]);
+async function CivDetail({ t, civ, mode, rank, lang }: { t: T; civ: string; mode: AgeupKind; rank: PlusLevel; lang: Lang }) {
+  const [dist, matchups] = await Promise.all([getAgeupDistributionPlus(civ, rank, mode).catch(() => []), getAgeupMatchupsPlus(civ, rank, mode).catch(() => [])]);
   const sets = [
     { key: "age2" as const, label: t("feudal"), width: 30 },
     { key: "age3" as const, label: t("castle"), width: 60 },
@@ -98,16 +98,16 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
   const t = await getTranslations("Aoe4Timings");
   const sp = await searchParams;
   const mode = MODES.includes(sp.mode as AgeupKind) ? (sp.mode as AgeupKind) : "rm_solo";
-  const rank = RANKS.includes(sp.rang as RankGroup) ? (sp.rang as RankGroup) : null;
+  // "This league and above", Conqueror IV alone (Martin, 14/12).
+  const rank = plusLevel(sp.rang);
   const sort: Sort = SORTS.includes(sp.tri as Sort) ? (sp.tri as Sort) : "feudal";
-  const base = { mode: mode === "rm_solo" ? undefined : mode, rang: rank ?? undefined, tri: sort === "feudal" ? undefined : sort };
-  const stats = await getAgeupStats(rank, mode).catch(() => null);
+  const base = { mode: mode === "rm_solo" ? undefined : mode, rang: rank === "bronze" ? undefined : rank, tri: sort === "feudal" ? undefined : sort };
+  const stats = await getAgeupStatsPlus(rank, mode).catch(() => null);
   const modeLabels: Record<AgeupKind, string> = { rm_solo: t("mode1"), rm_2v2: "2v2", rm_3v3: "3v3", rm_4v4: "4v4" };
-  const rankLabels = lang === "en" ? RANK_GROUP_LABEL_EN : RANK_FR;
   const filters = (
     <div className="space-y-1">
       <FilterLinks label={t("modeLabel")} items={MODES.map((m) => ({ value: m, label: modeLabels[m], href: withParams(PATH, base, { mode: m === "rm_solo" ? undefined : m, civ: sp.civ }) }))} current={mode} />
-      <FilterLinks label={t("rankLabel")} items={[{ value: "all", label: t("allRanks"), href: withParams(PATH, base, { rang: undefined, civ: sp.civ }) }, ...RANKS.map((r) => ({ value: r, label: rankLabels[r], href: withParams(PATH, base, { rang: r, civ: sp.civ }) }))]} current={rank ?? "all"} />
+      <LevelFilter level={rank} lang={lang} label={t("rankLabel")} href={(v) => withParams(PATH, base, { rang: v, civ: sp.civ })} />
     </div>
   );
   if (!stats) return (

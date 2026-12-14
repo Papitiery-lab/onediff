@@ -1,3 +1,4 @@
+import { mapName } from "@/games/aoe4/maps/maps";
 /* eslint-disable @next/next/no-img-element -- small static flags and unit icons */
 import { HeroBackdrop } from "@/components/common/hero-backdrop";
 import { seoPage } from "@/core/site/seo";
@@ -106,7 +107,7 @@ async function LastGames() {
                     className="h-5 w-[30px] rounded-[2px] object-cover"
                   />
                 )}
-                <span className="truncate">{game.map}</span>
+                <span className="truncate">{mapName(game.map, lang)}</span>
               </span>
               <span className="block text-[13px] text-muted-foreground">{modeLabel(game.kind, lang)}</span>
               {/* Compact card (UI/UX review, 13/12): no empty rows when a game has no units or titles to show. */}

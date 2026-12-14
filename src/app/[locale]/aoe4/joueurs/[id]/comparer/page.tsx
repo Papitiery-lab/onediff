@@ -1,3 +1,4 @@
+import { mapName } from "@/games/aoe4/maps/maps";
 import { Link, redirect } from "@/i18n/navigation";
 import { playerPageMetadata } from "@/games/aoe4/seo";
 import { notFound } from "next/navigation";
@@ -216,7 +217,7 @@ async function Compare({ params, searchParams }: { params: Promise<{ id: string 
                 <ResultMark result={result} />
                 <span className="font-medium">{together ? t("together") : t("headToHead")}</span>
                 <span className="text-muted-foreground">
-                  {modeLabel(game.kind, lang)} · {game.map} · {formatTime(game.duration, lang)}
+                  {modeLabel(game.kind, lang)} · {mapName(game.map, lang)} · {formatTime(game.duration, lang)}
                 </span>
                 <span className="ml-auto text-muted-foreground">{new Date(game.started_at).toLocaleDateString(intlLocale(lang))}</span>
               </Link>

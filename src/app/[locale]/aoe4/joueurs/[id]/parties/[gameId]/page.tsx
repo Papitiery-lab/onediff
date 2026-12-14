@@ -1,3 +1,4 @@
+import { mapName } from "@/games/aoe4/maps/maps";
 import { pick } from "@/i18n/format";
 import { Link } from "@/i18n/navigation";
 import { gamePageMetadata } from "@/games/aoe4/seo";
@@ -348,7 +349,7 @@ async function Analysis({
           </h1>
           {/* No win reason: nearly every game ends on a surrender (Martin, 06/12). */}
           <ul className="mt-2 flex flex-wrap gap-1.5 text-xs text-muted-foreground">
-            {[modeLabel(summary.leaderboard, lang), summary.mapName, startedAt, formatTime(summary.duration)]
+            {[modeLabel(summary.leaderboard, lang), mapName(summary.mapName, lang), startedAt, formatTime(summary.duration)]
               .filter((c): c is string => Boolean(c))
               .map((c) => (
                 <li key={c} className="rounded-md border border-border px-2 py-0.5">
@@ -769,7 +770,7 @@ async function BasicGame({ id, gameId }: { id: number; gameId: number }) {
           {me ? `${pick(lang, "en", "as")} ${civLabel(me.civilization, lang)}` : pick(lang, "Partie", "Game")}
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          {modeLabel(game.kind, lang)} · {game.map} · {formatTime(game.duration)} ·{" "}
+          {modeLabel(game.kind, lang)} · {mapName(game.map, lang)} · {formatTime(game.duration)} ·{" "}
           {new Date(game.started_at).toLocaleDateString(intlLocale(lang), { dateStyle: "long" })}
         </p>
       </header>
