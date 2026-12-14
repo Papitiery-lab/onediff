@@ -2,7 +2,8 @@ import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { aliveAt, militaryLives } from "./army";
 import { itemKey } from "./game";
 import { VILLAGER_SECONDS, villagerTimeline, villagerTimes as villagerTimesOf } from "./villagers";
-import { VILLAGER_LOSS_CUTOFF, isVillagerKey } from "./unit-kinds";
+import { isVillagerKey } from "./unit-kinds";
+import { villagerLossFilter } from "./villager-losses";
 
 const START_VILLAGERS = 6;
 
@@ -58,7 +59,7 @@ function deaths(p: SummaryPlayer) {
 }
 
 export function forcedStops(summary: GameSummary): ForcedStop[] {
-  const ps = summary.players.map((p) => ({ p, team: Number(p.team), lives: militaryLives(p), dead: deaths(p) }));
+  const ps = summary.players.map((p) => ({ p, team: Number(p.team), lives: militaryLives(p), dead: deaths(p), kept: villagerLossFilter(p) }));
   const out: ForcedStop[] = [];
   for (const victim of ps) {
     const foes = ps.filter((x) => x.team !== victim.team);
@@ -66,12 +67,10 @@ export function forcedStops(summary: GameSummary): ForcedStop[] {
     const born = villagerTimeline(victim.p, summary.duration);
     const trained = (t: number) => villagerTimesOf(victim.p).filter((x) => x <= t).length;
     for (const s of born.stops) {
-      // Past 30:00 villagers are deleted on purpose to make room for the army: no raid credit.
-      if (s.from > VILLAGER_LOSS_CUTOFF) continue;
       const alive = START_VILLAGERS + trained(s.from) - victim.dead.v.filter((t) => t <= s.from).length;
       if (alive >= SATURATION) continue;
       const inside = (t: number) => t >= s.from - LEAD && t <= s.to;
-      const villagersLost = victim.dead.v.filter(inside).length;
+      const villagersLost = victim.dead.v.filter(inside).filter(victim.kept).length;
       const buildingsLost = victim.dead.b.filter(inside).length;
       const unitsLost = victim.dead.u.filter(inside).length;
       if (villagersLost + buildingsLost < MIN_HURT) continue;

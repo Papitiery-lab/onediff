@@ -22,8 +22,7 @@ import { impactPoints } from "@/games/aoe4/analysis/mvp";
 import { endStatuses } from "@/games/aoe4/analysis/scoreboard";
 import { townCenterIdle } from "@/games/aoe4/analysis/missed";
 import { playerSplits } from "@/games/aoe4/analysis/player-split";
-import { countsAsVillagerLoss, isVillagerKey } from "@/games/aoe4/analysis/unit-kinds";
-import { itemKey } from "@/games/aoe4/analysis/game";
+import { countedVillagerDeaths } from "@/games/aoe4/analysis/villager-losses";
 import { getUnitCosts, getUnits } from "@/games/aoe4/data/counters";
 import { Sparkline } from "@/components/common/sparkline";
 import {
@@ -96,7 +95,7 @@ async function factsFor(games: AccountGame[], limit: number): Promise<FactsById>
         const statuses = (endStatuses(summary, costOf).get(g.account) ?? []).map((x) => x.id);
         const idle = townCenterIdle(player, summary.duration);
         const split = costOf ? playerSplits(summary, costOf).find((x) => x.profileId === g.account) : undefined;
-        const villagerDeaths = player.buildOrder.filter((b) => b.type === "Unit" && isVillagerKey(itemKey(b.icon))).flatMap((b) => b.destroyed.filter(countsAsVillagerLoss));
+        const villagerDeaths = countedVillagerDeaths(player);
         facts.extra = {
           rating: rated && !rated.short ? rated.score : null,
           impact: impact ? impact.points : null,

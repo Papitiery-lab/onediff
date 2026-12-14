@@ -1,10 +1,9 @@
 import { tl, lz } from "@/i18n/analysis-lang";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { computeFacts } from "./aoe4";
-import { itemKey } from "./game";
 import type { Phase } from "./compositions";
 import { villagerTimeline } from "./villagers";
-import { countsAsVillagerLoss, isVillagerKey } from "./unit-kinds";
+import { countedVillagerDeaths } from "./villager-losses";
 
 /**
  * The 1DIFF rating: one mark out of 100 for each player of a game, from six axes
@@ -40,9 +39,8 @@ const under = (x: number, good: number, bad: number) => clamp((100 * (bad - x)) 
 /** Share of a duel won: 100 * a / (a + b), 50 when nothing happened. */
 const share = (a: number, b: number) => (a + b > 0 ? clamp((100 * a) / (a + b)) : 50);
 
-const isVillager = (icon: string) => isVillagerKey(itemKey(icon));
 const villagersLost = (p: SummaryPlayer) =>
-  p.buildOrder.filter((b) => b.type === "Unit" && isVillager(b.icon)).reduce((n, b) => n + b.destroyed.filter(countsAsVillagerLoss).length, 0);
+  countedVillagerDeaths(p).length;
 
 /**
  * What pulled the rating up and down: the two best axes at 55 or more, the two worst at 45 or less.

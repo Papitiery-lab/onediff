@@ -1,7 +1,8 @@
 import { tl, lz } from "@/i18n/analysis-lang";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { itemKey } from "./game";
-import { VILLAGER_KEY, countsAsVillagerLoss } from "./unit-kinds";
+import { VILLAGER_KEY } from "./unit-kinds";
+import { villagerLossFilter } from "./villager-losses";
 import { computeFacts, type GameFacts } from "./aoe4";
 import { villagerTimeline } from "./villagers";
 import { ECO_UNITS } from "./army";
@@ -22,11 +23,12 @@ const TOWER = /outpost|wooden_fortress|tower/;
 type Timed = { key: string; type: string; at: number[]; lost: number };
 
 function items(p: SummaryPlayer): Timed[] {
+  const kept = villagerLossFilter(p);
   return p.buildOrder.map((b) => ({
     key: itemKey(b.icon),
     type: b.type,
     at: [...b.finished, ...b.constructed].filter((t) => t > 0),
-    lost: (VILLAGER_KEY.test(itemKey(b.icon)) ? b.destroyed.filter(countsAsVillagerLoss) : b.destroyed).length,
+    lost: (VILLAGER_KEY.test(itemKey(b.icon)) ? b.destroyed.filter(kept) : b.destroyed).length,
   }));
 }
 

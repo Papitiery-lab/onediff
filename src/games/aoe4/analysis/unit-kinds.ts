@@ -6,13 +6,7 @@
  */
 export const VILLAGER_KEY = /^(mounted_|gilded_)?villager$/;
 export const isVillagerKey = (key: string) => VILLAGER_KEY.test(key);
-/**
- * Villager deaths after this time are not counted as losses (Martin, 14/12): past ~30 minutes,
- * players delete villagers on purpose to free population for the army (beyond ~120 villagers).
- */
-export const VILLAGER_LOSS_CUTOFF = 30 * 60;
-/** A villager death that counts as a loss: in the game, and before VILLAGER_LOSS_CUTOFF. */
-export const countsAsVillagerLoss = (t: number) => t > 0 && t <= VILLAGER_LOSS_CUTOFF;
+
 
 /**
  * Mounted fighting units (keys of a summary icon). Scouts and mounted villagers are not army,

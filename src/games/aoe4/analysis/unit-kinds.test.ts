@@ -25,18 +25,24 @@ describe("villager keys (Order of the Dragon gilded villagers, 08/12 audit)", ()
   });
 });
 
-import { countsAsVillagerLoss } from "./unit-kinds";
+import { villagerDeletions, countedVillagerDeaths } from "./villager-losses";
 import { scoreboard } from "./scoreboard";
 import longGame from "./__fixtures__/game-263552145-summary.json";
 import type { GameSummary } from "@/games/aoe4/aoe4world/types";
 
 describe("villagers lost", () => {
-  it("leaves out the deaths after 30:00 (deleted on purpose for army room)", () => {
-    expect(countsAsVillagerLoss(1800)).toBe(true);
-    expect(countsAsVillagerLoss(1801)).toBe(false);
-    expect(countsAsVillagerLoss(0)).toBe(false);
-    // Stone Cold loses 1 villager at 23:00, then deletes 44 after 30:00 (30 of them at 42:13-42:16).
-    const row = scoreboard(longGame as unknown as GameSummary).find((r) => r.name === "Stone Cold Steve Autism");
-    expect(row?.villagersLost).toBe(1);
+  const game = longGame as unknown as GameSummary;
+  const player = (name: string) => game.players.find((p) => p.name === name)!;
+  it("leaves out the villagers deleted on purpose (10+ within 3 s with 90+ alive)", () => {
+    // Stone Cold deletes 32 villagers between 42:11 and 42:16.
+    expect(villagerDeletions(player("Stone Cold Steve Autism"))).toEqual([
+      { from: 2531, to: 2533 },
+      { from: 2536, to: 2536 },
+    ]);
+    expect(scoreboard(game).find((r) => r.name === "Stone Cold Steve Autism")?.villagersLost).toBe(12);
+  });
+  it("keeps raids and villagers lost in fights, even late", () => {
+    expect(villagerDeletions(player("Papitiery"))).toEqual([]);
+    expect(countedVillagerDeaths(player("Papitiery")).length).toBe(66);
   });
 });
