@@ -60,7 +60,7 @@ function Tile({ g, seed }: { g: Game; seed: number }) {
     >
       <HomeScene scene={g.scene} seed={seed} />
       <span aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent from-40% to-[#0a080e]/90" />
-      <span className="absolute top-3 left-3 flex items-center gap-1 rounded-full bg-brand px-2 py-0.5 text-xs font-extrabold text-on-brand sm:top-4 sm:left-4 sm:px-2.5 sm:py-1 sm:text-xs">
+      <span className="absolute top-3 left-3 flex max-w-[calc(100%-1.5rem)] items-center gap-1 truncate rounded-full bg-brand px-2 py-0.5 text-xs font-extrabold text-on-brand sm:top-4 sm:left-4 sm:px-2.5 sm:py-1 sm:text-xs">
         <MiniOne className="h-2.5 w-auto sm:h-3" />
         {t(`tags.${g.tag}`)}
       </span>
@@ -118,12 +118,13 @@ export default async function Home() {
           <GameHalo path="" />
         </div>
         <HomeDecor />
-        <h1 className="no-bar mb-4">
+        <div className="no-bar mb-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/1diff-logo-jour.svg" alt="1DIFF" width={214} height={120} className="h-[96px] w-auto sm:h-[120px] dark:hidden" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/1diff-logo-nuit.svg" alt="1DIFF" width={214} height={120} className="hidden h-[96px] w-auto sm:h-[120px] dark:block" />
-        </h1>
+        </div>
+        <h1 className="no-bar mb-2 max-w-[34ch] text-balance text-lg font-bold sm:text-2xl">{t("h1")}</h1>
         <p className="mb-8 text-base text-muted-foreground sm:text-lg">
           {t.rich("tagline", { b: (chunks) => <strong className="font-bold text-foreground">{chunks}</strong> })}
         </p>
@@ -135,10 +136,23 @@ export default async function Home() {
         </Suspense>
       </div>
 
-      <section aria-label={t("games")} className="relative left-1/2 mt-24 grid w-[min(1180px,94vw)] -translate-x-1/2 grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+      <section aria-label={t("games")} className="relative left-1/2 mt-24 grid w-[min(1180px,94vw)] -translate-x-1/2 grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">
         {GAMES.map((g, i) => (
           <Tile key={g.name} g={g} seed={17 + i * 31} />
         ))}
+      </section>
+
+      <section aria-labelledby="what-1diff" className="mx-auto mt-16 w-full max-w-[980px] px-1">
+        <h2 id="what-1diff" className="mb-4 text-xl font-bold">{t("what.title")}</h2>
+        <ul className="grid gap-3 sm:grid-cols-3">
+          {(["a", "b", "c"] as const).map((k) => (
+            <li key={k} className="rounded-xl border border-border p-4">
+              <h3 className="mb-1 font-semibold">{t(`what.${k}.t`)}</h3>
+              <p className="text-sm text-muted-foreground">{t(`what.${k}.d`)}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-sm text-muted-foreground italic">{t("what.example")}</p>
       </section>
 
       <Suspense fallback={null}>

@@ -74,8 +74,6 @@ export const SITEMAP_PATHS = [
   "/wow/forever",
   "/wow",
   "/wow/videos",
-  "/cs2",
-  "/valorant",
   "/sc2",
   "/pokemon-champions",
   "/pokemon-champions/pokemon",
@@ -126,10 +124,14 @@ const WAITING: [string, boolean][] = [
 // LoL and TFT need a sign-in (see isMembersPath): never listed for search engines.
 const isOpen = (path: string) => !isMembersPath(path) && WAITING.every(([p, open]) => p !== path || open);
 
+// Date of this build: pages change with each deploy, so crawlers know when to come back (audit 14/12).
+const BUILT = new Date();
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl();
   return [...SITEMAP_PATHS, ...ENCYCLOPEDIA_PATHS].filter(isOpen).map((path) => ({
     url: `${base}${path || "/"}`,
+    lastModified: BUILT,
     alternates: { languages: { fr: `${base}${path || "/"}`, en: `${base}/en${path}` } },
   }));
 }

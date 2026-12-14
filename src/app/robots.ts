@@ -18,13 +18,14 @@ export default function robots(): MetadataRoute.Robots {
           "/aoe4/recherche", "/en/aoe4/recherche",
         ],
       },
-      // Scrapers that bring no visitors but crawl every player page (each one costs a cache write on Vercel).
+      // Training scrapers and bots that crawl every player page. The search bots that send visitors (OAI-SearchBot, PerplexityBot,
+      // Claude-SearchBot) are allowed (audit 14/12).
       {
         userAgent: [
-          "GPTBot", "ChatGPT-User", "OAI-SearchBot", "CCBot", "ClaudeBot", "anthropic-ai", "Google-Extended", "Bytespider",
+          "GPTBot", "ChatGPT-User", "CCBot", "ClaudeBot", "anthropic-ai", "Google-Extended", "Bytespider",
           "Amazonbot", "PetalBot", "Applebot-Extended", "meta-externalagent", "AhrefsBot", "SemrushBot", "MJ12bot", "DotBot",
-          "DataForSeoBot", "BLEXBot", "Diffbot", "ImagesiftBot", "Omgilibot", "PerplexityBot", "Perplexity-User",
-          "meta-webindexer", "Claude-SearchBot", "Claude-User", "GoogleOther", "Google-CloudVertexBot", "cohere-ai", "Timpibot", "YouBot",
+          "DataForSeoBot", "BLEXBot", "Diffbot", "ImagesiftBot", "Omgilibot", "Perplexity-User",
+          "meta-webindexer", "Claude-User", "GoogleOther", "Google-CloudVertexBot", "cohere-ai", "Timpibot", "YouBot",
         ],
         disallow: "/",
       },
