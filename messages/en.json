@@ -786,9 +786,18 @@
     "h1": "Analyze your games and improve at your competitive titles",
     "what": {
       "title": "What 1DIFF does",
-      "a": {"t": "Game analysis", "d": "Search your AoE IV name: a score out of 100, the MVP, your strengths and what to fix."},
-      "b": {"t": "Meta and learning", "d": "Tier lists, builds, encyclopedias and tips drawn from creators' videos, for AoE IV, DoW IV, StarCraft II, Pokémon, HotS and WoW."},
-      "c": {"t": "Esports and predictions", "d": "Follow tournaments and predict matches with fictional 1Coins. Free, no ads."},
+      "a": {
+        "t": "Game analysis",
+        "d": "Search your AoE IV name: a score out of 100, the MVP, your strengths and what to fix."
+      },
+      "b": {
+        "t": "Meta and learning",
+        "d": "Tier lists, builds, encyclopedias and tips drawn from creators' videos, for AoE IV, DoW IV, StarCraft II, Pokémon, HotS and WoW."
+      },
+      "c": {
+        "t": "Esports and predictions",
+        "d": "Follow tournaments and predict matches with fictional 1Coins. Free, no ads."
+      },
       "example": "Example of an analysis: \"Your economy was 12% above the average for your rank, but your first attack came 3 minutes too late.\""
     },
     "games": "Games",
@@ -812,9 +821,9 @@
     "doors": {
       "label": "Where to start",
       "lastGame": "Analyse your last game",
-      "analyse": "Analyse an AoE IV game",
-      "meta": "The AoE IV meta",
-      "esport": "AoE IV esports"
+      "analyse": "Analyse your {game} games",
+      "meta": "The {game} meta",
+      "competition": "{game} tournaments"
     }
   },
   "PlayerSearch": {
