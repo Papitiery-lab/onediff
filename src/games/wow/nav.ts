@@ -1,13 +1,25 @@
 import { OPEN } from "@/core/site/features";
 import type { GameNav } from "@/components/common/game-tabs";
 
-/** WoW (Retail) tabs. Labels are keys of the "Nav" messages. Home, Meta (PvE and PvP), Guides (PvE and PvP), Esport, Me. */
+/** WoW (Retail) tabs. Labels are keys of the "Nav" messages. Home, Me, Meta (PvE and PvP), Guides (PvE and PvP), Esport: same order as the other games (14/12). */
 export const WOW_NAV: GameNav = {
   game: "World of Warcraft",
   short: "WoW",
   colorClass: "text-game-wow-text",
   tabs: [
     { label: "home", href: "/wow", exact: true, icon: "home" },
+    {
+      label: "me",
+      href: "/wow/personnage",
+      icon: "me",
+      also: ["/wow/guilde"],
+      // A character found by search, from a top build or from the e-sport is someone else's sheet: it stays under the page it came from, never "Me".
+      except: ["/wow/personnage"],
+      links: [
+        { href: "/wow/personnage", label: "wowMe", desc: "wowMeDesc" },
+        { href: "/wow/guilde", label: "wowGuilds", desc: "wowGuildsDesc" },
+      ],
+    },
     {
       label: "meta",
       href: "/wow/mythique-plus",
@@ -36,18 +48,6 @@ export const WOW_NAV: GameNav = {
       ],
     },
     { label: "esport", href: "/wow/esport", icon: "esport" },
-    {
-      label: "me",
-      href: "/wow/personnage",
-      icon: "me",
-      also: ["/wow/guilde"],
-      // A character found by search, from a top build or from the e-sport is someone else's sheet: it stays under the page it came from, never "Me".
-      except: ["/wow/personnage"],
-      links: [
-        { href: "/wow/personnage", label: "wowMe", desc: "wowMeDesc" },
-        { href: "/wow/guilde", label: "wowGuilds", desc: "wowGuildsDesc" },
-      ],
-    },
   ],
 };
 
@@ -58,6 +58,18 @@ export const WOW_FOREVER_NAV: GameNav = {
   colorClass: "text-game-wow-text",
   tabs: [
     { label: "home", href: "/wow/forever", exact: true, icon: "home" },
+    {
+      label: "me",
+      href: "/wow/forever/personnage",
+      icon: "me",
+      also: ["/wow/forever/eu", "/wow/forever/us", "/wow/forever/kr", "/wow/forever/tw", "/wow/forever/guilde"],
+      // Another player's sheet or guild stays where it was found, never "Me".
+      except: ["/wow/forever/eu", "/wow/forever/us", "/wow/forever/kr", "/wow/forever/tw"],
+      links: [
+        { href: "/wow/forever/personnage", label: "wowMe", desc: "wowMeDesc" },
+        { href: "/wow/forever/guilde", label: "wowGuilds", desc: "wowGuildsDesc" },
+      ],
+    },
     {
       label: "meta",
       href: "/wow/forever/meta",
@@ -75,18 +87,6 @@ export const WOW_FOREVER_NAV: GameNav = {
       links: [
         { href: "/wow/forever/guides", label: "wowPve", desc: "wowForeverGuidesDesc" },
         { href: "/wow/forever/guides/pvp", label: "wowPvp", desc: "wowForeverGuidesDesc" },
-      ],
-    },
-    {
-      label: "me",
-      href: "/wow/forever/personnage",
-      icon: "me",
-      also: ["/wow/forever/eu", "/wow/forever/us", "/wow/forever/kr", "/wow/forever/tw", "/wow/forever/guilde"],
-      // Another player's sheet or guild stays where it was found, never "Me".
-      except: ["/wow/forever/eu", "/wow/forever/us", "/wow/forever/kr", "/wow/forever/tw"],
-      links: [
-        { href: "/wow/forever/personnage", label: "wowMe", desc: "wowMeDesc" },
-        { href: "/wow/forever/guilde", label: "wowGuilds", desc: "wowGuildsDesc" },
       ],
     },
   ],

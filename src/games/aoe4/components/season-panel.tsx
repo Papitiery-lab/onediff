@@ -116,39 +116,45 @@ export function SeasonPanel({ player }: { player: Player }) {
       <h2 id="saison" className="sr-only">
         {t("currentSeason")}
       </h2>
-      {/* Compact (Martin, 13/12: "trop de place"): solo and team side by side, past seasons in aligned columns under them. */}
-      <div className="space-y-3">
-        <div className="grid gap-3 sm:grid-cols-2">
-          {LADDERS.map((l) => (
-            <LadderCard key={l.key} label={t(l.label)} m={player.modes[l.key]} season={season} />
-          ))}
-        </div>
+      {/* Compact (Martin, 13/12 then 14/12): solo, team and past seasons side by side on large screens,
+          past seasons as one row per season (solo and team columns); stacked on mobile. */}
+      <div className={`grid gap-3 sm:grid-cols-2 ${seasons.length > 0 ? "lg:grid-cols-3" : ""}`}>
+        {LADDERS.map((l) => (
+          <LadderCard key={l.key} label={t(l.label)} m={player.modes[l.key]} season={season} />
+        ))}
         {seasons.length > 0 && (
-          <div className="rounded-xl border border-border bg-card p-3">
-            <div className="grid grid-cols-[3.25rem_minmax(0,1fr)] items-start gap-x-2">
-              {/* Row labels, aligned with the two badge rows of each season. */}
-              <div className="grid grid-rows-[1.25rem_2.25rem_2.25rem] gap-y-1 text-xs text-muted-foreground">
-                <span className="font-pixel uppercase">{t("pastSeasonsShort")}</span>
-                <span className="self-center">{t("solo")}</span>
-                <span className="self-center">{t("teamShort")}</span>
-              </div>
-              <ol className="flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:thin]">
-                {seasons.map(([n, s]) => (
-                  <li key={n} className="grid w-[4.25rem] shrink-0 grid-rows-[1.25rem_2.25rem_2.25rem] gap-y-1 rounded-lg bg-muted/40 px-1.5 py-1 text-center">
-                    <span className="text-xs font-semibold text-muted-foreground">S{n}</span>
-                    {LADDERS.map((l) => {
-                      const x = s[l.key];
-                      const label = x ? (rankLevelLabel(x.rank_level, lang) ?? "–") : "–";
-                      return (
-                        <span key={l.key} className="flex items-center justify-center gap-1" title={`${t("seasonN", { n })} · ${l.label === "solo" ? t("solo") : t("teamShort")} · ${label}${x?.rating ? ` · ${x.rating}` : ""}`}>
-                          <RankBadge level={x?.rank_level ?? "unranked"} size={20} label={false} />
-                          <span className="font-mono text-xs tabular-nums">{x?.rating ?? "–"}</span>
-                        </span>
-                      );
-                    })}
-                  </li>
-                ))}
-              </ol>
+          // On large screens the list takes the height of the two cards and scrolls inside it.
+          <div className="relative rounded-xl border border-border bg-card sm:col-span-2 lg:col-span-1 lg:min-h-40">
+            <div className="px-3 py-2 lg:absolute lg:inset-0 lg:overflow-y-auto lg:[scrollbar-width:thin]">
+              <table className="w-full text-xs">
+                <caption className="sr-only">{t("pastSeasons")}</caption>
+                <thead>
+                  <tr className="text-left text-muted-foreground">
+                    <th scope="col" className="pb-1 font-pixel font-normal uppercase">{t("pastSeasonsShort")}</th>
+                    <th scope="col" className="pb-1 font-medium">{t("solo")}</th>
+                    <th scope="col" className="pb-1 font-medium">{t("teamShort")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {seasons.map(([n, s]) => (
+                    <tr key={n} className="border-t border-border/60">
+                      <th scope="row" className="py-1 pr-2 text-left font-semibold text-muted-foreground">S{n}</th>
+                      {LADDERS.map((l) => {
+                        const x = s[l.key];
+                        const label = x ? (rankLevelLabel(x.rank_level, lang) ?? "–") : "–";
+                        return (
+                          <td key={l.key} className="py-1" title={`${t("seasonN", { n })} · ${l.label === "solo" ? t("solo") : t("teamShort")} · ${label}${x?.rating ? ` · ${x.rating}` : ""}`}>
+                            <span className="flex items-center gap-1.5">
+                              <RankBadge level={x?.rank_level ?? "unranked"} size={20} label={false} />
+                              <span className="font-mono tabular-nums">{x?.rating ?? "–"}</span>
+                            </span>
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         )}

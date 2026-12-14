@@ -19,6 +19,36 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-14",
+    title: b("Accueils au même format, menus plus clairs", "Same layout for every home, clearer menus"),
+    summary: b(
+      "Les accueils des 9 jeux ont le même en-tête, les menus Pokémon et WoW sont mieux rangés, et Ma progression AoE IV tient en moins de place.",
+      "The homes of the 9 games share the same header, the Pokémon and WoW menus are better sorted, and AoE IV My progress takes less room.",
+    ),
+    groups: [
+      {
+        title: b("Age of Empires IV", "Age of Empires IV"),
+        items: [
+          b("Ton profil et celui d'un autre joueur ont les mêmes rubriques, dans le même ordre : Profil, Progression, Parties, Partie en cours, Statistiques, Historique de classement. Seule différence : sur le tien, tes comptes s'additionnent.", "Your profile and another player's have the same sections, in the same order: Profile, Progress, Games, Live game, Statistics, Rating history. The only difference: on yours, your accounts add up."),
+          b("Ma progression : tes comptes sont dans la ligne « Tous mes comptes », et solo, équipe et saisons passées sont côte à côte sur ordinateur.", "My progress: your accounts sit in the \"All my accounts\" line, and solo, team and past seasons are side by side on computer."),
+        ],
+      },
+      {
+        title: b("Pokémon Champions et WoW", "Pokémon Champions and WoW"),
+        items: [
+          b("Pokémon : les équipes des tournois rejoignent le menu Méta.", "Pokémon: tournament teams move to the Meta menu."),
+          b("WoW et WoW Forever : l’onglet « Moi » passe en deuxième, comme dans les autres jeux.", "WoW and WoW Forever: the \"Me\" tab moves to second place, as in the other games."),
+        ],
+      },
+      {
+        title: b("Tout le site", "Whole site"),
+        items: [
+          b("Le haut de l'accueil de chaque jeu suit le même modèle : titre, une phrase, puis la recherche ou les boutons principaux.", "The top of every game home follows the same model: title, one line, then the search or the main buttons."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-13",
     title: b("Conseils des créateurs : vérifiés et plus nombreux", "Creator tips: checked and more of them"),
     summary: b(

@@ -1,5 +1,7 @@
 import { Link } from "@/i18n/navigation";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
+import { getTranslations } from "next-intl/server";
+import { SharedPlayerHead } from "@/games/aoe4/components/shared-player-head";
 import { readSession } from "@/core/auth/cookies";
 import { profileIds } from "@/core/auth/session";
 import { parseProfileIds } from "@/games/aoe4/aoe4world/accounts";
@@ -33,15 +35,26 @@ async function Live({ searchParams, lang }: { searchParams: Promise<Search>; lan
   return <LivePanel ids={ids} lang={lang} />;
 }
 
+/** Someone else's live game: the head of their profile (Martin, 14/12); one's own: the page's title and intro. */
+async function Head({ searchParams, own }: { searchParams: Promise<Search>; own: ReactNode }) {
+  const [sp, tp] = await Promise.all([searchParams, getTranslations("Aoe4Player")]);
+  return <SharedPlayerHead ids={sp.ids} current="en-cours" title={(name) => tp("liveOf", { name })} fallback={own} />;
+}
+
 async function Content({ params, searchParams }: PageProps<"/[locale]/aoe4/partie-en-cours">) {
   const lang = langOf((await params).locale);
   const t = LIVE_TEXTS[lang];
+  const own = (
+    <header className="space-y-2">
+      <h1 className="text-4xl font-bold tracking-tight">{t.title}</h1>
+      <p className="max-w-2xl text-muted-foreground">{t.intro}</p>
+    </header>
+  );
   return (
     <div className="space-y-8">
-      <header className="space-y-2">
-        <h1 className="text-4xl font-bold tracking-tight">{t.title}</h1>
-        <p className="max-w-2xl text-muted-foreground">{t.intro}</p>
-      </header>
+      <Suspense fallback={own}>
+        <Head searchParams={searchParams as Promise<Search>} own={own} />
+      </Suspense>
       <Suspense fallback={<div className="h-40 animate-pulse border border-border bg-muted" />}>
         <Live searchParams={searchParams as Promise<Search>} lang={lang} />
       </Suspense>

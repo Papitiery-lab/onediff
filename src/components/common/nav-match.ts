@@ -21,5 +21,13 @@ export function activeLink(tab: GameTab | undefined, path: string) {
   let best: { l: GameLink; n: number } | undefined;
   for (const l of tab?.links ?? [])
     for (const h of [bare(l.href), ...(l.match ?? [])]) if (inPath(path, h) && h.length > (best?.n ?? 0)) best = { l, n: h.length };
-  return best?.l ?? (tab?.links && path === tab.href ? tab.links[0] : undefined);
+  if (best) return best.l;
+  // The player's own profile pages (/aoe4/joueurs/<id>/parties…): the menu line that stands for them.
+  const id = profileIn(path, tab?.mine);
+  if (id && tab?.mine) {
+    const rest = path.slice(tab.mine.length + id.length);
+    const own = tab.links?.find((l) => l.mineRest === rest);
+    if (own) return own;
+  }
+  return tab?.links && path === tab.href ? tab.links[0] : undefined;
 }

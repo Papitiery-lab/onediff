@@ -1178,7 +1178,9 @@
     "wowPvpTierDesc": "Les spés les plus jouées en arène",
     "dow4TierListDesc": "Les unités les plus fortes de chaque faction",
     "dow4EncyclopediaDesc": "Unités, commandants et bâtiments, avec coûts, forces et avis",
-    "dow4GuidesDesc": "Builds et ouvertures pas à pas"
+    "dow4GuidesDesc": "Builds et ouvertures pas à pas",
+    "profileOverview": "Profil",
+    "profileOverviewDesc": "Rangs, Elo et classements de ton compte principal"
   },
   "Lol": {
     "hubSignIn": "Connecte-toi pour retrouver ton profil et tes parties.",
@@ -1379,7 +1381,10 @@
     "loss": "Défaite",
     "peak": "PIC {n}",
     "liveGame": "Partie en cours",
-    "pastSeasonsShort": "Saisons"
+    "pastSeasonsShort": "Saisons",
+    "tabHistory": "Historique de classement",
+    "historyOf": "Historique de classement de {name}",
+    "liveOf": "Partie en cours de {name}"
   },
   "Aoe4Boards": {
     "title": "Classements",
@@ -2175,7 +2180,9 @@
       "rm_2v2": "2v2",
       "rm_3v3": "3v3",
       "rm_4v4": "4v4"
-    }
+    },
+    "showcaseOther": "Vitrine",
+    "allBadgesOther": "Tous ses badges"
   },
   "NavSoon": {
     "soon": "Bientôt"

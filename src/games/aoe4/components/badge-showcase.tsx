@@ -69,16 +69,16 @@ export async function BadgeShowcase({ profileIds, own = false, href = "#badges" 
 
   const shown = pickShowcase(items);
   return (
-    <section aria-label={t("showcase")} className="space-y-2">
+    <section aria-label={t(own ? "showcase" : "showcaseOther")} className="space-y-2">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">{t("showcase")}</h2>
+        <h2 className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">{t(own ? "showcase" : "showcaseOther")}</h2>
         {href.startsWith("#") ? (
           <a href={href} className="text-sm text-brand-text hover:underline">
-            {t("allBadges")}
+            {t(own ? "allBadges" : "allBadgesOther")}
           </a>
         ) : (
           <Link href={href} className="text-sm text-brand-text hover:underline">
-            {t("allBadges")}
+            {t(own ? "allBadges" : "allBadgesOther")}
           </Link>
         )}
       </div>
