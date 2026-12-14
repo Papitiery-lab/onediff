@@ -2,7 +2,7 @@ import { tl, analysisLang, lz } from "@/i18n/analysis-lang";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { label, resolve } from "@/games/aoe4/data/names";
 import { computeFacts, findings, type Finding, type GameFacts } from "./aoe4";
-import { isVillagerKey } from "./unit-kinds";
+import { countsAsVillagerLoss, isVillagerKey } from "./unit-kinds";
 
 /**
  * Whole-game analysis: every player (self, teammates, opponents), from 1v1 to 4v4.
@@ -74,7 +74,7 @@ export function unitLines(player: SummaryPlayer): UnitLine[] {
     };
     // Starting units (t=0) are not production.
     line.produced += b.finished.filter((t) => t > 0).length;
-    line.lost += b.destroyed.length;
+    line.lost += (isVillager(key) ? b.destroyed.filter(countsAsVillagerLoss) : b.destroyed).length;
     byKey.set(key, line);
   }
   return [...byKey.values()]

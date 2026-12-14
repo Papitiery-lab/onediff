@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { io } from "next/cache";
 import { Flame, Medal, Target, Trophy } from "lucide-react";
+import { GoalPicker } from "@/games/aoe4/components/goal-picker";
 import { myProfiles } from "@/games/aoe4/my-profiles";
 import { MyProfileHeader } from "@/games/aoe4/components/my-profile-header";
 import { mergeGames, parseProfileIds, type AccountGame } from "@/games/aoe4/aoe4world/accounts";
@@ -21,7 +22,7 @@ import { impactPoints } from "@/games/aoe4/analysis/mvp";
 import { endStatuses } from "@/games/aoe4/analysis/scoreboard";
 import { townCenterIdle } from "@/games/aoe4/analysis/missed";
 import { playerSplits } from "@/games/aoe4/analysis/player-split";
-import { isVillagerKey } from "@/games/aoe4/analysis/unit-kinds";
+import { countsAsVillagerLoss, isVillagerKey } from "@/games/aoe4/analysis/unit-kinds";
 import { itemKey } from "@/games/aoe4/analysis/game";
 import { getUnitCosts, getUnits } from "@/games/aoe4/data/counters";
 import { Sparkline } from "@/components/common/sparkline";
@@ -95,7 +96,7 @@ async function factsFor(games: AccountGame[], limit: number): Promise<FactsById>
         const statuses = (endStatuses(summary, costOf).get(g.account) ?? []).map((x) => x.id);
         const idle = townCenterIdle(player, summary.duration);
         const split = costOf ? playerSplits(summary, costOf).find((x) => x.profileId === g.account) : undefined;
-        const villagerDeaths = player.buildOrder.filter((b) => b.type === "Unit" && isVillagerKey(itemKey(b.icon))).flatMap((b) => b.destroyed);
+        const villagerDeaths = player.buildOrder.filter((b) => b.type === "Unit" && isVillagerKey(itemKey(b.icon))).flatMap((b) => b.destroyed.filter(countsAsVillagerLoss));
         facts.extra = {
           rating: rated && !rated.short ? rated.score : null,
           impact: impact ? impact.points : null,
@@ -376,22 +377,15 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
             <form action={saveWeeklyPicks} className="mt-3 space-y-3">
               <input type="hidden" name="retour" value={lang === "en" ? `/en${PATH}` : PATH} />
               <p className="text-muted-foreground">{t("pickHelp", { max: PICKS_MAX })}</p>
-              {(["eco", "safety", "onediff", "volume"] as const).map((group) => {
-                const items = catalog.filter((c) => c.group === group);
-                return items.length === 0 ? null : (
-                  <fieldset key={group} className="space-y-2">
-                    <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t(`pickGroup.${group}`)}</legend>
-                    <div className="grid gap-2 sm:grid-cols-2">
-                      {items.map((c) => (
-                        <label key={c.key} className="flex items-start gap-2 rounded-lg border px-3 py-2 has-[:checked]:border-brand">
-                          <input type="checkbox" name="pick" value={c.key} defaultChecked={picks.includes(c.key)} className="mt-0.5 size-4 accent-[var(--color-brand)]" />
-                          <span>{c.title}</span>
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
-                );
-              })}
+              <GoalPicker
+                choices={catalog.map((c) => ({ key: c.key, title: c.title, group: c.group ?? "eco" }))}
+                groups={(["eco", "safety", "onediff", "volume"] as const).map((g) => ({ key: g, label: t(`pickGroup.${g}`) }))}
+                initial={picks.filter((k) => catalog.some((c) => c.key === k))}
+                max={PICKS_MAX}
+                placeholder={t("pickPlaceholder")}
+                addLabel={t("pickAdd")}
+                removeLabel={t("pickRemove")}
+              />
               <div className="flex flex-wrap gap-2">
                 <button type="submit" className="h-10 rounded-lg bg-brand px-4 font-medium text-on-brand btn-press">{t("picksSave")}</button>
                 {picks.length > 0 && (

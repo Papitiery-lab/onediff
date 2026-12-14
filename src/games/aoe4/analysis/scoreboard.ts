@@ -6,7 +6,7 @@ import { itemKey } from "./game";
 import { impactPoints, mvp } from "./mvp";
 import { playerDefenses } from "./defense";
 import { villagerTimeline } from "./villagers";
-import { isCavalryKey, isVillagerKey } from "./unit-kinds";
+import { countsAsVillagerLoss, isCavalryKey, isVillagerKey } from "./unit-kinds";
 
 /**
  * The end-of-game table (as on aoe4world, made easier to read), the curves behind it
@@ -42,7 +42,7 @@ export type ScoreRow = {
 const isVillager = isVillagerKey;
 
 function villagersLost(p: SummaryPlayer): number {
-  return p.buildOrder.filter((b) => b.type === "Unit" && isVillager(itemKey(b.icon))).reduce((n, b) => n + b.destroyed.length, 0);
+  return p.buildOrder.filter((b) => b.type === "Unit" && isVillager(itemKey(b.icon))).reduce((n, b) => n + b.destroyed.filter(countsAsVillagerLoss).length, 0);
 }
 
 export function scoreboard(summary: GameSummary, costOf?: CostOf): ScoreRow[] {

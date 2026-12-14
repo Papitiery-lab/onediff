@@ -1,6 +1,7 @@
 import { tl, lz } from "@/i18n/analysis-lang";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { itemKey } from "./game";
+import { VILLAGER_KEY, countsAsVillagerLoss } from "./unit-kinds";
 import { computeFacts, type GameFacts } from "./aoe4";
 import { villagerTimeline } from "./villagers";
 import { ECO_UNITS } from "./army";
@@ -25,7 +26,7 @@ function items(p: SummaryPlayer): Timed[] {
     key: itemKey(b.icon),
     type: b.type,
     at: [...b.finished, ...b.constructed].filter((t) => t > 0),
-    lost: b.destroyed.length,
+    lost: (VILLAGER_KEY.test(itemKey(b.icon)) ? b.destroyed.filter(countsAsVillagerLoss) : b.destroyed).length,
   }));
 }
 

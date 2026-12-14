@@ -77,9 +77,10 @@ describe("villager production cut by an attack", () => {
     expect(impactPoints(b).some((x) => x.villagersDenied > 0)).toBe(true);
   });
 
-  it("tells the viewer about the raids suffered and caused", () => {
+  it("tells the viewer about the raids caused, and leaves out the villagers lost after 30:00", () => {
     const titles = missedReadings(b, id(b, "Papitiery")).map((x) => x.title);
-    expect(titles).toContain("Production coupée par les raids");
+    // Papitiery's production stops come after 30:00, when villagers are deleted on purpose.
+    expect(titles).not.toContain("Production coupée par les raids");
     expect(titles).toContain("Ton agression a coupé sa production");
   });
 });

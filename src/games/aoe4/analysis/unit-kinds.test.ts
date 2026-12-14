@@ -24,3 +24,19 @@ describe("villager keys (Order of the Dragon gilded villagers, 08/12 audit)", ()
     expect(f.longestVillagerGap).toEqual({ from: 30, to: 70 });
   });
 });
+
+import { countsAsVillagerLoss } from "./unit-kinds";
+import { scoreboard } from "./scoreboard";
+import longGame from "./__fixtures__/game-263552145-summary.json";
+import type { GameSummary } from "@/games/aoe4/aoe4world/types";
+
+describe("villagers lost", () => {
+  it("leaves out the deaths after 30:00 (deleted on purpose for army room)", () => {
+    expect(countsAsVillagerLoss(1800)).toBe(true);
+    expect(countsAsVillagerLoss(1801)).toBe(false);
+    expect(countsAsVillagerLoss(0)).toBe(false);
+    // Stone Cold loses 1 villager at 23:00, then deletes 44 after 30:00 (30 of them at 42:13-42:16).
+    const row = scoreboard(longGame as unknown as GameSummary).find((r) => r.name === "Stone Cold Steve Autism");
+    expect(row?.villagersLost).toBe(1);
+  });
+});

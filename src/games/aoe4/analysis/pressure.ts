@@ -2,7 +2,7 @@ import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { aliveAt, militaryLives } from "./army";
 import { itemKey } from "./game";
 import { VILLAGER_SECONDS, villagerTimeline, villagerTimes as villagerTimesOf } from "./villagers";
-import { isVillagerKey } from "./unit-kinds";
+import { VILLAGER_LOSS_CUTOFF, isVillagerKey } from "./unit-kinds";
 
 const START_VILLAGERS = 6;
 
@@ -66,6 +66,8 @@ export function forcedStops(summary: GameSummary): ForcedStop[] {
     const born = villagerTimeline(victim.p, summary.duration);
     const trained = (t: number) => villagerTimesOf(victim.p).filter((x) => x <= t).length;
     for (const s of born.stops) {
+      // Past 30:00 villagers are deleted on purpose to make room for the army: no raid credit.
+      if (s.from > VILLAGER_LOSS_CUTOFF) continue;
       const alive = START_VILLAGERS + trained(s.from) - victim.dead.v.filter((t) => t <= s.from).length;
       if (alive >= SATURATION) continue;
       const inside = (t: number) => t >= s.from - LEAD && t <= s.to;

@@ -4,7 +4,7 @@ import { aliveAt, militaryLives } from "./army";
 import { computeFacts } from "./aoe4";
 import { itemKey } from "./game";
 import { deniedBy, forcedStops } from "./pressure";
-import { isVillagerKey } from "./unit-kinds";
+import { countsAsVillagerLoss, isVillagerKey } from "./unit-kinds";
 import type { CostOf } from "./economy";
 
 /**
@@ -79,7 +79,7 @@ function losses(p: SummaryPlayer) {
     const key = itemKey(it.icon);
     if (it.type === "Unit") {
       units.push(...it.destroyed);
-      if (isVillager(key)) v.push(...it.destroyed);
+      if (isVillager(key)) v.push(...it.destroyed.filter(countsAsVillagerLoss));
     } else if (it.type === "Building") b.push(...it.destroyed);
   }
   return { villagers: v, buildings: b, units };

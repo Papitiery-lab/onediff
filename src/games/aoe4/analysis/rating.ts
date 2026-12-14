@@ -4,7 +4,7 @@ import { computeFacts } from "./aoe4";
 import { itemKey } from "./game";
 import type { Phase } from "./compositions";
 import { villagerTimeline } from "./villagers";
-import { isVillagerKey } from "./unit-kinds";
+import { countsAsVillagerLoss, isVillagerKey } from "./unit-kinds";
 
 /**
  * The 1DIFF rating: one mark out of 100 for each player of a game, from six axes
@@ -42,7 +42,7 @@ const share = (a: number, b: number) => (a + b > 0 ? clamp((100 * a) / (a + b)) 
 
 const isVillager = (icon: string) => isVillagerKey(itemKey(icon));
 const villagersLost = (p: SummaryPlayer) =>
-  p.buildOrder.filter((b) => b.type === "Unit" && isVillager(b.icon)).reduce((n, b) => n + b.destroyed.length, 0);
+  p.buildOrder.filter((b) => b.type === "Unit" && isVillager(b.icon)).reduce((n, b) => n + b.destroyed.filter(countsAsVillagerLoss).length, 0);
 
 /**
  * What pulled the rating up and down: the two best axes at 55 or more, the two worst at 45 or less.
