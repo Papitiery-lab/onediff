@@ -497,6 +497,7 @@
     "by": "by {author}"
   },
   "Aoe4Progress": {
+    "pickGroup": {"eco": "Economy", "safety": "Safe villagers and pressure", "onediff": "1DIFF style", "volume": "Playing volume"},
     "picksLead": "The goals you picked (1DIFF adds one if any is missing). A skill goal is met in {hits} games of the week.",
     "pickGoals": "Pick my goals (up to {max})",
     "pickHelp": "Tick up to {max} goals: they replace those 1DIFF picks and stay on your account from week to week. Targets follow your rank.",

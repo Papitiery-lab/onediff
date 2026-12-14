@@ -115,10 +115,29 @@ describe("weeklyGoals", () => {
     const f = new Map(history.map((g) => [g.game.game_id, ranked(ref("v15").p25 - 5, ref("vLost20").p75 + 3, 8)]));
     const base = assess(history, f);
     const challenge = civChallenge(history);
-    expect(goalCatalog(base, f, challenge, history).map((c) => c.key)).toEqual(["v15", "vLost20", "pressure", "civ", "volume"]);
+    expect(goalCatalog(base, f, challenge, history).map((c) => c.key)).toEqual(["v15", "feudal", "vLost20", "pressure", "rating", "civ", "volume"]);
     expect(weeklyGoals(base, [], f, challenge, history, ["volume", "pressure", "civ"]).map((g) => g.key)).toEqual(["volume", "pressure", "civ"]);
     // "income10" has no data here: an automatic economy goal takes its place.
     expect(weeklyGoals(base, [], f, challenge, history, ["income10", "pressure"]).map((g) => g.key)).toEqual(["pressure", "v15", "civ"]);
+  });
+
+  it("offers the 1DIFF goals on villagers, spending, MVP and the town center, from the player's own games", () => {
+    const extra = (o: object) => ({ rating: 60, impact: 200, impactShare: 0.3, pressure: 4, teamGame: true, mvp: false, aggressor: false, idle: 15, vLost10: 1, vLost: 12, spent: 88, ...o });
+    const f = new Map(history.map((g) => [g.game.game_id, facts({ extra: extra({}) })]));
+    const week = history.slice(0, 3);
+    f.set(week[0].game.game_id, facts({ extra: extra({ mvp: true, vLost10: 0, spent: 95 }) }));
+    f.set(week[1].game.game_id, facts({ extra: extra({ mvp: true, vLost10: 0, vLost: 5 }) }));
+    const base = assess(history, f);
+    const keys = goalCatalog(base, f, null, history).map((c) => c.key);
+    expect(keys).toEqual(expect.arrayContaining(["spent", "idle", "vLost10", "vLostGame", "rating", "mvp", "impactShare", "aggressor"]));
+    const goals = weeklyGoals(base, week, f, null, history, ["mvp", "vLost10", "spent"]);
+    expect(goals.map((g) => [g.key, g.progress, g.target, g.done])).toEqual([
+      ["mvp", 2, 2, true],
+      ["vLost10", 2, 3, false],
+      ["spent", 1, 3, false],
+    ]);
+    expect(goals[2].title).toBe("Dépenser 91 % de ce que tu récoltes");
+    expect(weeklyGoals(base, week, f, null, history, ["vLostGame"])[0].title).toBe("Au plus 9 villageois perdus sur la partie");
   });
 
   it("still finds the faults that come back in the losses", () => {
