@@ -1,0 +1,100 @@
+// Personal goals: the player picks one (Martin, 14/12: "50 parties de Jeanne d'Arc, tout classement confondu"),
+// unlike the weekly goals that the coach draws from the last games. Kind "civ_games": a number of games of
+// one civilization since a date, every mode and ladder, on all the player's own accounts added up.
+
+import type { Db } from "@/core/db";
+import type { AccountGame } from "@/games/aoe4/aoe4world/accounts";
+
+export type PersonalGoal = { id: string; civ: string; target: number; since: string };
+
+export const GOAL_TARGET_MAX = 1000;
+export const GOAL_TARGET_DEFAULT = 50;
+/** At most this many goals at once, so the page stays short. */
+export const GOALS_MAX = 5;
+
+export type GoalGame = { gameId: number; at: string; won: boolean | null };
+
+export type GoalProgress = {
+  /** Games of the civilization since the start date, newest first, capped at the target (the goal is then done). */
+  games: GoalGame[];
+  count: number;
+  wins: number;
+  done: boolean;
+  /** Average villagers lost per game, over the goal's games that have a detailed summary; null under 3 of them. */
+  villagersLost: number | null;
+  /** Villagers lost in each read game, oldest first (for the curve). */
+  lostSeries: number[];
+};
+
+const LOST_MIN_GAMES = 3;
+
+/** Where a goal stands, from the player's games and the villagers lost read from the summaries (by game id). */
+export function goalProgress(goal: PersonalGoal, games: AccountGame[], lostByGame: Map<number, number | null>): GoalProgress {
+  const from = new Date(goal.since).getTime();
+  const own = games
+    .filter((g) => g.me && g.me.civilization === goal.civ && new Date(g.game.started_at).getTime() >= from)
+    .sort((a, b) => b.game.started_at.localeCompare(a.game.started_at));
+  // The goal ends at its target: the games after it are not part of it (the first `target` games count).
+  const counted = own.slice(Math.max(0, own.length - goal.target));
+  const list: GoalGame[] = counted.map((g) => ({
+    gameId: g.game.game_id,
+    at: g.game.started_at,
+    won: g.me?.result === "win" ? true : g.me?.result === "loss" ? false : null,
+  }));
+  const lost = counted
+    .map((g) => lostByGame.get(g.game.game_id))
+    .filter((v): v is number => typeof v === "number")
+    .reverse();
+  return {
+    games: list,
+    count: list.length,
+    wins: list.filter((g) => g.won === true).length,
+    done: list.length >= goal.target,
+    villagersLost: lost.length >= LOST_MIN_GAMES ? Math.round((10 * lost.reduce((a, b) => a + b, 0)) / lost.length) / 10 : null,
+    lostSeries: lost,
+  };
+}
+
+/** A target from a form field: a whole number from 1 to GOAL_TARGET_MAX, or null. */
+export function parseTarget(raw: unknown): number | null {
+  const n = Number(String(raw ?? "").trim());
+  return Number.isInteger(n) && n >= 1 && n <= GOAL_TARGET_MAX ? n : null;
+}
+
+/** A start date from a form field (YYYY-MM-DD), as midnight in Paris, or null. Not more than a year back nor in the future. */
+export function parseSince(raw: unknown, now = new Date()): string | null {
+  const s = String(raw ?? "").trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+  const d = new Date(`${s}T00:00:00+01:00`);
+  if (Number.isNaN(d.getTime())) return null;
+  const year = 366 * 24 * 3600 * 1000;
+  if (d.getTime() > now.getTime() + 24 * 3600 * 1000 || d.getTime() < now.getTime() - year) return null;
+  return d.toISOString();
+}
+
+type Row = { id: string; civ: string; target: number; since: string | Date };
+const toGoal = (r: Row): PersonalGoal => ({ id: r.id, civ: r.civ, target: Number(r.target), since: new Date(r.since).toISOString() });
+
+export async function listGoals(db: Db, userId: string): Promise<PersonalGoal[]> {
+  const rows = await db.query<Row>(
+    `SELECT id, civ, target, since FROM user_goals WHERE user_id = $1 AND game = 'aoe4' ORDER BY created_at`,
+    [userId],
+  );
+  return rows.map(toGoal);
+}
+
+export async function addGoal(db: Db, userId: string, goal: Omit<PersonalGoal, "id">): Promise<boolean> {
+  const [{ n }] = await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM user_goals WHERE user_id = $1 AND game = 'aoe4'`, [userId]);
+  if (Number(n) >= GOALS_MAX) return false;
+  await db.query(`INSERT INTO user_goals (user_id, game, kind, civ, target, since) VALUES ($1, 'aoe4', 'civ_games', $2, $3, $4)`, [
+    userId,
+    goal.civ,
+    goal.target,
+    goal.since,
+  ]);
+  return true;
+}
+
+export async function removeGoal(db: Db, userId: string, id: string): Promise<void> {
+  await db.query(`DELETE FROM user_goals WHERE user_id = $1 AND id::text = $2`, [userId, id]);
+}

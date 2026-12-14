@@ -37,6 +37,7 @@ import { HabitCards } from "@/games/aoe4/components/habit-cards";
 import { RatingCurves } from "@/games/aoe4/components/rating-curves";
 import { LeagueCards } from "@/games/aoe4/components/league-cards";
 import { CivMasteries } from "@/games/aoe4/components/civ-masteries";
+import { PersonalGoals } from "@/games/aoe4/components/personal-goals";
 import { GamificationHelp } from "@/games/aoe4/components/gamification-help";
 import { BadgeSync } from "@/games/aoe4/components/badge-sync";
 import { AccountSwitch } from "@/games/aoe4/components/account-switch";
@@ -52,7 +53,7 @@ import { useTranslations } from "next-intl";
 import type { Lang } from "@/i18n/format";
 
 
-export type ProgressSearch = { ids?: string; mode?: string; compte?: string };
+export type ProgressSearch = { ids?: string; mode?: string; compte?: string; objectif?: string };
 type Search = ProgressSearch;
 const BASELINE = 10;
 const SUMMARY_WAIT_MS = 1500;
@@ -345,6 +346,13 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
           ))}
         </div>
       </section>
+
+      {/* Goals the player picks (Martin, 14/12), on their own page only: all their accounts added up. */}
+      {!embedded && !sp.ids && (
+        <Suspense fallback={<p className="animate-pulse text-sm text-muted-foreground">{t("readingYourLatestGames")}</p>}>
+          <PersonalGoals profileIds={mine} path={PATH} status={sp.objectif} />
+        </Suspense>
+      )}
 
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">{t("reviewOfYour")}{" "}{a.games} {t("lastGames")}</h2>

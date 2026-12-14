@@ -5213,5 +5213,25 @@
     "dailyTitle": "Tip of the day",
     "opinionsTitle": "What creators think of the meta",
     "opinionsNote": "Opinions dated by their video, not measures: compare them with the numbers above."
+  },
+  "Aoe4PersonalGoals": {
+    "title": "My goals",
+    "lead": "Set yourself a challenge: a number of games with a civ, from a date. Every mode counts, ranked or not, on all your accounts.",
+    "goalName": "{target} games of {civ}",
+    "since": "Since {date}",
+    "progress": "{n} / {of}",
+    "done": "Goal reached!",
+    "record": "{wins} W / {losses} L",
+    "villagersLost": "Average villagers lost:",
+    "lostCurve": "Villagers lost over your {n} games read",
+    "noGameYet": "Your first {civ} game starts the count.",
+    "remove": "Remove the goal",
+    "civ": "Civilization",
+    "pickCiv": "Pick a civ",
+    "target": "Number of games",
+    "from": "From",
+    "add": "Add the goal",
+    "invalid": "Pick a civ, a number of games from 1 to 1,000 and a date within the last year.",
+    "tooMany": "{max} goals at most: remove one to add another."
   }
 }

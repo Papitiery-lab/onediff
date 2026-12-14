@@ -108,6 +108,24 @@ export async function getPlayerGames(
   return getJson(`/api/v0/players/${profileId}/games?${q}`);
 }
 
+/** Every game of a player since a date (all modes), newest first, up to maxPages of 50. Kept a few minutes. */
+export async function getPlayerGamesSince(profileId: number, since: string, maxPages = 6): Promise<Game[]> {
+  const out: Game[] = [];
+  for (let page = 1; page <= maxPages; page++) {
+    const games = (await getGamesSincePage(profileId, since, page)).games;
+    out.push(...games);
+    if (games.length < 50) break;
+  }
+  return out;
+}
+
+async function getGamesSincePage(profileId: number, since: string, page: number): Promise<GamesPage> {
+  "use cache";
+  cacheLife("minutes");
+  const q = new URLSearchParams({ limit: "50", page: String(page), since });
+  return getJson(`/api/v0/players/${profileId}/games?${q}`);
+}
+
 /** One page of 50 games, kept for hours: reading a whole history is many requests, so each is cached long. */
 async function getGamesPageLong(profileId: number, page: number, leaderboard?: string): Promise<GamesPage> {
   "use cache";
