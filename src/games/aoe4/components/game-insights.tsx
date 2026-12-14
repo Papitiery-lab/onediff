@@ -115,50 +115,59 @@ export function PlayersOverview({ report, insights, viewer }: { report: GameRepo
   );
 }
 
-/** Age race: each age on a time track, every player placed at their time, first one marked. */
+/**
+ * Age-ups as a plain table (Martin, 14/12: the time tracks were "incompréhensibles"): one row per player, team by
+ * team, one column per age; the fastest of each age in yellow, the others with their gap to them.
+ */
 export function AgeRaceView({ race, teamIndex }: { race: AgeRace; teamIndex: (team: number) => number }) {
   const tx = useTranslations("Aoe4GameInsights");
-  // One time axis for every age, from 0:00 to a bit after the last age-up.
-  const span = Math.max(...race.flatMap((a) => a.entries.map((e) => e.at))) * 1.05;
-  const ticks = Array.from({ length: Math.floor(span / 300) + 1 }, (_, i) => i * 300);
-  const pos = (t: number) => `${(100 * t) / span}%`;
+  const players = [...new Map(race.flatMap((a) => a.entries).map((e) => [e.profileId, e])).values()].sort(
+    (a, b) => teamIndex(a.team) - teamIndex(b.team) || (race[0]?.entries.find((x) => x.profileId === a.profileId)?.at ?? 1e9) - (race[0]?.entries.find((x) => x.profileId === b.profileId)?.at ?? 1e9),
+  );
   return (
-    <div className="space-y-5">
-      {race.map((a) => (
-        <div key={a.age} className="grid gap-2 sm:grid-cols-[7rem_1fr] sm:items-center">
-          <p className="font-pixel text-xs uppercase">{a.age}</p>
-          <div>
-            <div className="relative h-8 border-b-2 border-border">
-              {ticks.map((t) => (
-                <span key={t} className="absolute bottom-0 h-2 w-px bg-border" style={{ left: pos(t) }}>
-                  <span className="absolute top-2 -translate-x-1/2 text-xs text-muted-foreground">{clock(t)}</span>
-                </span>
+    <div className="space-y-2">
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[22rem] text-sm">
+          <thead>
+            <tr className="border-b border-border text-left text-xs text-muted-foreground">
+              <th className="py-1.5 pr-3 font-medium" />
+              {race.map((a) => (
+                <th key={a.age} className="px-2 py-1.5 text-right font-medium">{a.age}</th>
               ))}
-              {a.entries.map((e, i) => (
-                <span
-                  key={e.profileId}
-                  title={`${e.name} · ${clock(e.at)}`}
-                  className={`absolute bottom-0 size-3 -translate-x-1/2 translate-y-1/2 ${TEAM_TONE[teamIndex(e.team) % 2]} ${i === 0 ? "size-4 outline-2 outline-foreground" : ""}`}
-                  style={{ left: pos(e.at) }}
-                />
-              ))}
-            </div>
-            <ol className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-              {a.entries.map((e, i) => (
-                <li key={e.profileId} className="flex items-center gap-1.5">
-                  <span className={`inline-block size-2.5 ${TEAM_TONE[teamIndex(e.team) % 2]}`} />
-                  <span className={i === 0 ? "font-medium" : ""}>{e.name}</span>
-                  <span className="tabular-nums text-muted-foreground">
-                    {clock(e.at)}
-                    {i > 0 ? ` (+${clock(e.at - a.entries[0].at)})` : " · premier"}
+            </tr>
+          </thead>
+          <tbody>
+            {players.map((p) => (
+              <tr key={p.profileId} className="border-b border-border/60 last:border-0">
+                <td className="py-1.5 pr-3">
+                  <span className="flex items-center gap-1.5">
+                    <span className={`inline-block size-2.5 shrink-0 ${TEAM_TONE[teamIndex(p.team) % 2]}`} aria-hidden />
+                    <span className="truncate">{p.name}</span>
                   </span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      ))}
-      <p className="text-xs text-muted-foreground">{tx("orangeYourTeamOrTeam")}</p>
+                </td>
+                {race.map((a) => {
+                  const e = a.entries.find((x) => x.profileId === p.profileId);
+                  const first = a.entries[0];
+                  const top = e && e.profileId === first.profileId;
+                  return (
+                    <td key={a.age} className="px-2 py-1.5 text-right tabular-nums">
+                      {e ? (
+                        <>
+                          <span className={top ? "font-semibold text-mustard" : ""}>{clock(e.at)}</span>
+                          {!top && <span className="ml-1 text-xs text-muted-foreground">+{clock(e.at - first.at)}</span>}
+                        </>
+                      ) : (
+                        <span className="text-muted-foreground">–</span>
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-xs text-muted-foreground">{tx("ageTableLegend")}</p>
     </div>
   );
 }

@@ -77,6 +77,31 @@ import { myMarks, rankRows } from "@/games/aoe4/analysis/rank-marks";
 import { RankMarksView } from "@/games/aoe4/components/rank-marks-view";
 import { TopPriorities } from "@/games/aoe4/components/top-priorities";
 import { proInsightsFor } from "@/games/aoe4/analysis/pro-insights";
+import type { Priority } from "@/games/aoe4/analysis/priorities";
+import type { TopItem } from "@/games/aoe4/components/top-priorities";
+
+/** The knowledge-base subject of each Top 3 point (pro-insights FOCUS_TOPICS). */
+const PRIORITY_FOCUS: Record<Priority["id"], string> = {
+  bank: "bank",
+  idle: "villagers",
+  raids: "vLost20",
+  fights: "trade",
+  feudal: "feudal",
+  choices: "trade",
+  pros: "villagers",
+  cover: "trade",
+  reflex: "vLost20",
+};
+
+/** The knowledge-base subject of a "Resources one by one" warning, from its title. */
+function readingFocus(title: string): string | null {
+  if (/sacr|relic|reliq/i.test(title)) return null;
+  if (/réserve|banked|dormaient|sitting idle/i.test(title)) return "bank";
+  if (/Centre-ville|Town center|villageois|villager|Revenu|Income/i.test(title)) return "villagers";
+  if (/Féodal|Feudal/i.test(title)) return "feudal";
+  if (/Château|Castle/i.test(title)) return "castle";
+  return "trade";
+}
 import { planCheck } from "@/games/aoe4/analysis/plan-check";
 import { ProBenchmarksView } from "@/games/aoe4/components/pro-benchmarks-view";
 import { playerMarks } from "@/games/aoe4/analysis/pro-benchmarks";
@@ -397,7 +422,6 @@ async function Analysis({
             );
           })}
         </nav>
-        <p className="hidden text-xs text-muted-foreground sm:block">{t("synthesis.playersHint")}</p>
       </section>
 
       <section className="space-y-3">
@@ -425,12 +449,35 @@ async function Analysis({
       </section>
       {(() => {
         setAnalysisLang(analysisLocale);
-        const { top, strengths, teamContext: team } = mine;
+        const { strengths, teamContext: team } = mine;
+        // Martin (14/12): "Ressources une par une" is what he expects in the Top 3. When the calibrated rules
+        // find fewer than 3 points, the bad then risky readings of that section fill the list (Jin town-center
+        // idle stays out, as in the rules: their villagers are trained elsewhere).
+        const extras: TopItem[] = (economy?.readings ?? [])
+          .filter((r) => r.tone === "bad" || r.tone === "risky")
+          .filter((r) => !(player.civilization === "jin_dynasty" && /^(Centre-ville|Town center)/.test(r.title)))
+          .sort((a, b) => Number(b.tone === "bad") - Number(a.tone === "bad"))
+          .map((r, i) => ({ id: `economy-${i}`, title: r.title, why: r.detail, impact: 0, view: "economie" as const, extra: true, focus: readingFocus(r.title) }));
+        const top: (TopItem & { focus?: string | null })[] = [...mine.top, ...extras].slice(0, 3);
         // Worded here, in the same synchronous stretch as setAnalysisLang.
-        const teamChips = team?.members.slice().sort((a, b) => Number(b.me) - Number(a.me)).map((m) => ({ name: m.name, role: ROLE_LABEL(m.role), me: m.me }));
+        const teamChips = team?.members.slice().sort((a, b) => Number(b.me) - Number(a.me)).map((m) => ({ name: m.name, role: ROLE_LABEL(m.role), me: m.me, href: `/aoe4/joueurs/${routeId}/parties/${gameId}${m.profileId === routeId ? "" : `?pov=${m.profileId}`}` }));
         return (
           <TopPriorities
             top={top}
+            tips={(() => {
+              // One pro tip per point, on its subject, never the same tip twice (Martin, 14/12: the video knowledge in the Top 3).
+              const used = new Set<string>();
+              const out: Record<string, { text: string; link: string; who: string }> = {};
+              for (const p of top) {
+                const focus = p.focus === undefined ? PRIORITY_FOCUS[p.id as Priority["id"]] : p.focus;
+                if (!focus) continue;
+                const tip = proInsightsFor({ civ: player.civilization, opponents: opponentCivs, map: summary.mapName, focus: [focus] }, lang, 4).find((x) => !used.has(x.fr));
+                if (!tip) continue;
+                used.add(tip.fr);
+                out[p.id] = { text: (lang === "en" && tip.en) || tip.fr, link: tip.link, who: tip.who };
+              }
+              return out;
+            })()}
             team={teamChips}
             strengths={strengths}
             href={href}
@@ -489,7 +536,7 @@ async function Analysis({
           <TeamView report={report} viewer={id} />
           {race.length > 0 && (
             <section className="space-y-3">
-              <H2 id="ages">{lang === "en" ? "Age race" : "Course aux âges"}</H2>
+              <H2 id="ages">{lang === "en" ? "Age-ups" : "Passages d'âge"}</H2>
               <AgeRaceView race={race} teamIndex={(t) => teamOrder.indexOf(t)} />
             </section>
           )}

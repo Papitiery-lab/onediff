@@ -141,7 +141,8 @@
     "about": "About",
     "missingVillagers": "missing villagers",
     "comparedWithItsTownCenters": "compared with its town centers each producing a villager every 20 s without stopping.",
-    "orangeYourTeamOrTeam": "Orange: your team (or team 1). Turquoise: the opposing team."
+    "orangeYourTeamOrTeam": "Orange: your team (or team 1). Turquoise: the opposing team.",
+    "ageTableLegend": "Orange square: your team, teal: the other team. In yellow, the fastest of each age; “+1:20” = the gap to them."
   },
   "Aoe4TechTree": {
     "hoverAnIconToSee": "Hover an icon to see its cost.",
@@ -1853,21 +1854,22 @@
         "label": "The Survivor",
         "detail": "only {value} villagers lost"
       },
-      "strong": "Strong point: {detail}",
+      "strong": "Their strong point, without being the best of the game: {detail}",
       "best": "Best of the game: {detail}",
       "listLabel": "{name}'s titles"
     },
     "chart": {
       "title": "Scores over time",
       "aria": "one line per player",
-      "note": "Game scores every 20 s, in the game's colours (you in orange). Army value: resources invested in the military units still alive, from data.aoe4world costs. Vertical lines: your age-ups.",
+      "note": "Game scores every 20 s (you in orange). Army value: resources in the military units alive. Bank: unspent food, wood, gold and stone. Vertical lines: your age-ups.",
       "metrics": {
         "total": "Score",
         "military": "Military",
         "economy": "Economy",
         "technology": "Technology",
         "society": "Society",
-        "army": "Army value"
+        "army": "Army value",
+        "bank": "Bank"
       },
       "apmTitle": "Actions per minute",
       "apmUnit": "APM",
@@ -2912,7 +2914,8 @@
       "economy": "Economy",
       "technology": "Technology",
       "society": "Society",
-      "army": "Army value"
+      "army": "Army value",
+      "bank": "Bank"
     },
     "apmTitle": "Actions per minute",
     "apmNote": "Average over the game.",

@@ -141,7 +141,8 @@
     "about": "Environ",
     "missingVillagers": "villageois manquants",
     "comparedWithItsTownCenters": "par rapport à ses centres-villes produisant chacun un villageois toutes les 20 s sans s'arrêter.",
-    "orangeYourTeamOrTeam": "Orange : ton équipe (ou l'équipe 1). Turquoise : l'équipe d'en face."
+    "orangeYourTeamOrTeam": "Orange : ton équipe (ou l'équipe 1). Turquoise : l'équipe d'en face.",
+    "ageTableLegend": "Carré orange : ton équipe, turquoise : l'équipe d'en face. En jaune, le plus rapide de chaque âge ; « +1:20 » = l'écart avec lui."
   },
   "Aoe4TechTree": {
     "hoverAnIconToSee": "Survole une icône pour voir son coût.",
@@ -1853,21 +1854,22 @@
         "label": "L'increvable",
         "detail": "{value} villageois perdus seulement"
       },
-      "strong": "Point fort : {detail}",
+      "strong": "Son point fort, sans être le meilleur de la partie : {detail}",
       "best": "Le meilleur de la partie : {detail}",
       "listLabel": "Titres de {name}"
     },
     "chart": {
       "title": "Scores dans le temps",
       "aria": "un trait par joueur",
-      "note": "Scores du jeu toutes les 20 s, avec les couleurs du jeu (toi en orange). Valeur d'armée : ressources investies dans les unités militaires encore en vie, d'après les coûts de data.aoe4world. Traits verticaux : tes passages d'âge.",
+      "note": "Scores du jeu toutes les 20 s (toi en orange). Valeur d'armée : ressources dans les unités militaires en vie. Réserve : nourriture, bois, or et pierre non dépensés. Traits verticaux : tes passages d'âge.",
       "metrics": {
         "total": "Score",
         "military": "Militaire",
         "economy": "Économie",
         "technology": "Technologie",
         "society": "Société",
-        "army": "Valeur d'armée"
+        "army": "Valeur d'armée",
+        "bank": "Réserve"
       },
       "apmTitle": "Actions par minute",
       "apmUnit": "APM",
@@ -2912,7 +2914,8 @@
       "economy": "Économie",
       "technology": "Technologie",
       "society": "Société",
-      "army": "Valeur d'armée"
+      "army": "Valeur d'armée",
+      "bank": "Réserve"
     },
     "apmTitle": "Actions par minute",
     "apmNote": "Moyenne de la partie.",
