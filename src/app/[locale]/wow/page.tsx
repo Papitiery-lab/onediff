@@ -1,8 +1,8 @@
-import { GameHero } from "@/components/common/game-hero";
 import { Suspense } from "react";
 import { GameDayTip, CreatorOpinions } from "@/core/tips/creator-tips";
 import { ArrowRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { HeroBackdrop } from "@/components/common/hero-backdrop";
 import { Link } from "@/i18n/navigation";
 import { seoPage } from "@/core/site/seo";
 import { compact, shortDate, type Lang } from "@/i18n/format";
@@ -75,9 +75,11 @@ export default async function WowHome() {
   const t = await getTranslations("Wow");
   return (
     <div className="space-y-14">
-      <GameHero game="/wow" title={t("title")}>
+      <section data-big-search className="relative isolate pt-6 text-center sm:pt-10">
+        <HeroBackdrop game="/wow" />
+        <h1 className="hero-title mb-6 text-4xl font-extrabold tracking-tight sm:text-[52px]">{t("title")}</h1>
         <CharacterSearch />
-      </GameHero>
+      </section>
 
       <section>
         <h2 className="mb-1 text-[26px] font-bold tracking-tight">{t("classesTitle")}</h2>

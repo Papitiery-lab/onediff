@@ -1,7 +1,7 @@
-import { GameHero } from "@/components/common/game-hero";
 import { Suspense } from "react";
 import { ArrowRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { HeroBackdrop } from "@/components/common/hero-backdrop";
 import { Autocomplete } from "@/components/common/autocomplete";
 import { Link } from "@/i18n/navigation";
 import { seoPage } from "@/core/site/seo";
@@ -41,7 +41,9 @@ export default async function HotsHome() {
   const [t, lang] = await Promise.all([getTranslations("Hots"), getLocale() as Promise<Lang>]);
   return (
     <div className="space-y-14">
-      <GameHero game="/hots" title={t("title")}>
+      <section data-big-search className="relative isolate pt-6 text-center sm:pt-10">
+        <HeroBackdrop game="/hots" />
+        <h1 className="hero-title mb-6 text-4xl font-extrabold tracking-tight sm:text-[52px]">{t("title")}</h1>
         <form action="/hots/heros" role="search" className="mx-auto flex max-w-[1040px] flex-col items-stretch gap-2.5 sm:flex-row sm:items-center">
           <Autocomplete
             source="hots"
@@ -53,7 +55,7 @@ export default async function HotsHome() {
           />
           <button className="btn-press h-12 shrink-0 bg-brand px-6 font-bold text-on-brand sm:h-[52px]">{t("search")}</button>
         </form>
-      </GameHero>
+      </section>
 
       <section className={`${CARD} px-5 pt-5 pb-5`}>
         <Head title={t("heroesTitle", { n: HEROES.length })} href="/hots/heros" more={t("seeHeroes")} />

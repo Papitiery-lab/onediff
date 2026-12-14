@@ -5,7 +5,8 @@ import { currentUser } from "@/core/account/current";
 import { syncBadges } from "@/core/gamification/store";
 import { getPlayer } from "@/games/aoe4/aoe4world/client";
 import { loadHabitGames, loadMasteries, loadMetaGames, loadStartTimes, loadStyleProgress } from "@/games/aoe4/gamification/load";
-import { readSeasonHabits } from "@/games/aoe4/gamification/habits";
+import { HABITS } from "@/games/aoe4/gamification/habits";
+import { readHabits } from "@/core/gamification/habits";
 import { leagueSteps } from "@/games/aoe4/gamification/leagues";
 import { metaBadges } from "@/games/aoe4/gamification/meta";
 import { bestLeagueStreak, PILLAR_SEASONS, pillarBadge, progressBadge, type WeekProgress } from "@/games/aoe4/gamification/moment";
@@ -54,7 +55,7 @@ export async function BadgeSync({ profileIds, week, weekId }: { profileIds: numb
     tiered: style.complete ? style.styles : [],
     // Leagues and habit levels only go up (see the store), so what loaded is always safe to save.
     leagues: leagueSteps(players),
-    habits: readSeasonHabits(habitLoad.games),
+    habits: readHabits(HABITS, habitLoad.games),
     mainCiv: mainCiv(styleGames),
     meta: metaLoad.complete ? metaBadges(metaLoad.games, metaLoad.meta) : [],
     rhythm: rhythm.complete ? rhythmBadges(rhythm.times, new Date()) : [],

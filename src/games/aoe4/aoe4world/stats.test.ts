@@ -73,26 +73,3 @@ describe("cumulative tier list levels", () => {
     expect(merged[0].win_rate).toBeCloseTo(57.5);
   });
 });
-
-describe("rank filters, and above (Martin, 14/12)", () => {
-  it("reads every level as cumulative, Conqueror IV alone, Bronze + by default", async () => {
-    const { plusLevel, PLUS_RATINGS, plusLabel, cumulativeFilter } = await import("./stats");
-    expect(plusLevel(undefined)).toBe("bronze");
-    expect(plusLevel("nope")).toBe("bronze");
-    expect(PLUS_RATINGS.bronze).toEqual([undefined]);
-    expect(PLUS_RATINGS.silver).toEqual(["500-699", ">700"]);
-    expect(PLUS_RATINGS.conqueror).toEqual([">1400"]);
-    expect(PLUS_RATINGS.conqueror4).toEqual([">1700"]);
-    expect(plusLabel("gold", "fr")).toBe("Or +");
-    expect(plusLabel("conqueror4", "fr")).toBe("Conquérant IV");
-    expect(cumulativeFilter("rm_solo", { rang: "bronze" }).value).toBeUndefined();
-    expect(cumulativeFilter("rm_solo", { rang: "conqueror4" }).ratings).toEqual([">1700"]);
-  });
-  it("adds up matchups of several ranges by games", async () => {
-    const { mergeMatchups } = await import("../tools/matchups");
-    const m = (wins: number, games: number) => ({ civilization: "english", other_civilization: "french", win_rate: (wins / games) * 100, win_count: wins, games_count: games, duration_median: 1200 });
-    const [r] = mergeMatchups([[m(60, 100)], [m(20, 100)]]);
-    expect(r.games_count).toBe(200);
-    expect(r.win_rate).toBeCloseTo(40);
-  });
-});

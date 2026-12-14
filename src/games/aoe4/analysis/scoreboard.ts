@@ -80,12 +80,7 @@ export function scoreboard(summary: GameSummary, costOf?: CostOf): ScoreRow[] {
 
 /* ------------------------------------------------------------------ curves */
 
-/**
- * Society left out (Martin, 14/12: it only showed the age-ups); "bank" = unspent food, wood, gold and stone,
- * the resources the economy readings judge.
- */
-export const CURVES = ["total", "military", "economy", "technology", "army", "bank"] as const;
-const BANKED = ["food", "wood", "gold", "stone"] as const;
+export const CURVES = ["total", "military", "economy", "technology", "society", "army"] as const;
 export type Curve = (typeof CURVES)[number];
 
 export type PlayerCurves = { profileId: number; name: string; team: number; color?: number; apm?: number } & Record<Curve, number[]>;
@@ -127,11 +122,8 @@ export function scoreCurves(summary: GameSummary, costOf?: CostOf): ScoreCurves 
         military: pick("military"),
         economy: pick("economy"),
         technology: pick("technology"),
+        society: pick("society"),
         army: costOf ? armyValueAt(p, longest, costOf) : [],
-        bank: (() => {
-          const parts = BANKED.map((r) => pick(r));
-          return longest.map((_, i) => Math.round(parts.reduce((n, xs) => n + (xs[i] ?? 0), 0)));
-        })(),
       };
     }),
   };

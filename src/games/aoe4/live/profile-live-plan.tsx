@@ -43,7 +43,7 @@ export function ProfileLivePlan({ id, lang }: { id: number; lang: "fr" | "en" })
           {t.live}
         </span>
         <span className="font-semibold">{view.game.map}</span>
-        <Link href={`/aoe4/joueurs/${id}/partie-en-cours`} className="text-sm text-info-text hover:underline">
+        <Link href={`/aoe4/partie-en-cours?ids=${id}`} className="text-sm text-info-text hover:underline">
           {t.title} →
         </Link>
       </header>

@@ -46,12 +46,6 @@ describe("briefing", () => {
     expect(french.values.answers).toEqual({ answers: expect.arrayContaining([{ civ: "scots", unit: { civ: "scots", id: "pikeman" } }]) });
   });
 
-  it("ties every threat line to the enemy civs it is about, to group them per enemy", () => {
-    expect(b.threats.every((l) => (l.against?.length ?? 0) > 0)).toBe(true);
-    const french = b.threats.filter((l) => l.against?.includes("french"));
-    expect(french.some((l) => l.key === "castleArmy")).toBe(true);
-  });
-
   it("gives every map action to a player", () => {
     expect(b.actions.length).toBeGreaterThan(2);
     for (const l of b.actions) expect(ours).toContain(l.values.civ);

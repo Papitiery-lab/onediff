@@ -1,8 +1,5 @@
 import { setAnalysisLang } from "@/i18n/analysis-lang";
 import { after } from "next/server";
-import { cache } from "react";
-import { getUnitCosts, getUnits } from "@/games/aoe4/data/counters";
-import { unitCosts } from "@/games/aoe4/analysis/economy";
 import { mergeGames } from "@/games/aoe4/aoe4world/accounts";
 import { getCivGameCounts, getCivStats, getPlayer, summaryOrNull, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import type { Player } from "@/games/aoe4/aoe4world/types";
@@ -210,50 +207,41 @@ export async function loadStyleProgress(
   return { recent: style.games, styles: tieredStyles(counts, style.games), complete: style.complete && civ !== null };
 }
 
-/** At most this many games of the season are read (two pages of the games list). */
-export const HABIT_GAMES = 100;
-/** A summary not cached yet is waited for this long only; its read goes on and fills the cache for the next visit. */
-const HABIT_SUMMARY_WAIT_MS = 1500;
+/** How many recent games the habits read: two windows of HABIT_WINDOW, to compare the last games with the ones before. */
+export const HABIT_GAMES = 24;
 
 /**
- * The habit measures of the current season's games (Martin, 14/12: "sur la saison complète", not the last 10),
- * newest first, from the aoe4world summaries (cached for days). The season is the latest ranked season in the
- * list; quick matches (season 0) played since its first game count too. `complete` is false when a list or a
- * summary was missing: the habits then show but are not saved. Games without a summary are left out.
- * Wrapped in cache(): the badges, their saving and the habit cards read it in the same request.
+ * The habit measures of the last games (production gaps, villagers lost…), newest first, from the aoe4world
+ * summaries (cached for days). `complete` is false when a list or a summary was missing: the habits then show
+ * but are not saved. Games without a summary (not analysed by aoe4world) are left out.
  */
-export const loadHabitGames = cache(async (profileIds: number[]): Promise<{ games: HabitGame[]; complete: boolean; season: number | null }> => {
+export async function loadHabitGames(profileIds: number[]): Promise<{ games: HabitGame[]; complete: boolean }> {
   let complete = true;
   const lists = await Promise.all(
-    profileIds.map(async (id) => {
-      const pages = await Promise.all(
-        [1, 2].map((page) =>
-          getPlayerGames(id, { limit: 50, page }).catch(() => {
-            complete = false;
-            return { games: [] };
-          }),
-        ),
-      );
-      return { account: id, games: pages.flatMap((p) => p.games) };
-    }),
+    profileIds.map(async (id) => ({
+      account: id,
+      games: (
+        await getPlayerGames(id, { limit: HABIT_GAMES }).catch(() => {
+          complete = false;
+          return { games: [] };
+        })
+      ).games,
+    })),
   );
-  const all = mergeGames(lists).filter((g) => g.me && g.game.kind !== undefined && isListedMode(g.game.kind));
-  const season = Math.max(0, ...all.map((g) => g.game.season ?? 0)) || null;
-  const firstOfSeason = season ? Math.min(...all.filter((g) => g.game.season === season).map((g) => new Date(g.game.started_at).getTime())) : 0;
-  const recent = all.filter((g) => new Date(g.game.started_at).getTime() >= firstOfSeason).slice(0, HABIT_GAMES);
-  const [units, costs] = await Promise.all([getUnits().catch(() => null), getUnitCosts().catch(() => null)]);
-  const costOf = costs ? unitCosts(costs) : undefined;
-  const read = await inBatches(recent, 10, async (g) => {
-    const summary = await summaryOrNull(g.account, g.game.game_id, HABIT_SUMMARY_WAIT_MS);
+  const recent = mergeGames(lists)
+    .filter((g) => g.me && g.game.kind !== undefined && isListedMode(g.game.kind))
+    .slice(0, HABIT_GAMES);
+  const read = await inBatches(recent, 4, async (g) => {
+    const summary = await summaryOrNull(g.account, g.game.game_id);
     if (!summary) {
       complete = false;
       return null;
     }
     try {
-      return habitGame(summary, g.account, { gameId: g.game.game_id, account: g.account, at: g.game.started_at }, { units, costOf });
+      return habitGame(summary, g.account, { gameId: g.game.game_id, account: g.account, at: g.game.started_at });
     } catch {
       return null;
     }
   });
-  return { games: read.filter((x): x is HabitGame => x !== null), complete, season };
-});
+  return { games: read.filter((x): x is HabitGame => x !== null), complete };
+}

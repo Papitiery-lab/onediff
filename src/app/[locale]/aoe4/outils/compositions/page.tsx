@@ -1,5 +1,3 @@
-import { LocalCombobox } from "@/components/common/local-combobox";
-import { mapName } from "@/games/aoe4/maps/maps";
 import { Suspense } from "react";
 import { ArrowRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -7,9 +5,9 @@ import { Link } from "@/i18n/navigation";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
-import { bestTeams, TEAM_CIVS, TEAM_MODES, teamSize, type TeamMode, type TeamModel } from "@/games/aoe4/tools/teams";
+import { bestTeams, statsLeaderboard, TEAM_CIVS, TEAM_MODES, teamSize, type TeamMode, type TeamModel } from "@/games/aoe4/tools/teams";
 import { civsFrom, modeOf, modelFor, planHref, planView, rankOf, sample, PLAN_MAPS, PLAN_PATH } from "@/games/aoe4/tools/plan-view";
-import { type PlusLevel as Rank } from "@/games/aoe4/aoe4world/stats";
+import { levelFilter, type Rank } from "@/games/aoe4/aoe4world/stats";
 import { LevelFilter } from "@/games/aoe4/components/level-filter";
 import { mapSheet } from "@/games/aoe4/maps/maps";
 import { TeamPlanCard } from "@/games/aoe4/components/team-plan-card";
@@ -46,16 +44,20 @@ function TeamForm({ t, mode, ours, theirs, map, rank, lang }: { t: T; mode: Team
       <legend className="sr-only">{title}</legend>
       <p className="text-sm font-semibold">{title}</p>
       {SLOTS.slice(0, size).map((i) => (
-        // A list with the civilization flags (Martin, 14/12), every option shown on focus like a select.
-        <LocalCombobox
+        // A native list (Martin, 06/12): on a phone it opens the system picker, with no typing.
+        <select
           key={`${mode}-${prefix}${i}-${civs[i - 1] ?? ""}`}
           name={`${prefix}${i}`}
           defaultValue={civs[i - 1] ?? ""}
-          label={`${title} ${i}`}
-          options={options}
-          flags
-          inputClassName="h-10 rounded-md border border-border bg-card px-3 text-base sm:text-sm"
-        />
+          aria-label={`${title} ${i}`}
+          className="h-10 w-full rounded-md border border-border bg-card px-3 text-base sm:text-sm"
+        >
+          {options.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
       ))}
     </fieldset>
   );
@@ -75,7 +77,7 @@ function TeamForm({ t, mode, ours, theirs, map, rank, lang }: { t: T; mode: Team
           defaultValue={map ?? ""}
           className="h-10 w-full rounded-md border border-border bg-card px-3 text-base sm:text-sm"
         >
-          {[{ value: "", label: t("any") }, ...PLAN_MAPS.map((m) => ({ value: m.slug, label: mapName(m.name, lang) }))].map((o) => (
+          {[{ value: "", label: t("any") }, ...PLAN_MAPS.map((m) => ({ value: m.slug, label: m.name }))].map((o) => (
             <option key={o.value} value={o.value}>
               {o.label}
             </option>
@@ -145,6 +147,7 @@ async function Teams({ searchParams }: { searchParams: Promise<Search> }) {
   const games = Object.values(sample.modes).reduce((s, m) => s + m.games, 0);
   const map = mapSheet(sp.carte)?.slug ?? null;
   const rank = rankOf(sp.rang);
+  const level = levelFilter(statsLeaderboard(mode), { rang: rank ?? undefined });
 
   return (
     <div className="space-y-8">
@@ -153,7 +156,7 @@ async function Teams({ searchParams }: { searchParams: Promise<Search> }) {
         current={mode}
         items={TEAM_MODES.map((m) => ({ value: m, label: modeLabel(m, lang), href: withParams(PATH, {}, teamParams(m, ours.slice(0, teamSize(m)), theirs.slice(0, teamSize(m)), map, rank)) }))}
       />
-      <LevelFilter level={rank ?? "bronze"} lang={lang} label={t("rank")} href={(v) => withParams(PATH, {}, teamParams(mode, ours, theirs, map, v ?? null))} />
+      <LevelFilter filter={level} path={PATH} base={teamParams(mode, ours, theirs, map)} lang={lang} labels={{ rank: t("rank"), allRanks: t("allRanks"), elo: t("rank"), allElo: t("allRanks") }} />
       <TeamForm t={t} mode={mode} ours={ours} theirs={theirs} map={map} rank={rank} lang={lang} />
       {ours.length === size ? (
         <TeamPlanCard view={await planView(mode, ours, theirs, lang, map, rank)} />

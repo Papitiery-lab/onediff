@@ -1,6 +1,3 @@
-import { mapName } from "@/games/aoe4/maps/maps";
-import { LevelFilter } from "@/games/aoe4/components/level-filter";
-import { PLUS_FLOOR, plusLevel } from "@/games/aoe4/aoe4world/stats";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
@@ -10,6 +7,7 @@ import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { PageSources } from "@/components/common/page-sources";
 import { CivPicker } from "@/games/aoe4/components/civ-picker";
 import { CIV_IDS, civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
+import { RANKS, rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { RankBadge } from "@/games/aoe4/components/rank-badge";
 import { watchGames, type WatchGame } from "@/games/aoe4/watch/watch";
@@ -47,7 +45,7 @@ function Row({ g, lang, t }: { g: WatchGame; lang: Lang; t: Awaited<ReturnType<t
           {g.level && <RankBadge level={g.level} size={20} label={false} />}
           {g.rating != null && <span className="font-mono text-xs text-muted-foreground tabular-nums">{g.rating}</span>}
           <span className="text-xs text-muted-foreground">
-            {modeLabel(g.kind, lang)} · {mapName(g.map, lang)} · {shortDate(g.startedAt, lang)}
+            {modeLabel(g.kind, lang)} · {g.map} · {shortDate(g.startedAt, lang)}
           </span>
         </p>
         <p className="flex flex-wrap items-center gap-2 text-sm">
@@ -110,11 +108,9 @@ async function Games({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
   const [lang, t, all] = await Promise.all([getLocale() as Promise<Lang>, getTranslations("Aoe4Watch"), watchGames()]);
   const civ = CIV_IDS.includes(sp.civ ?? "") ? sp.civ : undefined;
-  // "This league and above", Conqueror IV alone (Martin, 14/12), as everywhere on the AoE IV pages.
-  const level = plusLevel(sp.rang);
-  const league = level === "bronze" ? undefined : level;
+  const league = (RANKS as readonly string[]).includes(sp.rang ?? "") ? sp.rang : undefined;
   const oldest = sp.tri === "ancien";
-  const games = all.filter((g) => (!civ || g.civ === civ) && (!league || (g.rating != null && g.rating >= PLUS_FLOOR[level])));
+  const games = all.filter((g) => (!civ || g.civ === civ) && (!league || g.league === league));
   if (oldest) games.reverse();
   const keep = { civ, rang: league, tri: oldest ? "ancien" : undefined };
   const shown = Math.min(Math.max(Number(sp.n) || STEP, STEP), 400);
@@ -126,7 +122,20 @@ async function Games({ searchParams }: { searchParams: Promise<Search> }) {
         all={{ label: t("allCivs"), href: withParams(PATH, { rang: league, tri: keep.tri }, {}), active: !civ }}
         choices={civs.map((c) => ({ key: c, slug: c, label: civLabel(c, lang), href: withParams(PATH, { rang: league, tri: keep.tri }, { civ: c }), active: c === civ }))}
       />
-      <LevelFilter level={level} lang={lang} label={t("level")} href={(v) => withParams(PATH, { civ, tri: keep.tri }, { rang: v })} />
+      <FilterLinks
+        label={t("level")}
+        current={league ?? "all"}
+        items={[
+          { value: "all", label: t("allLevels"), href: withParams(PATH, { civ, tri: keep.tri }, {}) },
+          ...RANKS.map((r) => ({
+            value: r,
+            label: rankLevelLabel(`${r}_1`, lang)?.replace(/ I+$/, "") ?? r,
+            icon: <RankBadge level={`${r}_1`} size={28} label={false} />,
+            iconOnly: true,
+            href: withParams(PATH, { civ, tri: keep.tri }, { rang: r }),
+          })),
+        ]}
+      />
       <FilterLinks
         label={t("sort")}
         current={oldest ? "ancien" : "recent"}

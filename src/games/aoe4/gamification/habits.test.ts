@@ -34,7 +34,7 @@ describe("habit measures", () => {
 });
 
 describe("habit tiers and curves", () => {
-  const g = (idle: number, i: number): HabitGame => ({ gameId: i, account: 1, at: `2026-12-${String(i + 1).padStart(2, "0")}T10:00:00Z`, won: true, idle, pace: 90, lost: 6, pressure: 9, feudal: 280, rating: 60, impact: 100, impactShare: 0.4 });
+  const g = (idle: number, i: number): HabitGame => ({ gameId: i, account: 1, at: `2026-12-${String(i + 1).padStart(2, "0")}T10:00:00Z`, won: true, idle, pace: 90, lost: 6, pressure: 9, feudal: 280 });
   // Newest first: the last 10 games idle 8 %, the 10 before 20 %.
   const games = [...Array(10)].map((_, i) => g(8, 20 - i)).concat([...Array(10)].map((_, i) => g(20, 10 - i)));
   it("gives a tier, the next target and whether it improves", () => {

@@ -1,8 +1,8 @@
-import { GameHero } from "@/components/common/game-hero";
 import { Suspense } from "react";
 import { GameDayTip, CreatorOpinions } from "@/core/tips/creator-tips";
 import { ArrowRight, Swords } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { HeroBackdrop } from "@/components/common/hero-backdrop";
 import { Link } from "@/i18n/navigation";
 import { seoMetadata } from "@/core/site/seo";
 import { compact, gameDay, num, pct, shortDate, type Lang } from "@/i18n/format";
@@ -39,24 +39,24 @@ async function MetaPreview() {
   if (!meta) return <p className="px-5 pb-5 text-sm text-muted-foreground">{t("smogonDown")}</p>;
   return (
     <div className="px-5 pb-5">
-      <ol className="grid grid-cols-1 gap-1.5 min-[560px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <ol className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
         {meta.mons.slice(0, 12).map((m) => {
           const sp = speciesByName(m.name);
           if (!sp) return null;
           return (
             <li key={m.name}>
               <Link href={`/pokemon-champions/pokemon/${sp.id}`} className="flex items-center gap-2 rounded-lg px-1.5 py-1 hover:bg-muted">
-                <span className="w-6 shrink-0 font-mono text-xs text-muted-foreground tabular-nums">{m.rank}</span>
+                <span className="w-5 font-mono text-xs text-muted-foreground">{m.rank}</span>
                 <MonSprite species={sp} size={40} />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold">{speciesName(sp, lang)}</span>
-                  <span className="flex flex-wrap gap-1">
+                  <span className="flex gap-1">
                     {sp.types.map((x) => (
                       <TypeBadgeView key={x} type={x} lang={lang} className="px-1.5 py-0 text-xs" />
                     ))}
                   </span>
                 </span>
-                <span className="shrink-0 font-mono text-xs tabular-nums">{pct(m.usage, lang, 0)}</span>
+                <span className="font-mono text-xs tabular-nums">{pct(m.usage, lang, 0)}</span>
               </Link>
             </li>
           );
@@ -169,13 +169,16 @@ export default async function PokemonHome() {
   ];
   return (
     <div className="space-y-14">
-      <GameHero game="/pokemon-champions" title={t("homeTitle")} lead={t("homeTagline")}>
+      <section data-big-search className="relative isolate pt-6 text-center sm:pt-10">
+        <HeroBackdrop game="/pokemon-champions" />
+        <h1 className="hero-title mb-3 text-4xl font-extrabold tracking-tight sm:text-[52px]">{t("homeTitle")}</h1>
+        <p className="mb-6 text-muted-foreground">{t("homeTagline")}</p>
         <form action="/pokemon-champions/pokemon" role="search" className="mx-auto flex max-w-xl gap-2">
           <input name="q" placeholder={t("searchPokemon")} aria-label={t("searchPokemon")} className="h-12 min-w-0 flex-1 rounded-xl border border-border bg-card px-4 text-base outline-none focus:border-info" />
           <button className="btn-press h-12 rounded-xl bg-brand px-5 font-semibold text-on-brand">{t("search")}</button>
         </form>
         <p className="mt-3 text-xs text-muted-foreground">{t("homeCount", { pokemon: SPECIES.length, moves: Object.keys(MOVES).length, items: Object.keys(ITEMS).length })}</p>
-      </GameHero>
+      </section>
 
       <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-muted/60" />}>
         <CombatHero />

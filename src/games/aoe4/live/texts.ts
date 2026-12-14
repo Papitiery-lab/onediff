@@ -62,9 +62,6 @@ export const LIVE_TEXTS = {
     against: "Contre eux",
     noPlan: "Pas de plan pour ce format de partie : les adversaires s'affichent quand même.",
     waitingShort: "En attente d'une partie…",
-    mmr: "MMR",
-    gameMmr: (us: number | null, them: number | null) => `MMR moyen : ${us ?? "–"} (vous) contre ${them ?? "–"}`,
-    allCivs: (games: number, rate: number | null) => `Toutes civs : ${games} parties · ${rate ?? "–"} %`,
   },
   en: {
     title: "Live game",
@@ -126,9 +123,6 @@ export const LIVE_TEXTS = {
     against: "Against them",
     noPlan: "No plan for this game format: the opponents still show.",
     waitingShort: "Waiting for a game…",
-    mmr: "MMR",
-    gameMmr: (us: number | null, them: number | null) => `Average MMR: ${us ?? "–"} (you) vs ${them ?? "–"}`,
-    allCivs: (games: number, rate: number | null) => `All civs: ${games} games · ${rate ?? "–"}%`,
   },
 };
 

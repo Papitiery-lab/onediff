@@ -1,6 +1,6 @@
-import { GameHero } from "@/components/common/game-hero";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
+import { HeroBackdrop } from "@/components/common/hero-backdrop";
 import { Link } from "@/i18n/navigation";
 import { FavoriteList } from "@/games/wow/components/favorites";
 import { ForeverHistory } from "@/games/wow/components/forever-input";
@@ -15,9 +15,12 @@ export default async function Page() {
   const t = await getTranslations("Wow");
   return (
     <div className="space-y-8">
-      <GameHero game="/wow" title={t("foreverHomeTitle")} lead={t("foreverHomeIntro")}>
-        <CharacterSearch forever />
-      </GameHero>
+      <HeroBackdrop />
+      <header className="space-y-2 text-center">
+        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{t("foreverHomeTitle")}</h1>
+        <p className="mx-auto max-w-2xl text-muted-foreground">{t("foreverHomeIntro")}</p>
+      </header>
+      <CharacterSearch forever />
       <FavoriteList only="/wow/forever/" />
       <ForeverHistory title={t("foreverRecent")} empty={t("foreverHistoryEmpty")} />
       <section className="space-y-3">

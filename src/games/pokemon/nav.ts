@@ -11,8 +11,6 @@ export const POKEMON_NAV: GameNav = {
     { label: "meta", href: "/pokemon-champions/meta", icon: "meta", links: [
         { href: "/pokemon-champions/meta", label: "pkmMeta", desc: "pkmMetaDesc" },
         { href: "/pokemon-champions/tier-list", label: "tierList", desc: "pkmTierListDesc" },
-        // Tournament teams are data, next to the meta (menus regrouped, Martin 14/12).
-        { href: "/pokemon-champions/equipes", label: "replicaTeams", desc: "replicaTeamsDesc" },
       ],
     },
     {
@@ -28,9 +26,10 @@ export const POKEMON_NAV: GameNav = {
     },
     {
       label: "tools",
-      href: "/pokemon-champions/constructeur",
+      href: "/pokemon-champions/equipes",
       icon: "tools",
       links: [
+        { href: "/pokemon-champions/equipes", label: "replicaTeams", desc: "replicaTeamsDesc" },
         { href: "/pokemon-champions/constructeur", label: "teamBuilder", desc: "teamBuilderDesc" },
         { href: "/pokemon-champions/simulateur", label: "pkmSimulator", desc: "pkmSimulatorDesc" },
         { href: "/pokemon-champions/vitesses", label: "pkmSpeed", desc: "pkmSpeedDesc" },

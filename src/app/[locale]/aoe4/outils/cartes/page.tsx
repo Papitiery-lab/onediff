@@ -5,8 +5,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { getMapCivStats, getMapStats } from "@/games/aoe4/aoe4world/client";
 import { civLabel, formatTime } from "@/games/aoe4/aoe4world/labels";
 import type { CivStat } from "@/games/aoe4/aoe4world/types";
-import { MIN_GAMES, RANKED_MODES } from "@/games/aoe4/aoe4world/stats";
-import { mapName, mapSheet } from "@/games/aoe4/maps/maps";
+import { MIN_GAMES, STATS_MODES } from "@/games/aoe4/aoe4world/stats";
+import { mapSheet } from "@/games/aoe4/maps/maps";
 import { MAP_IMAGES } from "@/games/aoe4/maps/map-images";
 import { MapSheetView, MapTags } from "@/games/aoe4/maps/map-sheet-view";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
@@ -53,7 +53,7 @@ async function Maps({ searchParams }: { searchParams: Promise<Search> }) {
   const lang: Lang = (await getLocale()) === "en" ? "en" : "fr";
   const t = await getTranslations("Aoe4Maps");
   const sp = await searchParams;
-  const mode = RANKED_MODES().some((m) => m.id === sp.mode) ? sp.mode! : "rm_solo";
+  const mode = STATS_MODES.some((m) => m.id === sp.mode) ? sp.mode! : "rm_solo";
   const data = await getMapStats(mode);
   const total = data.data.reduce((s, m) => s + m.games_count, 0);
   // Event and custom maps with a handful of games are left out.
@@ -66,7 +66,7 @@ async function Maps({ searchParams }: { searchParams: Promise<Search> }) {
       <FilterLinks
         label={t("mode")}
         current={mode}
-        items={RANKED_MODES().map((m) => ({
+        items={STATS_MODES.map((m) => ({
           value: m.id,
           label: lang === "en" ? m.labelEn : m.label,
           href: withParams(PATH, {}, { mode: m.id === "rm_solo" ? undefined : m.id }),
@@ -108,7 +108,7 @@ async function Maps({ searchParams }: { searchParams: Promise<Search> }) {
                             <MapIcon className={isOpen ? "size-12" : "size-6"} />
                           </span>
                         )}
-                        <span className="font-medium">{mapName(m.map, lang)}</span>
+                        <span className="font-medium">{m.map}</span>
                       </span>
                       <span className="flex flex-wrap gap-x-4 text-xs text-muted-foreground tabular-nums">
                         <span>{t("share", { value: pct((m.games_count / total) * 100, lang) })}</span>
@@ -128,7 +128,7 @@ async function Maps({ searchParams }: { searchParams: Promise<Search> }) {
                         href={withParams("/aoe4/civilisations", {}, { mode: base.mode, carte: String(m.map_id) })}
                         className="inline-block text-sm text-brand-text hover:underline"
                       >
-                        {t("tierList", { map: mapName(m.map, lang) })}
+                        {t("tierList", { map: m.map })}
                       </Link>
                     </>
                   )}

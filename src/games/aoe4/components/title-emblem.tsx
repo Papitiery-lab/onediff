@@ -127,11 +127,7 @@ export function TitleEmblem({ id, label, detail, hollow = false, size = 24 }: { 
         onClick={() => setOpen((o) => !o)}
         onFocus={(e) => e.currentTarget.matches(":focus-visible") && setOpen(true)}
         onBlur={() => setOpen(false)}
-        // A strong point (not the best of the game) is dashed and dimmed, so two players with the same icon read apart.
-        className={cn(
-          "grid size-9 place-items-center rounded-md transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand motion-reduce:hover:translate-y-0",
-          hollow && "border border-dashed border-muted-foreground/50 opacity-70",
-        )}
+        className="grid size-9 place-items-center rounded-md transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand motion-reduce:hover:translate-y-0"
       >
         <Emblem id={id} hollow={hollow} size={size} />
       </button>

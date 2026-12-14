@@ -42,30 +42,6 @@ export async function getMatchupStats(leaderboard: string, rating?: string): Pro
   };
 }
 
-/** Adds up matchups of several rating ranges: games and wins add up, the rate is wins over games. */
-export function mergeMatchups(lists: MatchupStat[][]): MatchupStat[] {
-  const by = new Map<string, MatchupStat>();
-  for (const m of lists.flat()) {
-    const k = `${m.civilization}|${m.other_civilization}`;
-    const o = by.get(k);
-    if (!o) by.set(k, { ...m });
-    else {
-      const games = o.games_count + m.games_count;
-      o.duration_median = (o.duration_median * o.games_count + m.duration_median * m.games_count) / games;
-      o.win_count += m.win_count;
-      o.games_count = games;
-      o.win_rate = (o.win_count / games) * 100;
-    }
-  }
-  return [...by.values()];
-}
-
-/** Matchups for "this league and above" (PLUS_RATINGS): one request, or several added up. */
-export async function getMatchupStatsPlus(leaderboard: string, ratings: (string | undefined)[]): Promise<MatchupStats> {
-  const parts = await Promise.all(ratings.map((r) => getMatchupStats(leaderboard, r)));
-  return parts.length === 1 ? parts[0] : { ...parts[parts.length - 1], rating: null, data: mergeMatchups(parts.map((p) => p.data)) };
-}
-
 /** Below this many games a matchup is shown greyed out. */
 export const MIN_MATCHUP_GAMES = 50;
 

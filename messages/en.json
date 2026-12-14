@@ -141,8 +141,7 @@
     "about": "About",
     "missingVillagers": "missing villagers",
     "comparedWithItsTownCenters": "compared with its town centers each producing a villager every 20 s without stopping.",
-    "orangeYourTeamOrTeam": "Orange: your team (or team 1). Turquoise: the opposing team.",
-    "ageTableLegend": "Orange square: your team, teal: the other team. In yellow, the fastest of each age; “+1:20” = the gap to them."
+    "orangeYourTeamOrTeam": "Orange: your team (or team 1). Turquoise: the opposing team."
   },
   "Aoe4TechTree": {
     "hoverAnIconToSee": "Hover an icon to see its cost.",
@@ -195,7 +194,7 @@
     "leagues": "Leagues",
     "everyNewLeagueReachedIn": "Every new league reached in ranked solo or team, and every new division, earns you 1Coins once. If you drop back down you lose nothing, and climbing again does not pay again what was already paid.",
     "playHabits": "Play habits",
-    "gapFreeProductionVillagersOn": "Gap-free production, villagers on time at 10:00, protected villagers, pressure on the opponent and a fast start are read from the summaries of your analysed games this season. Each habit has its tiers, from Bronze to Conqueror, and a curve to see whether you are improving. A tier reached is yours to keep.",
+    "gapFreeProductionVillagersOn": "Gap-free production, villagers on time at 10:00, protected villagers, pressure on the opponent and a fast start are read from the summaries of your last 10 analyzed games. Each habit has its tiers, from Bronze to Conqueror, and a curve to see whether you are improving. A tier reached is yours to keep.",
     "andComparedWithOtherPlayers": "And compared with other players?",
     "soonEachMasteryWillAlso": "Soon, each mastery will also tell where you stand, for example “in the top 5% of players who played Byzantines the most”. The tiers will not move: they only depend on your games."
   },
@@ -322,7 +321,6 @@
     "loadingGames": "Loading games…"
   },
   "Aoe4MatchupsTool": {
-    "rankedOnly": "Ranked 1v1 games: aoe4world only publishes civ-against-civ matchups for 1v1.",
     "vs": "vs",
     "games": "games",
     "itsBestMatchups": "Its best matchups",
@@ -363,7 +361,7 @@
       "production": "As soon as your resources go over 600, add a production building or start an upgrade.",
       "army": "Check your army every two minutes: it should grow steadily, not in bursts.",
       "raids": "Pull your villagers to safety as soon as an attack lands, and keep a tower or two spearmen near your wood and gold lines.",
-      "counters": "Before each production, glance at the enemy army: spearmen against cavalry, light cavalry or men-at-arms against archers, crossbowmen against heavy units (men-at-arms, knights).",
+      "counters": "Before each production, glance at the enemy army: spearmen against cavalry, light cavalry or crossbowmen against archers.",
       "objectives": "Take a map objective (relic, sacred site or trade) before 12:00 to widen the gap."
     }
   },
@@ -535,18 +533,7 @@
     "topCiv": "Most played civilization",
     "gamesN": "{n} games",
     "challengeLine": "{civ} challenge: {games} / {next}",
-    "noChallenge": "No challenge in progress",
-    "goalsLead": "One economy goal and one army goal, where you are furthest from the winners at your rank, plus your civilization challenge. The target is met in about one game out of two: {hits} games that make it this week are enough.",
-    "weekStarts": "Your week starts",
-    "hitsOf": "{n} of {of} ({games, plural, one {# game played} other {# games played}})",
-    "progressOf": "{n} of {of}",
-    "goalDone": "Goal reached",
-    "targetLine": "Target: {value}",
-    "goalCurve": "Your last {n} games",
-    "latestValue": "Latest: {value}",
-    "ratingCurvesTitle": "Your rating",
-    "ratingCurve": "Ranking points · {ladder, select, team {ranked team} other {ranked solo}}",
-    "ratingCurvesEmpty": "Play a few ranked games to see your rating move."
+    "noChallenge": "No challenge in progress"
   },
   "Aoe4UnitSheet": {
     "free": "free",
@@ -1178,9 +1165,7 @@
     "wowPvpTierDesc": "The most played specs in arena",
     "dow4TierListDesc": "The strongest units of each faction",
     "dow4EncyclopediaDesc": "Units, commanders and buildings, with costs, strengths and opinions",
-    "dow4GuidesDesc": "Step-by-step builds and openers",
-    "profileOverview": "Profile",
-    "profileOverviewDesc": "Ranks, Elo and leaderboards of your main account"
+    "dow4GuidesDesc": "Step-by-step builds and openers"
   },
   "Lol": {
     "hubSignIn": "Sign in to see your profile and games.",
@@ -1381,10 +1366,7 @@
     "loss": "Loss",
     "peak": "PEAK {n}",
     "liveGame": "Live game",
-    "pastSeasonsShort": "Seasons",
-    "tabHistory": "Rating history",
-    "historyOf": "{name}'s rating history",
-    "liveOf": "{name}'s live game"
+    "pastSeasonsShort": "Seasons"
   },
   "Aoe4Boards": {
     "title": "Leaderboards",
@@ -1860,22 +1842,21 @@
         "label": "The Survivor",
         "detail": "only {value} villagers lost"
       },
-      "strong": "Their strong point, without being the best of the game: {detail}",
+      "strong": "Strong point: {detail}",
       "best": "Best of the game: {detail}",
       "listLabel": "{name}'s titles"
     },
     "chart": {
       "title": "Scores over time",
       "aria": "one line per player",
-      "note": "Game scores every 20 s (you in orange). Army value: resources in the military units alive. Bank: unspent food, wood, gold and stone. Vertical lines: your age-ups.",
+      "note": "Game scores every 20 s, in the game's colours (you in orange). Army value: resources invested in the military units still alive, from data.aoe4world costs. Vertical lines: your age-ups.",
       "metrics": {
         "total": "Score",
         "military": "Military",
         "economy": "Economy",
         "technology": "Technology",
         "society": "Society",
-        "army": "Army value",
-        "bank": "Bank"
+        "army": "Army value"
       },
       "apmTitle": "Actions per minute",
       "apmUnit": "APM",
@@ -2180,9 +2161,7 @@
       "rm_2v2": "2v2",
       "rm_3v3": "3v3",
       "rm_4v4": "4v4"
-    },
-    "showcaseOther": "Showcase",
-    "allBadgesOther": "All badges"
+    }
   },
   "NavSoon": {
     "soon": "Coming soon"
@@ -2343,9 +2322,7 @@
       "threats": "Against them",
       "together": "Together",
       "actions": "On the map",
-      "imperial": "Imperial",
-      "answer": "Your answer",
-      "against": "Against {civ}"
+      "imperial": "Imperial"
     }
   },
   "Seo": {
@@ -2922,8 +2899,7 @@
       "economy": "Economy",
       "technology": "Technology",
       "society": "Society",
-      "army": "Army value",
-      "bank": "Bank"
+      "army": "Army value"
     },
     "apmTitle": "Actions per minute",
     "apmNote": "Average over the game.",
@@ -4657,9 +4633,9 @@
     "bestLeague": "Best league: {league}",
     "unranked": "Not ranked yet",
     "habitsTitle": "Your game habits",
-    "habitsLead": "Read over the whole season ({n, plural, one {# analysed game} other {# analysed games}}). Every tier reached is a badge of yours; the curve shows where you stand.",
+    "habitsLead": "Read on your latest analysed games. Every tier you reach is a badge that stays yours, and the curve shows where you stand.",
     "habitsEmpty": "Your next analysed games will draw your habits.",
-    "habitsHelp": "Each habit is your season average; “last 10” shows your current form. Bronze, Silver, Gold, Platinum, Diamond then Conqueror: a tier reached stays yours, even if your average moves later. The thresholds are first values, adjusted once more players are measured.",
+    "habitsHelp": "Each habit is the average of your last 10 analysed games. Bronze, Silver, Gold, Platinum, Diamond then Conqueror: a tier you reach stays yours, even if your average moves later. The thresholds are first values, adjusted once more players are measured.",
     "measured": "{n, plural, one {# game read} other {# games read}}",
     "notEnough": "{n, plural, one {# more analysed game} other {# more analysed games}} to read this habit.",
     "average": "On average: {value}",
@@ -4703,19 +4679,6 @@
         "rule": "When you reach the Feudal Age. Earlier is better.",
         "value": "Feudal Age at {value}"
       }
-    },
-    "seasonAverage": "season average",
-    "formLast": "Last 10: {value}",
-    "formUp": "improving",
-    "formDown": "dropping",
-    "formSteady": "steady",
-    "legendWin": "Win",
-    "legendLoss": "Loss",
-    "legendLine": "Average of the last 10",
-    "legendUp": "Higher on the curve = better. Dashes: next tier.",
-    "rating": {
-      "name": "1DIFF rating",
-      "rule": "Your game-quality rating out of 100, game by game."
     }
   },
   "WowFavorites": {

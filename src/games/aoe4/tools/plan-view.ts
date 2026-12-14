@@ -5,16 +5,16 @@
 import { createTranslator } from "next-intl";
 import fr from "../../../../messages/fr.json";
 import en from "../../../../messages/en.json";
+import { getCivStats } from "@/games/aoe4/aoe4world/client";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
-import { PLUS_LEVELS, PLUS_RATINGS, type PlusLevel as Rank } from "@/games/aoe4/aoe4world/stats";
-import { civStatsFrom } from "@/games/aoe4/aoe4world/cumulative";
+import { RANK_RATING, RANKS, type Rank } from "@/games/aoe4/aoe4world/stats";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { availableUnits, getUnits, type DataUnit } from "@/games/aoe4/data/counters";
 import { isArmy, roleOf, type ArmyData, type ProArmies, type UnitPick, type UnitRole } from "@/games/aoe4/tools/armies";
 import proData from "@/games/aoe4/tools/data/pro-armies.json";
 import { itemIcon, itemIconMap } from "@/games/aoe4/data/item-icons";
 import { label } from "@/games/aoe4/data/names";
-import { getMatchupStatsPlus } from "@/games/aoe4/tools/matchups";
+import { getMatchupStats } from "@/games/aoe4/tools/matchups";
 import { MAPS, mapSheet } from "@/games/aoe4/maps/maps";
 import { mapSheetHref } from "@/games/aoe4/maps/map-in-game";
 import { proInsightsFor } from "@/games/aoe4/analysis/pro-insights";
@@ -60,12 +60,11 @@ export function planHref(mode: TeamMode, ours: string[], theirs: string[], map?:
 export const PLAN_MAPS = MAPS.map((m) => ({ slug: m.slug, name: m.name }));
 
 /** League from a URL param (`?rang=gold`), or null for every level. */
-/** "This league and above" (Martin, 14/12), Conqueror IV alone; null is Bronze + (everyone). */
-export const rankOf = (v?: string | null): Rank | null => ((PLUS_LEVELS as readonly string[]).includes(v ?? "") && v !== "bronze" ? (v as Rank) : null);
+export const rankOf = (v?: string | null): Rank | null => ((RANKS as readonly string[]).includes(v ?? "") ? (v as Rank) : null);
 
 async function winRates(mode: TeamMode, rank: Rank | null): Promise<Record<string, number>> {
   try {
-    const stats = await civStatsFrom(statsLeaderboard(mode), rank ?? undefined);
+    const stats = await getCivStats(statsLeaderboard(mode), { rating: rank ? RANK_RATING[rank] : undefined });
     return Object.fromEntries(stats.data.map((d) => [d.civilization, d.win_rate]));
   } catch {
     return {};
@@ -75,7 +74,7 @@ async function winRates(mode: TeamMode, rank: Rank | null): Promise<Record<strin
 async function matchups(mode: TeamMode, rank: Rank | null): Promise<Matchups> {
   if (mode !== "rm_1v1") return {};
   try {
-    const stats = await getMatchupStatsPlus("rm_solo", PLUS_RATINGS[rank ?? "bronze"]);
+    const stats = await getMatchupStats("rm_solo", rank ? RANK_RATING[rank] : undefined);
     return Object.fromEntries(stats.data.map((m) => [`${m.civilization}>${m.other_civilization}`, [m.win_rate, m.games_count] as [number, number]]));
   } catch {
     return {};
@@ -129,8 +128,6 @@ export type PlanView = {
   ages: { label: string; cells: { civ: string; text: string; units: UnitView[] }[]; together: string[] }[];
   /** Against them: when they hit, with what, and who answers with what. */
   threats: string[];
-  /** The same lines grouped per enemy player (same order as `enemies`): "contre les Vikings…" (Martin, 14/12). */
-  threatsByEnemy: string[][];
   /** What 1DIFF recommends for the viewer from the played and won statistics, strongest first. */
   advice: string[];
   /** Tips from pros, casters and creators for this match-up, with the link to the video (shown as reminders in the overlay). */
@@ -141,9 +138,7 @@ export type PlanView = {
   map: { name: string; tags: string[]; layout: string; href: string; open: string } | null;
   labels: {
     plan: string; chance: string; chanceHow: string; eachEnemy: string; army: string; theirs: string; theirArmy: string; open: string; duty: string; armySource: string;
-    threats: string; together: string; actions: string; answer: string;
-    /** "Contre les Vikings", one per enemy (same order as `enemies`). */
-    against: string[];
+    threats: string; together: string; actions: string;
   };
 };
 
@@ -224,8 +219,6 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
       together: a.together.map(brief),
     })),
     threats: b.threats.map(brief),
-    // A line about several of them (they boom, same Castle army) goes under the first one it names only: no repeats.
-    threatsByEnemy: plan.enemies.map((_, i) => b.threats.filter((l) => plan.enemies.findIndex((x) => l.against?.includes(x.civ)) === i).map(brief)),
     advice,
     pros,
     actions: b.actions.map(brief),
@@ -254,8 +247,6 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
       threats: t("briefLabels.threats"),
       together: t("briefLabels.together"),
       actions: t("briefLabels.actions"),
-      answer: t("briefLabels.answer"),
-      against: plan.enemies.map((e) => t("briefLabels.against", { civ: civLabel(e.civ, lang) })),
       open: t("openPlan"),
       duty: t("duty"),
       armySource: t("armySource", { games: PRO_GAMES }),

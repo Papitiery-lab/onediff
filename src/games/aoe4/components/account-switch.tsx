@@ -17,10 +17,7 @@ export async function AccountSwitch({
   current,
   allHref,
   accountHref,
-  inline = false,
 }: {
-  /** Inside the header line: no hint sentence, smaller thumbnails (Martin, 14/12). */
-  inline?: boolean;
   accounts: number[];
   current: number | "all";
   allHref: string;
@@ -30,13 +27,9 @@ export async function AccountSwitch({
   const t = await getTranslations("Aoe4MyAccounts");
   const players = await Promise.all(accounts.map((id) => getPlayer(id).catch(() => null)));
   return (
-    <div className={inline ? "" : "space-y-2"}>
-      {!inline && <p className="text-sm text-muted-foreground">{current === "all" ? t("hintAll") : t("hintOne")}</p>}
-      <ScrollRow
-        aria-label={t("label")}
-        title={inline ? (current === "all" ? t("hintAll") : t("hintOne")) : undefined}
-        className={inline ? "flex snap-x gap-2 overflow-x-auto pt-1 pb-1" : "-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pt-1 pb-2"}
-      >
+    <div className="space-y-2">
+      <p className="text-sm text-muted-foreground">{current === "all" ? t("hintAll") : t("hintOne")}</p>
+      <ScrollRow aria-label={t("label")} className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pt-1 pb-2">
         {accounts.map((id, i) => {
           const p = players[i];
           const name = p?.name ?? String(id);
@@ -50,8 +43,7 @@ export async function AccountSwitch({
               aria-label={active ? t("backToAll", { name }) : t("showOnly", { name })}
               style={{ animationDelay: `${i * 70}ms` }}
               className={cn(
-                inline ? "w-48" : "w-56",
-                "group relative flex shrink-0 snap-start items-center gap-2.5 rounded-xl border bg-card px-3 py-2 transition-[transform,border-color,background-color] duration-200 animate-in fade-in slide-in-from-right-6 fill-mode-both hover:-translate-y-0.5 active:scale-[0.97]",
+                "group relative flex w-56 shrink-0 snap-start items-center gap-2.5 rounded-xl border bg-card px-3 py-2 transition-[transform,border-color,background-color] duration-200 animate-in fade-in slide-in-from-right-6 fill-mode-both hover:-translate-y-0.5 active:scale-[0.97]",
                 active ? "border-info bg-info/10 shadow-[inset_0_-2px_0_var(--info)] [animation:settle_320ms_cubic-bezier(0.3,1.5,0.5,1)]" : "border-border hover:border-info/60",
               )}
             >

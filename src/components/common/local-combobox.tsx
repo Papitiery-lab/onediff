@@ -30,7 +30,6 @@ export function LocalCombobox({
   onPick,
   className,
   inputClassName,
-  flags = false,
 }: {
   options: ComboOption[];
   label: string;
@@ -43,8 +42,6 @@ export function LocalCombobox({
   onPick?: (o: ComboOption) => void;
   className?: string;
   inputClassName?: string;
-  /** Icons are civilization flags (3:2), shown in the list and in front of the picked value. */
-  flags?: boolean;
 }) {
   const t = useTranslations("Autocomplete");
   const router = useRouter();
@@ -94,14 +91,9 @@ export function LocalCombobox({
   };
 
   const shown = open && hits.length > 0;
-  const pickedIcon = name && !typed ? options.find((o) => o.value === value)?.icon : undefined;
   return (
     <div ref={box} className={cn("relative", className)}>
       {name && <input ref={hidden} type="hidden" name={name} value={value} />}
-      {pickedIcon && (
-        // eslint-disable-next-line @next/next/no-img-element -- tiny static icon
-        <img src={pickedIcon} alt="" width={24} height={16} className={cn("pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 rounded-sm object-cover", flags ? "h-4 w-6" : "size-5")} />
-      )}
       <input
         type="text"
         value={text}
@@ -140,7 +132,7 @@ export function LocalCombobox({
         aria-controls={id}
         aria-activedescendant={shown && active >= 0 ? `${id}-${active}` : undefined}
         autoComplete="off"
-        className={cn("w-full focus:border-info", name && "pr-8", inputClassName, pickedIcon && "pl-11")}
+        className={cn("w-full focus:border-info", name && "pr-8", inputClassName)}
       />
       {name && <ChevronDown aria-hidden className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-muted-foreground" />}
       {open && (
@@ -172,7 +164,7 @@ export function LocalCombobox({
               >
                 {o.icon && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={o.icon} alt="" width={24} height={flags ? 16 : 24} className={cn("shrink-0 rounded", flags ? "h-4 w-6 object-cover" : "size-6")} />
+                  <img src={o.icon} alt="" width={24} height={24} className="size-6 shrink-0 rounded" />
                 )}
                 <span className="min-w-0 flex-1 truncate font-medium">{o.label}</span>
                 {o.detail && <span className="shrink-0 text-xs text-muted-foreground">{o.detail}</span>}

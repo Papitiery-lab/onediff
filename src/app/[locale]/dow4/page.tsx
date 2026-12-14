@@ -1,6 +1,6 @@
-import { GameHero } from "@/components/common/game-hero";
 import { ArrowRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { HeroBackdrop } from "@/components/common/hero-backdrop";
 import { Link } from "@/i18n/navigation";
 import { seoPage } from "@/core/site/seo";
 import type { Lang } from "@/i18n/format";
@@ -29,16 +29,18 @@ export default async function Dow4Home() {
   ];
   return (
     <div className="space-y-14">
-      <GameHero
-        game="/dow4"
-        title={<>{t("h1a")} <span className="text-brand">{t("h1b")}</span></>}
-        lead={t("sub")}
-      >
-        <div className="flex flex-wrap justify-center gap-3">
+      <section className="relative isolate pt-6 sm:pt-10">
+        <HeroBackdrop game="/dow4" />
+        <p className="mb-4 inline-block border border-brand/40 bg-brand/10 px-3 py-1 text-sm font-semibold text-brand-text [clip-path:polygon(8px_0,100%_0,calc(100%-8px)_100%,0_100%)]">{t("kick")}</p>
+        <h1 className="hero-title max-w-3xl text-5xl font-extrabold tracking-tight uppercase sm:text-[84px] sm:leading-[0.95]">
+          {t("h1a")} <span className="text-brand">{t("h1b")}</span>
+        </h1>
+        <p className="mt-5 max-w-xl text-lg text-muted-foreground">{t("sub")}</p>
+        <div className="mt-7 flex flex-wrap gap-3">
           <Link href="/dow4/encyclopedie" className="btn-press inline-flex h-12 items-center bg-brand px-6 font-bold text-on-brand">{t("explore")}</Link>
           <Link href="/dow4/tier-lists" className="inline-flex h-12 items-center border border-border px-6 font-semibold hover:border-info/60">{t("seeTiers")}</Link>
         </div>
-      </GameHero>
+      </section>
 
       <section>
         <div className="mb-4 flex items-baseline justify-between gap-4">

@@ -11,7 +11,7 @@ const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60))
 
 const W = 720;
 const H = 240;
-const PAD = { l: 52, r: 12, t: 12, b: 26 };
+const PAD = { l: 44, r: 12, t: 12, b: 26 };
 
 export type ScoreChartLabels = { metrics: Record<Curve, string>; note: string; aria: string };
 
@@ -38,8 +38,6 @@ export function ScoreChart({
   const times = curves.timestamps;
   if (times.length < 2) return null;
   const fmt = (v: number) => v.toLocaleString(lang === "en" ? "en-GB" : "fr-FR");
-  // Axis labels stay short so they fit the margin on a phone (Martin, 14/12: "20 000" was cut).
-  const short = (v: number) => (v >= 10000 ? `${Math.round(v / 1000)}k` : fmt(v));
 
   const myTeam = curves.players.find((p) => p.profileId === viewer)?.team;
   const sides = { mine: curves.players.filter((p) => p.team === myTeam), theirs: curves.players.filter((p) => p.team !== myTeam) };
@@ -101,7 +99,7 @@ export function ScoreChart({
             <g key={v}>
               <line x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} className="stroke-border" strokeWidth={1} />
               <text x={PAD.l - 6} y={y(v) + 3} textAnchor="end" className="fill-muted-foreground text-xs">
-                {short(v)}
+                {fmt(v)}
               </text>
             </g>
           ))}

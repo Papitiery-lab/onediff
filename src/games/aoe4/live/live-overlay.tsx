@@ -330,17 +330,15 @@ export function LiveOverlay({ view, plan, elapsed, t }: { view: LiveView | null;
   const builds = useBuilds(mine?.civilization, vs, !!win);
   return (
     <div className="space-y-1">
-      {/* A small button, no tutorial (Martin, 14/12): the how-to sits in the tooltip. */}
       <button
         type="button"
         onClick={win ? close : open}
-        title={t.overlayHelp}
-        className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-2.5 text-sm font-medium hover:bg-muted"
+        className="inline-flex h-10 items-center gap-2 rounded-md border border-border px-3 text-sm font-medium hover:bg-muted"
       >
         <PictureInPicture2 className="size-4" />
-        {win ? t.closeOverlay : t.overlay}
+        {win ? t.closeOverlay : t.openOverlay}
       </button>
-      {unsupported && <p className="max-w-md text-xs text-muted-foreground">{t.overlayUnsupported}</p>}
+      <p className="max-w-md text-xs text-muted-foreground">{unsupported ? t.overlayUnsupported : t.overlayHelp}</p>
       {win && createPortal(<OverlayView view={view} plan={plan} elapsed={elapsed} t={t} onClose={close} builds={builds} onResize={(full) => win.resizeTo(full ? FULL.width : COMPACT.width, full ? FULL.height : COMPACT.height)} />, win.document.body)}
     </div>
   );
