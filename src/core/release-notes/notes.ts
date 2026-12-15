@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("En-tête", "Header"),
+        items: [
+          b("Le bouton « Jeux » et la loupe n'ont plus d'encadré : un fond léger apparaît seulement au survol.", "The \"Games\" button and the search icon no longer have a frame: a light background shows only on hover."),
+        ],
+      },
+      {
         title: b("Accueil", "Home"),
         items: [
           b("Les raccourcis sous la recherche suivent tes jeux liés ; sans compte, ils mélangent les jeux ouverts, avec l'icône du jeu.", "The shortcuts under the search follow your linked games; without an account they mix the open games, each with its icon."),
