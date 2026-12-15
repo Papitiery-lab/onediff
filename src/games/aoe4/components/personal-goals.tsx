@@ -16,7 +16,8 @@ import {
   type PersonalGoal,
 } from "@/games/aoe4/gamification/personal-goals";
 import { addPersonalGoal, removePersonalGoal } from "@/app/[locale]/aoe4/progression/actions";
-import { CivSlugFlag } from "@/games/aoe4/components/civ-flag";
+import { CivSlugFlag, flagSrc } from "@/games/aoe4/components/civ-flag";
+import { LocalCombobox } from "@/components/common/local-combobox";
 import { Sparkline } from "@/components/common/sparkline";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Lang } from "@/i18n/format";
@@ -99,7 +100,10 @@ export async function PersonalGoalsBody({ goals, progress, back, status }: { goa
                     </form>
                   </div>
                   <div className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
-                    <span className="text-muted-foreground">{t("since", { date: day(g.since) })}</span>
+                    <span className="text-muted-foreground">
+                      {t("since", { date: day(g.since) })}
+                      {g.mode !== "all" && <> · {g.mode === "solo" ? t("modeSolo") : t("modeTeam")}</>}
+                    </span>
                     <span className={`tabular-nums ${p?.done ? "font-medium text-success" : ""}`}>
                       {p?.done ? t("done") : t("progress", { n: count, of: g.target })}
                     </span>
@@ -129,19 +133,18 @@ export async function PersonalGoalsBody({ goals, progress, back, status }: { goa
       )}
 
       {goals.length < GOALS_MAX && (
-        <form action={addPersonalGoal} className="grid gap-3 rounded-xl border bg-card p-4 sm:grid-cols-[2fr_1fr_1fr_auto] sm:items-end">
+        <form action={addPersonalGoal} className="grid gap-3 rounded-xl border bg-card p-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_auto] sm:items-end">
           <input type="hidden" name="retour" value={back} />
           <label className="space-y-1 text-sm">
             <span className="font-medium">{t("civ")}</span>
-            <select name="civ" required defaultValue="" className={fieldClass}>
-              <option value="" disabled>
-                {t("pickCiv")}
-              </option>
-              {civs.map((id) => (
-                <option key={id} value={id}>
-                  {civLabel(id, lang)}
-                </option>
-              ))}
+            <LocalCombobox name="civ" flags label={t("civ")} placeholder={t("pickCiv")} inputClassName={fieldClass} options={civs.map((id) => ({ value: id, label: civLabel(id, lang), icon: flagSrc(id) }))} />
+          </label>
+          <label className="space-y-1 text-sm">
+            <span className="font-medium">{t("mode")}</span>
+            <select name="mode" defaultValue="all" className={fieldClass}>
+              <option value="all">{t("modeAll")}</option>
+              <option value="solo">{t("modeSolo")}</option>
+              <option value="team">{t("modeTeam")}</option>
             </select>
           </label>
           <label className="space-y-1 text-sm">

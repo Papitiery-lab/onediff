@@ -222,6 +222,8 @@ export const SCHEMA = [
     created_at timestamptz NOT NULL DEFAULT now()
   )`,
   `CREATE INDEX IF NOT EXISTS user_goals_user ON user_goals(user_id, game)`,
+  // Which games a civilization goal counts: all, solo (1v1) or team (Martin, 15/12).
+  `ALTER TABLE user_goals ADD COLUMN IF NOT EXISTS mode text NOT NULL DEFAULT 'all'`,
   // The weekly goals a player picked instead of the automatic ones (keys of PICKABLE_GOALS, comma-separated, at most 3).
   `CREATE TABLE IF NOT EXISTS user_goal_picks (
     user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,

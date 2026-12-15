@@ -389,13 +389,25 @@ const meets = (c: { measure: (f: GameFacts) => number | null; target: number; be
   return v === null ? null : c.better === "lower" ? v <= c.target : v >= c.target;
 };
 
-/** Goals a player can pick instead of the automatic ones (Martin, 14/12): the skill goals, the civ challenge, the volume goal. */
-export const PICKABLE_GOALS = ["v15", "income10", "bank", "spent", "villagers", "idle", "feudal", "vLost10", "vLost20", "vLostGame", "pressure", "rating", "mvp", "impactShare", "aggressor", "civ", "volume"] as const;
+/** Goals a player can pick instead of the automatic ones (Martin, 14/12). No volume goal (Martin, 15/12): the number of games is a civilization goal. */
+export const PICKABLE_GOALS = ["v15", "income10", "bank", "spent", "villagers", "idle", "feudal", "vLost10", "vLost20", "vLostGame", "pressure", "rating", "mvp", "impactShare", "aggressor"] as const;
 export type PickableGoal = (typeof PICKABLE_GOALS)[number];
 export const PICKS_MAX = 3;
 export const isPickableGoal = (k: unknown): k is PickableGoal => typeof k === "string" && (PICKABLE_GOALS as readonly string[]).includes(k);
 
-const VOLUME = 10;
+/** One of the 3 weekly cards (Martin, 15/12): a goal the player picked, "auto" (chosen by 1DIFF) or "none" (left empty). */
+export type GoalSlot = PickableGoal | "auto" | "none";
+export const isGoalSlot = (v: unknown): v is GoalSlot => v === "auto" || v === "none" || isPickableGoal(v);
+
+/** Always 3 slots: unknown values become "auto", a goal picked twice keeps its first card only. */
+export function parseSlots(raw: unknown[]): GoalSlot[] {
+  const out: GoalSlot[] = [];
+  for (let i = 0; i < PICKS_MAX; i++) {
+    const v = String(raw[i] ?? "auto");
+    out.push(isGoalSlot(v) && !(isPickableGoal(v) && out.includes(v)) ? v : "auto");
+  }
+  return out;
+}
 
 function skillGoal(c: Candidate, weekOldest: GameFacts[], recentOldest: GameFacts[]): Goal {
   const results = weekOldest.map((f) => meets(c, f)).filter((r): r is boolean => r !== null);
@@ -413,71 +425,47 @@ function skillGoal(c: Candidate, weekOldest: GameFacts[], recentOldest: GameFact
   };
 }
 
-function civGoal(challenge: CivChallenge): Goal {
-  return {
-    key: "civ",
-    title: tl(`${challenge.next} parties en ${challenge.civilization}`, `${challenge.next} games in ${challenge.civilization}`),
-    detail: tl(`Défi de civilisation, palier suivant après ${challenge.previous || tl("le début", "the start")}.`, `Civilization challenge, next tier after ${challenge.previous || tl("le début", "the start")}.`),
-    target: challenge.next,
-    progress: Math.min(challenge.games, challenge.next),
-    done: challenge.games >= challenge.next,
-  };
-}
-
-const volumeGoal = (week: AccountGame[]): Goal => ({
-  key: "volume",
-  title: tl(`${VOLUME} parties cette semaine`, `${VOLUME} games this week`),
-  detail: tl("La régularité fait progresser plus vite que les grosses sessions.", "Consistency makes you improve faster than big sessions."),
-  target: VOLUME,
-  progress: Math.min(week.length, VOLUME),
-  done: week.length >= VOLUME,
-});
-
 /** The goals the player can pick this week, with their title as they would read (those with no data yet are left out). */
-export function goalCatalog(base: Assessment, facts: FactsById, challenge: CivChallenge | null, recent: AccountGame[] = []): { key: PickableGoal; title: string; group: GoalGroup }[] {
+export function goalCatalog(base: Assessment, facts: FactsById, recent: AccountGame[] = []): { key: PickableGoal; title: string; group: GoalGroup }[] {
   const recentOldest = recent.map((g) => facts.get(g.game.game_id)).filter((f): f is GameFacts => !!f).reverse();
   const all = candidates(base, recentOldest);
-  return PICKABLE_GOALS.flatMap((key): { key: PickableGoal; title: string; group: GoalGroup }[] => {
-    if (key === "civ") return challenge ? [{ key, title: civGoal(challenge).title, group: "volume" }] : [];
-    if (key === "volume") return [{ key, title: volumeGoal([]).title, group: "volume" }];
+  return PICKABLE_GOALS.flatMap((key) => {
     const c = all.find((x) => x.key === key);
     return c ? [{ key, title: c.title, group: c.group ?? (c.family === "eco" ? "eco" : "safety") }] : [];
   });
 }
 
 /**
- * Three goals for the week (Martin, 14/12): one on the economy, one on the army, both where the player is furthest
- * from the winners of their rank, each met in 3 games of the week; then the civilization challenge (or a volume
- * goal). Each skill goal is followed game by game, with its curve over the recent games.
- * `picked`: the goals the player chose (at most 3, in their order); a pick with no data this week is replaced by an
- * automatic goal, so the week always shows 3.
+ * The 3 weekly cards (Martin, 14/12 then 15/12), in order. A picked goal stays on its card; an "auto" card gets the
+ * goal where the player is furthest from the winners of their rank, the economy first, then the army, then the next
+ * one; a "none" card stays empty (null). A pick with no data yet is handled like "auto". Each goal is met in
+ * GOAL_HITS games of the week and followed with its curve over the recent games.
  */
-export function weeklyGoals(base: Assessment, week: AccountGame[], facts: FactsById, challenge: CivChallenge | null, recent: AccountGame[] = [], picked: string[] = []): Goal[] {
+export function weeklyGoals(base: Assessment, week: AccountGame[], facts: FactsById, recent: AccountGame[] = [], slots: string[] = []): (Goal | null)[] {
   const weekOldest = week.map((g) => facts.get(g.game.game_id)).filter((f): f is GameFacts => !!f).reverse();
   const recentOldest = recent.map((g) => facts.get(g.game.game_id)).filter((f): f is GameFacts => !!f).reverse();
   const all = candidates(base, recentOldest);
-  const goals: Goal[] = [];
-  const add = (g: Goal | null) => {
-    if (g && goals.length < 3 && !goals.some((x) => x.key === g.key)) goals.push(g);
-  };
-  for (const key of picked.filter(isPickableGoal).slice(0, PICKS_MAX)) {
-    if (key === "civ") add(challenge ? civGoal(challenge) : null);
-    else if (key === "volume") add(volumeGoal(week));
-    else {
-      const c = all.find((x) => x.key === key);
-      add(c ? skillGoal(c, weekOldest, recentOldest) : null);
+  const wanted = parseSlots(slots).map((s) => (isPickableGoal(s) && !all.some((c) => c.key === s) ? "auto" : s));
+  const used = new Set(wanted.filter(isPickableGoal) as string[]);
+  // Goals only offered to pick (need far below) never fill an automatic card.
+  const autoPool = all.filter((c) => c.need > -500).sort((a, b) => b.need - a.need);
+  // A picked "1DIFF style" goal (rating, MVP…) is not an economy or army goal: it leaves both to the automatic cards.
+  const families = new Set(wanted.flatMap((s) => all.filter((c) => c.key === s && c.group !== "onediff").map((c) => c.family)));
+  const nextAuto = (): Candidate | undefined => {
+    const free = autoPool.filter((c) => !used.has(c.key));
+    const family = (["eco", "army"] as const).find((f) => !families.has(f) && free.some((c) => c.family === f));
+    const c = family ? free.find((x) => x.family === family) : free[0];
+    if (c) {
+      used.add(c.key);
+      families.add(c.family);
     }
-  }
-  for (const family of ["eco", "army"] as const) {
-    if (goals.length >= 3) break;
-    // With picks, an automatic goal fills a gap only in a family the player has not picked from.
-    if (goals.some((g) => all.find((c) => c.key === g.key)?.family === family)) continue;
-    const c = all.filter((x) => x.family === family).sort((a, b) => b.need - a.need)[0];
-    if (c) add(skillGoal(c, weekOldest, recentOldest));
-  }
-  if (challenge) add(civGoal(challenge));
-  if (goals.length < 3) add(volumeGoal(week));
-  return goals.slice(0, 3);
+    return c;
+  };
+  return wanted.map((s) => {
+    if (s === "none") return null;
+    const c = s === "auto" ? nextAuto() : all.find((x) => x.key === s);
+    return c ? skillGoal(c, weekOldest, recentOldest) : null;
+  });
 }
 
 const MILESTONES = [10, 15, 25, 50, 100];
