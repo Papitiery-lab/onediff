@@ -3049,8 +3049,6 @@
     "playersSource": "Classement Elo des tournois d'aoe4world, mis à jour toutes les quelques heures."
   },
   "Predictions": {
-    "league": "Ligue",
-    "allLeagues": "Toutes",
     "pokemonHint": "Pronostique les matchs de la phase finale avant qu'ils commencent. Dès qu'un match du tour a un résultat, les votes du tour se ferment.",
     "metaTitle": "Pronostics e-sport",
     "title": "Pronostics",

@@ -14,7 +14,6 @@ import { claimBadgeCoins, leaderboard, pendingKeys, pendingTournaments, settleTo
 import { matchDate, requestTime, tournamentHref } from "@/esport/components/format";
 import { CALENDAR_ID, isCalendarGame, isPredGame, loadTournament, ongoingTournaments, PRED_GAMES, type PredGame, type PredMatch } from "@/core/predictions/games";
 import { lastSeason, SEASON } from "@/core/predictions/season";
-import { regionOf } from "@/games/lol/esport/region";
 import { WeeklyClaim } from "@/esport/components/weekly-claim";
 import { Link } from "@/i18n/navigation";
 import { GameTile } from "@/components/common/game-tile";
@@ -139,39 +138,18 @@ async function Open({ now, games }: { now: number; games: PredGame[] }) {
 }
 
 /** Matches of a PandaScore game: they have no tournament page on the site, so each one carries its vote buttons here. */
-async function Calendar({ game, now, league, alone, vue }: { game: PredGame; now: number; league?: string; alone: boolean; vue: string }) {
+async function Calendar({ game, now }: { game: PredGame; now: number }) {
   if (!pandaEnabled()) return null;
   const t = await getTranslations("Predictions");
   const all = await pandaUpcoming(game as PandaGame);
   if (!all) return <p className="text-sm text-muted-foreground">{t("calendarDown", { game: GAME_NAME[game] })}</p>;
-  const lang = (await getLocale()) === "en" ? "en" : "fr";
-  const leagueOf = (m: { label: string | null }) => m.label?.split(" · ")[0] ?? "";
-  const open = all.filter((m) => votingState(m, now) === "open");
-  // League filter (Martin, 15/12): leagues with a vote open, each with its region as a hint; only on a game page.
-  const leagues = [...new Set(open.map(leagueOf).filter(Boolean))].sort();
-  const major = league ? open.filter((m) => leagueOf(m) === league) : open;
+  const major = all.filter((m) => votingState(m, now) === "open");
   // Top tiers first when the calendar is long; the rest only fill in.
-  const list = [...major.filter((m) => m.tier && "sab".includes(m.tier.toLowerCase())), ...major.filter((m) => !(m.tier && "sab".includes(m.tier.toLowerCase())))].slice(0, alone ? 60 : 10);
+  const list = [...major.filter((m) => m.tier && "sab".includes(m.tier.toLowerCase())), ...major.filter((m) => !(m.tier && "sab".includes(m.tier.toLowerCase())))].slice(0, 10);
   list.sort((a, b) => (a.date ?? "").localeCompare(b.date ?? ""));
   return (
     <section className="space-y-2">
       <h2 className="text-lg font-semibold">{GAME_NAME[game]}</h2>
-      {alone && game === "lol" && leagues.length > 1 && (
-        <nav aria-label={t("league")} className="flex flex-wrap items-center gap-1.5 text-xs">
-          <span className="text-muted-foreground">{t("league")}</span>
-          {[null, ...leagues].map((l) => (
-            <Link
-              key={l ?? "all"}
-              href={`/pronostics?${[vue !== "matchs" && `vue=${vue}`, `jeu=${game}`, l && `ligue=${encodeURIComponent(l)}`].filter(Boolean).join("&")}`}
-              aria-current={(league ?? null) === l ? "true" : undefined}
-              title={l ? (regionOf(l, lang) ?? undefined) : undefined}
-              className={cn("rounded-md border px-2 py-1", (league ?? null) === l ? "border-info bg-info/15" : "border-border text-muted-foreground hover:text-foreground")}
-            >
-              {l ?? t("allLeagues")}
-            </Link>
-          ))}
-        </nav>
-      )}
       {list.length === 0 ? (
         <p className="text-sm text-muted-foreground">{t("noneOpen")}</p>
       ) : (
@@ -191,7 +169,7 @@ async function Calendar({ game, now, league, alone, vue }: { game: PredGame; now
   );
 }
 
-async function Content({ search }: { search: Promise<{ tri?: string; jeu?: string; vue?: string; ligue?: string }> }) {
+async function Content({ search }: { search: Promise<{ tri?: string; jeu?: string; vue?: string }> }) {
   const [t, locale] = await Promise.all([getTranslations("Predictions"), getLocale()]);
   const sp = await search;
   // One table with both columns (Martin, 12/12): the ranking is by points, then 1Coins.
@@ -263,7 +241,7 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
         </Suspense>
         {games.filter(isCalendarGame).map((g) => (
           <Suspense key={g} fallback={null}>
-            <Calendar game={g} now={now} league={sp.ligue} alone={games.length === 1} vue={vue} />
+            <Calendar game={g} now={now} />
           </Suspense>
         ))}
       </>
@@ -325,7 +303,7 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
           </Suspense>
           {games.filter(isCalendarGame).map((g) => (
             <Suspense key={g} fallback={null}>
-              <Calendar game={g} now={now} league={sp.ligue} alone={games.length === 1} vue={vue} />
+              <Calendar game={g} now={now} />
             </Suspense>
           ))}
         </>
@@ -412,7 +390,7 @@ async function SeasonNotice() {
   return <p className="text-sm font-medium text-mustard">{t("seasonNotice")}</p>;
 }
 
-export default async function PredictionsPage({ searchParams }: { searchParams: Promise<{ tri?: string; jeu?: string; vue?: string; ligue?: string }> }) {
+export default async function PredictionsPage({ searchParams }: { searchParams: Promise<{ tri?: string; jeu?: string; vue?: string }> }) {
   const t = await getTranslations("Predictions");
   return (
     <div className="space-y-8">
