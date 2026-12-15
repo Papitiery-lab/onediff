@@ -1,10 +1,10 @@
 import { tl, lz } from "@/i18n/analysis-lang";
 import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
-import { computeFacts, type GameFacts } from "./aoe4";
-import civAgeMarks from "@/games/aoe4/data/civ-age-marks.json";
+import { computeFacts } from "./aoe4";
+import { itemKey } from "./game";
 import type { Phase } from "./compositions";
 import { villagerTimeline } from "./villagers";
-import { countedVillagerDeaths } from "./villager-losses";
+import { isVillagerKey } from "./unit-kinds";
 
 /**
  * The 1DIFF rating: one mark out of 100 for each player of a game, from six axes
@@ -40,8 +40,9 @@ const under = (x: number, good: number, bad: number) => clamp((100 * (bad - x)) 
 /** Share of a duel won: 100 * a / (a + b), 50 when nothing happened. */
 const share = (a: number, b: number) => (a + b > 0 ? clamp((100 * a) / (a + b)) : 50);
 
+const isVillager = (icon: string) => isVillagerKey(itemKey(icon));
 const villagersLost = (p: SummaryPlayer) =>
-  countedVillagerDeaths(p).length;
+  p.buildOrder.filter((b) => b.type === "Unit" && isVillager(b.icon)).reduce((n, b) => n + b.destroyed.length, 0);
 
 /**
  * What pulled the rating up and down: the two best axes at 55 or more, the two worst at 45 or less.
@@ -61,32 +62,6 @@ export const ratingTone = (score: number) => (score >= 65 ? "good" : score >= 45
  * @param counters optional army compositions by phase (compositions.ts): the "Contres" axis
  *   is left empty, and out of the mark, without them.
  */
-/** Median age-up times by civilization (seconds), and the marks used when a civ is missing. */
-const CIV_AGES = (civAgeMarks as { civs: Record<string, Partial<Record<AgeName, number | null>>> }).civs;
-type AgeName = "feudal" | "castle" | "imperial";
-export const DEFAULT_AGE_MARKS: Record<AgeName, number> = { feudal: 285, castle: 790, imperial: 1430 };
-/** Seconds ahead of the civilization's median for the full 100, and after it for 0 (50 at 45 s after). */
-export const AGE_AHEAD = 90;
-export const AGE_LATE = 180;
-
-/**
- * "Objectives" axis: each age is measured against the median time of the player's civilization
- * (100 at AGE_AHEAD seconds earlier, 50 at 45 s after). An age under 50, or never reached, is left out:
- * a long Feudal plan or a late Castle is a choice, never a fault (Martin, 14/12). Null when no
- * age is ahead, and the rating only counts the axis when it raises the mark.
- */
-export function ageObjectives(civ: string, f: Pick<GameFacts, "feudalAt" | "castleAt" | "imperialAt">): number | null {
-  const marks = CIV_AGES[civ] ?? {};
-  const vals: number[] = [];
-  for (const [age, at] of [["feudal", f.feudalAt], ["castle", f.castleAt], ["imperial", f.imperialAt]] as const) {
-    const mark = marks[age] ?? DEFAULT_AGE_MARKS[age];
-    if (at === null || at <= 0) continue;
-    const v = under(at, mark - AGE_AHEAD, mark + AGE_LATE);
-    if (v >= 50) vals.push(v);
-  }
-  return vals.length ? clamp(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
-}
-
 export function oneDiffRatings(summary: GameSummary, counters: Phase[] = []): Rating[] {
   const minutes = Math.max(1, summary.duration / 60);
   const ps = summary.players.map((p) => ({ p, f: computeFacts(p), v: villagerTimeline(p, summary.duration) }));
@@ -101,6 +76,11 @@ export function oneDiffRatings(summary: GameSummary, counters: Phase[] = []): Ra
     // Enemy villagers lost, credited by share of the team's kills (the summary does not say who killed what).
     const raided = foes.reduce((s, x) => s + villagersLost(x.p), 0) * (teamKills ? f.kills / teamKills : 1 / mates.length);
 
+    const ages: number[] = [];
+    if (f.feudalAt !== null) ages.push(under(f.feudalAt, 5 * 60, 8 * 60));
+    else if (summary.duration > 8 * 60) ages.push(0);
+    if (f.castleAt !== null) ages.push(under(f.castleAt, 12 * 60, 20 * 60));
+    else if (summary.duration > 20 * 60) ages.push(0);
 
     const mine = counters
       .flatMap((ph) => ph.sides.flatMap((s) => s.players))
@@ -115,13 +95,10 @@ export function oneDiffRatings(summary: GameSummary, counters: Phase[] = []): Ra
       army: share(f.kills, f.losses),
       raids: share(Math.round(raided), villagersLost(p)),
       counters: counter,
-      objectives: ageObjectives(p.civilization, f),
+      objectives: ages.length ? clamp(ages.reduce((a, b) => a + b, 0) / ages.length) : null,
     };
     const axes = (Object.keys(LABELS) as AxisKey[]).map((key) => ({ key, label: LABELS[key], value: values[key] }));
-    // Ages only ever raise the mark (Martin, 14/12): the axis joins the average when above it.
-    const base = axes.filter((a) => a.key !== "objectives").map((a) => a.value).filter((x): x is number => x !== null);
-    const baseMean = base.length ? base.reduce((a, b) => a + b, 0) / base.length : 0;
-    const known = values.objectives !== null && values.objectives > baseMean ? [...base, values.objectives] : base;
+    const known = axes.map((a) => a.value).filter((x): x is number => x !== null);
     return {
       profileId: Number(p.profileId),
       name: p.name,

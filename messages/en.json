@@ -252,7 +252,7 @@
     "gamesAndCivilizations": "Games and civilizations"
   },
   "Aoe4GamePage": {
-    "scoreOutOf10050": "Score out of 100: 50 is the game's average. Economy: resources gathered per minute against the other players. Production: missing villagers. Army: units killed versus lost. Raids: enemy villagers killed versus yours lost. Counters: how well your units do against the opposing army. Objectives: Feudal, Castle and Imperial against players of your civ; a late age never lowers the score.",
+    "scoreOutOf10050": "Score out of 100: 50 is the game's average. Economy: resources gathered per minute against the other players. Production: missing villagers. Army: units killed versus lost. Raids: enemy villagers killed versus yours lost. Counters: how well your units do against the opposing army. Objectives: Feudal before 5:00, Castle before 12:00.",
     "team": "Team",
     "noDetailedAnalysisForThis": "No detailed analysis for this game (age-ups, build, economy): aoe4world only provides it if at least one player made their match history public, and only for recent games. The results remain available above.",
     "analyzingTheGame": "Analyzing the game…"
@@ -499,11 +499,8 @@
   "Aoe4Progress": {
     "pickGroup": {"eco": "Economy", "safety": "Safe villagers and pressure", "onediff": "1DIFF style", "volume": "Playing volume"},
     "picksLead": "The goals you picked (1DIFF adds one if any is missing). A skill goal is met in {hits} games of the week.",
-    "pickPlaceholder": "Choose a goal",
-    "pickAdd": "Add a goal",
-    "pickRemove": "Remove this goal",
     "pickGoals": "Pick my goals (up to {max})",
-    "pickHelp": "Choose up to {max} goals from the list (+ button to add one): they replace those 1DIFF picks and stay on your account from week to week. Targets follow your rank.",
+    "pickHelp": "Tick up to {max} goals: they replace those 1DIFF picks and stay on your account from week to week. Targets follow your rank.",
     "picksSave": "Save my goals",
     "picksAuto": "Back to automatic goals",
     "playerProgress": "{name}'s progress",

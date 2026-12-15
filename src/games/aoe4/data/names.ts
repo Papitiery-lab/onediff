@@ -40,12 +40,6 @@ const MANUAL: Record<string, string> = {
   trebuchet_counterweight: "unit:counterweight_trebuchet",
   musofadi_farimba: "unit:musofadi_warrior",
   musofadi_mansa: "unit:mansa_musofadi_warrior",
-  // Newer civilizations name units by age or batch (checked on games of 14/12).
-  yari: "unit:yari_cavalry",
-  yari_age4: "unit:yari_cavalry",
-  riddari_age3: "unit:riddari",
-  riddari_age4: "unit:riddari",
-  palatine_cataphracts_bulk_train: "unit:cataphract",
 };
 const MANUAL_CIV: Record<string, Record<string, string>> = {
   jin_dynasty: { horse_archer: "unit:mohe_tribesman" },

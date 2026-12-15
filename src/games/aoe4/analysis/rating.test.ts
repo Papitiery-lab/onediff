@@ -41,16 +41,3 @@ describe("1DIFF rating", () => {
     expect([ratingTone(65), ratingTone(64), ratingTone(45), ratingTone(44)]).toEqual(["good", "mid", "mid", "low"]);
   });
 });
-
-import { ageObjectives } from "./rating";
-
-describe("ages in the 1DIFF rating (never a penalty, by civilization)", () => {
-  it("rewards an age ahead of the civ's median and leaves a late one out", () => {
-    // Jeanne d'Arc: median Feudal 4:35, Castle 14:53.
-    expect(ageObjectives("jeanne_darc", { feudalAt: 185, castleAt: null, imperialAt: null })).toBe(100);
-    expect(ageObjectives("jeanne_darc", { feudalAt: 270, castleAt: 1280, imperialAt: null })).toBeGreaterThan(50);
-    expect(ageObjectives("jeanne_darc", { feudalAt: 400, castleAt: 1280, imperialAt: null })).toBeNull();
-    // A 9:20 Castle is about par for the HRE (median 8:59), and early for the French (14:51).
-    expect(ageObjectives("holy_roman_empire", { feudalAt: null, castleAt: 560, imperialAt: null })).toBeLessThan(ageObjectives("french", { feudalAt: null, castleAt: 560, imperialAt: null })!);
-  });
-});

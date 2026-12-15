@@ -3,7 +3,7 @@ import type { GameSummary, SummaryPlayer } from "@/games/aoe4/aoe4world/types";
 import { aliveAt, militaryLives } from "./army";
 import { itemKey } from "./game";
 import type { Reading } from "./matchup";
-import { baseUnitKey, isVillagerKey } from "./unit-kinds";
+import { isVillagerKey } from "./unit-kinds";
 
 /**
  * The right reflexes against two classic threats (Martin, 09/12):
@@ -14,7 +14,7 @@ import { baseUnitKey, isVillagerKey } from "./unit-kinds";
  * army and the viewer's villager losses that follow.
  */
 
-const HEAVY_CAV = /^(lancer|knight|royal_knight|keshik|mounted_samurai|cataphracts?|palatine_cataphracts|iron_pagoda|riddari|hippodrome_riddari|ghulam|sofa|camel_lancer|gilded_knight|teutonic_knight|hospitaller_knight.*|black_knight_rider|jeanne_melee_knight)$/;
+const HEAVY_CAV = /^(lancer|knight|royal_knight|keshik|mounted_samurai|cataphract|ghulam|sofa|camel_lancer|gilded_knight|teutonic_knight|hospitaller_knight.*|black_knight_rider|jeanne_melee_knight)$/;
 const ANTI_CAV = /^(spearman|pikeman|heavy_spearman.*|yari.*|gilded_spearman|limitanei|landsknecht)$/;
 const TOWER = /^(outpost|stone_outpost|fortified_outpost|wooden_tower|stone_tower|tower_house|keep)$/;
 const MINING = /^(gold_mining_camp|building_miningcamp|mining_camp)$/;
@@ -69,7 +69,7 @@ export function reflexReadings(summary: GameSummary, profileId: number, audit = 
 
   // 1. Heavy cavalry in Feudal Age.
   const cav = foes
-    .flatMap((f) => trained(f).filter((u) => HEAVY_CAV.test(baseUnitKey(u.key)) && u.t < (castleAt(f) ?? Infinity)))
+    .flatMap((f) => trained(f).filter((u) => HEAVY_CAV.test(u.key) && u.t < (castleAt(f) ?? Infinity)))
     .sort((a, b) => a.t - b.t);
   if (cav.length >= CAV_THREAT && cav[CAV_THREAT - 1].t <= 15 * 60) {
     const t0 = cav[CAV_THREAT - 1].t;
