@@ -3049,6 +3049,8 @@
     "playersSource": "aoe4world's tournament Elo ranking, refreshed every few hours."
   },
   "Predictions": {
+    "league": "League",
+    "allLeagues": "All",
     "pokemonHint": "Predict the top-cut matches before they start. As soon as one match of a round has a result, votes for that round close.",
     "metaTitle": "Esports predictions",
     "title": "Predictions",

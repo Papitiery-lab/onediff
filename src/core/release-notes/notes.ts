@@ -33,6 +33,12 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("Pronostics · LoL par ligue", "Predictions · LoL by league"),
+        items: [
+          b("Sur les pronostics LoL, filtre les matchs par ligue (LEC, LCK, LPL…) et vois jusqu'à 60 matchs ouverts.", "On LoL predictions, filter matches by league (LEC, LCK, LPL…) and see up to 60 open matches."),
+        ],
+      },
+      {
         title: b("Accueil", "Home"),
         items: [
           b("Les raccourcis sous la recherche suivent tes jeux liés ; sans compte, ils mélangent les jeux ouverts, avec l'icône du jeu.", "The shortcuts under the search follow your linked games; without an account they mix the open games, each with its icon."),
