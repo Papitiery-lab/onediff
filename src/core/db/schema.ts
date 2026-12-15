@@ -33,6 +33,8 @@ export const SCHEMA = [
   // Platform of an own game account (steam, xbox…); null for favorites and older rows.
   `ALTER TABLE game_accounts ADD COLUMN IF NOT EXISTS platform text`,
   `UPDATE game_accounts SET platform = 'steam' WHERE platform IS NULL AND steam_id IS NOT NULL`,
+  // A player can open their own verified profile to search engines (Martin, 15/12).
+  `ALTER TABLE game_accounts ADD COLUMN IF NOT EXISTS public_profile boolean NOT NULL DEFAULT false`,
   // Accounts on a platform that are not an aoe4world profile, e.g. a Riot ID used for LoL and TFT.
   `CREATE TABLE IF NOT EXISTS platform_accounts (
     user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,

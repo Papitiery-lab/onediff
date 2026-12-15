@@ -16,6 +16,8 @@ export type GameAccount = {
   verified: boolean;
   /** Where the account lives (steam, xbox…), null when unknown (favorites). */
   platform: PlatformId | null;
+  /** The player let search engines index this profile (Martin, 15/12); only a verified own account can. */
+  publicProfile?: boolean;
 };
 /** An account on a platform that is not an aoe4world profile (a Riot ID, a BattleTag…). */
 export type PlatformAccount = { platform: PlatformId; externalId: string; label: string; verified: boolean };
@@ -106,6 +108,7 @@ type Row = {
   avatar: string | null;
   verified: boolean;
   platform: PlatformId | null;
+  public_profile?: boolean;
 };
 const toAccount = (r: Row): GameAccount => ({
   game: r.game,
@@ -116,11 +119,12 @@ const toAccount = (r: Row): GameAccount => ({
   avatar: r.avatar,
   verified: r.verified,
   platform: r.platform,
+  publicProfile: r.public_profile ?? false,
 });
 
 export async function gameAccounts(db: Db, userId: string): Promise<GameAccount[]> {
   const rows = await db.query<Row>(
-    `SELECT game, profile_id, kind, name, steam_id, avatar, verified, platform FROM game_accounts WHERE user_id = $1
+    `SELECT game, profile_id, kind, name, steam_id, avatar, verified, platform, public_profile FROM game_accounts WHERE user_id = $1
      ORDER BY kind DESC, verified DESC, added_at`,
     [userId],
   );
@@ -159,6 +163,31 @@ export async function setKind(db: Db, userId: string, game: string, profileId: n
     profileId,
     kind,
   ]);
+}
+
+/** Opens (or closes) an own verified profile to search engines; nothing changes on other accounts. */
+export async function setPublicProfile(db: Db, userId: string, game: string, profileId: number, on: boolean): Promise<void> {
+  await db.query(`UPDATE game_accounts SET public_profile = $4 WHERE user_id = $1 AND game = $2 AND profile_id = $3 AND kind = 'mine' AND verified`, [
+    userId,
+    game,
+    profileId,
+    on,
+  ]);
+}
+
+/** Whether the owner of this profile made it public: a verified own account with the box ticked. */
+export async function isPublicProfile(db: Db, game: string, profileId: number): Promise<boolean> {
+  const rows = await db.query(`SELECT 1 FROM game_accounts WHERE game = $1 AND profile_id = $2 AND kind = 'mine' AND verified AND public_profile LIMIT 1`, [game, profileId]);
+  return rows.length > 0;
+}
+
+/** Every public profile of a game, for the sitemap. */
+export async function publicProfileIds(db: Db, game: string): Promise<number[]> {
+  const rows = await db.query<{ profile_id: string | number }>(
+    `SELECT DISTINCT profile_id FROM game_accounts WHERE game = $1 AND kind = 'mine' AND verified AND public_profile ORDER BY profile_id`,
+    [game],
+  );
+  return rows.map((r) => Number(r.profile_id));
 }
 
 export async function platformAccounts(db: Db, userId: string): Promise<PlatformAccount[]> {

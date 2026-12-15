@@ -23,6 +23,10 @@ export type PlayerComposition = {
   score: number | null;
   /** Best units of the player's civilization at this age against the enemy army. */
   best: Rated[];
+  /** Ideal mix against the enemy army (backlog 04/12): the best counters, each with its share of the army (0 to 1). */
+  ideal: (Rated & { share: number })[];
+  /** Share of the units produced (in number) that hold the trade against the enemy army (not red), null without scores. */
+  winning: number | null;
 };
 export type Side = { team: number; players: PlayerComposition[]; enemy: UnitCount[] };
 export type Phase = { age: 2 | 3 | 4; label: string; from: number; to: number; sides: Side[] };
@@ -81,6 +85,29 @@ const geoMean = (items: { score: number | null; count: number }[]) => {
   return w ? Math.round(Math.exp(s / w) * 100) / 100 : null;
 };
 
+/**
+ * The ideal army against the enemy one: the counters that win the trade (score >= 1, at most 3), each weighted by
+ * how much it wins (score - 1, at least 0.1), in shares rounded to 5 %. Without a winning unit, the best one alone.
+ */
+export function idealMix<T extends { score: number }>(rated: T[]): (T & { share: number })[] {
+  const sorted = [...rated].sort((a, b) => b.score - a.score);
+  const winners = sorted.filter((s) => s.score >= 1).slice(0, 3);
+  if (winners.length === 0) return sorted.slice(0, 1).map((s) => ({ ...s, share: 1 }));
+  const weights = winners.map((s) => Math.max(0.1, s.score - 1));
+  const total = weights.reduce((a, b) => a + b, 0);
+  const shares = weights.map((w) => Math.max(0.05, Math.round((20 * w) / total) / 20));
+  // The rounding error goes on the first unit, so the shares add up to 100 %.
+  shares[0] = Math.round((shares[0] + 1 - shares.reduce((a, b) => a + b, 0)) * 100) / 100;
+  return winners.map((s, i) => ({ ...s, share: shares[i] }));
+}
+
+/** Share of the produced units (in number) that hold the trade (score > 0.8, not shown in red); units with no score are left out. */
+export function winningShare(produced: { score: number | null; count: number }[]): number | null {
+  const scored = produced.filter((u) => u.score !== null);
+  const total = scored.reduce((n, u) => n + u.count, 0);
+  return total ? Math.round((100 * scored.filter((u) => u.score! > 0.8).reduce((n, u) => n + u.count, 0)) / total) / 100 : null;
+}
+
 export function compositionsByPhase(summary: GameSummary, units: DataUnit[], viewer?: number): Phase[] {
   const teams = [...new Set(summary.players.map((p) => Number(p.team)))];
   const mine = summary.players.find((p) => Number(p.profileId) === viewer);
@@ -115,6 +142,8 @@ export function compositionsByPhase(summary: GameSummary, units: DataUnit[], vie
           produced: rated,
           score: geoMean(rated),
           best: all.slice(0, 3).map((s) => ({ key: s.key, label: label(s.key, analysisLang(), { civ: p.civilization, type: "Unit" }), score: s.score, reason: s.reason })),
+          ideal: idealMix(all).map((s) => ({ key: s.key, label: label(s.key, analysisLang(), { civ: p.civilization, type: "Unit" }), score: s.score, reason: s.reason, share: s.share })),
+          winning: winningShare(rated),
         };
       });
       return { team, players, enemy };

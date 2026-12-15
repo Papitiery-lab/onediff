@@ -1,3 +1,4 @@
+import { GameAbout } from "@/components/common/game-about";
 import { GameHero } from "@/components/common/game-hero";
 import { Suspense } from "react";
 import { ArrowRight } from "lucide-react";
@@ -106,6 +107,7 @@ export default async function HotsHome() {
         <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{t("comingText")}</p>
       </section>
       <HotsSources liquipedia />
+      <GameAbout game="hots" path="/hots" />
     </div>
   );
 }

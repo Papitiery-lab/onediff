@@ -1,3 +1,4 @@
+import { GameAbout } from "@/components/common/game-about";
 import { GameHero } from "@/components/common/game-hero";
 import { Suspense } from "react";
 import { GameDayTip, CreatorOpinions } from "@/core/tips/creator-tips";
@@ -217,6 +218,7 @@ export default async function PokemonHome() {
         <VideosPreview />
       </Suspense>
       <PokemonSources smogon limitless />
+      <GameAbout game="pokemon" path="/pokemon-champions" />
     </div>
   );
 }
