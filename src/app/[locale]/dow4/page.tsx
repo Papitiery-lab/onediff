@@ -1,4 +1,3 @@
-import { GameAbout } from "@/components/common/game-about";
 import { GameHero } from "@/components/common/game-hero";
 import { ArrowRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -118,7 +117,6 @@ export default async function Dow4Home() {
         </div>
       </section>
       <p className="text-xs text-muted-foreground">{t("footer")}</p>
-      <GameAbout game="dow4" path="/dow4" />
     </div>
   );
 }

@@ -13,9 +13,6 @@ import {
   removePlatformAccount,
   saveGameAccount,
   savePlatformAccount,
-  setPublicProfile,
-  isPublicProfile,
-  publicProfileIds,
   signInWith,
   unlinkIdentity,
   consumeEmailToken,
@@ -84,24 +81,6 @@ describe("accounts", () => {
       [8916202, "mine"],
       [8708795, "favorite"],
     ]);
-  });
-
-  it("opens only a verified own profile to search engines, until its owner closes it", async () => {
-    const a = await signInWith(db, discord, null);
-    const base = { game: "aoe4", steamId: null, avatar: null };
-    await saveGameAccount(db, a, { ...base, profileId: 8916202, kind: "mine", name: "Papitiery", verified: true });
-    await saveGameAccount(db, a, { ...base, profileId: 22906154, kind: "mine", name: "Xbox", platform: "xbox" });
-    await saveGameAccount(db, a, { ...base, profileId: 8708795, kind: "favorite", name: "Algea" });
-    expect(await isPublicProfile(db, "aoe4", 8916202)).toBe(false);
-    for (const id of [8916202, 22906154, 8708795]) await setPublicProfile(db, a, "aoe4", id, true);
-    expect(await isPublicProfile(db, "aoe4", 8916202)).toBe(true);
-    // Unverified or someone else's profile: the box does nothing.
-    expect(await isPublicProfile(db, "aoe4", 22906154)).toBe(false);
-    expect(await isPublicProfile(db, "aoe4", 8708795)).toBe(false);
-    expect(await publicProfileIds(db, "aoe4")).toEqual([8916202]);
-    expect((await gameAccounts(db, a)).find((g) => g.profileId === 8916202)?.publicProfile).toBe(true);
-    await setPublicProfile(db, a, "aoe4", 8916202, false);
-    expect(await publicProfileIds(db, "aoe4")).toEqual([]);
   });
 
   it("records the platform of own accounts, and Steam wins once verified", async () => {

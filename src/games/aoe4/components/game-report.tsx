@@ -12,8 +12,6 @@ import { pick } from "@/i18n/format";
 const time = (t: number | null) => (t === null ? "—" : formatTime(t));
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
 const pct = (x: number) => `${Math.round(x * 100)} %`;
-const pctLang = (x: number, lang: string) => (lang === "en" ? `${Math.round(x * 100)}%` : `${Math.round(x * 100)} %`);
-const share = (n: number, total: number, lang: string) => (total ? pctLang(n / total, lang) : "");
 
 /** The opponents' mistakes, one short card per opponent (Martin, 06/12: "à résumer"). */
 /** One player's Top 3 and strengths (verdicts.ts), as plain data for the page. */
@@ -234,73 +232,50 @@ export function Compositions({ phases, viewer }: { phases: Phase[]; viewer: stri
               {ph.label} <span className="font-normal text-muted-foreground">· {formatTime(ph.from)} {pick(lang, "à", "to")} {formatTime(ph.to)}</span>
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4">
-            {ph.sides.map((side) => {
-              const total = side.enemy.reduce((n, u) => n + u.count, 0);
-              return (
-                <div key={side.team} className="space-y-2">
-                  {/* The army each side faced at this age, the one the ideal mix answers (backlog 04/12). */}
-                  <p className="text-xs text-muted-foreground">
-                    <span className="font-medium text-foreground">{tx("facing")}</span>{" "}
-                    {total === 0 ? tx("noEnemyArmy") : side.enemy.slice(0, 5).map((u) => `${u.label} ${share(u.count, total, lang)}`).join(" · ")}
-                  </p>
-                  <div className="overflow-hidden rounded-lg border border-border/60">
-                    <div className="hidden bg-muted/40 px-3 py-1.5 text-xs text-muted-foreground md:grid md:grid-cols-[10rem_minmax(0,1fr)_minmax(0,1fr)_7rem] md:gap-3">
-                      <span>{tx("player")}</span>
-                      <span>{tx("whatWasDone")}</span>
-                      <span>{tx("idealArmy")}</span>
-                      <span className="text-right">{tx("winningShare")}</span>
+          <CardContent className="space-y-3">
+            {ph.sides.flatMap((side) =>
+              side.players.map((p) => {
+                const made = new Set(p.produced.map((u) => u.key));
+                const better = p.best.filter((b) => !made.has(b.key) && (p.score === null || b.score > p.score));
+                return (
+                  <div key={`${side.team}-${p.name}`} className="grid gap-2 border-t border-border/60 pt-3 first:border-0 first:pt-0 md:grid-cols-[10rem_minmax(0,1fr)_minmax(0,1fr)]">
+                    <p className="min-w-0">
+                      <span className={p.name === viewer ? "font-semibold" : "font-medium"}>{p.name}</span>
+                      <span className="block text-xs text-muted-foreground">{civLabel(p.civilization, lang)}</span>
+                    </p>
+                    <div className="min-w-0 space-y-1">
+                      <p className="text-xs text-muted-foreground">{tx("whatWasDone")}</p>
+                      {p.produced.length === 0 ? (
+                        <p className="text-sm text-muted-foreground">{tx("noMilitaryUnit")}</p>
+                      ) : (
+                        <ul className="flex flex-wrap gap-1.5 text-sm">
+                          {p.produced.map((u) => (
+                            <li key={u.key} title={verdictOf(u.score, lang)} className={`rounded-md border px-2 py-0.5 ${indexColor(u.score)}`}>
+                              {u.label} <span className="tabular-nums opacity-80">({u.count})</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
-                    {side.players.map((p) => {
-                      const made = p.produced.reduce((n, u) => n + u.count, 0);
-                      const done = new Set(p.produced.map((u) => u.key));
-                      return (
-                        <div key={p.name} className="grid gap-2 border-t border-border/60 px-3 py-2.5 first:border-0 md:grid-cols-[10rem_minmax(0,1fr)_minmax(0,1fr)_7rem] md:gap-3 [&:nth-child(2)]:border-0">
-                          <p className="min-w-0">
-                            <span className={p.name === viewer ? "font-semibold" : "font-medium"}>{p.name}</span>
-                            <span className="block text-xs text-muted-foreground">{civLabel(p.civilization, lang)}</span>
-                          </p>
-                          <div className="min-w-0 space-y-1">
-                            <p className="text-xs text-muted-foreground md:hidden">{tx("whatWasDone")}</p>
-                            {p.produced.length === 0 ? (
-                              <p className="text-sm text-muted-foreground">{tx("noMilitaryUnit")}</p>
-                            ) : (
-                              <ul className="flex flex-wrap gap-1.5 text-sm">
-                                {p.produced.map((u) => (
-                                  <li key={u.key} title={verdictOf(u.score, lang)} className={`rounded-md border px-2 py-0.5 ${indexColor(u.score)}`}>
-                                    {u.label} <span className="tabular-nums opacity-80">{share(u.count, made, lang)}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
-                          </div>
-                          <div className="min-w-0 space-y-1">
-                            <p className="text-xs text-muted-foreground md:hidden">{tx("idealArmy")}</p>
-                            {p.ideal.length === 0 ? (
-                              <p className="text-sm text-muted-foreground">—</p>
-                            ) : (
-                              <ul className="flex flex-wrap gap-1.5 text-sm">
-                                {p.ideal.map((b) => (
-                                  <li key={b.key} title={b.reason} className={`rounded-md border px-2 py-0.5 ${done.has(b.key) ? "border-success/50 bg-success/10" : "border-border"}`}>
-                                    {b.label} <span className="tabular-nums opacity-80">{pctLang(b.share, lang)}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
-                          </div>
-                          <p className="flex items-baseline justify-between gap-2 text-sm md:block md:text-right">
-                            <span className="text-xs text-muted-foreground md:hidden">{tx("winningShare")}</span>
-                            <span className={`font-medium tabular-nums ${p.winning === null ? "text-muted-foreground" : p.winning >= 0.6 ? "text-success" : p.winning < 0.4 ? "text-danger" : ""}`}>
-                              {p.winning === null ? "—" : pctLang(p.winning, lang)}
-                            </span>
-                          </p>
-                        </div>
-                      );
-                    })}
+                    <div className="min-w-0 space-y-1">
+                      <p className="text-xs text-muted-foreground">{tx("whatShouldHaveBeenDone")}</p>
+                      {better.length === 0 ? (
+                        <p className="text-sm text-success">{p.produced.length ? pick(lang, "C'était le bon choix.", "That was the right choice.") : "—"}</p>
+                      ) : (
+                        <ul className="space-y-0.5 text-sm">
+                          {better.map((b) => (
+                            <li key={b.key}>
+                              <span className="font-medium">{b.label}</span>
+                              {b.reason && <span className="text-muted-foreground"> · {b.reason}</span>}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              }),
+            )}
           </CardContent>
         </Card>
       ))}

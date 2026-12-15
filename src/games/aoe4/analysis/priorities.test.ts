@@ -64,7 +64,7 @@ describe("topPriorities", () => {
   it("flags units that lose their trades against the enemy army, costed, and not a handful of spears against cavalry", () => {
     const phase = (enemy: string, mine: string) => ({
       age: 3 as const, label: "", from: 0, to: 1,
-      sides: [{ team: Number(r.player.team), players: [{ name: r.player.name, civilization: r.player.civilization, score: 0.4, best: [{ key: "knight", label: "Chevalier", score: 2 }], ideal: [], winning: null, produced: [{ key: mine, label: mine, count: 30, score: 0.4 }] }], enemy: [{ key: "e", label: enemy, count: 40 }] }],
+      sides: [{ team: Number(r.player.team), players: [{ name: r.player.name, civilization: r.player.civilization, score: 0.4, best: [{ key: "knight", label: "Chevalier", score: 2 }], produced: [{ key: mine, label: mine, count: 30, score: 0.4 }] }], enemy: [{ key: "e", label: enemy, count: 40 }] }],
     });
     const base = { summary: game, me: r.player, facts: { ...r.facts, averageBank: 0, kills: 10, losses: 40 }, economy: null, ages: [], timings: [], income10: 700, cost: () => 100 };
     const bad = topPriorities({ ...base, phases: [phase("Arbalétrier", "Archer")] }).top.find((p) => p.id === "choices");

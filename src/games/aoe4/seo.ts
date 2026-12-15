@@ -3,8 +3,6 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { seoMetadata } from "@/core/site/seo";
 import type { Lang } from "@/i18n/format";
 import { proOfProfile } from "@/esport/pros";
-import { isPublicProfile } from "@/core/account/store";
-import { getDb } from "@/core/db";
 import { getGame, getPlayer } from "@/games/aoe4/aoe4world/client";
 import type { GamePlayer } from "@/games/aoe4/aoe4world/types";
 import { civLabel, formatTime, modeLabel } from "@/games/aoe4/aoe4world/labels";
@@ -19,15 +17,10 @@ export async function playerPageMetadata(key: "player" | "playerStats" | "player
   const path = `/aoe4/joueurs/${rawId}${suffix}`;
   const name = Number.isInteger(id) ? await getPlayer(id).then((p) => p.name).catch(() => null) : null;
   if (!name) return seoMetadata({ path, locale, title: t("aoe4.title"), description: t("aoe4.description"), noindex: true });
-  // A comparison page depends on who is compared. Indexed: the pros with an e-sport sheet (Martin, 14/12) and the
-  // players who ticked "public profile" on a verified account of theirs (Martin, 15/12). Others stay out of search engines.
-  const open = key !== "playerCompare" && ((await proOfProfile(id).catch(() => null)) !== null || (await publicProfile(id)));
-  return seoMetadata({ path, locale, title: t(`${key}.title`, { name }), description: t(`${key}.description`, { name }), noindex: !open });
-}
-
-async function publicProfile(id: number): Promise<boolean> {
-  const db = await getDb().catch(() => null);
-  return db ? isPublicProfile(db, "aoe4", id).catch(() => false) : false;
+  // A comparison page depends on who is compared. Only the profiles of pros with an e-sport sheet are indexed:
+  // ordinary players stay out of search engines (Martin, 14/12).
+  const pro = key === "playerCompare" ? null : await proOfProfile(id).catch(() => null);
+  return seoMetadata({ path, locale, title: t(`${key}.title`, { name }), description: t(`${key}.description`, { name }), noindex: !pro });
 }
 
 export async function gamePageMetadata(rawId: string, rawGame: string): Promise<Metadata> {

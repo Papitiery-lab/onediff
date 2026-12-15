@@ -1,4 +1,3 @@
-import { GameAbout } from "@/components/common/game-about";
 import { GameHero } from "@/components/common/game-hero";
 import { Suspense } from "react";
 import { ArrowRight } from "lucide-react";
@@ -163,7 +162,6 @@ export default async function Sc2Home() {
         <VideosPreview />
       </Suspense>
       <Sc2Sources pulse techtree liquipedia />
-      <GameAbout game="sc2" path="/sc2" />
     </div>
   );
 }

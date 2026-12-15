@@ -14,7 +14,6 @@ import {
   removePlatformAccount,
   savePlatformAccount,
   saveGameAccount,
-  setPublicProfile,
   unlinkIdentity,
   type Provider,
 } from "@/core/account/store";
@@ -63,15 +62,6 @@ export async function removeLinkedAccount(form: FormData) {
   }
   await writeSession(removeAccount(await readSession(), { steamId, profileId }));
   redirect("/compte");
-}
-
-/** Opens (or closes) a verified own AoE IV profile to search engines (Martin, 15/12). */
-export async function togglePublicProfile(form: FormData) {
-  const c = await currentUser();
-  if (!c) redirect("/compte?erreur=connexion");
-  const profileId = Number(form.get("profileId"));
-  if (Number.isInteger(profileId) && profileId > 0) await setPublicProfile(c.db, c.user.id, "aoe4", profileId, form.get("public") === "1");
-  redirect("/compte#mes-comptes");
 }
 
 export async function removeSignInMethod(form: FormData) {
