@@ -1,0 +1,130 @@
+{
+ "source": "1 832 parties classées du patch 17.1 (1v1 à 4v4, Bronze à Conquérant), médiane des joueurs qui atteignent l'âge, secondes. Audit du 08/12, calculé le 14/12.",
+ "civs": {
+  "abbasid_dynasty": {
+   "feudal": 255,
+   "castle": 772,
+   "imperial": 1253
+  },
+  "ayyubids": {
+   "feudal": 275,
+   "castle": 747,
+   "imperial": 1314
+  },
+  "byzantines": {
+   "feudal": 301,
+   "castle": 781,
+   "imperial": 1423
+  },
+  "chinese": {
+   "feudal": 252,
+   "castle": 794,
+   "imperial": 1476
+  },
+  "delhi_sultanate": {
+   "feudal": 274,
+   "castle": 790,
+   "imperial": 1422
+  },
+  "english": {
+   "feudal": 287,
+   "castle": 849,
+   "imperial": 1438
+  },
+  "french": {
+   "feudal": 275,
+   "castle": 891,
+   "imperial": 1490
+  },
+  "golden_horde": {
+   "feudal": 296,
+   "castle": 866,
+   "imperial": 1538
+  },
+  "holy_roman_empire": {
+   "feudal": 305,
+   "castle": 539,
+   "imperial": 1472
+  },
+  "house_of_lancaster": {
+   "feudal": 264,
+   "castle": 690,
+   "imperial": 1464
+  },
+  "japanese": {
+   "feudal": 316,
+   "castle": 689,
+   "imperial": 1425
+  },
+  "jeanne_darc": {
+   "feudal": 275,
+   "castle": 893,
+   "imperial": 1389
+  },
+  "jin_dynasty": {
+   "feudal": 274,
+   "castle": 803,
+   "imperial": 1498
+  },
+  "knights_templar": {
+   "feudal": 242,
+   "castle": 830,
+   "imperial": 1448
+  },
+  "macedonian_dynasty": {
+   "feudal": 273,
+   "castle": 675,
+   "imperial": 1436
+  },
+  "malians": {
+   "feudal": 280,
+   "castle": 796,
+   "imperial": 1449
+  },
+  "mongols": {
+   "feudal": 353,
+   "castle": 871,
+   "imperial": 1407
+  },
+  "order_of_the_dragon": {
+   "feudal": 295,
+   "castle": 594,
+   "imperial": 1303
+  },
+  "ottomans": {
+   "feudal": 311,
+   "castle": 842,
+   "imperial": 1376
+  },
+  "rus": {
+   "feudal": 265,
+   "castle": 661,
+   "imperial": 1370
+  },
+  "scots": {
+   "feudal": 325,
+   "castle": 676,
+   "imperial": 1400
+  },
+  "sengoku_daimyo": {
+   "feudal": 339,
+   "castle": 645,
+   "imperial": 1490
+  },
+  "tughlaq_dynasty": {
+   "feudal": 276,
+   "castle": 782,
+   "imperial": 1314
+  },
+  "vikings": {
+   "feudal": 304,
+   "castle": 824,
+   "imperial": 1400
+  },
+  "zhu_xis_legacy": {
+   "feudal": 263,
+   "castle": 833,
+   "imperial": 1421
+  }
+ }
+}

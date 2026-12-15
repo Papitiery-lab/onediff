@@ -252,7 +252,7 @@
     "gamesAndCivilizations": "Parties et civilisations"
   },
   "Aoe4GamePage": {
-    "scoreOutOf10050": "Note sur 100 : 50 correspond à la moyenne de la partie. Économie : ressources récoltées par minute face aux autres joueurs. Production : villageois manquants. Armée : unités tuées contre perdues. Raids : villageois adverses tués contre les tiens perdus. Contres : efficacité de tes unités contre l'armée d'en face. Objectifs : Féodal avant 5:00, Château avant 12:00.",
+    "scoreOutOf10050": "Note sur 100 : 50 correspond à la moyenne de la partie. Économie : ressources récoltées par minute face aux autres joueurs. Production : villageois manquants. Armée : unités tuées contre perdues. Raids : villageois adverses tués contre les tiens perdus. Contres : efficacité de tes unités contre l'armée d'en face. Objectifs : Féodal, Château et Impérial comparés aux joueurs de ta civ ; un âge tardif ne fait jamais baisser la note.",
     "team": "Équipe",
     "noDetailedAnalysisForThis": "Pas d'analyse détaillée pour cette partie (passages d'âge, build, économie) : aoe4world ne la donne que si au moins un joueur a rendu son historique de parties public, et seulement pour les parties récentes. Les résultats restent disponibles ci-dessus.",
     "analyzingTheGame": "Analyse de la partie…"
@@ -499,8 +499,11 @@
   "Aoe4Progress": {
     "pickGroup": {"eco": "Économie", "safety": "Villageois en sécurité et pression", "onediff": "Style 1DIFF", "volume": "Volume de jeu"},
     "picksLead": "Les objectifs que tu as choisis (complétés par 1DIFF s'il en manque). Un objectif de jeu est réussi en {hits} parties de la semaine.",
+    "pickPlaceholder": "Choisir un objectif",
+    "pickAdd": "Ajouter un objectif",
+    "pickRemove": "Retirer cet objectif",
     "pickGoals": "Choisir mes objectifs (jusqu'à {max})",
-    "pickHelp": "Coche jusqu'à {max} objectifs : ils remplacent ceux choisis par 1DIFF et restent sur ton compte d'une semaine à l'autre. Les cibles s'ajustent à ton rang.",
+    "pickHelp": "Choisis jusqu'à {max} objectifs dans la liste (bouton + pour en ajouter) : ils remplacent ceux choisis par 1DIFF et restent sur ton compte d'une semaine à l'autre. Les cibles s'ajustent à ton rang.",
     "picksSave": "Enregistrer mes objectifs",
     "picksAuto": "Revenir aux objectifs automatiques",
     "playerProgress": "Progression de {name}",

@@ -6,6 +6,7 @@ import { itemKey } from "./game";
 import { aliveAt, isMilitary, militaryLives, type Life } from "./army";
 import { detectOpening, OPENING_STYLE, type Opening } from "./insights";
 import { isVillagerKey } from "./unit-kinds";
+import { villagerLossFilter } from "./villager-losses";
 
 /**
  * Your strategy against theirs, from the viewer's side.
@@ -60,9 +61,13 @@ function deaths(p: SummaryPlayer) {
   const vills: number[] = [];
   const units: number[] = [];
   const buildings: number[] = [];
+  const kept = villagerLossFilter(p);
   for (const b of p.buildOrder) {
     const key = itemKey(b.icon);
-    if (b.type === "Unit") (isVillager(key) ? vills : isMilitary(key) ? units : []).push(...b.destroyed);
+    if (b.type === "Unit") {
+      if (isVillager(key)) vills.push(...b.destroyed.filter(kept));
+      else if (isMilitary(key)) units.push(...b.destroyed);
+    }
     else if (b.type === "Building") buildings.push(...b.destroyed);
   }
   return { vills, units, buildings };

@@ -18,7 +18,7 @@ const AGE: Record<number, string> = lz(() => ({ 2: tl("en Féodal", "in Feudal A
 
 /** Anti-cavalry lines, and the cavalry they answer: a few of them against mounted units is a sound defence. */
 const DEFENSIVE = /lancier|piquier|hallebardier|spearman|pikeman|halberdier|man-at-arms|homme d'armes/i;
-const MOUNTED = /chevalier|cavalier|cavalerie|knight|horse|camel|chameau|éléphant|elephant|keshik|mangudai|lancer/i;
+const MOUNTED = /chevalier|cavalier|cavalerie|cavalry|knight|horse|camel|chameau|éléphant|elephant|keshik|kheshig|mangudai|lancer|pagode|pagoda|riddari|cataphract|torguud|kipchak|daimyo|samouraï monté|mounted samurai/i;
 /** Up to this many, defensive units are a reasonable precaution rather than a bad pick. */
 const DEFENCE_MAX = 25;
 
