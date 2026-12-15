@@ -234,12 +234,15 @@
     "buildOrder": "Ordre de construction",
     "eachPlayerInDetail": "Chaque joueur en détail",
     "armiesByAgeWhatWas": "Armées par âge : ce qui a été fait, ce qu'il fallait faire",
-    "eachUnitIsJudgedAgainst": "Chaque unité est jugée contre l'armée d'en face au même âge, à ressources égales.",
+    "eachUnitIsJudgedAgainst": "Chaque unité est jugée contre l'armée d'en face au même âge, à ressources égales. L'armée idéale mélange les meilleures réponses de la civ.",
     "winsTheTrade": "gagne l'échange",
     "losesTheTrade": "perd l'échange",
     "whatWasDone": "Ce qui a été fait",
     "noMilitaryUnit": "Aucune unité militaire",
-    "whatShouldHaveBeenDone": "Ce qu'il fallait faire"
+    "facing": "Face à :",
+    "noEnemyArmy": "Pas d'armée en face à cet âge.",
+    "idealArmy": "Armée idéale contre elle",
+    "winningShare": "Armée qui tient l'échange"
   },
   "EsportMatch": {
     "toBeDecided": "À déterminer",
@@ -958,6 +961,9 @@
     },
     "removed": "{name} retiré",
     "verifiedBy": "Vérifié par {platform}",
+    "publicProfileOn": "Profil public : visible sur Google",
+    "publicProfileOff": "Profil privé : caché de Google",
+    "publicProfileHelp": "Un profil public peut apparaître dans Google et les autres moteurs de recherche, avec tes parties et tes statistiques. Seuls tes comptes vérifiés (Steam) peuvent devenir publics, et tu peux le retirer à tout moment.",
     "unverifiedOn": "{platform}, non vérifié",
     "platforms": "Plateformes",
     "platformSoon": "Bientôt",

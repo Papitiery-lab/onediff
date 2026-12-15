@@ -94,6 +94,8 @@ describe("unit choices", () => {
             produced: [{ key: "knight", label: "Chevalier", count: 20, score }],
             score,
             best: [{ key: "horseman", label: "Cavalier", score: 2.5 }],
+            ideal: [],
+            winning: null,
           },
         ],
       },

@@ -1,5 +1,5 @@
 import { Link } from "@/i18n/navigation";
-import { ArrowRight, BadgeCheck, Check, CircleHelp, LogOut, Plus, Star } from "lucide-react";
+import { ArrowRight, BadgeCheck, Check, CircleHelp, Globe, LogOut, Plus, Star } from "lucide-react";
 import { RemoveButton } from "@/components/common/remove-button";
 import { Autocomplete } from "@/components/common/autocomplete";
 import { currentAccount } from "@/core/account/current";
@@ -16,7 +16,7 @@ import { hasPassword } from "@/core/account/credentials";
 import { LevelsSummary } from "./levels-summary";
 import { Suspense } from "react";
 import { PasswordSignIn, ProfileSecurity } from "./password-forms";
-import { addManualAccount, removeLinkedAccount, removeSignInMethod, sendEmailLink, signOut, unlinkPlatformAccount, addRiotId } from "./actions";
+import { addManualAccount, removeLinkedAccount, removeSignInMethod, sendEmailLink, signOut, unlinkPlatformAccount, addRiotId, togglePublicProfile } from "./actions";
 
 
 function SignInButtons({ linking }: { linking: boolean }) {
@@ -77,6 +77,26 @@ function AccountRow({ a }: { a: GameAccount }) {
                 ? t("unverifiedOn", { platform: platform(a.platform)?.name ?? a.platform })
                 : t("unverified")}
           </span>
+        )}
+        {/* A verified own AoE IV profile can be opened to search engines (Martin, 15/12). */}
+        {a.kind === "mine" && a.verified && a.game === "aoe4" && (
+          <form action={togglePublicProfile} className="mt-1">
+            <input type="hidden" name="profileId" value={a.profileId} />
+            <input type="hidden" name="public" value={a.publicProfile ? "0" : "1"} />
+            <button
+              type="submit"
+              role="switch"
+              aria-checked={!!a.publicProfile}
+              title={t("publicProfileHelp")}
+              className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground"
+            >
+              <span className={`relative inline-block h-4 w-7 rounded-full transition-colors ${a.publicProfile ? "bg-success" : "bg-muted-foreground/40"}`}>
+                <span className={`absolute top-0.5 size-3 rounded-full bg-white transition-all ${a.publicProfile ? "left-3.5" : "left-0.5"}`} />
+              </span>
+              <Globe className="size-3.5" aria-hidden />
+              {a.publicProfile ? t("publicProfileOn") : t("publicProfileOff")}
+            </button>
+          </form>
         )}
       </div>
       <form action={removeLinkedAccount}>
@@ -247,7 +267,7 @@ export async function AccountWithDb() {
         {t.rich("signedInAs", { name: a.user.name, b: (chunks) => <span className="font-medium text-foreground">{chunks}</span> })}
       </p>
 
-      <section className="space-y-3">
+      <section id="mes-comptes" className="scroll-mt-24 space-y-3">
         <h2 className="text-2xl font-bold">{t("myAccounts")}</h2>
         <Platforms identities={a.identities} mine={a.mine} linked={a.platforms} />
         {a.mine.length === 0 && a.platforms.length === 0 ? (
@@ -260,6 +280,7 @@ export async function AccountWithDb() {
                 <GameGroup title="Age of Empires IV">
                   {a.mine.map((g) => <AccountRow key={`${g.game}-${g.profileId}`} a={g} />)}
                 </GameGroup>
+                <p className="text-xs text-muted-foreground">{t("publicProfileHelp")}</p>
                 <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
                   <Link href={`/aoe4/comptes?ids=${ids.join(",")}`} className="inline-flex items-center gap-1 text-brand-text hover:underline">
                     {t("stats")} <ArrowRight className="size-4" />

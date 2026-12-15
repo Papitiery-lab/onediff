@@ -6,7 +6,7 @@ import type { GameSummary } from "@/games/aoe4/aoe4world/types";
 import type { DataUnit } from "@/games/aoe4/data/counters";
 import units from "@/games/aoe4/data/__fixtures__/units-counters.json";
 import summary from "./__fixtures__/game-263557723-summary.json";
-import { compositionsByPhase } from "./compositions";
+import { compositionsByPhase, idealMix, winningShare } from "./compositions";
 
 // Real 2v2 on The Pit: Papitiery (Jin) and Algea (Scots) against FEDA (Vikings) and meftunroket (Byzantines).
 // The unit fixture holds a subset of data.aoe4world units, so units outside it get no score.
@@ -42,5 +42,27 @@ describe("compositionsByPhase", () => {
     expect(me.score).not.toBeNull();
     expect(me.best.length).toBeGreaterThan(0);
     expect(me.best[0].score).toBeGreaterThanOrEqual(me.best.at(-1)!.score);
+  });
+});
+
+describe("ideal army", () => {
+  it("mixes the counters that win the trade, in shares that add up to 100 %", () => {
+    const mix = idealMix([{ key: "a", score: 1.6 }, { key: "b", score: 1.3 }, { key: "c", score: 1.1 }, { key: "d", score: 0.7 }]);
+    expect(mix.map((m) => m.key)).toEqual(["a", "b", "c"]);
+    expect(mix.map((m) => m.share)).toEqual([0.6, 0.3, 0.1]);
+    expect(idealMix([{ key: "d", score: 0.7 }, { key: "e", score: 0.9 }])).toEqual([{ key: "e", score: 0.9, share: 1 }]);
+    expect(idealMix([])).toEqual([]);
+  });
+
+  it("counts the share of the army that holds the trade (not red)", () => {
+    expect(winningShare([{ score: 1.2, count: 6 }, { score: 0.8, count: 4 }, { score: null, count: 10 }])).toBe(0.6);
+    expect(winningShare([{ score: null, count: 3 }])).toBeNull();
+  });
+
+  it("gives each player of the real game an ideal mix and a share of winning units", () => {
+    const me = phases[0].sides[0].players.find((p) => p.name === "Papitiery")!;
+    expect(me.ideal.length).toBeGreaterThan(0);
+    expect(me.ideal.reduce((n, m) => n + m.share, 0)).toBeCloseTo(1, 5);
+    expect(me.winning).not.toBeNull();
   });
 });
