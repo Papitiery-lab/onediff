@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { currentUser } from "@/core/account/current";
 import { CIV_IDS } from "@/games/aoe4/aoe4world/labels";
-import { addGoal, parsePicks, parseSince, parseTarget, removeGoal, saveGoalPicks } from "@/games/aoe4/gamification/personal-goals";
+import { addGoal, getGoalPicks, parseMode, parseSince, parseTarget, removeGoal, saveGoalPicks, setSlot } from "@/games/aoe4/gamification/personal-goals";
 
 const BACK = "/aoe4/progression";
 const back = (to: FormDataEntryValue | null) => {
@@ -20,7 +20,7 @@ export async function addPersonalGoal(form: FormData) {
   const target = parseTarget(form.get("cible"));
   const since = parseSince(form.get("depuis"));
   if (!CIV_IDS.includes(civ) || !target || !since) redirect(`${to}?objectif=erreur#objectifs-perso`);
-  const ok = await addGoal(c.db, c.user.id, { civ, target, since });
+  const ok = await addGoal(c.db, c.user.id, { civ, target, since, mode: parseMode(form.get("mode")) });
   redirect(`${to}?objectif=${ok ? "ajoute" : "max"}#objectifs-perso`);
 }
 
@@ -32,12 +32,11 @@ export async function removePersonalGoal(form: FormData) {
   redirect(`${to}#objectifs-perso`);
 }
 
-/** The weekly goals the player picks (at most 3); the reset button goes back to the automatic ones. */
-export async function saveWeeklyPicks(form: FormData) {
-  const to = back(form.get("retour"));
+/** One weekly card set by a click on it (Martin, 15/12): a goal, "auto" (chosen by 1DIFF) or "none" (empty). */
+export async function saveWeeklySlot(index: number, value: string): Promise<boolean> {
   const c = await currentUser();
-  if (!c) redirect("/compte?erreur=connexion");
-  const picks = form.get("auto") ? [] : parsePicks(form.getAll("pick"));
-  await saveGoalPicks(c.db, c.user.id, picks);
-  redirect(`${to}#objectifs-semaine`);
+  if (!c) return false;
+  const slots = await getGoalPicks(c.db, c.user.id);
+  await saveGoalPicks(c.db, c.user.id, setSlot(slots, index, value));
+  return true;
 }
