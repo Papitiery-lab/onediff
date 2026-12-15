@@ -1,3 +1,4 @@
+import { GameAbout } from "@/components/common/game-about";
 import { GameHero } from "@/components/common/game-hero";
 import { Suspense } from "react";
 import { GameDayTip, CreatorOpinions } from "@/core/tips/creator-tips";
@@ -113,6 +114,7 @@ export default async function WowHome() {
       </Suspense>
 
       <WowSources />
+      <GameAbout game="wow" path="/wow" />
     </div>
   );
 }

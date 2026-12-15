@@ -1,3 +1,4 @@
+import { GameAbout } from "@/components/common/game-about";
 import { mapName } from "@/games/aoe4/maps/maps";
 /* eslint-disable @next/next/no-img-element -- small static flags and unit icons */
 import { GameHero } from "@/components/common/game-hero";
@@ -391,6 +392,7 @@ export default async function Aoe4Home() {
       <Suspense fallback={null}>
         <LatestVideos />
       </Suspense>
+      <GameAbout game="aoe4" path="/aoe4" />
     </div>
   );
 }

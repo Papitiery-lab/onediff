@@ -2389,8 +2389,8 @@
       "description": "Analyse tes parties d'Age of Empires IV : note sur 100, MVP, conseils. Encyclopédies, tier lists et e-sport pour DoW IV, SC2, HotS. Gratuit, sans pub."
     },
     "aoe4": {
-      "title": "Age of Empires IV : analyse de parties, stats et méta",
-      "description": "Cherche un joueur AoE IV et analyse ses parties en 1v1, 2v2, 3v3 et 4v4 : note 1DIFF, MVP, erreurs à exploiter, build orders. Tier list des civs, builds, outils et tournois."
+      "title": "Age of Empires IV : analyse de parties et méta",
+      "description": "Analyse tes parties AoE IV (1v1 à 4v4) : note 1DIFF, MVP, erreurs à exploiter. Tier list des civs, build orders, outils et tournois."
     },
     "builds": {
       "title": "Build orders Age of Empires IV par civilisation",
@@ -2405,7 +2405,7 @@
       "description": "Classement des meilleurs joueurs AoE IV en solo, en équipe, de 1v1 à 4v4 : rang, Elo, victoires et civilisations jouées."
     },
     "encyclopedia": {
-      "title": "Encyclopédie Age of Empires IV : civs, unités, bâtiments, technologies",
+      "title": "Encyclopédie AoE IV : civs, unités, bâtiments",
       "description": "Toutes les unités, bâtiments et technologies d'AoE IV en français : coûts, statistiques, contres et bonus de chacune des civilisations."
     },
     "tools": {
@@ -2442,7 +2442,7 @@
     },
     "game": {
       "title": "{name} · {result}, {mode}, {map}",
-      "description": "Analyse 1DIFF de la partie AoE IV de {name} ({civ}) : {outcome} en {duration} sur {map}. Note sur 100, MVP, passages d'âge, économie et conseils pour progresser.",
+      "description": "Analyse 1DIFF de la partie AoE IV de {name} ({civ}) : {outcome} en {duration} sur {map}. Note sur 100, MVP, âges, économie et conseils.",
       "win": "Victoire",
       "loss": "Défaite",
       "none": "Partie"
@@ -2488,16 +2488,16 @@
       "description": "Les patch notes d'AoE IV triées par civilisation : civs renforcées et affaiblies, chiffres avant → après, correctifs. Mis à jour à chaque patch."
     },
     "sc2": {
-      "title": "StarCraft II : ladder, joueurs pro, e-sport et unités",
+      "title": "StarCraft II : ladder, joueurs pro et e-sport",
       "description": "Cherche ton profil StarCraft II, suis le top Grand Maître par région, les grands tournois et toutes les unités des trois races."
     },
     "hots": {
-      "title": "Heroes of the Storm : héros, talents, cartes et e-sport",
+      "title": "Heroes of the Storm : héros, talents et cartes",
       "description": "Les 90 héros avec leurs talents par niveau et leurs capacités, les 14 cartes et les tournois de Heroes of the Storm. Tier list et profil de joueur à venir."
     },
     "tft": {
-      "title": "Teamfight Tactics : champions, traits, objets, augments et e-sport",
-      "description": "Tous les champions, traits, objets et augments du set de TFT en français, les tournois du circuit et les meilleures vidéos TFT. La méta et l'analyse de tes parties arrivent avec l'accès à l'API Riot."
+      "title": "Teamfight Tactics : champions, traits et objets",
+      "description": "Tous les champions, traits, objets et augments du set de TFT en français, les tournois du circuit et les meilleures vidéos."
     },
     "lolTierList": {
       "title": "Tier list League of Legends",
@@ -2532,11 +2532,11 @@
       "description": "Cherche un personnage WoW Retail, suis ton score Mythic+ vers ton objectif, les affixes de la semaine, les tournois et les meilleurs guides."
     },
     "dow4": {
-      "title": "Dawn of War IV : unités, tier lists et builds par faction",
-      "description": "Space Marines, Orks, Necrons et Adeptus Mechanicus : les unités, les tier lists des créateurs, les builds et les vidéos de Dawn of War IV, datés et sourcés."
+      "title": "Dawn of War IV : unités, tier lists et builds",
+      "description": "Space Marines, Orks, Necrons et Adeptus Mechanicus : unités, tier lists des créateurs, builds et vidéos de Dawn of War IV, datés et sourcés."
     },
     "dow4Encyclopedia": {
-      "title": "Encyclopédie Dawn of War IV : les unités de chaque faction",
+      "title": "Encyclopédie Dawn of War IV : unités par faction",
       "description": "Rôle, bâtiment, forces et faiblesses de chaque unité des quatre factions de Dawn of War IV, avec la source de chaque avis."
     },
     "dow4TierLists": {
@@ -5266,5 +5266,172 @@
     "add": "Ajouter l'objectif",
     "invalid": "Choisis une civ, un nombre de parties entre 1 et 1 000 et une date de moins d'un an.",
     "tooMany": "{max} objectifs au plus : retires-en un pour en ajouter un autre."
+  },
+
+  "GameAbout": {
+    "aoe4": {
+      "title": "Age of Empires IV sur 1DIFF",
+      "text": "Cherche ton pseudo pour analyser tes parties d'Age of Empires IV : note sur 100, MVP, points forts et erreurs à corriger. Le site réunit aussi la tier list des civilisations par ligue, les build orders, les timings de passage d'âge, le ladder, l'encyclopédie des unités et des bâtiments, des outils de simulation et l'e-sport.",
+      "links": [
+        {
+          "href": "/aoe4/civilisations",
+          "label": "Tier list des civilisations"
+        },
+        {
+          "href": "/aoe4/builds",
+          "label": "Build orders par civilisation"
+        },
+        {
+          "href": "/aoe4/timings",
+          "label": "Timings de passage d'âge"
+        },
+        {
+          "href": "/aoe4/ladder",
+          "label": "Ladder par ligue"
+        },
+        {
+          "href": "/aoe4/encyclopedie",
+          "label": "Encyclopédie"
+        },
+        {
+          "href": "/aoe4/outils",
+          "label": "Outils et simulateurs"
+        },
+        {
+          "href": "/aoe4/esport",
+          "label": "E-sport AoE IV"
+        }
+      ]
+    },
+    "dow4": {
+      "title": "Dawn of War IV sur 1DIFF",
+      "text": "1DIFF réunit pour Dawn of War IV une encyclopédie des factions, unités et bâtiments, des tier lists, des guides et une sélection de vidéos de créateurs, gratuitement et sans publicité.",
+      "links": [
+        {
+          "href": "/dow4/encyclopedie",
+          "label": "Encyclopédie"
+        },
+        {
+          "href": "/dow4/tier-lists",
+          "label": "Tier lists"
+        },
+        {
+          "href": "/dow4/guides",
+          "label": "Guides"
+        },
+        {
+          "href": "/dow4/videos",
+          "label": "Vidéos de créateurs"
+        }
+      ]
+    },
+    "sc2": {
+      "title": "StarCraft II sur 1DIFF",
+      "text": "Retrouve le ladder StarCraft II, les profils de joueurs, l'encyclopédie des unités et bâtiments par race, ainsi que les tournois e-sport en cours et à venir.",
+      "links": [
+        {
+          "href": "/sc2/classements",
+          "label": "Ladder"
+        },
+        {
+          "href": "/sc2/joueurs",
+          "label": "Profils de joueurs"
+        },
+        {
+          "href": "/sc2/encyclopedie",
+          "label": "Encyclopédie"
+        },
+        {
+          "href": "/sc2/esport",
+          "label": "E-sport"
+        }
+      ]
+    },
+    "hots": {
+      "title": "Heroes of the Storm sur 1DIFF",
+      "text": "Tous les héros de Heroes of the Storm avec leurs talents, les champs de bataille, le calendrier e-sport et une sélection de vidéos de créateurs.",
+      "links": [
+        {
+          "href": "/hots/heros",
+          "label": "Héros et talents"
+        },
+        {
+          "href": "/hots/cartes",
+          "label": "Champs de bataille"
+        },
+        {
+          "href": "/hots/esport",
+          "label": "E-sport"
+        },
+        {
+          "href": "/hots/videos",
+          "label": "Vidéos de créateurs"
+        }
+      ]
+    },
+    "pokemon": {
+      "title": "Pokémon Champions sur 1DIFF",
+      "text": "Pokédex et attaques de Pokémon Champions, méta et tier list du règlement en cours, équipes de tournoi, constructeur d'équipe, simulateur de dégâts, tableau des vitesses et combats d'entraînement.",
+      "links": [
+        {
+          "href": "/pokemon-champions/meta",
+          "label": "Méta"
+        },
+        {
+          "href": "/pokemon-champions/tier-list",
+          "label": "Tier list"
+        },
+        {
+          "href": "/pokemon-champions/equipes",
+          "label": "Équipes de tournoi"
+        },
+        {
+          "href": "/pokemon-champions/constructeur",
+          "label": "Constructeur d'équipe"
+        },
+        {
+          "href": "/pokemon-champions/simulateur",
+          "label": "Simulateur de dégâts"
+        },
+        {
+          "href": "/pokemon-champions/vitesses",
+          "label": "Vitesses"
+        },
+        {
+          "href": "/pokemon-champions/esport",
+          "label": "E-sport"
+        }
+      ]
+    },
+    "wow": {
+      "title": "World of Warcraft sur 1DIFF",
+      "text": "Pour le jeu compétitif de World of Warcraft : fiche de personnage avec cotes Mythique+ et JcJ, tier list et builds Mythique+, routes de donjon, talents, guides et e-sport.",
+      "links": [
+        {
+          "href": "/wow/mythique-plus",
+          "label": "Mythique+"
+        },
+        {
+          "href": "/wow/mythique-plus/tier-list",
+          "label": "Tier list Mythique+"
+        },
+        {
+          "href": "/wow/routes",
+          "label": "Routes de donjon"
+        },
+        {
+          "href": "/wow/talents",
+          "label": "Talents"
+        },
+        {
+          "href": "/wow/guides",
+          "label": "Guides"
+        },
+        {
+          "href": "/wow/esport",
+          "label": "E-sport"
+        }
+      ]
+    }
   }
 }
