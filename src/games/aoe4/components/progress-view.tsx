@@ -6,7 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { io } from "next/cache";
 import { Flame, Medal, Target, Trophy } from "lucide-react";
-import { GoalSlot } from "@/games/aoe4/components/goal-slot";
+import { GoalPicker } from "@/games/aoe4/components/goal-picker";
 import { myProfiles } from "@/games/aoe4/my-profiles";
 import { MyProfileHeader } from "@/games/aoe4/components/my-profile-header";
 import { mergeGames, parseProfileIds, type AccountGame } from "@/games/aoe4/aoe4world/accounts";
@@ -31,6 +31,7 @@ import {
   coachLine,
   GOAL_HITS,
   goalCatalog,
+  PICKS_MAX,
   streaks,
   weekStart,
   weeklyGoals,
@@ -46,6 +47,7 @@ import { CivMasteries } from "@/games/aoe4/components/civ-masteries";
 import { PersonalGoals } from "@/games/aoe4/components/personal-goals";
 import { currentUser } from "@/core/account/current";
 import { getGoalPicks } from "@/games/aoe4/gamification/personal-goals";
+import { saveWeeklyPicks } from "@/app/[locale]/aoe4/progression/actions";
 import { GamificationHelp } from "@/games/aoe4/components/gamification-help";
 import { BadgeSync } from "@/games/aoe4/components/badge-sync";
 import { AccountSwitch } from "@/games/aoe4/components/account-switch";
@@ -252,13 +254,12 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
   setAnalysisLang(lang);
   const a = assess(baseline, facts);
   const challenge = civChallenge(history);
+  const labelled = challenge && { ...challenge, civilization: civLabel(challenge.civilization, lang) };
   // The player's own picks replace the automatic goals (Martin, 14/12), on their own page only.
   const me = !embedded && !sp.ids ? await currentUser() : null;
   const picks = me ? await getGoalPicks(me.db, me.user.id).catch(() => []) : [];
-  const slots = weeklyGoals(a, week, facts, recent, picks);
-  const goals = slots.filter((g): g is Goal => g !== null);
-  const catalog = me ? goalCatalog(a, facts, recent) : [];
-  const customised = picks.some((p) => p !== "auto");
+  const goals = weeklyGoals(a, week, facts, labelled, recent, picks);
+  const catalog = me ? goalCatalog(a, facts, labelled, recent) : [];
   const s = streaks(history);
   // One pro tip per skill goal, picked for the civilization played the most (knowledge base).
   const topCiv = a.topCivs[0]?.civilization;
@@ -363,26 +364,36 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
         <h2 className="no-pixel flex items-center gap-2 text-lg font-semibold">
           <Target className="size-5 text-brand-text" /> {t("thisWeekSGoals")}</h2>
         <p className="text-sm text-muted-foreground">
-          {customised ? t("picksLead", { hits: GOAL_HITS }) : t("goalsLead", { hits: GOAL_HITS })}
-          {me && <> {t("slotsHint")}</>}</p>
+          {picks.length > 0 ? t("picksLead", { hits: GOAL_HITS }) : t("goalsLead", { hits: GOAL_HITS })}</p>
         <div className="grid gap-3 md:grid-cols-3">
-          {slots.map((g, i) =>
-            me ? (
-              <GoalSlot
-                key={i}
-                index={i}
-                current={picks[i] ?? "auto"}
-                choices={catalog}
-                groups={(["eco", "safety", "onediff"] as const).map((k) => ({ key: k, label: t(`pickGroup.${k}`) }))}
-                labels={{ choose: t("slotChoose"), change: t("slotChange"), auto: t("slotAuto"), autoHelp: t("slotAutoHelp"), none: t("slotNone"), saving: t("slotSaving") }}
-              >
-                {g && <GoalCard g={g} tip={goalTips.get(g.key)} />}
-              </GoalSlot>
-            ) : (
-              g && <GoalCard key={g.key} g={g} tip={goalTips.get(g.key)} />
-            ),
-          )}
+          {goals.map((g) => (
+            <GoalCard key={g.key} g={g} tip={goalTips.get(g.key)} />
+          ))}
         </div>
+        {catalog.length > 0 && (
+          <details className="rounded-xl border bg-card p-4 text-sm">
+            <summary className="cursor-pointer font-medium">{t("pickGoals", { max: PICKS_MAX })}</summary>
+            <form action={saveWeeklyPicks} className="mt-3 space-y-3">
+              <input type="hidden" name="retour" value={lang === "en" ? `/en${PATH}` : PATH} />
+              <p className="text-muted-foreground">{t("pickHelp", { max: PICKS_MAX })}</p>
+              <GoalPicker
+                choices={catalog.map((c) => ({ key: c.key, title: c.title, group: c.group ?? "eco" }))}
+                groups={(["eco", "safety", "onediff", "volume"] as const).map((g) => ({ key: g, label: t(`pickGroup.${g}`) }))}
+                initial={picks.filter((k) => catalog.some((c) => c.key === k))}
+                max={PICKS_MAX}
+                placeholder={t("pickPlaceholder")}
+                addLabel={t("pickAdd")}
+                removeLabel={t("pickRemove")}
+              />
+              <div className="flex flex-wrap gap-2">
+                <button type="submit" className="h-10 rounded-lg bg-brand px-4 font-medium text-on-brand btn-press">{t("picksSave")}</button>
+                {picks.length > 0 && (
+                  <button type="submit" name="auto" value="1" className="h-10 rounded-lg border px-4 font-medium hover:bg-muted">{t("picksAuto")}</button>
+                )}
+              </div>
+            </form>
+          </details>
+        )}
       </section>
 
       {/* Goals the player picks (Martin, 14/12), on their own page only: all their accounts added up. */}

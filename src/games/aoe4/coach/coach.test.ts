@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { AccountGame } from "@/games/aoe4/aoe4world/accounts";
 import type { GameFacts } from "@/games/aoe4/analysis/aoe4";
-import { assess, coachLine, goalCatalog, levelFor, rankPosition, recurringDefects, streaks, weekStart, weeklyGoals } from "./coach";
+import { assess, civChallenge, coachLine, goalCatalog, levelFor, rankPosition, recurringDefects, streaks, weekStart, weeklyGoals } from "./coach";
 import { winnersRange } from "@/games/aoe4/analysis/rank-marks";
 
 let id = 0;
@@ -89,36 +89,36 @@ describe("weeklyGoals", () => {
     f.set(week[0].game.game_id, ranked(ref("v15").med + 1, 0));
     f.set(week[1].game.game_id, ranked(ref("v15").med, 0));
     const base = assess(history, f);
-    const goals = weeklyGoals(base, week, f, history).filter((g) => g !== null);
-    expect(goals.map((g) => g.key)).toEqual(["v15", "vLost20", "pressure"]);
+    const goals = weeklyGoals(base, week, f, civChallenge(history), history);
+    expect(goals.map((g) => g.key)).toEqual(["v15", "vLost20", "civ"]);
     expect(goals[0]).toMatchObject({ title: `${Math.round(ref("v15").med)} villageois à 15:00`, target: 3, progress: 2, done: false });
     expect(goals[0].results).toEqual([false, false, true, true]);
     expect(goals[0].curve?.limit).toBe(Math.round(ref("v15").med));
+    expect(goals[2]).toMatchObject({ title: "15 parties en jin_dynasty", progress: 12, target: 15 });
   });
 
   it("aims at the stronger winners once past the median, and at pressure when the villagers are safe", () => {
     const f = new Map(history.map((g) => [g.game.game_id, ranked(ref("v15").p75 + 2, 0, 6)]));
-    const goals = weeklyGoals(assess(history, f), [], f, history);
+    const goals = weeklyGoals(assess(history, f), [], f, null, history);
     expect(goals[0]).toMatchObject({ key: "v15", title: `${Math.round(ref("v15").p75)} villageois à 15:00` });
     expect(goals[1]).toMatchObject({ key: "pressure", title: "7 villageois adverses tués ou bloqués", progress: 0, results: [] });
   });
 
-  it("falls back to fixed thresholds without a rank, and leaves a card empty when nothing fits (no volume goal)", () => {
+  it("falls back to fixed thresholds without a rank, then a volume goal", () => {
     const f = new Map(history.map((g) => [g.game.game_id, facts()]));
-    expect(weeklyGoals(assess(history, f), [], f, history).map((g) => g?.key ?? null)).toEqual(["bank", "villagers", null]);
-    expect(weeklyGoals(assess(history, new Map()), history.slice(0, 10), new Map())).toEqual([null, null, null]);
+    expect(weeklyGoals(assess(history, f), [], f, null, history).map((g) => g.key)).toEqual(["bank", "volume"]);
+    const goals = weeklyGoals(assess(history, new Map()), history.slice(0, 10), new Map(), null);
+    expect(goals).toEqual([expect.objectContaining({ key: "volume", progress: 10, done: true })]);
   });
 
   it("follows the player's picks first, in their order, and fills a missing one", () => {
     const f = new Map(history.map((g) => [g.game.game_id, ranked(ref("v15").p25 - 5, ref("vLost20").p75 + 3, 8)]));
     const base = assess(history, f);
-    expect(goalCatalog(base, f, history).map((c) => c.key)).toEqual(["v15", "feudal", "vLost20", "pressure", "rating"]);
-    const keys = (slots: string[]) => weeklyGoals(base, [], f, history, slots).map((g) => g?.key ?? null);
-    // Each card keeps its own choice: a goal, empty, or 1DIFF's pick (the economy first when no picked goal covers it).
-    expect(keys(["pressure", "none", "auto"])).toEqual(["pressure", null, "v15"]);
-    expect(keys(["auto", "rating", "auto"])).toEqual(["v15", "rating", "vLost20"]);
-    // "income10" has no data here, and the old volume goals are gone: both cards go back to automatic.
-    expect(keys(["income10", "pressure", "volume"])).toEqual(["v15", "pressure", "vLost20"]);
+    const challenge = civChallenge(history);
+    expect(goalCatalog(base, f, challenge, history).map((c) => c.key)).toEqual(["v15", "feudal", "vLost20", "pressure", "rating", "civ", "volume"]);
+    expect(weeklyGoals(base, [], f, challenge, history, ["volume", "pressure", "civ"]).map((g) => g.key)).toEqual(["volume", "pressure", "civ"]);
+    // "income10" has no data here: an automatic economy goal takes its place.
+    expect(weeklyGoals(base, [], f, challenge, history, ["income10", "pressure"]).map((g) => g.key)).toEqual(["pressure", "v15", "civ"]);
   });
 
   it("offers the 1DIFF goals on villagers, spending, MVP and the town center, from the player's own games", () => {
@@ -128,16 +128,16 @@ describe("weeklyGoals", () => {
     f.set(week[0].game.game_id, facts({ extra: extra({ mvp: true, vLost10: 0, spent: 95 }) }));
     f.set(week[1].game.game_id, facts({ extra: extra({ mvp: true, vLost10: 0, vLost: 5 }) }));
     const base = assess(history, f);
-    const keys = goalCatalog(base, f, history).map((c) => c.key);
+    const keys = goalCatalog(base, f, null, history).map((c) => c.key);
     expect(keys).toEqual(expect.arrayContaining(["spent", "idle", "vLost10", "vLostGame", "rating", "mvp", "impactShare", "aggressor"]));
-    const goals = weeklyGoals(base, week, f, history, ["mvp", "vLost10", "spent"]).filter((g) => g !== null);
+    const goals = weeklyGoals(base, week, f, null, history, ["mvp", "vLost10", "spent"]);
     expect(goals.map((g) => [g.key, g.progress, g.target, g.done])).toEqual([
       ["mvp", 2, 2, true],
       ["vLost10", 2, 3, false],
       ["spent", 1, 3, false],
     ]);
     expect(goals[2].title).toBe("Dépenser 91 % de ce que tu récoltes");
-    expect(weeklyGoals(base, week, f, history, ["vLostGame"])[0]?.title).toBe("Au plus 9 villageois perdus sur la partie");
+    expect(weeklyGoals(base, week, f, null, history, ["vLostGame"])[0].title).toBe("Au plus 9 villageois perdus sur la partie");
   });
 
   it("still finds the faults that come back in the losses", () => {

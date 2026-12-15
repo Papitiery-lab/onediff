@@ -84,8 +84,7 @@ export async function ongoingTournaments(game: PredGame): Promise<string[]> {
     // Running tournaments, then the ones about to start: every tournament found, not only the live ones.
     const d = await aoe4Tournaments();
     // Running tournaments first, then the ones coming up: their matches open as soon as the two sides are known.
-    // Every tournament (Martin, 15/12: "il n'y en a pas tant que ça"), so short C-Tier cups like VES Arena are never left out.
-    return [...(d?.ongoing ?? []), ...(d?.upcoming ?? [])].flatMap((x) => wikiPage(x.url) ?? []);
+    return [...(d?.ongoing ?? []).slice(0, 4), ...(d?.upcoming ?? []).slice(0, 4)].flatMap((x) => wikiPage(x.url) ?? []);
   }
   if (game === "sc2") {
     const d = await sc2Tournaments();

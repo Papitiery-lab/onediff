@@ -44,7 +44,7 @@ function Search_() {
         aria-label={t(open ? "close" : "open")}
         title={t("shortcut")}
         className={cn(
-          "grid size-[38px] place-items-center rounded-full bg-transparent text-foreground transition-colors hover:bg-info-surface hover:text-info-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info",
+          "grid size-[38px] place-items-center rounded-full border border-border bg-card/60 text-foreground transition-[color,border-color,box-shadow] hover:border-info hover:text-info-text",
           open && "border-info text-info-text shadow-[0_0_0_3px_color-mix(in_oklab,var(--info)_25%,transparent)]",
         )}
       >

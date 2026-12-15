@@ -4,17 +4,9 @@
 
 import type { Db } from "@/core/db";
 import type { AccountGame } from "@/games/aoe4/aoe4world/accounts";
-import { isGoalSlot, isPickableGoal, parseSlots, PICKS_MAX, type GoalSlot } from "@/games/aoe4/coach/coach";
+import { isPickableGoal, PICKS_MAX, type PickableGoal } from "@/games/aoe4/coach/coach";
 
-/** Which games count (Martin, 15/12): every mode, 1v1 only, or team games only. */
-export const GOAL_MODES = ["all", "solo", "team"] as const;
-export type GoalMode = (typeof GOAL_MODES)[number];
-export const parseMode = (raw: unknown): GoalMode => (GOAL_MODES as readonly string[]).includes(String(raw)) ? (String(raw) as GoalMode) : "all";
-/** A game kind of aoe4world ("rm_1v1", "qm_3v3", "rm_solo"…) in a goal's mode. */
-export const kindInMode = (kind: string | undefined, mode: GoalMode) =>
-  mode === "all" ? true : (/1v1$|solo$/.test(kind ?? "")) === (mode === "solo");
-
-export type PersonalGoal = { id: string; civ: string; target: number; since: string; mode: GoalMode };
+export type PersonalGoal = { id: string; civ: string; target: number; since: string };
 
 export const GOAL_TARGET_MAX = 1000;
 export const GOAL_TARGET_DEFAULT = 50;
@@ -41,7 +33,7 @@ const LOST_MIN_GAMES = 3;
 export function goalProgress(goal: PersonalGoal, games: AccountGame[], lostByGame: Map<number, number | null>): GoalProgress {
   const from = new Date(goal.since).getTime();
   const own = games
-    .filter((g) => g.me && g.me.civilization === goal.civ && kindInMode(g.game.kind, goal.mode) && new Date(g.game.started_at).getTime() >= from)
+    .filter((g) => g.me && g.me.civilization === goal.civ && new Date(g.game.started_at).getTime() >= from)
     .sort((a, b) => b.game.started_at.localeCompare(a.game.started_at));
   // The goal ends at its target: the games after it are not part of it (the first `target` games count).
   const counted = own.slice(Math.max(0, own.length - goal.target));
@@ -81,12 +73,12 @@ export function parseSince(raw: unknown, now = new Date()): string | null {
   return d.toISOString();
 }
 
-type Row = { id: string; civ: string; target: number; since: string | Date; mode?: string | null };
-const toGoal = (r: Row): PersonalGoal => ({ id: r.id, civ: r.civ, target: Number(r.target), since: new Date(r.since).toISOString(), mode: parseMode(r.mode) });
+type Row = { id: string; civ: string; target: number; since: string | Date };
+const toGoal = (r: Row): PersonalGoal => ({ id: r.id, civ: r.civ, target: Number(r.target), since: new Date(r.since).toISOString() });
 
 export async function listGoals(db: Db, userId: string): Promise<PersonalGoal[]> {
   const rows = await db.query<Row>(
-    `SELECT id, civ, target, since, mode FROM user_goals WHERE user_id = $1 AND game = 'aoe4' ORDER BY created_at`,
+    `SELECT id, civ, target, since FROM user_goals WHERE user_id = $1 AND game = 'aoe4' ORDER BY created_at`,
     [userId],
   );
   return rows.map(toGoal);
@@ -95,12 +87,11 @@ export async function listGoals(db: Db, userId: string): Promise<PersonalGoal[]>
 export async function addGoal(db: Db, userId: string, goal: Omit<PersonalGoal, "id">): Promise<boolean> {
   const [{ n }] = await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM user_goals WHERE user_id = $1 AND game = 'aoe4'`, [userId]);
   if (Number(n) >= GOALS_MAX) return false;
-  await db.query(`INSERT INTO user_goals (user_id, game, kind, civ, target, since, mode) VALUES ($1, 'aoe4', 'civ_games', $2, $3, $4, $5)`, [
+  await db.query(`INSERT INTO user_goals (user_id, game, kind, civ, target, since) VALUES ($1, 'aoe4', 'civ_games', $2, $3, $4)`, [
     userId,
     goal.civ,
     goal.target,
     goal.since,
-    goal.mode,
   ]);
   return true;
 }
@@ -109,29 +100,26 @@ export async function removeGoal(db: Db, userId: string, id: string): Promise<vo
   await db.query(`DELETE FROM user_goals WHERE user_id = $1 AND id::text = $2`, [userId, id]);
 }
 
-/** The 3 weekly cards as the player set them (Martin, 15/12): a goal, "auto" or "none"; nothing saved = all "auto". */
-export async function getGoalPicks(db: Db, userId: string): Promise<GoalSlot[]> {
+/** The weekly goals the player picked (empty: automatic goals). */
+export async function getGoalPicks(db: Db, userId: string): Promise<PickableGoal[]> {
   const rows = await db.query<{ keys: string }>(`SELECT keys FROM user_goal_picks WHERE user_id = $1 AND game = 'aoe4'`, [userId]);
-  return parseSlots(rows[0]?.keys.split(",") ?? []);
+  return parsePicks(rows[0]?.keys.split(",") ?? []);
 }
 
-/** Saves the 3 cards; all "auto" means back to the automatic goals. */
-export async function saveGoalPicks(db: Db, userId: string, slots: GoalSlot[]): Promise<void> {
-  const clean = parseSlots(slots);
-  if (clean.every((s) => s === "auto")) {
+/** Saves the picks; none means back to the automatic goals. */
+export async function saveGoalPicks(db: Db, userId: string, picks: PickableGoal[]): Promise<void> {
+  if (picks.length === 0) {
     await db.query(`DELETE FROM user_goal_picks WHERE user_id = $1 AND game = 'aoe4'`, [userId]);
     return;
   }
   await db.query(
     `INSERT INTO user_goal_picks (user_id, game, keys) VALUES ($1, 'aoe4', $2)
      ON CONFLICT (user_id, game) DO UPDATE SET keys = EXCLUDED.keys, updated_at = now()`,
-    [userId, clean.join(",")],
+    [userId, picks.join(",")],
   );
 }
 
-/** Puts one card's choice (index 0 to 2); the same goal on another card moves here, that card goes back to "auto". */
-export function setSlot(slots: GoalSlot[], index: number, value: unknown): GoalSlot[] {
-  const out = parseSlots(slots);
-  if (!Number.isInteger(index) || index < 0 || index >= PICKS_MAX || !isGoalSlot(value)) return out;
-  return out.map((s, i) => (i === index ? value : s === value && isPickableGoal(value) ? "auto" : s));
+/** Known keys only, no repeats, at most PICKS_MAX, in the given order. */
+export function parsePicks(raw: unknown[]): PickableGoal[] {
+  return [...new Set(raw.map(String).filter(isPickableGoal))].slice(0, PICKS_MAX);
 }
