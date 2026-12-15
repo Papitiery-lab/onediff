@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import { isMembersPath } from "@/core/site/invite-gate";
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/core/site/url";
@@ -6,6 +7,8 @@ import { CIV_GUIDE } from "@/games/aoe4/data/civ-guide";
 import { HEROES } from "@/games/hots/model";
 import { KINDS } from "@/games/aoe4/data/catalog";
 import { proProfileIds } from "@/esport/pro-paths";
+import { publicProfileIds } from "@/core/account/store";
+import { getDb } from "@/core/db";
 import { ALL_ENTRIES, entryHref } from "@/games/dow4/codex";
 
 /**
@@ -128,9 +131,18 @@ const isOpen = (path: string) => !isMembersPath(path) && WAITING.every(([p, open
 // Date of this build: pages change with each deploy, so crawlers know when to come back (audit 14/12).
 const BUILT = new Date();
 
+/** Profiles their owner made public; read again every hour, so a new one reaches search engines without a deploy. */
+async function openProfiles(): Promise<number[]> {
+  "use cache";
+  cacheLife("hours");
+  const db = await getDb().catch(() => null);
+  return db ? publicProfileIds(db, "aoe4").catch(() => []) : [];
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
-  const pros = (await proProfileIds()).map((id) => `/aoe4/joueurs/${id}`);
+  // Pros and the players who made their profile public (Martin, 15/12), each listed once.
+  const pros = [...new Set([...(await proProfileIds()), ...(await openProfiles().catch(() => [] as number[]))])].map((id) => `/aoe4/joueurs/${id}`);
   return [...SITEMAP_PATHS, ...ENCYCLOPEDIA_PATHS, ...pros].filter(isOpen).map((path) => ({
     url: `${base}${path || "/"}`,
     lastModified: BUILT,

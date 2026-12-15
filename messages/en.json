@@ -234,12 +234,15 @@
     "buildOrder": "Build order",
     "eachPlayerInDetail": "Each player in detail",
     "armiesByAgeWhatWas": "Armies by age: what was done, what should have been done",
-    "eachUnitIsJudgedAgainst": "Each unit is judged against the opposing army at the same age, with equal resources.",
+    "eachUnitIsJudgedAgainst": "Each unit is judged against the enemy army at the same age, for the same resources. The ideal army mixes the civ's best answers.",
     "winsTheTrade": "wins the trade",
     "losesTheTrade": "loses the trade",
     "whatWasDone": "What was done",
     "noMilitaryUnit": "No military unit",
-    "whatShouldHaveBeenDone": "What should have been done"
+    "facing": "Facing:",
+    "noEnemyArmy": "No army in front at this age.",
+    "idealArmy": "Ideal army against it",
+    "winningShare": "Army that holds the trade"
   },
   "EsportMatch": {
     "toBeDecided": "To be decided",
@@ -958,6 +961,9 @@
     },
     "removed": "{name} removed",
     "verifiedBy": "Verified by {platform}",
+    "publicProfileOn": "Public profile: shown on Google",
+    "publicProfileOff": "Private profile: hidden from Google",
+    "publicProfileHelp": "A public profile can show up on Google and other search engines, with your games and statistics. Only your verified accounts (Steam) can be made public, and you can turn it off at any time.",
     "unverifiedOn": "{platform}, not verified",
     "platforms": "Platforms",
     "platformSoon": "Soon",
