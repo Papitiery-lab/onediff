@@ -23,7 +23,7 @@ import { cn } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Predictions");
-  return autoSeo("/pronostics", t("metaTitle"));
+  return { ...(await autoSeo("/pronostics", t("metaTitle"))), description: t("pitch") };
 }
 
 const BADGE_TONE: Record<string, string> = {

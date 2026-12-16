@@ -1,8 +1,8 @@
 {
 "meta": {
-"generated": "2026-12-14",
+"generated": "2026-12-16",
 "source": "branche savoir-videos, knowledge/raw/aoe4",
-"count": 2919
+"count": 3066
 },
 "videos": [
 {
@@ -3196,6 +3196,132 @@
 "title": "Jeando Gaming",
 "streamed": "",
 "channel": "Jeando Gaming"
+},
+{
+"id": "kDULbyIFKB8",
+"url": "https://www.youtube.com/watch?v=kDULbyIFKB8",
+"title": "beastyqt",
+"streamed": "",
+"channel": "beastyqt"
+},
+{
+"id": "VAJOxh9D3A4",
+"url": "https://www.youtube.com/watch?v=VAJOxh9D3A4",
+"title": "cabane-de-ruon",
+"streamed": "",
+"channel": "cabane-de-ruon"
+},
+{
+"id": "rSVT5ip73pM",
+"url": "https://www.youtube.com/watch?v=rSVT5ip73pM",
+"title": "marinelord",
+"streamed": "",
+"channel": "marinelord"
+},
+{
+"id": "zMBBXlx29JA",
+"url": "https://www.youtube.com/watch?v=zMBBXlx29JA",
+"title": "jeando-tutos",
+"streamed": "",
+"channel": "jeando-tutos"
+},
+{
+"id": "4Sk6QJvMKQw",
+"url": "https://www.youtube.com/watch?v=4Sk6QJvMKQw",
+"title": "jeando-tutos",
+"streamed": "",
+"channel": "jeando-tutos"
+},
+{
+"id": "eHln0ZOY9v8",
+"url": "https://www.youtube.com/watch?v=eHln0ZOY9v8",
+"title": "valdy",
+"streamed": "",
+"channel": "valdy"
+},
+{
+"id": "f_JjnE5oAnU",
+"url": "https://www.youtube.com/watch?v=f_JjnE5oAnU",
+"title": "giveuanxiety",
+"streamed": "",
+"channel": "giveuanxiety"
+},
+{
+"id": "2ukSZzXr6X4",
+"url": "https://www.youtube.com/watch?v=2ukSZzXr6X4",
+"title": "VES AoE",
+"streamed": "",
+"channel": "VES AoE"
+},
+{
+"id": "9XvyQRmVZn4",
+"url": "https://www.youtube.com/watch?v=9XvyQRmVZn4",
+"title": "VES AoE",
+"streamed": "",
+"channel": "VES AoE"
+},
+{
+"id": "4_tNuxVDR10",
+"url": "https://www.youtube.com/watch?v=4_tNuxVDR10",
+"title": "VES AoE",
+"streamed": "",
+"channel": "VES AoE"
+},
+{
+"id": "DiEzjx29YTE",
+"url": "https://www.youtube.com/watch?v=DiEzjx29YTE",
+"title": "VES AoE",
+"streamed": "",
+"channel": "VES AoE"
+},
+{
+"id": "BCRvvnmMaY4",
+"url": "https://www.youtube.com/watch?v=BCRvvnmMaY4",
+"title": "VES AoE",
+"streamed": "",
+"channel": "VES AoE"
+},
+{
+"id": "DgtQViNUQ3Q",
+"url": "https://www.youtube.com/watch?v=DgtQViNUQ3Q",
+"title": "VES AoE",
+"streamed": "",
+"channel": "VES AoE"
+},
+{
+"id": "TMpwXFqCyuQ",
+"url": "https://www.youtube.com/watch?v=TMpwXFqCyuQ",
+"title": "VES AoE",
+"streamed": "",
+"channel": "VES AoE"
+},
+{
+"id": "_2v6eaIikbo",
+"url": "https://www.youtube.com/watch?v=_2v6eaIikbo",
+"title": "VES AoE",
+"streamed": "",
+"channel": "VES AoE"
+},
+{
+"id": "dKq5qE4KRco",
+"url": "https://www.youtube.com/watch?v=dKq5qE4KRco",
+"title": "VES AoE",
+"streamed": "",
+"channel": "VES AoE"
+},
+{
+"id": "5exXcyLaiZk",
+"url": "https://www.youtube.com/watch?v=5exXcyLaiZk",
+"title": "VES AoE",
+"streamed": "",
+"channel": "VES AoE"
+},
+{
+"id": "UAfl0KS_2qo",
+"url": "https://www.youtube.com/watch?v=UAfl0KS_2qo",
+"title": "VES AoE",
+"streamed": "",
+"channel": "VES AoE"
 }
 ],
 "insights": [
@@ -54375,6 +54501,2630 @@
 "map": null,
 "fr": "Japonais : engager la mêlée au bon moment. Envoyer d'abord la cavalerie sur les archers pour forcer l'adversaire à reculer ses piquiers, puis lancer les shinobi à ce moment. Le porte-bannière qui renforce le corps à corps profite aussi aux shinobi.",
 "en": "Send cavalry at the archers first to force the opponent to pull back his spearmen, then dash the shinobi in at that moment. The melee banner bearer also buffs shinobi.",
+"level": "high"
+},
+{
+"id": "kDULbyIFKB8-c01",
+"video": "kDULbyIFKB8",
+"link": "https://www.youtube.com/watch?v=kDULbyIFKB8",
+"who": "beastyqt",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [],
+"vs": [
+"jeanne_darc",
+"malians"
+],
+"map": null,
+"fr": "Contre Maliens : rush lanciers et tour sur l'or. Contre les Maliens, Beasty ouvre avec des lanciers et une tour sur l'or adverse pour couper son revenu en or. Il construit avec cinq villageois pour pouvoir les abriter dans la tour et détruit d'abord la mine d'or puis les maisons éloignées. Envoyer trois ou quatre villageois au bois dès le début pour la tour, la maison puis le camp de mineur → Produire des lanciers tout de suite et les envoyer chez l'adversaire → Poser une tour près de son or avec cinq villageois (la tour en abrite cinq), sans forcément envoyer Jeanne → Viser d'abord sa mine d'or (pit mine malienne) pour couper l'or, puis brûler les maisons les plus éloignées de la tour avant que ses archers n'arrivent → Passer l'âge 2 avec l'École de cavalerie, deux villageois et Jeanne, puis prendre les améliorations économiques et continuer la pression",
+"en": "Against Malians, Beasty opens with spearmen and a tower on the enemy gold to cut his gold income. He builds with five villagers so they fit in the tower, and kills the pit mine first, then the far houses.",
+"level": "high"
+},
+{
+"id": "kDULbyIFKB8-c02",
+"video": "kDULbyIFKB8",
+"link": "https://www.youtube.com/watch?v=kDULbyIFKB8",
+"who": "beastyqt",
+"kind": "creator",
+"topics": [],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Construire avec Jeanne pour l'expérience. Faire construire les bâtiments par Jeanne villageoise : elle gagne plus d'expérience en construisant qu'en récoltant. Envoyer Jeanne elle-même faire une tour chez l'adversaire lui fait perdre de l'expérience pendant le trajet.",
+"en": "Have villager Jeanne build your structures: she earns more experience building than gathering. Sending Jeanne herself across the map for a tower rush wastes experience during the walk.",
+"level": "low"
+},
+{
+"id": "kDULbyIFKB8-c03",
+"video": "kDULbyIFKB8",
+"link": "https://www.youtube.com/watch?v=kDULbyIFKB8",
+"who": "beastyqt",
+"kind": "creator",
+"topics": [
+"production"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Où poser la Consécration. Beasty préfère consacrer le centre-ville, qui produit toujours des villageois, plutôt que des écuries qui peuvent rester vides après une transition. Une première écurie peut être consacrée, mais si on quitte les chevaliers la consécration est perdue. Construire ses bâtiments de production près du centre-ville ou à l'arrière pour ne pas perdre leur bonus s'ils sont brûlés.",
+"en": "Beasty prefers to consecrate the town center, which always produces villagers, over stables that may sit idle after a transition. The first stable is fine, but leaving knights wastes it. Build production buildings near the TC or in the back so they are not torched and lose the buff.",
+"level": "mid"
+},
+{
+"id": "kDULbyIFKB8-c04",
+"video": "kDULbyIFKB8",
+"link": "https://www.youtube.com/watch?v=kDULbyIFKB8",
+"who": "beastyqt",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [],
+"vs": [
+"jeanne_darc",
+"malians"
+],
+"map": null,
+"fr": "Contre Maliens : passer à hommes d'armes et archers. Contre les Maliens, Beasty arrête les chevaliers pour des hommes d'armes consacrés, qui encaissent, et beaucoup d'archers, qui tuent. Il préfère des hommes d'armes nombreux aux unités de Jeanne (160 nourriture 40 or contre 100 nourriture 20 or). Consacrer la caserne pour rendre les hommes d'armes très bon marché en nourriture → Monter à trois camps de tir à l'arc pour des archers en masse → Garder quelques lanciers, utiles tant que l'adversaire n'a pas d'archers → Passer l'âge 3 avec l'Hôtel de guilde puis produire hommes d'armes et archers améliorés, sans chevaliers",
+"en": "Against Malians, Beasty drops knights for consecrated men-at-arms to tank and many archers to deal damage. He prefers many men-at-arms over Jeanne's units (160 food 40 gold versus 100 food 20 gold).",
+"level": "high"
+},
+{
+"id": "kDULbyIFKB8-c05",
+"video": "kDULbyIFKB8",
+"link": "https://www.youtube.com/watch?v=kDULbyIFKB8",
+"who": "beastyqt",
+"kind": "creator",
+"topics": [
+"counter"
+],
+"civs": [],
+"vs": [
+"jeanne_darc",
+"mongols"
+],
+"map": null,
+"fr": "Contre Mongols : punir la tour en attaquant l'ovoo. Contre une tour mongole, il faut contre-attaquer l'ovoo ou l'or adverse plutôt que défendre. Le Mongol est faible dans un long âge 2, et défendre donne de l'expérience à Jeanne. Ne pas paniquer et ne pas passer l'âge précipitamment face à une tour : elle sera posée de toute façon → Supprimer soi-même le camp menacé pour que l'adversaire ne gagne pas d'or de pillage → Envoyer ses unités de l'autre côté de la carte attaquer l'ovoo ou l'or mongol → Si le Mongol défend, Jeanne gagne de l'expérience ; prolonger l'âge 2, où le Mongol est faible → Faire quelques lanciers contre les kheshigs, puis passer à chevaliers et archers",
+"en": "Against a Mongol tower rush, counter-attack the ovoo or the enemy gold instead of defending. Mongols are weak in a long Feudal Age, and defending feeds Jeanne experience.",
+"level": "mid"
+},
+{
+"id": "kDULbyIFKB8-c06",
+"video": "kDULbyIFKB8",
+"link": "https://www.youtube.com/watch?v=kDULbyIFKB8",
+"who": "beastyqt",
+"kind": "creator",
+"topics": [
+"counter"
+],
+"civs": [],
+"vs": [
+"ayyubids",
+"jeanne_darc"
+],
+"map": null,
+"fr": "Contre Ayyoubides : lanciers, refus d'or et bélier. Les Ayyoubides contrent naturellement Jeanne (chameaux, passage rapide à l'âge 3, meilleure économie). Il faut repérer leur plan, refuser leur or et leur nourriture et prévoir des lanciers contre les chameaux. Surveiller s'il passe vite l'âge 3 : contre les chameaux lanciers, les chevaliers de l'âge 2 ne suffisent pas, prévoir une caserne → Monter un bon nombre d'archers contre les pillards du désert, peu nombreux ils perdent → Pendant son passage d'âge, pousser avec un bélier (Jeanne peut en construire) et refuser son or → Le priver d'or et de nourriture, puis passer à lanciers et arbalétriers",
+"en": "Ayyubids naturally counter Jeanne (camels, fast Castle, better economy). Scout their plan, deny their gold and food, and prepare spearmen against camels.",
+"level": "high"
+},
+{
+"id": "kDULbyIFKB8-c07",
+"video": "kDULbyIFKB8",
+"link": "https://www.youtube.com/watch?v=kDULbyIFKB8",
+"who": "beastyqt",
+"kind": "creator",
+"topics": [],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Hôtel de guilde plutôt qu'Institut royal. L'Institut royal n'a de sens que pour finir la partie à l'âge 3 : il devient inutile à l'âge 4. L'Hôtel de guilde accumule de la nourriture qui sert à passer l'âge 4, puis on le règle sur or ou pierre. La pierre y est produite deux fois moins vite.",
+"en": "The Royal Institute only makes sense to end the game in Castle Age; it is useless in Imperial. The Guild Hall stacks food used to age up to Imperial, then you switch it to gold or stone. Stone is generated 50% slower.",
+"level": "mid"
+},
+{
+"id": "kDULbyIFKB8-c08",
+"video": "kDULbyIFKB8",
+"link": "https://www.youtube.com/watch?v=kDULbyIFKB8",
+"who": "beastyqt",
+"kind": "creator",
+"topics": [
+"counter",
+"defense"
+],
+"civs": [],
+"vs": [
+"french",
+"jeanne_darc"
+],
+"map": null,
+"fr": "Miroir contre Français : chevaliers et caserne pour ralentir. Face aux Français, qui sortent plus de chevaliers plus vite, Beasty ralentit la partie avec des lanciers et des murs. Ensuite, ses unités moins chères prennent l'avantage sur la durée. Accepter que le Français aura plus de chevaliers, et plus tôt → Ouvrir chevaliers plus caserne (lanciers) pour ralentir la partie → Murer pour l'empêcher de tourner autour de la base → Un archer aide à achever les chevaliers blessés → Une fois la partie ralentie, revenir à beaucoup de chevaliers",
+"en": "Against French, who get more knights sooner, Beasty slows the game with spearmen and walls. Then his cheaper units win over time.",
+"level": "high"
+},
+{
+"id": "kDULbyIFKB8-c09",
+"video": "kDULbyIFKB8",
+"link": "https://www.youtube.com/watch?v=kDULbyIFKB8",
+"who": "beastyqt",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [],
+"vs": [
+"english",
+"jeanne_darc"
+],
+"map": null,
+"fr": "Contre Anglais à deux centres-villes : commerce. Contre l'Anglais en deux centres-villes, Beasty fait du commerce : ses marchands remplacent un second centre-ville. Le commerce oblige l'adversaire à attaquer, ce qui donne de l'expérience à Jeanne. Passer l'âge 2 avec la Chambre de commerce → Rechercher la foresterie tout de suite, puis techniques de survie et brouette : chaque amélioration économique donne un marchand gratuit → Prolonger la route commerciale au maximum dès que possible → Repérer combien de villageois il met à l'or pour savoir s'il passe vite l'âge 3 → S'il passe l'âge 3 sans armée : forge, +1 armure à distance, puis plonger avec beaucoup de chevaliers pendant son passage d'âge → Faire un monastère pour lui refuser les reliques, puis Hôtel de guilde",
+"en": "Against two-TC English, Beasty trades: traders replace a second town center. Trading forces the opponent to attack, feeding Jeanne experience.",
+"level": "high"
+},
+{
+"id": "kDULbyIFKB8-c10",
+"video": "kDULbyIFKB8",
+"link": "https://www.youtube.com/watch?v=kDULbyIFKB8",
+"who": "beastyqt",
+"kind": "creator",
+"topics": [
+"economy"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Moins de villageois nécessaires. Comme les unités consacrées coûtent 25 % de nourriture en moins, Jeanne d'Arc a besoin de moins de villageois : environ 35 à 42 là où d'autres civilisations en veulent 50 à 60.",
+"en": "Since consecrated units cost 25% less food, Jeanne d'Arc needs fewer villagers: about 35 to 42 where other civs want 50 to 60.",
+"level": "mid"
+},
+{
+"id": "kDULbyIFKB8-c11",
+"video": "kDULbyIFKB8",
+"link": "https://www.youtube.com/watch?v=kDULbyIFKB8",
+"who": "beastyqt",
+"kind": "creator",
+"topics": [],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Racheter Jeanne pour recharger ses capacités. Les capacités de Jeanne, dont la Consécration, ne se rechargent pas pendant qu'elle est morte : il faut la racheter rapidement. La Compagnie d'ordonnance, qui réduit aussi l'or et le bois des unités consacrées, est à prendre vite quand on a beaucoup de bâtiments consacrés.",
+"en": "Jeanne's abilities, including Consecration, do not recharge while she is dead: buy her back quickly. Ordinance Company, which also cuts gold and wood cost of consecrated units, is worth getting early with many consecrated buildings.",
+"level": "mid"
+},
+{
+"id": "kDULbyIFKB8-c12",
+"video": "kDULbyIFKB8",
+"link": "https://www.youtube.com/watch?v=kDULbyIFKB8",
+"who": "beastyqt",
+"kind": "creator",
+"topics": [
+"counter"
+],
+"civs": [],
+"vs": [
+"byzantines",
+"jeanne_darc"
+],
+"map": null,
+"fr": "Contre Byzantins : beaucoup d'archers. C'est l'un des matchs les plus durs : le Byzantin choisit ses mercenaires selon la Jeanne choisie. Il faut exceptionnellement sur-produire les archers pour tuer ses unités mercenaires, que le Byzantin ne peut pas produire sans fin. Prévoir environ deux écuries et quatre camps de tir à l'arc → Faire assez d'archers pour tuer d'un coup les lanceurs de javelots ou les archers mercenaires → Une fois ces mercenaires morts, les chevaliers s'occupent du reste",
+"en": "One of the hardest matchups: the Byzantine picks mercenaries depending on your Jeanne choice. Exceptionally overproduce archers to kill his mercenary units, which he cannot make endlessly.",
+"level": "high"
+},
+{
+"id": "kDULbyIFKB8-c13",
+"video": "kDULbyIFKB8",
+"link": "https://www.youtube.com/watch?v=kDULbyIFKB8",
+"who": "beastyqt",
+"kind": "creator",
+"topics": [],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Matchs difficiles et faciles pour Jeanne. Matchs durs selon Beasty : Byzantins, Ayyoubides, Saint-Empire, Maliens et Ordre du Dragon (unités dures à tuer qui frappent fort). Matchs favorables : Mongols, Délhi (se battre à l'âge 2), Anglais. Contre les Ottomans, faire hommes d'armes et arbalétriers et choisir Jeanne à distance pour abattre les engins de siège.",
+"en": "Hard matchups per Beasty: Byzantines, Ayyubids, HRE, Malians and Order of the Dragon (tough, hard-hitting units). Good ones: Mongols, Delhi (fight in Feudal), English. Against Ottomans, go men-at-arms and crossbows and pick ranged Jeanne to snipe siege.",
+"level": "mid"
+},
+{
+"id": "VAJOxh9D3A4-c01",
+"video": "VAJOxh9D3A4",
+"link": "https://www.youtube.com/watch?v=VAJOxh9D3A4",
+"who": "cabane-de-ruon",
+"kind": "creator",
+"topics": [
+"build",
+"scouting"
+],
+"civs": [],
+"vs": [
+"byzantines"
+],
+"map": null,
+"fr": "Affamer l'adversaire en volant les moutons. Sur une carte riche en moutons, quand l'adversaire a tout à portée de son centre-ville, on peut l'affamer en prenant tous les moutons avec deux éclaireurs. Il doit passer aux fermes trop tôt et perd du bois pour son armée. Quand la base adverse est compacte et difficile à harceler, produire un deuxième éclaireur → Ramener tous les moutons de la carte avant l'adversaire → Une fois ses baies finies, il doit sortir ou passer aux fermes tôt → Le bois qu'il met dans les fermes ne va pas dans son armée : on a plus d'unités que lui",
+"en": "On a sheep-heavy map, when the opponent has everything near his TC, starve him by taking all sheep with two scouts. He must farm early and loses wood for his army.",
+"level": "mid"
+},
+{
+"id": "VAJOxh9D3A4-c02",
+"video": "VAJOxh9D3A4",
+"link": "https://www.youtube.com/watch?v=VAJOxh9D3A4",
+"who": "cabane-de-ruon",
+"kind": "creator",
+"topics": [
+"build",
+"raid"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Plan simple : chevaliers et archers, agression permanente. Pour Cabane de Ruon, Jeanne se joue avec deux unités, chevaliers et archers, et de l'agression permanente. La macro reste simple, l'exigence est la micro et l'activité. Passer l'âge 2 avec l'École de cavalerie construite par Jeanne villageoise, sans commerce ni second centre-ville → Sortir un chevalier dès l'âge 2 et harceler les villageois isolés avec Jeanne, chevaliers et éclaireurs → Laisser Jeanne gérer les premiers lanciers, puis ajouter des archers quand ils deviennent nombreux → Équilibrer l'économie pour produire sans arrêt chevaliers et archers → Pas de béliers : détruire les bâtiments hors de portée du centre-ville et attendre que l'adversaire sorte",
+"en": "For Cabane de Ruon, Jeanne is played with two units, knights and archers, and constant aggression. Macro stays simple; the demand is micro and activity.",
+"level": "low"
+},
+{
+"id": "VAJOxh9D3A4-c03",
+"video": "VAJOxh9D3A4",
+"link": "https://www.youtube.com/watch?v=VAJOxh9D3A4",
+"who": "cabane-de-ruon",
+"kind": "creator",
+"topics": [
+"micro",
+"mistake"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Feinte de charge sur les lanciers. Quand les lanciers adverses se mettent en position pour contrer les chevaliers, faire reculer les chevaliers aussitôt : les lanciers restent exposés aux archers. Envoyer Jeanne devant avec son coup de zone et charger derrière elle avec les chevaliers.",
+"en": "When enemy spearmen brace for your knights, pull the knights back at once: the spearmen stay exposed to your archers. Send Jeanne in front with her area attack and charge behind her with knights.",
+"level": "mid"
+},
+{
+"id": "VAJOxh9D3A4-c04",
+"video": "VAJOxh9D3A4",
+"link": "https://www.youtube.com/watch?v=VAJOxh9D3A4",
+"who": "cabane-de-ruon",
+"kind": "creator",
+"topics": [
+"economy"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Moins de nourriture que les Français. Jeanne d'Arc n'a pas le bonus français de production rapide des villageois : il faut donc moins de nourriture pour le centre-ville. Elle gagne de l'expérience en tuant des unités et des sangliers.",
+"en": "Jeanne d'Arc lacks the French faster villager production bonus, so the town center needs less food. She gains experience by killing units and boars.",
+"level": "low"
+},
+{
+"id": "VAJOxh9D3A4-c05",
+"video": "VAJOxh9D3A4",
+"link": "https://www.youtube.com/watch?v=VAJOxh9D3A4",
+"who": "cabane-de-ruon",
+"kind": "creator",
+"topics": [
+"micro"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Groupes de contrôle séparés. Mettre les chevaliers, les archers et le reste sur des groupes de contrôle différents rend la micro bien plus efficace. Toujours se battre : même un combat perdu en apparence donne de l'expérience à Jeanne.",
+"en": "Put knights, archers and the rest on separate control groups for much better micro. Keep fighting: even a seemingly lost fight gives Jeanne experience.",
+"level": "low"
+},
+{
+"id": "VAJOxh9D3A4-c06",
+"video": "VAJOxh9D3A4",
+"link": "https://www.youtube.com/watch?v=VAJOxh9D3A4",
+"who": "cabane-de-ruon",
+"kind": "creator",
+"topics": [],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Jeanne niveau 3 à l'âge 2. Au niveau 3, Jeanne peut appeler des hommes d'armes, que peu d'unités de l'âge 2 battent hormis beaucoup d'archers. Si l'adversaire est bloqué chez lui, on peut prendre les ressources extérieures de la carte.",
+"en": "At level 3, Jeanne can summon men-at-arms, which few Feudal units beat apart from many archers. If the opponent is stuck at home, take the outer map resources.",
+"level": "mid"
+},
+{
+"id": "rSVT5ip73pM-c01",
+"video": "rSVT5ip73pM",
+"link": "https://www.youtube.com/watch?v=rSVT5ip73pM",
+"who": "marinelord",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Ouverture brouette puis éclaireurs professionnels. Marinelord ouvre avec un moulin et une brouette précoce, passe l'âge avec Jeanne et un villageois puis vise les Éclaireurs professionnels. À l'âge 2, chevalier d'abord, puis éclaireurs pour une économie de nourriture énorme. Premier villageois sur les moutons ; Jeanne construit un moulin puis aide au camp de mineur, puis une maison → Quatre villageois au bois pour la maison → Répartition 7 nourriture, 2 or puis monter à 4 à l'or pour une brouette rapide → Passer l'âge 2 avec Jeanne et un villageois, en gardant trois villageois à l'or → Mettre trois villageois de la nourriture au bois, monter à quatre ou cinq au bois : camp de bûcheron, maison, Éclaireurs professionnels → À l'âge 2 : un chevalier puis des éclaireurs, et envoyer Jeanne niveau 2 tuer le sanglier → Garder un équilibre proche de 50/50 nourriture et or avec cerfs et sanglier",
+"en": "Marinelord opens with a mill and early wheelbarrow, ages up with Jeanne plus one villager and goes Professional Scouts. In Feudal, a knight first, then scouts for huge food income.",
+"level": "high"
+},
+{
+"id": "rSVT5ip73pM-c02",
+"video": "rSVT5ip73pM",
+"link": "https://www.youtube.com/watch?v=rSVT5ip73pM",
+"who": "marinelord",
+"kind": "creator",
+"topics": [],
+"civs": [],
+"vs": [
+"french",
+"jeanne_darc"
+],
+"map": null,
+"fr": "Jeanne au corps à corps sauf contre Français. Marinelord prend presque toujours Jeanne au corps à corps, la version à distance étant risquée. Seule exception : contre Français et en miroir, où la Jeanne archère achève très bien les chevaliers à moitié de vie.",
+"en": "Marinelord nearly always picks melee Jeanne; ranged is risky. Only exception: against French and in the mirror, where archer Jeanne snipes half-health knights.",
+"level": "mid"
+},
+{
+"id": "rSVT5ip73pM-c03",
+"video": "rSVT5ip73pM",
+"link": "https://www.youtube.com/watch?v=rSVT5ip73pM",
+"who": "marinelord",
+"kind": "creator",
+"topics": [
+"economy"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Équilibre nourriture/or et consécration des écuries. Avec cerfs et sanglier, viser 50/50 entre nourriture et or ; sur les moutons, mettre un peu plus à la nourriture. Consacrer d'abord les écuries (les trois premières), le centre-ville seulement en quatrième. On se fait surtout harceler sur l'or, donc garder un peu de marge en or.",
+"en": "With deer and boar, aim for 50/50 food and gold; on sheep, a bit more on food. Consecrate stables first (the first three), the TC only fourth. Raids usually hit gold, so keep some gold margin.",
+"level": "mid"
+},
+{
+"id": "rSVT5ip73pM-c04",
+"video": "rSVT5ip73pM",
+"link": "https://www.youtube.com/watch?v=rSVT5ip73pM",
+"who": "marinelord",
+"kind": "creator",
+"topics": [
+"micro",
+"mistake"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Déclencher la charge des chevaliers. Un clic droit sur une unité au contact ne déclenche pas la charge. Cliquer une cible éloignée, par exemple des villageois derrière les lanciers, pour que les chevaliers chargent. Reculer au moment où les lanciers se préparent, puis recharger une fois leur parade utilisée.",
+"en": "Right-clicking a unit in contact does not trigger the charge. Click a far target, such as villagers behind the spearmen, so knights charge. Pull back as spearmen brace, then charge again once their brace is used.",
+"level": "mid"
+},
+{
+"id": "rSVT5ip73pM-c05",
+"video": "rSVT5ip73pM",
+"link": "https://www.youtube.com/watch?v=rSVT5ip73pM",
+"who": "marinelord",
+"kind": "creator",
+"topics": [
+"build",
+"raid"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Face à beaucoup de lanciers : raids ou archers. Contre une masse de lanciers, Marinelord préfère contourner l'armée et frapper l'économie avec les chevaliers. Sinon, une dizaine d'archers suffit pour viser les lanciers. Ignorer le combat et aller frapper l'or, les baies ou les autres ressources → Rester groupé et ne jamais suicider l'armée → Autre option : un seul camp de tir à l'arc et une dizaine d'archers pour tuer les lanciers un par un → Perdre Jeanne n'est pas grave si on a tué beaucoup d'armée : mieux vaut perdre Jeanne que des chevaliers",
+"en": "Against a spearman mass, Marinelord prefers going around the army and hitting the economy with knights. Otherwise, about ten archers are enough to focus spearmen.",
+"level": "mid"
+},
+{
+"id": "rSVT5ip73pM-c06",
+"video": "rSVT5ip73pM",
+"link": "https://www.youtube.com/watch?v=rSVT5ip73pM",
+"who": "marinelord",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Passage à l'âge 3 : Institut royal et tout dedans. Avec ce style tout chevaliers, Marinelord passe l'âge 3 avec l'Institut royal et joue l'attaque totale. Il attaque vraiment quand Jeanne atteint le niveau 3. Passer l'âge 3 avec l'Institut royal → Prendre toutes les améliorations chères de la civilisation → Faire l'horticulture une fois les cerfs finis → Tours ou petit mur sur l'or secondaire si besoin → Quand Jeanne atteint le niveau 3, attaquer franchement",
+"en": "With this all-knight style, Marinelord goes Royal Institute in Castle Age and plays all-in. He commits fully once Jeanne reaches level 3.",
+"level": "high"
+},
+{
+"id": "zMBBXlx29JA-c01",
+"video": "zMBBXlx29JA",
+"link": "https://www.youtube.com/watch?v=zMBBXlx29JA",
+"who": "jeando-tutos",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Build de Marinelord : poste avancé sur l'or et brouette. Ce build pose un poste avancé sur l'or avec Jeanne pour sécuriser l'or contre un rush lanciers, prend une brouette rapide et vise le spam de chevaliers. Il marche aussi sans rush adverse. Trois villageois au bois, le reste à la nourriture ; ralliement du centre-ville sur la nourriture → Les villageois du bois prennent 150 de bois puis vont aux moutons (ordre avec Maj) → Jeanne construit moulin, maison, poste avancé sur l'or (encore sous le centre-ville) puis camp de mineur → Quand Jeanne commence le camp de mineur, passer trois villageois de la nourriture à l'or (quatre avec Jeanne) ; brouette → École de cavalerie avec Jeanne et deux villageois de la nourriture ; l'éclaireur ramène des moutons → Pendant le passage : cinq à la nourriture, cinq au bois, maison → À l'âge 2 : Jeanne niveau 2 va au sanglier avec cinq villageois, poste avancé et moulin ; deux villageois de plus à l'or → Chevaliers en continu, autant de villageois à la nourriture qu'à l'or et cinq au bois",
+"en": "This build places an outpost on gold with Jeanne to secure it against a spear rush, gets a fast wheelbarrow and aims to spam knights. It works without an enemy rush too.",
+"level": "mid"
+},
+{
+"id": "zMBBXlx29JA-c02",
+"video": "zMBBXlx29JA",
+"link": "https://www.youtube.com/watch?v=zMBBXlx29JA",
+"who": "jeando-tutos",
+"kind": "creator",
+"topics": [
+"mistake"
+],
+"civs": [],
+"vs": [
+"order_of_the_dragon",
+"japanese"
+],
+"map": null,
+"fr": "Lancier sur Jeanne au poste avancé. Si un lancier vient frapper Jeanne pendant qu'elle construit le poste avancé, rentrer les villageois dans le centre-ville pour le tuer : Jeanne gagne de l'expérience. Avec 150 points de vie contre 50 pour un villageois, elle tient largement.",
+"en": "If a spearman hits Jeanne while she builds the outpost, garrison villagers in the TC to kill it: Jeanne gains experience. With 150 HP versus 50 for a villager, she easily survives.",
+"level": "low"
+},
+{
+"id": "zMBBXlx29JA-c03",
+"video": "zMBBXlx29JA",
+"link": "https://www.youtube.com/watch?v=zMBBXlx29JA",
+"who": "jeando-tutos",
+"kind": "creator",
+"topics": [],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Jeanne gagne plus d'expérience en construisant. Jeanne gagne de l'expérience selon son efficacité : elle construit 33 % plus vite, donc construire lui rapporte plus que récolter. Lui faire construire tous les bâtiments du début.",
+"en": "Jeanne earns experience according to efficiency: she builds 33% faster, so building gives more than gathering. Have her build every early building.",
+"level": "low"
+},
+{
+"id": "zMBBXlx29JA-c04",
+"video": "zMBBXlx29JA",
+"link": "https://www.youtube.com/watch?v=zMBBXlx29JA",
+"who": "jeando-tutos",
+"kind": "creator",
+"topics": [],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Jeanne corps à corps ou à distance selon l'adversaire. Jeanne au corps à corps contre beaucoup d'unités bon marché (lanciers, archers, Maliens) pour ses coups de zone. Jeanne à distance contre peu d'unités chères et solides, comme l'Ordre du Dragon ou un Français en cavalerie lourde.",
+"en": "Melee Jeanne against many cheap units (spearmen, archers, Malians) for her area hits. Ranged Jeanne against few expensive, tanky units, such as Order of the Dragon or French heavy cavalry.",
+"level": "mid"
+},
+{
+"id": "zMBBXlx29JA-c05",
+"video": "zMBBXlx29JA",
+"link": "https://www.youtube.com/watch?v=zMBBXlx29JA",
+"who": "jeando-tutos",
+"kind": "creator",
+"topics": [
+"micro",
+"mistake"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Jeanne encaisse, les chevaliers chargent. Quand les lanciers frappent Jeanne au corps à corps, charger avec les chevaliers : déjà engagés, les lanciers ne peuvent pas contrer la charge. Reculer les chevaliers quand ils sont frappés, attendre le retour du coup de zone et recommencer. Le soin de Jeanne soigne aussi les chevaliers.",
+"en": "When spearmen are hitting melee Jeanne, charge with knights: already engaged, spearmen cannot brace. Pull knights back when they get hit, wait for the area attack to come back and repeat. Jeanne's heal also heals knights.",
+"level": "mid"
+},
+{
+"id": "zMBBXlx29JA-c06",
+"video": "zMBBXlx29JA",
+"link": "https://www.youtube.com/watch?v=zMBBXlx29JA",
+"who": "jeando-tutos",
+"kind": "creator",
+"topics": [],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Quand rechercher Chevalerie. Chevalerie devient utile quand au moins deux ou trois chevaliers sont vraiment blessés. Mettre les blessés à l'écart ou dans le centre-ville pour qu'ils se soignent, puis les renvoyer au combat. Tant qu'on peut produire des chevaliers, la production passe avant.",
+"en": "Chivalry becomes worthwhile once at least two or three knights are badly wounded. Put wounded ones aside or in the TC to heal, then send them back. As long as you can produce knights, production comes first.",
+"level": "mid"
+},
+{
+"id": "zMBBXlx29JA-c07",
+"video": "zMBBXlx29JA",
+"link": "https://www.youtube.com/watch?v=zMBBXlx29JA",
+"who": "jeando-tutos",
+"kind": "creator",
+"topics": [],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Éclaireurs professionnels affaiblis, préférer le poste avancé. Avec le patch, les Éclaireurs professionnels font perdre de la nourriture sur les cerfs. Jeando conseille plutôt d'aller chercher les cerfs sur la carte avec un poste avancé, cinq villageois et un moulin. À la forge, la priorité est l'armure contre les flèches.",
+"en": "With the patch, Professional Scouts waste food on deer. Jeando advises taking map deer with an outpost, five villagers and a mill instead. At the blacksmith, ranged armor comes first.",
+"level": "mid"
+},
+{
+"id": "zMBBXlx29JA-c08",
+"video": "zMBBXlx29JA",
+"link": "https://www.youtube.com/watch?v=zMBBXlx29JA",
+"who": "jeando-tutos",
+"kind": "creator",
+"topics": [
+"raid"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Jeanne niveau 3 avant l'âge 3 adverse. Si Jeanne atteint le niveau 3 avant que l'adversaire passe l'âge 3, la partie est presque toujours gagnée. C'est une civilisation qui fait boule de neige : se battre en permanence.",
+"en": "If Jeanne reaches level 3 before the opponent hits Castle Age, the game is almost always won. It is a snowball civ: fight constantly.",
+"level": "low"
+},
+{
+"id": "4Sk6QJvMKQw-c01",
+"video": "4Sk6QJvMKQw",
+"link": "https://www.youtube.com/watch?v=4Sk6QJvMKQw",
+"who": "jeando-tutos",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Build agressif chevaliers en continu. Ce build de Jeando met la pression dès l'âge 2 avec des chevaliers en continu. Le moulin du début permet de lancer la brouette pendant le passage d'âge, et sept villageois à l'or assurent le revenu. Cinq villageois sur les moutons, le sixième les rejoint ; Jeanne construit maison, moulin et camp de mineur → Septième villageois à la nourriture, puis deux à l'or (trois avec Jeanne) ; le reste à la nourriture → Passer l'âge 2 (École de cavalerie) avec Jeanne et deux villageois de la nourriture ; un villageois de plus à l'or → Ralliement sur le bois pour trois villageois, puis retour à la nourriture → Brouette dès que possible pendant le passage d'âge (le moulin est nécessaire) ; maison construite par Jeanne → À l'âge 2 : les deux villageois du passage, Jeanne et un villageois de la nourriture vont à l'or (sept à l'or) → Chevalier dès que l'école est finie, puis en continu ; à douze à la nourriture, tout le reste au bois → Jeanne niveau 2 va au sanglier avec cinq villageois : poste avancé et moulin, techniques de survie",
+"en": "Jeando's build pressures from Feudal with nonstop knights. The early mill lets you research wheelbarrow during the age-up, and seven on gold sustain income.",
+"level": "mid"
+},
+{
+"id": "4Sk6QJvMKQw-c02",
+"video": "4Sk6QJvMKQw",
+"link": "https://www.youtube.com/watch?v=4Sk6QJvMKQw",
+"who": "jeando-tutos",
+"kind": "creator",
+"topics": [
+"economy"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Répartir nourriture et or une fois consacré. Une fois l'école consacrée, le chevalier passe de 140 à 105 de nourriture pour 100 d'or. Mettre autant de villageois à la nourriture qu'à l'or pour les chevaliers, plus quatre à la nourriture par centre-ville pour produire les villageois.",
+"en": "Once the stable is consecrated, the knight drops from 140 to 105 food for 100 gold. Put as many villagers on food as on gold for knights, plus four on food per town center for villager production.",
+"level": "mid"
+},
+{
+"id": "4Sk6QJvMKQw-c03",
+"video": "4Sk6QJvMKQw",
+"link": "https://www.youtube.com/watch?v=4Sk6QJvMKQw",
+"who": "jeando-tutos",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [],
+"vs": [
+"jeanne_darc"
+],
+"map": null,
+"fr": "Tout chevaliers, Jeanne contre les lanciers. Le but est que Jeanne atteigne le niveau 3 avant l'âge 3 adverse. Le soin ne vaut que contre des civilisations sans soin : contre Délhi, Ayyoubides ou Ottomans, l'adversaire soigne aussi. Ne faire que des chevaliers, pas d'archers ; Jeanne sert d'anti-lanciers → Forcer les combats en permanence pour empêcher l'adversaire de passer l'âge 3 → Faire tanker Jeanne pendant que les chevaliers chargent → Reculer les chevaliers blessés et les soigner avec Jeanne et Chevalerie → Faire toutes les améliorations économiques et rester à l'âge 2 le plus longtemps possible",
+"en": "The goal is for Jeanne to reach level 3 before the enemy's Castle Age. Healing only pays off against civs without healing: against Delhi, Ayyubids or Ottomans, the opponent heals too.",
+"level": "mid"
+},
+{
+"id": "4Sk6QJvMKQw-c04",
+"video": "4Sk6QJvMKQw",
+"link": "https://www.youtube.com/watch?v=4Sk6QJvMKQw",
+"who": "jeando-tutos",
+"kind": "creator",
+"topics": [],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Perdre Jeanne n'est pas grave. Jeanne se rachète 250 d'or : la perdre en tuant beaucoup d'unités adverses reste rentable. Elle doit encaisser les coups pendant que les chevaliers font les kills.",
+"en": "Jeanne can be bought back for 250 gold: losing her while killing many enemy units is still worth it. She should soak damage while knights get the kills.",
+"level": "low"
+},
+{
+"id": "4Sk6QJvMKQw-c05",
+"video": "4Sk6QJvMKQw",
+"link": "https://www.youtube.com/watch?v=4Sk6QJvMKQw",
+"who": "jeando-tutos",
+"kind": "creator",
+"topics": [
+"mistake"
+],
+"civs": [],
+"vs": [
+"jeanne_darc"
+],
+"map": null,
+"fr": "Échange de bases contre chevaliers. Si l'adversaire attaque votre base pendant que vos chevaliers sont chez lui, tuer ses villageois, rentrer vos villageois dans le centre-ville, puis ramener l'armée pour attraper la sienne.",
+"en": "If the opponent attacks your base while your knights are in his, kill his villagers, garrison yours in the TC, then bring your army back to catch his.",
+"level": "mid"
+},
+{
+"id": "4Sk6QJvMKQw-c06",
+"video": "4Sk6QJvMKQw",
+"link": "https://www.youtube.com/watch?v=4Sk6QJvMKQw",
+"who": "jeando-tutos",
+"kind": "creator",
+"topics": [
+"economy",
+"raid"
+],
+"civs": [],
+"vs": [
+"order_of_the_dragon",
+"jeanne_darc"
+],
+"map": null,
+"fr": "Contre Ordre du Dragon : villageois plus solides. Normalement, une charge de chevalier puis un coup d'épée tuent un villageois, sauf s'il a Textiles. Les villageois de l'Ordre du Dragon ont 65 points de vie au lieu de 50 : il faut trois coups.",
+"en": "Normally a knight charge plus one sword hit kills a villager, unless it has Textiles. Order of the Dragon villagers have 65 HP instead of 50: it takes three hits.",
+"level": "low"
+},
+{
+"id": "4Sk6QJvMKQw-c07",
+"video": "4Sk6QJvMKQw",
+"link": "https://www.youtube.com/watch?v=4Sk6QJvMKQw",
+"who": "jeando-tutos",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Âge 3 : Institut royal et ses améliorations. À l'âge 3, Jeando prend l'Institut royal pour ses améliorations de chevaliers. Avec Biologie et des chevaliers vétérans, on écrase même les armées de lanciers. Passer l'âge 3 avec l'Institut royal → Rechercher d'abord Biologie → Puis l'amélioration qui porte le bonus de charge de 3 à 10 → Puis Équipement des compagnons et Compagnie d'ordonnance (la consécration réduit aussi l'or)",
+"en": "In Castle Age, Jeando goes Royal Institute for its knight upgrades. With Biology and veteran knights, you roll over even spearman armies.",
+"level": "mid"
+},
+{
+"id": "eHln0ZOY9v8-c01",
+"video": "eHln0ZOY9v8",
+"link": "https://www.youtube.com/watch?v=eHln0ZOY9v8",
+"who": "valdy",
+"kind": "creator",
+"topics": [],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Faire monter Jeanne de niveau. À l'âge 1, Jeanne gagne de l'expérience en construisant (monument, maisons) ; ensuite il faut se battre et détruire unités et bâtiments, le sanglier en donne un peu. Au niveau 3 elle peut capturer les sites sacrés. Son rachat coûte 100 d'or au niveau 1, 250 au niveau 2, 500 au niveau 3 et 1 000 au niveau 4.",
+"en": "In Dark Age, Jeanne gains experience by building (landmark, houses); afterwards you must fight and destroy units and buildings, the boar gives a little. At level 3 she can capture sacred sites. Buyback costs 100 gold at level 1, 250 at level 2, 500 at level 3 and 1,000 at level 4.",
+"level": "low"
+},
+{
+"id": "eHln0ZOY9v8-c02",
+"video": "eHln0ZOY9v8",
+"link": "https://www.youtube.com/watch?v=eHln0ZOY9v8",
+"who": "valdy",
+"kind": "creator",
+"topics": [],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Capacités de Jeanne au niveau 2. La Consécration réduit de 25 % la nourriture des unités du bâtiment ; la Compagnie d'ordonnance (forge) étend la réduction au bois et à l'or. Jeanne soigne de 30 % les unités autour d'elle toutes les deux minutes. À distance, elle a la Flèche divine (40 dégâts) ; au corps à corps, un coup de zone autour d'elle.",
+"en": "Consecration cuts the food cost of the building's units by 25%; Ordinance Company (blacksmith) extends it to wood and gold. Jeanne heals nearby units by 30% every two minutes. Ranged, she has Divine Arrow (40 damage); melee, an area swing around her.",
+"level": "low"
+},
+{
+"id": "eHln0ZOY9v8-c03",
+"video": "eHln0ZOY9v8",
+"link": "https://www.youtube.com/watch?v=eHln0ZOY9v8",
+"who": "valdy",
+"kind": "creator",
+"topics": [],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Choix des niveaux 3 et 4. Au niveau 3, prendre les compagnons champions contre un adversaire à l'âge 2, et les compagnons cavaliers contre un adversaire à l'âge 3, car ils contrent les arbalétriers. Au niveau 4, Valdy préfère le Monarque de la poudre (trois compagnons et un canon, +35 % de vitesse d'attaque 20 s chaque minute) ; le Commandant de terrain sert contre les archers montés.",
+"en": "At level 3, take champion companions against a Feudal opponent and rider companions against a Castle opponent, since they counter crossbows. At level 4, Valdy prefers Gunpowder Monarch (three companions and a cannon, +35% attack speed for 20 s every minute); Field Commander helps against horse archers.",
+"level": "mid"
+},
+{
+"id": "eHln0ZOY9v8-c04",
+"video": "eHln0ZOY9v8",
+"link": "https://www.youtube.com/watch?v=eHln0ZOY9v8",
+"who": "valdy",
+"kind": "creator",
+"topics": [],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Monuments selon le style de jeu. Institut royal si l'on a fait que des chevaliers avec Jeanne au corps à corps, pour une attaque totale à l'âge 3, mais on joue mal l'âge 4 ensuite. Hôtel de guilde pour viser l'âge 4, bien avec Jeanne à distance qui abat les engins de siège. À l'âge 4, prendre le Palais rouge, pas le Collège d'artillerie.",
+"en": "Royal Institute if you went all knights with melee Jeanne, for a Castle all-in, but you then play Imperial poorly. Guild Hall to aim for Imperial, good with ranged Jeanne sniping siege. In Imperial, take the Red Palace, not the College of Artillery.",
+"level": "mid"
+},
+{
+"id": "eHln0ZOY9v8-c05",
+"video": "eHln0ZOY9v8",
+"link": "https://www.youtube.com/watch?v=eHln0ZOY9v8",
+"who": "valdy",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Ouverture sur les cerfs et double écurie. Valdy ouvre sur les cerfs avec un moulin pour un bon revenu de nourriture, ce qui permet de produire des chevaliers dans deux écuries. Le build convient quand l'adversaire ne fera pas de rush lanciers. Contre une civilisation qui peut rush lanciers, envoyer l'éclaireur voir s'il construit une caserne ; sinon, éclairer autour de la base → Ralliement sur la nourriture ; cinq villageois coupent 50 de bois (10 chacun) → Poser un moulin aux cerfs, que l'éclaireur rapproche ; Jeanne construit une maison puis reste aux moutons, pas le camp de mineur → Techniques de survie puis brouette (lancée vers 1:54) ; quatre villageois à l'or, le reste aux moutons → Passer l'âge 2 vers 3:10-3:15 avec trois villageois et Jeanne (École de cavalerie) → Ralliement sur le bois jusqu'à huit au bois (arbres isolés d'abord), puis huit à l'or, le reste à la nourriture → À l'âge 2 : chevalier et Pioche spécialisée tout de suite, camp de bûcheron, maison, deuxième chevalier, deuxième écurie, tour et camp de tir à l'arc",
+"en": "Valdy opens on deer with a mill for strong food income, enabling knight production from two stables. The build fits when the opponent will not spear rush.",
+"level": "mid"
+},
+{
+"id": "eHln0ZOY9v8-c06",
+"video": "eHln0ZOY9v8",
+"link": "https://www.youtube.com/watch?v=eHln0ZOY9v8",
+"who": "valdy",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [],
+"vs": [
+"english",
+"jeanne_darc"
+],
+"map": null,
+"fr": "Contre Anglais à deux centres-villes : harceler l'or. Contre l'Anglais défensif, Valdy harcèle l'or en va-et-vient avec chevaliers et Jeanne à distance, en soignant les dégâts. Le but est de rendre les villageois inactifs jusqu'à l'erreur adverse. Ne faire que des chevaliers et prendre Jeanne à distance → Entrer et sortir sans arrêt sur les villageois à l'or pour les rendre inactifs → Avec la Flèche divine : deux flèches normales puis la Flèche divine, le villageois meurt même s'il se réfugie → Ne pas gaspiller la Flèche divine sur le roi → Soigner avec Jeanne, éviter les mauvais combats, construire le nombre de chevaliers → Surveiller l'emplacement de la Tour blanche et frapper quand il passe l'âge 3 ; s'il y arrive, passer l'âge 3 et prendre les sites sacrés",
+"en": "Against defensive English, Valdy harasses gold in-and-out with knights and ranged Jeanne, healing the damage. The goal is to idle villagers until the opponent slips.",
+"level": "high"
+},
+{
+"id": "eHln0ZOY9v8-c07",
+"video": "eHln0ZOY9v8",
+"link": "https://www.youtube.com/watch?v=eHln0ZOY9v8",
+"who": "valdy",
+"kind": "creator",
+"topics": [
+"build",
+"defense"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Défendre un rush lanciers à l'âge 1. Contre un rush lanciers, Valdy ouvre de façon classique puis passe vite l'âge 2 pour sortir chevalier et archer et reprendre son or. Jeanne a autant de vie que trois villageois et peut aider contre peu de lanciers. Ne pas chercher les cerfs : maison et camp de mineur tout de suite, plus un moulin → Sept à la nourriture avec Jeanne, trois à l'or → Options : murs près du centre-ville, tour précoce, ou récolter l'or nécessaire plus 100 et passer l'âge 2 → Face à un seul lancier, se défendre ; face à deux ou trois, prévoir un camp de tir à l'arc → À l'âge 2 : un chevalier puis un archer, et reprendre l'or dès que les lanciers partent → Si une tour bloque l'or, aller sur le deuxième or",
+"en": "Against a spear rush, Valdy opens standard and ages up quickly for a knight and an archer to retake his gold. Jeanne has the HP of three villagers and can help against few spearmen.",
+"level": "mid"
+},
+{
+"id": "eHln0ZOY9v8-c08",
+"video": "eHln0ZOY9v8",
+"link": "https://www.youtube.com/watch?v=eHln0ZOY9v8",
+"who": "valdy",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [],
+"vs": [
+"jeanne_darc"
+],
+"map": null,
+"fr": "Contre pèlerins : harceler et refuser la nourriture. Contre une civilisation qui joue les pèlerins, Valdy les tue et occupe toutes les sources de nourriture. L'adversaire doit passer aux fermes avec moins d'unités pendant que Jeanne monte de niveau. Prendre Jeanne au corps à corps, forte contre les lanciers → Tuer les pèlerins au passage → Occuper chaque source de nourriture (cerfs, sanglier) pour forcer les fermes → Tourner autour de la base comme un vautour et frapper partout où il y a de la valeur → Séparer quelques chevaliers pour protéger les archers",
+"en": "Against a pilgrim civ, Valdy kills the pilgrims and sits on every food source. The opponent must farm with fewer units while Jeanne levels up.",
+"level": "mid"
+},
+{
+"id": "eHln0ZOY9v8-c09",
+"video": "eHln0ZOY9v8",
+"link": "https://www.youtube.com/watch?v=eHln0ZOY9v8",
+"who": "valdy",
+"kind": "creator",
+"topics": [
+"mistake",
+"raid"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Ses lanciers ailleurs : frapper son économie. Quand les lanciers adverses partent d'un côté, aller dans sa base frapper ses villageois de l'autre. Garder Jeanne hors du tir du centre-ville : elle gagne aussi de l'expérience passivement, mieux vaut qu'elle survive.",
+"en": "When the enemy spearmen move to one side, go into his base and hit villagers on the other. Keep Jeanne out of town center fire: she also gains experience passively, so it is better she survives.",
+"level": "mid"
+},
+{
+"id": "eHln0ZOY9v8-c10",
+"video": "eHln0ZOY9v8",
+"link": "https://www.youtube.com/watch?v=eHln0ZOY9v8",
+"who": "valdy",
+"kind": "creator",
+"topics": [
+"micro"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Jeanne exige une bonne micro. Facile à bas niveau, Jeanne devient très exigeante à niveau moyen et haut, car on la joue sans boom ni commerce. Sans bonne micro chevaliers et archers, mieux vaut jouer Français.",
+"en": "Easy at low level, Jeanne becomes very demanding at mid and high level, since you play without booming or trade. Without good knight and archer micro, play French instead.",
+"level": "low"
+},
+{
+"id": "f_JjnE5oAnU-c01",
+"video": "f_JjnE5oAnU",
+"link": "https://www.youtube.com/watch?v=f_JjnE5oAnU",
+"who": "giveuanxiety",
+"kind": "creator",
+"topics": [
+"build",
+"economy"
+],
+"civs": [],
+"vs": [
+"byzantines"
+],
+"map": null,
+"fr": "Ouverture chasse et techniques de survie. L'ouverture préférée de GiveUAnxiety : chasse à l'âge 1, moulin et techniques de survie avec seulement 20 de bois, et brouette pendant le passage d'âge. Ouvrir sur la chasse (cerfs) à l'âge 1 si l'adversaire ne fait pas de rush lanciers → Récolter 20 de bois sur un arbre isolé pour construire un moulin et rechercher techniques de survie → Récolter juste assez de bois pour le camp de mineur et la maison → Ne pas faire la brouette à l'âge 1 : la rechercher pendant le passage à l'âge 2",
+"en": "GiveUAnxiety's favorite opener: hunt in Dark Age, mill and survival techniques with just 20 wood, and wheelbarrow during the age-up.",
+"level": "mid"
+},
+{
+"id": "f_JjnE5oAnU-c02",
+"video": "f_JjnE5oAnU",
+"link": "https://www.youtube.com/watch?v=f_JjnE5oAnU",
+"who": "giveuanxiety",
+"kind": "creator",
+"topics": [
+"composition"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Ne pas abuser des chevaliers. Beaucoup de joueurs, même pros, font trop de chevaliers avec Jeanne : chers, ils donnent une armée plus petite et rendent plus difficile de forcer les combats qui font monter Jeanne. Ouvrir avec un ou deux chevaliers puis élargir.",
+"en": "Many players, even pros, overbuild knights with Jeanne: being expensive, they give a smaller army and make it harder to force fights that level Jeanne. Open with one or two knights, then broaden.",
+"level": "mid"
+},
+{
+"id": "f_JjnE5oAnU-c03",
+"video": "f_JjnE5oAnU",
+"link": "https://www.youtube.com/watch?v=f_JjnE5oAnU",
+"who": "giveuanxiety",
+"kind": "creator",
+"topics": [
+"build",
+"economy"
+],
+"civs": [],
+"vs": [
+"byzantines",
+"jeanne_darc"
+],
+"map": null,
+"fr": "Contre Byzantins : économie puis poussée tardive. Contre les Byzantins, solides en défense, GiveUAnxiety joue l'économie avec deux chevaliers de harcèlement, puis prépare une poussée tardive. Une attaque byzantine dans sa base est une erreur à punir. Ouvrir avec deux chevaliers pour harceler un peu → Prendre tôt les améliorations économiques (double hache), car les deux joueurs resteront longtemps à l'âge 2 → Ajouter un camp de tir à l'arc → Attendre une poussée tardive plutôt que des escarmouches contre ses unités défensives → Si l'adversaire sort attaquer, le piéger chez soi",
+"en": "Against defensively strong Byzantines, GiveUAnxiety goes eco with two harassing knights, then prepares a late push. A Byzantine attack into his base is a mistake to punish.",
+"level": "mid"
+},
+{
+"id": "f_JjnE5oAnU-c04",
+"video": "f_JjnE5oAnU",
+"link": "https://www.youtube.com/watch?v=f_JjnE5oAnU",
+"who": "giveuanxiety",
+"kind": "creator",
+"topics": [],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Garder Jeanne en arrière. Jeanne est la condition de victoire : la garder tout au fond, près des unités, pour gagner de l'expérience sans se faire plonger dessus. La Jeanne à distance compte comme archère et se fait contrer par les lanceurs de javelots byzantins : contre eux, la version corps à corps est plus sûre.",
+"en": "Jeanne is the win condition: keep her far back near your units to earn experience without getting dived. Ranged Jeanne counts as an archer and is countered by Byzantine javelin throwers: against them, the melee version is safer.",
+"level": "mid"
+},
+{
+"id": "f_JjnE5oAnU-c05",
+"video": "f_JjnE5oAnU",
+"link": "https://www.youtube.com/watch?v=f_JjnE5oAnU",
+"who": "giveuanxiety",
+"kind": "creator",
+"topics": [
+"economy",
+"mistake"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Enchaîner la mine d'or suivante. Quand une mine d'or va s'épuiser, donner aux villageois un ordre en file (Maj + clic) sur la mine suivante : ils y vont dès que la première est vide.",
+"en": "When a gold mine is about to run out, shift-queue the villagers onto the next mine: they move there as soon as the first is empty.",
+"level": "low"
+},
+{
+"id": "2ukSZzXr6X4-c01",
+"video": "2ukSZzXr6X4",
+"link": "https://www.youtube.com/watch?v=2ukSZzXr6X4",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"build",
+"raid"
+],
+"civs": [],
+"vs": [
+"malians",
+"rus"
+],
+"map": null,
+"fr": "Rus à deux centres-villes : forcer le Malien à produire. Contre les Maliens, une agression Rus n'a de valeur que si elle force le Malien à produire de l'armée. Sinon il termine son boom de vaches et arrive à l'âge 3 avec une masse de sofas. Si on transforme ses deux centres-villes en agression, produire vraiment des unités militaires → Le but est d'obliger le Malien à faire des unités lui aussi au lieu de faire son élevage de vaches → Abîmer ses mines d'or (pit mines) et lui refuser l'or → Si le Malien ne réagit pas et qu'on ne produit pas assez, il boom tranquillement puis sort une masse de sofas à l'âge 3",
+"en": "Against Malians, Rus aggression only pays off if it forces the Malian to build army. Otherwise he finishes his cow boom and hits Castle Age with a sofa mass.",
+"level": "mid"
+},
+{
+"id": "2ukSZzXr6X4-c02",
+"video": "2ukSZzXr6X4",
+"link": "https://www.youtube.com/watch?v=2ukSZzXr6X4",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"counter"
+],
+"civs": [],
+"vs": [
+"malians",
+"rus"
+],
+"map": null,
+"fr": "Rus contre sofas : chevaliers puis milices du Kremlin. Face à une masse de sofas, le Rus gagne avec des chevaliers de l'âge 2 bien gérés, puis la milice gratuite du Kremlin pour forcer un grand combat. La milice perd sa vie avec le temps, il faut donc s'en servir vite. Masser des chevaliers à l'âge 2 : ils deviennent très forts une fois l'âge 3 atteint, pas besoin d'archers → Ne prendre que les combats favorables, avec la charge des chevaliers sur les sofas, puis reculer → Murer sa base pour couper les raids de sofas → Pour le combat décisif, appeler la milice du Kremlin : elle double presque l'armée et ses canonniers font beaucoup de dégâts → Ajouter moines guerriers, arbalétriers et lanciers, et contester toutes les reliques",
+"en": "Against a sofa mass, Rus wins with well-handled Feudal knights, then the free Kremlin militia to force a big fight. The militia decays over time, so use it quickly.",
+"level": "mid"
+},
+{
+"id": "2ukSZzXr6X4-c03",
+"video": "2ukSZzXr6X4",
+"link": "https://www.youtube.com/watch?v=2ukSZzXr6X4",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"build",
+"relics"
+],
+"civs": [],
+"vs": [
+"malians",
+"rus"
+],
+"map": null,
+"fr": "Maliens contre Rus : archers empoisonnés et reliques. Contre le Rus, le Malien doit vite passer aux archers et jouer le recul-tir, car une armée de mêlée perd contre la milice du Kremlin. Le monastère et les reliques sont prioritaires en début d'âge 3. Dès l'âge 3, construire un monastère et ramasser les reliques avant que les moines guerriers rus arrivent → Ne pas rester en composition de mêlée : contre le Kremlin, elle ne peut pas se battre → Passer tôt aux archers empoisonnés, l'unité à tout faire du Malien → Avec les archers, reculer et tirer sans cesse au lieu d'échanger contre les arbalétriers → Garder quelques sofas pour raider sur les côtés",
+"en": "Against Rus, the Malian must switch early to archers and kite, because a melee army loses to Kremlin militia. Monastery and relics are a priority early in Castle Age.",
+"level": "mid"
+},
+{
+"id": "9XvyQRmVZn4-c01",
+"video": "9XvyQRmVZn4",
+"link": "https://www.youtube.com/watch?v=9XvyQRmVZn4",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [
+"chinese"
+],
+"vs": [],
+"map": null,
+"fr": "Chinois : retarder le moulin depuis le patch. Depuis le patch, on peut récolter les impôts sur le centre-ville : on n'a plus besoin du moulin pendant les trois premières minutes. Avec l'héritage de Zhu Xi, on construit toujours le moulin.",
+"en": "Since the patch, taxes can be collected from the town center, so you no longer need the mill for the first three minutes. With Zhu Xi's Legacy you still build the mill.",
+"level": "mid"
+},
+{
+"id": "9XvyQRmVZn4-c02",
+"video": "9XvyQRmVZn4",
+"link": "https://www.youtube.com/watch?v=9XvyQRmVZn4",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"economy"
+],
+"civs": [],
+"vs": [],
+"map": null,
+"fr": "Dépenser ses ressources, même mal. Les pros n'ont pas une macro parfaite : quand des ressources s'accumulent, ils les dépensent même si ce n'est pas optimal, par exemple 500 de bois en fermes. Avec un surplus de bois qu'on ne peut pas mettre en unités, poser des tours sur l'or ou les baies avancées.",
+"en": "Pros don't have perfect macro: when resources pile up they spend them even if not optimal, for example 500 wood into farms. With surplus wood you can't put into units, drop towers on gold or forward berries.",
+"level": "low"
+},
+{
+"id": "9XvyQRmVZn4-c03",
+"video": "9XvyQRmVZn4",
+"link": "https://www.youtube.com/watch?v=9XvyQRmVZn4",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [],
+"vs": [
+"byzantines"
+],
+"map": null,
+"fr": "Délhi Dôme de la foi : lettrés, ghazis et sites sacrés. Ce Délhi passe l'âge 2 avec le Dôme de la foi, sort lettrés et ghazis très tôt et prend tous les sites sacrés. Selon le casteur, la Tour de la victoire avec une masse d'archers est très forte, mais le Dôme est plus sûr. Passer l'âge 2 avec le Dôme de la foi, plus fiable que la Tour de la victoire → Produire des lettrés (moines) tout de suite et lancer les améliorations → Écurie très tôt pour sortir des pillards ghazis et frapper l'économie adverse → Garder trois villageois à l'or pour enchaîner les lettrés → Prendre les trois sites sacrés et ajouter des archers → L'or des sites sacrés peut payer un passage à l'âge 3 rapide",
+"en": "This Delhi goes Feudal with the Dome of the Faith, gets scholars and ghazis early and takes every sacred site. Per the caster, Tower of Victory with an archer mass is very strong, but the Dome is safer.",
+"level": "mid"
+},
+{
+"id": "4_tNuxVDR10-c01",
+"video": "4_tNuxVDR10",
+"link": "https://www.youtube.com/watch?v=4_tNuxVDR10",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"counter"
+],
+"civs": [],
+"vs": [
+"ayyubids",
+"ottomans"
+],
+"map": null,
+"fr": "Contre une ouverture au port sur carte hybride. Contre un adversaire qui ouvre au port sur une carte hybride, quelques lanciers suffisent pour bloquer d'autres ports. Brûler un port de 75 de bois coûte bien plus qu'il ne rapporte. Faire seulement deux ou trois lanciers, pas plus → Ne pas chercher à brûler le port : il coûte 75 de bois, et il faut beaucoup de lanciers pour ça → Placer un lancier vers l'or adverse et un à chaque étang pour empêcher de nouveaux ports → Les bateaux de pêche au centre de l'étang restent hors de portée, inutile de les chasser → Mettre soi-même des bateaux de pêche puis passer l'âge",
+"en": "Against a dock opening on a hybrid map, a few spearmen are enough to block extra docks. Burning a 75-wood dock costs far more than it gains.",
+"level": "mid"
+},
+{
+"id": "4_tNuxVDR10-c02",
+"video": "4_tNuxVDR10",
+"link": "https://www.youtube.com/watch?v=4_tNuxVDR10",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [],
+"civs": [],
+"vs": [],
+"map": null,
+"fr": "Port sûr et remplir le premier étang. Quand on compte ignorer l'âge 1 ou qu'on sera en retard sur terre, placer son port loin de la caserne adverse : le trajet des lanciers est plus long. Ne pas construire un deuxième port avant d'avoir mis des bateaux de pêche dans le premier étang, sinon on n'a aucun avantage économique.",
+"en": "If you plan to ignore Dark Age or expect to be behind on land, place your dock far from the enemy barracks so spearmen walk longer. Don't build a second dock before putting fishing ships on the first pond, or you get no economic edge.",
+"level": "low"
+},
+{
+"id": "4_tNuxVDR10-c03",
+"video": "4_tNuxVDR10",
+"link": "https://www.youtube.com/watch?v=4_tNuxVDR10",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"counter"
+],
+"civs": [],
+"vs": [
+"ayyubids",
+"ottomans"
+],
+"map": null,
+"fr": "Sipahis contre pillards du désert. Les sipahis ottomans contrent les pillards du désert ayyoubides, classés unités à distance. Depuis la baisse de portée, ils ne peuvent plus aussi facilement tirer depuis derrière leurs lanciers. Le pillard du désert compte comme unité à distance : les cavaliers lui font des dégâts bonus → Les sipahis battent les pillards même après leurs nerfs → Activer la capacité de force d'âme au bon moment, pas trop tôt → Ajouter quelques lanciers contre les lanciers montés ayyoubides de l'âge 3",
+"en": "Ottoman sipahis counter Ayyubid desert raiders, which are tagged as ranged units. Since their range nerf, they can no longer easily fire from behind their own spearmen.",
+"level": "mid"
+},
+{
+"id": "4_tNuxVDR10-c04",
+"video": "4_tNuxVDR10",
+"link": "https://www.youtube.com/watch?v=4_tNuxVDR10",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"build",
+"raid"
+],
+"civs": [],
+"vs": [
+"ayyubids",
+"ottomans"
+],
+"map": null,
+"fr": "Ayyoubides contre Ottomans : éviter le grand combat. Les Ayyoubides peuvent battre l'Ottoman même dans un match réputé facile pour lui, à condition de ne pas perdre toute l'armée dans un grand combat. Mieux vaut raider et garder une armée en vie. Prendre les petits combats favorables avec pillards et cavaliers → Ne pas se jeter sur l'armée ottomane : une fois l'armée perdue, l'Ottoman fait boule de neige → Profiter du passage rapide à l'âge 3 : l'âge apporte des renforts militaires immédiats → Défendre sa base avec des postes avancés et des lanciers montés → Préférer raider l'économie que se battre de face",
+"en": "Ayyubids can beat Ottomans even in a matchup thought easy for them, as long as they don't lose their whole army in one big fight. Better to raid and keep an army alive.",
+"level": "mid"
+},
+{
+"id": "4_tNuxVDR10-c05",
+"video": "4_tNuxVDR10",
+"link": "https://www.youtube.com/watch?v=4_tNuxVDR10",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [],
+"civs": [
+"ottomans"
+],
+"vs": [],
+"map": null,
+"fr": "Ottomans sur cartes hybrides : forces et limites. La réduction de coût ottomane permet de passer d'un port à une caserne sans presque récolter de bois, et la grande galère donne une vraie force navale à l'âge 3. Mais sur une carte hybride agressive il est dur d'ajouter des écoles militaires, et l'économie ottomane est faible : il faut prendre chaque bonus disponible.",
+"en": "The Ottoman discount lets you switch between dock and barracks with little wood, and the grand galley gives real naval strength in Castle Age. But on aggressive hybrid maps military schools are hard to add, and the Ottoman economy is weak: take every bonus you can.",
+"level": "high"
+},
+{
+"id": "4_tNuxVDR10-c06",
+"video": "4_tNuxVDR10",
+"link": "https://www.youtube.com/watch?v=4_tNuxVDR10",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"counter"
+],
+"civs": [],
+"vs": [
+"japanese",
+"mongols"
+],
+"map": null,
+"fr": "Mongols contre port de l'âge 1 japonais. Quand le Japonais ouvre au port, le Mongol a l'avantage sur terre et doit le convertir : détruire le port et la caserne, puis presser l'or. Plonger les lanciers sous le centre-ville fait perdre cet avantage. Le Japonais peut ouvrir port et un bateau de pêche grâce à sa caserne moins chère → Le Mongol, qui part avec la caserne, gagne le combat de lanciers s'il ne plonge pas sous le centre-ville → Après avoir gagné ce combat, tuer le port et la caserne et mettre la pression sur l'or → Ne pas se contenter de quelques villageois tués et repartir faire son propre port",
+"en": "When the Japanese opens with a dock, the Mongol is ahead on land and must convert it: kill the dock and barracks, then pressure the gold. Diving spears under the town center throws that edge away.",
+"level": "mid"
+},
+{
+"id": "4_tNuxVDR10-c07",
+"video": "4_tNuxVDR10",
+"link": "https://www.youtube.com/watch?v=4_tNuxVDR10",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [],
+"vs": [
+"japanese",
+"mongols"
+],
+"map": null,
+"fr": "Mongols contre Japonais : kheshigs et tour sur l'or. Le Mongol doit protéger son or contre les raids japonais, garder la pression avec les kheshigs et punir le passage d'âge adverse. Se battre hors du kurultai ou sans bateaux de pêche fait perdre la partie. Ne pas récolter plus d'or que nécessaire avant de passer l'âge → Placer une tour sur l'or tôt : le centre-ville couvre tout sauf l'or → Le kheshig est l'unité clé du match → Surveiller sans cesse si le Japonais passe l'âge et le punir pendant ce temps → Ajouter des ports pour ne pas être en retard en bateaux de pêche → Se battre sous le kurultai et avec le chasseur du khan pour la portée",
+"en": "The Mongol must protect his gold against Japanese raids, keep pressure with keshiks and punish the enemy age-up. Fighting away from the kurultai or lacking fishing ships loses the game.",
+"level": "high"
+},
+{
+"id": "4_tNuxVDR10-c08",
+"video": "4_tNuxVDR10",
+"link": "https://www.youtube.com/watch?v=4_tNuxVDR10",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"placement"
+],
+"civs": [
+"mongols"
+],
+"vs": [],
+"map": null,
+"fr": "Centre-ville mongol trop loin en arrière. Déplacer le centre-ville mongol très loin en arrière sur un bois sûr supprime les soucis de bois, mais ralentit toute la partie et finit par coûter cher.",
+"en": "Moving the Mongol town center far back onto safe wood removes wood worries but slows the whole game and ends up costing a lot.",
+"level": "mid"
+},
+{
+"id": "4_tNuxVDR10-c09",
+"video": "4_tNuxVDR10",
+"link": "https://www.youtube.com/watch?v=4_tNuxVDR10",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [],
+"civs": [
+"japanese"
+],
+"vs": [],
+"map": null,
+"fr": "Japonais : samouraïs lents et samouraïs montés. Les samouraïs sont lents : s'enfoncer trop loin chez l'adversaire les fait mourir sans pouvoir reculer. Le shinobi fait de gros dégâts de base contre les lanciers. À l'âge 3, la meilleure unité japonaise est le samouraï monté, renforcé par ses porte-étendards.",
+"en": "Samurai are slow: going too deep into the enemy base gets them killed with no way back. The shinobi deals high base damage to spearmen. In Castle Age the best Japanese unit is the mounted samurai, buffed by its bannerman.",
+"level": "mid"
+},
+{
+"id": "4_tNuxVDR10-c10",
+"video": "4_tNuxVDR10",
+"link": "https://www.youtube.com/watch?v=4_tNuxVDR10",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [],
+"civs": [],
+"vs": [],
+"map": null,
+"fr": "Attaque navale par port caché : attendre un peu. Un port caché pour attaquer l'eau adverse peut faire beaucoup de dégâts, mais lancer l'attaque trop tôt laisse l'adversaire réagir. Attendre un ou deux navires de guerre de plus aurait permis de fermer complètement son eau.",
+"en": "A hidden dock to attack the enemy water can deal big damage, but attacking too early lets the opponent react. Waiting for one or two more warships would have shut his water down completely.",
+"level": "mid"
+},
+{
+"id": "4_tNuxVDR10-c11",
+"video": "4_tNuxVDR10",
+"link": "https://www.youtube.com/watch?v=4_tNuxVDR10",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [],
+"vs": [
+"zhu_xis_legacy"
+],
+"map": null,
+"fr": "Tughlaq sur Silk Road : camps marchands et fort. Sur Silk Road, la dynastie Tughlaq sécurise les camps marchands avec des lanciers puis pose son fort. Les casteurs auraient préféré un fort sur le bois et les cerfs, car un adversaire qui voit le fort sur l'or va couper le bois. Ouvrir avec des lanciers pour prendre le contrôle des camps marchands, revenu passif qui ne peut pas être bloqué → Retirer les villageois de l'or pour réunir la pierre du fort, sans le précipiter → Préférer poser le fort sur le bois et les cerfs plutôt que sur l'or : le bois sert à tout → Ajouter éléphants pilleurs et archers pour défendre → Prendre les améliorations du fort pour augmenter le revenu",
+"en": "On Silk Road, the Tughlaq Dynasty secures merchant camps with spearmen, then builds its fort. The casters would rather put the fort on wood and deer, since an opponent who sees it on gold will cut the wood.",
+"level": "high"
+},
+{
+"id": "4_tNuxVDR10-c12",
+"video": "4_tNuxVDR10",
+"link": "https://www.youtube.com/watch?v=4_tNuxVDR10",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"mistake",
+"raid"
+],
+"civs": [],
+"vs": [
+"tughlaq_dynasty",
+"zhu_xis_legacy"
+],
+"map": null,
+"fr": "Très en retard en villageois : contre-raider. Quand on est très en retard en villageois, défendre chez soi ne suffit plus. Laisser tomber une partie de son économie et envoyer l'armée mobile, ici des éléphants pilleurs, raider l'économie adverse pendant que son armée lente est loin.",
+"en": "When far behind in villagers, defending at home is not enough. Give up part of your economy and send the mobile army, here raider elephants, to raid the enemy economy while his slow army is away.",
+"level": "mid"
+},
+{
+"id": "DiEzjx29YTE-c01",
+"video": "DiEzjx29YTE",
+"link": "https://www.youtube.com/watch?v=DiEzjx29YTE",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [],
+"vs": [
+"chinese",
+"french"
+],
+"map": null,
+"fr": "Français contre Chinois : affamer la Chine. Le Français veut affamer le Chinois et l'empêcher de survivre au début d'âge 3. Il passe tard, masse les chevaliers et frappe l'or et la nourriture hors de la base. Ouvrir sur les cerfs avec techniques de survie et brouette → Contester les cerfs chinois sans forcément les refuser → Masser des chevaliers avec seulement 10 à 15 archers → Chercher les dégâts sur l'or ou la nourriture extérieure si la Chine joue gourmand → Passer l'âge 3 très tard ou jamais : le but est d'empêcher la Chine de survivre au début d'âge 3 → À l'âge 3, la Chine fait beaucoup de chevaliers, et le meilleur contre est le chevalier",
+"en": "The French wants to starve the Chinese and stop him surviving early Castle Age. He ages late, masses knights and hits gold and outside food.",
+"level": "mid"
+},
+{
+"id": "DiEzjx29YTE-c02",
+"video": "DiEzjx29YTE",
+"link": "https://www.youtube.com/watch?v=DiEzjx29YTE",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"mistake",
+"raid"
+],
+"civs": [],
+"vs": [
+"chinese"
+],
+"map": null,
+"fr": "Français : ne pas prendre le grand combat, rendre la pareille. En Français, refuser le grand combat contre une armée chinoise bon marché. Si l'adversaire attaque ton or, va attaquer le sien avec les chevaliers ; s'il plonge sous ton centre-ville, fuis grâce à la brouette et aux textiles et plonge le sien. Mieux vaut céder l'or un moment que perdre ses archers.",
+"en": "As French, refuse the big fight against a cheap Chinese army. If he hits your gold, hit his with knights; if he dives your TC, run thanks to wheelbarrow and textiles and dive his. Better to give up the gold for a while than lose your archers.",
+"level": "mid"
+},
+{
+"id": "DiEzjx29YTE-c03",
+"video": "DiEzjx29YTE",
+"link": "https://www.youtube.com/watch?v=DiEzjx29YTE",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"mistake"
+],
+"civs": [],
+"vs": [
+"chinese"
+],
+"map": null,
+"fr": "Chine sans éclaireurs professionnels : elle va manquer de nourriture. Si les cerfs chinois ne sont pas récoltés, le Chinois n'a pas pris les éclaireurs professionnels et vit sur quelques moutons et baies. Il devra bientôt sortir avec son armée : ne pas engager, couper ses renforts et viser sa nourriture.",
+"en": "If the Chinese deer are untouched, he skipped Professional Scouts and lives on a few sheep and berries. He will soon have to move out: don't engage, cut his reinforcements and hit his food.",
+"level": "high"
+},
+{
+"id": "DiEzjx29YTE-c04",
+"video": "DiEzjx29YTE",
+"link": "https://www.youtube.com/watch?v=DiEzjx29YTE",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [
+"chinese"
+],
+"vs": [],
+"map": null,
+"fr": "Chinois : moulin après un ou deux moutons. Depuis la baisse des impôts, le méta chinois selon un casteur est de manger un ou deux moutons sous le centre-ville avant de construire le moulin. Les impôts réduits rendent aussi difficile de réunir 300 d'or à l'âge 2. Manger un ou deux moutons sous le centre-ville → Produire les villageois sans envoyer personne au bois pour le moulin → Construire le moulin seulement ensuite",
+"en": "Since the tax nerf, the Chinese meta per one caster is to eat one or two sheep under the TC before building the mill. Lower taxes also make 300 gold hard to reach in Feudal.",
+"level": "mid"
+},
+{
+"id": "DiEzjx29YTE-c05",
+"video": "DiEzjx29YTE",
+"link": "https://www.youtube.com/watch?v=DiEzjx29YTE",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [],
+"vs": [
+"english",
+"japanese"
+],
+"map": null,
+"fr": "Anglais contre Japonais : poussée d'archers longs. Sur Silk Road, l'Anglais a un passage à l'âge 2 très rapide : les archers longs de l'Hôtel du conseil peuvent étouffer le Japonais avant qu'il ait des cavaliers. Il faut attaquer tôt, avant que l'adversaire ait une armée. Ouvrir avec des hommes d'armes pour prendre les camps marchands et gêner l'adversaire → Passer l'âge 2 avec l'Hôtel du conseil, renforcé par le patch → Utiliser les feux de camp, eux aussi renforcés, pour la nourriture et la vision → Pousser directement dans la base avec les archers longs : refuser l'or, les baies et les cerfs → Se servir de l'éclaireur pour trouver et bloquer le bois → Poser une tour près du front pour reculer dessous et profiter du bonus de vitesse d'attaque",
+"en": "On Silk Road, English gets a very fast Feudal: Council Hall longbows can choke the Japanese before he has horsemen. Attack early, before the opponent has an army.",
+"level": "mid"
+},
+{
+"id": "DiEzjx29YTE-c06",
+"video": "DiEzjx29YTE",
+"link": "https://www.youtube.com/watch?v=DiEzjx29YTE",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"counter"
+],
+"civs": [],
+"vs": [
+"english",
+"japanese"
+],
+"map": null,
+"fr": "Japonais contre archers longs : coller avec les yumis. Contre les archers longs anglais, le Japonais doit fermer la distance avec ses yumis, qui les tuent d'un tir de près. Comme les yumis sont bon marché, même un échange égal est gagnant. Garder des samouraïs pour repousser au début, ils tiennent jusqu'à l'arrivée du +1 attaque à distance anglais → Masser des archers yumi, peu chers et vite remplacés → Avancer sur les archers longs pour les tuer d'un tir, sans les laisser reculer → Ajouter des cavaliers pour gêner et les repousser → Un échange égal est bon : les archers longs coûtent plus cher → Ajouter le porte-étendard des yumis dès que possible",
+"en": "Against English longbows, the Japanese must close the gap with yumi, which one-shot them up close. Since yumi are cheap, even an even trade wins.",
+"level": "mid"
+},
+{
+"id": "DiEzjx29YTE-c07",
+"video": "DiEzjx29YTE",
+"link": "https://www.youtube.com/watch?v=DiEzjx29YTE",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [],
+"civs": [
+"rus"
+],
+"vs": [],
+"map": null,
+"fr": "Rus : cabanes de chasse sous la protection. Une cabane de chasse posée hors de portée du centre-ville est une cible facile pour une caserne de l'âge 1. La placer sous le centre-ville ou sous le futur Kremlin, et poser le Kremlin pour couvrir la pierre et le bois.",
+"en": "A hunting cabin outside TC range is an easy target for a Dark Age barracks. Place it under the TC or the future Kremlin, and place the Kremlin to cover stone and wood.",
+"level": "low"
+},
+{
+"id": "DiEzjx29YTE-c08",
+"video": "DiEzjx29YTE",
+"link": "https://www.youtube.com/watch?v=DiEzjx29YTE",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"build",
+"relics"
+],
+"civs": [],
+"vs": [
+"rus"
+],
+"map": null,
+"fr": "Lancaster contre Rus : garde des comtes et yeomen. Contre le Rus en archers montés, la garde des comtes avec des yeomen est une composition qui marche, bien microgérée. Si le Rus prend quatre reliques, il a de l'or sans fin : il faut en contrôler au moins deux. Produire garde des comtes (Earlsguard) et yeomen contre les archers montés rus → Les deux unités sont rapides et peuvent fuir l'infanterie et la milice → Faire viser les archers montés par les yeomen plutôt que les chevaliers → Utiliser le tir synchronisé sur la milice du Kremlin, qui fait beaucoup de dégâts à distance → Prendre au moins trois reliques et les sites sacrés",
+"en": "Against Rus horse archers, Earlsguard plus yeomen is a working composition when microed well. If Rus gets four relics he has endless gold: control at least two.",
+"level": "high"
+},
+{
+"id": "DiEzjx29YTE-c09",
+"video": "DiEzjx29YTE",
+"link": "https://www.youtube.com/watch?v=DiEzjx29YTE",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"mistake"
+],
+"civs": [
+"rus"
+],
+"vs": [],
+"map": null,
+"fr": "Après un combat gagné : sites sacrés et cerfs. Après avoir gagné un combat et pris le contrôle de la carte, capturer tout de suite les sites sacrés et aller sur les deux troupeaux de cerfs. Sans cette économie en plus, l'avantage du combat disparaît.",
+"en": "After winning a fight and taking map control, capture the sacred sites immediately and go for both deer packs. Without that extra economy the fight's advantage disappears.",
+"level": "mid"
+},
+{
+"id": "DiEzjx29YTE-c10",
+"video": "DiEzjx29YTE",
+"link": "https://www.youtube.com/watch?v=DiEzjx29YTE",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"defense",
+"mistake"
+],
+"civs": [],
+"vs": [],
+"map": null,
+"fr": "Monument posé dans ta base : encercler les bâtisseurs. Si l'adversaire construit Berkshire Palace dans ta base, attaque tout de suite les villageois qui le construisent et encercle-les. Un mur autour du monument aurait été meilleur qu'une tour. Côté attaquant, si la construction est contestée, il vaut mieux annuler et la poser ailleurs, même chez soi.",
+"en": "If the opponent builds Berkshire Palace in your base, attack and surround the building villagers right away. A wall around the landmark would have been better than a tower. As the attacker, if the build is contested, cancel and place it elsewhere, even in your own base.",
+"level": "mid"
+},
+{
+"id": "DiEzjx29YTE-c11",
+"video": "DiEzjx29YTE",
+"link": "https://www.youtube.com/watch?v=DiEzjx29YTE",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [],
+"civs": [],
+"vs": [],
+"map": null,
+"fr": "Finir la partie avec les sites sacrés. Si tu es à l'âge 3 avec le contrôle de la carte et ne sais pas comment finir, capture les sites sacrés : ils donnent beaucoup d'or et lancent un compte à rebours de victoire qui oblige l'adversaire à sortir.",
+"en": "If you are in Castle Age with map control and don't know how to finish, capture the sacred sites: they give lots of gold and start a victory timer that forces the opponent out.",
+"level": "low"
+},
+{
+"id": "DiEzjx29YTE-c12",
+"video": "DiEzjx29YTE",
+"link": "https://www.youtube.com/watch?v=DiEzjx29YTE",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"scouting"
+],
+"civs": [],
+"vs": [],
+"map": null,
+"fr": "Jouer sans éclaireur, c'est perdre. Jouer à l'instinct sans éclaireur fait perdre bien plus de parties : AoE IV est un jeu de décisions et on ne décide pas bien sans information. Refaire l'éclaireur s'il meurt.",
+"en": "Playing on instinct without scouting loses far more games: AoE IV is about decisions and you can't decide well without information. Remake your scout if it dies.",
+"level": "low"
+},
+{
+"id": "BCRvvnmMaY4-c01",
+"video": "BCRvvnmMaY4",
+"link": "https://www.youtube.com/watch?v=BCRvvnmMaY4",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"counter",
+"raid"
+],
+"civs": [],
+"vs": [
+"vikings"
+],
+"map": null,
+"fr": "Contre Vikings sur terre : pression de l'âge 2. Pour battre les Vikings sur terre, mieux vaut une civilisation agressive à l'âge 2 qui détruit leurs maisons longues en boucle. En partie longue, leur bonus de population et leurs unités rapides les rendent durs à arrêter. Choisir une civilisation qui presse fort à l'âge 2, par exemple les Chinois → Tuer une maison longue d'un côté, puis aller sur l'autre, et recommencer sans arrêt → Les Vikings doivent mourir face à une très forte pression à l'âge 2 → Si on joue la macro, deux centres-villes contre deux reste jouable",
+"en": "To beat Vikings on land, prefer a civ with strong Feudal aggression that keeps destroying their longhouses. In long games their pop bonus and fast units make them hard to stop.",
+"level": "mid"
+},
+{
+"id": "BCRvvnmMaY4-c02",
+"video": "BCRvvnmMaY4",
+"link": "https://www.youtube.com/watch?v=BCRvvnmMaY4",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"defense",
+"siege"
+],
+"civs": [],
+"vs": [
+"vikings"
+],
+"map": null,
+"fr": "Contre un adversaire muré : prévoir le siège. Contre un adversaire entièrement muré en pierre, une armée sans siège ne peut pas finir la partie ni faire de raids. Ajouter des bombardes et des mangonneaux avec les hommes d'armes, surtout contre les berserkers.",
+"en": "Against a fully stone-walled opponent, an army without siege can neither finish nor raid. Add bombards and mangonels to the men-at-arms, especially against berserkers.",
+"level": "mid"
+},
+{
+"id": "BCRvvnmMaY4-c03",
+"video": "BCRvvnmMaY4",
+"link": "https://www.youtube.com/watch?v=BCRvvnmMaY4",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [],
+"civs": [
+"tughlaq_dynasty"
+],
+"vs": [],
+"map": null,
+"fr": "La masse de garde des comtes n'est pas universelle. Jouer uniquement la garde des comtes n'est pas fort dans tous les matchs : contre les Tughlaq, leur économie de fin de partie permet de masser des éléphants, qui battent la garde des comtes à la longue. Marinelord commence plutôt l'âge 3 avec chevaliers et lanciers.",
+"en": "Mass Earlsguard is not strong in every matchup: against Tughlaq, their late-game economy lets them mass elephants, which beat Earlsguard in the long run. Marinelord rather starts Castle with knights and spearmen.",
+"level": "mid"
+},
+{
+"id": "BCRvvnmMaY4-c04",
+"video": "BCRvvnmMaY4",
+"link": "https://www.youtube.com/watch?v=BCRvvnmMaY4",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [],
+"vs": [
+"macedonian_dynasty",
+"rus"
+],
+"map": null,
+"fr": "Rus contre Macédoniens : arbalétriers et lanciers. Selon Marinelord, le Rus joue arbalétriers et lanciers puis cavaliers si l'adversaire fait des archers. L'autre casteur préfère hommes d'armes et arbalétriers, la milice du Kremlin remplaçant les lanciers. Ouvrir avec plusieurs cabanes de chasse (quatre ou cinq) sur cette carte → Faire arbalétriers et lanciers, pas d'archers contre les chevaliers → Si l'adversaire passe aux archers, ajouter des cavaliers → Prendre la brouette, essentielle pour sortir sur cette carte → Ne pas oublier les améliorations d'armure à distance à la forge",
+"en": "Per Marinelord, Rus plays crossbows and spearmen, then horsemen if the opponent goes archers. The other caster prefers men-at-arms and crossbows, with Kremlin militia replacing spearmen.",
+"level": "mid"
+},
+{
+"id": "BCRvvnmMaY4-c05",
+"video": "BCRvvnmMaY4",
+"link": "https://www.youtube.com/watch?v=BCRvvnmMaY4",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [],
+"civs": [],
+"vs": [],
+"map": null,
+"fr": "Armure à distance contre une armée d'archers. Contre une grosse armée à distance, l'armure à distance de la forge décide les combats : une armée sans cette armure perd même un combat qu'elle aurait dû gagner. Prendre uniquement l'attaque ne suffit pas.",
+"en": "Against a big ranged army, blacksmith ranged armor decides fights: an army without it loses fights it should win. Taking only attack is not enough.",
+"level": "low"
+},
+{
+"id": "BCRvvnmMaY4-c06",
+"video": "BCRvvnmMaY4",
+"link": "https://www.youtube.com/watch?v=BCRvvnmMaY4",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [],
+"civs": [],
+"vs": [],
+"map": null,
+"fr": "En avance : attendre l'âge 4 au milieu. Quand on est en avance, ne pas attaquer dans la base adverse sous ses défenses : tenir le milieu de la carte, passer l'âge 4, puis avancer. Attaquer trop tôt peut perdre l'armée et l'avance.",
+"en": "When ahead, don't attack into the enemy base under his defenses: hold the middle of the map, reach Imperial, then push. Attacking too early can lose the army and the lead.",
+"level": "low"
+},
+{
+"id": "BCRvvnmMaY4-c07",
+"video": "BCRvvnmMaY4",
+"link": "https://www.youtube.com/watch?v=BCRvvnmMaY4",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"counter"
+],
+"civs": [],
+"vs": [
+"chinese",
+"french"
+],
+"map": null,
+"fr": "Chinois contre Français : lanciers et archers. Sur Golden Stream, le Français est meilleur que d'habitude grâce à la pêche au départ. Côté chinois, Marinelord préfère lanciers et archers à l'âge 2 pour passer vite à l'âge 3. À l'âge 2, faire lanciers et archers plutôt que cavaliers → Défendre avec cette armée et garder la nourriture pour plus tard → Amélioration +2 des archers pour tuer les chevaliers et avoir une forte attaque → Passer l'âge 3 : la Chine est sous la pression du temps, les cavaliers retardent ce passage → Murer derrière la base si les ressources sont exposées",
+"en": "On Golden Stream, French is better than usual thanks to shoreline fish. For China, Marinelord prefers spearmen and archers in Feudal to reach Castle quickly.",
+"level": "mid"
+},
+{
+"id": "BCRvvnmMaY4-c08",
+"video": "BCRvvnmMaY4",
+"link": "https://www.youtube.com/watch?v=BCRvvnmMaY4",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [],
+"vs": [
+"delhi_sultanate",
+"malians"
+],
+"map": null,
+"fr": "Délhi contre Maliens sur Gorge. Contre le Malien, le Délhi cherche à punir son premier bâtiment de production et à prendre les sites sacrés. Il doit produire des lettrés en continu, sinon il perd ses améliorations. Passer l'âge 2 au même rythme et repérer le premier bâtiment de production malien → Si le Malien pose une écurie, faire une caserne et aller sur sa mine d'or (pit mine) → Sur cartes terrestres, la Tour de la victoire est le choix habituel ; le Dôme de la foi reste jouable avec beaucoup d'or et trois sites → Prendre le deuxième site sacré : beaucoup d'or, donc beaucoup de lettrés → Toujours produire des lettrés : ils paient les améliorations, c'est la base de la civilisation",
+"en": "Against Malians, Delhi tries to punish their first production building and take the sacred sites. He must keep producing scholars, or he loses his upgrades.",
+"level": "high"
+},
+{
+"id": "BCRvvnmMaY4-c09",
+"video": "BCRvvnmMaY4",
+"link": "https://www.youtube.com/watch?v=BCRvvnmMaY4",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [
+"malians"
+],
+"vs": [],
+"map": null,
+"fr": "Maliens sur Gorge : mobilité et sites sacrés. Sur Gorge, le Malien doit rester mobile avec archers et sofas et contester les sites sacrés. Donsos et lanceurs de javelots sont trop lents face à une armée mobile. L'or est loin : construire deux bâtiments de production avant la mine d'or → Jouer archers et sofas, pas donsos et lanceurs de javelots sur cette carte où la mobilité compte → Contester le timing du site sacré à l'âge 2 au lieu d'abandonner la carte → Ne pas faire trop de vaches si on est sous pression",
+"en": "On Gorge, the Malian must stay mobile with archers and sofas and contest sacred sites. Donsos and javelins are too slow against a mobile army.",
+"level": "mid"
+},
+{
+"id": "BCRvvnmMaY4-c10",
+"video": "BCRvvnmMaY4",
+"link": "https://www.youtube.com/watch?v=BCRvvnmMaY4",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"counter"
+],
+"civs": [],
+"vs": [
+"delhi_sultanate"
+],
+"map": null,
+"fr": "Contre éléphants et canonniers de l'âge 4. Une armée d'âge 4 avec éléphants, canonniers et archers est très dure à arrêter. Selon Marinelord, il faut beaucoup de canonniers, des bombardes et des vagues de lanciers renouvelées. Faire beaucoup de canonniers et de bombardes → Bien reculer en tirant → Faire beaucoup de lanciers, attaquer une fois puis reculer → Refaire des lanciers et recommencer : c'est long mais possible",
+"en": "An Imperial army of elephants, handcannoneers and archers is very hard to stop. Per Marinelord, use many handcannoneers, bombards and repeated waves of spearmen.",
+"level": "high"
+},
+{
+"id": "DgtQViNUQ3Q-c01",
+"video": "DgtQViNUQ3Q",
+"link": "https://www.youtube.com/watch?v=DgtQViNUQ3Q",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [],
+"civs": [],
+"vs": [
+"holy_roman_empire"
+],
+"map": null,
+"fr": "Golden Stream : baies éparpillées hors du TC. Sur Golden Stream, les buissons de baies peuvent apparaître très espacés, parfois hors de portée du TC. Une ouverture baies (par exemple Byzantins avec Hippodrome) y est très exposée à quelques lanciers adverses.",
+"en": "On Golden Stream the berry bushes can spawn far apart, sometimes outside TC range. A berry opening (for example Byzantines with the Hippodrome) is very exposed to a few enemy spearmen there.",
+"level": "mid"
+},
+{
+"id": "DgtQViNUQ3Q-c02",
+"video": "DgtQViNUQ3Q",
+"link": "https://www.youtube.com/watch?v=DgtQViNUQ3Q",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"counter"
+],
+"civs": [],
+"vs": [
+"byzantines"
+],
+"map": null,
+"fr": "HRE : punir l'ouverture baies byzantine avec des lanciers. Les lanciers HRE sont l'ouverture standard dans ce matchup. Sur des baies éloignées, chaque lancier crée beaucoup de temps mort, mais un groupe de villageois peut le tuer s'il reste trop longtemps. Sortir des lanciers dès le début → Les envoyer sur les baies byzantines éloignées du TC → Profiter du fait que le joueur byzantin doit rester sur ses baies pour payer son premier lot → Retirer un lancier presque mort avant que les villageois groupés ne l'achèvent",
+"en": "HRE spearmen are the standard opening in this matchup. On distant berries each spearman causes a lot of idle time, but a group of villagers can kill it if it stays too long.",
+"level": "mid"
+},
+{
+"id": "DgtQViNUQ3Q-c03",
+"video": "DgtQViNUQ3Q",
+"link": "https://www.youtube.com/watch?v=DgtQViNUQ3Q",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"scouting"
+],
+"civs": [
+"byzantines"
+],
+"vs": [],
+"map": null,
+"fr": "Camp de mercenaires près du poste de commerce. Les mercenaires du camp placé près d'un poste de commerce coûtent moins cher par rapport à leur coût total et se produisent plus vite que ceux de la maison de mercenaires classique. En contrepartie, l'adversaire voit désormais l'unité choisie sur le modèle du camp, ce qui enlève l'effet de surprise (par exemple des Keshiks).",
+"en": "Mercenaries from the camp near a trade post are cheaper relative to their total cost and train faster than those from the regular mercenary house. On the other hand the opponent can now see the chosen unit on the camp model, which removes the surprise factor (for example Keshiks).",
+"level": "mid"
+},
+{
+"id": "DgtQViNUQ3Q-c04",
+"video": "DgtQViNUQ3Q",
+"link": "https://www.youtube.com/watch?v=DgtQViNUQ3Q",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"mistake"
+],
+"civs": [],
+"vs": [
+"holy_roman_empire"
+],
+"map": null,
+"fr": "Byzantins : sans Triomphe, ne pas laisser les cataphractes au contact. Quand le Triomphe de l'Hippodrome vient d'être utilisé et que l'adversaire a des hommes d'armes avec leurs améliorations d'attaque, retire tes cataphractes et passe en défense. Avant chaque grosse bataille, vérifie quand le Triomphe sera de nouveau prêt et prévois une position de repli.",
+"en": "When the Hippodrome Triumph has just been used and the opponent has men-at-arms with their attack upgrades, pull your cataphracts back and switch to defense. Before every big fight, check when Triumph will be ready again and plan a fallback position.",
+"level": "high"
+},
+{
+"id": "DgtQViNUQ3Q-c05",
+"video": "DgtQViNUQ3Q",
+"link": "https://www.youtube.com/watch?v=DgtQViNUQ3Q",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"economy"
+],
+"civs": [],
+"vs": [
+"holy_roman_empire"
+],
+"map": null,
+"fr": "Ne pas retarder la transition vers la nourriture durable. Le joueur byzantin a perdu parce qu'il a tardé sur la nourriture sauvage puis sur les fermes : l'adversaire a pu bâtir une masse bien plus grande. Sois actif sur la nourriture de la carte et lance les fermes à temps, même si ton revenu en poisson semble suffire.",
+"en": "The Byzantine player lost because he was late on wild food and then on farms, letting the opponent build a much bigger mass. Be active on map food and start farms on time, even if your fish income seems enough.",
+"level": "mid"
+},
+{
+"id": "DgtQViNUQ3Q-c06",
+"video": "DgtQViNUQ3Q",
+"link": "https://www.youtube.com/watch?v=DgtQViNUQ3Q",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"composition"
+],
+"civs": [],
+"vs": [
+"ottomans"
+],
+"map": null,
+"fr": "Cacher une partie de son armée pour piéger l'adversaire. Un style classique de pro : ne montrer qu'une partie de l'armée et garder la cavalerie (cavaliers) hors de vue, puis prendre l'adversaire à revers au moment du combat. L'adversaire croit être à égalité et s'engage au mauvais moment.",
+"en": "A classic pro style: show only part of the army and keep the cavalry (horsemen) out of sight, then flank the opponent when the fight starts. The opponent thinks the armies are even and engages at the wrong time.",
+"level": "high"
+},
+{
+"id": "DgtQViNUQ3Q-c07",
+"video": "DgtQViNUQ3Q",
+"link": "https://www.youtube.com/watch?v=DgtQViNUQ3Q",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [],
+"civs": [],
+"vs": [],
+"map": null,
+"fr": "Draft : jouer d'abord la carte la plus difficile. Quand ton draft est faible sur une carte, il peut être malin de la choisir en premier : tu devras la jouer de toute façon, et si tu la gagnes tu abordes les cartes favorables avec confiance.",
+"en": "When your draft is weak on one map, it can be smart to pick it first: you will have to play it anyway, and if you win it you approach your favourable maps with confidence.",
+"level": "mid"
+},
+{
+"id": "DgtQViNUQ3Q-c08",
+"video": "DgtQViNUQ3Q",
+"link": "https://www.youtube.com/watch?v=DgtQViNUQ3Q",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [],
+"vs": [
+"ottomans"
+],
+"map": null,
+"fr": "KT : ouverture dock et pèlerin sur Dry River (partiel). En KT sur carte à eau, les arbres isolés financent dock et pèlerin. Lancer Safe Passage avant le dock a coûté quelques secondes au pro : il vaut mieux le cliquer dès l'âge féodal atteint. Commencer le bois sur les arbres isolés → Trois arbres isolés suffisent à payer le dock et le pèlerin → Construire le dock avant la technologie Safe Passage → Lancer Safe Passage juste après l'arrivée à l'âge féodal",
+"en": "As KT on a water map, straggler trees pay for the dock and the pilgrim. Researching Safe Passage before the dock cost the pro a few seconds: click it right after reaching Feudal.",
+"level": "high"
+},
+{
+"id": "DgtQViNUQ3Q-c09",
+"video": "DgtQViNUQ3Q",
+"link": "https://www.youtube.com/watch?v=DgtQViNUQ3Q",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"counter"
+],
+"civs": [],
+"vs": [
+"knights_templar",
+"ottomans"
+],
+"map": null,
+"fr": "Ottomans contre KT : couper les pèlerins par l'étang central. Le revenu des pèlerins KT dépend de chemins sûrs. Tenir le milieu oblige les pèlerins à des détours que les sipahis peuvent couper. Deux docks KT au centre (avec l'aura du dock qui rend les galères plus solides) rendent la position presque imprenable. Contester l'étang du milieu avec des docks → Si le milieu est coupé, les pèlerins KT doivent passer par les côtés → Intercepter les pèlerins avec les sipahis sur ces chemins → Si le KT tient deux docks au milieu, ses pèlerins restent en sécurité : ne pas le laisser s'installer",
+"en": "KT pilgrim income relies on safe paths. Holding the middle forces pilgrims into detours that sipahi can cut. Two KT docks in the centre (with the dock aura making galleys tankier) make the position almost impossible to break.",
+"level": "high"
+},
+{
+"id": "DgtQViNUQ3Q-c10",
+"video": "DgtQViNUQ3Q",
+"link": "https://www.youtube.com/watch?v=DgtQViNUQ3Q",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"counter"
+],
+"civs": [],
+"vs": [
+"knights_templar",
+"ottomans"
+],
+"map": null,
+"fr": "Archers contre Chevaliers hospitaliers. Les Chevaliers hospitaliers n'ont que deux d'armure à distance même avec l'amélioration et sont lents : les archers les battent bien. Le joueur KT qui les spamme en retardant sa forge s'expose encore plus. Repérer une masse de Chevaliers hospitaliers sans améliorations de forge → Produire des archers → Garder la portée et kiter, en évitant les lanciers adverses",
+"en": "Knights Hospitaller have only two ranged armor even with the upgrade and are slow, so archers beat them well. A KT player who spams them while delaying blacksmith upgrades is even more exposed.",
+"level": "mid"
+},
+{
+"id": "DgtQViNUQ3Q-c11",
+"video": "DgtQViNUQ3Q",
+"link": "https://www.youtube.com/watch?v=DgtQViNUQ3Q",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"defense"
+],
+"civs": [],
+"vs": [
+"ottomans"
+],
+"map": null,
+"fr": "Ne pas se laisser absorber par ses propres raids. Le joueur ottoman, occupé à micro-gérer ses raids, n'a pas vu un raid adverse et a perdu huit villageois d'un coup, soit plus que ce qu'il venait de gagner. Pendant tes raids, jette régulièrement un œil à ta base.",
+"en": "The Ottoman player, busy micro-managing his raids, missed an enemy raid and lost eight villagers at once, more than he had just gained. While raiding, keep glancing back at your base.",
+"level": "mid"
+},
+{
+"id": "DgtQViNUQ3Q-c12",
+"video": "DgtQViNUQ3Q",
+"link": "https://www.youtube.com/watch?v=DgtQViNUQ3Q",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"timing"
+],
+"civs": [],
+"vs": [
+"knights_templar",
+"ottomans"
+],
+"map": null,
+"fr": "KT contre Ottomans : choix de la commanderie impériale. Le Royaume de Pologne reste bon, mais face aux Ottomans la menace des janissaires le rend moins sûr. L'Ordre Teutonique est aussi une bonne option : sa réduction d'armure fait fondre les sipahis.",
+"en": "The Kingdom of Poland is still good, but against Ottomans the janissary threat makes it less safe. The Teutonic Order is also a good option: its armor reduction melts sipahi.",
+"level": "high"
+},
+{
+"id": "TMpwXFqCyuQ-c01",
+"video": "TMpwXFqCyuQ",
+"link": "https://www.youtube.com/watch?v=TMpwXFqCyuQ",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"counter"
+],
+"civs": [],
+"vs": [
+"japanese"
+],
+"map": null,
+"fr": "Japonais contre Lancaster : masse de samouraïs sur Silk Road. Sur Silk Road la nourriture est rare et souvent avancée. Les yeomen ne peuvent kiter qu'un temps : quand beaucoup de samouraïs raident partout à la fois, le joueur Lancaster ne peut plus tout défendre. Ouvrir caserne et samouraïs → Viser autant de samouraïs que l'adversaire a de yeomen → Raider plusieurs endroits à la fois → Viser les villageois sur la nourriture avancée (cerfs, sanglier, baies)",
+"en": "On Silk Road food is scarce and often forward. Yeomen can only kite for so long: when many samurai raid everywhere at once, the Lancaster player can no longer defend everything.",
+"level": "high"
+},
+{
+"id": "TMpwXFqCyuQ-c02",
+"video": "TMpwXFqCyuQ",
+"link": "https://www.youtube.com/watch?v=TMpwXFqCyuQ",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [],
+"civs": [
+"japanese"
+],
+"vs": [],
+"map": null,
+"fr": "Japonais : ouvrir samouraïs en allant directement sur les cerfs. Le pro préfère ouvrir samouraïs à chaque partie et aller directement sur les cerfs pour avoir beaucoup de nourriture. Une ouverture baies avec une technologie payée en or réduit le nombre de samouraïs, ce qui affaiblit cette stratégie.",
+"en": "The pro prefers opening samurai every game and going straight to deer for plenty of food. A berry opening with a technology paid in gold reduces the samurai count, which weakens this strategy.",
+"level": "mid"
+},
+{
+"id": "TMpwXFqCyuQ-c03",
+"video": "TMpwXFqCyuQ",
+"link": "https://www.youtube.com/watch?v=TMpwXFqCyuQ",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"defense",
+"economy",
+"mistake"
+],
+"civs": [],
+"vs": [
+"japanese"
+],
+"map": null,
+"fr": "Tour sur l'or adverse : amener un archer. Quand l'adversaire pose une tour sous son TC pour protéger son or contre tes lanciers, ne l'attaque pas au corps à corps : un seul archer suffit à couper l'or, car la tour ne protège pas contre les unités à distance.",
+"en": "When the opponent builds a tower under his TC to protect his gold against your spearmen, do not attack it in melee: a single archer is enough to cut the gold, since the tower does not protect against ranged units.",
+"level": "mid"
+},
+{
+"id": "TMpwXFqCyuQ-c04",
+"video": "TMpwXFqCyuQ",
+"link": "https://www.youtube.com/watch?v=TMpwXFqCyuQ",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [],
+"civs": [],
+"vs": [
+"japanese"
+],
+"map": null,
+"fr": "Bélier sur les maisons quand l'adversaire manque de bois. Si l'adversaire n'a pas encore de camp de bûcherons et que son bois est loin, viser ses maisons avec un bélier plutôt que sa tour lui coûte beaucoup de bois.",
+"en": "If the opponent has no lumber camp yet and his wood is far, aiming your ram at his houses rather than his tower costs him a lot of wood.",
+"level": "mid"
+},
+{
+"id": "TMpwXFqCyuQ-c05",
+"video": "TMpwXFqCyuQ",
+"link": "https://www.youtube.com/watch?v=TMpwXFqCyuQ",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"defense"
+],
+"civs": [
+"japanese"
+],
+"vs": [],
+"map": null,
+"fr": "Japonais : se protéger des raids de chevaliers. Le samouraï est une unité offensive, mauvaise pour défendre contre des chevaliers qui harcèlent. Prévois des tours ou quelques lanciers dans la base, et ne fais pas poursuivre les chevaliers par tes lanciers ou tes samouraïs, plus lents.",
+"en": "The samurai is an offensive unit, poor at defending against harassing knights. Have towers or a few spearmen at home, and do not chase knights with your slower spearmen or samurai.",
+"level": "mid"
+},
+{
+"id": "TMpwXFqCyuQ-c06",
+"video": "TMpwXFqCyuQ",
+"link": "https://www.youtube.com/watch?v=TMpwXFqCyuQ",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"mistake"
+],
+"civs": [],
+"vs": [
+"japanese"
+],
+"map": null,
+"fr": "Lancaster : user l'armure déviante avant de charger. Quand les samouraïs ont leur armure déviante, laisse d'abord les lanciers et les Lords of Lancaster l'user, puis lance la charge des chevaliers pour un gros pic de dégâts.",
+"en": "When samurai have their deflective armor up, first let spearmen and Lords of Lancaster wear it down, then charge with the knights for a big damage spike.",
+"level": "high"
+},
+{
+"id": "TMpwXFqCyuQ-c07",
+"video": "TMpwXFqCyuQ",
+"link": "https://www.youtube.com/watch?v=TMpwXFqCyuQ",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"economy"
+],
+"civs": [],
+"vs": [],
+"map": null,
+"fr": "Rechercher Textiles. La technologie Textiles (plus de points de vie pour les villageois) a sauvé beaucoup de villageois au pro japonais à chaque partie. Pense à la prendre avant les phases de raids.",
+"en": "The Textiles technology (more villager health) saved the Japanese pro many villagers every game. Remember to get it before raiding phases.",
+"level": "low"
+},
+{
+"id": "TMpwXFqCyuQ-c08",
+"video": "TMpwXFqCyuQ",
+"link": "https://www.youtube.com/watch?v=TMpwXFqCyuQ",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"defense",
+"mistake",
+"timing"
+],
+"civs": [],
+"vs": [],
+"map": null,
+"fr": "Donjon de défense : finir la construction. Quand tu poses un donjon en urgence pour protéger une ressource, termine-le même si tu perds quelques villageois : l'annuler fait perdre la protection du bois et de l'or pour longtemps.",
+"en": "When you drop an emergency keep to protect a resource, finish it even if you lose a few villagers: cancelling it leaves your wood and gold unprotected for a long time.",
+"level": "mid"
+},
+{
+"id": "TMpwXFqCyuQ-c09",
+"video": "TMpwXFqCyuQ",
+"link": "https://www.youtube.com/watch?v=TMpwXFqCyuQ",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"composition",
+"timing"
+],
+"civs": [
+"japanese"
+],
+"vs": [],
+"map": null,
+"fr": "Impérial : canonniers à main quand on ne sait pas quoi faire. Le canonnier à main est l'unité qui égalise tout en impérial : il fait mal aux cavaliers comme aux lanciers, alors qu'autrement il faudrait mélanger arbalétriers et archers et les micro-gérer chacun. Avec une bonne économie, c'est un choix sûr.",
+"en": "The handcannoneer is the great equalizer in Imperial: it hurts horsemen as well as spearmen, whereas otherwise you would need to mix crossbows and archers and micro each. With a good economy it is a safe pick.",
+"level": "mid"
+},
+{
+"id": "TMpwXFqCyuQ-c10",
+"video": "TMpwXFqCyuQ",
+"link": "https://www.youtube.com/watch?v=TMpwXFqCyuQ",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"mistake",
+"scouting",
+"timing"
+],
+"civs": [
+"japanese"
+],
+"vs": [],
+"map": null,
+"fr": "Pousser quand l'adversaire n'a pas ses améliorations. Le pro japonais a vérifié que l'adversaire n'avait ni infanterie d'élite ni flèches incendiaires alors que sa propre amélioration d'infanterie était prête, et il a foncé jusque sous le donjon adverse. Quand tes améliorations sont en place et pas les siennes, engage sans attendre.",
+"en": "The Japanese pro checked that the opponent had neither elite infantry tactics nor incendiary arrows while his own infantry upgrade was done, and pushed right under the enemy keep. When your upgrades are in and his are not, engage immediately.",
+"level": "high"
+},
+{
+"id": "TMpwXFqCyuQ-c11",
+"video": "TMpwXFqCyuQ",
+"link": "https://www.youtube.com/watch?v=TMpwXFqCyuQ",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [],
+"vs": [
+"english",
+"mongols"
+],
+"map": null,
+"fr": "Anglais : un dock puis 2 TC contre Mongols. Le point faible des Anglais est un début lent avec des fermes. Un dock de pêche rend la transition fluide, le roi gêne les docks adverses, et la Tour Blanche couvre l'économie : les Mongols ne peuvent plus raider et deviennent eux-mêmes vulnérables. Construire un seul dock avec des bateaux de pêche pour lisser le passage aux fermes → Monter féodal avec l'Abbaye des Rois et envoyer le roi chasser le villageois qui part construire les docks mongols → Poser un second TC → Monter en château avec la Tour Blanche pour protéger les fermes → Sortir une masse de chevaliers pour raider docks, or et bois",
+"en": "The English weakness is a slow start on farms. One fishing dock makes the transition smooth, the king disrupts enemy docks, and the White Tower covers the economy: the Mongols can no longer raid and become vulnerable themselves.",
+"level": "high"
+},
+{
+"id": "TMpwXFqCyuQ-c12",
+"video": "TMpwXFqCyuQ",
+"link": "https://www.youtube.com/watch?v=TMpwXFqCyuQ",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"counter",
+"scouting"
+],
+"civs": [],
+"vs": [
+"english",
+"mongols"
+],
+"map": null,
+"fr": "Mongols contre Anglais : punir dès l'âge sombre. Un dock mongol en ouverture laisse respirer l'Anglais. Le Mongol doit observer puis punir avec l'écurie ; faire des archers sur une supposition (des lanciers qui n'existaient pas) a affaibli toute l'attaque. Repérer d'abord ce que fait l'Anglais avant de choisir écurie, caserne ou dock → Contre un Anglais qui prend dock et 2 TC, ouvrir l'écurie à l'âge sombre → Repérer la caserne avant de produire : sans lanciers adverses, faire plus de Keshiks plutôt que des archers → Trouver la fenêtre d'attaque avant que la Tour Blanche ne soit construite",
+"en": "A Mongol dock opening gives the English breathing room. The Mongol should scout then punish with the stable; making archers based on an assumption (spearmen that did not exist) weakened the whole attack.",
+"level": "high"
+},
+{
+"id": "TMpwXFqCyuQ-c13",
+"video": "TMpwXFqCyuQ",
+"link": "https://www.youtube.com/watch?v=TMpwXFqCyuQ",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"economy"
+],
+"civs": [],
+"vs": [],
+"map": null,
+"fr": "Poisson de rivage : ne pas surestimer. Le poisson de rivage n'est pas du poisson d'eau profonde : beaucoup de bateaux de pêche donnent un avantage au début, mais quand le premier étang s'épuise, l'économie peut retomber derrière celle d'un adversaire sur fermes.",
+"en": "Shoreline fish is not deep-water fish: many fishing ships give an early edge, but once the first pond dries out the economy can fall behind an opponent on farms.",
+"level": "mid"
+},
+{
+"id": "_2v6eaIikbo-c01",
+"video": "_2v6eaIikbo",
+"link": "https://www.youtube.com/watch?v=_2v6eaIikbo",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [],
+"vs": [
+"byzantines"
+],
+"map": null,
+"fr": "Tughlaq : 2 TC, fort sur la pierre et raids d'éléphants. Mis sous pression tôt, le pro a sacrifié un TC, gardé ses unités pillardes actives pour gagner du temps, puis s'est relancé en château. Éléphants de guerre et masse d'archers ont fini par battre cataphractes et arcs longs. Prendre le bois d'abord, la pierre plus tard pour le second TC → Poser un fort sur la pierre pour la récolter à l'abri → Garder des éléphants pillards actifs sur la carte pour retarder l'armée adverse → Monter en château dès que possible → Ajouter éléphants de guerre et archers pour les combats",
+"en": "Pressured early, the pro gave up a TC, kept his raider units active to buy time, then came back in Castle. War elephants and an archer mass ended up beating cataphracts and longbows.",
+"level": "high"
+},
+{
+"id": "_2v6eaIikbo-c02",
+"video": "_2v6eaIikbo",
+"link": "https://www.youtube.com/watch?v=_2v6eaIikbo",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"counter",
+"raid",
+"siege",
+"timing"
+],
+"civs": [],
+"vs": [
+"byzantines",
+"tughlaq_dynasty"
+],
+"map": null,
+"fr": "Byzantins contre Tughlaq : attaquer le TC, pas le fort. Casser un fort Tughlaq au bélier ne marche presque jamais ; le second TC, lui, est souvent sans défense. Le joueur byzantin a hésité à tout engager et a laissé le Tughlaq revenir dans la partie. Ne pas essayer de casser les forts Tughlaq au bélier → Viser le TC mal protégé, loin du fort → S'engager à fond tant que le TC est ouvert → Ne pas laisser l'adversaire atteindre le château tranquillement",
+"en": "Ramming a Tughlaq fort almost never works; the second TC, however, is often undefended. The Byzantine player hesitated to fully commit and let the Tughlaq player back into the game.",
+"level": "high"
+},
+{
+"id": "_2v6eaIikbo-c03",
+"video": "_2v6eaIikbo",
+"link": "https://www.youtube.com/watch?v=_2v6eaIikbo",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"defense",
+"economy",
+"mistake"
+],
+"civs": [],
+"vs": [
+"tughlaq_dynasty"
+],
+"map": null,
+"fr": "Une unité qui harcèle les fermes : murer. Quand un seul éléphant pillard suffit à laisser toutes tes fermes inactives, construis un mur complet autour de ta base plutôt que de le poursuivre sans fin.",
+"en": "When a single raider elephant is enough to idle all your farms, build a full wall around your base instead of endlessly chasing it.",
+"level": "mid"
+},
+{
+"id": "_2v6eaIikbo-c04",
+"video": "_2v6eaIikbo",
+"link": "https://www.youtube.com/watch?v=_2v6eaIikbo",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"economy"
+],
+"civs": [],
+"vs": [],
+"map": null,
+"fr": "Prendre ses sites sacrés. Les commentateurs le rappellent comme conseil à tous : ne laisse pas les sites sacrés sans les capturer, c'est un revenu d'or que l'adversaire prend à ta place.",
+"en": "The casters give it as advice to everyone: do not leave sacred sites uncaptured, it is gold income the opponent takes instead of you.",
+"level": "low"
+},
+{
+"id": "_2v6eaIikbo-c05",
+"video": "_2v6eaIikbo",
+"link": "https://www.youtube.com/watch?v=_2v6eaIikbo",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [],
+"civs": [],
+"vs": [],
+"map": null,
+"fr": "Golden Stream : pas de dock, poisson de rivage. Sur Golden Stream on ne peut pas construire de dock ; le poisson de rivage se récolte avec des villageois et donne beaucoup de nourriture, surtout avec le contrôle de la carte.",
+"en": "On Golden Stream you cannot build docks; shoreline fish is gathered by villagers and gives a lot of food, especially with map control.",
+"level": "low"
+},
+{
+"id": "_2v6eaIikbo-c06",
+"video": "_2v6eaIikbo",
+"link": "https://www.youtube.com/watch?v=_2v6eaIikbo",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"counter"
+],
+"civs": [],
+"vs": [
+"malians"
+],
+"map": null,
+"fr": "Chine contre Maliens : plonger et empêcher la seconde mine. Contre les Maliens, rester passif face aux vaches est perdant : il faut attaquer. Si l'attaque ne suffit pas, le joueur chinois doit vite se replier sur l'économie, car il a ajouté son second TC trop tard. Utiliser le poisson pour financer beaucoup d'unités → Poser une tour près du bois malien pour le couper → Ne jamais laisser une seconde mine à fosse s'installer → Plonger sur le TC malien plutôt que d'attendre → Si la plongée échoue, passer en macro : reliques, poisson, murs, second TC",
+"en": "Against Malians, staying passive against cows is a losing plan: you must attack. If the attack falls short, the Chinese player must quickly switch to economy, since he added his second TC too late.",
+"level": "high"
+},
+{
+"id": "_2v6eaIikbo-c07",
+"video": "_2v6eaIikbo",
+"link": "https://www.youtube.com/watch?v=_2v6eaIikbo",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [
+"malians"
+],
+"vs": [],
+"map": null,
+"fr": "Maliens : réseau commercial saharien, vaches et raids de sofas. Le pro malien n'a jamais fait de seconde mine à fosse, a beaucoup élevé de vaches et a gêné l'adversaire avec de petits groupes de sofas. Les commentateurs déconseillent un passage château sans aucune unité. Âge féodal avec le réseau commercial saharien → Une seule mine à fosse, défendue → Accumuler les vaches → Raider en continu avec des sofas pour forcer le multitâche → Masse d'archers, technologie Textiles et murs pour finir",
+"en": "The Malian pro never made a second pit mine, built many cows and harassed the opponent with small sofa groups. The casters advise against a fast Castle with no units at all.",
+"level": "high"
+},
+{
+"id": "_2v6eaIikbo-c08",
+"video": "_2v6eaIikbo",
+"link": "https://www.youtube.com/watch?v=_2v6eaIikbo",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"composition"
+],
+"civs": [],
+"vs": [
+"malians"
+],
+"map": null,
+"fr": "Ne pas montrer toute son armée. Raide avec 10 à 20 cavaliers et garde le reste caché : quand l'adversaire sort de sa base en croyant ton armée petite, une grosse masse peut le punir.",
+"en": "Raid with 10 to 20 cavalry and keep the rest hidden: when the opponent moves out thinking your army is small, a big mass can punish him.",
+"level": "mid"
+},
+{
+"id": "dKq5qE4KRco-c01",
+"video": "dKq5qE4KRco",
+"link": "https://www.youtube.com/watch?v=dKq5qE4KRco",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"timing"
+],
+"civs": [
+"zhu_xis_legacy"
+],
+"vs": [],
+"map": null,
+"fr": "Zhu Xi : tout repose sur la première poussée. La force de Zhu Xi dépend de la première poussée avec le premier lot d'unités. Si elle échoue, on manque souvent de nourriture. Les améliorations lancées avant ce lot le retardent beaucoup, et l'adversaire, qui sait qu'il arrive, peut s'y préparer.",
+"en": "Zhu Xi's strength depends on the first push with the first unit batch. If it fails you often run out of food. Upgrades researched before that batch delay it a lot, and the opponent, who knows it is coming, can prepare.",
+"level": "mid"
+},
+{
+"id": "dKq5qE4KRco-c02",
+"video": "dKq5qE4KRco",
+"link": "https://www.youtube.com/watch?v=dKq5qE4KRco",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"counter"
+],
+"civs": [],
+"vs": [
+"knights_templar"
+],
+"map": null,
+"fr": "KT contre Lancaster sur Frisian Marshes. Le KT ne peut pas rivaliser en âge sombre : caserne plus tardive et moutons récoltés plus lentement. Il monte donc directement. Ensuite, le Chevalier Confrère répond aux unités Lancaster et peut être plus nombreux que les demi-lanciers. Sauter l'âge sombre et monter féodal tout de suite → Sortir des archers pour gêner les lanciers et les docks → Construire des docks → Utiliser les Chevaliers confrères (Chevalier Confrère) contre l'Earl's Guard, les raids sur les étangs et les demi-lanciers",
+"en": "KT cannot compete in Dark Age: later barracks and slower sheep gathering. So it ages up directly. Then the Chevalier Confrère answers Lancaster units and can outnumber demilancers.",
+"level": "high"
+},
+{
+"id": "dKq5qE4KRco-c03",
+"video": "dKq5qE4KRco",
+"link": "https://www.youtube.com/watch?v=dKq5qE4KRco",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"mistake",
+"timing"
+],
+"civs": [
+"knights_templar"
+],
+"vs": [],
+"map": null,
+"fr": "Avance en forge : prendre le combat. Vérifie sans cesse les améliorations de l'adversaire. Quand tu as l'avantage (âge supérieur, armure à distance en plus), engage même en infériorité numérique : le joueur KT a laissé passer cette fenêtre et l'adversaire a pu monter avec sa Tour Blanche.",
+"en": "Keep checking the opponent's upgrades. When you have the edge (higher age, extra ranged armor), fight even when outnumbered: the KT player skipped that window and the opponent could age up with his White Tower.",
+"level": "high"
+},
+{
+"id": "dKq5qE4KRco-c04",
+"video": "dKq5qE4KRco",
+"link": "https://www.youtube.com/watch?v=dKq5qE4KRco",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [
+"knights_templar"
+],
+"vs": [],
+"map": null,
+"fr": "KT Castille : jouer autour des sites sacrés. Les bonus de Castille près des sites (dégâts et soins) rendent les combats sur place très favorables. L'adversaire, forcé d'attaquer des forteresses à la course contre le compteur, n'a presque aucune chance. Prendre la commanderie de Castille en château → Sortir deux moines tôt et capturer les sites sacrés proches → Prendre les reliques → Récolter de la pierre et poser une forteresse sur chaque site → Monter impérial sans fermes grâce aux pèlerins → Ne combattre qu'autour des sites et laisser courir le compteur de victoire",
+"en": "Castile bonuses near sites (damage and healing) make fights there very favourable. The opponent, forced to attack fortresses while racing the timer, has almost no chance.",
+"level": "high"
+},
+{
+"id": "dKq5qE4KRco-c05",
+"video": "dKq5qE4KRco",
+"link": "https://www.youtube.com/watch?v=dKq5qE4KRco",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"timing"
+],
+"civs": [
+"knights_templar"
+],
+"vs": [],
+"map": null,
+"fr": "KT impérial : Ordre Teutonique ou Pologne. Les Chevaliers teutoniques retirent deux d'armure aux ennemis proches et rendent les archers bien plus efficaces : idéal pour une poussée. Ils sont lents, donc place des casernes près des sites pour renforcer vite. Pour une longue partie, la Pologne est jugée meilleure.",
+"en": "Teutonic Knights remove two armor from nearby enemies and make archers much more effective: ideal for a push. They are slow, so place barracks near the sites to reinforce quickly. For a long game, Poland is considered better.",
+"level": "high"
+},
+{
+"id": "dKq5qE4KRco-c06",
+"video": "dKq5qE4KRco",
+"link": "https://www.youtube.com/watch?v=dKq5qE4KRco",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"economy"
+],
+"civs": [],
+"vs": [
+"knights_templar"
+],
+"map": null,
+"fr": "Anticiper les fermes quand la pêche s'épuise. Le joueur Lancaster n'a pas eu le temps de passer aux fermes quand son poisson s'est épuisé, et son revenu de nourriture s'est effondré au pire moment. Sur carte hybride, prépare les fermes avant la fin des étangs.",
+"en": "The Lancaster player had no time to switch to farms when his fish ran out, and his food income collapsed at the worst moment. On hybrid maps, prepare farms before the ponds run dry.",
+"level": "mid"
+},
+{
+"id": "dKq5qE4KRco-c07",
+"video": "dKq5qE4KRco",
+"link": "https://www.youtube.com/watch?v=dKq5qE4KRco",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [],
+"vs": [
+"malians"
+],
+"map": null,
+"fr": "Maliens contre Chine : défense saharienne et double mine. Le pro malien a poussé l'adversaire vers une composition de lanciers, puis l'a contrée avec javeliniers et donsos. Avec un revenu passif énorme, il est monté au château bien avant le Chinois. Prendre le réseau commercial saharien → Faire la seconde mine à fosse → Ajouter des vaches → Ouvrir avec quelques sofas et éclaireurs guerriers pour pousser le Chinois à faire des lanciers → Passer ensuite aux javeliniers et aux donsos → Monter en château avec une quinzaine de vaches",
+"en": "The Malian pro baited the opponent into a spearman composition, then countered it with javelin throwers and donsos. With huge passive income he reached Castle long before the Chinese player.",
+"level": "high"
+},
+{
+"id": "dKq5qE4KRco-c08",
+"video": "dKq5qE4KRco",
+"link": "https://www.youtube.com/watch?v=dKq5qE4KRco",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"economy"
+],
+"civs": [],
+"vs": [
+"malians"
+],
+"map": null,
+"fr": "Chine : prendre Pro Scouts. Avec les taxes et l'officiel impérial près du moulin, la Chine peut obtenir Pro Scouts vite et sans risque ; elle le prend dans la plupart des parties. La stratégie « uniquement des unités, Pro Scouts retardé ou absent » échoue la plupart du temps.",
+"en": "With taxes and the imperial official near the mill, China can get Pro Scouts quickly and safely; it takes it in most games. The 'units only, delayed or no Pro Scouts' strategy fails most of the time.",
+"level": "mid"
+},
+{
+"id": "5exXcyLaiZk-c01",
+"video": "5exXcyLaiZk",
+"link": "https://www.youtube.com/watch?v=5exXcyLaiZk",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [],
+"vs": [
+"scots"
+],
+"map": null,
+"fr": "Écossais contre Lancaster sur Frisian Marshes. Les Écossais profitent du moment où Lancaster n'est pas encore en château. Les Katerans, plus rapides que les yeomen, gênent les docks. Ensuite les nombreux bonus près des Tower Houses rendent l'armée très forte. Éviter le combat de l'âge sombre → Poser une Tower House sur les baies → Ajouter des vaches → Monter féodal avec l'Abbey of the Isles → Sortir des Katerans du Mustering Hall et viser les docks → En château, poser une Tower House près d'une ressource et contester les reliques → Accumuler les améliorations uniques puis finir avec lanciers et Gallowglass",
+"en": "Scots take advantage of the window before Lancaster reaches Castle. Katerans, faster than yeomen, disrupt docks. Then the many bonuses near Tower Houses make the army very strong.",
+"level": "high"
+},
+{
+"id": "5exXcyLaiZk-c02",
+"video": "5exXcyLaiZk",
+"link": "https://www.youtube.com/watch?v=5exXcyLaiZk",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"counter"
+],
+"civs": [],
+"vs": [
+"scots"
+],
+"map": null,
+"fr": "Lancaster contre la poussée de Katerans. Les yeomen font pencher le combat contre les Katerans, et les demi-lanciers les retiennent. L'Earl's Guard en château bat tout ce que les Écossais ont à l'âge féodal ; leur réponse n'arrive qu'au château. Garder des yeomen pour tirer sur les Katerans → Ajouter quelques demi-lanciers : charger puis reculer → Monter vite au château pour sortir l'Earl's Guard",
+"en": "Yeomen tip the fight against Katerans, and demilancers hold them. Earl's Guard in Castle beats everything the Scots have in Feudal; their answer only comes in Castle.",
+"level": "high"
+},
+{
+"id": "5exXcyLaiZk-c03",
+"video": "5exXcyLaiZk",
+"link": "https://www.youtube.com/watch?v=5exXcyLaiZk",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"mistake",
+"scouting"
+],
+"civs": [],
+"vs": [],
+"map": null,
+"fr": "Masse de cavaliers invisible : envoyer des éclaireurs. Quand l'adversaire cache une grosse masse de cavaliers, envoie quelques éclaireurs en mission sacrifice pour la trouver avant d'engager ton armée.",
+"en": "When the opponent hides a big horsemen mass, send a few scouts on suicide missions to find it before committing your army.",
+"level": "mid"
+},
+{
+"id": "5exXcyLaiZk-c04",
+"video": "5exXcyLaiZk",
+"link": "https://www.youtube.com/watch?v=5exXcyLaiZk",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [],
+"civs": [
+"scots"
+],
+"vs": [],
+"map": null,
+"fr": "Écossais : remplir la Tower House. La Tower House peut abriter huit villageois : amène-en huit, pas cinq, pour chasser le sanglier en sécurité.",
+"en": "The Tower House can garrison eight villagers: bring eight, not five, to hunt the boar safely.",
+"level": "low"
+},
+{
+"id": "5exXcyLaiZk-c05",
+"video": "5exXcyLaiZk",
+"link": "https://www.youtube.com/watch?v=5exXcyLaiZk",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"mistake"
+],
+"civs": [],
+"vs": [
+"french",
+"mongols"
+],
+"map": null,
+"fr": "Galères étalées contre les navires de démolition. Quand tu sens un contournement de navires de démolition, écarte tes galères et garde tes bateaux de pêche loin de l'adversaire : l'attaque mongole n'a touché aucun navire et la partie était finie.",
+"en": "When you sense a demolition ship flank, spread your galleys and keep your fishing ships far from the opponent: the Mongol attack hit nothing and the game was over.",
+"level": "high"
+},
+{
+"id": "5exXcyLaiZk-c06",
+"video": "5exXcyLaiZk",
+"link": "https://www.youtube.com/watch?v=5exXcyLaiZk",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [],
+"civs": [],
+"vs": [
+"mongols"
+],
+"map": null,
+"fr": "Vinland Saga : qui gagne l'eau gagne la partie. Sur cette carte d'îles, perdre l'eau revient presque à perdre la partie. Trop de docks inactifs est un gaspillage : un troisième dock sans bateaux à produire retarde les navires de combat.",
+"en": "On this island map, losing the water almost means losing the game. Too many idle docks is a waste: a third dock with nothing to produce delays your fighting ships.",
+"level": "mid"
+},
+{
+"id": "UAfl0KS_2qo-c01",
+"video": "UAfl0KS_2qo",
+"link": "https://www.youtube.com/watch?v=UAfl0KS_2qo",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"counter"
+],
+"civs": [],
+"vs": [
+"byzantines",
+"zhu_xis_legacy"
+],
+"map": null,
+"fr": "Zhu Xi contre Byzantins : tenir le Triomphe. Le Triomphe de l'Hippodrome est une arme décisive : on ne livre pas le grand combat quand il est prêt. Le joueur byzantin n'avait pas l'amélioration d'attaque de forge, ses arcs longs ne tuaient pas les lanciers en un tir, et la défense a tenu. Prendre la forge tôt (sans Pro Scouts) → Défendre avec cavaliers et lanciers → Éviter le grand combat tant que le Triomphe est disponible → Ajouter des Palace Guards pour encaisser les cavaliers → Monter rapidement au château une fois la poussée tenue",
+"en": "The Hippodrome Triumph is a decisive weapon: do not take the big fight while it is ready. The Byzantine player lacked the blacksmith attack upgrade, his longbows did not one-shot spearmen, and the defense held.",
+"level": "high"
+},
+{
+"id": "UAfl0KS_2qo-c02",
+"video": "UAfl0KS_2qo",
+"link": "https://www.youtube.com/watch?v=UAfl0KS_2qo",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [],
+"civs": [
+"byzantines"
+],
+"vs": [],
+"map": null,
+"fr": "Byzantins : 200 de bois de départ. Le bois de départ byzantin est passé de 150 à 200. Il permet de lancer l'Hippodrome dès le début, et de construire une caserne tôt contre les Mongols ou sur carte hybride.",
+"en": "The Byzantine starting wood went from 150 to 200. It lets you start the Hippodrome right away, and build an early barracks against Mongols or on hybrid maps.",
+"level": "mid"
+},
+{
+"id": "UAfl0KS_2qo-c03",
+"video": "UAfl0KS_2qo",
+"link": "https://www.youtube.com/watch?v=UAfl0KS_2qo",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"timing"
+],
+"civs": [
+"zhu_xis_legacy"
+],
+"vs": [],
+"map": null,
+"fr": "Zhu Xi : première armée de la tour plus tardive. Après les nerfs, la première armée du point de repère Zhu Xi demande 2500 ressources ; dans cette partie elle n'est sortie qu'à la dixième minute. Prévois ta défense en conséquence.",
+"en": "After the nerfs, the first army spawn of the Zhu Xi landmark needs 2500 resources; in this game it only came out at minute ten. Plan your defense accordingly.",
+"level": "mid"
+},
+{
+"id": "UAfl0KS_2qo-c04",
+"video": "UAfl0KS_2qo",
+"link": "https://www.youtube.com/watch?v=UAfl0KS_2qo",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [],
+"vs": [
+"japanese",
+"mongols"
+],
+"map": null,
+"fr": "Mongols contre Japonais sur Silk Road : âge sombre. Le Mongol obtient un excellent timing d'âge féodal en gardant ses lanciers en vie. Mais une fois qu'il perd un combat et le contrôle de la carte, sa nourriture manque et la partie lui échappe. Déplacer le TC (plus rapide depuis le patch) sur cerfs, bois et or → Produire des lanciers en double et harceler avec les flèches du Khan → Éviter les combats d'armée et viser l'économie → Monter féodal tôt → Construire champ de tir à l'arc puis écurie pour Keshiks et archers",
+"en": "The Mongol gets an excellent Feudal timing by keeping his spearmen alive. But once he loses a fight and map control, food runs short and the game slips away.",
+"level": "high"
+},
+{
+"id": "UAfl0KS_2qo-c05",
+"video": "UAfl0KS_2qo",
+"link": "https://www.youtube.com/watch?v=UAfl0KS_2qo",
+"who": "VES AoE",
+"kind": "creator",
+"topics": [
+"counter"
+],
+"civs": [],
+"vs": [
+"japanese",
+"mongols"
+],
+"map": null,
+"fr": "Japonais contre Mongols : tenir les camps et monter les Yumi. Le Japonais a tenu les camps marchands avec quelques unités, puis ses Yumi améliorés et ses samouraïs ont battu Keshiks et archers. Les nombreuses baies de la carte nourrissent bien le Japonais, pas le Mongol. Construire une maison près des cerfs en bord de TC pour les manger → Garder les camps marchands même sous pression → Faire deux champs de tir à l'arc → Prendre armure à distance puis les améliorations des Yumi → Combiner samouraïs en front et Yumi améliorés contre les Keshiks → Manger les baies, que les Mongols récoltent mal",
+"en": "The Japanese player held the merchant camps with a few units, then his upgraded Yumi and samurai beat Keshiks and archers. The map's many berries feed the Japanese well, not the Mongol.",
 "level": "high"
 }
 ]
