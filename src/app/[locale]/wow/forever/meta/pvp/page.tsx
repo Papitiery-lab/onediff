@@ -1,9 +1,10 @@
 import { getTranslations } from "next-intl/server";
+import { autoSeo } from "@/core/site/seo";
 import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
 
 export async function generateMetadata() {
-  return { title: (await getTranslations("Wow"))("foreverSoonPvp") };
+  return autoSeo("/wow/forever/meta/pvp", (await getTranslations("Wow"))("foreverSoonPvp"));
 }
 
 export default async function Page() {

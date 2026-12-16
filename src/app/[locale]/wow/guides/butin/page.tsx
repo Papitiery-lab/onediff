@@ -1,4 +1,5 @@
 import { SoonPage } from "@/components/common/soon-page";
+import { autoSeo } from "@/core/site/seo";
 import { OPEN } from "@/core/site/features";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -9,7 +10,7 @@ import { getCurrentExpansion, hasBlizzardKey } from "@/games/wow/blizzard";
 import { WowSources } from "@/games/wow/components/wow-parts";
 
 export async function generateMetadata() {
-  return { title: (await getTranslations("Wow"))("lootTitle") };
+  return autoSeo("/wow/guides/butin", (await getTranslations("Wow"))("lootTitle"));
 }
 
 async function List() {

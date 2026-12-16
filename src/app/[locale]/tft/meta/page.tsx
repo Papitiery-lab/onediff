@@ -1,10 +1,11 @@
 import { getTranslations } from "next-intl/server";
+import { autoSeo } from "@/core/site/seo";
 import { GameDayTip, CreatorOpinions } from "@/core/tips/creator-tips";
 import { EmptyState } from "@/components/common/empty-state";
 import { hasRiotKey } from "@/games/lol/riot/client";
 
 export async function generateMetadata() {
-  return { title: (await getTranslations("Tft"))("metaTitle") };
+  return autoSeo("/tft/meta", (await getTranslations("Tft"))("metaTitle"));
 }
 
 export default async function Page() {

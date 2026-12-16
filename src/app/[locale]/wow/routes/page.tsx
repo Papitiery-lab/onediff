@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- Raider.io dungeon icons */
+import { autoSeo } from "@/core/site/seo";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { ExternalLink } from "lucide-react";
@@ -8,7 +9,7 @@ import { WowSources } from "@/games/wow/components/wow-parts";
 import { RouteEmbeds } from "@/games/wow/components/route-embeds";
 
 export async function generateMetadata() {
-  return { title: (await getTranslations("Wow"))("routesTitle") };
+  return autoSeo("/wow/routes", (await getTranslations("Wow"))("routesTitle"));
 }
 
 async function List() {

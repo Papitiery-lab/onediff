@@ -1,4 +1,5 @@
 import { EmptyState } from "@/components/common/empty-state";
+import { autoSeo } from "@/core/site/seo";
 import { localRedirect } from "@/i18n/local-redirect";
 import { Suspense } from "react";
 import { hasRiotKey } from "@/games/lol/riot/client";
@@ -10,7 +11,7 @@ import { getTranslations } from "next-intl/server";
 
 export async function generateMetadata() {
   const t = await getTranslations("Lol");
-  return { title: t("playersTitle") };
+  return autoSeo("/lol/joueurs", t("playersTitle"));
 }
 
 type Search = { id?: string; serveur?: string; chercher?: string };

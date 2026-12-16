@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { autoSeo } from "@/core/site/seo";
 import { getLocale, getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import { redirect } from "@/i18n/navigation";
@@ -7,7 +8,7 @@ import { CharacterSearch, WowSources } from "@/games/wow/components/wow-parts";
 import { foreverPath, isRegion, parseCharacter } from "@/games/wow/model";
 
 export async function generateMetadata() {
-  return { title: (await getTranslations("Wow"))("foreverGoSheet") };
+  return autoSeo("/wow/forever/personnage", (await getTranslations("Wow"))("foreverGoSheet"));
 }
 
 /** A WoW Forever search stays on Forever: a guild goes to its roster, a "name surname" to its sheet, anything else gets a hint here. */

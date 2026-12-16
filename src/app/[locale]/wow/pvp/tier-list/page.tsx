@@ -1,11 +1,12 @@
 import { Suspense } from "react";
+import { autoSeo } from "@/core/site/seo";
 import { GameDayTip, CreatorOpinions } from "@/core/tips/creator-tips";
 import { getTranslations } from "next-intl/server";
 import { BracketTabs, parseBracket, PvpTiers } from "@/games/wow/components/pvp-tiers";
 import { WowSources } from "@/games/wow/components/wow-parts";
 
 export async function generateMetadata() {
-  return { title: (await getTranslations("Wow"))("pvpTierTitle") };
+  return autoSeo("/wow/pvp/tier-list", (await getTranslations("Wow"))("pvpTierTitle"));
 }
 
 async function Body({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {

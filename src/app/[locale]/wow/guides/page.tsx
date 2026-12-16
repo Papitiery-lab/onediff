@@ -1,10 +1,11 @@
 import { OPEN } from "@/core/site/features";
+import { autoSeo } from "@/core/site/seo";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { WowSources } from "@/games/wow/components/wow-parts";
 
 export async function generateMetadata() {
-  return { title: (await getTranslations("Wow"))("guidesTitle") };
+  return autoSeo("/wow/guides", (await getTranslations("Wow"))("guidesTitle"));
 }
 
 const CARDS = [
