@@ -689,7 +689,16 @@
     "counterIntro": "{n, plural, one {# conseil} other {# conseils}} pour battre {civ}.",
     "videosTitle": "Les vidéos qui parlent le plus de {civ}",
     "videoTips": "{n} conseils tirés",
-    "play": "Lancer la vidéo"
+    "play": "Lancer la vidéo",
+    "navMatchups": "Matchups",
+    "matchupsTitle": "{civ} contre chaque civilisation",
+    "matchupsIntro": "Choisis l'adversaire : seules les civilisations pour lesquelles on a des conseils apparaissent.",
+    "pickOpponent": "Civilisation adverse",
+    "withMe": "Conseils de ce matchup",
+    "generalVs": "Battre les {civ}, quelle que soit ta civ",
+    "matchupWinRate": "{rate} de victoires en classé 1v1",
+    "youPlay": "Tu joues",
+    "counterPick": "Filtrer par la civilisation que tu joues"
   },
   "Aoe4Enc": {
     "title": "Encyclopédie",
@@ -2364,6 +2373,8 @@
     "chanceHow": "Calculée sur la force des civilisations dans ce mode (taux de victoire aoe4world) et sur les duos de civs chez les meilleurs joueurs. Le niveau des joueurs n'entre pas en compte.",
     "tip": "{role, select, rush {Lanciers et archers dès 2 min, visez les villageois à l'or et au bois.} pressure {Féodal vers 4 min, harcelez et faites reculer les villageois.} fastCastle {Château vers 7 min, une tour ou des murs si on vous presse.} other {2e centre-ville vers 5 min, protégé par une tour.}}",
     "usual": "D'habitude : {role, select, rush {rush âge sombre} pressure {Féodal agressif} fastCastle {Château rapide} other {2 TC}}",
+    "usualWhy": "{why, select, team {{early, select, yes {Ici, tu attaques tôt pour protéger l'équipe : personne d'autre ne le fait.} other {Ici, tu boostes derrière : tes alliés attaquent déjà au Féodal, et ta civ tire le mieux parti d'une partie longue.}}} other {Ici, adapté à l'équipe d'en face et à la carte.}}",
+    "verdict": "{level, select, ahead {Votre compo part avec l'avantage : tenez votre plan.} behind {Leur compo part devant : jouez votre plan sans écart, l'exécution comble l'écart.} other {Partie serrée : l'exécution fera la différence.}}",
     "armyVs": "Armée à faire contre eux",
     "armyUsual": "Armée type",
     "theirArmy": "Leur armée habituelle",
@@ -5485,7 +5496,9 @@
     "more": "Voir les {n} autres",
     "less": "Voir moins",
     "video": "Voir la vidéo d'origine",
-    "groupedBy": "Ranger par"
+    "groupedBy": "Ranger par",
+    "readMore": "Lire la suite",
+    "all": "Toutes"
   },
   "Aoe4Basics": {
     "title": "Les bases d'AoE IV : conseils pour toutes les civs",

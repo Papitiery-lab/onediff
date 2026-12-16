@@ -1,4 +1,5 @@
 import VIDEO_DATA from "@/games/aoe4/data/video-insights.json";
+import DUPLICATES from "./duplicates.json";
 import { CIV_ALIASES, tagTip, titleOf, type Age, type Theme, type Tip, type TipSource } from "./tags";
 
 export { UNIT_FAMILIES } from "./tags";
@@ -8,10 +9,17 @@ type Video = { id: string; url: string; title: string; channel?: string };
 
 const DATA = VIDEO_DATA as unknown as { insights: TipSource[]; videos: Video[] };
 
+/**
+ * Tips that say the same thing as another one (several creators, or one creator in several videos):
+ * duplicate id → the tip kept, the fullest of the group. Checked by hand on 16/12/2026; when
+ * video-insights.json is regenerated, re-run scripts/aoe4-audit/tips.audit.ts and review new pairs.
+ */
+const DUPLICATE_OF: Record<string, string> = DUPLICATES;
+
 let cache: Tip[] | null = null;
-/** Every content creator's tip, sorted once per server (2 919 tips, a few milliseconds). */
+/** Every content creator's tip without duplicates, sorted once per server (a few milliseconds). */
 export function allTips(): Tip[] {
-  cache ??= DATA.insights.map(tagTip);
+  cache ??= DATA.insights.filter((t) => !(t.id in DUPLICATE_OF)).map(tagTip);
   return cache;
 }
 
@@ -19,6 +27,24 @@ export function allTips(): Tip[] {
 export function tipsForCiv(slug: string): { played: Tip[]; faced: Tip[] } {
   const tips = allTips();
   return { played: tips.filter((t) => t.civs.includes(slug)), faced: tips.filter((t) => t.vs.includes(slug) && !t.civs.includes(slug)) };
+}
+
+/**
+ * A civilization against each opponent: the tips of that matchup, then the tips that beat the
+ * opponent whatever you play. Only opponents with at least one tip, the busiest first.
+ */
+export function civMatchupTips(slug: string): { civ: string; withMe: Tip[]; general: Tip[] }[] {
+  const tips = allTips();
+  const opponents = new Set(tips.flatMap((t) => t.vs));
+  opponents.delete(slug);
+  return [...opponents]
+    .map((civ) => ({
+      civ,
+      withMe: tips.filter((t) => t.civs.includes(slug) && t.vs.includes(civ)),
+      general: tips.filter((t) => !t.civs.length && t.vs.includes(civ)),
+    }))
+    .filter((m) => m.withMe.length + m.general.length > 0)
+    .sort((a, b) => b.withMe.length - a.withMe.length || b.general.length - a.general.length);
 }
 
 /** Tips that hold for every civilization ("Les bases"). */
@@ -37,7 +63,7 @@ export function civVideos(slug: string, max = 6): { id: string; url: string; cha
 }
 
 /** What a page sends to the browser for one tip: title and body split, in the visitor's language. */
-export type TipView = { id: string; title: string; body: string; link: string; ages: Age[]; units: string[]; vs: string[]; themes: Theme[] };
+export type TipView = { id: string; title: string; body: string; link: string; ages: Age[]; units: string[]; vs: string[]; themes: Theme[]; by: string[] };
 
 /**
  * On a civilization's own page, "Jeanne d'Arc : ouverture cerfs" reads "Ouverture cerfs", and
@@ -55,7 +81,7 @@ export function tipView(t: Tip, lang: "fr" | "en", civ?: string): TipView {
   const text = lang === "en" ? t.en : t.fr;
   const title = withoutCiv(titleOf(text).replace(/[.!?]$/u, ""), civ);
   const body = text.slice(titleOf(text).length).trim();
-  return { id: t.id, title, body, link: t.link, ages: t.ages, units: t.units, vs: t.vs, themes: t.themes };
+  return { id: t.id, title, body, link: t.link, ages: t.ages, units: t.units, vs: t.vs, themes: t.themes, by: t.civs };
 }
 
 export const THEMES: Theme[] = ["economy", "build", "army", "pressure", "defense", "map", "siege", "mistake"];

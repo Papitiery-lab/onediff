@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { PlanView, PlayerView } from "@/games/aoe4/tools/plan-view";
+import { CHANCE_AHEAD, CHANCE_BEHIND } from "@/games/aoe4/tools/plan-chance";
 import { cn } from "@/lib/utils";
 
 // Game plan card, shared by the composition tool, the live game page and the player profile.
@@ -62,7 +63,11 @@ function PlayerCard({ p, armyLabel, duty, me, enemy }: { p: PlayerView; armyLabe
         </div>
       </div>
       {!enemy && <p className="text-sm">{p.tip}</p>}
-      {p.usual && <p className="text-xs text-muted-foreground">{p.usual}</p>}
+      {p.usual && (
+        <p className="text-xs text-muted-foreground">
+          {p.usual} {p.usualWhy}
+        </p>
+      )}
       <dl className="space-y-1 text-sm">
         {p.timings.map((tm) => (
           <div key={tm.label} className="flex justify-between gap-3">
@@ -157,7 +162,12 @@ function PlayerHead({ p, me }: { p: PlayerView; me?: boolean }) {
           <span className={cn("rounded-md px-2 py-0.5 font-medium", ROLE_TONE[p.role])}>{p.roleText}</span>
           {p.position && <span className="rounded-md bg-muted px-2 py-0.5 text-muted-foreground">{p.position}</span>}
         </p>
-        {p.usual && <p className="pt-1 text-xs text-muted-foreground">{p.usual}</p>}
+        {p.usual && (
+          <p className="pt-1 text-xs text-muted-foreground">
+            {p.usual}
+            {p.usualWhy && <span className="block">{p.usualWhy}</span>}
+          </p>
+        )}
       </div>
     </li>
   );
@@ -207,6 +217,7 @@ export function TeamPlanCard({ view, me, compact = false }: { view: PlanView; me
       <div className={cn("flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card/60 shadow-stack", compact ? "p-4" : "p-5")}>
         <div className="space-y-2">
           <h2 className={cn("font-semibold tracking-tight", compact ? "text-xl" : "text-2xl")}>{labels.plan}</h2>
+          <p className="text-sm text-muted-foreground">{view.verdict}</p>
           {/* On the live page and the profile the enemies are right above: no need to list them again. */}
           {!compact && view.enemies.length > 0 && (
             <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
@@ -220,7 +231,7 @@ export function TeamPlanCard({ view, me, compact = false }: { view: PlanView; me
         <div className="flex items-center gap-5">
           {/* How the chance is computed: on hover only (Martin, 14/12: the text took the room for little). */}
           <p className="text-right" title={labels.chanceHow}>
-            <span className={cn("score block font-mono font-bold tabular-nums", compact ? "text-3xl" : "text-4xl", view.chance >= 0.5 ? "text-teal" : "text-danger")}>{view.chanceText}</span>
+            <span className={cn("score block font-mono font-bold tabular-nums", compact ? "text-3xl" : "text-4xl", view.chance >= CHANCE_AHEAD ? "text-teal" : view.chance <= CHANCE_BEHIND ? "text-danger" : "text-foreground")}>{view.chanceText}</span>
             <span className="text-xs text-muted-foreground">{labels.chance}</span>
           </p>
           {compact && (
