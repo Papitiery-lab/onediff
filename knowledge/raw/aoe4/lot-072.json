@@ -1,0 +1,1289 @@
+[
+ {
+  "video": "aNum-uGF39Y",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Délhi : âge 3 rapide par le Dôme de la foi et la Maison du savoir",
+  "context": "Délhi, âge sombre à âge 3, cartes terrestres, surtout en multi",
+  "steps": [
+   "Départ : 5 villageois sur le moulin (2 le construisent, 3 vont directement aux baies), 1 villageois fait le camp de bûcheron puis une maison",
+   "Lancer Gestion forestière dès le camp de bûcheron, puis Brouette dès que le moulin est fini",
+   "1er villageois du TC à l'or avec un camp de mineur, puis ralliement sur les moutons ; monter à 7 villageois aux baies puis remettre le ralliement sur les moutons",
+   "Passer l'âge 2 (Dôme de la foi) avec 3 villageois des baies ; les villageois des moutons passent au bois, ralliement du TC au bois",
+   "À 100 de bois, un seul villageois de l'or pose un poste avancé sur la mine ; poser les maisons sous le TC, à deux cases, pour garder la place des fermes",
+   "S'arrêter à 8 au bois puis ralliement sur les moutons ; les 3 villageois du passage d'âge vont à l'or",
+   "Dôme fini : un érudit puis un deuxième ; deuxième moulin pour Éclaireur professionnel, puis Horticulture, Technique de survie, Pioche spécialisée et Double doloire",
+   "Forge avec un villageois du bois, puis Résistance aux flèches ; à 100 de bois, ne garder que 2 au bois, deuxième poste avancé sur l'or, 2 du bois à l'or (7 à l'or), le reste à la nourriture (baies de préférence)",
+   "Faire une écurie dès que le bois le permet, puis passer l'âge 3 avec une dizaine de villageois de la nourriture sur la Maison du savoir",
+   "Pendant le passage : 1 ou 2 éclaireurs ramènent des cerfs si on n'est pas sous pression, sinon garder la nourriture pour la cavalerie lourde",
+   "Âge 3 : 3 villageois du passage à l'or, le reste à la nourriture ; ralliement au bois une fois 20 villageois à la nourriture ; mosquée ensuite"
+  ],
+  "fr": "Build d'âge 3 rapide pour Délhi : Dôme de la foi à l'âge 2 pour produire des érudits sans arrêt, deux postes avancés pour protéger l'or, puis Maison du savoir. Le but est de rafler les reliques et de mettre la pression en cavalerie lourde.",
+  "en": "Fast third-age build for Delhi: Dome of the Faith in age 2 to keep producing scholars, two outposts to protect the gold, then House of Learning. The goal is to grab the relics and pressure with knights.",
+  "tags": [
+   "délhi",
+   "âge 3 rapide",
+   "dôme de la foi",
+   "maison du savoir",
+   "érudit",
+   "cavalerie lourde",
+   "reliques"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "aNum-uGF39Y",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Délhi âge 3 rapide : dans quelles parties le sortir",
+  "context": "Délhi, choix de stratégie, 1v1 et multi",
+  "steps": [],
+  "fr": "Ce build convient surtout en 3v3 et 4v4, en laissant les alliés mettre la pression. En 1v1, seulement contre un adversaire qui joue très économique ou reste enfermé dans sa base ; en 2v2, seulement si l'allié met une forte pression ou est collé à vous pour vous défendre.",
+  "en": "This build mostly fits 3v3 and 4v4 while allies apply pressure. In 1v1, only against an opponent who plays very greedy or turtles; in 2v2, only if your ally pressures hard or sits right next to you to defend.",
+  "tags": [
+   "délhi",
+   "âge 3 rapide",
+   "multi",
+   "1v1"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "aNum-uGF39Y",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Délhi : placer les érudits devant les reliques avant l'âge 3",
+  "context": "Délhi, passage à l'âge 3, sans pression adverse",
+  "steps": [],
+  "fr": "Pendant le passage à l'âge 3, sortir tous les érudits et placer chacun devant une relique : dès que l'âge arrive, on les ramasse toutes d'un coup. À ne faire que si l'on n'est pas sous pression.",
+  "en": "While aging up to the third age, send every scholar to stand next to a relic so they can all be picked up the moment the age lands. Only do this when you are not under pressure.",
+  "tags": [
+   "délhi",
+   "érudit",
+   "reliques",
+   "âge 3"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "aNum-uGF39Y",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Délhi : chaque relique ramenée, retirer deux villageois de l'or",
+  "context": "Délhi, âge 3, gestion de l'or",
+  "steps": [],
+  "fr": "Avec Délhi, les technologies ne coûtent rien, donc l'or des reliques s'accumule vite. À chaque relique déposée, enlever deux villageois de l'or pour ne pas finir avec une montagne d'or inutilisée.",
+  "en": "Delhi technologies are free, so relic gold piles up fast. For every relic deposited, pull two villagers off gold so you do not float a huge gold bank.",
+  "tags": [
+   "délhi",
+   "reliques",
+   "or",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "aNum-uGF39Y",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Délhi : quelle amélioration de forge en premier à l'âge 3",
+  "context": "Délhi, âge 3, cavalerie lourde",
+  "steps": [],
+  "fr": "Si vous comptez aller frapper sous le TC adverse, faire en priorité le rang 2 de résistance aux flèches, car les flèches du TC font très mal. Sinon, privilégier les dégâts au corps à corps.",
+  "en": "If you plan to fight under the enemy town center, get the second ranged armor upgrade first since its arrows hit hard. Otherwise prioritize melee damage.",
+  "tags": [
+   "délhi",
+   "forge",
+   "résistance aux flèches",
+   "cavalerie lourde"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "aNum-uGF39Y",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Délhi : érudit dans l'écurie et soins des chevaliers",
+  "context": "Délhi, âge 3, cavalerie lourde",
+  "steps": [],
+  "fr": "Mettre un érudit dans l'écurie pour produire deux fois plus vite. Garder des érudits près de l'armée pour soigner la cavalerie lourde blessée, et produire des érudits en continu dans le Dôme de la foi.",
+  "en": "Garrison a scholar in the stable to produce twice as fast. Keep scholars near the army to heal wounded knights, and keep producing scholars from the Dome of the Faith.",
+  "tags": [
+   "délhi",
+   "érudit",
+   "écurie",
+   "cavalerie lourde",
+   "soin"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "aNum-uGF39Y",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Délhi en équipe : laisser les cerfs à l'allié, garder les baies",
+  "context": "Délhi, multi, avec un allié Français",
+  "steps": [],
+  "fr": "En équipe, on peut sauter le deuxième moulin, Technique de survie et Éclaireur professionnel : l'allié (par exemple Français) prend la chasse et vous prenez les baies, où Délhi a un gros bonus.",
+  "en": "In team games you can skip the second mill, Survival Techniques and Professional Scouts: your ally (for example French) takes the hunt while you take the berries, where Delhi has a big bonus.",
+  "tags": [
+   "délhi",
+   "multi",
+   "baies",
+   "chasse",
+   "français"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "aNum-uGF39Y",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Délhi âge 3 rapide : variante hommes d'armes",
+  "context": "Délhi, âge 3, multi avec un allié qui fait déjà de la cavalerie",
+  "steps": [],
+  "fr": "À la place de l'écurie, on peut faire des hommes d'armes, par exemple si l'allié Français fait déjà la pression à cheval. Dans ce cas, garder 7 villageois à l'or sans ajouter les 3 du passage d'âge ; le bonus de dégâts de la Maison du savoir profite aussi aux hommes d'armes.",
+  "en": "Instead of a stable you can go men-at-arms, for example if a French ally already pressures with cavalry. Then keep 7 villagers on gold without adding the 3 from the age-up; the House of Learning damage bonus also applies to men-at-arms.",
+  "tags": [
+   "délhi",
+   "homme d'armes",
+   "âge 3",
+   "multi"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UOVGm77CvHs",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Chinois : éclaireur professionnel et Académie impériale",
+  "context": "Chinois, âge sombre et âge 2, 1v1",
+  "steps": [
+   "6 villageois construisent le moulin derrière la base et récoltent les moutons rapprochés du moulin, loin du TC ; un villageois tue les moutons pendant la construction",
+   "Un villageois de la nourriture fait une maison ; 1er et 2e villageois du TC à l'or, le reste à la nourriture jusqu'au passage d'âge",
+   "Passer l'âge 2 avec 2 villageois sur l'Académie impériale, placée pour couvrir moulin, camp de mineur et futur camp de bûcheron",
+   "5 villageois vont au bois, font un aller-retour pour 50 de bois et posent tout de suite le camp de bûcheron ; ralliement du TC au bois",
+   "Âge 2 : 1er officier impérial ; il prend les impôts du moulin, les dépose puis supervise le moulin",
+   "Deuxième officier dès que possible ; à 8 villageois au bois, ralliement du TC sur la nourriture",
+   "Écurie au plus vite (caserne d'abord contre une civ agressive), puis Éclaireur professionnel dès que l'or est là ; un 3e ou 4e officier supervise l'écurie",
+   "Chaque éclaireur sorti : touche T puis clic sur le moulin pour y faire déposer les cerfs ; ramener les cerfs sous le moulin, faire Technique de survie",
+   "Une fois Éclaireur professionnel payé, retirer les 2 villageois de l'or et vivre des impôts ; 4 éclaireurs ramènent les cerfs, 1 explore la base adverse"
+  ],
+  "fr": "Le build le plus fort des Chinois, mais exigeant : âge 2 rapide sur l'Académie impériale, officiers impériaux qui ramassent les impôts et supervisent, puis éclaireur professionnel pour ramener les cerfs sous le moulin.",
+  "en": "The strongest but hardest Chinese build: fast age 2 into the Imperial Academy, imperial officials collecting taxes and supervising, then Professional Scouts to drag deer under the mill.",
+  "tags": [
+   "chinois",
+   "éclaireur professionnel",
+   "académie impériale",
+   "officier impérial",
+   "impôts",
+   "cerfs"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "UOVGm77CvHs",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Placer le moulin à l'arrière de la base",
+  "context": "Chinois, âge sombre, toutes cartes",
+  "steps": [],
+  "fr": "Placer le moulin du côté opposé à l'adversaire : un raid, par exemple d'archers longs anglais, doit alors contourner la base et s'exposer davantage. Toute la nourriture (moutons, puis cerfs) sera ramenée à cet endroit.",
+  "en": "Build the mill on the side away from the enemy: a raid, such as English longbows, then has to go around your base and take more risks. All food (sheep, then deer) will be brought there.",
+  "tags": [
+   "moulin",
+   "placement",
+   "raid",
+   "archer long"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "UOVGm77CvHs",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Chinois : couvrir les dépôts avec l'Académie impériale",
+  "context": "Chinois, âge 2, impôts",
+  "steps": [],
+  "fr": "Chaque dépôt dans un bâtiment de ressources rapporte un impôt, doublé près de l'Académie impériale ; un dépôt dans le TC n'en rapporte pas. Placer l'académie pour couvrir moulin, camp de mineur et camp de bûcheron, et construire le camp de bûcheron très tôt.",
+  "en": "Each drop-off at a resource building generates tax, doubled near the Imperial Academy; dropping at the town center generates none. Place the academy to cover the mill, mining camp and lumber camp, and build the lumber camp very early.",
+  "tags": [
+   "chinois",
+   "académie impériale",
+   "impôts",
+   "camp de bûcheron"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UOVGm77CvHs",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Chinois : ramasser les impôts par paquets pleins",
+  "context": "Chinois, âge 2, officier impérial",
+  "steps": [],
+  "fr": "Un officier ne porte que 40 d'impôts tant qu'Examens impériaux n'est pas fait, et un bâtiment a un temps de recharge entre deux collectes. Si un bâtiment n'a que 35, déposer d'abord puis revenir en prendre 40 ailleurs, plutôt que compléter avec 5 et perdre la collecte suivante.",
+  "en": "An official only carries 40 tax until Imperial Examinations, and a building has a cooldown between collections. If one building has only 35, drop it off first and then take a full 40 elsewhere, instead of topping up with 5 and wasting the next collection.",
+  "tags": [
+   "chinois",
+   "officier impérial",
+   "impôts",
+   "examens impériaux"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "UOVGm77CvHs",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Chinois : faire déposer les cerfs au moulin",
+  "context": "Chinois, éclaireur professionnel",
+  "steps": [],
+  "fr": "Sur chaque éclaireur, utiliser la commande de dépôt (touche T) et cliquer sur le moulin, sinon les cerfs finissent au TC : pas d'impôt et pas le bonus de 20 % de l'officier qui supervise le moulin.",
+  "en": "On every scout, use the drop-off command (T) and click the mill, otherwise deer end up at the town center: no tax and no 20% bonus from the official supervising the mill.",
+  "tags": [
+   "chinois",
+   "éclaireur",
+   "cerfs",
+   "moulin",
+   "officier impérial"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UOVGm77CvHs",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Chinois : retarder Brouette",
+  "context": "Chinois, âge 2, économie",
+  "steps": [],
+  "fr": "Brouette fait porter plus aux villageois, donc ils déposent moins souvent et génèrent moins d'impôts. Attendre de devoir aller récolter loin sur la carte, une fois les cerfs proches épuisés, pour la faire.",
+  "en": "Wheelbarrow makes villagers carry more, so they drop off less often and generate less tax. Wait until you must gather far out on the map, once nearby deer are gone, before getting it.",
+  "tags": [
+   "chinois",
+   "brouette",
+   "impôts"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "UOVGm77CvHs",
+  "channel": "Jeando Tutos",
+  "kind": "reflex",
+  "title": "Chinois contre Français : caserne avant l'écurie",
+  "context": "Chinois contre Français, âge 2",
+  "steps": [],
+  "fr": "Contre une civ agressive comme les Français, construire la caserne avant l'écurie et produire des piquiers tout en lançant l'éclaireur professionnel ; on peut aussi arrêter l'or plus tôt.",
+  "en": "Against an aggressive civ like the French, build the barracks before the stable and make spearmen while getting Professional Scouts; you can also stop gold earlier.",
+  "tags": [
+   "chinois",
+   "français",
+   "piquier",
+   "caserne"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UOVGm77CvHs",
+  "channel": "Jeando Tutos",
+  "kind": "plan",
+  "title": "Chinois après l'éclaireur professionnel",
+  "context": "Chinois, âge 2 vers âge 3",
+  "steps": [
+   "Garder un éclaireur pour voir ce que fait l'adversaire",
+   "S'il attaque : se défendre avec villages et TC",
+   "S'il joue économique (âge 3 rapide, 2e TC) : monter à l'âge 3 au plus vite, arrêter le bois, 5 à 8 villageois à l'or supervisé, le reste à la nourriture, continuer à ramasser les impôts",
+   "Âge 3 : cavalerie lourde et archers ; construire assez vite la Dynastie Song pour produire les villageois plus vite",
+   "Répartir les officiers : un sur le camp de bûcheron, un sur le camp de mineur, un sur le moulin, un qui collecte les impôts ; en déplacer un temporairement sur l'écurie ou le champ de tir si besoin"
+  ],
+  "fr": "Après l'éclaireur professionnel, on s'adapte à l'adversaire : défense s'il attaque, âge 3 rapide s'il joue économique. Les impôts suffisent pour l'or, donc peu de villageois à l'or.",
+  "en": "After Professional Scouts, adapt: defend if attacked, go fast third age if the opponent plays greedy. Taxes cover most gold, so few villagers on gold.",
+  "tags": [
+   "chinois",
+   "âge 3",
+   "dynastie song",
+   "officier impérial",
+   "cavalerie lourde",
+   "archer"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "WgbD_9c2nIo",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Byzantins : âge 3 rapide avec pression de keshiks",
+  "context": "Byzantins, âge sombre à âge 3, multi ou 1v1 contre un adversaire non agressif (2 TC, civ lente)",
+  "steps": [
+   "6 premiers villageois sur les baies (l'un d'eux fait une maison), en commençant par les baies les plus éloignées ; les 2 premiers villageois du TC à l'or",
+   "Dès le camp de mineur fini, poser la citerne pour couvrir baies, or et moutons (au minimum baies et moutons)",
+   "Option : 2 villageois de plus à l'or puis 2 de plus aux baies (aux moutons en cas de rush piquiers) ; jamais plus de 8 aux baies, ralliement du TC sur les moutons",
+   "Passer l'âge 2 avec 2 villageois sur l'Hippodrome, placé dans la zone de la citerne qui accélère les bâtiments",
+   "Pendant le passage, 5 villageois de la nourriture au bois ; à 100 de bois, poste avancé sur l'or et 2 villageois des moutons à l'or (ou ralliement du TC sur l'or)",
+   "À 150 de bois : maison des mercenaires, puis 1 villageois du bois à l'or, 2 à la nourriture, 2 restent au bois",
+   "Prendre le contrat qui débloque les keshiks : l'huile d'olive de départ plus celle des 6 buissons de baies suffit pour 2 groupes de keshiks (400 d'huile chacun) ; finir toutes les baies",
+   "Passer l'âge 3 avec la Citerne de la première colline : 8 villageois la construisent et 1 fait un aqueduc pour la relier, sur un lieu riche (baies, or, cerfs)",
+   "Âge 3 lancé : 5 villageois de plus à l'or, Brouette ; pendant le passage 6 à la nourriture et 5 au bois (moulin et poste avancé près de la citerne)",
+   "Âge 3 : contrat vétéran pour les keshiks, cataphractes, Pioche spécialisée ; viser 15 villageois à la nourriture et 15 à l'or"
+  ],
+  "fr": "Build d'âge 3 rapide pour les Byzantins qui met la pression avec deux groupes de keshiks payés en huile d'olive, puis enchaîne keshiks et cataphractes avec les soins de la Citerne de la première colline.",
+  "en": "Byzantine fast third-age build that pressures with two packs of keshiks paid in olive oil, then rolls keshiks and cataphracts backed by the healing of the Cistern of the First Hill.",
+  "tags": [
+   "byzantins",
+   "keshik",
+   "cataphracte",
+   "hippodrome",
+   "citerne",
+   "maison des mercenaires",
+   "huile d'olive"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "WgbD_9c2nIo",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Commencer par les baies les plus éloignées du TC",
+  "context": "Byzantins, âge sombre, toutes civs",
+  "steps": [],
+  "fr": "Récolter d'abord les baies les plus loin du TC : celles qui sont sous le TC resteront protégées plus tard, alors qu'un rush piquiers peut empêcher l'accès aux plus lointaines. On perd juste un peu de récolte au tout début.",
+  "en": "Harvest the berries farthest from the town center first: the ones under the town center stay protected later, while a spear rush can deny the far ones. You only lose a bit of early income.",
+  "tags": [
+   "baies",
+   "rush piquiers",
+   "économie",
+   "âge sombre"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "WgbD_9c2nIo",
+  "channel": "Jeando Tutos",
+  "kind": "reflex",
+  "title": "Byzantins : contre un rush piquiers, villageois aux moutons et dans le TC",
+  "context": "Byzantins, âge sombre, contre un rush piquiers",
+  "steps": [],
+  "fr": "Si un rush piquiers arrive, mettre les villageois prévus aux baies sur les moutons, sous le TC, et les faire rentrer dans le TC pour tirer sur les piquiers. Avec leur technologie défensive (plus d'armure et +1 dégât), les villageois byzantins peuvent même se battre contre les piquiers.",
+  "en": "If a spear rush comes, put the berry villagers on sheep under the town center and garrison them to shoot the spearmen. With their defensive technology (more armor and +1 damage), Byzantine villagers can even fight spearmen.",
+  "tags": [
+   "byzantins",
+   "rush piquiers",
+   "villageois",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "WgbD_9c2nIo",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Byzantins : soin automatique de la citerne et Triomphe",
+  "context": "Byzantins, âge 3, keshiks et cataphractes",
+  "steps": [],
+  "fr": "Activer le soin automatique de la Citerne de la première colline : une unité à faible santé récupère 25 PV par seconde pendant 6 secondes. Garder le Triomphe de l'hippodrome (dégâts, vitesse et régénération) pour les gros combats, sa durée dépend des points d'approvisionnement accumulés.",
+  "en": "Turn on the automatic heal of the Cistern of the First Hill: a low-health unit regains 25 HP per second for 6 seconds. Save the Hippodrome Triumph (damage, speed and regeneration) for big fights, since its duration depends on accumulated supply points.",
+  "tags": [
+   "byzantins",
+   "citerne de la première colline",
+   "hippodrome",
+   "triomphe",
+   "soin",
+   "keshik",
+   "cataphracte"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "WgbD_9c2nIo",
+  "channel": "Jeando Tutos",
+  "kind": "plan",
+  "title": "Byzantins âge 3 : keshiks et cataphractes en boucle",
+  "context": "Byzantins, âge 3, multi ou 1v1",
+  "steps": [
+   "Contrat vétéran sur les keshiks, qui se soignent en frappant",
+   "Produire keshiks et cataphractes en continu, attendre d'avoir un peu plus d'armée si l'adversaire a beaucoup de piquiers",
+   "Faire résistance aux flèches rang 1, puis l'amélioration qui donne +1 d'armure au corps à corps et à distance aux cataphractes",
+   "Nettoyer la carte en utilisant le Triomphe dans les gros combats, ajouter des écuries",
+   "En multi, s'associer à un allié qui met la pression tôt ou qui joue archers"
+  ],
+  "fr": "Une fois à l'âge 3, on enchaîne keshiks vétérans et cataphractes qui ne meurent presque pas grâce aux soins, puis on ajoute des écuries. En équipe, un allié archers complète bien.",
+  "en": "Once in the third age, chain veteran keshiks and cataphracts that barely die thanks to healing, then add stables. In team games, an archer ally complements it well.",
+  "tags": [
+   "byzantins",
+   "keshik",
+   "cataphracte",
+   "écurie",
+   "multi"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "x8GHydN_SJQ",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Écossais : penser au futur TC avant de poser la Pierre du destin",
+  "context": "Écossais contre Vikings, âge sombre et âge 2, partie classée",
+  "steps": [],
+  "fr": "Le deuxième TC devait être posé dans la zone d'effet de la Pierre du destin, mais elle avait été placée sans y penser. Décider tôt si l'on fait un deuxième TC et placer la pierre en conséquence.",
+  "en": "The second town center had to go inside the Stone of Destiny's area, but the stone had been placed without planning for it. Decide early whether you will add a second town center and place the stone accordingly.",
+  "tags": [
+   "écossais",
+   "pierre du destin",
+   "deuxième tc",
+   "vikings"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "dZ0ZMQU8TYo",
+  "channel": "Jeando Tutos",
+  "kind": "counter",
+  "title": "Contrer le push d'éléphants soigneurs Tughlaq",
+  "context": "Horde d'or (valable pour toute civ) contre Délhi dynastie Tughlaq, âge 2 et âge 3",
+  "steps": [
+   "Ne jamais attaquer les éléphants soigneurs de front : groupés, la cavalerie ne les tue pas",
+   "Faire une écurie et quelques cavaliers (environ 5) pour raider sans arrêt : nourriture sur la carte, puis or et bois",
+   "Quand il défend d'un côté, frapper de l'autre ; ne pas rester sous son TC",
+   "En parallèle, accumuler une grosse masse d'archers (deux ou trois champs de tir) avec l'amélioration de dégâts des flèches",
+   "S'il fait de la cavalerie, répondre avec sa cavalerie ; s'il fait des éléphants de cavalerie légère, ajouter une caserne et quelques piquiers",
+   "Ne prendre le combat qu'une fois son économie affaiblie et son armée coupée en deux, en regroupant toute l'armée",
+   "S'il reste enfermé, se développer et passer l'âge 3 : la Tughlaq est faible en fin de partie"
+  ],
+  "fr": "Les éléphants soigneurs sont très forts de face mais lents. On joue sur la mobilité : raids de cavalerie pour tuer son économie, pendant qu'on masse des archers, seuls vraiment efficaces contre les éléphants.",
+  "en": "Healer elephants are very strong head-on but slow. Play around mobility: cavalry raids to kill his economy while massing archers, the only unit that really kills elephants.",
+  "tags": [
+   "horde d'or",
+   "délhi",
+   "tughlaq",
+   "éléphant soigneur",
+   "archer",
+   "cavalerie",
+   "raid"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "dZ0ZMQU8TYo",
+  "channel": "Jeando Tutos",
+  "kind": "reflex",
+  "title": "Les éléphants arrivent d'un côté : déplacer les villageois de l'autre côté du TC",
+  "context": "Contre Délhi dynastie Tughlaq, éléphants",
+  "steps": [],
+  "fr": "Quand les éléphants arrivent d'un côté de la base, envoyer les villageois sur les ressources de l'autre côté en passant par le TC : les éléphants ne peuvent pas passer sous le TC et doivent faire tout le tour. Même chose pour les bâtiments détruits : reconstruire de l'autre côté. Brouette aide en rendant les villageois plus rapides.",
+  "en": "When elephants come from one side of the base, move villagers to resources on the other side through the town center: the elephants cannot walk under it and must go all the way around. Same for destroyed buildings: rebuild on the other side. Wheelbarrow helps by making villagers faster.",
+  "tags": [
+   "éléphant",
+   "tughlaq",
+   "villageois",
+   "brouette",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "dZ0ZMQU8TYo",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Compter les cerfs visibles dans le brouillard",
+  "context": "Toutes civs, éclairage",
+  "steps": [],
+  "fr": "Les cerfs restent visibles sous le brouillard de guerre. Sélectionner un troupeau et compter : s'il en manque un, l'adversaire chasse probablement là et il faut aller voir ; si le compte est complet, personne n'y récolte.",
+  "en": "Deer stay visible under the fog of war. Select a herd and count: if one is missing, the opponent is probably hunting there and you should check; if the count is full, nobody is gathering there.",
+  "tags": [
+   "éclairage",
+   "cerfs",
+   "brouillard de guerre",
+   "information"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "dZ0ZMQU8TYo",
+  "channel": "Jeando Tutos",
+  "kind": "reflex",
+  "title": "Les éléphants plongent sous le TC : garnison et focus",
+  "context": "Contre Délhi dynastie Tughlaq, défense de base",
+  "steps": [],
+  "fr": "S'il plonge sous votre TC, faire entrer tous les villageois (15) dans le TC et concentrer tous les archers sur un seul éléphant à la fois, éventuellement les piquiers d'abord. Reculer et tirer, car les archers sont plus rapides que les éléphants. Perdre ce paquet d'éléphants lui coûte la partie.",
+  "en": "If he dives under your town center, garrison all villagers (15) and focus every archer on one elephant at a time, possibly the spearmen first. Kite back and shoot, since archers are faster than elephants. Losing that elephant group costs him the game.",
+  "tags": [
+   "éléphant",
+   "tughlaq",
+   "archer",
+   "focus",
+   "garnison",
+   "tc"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Xn0-MIOZ7A0",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Byzantins contre rush d'hommes d'armes anglais",
+  "context": "Byzantins contre Anglais, âge sombre et âge 2, partie classée",
+  "steps": [],
+  "fr": "Contre un rush d'hommes d'armes, la réponse habituelle est de commencer sur les baies, passer à l'âge 2 par l'Hippodrome, faire de la cavalerie légère et rendre la pression ensuite.",
+  "en": "Against a men-at-arms rush, the usual answer is to start on berries, age up with the Hippodrome, make horsemen and pressure back afterwards.",
+  "tags": [
+   "byzantins",
+   "anglais",
+   "homme d'armes",
+   "hippodrome",
+   "cavalerie légère"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Xn0-MIOZ7A0",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Byzantins : l'Anglais fait 2 TC, partir en âge 3 rapide avec keshiks",
+  "context": "Byzantins contre Anglais, âge 2, partie classée",
+  "steps": [],
+  "fr": "Après avoir vérifié qu'il pose un deuxième TC, garder le bois pour la suite et partir en âge 3 rapide par la Citerne de la première colline en mettant la pression avec des keshiks, qui peuvent aussi suivre le roi anglais.",
+  "en": "After scouting his second town center, save wood and go fast third age with the Cistern of the First Hill while pressuring with keshiks, which can also chase the English king.",
+  "tags": [
+   "byzantins",
+   "anglais",
+   "deux tc",
+   "keshik",
+   "citerne de la première colline",
+   "âge 3"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Xn0-MIOZ7A0",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Contrer les arquebusiers",
+  "context": "Byzantins contre Anglais, âge 4, partie classée",
+  "steps": [
+   "Cavalerie légère : le meilleur contre",
+   "Mangonneaux en appui",
+   "Archers seulement en ciblant les arquebusiers à la main, sinon trop de dégâts perdus en tirant sur des unités déjà mortes"
+  ],
+  "fr": "Contre les arquebusiers, la cavalerie légère est très efficace, et les mangonneaux aussi. Les archers marchent moins bien à cause des dégâts gaspillés : il faut leur donner les cibles.",
+  "en": "Against handcannoneers, horsemen are very effective, and mangonels too. Archers work less well because of wasted overkill damage: target-fire them.",
+  "tags": [
+   "arquebusier",
+   "cavalerie légère",
+   "mangonneau",
+   "archer"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Xn0-MIOZ7A0",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Contre l'Anglais à l'âge 4 : détruire ses postes avancés et donjons",
+  "context": "Byzantins contre Anglais, âge 4, partie classée",
+  "steps": [],
+  "fr": "Les postes avancés et donjons anglais donnent de la vitesse d'attaque à ses unités proches : les détruire en priorité, au canon si besoin, et poser ses propres postes avancés et tours sur les mines d'or et lieux sacrés qu'on veut tenir.",
+  "en": "English outposts and keeps give attack speed to nearby units: destroy them first, with cannons if needed, and build your own outposts and towers on the gold mines and sacred sites you want to hold.",
+  "tags": [
+   "anglais",
+   "poste avancé",
+   "donjon",
+   "canon",
+   "contrôle de carte"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "s8hBh07bBjI",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Nouvelle civ du DLC : âge 3 rapide reliques par le bâtiment du karma",
+  "context": "Nouvelle civ du DLC (nom non dit), âge 2 à âge 3, contre un adversaire qui fait 2 TC, partie classée",
+  "steps": [
+   "Vérifier par l'éclairage que l'adversaire va chercher de la pierre pour un deuxième TC",
+   "Si oui, monter très vite à l'âge 3 avec le bâtiment d'âge lié au karma",
+   "Ramasser toutes les reliques, qui rapportent beaucoup plus de ressources avec ce bâtiment",
+   "Éviter de se battre pour garder l'avantage"
+  ],
+  "fr": "Plan présenté pour la nouvelle civilisation : âge 3 rapide sur le bâtiment d'âge du karma, toutes les reliques, et aucun combat. Il ne marche que si l'adversaire joue économique avec 2 TC.",
+  "en": "Plan shown for the new civilization: fast third age on the karma landmark, grab every relic, and avoid fighting. It only works if the opponent plays greedy with 2 town centers.",
+  "tags": [
+   "nouvelle civ",
+   "karma",
+   "reliques",
+   "âge 3 rapide",
+   "deux tc"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "s8hBh07bBjI",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Fin de partie : couper l'or et le commerce adverse",
+  "context": "Fin de partie longue, âge 4, partie classée",
+  "steps": [],
+  "fr": "Quand les mines d'or sont épuisées, la partie se joue sur le commerce : empêcher l'adversaire de reprendre sa route commerciale et tenir les dernières mines d'or. Sans or, il ne peut plus gagner.",
+  "en": "Once gold mines run out, the game is decided by trade: stop the opponent from retaking his trade route and hold the last gold mines. Without gold he can no longer win.",
+  "tags": [
+   "fin de partie",
+   "commerce",
+   "or",
+   "contrôle de carte"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Bmh_kHU55_M",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Saint-Empire : âge 3 rapide cavalerie lourde (Meinwerk puis Regnitz)",
+  "context": "Saint-Empire romain germanique, âge sombre à âge 3, surtout en multi, en 1v1 contre un adversaire qui va vite à l'âge 3",
+  "steps": [
+   "Départ : 3 villageois à la nourriture, 3 à l'or ; un villageois de la nourriture fait une maison ; ralliement du TC sur la nourriture jusqu'à l'âge 2",
+   "Le prélat alterne pour inspirer les villageois de la nourriture et de l'or ; dès 8 ou 9 à la nourriture, il reste sur la nourriture",
+   "Passer l'âge 2 avec 2 villageois sur le palais de Meinwerk ; 4 villageois au bois, les 3 de l'or ne bougent pas",
+   "3 villageois de la nourriture vont chercher de la pierre (avant 4 min 30, si la nourriture suffit pour produire en continu), puis 2 d'entre eux passent à l'or (5 à l'or)",
+   "Les 4 du bois récoltent 150 de bois (poste avancé et maison) puis reviennent à la nourriture ; poste avancé sur l'or avec l'amélioration archère (moins chère pour le Saint-Empire)",
+   "Faire un deuxième prélat ; passer l'âge 3 au plus vite sur la cathédrale de Regnitz",
+   "Pendant le passage, ralliement du TC au bois (5 au bois pour l'écurie), 5 à l'or",
+   "Âge 3 : écurie, chevaliers et prélats en continu, amélioration d'armure de la cavalerie lourde du Meinwerk ; viser environ 15 villageois à la nourriture"
+  ],
+  "fr": "Build du Saint-Empire qui passe vite à l'âge 3 avec le Meinwerk puis la cathédrale de Regnitz, pour sortir une cavalerie lourde très blindée et ramasser les reliques. Peu de villageois à l'or suffisent.",
+  "en": "Holy Roman Empire build that goes fast third age through Meinwerk Palace then Regnitz Cathedral, to field heavily armored knights and collect relics. Few gold villagers are enough.",
+  "tags": [
+   "saint-empire",
+   "meinwerk",
+   "regnitz",
+   "cavalerie lourde",
+   "prélat",
+   "reliques",
+   "âge 3 rapide"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "Bmh_kHU55_M",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Saint-Empire : faire tourner le prélat entre or et nourriture",
+  "context": "Saint-Empire romain germanique, âge sombre",
+  "steps": [],
+  "fr": "Mettre le prélat dans un groupe de contrôle et le faire aller et venir pour inspirer les villageois de la nourriture puis de l'or (+35 % de récolte). Le laisser sur la nourriture une fois 8 ou 9 villageois dessus.",
+  "en": "Put the prelate on a control group and shuttle it to inspire food villagers then gold villagers (+35% gather rate). Leave it on food once 8 or 9 villagers are there.",
+  "tags": [
+   "saint-empire",
+   "prélat",
+   "inspiration",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Bmh_kHU55_M",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Saint-Empire : où mettre les reliques et dans quel ordre",
+  "context": "Saint-Empire romain germanique, âge 3",
+  "steps": [],
+  "fr": "Si l'adversaire ne contrôle pas la carte (par exemple 2 TC), placer les prélats près des reliques avant l'âge 3. Sinon, attendre d'avoir de la cavalerie lourde et prendre d'abord les reliques proches. Mettre la première relique dans le poste avancé pour le renforcer, les suivantes dans la cathédrale de Regnitz.",
+  "en": "If the opponent does not control the map (for example 2 town centers), pre-place prelates next to relics before the third age. Otherwise wait for knights and take the closest relics first. Put the first relic in the outpost to strengthen it, the following ones in Regnitz Cathedral.",
+  "tags": [
+   "saint-empire",
+   "reliques",
+   "regnitz",
+   "poste avancé",
+   "prélat"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Bmh_kHU55_M",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Saint-Empire : des prélats avec la cavalerie lourde",
+  "context": "Saint-Empire romain germanique, âge 3",
+  "steps": [],
+  "fr": "Ajouter des prélats dans l'armée : ils soignent les chevaliers et peuvent inspirer les unités militaires (plus d'armure et de dégâts). Faire aussi la technologie qui renforce l'inspiration des villageois, et produire beaucoup de prélats.",
+  "en": "Add prelates to the army: they heal knights and can inspire military units (more armor and damage). Also research the technology that strengthens villager inspiration, and produce plenty of prelates.",
+  "tags": [
+   "saint-empire",
+   "prélat",
+   "cavalerie lourde",
+   "soin",
+   "inspiration"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Bmh_kHU55_M",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Cavalerie lourde : ajouter des archers seulement face aux piquiers",
+  "context": "Saint-Empire romain germanique, âge 3, 1v1 et multi",
+  "steps": [],
+  "fr": "En multi, rester full cavalerie lourde et laisser les alliés faire archers ou piquiers. En 1v1, rester full cavalerie lourde si l'adversaire fait des archers, et ajouter des archers s'il fait des piquiers.",
+  "en": "In team games stay full knights and let allies make archers or spearmen. In 1v1 stay full knights if the opponent makes archers, and add archers if he makes spearmen.",
+  "tags": [
+   "cavalerie lourde",
+   "archer",
+   "piquier",
+   "composition"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "a3BduxnMsSw",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Écossais : protéger ses bovins avec des murs contre les raids vikings",
+  "context": "Écossais contre Vikings, âge 2 et âge 3, version de preview du DLC",
+  "steps": [],
+  "fr": "Placer quelques bovins sur les baies dès le début booste vite la nourriture, mais l'adversaire viking les a tous tués par des raids et l'économie s'est effondrée. Murer davantage autour des bovins et des zones de récolte, et reculer les bovins quand un raid arrive.",
+  "en": "Placing a few cattle on berries early boosts food quickly, but the Viking opponent killed them all with raids and the economy collapsed. Wall more around the cattle and gathering spots, and pull the cattle back when a raid comes.",
+  "tags": [
+   "écossais",
+   "vikings",
+   "bovins",
+   "murs",
+   "raid"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "dEuWUY-0aOc",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Contre les Byzantins : agresser plutôt que poser un deuxième TC",
+  "context": "Nouvelle civ du DLC contre Byzantins, carte Arabie, âge 2, partie classée",
+  "steps": [],
+  "fr": "Les Byzantins ont une économie de fin de partie supérieure : leur laisser le temps avec un deuxième TC est perdant. Mieux vaut monter à l'âge 2 et les agresser tôt avec cavalerie lourde puis hommes d'armes et piquiers.",
+  "en": "Byzantines have a stronger late-game economy, so giving them time with a second town center is a losing choice. Better to age up and pressure early with knights, then men-at-arms and spearmen.",
+  "tags": [
+   "byzantins",
+   "agression",
+   "deux tc",
+   "cavalerie lourde"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "dEuWUY-0aOc",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Contre archers longs : résistance aux flèches avant le combat",
+  "context": "Nouvelle civ du DLC contre Byzantins (archers longs et cataphractes), âge 3, partie classée",
+  "steps": [],
+  "fr": "Un combat d'hommes d'armes contre des archers longs a mal tourné, en partie faute d'améliorations de résistance aux flèches. Les faire avant d'engager une armée de corps à corps contre une masse d'archers.",
+  "en": "A men-at-arms fight against longbowmen went badly, partly for lack of ranged armor upgrades. Get them before engaging a melee army into massed archers.",
+  "tags": [
+   "archer long",
+   "résistance aux flèches",
+   "homme d'armes",
+   "forge"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "9SBvdfGQIgM",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Rus contre Templiers : surveiller le pèlerinage et sortir la cavalerie lourde",
+  "context": "Rus contre Templiers, âge 2, partie classée",
+  "steps": [],
+  "fr": "Les Templiers peuvent lancer des pèlerins dès l'âge 2. Éclairer pour repérer le premier pèlerin : dès qu'on le voit, faire une écurie et de la cavalerie lourde pour chasser les pèlerins, que des piquiers ont du mal à escorter car ils sont plus lents. Faire un chevalier à l'aveugle peut être inutile s'il ne fait pas de pèlerinage.",
+  "en": "Templars can send pilgrims from the second age. Scout for the first pilgrim: as soon as you see it, build a stable and knights to hunt pilgrims, which spearmen struggle to escort since they are slower. Making a knight blindly can be wasted if he does not go for pilgrims.",
+  "tags": [
+   "rus",
+   "templiers",
+   "pèlerin",
+   "cavalerie lourde",
+   "éclairage"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "9SBvdfGQIgM",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Rus : cabane de chasse avant le camp de bûcheron",
+  "context": "Rus, âge sombre, partie classée",
+  "steps": [],
+  "fr": "Poser le camp de bûcheron en premier a été une erreur : il manquait une cabane de chasse et le bois est arrivé trop loin. Commencer par la cabane de chasse, et sur une carte avec beaucoup de petits bois, multiplier les cabanes de chasse.",
+  "en": "Building the lumber camp first was a mistake: a hunting cabin was missing and the wood ended up far away. Start with the hunting cabin, and on a map full of small woods, build many hunting cabins.",
+  "tags": [
+   "rus",
+   "cabane de chasse",
+   "camp de bûcheron",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "aL9MsiAZLrw",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Vikings : économie par maisons longues avant l'âge 3",
+  "context": "Vikings contre Écossais, âge sombre à âge 3, version de preview du DLC",
+  "steps": [
+   "Ne pas faire de rush piquiers : construire des maisons longues dès le début",
+   "Ajouter les améliorations des maisons longues qui produisent de l'or en continu",
+   "Viser vite la saga qui accélère la production de villageois (les villageois vikings ne coûtent rien)",
+   "Utiliser l'or pour se défendre si l'adversaire pousse, sinon pour passer l'âge 3",
+   "Âge 3 : casernes, piquiers et archers en masse, la civ joue sur le nombre"
+  ],
+  "fr": "Les villageois vikings étant gratuits, un départ en maisons longues qui produisent de l'or en continu donne une économie énorme à l'âge 3, un peu comme le départ en bovins des Maliens.",
+  "en": "Since Viking villagers are free, opening with longhouses that generate passive gold gives a huge third-age economy, a bit like the Malian cattle opening.",
+  "tags": [
+   "vikings",
+   "maison longue",
+   "or passif",
+   "saga",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "aL9MsiAZLrw",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Vikings : chasser cerfs et sangliers pour la saga de récolte",
+  "context": "Vikings, âge sombre et âge 2, version de preview du DLC",
+  "steps": [],
+  "fr": "Avec les Vikings, il est important d'aller chercher cerfs et sangliers : cela débloque une saga qui donne 10 % de vitesse de récolte et 5 de capacité de transport en plus.",
+  "en": "With Vikings it matters to hunt deer and boar: it unlocks a saga giving 10% more gather rate and 5 more carry capacity.",
+  "tags": [
+   "vikings",
+   "saga",
+   "chasse",
+   "sanglier",
+   "cerfs"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "59G7T_ZhK4k",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Ordre du Dragon : jeu à l'âge 2 hommes d'armes et cavalerie légère",
+  "context": "Ordre du Dragon, âge sombre et âge 2, contre une civ agressive ou battable à l'âge 2",
+  "steps": [
+   "5 premiers villageois et le 1er villageois du TC à la nourriture ; les 3 suivants à l'or ; le reste à la nourriture jusqu'au passage d'âge",
+   "Passer l'âge 2 avec 2 villageois sur le palais de Meinwerk (la chapelle est aussi possible) ; garder 4 à la nourriture, tout le reste au bois",
+   "Moulin rapide et Brouette dès que possible",
+   "Bâtiment militaire selon l'adversaire (caserne, écurie, champ de tir) ; dès l'écurie lancée, passer à 10 villageois à la nourriture, ralliement du TC au bois",
+   "Horticulture, Double doloire puis Résistance aux flèches ; 3 à l'or seulement si l'on fait des hommes d'armes, sinon 2, 1 ou aucun",
+   "Surplus de bois : poste avancé et moulin sur les cerfs, Technique de survie",
+   "Pression en cavalerie légère pendant que les hommes d'armes combattent de face ; si l'adversaire passe l'âge 3, aller tuer des villageois sous son TC",
+   "Âge 3 : cathédrale de Regnitz si l'on contrôle la carte pour les reliques, sinon palais du burgrave pour continuer l'infanterie de mêlée"
+  ],
+  "fr": "Build d'âge 2 de l'Ordre du Dragon, plus simple à jouer à bas niveau qu'un âge 3 rapide. Le gros défaut est la nourriture : 10 villageois à la nourriture dès le bâtiment militaire, et protéger ses ressources avec des postes avancés.",
+  "en": "Order of the Dragon age 2 build, easier at lower levels than a fast third age. The main weakness is food: 10 food villagers once the military building is up, and protect resources with outposts.",
+  "tags": [
+   "ordre du dragon",
+   "homme d'armes",
+   "cavalerie légère",
+   "meinwerk",
+   "âge 2",
+   "agression"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "59G7T_ZhK4k",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Ordre du Dragon : combinaisons d'unités à l'âge 2",
+  "context": "Ordre du Dragon, âge 2",
+  "steps": [],
+  "fr": "Contre la cavalerie lourde, cavalerie légère et piquiers ; contre piquiers et archers, plutôt hommes d'armes et archers. Hommes d'armes et cavalerie légère est une combinaison sous-estimée mais très chère en nourriture.",
+  "en": "Against knights, horsemen and spearmen; against spearmen and archers, rather men-at-arms and archers. Men-at-arms plus horsemen is an underrated combo but very food-hungry.",
+  "tags": [
+   "ordre du dragon",
+   "composition",
+   "homme d'armes",
+   "cavalerie légère",
+   "piquier",
+   "archer"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "59G7T_ZhK4k",
+  "channel": "Jeando Tutos",
+  "kind": "reflex",
+  "title": "Les piquiers adverses arrivent : reculer la cavalerie, laisser les hommes d'armes encaisser",
+  "context": "Ordre du Dragon, âge 2, combat hommes d'armes et cavalerie légère",
+  "steps": [],
+  "fr": "Quand les piquiers adverses entrent dans le combat, retirer la cavalerie légère et laisser les hommes d'armes encaisser et découper les piquiers.",
+  "en": "When enemy spearmen join the fight, pull the horsemen back and let the men-at-arms tank and cut down the spearmen.",
+  "tags": [
+   "piquier",
+   "homme d'armes",
+   "cavalerie légère",
+   "micro"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "59G7T_ZhK4k",
+  "channel": "Jeando Tutos",
+  "kind": "counter",
+  "title": "Ordre du Dragon contre Français à l'âge 2",
+  "context": "Ordre du Dragon contre Français, âge 2",
+  "steps": [
+   "Option sûre : piquiers pour ne pas perdre de villageois face à la cavalerie",
+   "Option agressive : écurie et poste avancé sur l'or",
+   "Raider avec la cavalerie légère en évitant les combats contre la cavalerie lourde",
+   "Si la cavalerie vient sur l'or, rentrer les villageois dans le poste avancé et rester sous le TC sur la nourriture et le bois"
+  ],
+  "fr": "Contre les Français, des piquiers sont le choix le plus sûr. On peut aussi raider en cavalerie légère avec un poste avancé sur l'or, plus risqué si l'on a peu de moutons.",
+  "en": "Against the French, spearmen are the safest choice. You can also raid with horsemen while an outpost guards the gold, riskier if you have few sheep.",
+  "tags": [
+   "ordre du dragon",
+   "français",
+   "piquier",
+   "cavalerie légère",
+   "poste avancé"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "69r93PVwP7o",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Anglais : 2 TC sur les cerfs avec le camp de chasse",
+  "context": "Anglais, âge sombre et âge 2, après le DLC (camp à l'âge 2 : +10 % de récolte de viande chassée)",
+  "steps": [
+   "6 premiers villageois à la nourriture, les 2 suivants à l'or, puis tous à la nourriture ; maisons devant la base",
+   "À 200 d'or, les 2 villageois de l'or vont à la pierre",
+   "Passer l'âge 2 avec 2 villageois sur l'Abbaye des rois ; 3 villageois de plus à la pierre (5), 4 à la nourriture, tout le reste au bois",
+   "Récolter 400 de pierre : 350 pour le TC, le reste pour l'amélioration archère d'un poste avancé",
+   "Poser le deuxième TC sur un troupeau de cerfs ; l'éclaireur ramène les cerfs",
+   "Camp de bûcheron d'abord, puis le camp de chasse sur les cerfs (+10 %), qui remplace Technique de survie au début",
+   "Poste avancé amélioré en archère (garder 25 d'or d'avance) et un petit mur pour protéger le deuxième troupeau",
+   "Ajouter des villageois à la nourriture, puis débloquer l'or ; ensuite piquiers, archers, cavalerie légère ou âge 3 selon l'adversaire"
+  ],
+  "fr": "Double TC anglais adapté au DLC : le deuxième TC se pose sur les cerfs, protégés par un poste avancé archère et un mur, et le camp de chasse accélère la récolte. Contre une civ agressive, sortir des piquiers avant d'aller sur le deuxième troupeau.",
+  "en": "English double town center adapted to the DLC: the second town center goes on a deer herd, protected by an arrowslit outpost and a wall, and the hunting camp speeds up gathering. Against an aggressive civ, make spearmen before taking the second herd.",
+  "tags": [
+   "anglais",
+   "deux tc",
+   "abbaye des rois",
+   "cerfs",
+   "poste avancé",
+   "archère",
+   "camp"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "69r93PVwP7o",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Anglais : bâtiments devant la base, fermes derrière",
+  "context": "Anglais, placement de base",
+  "steps": [],
+  "fr": "Construire les maisons et bâtiments à l'avant de la base, côté adversaire, pour garder l'arrière libre pour les fermes, qui y seront plus faciles à protéger.",
+  "en": "Build houses and buildings at the front of the base, toward the enemy, to keep the back free for farms, which will be easier to protect there.",
+  "tags": [
+   "anglais",
+   "placement",
+   "fermes",
+   "maisons"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "69r93PVwP7o",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Anglais : le camp de chasse avant Technique de survie",
+  "context": "Anglais, âge 2, économie",
+  "steps": [],
+  "fr": "Le camp coûte 25 de bois pour 10 % de récolte sur la viande chassée, alors que Technique de survie donne 15 % pour 75 de ressources : le camp se rentabilise bien plus vite. Mais construire d'abord le camp de bûcheron si le bois manque.",
+  "en": "The camp costs 25 wood for +10% on hunted meat, while Survival Techniques gives 15% for 75 resources: the camp pays back much faster. But build the lumber camp first if wood is short.",
+  "tags": [
+   "anglais",
+   "camp",
+   "technique de survie",
+   "chasse",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "oAMrI68_D-8",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Vikings : leur unité de mêlée lente sert surtout à défendre",
+  "context": "Vikings contre Écossais, âge 2 et âge 3, version de preview du DLC",
+  "steps": [],
+  "fr": "Après un rush piquiers peu rentable, l'armée viking basée sur une unité de mêlée lente n'a pas pu mettre de pression. Cette unité est trop lente pour attaquer : la garder pour la défense et chercher plutôt le contrôle de carte avec de l'infanterie rapide (berserkers) ou des archers.",
+  "en": "After an unprofitable spear rush, the Viking army built around a slow melee unit could not apply pressure. That unit is too slow to attack: keep it for defense and look for map control with faster infantry (berserkers) or archers instead.",
+  "tags": [
+   "vikings",
+   "écossais",
+   "berserker",
+   "archer",
+   "contrôle de carte"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "SOVeT87TZc4",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Ordre du Dragon : 2 TC rapide avec la chapelle",
+  "context": "Ordre du Dragon, âge sombre et âge 2, 1v1 et multi",
+  "steps": [
+   "5 premiers villageois sur les moutons, rapprochés de l'autre côté du TC, là où ira la chapelle ; le 1er villageois du TC fait une maison et le camp de mineur",
+   "2 villageois à l'or, puis ralliement du TC sur la nourriture jusqu'au passage d'âge ; éclairer la carte",
+   "Passer l'âge 2 avec 2 villageois sur la chapelle, placée pour couvrir trois ressources (moutons, bois et baies ou or), de préférence derrière la base",
+   "À 200 d'or, les 2 villageois de l'or partent à la pierre, rejoints par 2 de la nourriture (4 à la pierre) ; 3 restent à la nourriture, le reste et le ralliement du TC au bois",
+   "Ne pas effacer les arbres près de la chapelle en posant maisons ou bâtiments",
+   "Chapelle finie : poser le deuxième TC dès que la pierre est là, plutôt derrière la base ; ralliement sur la nourriture",
+   "Deuxième TC fini vers 5 min 30 ; ensuite adapter : âge 3 rapide (or et nourriture) si l'adversaire joue économique, défense (bois et nourriture) s'il agresse",
+   "Faire des fermes tôt autour de la chapelle et ajouter des murs"
+  ],
+  "fr": "Build double TC de l'Ordre du Dragon : chapelle placée pour booster trois ressources, âge 2 volontairement un peu plus lent pour poser vite le deuxième TC. La civ manque de nourriture, donc fermes tôt dans la zone de la chapelle.",
+  "en": "Order of the Dragon double town center build: chapel placed to boost three resources, a slightly slower age-up to land the second town center fast. The civ lacks food, so farm early inside the chapel's area.",
+  "tags": [
+   "ordre du dragon",
+   "chapelle",
+   "deux tc",
+   "fermes",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "SOVeT87TZc4",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Laisser un nombre pair de cases entre les bâtiments pour les fermes",
+  "context": "Toutes civs, construction de base, fermes",
+  "steps": [],
+  "fr": "Une ferme fait deux cases de large : laisser 0, 2 ou 4 cases entre le TC et un bâtiment comme la chapelle, jamais un nombre impair, sinon une case reste perdue et on case moins de fermes.",
+  "en": "A farm is two tiles wide: leave 0, 2 or 4 tiles between the town center and a building such as the chapel, never an odd number, or a tile is wasted and fewer farms fit.",
+  "tags": [
+   "fermes",
+   "placement",
+   "construction de base"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "SOVeT87TZc4",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Poser le deuxième TC à l'arrière de la base",
+  "context": "Toutes civs, deuxième TC",
+  "steps": [],
+  "fr": "Un TC secondaire a bien moins de points de vie que le principal (2 500 contre 7 000) : le placer derrière la base, pas devant, pour qu'il soit plus difficile à attaquer.",
+  "en": "A secondary town center has far less health than the main one (2,500 versus 7,000): place it behind the base, not in front, so it is harder to attack.",
+  "tags": [
+   "deuxième tc",
+   "placement",
+   "défense"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "3SdyA9jmmHc",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Écossais miroir : le rush piquiers paie surtout sur une carte avec de l'eau",
+  "context": "Écossais contre Écossais, carte avec un lac, âge sombre et âge 2, partie classée",
+  "steps": [],
+  "fr": "Sur carte terrestre, un rush piquiers n'a pas empêché l'adversaire de poser ses bovins et a laissé du retard. Sur une carte avec un peu d'eau, il paie : le contrôle de carte des piquiers permet de poser un port et des bateaux de pêche, et de gêner l'or adverse. Rester posté devant l'accès à l'eau pour l'en priver.",
+  "en": "On a land map, a spear rush did not stop the opponent from setting up cattle and left you behind. On a map with some water it pays off: the spearmen's map control lets you build a dock and fishing boats and harass the enemy gold. Stand guard at the water access to deny it.",
+  "tags": [
+   "écossais",
+   "rush piquiers",
+   "port",
+   "bateau de pêche",
+   "carte aquatique"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3SdyA9jmmHc",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Piquier laissé en harcèlement : le mettre en position tenue",
+  "context": "Écossais contre Écossais, âge sombre, rush piquiers",
+  "steps": [],
+  "fr": "Un piquier laissé près des ressources adverses doit être mis en position tenue, sinon il se fait attirer sous le TC adverse et meurt. Ne pas non plus attaquer des bovins placés sous le TC.",
+  "en": "A spearman left to harass enemy resources should be set to hold position, otherwise it gets lured under the enemy town center and dies. Also do not attack cattle sitting under the town center.",
+  "tags": [
+   "piquier",
+   "position tenue",
+   "harcèlement",
+   "tc"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "3SdyA9jmmHc",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Écossais : raid sur les bovins, les ranger dans une tour",
+  "context": "Écossais, âge 2, défense des bovins",
+  "steps": [],
+  "fr": "Construire une tour près des bovins permet de les y faire entrer quand un raid arrive, pour ne pas les perdre.",
+  "en": "Building a tower next to the cattle lets you garrison them when a raid comes, so you do not lose them.",
+  "tags": [
+   "écossais",
+   "bovins",
+   "tour",
+   "raid"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "1lokJz66yMw",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Dynastie macédonienne : âge 3 rapide en commençant sur les cerfs",
+  "context": "Dynastie macédonienne, âge sombre à âge 3, carte avec cerfs proches (Collines et vallées, ou cerfs trouvés par l'éclaireur sur Arabie) ; noms de certains bâtiments déformés dans le sous-titre",
+  "steps": [
+   "Villageois de départ sur les cerfs avec un moulin ; tuer les cerfs dès qu'ils sont près du moulin ; Technique de survie dès le moulin fini",
+   "1er villageois du TC : camp de mineur ; le 2e va à l'or ; le 3e aussi ; ralliement du TC sur la nourriture jusqu'à l'âge 2 (6 à la nourriture, 3 à l'or)",
+   "Passer l'âge 2 avec 4 villageois sur l'Hippodrome ; les villageois suivants au bois (3), maison puis poste avancé",
+   "Ajouter 2 villageois à l'or, les villageois du passage d'âge vont à la nourriture, puis ralliement du TC sur la nourriture jusqu'à l'âge 3",
+   "Hippodrome fini : 2 cavaliers légers pour mettre la pression ; si l'adversaire vient sur les cerfs, se replier sur les moutons",
+   "Passer l'âge 3 avec 6 à 8 villageois sur la Tour de la Corne d'or, placée sur une ressource utile et sûre ; 5 au bois, 10 à l'or, le reste à la nourriture",
+   "Âge 3 : Pioche spécialisée tôt, arsenal, écurie ou citadelle varègue, cavalerie lourde en continu ; ajouter 5 au bois puis 5 à l'or",
+   "Améliorations d'armure rangs 1 à 3, puis la technologie de +3 dégâts de la cavalerie lourde ; un villageois à la pierre si l'on veut la technologie des citadelles"
+  ],
+  "fr": "Variante de l'âge 3 rapide macédonien en commençant sur les cerfs, ce qui économise beaucoup de nourriture. À éviter contre une civ qui sort de la cavalerie lourde à l'âge 2, comme les Français : jouer plutôt l'âge 2.",
+  "en": "Macedonian fast third-age variant starting on deer, which saves a lot of food. Avoid it against a civ fielding knights in age 2, such as the French: play age 2 instead.",
+  "tags": [
+   "dynastie macédonienne",
+   "âge 3 rapide",
+   "cerfs",
+   "hippodrome",
+   "tour de la corne d'or",
+   "cavalerie lourde",
+   "cavalerie légère"
+  ],
+  "level": "high",
+  "verif": "douteux"
+ },
+ {
+  "video": "1lokJz66yMw",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Faire encaisser les coups aux champions, qui se régénèrent",
+  "context": "Dynastie macédonienne, âge 2, pression en cavalerie légère",
+  "steps": [],
+  "fr": "Lors des raids en cavalerie légère, mettre en avant les champions (l'éclaireur compris) pour qu'ils prennent les coups : ils régénèrent leurs points de vie. Ne pas perdre bêtement la cavalerie légère.",
+  "en": "During horseman raids, put the champions (including the scout) in front to soak damage: they regenerate health. Do not throw away horsemen.",
+  "tags": [
+   "dynastie macédonienne",
+   "champion",
+   "cavalerie légère",
+   "raid",
+   "régénération"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "hKYgQVs7o9Q",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Contre Français : 30 secondes après son passage d'âge, quitter les baies",
+  "context": "Sengoku contre Français, âge sombre et âge 2, partie classée",
+  "steps": [],
+  "fr": "Quand le Français passe l'âge 2, compter environ 30 secondes puis retirer les villageois des baies éloignées, sinon ses chevaliers arrivent et chargent dedans. Poser un poste avancé sur l'or et un petit mur pour protéger le bois des raids.",
+  "en": "When the French player ages up, count about 30 seconds then pull villagers off the far berries, otherwise his knights arrive and charge them. Put an outpost on gold and a small wall to protect the wood line from raids.",
+  "tags": [
+   "français",
+   "chevalier",
+   "baies",
+   "poste avancé",
+   "murs",
+   "sengoku"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "hKYgQVs7o9Q",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Sengoku contre Français : un seul yatai",
+  "context": "Sengoku contre Français, âge sombre, partie classée",
+  "steps": [],
+  "fr": "Contre les Français, ne construire qu'un seul yatai au lieu de plusieurs, puis prévoir cavalerie légère et piquiers face à leur cavalerie lourde.",
+  "en": "Against the French, build only one yatai instead of several, then plan horsemen and spearmen against their knights.",
+  "tags": [
+   "sengoku",
+   "français",
+   "yatai",
+   "piquier",
+   "cavalerie légère"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]

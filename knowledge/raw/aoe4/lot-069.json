@@ -1,0 +1,1348 @@
+[
+ {
+  "video": "rhqHn1XNiDA",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Mongols : quand faire un tower rush",
+  "context": "Mongols, âge sombre, choix du matchup",
+  "steps": [],
+  "fr": "Le tower rush mongol vise les civs qui ont besoin de beaucoup d'or ou qui détestent être gênées tôt, comme les Français (besoin de contrôle de carte) ou les Byzantins (besoin de leurs baies). Ne jamais le tenter contre les Anglais ou les Lancastre, dont les villageois tirent à l'arc et tuent le bâtisseur, et c'est presque inutile contre les Rus, qui vivent de leurs cabanes de chasse.",
+  "en": "The Mongol tower rush targets civs that need a lot of gold or hate early pressure, like the French (need map control) or the Byzantines (need their berries). Never try it against the English or the House of Lancaster, whose villagers shoot bows and kill the builder, and it is nearly useless against the Rus, who live off their hunting cabins.",
+  "tags": [
+   "mongols",
+   "tower rush",
+   "poste avancé",
+   "anglais",
+   "lancastre",
+   "rus",
+   "byzantins",
+   "français"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "rhqHn1XNiDA",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Mongols : où poser le premier centre-ville (ger, ovoo)",
+  "context": "Mongols, âge sombre, placement du centre-ville",
+  "steps": [],
+  "fr": "Le centre-ville mongol se pose toujours collé au bois, car le bois débloque tout le reste. Entre plusieurs emplacements, prendre celui qui couvre le plus de ressources, avec la priorité bois, puis or, puis nourriture, puis la pierre de l'Ovoo.",
+  "en": "The Mongol town center always goes right against the wood, since wood unlocks everything else. Between several spots, pick the one covering the most resources, prioritising wood, then gold, then food, then the Ovoo's stone.",
+  "tags": [
+   "mongols",
+   "centre-ville",
+   "placement",
+   "bois",
+   "ovoo"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "rhqHn1XNiDA",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Mongols : tower rush avec cinq piquiers",
+  "context": "Mongols, âge sombre vers féodal, tower rush, ici contre Byzantins",
+  "steps": [
+   "Cinq villageois au bois dès le départ, le sixième construit l'Ovoo",
+   "Poser le ger à côté des villageois du bois",
+   "Le villageois qui a fini l'Ovoo attend près de l'Ovoo sur la ressource la plus proche, sans retourner au centre-ville",
+   "À 150 de bois, il construit la caserne à côté de l'Ovoo",
+   "Puis trois villageois restent au bois près du centre-ville, deux vont aux moutons ; déplacer le ger sur l'or",
+   "Point de ralliement du centre-ville sur les moutons",
+   "Dès la caserne finie, lancer la production doublée de piquiers et envoyer un villageois vers la base adverse au même moment (il marche moins vite)",
+   "Produire des piquiers sans jamais arrêter les villageois, jusqu'à cinq (la capacité d'une tour)",
+   "Construire le poste avancé sur l'or et les baies adverses, garder les piquiers dedans ou autour",
+   "À l'arrêt des piquiers : quatre villageois à l'or, environ dix à la nourriture, puis monter à l'âge féodal"
+  ],
+  "fr": "L'éclaireur repère d'abord l'endroit à bloquer, ici l'or et les baies d'un Byzantin. Cinq piquiers suffisent pour remplir la tour ; on n'en produit davantage que si l'adversaire en fait aussi, en restant sur nourriture et bois et en utilisant la production doublée.",
+  "en": "The scout first finds the spot to block, here a Byzantine's gold and berries. Five spearmen fill the tower; only keep producing more if the opponent makes spearmen too, staying on food and wood and using doubled production.",
+  "tags": [
+   "mongols",
+   "piquiers",
+   "tower rush",
+   "poste avancé",
+   "ovoo",
+   "caserne"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "rhqHn1XNiDA",
+  "channel": "Jeando Tutos",
+  "kind": "reflex",
+  "title": "Tower rush : l'adversaire tire ses villageois sur la tour",
+  "context": "Mongols, âge sombre, tower rush",
+  "steps": [],
+  "fr": "Si l'adversaire envoie ses villageois sur la tour en construction, annuler le poste avancé, reculer le villageois bâtisseur et frapper avec les piquiers, puis reconstruire. Chaque villageois retiré de la récolte coûte bien plus que le bois perdu ; ne jamais faire combattre le bâtisseur.",
+  "en": "If the opponent pulls villagers onto the tower being built, cancel the outpost, pull the builder back and hit with the spearmen, then rebuild. Each villager pulled off gathering costs far more than the lost wood; never let the builder fight.",
+  "tags": [
+   "mongols",
+   "tower rush",
+   "piquiers",
+   "poste avancé"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "rhqHn1XNiDA",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Mongols : brûler le camp de mineur et éviter le centre-ville",
+  "context": "Mongols, âge sombre, tower rush avec piquiers",
+  "steps": [],
+  "fr": "Brûler un bâtiment adverse rapporte aux Mongols 25 de nourriture et 25 d'or : brûler le camp de mineur pendant le rush. Garder les piquiers dans un groupe de contrôle et ne jamais les mener sous le centre-ville adverse. L'éclaireur peut aussi tirer sur les unités une fois la carte explorée.",
+  "en": "Burning an enemy building gives the Mongols 25 food and 25 gold, so burn the mining camp during the rush. Keep the spearmen on a control group and never walk them under the enemy town center. The scout can also shoot units once the map is scouted.",
+  "tags": [
+   "mongols",
+   "piquiers",
+   "camp de mineur",
+   "éclaireur"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "rhqHn1XNiDA",
+  "channel": "Jeando Tutos",
+  "kind": "plan",
+  "title": "Mongols : suite féodale après le tower rush (keshiks)",
+  "context": "Mongols, âge féodal, après tower rush",
+  "steps": [
+   "Monter à l'âge féodal par le landmark qui donne la zone de vitesse aux villageois, et lancer la brouette pendant la montée",
+   "Préparer l'écurie dès l'âge sombre",
+   "Économiser la pierre pendant la montée en arrêtant les piquiers",
+   "À l'arrivée, lancer des keshiks en production doublée (200 de pierre) et frapper l'or que l'adversaire va chercher ailleurs",
+   "Si l'adversaire a fait des piquiers, produire des archers à la place",
+   "Répartition : dix villageois au bois, puis ralliement sur la nourriture, quatre à l'or"
+  ],
+  "fr": "Privé de son or, l'adversaire va chercher plus loin et fait des archers contre les piquiers : les keshiks répondent aux deux. Si en face ce sont des piquiers, passer aux archers.",
+  "en": "Denied his gold, the opponent mines further away and makes archers against the spearmen: keshiks answer both. If he makes spearmen instead, switch to archers.",
+  "tags": [
+   "mongols",
+   "keshiks",
+   "écurie",
+   "archers",
+   "brouette"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "1yi3dHtaXb0",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Bovins à l'abri sous la portée du centre-ville",
+  "context": "Écossais contre Vikings, âge sombre, partie classée",
+  "steps": [],
+  "fr": "Poser ses bovins uniquement là où le centre-ville tire : en cas de rush de piquiers, il suffit de rentrer les villageois de la nourriture et le centre-ville défend. Les bovins regagnent aussi de la vie seuls.",
+  "en": "Only place your cattle where the town center can shoot: if spearmen rush, garrison the food villagers and the town center defends. The cattle also regenerate health on their own.",
+  "tags": [
+   "bovins",
+   "centre-ville",
+   "piquiers",
+   "vikings"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "1yi3dHtaXb0",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Contre les Vikings : ce qui les rend forts",
+  "context": "contre Vikings, partie classée",
+  "steps": [],
+  "fr": "Les villageois vikings sont gratuits (une cinquantaine de villageois économisent des milliers de nourriture) et leurs maisons longues produisent des piquiers ; leurs hommes d'armes gagnent de l'armure et l'infanterie se régénère. Ne pas juger la partie au seul total de ressources récoltées.",
+  "en": "Viking villagers are free (around fifty villagers save thousands of food) and their longhouses can produce spearmen; their men-at-arms gain armor and their infantry regenerates. Do not judge the game by gathered resources alone.",
+  "tags": [
+   "vikings",
+   "villageois",
+   "hommes d'armes",
+   "piquiers"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "QoMWR6TkUDw",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Maliens : ouverture polyvalente avec mine à ciel ouvert et six maisons",
+  "context": "Maliens, âge sombre vers féodal",
+  "steps": [
+   "Cinq villageois au bois, le sixième construit la mine à ciel ouvert",
+   "Les cinq du bois prennent seulement 150 de bois puis vont aux moutons (clic, puis Maj+clic sur les moutons)",
+   "Tous les nouveaux villageois vont aux moutons, ramenés près du centre-ville",
+   "Avec les 150 de bois, le bâtisseur de la mine pose six maisons autour de la mine (plus de maisons = plus d'or passif)",
+   "Une fois les maisons faites, il récolte 10 d'or et le dépose au centre-ville avant d'aller à la nourriture",
+   "Monter à l'âge féodal par la Carrière de Mansa avec quatre villageois ; quatre restent à la nourriture, le reste et le ralliement vont au bois",
+   "À 50 de bois environ, un villageois du bois construit le moulin et lancer la brouette tout de suite avec l'or passif",
+   "À l'arrivée au féodal, les quatre bâtisseurs vont à la nourriture (dix au total) et lancer la double hache"
+  ],
+  "fr": "Ouverture commune chez les pros : le début est presque toujours identique, ensuite on s'adapte. Sans pression, rester avec quatre à cinq villageois à la nourriture, tout le reste au bois, et aller chercher des bovins et une deuxième mine à ciel ouvert.",
+  "en": "A common pro opener: the start is nearly always the same, then you adapt. Without pressure, keep four to five villagers on food, everyone else on wood, and go for cattle and a second open-pit mine.",
+  "tags": [
+   "maliens",
+   "mine à ciel ouvert",
+   "maisons",
+   "carrière de mansa",
+   "brouette",
+   "bovins"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "QoMWR6TkUDw",
+  "channel": "Jeando Tutos",
+  "kind": "reflex",
+  "title": "Maliens : l'éclaireur voit une caserne adverse",
+  "context": "Maliens, âge sombre, défense contre un rush de piquiers",
+  "steps": [],
+  "fr": "Envoyer l'éclaireur dans la base adverse : un adversaire sur l'or ne rush pas, une caserne annonce un rush de piquiers. Dans ce cas, laisser les villageois au bois, ne faire que quatre maisons et construire une tour pour se défendre.",
+  "en": "Send the scout into the enemy base: an opponent on gold is not rushing, a barracks means a spearman rush. Then keep villagers on wood, build only four houses and add a tower to defend.",
+  "tags": [
+   "maliens",
+   "éclaireur",
+   "piquiers",
+   "tour",
+   "maisons"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "QoMWR6TkUDw",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Bois : cinq villageois par arbre au plus",
+  "context": "économie, toutes civs",
+  "steps": [],
+  "fr": "Un arbre contient 150 de bois : avec cinq villageois, chacun fait des allers-retours pleins. Au-delà, ils déposent avec un chargement incomplet ; envoyer le sixième sur un autre arbre.",
+  "en": "A tree holds 150 wood: with five villagers each trip is a full load. More than that and they drop off partial loads; send the sixth to another tree.",
+  "tags": [
+   "économie",
+   "bois",
+   "villageois"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "QoMWR6TkUDw",
+  "channel": "Jeando Tutos",
+  "kind": "plan",
+  "title": "Maliens contre un adversaire agressif (ici Français)",
+  "context": "Maliens contre Français, âge féodal, jeu défensif",
+  "steps": [
+   "Construire très vite une caserne et produire piquiers puis donsos et lanceurs de javelots",
+   "Garder environ dix villageois à la nourriture et beaucoup au bois pour la caserne et le champ de tir",
+   "Faire une forge : dégâts de flèches et armure contre les flèches en priorité",
+   "Une fois un peu d'armée sortie, mettre la Carrière de Mansa sur la pierre pour environ 150 de pierre",
+   "Prendre cinq villageois du bois pour poser un poste avancé et un moulin sur les baies",
+   "Améliorer le poste avancé (meurtrières, fortification) avec la pierre",
+   "Ne pas lancer les bovins trop vite"
+  ],
+  "fr": "En jouant défensif, les Maliens manquent vite de nourriture une fois les moutons finis : la pierre de la Carrière de Mansa sert à fortifier de nouvelles zones de baies. Les lanceurs de javelots tirent de loin sur les archers, les donsos s'occupent de la cavalerie devant eux.",
+  "en": "Playing defensively, Malians run short of food once sheep are gone: the Mansa Quarry's stone is used to fortify new berry spots. Javelin throwers snipe archers from range while donsos handle cavalry in front of them.",
+  "tags": [
+   "maliens",
+   "français",
+   "donso",
+   "lanceurs de javelots",
+   "poste avancé",
+   "carrière de mansa",
+   "forge"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "QoMWR6TkUDw",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Maliens : quel landmark pour l'âge des châteaux",
+  "context": "Maliens, montée à l'âge des châteaux",
+  "steps": [],
+  "fr": "Le choix dépend du nombre de bovins : avec beaucoup de bovins, prendre le Grand corral peul ; si la partie a été très militaire avec beaucoup de lanceurs de javelots, prendre la Garnison de Farimba. On peut faire des bovins plus tard même après la Farimba.",
+  "en": "The choice depends on how many cattle you have: with lots of cattle take the Grand Fulani Corral; if the game was very military with many javelin throwers, take the Farimba Garrison. You can still make cattle later after Farimba.",
+  "tags": [
+   "maliens",
+   "farimba",
+   "grand corral peul",
+   "bovins",
+   "lanceurs de javelots"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "O_UrWZcLrTs",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Rus : build simple avec trois éclaireurs",
+  "context": "Rus, âge sombre vers féodal, build pour débutants",
+  "steps": [
+   "Cinq villageois au bois, le sixième construit une cabane de chasse",
+   "Le premier éclaireur part chercher des moutons",
+   "Le premier villageois produit construit une deuxième cabane de chasse, elle aussi sous le centre-ville",
+   "Les villageois du bois prennent 50 de bois pour une maison puis passent tous à la nourriture",
+   "Tous les villageois à la nourriture jusqu'à la montée d'âge",
+   "Produire un deuxième puis un troisième éclaireur selon son aisance (jamais plus de trois)",
+   "Monter à l'âge féodal par la Porte dorée ; tous au bois sauf quatre à la nourriture",
+   "Construire le camp de bûcheron pour la technologie et la Forteresse en bois",
+   "Monter à huit villageois au bois, les quatre bâtisseurs de l'âge y vont aussi (douze au bois), puis le reste à la nourriture"
+  ],
+  "fr": "Les cabanes de chasse restent sous le centre-ville même si elles se partagent des arbres et donnent moins d'or : posées dehors, un rush de piquiers les brûle. Le build apprend le multitâche : un groupe de contrôle par éclaireur, un pour le centre-ville.",
+  "en": "Hunting cabins stay under the town center even if they share trees and give less gold: placed outside, a spearman rush burns them. The build teaches multitasking: one control group per scout and one for the town center.",
+  "tags": [
+   "rus",
+   "éclaireurs",
+   "cabane de chasse",
+   "porte dorée",
+   "moutons",
+   "groupes de contrôle"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "O_UrWZcLrTs",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Rus : répartir trois éclaireurs pour rafler les moutons",
+  "context": "Rus, âge sombre",
+  "steps": [],
+  "fr": "Un éclaireur part voler les moutons près de la base adverse, les deux autres sécurisent chacun un côté de sa propre base. Si on croise l'éclaireur adverse, défendre en priorité la zone par où il passe.",
+  "en": "One scout goes to steal sheep near the enemy base, the other two each secure one side of your own base. If you meet the enemy scout, defend the area he is heading to first.",
+  "tags": [
+   "rus",
+   "éclaireurs",
+   "moutons"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "O_UrWZcLrTs",
+  "channel": "Jeando Tutos",
+  "kind": "plan",
+  "title": "Rus féodal : cavalerie lourde avec archers ou piquiers",
+  "context": "Rus, âge féodal",
+  "steps": [
+   "Pour cavalerie lourde et archers : une douzaine de villageois à la nourriture, le reste au bois",
+   "Pour piquiers et cavalerie lourde : une quinzaine à la nourriture",
+   "Ensuite mettre le ralliement du centre-ville au bois",
+   "Lancer l'écurie et la double hache, puis l'horticulture via un échange de la Porte dorée si l'on a beaucoup de moutons",
+   "Échanger surtout du bois contre de l'or à la Porte dorée pour produire la cavalerie en continu",
+   "Une seule écurie, ne jamais aller à l'or ; faire la Forteresse en bois tôt et une forge"
+  ],
+  "fr": "Contre une cavalerie lourde forte tôt (Français, Jeanne d'Arc, Rus), commencer par une caserne et jouer piquiers et cavalerie lourde. Contre une cavalerie lourde faible au début, comme les chevaliers confrères ou les keshiks, la cavalerie lourde seule suffit.",
+  "en": "Against strong early heavy cavalry (French, Jeanne d'Arc, Rus), start with a barracks and play spearmen plus heavy cavalry. Against weak early heavy cavalry, like Confrere knights or keshiks, heavy cavalry alone is enough.",
+  "tags": [
+   "rus",
+   "cavalerie lourde",
+   "archers",
+   "piquiers",
+   "porte dorée",
+   "écurie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "O_UrWZcLrTs",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Rus : brûler le camp de mineur avec les éclaireurs",
+  "context": "Rus, fin d'âge sombre",
+  "steps": [],
+  "fr": "Brûler le camp de mineur adverse avec les éclaireurs : soit il le répare et immobilise un villageois, soit il le reperd et paie à nouveau 50 de bois, et il doit protéger la zone.",
+  "en": "Burn the enemy mining camp with your scouts: either he repairs it and ties up a villager, or he loses it and pays 50 wood again, and he has to protect the area.",
+  "tags": [
+   "rus",
+   "éclaireurs",
+   "camp de mineur",
+   "harcèlement"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "O_UrWZcLrTs",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Rus : masquer l'arrivée de la cavalerie avec les éclaireurs",
+  "context": "Rus, âge féodal, harcèlement",
+  "steps": [],
+  "fr": "Frapper d'abord les villageois avec les éclaireurs : l'adversaire voit l'alerte, juge que ce n'est rien et cesse de regarder. La cavalerie lourde qui arrive juste après profite de ce relâchement pour tuer des villageois.",
+  "en": "Hit the villagers with scouts first: the opponent sees the alert, decides it is harmless and stops watching. The heavy cavalry arriving right after exploits that to kill villagers.",
+  "tags": [
+   "rus",
+   "éclaireurs",
+   "cavalerie lourde",
+   "harcèlement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "O_UrWZcLrTs",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Rus : chasse plutôt que baies",
+  "context": "Rus, âges sombre et féodal",
+  "steps": [],
+  "fr": "Les Rus prennent en priorité cerfs, sangliers et moutons, les baies en dernier recours car elles n'ont aucun bonus et récoltent le plus lentement. Contre une civ agressive tôt, rester sur les moutons et sortir chasser plus tard.",
+  "en": "Rus take deer, boars and sheep first, berries only as a last resort since they give no bonus and gather slowest. Against an early aggressive civ, stay on sheep and go hunting later.",
+  "tags": [
+   "rus",
+   "chasse",
+   "baies",
+   "moutons"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "OoMl64P_pnM",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Japonais : âge des châteaux rapide avec Tawara et entrepôt Kura",
+  "context": "Japonais, âge sombre vers châteaux",
+  "steps": [
+   "Cinq villageois à la nourriture, un villageois construit tout de suite une maison de ferme près des baies (elle sert de moulin)",
+   "Lancer la technologie Tawara dans la maison de ferme",
+   "Le premier villageois produit construit la forge sur l'or (elle sert de camp de mineur), les deux suivants vont aussi à l'or",
+   "Quand Tawara est fini, passer tous les villageois des moutons sur les baies ; ajouter un septième aux baies puis les suivants aux moutons",
+   "Lancer l'âge féodal avec deux villageois, entrepôt Kura collé à la forêt et près du centre-ville",
+   "Pendant la montée, laisser sept villageois aux baies et passer ceux des moutons au bois",
+   "Avec le bois : une maison puis deux postes avancés sur l'or",
+   "Faire faire un seul aller-retour à la pierre aux villageois du bois, sans camp de mineur",
+   "Puis cinq à l'or, trois au bois, le reste sur les fermes générées par l'entrepôt Kura",
+   "Lancer le Manoir du daimyo et le porte-étendard, puis l'âge des châteaux avec huit villageois et une écurie, en ajoutant cinq villageois à l'or"
+  ],
+  "fr": "Les baies sont récoltées dès le début pour garder les moutons sous le centre-ville quand la pression arrive. Grâce à Tawara, les villageois portent 13 au lieu de 10 et courent plus vite, ce qui rend rentable l'aller-retour unique à la pierre. Garder les maisons de ferme sous la portée du centre-ville.",
+  "en": "Berries are gathered from the start so the sheep under the town center are kept for when pressure arrives. Thanks to Tawara, villagers carry 13 instead of 10 and move faster, which makes the single stone trip worthwhile. Keep farmhouses within town center range.",
+  "tags": [
+   "japonais",
+   "tawara",
+   "entrepôt kura",
+   "maison de ferme",
+   "manoir du daimyo",
+   "porte-étendard",
+   "postes avancés"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "OoMl64P_pnM",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Japonais : ne jamais mettre le Yorishiro dans une caserne",
+  "context": "Japonais, âge féodal et après",
+  "steps": [],
+  "fr": "Le Yorishiro accélère la production du bâtiment ; une caserne coûtant moitié moins, il y vaut deux fois moins. Le mettre dans une écurie, un champ de tir, le centre-ville (villageois plus rapides) ou un bâtiment économique pour un revenu passif.",
+  "en": "The Yorishiro speeds up a building's production; since a barracks costs half as much, it is worth half as much there. Put it in a stable, archery range, the town center (faster villagers) or an economic building for passive income.",
+  "tags": [
+   "japonais",
+   "yorishiro",
+   "caserne",
+   "écurie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "OoMl64P_pnM",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Japonais : cavalerie lourde et +1 d'attaque de mêlée",
+  "context": "Japonais, âge des châteaux, cavalerie lourde",
+  "steps": [],
+  "fr": "La cavalerie lourde fait 24 de dégâts : deux coups ne tuent pas un villageois à 50 PV. Avec l'amélioration +1 de mêlée, peu coûteuse, elle passe à 25 et tue en deux coups. Prendre aussi l'armure contre les flèches face aux archers ou au centre-ville.",
+  "en": "Heavy cavalry deals 24 damage: two hits do not kill a 50 HP villager. With the cheap +1 melee upgrade it deals 25 and kills in two hits. Also get ranged armor against archers or the town center.",
+  "tags": [
+   "japonais",
+   "cavalerie lourde",
+   "chevaliers",
+   "villageois",
+   "forge"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "OoMl64P_pnM",
+  "channel": "Jeando Tutos",
+  "kind": "plan",
+  "title": "Japonais : compositions selon la phase",
+  "context": "Japonais, âges des châteaux et impérial",
+  "steps": [
+   "Âge des châteaux : cavalerie lourde avec archers Yumi, ou cavalerie lourde avec Onna-bugeisha",
+   "Si l'adversaire a beaucoup de piquiers : une caserne et quelques samouraïs d'abord",
+   "Envoyer les prêtres shinto chercher les reliques dès l'âge des châteaux",
+   "À partir d'une vingtaine de villageois à la nourriture, ralliement sur le bois et ajout de Yumi",
+   "Fin de partie : mélange d'infanterie (Yumi, hommes d'armes, Onna-bugeisha, piquiers)",
+   "Avec le forgeron de Tanegashima à l'impérial, les Ozutsu détruisent les bâtiments"
+  ],
+  "fr": "Une fois à l'âge des châteaux, les Japonais deviennent très forts : cavalerie lourde et Yumi est le meilleur duo, puis une soupe d'infanterie en fin de partie.",
+  "en": "Once in the Castle Age, Japanese become very strong: heavy cavalry plus Yumi is the best pair, then an infantry soup late game.",
+  "tags": [
+   "japonais",
+   "yumi",
+   "onna-bugeisha",
+   "samouraï",
+   "ozutsu",
+   "prêtres shinto",
+   "reliques"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "8jH_FOJV5tU",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Templiers : double centre-ville rapide",
+  "context": "Templiers, âge sombre vers féodal",
+  "steps": [
+   "Six villageois à la nourriture, une maison avec l'un d'eux",
+   "Les deux villageois produits suivants vont à l'or",
+   "Puis les villageois vont au bois : un par arbre sur trois arbres, puis un deuxième sur chacun en ordre inverse pour finir les trois arbres en même temps (450 de bois)",
+   "Maj+clic pour qu'ils aillent ensuite aux moutons",
+   "À 200 d'or tout pile, les villageois de l'or passent à la pierre",
+   "Un septième villageois au bois sur un autre arbre",
+   "Lancer l'âge féodal dans le centre-ville dès que possible et retirer alors tout le monde de la nourriture pour la pierre (huit à la pierre)",
+   "Choisir les Chevaliers hospitaliers",
+   "Poser le deuxième centre-ville sur du bois (idéalement bois et or), monter à huit villageois à la nourriture, les bâtisseurs vont au bois, deux à l'or"
+  ],
+  "fr": "Les Templiers montent d'âge dans le centre-ville et perdent donc de la production de villageois : retarder un peu la montée et prendre bois et pierre tout de suite permet de lancer le deuxième centre-ville dès l'arrivée au féodal (vers 4:20). Le bois rapporte aussi un peu de nourriture.",
+  "en": "Templars age up in the town center and lose villager production, so delaying the age-up a little and gathering wood and stone right away lets you start the second town center as soon as you hit Feudal (around 4:20). Wood also yields a bit of food.",
+  "tags": [
+   "templiers",
+   "double centre-ville",
+   "chevaliers hospitaliers",
+   "bois",
+   "pierre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "8jH_FOJV5tU",
+  "channel": "Jeando Tutos",
+  "kind": "reflex",
+  "title": "Templiers 2 TC : l'adversaire fait 2 TC ou monte vite",
+  "context": "Templiers, âge féodal, après le deuxième centre-ville",
+  "steps": [],
+  "fr": "Si l'éclaireur voit que l'adversaire fait aussi deux centres-villes ou monte vite aux châteaux, monter vite soi-même : huit villageois à la nourriture, puis répartir environ deux tiers nourriture et un tiers or. S'il attaque, mettre beaucoup de villageois au bois et se défendre ; contre un rush de piquiers, abandonner le 2 TC.",
+  "en": "If scouting shows the opponent also goes two town centers or a fast Castle Age, age up fast yourself: eight villagers on food, then roughly two thirds food and one third gold. If he attacks, put many villagers on wood and defend; against a spearman rush, drop the 2 TC.",
+  "tags": [
+   "templiers",
+   "double centre-ville",
+   "âge des châteaux",
+   "éclaireur"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "8jH_FOJV5tU",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Templiers 2 TC : technologies et défense au féodal",
+  "context": "Templiers, âge féodal",
+  "steps": [],
+  "fr": "Lancer tôt la brouette et l'horticulture. Quelques hommes d'armes hospitaliers défendent et soignent, mais ils ont peu d'armure contre les flèches. Le pèlerinage n'est pas la priorité dans ce plan économique, car l'adversaire le coupe facilement.",
+  "en": "Get wheelbarrow and horticulture early. A few Hospitaller men-at-arms defend and heal, but they have little ranged armor. Pilgrims are not a priority in this economic plan, since the opponent easily cuts them off.",
+  "tags": [
+   "templiers",
+   "brouette",
+   "horticulture",
+   "hommes d'armes",
+   "pèlerins"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "TeygmYLVXdQ",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Héritage de Zhu Xi : âge des châteaux express avec le monastère Shaolin",
+  "context": "Héritage de Zhu Xi, âge sombre vers châteaux",
+  "steps": [
+   "Six villageois à la nourriture, moulin de préférence derrière la base ; chaque villageois tue un mouton pendant la construction",
+   "Les deux villageois produits suivants vont à l'or, puis tous les autres à la nourriture",
+   "L'officier impérial supervise le moulin ; à 42 de taxe, la récupérer et la déposer",
+   "Lancer l'âge féodal avec les Jardins de la méditation, posés sur un maximum de ressources (ici un groupe de 8 baies et l'or)",
+   "Pendant la montée, passer deux villageois de la nourriture à l'or (quatre à l'or), ralliement sur les moutons",
+   "Au féodal, les deux villageois reviennent à la nourriture",
+   "Lancer l'âge des châteaux dès que possible avec six villageois sur le monastère Shaolin (ici vers 5:20)",
+   "Cinq villageois au bois, camp de bûcheron à 50 de bois pour générer des taxes",
+   "Dès le monastère fini, produire des moines Shaolin et aller chercher les reliques"
+  ],
+  "fr": "Le moulin et le camp de bûcheron servent à générer des taxes, ce que le dépôt au centre-ville ne fait pas. Le build est tendu en nourriture : ramener vite les moutons et viser les cartes riches en moutons. Ne pas le faire en 1v1 face à une civ à cavalerie lourde.",
+  "en": "The mill and lumber camp generate taxes, which town center drop-offs do not. The build is tight on food: bring sheep in fast and favour sheep-rich maps. Avoid it in 1v1 against a heavy cavalry civ.",
+  "tags": [
+   "héritage de zhu xi",
+   "monastère shaolin",
+   "moines shaolin",
+   "officier impérial",
+   "taxes",
+   "jardins de la méditation",
+   "reliques"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "TeygmYLVXdQ",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Moines Shaolin : forces et limites",
+  "context": "Héritage de Zhu Xi, âge des châteaux",
+  "steps": [],
+  "fr": "Le moine Shaolin coûte 200 de nourriture, ramasse les reliques, se soigne seul et bat la plupart des unités, y compris les piquiers. Sa capacité réduit de moitié les dégâts à distance pendant 15 secondes. Il perd contre la cavalerie lourde et les très grosses masses d'archers ; il tanke bien devant une cavalerie lourde alliée.",
+  "en": "The Shaolin monk costs 200 food, picks up relics, self-heals and beats most units, including spearmen. Its ability halves ranged damage for 15 seconds. It loses to heavy cavalry and huge archer masses; it tanks well in front of friendly heavy cavalry.",
+  "tags": [
+   "héritage de zhu xi",
+   "moines shaolin",
+   "cavalerie lourde",
+   "reliques"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "TeygmYLVXdQ",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Héritage de Zhu Xi : quitter l'or grâce aux reliques",
+  "context": "Héritage de Zhu Xi, âge des châteaux",
+  "steps": [],
+  "fr": "Les reliques ramenées par les moines donnent de l'or passif : si l'adversaire attaque l'or, on peut quitter la mine et passer au bois pour produire des hommes d'armes, en gardant beaucoup de villageois à la nourriture.",
+  "en": "Relics brought back by the monks give passive gold: if the opponent attacks your gold, you can leave the mine and switch to wood to make men-at-arms, keeping many villagers on food.",
+  "tags": [
+   "héritage de zhu xi",
+   "reliques",
+   "or",
+   "hommes d'armes"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "TeygmYLVXdQ",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Héritage de Zhu Xi : dynastie et pagodes avec reliques",
+  "context": "Héritage de Zhu Xi, âge des châteaux, sans pression",
+  "steps": [],
+  "fr": "Avec le contrôle de la carte et sans pression, lancer la dynastie de l'âge des châteaux (environ 1600 de ressources) : les taxes donnent aussi de la nourriture et l'on peut bâtir trois pagodes. Une relique y rapporte environ 100 d'or, 62 de nourriture, 62 de bois et 25 de pierre par minute, contre environ 80 d'or dans un monastère. Se défendre d'abord si l'adversaire attaque.",
+  "en": "With map control and no pressure, start the Castle Age dynasty (about 1600 resources): taxes then also give food and you can build three pagodas. A relic there yields about 100 gold, 62 food, 62 wood and 25 stone per minute, versus about 80 gold in a monastery. Defend first if attacked.",
+  "tags": [
+   "héritage de zhu xi",
+   "dynastie",
+   "pagode",
+   "reliques"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "8tAgbXGdNYQ",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Abbassides : aile militaire puis cavalerie légère",
+  "context": "Dynastie abbasside, âge sombre vers féodal",
+  "steps": [
+   "Six villageois au moulin sur les baies, l'éclaireur ramène les moutons",
+   "Le premier villageois produit construit la Maison de la sagesse puis va à l'or",
+   "Le deuxième construit une maison puis va à l'or ; le troisième construit le camp de mineur et récolte l'or (trois à l'or)",
+   "Tous les suivants aux moutons jusqu'à la montée",
+   "Monter à l'âge féodal par l'aile militaire ; les villageois des moutons et le ralliement passent au bois (cinq par arbre)",
+   "Construire camp de bûcheron et maisons dans la zone de la Maison de la sagesse",
+   "Lancer la brouette tôt, puis Aliments frais",
+   "Construire l'écurie avec quatre villageois qui passent ensuite à la nourriture (dix au total) ; produire la cavalerie légère",
+   "Construire un champ de tir et tout de suite une maison pour atteindre l'âge d'or, puis la forge"
+  ],
+  "fr": "L'aile militaire donne gratuitement deux archers et deux piquiers. L'adversaire répond souvent avec trois archers : la cavalerie légère les punit. Chaque bâtiment posé dans la zone de la Maison de la sagesse rapproche de l'âge d'or, +15 % de récolte pour tous les villageois.",
+  "en": "The military wing gives two archers and two spearmen for free. Opponents often answer with three archers, which light cavalry punishes. Every building placed in the House of Wisdom area brings the golden age closer, +15% gather rate for all villagers.",
+  "tags": [
+   "abbassides",
+   "aile militaire",
+   "cavalerie légère",
+   "maison de la sagesse",
+   "âge d'or",
+   "brouette",
+   "aliments frais"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "8tAgbXGdNYQ",
+  "channel": "Jeando Tutos",
+  "kind": "counter",
+  "title": "Contre l'aile militaire abbasside : trois archers",
+  "context": "contre Abbassides, âge féodal",
+  "steps": [
+   "Produire trois archers dès que l'aile militaire apparaît",
+   "Tuer les deux archers offerts",
+   "Faire du tir et repli sur les deux piquiers pour les éliminer un à un"
+  ],
+  "fr": "Les deux archers et deux piquiers gratuits de l'aile militaire tombent face à trois archers bien micro-gérés. Attention : l'abbasside peut répondre par de la cavalerie légère.",
+  "en": "The two free archers and two spearmen of the military wing fall to three well-microed archers. Beware: the Abbasid player may answer with light cavalry.",
+  "tags": [
+   "abbassides",
+   "aile militaire",
+   "archers",
+   "piquiers"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "8tAgbXGdNYQ",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Abbassides : bélier sans ingénierie de siège",
+  "context": "Dynastie abbasside, âge féodal, aile militaire",
+  "steps": [],
+  "fr": "Les Abbassides produisent des armes de siège sans la technologie d'ingénierie : si l'adversaire n'a pas de piquiers, faire un bélier au lieu du champ de tir (après avoir atteint l'âge d'or) pour l'empêcher de miner.",
+  "en": "Abbasids build siege without the engineering tech: if the opponent has no spearmen, make a ram instead of the archery range (after reaching the golden age) to keep him off his gold.",
+  "tags": [
+   "abbassides",
+   "bélier",
+   "siège",
+   "aile militaire"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "8tAgbXGdNYQ",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Forge : armure contre les flèches avant les dégâts",
+  "context": "âge féodal, forge, toutes civs",
+  "steps": [],
+  "fr": "Si l'adversaire a des unités à distance (ici des Chu Ko Nu), prendre d'abord l'armure contre les flèches ; les dégâts de flèches d'abord seulement s'il n'en a pas.",
+  "en": "If the opponent has ranged units (here Zhuge Nu), get ranged armor first; get arrow damage first only if he has none.",
+  "tags": [
+   "forge",
+   "armure",
+   "archers",
+   "zhuge nu"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "8tAgbXGdNYQ",
+  "channel": "Jeando Tutos",
+  "kind": "reflex",
+  "title": "Abbassides : l'adversaire est une civ à cavalerie lourde",
+  "context": "Dynastie abbasside, âge féodal",
+  "steps": [],
+  "fr": "Face à une civ à cavalerie lourde, ouvrir l'écurie puis ajouter des piquiers. Sinon, écurie puis champ de tir, et ajouter une caserne seulement si l'adversaire passe à la cavalerie.",
+  "en": "Against a heavy cavalry civ, open the stable then add spearmen. Otherwise stable then archery range, and add a barracks only if the opponent goes cavalry.",
+  "tags": [
+   "abbassides",
+   "cavalerie lourde",
+   "piquiers",
+   "écurie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "X5iLazM53jc",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Byzantins : Hippodrome contre un rush de piquiers",
+  "context": "Byzantins, âge sombre vers féodal, réponse à un rush de piquiers ou jeu agressif",
+  "steps": [
+   "Six villageois au moulin sur les baies (moulin sous le centre-ville)",
+   "Si l'éclaireur voit une caserne adverse, récolter d'abord les baies les plus éloignées, puis celles sous le centre-ville à l'arrivée des piquiers",
+   "Deux villageois à l'or ; en cas de rush, en mettre trois ou quatre et revenir dès 200 d'or",
+   "Après maison, moulin et camp de mineur, poser une citerne sous le centre-ville qui couvre baies et or",
+   "Sinon, tous les villageois aux moutons jusqu'à 400 de nourriture",
+   "Monter à l'âge féodal avec quatre villageois par l'Hippodrome, posé dans la zone de la citerne",
+   "Six à la nourriture, deux à l'or, le reste au bois ; les quatre bâtisseurs reviennent ensuite à la nourriture (dix)",
+   "Lancer la brouette, produire de la cavalerie légère et prendre l'amélioration qui donne de l'or par travailleur tué",
+   "Avec 520 d'huile d'olive, camp de mercenaires et archers longs ; sinon caserne ou poste avancé"
+  ],
+  "fr": "Récolter les baies tôt donne de l'huile d'olive et garde les moutons pour la phase sous pression. La cavalerie légère est plus rapide que les piquiers : elle tue des villageois chez l'adversaire, et s'il rentre défendre, ses piquiers ne gênent plus. Le Triomphe renforce dégâts, vitesse et régénération de la cavalerie.",
+  "en": "Gathering berries early gives olive oil and saves the sheep for the pressure phase. Light cavalry outruns spearmen: it kills villagers in the enemy base, and if he goes home to defend, his spearmen no longer bother you. Triumph boosts cavalry damage, speed and regeneration.",
+  "tags": [
+   "byzantins",
+   "hippodrome",
+   "cavalerie légère",
+   "citerne",
+   "huile d'olive",
+   "archers longs",
+   "mercenaires"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "X5iLazM53jc",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Byzantins : villageois contre un piquier isolé",
+  "context": "Byzantins, âge sombre, rush de piquiers",
+  "steps": [],
+  "fr": "Une capacité byzantine (nom inaudible) donne aux villageois plus d'armure et +1 de dégâts à l'âge sombre (7 de dégâts) : s'en servir pour encercler et frapper un piquier isolé qui gêne les baies.",
+  "en": "A Byzantine ability (name inaudible) gives villagers more armor and +1 damage in the Dark Age (7 damage): use it to surround and hit an isolated spearman harassing the berries.",
+  "tags": [
+   "byzantins",
+   "villageois",
+   "piquiers"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "X5iLazM53jc",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Byzantins : prime d'or sur les travailleurs tués",
+  "context": "Byzantins, âge féodal, cavalerie légère",
+  "steps": [],
+  "fr": "L'amélioration coûte 80 et chaque travailleur tué rapporte 30 d'or : deux villageois tués la remboursent presque. Elle marche aussi sur marchands et pèlerins et rend la cavalerie légère plus efficace contre l'économie.",
+  "en": "The upgrade costs 80 and each worker killed gives 30 gold: two villagers almost pay it back. It also works on traders and pilgrims and makes light cavalry better against the economy.",
+  "tags": [
+   "byzantins",
+   "cavalerie légère",
+   "villageois",
+   "harcèlement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "X5iLazM53jc",
+  "channel": "Jeando Tutos",
+  "kind": "plan",
+  "title": "Byzantins Hippodrome : suite du féodal",
+  "context": "Byzantins, âge féodal",
+  "steps": [
+   "Pas de champ de tir pour les archers : prendre les archers longs mercenaires",
+   "Contre des piquiers, ajouter une caserne et des piquiers pour reprendre la carte",
+   "Utiliser les archers longs surtout en défense (lents) et la cavalerie légère pour la pression",
+   "Envoyer cinq villageois avec poste avancé et moulin sur chaque groupe de baies pour l'huile d'olive",
+   "Une fois en sécurité, prendre de la pierre pour d'autres citernes, puis viser l'âge des châteaux"
+  ],
+  "fr": "Plus lent que le build économique byzantin, mais avec une armée bien plus forte grâce au Triomphe. Le trio piquiers, cavalerie légère et archers longs fonctionne bien au féodal.",
+  "en": "Slower than the economic Byzantine build, but with a much stronger army thanks to Triumph. Spearmen, light cavalry and longbowmen is a good Feudal trio.",
+  "tags": [
+   "byzantins",
+   "archers longs",
+   "piquiers",
+   "cavalerie légère",
+   "citerne",
+   "huile d'olive"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "pukXyo6nKww",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Horde d'or : défense contre un rush de piquiers avec Kharash",
+  "context": "Horde d'or, âge sombre vers féodal, réponse à un rush de piquiers, ladder",
+  "steps": [
+   "Quatre villageois à la nourriture, le premier construit l'Ovoo même face à un rush",
+   "Si l'éclaireur voit l'adversaire sur le bois et pas sur l'or, laisser le bâtisseur de l'Ovoo au bois et mettre le ralliement au bois (cinq au bois, quatre à la nourriture)",
+   "Avec le bois de la caserne, retirer tout le monde du bois vers la nourriture",
+   "Construire la caserne avec un à trois villageois",
+   "Produire deux groupes de Kharash puis des piquiers, qui gagnent +1 d'armure près des Kharash",
+   "Défendre l'Ovoo, puis frapper l'or, brûler bâtiments et camp de mineur si l'on prend l'avantage",
+   "Remettre deux villageois au bois, puis cinq à l'or une fois le contrôle repris",
+   "Construire la Tente dorée et monter à l'âge féodal"
+  ],
+  "fr": "Les Kharash coûtent moins que les piquiers, sortent par deux et donnent +1 d'armure aux unités et villageois proches. Si l'adversaire continue les piquiers, continuer aussi ; dans le doute, produire un peu trop plutôt que pas assez. L'Ovoo a beaucoup de PV et continue de donner de la pierre pendant la défense.",
+  "en": "Kharash cost less than spearmen, come out in pairs and give +1 armor to nearby units and villagers. If the opponent keeps making spearmen, keep producing too; when unsure, overproduce rather than underproduce. The Ovoo has lots of HP and keeps producing stone while you defend.",
+  "tags": [
+   "horde d'or",
+   "kharash",
+   "piquiers",
+   "ovoo",
+   "caserne",
+   "tente dorée"
+  ],
+  "level": "high",
+  "verif": "douteux"
+ },
+ {
+  "video": "pukXyo6nKww",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Horde d'or : Kharash pour harceler aussi",
+  "context": "Horde d'or, âge sombre, ici contre Maliens",
+  "steps": [],
+  "fr": "Le même départ Ovoo puis Kharash sert aussi à attaquer : contre les Maliens, les Kharash brûlent la mine à ciel ouvert et les maisons pendant que l'on monte d'âge.",
+  "en": "The same Ovoo-then-Kharash start also works offensively: against Malians, Kharash burn the open-pit mine and houses while you age up.",
+  "tags": [
+   "horde d'or",
+   "kharash",
+   "maliens",
+   "mine à ciel ouvert"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "pukXyo6nKww",
+  "channel": "Jeando Tutos",
+  "kind": "plan",
+  "title": "Horde d'or : suite au féodal après la défense",
+  "context": "Horde d'or, âge féodal",
+  "steps": [
+   "Remettre beaucoup de villageois au bois pour l'écurie",
+   "Garder pas mal de villageois à la nourriture (les Torguud coûtent de la nourriture)",
+   "Lancer la brouette assez tôt",
+   "Composition au choix : piquiers et Kharash avec archers, ou Torguud et keshiks pour la mobilité, piquiers laissés en défense",
+   "Utiliser le faucon pour éclairer la base adverse"
+  ],
+  "fr": "Toutes les compositions fonctionnent ; la mobilité avec Torguud et keshiks est plaisante, les piquiers restant en défense.",
+  "en": "Every composition works; mobility with Torguud and keshiks is nice, with spearmen kept on defense.",
+  "tags": [
+   "horde d'or",
+   "torguud",
+   "keshiks",
+   "piquiers",
+   "faucon",
+   "brouette"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "IY0GkEdeyNs",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Double centre-ville : ne pas commencer par une tour",
+  "context": "Écossais contre Vikings, âges sombre et féodal, partie classée",
+  "steps": [],
+  "fr": "Poser une tour avant de partir en double centre-ville décale tout : il faut plus de villageois à l'or et un camp de bûcheron en plus, la montée passe d'environ 5:00 à 5:30 et le deuxième centre-ville n'arrive que vers 6 minutes. Si l'on vise 2 TC, ne pas commencer par la tour.",
+  "en": "Building a tower before going two town centers delays everything: more villagers on gold and an extra lumber camp, the age-up slips from about 5:00 to 5:30 and the second town center only lands around 6 minutes. If you aim for 2 TC, do not open with the tower.",
+  "tags": [
+   "écossais",
+   "vikings",
+   "double centre-ville",
+   "tour"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "IY0GkEdeyNs",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Écossais contre Vikings : archers et galloglass derrière 2 TC",
+  "context": "Écossais contre Vikings, âges féodal à impérial, partie classée",
+  "steps": [
+   "Malgré l'agression, poser le deuxième centre-ville et protéger la zone avec une tour",
+   "Produire des archers depuis plusieurs champs de tir face aux berserkers",
+   "Faire des bovins tant que c'est possible, puis des fermes sous les centres-villes",
+   "Monter à l'âge des châteaux, environ dix villageois à l'or pour les galloglass",
+   "Prendre vite les dégâts de flèches et mélanger galloglass et archers",
+   "Après avoir gagné les combats, prendre l'or du centre de la carte et monter à l'impérial"
+  ],
+  "fr": "Face à une armée viking gratuite et nombreuse, les archers écossais (+1 de dégâts) et les galloglass gagnent les combats sous les centres-villes ; le double centre-ville finit par donner une énorme économie.",
+  "en": "Against a large free Viking army, Scottish archers (+1 damage) and galloglass win fights under the town centers; the double town center ends up giving a huge economy.",
+  "tags": [
+   "écossais",
+   "vikings",
+   "archers",
+   "galloglass",
+   "berserkers",
+   "double centre-ville",
+   "bovins"
+  ],
+  "level": "high",
+  "verif": "douteux"
+ },
+ {
+  "video": "5xT9rLeT-6Y",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Templiers sur carte d'eau après le patch",
+  "context": "Templiers, carte d'eau, âge sombre vers féodal, début de saison",
+  "steps": [
+   "Six villageois au bois (Maj+clic sur plusieurs arbres)",
+   "Le premier villageois produit construit tout de suite la capitainerie (250 de bois), les suivants vont à la nourriture",
+   "Produire deux bateaux de pêche, puis passer trois villageois de la nourriture à l'or avec un camp de mineur",
+   "Ralliement sur la nourriture, continuer les bateaux de pêche, maison quand nécessaire",
+   "Lancer l'âge féodal (Royaume de France) et passer tous les villageois de la nourriture au bois",
+   "Arrêter à six bateaux de pêche, puis un ponton (ou une galère) pour défendre",
+   "Construire une écurie et produire des chevaliers ; les trois villageois restent à l'or"
+  ],
+  "fr": "Le port templier coûte désormais 250 de bois mais donne des PV aux navires proches, accueille quatre bateaux de pêche et un emplacement de springald. On joue donc défensif sur l'eau, dans l'aura du port, et agressif sur terre avec la cavalerie lourde de Royaume de France.",
+  "en": "The Templar dock now costs 250 wood but gives nearby ships extra HP, holds four fishing boats and a springald slot. So play defensively on water inside the dock's aura and aggressively on land with Kingdom of France heavy cavalry.",
+  "tags": [
+   "templiers",
+   "carte d'eau",
+   "capitainerie",
+   "bateaux de pêche",
+   "ponton",
+   "royaume de france",
+   "chevaliers"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "5xT9rLeT-6Y",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Templiers sur l'eau : pontons et galères plutôt que navires de démolition",
+  "context": "Templiers, carte d'eau, âge féodal et après",
+  "steps": [],
+  "fr": "Préférer pontons et galères : les navires se soignent et profitent du bonus de PV de la capitainerie. Les navires de démolition en profitent peu puisqu'ils meurent en explosant. Ensuite, poser des capitaineries de plus en plus avancées pour étendre l'aura, comme les Anglais avec leurs postes avancés.",
+  "en": "Prefer pontoons and galleys: ships heal and benefit from the dock's HP bonus. Demolition ships gain little since they die when they explode. Later, place docks further forward to extend the aura, like the English with outposts.",
+  "tags": [
+   "templiers",
+   "carte d'eau",
+   "ponton",
+   "galère",
+   "navire de démolition",
+   "capitainerie"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "5xT9rLeT-6Y",
+  "channel": "Jeando Tutos",
+  "kind": "reflex",
+  "title": "Templiers sur l'eau : l'adversaire sort des piquiers sur terre",
+  "context": "Templiers, carte d'eau, âge féodal",
+  "steps": [],
+  "fr": "Si l'adversaire répond aux chevaliers avec des piquiers, ajouter un champ de tir pour jouer cavalerie et archers, ou passer à cavalerie et piquiers. Ne pas sortir sur l'eau tant qu'il n'y a qu'un port.",
+  "en": "If the opponent answers the knights with spearmen, add an archery range for cavalry plus archers, or go cavalry plus spearmen. Do not go out on the water while you only have one dock.",
+  "tags": [
+   "templiers",
+   "carte d'eau",
+   "piquiers",
+   "archers",
+   "chevaliers"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "jAwSOHCai5Y",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Technique de survie seulement si pas de rush de piquiers",
+  "context": "Ordre du Dragon contre Templiers, âge sombre, partie classée",
+  "steps": [],
+  "fr": "Vérifier d'abord avec l'éclaireur si l'adversaire est sur l'or (alors pas de rush de piquiers). En cas de rush, ne pas prendre la technique de survie : on devra quitter les cerfs et l'or dépensé peut retarder la montée à l'âge féodal.",
+  "en": "First check with the scout whether the opponent is on gold (then no spearman rush). If he rushes, skip Survival Techniques: you will have to leave the deer and the gold spent can delay your Feudal age-up.",
+  "tags": [
+   "ordre du dragon",
+   "technique de survie",
+   "piquiers",
+   "éclaireur",
+   "cerfs"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "jAwSOHCai5Y",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Éclaireur : ne pas suivre le chemin de l'éclaireur adverse",
+  "context": "âge sombre, ramassage des moutons",
+  "steps": [],
+  "fr": "Si l'on ne trouve que peu de moutons sur une carte qui en a beaucoup, l'éclaireur adverse est passé par là : changer de côté plutôt que suivre sa trace.",
+  "en": "If you find few sheep on a map that normally has many, the enemy scout went that way: switch sides rather than follow his trail.",
+  "tags": [
+   "éclaireur",
+   "moutons"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "jAwSOHCai5Y",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Ordre du Dragon : hommes d'armes contre Templiers hospitaliers",
+  "context": "Ordre du Dragon contre Templiers (Chevaliers hospitaliers), âges féodal et châteaux, partie classée",
+  "steps": [
+   "Repérer le choix de l'adversaire sous son centre-ville : avec les Chevaliers hospitaliers, les hommes d'armes sont jouables",
+   "Monter à l'âge féodal avec trois villageois plutôt que deux pour ne pas perdre l'or",
+   "Ne pas combattre avant d'avoir une masse suffisante (les hospitaliers se soignent), attendre le deuxième homme d'armes",
+   "Ajouter un piquier et de la cavalerie légère pour harceler les pèlerins et les ressources",
+   "Tour sur une grosse mine d'or plutôt qu'une petite, maison posée pour la réparation d'urgence",
+   "Améliorer les hommes d'armes, pousser et brûler les bâtiments de production, puis monter aux châteaux avec des moines pour soigner"
+  ],
+  "fr": "Les hommes d'armes de l'Ordre du Dragon écrasent une armée templière hospitalière, qui manque de mobilité. À éviter contre une civ à cavalerie lourde, contre des chevaliers confrères ou si l'adversaire fait des lanceurs de haches.",
+  "en": "Order of the Dragon men-at-arms crush a Hospitaller Templar army, which lacks mobility. Avoid it against heavy cavalry civs, Confrere knights, or if the opponent makes axe throwers.",
+  "tags": [
+   "ordre du dragon",
+   "templiers",
+   "hommes d'armes",
+   "chevaliers hospitaliers",
+   "pèlerins",
+   "cavalerie légère"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ldSgoL4tsVI",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Sultanat de Delhi contre Maliens : pression archers et lieux sacrés",
+  "context": "Sultanat de Delhi contre Maliens, âge féodal, partie classée",
+  "steps": [
+   "Monter à l'âge féodal par la Tour de la Victoire pour jouer agressif",
+   "Ouvrir l'écurie avec des pillards ghazi, puis des archers",
+   "Échanger les archers contre des villageois, tuer les piquiers isolés",
+   "Dès que l'adversaire fait des sofas, ajouter une caserne et des piquiers",
+   "Utiliser les moines pour soigner et capturer les lieux sacrés",
+   "Ajouter des champs de tir et produire en masse des archers, puis prendre les ressources adverses quand son armée est détruite",
+   "Passer aux fermes avant de penser à l'âge des châteaux"
+  ],
+  "fr": "Contre les Maliens il faut aller tout droit et faire des dégâts. Ce matchup est jugé favorable au Sultanat de Delhi grâce à la pression féodale et au contrôle des lieux sacrés.",
+  "en": "Against Malians you must go straight in and deal damage. This matchup is considered favourable to the Delhi Sultanate thanks to Feudal pressure and sacred site control.",
+  "tags": [
+   "sultanat de delhi",
+   "maliens",
+   "archers",
+   "ghazi",
+   "piquiers",
+   "sofas",
+   "lieux sacrés",
+   "tour de la victoire"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "tgv6MA8zuJY",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Ottomans : âge des châteaux rapide avec école militaire",
+  "context": "Ottomans, âge sombre vers châteaux",
+  "steps": [
+   "Cinq villageois à la pierre sans camp de mineur, le sixième et le ralliement à la nourriture",
+   "Après avoir déposé environ 50 de pierre au centre-ville, les cinq passent au bois",
+   "Un villageois de la nourriture construit l'école militaire",
+   "À 50 de bois, deux des bûcherons construisent un camp de mineur à l'or, un villageois de la nourriture fait une maison, les trois autres vont à la nourriture",
+   "Ralliement sur la nourriture jusqu'à la montée ; l'école militaire sort des piquiers gratuits pour protéger l'or",
+   "Monter à l'âge féodal (Réseau commercial de Sultanhanı ou Minarets jumeaux de la médersa)",
+   "Pendant la montée : quatre à la nourriture, deux à l'or (quatre avec les Minarets), le reste au bois",
+   "Avec le bois : forge pour accélérer l'école militaire, ou poste avancé si l'on est attaqué",
+   "Avant de lancer l'âge des châteaux, construire écurie et champ de tir"
+  ],
+  "fr": "L'école militaire se rentabilise vers 3:30 et protège la montée rapide sans payer d'unités. Le Réseau de Sultanhanı rapporte environ 80 ressources par minute, l'équivalent de deux villageois ; prendre les Minarets si l'on manque de moutons. Si l'adversaire attaque fort, abandonner la montée rapide et jouer au féodal.",
+  "en": "The military school pays for itself around 3:30 and protects the fast age-up without paying for units. The Sultanhani network yields about 80 resources per minute, like two villagers; take the Twin Minarets if you lack sheep. If the opponent attacks hard, drop the fast castle and play Feudal.",
+  "tags": [
+   "ottomans",
+   "école militaire",
+   "piquiers",
+   "sultanhani",
+   "minarets jumeaux",
+   "forge",
+   "âge des châteaux"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "tgv6MA8zuJY",
+  "channel": "Jeando Tutos",
+  "kind": "plan",
+  "title": "Ottomans à l'âge des châteaux : imams, reliques et cavalerie",
+  "context": "Ottomans, âge des châteaux après montée rapide",
+  "steps": [
+   "Prendre le point de conseil impérial Travail de terrain, qui donne deux imams, et les envoyer chercher les reliques",
+   "Poser une relique au sol si la mosquée n'est pas encore construite pour enchaîner les reliques",
+   "Mettre plus de villageois à l'or pour la cavalerie lourde (lanciers de cavalerie : 140 de nourriture et 100 d'or, donc autant à la nourriture qu'à l'or)",
+   "Jouer cavalerie lourde et archers ; janissaires seulement contre de la cavalerie",
+   "Pendant la montée, produire quelques sipahis ou archers en cas d'attaque",
+   "Ensuite technologies économiques et pierre pour d'autres écoles militaires"
+  ],
+  "fr": "La montée rapide ottomane repose sur les reliques : sans contrôle de carte, elle perd son intérêt. Répartir les villageois selon le coût des unités voulues.",
+  "en": "The Ottoman fast castle relies on relics: without map control it loses its point. Split villagers according to the cost of the units you want.",
+  "tags": [
+   "ottomans",
+   "imams",
+   "reliques",
+   "cavalerie lourde",
+   "janissaires",
+   "sipahis",
+   "archers",
+   "conseil impérial"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "6-yO8I_Bb3g",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Écossais miroir : ne pas jouer trop défensif",
+  "context": "Écossais contre Écossais, âges féodal et châteaux, partie classée",
+  "steps": [],
+  "fr": "Avec beaucoup de moutons, ne mettre que deux villageois au bois pour les maisons et monter très vite aux châteaux. L'adversaire, resté défensif derrière sa tour, a manqué de nourriture : il faut sortir sur la carte chercher cerfs et baies et récupérer les reliques.",
+  "en": "With lots of sheep, put only two villagers on wood for houses and rush the Castle Age. The opponent, staying defensive behind his tower, ran out of food: you must go out on the map for deer and berries and grab the relics.",
+  "tags": [
+   "écossais",
+   "moutons",
+   "reliques",
+   "âge des châteaux"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "2Uy23L5_oXo",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Horde d'or sur carte d'eau : ports instantanés avec les chariots",
+  "context": "Horde d'or, carte d'eau, âge sombre vers féodal, ladder 1v1",
+  "steps": [
+   "Villageois à la nourriture, pas de bois au départ ; le premier construit l'Ovoo",
+   "Il construit ensuite la Tente dorée, près de l'or et du côté de l'eau, puis un ger",
+   "Huit villageois à la nourriture, puis deux de plus à l'or (trois à l'or)",
+   "Les suivants à la nourriture pour monter vite",
+   "À la montée, choisir les chariots ; ne retirer les villageois de la nourriture qu'après avoir relancé un villageois",
+   "Répartition : cinq à la nourriture, le reste au bois avec un ger",
+   "Au féodal, transformer les deux chariots en deux ports, relancer le khan",
+   "Monter à neuf à la nourriture (les navires coûtent aussi de la nourriture), lancer la double hache",
+   "Produire tout de suite des navires de guerre dans les deux ports et attaquer vers 6 minutes"
+  ],
+  "fr": "Les chariots du féodal se transforment instantanément en bâtiments, dont des ports : on obtient deux ports d'un coup et une double pression, sur l'eau et sur terre avec le khan, avant que l'adversaire soit au féodal. Si l'on ne fait pas de dégâts, reculer et ajouter des bateaux de pêche.",
+  "en": "The Feudal carts turn instantly into buildings, including docks: you get two docks at once and double pressure, on water and on land with the khan, before the opponent reaches Feudal. If you deal no damage, fall back and add fishing boats.",
+  "tags": [
+   "horde d'or",
+   "carte d'eau",
+   "chariots",
+   "ports",
+   "tente dorée",
+   "ovoo",
+   "khan"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "2Uy23L5_oXo",
+  "channel": "Jeando Tutos",
+  "kind": "plan",
+  "title": "Horde d'or sur l'eau : suite à l'âge des châteaux",
+  "context": "Horde d'or, carte d'eau, âge des châteaux",
+  "steps": [
+   "Garder la pression navale tout en harcelant au khan pour forcer des piquiers",
+   "Ajouter des Torguud si l'adversaire a peu de piquiers",
+   "Monter à l'âge des châteaux et construire des casernes",
+   "Produire des hommes d'armes améliorés en armure à distance, sortis par deux"
+  ],
+  "fr": "Le khan pousse l'adversaire à faire des piquiers ; on répond à l'âge des châteaux avec des hommes d'armes, en continuant d'ajouter ports et bateaux de pêche.",
+  "en": "The khan pushes the opponent into spearmen; answer in the Castle Age with men-at-arms while still adding docks and fishing boats.",
+  "tags": [
+   "horde d'or",
+   "carte d'eau",
+   "hommes d'armes",
+   "torguud",
+   "khan",
+   "piquiers"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "Rd_tnJiI2Ls",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Ordre du Dragon : âge des châteaux rapide sans cerfs (ferme dès le début)",
+  "context": "Ordre du Dragon, âge sombre vers châteaux, variante quand on ne trouve pas les cerfs",
+  "steps": [
+   "Cinq villageois aux moutons, une maison et une ferme tout de suite avec les 200 de bois de départ",
+   "Le septième villageois construit un camp de mineur sur l'or, le huitième le rejoint, puis un troisième à l'or",
+   "Tous les suivants à la nourriture jusqu'à la montée ; éclaireur très actif sur les moutons sans se montrer dans la base adverse",
+   "Monter à l'âge féodal par le Palais de Meinwerk avec deux villageois",
+   "Trois villageois de la nourriture au bois pour un poste avancé, puis Maj+clic pour qu'ils reviennent aux moutons ; maison",
+   "Les deux bâtisseurs vont à l'or (plus simple) ou à la nourriture",
+   "Monter à l'âge des châteaux avec sept villageois ; cinq au bois, cinq à l'or, ralliement sur la nourriture"
+  ],
+  "fr": "La ferme joue le rôle des cerfs : nourriture infinie qui préserve les moutons, le point faible de l'Ordre du Dragon. Ensuite garder 12 à 13 villageois à la nourriture pour produire en continu et faire vite l'académie militaire.",
+  "en": "The farm plays the role of the deer: infinite food that saves the sheep, the Order of the Dragon's weak point. Then keep 12 to 13 villagers on food for constant production and get the military academy quickly.",
+  "tags": [
+   "ordre du dragon",
+   "ferme",
+   "moutons",
+   "palais de meinwerk",
+   "âge des châteaux",
+   "éclaireur"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Rd_tnJiI2Ls",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Ordre du Dragon : composition après l'âge des châteaux rapide",
+  "context": "Ordre du Dragon, âge des châteaux",
+  "steps": [],
+  "fr": "Contre une civ à cavalerie lourde, piquiers et arbalétriers ; contre de la cavalerie légère qui harcèle, plutôt des hommes d'armes. Couleuvriniers et cavalerie légère sont possibles mais coûtent très cher en or.",
+  "en": "Against a heavy cavalry civ, spearmen and crossbowmen; against harassing light cavalry, men-at-arms instead. Handcannoneers plus light cavalry is possible but very gold-heavy.",
+  "tags": [
+   "ordre du dragon",
+   "piquiers",
+   "arbalétriers",
+   "hommes d'armes",
+   "couleuvriniers",
+   "académie militaire"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "1ugQy9BNS2U",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Écossais contre Vikings : sécuriser puis âge des châteaux rapide",
+  "context": "Écossais contre Vikings, âges sombre à châteaux, partie classée",
+  "steps": [
+   "Ne pouvant savoir si des piquiers arrivent, poser une tour sur la position d'or",
+   "Prendre un maximum d'or tôt pour faire des bovins",
+   "Ajouter une deuxième tour avec de la pierre pour couvrir une autre zone de ressources",
+   "Monter vite à l'âge des châteaux",
+   "Utiliser la cavalerie en tir et repli pour user l'armée adverse, prendre les reliques et le lieu sacré central"
+  ],
+  "fr": "Face à un Viking qui mise tout sur l'attaque, une défense en tours suivie d'un âge des châteaux rapide le laisse sans issue.",
+  "en": "Against a Viking who goes all-in, a tower defense followed by a fast Castle Age leaves him with no way out.",
+  "tags": [
+   "écossais",
+   "vikings",
+   "tour",
+   "bovins",
+   "âge des châteaux",
+   "reliques",
+   "cavalerie"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ }
+]

@@ -1,0 +1,1501 @@
+[
+ {
+  "video": "9LOUebJ_FsU",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Tughlaq : fast âge 3 avec imams et éléphants soigneurs",
+  "context": "Tughlaq, âge sombre à âge 3, DLC Dynasties of the East ; build greedy, à éviter contre une agression d'âge 2",
+  "steps": [
+   "6 premiers villageois sur les baies avec l'éléphant de trait dans le groupe, en commençant par les baies les plus éloignées (shift-clic)",
+   "Ne lancer que 3 villageois au centre-ville puis 2 éléphants de trait : un pour l'or, un qui explore et ramène les moutons comme un éclaireur",
+   "2 villageois suivants à l'or, le premier construit une habitation",
+   "Ajouter des villageois aux baies jusqu'à 8, puis les suivants aux moutons",
+   "Quand le passage d'âge est possible, 2 villageois des moutons construisent le Dôme de la Foi près de la base",
+   "Villageois suivants au bois (5) ; ramener l'éléphant de trait près du bois",
+   "À 152 bois, construire le poste avancé à l'or (100) et une habitation (50) ; 7 villageois à l'or",
+   "Encore 2 villageois au bois, puis tout en nourriture",
+   "Dès l'âge 2 atteint : 3 imams, lancer l'âge 3 avec 5 villageois sans se presser, construire une caserne",
+   "4e imam pendant le passage d'âge, puis s'arrêter à 4",
+   "Pendant le passage : 6 à 7 villageois au bois, 8 à l'or, ralliement sur la nourriture",
+   "Âge 3 : éléphants soigneurs en continu avec piquiers et hommes d'armes, casernes supplémentaires"
+  ],
+  "fr": "Build greedy pour Tughlaq : économie sur baies avec l'éléphant de trait, poste avancé à l'or et montée rapide en âge 3 avec quatre imams pour ramasser reliques et lieux sacrés. À réserver aux parties où l'adversaire part en double centre-ville ou en fast âge 3.",
+  "en": "Greedy Tughlaq build: berry economy with the worker elephant, an outpost at gold and a fast Castle Age with four imams to grab relics and sacred sites. Only use it when the opponent goes double Town Center or fast Castle Age.",
+  "tags": [
+   "tughlaq",
+   "fast âge 3",
+   "imam",
+   "éléphant soigneur",
+   "éléphant de trait",
+   "reliques"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "9LOUebJ_FsU",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Récolter d'abord les baies hors de portée du centre-ville",
+  "context": "Tughlaq, âge sombre ; principe général",
+  "steps": [],
+  "fr": "Commencer par les baies les plus éloignées, hors de l'aura de tir du centre-ville, et finir par celles qui sont à portée. Plus généralement, prendre les ressources exposées tant qu'on contrôle la carte et garder les ressources sûres pour le moment où on le perd.",
+  "en": "Start with the berries farthest away, outside the Town Center's firing range, and finish with those it covers. More generally, take exposed resources while you control the map and keep the safe ones for when you lose it.",
+  "tags": [
+   "baies",
+   "centre-ville",
+   "contrôle de carte",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "9LOUebJ_FsU",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Éléphant de trait dans le groupe et shift-clic",
+  "context": "Tughlaq, âge sombre",
+  "steps": [],
+  "fr": "Sélectionner les villageois avec l'éléphant de trait et enchaîner les buissons au shift-clic : l'éléphant suit seul les villageois, ce qui supprime les trajets de dépôt. Un éléphant de trait peut aussi servir d'éclaireur et ramener les moutons en lui donnant une petite boucle au shift-clic.",
+  "en": "Select the villagers together with the worker elephant and queue the bushes with shift-click: the elephant follows them on its own, removing walks to drop off. A worker elephant can also scout and pick up sheep if you queue a small loop with shift-click.",
+  "tags": [
+   "éléphant de trait",
+   "shift-clic",
+   "baies",
+   "moutons"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "9LOUebJ_FsU",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Quatre imams pour cinq reliques et trois lieux sacrés",
+  "context": "Tughlaq, âge 3, 1v1",
+  "steps": [],
+  "fr": "En 1v1 il y a cinq reliques et trois lieux sacrés : avec quatre imams, deux allers-retours suffisent pour tout prendre. Inutile d'en faire plus, l'éléphant soigneur est meilleur ensuite. Ne pas sortir les imams si de la cavalerie rôde : attendre quelques piquiers.",
+  "en": "In 1v1 there are five relics and three sacred sites: four imams grab everything in two trips. No need for more, the healer elephant is better afterwards. Do not send imams out while cavalry roams: wait for a few spearmen.",
+  "tags": [
+   "imam",
+   "reliques",
+   "lieux sacrés",
+   "piquier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "9LOUebJ_FsU",
+  "channel": "Jeando Tutos",
+  "kind": "plan",
+  "title": "Tughlaq âge 3 : éléphants soigneurs, piquiers et hommes d'armes",
+  "context": "Tughlaq, âge 3",
+  "steps": [
+   "Produire des éléphants soigneurs en continu : ils gagnent des dégâts pour chaque infanterie de mêlée proche",
+   "Les accompagner de piquiers et d'hommes d'armes, plus de piquiers contre la cavalerie lourde, plus d'hommes d'armes contre les archers",
+   "Technologies : Cornac en premier, puis Plante médicinale (soin plus rapide), piquiers vétérans",
+   "Panier à tisser tôt, idéalement pendant le passage d'âge",
+   "Forge : résistance aux flèches rangs 1 et 2, en priorité contre les archers ou pour aller sous un centre-ville",
+   "Se servir de l'or des reliques pour acheter les technologies, instantanées chez cette civ"
+  ],
+  "fr": "À l'âge 3, les éléphants soigneurs soignent et frappent fort au milieu de l'infanterie de mêlée. Piquiers et hommes d'armes couvrent presque toutes les compositions, et les technologies instantanées payées par les reliques rendent l'armée très solide.",
+  "en": "In the Castle Age, healer elephants heal and hit hard among melee infantry. Spearmen and men-at-arms cover almost every composition, and instant technologies paid by relic gold make the army very sturdy.",
+  "tags": [
+   "éléphant soigneur",
+   "piquier",
+   "homme d'armes",
+   "forge",
+   "panier à tisser"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "9LOUebJ_FsU",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Choix des bonus du fort de Tughlaqabad",
+  "context": "Tughlaq, âge 3 et plus, après épuisement de l'or",
+  "steps": [],
+  "fr": "Une fois l'or épuisé, passer à la pierre pour le fort de Tughlaqabad. Avec toutes les reliques et lieux sacrés, prendre le bonus de 20 % d'or sur reliques et lieux sacrés, qui augmente aussi les dégâts des unités soignées par les éléphants. Pour agresser, le bonus qui fait apparaître des hommes d'armes est le meilleur ; celui des fermes et maisons est le plus faible.",
+  "en": "Once gold runs out, move to stone for the Tughlaqabad fort. With all relics and sacred sites, pick the 20% gold bonus on relics and sacred sites, which also boosts damage of units healed by elephants. For aggression, the option spawning men-at-arms is best; the farms and houses option is the weakest.",
+  "tags": [
+   "tughlaqabad",
+   "fort",
+   "pierre",
+   "reliques",
+   "homme d'armes"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "9LOUebJ_FsU",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Murer avec l'infanterie",
+  "context": "Tughlaq, début de partie",
+  "steps": [],
+  "fr": "Cette civilisation peut construire des murs avec ses unités d'infanterie : face à de la cavalerie en début de partie, fermer rapidement de petits passages pour sécuriser la base.",
+  "en": "This civilization can build walls with its infantry: against early cavalry, quickly close small gaps to secure the base.",
+  "tags": [
+   "infanterie",
+   "murs",
+   "cavalerie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "L9U36uzQjdM",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Saint-Empire : âge 2 par le palais de Meinwerk et agression hommes d'armes et archers",
+  "context": "Saint-Empire romain, âge sombre et âge 2, 1v1 ou équipe",
+  "steps": [
+   "Départ : 3 villageois à la nourriture, 3 à l'or, ralliement du centre-ville sur la nourriture ; un villageois de la nourriture construit une habitation",
+   "Faire faire au prélat des allers-retours pour inspirer les villageois de l'or et de la nourriture tant qu'il n'y a pas environ 8 villageois sous le centre-ville",
+   "Tout le reste à la nourriture jusqu'au passage d'âge",
+   "Passer l'âge 2 avec 4 villageois sur le palais de Meinwerk ; garder 3 villageois à l'or, 4 à la nourriture, le reste au bois, ralliement sur le bois",
+   "Camp de bûcherons rapide et première technologie de bois avec l'or",
+   "À l'âge 2 : les 4 constructeurs retournent à la nourriture, 2e prélat, caserne puis camp de tir à l'arc et moulin",
+   "Produire en continu selon l'adversaire (hommes d'armes et archers par défaut) ; d'abord les technologies économiques, puis les technologies militaires quand l'armée frappe",
+   "Ajouter des villageois à la nourriture quand la production militaire augmente (ou poste avancé et moulin sur des cerfs)"
+  ],
+  "fr": "Build d'agression rapide en âge 2 pour le Saint-Empire : le prélat inspire les villageois dès le début, le palais de Meinwerk sert de forge et réduit le coût des technologies militaires. Vers 10 minutes, l'armée d'hommes d'armes et d'archers a déjà ses améliorations d'attaque et d'armure.",
+  "en": "Fast Feudal aggression build for the Holy Roman Empire: the prelate inspires villagers from the start and the Meinwerk Palace acts as a blacksmith with cheaper military technologies. Around 10 minutes the men-at-arms and archer army already has its attack and armor upgrades.",
+  "tags": [
+   "saint-empire",
+   "prélat",
+   "palais de meinwerk",
+   "homme d'armes",
+   "archer",
+   "âge 2"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "L9U36uzQjdM",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Saint-Empire : gérer le prélat avec des groupes de contrôle",
+  "context": "Saint-Empire romain, âge sombre",
+  "steps": [],
+  "fr": "Le Saint-Empire démarre avec un prélat au lieu de 100 d'or. Mettre l'éclaireur, le prélat et le centre-ville sur des groupes de contrôle distincts permet d'envoyer régulièrement le prélat inspirer les villageois de l'or puis ceux de la nourriture : ils récoltent environ 35 % plus vite.",
+  "en": "The Holy Roman Empire starts with a prelate instead of 100 gold. Putting the scout, prelate and Town Center on separate control groups lets you regularly send the prelate to inspire the gold villagers and then the food villagers, who gather about 35% faster.",
+  "tags": [
+   "prélat",
+   "inspiration",
+   "groupes de contrôle",
+   "multitâche"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "L9U36uzQjdM",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Palais de Meinwerk ou chapelle régionale",
+  "context": "Saint-Empire romain, choix du monument d'âge 2",
+  "steps": [],
+  "fr": "Le palais de Meinwerk sert de forge, économise sa construction et rend les technologies militaires 50 % moins chères et plus rapides, idéal pour mettre la pression vite. La chapelle n'est intéressante que si elle peut couvrir trois ressources ou si l'on va ramener des cerfs avec l'éclaireur.",
+  "en": "The Meinwerk Palace acts as a blacksmith, saves building one and makes military technologies 50% cheaper and faster, ideal to pressure early. The chapel is only worth it if it can cover three resources or if you plan to bring deer back with the scout.",
+  "tags": [
+   "palais de meinwerk",
+   "chapelle",
+   "forge",
+   "monument"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "L9U36uzQjdM",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Saint-Empire : pas de Brouette tout de suite",
+  "context": "Saint-Empire romain, âge 2",
+  "steps": [],
+  "fr": "Les villageois du Saint-Empire transportent déjà 40 % de ressources en plus, donc Brouette rapporte moins au début qu'une technologie de vitesse de récolte. Elle devient utile plus tard, quand les villageois s'éloignent.",
+  "en": "Holy Roman Empire villagers already carry 40% more, so Wheelbarrow is worth less early on than a gathering rate technology. It becomes useful later, when villagers move farther away.",
+  "tags": [
+   "brouette",
+   "économie",
+   "technologies"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "L9U36uzQjdM",
+  "channel": "Jeando Tutos",
+  "kind": "reflex",
+  "title": "Choisir la première unité selon l'adversaire",
+  "context": "Saint-Empire romain, âge 2, ici contre Byzantins",
+  "steps": [],
+  "fr": "Contre de la cavalerie lourde, sortir des piquiers ; contre des piquiers, commencer par des archers ; contre les Byzantins, qui craignent les hommes d'armes, ouvrir aux hommes d'armes ; contre un adversaire lent à s'installer, la cavalerie légère est intéressante. Avec piquiers et cavalerie légère, prendre la technologie du palais qui ajoute 2 de dégâts à ces unités.",
+  "en": "Against heavy cavalry make spearmen; against spearmen start with archers; against Byzantines, who dislike men-at-arms, open men-at-arms; against a slow setup, light cavalry works. With spearmen and light cavalry, take the palace technology adding 2 damage to those units.",
+  "tags": [
+   "piquier",
+   "homme d'armes",
+   "archer",
+   "cavalerie légère",
+   "byzantins"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "L9U36uzQjdM",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Béliers : pas contre le centre-ville principal",
+  "context": "Âge 2, général",
+  "steps": [],
+  "fr": "Si l'adversaire reste sous son centre-ville, passer l'âge 3 vaut souvent mieux que faire des béliers. Les béliers servent à couper l'or ou détruire un poste avancé, pas à frapper un centre-ville principal rempli de villageois qui détruit l'armée.",
+  "en": "If the opponent hides under their Town Center, going to the Castle Age is often better than building rams. Rams are for cutting gold or killing an outpost, not for hitting a main Town Center full of villagers that shreds your army.",
+  "tags": [
+   "bélier",
+   "centre-ville",
+   "poste avancé",
+   "âge 3"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "fkEUIP0ZJGk",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Byzantins : ouverture citernes et passage d'âge 2",
+  "context": "Byzantins, âge sombre et âge 2 ; déconseillé contre un rush piquiers ou un tower rush",
+  "steps": [
+   "Départ : 2 villageois à la pierre, 1 à l'or, le reste à la nourriture ; construire une habitation et deux camps de mineurs",
+   "Une fois ces bâtiments finis, un villageois de la nourriture construit la première citerne",
+   "Avec la pierre suivante, un autre villageois de la nourriture construit la 2e citerne et l'aqueduc",
+   "Passer l'âge avec 5 villageois (4 contre une civ agressive comme les Français, 6 contre un adversaire passif)",
+   "Pendant le passage : 4 villageois à la nourriture, le reste au bois, la pierre reste ; ralliement sur le bois",
+   "Caserne pour se défendre (avant le camp de bûcherons contre les Français)",
+   "À l'âge 2 : passer les villageois de la nourriture sur les baies pour produire de l'huile d'olive, poste avancé et moulin sur chaque groupe de baies avec 5 villageois",
+   "Maison des mercenaires, puis remettre des villageois à l'or selon le besoin"
+  ],
+  "fr": "Ouverture byzantine polyvalente : pierre tôt pour poser les citernes sous le centre-ville, aqueduc, puis âge 2 avec les baies récoltées pour l'huile d'olive et les mercenaires. Le nombre de villageois envoyés au passage d'âge s'ajuste selon l'agressivité adverse.",
+  "en": "Versatile Byzantine opening: early stone to place cisterns under the Town Center, an aqueduct, then Feudal Age with berries gathered for olive oil and mercenaries. The number of villagers sent to age up depends on how aggressive the opponent is.",
+  "tags": [
+   "byzantins",
+   "citerne",
+   "aqueduc",
+   "huile d'olive",
+   "mercenaires",
+   "baies"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "fkEUIP0ZJGk",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Byzantins : placement des citernes autour du centre-ville",
+  "context": "Byzantins, construction de base",
+  "steps": [],
+  "fr": "Placer deux citernes d'un côté et une de l'autre sous le centre-ville pour couvrir or, pierre, nourriture et bois, et poser les deux autres sur les groupes de baies. Pour que deux citernes tiennent côte à côte, poser la première en diagonale du centre-ville puis la décaler de deux cases en avant et deux sur le côté, car leurs auras ne se superposent pas.",
+  "en": "Place two cisterns on one side and one on the other under the Town Center to cover gold, stone, food and wood, and put the other two on the berry patches. To fit two cisterns next to each other, place the first diagonally from the Town Center then shift it two tiles forward and two sideways, since their auras cannot overlap.",
+  "tags": [
+   "citerne",
+   "placement",
+   "baies",
+   "centre-ville"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "fkEUIP0ZJGk",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Byzantins : retirer l'or au début pour moins de zones à défendre",
+  "context": "Byzantins, âge 2, contre une civ agressive",
+  "steps": [],
+  "fr": "Les Byzantins doivent déjà protéger pierre, baies et citernes : sortir les villageois de l'or au début réduit les endroits à défendre et accélère les piquiers. Pour construire un poste avancé exposé, envoyer un seul villageois (par exemple un de la pierre) plutôt que cinq.",
+  "en": "Byzantines already have to protect stone, berries and cisterns: pulling villagers off gold early reduces the places to defend and speeds up spearmen. To build an exposed outpost, send one villager (for example one from stone) rather than five.",
+  "tags": [
+   "byzantins",
+   "or",
+   "poste avancé",
+   "piquier",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "fkEUIP0ZJGk",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Byzantins : maison des mercenaires près d'un comptoir neutre",
+  "context": "Byzantins, âge 2 et plus",
+  "steps": [],
+  "fr": "Poser la maison des mercenaires près d'un comptoir neutre donne accès à ses unités, parfois moins chères qu'à l'unité. Attention : la tour de la Corne d'Or produira ensuite aussi ces mercenaires-là, donc éviter cet emplacement si ses unités ne conviennent pas.",
+  "en": "Placing the mercenary house near a neutral trade post gives access to its units, sometimes cheaper than buying them singly. Beware: the Golden Horn Tower will then also produce those mercenaries, so avoid that spot if its units do not suit you.",
+  "tags": [
+   "mercenaires",
+   "comptoir neutre",
+   "tour de la corne d'or"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "fkEUIP0ZJGk",
+  "channel": "Jeando Tutos",
+  "kind": "plan",
+  "title": "Byzantins : défense puis âge 3 et composition",
+  "context": "Byzantins, âge 2 à âge 3",
+  "steps": [
+   "Laisser certaines citernes en Conscription (production) et d'autres en Dialecticus (technologies), avec forge et université sur ces dernières",
+   "Passer les citernes en Dialecticus le temps des technologies vétéran, puis revenir en Conscription",
+   "Poser un poste avancé près des futures fermes pour y ajouter plus tard un emplacement de mangonneau",
+   "Produire piquiers et mercenaires en défense, passer l'âge 3 assez vite",
+   "Âge 3 : piquiers, archers longs et cataphractes au cœur de l'armée, arbalétriers si besoin, moines dès le passage"
+  ],
+  "fr": "Les Byzantins jouent plutôt la défense : postes avancés et moulins sur chaque groupe de baies, piquiers et mercenaires, puis âge 3 rapide. La composition type ensuite associe piquiers, archers longs et cataphractes, la cavalerie légère servant à harceler.",
+  "en": "Byzantines usually play defensively: outposts and mills on each berry patch, spearmen and mercenaries, then a quick Castle Age. The usual army then combines spearmen, longbowmen and cataphracts, with light cavalry for harassment.",
+  "tags": [
+   "byzantins",
+   "cataphracte",
+   "piquier",
+   "archer long",
+   "conscription",
+   "dialecticus",
+   "mangonneau"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "1rMkWlr2UWQ",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Maison de Lancastre : âge 2 et deux manoirs placés sous le centre-ville",
+  "context": "Maison de Lancastre, âge sombre et âge 2, après le patch des manoirs (sortie du DLC Dynasties of the East)",
+  "steps": [
+   "6 premiers villageois à la nourriture, l'un construit une habitation ; les 3 suivants vont à l'or (camp de mineurs)",
+   "Éclaireur : explorer et ramener un maximum de moutons",
+   "Tout le reste à la nourriture jusqu'au passage d'âge",
+   "Passer l'âge 2 avec les 3 villageois de l'or (Abbaye des Rois), en la plaçant sans bloquer un futur emplacement de manoir",
+   "Pendant le passage : 3 villageois à la nourriture, 3 à la pierre, 7 à 8 au bois (deux bosquets voisins), puis ralliement sur la nourriture",
+   "À l'âge 2 : premier manoir sous le centre-ville couvrant nourriture, pierre et bois (il sert aussi de point de dépôt)",
+   "S'arrêter à 100 de pierre : deuxième manoir sur l'or, où vont 6 villageois ; pas de troisième manoir à ce stade",
+   "Bâtiment militaire selon l'adversaire ; arrêter la nourriture vers 13-14 villageois (piquiers et cavalerie légère) ou 11-12 (avec archers), puis ralliement sur le bois définitivement"
+  ],
+  "fr": "Depuis le patch, les manoirs de Lancastre rapportent surtout grâce aux villageois qui travaillent dans leur zone. Le build les place sous le centre-ville, l'un sur nourriture, pierre et bois, l'autre sur l'or, et n'en construit pas de troisième tant qu'aucun villageois ne peut y travailler.",
+  "en": "Since the patch, Lancaster manors mostly pay off through villagers working inside their area. The build places them under the Town Center, one over food, stone and wood, the other over gold, and does not build a third until villagers can work under it.",
+  "tags": [
+   "lancastre",
+   "manoir",
+   "abbaye des rois",
+   "âge 2",
+   "pierre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "1rMkWlr2UWQ",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Lancastre : un manoir seulement là où des villageois travaillent",
+  "context": "Maison de Lancastre, après le patch des manoirs",
+  "steps": [],
+  "fr": "Seul, un manoir rapporte trop peu pour se rentabiliser vite ; avec une dizaine de villageois dans son aura, il se rembourse en quelques minutes. Un villageois ne compte que pour un seul manoir, donc inutile d'en empiler au même endroit.",
+  "en": "On its own a manor yields too little to pay off quickly; with a dozen villagers in its aura it pays back in a few minutes. A villager only counts for one manor, so stacking them in one place is useless.",
+  "tags": [
+   "manoir",
+   "économie",
+   "aura"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "1rMkWlr2UWQ",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Lancastre : manoirs sous le centre-ville et place pour les fermes",
+  "context": "Maison de Lancastre, construction de base",
+  "steps": [],
+  "fr": "Placer les premiers manoirs sous la protection du centre-ville pour qu'un raid ne puisse pas les brûler gratuitement. Ne pas construire d'autres bâtiments dans leur zone : elle accueillera les fermes plus tard. Réfléchir aux emplacements dès l'âge sombre pour que maisons et monument ne gênent pas.",
+  "en": "Put the first manors under the Town Center's protection so a raid cannot burn them for free. Do not build other buildings in their area: it will host farms later. Plan the spots from the Dark Age so houses and the landmark do not get in the way.",
+  "tags": [
+   "manoir",
+   "placement",
+   "fermes",
+   "centre-ville"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "1rMkWlr2UWQ",
+  "channel": "Jeando Tutos",
+  "kind": "reflex",
+  "title": "Lancastre : anticiper un manoir avant de changer de ressource",
+  "context": "Maison de Lancastre, âge 2",
+  "steps": [],
+  "fr": "Quand les moutons sous le centre-ville arrivent à la fin, mettre des villageois à la pierre et garder du bois pour poser un manoir sur la prochaine ressource, par exemple les cerfs. Anticiper aussi la technologie qui débloque des manoirs au-delà de la limite de trois.",
+  "en": "When the sheep under the Town Center are nearly gone, put villagers on stone and save wood to drop a manor on the next resource, for example deer. Also plan the technology that unlocks manors beyond the limit of three.",
+  "tags": [
+   "manoir",
+   "cerfs",
+   "pierre",
+   "anticipation"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "iff5jjtgLMc",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Delhi : build standard vers les lieux sacrés",
+  "context": "Sultanat de Delhi, âge sombre et âge 2, cartes terrestres, plutôt 1v1, contre une civ lente (Anglais, double centre-ville)",
+  "steps": [
+   "5 villageois au bois, 1 construit la mosquée ; éclaireur sur les moutons proches puis exploration",
+   "Premier villageois produit : habitation, puis baies",
+   "Les villageois du bois, à 52 bois, construisent le moulin à 2 près des baies, les autres vont sur les baies",
+   "Mosquée finie : lancer Production efficace et la technologie de piété",
+   "Villageois suivant : camp de mineurs à l'or, 2 villageois à l'or, puis 1 de plus aux baies, ensuite tout aux moutons",
+   "Lancer Brouette dès le moulin construit",
+   "Passer l'âge 2 avec 4 villageois des baies (Dôme de la Foi), les villageois des moutons vont au bois, ralliement sur le bois",
+   "Habitation, camp de bûcherons au plus tôt, puis écurie",
+   "Lancer toutes les technologies économiques à l'âge 2 et un érudit au Dôme de la Foi",
+   "Pillards ghazis à l'écurie avec un érudit dedans ; érudits dès 80 d'or",
+   "Trop de bois : 5 villageois, poste avancé et moulin sur un groupe de baies ; plus tard un 2e bâtiment militaire et le second groupe de baies"
+  ],
+  "fr": "Build posé pour Delhi face aux civilisations lentes : économie sur les baies avec érudits, écurie pour les pillards ghazis, puis prise des lieux sacrés dès Sainteté pour financer une montée rapide en âge 3.",
+  "en": "Calm Delhi build against slow civilizations: berry economy with scholars, a stable for ghazi raiders, then taking sacred sites as soon as Sanctity is done to fund a quick Castle Age.",
+  "tags": [
+   "delhi",
+   "érudit",
+   "pillard ghazi",
+   "mosquée",
+   "dôme de la foi",
+   "lieux sacrés"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "iff5jjtgLMc",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Delhi : placement de la mosquée et du Dôme de la Foi",
+  "context": "Sultanat de Delhi, construction de base",
+  "steps": [],
+  "fr": "La mosquée se pose près des baies pour que l'érudit gratuit accélère les technologies du premier moulin, Brouette en tête. Le Dôme de la Foi se place à l'opposé pour couvrir camps de bûcherons et de mineurs. Les mettre en diagonale du centre-ville en laissant deux cases libres pour les fermes.",
+  "en": "Place the mosque by the berries so the free scholar speeds up the first mill's technologies, Wheelbarrow first. Put the Dome of the Faith on the opposite side to cover the lumber and mining camps. Set both diagonally from the Town Center, leaving two tiles for farms.",
+  "tags": [
+   "delhi",
+   "mosquée",
+   "dôme de la foi",
+   "placement",
+   "érudit"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "iff5jjtgLMc",
+  "channel": "Jeando Tutos",
+  "kind": "plan",
+  "title": "Delhi : lieux sacrés en âge 2 puis montée en âge 3",
+  "context": "Sultanat de Delhi, âge 2 à âge 3",
+  "steps": [
+   "Envoyer les moines vers les lieux sacrés avant la fin de Sainteté pour les capturer aussitôt",
+   "Dès le premier lieu sacré, retirer les 2 villageois de l'or vers nourriture ou bois",
+   "Accumuler l'or et la nourriture pour l'âge 3 en tenant les lieux sacrés assez longtemps",
+   "Âge 3 : lancer les technologies vétéran avec un érudit dans le bâtiment pour les accélérer",
+   "Continuer les érudits pour profiter des technologies rapides"
+  ],
+  "fr": "Avec Sainteté, Delhi capture les lieux sacrés dès l'âge 2 : 125 d'or par minute chacun, soit environ dix villageois avec les trois. Une fois l'or de l'âge 3 réuni, les perdre est moins grave.",
+  "en": "With Sanctity, Delhi captures sacred sites in the Feudal Age: 125 gold per minute each, about ten villagers' worth with all three. Once the Castle Age gold is banked, losing them matters less.",
+  "tags": [
+   "delhi",
+   "lieux sacrés",
+   "sainteté",
+   "moine",
+   "âge 3"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "iff5jjtgLMc",
+  "channel": "Jeando Tutos",
+  "kind": "reflex",
+  "title": "Delhi : reculer des baies en cas d'agression",
+  "context": "Sultanat de Delhi, âge sombre et âge 2, contre une attaque surprise (homme d'armes anglais d'âge 1, rush piquiers)",
+  "steps": [],
+  "fr": "Face à un rush, ramener les villageois des baies sur les moutons sous le centre-ville, et quitter l'or si nécessaire. Reprendre ensuite l'or avec les pillards ghazis, car il faut des érudits pour viser les lieux sacrés.",
+  "en": "Against a rush, pull the berry villagers back to the sheep under the Town Center, and leave gold if needed. Then retake gold with ghazi raiders, since you need scholars to go for the sacred sites.",
+  "tags": [
+   "delhi",
+   "défense",
+   "baies",
+   "pillard ghazi"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "oWfCZ0WwOSs",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Ayyoubides : âge 2 pilleurs du désert avec derviches",
+  "context": "Ayyoubides, âge sombre et âge 2",
+  "steps": [
+   "6 villageois aux baies : 2 construisent le moulin, 1 une habitation, 1 la maison de la sagesse",
+   "Premier villageois produit à l'or, puis un 2e à l'or, ensuite tout à la nourriture jusqu'au passage d'âge",
+   "Passer l'âge 2 en choisissant les derviches (pas l'aile des pilleurs du désert)",
+   "Pendant le passage : 4 villageois aux baies, 4 à l'or, le reste au bois ; Brouette dès que possible",
+   "Habitation et camp de bûcherons, puis écurie ; placer les bâtiments pour étendre la zone et atteindre vite l'âge d'or rang 1 (10 structures)",
+   "À l'âge 2 (ou quand le bois de l'écurie est là) : 4 villageois de plus à la nourriture",
+   "À 8 villageois au bois, ralliement sur la nourriture ; première technologie de bois puis Horticulture rapidement",
+   "Produire des pilleurs du désert en continu, derviches placés là où les villageois sont exposés, poste avancé à l'or"
+  ],
+  "fr": "Build d'âge 2 des Ayyoubides centré sur les pilleurs du désert soignés par les derviches. La construction de base sert aussi à atteindre vite le premier rang de l'âge d'or, idéalement vers 6 minutes à 6 minutes 30.",
+  "en": "Ayyubid Feudal build centred on desert raiders healed by dervishes. The base layout also aims to reach the first Golden Age tier quickly, ideally around 6:00 to 6:30.",
+  "tags": [
+   "ayyoubides",
+   "pilleur du désert",
+   "derviche",
+   "âge d'or",
+   "âge 2"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "oWfCZ0WwOSs",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Deux villageois pour construire le premier moulin",
+  "context": "Ayyoubides, âge sombre ; principe général",
+  "steps": [],
+  "fr": "Chaque villageois ajouté sur un chantier apporte moins que le précédent. Pour le moulin des baies, en mettre deux : avec un seul, les villageois auraient fini de récolter avant la fin et feraient un aller-retour au centre-ville.",
+  "en": "Each villager added to a construction contributes less than the previous one. For the berry mill, use two: with only one, villagers would fill up before it finishes and walk back to the Town Center.",
+  "tags": [
+   "moulin",
+   "construction",
+   "baies"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "oWfCZ0WwOSs",
+  "channel": "Jeando Tutos",
+  "kind": "counter",
+  "title": "Pilleurs du désert contre cavalerie lourde et Mongols",
+  "context": "Ayyoubides contre Français, Jeanne d'Arc, Rus, Mongols ; âge 2",
+  "steps": [
+   "Jouer ce build contre les civilisations à cavalerie lourde d'âge 2 ou à archers montés (khéshigs et mangudaï des Mongols)",
+   "Combattre au corps à corps contre la cavalerie lourde",
+   "Passer en mode arc contre les piquiers, reculer et tirer, puis revenir au contact",
+   "Éviter ce build contre la cavalerie légère (Ottomans) et se méfier des archers ; prendre la résistance aux flèches"
+  ],
+  "fr": "Les pilleurs du désert brillent contre la cavalerie lourde et contre les archers montés grâce à leur réduction de 20 % sur la cavalerie. La cavalerie légère les vaut à peu près, et les archers les gênent.",
+  "en": "Desert raiders shine against heavy cavalry and horse archers thanks to their 20% debuff on cavalry. Light cavalry trades about evenly with them, and archers are a problem.",
+  "tags": [
+   "pilleur du désert",
+   "cavalerie lourde",
+   "mongols",
+   "khéshig",
+   "mangudaï",
+   "ottomans"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "oWfCZ0WwOSs",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Derviches dans un groupe de contrôle séparé",
+  "context": "Ayyoubides, âge 2",
+  "steps": [],
+  "fr": "Mettre les pilleurs du désert sur un groupe de contrôle et les derviches sur un autre : mélangés, les unités se déplacent mal et on risque de perdre bêtement un derviche.",
+  "en": "Put desert raiders on one control group and dervishes on another: mixed together the units path badly and you can lose a dervish for nothing.",
+  "tags": [
+   "derviche",
+   "groupes de contrôle",
+   "micro"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "oWfCZ0WwOSs",
+  "channel": "Jeando Tutos",
+  "kind": "plan",
+  "title": "Ayyoubides : rester en âge 2 ou monter en âge 3",
+  "context": "Ayyoubides, âge 2 vers âge 3",
+  "steps": [
+   "Pour rester en âge 2 : technologies économiques et deuxième écurie",
+   "Pour monter : une seule écurie en production continue, pas de technologies économiques en trop",
+   "Environ 4 villageois au bois suffisent pour les pilleurs et quelques maisons, 5 environ à la nourriture pour les villageois",
+   "Répartir le reste à peu près deux tiers nourriture, un tiers or pour l'âge 3",
+   "Âge 3 : aile militaire de renfort (pilleurs supplémentaires, manjaniqs) contre la cavalerie lourde, ou aile de l'industrie pour une partie plus économique",
+   "Monter les pilleurs en vétéran, prendre reliques et lieux sacrés, ajouter des lanciers à dos de chameau"
+  ],
+  "fr": "Décider tôt : rester en âge 2 avec économie et deux écuries, ou une seule écurie et monter en âge 3 avec l'aile de renfort militaire ou de l'industrie. Un villageois au bois rapporte environ 40 de bois par minute, ce qui aide à doser les effectifs.",
+  "en": "Decide early: stay in Feudal with eco upgrades and two stables, or one stable and go Castle with the military reinforcement wing or the industry wing. A woodcutter brings about 40 wood per minute, which helps size the workforce.",
+  "tags": [
+   "ayyoubides",
+   "âge 3",
+   "aile",
+   "pilleur du désert",
+   "manjaniq",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "lcE2Q8V2TVQ",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Tughlaq : âge 2 avec éléphants soigneurs et Panier à tisser",
+  "context": "Tughlaq, âge sombre et âge 2, surtout 1v1",
+  "steps": [
+   "6 villageois aux baies les plus éloignées du centre-ville, avec l'éléphant de trait au shift-clic",
+   "3 villageois en file puis 2 éléphants de trait : un à l'or, un qui explore une petite zone pour ramener des moutons",
+   "2 villageois suivants à l'or, ralliement sur les moutons jusqu'au passage d'âge",
+   "Passer l'âge 2 avec 2 villageois des moutons et 2 des baies (Dôme de la Foi), 2 villageois de plus à l'or (4 en tout)",
+   "Ralliement sur le bois ; l'éléphant explorateur revient se placer au bois",
+   "Après 2 villageois au bois, ralliement sur la nourriture et une habitation",
+   "Dôme de la Foi fini : éléphant soigneur ; les 4 constructeurs vont à l'or ; Panier à tisser au plus vite",
+   "À 9 villageois à la nourriture, ralliement sur le bois ; caserne et archerie selon l'adversaire",
+   "Éléphants soigneurs en continu avec piquiers et archers ; Technique de survie si l'on passe aux cerfs"
+  ],
+  "fr": "Build d'agression pour Tughlaq : l'éléphant de trait récolte et ramène des moutons, Panier à tisser renforce l'économie et les éléphants soigneurs produits en continu rendent l'armée très difficile à tuer.",
+  "en": "Aggressive Tughlaq build: the worker elephant gathers and brings back sheep, Weaving Baskets boosts the economy and continuously produced healer elephants make the army very hard to kill.",
+  "tags": [
+   "tughlaq",
+   "éléphant soigneur",
+   "éléphant de trait",
+   "panier à tisser",
+   "piquier",
+   "archer"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "lcE2Q8V2TVQ",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Tughlaq : piquiers devant les éléphants soigneurs",
+  "context": "Tughlaq, âge 2",
+  "steps": [],
+  "fr": "Ajouter des piquiers même sans cavalerie en face : ils encaissent à la place des éléphants, et chaque infanterie proche ajoute 1 de dégâts à l'éléphant soigneur. En âge 2, piquiers et archers vont mieux que les éléphants légers, qui deviennent forts en âge 3.",
+  "en": "Add spearmen even without enemy cavalry: they tank instead of the elephants, and each nearby infantry adds 1 damage to the healer elephant. In Feudal, spearmen and archers work better than light elephants, which get strong in Castle.",
+  "tags": [
+   "éléphant soigneur",
+   "piquier",
+   "éléphant léger",
+   "archer"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "lcE2Q8V2TVQ",
+  "channel": "Jeando Tutos",
+  "kind": "reflex",
+  "title": "Ne pas exposer les éléphants soigneurs trop tôt",
+  "context": "Tughlaq, âge 2",
+  "steps": [],
+  "fr": "Éclairer avant d'envoyer les premiers éléphants soigneurs : si l'adversaire monte en âge 3, on peut attaquer ; s'il produit des unités, rester prudent, car perdre ces éléphants coûteux fait perdre la partie à ce build.",
+  "en": "Scout before sending the first healer elephants: if the opponent is going Castle, attack; if they are making units, stay careful, because losing these expensive elephants loses the game for this build.",
+  "tags": [
+   "éléphant soigneur",
+   "éclairage",
+   "agression"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "lcE2Q8V2TVQ",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Éléphants soigneurs contre les bâtiments",
+  "context": "Tughlaq, âge 2 dans la base adverse",
+  "steps": [],
+  "fr": "Une fois dans la base adverse, utiliser les éléphants soigneurs pour détruire les bâtiments : ils y font des dégâts supplémentaires et se soignent assez vite pour rester sous un centre-ville.",
+  "en": "Once in the enemy base, use healer elephants to destroy buildings: they deal bonus damage to them and heal fast enough to stay under a Town Center.",
+  "tags": [
+   "éléphant soigneur",
+   "bâtiments",
+   "centre-ville"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "oKpD4OAKLQ4",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Japonais : agression d'âge 2 samouraïs et yumi",
+  "context": "Japonais, âge sombre et âge 2, conseillé aux niveaux débutant et intermédiaire",
+  "steps": [
+   "5 villageois aux moutons, le 6e construit la maison de ferme près des baies",
+   "Premier villageois produit : forge (camp de mineurs japonais) à l'or, puis 2 autres à l'or (3 en tout)",
+   "Lancer Tawara, puis passer les villageois de la nourriture sur les baies en gardant les moutons",
+   "Tout le reste à la nourriture jusqu'au passage d'âge",
+   "Passer l'âge 2 avec 4 villageois (entrepôt Kura) ; 4 restent aux baies, les suivants au bois",
+   "Pendant le passage : 1 villageois de plus à l'or et 1 qui construit la caserne puis va à l'or ; 2 du bois repassent à la nourriture ; ralliement sur le bois définitivement",
+   "Poste avancé à l'or ; lancer Takezaiku et la technologie de bois à l'entrepôt Kura",
+   "Samouraïs (piquiers contre la cavalerie lourde) et leur amélioration, un villageois du bois sur chaque ferme créée par l'entrepôt Kura",
+   "À 150 de bois, archerie et yumi ; résistance et dégâts des flèches",
+   "Manoir des daimyo au plus tôt pour le porte-bannière yumi, Tatara seulement après"
+  ],
+  "fr": "Build simple et agressif : économie sûre sous le centre-ville avec baies et fermes de l'entrepôt Kura, puis samouraïs et yumi boostés par le porte-bannière. Vers 9 minutes 30 l'armée gagne presque tous les combats frontaux.",
+  "en": "Simple aggressive build: a safe economy under the Town Center with berries and Kura Storehouse farms, then samurai and yumi boosted by the bannerman. Around 9:30 the army wins almost every head-on fight.",
+  "tags": [
+   "japonais",
+   "samouraï",
+   "yumi",
+   "tawara",
+   "entrepôt kura",
+   "manoir des daimyo",
+   "porte-bannière"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "oKpD4OAKLQ4",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Japonais : baies avant les moutons grâce à Tawara",
+  "context": "Japonais, âge sombre",
+  "steps": [],
+  "fr": "Avec Tawara, les Japonais récoltent bien les baies : y aller tôt garde les moutons sous le centre-ville en réserve, ce qui protège les villageois si l'adversaire attaque plus tard. Sans Tawara, les baies se récoltent trop lentement pour que ce soit intéressant.",
+  "en": "With Tawara, the Japanese gather berries well: going there early keeps the sheep under the Town Center in reserve, which protects villagers if the opponent attacks later. Without Tawara, berries are too slow to be worth it.",
+  "tags": [
+   "tawara",
+   "baies",
+   "moutons",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "oKpD4OAKLQ4",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Japonais : toujours le porte-bannière yumi dans ce build",
+  "context": "Japonais, âge 2",
+  "steps": [],
+  "fr": "Le manoir des daimyo est prioritaire car il débloque le porte-bannière et des fermes plus rentables ; repousser Tatara et l'archère sur le poste avancé qui consomment la pierre. Le porte-bannière yumi rend aux yumi, moins chers et plus rapides, des dégâts équivalents aux autres archers : le préférer à celui des katanas.",
+  "en": "The Daimyo Manor comes first since it unlocks the bannerman and better farms; delay Tatara and the outpost arrow slit that eat stone. The yumi bannerman gives cheaper, faster yumi the same damage as other archers: take it over the katana one.",
+  "tags": [
+   "porte-bannière",
+   "yumi",
+   "manoir des daimyo",
+   "pierre",
+   "tatara"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "oKpD4OAKLQ4",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Construire avec les villageois de la ressource en trop",
+  "context": "Général, gestion d'économie",
+  "steps": [],
+  "fr": "Pour rééquilibrer les ressources, faire construire les bâtiments par les villageois qui récoltent la ressource dont on a trop, par exemple ceux de l'or quand l'or s'accumule.",
+  "en": "To rebalance resources, have the villagers gathering the resource you have too much of build the buildings, for example gold miners when gold piles up.",
+  "tags": [
+   "économie",
+   "construction",
+   "répartition"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "oKpD4OAKLQ4",
+  "channel": "Jeando Tutos",
+  "kind": "reflex",
+  "title": "Japonais : cavalerie lourde en face, passer aux piquiers",
+  "context": "Japonais, âge 2 vers âge 3",
+  "steps": [],
+  "fr": "Les samouraïs gèrent la cavalerie légère mais se font détruire par la cavalerie lourde : si elle apparaît, arrêter les samouraïs et faire des piquiers, puis monter en âge 3. La faiblesse du build est la mobilité, donc empêcher l'adversaire de passer l'âge 3 tranquillement.",
+  "en": "Samurai handle light cavalry but get destroyed by heavy cavalry: if it shows up, stop samurai and make spearmen, then go Castle. The build's weakness is mobility, so deny the opponent a quiet Castle Age.",
+  "tags": [
+   "samouraï",
+   "piquier",
+   "cavalerie lourde",
+   "âge 3"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "8tdiIWgzq_A",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Rus : double centre-ville sous le kremlin",
+  "context": "Rus, âge sombre et âge 2, grandes cartes, cartes fermées ou ressources regroupées",
+  "steps": [
+   "4 villageois au bois, 2 construisent chacun une cabane de chasse sous le centre-ville",
+   "Premier villageois produit au bois ; les 4 premiers bûcherons, après leur dépôt, vont à la nourriture ; habitation dès 50 de bois",
+   "Version simple : 5 au bois, le 6e et le premier produit construisent les deux cabanes de chasse",
+   "Éclaireur depuis la cabane de chasse pour ramener les moutons lointains (2 éclaireurs au total suffisent)",
+   "Tout à la nourriture jusqu'au passage d'âge ; passer l'âge 2 avec 4 villageois en posant le kremlin sur bois, or et si possible cerfs",
+   "Pendant le passage : 4 villageois à la nourriture, le reste au bois, 2e habitation",
+   "Mettre 7 villageois à la pierre pour réunir 350 au plus vite, camp de bûcherons sous le kremlin",
+   "Avec la pierre et le bois, construire le 2e centre-ville sous le kremlin avec 8 villageois ; ralliement du 1er centre-ville sur la nourriture",
+   "Après le 2e centre-ville : villageois à la nourriture et à l'or, technologie de bois (sauf si l'adversaire part en fast âge 3), Technique de survie sur les cerfs"
+  ],
+  "fr": "Build de double centre-ville pour les Rus : le kremlin sécurise bois, or et cerfs avec 20 % de dépôt en plus sur le bois, et le deuxième centre-ville posé dessous est presque impossible à attaquer.",
+  "en": "Double Town Center build for the Rus: the Kremlin secures wood, gold and deer with 20% bonus wood drop-off, and the second Town Center placed under it is nearly impossible to attack.",
+  "tags": [
+   "rus",
+   "kremlin",
+   "double centre-ville",
+   "cabane de chasse",
+   "pierre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "8tdiIWgzq_A",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Rus : cabanes de chasse sous le centre-ville",
+  "context": "Rus, âge sombre",
+  "steps": [],
+  "fr": "Poser les cabanes de chasse sous le centre-ville, même si elles génèrent un peu moins d'or : perdue, une cabane coupe le revenu en or et la production d'éclaireurs ou de technologies.",
+  "en": "Place hunting cabins under the Town Center even if they generate slightly less gold: a lost cabin cuts the gold income and scout or technology production.",
+  "tags": [
+   "cabane de chasse",
+   "centre-ville",
+   "or"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "8tdiIWgzq_A",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Répartir les villageois pour l'âge 3",
+  "context": "Général, âge 2 vers âge 3 ; exemple Rus en double centre-ville",
+  "steps": [],
+  "fr": "L'âge 3 coûte 1200 de nourriture et 600 d'or, soit deux tiers / un tiers. Réserver d'abord 4 villageois à la nourriture par centre-ville pour produire en continu, puis répartir le reste deux tiers nourriture, un tiers or. Exemple avec 20 villageois et deux centres-villes : 8 réservés, puis 8 nourriture et 4 or.",
+  "en": "The Castle Age costs 1200 food and 600 gold, two thirds / one third. First reserve 4 food villagers per Town Center for constant production, then split the rest two thirds food, one third gold. Example with 20 villagers and two Town Centers: 8 reserved, then 8 food and 4 gold.",
+  "tags": [
+   "économie",
+   "répartition",
+   "âge 3",
+   "centre-ville"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "8tdiIWgzq_A",
+  "channel": "Jeando Tutos",
+  "kind": "reflex",
+  "title": "Adversaire en fast âge 3 : garder l'or pour suivre",
+  "context": "Rus, âge 2, double centre-ville",
+  "steps": [],
+  "fr": "Si l'éclairage montre un fast âge 3 adverse, ne pas acheter la technologie de bois : garder l'or pour monter aussi vite. Si l'adversaire agresse, défendre ; s'il fait un deuxième centre-ville, monter sans complexe et sortir cavalerie lourde et archers montés.",
+  "en": "If scouting shows an enemy fast Castle, skip the wood technology and save gold to go up just as fast. If the opponent attacks, defend; if they build a second Town Center, go up freely and make heavy cavalry and horse archers.",
+  "tags": [
+   "fast âge 3",
+   "éclairage",
+   "cavalerie lourde",
+   "archer monté"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "zpiQSzcAziA",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Adversaire qui commence sur les cerfs : fast âge 3 probable",
+  "context": "Ordre du Dragon contre Byzantins, âge sombre et âge 2, partie classée",
+  "steps": [],
+  "fr": "Un adversaire qui démarre sa nourriture sur les cerfs part très souvent en âge 3 rapide. Pour le confirmer, regarder combien de villageois il a à l'or.",
+  "en": "An opponent who starts food on deer very often goes for a fast Castle Age. To confirm it, check how many villagers they have on gold.",
+  "tags": [
+   "éclairage",
+   "fast âge 3",
+   "cerfs",
+   "or"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "zpiQSzcAziA",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Le contrôle de carte ne suffit pas contre une économie tout or et bois",
+  "context": "Ordre du Dragon contre Byzantins, âge 3 et 4, partie classée",
+  "steps": [],
+  "fr": "Malgré cinq reliques et le contrôle de carte, l'armée a été balayée : l'adversaire, resté dans sa base, ne gardait que quatre villageois à la nourriture pour produire des villageois et mettait presque tout sur l'or et le bois pour construire une très grosse armée. Avoir le contrôle de carte ne doit pas faire oublier d'éclairer ce qui se prépare chez lui.",
+  "en": "Despite five relics and map control, the army got wiped: the opponent stayed home, kept only four villagers on food for villager production and put almost everything on gold and wood to build a huge army. Map control should not stop you from scouting what is being prepared in their base.",
+  "tags": [
+   "contrôle de carte",
+   "éclairage",
+   "économie",
+   "reliques"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "dSSnL0EkwwU",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Maison de Lancastre : double centre-ville et manoirs",
+  "context": "Maison de Lancastre, âge sombre et âge 2, après le patch réduisant le push d'âge 2 ; déconseillé contre un fast âge 3 (Ayyoubides)",
+  "steps": [
+   "6 villageois à la nourriture, 2 à l'or, puis tout à la nourriture ; à 8 à la nourriture, les suivants au bois",
+   "Lancer l'âge 2 au plus vite avec les 2 villageois de l'or (Abbaye des Rois)",
+   "Envoyer 5 villageois de la nourriture à la pierre (350 pour le centre-ville), en garder 3 aux moutons ; ralliement sur le bois",
+   "Construire l'habitation avec un bûcheron, pas avec un villageois de la nourriture",
+   "Répartir les bûcherons par deux sur les arbres près du centre-ville, sans couper ces arbres avec des bâtiments",
+   "Poser le 2e centre-ville collé au bois, derrière la base, protégeant si possible or ou cerfs",
+   "Rester sur la pierre jusqu'à 200 : un manoir sur bois et moutons, un manoir sur l'or et la deuxième source de nourriture",
+   "Si une cavalerie lourde arrive tôt, caserne et piquiers avant les manoirs"
+  ],
+  "fr": "Alternative économique au push d'âge 2 de Lancastre : un deuxième centre-ville (qui fait aussi apparaître des moutons) produit plus de villageois à placer sous les manoirs. Vers 6 minutes, l'économie est installée.",
+  "en": "Economic alternative to the Lancaster Feudal push: a second Town Center (which also spawns sheep) produces more villagers to put under manors. Around 6 minutes the economy is set up.",
+  "tags": [
+   "lancastre",
+   "double centre-ville",
+   "manoir",
+   "pierre",
+   "abbaye des rois"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "dSSnL0EkwwU",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Placement du deuxième centre-ville",
+  "context": "Général, âge 2 ; exemple Lancastre",
+  "steps": [],
+  "fr": "Un centre-ville secondaire est bien plus fragile que le principal. Le coller au bois pour éviter un camp de bûcherons, le placer derrière la base et, si possible, de façon à couvrir une mine d'or ou un groupe de cerfs.",
+  "en": "A secondary Town Center is much frailer than the main one. Place it against the woodline to skip a lumber camp, behind the base and, if possible, covering a gold mine or a deer herd.",
+  "tags": [
+   "centre-ville",
+   "placement",
+   "bois",
+   "cerfs"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "dSSnL0EkwwU",
+  "channel": "Jeando Tutos",
+  "kind": "plan",
+  "title": "Lancastre double centre-ville : suite selon l'adversaire",
+  "context": "Maison de Lancastre, âge 2",
+  "steps": [
+   "Face à une agression, défendre : piquiers contre la cavalerie lourde, seigneurs de Lancastre pour encaisser",
+   "Si l'adversaire part en fast âge 3 ou en deux centres-villes, monter vite : 6 villageois à la nourriture pour les deux centres-villes, le reste deux tiers nourriture, un tiers or",
+   "Pour rester en âge 2, beaucoup de bois, pas mal de nourriture et un peu d'or pour les technologies",
+   "Ensuite jouer une armée mixte autour des archers et des hommes d'armes"
+  ],
+  "fr": "Après les deux manoirs, la suite dépend de l'adversaire : défendre une agression, ou suivre un fast âge 3 en répartissant les villageois deux tiers nourriture, un tiers or. L'Abbaye des Rois reste le meilleur monument d'âge 2.",
+  "en": "After the two manors, what comes next depends on the opponent: defend against aggression, or match a fast Castle by splitting villagers two thirds food, one third gold. The King's Abbey remains the best Feudal landmark.",
+  "tags": [
+   "lancastre",
+   "âge 3",
+   "seigneur de lancastre",
+   "répartition"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "eexZDylGhDI",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Héritage de Zhu Xi : pro scout et jardins de la méditation",
+  "context": "Héritage de Zhu Xi, âge sombre et âge 2",
+  "steps": [
+   "5 villageois à la nourriture, moulin construit du côté opposé à la base adverse ; tuer les moutons un à un près du moulin",
+   "Officier impérial : superviser le moulin, puis ramasser les taxes et les déposer avant de superviser à nouveau",
+   "1er villageois produit : nourriture et habitation ; 2e : camp de mineurs ; 3e le rejoint, 2 à l'or jusqu'au passage d'âge ; le reste à la nourriture",
+   "Passer l'âge 2 avec 2 villageois (jardins de la méditation sur trois ressources si possible) ; 2 restent à l'or",
+   "Envoyer 5 villageois de la nourriture au bois, ralliement sur la nourriture ; camp de bûcherons dès 50 de bois",
+   "Ensuite 5 villageois à la nourriture puis le reste au bois jusqu'à 8 pour l'écurie et Éclaireur professionnel ; 2e officier impérial",
+   "Éclaireurs à l'écurie, dépôt automatique réglé sur le moulin, ramener les cerfs ; Technique de survie"
+  ],
+  "fr": "Version simplifiée du pro scout de Zhu Xi : moulin à l'abri, dépôts dans les bâtiments supervisés pour générer des taxes, jardins de la méditation pour l'âge 2 puis éclaireurs qui ramènent les cerfs au moulin.",
+  "en": "Simplified Zhu Xi pro scout: a sheltered mill, drop-offs into supervised buildings to generate taxes, Meditation Gardens for the Feudal Age, then scouts dragging deer back to the mill.",
+  "tags": [
+   "zhu xi",
+   "pro scout",
+   "éclaireur",
+   "officier impérial",
+   "jardins de la méditation",
+   "taxes"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "eexZDylGhDI",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Zhu Xi : déposer au moulin et au camp, pas au centre-ville",
+  "context": "Héritage de Zhu Xi, âge sombre et âge 2",
+  "steps": [],
+  "fr": "Un dépôt au centre-ville ne génère pas de taxes et n'est pas supervisé, contrairement au moulin ou au camp de bûcherons supervisés par l'officier (20 % de ressources en plus). Éloigner les moutons du centre-ville et construire vite le camp de bûcherons.",
+  "en": "Dropping at the Town Center generates no taxes and is not supervised, unlike a mill or lumber camp supervised by the officer (20% more resources). Keep sheep away from the Town Center and build the lumber camp early.",
+  "tags": [
+   "officier impérial",
+   "taxes",
+   "moulin",
+   "camp de bûcherons"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "eexZDylGhDI",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Point de dépôt des éclaireurs en pro scout",
+  "context": "Héritage de Zhu Xi (et Chinois), âge 2",
+  "steps": [],
+  "fr": "Sélectionner les éclaireurs et régler leur cible de dépôt automatique sur le moulin pour qu'ils y ramènent les cerfs. Chaque nouvel éclaireur sorti n'a pas ce réglage : le refaire à chaque fois.",
+  "en": "Select the scouts and set their automatic drop-off target to the mill so they bring deer there. Every newly produced scout lacks this setting: redo it each time.",
+  "tags": [
+   "éclaireur",
+   "pro scout",
+   "cerfs",
+   "moulin"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "eexZDylGhDI",
+  "channel": "Jeando Tutos",
+  "kind": "reflex",
+  "title": "Après le pro scout : âge 3 ou défense selon l'éclairage",
+  "context": "Héritage de Zhu Xi, âge 2",
+  "steps": [],
+  "fr": "Garder un éclaireur qui surveille l'adversaire. S'il joue l'économie et laisse les cerfs, villageois sur nourriture et or pour un fast âge 3. S'il vient gêner, garder du bois, beaucoup de nourriture et peu d'or, les taxes suffisant à couvrir l'or.",
+  "en": "Keep one scout watching the opponent. If they go economic and leave the deer alone, put villagers on food and gold for a fast Castle. If they harass, keep wood, lots of food and little gold, since taxes cover gold.",
+  "tags": [
+   "éclairage",
+   "fast âge 3",
+   "pro scout",
+   "taxes"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "eexZDylGhDI",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Zhu Xi : placer les jardins de la méditation sur trois ressources",
+  "context": "Héritage de Zhu Xi, âge 2",
+  "steps": [],
+  "fr": "Chercher pour les jardins de la méditation un emplacement proche de la base couvrant trois ressources (or, pierre et baies, deux mines d'or et pierre, ou bois). L'aperçu de placement indique les ressources couvertes même quand elles ne sont pas visibles.",
+  "en": "Look for a Meditation Gardens spot close to base covering three resources (gold, stone and berries, two golds and stone, or wood). The placement preview shows covered resources even when they are not visible.",
+  "tags": [
+   "jardins de la méditation",
+   "placement",
+   "monument"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bz2w2Vvd4gQ",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Ordre du Dragon : fermes avec les villageois dorés",
+  "context": "Ordre du Dragon contre Abbassides, partie classée",
+  "steps": [],
+  "fr": "Avec l'Ordre du Dragon, faire travailler les fermes par les villageois dorés : comme ils récoltent deux fois plus vite, la transition vers les fermes coûte deux fois moins cher.",
+  "en": "With the Order of the Dragon, put gilded villagers on farms: since they gather twice as fast, the farm transition costs half as much.",
+  "tags": [
+   "ordre du dragon",
+   "villageois doré",
+   "fermes"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "bz2w2Vvd4gQ",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Passer aux fermes le plus tard possible",
+  "context": "Général, transition vers les fermes",
+  "steps": [],
+  "fr": "Faire des fermes quand il n'y a plus de nourriture accessible ; tant qu'on peut s'en passer, retarder. Ne pas forcer une source de nourriture qu'on ne peut pas aller chercher en sécurité.",
+  "en": "Build farms when no reachable food is left; delay them as long as you can. Do not force a food source you cannot safely reach.",
+  "tags": [
+   "fermes",
+   "nourriture",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "bz2w2Vvd4gQ",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Groupes de contrôle sur l'éclaireur et le centre-ville",
+  "context": "Général, début de partie",
+  "steps": [],
+  "fr": "Mettre l'éclaireur et le centre-ville sur des groupes de contrôle : un appui sélectionne, deux appuis rapides centrent la caméra. On alterne ainsi sans rater les villageois ni les moutons.",
+  "en": "Put the scout and the Town Center on control groups: one press selects, a quick double press centres the camera. You can then alternate without missing villagers or sheep.",
+  "tags": [
+   "groupes de contrôle",
+   "éclaireur",
+   "centre-ville",
+   "multitâche"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "7NTiy1azsXg",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Repérer un fast âge 3 adverse",
+  "context": "Tughlaq, carte hybride, âge sombre, partie classée",
+  "steps": [],
+  "fr": "Un adversaire qui part directement sur les cerfs envoie un signal de fast âge 3, mais il faut confirmer : regarder le nombre de villageois à l'or et combien construisent son monument d'âge 2 (avec trois, il ne part pas en fast âge 3).",
+  "en": "An opponent going straight for deer hints at a fast Castle, but confirm it: check villager count on gold and how many build their Feudal landmark (with three, they are not going fast Castle).",
+  "tags": [
+   "éclairage",
+   "fast âge 3",
+   "cerfs",
+   "or"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "7NTiy1azsXg",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Couper la route de l'éclaireur adverse pour voler des moutons",
+  "context": "Général, âge sombre",
+  "steps": [],
+  "fr": "Savoir où se trouve l'éclaireur adverse permet d'adapter son propre parcours : se placer sur sa route pour récupérer des moutons qu'il n'aura pas.",
+  "en": "Knowing where the enemy scout is lets you adapt your own route: get in its path to grab sheep it will not get.",
+  "tags": [
+   "éclaireur",
+   "moutons",
+   "parcours d'éclairage"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "7NTiy1azsXg",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Tughlaq sur carte hybride : port, fort et technologies instantanées",
+  "context": "Tughlaq, carte hybride, âge sombre à âge 3",
+  "steps": [
+   "Construire un port tôt : les piquiers d'un rush peuvent être repoussés",
+   "Aller sur la pierre pour poser le fort près du centre-ville, qui sécurise aussi le bois proche",
+   "En cas de raid de cavalerie légère, rentrer les villageois dans le centre-ville et encaisser avec l'éléphant",
+   "Contre la cavalerie lourde adverse, éléphants légers, archers et dégâts des flèches rangs 1 et 2",
+   "Profiter des technologies instantanées juste avant un combat"
+  ],
+  "fr": "Sur carte hybride, les âges montent vite et la plupart des civilisations n'ont pas le temps des technologies ; chez Tughlaq elles sont instantanées. Le fort et les bateaux de pêche aident à défendre, ce qui laisse l'économie prendre l'avantage.",
+  "en": "On hybrid maps ages go up fast and most civilizations lack time for upgrades; Tughlaq's are instant. The fort and fishing boats help defend, letting the economy pull ahead.",
+  "tags": [
+   "tughlaq",
+   "carte hybride",
+   "port",
+   "fort",
+   "éléphant léger",
+   "dégâts des flèches"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "MkqCRn6kHiY",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Horde d'Or contre Ottomans : frapper en âge 2",
+  "context": "Horde d'Or contre Ottomans, âge 2, partie classée",
+  "steps": [
+   "Agresser en âge 2 : avant l'âge 3, les Ottomans n'ont pas de quoi contrer la cavalerie lourde",
+   "Produire des torguuds avec des archers et quelques piquiers",
+   "Prendre dégâts des flèches puis résistance aux flèches, puis résistance au corps à corps contre les sipahis",
+   "Au combat, faire tirer les archers sur les piquiers adverses au shift-clic avant de se replier",
+   "Si l'agression échoue, passer à une armée d'infanterie, car les janissaires contrent la cavalerie plus tard"
+  ],
+  "fr": "Contre les Ottomans, la Horde d'Or a intérêt à attaquer tôt avec ses torguuds tant que l'adversaire n'est pas en âge 3. Après un combat gagné, l'adversaire en retard qui tente l'âge 3 se fait écraser.",
+  "en": "Against Ottomans, the Golden Horde should attack early with torguuds while the opponent is not in the Castle Age. After a won fight, a behind opponent trying to age up gets crushed.",
+  "tags": [
+   "horde d'or",
+   "ottomans",
+   "torguud",
+   "sipahi",
+   "janissaire",
+   "archer"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "MkqCRn6kHiY",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Utiliser le pigeon pour l'éclairage",
+  "context": "Horde d'Or, âge sombre",
+  "steps": [],
+  "fr": "Penser à se servir du pigeon en début de partie pour améliorer son parcours d'éclairage.",
+  "en": "Remember to use the pigeon early on to improve your scouting route.",
+  "tags": [
+   "pigeon",
+   "éclairage",
+   "horde d'or"
+  ],
+  "level": "low",
+  "verif": "douteux"
+ },
+ {
+  "video": "HF5j9UqG7HM",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Vikings : pas de béliers",
+  "context": "Vikings, carte hybride, sortie du DLC, partie classée",
+  "steps": [],
+  "fr": "Les Vikings ne peuvent pas produire de béliers : prévoir une armée capable de tuer les bâtiments sans siège, et tenir compte de ce manque avant de viser un deuxième centre-ville adverse.",
+  "en": "Vikings cannot build rams: plan an army that can kill buildings without siege, and keep this gap in mind before targeting an enemy second Town Center.",
+  "tags": [
+   "vikings",
+   "bélier",
+   "siège"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "HF5j9UqG7HM",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Vikings : villageois dans les bateaux de pêche",
+  "context": "Vikings, carte hybride",
+  "steps": [],
+  "fr": "Quand des unités adverses attaquent des villageois près de l'eau, les faire monter dans un bateau de pêche pour les protéger.",
+  "en": "When enemy units attack villagers near the water, load them into a fishing boat to protect them.",
+  "tags": [
+   "vikings",
+   "bateau de pêche",
+   "villageois",
+   "défense"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "HF5j9UqG7HM",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Vikings contre double centre-ville sur carte hybride",
+  "context": "Vikings, carte hybride, âge 2",
+  "steps": [
+   "Port tôt et bateaux de pêche, piquiers pour chasser les villageois qui construisent le port adverse",
+   "Mettre des villageois à l'or et aux cerfs, murer un passage",
+   "Produire en continu hommes d'armes et cavalerie légère, avec les technologies de forge",
+   "Attaquer le deuxième centre-ville adverse ; s'il part en âge 3, entrer dans sa base, puis monter aussi"
+  ],
+  "fr": "Face à un adversaire qui prend un deuxième centre-ville, les Vikings soutenus par l'économie de pêche peuvent produire hommes d'armes et cavalerie légère en continu et frapper fort en âge 2.",
+  "en": "Against an opponent taking a second Town Center, Vikings backed by a fishing economy can mass men-at-arms and light cavalry and hit hard in the Feudal Age.",
+  "tags": [
+   "vikings",
+   "homme d'armes",
+   "cavalerie légère",
+   "double centre-ville",
+   "pêche"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "x0D1_-csSkQ",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Vikings : commencer tôt sur les cerfs pour la saga",
+  "context": "Vikings contre Écossais, âge sombre, partie classée",
+  "steps": [],
+  "fr": "Avec les Vikings, aller chercher les cerfs dès le début sert à obtenir plus tôt le bonus d'une saga qui augmente la vitesse de récolte de tous les villageois.",
+  "en": "With the Vikings, going for deer right away earns sooner the bonus of a saga that raises the gathering rate of all villagers.",
+  "tags": [
+   "vikings",
+   "saga",
+   "cerfs",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "x0D1_-csSkQ",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Vikings contre Écossais : push hommes d'armes",
+  "context": "Vikings contre Écossais, âge 2 à âge 3, partie classée",
+  "steps": [
+   "Brouette tôt, puis maison longue et production d'hommes d'armes",
+   "Harceler le bois et l'or adverses avec les premiers hommes d'armes, quelques cavaliers légers en soutien sans en abuser",
+   "Ajouter des casernes, prendre la résistance puis la technologie qui accélère les hommes d'armes",
+   "Pousser avec les hommes d'armes rapides, puis passer l'âge 3 et améliorer hommes d'armes et berserkers"
+  ],
+  "fr": "Contre les Écossais, la masse d'hommes d'armes viking, rendue plus rapide par sa technologie, perce les défenses en âge 2. Le contrôle de carte est très punitif pour l'adversaire ; seul un âge 3 bien chronométré peut gêner, et il faut le frapper pendant qu'il monte.",
+  "en": "Against the Scots, the Viking men-at-arms mass, sped up by its technology, breaks defences in the Feudal Age. Map control is very punishing for the opponent; only a well-timed Castle Age can bother you, so hit them while they age up.",
+  "tags": [
+   "vikings",
+   "écossais",
+   "homme d'armes",
+   "berserker",
+   "cavalerie légère"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "vGGNPpqU5sY",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Ottomans : école militaire à l'âge sombre et agression d'âge 2",
+  "context": "Ottomans, âge sombre et âge 2 ; contre un double centre-ville, un fast âge 3 ou pour se défendre",
+  "steps": [
+   "5 premiers villageois à la pierre jusqu'à 52, le 6e construit l'habitation ; ralliement sur la nourriture",
+   "Les 5 passent ensuite au bois au shift-clic, prennent 50 de bois puis retournent à la nourriture, 2 d'entre eux construisent le camp de mineurs et restent à l'or",
+   "Un villageois de la nourriture construit l'école militaire, qui produit des piquiers en continu",
+   "Variante sans école : 6 à la nourriture, 2 à l'or, le reste à la nourriture",
+   "Passer l'âge 2 avec 4 villageois, de préférence aux minarets jumeaux de la médersa ; 4 à la nourriture, le reste au bois, ralliement sur le bois",
+   "Garder 4 villageois sur les baies de la médersa, 3 avec Horticulture",
+   "Forge tout de suite à l'âge 2, puis caserne et écurie ; sipahis avec piquiers",
+   "Technologies économiques rapidement, puis militaires"
+  ],
+  "fr": "Build ottoman qui investit tôt dans une école militaire, rentabilisée en environ 3 minutes 30, puis joue l'âge 2 avec piquiers et sipahis. La médersa repousse la transition vers les fermes en fournissant des baies.",
+  "en": "Ottoman build that invests early in a military school, paid back in about 3:30, then plays the Feudal Age with spearmen and sipahis. The Medrese delays the farm transition by providing berries.",
+  "tags": [
+   "ottomans",
+   "école militaire",
+   "sipahi",
+   "piquier",
+   "médersa",
+   "âge 2"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "vGGNPpqU5sY",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Ottomans : choix du conseil impérial en âge 2",
+  "context": "Ottomans, âge 2, build agressif ou défensif",
+  "steps": [],
+  "fr": "Pour ce build, prendre les moutons (moins de sorties sur la carte, idéal en défense) ou les mehters (vitesse de déplacement augmentée, idéal pour attaquer). Les imams conviennent plutôt contre une armée tout corps à corps ou pour un fast âge 3. Faire produire les mehters, chers, par l'école militaire.",
+  "en": "For this build, take the sheep (fewer trips on the map, ideal on defence) or the mehters (more movement speed, ideal to attack). Imams fit better against an all-melee army or for a fast Castle. Let the military school produce the expensive mehters.",
+  "tags": [
+   "ottomans",
+   "conseil impérial",
+   "mehter",
+   "imam",
+   "moutons"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "vGGNPpqU5sY",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Ottomans : piquiers devant, sipahis derrière",
+  "context": "Ottomans, âge 2, ici contre Français",
+  "steps": [],
+  "fr": "Les piquiers encaissent et gèrent la cavalerie lourde pendant que les sipahis frappent derrière ; les sipahis servent aussi à raider et à chasser les archers. Ne pas multiplier les écoles militaires trop tôt : commencer par caserne et écurie pour garder un timing sur l'adversaire.",
+  "en": "Spearmen tank and handle heavy cavalry while sipahis strike behind them; sipahis also raid and chase archers. Do not stack military schools too early: start with a barracks and stable to keep a timing on the opponent.",
+  "tags": [
+   "ottomans",
+   "sipahi",
+   "piquier",
+   "cavalerie lourde",
+   "français"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "WISZxh3CWAs",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Écossais : tour sur l'or plutôt que sur les baies",
+  "context": "Écossais contre Écossais, âge sombre et âge 2, partie classée",
+  "steps": [],
+  "fr": "Une tour posée sur les baies laisse l'or exposé, alors que l'or finance les unités dont l'adversaire a besoin : la tour se place sur l'or. Face à une tour sur les baies, un rush piquiers peut viser l'or, loin derrière le centre-ville.",
+  "en": "A tower on the berries leaves gold exposed, while gold pays for the units the opponent needs: put the tower on gold. Against a tower on berries, a spear rush can target the gold, far behind the Town Center.",
+  "tags": [
+   "écossais",
+   "tour",
+   "or",
+   "rush piquiers"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "WISZxh3CWAs",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Ne pas trop s'étendre pendant le passage en âge 3",
+  "context": "Écossais contre Écossais, âge 2 vers âge 3, partie classée",
+  "steps": [],
+  "fr": "Pendant son propre passage en âge 3, rester raisonnable : envoyer des villageois sur des cerfs éloignés à ce moment-là était trop gourmand et a coûté la partie. Surveiller aussi les reliques, qu'un adversaire tout juste en âge 3 peut ramasser aussitôt.",
+  "en": "While aging up to Castle yourself, stay reasonable: sending villagers to distant deer at that moment was too greedy and cost the game. Also watch the relics, which an opponent who just reached Castle can grab right away.",
+  "tags": [
+   "âge 3",
+   "cerfs",
+   "reliques",
+   "greedy"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ }
+]

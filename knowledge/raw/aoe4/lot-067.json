@@ -1,0 +1,1145 @@
+[
+ {
+  "video": "xciR5s0OlOI",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Sengoku Daimyo : ouverture simple avec Yatai en continu",
+  "context": "Sengoku Daimyo, âge sombre vers féodal, build simple pour débutant",
+  "steps": [
+   "Les 5 premiers villageois construisent le Matsuri sur le bois, à environ deux cases du centre-ville pour qu'il reste sous sa protection",
+   "Un villageois part tout de suite sur l'or pour payer le passage d'âge",
+   "Les 4 villageois suivants vont sur les moutons, point de ralliement du centre-ville sur la nourriture",
+   "Les bâtisseurs du Matsuri coupent du bois ; à 50 de bois, un villageois de la nourriture construit la maison",
+   "Construire les Yatai dès que le bois le permet, en continu",
+   "Lancer le passage à l'âge féodal vers 4 minutes",
+   "Au lancement de l'âge, retirer les villageois de la nourriture et les mettre au bois (les Yatai suffisent à produire les villageois), garder celui de l'or"
+  ],
+  "fr": "Un build volontairement simple : les villageois bougent peu, le bois finance les Yatai en continu et un villageois sur l'or paie l'âge. Le passage d'âge arrive vers 4 minutes, à peine plus tard qu'un build optimisé.",
+  "en": "A deliberately simple build: villagers barely move, wood pays for constant Yatai and one villager on gold pays for the age-up. You click up around 4 minutes, only slightly later than an optimized build.",
+  "tags": [
+   "sengoku daimyo",
+   "yatai",
+   "matsuri",
+   "build order",
+   "débutant"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "xciR5s0OlOI",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Sengoku Daimyo : où placer les Yatai",
+  "context": "Sengoku Daimyo, âge sombre et féodal",
+  "steps": [],
+  "fr": "Priorité des emplacements de Yatai : sanglier (le maximum, environ 60 de nourriture par minute), puis double troupeau de cerfs, puis cerfs avec baies, puis moutons avec baies, puis cerfs seuls, moutons seuls, et baies seules en dernier. Un Yatai sur moutons et baies donne environ 50 par minute.",
+  "en": "Yatai placement priority: boar (the best, about 60 food per minute), then a double deer pack, then deer with berries, then sheep with berries, then deer alone, sheep alone, and berries alone last. Sheep plus berries gives about 50 per minute.",
+  "tags": [
+   "sengoku daimyo",
+   "yatai",
+   "sanglier",
+   "cerfs",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xciR5s0OlOI",
+  "channel": "Jeando Tutos",
+  "kind": "reflex",
+  "title": "Sengoku Daimyo : réagir à une attaque précoce de piquiers",
+  "context": "Sengoku Daimyo, âge sombre, contre une ruée de piquiers",
+  "steps": [],
+  "fr": "Si l'adversaire arrive avec des piquiers, envoyer des bûcherons sur l'or, renoncer aux Yatai pour l'instant, passer l'âge et produire des unités ; les Yatai reviendront ensuite. Le Matsuri posé sous le centre-ville ne peut pas être détruit par ces piquiers.",
+  "en": "If the opponent comes with a spearman rush, move woodcutters to gold, skip Yatai for now, age up and build units; put Yatai back on the map afterwards. A Matsuri placed under the town center cannot be destroyed by those spearmen.",
+  "tags": [
+   "sengoku daimyo",
+   "piquiers",
+   "rush",
+   "yatai",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xciR5s0OlOI",
+  "channel": "Jeando Tutos",
+  "kind": "plan",
+  "title": "Sengoku Daimyo : jouer l'âge féodal avec la cavalerie Yari",
+  "context": "Sengoku Daimyo, âge féodal",
+  "steps": [
+   "Pas de caserne sauf si l'adversaire fait de la cavalerie",
+   "Produire surtout de la cavalerie Yari, mobile et efficace contre la cavalerie légère adverse",
+   "Associer cavalerie légère et piquiers, ou cavalerie légère et archers ; les hommes d'armes sont aussi possibles",
+   "Si l'adversaire fait beaucoup de piquiers, ajouter des archers ou des hommes d'armes",
+   "Mettre la pression à l'âge féodal et ne monter à l'âge des châteaux que plus tard, sans chercher l'âge III rapide"
+  ],
+  "fr": "La civilisation a une grosse économie grâce aux Yatai : elle doit jouer l'âge féodal et presser l'adversaire, sinon ses Yatai se font tuer. La cavalerie Yari rattrape et bat la cavalerie légère adverse qui vient chasser les Yatai.",
+  "en": "The civ has a strong economy from Yatai, so it should play the Feudal Age and pressure, otherwise its Yatai get killed. Yari cavalry catches and beats the enemy light cavalry that hunts the Yatai.",
+  "tags": [
+   "sengoku daimyo",
+   "cavalerie yari",
+   "cavalerie légère",
+   "archers",
+   "hommes d'armes"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xciR5s0OlOI",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Sengoku Daimyo : gérer les Matsuri à 30 %",
+  "context": "Sengoku Daimyo, âge féodal",
+  "steps": [],
+  "fr": "Le bonus du Matsuri monte avec les marchands des Yatai jusqu'à 30 % au maximum. Ne faire des fermes que dans son aura ; une fois un Matsuri à 30 %, en construire un autre, par exemple sur le bois, et rediriger les Yatai vers lui.",
+  "en": "The Matsuri bonus grows with Yatai merchants up to a 30% cap. Only place farms inside its aura; once a Matsuri reaches 30%, build another one, for example on wood, and redirect the Yatai to it.",
+  "tags": [
+   "sengoku daimyo",
+   "matsuri",
+   "yatai",
+   "fermes"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xciR5s0OlOI",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Sengoku Daimyo : domaines des daimyos et Shinobi",
+  "context": "Sengoku Daimyo, âge féodal",
+  "steps": [],
+  "fr": "Miner de l'or rapporte aussi de la pierre en passif, qui paie les domaines des daimyos : les bâtiments dans leur aura produisent 20 % plus vite, donc les placer au milieu de ses bâtiments. L'éclaireur Shinobi peut révéler une zone de la base adverse, et la capacité des Shinobi augmente de 50 % les dégâts subis par les ennemis et réduit leur vitesse de 30 %, toutes les 90 secondes.",
+  "en": "Mining gold also gives passive stone that pays for daimyo estates: buildings in their aura produce 20% faster, so place them among your buildings. The Shinobi scout can reveal part of the enemy base, and the Shinobi ability makes enemies take 50% more damage and move 30% slower, every 90 seconds.",
+  "tags": [
+   "sengoku daimyo",
+   "shinobi",
+   "daimyo",
+   "production"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "VDuRy9jpox4",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Japonais : ce que vaut le Temple de l'égalité",
+  "context": "Japonais, âge féodal, contre une civilisation à cavalerie lourde",
+  "steps": [],
+  "fr": "Avec le Temple de l'égalité, les monastères affaiblissent automatiquement les unités adverses proches (moitié moins de dégâts). C'est utile contre une civilisation qui frappe fort tôt avec de la cavalerie lourde, mais presque inutile contre une grosse masse d'armée : le test n'a pas convaincu.",
+  "en": "With the Temple of Equality, monasteries automatically weaken nearby enemy units (half damage). It helps against a civ that hits hard early with heavy cavalry, but is nearly useless against a large army mass: the test was not convincing.",
+  "tags": [
+   "japonais",
+   "temple de l'égalité",
+   "monastère",
+   "cavalerie lourde"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "VDuRy9jpox4",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Japonais : l'adversaire prépare une agression à cheval",
+  "context": "Japonais, âge sombre et féodal, contre une civilisation à cavalerie lourde",
+  "steps": [],
+  "fr": "Quand l'adversaire a des villageois à cheval et prépare de la cavalerie lourde, poser la maison dans un endroit sûr, ouvrir une caserne et produire des piquiers en continu. Garder les yeux sur la carte aux timings connus pour ne pas perdre de villageois.",
+  "en": "When the opponent has mounted villagers and is preparing heavy cavalry, place the house somewhere safe, open a barracks and make spearmen constantly. Keep an eye on the map at known timings so you do not lose villagers.",
+  "tags": [
+   "japonais",
+   "piquiers",
+   "cavalerie lourde",
+   "défense"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "VDuRy9jpox4",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Japonais : face aux archers montés",
+  "context": "Japonais, âge féodal, contre une civilisation à cavalerie lourde et archers montés",
+  "steps": [],
+  "fr": "Quand l'adversaire passe aux archers montés, ajouter de la cavalerie légère : les piquiers seuls ne suffisent plus.",
+  "en": "When the opponent switches to horse archers, add light cavalry: spearmen alone are no longer enough.",
+  "tags": [
+   "japonais",
+   "archers montés",
+   "cavalerie légère"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "kwjZOrB_OGo",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Macédoniens : âge III rapide et sûr, sans cerfs",
+  "context": "Macédoniens, âge sombre à âge des châteaux, version sans cerfs au départ",
+  "steps": [
+   "Commencer directement sur les moutons et construire le camp de guerre varègue (il sert aussi de maison et fait revenir gratuitement des unités mortes)",
+   "Envoyer les deux premiers villageois produits sur l'or",
+   "Point de ralliement sur la nourriture jusqu'au passage d'âge",
+   "Au passage d'âge, tout le monde au bois sauf 4 villageois sur la nourriture ; poser tout de suite un poste avancé sur l'or",
+   "Avec le bois, faire la maison puis l'arsenal varègue (environ 150 de bois)",
+   "À l'âge féodal (Hippodrome), garder 2 villageois au bois, 5 à l'or, tout le reste à la nourriture",
+   "Sortir deux cavaliers légers et mettre la pression pendant la récolte pour l'âge III",
+   "Monter à l'âge III avec la Tour de la Corne d'or, puis 10 à l'or, 5 au bois, le reste à la nourriture"
+  ],
+  "fr": "Un âge III rapide qui reste sûr : le poste avancé protège l'or, l'Hippodrome donne des champions gratuits et permet des cavaliers légers pour presser. La Tour de la Corne d'or rend ensuite la base très difficile à attaquer.",
+  "en": "A fast Castle Age that stays safe: the outpost protects gold, the Hippodrome gives free champions and lets you make light cavalry to pressure. The Golden Horn Tower then makes the base very hard to attack.",
+  "tags": [
+   "macédoniens",
+   "build order",
+   "âge iii rapide",
+   "cavalerie légère",
+   "tour de la corne d'or"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "kwjZOrB_OGo",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Macédoniens : faire encaisser les champions",
+  "context": "Macédoniens, âge féodal",
+  "steps": [],
+  "fr": "Les champions se soignent avec le temps, pas les cavaliers légers : laisser les champions prendre les coups et protéger les cavaliers légers. Faire l'amélioration de résistance des cavaliers dès que possible.",
+  "en": "Champions regenerate health over time, light cavalry does not: let champions tank and keep the light cavalry out of harm. Get the cavalry armor upgrade as soon as you can.",
+  "tags": [
+   "macédoniens",
+   "champions",
+   "cavalerie légère"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "kwjZOrB_OGo",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Macédoniens : où poser la Tour de la Corne d'or",
+  "context": "Macédoniens, passage à l'âge des châteaux",
+  "steps": [],
+  "fr": "Si l'adversaire est contenu dans sa base, poser la tour sur une grosse mine d'or proche d'un sanglier qu'on attire dessous. Si l'on subit de la pression, la poser sur sa mine d'or principale, près des baies et des cerfs, sans risquer le milieu de carte.",
+  "en": "If the opponent is contained in his base, place the tower on a big gold mine near a boar you lure under it. If you are under pressure, put it on your main gold near berries and deer, without risking the middle of the map.",
+  "tags": [
+   "macédoniens",
+   "tour de la corne d'or",
+   "placement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "kwjZOrB_OGo",
+  "channel": "Jeando Tutos",
+  "kind": "plan",
+  "title": "Macédoniens : jouer l'âge III avec une seule unité lourde",
+  "context": "Macédoniens, âge des châteaux",
+  "steps": [
+   "Produire en boucle la cavalerie lourde de l'âge III, la tour fournit des arbalétriers gratuits",
+   "Mettre tout l'argent dans les améliorations : armure rang 1, 2 puis 3",
+   "Ensuite l'amélioration qui donne +3 de dégâts aux gardes varègues et à cette cavalerie",
+   "Ajouter un monastère et des moines, avec une dizaine de villageois au bois pour les bâtiments",
+   "Viser environ 20 villageois à la nourriture, 15 à l'or, puis le ralliement sur le bois"
+  ],
+  "fr": "Comme les Macédoniens font une seule unité principale, tout l'argent part dans ses améliorations, et les améliorations de forge se paient en argent. La cavalerie lourde coûte beaucoup d'or, d'où une grosse part de villageois à l'or.",
+  "en": "Since the Macedonians focus on one main unit, all silver goes into its upgrades, and blacksmith upgrades are paid in silver. The heavy cavalry costs a lot of gold, hence many villagers on gold.",
+  "tags": [
+   "macédoniens",
+   "cavalerie lourde",
+   "arbalétriers",
+   "argent",
+   "améliorations"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "kwjZOrB_OGo",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Macédoniens : Tour de la Corne d'or ou Citerne",
+  "context": "Macédoniens, choix du monument de l'âge III",
+  "steps": [],
+  "fr": "La Citerne donne d'un coup un gros boost d'économie et de production, donc un timing fort. La Tour de la Corne d'or est meilleure sur la durée : base presque imprenable et arbalétriers gratuits.",
+  "en": "The Cistern gives a sudden big economy and production boost, hence a strong timing. The Golden Horn Tower is better in the long run: a nearly unbreakable base and free crossbowmen.",
+  "tags": [
+   "macédoniens",
+   "citerne",
+   "tour de la corne d'or"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "kwjZOrB_OGo",
+  "channel": "Jeando Tutos",
+  "kind": "reflex",
+  "title": "Macédoniens : contre une civilisation à cavalerie lourde précoce",
+  "context": "Macédoniens, âge féodal, contre une civilisation forte en cavalerie lourde",
+  "steps": [],
+  "fr": "Face à une civilisation qui frappe fort à l'âge féodal avec de la cavalerie lourde, éviter ce passage rapide à l'âge III : jouer l'âge féodal avec des piquiers et de la cavalerie légère (plus quelques gardes varègues), puis temporiser et passer l'âge.",
+  "en": "Against a civ that hits hard in Feudal with heavy cavalry, skip this fast Castle build: play Feudal with spearmen and light cavalry (plus a few Varangian Guards), then stall and age up.",
+  "tags": [
+   "macédoniens",
+   "piquiers",
+   "cavalerie légère",
+   "gardes varègues",
+   "cavalerie lourde"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "hF-NohBld2M",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Français : la Chambre de commerce après sa modification",
+  "context": "Français, carte Collines et vallées, âge féodal",
+  "steps": [],
+  "fr": "Les marchands obtenus par les technologies de la Chambre de commerce sortent maintenant instantanément. Le plan est de payer toutes les technologies économiques au plus vite ; la difficulté est d'avoir les bonnes ressources au bon endroit, car on peut régler les marchands sur l'or ou sur la nourriture selon les besoins.",
+  "en": "Traders granted by Chamber of Commerce technologies now spawn instantly. The plan is to research every economic technology as fast as possible; the hard part is balancing resources, since you can set traders to gold or to food as needed.",
+  "tags": [
+   "français",
+   "chambre de commerce",
+   "marchands",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "hF-NohBld2M",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Français : fin de partie sans transition vers les fermes",
+  "context": "Français, âge impérial, Chambre de commerce",
+  "steps": [],
+  "fr": "En fin de partie, quand il n'y a plus de nourriture sur la carte, faire la technologie d'âge IV qui augmente de 15 % l'or déposé, garder les villageois sur l'or et passer tous les marchands sur la nourriture : on évite toute la transition vers les fermes.",
+  "en": "Late game, when the map has no food left, research the Imperial tech that adds 15% to gold deposits, keep villagers on gold and switch all traders to food: you skip the whole farm transition.",
+  "tags": [
+   "français",
+   "chambre de commerce",
+   "marchands",
+   "fin de partie"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "hF-NohBld2M",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Français : pression précoce de piquiers avec la Chambre de commerce",
+  "context": "Français, âge sombre et féodal, contre une ruée de piquiers",
+  "steps": [],
+  "fr": "Contre une ruée de piquiers, la Chambre de commerce posée sous le centre-ville ne risque rien ; ajouter un petit mur, ouvrir archerie et écurie, et jouer archers puis cavalerie.",
+  "en": "Against a spearman rush, a Chamber of Commerce placed under the town center is safe; add a small wall, open archery range and stable, and play archers then cavalry.",
+  "tags": [
+   "français",
+   "chambre de commerce",
+   "piquiers",
+   "archers",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "wym4xRtG52k",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Tughlaq : ruée de lanciers dès le début",
+  "context": "Tughlaq, âge sombre, attaque précoce de lanciers",
+  "steps": [
+   "Envoyer les 6 premiers villageois sur le bois, l'un d'eux construit tout de suite la caserne",
+   "Utiliser l'éléphant de départ comme point de dépôt mobile, sans camp de bûcheron ni de mineur",
+   "Dès qu'il y a le bois de la maison, n'en garder que 2 au bois et envoyer les 3 autres sur la nourriture",
+   "Le bâtisseur de la caserne construit la maison ; point de ralliement du centre-ville sur la nourriture",
+   "Lancer le premier lancier immédiatement, puis un deuxième quoi qu'il arrive",
+   "Pour continuer les lanciers : ajouter des villageois à la nourriture, garder 2 au bois ; pour ajouter une tour, mettre un villageois de plus au bois et en envoyer un construire la tour",
+   "Pour arrêter : envoyer les 2 bûcherons sur l'or en gardant 52 de bois pour la maison vers 20 villageois"
+  ],
+  "fr": "Une attaque de lanciers qui retarde et déstabilise l'adversaire dès le début, pour un coût faible grâce à l'éléphant de départ qui évite de construire des camps.",
+  "en": "A spearman rush that delays and unsettles the opponent from the start, cheaply, since the starting elephant saves building drop sites.",
+  "tags": [
+   "tughlaq",
+   "lanciers",
+   "rush",
+   "éléphant",
+   "build order"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "wym4xRtG52k",
+  "channel": "Jeando Tutos",
+  "kind": "counter",
+  "title": "Tughlaq : contre qui ne pas faire la ruée de lanciers",
+  "context": "Tughlaq, âge sombre, choix du matchup",
+  "steps": [
+   "Ne jamais la faire contre Anglais ni Lancastre : leurs villageois tirent des flèches",
+   "Éviter contre Mongols : ils produisent des piquiers plus vite",
+   "Contre Rus, peu utile car ils prennent rarement de l'or au début, sauf pour brûler une cabane de chasse",
+   "Contre les autres civilisations, la ruée fonctionne"
+  ],
+  "fr": "La ruée de lanciers est à réserver aux civilisations dont les villageois ne tirent pas et qui ne sortent pas facilement des piquiers.",
+  "en": "Keep the spearman rush for civs whose villagers do not shoot and that cannot easily mass spearmen.",
+  "tags": [
+   "tughlaq",
+   "lanciers",
+   "anglais",
+   "lancastre",
+   "mongols",
+   "rus"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "wym4xRtG52k",
+  "channel": "Jeando Tutos",
+  "kind": "plan",
+  "title": "Tughlaq : enchaîner sur un fort dans la base adverse",
+  "context": "Tughlaq, âge sombre à féodal, suite de la ruée de lanciers",
+  "steps": [
+   "Garder les deux lanciers chez l'adversaire pour le gêner",
+   "Envoyer plusieurs villageois sur la pierre, de préférence dans sa base, en gardant au moins 4 villageois sur la nourriture",
+   "Construire le fort dans la base adverse (vers 5 min 40 dans l'exemple) avec le gouverneur qui produit gratuitement des guerriers émirs",
+   "Variante défensive : fort chez soi avec le gouverneur qui donne de la nourriture selon les maisons et fermes autour",
+   "Ensuite continuer à pousser (bois pour des bâtiments militaires, plus de nourriture) ou monter vite à l'âge III",
+   "Envoyer les guerriers émirs gratuits en continu, ils encaissent bien les flèches ; revenir de temps en temps dans l'aura du fort car ils s'affaiblissent hors de celle-ci"
+  ],
+  "fr": "Après la ruée, le fort posé chez l'adversaire arrive avant ses premières unités sérieuses et produit des guerriers émirs gratuits ; améliorer le fort en donne plus et le rend plus solide.",
+  "en": "After the rush, a fort placed in the enemy base lands before his first real units and produces free Emir warriors; upgrading the fort gives more of them and makes it sturdier.",
+  "tags": [
+   "tughlaq",
+   "fort",
+   "guerriers émirs",
+   "pierre",
+   "agression"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "7gA3k524W5M",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Héritage de Zhu Xi : Jardins de la méditation sur deux mines d'or",
+  "context": "Héritage de Zhu Xi contre Ottomans, carte Roi de la colline, âge féodal",
+  "steps": [],
+  "fr": "Poser les Jardins de la méditation sur une zone avec deux mines d'or : ils donnent d'un coup une grosse quantité d'or (640 dans l'exemple), au point de ne plus miner d'or de la partie. Prévoir de la nourriture en banque pour dépenser ce pic, ce qui est difficile à équilibrer.",
+  "en": "Place the Meditation Gardens on an area with two gold mines: they give a big burst of gold at once (640 in the example), to the point of never mining gold again. Keep food banked to spend that burst, which is hard to balance.",
+  "tags": [
+   "héritage de zhu xi",
+   "jardins de la méditation",
+   "or",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "7gA3k524W5M",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Héritage de Zhu Xi : monter vite face aux Ottomans",
+  "context": "Héritage de Zhu Xi contre Ottomans, âge sombre",
+  "steps": [],
+  "fr": "Avant de passer l'âge sans aucune défense, vérifier si l'Ottoman a fait une école militaire tôt : ses piquiers gratuits peuvent empêcher un passage d'âge aussi gourmand.",
+  "en": "Before aging up with no defense at all, check whether the Ottoman built an early military school: its free spearmen can stop such a greedy age-up.",
+  "tags": [
+   "héritage de zhu xi",
+   "ottomans",
+   "école militaire",
+   "piquiers"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "7gA3k524W5M",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Héritage de Zhu Xi : contre les sipahis ottomans",
+  "context": "Héritage de Zhu Xi contre Ottomans, âge des châteaux",
+  "steps": [],
+  "fr": "Contre un Ottoman qui sort beaucoup de sipahis, ajouter des piquiers ; la cavalerie lourde a été un mauvais choix dans cette partie perdue face à une armée ottomane bien plus grosse.",
+  "en": "Against an Ottoman massing sipahis, add spearmen; heavy cavalry was a poor choice in this lost game against a much larger Ottoman army.",
+  "tags": [
+   "héritage de zhu xi",
+   "ottomans",
+   "sipahis",
+   "piquiers",
+   "cavalerie lourde"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3cgAgZTFDbQ",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Héritage de Zhu Xi : Tour de Jiangnan contre un Macédonien en 2 TC",
+  "context": "Héritage de Zhu Xi contre Macédoniens, âge féodal à âge des châteaux",
+  "steps": [
+   "Choisir la Tour de Jiangnan si l'emplacement pour les Jardins de la méditation est mauvais",
+   "Ouvrir une caserne et faire des piquiers à cause de l'Hippodrome macédonien",
+   "Produire beaucoup d'unités : la tour donne des unités gratuites en plus de la production, même les éclaireurs du pro-scout la déclenchent",
+   "Si l'adversaire part en 2 TC, retirer les villageois de l'or et mettre plus de bois pour produire en masse (Chu Ko Nu, gardes du palais, cavalerie légère, béliers)",
+   "Faire la brouette, qui augmente aussi les taxes",
+   "Attaquer avec la masse d'armée et les béliers, puis monter à l'âge III avec l'Académie du mont Lu pour obtenir les technologies instantanément"
+  ],
+  "fr": "La Tour de Jiangnan crée des unités gratuites qui s'ajoutent à la production, ce qui punit très fort un adversaire gourmand en 2 TC.",
+  "en": "The Jiangnan Tower spawns free units on top of your production, which punishes a greedy 2 TC opponent very hard.",
+  "tags": [
+   "héritage de zhu xi",
+   "tour de jiangnan",
+   "chu ko nu",
+   "macédoniens",
+   "béliers"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "wshHbp5C4IY",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Dynastie Jin : les prairies bloquent les constructions",
+  "context": "Dynastie Jin, âge féodal, partie classée",
+  "steps": [],
+  "fr": "Les prairies empêchent de poser un centre-ville ou un poste avancé où l'on veut : anticiper l'emplacement du deuxième centre-ville près de l'or avant de construire les prairies.",
+  "en": "Pastures prevent placing a town center or outpost where you want: plan the second town center spot near gold before building pastures.",
+  "tags": [
+   "dynastie jin",
+   "prairies",
+   "centre-ville",
+   "placement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "wshHbp5C4IY",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Dynastie Jin : 2 TC puis masse de piquiers et de siège",
+  "context": "Dynastie Jin, âge féodal à âge des châteaux, contre un adversaire en âge III rapide",
+  "steps": [
+   "Partir en 2 TC",
+   "Utiliser les villageois à cheval pour la transition vers les fermes",
+   "Produire en masse des piquiers et des engins de siège, dont des nids d'abeilles améliorés",
+   "Faire la forge et la mobilité du siège, puis échanger les unités grâce à l'économie supérieure"
+  ],
+  "fr": "Contre un adversaire qui monte seul à l'âge III sans attaquer, le 2 TC Jin donne une économie bien supérieure qui permet de perdre des combats et de revenir avec une masse de piquiers et de siège.",
+  "en": "Against an opponent who goes to Castle alone without attacking, the Jin 2 TC yields a much stronger economy that lets you lose fights and come back with masses of spearmen and siege.",
+  "tags": [
+   "dynastie jin",
+   "2 tc",
+   "piquiers",
+   "nid d'abeilles",
+   "siège"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "jsMwD7Kz_1Q",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Setup économique long à éviter contre un 2 TC",
+  "context": "civilisation jouée non identifiée (nouvelle civilisation), contre Vikings en 2 TC, âge féodal",
+  "steps": [],
+  "fr": "Le setup avec beaucoup de maisons longues et de ruches paysannes est trop long et trop cher à faire d'un coup : il ne tient pas contre un adversaire en 2 TC et ne vaut que contre un adversaire qui attaque, en jouant défensif.",
+  "en": "The setup with many longhouses and peasant hives is too slow and too expensive to build all at once: it cannot keep up with a 2 TC opponent and only works against an aggressive one, playing defensively.",
+  "tags": [
+   "2 tc",
+   "vikings",
+   "économie",
+   "maisons longues"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "EDK75dgmTqM",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Lancastre : ruée de piquiers puis manoirs",
+  "context": "Lancastre contre Ordre du Dragon, carte Rivière aux reliques, âge sombre à féodal",
+  "steps": [
+   "Mettre 2 villageois au bois pour la maison et prendre le maximum de moutons",
+   "Produire des piquiers sans jamais s'arrêter",
+   "Vérifier si l'adversaire a construit un port",
+   "Passer l'âge, envoyer 3 villageois sur la pierre pour un manoir",
+   "Ajouter des archers contre ses piquiers et les seigneurs, qui augmentent de 20 % les points de vie des unités proches",
+   "Soigner l'armée, poser plusieurs manoirs sur cette carte où les ressources sont regroupées"
+  ],
+  "fr": "L'économie de Lancastre en début de partie supporte une production continue de piquiers ; ensuite les manoirs sont très forts sur une carte où toutes les ressources sont au même endroit.",
+  "en": "Lancaster's early economy supports nonstop spearman production; afterwards manors are very strong on a map where all resources are bunched together.",
+  "tags": [
+   "lancastre",
+   "piquiers",
+   "manoir",
+   "seigneurs",
+   "ordre du dragon"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "EDK75dgmTqM",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Lancastre contre Ordre du Dragon : survivre à la masse d'armée",
+  "context": "Lancastre contre Ordre du Dragon, âge féodal",
+  "steps": [
+   "Faire la résistance aux flèches : leurs archers ont surtout plus de vitesse d'attaque",
+   "Contre leurs hommes d'armes, faire la résistance de mêlée",
+   "Ne pas prendre de combats frontaux contre leur armée",
+   "Harceler en permanence avec les archers à distance pour qu'il ait peur de monter à l'âge III",
+   "Monter à l'âge III avant lui"
+  ],
+  "fr": "Les unités de l'Ordre du Dragon gagnent les combats frontaux une fois en nombre ; mieux vaut grignoter avec les archers et le devancer à l'âge III.",
+  "en": "Order of the Dragon units win frontal fights once massed; better to chip at them with archers and beat him to the Castle Age.",
+  "tags": [
+   "lancastre",
+   "ordre du dragon",
+   "archers",
+   "hommes d'armes",
+   "résistance"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Rus : nourriture de chasse en priorité pour la prime",
+  "context": "Rus, live « 2 jours 1 civ », fin 2026, âge sombre",
+  "steps": [],
+  "fr": "Prendre la nourriture sur sangliers, cerfs et moutons en priorité pour faire monter la prime de chasse ; une fois complétée, les baies et les fermes se récoltent plus vite. Si la carte n'a pas assez de chasse, envisager la Haute maison de commerce à l'âge III, qui fait apparaître des cerfs régulièrement.",
+  "en": "Take food from boar, deer and sheep first to raise the hunting bounty; once it is complete, berries and farms are gathered faster. If the map lacks hunt, consider the High Trade House in Castle, which spawns deer periodically.",
+  "tags": [
+   "rus",
+   "prime de chasse",
+   "sanglier",
+   "cerfs",
+   "haute maison de commerce"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Rus : camps de bûcheron sous une forteresse en bois ou le Kremlin",
+  "context": "Rus, live « 2 jours 1 civ », fin 2026, âge féodal",
+  "steps": [],
+  "fr": "Toujours construire les camps de bûcheron dans l'influence d'une forteresse en bois ou du Kremlin pour obtenir 20 % de bois déposé en plus.",
+  "en": "Always build lumber camps inside the influence of a Wooden Fortress or the Kremlin to get 20% more wood per drop-off.",
+  "tags": [
+   "rus",
+   "camp de bûcheron",
+   "forteresse en bois",
+   "kremlin"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Rus : placer les cabanes de chasse pour l'or",
+  "context": "Rus, live « 2 jours 1 civ », fin 2026, toute la partie",
+  "steps": [],
+  "fr": "Les arbres déjà coupés comptent pour l'or des cabanes de chasse : en construire au milieu d'une forêt rasée, et en ajouter près des forêts tout au long de la partie. Un arbre ne compte que pour une seule cabane, même si le jeu affiche le contraire. Le plafond est de 330, 375 puis 420 d'or par minute selon le rang de la prime.",
+  "en": "Already cut trees count for hunting cabin gold: build them in the middle of a cleared forest and keep adding them near forests all game. A tree counts for only one cabin, even if the game shows otherwise. The cap is 330, 375 then 420 gold per minute depending on bounty rank.",
+  "tags": [
+   "rus",
+   "cabane de chasse",
+   "or passif",
+   "forêt"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Rus : attirer le sanglier près d'une forêt",
+  "context": "Rus, live « 2 jours 1 civ », fin 2026, âge sombre et féodal",
+  "steps": [],
+  "fr": "Tirer le sanglier près d'une forêt et y poser la cabane de chasse : elle sert de dépôt pour la nourriture tout en générant de l'or grâce aux arbres.",
+  "en": "Lure the boar next to a forest and place the hunting cabin there: it serves as a food drop-off while generating gold from the trees.",
+  "tags": [
+   "rus",
+   "sanglier",
+   "cabane de chasse"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Rus : placer les cabanes selon le risque de ruée de lanciers",
+  "context": "Rus, live « 2 jours 1 civ », fin 2026, âge sombre",
+  "steps": [],
+  "fr": "Si l'adversaire peut faire une ruée de lanciers (par exemple Lancastre, Templiers), poser les cabanes de chasse sous le centre-ville ; sinon, les poser plus loin près des forêts pour générer plus d'or.",
+  "en": "If the opponent may spear rush (for example Lancaster, Templars), place hunting cabins under the town center; otherwise place them further out near forests to make more gold.",
+  "tags": [
+   "rus",
+   "cabane de chasse",
+   "lanciers",
+   "rush"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Rus : pas de cabanes de chasse si l'on part en 2 TC",
+  "context": "Rus, live « 2 jours 1 civ », fin 2026, âge sombre, 2 TC",
+  "steps": [],
+  "fr": "Les cabanes de chasse mettent 3 à 4 minutes à se rembourser et retardent le deuxième centre-ville. Si l'on sait dès le début qu'on va en 2 TC, ne pas les faire ; si l'on ne sait pas, les faire et poser le TC plus tard. Si l'on craint une ruée de lanciers sur une carte où les cabanes sont hors de portée du TC (Roi de la colline), partir en 2 TC sans cabanes, surtout si l'on pense gagner la fin de partie.",
+  "en": "Hunting cabins take 3 to 4 minutes to pay back and delay the second town center. If you know from the start you will go 2 TC, skip them; if unsure, build them and place the TC later. If you fear a spear rush on a map where cabins are out of TC range (King of the Hill), go 2 TC without cabins, especially if you expect to win the late game.",
+  "tags": [
+   "rus",
+   "2 tc",
+   "cabane de chasse",
+   "roi de la colline"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Rus : toujours un moine guerrier dans l'armée",
+  "context": "Rus, live « 2 jours 1 civ », fin 2026, âge féodal à impérial",
+  "steps": [],
+  "fr": "Un moine guerrier dans l'armée donne +3 de dégâts et +1 d'armure aux unités proches ; il n'a besoin de survivre que le temps du combat, et on peut en faire plusieurs. Le bonus est énorme sur les unités peu chères à faibles dégâts (archers, hommes d'armes, cavalerie légère) et sur les mangonneaux, car il s'applique à chaque projectile. Le moine est à cheval et suit la cavalerie.",
+  "en": "A warrior monk in the army gives nearby units +3 damage and +1 armor; it only needs to live through the fight, and you can make several. The bonus is huge on cheap low-damage units (archers, men-at-arms, light cavalry) and on mangonels, since it applies to each projectile. The monk is mounted and keeps up with cavalry.",
+  "tags": [
+   "rus",
+   "moine guerrier",
+   "archers",
+   "hommes d'armes",
+   "cavalerie légère",
+   "mangonneau"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Rus : soigner l'armée et la milice avec les moines",
+  "context": "Rus, live « 2 jours 1 civ », fin 2026, âge féodal et château",
+  "steps": [],
+  "fr": "Soigner toute l'armée avec les moines, et en particulier la milice, qui perd des points de vie avec le temps. La milice ne sert pas qu'à défendre : elle aide à prendre le contrôle de la carte, les reliques ou à agresser.",
+  "en": "Heal the whole army with monks, especially the militia, which loses health over time. The militia is not only for defense: it helps take map control, relics, or attack.",
+  "tags": [
+   "rus",
+   "milice",
+   "moines",
+   "soin",
+   "kremlin"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Rus : attendre l'âge III pour appeler la milice",
+  "context": "Rus, live « 2 jours 1 civ », fin 2026, Kremlin, âge féodal vers château",
+  "steps": [],
+  "fr": "Si l'on a le choix, attendre l'âge III pour appeler la milice du Kremlin afin qu'elle comprenne des unités en plus. Elle coûte environ 120 et peut aussi être relancée pour courir sur l'adversaire au moment où l'on arrive à l'âge III.",
+  "en": "If you can, wait for Castle Age to call the Kremlin militia so it includes extra units. It costs about 120 and can be called again to run at the opponent right as you reach Castle Age.",
+  "tags": [
+   "rus",
+   "milice",
+   "kremlin"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Rus : Porte dorée pour la pierre et Tourelle de château",
+  "context": "Rus, live « 2 jours 1 civ », fin 2026, âge féodal et château",
+  "steps": [],
+  "fr": "La Porte dorée peut échanger de l'or contre de la pierre : deux échanges donnent 300 de pierre, de quoi poser facilement un deuxième centre-ville, et un échange paie deux Tourelles de château. Cette amélioration de poste avancé (75 de pierre) double par exemple les dégâts de flèche contre une cavalerie lourde à 4 d'armure ; à prendre quand il faut défendre.",
+  "en": "The Golden Gate can trade gold for stone: two trades give 300 stone, enough to drop a second town center easily, and one trade pays for two Castle Turrets. That outpost upgrade (75 stone) for example doubles arrow damage against heavy cavalry with 4 armor; get it when you must defend.",
+  "tags": [
+   "rus",
+   "porte dorée",
+   "tourelle de château",
+   "pierre",
+   "2 tc"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Rus : Kremlin ou Porte dorée à l'âge féodal",
+  "context": "Rus, live « 2 jours 1 civ », fin 2026, choix du monument de l'âge II",
+  "steps": [],
+  "fr": "Le Kremlin convient dans la grande majorité des cas. La Porte dorée est intéressante si l'on ne craint pas d'agression ou si l'on veut faire l'Éclaireur professionnel.",
+  "en": "The Kremlin fits most games. The Golden Gate is worth it if you do not fear aggression or if you want Professional Scouts.",
+  "tags": [
+   "rus",
+   "kremlin",
+   "porte dorée",
+   "éclaireur professionnel"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Rus : analyser la carte pour placer le Kremlin",
+  "context": "Rus, live « 2 jours 1 civ », fin 2026, âge féodal",
+  "steps": [],
+  "fr": "Bien lire la carte pour poser le Kremlin sur des ressources importantes (cerfs, sanglier, or, bois). Sur une carte avec sanglier, cerfs et grosse mine d'or, ne pas hésiter à le poser loin et agressivement ; il protège la zone et sa milice défend aussi la base principale. Les forteresses en bois (1750 points de vie) complètent la défense.",
+  "en": "Read the map to place the Kremlin on key resources (deer, boar, gold, wood). On a map with boar, deer and a big gold mine, do not hesitate to place it far and aggressively; it secures the area and its militia also defends the main base. Wooden Fortresses (1750 HP) complete the defense.",
+  "tags": [
+   "rus",
+   "kremlin",
+   "forteresse en bois",
+   "placement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Rus : trois éclaireurs et un circuit fixe pour les moutons",
+  "context": "Rus, live « 2 jours 1 civ », fin 2026, âge sombre",
+  "steps": [],
+  "fr": "Faire deux ou trois éclaireurs tôt grâce aux cabanes de chasse : un part en attaque, les deux autres couvrent son côté de carte, ce qui sécurise environ les trois quarts des moutons. Un éclaireur peut passer ses moutons à un autre pour repartir plus vite. Inutile sur une carte où l'on ne peut pas tout couvrir.",
+  "en": "Make two or three scouts early from hunting cabins: one goes on offense, the other two cover your side, which secures about three quarters of the sheep. A scout can hand its sheep to another to leave sooner. Pointless on a map where you cannot cover everything.",
+  "tags": [
+   "rus",
+   "éclaireurs",
+   "moutons",
+   "scouting"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Rus : Éclaireur professionnel avec 7 ou 8 éclaireurs",
+  "context": "Rus, live « 2 jours 1 civ », fin 2026, âge sombre et féodal, Porte dorée",
+  "steps": [
+   "Produire rapidement 7 à 8 éclaireurs depuis les cabanes de chasse",
+   "Pendant la recherche d'Éclaireur professionnel, aller brûler un bâtiment adverse (une citerne byzantine, une mine malienne), de préférence en construction",
+   "Écarter ou voler le troupeau de cerfs adverse si aucune unité ne le protège ; impossible s'il a un piquier (par exemple le piquier gratuit des Vikings)",
+   "Garder des cavaliers lourds pour protéger les éclaireurs contre la cavalerie adverse",
+   "Prévoir la suite : sans fermes ni installation, il faut des reliques et un timing"
+  ],
+  "fr": "Un build difficile mais fort, notamment contre un adversaire en 2 TC : il le prive de nourriture et force des réactions. Voler les cerfs adverses reste risqué et doit être jugé à chaque partie.",
+  "en": "A hard but strong build, notably against a 2 TC opponent: it starves him of food and forces reactions. Stealing enemy deer stays risky and must be judged every game.",
+  "tags": [
+   "rus",
+   "éclaireur professionnel",
+   "éclaireurs",
+   "cerfs",
+   "byzantins"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Rus : âge III rapide avec Kremlin agressif",
+  "context": "Rus contre Macédoniens, live « 2 jours 1 civ », fin 2026, âge féodal à château",
+  "steps": [
+   "Poser les cabanes de chasse un peu en dehors du TC si l'on ne craint pas de ruée de lanciers",
+   "Poser le Kremlin loin, sur sanglier, cerfs et grosse mine d'or",
+   "Ajouter une deuxième forteresse en bois pour protéger les villageois",
+   "Faire deux ou trois cavaliers lourds pour empêcher les incursions",
+   "Monter à l'âge III, puis appeler la milice et attaquer",
+   "Jouer cavalerie pour le contrôle de la carte : reliques, sites sacrés, ressources ; ne pas oublier la Force morale des boyards"
+  ],
+  "fr": "Un mélange d'agression à l'âge féodal et d'âge III rapide : le Kremlin rend le joueur Rus presque impossible à tuer pendant qu'il monte, et le contrôle de carte donne reliques et sites sacrés.",
+  "en": "A mix of Feudal aggression and fast Castle: the Kremlin makes the Rus player nearly unkillable while aging up, and map control yields relics and sacred sites.",
+  "tags": [
+   "rus",
+   "kremlin",
+   "âge iii rapide",
+   "cavalerie lourde",
+   "milice"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Rus : Abbaye de la Trinité plutôt que Haute maison de commerce",
+  "context": "Rus, live « 2 jours 1 civ », fin 2026, choix du monument de l'âge III",
+  "steps": [],
+  "fr": "L'Abbaye de la Trinité est le meilleur monument de l'âge III : moines guerriers moitié prix avec des technologies spéciales. La Haute maison de commerce ne se justifie que s'il manque de la chasse pour atteindre le rang maximal de prime.",
+  "en": "The Abbey of the Trinity is the best Castle landmark: half-price warrior monks with special technologies. The High Trade House is only justified if you lack hunt to reach the max bounty rank.",
+  "tags": [
+   "rus",
+   "abbaye de la trinité",
+   "haute maison de commerce",
+   "moine guerrier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Rus : préparer et gagner la fin de partie",
+  "context": "Rus, live « 2 jours 1 civ », fin 2026, âge des châteaux à impérial",
+  "steps": [
+   "Continuer à poser des cabanes de chasse partout pour l'or passif",
+   "Garder reliques et sites sacrés",
+   "Quand la nourriture manque, acheter de la nourriture avec l'or en trop à la Porte dorée et faire des fermes",
+   "Produire des moines guerriers sans arrêt",
+   "Passer ensuite aux streltsy, avec infanterie et siège si besoin"
+  ],
+  "fr": "Avec l'Abbaye de la Trinité, la prime de chasse et les cabanes au maximum, l'économie Rus est difficile à égaler et l'armée devient très forte : il ne faut pas craindre la fin de partie, à condition de la préparer.",
+  "en": "With the Abbey of the Trinity, max hunting bounty and max cabins, the Rus economy is hard to match and the army gets very strong: do not fear the late game, as long as you prepare it.",
+  "tags": [
+   "rus",
+   "fin de partie",
+   "cabane de chasse",
+   "streltsy",
+   "moine guerrier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Rus contre Byzantins : âge III rapide et hommes d'armes",
+  "context": "Rus contre Byzantins, live « 2 jours 1 civ », fin 2026, âge féodal à château",
+  "steps": [
+   "Avec l'Éclaireur professionnel, brûler une citerne et voler son troupeau de cerfs",
+   "Ne pas faire de cavalerie lourde s'il a déjà des piquiers",
+   "Faire des hommes d'armes avec des moines guerriers : ils battent ses archers longs, sa cavalerie légère et ses piquiers de l'âge féodal",
+   "Garder des unités en patrouille sur la nourriture pour tuer ses cataphractes",
+   "Une fois qu'il est à l'âge III, passer aux arbalétriers, hommes d'armes et cavalerie légère"
+  ],
+  "fr": "Le Byzantin est un peu faible pour monter en âge : le gêner tôt puis jouer des hommes d'armes boostés par les moines. Les archers montés ne sont pas nécessaires, les arbalétriers suffisent.",
+  "en": "The Byzantine is a bit weak at aging up: harass him early then play men-at-arms buffed by monks. Horse archers are unnecessary, crossbowmen are enough.",
+  "tags": [
+   "rus",
+   "byzantins",
+   "hommes d'armes",
+   "moine guerrier",
+   "arbalétriers"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Rus contre Templiers : options après une ruée de lanciers",
+  "context": "Rus contre Templiers, live « 2 jours 1 civ », fin 2026, âge féodal",
+  "steps": [
+   "Poser les cabanes de chasse sous le TC, une ruée de lanciers est possible",
+   "Éviter l'âge III rapide gourmand : la partie a été perdue ainsi",
+   "Poser le Kremlin sur la pierre pour sécuriser un deuxième centre-ville",
+   "Ou jouer l'âge féodal avec la Porte dorée et attaquer avec chevaliers et archers montés",
+   "Empêcher son pèlerinage et le garder enfermé, car le Templier est fort en fin de partie"
+  ],
+  "fr": "Après une ruée de lanciers templière, l'âge III rapide manque de nourriture et laisse le contrôle de carte. Les pistes proposées (à tester) : 2 TC protégé par le Kremlin sur la pierre, ou pression à l'âge féodal.",
+  "en": "After a Templar spear rush, fast Castle lacks food and gives away map control. Suggested options (to be tested): 2 TC covered by a Kremlin on stone, or Feudal pressure.",
+  "tags": [
+   "rus",
+   "templiers",
+   "lanciers",
+   "kremlin",
+   "chevaliers",
+   "archers montés"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Rus contre Vikings : 2 TC sans cabanes",
+  "context": "Rus contre Vikings, live « 2 jours 1 civ », fin 2026, âge sombre à château",
+  "steps": [
+   "Ne pas faire les cabanes de chasse : la plupart des Vikings font une ruée de lanciers et brûler des cabanes leur fait avancer leur bonus",
+   "Aller chercher la pierre et poser le deuxième centre-ville",
+   "Jouer cavalerie lourde et piquiers à l'âge féodal",
+   "Contre les berserkers, passer aux hommes d'armes et archers montés",
+   "Viser la fin de partie plutôt que les combats précoces"
+  ],
+  "fr": "Contre les Vikings, partir en 2 TC sans cabanes et viser la fin de partie semble le plus sûr, même si une seule partie ne permet pas de conclure.",
+  "en": "Against Vikings, going 2 TC without cabins and aiming for the late game seems safest, though one game is not enough to be sure.",
+  "tags": [
+   "rus",
+   "vikings",
+   "2 tc",
+   "berserkers",
+   "hommes d'armes"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Rus contre Ottomans sur Roi de la colline",
+  "context": "Rus contre Ottomans, carte Roi de la colline, live « 2 jours 1 civ », fin 2026, âge féodal à château",
+  "steps": [
+   "Pas de cabanes de chasse au début : elles sont hors de portée du TC et l'Ottoman a des piquiers",
+   "Envoyer 4 à 5 villageois sur la pierre et poser le deuxième centre-ville vers 5 minutes",
+   "Fermer la base avec quelques murs entre montagnes et forêts",
+   "Jouer hommes d'armes plutôt que cavalerie face aux janissaires, puis archers",
+   "Ajouter des cabanes de chasse ensuite, appeler la milice et des tours au milieu",
+   "Surveiller le timing du site sacré au centre"
+  ],
+  "fr": "Roi de la colline est la meilleure carte pour Rus : Kremlin et milice pour le centre, bonnes forêts pour les cabanes, et goulets faciles à murer en 2 TC.",
+  "en": "King of the Hill is the best map for Rus: Kremlin and militia for the center, good forests for cabins, and easy chokes to wall when going 2 TC.",
+  "tags": [
+   "rus",
+   "ottomans",
+   "roi de la colline",
+   "hommes d'armes",
+   "janissaires",
+   "2 tc"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Rus contre une masse d'éléphants légers",
+  "context": "Rus, âge des châteaux, contre une armée d'éléphants légers",
+  "steps": [
+   "Faire piquiers et streltsy",
+   "Ajouter de la cavalerie légère car l'adversaire ajoutera des archers",
+   "Garder des moines guerriers dans l'armée"
+  ],
+  "fr": "Contre une masse d'éléphants légers, une base de piquiers et de streltsy, complétée par la cavalerie légère contre les archers qui suivront.",
+  "en": "Against massed light elephants, a core of spearmen and streltsy, plus light cavalry against the archers that will follow.",
+  "tags": [
+   "rus",
+   "éléphants légers",
+   "piquiers",
+   "streltsy",
+   "cavalerie légère"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Rus contre Tughlaq qui s'enferme",
+  "context": "Rus contre Tughlaq, âge des châteaux à impérial",
+  "steps": [
+   "Monter rapidement à l'âge III et prendre toutes les reliques",
+   "Garder le contrôle de la carte",
+   "Aller à l'âge impérial plus vite que lui grâce à une meilleure économie",
+   "Détruire ses forts avec des canons"
+  ],
+  "fr": "Le Tughlaq défensif pose des forts partout mais avance moins vite dans les technologies ; le Rus peut le dépasser à condition de contrôler la carte.",
+  "en": "A defensive Tughlaq builds forts everywhere but techs slower; Rus can outpace him as long as it controls the map.",
+  "tags": [
+   "rus",
+   "tughlaq",
+   "reliques",
+   "canons"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Construire les fermes une par une avec un villageois chacune",
+  "context": "toutes civilisations, transition vers les fermes",
+  "steps": [],
+  "fr": "Mettre plusieurs fermes en file avec Maj autour du moulin, puis finir par un clic droit sur le moulin : les villageois s'arrêtent chacun sur une ferme dès qu'elle est construite au lieu de tout bâtir avant de travailler.",
+  "en": "Queue several farms with Shift around the mill, then end with a right-click on the mill: villagers each stop on a farm as soon as it is built instead of building everything before working.",
+  "tags": [
+   "fermes",
+   "moulin",
+   "raccourci",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "o7pWnrQBKV0",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Rus : convertir les bateaux selon les besoins",
+  "context": "Rus, live « 2 jours 1 civ », fin 2026, cartes aquatiques",
+  "steps": [],
+  "fr": "Sur les cartes d'eau, construire des bateaux de transport et les transformer en bateaux de pêche : plus cher, mais on obtient vite beaucoup de bateaux. Une fois le contrôle de la mer gagné, transformer les bateaux de guerre en navires économiques.",
+  "en": "On water maps, build transport ships and convert them into fishing ships: more expensive, but you get many boats quickly. Once you win naval control, convert warships into economic ships.",
+  "tags": [
+   "rus",
+   "bateaux",
+   "pêche",
+   "eau"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]
