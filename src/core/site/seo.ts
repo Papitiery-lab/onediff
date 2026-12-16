@@ -55,6 +55,7 @@ type SeoKey =
   | "civs"
   | "boards"
   | "encyclopedia"
+  | "aoe4Basics"
   | "tools"
   | "videos"
   | "esport"

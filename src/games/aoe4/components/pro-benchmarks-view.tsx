@@ -1,4 +1,6 @@
+import { Link } from "@/i18n/navigation";
 import { civLabel, formatTime } from "@/games/aoe4/aoe4world/labels";
+import { basicsHref, THEME_LABEL, themeForWeakPoint } from "@/games/aoe4/tips/tags";
 import {
   markRows,
   PRO_BENCHMARKS_INFO,
@@ -154,7 +156,16 @@ export function ProBenchmarksView({
       {workOn.length > 0 && (
         <p className="text-sm">
           {lang === "en" ? "To work on: " : "À travailler : "}
-          {workOn.map((r) => LABEL[r.key][lang].toLowerCase()).join(", ")}.
+          {workOn.map((r) => LABEL[r.key][lang].toLowerCase()).join(", ")}.{" "}
+          {(() => {
+            const theme = workOn.map((r) => themeForWeakPoint(r.key)).find(Boolean);
+            return theme ? (
+              <Link href={basicsHref(theme)} className="font-medium text-brand-text underline-offset-4 hover:underline">
+                {lang === "en" ? "The basics: " : "Les bases : "}
+                {THEME_LABEL[theme][lang].toLowerCase()}
+              </Link>
+            ) : null;
+          })()}
         </p>
       )}
       {schools && (

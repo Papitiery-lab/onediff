@@ -8,7 +8,7 @@ import { Suspense } from "react";
 import { ExternalLink } from "lucide-react";
 import { buildUrl, getBuild, type Aoe4GuidesError } from "@/games/aoe4/aoe4guides/client";
 import { ageName } from "@/games/aoe4/data/catalog";
-import { AGES, civCodeLabel, mapLabel } from "@/games/aoe4/aoe4guides/civs";
+import { AGES, CIVS, civCodeLabel, isCivCode, mapLabel } from "@/games/aoe4/aoe4guides/civs";
 import { buildStyle, styleLabel, styleOf } from "@/games/aoe4/aoe4guides/styles";
 import { CivFlag } from "@/games/aoe4/components/civ-flag";
 import { formatSeconds } from "@/games/aoe4/aoe4guides/rich-text";
@@ -140,9 +140,16 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
         </Link>
         <h1 className="h1-sm">{b.title}</h1>
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
-          <CivFlag code={b.civ} />
+          {isCivCode(b.civ) ? (
+            <Link href={`/aoe4/encyclopedie/civilisations/${CIVS[b.civ].slug}`} className="inline-flex min-h-6 items-center gap-2 font-medium text-foreground hover:text-brand-text">
+              <CivFlag code={b.civ} />
+              {civCodeLabel(b.civ, lang)}
+            </Link>
+          ) : (
+            <CivFlag code={b.civ} />
+          )}
           <span aria-hidden className={`inline-block size-3 ${styleOf(buildStyle(b)).swatch}`} />
-          {[civCodeLabel(b.civ, lang), styleLabel(buildStyle(b), lang), mapLabel(b.map, lang), b.season?.replace(/^Season/i, pick(lang, "Saison", "Season")), b.author && `${pick(lang, "par", "by")} ${b.author}`]
+          {[isCivCode(b.civ) ? null : civCodeLabel(b.civ, lang), styleLabel(buildStyle(b), lang), mapLabel(b.map, lang), b.season?.replace(/^Season/i, pick(lang, "Saison", "Season")), b.author && `${pick(lang, "par", "by")} ${b.author}`]
             .filter(Boolean)
             .join(" · ")}
         </p>
