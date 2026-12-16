@@ -631,24 +631,6 @@
     "video": "E0DDVV1gn-A",
     "channel": "Beastyqt",
     "kind": "tip",
-    "title": "Meditation Gardens : où et sur quoi",
-    "context": "Héritage de Zhu Xi, âge sombre, janv. 2026",
-    "steps": [],
-    "fr": "Il vaut la peine d'aller loin pour bien placer le jardin, car il produit pendant toute la partie. Priorité à la nourriture, puis l'or, puis la pierre, le bois en dernier ; la pierre permet de semer des tours entièrement améliorées, très pénibles pour l'adversaire.",
-    "en": "It is worth going far to place the garden well, since it produces all game long. Food first, then gold, then stone, wood last; stone lets you sprinkle fully upgraded towers that are very annoying for the opponent.",
-    "tags": [
-      "meditation gardens",
-      "landmark",
-      "tour",
-      "pierre"
-    ],
-    "level": "mid",
-    "verif": "ok"
-  },
-  {
-    "video": "E0DDVV1gn-A",
-    "channel": "Beastyqt",
-    "kind": "tip",
     "title": "Pas de gourmandise avec un moulin exposé",
     "context": "Héritage de Zhu Xi contre civs agressives en féodal, janv. 2026",
     "steps": [],
@@ -864,40 +846,6 @@
       "pagode",
       "reliques",
       "écurie"
-    ],
-    "level": "high",
-    "verif": "ok"
-  },
-  {
-    "video": "E0DDVV1gn-A",
-    "channel": "Beastyqt",
-    "kind": "tip",
-    "title": "Ouverture sur cerfs : rééquilibrer pour les impôts",
-    "context": "Héritage de Zhu Xi, âge sombre, janv. 2026",
-    "steps": [],
-    "fr": "Les chasseurs de cerfs portent plus par dépôt, donc déposent moins souvent et rapportent moins d'impôts. Compenser par exemple avec 6 villageois en nourriture et 4 à l'or.",
-    "en": "Deer hunters carry more per trip, so they drop off less often and yield less tax gold. Compensate for example with 6 villagers on food and 4 on gold.",
-    "tags": [
-      "impôts",
-      "cerfs",
-      "or"
-    ],
-    "level": "high",
-    "verif": "ok"
-  },
-  {
-    "video": "E0DDVV1gn-A",
-    "channel": "Beastyqt",
-    "kind": "tip",
-    "title": "Impôts sans miner d'or",
-    "context": "Héritage de Zhu Xi, âge sombre, janv. 2026",
-    "steps": [],
-    "fr": "Chaque dépôt donne de l'or d'impôt, même pour une petite charge, et rechercher une technologie en rapporte aussi selon son coût. Certaines ouvertures, notamment en 2 TC, mettent tout le monde en nourriture et forcent les dépôts au lieu de miner l'or.",
-    "en": "Every drop-off yields tax gold even with a small load, and researching a tech also yields some based on its cost. Some openings, notably 2 TC, put everyone on food and force drop-offs instead of mining gold.",
-    "tags": [
-      "impôts",
-      "dépôt",
-      "2 tc"
     ],
     "level": "high",
     "verif": "ok"
