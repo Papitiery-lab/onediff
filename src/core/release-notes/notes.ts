@@ -29,7 +29,6 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
-          b("Les conseils tirés des vidéos de créateurs passent de 2 919 à 3 066, avec de nouvelles vidéos de Jeanne d'Arc et de ves_aoe.", "Tips taken from creator videos grow from 2,919 to 3,066, with new videos from Jeanne d'Arc and ves_aoe."),
           b("L'analyse de partie s'ouvre sur les joueurs et le tableau de fin de partie, avec des onglets collants : Joueurs, Économie, Combats, Builds.", "The game analysis opens on the players and the end-of-game table, with sticky tabs: Players, Economy, Fights, Builds."),
         ],
       },
