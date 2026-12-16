@@ -33,7 +33,7 @@ export function FilterLinks({
             )}
           >
             {i.icon}
-            <span className={i.iconOnly ? "sr-only" : undefined}>{i.label}</span>
+            <span className={i.iconOnly ? "sr-only" : "max-w-[60vw] truncate"}>{i.label}</span>
           </Link>
         );
       })}

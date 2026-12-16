@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Téléphone", "Phone"),
+        items: [
+          b("« Mes parties » ne se dézoome plus sur Android quand tu as plusieurs comptes.", "\"My games\" no longer zooms out on Android when you have several accounts."),
+        ],
+      },
+      {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
           b("Encyclopédie : les variantes d'une même fiche (civilisation, âge) ne sont plus comptées comme des pages à part par Google. Le serveur est aussi un peu plus robuste et mieux surveillé.", "Encyclopedia: variants of the same page (civilization, age) are no longer counted by Google as separate pages. The server is also a bit sturdier and better monitored."),
