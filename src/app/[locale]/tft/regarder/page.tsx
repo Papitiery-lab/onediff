@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { autoSeo } from "@/core/site/seo";
 import { ArrowUpRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
@@ -8,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { tftLiveStreams } from "@/games/tft/watch/live";
 
 export async function generateMetadata() {
-  return { title: (await getTranslations("Tft"))("watchTitle") };
+  return autoSeo("/tft/regarder", (await getTranslations("Tft"))("watchTitle"));
 }
 
 const chip = (on: boolean) =>

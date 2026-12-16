@@ -25,7 +25,7 @@ import { getTranslations, getLocale } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import type { Lang } from "@/i18n/format";
 
-export const generateMetadata = pageTitle("production");
+export const generateMetadata = pageTitle("production", { path: "/aoe4/outils/production" });
 
 /**
  * Units and economy upgrades of one civilization at one age. The full data.aoe4world lists are large:

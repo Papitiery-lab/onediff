@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { seoMetadata } from "@/core/site/seo";
 import { NOTES } from "@/core/release-notes/notes";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("ReleaseNotes");
-  return { title: t("title"), description: t("intro") };
+  return seoMetadata({ path: "/notes-de-version", locale: await getLocale(), title: t("title"), description: t("intro").slice(0, 155) });
 }
 
 /** Release notes: one card per important merge, written for players (data in src/core/release-notes/notes.ts). */

@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { autoSeo } from "@/core/site/seo";
 import { getLocale, getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import type { Lang } from "@/i18n/format";
@@ -9,7 +10,7 @@ import { TalentSim } from "@/games/wow/components/talent-sim";
 import { WowSources } from "@/games/wow/components/wow-parts";
 
 export async function generateMetadata() {
-  return { title: (await getTranslations("Wow"))("talentsPageTitle") };
+  return autoSeo("/wow/talents", (await getTranslations("Wow"))("talentsPageTitle"));
 }
 
 type Sp = Record<string, string | string[] | undefined>;

@@ -1,10 +1,11 @@
 import { getTranslations } from "next-intl/server";
+import { autoSeo } from "@/core/site/seo";
 import { ClassGrid } from "@/games/wow/components/class-grid";
 import { pvpHref } from "@/games/wow/classes";
 import { WowSources } from "@/games/wow/components/wow-parts";
 
 export async function generateMetadata() {
-  return { title: (await getTranslations("Wow"))("pvpTopTitle") };
+  return autoSeo("/wow/pvp/specs", (await getTranslations("Wow"))("pvpTopTitle"));
 }
 
 /** The class grid of the PvP side: one tap on a spec opens its best players and build in Solo Shuffle. Static, nothing fetched. */

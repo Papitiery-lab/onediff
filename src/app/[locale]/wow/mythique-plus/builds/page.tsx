@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { autoSeo } from "@/core/site/seo";
 import { getTranslations } from "next-intl/server";
 import { ChevronLeft } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -13,7 +14,7 @@ import { WowSources } from "@/games/wow/components/wow-parts";
 import { getLocale } from "next-intl/server";
 
 export async function generateMetadata() {
-  return { title: (await getTranslations("Wow"))("topTitle") };
+  return autoSeo("/wow/mythique-plus/builds", (await getTranslations("Wow"))("topTitle"));
 }
 
 type SP = Promise<Record<string, string | string[] | undefined>>;

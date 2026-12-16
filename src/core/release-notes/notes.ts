@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Age of Empires IV", "Age of Empires IV"),
+        items: [
+          b("L'analyse de partie s'ouvre sur les joueurs et le tableau de fin de partie, avec des onglets collants : Joueurs, Économie, Combats, Builds.", "The game analysis opens on the players and the end-of-game table, with sticky tabs: Players, Economy, Fights, Builds."),
+        ],
+      },
+      {
         title: b("En-tête", "Header"),
         items: [
           b("Le bouton « Jeux » et la loupe n'ont plus d'encadré : un fond léger apparaît seulement au survol.", "The \"Games\" button and the search icon no longer have a frame: a light background shows only on hover."),
@@ -53,6 +59,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
+          b("E-sport : les tournois de start.gg s'ajoutent à ceux de Liquipedia, sans doublon : un tournoi déjà connu du wiki n'apparaît qu'une fois. Les petites coupes communautaires (8 joueurs et plus) s'ouvrent sur start.gg.", "Esports: start.gg tournaments join Liquipedia's, with no duplicates: a tournament the wiki already lists shows up once. Small community cups (8 players or more) open on start.gg."),
           b("Analyse de partie : les armées par âge deviennent un tableau. À chaque âge, tu vois l'armée d'en face, ce que chaque joueur a produit (en %), l'armée idéale de sa civ contre elle, et la part de son armée qui tient l'échange.", "Match analysis: armies by age become a table. At each age you see the enemy army, what each player built (in %), their civ's ideal army against it, and the share of their army that holds the trade."),
           b("Compte : une case « Profil public » sur tes comptes vérifiés. Cochée, ton profil peut apparaître sur Google avec tes parties et tes statistiques ; décochée, il reste caché des moteurs de recherche.", "Account: a \"Public profile\" switch on your verified accounts. On, your profile can show up on Google with your games and statistics; off, it stays hidden from search engines."),
           b("Objectifs de la semaine : 1DIFF les choisit toujours pour toi, mais tu peux maintenant cocher jusqu'à 3 objectifs dans une liste. Ils restent sur ton compte d'une semaine à l'autre. Nouveaux objectifs au choix : note 1DIFF, MVP de l'équipe, part de l'impact, titre « L'agresseur », Féodal plus tôt, centre-ville sans temps mort, aucun villageois perdu avant 10:00, moins de villageois perdus sur la partie, dépenser ce que tu récoltes.", "Weekly goals: 1DIFF still picks them for you, but you can now tick up to 3 goals from a list. They stay on your account from week to week. New goals to pick: 1DIFF rating, team MVP, share of the impact, the \"Aggressor\" title, earlier Feudal, a town center that never idles, no villager lost before 10:00, fewer villagers lost in the game, spending what you gather."),

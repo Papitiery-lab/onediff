@@ -83,3 +83,27 @@ export async function seoPage(key: SeoKey, path: string): Promise<Metadata> {
   const [locale, t] = await Promise.all([getLocale(), getTranslations("Seo")]);
   return seoMetadata({ path, locale, title: t(`${key}.title`), description: t(`${key}.description`), absoluteTitle: key === "home" });
 }
+
+const GAME_BLURB: Record<string, { fr: string; en: string }> = {
+  aoe4: { fr: "stats, analyses et outils pour progresser sur Age of Empires IV", en: "stats, analysis and tools to improve at Age of Empires IV" },
+  dow4: { fr: "unités, tier lists et guides de Dawn of War IV", en: "Dawn of War IV units, tier lists and guides" },
+  sc2: { fr: "ladder, joueurs, unités et e-sport de StarCraft II", en: "StarCraft II ladder, players, units and esports" },
+  hots: { fr: "héros, talents, cartes et e-sport de Heroes of the Storm", en: "Heroes of the Storm heroes, talents, maps and esports" },
+  "pokemon-champions": { fr: "méta, équipes et outils de Pokémon Champions", en: "Pokémon Champions meta, teams and tools" },
+  wow: { fr: "Mythique+, JcJ, guides et e-sport de World of Warcraft", en: "World of Warcraft Mythic+, PvP, guides and esports" },
+  lol: { fr: "champions, objets, tier lists et e-sport de League of Legends", en: "League of Legends champions, items, tier lists and esports" },
+  tft: { fr: "champions, traits et objets de Teamfight Tactics", en: "Teamfight Tactics champions, traits and items" },
+};
+
+/**
+ * For pages that only set a title: adds the canonical address, the French and English versions, and a description of
+ * its own (the title plus what the game's section holds) instead of the one every page shared (audit 16/12).
+ */
+export async function autoSeo(path: string, title: string): Promise<Metadata> {
+  const locale = await getLocale();
+  const lang = locale === "en" ? "en" : "fr";
+  const blurb = GAME_BLURB[path.split("/")[1]]?.[lang];
+  const tail = lang === "en" ? "Free, no ads, on 1DIFF." : "Gratuit, sans pub, sur 1DIFF.";
+  const base = blurb ? `${title.slice(0, 60)} : ${blurb}. ${tail}` : `${title.slice(0, 80)}. ${tail}`;
+  return seoMetadata({ path, locale, title, description: base.length > 155 ? `${base.slice(0, 152).trimEnd()}…` : base });
+}
