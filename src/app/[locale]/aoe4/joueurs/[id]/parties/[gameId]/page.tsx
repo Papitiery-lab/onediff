@@ -397,7 +397,7 @@ async function Analysis({
                       <Link
                         key={r.profileId}
                         href={`/aoe4/joueurs/${routeId}/parties/${gameId}${r.profileId === routeId ? "" : `?pov=${r.profileId}`}`}
-                        className={`flex items-center gap-3 rounded-xl border border-l-4 bg-card px-3 py-2.5 transition-colors hover:border-foreground ${mine ? "border-brand" : "border-border"} ${mineSide ? "border-l-brand" : "border-l-info"}`}
+                        className={`flex min-w-0 items-center gap-3 rounded-xl border border-l-4 bg-card px-3 py-2.5 transition-colors hover:border-foreground ${mine ? "border-brand" : "border-border"} ${mineSide ? "border-l-brand" : "border-l-info"}`}
                       >
                         <RatingWhy axes={r.axes} align="left">
                           <RatingBadge score={r.score} short={r.short} />
