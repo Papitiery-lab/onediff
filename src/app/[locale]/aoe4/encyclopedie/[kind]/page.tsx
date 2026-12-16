@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { autoSeo } from "@/core/site/seo";
 import { Autocomplete } from "@/components/common/autocomplete";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -24,7 +25,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[locale]/aoe4/encyclopedie/[kind]">) {
   const { kind } = await params;
   const t = await getTranslations("Aoe4Enc");
-  return { title: isKind(kind) ? t("metaTitle", { kind: t(`kind${kind}`) }) : t("metaTitleHub") };
+  return autoSeo(`/aoe4/encyclopedie/${isKind(kind) ? kind : ""}`.replace(/\/$/, ""), isKind(kind) ? t("metaTitle", { kind: t(`kind${kind}`) }) : t("metaTitleHub"));
 }
 
 async function List({ kind, searchParams }: { kind: Kind; searchParams: Promise<Search> }) {
