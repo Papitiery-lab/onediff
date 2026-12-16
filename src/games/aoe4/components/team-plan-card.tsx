@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { CHANCE_AHEAD, CHANCE_BEHIND, type PlanView, type PlayerView } from "@/games/aoe4/tools/plan-view";
+import type { PlanView, PlayerView } from "@/games/aoe4/tools/plan-view";
+import { CHANCE_AHEAD, CHANCE_BEHIND } from "@/games/aoe4/tools/plan-chance";
 import { cn } from "@/lib/utils";
 
 // Game plan card, shared by the composition tool, the live game page and the player profile.

@@ -19,6 +19,7 @@ import { MAPS, mapSheet } from "@/games/aoe4/maps/maps";
 import { mapSheetHref } from "@/games/aoe4/maps/map-in-game";
 import { proInsightsFor } from "@/games/aoe4/analysis/pro-insights";
 import { planAdvice } from "@/games/aoe4/tools/plan-advice";
+import { CHANCE_AHEAD, CHANCE_BEHIND } from "@/games/aoe4/tools/plan-chance";
 import { briefing, type BriefLine } from "@/games/aoe4/tools/briefing";
 import sampleData from "@/games/aoe4/tools/data/team-sample.json";
 import {
@@ -104,10 +105,6 @@ function armyData(units: DataUnit[] | null): ArmyData | undefined {
   };
   return { roster, pro: pro.civs };
 }
-
-/** Above / below these, a line-up starts ahead / behind; in between the game is close (green / red / neutral). */
-export const CHANCE_AHEAD = 0.53;
-export const CHANCE_BEHIND = 0.47;
 
 export type UnitView = { key: string; name: string; icon: string | null; why: string; duty: boolean };
 export type PlayerView = {
