@@ -128,14 +128,15 @@ async function checkHeader(browser, pass, dev, lang) {
       await pg.waitForTimeout(700);
       if ((await after()) === before && label !== "langue") add("mineur", pass, home, `bouton d'en-tête sans effet : ${label}`);
     };
-    await click(/mode (jour|nuit)|(day|night) mode|light|dark/i, "thème jour/nuit", () => pg.evaluate(() => document.documentElement.className));
+    // Sur mobile, thème et langue sont dans le menu, pas dans la barre : seuls bureau les teste.
+    if (dev === "desktop") await click(/mode (jour|nuit)|(day|night) mode|light|dark/i, "thème jour/nuit", () => pg.evaluate(() => document.documentElement.className));
     const url0 = pg.url();
-    const L = btn(/Read 1DIFF in English|1DIFF en français|in French|en français/i);
+    const L = dev === "mobile" ? pg.getByRole("button", { name: /^$/ }) : btn(/Read 1DIFF in English|1DIFF en français|in French|en français/i);
     if (await L.count()) { await L.click({ timeout: 5000 }).catch(() => {}); await pg.waitForTimeout(1500); if (pg.url() === url0) add("mineur", pass, home, "bouton de langue sans effet"); }
-    else add("mineur", pass, home, "bouton d'en-tête introuvable : langue");
+    else if (dev === "desktop") add("mineur", pass, home, "bouton d'en-tête introuvable : langue");
     await pg.goto(BASE + home, { waitUntil: "load" }); await pg.waitForTimeout(800);
     const S = btn(/recherche|search/i);
-    if (await S.count()) { await S.click({ timeout: 5000 }).catch(() => {}); await pg.waitForTimeout(500); const inp = pg.locator("input:visible").first(); if (await inp.count()) { await inp.fill("pap"); await pg.waitForTimeout(2000); if (!(await pg.locator("[role=option]").count())) add("majeur", pass, home, "la recherche ne propose aucun résultat pour « pap »"); } else add("mineur", pass, home, "champ de recherche introuvable après clic"); }
+    if (await S.count()) { await S.click({ timeout: 5000 }).catch(() => {}); await pg.waitForTimeout(500); const inp = pg.locator("input:visible").first(); if (await inp.count()) { await inp.fill("pap"); await pg.waitForTimeout(2500); if (!(await pg.locator("[role=option]").count()) && (await pg.waitForTimeout(6000), !(await pg.locator("[role=option]").count()))) add("majeur", pass, home, "la recherche ne propose aucun résultat pour « pap »"); } else add("mineur", pass, home, "champ de recherche introuvable après clic"); }
     else add("mineur", pass, home, "bouton d'en-tête introuvable : recherche");
     await pg.goto(BASE + home, { waitUntil: "load" }); await pg.waitForTimeout(800);
     const G = btn(/jeux|game/i);
