@@ -689,7 +689,16 @@
     "counterIntro": "{n, plural, one {# conseil} other {# conseils}} pour battre {civ}.",
     "videosTitle": "Les vidéos qui parlent le plus de {civ}",
     "videoTips": "{n} conseils tirés",
-    "play": "Lancer la vidéo"
+    "play": "Lancer la vidéo",
+    "navMatchups": "Matchups",
+    "matchupsTitle": "{civ} contre chaque civilisation",
+    "matchupsIntro": "Choisis l'adversaire : seules les civilisations pour lesquelles on a des conseils apparaissent.",
+    "pickOpponent": "Civilisation adverse",
+    "withMe": "Conseils de ce matchup",
+    "generalVs": "Battre les {civ}, quelle que soit ta civ",
+    "matchupWinRate": "{rate} de victoires en classé 1v1",
+    "youPlay": "Tu joues",
+    "counterPick": "Filtrer par la civilisation que tu joues"
   },
   "Aoe4Enc": {
     "title": "Encyclopédie",
@@ -5485,7 +5494,9 @@
     "more": "Voir les {n} autres",
     "less": "Voir moins",
     "video": "Voir la vidéo d'origine",
-    "groupedBy": "Ranger par"
+    "groupedBy": "Ranger par",
+    "readMore": "Lire la suite",
+    "all": "Toutes"
   },
   "Aoe4Basics": {
     "title": "Les bases d'AoE IV : conseils pour toutes les civs",

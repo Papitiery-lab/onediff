@@ -21,6 +21,24 @@ export function tipsForCiv(slug: string): { played: Tip[]; faced: Tip[] } {
   return { played: tips.filter((t) => t.civs.includes(slug)), faced: tips.filter((t) => t.vs.includes(slug) && !t.civs.includes(slug)) };
 }
 
+/**
+ * A civilization against each opponent: the tips of that matchup, then the tips that beat the
+ * opponent whatever you play. Only opponents with at least one tip, the busiest first.
+ */
+export function civMatchupTips(slug: string): { civ: string; withMe: Tip[]; general: Tip[] }[] {
+  const tips = allTips();
+  const opponents = new Set(tips.flatMap((t) => t.vs));
+  opponents.delete(slug);
+  return [...opponents]
+    .map((civ) => ({
+      civ,
+      withMe: tips.filter((t) => t.civs.includes(slug) && t.vs.includes(civ)),
+      general: tips.filter((t) => !t.civs.length && t.vs.includes(civ)),
+    }))
+    .filter((m) => m.withMe.length + m.general.length > 0)
+    .sort((a, b) => b.withMe.length - a.withMe.length || b.general.length - a.general.length);
+}
+
 /** Tips that hold for every civilization ("Les bases"). */
 export const generalTips = (): Tip[] => allTips().filter((t) => !t.civs.length && !t.vs.length);
 
@@ -37,7 +55,7 @@ export function civVideos(slug: string, max = 6): { id: string; url: string; cha
 }
 
 /** What a page sends to the browser for one tip: title and body split, in the visitor's language. */
-export type TipView = { id: string; title: string; body: string; link: string; ages: Age[]; units: string[]; vs: string[]; themes: Theme[] };
+export type TipView = { id: string; title: string; body: string; link: string; ages: Age[]; units: string[]; vs: string[]; themes: Theme[]; by: string[] };
 
 /**
  * On a civilization's own page, "Jeanne d'Arc : ouverture cerfs" reads "Ouverture cerfs", and
@@ -55,7 +73,7 @@ export function tipView(t: Tip, lang: "fr" | "en", civ?: string): TipView {
   const text = lang === "en" ? t.en : t.fr;
   const title = withoutCiv(titleOf(text).replace(/[.!?]$/u, ""), civ);
   const body = text.slice(titleOf(text).length).trim();
-  return { id: t.id, title, body, link: t.link, ages: t.ages, units: t.units, vs: t.vs, themes: t.themes };
+  return { id: t.id, title, body, link: t.link, ages: t.ages, units: t.units, vs: t.vs, themes: t.themes, by: t.civs };
 }
 
 export const THEMES: Theme[] = ["economy", "build", "army", "pressure", "defense", "map", "siege", "mistake"];
