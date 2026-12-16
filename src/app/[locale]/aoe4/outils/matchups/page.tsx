@@ -226,7 +226,9 @@ async function Matchups({ searchParams }: { searchParams: Promise<Search> }) {
             <p className="flex items-center gap-3 text-2xl font-semibold">
               {/* eslint-disable-next-line @next/next/no-img-element -- tiny static flag */}
               <img src={flagSrc(civ)} alt="" width={36} height={24} className="h-6 w-9 rounded-[3px] object-cover" />
-              {civLabel(civ, lang)}
+              <Link href={`/aoe4/encyclopedie/civilisations/${civ}`} className="hover:text-brand-text hover:underline">
+                {civLabel(civ, lang)}
+              </Link>
             </p>
             <Link href={withParams(PATH, base, { civ: undefined })} className="text-sm text-brand-text hover:underline">
               {t("seeTheFullTable")}</Link>

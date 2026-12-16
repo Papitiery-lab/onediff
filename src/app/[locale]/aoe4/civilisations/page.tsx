@@ -13,7 +13,6 @@ const KINDS: MapKind[] = ["land", "hybrid", "water"];
 import { getLocale, getTranslations } from "next-intl/server";
 import { intlLocale, pct, type Lang } from "@/i18n/format";
 import type { Metadata } from "next";
-import { civCodeFromSlug } from "@/games/aoe4/aoe4guides/civs";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { Card, CardContent } from "@/components/ui/card";
@@ -112,20 +111,15 @@ async function Stats({ searchParams }: { searchParams: Promise<Search> }) {
               ) : (
                 <ul className="grid flex-1 gap-x-6 gap-y-1 sm:grid-cols-2">
                   {civs.map((c) => {
-                    const code = civCodeFromSlug(c.civilization);
                     return (
                       <li key={c.civilization} className="flex items-center justify-between gap-3 py-1 text-sm">
                         <span className="flex min-w-0 items-center gap-2">
                           {/* Flag on every screen size, as on the AoE IV home tier list. */}
                           {/* eslint-disable-next-line @next/next/no-img-element -- tiny static flag */}
                           <img src={flagSrc(c.civilization)} alt="" width={30} height={20} loading="lazy" className="h-5 w-[30px] shrink-0 rounded-[2px] object-cover" />
-                          {code ? (
-                          <Link href={`/aoe4/builds?civ=${code}`} className="font-medium hover:text-brand-text" title={t("seeBuilds")}>
+                          <Link href={`/aoe4/encyclopedie/civilisations/${c.civilization}`} className="font-medium hover:text-brand-text" title={t("seeCivPage")}>
                             {civLabel(c.civilization, lang)}
                           </Link>
-                        ) : (
-                          <span className="font-medium">{civLabel(c.civilization, lang)}</span>
-                        )}
                         </span>
                         <span className="flex gap-3 text-xs text-muted-foreground tabular-nums">
                           <span className="font-medium text-foreground">{pct(c.win_rate, lang)}</span>
