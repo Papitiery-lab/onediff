@@ -1,0 +1,1155 @@
+[
+    {
+        "video":  "DgtQViNUQ3Q",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Golden Stream : baies éparpillées hors du TC",
+        "context":  "Golden Stream, Byzantins contre HRE, ouverture baies",
+        "steps":  [
+
+                  ],
+        "fr":  "Sur Golden Stream, les buissons de baies peuvent apparaître très espacés, parfois hors de portée du TC. Une ouverture baies (par exemple Byzantins avec Hippodrome) y est très exposée à quelques lanciers adverses.",
+        "en":  "On Golden Stream the berry bushes can spawn far apart, sometimes outside TC range. A berry opening (for example Byzantines with the Hippodrome) is very exposed to a few enemy spearmen there.",
+        "tags":  [
+                     "golden stream",
+                     "baies",
+                     "byzantins",
+                     "ouverture"
+                 ],
+        "level":  "mid",
+        "verif":  "ok"
+    },
+    {
+        "video":  "DgtQViNUQ3Q",
+        "channel":  "VES AoE",
+        "kind":  "counter",
+        "title":  "HRE : punir l\u0027ouverture baies byzantine avec des lanciers",
+        "context":  "HRE contre Byzantins, Golden Stream",
+        "steps":  [
+                      "Sortir des lanciers dès le début",
+                      "Les envoyer sur les baies byzantines éloignées du TC",
+                      "Profiter du fait que le joueur byzantin doit rester sur ses baies pour payer son premier lot",
+                      "Retirer un lancier presque mort avant que les villageois groupés ne l\u0027achèvent"
+                  ],
+        "fr":  "Les lanciers HRE sont l\u0027ouverture standard dans ce matchup. Sur des baies éloignées, chaque lancier crée beaucoup de temps mort, mais un groupe de villageois peut le tuer s\u0027il reste trop longtemps.",
+        "en":  "HRE spearmen are the standard opening in this matchup. On distant berries each spearman causes a lot of idle time, but a group of villagers can kill it if it stays too long.",
+        "tags":  [
+                     "hre",
+                     "byzantins",
+                     "lanciers",
+                     "harcèlement",
+                     "golden stream"
+                 ],
+        "level":  "mid",
+        "verif":  "ok"
+    },
+    {
+        "video":  "DgtQViNUQ3Q",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Camp de mercenaires près du poste de commerce",
+        "context":  "Byzantins",
+        "steps":  [
+
+                  ],
+        "fr":  "Les mercenaires du camp placé près d\u0027un poste de commerce coûtent moins cher par rapport à leur coût total et se produisent plus vite que ceux de la maison de mercenaires classique. En contrepartie, l\u0027adversaire voit désormais l\u0027unité choisie sur le modèle du camp, ce qui enlève l\u0027effet de surprise (par exemple des Keshiks).",
+        "en":  "Mercenaries from the camp near a trade post are cheaper relative to their total cost and train faster than those from the regular mercenary house. On the other hand the opponent can now see the chosen unit on the camp model, which removes the surprise factor (for example Keshiks).",
+        "tags":  [
+                     "byzantins",
+                     "mercenaires",
+                     "commerce",
+                     "scouting"
+                 ],
+        "level":  "mid",
+        "verif":  "ok"
+    },
+    {
+        "video":  "DgtQViNUQ3Q",
+        "channel":  "VES AoE",
+        "kind":  "reflex",
+        "title":  "Byzantins : sans Triomphe, ne pas laisser les cataphractes au contact",
+        "context":  "Byzantins contre HRE, âge des châteaux, cataphractes contre hommes d\u0027armes améliorés",
+        "steps":  [
+
+                  ],
+        "fr":  "Quand le Triomphe de l\u0027Hippodrome vient d\u0027être utilisé et que l\u0027adversaire a des hommes d\u0027armes avec leurs améliorations d\u0027attaque, retire tes cataphractes et passe en défense. Avant chaque grosse bataille, vérifie quand le Triomphe sera de nouveau prêt et prévois une position de repli.",
+        "en":  "When the Hippodrome Triumph has just been used and the opponent has men-at-arms with their attack upgrades, pull your cataphracts back and switch to defense. Before every big fight, check when Triumph will be ready again and plan a fallback position.",
+        "tags":  [
+                     "byzantins",
+                     "cataphractes",
+                     "hippodrome",
+                     "triomphe",
+                     "hommes d\u0027armes"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    },
+    {
+        "video":  "DgtQViNUQ3Q",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Ne pas retarder la transition vers la nourriture durable",
+        "context":  "Byzantins contre HRE, Golden Stream",
+        "steps":  [
+
+                  ],
+        "fr":  "Le joueur byzantin a perdu parce qu\u0027il a tardé sur la nourriture sauvage puis sur les fermes : l\u0027adversaire a pu bâtir une masse bien plus grande. Sois actif sur la nourriture de la carte et lance les fermes à temps, même si ton revenu en poisson semble suffire.",
+        "en":  "The Byzantine player lost because he was late on wild food and then on farms, letting the opponent build a much bigger mass. Be active on map food and start farms on time, even if your fish income seems enough.",
+        "tags":  [
+                     "économie",
+                     "fermes",
+                     "transition",
+                     "byzantins"
+                 ],
+        "level":  "mid",
+        "verif":  "ok"
+    },
+    {
+        "video":  "DgtQViNUQ3Q",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Cacher une partie de son armée pour piéger l\u0027adversaire",
+        "context":  "KT contre Ottomans, Dry River, Impérial",
+        "steps":  [
+
+                  ],
+        "fr":  "Un style classique de pro : ne montrer qu\u0027une partie de l\u0027armée et garder la cavalerie (cavaliers) hors de vue, puis prendre l\u0027adversaire à revers au moment du combat. L\u0027adversaire croit être à égalité et s\u0027engage au mauvais moment.",
+        "en":  "A classic pro style: show only part of the army and keep the cavalry (horsemen) out of sight, then flank the opponent when the fight starts. The opponent thinks the armies are even and engages at the wrong time.",
+        "tags":  [
+                     "armée",
+                     "feinte",
+                     "cavaliers",
+                     "contournement"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    },
+    {
+        "video":  "DgtQViNUQ3Q",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Draft : jouer d\u0027abord la carte la plus difficile",
+        "context":  "Tournoi en best of three, choix de la carte par le perdant",
+        "steps":  [
+
+                  ],
+        "fr":  "Quand ton draft est faible sur une carte, il peut être malin de la choisir en premier : tu devras la jouer de toute façon, et si tu la gagnes tu abordes les cartes favorables avec confiance.",
+        "en":  "When your draft is weak on one map, it can be smart to pick it first: you will have to play it anyway, and if you win it you approach your favourable maps with confidence.",
+        "tags":  [
+                     "draft",
+                     "tournoi",
+                     "mental"
+                 ],
+        "level":  "mid",
+        "verif":  "ok"
+    },
+    {
+        "video":  "DgtQViNUQ3Q",
+        "channel":  "VES AoE",
+        "kind":  "build",
+        "title":  "KT : ouverture dock et pèlerin sur Dry River (partiel)",
+        "context":  "Chevaliers templiers contre Ottomans, Dry River ; build partiel",
+        "steps":  [
+                      "Commencer le bois sur les arbres isolés",
+                      "Trois arbres isolés suffisent à payer le dock et le pèlerin",
+                      "Construire le dock avant la technologie Safe Passage",
+                      "Lancer Safe Passage juste après l\u0027arrivée à l\u0027âge féodal"
+                  ],
+        "fr":  "En KT sur carte à eau, les arbres isolés financent dock et pèlerin. Lancer Safe Passage avant le dock a coûté quelques secondes au pro : il vaut mieux le cliquer dès l\u0027âge féodal atteint.",
+        "en":  "As KT on a water map, straggler trees pay for the dock and the pilgrim. Researching Safe Passage before the dock cost the pro a few seconds: click it right after reaching Feudal.",
+        "tags":  [
+                     "chevaliers templiers",
+                     "build",
+                     "dock",
+                     "pèlerins",
+                     "dry river"
+                 ],
+        "level":  "high",
+        "verif":  "corrige"
+    },
+    {
+        "video":  "DgtQViNUQ3Q",
+        "channel":  "VES AoE",
+        "kind":  "counter",
+        "title":  "Ottomans contre KT : couper les pèlerins par l\u0027étang central",
+        "context":  "Ottomans contre Chevaliers templiers, Dry River",
+        "steps":  [
+                      "Contester l\u0027étang du milieu avec des docks",
+                      "Si le milieu est coupé, les pèlerins KT doivent passer par les côtés",
+                      "Intercepter les pèlerins avec les sipahis sur ces chemins",
+                      "Si le KT tient deux docks au milieu, ses pèlerins restent en sécurité : ne pas le laisser s\u0027installer"
+                  ],
+        "fr":  "Le revenu des pèlerins KT dépend de chemins sûrs. Tenir le milieu oblige les pèlerins à des détours que les sipahis peuvent couper. Deux docks KT au centre (avec l\u0027aura du dock qui rend les galères plus solides) rendent la position presque imprenable.",
+        "en":  "KT pilgrim income relies on safe paths. Holding the middle forces pilgrims into detours that sipahi can cut. Two KT docks in the centre (with the dock aura making galleys tankier) make the position almost impossible to break.",
+        "tags":  [
+                     "ottomans",
+                     "chevaliers templiers",
+                     "pèlerins",
+                     "sipahi",
+                     "eau"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    },
+    {
+        "video":  "DgtQViNUQ3Q",
+        "channel":  "VES AoE",
+        "kind":  "counter",
+        "title":  "Archers contre Chevaliers hospitaliers",
+        "context":  "Ottomans contre Chevaliers templiers, âge féodal",
+        "steps":  [
+                      "Repérer une masse de Chevaliers hospitaliers sans améliorations de forge",
+                      "Produire des archers",
+                      "Garder la portée et kiter, en évitant les lanciers adverses"
+                  ],
+        "fr":  "Les Chevaliers hospitaliers n\u0027ont que deux d\u0027armure à distance même avec l\u0027amélioration et sont lents : les archers les battent bien. Le joueur KT qui les spamme en retardant sa forge s\u0027expose encore plus.",
+        "en":  "Knights Hospitaller have only two ranged armor even with the upgrade and are slow, so archers beat them well. A KT player who spams them while delaying blacksmith upgrades is even more exposed.",
+        "tags":  [
+                     "chevaliers hospitaliers",
+                     "archers",
+                     "chevaliers templiers",
+                     "ottomans"
+                 ],
+        "level":  "mid",
+        "verif":  "ok"
+    },
+    {
+        "video":  "DgtQViNUQ3Q",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Ottomans : imams utiles avec une armée de cavalerie",
+        "context":  "Ottomans, points de vizir",
+        "steps":  [
+
+                  ],
+        "fr":  "Avec une armée surtout de cavalerie qui harcèle, les commentateurs préfèrent investir le second point de vizir dans les imams pour les soins, afin de garder les unités en vie pendant les raids.",
+        "en":  "With a mostly cavalry army that harasses, the casters prefer spending the second vizier point on imams for healing, to keep units alive during raids.",
+        "tags":  [
+                     "ottomans",
+                     "vizir",
+                     "imams",
+                     "cavalerie"
+                 ],
+        "level":  "mid",
+        "verif":  "douteux"
+    },
+    {
+        "video":  "DgtQViNUQ3Q",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Ne pas se laisser absorber par ses propres raids",
+        "context":  "KT contre Ottomans, âge impérial",
+        "steps":  [
+
+                  ],
+        "fr":  "Le joueur ottoman, occupé à micro-gérer ses raids, n\u0027a pas vu un raid adverse et a perdu huit villageois d\u0027un coup, soit plus que ce qu\u0027il venait de gagner. Pendant tes raids, jette régulièrement un œil à ta base.",
+        "en":  "The Ottoman player, busy micro-managing his raids, missed an enemy raid and lost eight villagers at once, more than he had just gained. While raiding, keep glancing back at your base.",
+        "tags":  [
+                     "raids",
+                     "multitâche",
+                     "défense"
+                 ],
+        "level":  "mid",
+        "verif":  "ok"
+    },
+    {
+        "video":  "DgtQViNUQ3Q",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "KT contre Ottomans : choix de la commanderie impériale",
+        "context":  "Chevaliers templiers contre Ottomans, âge impérial",
+        "steps":  [
+
+                  ],
+        "fr":  "Le Royaume de Pologne reste bon, mais face aux Ottomans la menace des janissaires le rend moins sûr. L\u0027Ordre Teutonique est aussi une bonne option : sa réduction d\u0027armure fait fondre les sipahis.",
+        "en":  "The Kingdom of Poland is still good, but against Ottomans the janissary threat makes it less safe. The Teutonic Order is also a good option: its armor reduction melts sipahi.",
+        "tags":  [
+                     "chevaliers templiers",
+                     "ottomans",
+                     "commanderie",
+                     "impérial"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    },
+    {
+        "video":  "TMpwXFqCyuQ",
+        "channel":  "VES AoE",
+        "kind":  "counter",
+        "title":  "Japonais contre Lancaster : masse de samouraïs sur Silk Road",
+        "context":  "Japonais contre Lancaster, Silk Road",
+        "steps":  [
+                      "Ouvrir caserne et samouraïs",
+                      "Viser autant de samouraïs que l\u0027adversaire a de yeomen",
+                      "Raider plusieurs endroits à la fois",
+                      "Viser les villageois sur la nourriture avancée (cerfs, sanglier, baies)"
+                  ],
+        "fr":  "Sur Silk Road la nourriture est rare et souvent avancée. Les yeomen ne peuvent kiter qu\u0027un temps : quand beaucoup de samouraïs raident partout à la fois, le joueur Lancaster ne peut plus tout défendre.",
+        "en":  "On Silk Road food is scarce and often forward. Yeomen can only kite for so long: when many samurai raid everywhere at once, the Lancaster player can no longer defend everything.",
+        "tags":  [
+                     "japonais",
+                     "lancaster",
+                     "samouraïs",
+                     "silk road",
+                     "raids"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    },
+    {
+        "video":  "TMpwXFqCyuQ",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Japonais : ouvrir samouraïs en allant directement sur les cerfs",
+        "context":  "Japonais, Silk Road, âge sombre",
+        "steps":  [
+
+                  ],
+        "fr":  "Le pro préfère ouvrir samouraïs à chaque partie et aller directement sur les cerfs pour avoir beaucoup de nourriture. Une ouverture baies avec une technologie payée en or réduit le nombre de samouraïs, ce qui affaiblit cette stratégie.",
+        "en":  "The pro prefers opening samurai every game and going straight to deer for plenty of food. A berry opening with a technology paid in gold reduces the samurai count, which weakens this strategy.",
+        "tags":  [
+                     "japonais",
+                     "samouraïs",
+                     "ouverture",
+                     "cerfs"
+                 ],
+        "level":  "mid",
+        "verif":  "ok"
+    },
+    {
+        "video":  "TMpwXFqCyuQ",
+        "channel":  "VES AoE",
+        "kind":  "reflex",
+        "title":  "Tour sur l\u0027or adverse : amener un archer",
+        "context":  "Lancaster contre Japonais, Silk Road, âge féodal",
+        "steps":  [
+
+                  ],
+        "fr":  "Quand l\u0027adversaire pose une tour sous son TC pour protéger son or contre tes lanciers, ne l\u0027attaque pas au corps à corps : un seul archer suffit à couper l\u0027or, car la tour ne protège pas contre les unités à distance.",
+        "en":  "When the opponent builds a tower under his TC to protect his gold against your spearmen, do not attack it in melee: a single archer is enough to cut the gold, since the tower does not protect against ranged units.",
+        "tags":  [
+                     "tour",
+                     "or",
+                     "archers",
+                     "harcèlement"
+                 ],
+        "level":  "mid",
+        "verif":  "ok"
+    },
+    {
+        "video":  "TMpwXFqCyuQ",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Bélier sur les maisons quand l\u0027adversaire manque de bois",
+        "context":  "Lancaster contre Japonais, Silk Road",
+        "steps":  [
+
+                  ],
+        "fr":  "Si l\u0027adversaire n\u0027a pas encore de camp de bûcherons et que son bois est loin, viser ses maisons avec un bélier plutôt que sa tour lui coûte beaucoup de bois.",
+        "en":  "If the opponent has no lumber camp yet and his wood is far, aiming your ram at his houses rather than his tower costs him a lot of wood.",
+        "tags":  [
+                     "bélier",
+                     "maisons",
+                     "bois",
+                     "harcèlement"
+                 ],
+        "level":  "mid",
+        "verif":  "corrige"
+    },
+    {
+        "video":  "TMpwXFqCyuQ",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Japonais : se protéger des raids de chevaliers",
+        "context":  "Japonais contre Lancaster, âge des châteaux",
+        "steps":  [
+
+                  ],
+        "fr":  "Le samouraï est une unité offensive, mauvaise pour défendre contre des chevaliers qui harcèlent. Prévois des tours ou quelques lanciers dans la base, et ne fais pas poursuivre les chevaliers par tes lanciers ou tes samouraïs, plus lents.",
+        "en":  "The samurai is an offensive unit, poor at defending against harassing knights. Have towers or a few spearmen at home, and do not chase knights with your slower spearmen or samurai.",
+        "tags":  [
+                     "japonais",
+                     "samouraïs",
+                     "chevaliers",
+                     "défense"
+                 ],
+        "level":  "mid",
+        "verif":  "ok"
+    },
+    {
+        "video":  "TMpwXFqCyuQ",
+        "channel":  "VES AoE",
+        "kind":  "reflex",
+        "title":  "Lancaster : user l\u0027armure déviante avant de charger",
+        "context":  "Lancaster contre Japonais, samouraïs",
+        "steps":  [
+
+                  ],
+        "fr":  "Quand les samouraïs ont leur armure déviante, laisse d\u0027abord les lanciers et les Lords of Lancaster l\u0027user, puis lance la charge des chevaliers pour un gros pic de dégâts.",
+        "en":  "When samurai have their deflective armor up, first let spearmen and Lords of Lancaster wear it down, then charge with the knights for a big damage spike.",
+        "tags":  [
+                     "lancaster",
+                     "chevaliers",
+                     "samouraïs",
+                     "armure déviante"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    },
+    {
+        "video":  "TMpwXFqCyuQ",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Onna-Musha : à mélanger avec des samouraïs",
+        "context":  "Japonais contre Lancaster, âge des châteaux",
+        "steps":  [
+
+                  ],
+        "fr":  "Seule, la cavalerie Onna-Musha est trop fragile face à l\u0027Earl\u0027s Guard et aux hobelars. Mélangée aux samouraïs, elle frappe derrière eux grâce à sa grande allonge de mêlée, comme une seconde ligne arrière. Côté Lancaster, sélectionner un groupe d\u0027Earl\u0027s Guard et lancer leurs dagues ensemble aide à les abattre.",
+        "en":  "On its own, Onna-Musha cavalry is too fragile against Earl\u0027s Guard and hobelars. Mixed with samurai, it strikes from behind them thanks to its long melee reach, like a second back line. On the Lancaster side, selecting a group of Earl\u0027s Guard and throwing their daggers together helps take them down.",
+        "tags":  [
+                     "japonais",
+                     "onna-musha",
+                     "samouraïs",
+                     "lancaster",
+                     "earl\u0027s guard"
+                 ],
+        "level":  "high",
+        "verif":  "douteux"
+    },
+    {
+        "video":  "TMpwXFqCyuQ",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Rechercher Textiles",
+        "context":  "Toutes civilisations",
+        "steps":  [
+
+                  ],
+        "fr":  "La technologie Textiles (plus de points de vie pour les villageois) a sauvé beaucoup de villageois au pro japonais à chaque partie. Pense à la prendre avant les phases de raids.",
+        "en":  "The Textiles technology (more villager health) saved the Japanese pro many villagers every game. Remember to get it before raiding phases.",
+        "tags":  [
+                     "textiles",
+                     "villageois",
+                     "économie"
+                 ],
+        "level":  "low",
+        "verif":  "ok"
+    },
+    {
+        "video":  "TMpwXFqCyuQ",
+        "channel":  "VES AoE",
+        "kind":  "reflex",
+        "title":  "Donjon de défense : finir la construction",
+        "context":  "Lancaster, âge impérial",
+        "steps":  [
+
+                  ],
+        "fr":  "Quand tu poses un donjon en urgence pour protéger une ressource, termine-le même si tu perds quelques villageois : l\u0027annuler fait perdre la protection du bois et de l\u0027or pour longtemps.",
+        "en":  "When you drop an emergency keep to protect a resource, finish it even if you lose a few villagers: cancelling it leaves your wood and gold unprotected for a long time.",
+        "tags":  [
+                     "donjon",
+                     "défense",
+                     "impérial"
+                 ],
+        "level":  "mid",
+        "verif":  "ok"
+    },
+    {
+        "video":  "TMpwXFqCyuQ",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Impérial : canonniers à main quand on ne sait pas quoi faire",
+        "context":  "Âge impérial, Japonais contre Lancaster",
+        "steps":  [
+
+                  ],
+        "fr":  "Le canonnier à main est l\u0027unité qui égalise tout en impérial : il fait mal aux cavaliers comme aux lanciers, alors qu\u0027autrement il faudrait mélanger arbalétriers et archers et les micro-gérer chacun. Avec une bonne économie, c\u0027est un choix sûr.",
+        "en":  "The handcannoneer is the great equalizer in Imperial: it hurts horsemen as well as spearmen, whereas otherwise you would need to mix crossbows and archers and micro each. With a good economy it is a safe pick.",
+        "tags":  [
+                     "canonniers à main",
+                     "impérial",
+                     "composition"
+                 ],
+        "level":  "mid",
+        "verif":  "ok"
+    },
+    {
+        "video":  "TMpwXFqCyuQ",
+        "channel":  "VES AoE",
+        "kind":  "reflex",
+        "title":  "Pousser quand l\u0027adversaire n\u0027a pas ses améliorations",
+        "context":  "Japonais contre Lancaster, âge impérial",
+        "steps":  [
+
+                  ],
+        "fr":  "Le pro japonais a vérifié que l\u0027adversaire n\u0027avait ni infanterie d\u0027élite ni flèches incendiaires alors que sa propre amélioration d\u0027infanterie était prête, et il a foncé jusque sous le donjon adverse. Quand tes améliorations sont en place et pas les siennes, engage sans attendre.",
+        "en":  "The Japanese pro checked that the opponent had neither elite infantry tactics nor incendiary arrows while his own infantry upgrade was done, and pushed right under the enemy keep. When your upgrades are in and his are not, engage immediately.",
+        "tags":  [
+                     "améliorations",
+                     "timing",
+                     "impérial",
+                     "scouting"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    },
+    {
+        "video":  "TMpwXFqCyuQ",
+        "channel":  "VES AoE",
+        "kind":  "plan",
+        "title":  "Anglais : un dock puis 2 TC contre Mongols",
+        "context":  "Anglais contre Mongols, Frisian Marshes",
+        "steps":  [
+                      "Construire un seul dock avec des bateaux de pêche pour lisser le passage aux fermes",
+                      "Monter féodal avec l\u0027Abbaye des Rois et envoyer le roi chasser le villageois qui part construire les docks mongols",
+                      "Poser un second TC",
+                      "Monter en château avec la Tour Blanche pour protéger les fermes",
+                      "Sortir une masse de chevaliers pour raider docks, or et bois"
+                  ],
+        "fr":  "Le point faible des Anglais est un début lent avec des fermes. Un dock de pêche rend la transition fluide, le roi gêne les docks adverses, et la Tour Blanche couvre l\u0027économie : les Mongols ne peuvent plus raider et deviennent eux-mêmes vulnérables.",
+        "en":  "The English weakness is a slow start on farms. One fishing dock makes the transition smooth, the king disrupts enemy docks, and the White Tower covers the economy: the Mongols can no longer raid and become vulnerable themselves.",
+        "tags":  [
+                     "anglais",
+                     "mongols",
+                     "2tc",
+                     "frisian marshes",
+                     "tour blanche"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    },
+    {
+        "video":  "TMpwXFqCyuQ",
+        "channel":  "VES AoE",
+        "kind":  "counter",
+        "title":  "Mongols contre Anglais : punir dès l\u0027âge sombre",
+        "context":  "Mongols contre Anglais, Frisian Marshes",
+        "steps":  [
+                      "Repérer d\u0027abord ce que fait l\u0027Anglais avant de choisir écurie, caserne ou dock",
+                      "Contre un Anglais qui prend dock et 2 TC, ouvrir l\u0027écurie à l\u0027âge sombre",
+                      "Repérer la caserne avant de produire : sans lanciers adverses, faire plus de Keshiks plutôt que des archers",
+                      "Trouver la fenêtre d\u0027attaque avant que la Tour Blanche ne soit construite"
+                  ],
+        "fr":  "Un dock mongol en ouverture laisse respirer l\u0027Anglais. Le Mongol doit observer puis punir avec l\u0027écurie ; faire des archers sur une supposition (des lanciers qui n\u0027existaient pas) a affaibli toute l\u0027attaque.",
+        "en":  "A Mongol dock opening gives the English breathing room. The Mongol should scout then punish with the stable; making archers based on an assumption (spearmen that did not exist) weakened the whole attack.",
+        "tags":  [
+                     "mongols",
+                     "anglais",
+                     "keshiks",
+                     "scouting",
+                     "frisian marshes"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    },
+    {
+        "video":  "TMpwXFqCyuQ",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Poisson de rivage : ne pas surestimer",
+        "context":  "Frisian Marshes, cartes hybrides",
+        "steps":  [
+
+                  ],
+        "fr":  "Le poisson de rivage n\u0027est pas du poisson d\u0027eau profonde : beaucoup de bateaux de pêche donnent un avantage au début, mais quand le premier étang s\u0027épuise, l\u0027économie peut retomber derrière celle d\u0027un adversaire sur fermes.",
+        "en":  "Shoreline fish is not deep-water fish: many fishing ships give an early edge, but once the first pond dries out the economy can fall behind an opponent on farms.",
+        "tags":  [
+                     "pêche",
+                     "économie",
+                     "cartes hybrides"
+                 ],
+        "level":  "mid",
+        "verif":  "ok"
+    },
+    {
+        "video":  "_2v6eaIikbo",
+        "channel":  "VES AoE",
+        "kind":  "plan",
+        "title":  "Tughlaq : 2 TC, fort sur la pierre et raids d\u0027éléphants",
+        "context":  "Dynastie Tughlaq contre Byzantins, Dry Arabia",
+        "steps":  [
+                      "Prendre le bois d\u0027abord, la pierre plus tard pour le second TC",
+                      "Poser un fort sur la pierre pour la récolter à l\u0027abri",
+                      "Garder des éléphants pillards actifs sur la carte pour retarder l\u0027armée adverse",
+                      "Monter en château dès que possible",
+                      "Ajouter éléphants de guerre et archers pour les combats"
+                  ],
+        "fr":  "Mis sous pression tôt, le pro a sacrifié un TC, gardé ses unités pillardes actives pour gagner du temps, puis s\u0027est relancé en château. Éléphants de guerre et masse d\u0027archers ont fini par battre cataphractes et arcs longs.",
+        "en":  "Pressured early, the pro gave up a TC, kept his raider units active to buy time, then came back in Castle. War elephants and an archer mass ended up beating cataphracts and longbows.",
+        "tags":  [
+                     "tughlaq",
+                     "byzantins",
+                     "2tc",
+                     "éléphants",
+                     "dry arabia"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    },
+    {
+        "video":  "_2v6eaIikbo",
+        "channel":  "VES AoE",
+        "kind":  "counter",
+        "title":  "Byzantins contre Tughlaq : attaquer le TC, pas le fort",
+        "context":  "Byzantins contre Dynastie Tughlaq, Dry Arabia, âge féodal",
+        "steps":  [
+                      "Ne pas essayer de casser les forts Tughlaq au bélier",
+                      "Viser le TC mal protégé, loin du fort",
+                      "S\u0027engager à fond tant que le TC est ouvert",
+                      "Ne pas laisser l\u0027adversaire atteindre le château tranquillement"
+                  ],
+        "fr":  "Casser un fort Tughlaq au bélier ne marche presque jamais ; le second TC, lui, est souvent sans défense. Le joueur byzantin a hésité à tout engager et a laissé le Tughlaq revenir dans la partie.",
+        "en":  "Ramming a Tughlaq fort almost never works; the second TC, however, is often undefended. The Byzantine player hesitated to fully commit and let the Tughlaq player back into the game.",
+        "tags":  [
+                     "byzantins",
+                     "tughlaq",
+                     "béliers",
+                     "agression",
+                     "féodal"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    },
+    {
+        "video":  "_2v6eaIikbo",
+        "channel":  "VES AoE",
+        "kind":  "reflex",
+        "title":  "Une unité qui harcèle les fermes : murer",
+        "context":  "Byzantins contre Tughlaq, âge des châteaux",
+        "steps":  [
+
+                  ],
+        "fr":  "Quand un seul éléphant pillard suffit à laisser toutes tes fermes inactives, construis un mur complet autour de ta base plutôt que de le poursuivre sans fin.",
+        "en":  "When a single raider elephant is enough to idle all your farms, build a full wall around your base instead of endlessly chasing it.",
+        "tags":  [
+                     "murs",
+                     "raids",
+                     "fermes",
+                     "défense"
+                 ],
+        "level":  "mid",
+        "verif":  "ok"
+    },
+    {
+        "video":  "_2v6eaIikbo",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Prendre ses sites sacrés",
+        "context":  "Toutes civilisations",
+        "steps":  [
+
+                  ],
+        "fr":  "Les commentateurs le rappellent comme conseil à tous : ne laisse pas les sites sacrés sans les capturer, c\u0027est un revenu d\u0027or que l\u0027adversaire prend à ta place.",
+        "en":  "The casters give it as advice to everyone: do not leave sacred sites uncaptured, it is gold income the opponent takes instead of you.",
+        "tags":  [
+                     "sites sacrés",
+                     "or",
+                     "économie"
+                 ],
+        "level":  "low",
+        "verif":  "ok"
+    },
+    {
+        "video":  "_2v6eaIikbo",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Golden Stream : pas de dock, poisson de rivage",
+        "context":  "Golden Stream",
+        "steps":  [
+
+                  ],
+        "fr":  "Sur Golden Stream on ne peut pas construire de dock ; le poisson de rivage se récolte avec des villageois et donne beaucoup de nourriture, surtout avec le contrôle de la carte.",
+        "en":  "On Golden Stream you cannot build docks; shoreline fish is gathered by villagers and gives a lot of food, especially with map control.",
+        "tags":  [
+                     "golden stream",
+                     "pêche",
+                     "nourriture"
+                 ],
+        "level":  "low",
+        "verif":  "ok"
+    },
+    {
+        "video":  "_2v6eaIikbo",
+        "channel":  "VES AoE",
+        "kind":  "counter",
+        "title":  "Chine contre Maliens : plonger et empêcher la seconde mine",
+        "context":  "Chine contre Maliens, Golden Stream",
+        "steps":  [
+                      "Utiliser le poisson pour financer beaucoup d\u0027unités",
+                      "Poser une tour près du bois malien pour le couper",
+                      "Ne jamais laisser une seconde mine à fosse s\u0027installer",
+                      "Plonger sur le TC malien plutôt que d\u0027attendre",
+                      "Si la plongée échoue, passer en macro : reliques, poisson, murs, second TC"
+                  ],
+        "fr":  "Contre les Maliens, rester passif face aux vaches est perdant : il faut attaquer. Si l\u0027attaque ne suffit pas, le joueur chinois doit vite se replier sur l\u0027économie, car il a ajouté son second TC trop tard.",
+        "en":  "Against Malians, staying passive against cows is a losing plan: you must attack. If the attack falls short, the Chinese player must quickly switch to economy, since he added his second TC too late.",
+        "tags":  [
+                     "chine",
+                     "maliens",
+                     "mine à fosse",
+                     "golden stream"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    },
+    {
+        "video":  "_2v6eaIikbo",
+        "channel":  "VES AoE",
+        "kind":  "plan",
+        "title":  "Maliens : réseau commercial saharien, vaches et raids de sofas",
+        "context":  "Maliens contre Chine, Golden Stream",
+        "steps":  [
+                      "Âge féodal avec le réseau commercial saharien",
+                      "Une seule mine à fosse, défendue",
+                      "Accumuler les vaches",
+                      "Raider en continu avec des sofas pour forcer le multitâche",
+                      "Masse d\u0027archers, technologie Textiles et murs pour finir"
+                  ],
+        "fr":  "Le pro malien n\u0027a jamais fait de seconde mine à fosse, a beaucoup élevé de vaches et a gêné l\u0027adversaire avec de petits groupes de sofas. Les commentateurs déconseillent un passage château sans aucune unité.",
+        "en":  "The Malian pro never made a second pit mine, built many cows and harassed the opponent with small sofa groups. The casters advise against a fast Castle with no units at all.",
+        "tags":  [
+                     "maliens",
+                     "chine",
+                     "sofas",
+                     "vaches",
+                     "plan"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    },
+    {
+        "video":  "_2v6eaIikbo",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Ne pas montrer toute son armée",
+        "context":  "Chine contre Maliens, âge des châteaux",
+        "steps":  [
+
+                  ],
+        "fr":  "Raide avec 10 à 20 cavaliers et garde le reste caché : quand l\u0027adversaire sort de sa base en croyant ton armée petite, une grosse masse peut le punir.",
+        "en":  "Raid with 10 to 20 cavalry and keep the rest hidden: when the opponent moves out thinking your army is small, a big mass can punish him.",
+        "tags":  [
+                     "armée",
+                     "raids",
+                     "feinte"
+                 ],
+        "level":  "mid",
+        "verif":  "ok"
+    },
+    {
+        "video":  "dKq5qE4KRco",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Zhu Xi : tout repose sur la première poussée",
+        "context":  "Héritage de Zhu Xi",
+        "steps":  [
+
+                  ],
+        "fr":  "La force de Zhu Xi dépend de la première poussée avec le premier lot d\u0027unités. Si elle échoue, on manque souvent de nourriture. Les améliorations lancées avant ce lot le retardent beaucoup, et l\u0027adversaire, qui sait qu\u0027il arrive, peut s\u0027y préparer.",
+        "en":  "Zhu Xi\u0027s strength depends on the first push with the first unit batch. If it fails you often run out of food. Upgrades researched before that batch delay it a lot, and the opponent, who knows it is coming, can prepare.",
+        "tags":  [
+                     "zhu xi",
+                     "timing",
+                     "poussée"
+                 ],
+        "level":  "mid",
+        "verif":  "ok"
+    },
+    {
+        "video":  "dKq5qE4KRco",
+        "channel":  "VES AoE",
+        "kind":  "counter",
+        "title":  "KT contre Lancaster sur Frisian Marshes",
+        "context":  "Chevaliers templiers contre Lancaster, Frisian Marshes",
+        "steps":  [
+                      "Sauter l\u0027âge sombre et monter féodal tout de suite",
+                      "Sortir des archers pour gêner les lanciers et les docks",
+                      "Construire des docks",
+                      "Utiliser les Chevaliers confrères (Chevalier Confrère) contre l\u0027Earl\u0027s Guard, les raids sur les étangs et les demi-lanciers"
+                  ],
+        "fr":  "Le KT ne peut pas rivaliser en âge sombre : caserne plus tardive et moutons récoltés plus lentement. Il monte donc directement. Ensuite, le Chevalier Confrère répond aux unités Lancaster et peut être plus nombreux que les demi-lanciers.",
+        "en":  "KT cannot compete in Dark Age: later barracks and slower sheep gathering. So it ages up directly. Then the Chevalier Confrère answers Lancaster units and can outnumber demilancers.",
+        "tags":  [
+                     "chevaliers templiers",
+                     "lancaster",
+                     "frisian marshes",
+                     "chevalier confrère"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    },
+    {
+        "video":  "dKq5qE4KRco",
+        "channel":  "VES AoE",
+        "kind":  "reflex",
+        "title":  "Avance en forge : prendre le combat",
+        "context":  "Chevaliers templiers contre Lancaster, âge féodal/château",
+        "steps":  [
+
+                  ],
+        "fr":  "Vérifie sans cesse les améliorations de l\u0027adversaire. Quand tu as l\u0027avantage (âge supérieur, armure à distance en plus), engage même en infériorité numérique : le joueur KT a laissé passer cette fenêtre et l\u0027adversaire a pu monter avec sa Tour Blanche.",
+        "en":  "Keep checking the opponent\u0027s upgrades. When you have the edge (higher age, extra ranged armor), fight even when outnumbered: the KT player skipped that window and the opponent could age up with his White Tower.",
+        "tags":  [
+                     "forge",
+                     "améliorations",
+                     "timing",
+                     "combat"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    },
+    {
+        "video":  "dKq5qE4KRco",
+        "channel":  "VES AoE",
+        "kind":  "plan",
+        "title":  "KT Castille : jouer autour des sites sacrés",
+        "context":  "Chevaliers templiers (commanderie de Castille) contre Lancaster, Frisian Marshes",
+        "steps":  [
+                      "Prendre la commanderie de Castille en château",
+                      "Sortir deux moines tôt et capturer les sites sacrés proches",
+                      "Prendre les reliques",
+                      "Récolter de la pierre et poser une forteresse sur chaque site",
+                      "Monter impérial sans fermes grâce aux pèlerins",
+                      "Ne combattre qu\u0027autour des sites et laisser courir le compteur de victoire"
+                  ],
+        "fr":  "Les bonus de Castille près des sites (dégâts et soins) rendent les combats sur place très favorables. L\u0027adversaire, forcé d\u0027attaquer des forteresses à la course contre le compteur, n\u0027a presque aucune chance.",
+        "en":  "Castile bonuses near sites (damage and healing) make fights there very favourable. The opponent, forced to attack fortresses while racing the timer, has almost no chance.",
+        "tags":  [
+                     "chevaliers templiers",
+                     "castille",
+                     "sites sacrés",
+                     "forteresse",
+                     "plan"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    },
+    {
+        "video":  "dKq5qE4KRco",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "KT impérial : Ordre Teutonique ou Pologne",
+        "context":  "Chevaliers templiers, âge impérial",
+        "steps":  [
+
+                  ],
+        "fr":  "Les Chevaliers teutoniques retirent deux d\u0027armure aux ennemis proches et rendent les archers bien plus efficaces : idéal pour une poussée. Ils sont lents, donc place des casernes près des sites pour renforcer vite. Pour une longue partie, la Pologne est jugée meilleure.",
+        "en":  "Teutonic Knights remove two armor from nearby enemies and make archers much more effective: ideal for a push. They are slow, so place barracks near the sites to reinforce quickly. For a long game, Poland is considered better.",
+        "tags":  [
+                     "chevaliers templiers",
+                     "ordre teutonique",
+                     "pologne",
+                     "impérial"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    },
+    {
+        "video":  "dKq5qE4KRco",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Anticiper les fermes quand la pêche s\u0027épuise",
+        "context":  "Lancaster contre Chevaliers templiers, Frisian Marshes",
+        "steps":  [
+
+                  ],
+        "fr":  "Le joueur Lancaster n\u0027a pas eu le temps de passer aux fermes quand son poisson s\u0027est épuisé, et son revenu de nourriture s\u0027est effondré au pire moment. Sur carte hybride, prépare les fermes avant la fin des étangs.",
+        "en":  "The Lancaster player had no time to switch to farms when his fish ran out, and his food income collapsed at the worst moment. On hybrid maps, prepare farms before the ponds run dry.",
+        "tags":  [
+                     "fermes",
+                     "pêche",
+                     "transition",
+                     "lancaster"
+                 ],
+        "level":  "mid",
+        "verif":  "ok"
+    },
+    {
+        "video":  "dKq5qE4KRco",
+        "channel":  "VES AoE",
+        "kind":  "plan",
+        "title":  "Maliens contre Chine : défense saharienne et double mine",
+        "context":  "Maliens contre Chine, Dry Arabia",
+        "steps":  [
+                      "Prendre le réseau commercial saharien",
+                      "Faire la seconde mine à fosse",
+                      "Ajouter des vaches",
+                      "Ouvrir avec quelques sofas et éclaireurs guerriers pour pousser le Chinois à faire des lanciers",
+                      "Passer ensuite aux javeliniers et aux donsos",
+                      "Monter en château avec une quinzaine de vaches"
+                  ],
+        "fr":  "Le pro malien a poussé l\u0027adversaire vers une composition de lanciers, puis l\u0027a contrée avec javeliniers et donsos. Avec un revenu passif énorme, il est monté au château bien avant le Chinois.",
+        "en":  "The Malian pro baited the opponent into a spearman composition, then countered it with javelin throwers and donsos. With huge passive income he reached Castle long before the Chinese player.",
+        "tags":  [
+                     "maliens",
+                     "chine",
+                     "dry arabia",
+                     "sofas",
+                     "donso"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    },
+    {
+        "video":  "dKq5qE4KRco",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Chine : prendre Pro Scouts",
+        "context":  "Chine contre Maliens, Dry Arabia",
+        "steps":  [
+
+                  ],
+        "fr":  "Avec les taxes et l\u0027officiel impérial près du moulin, la Chine peut obtenir Pro Scouts vite et sans risque ; elle le prend dans la plupart des parties. La stratégie « uniquement des unités, Pro Scouts retardé ou absent » échoue la plupart du temps.",
+        "en":  "With taxes and the imperial official near the mill, China can get Pro Scouts quickly and safely; it takes it in most games. The \u0027units only, delayed or no Pro Scouts\u0027 strategy fails most of the time.",
+        "tags":  [
+                     "chine",
+                     "pro scouts",
+                     "économie",
+                     "ouverture"
+                 ],
+        "level":  "mid",
+        "verif":  "ok"
+    },
+    {
+        "video":  "5exXcyLaiZk",
+        "channel":  "VES AoE",
+        "kind":  "plan",
+        "title":  "Écossais contre Lancaster sur Frisian Marshes",
+        "context":  "Écossais contre Lancaster, Frisian Marshes",
+        "steps":  [
+                      "Éviter le combat de l\u0027âge sombre",
+                      "Poser une Tower House sur les baies",
+                      "Ajouter des vaches",
+                      "Monter féodal avec l\u0027Abbey of the Isles",
+                      "Sortir des Katerans du Mustering Hall et viser les docks",
+                      "En château, poser une Tower House près d\u0027une ressource et contester les reliques",
+                      "Accumuler les améliorations uniques puis finir avec lanciers et Gallowglass"
+                  ],
+        "fr":  "Les Écossais profitent du moment où Lancaster n\u0027est pas encore en château. Les Katerans, plus rapides que les yeomen, gênent les docks. Ensuite les nombreux bonus près des Tower Houses rendent l\u0027armée très forte.",
+        "en":  "Scots take advantage of the window before Lancaster reaches Castle. Katerans, faster than yeomen, disrupt docks. Then the many bonuses near Tower Houses make the army very strong.",
+        "tags":  [
+                     "écossais",
+                     "lancaster",
+                     "frisian marshes",
+                     "kateran",
+                     "tower house"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    },
+    {
+        "video":  "5exXcyLaiZk",
+        "channel":  "VES AoE",
+        "kind":  "counter",
+        "title":  "Lancaster contre la poussée de Katerans",
+        "context":  "Lancaster contre Écossais, Frisian Marshes",
+        "steps":  [
+                      "Garder des yeomen pour tirer sur les Katerans",
+                      "Ajouter quelques demi-lanciers : charger puis reculer",
+                      "Monter vite au château pour sortir l\u0027Earl\u0027s Guard"
+                  ],
+        "fr":  "Les yeomen font pencher le combat contre les Katerans, et les demi-lanciers les retiennent. L\u0027Earl\u0027s Guard en château bat tout ce que les Écossais ont à l\u0027âge féodal ; leur réponse n\u0027arrive qu\u0027au château.",
+        "en":  "Yeomen tip the fight against Katerans, and demilancers hold them. Earl\u0027s Guard in Castle beats everything the Scots have in Feudal; their answer only comes in Castle.",
+        "tags":  [
+                     "lancaster",
+                     "écossais",
+                     "kateran",
+                     "yeomen",
+                     "earl\u0027s guard"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    },
+    {
+        "video":  "5exXcyLaiZk",
+        "channel":  "VES AoE",
+        "kind":  "reflex",
+        "title":  "Masse de cavaliers invisible : envoyer des éclaireurs",
+        "context":  "Contre un adversaire patient qui cache sa cavalerie",
+        "steps":  [
+
+                  ],
+        "fr":  "Quand l\u0027adversaire cache une grosse masse de cavaliers, envoie quelques éclaireurs en mission sacrifice pour la trouver avant d\u0027engager ton armée.",
+        "en":  "When the opponent hides a big horsemen mass, send a few scouts on suicide missions to find it before committing your army.",
+        "tags":  [
+                     "scouting",
+                     "éclaireurs",
+                     "cavaliers"
+                 ],
+        "level":  "mid",
+        "verif":  "ok"
+    },
+    {
+        "video":  "5exXcyLaiZk",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Écossais : remplir la Tower House",
+        "context":  "Écossais",
+        "steps":  [
+
+                  ],
+        "fr":  "La Tower House peut abriter huit villageois : amène-en huit, pas cinq, pour chasser le sanglier en sécurité.",
+        "en":  "The Tower House can garrison eight villagers: bring eight, not five, to hunt the boar safely.",
+        "tags":  [
+                     "écossais",
+                     "tower house",
+                     "sanglier"
+                 ],
+        "level":  "low",
+        "verif":  "ok"
+    },
+    {
+        "video":  "5exXcyLaiZk",
+        "channel":  "VES AoE",
+        "kind":  "reflex",
+        "title":  "Galères étalées contre les navires de démolition",
+        "context":  "Français contre Mongols, Vinland Saga",
+        "steps":  [
+
+                  ],
+        "fr":  "Quand tu sens un contournement de navires de démolition, écarte tes galères et garde tes bateaux de pêche loin de l\u0027adversaire : l\u0027attaque mongole n\u0027a touché aucun navire et la partie était finie.",
+        "en":  "When you sense a demolition ship flank, spread your galleys and keep your fishing ships far from the opponent: the Mongol attack hit nothing and the game was over.",
+        "tags":  [
+                     "eau",
+                     "démolition",
+                     "galères",
+                     "vinland saga"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    },
+    {
+        "video":  "5exXcyLaiZk",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Vinland Saga : qui gagne l\u0027eau gagne la partie",
+        "context":  "Vinland Saga, Français contre Mongols",
+        "steps":  [
+
+                  ],
+        "fr":  "Sur cette carte d\u0027îles, perdre l\u0027eau revient presque à perdre la partie. Trop de docks inactifs est un gaspillage : un troisième dock sans bateaux à produire retarde les navires de combat.",
+        "en":  "On this island map, losing the water almost means losing the game. Too many idle docks is a waste: a third dock with nothing to produce delays your fighting ships.",
+        "tags":  [
+                     "vinland saga",
+                     "eau",
+                     "docks"
+                 ],
+        "level":  "mid",
+        "verif":  "ok"
+    },
+    {
+        "video":  "UAfl0KS_2qo",
+        "channel":  "VES AoE",
+        "kind":  "counter",
+        "title":  "Zhu Xi contre Byzantins : tenir le Triomphe",
+        "context":  "Héritage de Zhu Xi contre Byzantins, Gorge",
+        "steps":  [
+                      "Prendre la forge tôt (sans Pro Scouts)",
+                      "Défendre avec cavaliers et lanciers",
+                      "Éviter le grand combat tant que le Triomphe est disponible",
+                      "Ajouter des Palace Guards pour encaisser les cavaliers",
+                      "Monter rapidement au château une fois la poussée tenue"
+                  ],
+        "fr":  "Le Triomphe de l\u0027Hippodrome est une arme décisive : on ne livre pas le grand combat quand il est prêt. Le joueur byzantin n\u0027avait pas l\u0027amélioration d\u0027attaque de forge, ses arcs longs ne tuaient pas les lanciers en un tir, et la défense a tenu.",
+        "en":  "The Hippodrome Triumph is a decisive weapon: do not take the big fight while it is ready. The Byzantine player lacked the blacksmith attack upgrade, his longbows did not one-shot spearmen, and the defense held.",
+        "tags":  [
+                     "zhu xi",
+                     "byzantins",
+                     "hippodrome",
+                     "palace guard",
+                     "gorge"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    },
+    {
+        "video":  "UAfl0KS_2qo",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Byzantins : 200 de bois de départ",
+        "context":  "Byzantins, patch récent",
+        "steps":  [
+
+                  ],
+        "fr":  "Le bois de départ byzantin est passé de 150 à 200. Il permet de lancer l\u0027Hippodrome dès le début, et de construire une caserne tôt contre les Mongols ou sur carte hybride.",
+        "en":  "The Byzantine starting wood went from 150 to 200. It lets you start the Hippodrome right away, and build an early barracks against Mongols or on hybrid maps.",
+        "tags":  [
+                     "byzantins",
+                     "patch",
+                     "hippodrome",
+                     "ouverture"
+                 ],
+        "level":  "mid",
+        "verif":  "ok"
+    },
+    {
+        "video":  "UAfl0KS_2qo",
+        "channel":  "VES AoE",
+        "kind":  "tip",
+        "title":  "Zhu Xi : première armée de la tour plus tardive",
+        "context":  "Héritage de Zhu Xi, patch récent",
+        "steps":  [
+
+                  ],
+        "fr":  "Après les nerfs, la première armée du point de repère Zhu Xi demande 2500 ressources ; dans cette partie elle n\u0027est sortie qu\u0027à la dixième minute. Prévois ta défense en conséquence.",
+        "en":  "After the nerfs, the first army spawn of the Zhu Xi landmark needs 2500 resources; in this game it only came out at minute ten. Plan your defense accordingly.",
+        "tags":  [
+                     "zhu xi",
+                     "patch",
+                     "timing"
+                 ],
+        "level":  "mid",
+        "verif":  "ok"
+    },
+    {
+        "video":  "UAfl0KS_2qo",
+        "channel":  "VES AoE",
+        "kind":  "plan",
+        "title":  "Mongols contre Japonais sur Silk Road : âge sombre",
+        "context":  "Mongols contre Japonais, Silk Road",
+        "steps":  [
+                      "Déplacer le TC (plus rapide depuis le patch) sur cerfs, bois et or",
+                      "Produire des lanciers en double et harceler avec les flèches du Khan",
+                      "Éviter les combats d\u0027armée et viser l\u0027économie",
+                      "Monter féodal tôt",
+                      "Construire champ de tir à l\u0027arc puis écurie pour Keshiks et archers"
+                  ],
+        "fr":  "Le Mongol obtient un excellent timing d\u0027âge féodal en gardant ses lanciers en vie. Mais une fois qu\u0027il perd un combat et le contrôle de la carte, sa nourriture manque et la partie lui échappe.",
+        "en":  "The Mongol gets an excellent Feudal timing by keeping his spearmen alive. But once he loses a fight and map control, food runs short and the game slips away.",
+        "tags":  [
+                     "mongols",
+                     "japonais",
+                     "silk road",
+                     "âge sombre"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    },
+    {
+        "video":  "UAfl0KS_2qo",
+        "channel":  "VES AoE",
+        "kind":  "counter",
+        "title":  "Japonais contre Mongols : tenir les camps et monter les Yumi",
+        "context":  "Japonais contre Mongols, Silk Road",
+        "steps":  [
+                      "Construire une maison près des cerfs en bord de TC pour les manger",
+                      "Garder les camps marchands même sous pression",
+                      "Faire deux champs de tir à l\u0027arc",
+                      "Prendre armure à distance puis les améliorations des Yumi",
+                      "Combiner samouraïs en front et Yumi améliorés contre les Keshiks",
+                      "Manger les baies, que les Mongols récoltent mal"
+                  ],
+        "fr":  "Le Japonais a tenu les camps marchands avec quelques unités, puis ses Yumi améliorés et ses samouraïs ont battu Keshiks et archers. Les nombreuses baies de la carte nourrissent bien le Japonais, pas le Mongol.",
+        "en":  "The Japanese player held the merchant camps with a few units, then his upgraded Yumi and samurai beat Keshiks and archers. The map\u0027s many berries feed the Japanese well, not the Mongol.",
+        "tags":  [
+                     "japonais",
+                     "mongols",
+                     "yumi",
+                     "silk road",
+                     "camps marchands"
+                 ],
+        "level":  "high",
+        "verif":  "ok"
+    }
+]
