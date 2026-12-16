@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { autoSeo } from "@/core/site/seo";
 import { getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import { localRedirect } from "@/i18n/local-redirect";
@@ -8,7 +9,7 @@ import { hasRiotKey } from "@/games/lol/riot/client";
 import { DEFAULT_PLATFORM, isPlatform, parseRiotId, riotIdSlug } from "@/games/lol/riot/regions";
 
 export async function generateMetadata() {
-  return { title: (await getTranslations("Tft"))("playersTitle") };
+  return autoSeo("/tft/joueurs", (await getTranslations("Tft"))("playersTitle"));
 }
 
 type Search = { id?: string; serveur?: string; chercher?: string };

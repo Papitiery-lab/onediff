@@ -1,10 +1,11 @@
 import { Suspense } from "react";
+import { autoSeo } from "@/core/site/seo";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ForeverVideos } from "@/games/wow/components/forever-videos";
 
 export async function generateMetadata() {
-  return { title: (await getTranslations("Wow"))("foreverSoonPve") };
+  return autoSeo("/wow/forever/guides", (await getTranslations("Wow"))("foreverSoonPve"));
 }
 
 export default async function Page() {

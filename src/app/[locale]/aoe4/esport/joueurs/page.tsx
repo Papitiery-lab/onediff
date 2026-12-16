@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { autoSeo } from "@/core/site/seo";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
@@ -13,7 +14,7 @@ import { cn } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("ProTier");
-  return { title: t("playersMeta") };
+  return autoSeo("/aoe4/esport/joueurs", t("playersMeta"));
 }
 
 async function Ranking({ searchParams }: { searchParams: Promise<{ page?: string }> }) {

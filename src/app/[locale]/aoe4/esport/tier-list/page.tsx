@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { autoSeo } from "@/core/site/seo";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
@@ -20,7 +21,7 @@ type Kind = (typeof KINDS)[number];
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("ProTier");
-  return { title: t("metaTitle") };
+  return autoSeo("/aoe4/esport/tier-list", t("metaTitle"));
 }
 
 const TIER_STYLE: Record<ProCivRow["tier"], string> = {

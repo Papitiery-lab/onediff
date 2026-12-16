@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- Raider.io dungeon icons */
+import { autoSeo } from "@/core/site/seo";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -10,7 +11,7 @@ import { ClassIcon } from "@/games/wow/components/class-icon";
 import { WowSources } from "@/games/wow/components/wow-parts";
 
 export async function generateMetadata() {
-  return { title: (await getTranslations("Wow"))("mythicTitle") };
+  return autoSeo("/wow/mythique-plus", (await getTranslations("Wow"))("mythicTitle"));
 }
 
 type SP = Promise<Record<string, string | string[] | undefined>>;

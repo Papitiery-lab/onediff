@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { autoSeo } from "@/core/site/seo";
 import { Map as MapIcon } from "lucide-react";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -20,7 +21,7 @@ const PATH = "/aoe4/outils/cartes";
 
 export async function generateMetadata() {
   const t = await getTranslations("Aoe4Maps");
-  return { title: `${t("title")} AoE IV` };
+  return autoSeo("/aoe4/outils/cartes", `${t("title")} AoE IV`);
 }
 
 function Col({ title, rows, lang }: { title: string; rows: CivStat[]; lang: Lang }) {

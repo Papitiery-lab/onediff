@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { autoSeo } from "@/core/site/seo";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
@@ -9,7 +10,7 @@ import { Simulator } from "@/games/tft/components/simulator";
 import { builderData } from "@/games/tft/builder-data";
 
 export async function generateMetadata() {
-  return { title: (await getTranslations("Tft"))("simulatorTitle") };
+  return autoSeo("/tft/simulateur", (await getTranslations("Tft"))("simulatorTitle"));
 }
 
 type Search = { a?: string; b?: string };

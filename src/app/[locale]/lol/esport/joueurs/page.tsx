@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { autoSeo } from "@/core/site/seo";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import { Card, CardContent } from "@/components/ui/card";
@@ -8,7 +9,7 @@ import { getProPlayers, PRO_DAYS } from "@/games/lol/tierlist/leaguepedia";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("LolProPlayers");
-  return { title: t("title") };
+  return autoSeo("/lol/esport/joueurs", t("title"));
 }
 
 async function Table() {
