@@ -13,8 +13,10 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/lecteur/
   return seoMetadata({ path: `/lecteur/${id}`, locale, title: t("title"), description: t("description"), noindex: true });
 }
 
-async function Player({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+async function Player({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const [{ id }, query] = await Promise.all([params, searchParams]);
+  const t0 = Number(typeof query.t === "string" ? query.t : 0);
+  const start = Number.isInteger(t0) && t0 > 0 ? `&start=${t0}` : "";
   if (!isVideoId(id)) notFound();
   const [t, lang, { video, related }] = await Promise.all([getTranslations("VideoPlayer"), getLocale() as Promise<Lang>, findVideo(id)]);
   const meta = (v: NonNullable<typeof video>) =>
@@ -24,7 +26,7 @@ async function Player({ params }: { params: Promise<{ id: string }> }) {
       <div className="space-y-3">
         <div className="aspect-video overflow-hidden rounded-xl border border-border bg-black">
           <iframe
-            src={`https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1`}
+            src={`https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1${start}`}
             title={video?.title ?? t("title")}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
             allowFullScreen
@@ -38,7 +40,7 @@ async function Player({ params }: { params: Promise<{ id: string }> }) {
             <p className="text-sm text-muted-foreground">{meta(video)}</p>
           </div>
         )}
-        <a href={watchUrl(id)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-brand-text hover:underline">
+        <a href={watchUrl(id)} target="_blank" rel="noopener noreferrer" data-direct className="inline-flex items-center gap-1.5 text-sm text-brand-text hover:underline">
           {t("onYoutube")}
           <ExternalLink className="size-3.5" aria-hidden />
         </a>
@@ -57,10 +59,10 @@ async function Player({ params }: { params: Promise<{ id: string }> }) {
   );
 }
 
-export default function LecteurPage({ params }: PageProps<"/[locale]/lecteur/[id]">) {
+export default function LecteurPage({ params, searchParams }: PageProps<"/[locale]/lecteur/[id]">) {
   return (
     <Suspense fallback={<div className="aspect-video max-w-4xl animate-pulse rounded-xl bg-muted" />}>
-      <Player params={params} />
+      <Player params={params} searchParams={searchParams} />
     </Suspense>
   );
 }

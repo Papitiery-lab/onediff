@@ -1,4 +1,5 @@
 import VIDEO_DATA from "@/games/aoe4/data/video-insights.json";
+import DUPLICATES from "./duplicates.json";
 import { CIV_ALIASES, tagTip, titleOf, type Age, type Theme, type Tip, type TipSource } from "./tags";
 
 export { UNIT_FAMILIES } from "./tags";
@@ -8,10 +9,17 @@ type Video = { id: string; url: string; title: string; channel?: string };
 
 const DATA = VIDEO_DATA as unknown as { insights: TipSource[]; videos: Video[] };
 
+/**
+ * Tips that say the same thing as another one (several creators, or one creator in several videos):
+ * duplicate id → the tip kept, the fullest of the group. Checked by hand on 16/12/2026; when
+ * video-insights.json is regenerated, re-run scripts/aoe4-audit/tips.audit.ts and review new pairs.
+ */
+const DUPLICATE_OF: Record<string, string> = DUPLICATES;
+
 let cache: Tip[] | null = null;
-/** Every content creator's tip, sorted once per server (2 919 tips, a few milliseconds). */
+/** Every content creator's tip without duplicates, sorted once per server (a few milliseconds). */
 export function allTips(): Tip[] {
-  cache ??= DATA.insights.map(tagTip);
+  cache ??= DATA.insights.filter((t) => !(t.id in DUPLICATE_OF)).map(tagTip);
   return cache;
 }
 
