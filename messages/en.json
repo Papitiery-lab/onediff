@@ -689,16 +689,7 @@
     "counterIntro": "{n, plural, one {# tip} other {# tips}} to beat {civ}.",
     "videosTitle": "The videos that cover {civ} the most",
     "videoTips": "{n} tips taken",
-    "play": "Play the video",
-    "navMatchups": "Matchups",
-    "matchupsTitle": "{civ} against each civilization",
-    "matchupsIntro": "Pick the opponent: only civilizations with tips show up.",
-    "pickOpponent": "Opponent civilization",
-    "withMe": "Tips for this matchup",
-    "generalVs": "Beating {civ}, whatever you play",
-    "matchupWinRate": "{rate} win rate in ranked 1v1",
-    "youPlay": "You play",
-    "counterPick": "Filter by the civilization you play"
+    "play": "Play the video"
   },
   "Aoe4Enc": {
     "title": "Encyclopedia",
@@ -2373,8 +2364,6 @@
     "chanceHow": "Based on how strong the civilizations are in this mode (aoe4world win rates) and on civ pairs among the top players. Player skill is not counted.",
     "tip": "{role, select, rush {Spearmen and archers by 2 min, hit the villagers on gold and wood.} pressure {Feudal around 4 min, harass and push the villagers back.} fastCastle {Castle around 7 min, a tower or walls if they press you.} other {2nd Town Center around 5 min, covered by a tower.}}",
     "usual": "Usually: {role, select, rush {Dark Age rush} pressure {Feudal aggression} fastCastle {Fast Castle} other {2 TC boom}}",
-    "usualWhy": "{why, select, team {{early, select, yes {Here you hit early to protect the team: nobody else does.} other {Here you boom behind: your allies already hit in Feudal, and your civ gets the most out of a long game.}}} other {Here it fits the enemy team and the map.}}",
-    "verdict": "{level, select, ahead {Your line-up starts ahead: stick to your plan.} behind {Their line-up starts ahead: play your plan cleanly, execution closes the gap.} other {Close game: execution will decide it.}}",
     "armyVs": "Army to build against them",
     "armyUsual": "Usual army",
     "theirArmy": "Their usual army",
@@ -5496,9 +5485,7 @@
     "more": "Show {n} more",
     "less": "Show less",
     "video": "Watch the source video",
-    "groupedBy": "Sort by",
-    "readMore": "Read more",
-    "all": "All"
+    "groupedBy": "Sort by"
   },
   "Aoe4Basics": {
     "title": "AoE IV basics: tips for every civ",

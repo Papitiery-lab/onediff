@@ -155,26 +155,23 @@ export function agesInText(text: string): Age[] {
  * Unit families, the way videos speak ("piquiers", "MAA", "arcs longs"). A family, not every
  * official unit: a page groups tips by what players think in ("contre les archers montés").
  */
-export const UNIT_FAMILIES: Record<string, { fr: string; en: string; re: string; icon: string }> = {
-  spearman: { fr: "Lanciers et piquiers", en: "Spearmen", icon: "spearman-1", re: "lanciers?|piquiers?|piques?|spearm[ae]n|spears?|pikem[ae]n|limitanei|lanciers? lourds?" },
-  archer: { fr: "Archers", en: "Archers", icon: "archer-2", re: "archers?(?! montés?| à cheval| de cavalerie| sur chameau| kipchak)|arcs? longs?|longbows?(?:m[ae]n)?|yumi|bogma[ðd]r" },
-  crossbow: { fr: "Arbalétriers", en: "Crossbowmen", icon: "crossbowman-3", re: "arbalétriers?|arbaletriers?|crossbow(?:m[ae]n|s)?|xbows?|zhuge nu|chu ko nu" },
-  maa: { fr: "Hommes d'armes et infanterie lourde", en: "Men-at-arms", icon: "man-at-arms-3", re: "hommes? d['’]armes|maa|men[- ]at[- ]arms|man[- ]at[- ]arms|femmes? d['’]armes|landsknecht|lansquenets?|samouraïs?(?! montés?)|samurai(?!s? mounted)|varangian|varègues?|zhanma|atgeirma[ðd]r|ghazi|serjeants?|sergents?|palace guard|garde du palais|infanterie lourde|heavy infantry" },
-  horseman: { fr: "Cavalerie légère", en: "Light cavalry", icon: "horseman-2", re: "cavaliers?(?! noirs?| de jeanne)|horsem[ae]n|cavalerie légère|light cav(?:alry)?|ghulams?|hobelars?|desert raiders?|pilleurs? du désert|sofa|genitours?|jinetes?" },
-  knight: { fr: "Chevaliers et cavalerie lourde", en: "Knights", icon: "knight-3", re: "chevaliers?|knights?(?! templar)|cavalerie lourde|heavy cav(?:alry)?|lancers|lanciers? de cavalerie|cataphract(?:aires?|s)?|keshiks?|kheshigs?|sipahis?|demi-?lancers?|pagodes? de fer|iron pagodas?|riddari|samouraïs? montés?|mounted samurai|templiers? frères?|templar brothers?|hospitaliers?|black riders?|cavaliers? noirs?" },
-  horse_archer: { fr: "Archers montés", en: "Horse archers", icon: "horse-archer-3", re: "archers? montés?|archers? à cheval|archers? de cavalerie|horse archers?|mounted archers?|mangudaï|mangudai|kipchaks?|camel archers?|archers? sur chameau|torguud|kharash" },
-  camel: { fr: "Chameaux", en: "Camels", icon: "camel-rider-3", re: "chameaux|chamelier|camels?|camel riders?|camel lancers?" },
-  elephant: { fr: "Éléphants", en: "Elephants", icon: "war-elephant-3", re: "éléphants?|elephants?" },
-  gunpowder: { fr: "Poudre à canon", en: "Gunpowder", icon: "handcannoneer-4", re: "escopettiers?|handcannon(?:eer)?s?|hand cannons?|grenadiers?|streltsy|janissaires?|janissar(?:y|ies)|poudre|gunpowder|ozutsu|arquebus(?:iers?)?|tireuses? d['’]élite" },
-  siege: { fr: "Armes de siège", en: "Siege", icon: "mangonel-3", re: "mangonneaux|mangonneau|mangonels?|béliers?|beliers?|rams?|springalds?|espringales?|trébuchets?|trebuchets?|bombardes?|bombards?|canons?|cannons?|culverins?|couleuvrines?|ribaudequins?|ribauldequins?|nids? d['’]abeilles|nest of bees|tours? de siège|siege towers?|huihui|manjaniq|siège|siege" },
-  religious: { fr: "Moines et reliques", en: "Monks and relics", icon: "monk-3", re: "moines?|monks?|imams?|prélats?|prelates?|érudits?|scholars?|chamans?|shamans?|prêtres?|priests?|derviches?|dervish(?:es)?|reliques?|relics?" },
-  scout: { fr: "Éclaireurs", en: "Scouts", icon: "scout-1", re: "éclaireurs?|eclaireurs?|scouts?" },
-  naval: { fr: "Navires", en: "Ships", icon: "galley-2", re: "navires?|ships?|galères?|galleys?|jonques?|junks?|boutres?|dhows?|bateaux|boats?|naval|carracks?|caraques?|dromons?|baochuan|hulks?|cogues?|cogs?" },
-  trade: { fr: "Commerce", en: "Trade", icon: "trader-2", re: "marchands?|traders?|commerce|trade|caravanes?|caravans?" },
+export const UNIT_FAMILIES: Record<string, { fr: string; en: string; re: string }> = {
+  spearman: { fr: "Lanciers et piquiers", en: "Spearmen", re: "lanciers?|piquiers?|piques?|spearm[ae]n|spears?|pikem[ae]n|limitanei|lanciers? lourds?" },
+  archer: { fr: "Archers", en: "Archers", re: "archers?(?! montés?| à cheval| de cavalerie| sur chameau| kipchak)|arcs? longs?|longbows?(?:m[ae]n)?|yumi|bogma[ðd]r" },
+  crossbow: { fr: "Arbalétriers", en: "Crossbowmen", re: "arbalétriers?|arbaletriers?|crossbow(?:m[ae]n|s)?|xbows?|zhuge nu|chu ko nu" },
+  maa: { fr: "Hommes d'armes et infanterie lourde", en: "Men-at-arms", re: "hommes? d['’]armes|maa|men[- ]at[- ]arms|man[- ]at[- ]arms|femmes? d['’]armes|landsknecht|lansquenets?|samouraïs?(?! montés?)|samurai(?!s? mounted)|varangian|varègues?|zhanma|atgeirma[ðd]r|ghazi|serjeants?|sergents?|palace guard|garde du palais|infanterie lourde|heavy infantry" },
+  horseman: { fr: "Cavalerie légère", en: "Light cavalry", re: "cavaliers?(?! noirs?| de jeanne)|horsem[ae]n|cavalerie légère|light cav(?:alry)?|ghulams?|hobelars?|desert raiders?|pilleurs? du désert|sofa|genitours?|jinetes?" },
+  knight: { fr: "Chevaliers et cavalerie lourde", en: "Knights", re: "chevaliers?|knights?(?! templar)|cavalerie lourde|heavy cav(?:alry)?|lancers|lanciers? de cavalerie|cataphract(?:aires?|s)?|keshiks?|kheshigs?|sipahis?|demi-?lancers?|pagodes? de fer|iron pagodas?|riddari|samouraïs? montés?|mounted samurai|templiers? frères?|templar brothers?|hospitaliers?|black riders?|cavaliers? noirs?" },
+  horse_archer: { fr: "Archers montés", en: "Horse archers", re: "archers? montés?|archers? à cheval|archers? de cavalerie|horse archers?|mounted archers?|mangudaï|mangudai|kipchaks?|camel archers?|archers? sur chameau|torguud|kharash" },
+  camel: { fr: "Chameaux", en: "Camels", re: "chameaux|chamelier|camels?|camel riders?|camel lancers?" },
+  elephant: { fr: "Éléphants", en: "Elephants", re: "éléphants?|elephants?" },
+  gunpowder: { fr: "Poudre à canon", en: "Gunpowder", re: "escopettiers?|handcannon(?:eer)?s?|hand cannons?|grenadiers?|streltsy|janissaires?|janissar(?:y|ies)|poudre|gunpowder|ozutsu|arquebus(?:iers?)?|tireuses? d['’]élite" },
+  siege: { fr: "Armes de siège", en: "Siege", re: "mangonneaux|mangonneau|mangonels?|béliers?|beliers?|rams?|springalds?|espringales?|trébuchets?|trebuchets?|bombardes?|bombards?|canons?|cannons?|culverins?|couleuvrines?|ribaudequins?|ribauldequins?|nids? d['’]abeilles|nest of bees|tours? de siège|siege towers?|huihui|manjaniq|siège|siege" },
+  religious: { fr: "Moines et reliques", en: "Monks and relics", re: "moines?|monks?|imams?|prélats?|prelates?|érudits?|scholars?|chamans?|shamans?|prêtres?|priests?|derviches?|dervish(?:es)?|reliques?|relics?" },
+  scout: { fr: "Éclaireurs", en: "Scouts", re: "éclaireurs?|eclaireurs?|scouts?" },
+  naval: { fr: "Navires", en: "Ships", re: "navires?|ships?|galères?|galleys?|jonques?|junks?|boutres?|dhows?|bateaux|boats?|naval|carracks?|caraques?|dromons?|baochuan|hulks?|cogues?|cogs?" },
+  trade: { fr: "Commerce", en: "Trade", re: "marchands?|traders?|commerce|trade|caravanes?|caravans?" },
 };
-/** Icon of a unit family: its most common unit, from data.aoe4world (already used by the encyclopedia). */
-export const unitFamilyIcon = (family: string) => `https://data.aoe4world.com/images/units/${UNIT_FAMILIES[family]?.icon}.png`;
-
 const UNIT_RX = Object.fromEntries(Object.entries(UNIT_FAMILIES).map(([k, v]) => [k, rx(v.re)]));
 
 /** Unit families named in a tip. */

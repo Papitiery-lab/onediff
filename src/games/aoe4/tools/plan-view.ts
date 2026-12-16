@@ -19,7 +19,6 @@ import { MAPS, mapSheet } from "@/games/aoe4/maps/maps";
 import { mapSheetHref } from "@/games/aoe4/maps/map-in-game";
 import { proInsightsFor } from "@/games/aoe4/analysis/pro-insights";
 import { planAdvice } from "@/games/aoe4/tools/plan-advice";
-import { CHANCE_AHEAD, CHANCE_BEHIND } from "@/games/aoe4/tools/plan-chance";
 import { briefing, type BriefLine } from "@/games/aoe4/tools/briefing";
 import sampleData from "@/games/aoe4/tools/data/team-sample.json";
 import {
@@ -115,8 +114,6 @@ export type PlayerView = {
   roleText: string;
   tip: string;
   usual: string | null;
-  /** Why the plan is not the usual one (team balance, or the enemy and the map). */
-  usualWhy: string | null;
   position: string | null;
   timings: { label: string; range: string }[];
   armies: { label: string; units: UnitView[] }[];
@@ -126,8 +123,6 @@ export type PlanView = {
   href: string;
   chance: number;
   chanceText: string;
-  /** One line under the title: ahead, close or behind, and what it means. */
-  verdict: string;
   players: PlayerView[];
   enemies: PlayerView[];
   /** Each age: what each player does (in team order) and the army they make together. */
@@ -205,7 +200,6 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
     roleText: t("role", { role: p.role }),
     tip: t("tip", { role: p.role }),
     usual: p.usual ? t("usual", { role: p.usual }) : null,
-    usualWhy: p.usualWhy ? t("usualWhy", { why: p.usualWhy, early: p.role === "rush" || p.role === "pressure" ? "yes" : "no" }) : null,
     // Pocket or flank depends on the spawns, unknown before the game: never shown (Martin, 06/12).
     position: null,
     timings: p.timings.map((tm) => ({ label: t("timing", { key: tm.key }), range: `${clock(tm.from)}–${clock(tm.to)}` })),
@@ -222,7 +216,6 @@ export async function planView(mode: TeamMode, ours: string[], theirs: string[],
     href: planHref(mode, ours, theirs, sheet?.slug, rank),
     chance: plan.chance,
     chanceText: pct(plan.chance * 100, lang),
-    verdict: t("verdict", { level: plan.chance >= CHANCE_AHEAD ? "ahead" : plan.chance <= CHANCE_BEHIND ? "behind" : "close" }),
     players: plan.players.map(player),
     enemies: plan.enemies.map(player),
     ages: b.ages.map((a) => ({

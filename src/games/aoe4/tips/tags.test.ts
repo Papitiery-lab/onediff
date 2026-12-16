@@ -54,17 +54,3 @@ describe("tip view", () => {
     expect(tipView({ ...base, fr: "Ouverture cerfs. Corps." }, "fr", "jeanne_darc")).toMatchObject({ title: "Ouverture cerfs", body: "Corps." });
   });
 });
-
-describe("duplicate tips", () => {
-  it("drops each duplicate and keeps the tip it points to", async () => {
-    const { allTips } = await import("./index");
-    const DUPLICATES = (await import("./duplicates.json")).default as Record<string, string>;
-    const ids = new Set(allTips().map((t) => t.id));
-    for (const [dup, kept] of Object.entries(DUPLICATES)) {
-      expect(ids.has(dup), dup).toBe(false);
-      expect(ids.has(kept), kept).toBe(true);
-    }
-    // "Attirer le sanglier vers sa base" was said in three videos: one tip is left.
-    expect(allTips().filter((t) => /^Attirer le sanglier (vers sa base|près du forum)/.test(t.fr))).toHaveLength(1);
-  });
-});

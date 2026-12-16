@@ -61,9 +61,6 @@ async function newContext(browser, dev) {
       return route.continue();
     });
   }
-  // Enregistré en dernier : Playwright donne la priorité à la dernière règle.
-  // La recette ne doit pas compter dans les statistiques : on bloque la balise Cloudflare Web Analytics (sinon ~1 000 fausses visites par nuit).
-  await ctx.route(/cloudflareinsights\.com/, (route) => route.abort());
   return ctx;
 }
 

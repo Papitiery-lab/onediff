@@ -251,10 +251,8 @@ export type { AgeArmy };
 export type PlayerPlan = {
   civ: string;
   role: Role;
-  /** The civ's usual plan, when the plan changed (because of the other team, the map or the team's balance). */
+  /** The civ's usual plan, when the plan changed because of the other team. */
   usual: Role | null;
-  /** Why it changed: "team" when another plan was needed in the team (nobody hits early, or everybody does). */
-  usualWhy: "team" | "matchup" | null;
   position: Position | null;
   timings: (typeof TIMINGS)[Tempo];
   armies: AgeArmy[];
@@ -310,7 +308,7 @@ const aggression = (theirs: string[]) => (theirs.length ? theirs.filter((c) => E
 /** What a map rewards and makes harder (maps/maps.ts favours and hinders). */
 export type MapPlans = { favours: Tempo[]; hinders: Tempo[] };
 
-function roles(ours: string[], theirs: string[], map?: MapPlans): { roles: Role[]; byTeam: boolean[] } {
+function roles(ours: string[], theirs: string[], map?: MapPlans): Role[] {
   const aggr = aggression(theirs);
   const known = theirs.length > 0;
   const score = (plan: Tempo, rank: number) => {
@@ -330,27 +328,19 @@ function roles(ours: string[], theirs: string[], map?: MapPlans): { roles: Role[
     return opts.sort((a, b) => b.s - a.s)[0];
   };
   const out = ours.map((c) => best(c)!.p);
-  const byTeam = ours.map(() => false);
   if (ours.length >= 2 && !out.some((r) => EARLY_ROLES.has(r))) {
     // Nobody hits early: the civ with the best early option protects the others.
     const early = ours.map((c, i) => ({ i, o: best(c, (r) => EARLY_ROLES.has(r)) })).filter((x) => x.o);
     const pick = early.sort((a, b) => b.o!.s - a.o!.s)[0];
     out[pick ? pick.i : 0] = pick ? pick.o!.p : "pressure";
-    byTeam[pick ? pick.i : 0] = true;
   }
   if (ours.length >= 3 && out.every((r) => EARLY_ROLES.has(r))) {
     // Everybody hits early: the civ with the best greedy option booms behind them.
-    // On equal plans, the civ that peaks latest booms (Chinese, spike 4), and the early civs keep hitting
-    // (Jeanne d'Arc, spike 2, stays on her aggressive Feudal: Martin, 16/12).
-    const late = (c: string) => 0.1 * (profile(c).spike - 2) + (EARLY_ROLES.has(profile(c).tempo) ? 0 : 0.1);
-    const greedy = ours.map((c, i) => ({ i, o: best(c, (r) => !EARLY_ROLES.has(r)), late: late(c) })).filter((x) => x.o);
-    const pick = greedy.sort((a, b) => b.o!.s + b.late - (a.o!.s + a.late))[0];
-    if (pick) {
-      out[pick.i] = pick.o!.p;
-      byTeam[pick.i] = true;
-    }
+    const greedy = ours.map((c, i) => ({ i, o: best(c, (r) => !EARLY_ROLES.has(r)) })).filter((x) => x.o);
+    const pick = greedy.sort((a, b) => b.o!.s - a.o!.s)[0];
+    if (pick) out[pick.i] = pick.o!.p;
   }
-  return { roles: out, byTeam };
+  return out;
 }
 
 /** Pocket players are the safest to boom or trade; flank players hold the first fights. */
@@ -371,14 +361,13 @@ const usualArmy = (civ: string): AgeArmy[] =>
   AGES.map((age) => ({ age, units: (CIV_ARMY[civ]?.[age === 2 ? 2 : 3] ?? []).map((id, i) => ({ id, why: i === 0 ? "core" : "backbone", against: [], share: null, duty: false })) }));
 
 export function teamPlan(model: TeamModel, ours: string[], theirs: string[] = [], data?: ArmyData, map?: MapPlans): TeamPlan {
-  const { roles: rs, byTeam } = roles(ours, theirs, map);
+  const rs = roles(ours, theirs, map);
   const built = data ? teamArmies(ours, theirs, data, CIV_ARMY) : { ours: ours.map(usualArmy), theirs: theirs.map(usualArmy) };
   const pos = positions(ours, rs);
   const players: PlayerPlan[] = ours.map((civ, i) => ({
     civ,
     role: rs[i],
     usual: rs[i] !== plansHere(civ, ours.length, theirs)[0] ? plansHere(civ, ours.length, theirs)[0] : null,
-    usualWhy: rs[i] === plansHere(civ, ours.length, theirs)[0] ? null : byTeam[i] ? "team" : "matchup",
     position: pos[i],
     timings: TIMINGS[rs[i]],
     armies: built.ours[i],
@@ -388,7 +377,6 @@ export function teamPlan(model: TeamModel, ours: string[], theirs: string[] = []
     civ,
     role: theirPlan(civ),
     usual: null,
-    usualWhy: null,
     position: null,
     timings: TIMINGS[theirPlan(civ)],
     armies: built.theirs[i],

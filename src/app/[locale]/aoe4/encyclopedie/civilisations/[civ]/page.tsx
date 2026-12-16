@@ -17,9 +17,9 @@ import { cn } from "@/lib/utils";
 import { useTranslations, useLocale } from "next-intl";
 import { Eye } from "lucide-react";
 import { listBuildsWide } from "@/games/aoe4/aoe4guides/client";
-import { civMatchupTips, civVideos, tipsForCiv, tipView } from "@/games/aoe4/tips";
+import { civVideos, tipsForCiv, tipView } from "@/games/aoe4/tips";
 import { tipLabels } from "@/games/aoe4/tips/labels";
-import { CivMatchups, CounterTips, TipsBrowser } from "@/games/aoe4/components/tips-browser";
+import { TipsBrowser } from "@/games/aoe4/components/tips-browser";
 import { YouTubeEmbed } from "@/games/aoe4/components/youtube-embed";
 import { intlLocale } from "@/i18n/format";
 
@@ -239,7 +239,6 @@ const SECTIONS = [
   { id: "en-bref", label: "navOverview" },
   { id: "builds", label: "navBuilds" },
   { id: "conseils", label: "navTips" },
-  { id: "matchups", label: "navMatchups" },
   { id: "jouer-contre", label: "navCounter" },
   { id: "videos", label: "navVideos" },
   { id: "encyclopedie", label: "navEncyclopedia" },
@@ -301,24 +300,6 @@ async function Builds({ slug }: { slug: string }) {
   );
 }
 
-/** Matchups with tips, with the ranked 1v1 win rate of each when aoe4world has enough games. */
-async function Matchups({ slug, matchups }: { slug: string; matchups: ReturnType<typeof civMatchupTips> }) {
-  const lang = (await getLocale()) as Lang;
-  const t = await getTranslations("Aoe4CivPage");
-  const [labels, stats] = await Promise.all([tipLabels(lang), getMatchupStats().catch(() => null)]);
-  const rate = (other: string) => {
-    const m = stats?.data.find((x) => x.civilization === slug && x.other_civilization === other && x.games_count >= MIN_GAMES);
-    return m ? pctFmt(m.win_rate, lang, 1) : undefined;
-  };
-  return (
-    <CivMatchups
-      matchups={matchups.map((m) => ({ civ: m.civ, withMe: m.withMe.map((x) => tipView(x, lang, slug)), general: m.general.map((x) => tipView(x, lang)), winRate: rate(m.civ) }))}
-      labels={labels}
-      text={{ pick: t("pickOpponent"), withMe: t("withMe"), general: t.raw("generalVs") as string, winRate: t.raw("matchupWinRate") as string }}
-    />
-  );
-}
-
 export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/encyclopedie/civilisations/[civ]">) {
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("Aoe4CivPage");
@@ -330,7 +311,6 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
   const name = civLabel(slug, lang);
   const tips = tipsForCiv(slug);
   const videos = civVideos(slug);
-  const matchups = civMatchupTips(slug);
   const labels = await tipLabels(lang);
 
   return (
@@ -382,7 +362,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
         </nav>
       </header>
 
-      <SectionNav hide={[...(tips.played.length ? [] : ["conseils"]), ...(matchups.length ? [] : ["matchups"]), ...(tips.faced.length ? [] : ["jouer-contre"]), ...(videos.length ? [] : ["videos"]), ...(guides ? [] : ["builds"])]} />
+      <SectionNav hide={[...(tips.played.length ? [] : ["conseils"]), ...(tips.faced.length ? [] : ["jouer-contre"]), ...(videos.length ? [] : ["videos"]), ...(guides ? [] : ["builds"])]} />
 
       <section id="en-bref" aria-labelledby="en-bref-titre" className="scroll-mt-[calc(var(--page-bar-top)+4rem)] space-y-4">
         <h2 id="en-bref-titre" className="text-lg">{t("navOverview")}</h2>
@@ -409,17 +389,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
               {t("basicsLink")}
             </Link>
           </p>
-          <TipsBrowser tips={tips.played.map((x) => tipView(x, lang, slug))} modes={["age", "unit", "theme"]} labels={labels} />
-        </section>
-      )}
-
-      {matchups.length > 0 && (
-        <section id="matchups" aria-labelledby="matchups-titre" className="scroll-mt-[calc(var(--page-bar-top)+4rem)] space-y-3">
-          <h2 id="matchups-titre" className="text-lg">{t("matchupsTitle", { civ: name })}</h2>
-          <p className="max-w-3xl text-sm text-muted-foreground">{t("matchupsIntro")}</p>
-          <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
-            <Matchups slug={slug} matchups={matchups} />
-          </Suspense>
+          <TipsBrowser tips={tips.played.map((x) => tipView(x, lang, slug))} modes={["age", "unit", "vs", "theme"]} labels={labels} />
         </section>
       )}
 
@@ -427,7 +397,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
         <section id="jouer-contre" aria-labelledby="jouer-contre-titre" className="scroll-mt-[calc(var(--page-bar-top)+4rem)] space-y-3">
           <h2 id="jouer-contre-titre" className="text-lg">{t("counterTitle", { civ: name })}</h2>
           <p className="max-w-3xl text-sm text-muted-foreground">{t("counterIntro", { n: tips.faced.length, civ: name })}</p>
-          <CounterTips tips={tips.faced.map((x) => ({ ...tipView(x, lang), vs: [] }))} labels={labels} pickLabel={t("counterPick")} />
+          <TipsBrowser tips={tips.faced.map((x) => ({ ...tipView(x, lang), vs: [] }))} modes={["age", "unit", "theme"]} labels={labels} />
         </section>
       )}
 
