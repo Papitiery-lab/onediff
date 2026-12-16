@@ -11,7 +11,6 @@ import { orderedCivs } from "@/games/aoe4/data/civ-guide";
 import { CivPicker } from "@/games/aoe4/components/civ-picker";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { EncyclopediaSearch } from "@/games/aoe4/components/encyclopedia-search";
-import { generalTips } from "@/games/aoe4/tips";
 
 export const generateMetadata = () => seoPage("encyclopedia", "/aoe4/encyclopedie");
 
@@ -36,13 +35,12 @@ async function Overview() {
     { kind: "unites", label: t("unitsLabel"), n: units.length, text: t("unitsText") },
     { kind: "batiments", label: t("buildingsLabel"), n: buildings.length, text: t("buildingsText") },
     { kind: "technologies", label: t("techLabel"), n: techs.items.length, text: t("techText") },
-    { kind: "conseils", label: t("basicsLabel"), n: generalTips().length, text: t("basicsText") },
   ];
   const roles = UNIT_ROLES.map((r) => ({ ...r, n: units.filter((u) => u.group === r.id).length })).filter((r) => r.n > 0);
 
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+      <div className="grid gap-4 md:grid-cols-[1.3fr_1fr_1fr]">
         {tiles.map((tile, i) => (
           <Link
             key={tile.kind}

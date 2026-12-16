@@ -673,19 +673,3 @@ main h1.text-center:not(.no-bar)::after {
 .dow-glow:hover {
   filter: drop-shadow(0 0 22px var(--g, transparent));
 }
-
-/* Where a page's own sticky bar sits (civilization pages): under the site header, and from md up
-   also under the game tabs, which stick there too (game-tabs.tsx: top 81px, 94px high). */
-:root {
-  --page-bar-top: 57px;
-}
-@media (min-width: 40rem) {
-  :root {
-    --page-bar-top: 81px;
-  }
-}
-@media (min-width: 48rem) {
-  :root {
-    --page-bar-top: 175px;
-  }
-}

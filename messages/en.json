@@ -670,26 +670,7 @@
     "mode4": "Ranked 4v4",
     "ageFeudal": "Feudal Age",
     "ageCastle": "Castle Age",
-    "ageImperial": "Imperial Age",
-    "navOverview": "Overview",
-    "navBuilds": "Builds",
-    "navTips": "Tips",
-    "navCounter": "Playing against",
-    "navVideos": "Videos",
-    "navEncyclopedia": "Encyclopedia",
-    "sectionsOfThePage": "Page sections",
-    "buildsTitle": "{civ} build orders",
-    "allBuilds": "All {civ} builds",
-    "buildsFrom": "Builds from",
-    "noBuilds": "No build yet.",
-    "tipsTitle": "Tips for playing {civ}",
-    "tipsIntro": "{n, plural, one {# tip} other {# tips}} from players' and creators' videos, sorted by age, unit, opponent or theme.",
-    "basicsLink": "The basics, for every civ",
-    "counterTitle": "Playing against {civ}",
-    "counterIntro": "{n, plural, one {# tip} other {# tips}} to beat {civ}.",
-    "videosTitle": "The videos that cover {civ} the most",
-    "videoTips": "{n} tips taken",
-    "play": "Play the video"
+    "ageImperial": "Imperial Age"
   },
   "Aoe4Enc": {
     "title": "Encyclopedia",
@@ -771,9 +752,7 @@
     "searchField": "Search the encyclopedia",
     "searchPh": "Search a civ, a unit, a building or a tech",
     "searchPhShort": "Unit, civ, tech…",
-    "searchBtn": "Search",
-    "basicsLabel": "The basics",
-    "basicsText": "Tips for every civ."
+    "searchBtn": "Search"
   },
   "Aoe4EsportHome": {
     "title": "Esports",
@@ -1504,8 +1483,7 @@
     "mapGamesCount": "{count} games",
     "rule": "Ranked by win rate, from {min} games.",
     "rank": "Rank",
-    "allRanks": "All ranks",
-    "seeCivPage": "Builds, tips and counters"
+    "allRanks": "All ranks"
   },
   "Aoe4Stats": {
     "filter": "{key, select, rm_1v1 {Ranked 1v1} rm_solo {Ranked solo} rm_team {Ranked team} rm_2v2 {Ranked 2v2} rm_3v3 {Ranked 3v3} rm_4v4 {Ranked 4v4} qm_1v1 {Quick Match 1v1} qm_2v2 {Quick Match 2v2} qm_3v3 {Quick Match 3v3} qm_4v4 {Quick Match 4v4} other {{key}}}",
@@ -2483,8 +2461,8 @@
       "description": "1DIFF analysis of an Age of Empires IV game: score out of 100, MVP, age-ups, economy and tips to improve."
     },
     "civ": {
-      "title": "{civ} AoE IV: builds, tips and counters",
-      "description": "{civ} guide for Age of Empires IV: build orders, tips by age and unit, how to play and counter it, videos, bonuses and win rates."
+      "title": "{civ} · AoE IV civilization guide",
+      "description": "The {civ} civilization in Age of Empires IV: bonuses, unique units, win rates by mode, matchups and recommended builds."
     },
     "entry": {
       "title": "{name} · AoE IV {kind}",
@@ -2581,10 +2559,6 @@
     "dow4Videos": {
       "title": "Dawn of War IV videos",
       "description": "The latest Dawn of War IV videos: tier lists, builds, matchups and analysis, in French and English."
-    },
-    "aoe4Basics": {
-      "title": "AoE IV tips: the basics for every civ",
-      "description": "Age of Empires IV tips for every civilization: economy, defense, raids, micro, scouting and mistakes to avoid, sorted by theme, age and unit."
     }
   },
   "Aoe4Timings": {
@@ -5467,30 +5441,5 @@
         }
       ]
     }
-  },
-  "Aoe4Tips": {
-    "byAge": "Age",
-    "byUnit": "Unit",
-    "byOpponent": "Opponent",
-    "byTheme": "Theme",
-    "age1": "Dark Age",
-    "age2": "Feudal Age",
-    "age3": "Castle Age",
-    "age4": "Imperial Age",
-    "anyAge": "Whole game",
-    "otherUnits": "No specific unit",
-    "otherThemes": "Other",
-    "against": "Against {civ}",
-    "anyCiv": "Against any opponent",
-    "more": "Show {n} more",
-    "less": "Show less",
-    "video": "Watch the source video",
-    "groupedBy": "Sort by"
-  },
-  "Aoe4Basics": {
-    "title": "AoE IV basics: tips for every civ",
-    "intro": "{n} tips that hold whatever your civilization: economy, defense, raids, fights, scouting and mistakes to avoid. They come from players' and creators' videos, sorted by theme, age or unit.",
-    "civsHint": "For a civilization's own tips, builds and matchups:",
-    "civsLink": "pick your civilization"
   }
 }

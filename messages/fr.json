@@ -670,26 +670,7 @@
     "mode4": "Classé 4v4",
     "ageFeudal": "Âge féodal",
     "ageCastle": "Âge des châteaux",
-    "ageImperial": "Âge impérial",
-    "navOverview": "En bref",
-    "navBuilds": "Builds",
-    "navTips": "Conseils",
-    "navCounter": "Jouer contre",
-    "navVideos": "Vidéos",
-    "navEncyclopedia": "Encyclopédie",
-    "sectionsOfThePage": "Sections de la page",
-    "buildsTitle": "Build orders {civ}",
-    "allBuilds": "Tous les builds {civ}",
-    "buildsFrom": "Builds de",
-    "noBuilds": "Aucun build pour l'instant.",
-    "tipsTitle": "Conseils pour jouer {civ}",
-    "tipsIntro": "{n, plural, one {# conseil tiré} other {# conseils tirés}} des vidéos de joueurs et de créateurs, à ranger par âge, unité, adversaire ou thème.",
-    "basicsLink": "Les bases, valables pour toutes les civs",
-    "counterTitle": "Jouer contre {civ}",
-    "counterIntro": "{n, plural, one {# conseil} other {# conseils}} pour battre {civ}.",
-    "videosTitle": "Les vidéos qui parlent le plus de {civ}",
-    "videoTips": "{n} conseils tirés",
-    "play": "Lancer la vidéo"
+    "ageImperial": "Âge impérial"
   },
   "Aoe4Enc": {
     "title": "Encyclopédie",
@@ -771,9 +752,7 @@
     "searchField": "Chercher dans l'encyclopédie",
     "searchPh": "Chercher une civ, une unité, un bâtiment ou une techno",
     "searchPhShort": "Unité, civ, techno…",
-    "searchBtn": "Chercher",
-    "basicsLabel": "Les bases",
-    "basicsText": "Conseils pour toutes les civs."
+    "searchBtn": "Chercher"
   },
   "Aoe4EsportHome": {
     "title": "E-sport",
@@ -1504,8 +1483,7 @@
     "mapGamesCount": "{count} parties",
     "rule": "Classées par taux de victoire, à partir de {min} parties.",
     "rank": "Rang",
-    "allRanks": "Tous les rangs",
-    "seeCivPage": "Builds, conseils et contres"
+    "allRanks": "Tous les rangs"
   },
   "Aoe4Stats": {
     "filter": "{key, select, rm_1v1 {Classé 1v1} rm_solo {Classé solo} rm_team {Classé équipe} rm_2v2 {Classé 2v2} rm_3v3 {Classé 3v3} rm_4v4 {Classé 4v4} qm_1v1 {Rapide 1v1} qm_2v2 {Rapide 2v2} qm_3v3 {Rapide 3v3} qm_4v4 {Rapide 4v4} other {{key}}}",
@@ -2483,8 +2461,8 @@
       "description": "Analyse 1DIFF d'une partie d'Age of Empires IV : note sur 100, MVP, passages d'âge, économie et conseils pour progresser."
     },
     "civ": {
-      "title": "{civ} AoE IV : builds, conseils et contres",
-      "description": "Guide {civ} sur AoE IV : build orders, conseils par âge et par unité, comment la jouer et la contrer, vidéos et taux de victoire."
+      "title": "{civ} · Guide de civilisation AoE IV",
+      "description": "Civilisation {civ} dans Age of Empires IV : bonus, unités uniques, taux de victoire par mode et matchups, builds conseillés."
     },
     "entry": {
       "title": "{name} · {kind} AoE IV",
@@ -2581,10 +2559,6 @@
     "dow4Videos": {
       "title": "Vidéos Dawn of War IV",
       "description": "Les dernières vidéos Dawn of War IV : tier lists, builds, matchups et analyses, en français et en anglais."
-    },
-    "aoe4Basics": {
-      "title": "Conseils AoE IV : les bases pour toutes les civs",
-      "description": "Conseils Age of Empires IV pour toutes les civilisations : économie, défense, raids, micro, éclairage et erreurs à éviter, rangés par thème, âge et unité."
     }
   },
   "Aoe4Timings": {
@@ -5467,30 +5441,5 @@
         }
       ]
     }
-  },
-  "Aoe4Tips": {
-    "byAge": "Âge",
-    "byUnit": "Unité",
-    "byOpponent": "Adversaire",
-    "byTheme": "Thème",
-    "age1": "Âge sombre",
-    "age2": "Âge féodal",
-    "age3": "Âge des châteaux",
-    "age4": "Âge impérial",
-    "anyAge": "Toute la partie",
-    "otherUnits": "Sans unité précise",
-    "otherThemes": "Divers",
-    "against": "Contre {civ}",
-    "anyCiv": "Contre tout adversaire",
-    "more": "Voir les {n} autres",
-    "less": "Voir moins",
-    "video": "Voir la vidéo d'origine",
-    "groupedBy": "Ranger par"
-  },
-  "Aoe4Basics": {
-    "title": "Les bases d'AoE IV : conseils pour toutes les civs",
-    "intro": "{n} conseils qui valent quelle que soit ta civilisation : économie, défense, raids, combats, éclairage et erreurs à éviter. Ils viennent des vidéos de joueurs et de créateurs, rangés par thème, par âge ou par unité.",
-    "civsHint": "Pour les conseils propres à une civilisation, ses builds et ses matchups :",
-    "civsLink": "choisis ta civilisation"
   }
 }

@@ -1,6 +1,5 @@
 import { Link } from "@/i18n/navigation";
 import { Target } from "lucide-react";
-import { basicsHref, THEME_LABEL, themeForWeakPoint } from "@/games/aoe4/tips/tags";
 import type { Priority } from "@/games/aoe4/analysis/priorities";
 
 /** The Top 3 of a game, right under the verdict: what to work on, by estimated impact. */
@@ -90,17 +89,9 @@ export function TopPriorities({ top, strengths, href, lang, title, sub, more, no
                     </a>
                   </p>
                 )}
-                <p className="mt-0.5 flex flex-wrap gap-x-4 text-xs font-medium">
-                  <Link href={`${href(p.view)}#bloc-${p.view === "builds" ? "builds" : p.view}`} className="text-brand-text underline-offset-4 hover:underline">
-                    {more}
-                  </Link>
-                  {themeForWeakPoint(p.id) && (
-                    <Link href={basicsHref(themeForWeakPoint(p.id)!)} className="text-brand-text underline-offset-4 hover:underline">
-                      {lang === "en" ? "Tips: " : "Conseils : "}
-                      {THEME_LABEL[themeForWeakPoint(p.id)!][lang].toLowerCase()}
-                    </Link>
-                  )}
-                </p>
+                <Link href={`${href(p.view)}#bloc-${p.view === "builds" ? "builds" : p.view}`} className="mt-0.5 inline-block text-xs font-medium text-brand-text underline-offset-4 hover:underline">
+                  {more}
+                </Link>
               </div>
               {p.metric && <div className="col-start-2 sm:col-start-3">
                 <div className="flex items-baseline justify-between gap-2 text-xs text-muted-foreground">
