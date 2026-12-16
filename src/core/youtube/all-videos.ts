@@ -10,6 +10,13 @@ import { wowVideos } from "@/games/wow/youtube/client";
 
 const LOADERS: (() => Promise<Video[]>)[] = [aoe4Videos, lolVideos, tftVideos, sc2Videos, wowVideos, pokemonVideos, hotsVideos, dow4Videos];
 
+/** Reads every game's video feed, one after the other, to fill the cache (server cron). Returns how many feeds answered. */
+export async function warmVideos(): Promise<number> {
+  let ok = 0;
+  for (const load of LOADERS) await load().then(() => ok++, () => undefined);
+  return ok;
+}
+
 /** A YouTube video id: 11 characters of letters, digits, "_" and "-". */
 export const isVideoId = (s: string) => /^[\w-]{11}$/.test(s);
 
