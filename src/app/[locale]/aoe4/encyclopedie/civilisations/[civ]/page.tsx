@@ -15,6 +15,12 @@ import { CIV_GUIDE, civGuide, isCivSlug, type CivGuide } from "@/games/aoe4/data
 import { getCatalog, getTechnologies, type CatalogItem } from "@/games/aoe4/data/encyclopedia";
 import { cn } from "@/lib/utils";
 import { useTranslations, useLocale } from "next-intl";
+import { Eye } from "lucide-react";
+import { listBuildsWide } from "@/games/aoe4/aoe4guides/client";
+import { civVideos, tipsForCiv, tipView } from "@/games/aoe4/tips";
+import { tipLabels } from "@/games/aoe4/tips/labels";
+import { TipsBrowser } from "@/games/aoe4/components/tips-browser";
+import { YouTubeEmbed } from "@/games/aoe4/components/youtube-embed";
 import { intlLocale } from "@/i18n/format";
 
 const ROOT = "/aoe4/encyclopedie";
@@ -65,8 +71,8 @@ async function Season({ slug }: { slug: string }) {
 
   if (!solo) return <p className="text-muted-foreground">{t("seasonStatsAreNotAvailable")}</p>;
   return (
-    <section className="space-y-4">
-      <h2 className="text-lg">{t("thisSeason")}</h2>
+    <div className="space-y-4">
+      <h3 className="text-base">{t("thisSeason")}</h3>
       <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
         <div className="featured-gold space-y-4 p-5">
           <p className="text-sm font-medium">{t("ranked1v1AllLevels")}</p>
@@ -125,7 +131,7 @@ async function Season({ slug }: { slug: string }) {
           aoe4world
         </a>
         {t("patch")}{" "}{solo.patch.split(",").pop()}{t("refreshedEveryFewHoursMatchups")}{" "}{MIN_GAMES} {t("games3")}</p>
-    </section>
+    </div>
   );
 }
 
@@ -190,7 +196,7 @@ async function Content({ slug, guide }: { slug: string; guide: CivGuide }) {
     <>
       {landmarks.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-lg">{t("landmarks")}</h2>
+          <h3 className="text-base">{t("landmarks")}</h3>
           <p className="text-sm text-muted-foreground">{t("pickOneOfTwoAt")}</p>
           <div className="space-y-4">
             {landmarks.map((a) => (
@@ -204,13 +210,13 @@ async function Content({ slug, guide }: { slug: string; guide: CivGuide }) {
       )}
       {uniqueUnits.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-lg">{t("uniqueUnits")}</h2>
+          <h3 className="text-base">{t("uniqueUnits")}</h3>
           <Tiles items={uniqueUnits} kind="unites" code={code} />
         </section>
       )}
       {uniqueBuildings.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-lg">{t("uniqueBuildings")}</h2>
+          <h3 className="text-base">{t("uniqueBuildings")}</h3>
           <Tiles items={uniqueBuildings} kind="batiments" code={code} />
         </section>
       )}
@@ -228,6 +234,72 @@ async function Content({ slug, guide }: { slug: string; guide: CivGuide }) {
   );
 }
 
+
+const SECTIONS = [
+  { id: "en-bref", label: "navOverview" },
+  { id: "builds", label: "navBuilds" },
+  { id: "conseils", label: "navTips" },
+  { id: "jouer-contre", label: "navCounter" },
+  { id: "videos", label: "navVideos" },
+  { id: "encyclopedie", label: "navEncyclopedia" },
+] as const;
+
+/** The page's sections, one tap away: a row that stays under the site header and scrolls sideways on phones. */
+function SectionNav({ hide }: { hide: string[] }) {
+  const t = useTranslations("Aoe4CivPage");
+  return (
+    <nav aria-label={t("sectionsOfThePage")} className="sticky top-[var(--page-bar-top)] z-10 -mx-4 border-b border-border bg-background/90 px-4 backdrop-blur-md">
+      <ul className="flex gap-1 overflow-x-auto py-1 [scrollbar-width:none]">
+        {SECTIONS.filter((s) => !hide.includes(s.id)).map((s) => (
+          <li key={s.id} className="shrink-0">
+            <a href={`#${s.id}`} className="flex min-h-11 items-center rounded-lg px-3 text-sm text-muted-foreground hover:bg-muted hover:text-foreground md:min-h-9">
+              {t(s.label)}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+async function Builds({ slug }: { slug: string }) {
+  const lang = (await getLocale()) as Lang;
+  const t = await getTranslations("Aoe4CivPage");
+  const code = civCodeFromSlug(slug);
+  if (!code) return null;
+  const builds = (await listBuildsWide(code).catch(() => [])).slice(0, 4);
+  if (!builds.length) return <p className="text-sm text-muted-foreground">{t("noBuilds")}</p>;
+  return (
+    <>
+      <ul className="grid gap-2 sm:grid-cols-2">
+        {builds.map((b) => (
+          <li key={b.id}>
+            <Link href={`/aoe4/builds/${b.id}`} className="flex h-full min-h-11 flex-col justify-center gap-1 rounded-xl border border-border bg-card p-3 hover:border-brand/60">
+              <span className="font-medium leading-snug">{b.title}</span>
+              <span className="flex items-center gap-1.5 text-xs text-muted-foreground tabular-nums">
+                <Eye className="size-3.5" aria-hidden />
+                {b.views.toLocaleString(intlLocale(lang))}
+                {(b.creatorName ?? b.author) && <span className="truncate"> · {b.creatorName ?? b.author}</span>}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="flex flex-wrap justify-between gap-2 text-sm">
+        <Link href={`/aoe4/builds?civ=${code}`} className="font-medium text-brand-text hover:underline">
+          {t("allBuilds", { civ: civLabel(slug, lang) })}
+        </Link>
+        <span className="text-xs text-muted-foreground">
+          {t("buildsFrom")}{" "}
+          <a href="https://aoe4guides.com" className="text-brand-text hover:underline">
+            aoe4guides.com
+          </a>
+        </span>
+      </p>
+    </>
+  );
+}
+
 export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/encyclopedie/civilisations/[civ]">) {
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("Aoe4CivPage");
@@ -236,6 +308,10 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
   const guide = civGuide(slug, lang);
   const guides = civCodeFromSlug(slug);
   const variants = Object.entries(CIV_GUIDE).filter(([, g]) => g.variantOf === slug);
+  const name = civLabel(slug, lang);
+  const tips = tipsForCiv(slug);
+  const videos = civVideos(slug);
+  const labels = await tipLabels(lang);
 
   return (
     <article className="space-y-8">
@@ -283,20 +359,69 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
             {t("buildings")}</Link>
           <Link href={`${ROOT}/technologies?civ=${guide.code}`} className="rounded-lg border border-border px-3 py-1.5 hover:border-brand/60">
             {t("technologies")}</Link>
-          {guides && (
-            <Link href={`/aoe4/builds?civ=${guides}`} className="rounded-lg border border-border px-3 py-1.5 hover:border-brand/60">
-              {t("builds")}</Link>
-          )}
         </nav>
       </header>
 
-      <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loadingStats")}</p>}>
-        <Season slug={slug} />
-      </Suspense>
+      <SectionNav hide={[...(tips.played.length ? [] : ["conseils"]), ...(tips.faced.length ? [] : ["jouer-contre"]), ...(videos.length ? [] : ["videos"]), ...(guides ? [] : ["builds"])]} />
 
+      <section id="en-bref" aria-labelledby="en-bref-titre" className="scroll-mt-[calc(var(--page-bar-top)+4rem)] space-y-4">
+        <h2 id="en-bref-titre" className="text-lg">{t("navOverview")}</h2>
+        <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loadingStats")}</p>}>
+          <Season slug={slug} />
+        </Suspense>
+      </section>
+
+      {guides && (
+        <section id="builds" aria-labelledby="builds-titre" className="scroll-mt-[calc(var(--page-bar-top)+4rem)] space-y-3">
+          <h2 id="builds-titre" className="text-lg">{t("buildsTitle", { civ: name })}</h2>
+          <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
+            <Builds slug={slug} />
+          </Suspense>
+        </section>
+      )}
+
+      {tips.played.length > 0 && (
+        <section id="conseils" aria-labelledby="conseils-titre" className="scroll-mt-[calc(var(--page-bar-top)+4rem)] space-y-3">
+          <h2 id="conseils-titre" className="text-lg">{t("tipsTitle", { civ: name })}</h2>
+          <p className="max-w-3xl text-sm text-muted-foreground">
+            {t("tipsIntro", { n: tips.played.length })}{" "}
+            <Link href="/aoe4/encyclopedie/conseils" className="text-brand-text hover:underline">
+              {t("basicsLink")}
+            </Link>
+          </p>
+          <TipsBrowser tips={tips.played.map((x) => tipView(x, lang, slug))} modes={["age", "unit", "vs", "theme"]} labels={labels} />
+        </section>
+      )}
+
+      {tips.faced.length > 0 && (
+        <section id="jouer-contre" aria-labelledby="jouer-contre-titre" className="scroll-mt-[calc(var(--page-bar-top)+4rem)] space-y-3">
+          <h2 id="jouer-contre-titre" className="text-lg">{t("counterTitle", { civ: name })}</h2>
+          <p className="max-w-3xl text-sm text-muted-foreground">{t("counterIntro", { n: tips.faced.length, civ: name })}</p>
+          <TipsBrowser tips={tips.faced.map((x) => ({ ...tipView(x, lang), vs: [] }))} modes={["age", "unit", "theme"]} labels={labels} />
+        </section>
+      )}
+
+      {videos.length > 0 && (
+        <section id="videos" aria-labelledby="videos-titre" className="scroll-mt-[calc(var(--page-bar-top)+4rem)] space-y-3">
+          <h2 id="videos-titre" className="text-lg">{t("videosTitle", { civ: name })}</h2>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {videos.map((v) => (
+              <li key={v.id} className="space-y-1.5">
+                <YouTubeEmbed id={v.id} title={`${name} · ${v.channel}`} playLabel={t("play")} />
+                <p className="text-sm">
+                  {v.channel}{" "}<span className="text-muted-foreground">· {t("videoTips", { n: v.tips })}</span>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section id="encyclopedie" aria-labelledby="encyclopedie-titre" className="scroll-mt-[calc(var(--page-bar-top)+4rem)] space-y-8">
+        <h2 id="encyclopedie-titre" className="text-lg">{t("navEncyclopedia")}</h2>
       {guide.bonuses.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-lg">{t("civilizationBonuses")}</h2>
+          <h3 className="text-base">{t("civilizationBonuses")}</h3>
           <ul className="max-w-3xl list-disc space-y-1.5 pl-5 leading-relaxed marker:text-brand">
             {guide.bonuses.map((b, i) => (
               <li key={i}>{b}</li>
@@ -307,7 +432,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
 
       {guide.features.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-lg">{t("quirks")}</h2>
+          <h3 className="text-base">{t("quirks")}</h3>
           <dl className="grid gap-x-8 gap-y-4 md:grid-cols-2">
             {guide.features.map((f) => (
               <div key={f.title}>
@@ -322,6 +447,8 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <Content slug={slug} guide={guide} />
       </Suspense>
+
+      </section>
 
       <p className="border-t border-border pt-4 text-xs text-muted-foreground">
         {t("officialGameTextsInFrench")}</p>
