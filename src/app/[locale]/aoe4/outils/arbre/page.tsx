@@ -9,7 +9,7 @@ import { getTranslations, getLocale } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import type { Lang } from "@/i18n/format";
 
-export const generateMetadata = pageTitle("techTree", { path: "/aoe4/outils/arbre" });
+export const generateMetadata = pageTitle("techTree");
 
 type Search = { civ?: string };
 const CIVS = Object.keys(DATA_CIVS).sort((a, b) => civLabel(DATA_CIVS[a]).localeCompare(civLabel(DATA_CIVS[b]), "fr"));

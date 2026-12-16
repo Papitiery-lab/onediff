@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { getLocale, getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
 
-export const generateMetadata = pageTitle("lolPatches", { path: "/lol/patchs" });
+export const generateMetadata = pageTitle("lolPatches");
 
 const EFFECT: Record<ChampionChanges["effect"], { cls: string }> = {
   up: { cls: "bg-success text-background" },

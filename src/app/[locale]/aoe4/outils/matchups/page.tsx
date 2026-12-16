@@ -15,7 +15,7 @@ import { useTranslations, useLocale } from "next-intl";
 import type { Lang } from "@/i18n/format";
 import { intlLocale } from "@/i18n/format";
 
-export const generateMetadata = pageTitle("matchups", { path: "/aoe4/outils/matchups" });
+export const generateMetadata = pageTitle("matchups");
 
 type Search = { mode?: string; elo?: string; rang?: string; civ?: string };
 const PATH = "/aoe4/outils/matchups";

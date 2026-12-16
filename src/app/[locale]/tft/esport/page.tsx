@@ -1,12 +1,11 @@
 import { Suspense } from "react";
-import { autoSeo } from "@/core/site/seo";
 import { getTranslations } from "next-intl/server";
 import { PageSources } from "@/components/common/page-sources";
 import { tftTopEarners, tftTournaments } from "@/esport/liquipedia/client";
 import { TftTournamentList } from "@/games/tft/components/tournaments";
 
 export async function generateMetadata() {
-  return autoSeo("/tft/esport", (await getTranslations("Tft"))("esportTitle"));
+  return { title: (await getTranslations("Tft"))("esportTitle") };
 }
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {

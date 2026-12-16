@@ -1,11 +1,10 @@
 import { Suspense } from "react";
-import { autoSeo } from "@/core/site/seo";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
 import { isRegion, WOW_REGIONS } from "@/games/wow/model";
 
 export async function generateMetadata() {
-  return autoSeo("/wow/guilde", (await getTranslations("Wow"))("guildSearch"));
+  return { title: (await getTranslations("Wow"))("guildSearch") };
 }
 
 const slug = (v: string) => v.toLowerCase().trim().replace(/['’]/g, "").replace(/\s+/g, "-");

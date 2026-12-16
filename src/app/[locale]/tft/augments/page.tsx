@@ -1,5 +1,4 @@
 /* eslint-disable @next/next/no-img-element -- Data Dragon icons */
-import { autoSeo } from "@/core/site/seo";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
@@ -9,7 +8,7 @@ import { getTft } from "@/games/tft/data/ddragon";
 import { matches, tftHref, TftHeader, TftSearch, TftSources } from "@/games/tft/components/tft-parts";
 
 export async function generateMetadata() {
-  return autoSeo("/tft/augments", (await getTranslations("Tft"))("augmentsTitle"));
+  return { title: (await getTranslations("Tft"))("augmentsTitle") };
 }
 
 type Search = { q?: string; tri?: string; set?: string };

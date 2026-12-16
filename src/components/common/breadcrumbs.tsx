@@ -4,7 +4,6 @@ import { useLocale } from "next-intl";
 import { usePathname } from "@/i18n/navigation";
 import { Link } from "@/i18n/navigation";
 import { GAME_NAME } from "@/components/common/game-names";
-import { hasPage } from "@/components/common/has-page";
 
 const SITE = "https://onediff.app";
 
@@ -30,7 +29,7 @@ export function Breadcrumbs() {
   const data = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.filter((it, i) => i === items.length - 1 || hasPage(it.href)).map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: `${SITE}${prefix}${it.href === "/" ? "" : it.href}` })),
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: `${SITE}${prefix}${it.href === "/" ? "" : it.href}` })),
   };
   return (
     <nav aria-label={lang === "en" ? "Breadcrumb" : "Fil d'Ariane"} className="mb-4 text-xs text-muted-foreground">
@@ -40,8 +39,6 @@ export function Breadcrumbs() {
             {i > 0 && <span aria-hidden>›</span>}
             {i === items.length - 1 ? (
               <span aria-current="page" className="truncate font-medium text-foreground/80">{it.name}</span>
-            ) : !hasPage(it.href) ? (
-              <span>{it.name}</span>
             ) : (
               <Link href={it.href} className="hover:text-foreground hover:underline">{it.name}</Link>
             )}

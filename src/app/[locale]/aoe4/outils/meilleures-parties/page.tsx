@@ -11,7 +11,7 @@ import { getTranslations, getLocale } from "next-intl/server";
 import { useTranslations, useLocale } from "next-intl";
 import type { Lang } from "@/i18n/format";
 
-export const generateMetadata = pageTitle("bestGames", { path: "/aoe4/outils/meilleures-parties" });
+export const generateMetadata = pageTitle("bestGames");
 
 const minutes = (s: number) => `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, "0")}`;
 const pct = (n: number, lang = "fr") => `${n.toFixed(0)}${lang === "en" ? "%" : " %"}`;

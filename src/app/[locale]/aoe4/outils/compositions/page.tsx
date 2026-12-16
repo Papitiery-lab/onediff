@@ -1,5 +1,4 @@
 import { LocalCombobox } from "@/components/common/local-combobox";
-import { autoSeo } from "@/core/site/seo";
 import { mapName } from "@/games/aoe4/maps/maps";
 import { Suspense } from "react";
 import { ArrowRight } from "lucide-react";
@@ -24,7 +23,7 @@ type T = Awaited<ReturnType<typeof getTranslations<"Aoe4Teams">>>;
 
 export async function generateMetadata() {
   const t = await getTranslations("Aoe4Teams");
-  return autoSeo("/aoe4/outils/compositions", `${t("title")} Age of Empires IV`);
+  return { title: `${t("title")} Age of Empires IV` };
 }
 
 const teamParams = (mode: TeamMode, ours: string[], theirs: string[], map?: string | null, rank?: Rank | null) =>

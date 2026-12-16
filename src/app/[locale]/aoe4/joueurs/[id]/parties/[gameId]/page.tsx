@@ -39,7 +39,7 @@ import { setAnalysisLang } from "@/i18n/analysis-lang";
 import { analyzeGame, type Finding } from "@/games/aoe4/analysis/aoe4";
 import { analyzeWholeGame, buildSteps, playedBuild } from "@/games/aoe4/analysis/game";
 import { ageRace, detectOpening, missingVillagers, playerTitles, scoreLeaders, teamDuel } from "@/games/aoe4/analysis/insights";
-import { AgeRaceView, AnalysisTabs, ANALYSIS_VIEWS, LeadersAndDuel, PlayersOverview, type PlayerInsight } from "@/games/aoe4/components/game-insights";
+import { AgeRaceView, ANALYSIS_VIEWS, LeadersAndDuel, PlayersOverview, type PlayerInsight } from "@/games/aoe4/components/game-insights";
 import { gameVerdict } from "@/games/aoe4/analysis/verdict";
 import { villagerTimeline } from "@/games/aoe4/analysis/villagers";
 import { AgeDetails, VillagerStrips } from "@/games/aoe4/components/game-verdict";
@@ -107,6 +107,7 @@ import { planCheck } from "@/games/aoe4/analysis/plan-check";
 import { ProBenchmarksView } from "@/games/aoe4/components/pro-benchmarks-view";
 import { playerMarks } from "@/games/aoe4/analysis/pro-benchmarks";
 import { PlanCheckView } from "@/games/aoe4/components/plan-check-view";
+import { Block } from "@/games/aoe4/components/game-synthesis";
 import { modelFor } from "@/games/aoe4/tools/plan-view";
 import { TEAM_CIVS, teamPlan, type TeamMode } from "@/games/aoe4/tools/teams";
 import { mapSheet } from "@/games/aoe4/maps/maps";
@@ -172,7 +173,7 @@ async function Analysis({
   const tx = await getTranslations("Aoe4GamePage");
   const { id: rawId, gameId: rawGame } = await params;
   const { build: buildId, joueur, vue, focus, pov: povParam } = await searchParams;
-  const view = ANALYSIS_VIEWS.find((v) => v === vue) ?? "joueurs";
+  const view = ANALYSIS_VIEWS.find((v) => v === vue) ?? "resume";
   const t = await getTranslations("GameAnalysis");
   const analysisLocale = await getLocale();
   const routeId = Number(rawId);
@@ -376,267 +377,264 @@ async function Analysis({
         </div>
       </header>
 
-      <AnalysisTabs current={view} hrefFor={(v) => href(v)} />
-
-      {view === "joueurs" && (
-        <div className="space-y-8">
-        <section data-reveal className="space-y-2">
-          <h2 className="text-base font-semibold">{t("synthesis.players")}</h2>
-          <nav aria-label={t("ratingsLabel")} className="space-y-2">
-            {/* Your team on the first row (orange edge), the other side on the second (blue edge). */}
-            {[true, false].map((mineSide) => {
-              const side = ratings
-                .filter((r) => (Number(summary.players.find((x) => Number(x.profileId) === r.profileId)?.team) === myTeam) === mineSide)
-                .sort((a, b) => Number(b.profileId === id) - Number(a.profileId === id) || b.score - a.score);
-              return (
-                <div key={String(mineSide)} className={`grid grid-cols-2 gap-2 ${side.length >= 3 ? "lg:grid-cols-3" : ""} ${side.length >= 4 ? "xl:grid-cols-4" : ""}`}>
-                  {side.map((r) => {
-                    const p = summary.players.find((x) => Number(x.profileId) === r.profileId)!;
-                    const mine = r.profileId === id;
-                    return (
-                      <Link
-                        key={r.profileId}
-                        href={`/aoe4/joueurs/${routeId}/parties/${gameId}${r.profileId === routeId ? "" : `?pov=${r.profileId}`}`}
-                        className={`flex min-w-0 items-center gap-3 rounded-xl border border-l-4 bg-card px-3 py-2.5 transition-colors hover:border-foreground ${mine ? "border-brand" : "border-border"} ${mineSide ? "border-l-brand" : "border-l-info"}`}
-                      >
-                        <RatingWhy axes={r.axes} align="left">
-                          <RatingBadge score={r.score} short={r.short} />
-                        </RatingWhy>
-                        <span className="min-w-0">
-                          <span className={`flex items-center gap-1.5 text-sm font-medium ${mine ? "text-brand-text" : ""}`}>
-                            <span className="truncate">{r.name}</span>
-                            {r.profileId === mvpId && <span className="shrink-0 rounded bg-[#f6b52a] px-1 text-xs font-bold text-black">MVP</span>}
-                          </span>
-                          <span className="block truncate text-xs text-muted-foreground">
-                            <CivSlugFlag civ={p.civilization} lang={lang} className="mr-1.5 align-middle" />
-                            <span className={p.result === "win" ? "text-success" : "text-danger"}>{p.result === "win" ? t("board.win") : t("board.loss")}</span>
-                          </span>
-                          <LadderLine ladder={ladders.get(r.profileId)} solo={t("ladderSolo")} team={t("ladderTeam")} className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs" />
-                        </span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              );
-            })}
-          </nav>
-        </section>
-
-
-        <section className="space-y-3">
-          <H2 id="tableau">{t("board.title")}</H2>
-          <ScoreboardView rows={scoreboard(summary, costOf)} statuses={endStatuses(summary, costOf)} viewer={id} ladders={ladders} />
-        </section>
-
-
-        {(() => {
-          setAnalysisLang(analysisLocale);
-          const { strengths, teamContext: team } = mine;
-          // Martin (14/12): "Ressources une par une" is what he expects in the Top 3. When the calibrated rules
-          // find fewer than 3 points, the bad then risky readings of that section fill the list (Jin town-center
-          // idle stays out, as in the rules: their villagers are trained elsewhere).
-          const extras: TopItem[] = (economy?.readings ?? [])
-            .filter((r) => r.tone === "bad" || r.tone === "risky")
-            .filter((r) => !(player.civilization === "jin_dynasty" && /^(Centre-ville|Town center)/.test(r.title)))
-            .sort((a, b) => Number(b.tone === "bad") - Number(a.tone === "bad"))
-            .map((r, i) => ({ id: `economy-${i}`, title: r.title, why: r.detail, impact: 0, view: "economie" as const, extra: true, focus: readingFocus(r.title) }));
-          const top: (TopItem & { focus?: string | null })[] = [...mine.top, ...extras].slice(0, 3);
-          // Worded here, in the same synchronous stretch as setAnalysisLang.
-          const teamChips = team?.members.slice().sort((a, b) => Number(b.me) - Number(a.me)).map((m) => ({ name: m.name, role: ROLE_LABEL(m.role), me: m.me, href: `/aoe4/joueurs/${routeId}/parties/${gameId}${m.profileId === routeId ? "" : `?pov=${m.profileId}`}` }));
-          return (
-            <TopPriorities
-              top={top}
-              tips={(() => {
-                // One pro tip per point, on its subject, never the same tip twice (Martin, 14/12: the video knowledge in the Top 3).
-                const used = new Set<string>();
-                const out: Record<string, { text: string; link: string; who: string }> = {};
-                for (const p of top) {
-                  const focus = p.focus === undefined ? PRIORITY_FOCUS[p.id as Priority["id"]] : p.focus;
-                  if (!focus) continue;
-                  const tip = proInsightsFor({ civ: player.civilization, opponents: opponentCivs, map: summary.mapName, focus: [focus] }, lang, 4).find((x) => !used.has(x.fr));
-                  if (!tip) continue;
-                  used.add(tip.fr);
-                  out[p.id] = { text: (lang === "en" && tip.en) || tip.fr, link: tip.link, who: tip.who };
-                }
-                return out;
-              })()}
-              team={teamChips}
-              strengths={strengths}
-              href={href}
-              lang={lang}
-              title={pick(lang, "Ton Top 3 pour progresser", "Your Top 3 to improve")}
-              sub={pick(lang, "Les choses qui t'ont le plus coûté dans cette partie, par ordre d'impact estimé. Tu veux progresser ? On te dit comment.", "What cost you the most in this game, by estimated impact. Want to improve? Here's how.")}
-              more={pick(lang, "Voir le détail →", "See the detail →")}
-              none={pick(lang, "Rien de gros à corriger sur cette partie : beau travail.", "Nothing major to fix in this game: nice work.")}
-              watch={{
-                intro: t("synthesis.watch.intro", { solo: String(solo) }),
-                // Only clear gaps (15 % and more): an even game stays "nice work".
-                items: figures.filter((f) => f.tone === "bad" && (f.id === "destroyed" || f.gap >= 15)).map((f) => t(`synthesis.watch.${f.id}`, { gap: f.gap })),
-              }}
-            />
-          );
-        })()}
-
-            <section className="space-y-3">
-              <H2 id="score">{lang === "en" ? "1DIFF score" : "Note 1DIFF"}</H2>
-              <RatingPanel ratings={ratings} viewer={id} />
-              <details className="text-xs text-muted-foreground">
-                <summary className="cursor-pointer hover:text-foreground">{t("scoreHow")}</summary>
-                <p className="mt-2">
-                  {tx("scoreOutOf10050")}</p>
-              </details>
-            </section>
-            <div id="detail" className="scroll-mt-32" />
-            <EveryPlayer report={report} openId={focusId} verdicts={verdictsByPlayer} />
-            <div id="erreurs" className="scroll-mt-32" />
-            <Opportunities report={report} opportunities={opportunities} />
-            <section className="space-y-3">
-              <H2 id="joueurs-apercu">{lang === "en" ? "Openings, titles, villagers" : "Ouvertures, titres, villageois"}</H2>
-              <PlayersOverview report={report} insights={insights} viewer={id} />
-            </section>
-            <TeamView report={report} viewer={id} />
-            {race.length > 0 && (
-              <section className="space-y-3">
-                <H2 id="ages">{lang === "en" ? "Age-ups" : "Passages d'âge"}</H2>
-                <AgeRaceView race={race} teamIndex={(t) => teamOrder.indexOf(t)} />
-              </section>
-            )}
-        </div>
+      {verdict && verdict.ages.length > 0 && (
+        <h2 id="conclusion" data-reveal className="scroll-mt-32 text-2xl font-bold tracking-tight">
+          {verdict.headline}
+        </h2>
       )}
 
-      {view === "economie" && (
-        <div className="space-y-8">
-        {/* The game in curves and in one table, on the page (Martin, 06/12): army value is a figure the game never shows. */}
-        <section className="space-y-3">
-          <H2 id="scores">{tc("title")}</H2>
-          <div className="rounded-xl border border-border bg-card p-4">
-            <ScoreChart
-              curves={curves}
-              viewer={id}
-              ages={romanAges}
-              lang={lang}
-              initial="army"
-              labels={{
-                metrics: Object.fromEntries(CURVES.map((c) => [c, tc(`metrics.${c}`)])) as Record<(typeof CURVES)[number], string>,
-                note: tc("note"),
-                aria: tc("aria"),
-              }}
-            />
-          </div>
-        </section>
+      <section data-reveal className="space-y-2">
+        <h2 className="text-base font-semibold">{t("synthesis.players")}</h2>
+        <nav aria-label={t("ratingsLabel")} className="space-y-2">
+          {/* Your team on the first row (orange edge), the other side on the second (blue edge). */}
+          {[true, false].map((mineSide) => {
+            const side = ratings
+              .filter((r) => (Number(summary.players.find((x) => Number(x.profileId) === r.profileId)?.team) === myTeam) === mineSide)
+              .sort((a, b) => Number(b.profileId === id) - Number(a.profileId === id) || b.score - a.score);
+            return (
+              <div key={String(mineSide)} className={`grid grid-cols-2 gap-2 ${side.length >= 3 ? "lg:grid-cols-3" : ""} ${side.length >= 4 ? "xl:grid-cols-4" : ""}`}>
+                {side.map((r) => {
+                  const p = summary.players.find((x) => Number(x.profileId) === r.profileId)!;
+                  const mine = r.profileId === id;
+                  return (
+                    <Link
+                      key={r.profileId}
+                      href={`/aoe4/joueurs/${routeId}/parties/${gameId}${r.profileId === routeId ? "" : `?pov=${r.profileId}`}`}
+                      className={`flex items-center gap-3 rounded-xl border border-l-4 bg-card px-3 py-2.5 transition-colors hover:border-foreground ${mine ? "border-brand" : "border-border"} ${mineSide ? "border-l-brand" : "border-l-info"}`}
+                    >
+                      <RatingWhy axes={r.axes} align="left">
+                        <RatingBadge score={r.score} short={r.short} />
+                      </RatingWhy>
+                      <span className="min-w-0">
+                        <span className={`flex items-center gap-1.5 text-sm font-medium ${mine ? "text-brand-text" : ""}`}>
+                          <span className="truncate">{r.name}</span>
+                          {r.profileId === mvpId && <span className="shrink-0 rounded bg-[#f6b52a] px-1 text-xs font-bold text-black">MVP</span>}
+                        </span>
+                        <span className="block truncate text-xs text-muted-foreground">
+                          <CivSlugFlag civ={p.civilization} lang={lang} className="mr-1.5 align-middle" />
+                          <span className={p.result === "win" ? "text-success" : "text-danger"}>{p.result === "win" ? t("board.win") : t("board.loss")}</span>
+                        </span>
+                        <LadderLine ladder={ladders.get(r.profileId)} solo={t("ladderSolo")} team={t("ladderTeam")} className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs" />
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            );
+          })}
+        </nav>
+      </section>
 
-        <KeyFigures figures={figures} lang={lang} solo={solo} />
+      <section className="space-y-3">
+        <H2 id="tableau">{t("board.title")}</H2>
+        <ScoreboardView rows={scoreboard(summary, costOf)} statuses={endStatuses(summary, costOf)} viewer={id} ladders={ladders} />
+      </section>
 
-        <section className="space-y-3">
-          <H2 id="ressources">{t("split.title")}</H2>
-          <PlayerSplitView
-            rows={playerSplits(summary, splitCosts ? unitCosts(splitCosts) : () => null)}
+      {/* The game in curves and in one table, on the page (Martin, 06/12): army value is a figure the game never shows. */}
+      <section className="space-y-3">
+        <H2 id="scores">{tc("title")}</H2>
+        <div className="rounded-xl border border-border bg-card p-4">
+          <ScoreChart
+            curves={curves}
             viewer={id}
+            ages={romanAges}
+            lang={lang}
+            initial="army"
             labels={{
-              army: t("split.army"), eco: t("split.eco"), other: t("split.other"), unspent: t("split.unspent"),
-              kills: t("split.kills"), deaths: t("split.deaths"), killed: t("split.killed"), lost: t("split.lost"),
-              efficiency: t("split.efficiency"), note: t("split.note"), you: t("split.you"),
+              metrics: Object.fromEntries(CURVES.map((c) => [c, tc(`metrics.${c}`)])) as Record<(typeof CURVES)[number], string>,
+              note: tc("note"),
+              aria: tc("aria"),
             }}
           />
-        </section>
-
-            {economy && (
-              <section className="space-y-3">
-                <H2 id="economie">{lang === "en" ? "Resources one by one" : "Ressources une par une"}</H2>
-                <EconomyView report={economy} viewer={id} myTeam={Number(player.team)} ages={myAges} solo={solo} />
-              </section>
-            )}
-            <section className="space-y-3">
-              <H2 id="villageois">{lang === "en" ? "Villagers" : "Villageois"}</H2>
-              <VillagerStrips rows={villagerRows} viewer={id} />
-            </section>
         </div>
-      )}
-
-      {view === "combats" && (
-        <div className="space-y-8">
-            {matchup && (
-              <section className="space-y-3">
-                <H2 id="strategie">{solo ? pick(lang, "Ta stratégie face à la sienne", "Your strategy against theirs") : pick(lang, "Votre stratégie face à la leur", "Your strategy against theirs")}</H2>
-                <MatchupView report={matchup} solo={solo} />
-                <div className="rounded-xl border border-border bg-card p-4">
-                  <p className="mb-2 text-sm font-medium">{t("armies")}</p>
-                  <ArmyChart points={matchup.armies} ages={myAges} villagerDeaths={matchup.villagerDeaths} names={{ mine: solo ? t("you") : t("yourTeam"), theirs: t("them") }} />
-                </div>
-              </section>
-            )}
-            <div id="compositions" className="scroll-mt-32" />
-            <Compositions phases={phases} viewer={player.name} />
-            <section className="space-y-3">
-              <H2 id="choix">{t("choices.title")}</H2>
-              {keyChoices.length ? <ReadingList readings={keyChoices} /> : <p className="text-sm text-muted-foreground">{t("choices.none")}</p>}
-            </section>
-            <section className="space-y-3">
-              <H2 id="defenses">{t("defense.title")}</H2>
-              <DefenseTable rows={defenses(summary)} viewer={id} myTeam={Number(player.team)} />
-            </section>
-            {verdict && verdict.ages.length > 0 && <AgeDetails verdict={verdict} title={t("ageByAge")} />}
-            <section className="space-y-3">
-              <H2 id="duel">{lang === "en" ? "Leaders and team duel" : "Meneurs et duel d'équipes"}</H2>
-              <LeadersAndDuel leaders={scoreLeaders(summary)} duel={teamDuel(summary, teamOrder)} teamNames={teamNames} />
-            </section>
-        </div>
-      )}
-
-      {view === "builds" && (
-        <div className="space-y-8">
-        {check && <PlanCheckView check={check} solo={solo} lang={lang} />}
-
-            <ProInsights tips={proInsightsFor({ civ: player.civilization, opponents: opponentCivs, map: summary.mapName, focus: weakFocus }, lang, 4)} lang={lang} focused={weakFocus.length > 0} />
-            {bench && <RankBenchmark data={bench} lang={lang} />}
-            {(() => {
-              // Against the winners of the viewer's rank and the rank above (08/12 audit).
-              const marks = level ? rankRows(level.kind, level.rank, myMarks(player, summary, economy?.players.find((p) => p.profileId === id)?.income10 ?? null, facts.averageBank)) : null;
-              return level && marks ? <RankMarksView kind={level.kind} bracket={marks.bracket} next={marks.next} rows={marks.rows} lang={lang} /> : null;
+      </section>
+      {(() => {
+        setAnalysisLang(analysisLocale);
+        const { strengths, teamContext: team } = mine;
+        // Martin (14/12): "Ressources une par une" is what he expects in the Top 3. When the calibrated rules
+        // find fewer than 3 points, the bad then risky readings of that section fill the list (Jin town-center
+        // idle stays out, as in the rules: their villagers are trained elsewhere).
+        const extras: TopItem[] = (economy?.readings ?? [])
+          .filter((r) => r.tone === "bad" || r.tone === "risky")
+          .filter((r) => !(player.civilization === "jin_dynasty" && /^(Centre-ville|Town center)/.test(r.title)))
+          .sort((a, b) => Number(b.tone === "bad") - Number(a.tone === "bad"))
+          .map((r, i) => ({ id: `economy-${i}`, title: r.title, why: r.detail, impact: 0, view: "economie" as const, extra: true, focus: readingFocus(r.title) }));
+        const top: (TopItem & { focus?: string | null })[] = [...mine.top, ...extras].slice(0, 3);
+        // Worded here, in the same synchronous stretch as setAnalysisLang.
+        const teamChips = team?.members.slice().sort((a, b) => Number(b.me) - Number(a.me)).map((m) => ({ name: m.name, role: ROLE_LABEL(m.role), me: m.me, href: `/aoe4/joueurs/${routeId}/parties/${gameId}${m.profileId === routeId ? "" : `?pov=${m.profileId}`}` }));
+        return (
+          <TopPriorities
+            top={top}
+            tips={(() => {
+              // One pro tip per point, on its subject, never the same tip twice (Martin, 14/12: the video knowledge in the Top 3).
+              const used = new Set<string>();
+              const out: Record<string, { text: string; link: string; who: string }> = {};
+              for (const p of top) {
+                const focus = p.focus === undefined ? PRIORITY_FOCUS[p.id as Priority["id"]] : p.focus;
+                if (!focus) continue;
+                const tip = proInsightsFor({ civ: player.civilization, opponents: opponentCivs, map: summary.mapName, focus: [focus] }, lang, 4).find((x) => !used.has(x.fr));
+                if (!tip) continue;
+                used.add(tip.fr);
+                out[p.id] = { text: (lang === "en" && tip.en) || tip.fr, link: tip.link, who: tip.who };
+              }
+              return out;
             })()}
-            <p className="text-sm text-muted-foreground">
-              {lang === "en" ? "Compare your game to a build, then to how the best players of your civilization open: " : "Compare ta partie à un build, puis à la façon dont les meilleurs joueurs de ta civilisation ouvrent : "}
-              <a href="#meilleurs" className="font-medium text-brand-text hover:underline">
-                {lang === "en" ? "see the best players" : "voir les meilleurs joueurs"}
-              </a>
-            </p>
-            <div id="build-ref" className="scroll-mt-32">
-              <BuildComparisonSection
-                comparison={comparison}
-                build={build}
-                choices={builds}
-                sideBySide={sideBySide}
-                closestId={closestId}
-                players={comparePlayers}
-                subject={comparePlayers.find((p) => p.profileId === Number(subject.profileId))!}
-                hrefFor={(pid, b) => `${href("builds", `&joueur=${pid}${b ? `&build=${encodeURIComponent(b)}` : ""}`)}#build-ref`}
-              />
-            </div>
-            <div id="meilleurs" className="scroll-mt-32 space-y-6">
-            <ProBenchmarksView
-              mine={playerMarks(player, summary.duration)}
-              civ={player.civilization}
-              opponent={summary.players.length === 2 ? (summary.players.find((p) => Number(p.team) !== myTeam)?.civilization ?? null) : null}
-              won={player.result === "win"}
-              lang={lang}
-            />
-            <Suspense fallback={null}>
-              <ProReferenceSection viewerId={id} player={player} duration={summary.duration} opponentCivs={opponentCivs} lang={lang} />
-            </Suspense>
-            </div>
+            team={teamChips}
+            strengths={strengths}
+            href={href}
+            lang={lang}
+            title={pick(lang, "Ton Top 3 pour progresser", "Your Top 3 to improve")}
+            sub={pick(lang, "Les choses qui t'ont le plus coûté dans cette partie, par ordre d'impact estimé. Tu veux progresser ? On te dit comment.", "What cost you the most in this game, by estimated impact. Want to improve? Here's how.")}
+            more={pick(lang, "Voir le détail →", "See the detail →")}
+            none={pick(lang, "Rien de gros à corriger sur cette partie : beau travail.", "Nothing major to fix in this game: nice work.")}
+            watch={{
+              intro: t("synthesis.watch.intro", { solo: String(solo) }),
+              // Only clear gaps (15 % and more): an even game stays "nice work".
+              items: figures.filter((f) => f.tone === "bad" && (f.id === "destroyed" || f.gap >= 15)).map((f) => t(`synthesis.watch.${f.id}`, { gap: f.gap })),
+            }}
+          />
+        );
+      })()}
+
+      <KeyFigures figures={figures} lang={lang} solo={solo} />
+
+      <section className="space-y-3">
+        <H2 id="ressources">{t("split.title")}</H2>
+        <PlayerSplitView
+          rows={playerSplits(summary, splitCosts ? unitCosts(splitCosts) : () => null)}
+          viewer={id}
+          labels={{
+            army: t("split.army"), eco: t("split.eco"), other: t("split.other"), unspent: t("split.unspent"),
+            kills: t("split.kills"), deaths: t("split.deaths"), killed: t("split.killed"), lost: t("split.lost"),
+            efficiency: t("split.efficiency"), note: t("split.note"), you: t("split.you"),
+          }}
+        />
+      </section>
+
+      {check && <PlanCheckView check={check} solo={solo} lang={lang} />}
+
+      <div className="space-y-3">
+        <h2 className="text-lg font-semibold">{t("synthesis.advanced")}</h2>
+
+        <Block id="joueurs" title={t("blocks.joueurs")} hint={t("blocks.joueursHint")} open={view === "joueurs"}>
+          <section className="space-y-3">
+            <H2 id="score">{lang === "en" ? "1DIFF score" : "Note 1DIFF"}</H2>
+            <RatingPanel ratings={ratings} viewer={id} />
+            <details className="text-xs text-muted-foreground">
+              <summary className="cursor-pointer hover:text-foreground">{t("scoreHow")}</summary>
+              <p className="mt-2">
+                {tx("scoreOutOf10050")}</p>
+            </details>
+          </section>
+          <div id="detail" className="scroll-mt-32" />
+          <EveryPlayer report={report} openId={focusId} verdicts={verdictsByPlayer} />
+          <div id="erreurs" className="scroll-mt-32" />
+          <Opportunities report={report} opportunities={opportunities} />
+          <section className="space-y-3">
+            <H2 id="joueurs-apercu">{lang === "en" ? "Openings, titles, villagers" : "Ouvertures, titres, villageois"}</H2>
+            <PlayersOverview report={report} insights={insights} viewer={id} />
+          </section>
+          <TeamView report={report} viewer={id} />
+          {race.length > 0 && (
             <section className="space-y-3">
-              <H2 id="builds">{lang === "en" ? "Build orders side by side" : "Build orders face à face"}</H2>
-              <BuildsFaceToFace players={face} />
+              <H2 id="ages">{lang === "en" ? "Age-ups" : "Passages d'âge"}</H2>
+              <AgeRaceView race={race} teamIndex={(t) => teamOrder.indexOf(t)} />
             </section>
-            <MapInGame
-              map={summary.mapName}
-              civs={summary.players.filter((p) => Number(p.team) === Number(player.team)).map((p) => p.civilization)}
-              teamSize={summary.players.filter((p) => Number(p.team) === Number(player.team)).length}
-              lang={lang}
+          )}
+        </Block>
+
+        <Block id="economie" title={t("blocks.economie")} hint={t("blocks.economieHint")} open={view === "economie"}>
+          {economy && (
+            <section className="space-y-3">
+              <H2 id="economie">{lang === "en" ? "Resources one by one" : "Ressources une par une"}</H2>
+              <EconomyView report={economy} viewer={id} myTeam={Number(player.team)} ages={myAges} solo={solo} />
+            </section>
+          )}
+          <section className="space-y-3">
+            <H2 id="villageois">{lang === "en" ? "Villagers" : "Villageois"}</H2>
+            <VillagerStrips rows={villagerRows} viewer={id} />
+          </section>
+        </Block>
+
+        <Block id="combats" title={t("blocks.combats")} hint={t("blocks.combatsHint")} open={view === "combats"}>
+          {matchup && (
+            <section className="space-y-3">
+              <H2 id="strategie">{solo ? pick(lang, "Ta stratégie face à la sienne", "Your strategy against theirs") : pick(lang, "Votre stratégie face à la leur", "Your strategy against theirs")}</H2>
+              <MatchupView report={matchup} solo={solo} />
+              <div className="rounded-xl border border-border bg-card p-4">
+                <p className="mb-2 text-sm font-medium">{t("armies")}</p>
+                <ArmyChart points={matchup.armies} ages={myAges} villagerDeaths={matchup.villagerDeaths} names={{ mine: solo ? t("you") : t("yourTeam"), theirs: t("them") }} />
+              </div>
+            </section>
+          )}
+          <div id="compositions" className="scroll-mt-32" />
+          <Compositions phases={phases} viewer={player.name} />
+          <section className="space-y-3">
+            <H2 id="choix">{t("choices.title")}</H2>
+            {keyChoices.length ? <ReadingList readings={keyChoices} /> : <p className="text-sm text-muted-foreground">{t("choices.none")}</p>}
+          </section>
+          <section className="space-y-3">
+            <H2 id="defenses">{t("defense.title")}</H2>
+            <DefenseTable rows={defenses(summary)} viewer={id} myTeam={Number(player.team)} />
+          </section>
+          {verdict && verdict.ages.length > 0 && <AgeDetails verdict={verdict} title={t("ageByAge")} />}
+          <section className="space-y-3">
+            <H2 id="duel">{lang === "en" ? "Leaders and team duel" : "Meneurs et duel d'équipes"}</H2>
+            <LeadersAndDuel leaders={scoreLeaders(summary)} duel={teamDuel(summary, teamOrder)} teamNames={teamNames} />
+          </section>
+        </Block>
+
+        <Block id="builds" title={t("blocks.progresser")} hint={t("blocks.progresserHint")} open={view === "builds"}>
+          <ProInsights tips={proInsightsFor({ civ: player.civilization, opponents: opponentCivs, map: summary.mapName, focus: weakFocus }, lang, 4)} lang={lang} focused={weakFocus.length > 0} />
+          {bench && <RankBenchmark data={bench} lang={lang} />}
+          {(() => {
+            // Against the winners of the viewer's rank and the rank above (08/12 audit).
+            const marks = level ? rankRows(level.kind, level.rank, myMarks(player, summary, economy?.players.find((p) => p.profileId === id)?.income10 ?? null, facts.averageBank)) : null;
+            return level && marks ? <RankMarksView kind={level.kind} bracket={marks.bracket} next={marks.next} rows={marks.rows} lang={lang} /> : null;
+          })()}
+          <p className="text-sm text-muted-foreground">
+            {lang === "en" ? "Compare your game to a build, then to how the best players of your civilization open: " : "Compare ta partie à un build, puis à la façon dont les meilleurs joueurs de ta civilisation ouvrent : "}
+            <a href="#meilleurs" className="font-medium text-brand-text hover:underline">
+              {lang === "en" ? "see the best players" : "voir les meilleurs joueurs"}
+            </a>
+          </p>
+          <div id="build-ref" className="scroll-mt-32">
+            <BuildComparisonSection
+              comparison={comparison}
+              build={build}
+              choices={builds}
+              sideBySide={sideBySide}
+              closestId={closestId}
+              players={comparePlayers}
+              subject={comparePlayers.find((p) => p.profileId === Number(subject.profileId))!}
+              hrefFor={(pid, b) => `${href("builds", `&joueur=${pid}${b ? `&build=${encodeURIComponent(b)}` : ""}`)}#build-ref`}
             />
-            <FindingList title={lang === "en" ? "Landmarks" : "Repères"} items={findings.filter((f) => f.kind === "info")} />
-        </div>
-      )}
+          </div>
+          <div id="meilleurs" className="scroll-mt-32 space-y-6">
+          <ProBenchmarksView
+            mine={playerMarks(player, summary.duration)}
+            civ={player.civilization}
+            opponent={summary.players.length === 2 ? (summary.players.find((p) => Number(p.team) !== myTeam)?.civilization ?? null) : null}
+            won={player.result === "win"}
+            lang={lang}
+          />
+          <Suspense fallback={null}>
+            <ProReferenceSection viewerId={id} player={player} duration={summary.duration} opponentCivs={opponentCivs} lang={lang} />
+          </Suspense>
+          </div>
+          <section className="space-y-3">
+            <H2 id="builds">{lang === "en" ? "Build orders side by side" : "Build orders face à face"}</H2>
+            <BuildsFaceToFace players={face} />
+          </section>
+          <MapInGame
+            map={summary.mapName}
+            civs={summary.players.filter((p) => Number(p.team) === Number(player.team)).map((p) => p.civilization)}
+            teamSize={summary.players.filter((p) => Number(p.team) === Number(player.team)).length}
+            lang={lang}
+          />
+          <FindingList title={lang === "en" ? "Landmarks" : "Repères"} items={findings.filter((f) => f.kind === "info")} />
+        </Block>
+      </div>
     </Reveal>
   );
 }

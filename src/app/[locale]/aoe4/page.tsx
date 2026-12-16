@@ -21,7 +21,6 @@ import { TitleTag } from "@/games/aoe4/components/stat-blocks";
 import { EloPill, GameLegend, GameWhen, ScoreBox } from "@/games/aoe4/components/game-meta";
 import { unitIcon, unitIconMap } from "@/games/aoe4/data/unit-icons";
 import { aoe4Tournaments } from "@/esport/liquipedia/client";
-import { STARTGG, STARTGG_TIER } from "@/esport/startgg/client";
 import { wikiPage } from "@/esport/liquipedia/player";
 import { tierRank } from "@/esport/liquipedia/tournaments";
 import { dateRange, tournamentHref } from "@/esport/components/format";
@@ -285,13 +284,12 @@ async function TournamentsBox() {
   const major = (t: { tier: string }) => tierRank(t.tier) < 3;
   const live = [...data.ongoing.filter(major), ...data.ongoing.filter((t) => !major(t))][0];
   const next = data.upcoming.slice(0, 3);
-  const letter = (tier: string) => tier === STARTGG_TIER ? "SG" : (tier.match(/^([SABCD])-Tier$/) ?? tier.match(/\(\s*([SABCD])\s*\)/))?.[1] ?? tier.slice(0, 1);
+  const letter = (tier: string) => (tier.match(/^([SABCD])-Tier$/) ?? tier.match(/\(\s*([SABCD])\s*\)/))?.[1] ?? tier.slice(0, 1);
   return (
     <>
       {live && (
         <Link
-          href={live.url.startsWith(STARTGG) ? live.url : tournamentHref(wikiPage(live.url) ?? "")}
-          {...(live.url.startsWith(STARTGG) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          href={tournamentHref(wikiPage(live.url) ?? "")}
           className="block rounded-[10px] border border-pink/35 bg-gradient-to-br from-pink/20 to-brand/10 p-[18px]"
         >
           <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-text">
@@ -305,9 +303,7 @@ async function TournamentsBox() {
       {next.map((tour) => (
         <Link
           key={tour.url}
-          // A start.gg cup opens on start.gg (Martin, 16/12); the wiki ones on our tournament page.
-          href={tour.url.startsWith(STARTGG) ? tour.url : tournamentHref(wikiPage(tour.url) ?? "")}
-          {...(tour.url.startsWith(STARTGG) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          href={tournamentHref(wikiPage(tour.url) ?? "")}
           className="grid grid-cols-[92px_1fr_auto] items-center gap-3 border-t border-border py-2.5 text-sm hover:text-brand-text"
         >
           <span className="text-[13px] text-muted-foreground">{dateRange(tour.start, tour.start, lang) ?? tour.dates}</span>

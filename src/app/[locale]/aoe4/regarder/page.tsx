@@ -1,5 +1,4 @@
 import { mapName } from "@/games/aoe4/maps/maps";
-import { autoSeo } from "@/core/site/seo";
 import { LevelFilter } from "@/games/aoe4/components/level-filter";
 import { PLUS_FLOOR, plusLevel } from "@/games/aoe4/aoe4world/stats";
 import { Suspense } from "react";
@@ -21,7 +20,7 @@ import { TwitchLogo, YouTubeLogo } from "@/components/common/platform-icons";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Aoe4Watch");
-  return autoSeo("/aoe4/regarder", t("title"));
+  return { title: t("title") };
 }
 
 const PATH = "/aoe4/regarder";

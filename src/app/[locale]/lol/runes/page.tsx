@@ -1,5 +1,4 @@
 import { ScrollRow } from "@/components/common/scroll-row";
-import { autoSeo } from "@/core/site/seo";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getRunes, type Lang, type Rune } from "@/games/lol/data/ddragon";
@@ -7,7 +6,7 @@ import { PatchNote } from "@/games/lol/components/patch-note";
 
 export async function generateMetadata() {
   const t = await getTranslations("Lol");
-  return autoSeo("/lol/runes", t("runesTitle"));
+  return { title: t("runesTitle") };
 }
 
 function RuneLine({ r, big = false }: { r: Rune; big?: boolean }) {

@@ -1,5 +1,4 @@
 /* eslint-disable @next/next/no-img-element -- Raider.io avatars */
-import { autoSeo } from "@/core/site/seo";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
@@ -11,7 +10,7 @@ import { characterPath, foreverPath, isForeverUrl, isRegion, parseCharacter } fr
 import { searchCharacters } from "@/games/wow/raiderio";
 
 export async function generateMetadata() {
-  return autoSeo("/wow/personnage", (await getTranslations("Wow"))("characterTitle"));
+  return { title: (await getTranslations("Wow"))("characterTitle") };
 }
 
 async function Search({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {

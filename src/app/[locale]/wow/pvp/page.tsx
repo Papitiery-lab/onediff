@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { autoSeo } from "@/core/site/seo";
 import { getLocale, getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
@@ -13,7 +12,7 @@ import { getPvpSpecLadder, getPvpSpecUsage } from "@/games/wow/pvp";
 import { getPvpSpecBuild } from "@/games/wow/pvp-builds";
 
 export async function generateMetadata() {
-  return autoSeo("/wow/pvp", (await getTranslations("Wow"))("pvpMetaTitle"));
+  return { title: (await getTranslations("Wow"))("pvpMetaTitle") };
 }
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";

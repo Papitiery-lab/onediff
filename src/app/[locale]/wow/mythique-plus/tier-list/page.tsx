@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { autoSeo } from "@/core/site/seo";
 import { GameDayTip, CreatorOpinions } from "@/core/tips/creator-tips";
 import { getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
@@ -9,7 +8,7 @@ import { ClassIcon } from "@/games/wow/components/class-icon";
 import { WowSources } from "@/games/wow/components/wow-parts";
 
 export async function generateMetadata() {
-  return autoSeo("/wow/mythique-plus/tier-list", (await getTranslations("Wow"))("tierTitle"));
+  return { title: (await getTranslations("Wow"))("tierTitle") };
 }
 
 const TIER_COLOR: Record<SpecUse["tier"], string> = { S: "#ff8f1f", A: "#f6b52a", B: "#14c4b4", C: "#3d8bff" };

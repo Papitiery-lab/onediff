@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { autoSeo } from "@/core/site/seo";
 import { Link } from "@/i18n/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getLadder, LADDER_MODES, type Ladder, type LadderMode, type RatingSeries } from "@/games/aoe4/aoe4world/ladder";
@@ -45,7 +44,7 @@ function leagueValues(l: Ladder, series: RatingSeries[], league: { from: number;
 
 export async function generateMetadata() {
   const t = await getTranslations("Aoe4Ladder");
-  return autoSeo("/aoe4/ladder", `${t("title")} AoE IV`);
+  return { title: `${t("title")} AoE IV` };
 }
 
 /** "<399" -> "–399", ">700" -> "700+", "400-499" stays. */

@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { autoSeo } from "@/core/site/seo";
 import { getLocale, getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import { CategoryFilter } from "@/components/common/category-filter";
@@ -14,7 +13,7 @@ import { compact, shortDate, type Lang } from "@/i18n/format";
 import { cn } from "@/lib/utils";
 
 export async function generateMetadata() {
-  return autoSeo("/tft/videos", (await getTranslations("Tft"))("videosTitle"));
+  return { title: (await getTranslations("Tft"))("videosTitle") };
 }
 
 const LANGS = ["fr", "en"] as const;

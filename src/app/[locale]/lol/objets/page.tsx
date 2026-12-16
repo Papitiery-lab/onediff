@@ -1,5 +1,4 @@
 import { Link } from "@/i18n/navigation";
-import { autoSeo } from "@/core/site/seo";
 import { Autocomplete } from "@/components/common/autocomplete";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -9,7 +8,7 @@ import { FilterLinks, withParams } from "@/components/common/filter-links";
 
 export async function generateMetadata() {
   const t = await getTranslations("Lol");
-  return autoSeo("/lol/objets", t("itemsTitle"));
+  return { title: t("itemsTitle") };
 }
 
 type Search = { type?: string; q?: string };

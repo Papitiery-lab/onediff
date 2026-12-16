@@ -500,11 +500,7 @@
     "by": "by {author}"
   },
   "Aoe4Progress": {
-    "pickGroup": {
-      "eco": "Economy",
-      "safety": "Safe villagers and pressure",
-      "onediff": "1DIFF style"
-    },
+    "pickGroup": {"eco": "Economy", "safety": "Safe villagers and pressure", "onediff": "1DIFF style"},
     "picksLead": "The goals you picked, and 1DIFF's on the cards left automatic. A goal is met in {hits} games of the week.",
     "slotsHint": "Click a card to change its goal or leave it empty.",
     "slotChoose": "Click to choose a goal",
@@ -1778,9 +1774,10 @@
     },
     "tabs": {
       "label": "Analysis sections",
+      "resume": "Scoreboard",
       "economie": "Economy",
       "combats": "Fights",
-      "joueurs": "Players and end of game",
+      "joueurs": "Players",
       "builds": "Builds"
     },
     "scoreHow": "How is the score calculated?",
@@ -5276,6 +5273,7 @@
     "invalid": "Pick a civ, a number of games from 1 to 1,000 and a date within the last year.",
     "tooMany": "{max} goals at most: remove one to add another."
   },
+
   "GameAbout": {
     "aoe4": {
       "title": "Age of Empires IV on 1DIFF",

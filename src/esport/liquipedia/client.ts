@@ -3,8 +3,7 @@ import { getDb } from "@/core/db";
 import { backOff, readSnapshot, saveSnapshot, takeSlot } from "@/core/db/gate";
 import { parsePlayer, type Player } from "./player";
 import { parseTournamentPage, type TournamentPage } from "./tournament";
-import { parseTournaments, splitTournaments, type Tournament } from "./tournaments";
-import { mergeTournaments, startggTournaments } from "@/esport/startgg/client";
+import { parseTournaments, splitTournaments } from "./tournaments";
 import { parseSc2Tournament, type Sc2TournamentPage } from "./sc2-tournament";
 import { parseTftEarners, type TftEarner } from "./tft-players";
 import { parseSidebarTournaments, type SidebarTournaments } from "./sidebar";
@@ -45,9 +44,6 @@ async function parsePage(wiki: string, page: string): Promise<string> {
   return json.parse.text;
 }
 
-/** The wiki's list plus the start.gg cups it does not have (Martin, 16/12), never twice the same tournament. */
-const withStartgg = async (list: Tournament[]) => mergeTournaments(list, await startggTournaments("aoe4").catch(() => []));
-
 export type Aoe4Tournaments = ReturnType<typeof splitTournaments> & { fetchedAt: string };
 
 /**
@@ -63,7 +59,7 @@ export async function aoe4Tournaments(): Promise<Aoe4Tournaments | null> {
     if (list.length === 0) throw new Error("Liquipedia: empty tournament list");
     cacheLife("hours");
     const now = new Date();
-    const result = { ...splitTournaments(await withStartgg(list), now.toISOString().slice(0, 10)), fetchedAt: now.toISOString() };
+    const result = { ...splitTournaments(list, now.toISOString().slice(0, 10)), fetchedAt: now.toISOString() };
     // The last good list, for the times Liquipedia is busy (pace) or down.
     if (db) await saveSnapshot(db, SNAPSHOT, list).catch(report);
     return result;
@@ -74,7 +70,7 @@ export async function aoe4Tournaments(): Promise<Aoe4Tournaments | null> {
     const last = db ? await readSnapshot<Parameters<typeof splitTournaments>[0]>(db, SNAPSHOT).catch(() => null) : null;
     if (!last?.length) return null;
     const now = new Date();
-    return { ...splitTournaments(await withStartgg(last), now.toISOString().slice(0, 10)), fetchedAt: now.toISOString() };
+    return { ...splitTournaments(last, now.toISOString().slice(0, 10)), fetchedAt: now.toISOString() };
   }
 }
 

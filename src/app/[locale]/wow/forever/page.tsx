@@ -1,5 +1,4 @@
 import { GameHero } from "@/components/common/game-hero";
-import { autoSeo } from "@/core/site/seo";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -9,7 +8,7 @@ import { ForeverVideos } from "@/games/wow/components/forever-videos";
 import { CharacterSearch, WowSources } from "@/games/wow/components/wow-parts";
 
 export async function generateMetadata() {
-  return autoSeo("/wow/forever", (await getTranslations("Wow"))("foreverHomeTitle"));
+  return { title: (await getTranslations("Wow"))("foreverHomeTitle") };
 }
 
 export default async function Page() {

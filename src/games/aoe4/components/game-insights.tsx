@@ -11,12 +11,12 @@ const nfIn = (lang: string) => new Intl.NumberFormat(lang === "en" ? "en-GB" : "
 // Your team in orange, the other in blue: teal means "good" elsewhere (mockup 05/12).
 const TEAM_TONE = ["bg-brand", "bg-info"];
 
-export const ANALYSIS_VIEWS = ["joueurs", "economie", "combats", "builds"] as const;
+export const ANALYSIS_VIEWS = ["resume", "economie", "combats", "joueurs", "builds"] as const;
 export type AnalysisView = (typeof ANALYSIS_VIEWS)[number];
 
 /**
- * The analysis in four views instead of one long page (Martin, 16/12): players and the end-of-game table first
- * (no summary), then economy, fights and builds. One block at a time, sticky under the header.
+ * The analysis in four views instead of one long page (mockup 05/12): the summary first (score,
+ * verdict, strengths), then economy, fights and every player. Sticky under the header.
  */
 export function AnalysisTabs({ current, hrefFor }: { current: AnalysisView; hrefFor: (v: AnalysisView) => string }) {
   const t = useTranslations("GameAnalysis.tabs");

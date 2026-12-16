@@ -1,12 +1,11 @@
 import { Suspense } from "react";
-import { autoSeo } from "@/core/site/seo";
 import { getTranslations } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
 import { getLocale } from "next-intl/server";
 import { isRegion, WOW_REGIONS } from "@/games/wow/model";
 
 export async function generateMetadata() {
-  return autoSeo("/wow/forever/guilde", (await getTranslations("Wow"))("foreverGuildTitle"));
+  return { title: (await getTranslations("Wow"))("foreverGuildTitle") };
 }
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { autoSeo } from "@/core/site/seo";
 import { io } from "next/cache";
 import { after } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -23,7 +22,7 @@ import { cn } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Predictions");
-  return autoSeo("/pronostics", t("metaTitle"));
+  return { title: t("metaTitle") };
 }
 
 const BADGE_TONE: Record<string, string> = {

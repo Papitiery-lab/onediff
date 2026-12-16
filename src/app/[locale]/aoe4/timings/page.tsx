@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { autoSeo } from "@/core/site/seo";
 import { Link } from "@/i18n/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getAgeupDistributionPlus, getAgeupMatchupsPlus, getAgeupStatsPlus } from "@/games/aoe4/aoe4world/client";
@@ -22,7 +21,7 @@ type Sort = (typeof SORTS)[number];
 
 export async function generateMetadata() {
   const t = await getTranslations("Aoe4Timings");
-  return autoSeo("/aoe4/timings", `${t("title")} AoE IV`);
+  return { title: `${t("title")} AoE IV` };
 }
 
 const age = (v: number | null, lang: Lang) => (v == null ? "–" : formatTime(v, lang));

@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { autoSeo } from "@/core/site/seo";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { EmptyState } from "@/components/common/empty-state";
@@ -13,7 +12,7 @@ import { blizzardLocale } from "@/games/wow/blizzard-locale";
 import { WCL, getClasses, getEncounterTop, getSpecConsumables, getZones, hasWclKey, type WclClass, type WclZone } from "@/games/wow/wcl";
 
 export async function generateMetadata() {
-  return autoSeo("/wow/guides/builds", (await getTranslations("Wow"))("buildsTitle"));
+  return { title: (await getTranslations("Wow"))("buildsTitle") };
 }
 
 type SP = Promise<Record<string, string | string[] | undefined>>;

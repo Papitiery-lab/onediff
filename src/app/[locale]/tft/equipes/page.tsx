@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { autoSeo } from "@/core/site/seo";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
@@ -11,7 +10,7 @@ import { builderData } from "@/games/tft/builder-data";
 import { MAX_EMBLEMS, MAX_TEAM, parseEmblems, parseTeam } from "@/games/tft/team";
 
 export async function generateMetadata() {
-  return autoSeo("/tft/equipes", (await getTranslations("Tft"))("teamBuilderTitle"));
+  return { title: (await getTranslations("Tft"))("teamBuilderTitle") };
 }
 
 async function Content({ searchParams }: { searchParams: Promise<{ e?: string; em?: string }> }) {

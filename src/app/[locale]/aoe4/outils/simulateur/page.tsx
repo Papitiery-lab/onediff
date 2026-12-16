@@ -9,7 +9,7 @@ import { DATA_CIVS } from "@/games/aoe4/data/civs";
 import { closestUnit, getToolUnits, unitsFor, type ToolUnit } from "@/games/aoe4/tools/units";
 import { ArmySimulator, type SimInitial } from "@/games/aoe4/components/army-simulator";
 
-export const generateMetadata = pageTitle("simulator", { path: "/aoe4/outils/simulateur" });
+export const generateMetadata = pageTitle("simulator");
 
 type Search = Partial<Record<"ca" | "aa" | "ua" | "na" | "fa" | "cb" | "ab" | "ub" | "nb" | "fb" | "d", string>>;
 

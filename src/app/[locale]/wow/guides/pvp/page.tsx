@@ -1,11 +1,10 @@
 import { Suspense } from "react";
-import { autoSeo } from "@/core/site/seo";
 import { getTranslations } from "next-intl/server";
 import { BracketTabs, parseBracket, PvpGuide } from "@/games/wow/components/pvp-tiers";
 import { WowSources } from "@/games/wow/components/wow-parts";
 
 export async function generateMetadata() {
-  return autoSeo("/wow/guides/pvp", (await getTranslations("Wow"))("pvpTitle"));
+  return { title: (await getTranslations("Wow"))("pvpTitle") };
 }
 
 async function Body({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {

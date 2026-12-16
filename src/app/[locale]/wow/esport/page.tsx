@@ -1,5 +1,4 @@
 import { OPEN } from "@/core/site/features";
-import { autoSeo } from "@/core/site/seo";
 import { Suspense } from "react";
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
@@ -8,7 +7,7 @@ import { wowTournaments } from "@/esport/liquipedia/client";
 import { WowTournamentList } from "@/games/wow/components/wow-parts";
 
 export async function generateMetadata() {
-  return autoSeo("/wow/esport", (await getTranslations("Wow"))("esportTitle"));
+  return { title: (await getTranslations("Wow"))("esportTitle") };
 }
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {

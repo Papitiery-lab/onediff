@@ -3,14 +3,13 @@ import { getLocale, getTranslations } from "next-intl/server";
 import type { Lang } from "@/i18n/format";
 import { seoPage } from "@/core/site/seo";
 import { Link } from "@/i18n/navigation";
-import { ChevronRight, ExternalLink } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { PageSources } from "@/components/common/page-sources";
 import { dateRange, tournamentHref } from "@/esport/components/format";
 import { aoe4Tournaments } from "@/esport/liquipedia/client";
 import { wikiPage } from "@/esport/liquipedia/player";
 import { tierRank, type Tournament } from "@/esport/liquipedia/tournaments";
-import { STARTGG, STARTGG_TIER, startggEnabled } from "@/esport/startgg/client";
 
 export const generateMetadata = () => seoPage("esport", "/aoe4/esport");
 
@@ -24,7 +23,6 @@ const TIER_STYLE: Record<string, string> = {
 
 /** "S-Tier" → S, "Monthly ( C )" → C, "Qualifier" → Q. */
 function tierLetter(tier: string): string {
-  if (tier === STARTGG_TIER) return "SG";
   const m = tier.match(/^([SABCD])-Tier$/) ?? tier.match(/\(\s*([SABCD])\s*\)/);
   return m ? m[1] : tier.slice(0, 1).toUpperCase();
 }
@@ -44,11 +42,8 @@ function Tier({ tier, t }: { tier: string; t: T }) {
 
 function Row({ tr, result, t, lang }: { tr: Tournament; result?: boolean; t: T; lang: Lang }) {
   const dates = dateRange(tr.start, tr.end, lang) ?? tr.dates;
-  // A start.gg cup has no page of ours: it opens on start.gg (Martin, 16/12).
-  const external = tr.url.startsWith(STARTGG);
-  const cls = "group flex items-center gap-3 py-2.5 text-sm hover:text-brand-text";
-  const body = (
-    <>
+  return (
+    <Link href={tournamentHref(wikiPage(tr.url) ?? "")} className="group flex items-center gap-3 py-2.5 text-sm hover:text-brand-text">
       <Tier tier={tr.tier} t={t} />
       <span className="min-w-0 flex-1">
         <span className="block truncate font-medium">{tr.name}</span>
@@ -69,20 +64,7 @@ function Row({ tr, result, t, lang }: { tr: Tournament; result?: boolean; t: T; 
         <span className="block">{dates}</span>
         {tr.prize && <span className="block text-foreground">{tr.prize}</span>}
       </span>
-      {external ? (
-        <ExternalLink className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-      ) : (
-        <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
-      )}
-    </>
-  );
-  return external ? (
-    <a href={tr.url} target="_blank" rel="noopener noreferrer" className={cls}>
-      {body}
-    </a>
-  ) : (
-    <Link href={tournamentHref(wikiPage(tr.url) ?? "")} className={cls}>
-      {body}
+      <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
     </Link>
   );
 }
@@ -150,14 +132,6 @@ export default async function EsportPage() {
             <a className="underline underline-offset-2" href="https://creativecommons.org/licenses/by-sa/3.0/">
               CC BY-SA
             </a>
-            {startggEnabled() && (
-              <>
-                {" "}·{" "}
-                <a className="underline underline-offset-2" href="https://www.start.gg">
-                  start.gg
-                </a>
-              </>
-            )}
           </>
         }
       >

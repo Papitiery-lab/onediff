@@ -500,11 +500,7 @@
     "by": "par {author}"
   },
   "Aoe4Progress": {
-    "pickGroup": {
-      "eco": "Économie",
-      "safety": "Villageois en sécurité et pression",
-      "onediff": "Style 1DIFF"
-    },
+    "pickGroup": {"eco": "Économie", "safety": "Villageois en sécurité et pression", "onediff": "Style 1DIFF"},
     "picksLead": "Les objectifs que tu as choisis, et ceux de 1DIFF sur les cases laissées en automatique. Un objectif est réussi en {hits} parties de la semaine.",
     "slotsHint": "Clique sur une case pour changer son objectif ou la laisser vide.",
     "slotChoose": "Clique pour choisir un objectif",
@@ -1778,9 +1774,10 @@
     },
     "tabs": {
       "label": "Parties de l'analyse",
+      "resume": "Tableau",
       "economie": "Économie",
       "combats": "Combats",
-      "joueurs": "Joueurs et fin de partie",
+      "joueurs": "Joueurs",
       "builds": "Builds"
     },
     "scoreHow": "Comment est calculée la note ?",
@@ -5276,6 +5273,7 @@
     "invalid": "Choisis une civ, un nombre de parties entre 1 et 1 000 et une date de moins d'un an.",
     "tooMany": "{max} objectifs au plus : retires-en un pour en ajouter un autre."
   },
+
   "GameAbout": {
     "aoe4": {
       "title": "Age of Empires IV sur 1DIFF",
