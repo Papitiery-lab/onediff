@@ -113,11 +113,8 @@ async function Sources({ wiki }: { wiki: Awaited<ReturnType<typeof getFandomPage
 
 const KIND_EN: Record<Kind, string> = { unites: "unit", batiments: "building", technologies: "technology" };
 
-export async function generateMetadata({ params, searchParams }: PageProps<"/[locale]/aoe4/encyclopedie/[kind]/[id]">) {
+export async function generateMetadata({ params }: PageProps<"/[locale]/aoe4/encyclopedie/[kind]/[id]">) {
   const { kind, id } = await params;
-  // "?civ=ot" and "?age=3" show the same sheet for one civilization or age: search engines listed each as its own page
-  // (Search Console 16/12: 15 to 34 impressions each, split from the main sheet). Only the plain address is indexed.
-  const { civ, age } = await searchParams;
   const [locale, t] = await Promise.all([getLocale(), getTranslations("Seo")]);
   const path = `/aoe4/encyclopedie/${kind}/${id}`;
   const e = isKind(kind) ? await getEntry(kind, id).catch(() => null) : null;
@@ -125,7 +122,7 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[lo
   const en = locale === "en";
   const name = en ? (e.englishName ?? e.name) : e.name;
   const kindLabel = en ? KIND_EN[kind] : KINDS[kind].one.charAt(0).toUpperCase() + KINDS[kind].one.slice(1);
-  return seoMetadata({ path, locale, title: t("entry.title", { name, kind: kindLabel }), description: t("entry.description", { name }), noindex: Boolean(civ || age) });
+  return seoMetadata({ path, locale, title: t("entry.title", { name, kind: kindLabel }), description: t("entry.description", { name }) });
 }
 
 async function Fiche({ params, searchParams }: { params: Promise<{ kind: string; id: string }>; searchParams: Promise<{ civ?: string; age?: string }> }) {

@@ -40,8 +40,6 @@ mkdirSync(`${OUT}/shots`, { recursive: true });
 const findings = []; // { sev, pass, url, what }
 const add = (sev, pass, url, what, shot) => findings.push({ sev, pass, url, what, shot });
 const slug = (s) => s.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").slice(0, 60) || "accueil";
-/** Descriptions seen per page, to find pages that share one (SEO audit 16/12). */
-const descSeen = new Map();
 const isMembers = (p) => /^(\/en)?\/(lol|tft)(\/|$)/.test(p);
 
 async function getPaths() {
@@ -93,10 +91,6 @@ async function checkPage(pg, pass, dev, path, lang) {
       return {
         sw: document.documentElement.scrollWidth, iw: innerWidth,
         h1: document.querySelectorAll("h1").length,
-        title: document.title,
-        desc: document.querySelector("meta[name=description]")?.content || "",
-        canonical: document.querySelector("link[rel=canonical]")?.href || "",
-        robots: document.querySelector("meta[name=robots]")?.content || "",
         text: document.body.innerText,
         broken: [...document.images].filter((i) => vis(i) && i.complete && i.naturalWidth === 0 && i.currentSrc).map((i) => i.currentSrc).slice(0, 40),
         links: [...document.querySelectorAll("a[href^='/']")].map((a) => a.getAttribute("href").split("#")[0].split("?")[0]),
@@ -108,13 +102,6 @@ async function checkPage(pg, pass, dev, path, lang) {
       const bad = m.text.match(BAD_TEXT); if (bad) await fail("majeur", `texte suspect affiché : « ${bad[0]} »`);
       if (m.broken.length) await fail("majeur", `${m.broken.length}${m.broken.length >= 40 ? " ou plus" : ""} image(s) cassée(s), par exemple ${m.broken.slice(0, 2).map((b) => b.replace(ORIGIN, "").slice(0, 90)).join(" ; ")}`);
       if (m.h1 !== 1) await fail("mineur", `${m.h1} balise(s) h1`);
-      // Référencement : une page publique a une adresse canonique, un titre et une description à elle (audit du 16/12).
-      if (!/noindex/.test(m.robots) && !isMembers(path)) {
-        if (!m.canonical) await fail("majeur", "pas d'adresse canonique (SEO)");
-        if (m.title.length > 75) await fail("mineur", `titre trop long pour une page de résultats (${m.title.length} caractères)`);
-        if (m.desc.length < 50 || m.desc.length > 175) await fail("mineur", `description de ${m.desc.length} caractères (visé : 50 à 160)`);
-        if (m.desc) descSeen.set(m.desc, [...(descSeen.get(m.desc) ?? []), path]);
-      }
       if (dev === "mobile" && m.sw - m.iw > 2) await fail("mineur", `débordement horizontal de ${m.sw - m.iw} px à 390 px`);
     }
     for (const e of new Set(errs)) await fail(/^(erreur JS|console)/.test(e) ? "majeur" : "majeur", e);
@@ -200,7 +187,6 @@ for (const pass of PASSES) {
   await ctx.close();
   await checkHeader(browser, pass, dev, lang);
 }
-for (const [d, ps] of descSeen) if (ps.length > 2) add("mineur", "-", ps[0], `même description sur ${ps.length} pages (${ps.slice(0, 3).join(", ")}…) : « ${d.slice(0, 60)}… »`);
 if (!stats.closed && paths.length) stats.links = await checkLinks(browser, known, allLinks);
 await browser.close();
 

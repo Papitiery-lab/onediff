@@ -9,11 +9,6 @@ services:
     volumes:
       - next-cache:/app/.next/cache
     mem_limit: 2500m
-    init: true # reaps zombie processes and passes the stop signal to Node
-    stop_grace_period: 30s
-    pids_limit: 512
-    security_opt: ["no-new-privileges:true"]
-    cap_drop: [ALL] # a Node server on port 3000 needs no Linux capability
     ports:
       - "127.0.0.1:3000:3000" # only the server itself (the daily cron job) can reach the app directly
     logging:
@@ -22,9 +17,7 @@ services:
   caddy:
     image: caddy:2
     restart: unless-stopped
-    depends_on:
-      app:
-        condition: service_healthy # waits for the app's health check (Dockerfile): no 502 from Caddy while it starts
+    depends_on: [app]
     ports:
       - "80:80"
       - "443:443"
