@@ -1,0 +1,2101 @@
+[
+  {
+    "video": "uJ9_ZCAVKGI",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Ordre du Dragon : quelle ouverture selon le niveau",
+    "context": "Ordre du Dragon, toutes ères, janv. 2026",
+    "steps": [
+      "En haut niveau, partir sur 2 TC, la méta de la civ",
+      "Fast castle Burgrave possible selon le matchup et le spawn",
+      "Éviter le fast castle Regnitz Cathedral la plupart du temps",
+      "Dans les ligues basses, l'agression féodale ou le proxy de caserne marchent aussi"
+    ],
+    "fr": "Plus on monte en classement, plus le 2 TC s'impose avec l'Ordre du Dragon. Le fast castle vers le palais du Burgrave peut se jouer selon la carte, la cathédrale presque jamais, et l'agression féodale reste surtout bonne en ligues basses.",
+    "en": "The higher you climb, the more 2 TC is the standard Order of the Dragon opening. Fast castle into Burgrave Palace is fine depending on the map, cathedral almost never, and feudal aggression is mostly good in lower leagues.",
+    "tags": [
+      "ordre du dragon",
+      "2 tc",
+      "fast castle",
+      "palais du burgrave"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "uJ9_ZCAVKGI",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Palais du Burgrave plutôt que Regnitz Cathedral",
+    "context": "Ordre du Dragon, âge des châteaux, janv. 2026",
+    "steps": [],
+    "fr": "La cathédrale ne rapporte de l'or que si l'on prend les reliques, et l'Ordre du Dragon a trop peu d'unités pour les disputer en fast castle. Le Burgrave donne une remise sur chaque unité produite, ce qui économise énormément sur la partie ; on prend d'abord le Burgrave, puis les reliques.",
+    "en": "The cathedral only pays off if you secure relics, and Order of the Dragon has too few units to contest them off a fast castle. Burgrave Palace discounts every unit it produces, saving huge resources over the game: Burgrave first, relics second.",
+    "tags": [
+      "palais du burgrave",
+      "regnitz cathedral",
+      "reliques",
+      "ordre du dragon"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "uJ9_ZCAVKGI",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Impérial : Swabia seulement si peu de villageois",
+    "context": "Ordre du Dragon, âge impérial, janv. 2026",
+    "steps": [],
+    "fr": "Si l'on passe impérial vers 100 villageois, le palais de Souabe est inutile. En 1 ou 2 TC autour de 60 villageois, il aide à remonter le nombre de travailleurs ; sinon Elzbach, par exemple à 97 villageois.",
+    "en": "If you hit Imperial around 100 villagers, the Palace of Swabia is not needed. On 1 or 2 TC around 60 villagers it helps refill the worker count; otherwise take Elzbach Palace, for example at 97 villagers.",
+    "tags": [
+      "palais de souabe",
+      "palais d'elzbach",
+      "impérial",
+      "villageois"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "uJ9_ZCAVKGI",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Rush âge sombre : seulement contre certaines civs",
+    "context": "Ordre du Dragon, âge sombre, janv. 2026",
+    "steps": [],
+    "fr": "Les unités de l'Ordre du Dragon coûtent cher, donc le rush de lanciers classique est rarement rentable. Contre les Byzantins, une tour sur leurs baies vaut le coup ; contre les Abbassides, non.",
+    "en": "Order of the Dragon units are expensive, so the usual spear rush rarely pays off. Against Byzantines a tower rush on their berries is worth it; against Abbasids it is not.",
+    "tags": [
+      "rush tour",
+      "lancier",
+      "byzantins",
+      "abbassides"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "uJ9_ZCAVKGI",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Contre les Français : Burgrave, lanciers et arbalétriers",
+    "context": "Ordre du Dragon contre Français, féodal et châteaux, janv. 2026",
+    "steps": [
+      "Fast castle vers le palais du Burgrave",
+      "Produire des lanciers en continu depuis le Burgrave contre les chevaliers",
+      "Ajouter des arbalétriers, très forts chez l'Ordre du Dragon",
+      "Prendre +1 puis +2 d'armure à distance contre les archers",
+      "Quand il y a assez d'arbalétriers, basculer sur les hommes d'armes pour encaisser les archers"
+    ],
+    "fr": "Un lancier doré qui empale un chevalier le laisse presque mort, ce qui rend le matchup confortable. Burgrave, lanciers et arbalétriers écrasent la composition française ; ensuite les hommes d'armes absorbent les archers adverses.",
+    "en": "A gilded spearman's impale nearly kills a knight, which makes the matchup comfortable. Burgrave, spearmen and crossbows crush the French army; then men-at-arms soak the enemy archers.",
+    "tags": [
+      "français",
+      "lancier",
+      "arbalétrier",
+      "homme d'armes",
+      "chevalier"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "uJ9_ZCAVKGI",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Meilleures unités de l'Ordre du Dragon",
+    "context": "Ordre du Dragon, châteaux et impérial, janv. 2026",
+    "steps": [],
+    "fr": "La meilleure unité de la civ est le canonnier à main, suivie de l'arbalétrier. Les arbalétriers ont une portée assez longue pour kiter les archers adverses tout en tirant.",
+    "en": "The civ's best unit is the handcannoneer, followed by the crossbowman. The crossbows outrange enemy archers enough to kite them while shooting.",
+    "tags": [
+      "canonnier à main",
+      "arbalétrier",
+      "portée"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "uJ9_ZCAVKGI",
+    "channel": "Beastyqt",
+    "kind": "build",
+    "title": "Fast castle Burgrave quand les cerfs sont exposés",
+    "context": "Ordre du Dragon contre Français, âge sombre à châteaux, janv. 2026",
+    "steps": [
+      "Si la nourriture est à l'avant mais or et bois à l'arrière, choisir le fast castle plutôt que 2 TC",
+      "Mettre beaucoup de villageois sur les cerfs avant les moutons pour ne pas manquer de nourriture",
+      "Monter féodal avec 2 villageois sur Aachen Chapel",
+      "Fermer l'accès à l'or avec un mur et une tour",
+      "Fuir la zone exposée avant l'arrivée du chevalier adverse",
+      "Lancer le Burgrave sans viser une montée ultra rapide si l'adversaire ne peut pas encore plonger"
+    ],
+    "fr": "Avec la nourriture exposée, un 2 TC obligerait à des fermes très tôt ; le fast castle en mangeant d'abord les cerfs est plus sûr. La chapelle à l'arrière et un mur avec tour protègent l'or pendant la montée vers le Burgrave.",
+    "en": "With exposed food, 2 TC would force very early farms; fast castle while eating the deer first is safer. A back chapel plus a wall and tower protect the gold during the climb to Burgrave.",
+    "tags": [
+      "fast castle",
+      "palais du burgrave",
+      "aachen chapel",
+      "cerfs",
+      "mur"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "uJ9_ZCAVKGI",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Burgrave : produire sans arrêt",
+    "context": "Ordre du Dragon, âge des châteaux, janv. 2026",
+    "steps": [],
+    "fr": "Chaque moment où le Burgrave ne produit pas est une remise perdue. Les lanciers de château y tombent à 78 de nourriture, et chacun vaut presque deux lanciers ordinaires.",
+    "en": "Every moment the Burgrave Palace sits idle is discount lost. Castle spearmen cost 78 food there, and each one is worth almost two regular spearmen.",
+    "tags": [
+      "palais du burgrave",
+      "lancier",
+      "production"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "uJ9_ZCAVKGI",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Améliorer les unités à la caserne pendant que le Burgrave produit",
+    "context": "Ordre du Dragon, âge des châteaux, janv. 2026",
+    "steps": [],
+    "fr": "Lancer les améliorations de lanciers ou d'hommes d'armes dans une caserne permet de continuer à produire sans interruption depuis le Burgrave. Une caserne sert aussi à sortir un lancier d'urgence pendant la montée.",
+    "en": "Researching spearman or man-at-arms upgrades in a barracks lets the Burgrave Palace keep producing nonstop. A barracks also gives an emergency spearman during the age-up.",
+    "tags": [
+      "caserne",
+      "palais du burgrave",
+      "amélioration"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "uJ9_ZCAVKGI",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Military Academy, amélioration prioritaire",
+    "context": "Ordre du Dragon, âge des châteaux, janv. 2026",
+    "steps": [],
+    "fr": "La Military Academy réduit le temps de production, notamment au Burgrave, ce qui multiplie les économies de la remise. À prendre dès qu'on a une forge.",
+    "en": "Military Academy cuts production time, notably at the Burgrave Palace, multiplying the discount savings. Get it as soon as you have a blacksmith.",
+    "tags": [
+      "military academy",
+      "forge",
+      "palais du burgrave"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "uJ9_ZCAVKGI",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Prélats : dépenser l'or et escorter les reliques",
+    "context": "Ordre du Dragon, âge des châteaux, janv. 2026",
+    "steps": [],
+    "fr": "Avec une armée d'infanterie, produire des prélats en continu est un bon usage de l'or grâce à la technologie Inspired Warriors. Escorter toujours le prélat qui ramène une relique.",
+    "en": "With an infantry army, steadily producing prelates is a good gold sink thanks to the Inspired Warriors tech. Always escort a prelate carrying a relic.",
+    "tags": [
+      "prélat",
+      "inspired warriors",
+      "reliques",
+      "or"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "uJ9_ZCAVKGI",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Tours pour tenir la carte avec une armée lente",
+    "context": "Ordre du Dragon, féodal et châteaux, janv. 2026",
+    "steps": [],
+    "fr": "Sans cavalerie, l'Ordre du Dragon peine à traverser la carte face à un adversaire qui raid partout. Murer des zones et semer des tours, puis les améliorer avec un peu de pierre, crée une forteresse qui sécurise or et nourriture.",
+    "en": "Without cavalry, Order of the Dragon struggles to cross the map against an opponent raiding everywhere. Walling off sections and sprinkling towers, then upgrading them with some stone, builds a fortress that secures gold and food.",
+    "tags": [
+      "tour",
+      "mur",
+      "pierre",
+      "contrôle de carte"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "uJ9_ZCAVKGI",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Byzantins : rush tour sur les baies à l'âge sombre",
+    "context": "Ordre du Dragon contre Byzantins, âge sombre, janv. 2026",
+    "steps": [
+      "Envoyer des villageois construire une tour sur les premières baies adverses",
+      "Accompagner avec 2 lanciers, un troisième rend la défense presque impossible",
+      "Juger le résultat au temps perdu par l'adversaire et aux villageois tués",
+      "Enchaîner sur un deuxième TC"
+    ],
+    "fr": "Contre les Byzantins, une tour sur les premières baies désorganise beaucoup leur économie. C'est rentable si l'adversaire perd du temps ou des villageois à défendre, même si la tour finit par tomber ; c'est perdant s'il tue un villageois et repart aussitôt.",
+    "en": "Against Byzantines, a tower on the first berries heavily disrupts their economy. It pays off if the opponent loses time or villagers defending, even if the tower falls; it is a loss if they kill a villager and leave right away.",
+    "tags": [
+      "byzantins",
+      "rush tour",
+      "baies",
+      "lancier"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "uJ9_ZCAVKGI",
+    "channel": "Beastyqt",
+    "kind": "build",
+    "title": "Ouverture sur carte hybride",
+    "context": "Ordre du Dragon contre Français, carte hybride, âge sombre et féodal, janv. 2026",
+    "steps": [
+      "Construire un camp de bûcherons tout de suite, l'eau étant loin",
+      "Mettre environ 6 villageois au bois, en retirer un si le bois s'accumule",
+      "Produire des bateaux de pêche en continu, 8 suffisent sur ce type de carte",
+      "Construire une caserne en âge sombre car le Français monte féodal en premier",
+      "Ajouter une tour avec le bois en trop",
+      "Monter féodal puis sécuriser un second paquet de cerfs"
+    ],
+    "fr": "Sur carte hybride, seule l'ouverture change : camp de bois immédiat, bateaux de pêche continus, puis on joue normalement avec une économie plus grosse. Ajuster le nombre de bûcherons si le bois s'accumule ou manque.",
+    "en": "On a hybrid map only the opening changes: an immediate lumber camp, nonstop fishing boats, then you play normally with a bigger economy. Adjust woodcutters if wood piles up or runs short.",
+    "tags": [
+      "carte hybride",
+      "bateau de pêche",
+      "bois",
+      "caserne"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "uJ9_ZCAVKGI",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Contre un 2 ou 3 TC : des unités et attaquer",
+    "context": "Ordre du Dragon contre Français 3 TC, féodal, janv. 2026",
+    "steps": [
+      "Incendier le TC en construction, les bâtiments inachevés prennent plus de dégâts",
+      "Ajouter une caserne et masser lanciers et hommes d'armes",
+      "Harceler et forcer du temps mort jusqu'à ce que l'adversaire manque de nourriture",
+      "Prendre le contrôle de la carte qu'il abandonne",
+      "Pousser quand l'armée est grosse, pas besoin de béliers"
+    ],
+    "fr": "Face à un adversaire qui empile les TC, inutile de faire des béliers : on produit des unités, on le prive de nourriture et on entre. Des TC qui ne produisent rien ne font pas une économie.",
+    "en": "Against an opponent stacking TCs, no rams are needed: build units, starve them of food and go in. TCs that produce nothing are not an economy.",
+    "tags": [
+      "3 tc",
+      "2 tc",
+      "homme d'armes",
+      "lancier",
+      "incendie"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "uJ9_ZCAVKGI",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Plonger un TC : un homme d'armes en tête",
+    "context": "Ordre du Dragon, féodal, janv. 2026",
+    "steps": [],
+    "fr": "Un TC tire sur la cible la plus proche : envoyer un homme d'armes devant chaque TC lui fait absorber les flèches grâce à son armure, sauf si l'adversaire change de cible. Astuce surtout efficace en ligues basses.",
+    "en": "A TC shoots the closest target: sending one man-at-arms ahead to each TC makes it soak the arrows with its armor unless the opponent retargets. Mostly effective in lower leagues.",
+    "tags": [
+      "homme d'armes",
+      "tc",
+      "plongée"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "uJ9_ZCAVKGI",
+    "channel": "Beastyqt",
+    "kind": "build",
+    "title": "2 TC avec chapelle sur la ligne de bois",
+    "context": "Ordre du Dragon contre Dynastie macédonienne, âge sombre et féodal, janv. 2026",
+    "steps": [
+      "Placer Aachen Chapel sur la ligne de bois",
+      "Couper le bois autour du TC si la chapelle occupe la ligne",
+      "Pas besoin de maison avant le second TC, l'Ordre du Dragon produit ses villageois plus lentement",
+      "Placer le second TC sur les cerfs si possible",
+      "Sortir un lancier dès que des unités adverses arrivent"
+    ],
+    "fr": "Pour l'Ordre du Dragon, la chapelle est souvent meilleure que Meinwerk Palace, dont les améliorations déçoivent ou arrivent trop tard. Le second TC sur les cerfs est gourmand contre les civs à écurie précoce comme les Français ou la Dynastie macédonienne.",
+    "en": "For Order of the Dragon the chapel is often better than Meinwerk Palace, whose upgrades underwhelm or come too late. The second TC on deer is greedy against early-stable civs like French or Macedonian Dynasty.",
+    "tags": [
+      "2 tc",
+      "aachen chapel",
+      "meinwerk palace",
+      "dynastie macédonienne"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "uJ9_ZCAVKGI",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Dynastie macédonienne en fast castle",
+    "context": "Ordre du Dragon contre Dynastie macédonienne, féodal et châteaux, janv. 2026",
+    "steps": [
+      "Après le 2 TC, passer en fast castle vers le Burgrave",
+      "Murer la carte et placer quelques tours de vision",
+      "Prendre la santé des villageois plutôt que Survival Techniques",
+      "Dès la montée, enchaîner les lanciers puis ajouter les arbalétriers",
+      "Prendre la Military Academy et disputer les reliques",
+      "Passer aux hommes d'armes quand la garde varangienne arrive"
+    ],
+    "fr": "Face à un fast castle de la Dynastie macédonienne qui masse son unité d'élite (nom déformé dans le sous-titre), lanciers et arbalétriers forment la meilleure réponse. Quand l'adversaire ajoute de l'infanterie lourde, les hommes d'armes prennent le relais.",
+    "en": "Against a Macedonian Dynasty fast castle massing its elite unit, spearmen plus crossbows are the best answer. When the opponent adds heavy infantry, men-at-arms take over.",
+    "tags": [
+      "dynastie macédonienne",
+      "lancier",
+      "arbalétrier",
+      "homme d'armes",
+      "garde varangienne"
+    ],
+    "level": "mid",
+    "verif": "corrige"
+  },
+  {
+    "video": "uJ9_ZCAVKGI",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Fin de château : passer aux cavaliers puis canonniers",
+    "context": "Ordre du Dragon contre Dynastie macédonienne, châteaux et impérial, janv. 2026",
+    "steps": [
+      "Monter à 50-55 villageois sur la nourriture pour soutenir la cavalerie",
+      "Arrêter les arbalétriers quand l'adversaire passe aux mangonneaux",
+      "Continuer les hommes d'armes pour forcer ses arbalétriers, puis passer aux cavaliers",
+      "Sécuriser l'or avec un donjon et des tours améliorées",
+      "En impérial, abandonner le Burgrave pour canonniers à main et cavaliers",
+      "Prendre les améliorations d'université et Biology"
+    ],
+    "fr": "Une fois les fermes en place, on contre son contre : il fait des arbalétriers contre les hommes d'armes, on bascule sur les cavaliers. En impérial, canonniers à main et cavaliers remplacent les chevaliers, inutiles ici.",
+    "en": "Once farms are up, counter their counter: they make crossbows against your men-at-arms, you switch to horsemen. In Imperial, handcannoneers and horsemen replace knights, which are not needed here.",
+    "tags": [
+      "cavalier",
+      "canonnier à main",
+      "homme d'armes",
+      "biology",
+      "donjon"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "uJ9_ZCAVKGI",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "Quand un landmark bloque l'attaque, contourner",
+    "context": "Ordre du Dragon, âge des châteaux, janv. 2026",
+    "steps": [],
+    "fr": "Quand l'adversaire tient une zone avec un landmark défensif, ne pas y engager l'armée. Contourner et frapper son second TC à la place.",
+    "en": "When the opponent holds an area with a defensive landmark, do not commit the army there. Go around and hit their second TC instead.",
+    "tags": [
+      "landmark",
+      "second tc",
+      "attaque"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "uJ9_ZCAVKGI",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "L'adversaire recule : combattre avant ses renforts",
+    "context": "Ordre du Dragon, âge des châteaux, janv. 2026",
+    "steps": [],
+    "fr": "Quand l'armée adverse se replie vers ses renforts, engager tout de suite pour combattre avant leur arrivée, mais sans aller sous son landmark. Avec une meilleure économie, même un échange perdu reste rentable.",
+    "en": "When the enemy army retreats toward reinforcements, engage immediately to fight before they arrive, but not under their landmark. With a better economy, even a lost trade still pays.",
+    "tags": [
+      "combat",
+      "renforts",
+      "économie"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "uJ9_ZCAVKGI",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "2 TC contre 2 TC favorise l'Ordre du Dragon",
+    "context": "Ordre du Dragon contre Dynastie macédonienne, âge sombre, janv. 2026",
+    "steps": [],
+    "fr": "Si l'adversaire part aussi en 2 TC, c'est bon pour l'Ordre du Dragon. Le 2 TC vers fast castle vaut mieux qu'un 3 TC.",
+    "en": "If the opponent also goes 2 TC, that favors Order of the Dragon. 2 TC into fast castle is better than 3 TC.",
+    "tags": [
+      "2 tc",
+      "3 tc",
+      "fast castle"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "uJ9_ZCAVKGI",
+    "channel": "Beastyqt",
+    "kind": "build",
+    "title": "Fast castle avec 1 villageois sur Meinwerk",
+    "context": "Ordre du Dragon contre Anglais, âge sombre à châteaux, janv. 2026",
+    "steps": [
+      "Manger le paquet de cerfs avant l'arrivée du roi anglais",
+      "Monter féodal avec un seul villageois sur Meinwerk Palace, le plus efficace",
+      "Ne faire ni unité ni amélioration en féodal, aller droit aux châteaux",
+      "Prendre Survival Techniques pour finir les cerfs",
+      "Si l'Anglais part en Council Hall, choisir le Burgrave",
+      "Construire le landmark du côté opposé à son armée et à l'or"
+    ],
+    "fr": "Sans besoin d'une montée rapide, un seul villageois sur le landmark maximise les ressources récoltées. Une fois aux châteaux, envoyer des hommes d'armes en travers de la carte et prendre +2 d'armure à distance contre les arcs longs.",
+    "en": "With no need for a fast age-up, one villager on the landmark maximizes resources gathered. Once in Castle, rally men-at-arms across the map and get +2 ranged armor against longbows.",
+    "tags": [
+      "anglais",
+      "meinwerk palace",
+      "fast castle",
+      "homme d'armes",
+      "archer long"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "E0DDVV1gn-A",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Collecter les impôts au bon moment",
+    "context": "Héritage de Zhu Xi, toutes ères, janv. 2026",
+    "steps": [],
+    "fr": "Ramasser l'or des impôts régulièrement, idéalement vers 40, pour garder un flux constant. On peut collecter puis faire superviser par l'officiel impérial pour relancer le délai, et forcer les dépôts pour ne rater aucun dépôt de villageois.",
+    "en": "Pick up tax gold regularly, ideally around 40, to keep a steady stream. You can collect and then have the imperial official supervise to restart the cooldown, and force drop-offs so no villager drop-off is missed.",
+    "tags": [
+      "impôts",
+      "officiel impérial",
+      "or"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "E0DDVV1gn-A",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Plan général de l'Héritage de Zhu Xi",
+    "context": "Héritage de Zhu Xi, féodal et châteaux, janv. 2026",
+    "steps": [
+      "Rechercher Professional Scouts pour une économie de cerfs",
+      "Soit fast castle très rapide sans unités si l'adversaire le permet",
+      "Soit agression féodale avec des Zhuge Nu",
+      "Produire des unités si l'adversaire attaque pendant le ramassage des cerfs",
+      "Exploiter la force de la civ : masser énormément d'unités très vite"
+    ],
+    "fr": "La civ se joue surtout en Professional Scouts vers fast castle ou vers un all-in féodal Zhuge Nu, puis en masse d'unités. Le 2 TC est possible mais d'autres civs le font mieux.",
+    "en": "The civ is mostly played with Professional Scouts into fast castle or into a feudal Zhuge Nu all-in, then mass units. 2 TC is possible but other civs do it better.",
+    "tags": [
+      "professional scouts",
+      "fast castle",
+      "zhuge nu",
+      "héritage de zhu xi"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "E0DDVV1gn-A",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Ayyoubides : cavaliers en masse sans caserne",
+    "context": "Héritage de Zhu Xi contre Ayyoubides, Roi de la colline, féodal, janv. 2026",
+    "steps": [
+      "Repérer l'ouverture derviche et pillards du désert",
+      "Prendre un second officiel impérial pour superviser deux bâtiments à la fois",
+      "Construire des écuries au lieu d'une caserne",
+      "Rechercher Professional Scouts",
+      "Masser les cavaliers et tenter d'encercler pour tuer les pillards et les derviches",
+      "Prendre +1 d'armure à distance pour plonger sa tour"
+    ],
+    "fr": "Contre des pillards du désert et des cavaliers, l'Héritage de Zhu Xi peut les noyer sous les cavaliers, car l'adversaire produit moins vite. Tuer ses unités et lui faire perdre du temps compense sa montée de l'âge.",
+    "en": "Against desert raiders and horsemen, Zhu Xi's Legacy can drown them in horsemen because the opponent produces more slowly. Killing their units and forcing idle time offsets their age-up.",
+    "tags": [
+      "ayyoubides",
+      "cavalier",
+      "pillard du désert",
+      "derviche"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "E0DDVV1gn-A",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Ayyoubides aux châteaux : lanciers en masse",
+    "context": "Héritage de Zhu Xi contre Ayyoubides, Roi de la colline, châteaux, janv. 2026",
+    "steps": [
+      "Monter avec Mount Lu Academy, meilleure sur la durée",
+      "Construire un monastère tout de suite et prendre les reliques possibles",
+      "Ajouter un officiel impérial pour superviser l'or",
+      "Produire des lanciers en continu et prendre l'amélioration de vitesse d'attaque",
+      "Voler ses paquets de cerfs pour l'affamer",
+      "Contre ses arbalétriers, passer aux engins : Nest of Bees",
+      "Placer un donjon au centre et le faire superviser pour qu'il prenne moins de dégâts"
+    ],
+    "fr": "Les lanciers de l'Héritage de Zhu Xi sont assez forts pour submerger les Ayyoubides en masse. Il faut toutefois agir vite face à un 2 TC adverse, sinon son économie finit par dépasser.",
+    "en": "Zhu Xi's Legacy lancers are strong enough to overwhelm Ayyubids in numbers. You must act quickly against an enemy 2 TC though, or their economy eventually pulls ahead.",
+    "tags": [
+      "lancier",
+      "mount lu academy",
+      "nest of bees",
+      "donjon",
+      "roi de la colline"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "E0DDVV1gn-A",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Ne pas laisser les cerfs à l'Héritage de Zhu Xi",
+    "context": "Héritage de Zhu Xi, féodal et châteaux, janv. 2026",
+    "steps": [],
+    "fr": "Environ 18 villageois supervisés sur les cerfs donnent un revenu énorme pendant de longues minutes. Contre cette civ, il faut lui refuser les paquets de cerfs ; de son côté, son économie chute dès qu'il faut déplacer les villageois ou qu'elle manque de nourriture.",
+    "en": "About 18 supervised villagers on deer produce huge income for many minutes. Against this civ, deny its deer packs; on its side, the economy drops as soon as villagers must relocate or food runs out.",
+    "tags": [
+      "cerfs",
+      "supervision",
+      "économie"
+    ],
+    "level": "mid",
+    "verif": "corrige"
+  },
+  {
+    "video": "E0DDVV1gn-A",
+    "channel": "Beastyqt",
+    "kind": "build",
+    "title": "Rush de moines Shaolin",
+    "context": "Héritage de Zhu Xi, féodal, contre civs lentes, janv. 2026",
+    "steps": [
+      "Trouver une dizaine de moutons, sinon l'ouverture devient risquée",
+      "Récolter l'or avant l'arrivée des unités adverses",
+      "Monter vite vers Shaolin Monastery sans trop de villageois sur le landmark",
+      "Prendre Wheelbarrow et un officiel impérial de plus",
+      "Produire des moines Shaolin, sans besoin d'or",
+      "Prendre les reliques et tenir le centre",
+      "Faire une forge pour +1 d'armure à distance si des archers ou une tour arrivent"
+    ],
+    "fr": "Bon contre les civs qui montent lentement comme les Anglais, la Horde d'or ou les Abbassides, et même contre un fast castle. Rarement vu en haut niveau car la nourriture n'est pas sûre : il faut enfermer l'adversaire chez lui.",
+    "en": "Good against slow-aging civs such as English, Golden Horde or Abbasids, and even against a fast castle. Rare at top level because the food is not safe: you must lock the opponent in their base.",
+    "tags": [
+      "shaolin monastery",
+      "moine shaolin",
+      "reliques",
+      "anglais"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "E0DDVV1gn-A",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Moine Shaolin : capacité contre les tirs",
+    "context": "Héritage de Zhu Xi, féodal, janv. 2026",
+    "steps": [],
+    "fr": "La capacité Body of Iron réduit fortement les dégâts à distance subis, de moitié selon le sous-titre. Combinée à +1 d'armure à distance, elle permet aux moines de survivre à une tour ou des archers.",
+    "en": "The Body of Iron ability greatly cuts incoming ranged damage, by half according to the subtitles. Combined with +1 ranged armor it lets the monks survive a tower or archers.",
+    "tags": [
+      "moine shaolin",
+      "body of iron",
+      "armure"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "E0DDVV1gn-A",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Meditation Gardens : où et sur quoi",
+    "context": "Héritage de Zhu Xi, âge sombre, janv. 2026",
+    "steps": [],
+    "fr": "Il vaut la peine d'aller loin pour bien placer le jardin, car il produit pendant toute la partie. Priorité à la nourriture, puis l'or, puis la pierre, le bois en dernier ; la pierre permet de semer des tours entièrement améliorées, très pénibles pour l'adversaire.",
+    "en": "It is worth going far to place the garden well, since it produces all game long. Food first, then gold, then stone, wood last; stone lets you sprinkle fully upgraded towers that are very annoying for the opponent.",
+    "tags": [
+      "meditation gardens",
+      "landmark",
+      "tour",
+      "pierre"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "E0DDVV1gn-A",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Pas de gourmandise avec un moulin exposé",
+    "context": "Héritage de Zhu Xi contre civs agressives en féodal, janv. 2026",
+    "steps": [],
+    "fr": "Avec la nourriture à l'avant contre une civ agressive en féodal comme les Français, il faut produire beaucoup d'unités et garder le contrôle de carte. Même avec Professional Scouts, une nourriture refusée tue la partie.",
+    "en": "With forward food against a civ that is aggressive in Feudal like French, you must build plenty of units and keep map control. Even with Professional Scouts, denied food loses the game.",
+    "tags": [
+      "moulin",
+      "contrôle de carte",
+      "français"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "E0DDVV1gn-A",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Construire avec peu de villageois",
+    "context": "Héritage de Zhu Xi, toutes ères, janv. 2026",
+    "steps": [],
+    "fr": "Les villageois de cette civ construisent vite : éviter d'en mettre cinq sur un bâtiment, sauf au plafond de population. Un ordre de construction propre rapporte plus.",
+    "en": "This civ's villagers build fast: avoid putting five on one building unless you are at pop cap. A clean build order pays off more.",
+    "tags": [
+      "villageois",
+      "construction",
+      "ordre de construction"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "E0DDVV1gn-A",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Français en Professional Scouts et chevaliers",
+    "context": "Héritage de Zhu Xi contre Français, féodal et châteaux, janv. 2026",
+    "steps": [
+      "Ouvrir une caserne pour avoir des lanciers avant ses chevaliers",
+      "Rechercher Professional Scouts et envoyer les éclaireurs prendre ses cerfs en premier",
+      "Laisser un ou deux lanciers sur la nourriture contre un chevalier isolé",
+      "Murer les accès",
+      "Monter avec Mount Lu Academy",
+      "Ajouter des arbalétriers à la masse de lanciers",
+      "Quand ses archers arrivent, mêler lanciers et gardes du palais"
+    ],
+    "fr": "Le Français aura de meilleures unités, l'Héritage de Zhu Xi en aura plus. Lui voler des paquets de cerfs le fait manquer de nourriture en premier ; mêler lanciers et gardes du palais complique son micro contre archers et arbalétriers.",
+    "en": "The French will have better units, Zhu Xi's Legacy will have more. Stealing their deer packs makes them run out of food first; mixing spearmen and palace guards makes their archer and crossbow micro much harder.",
+    "tags": [
+      "français",
+      "chevalier",
+      "lancier",
+      "garde du palais",
+      "arbalétrier"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "E0DDVV1gn-A",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "Grosse perte de villageois : contre-attaquer tout de suite",
+    "context": "Héritage de Zhu Xi, âge des châteaux, janv. 2026",
+    "steps": [],
+    "fr": "Après une lourde perte de villageois, réagir aussitôt par une contre-attaque pour infliger des dégâts en retour, et prendre les reliques derrière. Ajouter ensuite un TC pour ne pas laisser l'écart de villageois se creuser.",
+    "en": "After a heavy villager loss, react immediately with a counterattack to deal damage back, and grab relics behind it. Then add a TC so the villager gap does not widen.",
+    "tags": [
+      "contre-attaque",
+      "reliques",
+      "second tc"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "E0DDVV1gn-A",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Acheter du bois avec l'or des reliques",
+    "context": "Héritage de Zhu Xi, châteaux, janv. 2026",
+    "steps": [],
+    "fr": "Avec beaucoup de reliques, l'or abonde : l'utiliser au marché pour acheter du bois et passer aux fermes bien plus vite, ou acheter de la nourriture pour les villageois.",
+    "en": "With many relics, gold is plentiful: use it at the market to buy wood and transition to farms much faster, or buy food for villagers.",
+    "tags": [
+      "marché",
+      "reliques",
+      "fermes"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "E0DDVV1gn-A",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Nest of Bees pour stopper les attaques",
+    "context": "Héritage de Zhu Xi contre Français, châteaux, janv. 2026",
+    "steps": [],
+    "fr": "Un atelier de siège et deux ou trois Nest of Bees suffisent à briser les attaques adverses, notamment d'archers et d'arbalétriers. Reculer l'armée et les laisser faire le travail.",
+    "en": "A siege workshop and two or three Nest of Bees are enough to break enemy attacks, notably archers and crossbows. Pull the army back and let them do the work.",
+    "tags": [
+      "nest of bees",
+      "atelier de siège",
+      "défense"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "E0DDVV1gn-A",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Impérial contre Français : bombardes et grands filons",
+    "context": "Héritage de Zhu Xi contre Français, impérial, janv. 2026",
+    "steps": [
+      "Faire deux bombardes et récolter de la pierre",
+      "Détruire son Palais rouge placé sur un grand filon d'or",
+      "Poser des donjons sur les grands filons et les prendre",
+      "Choisir la dynastie Ming pour 10,000 Bolts",
+      "Pousser avec Nest of Bees et bombardes"
+    ],
+    "fr": "Prendre les grands filons d'or compte plus que tuer des villageois. Un Palais rouge sur un filon est fort, mais s'il tombe l'adversaire perd à la fois l'or et son landmark.",
+    "en": "Taking the big gold deposits matters more than killing villagers. A Red Palace on a deposit is strong, but if it falls the opponent loses both the gold and their landmark.",
+    "tags": [
+      "bombarde",
+      "palais rouge",
+      "dynastie ming",
+      "10,000 bolts",
+      "donjon"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "E0DDVV1gn-A",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Fin de partie : changer de composition pour contrer son contre",
+    "context": "Héritage de Zhu Xi contre Français, impérial, janv. 2026",
+    "steps": [
+      "Passer massivement aux cavaliers pour raser son économie et ses bâtiments de production",
+      "Le forcer à produire lanciers et arbalétriers",
+      "Éviter les chevaliers face à beaucoup d'arbalétriers",
+      "Basculer sur grenadiers, Nest of Bees et bombardes avec les cavaliers devant",
+      "Attaquer sur deux points avec des béliers en parallèle"
+    ],
+    "fr": "Chaque transition surprend l'adversaire et lui fait produire la mauvaise armée. Les dégâts de zone de la bombarde ne valent pas l'amélioration hors FFA.",
+    "en": "Each transition surprises the opponent and makes them build the wrong army. The bombard area-damage upgrade is not worth it outside FFA.",
+    "tags": [
+      "cavalier",
+      "grenadier",
+      "nest of bees",
+      "bombarde",
+      "transition"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "E0DDVV1gn-A",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "Ne pas savoir le plan adverse : l'attaquer pour voir",
+    "context": "Héritage de Zhu Xi, féodal, janv. 2026",
+    "steps": [],
+    "fr": "Attaquer avec quelques unités, même des villageois de l'or, force l'adversaire à montrer ses unités ou révèle qu'il n'en a pas. On sait alors s'il part en fast castle ou en archers.",
+    "en": "Attacking with a few units, even gold villagers, forces the opponent to show their units or reveals they have none. You then know if they are going fast castle or archers.",
+    "tags": [
+      "éclairage",
+      "agression",
+      "fast castle"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "E0DDVV1gn-A",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Dynastie macédonienne : lanciers depuis une seule écurie",
+    "context": "Héritage de Zhu Xi contre Dynastie macédonienne, féodal et châteaux, janv. 2026",
+    "steps": [
+      "Ouvrir une caserne et préparer des lanciers avant ses cavaliers",
+      "Rechercher Professional Scouts",
+      "Prendre ses paquets de cerfs",
+      "Rechercher Regional Inspection pour une supervision bien plus forte",
+      "Superviser le moine pour ramasser vite les reliques",
+      "Superviser l'écurie : un lancier toutes les 9 secondes environ",
+      "Survivre au pic adverse puis contre-attaquer avec la masse"
+    ],
+    "fr": "Face à un fast castle, une seule écurie supervisée suffit à surproduire l'adversaire grâce au revenu de nourriture. La réponse la plus simple reste lanciers et arbalétriers.",
+    "en": "Against a fast castle, a single supervised stable is enough to outproduce the opponent thanks to food income. The simplest answer remains spearmen plus crossbows.",
+    "tags": [
+      "dynastie macédonienne",
+      "lancier",
+      "regional inspection",
+      "écurie"
+    ],
+    "level": "high",
+    "verif": "corrige"
+  },
+  {
+    "video": "E0DDVV1gn-A",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Dynastie Yuan : pagodes plutôt que second TC",
+    "context": "Héritage de Zhu Xi, châteaux, janv. 2026",
+    "steps": [],
+    "fr": "Quand on est devant avec des reliques, entrer dans la dynastie Yuan et construire des pagodes rapporte plus qu'un second TC. Les unités y coûtent 10 % de moins ; libérer l'officiel impérial et ajouter des écuries pour garder la production.",
+    "en": "When ahead with relics, entering the Yuan Dynasty and building pagodas pays more than a second TC. Units cost 10% less there; free the imperial official and add stables to keep production up.",
+    "tags": [
+      "dynastie yuan",
+      "pagode",
+      "reliques",
+      "écurie"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "E0DDVV1gn-A",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Ouverture sur cerfs : rééquilibrer pour les impôts",
+    "context": "Héritage de Zhu Xi, âge sombre, janv. 2026",
+    "steps": [],
+    "fr": "Les chasseurs de cerfs portent plus par dépôt, donc déposent moins souvent et rapportent moins d'impôts. Compenser par exemple avec 6 villageois en nourriture et 4 à l'or.",
+    "en": "Deer hunters carry more per trip, so they drop off less often and yield less tax gold. Compensate for example with 6 villagers on food and 4 on gold.",
+    "tags": [
+      "impôts",
+      "cerfs",
+      "or"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "E0DDVV1gn-A",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Impôts sans miner d'or",
+    "context": "Héritage de Zhu Xi, âge sombre, janv. 2026",
+    "steps": [],
+    "fr": "Chaque dépôt donne de l'or d'impôt, même pour une petite charge, et rechercher une technologie en rapporte aussi selon son coût. Certaines ouvertures, notamment en 2 TC, mettent tout le monde en nourriture et forcent les dépôts au lieu de miner l'or.",
+    "en": "Every drop-off yields tax gold even with a small load, and researching a tech also yields some based on its cost. Some openings, notably 2 TC, put everyone on food and force drop-offs instead of mining gold.",
+    "tags": [
+      "impôts",
+      "dépôt",
+      "2 tc"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "E0DDVV1gn-A",
+    "channel": "Beastyqt",
+    "kind": "build",
+    "title": "All-in féodal Zhuge Nu sans Professional Scouts",
+    "context": "Héritage de Zhu Xi contre Rus, féodal, janv. 2026",
+    "steps": [
+      "Ouvrir sur les cerfs proches dès le départ",
+      "Rechercher Survival Techniques puis aller au bois, environ 10 villageois",
+      "Prendre deux officiels impériaux et des champs de tir",
+      "Envoyer des lanciers tuer ses cerfs pour gêner ses Professional Scouts",
+      "Prendre +1 d'attaque à distance puis l'armure et tout envoyer en avant",
+      "Viser ses archers avec les Zhuge Nu et ses chevaliers avec les lanciers",
+      "S'il se terre, monter aux châteaux avec l'armée plutôt que forcer avec des béliers"
+    ],
+    "fr": "Avec des cerfs proches, on peut lancer l'all-in Zhuge Nu sans Professional Scouts. Contrôler les paquets de cerfs affame l'adversaire ; s'il refuse le combat, la montée d'âge avec une grosse armée termine le travail.",
+    "en": "With close deer, you can launch the Zhuge Nu all-in without Professional Scouts. Controlling the deer packs starves the opponent; if they refuse to fight, aging up with a big army finishes the job.",
+    "tags": [
+      "zhuge nu",
+      "lancier",
+      "rus",
+      "all-in"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "q6AIAU8kGFc",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Japonais : ouvrir caserne contre presque tout le monde",
+    "context": "Japonais, âge sombre, janv. 2026",
+    "steps": [],
+    "fr": "Les Japonais ouvrent caserne contre presque toutes les civs pour l'agression d'âge sombre. Exception : les Anglais, dont les villageois tirent et tuent les lanciers.",
+    "en": "Japanese open barracks against almost every civ for dark age aggression. Exception: English, whose villagers shoot and kill the spearmen.",
+    "tags": [
+      "caserne",
+      "lancier",
+      "âge sombre",
+      "anglais"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "q6AIAU8kGFc",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Mongols : lanciers d'âge sombre puis archers Yumi",
+    "context": "Japonais contre Mongols, âge sombre et féodal, janv. 2026",
+    "steps": [
+      "Ouvrir une caserne par avance, le Mongol ouvrant souvent aux lanciers",
+      "Repérer son ovoo pour l'attaquer s'il ne rushe pas",
+      "Produire des lanciers en continu et placer les charges",
+      "Ajouter un samouraï pour encaisser les dégâts",
+      "Monter féodal et revenir aux lanciers contre ses keshiks",
+      "Masser les archers Yumi, rapides et peu chers, et lui refuser les cerfs",
+      "Prendre le Bannerman puis l'amélioration des archers dès les châteaux"
+    ],
+    "fr": "Le Mongol supporte mal ces parties : à court de nourriture, il doit construire des yourtes coûteuses en bois. Il épuise sa pierre, ne peut plus doubler sa production, et reste bloqué en féodal pendant que les Japonais gardent beaucoup de nourriture.",
+    "en": "Mongols handle these games poorly: out of food, they must build costly wooden gers. They burn their stone, cannot double their production, and stay stuck in Feudal while Japanese keep plenty of food.",
+    "tags": [
+      "mongols",
+      "lancier",
+      "yumi",
+      "samouraï",
+      "keshik"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "q6AIAU8kGFc",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "La force des Japonais : la nourriture dure longtemps",
+    "context": "Japonais, toutes ères, janv. 2026",
+    "steps": [],
+    "fr": "Grâce au Kura Storehouse, chaque source de nourriture dure très longtemps, si bien qu'il reste beaucoup de baies et de cerfs sur la carte en fin de partie. L'adversaire, lui, doit passer aux pâturages ou aux fermes bien plus tôt.",
+    "en": "Thanks to the Kura Storehouse, each food source lasts a very long time, so plenty of berries and deer remain late in the game. The opponent has to move to pastures or farms much earlier.",
+    "tags": [
+      "kura storehouse",
+      "nourriture",
+      "économie"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "q6AIAU8kGFc",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Archers Yumi en masse",
+    "context": "Japonais, féodal et châteaux, janv. 2026",
+    "steps": [],
+    "fr": "Les Yumi sont peu chers et parmi les archers les plus rapides du jeu : une masse d'archers seule tient face à une masse d'hommes d'armes en kitant. Utiliser la formation en ligne pour éviter de gaspiller des tirs sur la même cible.",
+    "en": "Yumi are cheap and among the fastest archers in the game: an archer mass alone holds against mass men-at-arms by kiting. Use line formation to avoid wasting shots on the same target.",
+    "tags": [
+      "yumi",
+      "archer",
+      "formation",
+      "homme d'armes"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "q6AIAU8kGFc",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Bannerman en priorité pour les archers",
+    "context": "Japonais, féodal et châteaux, janv. 2026",
+    "steps": [],
+    "fr": "Le Bannerman donne +1 de dégâts à toute la masse d'archers, ce qui change les combats. Améliorer le daimyo permet d'en ajouter un second, par exemple pour la cavalerie.",
+    "en": "The Bannerman gives +1 damage to the whole archer mass, which swings fights. Upgrading the daimyo allows a second one, for example for cavalry.",
+    "tags": [
+      "bannerman",
+      "daimyo",
+      "yumi"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "q6AIAU8kGFc",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "L'adversaire veut monter : attaquer avant ses améliorations",
+    "context": "Japonais, féodal et châteaux, janv. 2026",
+    "steps": [],
+    "fr": "Quand l'adversaire cherche à monter d'âge, attaquer même au prix de pertes le bloque en féodal. Une fois monté, frapper avant que ses améliorations d'unités ne finissent.",
+    "en": "When the opponent is trying to age up, attacking even at a loss keeps them stuck in Feudal. Once they are up, strike before their unit upgrades finish.",
+    "tags": [
+      "montée d'âge",
+      "pression",
+      "améliorations"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "q6AIAU8kGFc",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Samouraï monté, meilleure unité japonaise",
+    "context": "Japonais, châteaux, janv. 2026",
+    "steps": [],
+    "fr": "Le samouraï monté encaisse énormément et sert de cœur de l'armée aux châteaux. Les lanciers de féodal ne le contrent pas bien.",
+    "en": "The mounted samurai is extremely tanky and forms the core of the Castle Age army. Feudal spearmen do not counter it well.",
+    "tags": [
+      "samouraï monté",
+      "lancier",
+      "châteaux"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "q6AIAU8kGFc",
+    "channel": "Beastyqt",
+    "kind": "build",
+    "title": "Fast castle sans unités avec cerfs au départ",
+    "context": "Japonais contre Anglais, âge sombre à châteaux, janv. 2026",
+    "steps": [
+      "Partir sur les cerfs proches immédiatement",
+      "Rechercher Survival Techniques et l'amélioration japonaise liée aux cerfs et au sanglier",
+      "Garder les moutons pour plus tard",
+      "Monter féodal avec un seul villageois sur le landmark",
+      "Couper du bois pour une tour sur l'or, deux si l'Anglais part aux cavaliers",
+      "Prendre +1 d'attaque à distance pour que tours et TC fassent mal contre une plongée",
+      "Aux châteaux, samouraïs montés et reliques"
+    ],
+    "fr": "Ouvrir sur les cerfs évite de manquer de nourriture, problème classique du fast castle. À éviter si les Anglais du niveau joué ouvrent souvent aux hommes d'armes.",
+    "en": "Opening on deer avoids running out of food, the usual fast castle problem. Avoid it if English players at your level often open men-at-arms.",
+    "tags": [
+      "fast castle",
+      "cerfs",
+      "survival techniques",
+      "tour",
+      "anglais"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "q6AIAU8kGFc",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Yorishiro dans le TC",
+    "context": "Japonais, châteaux, janv. 2026",
+    "steps": [],
+    "fr": "Au plus haut niveau, il est courant de placer un Yorishiro dans le TC comme troisième emplacement. Une relique peut aussi aller dans une écurie ou un champ de tir pour démarrer l'économie.",
+    "en": "At top level it is common to place a Yorishiro in the TC as the third slot. A relic can also go in a stable or archery range to jump-start the economy.",
+    "tags": [
+      "yorishiro",
+      "reliques",
+      "tc"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "q6AIAU8kGFc",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Maisons autour des cerfs",
+    "context": "Japonais, féodal, janv. 2026",
+    "steps": [],
+    "fr": "Construire des maisons autour d'un paquet de cerfs les empêche de s'enfuir trop loin pendant la chasse.",
+    "en": "Building houses around a deer pack stops them from running too far while being hunted.",
+    "tags": [
+      "maison",
+      "cerfs",
+      "chasse"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "q6AIAU8kGFc",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Horde d'or : rush d'âge sombre",
+    "context": "Japonais contre Horde d'or, Roi de la colline, âge sombre et féodal, janv. 2026",
+    "steps": [
+      "Ouvrir caserne et partir en lanciers, trois suffisent en général",
+      "Viser l'ovoo et la pierre, souvent loin de son TC",
+      "Placer un lancier à pleine vie devant pour encaisser le TC pendant la charge",
+      "Se retirer quand son champ de tir est fini",
+      "Passer à une double écurie avec quelques unités puis fast castle",
+      "Produire des samouraïs montés contre ses lanciers de féodal",
+      "S'il passe lanciers et arbalétriers, champ de tir avec Yorishiro et archers en masse"
+    ],
+    "fr": "La Horde d'or a son ovoo et son TC loin de l'or et de la pierre : sauf spawn chanceux, elle perd une ressource face à un rush d'âge sombre. Son armée se construit lentement, donc chaque perte la retarde beaucoup.",
+    "en": "Golden Horde has its ovoo and TC away from gold and stone: unless the spawn is lucky, it loses a resource to a dark age rush. Its army builds slowly, so every loss delays it a lot.",
+    "tags": [
+      "horde d'or",
+      "lancier",
+      "samouraï monté",
+      "ovoo"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "q6AIAU8kGFc",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Roi de la colline : l'agression reste permise",
+    "context": "Japonais, Roi de la colline, janv. 2026",
+    "steps": [],
+    "fr": "Sur Roi de la colline, il n'est pas obligatoire de tenir le centre ni de jouer passif ou fast castle. On peut tout à fait jouer l'all-in.",
+    "en": "On King of the Hill you do not have to hold the middle or play passive or fast castle. An all-in is perfectly fine.",
+    "tags": [
+      "roi de la colline",
+      "all-in"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "q6AIAU8kGFc",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "HRE : trois lanciers minimum, puis archers",
+    "context": "Japonais contre HRE, âge sombre et féodal, janv. 2026",
+    "steps": [
+      "Faire au moins trois lanciers si on ouvre caserne, sinon le prélat soigne plus vite que deux lanciers",
+      "Sans lanciers, monter vite à côté de la ligne de bois avec un camp de bûcherons",
+      "Repérer son landmark de féodal",
+      "Contre une masse d'hommes d'armes, masser les archers Yumi",
+      "Prendre le Bannerman et +1 d'armure à distance au plus tôt",
+      "Surveiller les écuries : si elles apparaissent, construire une caserne aussitôt"
+    ],
+    "fr": "Contre un HRE qui mélange archers et hommes d'armes, les archers servent à tuer arbalétriers et lanciers, et les samouraïs montés le reste. Il faut détruire ses hommes d'armes avant qu'ils n'aient l'amélioration des masses.",
+    "en": "Against an HRE mixing archers and men-at-arms, archers kill crossbows and spearmen while mounted samurai handle the rest. Kill their men-at-arms before they get the maces upgrade.",
+    "tags": [
+      "hre",
+      "prélat",
+      "yumi",
+      "samouraï monté",
+      "homme d'armes"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "q6AIAU8kGFc",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Anglais : rush d'hommes d'armes",
+    "context": "Japonais contre Anglais, âge sombre, janv. 2026",
+    "steps": [
+      "Ne pas ouvrir caserne d'office contre les Anglais",
+      "Aller voir sa base : s'il fait des hommes d'armes, construire une caserne ou une tour",
+      "Sinon, envoyer tous les villageois le combattre avec du micro",
+      "Ne pas laisser trop de villageois à faible vie, le roi peut les achever"
+    ],
+    "fr": "La production de lanciers suit plus facilement que celle d'hommes d'armes et l'échange est favorable. Mais ouvrir lanciers à l'aveugle est un pari, d'où l'intérêt d'éclairer d'abord.",
+    "en": "Spearman production keeps up more easily than men-at-arms production and the trade is favorable. But blindly opening spearmen is a gamble, so scout first.",
+    "tags": [
+      "anglais",
+      "homme d'armes",
+      "lancier",
+      "villageois"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "q6AIAU8kGFc",
+    "channel": "Beastyqt",
+    "kind": "build",
+    "title": "2 TC japonais après un rush raté",
+    "context": "Japonais contre Anglais, âge sombre et féodal, janv. 2026",
+    "steps": [
+      "Prendre le 2 TC si la pierre est à l'arrière et que le rush adverse l'a ralenti",
+      "Placer le second TC pour couvrir la ligne de bois contre les arcs longs",
+      "Mettre les bâtiments de production du côté opposé à l'économie",
+      "Récolter un peu de pierre en plus pour améliorer le TC",
+      "Ajouter des écuries et harceler avec des cavaliers",
+      "Aller sur les baies plutôt que les cerfs, moins visibles",
+      "Prendre +1 d'armure de mêlée contre les hommes d'armes",
+      "Monter aux châteaux avec beaucoup de villageois sur l'or, puis le landmark de château qui sécurise la position"
+    ],
+    "fr": "Le 2 TC est rarement bon avec les Japonais, mais devient correct quand un rush de caserne ralentit l'agression anglaise. Les cavaliers tuent les arcs longs, puis les Yumi kitent les hommes d'armes.",
+    "en": "2 TC is rarely good for Japanese, but becomes fine when a barracks rush has slowed English aggression. Horsemen kill longbows, then Yumi kite the men-at-arms.",
+    "tags": [
+      "2 tc",
+      "anglais",
+      "cavalier",
+      "archer long",
+      "châteaux"
+    ],
+    "level": "high",
+    "verif": "corrige"
+  },
+  {
+    "video": "q6AIAU8kGFc",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Toujours dépenser ses ressources",
+    "context": "Japonais, féodal, janv. 2026",
+    "steps": [],
+    "fr": "Avec du bois en trop, construire des fermes tout de suite plutôt qu'attendre. Des ressources qui dorment ne servent à rien.",
+    "en": "With spare wood, build farms right away instead of waiting. Banked resources do nothing.",
+    "tags": [
+      "ressources",
+      "fermes",
+      "macro"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "q6AIAU8kGFc",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "L'adversaire disperse ses attaques : frapper sa base",
+    "context": "Japonais contre Anglais, châteaux, janv. 2026",
+    "steps": [],
+    "fr": "Quand l'adversaire envoie des petits groupes partout et que l'armée court de gauche à droite, il faut mettre la pression sur sa base principale. Sinon on finit par perdre la partie à force de réagir.",
+    "en": "When the opponent sends small groups everywhere and your army keeps running left and right, put pressure on their main base. Otherwise you end up losing by only reacting.",
+    "tags": [
+      "raid",
+      "pression",
+      "défense"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "q6AIAU8kGFc",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Japonais forts sur petites cartes",
+    "context": "Japonais, petites cartes, janv. 2026",
+    "steps": [],
+    "fr": "Autrefois jugés faibles sur les petites cartes, les Japonais y sont désormais très bons grâce à leurs rushs d'âge sombre.",
+    "en": "Once considered weak on small maps, Japanese are now very good there thanks to their dark age rushes.",
+    "tags": [
+      "petite carte",
+      "âge sombre",
+      "rush"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "UuX1cmlcFX0",
+    "channel": "Beastyqt",
+    "kind": "build",
+    "title": "Écoles militaires en montant féodal, sans aller-retour",
+    "context": "Ottomans contre Lancastre, âge sombre et féodal, avant le DLC, déc. 2025",
+    "steps": [
+      "Mettre 1 villageois sur la pierre, 1 sur l'or et environ 3 au bois",
+      "Lancer l'école militaire dès que le bois est déposé, pendant la montée féodale",
+      "Laisser les villageois pierre et or sur place plutôt que les déplacer",
+      "Construire Twin Minaret en féodal puis beaucoup de villageois au bois pour la production"
+    ],
+    "fr": "Cette variante retarde un peu l'école militaire mais perd moins de ressources en déplacements. Elle convient quand on n'a pas besoin de lanciers d'âge sombre ; contre les Français, mieux vaut 5 villageois à la pierre pour l'avoir plus tôt.",
+    "en": "This variant delays the military school slightly but wastes fewer resources walking. It suits matchups where dark age spearmen are not needed; against French, 5 villagers on stone gets it earlier.",
+    "tags": [
+      "école militaire",
+      "twin minaret",
+      "ouverture",
+      "lancastre"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "UuX1cmlcFX0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Le sipahi, pilier des Ottomans",
+    "context": "Ottomans, féodal à impérial, déc. 2025",
+    "steps": [],
+    "fr": "Le sipahi est de loin la meilleure unité ottomane, presque toujours au cœur de l'armée ; jouer lanciers et archers revient à se priver de la civ. Il coûte du bois, environ 40 selon le sous-titre, donc il faut prévoir assez de bûcherons.",
+    "en": "The sipahi is by far the best Ottoman unit and almost always the core of the army; playing spearmen and archers wastes the civ. It costs wood, about 40 per the subtitles, so plan enough woodcutters.",
+    "tags": [
+      "sipahi",
+      "bois",
+      "composition"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "UuX1cmlcFX0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Choisir le point de vizir imams ou moutons",
+    "context": "Ottomans, féodal, déc. 2025",
+    "steps": [],
+    "fr": "Le point de vizir des imams (Field Work) est très pris au haut niveau, car soigner ses sipahis donne une sorte de chevalerie à bas prix. Ne le prendre que si les imams survivent dans vos parties ; sinon, ou si les moutons vont manquer, prendre le point des moutons, toujours sûr.",
+    "en": "The imam vizier point (Field Work) is very popular at top level, since healing sipahi gives a budget chivalry. Only take it if your imams survive in your games; otherwise, or if sheep will run out, take the sheep point, which is always safe.",
+    "tags": [
+      "vizir",
+      "imam",
+      "field work",
+      "moutons"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "UuX1cmlcFX0",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Lancastre : sipahis contre hobelars puis tenir la plongée",
+    "context": "Ottomans contre Lancastre, féodal et châteaux, déc. 2025",
+    "steps": [
+      "Murer tôt contre le harcèlement du seigneur",
+      "Ouvrir écoles militaires, forge et écuries, puis masser les sipahis",
+      "Harceler son économie pour l'empêcher d'attaquer",
+      "Prendre +1 d'attaque à distance avant sa plongée pour que TC et tours fassent mal",
+      "Produire des hommes d'armes des écoles militaires pour encaisser, avec l'armure de mêlée",
+      "Passer aux springalds avec les sipahis contre sa masse d'infanterie",
+      "Ajouter un second TC puis viser un impérial rapide"
+    ],
+    "fr": "Contre l'Abbaye des Rois et ses hobelars, les sipahis gagnent les échanges et forcent l'adversaire à rester chez lui. Ses gros pushes d'infanterie se brisent sur TC, tours et hommes d'armes, puis les springalds font le reste.",
+    "en": "Against Abbey of Kings and its hobelars, sipahi win the trades and keep the opponent home. Their big infantry pushes break on TC, towers and men-at-arms, then springalds do the rest.",
+    "tags": [
+      "lancastre",
+      "hobelar",
+      "sipahi",
+      "springald",
+      "homme d'armes"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "UuX1cmlcFX0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Istanbul Observatory presque toujours en impérial",
+    "context": "Ottomans, impérial, déc. 2025",
+    "steps": [],
+    "fr": "Istanbul Observatory accélère la production des écoles militaires, le gros point fort ottoman. Sea Gate Castle ne se prend que dans des cas précis : tenir une victoire de sites sacrés ou avoir besoin d'un donjon pour survivre.",
+    "en": "Istanbul Observatory speeds up military school production, the key Ottoman strength. Sea Gate Castle is only for specific cases: holding a sacred site win or needing a keep to survive.",
+    "tags": [
+      "istanbul observatory",
+      "sea gate castle",
+      "école militaire"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "UuX1cmlcFX0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Monter à cinq écoles militaires",
+    "context": "Ottomans, châteaux et impérial, déc. 2025",
+    "steps": [],
+    "fr": "À cinq écoles militaires, le flot d'unités gratuites se sent vraiment. Construire chaque nouvelle école dès que possible, car on finit souvent par l'oublier ; prévoir pierre et bois pour cela.",
+    "en": "At five military schools the stream of free units really shows. Build each new school as soon as possible, since it is easy to forget; plan stone and wood for it.",
+    "tags": [
+      "école militaire",
+      "pierre",
+      "production"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "UuX1cmlcFX0",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Sipahis et springalds jusqu'à la victoire",
+    "context": "Ottomans, châteaux et impérial, déc. 2025",
+    "steps": [
+      "Masser les sipahis pour raider en permanence",
+      "Ajouter des springalds contre lanciers et infanterie",
+      "Prendre l'amélioration des springalds à l'atelier de siège, puis la vitesse",
+      "Garder un mangonneau pour menacer les unités à distance",
+      "Garder les imams avec l'armée pour les soins",
+      "Si l'adversaire passe en cavalerie de masse, ajouter des janissaires",
+      "Combattre dans les goulets de sa base, où les engins frappent les unités groupées"
+    ],
+    "fr": "Les springalds tuent les lanciers et les sipahis tuent le reste, avec des raids constants. Éviter les combats en terrain ouvert devant sa base : entrer chez lui avec les engins.",
+    "en": "Springalds kill spearmen and sipahi kill the rest, with constant raids. Avoid open-ground fights in front of your base: push into theirs with siege.",
+    "tags": [
+      "sipahi",
+      "springald",
+      "mangonneau",
+      "janissaire",
+      "imam"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "UuX1cmlcFX0",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Français : survivre à leur fenêtre de féodal",
+    "context": "Ottomans contre Français, âge sombre et féodal, déc. 2025",
+    "steps": [
+      "Ouvrir 5 villageois à la pierre pour une école militaire rapide",
+      "Harceler avec les lanciers en alternant fausses attaques et vraies entrées",
+      "Garder ces lanciers en vie pour le premier chevalier",
+      "Prendre Wheelbarrow pour fuir les chevaliers plus vite",
+      "Ajouter une caserne, et des lanciers en patrouille au bois si besoin",
+      "Sécuriser un coin de cerfs avec une tour et un moulin",
+      "Sauter les imams si l'adversaire a assez d'archers pour les tuer"
+    ],
+    "fr": "Les Ottomans contrent les Français à long terme, mais ceux-ci ont tôt chevaliers et archers et peuvent tout casser si la défense rate. En ligues basses, les Ottomans sont très favorisés car l'adversaire attaque peu.",
+    "en": "Ottomans counter French long term, but French have knights and archers early and can wreck you if the defense fails. In lower leagues Ottomans are heavily favored because opponents rarely attack.",
+    "tags": [
+      "français",
+      "lancier",
+      "école militaire",
+      "wheelbarrow",
+      "tour"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "UuX1cmlcFX0",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Français : sipahis et lanciers, puis janissaires",
+    "context": "Ottomans contre Français, féodal et châteaux, déc. 2025",
+    "steps": [
+      "Jouer sipahis et lanciers pendant longtemps",
+      "Améliorer une tour avec un peu de pierre pour protéger les villageois",
+      "Viser ses archers avec les sipahis, laisser les lanciers sur les chevaliers",
+      "Après un bon échange, raider son or avec les sipahis",
+      "Ne pas presser la montée aux châteaux sans pouvoir payer les améliorations",
+      "Aux châteaux, Advanced Academy et janissaires depuis les écoles militaires"
+    ],
+    "fr": "Les écoles militaires font le gros du travail et l'adversaire manque de nourriture avant vous. Les janissaires conviennent quand l'or est difficile à prendre sur la carte.",
+    "en": "Military schools do the heavy lifting and the opponent runs out of food first. Janissaries suit maps where gold is hard to take.",
+    "tags": [
+      "français",
+      "sipahi",
+      "lancier",
+      "janissaire",
+      "advanced academy"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "UuX1cmlcFX0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Ne pas presser la montée sans ressources",
+    "context": "Ottomans, féodal vers châteaux, déc. 2025",
+    "steps": [],
+    "fr": "Erreur fréquente : monter avec très peu de villageois puis n'avoir rien pour améliorer ses unités, et mourir. Ne presser la montée que si l'on peut enchaîner beaucoup d'améliorations, sinon garder moins de monde dessus.",
+    "en": "Common mistake: aging up with very few villagers, then having nothing to upgrade units, and dying. Only rush the age-up if you can chain lots of upgrades; otherwise put fewer villagers on it.",
+    "tags": [
+      "montée d'âge",
+      "améliorations",
+      "erreur"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "UuX1cmlcFX0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Twin Minaret : combien de villageois",
+    "context": "Ottomans, féodal, déc. 2025",
+    "steps": [],
+    "fr": "Cinq villageois peuvent travailler sur Twin Minaret, quatre pour éviter un bug où ils se séparent ; après Horticulture, quatre ou trois, puis trois au niveau 2. Ne pas le construire trop près des baies, sinon les villageois y partent ensuite.",
+    "en": "Five villagers can work Twin Minaret, four to avoid a bug where they split; after Horticulture four or three, then three at level 2. Do not build it too close to the berries, or the villagers wander onto them afterwards.",
+    "tags": [
+      "twin minaret",
+      "horticulture",
+      "baies"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "UuX1cmlcFX0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Twin Minaret plutôt que Sultanhani",
+    "context": "Ottomans, féodal, déc. 2025",
+    "steps": [],
+    "fr": "Le landmark de commerce donne trois marchands, à peu près deux villageois à l'or selon le sous-titre. Twin Minaret, qui fournit beaucoup de nourriture, est meilleur : manquer de nourriture est fatal ; l'autre ne vaut que sur carte d'eau ou riche en nourriture.",
+    "en": "The trade landmark gives three traders, roughly two gold villagers per the subtitles. Twin Minaret, which provides lots of food, is better: running out of food is fatal; the other is only for water maps or food-rich maps.",
+    "tags": [
+      "twin minaret",
+      "sultanhani",
+      "landmark",
+      "marchand"
+    ],
+    "level": "mid",
+    "verif": "douteux"
+  },
+  {
+    "video": "UuX1cmlcFX0",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Sultanat de Delhi : combats de féodal",
+    "context": "Ottomans contre Sultanat de Delhi, féodal et châteaux, déc. 2025",
+    "steps": [
+      "Monter féodal d'abord, les lanciers d'école militaire servant peu contre les érudits qui soignent",
+      "Construire les écoles militaires en début de féodal avec les villageois de l'or passés à la pierre",
+      "Murer tous les accès",
+      "Prendre les imams pour soigner les sipahis contre les raiders ghazi",
+      "Le pousser à faire des lanciers pour ensuite répondre en archers",
+      "Utiliser Fortitude pour gagner un combat décisif",
+      "Passer springalds, puis janissaires et mangonneaux s'il part éléphants et archers"
+    ],
+    "fr": "Delhi aime combattre en féodal avec ses ghazi soignés par les érudits : les imams permettent de reculer et soigner aussi. Pousser avant que ses archers soient trop nombreux, sinon les springalds ne servent plus.",
+    "en": "Delhi loves feudal fights with ghazi healed by scholars: imams let you pull back and heal too. Push before their archers pile up, or springalds stop being useful.",
+    "tags": [
+      "delhi",
+      "ghazi",
+      "imam",
+      "sipahi",
+      "janissaire",
+      "éléphant"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "UuX1cmlcFX0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Fortitude : plus de dégâts, plus de risques",
+    "context": "Ottomans, féodal, déc. 2025",
+    "steps": [],
+    "fr": "La capacité Fortitude augmente fortement les dégâts des sipahis mais leur fait subir plus de dégâts. L'activer pour un combat décisif ou pour raser vite un bâtiment, pas par accident.",
+    "en": "The Fortitude ability greatly boosts sipahi damage but makes them take more damage. Activate it for a decisive fight or to raze a building quickly, not by accident.",
+    "tags": [
+      "fortitude",
+      "sipahi",
+      "capacité"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "UuX1cmlcFX0",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Ayyoubides en fast castle",
+    "context": "Ottomans contre Ayyoubides, féodal et châteaux, déc. 2025",
+    "steps": [
+      "Ouvrir deux écoles militaires puis fast castle",
+      "Sortir un ou deux lanciers au cas où il ferait des cavaliers",
+      "Une tour pour protéger l'or, 5 villageois sur les baies",
+      "Passer aux sipahis et prendre le point de vizir des imams",
+      "Presser la montée pour gagner la course aux reliques",
+      "Rester sur sipahis et mangonneaux, il fait peu d'infanterie",
+      "Débloquer les janissaires des écoles militaires contre ses lanciers à dos de chameau"
+    ],
+    "fr": "Sipahis et pillards du désert se contrent mutuellement : en surnombre on gagne, un contre un on perd. Contre un autre fast castle, la montée devient une course aux reliques.",
+    "en": "Sipahi and desert raiders counter each other: outnumber them and you win, one on one you lose. Against another fast castle, the age-up becomes a race for relics.",
+    "tags": [
+      "ayyoubides",
+      "pillard du désert",
+      "sipahi",
+      "janissaire",
+      "reliques"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "UuX1cmlcFX0",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "Plongée adverse : tuer son éclaireur",
+    "context": "Ottomans, châteaux, déc. 2025",
+    "steps": [],
+    "fr": "Quand l'adversaire plonge, tuer son éclaireur l'empêche de voir où il attaque et rend ses plongées bien plus difficiles. Placer aussi le point de ralliement des renforts au fond de la base pour contrer vite les raids.",
+    "en": "When the opponent dives, killing their scout blinds them and makes dives much harder. Also set the reinforcement rally point at the back of your base to answer raids quickly.",
+    "tags": [
+      "éclaireur",
+      "plongée",
+      "ralliement"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "UuX1cmlcFX0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Garder un imam avec l'armée jusqu'en impérial",
+    "context": "Ottomans, châteaux et impérial, déc. 2025",
+    "steps": [],
+    "fr": "Le soin de zone de l'imam, débloqué par un point de vizir, rend énormément de vie à l'armée, et l'amélioration croît à chaque âge. En garder un avec l'armée même en impérial.",
+    "en": "The imam's area healing, unlocked by a vizier point, restores huge amounts of army health, and the upgrade scales with each age. Keep one with the army even in Imperial.",
+    "tags": [
+      "imam",
+      "soin",
+      "vizir"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "UuX1cmlcFX0",
+    "channel": "Beastyqt",
+    "kind": "build",
+    "title": "2 TC défensif contre Rus",
+    "context": "Ottomans contre Rus, âge sombre à châteaux, déc. 2025",
+    "steps": [
+      "Choisir le 2 TC quand or, pierre et nourriture sont groupés et faciles à protéger",
+      "Placer Twin Minaret, puis les écoles militaires entre les deux TC",
+      "Murer un côté et poser une tour sur cerfs et baies",
+      "Contre son all-in, prendre le point de vizir des moutons pour ne pas manquer de nourriture",
+      "Stocker de l'or avant qu'il ne bloque la mine, et prendre Textiles",
+      "Avec la tour et les sipahis, viser ses archers ; les lanciers tuent le reste"
+    ],
+    "fr": "Les Rus gèrent mal un 2 TC ottoman car leur mise en place est lente. Le danger principal est de manquer de nourriture, pas de perdre des unités, puisque l'économie est meilleure.",
+    "en": "Rus handle an Ottoman 2 TC poorly because their setup is slow. The main danger is running out of food, not losing units, since your economy is better.",
+    "tags": [
+      "2 tc",
+      "rus",
+      "twin minaret",
+      "école militaire",
+      "sipahi"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "UuX1cmlcFX0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Écoles militaires : un investissement",
+    "context": "Ottomans, féodal, déc. 2025",
+    "steps": [],
+    "fr": "Les écoles militaires sont comme un second TC pour l'armée : plus elles tournent longtemps, plus elles rapportent. Une pression rapide sans école militaire doit faire des dégâts, sinon l'adversaire qui en a pris prend l'avantage.",
+    "en": "Military schools are like a second TC for the army: the longer they run, the more they pay. Fast pressure without one must deal damage, or the opponent who built them pulls ahead.",
+    "tags": [
+      "école militaire",
+      "investissement",
+      "pression"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "UuX1cmlcFX0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Miroir ottoman : lanciers à cheval contre sipahis",
+    "context": "Ottomans contre Ottomans, châteaux, déc. 2025",
+    "steps": [],
+    "fr": "Dans le miroir, les lanciers à cheval sont un très bon choix car ils écrasent les sipahis adverses. L'armure de mêlée est très efficace contre les hommes d'armes, et les janissaires sont trop lents pour suivre.",
+    "en": "In the mirror, lancers are a very good choice because they crush enemy sipahi. Melee armor is very effective against men-at-arms, and janissaries are too slow to keep up.",
+    "tags": [
+      "ottomans",
+      "lancier à cheval",
+      "sipahi",
+      "armure de mêlée"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "UuX1cmlcFX0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Points de vizir : lesquels prendre",
+    "context": "Ottomans, toutes ères, déc. 2025",
+    "steps": [],
+    "fr": "Military Campus et le point qui accélère la production des écoles militaires sont incontournables. Pax Ottomana est sous-estimé avec un second TC pour rattraper les villageois ; le point de vitesse des engins, les tambours et les sacs de commerce sont à éviter, les autres restent situationnels.",
+    "en": "Military Campus and the point that speeds military school production are must-haves. Pax Ottomana is underrated with a second TC to catch up on villagers; the siege speed point, the drums and the trade bags should be avoided, the rest are situational.",
+    "tags": [
+      "vizir",
+      "military campus",
+      "pax ottomana",
+      "école militaire"
+    ],
+    "level": "high",
+    "verif": "douteux"
+  },
+  {
+    "video": "wvNSWS6Vufc",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "Rush de caserne en âge sombre : construire une tour",
+    "context": "Maliens, âge sombre, avant le DLC, déc. 2025",
+    "steps": [],
+    "fr": "Dès que l'adversaire ouvre une caserne en âge sombre, lancer une tour près de l'or et des maisons ; s'il ne rushe pas, l'annuler pour récupérer les ressources. C'est la réponse des pros, qui ont abandonné la défense par deux maisons et une caserne.",
+    "en": "As soon as the opponent opens a dark age barracks, start a tower by your gold and houses; if they are not rushing, cancel it to get the resources back. This is the pro answer, which replaced the old two houses plus barracks defense.",
+    "tags": [
+      "tour",
+      "rush caserne",
+      "âge sombre",
+      "lancier"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "wvNSWS6Vufc",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Moutons près de la tour",
+    "context": "Maliens, âge sombre, déc. 2025",
+    "steps": [],
+    "fr": "Pendant un rush adverse, poser les moutons du côté de la tour pour pouvoir y abriter les villageois rapidement. Garder les maisons autour de la mine d'or à portée de la tour.",
+    "en": "During an enemy rush, place the sheep on the tower side so villagers can garrison quickly. Keep the houses around the gold pit within tower range.",
+    "tags": [
+      "moutons",
+      "tour",
+      "garnison",
+      "maison"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "wvNSWS6Vufc",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Japonais : tour, élevage puis sofas",
+    "context": "Maliens contre Japonais, âge sombre à châteaux, déc. 2025",
+    "steps": [
+      "Neutraliser son rush de lanciers avec une tour, puis lancer l'élevage de vaches",
+      "Prendre un peu de pierre à la Mansa Quarry pour améliorer la tour",
+      "Faire une caserne et des musofadi plutôt qu'un champ de tir pour chasser ses lanciers",
+      "Doubler la caserne et produire des donsos pour ne pas être débordé",
+      "S'il sort des onna-bugeisha, ajouter des archers et viser son bannerman",
+      "Prendre Textiles s'il plonge beaucoup",
+      "Passer progressivement aux sofas et à l'armure de mêlée"
+    ],
+    "fr": "Un fast castle japonais marche mal contre les Maliens car les musofadi contrent samouraïs et samouraïs montés. Donsos et archers ne tiennent pas longtemps contre les samouraïs ou les onna-bugeisha : il faut des unités blindées comme les sofas.",
+    "en": "A Japanese fast castle works poorly against Malians because musofadi counter samurai and mounted samurai. Donsos and archers do not last against samurai or onna-bugeisha: you need armored units like sofas.",
+    "tags": [
+      "japonais",
+      "musofadi",
+      "donso",
+      "sofa",
+      "onna-bugeisha"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "wvNSWS6Vufc",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Tuer l'éclaireur adverse",
+    "context": "Maliens, féodal, déc. 2025",
+    "steps": [],
+    "fr": "Sans éclaireur, l'adversaire a beaucoup plus de mal à plonger et à harceler, car il ne voit plus rien. Les éclaireurs maliens, rapides et qui régénèrent, sont bons pour ça ; à l'inverse, perdre le sien oblige à jouer à l'aveugle.",
+    "en": "Without a scout the opponent struggles to dive and harass because they cannot see. Malian scouts, fast and regenerating, are good at this; conversely, losing yours forces you to play blind.",
+    "tags": [
+      "éclaireur",
+      "vision",
+      "harcèlement"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "wvNSWS6Vufc",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Maliens : défendre pendant l'élevage",
+    "context": "Maliens, féodal et châteaux, déc. 2025",
+    "steps": [
+      "Éclairer sans cesse pour savoir combien investir en unités et en murs",
+      "Défendre avec tours, murs et archers protégés pendant l'élevage de vaches",
+      "Ne pas sortir inutilement si l'adversaire s'engage seul",
+      "Le raider quand il part chercher sa nourriture loin sur la carte",
+      "Passer à sofas et archers, la composition la plus forte des Maliens"
+    ],
+    "fr": "En élevage de vaches, c'est presque toujours l'adversaire qui attaque et le Malien qui défend. En ligues basses, lancer l'élevage sans éclairer mène souvent à perdre des villageois face à deux chevaliers.",
+    "en": "When cow booming, the opponent is almost always the one attacking and the Malian defends. In lower leagues, booming without scouting often means losing villagers to two knights.",
+    "tags": [
+      "élevage",
+      "défense",
+      "sofa",
+      "archer",
+      "éclairage"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "wvNSWS6Vufc",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Ottomans : ajouter des donsos ou musofadi",
+    "context": "Maliens contre Ottomans, châteaux, déc. 2025",
+    "steps": [
+      "Garder sofas et archers comme base",
+      "Ajouter des musofadi ou des donsos selon qu'il fasse des sipahis ou des hommes d'armes",
+      "Utiliser ces unités pour absorber les tirs des janissaires"
+    ],
+    "fr": "Contre les Ottomans, sofas et archers seuls se font détruire par janissaires et engins de siège. Une troisième unité bon marché encaisse les tirs dans les grands combats.",
+    "en": "Against Ottomans, sofas and archers alone get destroyed by janissaries and siege. A third cheap unit soaks the shots in big fights.",
+    "tags": [
+      "ottomans",
+      "janissaire",
+      "sofa",
+      "donso",
+      "musofadi"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "wvNSWS6Vufc",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Professional Scouts vers javeliniers",
+    "context": "Maliens contre Lancastre, féodal et châteaux, déc. 2025",
+    "steps": [
+      "Rechercher Professional Scouts et produire donsos et javeliniers",
+      "Ajouter quelques musofadi contre hobelars et seigneurs",
+      "Le forcer à passer aux unités à distance avant de masser les javeliniers",
+      "Voler et repousser ses paquets de cerfs avec les éclaireurs",
+      "Si on perd des villageois, contre-attaquer plutôt que reculer",
+      "Quand la nourriture manque, produire des vaches et les manger",
+      "Monter aux châteaux et frapper avec les javeliniers améliorés, en visant les seigneurs"
+    ],
+    "fr": "Ce style a perdu de sa force depuis la baisse de vitesse des javeliniers, mais marche contre les deux styles lancastriens. Garder des donsos devant pour couvrir contre la cavalerie ; sans vaches derrière, c'est un all-in.",
+    "en": "This style lost some strength since the javelin throwers' speed nerf, but works against both Lancaster styles. Keep donsos in front to cover against cavalry; without cows behind it, it is an all-in.",
+    "tags": [
+      "professional scouts",
+      "javelinier",
+      "donso",
+      "lancastre",
+      "hobelar"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "wvNSWS6Vufc",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Commerce malien : rarement bon, mais énorme",
+    "context": "Maliens contre Anglais, féodal à impérial, déc. 2025",
+    "steps": [],
+    "fr": "Le landmark de commerce n'est bon qu'avec un spawn et un matchup favorables ; si le marché adverse est trop proche, commercer à travers la carte. Il bat un 2 TC anglais mais pas un Abbasside à 3 ou 4 TC, dont le boom est plus rapide et moins cher.",
+    "en": "The trade landmark is only good with a favorable spawn and matchup; if the market is too close, trade across the map. It beats an English 2 TC but not an Abbasid on 3 or 4 TC, whose boom is faster and cheaper.",
+    "tags": [
+      "commerce",
+      "marchand",
+      "2 tc",
+      "abbassides"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "wvNSWS6Vufc",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Commerce : tours sur la route et recherches accélérées",
+    "context": "Maliens, châteaux, déc. 2025",
+    "steps": [],
+    "fr": "Avec le landmark de commerce, construire des tours le long de la route rapporte un bonus, et elles s'améliorent seulement avec de l'or. Chaque échange terminé réduit aussi le temps de recherche des améliorations maliennes.",
+    "en": "With the trade landmark, building towers along the route yields bonus income, and they upgrade with gold only. Every completed trade also cuts research time of Malian upgrades.",
+    "tags": [
+      "commerce",
+      "tour",
+      "recherche",
+      "marchand"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "wvNSWS6Vufc",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Équilibrer l'économie au marché",
+    "context": "Maliens, châteaux, déc. 2025",
+    "steps": [],
+    "fr": "Le marché permet de corriger un manque à tout moment : vendre de la nourriture pour de l'or, acheter du bois pour les archers ou les marchands. Même en commerçant, on peut manquer d'or.",
+    "en": "The market fixes shortages at any time: sell food for gold, buy wood for archers or traders. Even while trading you can run short of gold.",
+    "tags": [
+      "marché",
+      "économie",
+      "or",
+      "bois"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "wvNSWS6Vufc",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Sofas et archers, base de la composition",
+    "context": "Maliens, féodal et châteaux, déc. 2025",
+    "steps": [],
+    "fr": "Sofas et archers forment la meilleure composition malienne dans la plupart des matchups. Les sofas tuent aussi bien les hommes d'armes que les cavaliers, donc les musofadi ne sont pas indispensables contre l'infanterie.",
+    "en": "Sofas and archers form the best Malian composition in most matchups. Sofas kill both men-at-arms and horsemen, so musofadi are not required against infantry.",
+    "tags": [
+      "sofa",
+      "archer",
+      "homme d'armes",
+      "cavalier"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "wvNSWS6Vufc",
+    "channel": "Beastyqt",
+    "kind": "build",
+    "title": "Ouverture écurie puis élevage",
+    "context": "Maliens contre HRE, âge sombre et féodal, déc. 2025",
+    "steps": [
+      "Répondre au rush de caserne par une tour",
+      "Prendre Wheelbarrow",
+      "Ouvrir une écurie et produire quelques éclaireurs",
+      "Harceler avec un petit groupe pour forcer temps mort et retours de lanciers",
+      "Tuer son éclaireur, les éclaireurs maliens étant plus forts",
+      "Prendre forge et améliorations s'il en prend",
+      "Lancer l'élevage de vaches derrière"
+    ],
+    "fr": "Populaire depuis un moment, cette ouverture permet de harceler au lieu de seulement défendre, sans viser à tuer l'adversaire. Contre un HRE qui sort des béliers très tôt, ses unités manquent pour les protéger : on tue l'armée puis on monte.",
+    "en": "Popular for a while, this opening lets you harass instead of only defending, without trying to kill the opponent. Against an HRE making very early rams, they lack units to protect them: kill the army, then age up.",
+    "tags": [
+      "écurie",
+      "éclaireur",
+      "élevage",
+      "hre",
+      "bélier"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "wvNSWS6Vufc",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "HRE en fast castle",
+    "context": "Maliens contre HRE, châteaux, déc. 2025",
+    "steps": [
+      "Continuer l'élevage, il manquera de nourriture",
+      "Tuer ses prélats avec les éclaireurs ou les sofas",
+      "S'il prend le Burgrave, produire des musofadi"
+    ],
+    "fr": "Un HRE en fast castle ne devrait pas poser problème aux Maliens. La vraie difficulté reste son agression totale en féodal.",
+    "en": "An HRE fast castle should not trouble Malians. The real difficulty is their all-out feudal aggression.",
+    "tags": [
+      "hre",
+      "prélat",
+      "musofadi",
+      "palais du burgrave"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "wvNSWS6Vufc",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Byzantins : selon sa composition",
+    "context": "Maliens contre Byzantins, féodal et châteaux, déc. 2025",
+    "steps": [
+      "Contre cavaliers et archers longs, jouer donsos et javeliniers et tuer ses archers",
+      "Contre les limitanei, jouer sofas et archers, ou donsos et javeliniers",
+      "Contre les cavaliers seuls, masser les sofas en féodal",
+      "S'il répond en lanciers, passer aux archers"
+    ],
+    "fr": "Matchup jugé bon pour les Maliens, à condition d'adapter la composition à ce que joue le Byzantin. Plus on tue d'archers, plus la partie est gagnée.",
+    "en": "A matchup considered good for Malians, as long as the composition adapts to what the Byzantine plays. The more archers you kill, the more the game is won.",
+    "tags": [
+      "byzantins",
+      "donso",
+      "javelinier",
+      "sofa",
+      "limitanei"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "wvNSWS6Vufc",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Abbassides : ne pas les laisser booster",
+    "context": "Maliens contre Abbassides, féodal, déc. 2025",
+    "steps": [
+      "Ne pas se contenter de l'élevage, sinon il part en 3 TC et vous dépasse",
+      "Prendre tôt Wheelbarrow et la hache de bûcheron, produire des unités",
+      "Ouvrir une écurie, puis sofas et archers",
+      "Harceler sa carte pour voir s'il ajoute des TC",
+      "Contre ses Professional Scouts, envoyer 5 villageois par paquet de cerfs et y construire une tour",
+      "Améliorer ses tours avec la pierre de la Mansa Quarry",
+      "Quand il évite le combat, il monte d'âge : pousser pour tuer ses cavaliers"
+    ],
+    "fr": "C'est l'un des rares matchups où le Malien ne peut pas rester chez lui, car l'Abbasside l'outboome puis l'écrase. On attaque sans tout miser sur le féodal, et on harcèle à son tour pendant sa propre montée.",
+    "en": "This is one of the few matchups where Malians cannot stay home, as the Abbasid outbooms them and then crushes them. Attack without going all-in on Feudal, and harass in turn during your own age-up.",
+    "tags": [
+      "abbassides",
+      "3 tc",
+      "sofa",
+      "tour",
+      "mansa quarry"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "wvNSWS6Vufc",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "L'adversaire tourne autour sans combattre : il monte d'âge",
+    "context": "Maliens, féodal, déc. 2025",
+    "steps": [],
+    "fr": "Quand l'adversaire cherche à gagner du temps en évitant les engagements, c'est souvent qu'il monte d'âge. Pousser alors pour tuer son armée, afin que sa montée soit moins dangereuse.",
+    "en": "When the opponent stalls by avoiding engagements, they are often aging up. Push then to kill their army so the age-up is less dangerous.",
+    "tags": [
+      "montée d'âge",
+      "éclairage",
+      "pression"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "wvNSWS6Vufc",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Français sur Hill and Dale : murs et javeliniers",
+    "context": "Maliens contre Français, Hill and Dale, féodal et châteaux, déc. 2025",
+    "steps": [
+      "Ouvrir caserne et champ de tir sans prendre de risque",
+      "Murer toute la base contre les raids de chevaliers",
+      "Prendre +1 d'armure à distance en premier contre les archers",
+      "Rester sur une seule mine d'or, la seconde étant trop loin",
+      "Tirer avec les javeliniers derrière les murs",
+      "Préparer les améliorations puis frapper avec donsos et javeliniers",
+      "Faire tirer le TC sur ses archers",
+      "Passer ensuite aux archers, les javeliniers en masse étant durs à micro"
+    ],
+    "fr": "Carte défensive mais mauvaise pour les Maliens car la seconde mine d'or est trop exposée. Ici, pas besoin de passer aux sofas : donsos et javeliniers suffisent pour une grosse attaque.",
+    "en": "A defensive map but bad for Malians because the second gold pit is too exposed. Here there is no need for sofas: donsos and javelin throwers are enough for a big timing.",
+    "tags": [
+      "français",
+      "hill and dale",
+      "javelinier",
+      "donso",
+      "mur"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  }
+]

@@ -1,0 +1,2072 @@
+[
+  {
+    "video": "KzVm8vydmgs",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Tughlaq sur carte terrestre : 2 TC plutôt que fast castle",
+    "context": "Tughlaq, cartes terrestres (ladder), toutes phases, décembre 2026",
+    "steps": [
+      "Viser un deuxième TC et un fort : c'est le plan le plus solide sur terre",
+      "Ne rester à 1 TC que si ta combo éléphants pilleurs + archers bat celle de l'adversaire",
+      "Éviter le fast castle par défaut : il n'apporte presque rien à part les éléphants de guerre"
+    ],
+    "fr": "Sur terre, la meilleure façon de jouer Tughlaq est de faire 2 TC avec un fort. Le 1 TC ne se justifie que si ton armée d'éléphants pilleurs et d'archers est plus forte que celle d'en face ; le fast castle n'apporte presque rien.",
+    "en": "On land maps the best way to play Tughlaq is 2 TC with a fort. One TC only makes sense if your raider elephant + archer army beats the opponent's; fast castle gains you almost nothing.",
+    "tags": [
+      "tughlaq",
+      "2 tc",
+      "fort",
+      "éléphant pilleur",
+      "archer"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "KzVm8vydmgs",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Tughlaq contre Français : fort puis fast castle",
+    "context": "Tughlaq contre Français, féodal vers château, décembre 2026",
+    "steps": [
+      "Ne pas rester 1 TC en féodal : chevaliers et éléphants pilleurs y perdent",
+      "Après la montée, mettre environ 4 villageois sur la pierre et la miner vite",
+      "Construire le fort en priorité ; renoncer au deuxième TC si la pression des chevaliers est forte",
+      "Enchaîner sur un fast castle protégé par le fort"
+    ],
+    "fr": "Les Français sont bons contre un Tughlaq resté à 1 TC car leurs chevaliers gênent les éléphants pilleurs. Dans ce matchup, il vaut mieux poser vite un fort (pierre minée rapidement) puis passer en château, quitte à sauter le deuxième TC.",
+    "en": "French do well against a one-TC Tughlaq because knights trouble raider elephants. Here, get a fort up fast (mine stone quickly) and go into castle, even skipping the second TC.",
+    "tags": [
+      "tughlaq",
+      "français",
+      "chevalier",
+      "fort",
+      "fast castle"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "KzVm8vydmgs",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Récolter d'abord les baies les plus éloignées",
+    "context": "Tughlaq, âge sombre/féodal, décembre 2026",
+    "steps": [],
+    "fr": "Commence par les baies les plus loin du TC : ce sont les plus faciles à harceler, autant les vider avant que l'adversaire arrive et garder les proches pour plus tard.",
+    "en": "Start on the berry bushes farthest from your TC: they are the easiest to harass, so clear them before the enemy shows up and keep the close ones for later.",
+    "tags": [
+      "tughlaq",
+      "baies",
+      "économie"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "KzVm8vydmgs",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "Arbalétriers adverses : arrêter les éléphants de guerre",
+    "context": "Tughlaq, château, décembre 2026",
+    "steps": [],
+    "fr": "Dès que l'adversaire sort des arbalétriers, arrête les éléphants de guerre et passe aux éléphants pilleurs, avec des archers en soutien.",
+    "en": "As soon as the opponent gets crossbowmen, stop making war elephants and switch to raider elephants backed by archers.",
+    "tags": [
+      "tughlaq",
+      "éléphant de guerre",
+      "éléphant pilleur",
+      "arbalétrier"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "KzVm8vydmgs",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Éléphants pilleurs : ne pas piétiner dans les lanciers",
+    "context": "Tughlaq, éléphants pilleurs contre lanciers, décembre 2026",
+    "steps": [],
+    "fr": "Si tu lances le piétinement des éléphants pilleurs au contact de lanciers, ils s'empalent sur les piques. Ne le fais qu'avec une énorme supériorité numérique, ou contourne les lanciers pour charger la ligne arrière.",
+    "en": "If you use the raider elephants' trample while in melee with spearmen, they get impaled. Only do it with a huge numbers edge, or go around the spearmen and charge the back line.",
+    "tags": [
+      "tughlaq",
+      "éléphant pilleur",
+      "lancier",
+      "piétinement"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "KzVm8vydmgs",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Guerriers Amir gratuits : les envoyer harceler",
+    "context": "Tughlaq, château, décembre 2026",
+    "steps": [],
+    "fr": "Les guerriers Amir réapparaissent gratuitement : utilise-les pour harceler sans craindre de les perdre.",
+    "en": "Amir warriors respawn for free, so send them to harass without worrying about losing them.",
+    "tags": [
+      "tughlaq",
+      "guerrier amir",
+      "harcèlement"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "KzVm8vydmgs",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "King of the Hill : tenir le centre et casser les côtés",
+    "context": "Tughlaq, carte King of the Hill, décembre 2026",
+    "steps": [
+      "Prendre le centre (sacred site) et le sécuriser avec un fort",
+      "Lancer de gros raids sur les côtés de la base adverse",
+      "Fuir dès que son armée arrive : le centre reste à toi",
+      "Revenir frapper ailleurs"
+    ],
+    "fr": "Sur King of the Hill, tenir le centre tout en raidant les côtés est très pénible pour l'adversaire : tu tapes là où il n'est pas, tu fuis quand il arrive, et tu gardes quand même le centre.",
+    "en": "On King of the Hill, holding the middle while raiding the sides is very annoying for the opponent: hit where he isn't, run when he arrives, and you still keep the middle.",
+    "tags": [
+      "tughlaq",
+      "king of the hill",
+      "raid",
+      "sacred site"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "KzVm8vydmgs",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Les éléphants ouvriers ne ramassent plus les moutons",
+    "context": "Tughlaq, âge sombre, décembre 2026",
+    "steps": [],
+    "fr": "Les éléphants ouvriers ne peuvent plus ramasser les moutons (changement non annoncé dans les notes de patch). Inutile d'en faire en âge sombre pour ça.",
+    "en": "Worker elephants can no longer pick up sheep (a change not listed in the patch notes), so there's no point making them in the Dark Age for that.",
+    "tags": [
+      "tughlaq",
+      "éléphant ouvrier",
+      "mouton",
+      "patch"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "KzVm8vydmgs",
+    "channel": "Beastyqt",
+    "kind": "build",
+    "title": "Fort puis armée en féodal (Tower of Victory)",
+    "context": "Tughlaq, 1 TC, féodal, décembre 2026, partiel",
+    "steps": [
+      "Construire le Tower of Victory (vitesse d'attaque des éléphants +20 %)",
+      "Monter avec seulement 2 ou 3 villageois pour garder de quoi poser le fort vite",
+      "Laisser 2 villageois sur l'or pour Woven Baskets au plus tôt (+5 % de ressources)",
+      "Miner les 275 de pierre nécessaires puis arrêter la pierre",
+      "Poser le fort sur l'or pour protéger bois et or, puis produire en continu"
+    ],
+    "fr": "Version 1 TC orientée armée : landmark Tower of Victory, montée avec peu de villageois pour sortir le fort vite, Woven Baskets dès que possible. Utile surtout si l'adversaire va jouer agressif en féodal.",
+    "en": "Army-focused one-TC version: Tower of Victory, age up with few villagers to get the fort out quickly, Woven Baskets as soon as possible. Mostly for when the opponent will play aggressive in Feudal.",
+    "tags": [
+      "tughlaq",
+      "tower of victory",
+      "fort",
+      "woven baskets",
+      "féodal"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "KzVm8vydmgs",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Améliorations instantanées : frapper juste après la montée",
+    "context": "Tughlaq, passage d'âge, décembre 2026",
+    "steps": [],
+    "fr": "Chez Tughlaq, les améliorations se terminent en 5 secondes au passage d'âge. Après une longue phase de combats, monter puis attaquer aussitôt donne des timings très forts, car l'adversaire doit encore attendre les siennes.",
+    "en": "Tughlaq upgrades finish in 5 seconds when you age up. After a long fighting phase, aging up and attacking right away gives very strong timings because the opponent still waits for his upgrades.",
+    "tags": [
+      "tughlaq",
+      "amélioration",
+      "timing",
+      "passage d'âge"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "KzVm8vydmgs",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "Adversaire qui monte d'âge : pousser tout de suite",
+    "context": "Tughlaq, féodal, décembre 2026",
+    "steps": [],
+    "fr": "Quand ton éclaireur voit l'adversaire lancer sa montée d'âge, pousse immédiatement : il doit dépenser ses ressources en unités et sa montée est repoussée.",
+    "en": "When your scout sees the opponent starting his age-up, push immediately: he has to spend his resources on units and his age-up gets delayed.",
+    "tags": [
+      "tughlaq",
+      "scouting",
+      "pression",
+      "montée d'âge"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "KzVm8vydmgs",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Archers devant les lanciers, puis piétinement",
+    "context": "Tughlaq, archers + éléphants pilleurs contre lanciers, décembre 2026",
+    "steps": [],
+    "fr": "Envoie tes archers dans les lanciers adverses pour qu'ils les tapent à la place des éléphants. Une fois les lanciers morts, utilise le piétinement des éléphants pilleurs.",
+    "en": "Send your archers into the enemy spearmen so they hit the archers instead of the elephants. Once the spearmen are dead, use the raider elephants' trample.",
+    "tags": [
+      "tughlaq",
+      "archer",
+      "lancier",
+      "éléphant pilleur",
+      "micro"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "KzVm8vydmgs",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Or à l'avant : pas un problème avec un fort",
+    "context": "Tughlaq, placement du fort, décembre 2026",
+    "steps": [],
+    "fr": "D'habitude un or à l'avant est une mauvaise nouvelle, mais avec un fort Tughlaq posé dessus, il devient bien défendu. Si ton or est à l'arrière, un fort à l'avant est moins utile.",
+    "en": "A forward gold is usually bad, but with a Tughlaq fort built on it, it becomes well defended. If your gold is in the back, a forward fort is less useful.",
+    "tags": [
+      "tughlaq",
+      "fort",
+      "or",
+      "spawn"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "KzVm8vydmgs",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Premières maisons près du TC",
+    "context": "Tughlaq, âge sombre, décembre 2026",
+    "steps": [],
+    "fr": "Construis tes premières maisons près du TC : posées loin, elles se font détruire par le premier harcèlement adverse.",
+    "en": "Build your first houses close to the TC: placed far away, they get destroyed by the opponent's first harass.",
+    "tags": [
+      "tughlaq",
+      "maison",
+      "défense"
+    ],
+    "level": "low",
+    "verif": "corrige"
+  },
+  {
+    "video": "KzVm8vydmgs",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Tughlaq contre Vikings : 2 TC, fort et keeps",
+    "context": "Tughlaq contre Vikings, féodal à impériale, décembre 2026",
+    "steps": [
+      "Jouer 2 TC avec fort : l'infanterie viking ne peut pas harceler efficacement",
+      "Placer le Tower of Victory à l'avant pour ne pas encombrer l'arrière de la base",
+      "Après la montée, miner de la pierre et poser des keeps (armure contre le feu, pas de béliers vikings tôt)",
+      "Ajouter des arbalétriers et des murs, jouer lentement",
+      "En impériale : bombardes contre mangonneaux et keeps, flèches incendiaires si beaucoup d'archers, mangonneaux contre une masse de canonniers"
+    ],
+    "fr": "Contre les Vikings, le 2 TC avec fort est sûr car leur armée est surtout de l'infanterie. Multiplier les keeps est efficace tant qu'ils n'ont pas de béliers, puis il faut répondre aux canonniers et mangonneaux en impériale.",
+    "en": "Against Vikings, 2 TC with a fort is safe because their army is mostly infantry. Spamming keeps works while they lack rams; in Imperial, answer hand cannoneers and mangonels.",
+    "tags": [
+      "tughlaq",
+      "vikings",
+      "keep",
+      "fort",
+      "bombarde",
+      "mangonneau"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "KzVm8vydmgs",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Bâtir avec peu de villageois quand rien ne presse",
+    "context": "Tughlaq, construction du fort, décembre 2026",
+    "steps": [],
+    "fr": "Moins tu mets de villageois sur une construction, moins tu perds de ressources. Si tu n'as pas assez de maisons pour profiter vite du fort, construis-le avec deux villageois seulement.",
+    "en": "The fewer villagers you put on a building, the fewer resources you lose. If you lack the houses to benefit from the fort quickly, build it with just two villagers.",
+    "tags": [
+      "tughlaq",
+      "fort",
+      "construction",
+      "économie"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "KzVm8vydmgs",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Tughlaq contre le fast castle Lancastre (Earl's Guard)",
+    "context": "Tughlaq contre Lancastre, château et impériale, décembre 2026",
+    "steps": [
+      "Repousser l'ouverture caserne avec un champ de tir",
+      "Défendre derrière le fort et réparer le landmark tôt, sinon il tombe",
+      "Produire des arbalétriers pour tuer les Earl's Guard",
+      "Prévoir les Hobelars qui suivent souvent",
+      "En impériale, écarter ses unités : les couteaux des Earl's Guard font des dégâts de zone"
+    ],
+    "fr": "Le fast castle Lancastre avec Earl's Guard est très dur à tenir. Il faut des arbalétriers, réparer tôt et garder ses unités écartées quand les Earl's Guard gagnent leurs dégâts de zone en impériale.",
+    "en": "The Lancaster fast castle with Earl's Guards is very hard to hold. Use crossbowmen, repair early, and keep your units spread once Earl's Guards get area damage in Imperial.",
+    "tags": [
+      "tughlaq",
+      "lancastre",
+      "earl's guard",
+      "arbalétrier",
+      "hobelar"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "KzVm8vydmgs",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Palace of the Sultan et niveaux du gouverneur",
+    "context": "Tughlaq, château, décembre 2026",
+    "steps": [],
+    "fr": "Le Palace of the Sultan donne tout de suite le niveau 4 du gouverneur. Avec le gouverneur des guerriers Amir, ils se produisent bien plus vite et ont plus de PV. Normalement, choisir un gouverneur donne le niveau 1, chaque amélioration le monte, et le niveau 4 n'est accessible qu'avec Compound of the Defender en château.",
+    "en": "Palace of the Sultan instantly gives you governor level 4. With the Amir warrior governor, they spawn much faster and have more HP. Normally picking a governor is level 1, each upgrade raises it, and level 4 is only available with Compound of the Defender in Castle.",
+    "tags": [
+      "tughlaq",
+      "palace of the sultan",
+      "gouverneur",
+      "guerrier amir",
+      "compound of the defender"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "KzVm8vydmgs",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Raccourcis clavier essentiels",
+    "context": "Toutes civs, débutant, décembre 2026",
+    "steps": [],
+    "fr": "Mets ton armée sur un raccourci, ainsi que ton TC et tes bâtiments de production. Utilise l'attaque-déplacement (A puis clic gauche) et ne fais clic droit que pour cibler une unité précise.",
+    "en": "Hotkey your army, your TC and your production buildings. Use attack-move (A then left click) and only right-click when you want to target a specific unit.",
+    "tags": [
+      "raccourcis",
+      "débutant",
+      "micro"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "KzVm8vydmgs",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Retardé en âge sombre ? L'adversaire l'est aussi",
+    "context": "Toutes civs, ouverture caserne adverse, décembre 2026",
+    "steps": [],
+    "fr": "Si l'adversaire ouvre en âge sombre et retarde ton build, rappelle-toi qu'il retarde aussi le sien : pas de panique, décale simplement ton plan.",
+    "en": "If the opponent opens in the Dark Age and delays your build, remember he's delaying his own too: don't panic, just shift your plan.",
+    "tags": [
+      "âge sombre",
+      "ouverture",
+      "mental"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "3_gSlgDPJ7U",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Ouverture cerfs en 1 TC selon la civ adverse",
+    "context": "Macédoniens, 1 TC, âge sombre, novembre 2026",
+    "steps": [],
+    "fr": "Si tu restes à 1 TC, trouve tes cerfs tout de suite et ouvre dessus (avec Survival Techniques) contre une civ qui n'ouvre pas en âge sombre. Contre Lancastre ou Mongols, qui ouvrent souvent caserne, évite les cerfs.",
+    "en": "If you stay one TC, find your deer right away and open on them (with Survival Techniques) against a civ that doesn't open in the Dark Age. Against Lancaster or Mongols, who often open barracks, avoid the deer.",
+    "tags": [
+      "macédoniens",
+      "cerf",
+      "ouverture",
+      "survival techniques"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "3_gSlgDPJ7U",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Inutile d'ouvrir âge sombre contre les Macédoniens",
+    "context": "Contre Macédoniens, âge sombre, novembre 2026",
+    "steps": [],
+    "fr": "Ouvrir en âge sombre contre les Macédoniens rapporte peu : on ne peut refuser que l'or ou la pierre, dont ils ont peu besoin au début.",
+    "en": "Opening Dark Age against the Macedonian Dynasty does little: you can only deny gold or stone, which they barely need early on.",
+    "tags": [
+      "macédoniens",
+      "âge sombre",
+      "ouverture"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "3_gSlgDPJ7U",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Deux éclaireurs : en garer un sur l'or adverse",
+    "context": "Macédoniens, début de partie, novembre 2026",
+    "steps": [],
+    "fr": "Les Macédoniens ont très tôt deux éclaireurs. Laisse-en un immobile près de l'or et de la pierre adverses pour surveiller, et sers-toi de l'autre pour harceler.",
+    "en": "The Macedonian Dynasty gets two scouts very early. Park one near the enemy gold and stone to watch, and use the other to harass.",
+    "tags": [
+      "macédoniens",
+      "éclaireur",
+      "scouting"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "3_gSlgDPJ7U",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Macédoniens contre Jin (caserne avancée, Iron Pagoda)",
+    "context": "Macédoniens contre Jin, féodal, novembre 2026",
+    "steps": [
+      "Repérer la caserne avancée et éloigner les villageois des cerfs",
+      "Mélanger lanciers et archers en petit nombre : lanciers contre la charge des Iron Pagoda, archers contre les lanciers",
+      "Brûler la caserne pour limiter ce qu'il peut produire",
+      "Harceler avec la cavalerie, plus rapide que la sienne"
+    ],
+    "fr": "Jin joue souvent 2 TC ou 1 TC avec villageois montés. Contre une caserne avancée, quelques lanciers et archers suffisent pour contrer les Iron Pagoda et ses lanciers, puis on brûle la caserne.",
+    "en": "Jin often plays 2 TC or 1 TC with mounted villagers. Against a forward barracks, a few spearmen and archers are enough to handle Iron Pagodas and his spearmen, then burn the barracks down.",
+    "tags": [
+      "macédoniens",
+      "jin",
+      "iron pagoda",
+      "lancier",
+      "archer"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "3_gSlgDPJ7U",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Pression sans tout miser : garder l'option de monter",
+    "context": "Toutes civs, féodal, novembre 2026",
+    "steps": [],
+    "fr": "Même en jouant l'armée, ne mise pas tout : fais tes unités, mets la pression, mais garde assez d'or pour monter d'âge et payer des améliorations si l'attaque ne suffit pas.",
+    "en": "Even when going army, don't go all in: make units and pressure, but keep enough gold to age up and buy upgrades if the attack isn't enough.",
+    "tags": [
+      "pression",
+      "montée d'âge",
+      "or"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "3_gSlgDPJ7U",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Casser une base Jin malgré les défenseurs",
+    "context": "Macédoniens contre Jin, château, novembre 2026",
+    "steps": [
+      "Détruire en priorité le bâtiment Jin qui leur donne de la nourriture, même s'il est solide",
+      "Faire des béliers contre les TC et tours améliorées",
+      "Une fois lancé, pousser sans s'arrêter : les défenseurs réapparaissent tant qu'on traîne"
+    ],
+    "fr": "Les bâtiments Jin font apparaître des défenseurs : attaquer lentement ne sert à rien. Il faut s'engager franchement, avec des béliers, et viser le bâtiment qui leur rapporte de la nourriture.",
+    "en": "Jin buildings spawn defenders, so slow attacks don't work. Commit fully with rams and target the building that gives them food income.",
+    "tags": [
+      "macédoniens",
+      "jin",
+      "bélier",
+      "siège"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "3_gSlgDPJ7U",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Le plan type des Macédoniens à haut niveau",
+    "context": "Macédoniens, féodal et château, novembre 2026",
+    "steps": [
+      "Sortir cavaliers et archers et mettre la pression",
+      "Si l'attaque marche, continuer à pousser",
+      "Si l'adversaire a des tours ou trop de défense, monter d'âge",
+      "Accumuler les améliorations : les unités macédoniennes profitent beaucoup des +2 attaque/armure"
+    ],
+    "fr": "La plupart des parties macédoniennes : cavalerie et archers pour mettre la pression, puis on continue si ça marche, sinon on monte. Une longue phase en féodal ou en château leur convient bien grâce aux améliorations.",
+    "en": "Most Macedonian games: cavalry and archers to pressure, keep pushing if it works, otherwise age up. A long Feudal or Castle phase suits them thanks to their upgrades.",
+    "tags": [
+      "macédoniens",
+      "cavalier",
+      "archer",
+      "amélioration"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "3_gSlgDPJ7U",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Détruire le camp minier macédonien ne vaut que s'il ne peut pas le reconstruire",
+    "context": "Contre Macédoniens, argent, novembre 2026",
+    "steps": [],
+    "fr": "Détruire le camp minier d'un Macédonien ne sert à rien s'il le reconstruit au même endroit, car l'argent reste. Ça vaut le coup seulement si ton armée ou une tour l'empêche de le refaire.",
+    "en": "Destroying a Macedonian mining camp is pointless if he rebuilds it in the same spot, since the silver stays. It's only worth it if your army or a tower stops him rebuilding.",
+    "tags": [
+      "macédoniens",
+      "argent",
+      "camp minier",
+      "raid"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "3_gSlgDPJ7U",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Ouvrir âge sombre avec les Macédoniens : seulement contre Byzantins",
+    "context": "Macédoniens, âge sombre, novembre 2026",
+    "steps": [],
+    "fr": "On peut ouvrir âge sombre avec les Macédoniens, mais c'est surtout intéressant contre les Byzantins (surprise et baies refusées). Le plus souvent, mieux vaut monter et avoir de la cavalerie.",
+    "en": "You can open Dark Age with the Macedonian Dynasty, but it's mostly worth it against Byzantines (surprise and denied berries). Usually it's better to age up and have cavalry.",
+    "tags": [
+      "macédoniens",
+      "byzantins",
+      "âge sombre",
+      "ouverture"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "3_gSlgDPJ7U",
+    "channel": "Beastyqt",
+    "kind": "build",
+    "title": "Fast castle Golden Horn Tower",
+    "context": "Macédoniens, 1 TC, fast castle, novembre 2026, partiel",
+    "steps": [
+      "Choisir ce build quand or et baies sont à l'arrière et que l'adversaire n'ouvre pas lanciers",
+      "Ouvrir sur les cerfs pour avoir assez de nourriture",
+      "Monter en féodal avec peu de villageois (le plus efficace)",
+      "Miner l'or au maximum avant que l'adversaire arrive",
+      "Construire la Golden Horn Tower, qui défend la base",
+      "Profiter du contrôle de carte pour ramasser les reliques et prendre +1 armure à distance à l'arsenal"
+    ],
+    "fr": "Le fast castle avec Golden Horn Tower est populaire car il est sûr et simple : le landmark tire très fort et défend la base, ce qui donne le contrôle de la carte et les reliques.",
+    "en": "The Golden Horn Tower fast castle is popular because it's safe and simple: the landmark shoots hard and defends the base, giving map control and relics.",
+    "tags": [
+      "macédoniens",
+      "golden horn tower",
+      "fast castle",
+      "relique",
+      "cerf"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "3_gSlgDPJ7U",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Monter avec moins de villageois est plus rentable",
+    "context": "Toutes civs, construction de landmark, novembre 2026",
+    "steps": [],
+    "fr": "Mettre plus de villageois sur un landmark accélère moins qu'on ne croit (cinq villageois ne vont pas cinq fois plus vite). Si tu n'as pas besoin d'arriver vite, construis-le avec un seul villageois pour perdre moins de ressources.",
+    "en": "More villagers on a landmark speeds it up less than you'd think (five don't build five times faster). If you don't need to arrive fast, build it with one villager to waste fewer resources.",
+    "tags": [
+      "landmark",
+      "construction",
+      "fast castle",
+      "économie"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "3_gSlgDPJ7U",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Grand Winery : quand la choisir",
+    "context": "Macédoniens, landmark, novembre 2026",
+    "steps": [],
+    "fr": "La Grand Winery fait récolter la nourriture 35 % plus vite et donne de l'argent avec les reliques déposées dedans. Elle se conseille contre les Français ou les Maliens, ou pour un Macédonien 2 TC, et pour un plan infanterie ; si tu comptes jouer la cavalerie, ou contre les Byzantins, prends plutôt la Golden Horn Tower.",
+    "en": "The Grand Winery makes food gathering 35% faster and gives silver from relics placed in it. It's advised against French or Malians, or for a 2 TC Macedonian, and for an infantry plan; if you plan on cavalry, or against Byzantines, take the Golden Horn Tower instead.",
+    "tags": [
+      "macédoniens",
+      "grand winery",
+      "golden horn tower",
+      "landmark"
+    ],
+    "level": "mid",
+    "verif": "corrige"
+  },
+  {
+    "video": "3_gSlgDPJ7U",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "Après avoir tué cinq villageois : 2e TC ou poussée",
+    "context": "Macédoniens, château, novembre 2026",
+    "steps": [],
+    "fr": "Quand ton harcèlement a tué environ cinq villageois, tu peux soit ajouter un deuxième TC, soit continuer la pression pour finir, puisque l'adversaire ne pourra plus suivre en unités.",
+    "en": "Once your harass has killed about five villagers, you can either add a second TC or keep pushing to finish, since the opponent can no longer keep up in units.",
+    "tags": [
+      "macédoniens",
+      "harcèlement",
+      "2 tc",
+      "avantage"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "3_gSlgDPJ7U",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Macédoniens contre Abbassides 2 TC",
+    "context": "Macédoniens contre Abbassides, féodal, novembre 2026",
+    "steps": [
+      "Disperser ses cerfs avec l'éclaireur : un troupeau trop éparpillé disparaît",
+      "L'empêcher de fermer son côté de carte avec des murs",
+      "Prévoir une masse de Varangian Guards et un timing avec +2 armure",
+      "S'il sort des archers à dos de chameau, passer aux archers et prendre +2 attaque à distance",
+      "Viser la Maison de la Sagesse : sans elle, il ne peut pas monter",
+      "Activer la capacité de rage des Varangian Guards quand il n'a pas d'archers"
+    ],
+    "fr": "Contre un Abbasside 2 TC, on gâche ses cerfs, puis on prépare un timing de Varangian Guards. S'il répond avec des archers à dos de chameau, très chers en nourriture, on passe aux archers et on vise la Maison de la Sagesse.",
+    "en": "Against a 2 TC Abbasid, ruin his deer, then prepare a Varangian Guard timing. If he answers with camel archers, which cost a lot of food, switch to archers and target the House of Wisdom.",
+    "tags": [
+      "macédoniens",
+      "abbassides",
+      "varangian guard",
+      "archer à dos de chameau",
+      "maison de la sagesse"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "3_gSlgDPJ7U",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Grand Winery : passer aux fermes plutôt que sortir sur la carte",
+    "context": "Macédoniens, Grand Winery, féodal, novembre 2026",
+    "steps": [],
+    "fr": "Avec la Grand Winery, passe aux fermes plutôt que d'aller chercher la nourriture sur la carte où tu t'exposes aux contre-attaques : le landmark rend déjà ta récolte de nourriture très rentable.",
+    "en": "With the Grand Winery, go to farms instead of gathering food out on the map where you're exposed to counterattacks: the landmark already makes your food gathering very efficient.",
+    "tags": [
+      "macédoniens",
+      "grand winery",
+      "fermes"
+    ],
+    "level": "low",
+    "verif": "corrige"
+  },
+  {
+    "video": "3_gSlgDPJ7U",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Macédoniens contre Vikings : fast impériale",
+    "context": "Macédoniens contre Vikings, féodal à impériale, novembre 2026",
+    "steps": [
+      "Rester sur les moutons : les Vikings ouvrent lanciers",
+      "Viser une montée rapide (Golden Horn Tower) puis l'impériale : très bon contre un 2 TC",
+      "Ne pas perdre de temps à tuer des villageois vikings, ils sont gratuits",
+      "En château, construire un monastère et ramasser les reliques",
+      "En impériale, mettre l'économie sur or et pierre pour produire des cataphractes, ajouter des springalds",
+      "Vendre l'or en trop au marché pour acheter du bois",
+      "Murer en pierre, poser des keeps pour tenir la carte, chercher les grosses batailles et ne pas diviser l'armée",
+      "Bombardes contre ses keeps"
+    ],
+    "fr": "Contre les Vikings, une fast impériale (« Fimp ») marche bien face à leur 2 TC. En impériale : cataphractes, springalds, murs de pierre et keeps, en cherchant des batailles d'armée complète car leur production est énorme.",
+    "en": "Against Vikings, a fast Imperial works well into their 2 TC. In Imperial: cataphracts, springalds, stone walls and keeps, seeking full-army fights because their production is huge.",
+    "tags": [
+      "macédoniens",
+      "vikings",
+      "fast impériale",
+      "cataphracte",
+      "springald",
+      "keep"
+    ],
+    "level": "high",
+    "verif": "corrige"
+  },
+  {
+    "video": "3_gSlgDPJ7U",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Macédoniens : 1 TC plutôt que 2 TC",
+    "context": "Macédoniens, plan général, novembre 2026",
+    "steps": [],
+    "fr": "Toute civ peut jouer 2 TC, mais avec les Macédoniens un jeu à 1 TC (en ajoutant éventuellement un TC plus tard) est meilleur qu'un 2 TC d'entrée.",
+    "en": "Any civ can go 2 TC, but with the Macedonian Dynasty a one-TC game (maybe adding a TC later) is better than an early 2 TC.",
+    "tags": [
+      "macédoniens",
+      "1 tc",
+      "2 tc"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "3_gSlgDPJ7U",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Couper un peu la production pour glisser des améliorations",
+    "context": "Toutes civs, fin de partie, novembre 2026",
+    "steps": [],
+    "fr": "Quand tu es à l'aise, réduis un peu la production d'unités pour lancer des améliorations : rester toute la partie avec les mêmes améliorations te fera perdre les combats plus tard.",
+    "en": "When you're comfortable, cut unit production a bit to fit in upgrades: staying on the same upgrades all game will lose you fights later.",
+    "tags": [
+      "amélioration",
+      "production",
+      "macro"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "FfAkM6P63c0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Horde d'or : éviter les cartes d'eau et hybrides",
+    "context": "Horde d'or, choix des cartes, août 2026",
+    "steps": [],
+    "fr": "Bannis les cartes hybrides et d'eau avec la Horde d'or. Ses villageois coûtent 100 nourriture : il faut mettre tout de suite un ou deux villageois sur la nourriture, ce qui empêche de produire des bateaux de pêche en continu.",
+    "en": "Veto hybrid and water maps with the Golden Horde. Its villagers cost 100 food, so you need one or two on food right away, which stops you from constantly producing fishing ships.",
+    "tags": [
+      "horde d'or",
+      "cartes",
+      "veto",
+      "eau"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "FfAkM6P63c0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Horde d'or : s'attendre aux rushs de lanciers",
+    "context": "Horde d'or, âge sombre, août 2026",
+    "steps": [],
+    "fr": "La Horde d'or subit très souvent des rushs de lanciers, parfois des tower rush. Deux réponses : défendre avec une tour, ou monter d'âge et reconstruire plus tard le bâtiment détruit.",
+    "en": "Golden Horde very often faces spearman rushes, sometimes tower rushes. Two answers: defend with a tower, or age up and rebuild the destroyed building later.",
+    "tags": [
+      "horde d'or",
+      "rush lancier",
+      "tour",
+      "défense"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "FfAkM6P63c0",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Horde d'or : un plan simple, une compo adaptée",
+    "context": "Horde d'or, féodal, août 2026",
+    "steps": [
+      "Monter et faire des unités : pousser ou monter plus lentement",
+      "Contre Byzantins : Kashik et archers",
+      "Contre Français : lanciers et cavaliers",
+      "Se méfier du 2 TC adverse, efficace contre la Horde d'or"
+    ],
+    "fr": "La Horde d'or a des stratégies assez linéaires : on monte et on produit, en adaptant la composition à l'adversaire. Elle n'a pas de vrai contre, mais le 2 TC adverse est une bonne stratégie contre elle.",
+    "en": "Golden Horde strategies are fairly linear: age up and produce, adapting your composition to the opponent. It has no hard counter, but an enemy 2 TC is a good strategy against it.",
+    "tags": [
+      "horde d'or",
+      "kashik",
+      "archer",
+      "lancier",
+      "2 tc"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "FfAkM6P63c0",
+    "channel": "Beastyqt",
+    "kind": "build",
+    "title": "Premier champ de tir sur les cerfs",
+    "context": "Horde d'or, féodal, août 2026, partiel",
+    "steps": [
+      "Construire le premier champ de tir à côté du troupeau de cerfs",
+      "Y ajouter une tour",
+      "Récolter les cerfs avec cinq villageois sous cette protection"
+    ],
+    "fr": "Une habitude de haut niveau : le premier bâtiment de production se pose près des cerfs, puis une tour le protège et cinq villageois récoltent les cerfs en sécurité.",
+    "en": "A top-level habit: place your first production building by the deer pack, then a tower covers it while five villagers gather the deer safely.",
+    "tags": [
+      "horde d'or",
+      "champ de tir",
+      "cerf",
+      "tour"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "FfAkM6P63c0",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Horde d'or contre Byzantins (ouverture caserne)",
+    "context": "Horde d'or contre Byzantins, féodal, août 2026",
+    "steps": [
+      "Construire deux champs de tir et produire des archers en masse",
+      "Utiliser le Khan comme cavalerie lourde (il encaisse sans mourir)",
+      "Harceler ses baies : il en a besoin pour sortir ses mercenaires",
+      "Profiter de la fenêtre avant les mercenaires, seuls capables de tuer les archers",
+      "Prendre +1 attaque à distance puis pousser, ajouter des écuries pour les Kashik"
+    ],
+    "fr": "Contre un Byzantin qui ouvre caserne, la masse d'archers est très forte : il lui faut du temps et des baies pour sortir des mercenaires. Tant qu'il n'en a pas, il doit faire beaucoup de cavaliers, ce qui coûte cher en nourriture.",
+    "en": "Against a Byzantine barracks opening, mass archers are very strong: he needs time and berries to get mercenaries out. Until then he has to make lots of horsemen, which costs a lot of food.",
+    "tags": [
+      "horde d'or",
+      "byzantins",
+      "archer",
+      "khan",
+      "mercenaire"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "FfAkM6P63c0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Ne pas multiplier les tours",
+    "context": "Horde d'or, féodal, août 2026",
+    "steps": [],
+    "fr": "Chaque tour que tu construis empiète sur ta production d'unités : n'en pose pas partout, seulement là où elle protège vraiment une ressource.",
+    "en": "Every tower you build eats into your unit production: don't spam them everywhere, only where one really protects a resource.",
+    "tags": [
+      "horde d'or",
+      "tour",
+      "production"
+    ],
+    "level": "mid",
+    "verif": "douteux"
+  },
+  {
+    "video": "FfAkM6P63c0",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Après de bons dégâts : arrêter les unités et viser le château",
+    "context": "Horde d'or, féodal vers château, août 2026",
+    "steps": [
+      "Une fois de bons dégâts faits, arrêter complètement la production",
+      "Rechercher Siege Engineering et sortir un seul bélier",
+      "Passer aux sources de nourriture puis aux fermes/pâturages",
+      "Monter avec Muscovy Yasa (armure en plus pour les unités blindées)",
+      "Continuer à piquer sans grand combat jusqu'au gros timing en château"
+    ],
+    "fr": "Après avoir pris l'avantage en féodal, inutile de tout miser : on arrête la production, on prépare un bélier et la montée. L'adversaire est alors coincé, car même s'il défend, tu arrives en château avant lui.",
+    "en": "After taking the lead in Feudal, don't go all in: stop production, prepare a ram and the age-up. The opponent is stuck, because even if he defends you reach Castle before him.",
+    "tags": [
+      "horde d'or",
+      "muscovy yasa",
+      "bélier",
+      "château",
+      "timing"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "FfAkM6P63c0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Garder l'édit Kashik plutôt que l'édit d'or",
+    "context": "Horde d'or, édits, août 2026",
+    "steps": [],
+    "fr": "L'édit qui donne de l'or n'est disponible qu'en impériale. Garde presque toute la partie l'édit qui fournit des Kashik gratuits : des unités que l'adversaire doit tuer sans que tu les produises. Passe à l'or seulement après 30 à 40 minutes.",
+    "en": "The gold edict is only available in Imperial. Keep the edict that gives free Kashik for almost the whole game: units the opponent has to kill without you producing them. Switch to gold only after 30 to 40 minutes.",
+    "tags": [
+      "horde d'or",
+      "édit",
+      "kashik",
+      "or"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "FfAkM6P63c0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Placer les enclos autour du TC",
+    "context": "Horde d'or, économie, août 2026",
+    "steps": [],
+    "fr": "Construis tes enclos à bétail autour du TC : en cas de raid, tes villageois peuvent se réfugier dedans rapidement.",
+    "en": "Build your stockyards around the TC: when raided, your villagers can quickly garrison inside.",
+    "tags": [
+      "horde d'or",
+      "enclos",
+      "tc",
+      "raid"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "FfAkM6P63c0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Contre Rus : gare aux cinq ou six éclaireurs",
+    "context": "Horde d'or contre Rus, âge sombre, août 2026",
+    "steps": [],
+    "fr": "Contre les Rus, les meilleurs joueurs sortent cinq ou six éclaireurs pour brûler ton bâtiment de départ. Un villageois envoyé réparer se fait encercler et tuer, et l'investissement est trop faible pour justifier une caserne ou une tour : c'est un matchup pénible plus que mauvais.",
+    "en": "Against Rus, top players make five or six scouts to burn down your early building. A villager sent to repair gets surrounded and killed, and their investment is too small to justify a barracks or tower: it's an annoying matchup more than a bad one.",
+    "tags": [
+      "horde d'or",
+      "rus",
+      "éclaireur",
+      "âge sombre"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "FfAkM6P63c0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Pas d'ouverture âge sombre avec la Horde d'or",
+    "context": "Horde d'or, âge sombre, août 2026",
+    "steps": [],
+    "fr": "Les ouvertures âge sombre de la Horde d'or arrivent trop tard : ses lanciers coûtent le double, donc les deux premiers arrivent environ 20 secondes plus tard chez l'adversaire. Le but d'un rush est d'arriver vite, pas d'avoir deux unités.",
+    "en": "Golden Horde Dark Age openings arrive too late: its spearmen cost double, so the first two reach the enemy about 20 seconds later. A rush is about arriving fast, not about having two units.",
+    "tags": [
+      "horde d'or",
+      "âge sombre",
+      "lancier",
+      "ouverture"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "FfAkM6P63c0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Landmark féodal : la réduction de coût même en jeu agressif",
+    "context": "Horde d'or, montée en féodal, août 2026",
+    "steps": [],
+    "fr": "En août 2026, le landmark de féodal qui réduit de 20 % le coût des unités de cavalerie est le meilleur choix, même pour jouer agressif. L'autre option (chariots de construction, qui donnent du bois) accélère surtout le château, pas les unités.",
+    "en": "As of August 2026, the Feudal landmark that cuts the cost of cavalry units by 20% is the best pick, even for aggressive play. The other option (building carts, which give wood) mostly speeds up Castle, not units.",
+    "tags": [
+      "horde d'or",
+      "landmark",
+      "féodal"
+    ],
+    "level": "mid",
+    "verif": "douteux"
+  },
+  {
+    "video": "FfAkM6P63c0",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Horde d'or contre chevaliers précoces",
+    "context": "Horde d'or, féodal, août 2026",
+    "steps": [
+      "Faire des lanciers avant de poser le bâtiment sur la pierre si un chevalier peut arriver",
+      "Garder Batu Khan en défense : il régénère, échanger des PV avec les chevaliers lui va bien",
+      "Murer pour empêcher la cavalerie de tourner autour",
+      "Envoyer quelques unités scouter son plan (champs de tir, montée d'âge)"
+    ],
+    "fr": "Contre une ouverture chevaliers, la Horde d'or répond avec des lanciers et des murs. Le Khan peut combattre les chevaliers car il régénère ses PV.",
+    "en": "Against an early knight opening, the Golden Horde answers with spearmen and walls. The Khan can fight knights since he regenerates his HP.",
+    "tags": [
+      "horde d'or",
+      "chevalier",
+      "batu khan",
+      "lancier",
+      "mur"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "FfAkM6P63c0",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Horde d'or contre archers montés et Abbaye",
+    "context": "Horde d'or, château, août 2026",
+    "steps": [
+      "Monter avec Muscovy Yasa pour donner plus d'armure aux unités blindées",
+      "Accepter les échanges de bases : ta cavalerie plus blindée peut se battre sous le TC adverse",
+      "Garder l'édit pour des renforts depuis l'écurie",
+      "Quand il ajoute des lanciers, passer à des archers en masse, qui contrent archers montés et lanciers"
+    ],
+    "fr": "Contre des archers montés, Muscovy Yasa rend ta cavalerie très solide. Une grande part de ton économie est passive dans ta base, alors que la sienne est sur la carte : les échanges de raids te favorisent.",
+    "en": "Against horse archers, Muscovy Yasa makes your cavalry very tanky. Much of your economy is passive inside your base while his is out on the map, so raid trades favour you.",
+    "tags": [
+      "horde d'or",
+      "archer monté",
+      "muscovy yasa",
+      "abbaye",
+      "archer"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "FfAkM6P63c0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Triple production des champs de tir et flèches incendiaires",
+    "context": "Horde d'or, château, août 2026",
+    "steps": [],
+    "fr": "Un des meilleurs investissements est la triple production sur tes champs de tir. Pour le gros timing, lance d'abord les flèches incendiaires, car elles sont longues à rechercher et augmentent beaucoup les dégâts.",
+    "en": "One of the best investments is triple production on your archery ranges. For the big timing, start incendiary arrows first because they take long to research and add a lot of damage.",
+    "tags": [
+      "horde d'or",
+      "triple production",
+      "flèches incendiaires",
+      "archer"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "FfAkM6P63c0",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Horde d'or contre Ordre du Dragon",
+    "context": "Horde d'or contre Ordre du Dragon, féodal, août 2026",
+    "steps": [
+      "Savoir que hommes d'armes + archers de l'Ordre battent presque tout ce que la Horde d'or produit",
+      "Commencer par des Kashik et regarder ce qu'il fait",
+      "S'il ne fait pas de lanciers, rester en Kashik pur, sinon Kashik et archers",
+      "S'il joue 2 TC : soit tout-en, soit monter en château, les deux se valent"
+    ],
+    "fr": "Le matchup contre l'Ordre du Dragon est difficile : la combinaison hommes d'armes et archers tue même les Kashik. On commence par des Kashik et on adapte ; contre un 2 TC, choisir entre tout-en et château selon sa préférence.",
+    "en": "The Order of the Dragon matchup is hard: men-at-arms plus archers kill even Kashik. Start with Kashik and adapt; against a 2 TC, choose between all-in and Castle according to preference.",
+    "tags": [
+      "horde d'or",
+      "ordre du dragon",
+      "kashik",
+      "homme d'armes"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "FfAkM6P63c0",
+    "channel": "Beastyqt",
+    "kind": "build",
+    "title": "Fast castle Kipchak archers contre 2 TC",
+    "context": "Horde d'or contre Ordre du Dragon (2 TC), château, août 2026, partiel",
+    "steps": [
+      "Rusher le château en récoltant d'abord les nourritures extérieures, puis celles de la base",
+      "Chasser l'éclaireur adverse pour cacher la montée",
+      "Sortir quand même Khan et unités pour harceler",
+      "En château, construire un monastère et ramasser les reliques en refusant celles de l'adversaire",
+      "Produire des Kipchak archers en masse et garder la pierre pour leurs améliorations et la triple production",
+      "Rechercher les dégâts de saignement",
+      "Utiliser l'énorme revenu de pierre pour des tours bombardes et viser les sacred sites"
+    ],
+    "fr": "Contre un 2 TC, le fast castle avec des Kipchak archers marche bien : on prend les reliques, puis la pierre finance les améliorations et des tours bombardes. À éviter si un Français vient vous tout-en.",
+    "en": "Against a 2 TC, a fast castle into Kipchak archers works well: grab the relics, then stone income pays for upgrades and bombard towers. Avoid it if a French player all-ins you.",
+    "tags": [
+      "horde d'or",
+      "kipchak archer",
+      "fast castle",
+      "relique",
+      "tour bombarde"
+    ],
+    "level": "high",
+    "verif": "corrige"
+  },
+  {
+    "video": "FfAkM6P63c0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Kipchak archers : attaques lentes mais doubles",
+    "context": "Horde d'or, Kipchak archers, août 2026",
+    "steps": [],
+    "fr": "Les Kipchak archers tirent plus lentement mais font plus de dégâts et attaquent deux fois. Évite de les grouper avec d'autres unités sur le même raccourci : ils tentent sans cesse de tourner la formation.",
+    "en": "Kipchak archers attack more slowly but hit harder and attack twice. Avoid grouping them with other units on the same hotkey: they keep trying to rotate the formation.",
+    "tags": [
+      "horde d'or",
+      "kipchak archer",
+      "micro",
+      "raccourcis"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "FfAkM6P63c0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Les arbalétriers ne contrent pas les archers",
+    "context": "Toutes civs, château, août 2026",
+    "steps": [],
+    "fr": "Les arbalétriers sont excellents contre les unités blindées, mais ce n'est pas ce qu'il faut produire contre des archers ou des archers montés.",
+    "en": "Crossbowmen are great against armored units, but they are not what you want against archers or horse archers.",
+    "tags": [
+      "arbalétrier",
+      "archer",
+      "archer monté"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "FfAkM6P63c0",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Horde d'or contre Français",
+    "context": "Horde d'or contre Français, féodal, août 2026",
+    "steps": [
+      "Ni 2 TC ni fast castle",
+      "Mettre 8 villageois sur le bois au début",
+      "Jouer lanciers + archers (si bois à l'arrière) ou lanciers + cavaliers, avec le Khan",
+      "Remplacer la tour par des murs qui protègent cerfs, or et bois",
+      "Combattre les chevaliers avec le Khan tant qu'il n'a pas Chivalry",
+      "Ne pas sous-estimer sa masse de chevaliers avant de monter ; 5 villageois sur l'or suffisent pour la montée",
+      "S'il pose son landmark loin de sa base, aller le détruire avec l'avance d'âge"
+    ],
+    "fr": "Matchup jugé équilibré : la Horde d'or doit tenir face aux chevaliers puis faire durer la partie jusqu'à ce que les Français manquent de nourriture. Lanciers, murs et Khan sont la base de la défense.",
+    "en": "A matchup considered even: Golden Horde must hold against knights then drag the game until the French run low on food. Spearmen, walls and the Khan are the core of the defense.",
+    "tags": [
+      "horde d'or",
+      "français",
+      "chevalier",
+      "lancier",
+      "mur",
+      "khan"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "x2tEY_rK7sE",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Chinois : bons presque partout",
+    "context": "Chinois, choix des cartes, août 2026",
+    "steps": [],
+    "fr": "Les Chinois sont très bons sur les cartes terrestres classiques et sur l'eau, corrects en hybride. En hybride, d'autres civs sont un peu meilleures, mais on peut jouer chinois partout.",
+    "en": "Chinese are great on standard land maps and on water, and decent on hybrid. On hybrid other civs are slightly better, but you can play Chinese anywhere.",
+    "tags": [
+      "chinois",
+      "cartes",
+      "eau",
+      "hybride"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "x2tEY_rK7sE",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Chinois contre Lancastre 2 TC : tout-en ou fast castle",
+    "context": "Chinois contre Lancastre, féodal, août 2026",
+    "steps": [
+      "Scouter pour confirmer le 2 TC (villageois sur la pierre)",
+      "Choisir : tout-en en féodal ou fast castle, aucun mauvais choix",
+      "Option mixte : fausse pression puis tout-en ou château selon ce qu'elle donne",
+      "Monter avec 4 villageois"
+    ],
+    "fr": "Le méta Lancastre est le 2 TC. Contre lui, le Chinois peut tout-en en féodal ou faire un fast castle, ou mélanger : une pression qui décide ensuite de la suite.",
+    "en": "Lancaster's meta is 2 TC. Against it, Chinese can all-in in Feudal or fast castle, or mix both: pressure that then decides what comes next.",
+    "tags": [
+      "chinois",
+      "lancastre",
+      "2 tc",
+      "fast castle",
+      "tout-en"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "x2tEY_rK7sE",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Ouverture : un point de dépôt pour lancer le village",
+    "context": "Chinois, âge sombre, août 2026",
+    "steps": [],
+    "fr": "Coupe quelques arbres près du départ et pose un point de dépôt : tu peux alors construire un village tout de suite et te passer de maisons, c'est plus efficace.",
+    "en": "Chop a few trees near your start and place a drop-off: you can then build a village straight away and skip houses, which is more efficient.",
+    "tags": [
+      "chinois",
+      "village",
+      "ouverture",
+      "bois"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "x2tEY_rK7sE",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Pro scouts : utile selon la carte et l'adversaire",
+    "context": "Chinois, âge sombre, août 2026",
+    "steps": [],
+    "fr": "Le Chinois peut faire des pro scouts mais ce n'est pas obligatoire : tout dépend du spawn, de la carte et de la civ adverse. On peut aussi récolter un sanglier ou un troupeau sur place en posant la barbacane (landmark de féodal) à côté, sans le ramener à la base.",
+    "en": "Chinese can use pro scouts but don't have to: it depends on the spawn, the map and the enemy civ. You can also gather a boar or deer pack on the spot by placing the Barbican (Feudal landmark) next to it, without bringing it home.",
+    "tags": [
+      "chinois",
+      "pro scout",
+      "cerf",
+      "sanglier",
+      "barbacane"
+    ],
+    "level": "mid",
+    "verif": "corrige"
+  },
+  {
+    "video": "x2tEY_rK7sE",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Imperial Academy et fonctionnaires impériaux",
+    "context": "Chinois, montée en féodal, août 2026",
+    "steps": [],
+    "fr": "L'Imperial Academy permet de produire des villageois en plus et des fonctionnaires impériaux. Garde quelqu'un sur la nourriture pour en produire et monte vite à quatre fonctionnaires : ils rapportent beaucoup d'or. Construis-la pour qu'elle couvre le moulin et le camp de bûcherons.",
+    "en": "The Imperial Academy lets you produce extra villagers and Imperial Officials. Keep someone on food to make them and get four officials quickly: they bring a lot of gold. Place it so it covers your mill and lumber camp.",
+    "tags": [
+      "chinois",
+      "imperial academy",
+      "fonctionnaire impérial",
+      "or"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "x2tEY_rK7sE",
+    "channel": "Beastyqt",
+    "kind": "build",
+    "title": "Écurie rapide et pro scouts contre un 2 TC",
+    "context": "Chinois contre Lancastre, féodal, août 2026, partiel",
+    "steps": [
+      "Faire une écurie très tôt",
+      "Envoyer plusieurs éclaireurs ramener les cerfs du côté adverse",
+      "Bloquer l'emplacement où il voudrait poser son deuxième TC près de la nourriture",
+      "Passer à quatre fonctionnaires impériaux",
+      "Avec des cavaliers, harceler son or (les Hobelars coûtent de l'or)"
+    ],
+    "fr": "Contre un 2 TC sans cerfs à l'arrière, on vole ses troupeaux avec des pro scouts et une écurie rapide, ce qui empêche aussi un TC bien placé sur sa nourriture.",
+    "en": "Against a 2 TC with no back deer, steal his deer packs with pro scouts and a fast stable, which also stops a well-placed TC on his food.",
+    "tags": [
+      "chinois",
+      "pro scout",
+      "écurie",
+      "2 tc",
+      "hobelar"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "x2tEY_rK7sE",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Chinois contre Hobelars",
+    "context": "Chinois contre Lancastre, féodal, août 2026",
+    "steps": [
+      "Ne pas échanger longtemps : il peut fuir et se soigner, il faut tuer les unités",
+      "Passer aux lanciers pour repousser les Hobelars",
+      "Ajouter des archers pour les unités qu'on ne peut pas tuer autrement",
+      "Garder en tête que les Hobelars sont très forts contre les archers"
+    ],
+    "fr": "Contre une masse de Hobelars, les lanciers repoussent la cavalerie et les archers complètent, mais il faut bien micro car les Hobelars font mal aux archers.",
+    "en": "Against mass Hobelars, spearmen push the cavalry back and archers complete the army, but micro carefully because Hobelars hurt archers.",
+    "tags": [
+      "chinois",
+      "hobelar",
+      "lancier",
+      "archer",
+      "lancastre"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "x2tEY_rK7sE",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Monter d'âge derrière une Great Wall Gatehouse",
+    "context": "Chinois, montée d'âge, août 2026",
+    "steps": [],
+    "fr": "Avec les Chinois, construis ta montée d'âge à l'arrière de la base derrière une Great Wall Gatehouse : tu es presque intouchable pendant la construction. Tu peux aussi en mettre une près de tes fermes.",
+    "en": "With Chinese, build your age-up at the back of the base behind a Great Wall Gatehouse: you're nearly immune during construction. You can also put one by your farms.",
+    "tags": [
+      "chinois",
+      "great wall gatehouse",
+      "montée d'âge",
+      "défense"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "x2tEY_rK7sE",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Nest of Bees pour décourager les attaques",
+    "context": "Chinois, château, août 2026",
+    "steps": [],
+    "fr": "Quelques Nest of Bees bien placés rendent la base très dure à attaquer, surtout contre des masses d'arbalétriers. Pendant ce temps, passe aux fermes et reconstruis une armée de meilleure qualité.",
+    "en": "A few well-placed Nest of Bees make your base very hard to attack, especially against massed crossbowmen. Meanwhile transition to farms and rebuild a better army.",
+    "tags": [
+      "chinois",
+      "nest of bees",
+      "défense",
+      "fermes"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "x2tEY_rK7sE",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "Berkshire Palace en face : ne pas foncer dedans",
+    "context": "Chinois contre Lancastre, château, août 2026",
+    "steps": [],
+    "fr": "Quand le Lancastre a son Berkshire Palace, ne pousse pas dedans : tu risques de perdre la partie. Tourne autour pour frapper ses fermes ailleurs et lui refuser l'or de l'autre côté.",
+    "en": "When the Lancaster player has his Berkshire Palace up, don't push into it: you risk losing the game. Go around and hit his farms elsewhere and deny gold on the other side.",
+    "tags": [
+      "chinois",
+      "lancastre",
+      "berkshire palace"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "x2tEY_rK7sE",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Inonder la base adverse de Palace Guards",
+    "context": "Chinois, château et impériale, août 2026",
+    "steps": [],
+    "fr": "Les Palace Guards sont rapides et coûtent peu d'or : envoie-les partout par petits groupes avec des ordres en file (Maj), même en passant à travers l'armée adverse. Avec Elite Army Tactics, ils deviennent très rapides et l'adversaire voit toute son économie à l'arrêt. Des béliers peuvent ouvrir les murs avant.",
+    "en": "Palace Guards are fast and cheap on gold: send them everywhere in small groups with shift-queued orders, even running past the enemy army. With Elite Army Tactics they become very fast and the opponent's whole economy goes idle. Rams can open the walls first.",
+    "tags": [
+      "chinois",
+      "palace guard",
+      "raid",
+      "elite army tactics"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "x2tEY_rK7sE",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Contre Lancastre : détruire les manoirs",
+    "context": "Chinois contre Lancastre, château et impériale, août 2026",
+    "steps": [],
+    "fr": "Vise les manoirs du Lancastre : ils lui rapportent de l'or et il lui faut de la pierre pour les reconstruire.",
+    "en": "Target the Lancaster manors: they give him gold and he needs stone to rebuild them.",
+    "tags": [
+      "chinois",
+      "lancastre",
+      "manoir",
+      "raid"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "x2tEY_rK7sE",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Chinois contre un adversaire qui campe en fast castle",
+    "context": "Chinois, château, août 2026",
+    "steps": [
+      "Bloquer ses emplacements de TC et son bois en féodal",
+      "Monter derrière lui et produire des trébuchets, supervisés par les fonctionnaires",
+      "Faire des arbalétriers et une amélioration de springald",
+      "Raser d'abord les bâtiments faciles avant le TC",
+      "Surveiller s'il a une écurie : sinon il ne peut rien faire ; s'il en a, ajouter des lanciers"
+    ],
+    "fr": "Contre une civ qui campe (Anglais, Lancastre), on peut monter et l'assiéger à coups de trébuchets supervisés et d'arbalétriers. Seule une écurie peut gêner ce plan, d'où l'importance de la repérer.",
+    "en": "Against campy civs (English, Lancaster), you can age up and siege them down with supervised trebuchets and crossbowmen. Only a stable can disrupt this, so scouting for it matters.",
+    "tags": [
+      "chinois",
+      "trébuchet",
+      "arbalétrier",
+      "fonctionnaire impérial",
+      "siège"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "x2tEY_rK7sE",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Moulin à l'avant : plus rapide mais risqué",
+    "context": "Chinois, âge sombre, août 2026",
+    "steps": [],
+    "fr": "Poser le moulin vers les cerfs avancés accélère un peu les pro scouts, mais c'est risqué : sans unités au bon moment, on perd la nourriture et la partie peut basculer. Le moulin à l'arrière est plus sûr, au prix de pro scouts un peu plus lents.",
+    "en": "Placing the mill toward forward deer makes pro scouting a bit faster, but it's risky: without units in time you lose food income and the game can slip. A back mill is safer, at the cost of slightly slower pro scouting.",
+    "tags": [
+      "chinois",
+      "moulin",
+      "pro scout",
+      "cerf"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "x2tEY_rK7sE",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Chinois contre Delhi : fast Song et Zhuge Nu",
+    "context": "Chinois contre Delhi, féodal, août 2026",
+    "steps": [
+      "Prendre le centre riche en cerfs et poissons avec une barbacane, qui bloque aussi le sacred site",
+      "Envoyer environ huit villageois sur ces cerfs",
+      "Prendre la Song Dynasty tout de suite (villageois plus rapides au TC)",
+      "Produire des Zhuge Nu en masse : bien meilleurs que ses Ghazi et archers",
+      "Quand il sort des éléphants, ajouter des arbalétriers",
+      "Faire le tir ciblé par plusieurs petits groupes pour éviter le gaspillage"
+    ],
+    "fr": "Contre Delhi, il faut surtout produire beaucoup d'unités. Une Song Dynasty rapide et une masse de Zhuge Nu dépassent Delhi en nombre et en qualité ; les arbalétriers arrivent avec ses éléphants.",
+    "en": "Against Delhi you mainly need to make lots of units. A fast Song Dynasty and mass Zhuge Nu outnumber and outclass Delhi; add crossbowmen when his elephants show up.",
+    "tags": [
+      "chinois",
+      "delhi",
+      "zhuge nu",
+      "song dynasty",
+      "barbacane"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "x2tEY_rK7sE",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Des villages près des ressources extérieures",
+    "context": "Chinois, féodal, août 2026",
+    "steps": [],
+    "fr": "Pose des villages près de ton or et de tes autres ressources éloignées pour pouvoir y abriter les villageois en cas de raid. Construis aussi dans la portée de l'Imperial Academy.",
+    "en": "Place villages near your gold and other outside resources so villagers can garrison there when raided. Also build within the Imperial Academy's range.",
+    "tags": [
+      "chinois",
+      "village",
+      "garnison",
+      "raid"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "x2tEY_rK7sE",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Décapturer un sacred site avec une seule unité appât",
+    "context": "Toutes civs, sacred sites, août 2026",
+    "steps": [],
+    "fr": "Envoie une seule unité décapturer un sacred site : l'adversaire répond avec une ou deux unités, et tu le surprends avec le reste de ton armée cachée à côté.",
+    "en": "Send a single unit to decapture a sacred site: the opponent answers with one or two units, and you surprise him with the rest of your army waiting nearby.",
+    "tags": [
+      "sacred site",
+      "appât",
+      "piège"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "x2tEY_rK7sE",
+    "channel": "Beastyqt",
+    "kind": "build",
+    "title": "2 TC chinois avec barbacane contre une civ gourmande",
+    "context": "Chinois contre Abbassides, féodal, août 2026, partiel",
+    "steps": [
+      "Imperial Academy puis barbacane (Song), puis deuxième TC",
+      "Placer l'Imperial Academy pour couvrir bois et moulin",
+      "Garder huit villageois sur la nourriture pour produire depuis le TC et l'Imperial Academy",
+      "Monter avec un seul villageois",
+      "Choisir l'Astronomical Clocktower pour jouer infanterie et siège",
+      "Produire des Nest of Bees comme défense, puis arbalétriers et Palace Guards"
+    ],
+    "fr": "Le 2 TC chinois avec barbacane est très gourmand (comme deux TC et demi) : à réserver aux civs gourmandes, pas aux Français qui le punissent. Bien exécuté, il surpasse l'économie adverse.",
+    "en": "Chinese 2 TC with a barbican is very greedy (like two and a half TCs): use it against greedy civs, not French who punish it. Done well, it outbooms the opponent.",
+    "tags": [
+      "chinois",
+      "2 tc",
+      "barbacane",
+      "imperial academy",
+      "astronomical clocktower"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "x2tEY_rK7sE",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Passer aux fermes pendant qu'il reste de la nourriture",
+    "context": "Toutes civs, transition fermes, août 2026",
+    "steps": [],
+    "fr": "Commence la transition vers les fermes quand ta nourriture s'épuise, pas après. Attendre le dernier moment fait perdre le tempo, une erreur fréquente même à haut niveau.",
+    "en": "Start transitioning to farms as you run out of food, not after. Waiting for the last moment loses tempo, a common mistake even at top level.",
+    "tags": [
+      "fermes",
+      "économie",
+      "transition"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "x2tEY_rK7sE",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Palace Guards avec les arbalétriers",
+    "context": "Chinois, château, août 2026",
+    "steps": [],
+    "fr": "Mélange quelques Palace Guards à tes arbalétriers : quand ses archers ouvrent le feu, ils tirent aussi sur ces cibles très blindées.",
+    "en": "Mix a few Palace Guards into your crossbowmen: when his archers fire, they also shoot at these high-armor targets.",
+    "tags": [
+      "chinois",
+      "palace guard",
+      "arbalétrier",
+      "archer"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "x2tEY_rK7sE",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Chinois contre un 2 TC gourmand avec keeps",
+    "context": "Chinois, féodal vers château, août 2026",
+    "steps": [
+      "Ouvrir pro scouts pour récolter beaucoup de cerfs",
+      "Ne pas attaquer ses forts/keeps, trop solides",
+      "Faire un fast castle avec Imperial Palace et deux écuries",
+      "Sortir des chevaliers et harceler partout, avec un éclaireur pour la vision",
+      "Prendre +2 armure à distance à cause des keeps",
+      "Se battre contre ses lanciers sous ses TC une fois les chevaliers nombreux"
+    ],
+    "fr": "Contre un adversaire qui joue forts et 2 TC, le Chinois à 1 TC fait des pro scouts puis un fast castle et inonde la carte de chevaliers. C'est le jeu chinois classique de haut niveau.",
+    "en": "Against an opponent playing forts and 2 TC, a one-TC Chinese goes pro scouts then fast castle and floods the map with knights. This is classic top-level Chinese play.",
+    "tags": [
+      "chinois",
+      "chevalier",
+      "pro scout",
+      "fast castle",
+      "imperial palace"
+    ],
+    "level": "high",
+    "verif": "douteux"
+  },
+  {
+    "video": "x2tEY_rK7sE",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Dynasties en impériale : Yuan puis Ming",
+    "context": "Chinois, impériale, août 2026",
+    "steps": [],
+    "fr": "Pendant la phase de harcèlement en impériale, la Yuan Dynasty accélère toutes les unités. Quand tu passes aux canonniers, bombardes et autres engins, la Ming Dynasty donne plus de PV à tes unités.",
+    "en": "During the Imperial harass phase, the Yuan Dynasty makes all your units faster. When you switch to hand cannoneers, bombards and other siege, the Ming Dynasty gives your units more HP.",
+    "tags": [
+      "chinois",
+      "yuan dynasty",
+      "ming dynasty",
+      "impériale"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "d_FEca71_Xo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Saint-Empire : jouable sur toutes les cartes",
+    "context": "Saint-Empire, choix des cartes, août 2026",
+    "steps": [],
+    "fr": "Le Saint-Empire n'a pas de mauvaise carte : eau, hybride, terre et même les cartes étranges. Ses unités sont un peu en retrait, mais sa flexibilité stratégique est très grande.",
+    "en": "The Holy Roman Empire has no bad map: water, hybrid, land and even weird maps. Its units are slightly weaker, but its strategic flexibility is huge.",
+    "tags": [
+      "saint-empire",
+      "cartes"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "d_FEca71_Xo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Le prélat pousse les cerfs",
+    "context": "Saint-Empire, âge sombre, août 2026",
+    "steps": [],
+    "fr": "Le prélat peut pousser un troupeau de cerfs vers ton moulin : pas besoin d'éclaireur pour ça. Garde-le près des villageois pour continuer à les inspirer.",
+    "en": "The prelate can push a deer pack toward your mill, so no scout is needed. Keep him near the villagers to keep inspiring them.",
+    "tags": [
+      "saint-empire",
+      "prélat",
+      "cerf"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "d_FEca71_Xo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Ouverture cerfs = fast castle ou agression, jamais 2 TC",
+    "context": "Toutes civs, âge sombre, août 2026",
+    "steps": [],
+    "fr": "Une ouverture sur les cerfs va avec un fast castle ou une agression en féodal. Si tu prévois un 2 TC, n'envoie pas tes villageois sur les cerfs : il faudrait les ramener et le moindre harcèlement crée du temps mort.",
+    "en": "A deer opening goes with a fast castle or Feudal aggression. If you plan 2 TC, don't send villagers to the deer: you'd have to bring them back and any harass causes idle time.",
+    "tags": [
+      "cerf",
+      "ouverture",
+      "2 tc",
+      "fast castle"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "d_FEca71_Xo",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Saint-Empire contre Macédoniens",
+    "context": "Saint-Empire contre Macédoniens, féodal et château, août 2026",
+    "steps": [
+      "Ouvrir sur les cerfs et y envoyer aussi les villageois de l'or pour les vider avant l'arrivée de sa cavalerie",
+      "Monter avec Burgrave Palace s'il est agressif, Regnitz Cathedral s'il rushe le château sans unités",
+      "Envoyer quelques hommes d'armes chez lui pour le forcer à construire son landmark avec beaucoup de villageois",
+      "Produire des lanciers en masse : ils contrent sa cavalerie et les arbalétriers de son landmark n'y peuvent rien"
+    ],
+    "fr": "Contre les Macédoniens, ouvrir sur les cerfs fait gagner beaucoup de nourriture. Ensuite, les lanciers en masse sont doublement utiles contre sa cavalerie et ses arbalétriers.",
+    "en": "Against the Macedonian Dynasty, a deer opening saves a lot of food. Then mass spearmen are doubly useful against his cavalry and crossbowmen.",
+    "tags": [
+      "saint-empire",
+      "macédoniens",
+      "lancier",
+      "burgrave palace",
+      "regnitz cathedral"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "d_FEca71_Xo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Amélioration de tour facile avec trois villageois",
+    "context": "Saint-Empire, féodal, août 2026",
+    "steps": [],
+    "fr": "Avec le Saint-Empire, il suffit d'envoyer trois villageois sur la pierre et de déposer pour payer l'amélioration de tour ; c'est plus simple qu'avec les autres civs qui doivent en envoyer cinq.",
+    "en": "With the HRE you only need to send three villagers to stone and drop off to pay for the tower upgrade; it's easier than with other civs that need five.",
+    "tags": [
+      "saint-empire",
+      "tour",
+      "pierre"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "d_FEca71_Xo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Burgrave Palace n'est plus un landmark tout-en",
+    "context": "Saint-Empire, landmark de château, août 2026",
+    "steps": [],
+    "fr": "Le Burgrave Palace n'est plus réservé au tout-en : il donne maintenant des dégâts de charge à l'infanterie, ce qui permet aussi de prendre les reliques vite ou d'autres plans. Il reste mauvais contre les archers montés et chevaliers-arbalétriers des Rus.",
+    "en": "Burgrave Palace is no longer just an all-in landmark: it now gives your infantry charge damage, so you can also grab relics quickly or play other plans. It's still bad against Rus horse archers or knight-crossbow.",
+    "tags": [
+      "saint-empire",
+      "burgrave palace",
+      "infanterie",
+      "rus"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "d_FEca71_Xo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Toujours mélanger lanciers et hommes d'armes",
+    "context": "Saint-Empire, infanterie, août 2026",
+    "steps": [],
+    "fr": "En infanterie Saint-Empire, mélange toujours lanciers et hommes d'armes : les hommes d'armes tiennent contre les archers, les lanciers punissent les arbalétriers et la cavalerie.",
+    "en": "When playing HRE infantry, always mix spearmen and men-at-arms: men-at-arms hold against archers, spearmen punish crossbows and cavalry.",
+    "tags": [
+      "saint-empire",
+      "lancier",
+      "homme d'armes",
+      "composition"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "d_FEca71_Xo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Fermes tout de suite plutôt que des baies lointaines",
+    "context": "Saint-Empire, château, août 2026",
+    "steps": [],
+    "fr": "Plutôt que d'aller sur des baies lointaines (tour, murs, villageois perdus), passe directement aux fermes avec ton bois.",
+    "en": "Rather than going to far berries (tower, walls, lost villagers), go straight to farms with your wood.",
+    "tags": [
+      "saint-empire",
+      "fermes",
+      "baies",
+      "économie"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "d_FEca71_Xo",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Contre une fast impériale à cataphractes",
+    "context": "Saint-Empire contre Macédoniens, impériale, août 2026",
+    "steps": [
+      "Repérer s'il rushe l'impériale pour spammer les cataphractes",
+      "Lui refuser la pierre et l'or (sources de son argent)",
+      "Chercher les villageois laissés sans protection",
+      "Monter soi-même avec Palace of Swabia et produire des lanciers, qui contrent cataphractes et arbalétriers"
+    ],
+    "fr": "Contre une impériale rapide à cataphractes, il faut l'empêcher de miner pierre et or. Avec Palace of Swabia, perdre des villageois devient sans importance, car on les reproduit très vite.",
+    "en": "Against a fast Imperial into cataphracts, deny his stone and gold mining. With Palace of Swabia, losing villagers stops mattering because you reproduce them quickly.",
+    "tags": [
+      "saint-empire",
+      "cataphracte",
+      "palace of swabia",
+      "lancier"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "d_FEca71_Xo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Contre springalds : hommes d'armes et unités écartées",
+    "context": "Saint-Empire, impériale, août 2026",
+    "steps": [],
+    "fr": "Contre des springalds, les hommes d'armes valent mieux que les lanciers grâce à leur armure. Écarte un peu tes unités à l'avance pour réduire les dégâts.",
+    "en": "Against springalds, men-at-arms are better than spearmen thanks to their armor. Pre-split your units a bit to reduce damage.",
+    "tags": [
+      "saint-empire",
+      "springald",
+      "homme d'armes"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "d_FEca71_Xo",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Cacher une transition et attendre sa poussée",
+    "context": "Saint-Empire, impériale, août 2026",
+    "steps": [
+      "Murer la base et produire en avance une nouvelle composition (cavaliers, hommes d'armes)",
+      "Laisser l'adversaire entrer dans ta base sans savoir ce que tu as",
+      "Le prendre à revers par un grand contournement et bloquer avec des murs",
+      "Enchaîner avec Siege Engineering pour finir sans attendre les engins"
+    ],
+    "fr": "Quand l'adversaire ne connaît pas ta nouvelle composition, laisse-le attaquer : un grand contournement de ton armée cachée peut détruire son armée d'un coup.",
+    "en": "When the opponent doesn't know your new composition, let him attack: a big flank with your hidden army can wipe his army in one go.",
+    "tags": [
+      "saint-empire",
+      "contournement",
+      "transition",
+      "embuscade"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "d_FEca71_Xo",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Saint-Empire contre Rus : 2 TC",
+    "context": "Saint-Empire contre Rus, féodal, août 2026",
+    "steps": [
+      "Préférer le 2 TC : un fast castle contre un fast castle Kremlin finit face aux archers montés",
+      "Option : ouvrir caserne pour tuer ses cabanes de chasse",
+      "Envoyer environ huit villageois vider la pierre sous inspiration du prélat, puis repartir",
+      "Prendre Regnitz Cathedral plutôt que Burgrave Palace",
+      "Ouvrir avec des cavaliers contre ses archers montés"
+    ],
+    "fr": "Historiquement, les Rus contrent le Saint-Empire avec les archers montés. Le 2 TC laisse plus d'options ; le Burgrave Palace y est inutile car l'infanterie se fait kiter.",
+    "en": "Historically Rus counter the HRE with horse archers. 2 TC gives more options; Burgrave Palace is useless there because infantry gets kited.",
+    "tags": [
+      "saint-empire",
+      "rus",
+      "2 tc",
+      "archer monté",
+      "cabane de chasse"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "d_FEca71_Xo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Le prélat inspire neuf villageois",
+    "context": "Saint-Empire, économie, août 2026",
+    "steps": [],
+    "fr": "Depuis un patch, le prélat inspire neuf villageois et non huit : groupe tes villageois en conséquence.",
+    "en": "Since a patch, the prelate inspires nine villagers, not eight: group your villagers accordingly.",
+    "tags": [
+      "saint-empire",
+      "prélat",
+      "inspiration",
+      "patch"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "d_FEca71_Xo",
+    "channel": "Beastyqt",
+    "kind": "build",
+    "title": "Fast castle Meinwerk puis fast impériale contre Rus 2 TC",
+    "context": "Saint-Empire contre Rus, château et impériale, août 2026, partiel",
+    "steps": [
+      "Ouvrir sur les cerfs et prendre Meinwerk Palace",
+      "Disperser les cerfs adverses pour gâcher sa récolte",
+      "Monter très vite et prendre Regnitz Cathedral pour les reliques ; faire un prélat au TC pour aller les chercher",
+      "Construire des tours et les passer en tours bombardes ; rechercher Steeled Arrow pour renforcer les garnisons",
+      "Prendre Textiles au TC pour que les villageois survivent aux plongées",
+      "Monter en impériale avec Palace of Swabia et reproduire les villageois perdus",
+      "Sortir des chevaliers : avec Meinwerk ils gagnent de l'armure, très bon contre archers montés"
+    ],
+    "fr": "Avec quatre reliques dans la Regnitz Cathedral, une impériale rapide protégée par des tours bombardes est très forte contre un 2 TC Rus. Perdre des villageois n'est pas grave tant que l'économie n'est pas entièrement à l'arrêt.",
+    "en": "With four relics in the Regnitz Cathedral, a fast Imperial protected by bombard towers is very strong against a Rus 2 TC. Losing villagers is fine as long as the economy isn't fully idle.",
+    "tags": [
+      "saint-empire",
+      "rus",
+      "meinwerk palace",
+      "regnitz cathedral",
+      "tour bombarde",
+      "chevalier"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "d_FEca71_Xo",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Saint-Empire contre Streltsy en fin de partie",
+    "context": "Saint-Empire contre Rus, impériale, août 2026",
+    "steps": [
+      "Ne pas jouer hommes d'armes/lanciers/cavaliers : les Streltsy les détruisent",
+      "Miser sur des chevaliers avec 10 d'armure à distance et 10 de mêlée",
+      "Ajouter de l'armure contre le feu pour les keeps",
+      "Sauter sur ses Streltsy pendant qu'il attaque tes archers",
+      "Poser des keeps partout pour tenir la carte"
+    ],
+    "fr": "Les Rus produisent des Streltsy en continu grâce à leur or passif, et ils balaient l'infanterie du Saint-Empire. Des chevaliers très blindés sont la réponse.",
+    "en": "Rus produce Streltsy non-stop thanks to passive gold, and they wipe HRE infantry. Heavily armored knights are the answer.",
+    "tags": [
+      "saint-empire",
+      "rus",
+      "streltsy",
+      "chevalier",
+      "keep"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "d_FEca71_Xo",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Saint-Empire contre une civ agressive (Jeanne d'Arc)",
+    "context": "Saint-Empire contre Jeanne d'Arc, féodal et château, août 2026",
+    "steps": [
+      "Ouvrir lanciers pour bloquer son or et refuser cerfs ou poissons",
+      "L'empêcher de prendre Wheelbarrow et lui détruire son camp minier",
+      "Puis faire un château lent : quelques unités, deux tours, des fermes",
+      "Monter avec Burgrave Palace, utile avec beaucoup d'infanterie",
+      "Mettre des reliques dans les tours",
+      "Tir ciblé sur Jeanne d'Arc et reculer quand elle lance ses dégâts de zone, sans grouper les hommes d'armes"
+    ],
+    "fr": "Contre une civ qui va attaquer (Jeanne d'Arc, Français), l'ouverture lanciers retarde son plan, puis un château lent avec tours et unités le laisse s'épuiser. Tant qu'il garde une grosse armée, il ne monte pas.",
+    "en": "Against a civ that will attack (French, Joan of Arc), a spearman opening delays his plan, then a slow castle with towers and units lets him burn out. As long as he keeps a big army, he isn't aging up.",
+    "tags": [
+      "saint-empire",
+      "jeanne d'arc",
+      "lancier",
+      "burgrave palace",
+      "tour"
+    ],
+    "level": "high",
+    "verif": "corrige"
+  },
+  {
+    "video": "d_FEca71_Xo",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "Grosse armée adverse = il ne monte pas",
+    "context": "Toutes civs, féodal, août 2026",
+    "steps": [],
+    "fr": "Si l'adversaire a beaucoup d'unités, il ne peut pas monter en même temps. Continue à produire et à le forcer à produire : même en perdant un combat, tu le dépasseras à long terme. Ne relâche pas la pression, sinon il monte.",
+    "en": "If the opponent has a lot of units, he can't be aging up at the same time. Keep producing and forcing him to produce: even if you lose a fight, you'll outscale him. Don't stop pushing or he'll age up.",
+    "tags": [
+      "montée d'âge",
+      "pression",
+      "scouting"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "d_FEca71_Xo",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Saint-Empire contre Lancastre gourmand (Abbaye)",
+    "context": "Saint-Empire contre Lancastre, féodal, août 2026",
+    "steps": [
+      "Repérer le spawn : or, cerfs et sanglier tout près de son TC",
+      "S'il prend l'abbaye (landmark) plutôt que le Lancaster Castle, tout-en en féodal",
+      "Ouvrir cavaliers pour arriver vite et bloquer sa nourriture",
+      "Ajouter des hommes d'armes en secret pendant que son éclaireur ne voit rien",
+      "Prendre +1 armure à distance et punir sa tentative de White Tower"
+    ],
+    "fr": "Contre un Lancastre avec un spawn très riche, un 2 TC le laisserait monter vite. Mieux vaut tout-en en féodal avec cavaliers puis hommes d'armes pour bloquer sa nourriture.",
+    "en": "Against a Lancaster with a very rich spawn, 2 TC would let him age up fast. Better to all-in in Feudal with horsemen then men-at-arms to block his food.",
+    "tags": [
+      "saint-empire",
+      "lancastre",
+      "tout-en",
+      "homme d'armes",
+      "cavalier"
+    ],
+    "level": "mid",
+    "verif": "corrige"
+  },
+  {
+    "video": "d_FEca71_Xo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Une tour en construction trahit un rush château",
+    "context": "Saint-Empire contre Ayyoubides, âge sombre/féodal, août 2026",
+    "steps": [],
+    "fr": "Si l'adversaire construit une tour très tôt par crainte de tes lanciers, frappe-la pendant la construction : il finira par l'annuler et perdra du bois. Cette tour indique aussi qu'il prévoit un rush château, car en combat féodal il ne la ferait pas.",
+    "en": "If the opponent builds an early tower fearing your spearmen, hit it while it's being built: he'll eventually cancel it and lose wood. That tower also tells you he plans a castle rush, since he wouldn't build it to fight in Feudal.",
+    "tags": [
+      "saint-empire",
+      "ayyoubides",
+      "tour",
+      "scouting",
+      "fast castle"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "d_FEca71_Xo",
+    "channel": "Beastyqt",
+    "kind": "build",
+    "title": "Meinwerk, archers et bélier rapide contre Ayyoubides",
+    "context": "Saint-Empire contre Ayyoubides, féodal, août 2026, partiel",
+    "steps": [
+      "Prendre Meinwerk Palace si la carte offre un sanglier proche et le contrôle de carte",
+      "À partir de 8 à 10 villageois au bois, faire un deuxième prélat : un pour le bois, un pour la nourriture",
+      "Caserne et champ de tir ; pas besoin de cavaliers",
+      "Prendre les améliorations éco tôt",
+      "Garder l'avantage en archers, puis ajouter des hommes d'armes",
+      "Sortir vite un bélier pour la tour et viser son landmark : sans landmark il ne monte jamais"
+    ],
+    "fr": "Avec Meinwerk Palace, sortir un bélier très tôt est facile. Gagne d'abord la guerre des archers, l'infanterie fait ensuite le reste ; menacer son landmark l'oblige à attaquer.",
+    "en": "With Meinwerk Palace, getting a very early ram is easy. Win the archer war first and the infantry does the rest; threatening his landmark forces him to attack.",
+    "tags": [
+      "saint-empire",
+      "ayyoubides",
+      "meinwerk palace",
+      "archer",
+      "bélier"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "d_FEca71_Xo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Contre un fast castle tempo : sécuriser les cerfs",
+    "context": "Saint-Empire, 2 TC, août 2026",
+    "steps": [],
+    "fr": "Contre une civ qui joue un fast castle tempo (Ayyoubides, Rus), tu vas manquer de nourriture : sécurise tes cerfs, sinon ta production d'unités s'effondre en attendant les fermes. Contre d'autres civs, ajouter les fermes doucement suffit.",
+    "en": "Against a civ playing a tempo fast castle (Ayyubids, Rus), you'll run short of food: secure your deer, or your unit production collapses while waiting for farms. Against other civs, adding farms slowly is fine.",
+    "tags": [
+      "saint-empire",
+      "cerf",
+      "fermes",
+      "fast castle"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "d_FEca71_Xo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Tuer les moines guerriers en priorité",
+    "context": "Saint-Empire contre Rus, château, août 2026",
+    "steps": [],
+    "fr": "Contre les Rus, tue d'abord les moines guerriers : ils donnent de l'armure à son armée, ce qui pèse beaucoup contre une masse d'archers. Les archers sont aussi une bonne transition quand tu manques de nourriture et qu'il joue lanciers + archers montés.",
+    "en": "Against Rus, kill warrior monks first: they give his army armor, which matters a lot against massed archers. Archers are also a good transition when you're short on food and he plays spearmen + horse archers.",
+    "tags": [
+      "saint-empire",
+      "rus",
+      "moine guerrier",
+      "archer"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  }
+]

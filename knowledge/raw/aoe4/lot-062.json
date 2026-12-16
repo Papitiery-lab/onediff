@@ -1,0 +1,1984 @@
+[
+  {
+    "video": "JYXXQvXTdlo",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "Rush caserne repéré : tour au lieu du deuxième yatai",
+    "context": "Daimyos Sengoku, âge sombre, février 2026",
+    "steps": [],
+    "fr": "Si l'éclaireur voit une caserne et un premier or chez l'adversaire, ne pas paniquer : remplacer le deuxième yatai par une tour et continuer à produire des yatai. Si l'adversaire pose lui-même une tour près de tes ressources, en poser une autre à côté.",
+    "en": "If your scout sees a barracks and early gold mining, do not panic: build a tower instead of the second yatai and keep making yatai. If the enemy drops a tower near your resources, answer with your own tower next to it.",
+    "tags": [
+      "yatai",
+      "tour",
+      "lancier",
+      "rush caserne"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "JYXXQvXTdlo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Frapper le point de dépôt forcé de l'adversaire",
+    "context": "Daimyos Sengoku contre Byzantins, féodal, février 2026",
+    "steps": [],
+    "fr": "Attaquer le bâtiment où l'adversaire a fait un dépôt forcé de ressources l'oblige à dépenser du bois pour le réparer. C'est une petite nuisance gratuite à faire avec une unité de passage.",
+    "en": "Hitting the building where the enemy force-dropped resources makes him spend wood on repairs. It is a cheap, annoying harassment you can do with any passing unit.",
+    "tags": [
+      "harcèlement",
+      "dépôt",
+      "réparation"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "JYXXQvXTdlo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Placer le Matsuri pour couvrir or, pierre et bois",
+    "context": "Daimyos Sengoku, âge sombre, février 2026",
+    "steps": [],
+    "fr": "Chercher un emplacement de Matsuri qui couvre à la fois la pierre, les deux ors et la ligne de bois, quitte à ne pas le poser sur le premier or. Un Matsuri très exposé oblige ensuite à produire beaucoup d'unités pour ne pas se faire chasser de l'or.",
+    "en": "Look for a Matsuri spot covering stone, both golds and the woodline, even if it is not on your first gold. An exposed Matsuri means you must then make many units so you are not pushed off the gold.",
+    "tags": [
+      "matsuri",
+      "placement",
+      "économie"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "JYXXQvXTdlo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Premier yatai sur la nourriture la plus proche",
+    "context": "Daimyos Sengoku, âge sombre, février 2026",
+    "steps": [],
+    "fr": "Sauf sanglier tout proche, envoyer le premier yatai vers la source de nourriture la plus proche pour lancer l'économie tout de suite. Les suivants peuvent aller plus loin, sur baies ou cerfs.",
+    "en": "Unless a boar is right next to you, park the first yatai on the closest food source to start the economy immediately. Later ones can go further, onto berries or deer.",
+    "tags": [
+      "yatai",
+      "nourriture",
+      "ouverture"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "JYXXQvXTdlo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Koka Township seulement avec des forêts furtives",
+    "context": "Daimyos Sengoku, choix du monument féodal, février 2026",
+    "steps": [],
+    "fr": "Le monument Koka Township vaut surtout sur une carte avec des forêts furtives bien placées, au centre, pour utiliser les shinobi. Sans forêt furtive, le monument Ryoan est souvent meilleur.",
+    "en": "The Koka Township landmark is mostly worth it on maps with well-placed stealth forests, ideally in the middle, so you can use the shinobi. Without stealth forests, the Ryoan landmark is often better.",
+    "tags": [
+      "koka township",
+      "ryoan",
+      "shinobi",
+      "monument"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "JYXXQvXTdlo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Ryoan : presque pas de maisons, production autour",
+    "context": "Daimyos Sengoku, féodal, février 2026",
+    "steps": [],
+    "fr": "Le Ryoan augmente la population de 60, donc on n'a presque plus besoin de maisons. Construire les bâtiments de production autour de lui pour que les unités profitent tout de suite de son aura de soin hors combat.",
+    "en": "Ryoan raises population by 60, so you barely need houses. Build production buildings around it so units get its out-of-combat healing aura as soon as they spawn.",
+    "tags": [
+      "ryoan",
+      "population",
+      "soin",
+      "monument"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "JYXXQvXTdlo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Tuer l'éclaireur adverse contre une civ sans écurie",
+    "context": "Daimyos Sengoku contre Byzantins, féodal, février 2026",
+    "steps": [],
+    "fr": "Contre une civilisation qui ne fait pas d'écurie, tuer ou abîmer fortement son éclaireur avec les premiers cavaliers prive l'adversaire d'une grande partie de ses informations, car refaire une écurie lui coûte cher.",
+    "en": "Against a civ that does not build a stable, killing or badly damaging its scout with your first horsemen denies a lot of scouting, since making a stable is awkward for them.",
+    "tags": [
+      "éclaireur",
+      "cavalier",
+      "scouting"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "JYXXQvXTdlo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Bonus du domaine de daimyo selon l'adversaire",
+    "context": "Daimyos Sengoku, féodal à impérial, février 2026",
+    "steps": [],
+    "fr": "Choisir le bonus du domaine lié au champ de tir contre une civilisation peu montée ; la vitesse de la cavalerie ne sert que contre une civilisation de cavalerie. On n'obtient qu'un seul bonus de niveau 3 : s'il renforce l'infanterie (armure déviante), continuer à produire cette infanterie.",
+    "en": "Pick the archery-range estate bonus against a civ with little cavalry; the cavalry speed bonus only matters against cavalry civs. You only get one level-3 bonus: if it buffs infantry (deflective armor), keep producing that infantry.",
+    "tags": [
+      "daimyo",
+      "yumi",
+      "samouraï",
+      "amélioration"
+    ],
+    "level": "high",
+    "verif": "douteux"
+  },
+  {
+    "video": "JYXXQvXTdlo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Ne pas oublier l'amélioration des archers",
+    "context": "Daimyos Sengoku, féodal, yumi, février 2026",
+    "steps": [],
+    "fr": "Les yumi sans l'amélioration d'attaque des archers font très peu de dégâts. La lancer dès qu'on produit des archers en nombre.",
+    "en": "Yumi without the archer attack upgrade deal very little damage. Research it as soon as you are producing archers in numbers.",
+    "tags": [
+      "yumi",
+      "archer",
+      "forge"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "JYXXQvXTdlo",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "Cataphractes en face : samouraïs montés et ashigaru",
+    "context": "Daimyos Sengoku contre Byzantins, châteaux, février 2026",
+    "steps": [],
+    "fr": "Quand l'adversaire passe aux cataphractes, arrêter les yumi et produire samouraïs montés et ashigaru. Une civilisation à bonne cavalerie comme les Sengoku peut répondre aux cataphractes avec sa propre cavalerie plutôt qu'avec des arbalétriers.",
+    "en": "When the enemy switches to cataphracts, stop making yumi and go mounted samurai plus ashigaru. A civ with strong cavalry like Sengoku can answer cataphracts with its own cavalry rather than crossbows.",
+    "tags": [
+      "cataphracte",
+      "samouraï monté",
+      "ashigaru",
+      "yumi"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "JYXXQvXTdlo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Garder des samouraïs montés pour encaisser",
+    "context": "Daimyos Sengoku contre Byzantins, impérial, février 2026",
+    "steps": [],
+    "fr": "Ne pas avoir une armée faite uniquement d'unités à distance contre des lanceurs de javelot : ajouter des samouraïs montés pour prendre les coups, sinon les javelots rentabilisent trop bien.",
+    "en": "Do not run an all-ranged army against javelin throwers: add mounted samurai to tank, otherwise the javelins get too much value.",
+    "tags": [
+      "samouraï monté",
+      "yumi",
+      "lanceur de javelot"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "JYXXQvXTdlo",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Contre Ottomans : yatai cachés et château rapide",
+    "context": "Daimyos Sengoku contre Ottomans, âge sombre à châteaux, février 2026",
+    "steps": [
+      "Regarder par où passe l'éclaireur adverse et envoyer ses yatai dans les zones qu'il a déjà vues",
+      "Ne pas aller tout de suite sur l'or : vendre du bois pour payer le passage d'âge, puis miner un or que l'adversaire n'a pas trouvé",
+      "Prendre l'amélioration Tavara et monter à trois puis quatre yatai",
+      "Passer au château avec Koka Township",
+      "Prendre les reliques (quatre visées)",
+      "Produire en masse archers et samouraïs montés"
+    ],
+    "fr": "Contre un Ottoman qui ouvre caserne ou école militaire pour attaquer le Matsuri, cacher les yatai là où son éclaireur est déjà passé et jouer très économique. Ensuite château rapide, reliques et masse d'archers avec samouraïs montés.",
+    "en": "Against an Ottoman opening barracks or military school to hit your Matsuri, hide yatai where his scout already passed and play greedy. Then fast castle, relics and mass archers with mounted samurai.",
+    "tags": [
+      "ottomans",
+      "yatai",
+      "tavara",
+      "koka township",
+      "samouraï monté",
+      "yumi"
+    ],
+    "level": "high",
+    "verif": "corrige"
+  },
+  {
+    "video": "JYXXQvXTdlo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Kiter avec les yumi et esquiver les mangonneaux",
+    "context": "Daimyos Sengoku contre Ottomans, châteaux, février 2026",
+    "steps": [],
+    "fr": "Les yumi sont assez rapides pour kiter même la cavalerie et esquiver les tirs de mangonneau. Viser un mangonneau mal protégé force l'adversaire à avancer, et chaque sortie lui coûte des unités.",
+    "en": "Yumi are fast enough to kite even cavalry and dodge mangonel shots. Diving an exposed mangonel forces the enemy forward, and every time he moves out he bleeds units.",
+    "tags": [
+      "yumi",
+      "mangonneau",
+      "micro",
+      "kite"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "JYXXQvXTdlo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Pousser les cerfs près d'une lisière",
+    "context": "Daimyos Sengoku, âge sombre, février 2026",
+    "steps": [],
+    "fr": "Un cerf poussé près d'une ligne d'arbres parcourt une grande distance d'un coup : on peut ainsi rapprocher les cerfs de sa base.",
+    "en": "A deer pushed near a woodline travels a long way at once, which lets you bring deer much closer to your base.",
+    "tags": [
+      "cerf",
+      "nourriture",
+      "éclaireur"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "JYXXQvXTdlo",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "Pillards du désert et lanciers : passer aux archers",
+    "context": "Daimyos Sengoku contre Ottomans, féodal, février 2026",
+    "steps": [],
+    "fr": "Quand l'adversaire produit pillards du désert et lanciers, c'est le contre direct de la cavalerie : quitter la cavalerie au plus vite et construire des champs de tir pour une masse d'archers.",
+    "en": "When the enemy makes desert raiders plus spearmen, that is the direct counter to cavalry: leave cavalry quickly and build archery ranges for mass archers.",
+    "tags": [
+      "pillard du désert",
+      "lancier",
+      "yumi",
+      "cavalerie"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "JYXXQvXTdlo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Contre Byzantins, vider les cerfs tôt",
+    "context": "Daimyos Sengoku contre Byzantins, âge sombre, février 2026",
+    "steps": [],
+    "fr": "Les Byzantins ne peuvent pas mettre de pression tôt : en profiter pour ramasser les cerfs avancés maintenant, avant les combats qui viendront plus tard.",
+    "en": "Byzantines cannot pressure early, so gather the forward deer now, before the later fights make them unsafe.",
+    "tags": [
+      "byzantins",
+      "cerf",
+      "nourriture"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "JYXXQvXTdlo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Utiliser les shinobi gratuits pour affaiblir",
+    "context": "Daimyos Sengoku, Koka Township, féodal, février 2026",
+    "steps": [],
+    "fr": "Les shinobi donnés par le monument sont gratuits : les sortir dès qu'ils sont disponibles pour abîmer les unités adverses avant un combat, même sans tuer.",
+    "en": "Shinobi from the landmark are free: pop them as soon as they are available to soften enemy units before a fight, even if they kill nothing.",
+    "tags": [
+      "shinobi",
+      "koka township"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "JYXXQvXTdlo",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "Seulement des longbows : rush château en vue",
+    "context": "Daimyos Sengoku contre Byzantins, féodal, février 2026",
+    "steps": [],
+    "fr": "Si l'adversaire n'a que des longbows et rien d'autre, il prépare en général un passage au château. Passer l'âge vite soi-même, car les cataphractes vont arriver, et raider pendant ce temps pour gagner du temps.",
+    "en": "If the enemy has only longbows and nothing else, he is usually rushing castle. Age up fast yourself because cataphracts are coming, and raid meanwhile to buy time.",
+    "tags": [
+      "longbow",
+      "cataphracte",
+      "rush château"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "JYXXQvXTdlo",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Masse de samouraïs et raids multiples",
+    "context": "Daimyos Sengoku contre Byzantins, féodal à impérial, février 2026",
+    "steps": [
+      "Produire des samouraïs dès le féodal, contre une civilisation sans chevaliers (Byzantins, Anglais), jamais contre les Français",
+      "Attaquer plusieurs endroits à la fois pour que l'adversaire microgère mal ses longbows",
+      "Passer devant son armée pour tuer villageois et fermes plutôt que livrer un combat franc",
+      "Continuer à attaquer sans pause pour ne pas laisser l'adversaire raider",
+      "Finir en passant aux samouraïs montés ou à la cavalerie"
+    ],
+    "fr": "Contre une civilisation sans chevaliers, une masse de samouraïs dès le féodal permet de harceler partout, de tuer villageois et fermes et de créer de l'inactivité. On termine en passant à la cavalerie.",
+    "en": "Against a civ without knights, mass samurai from feudal lets you harass everywhere, kill villagers and farms and cause idle time. Finish by transitioning to cavalry.",
+    "tags": [
+      "samouraï",
+      "samouraï monté",
+      "raid",
+      "longbow"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "JYXXQvXTdlo",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "Matsuri détruit : ne pas reconstruire au même endroit",
+    "context": "Daimyos Sengoku contre Macédoniens, féodal, février 2026",
+    "steps": [],
+    "fr": "Si un rush de tours détruit le Matsuri, ne pas le reconstruire au même endroit. Passer au monument Ryoan et garder ses villageois dans son rayon pour qu'ils se régénèrent.",
+    "en": "If a tower rush kills your Matsuri, do not rebuild it in the same spot. Go Ryoan and keep villagers inside its range so they regenerate.",
+    "tags": [
+      "matsuri",
+      "ryoan",
+      "rush de tours"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "JYXXQvXTdlo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Lire le trajet de l'éclaireur adverse",
+    "context": "Daimyos Sengoku, âge sombre, février 2026",
+    "steps": [],
+    "fr": "Retenir où l'éclaireur adverse est passé : les zones déjà vues sont celles où poser ses yatai sans qu'il les trouve. À l'inverse, ne pas montrer son propre éclaireur.",
+    "en": "Remember where the enemy scout went: areas he already saw are where you can hide yatai. Conversely, do not show your own scout.",
+    "tags": [
+      "éclaireur",
+      "yatai",
+      "scouting"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "JYXXQvXTdlo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Améliorer la cavalerie seulement si elle est en vie",
+    "context": "Daimyos Sengoku, féodal, février 2026",
+    "steps": [],
+    "fr": "Lancer l'amélioration de la cavalerie quand les cavaliers sont nombreux et en bonne santé ; si presque tous sont à moitié morts, l'amélioration ne se justifie pas.",
+    "en": "Research the cavalry upgrade when your horsemen are numerous and healthy; if most are nearly dead, the upgrade is not worth it.",
+    "tags": [
+      "cavalier",
+      "amélioration"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "JYXXQvXTdlo",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Arrêter d'attaquer ouvre au harcèlement",
+    "context": "Daimyos Sengoku contre Byzantins, châteaux, février 2026",
+    "steps": [],
+    "fr": "Dès qu'on cesse de mettre la pression, l'adversaire peut sortir et harceler sur plusieurs fronts. Garder un rythme d'attaques constant.",
+    "en": "As soon as you stop pressuring, the enemy can move out and harass on several fronts. Keep up a constant rhythm of attacks.",
+    "tags": [
+      "pression",
+      "harcèlement"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "build",
+    "title": "Lancastre standard : Abbaye des Rois et manoir rapide",
+    "context": "Maison de Lancastre, âge sombre à féodal, février 2026",
+    "steps": [
+      "Passer l'âge avec l'Abbaye des Rois, plus forte que le château de Lancastre",
+      "Ne pas construire de deuxième maison",
+      "Mettre des villageois sur la pierre et poser un manoir sur la ligne de bois dès que possible",
+      "Accélérer la construction du manoir (il sert de maison et donne du revenu)",
+      "Envoyer le seigneur traverser la carte pour harceler et voir le monument adverse",
+      "Variante : camp de bûcheron, ou couper les arbres isolés près du centre-ville puis faire le camp plus tard"
+    ],
+    "fr": "Le build standard de Lancastre passe l'âge avec l'Abbaye des Rois et remplace la deuxième maison par un manoir posé au plus vite sur le bois. Le seigneur part tout de suite harceler et scouter.",
+    "en": "The standard Lancaster build ages up with the Abbey of Kings and replaces the second house with a manor rushed on the woodline. The lord crosses the map right away to harass and scout.",
+    "tags": [
+      "manoir",
+      "abbaye des rois",
+      "seigneur",
+      "build"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Manoir sur le bois avec les moutons dans son rayon",
+    "context": "Maison de Lancastre, féodal, février 2026",
+    "steps": [],
+    "fr": "Toujours poser le manoir sur la ligne de bois, même si or et baies sont ailleurs, car beaucoup de villageois y couperont. Veiller à ce que les moutons soient dans son rayon d'influence.",
+    "en": "Always place the manor on the woodline, even if gold and berries are elsewhere, since many villagers will chop there. Make sure the sheep are inside its influence range.",
+    "tags": [
+      "manoir",
+      "placement",
+      "bois",
+      "moutons"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Tous les bâtiments de production et contre-unités",
+    "context": "Maison de Lancastre, féodal, février 2026",
+    "steps": [
+      "Construire caserne, écurie et champ de tir",
+      "Produire en continu des seigneurs pour forcer l'adversaire à répondre",
+      "Regarder ce qu'il produit et faire les unités qui le contrent"
+    ],
+    "fr": "Le style le plus joué avec Lancastre consiste à avoir tous les bâtiments de production et à produire de tout, les bonus de Lancastre renforçant les unités. On adapte la composition à ce que l'adversaire sort.",
+    "en": "The most popular Lancaster style is to own every production building and produce everything, with Lancaster bonuses buffing units. Adapt the mix to whatever the enemy makes.",
+    "tags": [
+      "seigneur",
+      "production",
+      "composition"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Hobelars : très mobiles, pas contre meilleure cavalerie",
+    "context": "Maison de Lancastre, féodal, février 2026",
+    "steps": [],
+    "fr": "Les hobelars sont forts grâce à leur mobilité et peuvent raider même sans archers en face. Ouvrir avec eux contre une civilisation à cavalerie faible, pas contre une civilisation dont la cavalerie est meilleure.",
+    "en": "Hobelars are strong because of their mobility and can raid even without enemy archers around. Open with them against weak-cavalry civs, not against civs with better cavalry.",
+    "tags": [
+      "hobelar",
+      "cavalerie",
+      "raid"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "L'adversaire passe l'âge : frapper maintenant",
+    "context": "Maison de Lancastre, féodal, février 2026",
+    "steps": [],
+    "fr": "Vérifier sans cesse si l'adversaire passe l'âge. S'il le fait, attaquer à ce moment-là, quand il a tout dépensé dans le passage d'âge.",
+    "en": "Keep checking whether the enemy is aging up. If he is, attack in that window, when he has spent everything on the age-up.",
+    "tags": [
+      "timing",
+      "passage d'âge",
+      "pression"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Soigner à l'abbaye, abbaye avancée",
+    "context": "Maison de Lancastre, féodal, février 2026",
+    "steps": [],
+    "fr": "Les unités de Lancastre peuvent revenir se soigner à l'abbaye alors que les dégâts infligés à l'adversaire restent. Ramener les unités blessées dès qu'on a le temps et placer l'abbaye un peu en avant pour soigner sans retourner au fond de la base.",
+    "en": "Lancaster units can heal at the abbey while damage dealt to the enemy stays. Pull wounded units back whenever you can, and place the abbey forward so you do not walk to the back of the base to heal.",
+    "tags": [
+      "abbaye des rois",
+      "soin",
+      "micro"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "Gardes varangiennes attendues : yeomen pour kiter",
+    "context": "Maison de Lancastre contre une civilisation à Hippodrome, féodal, février 2026",
+    "steps": [],
+    "fr": "Si l'adversaire risque de passer aux gardes varangiennes, faire deux champs de tir de yeomen : leur portée permet de les kiter indéfiniment.",
+    "en": "If the enemy is likely to go Varangian Guards, build two archery ranges for yeomen: their range lets you kite them forever.",
+    "tags": [
+      "yeoman",
+      "garde varangienne",
+      "kite"
+    ],
+    "level": "mid",
+    "verif": "corrige"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "Tour avancée pour un rush château : la raser",
+    "context": "Maison de Lancastre, féodal, février 2026",
+    "steps": [],
+    "fr": "Quand un adversaire qui rush le château pose une tour loin de sa base, aller la détruire avec l'armée : il n'a pas d'unités pour la défendre.",
+    "en": "When a castle-rushing opponent places a tower far from his base, go kill it with your army: he has no units to defend it.",
+    "tags": [
+      "tour",
+      "rush château",
+      "pression"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Deuxième manoir et tour blanche sur le deuxième or",
+    "context": "Maison de Lancastre, féodal à châteaux, février 2026",
+    "steps": [],
+    "fr": "Sur un bon emplacement (or et double buisson de baies), miner de la pierre pour un deuxième manoir. Au château, poser la tour blanche sur le deuxième or pour protéger plusieurs ressources, sans la mettre trop en avant.",
+    "en": "On a good spot (gold plus double berries), mine stone for a second manor. In castle, put the white tower on the second gold to protect several resources, without placing it too far forward.",
+    "tags": [
+      "manoir",
+      "tour blanche",
+      "pierre"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Amélioration des lanciers qui baisse l'armure ennemie",
+    "context": "Maison de Lancastre, féodal, février 2026",
+    "steps": [],
+    "fr": "L'amélioration propre aux lanciers de Lancastre réduit l'armure des unités ennemies qu'ils frappent, ce qui profite à toutes les autres unités. Même des gardes varangiennes bien améliorées deviennent gérables.",
+    "en": "Lancaster's spearman upgrade reduces the armor of enemies they hit, which helps every other unit. Even heavily upgraded Varangian Guards become manageable.",
+    "tags": [
+      "lancier",
+      "armure",
+      "garde varangienne"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Lancastre contre Horde d'or : ouvrir lanciers",
+    "context": "Maison de Lancastre contre Horde d'or, âge sombre, février 2026",
+    "steps": [
+      "Ouvrir à la caserne avec des lanciers",
+      "Forcer l'adversaire à poser une tour pour se défendre, ce qui le retarde",
+      "Garder ces lanciers pour la suite de la partie"
+    ],
+    "fr": "Contre la Horde d'or, ouvrir à la caserne est recommandé : l'adversaire doit répondre par une tour qui le retarde, et les lanciers restent utiles ensuite.",
+    "en": "Against the Golden Horde, a barracks opening is recommended: the enemy has to answer with a tower that delays him, and the spearmen stay useful afterwards.",
+    "tags": [
+      "horde d'or",
+      "lancier",
+      "caserne"
+    ],
+    "level": "mid",
+    "verif": "douteux"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Lancastre contre Japonais",
+    "context": "Maison de Lancastre contre Japonais, âge sombre à châteaux, février 2026",
+    "steps": [
+      "Ne pas ouvrir à la caserne : passer l'âge vite et poser le manoir",
+      "Un rush de lanciers adverse se repousse aux villageois",
+      "Si l'adversaire montre un champ de tir, construire une écurie pour les hobelars",
+      "Utiliser la portée des yeomen pour kiter les samouraïs, seigneurs devant pour encaisser",
+      "Passer au château sur les cerfs adverses et passer en masse de cavalerie lourde"
+    ],
+    "fr": "Contre les Japonais, inutile d'ouvrir à la caserne : passer l'âge vite et laisser l'adversaire se demander si on va rusher. Les yeomen ont plus de portée que les yumi et kitent les samouraïs, les seigneurs encaissent devant.",
+    "en": "Against Japanese, no need for a barracks opening: age up fast and let him wonder if you will rush. Yeomen outrange yumi and kite samurai, while lords tank in front.",
+    "tags": [
+      "japonais",
+      "yeoman",
+      "hobelar",
+      "seigneur",
+      "samouraï"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Environ 29 villageois sur l'or pour produire des chevaliers",
+    "context": "Maison de Lancastre, châteaux, février 2026",
+    "steps": [],
+    "fr": "Pour soutenir une production continue de cavalerie lourde au château, il a fallu environ 29 villageois sur l'or avant que les revenus soient équilibrés.",
+    "en": "To sustain constant heavy cavalry production in castle age, it took about 29 villagers on gold before income was balanced.",
+    "tags": [
+      "or",
+      "économie",
+      "chevalier"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Combattre quand ses améliorations sont finies",
+    "context": "Maison de Lancastre, châteaux, février 2026",
+    "steps": [],
+    "fr": "Pousser au moment où l'on a ses améliorations et pas l'adversaire : s'il ne combat pas, il perd ses villageois ; s'il combat, il perd son armée et ses améliorations ne lui servent plus.",
+    "en": "Push when you have your upgrades and the enemy does not: if he avoids the fight he loses villagers, if he fights he loses the army and his upgrades become useless.",
+    "tags": [
+      "amélioration",
+      "timing",
+      "forge"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Lancastre contre Delhi",
+    "context": "Maison de Lancastre contre Sultanat de Delhi, féodal, février 2026",
+    "steps": [
+      "Ne pas rusher à la caserne : les érudits soignent les dégâts",
+      "Garder le seigneur près de la base car les pillards ghazi arrivent",
+      "Produire lanciers et hobelars, les hobelars contrant les archers qui répondront aux lanciers",
+      "Construire un monastère pour prendre les reliques avant lui"
+    ],
+    "fr": "Contre Delhi, un rush caserne est inutile car les érudits soignent tout. Jouer lanciers et hobelars, garder le seigneur en retrait et lui disputer les reliques. À l'inverse, contre les Français, ouvrir lanciers est idéal.",
+    "en": "Against Delhi, a barracks rush is pointless because scholars heal everything. Play spearmen plus hobelars, keep the lord back and contest relics. Against French, by contrast, a spearman opening is ideal.",
+    "tags": [
+      "delhi",
+      "lancier",
+      "hobelar",
+      "érudit",
+      "pillard ghazi"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "2 centres-villes avec Lancastre",
+    "context": "Maison de Lancastre, âge sombre à féodal, février 2026",
+    "steps": [],
+    "fr": "Deux centres-villes avec Lancastre donnent une économie énorme, mais un seul centre-ville reste meilleur au haut niveau. On peut le tenter contre des civilisations lentes comme les Maliens ou les Abbassides.",
+    "en": "Two town centers with Lancaster give a huge economy, but one TC is still better at the top level. You can try it against slower civs like Malians or Abbasids.",
+    "tags": [
+      "2 centres-villes",
+      "économie",
+      "maliens",
+      "abbassides"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Placer les manoirs pour tout défendre au même endroit",
+    "context": "Maison de Lancastre, féodal, février 2026",
+    "steps": [],
+    "fr": "Un manoir bien placé qui couvre or, baies et bois regroupe toute l'économie : il suffit alors de mettre le point de ralliement de l'armée là pour tout défendre.",
+    "en": "A well-placed manor covering gold, berries and wood groups the whole economy, so rallying the army there defends everything.",
+    "tags": [
+      "manoir",
+      "placement",
+      "défense"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Compositions de Lancastre",
+    "context": "Maison de Lancastre, féodal à châteaux, février 2026",
+    "steps": [],
+    "fr": "La composition la plus simple est seigneur, lancier et hobelar, pour un jeu très agressif. Pour un style plus proche des Anglais, jouer yeomen et lanciers. Au château, les gardes du comte (hommes d'armes) sont très forts.",
+    "en": "The easiest mix is lord, spearman and hobelar for an aggressive game. For a more English-like style, play yeomen and spearmen. In castle, the earl's guards (men-at-arms) are very strong.",
+    "tags": [
+      "seigneur",
+      "lancier",
+      "hobelar",
+      "yeoman",
+      "garde du comte"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Lancastre contre Sengoku : rush lanciers âge sombre",
+    "context": "Maison de Lancastre contre Daimyos Sengoku, âge sombre à féodal, février 2026",
+    "steps": [
+      "Ouvrir à la caserne ; trois villageois peuvent aller au bois car Lancastre a plus de moutons",
+      "Chasser l'adversaire de l'or avec les lanciers",
+      "S'il fait lui aussi une caserne, ne jamais couper la production de lanciers",
+      "Ramener les lanciers blessés se soigner, ne pas les perdre",
+      "Passer l'âge puis faire des yeomen : face à beaucoup de lanciers, il ne viendra pas en cavalerie"
+    ],
+    "fr": "Contre Sengoku, un rush lanciers à l'âge sombre est efficace. Si l'adversaire répond par des lanciers, continuer à en produire car on est devant, soigner ses unités, puis passer aux yeomen.",
+    "en": "Against Sengoku, a dark age spearman rush works. If he answers with spearmen, keep producing yours since you are ahead, heal your units, then switch to yeomen.",
+    "tags": [
+      "daimyos sengoku",
+      "lancier",
+      "yeoman",
+      "rush caserne"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Lancastre contre Chinois",
+    "context": "Maison de Lancastre contre Chinois, âge sombre à féodal, février 2026",
+    "steps": [
+      "Ne faire que deux ou trois lanciers, juste pour le chasser de l'or",
+      "Ne pas trop investir : les Chinois passent l'âge très vite",
+      "Tuer ses cerfs pour gêner un éventuel jeu de pro scouts",
+      "Faire des hobelars contre ses archers"
+    ],
+    "fr": "Contre les Chinois, un rush caserne rapporte peu car ils passent l'âge très vite. Deux ou trois lanciers suffisent pour le gêner sur l'or, puis hobelars contre ses archers.",
+    "en": "Against Chinese, a barracks rush gains little since they age up very fast. Two or three spearmen are enough to bother his gold, then hobelars against his archers.",
+    "tags": [
+      "chinois",
+      "lancier",
+      "hobelar",
+      "pro scouts"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Lancastre contre Abbassides à Maison de la sagesse éloignée",
+    "context": "Maison de Lancastre contre Abbassides, âge sombre à féodal, février 2026",
+    "steps": [
+      "Envoyer des lanciers sur son or pour retarder son deuxième centre-ville",
+      "Ne pas perdre ses lanciers : juste le rendre inactif",
+      "Brûler la Maison de la sagesse si elle est loin de sa base, sans béliers",
+      "Passer aux yeomen et prendre les améliorations militaires avant celles d'économie tant que la pression marche",
+      "S'il masse les archers, passer aux hobelars et attaquer d'un coup"
+    ],
+    "fr": "Contre un Abbasside qui vise un deuxième centre-ville, des lanciers sur son or le retardent fortement. Une Maison de la sagesse posée loin se brûle sans siège ; ensuite yeomen, puis hobelars contre une masse d'archers.",
+    "en": "Against an Abbasid aiming for a second TC, spearmen on his gold delay him heavily. A far-away House of Wisdom can be torched without siege; then yeomen, then hobelars against mass archers.",
+    "tags": [
+      "abbassides",
+      "lancier",
+      "yeoman",
+      "hobelar",
+      "maison de la sagesse"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Construire des maisons en continu",
+    "context": "Maison de Lancastre, féodal, février 2026",
+    "steps": [],
+    "fr": "Avec Lancastre, la production est si forte qu'il faut construire des maisons très souvent, presque en permanence, pour ne pas être bloqué en population.",
+    "en": "With Lancaster, production is so strong that you must build houses very often, almost constantly, to avoid being pop-capped.",
+    "tags": [
+      "maison",
+      "population"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Face à un jeu confus, attaquer",
+    "context": "Maison de Lancastre, féodal, février 2026",
+    "steps": [],
+    "fr": "Quand on ne comprend pas ce que fait l'adversaire, ne pas se laisser déstabiliser : le plus simple est d'aller l'attaquer.",
+    "en": "When you do not understand what the enemy is doing, do not get confused: the simplest answer is to go attack him.",
+    "tags": [
+      "mentalité",
+      "pression"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "091ckVcwzU0",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Un rush subi retarde aussi l'adversaire",
+    "context": "Maison de Lancastre, âge sombre, février 2026",
+    "steps": [],
+    "fr": "Un rush caserne ou samouraï retarde ton manoir et ton or, mais l'adversaire s'est retardé lui aussi : rien de grave tant qu'on ne perd pas de villageois.",
+    "en": "A barracks or samurai rush delays your manor and gold, but it also delayed the enemy: no big deal as long as you lose no villagers.",
+    "tags": [
+      "rush caserne",
+      "mentalité"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "RiyOSRAAaBw",
+    "channel": "Beastyqt",
+    "kind": "build",
+    "title": "Templiers 2 centres-villes",
+    "context": "Templiers, âge sombre à féodal, janvier 2026",
+    "steps": [
+      "Ne pas passer l'âge à 13 villageois : monter à 15 ou 16 car le passage d'âge coûte trois villageois",
+      "Quand l'or nécessaire est miné, sortir les villageois de l'or pour le bois et la pierre",
+      "Faire un dépôt forcé de nourriture puis passer l'âge",
+      "Pendant le passage d'âge, aucun villageois n'est nécessaire sur la nourriture du centre-ville",
+      "Remettre des villageois sur la nourriture avant la fin pour la double production",
+      "Poser le deuxième centre-ville, idéalement près de la pierre (vers 4:15 au plus tôt)"
+    ],
+    "fr": "Avec les Templiers, retarder le premier passage d'âge à 15 ou 16 villageois puis poser vite un deuxième centre-ville. Il faut penser à remettre des villageois sur la nourriture pour alimenter les deux centres-villes.",
+    "en": "With Templars, delay the first age-up to 15 or 16 villagers, then quickly drop a second town center. Remember to put villagers back on food to feed both TCs.",
+    "tags": [
+      "2 centres-villes",
+      "build",
+      "pierre"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "RiyOSRAAaBw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Templiers : rester au féodal seulement avec des archers",
+    "context": "Templiers, féodal, janvier 2026",
+    "steps": [],
+    "fr": "Chez les Templiers, 20 % du bois récolté rapporte aussi de la nourriture. Rester au féodal n'est rentable qu'en produisant des archers, donc avec beaucoup de villageois au bois ; avec seulement des unités d'or, on se retrouve trois villageois derrière.",
+    "en": "For Templars, 20% of wood gathered also comes as food. Staying in feudal only pays off if you produce archers, with many villagers on wood; with only gold units you end up three villagers behind.",
+    "tags": [
+      "bois",
+      "économie",
+      "archer"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "RiyOSRAAaBw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Choisir les commanderies",
+    "context": "Templiers, féodal à impérial, janvier 2026",
+    "steps": [],
+    "fr": "Au féodal, les Hospitaliers sont le choix standard (villageois plus solides et un peu plus rapides) ; le Royaume de France est sorti du méta ; la Principauté d'Antioche donne +1 dégât aux lanciers et cavaliers. Au château, les arbalétriers génois remplacent les canonniers que les Templiers n'ont pas. En impérial, le Royaume de Pologne est le plus fort.",
+    "en": "In feudal, Hospitallers are the standard pick (tougher, slightly faster villagers); Kingdom of France fell out of the meta; Principality of Antioch gives +1 damage to spearmen and horsemen. In castle, Genoese crossbowmen replace the handcannoneers Templars lack. In imperial, Kingdom of Poland is the strongest.",
+    "tags": [
+      "commanderie",
+      "hospitaliers",
+      "antioche",
+      "arbalétrier génois",
+      "pologne"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "RiyOSRAAaBw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Les arbalétriers génois contrent l'infanterie",
+    "context": "Templiers, châteaux, janvier 2026",
+    "steps": [],
+    "fr": "Les arbalétriers génois contrent l'infanterie, pas les unités blindées en général. Contre des samouraïs, ils frappent très fort (environ 30 dégâts par tir).",
+    "en": "Genoese crossbowmen counter infantry, not armored units in general. Against samurai they hit very hard (around 30 damage per shot).",
+    "tags": [
+      "arbalétrier génois",
+      "samouraï",
+      "infanterie"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "RiyOSRAAaBw",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Templiers contre Sengoku",
+    "context": "Templiers contre Daimyos Sengoku, féodal à châteaux, janvier 2026",
+    "steps": [
+      "Jouer 2 centres-villes et murer la base",
+      "Ouvrir à la caserne plutôt qu'en cavaliers, la cavalerie Sengoku étant très forte",
+      "Fouiller la carte pour chasser les yatai cachés",
+      "Contre les samouraïs, passer hommes d'armes puis arbalétriers génois",
+      "Construire un monastère et protéger les reliques avec l'armée",
+      "Ajouter les forteresses une par une sans arrêter la production"
+    ],
+    "fr": "Contre Sengoku, deux centres-villes derrière des murs, caserne plutôt que cavaliers, et chasse aux yatai cachés. Hommes d'armes et arbalétriers génois répondent aux samouraïs.",
+    "en": "Against Sengoku, two TCs behind walls, barracks rather than horsemen, and hunt the hidden yatai. Men-at-arms and Genoese crossbowmen answer samurai.",
+    "tags": [
+      "daimyos sengoku",
+      "yatai",
+      "arbalétrier génois",
+      "homme d'armes",
+      "samouraï"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "RiyOSRAAaBw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Forteresses : d'abord en sécurité, puis s'étendre",
+    "context": "Templiers, châteaux à impérial, janvier 2026",
+    "steps": [],
+    "fr": "Ne pas poser la première forteresse au milieu de la carte ou sur un site sacré : d'abord protéger ses fermes, son or et sa pierre, puis s'étendre forteresse après forteresse. Quand on est devant, inutile de prendre des risques.",
+    "en": "Do not put the first fortress in the middle of the map or on a sacred site: protect your farms, gold and stone first, then expand one fortress at a time. When ahead, there is no need to take risks.",
+    "tags": [
+      "forteresse",
+      "placement",
+      "défense"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "RiyOSRAAaBw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Chevaliers hospitaliers : soin hors combat",
+    "context": "Templiers, châteaux, janvier 2026",
+    "steps": [],
+    "fr": "Les chevaliers hospitaliers apportent du soin hors combat : utiles dans une armée qui alterne combats et pauses, surtout au château et en impérial.",
+    "en": "Hospitaller knights provide out-of-combat healing, useful in an army that alternates fights and pauses, especially in castle and imperial.",
+    "tags": [
+      "chevalier hospitalier",
+      "soin"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "RiyOSRAAaBw",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "Double écurie ayyoubide : ne pas faire double caserne",
+    "context": "Templiers contre Ayyoubides, féodal, janvier 2026",
+    "steps": [],
+    "fr": "Une double écurie ayyoubide ne veut pas dire masse de cavaliers : ce peut être cavaliers et pillards du désert. Répondre par caserne et champ de tir, et n'ajouter une deuxième caserne que s'il s'engage vraiment en cavaliers.",
+    "en": "An Ayyubid double stable does not mean mass horsemen: it can be horsemen plus desert raiders. Answer with barracks plus archery range, and only add a second barracks if he really commits to horsemen.",
+    "tags": [
+      "ayyoubides",
+      "écurie",
+      "pillard du désert",
+      "lancier",
+      "archer"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "RiyOSRAAaBw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Quand ne pas faire de pèlerins",
+    "context": "Templiers, féodal, janvier 2026",
+    "steps": [],
+    "fr": "Les pèlerins se font facilement tuer : les retarder face à une double écurie, et ne pas en ouvrir contre les Français, dont les chevaliers les attraperont. Changer leur trajet vers le côté le plus sûr quand l'armée adverse bouge.",
+    "en": "Pilgrims are easy to snipe: delay them against a double stable, and do not open them against French, whose knights will catch them. Switch their route to the safer side when the enemy army moves.",
+    "tags": [
+      "pèlerin",
+      "or",
+      "français"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "RiyOSRAAaBw",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Templiers contre Ayyoubides qui passent au château",
+    "context": "Templiers contre Ayyoubides, féodal à châteaux, janvier 2026",
+    "steps": [
+      "Rester sur 2 centres-villes et garder les unités près de la base tant que les pillards du désert rôdent",
+      "Quand il passe l'âge, pousser sur son or pour le priver d'or",
+      "Passer soi-même au château et murer",
+      "Poser tôt une forteresse sur la zone exposée",
+      "Alterner lanciers lourds et lanciers normaux selon qu'il fait arbalétriers ou archers"
+    ],
+    "fr": "Contre les Ayyoubides, contre-pousser sur leur or pendant leur passage d'âge les laisse sans or au château. Une forteresse précoce sécurise la zone exposée, et l'alternance lanciers lourds / normaux complique ses réponses.",
+    "en": "Against Ayyubids, counter-pushing their gold during their age-up leaves them without gold in castle. An early fortress secures the exposed area, and switching between heavy and regular spearmen complicates his answers.",
+    "tags": [
+      "ayyoubides",
+      "lancier lourd",
+      "forteresse",
+      "or"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "RiyOSRAAaBw",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Templiers contre Macédoniens : caserne et rush de tour",
+    "context": "Templiers contre Macédoniens, âge sombre à féodal, janvier 2026",
+    "steps": [
+      "Ouvrir à la caserne avec cinq lanciers (utiles contre l'Hippodrome ou pour priver d'or un rush château)",
+      "Envoyer tôt un villageois poser une tour sur un or avancé avec baies et cerfs",
+      "Améliorer la tour si elle prive l'adversaire de beaucoup de ressources",
+      "Après le rush, envoyer le villageois couper l'arbre le plus proche : il n'a pas besoin de dépôt",
+      "Rester au féodal avec masse d'archers et lanciers, beaucoup de villageois au bois"
+    ],
+    "fr": "Contre les Macédoniens, une ouverture caserne suivie d'une tour sur un or avancé les force à rester au féodal. On joue alors masse d'archers avec lanciers, idéal pour le bonus de bois des Templiers.",
+    "en": "Against Macedonians, a barracks opening followed by a tower on a forward gold forces them to stay in feudal. Then play mass archers with spearmen, ideal for the Templar wood bonus.",
+    "tags": [
+      "macédoniens",
+      "lancier",
+      "tour",
+      "rush de tours",
+      "archer"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "RiyOSRAAaBw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Les sergents détruisent les tours",
+    "context": "Templiers, féodal, janvier 2026",
+    "steps": [],
+    "fr": "Les sergents attaquent à distance mais infligent des dégâts de mêlée : une tour ne réduit pas leurs dégâts. Cinq ou six sergents suffisent à casser une tour posée pour protéger un passage au château, sans béliers.",
+    "en": "Serjeants attack from range but deal melee damage, so towers do not reduce it. Five or six serjeants are enough to break a tower protecting a castle rush, no rams needed.",
+    "tags": [
+      "sergent",
+      "tour",
+      "siège"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "RiyOSRAAaBw",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Contre les gardes varangiennes",
+    "context": "Templiers contre Macédoniens, féodal à châteaux, janvier 2026",
+    "steps": [
+      "Faire une masse d'archers et kiter les gardes varangiennes",
+      "Combattre avant qu'elles aient leur deuxième amélioration d'armure",
+      "Attaquer deux côtés à la fois car elles sont lentes",
+      "Une fois très blindées, passer au château avec hommes d'armes puis arbalétriers"
+    ],
+    "fr": "Les gardes varangiennes résistent aux archers, mais une grosse masse d'archers peut les kiter longtemps car elles sont lentes. Il faut frapper avant leur armure +2, puis passer aux hommes d'armes et arbalétriers au château.",
+    "en": "Varangian Guards resist archers, but a large archer mass can kite them for a long time since they are slow. Strike before their +2 armor, then switch to men-at-arms and crossbows in castle.",
+    "tags": [
+      "garde varangienne",
+      "archer",
+      "arbalétrier",
+      "homme d'armes"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "RiyOSRAAaBw",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Templiers contre Tughlaq aux éléphants pillards",
+    "context": "Templiers contre Dynastie Tughlaq, féodal à impérial, janvier 2026",
+    "steps": [
+      "Prendre les Hospitaliers plutôt que les chevaliers, qui perdent contre les éléphants pillards",
+      "Jouer 3 centres-villes avec sauf-conduit si l'adversaire ne presse pas",
+      "Faire une caserne et améliorer les tours ; garnisonner pour tirer sur ses archers",
+      "Passer au château et produire des lanciers lourds",
+      "Mélanger lanciers lourds et archers, et améliorer les lanciers normaux pour alterner face aux arbalétriers",
+      "En impérial, la cavalerie Szlachta bat les éléphants pillards"
+    ],
+    "fr": "Contre Tughlaq en éléphants pillards, éviter les chevaliers templiers, jouer très économique derrière tours et lanciers, puis lanciers lourds mêlés d'archers. En fin de partie, la cavalerie Szlachta domine les éléphants.",
+    "en": "Against Tughlaq raider elephants, avoid Templar knights, play greedy behind towers and spearmen, then heavy spearmen mixed with archers. Late game, Szlachta cavalry beats the elephants.",
+    "tags": [
+      "tughlaq",
+      "éléphant pillard",
+      "lancier lourd",
+      "szlachta",
+      "3 centres-villes"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "RiyOSRAAaBw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Fin de partie templière",
+    "context": "Templiers, impérial, janvier 2026",
+    "steps": [],
+    "fr": "Avec leurs forteresses et pèlerins, les Templiers ont le meilleur revenu d'or : jouer cavalerie Szlachta et arbalétriers génois. Les béliers ne coûtent que 150 bois, et sans bombarde il faut améliorer les trébuchets.",
+    "en": "With fortresses and pilgrims, Templars have the best gold income: play Szlachta cavalry and Genoese crossbowmen. Rams cost only 150 wood, and with no bombards you should upgrade trebuchets.",
+    "tags": [
+      "szlachta",
+      "arbalétrier génois",
+      "bélier",
+      "trébuchet",
+      "forteresse"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "RiyOSRAAaBw",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Templiers contre Français",
+    "context": "Templiers contre Français, âge sombre à châteaux, janvier 2026",
+    "steps": [
+      "Jouer 2 centres-villes : en 1 seul, on prend vite 15 villageois de retard",
+      "Ne pas faire de double éclaireur et pas de pèlerins tôt",
+      "Prendre la Principauté d'Antioche pour une compo lanciers et cavaliers",
+      "Murer pour forcer ses chevaliers à faire de longs détours, ajouter une tour",
+      "Garder les bâtiments de production à l'abri",
+      "Couper ses renforts et prendre son armée en sandwich ; viser ses archers avec le centre-ville",
+      "Contre-attaquer avec les cavaliers, puis lanciers lourds et frères templiers en attaque-déplacement"
+    ],
+    "fr": "Contre les Français, jouer 2 centres-villes car leur centre-ville produit plus vite. Murer, défendre, couper les renforts, puis contre-attaquer avec une composition mêlée qu'on n'a pas besoin de microgérer.",
+    "en": "Against French, play 2 TCs because their TC produces faster. Wall, defend, cut reinforcements, then counterattack with a melee composition that needs no micro.",
+    "tags": [
+      "français",
+      "chevalier",
+      "lancier",
+      "cavalier",
+      "frère templier",
+      "antioche"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "RiyOSRAAaBw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Pas de chevaliers confrères contre des chevaliers au féodal",
+    "context": "Templiers, féodal, janvier 2026",
+    "steps": [],
+    "fr": "Contre une civilisation qui a des chevaliers au féodal, ne pas jouer les chevaliers confrères (commanderie Royaume de France) : les siens sont meilleurs, se soignent et choisissent leurs combats.",
+    "en": "Against a civ with feudal knights, do not play Chevalier Confrères (Kingdom of France commandery): theirs are better, heal and pick their fights.",
+    "tags": [
+      "chevalier confrère",
+      "royaume de france",
+      "français"
+    ],
+    "level": "mid",
+    "verif": "corrige"
+  },
+  {
+    "video": "RiyOSRAAaBw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Sauf-conduit avant le deuxième centre-ville",
+    "context": "Templiers, féodal, janvier 2026",
+    "steps": [],
+    "fr": "Variante : prendre le sauf-conduit avant le deuxième centre-ville. Cela retarde le centre-ville de 300 ressources mais lance l'or des pèlerins. À réserver aux adversaires passifs (Abbassides par exemple), pas aux Français.",
+    "en": "Variant: get safe passage before the second TC. It delays the TC by 300 resources but starts pilgrim gold. Keep it for passive opponents (Abbasids for example), not French.",
+    "tags": [
+      "sauf-conduit",
+      "pèlerin",
+      "2 centres-villes"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "RiyOSRAAaBw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Finir une partie qui traîne",
+    "context": "Templiers, châteaux, janvier 2026",
+    "steps": [],
+    "fr": "Si l'adversaire ne veut pas abandonner, poser une forteresse avancée, construire un atelier de siège et raser ses bâtiments.",
+    "en": "If the opponent will not concede, place a forward fortress, build a siege workshop and raze his buildings.",
+    "tags": [
+      "forteresse",
+      "siège",
+      "fin de partie"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "yw_MLjdrZAw",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Ayyoubides contre civilisations à chevaliers",
+    "context": "Ayyoubides contre Français, âge sombre à châteaux, janvier 2026",
+    "steps": [
+      "Mettre sept villageois sur les baies pour les finir avant le premier chevalier",
+      "Garder 50 pierre pour une tour défensive (ne pas la sauter contre les Français)",
+      "Passer l'âge avec l'aile des derviches",
+      "Vérifier si l'adversaire fait pro scouts ou masse de chevaliers",
+      "S'il s'engage en chevaliers, passer l'aile militaire et produire pillards du désert",
+      "Ne pas rester au féodal : finir par le château"
+    ],
+    "fr": "Contre une civilisation à chevaliers, deux options : château rapide, ou pillards du désert après l'aile des derviches puis château. L'aile militaire n'est bonne que contre des civilisations très cavalerie comme les Français ou les Rus.",
+    "en": "Against a knight civ, two options: fast castle, or desert raiders after the dervish wing then castle. The military wing is only good against very cavalry-heavy civs like French or Rus.",
+    "tags": [
+      "français",
+      "chevalier",
+      "pillard du désert",
+      "derviche",
+      "aile militaire"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "yw_MLjdrZAw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Âge d'or : seulement si on produit des unités",
+    "context": "Ayyoubides, féodal, janvier 2026",
+    "steps": [],
+    "fr": "Si l'on file au château sans faire d'unités, sauter l'âge d'or. Si l'on produit des unités au féodal, le prendre.",
+    "en": "If you rush castle without units, skip the Golden Age. If you produce units in feudal, get it.",
+    "tags": [
+      "âge d'or",
+      "rush château"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "yw_MLjdrZAw",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "Pro scouts ou masse de chevaliers ?",
+    "context": "Ayyoubides contre Français, féodal, janvier 2026",
+    "steps": [],
+    "fr": "Après le premier chevalier, regarder l'unité suivante : un éclaireur signale des pro scouts, un deuxième chevalier une masse de chevaliers. On peut aussi compter les villageois sur l'or.",
+    "en": "After the first knight, watch the next unit: a scout means pro scouts, a second knight means mass knights. You can also count villagers on gold.",
+    "tags": [
+      "chevalier",
+      "pro scouts",
+      "scouting"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "yw_MLjdrZAw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Derviche contre un chevalier harceleur",
+    "context": "Ayyoubides contre Français, féodal, janvier 2026",
+    "steps": [],
+    "fr": "Un derviche peut soigner les villageois plus vite qu'un seul chevalier ne les abîme. Quand deux ou trois chevaliers arrivent, rentrer sous le centre-ville.",
+    "en": "A dervish can heal villagers faster than a single knight damages them. When two or three knights arrive, retreat under the town center.",
+    "tags": [
+      "derviche",
+      "chevalier",
+      "soin",
+      "villageois"
+    ],
+    "level": "mid",
+    "verif": "douteux"
+  },
+  {
+    "video": "yw_MLjdrZAw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Aile militaire : béliers montés et reliques",
+    "context": "Ayyoubides, féodal, janvier 2026",
+    "steps": [],
+    "fr": "Avec l'aile militaire, la cavalerie peut construire des béliers et les pillards du désert arrivent gratuitement : on prend les reliques tranquillement. Inutile de paniquer pour miner de l'or, les reliques en donnent.",
+    "en": "With the military wing, cavalry can build rams and desert raiders come for free, so you can take relics calmly. No need to panic about mining gold, relics provide it.",
+    "tags": [
+      "aile militaire",
+      "bélier",
+      "pillard du désert",
+      "relique"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "yw_MLjdrZAw",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "Masse de chevaliers : lanciers devant",
+    "context": "Ayyoubides contre Français, féodal, janvier 2026",
+    "steps": [],
+    "fr": "Quand l'adversaire s'engage à fond en chevaliers (jusqu'au monument qui les renforce), passer aux lanciers en première ligne et utiliser les pillards du désert comme archers derrière.",
+    "en": "When the enemy fully commits to knights (up to the landmark that buffs them), switch to spearmen as frontline and use desert raiders as archers behind.",
+    "tags": [
+      "chevalier",
+      "lancier",
+      "pillard du désert"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "yw_MLjdrZAw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Vendre au marché pour les améliorations",
+    "context": "Ayyoubides, féodal, janvier 2026",
+    "steps": [],
+    "fr": "Quand on est en bonne position mais à court d'or, vendre du bois ou de la nourriture au marché pour lancer les améliorations militaires sans attendre.",
+    "en": "When you are in a good spot but short on gold, sell wood or food at the market to start military upgrades right away.",
+    "tags": [
+      "marché",
+      "or",
+      "amélioration"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "yw_MLjdrZAw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Toujours des derviches avec l'armée",
+    "context": "Ayyoubides, féodal à châteaux, janvier 2026",
+    "steps": [],
+    "fr": "Toujours accompagner l'armée de derviches, surtout après l'aile des derviches : leur soin de zone change l'issue des combats et permet d'accepter des échanges.",
+    "en": "Always bring dervishes with your army, especially after the dervish wing: their area healing swings fights and lets you accept trades.",
+    "tags": [
+      "derviche",
+      "soin"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "yw_MLjdrZAw",
+    "channel": "Beastyqt",
+    "kind": "plan",
+    "title": "Ayyoubides contre Maliens : féodal agressif",
+    "context": "Ayyoubides contre Maliens, âge sombre à châteaux, janvier 2026",
+    "steps": [
+      "Commencer par les cerfs avancés, garder les baies proches pour plus tard",
+      "Passer l'âge avec l'aile économique (croissance) : trois villageois et 50 nourriture de plus par buisson",
+      "Lancer le passage d'âge d'abord, prendre les améliorations ensuite",
+      "Faire une écurie, puis deux écuries et deux champs de tir",
+      "Brûler la mine adverse et construire un bélier",
+      "Pour passer l'âge, mettre les villageois du bois sur l'or puis les remettre au bois",
+      "Au château, ajouter des mangonneaux contre ses unités à distance"
+    ],
+    "fr": "Contre les Maliens, il ne faut pas les laisser développer leur élevage tranquillement. Une ouverture agressive avec l'aile économique, cavaliers et archers, en brûlant la mine, peut finir la partie au féodal.",
+    "en": "Against Malians, do not let them boom on cattle in peace. An aggressive opening with the economic wing, horsemen and archers, torching the mine, can end the game in feudal.",
+    "tags": [
+      "maliens",
+      "aile économique",
+      "cavalier",
+      "archer",
+      "mangonneau"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "yw_MLjdrZAw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Pas de pillards du désert contre les javelots maliens",
+    "context": "Ayyoubides contre Maliens, féodal, janvier 2026",
+    "steps": [],
+    "fr": "On peut être tenté de faire des pillards du désert contre les sofas, mais ils comptent comme unités à distance et fondent face aux lanceurs de javelot.",
+    "en": "You may be tempted to make desert raiders against sofas, but they count as ranged units and melt to javelin throwers.",
+    "tags": [
+      "pillard du désert",
+      "sofa",
+      "lanceur de javelot",
+      "maliens"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "yw_MLjdrZAw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Charger avec les lanciers à dos de chameau",
+    "context": "Ayyoubides, châteaux, janvier 2026",
+    "steps": [],
+    "fr": "La charge des lanciers à dos de chameau fait d'autant plus de dégâts qu'elle part de loin. Charger soi-même et éviter de recevoir la charge de la cavalerie adverse.",
+    "en": "Camel lancer charges deal more damage the longer the distance travelled. Charge yourself and avoid receiving the enemy cavalry's charge.",
+    "tags": [
+      "lancier à dos de chameau",
+      "charge",
+      "cavalerie"
+    ],
+    "level": "mid",
+    "verif": "corrige"
+  },
+  {
+    "video": "yw_MLjdrZAw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Contre-attaqué loin de chez soi : continuer",
+    "context": "Ayyoubides, châteaux, janvier 2026",
+    "steps": [],
+    "fr": "Si l'adversaire attaque ta base alors que ton armée est loin, rentrer arrive trop tard : les pertes sont déjà faites. Mieux vaut continuer l'attaque de son côté et faire plus de dégâts que lui.",
+    "en": "If the enemy hits your base while your army is far away, going back arrives too late: the losses already happened. Better keep attacking on his side and out-damage him.",
+    "tags": [
+      "contre-attaque",
+      "échange de bases"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "yw_MLjdrZAw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "La tour du sultan contre la mêlée",
+    "context": "Ayyoubides, châteaux, janvier 2026",
+    "steps": [],
+    "fr": "La tour du sultan bloque beaucoup d'unités de mêlée. On peut lui donner une cible en file d'attente : elle continue à tirer sur les unités autour pendant qu'elle avance.",
+    "en": "The Tower of the Sultan blocks a lot of melee units. You can shift-queue a target for it: it keeps shooting nearby units while moving there.",
+    "tags": [
+      "tour du sultan",
+      "siège",
+      "mêlée"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "yw_MLjdrZAw",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Ayyoubides contre Sengoku",
+    "context": "Ayyoubides contre Daimyos Sengoku, féodal à châteaux, janvier 2026",
+    "steps": [
+      "Construire une écurie puis passer au château derrière",
+      "Envoyer un cavalier par yatai pour les rendre inactifs, pas forcément pour les tuer",
+      "Retenir où chaque yatai a été vu",
+      "Passer l'aile militaire",
+      "Jouer lanciers à dos de chameau pour harceler et pillards du désert contre les samouraïs montés",
+      "Attention : la cavalerie yari a un bonus contre la cavalerie",
+      "Prendre les arbalétriers plus tard s'il a beaucoup investi en cavalerie yari"
+    ],
+    "fr": "Contre Sengoku, quelques cavaliers qui chassent les yatai le mettent sur la défensive pendant le passage au château. Le but n'est pas de tuer les yatai, très résistants, mais de les rendre inactifs.",
+    "en": "Against Sengoku, a few horsemen chasing yatai put him on the defensive while you go castle. The goal is not to kill the very tanky yatai but to make them idle.",
+    "tags": [
+      "daimyos sengoku",
+      "yatai",
+      "cavalier",
+      "lancier à dos de chameau",
+      "pillard du désert",
+      "samouraï monté"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "yw_MLjdrZAw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Récolter devant, près de l'armée",
+    "context": "Ayyoubides, châteaux, janvier 2026",
+    "steps": [],
+    "fr": "Récolter la nourriture à l'avant semble risqué, mais c'est souvent le plus sûr si le point de ralliement de l'armée est là : une partie de l'armée y est presque toujours.",
+    "en": "Gathering food at the front looks risky, but it is often the safest if your army's rally point is there: part of the army is almost always nearby.",
+    "tags": [
+      "point de ralliement",
+      "économie"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "yw_MLjdrZAw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Quand prendre l'aile industrielle",
+    "context": "Ayyoubides, féodal à châteaux, janvier 2026",
+    "steps": [],
+    "fr": "L'aile industrielle se justifie quand on passe vite au château mais que l'adversaire (Byzantins par exemple) t'a chassé de l'or : on vend le bois et la pierre pour obtenir 700 à 800 or et repousser l'adversaire.",
+    "en": "The industry wing makes sense when you rush castle but the enemy (Byzantines for example) pushed you off gold: sell wood and stone to get 700 to 800 gold and push him back.",
+    "tags": [
+      "aile industrielle",
+      "or",
+      "marché"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "yw_MLjdrZAw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Carte hybride : quai pas cher et second quai",
+    "context": "Ayyoubides contre Daimyos Sengoku, carte hybride, janvier 2026",
+    "steps": [],
+    "fr": "Le quai ayyoubide ne coûte que 75 bois. Si l'adversaire fait une caserne pour attaquer le quai, en construire un deuxième ailleurs qu'il ne connaît pas et continuer à passer l'âge normalement.",
+    "en": "The Ayyubid dock costs only 75 wood. If the enemy builds a barracks to attack your dock, build a second one elsewhere he does not know about and keep aging up normally.",
+    "tags": [
+      "quai",
+      "bateau de pêche",
+      "carte hybride"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "yw_MLjdrZAw",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Contre samouraïs montés et canonniers",
+    "context": "Ayyoubides contre Daimyos Sengoku, châteaux à impérial, janvier 2026",
+    "steps": [
+      "Construire vite des champs de tir pour des arbalétriers contre les samouraïs montés",
+      "Ajouter des tours pour freiner le harcèlement",
+      "Pousser un seul côté plutôt que courir d'un côté à l'autre",
+      "Passer ensuite à cavaliers et arbalétriers contre ses canonniers",
+      "Avancer un peu puis kiter en reculant",
+      "Pendant le passage d'âge, tuer les villageois sur les yatai"
+    ],
+    "fr": "Contre des samouraïs montés, les arbalétriers sont la réponse ; quand l'adversaire ajoute des canonniers, ajouter des cavaliers. Tuer les villageois qui travaillent sur les yatai oblige l'adversaire à les réaffecter à la main.",
+    "en": "Against mounted samurai, crossbows are the answer; when he adds handcannoneers, add horsemen. Killing villagers working the yatai forces him to reassign them manually.",
+    "tags": [
+      "samouraï monté",
+      "arbalétrier",
+      "cavalier",
+      "canonnier",
+      "yatai"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "yw_MLjdrZAw",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Ayyoubides contre pro scouts chinois",
+    "context": "Ayyoubides contre Chinois, féodal à châteaux, janvier 2026",
+    "steps": [
+      "Passer l'âge vite avec l'aile des derviches et construire une écurie",
+      "Faire deux ou trois pillards du désert pour harceler",
+      "Frapper ses bâtiments de dépôt pour l'obliger à réparer",
+      "Bloquer ses cavaliers avec le derviche (ils ont un bonus contre les pillards)",
+      "S'il sort des archers, arrêter les pillards",
+      "Prendre l'aile industrielle, poser des tours et beaucoup de bâtiments de production",
+      "Prendre le site sacré du milieu et produire des lanciers à dos de chameau"
+    ],
+    "fr": "Contre des pro scouts, quelques pillards du désert soutenus par un derviche forcent l'adversaire à produire et ralentissent son jeu. On arrête dès qu'il sort des archers, puis château, site sacré et lanciers à dos de chameau.",
+    "en": "Against pro scouts, a few desert raiders backed by a dervish force the enemy to make units and slow him down. Stop as soon as he makes archers, then castle, sacred site and camel lancers.",
+    "tags": [
+      "chinois",
+      "pro scouts",
+      "pillard du désert",
+      "derviche",
+      "lancier à dos de chameau"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "yw_MLjdrZAw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Commencer sur les baies évite le retour des moutons",
+    "context": "Ayyoubides, âge sombre, janvier 2026",
+    "steps": [],
+    "fr": "Les Ayyoubides commencent sur les baies : l'éclaireur n'a pas besoin de ramener tôt les moutons au centre-ville et peut continuer à explorer, contrairement aux Français par exemple.",
+    "en": "Ayyubids start on berries, so the scout does not need to bring sheep home early and can keep exploring, unlike French for example.",
+    "tags": [
+      "baies",
+      "moutons",
+      "éclaireur"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "yw_MLjdrZAw",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Pas de 2 centres-villes avec les Ayyoubides",
+    "context": "Ayyoubides, janvier 2026",
+    "steps": [],
+    "fr": "Le meilleur style ayyoubide reste le passage rapide au château. Jouer 2 centres-villes avec eux est déconseillé.",
+    "en": "The best Ayyubid style remains fast castle. Playing 2 TCs with them is not recommended.",
+    "tags": [
+      "2 centres-villes",
+      "rush château"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "5UV6blktgxY",
+    "channel": "Beastyqt",
+    "kind": "build",
+    "title": "Build standard byzantin",
+    "context": "Byzantins, âge sombre à féodal, janvier 2026",
+    "steps": [
+      "Trois villageois sur la pierre, puis un sur l'or, le reste sur la nourriture jusqu'au passage d'âge",
+      "Garder les trois sur la pierre jusqu'à cinq citernes",
+      "Poser les citernes sur les baies ou sur des amas de ressources",
+      "Passer l'âge avec quatre villageois si l'on veut un timing, avec trois sinon pour économiser"
+    ],
+    "fr": "Le build byzantin standard repose sur la pierre pour les citernes puis un passage d'âge sans risque. On passe l'âge un peu plus vite si l'on vise une pression, plus lentement sinon.",
+    "en": "The standard Byzantine build relies on stone for cisterns then a safe age-up. Age up a bit faster if you plan pressure, slower otherwise.",
+    "tags": [
+      "citerne",
+      "pierre",
+      "build"
+    ],
+    "level": "mid",
+    "verif": "corrige"
+  },
+  {
+    "video": "5UV6blktgxY",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Deux aqueducs différents sur deux bâtiments",
+    "context": "Byzantins, féodal, janvier 2026",
+    "steps": [],
+    "fr": "Placer un bâtiment de production sous l'effet Dialecticus et l'autre sous Conscriptio pour avoir à la fois la vitesse des améliorations et celle de production. Dialecticus agit aussi sur moulin, camp de bûcheron et camp minier pour accélérer leurs améliorations.",
+    "en": "Put one production building under Dialecticus and another under Conscriptio to get both faster upgrades and faster production. Dialecticus also affects mill, lumber camp and mining camp to speed their upgrades.",
+    "tags": [
+      "aqueduc",
+      "dialecticus",
+      "conscriptio",
+      "citerne"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "5UV6blktgxY",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Byzantins contre Ayyoubides en château rapide",
+    "context": "Byzantins contre Ayyoubides, féodal à châteaux, janvier 2026",
+    "steps": [
+      "Passer l'âge, faire caserne et maison des mercenaires",
+      "Produire lanciers et lanceurs de javelot (puis chameaux plus tard)",
+      "Chasser l'adversaire de l'or tout de suite pour l'obliger à vendre pierre ou bois",
+      "Poser une tour sur chacun de tes deux buissons de baies pour jouer en sécurité",
+      "Passer au château et jouer cataphractes et javelots"
+    ],
+    "fr": "Les Ayyoubides passent très vite au château, impossible de les punir vraiment : mettre de la pression sur l'or puis passer l'âge à égalité. Lanciers et javelots contrent leurs lanciers à dos de chameau et archers.",
+    "en": "Ayyubids go castle very fast and cannot really be punished: pressure the gold then age up on even terms. Spearmen and javelins counter their camel lancers and archers.",
+    "tags": [
+      "ayyoubides",
+      "lanceur de javelot",
+      "lancier",
+      "cataphracte",
+      "tour"
+    ],
+    "level": "mid",
+    "verif": "corrige"
+  },
+  {
+    "video": "5UV6blktgxY",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "Unités de l'aile gambit : écurie et cataphractes",
+    "context": "Byzantins contre Ayyoubides, féodal à châteaux, janvier 2026",
+    "steps": [],
+    "fr": "Si l'aile gambit ayyoubide sort des unités qui font des dégâts bonus contre la mêlée, faire une écurie et passer aux cataphractes, mais éviter de lancer les cataphractes directement sur ces unités.",
+    "en": "If the Ayyubid gambit wing gives units with bonus damage against melee, build a stable and go cataphracts, but avoid throwing cataphracts straight into those units.",
+    "tags": [
+      "ayyoubides",
+      "aile gambit",
+      "cataphracte"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "5UV6blktgxY",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Les cataphractes battent les lanciers à dos de chameau",
+    "context": "Byzantins contre Ayyoubides, châteaux, janvier 2026",
+    "steps": [],
+    "fr": "Les lanciers à dos de chameau sont censés contrer les cataphractes, mais leurs dégâts sont faibles dans les gros combats : les cataphractes gagnent souvent quand même, et les ghulams ne s'en sortent pas non plus contre eux.",
+    "en": "Camel lancers are supposed to counter cataphracts, but their damage is low in big fights: cataphracts often still win, and ghulams do poorly against them too.",
+    "tags": [
+      "cataphracte",
+      "lancier à dos de chameau",
+      "ghulam"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "5UV6blktgxY",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Partie bizarre : raider et scouter",
+    "context": "Byzantins, féodal à châteaux, janvier 2026",
+    "steps": [],
+    "fr": "Face à un style inconnu, ne pas s'engager : raider et scouter pour comprendre ce que l'adversaire produit, puis choisir la composition. Par exemple, contre lanciers et arbalétriers, préférer les gardes varangiennes aux cataphractes.",
+    "en": "Against an unfamiliar style, do not commit: raid and scout to understand what the enemy makes, then pick your mix. For example, against spearmen and crossbows, prefer Varangian Guards over cataphracts.",
+    "tags": [
+      "scouting",
+      "raid",
+      "garde varangienne",
+      "cataphracte"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "5UV6blktgxY",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Golden Horn Tower et académie militaire",
+    "context": "Byzantins, châteaux, janvier 2026",
+    "steps": [],
+    "fr": "Avec le monument Golden Horn Tower, prendre l'académie militaire pour accélérer la production de ses mercenaires.",
+    "en": "With the Golden Horn Tower landmark, get the military academy to speed up its mercenary production.",
+    "tags": [
+      "golden horn tower",
+      "académie militaire",
+      "mercenaire"
+    ],
+    "level": "mid",
+    "verif": "corrige"
+  },
+  {
+    "video": "5UV6blktgxY",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Byzantins contre Tughlaq",
+    "context": "Byzantins contre Dynastie Tughlaq, féodal à châteaux, janvier 2026",
+    "steps": [
+      "Choisir les lanceurs de javelot plutôt que les longbows : ils mènent aux chameaux qui contrent les éléphants",
+      "Avec la Tour de la victoire, attendre éléphants pillards et archers",
+      "Ajouter une deuxième caserne de lanciers s'il s'engage",
+      "Ne se sentir en sécurité qu'avec huit javelots ou deux lots de mercenaires",
+      "Ajouter des gardes varangiennes au château",
+      "Brûler ses forts, qui ont peu de points de vie"
+    ],
+    "fr": "Contre Tughlaq, lanciers et javelots tiennent les éléphants pillards et les archers ; les javelots ouvrent la voie aux chameaux. Stabiliser l'économie avant de contre-attaquer.",
+    "en": "Against Tughlaq, spearmen and javelins hold raider elephants and archers; javelins lead into camels. Stabilize the economy before counterattacking.",
+    "tags": [
+      "tughlaq",
+      "lanceur de javelot",
+      "lancier",
+      "éléphant pillard",
+      "garde varangienne"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "5UV6blktgxY",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Byzantins : scouter son propre côté",
+    "context": "Byzantins, âge sombre, janvier 2026",
+    "steps": [],
+    "fr": "Les Byzantins ne sont pas agressifs tôt : inutile de connaître vite les ressources adverses. Mieux vaut explorer son propre côté pour bien placer les citernes.",
+    "en": "Byzantines are not aggressive early, so knowing enemy resources quickly is unnecessary. Better scout your own side to place cisterns well.",
+    "tags": [
+      "éclaireur",
+      "citerne",
+      "scouting"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "5UV6blktgxY",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Byzantins contre Macédoniens",
+    "context": "Byzantins contre Macédoniens, âge sombre à châteaux, janvier 2026",
+    "steps": [
+      "Passer l'âge avec trois villageois pour faire plus vite une caserne et des lanciers contre l'Hippodrome",
+      "Prendre Dialecticus sur les camps pour accélérer les améliorations",
+      "Par défaut, choisir les longbows, car l'adversaire peut aller Hippodrome puis gardes varangiennes",
+      "S'il produit des archers, choisir plutôt les javelots",
+      "Utiliser le mur de boucliers pour repousser",
+      "Poser des tours sur les baies extérieures et prendre tôt l'armure à distance face à une forte agression"
+    ],
+    "fr": "Contre les Macédoniens, se préparer à l'Hippodrome avec des lanciers dès l'âge sombre. Les longbows sont le choix par défaut, les javelots si l'adversaire passe aux archers.",
+    "en": "Against Macedonians, prepare for the Hippodrome with dark age spearmen. Longbows are the default pick, javelins if he goes archers.",
+    "tags": [
+      "macédoniens",
+      "hippodrome",
+      "longbow",
+      "lanceur de javelot",
+      "lancier"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "5UV6blktgxY",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Byzantins contre Ayyoubides agressifs au féodal",
+    "context": "Byzantins contre Ayyoubides, féodal, janvier 2026",
+    "steps": [
+      "Murer pour forcer ses unités à faire le tour",
+      "Pousser avec les limitanei sans avoir besoin de les microgérer",
+      "Passer aux longbows pour attaquer",
+      "Viser en priorité les derviches, son gros avantage"
+    ],
+    "fr": "Contre des Ayyoubides qui font des unités au féodal, murer et pousser avec limitanei puis longbows. Tuer les derviches leur retire les soins et les reliques rapides.",
+    "en": "Against Ayyubids making units in feudal, wall and push with limitanei then longbows. Killing the dervishes removes their healing and fast relics.",
+    "tags": [
+      "ayyoubides",
+      "limitanei",
+      "longbow",
+      "derviche",
+      "mur"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "5UV6blktgxY",
+    "channel": "Beastyqt",
+    "kind": "counter",
+    "title": "Byzantins contre Mongols",
+    "context": "Byzantins contre Mongols, âge sombre à féodal, janvier 2026",
+    "steps": [
+      "Savoir que c'est le pire matchup : caserne, rush de tours puis masse d'archers",
+      "Si la carte le permet, murer pour bloquer le villageois qui vient poser la tour",
+      "Faire des lanciers puis des lanceurs de javelot",
+      "Poser des tours pour couvrir les ressources",
+      "Arrêter les limitanei face à une double production d'archers et passer l'âge",
+      "Si la tour est posée : une ou deux casernes, une dizaine de limitanei, activer le bouclier quand ils sont attaqués et casser la tour"
+    ],
+    "fr": "Les Mongols sont le pire matchup des Byzantins à cause de la combinaison rush caserne, rush de tours et masse d'archers. Bloquer le villageois avec des murs, défendre avec tours et javelots, et casser une tour posée avec des limitanei.",
+    "en": "Mongols are the Byzantines' worst matchup due to barracks rush, tower rush and mass archers combined. Wall off the tower villager, defend with towers and javelins, and break a placed tower with limitanei.",
+    "tags": [
+      "mongols",
+      "rush de tours",
+      "limitanei",
+      "lanceur de javelot",
+      "tour"
+    ],
+    "level": "high",
+    "verif": "ok"
+  },
+  {
+    "video": "5UV6blktgxY",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Une citerne qui couvre tout libère une citerne",
+    "context": "Byzantins, âge sombre, janvier 2026",
+    "steps": [],
+    "fr": "Il faut en général trois citernes pour couvrir sa base. Une citerne bien placée qui couvre presque tout en fait gagner une, à poser ailleurs sur la carte.",
+    "en": "You usually need three cisterns to cover your base. A well-placed cistern covering almost everything saves one to place elsewhere on the map.",
+    "tags": [
+      "citerne",
+      "placement"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "5UV6blktgxY",
+    "channel": "Beastyqt",
+    "kind": "reflex",
+    "title": "Double champ de tir en face : plus de limitanei",
+    "context": "Byzantins contre Mongols, féodal, janvier 2026",
+    "steps": [],
+    "fr": "Quand l'adversaire masse des archers avec deux champs de tir, arrêter de produire des limitanei : la nourriture sert mieux à passer l'âge.",
+    "en": "When the enemy masses archers from two archery ranges, stop producing limitanei: the food is better spent aging up.",
+    "tags": [
+      "limitanei",
+      "archer",
+      "passage d'âge"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  },
+  {
+    "video": "5UV6blktgxY",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Harcelé sans perte : la priorité est l'activité des villageois",
+    "context": "Byzantins contre Ayyoubides, féodal, janvier 2026",
+    "steps": [],
+    "fr": "Même si l'adversaire harcèle et semble mieux échanger, la situation reste bonne tant qu'on n'a pas dû poser de tour d'urgence et que les villageois ne restent pas inactifs. C'est le point le plus important avec les Byzantins.",
+    "en": "Even if the enemy harasses and seems to trade better, you are fine as long as you did not need an emergency tower and your villagers are not idle. That is the most important point with Byzantines.",
+    "tags": [
+      "villageois",
+      "harcèlement",
+      "défense"
+    ],
+    "level": "low",
+    "verif": "ok"
+  },
+  {
+    "video": "5UV6blktgxY",
+    "channel": "Beastyqt",
+    "kind": "tip",
+    "title": "Contre Mongols, passer tôt aux fermes",
+    "context": "Byzantins contre Mongols, féodal, janvier 2026",
+    "steps": [],
+    "fr": "Contre les Mongols, on ne pourra en général pas sortir sur la carte pour récolter. Mettre une dizaine de villageois au bois pour construire des fermes petit à petit.",
+    "en": "Against Mongols you usually cannot go out on the map to gather. Put about ten villagers on wood to add farms over time.",
+    "tags": [
+      "mongols",
+      "ferme",
+      "bois"
+    ],
+    "level": "mid",
+    "verif": "ok"
+  }
+]
