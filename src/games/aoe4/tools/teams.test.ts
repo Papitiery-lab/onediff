@@ -108,6 +108,13 @@ describe("plans and armies", () => {
     expect(teamPlan(m, ["rus"]).players[0].usual).toBeNull();
   });
 
+  it("in a team that all hits early, the late civ booms and says why (Jeanne d'Arc keeps attacking)", () => {
+    const plan = teamPlan(m, ["jeanne_darc", "chinese", "scots"], ["english", "french", "mongols"]);
+    expect(plan.players.map((p) => p.role)).toEqual(["pressure", "boom", "pressure"]);
+    expect(plan.players[0].usual).toBeNull();
+    expect(plan.players[1].usualWhy).toBe("team");
+  });
+
   it("falls back to the civ's usual army without an enemy", () => {
     expect(teamPlan(m, ["english"]).players[0].armies[0].units.map((u) => u.id)).toEqual(["longbowman", "man_at_arms", "spearman"]);
   });
