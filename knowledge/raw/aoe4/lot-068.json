@@ -1071,24 +1071,6 @@
   "video": "eexZDylGhDI",
   "channel": "Jeando Tutos",
   "kind": "tip",
-  "title": "Zhu Xi : déposer au moulin et au camp, pas au centre-ville",
-  "context": "Héritage de Zhu Xi, âge sombre et âge 2",
-  "steps": [],
-  "fr": "Un dépôt au centre-ville ne génère pas de taxes et n'est pas supervisé, contrairement au moulin ou au camp de bûcherons supervisés par l'officier (20 % de ressources en plus). Éloigner les moutons du centre-ville et construire vite le camp de bûcherons.",
-  "en": "Dropping at the Town Center generates no taxes and is not supervised, unlike a mill or lumber camp supervised by the officer (20% more resources). Keep sheep away from the Town Center and build the lumber camp early.",
-  "tags": [
-   "officier impérial",
-   "taxes",
-   "moulin",
-   "camp de bûcherons"
-  ],
-  "level": "mid",
-  "verif": "ok"
- },
- {
-  "video": "eexZDylGhDI",
-  "channel": "Jeando Tutos",
-  "kind": "tip",
   "title": "Point de dépôt des éclaireurs en pro scout",
   "context": "Héritage de Zhu Xi (et Chinois), âge 2",
   "steps": [],

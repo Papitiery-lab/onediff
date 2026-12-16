@@ -982,25 +982,6 @@
   "video": "6W4bsLdzlrU",
   "channel": "Jeando Tutos",
   "kind": "tip",
-  "title": "Chinois : déposer dans les camps, pas au centre-ville",
-  "context": "Chinois, toute la partie",
-  "steps": [],
-  "fr": "Déposer dans un moulin ou un camp génère des taxes et peut être supervisé par un officier, contrairement au centre-ville. Placer le moulin à l'arrière de la base pour éviter le harcèlement d'archers.",
-  "en": "Dropping resources at a mill or camp generates taxes and can be supervised by an officer, unlike the town center. Place the mill behind the base to avoid archer harassment.",
-  "tags": [
-   "chinois",
-   "taxes",
-   "officier impérial",
-   "moulin",
-   "placement"
-  ],
-  "level": "low",
-  "verif": "ok"
- },
- {
-  "video": "6W4bsLdzlrU",
-  "channel": "Jeando Tutos",
-  "kind": "tip",
   "title": "Chinois : placer le 2e centre-ville en retrait",
   "context": "Chinois, âge féodal",
   "steps": [],

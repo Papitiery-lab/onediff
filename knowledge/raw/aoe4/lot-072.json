@@ -212,24 +212,6 @@
   "video": "UOVGm77CvHs",
   "channel": "Jeando Tutos",
   "kind": "tip",
-  "title": "Chinois : couvrir les dépôts avec l'Académie impériale",
-  "context": "Chinois, âge 2, impôts",
-  "steps": [],
-  "fr": "Chaque dépôt dans un bâtiment de ressources rapporte un impôt, doublé près de l'Académie impériale ; un dépôt dans le TC n'en rapporte pas. Placer l'académie pour couvrir moulin, camp de mineur et camp de bûcheron, et construire le camp de bûcheron très tôt.",
-  "en": "Each drop-off at a resource building generates tax, doubled near the Imperial Academy; dropping at the town center generates none. Place the academy to cover the mill, mining camp and lumber camp, and build the lumber camp very early.",
-  "tags": [
-   "chinois",
-   "académie impériale",
-   "impôts",
-   "camp de bûcheron"
-  ],
-  "level": "mid",
-  "verif": "ok"
- },
- {
-  "video": "UOVGm77CvHs",
-  "channel": "Jeando Tutos",
-  "kind": "tip",
   "title": "Chinois : ramasser les impôts par paquets pleins",
   "context": "Chinois, âge 2, officier impérial",
   "steps": [],
@@ -240,42 +222,6 @@
    "officier impérial",
    "impôts",
    "examens impériaux"
-  ],
-  "level": "high",
-  "verif": "ok"
- },
- {
-  "video": "UOVGm77CvHs",
-  "channel": "Jeando Tutos",
-  "kind": "tip",
-  "title": "Chinois : faire déposer les cerfs au moulin",
-  "context": "Chinois, éclaireur professionnel",
-  "steps": [],
-  "fr": "Sur chaque éclaireur, utiliser la commande de dépôt (touche T) et cliquer sur le moulin, sinon les cerfs finissent au TC : pas d'impôt et pas le bonus de 20 % de l'officier qui supervise le moulin.",
-  "en": "On every scout, use the drop-off command (T) and click the mill, otherwise deer end up at the town center: no tax and no 20% bonus from the official supervising the mill.",
-  "tags": [
-   "chinois",
-   "éclaireur",
-   "cerfs",
-   "moulin",
-   "officier impérial"
-  ],
-  "level": "mid",
-  "verif": "ok"
- },
- {
-  "video": "UOVGm77CvHs",
-  "channel": "Jeando Tutos",
-  "kind": "tip",
-  "title": "Chinois : retarder Brouette",
-  "context": "Chinois, âge 2, économie",
-  "steps": [],
-  "fr": "Brouette fait porter plus aux villageois, donc ils déposent moins souvent et génèrent moins d'impôts. Attendre de devoir aller récolter loin sur la carte, une fois les cerfs proches épuisés, pour la faire.",
-  "en": "Wheelbarrow makes villagers carry more, so they drop off less often and generate less tax. Wait until you must gather far out on the map, once nearby deer are gone, before getting it.",
-  "tags": [
-   "chinois",
-   "brouette",
-   "impôts"
   ],
   "level": "high",
   "verif": "ok"

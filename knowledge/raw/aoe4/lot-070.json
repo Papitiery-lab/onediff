@@ -1076,24 +1076,6 @@
  {
   "video": "0GcfJpg02fY",
   "channel": "Jeando Tutos",
-  "kind": "tip",
-  "title": "Chinois : placer l'académie impériale pour doubler les taxes",
-  "context": "Chinois, âge II",
-  "steps": [],
-  "fr": "Déposer dans un camp de bûcheron ou de mineur génère des taxes, pas au centre-ville. Placer l'académie impériale pour que camp de bûcheron, camp de mineur et moulin soient dans sa zone : chaque dépôt rapporte deux de taxe au lieu d'un.",
-  "en": "Dropping resources at a lumber or mining camp generates taxes, unlike the town center. Place the Imperial Academy so the lumber camp, mining camp and mill sit in its area: each drop then yields two tax instead of one.",
-  "tags": [
-   "chinois",
-   "académie impériale",
-   "taxes",
-   "or"
-  ],
-  "level": "mid",
-  "verif": "ok"
- },
- {
-  "video": "0GcfJpg02fY",
-  "channel": "Jeando Tutos",
   "kind": "reflex",
   "title": "Chinois : barbacane à temps contre le chevalier français",
   "context": "Chinois, matchup contre Français, âge II",
