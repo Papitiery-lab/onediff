@@ -55,7 +55,7 @@ export function TitleTag({ label, good, id, help }: { label: string; good: boole
       {help && (
         <span
           role="tooltip"
-          className="pointer-events-none invisible absolute top-full left-0 z-30 mt-1 w-60 max-w-[80vw] max-sm:hidden max-sm:group-hover/title:block rounded-lg border border-foreground/20 bg-popover p-2 text-xs font-normal whitespace-normal text-popover-foreground opacity-0 shadow-lg transition-opacity group-hover/title:visible group-hover/title:opacity-100"
+          className="pointer-events-none invisible absolute top-full left-0 z-30 mt-1 w-60 max-w-[80vw] rounded-lg border border-foreground/20 bg-popover p-2 text-xs font-normal whitespace-normal text-popover-foreground opacity-0 shadow-lg transition-opacity group-hover/title:visible group-hover/title:opacity-100"
         >
           {help}
         </span>
