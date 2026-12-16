@@ -66937,10 +66937,10 @@
 "topics": [
 "mistake"
 ],
-"civs": [],
-"vs": [
+"civs": [
 "japanese"
 ],
+"vs": [],
 "map": null,
 "fr": "Japonais : face aux archers montés. Quand l'adversaire passe aux archers montés, ajouter de la cavalerie légère : les piquiers seuls ne suffisent plus.",
 "en": "When the opponent switches to horse archers, add light cavalry: spearmen alone are no longer enough.",
@@ -67041,10 +67041,10 @@
 "topics": [
 "mistake"
 ],
-"civs": [],
-"vs": [
+"civs": [
 "macedonian_dynasty"
 ],
+"vs": [],
 "map": null,
 "fr": "Macédoniens : contre une civilisation à cavalerie lourde précoce. Face à une civilisation qui frappe fort à l'âge féodal avec de la cavalerie lourde, éviter ce passage rapide à l'âge III : jouer l'âge féodal avec des piquiers et de la cavalerie légère (plus quelques gardes varègues), puis temporiser et passer l'âge.",
 "en": "Against a civ that hits hard in Feudal with heavy cavalry, skip this fast Castle build: play Feudal with spearmen and light cavalry (plus a few Varangian Guards), then stall and age up.",
@@ -67130,10 +67130,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
+"civs": [
 "tughlaq_dynasty"
 ],
+"vs": [],
 "map": null,
 "fr": "Tughlaq : contre qui ne pas faire la ruée de lanciers. La ruée de lanciers est à réserver aux civilisations dont les villageois ne tirent pas et qui ne sortent pas facilement des piquiers. Ne jamais la faire contre Anglais ni Lancastre : leurs villageois tirent des flèches → Éviter contre Mongols : ils produisent des piquiers plus vite → Contre Rus, peu utile car ils prennent rarement de l'or au début, sauf pour brûler une cabane de chasse → Contre les autres civilisations, la ruée fonctionne",
 "en": "Keep the spearman rush for civs whose villagers do not shoot and that cannot easily mass spearmen.",
@@ -67587,10 +67587,11 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
-"byzantines",
+"civs": [
 "rus"
+],
+"vs": [
+"byzantines"
 ],
 "map": null,
 "fr": "Rus contre Byzantins : âge III rapide et hommes d'armes. Le Byzantin est un peu faible pour monter en âge : le gêner tôt puis jouer des hommes d'armes boostés par les moines. Les archers montés ne sont pas nécessaires, les arbalétriers suffisent. Avec l'Éclaireur professionnel, brûler une citerne et voler son troupeau de cerfs → Ne pas faire de cavalerie lourde s'il a déjà des piquiers → Faire des hommes d'armes avec des moines guerriers : ils battent ses archers longs, sa cavalerie légère et ses piquiers de l'âge féodal → Garder des unités en patrouille sur la nourriture pour tuer ses cataphractes → Une fois qu'il est à l'âge III, passer aux arbalétriers, hommes d'armes et cavalerie légère",
@@ -67606,10 +67607,11 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
-"knights_templar",
+"civs": [
 "rus"
+],
+"vs": [
+"knights_templar"
 ],
 "map": null,
 "fr": "Rus contre Templiers : options après une ruée de lanciers. Après une ruée de lanciers templière, l'âge III rapide manque de nourriture et laisse le contrôle de carte. Les pistes proposées (à tester) : 2 TC protégé par le Kremlin sur la pierre, ou pression à l'âge féodal. Poser les cabanes de chasse sous le TC, une ruée de lanciers est possible → Éviter l'âge III rapide gourmand : la partie a été perdue ainsi → Poser le Kremlin sur la pierre pour sécuriser un deuxième centre-ville → Ou jouer l'âge féodal avec la Porte dorée et attaquer avec chevaliers et archers montés → Empêcher son pèlerinage et le garder enfermé, car le Templier est fort en fin de partie",
@@ -67625,9 +67627,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"rus"
+],
 "vs": [
-"rus",
 "vikings"
 ],
 "map": null,
@@ -67644,10 +67647,11 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
-"ottomans",
+"civs": [
 "rus"
+],
+"vs": [
+"ottomans"
 ],
 "map": null,
 "fr": "Rus contre Ottomans sur Roi de la colline. Roi de la colline est la meilleure carte pour Rus : Kremlin et milice pour le centre, bonnes forêts pour les cabanes, et goulets faciles à murer en 2 TC. Pas de cabanes de chasse au début : elles sont hors de portée du TC et l'Ottoman a des piquiers → Envoyer 4 à 5 villageois sur la pierre et poser le deuxième centre-ville vers 5 minutes → Fermer la base avec quelques murs entre montagnes et forêts → Jouer hommes d'armes plutôt que cavalerie face aux janissaires, puis archers → Ajouter des cabanes de chasse ensuite, appeler la milice et des tours au milieu → Surveiller le timing du site sacré au centre",
@@ -67663,10 +67667,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
+"civs": [
 "rus"
 ],
+"vs": [],
 "map": null,
 "fr": "Rus contre une masse d'éléphants légers. Contre une masse d'éléphants légers, une base de piquiers et de streltsy, complétée par la cavalerie légère contre les archers qui suivront. Faire piquiers et streltsy → Ajouter de la cavalerie légère car l'adversaire ajoutera des archers → Garder des moines guerriers dans l'armée",
 "en": "Against massed light elephants, a core of spearmen and streltsy, plus light cavalry against the archers that will follow.",
@@ -67682,9 +67686,10 @@
 "counter",
 "relics"
 ],
-"civs": [],
+"civs": [
+"rus"
+],
 "vs": [
-"rus",
 "tughlaq_dynasty"
 ],
 "map": null,
@@ -68209,9 +68214,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"ayyubids"
+],
 "vs": [
-"ayyubids",
 "french",
 "jeanne_darc",
 "mongols",
@@ -68319,10 +68325,10 @@
 "who": "Jeando Tutos",
 "kind": "creator",
 "topics": [],
-"civs": [],
-"vs": [
+"civs": [
 "tughlaq_dynasty"
 ],
+"vs": [],
 "map": null,
 "fr": "Éléphants soigneurs contre les bâtiments. Une fois dans la base adverse, utiliser les éléphants soigneurs pour détruire les bâtiments : ils y font des dégâts supplémentaires et se soignent assez vite pour rester sous un centre-ville.",
 "en": "Once in the enemy base, use healer elephants to destroy buildings: they deal bonus damage to them and heal fast enough to stay under a Town Center.",
@@ -68784,10 +68790,10 @@
 "topics": [
 "build"
 ],
-"civs": [],
-"vs": [
+"civs": [
 "vikings"
 ],
+"vs": [],
 "map": null,
 "fr": "Vikings contre double centre-ville sur carte hybride. Face à un adversaire qui prend un deuxième centre-ville, les Vikings soutenus par l'économie de pêche peuvent produire hommes d'armes et cavalerie légère en continu et frapper fort en âge 2. Port tôt et bateaux de pêche, piquiers pour chasser les villageois qui construisent le port adverse → Mettre des villageois à l'or et aux cerfs, murer un passage → Produire en continu hommes d'armes et cavalerie légère, avec les technologies de forge → Attaquer le deuxième centre-ville adverse ; s'il part en âge 3, entrer dans sa base, puis monter aussi",
 "en": "Against an opponent taking a second Town Center, Vikings backed by a fishing economy can mass men-at-arms and light cavalry and hit hard in the Feudal Age.",
@@ -69121,10 +69127,11 @@
 "topics": [
 "build"
 ],
-"civs": [],
-"vs": [
-"french",
+"civs": [
 "malians"
+],
+"vs": [
+"french"
 ],
 "map": null,
 "fr": "Maliens contre un adversaire agressif (ici Français). En jouant défensif, les Maliens manquent vite de nourriture une fois les moutons finis : la pierre de la Carrière de Mansa sert à fortifier de nouvelles zones de baies. Les lanceurs de javelots tirent de loin sur les archers, les donsos s'occupent de la cavalerie devant eux. Construire très vite une caserne et produire piquiers puis donsos et lanceurs de javelots → Garder environ dix villageois à la nourriture et beaucoup au bois pour la caserne et le champ de tir → Faire une forge : dégâts de flèches et armure contre les flèches en priorité → Une fois un peu d'armée sortie, mettre la Carrière de Mansa sur la pierre pour environ 150 de pierre → Prendre cinq villageois du bois pour poser un poste avancé et un moulin sur les baies → Améliorer le poste avancé (meurtrières, fortification) avec la pierre → Ne pas lancer les bovins trop vite",
@@ -69542,10 +69549,10 @@
 "topics": [
 "build"
 ],
-"civs": [],
-"vs": [
+"civs": [
 "byzantines"
 ],
+"vs": [],
 "map": null,
 "fr": "Byzantins : Hippodrome contre un rush de piquiers. Récolter les baies tôt donne de l'huile d'olive et garde les moutons pour la phase sous pression. La cavalerie légère est plus rapide que les piquiers : elle tue des villageois chez l'adversaire, et s'il rentre défendre, ses piquiers ne gênent plus. Le Triomphe renforce dégâts, vitesse et régénération de la cavalerie. Six villageois au moulin sur les baies (moulin sous le centre-ville) → Si l'éclaireur voit une caserne adverse, récolter d'abord les baies les plus éloignées, puis celles sous le centre-ville à l'arrivée des piquiers → Deux villageois à l'or ; en cas de rush, en mettre trois ou quatre et revenir dès 200 d'or → Après maison, moulin et camp de mineur, poser une citerne sous le centre-ville qui couvre baies et or → Sinon, tous les villageois aux moutons jusqu'à 400 de nourriture → Monter à l'âge féodal avec quatre villageois par l'Hippodrome, posé dans la zone de la citerne → Six à la nourriture, deux à l'or, le reste au bois ; les quatre bâtisseurs reviennent ensuite à la nourriture (dix) → Lancer la brouette, produire de la cavalerie légère et prendre l'amélioration qui donne de l'or par travailleur tué → Avec 520 d'huile d'olive, camp de mercenaires et archers longs ; sinon caserne ou poste avancé",
 "en": "Gathering berries early gives olive oil and saves the sheep for the pressure phase. Light cavalry outruns spearmen: it kills villagers in the enemy base, and if he goes home to defend, his spearmen no longer bother you. Triumph boosts cavalry damage, speed and regeneration.",
@@ -69946,10 +69953,10 @@
 "topics": [
 "raid"
 ],
-"civs": [],
-"vs": [
+"civs": [
 "ottomans"
 ],
+"vs": [],
 "map": null,
 "fr": "Akinjis : forts surtout contre les unités légères. Les akinjis, archers montés débloqués par un point du conseil, sont très mobiles pour raider l'économie. Leurs deux attaques faibles subissent deux fois l'armure : ils valent surtout contre les unités légères.",
 "en": "Akinji, horse archers unlocked by a council point, are very mobile raiders. Their two weak attacks are reduced by armor twice, so they are mostly good against light units.",
@@ -70193,10 +70200,11 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
-"french",
+"civs": [
 "golden_horde"
+],
+"vs": [
+"french"
 ],
 "map": null,
 "fr": "Horde d'or contre Français : caserne d'abord. Contre la cavalerie lourde française, remplacer l'archerie par une caserne : on harcèle d'abord, puis on garde le contrôle de l'or avec des piquiers. Faire la même ouverture à cheval → Construire une caserne au lieu de l'archerie → Mettre la pression puis défendre l'or avec des piquiers",
@@ -70678,9 +70686,10 @@
 "topics": [
 "mistake"
 ],
-"civs": [],
+"civs": [
+"chinese"
+],
 "vs": [
-"chinese",
 "french"
 ],
 "map": null,
@@ -71174,9 +71183,10 @@
 "counter",
 "raid"
 ],
-"civs": [],
+"civs": [
+"scots"
+],
 "vs": [
-"scots",
 "vikings"
 ],
 "map": null,
@@ -71322,9 +71332,10 @@
 "topics": [
 "mistake"
 ],
-"civs": [],
+"civs": [
+"delhi_sultanate"
+],
 "vs": [
-"delhi_sultanate",
 "french",
 "jeanne_darc"
 ],
@@ -72448,10 +72459,10 @@
 "topics": [
 "mistake"
 ],
-"civs": [],
-"vs": [
+"civs": [
 "ottomans"
 ],
+"vs": [],
 "map": null,
 "fr": "Tour avancée : sauver les piquiers face au bélier. Quand l'adversaire arrive avec un bélier pour casser la tour, sortir les piquiers à l'avance pour ne pas les perdre. Fortifier la tour avec de la pierre la rend indestructible sans engin de siège.",
 "en": "When the opponent brings a ram to break the tower, pull the spearmen out early so they don't die. Fortifying the tower with stone makes it immune to non-siege units.",
@@ -72695,9 +72706,10 @@
 "topics": [
 "mistake"
 ],
-"civs": [],
+"civs": [
+"chinese"
+],
 "vs": [
-"chinese",
 "french"
 ],
 "map": null,
@@ -72770,10 +72782,10 @@
 "economy",
 "mistake"
 ],
-"civs": [],
-"vs": [
+"civs": [
 "byzantines"
 ],
+"vs": [],
 "map": null,
 "fr": "Byzantins : contre un rush piquiers, villageois aux moutons et dans le TC. Si un rush piquiers arrive, mettre les villageois prévus aux baies sur les moutons, sous le TC, et les faire rentrer dans le TC pour tirer sur les piquiers. Avec leur technologie défensive (plus d'armure et +1 dégât), les villageois byzantins peuvent même se battre contre les piquiers.",
 "en": "If a spear rush comes, put the berry villagers on sheep under the town center and garrison them to shoot the spearmen. With their defensive technology (more armor and +1 damage), Byzantine villagers can even fight spearmen.",
@@ -73088,10 +73100,10 @@
 "topics": [
 "composition"
 ],
-"civs": [],
-"vs": [
+"civs": [
 "holy_roman_empire"
 ],
+"vs": [],
 "map": null,
 "fr": "Cavalerie lourde : ajouter des archers seulement face aux piquiers. En multi, rester full cavalerie lourde et laisser les alliés faire archers ou piquiers. En 1v1, rester full cavalerie lourde si l'adversaire fait des archers, et ajouter des archers s'il fait des piquiers.",
 "en": "In team games stay full knights and let allies make archers or spearmen. In 1v1 stay full knights if the opponent makes archers, and add archers if he makes spearmen.",
@@ -73160,10 +73172,11 @@
 "topics": [
 "mistake"
 ],
-"civs": [],
-"vs": [
-"knights_templar",
+"civs": [
 "rus"
+],
+"vs": [
+"knights_templar"
 ],
 "map": null,
 "fr": "Rus contre Templiers : surveiller le pèlerinage et sortir la cavalerie lourde. Les Templiers peuvent lancer des pèlerins dès l'âge 2. Éclairer pour repérer le premier pèlerin : dès qu'on le voit, faire une écurie et de la cavalerie lourde pour chasser les pèlerins, que des piquiers ont du mal à escorter car ils sont plus lents. Faire un chevalier à l'aveugle peut être inutile s'il ne fait pas de pèlerinage.",
@@ -73290,9 +73303,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"order_of_the_dragon"
+],
 "vs": [
-"order_of_the_dragon",
 "french"
 ],
 "map": null,
@@ -73447,10 +73461,10 @@
 "who": "Jeando Gaming",
 "kind": "creator",
 "topics": [],
-"civs": [],
-"vs": [
+"civs": [
 "scots"
 ],
+"vs": [],
 "map": null,
 "fr": "Piquier laissé en harcèlement : le mettre en position tenue. Un piquier laissé près des ressources adverses doit être mis en position tenue, sinon il se fait attirer sous le TC adverse et meurt. Ne pas non plus attaquer des bovins placés sous le TC.",
 "en": "A spearman left to harass enemy resources should be set to hold position, otherwise it gets lured under the enemy town center and dies. Also do not attack cattle sitting under the town center.",
