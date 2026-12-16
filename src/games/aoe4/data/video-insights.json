@@ -57478,10 +57478,11 @@
 "topics": [
 "scouting"
 ],
-"civs": [],
-"vs": [
-"byzantines",
+"civs": [
 "sengoku_daimyo"
+],
+"vs": [
+"byzantines"
 ],
 "map": null,
 "fr": "Tuer l'éclaireur adverse contre une civ sans écurie. Contre une civilisation qui ne fait pas d'écurie, tuer ou abîmer fortement son éclaireur avec les premiers cavaliers prive l'adversaire d'une grande partie de ses informations, car refaire une écurie lui coûte cher.",
@@ -57547,10 +57548,11 @@
 "topics": [
 "build"
 ],
-"civs": [],
-"vs": [
-"ottomans",
+"civs": [
 "sengoku_daimyo"
+],
+"vs": [
+"ottomans"
 ],
 "map": null,
 "fr": "Contre Ottomans : yatai cachés et château rapide. Contre un Ottoman qui ouvre caserne ou école militaire pour attaquer le Matsuri, cacher les yatai là où son éclaireur est déjà passé et jouer très économique. Ensuite château rapide, reliques et masse d'archers avec samouraïs montés. Regarder par où passe l'éclaireur adverse et envoyer ses yatai dans les zones qu'il a déjà vues → Ne pas aller tout de suite sur l'or : vendre du bois pour payer le passage d'âge, puis miner un or que l'adversaire n'a pas trouvé → Prendre l'amélioration Tavara et monter à trois puis quatre yatai → Passer au château avec Koka Township → Prendre les reliques (quatre visées) → Produire en masse archers et samouraïs montés",
@@ -57618,10 +57620,11 @@
 "who": "Beastyqt",
 "kind": "creator",
 "topics": [],
-"civs": [],
-"vs": [
-"byzantines",
+"civs": [
 "sengoku_daimyo"
+],
+"vs": [
+"byzantines"
 ],
 "map": null,
 "fr": "Contre Byzantins, vider les cerfs tôt. Les Byzantins ne peuvent pas mettre de pression tôt : en profiter pour ramasser les cerfs avancés maintenant, avant les combats qui viendront plus tard.",
@@ -57798,10 +57801,10 @@
 "composition",
 "production"
 ],
-"civs": [],
-"vs": [
+"civs": [
 "house_of_lancaster"
 ],
+"vs": [],
 "map": null,
 "fr": "Tous les bâtiments de production et contre-unités. Le style le plus joué avec Lancastre consiste à avoir tous les bâtiments de production et à produire de tout, les bonus de Lancastre renforçant les unités. On adapte la composition à ce que l'adversaire sort. Construire caserne, écurie et champ de tir → Produire en continu des seigneurs pour forcer l'adversaire à répondre → Regarder ce qu'il produit et faire les unités qui le contrent",
 "en": "The most popular Lancaster style is to own every production building and produce everything, with Lancaster bonuses buffing units. Adapt the mix to whatever the enemy makes.",
@@ -57816,10 +57819,10 @@
 "topics": [
 "raid"
 ],
-"civs": [],
-"vs": [
+"civs": [
 "house_of_lancaster"
 ],
+"vs": [],
 "map": null,
 "fr": "Hobelars : très mobiles, pas contre meilleure cavalerie. Les hobelars sont forts grâce à leur mobilité et peuvent raider même sans archers en face. Ouvrir avec eux contre une civilisation à cavalerie faible, pas contre une civilisation dont la cavalerie est meilleure.",
 "en": "Hobelars are strong because of their mobility and can raid even without enemy archers around. Open with them against weak-cavalry civs, not against civs with better cavalry.",
@@ -57942,9 +57945,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"house_of_lancaster"
+],
 "vs": [
-"house_of_lancaster",
 "japanese"
 ],
 "map": null,
@@ -57997,10 +58001,11 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
-"delhi_sultanate",
+"civs": [
 "house_of_lancaster"
+],
+"vs": [
+"delhi_sultanate"
 ],
 "map": null,
 "fr": "Lancastre contre Delhi. Contre Delhi, un rush caserne est inutile car les érudits soignent tout. Jouer lanciers et hobelars, garder le seigneur en retrait et lui disputer les reliques. À l'inverse, contre les Français, ouvrir lanciers est idéal. Ne pas rusher à la caserne : les érudits soignent les dégâts → Garder le seigneur près de la base car les pillards ghazi arrivent → Produire lanciers et hobelars, les hobelars contrant les archers qui répondront aux lanciers → Construire un monastère pour prendre les reliques avant lui",
@@ -58069,9 +58074,10 @@
 "topics": [
 "build"
 ],
-"civs": [],
+"civs": [
+"house_of_lancaster"
+],
 "vs": [
-"house_of_lancaster",
 "sengoku_daimyo"
 ],
 "map": null,
@@ -58088,10 +58094,11 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
-"chinese",
+"civs": [
 "house_of_lancaster"
+],
+"vs": [
+"chinese"
 ],
 "map": null,
 "fr": "Lancastre contre Chinois. Contre les Chinois, un rush caserne rapporte peu car ils passent l'âge très vite. Deux ou trois lanciers suffisent pour le gêner sur l'or, puis hobelars contre ses archers. Ne faire que deux ou trois lanciers, juste pour le chasser de l'or → Ne pas trop investir : les Chinois passent l'âge très vite → Tuer ses cerfs pour gêner un éventuel jeu de pro scouts → Faire des hobelars contre ses archers",
@@ -58107,10 +58114,11 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
-"abbasid_dynasty",
+"civs": [
 "house_of_lancaster"
+],
+"vs": [
+"abbasid_dynasty"
 ],
 "map": null,
 "fr": "Lancastre contre Abbassides à Maison de la sagesse éloignée. Contre un Abbasside qui vise un deuxième centre-ville, des lanciers sur son or le retardent fortement. Une Maison de la sagesse posée loin se brûle sans siège ; ensuite yeomen, puis hobelars contre une masse d'archers. Envoyer des lanciers sur son or pour retarder son deuxième centre-ville → Ne pas perdre ses lanciers : juste le rendre inactif → Brûler la Maison de la sagesse si elle est loin de sa base, sans béliers → Passer aux yeomen et prendre les améliorations militaires avant celles d'économie tant que la pression marche → S'il masse les archers, passer aux hobelars et attaquer d'un coup",
@@ -58246,9 +58254,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"knights_templar"
+],
 "vs": [
-"knights_templar",
 "sengoku_daimyo"
 ],
 "map": null,
@@ -58337,10 +58346,11 @@
 "build",
 "economy"
 ],
-"civs": [],
-"vs": [
-"ayyubids",
+"civs": [
 "knights_templar"
+],
+"vs": [
+"ayyubids"
 ],
 "map": null,
 "fr": "Templiers contre Ayyoubides qui passent au château. Contre les Ayyoubides, contre-pousser sur leur or pendant leur passage d'âge les laisse sans or au château. Une forteresse précoce sécurise la zone exposée, et l'alternance lanciers lourds / normaux complique ses réponses. Rester sur 2 centres-villes et garder les unités près de la base tant que les pillards du désert rôdent → Quand il passe l'âge, pousser sur son or pour le priver d'or → Passer soi-même au château et murer → Poser tôt une forteresse sur la zone exposée → Alterner lanciers lourds et lanciers normaux selon qu'il fait arbalétriers ou archers",
@@ -58357,9 +58367,10 @@
 "build",
 "defense"
 ],
-"civs": [],
+"civs": [
+"knights_templar"
+],
 "vs": [
-"knights_templar",
 "macedonian_dynasty"
 ],
 "map": null,
@@ -58395,9 +58406,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"knights_templar"
+],
 "vs": [
-"knights_templar",
 "macedonian_dynasty"
 ],
 "map": null,
@@ -58414,9 +58426,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"knights_templar"
+],
 "vs": [
-"knights_templar",
 "tughlaq_dynasty"
 ],
 "map": null,
@@ -58449,10 +58462,11 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
-"french",
+"civs": [
 "knights_templar"
+],
+"vs": [
+"french"
 ],
 "map": null,
 "fr": "Templiers contre Français. Contre les Français, jouer 2 centres-villes car leur centre-ville produit plus vite. Murer, défendre, couper les renforts, puis contre-attaquer avec une composition mêlée qu'on n'a pas besoin de microgérer. Jouer 2 centres-villes : en 1 seul, on prend vite 15 villageois de retard → Ne pas faire de double éclaireur et pas de pèlerins tôt → Prendre la Principauté d'Antioche pour une compo lanciers et cavaliers → Murer pour forcer ses chevaliers à faire de longs détours, ajouter une tour → Garder les bâtiments de production à l'abri → Couper ses renforts et prendre son armée en sandwich ; viser ses archers avec le centre-ville → Contre-attaquer avec les cavaliers, puis lanciers lourds et frères templiers en attaque-déplacement",
@@ -58466,10 +58480,10 @@
 "who": "Beastyqt",
 "kind": "creator",
 "topics": [],
-"civs": [],
-"vs": [
+"civs": [
 "knights_templar"
 ],
+"vs": [],
 "map": null,
 "fr": "Pas de chevaliers confrères contre des chevaliers au féodal. Contre une civilisation qui a des chevaliers au féodal, ne pas jouer les chevaliers confrères (commanderie Royaume de France) : les siens sont meilleurs, se soignent et choisissent leurs combats.",
 "en": "Against a civ with feudal knights, do not play Chevalier Confrères (Kingdom of France commandery): theirs are better, heal and pick their fights.",
@@ -58518,9 +58532,10 @@
 "topics": [
 "build"
 ],
-"civs": [],
+"civs": [
+"ayyubids"
+],
 "vs": [
-"ayyubids",
 "french"
 ],
 "map": null,
@@ -58640,9 +58655,10 @@
 "topics": [
 "build"
 ],
-"civs": [],
+"civs": [
+"ayyubids"
+],
 "vs": [
-"ayyubids",
 "malians"
 ],
 "map": null,
@@ -58657,9 +58673,10 @@
 "who": "Beastyqt",
 "kind": "creator",
 "topics": [],
-"civs": [],
+"civs": [
+"ayyubids"
+],
 "vs": [
-"ayyubids",
 "malians"
 ],
 "map": null,
@@ -58690,10 +58707,10 @@
 "who": "Beastyqt",
 "kind": "creator",
 "topics": [],
-"civs": [],
-"vs": [
+"civs": [
 "ayyubids"
 ],
+"vs": [],
 "map": null,
 "fr": "Contre-attaqué loin de chez soi : continuer. Si l'adversaire attaque ta base alors que ton armée est loin, rentrer arrive trop tard : les pertes sont déjà faites. Mieux vaut continuer l'attaque de son côté et faire plus de dégâts que lui.",
 "en": "If the enemy hits your base while your army is far away, going back arrives too late: the losses already happened. Better keep attacking on his side and out-damage him.",
@@ -58708,10 +58725,10 @@
 "topics": [
 "siege"
 ],
-"civs": [],
-"vs": [
+"civs": [
 "ayyubids"
 ],
+"vs": [],
 "map": null,
 "fr": "La tour du sultan contre la mêlée. La tour du sultan bloque beaucoup d'unités de mêlée. On peut lui donner une cible en file d'attente : elle continue à tirer sur les unités autour pendant qu'elle avance.",
 "en": "The Tower of the Sultan blocks a lot of melee units. You can shift-queue a target for it: it keeps shooting nearby units while moving there.",
@@ -58726,9 +58743,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"ayyubids"
+],
 "vs": [
-"ayyubids",
 "sengoku_daimyo"
 ],
 "map": null,
@@ -58797,9 +58815,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"ayyubids"
+],
 "vs": [
-"ayyubids",
 "sengoku_daimyo"
 ],
 "map": null,
@@ -58816,9 +58835,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"ayyubids"
+],
 "vs": [
-"ayyubids",
 "chinese"
 ],
 "map": null,
@@ -58904,10 +58924,11 @@
 "counter",
 "defense"
 ],
-"civs": [],
-"vs": [
-"ayyubids",
+"civs": [
 "byzantines"
+],
+"vs": [
+"ayyubids"
 ],
 "map": null,
 "fr": "Byzantins contre Ayyoubides en château rapide. Les Ayyoubides passent très vite au château, impossible de les punir vraiment : mettre de la pression sur l'or puis passer l'âge à égalité. Lanciers et javelots contrent leurs lanciers à dos de chameau et archers. Passer l'âge, faire caserne et maison des mercenaires → Produire lanciers et lanceurs de javelot (puis chameaux plus tard) → Chasser l'adversaire de l'or tout de suite pour l'obliger à vendre pierre ou bois → Poser une tour sur chacun de tes deux buissons de baies pour jouer en sécurité → Passer au château et jouer cataphractes et javelots",
@@ -58992,9 +59013,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"byzantines"
+],
 "vs": [
-"byzantines",
 "tughlaq_dynasty"
 ],
 "map": null,
@@ -59029,9 +59051,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"byzantines"
+],
 "vs": [
-"byzantines",
 "macedonian_dynasty"
 ],
 "map": null,
@@ -59048,10 +59071,11 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
-"ayyubids",
+"civs": [
 "byzantines"
+],
+"vs": [
+"ayyubids"
 ],
 "map": null,
 "fr": "Byzantins contre Ayyoubides agressifs au féodal. Contre des Ayyoubides qui font des unités au féodal, murer et pousser avec limitanei puis longbows. Tuer les derviches leur retire les soins et les reliques rapides. Murer pour forcer ses unités à faire le tour → Pousser avec les limitanei sans avoir besoin de les microgérer → Passer aux longbows pour attaquer → Viser en priorité les derviches, son gros avantage",
@@ -59068,9 +59092,10 @@
 "counter",
 "defense"
 ],
-"civs": [],
+"civs": [
+"byzantines"
+],
 "vs": [
-"byzantines",
 "mongols"
 ],
 "map": null,
@@ -59140,9 +59165,10 @@
 "who": "Beastyqt",
 "kind": "creator",
 "topics": [],
-"civs": [],
+"civs": [
+"byzantines"
+],
 "vs": [
-"byzantines",
 "mongols"
 ],
 "map": null,
@@ -59212,10 +59238,10 @@
 "who": "Beastyqt",
 "kind": "creator",
 "topics": [],
-"civs": [],
-"vs": [
+"civs": [
 "order_of_the_dragon"
 ],
+"vs": [],
 "map": null,
 "fr": "Rush âge sombre : seulement contre certaines civs. Les unités de l'Ordre du Dragon coûtent cher, donc le rush de lanciers classique est rarement rentable. Contre les Byzantins, une tour sur leurs baies vaut le coup ; contre les Abbassides, non.",
 "en": "Order of the Dragon units are expensive, so the usual spear rush rarely pays off. Against Byzantines a tower rush on their berries is worth it; against Abbasids it is not.",
@@ -59230,9 +59256,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"order_of_the_dragon"
+],
 "vs": [
-"order_of_the_dragon",
 "french"
 ],
 "map": null,
@@ -59406,9 +59433,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"order_of_the_dragon"
+],
 "vs": [
-"order_of_the_dragon",
 "french"
 ],
 "map": null,
@@ -59532,10 +59560,10 @@
 "topics": [
 "build"
 ],
-"civs": [],
-"vs": [
+"civs": [
 "order_of_the_dragon"
 ],
+"vs": [],
 "map": null,
 "fr": "2 TC contre 2 TC favorise l'Ordre du Dragon. Si l'adversaire part aussi en 2 TC, c'est bon pour l'Ordre du Dragon. Le 2 TC vers fast castle vaut mieux qu'un 3 TC.",
 "en": "If the opponent also goes 2 TC, that favors Order of the Dragon. 2 TC into fast castle is better than 3 TC.",
@@ -59675,10 +59703,10 @@
 "who": "Beastyqt",
 "kind": "creator",
 "topics": [],
-"civs": [],
-"vs": [
+"civs": [
 "zhu_xis_legacy"
 ],
+"vs": [],
 "map": null,
 "fr": "Moine Shaolin : capacité contre les tirs. La capacité Body of Iron réduit fortement les dégâts à distance subis, de moitié selon le sous-titre. Combinée à +1 d'armure à distance, elle permet aux moines de survivre à une tour ou des archers.",
 "en": "The Body of Iron ability greatly cuts incoming ranged damage, by half according to the subtitles. Combined with +1 ranged armor it lets the monks survive a tower or archers.",
@@ -59746,10 +59774,10 @@
 "mistake",
 "relics"
 ],
-"civs": [],
-"vs": [
+"civs": [
 "zhu_xis_legacy"
 ],
+"vs": [],
 "map": null,
 "fr": "Grosse perte de villageois : contre-attaquer tout de suite. Après une lourde perte de villageois, réagir aussitôt par une contre-attaque pour infliger des dégâts en retour, et prendre les reliques derrière. Ajouter ensuite un TC pour ne pas laisser l'écart de villageois se creuser.",
 "en": "After a heavy villager loss, react immediately with a counterattack to deal damage back, and grab relics behind it. Then add a TC so the villager gap does not widen.",
@@ -59801,10 +59829,11 @@
 "topics": [
 "build"
 ],
-"civs": [],
-"vs": [
-"french",
+"civs": [
 "zhu_xis_legacy"
+],
+"vs": [
+"french"
 ],
 "map": null,
 "fr": "Impérial contre Français : bombardes et grands filons. Prendre les grands filons d'or compte plus que tuer des villageois. Un Palais rouge sur un filon est fort, mais s'il tombe l'adversaire perd à la fois l'or et son landmark. Faire deux bombardes et récolter de la pierre → Détruire son Palais rouge placé sur un grand filon d'or → Poser des donjons sur les grands filons et les prendre → Choisir la dynastie Ming pour 10,000 Bolts → Pousser avec Nest of Bees et bombardes",
@@ -59820,10 +59849,11 @@
 "topics": [
 "build"
 ],
-"civs": [],
-"vs": [
-"french",
+"civs": [
 "zhu_xis_legacy"
+],
+"vs": [
+"french"
 ],
 "map": null,
 "fr": "Fin de partie : changer de composition pour contrer son contre. Chaque transition surprend l'adversaire et lui fait produire la mauvaise armée. Les dégâts de zone de la bombarde ne valent pas l'amélioration hors FFA. Passer massivement aux cavaliers pour raser son économie et ses bâtiments de production → Le forcer à produire lanciers et arbalétriers → Éviter les chevaliers face à beaucoup d'arbalétriers → Basculer sur grenadiers, Nest of Bees et bombardes avec les cavaliers devant → Attaquer sur deux points avec des béliers en parallèle",
@@ -59911,10 +59941,10 @@
 "who": "Beastyqt",
 "kind": "creator",
 "topics": [],
-"civs": [],
-"vs": [
+"civs": [
 "japanese"
 ],
+"vs": [],
 "map": null,
 "fr": "Japonais : ouvrir caserne contre presque tout le monde. Les Japonais ouvrent caserne contre presque toutes les civs pour l'agression d'âge sombre. Exception : les Anglais, dont les villageois tirent et tuent les lanciers.",
 "en": "Japanese open barracks against almost every civ for dark age aggression. Exception: English, whose villagers shoot and kill the spearmen.",
@@ -60285,10 +60315,11 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
-"house_of_lancaster",
+"civs": [
 "ottomans"
+],
+"vs": [
+"house_of_lancaster"
 ],
 "map": null,
 "fr": "Lancastre : sipahis contre hobelars puis tenir la plongée. Contre l'Abbaye des Rois et ses hobelars, les sipahis gagnent les échanges et forcent l'adversaire à rester chez lui. Ses gros pushes d'infanterie se brisent sur TC, tours et hommes d'armes, puis les springalds font le reste. Murer tôt contre le harcèlement du seigneur → Ouvrir écoles militaires, forge et écuries, puis masser les sipahis → Harceler son économie pour l'empêcher d'attaquer → Prendre +1 d'attaque à distance avant sa plongée pour que TC et tours fassent mal → Produire des hommes d'armes des écoles militaires pour encaisser, avec l'armure de mêlée → Passer aux springalds avec les sipahis contre sa masse d'infanterie → Ajouter un second TC puis viser un impérial rapide",
@@ -60513,9 +60544,10 @@
 "topics": [
 "build"
 ],
-"civs": [],
+"civs": [
+"ottomans"
+],
 "vs": [
-"ottomans",
 "rus"
 ],
 "map": null,
@@ -60892,10 +60924,11 @@
 "build",
 "counter"
 ],
-"civs": [],
-"vs": [
-"french",
+"civs": [
 "tughlaq_dynasty"
+],
+"vs": [
+"french"
 ],
 "map": null,
 "fr": "Tughlaq contre Français : fort puis fast castle. Les Français sont bons contre un Tughlaq resté à 1 TC car leurs chevaliers gênent les éléphants pilleurs. Dans ce matchup, il vaut mieux poser vite un fort (pierre minée rapidement) puis passer en château, quitte à sauter le deuxième TC. Ne pas rester 1 TC en féodal : chevaliers et éléphants pilleurs y perdent → Après la montée, mettre environ 4 villageois sur la pierre et la miner vite → Construire le fort en priorité ; renoncer au deuxième TC si la pression des chevaliers est forte → Enchaîner sur un fast castle protégé par le fort",
@@ -61125,9 +61158,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"tughlaq_dynasty"
+],
 "vs": [
-"tughlaq_dynasty",
 "vikings"
 ],
 "map": null,
@@ -61162,10 +61196,11 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
-"house_of_lancaster",
+"civs": [
 "tughlaq_dynasty"
+],
+"vs": [
+"house_of_lancaster"
 ],
 "map": null,
 "fr": "Tughlaq contre le fast castle Lancastre (Earl's Guard). Le fast castle Lancastre avec Earl's Guard est très dur à tenir. Il faut des arbalétriers, réparer tôt et garder ses unités écartées quand les Earl's Guard gagnent leurs dégâts de zone en impériale. Repousser l'ouverture caserne avec un champ de tir → Défendre derrière le fort et réparer le landmark tôt, sinon il tombe → Produire des arbalétriers pour tuer les Earl's Guard → Prévoir les Hobelars qui suivent souvent → En impériale, écarter ses unités : les couteaux des Earl's Guard font des dégâts de zone",
@@ -61277,10 +61312,11 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
-"jin_dynasty",
+"civs": [
 "macedonian_dynasty"
+],
+"vs": [
+"jin_dynasty"
 ],
 "map": null,
 "fr": "Macédoniens contre Jin (caserne avancée, Iron Pagoda). Jin joue souvent 2 TC ou 1 TC avec villageois montés. Contre une caserne avancée, quelques lanciers et archers suffisent pour contrer les Iron Pagoda et ses lanciers, puis on brûle la caserne. Repérer la caserne avancée et éloigner les villageois des cerfs → Mélanger lanciers et archers en petit nombre : lanciers contre la charge des Iron Pagoda, archers contre les lanciers → Brûler la caserne pour limiter ce qu'il peut produire → Harceler avec la cavalerie, plus rapide que la sienne",
@@ -61366,10 +61402,11 @@
 "who": "Beastyqt",
 "kind": "creator",
 "topics": [],
-"civs": [],
-"vs": [
-"byzantines",
+"civs": [
 "macedonian_dynasty"
+],
+"vs": [
+"byzantines"
 ],
 "map": null,
 "fr": "Ouvrir âge sombre avec les Macédoniens : seulement contre Byzantins. On peut ouvrir âge sombre avec les Macédoniens, mais c'est surtout intéressant contre les Byzantins (surprise et baies refusées). Le plus souvent, mieux vaut monter et avoir de la cavalerie.",
@@ -61454,10 +61491,11 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
-"abbasid_dynasty",
+"civs": [
 "macedonian_dynasty"
+],
+"vs": [
+"abbasid_dynasty"
 ],
 "map": null,
 "fr": "Macédoniens contre Abbassides 2 TC. Contre un Abbasside 2 TC, on gâche ses cerfs, puis on prépare un timing de Varangian Guards. S'il répond avec des archers à dos de chameau, très chers en nourriture, on passe aux archers et on vise la Maison de la Sagesse. Disperser ses cerfs avec l'éclaireur : un troupeau trop éparpillé disparaît → L'empêcher de fermer son côté de carte avec des murs → Prévoir une masse de Varangian Guards et un timing avec +2 armure → S'il sort des archers à dos de chameau, passer aux archers et prendre +2 attaque à distance → Viser la Maison de la Sagesse : sans elle, il ne peut pas monter → Activer la capacité de rage des Varangian Guards quand il n'a pas d'archers",
@@ -61491,9 +61529,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"macedonian_dynasty"
+],
 "vs": [
-"macedonian_dynasty",
 "vikings"
 ],
 "map": null,
@@ -61614,10 +61653,11 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
-"byzantines",
+"civs": [
 "golden_horde"
+],
+"vs": [
+"byzantines"
 ],
 "map": null,
 "fr": "Horde d'or contre Byzantins (ouverture caserne). Contre un Byzantin qui ouvre caserne, la masse d'archers est très forte : il lui faut du temps et des baies pour sortir des mercenaires. Tant qu'il n'en a pas, il doit faire beaucoup de cavaliers, ce qui coûte cher en nourriture. Construire deux champs de tir et produire des archers en masse → Utiliser le Khan comme cavalerie lourde (il encaisse sans mourir) → Harceler ses baies : il en a besoin pour sortir ses mercenaires → Profiter de la fenêtre avant les mercenaires, seuls capables de tuer les archers → Prendre +1 attaque à distance puis pousser, ajouter des écuries pour les Kashik",
@@ -61688,9 +61728,10 @@
 "topics": [
 "scouting"
 ],
-"civs": [],
+"civs": [
+"golden_horde"
+],
 "vs": [
-"golden_horde",
 "rus"
 ],
 "map": null,
@@ -61723,10 +61764,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
+"civs": [
 "golden_horde"
 ],
+"vs": [],
 "map": null,
 "fr": "Horde d'or contre chevaliers précoces. Contre une ouverture chevaliers, la Horde d'or répond avec des lanciers et des murs. Le Khan peut combattre les chevaliers car il régénère ses PV. Faire des lanciers avant de poser le bâtiment sur la pierre si un chevalier peut arriver → Garder Batu Khan en défense : il régénère, échanger des PV avec les chevaliers lui va bien → Murer pour empêcher la cavalerie de tourner autour → Envoyer quelques unités scouter son plan (champs de tir, montée d'âge)",
 "en": "Against an early knight opening, the Golden Horde answers with spearmen and walls. The Khan can fight knights since he regenerates his HP.",
@@ -61741,10 +61782,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
+"civs": [
 "golden_horde"
 ],
+"vs": [],
 "map": null,
 "fr": "Horde d'or contre archers montés et Abbaye. Contre des archers montés, Muscovy Yasa rend ta cavalerie très solide. Une grande part de ton économie est passive dans ta base, alors que la sienne est sur la carte : les échanges de raids te favorisent. Monter avec Muscovy Yasa pour donner plus d'armure aux unités blindées → Accepter les échanges de bases : ta cavalerie plus blindée peut se battre sous le TC adverse → Garder l'édit pour des renforts depuis l'écurie → Quand il ajoute des lanciers, passer à des archers en masse, qui contrent archers montés et lanciers",
 "en": "Against horse archers, Muscovy Yasa makes your cavalry very tanky. Much of your economy is passive inside your base while his is out on the map, so raid trades favour you.",
@@ -61775,10 +61816,11 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
-"order_of_the_dragon",
+"civs": [
 "golden_horde"
+],
+"vs": [
+"order_of_the_dragon"
 ],
 "map": null,
 "fr": "Horde d'or contre Ordre du Dragon. Le matchup contre l'Ordre du Dragon est difficile : la combinaison hommes d'armes et archers tue même les Kashik. On commence par des Kashik et on adapte ; contre un 2 TC, choisir entre tout-en et château selon sa préférence. Savoir que hommes d'armes + archers de l'Ordre battent presque tout ce que la Horde d'or produit → Commencer par des Kashik et regarder ce qu'il fait → S'il ne fait pas de lanciers, rester en Kashik pur, sinon Kashik et archers → S'il joue 2 TC : soit tout-en, soit monter en château, les deux se valent",
@@ -61794,10 +61836,11 @@
 "topics": [
 "build"
 ],
-"civs": [],
-"vs": [
-"order_of_the_dragon",
+"civs": [
 "golden_horde"
+],
+"vs": [
+"order_of_the_dragon"
 ],
 "map": null,
 "fr": "Fast castle Kipchak archers contre 2 TC. Contre un 2 TC, le fast castle avec des Kipchak archers marche bien : on prend les reliques, puis la pierre finance les améliorations et des tours bombardes. À éviter si un Français vient vous tout-en. Rusher le château en récoltant d'abord les nourritures extérieures, puis celles de la base → Chasser l'éclaireur adverse pour cacher la montée → Sortir quand même Khan et unités pour harceler → En château, construire un monastère et ramasser les reliques en refusant celles de l'adversaire → Produire des Kipchak archers en masse et garder la pierre pour leurs améliorations et la triple production → Rechercher les dégâts de saignement → Utiliser l'énorme revenu de pierre pour des tours bombardes et viser les sacred sites",
@@ -61845,10 +61888,11 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
-"french",
+"civs": [
 "golden_horde"
+],
+"vs": [
+"french"
 ],
 "map": null,
 "fr": "Horde d'or contre Français. Matchup jugé équilibré : la Horde d'or doit tenir face aux chevaliers puis faire durer la partie jusqu'à ce que les Français manquent de nourriture. Lanciers, murs et Khan sont la base de la défense. Ni 2 TC ni fast castle → Mettre 8 villageois sur le bois au début → Jouer lanciers + archers (si bois à l'arrière) ou lanciers + cavaliers, avec le Khan → Remplacer la tour par des murs qui protègent cerfs, or et bois → Combattre les chevaliers avec le Khan tant qu'il n'a pas Chivalry → Ne pas sous-estimer sa masse de chevaliers avant de monter ; 5 villageois sur l'or suffisent pour la montée → S'il pose son landmark loin de sa base, aller le détruire avec l'avance d'âge",
@@ -61880,9 +61924,10 @@
 "topics": [
 "build"
 ],
-"civs": [],
+"civs": [
+"chinese"
+],
 "vs": [
-"chinese",
 "house_of_lancaster"
 ],
 "map": null,
@@ -61949,9 +61994,10 @@
 "topics": [
 "build"
 ],
-"civs": [],
+"civs": [
+"chinese"
+],
 "vs": [
-"chinese",
 "house_of_lancaster"
 ],
 "map": null,
@@ -61968,9 +62014,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"chinese"
+],
 "vs": [
-"chinese",
 "house_of_lancaster"
 ],
 "map": null,
@@ -62060,9 +62107,10 @@
 "topics": [
 "raid"
 ],
-"civs": [],
+"civs": [
+"chinese"
+],
 "vs": [
-"chinese",
 "house_of_lancaster"
 ],
 "map": null,
@@ -62080,10 +62128,10 @@
 "counter",
 "siege"
 ],
-"civs": [],
-"vs": [
+"civs": [
 "chinese"
 ],
+"vs": [],
 "map": null,
 "fr": "Chinois contre un adversaire qui campe en fast castle. Contre une civ qui campe (Anglais, Lancastre), on peut monter et l'assiéger à coups de trébuchets supervisés et d'arbalétriers. Seule une écurie peut gêner ce plan, d'où l'importance de la repérer. Bloquer ses emplacements de TC et son bois en féodal → Monter derrière lui et produire des trébuchets, supervisés par les fonctionnaires → Faire des arbalétriers et une amélioration de springald → Raser d'abord les bâtiments faciles avant le TC → Surveiller s'il a une écurie : sinon il ne peut rien faire ; s'il en a, ajouter des lanciers",
 "en": "Against campy civs (English, Lancaster), you can age up and siege them down with supervised trebuchets and crossbowmen. Only a stable can disrupt this, so scouting for it matters.",
@@ -62114,9 +62162,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"chinese"
+],
 "vs": [
-"chinese",
 "delhi_sultanate"
 ],
 "map": null,
@@ -62165,10 +62214,11 @@
 "topics": [
 "build"
 ],
-"civs": [],
-"vs": [
-"abbasid_dynasty",
+"civs": [
 "chinese"
+],
+"vs": [
+"abbasid_dynasty"
 ],
 "map": null,
 "fr": "2 TC chinois avec barbacane contre une civ gourmande. Le 2 TC chinois avec barbacane est très gourmand (comme deux TC et demi) : à réserver aux civs gourmandes, pas aux Français qui le punissent. Bien exécuté, il surpasse l'économie adverse. Imperial Academy puis barbacane (Song), puis deuxième TC → Placer l'Imperial Academy pour couvrir bois et moulin → Garder huit villageois sur la nourriture pour produire depuis le TC et l'Imperial Academy → Monter avec un seul villageois → Choisir l'Astronomical Clocktower pour jouer infanterie et siège → Produire des Nest of Bees comme défense, puis arbalétriers et Palace Guards",
@@ -62280,9 +62330,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"holy_roman_empire"
+],
 "vs": [
-"holy_roman_empire",
 "macedonian_dynasty"
 ],
 "map": null,
@@ -62369,9 +62420,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"holy_roman_empire"
+],
 "vs": [
-"holy_roman_empire",
 "macedonian_dynasty"
 ],
 "map": null,
@@ -62386,10 +62438,10 @@
 "who": "Beastyqt",
 "kind": "creator",
 "topics": [],
-"civs": [],
-"vs": [
+"civs": [
 "holy_roman_empire"
 ],
+"vs": [],
 "map": null,
 "fr": "Contre springalds : hommes d'armes et unités écartées. Contre des springalds, les hommes d'armes valent mieux que les lanciers grâce à leur armure. Écarte un peu tes unités à l'avance pour réduire les dégâts.",
 "en": "Against springalds, men-at-arms are better than spearmen thanks to their armor. Pre-split your units a bit to reduce damage.",
@@ -62422,9 +62474,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"holy_roman_empire"
+],
 "vs": [
-"holy_roman_empire",
 "rus"
 ],
 "map": null,
@@ -62457,9 +62510,10 @@
 "topics": [
 "build"
 ],
-"civs": [],
+"civs": [
+"holy_roman_empire"
+],
 "vs": [
-"holy_roman_empire",
 "rus"
 ],
 "map": null,
@@ -62476,9 +62530,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"holy_roman_empire"
+],
 "vs": [
-"holy_roman_empire",
 "rus"
 ],
 "map": null,
@@ -62496,9 +62551,10 @@
 "counter",
 "defense"
 ],
-"civs": [],
+"civs": [
+"holy_roman_empire"
+],
 "vs": [
-"holy_roman_empire",
 "jeanne_darc"
 ],
 "map": null,
@@ -62533,9 +62589,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"holy_roman_empire"
+],
 "vs": [
-"holy_roman_empire",
 "house_of_lancaster"
 ],
 "map": null,
@@ -62572,10 +62629,11 @@
 "topics": [
 "build"
 ],
-"civs": [],
-"vs": [
-"ayyubids",
+"civs": [
 "holy_roman_empire"
+],
+"vs": [
+"ayyubids"
 ],
 "map": null,
 "fr": "Meinwerk, archers et bélier rapide contre Ayyoubides. Avec Meinwerk Palace, sortir un bélier très tôt est facile. Gagne d'abord la guerre des archers, l'infanterie fait ensuite le reste ; menacer son landmark l'oblige à attaquer. Prendre Meinwerk Palace si la carte offre un sanglier proche et le contrôle de carte → À partir de 8 à 10 villageois au bois, faire un deuxième prélat : un pour le bois, un pour la nourriture → Caserne et champ de tir ; pas besoin de cavaliers → Prendre les améliorations éco tôt → Garder l'avantage en archers, puis ajouter des hommes d'armes → Sortir vite un bélier pour la tour et viser son landmark : sans landmark il ne monte jamais",
@@ -62592,10 +62650,10 @@
 "build",
 "economy"
 ],
-"civs": [],
-"vs": [
+"civs": [
 "holy_roman_empire"
 ],
+"vs": [],
 "map": null,
 "fr": "Contre un fast castle tempo : sécuriser les cerfs. Contre une civ qui joue un fast castle tempo (Ayyoubides, Rus), tu vas manquer de nourriture : sécurise tes cerfs, sinon ta production d'unités s'effondre en attendant les fermes. Contre d'autres civs, ajouter les fermes doucement suffit.",
 "en": "Against a civ playing a tempo fast castle (Ayyubids, Rus), you'll run short of food: secure your deer, or your unit production collapses while waiting for farms. Against other civs, adding farms slowly is fine.",
@@ -62722,9 +62780,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"delhi_sultanate"
+],
 "vs": [
-"delhi_sultanate",
 "house_of_lancaster"
 ],
 "map": null,
@@ -62798,9 +62857,10 @@
 "topics": [
 "build"
 ],
-"civs": [],
+"civs": [
+"delhi_sultanate"
+],
 "vs": [
-"delhi_sultanate",
 "golden_horde"
 ],
 "map": null,
@@ -62818,9 +62878,10 @@
 "counter",
 "defense"
 ],
-"civs": [],
+"civs": [
+"delhi_sultanate"
+],
 "vs": [
-"delhi_sultanate",
 "golden_horde",
 "malians"
 ],
@@ -62923,10 +62984,10 @@
 "who": "Beastyqt",
 "kind": "creator",
 "topics": [],
-"civs": [],
-"vs": [
+"civs": [
 "delhi_sultanate"
 ],
+"vs": [],
 "map": null,
 "fr": "2 TC contre Delhi : sites sacrés gratuits. Un adversaire qui part en 2 TC laisse les sites sacrés gratuits à Delhi, qui peut alors faire un all-in, garder la pression ou passer l'âge tôt. Partir en 2 TC contre Delhi est donc risqué.",
 "en": "An opponent who goes 2 TC gives Delhi the sacred sites for free, and Delhi can then all-in, keep up pressure or age up early. Going 2 TC against Delhi is therefore risky.",
@@ -62941,9 +63002,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"delhi_sultanate"
+],
 "vs": [
-"delhi_sultanate",
 "english"
 ],
 "map": null,
@@ -62979,9 +63041,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"delhi_sultanate"
+],
 "vs": [
-"delhi_sultanate",
 "macedonian_dynasty"
 ],
 "map": null,
@@ -63015,10 +63078,10 @@
 "who": "Beastyqt",
 "kind": "creator",
 "topics": [],
-"civs": [],
-"vs": [
+"civs": [
 "delhi_sultanate"
 ],
+"vs": [],
 "map": null,
 "fr": "Éléphants à tour : bons contre les unités à distance. Les éléphants à tour sont très bons contre les unités à distance, et on peut les faire tirer en reculant.",
 "en": "Tower elephants are very good against ranged units, and you can kite with them.",
@@ -63065,9 +63128,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"abbasid_dynasty"
+],
 "vs": [
-"abbasid_dynasty",
 "delhi_sultanate",
 "tughlaq_dynasty"
 ],
@@ -63137,10 +63201,10 @@
 "who": "Beastyqt",
 "kind": "creator",
 "topics": [],
-"civs": [],
-"vs": [
+"civs": [
 "abbasid_dynasty"
 ],
+"vs": [],
 "map": null,
 "fr": "Archers à dos de chameau contre lanciers. Les archers à dos de chameau sont très bons contre les lanciers, même sans améliorations.",
 "en": "Camel archers are very good against spearmen, even without upgrades.",
@@ -63155,9 +63219,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"abbasid_dynasty"
+],
 "vs": [
-"abbasid_dynasty",
 "byzantines"
 ],
 "map": null,
@@ -63193,9 +63258,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"abbasid_dynasty"
+],
 "vs": [
-"abbasid_dynasty",
 "english"
 ],
 "map": null,
@@ -63230,10 +63296,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
+"civs": [
 "abbasid_dynasty"
 ],
+"vs": [],
 "map": null,
 "fr": "Abbassides 3 TC contre KT en 2 TC. Contre KT en 2 TC, les Abbassides passent en 3 TC et jouent la quantité. En château, on évite ses forteresses et on les détruit au trébuchet pour couper l'or des pèlerins. Éclairer son TC pour voir son choix et confirmer le 2 TC → Passer en 3 TC et poser les TC sans trop bouger → Contre ses chevaliers, mur rapide, casernes et arbalétriers → Sur 3 TC contre 2 TC, viser la masse d'unités plutôt que les unités chères → Contre beaucoup de lanciers, faire des ghulams ; contre ses archers, des mangonneaux → Ne pas se battre près de ses forteresses et de ses sites sacrés → Abattre ses donjons et forteresses, qui lui donnent de l'or par les pèlerins → En impérial, aile administrative, camel support et toutes les améliorations → Contre les chevaliers teutoniques, des couleuvriniers",
 "en": "Against a 2 TC KT, Abbasid goes 3 TC and plays for numbers. In Castle, avoid his fortresses and break them with trebuchets to cut his pilgrim gold.",
@@ -63265,10 +63331,10 @@
 "who": "Beastyqt",
 "kind": "creator",
 "topics": [],
-"civs": [],
-"vs": [
+"civs": [
 "abbasid_dynasty"
 ],
+"vs": [],
 "map": null,
 "fr": "Aile militaire inutile contre un 2 TC rapide. L'aile militaire peut servir à retarder ou punir un 2 TC, mais contre un adversaire qui passe l'âge et pose son 2e TC très vite, elle ne change rien.",
 "en": "Military wing can be used to delay or punish a 2 TC, but against an opponent who ages and drops his second TC very fast, it achieves nothing.",
@@ -63386,10 +63452,11 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
-"ayyubids",
+"civs": [
 "rus"
+],
+"vs": [
+"ayyubids"
 ],
 "map": null,
 "fr": "Rus contre Ayyoubides. C'est l'un des pires matchups des Rus, car les chameaux battent archers à cheval et chevaliers. On joue 2 TC, infanterie et arbalétriers, et on gagne sur l'économie. Le même plan marche contre les civs à chameaux, les Anglais ou les Byzantins. Aller en 2 TC au lieu d'un fast castle en archers à cheval → Poser le Kremlin près de l'or nécessaire au passage d'âge → Garder huit villageois près du Kremlin pour pouvoir les abriter → Choisir la Haute maison de commerce, car il va prendre les reliques → Ouvrir en double casernes : lanciers, puis hommes d'armes et arbalétriers → Construire les bâtiments de production en retrait → Contre beaucoup d'archers, passer aux hommes d'armes mélangés de lanciers → Utiliser les moines guerriers pour leur bonus d'armure → Décapturer les sites sacrés",
@@ -63440,10 +63507,11 @@
 "counter",
 "relics"
 ],
-"civs": [],
-"vs": [
-"order_of_the_dragon",
+"civs": [
 "rus"
+],
+"vs": [
+"order_of_the_dragon"
 ],
 "map": null,
 "fr": "Rus contre Ordre du Dragon en 2 TC. Contre un Ordre du Dragon en 2 TC, les archers à cheval mobiles prennent les reliques et punissent chaque groupe isolé, ce qui coûte très cher à cette civ aux unités chères. Voir le 2 TC adverse et partir en fast castle → Bien placer villageois sur cerfs, sanglier et or → Passer avec l'Abbaye pour des reliques rapides et des moines moins chers → Produire des archers à cheval plutôt que des chevaliers à cause de ses lanciers → Éparpiller ses bâtiments de production → Couper les renforts et tuer les béliers isolés → Se battre le plus tard possible pendant que l'on produit en masse",
@@ -63476,10 +63544,11 @@
 "build",
 "counter"
 ],
-"civs": [],
-"vs": [
-"house_of_lancaster",
+"civs": [
 "rus"
+],
+"vs": [
+"house_of_lancaster"
 ],
 "map": null,
 "fr": "Rus contre Lancastre. Contre Lancastre, un Kremlin sur les cerfs mène à un fast castle sûr. On adapte la production : ses chevaliers contre des chevaliers rus meilleurs, ses fantassins contre des archers. Poser le Kremlin sur les cerfs et partir en fast castle → Pas besoin de tour sur l'or tant qu'il n'a pas de seigneurs → Jouer des chevaliers plutôt que des archers à cheval à cause des yeomen → Lire sa composition avec les chevaliers → S'il fait arbalétriers ou lanciers, passer en archers → S'il fait des chevaliers, continuer les chevaliers avec l'amélioration de points de vie → Avec reliques et sites, choisir entre un 2e TC ou un all-in sur les sites",
@@ -63630,10 +63699,11 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
-"macedonian_dynasty",
+"civs": [
 "mongols"
+],
+"vs": [
+"macedonian_dynasty"
 ],
 "map": null,
 "fr": "Mongols contre Macédoniens qui campent : commerce. Face à un Macédonien qui se mure, le commerce mongol donne une économie bien supérieure. L'essentiel est de ne pas perdre trop de marchands : lanciers en patrouille et tours à springald protègent la route. Un rush casernes est moins bon : ils n'ont pas besoin d'or ni de pierre tôt → S'il mure tout et campe, partir en château et en commerce avec l'Arbre d'argent → Produire les marchands en double, les envoyer, puis déplacer l'Arbre d'argent → Garder des keshiks contre ses cavaliers → Mettre des lanciers en patrouille sur chaque chemin → Poser des tours le long de la route pour la vitesse et les monter en springald → Acheter du bois avec l'or en trop pour faire des pâturages → Pousser en arbalétriers et keshiks",
@@ -63649,10 +63719,11 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
-"delhi_sultanate",
+"civs": [
 "mongols"
+],
+"vs": [
+"delhi_sultanate"
 ],
 "map": null,
 "fr": "Mongols contre Delhi : tour sur l'or. Contre Delhi, une tour sur l'or ralentit ses érudits et donc ses améliorations et ses sites sacrés. Ensuite, bloquer sa nourriture suffit souvent à le mettre à genoux. Ouvrir avec cinq lanciers, car Delhi se bat avec villageois et érudits → Poser une tour sur son or pour ralentir ses érudits et ses améliorations → Brûler son moulin, très pénible à perdre pour Delhi → Si possible, tourer aussi ses baies et ses cerfs → Jouer le jeu de la nourriture : bloquer sa nourriture jusqu'à ce qu'il n'en ait plus → Contre les raiders ghazi, ajouter des lanciers → Décapturer les sites sacrés",
@@ -63668,10 +63739,11 @@
 "topics": [
 "composition"
 ],
-"civs": [],
-"vs": [
-"delhi_sultanate",
+"civs": [
 "mongols"
+],
+"vs": [
+"delhi_sultanate"
 ],
 "map": null,
 "fr": "Quelques lanciers dans l'armée contre la mêlée. Ajouter quelques lanciers à son armée rend les plongées d'une armée de mêlée adverse beaucoup plus difficiles. Arrêter les lanciers dès qu'il passe aux archers.",
@@ -63687,10 +63759,11 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
-"golden_horde",
+"civs": [
 "mongols"
+],
+"vs": [
+"golden_horde"
 ],
 "map": null,
 "fr": "Mongols contre Horde d'or : détruire l'ovoo. Ce matchup est mauvais pour les Mongols sans destruction d'ovoo : la Horde d'or a une meilleure économie et produit plus. Il faut donc viser l'ovoo et la pierre dès l'âge sombre. Ouvrir par des casernes avec cinq lanciers → Brûler son ovoo, et poser une tour si deux pierres sont proches → Retenir que la pierre disparaît de la carte quand un ovoo est posé dessus → Lui refuser la pierre, qui est son économie → Garder des keshiks et des archers, prendre +1 attaque à distance → En château, produire en double des hommes d'armes pour encaisser ses lanciers",
@@ -63758,10 +63831,11 @@
 "topics": [
 "build"
 ],
-"civs": [],
-"vs": [
-"abbasid_dynasty",
+"civs": [
 "mongols"
+],
+"vs": [
+"abbasid_dynasty"
 ],
 "map": null,
 "fr": "Mongols contre Abbassides : keshiks puis fast castle. Contre les Abbassides, une ouverture en keshiks retarde tout son jeu et protège les cerfs. Ensuite les archers mongols, renforcés par le Kurultaï, tiennent même contre des unités en armure. Ouvrir par une écurie pour des keshiks qui forcent l'adversaire à faire des lanciers → Aller sur les cerfs tôt, il ne pourra pas sortir avant longtemps → Poser des tours pour sécuriser cette nourriture → Passer en château puis tenir les sites sacrés derrière des tours → Arrêter les cavaliers et passer en archers, très forts avec le Kurultaï → Jouer hommes d'armes et archers, et sortir des mangonneaux contre ses springalds",
@@ -63791,9 +63865,10 @@
 "who": "Beastyqt",
 "kind": "creator",
 "topics": [],
-"civs": [],
+"civs": [
+"mongols"
+],
 "vs": [
-"mongols",
 "zhu_xis_legacy"
 ],
 "map": null,
@@ -63826,10 +63901,11 @@
 "topics": [
 "build"
 ],
-"civs": [],
-"vs": [
-"english",
+"civs": [
 "french"
+],
+"vs": [
+"english"
 ],
 "map": null,
 "fr": "Français 2 TC contre Anglais 2 TC sur Carmel. Contre un Anglais qui part en 2 TC, aller soi-même en 2 TC est rentable car le TC français produit plus vite. Carmel regorge de gibier, mais il faut le contrôle de carte pour obtenir l'or. Construire le deuxième centre-ville avec 8 villageois (9 ou 10 s'il risque d'être harcelé) → Le poser tout près, de préférence à côté de la deuxième mine d'or pour la protéger → Mettre une dizaine de villageois sur la nourriture pour produire en continu depuis les deux TC → Avec la production plus rapide, forcer les dépôts des villageois qui ne récoltent que de la nourriture → Sortir un ou deux chevaliers pour repousser le roi anglais",
@@ -63936,10 +64012,11 @@
 "topics": [
 "counter"
 ],
-"civs": [],
-"vs": [
-"english",
+"civs": [
 "french"
+],
+"vs": [
+"english"
 ],
 "map": null,
 "fr": "Contre une masse de mêlée anglaise. Face à une armée anglaise surtout de mêlée, ribaudequins et canonniers à main font le travail. Mieux vaut attaquer avant l'arrivée de ses bombardes. Ajouter des ribaudequins contre la masse de mêlée → Remplacer peu à peu les arbalétriers par des canonniers à main contre lanciers et hommes d'armes → Activer les boucliers des arbalétriers pour leur armure → Pousser avant que l'adversaire sorte des bombardes",
@@ -64024,9 +64101,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"french"
+],
 "vs": [
-"french",
 "house_of_lancaster"
 ],
 "map": null,
@@ -64135,9 +64213,10 @@
 "counter",
 "scouting"
 ],
-"civs": [],
+"civs": [
+"french"
+],
 "vs": [
-"french",
 "golden_horde"
 ],
 "map": null,
@@ -64210,10 +64289,11 @@
 "build",
 "economy"
 ],
-"civs": [],
-"vs": [
-"english",
+"civs": [
 "french"
+],
+"vs": [
+"english"
 ],
 "map": null,
 "fr": "Commerce contre Anglais 2 TC. Le commerce dépasse un 2 TC anglais en économie. Il faut surtout tuer ses unités et ne pas subir de dégâts. Partir sur la Chambre de commerce et les améliorations économiques → Murer son côté de carte pour limiter les passages éclair → Utiliser le marché pour échanger l'or en trop contre ce qui manque → Au château, l'Institut royal est un choix possible : il donne l'amélioration de commerce → Pour passer aux fermes : acheter beaucoup de bois et poser une quarantaine de fermes, ou faire rapporter de la nourriture aux marchands",
@@ -64313,9 +64393,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"english"
+],
 "vs": [
-"english",
 "knights_templar"
 ],
 "map": null,
@@ -64333,9 +64414,10 @@
 "build",
 "economy"
 ],
-"civs": [],
+"civs": [
+"english"
+],
 "vs": [
-"english",
 "knights_templar"
 ],
 "map": null,
@@ -64423,10 +64505,11 @@
 "topics": [
 "build"
 ],
-"civs": [],
+"civs": [
+"english"
+],
 "vs": [
 "abbasid_dynasty",
-"english",
 "knights_templar"
 ],
 "map": null,
@@ -64462,9 +64545,10 @@
 "build",
 "relics"
 ],
-"civs": [],
+"civs": [
+"english"
+],
 "vs": [
-"english",
 "zhu_xis_legacy"
 ],
 "map": null,
@@ -64518,10 +64602,10 @@
 "topics": [
 "economy"
 ],
-"civs": [],
-"vs": [
+"civs": [
 "english"
 ],
+"vs": [],
 "map": null,
 "fr": "Villageois anglais contre un cavalier. Si un cavalier adverse arrive sur tes villageois, les villageois anglais peuvent le combattre avec leur arc et le tuer.",
 "en": "If an enemy horseman reaches your villagers, English villagers can fight it with their bow attack and kill it.",
@@ -64570,10 +64654,10 @@
 "topics": [
 "micro"
 ],
-"civs": [],
-"vs": [
+"civs": [
 "english"
 ],
+"vs": [],
 "map": null,
 "fr": "Arbalétriers contre mêlée : combattre loin de sa base. Avec des arbalétriers face à une masse de mêlée, engager le plus loin possible de sa base pour pouvoir reculer en tirant. Contre des Landsknechte, mettre des hommes d'armes devant et bien gérer ses unités, sinon l'armée fond.",
 "en": "With crossbows against a melee mass, engage as far from your base as possible so you can kite back. Against Landsknechte, put men-at-arms in front and micro well, or your army melts.",
@@ -64602,9 +64686,10 @@
 "who": "Beastyqt",
 "kind": "creator",
 "topics": [],
-"civs": [],
+"civs": [
+"english"
+],
 "vs": [
-"english",
 "mongols"
 ],
 "map": null,
@@ -64621,9 +64706,10 @@
 "topics": [
 "build"
 ],
-"civs": [],
+"civs": [
+"english"
+],
 "vs": [
-"english",
 "mongols"
 ],
 "map": null,
@@ -64659,9 +64745,10 @@
 "build",
 "defense"
 ],
-"civs": [],
+"civs": [
+"french"
+],
 "vs": [
-"french",
 "tughlaq_dynasty"
 ],
 "map": null,
@@ -64795,9 +64882,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"english"
+],
 "vs": [
-"english",
 "knights_templar"
 ],
 "map": null,
@@ -64946,10 +65034,10 @@
 "who": "Corvinus1",
 "kind": "creator",
 "topics": [],
-"civs": [],
-"vs": [
+"civs": [
 "knights_templar"
 ],
+"vs": [],
 "map": null,
 "fr": "Sergents en masse contre les donjons. Une trentaine de sergents détruisent un donjon très vite, surtout si un coéquipier encaisse ses tirs.",
 "en": "Around thirty sergeants take down a keep very quickly, especially if a teammate tanks its fire.",
@@ -65260,9 +65348,10 @@
 "topics": [
 "counter"
 ],
-"civs": [],
+"civs": [
+"english"
+],
 "vs": [
-"english",
 "house_of_lancaster"
 ],
 "map": null,
@@ -66007,10 +66096,10 @@
 "topics": [
 "raid"
 ],
-"civs": [],
-"vs": [
+"civs": [
 "rus"
 ],
+"vs": [],
 "map": null,
 "fr": "Archers montés contre les mangonneaux. Les archers montés sont très bons pour raider et s'en sortent bien contre les mangonneaux.",
 "en": "Horse archers are excellent raiders and do well against mangonels.",
