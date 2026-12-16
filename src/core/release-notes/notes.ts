@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Age of Empires IV", "Age of Empires IV"),
+        items: [
+          b("L'analyse de partie s'ouvre sur les joueurs et le tableau de fin de partie, avec des onglets collants : Joueurs, Économie, Combats, Builds.", "The game analysis opens on the players and the end-of-game table, with sticky tabs: Players, Economy, Fights, Builds."),
+        ],
+      },
+      {
         title: b("En-tête", "Header"),
         items: [
           b("Le bouton « Jeux » et la loupe n'ont plus d'encadré : un fond léger apparaît seulement au survol.", "The \"Games\" button and the search icon no longer have a frame: a light background shows only on hover."),
