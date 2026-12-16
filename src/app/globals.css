@@ -394,7 +394,9 @@ body:has([data-home]:not([style*="display: none"]):not([style*="display: none"] 
 .one-mark .one-layer {
   opacity: 0.3;
 }
+html,
 body {
+  max-width: 100%;
   overflow-x: clip;
 }
 
