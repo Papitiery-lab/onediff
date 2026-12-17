@@ -314,6 +314,13 @@ function firstTips<T extends { ages: number[] }>(all: T[]): T[] {
   });
 }
 
+/** The civilizations you can filter "Jouer contre" by, with their tip counts, computed on the server so the page need not ship every tip. */
+function facedOptions(faced: { civs: string[] }[]): { civ: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const t of faced) for (const c of t.civs) counts.set(c, (counts.get(c) ?? 0) + 1);
+  return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([civ, count]) => ({ civ, count }));
+}
+
 async function Matchups({ slug, matchups }: { slug: string; matchups: ReturnType<typeof civMatchupTips> }) {
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("Aoe4CivPage");
@@ -324,7 +331,12 @@ async function Matchups({ slug, matchups }: { slug: string; matchups: ReturnType
   };
   return (
     <CivMatchups
-      matchups={matchups.map((m) => ({ civ: m.civ, withMe: m.withMe.map((x) => tipView(x, lang, slug)), general: m.general.map((x) => tipView(x, lang)), winRate: rate(m.civ) }))}
+      matchups={matchups.map((m, i) =>
+        i === 0
+          ? { civ: m.civ, withMe: m.withMe.map((x) => tipView(x, lang, slug)), general: m.general.map((x) => tipView(x, lang)), winRate: rate(m.civ) }
+          : { civ: m.civ, withMe: [], general: [], count: m.withMe.length + m.general.length, lazy: true, winRate: rate(m.civ) },
+      )}
+      source={{ civ: slug, lang }}
       labels={labels}
       text={{ pick: t("pickOpponent"), withMe: t("withMe"), general: t.raw("generalVs") as string, winRate: t.raw("matchupWinRate") as string }}
     />
@@ -444,7 +456,13 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
         <section id="jouer-contre" aria-labelledby="jouer-contre-titre" className="scroll-mt-[calc(var(--page-bar-top)+4rem)] space-y-3">
           <h2 id="jouer-contre-titre" className="text-lg">{t("counterTitle", { civ: name })}</h2>
           <p className="max-w-3xl text-sm text-muted-foreground">{t("counterIntro", { n: tips.faced.length, civ: name })}</p>
-          <CounterTips tips={tips.faced.map((x) => ({ ...tipView(x, lang), vs: [] }))} labels={labels} pickLabel={t("counterPick")} />
+          <CounterTips
+            tips={firstTips(tips.faced).map((x) => ({ ...tipView(x, lang), vs: [] }))}
+            options={facedOptions(tips.faced)}
+            lazy={{ url: `/api/aoe4/civ-tips?${new URLSearchParams({ civ: slug, lang, part: "faced" })}`, total: tips.faced.length }}
+            labels={labels}
+            pickLabel={t("counterPick")}
+          />
         </section>
       )}
 

@@ -84,7 +84,9 @@
   },
   "Aoe4RatingBadge": {
     "1diffScoreOutOf100": "1DIFF score out of 100",
-    "theOtherPlayers": "The other players"
+    "theOtherPlayers": "The other players",
+    "notScoredShort": "Not scored, for reference",
+    "notScored": "Counters: shown for reference, left out of the score (it does not tell wins from losses apart)."
   },
   "Aoe4RichText": {
     "buildOrder": "Build order:",
@@ -255,7 +257,7 @@
     "gamesAndCivilizations": "Games and civilizations"
   },
   "Aoe4GamePage": {
-    "scoreOutOf10050": "Score out of 100: 50 is the game's average. Economy: resources gathered per minute against the other players. Production: missing villagers. Army: units killed versus lost. Raids: enemy villagers killed versus yours lost. Counters: how well your units do against the opposing army. Objectives: Feudal, Castle and Imperial against players of your civ; a late age never lowers the score.",
+    "scoreOutOf10050": "Score out of 100: 50 is the game's average. Eco / pressure: resources gathered per minute against the other players, or your pressure before 14:00 (damage done, villagers denied) when it is better: pausing your economy to attack is not punished. Production: missing villagers. Army: units killed versus lost. Raids: enemy villagers killed versus yours lost. Counters: how well your units do against the opposing army, shown for reference but left out of the score. Objectives: Feudal, Castle and Imperial against players of your civ; a late age never lowers the score.",
     "team": "Team",
     "noDetailedAnalysisForThis": "No detailed analysis for this game (age-ups, build, economy): aoe4world only provides it if at least one player made their match history public, and only for recent games. The results remain available above.",
     "analyzingTheGame": "Analyzing the game…"
@@ -354,7 +356,7 @@
     "challenge": "Challenge for your next game: {axis}",
     "balanced": "Your axes are well balanced, with {axis} as your strength. Keep it up!",
     "axis": {
-      "economy": "Economy",
+      "economy": "Eco / pressure",
       "production": "Production",
       "army": "Army",
       "raids": "Raids",
@@ -1787,9 +1789,11 @@
   },
   "AppManifest": {
     "description": "Level up in your games: match analysis, builds, encyclopedia and esports. No ads.",
-    "shortcutAoe4": "Age of Empires IV",
-    "shortcutEsport": "Esports",
-    "shortcutAccount": "My account"
+    "shortcutLastGame": "Last game",
+    "shortcutLiveGame": "Live game",
+    "shortcutProgress": "Progress",
+    "shortcutLadder": "Ladder",
+    "shortcutWatch": "Watch"
   },
   "InstallApp": {
     "install": "Install the app",
@@ -2756,7 +2760,7 @@
     "even": "A balanced game: no axis stands out.",
     "scale": "Each axis is out of 100, 50 = the lobby's average.",
     "axes": {
-      "economy": "Economy",
+      "economy": "Eco / pressure",
       "production": "Production",
       "army": "Army",
       "raids": "Raids",

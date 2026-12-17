@@ -1,5 +1,5 @@
 import type { Rating } from "@/games/aoe4/analysis/rating";
-import { ratingTone } from "@/games/aoe4/analysis/rating";
+import { ratingTone, UNSCORED } from "@/games/aoe4/analysis/rating";
 import { cn } from "@/lib/utils";
 import { RatingWhy } from "./rating-why";
 import { useLocale, useTranslations } from "next-intl";
@@ -66,8 +66,15 @@ export function RatingPanel({ ratings, viewer }: { ratings: Rating[]; viewer: nu
         </div>
         <ul className="flex min-w-64 flex-1 flex-col gap-2.5">
           {me.axes.map((a) => (
-            <li key={a.key} className="grid grid-cols-[6.5rem_minmax(0,1fr)_2.5rem] items-center gap-3">
-              <span className="text-sm">{a.label}</span>
+            <li
+              key={a.key}
+              className={cn("grid grid-cols-[6.5rem_minmax(0,1fr)_2.5rem] items-center gap-3", UNSCORED.has(a.key) && "opacity-60")}
+              title={UNSCORED.has(a.key) ? tx("notScored") : undefined}
+            >
+              <span className="text-sm leading-tight">
+                {a.label}
+                {UNSCORED.has(a.key) && <span className="block text-[11px] text-muted-foreground">{tx("notScoredShort")}</span>}
+              </span>
               <AxisCells value={a.value} />
               <span className="score text-right tabular-nums">{a.value ?? "—"}</span>
             </li>

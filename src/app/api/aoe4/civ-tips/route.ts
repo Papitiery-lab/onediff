@@ -1,14 +1,20 @@
 import { isCivSlug } from "@/games/aoe4/data/civ-guide";
-import { tipsForCiv, tipView } from "@/games/aoe4/tips";
+import { civMatchupTips, tipsForCiv, tipView } from "@/games/aoe4/tips";
 
-// All the tips a civilization page plays, for the "Voir les N autres" button: the page itself only ships a balanced
-// first batch, because sending all of them made the HTML weigh 2.3 MB (audit 17/12).
+// What a civilization page does not ship up front (the HTML weighed 2.3 MB, audit 17/12): the rest of the tips it plays
+// (part=played), the tips to beat it (part=faced), or one opponent's matchup tips (part=vs&vs=<civ>).
 export function GET(req: Request) {
   const url = new URL(req.url);
   const civ = url.searchParams.get("civ") ?? "";
   const lang = url.searchParams.get("lang") === "en" ? "en" : "fr";
+  const part = url.searchParams.get("part") ?? "played";
   if (!isCivSlug(civ)) return new Response("Civilisation inconnue", { status: 404 });
-  return Response.json(tipsForCiv(civ).played.map((x) => tipView(x, lang, civ)), {
-    headers: { "cache-control": "public, max-age=3600, s-maxage=3600" },
-  });
+  const headers = { "cache-control": "public, max-age=3600, s-maxage=3600" };
+  if (part === "faced") return Response.json(tipsForCiv(civ).faced.map((x) => ({ ...tipView(x, lang), vs: [] })), { headers });
+  if (part === "vs") {
+    const m = civMatchupTips(civ).find((x) => x.civ === url.searchParams.get("vs"));
+    if (!m) return new Response("Adversaire inconnu", { status: 404 });
+    return Response.json({ withMe: m.withMe.map((x) => tipView(x, lang, civ)), general: m.general.map((x) => tipView(x, lang)) }, { headers });
+  }
+  return Response.json(tipsForCiv(civ).played.map((x) => tipView(x, lang, civ)), { headers });
 }

@@ -256,20 +256,32 @@ export function FlagPicker({ options, value, onChange, label, names, allLabel }:
   );
 }
 
-export type MatchupTips = { civ: string; withMe: TipView[]; general: TipView[]; winRate?: string };
+/** `count` and `lazy`: the page sent the tips of the first opponent only; the others come from `source` when picked. */
+export type MatchupTips = { civ: string; withMe: TipView[]; general: TipView[]; winRate?: string; count?: number; lazy?: boolean };
 
 /**
  * "{civ} contre chaque civilisation" (Martin, 16/12): pick an opponent by its flag, only among the
  * civilizations with tips, then read this matchup's tips and those that beat it whatever you play.
  */
-export function CivMatchups({ matchups, labels, text }: { matchups: MatchupTips[]; labels: TipLabels; text: { pick: string; withMe: string; general: string; winRate: string } }) {
+export function CivMatchups({ matchups, labels, text, source }: { matchups: MatchupTips[]; labels: TipLabels; text: { pick: string; withMe: string; general: string; winRate: string }; source?: { civ: string; lang: string } }) {
   const [civ, setCiv] = useState<string | undefined>(matchups[0]?.civ);
-  const m = matchups.find((x) => x.civ === civ) ?? matchups[0];
+  const [loaded, setLoaded] = useState<Record<string, { withMe: TipView[]; general: TipView[] }>>({});
+  const pick = (c: string) => {
+    setCiv(c);
+    const base = matchups.find((x) => x.civ === c);
+    if (!source || !base?.lazy || loaded[c]) return;
+    fetch(`/api/aoe4/civ-tips?${new URLSearchParams({ civ: source.civ, lang: source.lang, part: "vs", vs: c })}`)
+      .then((r) => (r.ok ? (r.json() as Promise<{ withMe: TipView[]; general: TipView[] }>) : Promise.reject(new Error(String(r.status)))))
+      .then((d) => setLoaded((l) => ({ ...l, [c]: d })))
+      .catch(() => {});
+  };
+  const base = matchups.find((x) => x.civ === civ) ?? matchups[0];
+  const m = base && base.lazy ? { ...base, ...(loaded[base.civ] ?? { withMe: [], general: [] }) } : base;
   if (!m) return null;
   const name = labels.civNames[m.civ];
   return (
     <div className="space-y-5">
-      <FlagPicker options={matchups.map((x) => ({ civ: x.civ, count: x.withMe.length + x.general.length }))} value={m.civ} onChange={(c) => c && setCiv(c)} label={text.pick} names={labels.civNames} />
+      <FlagPicker options={matchups.map((x) => ({ civ: x.civ, count: x.count ?? x.withMe.length + x.general.length }))} value={m.civ} onChange={(c) => c && pick(c)} label={text.pick} names={labels.civNames} />
       <div className="space-y-5 sm:rounded-xl sm:border sm:border-border sm:p-4">
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
           {/* eslint-disable-next-line @next/next/no-img-element -- flag */}
@@ -295,16 +307,37 @@ export function CivMatchups({ matchups, labels, text }: { matchups: MatchupTips[
 }
 
 /** "Jouer contre {civ}": the tips to beat it, filtered by the civilization you play. */
-export function CounterTips({ tips, labels, pickLabel }: { tips: (TipView & { by: string[] })[]; labels: TipLabels; pickLabel: string }) {
+export function CounterTips({ tips, labels, pickLabel, options: given, lazy }: { tips: (TipView & { by: string[] })[]; labels: TipLabels; pickLabel: string; options?: { civ: string; count: number }[]; lazy?: { url: string; total: number } }) {
   const [civ, setCiv] = useState<string | null>(null);
+  const [all, setAll] = useState<(TipView & { by: string[] })[] | null>(null);
+  const loadAll = () => {
+    if (!lazy || all) return;
+    fetch(lazy.url)
+      .then((r) => (r.ok ? (r.json() as Promise<(TipView & { by: string[] })[]>) : Promise.reject(new Error(String(r.status)))))
+      .then(setAll)
+      .catch(() => {});
+  };
+  const list = all ?? tips;
   const counts = new Map<string, number>();
-  for (const t of tips) for (const c of t.by) counts.set(c, (counts.get(c) ?? 0) + 1);
-  const options = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([c, n]) => ({ civ: c, count: n }));
-  const shown = civ ? tips.filter((t) => t.by.includes(civ)) : tips;
+  for (const t of list) for (const c of t.by) counts.set(c, (counts.get(c) ?? 0) + 1);
+  const options = given ?? [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([c, n]) => ({ civ: c, count: n }));
+  const shown = civ ? list.filter((t) => t.by.includes(civ)) : list;
   return (
     <div className="space-y-5">
-      {options.length > 0 && <FlagPicker options={options} value={civ} onChange={setCiv} label={pickLabel} names={labels.civNames} allLabel={labels.all} />}
-      <TipsBrowser key={civ ?? "all"} tips={shown} modes={["age", "theme", "unit"]} labels={labels} />
+      {options.length > 0 && (
+        <FlagPicker
+          options={options}
+          value={civ}
+          onChange={(c) => {
+            setCiv(c);
+            if (c) loadAll();
+          }}
+          label={pickLabel}
+          names={labels.civNames}
+          allLabel={labels.all}
+        />
+      )}
+      <TipsBrowser key={civ ?? "all"} tips={shown} modes={["age", "theme", "unit"]} labels={labels} lazy={!civ && !all ? lazy : undefined} />
     </div>
   );
 }
