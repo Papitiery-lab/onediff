@@ -162,9 +162,29 @@ function GroupHeading({ group, mode }: { group: Group; mode: TipMode }) {
  * Tips grouped the way the visitor picks: by age, by unit, by opponent or by theme. Tabs switch
  * the grouping in place; each group shows four tips and opens the rest on the same page.
  */
-export function TipsBrowser({ tips, modes, labels }: { tips: TipView[]; modes: TipMode[]; labels: TipLabels }) {
-  const [mode, setMode] = useState<TipMode>(modes[0]);
+/**
+ * `lazy`: the page sent only a first batch of `tips`; the rest (`total` in all) is fetched from `url` the first time the
+ * visitor asks for it (the button, or another grouping), which keeps the page light.
+ */
+export function TipsBrowser({ tips: first, modes, labels, lazy }: { tips: TipView[]; modes: TipMode[]; labels: TipLabels; lazy?: { url: string; total: number } }) {
+  const [mode, setModeState] = useState<TipMode>(modes[0]);
+  const [all, setAll] = useState<TipView[] | null>(null);
+  const [loading, setLoading] = useState(false);
   const id = useId();
+  const tips = all ?? first;
+  const loadAll = () => {
+    if (!lazy || all || loading) return;
+    setLoading(true);
+    fetch(lazy.url)
+      .then((r) => (r.ok ? (r.json() as Promise<TipView[]>) : Promise.reject(new Error(String(r.status)))))
+      .then(setAll)
+      .catch(() => {})
+      .finally(() => setLoading(false));
+  };
+  const setMode = (m: TipMode) => {
+    setModeState(m);
+    loadAll();
+  };
   const groups = groupsFor(tips, mode, labels);
   return (
     <div className="space-y-5">
@@ -202,6 +222,11 @@ export function TipsBrowser({ tips, modes, labels }: { tips: TipView[]; modes: T
           </section>
         ))}
       </div>
+      {lazy && !all && lazy.total > tips.length && (
+        <button type="button" onClick={loadAll} disabled={loading} className="min-h-11 text-sm font-medium text-brand-text hover:underline">
+          {labels.more.replace("{n}", String(lazy.total - tips.length))}
+        </button>
+      )}
     </div>
   );
 }
