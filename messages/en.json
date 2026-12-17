@@ -5220,7 +5220,9 @@
     "statInvulnPct": "Invulnerable save",
     "metabotCredit": "Figures: metabot.gg",
     "trailerTitle": "Official trailer, {faction}",
-    "trailerPlay": "Play the trailer"
+    "trailerPlay": "Play the trailer",
+    "playersK": "Players on Steam",
+    "playersV": "{now} right now, launch peak around {peak}"
   },
   "LolLive": {
     "back": "Back to profile",
