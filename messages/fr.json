@@ -84,7 +84,9 @@
   },
   "Aoe4RatingBadge": {
     "1diffScoreOutOf100": "Note 1DIFF sur 100",
-    "theOtherPlayers": "Les autres joueurs"
+    "theOtherPlayers": "Les autres joueurs",
+    "notScoredShort": "Hors note, pour info",
+    "notScored": "Contres : affiché pour info, hors de la note (il ne départage pas victoires et défaites)."
   },
   "Aoe4RichText": {
     "buildOrder": "Build order :",
@@ -255,7 +257,7 @@
     "gamesAndCivilizations": "Parties et civilisations"
   },
   "Aoe4GamePage": {
-    "scoreOutOf10050": "Note sur 100 : 50 correspond à la moyenne de la partie. Économie : ressources récoltées par minute face aux autres joueurs. Production : villageois manquants. Armée : unités tuées contre perdues. Raids : villageois adverses tués contre les tiens perdus. Contres : efficacité de tes unités contre l'armée d'en face. Objectifs : Féodal, Château et Impérial comparés aux joueurs de ta civ ; un âge tardif ne fait jamais baisser la note.",
+    "scoreOutOf10050": "Note sur 100 : 50 correspond à la moyenne de la partie. Économie : ressources récoltées par minute face aux autres joueurs. Production : villageois manquants. Armée : unités tuées contre perdues. Raids : villageois adverses tués contre les tiens perdus. Contres : efficacité de tes unités contre l'armée d'en face, affichée pour info mais hors de la note. Objectifs : Féodal, Château et Impérial comparés aux joueurs de ta civ ; un âge tardif ne fait jamais baisser la note.",
     "team": "Équipe",
     "noDetailedAnalysisForThis": "Pas d'analyse détaillée pour cette partie (passages d'âge, build, économie) : aoe4world ne la donne que si au moins un joueur a rendu son historique de parties public, et seulement pour les parties récentes. Les résultats restent disponibles ci-dessus.",
     "analyzingTheGame": "Analyse de la partie…"

@@ -31,6 +31,13 @@ describe("1DIFF rating", () => {
     expect(me.score).toBe(Math.round(known.reduce((a, b) => a + b, 0) / known.length));
   });
 
+  it("shows the counters axis but leaves it out of the mark", () => {
+    const counters = [{ phase: "castle", sides: [{ players: [{ name: all[0].name, score: 2 }] }] }] as never;
+    const withCounters = oneDiffRatings(s, counters)[0];
+    expect(withCounters.axes.find((a) => a.key === "counters")!.value).toBe(100);
+    expect(withCounters.score).toBe(all[0].score);
+  });
+
   it("centres the economy on the lobby", () => {
     const eco = all.map((r) => r.axes[0].value as number);
     expect(Math.min(...eco)).toBeLessThanOrEqual(50);
@@ -38,7 +45,7 @@ describe("1DIFF rating", () => {
   });
 
   it("colours the mark like the mockup", () => {
-    expect([ratingTone(65), ratingTone(64), ratingTone(45), ratingTone(44)]).toEqual(["good", "mid", "mid", "low"]);
+    expect([ratingTone(60), ratingTone(59), ratingTone(40), ratingTone(39)]).toEqual(["good", "mid", "mid", "low"]);
   });
 });
 
