@@ -257,7 +257,7 @@
     "gamesAndCivilizations": "Parties et civilisations"
   },
   "Aoe4GamePage": {
-    "scoreOutOf10050": "Note sur 100 : 50 correspond à la moyenne de la partie. Économie : ressources récoltées par minute face aux autres joueurs. Production : villageois manquants. Armée : unités tuées contre perdues. Raids : villageois adverses tués contre les tiens perdus. Contres : efficacité de tes unités contre l'armée d'en face, affichée pour info mais hors de la note. Objectifs : Féodal, Château et Impérial comparés aux joueurs de ta civ ; un âge tardif ne fait jamais baisser la note.",
+    "scoreOutOf10050": "Note sur 100 : 50 correspond à la moyenne de la partie. Éco / pression : ressources récoltées par minute face aux autres joueurs, ou ta pression avant 14:00 (dégâts faits, villageois empêchés) si elle est meilleure : couper l'éco pour attaquer n'est pas puni. Production : villageois manquants. Armée : unités tuées contre perdues. Raids : villageois adverses tués contre les tiens perdus. Contres : efficacité de tes unités contre l'armée d'en face, affichée pour info mais hors de la note. Objectifs : Féodal, Château et Impérial comparés aux joueurs de ta civ ; un âge tardif ne fait jamais baisser la note.",
     "team": "Équipe",
     "noDetailedAnalysisForThis": "Pas d'analyse détaillée pour cette partie (passages d'âge, build, économie) : aoe4world ne la donne que si au moins un joueur a rendu son historique de parties public, et seulement pour les parties récentes. Les résultats restent disponibles ci-dessus.",
     "analyzingTheGame": "Analyse de la partie…"
@@ -356,7 +356,7 @@
     "challenge": "Défi pour ta prochaine partie : {axis}",
     "balanced": "Tes axes sont bien équilibrés, avec {axis} comme point fort. Garde le rythme !",
     "axis": {
-      "economy": "Économie",
+      "economy": "Éco / pression",
       "production": "Production",
       "army": "Armée",
       "raids": "Raids",
@@ -2758,7 +2758,7 @@
     "even": "Une partie équilibrée : aucun axe ne se détache.",
     "scale": "Chaque axe est sur 100, 50 = la moyenne de la partie.",
     "axes": {
-      "economy": "Économie",
+      "economy": "Éco / pression",
       "production": "Production",
       "army": "Armée",
       "raids": "Raids",

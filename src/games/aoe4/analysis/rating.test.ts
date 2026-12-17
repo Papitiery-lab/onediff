@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { GameSummary } from "@/games/aoe4/aoe4world/types";
 import summary from "./__fixtures__/game-263557723-summary.json";
-import { oneDiffRating, oneDiffRatings, ratingTone } from "./rating";
+import { oneDiffRating, oneDiffRatings, pressureScore, ratingTone } from "./rating";
 
 const s = summary as unknown as GameSummary;
 
@@ -36,6 +36,12 @@ describe("1DIFF rating", () => {
     const withCounters = oneDiffRatings(s, counters)[0];
     expect(withCounters.axes.find((a) => a.key === "counters")!.value).toBe(100);
     expect(withCounters.score).toBe(all[0].score);
+  });
+
+  it("lets early pressure stand in for a paused economy, only when it did damage", () => {
+    expect(pressureScore(30, 20)).toBe(100);
+    expect(pressureScore(20, 20)).toBe(50);
+    expect(pressureScore(7, 2)).toBe(0);
   });
 
   it("centres the economy on the lobby", () => {

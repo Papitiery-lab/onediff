@@ -5,6 +5,7 @@ import civAgeMarks from "@/games/aoe4/data/civ-age-marks.json";
 import type { Phase } from "./compositions";
 import { villagerTimeline } from "./villagers";
 import { countedVillagerDeaths } from "./villager-losses";
+import { impactPoints } from "./mvp";
 
 /**
  * The 1DIFF rating: one mark out of 100 for each player of a game, from six axes
@@ -24,7 +25,7 @@ export type Rating = { profileId: number; name: string; score: number; axes: Axi
 export const SHORT_GAME_SECONDS = 6 * 60;
 
 const LABELS: Record<AxisKey, string> = lz(() => ({
-  economy: tl("Économie", "Economy"),
+  economy: tl("Éco / pression", "Eco / pressure"),
   production: tl("Production", "Production"),
   army: tl("Armée", "Army"),
   raids: tl("Raids", "Raids"),
@@ -94,11 +95,19 @@ export function ageObjectives(civ: string, f: Pick<GameFacts, "feudalAt" | "cast
   return vals.length ? clamp(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
 }
 
+/** Under this much early pressure an attack did too little damage to stand in for the economy (same floor as the Aggressor title). */
+export const MIN_PRESSURE = 8;
+/** Early pressure against the lobby's average, like the economy; 0 under MIN_PRESSURE. */
+export const pressureScore = (x: number, avg: number) => (x >= MIN_PRESSURE ? vsLobby(x, avg) : 0);
+
 export function oneDiffRatings(summary: GameSummary, counters: Phase[] = []): Rating[] {
   const minutes = Math.max(1, summary.duration / 60);
   const ps = summary.players.map((p) => ({ p, f: computeFacts(p), v: villagerTimeline(p, summary.duration) }));
   const income = (p: SummaryPlayer) => (p.totalResourcesGathered?.total ?? 0) / minutes;
   const avgIncome = ps.reduce((s, x) => s + income(x.p), 0) / ps.length;
+  // Early pressure (MVP's measure: damage done before 14:00, villagers kept from coming out).
+  const pressure = new Map(impactPoints(summary).map((x) => [x.profileId, x.pressure]));
+  const avgPressure = [...pressure.values()].reduce((a, b) => a + b, 0) / Math.max(1, pressure.size);
 
   return ps.map(({ p, f, v }) => {
     const team = Number(p.team);
@@ -117,7 +126,9 @@ export function oneDiffRatings(summary: GameSummary, counters: Phase[] = []): Ra
     const counter = mine.length ? clamp(50 * (mine.reduce((a, b) => a + b, 0) / mine.length)) : null;
 
     const values: Record<AxisKey, number | null> = {
-      economy: vsLobby(income(p), avgIncome),
+      // Eco or pressure (Martin, 17/12): pausing the economy to attack is a plan, not a fault.
+      // The better of the two counts, and pressure only when the attack did damage (MIN_PRESSURE).
+      economy: Math.max(vsLobby(income(p), avgIncome), pressureScore(pressure.get(Number(p.profileId)) ?? 0, avgPressure)),
       production: v.trained === 0 ? 0 : under(v.missing, 0, 25),
       army: share(f.kills, f.losses),
       raids: share(Math.round(raided), villagersLost(p)),
