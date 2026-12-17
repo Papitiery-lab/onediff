@@ -6,8 +6,9 @@
 import type { FactionId } from "./types";
 
 export const METABOT_URL = "https://metabot.gg/en/dawn-of-war-4";
-export const METABOT_BUILD = "7037.119288";
-export const METABOT_DATE = "2026-12-12";
+/** Units read at build 7087.119646 (2026-12-10); the buildings page still showed 7037.119288 on 2026-12-17 and its numbers are unchanged. */
+export const METABOT_BUILD = "7087.119646";
+export const METABOT_DATE = "2026-12-17";
 
 export type MetabotCost = { req?: number; power?: number; dominion?: number; waaagh?: number };
 export type MetabotUnit = { faction: FactionId; name: string; cls: string; cost: MetabotCost; pop: number; hp: number; armor: number; invuln?: number; dpsRanged: number; dpsMelee: number; build: number };
@@ -69,7 +70,7 @@ export const METABOT_UNITS: MetabotUnit[] = [
   { faction: "adm", name: "Corpuscarii Electro-priests", cls: "Light inf.", cost: {req: 250, power: 20}, pop: 5, hp: 1500, armor: 5, invuln: 15, dpsRanged: 0, dpsMelee: 20, build: 25 },
   { faction: "adm", name: "Kataphron Breachers", cls: "Heavy inf.", cost: {req: 190, power: 15}, pop: 5, hp: 1800, armor: 4, invuln: 10, dpsRanged: 173, dpsMelee: 48, build: 25 },
   { faction: "adm", name: "Kataphron Destroyers", cls: "Heavy inf.", cost: {req: 190, power: 15}, pop: 5, hp: 1800, armor: 3, invuln: 10, dpsRanged: 58, dpsMelee: 18, build: 25 },
-  { faction: "adm", name: "Sicarian Ruststalkers", cls: "Light inf.", cost: {req: 240, power: 18}, pop: 5, hp: 1000, armor: 4, invuln: 5, dpsRanged: 0, dpsMelee: 117, build: 20 },
+  { faction: "adm", name: "Sicarian Ruststalkers", cls: "Light inf.", cost: {req: 300, power: 35}, pop: 5, hp: 1000, armor: 4, invuln: 5, dpsRanged: 0, dpsMelee: 100, build: 20 },
   { faction: "adm", name: "Cybernetica Datasmith", cls: "Light inf.", cost: {req: 90}, pop: 1, hp: 500, armor: 3, invuln: 15, dpsRanged: 0, dpsMelee: 10, build: 10 },
   { faction: "adm", name: "Skitarii Marshal", cls: "Commander", cost: {req: 370, power: 30}, pop: 0, hp: 1970, armor: 4, invuln: 20, dpsRanged: 10, dpsMelee: 11, build: 30 },
   { faction: "adm", name: "Technoarcheologist", cls: "Commander", cost: {req: 400, power: 35}, pop: 0, hp: 2200, armor: 4, invuln: 20, dpsRanged: 33, dpsMelee: 42, build: 45 },
