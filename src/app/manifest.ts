@@ -44,10 +44,15 @@ export default function manifest(): MetadataRoute.Manifest {
         form_factor: "narrow" as const,
       })),
     ],
-    shortcuts: [
-      { name: t("shortcutAoe4"), url: "/aoe4", icons: [{ src: "/app-icons/icon-192.png", sizes: "192x192" }] },
-      { name: t("shortcutEsport"), url: "/esport", icons: [{ src: "/app-icons/icon-192.png", sizes: "192x192" }] },
-      { name: t("shortcutAccount"), url: "/compte", icons: [{ src: "/app-icons/icon-192.png", sizes: "192x192" }] },
-    ],
+    // Long press on the app icon: the AoE IV pages people open most.
+    shortcuts: (
+      [
+        ["shortcutLastGame", "/aoe4/moi/parties"],
+        ["shortcutLiveGame", "/aoe4/partie-en-cours"],
+        ["shortcutProgress", "/aoe4/progression"],
+        ["shortcutLadder", "/aoe4/ladder"],
+        ["shortcutWatch", "/aoe4/regarder"],
+      ] as const
+    ).map(([key, url]) => ({ name: t(key), url, icons: [{ src: "/app-icons/icon-192.png", sizes: "192x192" }] })),
   };
 }

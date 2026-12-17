@@ -1787,9 +1787,11 @@
   },
   "AppManifest": {
     "description": "Level up in your games: match analysis, builds, encyclopedia and esports. No ads.",
-    "shortcutAoe4": "Age of Empires IV",
-    "shortcutEsport": "Esports",
-    "shortcutAccount": "My account"
+    "shortcutLastGame": "Last game",
+    "shortcutLiveGame": "Live game",
+    "shortcutProgress": "Progress",
+    "shortcutLadder": "Ladder",
+    "shortcutWatch": "Watch"
   },
   "InstallApp": {
     "install": "Install the app",
